@@ -180,6 +180,12 @@ Bu dosya, MagicPaper Kids demo canvas'ının hafızası. Kaynak koddaki CLAUDE.m
 
 ## Değişiklik günlüğü
 
+### 2026-11-28 · codex/story-map-main@90fc8929 · Masal Haritam illüstrasyonları
+
+- 36 katalog kaydı 35 guaj illüstrasyonla eşleşti. Gidilmemiş yerler ilk masaldan önce soluk çizimleriyle gösterilir.
+- Main sürümündeki MPSkyPage düzeni korundu. Etkilenen dosyalar StoryMapView.swift ve Assets.xcassets/StoryMap.
+- Katalog eşleşmeleri ve Swift sözdizimi kontrol edildi. Uygulama testleri ve simülatör doğrulaması yapılmadı.
+
 ### 2026-11-27 · main@445c0f3 · Alt çubuk, ana sayfa ve akıllı motor main'e alındı
 
 - Batuhan'ın isteğiyle (27 Kasım, "tümünü maine birleştir, telefonda bakarım") üç dal main'e birleşti: `claude/project-thread-ccophg` (PR #10, iOS 26'da mor Masal yaz dairesi geri, sekmeler Liquid Glass), `claude/project-thread-4oo21x` (ana sayfa: boyalı başlık, kapaklı bu akşam kartı, resimli modlar ve raflar) ve `claude/project-thread-6lpubi` (masal motoru okuma geçmişine bakar: göz atma, çeşitlilik, Sürpriz ağırlıkları; seçim ekranında "Yeni" ipucu).
