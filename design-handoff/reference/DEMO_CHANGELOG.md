@@ -180,6 +180,11 @@ Bu dosya, MagicPaper Kids demo canvas'ının hafızası. Kaynak koddaki CLAUDE.m
 
 ## Değişiklik günlüğü
 
+### 2026-11-27 · codex/profile-portraits-main@80e4dc3f · Güncel main tabanlı paket telefona kuruldu
+
+- GitHub main (98415af6) ile profil portresi değişikliğini içeren imzalı Debug paketine yerel derleme numarası 5 verildi.
+- Derleme başarılı, beş portre varlık kataloğunda doğrulandı. iPhone 16 uygulama listesi 2.0 (5) gösterdi ve uygulama açıldı. Profil ekranı telefonda ayrıca incelenmedi.
+
 ### 2026-11-27 · codex/profile-portraits-main · Beş portre güncel profil seçicisinde
 
 - GitHub main ile eşleşen 98415af6 tabanında, Profilini düzenle seçicisine beş V4 portre eklendi. Tarçın ve Kestane'nin önceki avatarları ile kayıtlı seçimleri kullanılabiliyor. Karakter çipleri dar ekranda alt satıra geçiyor.
