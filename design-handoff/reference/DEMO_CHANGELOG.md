@@ -174,6 +174,12 @@ Bu dosya, MagicPaper Kids demo canvas'ının hafızası. Kaynak koddaki CLAUDE.m
 
 ## Değişiklik günlüğü
 
+### 2026-11-27 · codex/design-system-catalog · Profil düzenlemede masal karakterleri
+
+- Profili düzenle ekranına Tarçın, Kestane, Yıldız, Simit ve Böğürtlen'in V4 çizimleri, isimleri ve hayvan türleri eklendi. Galeri yalnızca mevcut profil düzenlenirken görünür. Avatar ve profil kaydetme akışları korundu.
+- Swift sözdizimi ve Xcode varlık derlemesi doğrulandı. Çalışma kopyasındaki Xcode projesi eksik olduğu için uygulama build'i, testleri ve simülatör çalıştırılmadı.
+- Dosyalar: `MagicPaper/Views/ProfileCreationView.swift`, `MagicPaper/Assets.xcassets/CompanionPortraits/` ve bu günlük.
+
 ### 2026-11-26 · codex/design-system-catalog · Çocuğun masal yolu görselleri
 
 - Beş arkadaşın uyku, macera ve öğrenme pozları ile Sürpriz kartı için 16 şeffaf PNG hazırlandı. HTML önizlemesi mevcut beş portreyi de gösteriyor.
