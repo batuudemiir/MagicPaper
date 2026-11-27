@@ -1,14 +1,6 @@
 import SwiftUI
 
-/// Profil avatarı (23 Kasım 2026, İrem): çocuk profil resmini masal
-/// arkadaşlarının yüzlerinden seçer. Ragi maskottur, çocuğun kimliği olmaz;
-/// Ragi pozları seçiciden çıktı, eski seçim boş resme düşer (24 Kasım 2026, Batuhan). Yalnızca yüz,
-/// beden yok; renkli zeminli kare karo. Görseller `Assets.xcassets/Avatars`
-/// (karakter sayfalarından kırpıldı; `Avatars/ragi-*` dosyaları artık kullanılmıyor).
-///
-/// Tarçın: Batuhan'ın masal görsellerindeki tilki (`whole-book-art`).
-/// Kestane: Batuhan'ın karakter denemesi (`2026-11-18-character-comparison`);
-/// kendi notunda "nihai çizim değil".
+/// Masal arkadaşlarının yüzlerinden seçilen profil resmi. Ragi marka maskotudur.
 struct ProfileAvatar: Identifiable, Hashable {
     let id: String
     let name: String
@@ -18,17 +10,25 @@ struct ProfileAvatar: Identifiable, Hashable {
     var asset: String { "Avatars/\(id)" }
 
     enum Character: String, CaseIterable, Identifiable {
-        case tarcin, kestane
+        case tarcin, kestane, yildiz, simit, bogurtlen
         var id: String { rawValue }
         var title: String {
             switch self {
             case .tarcin: "Tarçın"
             case .kestane: "Kestane"
+            case .yildiz: "Yıldız"
+            case .simit: "Simit"
+            case .bogurtlen: "Böğürtlen"
             }
         }
     }
 
     static let all: [ProfileAvatar] = [
+        .init(id: "tarcin-portrait", name: "Tarçın portresi", character: .tarcin, tone: .mint),
+        .init(id: "kestane-portrait", name: "Kestane portresi", character: .kestane, tone: .yellow),
+        .init(id: "yildiz-portrait", name: "Yıldız portresi", character: .yildiz, tone: .lav),
+        .init(id: "simit-portrait", name: "Simit portresi", character: .simit, tone: .peach),
+        .init(id: "bogurtlen-portrait", name: "Böğürtlen portresi", character: .bogurtlen, tone: .pink),
         .init(id: "tarcin-standing", name: "Tarçın", character: .tarcin, tone: .mint),
         .init(id: "tarcin-sitting", name: "Bakan Tarçın", character: .tarcin, tone: .sky),
         .init(id: "tarcin-resting", name: "Mutlu Tarçın", character: .tarcin, tone: .lav),
@@ -188,13 +188,12 @@ struct ProfileAvatarPicker: View {
     }
 
     private var characterTabs: some View {
-        HStack(spacing: MPSpacing.xs) {
+        MPWrapRow(spacing: MPSpacing.xs) {
             ForEach(ProfileAvatar.Character.allCases) { item in
                 MPChip(title: item.title, isSelected: item == character, height: MPSize.chipHeightKid) {
                     MPHaptics.selection()
                     character = item
                 }
-                .frame(maxWidth: .infinity)
             }
         }
     }

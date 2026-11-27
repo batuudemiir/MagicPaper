@@ -180,6 +180,12 @@ Bu dosya, MagicPaper Kids demo canvas'ının hafızası. Kaynak koddaki CLAUDE.m
 
 ## Değişiklik günlüğü
 
+### 2026-11-27 · codex/profile-portraits-main · Beş portre güncel profil seçicisinde
+
+- GitHub main ile eşleşen 98415af6 tabanında, Profilini düzenle seçicisine beş V4 portre eklendi. Tarçın ve Kestane'nin önceki avatarları ile kayıtlı seçimleri kullanılabiliyor. Karakter çipleri dar ekranda alt satıra geçiyor.
+- İmzalı iPhone Debug derlemesi geçti. Beş portre uygulamanın derlenmiş varlık kataloğunda Avatars ad alanıyla doğrulandı. Kablosuz iPhone yüklemesi bağlantı kopması ve zaman aşımı nedeniyle doğrulanamadı. Test paketi ve simülatör çalıştırılmadı.
+- Dosyalar: `MagicPaper/Screens/Hero/ProfileAvatar.swift`, `MagicPaper/Assets.xcassets/Avatars/` ve bu günlük.
+
 ### 2026-11-27 · main@445c0f3 · Alt çubuk, ana sayfa ve akıllı motor main'e alındı
 
 - Batuhan'ın isteğiyle (27 Kasım, "tümünü maine birleştir, telefonda bakarım") üç dal main'e birleşti: `claude/project-thread-ccophg` (PR #10, iOS 26'da mor Masal yaz dairesi geri, sekmeler Liquid Glass), `claude/project-thread-4oo21x` (ana sayfa: boyalı başlık, kapaklı bu akşam kartı, resimli modlar ve raflar) ve `claude/project-thread-6lpubi` (masal motoru okuma geçmişine bakar: göz atma, çeşitlilik, Sürpriz ağırlıkları; seçim ekranında "Yeni" ipucu).
