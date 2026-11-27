@@ -174,6 +174,11 @@ Bu dosya, MagicPaper Kids demo canvas'ının hafızası. Kaynak koddaki CLAUDE.m
 
 ## Değişiklik günlüğü
 
+### 2026-11-28 · codex/design-system-catalog, commit bu kayıtla · Masal yazma ve okuma akışı incelemesi
+
+- Superpowers, Engineering, Marketing ve Marketing Psychology Kit ile kaynak kod üzerinden çapraz değerlendirme yapıldı. İlk masalda hazırlık kapağında açık okuma seçimi, gündüz kapanışında Bitir önceliği ve Kitaplık'ta okuma konumu semantiği önerildi.
+- Yalnızca bu günlük kaydı eklendi. Uygulama kodu ve tasarım varlıkları değişmedi. Derleme, test, simülatör ve kullanıcı oturumu yapılmadı.
+
 ### 2026-11-27 · codex/design-system-catalog@5f60977a · Profil portreleri iPhone'a yüklendi
 
 - Beş profil portresini içeren imzalı Debug sürümü iPhone 16'ya yüklendi ve cihazda açıldı.
