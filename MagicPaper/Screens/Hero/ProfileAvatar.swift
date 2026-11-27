@@ -25,16 +25,25 @@ struct ProfileAvatar: Identifiable, Hashable {
 
     static let all: [ProfileAvatar] = [
         .init(id: "tarcin-portrait", name: "Tarçın portresi", character: .tarcin, tone: .mint),
-        .init(id: "kestane-portrait", name: "Kestane portresi", character: .kestane, tone: .yellow),
-        .init(id: "yildiz-portrait", name: "Yıldız portresi", character: .yildiz, tone: .lav),
-        .init(id: "simit-portrait", name: "Simit portresi", character: .simit, tone: .peach),
-        .init(id: "bogurtlen-portrait", name: "Böğürtlen portresi", character: .bogurtlen, tone: .pink),
         .init(id: "tarcin-standing", name: "Tarçın", character: .tarcin, tone: .mint),
-        .init(id: "tarcin-sitting", name: "Bakan Tarçın", character: .tarcin, tone: .sky),
+        .init(id: "tarcin-sitting", name: "Meraklı Tarçın", character: .tarcin, tone: .sky),
         .init(id: "tarcin-resting", name: "Mutlu Tarçın", character: .tarcin, tone: .lav),
-        .init(id: "kestane-neutral", name: "Kestane", character: .kestane, tone: .yellow),
-        .init(id: "kestane-looking", name: "Merak eden Kestane", character: .kestane, tone: .mint),
-        .init(id: "kestane-waiting", name: "Bekleyen Kestane", character: .kestane, tone: .pink)
+        .init(id: "kestane-portrait", name: "Kestane portresi", character: .kestane, tone: .yellow),
+        .init(id: "kestane-neutral", name: "Kestane", character: .kestane, tone: .mint),
+        .init(id: "kestane-looking", name: "Meraklı Kestane", character: .kestane, tone: .sky),
+        .init(id: "kestane-waiting", name: "Mutlu Kestane", character: .kestane, tone: .lav),
+        .init(id: "yildiz-portrait", name: "Yıldız portresi", character: .yildiz, tone: .lav),
+        .init(id: "yildiz-standing", name: "Yıldız", character: .yildiz, tone: .mint),
+        .init(id: "yildiz-sitting", name: "Meraklı Yıldız", character: .yildiz, tone: .sky),
+        .init(id: "yildiz-resting", name: "Mutlu Yıldız", character: .yildiz, tone: .lav),
+        .init(id: "simit-portrait", name: "Simit portresi", character: .simit, tone: .peach),
+        .init(id: "simit-standing", name: "Simit", character: .simit, tone: .mint),
+        .init(id: "simit-sitting", name: "Meraklı Simit", character: .simit, tone: .sky),
+        .init(id: "simit-resting", name: "Mutlu Simit", character: .simit, tone: .lav),
+        .init(id: "bogurtlen-portrait", name: "Böğürtlen portresi", character: .bogurtlen, tone: .pink),
+        .init(id: "bogurtlen-standing", name: "Böğürtlen", character: .bogurtlen, tone: .mint),
+        .init(id: "bogurtlen-sitting", name: "Meraklı Böğürtlen", character: .bogurtlen, tone: .sky),
+        .init(id: "bogurtlen-resting", name: "Mutlu Böğürtlen", character: .bogurtlen, tone: .lav)
     ]
 
     static func named(_ id: String?) -> ProfileAvatar? {

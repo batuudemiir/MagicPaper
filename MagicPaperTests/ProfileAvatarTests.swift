@@ -10,11 +10,11 @@ final class ProfileAvatarTests: XCTestCase {
         }
     }
 
-    func testIdsAreUniqueAndEveryCharacterHasFaces() {
+    func testIdsAreUniqueAndEveryCharacterHasFourFaces() {
         let ids = ProfileAvatar.all.map(\.id)
         XCTAssertEqual(Set(ids).count, ids.count)
         for character in ProfileAvatar.Character.allCases {
-            XCTAssertFalse(ProfileAvatar.of(character).isEmpty, character.title)
+            XCTAssertEqual(ProfileAvatar.of(character).count, 4, character.title)
         }
     }
 

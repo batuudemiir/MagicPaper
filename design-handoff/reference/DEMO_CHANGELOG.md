@@ -180,6 +180,12 @@ Bu dosya, MagicPaper Kids demo canvas'ının hafızası. Kaynak koddaki CLAUDE.m
 
 ## Değişiklik günlüğü
 
+### 2026-11-28 · codex/profile-portraits-main · Beş karakter için eşleşen profil pozları
+
+- Beş karakterin her birinde profil portresi, sakin bakış, meraklı yan bakış ve gözleri kapalı gülümseme bulunuyor. Tarçın referans alındı, diğer dört karakter için 12 yeni çizim üretildi. Kestane'nin kayıtlı seçim kimlikleri korundu.
+- Katalog kontrolünde her karakter için dört benzersiz seçenek doğrulandı. iPhone Debug derlemesi geçti, pakette 20 avatar bulundu ve iPhone 16 üzerinde 2.0 (6) kurulumu doğrulandı. Cihaz kilitli olduğu için uygulama uzaktan açılamadı. XCTest çalıştırılmadı.
+- Dosyalar: `MagicPaper/Screens/Hero/ProfileAvatar.swift`, `MagicPaper/Assets.xcassets/Avatars/`, `MagicPaperTests/ProfileAvatarTests.swift` ve bu günlük.
+
 ### 2026-11-27 · codex/profile-portraits-main@80e4dc3f · Güncel main tabanlı paket telefona kuruldu
 
 - GitHub main (98415af6) ile profil portresi değişikliğini içeren imzalı Debug paketine yerel derleme numarası 5 verildi.
