@@ -174,6 +174,12 @@ Bu dosya, MagicPaper Kids demo canvas'ının hafızası. Kaynak koddaki CLAUDE.m
 
 ## Değişiklik günlüğü
 
+### 2026-11-27 · codex/design-system-catalog@5f60977a · Profil portreleri iPhone'a yüklendi
+
+- Beş profil portresini içeren imzalı Debug sürümü iPhone 16'ya yüklendi ve cihazda açıldı.
+- Xcode derlemesi başarılı. Beş portre derlenmiş uygulamanın varlık kataloğunda doğrulandı. Profili düzenle ekranı cihaz üzerinde ayrıca incelenmedi. Test paketi çalıştırılmadı.
+- Çalışma kopyasındaki eksik Xcode dosyaları nedeniyle geçici kopya commit'ten oluşturuldu. Bu teslimde uygulama kaynakları değişmedi.
+
 ### 2026-11-27 · codex/design-system-catalog · Masal karakterlerinin profil portreleri
 
 - Profili düzenle galerisindeki beş tam boy görsel, V4 çizimleri referans alan yeni yüz ve omuz pozlarıyla güncellendi. Kart düzeni ve masal seçimindeki portreler korundu.
