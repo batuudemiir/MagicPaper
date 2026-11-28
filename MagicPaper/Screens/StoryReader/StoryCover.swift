@@ -58,6 +58,8 @@ struct StoryCover: View {
     var accent: Color = MP.C.brand
     /// Metin masalları için tipografik kapak.
     var usesTitleCover = false
+    var companionID: String? = nil
+    var coverTone: MPWorldTone = .sky
     var theme: MP.ReadTheme = .light
     /// "Kim okusun?" (vizyon planı düzen 9, Nosy Crow deseni): okuyucunun
     /// kapağında, ayarlarda değil. `nil` ise seçim gösterilmez (yaratma akışı).
@@ -77,11 +79,10 @@ struct StoryCover: View {
                     Spacer(minLength: 0)
 
                     if coverAsset == nil && usesTitleCover {
-                        Text(title)
-                            .font(MP.F.displayLG())
-                            .foregroundStyle(theme.foreground)
-                            .multilineTextAlignment(.center)
-                            .minimumScaleFactor(0.7)
+                        TitleCoverFace(title: title, tone: coverTone, companionID: companionID)
+                            .frame(width: width, height: min(width * MPBookCover.aspect, geo.size.height * 0.54))
+                            .clipShape(RoundedRectangle(cornerRadius: MP.R.lg))
+                            .accessibilityHidden(true)
                     } else {
                         artwork(width: width, height: geo.size.height)
 
@@ -183,6 +184,8 @@ extension StoryCover {
                   symbol: story.symbol,
                   accent: story.accent,
                   usesTitleCover: story.coverStyle == .magicPaperMosaic,
+                  companionID: story.companionID,
+                  coverTone: story.coverTone,
                   theme: theme,
                   listens: listens,
                   readingDuration: readingDuration,
@@ -198,6 +201,8 @@ extension StoryCover {
                   symbol: story.mpSymbol,
                   accent: story.mpAccent,
                   usesTitleCover: story.mpCoverStyle == .magicPaperMosaic,
+                  companionID: story.origin?.companionID,
+                  coverTone: story.mpMode?.tone ?? .sky,
                   theme: .light)
     }
 }

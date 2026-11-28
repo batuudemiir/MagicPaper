@@ -257,6 +257,6 @@ extension LibraryShelfModel {
         if let asset = story.mpKitCoverAsset ?? story.mpDefaultCoverAsset { return .image(asset) }
         let mode = story.mpMode
         return .title(story.title, tone: mode?.tone ?? .sky, modeSymbol: mode?.symbol,
-                      worldSymbol: story.mpWorld.icon)
+                      worldSymbol: story.mpWorld.icon, companionID: story.origin?.companionID)
     }
 }

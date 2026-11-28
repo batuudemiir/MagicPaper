@@ -14,6 +14,8 @@ struct ReaderStory {
     let id: UUID
     let title: String
     let childName: String
+    let companionID: String?
+    let coverTone: MPWorldTone
     let accent: Color
     let symbol: String
     /// Masalın dünyası — dekorasyon ortamının ikincil sinyali.
@@ -147,6 +149,8 @@ extension ReaderStory {
         self.id = story.id
         self.title = story.title
         self.childName = story.childName
+        self.companionID = story.origin?.companionID
+        self.coverTone = story.mpMode?.tone ?? .sky
         self.accent = story.mpAccent
         self.symbol = story.mpSymbol
         self.world = story.mpWorld
