@@ -165,15 +165,19 @@ func storyFailureDetail(_ error: Error) -> String {
 
 /// Why a story could not be written, as far as the parent needs to know (43).
 ///
-/// Only one reason is worth telling apart: the parent's content safety
-/// setting (FAZ 17) left nothing to tell. Everything else is one calm
-/// sentence; the detail goes to the log.
+/// Content safety and storage failures have distinct recovery messages.
+/// Other failures share a general retry message.
 enum StoryFailureReason: Equatable {
     case general
+    case storage
     /// The safety setting ruled out every story for these choices.
     case safetySetting
 
     init(_ error: Error) {
+        if error is LibraryShelf.NewStorySaveFailure {
+            self = .storage
+            return
+        }
         let detail = storyFailureDetail(error)
         // The engine's rejection reasons for a safety rule (`ContentSafety`,
         // `OfflineStoryComposer.pool`) all name the parent's setting.
@@ -188,6 +192,8 @@ enum StoryFailureReason: Equatable {
         switch self {
         case .general:
             return "Bir şeyler yolunda gitmedi ama sorun sende değil. Tekrar deneyelim mi?"
+        case .storage:
+            return "Masal kitaplığa kaydedilemedi. Tekrar deneyebilirsin."
         case .safetySetting:
             return "Bu seçimlerle, güvenlik ayarlarına uyan bir masal bulunamadı. Başka bir masal türü deneyebilirsin; ayarlara bir büyüğün bakması da olur."
         }
