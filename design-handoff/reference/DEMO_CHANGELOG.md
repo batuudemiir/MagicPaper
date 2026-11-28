@@ -174,6 +174,13 @@ Bu dosya, MagicPaper Kids demo canvas'ının hafızası. Kaynak koddaki CLAUDE.m
 
 ## Değişiklik günlüğü
 
+### 2026-11-28 · codex/design-system-catalog · Xcode projesi ve gezinme durumu
+
+- Eksik Xcode proje dosyaları, erişilebilirlik yardımcısı, kapak görünümü ve çevrimdışı masal servisi Git'ten geri getirildi.
+- Çocuk ve ebeveyn gezinme yığınları doğrudan MPRouter'ı gözlemliyor. Uygulama genelindeki mevcut bildirim aktarımı diğer ekranlar için korundu.
+- iOS cihaz hedefi için imzasız Xcode derlemesi ve Swift sözdizimi kontrolü başarılı. Test paketi ve simülatör çalıştırılmadı.
+- Dosyalar: MagicPaper/ContentView.swift ve bu günlük.
+
 ### 2026-11-28 · codex/design-system-catalog, commit bu kayıtla · Masal yazma ve okuma akışı incelemesi
 
 - Superpowers, Engineering, Marketing ve Marketing Psychology Kit ile kaynak kod üzerinden çapraz değerlendirme yapıldı. İlk masalda hazırlık kapağında açık okuma seçimi, gündüz kapanışında Bitir önceliği ve Kitaplık'ta okuma konumu semantiği önerildi.
