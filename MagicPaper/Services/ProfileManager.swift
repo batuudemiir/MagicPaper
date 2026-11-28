@@ -287,7 +287,7 @@ class ProfileManager: ObservableObject {
     }
 
     /// Why a deletion did not happen, when it did not.
-    enum DeletionRefusal: Error { case lastProfile }
+    enum DeletionRefusal: Error { case lastProfile, storiesCouldNotBeDeleted }
 
     /// The stories that are deleted along with `profile`.
     ///
@@ -316,7 +316,9 @@ class ProfileManager: ObservableObject {
             return .failure(.lastProfile)
         }
 
-        removeProfileAndData(profile, library: library)
+        guard removeProfileAndData(profile, library: library) else {
+            return .failure(.storiesCouldNotBeDeleted)
+        }
         Self.log.debug("Profile deleted")
         return .success(())
     }
@@ -324,12 +326,12 @@ class ProfileManager: ObservableObject {
     /// Everything `deleteProfile` removes, without its last-profile guard:
     /// the account sync (FAZ 16) carries out a deletion another device has
     /// already confirmed.
-    private func removeProfileAndData(_ profile: UserProfile, library: StoryGenerationManager) {
+    private func removeProfileAndData(_ profile: UserProfile, library: StoryGenerationManager) -> Bool {
         // Before the profile leaves `profiles`: ownership is decided against
         // the full list, so a sibling with the same name still protects
         // pre-id stories.
         let stories = storiesDeleted(with: profile, library: library)
-        library.deleteStories(ids: Set(stories.map(\.id)))
+        guard library.deleteStories(ids: Set(stories.map(\.id))) else { return false }
 
         deleteProfileImage(for: profile.id)
         // Side tables keyed by profile id. Left behind, these outlive the
@@ -373,6 +375,7 @@ class ProfileManager: ObservableObject {
                 userDefaults.removeObject(forKey: currentProfileKey)
             }
         }
+        return true
     }
 
     // MARK: - Account sync (FAZ 16)
@@ -398,9 +401,11 @@ class ProfileManager: ObservableObject {
     }
 
     /// A profile another device deleted.
-    func removeSyncedProfile(id: UUID, library: StoryGenerationManager = .shared) {
+    func removeSyncedProfile(id: UUID, library: StoryGenerationManager = .shared) throws {
         guard let profile = profiles.first(where: { $0.id == id }) else { return }
-        removeProfileAndData(profile, library: library)
+        guard removeProfileAndData(profile, library: library) else {
+            throw DeletionRefusal.storiesCouldNotBeDeleted
+        }
         Self.log.debug("Profile removed by account")
     }
 

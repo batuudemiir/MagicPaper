@@ -180,6 +180,11 @@ Bu dosya, MagicPaper Kids demo canvas'ının hafızası. Kaynak koddaki CLAUDE.m
 
 ## Değişiklik günlüğü
 
+### 2026-11-28 · codex/design-system-catalog · Masal silme hataları
+
+- Masal kaydı silinemediğinde kitaplık öğesi ve ilişkili dosyalar korunuyor. Profil ve hesap eşitleme akışları silme hatasını başarı olarak işaretlemiyor.
+- Kitaplıkta başarısız silme ve yeniden deneme için regresyon testi eklendi. Cihaz hedefinde uygulama ve test hedefleri derlendi. iOS 27 simülatör çalışma zamanı kullanılamadığından test çalıştırılmadı.
+
 ### 2026-11-28 · codex/story-map-main@90fc8929 · Masal Haritam illüstrasyonları
 
 - 36 katalog kaydı 35 guaj illüstrasyonla eşleşti. Gidilmemiş yerler ilk masaldan önce soluk çizimleriyle gösterilir.
