@@ -125,6 +125,16 @@ final class LibraryShelfModelTests: XCTestCase {
         XCTAssertEqual(model.continueItems().map(\.title), ["B"], "varsayılan: tek kart")
     }
 
+    func testStoryOpenedOnFirstPageCanResumeAtZeroPercent() {
+        var opened = Self.story("Açılan", mode: "bedtime", pages: 4)
+        opened.lastReadPage = 0
+        let unopened = Self.story("Yeni", mode: "bedtime", pages: 4)
+        let model = Self.model([opened, unopened])
+
+        XCTAssertEqual(model.continueItems().map(\.id), [opened.id])
+        XCTAssertEqual(model.continueItems().first?.progress, 0)
+    }
+
     // MARK: Arama
 
     func testSearchMatchesTitleModeAndWorldWithTurkishFolding() {

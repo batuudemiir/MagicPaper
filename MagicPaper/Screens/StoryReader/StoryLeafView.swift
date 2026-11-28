@@ -30,7 +30,8 @@ struct StoryLeafView: View {
         switch leaf {
         case .cover:
             StoryCover(story: model.story, theme: theme,
-                       listens: app.readerShouldSpeak(settings: settings)) { listen in
+                       listens: app.readerShouldSpeak(settings: settings),
+                       readingDuration: story.mpReadingDurationLabel) { listen in
                 MPHaptics.selection()
                 app.readerVoiceChoice = listen
                 // Ayarın kendisi değişmez: seçim bu okumaya ait.

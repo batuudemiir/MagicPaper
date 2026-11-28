@@ -80,8 +80,10 @@ final class ClassicsLibrary: ObservableObject {
     // MARK: - Başlık vitrini
 
     /// Günlük'ün en üstündeki kaydırılan vitrin (kural `ClassicsCatalog.headerSlides`).
-    func headerSlides(isBedtime: Bool) -> [ClassicHeaderSlide] {
-        catalog.headerSlides(today: todaysTale, inProgress: progress.inProgress().map(\.id), isBedtime: isBedtime)
+    func headerSlides(isBedtime: Bool, includesResume: Bool = true) -> [ClassicHeaderSlide] {
+        catalog.headerSlides(today: todaysTale,
+                             inProgress: includesResume ? progress.inProgress().map(\.id) : [],
+                             isBedtime: isBedtime)
     }
 
     // MARK: - Kaldığın yerden

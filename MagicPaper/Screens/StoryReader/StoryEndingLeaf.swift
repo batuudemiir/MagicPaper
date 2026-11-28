@@ -129,9 +129,12 @@ struct StoryEndingLeaf: View {
         return items
     }
 
-    private var question: String? { StoryTalkPrompts.questions(for: story).first }
+    private var question: String? {
+        guard settings.talkPrompts else { return nil }
+        return StoryTalkPrompts.questions(for: story).first
+    }
 
-    /// Sıra: 1 Ragi ve başlık, sonra her kazanılan, en son Ragi'nin sorusu.
+    /// Sıra: Ragi ve başlık, sonra her kazanılan.
     /// Rozet anı az önce titreşimi ve sesi verdiyse burada tekrar verilmez:
     /// eylem başına bir titreşim.
     private func celebrate(fanfare: Bool = true) async {
@@ -205,6 +208,15 @@ struct StoryEndingLeaf: View {
             // Faz 21: masalın tek gerçek bilgisi, yalnızca gündüz.
             if let fact = story.fact { factLeaf(fact) }
 
+            if let question, revealed > 0 {
+                VStack(spacing: MPSpacing.xs) {
+                    Text("Birlikte konuşalım").mpText(.cardTitle).foregroundStyle(theme.foreground)
+                    Text(question).mpText(.body).foregroundStyle(theme.muted)
+                }
+                .multilineTextAlignment(.center)
+                .accessibilityElement(children: .combine)
+            }
+
             if StoryColophon.hasDedication(story) { colophon }
 
             SeriesEndingSection(story: story, theme: theme, accent: accent)
@@ -224,16 +236,9 @@ struct StoryEndingLeaf: View {
         .padding(.bottom, MPSpacing.xl)
     }
 
-    /// Önce "Harika bir masaldı!", kazanılanlar bitince Ragi'nin sorusu (Birlikte konuşalım).
     private var bubble: some View {
-        let asks = revealed >= earned.count + 2 && question != nil
-        let text = asks ? question ?? "" : "Harika bir masaldı!"
-        return SpeechBubble(text: text, style: asks ? .supporting : .cardTitle)
-            .fixedSize(horizontal: false, vertical: true)
+        SpeechBubble(text: "Harika bir masaldı!", style: .cardTitle)
             .opacity(revealed > 0 ? 1 : 0)
-            .contentTransition(.opacity)
-            .animation(MP.M.gated(MP.M.base), value: asks)
-            .accessibilityLabel(asks ? "Birlikte konuşalım: \(text)" : text)
     }
 
     @ViewBuilder

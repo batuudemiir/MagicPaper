@@ -5,9 +5,8 @@
 // 166 ms'lik donmanın dersi).
 //
 // İki tür kitap: çocuğun kendi masalları ve Günlük'ten açtığı klasikler.
-// Tek, başlıksız dizi (karar 21 Ekim 2026; Apple Books, Kindle, Audible
-// gibi): varsayılan son okunan önde, istenirse yeni yazılan ya da ada göre.
-// Her kitap bir kez görünür; ne zaman okunduğu kapağın altında yazar
+// Varsayılan görünümde kitaplar okuma durumuna göre gruplanır. Arama, süzgeç
+// ve alternatif sıralamalar tek dizi kullanır. Ne zaman okunduğu kapağın altında yazar
 // ("Dün · 4 dk"). Mod raf değil, süzgeç ve kapaktaki işarettir.
 
 import Foundation
@@ -48,7 +47,9 @@ struct LibraryItem: Identifiable, Equatable {
         return progress >= 0.5 ? "Yarısından çoğu okundu" : "Okumaya başladın"
     }
 
-    var isPartlyRead: Bool { progress > 0 && progress < 1 }
+    var canResumeFromFirstPage = false
+
+    var isPartlyRead: Bool { (progress > 0 || canResumeFromFirstPage) && progress < 1 }
 
     /// Tek rozet yeri: yarım → bölüm → favori.
     var badge: MPBookCover.Badge? {
@@ -84,7 +85,7 @@ struct LibraryItem: Identifiable, Equatable {
 
     static func == (lhs: LibraryItem, rhs: LibraryItem) -> Bool {
         lhs.id == rhs.id && lhs.progress == rhs.progress && lhs.isFavorite == rhs.isFavorite
-            && lhs.page?.current == rhs.page?.current
+            && lhs.page?.current == rhs.page?.current && lhs.canResumeFromFirstPage == rhs.canResumeFromFirstPage
             && lhs.title == rhs.title && lhs.episode?.number == rhs.episode?.number
             && lhs.lastActivity == rhs.lastActivity && lhs.art == rhs.art && lhs.when == rhs.when
     }
@@ -232,7 +233,8 @@ extension LibraryShelfModel {
                                art: art(story),
                                searchText: fold(words.compactMap { $0 }.joined(separator: " ")),
                                page: story.pages.isEmpty ? nil
-                                   : (min((story.lastReadPage ?? 0) + 1, story.pages.count), story.pages.count))
+                                   : (min((story.lastReadPage ?? 0) + 1, story.pages.count), story.pages.count),
+                               canResumeFromFirstPage: MPContinueReading.isResumable(story))
         }
         list += classics.map { entry in
             let tale = entry.tale

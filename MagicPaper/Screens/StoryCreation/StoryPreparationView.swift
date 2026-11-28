@@ -155,6 +155,12 @@ struct StoryPreparationView: View {
     private var actions: some View {
         if isDone {
             VStack(spacing: MPSpacing.xxs) {
+                if let story {
+                    Text(story.mpReadingDurationLabel)
+                        .mpText(.footnote)
+                        .foregroundStyle(MPColor.textSecondary)
+                        .multilineTextAlignment(.center)
+                }
                 MPButton(title: "Masalı oku", systemImage: "book", fullWidth: true, action: onRead)
                 MPButton(title: "Sonra oku", kind: .ghost, action: onCancel)
             }

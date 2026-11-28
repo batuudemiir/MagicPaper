@@ -62,6 +62,7 @@ struct StoryCover: View {
     /// "Kim okusun?" (vizyon planı düzen 9, Nosy Crow deseni): okuyucunun
     /// kapağında, ayarlarda değil. `nil` ise seçim gösterilmez (yaratma akışı).
     var listens: Bool? = nil
+    var readingDuration: String? = nil
     var onChooseListening: (Bool) -> Void = { _ in }
 
     var body: some View {
@@ -124,7 +125,8 @@ struct StoryCover: View {
 
     /// Kimin için yazıldığı; Günlük masalları kimse için yazılmadı (ad boş).
     private var footer: String {
-        childName.isEmpty ? "\(pageCount) sayfa" : "\(childName) için · \(pageCount) sayfa"
+        let pages = childName.isEmpty ? "\(pageCount) sayfa" : "\(childName) için · \(pageCount) sayfa"
+        return readingDuration.map { "\(pages) · \($0)" } ?? pages
     }
 
     /// Original kapakları asset kataloğunda değil, cihazda (`OriginalCovers`).
@@ -170,7 +172,7 @@ struct StoryCover: View {
 
 extension StoryCover {
     /// Okuyucunun kapak yaprağı.
-    init(story: ReaderStory, theme: MP.ReadTheme, listens: Bool? = nil,
+    init(story: ReaderStory, theme: MP.ReadTheme, listens: Bool? = nil, readingDuration: String? = nil,
          onChooseListening: @escaping (Bool) -> Void = { _ in }) {
         self.init(title: story.title,
                   childName: story.childName,
@@ -181,6 +183,7 @@ extension StoryCover {
                   mosaicCover: story.mosaicCover,
                   theme: theme,
                   listens: listens,
+                  readingDuration: readingDuration,
                   onChooseListening: onChooseListening)
     }
 

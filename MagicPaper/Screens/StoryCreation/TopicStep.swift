@@ -25,7 +25,8 @@ struct TopicStep: View {
     var body: some View {
         ScrollView(showsIndicators: false) {
             VStack(alignment: .leading, spacing: MPSpacing.xxl) {
-                CreationTitle(title: StoryCreationSteps.topicQuestion(for: mode))
+                CreationTitle(title: StoryCreationSteps.topicQuestion(for: mode),
+                              subtitle: "Seçtiğin konu masalda karşına çıkacak.")
 
                 LazyVGrid(columns: columns, spacing: MPSpacing.md) {
                     ForEach(topics) { topic in
