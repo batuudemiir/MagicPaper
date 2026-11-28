@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#fbf7ef" />
+    <meta
+      name="description"
+      content="Ragi ile masal dünyanı seç, hikâyenin kahramanı ol ve MagicPaper Originals kitaplarını birlikte oku."
+    />
+    <title>MagicPaper · Senin masal dünyan</title>
+    <link rel="icon" href="masal-assets/icon.webp" />
+    <link rel="preload" href="masal-assets/night.webp" as="image" />
+    <link
+      rel="preload"
+      href="masal-assets/baloo.woff"
+      as="font"
+      type="font/woff"
+      crossorigin
+    />
+    <link rel="stylesheet" href="masal-assets/site.css" />
+    <script defer src="masal-assets/originals.js"></script>
+    <script defer src="masal-assets/stories.js"></script>
+    <script defer src="masal-assets/site.js"></script>
+  </head>
+  <body>
+    <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <symbol id="book" viewBox="0 0 24 24">
+          <path
+            d="M12 6.7C9.3 4.9 6.2 4.5 2.5 5.4v13c3.8-.9 6.9-.4 9.5 1.5 2.6-1.9 5.7-2.4 9.5-1.5v-13c-3.7-.9-6.8-.5-9.5 1.3Zm0 0v13"
+          />
+        </symbol>
+        <symbol id="spark" viewBox="0 0 24 24">
+          <path
+            d="m10 4 1.8 5.6 5.2 2-5.2 2L10 19l-2-5.4-5-2 5-2L10 4Zm9-3 .9 2.8L22.5 5l-2.6 1.1L19 9l-1-2.9L15.5 5 18 3.8 19 1Z"
+          />
+        </symbol>
+        <symbol id="moon" viewBox="0 0 24 24">
+          <path d="M19.9 15.7A8.8 8.8 0 0 1 8.2 4a8.8 8.8 0 1 0 11.7 11.7Z" />
+        </symbol>
+        <symbol id="sun" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="4" />
+          <path
+            d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"
+          />
+        </symbol>
+        <symbol id="compass" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="9" />
+          <path d="m16.5 7.5-3 6-6 3 3-6Z" />
+        </symbol>
+        <symbol id="leaf" viewBox="0 0 24 24">
+          <path
+            d="M20 3c-1 4 2 11-5 15-4 2-8 0-9-4C4 6 14 8 20 3ZM4 21c2-5 5-8 10-10"
+          />
+        </symbol>
+        <symbol id="menu" viewBox="0 0 24 24">
+          <path d="M3 6h18M3 12h18M3 18h18" />
+        </symbol>
+        <symbol id="close" viewBox="0 0 24 24">
+          <path d="m5 5 14 14M19 5 5 19" />
+        </symbol>
+        <symbol id="soundoff" viewBox="0 0 24 24">
+          <path d="M8 5v14m8-14v14" />
+        </symbol>
+        <symbol id="play" viewBox="0 0 24 24">
+          <path d="m8 4 12 8-12 8Z" />
+        </symbol>
+      </defs>
+    </svg>
+    <a class="skip" href="#main">İçeriğe geç</a>
+    <header class="top">
+      <div class="wrap bar">
+        <a class="brand" href="#main" aria-label="MagicPaper ana sayfa"
+          ><span class="logo"
+            ><svg><use href="#book" /></svg><i>✦</i></span
+          >MagicPaper</a
+        >
+        <nav id="nav" aria-label="Ana menü">
+          <a href="#dunyalar">Masal dünyaları</a><a href="#kitaplik">Kitaplık</a
+          ><a href="#aileler">Aileler için</a>
+        </nav>
+        <div class="actions">
+          <button class="btn purple small" data-start>
+            <svg><use href="#spark" /></svg>Masalı dene</button
+          ><button
+            class="menu iconbtn"
+            aria-label="Menüyü aç"
+            aria-controls="nav"
+            aria-expanded="false"
+          >
+            <svg><use href="#menu" /></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+    <main id="main">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="vista" aria-hidden="true">
+          <div class="night"></div>
+          <div class="day"></div>
+        </div>
+        <div class="shade"></div>
+        <div class="fireflies" aria-hidden="true"></div>
+        <div class="wrap stage">
+          <div class="intro">
+            <p class="kicker light">
+              <span>✧</span> Kişiye özel çocuk masalları
+            </p>
+            <h1 id="hero-title">Bir varmış,<br /><em>sen varmışsın.</em></h1>
+            <p class="lead">
+              Bir orman, bir yıldız, bir de sen. Ragi ile bir dünya seç, kendi
+              masalının kahramanı ol.
+            </p>
+            <div class="hero-actions">
+              <button class="btn gold" data-start>
+                <svg><use href="#book" /></svg>Masala başla</button
+              ><a class="btn outline" href="#dunyalar">Dünyaları keşfet</a>
+            </div>
+          </div>
+          <div class="character">
+            <div class="halo"></div>
+            <img
+              src="masal-assets/ragi.webp"
+              width="650"
+              height="790"
+              alt="Ragi yıldızlı mor kitabından masal okuyor."
+              fetchpriority="high"
+            /><span class="glint g1">✦</span><span class="glint g2">✧</span
+            ><span class="glint g3">✦</span
+            ><span class="ragi-name">Ragi <span>✧</span></span>
+          </div>
+          <div class="scene-controls">
+            <button
+              class="scene-toggle"
+              id="scene"
+              aria-pressed="false"
+              aria-label="Gündüz manzarası"
+            >
+              <svg><use href="#sun" /></svg><span>Gündüzü gör</span></button
+            ><button
+              class="scene-toggle pause"
+              id="motion"
+              aria-pressed="false"
+              aria-label="Animasyonları duraklat"
+            >
+              <svg><use href="#soundoff" /></svg>
+            </button>
+          </div>
+        </div>
+      </section>
+      <section
+        class="section wrap worlds"
+        id="dunyalar"
+        aria-labelledby="world-title"
+      >
+        <div class="section-heading">
+          <p class="kicker"><span>✦</span> Masal dünyaları</p>
+          <h2 id="world-title">Bugün nereye gidelim?</h2>
+          <p>Bir dünya seç. Masalın oradan başlasın.</p>
+        </div>
+        <div class="world-grid">
+          <button class="world forest" data-mode="adventure">
+            <img src="masal-assets/forest.webp" alt="" loading="lazy" /><span
+              class="world-info"
+              ><span class="world-icon"
+                ><svg><use href="#compass" /></svg></span
+              ><strong>Maceraya çıkalım</strong
+              ><span>Patikanın sonunu birlikte bul.</span></span
+            >
+          </button>
+          <button class="world ocean" data-mode="learning">
+            <img src="masal-assets/coral_sea.webp" alt="" loading="lazy" /><span
+              class="world-info"
+              ><span class="world-icon"
+                ><svg><use href="#leaf" /></svg></span
+              ><strong>Yeni şeyler öğrenelim</strong
+              ><span>Bir sorunun peşine düş.</span></span
+            >
+          </button>
+          <button class="world garden" data-mode="bedtime">
+            <img
+              src="masal-assets/night_garden.webp"
+              alt=""
+              loading="lazy"
+            /><span class="world-info"
+              ><span class="world-icon"
+                ><svg><use href="#moon" /></svg></span
+              ><strong>Uyku öncesi</strong
+              ><span>Günü yumuşak bir masalla kapat.</span></span
+            >
+          </button>
+        </div>
+      </section>
+      <section class="library" id="kitaplik" aria-labelledby="library-title">
+        <div class="wrap">
+          <div class="section-heading">
+            <p class="kicker"><span>✦</span> MagicPaper Originals</p>
+            <h2 id="library-title">Kitaplıktan bir masal aç.</h2>
+            <p>
+              Minik ve arkadaşlarıyla tanış. Kapaklara dokunup resimli masalları
+              birlikte okuyabilirsiniz.
+            </p>
+          </div>
+          <div class="shelf" id="shelf"></div>
+        </div>
+      </section>
+      <section
+        class="wrap families"
+        id="aileler"
+        aria-labelledby="family-title"
+      >
+        <div>
+          <p class="kicker"><span>✦</span> Aileler için</p>
+          <h2 id="family-title">Birlikte okurken</h2>
+          <p>Masal vaktini çocuğunuzun ritmine uydurun.</p>
+        </div>
+        <div class="faq">
+          <details open>
+            <summary>Hangi yaşlar için?</summary>
+            <p>
+              MagicPaper, 3–10 yaş için dört yaş aralığı kullanır. Uygulamada
+              masalın uzunluğu çocuğun yaşına, anlatım tonu seçtiğiniz moda göre
+              belirlenir.
+            </p>
+          </details>
+          <details>
+            <summary>Çocuğum masala nasıl katılır?</summary>
+            <p>
+              Uygulamada bir dünya ve masal arkadaşları seçebilirsiniz. Buradaki
+              kısa örnekte kahramana bir takma ad verip üç sayfalık masalı
+              birlikte okuyabilirsiniz. Yazdığınız ad bu sekmede kalır.
+            </p>
+          </details>
+          <details>
+            <summary>Uyku öncesi nasıl okuyabiliriz?</summary>
+            <p>
+              “Uyku öncesi” dünyasını seçin. Sayfaları kendi hızınızda çevirin.
+              Açılış sahnesindeki duraklatma düğmesiyle hareketleri de
+              durdurabilirsiniz.
+            </p>
+          </details>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="wrap">
+        <a class="brand" href="#main"
+          ><span aria-hidden="true">✦</span> MagicPaper</a
+        ><span>Birlikte okunan masallar.</span>
+      </div>
+    </footer>
+    <dialog id="reader" aria-labelledby="dialog-title">
+      <div class="dialog-bar">
+        <span class="dialog-brand"
+          ><svg><use href="#book" /></svg> MagicPaper</span
+        ><button class="iconbtn" id="exit" aria-label="Pencereyi kapat">
+          <svg><use href="#close" /></svg>
+        </button>
+      </div>
+      <div id="panel"></div>
+    </dialog>
+  </body>
+</html>

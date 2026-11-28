@@ -196,6 +196,12 @@ Bu dosya, MagicPaper Kids demo canvas'ının hafızası. Kaynak koddaki CLAUDE.m
 
 ## Değişiklik günlüğü
 
+### 2026-11-28 · codex/design-system-catalog · Etkileşimli MagicPaper web sitesi
+
+- Hosting ana sayfasında Ragi ile hareketli gündüz/gece manzarası, üç dünyada takma ad ve arkadaş seçilen kısa masallar ve üç Originals kitabının resimli okuyucusu eklendi. Mevcut paylaşım ve davet sayfaları korundu.
+- JavaScript akış kontrolleri, kaynak bağlantıları ve 23 Originals sayfasının metin/görsel eşleşmesi doğrulandı. Tarayıcıda görsel kontrol yapılamadı. Yayın sunucusunun adresi çözümlenemedi.
+- Etkilenen dosyalar: `hosting/public/index.html`, `hosting/public/masal-assets/`.
+
 ### 2026-11-28 · codex/design-system-catalog · Yeni masal kaydetme hatası
 
 - Yeni masal, kitaplık kaydı tamamlanınca yayımlanıyor. Kayıt hatasında uygulama tekrar deneme mesajı gösteriyor ve masal hakkı tüketilmiyor.
