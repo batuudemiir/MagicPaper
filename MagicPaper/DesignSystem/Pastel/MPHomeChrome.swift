@@ -292,18 +292,25 @@ struct HomeHeroCard: View {
     /// Ana sayfada sahne sayfanın tepesinde (`HomeHeaderScene`, 19 Kasım 2026):
     /// kart sahnesiz, ekranın tek Ragi'si başlıkta kalır.
     var showsScene: Bool = true
+    var storyCover: MPBookCover.Art? = nil
+    var eyebrowOverride: String? = nil
+    var buttonTitleOverride: String? = nil
     let onPrimary: () -> Void
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
             if showsScene { scene }
             VStack(alignment: .leading, spacing: MPSpacing.xxs) {
-                Text(eyebrow).mpText(.footnote).fontWeight(.bold).foregroundStyle(MPColor.actionPrimary)
+                if let storyCover {
+                    MPBookCover(art: storyCover, width: Self.coverSize.width)
+                        .accessibilityHidden(true)
+                }
+                Text(eyebrowOverride ?? eyebrow).mpText(.footnote).fontWeight(.bold).foregroundStyle(MPColor.actionPrimary)
                 Text(title).mpText(.section).foregroundStyle(MPColor.textPrimary)
                     .fixedSize(horizontal: false, vertical: true)
                 Text(sub).mpText(.footnote).foregroundStyle(MPColor.textSecondary)
                     .fixedSize(horizontal: false, vertical: true)
-                MPButton(title: buttonTitle, systemImage: buttonIcon, size: .hero, fullWidth: true, action: onPrimary)
+                MPButton(title: buttonTitleOverride ?? buttonTitle, systemImage: buttonIcon, size: .hero, fullWidth: true, action: onPrimary)
                     .padding(.top, MPSpacing.sm)
             }
             .padding(MPSpacing.lg)

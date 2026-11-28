@@ -19,8 +19,8 @@ final class LockedCopyTests: XCTestCase {
         }
     }
 
-    /// Günün masalı yazıldıysa yarına bakılır, saate değil.
-    func testTheDailyLimitLooksToTomorrow() {
-        XCTAssertTrue(MPLockedCopy(.unlimitedTextStories).message.hasPrefix("Yarın"))
+    func testTheFreeStoryLimitPointsToLibraryWithoutPromisingTomorrow() {
+        XCTAssertFalse(MPLockedCopy(.unlimitedTextStories).message.contains("Yarın"))
+        XCTAssertTrue(MPLockedCopy(.unlimitedTextStories).message.contains("kitaplıktaki masallar"))
     }
 }

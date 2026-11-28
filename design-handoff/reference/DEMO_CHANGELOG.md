@@ -202,6 +202,13 @@ Bu dosya, MagicPaper Kids demo canvas'ının hafızası. Kaynak koddaki CLAUDE.m
 
 ## Değişiklik günlüğü
 
+### 2026-11-29 · codex/design-system-catalog · İlk masal ve ebeveyn kısayolları
+
+- İlk masal kapakta seçim bekler. Ertelenirse Kitaplık bildirimi görünür, masal tamamlanana kadar Ana sayfa kapağına ve okuma konumuna doğrudan bağlanır.
+- İlk yazma akışı açılana kadar çubukta “Masal yaz” görünür. Yazma adımları ücretsiz hakkı gösterir. Ebeveyn odası bekleme süresini gösterir ve henüz okuma olmayan haftada Masal güvenliği ile Ayarlar'ı öne alır.
+- Etkilenen alanlar: Onboarding, Ana sayfa, sekme çubuğu, yazma akışı, ebeveyn özeti, aile verisi temizliği ve kilit metni testi.
+- Swift sözdizimi ve git farkı kontrol edildi. Xcode testleri CoreSimulator erişimi ve paket indirme sorunları nedeniyle çalışmadı.
+
 ### 2026-11-28 · codex/design-system-catalog · Ebeveyn ve yatırımcı açılış sayfası
 
 - Açılır kitap çizimi, etkileşimli sahne noktaları, gerçek iPhone ekranlarıyla ürün turu, yatırımcı bölümü ve uygulamayı açan düğme/QR eklendi. Mağaza erişimi için ekibin mevcut e-posta adresi kullanılıyor.

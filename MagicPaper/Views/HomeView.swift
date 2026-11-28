@@ -32,6 +32,7 @@ struct HomeView: View {
     /// Rozet planı R4: yeni rozet ya da kat, selamın üst satırında bir kez.
     @ObservedObject private var badgeNews = MPBadgeNews.shared
     @StateObject private var streak = MPStreak.shared
+    @AppStorage(FirstRunView.firstStoryIDKey) private var firstStoryID = ""
 
     var body: some View {
         // Sahne saat çubuğunun altına uzanır (19 Kasım 2026): kaydırma üst güvenli
@@ -83,9 +84,24 @@ struct HomeView: View {
             }
 
             VStack(alignment: .leading, spacing: MPSpacing.xxxl) {
-                HomeHeroCard(state: tonightState, isNight: isNight, cover: tonightCover,
-                             showsScene: false, onPrimary: tonightAction)
-                    .homeEntrance(0)
+                Group {
+                    if let firstStory {
+                        let started = firstStory.lastReadPage != nil || firstStory.lastReadAt != nil
+                        HomeHeroCard(
+                            state: .unread(title: firstStory.title, meta: "Kitaplık’ta kayıtlı"),
+                            showsScene: false,
+                            storyCover: LibraryShelfModel.coverArt(firstStory),
+                            eyebrowOverride: "İlk masalımız",
+                            buttonTitleOverride: started ? "Kaldığımız yerden devam" : "İlk masalımızı okuyalım"
+                        ) {
+                            app.read(firstStory, fromStart: !started)
+                        }
+                    } else {
+                        HomeHeroCard(state: tonightState, isNight: isNight, cover: tonightCover,
+                                     showsScene: false, onPrimary: tonightAction)
+                    }
+                }
+                .homeEntrance(0)
 
                 // Modlar kartın hemen altında, kıvrımın üstünde (Faz 7): seri kartı
                 // onları aşağı itiyordu.
@@ -154,6 +170,11 @@ struct HomeView: View {
     /// Kural `MPTonight`'ta (SCREENS.md 11): widget ve Siri de aynı masalı
     /// seçer. Görünüm yalnızca metne çevirir.
     private var tonight: MPTonightSource.Resolved { MPTonightSource.current(settings: settings) }
+
+    private var firstStory: Story? {
+        guard let id = UUID(uuidString: firstStoryID), let child = profileManager.currentProfile else { return nil }
+        return storyManager.stories.first { $0.id == id && $0.belongs(to: child) && !$0.isFinished }
+    }
 
     private var tonightState: TonightState {
         switch tonight.tonight() {

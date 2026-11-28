@@ -29,6 +29,8 @@ struct ContentView: View {
     @State private var firstRun: FirstRunName?
     /// İlk masal hazırsa, kapak kapandıktan sonra okunur.
     @State private var firstStory: Story?
+    @State private var savedFirstStoryForLater = false
+    @AppStorage("mp_hasOpenedStoryCreation") private var hasOpenedStoryCreation = false
 
     var body: some View {
         content
@@ -176,16 +178,25 @@ struct ContentView: View {
                 ParentalGateView(kind: app.router.gateIsRoomEntry ? .hold : .quiz,
                                  onSuccess: { app.router.gateSucceeded() }, onCancel: { app.router.showGate = false })
             }
+            .onChange(of: app.showStoryCreation) { _, isOpen in
+                if isOpen { hasOpenedStoryCreation = true }
+            }
             .fullScreenCover(item: $firstRun, onDismiss: {
                 if let story = firstStory {
                     firstStory = nil
                     app.read(story, fromStart: true)
+                } else if savedFirstStoryForLater {
+                    savedFirstStoryForLater = false
+                    app.showToast("İlk masalın Kitaplık’a kaydedildi.", symbol: "book")
                 }
             }) { run in
-                FirstRunView(childName: run.name) { story in
+                FirstRunView(childName: run.name, onFinish: { story in
                     firstStory = story
                     firstRun = nil
-                }
+                }, onSaveForLater: {
+                    savedFirstStoryForLater = true
+                    firstRun = nil
+                })
             }
             .fullScreenCover(isPresented: $app.router.showProfileAdd) {
                 ProfileCreationView(mode: .addAnother) { name in
@@ -250,7 +261,8 @@ struct ContentView: View {
                     createFromBar = true
                     app.startStoryCreation()
                 },
-                zoom: createZoom
+                zoom: createZoom,
+                showsCreateLabel: !hasOpenedStoryCreation
             )
         }
     }

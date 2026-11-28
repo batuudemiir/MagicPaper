@@ -31,6 +31,7 @@ struct ParentOverviewView: View {
                     .task { await askForReviewIfDue() }
 
                 if profileManager.profiles.count > 1 { childPicker }
+                if readThisWeek == 0 { moreSection }
                 // Sayılardan önce tek cümle (Faz 7).
                 Text(ParentInsight.sentence(stories: readThisWeek, minutes: streak.minutesThisWeek,
                                             streak: streak.currentStreak))
@@ -41,7 +42,7 @@ struct ParentOverviewView: View {
                 if !recentStories.isEmpty { recentSection }
                 ParentReadingRules()
                 subscriptionSection
-                moreSection
+                if readThisWeek > 0 { moreSection }
             }
             .padding(.horizontal, MPSpacing.screenH)
             .padding(.top, MPSpacing.lg)
@@ -236,6 +237,12 @@ struct ParentOverviewView: View {
     private var subscriptionSection: some View {
         VStack(alignment: .leading, spacing: MPSpacing.md) {
             MPSectionHeader(title: "Abonelik", area: .parent)
+            if case .denied(.waitingForFreeStory(let hours)) =
+                LiveEntitlementService.shared.evaluate(.unlimitedTextStories) {
+                Text("Bir sonraki ücretsiz masal hakkı yaklaşık \(hours) saat içinde açılır.")
+                    .mpText(.footnote)
+                    .foregroundStyle(MPColor.textSecondary)
+            }
             MPCard(area: .parent) {
                 HStack(spacing: MPSpacing.md) {
                     MPIconTile(systemImage: "crown", tone: .yellow, size: 48)
