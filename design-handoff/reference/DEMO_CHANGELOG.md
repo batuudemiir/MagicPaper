@@ -1,3 +1,11 @@
+## 28 Kasım 2026 · codex/design-system-catalog@8573f7f8 · UX metinleri ve kullanılabilirlik protokolü
+
+- Boş Kitaplık metni, görünen “İlk masalını yaz” düğmesiyle eşleşecek şekilde düzeltildi; klasiklerin Masallar sekmesinde olduğu açıklandı.
+- Tek abonelik seçeneğindeki temelsiz “En çok seçilen” rozeti kaldırıldı.
+- Masallar vitrini, onboarding, devam etme, fiyat bulma ve ebeveyn alanı için 8 ailelik pilot oturum protokolü eklendi. Oturumlar henüz yapılmadı.
+- Test ve simülatör çalıştırılmadı.
+- Etkilenen dosyalar: `MagicPaper/Views/LibraryView.swift`, `MagicPaper/Screens/PaywallView.swift`, `docs/research/UX_KULLANILABILIRLIK_OTURUMU_2026-11-28.md`.
+
 ## 27 Kasım 2026 — V4 en yaygın nesneler: 20 görsellik paket
 
 - 90 kitap/720 sayfada isim biçimi filtresiyle nesne yaygınlığı çıkarıldı; dalmak/dal, yuvarlanmak/yuva ve taşımak/taş gibi otomatik etiket hataları sıralamada kullanılmadı. Bu sözcüksel öncelik hesabı gerçek motor olasılığı veya sahnede varlık/yayın onayı değildir.

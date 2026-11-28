@@ -157,7 +157,7 @@ struct PaywallView: View {
                 .padding(.bottom, MPSpacing.sm)
             // Tek plan, adı MagicPaper Premium (karar: Batuhan 20 Kasım 2026).
             // Yenileme metni App Store 3.1.2 için (İrem, 19 Kasım).
-            planCard(.premium, name: "MagicPaper Premium", recommended: true)
+            planCard(.premium, name: "MagicPaper Premium")
             Text(renewalNote)
                 .mpText(.footnote).fontWeight(.regular)
                 .foregroundStyle(MPColor.textSecondary)
@@ -168,8 +168,7 @@ struct PaywallView: View {
         .transition(.opacity)
     }
 
-    private func planCard(_ tier: SubscriptionManager.SubscriptionTier, name: String,
-                          recommended: Bool) -> some View {
+    private func planCard(_ tier: SubscriptionManager.SubscriptionTier, name: String) -> some View {
         let selected = selectedTier == tier
         return Button { selectedTier = tier } label: {
             HStack(alignment: .center, spacing: MPSpacing.md) {
@@ -189,20 +188,9 @@ struct PaywallView: View {
                 }
             }
             .padding(MPSpacing.lg)
-            .padding(.top, recommended ? MPSpacing.xs : 0)
             .background(MPColor.backgroundSurface, in: RoundedRectangle(cornerRadius: MPRadius.card, style: .continuous))
             .overlay(RoundedRectangle(cornerRadius: MPRadius.card, style: .continuous)
                 .strokeBorder(selected ? MPColor.actionPrimary : MPColor.borderKid, lineWidth: selected ? 3 : 1.5))
-            .overlay(alignment: .topLeading) {
-                if recommended {
-                    Text("En çok seçilen").mpText(.footnote)
-                        .foregroundStyle(MPColor.textPrimary)
-                        .padding(.horizontal, MPSpacing.md)
-                        .padding(.vertical, MPSpacing.xxs)
-                        .background(MPColor.brandStar, in: Capsule())
-                        .offset(x: MPSpacing.lg, y: -12)
-                }
-            }
         }
         .buttonStyle(MPPressStyle())
         .accessibilityElement(children: .combine)

@@ -248,7 +248,7 @@ struct LibraryView: View {
     private var emptyLibrary: some View {
         VStack(spacing: MPSpacing.lg) {
             MPStateView(mascot: .reading, tone: .lav, title: "Kitaplığın henüz boş",
-                        message: "İlk masalını yaz ya da Masallar'dan bir klasik aç. Okuduğun masallar burada durur.") {
+                        message: "İlk masalını yaz. Okuduğun masallar burada birikir; klasikler Masallar sekmesinde.") {
                 MPButton(title: "İlk masalını yaz", systemImage: "wand.and.sparkles") {
                     app.startStoryCreation()
                 }
