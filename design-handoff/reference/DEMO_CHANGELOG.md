@@ -1,3 +1,10 @@
+### 2026-11-28 · codex/design-system-catalog@8548e2ff · Ana sayfa UX görselleri
+
+- Mevcut uygulama sahneleri, Ragi illüstrasyonları, tasarım renkleri ve gezinmesiyle ana sayfanın üç durum görselleştirmesi hazırlandı: yeni akşam önerisi, kaldığın yerden devam ve uyku saati.
+- Okuma CTA'sı ilk sırada; yazma modları ayrı ikincil bölümde. Araştırma kaynakları ve tasarım kararları HTML sunumuna eklendi.
+- Ürün kodu değişmedi. PNG ölçüsü ve dosyalar doğrulandı; kullanıcı testi, build ve simülatör çalıştırılmadı.
+- Etkilenen dosyalar: `design-handoff/proposals/2026-11-28-ana-sayfa-ux-gorsellestirmeleri/ana-sayfa-ux-gorselleri.png`, `design-handoff/proposals/2026-11-28-ana-sayfa-ux-gorsellestirmeleri/index.html`.
+
 ## 28 Kasım 2026 · codex/design-system-catalog@c0924e02 · Tek Premium planını bilgi kartı yap
 
 - Paywall’daki tek Premium seçeneği artık tıklanabilir/radyo görünümlü değil; fiyat ve plan bilgisi statik kartta gösteriliyor. Aylık/yıllık seçimi ayrı denetimde kaldı.
