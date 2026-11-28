@@ -180,6 +180,11 @@ Bu dosya, MagicPaper Kids demo canvas'ının hafızası. Kaynak koddaki CLAUDE.m
 
 ## Değişiklik günlüğü
 
+### 2026-11-29 · main@8c2b7703 · Ebeveyn UX entegrasyonu
+
+- İlk masal, Kitaplık, gündüz sohbet sorusu, ortalama okuma süresi ve onboarding karşılaştırması main'e alındı. Güncel ana sayfa beslemesi, çocuk alanındaki satış sınırları ve ses ayarları korundu.
+- Swift sözdizimi, değişiklik farkı, altı onboarding senaryosu, okuma süresi ve ilk sayfadan devam kontrolleri geçti. StoryEngine yaş bandı grubu 6/6 geçti. iOS testleri CoreSimulator ve Xcode önbellek erişimi nedeniyle başlayamadı.
+
 ### 2026-11-29 · codex/design-system-catalog · Okuma sürekliliği ve onboarding karşılaştırması
 
 - Masallar keşfe odaklanır. Kitaplık yazılan, devam eden ve biten kitapları gruplar. İlk sayfasında bırakılan masal da kaldığı yerden açılır.
