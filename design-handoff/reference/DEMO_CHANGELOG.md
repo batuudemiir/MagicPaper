@@ -180,6 +180,12 @@ Bu dosya, MagicPaper Kids demo canvas'ının hafızası. Kaynak koddaki CLAUDE.m
 
 ## Değişiklik günlüğü
 
+### 2026-11-29 · codex/p56-wave-runtime · L5 nesne sürekliliği
+
+- L5 denetimine bir nesnenin kümeden ayrılması ve önceki grubuna ya da ortak yığına dönmesi eklendi. Eksik kümede toplu gözlem ve sınıflandırma reddediliyor.
+- StoryEngine test derlemesi ve altı L5 XCTest geçti. Paket entegrasyonu ve simülatör koşusu yapılmadı.
+- Etkilenen dosyalar `P56Regrouping.swift` ve `P56RegroupingTests.swift`.
+
 ### 2026-11-29 · codex/p56-wave-runtime · P56 iki dalga preflight ve L5 adayları
 
 - Çalışma main@27a50959 tabanlı ayrı dala taşındı. İki dalganın 180 aday kitabı, 1.440 sayfa kaynağı ve olay kapsamı denetlendi.

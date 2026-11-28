@@ -76,6 +76,36 @@ final class P56RegroupingTests: XCTestCase {
             reviewedSHA256: P56Digest.sha256(bytes), annotations: annotations)
     }
 
+    func testOwlMustReturnTheLeafBeforeTheWholeCollectionIsRegrouped() throws {
+        var state = P56Regrouping()
+        try state.apply(.introduce(collection: "leaves"))
+        try state.apply(.childSorts(collection: "leaves", by: "color"))
+        try state.apply(.itemRemoved(collection: "leaves", item: "owl-leaf"))
+
+        XCTAssertThrowsError(try state.apply(.childObservesGroups(collection: "leaves", by: "color"))) { error in
+            XCTAssertEqual(error as? P56Regrouping.InvalidTransition, .incompleteCollection)
+        }
+        XCTAssertThrowsError(try state.apply(.childSorts(collection: "leaves", by: "edge")))
+
+        try state.apply(.itemReturned(collection: "leaves", item: "owl-leaf", toOriginalGroup: true))
+        try state.apply(.childObservesGroups(collection: "leaves", by: "color"))
+        try state.apply(.childSorts(collection: "leaves", by: "edge"))
+        try state.apply(.childComparesClassifications(collection: "leaves"))
+        XCTAssertTrue(state.childComparedClassifications)
+    }
+
+    func testReturningToThePileDoesNotRestoreAGroup() throws {
+        var state = P56Regrouping()
+        try state.apply(.introduce(collection: "cones"))
+        try state.apply(.childSorts(collection: "cones", by: "size"))
+        try state.apply(.itemRemoved(collection: "cones", item: "small-cone"))
+        try state.apply(.itemReturned(collection: "cones", item: "small-cone", toOriginalGroup: false))
+
+        XCTAssertThrowsError(try state.apply(.childObservesGroups(collection: "cones", by: "size"))) { error in
+            XCTAssertEqual(error as? P56Regrouping.InvalidTransition, .inactiveClassification)
+        }
+    }
+
     func testSortingTheSameWayTwiceDoesNotEstablishAnotherClassification() throws {
         var state = P56Regrouping()
         try state.apply(.introduce(collection: "leaves"))

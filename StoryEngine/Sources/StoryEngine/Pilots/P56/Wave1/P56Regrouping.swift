@@ -6,6 +6,8 @@ struct P56Regrouping {
         case introduce(collection: String)
         case childSorts(collection: String, by: String)
         case groupsMixed(collection: String)
+        case itemRemoved(collection: String, item: String)
+        case itemReturned(collection: String, item: String, toOriginalGroup: Bool)
         case childObservesGroups(collection: String, by: String)
         case childComparesClassifications(collection: String)
     }
@@ -17,11 +19,16 @@ struct P56Regrouping {
         case emptyCriterion
         case inactiveClassification
         case noSecondClassification
+        case incompleteCollection
+        case invalidItem
+        case itemAlreadyRemoved
+        case itemNotRemoved
     }
 
     private var collection: String?
     private var activeCriterion: String?
     private var sortedCriteria: Set<String> = []
+    private var removedItems: Set<String> = []
 
     private(set) var childComparedClassifications = false
 
@@ -33,21 +40,36 @@ struct P56Regrouping {
             collection = id
         case .childSorts(let id, let criterion):
             try requireCollection(id)
+            try requireCompleteCollection()
             guard !criterion.isEmpty else { throw InvalidTransition.emptyCriterion }
             activeCriterion = criterion
             sortedCriteria.insert(criterion)
         case .groupsMixed(let id):
             try requireCollection(id)
             activeCriterion = nil
+        case .itemRemoved(let id, let item):
+            try requireCollection(id)
+            guard !item.isEmpty else { throw InvalidTransition.invalidItem }
+            guard removedItems.insert(item).inserted else { throw InvalidTransition.itemAlreadyRemoved }
+        case .itemReturned(let id, let item, let toOriginalGroup):
+            try requireCollection(id)
+            guard removedItems.remove(item) != nil else { throw InvalidTransition.itemNotRemoved }
+            if !toOriginalGroup { activeCriterion = nil }
         case .childObservesGroups(let id, let criterion):
             try requireCollection(id)
+            try requireCompleteCollection()
             guard activeCriterion == criterion else { throw InvalidTransition.inactiveClassification }
         case .childComparesClassifications(let id):
             try requireCollection(id)
+            try requireCompleteCollection()
             guard activeCriterion != nil else { throw InvalidTransition.inactiveClassification }
             guard sortedCriteria.count >= 2 else { throw InvalidTransition.noSecondClassification }
             childComparedClassifications = true
         }
+    }
+
+    private func requireCompleteCollection() throws {
+        guard removedItems.isEmpty else { throw InvalidTransition.incompleteCollection }
     }
 
     private func requireCollection(_ id: String) throws {
