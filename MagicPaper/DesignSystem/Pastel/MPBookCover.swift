@@ -58,9 +58,8 @@ struct MPBookCover: View {
         switch art {
         case let .image(name, focus):
             ClassicCoverImage(asset: name, focus: focus, seed: name)
-        case let .title(title, tone, modeSymbol, worldSymbol):
-            TitleCoverFace(title: title, tone: tone, modeSymbol: modeSymbol,
-                           worldSymbol: worldSymbol, width: width)
+        case let .title(title, tone, _, _):
+            TitleCoverFace(title: title, tone: tone, width: width)
         }
     }
 
@@ -121,53 +120,24 @@ extension MPWorldTone {
     }
 }
 
-/// Başlık kapağının yüzü. Dar kapakta (Kaldığın yerden kartı) ad yazılmaz,
-/// yanında zaten yazıyor; yalnızca dünya simgesi büyür.
+/// Kâğıt dokusu ve masal başlığı, dar kartlarda da aynı düzeni kullanır.
 private struct TitleCoverFace: View {
     let title: String
     let tone: MPWorldTone
-    let modeSymbol: String?
-    let worldSymbol: String
     let width: CGFloat
-
-    private var compact: Bool { width < 90 }
 
     var body: some View {
         ZStack {
             tone.soft
             Image(uiImage: ReaderGrain.tile).resizable(resizingMode: .tile)
                 .opacity(0.06).blendMode(.multiply)
-            if compact {
-                MPIcon(worldSymbol, size: width * 0.4, weight: .semibold)
-                    .foregroundStyle(tone.coverTitle.opacity(0.8))
-            } else {
-                VStack(spacing: MPSpacing.sm) {
-                    HStack {
-                        if let modeSymbol {
-                            MPIcon(modeSymbol, size: MP.G.xs, weight: .bold)
-                                .foregroundStyle(tone.coverTitle)
-                                .frame(width: MP.G.xs + MPSpacing.md, height: MP.G.xs + MPSpacing.md)
-                                .background(MPColor.backgroundSurface, in: Circle())
-                        }
-                        Spacer(minLength: 0)
-                    }
-                    Spacer(minLength: 0)
-                    Text(title)
-                        .font(MP.F.displaySM())
-                        .foregroundStyle(tone.coverTitle)
-                        .multilineTextAlignment(.center)
-                        .lineLimit(4)
-                        .minimumScaleFactor(0.6)
-                    Spacer(minLength: 0)
-                    HStack(spacing: MPSpacing.xs) {
-                        MPIcon(worldSymbol, size: MP.G.sm, weight: .semibold)
-                            .foregroundStyle(tone.coverTitle.opacity(0.75))
-                        Spacer(minLength: 0)
-                        MPStarMark(size: MP.G.sm)
-                    }
-                }
-                .padding(MPSpacing.md)
-            }
+            Text(title)
+                .font(MP.F.displaySM())
+                .foregroundStyle(tone.coverTitle)
+                .multilineTextAlignment(.center)
+                .lineLimit(4)
+                .minimumScaleFactor(0.6)
+                .padding(width < 90 ? MPSpacing.xs : MPSpacing.md)
         }
     }
 }

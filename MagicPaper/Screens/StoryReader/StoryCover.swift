@@ -56,6 +56,8 @@ struct StoryCover: View {
     /// Görseli olmayan masalın kapağı için.
     var symbol: String = "book"
     var accent: Color = MP.C.brand
+    /// Metin masalları için tipografik kapak.
+    var usesTitleCover = false
     /// Generative mosaic cover for text-only stories.
     var mosaicCover: MagicPaperCoverConfiguration? = nil
     /// Görselli masalın cihazdaki kapak dosyası; yüklenemezse mozaik kalır.
@@ -81,16 +83,24 @@ struct StoryCover: View {
                 VStack(spacing: 0) {
                     Spacer(minLength: 0)
 
-                    artwork(width: width, height: geo.size.height)
+                    if coverAsset == nil && usesTitleCover {
+                        Text(title)
+                            .font(MP.F.displayLG())
+                            .foregroundStyle(theme.foreground)
+                            .multilineTextAlignment(.center)
+                            .minimumScaleFactor(0.7)
+                    } else {
+                        artwork(width: width, height: geo.size.height)
 
-                    Spacer(minLength: MP.S.x5)
+                        Spacer(minLength: MP.S.x5)
 
-                    MPArcText(
-                        text: title,
-                        size: 28,
-                        color: theme.foreground,
-                        availableWidth: width
-                    )
+                        MPArcText(
+                            text: title,
+                            size: 28,
+                            color: theme.foreground,
+                            availableWidth: width
+                        )
+                    }
 
                     Spacer(minLength: MP.S.x3)
 
@@ -147,7 +157,7 @@ struct StoryCover: View {
         return Image(name)
     }
 
-    /// Kapağın ağırlık merkezi: illüstrasyon, mozaik kapak, veya dünya ikonu.
+    /// Kapağın ağırlık merkezi: illüstrasyon veya dünya ikonu.
     @ViewBuilder
     private func artwork(width: CGFloat, height: CGFloat) -> some View {
         let side = min(width * 1.32, height * 0.56)
@@ -169,7 +179,6 @@ struct StoryCover: View {
                 .clipShape(RoundedRectangle(cornerRadius: MP.R.lg, style: .continuous))
                 .accessibilityHidden(true)
         } else if let mosaicCover {
-            // Generative paper-mosaic cover for text-only stories.
             MagicPaperCoverView(configuration: mosaicCover, title: title)
                 .frame(width: width, height: side)
                 .clipShape(RoundedRectangle(cornerRadius: MP.R.lg, style: .continuous))
@@ -200,6 +209,7 @@ extension StoryCover {
                   coverAsset: story.coverAsset,
                   symbol: story.symbol,
                   accent: story.accent,
+                  usesTitleCover: story.coverStyle == .magicPaperMosaic,
                   mosaicCover: story.mosaicCover,
                   coverFile: story.coverFile,
                   theme: theme,
@@ -213,10 +223,11 @@ extension StoryCover {
         self.init(title: story.title,
                   childName: childName,
                   pageCount: story.pages.count,
-                  coverAsset: story.mpDefaultCoverAsset,
+                  coverAsset: story.mpKitCoverAsset ?? story.mpDefaultCoverAsset,
                   symbol: story.mpSymbol,
                   accent: story.mpAccent,
-                  mosaicCover: story.mpCoverStyle == .magicPaperMosaic ? story.mpMosaicCover : nil,
+                  usesTitleCover: story.mpCoverStyle == .magicPaperMosaic,
+                  mosaicCover: story.mpCoverStyle == .illustrated ? story.mpMosaicCover : nil,
                   theme: .light)
     }
 }
