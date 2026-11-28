@@ -4,7 +4,6 @@ const dialog = select("#reader");
 const panel = select("#panel");
 const menu = select(".menu");
 const navigation = select("#nav");
-const sceneButton = select("#scene");
 const motionButton = select("#motion");
 const motionPreference = matchMedia("(prefers-reduced-motion: reduce)");
 let pausedByVisitor = false;
@@ -27,7 +26,7 @@ function action(text, className, callback) {
 }
 function art(file, alt = "") {
   const img = new Image();
-  img.src = "masal-assets/" + file + ".webp";
+  img.src = storyArt[file];
   img.alt = alt;
   return img;
 }
@@ -46,15 +45,6 @@ document.addEventListener("keydown", (event) => {
     setMenu(false);
     menu.focus();
   }
-});
-sceneButton.addEventListener("click", () => {
-  const day = select(".hero").classList.toggle("is-day");
-  sceneButton.setAttribute("aria-pressed", String(day));
-  sceneButton.innerHTML =
-    icon(day ? "moon" : "sun") +
-    "<span>" +
-    (day ? "Geceyi gör" : "Gündüzü gör") +
-    "</span>";
 });
 function applyMotion() {
   const reduced = motionPreference.matches;
@@ -258,4 +248,107 @@ for (const original of originals) {
     make("span", "meta", original.age + " yaş · " + original.minutes + " dk"),
   );
   select("#shelf").append(tile);
+}
+
+const screenDescriptions = {
+  home: {
+    title: "Ana sayfa",
+    alt: "MagicPaper ana sayfasında İrem için masal önerisi ve okumaya devam düğmesi",
+  },
+  tales: {
+    title: "Masallar",
+    alt: "Masallar ekranında öne çıkan Kırmızı Başlıklı Kız ve hikâye rafları",
+  },
+  library: {
+    title: "Kitaplık",
+    alt: "Kitaplık ekranında filtreler, okumaya devam alanı ve kişisel kitap rafı",
+  },
+};
+const screenButtons = document.querySelectorAll("[data-screen]");
+const screenImage = select("#screen-image");
+let screenTransition;
+for (const button of screenButtons) {
+  button.addEventListener("click", () => {
+    if (button.getAttribute("aria-pressed") === "true") return;
+    const key = button.dataset.screen;
+    for (const item of screenButtons)
+      item.setAttribute("aria-pressed", String(item === button));
+    screenImage.src = storyArt["screen-" + key];
+    screenImage.alt = screenDescriptions[key].alt;
+    select("#screen-caption").textContent =
+      "iPhone · " + screenDescriptions[key].title;
+    screenTransition?.cancel();
+    if (
+      !document.documentElement.classList.contains("paused") &&
+      screenImage.animate
+    ) {
+      screenTransition = screenImage.animate(
+        [
+          { opacity: 0.3, transform: "translateX(5px)" },
+          { opacity: 1, transform: "none" },
+        ],
+        { duration: 260, easing: "ease-out" },
+      );
+    }
+  });
+}
+const hotspots = document.querySelectorAll("[data-note]");
+const sceneNote = select("#scene-note");
+function closeSceneNote() {
+  sceneNote.hidden = true;
+  for (const spot of hotspots) spot.setAttribute("aria-expanded", "false");
+}
+for (const spot of hotspots) {
+  spot.addEventListener("click", () => {
+    const open = spot.getAttribute("aria-expanded") !== "true";
+    closeSceneNote();
+    if (open) {
+      spot.setAttribute("aria-expanded", "true");
+      sceneNote.textContent = spot.dataset.note;
+      sceneNote.hidden = false;
+    }
+  });
+}
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape") closeSceneNote();
+});
+document.addEventListener("click", (event) => {
+  if (!event.target.closest(".hero-art")) closeSceneNote();
+});
+
+const heroArt = select(".hero-art");
+if (matchMedia("(hover: hover) and (pointer: fine)").matches) {
+  heroArt.addEventListener("pointermove", (event) => {
+    if (document.documentElement.classList.contains("paused")) return;
+    const bounds = heroArt.getBoundingClientRect();
+    heroArt.style.setProperty(
+      "--px",
+      ((event.clientX - bounds.left) / bounds.width) * 9 - 4.5 + "px",
+    );
+    heroArt.style.setProperty(
+      "--py",
+      ((event.clientY - bounds.top) / bounds.height) * 7 - 3.5 + "px",
+    );
+  });
+  heroArt.addEventListener("pointerleave", () => {
+    heroArt.style.removeProperty("--px");
+    heroArt.style.removeProperty("--py");
+  });
+}
+if ("IntersectionObserver" in window) {
+  const observer = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        entry.target.classList.add("appeared");
+        observer.unobserve(entry.target);
+      }
+    },
+    { threshold: 0.12 },
+  );
+  document
+    .querySelectorAll(
+      ".section-heading,.device-stage,.world,.book-card,.invest-layout,.access-copy",
+    )
+    .forEach((node) => observer.observe(node));
 }

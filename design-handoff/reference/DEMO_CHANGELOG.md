@@ -196,6 +196,13 @@ Bu dosya, MagicPaper Kids demo canvas'ının hafızası. Kaynak koddaki CLAUDE.m
 
 ## Değişiklik günlüğü
 
+### 2026-11-28 · codex/design-system-catalog · Ebeveyn ve yatırımcı açılış sayfası
+
+- Açılır kitap çizimi, etkileşimli sahne noktaları, gerçek iPhone ekranlarıyla ürün turu, yatırımcı bölümü ve uygulamayı açan düğme/QR eklendi. Mağaza erişimi için ekibin mevcut e-posta adresi kullanılıyor.
+- `hosting/build_homepage.py` düzenlenebilir şablonu, stilleri, iki fontu, görselleri ve okuyucu kodunu tek başına açılabilen `hosting/public/index.html` dosyasına paketliyor. Davet ve paylaşım yolları korunuyor.
+- Tek dosyadan çıkarılan JavaScript ile masallar, üç Originals kitabı, ürün turu, sahne noktaları, menü ve hareket denetimi sınandı. Gömülü görseller, fontlar, bağlantılar ve indirilebilir ZIP doğrulandı. Fiziksel iPhone, tarayıcı çizimi ve canlı yayın doğrulanmadı.
+- Etkilenen dosyalar: `hosting/homepage.template.html`, `hosting/build_homepage.py`, `hosting/public/index.html`, `hosting/public/masal-assets/`.
+
 ### 2026-11-28 · codex/design-system-catalog · Etkileşimli MagicPaper web sitesi
 
 - Hosting ana sayfasında Ragi ile hareketli gündüz/gece manzarası, üç dünyada takma ad ve arkadaş seçilen kısa masallar ve üç Originals kitabının resimli okuyucusu eklendi. Mevcut paylaşım ve davet sayfaları korundu.
