@@ -10,7 +10,7 @@ import SwiftUI
 ///
 /// Ritüel 6-8 sn, her masalda "Masalı aç" ile atlanabilir (karar 7 Kasım 2026).
 /// Kapak kısa görünür, sonra masal kendiliğinden açılır; "Sonra oku" kitaplıkta
-/// bırakır. VoiceOver açıkken kendiliğinden açılmaz: duyuruyu kesmesin.
+/// bırakır. İlk masalda ve VoiceOver açıkken okuyucu kullanıcının seçimini bekler.
 /// Reduce Motion açıkken adımlar aynı sırayla, hareket yerine çapraz geçişle gelir.
 ///
 /// Hareketli sahne (26 Kasım 2026, Batuhan): arkada moda göre süzülen kâğıt
@@ -29,6 +29,7 @@ struct StoryPreparationView: View {
     let onCancel: () -> Void
     /// 10 · İlk masal: "Elif'in ilk masalı yazılıyor", "Sonra oku".
     var title: String = "Masal yazılıyor"
+    var opensAutomatically = true
     var cancelTitle: String = "Vazgeç"
 
     /// Kapağın ölçüsü: 2:3, en küçük iPhone'a da sığar.
@@ -88,7 +89,7 @@ struct StoryPreparationView: View {
         .task(id: isDone) {
             guard isDone else { return }
             MPSound.play(.ready)
-            guard !voiceOver else { return }
+            guard opensAutomatically, !voiceOver else { return }
             try? await Task.sleep(for: .seconds(StoryPreparationScript.coverHold))
             if !Task.isCancelled { onRead() }
         }
@@ -191,7 +192,9 @@ struct StoryPreparationView: View {
             .transition(.opacity)
         } else {
             HStack(spacing: MPSpacing.md) {
-                MPButton(title: cancelTitle, kind: .ghost, action: onCancel)
+                if opensAutomatically {
+                    MPButton(title: cancelTitle, kind: .ghost, action: onCancel)
+                }
                 if showsSkip {
                     MPButton(title: "Masalı aç", kind: .ghost, action: skip)
                         .accessibilityHint("Masalın yazılmasını beklemeden açar")
