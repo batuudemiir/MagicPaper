@@ -180,6 +180,13 @@ Bu dosya, MagicPaper Kids demo canvas'ının hafızası. Kaynak koddaki CLAUDE.m
 
 ## Değişiklik günlüğü
 
+### 2026-11-29 · codex/p56-wave-runtime · P56 iki dalga preflight ve L5 adayları
+
+- Çalışma main@27a50959 tabanlı ayrı dala taşındı. İki dalganın 180 aday kitabı, 1.440 sayfa kaynağı ve olay kapsamı denetlendi.
+- Dokuz L5 kitabının gruplama sürekliliği okundu. Simit’in Süpürgesi için kaynak bağlı regresyon ve diğer sekiz kitap için on sayfalık editoryal aday eklendi.
+- Python denetimi ve doğrudan XCTest L5 ile P56 seçim geçmişi koşuları geçti. Geniş paket ve simülatör doğrulaması bekliyor.
+- Etkilenen alanlar `Content/Pilots/five-friends-56-wave1-revisions/`, `StoryEngine/Sources/StoryEngine/Pilots/P56/Wave1/`, P56 testleri ve genişletme belgeleri.
+
 ### 2026-11-28 · main · Okuma hafızası ve hikâye motoru
 
 - Profil bazlı kitap seçimi, masal tercihleri, çeşitlilik, hikâye hatırlaması ve seri bağlantıları main'e taşındı. Ana Sayfa'nın mevcut akışıyla bütünleştirildi.
