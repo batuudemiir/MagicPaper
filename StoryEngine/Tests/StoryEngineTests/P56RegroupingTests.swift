@@ -76,6 +76,76 @@ final class P56RegroupingTests: XCTestCase {
             reviewedSHA256: P56Digest.sha256(bytes), annotations: annotations)
     }
 
+    func testRemainingEightCandidatesRestoreCollectionContinuity() throws {
+        struct Candidate: Decodable {
+            struct Page: Decodable {
+                struct Source: Decodable {
+                    struct Previous: Decodable { let id: String; let sha256UTF8: String }
+                    let sha256UTF8: String
+                    let supersedes: Previous
+                }
+                let pageNumber: Int
+                let replacementText: String
+                let pageSource: Source
+            }
+            let baseBookID: String
+            let baseBookSHA256: String
+            let pages: [Page]
+        }
+        struct Revisions: Decodable { let books: [Candidate] }
+
+        // Reviewed page 3 removals. Simit's drawn line and the hedgehog's
+        // attempt to jump a branch leave both groups in place.
+        let removedItems: [String: [String]] = [
+            "pilot56_book_l5_hedgehog_v1": ["first-cone", "second-cone"],
+            "pilot56_book_l5_hedgehog_event02_v1": ["leaves-on-spines"],
+            "pilot56_book_l5_owl_event02_v1": ["owl-leaf"],
+            "pilot56_book_l5_owl_event03_v1": ["owl-branch"],
+            "pilot56_book_l5_cat_event03_v1": ["curved-branch"]
+        ]
+        let root = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
+            .deletingLastPathComponent().deletingLastPathComponent()
+        let pilots = root.appendingPathComponent("Content/Pilots")
+        let revisions = try JSONDecoder().decode(Revisions.self, from: Data(contentsOf: pilots
+            .appendingPathComponent("five-friends-56-wave1-revisions/l5-continuity.json")))
+        XCTAssertEqual(Set(revisions.books.map(\.baseBookID)).count, 8)
+        for candidate in revisions.books {
+            let id = candidate.baseBookID
+            let bytes = try Data(contentsOf: pilots.appendingPathComponent("five-friends-56-wave1-v1/books/\(id).json"))
+            XCTAssertEqual(P56Digest.sha256(bytes), candidate.baseBookSHA256, id)
+            let book = try XCTUnwrap(JSONSerialization.jsonObject(with: bytes) as? [String: Any])
+            let pages = try XCTUnwrap(book["pages"] as? [[String: Any]])
+            XCTAssertEqual(pages.compactMap { $0["pageNumber"] as? Int }, Array(1...8), id)
+            for change in candidate.pages {
+                let previous = try XCTUnwrap(pages.first { $0["pageNumber"] as? Int == change.pageNumber })
+                XCTAssertEqual(previous["sourceID"] as? String, change.pageSource.supersedes.id, id)
+                XCTAssertEqual(previous["sourceSHA256UTF8"] as? String, change.pageSource.supersedes.sha256UTF8, id)
+                XCTAssertEqual(P56Digest.sha256(Data(change.replacementText.utf8)), change.pageSource.sha256UTF8, id)
+            }
+
+            let first = id.contains("event02") ? "color" : "size"
+            let second = id.contains("event02") ? "edge" : (id.contains("event03") ? "shape" : "texture")
+            let collection = "original-pile"
+            var state = P56Regrouping()
+            try state.apply(.introduce(collection: collection))
+            try state.apply(.childSorts(collection: collection, by: first))
+            let removed = removedItems[id, default: []]
+            for item in removed {
+                try state.apply(.itemRemoved(collection: collection, item: item))
+            }
+            if !removed.isEmpty {
+                XCTAssertTrue(candidate.pages.contains { $0.pageNumber == 4 }, id)
+                XCTAssertThrowsError(try state.apply(.childObservesGroups(collection: collection, by: first)), id)
+            }
+            for item in removed {
+                try state.apply(.itemReturned(collection: collection, item: item, toOriginalGroup: true))
+            }
+            try state.apply(.childObservesGroups(collection: collection, by: first))
+            try state.apply(.childSorts(collection: collection, by: second))
+            try state.apply(.childObservesGroups(collection: collection, by: second))
+        }
+    }
+
     func testOwlMustReturnTheLeafBeforeTheWholeCollectionIsRegrouped() throws {
         var state = P56Regrouping()
         try state.apply(.introduce(collection: "leaves"))

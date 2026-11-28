@@ -180,6 +180,12 @@ Bu dosya, MagicPaper Kids demo canvas'ının hafızası. Kaynak koddaki CLAUDE.m
 
 ## Değişiklik günlüğü
 
+### 2026-11-29 · codex/p56-wave-runtime · L5 adaylarında kaynak ve gruplama regresyonu
+
+- Sekiz ek L5 adayının kitap ve sayfa özetleri, önceki kaynak kimlikleri ve gruplama olayları XCTest'e alındı. Simit’in Süpürgesi ile birlikte dokuz aday kaynak kontrolü kapsamında.
+- Yedi L5 testi geçti. Test, ek adayların elle incelenen geçişlerini sınar. Metinden otomatik çıkarım, paket yükleme ve simülatör koşusu yapılmadı.
+- Etkilenen dosya `StoryEngine/Tests/StoryEngineTests/P56RegroupingTests.swift`.
+
 ### 2026-11-29 · codex/p56-wave-runtime · L5 nesne sürekliliği
 
 - L5 denetimine bir nesnenin kümeden ayrılması ve önceki grubuna ya da ortak yığına dönmesi eklendi. Eksik kümede toplu gözlem ve sınıflandırma reddediliyor.
