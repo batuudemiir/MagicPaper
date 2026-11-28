@@ -1,4 +1,5 @@
 import Foundation
+import Combine
 
 /// Günlük masallarında çocuğun kaldığı yer (FAZ 20).
 ///
@@ -20,6 +21,7 @@ final class ClassicProgressStore: ObservableObject {
         var narration: ClassicNarration
 
         var isFinished: Bool { finishedAt != nil }
+        var wasOpened: Bool { pageCount > 0 }
         /// 0…1, "Kaldığın yerden" çubuğu için.
         var fraction: Double { pageCount > 0 ? min(Double(page + 1) / Double(pageCount), 1) : 0 }
     }
@@ -42,7 +44,9 @@ final class ClassicProgressStore: ObservableObject {
         reload()
     }
 
-    private var key: String { "mp_classicProgress." + (childID()?.uuidString ?? "none") }
+    var activeChildID: UUID? { childID() }
+
+    private var key: String { "mp_classicProgress." + (activeChildID?.uuidString ?? "none") }
 
     /// Çocuk değiştiyse onun defterini oku.
     func reload() {
@@ -55,6 +59,11 @@ final class ClassicProgressStore: ObservableObject {
         } else {
             entries = [:]
         }
+    }
+
+    func invalidateCache() {
+        loadedFor = nil
+        entries = [:]
     }
 
     func entry(_ id: UUID) -> Entry? {
@@ -116,13 +125,16 @@ final class ClassicProgressStore: ObservableObject {
         return Set(entries.filter { $0.value.isFinished }.map(\.key))
     }
 
-    /// "Kaldığın yerden": açılmış, en az bir sayfa ilerlemiş, bitmemiş;
+    /// "Kaldığın yerden": açılmış ve bitmemiş;
     /// en son açılan önce.
     func inProgress(limit: Int = 6) -> [(id: UUID, entry: Entry)] {
         reload()
         return entries
-            .filter { !$0.value.isFinished && $0.value.page > 0 && $0.value.pageCount > 0 }
-            .sorted { $0.value.openedAt > $1.value.openedAt }
+            .filter { !$0.value.isFinished && $0.value.wasOpened }
+            .sorted { lhs, rhs in
+                if lhs.value.openedAt != rhs.value.openedAt { return lhs.value.openedAt > rhs.value.openedAt }
+                return lhs.key.uuidString < rhs.key.uuidString
+            }
             .prefix(limit)
             .map { (id: $0.key, entry: $0.value) }
     }

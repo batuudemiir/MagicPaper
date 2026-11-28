@@ -65,8 +65,8 @@ enum OfflineStoryMapper {
             )
         )
         story.currentProgress = nil
-        // E3: hatırlama cümlesini motor yazdı; yazmadıysa alan eskisi gibi nil.
-        if composed.recallLineID != nil { story.origin?.recalled = true }
+        // Yalnızca bağımsız masalın hatırlaması sonraki masalın aralığını etkiler.
+        if series == nil, composed.recallLineID != nil { story.origin?.recalled = true }
         // E6: the special day, by id; nil for every other story.
         story.origin?.occasionID = occasion?.kind.rawValue
         // Olgu metne değil kapanış yaprağına gidiyor; motor onu zaten onaylı ve

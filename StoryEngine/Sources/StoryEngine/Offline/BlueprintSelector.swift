@@ -195,12 +195,19 @@ public struct BlueprintSelector: Sendable {
         // child's reading taught (FAZ 14) weigh the order. Equal weights — no interests, no history — are the seeded
         // rotation this always was.
         let wanted = Set(intent.interests)
+        let learnedInterests = intent.readingInterests.subtracting(wanted)
         let recent = intent.recent.map(\.blueprintID)
+        let completedIDs = Set(intent.completedBlueprints.prefix(SelectionScoring.cooldownWindow))
+        let completedPlots = Set(catalog.blueprints.lazy.filter { completedIDs.contains($0.id) }.map(\.mechanismKey))
         func weighted(_ items: [CatalogBlueprint]) -> [CatalogBlueprint] {
-            SelectionScoring.ordered(
+            let hasNewPlot = !completedPlots.isEmpty && items.contains { !completedPlots.contains($0.mechanismKey) }
+            return SelectionScoring.ordered(
                 items,
                 weights: items.map { blueprint in
-                    SelectionScoring.weight(
+                    let repeatsPlot = hasNewPlot && completedPlots.contains(blueprint.mechanismKey)
+                    let followsReading = hostsInterest(
+                        blueprint, wanted: learnedInterests, catalog: catalog, intent: intent, idea: idea)
+                    return SelectionScoring.weight(
                         id: blueprint.id,
                         matchesInterest: hostsInterest(
                             blueprint, wanted: wanted, catalog: catalog, intent: intent, idea: idea),
@@ -208,9 +215,18 @@ public struct BlueprintSelector: Sendable {
                         // What the child's reading taught (FAZ 14) and what
                         // every child's reading will (aggregate, 1 today).
                         usage: intent.usage.multiplier(family: blueprint.family)
-                            * blueprint.aggregateWeight)
+                            * blueprint.aggregateWeight
+                            * (followsReading ? SelectionScoring.readingInterestMultiplier : 1)
+                            * (repeatsPlot ? SelectionScoring.completedPlotMultiplier : 1))
                 },
                 id: \.id, seed: intent.seed, salt: "blueprint")
+        }
+        if intent.recent.isEmpty && intent.completedBlueprints.isEmpty {
+            let established = weighted(leaning.filter { !$0.preferAfterHistory })
+                + weighted(rest.filter { !$0.preferAfterHistory })
+            let supplemental = weighted(leaning.filter(\.preferAfterHistory))
+                + weighted(rest.filter(\.preferAfterHistory))
+            return established + supplemental
         }
         return weighted(leaning) + weighted(rest)
     }

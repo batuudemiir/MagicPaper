@@ -73,6 +73,16 @@ final class StoryMemoryTests: XCTestCase {
         XCTAssertNil(history([unfinished, episode, originless]))
     }
 
+    @MainActor
+    func testDiscoveriesUseMostRecentFinishedStandaloneStoryFirst() throws {
+        let recent = finished(setting: "forest", companion: "fox", readAt: Date(timeIntervalSince1970: 200))
+        let older = finished(setting: "garden", companion: "fox", readAt: Date(timeIntervalSince1970: 100))
+        let episode = finished(setting: "series", companion: "fox", episode: 2)
+        let recall = try XCTUnwrap(history([older, episode, recent]))
+        XCTAssertEqual(recall.discoveries.map(\.settingID), [ContentID("forest"), ContentID("garden")])
+        XCTAssertEqual(recall.discoveries.map(\.discoveryID), [ContentID("d"), ContentID("d")])
+    }
+
     /// En çok üç masalda bir: en yeni iki masaldan biri hatırladıysa bu yok.
     @MainActor
     func testARecallInOneOfTheTwoNewestStoriesKeepsThisOneWithout() {

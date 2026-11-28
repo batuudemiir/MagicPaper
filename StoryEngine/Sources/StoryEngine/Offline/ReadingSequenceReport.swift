@@ -23,6 +23,7 @@ public struct ReadingSequenceReport: Sendable, Hashable {
     public let firstHalfFamiliar: [Int]
     /// Masal sırasına göre daha önce okunmuş satır oranı, çocukların ortalaması.
     public let familiarShare: [Double]
+    /// A story whose complete ordered page text already appeared for this child.
     public let exactDuplicates: Int
     /// Çocuk başına farklı kurgu (olay örgüsü + mekân + arkadaş + keşif), ortalama.
     public let distinctSetups: Double
@@ -50,7 +51,8 @@ public struct ReadingSequenceReport: Sendable, Hashable {
         for child in 0..<children {
             var history: [RecentContent] = []
             var titles: [String] = []
-            var plots = Set<String>(), seenSetups = Set<String>(), prints = Set<String>()
+            var plots = Set<String>(), seenSetups = Set<String>()
+            var writtenPages = Set<[String]>()
             var lines = Set<ContentID>()
             var repeatAt = 0, halfAt = 0
             for index in 0..<stories {
@@ -69,7 +71,7 @@ public struct ReadingSequenceReport: Sendable, Hashable {
                 if plots.contains(plot), repeatAt == 0 { repeatAt = index + 1 }
                 plots.insert(plot)
                 seenSetups.insert("\(s.blueprintID)|\(s.content.setting.id)|\(s.content.companion.id)|\(s.content.discovery.id)")
-                if !prints.insert(s.fingerprint).inserted { duplicates += 1 }
+                if !writtenPages.insert(s.pages.map(\.text)).inserted { duplicates += 1 }
                 let used = s.pages.flatMap(\.variantIDs)
                 let old = used.filter(lines.contains).count
                 let part = used.isEmpty ? 0 : Double(old) / Double(used.count)

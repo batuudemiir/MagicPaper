@@ -25,8 +25,7 @@ final class ClassicsLibrary: ObservableObject {
     private var cancellables: Set<AnyCancellable> = []
 
     enum Key {
-        static let todayID = "mp_classicTodayID"
-        static let todayDay = "mp_classicTodayDay"
+        static func today(_ childID: UUID) -> String { "mp_classicToday.\(childID.uuidString)" }
     }
 
     init(
@@ -59,6 +58,12 @@ final class ClassicsLibrary: ObservableObject {
         self.progress.objectWillChange
             .sink { [weak self] _ in self?.objectWillChange.send() }
             .store(in: &cancellables)
+        MPFavorites.shared.objectWillChange
+            .sink { [weak self] _ in self?.objectWillChange.send() }
+            .store(in: &cancellables)
+        LiveEntitlementService.shared.objectWillChange
+            .sink { [weak self] _ in self?.objectWillChange.send() }
+            .store(in: &cancellables)
     }
 
     var age: Int? { currentAge() }
@@ -68,24 +73,74 @@ final class ClassicsLibrary: ObservableObject {
     /// Bugünün masalı. Gün içinde sabit: okununca başkasına geçmez.
     var todaysTale: ClassicTale? {
         let today = TodaysStoryPicker.day(now(), calendar: calendar)
-        let pinned = defaults.string(forKey: Key.todayDay) == today
-            ? defaults.string(forKey: Key.todayID).flatMap(UUID.init(uuidString:))
-            : nil
-        guard let tale = catalog.todaysTale(day: today, age: age, read: progress.finishedIDs, pinned: pinned) else {
+        progress.reload()
+        let key = progress.activeChildID.map(Key.today)
+        let saved = key.flatMap { defaults.stringArray(forKey: $0) }
+        let pinned = saved?.count == 2 && saved?.first == today
+            ? saved?.last.flatMap(UUID.init(uuidString:)) : nil
+        let started = Set(progress.entries.filter { $0.value.wasOpened }.map(\.key))
+        guard let tale = catalog.todaysTale(day: today, age: age, read: progress.finishedIDs,
+                                           pinned: pinned, started: started, eligible: canRecommend) else {
             return nil
         }
-        if pinned != tale.id {
-            defaults.set(today, forKey: Key.todayDay)
-            defaults.set(tale.id.uuidString, forKey: Key.todayID)
+        if let key, pinned != tale.id {
+            defaults.set([today, tale.id.uuidString], forKey: key)
         }
         return tale
+    }
+
+    func canRecommend(_ tale: ClassicTale) -> Bool {
+        guard age.map(tale.fits(age:)) ?? true,
+              !catalog.file.pendingCovers.contains(tale.cover) else { return false }
+        return LiveEntitlementService.shared.evaluate(
+            .classicLibrary, usage: .classic(inShowcase: isInFreeShowcase(tale.id))).isAllowed
+    }
+
+    func unopenedRecommendation(excluding id: UUID? = nil) -> ClassicTale? {
+        progress.reload()
+        return catalog.todaysTale(day: TodaysStoryPicker.day(now(), calendar: calendar),
+                                  age: age, read: [], pinned: nil, honorsFeatured: false) {
+            $0.id != id && canRecommend($0) && progress.entries[$0.id]?.wasOpened != true
+        }
+    }
+
+    var finishedRecommendation: ClassicTale? {
+        let finished = progress.finishedIDs
+        if let favorite = recentFavoriteIDs.lazy.compactMap(tale).first(where: {
+            finished.contains($0.id) && !$0.isEpisode && canRecommend($0)
+        }) { return favorite }
+        return catalog.todaysTale(day: TodaysStoryPicker.day(now(), calendar: calendar),
+                                  age: age, read: finished, pinned: nil, honorsFeatured: false) {
+            finished.contains($0.id) && canRecommend($0)
+        }
+    }
+
+    func canRecommend(_ daily: DailyStory) -> Bool {
+        guard age.map(daily.matches(age:)) ?? true else { return false }
+        return LiveEntitlementService.shared.evaluate(
+            .classicLibrary, usage: .classic(inShowcase: isInFreeShowcase(daily.id))).isAllowed
     }
 
     // MARK: - Başlık vitrini
 
     /// Günlük'ün en üstündeki kaydırılan vitrin (kural `ClassicsCatalog.headerSlides`).
     func headerSlides(isBedtime: Bool) -> [ClassicHeaderSlide] {
-        catalog.headerSlides(today: todaysTale, inProgress: progress.inProgress().map(\.id), isBedtime: isBedtime)
+        let today = todaysTale
+        return catalog.headerSlides(today: today,
+                                    inProgress: progress.inProgress(limit: .max).map(\.id),
+                                    isBedtime: isBedtime, finished: progress.finishedIDs,
+                                    favorites: recentFavoriteIDs,
+                                    discovery: unopenedRecommendation(excluding: today?.id),
+                                    eligible: canRecommend)
+    }
+
+    private var recentFavoriteIDs: [UUID] {
+        progress.reload()
+        return progress.entries.filter { MPFavorites.shared.contains($0.key) }
+            .sorted {
+                if $0.value.openedAt != $1.value.openedAt { return $0.value.openedAt > $1.value.openedAt }
+                return $0.key.uuidString < $1.key.uuidString
+            }.map(\.key)
     }
 
     // MARK: - Kaldığın yerden
@@ -208,7 +263,7 @@ final class ClassicsLibrary: ObservableObject {
     func state(of episode: ClassicTale) -> EpisodeState {
         guard let entry = progress.entry(episode.id) else { return EpisodeState(status: .unread, fraction: 0) }
         if entry.isFinished { return EpisodeState(status: .finished, fraction: 1) }
-        if entry.page > 0 { return EpisodeState(status: .current, fraction: entry.fraction) }
+        if entry.wasOpened { return EpisodeState(status: .current, fraction: entry.fraction) }
         return EpisodeState(status: .unread, fraction: 0)
     }
 

@@ -48,12 +48,18 @@ public struct PlannedEpisode: Codable, Sendable, Hashable {
     public let number: Int
     public let blueprintID: ContentID
     public let discoveryID: ContentID
+    /// The preceding continuation's discovery, absent on older saved episodes.
+    public let previousDiscoveryID: ContentID?
+    public let plotThreadID: ContentID?
     public let seed: String
 
-    public init(number: Int, blueprintID: ContentID, discoveryID: ContentID, seed: String) {
+    public init(number: Int, blueprintID: ContentID, discoveryID: ContentID, seed: String, previousDiscoveryID: ContentID? = nil,
+                plotThreadID: ContentID? = nil) {
         self.number = number
         self.blueprintID = blueprintID
         self.discoveryID = discoveryID
+        self.previousDiscoveryID = previousDiscoveryID
+        self.plotThreadID = plotThreadID
         self.seed = seed
     }
 }
@@ -120,6 +126,8 @@ public struct SeriesPlan: Codable, Sendable, Hashable {
         copy.contentSource = source
         return copy
     }
+
+    public var plotThreadID: ContentID? { episodes.compactMap(\.plotThreadID).first }
 
     public func episode(_ number: Int) -> PlannedEpisode? { episodes.first { $0.number == number } }
 }
@@ -232,6 +240,9 @@ public struct SeriesPlanner: Sendable {
             try blueprint(for: number, mode: mode, band: band, arc: arc, seed: seed, catalog: catalog)
         }
 
+        let plotThread = catalog.series.plotThreads.first {
+            $0.isWellFormed && $0.settingID == anchor.settingID && $0.mode == mode && $0.ageBand == band.description
+        }
         let seriesFamily = family.map {
             SeriesFamily(characterID: familyCharacterID ?? "", relation: $0.relation,
                          animalKindID: $0.animalKind?.id)
@@ -256,7 +267,8 @@ public struct SeriesPlanner: Sendable {
                 seed: episodeSeed, allowReuse: allowReuse) {
                 let planned = PlannedEpisode(
                     number: number, blueprintID: blueprints[index].id,
-                    discoveryID: discovery, seed: episodeSeed)
+                    discoveryID: discovery, seed: episodeSeed, previousDiscoveryID: previous,
+                    plotThreadID: plotThread?.id)
                 guard let story = try? compose(
                     planned, blueprint: blueprints[index], anchor: anchor, keepsake: keepsake,
                     mode: mode, band: band, childName: childName, family: family,
@@ -356,9 +368,20 @@ public struct SeriesPlanner: Sendable {
             ageBand: band,
             family: family,
             safety: safety)
+        let thread = catalog.series.plotThreads.first {
+            $0.isWellFormed && $0.id == episode.plotThreadID && $0.settingID == anchor.settingID
+                && $0.mode == mode && $0.ageBand == band.description
+        }
         return try composer.composeEpisode(
             blueprint: blueprint, catalog: catalog, intent: intent,
-            episode: EpisodeContext(number: episode.number, keepsake: keepsake, avoiding: avoiding))
+            episode: EpisodeContext(
+                number: episode.number, keepsake: keepsake, avoiding: avoiding,
+                previousDiscovery: blueprint.arc == .bedtime ? nil : episode.previousDiscoveryID.flatMap(catalog.object),
+                plotLine: thread.flatMap { thread in
+                    thread.lines.first { $0.episode == episode.number }.map { line in
+                        .init(id: ContentID("\(thread.id.rawValue)_\(line.episode)"), text: line.text)
+                    }
+                }))
     }
 
     /// The continuation for one episode.

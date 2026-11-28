@@ -108,14 +108,28 @@ final class UsageLearningTests: XCTestCase {
         XCTAssertGreaterThan(twice.multiplier(family: .threshold), once.multiplier(family: .threshold))
     }
 
-    func testAnAbandonedStoryLowersItsFamilyAndCompanion() throws {
+    func testOneAbandonedStoryIsNeutralAndTwoLowerItsFamilyAndCompanion() throws {
+        let catalog = try catalog()
+        let threshold = try blueprint(.threshold, in: catalog)
+        let left = usage(threshold, companion: "companion_x", mode: .adventure, abandoned: true)
+        XCTAssertEqual(UsageLearner.profile(from: [left], catalog: catalog), .neutral)
+        let profile = UsageLearner.profile(from: [left, left], catalog: catalog)
+        XCTAssertLessThan(profile.multiplier(family: .threshold), 1)
+        XCTAssertLessThan(profile.multiplier(companion: "companion_x"), 1)
+    }
+
+    func testAnExplicitFavoriteOutweighsARepeatedRead() throws {
         let catalog = try catalog()
         let threshold = try blueprint(.threshold, in: catalog)
         let profile = UsageLearner.profile(from: [
-            usage(threshold, companion: "companion_x", mode: .adventure, abandoned: true)
+            StoryUsage(blueprintID: threshold, companionID: "favorite", mode: .adventure,
+                       completions: 0, abandoned: false, isFavorite: true),
+            usage(threshold, companion: "reread", mode: .adventure, completions: 2),
+            usage(threshold, companion: "favorite", mode: .adventure, abandoned: true),
+            usage(threshold, companion: "favorite", mode: .adventure, abandoned: true)
         ], catalog: catalog)
-        XCTAssertLessThan(profile.multiplier(family: .threshold), 1)
-        XCTAssertLessThan(profile.multiplier(companion: "companion_x"), 1)
+        XCTAssertGreaterThan(profile.multiplier(companion: "favorite"),
+                             profile.multiplier(companion: "reread"))
     }
 
     /// Uyku öncesinde yarıda bırakmak başarıdır: çocuk uyumuştur.
@@ -134,7 +148,7 @@ final class UsageLearningTests: XCTestCase {
         // The same story abandoned in a mode that counts it does lower it.
         let bored = UsageLearner.profile(
             from: [usage(charge, companion: "companion_x", mode: .adventure, abandoned: true)], catalog: catalog)
-        XCTAssertLessThan(bored.multiplier(family: .charge), 1)
+        XCTAssertEqual(bored.multiplier(family: .charge), 1)
     }
 
     /// A story that was finished is not abandoned, whatever the last session did.
@@ -198,15 +212,57 @@ final class UsageLearningTests: XCTestCase {
             usage(threshold, companion: "a", mode: .adventure, abandoned: true),
             usage(threshold, companion: "b", mode: .adventure, completions: 1)
         ], catalog: catalog)
-        // threshold: (1 - 1 + 0.25) / (3 + 2) = 0.05
-        XCTAssertEqual(profile.multiplier(family: .threshold), 1.05, accuracy: 1e-12)
-        // a: (1 - 1) / (2 + 2) = 0 → not stored, exactly 1
-        XCTAssertEqual(profile.multiplier(companion: "a"), 1)
+        // One abandoned story contributes no preference.
+        XCTAssertEqual(profile.multiplier(family: .threshold), 1 + 1.25 / 4, accuracy: 1e-12)
+        XCTAssertEqual(profile.multiplier(companion: "a"), 1 + 1.0 / 3, accuracy: 1e-12)
         // b: 0.25 / (1 + 2)
         XCTAssertEqual(profile.multiplier(companion: "b"), 1 + 0.25 / 3, accuracy: 1e-12)
     }
 
     // MARK: - Selection
+
+    func testMoonShapesBedtimePlotHasItsOwnAttemptAndSettlesToSleep() throws {
+        let catalog = try catalog()
+        let blueprint = try XCTUnwrap(catalog.blueprints.first { $0.id == "bp_bedtime_moon_shapes_age3_001" })
+        let emptyHistory = OfflineStoryIntent(
+            childName: "Can", seed: "moon-first-book", mode: .bedtime,
+            ageBand: AgeBand(lowerBound: 3, upperBound: 4))
+        let ranked = try BlueprintSelector().ranked(catalog: catalog, intent: emptyHistory)
+        XCTAssertEqual(ranked.last?.id, blueprint.id)
+        for seed in 0..<12 {
+            let intent = OfflineStoryIntent(
+                childName: "Can", seed: "moon-\(seed)", mode: .bedtime,
+                ageBand: AgeBand(lowerBound: 3, upperBound: 4))
+            let story = try OfflineStoryComposer().compose(blueprint: blueprint, catalog: catalog, intent: intent)
+            XCTAssertTrue(story.isClean)
+            XCTAssertEqual(story.pages.count, 6)
+            XCTAssertEqual(story.pages[3].variantIDs.count, 2)
+            XCTAssertTrue(story.pages[3].variantIDs.allSatisfy { $0.rawValue.hasPrefix("bt3_moon_") })
+        }
+    }
+
+    func testRecentlyCompletedPlotLeadsLessOftenWhenAlternativesExist() throws {
+        let catalog = try catalog()
+        let selector = BlueprintSelector()
+        let candidates = try selector.ranked(catalog: catalog, intent:
+            OfflineStoryIntent(childName: "Can", seed: "plot", ageBand: b56))
+        let plot = try XCTUnwrap(candidates.first)
+        XCTAssertGreaterThan(Set(candidates.map(\.mechanismKey)).count, 1)
+
+        func leads(_ completed: [ContentID]) throws -> Int {
+            try (0..<100).filter { index in
+                let intent = OfflineStoryIntent(childName: "Can", seed: "plot-\(index)", ageBand: b56,
+                                                completedBlueprints: completed)
+                let ranked = try selector.ranked(catalog: catalog, intent: intent)
+                XCTAssertEqual(Set(ranked.map(\.id)), Set(candidates.map(\.id)))
+                return ranked.first?.mechanismKey == plot.mechanismKey
+            }.count
+        }
+
+        let neutral = try leads([])
+        let cooled = try leads([plot.id])
+        XCTAssertLessThan(cooled, neutral)
+    }
 
     /// A family the child re-reads comes first more often across seeds, but not
     /// always: learning is a weight, never a filter.

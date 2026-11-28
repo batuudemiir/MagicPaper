@@ -188,7 +188,7 @@ final class StoryReaderModel: ObservableObject {
     func persistProgress() {
         guard !story.isEmpty else { return }
         let page = clampedFurthest
-        guard page != lastPersistedPage else { return }
+        guard page > lastPersistedPage else { return }
         lastPersistedPage = page
         progressStore.saveProgress(storyID: story.id, page: page)
     }

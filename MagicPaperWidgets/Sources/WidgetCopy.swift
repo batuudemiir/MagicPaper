@@ -14,6 +14,7 @@ enum WidgetCopy {
         case .bedtime(let bedtime): "Saat \(bedtime.clockLabel)"
         case .resume: "Kaldığın yerden"
         case .unread: "Bu akşamın masalı"
+        case .reread: "Tekrar oku"
         case .readToday: "Bugün okudun"
         }
     }
@@ -22,7 +23,7 @@ enum WidgetCopy {
         switch tonight {
         case .bedtime: "Uyku masalı zamanı"
         case .resume(let resume): resume.title
-        case .unread(let daily): daily.title
+        case .unread(let daily), .reread(let daily): daily.title
         case .readToday: "Yarın yeni bir masal hazır olacak"
         }
     }
@@ -31,7 +32,7 @@ enum WidgetCopy {
         switch tonight {
         case .bedtime: nil
         case .resume(let resume): "Sayfa \(resume.page) / \(resume.pageCount)"
-        case .unread(let daily): "\(daily.minutes) dakika"
+        case .unread(let daily), .reread(let daily): "\(daily.minutes) dakika"
         case .readToday: nil
         }
     }

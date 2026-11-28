@@ -180,6 +180,11 @@ Bu dosya, MagicPaper Kids demo canvas'ının hafızası. Kaynak koddaki CLAUDE.m
 
 ## Değişiklik günlüğü
 
+### 2026-11-28 · main · Okuma hafızası ve hikâye motoru
+
+- Profil bazlı kitap seçimi, masal tercihleri, çeşitlilik, hikâye hatırlaması ve seri bağlantıları main'e taşındı. Ana Sayfa'nın mevcut akışıyla bütünleştirildi.
+- Dört yaş bandında ve üç modda önce-sonra ölçümü `docs/STORY_ENGINE_OLCUM_TABANI.md` dosyasında. iOS simülatöründe uçtan uca deneme yapılmadı.
+
 ### 2026-11-28 · codex/story-map-main@90fc8929 · Masal Haritam illüstrasyonları
 
 - 36 katalog kaydı 35 guaj illüstrasyonla eşleşti. Gidilmemiş yerler ilk masaldan önce soluk çizimleriyle gösterilir.

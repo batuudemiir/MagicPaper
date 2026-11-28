@@ -163,7 +163,7 @@
       "id": "rs3a_03",
       "visual": [{"subject": "companion", "presence": "present", "states": []}],
       "visualReview": "auto",
-      "text": "Birlikte olmuştu. {{companion.name}} {{child.name}}'e sarıldı. \"Teşekkür ederim,\" dedi. \"Sen olmasan olmazdı.\"",
+      "text": "Birlikte başardılar. \"Sen bir yandan baktın, ben öbür yandan,\" dedi {{child.name}}. {{companion.name}} gülümsedi. \"İkimiz de başka bir şey gördük!\"",
       "requiredSlots": [
         "child.name",
         "companion.name"

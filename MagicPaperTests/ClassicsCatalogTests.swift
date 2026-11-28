@@ -143,6 +143,27 @@ final class ClassicsCatalogTests: XCTestCase {
         XCTAssertEqual(tale?.id, fiveYearOld.last?.id)
     }
 
+    func testDailyPickPrefersUnopenedToInProgress() {
+        let candidates = catalog.standaloneTales.filter { $0.fits(age: 5) }
+        guard let unopened = candidates.last else { return XCTFail("Expected eligible books") }
+        let started = Set(candidates.dropLast().map(\.id))
+        for day in 1...12 {
+            let pick = catalog.todaysTale(day: String(format: "2026-11-%02d", day), age: 5,
+                                          read: [], pinned: nil, started: started)
+            XCTAssertEqual(pick?.id, unopened.id)
+        }
+    }
+
+    func testFinishedFavoriteOffersRereadOnceEveryBookWasFinished() {
+        let all = catalog.standaloneTales.map(\.id)
+        guard let favorite = all.last else { return XCTFail("Expected a favorite book") }
+        let slides = catalog.headerSlides(today: nil, inProgress: [], isBedtime: false,
+                                          finished: Set(all), favorites: [favorite])
+        XCTAssertEqual(slides.first?.tale.id, favorite)
+        XCTAssertEqual(slides.first?.actionTitle, "Tekrar oku")
+        XCTAssertEqual(Set(slides.map(\.tale.id)).count, slides.count)
+    }
+
     func testPinnedTaleStaysForTheDay() {
         let pinned = catalog.standaloneTales[2]
         let tale = catalog.todaysTale(day: "2026-10-13", age: 6, read: [pinned.id], pinned: pinned.id)
@@ -180,7 +201,7 @@ final class ClassicsCatalogTests: XCTestCase {
         let slides = catalog.headerSlides(today: rapunzel, inProgress: [kirmizi.id, rapunzel.id], isBedtime: false)
         // Seçki (Kırmızı Başlıklı Kız, Keloğlan serisi, Rapunzel) yeni bir şey getirmez:
         // ikisi zaten slaytta, seri vitrine girmez.
-        XCTAssertEqual(slides.map(\.kind), [.resume, .today])
+        XCTAssertEqual(slides.map(\.kind), [.resume, .resume])
         XCTAssertEqual(slides.map(\.tale.title), ["Kırmızı Başlıklı Kız", "Rapunzel"])
     }
 

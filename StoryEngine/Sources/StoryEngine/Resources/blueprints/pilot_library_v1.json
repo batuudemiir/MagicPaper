@@ -7465,6 +7465,95 @@
       ]
     },
     {
+      "id": "bp_bedtime_moon_shapes_age3_001",
+      "schemaVersion": 2,
+      "version": "1.0.0",
+      "family": "charge",
+      "arc": "bedtime",
+      "editorialName": "moonShapes (3-4)",
+      "preferAfterHistory": true,
+      "genre": "bedtime",
+      "theme": "kindness",
+      "ageRange": "3-4",
+      "pageCount": 6,
+      "premise": "Çocuk uyuyamayan arkadaşına ayın aydınlattığı yuvarlak, ince ve uzun şekilleri gösterir. Birlikte bakınca ikisi de yavaşlar.",
+      "editorialGuidance": "Dört girişten biri, tanıdık bir eşyanın biçimine dikkat çeker. Çocuk arkadaşına aynı biçimi gösterir. Olay aynı odada başlar ve biter.",
+      "requires": {
+        "setting": {
+          "allOf": [
+            "isRestingPlace"
+          ]
+        },
+        "casting": [
+          "needsCare"
+        ],
+        "discovery": {
+          "allOf": [
+            "isAudible",
+            "impliesNeed"
+          ]
+        }
+      },
+      "forbids": {
+        "companion": [
+          "canCarry"
+        ],
+        "setting": [
+          "isHazardous"
+        ],
+        "nature": [
+          "person"
+        ]
+      },
+      "titlePatterns": [
+        "Ay Işığında Şekiller",
+        "Penceredeki Ay",
+        "{{companion.name}} Ay Işığında",
+        "Ayın Aydınlattığı Oda"
+      ],
+      "pages": [
+        {
+          "pageNumber": 1,
+          "role": "hook",
+          "beat": "establish_ordinary",
+          "emotion": "ease"
+        },
+        {
+          "pageNumber": 2,
+          "role": "discovery",
+          "beat": "notice_anomaly",
+          "emotion": "tenderness",
+          "supportingBeat": "meet_companion"
+        },
+        {
+          "pageNumber": 3,
+          "role": "problem",
+          "beat": "take_charge",
+          "emotion": "duty"
+        },
+        {
+          "pageNumber": 4,
+          "role": "attempt",
+          "beat": "approach",
+          "emotion": "tenderness",
+          "supportingBeat": "tend"
+        },
+        {
+          "pageNumber": 5,
+          "role": "resolution",
+          "beat": "patient_wait",
+          "emotion": "calm",
+          "supportingBeat": "restore"
+        },
+        {
+          "pageNumber": 6,
+          "role": "emotional_ending",
+          "beat": "warm_close",
+          "emotion": "calm"
+        }
+      ]
+    },
+    {
       "id": "bp_bedtime_listening_001",
       "schemaVersion": 2,
       "version": "1.0.0",
@@ -11338,6 +11427,18 @@
     "familyMoments": [
       "revisit",
       "warm_close"
+    ],
+    "plotThreads": [
+      {
+        "id": "series_garden_snail_trail",
+        "settingID": "setting_night_garden_001",
+        "mode": "adventure",
+        "ageBand": "5-6",
+        "lines": [
+          { "episode": 3, "text": "Yaprağın kenarında gümüş gibi ince bir iz vardı. Yağmur damlaları yuvarlaktı, bu izse yaprağın öbür ucuna kadar uzanıyordu. Acaba oradan kim geçmişti?" },
+          { "episode": 4, "text": "Bu kez yaprağın ucunda küçük bir salyangoz vardı. Salyangoz ağır ağır ilerleyince arkasında gümüş gibi ince bir iz kaldı. Yaprağa o çizgiyi kimin bıraktığı artık belliydi." }
+        ]
+      }
     ],
     "continuations": [
       {

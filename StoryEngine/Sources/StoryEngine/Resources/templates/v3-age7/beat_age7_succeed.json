@@ -399,7 +399,7 @@
       "id": "a7_sc_j_pw_h5_01",
       "visual": [{"subject": "companion", "presence": "present", "states": []}],
       "visualReview": "auto",
-      "text": "Beklenen an sonunda geldi. {{child.name}} gözlerini ayırmadan izledi. Her şey, tam olması gereken zamanda oldu. {{companion.name}} ona dönüp yavaşça başını salladı.",
+      "text": "Beklenen an sonunda geldi. {{child.name}} bu kez neyin önce, neyin sonra olduğunu aklında tuttu. Gördüklerini sırasıyla {{companion.name}}'e anlattı. Bekleyince başta kaçırdığı ayrıntıyı fark etmişti.",
       "requiredSlots": [
         "child.name",
         "companion.name"

@@ -185,6 +185,35 @@ final class SurfacesTests: XCTestCase {
         XCTAssertEqual(MPSurfaceLink.tonight.url.absoluteString, "magicpaper://tonight")
     }
 
+    func testLatestResumeComparesPersonalAndCatalogReadingDates() {
+        var catalogBook = resume
+        catalogBook.source = .catalog
+        let catalog = MPTonight.ResumeCandidate(book: catalogBook, lastReadAt: Date(timeIntervalSince1970: 10))
+        let personal = MPTonight.ResumeCandidate(book: resume, lastReadAt: Date(timeIntervalSince1970: 20))
+        let undated = MPTonight.ResumeCandidate(book: resume, lastReadAt: nil)
+        XCTAssertEqual(MPTonight.ResumeCandidate.latest(personal, catalog), resume)
+        XCTAssertEqual(MPTonight.ResumeCandidate.latest(undated, catalog), catalogBook)
+    }
+
+    func testFinishedFavoriteResolvesToRereadAndLinksToTheSameBook() throws {
+        let id = UUID()
+        let favorite = MPTonight.Daily(title: "En sevdiğim", minutes: 5,
+                                       storyID: id, isReread: true)
+        let inputs = MPTonight.Inputs(bedtime: nil, resume: nil, readToday: false, daily: favorite)
+        let result = MPTonight.resolve(inputs, now: Date())
+        XCTAssertEqual(result, .reread(favorite))
+        XCTAssertEqual(result.bookLink, .recommendedBook(id, nil))
+        XCTAssertEqual(MPSurfaceLink(url: try XCTUnwrap(result.bookLink).url), .recommendedBook(id, nil))
+    }
+
+    func testResumeBookLinksRoundTripWithSource() {
+        let id = UUID()
+        for source in [nil, .catalog, .original] as [MPTonight.BookSource?] {
+            let link = MPSurfaceLink.resumeBook(id, source)
+            XCTAssertEqual(MPSurfaceLink(url: link.url), link)
+        }
+    }
+
     func testOtherLinksAreNotSurfaces() {
         for text in ["magicpaper://invite/ABCD1234", "magicpaper://parent", "magicpaper://tonight/extra",
                      "https://magicpaper-393a7.web.app/i/ABCD1234", "other://tonight"] {
