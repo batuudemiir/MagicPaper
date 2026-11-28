@@ -404,7 +404,7 @@ final class LibraryMigration {
         do {
             let wanted = Set(source.stories.map(\.id))
             for id in store.storyIDsOnDisk().subtracting(wanted) {
-                store.deleteStory(id: id)
+                try store.deleteStory(id: id)
             }
             for story in source.stories {
                 try store.writeStory(story)

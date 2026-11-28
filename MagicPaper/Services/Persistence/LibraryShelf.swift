@@ -137,7 +137,8 @@ final class LibraryShelf {
         }
     }
 
-    private func saveLegacy(_ stories: [Story]) {
+    @discardableResult
+    private func saveLegacy(_ stories: [Story]) -> Bool {
         do {
             let encoded = try JSONEncoder().encode(stories)
             let dataSize = encoded.count
@@ -154,11 +155,13 @@ final class LibraryShelf {
             // has verified; never the source of a failure here, because this
             // store is still the authoritative one.
             migration?.reconcile(stories: stories)
+            return true
         } catch {
             // Önceden `try?` idi: kodlama başarısız olduğunda hiçbir şey
             // yazılmıyor ve hiçbir şey söylenmiyordu.
             assertionFailure("Masallar kaydedilemedi: \(error)")
             logger.error("🛑 Masallar KAYDEDİLEMEDİ, bu oturumdaki değişiklikler kaybolacak: \(String(describing: error))")
+            return false
         }
     }
 
@@ -218,9 +221,8 @@ final class LibraryShelf {
         let wanted = Set(stories.map(\.id))
         let protected = protectedIDs
 
-        for id in knownIDs.subtracting(wanted).subtracting(protected) {
-            store.deleteStory(id: id)
-        }
+        let removed = knownIDs.subtracting(wanted)
+        let deleted = deleteDiskStories(removed, store: store)
 
         var written: [UUID] = []
         for story in stories where !protected.contains(story.id) {
@@ -230,8 +232,38 @@ final class LibraryShelf {
                 logger.error("🛑 Masal dosyası yazılamadı: \(story.id.uuidString, privacy: .public)")
             }
         }
-        knownIDs = wanted
+        knownIDs = wanted.union(removed.subtracting(deleted))
         lastWrittenStoryIDs = written
+    }
+
+    /// Returns the IDs removed from the authoritative store.
+    func deleteStories(_ ids: Set<UUID>, keeping stories: [Story]) -> Set<UUID> {
+        guard !ids.isEmpty else { return [] }
+        switch mode {
+        case .legacy:
+            return saveLegacy(stories) ? ids : []
+        case .disk:
+            guard let store = migration?.store else { return [] }
+            let deleted = deleteDiskStories(ids, store: store)
+            knownIDs.subtract(deleted)
+            return deleted
+        case .readOnly:
+            noteReadOnlySave()
+            return []
+        }
+    }
+
+    private func deleteDiskStories(_ ids: Set<UUID>, store: LibraryFileStore) -> Set<UUID> {
+        var deleted: Set<UUID> = []
+        for id in ids.subtracting(protectedIDs) {
+            do {
+                try store.deleteStory(id: id)
+                deleted.insert(id)
+            } catch {
+                logger.error("Masal dosyası silinemedi: \(id.uuidString, privacy: .public)")
+            }
+        }
+        return deleted
     }
 
     // MARK: - Favourites
