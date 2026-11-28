@@ -176,7 +176,7 @@ struct MainContentView: View {
             restoreSettled: sync.restored,
             hasProfiles: !profileManager.profiles.isEmpty,
             hasCurrentProfile: profileManager.currentProfile != nil,
-            storyFirst: MPRemoteFlags.value(.storyBeforeAccount, default: false) && !firstStoryDone && !signInFirst))
+            storyFirst: MPFeatures.storyBeforeAccount && !firstStoryDone && !signInFirst))
     }
 
     var body: some View {

@@ -24,6 +24,16 @@ enum MPFeatures {
     static var sleepMode: Bool {
         sleepModeVoiceReady && MPRemoteFlags.value(.sleepMode, default: true)
     }
+
+    static var storyBeforeAccount: Bool {
+        #if DEBUG
+        let arguments = UserDefaults.standard.volatileDomain(forName: UserDefaults.argumentDomain)
+        let value = arguments["mpStudyStoryFirst"] as? String
+        if value == "YES" { return true }
+        if value == "NO" { return false }
+        #endif
+        return MPRemoteFlags.value(.storyBeforeAccount, default: false)
+    }
 }
 
 /// Uzaktan bayraklar (Faz 6): imzalı içerik akışından (`ContentFeed.flags`) gelir,

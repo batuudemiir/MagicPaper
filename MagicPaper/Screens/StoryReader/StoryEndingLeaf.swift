@@ -153,9 +153,12 @@ struct StoryEndingLeaf: View {
             }
     }
 
-    private var question: String? { StoryTalkPrompts.questions(for: story).first }
+    private var question: String? {
+        guard settings.talkPrompts else { return nil }
+        return StoryTalkPrompts.questions(for: story).first
+    }
 
-    /// Sıra: 1 Ragi ve başlık, sonra her kazanılan, en son Ragi'nin sorusu.
+    /// Sıra: Ragi ve başlık, sonra her kazanılan.
     /// Rozet anı az önce titreşimi ve sesi verdiyse burada tekrar verilmez:
     /// eylem başına bir titreşim.
     private func celebrate(fanfare: Bool = true) async {
