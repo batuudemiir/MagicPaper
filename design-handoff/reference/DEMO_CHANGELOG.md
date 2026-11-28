@@ -1,3 +1,9 @@
+### 2026-11-29 · codex/design-system-catalog@e7a2fcbe · UX görselini HTML'e göm
+
+- UX sunumundaki PNG, HTML'nin içine gömüldü; sunumu tek başına açınca ayrı görsel dosyası yolu gerekmiyor.
+- Ürün kodu değişmedi. Gömülü görsel kaynağı ve alt metin doğrulandı; test/build/simülatör çalıştırılmadı.
+- Etkilenen dosya: `design-handoff/proposals/2026-11-28-ana-sayfa-ux-gorsellestirmeleri/index.html`.
+
 ### 2026-11-28 · codex/design-system-catalog@8548e2ff · Ana sayfa UX görselleri
 
 - Mevcut uygulama sahneleri, Ragi illüstrasyonları, tasarım renkleri ve gezinmesiyle ana sayfanın üç durum görselleştirmesi hazırlandı: yeni akşam önerisi, kaldığın yerden devam ve uyku saati.
