@@ -1,3 +1,10 @@
+## 28 Kasım 2026 · codex/design-system-catalog@c0924e02 · Tek Premium planını bilgi kartı yap
+
+- Paywall’daki tek Premium seçeneği artık tıklanabilir/radyo görünümlü değil; fiyat ve plan bilgisi statik kartta gösteriliyor. Aylık/yıllık seçimi ayrı denetimde kaldı.
+- Satın alma, deneme ve ürün kontrolü tek mevcut Premium planına bağlandı.
+- `xcodebuild build` denendi; paket bağımlılıkları için `github.com` çözümlenemediği için derleme tamamlanmadı. Test ve simülatör çalıştırılmadı.
+- Etkilenen dosya: `MagicPaper/Screens/PaywallView.swift`.
+
 ## 28 Kasım 2026 · codex/design-system-catalog@8573f7f8 · UX metinleri ve kullanılabilirlik protokolü
 
 - Boş Kitaplık metni, görünen “İlk masalını yaz” düğmesiyle eşleşecek şekilde düzeltildi; klasiklerin Masallar sekmesinde olduğu açıklandı.

@@ -11,7 +11,6 @@ struct PaywallView: View {
     @StateObject private var revenueCat = RevenueCatManager.shared
 
     @State private var showPlans = false
-    @State private var selectedTier: SubscriptionManager.SubscriptionTier = .premium
     @State private var cycle: Cycle = .monthly
     @State private var isPurchasing = false
     @State private var purchaseError: String?
@@ -38,9 +37,9 @@ struct PaywallView: View {
 
     private var periodLabel: String { cycle == .yearly ? "/yıl" : "/ay" }
 
-    /// Seçilen plan için gerçek bir StoreKit ürünü var mı?
+    /// Premium plan için gerçek bir StoreKit ürünü var mı?
     private var hasLiveProduct: Bool {
-        revenueCat.hasPackage(for: selectedTier, period: period)
+        revenueCat.hasPackage(for: .premium, period: period)
     }
 
     private struct Benefit {
@@ -63,13 +62,13 @@ struct PaywallView: View {
 
     /// Mağazada tanımlı ücretsiz deneme (gün); yoksa deneme sözü verilmez.
     private var trialDays: Int? {
-        revenueCat.freeTrialDays(for: selectedTier, period: period)
+        revenueCat.freeTrialDays(for: .premium, period: period)
     }
 
     /// App Store 3.1.2: dönem, fiyat ve otomatik yenileme satın alma düğmesinin yanında.
     private var renewalNote: String {
         let trial = trialDays.map { "İlk \($0) gün ücretsiz, sonra " } ?? ""
-        return "\(trial)\(price(selectedTier))\(periodLabel). Ödeme Apple Kimliği hesabından alınır. "
+        return "\(trial)\(price(.premium))\(periodLabel). Ödeme Apple Kimliği hesabından alınır. "
             + "Abonelik, dönem bitmeden en az 24 saat önce iptal edilmezse aynı fiyatla kendiliğinden yenilenir."
     }
 
@@ -169,32 +168,22 @@ struct PaywallView: View {
     }
 
     private func planCard(_ tier: SubscriptionManager.SubscriptionTier, name: String) -> some View {
-        let selected = selectedTier == tier
-        return Button { selectedTier = tier } label: {
-            HStack(alignment: .center, spacing: MPSpacing.md) {
-                Circle()
-                    .strokeBorder(selected ? MPColor.actionPrimary : MPColor.borderKid, lineWidth: 2.5)
-                    .background(Circle().fill(selected ? MPColor.actionPrimary : .clear).padding(MPSpacing.xxs))
-                    .frame(width: 26, height: 26)
-                    .accessibilityHidden(true)
-                VStack(alignment: .leading, spacing: MPSpacing.xxs) {
-                    Text(name).mpText(.section).foregroundStyle(MPColor.textPrimary)
-                    Text("Gün boyu masal ve tam kitaplık").mpText(.footnote).foregroundStyle(MPColor.textSecondary)
-                }
-                Spacer(minLength: 0)
-                VStack(alignment: .trailing, spacing: 0) {
-                    Text(price(tier)).mpText(.page).foregroundStyle(MPColor.textPrimary)
-                    Text(periodLabel).mpText(.footnote).foregroundStyle(MPColor.textSecondary)
-                }
+        HStack(alignment: .center, spacing: MPSpacing.md) {
+            VStack(alignment: .leading, spacing: MPSpacing.xxs) {
+                Text(name).mpText(.section).foregroundStyle(MPColor.textPrimary)
+                Text("Gün boyu masal ve tam kitaplık").mpText(.footnote).foregroundStyle(MPColor.textSecondary)
             }
-            .padding(MPSpacing.lg)
-            .background(MPColor.backgroundSurface, in: RoundedRectangle(cornerRadius: MPRadius.card, style: .continuous))
-            .overlay(RoundedRectangle(cornerRadius: MPRadius.card, style: .continuous)
-                .strokeBorder(selected ? MPColor.actionPrimary : MPColor.borderKid, lineWidth: selected ? 3 : 1.5))
+            Spacer(minLength: 0)
+            VStack(alignment: .trailing, spacing: 0) {
+                Text(price(tier)).mpText(.page).foregroundStyle(MPColor.textPrimary)
+                Text(periodLabel).mpText(.footnote).foregroundStyle(MPColor.textSecondary)
+            }
         }
-        .buttonStyle(MPPressStyle())
+        .padding(MPSpacing.lg)
+        .background(MPColor.backgroundSurface, in: RoundedRectangle(cornerRadius: MPRadius.card, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: MPRadius.card, style: .continuous)
+            .strokeBorder(MPColor.borderKid, lineWidth: 1.5))
         .accessibilityElement(children: .combine)
-        .accessibilityAddTraits(selected ? .isSelected : [])
     }
 
     // MARK: - Satın alma
@@ -212,7 +201,7 @@ struct PaywallView: View {
         isPurchasing = true
         purchaseError = nil
 
-        revenueCat.purchaseTier(selectedTier, period: period) { success, error in
+        revenueCat.purchaseTier(.premium, period: period) { success, error in
             isPurchasing = false
             if success {
                 dismiss()
