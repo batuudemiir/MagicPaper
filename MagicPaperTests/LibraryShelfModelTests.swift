@@ -178,11 +178,13 @@ final class LibraryShelfModelTests: XCTestCase {
 
     /// Kendi masalının kapağı başlık kapağı: adı ve modun tonu kapakta.
     func testOwnStoryCoverIsATitleCoverInItsModeTone() {
-        let bedtime = Self.story("Ay Dede", mode: "bedtime")
+        let companionID = "companion_fox_pilot_001"
+        let bedtime = Self.story("Ay Dede", mode: "bedtime", companionID: companionID)
         XCTAssertEqual(LibraryShelfModel.coverArt(bedtime),
                        .title("Ay Dede", tone: .lav, modeSymbol: StoryMode.bedtime.symbol,
-                              worldSymbol: MP.World.orman.icon))
-        guard case .title(_, let tone, let symbol, _) = LibraryShelfModel.coverArt(ReaderFixtures.textStory(pages: 2)) else {
+                              worldSymbol: MP.World.orman.icon, companionID: companionID))
+        XCTAssertEqual(ReaderStory(from: bedtime).companionID, companionID)
+        guard case .title(_, let tone, let symbol, _, _) = LibraryShelfModel.coverArt(ReaderFixtures.textStory(pages: 2)) else {
             return XCTFail("modsuz masal da başlık kapağı almalı")
         }
         XCTAssertEqual(tone, .sky)
@@ -205,11 +207,11 @@ final class LibraryShelfModelTests: XCTestCase {
                                 now: now, calendar: calendar)
     }
 
-    private static func story(_ title: String, mode: String, pages: Int = 2) -> Story {
+    private static func story(_ title: String, mode: String, pages: Int = 2, companionID: String = "c") -> Story {
         var story = ReaderFixtures.textStory(pages: pages, title: title)
         story.origin = StoryOrigin(
             seed: "s", storyIdeaID: nil, blueprintID: "b", settingID: "st",
-            companionID: "c", discoveryID: "d", fingerprint: "f", catalogVersion: "v",
+            companionID: companionID, discoveryID: "d", fingerprint: "f", catalogVersion: "v",
             worldID: "orman", modeID: mode, selectionStrategy: "direct", ageBand: "5-6"
         )
         return story

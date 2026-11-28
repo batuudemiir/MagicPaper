@@ -27,7 +27,7 @@ struct StickerView: View {
     @ViewBuilder
     private var face: some View {
         switch sticker.art {
-        case .title(_, let tone, let modeSymbol, let worldSymbol):
+        case .title(_, let tone, let modeSymbol, let worldSymbol, _):
             ZStack {
                 tone.soft
                 MPIcon(modeSymbol ?? worldSymbol, size: size * 0.38, weight: .semibold)

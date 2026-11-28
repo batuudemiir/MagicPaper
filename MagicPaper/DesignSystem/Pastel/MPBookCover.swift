@@ -3,23 +3,21 @@
 //
 // Kitaplıkta iki tür kitap yan yana durur: Günlük'ün boyalı klasikleri ve
 // çocuğun kendi masalları. Klasikler Günlük'teki kapaklarıyla durur. Kendi
-// masalının kapağı başlık kapağıdır (Batuhan, 21 Ekim): mod renginde kâğıt,
-// ortada masalın adı, üstte mod simgesi, altta dünya simgesi ve yıldız.
-// Mozaik kapaklar birbirine çok benziyordu; masalı ayırt eden adı, kapağın
-// kendisi o. Masal setinin illüstrasyon kapağı gelirse o kullanılır.
+// masalının kapağında başlık ve masala eşlik eden arkadaş yer alır.
 // Bütünlük biçimden gelir: hepsi Günlük rafının ölçüsünde (128 × 176 oranı),
 // aynı köşe ve aynı sert alt kenarla. Sağ üstte tek rozet yeri; öncelik
 // yarım → bölüm → favori.
 
 import SwiftUI
+import UIKit
 
 struct MPBookCover: View {
     enum Art: Equatable {
         /// Boyalı ya da illüstrasyon kapak.
         case image(String, focus: ClassicFocus = .center)
-        /// Başlık kapağı: mod tonunda kâğıt, ortada masalın adı.
-        /// `modeSymbol` yoksa (modu bilinmeyen eski masal) simge çizilmez.
-        case title(String, tone: MPWorldTone, modeSymbol: String?, worldSymbol: String)
+        /// Başlık kapağı ve çıkartma için masalın işaretleri.
+        case title(String, tone: MPWorldTone, modeSymbol: String?, worldSymbol: String,
+                   companionID: String? = nil)
     }
 
     enum Badge: Equatable {
@@ -58,8 +56,8 @@ struct MPBookCover: View {
         switch art {
         case let .image(name, focus):
             ClassicCoverImage(asset: name, focus: focus, seed: name)
-        case let .title(title, tone, _, _):
-            TitleCoverFace(title: title, tone: tone, width: width)
+        case let .title(title, tone, _, _, companionID):
+            TitleCoverFace(title: title, tone: tone, companionID: companionID)
         }
     }
 
@@ -120,24 +118,58 @@ extension MPWorldTone {
     }
 }
 
-/// Kâğıt dokusu ve masal başlığı, dar kartlarda da aynı düzeni kullanır.
-private struct TitleCoverFace: View {
+/// Kitap kartı ve okuyucu aynı kâğıt katmanlarını ve arkadaş portresini kullanır.
+struct TitleCoverFace: View {
     let title: String
     let tone: MPWorldTone
-    let width: CGFloat
+    let companionID: String?
+
+    private var portrait: UIImage? {
+        companionID.flatMap(CompanionPortraitCatalog.assetName(for:)).flatMap { UIImage(named: $0) }
+    }
 
     var body: some View {
-        ZStack {
-            tone.soft
-            Image(uiImage: ReaderGrain.tile).resizable(resizingMode: .tile)
-                .opacity(0.06).blendMode(.multiply)
-            Text(title)
-                .font(MP.F.displaySM())
-                .foregroundStyle(tone.coverTitle)
-                .multilineTextAlignment(.center)
-                .lineLimit(4)
-                .minimumScaleFactor(0.6)
-                .padding(width < 90 ? MPSpacing.xs : MPSpacing.md)
+        GeometryReader { geometry in
+            let size = geometry.size
+            let inset = size.width < 90 ? MPSpacing.xs : MPSpacing.md
+            let portraitSize = min(size.width * 0.54, size.height * 0.43)
+            ZStack(alignment: .bottomTrailing) {
+                MPColor.glowDawnBase
+
+                RoundedRectangle(cornerRadius: MP.R.lg)
+                    .fill(MPColor.glowGold)
+                    .frame(width: size.width, height: size.height * 0.36)
+                    .rotationEffect(.degrees(-12))
+                    .offset(x: size.width * 0.18, y: size.height * 0.09)
+
+                RoundedRectangle(cornerRadius: MP.R.lg)
+                    .fill(tone.soft)
+                    .frame(width: size.width, height: size.height * 0.33)
+                    .rotationEffect(.degrees(12))
+                    .offset(x: -size.width * 0.25, y: size.height * 0.11)
+
+                if let portrait {
+                    Image(uiImage: portrait)
+                        .resizable()
+                        .scaledToFit()
+                        .frame(width: portraitSize, height: portraitSize, alignment: .bottomTrailing)
+                        .padding(inset)
+                        .accessibilityHidden(true)
+                }
+
+                Text(title)
+                    .font(size.width >= MPBookCover.wideBadgeWidth ? MP.F.displayLG() : MP.F.displaySM())
+                    .foregroundStyle(MPColor.glowNightBase)
+                    .multilineTextAlignment(.leading)
+                    .lineLimit(4)
+                    .minimumScaleFactor(0.5)
+                    .frame(width: max(0, size.width - inset * 2),
+                           height: max(0, size.height * 0.57 - inset * 2), alignment: .leading)
+                    .padding(inset)
+                    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+            }
+            .frame(width: size.width, height: size.height)
+            .clipped()
         }
     }
 }
