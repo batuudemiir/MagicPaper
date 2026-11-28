@@ -180,6 +180,12 @@ Bu dosya, MagicPaper Kids demo canvas'ının hafızası. Kaynak koddaki CLAUDE.m
 
 ## Değişiklik günlüğü
 
+### 2026-11-29 · codex/p56-wave-runtime · L5 aday yükleyicisi
+
+- Dokuz L5 kitabının kanonik kaynağı ve editoryal farkları Swift paket hazırlığında birleştirildi. Eski ve yeni sayfa kaynak kimlikleri ile özetleri doğrulanıyor.
+- Bir XCTest geçti. Dokuz kitap ve 72 sayfa yüklendi, özeti güncellenmeden değiştirilen metin reddedildi. Uygulama entegrasyonu ve simülatör koşusu yapılmadı.
+- Etkilenen dosyalar `P56L5CandidateLoader.swift` ve `P56L5CandidateLoaderTests.swift`.
+
 ### 2026-11-29 · codex/p56-wave-runtime · L5 adaylarında kaynak ve gruplama regresyonu
 
 - Sekiz ek L5 adayının kitap ve sayfa özetleri, önceki kaynak kimlikleri ve gruplama olayları XCTest'e alındı. Simit’in Süpürgesi ile birlikte dokuz aday kaynak kontrolü kapsamında.
