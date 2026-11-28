@@ -174,6 +174,11 @@ Bu dosya, MagicPaper Kids demo canvas'ının hafızası. Kaynak koddaki CLAUDE.m
 
 ## Değişiklik günlüğü
 
+### 2026-11-28 · codex/design-system-catalog · Yeni masal kaydetme hatası
+
+- Yeni masal, kitaplık kaydı tamamlanınca yayımlanıyor. Kayıt hatasında uygulama tekrar deneme mesajı gösteriyor ve masal hakkı tüketilmiyor.
+- Başarısız kayıt ve yeniden deneme için regresyon testi eklendi. iOS cihaz hedefinde uygulama ve testler derlendi. iOS 27 simülatör çalışma zamanı mevcut olmadığından test çalıştırılmadı.
+
 ### 2026-11-28 · codex/design-system-catalog · Masal silme hataları
 
 - Masal kaydı silinemediğinde kitaplık öğesi ve ilişkili dosyalar korunuyor. Profil ve hesap eşitleme akışları silme hatasını başarı olarak işaretlemiyor.

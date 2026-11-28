@@ -316,10 +316,14 @@ extension StoryGenerationManager {
             existing: stories
         )
 
-        stories.insert(story, at: 0)
-        saveStories()
+        try persistNewStory(story)
         MPFunnel().record(.firstStory)
         return story
+    }
+
+    func persistNewStory(_ story: Story) throws {
+        try library.saveNewStory(story, alongside: stories)
+        stories.insert(story, at: 0)
     }
 
     /// The modes of this child's most recent stories, newest first.

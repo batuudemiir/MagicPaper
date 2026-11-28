@@ -70,7 +70,33 @@ final class LibraryShelf {
         }
     }
 
+    enum NewStorySaveFailure: Error {
+        case unavailable
+        case writeFailed
+    }
+
     // MARK: - Stories
+
+    /// Creation needs confirmation before publishing the new book or charging a use.
+    func saveNewStory(_ story: Story, alongside stories: [Story]) throws {
+        switch mode {
+        case .legacy:
+            guard saveLegacy([story] + stories) else { throw NewStorySaveFailure.writeFailed }
+        case .disk:
+            guard let store = migration?.store, !protectedIDs.contains(story.id) else {
+                throw NewStorySaveFailure.unavailable
+            }
+            do {
+                try store.writeStory(story)
+                knownIDs.insert(story.id)
+            } catch {
+                throw NewStorySaveFailure.writeFailed
+            }
+        case .readOnly:
+            noteReadOnlySave()
+            throw NewStorySaveFailure.unavailable
+        }
+    }
 
     func load() -> [Story] {
         switch mode {
@@ -157,10 +183,7 @@ final class LibraryShelf {
             migration?.reconcile(stories: stories)
             return true
         } catch {
-            // Önceden `try?` idi: kodlama başarısız olduğunda hiçbir şey
-            // yazılmıyor ve hiçbir şey söylenmiyordu.
-            assertionFailure("Masallar kaydedilemedi: \(error)")
-            logger.error("🛑 Masallar KAYDEDİLEMEDİ, bu oturumdaki değişiklikler kaybolacak: \(String(describing: error))")
+            logger.error("Masallar kodlanamadığı için kaydedilemedi")
             return false
         }
     }
