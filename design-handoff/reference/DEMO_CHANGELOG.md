@@ -202,6 +202,11 @@ Bu dosya, MagicPaper Kids demo canvas'ının hafızası. Kaynak koddaki CLAUDE.m
 
 ## Değişiklik günlüğü
 
+### 2026-11-29 · codex/design-system-catalog, commit yok · Firebase masal adresi
+
+- İmzalı masal akışının adresi, Firebase CLI site listesinde doğrulanan `magicpaper-393a7-f2d31.web.app` olarak güncellendi. Yayın rehberi aynı siteyi gösteriyor.
+- Plist ve yerel akış imzası doğrulandı. Firebase API DNS erişimi olmadığı için Hosting önizlemesi yayımlanamadı. Etkilenen dosyalar `MagicPaper/Info.plist`, `docs/REMOTE_CONTENT.md` ve bu günlük.
+
 ### 2026-11-29 · codex/design-system-catalog, commit yok · Uzaktan haftalık masal seçkisi
 
 - İmzalı içerik akışına saat aralıklı Masallar seçkisi eklendi. Yayın aracı kimlikleri ve tarihleri denetler. Uygulama seçkiyi süre dolana kadar gösterir ve gerektiğinde yerleşik kataloğa döner.
