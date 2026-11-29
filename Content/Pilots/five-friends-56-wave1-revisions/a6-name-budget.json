@@ -1,0 +1,43 @@
+{
+  "status": "editorial-candidates",
+  "books": [
+    {
+      "baseBookID": "pilot56_book_a6_hedgehog_v1",
+      "baseBookSHA256": "528591c8fc4b11ab572a1958174d4c670f64f7b961d9fe76c1d7d25ed8aaa3f6",
+      "candidateBookID": "pilot56_book_a6_hedgehog_v2",
+      "pages": [
+        {
+          "pageNumber": 4,
+          "replacementText": "Deniz bir dal alıp toprağa harita çizdi. Haritada bir kaya, eğri bir ağaç ve bir çalılık vardı. Sonuna küçük bir piknik örtüsü koydu. Kestane kayanın yanında durdu.",
+          "pageSource": {
+            "id": "p56_wave1_pilot56_book_a6_hedgehog_v2_p04",
+            "sha256UTF8": "b422c141ad558948dd1d18c44158df421b7802283f97d0638caaf9a04fb94402",
+            "supersedes": {
+              "id": "p56_wave1_pilot56_book_a6_hedgehog_v1_p04",
+              "sha256UTF8": "d80b613c7def8e0a120db818f3f81df1ea9bf309ba39ffa19aa428c2d27c59c2"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "baseBookID": "pilot56_book_a6_cat_event02_v1",
+      "baseBookSHA256": "e9de6347a667dbc6f1672de8b58df444df08efbaad0960b11511ae3d9635ae3d",
+      "candidateBookID": "pilot56_book_a6_cat_event02_v2",
+      "pages": [
+        {
+          "pageNumber": 4,
+          "replacementText": "Deniz bir dal alıp toprağa resim çizdi. Bir kütük, beyaz bir taş ve iki çam çizdi. Sonuna minik bir bank ekledi. Simit çizimin üstüne basmamaya çalıştı.",
+          "pageSource": {
+            "id": "p56_wave1_pilot56_book_a6_cat_event02_v2_p04",
+            "sha256UTF8": "b3d3ba35c1c11fd370f8bca76aaa78e2622a632ff0e46b28906e138294493556",
+            "supersedes": {
+              "id": "p56_wave1_pilot56_book_a6_cat_event02_v1_p04",
+              "sha256UTF8": "e87a2c8ae5df7a4aee47439366b778924c55d11602cbb99caea17c1f1d73f8ab"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
