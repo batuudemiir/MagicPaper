@@ -202,6 +202,13 @@ Bu dosya, MagicPaper Kids demo canvas'ının hafızası. Kaynak koddaki CLAUDE.m
 
 ## Değişiklik günlüğü
 
+### 2026-11-29 · codex/design-system-catalog · Uygulama görsel envanteri
+
+- Kaynak ve katalog karşılaştırması 11 bekleyen kapak belirledi. Sekiz kapak 42 masal ve beş seri kaydına, üç kapak yerel Original eşlemelerine ait.
+- 190 image set dosya referansı, 14 Ragi adı, beş arkadaş portresi ve 36 yer kimliği denetlendi. 34 Masal Haritam çizimi çalışma ağacında mevcut ve Git tarafından izlenmiyor.
+- Uygulama kodu ve çizimler korunarak statik denetim yapıldı. Xcode testleri ve simülatör çalıştırılmadı. Etkilenen dosya bu günlük.
+
+
 ### 2026-11-29 · codex/design-system-catalog · Arkadaş portreli masal kapakları
 
 - Kişiye özel metin masalları Kitaplık ve okuyucuda krem zemin, sola yaslı başlık ve renkli kâğıt katmanları kullanır. Kapağın portresi kayıtlı arkadaş kimliğine göre mevcut beş görselden seçilir. Tanınmayan kimlikte kapak portresiz kalır.
