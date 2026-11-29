@@ -13,7 +13,7 @@ Bu belge yayın sürecini ve uygulamanın neye nasıl güvendiğini anlatır.
 | Yayımlanan dosyalar | `hosting/public/content/feed.json`, `feed.json.sig`, `catalog/<sürüm>.json` |
 | MagicPaper Original masalları (bir masal = bir klasör) | `Content/Originals/published/<slug>/` (`Content/Originals/README.md`) |
 | Original kapakları (yayımlanan) | `hosting/public/content/originals/<slug>.jpg`, özeti `feed.json` içinde |
-| Barındırma | Firebase Hosting, proje `magicpaper-393a7` → `https://magicpaper-393a7.web.app/content/` |
+| Barındırma | Firebase Hosting, proje ve site `magicpaper-393a7-f2d31` → `https://magicpaper-393a7-f2d31.web.app/content/` |
 | Uygulama ayarı | `Info.plist`: `MPContentBaseURL`, `MPContentSigningKey` |
 
 ## Güven zinciri
@@ -76,11 +76,9 @@ Original yokken akışta `originals` anahtarı hiç yazılmaz. Eski uygulamalar 
 
 ## Masallar sekmesinde haftalık seçki
 
-İlk kurulumda Firebase Console'dan **Hosting site kimliğini** kontrol edin. Uygulamadaki
-`MPContentBaseURL` adresi `magicpaper-393a7.web.app` iken `hosting/.firebaserc`
-varsayılan proje olarak `magicpaper-393a7-f2d31` gösteriyor. Proje kimliği ve Hosting
-site kimliği farklı olabilir. Üretime geçmeden önce bu sitede
-`/content/feed.json` ve `/content/feed.json.sig` dosyalarını doğrulayın.
+Firebase CLI site listesinde proje ve Hosting sitesi `magicpaper-393a7-f2d31`.
+`MPContentBaseURL` aynı sitenin `/content/` adresine yönelir. İlk yayından önce
+`/content/feed.json` ve `/content/feed.json.sig` dosyalarını önizlemede doğrulayın.
 Yayın anahtarının açık yarısı, dağıtımdaki uygulamanın `MPContentSigningKey` değeriyle
 eşleşmelidir. Mevcut anahtar için önce `content-publisher public-key` kullanın.
 
