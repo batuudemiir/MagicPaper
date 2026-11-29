@@ -95,6 +95,7 @@ final class P56StoryMapperTests: XCTestCase {
         XCTAssertTrue(story.pages.allSatisfy { $0.provenance?.p56?.packageVersion == P56PinnedSource.packageVersion })
     }
 
+    @MainActor
     func testWave1WriterRoundTripsTheNewSourceAndPageChain() throws {
         let root = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
         let file = "MagicPaper/StoryEngineBridge/Pilots/P56/\(P56Wave1Preview.version).p56payload.json"
@@ -111,7 +112,19 @@ final class P56StoryMapperTests: XCTestCase {
         let oldIDs = base.books.filter { $0.companionID == friend && $0.mode == .learning }.map(\.id)
         let story = try writer.write(context: context, mode: .learning, strategy: .direct,
             safety: .mostProtective, package: base, seed: "7", recentBookIDs: oldIDs)
-        let reopened = try JSONDecoder().decode(Story.self, from: JSONEncoder().encode(story))
+        let old = try P56StoryWriter().write(context: context, mode: .learning, strategy: .direct,
+            safety: .mostProtective, package: base, seed: "7")
+        let suite = "p56.wave1.shelf.\(UUID().uuidString)"
+        let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
+        defer { defaults.removePersistentDomain(forName: suite) }
+        let shelf = LibraryShelf(defaults: defaults, migration: nil)
+        shelf.save([story, old])
+        shelf.flush()
+        let reloaded = LibraryShelf(defaults: defaults, migration: nil).load()
+        let reopened = try XCTUnwrap(reloaded.first { $0.id == story.id })
+        let reopenedV4 = try XCTUnwrap(reloaded.first { $0.id == old.id })
+        XCTAssertEqual(reopenedV4.origin?.contentSource?.p56Reference, base.sourceReference)
+        XCTAssertEqual(reopenedV4.pages.map(\.text), old.pages.map(\.text))
         XCTAssertEqual(reopened.origin?.contentSource?.p56Reference?.packageVersion, "p56-wave1-text-candidate-v1")
         XCTAssertEqual(reopened.origin?.contentSource?.p56Reference?.payloadSHA256, P56Digest.sha256(payload))
         XCTAssertEqual(reopened.origin?.companionID, friend)

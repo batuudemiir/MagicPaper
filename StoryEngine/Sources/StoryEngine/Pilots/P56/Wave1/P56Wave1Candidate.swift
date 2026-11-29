@@ -25,6 +25,11 @@ public struct P56Wave1Candidate: Sendable {
     }
 
     private struct Page: Decodable, Sendable {
+        struct ChildProof: Decodable, Sendable {
+            let sourceID: String
+            let quote: String
+        }
+
         let number: Int
         let text: String
         let sourceID: String
@@ -32,6 +37,7 @@ public struct P56Wave1Candidate: Sendable {
         let topics: [String]
         let emotion: EmotionalState
         let move: String
+        let childProof: ChildProof?
     }
 
     private struct Book: Decodable, Sendable {
@@ -95,10 +101,19 @@ public struct P56Wave1Candidate: Sendable {
                   book.pages.map(\.number) == Array(1...8), book.pages.map(\.move) == structure.moves else {
                 throw Failure.coverage
             }
+            let childPages: Set<Int> = book.structure == "L4" ? [2, 6] : [4, 6]
+            guard Set(book.pages.filter { $0.childProof != nil }.map(\.number)) == childPages else {
+                throw Failure.coverage
+            }
             for page in book.pages {
                 guard !page.sourceID.isEmpty, sources.insert(page.sourceID).inserted,
                       !page.text.isEmpty, P56Digest.sha256(Data(page.text.utf8)) == page.sha256UTF8 else {
                     throw Failure.pageSource(book: book.id, page: page.number)
+                }
+                if let proof = page.childProof {
+                    guard proof.sourceID == page.sourceID, !proof.quote.isEmpty, page.text.contains(proof.quote) else {
+                        throw Failure.pageSource(book: book.id, page: page.number)
+                    }
                 }
             }
         }

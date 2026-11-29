@@ -8,6 +8,8 @@ import sys
 
 HERE = Path(__file__).resolve().parent
 SOURCE = HERE.parent / "five-friends-56-wave1-v1"
+CHILD_PAGES = {"L4": (2, 6), **{key: (4, 6) for key in
+    ("U4", "U5", "U6", "L5", "L6", "A4", "A5", "A6")}}
 REVIEW = HERE.parents[2] / "docs/research/five-friends-p56-runtime/v4/current-waves/wave1/content-safety-annotations.json"
 
 
@@ -20,7 +22,9 @@ def read(path):
 
 
 def build():
-    revisions = read(HERE / "l5-continuity.json")["books"] + read(HERE / "a6-name-budget.json")["books"]
+    revisions = []
+    for filename in ("l5-continuity.json", "a6-name-budget.json", "remaining-continuity.json"):
+        revisions.extend(read(HERE / filename)["books"])
     for filename in ("simitin-supurgesi.json", "kestane-ve-son-damla.json"):
         revision = read(HERE / filename)
         revisions.append({**revision, "pages": [revision]})
@@ -89,8 +93,13 @@ def build():
                 safety = review["pages"][number - 1]
                 if safety["sourceID"] != source_id or safety["sourceSHA256UTF8"] != source_hash:
                     raise ValueError(f"Safety source mismatch for {entry['id']} p{number}")
+            child_proof = None
+            if number in CHILD_PAGES[context["structure"]]:
+                if evidence["actorID"] != "child":
+                    raise ValueError(f"Decision is not attributed to the child in {entry['id']} p{number}")
+                child_proof = dict(sourceID=source_id, quote=safety["evidence"] if change else evidence["quote"])
             pages.append(dict(number=number, text=text, sourceID=source_id, sha256UTF8=source_hash,
-                              topics=safety["topics"], emotion=safety["emotion"], move=page["rawPageMove"]))
+                              topics=safety["topics"], emotion=safety["emotion"], move=page["rawPageMove"], childProof=child_proof))
         if changes:
             raise ValueError(f"Revision references missing pages in {entry['id']}")
         books.append(dict(id=revision["candidateBookID"] if revision else book["id"],

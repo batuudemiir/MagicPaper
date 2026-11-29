@@ -156,6 +156,73 @@
       ],
       "emotion": "calm",
       "evidence": "Pencerede yağmur artık durmuştu."
+    },
+    {
+      "sourceID": "p56_wave1_pilot56_book_l6_hedgehog_event02_v2_p04",
+      "sha256UTF8": "64a938f93a3d398ae298da19288438bc426f10430cf432abb87c0f7b68bac9bb",
+      "topics": [],
+      "emotion": "determination",
+      "evidence": "Deniz örtüyü ayaklarıyla ölçmeye başladı. Topuğunu hep öbür ayağının ucuna koydu. Örtü sekiz ayak tuttu. “Sekiz!” dedi Deniz. Kestane bankın altında kıpırdamadı."
+    },
+    {
+      "sourceID": "p56_wave1_pilot56_book_u6_hedgehog_event02_v2_p07",
+      "sha256UTF8": "b7cc2beb1c86b4fe94d8ef8f525278ed318bc589c08864da5d701a2f02cef017",
+      "topics": [
+        "darkness"
+      ],
+      "emotion": "calm",
+      "evidence": "Kestane trenin yanına sokuldu. Burnunu vagonun kenarına dayadı. Trenin ışığı sönüktü. Kestane’nin gözleri yavaşça kapandı. Odada yalnız gece lambası kaldı."
+    },
+    {
+      "sourceID": "p56_wave1_pilot56_book_u6_hedgehog_event03_v2_p01",
+      "sha256UTF8": "8730ea914e9a0cb6b6fbf5f5398b5be9d9f78566fb4a30c147c7f8eba1c4f49a",
+      "topics": [
+        "darkness"
+      ],
+      "emotion": "ease",
+      "evidence": "Ağaç Ev Odası’nda masa lambası yanıyordu. Deniz battaniyesine sarıldı. Kestane pencerenin altındaki minderdeydi. Burnunu perdeye uzatmıştı. Ay ışığı perdenin aralığından sızıyordu."
+    },
+    {
+      "sourceID": "p56_wave1_pilot56_book_u4_cat_v2_p05",
+      "sha256UTF8": "712366d7621d9118d3ff6eaf8132845cd075d1dcb7b8cd1ffac43787517c0d62",
+      "topics": [],
+      "emotion": "warmth",
+      "evidence": "Simit’in zili bir kez tın etti. Sonra Simit zilini patisiyle tuttu. Damlaları Deniz gibi yavaş saydı. Kuyruğu her nefeste kıvrıldı. Deniz gülümsedi. Zil sustu."
+    },
+    {
+      "sourceID": "p56_wave1_pilot56_book_u6_cat_event02_v2_p07",
+      "sha256UTF8": "1e88223b81b99d636acff53b3860f280a95e930a6ef7e24ee7c528c2a9b3e691",
+      "topics": [],
+      "emotion": "calm",
+      "evidence": "Simit trenin yanına kıvrıldı. Kuyruğunu burnuna doladı. Zilini patisinin altına aldı. Simit bir süre sessizce dinlendi. Deniz de ona bakıp gülümsedi."
+    },
+    {
+      "sourceID": "p56_wave1_pilot56_book_a6_cat_v2_p08",
+      "sha256UTF8": "9762a5a8e86ce68f0493d2e32c56cedbdc996b134f3478948730c476e419cda9",
+      "topics": [],
+      "emotion": "warmth",
+      "evidence": "Deniz yol ayrımında çizdiği haritayı düşündü. “Dönüşte de işaretleri izleriz,” dedi. “Senin haritan tabeladan iyi,” dedi Simit. Deniz gülümsedi. Simit piknik örtüsüne kıvrıldı."
+    },
+    {
+      "sourceID": "p56_wave1_pilot56_book_l4_bear_v2_p06",
+      "sha256UTF8": "5f015b3c1457dd009240c96eb1ac9379eb6516e1cfbe72e7f0a18e852aded685",
+      "topics": [],
+      "emotion": "insight",
+      "evidence": "“Benim çakılım dibe indi,” dedi Deniz. “Bu yapraksa suyun üstünde kaldı.” Deniz iki sonucu karşılaştırdı. Böğürtlen başını sallayıp onu dinledi."
+    },
+    {
+      "sourceID": "p56_wave1_pilot56_book_l4_fox_v2_p06",
+      "sha256UTF8": "f5c279c69401a03185884ba2a21649c22ec665d8800be4fe903daf1cfa90c907",
+      "topics": [],
+      "emotion": "insight",
+      "evidence": "“Bu çakıl dibe gitti,” dedi Deniz. “Bu yaprak suyun üstünde kaldı.” Deniz ikisini karşılaştırdı. Tarçın kuyruğunu sallayarak onu dinledi."
+    },
+    {
+      "sourceID": "p56_wave1_pilot56_book_l4_owl_v2_p06",
+      "sha256UTF8": "944f48461cf0eba353dd0c76cc2742e70500b8f022525b56bf3840bf09b4a745",
+      "topics": [],
+      "emotion": "insight",
+      "evidence": "“Koyduğum çakıl dibe indi,” dedi Deniz. “Bu yaprak ise üstte kaldı.” Deniz iki sonucu karşılaştırdı. Yıldız onu dikkatle dinledi."
     }
   ]
 }
