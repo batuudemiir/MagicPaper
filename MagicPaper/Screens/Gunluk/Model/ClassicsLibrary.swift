@@ -19,6 +19,7 @@ final class ClassicsLibrary: ObservableObject {
     private let calendar: Calendar
     private let currentAge: () -> Int?
     private let dailyStories: () -> [DailyStory]
+    private let remoteWeeklyPicks: () -> FeedWeeklyPicks?
     private let remoteOriginals: () -> [FeedOriginal]
     /// Ana sayfa kartındaki günün masalı (Original); ücretsiz vitrine girer.
     private let todaysOriginal: () -> UUID?
@@ -37,7 +38,8 @@ final class ClassicsLibrary: ObservableObject {
         currentAge: (() -> Int?)? = nil,
         dailyStories: (() -> [DailyStory])? = nil,
         remoteOriginals: (() -> [FeedOriginal])? = nil,
-        todaysOriginal: (() -> UUID?)? = nil
+        todaysOriginal: (() -> UUID?)? = nil,
+        remoteWeeklyPicks: (() -> FeedWeeklyPicks?)? = nil
     ) {
         self.catalog = catalog
         self.progress = progress ?? .shared
@@ -46,6 +48,12 @@ final class ClassicsLibrary: ObservableObject {
         self.calendar = calendar
         self.currentAge = currentAge ?? { ProfileManager.shared.currentProfile?.age }
         self.dailyStories = dailyStories ?? { DailyStoryManager.shared.dailyStories }
+        self.remoteWeeklyPicks = remoteWeeklyPicks ?? { RemoteContentService.shared.feed?.weeklyPicks }
+        if remoteWeeklyPicks == nil {
+            RemoteContentService.shared.$feed
+                .sink { [weak self] _ in self?.objectWillChange.send() }
+                .store(in: &cancellables)
+        }
         self.remoteOriginals = remoteOriginals ?? { RemoteContentService.shared.originals }
         self.todaysOriginal = todaysOriginal ?? { DailyStoryManager.shared.todaysPick?.id }
         if remoteOriginals == nil {
@@ -202,7 +210,15 @@ final class ClassicsLibrary: ObservableObject {
         catalog.tale(id) ?? originalTales.first { $0.id == id }
     }
 
-    var weeklyPicks: [ClassicItem] { catalog.weeklyPicks }
+    var weeklyPicks: [ClassicItem] {
+        guard let selection = remoteWeeklyPicks(),
+              selection.window?.contains(now()) == true else { return catalog.weeklyPicks }
+        let originals = originalTales
+        let picks = selection.ids.compactMap { id in
+            catalog.item(id) ?? originals.first(where: { $0.id == id }).map(ClassicItem.tale)
+        }
+        return picks.isEmpty ? catalog.weeklyPicks : picks
+    }
 
     // MARK: - Ücretsiz vitrin
 

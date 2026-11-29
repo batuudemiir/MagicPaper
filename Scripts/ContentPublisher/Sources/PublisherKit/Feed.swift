@@ -57,6 +57,24 @@ public struct PackageReference: Codable, Equatable {
     public let sha256: String
 }
 
+public struct FeedWeeklyPicks: Codable, Equatable {
+    let startsAt: String
+    let endsAt: String
+    let ids: [UUID]
+
+    var window: Range<Date>? {
+        let formatter = ISO8601DateFormatter()
+        guard let start = formatter.date(from: startsAt),
+              let end = formatter.date(from: endsAt),
+              start < end else { return nil }
+        return start..<end
+    }
+
+    var isWellFormed: Bool {
+        window != nil && (1...12).contains(ids.count) && Set(ids).count == ids.count
+    }
+}
+
 /// `feed.json`. Mirrors the app's `ContentFeed`.
 public struct FeedFile: Codable, Equatable {
     public static let schemaVersion = 1
@@ -69,14 +87,19 @@ public struct FeedFile: Codable, Equatable {
     /// MagicPaper Original masalları. Yokken `nil`: anahtar hiç yazılmaz ve
     /// Original'siz bir akışın baytları önceki sürümün yazdığıyla aynı kalır.
     public var originals: [OriginalFile]?
+    public var weeklyPicks: FeedWeeklyPicks?
+    public var flags: [String: Bool]?
 
     public init(feedVersion: Int, publishedAt: String, stories: [StoryFile], catalogPackage: PackageReference?,
-                originals: [OriginalFile]? = nil) {
+                originals: [OriginalFile]? = nil, weeklyPicks: FeedWeeklyPicks? = nil,
+                flags: [String: Bool]? = nil) {
         self.feedVersion = feedVersion
         self.publishedAt = publishedAt
         self.stories = stories
         self.catalogPackage = catalogPackage
         self.originals = originals
+        self.weeklyPicks = weeklyPicks
+        self.flags = flags
     }
 
     /// The bytes that get signed. Stable for the same feed.

@@ -180,6 +180,13 @@ Bu dosya, MagicPaper Kids demo canvas'ının hafızası. Kaynak koddaki CLAUDE.m
 
 ## Değişiklik günlüğü
 
+### 2026-11-29 · codex/design-system-catalog, commit yok · Uzaktan haftalık masal seçkisi
+
+- İmzalı içerik akışına saat aralıklı Masallar seçkisi eklendi. Yayın aracı kimlikleri ve tarihleri denetler. Uygulama seçkiyi süre dolana kadar gösterir ve gerektiğinde yerleşik kataloğa döner.
+- Yayın rehberi ilk Hosting ve anahtar doğrulamasını, haftalık iş akışını ve geri almayı tarif eder. Canlı Firebase yayını yapılmadı.
+- Yayın aracı 33/33 test geçti. İmzalı seçki, tarih sınırları ve eski akışla uyum bağımsız Swift koşusunda doğrulandı. iOS test koşusu CoreSimulator ve GitHub paket erişimi nedeniyle tamamlanmadı.
+- Etkilenen alanlar imzalı içerik modeli, Masallar kataloğu ve ekranı, ContentPublisher ve yayın rehberi.
+
 ### 2026-11-30 · main · Kitaplık derleme hatası
 
 - Kitaplıkta kaldırılmış sıralama değişkenine başvuran koşul sadeleştirildi. Varsayılan sıralama ve arama davranışı korundu.

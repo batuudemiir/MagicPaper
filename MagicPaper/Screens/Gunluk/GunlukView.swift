@@ -153,15 +153,16 @@ struct GunlukView: View {
         library.headerSlides(isBedtime: isBedtime, includesResume: false)
     }
 
-    @ViewBuilder
     private var weeklySection: some View {
         let shown = Set(slides.map(\.tale.id))
-        let picks = library.weeklyPicks.filter { !shown.contains($0.id) }
-        if !picks.isEmpty {
-            GunlukSection(title: "Bu haftanın seçkisi", subtitle: "Editörün bu hafta için seçtikleri") {
-                GunlukRow {
-                    ForEach(picks) { item in
-                        ClassicShelfCard(item: item, width: Self.coverWidth, height: Self.coverHeight) { open(item) }
+        return TimelineView(.periodic(from: .now, by: 60)) { _ in
+            let picks = library.weeklyPicks.filter { !shown.contains($0.id) }
+            if !picks.isEmpty {
+                GunlukSection(title: "Bu haftanın seçkisi", subtitle: "Editörün bu hafta için seçtikleri") {
+                    GunlukRow {
+                        ForEach(picks) { item in
+                            ClassicShelfCard(item: item, width: Self.coverWidth, height: Self.coverHeight) { open(item) }
+                        }
                     }
                 }
             }

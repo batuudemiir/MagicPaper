@@ -25,13 +25,15 @@ struct ContentFeed: Codable, Equatable {
     /// MagicPaper Original masalları (spec 2026-11-12). Eski akışlarda yok: boş.
     let originals: [FeedOriginal]
 
+    let weeklyPicks: FeedWeeklyPicks?
+
     enum CodingKeys: String, CodingKey {
-        case schemaVersion, feedVersion, publishedAt, stories, catalogPackage, flags, originals
+        case schemaVersion, feedVersion, publishedAt, stories, catalogPackage, flags, originals, weeklyPicks
     }
 
     init(schemaVersion: Int = supportedSchemaVersion, feedVersion: Int, publishedAt: String,
          stories: [FeedStory], catalogPackage: CatalogPackageRef?, flags: [String: Bool]? = nil,
-         originals: [FeedOriginal] = []) {
+         originals: [FeedOriginal] = [], weeklyPicks: FeedWeeklyPicks? = nil) {
         self.schemaVersion = schemaVersion
         self.feedVersion = feedVersion
         self.publishedAt = publishedAt
@@ -39,6 +41,7 @@ struct ContentFeed: Codable, Equatable {
         self.catalogPackage = catalogPackage
         self.flags = flags
         self.originals = originals
+        self.weeklyPicks = weeklyPicks
     }
 
     init(from decoder: Decoder) throws {
@@ -55,6 +58,8 @@ struct ContentFeed: Codable, Equatable {
         // Bozuk bir Original akışı düşürmez; aynı id ya da slug ikinci kez gelmez.
         let decoded = ((try? container.decodeIfPresent([Lossy<FeedOriginal>].self, forKey: .originals)) ?? nil)?
             .compactMap(\.value).filter(\.isWellFormed) ?? []
+        let picks = try? container.decode(FeedWeeklyPicks.self, forKey: .weeklyPicks)
+        weeklyPicks = picks.flatMap { $0.isWellFormed ? $0 : nil }
         var ids: Set<UUID> = []
         var slugs: Set<String> = []
         originals = decoded.filter { ids.insert($0.id).inserted && slugs.insert($0.slug).inserted }
@@ -84,6 +89,24 @@ struct ContentFeed: Codable, Equatable {
         guard Set(feed.stories.map(\.id)).count == feed.stories.count else { throw Rejection.duplicateStory }
         if let package = feed.catalogPackage, !package.isWellFormed { throw Rejection.badPackageReference }
         return feed
+    }
+}
+
+struct FeedWeeklyPicks: Codable, Equatable {
+    let startsAt: String
+    let endsAt: String
+    let ids: [UUID]
+
+    var window: Range<Date>? {
+        let formatter = ISO8601DateFormatter()
+        guard let start = formatter.date(from: startsAt),
+              let end = formatter.date(from: endsAt),
+              start < end else { return nil }
+        return start..<end
+    }
+
+    var isWellFormed: Bool {
+        window != nil && (1...12).contains(ids.count) && Set(ids).count == ids.count
     }
 }
 

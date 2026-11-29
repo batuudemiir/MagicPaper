@@ -74,6 +74,49 @@ Uygulama kapağı indirir ve imzalı özetle karşılaştırır; tutmayan kapağ
 Original yokken akışta `originals` anahtarı hiç yazılmaz. Eski uygulamalar anahtarı yok sayar;
 `schemaVersion` artmaz.
 
+## Masallar sekmesinde haftalık seçki
+
+İlk kurulumda Firebase Console'dan **Hosting site kimliğini** kontrol edin. Uygulamadaki
+`MPContentBaseURL` adresi `magicpaper-393a7.web.app` iken `hosting/.firebaserc`
+varsayılan proje olarak `magicpaper-393a7-f2d31` gösteriyor. Proje kimliği ve Hosting
+site kimliği farklı olabilir. Üretime geçmeden önce bu sitede
+`/content/feed.json` ve `/content/feed.json.sig` dosyalarını doğrulayın.
+Yayın anahtarının açık yarısı, dağıtımdaki uygulamanın `MPContentSigningKey` değeriyle
+eşleşmelidir. Mevcut anahtar için önce `content-publisher public-key` kullanın.
+
+1. Yeni masalı önizleyip onaylayın. Seçki için `Content/DailyFeed/weekly-picks.json`
+   dosyasına başlangıç ve bitiş ile bir ila on iki masal veya seri kimliği yazın.
+   UUID'yi Original için `tale.json` dosyasından, klasikler ve seriler için
+   `classics_catalog.json` dosyasından alın. Aşağıdaki UUID örnek değerdir.
+
+   ```json
+   {
+     "startsAt": "2026-12-07T09:00:00+03:00",
+     "endsAt": "2026-12-14T09:00:00+03:00",
+     "ids": ["00000000-0000-0000-0000-000000000001"]
+   }
+   ```
+
+2. `Scripts/ContentPublisher` klasöründen `swift run content-publisher publish`
+   ile akışı hazırlayın. Bilinmeyen veya tekrar eden kimlikler ve geçersiz tarih
+   aralığı yayını durdurur. `verify --public-key <MPContentSigningKey>` ile doğrulayın,
+   ardından hedefi teyit edilmiş Hosting sürümünü yayımlayın. Hosting yayını
+   `hosting/public` ağacının tamamını kapsar.
+3. Seçki zamanından önce akışı gönderebilirsiniz. Dosyalar yayın anından itibaren
+   herkese açık olduğundan, masalın metni veya kapağı saatine kadar gizli kalacaksa
+   Hosting yayını da o saatte yapılmalıdır. Original rafına girişte masalın kendi
+   `publishDate` alanı da kontrol edilir.
+4. Bitiş anında veya seçkideki hiçbir içerik cihazda çözülemediğinde uygulama paketle
+   gelen seçkiye döner. Haftalık seçki mevcut ücretsiz vitrin kuralına dahildir.
+   Seçkiden çıkış Original masalı raftan kaldırmaz. Seçkiyi erken geri almak için
+   dosyayı kaldırıp daha yüksek akış sürümüyle tekrar yayımlayın.
+
+Seçki alanı mevcut imzalı biçime isteğe bağlı olarak eklenir. Eski iOS sürümleri
+alanı yok sayar. Uzaktan seçki desteğini içeren ilk iOS sürümünden sonra haftalık
+değişiklikler akış yayınıyla gelir. Bu işlem tek bir yayın penceresini tanımlar.
+Sonraki pencereyi yayımlamak önceki uzak seçkiyi değiştirir. Arka plan yenilemesi
+cihazın seçkiyi tam başlangıç anında indirmesini garanti etmez.
+
 ## Katalog paketi yayımlamak
 
 1. İçerik değişikliğini repoda yapın; `shared_content_library_v2.json`'daki `version`'ı artırın
