@@ -15,3 +15,9 @@ Doğrulanan aday SHA-256 `0fe7c42f3c2a3220deba6f9eff70133139d03037c34db8a4b9dfb3
 - Eski Dalga 1 içerik incelemesi 698 değişmemiş sayfaya bağlı. L5’te 19, A6’da iki ve U4’te bir değişen sayfa kendi kaynak özeti ve metin kanıtıyla yeniden değerlendirildi. 720 sayfanın kayıtları aday paketinde kullanılıyor.
 - L5 ve U4'ün kaynaklı geçiş denetimleri ayrı testlerde çalışıyor. Diğer kurguların sahne ve olay sözleşmeleri ile tam paket entegrasyonu açık.
 - Uygulama pini v4. 180 kitaplık aday için iOS kaydetme, eski kitap okuma, Sürpriz ve cihaz performansı henüz ölçülmedi. Dalga 2 ayrı bekliyor.
+
+## Debug uygulama bağlantısı
+
+`-mpP56Wave1Preview YES` ile Debug açıldığında, mevcut P56 yönlendiricisinin kabul ettiği Masal yaz isteği önce Dalga 1 adayını dener. Gömülü aday dosyası Python üreticisinin birebir çıktısıdır. Uygulama özeti doğrular ve aday baytlarını kitap kaydından önce P56 kaynak arşivine yazar. Aday yüklenemez veya istek karşılanamazsa v4 yazıcısı çalışır. Kitap kaydına masalı yazan gerçek kaynak atanır. Release ayarı `*.p56payload.json` dosyalarını dışarıda bırakır.
+
+Bu bağlantı Dalga 1'in v4 yönlendirici tarafından reddedilecek istekleri devralmasını sağlamıyor. Simülatörde Debug bayrağıyla Masal yaz, okuma, kitaplığa kaydetme ve yeniden açma koşusu hâlâ gerekiyor.

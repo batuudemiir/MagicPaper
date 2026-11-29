@@ -42,7 +42,7 @@ class StoryGenerationManager: ObservableObject {
 
     init(library: LibraryShelf, notifications: NotificationCenter = .default,
          runtime: StoryRuntimeRouter = .shared,
-         p56Writer: P56StoryWriter = P56StoryWriter(),
+         p56Writer: P56StoryWriter = .appDefault,
          p56Usage: StoryUsageStore = StoryUsageStore()) {
         self.library = library
         self.runtime = runtime
@@ -333,6 +333,9 @@ extension StoryGenerationManager {
                             glancedBookIDs: P56RecentBooks.glancedIDs(forChild: profile.id, in: stories, usage: usage),
                             companionWeights: P56RecentBooks.companionWeights(forChild: profile.id, in: stories,
                                                                                usage: usage))
+                        if let writtenSource = story.origin?.contentSource?.p56Reference {
+                            decision = StoryRuntimeDecision(route: .p56(writtenSource), reason: nil)
+                        }
                         lastRuntimeDecision = decision
                         stories.insert(story, at: 0)
                         saveStories()

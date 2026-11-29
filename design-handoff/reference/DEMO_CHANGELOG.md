@@ -180,6 +180,12 @@ Bu dosya, MagicPaper Kids demo canvas'ının hafızası. Kaynak koddaki CLAUDE.m
 
 ## Değişiklik günlüğü
 
+### 2026-11-29 · codex/p56-wave-runtime · Dalga 1 Debug Masal yaz bağlantısı
+
+- Açık Debug bayrağıyla P56 yazıcısı 180 kitaplık adayı deniyor. Aday önce arşivleniyor, başarısızlıkta v4 seçicisine dönülüyor. Karar kaydı yazan masalın gerçek kaynak kimliğini taşıyor.
+- Gömülü dosya üretici çıktısına birebir eşleşti. Aday XCTest geçti, arşiv ve Debug yükleyicisi Swift tür denetiminden geçti. iOS ve simülatör doğrulaması açık.
+- Etkilenen alanlar StoryGenerationManager, P56 yazıcısı/arşivi ve Debug aday kaynağı.
+
 ### 2026-11-29 · codex/p56-wave-runtime · Dalga 1 uygulama kayıt köprüsü
 
 - Uygulama P56 yazıcısı açıkça verilen Dalga 1 adayını kitaplık Story modeline çevirebiliyor. Yeni kayıtlar paket özeti ve sayfa kaynak zinciri taşıyor. v4 kayıtları mevcut eşleyiciden geçiyor.
