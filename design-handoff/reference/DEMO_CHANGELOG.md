@@ -180,6 +180,13 @@ Bu dosya, MagicPaper Kids demo canvas'ının hafızası. Kaynak koddaki CLAUDE.m
 
 ## Değişiklik günlüğü
 
+### 2026-11-29 · codex/p56-wave-runtime · L5 adaylarının kaynaklı geçiş denetimi
+
+- Dokuz L5 adayındaki 19 değişen sayfa kaynak kanıtına bağlandı. Sekiz yeni karşılaştırma sahnesinde Deniz iki ölçüt arasındaki farkı kendisi söylüyor.
+- Sekiz XCTest geçti. Dokuz aday yüklenip mevcut ve güncel olay kayıtlarıyla sonuç adımına kadar denetlendi.
+- U4 Kestane ve Son Damla kapanışı için kaynak kimliği ve devamlılık kanıtı taşıyan düzeltme eklendi. U4 motor sözleşmesi, paket ve simülatör doğrulaması bekliyor.
+- Etkilenen alanlar `Content/Pilots/five-friends-56-wave1-revisions/`, L5 aday yükleyicisi ve XCTest.
+
 ### 2026-11-29 · codex/p56-wave-runtime · L5 geçişlerini aday yükleyicisine bağla
 
 - Simit’in Süpürgesi adayının yeni sayfa olayları kaynak kimliği, aktör ve metin alıntısıyla doğrulanarak geçiş denetimine bağlandı. Değişen sayfanın yeni kanıtı eksikse eski olaylar devralınmıyor.

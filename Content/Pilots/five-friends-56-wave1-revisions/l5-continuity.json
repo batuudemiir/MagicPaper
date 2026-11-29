@@ -17,6 +17,53 @@
               "id": "p56_wave1_pilot56_book_l5_hedgehog_v1_p04",
               "sha256UTF8": "9a33aac78b80ca76bfd8a786e4b28dd068b7ff6a63e08db05c621c0ea0c9058a"
             }
+          },
+          "causalEvidence": {
+            "sourceID": "p56_wave1_pilot56_book_l5_hedgehog_v2_p04",
+            "pageNumber": 4,
+            "events": [
+              {
+                "kind": "itemReturned",
+                "collection": "stones-and-cones",
+                "quote": "Onları boylarına göre yerlerine koydu.",
+                "item": "first-cone"
+              },
+              {
+                "kind": "itemReturned",
+                "collection": "stones-and-cones",
+                "quote": "Onları boylarına göre yerlerine koydu.",
+                "item": "second-cone"
+              },
+              {
+                "kind": "childObservesGroups",
+                "collection": "stones-and-cones",
+                "quote": "Büyük grupta hem taş hem kozalak vardı.",
+                "criterion": "size"
+              }
+            ]
+          }
+        },
+        {
+          "pageNumber": 7,
+          "replacementText": "Deniz bir kozalağı gösterdi. “İlk sırada boyuna baktım. Bu sırada pütürüne.” Kestane top gibi kıvrıldı. “Ben de pütürlüler grubundayım!” Deniz kıkırdadı.",
+          "pageSource": {
+            "id": "p56_wave1_pilot56_book_l5_hedgehog_v2_p07",
+            "sha256UTF8": "f343388e677745ecfb3423fb3216395434117e156c7e0a610163345f615e6ace",
+            "supersedes": {
+              "id": "p56_wave1_pilot56_book_l5_hedgehog_v1_p07",
+              "sha256UTF8": "38ff77353b178e48685873d3495e5a9dcb05411d83bca6d0d0cb02df47c53582"
+            }
+          },
+          "causalEvidence": {
+            "sourceID": "p56_wave1_pilot56_book_l5_hedgehog_v2_p07",
+            "pageNumber": 7,
+            "events": [
+              {
+                "kind": "childComparesClassifications",
+                "collection": "stones-and-cones",
+                "quote": "Deniz bir kozalağı gösterdi. “İlk sırada boyuna baktım. Bu sırada pütürüne.” Kestane top gibi kıvrıldı. “Ben de pütürlüler grubundayım!” Deniz kıkırdadı."
+              }
+            ]
           }
         }
       ]
@@ -36,6 +83,47 @@
               "id": "p56_wave1_pilot56_book_l5_hedgehog_event02_v1_p04",
               "sha256UTF8": "8cd3bc82155e9e15a48a6d5ebd785650d14d0e80991fae2bd03c733ed61fded9"
             }
+          },
+          "causalEvidence": {
+            "sourceID": "p56_wave1_pilot56_book_l5_hedgehog_event02_v2_p04",
+            "pageNumber": 4,
+            "events": [
+              {
+                "kind": "itemReturned",
+                "collection": "leaves",
+                "quote": "Deniz dikenlerdeki yaprakları renklerine göre geri koydu.",
+                "item": "leaves-on-spines"
+              },
+              {
+                "kind": "childObservesGroups",
+                "collection": "leaves",
+                "quote": "İki gruba baktı.",
+                "criterion": "color"
+              }
+            ]
+          }
+        },
+        {
+          "pageNumber": 7,
+          "replacementText": "Deniz tırtıklı yaprağı kaldırdı. “Önce sarıların yanındaydı. Şimdi kenarı tırtıklı olanların yanında.” Kestane yaprağa baktı. “Bu benim kuzenim!” Deniz gülümsedi.",
+          "pageSource": {
+            "id": "p56_wave1_pilot56_book_l5_hedgehog_event02_v2_p07",
+            "sha256UTF8": "75098a16ebba0304c1fba73ab6ce6da04798fc80e784778f4648c765dc2c44f6",
+            "supersedes": {
+              "id": "p56_wave1_pilot56_book_l5_hedgehog_event02_v1_p07",
+              "sha256UTF8": "c4906a4fecede940226823ba436ef6b73dcdbf32c709749e042dadd512a5297f"
+            }
+          },
+          "causalEvidence": {
+            "sourceID": "p56_wave1_pilot56_book_l5_hedgehog_event02_v2_p07",
+            "pageNumber": 7,
+            "events": [
+              {
+                "kind": "childComparesClassifications",
+                "collection": "leaves",
+                "quote": "Deniz tırtıklı yaprağı kaldırdı. “Önce sarıların yanındaydı. Şimdi kenarı tırtıklı olanların yanında.” Kestane yaprağa baktı. “Bu benim kuzenim!” Deniz gülümsedi."
+              }
+            ]
           }
         }
       ]
@@ -55,6 +143,41 @@
               "id": "p56_wave1_pilot56_book_l5_hedgehog_event03_v1_p02",
               "sha256UTF8": "b9fe065d2fd2db27581294c6b307ea4b8a8bb653ab7d35f3b6ad4615deb29702"
             }
+          },
+          "causalEvidence": {
+            "sourceID": "p56_wave1_pilot56_book_l5_hedgehog_event03_v2_p02",
+            "pageNumber": 2,
+            "events": [
+              {
+                "kind": "childSorts",
+                "collection": "branches",
+                "quote": "Uzunları bir yana, kısaları öbür yana koydu.",
+                "criterion": "length"
+              }
+            ]
+          }
+        },
+        {
+          "pageNumber": 7,
+          "replacementText": "Deniz kısa, eğri dalı gösterdi. “Önce kısaların yanındaydı. Şimdi eğrilerin yanında.” Kestane dalın yanına kıvrıldı. “Ben de eğri gruptayım!” Deniz güldü.",
+          "pageSource": {
+            "id": "p56_wave1_pilot56_book_l5_hedgehog_event03_v2_p07",
+            "sha256UTF8": "497c7b3c80789a897bf44c1ea5deb7f78aae8bd26548428da875c9664741fbeb",
+            "supersedes": {
+              "id": "p56_wave1_pilot56_book_l5_hedgehog_event03_v1_p07",
+              "sha256UTF8": "044d33cb73302f7ed6019c757484a98f42c226260628f62a30c7407029f78fcb"
+            }
+          },
+          "causalEvidence": {
+            "sourceID": "p56_wave1_pilot56_book_l5_hedgehog_event03_v2_p07",
+            "pageNumber": 7,
+            "events": [
+              {
+                "kind": "childComparesClassifications",
+                "collection": "branches",
+                "quote": "Deniz kısa, eğri dalı gösterdi. “Önce kısaların yanındaydı. Şimdi eğrilerin yanında.” Kestane dalın yanına kıvrıldı. “Ben de eğri gruptayım!” Deniz güldü."
+              }
+            ]
           }
         }
       ]
@@ -74,6 +197,41 @@
               "id": "p56_wave1_pilot56_book_l5_owl_v1_p02",
               "sha256UTF8": "47a2312e77bf4a6695eb7659b08c8992d11374690d30e840bef7a5a91c7f007d"
             }
+          },
+          "causalEvidence": {
+            "sourceID": "p56_wave1_pilot56_book_l5_owl_v2_p02",
+            "pageNumber": 2,
+            "events": [
+              {
+                "kind": "childSorts",
+                "collection": "stones-and-cones",
+                "quote": "Deniz büyükleri bir yana, küçükleri öbür yana koydu.",
+                "criterion": "size"
+              }
+            ]
+          }
+        },
+        {
+          "pageNumber": 7,
+          "replacementText": "Deniz küçük kozalağı işaret etti. “Önce boyuna baktım. Şimdi pütürüne baktım. Kozalak aynı kozalak.” Yıldız iki yığına sırayla baktı. Deniz gülümsedi.",
+          "pageSource": {
+            "id": "p56_wave1_pilot56_book_l5_owl_v2_p07",
+            "sha256UTF8": "34c73015f12e719aef951d32aa58b5bdcd2648d55b65c0fc6ce5ff1406fa901d",
+            "supersedes": {
+              "id": "p56_wave1_pilot56_book_l5_owl_v1_p07",
+              "sha256UTF8": "9461daedc935b5f2344009ba96700d36eb8fa3b07e38c81299a9de258c7586ab"
+            }
+          },
+          "causalEvidence": {
+            "sourceID": "p56_wave1_pilot56_book_l5_owl_v2_p07",
+            "pageNumber": 7,
+            "events": [
+              {
+                "kind": "childComparesClassifications",
+                "collection": "stones-and-cones",
+                "quote": "Deniz küçük kozalağı işaret etti. “Önce boyuna baktım. Şimdi pütürüne baktım. Kozalak aynı kozalak.” Yıldız iki yığına sırayla baktı. Deniz gülümsedi."
+              }
+            ]
           }
         }
       ]
@@ -93,6 +251,47 @@
               "id": "p56_wave1_pilot56_book_l5_owl_event02_v1_p04",
               "sha256UTF8": "c17a1d5e88856d91d41842e39003f2146b5618f97a18da9f3ec791ba0ec74834"
             }
+          },
+          "causalEvidence": {
+            "sourceID": "p56_wave1_pilot56_book_l5_owl_event02_v2_p04",
+            "pageNumber": 4,
+            "events": [
+              {
+                "kind": "itemReturned",
+                "collection": "leaves",
+                "quote": "Yıldız yaprağı aldığı gruba bıraktı.",
+                "item": "owl-leaf"
+              },
+              {
+                "kind": "childObservesGroups",
+                "collection": "leaves",
+                "quote": "Deniz iki gruba baktı.",
+                "criterion": "color"
+              }
+            ]
+          }
+        },
+        {
+          "pageNumber": 7,
+          "replacementText": "Yıldız iki yığına baktı. “Hımm… sen ne görüyorsun?” dedi. Deniz bir sarı yaprağı gösterdi. “Önce sarı diye ayırdım. Şimdi kenarı düz diye ayırdım.” Yıldız gözlerini kıstı.",
+          "pageSource": {
+            "id": "p56_wave1_pilot56_book_l5_owl_event02_v2_p07",
+            "sha256UTF8": "a5e6071f5d52dd01e9ada9ef6656f9a341cc9f9d0f226270634807a59fa68bc4",
+            "supersedes": {
+              "id": "p56_wave1_pilot56_book_l5_owl_event02_v1_p07",
+              "sha256UTF8": "784ecf0aea93a4c71ecfa2ce3aa551435a1d4ef17b6c4b9cb4cb4f0f0deef47b"
+            }
+          },
+          "causalEvidence": {
+            "sourceID": "p56_wave1_pilot56_book_l5_owl_event02_v2_p07",
+            "pageNumber": 7,
+            "events": [
+              {
+                "kind": "childComparesClassifications",
+                "collection": "leaves",
+                "quote": "“Önce sarı diye ayırdım. Şimdi kenarı düz diye ayırdım.” Yıldız gözlerini kıstı."
+              }
+            ]
           }
         }
       ]
@@ -112,6 +311,47 @@
               "id": "p56_wave1_pilot56_book_l5_owl_event03_v1_p04",
               "sha256UTF8": "ec74027e5613e71d45034b5f487962d40c1578c23f482d01e659203b105cf5bf"
             }
+          },
+          "causalEvidence": {
+            "sourceID": "p56_wave1_pilot56_book_l5_owl_event03_v2_p04",
+            "pageNumber": 4,
+            "events": [
+              {
+                "kind": "itemReturned",
+                "collection": "branches",
+                "quote": "Yıldız dalı aldığı yere bıraktı.",
+                "item": "owl-branch"
+              },
+              {
+                "kind": "childObservesGroups",
+                "collection": "branches",
+                "quote": "Deniz iki gruba baktı.",
+                "criterion": "length"
+              }
+            ]
+          }
+        },
+        {
+          "pageNumber": 7,
+          "replacementText": "Yıldız düz dallara baktı. “Bunlar tünemek için iyi,” dedi. Deniz kısa dalı gösterdi. “Önce kısaların yanındaydı. Şimdi düzlerin yanında.” Yıldız bir dala tünemeyi denedi.",
+          "pageSource": {
+            "id": "p56_wave1_pilot56_book_l5_owl_event03_v2_p07",
+            "sha256UTF8": "ac880de8a83572f6c7bd8f32f4074fb4bd8e85fb3b1a092c7f7c510929f51989",
+            "supersedes": {
+              "id": "p56_wave1_pilot56_book_l5_owl_event03_v1_p07",
+              "sha256UTF8": "af00ab5a7a7c041c9bfbdef3d925c69c680fe6b95b10307e8051e805fe5e7774"
+            }
+          },
+          "causalEvidence": {
+            "sourceID": "p56_wave1_pilot56_book_l5_owl_event03_v2_p07",
+            "pageNumber": 7,
+            "events": [
+              {
+                "kind": "childComparesClassifications",
+                "collection": "branches",
+                "quote": "“Önce kısaların yanındaydı. Şimdi düzlerin yanında.”"
+              }
+            ]
           }
         }
       ]
@@ -131,6 +371,40 @@
               "id": "p56_wave1_pilot56_book_l5_cat_v1_p03",
               "sha256UTF8": "896f11dbf0b120efbe6fc028d519fa4b77191d6da28e029ad3f9f21d4d1817e9"
             }
+          },
+          "causalEvidence": {
+            "sourceID": "p56_wave1_pilot56_book_l5_cat_v2_p03",
+            "pageNumber": 3,
+            "events": [
+              {
+                "kind": "contextOnly",
+                "collection": "stones-and-cones",
+                "quote": "Kuyruğuyla yere uzun bir çizgi çizdi."
+              }
+            ]
+          }
+        },
+        {
+          "pageNumber": 7,
+          "replacementText": "Deniz bir taşı işaret etti. “Önce küçük diye ayırdım. Şimdi pürüzsüz diye ayırdım.” Simit iki gruba baktı. “Aynı taş, iki ayrı sıra!” Deniz gülümsedi.",
+          "pageSource": {
+            "id": "p56_wave1_pilot56_book_l5_cat_v2_p07",
+            "sha256UTF8": "02d6a76af3cb3e205ea5a145bc8997d6107c91b082d154f2697a279f646cfecb",
+            "supersedes": {
+              "id": "p56_wave1_pilot56_book_l5_cat_v1_p07",
+              "sha256UTF8": "e50ab34dc4c07545274d948e448fe4d546b57e24e9931354ac9ba7ca1c659ee6"
+            }
+          },
+          "causalEvidence": {
+            "sourceID": "p56_wave1_pilot56_book_l5_cat_v2_p07",
+            "pageNumber": 7,
+            "events": [
+              {
+                "kind": "childComparesClassifications",
+                "collection": "stones-and-cones",
+                "quote": "Deniz bir taşı işaret etti. “Önce küçük diye ayırdım. Şimdi pürüzsüz diye ayırdım.” Simit iki gruba baktı. “Aynı taş, iki ayrı sıra!” Deniz gülümsedi."
+              }
+            ]
           }
         }
       ]
@@ -150,6 +424,18 @@
               "id": "p56_wave1_pilot56_book_l5_cat_event03_v1_p02",
               "sha256UTF8": "38a84810897844485b13d08b0ae7058cf4f3e8da4ef12f0fb0793fc3a04ace13"
             }
+          },
+          "causalEvidence": {
+            "sourceID": "p56_wave1_pilot56_book_l5_cat_event03_v2_p02",
+            "pageNumber": 2,
+            "events": [
+              {
+                "kind": "childSorts",
+                "collection": "branches",
+                "quote": "Uzunları bir yana, kısaları öbür yana koydu.",
+                "criterion": "length"
+              }
+            ]
           }
         },
         {
@@ -162,6 +448,18 @@
               "id": "p56_wave1_pilot56_book_l5_cat_event03_v1_p03",
               "sha256UTF8": "eac3ef674ee71524f5848e1458167131928f1d71796a45ac35dd1896c86cc6bc"
             }
+          },
+          "causalEvidence": {
+            "sourceID": "p56_wave1_pilot56_book_l5_cat_event03_v2_p03",
+            "pageNumber": 3,
+            "events": [
+              {
+                "kind": "itemRemoved",
+                "collection": "branches",
+                "quote": "Simit en eğri dalı aldı ve kuyruğunun yanına koydu.",
+                "item": "curved-branch"
+              }
+            ]
           }
         },
         {
@@ -174,6 +472,47 @@
               "id": "p56_wave1_pilot56_book_l5_cat_event03_v1_p04",
               "sha256UTF8": "9c6ece06bcbddd30dccd78151fca235d6a40143bc839f4ee9a02d3776bbab478"
             }
+          },
+          "causalEvidence": {
+            "sourceID": "p56_wave1_pilot56_book_l5_cat_event03_v2_p04",
+            "pageNumber": 4,
+            "events": [
+              {
+                "kind": "itemReturned",
+                "collection": "branches",
+                "quote": "Simit dalı aldığı yere bıraktı.",
+                "item": "curved-branch"
+              },
+              {
+                "kind": "childObservesGroups",
+                "collection": "branches",
+                "quote": "Deniz iki gruba baktı.",
+                "criterion": "length"
+              }
+            ]
+          }
+        },
+        {
+          "pageNumber": 7,
+          "replacementText": "Deniz kısa ve eğri dalı gösterdi. “Önce kısaların yanındaydı. Şimdi eğrilerin yanında.” Simit kuyruğunu kıvırdı. Deniz bıyıkların oynadığını görünce güldü.",
+          "pageSource": {
+            "id": "p56_wave1_pilot56_book_l5_cat_event03_v2_p07",
+            "sha256UTF8": "20bcb7bec1bca9ad748c1c38dc01a5cf955a8ca28d4fb9621b319a42714e1699",
+            "supersedes": {
+              "id": "p56_wave1_pilot56_book_l5_cat_event03_v1_p07",
+              "sha256UTF8": "a5f55d31eda19b7f61addca5d1d2ea7a266a9da968f9afe837d14b2498d7efbc"
+            }
+          },
+          "causalEvidence": {
+            "sourceID": "p56_wave1_pilot56_book_l5_cat_event03_v2_p07",
+            "pageNumber": 7,
+            "events": [
+              {
+                "kind": "childComparesClassifications",
+                "collection": "branches",
+                "quote": "Deniz kısa ve eğri dalı gösterdi. “Önce kısaların yanındaydı. Şimdi eğrilerin yanında.” Simit kuyruğunu kıvırdı. Deniz bıyıkların oynadığını görünce güldü."
+              }
+            ]
           }
         }
       ]

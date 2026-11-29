@@ -41,9 +41,37 @@ final class P56L5CandidateLoaderTests: XCTestCase {
             P56RegroupingReview.PageAnnotation(pageNumber: $0.offset + 1, events: $0.element)
         }
         try P56RegroupingReview.validate(candidate: revised, inherited: inherited)
-        let pending = try XCTUnwrap(books.first { $0.id != revised.id })
-        XCTAssertThrowsError(try P56RegroupingReview.validate(candidate: pending, inherited: inherited)) {
-            XCTAssertEqual($0 as? P56RegroupingReview.Failure, .missingRevisedEvidence)
+        for book in books {
+            XCTAssertEqual(Set(book.reviewedChanges.map(\.pageNumber)), book.changedPageNumbers)
+        }
+        XCTAssertEqual(books.flatMap(\.reviewedChanges).count, 19)
+
+        let removals: [String: [String]] = [
+            "pilot56_book_l5_hedgehog_v1": ["first-cone", "second-cone"],
+            "pilot56_book_l5_hedgehog_event02_v1": ["leaves-on-spines"],
+            "pilot56_book_l5_owl_event02_v1": ["owl-leaf"],
+            "pilot56_book_l5_owl_event03_v1": ["owl-branch"]
+        ]
+        for book in books where book.id != revised.id {
+            // Only unchanged pages supply inherited annotations.
+            let byColor = book.baseID.contains("event02")
+            let byLength = book.baseID.contains("event03")
+            let pile = byColor ? "leaves" : (byLength ? "branches" : "stones-and-cones")
+            let first = byColor ? "color" : (byLength ? "length" : "size")
+            let second = byColor ? "edge" : (byLength ? "shape" : "texture")
+            let unchanged: [[P56Regrouping.Event]] = [
+                [.introduce(collection: pile)],
+                [.childSorts(collection: pile, by: first)],
+                removals[book.baseID, default: []].map { .itemRemoved(collection: pile, item: $0) },
+                [.childObservesGroups(collection: pile, by: first)],
+                [],
+                [.childSorts(collection: pile, by: second), .childObservesGroups(collection: pile, by: second)],
+                [], []
+            ]
+            let inherited = unchanged.enumerated().filter {
+                !book.changedPageNumbers.contains($0.offset + 1)
+            }.map { P56RegroupingReview.PageAnnotation(pageNumber: $0.offset + 1, events: $0.element) }
+            try P56RegroupingReview.validate(candidate: book, inherited: inherited)
         }
 
         var wrongEvidence = try XCTUnwrap(JSONSerialization.jsonObject(with: broom) as? [String: Any])
