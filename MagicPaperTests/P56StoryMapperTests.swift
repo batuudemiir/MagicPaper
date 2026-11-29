@@ -110,17 +110,29 @@ final class P56StoryMapperTests: XCTestCase {
             subOption: nil, family: nil, interests: [], recent: [], usage: [],
             recentTitles: [], childStories: [])
         let oldIDs = base.books.filter { $0.companionID == friend && $0.mode == .learning }.map(\.id)
-        let story = try writer.write(context: context, mode: .learning, strategy: .direct,
+        var story = try writer.write(context: context, mode: .learning, strategy: .direct,
             safety: .mostProtective, package: base, seed: "7", recentBookIDs: oldIDs)
         let old = try P56StoryWriter().write(context: context, mode: .learning, strategy: .direct,
             safety: .mostProtective, package: base, seed: "7")
         let suite = "p56.wave1.shelf.\(UUID().uuidString)"
         let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
         defer { defaults.removePersistentDomain(forName: suite) }
+        let directory = FileManager.default.temporaryDirectory.appendingPathComponent(suite, isDirectory: true)
+        defer { try? FileManager.default.removeItem(at: directory) }
+        story.lastReadPage = 3
         let shelf = LibraryShelf(defaults: defaults, migration: nil)
         shelf.save([story, old])
         shelf.flush()
-        let reloaded = LibraryShelf(defaults: defaults, migration: nil).load()
+        for _ in 0..<2 {
+            let migration = LibraryMigration(defaults: defaults, store: try LibraryFileStore(root: directory),
+                                             cutoverEnabled: true)
+            migration.run()
+        }
+        let migration = LibraryMigration(defaults: defaults, store: try LibraryFileStore(root: directory),
+                                         cutoverEnabled: true)
+        let diskShelf = LibraryShelf(defaults: defaults, migration: migration)
+        XCTAssertEqual(diskShelf.mode, .disk)
+        let reloaded = diskShelf.load()
         let reopened = try XCTUnwrap(reloaded.first { $0.id == story.id })
         let reopenedV4 = try XCTUnwrap(reloaded.first { $0.id == old.id })
         XCTAssertEqual(reopenedV4.origin?.contentSource?.p56Reference, base.sourceReference)
@@ -129,7 +141,11 @@ final class P56StoryMapperTests: XCTestCase {
         XCTAssertEqual(reopened.origin?.contentSource?.p56Reference?.payloadSHA256, P56Digest.sha256(payload))
         XCTAssertEqual(reopened.origin?.companionID, friend)
         XCTAssertEqual(reopened.pages.count, 8)
+        XCTAssertEqual(reopened.lastReadPage, 3)
         XCTAssertEqual(reopened.pages.map(\.text), story.pages.map(\.text))
+        XCTAssertEqual(reopened.pages.map(\.provenance), story.pages.map(\.provenance))
+        let wave1ID = try XCTUnwrap(reopened.origin?.p56BookID)
+        XCTAssertTrue(P56RecentBooks.ids(forChild: profileID, in: reloaded).contains(wave1ID))
         XCTAssertEqual(reopened.pages.compactMap { $0.provenance?.p56?.parentSourceID }.count, 8)
     }
 

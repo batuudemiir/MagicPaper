@@ -3,6 +3,20 @@ import XCTest
 @testable import StoryEngine
 
 final class P56Wave1CandidateTests: XCTestCase {
+    func testWave1SourceSurvivesPersistenceOutsideLegacyCatalog() throws {
+        let digest = String(repeating: "a", count: 64)
+        let source = P56SourceReference(packageVersion: P56Wave1Candidate.packageVersion,
+            payloadSHA256: digest, engineBehaviorID: P56Wave1Candidate.behaviorID)
+        let bytes = try JSONEncoder().encode(ContentSourceMetadata(p56: source))
+        let restored = try JSONDecoder().decode(ContentSourceMetadata.self, from: bytes)
+        XCTAssertEqual(restored.p56Reference, source)
+        XCTAssertNil(restored.reference)
+        XCTAssertEqual(restored.status, .unsupported)
+
+        let incorrect = P56SourceReference(packageVersion: P56Wave1Candidate.packageVersion, payloadSHA256: digest)
+        XCTAssertNil(ContentSourceMetadata(p56: incorrect).p56Reference)
+    }
+
     func testComposesEveryBookInEveryCellBeforeRepeating() throws {
         guard let input = ProcessInfo.processInfo.environment["P56_WAVE1_CANDIDATE"] else {
             throw XCTSkip("Build the candidate with build_candidate.py and set P56_WAVE1_CANDIDATE.")

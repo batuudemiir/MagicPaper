@@ -21,3 +21,5 @@ Doğrulanan aday SHA-256 `ebad2c7dc656721ca514b0c3f2660b080fe3afb5ec0dc316907f0d
 `-mpP56Wave1Preview YES` ile Debug açıldığında, mevcut P56 yönlendiricisinin kabul ettiği Masal yaz isteği önce Dalga 1 adayını dener. Gömülü aday dosyası Python üreticisinin birebir çıktısıdır. Uygulama özeti doğrular ve aday baytlarını kitap kaydından önce P56 kaynak arşivine yazar. Aday yüklenemez veya istek karşılanamazsa v4 yazıcısı çalışır. Kitap kaydına masalı yazan gerçek kaynak atanır. Release ayarı `*.p56payload.json` dosyalarını dışarıda bırakır.
 
 Bu bağlantı Dalga 1'in v4 yönlendirici tarafından reddedilecek istekleri devralmasını sağlamıyor. Simülatörde Debug bayrağıyla Masal yaz, okuma, kitaplığa kaydetme ve yeniden açma koşusu hâlâ gerekiyor.
+
+macOS denemesinde gerçek yazıcı, model ve kitaplık katmanı v4 ve Dalga 1 kitabını dosya tabanlı kitaplığa geçiş sonrasında yeniden açtı. Dalga 1 kaynak kimliği, sayfa zinciri ve üçüncü sayfadaki okuma ilerlemesi korundu. Görsel katmanı ve iOS bağımlılıkları için uyarlayıcı kullanıldı. iOS görünümü ve simülatör akışı bu denemenin kapsamında değildi.

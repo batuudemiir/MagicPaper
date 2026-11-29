@@ -3,6 +3,9 @@ import Foundation
 /// Internal text candidate. Historical books retain the v4 composition path;
 /// Wave 1 books carry their own source identities and still need release review.
 public struct P56Wave1Candidate: Sendable {
+    public static let packageVersion = "p56-wave1-text-candidate-v1"
+    public static let behaviorID = "offline-p56-wave1-candidate-v1"
+
     public struct Story: Sendable {
         public let id: String
         public let title: String
@@ -82,7 +85,7 @@ public struct P56Wave1Candidate: Sendable {
         let existing = Dictionary(grouping: base.books) { Cell(mode: $0.mode, companion: $0.companionID) }
         let new = Dictionary(grouping: additions) { Cell(mode: $0.mode, companion: $0.companionID) }
         guard base.sourceReference.packageVersion == "five-friends-56-runtime-v4",
-              decoded.version == "p56-wave1-text-candidate-v1", ids.count == 180, Set(ids).count == ids.count,
+              decoded.version == Self.packageVersion, ids.count == 180, Set(ids).count == ids.count,
               existing.count == 15, Set(new.keys) == Set(existing.keys),
               existing.values.allSatisfy({ $0.count == 6 }),
               new.values.allSatisfy({ $0.count == 6 && Set($0.map(\.structure)).count == 2 }),
@@ -125,7 +128,7 @@ public struct P56Wave1Candidate: Sendable {
         self.base = base
         self.added = additions
         self.sourceReference = P56SourceReference(packageVersion: decoded.version,
-            payloadSHA256: expectedSHA256, engineBehaviorID: "offline-p56-wave1-candidate-v1")
+            payloadSHA256: expectedSHA256, engineBehaviorID: Self.behaviorID)
     }
 
     public func compose(_ request: P56Request) throws -> Story {

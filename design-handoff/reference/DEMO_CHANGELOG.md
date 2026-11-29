@@ -180,6 +180,12 @@ Bu dosya, MagicPaper Kids demo canvas'ının hafızası. Kaynak koddaki CLAUDE.m
 
 ## Değişiklik günlüğü
 
+### 2026-11-29 · codex/p56-wave-runtime · Dalga 1 kitaplıkta yeniden açma
+
+- Dalga 1 kaynak kimliği doğru paket ve davranış çiftiyle yeniden okunuyor. Okuma geçmişi yeni kitapları tanıyor, kaynak eski katalog referansı olarak yorumlanmıyor.
+- Kaynak regresyonu geçti. Gerçek yazıcı, Story ve disk kitaplık katmanıyla yapılan macOS denemesinde v4 ve Dalga 1 yeniden açıldı. Dalga 1 sayfa konumu ve kaynak zinciri korundu. Denemede görsel bağlama ve iOS'a özgü bağımlılıklar yerine uyarlayıcı kullanıldı.
+- iOS XCTest, disk kesişimi ve okuma geçmişi denetimiyle genişletildi. Simülatör ve main entegrasyonu açık.
+
 ### 2026-11-29 · codex/p56-wave-runtime · Dalga 1 süreklilik ve çocuk eylemi
 
 - Dokuz açık metin noktası düzeltildi. 31 değişen sayfanın içerik incelemesi bağlandı. 90 kitabın 180 karar ve sonuç sayfasında kaynaklı çocuk eylemi paket yüklemesinde denetleniyor.
