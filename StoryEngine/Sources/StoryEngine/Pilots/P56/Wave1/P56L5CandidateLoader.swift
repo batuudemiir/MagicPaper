@@ -6,6 +6,8 @@ enum P56L5CandidateLoader {
         let id: String
         let baseID: String
         let pages: [Page]
+        let changedPageNumbers: Set<Int>
+        let reviewedChanges: [P56RegroupingReview.PageAnnotation]
     }
 
     struct Page: Decodable {
@@ -20,6 +22,7 @@ enum P56L5CandidateLoader {
         case baseDigest(String)
         case bookIdentity(String)
         case pageBinding(String, Int)
+        case causalEvidence(String, Int)
     }
 
     private struct SourceBook: Decodable {
@@ -51,12 +54,35 @@ enum P56L5CandidateLoader {
     private struct Batch: Decodable { let books: [Revision] }
 
     private struct Broom: Decodable {
+        struct Evidence: Decodable {
+            struct Action: Decodable {
+                enum Kind: String, Decodable { case childSorts, childObservesGroups }
+                let kind: Kind
+                let collection: String
+                let criterion: String
+                let quote: String
+
+                var event: P56Regrouping.Event {
+                    switch kind {
+                    case .childSorts: .childSorts(collection: collection, by: criterion)
+                    case .childObservesGroups: .childObservesGroups(collection: collection, by: criterion)
+                    }
+                }
+            }
+
+            let sourceID: String
+            let pageNumber: Int
+            let actorID: String
+            let events: [Action]
+        }
+
         let baseBookID: String
         let baseBookSHA256: String
         let candidateBookID: String
         let pageNumber: Int
         let replacementText: String
         let pageSource: Change.Source
+        let causalEvidence: Evidence
 
         var revision: Revision {
             Revision(baseBookID: baseBookID, baseBookSHA256: baseBookSHA256,
@@ -67,8 +93,8 @@ enum P56L5CandidateLoader {
 
     static func load(batch: Data, broom: Data, baseBooks: [String: Data]) throws -> [Book] {
         let decoder = JSONDecoder()
-        let revisions = try decoder.decode(Batch.self, from: batch).books
-            + [decoder.decode(Broom.self, from: broom).revision]
+        let broom = try decoder.decode(Broom.self, from: broom)
+        let revisions = try decoder.decode(Batch.self, from: batch).books + [broom.revision]
         guard revisions.count == 9, baseBooks.count == 9, Set(revisions.map(\.baseBookID)) == Set(baseBooks.keys),
               Set(revisions.map(\.candidateBookID)).count == 9 else { throw Failure.coverage }
 
@@ -101,7 +127,19 @@ enum P56L5CandidateLoader {
                 pages[change.pageNumber - 1] = Page(pageNumber: change.pageNumber, text: change.replacementText,
                                                     sourceID: source.id, sourceSHA256UTF8: source.sha256UTF8)
             }
-            return Book(id: revision.candidateBookID, baseID: id, pages: pages)
+            var reviewedChanges: [P56RegroupingReview.PageAnnotation] = []
+            if id == broom.baseBookID {
+                let page = pages[broom.pageNumber - 1]
+                let evidence = broom.causalEvidence
+                guard evidence.pageNumber == page.pageNumber, evidence.sourceID == page.sourceID,
+                      evidence.actorID == "child", !evidence.events.isEmpty,
+                      evidence.events.allSatisfy({ !$0.quote.isEmpty && page.text.contains($0.quote) }) else {
+                    throw Failure.causalEvidence(id, page.pageNumber)
+                }
+                reviewedChanges.append(.init(pageNumber: page.pageNumber, events: evidence.events.map(\.event)))
+            }
+            return Book(id: revision.candidateBookID, baseID: id, pages: pages,
+                        changedPageNumbers: Set(numbers), reviewedChanges: reviewedChanges)
         }
     }
 }

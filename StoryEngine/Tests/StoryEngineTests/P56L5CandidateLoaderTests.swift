@@ -28,6 +28,33 @@ final class P56L5CandidateLoaderTests: XCTestCase {
         XCTAssertTrue(revised.pages[3].text.contains("Deniz sarı yaprakları bir yana"))
         XCTAssertEqual(revised.pages[3].sourceID, "p56_wave1_pilot56_book_l5_cat_event02_v2_p04")
 
+        let events: [[P56Regrouping.Event]] = [
+            [.introduce(collection: "leaves")],
+            [.childSorts(collection: "leaves", by: "color")],
+            [.groupsMixed(collection: "leaves")],
+            [.childObservesGroups(collection: "leaves", by: "color")],
+            [],
+            [.childSorts(collection: "leaves", by: "edge"), .childComparesClassifications(collection: "leaves")],
+            [], []
+        ]
+        let inherited = events.enumerated().map {
+            P56RegroupingReview.PageAnnotation(pageNumber: $0.offset + 1, events: $0.element)
+        }
+        try P56RegroupingReview.validate(candidate: revised, inherited: inherited)
+        let pending = try XCTUnwrap(books.first { $0.id != revised.id })
+        XCTAssertThrowsError(try P56RegroupingReview.validate(candidate: pending, inherited: inherited)) {
+            XCTAssertEqual($0 as? P56RegroupingReview.Failure, .missingRevisedEvidence)
+        }
+
+        var wrongEvidence = try XCTUnwrap(JSONSerialization.jsonObject(with: broom) as? [String: Any])
+        var evidence = try XCTUnwrap(wrongEvidence["causalEvidence"] as? [String: Any])
+        evidence["sourceID"] = "unrelated-page"
+        wrongEvidence["causalEvidence"] = evidence
+        let wrongEvidenceBytes = try JSONSerialization.data(withJSONObject: wrongEvidence)
+        XCTAssertThrowsError(try P56L5CandidateLoader.load(batch: batch, broom: wrongEvidenceBytes, baseBooks: base)) {
+            XCTAssertEqual($0 as? P56L5CandidateLoader.Failure, .causalEvidence(revised.baseID, 4))
+        }
+
         var altered = try XCTUnwrap(JSONSerialization.jsonObject(with: broom) as? [String: Any])
         altered["replacementText"] = "Yapraklar bir anda ayrıldı."
         let alteredBytes = try JSONSerialization.data(withJSONObject: altered)

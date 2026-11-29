@@ -13,6 +13,7 @@ enum P56RegroupingReview {
         case pageOrder
         case transition(page: Int, reason: P56Regrouping.InvalidTransition)
         case missingResolution
+        case missingRevisedEvidence
     }
 
     private struct Book: Decodable {
@@ -30,8 +31,20 @@ enum P56RegroupingReview {
         guard book.id == expectedBookID, book.context.structure == "L5" else {
             throw Failure.bookIdentity
         }
+        try validate(pageNumbers: book.pages.map(\.pageNumber), annotations: annotations)
+    }
+
+    static func validate(candidate: P56L5CandidateLoader.Book, inherited: [PageAnnotation]) throws {
+        let revisedPages = Set(candidate.reviewedChanges.map(\.pageNumber))
+        guard revisedPages == candidate.changedPageNumbers else { throw Failure.missingRevisedEvidence }
+        let annotations = (inherited.filter { !revisedPages.contains($0.pageNumber) } + candidate.reviewedChanges)
+            .sorted { $0.pageNumber < $1.pageNumber }
+        try validate(pageNumbers: candidate.pages.map(\.pageNumber), annotations: annotations)
+    }
+
+    private static func validate(pageNumbers: [Int], annotations: [PageAnnotation]) throws {
         let numbers = Array(1...8)
-        guard book.pages.map(\.pageNumber) == numbers, annotations.map(\.pageNumber) == numbers else {
+        guard pageNumbers == numbers, annotations.map(\.pageNumber) == numbers else {
             throw Failure.pageOrder
         }
         var state = P56Regrouping()
