@@ -27,6 +27,30 @@ final class P56Wave1CandidateTests: XCTestCase {
             forcedStructure: "L5", contentSafety: .mostProtective)
         XCTAssertTrue(try candidate.compose(eligible).id.contains("_l5_cat"))
 
+        let fox = "companion_fox_pilot_001"
+        let surpriseWeights = [fox: 3, "companion_city_cat_001": 1]
+        var surprises: [String] = []
+        var modes: Set<P56Mode> = []
+        var friends: Set<String> = []
+        for seed in 0..<40 {
+            let request = P56Request(childID: "wave1-fixture", name: "İrem", age: 6,
+                seed: UInt64(seed), recentBookIDs: surprises, companionWeights: surpriseWeights)
+            let story = try candidate.compose(request)
+            XCTAssertEqual(try candidate.compose(request).id, story.id)
+            XCTAssertFalse(surprises.contains(story.id))
+            surprises.insert(story.id, at: 0)
+            modes.insert(story.mode)
+            friends.insert(story.companionID)
+        }
+        XCTAssertEqual(modes, Set(P56Mode.allCases))
+        XCTAssertEqual(friends, Set(base.companions.map(\.id)))
+        let foxOnly = P56Request(childID: "wave1-fixture", name: "İrem", age: 6, seed: 0,
+            companionID: fox, companionWeights: ["companion_city_cat_001": 3])
+        XCTAssertEqual(try candidate.compose(foxOnly).companionID, fox)
+        let bedtimeOnly = P56Request(childID: "wave1-fixture", name: "İrem", age: 6,
+            seed: 0, mode: .bedtime, contentSafety: .mostProtective)
+        XCTAssertEqual(try candidate.compose(bedtimeOnly).mode, .bedtime)
+
         let oldIDs = Set(base.books.map(\.id))
         var newIDs: Set<String> = []
         let names = ["İrem", "Ada", "Deniz", "Ege", "Öykü", "Yağız", "Ali Can"]

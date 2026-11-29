@@ -11,7 +11,7 @@ Doğrulanan aday SHA-256 `0fe7c42f3c2a3220deba6f9eff70133139d03037c34db8a4b9dfb3
 
 ## Uygulamaya geçiş durumu
 
-- Aday aracı açık mod ve arkadaş istiyor. Sürpriz ve aile bağlamı bu iç yolda reddediliyor. Ebeveyn içerik filtresi seçimden önce v4 ve aday kitaplara uygulanıyor.
+- İç aday açık mod ve arkadaş tercihlerini koruyor. Arkadaş serbest olduğunda Sürpriz seçimi okuma geçmişini ve arkadaş ağırlıklarını kullanıyor. Ebeveyn içerik filtresi seçimden önce v4 ve aday kitaplara uygulanıyor. Aile bağlamı bu iç yolda reddediliyor.
 - Eski Dalga 1 içerik incelemesi 698 değişmemiş sayfaya bağlı. L5’te 19, A6’da iki ve U4’te bir değişen sayfa kendi kaynak özeti ve metin kanıtıyla yeniden değerlendirildi. 720 sayfanın kayıtları aday paketinde kullanılıyor.
 - L5 ve U4'ün kaynaklı geçiş denetimleri ayrı testlerde çalışıyor. Diğer kurguların sahne ve olay sözleşmeleri ile tam paket entegrasyonu açık.
 - Uygulama pini v4. 180 kitaplık aday için iOS kaydetme, eski kitap okuma, Sürpriz ve cihaz performansı henüz ölçülmedi. Dalga 2 ayrı bekliyor.

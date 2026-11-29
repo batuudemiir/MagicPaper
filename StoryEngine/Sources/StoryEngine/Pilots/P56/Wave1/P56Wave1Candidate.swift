@@ -6,6 +6,8 @@ struct P56Wave1Candidate {
     struct Story {
         let id: String
         let title: String
+        let mode: P56Mode
+        let companionID: String
         let pages: [String]
         let sourceIDs: [String]
     }
@@ -85,19 +87,16 @@ struct P56Wave1Candidate {
     }
 
     func compose(_ request: P56Request) throws -> Story {
-        guard (5...6).contains(request.age), !request.childID.isEmpty, request.contexts.isEmpty,
-              let mode = request.mode, let companion = request.companionID else {
+        guard (5...6).contains(request.age), !request.childID.isEmpty, request.contexts.isEmpty else {
             throw Failure.unsupportedRequest
         }
         if let safety = request.contentSafety {
             guard base.safetyReview?.understands(safety) == true else { throw Failure.unsupportedRequest }
         }
-        let old = P56Support.candidates(for: request, package: base).filter {
-            $0.mode == mode && $0.companionID == companion &&
-                (request.forcedStructure == nil || $0.structureID == request.forcedStructure)
-        }
+        let old = P56Support.candidates(for: request, package: base)
         let new = added.filter {
-            $0.mode == mode && $0.companionID == companion &&
+            (request.mode == nil || $0.mode == request.mode) &&
+                (request.companionID == nil || $0.companionID == request.companionID) &&
                 (request.forcedStructure == nil || $0.structure == request.forcedStructure)
         }.filter { book in
             guard let safety = request.contentSafety else { return true }
@@ -119,10 +118,25 @@ struct P56Wave1Candidate {
         } else {
             throw Failure.unavailable
         }
-        let id = pool[Int(P56Selection.mix(request.seed) % UInt64(pool.count))]
+        let companionByBook = Dictionary(uniqueKeysWithValues:
+            old.map { ($0.id, $0.companionID) } + new.map { ($0.id, $0.companionID) })
+        let weights = request.companionID == nil ? request.companionWeights : [:]
+        let units = pool.map { min(3, max(1, companionByBook[$0].flatMap { weights[$0] } ?? 2)) }
+        let mixed = P56Selection.mix(request.seed)
+        var id = pool[Int(mixed % UInt64(pool.count))]
+        if Set(units).count > 1 {
+            var ticket = Int(mixed % UInt64(units.reduce(0, +)))
+            for (bookID, unit) in zip(pool, units) {
+                if ticket < unit {
+                    id = bookID
+                    break
+                }
+                ticket -= unit
+            }
+        }
         if let book = old.first(where: { $0.id == id }) {
             let story = try P56StoryComposer(package: base).composeFixture(book: book, request: request)
-            return Story(id: id, title: story.title, pages: story.pages.map(\.text),
+            return Story(id: id, title: story.title, mode: book.mode, companionID: book.companionID, pages: story.pages.map(\.text),
                          sourceIDs: story.pages.map(\.provenance.parentSourceID))
         }
         guard let book = new.first(where: { $0.id == id }) else { throw Failure.unavailable }
@@ -140,6 +154,6 @@ struct P56Wave1Candidate {
         }
         return Story(id: id, title: try P56Personalization.render(
             P56Personalization.template(fromSyntheticText: book.title), name: request.name),
-            pages: pages, sourceIDs: book.pages.map(\.sourceID))
+            mode: book.mode, companionID: book.companionID, pages: pages, sourceIDs: book.pages.map(\.sourceID))
     }
 }

@@ -180,6 +180,12 @@ Bu dosya, MagicPaper Kids demo canvas'ının hafızası. Kaynak koddaki CLAUDE.m
 
 ## Değişiklik günlüğü
 
+### 2026-11-29 · codex/p56-wave-runtime · Dalga 1 Sürpriz seçimi
+
+- İç adayda mod ve arkadaş seçimleri isteğe bağlı oldu. Açık seçimler korunuyor ve arkadaş serbest olduğunda okuma geçmişi ile tercih ağırlıkları uygulanıyor.
+- XCTest geçti. 40 tekrarsız Sürpriz, beş arkadaş, üç mod, ebeveyn filtresi ve önceki 630 kişiselleştirme koşusu doğrulandı. iOS bağlantısı ve simülatör açık.
+- Etkilenen alanlar Dalga 1 Swift seçici, XCTest ve aday doğrulama kaydı.
+
 ### 2026-11-29 · codex/p56-wave-runtime · Dalga 1 ebeveyn içerik filtresi
 
 - Adayın 22 değişen sayfası güncel metin ve özetle içerik incelemesine bağlandı. 698 değişmeyen kaynak önceki kayıtlarıyla eşleşti.
