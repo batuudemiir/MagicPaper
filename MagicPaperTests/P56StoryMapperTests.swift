@@ -95,6 +95,32 @@ final class P56StoryMapperTests: XCTestCase {
         XCTAssertTrue(story.pages.allSatisfy { $0.provenance?.p56?.packageVersion == P56PinnedSource.packageVersion })
     }
 
+    func testWave1WriterRoundTripsTheNewSourceAndPageChain() throws {
+        guard let path = ProcessInfo.processInfo.environment["P56_WAVE1_CANDIDATE"] else {
+            throw XCTSkip("Supply the Wave 1 candidate payload.")
+        }
+        let base = try package("five-friends-56-runtime-v4")
+        let payload = try Data(contentsOf: URL(fileURLWithPath: path))
+        let candidate = try P56Wave1Candidate(base: base, payload: payload,
+            expectedSHA256: P56Digest.sha256(payload))
+        let writer = P56StoryWriter(wave1: candidate)
+        let friend = "companion_city_cat_001"
+        let context = StoryContext(childName: "İrem", childProfileID: profileID, age: 6,
+            mode: .learning, strategy: .direct, storyIdeaID: nil, companionID: friend,
+            subOption: nil, family: nil, interests: [], recent: [], usage: [],
+            recentTitles: [], childStories: [])
+        let oldIDs = base.books.filter { $0.companionID == friend && $0.mode == .learning }.map(\.id)
+        let story = try writer.write(context: context, mode: .learning, strategy: .direct,
+            safety: .mostProtective, package: base, seed: "7", recentBookIDs: oldIDs)
+        let reopened = try JSONDecoder().decode(Story.self, from: JSONEncoder().encode(story))
+        XCTAssertEqual(reopened.origin?.contentSource?.p56Reference?.packageVersion, "p56-wave1-text-candidate-v1")
+        XCTAssertEqual(reopened.origin?.contentSource?.p56Reference?.payloadSHA256, P56Digest.sha256(payload))
+        XCTAssertEqual(reopened.origin?.companionID, friend)
+        XCTAssertEqual(reopened.pages.count, 8)
+        XCTAssertEqual(reopened.pages.map(\.text), story.pages.map(\.text))
+        XCTAssertEqual(reopened.pages.compactMap { $0.provenance?.p56?.parentSourceID }.count, 8)
+    }
+
     func testFingerprintEdges() {
         let a = String(repeating: "a", count: 64), b = String(repeating: "b", count: 64)
         XCTAssertEqual(P56StoryMapper.fingerprint(ofRenderedDigests: [a, b]),

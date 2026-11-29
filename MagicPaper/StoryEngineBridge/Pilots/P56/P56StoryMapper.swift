@@ -47,11 +47,41 @@ enum P56StoryMapper {
         return P56StoryArtBinder.bind(story, composed: composed)
     }
 
+    static func story(
+        from candidate: P56Wave1Candidate.Story,
+        request: P56Request,
+        childProfileID: UUID,
+        strategy: StorySelectionStrategy?
+    ) -> MagicPaper.Story {
+        if let historical = candidate.historicalStory {
+            return story(from: historical, childProfileID: childProfileID, strategy: strategy)
+        }
+        let source = candidate.sourceReference
+        let pages = zip(candidate.pages, candidate.provenance).map { text, trace in
+            storedPage(text: text, trace: trace, packageVersion: source.packageVersion)
+        }
+        return MagicPaper.Story(
+            title: candidate.title, childName: request.name, childProfileID: childProfileID,
+            theme: .custom, language: .turkish, status: .completed, pages: pages,
+            origin: StoryOrigin(
+                seed: String(request.seed), storyIdeaID: nil, blueprintID: candidate.structureID,
+                settingID: "", companionID: candidate.companionID, discoveryID: "",
+                fingerprint: fingerprint(ofRenderedDigests: candidate.provenance.map(\.renderedSHA256)),
+                catalogVersion: source.packageVersion, contentSource: ContentSourceMetadata(p56: source),
+                modeID: candidate.mode.rawValue, selectionStrategy: strategy?.rawValue,
+                ageBand: AgeBandResolver.band(forAge: request.age).description, p56BookID: candidate.id
+            )
+        )
+    }
+
     /// One page as the app keeps it: the composed text and the page's full P56
     /// source chain (Codex isteği, 25 Kasım), no art.
     static func page(from page: P56ComposedPage, packageVersion: String) -> MagicPaper.StoryPage {
-        var stored = MagicPaper.StoryPage(id: UUID(), title: "", text: page.text, imagePrompt: "")
-        let trace = page.provenance
+        storedPage(text: page.text, trace: page.provenance, packageVersion: packageVersion)
+    }
+
+    private static func storedPage(text: String, trace: P56PageProvenance, packageVersion: String) -> MagicPaper.StoryPage {
+        var stored = MagicPaper.StoryPage(id: UUID(), title: "", text: text, imagePrompt: "")
         stored.provenance = StoryPageProvenance(p56: .init(
             packageVersion: packageVersion, templateID: trace.templateID, templateSHA256: trace.templateSHA256,
             parentSourceID: trace.parentSourceID, parentSHA256: trace.parentSHA256,

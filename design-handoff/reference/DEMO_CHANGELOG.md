@@ -180,6 +180,12 @@ Bu dosya, MagicPaper Kids demo canvas'ının hafızası. Kaynak koddaki CLAUDE.m
 
 ## Değişiklik günlüğü
 
+### 2026-11-29 · codex/p56-wave-runtime · Dalga 1 uygulama kayıt köprüsü
+
+- Uygulama P56 yazıcısı açıkça verilen Dalga 1 adayını kitaplık Story modeline çevirebiliyor. Yeni kayıtlar paket özeti ve sayfa kaynak zinciri taşıyor. v4 kayıtları mevcut eşleyiciden geçiyor.
+- StoryEngine derlemesi ve aday XCTest geçti. Uygulama kaynakları Swift sözdizimi denetiminden geçti. Xcode paket manifest önbellek izinleri ve CoreSimulator erişimi engellendi; iOS kayıt-açma testi çalıştırılamadı.
+- Etkin paket seçimi değişmedi. Etkilenen alanlar P56 aday motoru, uygulama yazıcısı/eşleyicisi ve P56StoryMapperTests.
+
 ### 2026-11-29 · codex/p56-wave-runtime · Dalga 1 Sürpriz seçimi
 
 - İç adayda mod ve arkadaş seçimleri isteğe bağlı oldu. Açık seçimler korunuyor ve arkadaş serbest olduğunda okuma geçmişi ile tercih ağırlıkları uygulanıyor.

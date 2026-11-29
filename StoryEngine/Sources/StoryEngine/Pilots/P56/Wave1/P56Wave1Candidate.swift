@@ -2,14 +2,18 @@ import Foundation
 
 /// Internal text candidate. Historical books retain the v4 composition path;
 /// Wave 1 books carry their own source identities and still need release review.
-struct P56Wave1Candidate {
-    struct Story {
-        let id: String
-        let title: String
-        let mode: P56Mode
-        let companionID: String
-        let pages: [String]
-        let sourceIDs: [String]
+public struct P56Wave1Candidate: Sendable {
+    public struct Story: Sendable {
+        public let id: String
+        public let title: String
+        public let mode: P56Mode
+        public let companionID: String
+        public let structureID: String
+        public let pages: [String]
+        public let provenance: [P56PageProvenance]
+        public let sourceReference: P56SourceReference
+        public let historicalStory: P56ComposedStory?
+        public var sourceIDs: [String] { provenance.map(\.parentSourceID) }
     }
 
     enum Failure: Error, Equatable {
@@ -20,7 +24,7 @@ struct P56Wave1Candidate {
         case unavailable
     }
 
-    private struct Page: Decodable {
+    private struct Page: Decodable, Sendable {
         let number: Int
         let text: String
         let sourceID: String
@@ -29,7 +33,7 @@ struct P56Wave1Candidate {
         let emotion: EmotionalState
     }
 
-    private struct Book: Decodable {
+    private struct Book: Decodable, Sendable {
         let id: String
         let title: String
         let titleTopics: [String]
@@ -52,8 +56,9 @@ struct P56Wave1Candidate {
 
     private let base: P56Package
     private let added: [Book]
+    private let sourceReference: P56SourceReference
 
-    init(base: P56Package, payload: Data, expectedSHA256: String) throws {
+    public init(base: P56Package, payload: Data, expectedSHA256: String) throws {
         guard P56Digest.sha256(payload) == expectedSHA256 else { throw Failure.payloadDigest }
         let decoded = try JSONDecoder().decode(Payload.self, from: payload)
         let additions = decoded.books
@@ -84,9 +89,11 @@ struct P56Wave1Candidate {
         }) else { throw Failure.coverage }
         self.base = base
         self.added = additions
+        self.sourceReference = P56SourceReference(packageVersion: decoded.version,
+            payloadSHA256: expectedSHA256, engineBehaviorID: "offline-p56-wave1-candidate-v1")
     }
 
-    func compose(_ request: P56Request) throws -> Story {
+    public func compose(_ request: P56Request) throws -> Story {
         guard (5...6).contains(request.age), !request.childID.isEmpty, request.contexts.isEmpty else {
             throw Failure.unsupportedRequest
         }
@@ -136,24 +143,35 @@ struct P56Wave1Candidate {
         }
         if let book = old.first(where: { $0.id == id }) {
             let story = try P56StoryComposer(package: base).composeFixture(book: book, request: request)
-            return Story(id: id, title: story.title, mode: book.mode, companionID: book.companionID, pages: story.pages.map(\.text),
-                         sourceIDs: story.pages.map(\.provenance.parentSourceID))
+            return Story(id: id, title: story.title, mode: book.mode, companionID: book.companionID,
+                         structureID: book.structureID, pages: story.pages.map(\.text),
+                         provenance: story.pages.map(\.provenance), sourceReference: story.sourceReference,
+                         historicalStory: story)
         }
-        guard let book = new.first(where: { $0.id == id }) else { throw Failure.unavailable }
+        guard let index = added.firstIndex(where: { $0.id == id }) else { throw Failure.unavailable }
+        let book = added[index]
         let band = AgeBandResolver.mvp
-        let pages = try book.pages.map { page in
-            let text = try P56Personalization.render(
-                P56Personalization.template(fromSyntheticText: page.text), name: request.name)
+        let rendered = try book.pages.map { page in
+            let template = try P56Personalization.template(fromSyntheticText: page.text)
+            let text = try P56Personalization.render(template, name: request.name)
             if page.number == 8 { try P56StoryComposer.validateEnding(text, mode: book.mode) }
             let words = TextMetrics.wordCount(text)
             guard (band.pageBudget.lower...band.pageBudget.upper).contains(words),
                   TextMetrics.longestSentenceWordCount(text) <= band.maxSentenceWords else {
                 throw P56Error.ageBudget(page: page.number)
             }
-            return text
+            let trace = P56PageProvenance(
+                templateID: "p56_wave1_runtime_" + page.sourceID,
+                templateSHA256: P56Digest.sha256(Data(template.utf8)),
+                parentSourceID: page.sourceID, parentSHA256: page.sha256UTF8,
+                parentPointer: "#/books/\(index)/pages/\(page.number - 1)/text",
+                renderedSHA256: P56Digest.sha256(Data(text.utf8)), order: 0)
+            return (text, trace)
         }
         return Story(id: id, title: try P56Personalization.render(
             P56Personalization.template(fromSyntheticText: book.title), name: request.name),
-            mode: book.mode, companionID: book.companionID, pages: pages, sourceIDs: book.pages.map(\.sourceID))
+            mode: book.mode, companionID: book.companionID, structureID: book.structure,
+            pages: rendered.map { $0.0 }, provenance: rendered.map { $0.1 },
+            sourceReference: sourceReference, historicalStory: nil)
     }
 }
