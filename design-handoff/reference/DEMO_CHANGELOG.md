@@ -180,6 +180,12 @@ Bu dosya, MagicPaper Kids demo canvas'ının hafızası. Kaynak koddaki CLAUDE.m
 
 ## Değişiklik günlüğü
 
+### 2026-11-29 · codex/p56-wave-runtime · U4 yağmur ve sakin kapanış denetimi
+
+- Dokuz U4 kitabının sayfa metinleriyle yağmur, nefes temposu, saymayı bırakma ve sakin kapanış geçişleri eşlendi.
+- Dokuz seçili XCTest geçti. Kestane ve Son Damla'nın eski sayfasındaki yeniden bekleme reddedildi, düzeltilmiş aday kabul edildi. Değiştirilen kaynak metni reddedildi. Paket entegrasyonu ve simülatör açık.
+- Etkilenen dosyalar `P56RainReview.swift`, `P56RainReviewTests.swift` ve `u4-rain-review.json`.
+
 ### 2026-11-29 · codex/p56-wave-runtime · L5 adaylarının kaynaklı geçiş denetimi
 
 - Dokuz L5 adayındaki 19 değişen sayfa kaynak kanıtına bağlandı. Sekiz yeni karşılaştırma sahnesinde Deniz iki ölçüt arasındaki farkı kendisi söylüyor.
