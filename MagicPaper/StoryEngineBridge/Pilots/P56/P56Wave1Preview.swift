@@ -4,7 +4,7 @@ import StoryEngine
 /// The Wave 1 archive is only opened after an explicit Debug launch flag.
 final class P56Wave1Preview {
     static let version = "p56-wave1-text-candidate-v1"
-    static let digest = "0fe7c42f3c2a3220deba6f9eff70133139d03037c34db8a4b9dfb3b0b358168f"
+    static let digest = "5f1dbce3b55783336b9f2ed94d8832fba2ce980287e92466e46128624bd24a89"
     static let behavior = "offline-p56-wave1-candidate-v1"
 
     static let shared: P56Wave1Preview? = {

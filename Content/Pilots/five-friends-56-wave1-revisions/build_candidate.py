@@ -32,6 +32,14 @@ def build():
     review_changes = {page["sourceID"]: page for page in revised_pages}
     if len(review_changes) != len(revised_pages):
         raise ValueError("Duplicate revised safety source")
+    structures = read(SOURCE / "iskeletler.json")["structures"]
+    by_structure = {structure["planLabel"]: structure for structure in structures}
+    if len(by_structure) != 9 or len(structures) != 9:
+        raise ValueError("Invalid structure coverage")
+    causal_records = read(SOURCE / "causal-evidence.json")["records"]
+    causal = {(entry["bookID"], entry["pageNumber"]): entry for entry in causal_records}
+    if len(causal) != 720 or len(causal_records) != 720:
+        raise ValueError("Invalid authored evidence coverage")
     books = []
     for entry in read(SOURCE / "manifest.json")["books"]:
         data = (SOURCE / entry["file"]).read_bytes()
@@ -39,6 +47,11 @@ def build():
             raise ValueError(f"Invalid source digest for {entry['id']}")
         book = json.loads(data)
         context = book["context"]
+        structure = by_structure[context["structure"]]
+        if (context["mode"] != structure["mode"] or context["mechanism"] != structure["mechanismKey"]
+                or context["companionID"] not in structure["allowedCompanionIDs"]
+                or [page["rawPageMove"] for page in book["pages"]] != structure["pageMoves"]):
+            raise ValueError(f"Authored moves do not match {book['id']}")
         review = reviewed.pop(book["id"])
         title_review = review["title"]
         if review["bookSHA256FileBytes"] != entry["sha256FileBytes"] or title_review["sourceText"] != book["title"]:
@@ -55,6 +68,11 @@ def build():
         for page in book["pages"]:
             number = page["pageNumber"]
             text, source_id, source_hash = page["text"], page["sourceID"], page["sourceSHA256UTF8"]
+            evidence = causal.pop((book["id"], number))
+            if (evidence["parentSourceID"] != source_id or evidence["rawPageMove"] != page["rawPageMove"]
+                    or not evidence["quote"] or evidence["quote"] not in text
+                    or digest(evidence["quote"].encode()) != evidence["quoteSHA256"]):
+                raise ValueError(f"Authored evidence mismatch for {entry['id']} p{number}")
             change = changes.pop(number, None)
             if change:
                 source = change["pageSource"]
@@ -72,7 +90,7 @@ def build():
                 if safety["sourceID"] != source_id or safety["sourceSHA256UTF8"] != source_hash:
                     raise ValueError(f"Safety source mismatch for {entry['id']} p{number}")
             pages.append(dict(number=number, text=text, sourceID=source_id, sha256UTF8=source_hash,
-                              topics=safety["topics"], emotion=safety["emotion"]))
+                              topics=safety["topics"], emotion=safety["emotion"], move=page["rawPageMove"]))
         if changes:
             raise ValueError(f"Revision references missing pages in {entry['id']}")
         books.append(dict(id=revision["candidateBookID"] if revision else book["id"],
@@ -80,9 +98,12 @@ def build():
                           structure=context["structure"], mechanism=context["mechanism"], pages=pages))
     if by_book:
         raise ValueError(f"Unknown revision books: {sorted(by_book)}")
-    if reviewed or review_changes:
+    if reviewed or review_changes or causal:
         raise ValueError("Unused safety reviews")
-    return dict(version="p56-wave1-text-candidate-v1", books=books)
+    return dict(version="p56-wave1-text-candidate-v1", books=books,
+                structures=[dict(id=record["planLabel"], mode=record["mode"], mechanism=record["mechanismKey"],
+                                 companions=record["allowedCompanionIDs"], moves=record["pageMoves"])
+                            for record in structures])
 
 
 if __name__ == "__main__":

@@ -180,6 +180,13 @@ Bu dosya, MagicPaper Kids demo canvas'ının hafızası. Kaynak koddaki CLAUDE.m
 
 ## Değişiklik günlüğü
 
+### 2026-11-29 · codex/p56-wave-runtime · Dalga 1 paket sözleşmesi ve güncel main
+
+- Güncel main dalındaki ebeveyn akışı ve arkadaş kapakları Dalga 1 çalışma dalına alındı. Dokuz yeni kurgunun sayfa dizisi, modu, arkadaş listesi ve kaynak kanıtı paket doğrulamasına bağlandı.
+- Swift XCTest geçti. 1.500 seçimin tamamı başarılı, toplam 180 farklı kitap çıktı. Özeti doğru olsa bile hatalı sayfa hareketi olan paket reddedildi. iOS kayıt testi gömülü adayı doğrudan okuyor.
+- CoreSimulator bağlantıyı reddetti ve CoreDevice başlatılamadı. iOS testi, etkinleştirme ve main'e birleştirme yapılmadı.
+- Etkilenen alanlar Dalga 1 paket derleyicisi, Swift aday yükleyicisi, gömülü paket ve P56 testleri.
+
 ### 2026-11-29 · codex/p56-wave-runtime · Dalga 1 Debug Masal yaz bağlantısı
 
 - Açık Debug bayrağıyla P56 yazıcısı 180 kitaplık adayı deniyor. Aday önce arşivleniyor, başarısızlıkta v4 seçicisine dönülüyor. Karar kaydı yazan masalın gerçek kaynak kimliğini taşıyor.

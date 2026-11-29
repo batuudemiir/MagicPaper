@@ -31,6 +31,7 @@ public struct P56Wave1Candidate: Sendable {
         let sha256UTF8: String
         let topics: [String]
         let emotion: EmotionalState
+        let move: String
     }
 
     private struct Book: Decodable, Sendable {
@@ -44,8 +45,17 @@ public struct P56Wave1Candidate: Sendable {
         let pages: [Page]
     }
 
+    private struct Structure: Decodable {
+        let id: String
+        let mode: P56Mode
+        let mechanism: String
+        let companions: Set<String>
+        let moves: [String]
+    }
+
     private struct Payload: Decodable {
         let version: String
+        let structures: [Structure]
         let books: [Book]
     }
 
@@ -72,9 +82,19 @@ public struct P56Wave1Candidate: Sendable {
               new.values.allSatisfy({ $0.count == 6 && Set($0.map(\.structure)).count == 2 }),
               Set(additions.map(\.mechanism)).count == 9 else { throw Failure.coverage }
 
+        guard decoded.structures.count == 9, Set(decoded.structures.map(\.id)).count == 9,
+              Set(decoded.structures.map(\.mechanism)) == Set(additions.map(\.mechanism)),
+              decoded.structures.allSatisfy({ $0.moves.count == 8 && $0.moves.allSatisfy { !$0.isEmpty } }) else {
+            throw Failure.coverage
+        }
+        let structures = Dictionary(uniqueKeysWithValues: decoded.structures.map { ($0.id, $0) })
         var sources = Set(base.books.flatMap { $0.pages.map(\.parentSourceID) })
         for book in additions {
-            guard book.pages.map(\.number) == Array(1...8) else { throw Failure.coverage }
+            guard let structure = structures[book.structure], structure.mode == book.mode,
+                  structure.mechanism == book.mechanism, structure.companions.contains(book.companionID),
+                  book.pages.map(\.number) == Array(1...8), book.pages.map(\.move) == structure.moves else {
+                throw Failure.coverage
+            }
             for page in book.pages {
                 guard !page.sourceID.isEmpty, sources.insert(page.sourceID).inserted,
                       !page.text.isEmpty, P56Digest.sha256(Data(page.text.utf8)) == page.sha256UTF8 else {

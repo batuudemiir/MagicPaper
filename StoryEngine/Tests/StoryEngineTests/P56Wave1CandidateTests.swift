@@ -16,6 +16,18 @@ final class P56Wave1CandidateTests: XCTestCase {
         let candidate = try P56Wave1Candidate(base: base, payload: payload, expectedSHA256: hash)
         XCTAssertThrowsError(try P56Wave1Candidate(base: base, payload: payload + Data([10]), expectedSHA256: hash))
 
+        var malformed = try XCTUnwrap(JSONSerialization.jsonObject(with: payload) as? [String: Any])
+        var malformedBooks = try XCTUnwrap(malformed["books"] as? [[String: Any]])
+        var malformedPages = try XCTUnwrap(malformedBooks[0]["pages"] as? [[String: Any]])
+        malformedPages[3]["move"] = "unreviewed-page-move"
+        malformedBooks[0]["pages"] = malformedPages
+        malformed["books"] = malformedBooks
+        let malformedBytes = try JSONSerialization.data(withJSONObject: malformed)
+        XCTAssertThrowsError(try P56Wave1Candidate(base: base, payload: malformedBytes,
+                                                   expectedSHA256: P56Digest.sha256(malformedBytes))) {
+            XCTAssertEqual($0 as? P56Wave1Candidate.Failure, .coverage)
+        }
+
         let rainy = P56Request(childID: "wave1-fixture", name: "İrem", age: 6,
             seed: 0, mode: .bedtime, companionID: "companion_hedgehog_pilot_001",
             forcedStructure: "U4", contentSafety: .mostProtective)
@@ -86,6 +98,21 @@ final class P56Wave1CandidateTests: XCTestCase {
             }
         }
         XCTAssertEqual(newIDs.count, 90)
+
+        var sampled: Set<String> = []
+        var attempts = 0
+        for mode in P56Mode.allCases {
+            for friend in base.companions {
+                for seed in 0..<100 {
+                    let request = P56Request(childID: "wave1-sampler", name: "İrem", age: 6,
+                        seed: UInt64(seed), mode: mode, companionID: friend.id)
+                    sampled.insert(try candidate.compose(request).id)
+                    attempts += 1
+                }
+            }
+        }
+        XCTAssertEqual(attempts, 1_500)
+        XCTAssertEqual(sampled.count, 180)
 
     }
 }

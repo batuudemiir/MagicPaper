@@ -96,13 +96,12 @@ final class P56StoryMapperTests: XCTestCase {
     }
 
     func testWave1WriterRoundTripsTheNewSourceAndPageChain() throws {
-        guard let path = ProcessInfo.processInfo.environment["P56_WAVE1_CANDIDATE"] else {
-            throw XCTSkip("Supply the Wave 1 candidate payload.")
-        }
+        let root = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
+        let file = "MagicPaper/StoryEngineBridge/Pilots/P56/\(P56Wave1Preview.version).p56payload.json"
         let base = try package("five-friends-56-runtime-v4")
-        let payload = try Data(contentsOf: URL(fileURLWithPath: path))
+        let payload = try Data(contentsOf: root.appendingPathComponent(file))
         let candidate = try P56Wave1Candidate(base: base, payload: payload,
-            expectedSHA256: P56Digest.sha256(payload))
+            expectedSHA256: P56Wave1Preview.digest)
         let writer = P56StoryWriter(wave1: candidate)
         let friend = "companion_city_cat_001"
         let context = StoryContext(childName: "İrem", childProfileID: profileID, age: 6,
