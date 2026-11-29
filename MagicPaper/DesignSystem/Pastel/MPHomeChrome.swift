@@ -321,6 +321,8 @@ struct HomeHeroCard: View {
     /// okumayan çocuk masalı adından değil kapağından tanır. Sahnesiz kartta
     /// (`showsScene == false`) kullanılır. Yarım masalda kapakta ilerleme halkası.
     var art: MPBookCover.Art? = nil
+    var eyebrowOverride: String? = nil
+    var buttonTitleOverride: String? = nil
     let onPrimary: () -> Void
 
     @Environment(\.dynamicTypeSize) private var typeSize
@@ -335,7 +337,7 @@ struct HomeHeroCard: View {
                         MPBookCover(art: art, badge: coverBadge, width: Self.coverSize.width)
                     }
                     VStack(alignment: .leading, spacing: MPSpacing.xxs) {
-                        Text(eyebrow).mpText(.footnote).fontWeight(.bold).foregroundStyle(MPColor.actionPrimary)
+                        Text(eyebrowOverride ?? eyebrow).mpText(.footnote).fontWeight(.bold).foregroundStyle(MPColor.actionPrimary)
                         Text(title).mpText(.section).foregroundStyle(MPColor.textPrimary)
                             .fixedSize(horizontal: false, vertical: true)
                         if showsSub {
@@ -345,7 +347,7 @@ struct HomeHeroCard: View {
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)
                 }
-                MPButton(title: buttonTitle, systemImage: buttonIcon, size: .hero, fullWidth: true, action: onPrimary)
+                MPButton(title: buttonTitleOverride ?? buttonTitle, systemImage: buttonIcon, size: .hero, fullWidth: true, action: onPrimary)
             }
             .padding(MPSpacing.lg)
         }

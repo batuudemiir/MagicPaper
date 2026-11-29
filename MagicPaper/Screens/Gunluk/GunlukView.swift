@@ -110,7 +110,7 @@ struct GunlukView: View {
     private static let top = "gunluk-top"
 
     private var titleBar: some View {
-        MPKidTabHeader(title: "Masallar") {
+        MPKidTabHeader(title: "Masallar", eyebrow: "Yeni masallar keşfet") {
             MPCircleButton(systemImage: "magnifyingglass", accessibilityLabel: "Masal ara") {
                 app.router.masallarPath.append(.search)
             }
@@ -150,7 +150,7 @@ struct GunlukView: View {
 
     /// Vitrinin slaytları; seçki bunları tekrarlamaz.
     private var slides: [ClassicHeaderSlide] {
-        library.headerSlides(isBedtime: isBedtime)
+        library.headerSlides(isBedtime: isBedtime, includesResume: false)
     }
 
     @ViewBuilder

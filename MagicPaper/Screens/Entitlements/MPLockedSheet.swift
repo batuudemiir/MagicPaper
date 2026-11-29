@@ -8,7 +8,7 @@ import SwiftUI
 /// şeyi istetmek, çocuğa doğrudan satış çağrısı sayılabilir (AB UCPD Ek I
 /// madde 28, İngiltere DMCC Ek 20 paragraf 30). Ebeveyn bunu Büyükler için
 /// odasında kendisi görür (`MPLockedInterest`); satış orada, kapının arkasında.
-/// Ücretsiz günün masalı yazıldıysa bekleme metni yarına bakar, saate değil.
+/// Ücretsiz masal hakkı yenilenene kadar bekleme metni saat göstermez.
 struct MPLockedSheet: View {
     let capability: Capability
     @EnvironmentObject private var app: MPAppState
@@ -108,7 +108,7 @@ struct MPLockedCopy: Equatable {
             mascot = .sleepy
             ragi = "Bugün güzel bir masal yazdık."
             title = "Bugünün masalı yazıldı"
-            message = "Yarın yeni bir masal yazabiliriz. O zamana kadar kitaplıktaki masallar seni bekliyor."
+            message = "Yeni masal hakkın açılana kadar kitaplıktaki masallar seni bekliyor."
         case .classicLibrary:
             mascot = .reading
             ragi = "Bu masal şimdilik kapalı."

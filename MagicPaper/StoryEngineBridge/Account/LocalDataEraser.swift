@@ -17,7 +17,7 @@ enum LocalDataEraser {
         "stories", "user_profiles", "current_profile_id",
         "mp_favoriteStoryIDs", "mp_readDays", "mp_readSeconds",
         "mp_approvedStoryIDs", "mp_classicTodayID", "mp_classicTodayDay", MPWelcome.pendingKey,
-        MPWelcome.continueAfterSignInKey, MPWelcome.signInFirstKey,
+        MPWelcome.continueAfterSignInKey, MPWelcome.signInFirstKey, FirstRunView.firstStoryIDKey,
     ]
 
     /// Engine folders under `Documents/StoryEngine` that hold a family's

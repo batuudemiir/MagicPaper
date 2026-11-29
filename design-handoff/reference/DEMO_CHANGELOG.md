@@ -254,6 +254,39 @@ Bu dosya, MagicPaper Kids demo canvas'ının hafızası. Kaynak koddaki CLAUDE.m
 - Python denetimi ve doğrudan XCTest L5 ile P56 seçim geçmişi koşuları geçti. Geniş paket ve simülatör doğrulaması bekliyor.
 - Etkilenen alanlar `Content/Pilots/five-friends-56-wave1-revisions/`, `StoryEngine/Sources/StoryEngine/Pilots/P56/Wave1/`, P56 testleri ve genişletme belgeleri.
 
+### 2026-11-29 · codex/design-system-catalog · Arkadaş portreli masal kapakları
+
+- Kişiye özel metin masalları Kitaplık ve okuyucuda krem zemin, sola yaslı başlık ve renkli kâğıt katmanları kullanır. Kapağın portresi kayıtlı arkadaş kimliğine göre mevcut beş görselden seçilir. Tanınmayan kimlikte kapak portresiz kalır.
+- Klasiklerin kapakları, teslim edilmiş illüstrasyonlar ve çıkartma görselleri korundu.
+- Swift sözdizimi, beş portre dosyasının varlığı ve git diff kontrol edildi. CoreSimulator bağlantısı kurulamadığı için uygulama testleri ve ekran doğrulaması yapılmadı.
+- Etkilenen dosyalar: `MPBookCover.swift`, `LibraryShelfModel.swift`, `CollectionViews.swift`, `ReaderStory.swift`, `StoryCover.swift`, `LibraryShelfModelTests.swift`.
+
+### 2026-11-29 · codex/design-system-catalog · Kişiye özel masallarda tipografik kapak
+
+- Metin masalının kapağında kâğıt zemin ve Baloo 2 başlığı kullanılır. Dar kitap kartı da başlığı gösterir. Okuyucu metin masalının kapağında mozaik çizmez.
+- Klasiklerin kapakları, teslim edilmiş illüstrasyonlar ve çıkartma görselleri korundu.
+- Değişen Swift dosyaları sözdizimi kontrolünden geçti. CoreSimulator bağlantısı kurulamadığı için uygulama testleri ve ekran doğrulaması yapılmadı.
+- Etkilenen dosyalar: `MPBookCover.swift`, `StoryCover.swift`.
+
+### 2026-11-29 · main@8c2b7703 · Ebeveyn UX entegrasyonu
+
+- İlk masal, Kitaplık, gündüz sohbet sorusu, ortalama okuma süresi ve onboarding karşılaştırması main'e alındı. Güncel ana sayfa beslemesi, çocuk alanındaki satış sınırları ve ses ayarları korundu.
+- Swift sözdizimi, değişiklik farkı, altı onboarding senaryosu, okuma süresi ve ilk sayfadan devam kontrolleri geçti. StoryEngine yaş bandı grubu 6/6 geçti. iOS testleri CoreSimulator ve Xcode önbellek erişimi nedeniyle başlayamadı.
+
+### 2026-11-29 · codex/design-system-catalog · Okuma sürekliliği ve onboarding karşılaştırması
+
+- Masallar keşfe odaklanır. Kitaplık yazılan, devam eden ve biten kitapları gruplar. İlk sayfasında bırakılan masal da kaldığı yerden açılır.
+- Masal seçimleri içerik ipuçları gösterir. Hazır ekranda ve okuyucu kapağında mevcut sesli okuma tahmini dakika olarak görünür. Gündüz finali ayar açıksa tek sohbet sorusu gösterir.
+- Hesap-önce ve masal-önce yollarına Debug başlatma argümanı ve ebeveyn oturumu protokolü eklendi. Katılımcı oturumu yapılmadı.
+- Swift sözdizimi ve Debug/Release argüman davranışı doğrulandı. Xcode testleri CoreSimulator ve paket indirme erişimi nedeniyle çalışmadı.
+
+### 2026-11-29 · codex/design-system-catalog · İlk masal ve ebeveyn kısayolları
+
+- İlk masal kapakta seçim bekler. Ertelenirse Kitaplık bildirimi görünür, masal tamamlanana kadar Ana sayfa kapağına ve okuma konumuna doğrudan bağlanır.
+- İlk yazma akışı açılana kadar çubukta “Masal yaz” görünür. Yazma adımları ücretsiz hakkı gösterir. Ebeveyn odası bekleme süresini gösterir ve henüz okuma olmayan haftada Masal güvenliği ile Ayarlar'ı öne alır.
+- Etkilenen alanlar: Onboarding, Ana sayfa, sekme çubuğu, yazma akışı, ebeveyn özeti, aile verisi temizliği ve kilit metni testi.
+- Swift sözdizimi ve git farkı kontrol edildi. Xcode testleri CoreSimulator erişimi ve paket indirme sorunları nedeniyle çalışmadı.
+
 ### 2026-11-28 · main · Okuma hafızası ve hikâye motoru
 
 - Profil bazlı kitap seçimi, masal tercihleri, çeşitlilik, hikâye hatırlaması ve seri bağlantıları main'e taşındı. Ana Sayfa'nın mevcut akışıyla bütünleştirildi.

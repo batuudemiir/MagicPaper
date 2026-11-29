@@ -31,7 +31,8 @@ struct StoryLeafView: View {
             // "Kim okusun?" yalnızca okunacak bir ses varsa: cihaz anlatıcısı
             // kapalıyken (`MPFeatures.deviceNarration`) kayıtlı ses gerekir.
             StoryCover(story: model.story, theme: theme,
-                       listens: canListen ? app.readerShouldSpeak(settings: settings) : nil) { listen in
+                       listens: canListen ? app.readerShouldSpeak(settings: settings) : nil,
+                       readingDuration: story.mpReadingDurationLabel) { listen in
                 MPHaptics.selection()
                 app.readerVoiceChoice = listen
                 // Ayarın kendisi değişmez: seçim bu okumaya ait.
