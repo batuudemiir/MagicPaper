@@ -23,11 +23,14 @@ struct P56Wave1Candidate {
         let text: String
         let sourceID: String
         let sha256UTF8: String
+        let topics: [String]
+        let emotion: EmotionalState
     }
 
     private struct Book: Decodable {
         let id: String
         let title: String
+        let titleTopics: [String]
         let mode: P56Mode
         let companionID: String
         let structure: String
@@ -72,22 +75,35 @@ struct P56Wave1Candidate {
                 }
             }
         }
+        let vocabulary: Set<String> = ["darkness", "alone", "fear", "weather", "heights"]
+        guard additions.allSatisfy({ book in
+            Set(book.titleTopics + book.pages.flatMap(\.topics)).isSubset(of: vocabulary)
+                && book.pages.allSatisfy { $0.emotion.intensity <= 2 }
+        }) else { throw Failure.coverage }
         self.base = base
         self.added = additions
     }
 
     func compose(_ request: P56Request) throws -> Story {
         guard (5...6).contains(request.age), !request.childID.isEmpty, request.contexts.isEmpty,
-              request.contentSafety == nil, let mode = request.mode, let companion = request.companionID else {
+              let mode = request.mode, let companion = request.companionID else {
             throw Failure.unsupportedRequest
         }
-        let old = base.books.filter {
+        if let safety = request.contentSafety {
+            guard base.safetyReview?.understands(safety) == true else { throw Failure.unsupportedRequest }
+        }
+        let old = P56Support.candidates(for: request, package: base).filter {
             $0.mode == mode && $0.companionID == companion &&
                 (request.forcedStructure == nil || $0.structureID == request.forcedStructure)
         }
         let new = added.filter {
             $0.mode == mode && $0.companionID == companion &&
                 (request.forcedStructure == nil || $0.structure == request.forcedStructure)
+        }.filter { book in
+            guard let safety = request.contentSafety else { return true }
+            let topics = book.titleTopics + book.pages.flatMap(\.topics)
+            return safety.admits(topics: topics.map { SafetyTopic($0) })
+                && (safety.level != .calm || !book.pages.contains { ContentSafety.tenseEmotions.contains($0.emotion) })
         }
         let ids = Set(old.map(\.id) + new.map(\.id))
         guard !ids.isEmpty else { throw Failure.unavailable }

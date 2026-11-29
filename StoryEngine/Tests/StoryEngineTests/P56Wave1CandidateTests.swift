@@ -16,6 +16,17 @@ final class P56Wave1CandidateTests: XCTestCase {
         let candidate = try P56Wave1Candidate(base: base, payload: payload, expectedSHA256: hash)
         XCTAssertThrowsError(try P56Wave1Candidate(base: base, payload: payload + Data([10]), expectedSHA256: hash))
 
+        let rainy = P56Request(childID: "wave1-fixture", name: "İrem", age: 6,
+            seed: 0, mode: .bedtime, companionID: "companion_hedgehog_pilot_001",
+            forcedStructure: "U4", contentSafety: .mostProtective)
+        XCTAssertThrowsError(try candidate.compose(rainy)) {
+            XCTAssertEqual($0 as? P56Wave1Candidate.Failure, .unavailable)
+        }
+        let eligible = P56Request(childID: "wave1-fixture", name: "İrem", age: 6,
+            seed: 0, mode: .learning, companionID: "companion_city_cat_001",
+            forcedStructure: "L5", contentSafety: .mostProtective)
+        XCTAssertTrue(try candidate.compose(eligible).id.contains("_l5_cat"))
+
         let oldIDs = Set(base.books.map(\.id))
         var newIDs: Set<String> = []
         let names = ["İrem", "Ada", "Deniz", "Ege", "Öykü", "Yağız", "Ali Can"]

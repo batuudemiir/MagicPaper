@@ -180,6 +180,12 @@ Bu dosya, MagicPaper Kids demo canvas'ının hafızası. Kaynak koddaki CLAUDE.m
 
 ## Değişiklik günlüğü
 
+### 2026-11-29 · codex/p56-wave-runtime · Dalga 1 ebeveyn içerik filtresi
+
+- Adayın 22 değişen sayfası güncel metin ve özetle içerik incelemesine bağlandı. 698 değişmeyen kaynak önceki kayıtlarıyla eşleşti.
+- Swift testinde koruyucu ayar yağmur temalı U4 adaylarını reddetti ve uygun L5 adayını sundu. Tekrarsız seçim ve 630 kişiselleştirme denemesi geçti. iOS entegrasyonu açık.
+- Etkilenen alanlar Dalga 1 aday derleyicisi, içerik inceleme kayıtları ve Swift seçici.
+
 ### 2026-11-29 · codex/p56-wave-runtime · 180 kitaplık Dalga 1 metin adayı
 
 - Dalga 1'in 90 kitabı doğrulanmış v4 ile tek iç seçicide çalıştı. 15 eşleşmede 12 farklı kitap, yedi adla 630 yeni kitap çıktısı ve iki A6 cümle düzeltmesi doğrulandı.
