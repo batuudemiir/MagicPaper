@@ -202,6 +202,11 @@ Bu dosya, MagicPaper Kids demo canvas'ının hafızası. Kaynak koddaki CLAUDE.m
 
 ## Değişiklik günlüğü
 
+### 2026-11-29 · codex/design-system-catalog, commit yok · Haftalık uzaktan masal yayını araştırması
+
+- Original rafının imzalı akış bağlantısı, paket içindeki Haftanın Seçkisi ve Hosting hedef farkı kaynak koddan incelendi. Haftalık yayın ve geri alma akışı araştırıldı.
+- Uygulama kodu ve yayın yapılandırması korunarak kaynak incelemesi yapıldı. Canlı akış doğrulanamadı, Xcode testleri ve simülatör çalıştırılmadı. Etkilenen dosya bu günlük.
+
 ### 2026-11-29 · codex/design-system-catalog · Uygulama görsel envanteri
 
 - Kaynak ve katalog karşılaştırması 11 bekleyen kapak belirledi. Sekiz kapak 42 masal ve beş seri kaydına, üç kapak yerel Original eşlemelerine ait.
