@@ -1,0 +1,236 @@
+{
+  "pilot56_book_l4_fox_v2": {
+    "2": {
+      "event": "predicted",
+      "sourceID": "p56_wave1_pilot56_book_l4_fox_v1_p02",
+      "quote": "Deniz bir yaprak, bir ceviz kabuğu ve bir çakıl topladı. Tarçın üçünü de kokladı. \"Hangisi suyun üstünde kalır?\" diye sordu Deniz. \"Bence yaprak yüzer, çakıl batar.\""
+    },
+    "4": {
+      "event": "observed",
+      "sourceID": "p56_wave1_pilot56_book_l4_fox_v1_p04",
+      "quote": "Deniz önce yaprağı suya koydu. Yaprak yüzdü, yavaşça döndü.",
+      "item": "leaf",
+      "outcome": "floated"
+    },
+    "5": {
+      "event": "observed",
+      "sourceID": "p56_wave1_pilot56_book_l4_fox_v1_p05",
+      "quote": "Sonra Deniz çakılı bıraktı. Çakıl hemen dibe indi.",
+      "item": "pebble",
+      "outcome": "sank"
+    },
+    "6": {
+      "event": "compared",
+      "sourceID": "p56_wave1_pilot56_book_l4_fox_v2_p06",
+      "quote": "“Bu çakıl dibe gitti,” dedi Deniz. “Bu yaprak suyun üstünde kaldı.” Deniz ikisini karşılaştırdı. Tarçın kuyruğunu sallayarak onu dinledi."
+    }
+  },
+  "pilot56_book_l4_fox_event02_v1": {
+    "2": {
+      "event": "predicted",
+      "sourceID": "p56_wave1_pilot56_book_l4_fox_event02_v1_p02",
+      "quote": "Deniz bir tüy, büyük bir kozalak ve küçük bir çakıl tuttu. Tarçın tüyü koklayınca hapşırdı. \"Büyük olan batar,\" diye tahmin etti Deniz. \"Küçükler yüzer.\""
+    },
+    "4": {
+      "event": "observed",
+      "sourceID": "p56_wave1_pilot56_book_l4_fox_event02_v1_p04",
+      "quote": "Deniz önce tüyü bıraktı. Tüy suyun üstünde hafifçe döndü.",
+      "item": "feather",
+      "outcome": "floated"
+    },
+    "5": {
+      "event": "observed",
+      "sourceID": "p56_wave1_pilot56_book_l4_fox_event02_v1_p05",
+      "quote": "Deniz büyük kozalağı bıraktı. Kozalak batmadı, suyun üstünde salındı.",
+      "item": "pinecone",
+      "outcome": "floated"
+    },
+    "6": {
+      "event": "compared",
+      "sourceID": "p56_wave1_pilot56_book_l4_fox_event02_v1_p06",
+      "quote": "\"Büyük kozalak yüzüyor,\" dedi Deniz. \"Demek büyük olan hep batmıyor.\" Tahminini kendisi değiştirmişti. Tarçın kulaklarını dikip ona baktı."
+    }
+  },
+  "pilot56_book_l4_fox_event03_v1": {
+    "2": {
+      "event": "predicted",
+      "sourceID": "p56_wave1_pilot56_book_l4_fox_event03_v1_p02",
+      "quote": "Deniz aynı büyüklükte bir tahta parçası ve bir taş buldu. Bir de yaprak aldı. Tarçın tahtayı kokladı. \"Aynı boydalar, aynı şeyi yapar,\" dedi Deniz."
+    },
+    "4": {
+      "event": "observed",
+      "sourceID": "p56_wave1_pilot56_book_l4_fox_event03_v1_p04",
+      "quote": "Deniz önce tahtayı bıraktı. Tahta suyun üstünde kaldı.",
+      "item": "wood",
+      "outcome": "floated"
+    },
+    "5": {
+      "event": "observed",
+      "sourceID": "p56_wave1_pilot56_book_l4_fox_event03_v1_p05",
+      "quote": "Sonra Deniz taşı bıraktı. Taş dibe indi.",
+      "item": "stone",
+      "outcome": "sank"
+    },
+    "6": {
+      "event": "compared",
+      "sourceID": "p56_wave1_pilot56_book_l4_fox_event03_v1_p06",
+      "quote": "\"Aynı boy, ama biri yüzdü biri battı,\" dedi Deniz. \"Tahta hafif, taş ağır!\" Farkı kendisi bulmuştu. Tarçın sevinçle bir tur döndü."
+    }
+  },
+  "pilot56_book_l4_owl_v2": {
+    "2": {
+      "event": "predicted",
+      "sourceID": "p56_wave1_pilot56_book_l4_owl_v1_p02",
+      "quote": "Deniz elinde bir yaprak, bir ceviz kabuğu ve bir çakıl tutuyordu. \"Hangisi suyun üstünde kalır?\" diye sordu. \"Bence yaprak kalır, çakıl batar.\""
+    },
+    "4": {
+      "event": "observed",
+      "sourceID": "p56_wave1_pilot56_book_l4_owl_v1_p04",
+      "quote": "Deniz yaprağı suya bıraktı. Yaprak suyun üstünde kaldı, hafifçe döndü.",
+      "item": "leaf",
+      "outcome": "floated"
+    },
+    "5": {
+      "event": "observed",
+      "sourceID": "p56_wave1_pilot56_book_l4_owl_v1_p05",
+      "quote": "Sonra çakılı bıraktı. Çakıl hemen dibe indi.",
+      "item": "pebble",
+      "outcome": "sank"
+    },
+    "6": {
+      "event": "compared",
+      "sourceID": "p56_wave1_pilot56_book_l4_owl_v2_p06",
+      "quote": "“Koyduğum çakıl dibe indi,” dedi Deniz. “Bu yaprak ise üstte kaldı.” Deniz iki sonucu karşılaştırdı. Yıldız onu dikkatle dinledi."
+    }
+  },
+  "pilot56_book_l4_owl_event02_v1": {
+    "2": {
+      "event": "predicted",
+      "sourceID": "p56_wave1_pilot56_book_l4_owl_event02_v1_p02",
+      "quote": "Deniz elinde bir tüy, büyük bir kozalak ve küçük bir çakıl tutuyordu. Yıldız tüye gururla baktı. \"Büyük olan batar,\" dedi Deniz. \"Küçükler yüzer.\""
+    },
+    "4": {
+      "event": "observed",
+      "sourceID": "p56_wave1_pilot56_book_l4_owl_event02_v1_p04",
+      "quote": "Deniz tüyü suya bıraktı. Tüy yüzerek hafifçe döndü.",
+      "item": "feather",
+      "outcome": "floated"
+    },
+    "5": {
+      "event": "observed",
+      "sourceID": "p56_wave1_pilot56_book_l4_owl_event02_v1_p05",
+      "quote": "Deniz büyük kozalağı bıraktı. Kozalak suyun üstünde salındı.",
+      "item": "pinecone",
+      "outcome": "floated"
+    },
+    "6": {
+      "event": "compared",
+      "sourceID": "p56_wave1_pilot56_book_l4_owl_event02_v1_p06",
+      "quote": "\"Kocaman kozalak da yüzüyor,\" dedi Deniz. \"Demek büyük olan hep batmaz.\" Tahminini kendisi düzeltmişti. Yıldız gözlerini kırpıştırıp onayladı."
+    }
+  },
+  "pilot56_book_l4_owl_event03_v1": {
+    "2": {
+      "event": "predicted",
+      "sourceID": "p56_wave1_pilot56_book_l4_owl_event03_v1_p02",
+      "quote": "Deniz bir tahta parçasıyla aynı büyüklükte bir taş buldu. Yanına bir yaprak da koydu. Yıldız ikisine de baktı. \"Bunlar aynı boy, aynı şeyi yapar,\" dedi Deniz."
+    },
+    "4": {
+      "event": "observed",
+      "sourceID": "p56_wave1_pilot56_book_l4_owl_event03_v1_p04",
+      "quote": "Deniz tahta parçasını suya bıraktı. Tahta yüzdü.",
+      "item": "wood",
+      "outcome": "floated"
+    },
+    "5": {
+      "event": "observed",
+      "sourceID": "p56_wave1_pilot56_book_l4_owl_event03_v1_p05",
+      "quote": "Sonra Deniz taşı bıraktı. Taş dibe indi.",
+      "item": "stone",
+      "outcome": "sank"
+    },
+    "6": {
+      "event": "compared",
+      "sourceID": "p56_wave1_pilot56_book_l4_owl_event03_v1_p06",
+      "quote": "\"Aynı boydaydılar ama biri yüzdü, biri battı,\" dedi Deniz. \"Tahta hafif, taş ağır!\" Farkı kendisi bulmuştu. Yıldız kanatlarını çırptı."
+    }
+  },
+  "pilot56_book_l4_bear_v2": {
+    "2": {
+      "event": "predicted",
+      "sourceID": "p56_wave1_pilot56_book_l4_bear_v1_p02",
+      "quote": "Deniz bir yaprak, bir ceviz kabuğu ve bir çakıl buldu. Böğürtlen kocaman patisini açıp baktı. \"Hangisi yüzer?\" diye sordu Deniz. \"Bence yaprak yüzer, çakıl batar.\""
+    },
+    "4": {
+      "event": "observed",
+      "sourceID": "p56_wave1_pilot56_book_l4_bear_v1_p04",
+      "quote": "Deniz yaprağı suya bıraktı. Yaprak suyun üstünde kaldı, hafifçe döndü.",
+      "item": "leaf",
+      "outcome": "floated"
+    },
+    "5": {
+      "event": "observed",
+      "sourceID": "p56_wave1_pilot56_book_l4_bear_v1_p05",
+      "quote": "Sonra Deniz çakılı bıraktı. Çakıl hemen dibe indi.",
+      "item": "pebble",
+      "outcome": "sank"
+    },
+    "6": {
+      "event": "compared",
+      "sourceID": "p56_wave1_pilot56_book_l4_bear_v2_p06",
+      "quote": "“Benim çakılım dibe indi,” dedi Deniz. “Bu yapraksa suyun üstünde kaldı.” Deniz iki sonucu karşılaştırdı. Böğürtlen başını sallayıp onu dinledi."
+    }
+  },
+  "pilot56_book_l4_bear_event02_v1": {
+    "2": {
+      "event": "predicted",
+      "sourceID": "p56_wave1_pilot56_book_l4_bear_event02_v1_p02",
+      "quote": "Deniz bir tüy, büyük bir kozalak ve küçük bir çakıl buldu. Böğürtlen kozalağı tartar gibi patisinde tuttu. \"Büyük olan batar,\" dedi Deniz. \"Küçükler yüzer.\""
+    },
+    "4": {
+      "event": "observed",
+      "sourceID": "p56_wave1_pilot56_book_l4_bear_event02_v1_p04",
+      "quote": "Deniz önce tüyü bıraktı. Tüy suyun üstünde hafifçe döndü.",
+      "item": "feather",
+      "outcome": "floated"
+    },
+    "5": {
+      "event": "observed",
+      "sourceID": "p56_wave1_pilot56_book_l4_bear_event02_v1_p05",
+      "quote": "Deniz büyük kozalağı bıraktı. Kozalak suyun üstünde salındı.",
+      "item": "pinecone",
+      "outcome": "floated"
+    },
+    "6": {
+      "event": "compared",
+      "sourceID": "p56_wave1_pilot56_book_l4_bear_event02_v1_p06",
+      "quote": "\"Büyük kozalak yüzüyor,\" dedi Deniz. \"Demek büyük olan hep batmıyor.\" Tahminini kendisi değiştirmişti. Böğürtlen saygıyla başını salladı ve ona baktı."
+    }
+  },
+  "pilot56_book_l4_bear_event03_v1": {
+    "2": {
+      "event": "predicted",
+      "sourceID": "p56_wave1_pilot56_book_l4_bear_event03_v1_p02",
+      "quote": "Deniz aynı büyüklükte bir tahta parçası ve bir taş buldu. Bir de yaprak aldı. Böğürtlen ikisini de yokladı. \"Bunlar aynı boy, aynı şeyi yapar,\" dedi Deniz."
+    },
+    "4": {
+      "event": "observed",
+      "sourceID": "p56_wave1_pilot56_book_l4_bear_event03_v1_p04",
+      "quote": "Deniz önce tahta parçasını bıraktı. Tahta suyun üstünde kaldı.",
+      "item": "wood",
+      "outcome": "floated"
+    },
+    "5": {
+      "event": "observed",
+      "sourceID": "p56_wave1_pilot56_book_l4_bear_event03_v1_p05",
+      "quote": "Sonra Deniz taşı bıraktı. Taş dibe indi.",
+      "item": "stone",
+      "outcome": "sank"
+    },
+    "6": {
+      "event": "compared",
+      "sourceID": "p56_wave1_pilot56_book_l4_bear_event03_v1_p06",
+      "quote": "\"Aynı boy, ama biri yüzdü biri battı,\" dedi Deniz. \"Tahta hafif, taş ağır!\" Farkı kendisi bulmuştu. Böğürtlen hayranlıkla başını salladı."
+    }
+  }
+}

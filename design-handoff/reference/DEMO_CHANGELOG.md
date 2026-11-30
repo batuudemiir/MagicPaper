@@ -180,6 +180,12 @@ Bu dosya, MagicPaper Kids demo canvas'ının hafızası. Kaynak koddaki CLAUDE.m
 
 ## Değişiklik günlüğü
 
+### 2026-11-30 · codex/p56-wave-runtime · L4 tahmin ve gözlem denetimi
+
+- Dokuz L4 kitabında tahmin, iki farklı nesnenin gözlemi ve çocuğun karşılaştırması dört ayrı kaynak alıntısına bağlandı. Yükleyici tahmini gözlem yerine kabul etmiyor.
+- Yeni regresyon önce açığı gösterdi. Dört seçili XCTest geçti ve 1.500 seçim yeniden sınandı. Tam motor paketi, iOS ve simülatör testleri çalıştırılmadı.
+- Etkilenen alanlar L4 kanıt kaydı, paket üreticisi, gömülü aday, Swift yükleyici ve testleri.
+
 ### 2026-11-30 · codex/p56-wave-runtime · A4 yol ve geçiş denetimi
 
 - Dokuz A4 masalının yolu tamamlama ve karşıya geçme olayları doğrulanmış sayfa alıntılarına bağlandı. Yükleyici yanlış sırayı reddediyor.

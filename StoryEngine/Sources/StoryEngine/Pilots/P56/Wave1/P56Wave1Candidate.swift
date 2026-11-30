@@ -24,6 +24,7 @@ public struct P56Wave1Candidate: Sendable {
         case coverage
         case pageSource(book: String, page: Int)
         case pathTransition(book: String)
+        case experimentTransition(book: String)
         case unsupportedRequest
         case unavailable
     }
@@ -47,6 +48,17 @@ public struct P56Wave1Candidate: Sendable {
             let quote: String
         }
 
+        struct ExperimentEvidence: Decodable, Sendable {
+            enum Event: String, Decodable, Sendable { case predicted, observed, compared }
+            enum Outcome: String, Decodable, Sendable { case floated, sank }
+            let event: Event
+            let sourceID: String
+            let quote: String
+            let item: String?
+            let outcome: Outcome?
+        }
+
+        let l4Evidence: ExperimentEvidence?
         let a4Evidence: PathEvidence?
         let move: String
         let childProof: ChildProof?
@@ -128,6 +140,20 @@ public struct P56Wave1Candidate: Sendable {
             } else if !pathPages.isEmpty {
                 throw Failure.pathTransition(book: book.id)
             }
+            let experimentPages = book.pages.filter { $0.l4Evidence != nil }
+            if book.structure == "L4" {
+                let evidence = experimentPages.compactMap(\.l4Evidence)
+                let observations = evidence.filter { $0.event == .observed }
+                let items = observations.compactMap(\.item)
+                guard experimentPages.map(\.number) == [2, 4, 5, 6],
+                      evidence.map(\.event) == [.predicted, .observed, .observed, .compared],
+                      Set(items).count == 2, items.allSatisfy({ !$0.isEmpty }),
+                      observations.allSatisfy({ $0.outcome != nil }) else {
+                    throw Failure.experimentTransition(book: book.id)
+                }
+            } else if !experimentPages.isEmpty {
+                throw Failure.experimentTransition(book: book.id)
+            }
             let childPages: Set<Int> = book.structure == "L4" ? [2, 6] : [4, 6]
             guard Set(book.pages.filter { $0.childProof != nil }.map(\.number)) == childPages else {
                 throw Failure.coverage
@@ -140,6 +166,11 @@ public struct P56Wave1Candidate: Sendable {
                 if let proof = page.a4Evidence {
                     guard proof.sourceID == page.sourceID, !proof.quote.isEmpty, page.text.contains(proof.quote) else {
                         throw Failure.pathTransition(book: book.id)
+                    }
+                }
+                if let proof = page.l4Evidence {
+                    guard proof.sourceID == page.sourceID, !proof.quote.isEmpty, page.text.contains(proof.quote) else {
+                        throw Failure.experimentTransition(book: book.id)
                     }
                 }
                 if let proof = page.childProof {

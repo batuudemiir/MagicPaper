@@ -43,6 +43,29 @@ final class P56Wave1CandidateTests: XCTestCase {
         }
     }
 
+    func testL4RejectsAPredictionInPlaceOfTheSecondObservation() throws {
+        let root = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
+            .deletingLastPathComponent().deletingLastPathComponent()
+        let base = try P56PackageLoader.load(payload: Data(contentsOf: root.appendingPathComponent(
+            "Content/Pilots/five-friends-56-runtime-v4/payload.json")), expectedSHA256: P56PinnedSource.sha256)
+        let url = root.appendingPathComponent(
+            "MagicPaper/StoryEngineBridge/Pilots/P56/p56-wave1-text-candidate-v1.p56payload.json")
+        var document = try XCTUnwrap(JSONSerialization.jsonObject(with: Data(contentsOf: url)) as? [String: Any])
+        var books = try XCTUnwrap(document["books"] as? [[String: Any]])
+        let index = try XCTUnwrap(books.firstIndex { $0["structure"] as? String == "L4" })
+        var pages = try XCTUnwrap(books[index]["pages"] as? [[String: Any]])
+        let text = try XCTUnwrap(pages[1]["text"] as? String)
+        let source = try XCTUnwrap(pages[4]["sourceID"] as? String)
+        pages[4]["text"] = text
+        pages[4]["sha256UTF8"] = P56Digest.sha256(Data(text.utf8))
+        pages[4]["l4Evidence"] = ["event": "predicted", "sourceID": source, "quote": text]
+        books[index]["pages"] = pages
+        document["books"] = books
+        let bytes = try JSONSerialization.data(withJSONObject: document)
+        XCTAssertThrowsError(try P56Wave1Candidate(base: base, payload: bytes,
+            expectedSHA256: P56Digest.sha256(bytes)))
+    }
+
     func testComposesEveryBookInEveryCellBeforeRepeating() throws {
         guard let input = ProcessInfo.processInfo.environment["P56_WAVE1_CANDIDATE"] else {
             throw XCTSkip("Build the candidate with build_candidate.py and set P56_WAVE1_CANDIDATE.")

@@ -45,6 +45,7 @@ def build():
     if len(causal) != 720 or len(causal_records) != 720:
         raise ValueError("Invalid authored evidence coverage")
     path_reviews = read(HERE / "a4-path-evidence.json")
+    experiment_reviews = read(HERE / "l4-experiment-evidence.json")
     books = []
     for entry in read(SOURCE / "manifest.json")["books"]:
         data = (SOURCE / entry["file"]).read_bytes()
@@ -70,6 +71,7 @@ def build():
             if len(changes) != len(revision["pages"]):
                 raise ValueError(f"Duplicate revision page for {entry['id']}")
         path_review = path_reviews.pop(book["id"]) if context["structure"] == "A4" else {}
+        experiment = experiment_reviews.pop(revision["candidateBookID"] if revision else book["id"]) if context["structure"] == "L4" else {}
         pages = []
         for page in book["pages"]:
             number = page["pageNumber"]
@@ -104,9 +106,15 @@ def build():
             if path_proof and (path_proof["sourceID"] != source_id or not path_proof["quote"]
                                or path_proof["quote"] not in text):
                 raise ValueError(f"A4 event evidence mismatch for {book['id']} p{number}")
+            experiment_proof = experiment.pop(str(number), None)
+            if experiment_proof and (experiment_proof["sourceID"] != source_id or not experiment_proof["quote"]
+                                     or experiment_proof["quote"] not in text):
+                raise ValueError(f"L4 evidence mismatch for {book['id']} p{number}")
             pages.append(dict(number=number, text=text, sourceID=source_id, sha256UTF8=source_hash,
                               topics=safety["topics"], emotion=safety["emotion"], move=page["rawPageMove"],
-                              childProof=child_proof, a4Evidence=path_proof))
+                              childProof=child_proof, a4Evidence=path_proof, l4Evidence=experiment_proof))
+        if experiment:
+            raise ValueError(f"Unused L4 evidence for {book['id']}")
         if path_review:
             raise ValueError(f"Unused A4 evidence for {book['id']}")
         if changes:
@@ -116,7 +124,7 @@ def build():
                           structure=context["structure"], mechanism=context["mechanism"], pages=pages))
     if by_book:
         raise ValueError(f"Unknown revision books: {sorted(by_book)}")
-    if reviewed or review_changes or causal or path_reviews:
+    if reviewed or review_changes or causal or path_reviews or experiment_reviews:
         raise ValueError("Unused safety reviews")
     return dict(version="p56-wave1-text-candidate-v1", books=books,
                 structures=[dict(id=record["planLabel"], mode=record["mode"], mechanism=record["mechanismKey"],
