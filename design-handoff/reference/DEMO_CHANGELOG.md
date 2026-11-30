@@ -180,6 +180,12 @@ Bu dosya, MagicPaper Kids demo canvas'ının hafızası. Kaynak koddaki CLAUDE.m
 
 ## Değişiklik günlüğü
 
+### 2026-11-30 · main · Kitaplık derleme hatası
+
+- Kitaplıkta kaldırılmış sıralama değişkenine başvuran koşul sadeleştirildi. Varsayılan sıralama ve arama davranışı korundu.
+- Swift sözdizimi ve git diff kontrolü geçti. Xcode derlemesi önbellek yazma izni, ikinci deneme disk alanı nedeniyle engellendi. Uygulama testleri çalıştırılmadı.
+- Etkilenen dosya: `LibraryView.swift`.
+
 ### 2026-11-29 · codex/design-system-catalog · Arkadaş portreli masal kapakları
 
 - Kişiye özel metin masalları Kitaplık ve okuyucuda krem zemin, sola yaslı başlık ve renkli kâğıt katmanları kullanır. Kapağın portresi kayıtlı arkadaş kimliğine göre mevcut beş görselden seçilir. Tanınmayan kimlikte kapak portresiz kalır.

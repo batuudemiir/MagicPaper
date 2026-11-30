@@ -171,7 +171,7 @@ struct LibraryView: View {
             if items.isEmpty {
                 noMatch
             } else {
-                if isBrowsing && sort == .recent {
+                if isBrowsing {
                     bookSection("Yazdığımız masallar", items: items.filter {
                         $0.kind == .story && $0.progress == 0 && !$0.isPartlyRead
                     })
