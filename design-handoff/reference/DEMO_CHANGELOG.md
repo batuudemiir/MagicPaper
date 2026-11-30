@@ -202,6 +202,12 @@ Bu dosya, MagicPaper Kids demo canvas'ının hafızası. Kaynak koddaki CLAUDE.m
 
 ## Değişiklik günlüğü
 
+### 2026-11-30 · codex/design-system-catalog · Açılış dili altyapısı
+
+- SwiftUI kökü cihaz dili ve kayıtlı tercihten arayüz dilini çözüyor. Yayın listesinde Türkçe var. İngilizce desteği dil çözümleyicisinde sınandı.
+- Swift sözdizimi ve bağımsız yedi dil senaryosu geçti. Xcode ve simülatör çalıştırılmadı.
+- Dosyalar `MagicPaper/MagicPaperApp.swift`, `MagicPaper/Helpers/MPAppLanguage.swift`, `MagicPaperTests/MPAppLanguageTests.swift` ve bu günlük.
+
 ### 2026-11-30 · codex/design-system-catalog, commit yok · İçerik paneli başlatıcısı
 
 - Başlatıcı açılış hatasını Terminal’de görünür tutar. Panel adresi tarayıcı açılmasa da Terminal’de görünür.

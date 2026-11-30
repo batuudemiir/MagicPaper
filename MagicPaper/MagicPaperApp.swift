@@ -96,6 +96,7 @@ struct MagicPaperApp: App {
   // register app delegate for Firebase setup
   @UIApplicationDelegateAdaptor(AppDelegate.self) var delegate
   @ObservedObject private var profileManager = ProfileManager.shared
+  @AppStorage(MPAppLanguage.preferenceKey) private var appLanguagePreference = "system"
   /// Sabit bekleme yalnızca ilk açılışta: Ragi selam verir. Sonra doğrudan uygulama.
   @State private var showSplash = !UserDefaults.standard.bool(forKey: SplashScreenView.seenKey)
 
@@ -124,8 +125,10 @@ struct MagicPaperApp: App {
         }
         #endif
       }
-      // Uygulama Türkçe: büyük harf (İ), tarih ve saat seçicileri tr_TR.
-      .environment(\.locale, Locale(identifier: "tr_TR"))
+      .environment(\.locale, MPAppLanguage.resolve(
+        savedPreference: appLanguagePreference,
+        deviceLanguageTag: Locale.preferredLanguages.first
+      ).interfaceLocale)
       // Google ile giriş tarayıcıdan bu adrese döner (FAZ 16).
       .onOpenURL { url in
         // Widget ve Live Activity (FAZ 19): çocuk alanında bir yer.
