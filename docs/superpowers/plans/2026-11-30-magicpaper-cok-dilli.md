@@ -99,6 +99,34 @@ MagicPaperTests/, StoryEngine/Tests/StoryEngineTests/, firebase/tests/rules.test
 - [ ] TestFlight’ta İngilizce cihazda ilk Türkçe sürümün Türkçeye dönmesini, İngilizce yayımlandığında aynı cihazda otomatik İngilizce açılışı, Türkçe cihazda Türkçe açılışı, açık dil tercihinin önceliğini ve eski kayıtlarla yükseltmeyi, iki çocuk, seri ortasında dil değişimi, uçak modu, bozuk akış, eski/yeni cihaz ve aboneliği doğrula.
 - [ ] Kabul ölçütü. Zorunlu akışların tamamı iki dilde geçer. Editör, ilk açılıştan masalın sonuna kadar örnek bir oturumu ekranda ve sesli okuyarak inceler. Okuma dilinin ne zaman değiştiği, ses bulunamadığında ne yapılacağı ve abonelik koşulları metinden anlaşılır. Kademeli yayında dil bazında eksik metin, masal yazma hatası, içerik geri dönüşü ve çökme izleniyor. Sorunda yeni dilin edinimi durdurulurken mevcut kitaplar açık kalıyor.
 
+## Kodlama sırası ve ilk İngilizce masal
+
+Açılış dili çözümleyicisi `6ca3965d` ile eklendi. `23e4a9bf` profilin dil etiketini masal isteğine taşıdı ve serinin dilini saklamaya başladı. Aşağıdaki sıra bu iki değişikliği kullanır. İngilizce pilot, TestFlight veya geliştirme yapılandırmasında denenecek. İlk Türkçe yayın için dil listesi Türkçe kalır.
+
+### İş 1. Masal yazma isteğinin dilini doğrula
+
+- [ ] `MagicPaper/Services/StoryGenerationManager.swift` ve `MagicPaper/StoryEngineBridge/OfflineStoryService.swift` içinde profil etiketini mevcut `StoryLanguage` ile çöz. Eksik etiket Türkçe anlamına gelir. Henüz desteklenmeyen açık tercih için yazmaya başlamadan hata döndür. Otomatik Türkçe masal kaydetme.
+- [ ] Yazma işlemi boyunca isteğin dilini sabit tut. Motor çıktısının gerçek dilini `OfflineStoryMapper.appStory` üzerinden mevcut `Story.language` alanına geçir. Başarısız istekte kitaplığa eksik kayıt ya da kullanım tüketimi düşmediğini kontrol et.
+- [ ] `MagicPaperTests/StoryContextBuilderTests.swift` ve `MagicPaperTests/OfflineStoryMappingTests.swift` ile eski profil, destek dışı dil ve kayıt dilini doğrula. `MagicPaper/StoryEngineBridge/Account/FamilyLocalStore.swift` profil payload’ını eski ve yeni istemciyle dene. Eski bir istemcinin yazımı dil tercihini siliyorsa profil dilini genel yayına açmadan önce yazma sözleşmesini düzelt.
+
+### İş 2. Yerleşik İngilizce pilot masalı yaz
+
+- [ ] `StoryEngine/Sources/StoryEngine/Offline/OfflineStoryComposer.swift` içindeki planlama ve metin kurma adımlarını belirle. Pilot için öneri 5–6 yaş, tek mod, tek arkadaş ve tek editör onaylı masal. Aynı seed ile Türkçe referans çıktılarının değişmediğini test et.
+- [ ] Pilot içeriğini `StoryEngine/Sources/StoryEngine/Resources/` altında dil etiketiyle paketle. Katalog yapısı, yaş sınırı, seçim kimlikleri ve kullanılan yer tutucuları `ContentCatalogLoader.swift` ve paket testleriyle doğrula. İngilizce ad ve hitap biçimini İngilizce metin sağlayıcısında işle.
+- [ ] `OfflineStoryService` üzerinden pilot isteğini normal yazma yoluna bağla. Uçak modunda doğru başlık, sayfalar, görseller ve kayıt diliyle kitap açılmalı. Pilot dışında kalan İngilizce kombinasyonlar ilk işteki destek dışı akışı kullanır. İngilizce seri yazımı, bölüm oluşturma ve yeniden yazma aynı dilde çalışana kadar kapalı kalır.
+
+### İş 3. İngilizce kitabı oku, dinle ve paylaş
+
+- [ ] `MagicPaper/Screens/StoryReader/StoryReaderView.swift` içindeki sayfa, kelime ve oynat/durdur çağrılarına kitap dilini geçir. `MPSpeech.swift` içinde ses seçimini kitap diline bağla. Uygun ses bulunamazsa okuyucuya durumu göster ve metin okumaya devam etsin.
+- [ ] `MagicPaper/Screens/SleepMode/MPSleepPlayback.swift` ile `MagicPaper/Screens/MPStoryPDF.swift` üzerinden aynı kitabın uyku sesi ve PDF dilini doğrula. Aile kaydı varsa kayıt önceliğini koru.
+- [ ] Kabul için iki çapraz senaryoyu dene. Türkçe arayüz İngilizce kitabı İngilizce okur. İngilizce arayüz Türkçe kitabı Türkçe okur. İkisinde de kapatıp açınca son sayfa korunur.
+
+### İş 4. İngilizce sürümü dağıtıma hazırla
+
+- [ ] İlk açılış, profil, Masallar, Kitaplık, yazma, okuyucu ve ebeveyn akışlarını String Catalog’a al. Her metni görüldüğü ekranda incele. İncelemeye VoiceOver, çoğullar, yer tutucular ve uzun düğme metinleri girer.
+- [ ] Pilot kabulünden sonra İngilizce içerik kapsamını genişlet. İmzalı İngilizce Firebase akışını, yerleşik yedeği ve eski Türkçe akışla birlikte çalışmayı doğrula. Widget, bildirim, abonelik ve App Store metinlerini tamamla.
+- [ ] İngilizceyi yayın listesine almadan önce Türkçe ve İngilizce cihazda temiz kurulum, eski Türkçe cihazdan yükseltme, açık seri, çevrimdışı okuma ve satın alma senaryolarını çalıştır. Eksik çeviri, yanlış kitap dili veya ilerleme kaybı varsa yayımlama.
+
 ## Riskler ve bağımlılıklar
 
 | Risk | Önlem |

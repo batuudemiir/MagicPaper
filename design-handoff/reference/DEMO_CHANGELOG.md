@@ -202,6 +202,11 @@ Bu dosya, MagicPaper Kids demo canvas'ının hafızası. Kaynak koddaki CLAUDE.m
 
 ## Değişiklik günlüğü
 
+### 2026-11-30 · codex/design-system-catalog · İngilizce kodlama sırası
+
+- Dil geçişi planına mevcut altyapıdan İngilizce pilot masala ve yayın kabulüne uzanan dört kodlama işi eklendi. Plan düzenlemesinde uygulama testi çalıştırılmadı.
+- Dosyalar `docs/superpowers/plans/2026-11-30-magicpaper-cok-dilli.md` ve bu günlük.
+
 ### 2026-11-30 · codex/design-system-catalog · Masal dili kayıtları
 
 - Profilde isteğe bağlı dil etiketi korunuyor ve masal isteği bağlamına taşınıyor. Seri, ilk kitabın dilini saklıyor. Eski seriler Türkçe açılıyor.
