@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="tr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MagicPaper · İçerik yönetimi</title>
+<style>
+:root{font:16px/1.5 system-ui;color:#34283c;background:#faf6ee}
+body{max-width:74rem;margin:auto;padding:2rem clamp(1rem,4vw,3rem)}
+h1,h2{font-family:Georgia,serif;line-height:1.1} h1{font-size:clamp(2.2rem,6vw,4rem);margin:.35rem 0 1.5rem}
+main{display:grid;grid-template-columns:minmax(14rem,1fr) minmax(0,2fr);gap:1.25rem}
+section{align-self:start;background:#fffdf8;padding:1.2rem;border:1px solid #dfd3e4;border-bottom:4px solid #dfd3e4;border-radius:1rem}
+h2{margin-top:0} strong,a{color:#6240a9}
+label{display:grid;gap:.25rem;margin:.65rem 0;font-weight:650}
+input,textarea,select,button{font:inherit;color:inherit}
+input,textarea,select{box-sizing:border-box;width:100%;padding:.5rem;border:1px solid #a99ab2;border-radius:.4rem;background:white}
+textarea{min-height:5rem} select[multiple]{min-height:7rem}
+button{cursor:pointer;min-height:2.65rem;padding:.45rem .8rem;border:1px solid #b8a6c6;border-radius:.55rem;background:#eee5f4}
+button.primary{background:#6a47b8;color:white} button:disabled{opacity:.5}
+.row{display:flex;flex-wrap:wrap;gap:.45rem;align-items:center}.row label{flex:1;min-width:7rem}
+#books{display:grid;gap:.5rem;margin-top:.8rem} #books button{text-align:left;display:flex;align-items:center;gap:.6rem}
+#books img{width:2.5rem;aspect-ratio:3/4;object-fit:cover} #cover{width:7rem} small{display:block} #status{white-space:pre-wrap}
+@media(max-width:700px){main{grid-template-columns:1fr}}
+</style>
+<header><strong>MagicPaper</strong><h1>İçerik yönetimi</h1></header>
+<p id="status" role="status"></p>
+<main>
+<section><h2>Masallar</h2><button id="new">Yeni masal</button><div id="books"></div></section>
+<section>
+<h2 id="title">Yeni masal</h2>
+<form id="editor">
+<label>Başlık<input name="title" required></label>
+<label>Özet<textarea name="summary" required></textarea></label>
+<div class="row">
+<label>Tür<select name="mode"><option value="bedtime">Uyku</option><option value="learning">Öğrenme</option><option value="adventure">Macera</option></select></label>
+<label>En küçük yaş<input name="ageMin" type="number" min="3" max="10" required></label>
+<label>En büyük yaş<input name="ageMax" type="number" min="3" max="10" required></label>
+</div>
+<label>Yayın günü<input name="publishDate" type="date" required></label>
+<label>Karakterler<select name="characters" multiple required></select></label>
+<label>Kapak (JPEG, en çok 1,5 MB)<input name="cover" type="file" accept="image/jpeg"></label>
+<img id="cover" alt="Masal kapağı" hidden>
+<div id="pages"></div>
+<div class="row">
+<button id="addPage" type="button">Sayfa ekle</button>
+<button class="primary">Kaydet</button>
+<button id="approve" type="button" hidden>Onayla</button>
+<button id="archive" type="button" hidden>Arşivle</button>
+<button id="restore" type="button" hidden>Taslağa al</button>
+</div>
+</form>
+</section>
+<section>
+<h2>Haftanın seçkisi</h2>
+<form id="weekly">
+<label>Başlangıç (Türkiye saati)<input name="startsAt" type="datetime-local"></label>
+<label>Bitiş (Türkiye saati)<input name="endsAt" type="datetime-local"></label>
+<label>Masal ekle<select name="book"></select></label>
+<ol id="picks"></ol>
+<button>Seçkiyi kaydet</button>
+</form>
+</section>
+<section>
+<h2>Yayın</h2><p>Önizleme kayıtlı masalları, seçkiyi ve yerel Hosting sayfalarını içerir.</p>
+<div class="row"><button id="preview">Firebase önizlemesi hazırla</button>
+<button id="publish" class="primary" disabled>Canlıya al</button></div>
+<p><a id="release" target="_blank" rel="noopener noreferrer" hidden>Masallar sayfasını aç</a></p>
+</section>
+</main>
+<script>
+"use strict";
+const el = id => document.getElementById(id);
+const editor = el("editor");
+const weekly = el("weekly");
+const field = name => editor.elements.namedItem(name);
+const weeklyField = name => weekly.elements.namedItem(name);
+const token = location.hash.slice(1) || sessionStorage.getItem("studioToken");
+if (location.hash && token) {
+  sessionStorage.setItem("studioToken", token);
+  history.replaceState(null, "", "/");
+}
+const states = {drafts:"Taslak", published:"Onaylı", archived:"Arşiv"};
+let library, selected, picks = [], preview = false, busy = false;
+const covers = new Map();
+async function request(route, data) {
+  const response = await fetch("/api/" + route, {
+    headers: {"X-Studio-Token":token,"Content-Type":"application/json"},
+    ...(data === undefined ? {} : {method:"POST",body:JSON.stringify(data)})
+  });
+  if (!response.ok) throw new Error((await response.json()).error);
+  return response;
+}
+async function coverFor(book) {
+  const path = "cover/" + book.kind + "/" + book.slug;
+  if (!covers.has(path)) {
+    covers.set(path, request(path).then(response => response.blob())
+      .then(blob => URL.createObjectURL(blob)).catch(() => ""));
+  }
+  return covers.get(path);
+}
+function addPage(value = "") {
+  const label = document.createElement("label");
+  const area = document.createElement("textarea");
+  area.value = value;
+  const remove = document.createElement("button");
+  remove.type = "button";
+  remove.textContent = "Sayfayı kaldır";
+  remove.onclick = () => label.remove();
+  label.append("Sayfa metni", area, remove);
+  el("pages").append(label);
+}
+function edit(book) {
+  selected = book;
+  editor.reset();
+  el("title").textContent = book?.title || "Yeni masal";
+  for (const [name, fallback] of Object.entries({title:"",summary:"",mode:"bedtime",ageMin:5,ageMax:6,publishDate:library.today})) {
+    field(name).value = book?.[name] ?? fallback;
+  }
+  field("characters").replaceChildren(...library.characters.map(name =>
+    new Option(name,name,false,book?.characters.includes(name))));
+  el("pages").replaceChildren();
+  (book?.pages || ["","",""]).forEach(addPage);
+  el("approve").hidden = book?.kind !== "drafts";
+  el("archive").hidden = !book || book.kind === "archived";
+  el("restore").hidden = book?.kind !== "archived";
+  el("cover").hidden = true;
+  if (book) coverFor(book).then(url => {
+    if (selected === book && url && !field("cover").files.length) {
+      el("cover").src = url;
+      el("cover").hidden = false;
+    }
+  });
+}
+function renderPicks() {
+  const options = library.picks.filter(book => !picks.includes(book.id));
+  weeklyField("book").replaceChildren(new Option("Masal seç",""), ...options.map(book => new Option(book.title,book.id)));
+  el("picks").replaceChildren(...picks.map((id,index) => {
+    const row = document.createElement("li");
+    row.append(library.picks.find(book => book.id === id)?.title || id, " ");
+    for (const [text, offset] of [["Yukarı",-1],["Aşağı",1],["Çıkar",0]]) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.textContent = text;
+      button.disabled = !!offset && (index + offset < 0 || index + offset >= picks.length);
+      button.onclick = () => {
+        const [value] = picks.splice(index,1);
+        if (offset) picks.splice(index + offset,0,value);
+        renderPicks();
+      };
+      row.append(button," ");
+    }
+    return row;
+  }));
+}
+async function refresh(selection = {}) {
+  for (const promise of covers.values()) promise.then(url => { if (url) URL.revokeObjectURL(url); });
+  covers.clear();
+  library = await (await request("books")).json();
+  el("books").replaceChildren(...library.books.map(book => {
+    const button = document.createElement("button");
+    const image = document.createElement("img");
+    const label = document.createElement("span");
+    const status = document.createElement("small");
+    image.alt = "";
+    image.hidden = true;
+    coverFor(book).then(url => { if (url) { image.src = url; image.hidden = false; } });
+    status.textContent = states[book.kind];
+    label.append(book.title,status);
+    button.append(image,label);
+    button.onclick = () => edit(book);
+    return button;
+  }));
+  picks = [...(library.weekly?.ids || [])];
+  for (const name of ["startsAt","endsAt"]) weeklyField(name).value = library.weekly?.[name]?.slice(0,16) || "";
+  renderPicks();
+  edit(library.books.find(book => book.kind === selection.kind && book.slug === selection.slug));
+}
+async function act(name,data = {}) {
+  if (busy) return;
+  busy = true;
+  el("publish").disabled = true;
+  el("status").textContent = "İşlem sürüyor…";
+  if (name !== "publish") {
+    preview = false;
+    el("release").hidden = true;
+  }
+  try {
+    const result = await (await request(name,data)).json();
+    preview = name === "preview";
+    if (result.kind) await refresh(result);
+    if (result.url) {
+      el("release").href = result.url;
+      el("release").hidden = false;
+    }
+    el("status").textContent = result.message;
+  } catch (error) {
+    el("status").textContent = error.message;
+  } finally {
+    busy = false;
+    el("publish").disabled = !preview;
+  }
+}
+el("new").onclick = () => { if (library) edit(); };
+el("addPage").onclick = () => addPage();
+editor.onsubmit = async event => {
+  event.preventDefault();
+  if (busy) return;
+  const data = Object.fromEntries(new FormData(editor));
+  const image = field("cover").files[0];
+  if (image?.size > 1500000) { el("status").textContent = "Kapak en çok 1,5 MB olmalı."; return; }
+  try {
+    data.cover = image ? await new Promise((resolve,reject) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(reader.result.split(",")[1]);
+      reader.onerror = reject;
+      reader.readAsDataURL(image);
+    }) : null;
+    data.kind = selected?.kind || "drafts";
+    data.slug = selected?.slug;
+    data.characters = [...field("characters").selectedOptions].map(option => option.value);
+    data.pages = [...el("pages").querySelectorAll("textarea")].map(area => area.value);
+    await act("save",data);
+  } catch { el("status").textContent = "Kapak okunamadı."; }
+};
+for (const name of ["approve","archive","restore"]) {
+  el(name).onclick = () => { if (selected) act(name,{kind:selected.kind,slug:selected.slug}); };
+}
+weeklyField("book").onchange = event => {
+  if (event.target.value) picks.push(event.target.value);
+  renderPicks();
+};
+weekly.onsubmit = event => {
+  event.preventDefault();
+  const {startsAt,endsAt} = Object.fromEntries(new FormData(weekly));
+  act("weekly",{startsAt,endsAt,ids:picks});
+};
+el("preview").onclick = () => act("preview");
+el("publish").onclick = () => {
+  if (confirm("Önizlemedeki Hosting sürümünün tamamı canlıya alınacak. Yayımlansın mı?")) act("publish");
+};
+refresh().catch(error => { el("status").textContent = error.message; });
+</script>
+</html>

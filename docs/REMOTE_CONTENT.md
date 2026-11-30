@@ -3,6 +3,30 @@
 Günün masalı, eğitici hikâyeler ve motorun katalog paketi App Store güncellemesi olmadan değişir.
 Bu belge yayın sürecini ve uygulamanın neye nasıl güvendiğini anlatır.
 
+## İçerik yönetim paneli
+
+Finder’da repo kökündeki `MagicPaper-Icerik-Paneli.command` dosyasını açın.
+Panel bu Mac’te yerel olarak açılır. Başka cihazlar bağlanamaz. Firebase önizlemesi
+ve yayın, Mac’te daha önce oturum açılmış Firebase CLI ve mevcut imzalama
+anahtarını kullanır.
+
+1. **Yeni masal** ile sayfaları ve kapağı ekleyin. **Kaydet** ve **Onayla**
+   adımları doğrulanmış masalı sonraki akışa dahil eder.
+2. Mevcut bir masalı kartından açıp kaydedin. **Arşivle** sonraki uzak
+   akıştan çıkarır. **Taslağa al** ile tekrar düzenleyebilirsiniz.
+3. **Haftanın seçkisi** bölümünde kitapları sıralayıp Türkiye saatiyle
+   başlangıç ve bitiş girin.
+4. **Firebase önizlemesi hazırla** imzalı akışı hazırlar ve Hosting
+   önizlemesini açar. Önizlemede masal listesini ve gerekiyorsa diğer web
+   sayfalarını kontrol edin. **Canlıya al** doğruladığınız önizleme sürümünün
+   tamamını yayınlar. Yerel `hosting/public` ağacındaki sayfalar pakete dahildir.
+   Canlıda korunması gereken tüm web dosyalarının bu önizlemede bulunduğunu doğrulayın.
+5. Yayından sonra kaynak masalları, seçkiyi ve üretilen akış dosyalarını
+   repoda saklayın. Başka kopyadan yayın yapmadan önce bunları güncelleyin.
+
+Uygulama paketine gömülü bir masalın iOS’ta görünümü, uygulamanın gömülü katalog
+önceliğine tabidir. Panel, uzaktan yayımlanan kopyayı düzenler.
+
 ## Ne nerede
 
 | Parça | Yer |

@@ -202,6 +202,12 @@ Bu dosya, MagicPaper Kids demo canvas'ının hafızası. Kaynak koddaki CLAUDE.m
 
 ## Değişiklik günlüğü
 
+### 2026-11-30 · codex/design-system-catalog, commit yok · Yerel içerik yönetim paneli
+
+- Mac başlatıcısı, kapaklı masal editörü, arşiv, haftalık seçki ve mevcut imzalı yayın aracıyla Firebase önizleme ve canlı yayın düğmeleri eklendi.
+- Taslak, düzenlemede kimlik, arşiv, geri alma ve Türkiye saati denetlendi. Python, JavaScript ve başlatıcı sözdizimleri kontrol edildi. Yerel port engeli ve Firebase erişimi nedeniyle tarayıcı ve canlı yayın doğrulanmadı.
+- Etkilenen dosyalar `Tools/ContentStudio/`, `MagicPaper-Icerik-Paneli.command`, yayın rehberi ve bu günlük.
+
 ### 2026-11-30 · codex/design-system-catalog · Açılışta cihaz dili
 
 - İngilizce geçiş planında varsayılan arayüz dili cihaz ayarına bağlandı. Destek dışındaki cihaz dilleri için Türkçe kullanılır. Uygulama testleri çalıştırılmadı.
