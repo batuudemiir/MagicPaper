@@ -44,6 +44,13 @@ struct UserProfile: Codable, Identifiable {
     var readsAlone: Bool?
     var preferredStoryLanguageTag: String?
 
+    /// Older clients omit this field when they write a profile.
+    mutating func preserveStoryLanguage(from local: UserProfile) {
+        if preferredStoryLanguageTag == nil {
+            preferredStoryLanguageTag = local.preferredStoryLanguageTag
+        }
+    }
+
     /// Motora giden ayar: hiç seçilmediyse en korumacı.
     var effectiveSafety: ContentSafety { safety ?? .mostProtective }
 
@@ -391,6 +398,7 @@ class ProfileManager: ObservableObject {
         var profile = incoming
         if let index = profiles.firstIndex(where: { $0.id == incoming.id }) {
             profile.imageFileName = profiles[index].imageFileName
+            profile.preserveStoryLanguage(from: profiles[index])
             profiles[index] = profile
         } else {
             profile.imageFileName = nil

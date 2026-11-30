@@ -202,6 +202,11 @@ Bu dosya, MagicPaper Kids demo canvas'ının hafızası. Kaynak koddaki CLAUDE.m
 
 ## Değişiklik günlüğü
 
+### 2026-11-30 · codex/design-system-catalog · Eski profillerde masal dilini koruma
+
+- Eski istemci dil alanı göndermediğinde yeni istemci cihazdaki tercihi koruyor. Türkçe kitap kimliği ve ilerlemesi için kayıt testi eklendi.
+- Swift sözdizimi, diff ve dört bağımsız profil senaryosu geçti. Xcode, simülatör ve Firebase cihazlar arası testleri çalıştırılmadı.
+
 ### 2026-11-30 · codex/design-system-catalog · İngilizce tam entegrasyon planı
 
 - İngilizce entegrasyonunun uygulama işlerini, bağımlılıklarını ve yayın kabulünü plan dosyasında güncelledik. Plan düzenlemesi için uygulama testleri çalıştırılmadı.

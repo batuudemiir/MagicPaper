@@ -115,6 +115,8 @@ Başlangıç dalı `codex/design-system-catalog@db082e4c`. Açılış çözümle
 
 ### 1. Mevcut kayıtlarla geçişi doğrula
 
+Eski istemci profil dilini göndermezse yeni istemci cihazdaki bilinen tercihi korur. Tercihi hiç görmemiş cihaz ve eski istemcinin sunucuya tam kayıt yazması hâlâ birlikte doğrulanmalı. Bu kontrol genel yayından önce tamamlanır.
+
 - [ ] `StoryContextBuilder.swift`, `OfflineStoryService.swift`, `OfflineStoryMapper.swift` ve `Account/FamilyLocalStore.swift` için eski profil, kitap, açık seri, ilerleme ve ses kaydı örnekleri hazırla. Var olan dil alanlarını kullan. Dil alanı bulunmayan Türkçe kayıtları mevcut kimlikleriyle aç.
 - [ ] Bir eski istemci ile bir yeni istemcinin profil yazmasını dene. Dil tercihi kaybolursa İngilizce profil seçimini yayına almadan önce yazma sözleşmesini düzelt. Öncelik, çevrimdışı iki cihazın yaptığı değişiklikler çakıştığında da sınanır.
 - [ ] Kabul. Aynı seed ile Türkçe referans çıktısı değişmez. Desteklenmeyen açık dil isteğinde kitaplık yazımı ve hak tüketimi gerçekleşmez. Türkçe sürümden yükseltmede son sayfa korunur.
