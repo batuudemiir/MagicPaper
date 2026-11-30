@@ -202,6 +202,11 @@ Bu dosya, MagicPaper Kids demo canvas'ının hafızası. Kaynak koddaki CLAUDE.m
 
 ## Değişiklik günlüğü
 
+### 2026-11-30 · codex/design-system-catalog, commit yok · İçerik paneli başlatıcısı
+
+- Başlatıcı açılış hatasını Terminal’de görünür tutar. Panel adresi tarayıcı açılmasa da Terminal’de görünür.
+- Zsh sözdizimi ve yerel soket izni reddedildiğinde hata mesajının gösterildiği doğrulandı. Tarayıcı açılışı bu ortamda doğrulanamadı. Etkilenen dosyalar panel başlatıcısı, yerel sunucu ve bu günlük.
+
 ### 2026-11-30 · codex/design-system-catalog, commit yok · Yerel içerik yönetim paneli
 
 - Mac başlatıcısı, kapaklı masal editörü, arşiv, haftalık seçki ve mevcut imzalı yayın aracıyla Firebase önizleme ve canlı yayın düğmeleri eklendi.

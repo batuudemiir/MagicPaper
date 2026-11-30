@@ -282,12 +282,24 @@ class Handler(BaseHTTPRequestHandler):
             return self.reply({"error": str(error)}, 400)
 
 
-if __name__ == "__main__":
-    with HTTPServer(("127.0.0.1", 0), Handler) as server:
+def main():
+    try:
+        server = HTTPServer(("127.0.0.1", 0), Handler)
+    except OSError as error:
+        raise SystemExit(f"Panelin yerel bağlantısı açılamadı ({error}).") from None
+    with server:
         url = f"http://127.0.0.1:{server.server_port}/#{TOKEN}"
-        print("İçerik paneli:", url, flush=True)
-        webbrowser.open(url)
+        print("Panel adresi:", url, flush=True)
+        print("Tarayıcı açılmazsa yukarıdaki adresi kopyala. Panel açıkken bu pencereyi kapatma.", flush=True)
+        try:
+            webbrowser.open(url)
+        except (OSError, webbrowser.Error):
+            pass
         try:
             server.serve_forever()
         except KeyboardInterrupt:
             pass
+
+
+if __name__ == "__main__":
+    main()
