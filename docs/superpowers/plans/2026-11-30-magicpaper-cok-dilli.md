@@ -123,6 +123,8 @@ Eski istemci profil dilini göndermezse yeni istemci cihazdaki bilinen tercihi k
 
 ### 2. İngilizce arayüzü bağla
 
+İlk katalog Türkçe kaynak diliyle eklendi. Uyku modu metinleri İngilizceye taşındı ve katalog derlendi. Diğer ekranlar, uzantılar ve cihazdaki görünüm doğrulaması bu işin kalan kapsamı.
+
 - [ ] `MagicPaper.xcodeproj/project.pbxproj`, `MagicPaper/MagicPaperApp.swift` ve `MagicPaper/Helpers/MPAppLanguage.swift` ile uygulama ve uzantı hedeflerine uygun String Catalog kaynaklarını ekle. Türkçeyi kaynak ve geri dönüş dili olarak doğrula. Arayüz dili ile tarih, saat ve para birimi biçimini ayrı çöz.
 - [ ] İlk açılış, ana sayfa, profil, Masallar, Kitaplık, yazma, hesap, ebeveyn kapısı, abonelik, sistem izinleri ve VoiceOver metinlerini taşı. Zorunlu anahtar, çoğul ve yer tutucu denetimlerini CI’a ekle. Ebeveyn ayarından cihaz diline dönülebilsin. Çocuk profili seçimi yeni masallara uygulanır.
 - [ ] Kabul. İngilizce yayımlandığında İngilizce cihazda yeni kurulum ve yükseltme otomatik İngilizce açılır. Türkçe cihaz Türkçe açılır. Destek dışı cihaz dili Türkçeye döner. Açıkça kaydedilmiş uygulama tercihi cihaz ayarından önce gelir.

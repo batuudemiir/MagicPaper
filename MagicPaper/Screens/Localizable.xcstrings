@@ -1,0 +1,126 @@
+{
+  "sourceLanguage": "tr",
+  "strings": {
+    "Bu masalı okuyucuda okumaya devam edebilirsin.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You can keep reading this story in the reader."
+          }
+        }
+      }
+    },
+    "Duraklat": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pause"
+          }
+        }
+      }
+    },
+    "Ekran yavaşça kararır, masal bitince kapanır.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The screen slowly dims and closes when the story ends."
+          }
+        }
+      }
+    },
+    "Ekran yavaşça kararır. %lld dk sonra kapanır.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The screen slowly dims and closes in %lld min."
+          }
+        }
+      }
+    },
+    "Ekranı karart": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dim the screen"
+          }
+        }
+      }
+    },
+    "Kapanma süresi": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sleep timer"
+          }
+        }
+      }
+    },
+    "Oynat": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Play"
+          }
+        }
+      }
+    },
+    "Ses bulunamadı": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No voice available"
+          }
+        }
+      }
+    },
+    "Sesli okunuyor": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reading aloud"
+          }
+        }
+      }
+    },
+    "Uyku modu": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sleep mode"
+          }
+        }
+      }
+    },
+    "Uyku modundan çık": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exit sleep mode"
+          }
+        }
+      }
+    },
+    "İyi uykular": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sleep tight"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

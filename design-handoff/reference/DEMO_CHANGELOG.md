@@ -202,6 +202,11 @@ Bu dosya, MagicPaper Kids demo canvas'ının hafızası. Kaynak koddaki CLAUDE.m
 
 ## Değişiklik günlüğü
 
+### 2026-11-30 · codex/design-system-catalog · İlk İngilizce arayüz kataloğu
+
+- Türkçe kaynak dil olarak kaydedildi. Uyku modu metinleri ve erişilebilirlik etiketleri için İngilizce kaynaklar eklendi.
+- String Catalog derlendi. Proje plist, Swift sözdizimi ve diff denetimleri geçti. Simülatör bağlantısı kurulamadı.
+
 ### 2026-11-30 · codex/design-system-catalog · Masal dilinde seslendirme
 
 - Okuyucu, sözlük ve Uyku modu seslendirmeyi kayıtlı kitap dilinden seçiyor. Kayıtlı ses öncelikli. Uygun anlatıcı yoksa okuyucu ve Uyku modu durumu gösteriyor.
