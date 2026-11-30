@@ -202,8 +202,14 @@ final class SurfacesTests: XCTestCase {
         var isPaused = false
         var onFinished: (() -> Void)?
         var spoken: [String] = []
+        var languages: [String] = []
+        var voiceUnavailable = false
         var stops = 0
-        func speak(_ text: String, language: String, recording: URL?) { spoken.append(text); isPaused = false }
+        func speak(_ text: String, language: String, recording: URL?) {
+            spoken.append(text)
+            languages.append(language)
+            isPaused = false
+        }
         func pause() { isPaused = true }
         func resume() { isPaused = false }
         func stop() { stops += 1; isPaused = false }
@@ -216,6 +222,19 @@ final class SurfacesTests: XCTestCase {
         func start(state: MPSleepActivityAttributes.ContentState) { started += 1; states.append(state) }
         func update(state: MPSleepActivityAttributes.ContentState) { states.append(state) }
         func end() { ended += 1 }
+    }
+
+    func testSleepPlaybackUsesTheBookLanguageAndPausesWhenNoVoiceIsAvailable() {
+        var story = ReaderFixtures.textStory(pages: 2)
+        story.language = .english
+        let speech = FakeSpeech()
+        speech.voiceUnavailable = true
+        let playback = MPSleepPlayback(session: .init(story: story), speech: speech, activity: FakeActivity())
+        playback.start()
+        defer { playback.stop() }
+        XCTAssertEqual(speech.languages, ["en-US"])
+        XCTAssertTrue(playback.voiceUnavailable)
+        XCTAssertFalse(playback.isPlaying)
     }
 
     private final class Clock {

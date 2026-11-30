@@ -139,7 +139,7 @@ struct StoryReaderView: View {
                         .onTapGesture { words.selected = nil }
                         .accessibilityHidden(true)
                     ReaderWordCard(word: word, theme: theme,
-                                   onSpeak: { speech.speak("\(word.term). \(word.meaning)") },
+                                   onSpeak: { speech.speak("\(word.term). \(word.meaning)", language: story.language.narrationLanguage) },
                                    onClose: { words.selected = nil })
                         // "Meraklı parmak": rozet masal sonunda verilir.
                         .onAppear { markWordCardOpened() }
@@ -216,6 +216,12 @@ struct StoryReaderView: View {
                 pauseReading()
             } else {
                 resumeReading()
+            }
+        }
+        .onChange(of: speech.voiceUnavailable) { _, unavailable in
+            if unavailable {
+                app.showToast("Bu masalın dilinde ses bulunamadı. Okumaya devam edebilirsin.",
+                              symbol: "speaker.slash")
             }
         }
         .onChange(of: model.leafIndex) { _, _ in pageChanged() }
@@ -506,7 +512,7 @@ struct StoryReaderView: View {
     private func speakPage(_ text: String) {
         let family = familyRecording
         let studio = family == nil ? model.currentPage.flatMap { MPNarration.audio(story.id, page: $0.index) } : nil
-        speech.speak(text, recording: family ?? studio)
+        speech.speak(text, language: story.language.narrationLanguage, recording: family ?? studio)
         if family != nil { heardFamilyVoice = true }
     }
 
@@ -540,9 +546,11 @@ struct StoryReaderView: View {
     }
 
     private func toggleSpeech() {
-        let recording = familyRecording
-        speech.toggle(model.currentPage?.spokenText ?? "", recording: recording)
-        if recording != nil, speech.isSpeaking { heardFamilyVoice = true }
+        let family = familyRecording
+        let studio = family == nil ? model.currentPage.flatMap { MPNarration.audio(story.id, page: $0.index) } : nil
+        speech.toggle(model.currentPage?.spokenText ?? "",
+                      language: story.language.narrationLanguage, recording: family ?? studio)
+        if family != nil, speech.isSpeaking { heardFamilyVoice = true }
         scheduleAutoHide()
     }
 }

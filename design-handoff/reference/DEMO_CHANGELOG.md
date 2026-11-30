@@ -202,6 +202,11 @@ Bu dosya, MagicPaper Kids demo canvas'ının hafızası. Kaynak koddaki CLAUDE.m
 
 ## Değişiklik günlüğü
 
+### 2026-11-30 · codex/design-system-catalog · Masal dilinde seslendirme
+
+- Okuyucu, sözlük ve Uyku modu seslendirmeyi kayıtlı kitap dilinden seçiyor. Kayıtlı ses öncelikli. Uygun anlatıcı yoksa okuyucu ve Uyku modu durumu gösteriyor.
+- Uyku modu için İngilizce ses isteği ve bulunamayan ses testi eklendi. Swift sözdizimi ve diff kontrolü geçti. CoreSimulator bağlantısı kurulamadı, XCTest çalıştırılmadı.
+
 ### 2026-11-30 · codex/design-system-catalog · Eski profillerde masal dilini koruma
 
 - Eski istemci dil alanı göndermediğinde yeni istemci cihazdaki tercihi koruyor. Türkçe kitap kimliği ve ilerlemesi için kayıt testi eklendi.

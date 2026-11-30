@@ -10,17 +10,19 @@ struct MPSleepSession: Identifiable, Equatable {
     /// kaydı varsa o çalınır (FAZ 18). Günün masalında yok.
     let storyID: UUID?
     let pageIndexes: [Int]
+    let language: StoryLanguage
 
-    init(title: String, pages: [String], storyID: UUID? = nil) {
+    init(title: String, pages: [String], storyID: UUID? = nil, language: StoryLanguage = .turkish) {
         self.title = title
         let kept = pages.enumerated().filter { !$0.element.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }
         self.pages = kept.map(\.element)
         self.pageIndexes = kept.map(\.offset)
         self.storyID = storyID
+        self.language = language
     }
 
     init(story: Story) {
-        self.init(title: story.title, pages: story.pages.map(\.text), storyID: story.id)
+        self.init(title: story.title, pages: story.pages.map(\.text), storyID: story.id, language: story.language)
     }
 
     init(daily: DailyStory) {
@@ -120,12 +122,13 @@ struct SleepModeView: View {
                 .accessibilityHidden(true)
 
                 VStack(spacing: MPSpacing.sm) {
-                    Text(finished ? "İyi uykular" : "Sesli okunuyor")
+                    Text(playback.voiceUnavailable ? "Ses bulunamadı" : (finished ? "İyi uykular" : "Sesli okunuyor"))
                         .mpText(.eyebrow).foregroundStyle(MPColor.readerNightSecondary)
                     Text(session.title).mpText(.page).foregroundStyle(MPColor.readerNightText)
                         .multilineTextAlignment(.center)
                         .fixedSize(horizontal: false, vertical: true)
-                    Text(finished ? "Ekran yavaşça kararır, masal bitince kapanır."
+                    Text(playback.voiceUnavailable ? "Bu masalı okuyucuda okumaya devam edebilirsin."
+                         : finished ? "Ekran yavaşça kararır, masal bitince kapanır."
                          : "Ekran yavaşça kararır. \(playback.remainingMinutes) dk sonra kapanır.")
                         .mpText(.body).foregroundStyle(MPColor.readerNightSecondary)
                         .multilineTextAlignment(.center)
