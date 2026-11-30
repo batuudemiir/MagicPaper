@@ -1,6 +1,6 @@
 # MagicPaper İngilizceye geçiş planı
 
-MagicPaper’ın ilk yayını Türkçe olacak. Cihaz dili İngilizce olsa da uygulama Türkçe açılacak. Dil seçimi, İngilizce sürüm hazır olduğunda açılacak.
+MagicPaper’ın ilk yayını Türkçe olacak. Uygulama açılışta cihazın desteklenen dilini otomatik kullanır. İlk sürümde yalnızca Türkçe bulunduğu için diğer cihaz dillerinde Türkçe açılır. İngilizce yayımlandığında İngilizce ayarlı cihazlarda otomatik İngilizce açılır.
 
 | Yayın | Kabul ölçütü |
 |---|---|
@@ -14,7 +14,7 @@ Bu çalışma haftalar ölçeğinde (L). İngilizce içerik envanteri, çeviri v
 
 ## İngilizce açıldığında aile uygulamayı nasıl kullanır?
 
-İngilizce sürümün yeni kurulumunda ebeveyn uygulama dilini seçebilir. Türkçe sürümden gelen aile Türkçe arayüzle devam eder ve İngilizceye ayarlardan geçebilir. Çocuk profilini ayarlarken de yeni masalların hangi dilde yazılacağını belirler. İki kardeş aynı cihazda farklı dillerde okuyabilir. Örneğin ebeveyn İngilizce arayüzü seçtiğinde Kitaplık’taki Türkçe masal Türkçe seslendirilir. Açık bir serinin sonraki bölümü de serinin dilinde yazılır.
+İngilizce sürüm hem yeni kurulumda hem yükseltmede cihaz dilini otomatik uygular. Ebeveyn ayarlarından açıkça bir dil seçilmişse bu tercih önceliklidir. Çocuk profilini ayarlarken de yeni masalların hangi dilde yazılacağını belirler. İki kardeş aynı cihazda farklı dillerde okuyabilir. Örneğin ebeveyn İngilizce arayüzü seçtiğinde Kitaplık’taki Türkçe masal Türkçe seslendirilir. Açık bir serinin sonraki bölümü de serinin dilinde yazılır.
 
 | Yüzey | Önerilen metin | İngilizce karşılığı |
 |---|---|---|
@@ -33,7 +33,7 @@ Bunlar taslak metinler. Ebeveyn ayarlarında seçimin neyi değiştirdiğini sö
 
 - Kitap ve seri kaydı metnin yazıldığı dili taşır. Tarih, saat, para birimi ve takvim bölgeye göre biçimlenir.
 - Önerilen sözleşme: StoryLanguageTag (BCP 47), AppLanguagePreference (Sistem, Türkçe, İngilizce), LocalizationContext, StoryContext.storyLanguage, Story.languageTag, StorySeries.languageTag ve profil için preferredStoryLanguageTag.
-- Mevcut kurulum ve dil alanı bulunmayan doğrulanmış eski Türkçe kitap ilk geçişte Türkçe kalır. İngilizce sürümün ilk açılışındaki dil seçici, desteklenen cihaz dilini önerir. Diğer cihaz dillerinde öneri Türkçedir. Profil dili yeni kitapları etkiler. Açık kitap ve seri kayıt dilinde sürer.
+- Arayüzde varsayılan tercih Sistem’dir. Desteklenen cihaz dili otomatik uygulanır. Diğer cihaz dillerinde Türkçeye dönülür. Dil alanı bulunmayan doğrulanmış eski Türkçe kitaplar Türkçe kalır. Profil dili yeni kitapları etkiler. Açık kitap ve seri kayıt dilinde sürer.
 - Yayınlanmış kitabın mantıksal kimliği ile dil varyantı ve sürümü ayrı tutulur. Tarihsel Türkçe kimlik ve ilerleme eşleşmeleri korunur. Desteklenmeyen yazma yolunda farklı dil açık seçimle kullanılır. Bir dilde eksik kitap o dilin rafından çıkar.
 - Çocuk adı, aile kayıtları ve masal metni tanılama verisine girmez. İleri sürümden gelen bilinmeyen dil etiketi senkron turunda korunur.
 
@@ -56,7 +56,7 @@ MagicPaper/MagicPaperApp.swift, MagicPaper/Models/Story.swift, MagicPaper/Servic
 MagicPaper.xcodeproj/project.pbxproj, MagicPaper/MagicPaperApp.swift, MagicPaper/{Screens,Views,DesignSystem}/, MagicPaper/Info.plist. Yeni kaynaklar Localizable.xcstrings ve InfoPlist.xcstrings.
 
 - [ ] Türkçe kaynak metinlerin envanterini çıkar. Onboarding, Ana Sayfa, Masallar, Kitaplık, yazma, okuyucu, ebeveyn ve hesap akışlarını String Catalog’a taşı. Hata, boş durum, izin açıklaması, VoiceOver, çoğul ve interpolasyonları dahil et.
-- [ ] Uygulama dili seçimini ilk açılışa ve ebeveyn ayarlarına ekle. Yeni masalların dili çocuk profilinde seçilsin. Çevirmene metni kimin okuyacağını, hangi ekranda göreceğini ve hangi eylemi başlattığını yaz. Bölgeye bağlı biçimlendirmeyi sabit Türkçe ayarlardan ayır.
+- [ ] İlk açılışta cihaz dilini otomatik uygula. Ebeveyn ayarlarında Sistem, Türkçe ve İngilizce seçeneklerini göster. Yeni masalların dili çocuk profilinde seçilsin. Çevirmene metni kimin okuyacağını, hangi ekranda göreceğini ve hangi eylemi başlattığını yaz. Bölgeye bağlı biçimlendirmeyi sabit Türkçe ayarlardan ayır.
 - [ ] Kabul ölçütü. İlk açılıştan masalın sonuna ve hesap silmeye kadar iki dilde akış tamamlanır. Zorunlu anahtarlarda eksik çeviri ve yer tutucu uyuşmazlığı sıfırdır.
 
 ### 3. Çevrimdışı masal motoru · L
@@ -96,7 +96,7 @@ MagicPaper/Screens/{MPSpeech.swift,MPStoryPDF.swift,MPVocabulary.swift,MPReminde
 MagicPaperTests/, StoryEngine/Tests/StoryEngineTests/, firebase/tests/rules.test.mjs, .github/workflows/{ios-build.yml,ekran-goruntuleri.yml}, docs/REMOTE_CONTENT.md.
 
 - [ ] Uygulama planı tamamlandığında SwiftPM, Xcode, Firebase ve yayımlayıcı testlerini çalıştır. CI’da katalog kapsamı, yer tutucu, hedef üyeliği ve paket imzasını denetle. iPhone SE ve Pro Max, açık/koyu, en büyük Dynamic Type, VoiceOver, uzun metin ve gelecekteki RTL desteği için sahte yerelleştirme kontrolü yap.
-- [ ] TestFlight’ta İngilizce cihazda ilk Türkçe sürüm, yeni İngilizce kurulum, ilk Türkçe sürümden kayıtlı profil ve kitaplarla yükseltme, iki çocuk, seri ortasında dil değişimi, uçak modu, bozuk akış, eski/yeni cihaz ve aboneliği doğrula.
+- [ ] TestFlight’ta İngilizce cihazda ilk Türkçe sürümün Türkçeye dönmesini, İngilizce yayımlandığında aynı cihazda otomatik İngilizce açılışı, Türkçe cihazda Türkçe açılışı, açık dil tercihinin önceliğini ve eski kayıtlarla yükseltmeyi, iki çocuk, seri ortasında dil değişimi, uçak modu, bozuk akış, eski/yeni cihaz ve aboneliği doğrula.
 - [ ] Kabul ölçütü. Zorunlu akışların tamamı iki dilde geçer. Editör, ilk açılıştan masalın sonuna kadar örnek bir oturumu ekranda ve sesli okuyarak inceler. Okuma dilinin ne zaman değiştiği, ses bulunamadığında ne yapılacağı ve abonelik koşulları metinden anlaşılır. Kademeli yayında dil bazında eksik metin, masal yazma hatası, içerik geri dönüşü ve çökme izleniyor. Sorunda yeni dilin edinimi durdurulurken mevcut kitaplar açık kalıyor.
 
 ## Riskler ve bağımlılıklar
