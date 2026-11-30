@@ -7,13 +7,13 @@ python3 Content/Pilots/five-friends-56-wave1-revisions/build_candidate.py > /tmp
 P56_WAVE1_CANDIDATE=/tmp/p56-wave1-candidate.json swift test --package-path StoryEngine --filter P56Wave1CandidateTests
 ```
 
-Doğrulanan aday SHA-256 `ebad2c7dc656721ca514b0c3f2660b080fe3afb5ec0dc316907f0db495dcbaa9`. Bu koşuda SwiftPM test hedefi derlendi ve aynı XCTest paketi macOS'ta doğrudan çalıştırıldı. Tüm 15 eşleşme ilk 12 seçimde 12 benzersiz kitap verdi. Aynı seed ve geçmiş yeniden aynı kitabı verdi. 90 yeni kitap yedi adla işlendi. İki A6 dördüncü sayfası Ali Can ile ilk koşuda cümle bütçesini aştı. Cümleler bölündükten sonra aynı test sıfır hatayla geçti. Güncel main tabanında 1.500 ilk seçimde hata oluşmadı ve 180 kitabın tamamı gözlendi.
+Doğrulanan aday SHA-256 `d021d6d9a6cbe4e9c52cd6afd44865b8c2cbddf5e2fb70308e787172cfe5db44`. Bu koşuda SwiftPM test hedefi derlendi ve aynı XCTest paketi macOS'ta doğrudan çalıştırıldı. Tüm 15 eşleşme ilk 12 seçimde 12 benzersiz kitap verdi. Aynı seed ve geçmiş yeniden aynı kitabı verdi. 90 yeni kitap yedi adla işlendi. İki A6 dördüncü sayfası Ali Can ile ilk koşuda cümle bütçesini aştı. Cümleler bölündükten sonra aynı test sıfır hatayla geçti. Güncel main tabanında 1.500 ilk seçimde hata oluşmadı ve 180 kitabın tamamı gözlendi.
 
 ## Uygulamaya geçiş durumu
 
 - İç aday açık mod ve arkadaş tercihlerini koruyor. Arkadaş serbest olduğunda Sürpriz seçimi okuma geçmişini ve arkadaş ağırlıklarını kullanıyor. Ebeveyn içerik filtresi seçimden önce v4 ve aday kitaplara uygulanıyor. Aile bağlamı bu iç yolda reddediliyor.
 - Eski Dalga 1 içerik incelemesi 689 değişmemiş sayfaya bağlı. 31 değişen sayfa için yeni kaynak özeti ve içerik değerlendirmesi var. Dokuz yeni düzeltme uyku, ölçme, ışık, harita ve gözlem devamlılığına ait.
-- Dokuz Dalga 1 kurgusunun sayfa sırası, modu, izinli arkadaşları ve metin kaynakları paket yüklemesinde denetleniyor. 90 yeni kitabın karar ve sonuç sayfalarında çocuk eylemi kaynak kimliği ve tam metin alıntısıyla bağlı. L5 ve U4 ayrıca durum geçişleriyle sınanıyor. Diğer kurgular için bu kontrol kaynak ve sırayla sınırlı.
+- Dokuz Dalga 1 kurgusunun sayfa sırası, modu, izinli arkadaşları ve metin kaynakları paket yüklemesinde denetleniyor. 90 yeni kitabın karar ve sonuç sayfalarında çocuk eylemi kaynak kimliği ve tam metin alıntısıyla bağlı. L5 ve U4 ayrıca durum geçişleriyle sınanıyor. A4 paketinde dokuz kitap için yolun tamamlanması ve çocuğun geçmesi ayrı kaynak alıntılarıyla doğrulanıyor. Diğer kurgular için bu kontrol kaynak ve sırayla sınırlı.
 - Uygulama pini v4. 180 kitaplık aday için iOS kaydetme, eski kitap okuma, Sürpriz ve cihaz performansı henüz ölçülmedi. Dalga 2 ayrı bekliyor.
 
 ## Debug uygulama bağlantısı

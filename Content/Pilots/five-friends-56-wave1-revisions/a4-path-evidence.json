@@ -1,0 +1,110 @@
+{
+  "pilot56_book_a4_hedgehog_v1": {
+    "6": {
+      "event": "pathBuilt",
+      "sourceID": "p56_wave1_pilot56_book_a4_hedgehog_v1_p06",
+      "quote": "Deniz taşları birer birer dizdi. Yol açıklığa kadar uzandı."
+    },
+    "7": {
+      "event": "crossed",
+      "sourceID": "p56_wave1_pilot56_book_a4_hedgehog_v1_p07",
+      "quote": "Deniz taşlardan geçip açıklığa vardı."
+    }
+  },
+  "pilot56_book_a4_hedgehog_event02_v1": {
+    "6": {
+      "event": "pathBuilt",
+      "sourceID": "p56_wave1_pilot56_book_a4_hedgehog_event02_v1_p06",
+      "quote": "Deniz bir dal, bir dal daha dizdi. Dallar çamurun üstünde bir yol oldu."
+    },
+    "7": {
+      "event": "crossed",
+      "sourceID": "p56_wave1_pilot56_book_a4_hedgehog_event02_v1_p07",
+      "quote": "Deniz dal yolundan geçip ağaca vardı."
+    }
+  },
+  "pilot56_book_a4_hedgehog_event03_v1": {
+    "6": {
+      "event": "pathBuilt",
+      "sourceID": "p56_wave1_pilot56_book_a4_hedgehog_event03_v1_p06",
+      "quote": "Deniz dilimleri kendi adımına göre birer birer dizdi. Son dilim kuru toprağa değdi."
+    },
+    "7": {
+      "event": "crossed",
+      "sourceID": "p56_wave1_pilot56_book_a4_hedgehog_event03_v1_p07",
+      "quote": "Deniz basamaklardan geçip kayaya vardı."
+    }
+  },
+  "pilot56_book_a4_cat_v1": {
+    "6": {
+      "event": "pathBuilt",
+      "sourceID": "p56_wave1_pilot56_book_a4_cat_v1_p06",
+      "quote": "Deniz bir taş daha, bir taş daha dizdi. Yol açıklığa kadar uzandı."
+    },
+    "7": {
+      "event": "crossed",
+      "sourceID": "p56_wave1_pilot56_book_a4_cat_v1_p07",
+      "quote": "Deniz taşlardan geçip açıklığa vardı."
+    }
+  },
+  "pilot56_book_a4_cat_event02_v1": {
+    "6": {
+      "event": "pathBuilt",
+      "sourceID": "p56_wave1_pilot56_book_a4_cat_event02_v1_p06",
+      "quote": "Deniz dalları bir bir dizdi. Dallar çamurun üstünde bir yol oldu."
+    },
+    "7": {
+      "event": "crossed",
+      "sourceID": "p56_wave1_pilot56_book_a4_cat_event02_v1_p07",
+      "quote": "Deniz dal yolundan geçip ağaca vardı."
+    }
+  },
+  "pilot56_book_a4_cat_event03_v1": {
+    "6": {
+      "event": "pathBuilt",
+      "sourceID": "p56_wave1_pilot56_book_a4_cat_event03_v1_p06",
+      "quote": "Deniz dilimleri kendi adımına göre dizdi. Son dilim kuru toprağa değdi."
+    },
+    "7": {
+      "event": "crossed",
+      "sourceID": "p56_wave1_pilot56_book_a4_cat_event03_v1_p07",
+      "quote": "Deniz basamaklardan geçip kayaya vardı."
+    }
+  },
+  "pilot56_book_a4_bear_v1": {
+    "6": {
+      "event": "pathBuilt",
+      "sourceID": "p56_wave1_pilot56_book_a4_bear_v1_p06",
+      "quote": "Deniz bir taş, bir taş daha dizdi. Yol açıklığa ulaştı."
+    },
+    "7": {
+      "event": "crossed",
+      "sourceID": "p56_wave1_pilot56_book_a4_bear_v1_p07",
+      "quote": "Deniz taşlardan geçip açıklığa vardı."
+    }
+  },
+  "pilot56_book_a4_bear_event02_v1": {
+    "6": {
+      "event": "pathBuilt",
+      "sourceID": "p56_wave1_pilot56_book_a4_bear_event02_v1_p06",
+      "quote": "Deniz dalları yan yana dizdi. Dallar çamurun üstünde yol oldu."
+    },
+    "7": {
+      "event": "crossed",
+      "sourceID": "p56_wave1_pilot56_book_a4_bear_event02_v1_p07",
+      "quote": "Deniz dal yolundan geçip ağaca vardı."
+    }
+  },
+  "pilot56_book_a4_bear_event03_v1": {
+    "6": {
+      "event": "pathBuilt",
+      "sourceID": "p56_wave1_pilot56_book_a4_bear_event03_v1_p06",
+      "quote": "Deniz dilimleri adımına göre sıraladı. Son dilim kuru toprağa değdi."
+    },
+    "7": {
+      "event": "crossed",
+      "sourceID": "p56_wave1_pilot56_book_a4_bear_event03_v1_p07",
+      "quote": "Deniz basamaklardan geçip kayaya vardı."
+    }
+  }
+}

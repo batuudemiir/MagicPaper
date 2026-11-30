@@ -44,6 +44,7 @@ def build():
     causal = {(entry["bookID"], entry["pageNumber"]): entry for entry in causal_records}
     if len(causal) != 720 or len(causal_records) != 720:
         raise ValueError("Invalid authored evidence coverage")
+    path_reviews = read(HERE / "a4-path-evidence.json")
     books = []
     for entry in read(SOURCE / "manifest.json")["books"]:
         data = (SOURCE / entry["file"]).read_bytes()
@@ -68,6 +69,7 @@ def build():
             changes = {page["pageNumber"]: page for page in revision["pages"]}
             if len(changes) != len(revision["pages"]):
                 raise ValueError(f"Duplicate revision page for {entry['id']}")
+        path_review = path_reviews.pop(book["id"]) if context["structure"] == "A4" else {}
         pages = []
         for page in book["pages"]:
             number = page["pageNumber"]
@@ -98,8 +100,15 @@ def build():
                 if evidence["actorID"] != "child":
                     raise ValueError(f"Decision is not attributed to the child in {entry['id']} p{number}")
                 child_proof = dict(sourceID=source_id, quote=safety["evidence"] if change else evidence["quote"])
+            path_proof = path_review.pop(str(number), None)
+            if path_proof and (path_proof["sourceID"] != source_id or not path_proof["quote"]
+                               or path_proof["quote"] not in text):
+                raise ValueError(f"A4 event evidence mismatch for {book['id']} p{number}")
             pages.append(dict(number=number, text=text, sourceID=source_id, sha256UTF8=source_hash,
-                              topics=safety["topics"], emotion=safety["emotion"], move=page["rawPageMove"], childProof=child_proof))
+                              topics=safety["topics"], emotion=safety["emotion"], move=page["rawPageMove"],
+                              childProof=child_proof, a4Evidence=path_proof))
+        if path_review:
+            raise ValueError(f"Unused A4 evidence for {book['id']}")
         if changes:
             raise ValueError(f"Revision references missing pages in {entry['id']}")
         books.append(dict(id=revision["candidateBookID"] if revision else book["id"],
@@ -107,7 +116,7 @@ def build():
                           structure=context["structure"], mechanism=context["mechanism"], pages=pages))
     if by_book:
         raise ValueError(f"Unknown revision books: {sorted(by_book)}")
-    if reviewed or review_changes or causal:
+    if reviewed or review_changes or causal or path_reviews:
         raise ValueError("Unused safety reviews")
     return dict(version="p56-wave1-text-candidate-v1", books=books,
                 structures=[dict(id=record["planLabel"], mode=record["mode"], mechanism=record["mechanismKey"],

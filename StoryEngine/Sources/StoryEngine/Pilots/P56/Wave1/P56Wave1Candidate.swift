@@ -23,6 +23,7 @@ public struct P56Wave1Candidate: Sendable {
         case payloadDigest
         case coverage
         case pageSource(book: String, page: Int)
+        case pathTransition(book: String)
         case unsupportedRequest
         case unavailable
     }
@@ -39,6 +40,14 @@ public struct P56Wave1Candidate: Sendable {
         let sha256UTF8: String
         let topics: [String]
         let emotion: EmotionalState
+        struct PathEvidence: Decodable, Sendable {
+            enum Event: String, Decodable, Sendable { case pathBuilt, crossed }
+            let event: Event
+            let sourceID: String
+            let quote: String
+        }
+
+        let a4Evidence: PathEvidence?
         let move: String
         let childProof: ChildProof?
     }
@@ -110,6 +119,15 @@ public struct P56Wave1Candidate: Sendable {
                   book.pages.map(\.number) == Array(1...8), book.pages.map(\.move) == structure.moves else {
                 throw Failure.coverage
             }
+            let pathPages = book.pages.filter { $0.a4Evidence != nil }
+            if book.structure == "A4" {
+                guard pathPages.map(\.number) == [6, 7],
+                      pathPages.compactMap({ $0.a4Evidence?.event }) == [.pathBuilt, .crossed] else {
+                    throw Failure.pathTransition(book: book.id)
+                }
+            } else if !pathPages.isEmpty {
+                throw Failure.pathTransition(book: book.id)
+            }
             let childPages: Set<Int> = book.structure == "L4" ? [2, 6] : [4, 6]
             guard Set(book.pages.filter { $0.childProof != nil }.map(\.number)) == childPages else {
                 throw Failure.coverage
@@ -118,6 +136,11 @@ public struct P56Wave1Candidate: Sendable {
                 guard !page.sourceID.isEmpty, sources.insert(page.sourceID).inserted,
                       !page.text.isEmpty, P56Digest.sha256(Data(page.text.utf8)) == page.sha256UTF8 else {
                     throw Failure.pageSource(book: book.id, page: page.number)
+                }
+                if let proof = page.a4Evidence {
+                    guard proof.sourceID == page.sourceID, !proof.quote.isEmpty, page.text.contains(proof.quote) else {
+                        throw Failure.pathTransition(book: book.id)
+                    }
                 }
                 if let proof = page.childProof {
                     guard proof.sourceID == page.sourceID, !proof.quote.isEmpty, page.text.contains(proof.quote) else {

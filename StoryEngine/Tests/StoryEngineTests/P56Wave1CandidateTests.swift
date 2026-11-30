@@ -17,6 +17,32 @@ final class P56Wave1CandidateTests: XCTestCase {
         XCTAssertNil(ContentSourceMetadata(p56: incorrect).p56Reference)
     }
 
+    func testRejectsA4CrossingBeforeThePathIsBuilt() throws {
+        let root = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
+            .deletingLastPathComponent().deletingLastPathComponent()
+        let base = try P56PackageLoader.load(payload: Data(contentsOf: root.appendingPathComponent(
+            "Content/Pilots/five-friends-56-runtime-v4/payload.json")), expectedSHA256: P56PinnedSource.sha256)
+        let url = root.appendingPathComponent(
+            "MagicPaper/StoryEngineBridge/Pilots/P56/p56-wave1-text-candidate-v1.p56payload.json")
+        var document = try XCTUnwrap(JSONSerialization.jsonObject(with: Data(contentsOf: url)) as? [String: Any])
+        var books = try XCTUnwrap(document["books"] as? [[String: Any]])
+        let index = try XCTUnwrap(books.firstIndex { $0["structure"] as? String == "A4" })
+        var pages = try XCTUnwrap(books[index]["pages"] as? [[String: Any]])
+        let crossing = try XCTUnwrap(pages[6]["text"] as? String)
+        let sourceID = try XCTUnwrap(pages[5]["sourceID"] as? String)
+        pages[5]["text"] = crossing
+        pages[5]["sha256UTF8"] = P56Digest.sha256(Data(crossing.utf8))
+        pages[5]["childProof"] = ["sourceID": sourceID, "quote": crossing]
+        pages[5]["a4Evidence"] = ["event": "crossed", "sourceID": sourceID, "quote": crossing]
+        books[index]["pages"] = pages
+        document["books"] = books
+        let bytes = try JSONSerialization.data(withJSONObject: document)
+        XCTAssertThrowsError(try P56Wave1Candidate(base: base, payload: bytes,
+            expectedSHA256: P56Digest.sha256(bytes))) { error in
+            XCTAssertEqual(error as? P56Wave1Candidate.Failure, .pathTransition(book: books[index]["id"] as? String ?? ""))
+        }
+    }
+
     func testComposesEveryBookInEveryCellBeforeRepeating() throws {
         guard let input = ProcessInfo.processInfo.environment["P56_WAVE1_CANDIDATE"] else {
             throw XCTSkip("Build the candidate with build_candidate.py and set P56_WAVE1_CANDIDATE.")

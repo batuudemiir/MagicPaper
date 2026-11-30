@@ -180,6 +180,12 @@ Bu dosya, MagicPaper Kids demo canvas'ının hafızası. Kaynak koddaki CLAUDE.m
 
 ## Değişiklik günlüğü
 
+### 2026-11-30 · codex/p56-wave-runtime · A4 yol ve geçiş denetimi
+
+- Dokuz A4 masalının yolu tamamlama ve karşıya geçme olayları doğrulanmış sayfa alıntılarına bağlandı. Yükleyici yanlış sırayı reddediyor.
+- Regresyon önce hatayı gösterdi, düzeltmeden sonra üç seçili XCTest geçti. 1.500 seçim ve 630 kişiselleştirme yeniden çalıştı. Tam motor paketi ve iOS testleri çalıştırılmadı.
+- Etkilenen alanlar Dalga 1 paket oluşturucusu, gömülü aday, Swift yükleyici ve testler.
+
 ### 2026-11-30 · codex/p56-wave-runtime · Dalga 1 kurgu tekrarını azalt
 
 - Dalga 1 seçicisi okunmamış uygun kitaplar arasından modun son kurgusunu mümkünse atlıyor. Açık kurgu seçimi ve uygun tek aday korunuyor.
