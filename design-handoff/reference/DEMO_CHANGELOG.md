@@ -180,6 +180,12 @@ Bu dosya, MagicPaper Kids demo canvas'ının hafızası. Kaynak koddaki CLAUDE.m
 
 ## Değişiklik günlüğü
 
+### 2026-11-30 · codex/p56-wave-runtime · Dalga 1 kurgu tekrarını azalt
+
+- Dalga 1 seçicisi okunmamış uygun kitaplar arasından modun son kurgusunu mümkünse atlıyor. Açık kurgu seçimi ve uygun tek aday korunuyor.
+- İki XCTest geçti. Kurgu tercihi, 1.500 seçim, 180 kitap, 630 kişiselleştirme ve kaynak kimliği yeniden doğrulandı. iOS testi çalıştırılmadı.
+- Etkilenen alanlar Dalga 1 seçicisi, aday testleri ve doğrulama kaydı.
+
 ### 2026-11-29 · codex/p56-wave-runtime · Dalga 1 kitaplıkta yeniden açma
 
 - Dalga 1 kaynak kimliği doğru paket ve davranış çiftiyle yeniden okunuyor. Okuma geçmişi yeni kitapları tanıyor, kaynak eski katalog referansı olarak yorumlanmıyor.

@@ -77,6 +77,19 @@ final class P56Wave1CandidateTests: XCTestCase {
             seed: 0, mode: .bedtime, contentSafety: .mostProtective)
         XCTAssertEqual(try candidate.compose(bedtimeOnly).mode, .bedtime)
 
+        let plotFixture = P56Request(childID: "wave1-fixture", name: "İrem", age: 6, seed: 0,
+            mode: .learning, companionID: "companion_city_cat_001", forcedStructure: "L5")
+        let last = try candidate.compose(plotFixture)
+        for seed in 0..<12 {
+            let request = P56Request(childID: "wave1-fixture", name: "İrem", age: 6, seed: UInt64(seed),
+                mode: .learning, companionID: last.companionID, recentBookIDs: [last.id])
+            XCTAssertNotEqual(try candidate.compose(request).structureID, last.structureID)
+        }
+        let samePlot = P56Request(childID: "wave1-fixture", name: "İrem", age: 6, seed: 0,
+            mode: .learning, companionID: last.companionID, forcedStructure: last.structureID,
+            recentBookIDs: [last.id])
+        XCTAssertNotEqual(try candidate.compose(samePlot).id, last.id)
+
         let oldIDs = Set(base.books.map(\.id))
         var newIDs: Set<String> = []
         let names = ["İrem", "Ada", "Deniz", "Ege", "Öykü", "Yağız", "Ali Can"]

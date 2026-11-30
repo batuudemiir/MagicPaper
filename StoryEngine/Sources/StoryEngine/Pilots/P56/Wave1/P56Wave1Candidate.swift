@@ -73,6 +73,12 @@ public struct P56Wave1Candidate: Sendable {
         let companion: String
     }
 
+    private struct Plot: Sendable {
+        let mode: P56Mode
+        let structure: String
+    }
+
+    private let plotsByBookID: [String: Plot]
     private let base: P56Package
     private let added: [Book]
     private let sourceReference: P56SourceReference
@@ -127,6 +133,9 @@ public struct P56Wave1Candidate: Sendable {
         }) else { throw Failure.coverage }
         self.base = base
         self.added = additions
+        self.plotsByBookID = Dictionary(uniqueKeysWithValues:
+            base.books.map { ($0.id, Plot(mode: $0.mode, structure: $0.structureID)) }
+            + additions.map { ($0.id, Plot(mode: $0.mode, structure: $0.structure)) })
         self.sourceReference = P56SourceReference(packageVersion: decoded.version,
             payloadSHA256: expectedSHA256, engineBehaviorID: Self.behaviorID)
     }
@@ -153,16 +162,24 @@ public struct P56Wave1Candidate: Sendable {
         guard !ids.isEmpty else { throw Failure.unavailable }
         let unread = ids.subtracting(request.recentBookIDs)
         let glanced = ids.intersection(request.glancedBookIDs).subtracting(unread)
-        let pool: [String]
+        let historyPool: [String]
         if !unread.isEmpty {
-            pool = unread.sorted()
+            historyPool = unread.sorted()
         } else if !glanced.isEmpty {
-            pool = glanced.sorted()
+            historyPool = glanced.sorted()
         } else if let oldest = request.recentBookIDs.last(where: ids.contains) {
-            pool = [oldest]
+            historyPool = [oldest]
         } else {
             throw Failure.unavailable
         }
+        let lastPlotByMode = Dictionary(request.recentBookIDs.compactMap { id in
+            plotsByBookID[id].map { ($0.mode, $0.structure) }
+        }, uniquingKeysWith: { newest, _ in newest })
+        let varied = historyPool.filter { id in
+            guard let plot = plotsByBookID[id] else { return true }
+            return lastPlotByMode[plot.mode] != plot.structure
+        }
+        let pool = varied.isEmpty ? historyPool : varied
         let companionByBook = Dictionary(uniqueKeysWithValues:
             old.map { ($0.id, $0.companionID) } + new.map { ($0.id, $0.companionID) })
         let weights = request.companionID == nil ? request.companionWeights : [:]
