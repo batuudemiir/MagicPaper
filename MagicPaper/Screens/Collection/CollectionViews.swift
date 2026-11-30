@@ -108,7 +108,8 @@ struct StickerAlbumView: View {
             StickerSheet(sticker: sticker,
                          colophon: story.map {
                              StoryColophon.colophon(childName: $0.childName,
-                                                    ordinal: StoryColophon.ordinal(of: $0, among: storyManager.stories))
+                                                    ordinal: StoryColophon.ordinal(of: $0, among: storyManager.stories),
+                                                    language: $0.language)
                          },
                          onOpen: story.map { story in { pendingRead = story; opened = nil } },
                          onClose: { opened = nil })

@@ -151,13 +151,15 @@ Eski istemci profil dilini göndermezse yeni istemci cihazdaki bilinen tercihi k
 
 ### 6. Okuyucu, ses, PDF ve mağaza
 
-Okuyucu ve Uyku modu ses isteğinde kayıtlı kitap dilini kullanıyor. Ses bulunamadığında durum gösteriliyor. PDF, diğer sistem yüzeyleri ve gerçek cihazda ses doğrulaması sırada.
+Okuyucu ve Uyku modu ses isteğinde kayıtlı kitap dilini kullanıyor. Ses bulunamadığında durum gösteriliyor. PDF kapağı, ithaf ve künye Türkçe veya İngilizceyi kitap dilinden seçiyor. Diğer sistem yüzeyleri ve gerçek cihazda PDF ile ses doğrulaması sırada.
 
 - [ ] `StoryReaderView.swift`, `MPSpeech.swift` ve `MPSleepPlayback.swift` içinde sayfa, sözlük ve uyku sesi için kitabın dilini kullan. Aile kaydına öncelik ver. Uygun ses bulunmadığında kullanıcıya okumaya devam edebileceği bir durum göster. Arama, kelime sınırı ve tahmini okuma süresini kitap diline göre doğrula.
 - [ ] `MPStoryPDF.swift`, `MPReminder.swift`, widget hedefi ve App Store metinlerini gözden geçir. Paylaşılan belge kitabın dilini, bildirim ve widget arayüz metinlerini uygulama dilini kullanır. Satın alma ve geri yüklemede mağazanın fiyatı, para birimi ve deneme koşulları korunur.
 - [ ] Kabul. Türkçe arayüz İngilizce kitabı İngilizce, İngilizce arayüz Türkçe kitabı Türkçe seslendirir. PDF ve bildirim doğru başlığı taşır. Paywall, sistem izinleri ve VoiceOver metinleri iki dilde okunabilir.
 
 ### 7. Yayın kararı
+
+Güncel doğrulama engeli: iOS derlemesi, yerel paket önbelleğiyle yeniden denendiğinde de swift-protobuf alt modüllerini GitHub’dan alamadı. CoreSimulator bağlantısı da reddedildi. StoryEngine ve String Catalog ayrı doğrulandı.
 
 - [ ] SwiftPM, Xcode, Firebase kuralları ve yayımlayıcı testlerini koş. TestFlight’ta temiz TR/EN kurulum, Türkçe sürümden yükseltme, destek dışı cihaz dili, iki çocuk, açık seri, iki cihaz, uçak modu, bozuk yayın, satın alma ve geri yüklemeyi doğrula. Küçük ve büyük ekran, büyük metin ve gerçek cihazda ses kontrolü yap.
 - [ ] Sonuçları yayın kaydına ekle. İngilizce editör onayı, eksiksiz zorunlu çeviriler ve geçiş senaryoları tamamlanınca `MPAppLanguage.releasedLanguages` içinde İngilizceyi aç. İçerik ve uygulama sürümünü eşleştir. Sorunda yeni İngilizce edinimini durdurma ve mevcut kitapları erişilebilir tutma yöntemini TestFlight’ta prova et. Uygulama kaynaklarındaki bir hata için düzeltme derlemesi, içerik hatası için imzalı geri alma yayını gerekir.

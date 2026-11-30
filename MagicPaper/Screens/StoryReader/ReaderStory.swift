@@ -195,7 +195,7 @@ extension ReaderStory {
         // açılmasın, boş masal da ithaf taşımasın.
         let dedicated = hasCoverLeaf && !pages.isEmpty && StoryColophon.hasDedication(story)
         self.dedication = dedicated
-            ? StoryColophon.dedication(childName: story.childName, date: story.createdAt)
+            ? StoryColophon.dedication(childName: story.childName, date: story.createdAt, language: story.language)
             : nil
         self.leaves = (hasCoverLeaf ? [ReaderLeaf.cover] : [])
             + (dedicated ? [ReaderLeaf.dedication] : [])

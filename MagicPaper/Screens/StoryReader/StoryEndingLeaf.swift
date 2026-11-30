@@ -384,7 +384,7 @@ struct StoryEndingLeaf: View {
     /// Kitabın son sayfasındaki künye: "MagicPaper Kitaplığı · İrem'in 12. masalı".
     private var colophon: some View {
         let ordinal = StoryColophon.ordinal(of: story, among: StoryGenerationManager.shared.stories)
-        return Text(StoryColophon.colophon(childName: story.childName, ordinal: ordinal))
+        return Text(StoryColophon.colophon(childName: story.childName, ordinal: ordinal, language: story.language))
             .font(MP.F.labelSM(.semibold))
             .foregroundStyle(theme.muted)
             .multilineTextAlignment(.center)
