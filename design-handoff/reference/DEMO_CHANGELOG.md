@@ -202,6 +202,11 @@ Bu dosya, MagicPaper Kids demo canvas'ının hafızası. Kaynak koddaki CLAUDE.m
 
 ## Değişiklik günlüğü
 
+### 2026-11-30 · codex/design-system-catalog · Masal dili kayıtları
+
+- Profilde isteğe bağlı dil etiketi korunuyor ve masal isteği bağlamına taşınıyor. Seri, ilk kitabın dilini saklıyor. Eski seriler Türkçe açılıyor.
+- Profil ve seri geçişi için testler eklendi. Swift sözdizimi ve diff denetimi geçti. XCTest ve simülatör çalıştırılmadı. Etkilenen alanlar profil modeli, masal bağlamı ve seri kayıtları.
+
 ### 2026-11-30 · codex/design-system-catalog, commit yok · İçerik paneli arayüzü
 
 - Kapaklı masal listesine arama, durum filtresi ve seçili kitap göstergesi eklendi. Editör ve yayın bölümleri yeniden düzenlendi. Kaydedilmemiş masal düzenlemeleri için koruma eklendi.

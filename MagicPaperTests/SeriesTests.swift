@@ -199,6 +199,31 @@ final class SeriesManagerTests: XCTestCase {
         XCTAssertEqual(manager().eligibility(for: try firstStory()), .available)
     }
 
+    func testSeriesKeepsItsLanguageAndLegacySeriesDefaultsToTurkish() throws {
+        let series = try manager().startSeries(from: firstStory())
+        let data = try JSONEncoder().encode(series)
+        var fields = try XCTUnwrap(JSONSerialization.jsonObject(with: data) as? [String: Any])
+        fields.removeValue(forKey: "storedLanguage")
+        let legacy = try JSONSerialization.data(withJSONObject: fields)
+        let decoded = try JSONDecoder().decode(StorySeries.self, from: legacy)
+        XCTAssertEqual(decoded.language, .turkish)
+        XCTAssertEqual(decoded.id, series.id)
+        XCTAssertEqual(decoded.episodes, series.episodes)
+
+        fields["storedLanguage"] = "en"
+        let english = try JSONDecoder().decode(
+            StorySeries.self, from: JSONSerialization.data(withJSONObject: fields)
+        )
+        let episode = try XCTUnwrap(english.episodes.first)
+        XCTAssertEqual(SeriesManager.story(for: episode, of: english, id: UUID()).language, .english)
+    }
+
+    func testEnglishStoryCannotStartASeriesWithTheTurkishComposer() throws {
+        var story = try firstStory()
+        story.language = .english
+        XCTAssertEqual(manager().eligibility(for: story), .unavailable)
+    }
+
     func testASurpriseStoryMayNot() throws {
         XCTAssertEqual(manager().eligibility(for: try firstStory(strategy: .surprise)), .unavailable)
     }

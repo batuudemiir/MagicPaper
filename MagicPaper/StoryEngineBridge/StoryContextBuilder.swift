@@ -35,6 +35,7 @@ struct StoryContext: Equatable {
     var recall: RecallHistory? = nil
     /// The special day this story is written for (E6), nil for every other.
     var occasion: OccasionRequest? = nil
+    var preferredStoryLanguageTag: String? = nil
 }
 
 /// A context never prints what it holds: `"\(context)"` in a log line would
@@ -100,7 +101,8 @@ struct StoryContextBuilder {
             recentTitles: Self.recentTitles(of: library, for: profile),
             childStories: own,
             recall: Self.recallHistory(of: own),
-            occasion: occasion
+            occasion: occasion,
+            preferredStoryLanguageTag: profile.preferredStoryLanguageTag
         )
     }
 
