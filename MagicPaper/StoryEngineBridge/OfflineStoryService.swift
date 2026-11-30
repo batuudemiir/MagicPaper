@@ -471,6 +471,22 @@ final class OfflineStoryService {
         _ context: StoryContext, seed: String? = nil
     ) throws -> (story: ComposedStory, seed: String, catalogVersion: String,
                  contentSource: ContentSourceMetadata, language: StoryLanguage) {
+        #if DEBUG
+        if ProcessInfo.processInfo.arguments.contains("-MP_EnglishStoryPilot"),
+           context.preferredStoryLanguageTag.map({
+               Locale(identifier: $0).language.languageCode?.identifier == StoryLanguage.english.rawValue
+           }) ?? true,
+           (5...6).contains(context.age), context.mode == .adventure,
+           context.companionID == EnglishStoryPilot.companionID.rawValue,
+           context.storyIdeaID == nil, context.subOption == nil,
+           context.family == nil, context.occasion == nil {
+            let resolved = try source()
+            let catalog = resolved.result.catalog
+            let draft = try EnglishStoryPilot.compose(
+                catalog: catalog, childName: context.childName, seed: seed ?? UUID().uuidString)
+            return (draft, draft.seed, catalog.version, resolved.contentSource, .english)
+        }
+        #endif
         if let tag = context.preferredStoryLanguageTag,
            Locale(identifier: tag).language.languageCode?.identifier != StoryLanguage.turkish.rawValue {
             throw Failure.unsupportedStoryLanguage

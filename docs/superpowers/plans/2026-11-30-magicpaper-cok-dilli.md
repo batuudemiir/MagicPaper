@@ -131,6 +131,8 @@ Eski istemci profil dilini göndermezse yeni istemci cihazdaki bilinen tercihi k
 
 ### 3. İngilizce masalı uçak modunda yaz
 
+İlk taslak: *A Light for the Path*. Debug çalıştırmasına `-MP_EnglishStoryPilot` ekleyip 5–6 yaş, Macera ve Tarçın ile masal iste. Konu, özel gün ve aile karakteri seçilmez. Pilot paketi ve Türkçe dilbilgisi kontrolleri geçti. Uygulamada yazma, kapak, kayıt, yeniden açma ve ses henüz cihazda doğrulanacak.
+
 - [ ] `StoryEngine/Sources/StoryEngine/Offline/OfflineStoryComposer.swift`, `Content/ContentCatalogLoader.swift` ve paket kaynaklarında ortak seçim ve anlatı planıyla dile özgü metin işlemenin sınırını belirle. Önerilen pilot 5–6 yaş, tek mod, tek arkadaş. Pilot için başlık, sayfa, ad kullanımı ve tekrar cümleleri İngilizce yazılır.
 - [ ] Pilot isteğini `StoryGenerationManager.createStory` üzerinden normal yazma akışına bağla. Motorun kullandığı dili mevcut `Story.language` alanına kaydet. Sadece pilot kapsamındaki kombinasyonları sun. Diğer İngilizce istekleri kullanıcıya açıklayıp kitap kaydetmeden durdur.
 - [ ] Pilot sesli editör incelemesinden sonra İngilizce katalog kapsamını yaş, mod, beş arkadaş ve sunulan konu seçenekleriyle genişlet. Açık yer tutucu, eksik içerik, yanlış görsel veya dil karışması yayın hatasıdır.
@@ -148,6 +150,8 @@ Eski istemci profil dilini göndermezse yeni istemci cihazdaki bilinen tercihi k
 - [ ] Kabul. İngilizce içerik uygulama güncellemeden eklenir ve düzenlenir. Türkçe istemci yayını sürdürür. Bozuk veya yanlış dilli paket son doğrulanmış içeriği ezmez. Geçmiş kitap açılır. Bir önceki seçki daha yüksek sürümle geri yayımlanabilir.
 
 ### 6. Okuyucu, ses, PDF ve mağaza
+
+Okuyucu ve Uyku modu ses isteğinde kayıtlı kitap dilini kullanıyor. Ses bulunamadığında durum gösteriliyor. PDF, diğer sistem yüzeyleri ve gerçek cihazda ses doğrulaması sırada.
 
 - [ ] `StoryReaderView.swift`, `MPSpeech.swift` ve `MPSleepPlayback.swift` içinde sayfa, sözlük ve uyku sesi için kitabın dilini kullan. Aile kaydına öncelik ver. Uygun ses bulunmadığında kullanıcıya okumaya devam edebileceği bir durum göster. Arama, kelime sınırı ve tahmini okuma süresini kitap diline göre doğrula.
 - [ ] `MPStoryPDF.swift`, `MPReminder.swift`, widget hedefi ve App Store metinlerini gözden geçir. Paylaşılan belge kitabın dilini, bildirim ve widget arayüz metinlerini uygulama dilini kullanır. Satın alma ve geri yüklemede mağazanın fiyatı, para birimi ve deneme koşulları korunur.

@@ -202,6 +202,11 @@ Bu dosya, MagicPaper Kids demo canvas'ının hafızası. Kaynak koddaki CLAUDE.m
 
 ## Değişiklik günlüğü
 
+### 2026-11-30 · codex/design-system-catalog · İlk çevrimdışı İngilizce pilot
+
+- *A Light for the Path* masalı yerleşik StoryEngine kaynağı olarak eklendi. 5–6 yaş, Macera ve Tarçın kapsamı Debug çalıştırmasında sınırlı olarak kullanılabilir.
+- İngilizce pilot ve Türkçe dilbilgisi için 38 StoryEngine testi geçti. Simülatör bağlantısı kurulamadı. Uygulamada gerçek yazma ve ses akışı doğrulanmadı.
+
 ### 2026-11-30 · codex/design-system-catalog · İlk İngilizce arayüz kataloğu
 
 - Türkçe kaynak dil olarak kaydedildi. Uyku modu metinleri ve erişilebilirlik etiketleri için İngilizce kaynaklar eklendi.
