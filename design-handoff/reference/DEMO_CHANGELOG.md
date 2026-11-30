@@ -202,6 +202,11 @@ Bu dosya, MagicPaper Kids demo canvas'ının hafızası. Kaynak koddaki CLAUDE.m
 
 ## Değişiklik günlüğü
 
+### 2026-11-30 · codex/design-system-catalog · İngilizce masal yazma hata metinleri
+
+- İlk masal ve yeni masal yazma aynı yerelleştirilmiş hata ekranını kullanıyor. Dil, kayıt ve güvenlik hataları için İngilizce metinler eklendi.
+- String Catalog derlemesi, Swift sözdizimi ve diff denetimi geçti. iOS doğrulaması bekliyor.
+
 ### 2026-11-30 · codex/design-system-catalog · Kitap dilinde PDF ve künye
 
 - PDF kapağı, ithafı ve künyesi kitap dilinden İngilizce veya Türkçe metin seçiyor. Okuyucu ve albüm aynı künye metnini kullanıyor.

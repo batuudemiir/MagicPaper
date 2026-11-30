@@ -415,7 +415,7 @@ struct StoryCreationFlow: View {
             StoryCreationFailureView(
                 onRetry: { resetToModes() },
                 onClose: { dismiss() },
-                message: (failureReason ?? .general).message
+                reason: failureReason ?? .general
             )
         }
     }

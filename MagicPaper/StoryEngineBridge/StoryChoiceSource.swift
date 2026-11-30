@@ -164,16 +164,16 @@ enum StoryFailureReason: Equatable {
                                 "clear of the topics the parent avoids", "carries a topic the parent avoids"]
 
     /// The sentence under the title. Never blames the child.
-    var message: String {
+    func message(in locale: Locale) -> String {
         switch self {
         case .general:
-            return "Bir şeyler yolunda gitmedi ama sorun sende değil. Tekrar deneyelim mi?"
+            return String(localized: "Bir şeyler yolunda gitmedi ama sorun sende değil. Tekrar deneyelim mi?", locale: locale)
         case .storage:
-            return "Masal kitaplığa kaydedilemedi. Tekrar deneyebilirsin."
+            return String(localized: "Masal kitaplığa kaydedilemedi. Tekrar deneyebilirsin.", locale: locale)
         case .unsupportedStoryLanguage:
-            return "Bu dilde henüz masal yazamıyoruz. Bir büyüğün profil ayarlarına bakabilir."
+            return String(localized: "Bu dilde henüz masal yazamıyoruz. Bir büyüğün profil ayarlarına bakabilir.", locale: locale)
         case .safetySetting:
-            return "Bu seçimlerle, güvenlik ayarlarına uyan bir masal bulunamadı. Başka bir masal türü deneyebilirsin; ayarlara bir büyüğün bakması da olur."
+            return String(localized: "Bu seçimlerle, güvenlik ayarlarına uyan bir masal bulunamadı. Başka bir masal türü deneyebilirsin; ayarlara bir büyüğün bakması da olur.", locale: locale)
         }
     }
 }

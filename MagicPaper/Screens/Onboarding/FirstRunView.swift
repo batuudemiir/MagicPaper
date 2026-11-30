@@ -36,7 +36,7 @@ struct FirstRunView: View {
                 if failed {
                     StoryCreationFailureView(onRetry: { failed = false; buildFirstStory() },
                                              onClose: { onFinish(nil) },
-                                             message: failureReason.message)
+                                             reason: failureReason)
                 } else {
                     StoryPreparationView(
                         childName: childName,
