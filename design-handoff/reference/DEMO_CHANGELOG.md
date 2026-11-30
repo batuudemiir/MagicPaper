@@ -202,6 +202,11 @@ Bu dosya, MagicPaper Kids demo canvas'ının hafızası. Kaynak koddaki CLAUDE.m
 
 ## Değişiklik günlüğü
 
+### 2026-11-30 · codex/design-system-catalog · Masal yazma dil kontrolü
+
+- Masal isteği katalog açılmadan dil açısından doğrulanıyor. Desteklenen motor dili kitap kaydına geçiyor. Kullanılamayan dil için profil ayarına yönlendiren metin eklendi.
+- Yazma isteği, eşleme ve profil eşitleme verisi için testler eklendi. Swift sözdizimi ve diff kontrolü geçti. XCTest ve simülatör çalıştırılmadı.
+
 ### 2026-11-30 · codex/design-system-catalog · İngilizce kodlama sırası
 
 - Dil geçişi planına mevcut altyapıdan İngilizce pilot masala ve yayın kabulüne uzanan dört kodlama işi eklendi. Plan düzenlemesinde uygulama testi çalıştırılmadı.

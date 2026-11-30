@@ -30,10 +30,13 @@ final class OfflineStoryService {
         /// A story was built, but its text has holes — a slot left unfilled or
         /// a suffix the renderer did not know — so it is not shown to a child.
         case defectiveDraft(detail: String)
+        case unsupportedStoryLanguage
 
         /// What to log.
         var detail: String {
             switch self {
+            case .unsupportedStoryLanguage:
+                return "Requested story language is unavailable"
             case .contentUnavailable(let detail),
                  .noStoryForChoices(let detail),
                  .defectiveDraft(let detail):
@@ -463,12 +466,16 @@ final class OfflineStoryService {
         throw Failure.defectiveDraft(detail: defects.joined(separator: " | "))
     }
 
-    /// Builds a story from a `StoryContext` (E2). The same book as the
-    /// field-by-field `compose` with the same inputs; that call is what runs.
+    /// Validates the request before opening the catalog or composing any text.
     func compose(
         _ context: StoryContext, seed: String? = nil
-    ) throws -> (story: ComposedStory, seed: String, catalogVersion: String, contentSource: ContentSourceMetadata) {
-        try compose(
+    ) throws -> (story: ComposedStory, seed: String, catalogVersion: String,
+                 contentSource: ContentSourceMetadata, language: StoryLanguage) {
+        if let tag = context.preferredStoryLanguageTag,
+           Locale(identifier: tag).language.languageCode?.identifier != StoryLanguage.turkish.rawValue {
+            throw Failure.unsupportedStoryLanguage
+        }
+        let result = try compose(
             childName: context.childName,
             ideaID: context.storyIdeaID,
             companionID: context.companionID,
@@ -484,6 +491,7 @@ final class OfflineStoryService {
             recall: context.recall,
             occasion: context.occasion
         )
+        return (result.story, result.seed, result.catalogVersion, result.contentSource, .turkish)
     }
 
     // MARK: - Series (FAZ 13)

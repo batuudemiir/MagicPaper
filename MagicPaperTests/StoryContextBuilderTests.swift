@@ -167,6 +167,20 @@ final class StoryContextBuilderTests: XCTestCase {
         XCTAssertEqual(context.childStories.map(\.title), own.map(\.title))
     }
 
+    func testUnsupportedLanguageFailsBeforeLoadingTheCatalog() {
+        let service = OfflineStoryService(currentSource: {
+            XCTFail("Unsupported requests must not load the catalog")
+            throw OfflineStoryService.Failure.contentUnavailable(detail: "unexpected request")
+        })
+        var profile = yeliz
+        profile.preferredStoryLanguageTag = "en-GB"
+        let context = build(profile, [], mode: .learning)
+        XCTAssertEqual(context.preferredStoryLanguageTag, "en-GB")
+        XCTAssertThrowsError(try service.compose(context)) { error in
+            XCTAssertEqual(StoryFailureReason(error), .unsupportedStoryLanguage)
+        }
+    }
+
     /// Same seed, same inputs: the context entry point and the old field by
     /// field call write the same book.
     func testComposingFromAContextWritesTheSameBookAsTheOldCall() throws {
@@ -184,5 +198,6 @@ final class StoryContextBuilderTests: XCTestCase {
         XCTAssertEqual(fromContext.story.fingerprint, old.story.fingerprint)
         XCTAssertEqual(fromContext.story.title, old.story.title)
         XCTAssertEqual(fromContext.seed, old.seed)
+        XCTAssertEqual(fromContext.language, .turkish)
     }
 }
