@@ -202,6 +202,11 @@ Bu dosya, MagicPaper Kids demo canvas'ının hafızası. Kaynak koddaki CLAUDE.m
 
 ## Değişiklik günlüğü
 
+### 2026-11-30 · codex/design-system-catalog · Türkçe ilk yayın ve İngilizce geçiş
+
+- Dil planı Türkçe ilk yayın, İngilizce TestFlight ve İngilizce yayın sırasına göre güncellendi. İlk İngilizce masal ve Türkçe veriden yükseltme için kabul ölçütleri yazıldı.
+- Uygulama testi ve simülatör çalıştırılmadı. Dosyalar `docs/superpowers/plans/2026-11-30-magicpaper-cok-dilli.md` ve bu günlük.
+
 ### 2026-11-30 · codex/design-system-catalog · Çok dilli planın metinleri
 
 - Plan aile senaryosuyla açılıyor. Dil ayarları ve okuyucu için Türkçe ve İngilizce taslak metinler, masallar için sesli editör incelemesi eklendi.
