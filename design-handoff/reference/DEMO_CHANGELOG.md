@@ -202,6 +202,12 @@ Bu dosya, MagicPaper Kids demo canvas'ının hafızası. Kaynak koddaki CLAUDE.m
 
 ## Değişiklik günlüğü
 
+### 2026-11-30 · codex/design-system-catalog · Çok dilli uygulama planı
+
+- Arayüz, masal motoru, Firebase içerik yayını, okuma ve mağaza yüzeyleri için altı fazlı plan yazıldı.
+- Kaynak tabanı main@e42d4cc4. Uygulama kodu değişmedi. Test ve simülatör çalıştırılmadı.
+- Dosyalar `docs/superpowers/plans/2026-11-30-magicpaper-cok-dilli.md` ve bu günlük.
+
 ### 2026-11-29 · codex/design-system-catalog, commit yok · Web masal listesi
 
 - Firebase akışından yayımlanmış Original kitaplarını kapak, özet, yaş, okuma süresi ve tarihle gösteren `hosting/public/masallar/` sayfası eklendi.
