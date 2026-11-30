@@ -100,6 +100,18 @@ struct MagicPaperApp: App {
   /// Sabit bekleme yalnızca ilk açılışta: Ragi selam verir. Sonra doğrudan uygulama.
   @State private var showSplash = !UserDefaults.standard.bool(forKey: SplashScreenView.seenKey)
 
+  private var interfaceLocale: Locale {
+    #if DEBUG
+    if ProcessInfo.processInfo.arguments.contains("-MP_EnglishInterface") {
+      return MPAppLanguage.english.interfaceLocale
+    }
+    #endif
+    return MPAppLanguage.resolve(
+      savedPreference: appLanguagePreference,
+      deviceLanguageTag: Locale.preferredLanguages.first
+    ).interfaceLocale
+  }
+
   var body: some Scene {
     WindowGroup {
       ZStack {
@@ -125,10 +137,7 @@ struct MagicPaperApp: App {
         }
         #endif
       }
-      .environment(\.locale, MPAppLanguage.resolve(
-        savedPreference: appLanguagePreference,
-        deviceLanguageTag: Locale.preferredLanguages.first
-      ).interfaceLocale)
+      .environment(\.locale, interfaceLocale)
       // Google ile giriş tarayıcıdan bu adrese döner (FAZ 16).
       .onOpenURL { url in
         // Widget ve Live Activity (FAZ 19): çocuk alanında bir yer.

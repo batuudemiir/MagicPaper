@@ -202,6 +202,10 @@ Bu dosya, MagicPaper Kids demo canvas'ının hafızası. Kaynak koddaki CLAUDE.m
 
 ## Değişiklik günlüğü
 
+### 2026-11-30 · codex/design-system-catalog · İngilizce arayüz önizlemesi
+
+- Debug açılış parametresi İngilizce arayüzü önizler. Genel yayın ve kayıtlı dil tercihi etkilenmez. Swift sözdizimi ve diff kontrolü geçti.
+
 ### 2026-11-30 · codex/design-system-catalog · İngilizce masal yazma hata metinleri
 
 - İlk masal ve yeni masal yazma aynı yerelleştirilmiş hata ekranını kullanıyor. Dil, kayıt ve güvenlik hataları için İngilizce metinler eklendi.
