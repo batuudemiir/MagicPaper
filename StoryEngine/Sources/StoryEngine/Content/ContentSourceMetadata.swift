@@ -34,8 +34,8 @@ public struct ContentSourceMetadata: Codable, Hashable, Sendable {
         let historical = ["five-friends-56-runtime-v1", "five-friends-56-runtime-v2",
                           "five-friends-56-runtime-v3", "five-friends-56-runtime-v4"].contains(version)
             && behavior == P56Engine.behaviorID
-        let wave1 = version == P56Wave1Candidate.packageVersion && behavior == P56Wave1Candidate.behaviorID
-        guard historical || wave1 else { return nil }
+        let expansion = P56Wave1Candidate.isExpansion(packageVersion: version, engineBehaviorID: behavior)
+        guard historical || expansion else { return nil }
         return P56SourceReference(packageVersion: version, payloadSHA256: digest, engineBehaviorID: behavior)
     }
 

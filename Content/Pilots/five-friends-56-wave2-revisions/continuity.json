@@ -1,0 +1,291 @@
+{
+ "status": "editorial-candidates",
+ "note": "1 Aralık 2026: ikinci dalga semantik/güvenlik incelemesindeki süreklilik notları. Her sayfa yalnız işaret edilen olayı düzeltir. Ek: çocuk güvenliği okumasından L8 dere kenarı (8 sayfa, Deniz suya girmiyor).",
+ "books": [
+  {
+   "baseBookID": "pilot56_book_a7_hedgehog_event03_v1",
+   "baseBookSHA256": "563387a493be646fd21f95eedfe162e7c913a290f3f000506fb3c90b8d9cb532",
+   "candidateBookID": "pilot56_book_a7_hedgehog_event03_v2",
+   "pages": [
+    {
+     "pageNumber": 4,
+     "replacementText": "Deniz ipi Kestane'nin dikenlerinden yavaşça çözdü. Sonra yerdeki dallara baktı. \"Uzun olsun, ucunda küçük bir çatal olsun,\" dedi. Kestane küçük bir dal buldu, çok kısaydı. Deniz en uzun ve düz dalı seçti.",
+     "pageSource": {
+      "id": "p56_wave2_pilot56_book_a7_hedgehog_event03_v2_p04",
+      "sha256UTF8": "a5b6f0abf09d6cda361460169878efb19fecd8e8571178ec2d5b326cd5160e73",
+      "supersedes": {
+       "id": "p56_wave2_pilot56_book_a7_hedgehog_event03_v1_p04",
+       "sha256UTF8": "68c80572772f21d38df1595d267d2d74a2e2bf34a57ff4534e53e4dde183d30a"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "baseBookID": "pilot56_book_a8_bear_event03_v1",
+   "baseBookSHA256": "5a508b79196cd76bf072364b6d39fe738f1d84830d80112d056ec3317122fca3",
+   "candidateBookID": "pilot56_book_a8_bear_event03_v2",
+   "pages": [
+    {
+     "pageNumber": 6,
+     "replacementText": "Deniz kâğıtları ve fırçaları aldı. \"Sen kutuları, ben incecikleri taşıyorum,\" dedi. İkisine de uygun bir yük olmuştu. Böğürtlen kocaman başını salladı.",
+     "pageSource": {
+      "id": "p56_wave2_pilot56_book_a8_bear_event03_v2_p06",
+      "sha256UTF8": "ef927d7eb5a53b6c6106cf31c94f2c289208b72d067b5267d7dc6f8b981874ed",
+      "supersedes": {
+       "id": "p56_wave2_pilot56_book_a8_bear_event03_v1_p06",
+       "sha256UTF8": "454ef8613cd3ae5d5a2d49897bf42455317699f515b5f0662097d29920c91f18"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "baseBookID": "pilot56_book_a8_cat_v1",
+   "baseBookSHA256": "dac313ab28d31d1507c7abcc7fdd3e7896a2d1bab1e695f6b23a895a70d72687",
+   "candidateBookID": "pilot56_book_a8_cat_v2",
+   "pages": [
+    {
+     "pageNumber": 4,
+     "replacementText": "Deniz kaşlarını çatıp düşündü. \"Kozalakları bölelim,\" dedi. Büyükleri kucağına aldı, küçükleri sepette bıraktı. Sepetteki yük azaldı, kozalaklar dökülmedi. Simit küçük bir kozalağı kokladı.",
+     "pageSource": {
+      "id": "p56_wave2_pilot56_book_a8_cat_v2_p04",
+      "sha256UTF8": "4d90d7d4509e431b4df2f7ef00de760418344ff340562af460b7cef56853b5a9",
+      "supersedes": {
+       "id": "p56_wave2_pilot56_book_a8_cat_v1_p04",
+       "sha256UTF8": "f7b149bbf7193c0ee876f53467253c15112643d3decb8e7e2ccf32626b7ea581"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "baseBookID": "pilot56_book_a8_fox_event02_v1",
+   "baseBookSHA256": "621e759a168d2a162aa260825c53f22fd120b5577c3f9dd6fc261683a1666990",
+   "candidateBookID": "pilot56_book_a8_fox_event02_v2",
+   "pages": [
+    {
+     "pageNumber": 6,
+     "replacementText": "Deniz örtüyü, tabakları ve su şişesini kucağına aldı. \"Sen yumuşağı, ben katlıları taşıyorum,\" dedi. İkisine de uygun bir yük olmuştu. Tarçın’ın kuyruğu sağa sola gitti.",
+     "pageSource": {
+      "id": "p56_wave2_pilot56_book_a8_fox_event02_v2_p06",
+      "sha256UTF8": "b34bfea18837dc0ace7898d0a967f88f89f0db9dcf5d94435941e51777ea2b9d",
+      "supersedes": {
+       "id": "p56_wave2_pilot56_book_a8_fox_event02_v1_p06",
+       "sha256UTF8": "9e13b07eacad90dbcb6c9b70930ebf221e77d10f79e02a3cf8870e4a5e5e0d9a"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "baseBookID": "pilot56_book_a9_fox_v1",
+   "baseBookSHA256": "08d18fae9debbc5a983ff829e7feb8443e7f1facb4d0e74f3c83ecf2f3614075",
+   "candidateBookID": "pilot56_book_a9_fox_v2",
+   "pages": [
+    {
+     "pageNumber": 3,
+     "replacementText": "\"Bir koklayalım bakalım,\" dedi Tarçın. Burnunu böceğe biraz yaklaştırdı. Sonra başını çevirip kocaman hapşırdı! Böcek çimende kıpırdamadan bekledi. Deniz kahkahayı bastı.",
+     "pageSource": {
+      "id": "p56_wave2_pilot56_book_a9_fox_v2_p03",
+      "sha256UTF8": "39c0abad23505b02ed7b243b69c06905a7333ddd240919c6decbbc54d27351c3",
+      "supersedes": {
+       "id": "p56_wave2_pilot56_book_a9_fox_v1_p03",
+       "sha256UTF8": "38c23e43bb5e47f53f4ffa8f54479726c469be1a8fbfcffb8635a38319965c99"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "baseBookID": "pilot56_book_a9_hedgehog_event03_v1",
+   "baseBookSHA256": "600c802758a92905db1e8318689a9587ef18d06a97cbdfafd3814f038a72f7bd",
+   "candidateBookID": "pilot56_book_a9_hedgehog_event03_v2",
+   "pages": [
+    {
+     "pageNumber": 4,
+     "replacementText": "Deniz salyangoza dokunmadı. Geniş, ıslak bir yaprak buldu. \"Bununla serin bir yol yaparım,\" dedi. Yaprağı salyangozun önüne koydu. Kestane hâlâ mışıl mışıl uyuyordu.",
+     "pageSource": {
+      "id": "p56_wave2_pilot56_book_a9_hedgehog_event03_v2_p04",
+      "sha256UTF8": "af7a9baafe1fe4329630a32f456e78b978223327ef7340b42397ed9b528b4ad1",
+      "supersedes": {
+       "id": "p56_wave2_pilot56_book_a9_hedgehog_event03_v1_p04",
+       "sha256UTF8": "13babcb72c62f9a135942ca4d70aac3bf9d99bc280e04a358e88486de85602e7"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "baseBookID": "pilot56_book_u7_hedgehog_v1",
+   "baseBookSHA256": "9f5a1229c468a6603d6e3d7411366af225b14d1ef1494556d1cb7a740b5f0f6f",
+   "candidateBookID": "pilot56_book_u7_hedgehog_v2",
+   "pages": [
+    {
+     "pageNumber": 4,
+     "replacementText": "Deniz oyuncaklara yer seçti. \"Tavşan sepette, kuzu rafta uyusun,\" dedi. Önce kuzuyu rafa, küçük ayıyı sepetin yanına yatırdı. Tavşan hâlâ Kestane'nin dikenlerindeydi.",
+     "pageSource": {
+      "id": "p56_wave2_pilot56_book_u7_hedgehog_v2_p04",
+      "sha256UTF8": "412b3e43958e8940b16d429eca03ac20dcdc656e74ef1f493d094296cd244eca",
+      "supersedes": {
+       "id": "p56_wave2_pilot56_book_u7_hedgehog_v1_p04",
+       "sha256UTF8": "9ce66c4309aa945372540b3639bd5d4173aa85c4d8e183988478e9a5098a53ec"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "baseBookID": "pilot56_book_l8_bear_event03_v1",
+   "baseBookSHA256": "98a7b0880d4850d82d3bcb6fc9bb42a4949dfcadce7f6477a8dcacf5a3630f97",
+   "candidateBookID": "pilot56_book_l8_bear_event03_v2",
+   "pages": [
+    {
+     "pageNumber": 6,
+     "replacementText": "Deniz kendi adımlarıyla yürüdü ve saydı. Yedi adımda kıyıdaki büyük taşa vardı, suya girmeden durdu. \"İz üç, benim adımım yedi,\" dedi. \"Senin adımların benimkinden kocaman!\"",
+     "pageSource": {
+      "id": "p56_wave2_pilot56_book_l8_bear_event03_v2_p06",
+      "sha256UTF8": "af58fc595e0e84312c3e6e63517d339e2b52ea22e01cb3177e110871abbf7c51",
+      "supersedes": {
+       "id": "p56_wave2_pilot56_book_l8_bear_event03_v1_p06",
+       "sha256UTF8": "7cc1e74189a3b5b63a16b38ba0bedf1cd9436f249917ce826045ee69ecf3c968"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "baseBookID": "pilot56_book_l8_cat_event03_v1",
+   "baseBookSHA256": "91ba71eb9d900292ac3cc8b38ea981e5551fe6b2809d5fd20c721a8ad16505c9",
+   "candidateBookID": "pilot56_book_l8_cat_event03_v2",
+   "pages": [
+    {
+     "pageNumber": 6,
+     "replacementText": "Deniz kendi adımlarıyla yürüdü ve saydı. Yedi adımda kıyıdaki büyük taşa vardı, suya girmeden durdu. \"İz on, benim adımım yedi,\" dedi. \"Zıplasan da adımların benimkinden küçük!\"",
+     "pageSource": {
+      "id": "p56_wave2_pilot56_book_l8_cat_event03_v2_p06",
+      "sha256UTF8": "7e87cfba480e5bb83a7f8d09ff3fb32639858be5950f9e6d00900808d3ac9d93",
+      "supersedes": {
+       "id": "p56_wave2_pilot56_book_l8_cat_event03_v1_p06",
+       "sha256UTF8": "c019dda51c145531462016325aa60977a6fdec98ba9d4ceed7891bbf1eb21765"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "baseBookID": "pilot56_book_l8_fox_event03_v1",
+   "baseBookSHA256": "c32a85618dd54e8b602db0f9ec2a63ce4e5342dff0e27c1cfd164c592239c949",
+   "candidateBookID": "pilot56_book_l8_fox_event03_v2",
+   "pages": [
+    {
+     "pageNumber": 6,
+     "replacementText": "Deniz kendi adımlarıyla yürüdü ve saydı. Yedi adımda kıyıdaki büyük taşa vardı, suya girmeden durdu. \"İz dokuz, benim adımım yedi,\" dedi. \"Senin adımların benimkinden biraz küçük.\"",
+     "pageSource": {
+      "id": "p56_wave2_pilot56_book_l8_fox_event03_v2_p06",
+      "sha256UTF8": "ca4e074bb86aaf65b209f682670b12b0ecbfb076dc3846f8d5536f3f20aa54ba",
+      "supersedes": {
+       "id": "p56_wave2_pilot56_book_l8_fox_event03_v1_p06",
+       "sha256UTF8": "0a95ca7b6a92c687a1041c53b486221b6bb74e4543906ac9b408e66ea892a51f"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "baseBookID": "pilot56_book_l8_hedgehog_event03_v1",
+   "baseBookSHA256": "1d39f600447d0246253efb8265d7689294b779bfe0d3b86e5c74631e6201fcd6",
+   "candidateBookID": "pilot56_book_l8_hedgehog_event03_v2",
+   "pages": [
+    {
+     "pageNumber": 6,
+     "replacementText": "Deniz kendi adımlarıyla yürüdü ve saydı. Yedi adımda kıyıdaki büyük taşa vardı, suya girmeden durdu. \"İz on iki, benim adımım yedi,\" dedi. \"Senin adımların benimkinden küçük!\"",
+     "pageSource": {
+      "id": "p56_wave2_pilot56_book_l8_hedgehog_event03_v2_p06",
+      "sha256UTF8": "dc98e4e24450afa37b0436dc32090d37e806c302186f226cf6d93528847aff15",
+      "supersedes": {
+       "id": "p56_wave2_pilot56_book_l8_hedgehog_event03_v1_p06",
+       "sha256UTF8": "1db4064772a37a459c78e25f4dffb7ab2363015672777c6a2d7bbca8fe2aa6a4"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "baseBookID": "pilot56_book_l8_bear_event02_v1",
+   "baseBookSHA256": "1752d35089eef0a4c209ec55de619181ed7d15968f641dece1a7c84c987b14cd",
+   "candidateBookID": "pilot56_book_l8_bear_event02_v2",
+   "pages": [
+    {
+     "pageNumber": 7,
+     "replacementText": "İzleri takip edip kıyının kuru kumuna vardılar. Sudan geride, büyük taşın yanında bordo çanta duruyordu! \"Az önce burada ayaklarımı yıkamıştım,\" dedi Böğürtlen.",
+     "pageSource": {
+      "id": "p56_wave2_pilot56_book_l8_bear_event02_v2_p07",
+      "sha256UTF8": "f1e36da48d3bdafbd0f443ed6ecd9e306bc90a213267c66341ca68c79432e230",
+      "supersedes": {
+       "id": "p56_wave2_pilot56_book_l8_bear_event02_v1_p07",
+       "sha256UTF8": "fce20d81af71527af2c896a1e03a45f14a39fd475381e5f05f5a81b24e861b0d"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "baseBookID": "pilot56_book_l8_cat_event02_v1",
+   "baseBookSHA256": "8559da9ada2860414ed52add2fdfefe770846de0ef23ab3d402232ef4979daff",
+   "candidateBookID": "pilot56_book_l8_cat_event02_v2",
+   "pages": [
+    {
+     "pageNumber": 7,
+     "replacementText": "İzleri takip edip kıyının kuru kumuna vardılar. Sudan geride, çakılların arasında küçük zil parlıyordu! \"Az önce burada balık izlemiştim,\" dedi Simit.",
+     "pageSource": {
+      "id": "p56_wave2_pilot56_book_l8_cat_event02_v2_p07",
+      "sha256UTF8": "ee35b2b645176799819be8670f28ab2ea0533ef5dd3c4011ecd500a1151f4ea3",
+      "supersedes": {
+       "id": "p56_wave2_pilot56_book_l8_cat_event02_v1_p07",
+       "sha256UTF8": "b14f195ad804739cb9ab638b56edb7b4c4202478cc6a5afe010a8c4256f7eed1"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "baseBookID": "pilot56_book_l8_fox_event02_v1",
+   "baseBookSHA256": "5c28ce9017d1d56ee37262037efb5fe4e084881dfd34b355d7002c2035f573ab",
+   "candidateBookID": "pilot56_book_l8_fox_event02_v2",
+   "pages": [
+    {
+     "pageNumber": 7,
+     "replacementText": "İzleri takip edip kıyının kuru kumuna vardılar. Sudan geride, alçak bir dalda turkuaz boyunluk asılıydı! \"Az önce burada eğilip su içmiştim,\" dedi Tarçın.",
+     "pageSource": {
+      "id": "p56_wave2_pilot56_book_l8_fox_event02_v2_p07",
+      "sha256UTF8": "43d62b2277e6ed2c9bdcb7aab5268804eff56ca259d70590aba398912ef49890",
+      "supersedes": {
+       "id": "p56_wave2_pilot56_book_l8_fox_event02_v1_p07",
+       "sha256UTF8": "3f9b690be6d836ee986ba4dbfd8066da1e8ae984c75d240bd18605ee462e0c89"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "baseBookID": "pilot56_book_l8_hedgehog_event02_v1",
+   "baseBookSHA256": "dc5c750a58766e2c8efdd35000785f479429f7b78047fa0c69037aefe0b0fa8a",
+   "candidateBookID": "pilot56_book_l8_hedgehog_event02_v2",
+   "pages": [
+    {
+     "pageNumber": 7,
+     "replacementText": "İzleri takip edip kıyının kuru kumuna vardılar. Sudan geride, kuru bir taşın üstünde hardal yaprağı duruyordu! \"Az önce burada su içmiştim,\" dedi Kestane.",
+     "pageSource": {
+      "id": "p56_wave2_pilot56_book_l8_hedgehog_event02_v2_p07",
+      "sha256UTF8": "1c8e9b6f5ad8d5ccd2edd405c2c49a3fa7c5c7f1f471988fa901609376126ea0",
+      "supersedes": {
+       "id": "p56_wave2_pilot56_book_l8_hedgehog_event02_v1_p07",
+       "sha256UTF8": "52a8ec90d906d215e2b7b436cb9e5414ea12629e7e9a4b42db3b1378326491f1"
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

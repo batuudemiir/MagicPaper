@@ -34,7 +34,7 @@ struct P56SnapshotStore {
     }
 
     func load(_ reference: P56SourceReference) throws -> P56Package {
-        guard reference.packageVersion != P56Wave1Preview.version else { throw StoreError.unsupported }
+        guard !Self.isExpansion(reference) else { throw StoreError.unsupported }
         let location = try url(for: reference)
         guard FileManager.default.fileExists(atPath: location.path) else { throw StoreError.missing }
         let bytes = try Data(contentsOf: location)
@@ -54,12 +54,30 @@ struct P56SnapshotStore {
         return try P56Wave1Candidate(base: base, payload: bytes, expectedSHA256: reference.payloadSHA256)
     }
 
+    /// Reopens v4 with the archived expansion payloads named by `references`
+    /// (Wave 1, or Wave 1 and Wave 2), each verified against its digest.
+    func loadExpansions(_ references: [P56SourceReference], base: P56Package) throws -> P56Wave1Candidate {
+        guard !references.isEmpty, references.allSatisfy(Self.isExpansion) else { throw StoreError.unsupported }
+        let expansions = try references.map { reference -> P56Wave1Candidate.Expansion in
+            let location = try url(for: reference)
+            guard FileManager.default.fileExists(atPath: location.path) else { throw StoreError.missing }
+            let bytes = try Data(contentsOf: location)
+            guard Self.digest(bytes) == reference.payloadSHA256 else { throw StoreError.corrupt }
+            return .init(payload: bytes, expectedSHA256: reference.payloadSHA256)
+        }
+        return try P56Wave1Candidate(base: base, expansions: expansions)
+    }
+
+    private static func isExpansion(_ reference: P56SourceReference) -> Bool {
+        P56Wave1Candidate.isExpansion(packageVersion: reference.packageVersion,
+                                      engineBehaviorID: reference.engineBehaviorID)
+    }
+
     private func url(for reference: P56SourceReference) throws -> URL {
         let historical = ["five-friends-56-runtime-v1", "five-friends-56-runtime-v2",
                           "five-friends-56-runtime-v3", "five-friends-56-runtime-v4"].contains(reference.packageVersion)
             && reference.engineBehaviorID == "offline-p56-v1"
-        let preview = reference.packageVersion == P56Wave1Preview.version
-            && reference.engineBehaviorID == P56Wave1Preview.behavior
+        let preview = Self.isExpansion(reference)
         guard reference.schemaVersion == 1, historical || preview else { throw StoreError.unsupported }
         let digest = reference.payloadSHA256
         guard digest.utf8.count == 64,
