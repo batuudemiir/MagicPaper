@@ -83,6 +83,35 @@ each). Fewer complete books beat more thin ones.
    docs/research/weekly/<date>.html.
 ```
 
+## Okuma odağı: düşündüren kitaplar (Batuhan, 1 Aralık 2026)
+
+Batuhan döngünün olay örgüsü kitaplarının yanında **düşünmeye iten** kitapları da okumasını istiyor. Örnek: *Kimse Bakmazken Duygular Ne Yapar?* (Tina Oziewicz, Aleksandra Zając; Domingo). Bu tür kitaplarda belirgin bir sorun-çözüm yok; duyguları ya da soyut şeyleri somut, şaşırtıcı imgelere çeviriyor, sayfa başına tek bir fikir veriyor ve okura soruyu açık bırakıyor.
+
+Telif kuralı değişmiyor: bu örnek kitap gibi telifli kitapların metni ya da sayfa görselleri alınmaz. Böyle kitaplar yalnız künye ve yayınevi tanıtımı / eleştiri yazısı üzerinden kaynak olarak kaydedilir (`ba source add`), metin yok. Sayfa sayfa okuma yalnız açık lisanslı kitaplarda (Book Dash) yapılır.
+
+```text
+Reading focus (owner's request, 2026-12-01): besides story-driven books, study
+thought-provoking picture books: books that personify feelings or abstract ideas
+in concrete, surprising images, give one idea per spread, have little or no
+problem-solution plot, and leave the reader with an open question
+(model: "Kimse Bakmazken Duygular Ne Yapar?" / "What Feelings Do When No One's
+Looking", Oziewicz & Zając; copyrighted, do NOT ingest its text or images).
+- Every run: at least 1 of the 4-6 books should be of this kind, if Book Dash
+  has one not yet in `ba status` (look for books about feelings, wondering,
+  imagination, "what if" questions, or with a list/catalogue structure).
+- For such a book, also record in the analysis: the structure (list of
+  vignettes vs. plot), how each feeling/idea is made concrete (image, place,
+  habit), whether the ending answers or opens a question, and which age band
+  it suits.
+- At most once a month the run's ONE question may come from this focus
+  (e.g. "Should the engine have a reflective mode where each page is one
+  feeling made concrete, with an open question at the end?"); measure it the
+  same way (X/Y in books, X/Y in today's engine).
+- Copyrighted reflective books (like the model above) may only be recorded as
+  sources with `ba source add` (publisher page or review URL, metadata and a
+  one-line paraphrase of what the review says), never their text or images.
+```
+
 ## Kurulum için gerekenler
 
 1. **book-intelligence dalını GitHub'a göndermek.** Bulut görevi kodu GitHub'dan alır; 14 Kasım sonrası kayıtlar yalnız Mac'te.
