@@ -1,0 +1,154 @@
+[
+  {
+    "corpus": "v4",
+    "bookID": "pilot56_book_a2_fox_event03_v1",
+    "page": 1,
+    "kind": "yazım",
+    "before": "Deniz geniş kütüğün üstünde iki işaret parçası gördü. Tarçın de oradaydı. Tahtalarda kısa ve uzun çizgiler vardı. Açıklığı gösterecek ok yarım kalmıştı.",
+    "after": "Deniz geniş kütüğün üstünde iki işaret parçası gördü. Tarçın da oradaydı. Tahtalarda kısa ve uzun çizgiler vardı. Açıklığı gösterecek ok yarım kalmıştı."
+  },
+  {
+    "corpus": "dalga2",
+    "bookID": "pilot56_book_l8_bear_event03_v1",
+    "page": 6,
+    "kind": "su",
+    "before": "Deniz kendi adımlarıyla yürüdü ve saydı. Yedi adımda dereye vardı. \"İz üç, benim adımım yedi,\" dedi. \"Senin adımların benimkinden kocaman!\"",
+    "after": "Deniz kendi adımlarıyla yürüdü ve saydı. Yedi adımda kıyıdaki büyük taşa vardı, suya girmeden durdu. \"İz üç, benim adımım yedi,\" dedi. \"Senin adımların benimkinden kocaman!\""
+  },
+  {
+    "corpus": "dalga2",
+    "bookID": "pilot56_book_l8_cat_event03_v1",
+    "page": 6,
+    "kind": "su",
+    "before": "Deniz kendi adımlarıyla yürüdü ve saydı. Yedi adımda dereye vardı. \"İz on, benim adımım yedi,\" dedi. \"Zıplasan da adımların benimkinden küçük!\"",
+    "after": "Deniz kendi adımlarıyla yürüdü ve saydı. Yedi adımda kıyıdaki büyük taşa vardı, suya girmeden durdu. \"İz on, benim adımım yedi,\" dedi. \"Zıplasan da adımların benimkinden küçük!\""
+  },
+  {
+    "corpus": "dalga2",
+    "bookID": "pilot56_book_l8_fox_event03_v1",
+    "page": 6,
+    "kind": "su",
+    "before": "Deniz kendi adımlarıyla yürüdü ve saydı. Yedi adımda dereye vardı. \"İz dokuz, benim adımım yedi,\" dedi. \"Senin adımların benimkinden biraz küçük.\"",
+    "after": "Deniz kendi adımlarıyla yürüdü ve saydı. Yedi adımda kıyıdaki büyük taşa vardı, suya girmeden durdu. \"İz dokuz, benim adımım yedi,\" dedi. \"Senin adımların benimkinden biraz küçük.\""
+  },
+  {
+    "corpus": "dalga2",
+    "bookID": "pilot56_book_l8_hedgehog_event03_v1",
+    "page": 6,
+    "kind": "su",
+    "before": "Deniz kendi adımlarıyla yürüdü ve saydı. Yedi adımda dereye vardı. \"İz on iki, benim adımım yedi,\" dedi. \"Senin adımların benimkinden küçük!\"",
+    "after": "Deniz kendi adımlarıyla yürüdü ve saydı. Yedi adımda kıyıdaki büyük taşa vardı, suya girmeden durdu. \"İz on iki, benim adımım yedi,\" dedi. \"Senin adımların benimkinden küçük!\""
+  },
+  {
+    "corpus": "dalga2",
+    "bookID": "pilot56_book_l8_bear_event02_v1",
+    "page": 7,
+    "kind": "su",
+    "before": "İzleri takip edip dereye vardılar. Kıyıdaki büyük taşın yanında bordo çanta duruyordu! \"Az önce burada ayaklarımı yıkamıştım,\" dedi Böğürtlen.",
+    "after": "İzleri takip edip kıyının kuru kumuna vardılar. Sudan geride, büyük taşın yanında bordo çanta duruyordu! \"Az önce burada ayaklarımı yıkamıştım,\" dedi Böğürtlen."
+  },
+  {
+    "corpus": "dalga2",
+    "bookID": "pilot56_book_l8_cat_event02_v1",
+    "page": 7,
+    "kind": "su",
+    "before": "İzleri takip edip dereye vardılar. Suyun kenarındaki çakılların arasında küçük zil parlıyordu! \"Az önce burada balık izlemiştim,\" dedi Simit.",
+    "after": "İzleri takip edip kıyının kuru kumuna vardılar. Sudan geride, çakılların arasında küçük zil parlıyordu! \"Az önce burada balık izlemiştim,\" dedi Simit."
+  },
+  {
+    "corpus": "dalga2",
+    "bookID": "pilot56_book_l8_fox_event02_v1",
+    "page": 7,
+    "kind": "su",
+    "before": "İzleri takip edip dereye vardılar. Suyun kenarındaki bir dalda turkuaz boyunluk asılıydı! \"Az önce burada eğilip su içmiştim,\" dedi Tarçın.",
+    "after": "İzleri takip edip kıyının kuru kumuna vardılar. Sudan geride, alçak bir dalda turkuaz boyunluk asılıydı! \"Az önce burada eğilip su içmiştim,\" dedi Tarçın."
+  },
+  {
+    "corpus": "dalga2",
+    "bookID": "pilot56_book_l8_hedgehog_event02_v1",
+    "page": 7,
+    "kind": "su",
+    "before": "İzleri takip edip dereye vardılar. Suyun kenarında, ıslak bir taşın üstünde hardal yaprağı duruyordu! \"Az önce burada su içmiştim,\" dedi Kestane.",
+    "after": "İzleri takip edip kıyının kuru kumuna vardılar. Sudan geride, kuru bir taşın üstünde hardal yaprağı duruyordu! \"Az önce burada su içmiştim,\" dedi Kestane."
+  },
+  {
+    "corpus": "dalga1",
+    "bookID": "pilot56_book_a6_cat_event02_v1",
+    "page": 1,
+    "kind": "kaybolma",
+    "before": "Eski ahşap bank ormanın derinlerindeydi. Deniz ile Simit üç yolun ayrıldığı yere geldi. Hangi yol banka gidiyordu? Üç yol da birbirine benziyordu.",
+    "after": "Eski ahşap bank patikanın biraz ilerisindeydi. Deniz ile Simit üç yolun ayrıldığı yere geldi. Hangi yol banka gidiyordu? Üç yol da birbirine benziyordu."
+  },
+  {
+    "corpus": "dalga1",
+    "bookID": "pilot56_book_a6_fox_event02_v1",
+    "page": 1,
+    "kind": "kaybolma",
+    "before": "Eski ahşap bank ormanın derinlerindeydi. Deniz ile Tarçın üç yolun ayrıldığı yere geldi. Hangi yol banka gidiyordu? Üç yol da birbirine benziyordu.",
+    "after": "Eski ahşap bank patikanın biraz ilerisindeydi. Deniz ile Tarçın üç yolun ayrıldığı yere geldi. Hangi yol banka gidiyordu? Üç yol da birbirine benziyordu."
+  },
+  {
+    "corpus": "dalga1",
+    "bookID": "pilot56_book_a6_hedgehog_event02_v1",
+    "page": 1,
+    "kind": "kaybolma",
+    "before": "Eski ahşap bank ormanın derinlerindeydi. Deniz ile Kestane üç yolun ayrıldığı yere geldi. Hangi yol banka gidiyordu? Üç yol da birbirine benziyordu.",
+    "after": "Eski ahşap bank patikanın biraz ilerisindeydi. Deniz ile Kestane üç yolun ayrıldığı yere geldi. Hangi yol banka gidiyordu? Üç yol da birbirine benziyordu."
+  },
+  {
+    "corpus": "dalga1",
+    "bookID": "pilot56_book_a6_owl_event02_v1",
+    "page": 1,
+    "kind": "kaybolma",
+    "before": "Eski ahşap bank ormanın derinlerindeydi. Deniz ile Yıldız üç yolun ayrıldığı yere geldi. Hangi yol banka gidiyordu? Üç yol da birbirine benziyordu.",
+    "after": "Eski ahşap bank patikanın biraz ilerisindeydi. Deniz ile Yıldız üç yolun ayrıldığı yere geldi. Hangi yol banka gidiyordu? Üç yol da birbirine benziyordu."
+  },
+  {
+    "corpus": "dalga1",
+    "bookID": "pilot56_book_u5_owl_v1",
+    "page": 8,
+    "kind": "korku",
+    "before": "\"İyi geceler, Deniz,\" diye fısıldadı Yıldız. \"Sen uyurken ben odayı dinlerim.\" Deniz yavaşça gözlerini yumdu. Yıldız'ın gözleri karanlıkta parladı.",
+    "after": "\"İyi geceler, Deniz,\" diye fısıldadı Yıldız. \"Sen uyurken ben odayı dinlerim.\" Deniz yavaşça gözlerini yumdu. Yıldız tüneğinde usulca kıvrıldı."
+  },
+  {
+    "corpus": "dalga1",
+    "bookID": "pilot56_book_u5_owl_event02_v1",
+    "page": 1,
+    "kind": "korku",
+    "before": "Orman Kıyısındaki Oda’da lambalar kısılmıştı. Deniz battaniyesine sarıldı. Yıldız tüneğinde kımıldamadan duruyordu. Gece mavisi tüyleri karanlığa karışmıştı. Yalnız iki iri gözü parlıyordu.",
+    "after": "Orman Kıyısındaki Oda’da lambalar kısılmıştı. Deniz battaniyesine sarıldı. Yıldız tüneğinde kımıldamadan duruyordu. Gece mavisi tüyleri loş ışıkta yumuşacık görünüyordu. Göğsündeki yıldız tüyü hafifçe parlıyordu."
+  },
+  {
+    "corpus": "dalga1",
+    "bookID": "pilot56_book_u5_owl_event02_v1",
+    "page": 3,
+    "kind": "korku",
+    "before": "\"Hımm… beni görüyor musun?\" diye sordu Yıldız. Deniz baktı, baktı. Baykuş karanlıkta kaybolmuştu. Sonra iki göz parladı. Deniz’in kahkahası çınladı.",
+    "after": "\"Hımm… beni görüyor musun?\" diye sordu Yıldız. Deniz baktı, baktı. Baykuş perdenin gölgesine sokulmuştu. Sonra göğsündeki yıldız tüyü göründü. Deniz’in kahkahası çınladı."
+  },
+  {
+    "corpus": "v4",
+    "bookID": "pilot56_book_a2_bear_v1",
+    "page": 7,
+    "kind": "yemek-karar",
+    "before": "Ok, yanlarındaki açıklığı gösteriyordu. \"Sen tuttun, ben sıraladım,\" dedi Deniz. Böğürtlen çantasından iki böğürtlen çıkardı. Birini Deniz’e uzattı.",
+    "after": "Ok, yanlarındaki açıklığı gösteriyordu. \"Sen tuttun, ben sıraladım,\" dedi Deniz. Böğürtlen çantasından bir böğürtlen çıkardı. Onu afiyetle kendisi yedi."
+  },
+  {
+    "corpus": "v4",
+    "bookID": "pilot56_book_a3_bear_v1",
+    "page": 8,
+    "kind": "yemek-karar",
+    "before": "İkisi açıklığa geri yürüdü. Böğürtlen çantasından bir avuç böğürtlen çıkardı. Birini kendi ağzına, birini Deniz’in avucuna koydu. Mendil cepte, avuç tatlıydı.",
+    "after": "İkisi açıklığa geri yürüdü. Böğürtlen çantasından bir avuç böğürtlen çıkardı. Hepsini tek tek kendi ağzına attı. Mendil cepte, ayının ağzı mor mordu."
+  },
+  {
+    "corpus": "v4",
+    "bookID": "pilot56_book_a3_bear_event03_v1",
+    "page": 8,
+    "kind": "yemek-karar",
+    "before": "Kökün yanında kısa bir mola verdiler. Sonra aynı geniş patikadan açıklığa döndüler. Deniz cebindeki mendile dokundu. Böğürtlen çantasından iki böğürtlen çıkardı, biri Deniz’e.",
+    "after": "Kökün yanında kısa bir mola verdiler. Sonra aynı geniş patikadan açıklığa döndüler. Deniz cebindeki mendile dokundu. Böğürtlen çantasından bir böğürtlen çıkarıp keyifle yedi."
+  }
+]
