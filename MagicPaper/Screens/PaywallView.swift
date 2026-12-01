@@ -212,9 +212,11 @@ struct PaywallView: View {
                 }
             }
         }
-        .buttonStyle(MPPressStyle())
+        .padding(MPSpacing.lg)
+        .background(MPColor.backgroundSurface, in: RoundedRectangle(cornerRadius: MPRadius.card, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: MPRadius.card, style: .continuous)
+            .strokeBorder(MPColor.borderKid, lineWidth: 1.5))
         .accessibilityElement(children: .combine)
-        .accessibilityAddTraits(selected ? .isSelected : [])
     }
 
     // MARK: - Fayda, deneme, güven (C)

@@ -455,7 +455,7 @@ struct StoryCreationFlow: View {
                 // "Tekrar dene" okul öncesi çocuğu yine arkadaştan başlatır.
                 onRetry: { resetToModes(); enterLittleFriendFirstIfPossible() },
                 onClose: { dismiss() },
-                message: (failureReason ?? .general).message
+                reason: failureReason ?? .general
             )
         }
     }

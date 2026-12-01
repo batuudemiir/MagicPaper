@@ -15,6 +15,7 @@ struct ProfileCreationView: View {
     var editing: UserProfile? = nil
 
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.dynamicTypeSize) private var typeSize
     @ObservedObject private var profileManager = ProfileManager.shared
 
     @State private var name = ""
@@ -116,6 +117,52 @@ struct ProfileCreationView: View {
 
             colorPicker
             agePicker
+            if editing != nil {
+                characterGallery
+            }
+        }
+    }
+
+    private static let galleryCharacters = [
+        (id: "tarcin", name: "Tarçın", animal: "Tilki"),
+        (id: "kestane", name: "Kestane", animal: "Kirpi"),
+        (id: "yildiz", name: "Yıldız", animal: "Baykuş"),
+        (id: "simit", name: "Simit", animal: "Kedi"),
+        (id: "bogurtlen", name: "Böğürtlen", animal: "Ayı")
+    ]
+
+    private var characterGallery: some View {
+        let columns = Array(
+            repeating: GridItem(.flexible(), spacing: MPSpacing.sm, alignment: .top),
+            count: typeSize.isAccessibilitySize ? 1 : 2
+        )
+        return VStack(alignment: .leading, spacing: MPSpacing.md) {
+            Text("Masal karakterleri")
+                .mpText(.cardTitle)
+                .foregroundStyle(MPColor.textPrimary)
+                .accessibilityAddTraits(.isHeader)
+
+            LazyVGrid(columns: columns, spacing: MPSpacing.sm) {
+                ForEach(Self.galleryCharacters, id: \.id) { character in
+                    VStack(spacing: MPSpacing.xxs) {
+                        Image(decorative: "profile_character_\(character.id)")
+                            .resizable()
+                            .scaledToFit()
+                            .frame(maxWidth: .infinity, maxHeight: 120)
+                            .frame(height: 120)
+                        Text(character.name)
+                            .mpText(.cardTitle)
+                            .foregroundStyle(MPColor.textPrimary)
+                        Text(character.animal)
+                            .mpText(.footnote)
+                            .foregroundStyle(MPColor.textSecondary)
+                    }
+                    .multilineTextAlignment(.center)
+                    .padding(MPSpacing.sm)
+                    .background(MPColor.backgroundSurface, in: RoundedRectangle(cornerRadius: MPRadius.card))
+                    .accessibilityElement(children: .combine)
+                }
+            }
         }
     }
 

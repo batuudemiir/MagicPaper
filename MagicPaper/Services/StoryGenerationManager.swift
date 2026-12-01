@@ -362,7 +362,8 @@ extension StoryGenerationManager {
             ageBand: service.servedBand(forAge: profile.age),
             subOption: subOption,
             familyCharacter: family,
-            occasion: occasion
+            occasion: occasion,
+            language: composed.language
         )
         // Masal dünyası hatırlar: E3'ten beri motorun içinde. Hatırlama
         // cümlesi ilk sayfada zaten var, `origin.recalled` eşlemeden geliyor.

@@ -227,6 +227,15 @@ struct StoryEndingLeaf: View {
             // Faz 21: masalın tek gerçek bilgisi, yalnızca gündüz.
             if let fact = story.fact { factLeaf(fact) }
 
+            if let question, revealed > 0 {
+                VStack(spacing: MPSpacing.xs) {
+                    Text("Birlikte konuşalım").mpText(.cardTitle).foregroundStyle(theme.foreground)
+                    Text(question).mpText(.body).foregroundStyle(theme.muted)
+                }
+                .multilineTextAlignment(.center)
+                .accessibilityElement(children: .combine)
+            }
+
             if StoryColophon.hasDedication(story) { colophon }
 
             SeriesEndingSection(story: story, theme: onSky, accent: MP.C.textOnArt)
@@ -444,7 +453,7 @@ struct StoryEndingLeaf: View {
     /// Kitabın son sayfasındaki künye: "MagicPaper Kitaplığı · İrem'in 12. masalı".
     private var colophon: some View {
         let ordinal = StoryColophon.ordinal(of: story, among: StoryGenerationManager.shared.stories)
-        return Text(StoryColophon.colophon(childName: story.childName, ordinal: ordinal))
+        return Text(StoryColophon.colophon(childName: story.childName, ordinal: ordinal, language: story.language))
             .font(MP.F.labelSM(.semibold))
             .foregroundStyle(onSky.muted)
             .multilineTextAlignment(.center)

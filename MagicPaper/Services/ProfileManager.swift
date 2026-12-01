@@ -42,6 +42,14 @@ struct UserProfile: Codable, Identifiable {
     /// "Kendi okuyor" (14 Kasım 2026): ebeveynin arayüz kademesi seçimi.
     /// `nil` = seçilmedi, kademeyi yaş belirler (`KidLevel`).
     var readsAlone: Bool?
+    var preferredStoryLanguageTag: String?
+
+    /// Older clients omit this field when they write a profile.
+    mutating func preserveStoryLanguage(from local: UserProfile) {
+        if preferredStoryLanguageTag == nil {
+            preferredStoryLanguageTag = local.preferredStoryLanguageTag
+        }
+    }
 
     /// Motora giden ayar: hiç seçilmediyse en korumacı.
     var effectiveSafety: ContentSafety { safety ?? .mostProtective }
@@ -59,6 +67,7 @@ struct UserProfile: Codable, Identifiable {
 
     private enum CodingKeys: String, CodingKey {
         case id, name, age, profileType, imageFileName, createdAt, interests, safety, readsAlone
+        case preferredStoryLanguageTag
     }
 
     /// Hand-written so a profile saved before FAZ 12 still loads.
@@ -78,6 +87,7 @@ struct UserProfile: Codable, Identifiable {
         // FAZ 17 öncesi profil: alan yok, en korumacı ayarla açılır.
         safety = try? container.decodeIfPresent(ContentSafety.self, forKey: .safety)
         readsAlone = try? container.decodeIfPresent(Bool.self, forKey: .readsAlone)
+        preferredStoryLanguageTag = try? container.decodeIfPresent(String.self, forKey: .preferredStoryLanguageTag)
     }
 }
 
@@ -390,6 +400,7 @@ class ProfileManager: ObservableObject {
         var profile = incoming
         if let index = profiles.firstIndex(where: { $0.id == incoming.id }) {
             profile.imageFileName = profiles[index].imageFileName
+            profile.preserveStoryLanguage(from: profiles[index])
             profiles[index] = profile
         } else {
             profile.imageFileName = nil

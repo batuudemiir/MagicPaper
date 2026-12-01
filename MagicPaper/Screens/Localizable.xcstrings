@@ -1,0 +1,206 @@
+{
+  "sourceLanguage": "tr",
+  "strings": {
+    "Ana sayfaya dön": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Back to home"
+          }
+        }
+      }
+    },
+    "Bir şeyler yolunda gitmedi ama sorun sende değil. Tekrar deneyelim mi?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Something went wrong. Would you like to try again?"
+          }
+        }
+      }
+    },
+    "Bu dilde henüz masal yazamıyoruz. Bir büyüğün profil ayarlarına bakabilir.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "We can’t write a story in this language yet. Ask a grown-up to check your profile settings."
+          }
+        }
+      }
+    },
+    "Bu masalı okuyucuda okumaya devam edebilirsin.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You can keep reading this story in the reader."
+          }
+        }
+      }
+    },
+    "Bu seçimlerle, güvenlik ayarlarına uyan bir masal bulunamadı. Başka bir masal türü deneyebilirsin; ayarlara bir büyüğün bakması da olur.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "There’s no story for these choices with your current settings. Try a different kind of story, or ask a grown-up to check the settings."
+          }
+        }
+      }
+    },
+    "Duraklat": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pause"
+          }
+        }
+      }
+    },
+    "Ekran yavaşça kararır, masal bitince kapanır.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The screen slowly dims and closes when the story ends."
+          }
+        }
+      }
+    },
+    "Ekran yavaşça kararır. %lld dk sonra kapanır.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The screen slowly dims and closes in %lld min."
+          }
+        }
+      }
+    },
+    "Ekranı karart": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dim the screen"
+          }
+        }
+      }
+    },
+    "Kapanma süresi": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sleep timer"
+          }
+        }
+      }
+    },
+    "Kapat": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Close"
+          }
+        }
+      }
+    },
+    "Masal biraz takılı kaldı": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your story got stuck"
+          }
+        }
+      }
+    },
+    "Masal kitaplığa kaydedilemedi. Tekrar deneyebilirsin.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "We couldn’t save the story to your library. You can try again."
+          }
+        }
+      }
+    },
+    "Oynat": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Play"
+          }
+        }
+      }
+    },
+    "Ses bulunamadı": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No voice available"
+          }
+        }
+      }
+    },
+    "Sesli okunuyor": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reading aloud"
+          }
+        }
+      }
+    },
+    "Tekrar dene": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Try again"
+          }
+        }
+      }
+    },
+    "Uyku modu": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sleep mode"
+          }
+        }
+      }
+    },
+    "Uyku modundan çık": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exit sleep mode"
+          }
+        }
+      }
+    },
+    "İyi uykular": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sleep tight"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

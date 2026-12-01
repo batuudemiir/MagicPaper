@@ -4,6 +4,35 @@
 - Yeni P56 mapper çağrısında bütün kitap/kaynak/metin SHA doğrulanır; policy4 kararı StoryPage.art ile kalıcıdır. Eski kitap/pin, motor/metin/seed/seçim değişmedi. Reader mevcut yerel resolver/spot düzenini kullanır.
 - Gerçek motor ve production bridge koduyla macOS facade doğrulaması:6test0hata;90kitap taramasında21kitap42görselli sayfa ve30farklı hikâye asset’i seçiliyor. Tüm35ham görselin SHA/decode kontrolü geçti. Statik incelemede kalan blocker yok.
 - Gerçek iOS testi paket indirmesinde24dakika ilerlemediği için durduruldu; app Bundle.main, SwiftUI ekranları ve telefon kurulumu doğrulanmadı. Tam rapor/kanıt: `docs/research/v4-art-integration/REPORT.md`. Push/main merge yapılmadı; asıl checkout’un silinmiş dosyalarına dokunulmadı.
+
+### 2026-11-29 · codex/design-system-catalog@e7a2fcbe · UX görselini HTML'e göm
+
+- UX sunumundaki PNG, HTML'nin içine gömüldü; sunumu tek başına açınca ayrı görsel dosyası yolu gerekmiyor.
+- Ürün kodu değişmedi. Gömülü görsel kaynağı ve alt metin doğrulandı; test/build/simülatör çalıştırılmadı.
+- Etkilenen dosya: `design-handoff/proposals/2026-11-28-ana-sayfa-ux-gorsellestirmeleri/index.html`.
+
+### 2026-11-28 · codex/design-system-catalog@8548e2ff · Ana sayfa UX görselleri
+
+- Mevcut uygulama sahneleri, Ragi illüstrasyonları, tasarım renkleri ve gezinmesiyle ana sayfanın üç durum görselleştirmesi hazırlandı: yeni akşam önerisi, kaldığın yerden devam ve uyku saati.
+- Okuma CTA'sı ilk sırada; yazma modları ayrı ikincil bölümde. Araştırma kaynakları ve tasarım kararları HTML sunumuna eklendi.
+- Ürün kodu değişmedi. PNG ölçüsü ve dosyalar doğrulandı; kullanıcı testi, build ve simülatör çalıştırılmadı.
+- Etkilenen dosyalar: `design-handoff/proposals/2026-11-28-ana-sayfa-ux-gorsellestirmeleri/ana-sayfa-ux-gorselleri.png`, `design-handoff/proposals/2026-11-28-ana-sayfa-ux-gorsellestirmeleri/index.html`.
+
+## 28 Kasım 2026 · codex/design-system-catalog@c0924e02 · Tek Premium planını bilgi kartı yap
+
+- Paywall’daki tek Premium seçeneği artık tıklanabilir/radyo görünümlü değil; fiyat ve plan bilgisi statik kartta gösteriliyor. Aylık/yıllık seçimi ayrı denetimde kaldı.
+- Satın alma, deneme ve ürün kontrolü tek mevcut Premium planına bağlandı.
+- `xcodebuild build` denendi; paket bağımlılıkları için `github.com` çözümlenemediği için derleme tamamlanmadı. Test ve simülatör çalıştırılmadı.
+- Etkilenen dosya: `MagicPaper/Screens/PaywallView.swift`.
+
+## 28 Kasım 2026 · codex/design-system-catalog@8573f7f8 · UX metinleri ve kullanılabilirlik protokolü
+
+- Boş Kitaplık metni, görünen “İlk masalını yaz” düğmesiyle eşleşecek şekilde düzeltildi; klasiklerin Masallar sekmesinde olduğu açıklandı.
+- Tek abonelik seçeneğindeki temelsiz “En çok seçilen” rozeti kaldırıldı.
+- Masallar vitrini, onboarding, devam etme, fiyat bulma ve ebeveyn alanı için 8 ailelik pilot oturum protokolü eklendi. Oturumlar henüz yapılmadı.
+- Test ve simülatör çalıştırılmadı.
+- Etkilenen dosyalar: `MagicPaper/Views/LibraryView.swift`, `MagicPaper/Screens/PaywallView.swift`, `docs/research/UX_KULLANILABILIRLIK_OTURUMU_2026-11-28.md`.
+
 ## 27 Kasım 2026 — V4 en yaygın nesneler: 20 görsellik paket
 
 - 90 kitap/720 sayfada isim biçimi filtresiyle nesne yaygınlığı çıkarıldı; dalmak/dal, yuvarlanmak/yuva ve taşımak/taş gibi otomatik etiket hataları sıralamada kullanılmadı. Bu sözcüksel öncelik hesabı gerçek motor olasılığı veya sahnede varlık/yayın onayı değildir.
@@ -698,6 +727,213 @@ Bu dosya, MagicPaper Kids demo canvas'ının hafızası. Kaynak koddaki CLAUDE.m
 - Batuhan'a bilgi: `bes-arkadas` dalındaki `b099d9b` ("Kadro beş arkadaşa indi") main'de değil ve K-F/K-B ile çelişebilir; main'de entegrasyon tabanında olmayan 63 commit var.
 - Bilerek değişmeyen: uygulama ve motor kodu. Test çalıştırılmadı (Codex'in 43/0'ı onun kanıtı), simülatör yok.
 - Dosyalar: `docs/ortak/claude-durum.md`, `docs/superpowers/plans/2026-11-25-bes-arkadas-b-hatti-uygulama.md`, bu kayıt.
+
+### 2026-11-30 · codex/design-system-catalog · İngilizce arayüz önizlemesi
+
+- Debug açılış parametresi İngilizce arayüzü önizler. Genel yayın ve kayıtlı dil tercihi etkilenmez. Swift sözdizimi ve diff kontrolü geçti.
+
+### 2026-11-30 · codex/design-system-catalog · İngilizce masal yazma hata metinleri
+
+- İlk masal ve yeni masal yazma aynı yerelleştirilmiş hata ekranını kullanıyor. Dil, kayıt ve güvenlik hataları için İngilizce metinler eklendi.
+- String Catalog derlemesi, Swift sözdizimi ve diff denetimi geçti. iOS doğrulaması bekliyor.
+
+### 2026-11-30 · codex/design-system-catalog · Kitap dilinde PDF ve künye
+
+- PDF kapağı, ithafı ve künyesi kitap dilinden İngilizce veya Türkçe metin seçiyor. Okuyucu ve albüm aynı künye metnini kullanıyor.
+- Beş bağımsız ithaf ve künye kontrolü geçti. iOS derlemesi GitHub DNS ve SwiftPM alt modülleri nedeniyle tamamlanamadı.
+
+### 2026-11-30 · codex/design-system-catalog · İlk çevrimdışı İngilizce pilot
+
+- *A Light for the Path* masalı yerleşik StoryEngine kaynağı olarak eklendi. 5–6 yaş, Macera ve Tarçın kapsamı Debug çalıştırmasında sınırlı olarak kullanılabilir.
+- İngilizce pilot ve Türkçe dilbilgisi için 38 StoryEngine testi geçti. Simülatör bağlantısı kurulamadı. Uygulamada gerçek yazma ve ses akışı doğrulanmadı.
+
+### 2026-11-30 · codex/design-system-catalog · İlk İngilizce arayüz kataloğu
+
+- Türkçe kaynak dil olarak kaydedildi. Uyku modu metinleri ve erişilebilirlik etiketleri için İngilizce kaynaklar eklendi.
+- String Catalog derlendi. Proje plist, Swift sözdizimi ve diff denetimleri geçti. Simülatör bağlantısı kurulamadı.
+
+### 2026-11-30 · codex/design-system-catalog · Masal dilinde seslendirme
+
+- Okuyucu, sözlük ve Uyku modu seslendirmeyi kayıtlı kitap dilinden seçiyor. Kayıtlı ses öncelikli. Uygun anlatıcı yoksa okuyucu ve Uyku modu durumu gösteriyor.
+- Uyku modu için İngilizce ses isteği ve bulunamayan ses testi eklendi. Swift sözdizimi ve diff kontrolü geçti. CoreSimulator bağlantısı kurulamadı, XCTest çalıştırılmadı.
+
+### 2026-11-30 · codex/design-system-catalog · Eski profillerde masal dilini koruma
+
+- Eski istemci dil alanı göndermediğinde yeni istemci cihazdaki tercihi koruyor. Türkçe kitap kimliği ve ilerlemesi için kayıt testi eklendi.
+- Swift sözdizimi, diff ve dört bağımsız profil senaryosu geçti. Xcode, simülatör ve Firebase cihazlar arası testleri çalıştırılmadı.
+
+### 2026-11-30 · codex/design-system-catalog · İngilizce tam entegrasyon planı
+
+- İngilizce entegrasyonunun uygulama işlerini, bağımlılıklarını ve yayın kabulünü plan dosyasında güncelledik. Plan düzenlemesi için uygulama testleri çalıştırılmadı.
+
+### 2026-11-30 · codex/design-system-catalog · Masal yazma dil kontrolü
+
+- Masal isteği katalog açılmadan dil açısından doğrulanıyor. Desteklenen motor dili kitap kaydına geçiyor. Kullanılamayan dil için profil ayarına yönlendiren metin eklendi.
+- Yazma isteği, eşleme ve profil eşitleme verisi için testler eklendi. Swift sözdizimi ve diff kontrolü geçti. XCTest ve simülatör çalıştırılmadı.
+
+### 2026-11-30 · codex/design-system-catalog · İngilizce kodlama sırası
+
+- Dil geçişi planına mevcut altyapıdan İngilizce pilot masala ve yayın kabulüne uzanan dört kodlama işi eklendi. Plan düzenlemesinde uygulama testi çalıştırılmadı.
+- Dosyalar `docs/superpowers/plans/2026-11-30-magicpaper-cok-dilli.md` ve bu günlük.
+
+### 2026-11-30 · codex/design-system-catalog · Masal dili kayıtları
+
+- Profilde isteğe bağlı dil etiketi korunuyor ve masal isteği bağlamına taşınıyor. Seri, ilk kitabın dilini saklıyor. Eski seriler Türkçe açılıyor.
+- Profil ve seri geçişi için testler eklendi. Swift sözdizimi ve diff denetimi geçti. XCTest ve simülatör çalıştırılmadı. Etkilenen alanlar profil modeli, masal bağlamı ve seri kayıtları.
+
+### 2026-11-30 · codex/design-system-catalog, commit yok · İçerik paneli arayüzü
+
+- Kapaklı masal listesine arama, durum filtresi ve seçili kitap göstergesi eklendi. Editör ve yayın bölümleri yeniden düzenlendi. Kaydedilmemiş masal düzenlemeleri için koruma eklendi.
+- JavaScript sözdizimi, HTML bağlantıları ve diff denetimi geçti. Yerel sunucu bu oturumda açılamadığı için görsel tarayıcı testi yapılmadı. Etkilenen dosyalar `Tools/ContentStudio/studio.html` ve bu günlük.
+
+### 2026-11-30 · codex/design-system-catalog · Açılış dili altyapısı
+
+- SwiftUI kökü cihaz dili ve kayıtlı tercihten arayüz dilini çözüyor. Yayın listesinde Türkçe var. İngilizce desteği dil çözümleyicisinde sınandı.
+- Swift sözdizimi ve bağımsız yedi dil senaryosu geçti. Xcode ve simülatör çalıştırılmadı.
+- Dosyalar `MagicPaper/MagicPaperApp.swift`, `MagicPaper/Helpers/MPAppLanguage.swift`, `MagicPaperTests/MPAppLanguageTests.swift` ve bu günlük.
+
+### 2026-11-30 · codex/design-system-catalog, commit yok · İçerik paneli başlatıcısı
+
+- Başlatıcı açılış hatasını Terminal’de görünür tutar. Panel adresi tarayıcı açılmasa da Terminal’de görünür.
+- Zsh sözdizimi ve yerel soket izni reddedildiğinde hata mesajının gösterildiği doğrulandı. Tarayıcı açılışı bu ortamda doğrulanamadı. Etkilenen dosyalar panel başlatıcısı, yerel sunucu ve bu günlük.
+
+### 2026-11-30 · codex/design-system-catalog, commit yok · Yerel içerik yönetim paneli
+
+- Mac başlatıcısı, kapaklı masal editörü, arşiv, haftalık seçki ve mevcut imzalı yayın aracıyla Firebase önizleme ve canlı yayın düğmeleri eklendi.
+- Taslak, düzenlemede kimlik, arşiv, geri alma ve Türkiye saati denetlendi. Python, JavaScript ve başlatıcı sözdizimleri kontrol edildi. Yerel port engeli ve Firebase erişimi nedeniyle tarayıcı ve canlı yayın doğrulanmadı.
+- Etkilenen dosyalar `Tools/ContentStudio/`, `MagicPaper-Icerik-Paneli.command`, yayın rehberi ve bu günlük.
+
+### 2026-11-30 · codex/design-system-catalog · Açılışta cihaz dili
+
+- İngilizce geçiş planında varsayılan arayüz dili cihaz ayarına bağlandı. Destek dışındaki cihaz dilleri için Türkçe kullanılır. Uygulama testleri çalıştırılmadı.
+
+### 2026-11-30 · codex/design-system-catalog · Türkçe ilk yayın ve İngilizce geçiş
+
+- Dil planı Türkçe ilk yayın, İngilizce TestFlight ve İngilizce yayın sırasına göre güncellendi. İlk İngilizce masal ve Türkçe veriden yükseltme için kabul ölçütleri yazıldı.
+- Uygulama testi ve simülatör çalıştırılmadı. Dosyalar `docs/superpowers/plans/2026-11-30-magicpaper-cok-dilli.md` ve bu günlük.
+
+### 2026-11-30 · codex/design-system-catalog · Çok dilli planın metinleri
+
+- Plan aile senaryosuyla açılıyor. Dil ayarları ve okuyucu için Türkçe ve İngilizce taslak metinler, masallar için sesli editör incelemesi eklendi.
+- Plan ve günlük gözden geçirildi. Uygulama testi ve simülatör çalıştırılmadı.
+- Dosyalar `docs/superpowers/plans/2026-11-30-magicpaper-cok-dilli.md` ve bu günlük.
+
+### 2026-11-30 · codex/design-system-catalog · Çok dilli uygulama planı
+
+- Arayüz, masal motoru, Firebase içerik yayını, okuma ve mağaza yüzeyleri için altı fazlı plan yazıldı.
+- Kaynak tabanı main@e42d4cc4. Uygulama kodu değişmedi. Test ve simülatör çalıştırılmadı.
+- Dosyalar `docs/superpowers/plans/2026-11-30-magicpaper-cok-dilli.md` ve bu günlük.
+
+### 2026-11-29 · codex/design-system-catalog, commit yok · Web masal listesi
+
+- Firebase akışından yayımlanmış Original kitaplarını kapak, özet, yaş, okuma süresi ve tarihle gösteren `hosting/public/masallar/` sayfası eklendi.
+- JavaScript sözdizimi ve veri akışı testleri geçti. Yerel sunucu ve Firebase yayını ağ erişimi nedeniyle çalıştırılamadı. Etkilenen dosyalar yeni masal listesi ve bu günlük.
+
+### 2026-11-29 · codex/design-system-catalog, commit yok · Firebase masal adresi
+
+- İmzalı masal akışının adresi, Firebase CLI site listesinde doğrulanan `magicpaper-393a7-f2d31.web.app` olarak güncellendi. Yayın rehberi aynı siteyi gösteriyor.
+- Plist ve yerel akış imzası doğrulandı. Firebase API DNS erişimi olmadığı için Hosting önizlemesi yayımlanamadı. Etkilenen dosyalar `MagicPaper/Info.plist`, `docs/REMOTE_CONTENT.md` ve bu günlük.
+
+### 2026-11-29 · codex/design-system-catalog, commit yok · Uzaktan haftalık masal seçkisi
+
+- İmzalı içerik akışına saat aralıklı Masallar seçkisi eklendi. Yayın aracı kimlikleri ve tarihleri denetler. Uygulama seçkiyi süre dolana kadar gösterir ve gerektiğinde yerleşik kataloğa döner.
+- Yayın rehberi ilk Hosting ve anahtar doğrulamasını, haftalık iş akışını ve geri almayı tarif eder. Canlı Firebase yayını yapılmadı.
+- Yayın aracı 33/33 test geçti. İmzalı seçki, tarih sınırları ve eski akışla uyum bağımsız Swift koşusunda doğrulandı. iOS test koşusu CoreSimulator ve GitHub paket erişimi nedeniyle tamamlanmadı.
+- Etkilenen alanlar imzalı içerik modeli, Masallar kataloğu ve ekranı, ContentPublisher ve yayın rehberi.
+
+### 2026-11-29 · codex/design-system-catalog, commit yok · Haftalık uzaktan masal yayını araştırması
+
+- Original rafının imzalı akış bağlantısı, paket içindeki Haftanın Seçkisi ve Hosting hedef farkı kaynak koddan incelendi. Haftalık yayın ve geri alma akışı araştırıldı.
+- Uygulama kodu ve yayın yapılandırması korunarak kaynak incelemesi yapıldı. Canlı akış doğrulanamadı, Xcode testleri ve simülatör çalıştırılmadı. Etkilenen dosya bu günlük.
+
+### 2026-11-29 · codex/design-system-catalog · Uygulama görsel envanteri
+
+- Kaynak ve katalog karşılaştırması 11 bekleyen kapak belirledi. Sekiz kapak 42 masal ve beş seri kaydına, üç kapak yerel Original eşlemelerine ait.
+- 190 image set dosya referansı, 14 Ragi adı, beş arkadaş portresi ve 36 yer kimliği denetlendi. 34 Masal Haritam çizimi çalışma ağacında mevcut ve Git tarafından izlenmiyor.
+- Uygulama kodu ve çizimler korunarak statik denetim yapıldı. Xcode testleri ve simülatör çalıştırılmadı. Etkilenen dosya bu günlük.
+
+
+### 2026-11-29 · codex/design-system-catalog · Arkadaş portreli masal kapakları
+
+- Kişiye özel metin masalları Kitaplık ve okuyucuda krem zemin, sola yaslı başlık ve renkli kâğıt katmanları kullanır. Kapağın portresi kayıtlı arkadaş kimliğine göre mevcut beş görselden seçilir. Tanınmayan kimlikte kapak portresiz kalır.
+- Klasiklerin kapakları, teslim edilmiş illüstrasyonlar ve çıkartma görselleri korundu.
+- Swift sözdizimi, beş portre dosyasının varlığı ve git diff kontrol edildi. CoreSimulator bağlantısı kurulamadığı için uygulama testleri ve ekran doğrulaması yapılmadı.
+- Etkilenen dosyalar: `MPBookCover.swift`, `LibraryShelfModel.swift`, `CollectionViews.swift`, `ReaderStory.swift`, `StoryCover.swift`, `LibraryShelfModelTests.swift`.
+
+### 2026-11-29 · codex/design-system-catalog · Kişiye özel masallarda tipografik kapak
+
+- Metin masalının kapağında kâğıt zemin ve Baloo 2 başlığı kullanılır. Dar kitap kartı da başlığı gösterir. Okuyucu metin masalının kapağında mozaik çizmez.
+- Klasiklerin kapakları, teslim edilmiş illüstrasyonlar ve çıkartma görselleri korundu.
+- Değişen Swift dosyaları sözdizimi kontrolünden geçti. CoreSimulator bağlantısı kurulamadığı için uygulama testleri ve ekran doğrulaması yapılmadı.
+- Etkilenen dosyalar: `MPBookCover.swift`, `StoryCover.swift`.
+
+### 2026-11-29 · codex/design-system-catalog · Okuma sürekliliği ve onboarding karşılaştırması
+
+- Masallar keşfe odaklanır. Kitaplık yazılan, devam eden ve biten kitapları gruplar. İlk sayfasında bırakılan masal da kaldığı yerden açılır.
+- Masal seçimleri içerik ipuçları gösterir. Hazır ekranda ve okuyucu kapağında mevcut sesli okuma tahmini dakika olarak görünür. Gündüz finali ayar açıksa tek sohbet sorusu gösterir.
+- Hesap-önce ve masal-önce yollarına Debug başlatma argümanı ve ebeveyn oturumu protokolü eklendi. Katılımcı oturumu yapılmadı.
+- Swift sözdizimi ve Debug/Release argüman davranışı doğrulandı. Xcode testleri CoreSimulator ve paket indirme erişimi nedeniyle çalışmadı.
+
+### 2026-11-29 · codex/design-system-catalog · İlk masal ve ebeveyn kısayolları
+
+- İlk masal kapakta seçim bekler. Ertelenirse Kitaplık bildirimi görünür, masal tamamlanana kadar Ana sayfa kapağına ve okuma konumuna doğrudan bağlanır.
+- İlk yazma akışı açılana kadar çubukta “Masal yaz” görünür. Yazma adımları ücretsiz hakkı gösterir. Ebeveyn odası bekleme süresini gösterir ve henüz okuma olmayan haftada Masal güvenliği ile Ayarlar'ı öne alır.
+- Etkilenen alanlar: Onboarding, Ana sayfa, sekme çubuğu, yazma akışı, ebeveyn özeti, aile verisi temizliği ve kilit metni testi.
+- Swift sözdizimi ve git farkı kontrol edildi. Xcode testleri CoreSimulator erişimi ve paket indirme sorunları nedeniyle çalışmadı.
+
+### 2026-11-28 · codex/design-system-catalog · Ebeveyn ve yatırımcı açılış sayfası
+
+- Açılır kitap çizimi, etkileşimli sahne noktaları, gerçek iPhone ekranlarıyla ürün turu, yatırımcı bölümü ve uygulamayı açan düğme/QR eklendi. Mağaza erişimi için ekibin mevcut e-posta adresi kullanılıyor.
+- `hosting/build_homepage.py` düzenlenebilir şablonu, stilleri, iki fontu, görselleri ve okuyucu kodunu tek başına açılabilen `hosting/public/index.html` dosyasına paketliyor. Davet ve paylaşım yolları korunuyor.
+- Tek dosyadan çıkarılan JavaScript ile masallar, üç Originals kitabı, ürün turu, sahne noktaları, menü ve hareket denetimi sınandı. Gömülü görseller, fontlar, bağlantılar ve indirilebilir ZIP doğrulandı. Fiziksel iPhone, tarayıcı çizimi ve canlı yayın doğrulanmadı.
+- Etkilenen dosyalar: `hosting/homepage.template.html`, `hosting/build_homepage.py`, `hosting/public/index.html`, `hosting/public/masal-assets/`.
+
+### 2026-11-28 · codex/design-system-catalog · Etkileşimli MagicPaper web sitesi
+
+- Hosting ana sayfasında Ragi ile hareketli gündüz/gece manzarası, üç dünyada takma ad ve arkadaş seçilen kısa masallar ve üç Originals kitabının resimli okuyucusu eklendi. Mevcut paylaşım ve davet sayfaları korundu.
+- JavaScript akış kontrolleri, kaynak bağlantıları ve 23 Originals sayfasının metin/görsel eşleşmesi doğrulandı. Tarayıcıda görsel kontrol yapılamadı. Yayın sunucusunun adresi çözümlenemedi.
+- Etkilenen dosyalar: `hosting/public/index.html`, `hosting/public/masal-assets/`.
+
+### 2026-11-28 · codex/design-system-catalog · Yeni masal kaydetme hatası
+
+- Yeni masal, kitaplık kaydı tamamlanınca yayımlanıyor. Kayıt hatasında uygulama tekrar deneme mesajı gösteriyor ve masal hakkı tüketilmiyor.
+- Başarısız kayıt ve yeniden deneme için regresyon testi eklendi. iOS cihaz hedefinde uygulama ve testler derlendi. iOS 27 simülatör çalışma zamanı mevcut olmadığından test çalıştırılmadı.
+
+### 2026-11-28 · codex/design-system-catalog · Masal silme hataları
+
+- Masal kaydı silinemediğinde kitaplık öğesi ve ilişkili dosyalar korunuyor. Profil ve hesap eşitleme akışları silme hatasını başarı olarak işaretlemiyor.
+- Kitaplıkta başarısız silme ve yeniden deneme için regresyon testi eklendi. Cihaz hedefinde uygulama ve test hedefleri derlendi. iOS 27 simülatör çalışma zamanı kullanılamadığından test çalıştırılmadı.
+
+### 2026-11-28 · codex/design-system-catalog · Xcode projesi ve gezinme durumu
+
+- Eksik Xcode proje dosyaları, erişilebilirlik yardımcısı, kapak görünümü ve çevrimdışı masal servisi Git'ten geri getirildi.
+- Çocuk ve ebeveyn gezinme yığınları doğrudan MPRouter'ı gözlemliyor. Uygulama genelindeki mevcut bildirim aktarımı diğer ekranlar için korundu.
+- iOS cihaz hedefi için imzasız Xcode derlemesi ve Swift sözdizimi kontrolü başarılı. Test paketi ve simülatör çalıştırılmadı.
+- Dosyalar: MagicPaper/ContentView.swift ve bu günlük.
+
+### 2026-11-28 · codex/design-system-catalog, commit bu kayıtla · Masal yazma ve okuma akışı incelemesi
+
+- Superpowers, Engineering, Marketing ve Marketing Psychology Kit ile kaynak kod üzerinden çapraz değerlendirme yapıldı. İlk masalda hazırlık kapağında açık okuma seçimi, gündüz kapanışında Bitir önceliği ve Kitaplık'ta okuma konumu semantiği önerildi.
+- Yalnızca bu günlük kaydı eklendi. Uygulama kodu ve tasarım varlıkları değişmedi. Derleme, test, simülatör ve kullanıcı oturumu yapılmadı.
+
+### 2026-11-27 · codex/design-system-catalog@5f60977a · Profil portreleri iPhone'a yüklendi
+
+- Beş profil portresini içeren imzalı Debug sürümü iPhone 16'ya yüklendi ve cihazda açıldı.
+- Xcode derlemesi başarılı. Beş portre derlenmiş uygulamanın varlık kataloğunda doğrulandı. Profili düzenle ekranı cihaz üzerinde ayrıca incelenmedi. Test paketi çalıştırılmadı.
+- Çalışma kopyasındaki eksik Xcode dosyaları nedeniyle geçici kopya commit'ten oluşturuldu. Bu teslimde uygulama kaynakları değişmedi.
+
+### 2026-11-27 · codex/design-system-catalog · Masal karakterlerinin profil portreleri
+
+- Profili düzenle galerisindeki beş tam boy görsel, V4 çizimleri referans alan yeni yüz ve omuz pozlarıyla güncellendi. Kart düzeni ve masal seçimindeki portreler korundu.
+- Beş görsel incelendi. 512 × 512 şeffaf PNG'ler doğrulandı ve Xcode varlık kataloğunda derlendi. Xcode proje dosyası çalışma kopyasında eksik olduğu için uygulama testi ve simülatör çalıştırılmadı.
+- Dosyalar: `MagicPaper/Assets.xcassets/CompanionPortraits/profile_character_*.imageset/character.png` ve bu günlük.
+
+### 2026-11-27 · codex/design-system-catalog · Profil düzenlemede masal karakterleri
+
+- Profili düzenle ekranına Tarçın, Kestane, Yıldız, Simit ve Böğürtlen'in V4 çizimleri, isimleri ve hayvan türleri eklendi. Galeri yalnızca mevcut profil düzenlenirken görünür. Avatar ve profil kaydetme akışları korundu.
+- Swift sözdizimi ve Xcode varlık derlemesi doğrulandı. Çalışma kopyasındaki Xcode projesi eksik olduğu için uygulama build'i, testleri ve simülatör çalıştırılmadı.
+- Dosyalar: `MagicPaper/Views/ProfileCreationView.swift`, `MagicPaper/Assets.xcassets/CompanionPortraits/` ve bu günlük.
+
 ### 2026-11-26 · codex/design-system-catalog · Çocuğun masal yolu görselleri
 
 - Beş arkadaşın uyku, macera ve öğrenme pozları ile Sürpriz kartı için 16 şeffaf PNG hazırlandı. HTML önizlemesi mevcut beş portreyi de gösteriyor.

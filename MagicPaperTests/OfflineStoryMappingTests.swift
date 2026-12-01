@@ -35,6 +35,16 @@ final class OfflineStoryMappingTests: XCTestCase {
         )
     }
 
+    func testMappingKeepsTheLanguageReportedByTheComposer() throws {
+        let child = profile()
+        let composed = try service.compose(
+            childName: child.name, ideaID: nil, companionID: nil, age: child.age, seed: "test-seed")
+        let story = OfflineStoryMapper.appStory(
+            from: composed.story, childName: child.name, childProfileID: child.id,
+            storyIdeaID: nil, catalogVersion: composed.catalogVersion, language: .english)
+        XCTAssertEqual(story.language, .english)
+    }
+
     // MARK: - Content is reachable from the app bundle
 
     /// The engine's resources ship inside the package bundle. If this fails in

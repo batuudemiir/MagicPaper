@@ -587,6 +587,14 @@ enum StoryLanguage: String, CaseIterable, Codable {
         }
     }
     
+    var narrationLanguage: String {
+        switch self {
+        case .turkish: "tr-TR"
+        case .english: "en-US"
+        default: rawValue
+        }
+    }
+
     var isRTL: Bool {
         return self == .arabic
     }

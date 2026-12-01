@@ -17,6 +17,7 @@ final class MPSleepPlayback: ObservableObject {
     @Published private(set) var page = 0
     @Published private(set) var isPlaying = true
     @Published private(set) var finished = false
+    @Published private(set) var voiceUnavailable = false
     /// Kararma ve kapanma bunu okur; `tick()` günceller.
     @Published private(set) var elapsed: TimeInterval = 0
     @Published var timer = MPSleepTimer() {
@@ -113,8 +114,17 @@ final class MPSleepPlayback: ObservableObject {
             }
             return
         }
-        speech.speak(session.pages[page],
-                     recording: session.storyID.flatMap { MPNarration.audio($0, page: session.pageIndexes[page]) })
+        let recording = session.storyID.flatMap { storyID in
+            let index = session.pageIndexes[page]
+            return MPNarration.recording(storyID, page: index) ?? MPNarration.audio(storyID, page: index)
+        }
+        speech.speak(session.pages[page], language: session.language.narrationLanguage, recording: recording)
+        voiceUnavailable = speech.voiceUnavailable
+        if voiceUnavailable {
+            isPlaying = false
+            playingSince = nil
+            publishActivity()
+        }
     }
 
     private func advance() {
@@ -148,6 +158,7 @@ final class MPSleepPlayback: ObservableObject {
 @MainActor
 protocol MPSleepSpeaking: AnyObject {
     var isPaused: Bool { get }
+    var voiceUnavailable: Bool { get }
     var onFinished: (() -> Void)? { get set }
     func speak(_ text: String, language: String, recording: URL?)
     func pause()
@@ -156,7 +167,7 @@ protocol MPSleepSpeaking: AnyObject {
 }
 
 extension MPSleepSpeaking {
-    func speak(_ text: String, recording: URL?) { speak(text, language: "tr-TR", recording: recording) }
+    var voiceUnavailable: Bool { false }
 }
 
 extension MPSpeech: MPSleepSpeaking {}

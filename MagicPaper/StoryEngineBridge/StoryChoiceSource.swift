@@ -166,16 +166,22 @@ func storyFailureDetail(_ error: Error) -> String {
 /// Why a story could not be written, as far as the parent needs to know (43).
 ///
 /// Content safety and storage failures have distinct recovery messages.
-/// Other failures share a general retry message.
+/// An unavailable story language asks the family to check the profile.
 enum StoryFailureReason: Equatable {
     case general
     case storage
     /// The safety setting ruled out every story for these choices.
     case safetySetting
+    case unsupportedStoryLanguage
 
     init(_ error: Error) {
         if error is LibraryShelf.NewStorySaveFailure {
             self = .storage
+            return
+        }
+        if let failure = error as? OfflineStoryService.Failure,
+           case .unsupportedStoryLanguage = failure {
+            self = .unsupportedStoryLanguage
             return
         }
         let detail = storyFailureDetail(error)
@@ -188,14 +194,16 @@ enum StoryFailureReason: Equatable {
                                 "clear of the topics the parent avoids", "carries a topic the parent avoids"]
 
     /// The sentence under the title. Never blames the child.
-    var message: String {
+    func message(in locale: Locale) -> String {
         switch self {
         case .general:
-            return "Bir şeyler yolunda gitmedi ama sorun sende değil. Tekrar deneyelim mi?"
+            return String(localized: "Bir şeyler yolunda gitmedi ama sorun sende değil. Tekrar deneyelim mi?", locale: locale)
         case .storage:
-            return "Masal kitaplığa kaydedilemedi. Tekrar deneyebilirsin."
+            return String(localized: "Masal kitaplığa kaydedilemedi. Tekrar deneyebilirsin.", locale: locale)
+        case .unsupportedStoryLanguage:
+            return String(localized: "Bu dilde henüz masal yazamıyoruz. Bir büyüğün profil ayarlarına bakabilir.", locale: locale)
         case .safetySetting:
-            return "Bu seçimlerle, güvenlik ayarlarına uyan bir masal bulunamadı. Başka bir masal türü deneyebilirsin; ayarlara bir büyüğün bakması da olur."
+            return String(localized: "Bu seçimlerle, güvenlik ayarlarına uyan bir masal bulunamadı. Başka bir masal türü deneyebilirsin; ayarlara bir büyüğün bakması da olur.", locale: locale)
         }
     }
 }
