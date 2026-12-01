@@ -12,7 +12,7 @@ final class P56Wave2CandidateTests: XCTestCase {
 
     private func base() throws -> P56Package {
         try P56PackageLoader.load(payload: Data(contentsOf: Self.root.appendingPathComponent(
-            "Content/Pilots/five-friends-56-runtime-v4/payload.json")), expectedSHA256: P56PinnedSource.sha256)
+            "Content/Pilots/five-friends-56-runtime-v4/payload.json")), expectedSHA256: P56PinnedSource.v4SHA256)
     }
 
     private func payload(_ version: String) throws -> Data {

@@ -209,6 +209,11 @@ Bu dosya, MagicPaper Kids demo canvas'ının hafızası. Kaynak koddaki CLAUDE.m
 
 ## Değişiklik günlüğü
 
+### 2026-12-02 · main · Dalga 2 testinin v4 özeti
+
+- Dalga 2 testleri, yerel v4 paketini v4 SHA-256 değeriyle açacak şekilde düzeltildi. Uygulama ve paket dosyaları aynı kaldı.
+- Tam Swift paket koşusunda yalnızca bu kurulumdan etkilenen üç test başarısız oldu ve beş isteğe bağlı test atlandı. Düzeltmeden sonra dört Dalga 2 testi de geçti.
+
 ### 2026-12-02 · main@273a22e8 · Birleştirilmiş Release arşivi
 
 - MagicPaper 2.0 (4) arm64 Release arşivi oluşturuldu. İmza, hata ayıklama simgeleri ve Apple ile Google giriş tanısı kodunun derlenen uygulamada bulunduğu doğrulandı.
