@@ -18,7 +18,8 @@ swift --version || echo "⚠️ swift version alınamadı"
 
 # Secrets.xcconfig kontrolü (içeriği asla log'a yazma)
 echo "🔐 Secrets.xcconfig kontrolü..."
-if [ -f "Secrets.xcconfig" ]; then
+REPO="${CI_PRIMARY_REPOSITORY_PATH:-$(cd "$(dirname "$0")/.." && pwd)}"
+if [ -f "$REPO/MagicPaper/Secrets.xcconfig" ]; then
     echo "✅ Secrets.xcconfig bulundu"
 else
     echo "⚠️ Secrets.xcconfig bulunamadı; bulut anahtarları olmadan devam ediliyor"
