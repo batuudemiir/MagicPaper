@@ -4,7 +4,7 @@
   "packageVersion": "five-friends-56-runtime-v4",
   "payloadSHA256": "c06a5dfc3f586eae5d837926cab915be6b22480c20e11e02c9ea7fd5894990d6",
   "engineBehaviorID": "offline-p56-v1",
-  "reviewID": "v4-app-art-review-2026-11-27-r1",
+  "reviewID": "v4-app-art-review-2026-12-01-r2",
   "assets": [
     {
       "assetID": "v4_bare_low_branch_r1",
@@ -9513,6 +9513,936 @@
       "pageNumber": 6,
       "assetID": "v4_leaflike_handkerchief_r1",
       "priority": 110
+    },
+    {
+      "bookID": "pilot56_book_u1_fox_v1",
+      "pageNumber": 1,
+      "assetID": "v4_fox_resting_awake_cushion_r1",
+      "priority": 150
+    },
+    {
+      "bookID": "pilot56_book_u1_fox_v1",
+      "pageNumber": 5,
+      "assetID": "v4_fox_tail_sweep_cushion_r1",
+      "priority": 150
+    },
+    {
+      "bookID": "pilot56_book_u1_fox_v1",
+      "pageNumber": 4,
+      "assetID": "v4_soft_pillow_r1",
+      "priority": 120
+    },
+    {
+      "bookID": "pilot56_book_u2_hedgehog_v1",
+      "pageNumber": 1,
+      "assetID": "v4_kestane_identity_r1",
+      "priority": 100
+    },
+    {
+      "bookID": "pilot56_book_u2_hedgehog_v1",
+      "pageNumber": 5,
+      "assetID": "v4_low_mattress_r1",
+      "priority": 150
+    },
+    {
+      "bookID": "pilot56_book_u2_cat_v1",
+      "pageNumber": 1,
+      "assetID": "v4_simit_identity_r1",
+      "priority": 100
+    },
+    {
+      "bookID": "pilot56_book_u2_cat_v1",
+      "pageNumber": 5,
+      "assetID": "v4_low_mattress_r1",
+      "priority": 150
+    },
+    {
+      "bookID": "pilot56_book_u2_bear_v1",
+      "pageNumber": 1,
+      "assetID": "v4_resting_cushion_r1",
+      "priority": 150
+    },
+    {
+      "bookID": "pilot56_book_u2_bear_v1",
+      "pageNumber": 5,
+      "assetID": "v4_low_mattress_r1",
+      "priority": 150
+    },
+    {
+      "bookID": "pilot56_book_u3_owl_v1",
+      "pageNumber": 1,
+      "assetID": "v4_yildiz_identity_r1",
+      "priority": 100
+    },
+    {
+      "bookID": "pilot56_book_u3_owl_v1",
+      "pageNumber": 7,
+      "assetID": "v4_soft_pillow_r1",
+      "priority": 150
+    },
+    {
+      "bookID": "pilot56_book_u3_cat_v1",
+      "pageNumber": 1,
+      "assetID": "v4_resting_cushion_r1",
+      "priority": 150
+    },
+    {
+      "bookID": "pilot56_book_u3_cat_v1",
+      "pageNumber": 7,
+      "assetID": "v4_soft_pillow_r1",
+      "priority": 150
+    },
+    {
+      "bookID": "pilot56_book_u1_fox_event03_v1",
+      "pageNumber": 1,
+      "assetID": "v4_fox_resting_awake_cushion_r1",
+      "priority": 150
+    },
+    {
+      "bookID": "pilot56_book_u1_fox_event03_v1",
+      "pageNumber": 4,
+      "assetID": "v4_blanket_flat_r1",
+      "priority": 150
+    },
+    {
+      "bookID": "pilot56_book_u1_fox_event03_v1",
+      "pageNumber": 8,
+      "assetID": "v4_blanket_flat_r1",
+      "priority": 120
+    },
+    {
+      "bookID": "pilot56_book_u1_owl_event02_v1",
+      "pageNumber": 1,
+      "assetID": "v4_yildiz_identity_r1",
+      "priority": 100
+    },
+    {
+      "bookID": "pilot56_book_u1_owl_event03_v1",
+      "pageNumber": 1,
+      "assetID": "v4_yildiz_identity_r1",
+      "priority": 100
+    },
+    {
+      "bookID": "pilot56_book_u1_owl_event03_v1",
+      "pageNumber": 4,
+      "assetID": "v4_blanket_flat_r1",
+      "priority": 150
+    },
+    {
+      "bookID": "pilot56_book_u1_owl_event03_v1",
+      "pageNumber": 8,
+      "assetID": "v4_blanket_flat_r1",
+      "priority": 120
+    },
+    {
+      "bookID": "pilot56_book_u1_bear_event02_v1",
+      "pageNumber": 1,
+      "assetID": "v4_burgundy_bag_on_hook_r1",
+      "priority": 150
+    },
+    {
+      "bookID": "pilot56_book_u1_bear_event03_v1",
+      "pageNumber": 1,
+      "assetID": "v4_low_mattress_r1",
+      "priority": 150
+    },
+    {
+      "bookID": "pilot56_book_u1_bear_event03_v1",
+      "pageNumber": 4,
+      "assetID": "v4_blanket_flat_r1",
+      "priority": 150
+    },
+    {
+      "bookID": "pilot56_book_u1_bear_event03_v1",
+      "pageNumber": 7,
+      "assetID": "v4_burgundy_bag_on_hook_r1",
+      "priority": 150
+    },
+    {
+      "bookID": "pilot56_book_u2_hedgehog_event03_v1",
+      "pageNumber": 1,
+      "assetID": "v4_kestane_identity_r1",
+      "priority": 100
+    },
+    {
+      "bookID": "pilot56_book_u2_hedgehog_event03_v1",
+      "pageNumber": 4,
+      "assetID": "v4_resting_cushion_r1",
+      "priority": 150
+    },
+    {
+      "bookID": "pilot56_book_u2_cat_event03_v1",
+      "pageNumber": 1,
+      "assetID": "v4_resting_cushion_r1",
+      "priority": 150
+    },
+    {
+      "bookID": "pilot56_book_u2_cat_event03_v1",
+      "pageNumber": 7,
+      "assetID": "v4_blanket_flat_r1",
+      "priority": 150
+    },
+    {
+      "bookID": "pilot56_book_u2_bear_event02_v1",
+      "pageNumber": 2,
+      "assetID": "v4_blanket_folded_edge_r1",
+      "priority": 150
+    },
+    {
+      "bookID": "pilot56_book_u2_bear_event02_v1",
+      "pageNumber": 1,
+      "assetID": "v4_burgundy_bag_on_hook_r1",
+      "priority": 120
+    },
+    {
+      "bookID": "pilot56_book_u2_bear_event02_v1",
+      "pageNumber": 4,
+      "assetID": "v4_blanket_flat_r1",
+      "priority": 150
+    },
+    {
+      "bookID": "pilot56_book_u2_bear_event03_v1",
+      "pageNumber": 1,
+      "assetID": "v4_bogurtlen_identity_r1",
+      "priority": 100
+    },
+    {
+      "bookID": "pilot56_book_u2_bear_event03_v1",
+      "pageNumber": 4,
+      "assetID": "v4_resting_cushion_r1",
+      "priority": 150
+    },
+    {
+      "bookID": "pilot56_book_u3_fox_event02_v1",
+      "pageNumber": 1,
+      "assetID": "v4_fox_resting_awake_cushion_r1",
+      "priority": 150
+    },
+    {
+      "bookID": "pilot56_book_u3_fox_event02_v1",
+      "pageNumber": 4,
+      "assetID": "v4_fox_tail_sweep_cushion_r1",
+      "priority": 150
+    },
+    {
+      "bookID": "pilot56_book_u3_fox_event03_v1",
+      "pageNumber": 1,
+      "assetID": "v4_fox_resting_awake_cushion_r1",
+      "priority": 150
+    },
+    {
+      "bookID": "pilot56_book_u3_hedgehog_event02_v1",
+      "pageNumber": 1,
+      "assetID": "v4_resting_cushion_r1",
+      "priority": 150
+    },
+    {
+      "bookID": "pilot56_book_u3_hedgehog_event03_v1",
+      "pageNumber": 1,
+      "assetID": "v4_resting_cushion_r1",
+      "priority": 150
+    },
+    {
+      "bookID": "pilot56_book_u3_owl_event02_v1",
+      "pageNumber": 1,
+      "assetID": "v4_yildiz_identity_r1",
+      "priority": 100
+    },
+    {
+      "bookID": "pilot56_book_u3_owl_event03_v1",
+      "pageNumber": 1,
+      "assetID": "v4_yildiz_identity_r1",
+      "priority": 100
+    },
+    {
+      "bookID": "pilot56_book_u3_cat_event02_v1",
+      "pageNumber": 1,
+      "assetID": "v4_resting_cushion_r1",
+      "priority": 150
+    },
+    {
+      "bookID": "pilot56_book_u3_cat_event02_v1",
+      "pageNumber": 6,
+      "assetID": "v4_soft_pillow_r1",
+      "priority": 150
+    },
+    {
+      "bookID": "pilot56_book_u3_cat_event03_v1",
+      "pageNumber": 1,
+      "assetID": "v4_resting_cushion_r1",
+      "priority": 150
+    },
+    {
+      "bookID": "pilot56_book_l1_owl_v1",
+      "pageNumber": 2,
+      "assetID": "v4_bare_low_branch_r1",
+      "priority": 150
+    },
+    {
+      "bookID": "pilot56_book_l1_owl_v1",
+      "pageNumber": 4,
+      "assetID": "v4_tree_trunk_soil_r1",
+      "priority": 150
+    },
+    {
+      "bookID": "pilot56_book_l1_owl_v1",
+      "pageNumber": 8,
+      "assetID": "v4_dry_leaf_r1",
+      "priority": 150
+    },
+    {
+      "bookID": "pilot56_book_l1_cat_v1",
+      "pageNumber": 2,
+      "assetID": "v4_bare_low_branch_r1",
+      "priority": 150
+    },
+    {
+      "bookID": "pilot56_book_l1_cat_v1",
+      "pageNumber": 4,
+      "assetID": "v4_tree_trunk_soil_r1",
+      "priority": 150
+    },
+    {
+      "bookID": "pilot56_book_l1_cat_v1",
+      "pageNumber": 8,
+      "assetID": "v4_dry_leaf_r1",
+      "priority": 150
+    },
+    {
+      "bookID": "pilot56_book_l2_owl_v1",
+      "pageNumber": 1,
+      "assetID": "v4_yildiz_identity_r1",
+      "priority": 100
+    },
+    {
+      "bookID": "pilot56_book_l3_hedgehog_v1",
+      "pageNumber": 1,
+      "assetID": "v4_leaf_round_drop_r1",
+      "priority": 150
+    },
+    {
+      "bookID": "pilot56_book_l3_hedgehog_v1",
+      "pageNumber": 5,
+      "assetID": "v4_leaf_elongated_drop_r1",
+      "priority": 150
+    },
+    {
+      "bookID": "pilot56_book_l3_hedgehog_v1",
+      "pageNumber": 8,
+      "assetID": "v4_green_leaf_r1",
+      "priority": 150
+    },
+    {
+      "bookID": "pilot56_book_l3_cat_v1",
+      "pageNumber": 1,
+      "assetID": "v4_leaf_round_drop_r1",
+      "priority": 150
+    },
+    {
+      "bookID": "pilot56_book_l3_cat_v1",
+      "pageNumber": 5,
+      "assetID": "v4_leaf_elongated_drop_r1",
+      "priority": 150
+    },
+    {
+      "bookID": "pilot56_book_l3_cat_v1",
+      "pageNumber": 8,
+      "assetID": "v4_green_leaf_r1",
+      "priority": 150
+    },
+    {
+      "bookID": "pilot56_book_l3_bear_v1",
+      "pageNumber": 1,
+      "assetID": "v4_leaf_round_drop_r1",
+      "priority": 150
+    },
+    {
+      "bookID": "pilot56_book_l3_bear_v1",
+      "pageNumber": 5,
+      "assetID": "v4_leaf_elongated_drop_r1",
+      "priority": 150
+    },
+    {
+      "bookID": "pilot56_book_l3_bear_v1",
+      "pageNumber": 8,
+      "assetID": "v4_green_leaf_r1",
+      "priority": 150
+    },
+    {
+      "bookID": "pilot56_book_l3_bear_v1",
+      "pageNumber": 3,
+      "assetID": "v4_blackberry_fruit_r1",
+      "priority": 120
+    },
+    {
+      "bookID": "pilot56_book_l1_fox_event03_v1",
+      "pageNumber": 1,
+      "assetID": "v4_tarcin_identity_r1",
+      "priority": 100
+    },
+    {
+      "bookID": "pilot56_book_l1_fox_event03_v1",
+      "pageNumber": 5,
+      "assetID": "v4_leaf_branch_contact_r1",
+      "priority": 150
+    },
+    {
+      "bookID": "pilot56_book_l1_owl_event03_v1",
+      "pageNumber": 1,
+      "assetID": "v4_yildiz_identity_r1",
+      "priority": 100
+    },
+    {
+      "bookID": "pilot56_book_l1_owl_event03_v1",
+      "pageNumber": 5,
+      "assetID": "v4_leaf_branch_contact_r1",
+      "priority": 150
+    },
+    {
+      "bookID": "pilot56_book_l1_cat_event03_v1",
+      "pageNumber": 1,
+      "assetID": "v4_simit_identity_r1",
+      "priority": 100
+    },
+    {
+      "bookID": "pilot56_book_l1_cat_event03_v1",
+      "pageNumber": 5,
+      "assetID": "v4_leaf_branch_contact_r1",
+      "priority": 150
+    },
+    {
+      "bookID": "pilot56_book_l2_hedgehog_event03_v1",
+      "pageNumber": 1,
+      "assetID": "v4_kestane_identity_r1",
+      "priority": 100
+    },
+    {
+      "bookID": "pilot56_book_l2_owl_event03_v1",
+      "pageNumber": 1,
+      "assetID": "v4_yildiz_identity_r1",
+      "priority": 100
+    },
+    {
+      "bookID": "pilot56_book_l2_bear_event03_v1",
+      "pageNumber": 1,
+      "assetID": "v4_bogurtlen_identity_r1",
+      "priority": 100
+    },
+    {
+      "bookID": "pilot56_book_l2_bear_event03_v1",
+      "pageNumber": 8,
+      "assetID": "v4_blackberry_fruit_r1",
+      "priority": 150
+    },
+    {
+      "bookID": "pilot56_book_l2_owl_event02_v1",
+      "pageNumber": 1,
+      "assetID": "v4_occluded_leaf_overview_r1",
+      "priority": 150
+    },
+    {
+      "bookID": "pilot56_book_l2_owl_event02_v1",
+      "pageNumber": 5,
+      "assetID": "v4_occluded_leaf_vein_gap_r1",
+      "priority": 150
+    },
+    {
+      "bookID": "pilot56_book_l3_fox_event02_v1",
+      "pageNumber": 5,
+      "assetID": "v4_leaf_round_drop_r1",
+      "priority": 150
+    },
+    {
+      "bookID": "pilot56_book_l3_fox_event02_v1",
+      "pageNumber": 7,
+      "assetID": "v4_green_leaf_r1",
+      "priority": 150
+    },
+    {
+      "bookID": "pilot56_book_l3_hedgehog_event02_v1",
+      "pageNumber": 2,
+      "assetID": "v4_kestane_identity_r1",
+      "priority": 100
+    },
+    {
+      "bookID": "pilot56_book_l3_hedgehog_event02_v1",
+      "pageNumber": 5,
+      "assetID": "v4_leaf_round_drop_r1",
+      "priority": 150
+    },
+    {
+      "bookID": "pilot56_book_l3_hedgehog_event02_v1",
+      "pageNumber": 7,
+      "assetID": "v4_green_leaf_r1",
+      "priority": 150
+    },
+    {
+      "bookID": "pilot56_book_l3_cat_event02_v1",
+      "pageNumber": 1,
+      "assetID": "v4_simit_identity_r1",
+      "priority": 100
+    },
+    {
+      "bookID": "pilot56_book_l3_cat_event02_v1",
+      "pageNumber": 5,
+      "assetID": "v4_leaf_round_drop_r1",
+      "priority": 150
+    },
+    {
+      "bookID": "pilot56_book_l3_cat_event02_v1",
+      "pageNumber": 7,
+      "assetID": "v4_green_leaf_r1",
+      "priority": 150
+    },
+    {
+      "bookID": "pilot56_book_l3_bear_event02_v1",
+      "pageNumber": 1,
+      "assetID": "v4_bogurtlen_identity_r1",
+      "priority": 100
+    },
+    {
+      "bookID": "pilot56_book_l3_bear_event02_v1",
+      "pageNumber": 5,
+      "assetID": "v4_leaf_round_drop_r1",
+      "priority": 150
+    },
+    {
+      "bookID": "pilot56_book_l3_bear_event02_v1",
+      "pageNumber": 7,
+      "assetID": "v4_green_leaf_r1",
+      "priority": 150
+    },
+    {
+      "bookID": "pilot56_book_l3_bear_event02_v1",
+      "pageNumber": 3,
+      "assetID": "v4_blackberry_fruit_r1",
+      "priority": 120
+    },
+    {
+      "bookID": "pilot56_book_l3_fox_event03_v1",
+      "pageNumber": 6,
+      "assetID": "v4_leaf_round_drop_r1",
+      "priority": 150
+    },
+    {
+      "bookID": "pilot56_book_l3_hedgehog_event03_v1",
+      "pageNumber": 2,
+      "assetID": "v4_kestane_identity_r1",
+      "priority": 100
+    },
+    {
+      "bookID": "pilot56_book_l3_hedgehog_event03_v1",
+      "pageNumber": 6,
+      "assetID": "v4_leaf_round_drop_r1",
+      "priority": 150
+    },
+    {
+      "bookID": "pilot56_book_l3_cat_event03_v1",
+      "pageNumber": 6,
+      "assetID": "v4_leaf_round_drop_r1",
+      "priority": 150
+    },
+    {
+      "bookID": "pilot56_book_l3_bear_event03_v1",
+      "pageNumber": 1,
+      "assetID": "v4_bogurtlen_identity_r1",
+      "priority": 100
+    },
+    {
+      "bookID": "pilot56_book_l3_bear_event03_v1",
+      "pageNumber": 6,
+      "assetID": "v4_leaf_round_drop_r1",
+      "priority": 150
+    },
+    {
+      "bookID": "pilot56_book_a1_fox_v1",
+      "pageNumber": 1,
+      "assetID": "v4_clearing_shadow_threshold_r1",
+      "priority": 150
+    },
+    {
+      "bookID": "pilot56_book_a1_fox_v1",
+      "pageNumber": 4,
+      "assetID": "v4_round_stopping_stone_r1",
+      "priority": 150
+    },
+    {
+      "bookID": "pilot56_book_a1_fox_v1",
+      "pageNumber": 7,
+      "assetID": "v4_tree_trunk_soil_r1",
+      "priority": 150
+    },
+    {
+      "bookID": "pilot56_book_a1_hedgehog_v1",
+      "pageNumber": 1,
+      "assetID": "v4_clearing_shadow_threshold_r1",
+      "priority": 150
+    },
+    {
+      "bookID": "pilot56_book_a1_hedgehog_v1",
+      "pageNumber": 4,
+      "assetID": "v4_round_stopping_stone_r1",
+      "priority": 150
+    },
+    {
+      "bookID": "pilot56_book_a1_hedgehog_v1",
+      "pageNumber": 7,
+      "assetID": "v4_tree_trunk_soil_r1",
+      "priority": 150
+    },
+    {
+      "bookID": "pilot56_book_a1_cat_v1",
+      "pageNumber": 1,
+      "assetID": "v4_clearing_shadow_threshold_r1",
+      "priority": 150
+    },
+    {
+      "bookID": "pilot56_book_a1_cat_v1",
+      "pageNumber": 4,
+      "assetID": "v4_round_stopping_stone_r1",
+      "priority": 150
+    },
+    {
+      "bookID": "pilot56_book_a1_cat_v1",
+      "pageNumber": 7,
+      "assetID": "v4_tree_trunk_soil_r1",
+      "priority": 150
+    },
+    {
+      "bookID": "pilot56_book_a1_fox_event03_v1",
+      "pageNumber": 1,
+      "assetID": "v4_tarcin_identity_r1",
+      "priority": 100
+    },
+    {
+      "bookID": "pilot56_book_a1_fox_event03_v1",
+      "pageNumber": 7,
+      "assetID": "v4_tree_trunk_soil_r1",
+      "priority": 150
+    },
+    {
+      "bookID": "pilot56_book_a1_hedgehog_event03_v1",
+      "pageNumber": 1,
+      "assetID": "v4_kestane_identity_r1",
+      "priority": 100
+    },
+    {
+      "bookID": "pilot56_book_a1_hedgehog_event03_v1",
+      "pageNumber": 7,
+      "assetID": "v4_tree_trunk_soil_r1",
+      "priority": 150
+    },
+    {
+      "bookID": "pilot56_book_a1_cat_event03_v1",
+      "pageNumber": 1,
+      "assetID": "v4_simit_identity_r1",
+      "priority": 100
+    },
+    {
+      "bookID": "pilot56_book_a1_cat_event03_v1",
+      "pageNumber": 7,
+      "assetID": "v4_tree_trunk_soil_r1",
+      "priority": 150
+    },
+    {
+      "bookID": "pilot56_book_a2_fox_v1",
+      "pageNumber": 1,
+      "assetID": "v4_marker_parts_separate_reversed_r1",
+      "priority": 150
+    },
+    {
+      "bookID": "pilot56_book_a2_fox_v1",
+      "pageNumber": 7,
+      "assetID": "v4_marker_parts_completed_arrow_r1",
+      "priority": 150
+    },
+    {
+      "bookID": "pilot56_book_a2_owl_v1",
+      "pageNumber": 7,
+      "assetID": "v4_marker_parts_completed_arrow_r1",
+      "priority": 150
+    },
+    {
+      "bookID": "pilot56_book_a2_bear_v1",
+      "pageNumber": 3,
+      "assetID": "v4_bogurtlen_identity_r1",
+      "priority": 100
+    },
+    {
+      "bookID": "pilot56_book_a2_bear_v1",
+      "pageNumber": 7,
+      "assetID": "v4_marker_parts_completed_arrow_r1",
+      "priority": 150
+    },
+    {
+      "bookID": "pilot56_book_a2_fox_event02_v1",
+      "pageNumber": 1,
+      "assetID": "v4_marker_parts_separate_reversed_r1",
+      "priority": 150
+    },
+    {
+      "bookID": "pilot56_book_a2_fox_event02_v1",
+      "pageNumber": 7,
+      "assetID": "v4_marker_parts_completed_arrow_r1",
+      "priority": 150
+    },
+    {
+      "bookID": "pilot56_book_a2_fox_event03_v1",
+      "pageNumber": 1,
+      "assetID": "v4_tarcin_identity_r1",
+      "priority": 100
+    },
+    {
+      "bookID": "pilot56_book_a2_owl_event03_v1",
+      "pageNumber": 1,
+      "assetID": "v4_yildiz_identity_r1",
+      "priority": 100
+    },
+    {
+      "bookID": "pilot56_book_a2_bear_event03_v1",
+      "pageNumber": 1,
+      "assetID": "v4_bogurtlen_identity_r1",
+      "priority": 100
+    },
+    {
+      "bookID": "pilot56_book_a3_owl_v1",
+      "pageNumber": 1,
+      "assetID": "v4_yildiz_identity_r1",
+      "priority": 100
+    },
+    {
+      "bookID": "pilot56_book_a3_owl_v1",
+      "pageNumber": 5,
+      "assetID": "v4_forked_root_r1",
+      "priority": 150
+    },
+    {
+      "bookID": "pilot56_book_a3_owl_v1",
+      "pageNumber": 6,
+      "assetID": "v4_leaflike_handkerchief_r1",
+      "priority": 120
+    },
+    {
+      "bookID": "pilot56_book_a3_owl_v1",
+      "pageNumber": 7,
+      "assetID": "v4_leaflike_handkerchief_r1",
+      "priority": 150
+    },
+    {
+      "bookID": "pilot56_book_a3_cat_v1",
+      "pageNumber": 1,
+      "assetID": "v4_simit_identity_r1",
+      "priority": 100
+    },
+    {
+      "bookID": "pilot56_book_a3_cat_v1",
+      "pageNumber": 5,
+      "assetID": "v4_forked_root_r1",
+      "priority": 150
+    },
+    {
+      "bookID": "pilot56_book_a3_cat_v1",
+      "pageNumber": 6,
+      "assetID": "v4_leaflike_handkerchief_r1",
+      "priority": 120
+    },
+    {
+      "bookID": "pilot56_book_a3_cat_v1",
+      "pageNumber": 7,
+      "assetID": "v4_leaflike_handkerchief_r1",
+      "priority": 150
+    },
+    {
+      "bookID": "pilot56_book_a3_hedgehog_event02_v1",
+      "pageNumber": 1,
+      "assetID": "v4_kestane_identity_r1",
+      "priority": 100
+    },
+    {
+      "bookID": "pilot56_book_a3_hedgehog_event02_v1",
+      "pageNumber": 5,
+      "assetID": "v4_forked_root_r1",
+      "priority": 150
+    },
+    {
+      "bookID": "pilot56_book_a3_hedgehog_event02_v1",
+      "pageNumber": 6,
+      "assetID": "v4_leaflike_handkerchief_r1",
+      "priority": 120
+    },
+    {
+      "bookID": "pilot56_book_a3_hedgehog_event02_v1",
+      "pageNumber": 7,
+      "assetID": "v4_leaflike_handkerchief_r1",
+      "priority": 150
+    },
+    {
+      "bookID": "pilot56_book_a3_owl_event02_v1",
+      "pageNumber": 1,
+      "assetID": "v4_yildiz_identity_r1",
+      "priority": 100
+    },
+    {
+      "bookID": "pilot56_book_a3_owl_event02_v1",
+      "pageNumber": 5,
+      "assetID": "v4_forked_root_r1",
+      "priority": 150
+    },
+    {
+      "bookID": "pilot56_book_a3_owl_event02_v1",
+      "pageNumber": 6,
+      "assetID": "v4_leaflike_handkerchief_r1",
+      "priority": 120
+    },
+    {
+      "bookID": "pilot56_book_a3_owl_event02_v1",
+      "pageNumber": 7,
+      "assetID": "v4_leaflike_handkerchief_r1",
+      "priority": 150
+    },
+    {
+      "bookID": "pilot56_book_a3_cat_event02_v1",
+      "pageNumber": 1,
+      "assetID": "v4_simit_identity_r1",
+      "priority": 100
+    },
+    {
+      "bookID": "pilot56_book_a3_cat_event02_v1",
+      "pageNumber": 5,
+      "assetID": "v4_forked_root_r1",
+      "priority": 150
+    },
+    {
+      "bookID": "pilot56_book_a3_cat_event02_v1",
+      "pageNumber": 6,
+      "assetID": "v4_leaflike_handkerchief_r1",
+      "priority": 120
+    },
+    {
+      "bookID": "pilot56_book_a3_cat_event02_v1",
+      "pageNumber": 7,
+      "assetID": "v4_leaflike_handkerchief_r1",
+      "priority": 150
+    },
+    {
+      "bookID": "pilot56_book_a3_bear_event02_v1",
+      "pageNumber": 1,
+      "assetID": "v4_bogurtlen_identity_r1",
+      "priority": 100
+    },
+    {
+      "bookID": "pilot56_book_a3_bear_event02_v1",
+      "pageNumber": 5,
+      "assetID": "v4_forked_root_r1",
+      "priority": 150
+    },
+    {
+      "bookID": "pilot56_book_a3_bear_event02_v1",
+      "pageNumber": 6,
+      "assetID": "v4_leaflike_handkerchief_r1",
+      "priority": 120
+    },
+    {
+      "bookID": "pilot56_book_a3_bear_event02_v1",
+      "pageNumber": 7,
+      "assetID": "v4_leaflike_handkerchief_r1",
+      "priority": 150
+    },
+    {
+      "bookID": "pilot56_book_a3_hedgehog_event03_v1",
+      "pageNumber": 1,
+      "assetID": "v4_kestane_identity_r1",
+      "priority": 100
+    },
+    {
+      "bookID": "pilot56_book_a3_hedgehog_event03_v1",
+      "pageNumber": 5,
+      "assetID": "v4_forked_root_r1",
+      "priority": 150
+    },
+    {
+      "bookID": "pilot56_book_a3_hedgehog_event03_v1",
+      "pageNumber": 6,
+      "assetID": "v4_leaflike_handkerchief_r1",
+      "priority": 120
+    },
+    {
+      "bookID": "pilot56_book_a3_hedgehog_event03_v1",
+      "pageNumber": 7,
+      "assetID": "v4_leaflike_handkerchief_r1",
+      "priority": 150
+    },
+    {
+      "bookID": "pilot56_book_a3_owl_event03_v1",
+      "pageNumber": 1,
+      "assetID": "v4_yildiz_identity_r1",
+      "priority": 100
+    },
+    {
+      "bookID": "pilot56_book_a3_owl_event03_v1",
+      "pageNumber": 5,
+      "assetID": "v4_forked_root_r1",
+      "priority": 150
+    },
+    {
+      "bookID": "pilot56_book_a3_owl_event03_v1",
+      "pageNumber": 6,
+      "assetID": "v4_leaflike_handkerchief_r1",
+      "priority": 120
+    },
+    {
+      "bookID": "pilot56_book_a3_owl_event03_v1",
+      "pageNumber": 7,
+      "assetID": "v4_leaflike_handkerchief_r1",
+      "priority": 150
+    },
+    {
+      "bookID": "pilot56_book_a3_cat_event03_v1",
+      "pageNumber": 1,
+      "assetID": "v4_simit_identity_r1",
+      "priority": 100
+    },
+    {
+      "bookID": "pilot56_book_a3_cat_event03_v1",
+      "pageNumber": 5,
+      "assetID": "v4_forked_root_r1",
+      "priority": 150
+    },
+    {
+      "bookID": "pilot56_book_a3_cat_event03_v1",
+      "pageNumber": 6,
+      "assetID": "v4_leaflike_handkerchief_r1",
+      "priority": 120
+    },
+    {
+      "bookID": "pilot56_book_a3_cat_event03_v1",
+      "pageNumber": 7,
+      "assetID": "v4_leaflike_handkerchief_r1",
+      "priority": 150
+    },
+    {
+      "bookID": "pilot56_book_a3_bear_event03_v1",
+      "pageNumber": 1,
+      "assetID": "v4_bogurtlen_identity_r1",
+      "priority": 100
+    },
+    {
+      "bookID": "pilot56_book_a3_bear_event03_v1",
+      "pageNumber": 5,
+      "assetID": "v4_forked_root_r1",
+      "priority": 150
+    },
+    {
+      "bookID": "pilot56_book_a3_bear_event03_v1",
+      "pageNumber": 6,
+      "assetID": "v4_leaflike_handkerchief_r1",
+      "priority": 120
+    },
+    {
+      "bookID": "pilot56_book_a3_bear_event03_v1",
+      "pageNumber": 7,
+      "assetID": "v4_leaflike_handkerchief_r1",
+      "priority": 150
     }
   ]
 }
