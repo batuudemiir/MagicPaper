@@ -77,6 +77,18 @@ final class P56StoryArtPolicyTests: XCTestCase {
         XCTAssertTrue(bound.pages.compactMap(\.art).allSatisfy { $0.isBundledSpot && $0.catalogVersion == policy.packageVersion })
     }
 
+    /// Çocuk güvenliği düzeltmesi alan kitapta (a3_bear_v1 s8) sayfa artık
+    /// v4 ile aynı değil; v4 çizimi o kitaba v5'te bağlanmaz, v4'te bağlanır.
+    func testCorrectedReleaseBookGetsNoV4Art() throws {
+        let policy = try policy()
+        let bookID = "pilot56_book_a3_bear_v1"
+        XCTAssertTrue(policy.rules.contains { $0.bookID == bookID })
+        let pilot = try composed(bookID: bookID)
+        XCTAssertFalse(P56StoryArtBinder.bind(bare(pilot), composed: pilot, policy: policy).pages.compactMap(\.art).isEmpty)
+        let release = try composed(bookID: bookID, release: true)
+        XCTAssertTrue(P56StoryArtBinder.bind(bare(release), composed: release, policy: policy).pages.allSatisfy { $0.art == nil })
+    }
+
     func testPayloadBookIdentityAndFullPageSourceMutationFailClosed() throws {
         let policy = try policy()
         let original = try composed(bookID: XCTUnwrap(policy.rules.first?.bookID))

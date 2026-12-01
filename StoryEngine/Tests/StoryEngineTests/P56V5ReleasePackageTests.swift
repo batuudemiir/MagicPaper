@@ -36,19 +36,56 @@ final class P56V5ReleasePackageTests: XCTestCase {
         XCTAssertNotNil(package.safetyReview)
     }
 
-    func testV5IsV4WithOnlyTheReleaseHeaderChanged() throws {
+    private struct Correction: Decodable { let bookID: String; let page: Int; let before: String; let after: String }
+    private struct Corrections: Decodable { let corrections: [Correction] }
+
+    /// v5 = v4 + yayın başlığı + çocuk güvenliği okumasının dört sayfa
+    /// düzeltmesi (1 Aralık 2026). Başka hiçbir kitap ya da sayfa değişmez.
+    func testV5IsV4WithOnlyTheReleaseHeaderAndApprovedPageFixes() throws {
         let v5 = try payload("v5"), v4 = try payload("v4")
         XCTAssertEqual(P56Digest.sha256(v4), P56PinnedSource.v4SHA256)
-        let reverted = String(decoding: v5, as: UTF8.self)
-            .replacingOccurrences(of: "  \"productionEnabled\": true,\n", with: "  \"productionEnabled\": false,\n")
-            .replacingOccurrences(of: "  \"packageVersion\": \"five-friends-56-runtime-v5\",\n",
-                                  with: "  \"packageVersion\": \"five-friends-56-runtime-v4\",\n")
-        XCTAssertEqual(P56Digest.sha256(Data(reverted.utf8)), P56PinnedSource.v4SHA256,
-                       "v5 = v4 + iki satır; kitaplar, korpus ve güvenlik incelemesi aynı")
+        let fixes = try JSONDecoder().decode(Corrections.self, from: Data(contentsOf: root.appendingPathComponent(
+            "Content/Pilots/five-friends-56-runtime-v5/text-corrections.json"))).corrections
+        XCTAssertEqual(fixes.count, 4)
         let release = try P56PackageLoader.load(payload: v5, expectedSHA256: P56PinnedSource.sha256)
         let pilot = try P56PackageLoader.load(payload: v4, expectedSHA256: P56PinnedSource.v4SHA256)
         XCTAssertFalse(pilot.productionEnabled)
-        XCTAssertEqual(release.books, pilot.books)
+        XCTAssertEqual(release.books.map(\.id), pilot.books.map(\.id))
+        let fixed = Set(fixes.map { "\($0.bookID)#\($0.page)" })
+        for (new, old) in zip(release.books, pilot.books) {
+            XCTAssertEqual(new.titleTemplate, old.titleTemplate)
+            for (newPage, oldPage) in zip(new.pages, old.pages) {
+                if let fix = fixes.first(where: { $0.bookID == new.id && $0.page == newPage.number }) {
+                    XCTAssertEqual(oldPage.parentText, fix.before)
+                    XCTAssertEqual(newPage.parentText, fix.after)
+                    XCTAssertEqual(newPage.templateID, oldPage.templateID)
+                    XCTAssertNotEqual(newPage.templateSHA256, oldPage.templateSHA256)
+                } else {
+                    XCTAssertEqual(newPage, oldPage, "\(new.id) s\(newPage.number) değişmemeli")
+                }
+            }
+            if !fixed.contains(where: { $0.hasPrefix(new.id + "#") }) { XCTAssertEqual(new, old) }
+        }
+        let texts = release.books.flatMap(\.pages).map(\.parentText).joined(separator: "\n")
+        for banned in ["Birini Deniz’e uzattı", "biri Deniz’e.", "Deniz’in avucuna koydu", "Tarçın de oradaydı"] {
+            XCTAssertFalse(texts.contains(banned), banned)
+        }
+    }
+
+    /// Düzeltilen sayfa adı taşımıyorsa kanıtın atfı önceki sayfaya geçer;
+    /// birleştirme her düzeltilen kitapta çocuğun adını doğru işler.
+    func testCorrectedBooksComposeForAnyName() throws {
+        let package = try P56PackageLoader.load(payload: payload("v5"), expectedSHA256: P56PinnedSource.sha256)
+        for id in ["pilot56_book_a2_fox_event03_v1", "pilot56_book_a2_bear_v1",
+                   "pilot56_book_a3_bear_v1", "pilot56_book_a3_bear_event03_v1"] {
+            let book = try XCTUnwrap(package.books.first { $0.id == id })
+            let story = try P56StoryComposer(package: package).compose(P56Request(
+                childID: "v5-fix", name: "İrem", age: 5, seed: 3, mode: book.mode,
+                companionID: book.companionID, forcedStructure: book.structureID,
+                recentBookIDs: package.books.filter { $0.id != id }.map(\.id)))
+            XCTAssertEqual(story.bookID, id)
+            XCTAssertFalse(story.pages.contains { $0.text.contains("Deniz") })
+        }
     }
 
     func testOnlyTheReleaseNameMayCarryProductionEnabled() throws {
