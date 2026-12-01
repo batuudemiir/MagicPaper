@@ -1,0 +1,1557 @@
+{
+  "reviewID": "v4-app-art-review-2026-12-01-r2",
+  "policySHA256": "7762dccf67db7f06910c5022f83111be58eed1381417262ccb2b061c0f769d42",
+  "rulesAdded": 155,
+  "notes": [
+    {
+      "bookID": "pilot56_book_u1_fox_v1",
+      "pageNumber": 1,
+      "assetID": "v4_fox_resting_awake_cushion_r1",
+      "priority": 150,
+      "templateID": "p56_runtime_p56_v4_pilot56_book_u1_fox_v1_p01",
+      "templateSHA256": "ef043e9ec30ae40743a2847238576a93db690f5da2af089e7ee8264446fda77e",
+      "pageText": "Orman Kıyısındaki Oda’da perdeler çekilmişti. {{child.name}} yorganın ucunu açtı. Tarçın minderine kıvrıldı. Turkuaz boyunluğu yumuşak akşam ışığında usulca parladı.",
+      "review": "Tarçın minderine kıvrılmış, boyunluğu parlıyor; uyanık, perdeyi dinlemeye hazır."
+    },
+    {
+      "bookID": "pilot56_book_u1_fox_v1",
+      "pageNumber": 5,
+      "assetID": "v4_fox_tail_sweep_cushion_r1",
+      "priority": 150,
+      "templateID": "p56_runtime_p56_v4_pilot56_book_u1_fox_v1_p05",
+      "templateSHA256": "01a6e33d9969d4c09c34238a83a9a0a2f36bd49c0fa820eeac0935bccfc93140",
+      "pageText": "Perde bir kez daha fış etti. Tarçın bu kez burnunu kıpırdatmadı, yalnız kulaklarıyla dinledi. \"Haklısın, bu sesin kokusu yokmuş,\" diye fısıldadı. {{child.name}}'in yüzüne bir gülümseme yayıldı. Tarçın da kuyruğunu salladı.",
+      "review": "Yalnız kulaklarıyla dinler, minderinde kuyruğunu sallar."
+    },
+    {
+      "bookID": "pilot56_book_u1_fox_v1",
+      "pageNumber": 4,
+      "assetID": "v4_soft_pillow_r1",
+      "priority": 120,
+      "templateID": "p56_runtime_p56_v4_pilot56_book_u1_fox_v1_p04",
+      "templateSHA256": "95b92d9bc34c6d3aad097bf7dc279786267b9579cee7302bf5e5ac87548be07a",
+      "pageText": "{{child.name}} başını yastığa koydu. Kendi nefesinin örtüye değen sesini duydu. \"Bu da benim sesim,\" diye fısıldadı. Tarçın da kendi sesini dinler gibi durdu.",
+      "review": "Çocuk başını yastığa koyar; yalnız yastık nesnesi, çocuk çizilmez."
+    },
+    {
+      "bookID": "pilot56_book_u2_hedgehog_v1",
+      "pageNumber": 1,
+      "assetID": "v4_kestane_identity_r1",
+      "priority": 100,
+      "templateID": "p56_runtime_p56_v4_pilot56_book_u2_hedgehog_v1_p01",
+      "templateSHA256": "93becc67dccf25280173ecfab6fd1ec389c6b120ae1d24b26ef2237441143167",
+      "pageText": "Orman Kıyısındaki Oda akşam için hazırdı. {{child.name}} yatağında oturuyordu. Kestane yerde tıpış tıpış dolaşıyordu. Dikenindeki hardal rengi yaprak her adımda sallanıyordu.",
+      "review": "Kestane odada yürüyor, hardal yaprağı dikeninde; nötr kimlik duruşu."
+    },
+    {
+      "bookID": "pilot56_book_u2_hedgehog_v1",
+      "pageNumber": 5,
+      "assetID": "v4_low_mattress_r1",
+      "priority": 150,
+      "templateID": "p56_runtime_p56_v4_pilot56_book_u2_hedgehog_v1_p05",
+      "templateSHA256": "a4696a1578c8455001737f105a843db5e24a2c8d2bbc5730cd27619ce97d951a",
+      "pageText": "Kestane düz minderin üstüne çıktı. \"Küçük bir adım, sonra bir tane daha,\" dedi. Minderin ortasına vardı. \"Tam ortası,\" dedi. {{child.name}} ona sıcacık gülümsedi.",
+      "review": "Kestane'nin seçtiği düz yer; boş nesne kırpımı, kabarık minder değil."
+    },
+    {
+      "bookID": "pilot56_book_u2_cat_v1",
+      "pageNumber": 1,
+      "assetID": "v4_simit_identity_r1",
+      "priority": 100,
+      "templateID": "p56_runtime_p56_v4_pilot56_book_u2_cat_v1_p01",
+      "templateSHA256": "bbec64ec8f452e3e87f852da03ef69ea7530afb11ce4b528218d81c1236c37c2",
+      "pageText": "Orman Kıyısındaki Oda akşam için hazırdı. {{child.name}} yatağında oturuyordu. Simit odada tur atıyordu. Kırmızı tasmasındaki zil her adımda tın tın ediyordu.",
+      "review": "Simit odada tur atıyor; kırmızı tasma ve zil görünür."
+    },
+    {
+      "bookID": "pilot56_book_u2_cat_v1",
+      "pageNumber": 5,
+      "assetID": "v4_low_mattress_r1",
+      "priority": 150,
+      "templateID": "p56_runtime_p56_v4_pilot56_book_u2_cat_v1_p05",
+      "templateSHA256": "1dfdfcd0895a82ff152b5baa0228a90d982f35a2c14b1b92edfab917212e8e5f",
+      "pageText": "Simit mindere önce zıpladı, sonra düşündü. Hop! Minder kaydı, Simit de onunla kaydı. {{child.name}} gülmeden duramadı. Simit bıyıklarını oynattı. Simit bu kez yavaşça bastı. \"Şimdi oldu.\"",
+      "review": "Simit'in denediği düz minder; boş nesne kırpımı, kayma anı çizilmez."
+    },
+    {
+      "bookID": "pilot56_book_u2_bear_v1",
+      "pageNumber": 1,
+      "assetID": "v4_resting_cushion_r1",
+      "priority": 150,
+      "templateID": "p56_runtime_p56_v4_pilot56_book_u2_bear_v1_p01",
+      "templateSHA256": "9523ccf9a194a8867d0929a5bde0787994c2d05d053ba1b1c4616db191391ce4",
+      "pageText": "Orman Kıyısındaki Oda akşam için hazırdı. {{child.name}} yatağında oturuyordu. Böğürtlen kapının yanında duruyordu. Odadaki küçük minder ona göre çok küçüktü.",
+      "review": "Odadaki küçük minder; ayıya küçük geldiği metinde söylenir, ayı çizilmez."
+    },
+    {
+      "bookID": "pilot56_book_u2_bear_v1",
+      "pageNumber": 5,
+      "assetID": "v4_low_mattress_r1",
+      "priority": 150,
+      "templateID": "p56_runtime_p56_v4_pilot56_book_u2_bear_v1_p05",
+      "templateSHA256": "c4e536717393267557484e36546e5433aeb6b4aa9ebe336e08d7d6abd3ab0691",
+      "pageText": "Böğürtlen önce oturdu, sonra yan yattı. Bir ayağı döşeğin dışında kaldı. \"Bir kat daha geniş olsun,\" dedi. {{child.name}} yanına bir örtü daha serdi.",
+      "review": "Ayının denediği döşek; boş nesne kırpımı, dışarıda kalan ayak çizilmez."
+    },
+    {
+      "bookID": "pilot56_book_u3_owl_v1",
+      "pageNumber": 1,
+      "assetID": "v4_yildiz_identity_r1",
+      "priority": 100,
+      "templateID": "p56_runtime_p56_v4_pilot56_book_u3_owl_v1_p01",
+      "templateSHA256": "438825c00b50d37c1ef27a7b8c2059f63e62e9fda0148d21550d8df881a6d8d2",
+      "pageText": "Orman Kıyısındaki Oda’da gün bitmişti. {{child.name}} yorganın ucunu açtı. Yıldız tüneğinde gözlerini açtı. \"Günaydın,\" dedi. {{child.name}}'in kahkahası çınladı. \"Yıldız, şimdi akşam!\"",
+      "review": "Yıldız tüneğinde, gözleri açık ve uyanık."
+    },
+    {
+      "bookID": "pilot56_book_u3_owl_v1",
+      "pageNumber": 7,
+      "assetID": "v4_soft_pillow_r1",
+      "priority": 150,
+      "templateID": "p56_runtime_p56_v4_pilot56_book_u3_owl_v1_p07",
+      "templateSHA256": "7fff6ce6994bb0a3af537618289e73d50ddec2461bcd3fe210884ff71bcd558c",
+      "pageText": "Yıldız tüylerini kabarttı. Yeni bir soru sormadı. Göğsündeki yıldız tüyü hafifçe parladı. {{child.name}} de yastığına rahatça yaslandı. Oda iyice sessizdi.",
+      "review": "Çocuk yastığına yaslanır; yalnız yastık nesnesi."
+    },
+    {
+      "bookID": "pilot56_book_u3_cat_v1",
+      "pageNumber": 1,
+      "assetID": "v4_resting_cushion_r1",
+      "priority": 150,
+      "templateID": "p56_runtime_p56_v4_pilot56_book_u3_cat_v1_p01",
+      "templateSHA256": "c76f4905486793fc03c30eac8bf309e82a6f6fa79b08c12f62bb301ba552a7f4",
+      "pageText": "Orman Kıyısındaki Oda’da gün bitmişti. {{child.name}} yastığını kabarttı. Simit minderinde kuyruğunu kıvırdı. Zili son bir kez tın etti.",
+      "review": "Simit'in mevcut minderi; kedi pozu üretilmez."
+    },
+    {
+      "bookID": "pilot56_book_u3_cat_v1",
+      "pageNumber": 7,
+      "assetID": "v4_soft_pillow_r1",
+      "priority": 150,
+      "templateID": "p56_runtime_p56_v4_pilot56_book_u3_cat_v1_p07",
+      "templateSHA256": "9a4ce512bc4757a27fd521db7fa0229bf529d00b8bdc37e98e4c3964c1ea1f81",
+      "pageText": "Simit yeni bir şehir hikâyesi başlatmadı. Gözlerini yarı kapadı. Zilini patisinin altına aldı. {{child.name}} de yastığına rahatça yaslandı.",
+      "review": "Çocuk yastığına yaslanır; yalnız yastık nesnesi."
+    },
+    {
+      "bookID": "pilot56_book_u1_fox_event03_v1",
+      "pageNumber": 1,
+      "assetID": "v4_fox_resting_awake_cushion_r1",
+      "priority": 150,
+      "templateID": "p56_runtime_p56_v4_pilot56_book_u1_fox_event03_v1_p01",
+      "templateSHA256": "2e76d045131761a6ad9a14a71947dd67707a3698543a894efc73042bd8df6ae2",
+      "pageText": "Orman Kıyısındaki Oda’da {{child.name}} örtüsünü dizlerine aldı. Tarçın yatağın yanındaki minderine yerleşti. Örtüden temiz bir sabun kokusu geliyordu. Tarçın hemen fark etti.",
+      "review": "Tarçın minderine yerleşmiş, uyanık; sabun kokusunu fark eder."
+    },
+    {
+      "bookID": "pilot56_book_u1_fox_event03_v1",
+      "pageNumber": 4,
+      "assetID": "v4_blanket_flat_r1",
+      "priority": 150,
+      "templateID": "p56_runtime_p56_v4_pilot56_book_u1_fox_event03_v1_p04",
+      "templateSHA256": "a76fcc7b3d4b64a945aeb3f53cda049f34d00fb6e061d0edff7b6cbe6dcb4c4c",
+      "pageText": "{{child.name}} örtünün sesine fısıltıyla bir ad verdi. \"Bu da örtümün hışırtısı,\" dedi. Kumaşın kenarı dümdüzdü. Tarçın burnunu örtünün ucuna koydu.",
+      "review": "Örtünün kenarı dümdüz; hışırtı sonrası düz kumaş."
+    },
+    {
+      "bookID": "pilot56_book_u1_fox_event03_v1",
+      "pageNumber": 8,
+      "assetID": "v4_blanket_flat_r1",
+      "priority": 120,
+      "templateID": "p56_runtime_p56_v4_pilot56_book_u1_fox_event03_v1_p08",
+      "templateSHA256": "8625c560945c92c60e8944912b721801f4f63d27a80e0f6a99f981d4a5976745",
+      "pageText": "\"Dinlen artık, {{child.name}},\" diye fısıldadı Tarçın. {{child.name}} gözlerini kapattı. Örtü düz ve sıcaktı. Tarçın'ın burnu son bir kez kıpırdadı, sonra durdu.",
+      "review": "Örtü düz ve sıcak; orta pencerede kullanılmadıysa kapanış."
+    },
+    {
+      "bookID": "pilot56_book_u1_owl_event02_v1",
+      "pageNumber": 1,
+      "assetID": "v4_yildiz_identity_r1",
+      "priority": 100,
+      "templateID": "p56_runtime_p56_v4_pilot56_book_u1_owl_event02_v1_p01",
+      "templateSHA256": "efda91c00373692651fab9f03eab05eab8a0a7a4d0aa99c0d7924928a4c5520a",
+      "pageText": "Orman Kıyısındaki Oda’da {{child.name}} ellerini örtüsüne koydu. Yıldız tüneğinde oturuyordu. Gece mavisi tüyleri karanlıkta yumuşacık görünüyordu. Gözleri iki küçük ay gibiydi.",
+      "review": "Yıldız tüneğinde oturuyor; gece mavisi tüyler, açık gözler."
+    },
+    {
+      "bookID": "pilot56_book_u1_owl_event03_v1",
+      "pageNumber": 1,
+      "assetID": "v4_yildiz_identity_r1",
+      "priority": 100,
+      "templateID": "p56_runtime_p56_v4_pilot56_book_u1_owl_event03_v1_p01",
+      "templateSHA256": "eaad853c5727d6f0ae428583eab08368a8d3501c8037bcd8977de839016b49ba",
+      "pageText": "Orman Kıyısındaki Oda’da {{child.name}} örtüsünü dizlerine aldı. Yıldız tüneğinden aşağı bakıyordu. Gündüz hep esneyen baykuş, gece pırıl pırıl uyanıktı.",
+      "review": "Yıldız tüneğinden aşağı bakıyor; gece uyanık."
+    },
+    {
+      "bookID": "pilot56_book_u1_owl_event03_v1",
+      "pageNumber": 4,
+      "assetID": "v4_blanket_flat_r1",
+      "priority": 150,
+      "templateID": "p56_runtime_p56_v4_pilot56_book_u1_owl_event03_v1_p04",
+      "templateSHA256": "2a3a4236b73a78ad7d5562e84ef2b58558c7fce46e0904a9b7fe072eaa9627a5",
+      "pageText": "{{child.name}} örtünün sesine fısıldayarak bir ad verdi. \"Bu örtümün hışırtısı,\" dedi. Kumaşın kenarı ellerinin altında dümdüzdü. Yıldız tüneğinde kıpırdamadı.",
+      "review": "Kumaşın kenarı çocuğun ellerinin altında dümdüz."
+    },
+    {
+      "bookID": "pilot56_book_u1_owl_event03_v1",
+      "pageNumber": 8,
+      "assetID": "v4_blanket_flat_r1",
+      "priority": 120,
+      "templateID": "p56_runtime_p56_v4_pilot56_book_u1_owl_event03_v1_p08",
+      "templateSHA256": "61e8015eeb1f51f08b03b55935331a1dba6726fbbe8c1f9460ffeb516ab15b81",
+      "pageText": "\"İyi geceler, {{child.name}},\" diye fısıldadı Yıldız. \"Ben bu gece odayı dinlerim.\" {{child.name}}'in gözleri usulca kapandı. Örtü düz ve sessizdi.",
+      "review": "Örtü düz ve sessiz; orta pencerede kullanılmadıysa kapanış."
+    },
+    {
+      "bookID": "pilot56_book_u1_bear_event02_v1",
+      "pageNumber": 1,
+      "assetID": "v4_burgundy_bag_on_hook_r1",
+      "priority": 150,
+      "templateID": "p56_runtime_p56_v4_pilot56_book_u1_bear_event02_v1_p01",
+      "templateSHA256": "9844fe07e383fb3fd1783413b790732ad53069c40db6c27943ac828dd287b3d6",
+      "pageText": "Orman Kıyısındaki Oda’da {{child.name}} ellerini örtüsünün üstüne koydu. Böğürtlen geniş döşeğinde oturuyordu. Bordo çantası askıda duruyordu. Akşam ışığı yumuşaktı.",
+      "review": "Bordo çanta askıda; gövdede çanta çizilmez."
+    },
+    {
+      "bookID": "pilot56_book_u1_bear_event03_v1",
+      "pageNumber": 1,
+      "assetID": "v4_low_mattress_r1",
+      "priority": 150,
+      "templateID": "p56_runtime_p56_v4_pilot56_book_u1_bear_event03_v1_p01",
+      "templateSHA256": "095a22ce5f0e531674572c2ce8106c1f816a43ebf5bba7db4258601f362aa0e5",
+      "pageText": "Orman Kıyısındaki Oda’da {{child.name}} örtüsünü dizlerine aldı. Böğürtlen geniş döşeğine uzandı. Onun da bir örtüsü vardı. Ama örtü ayının yalnız göbeğini örtüyordu.",
+      "review": "Böğürtlen'in geniş döşeği; boş nesne kırpımı, ayı pozu üretilmez."
+    },
+    {
+      "bookID": "pilot56_book_u1_bear_event03_v1",
+      "pageNumber": 4,
+      "assetID": "v4_blanket_flat_r1",
+      "priority": 150,
+      "templateID": "p56_runtime_p56_v4_pilot56_book_u1_bear_event03_v1_p04",
+      "templateSHA256": "36f7189d781b909ebb7530bb2586ae273440447a803a9324df7c4f4c10d9d150",
+      "pageText": "{{child.name}} örtünün sesine fısıltıyla bir ad verdi. \"Bu da örtümün hışırtısı,\" dedi. Kumaşın kenarı artık ellerinin altında dümdüzdü.",
+      "review": "Çocuğun örtüsünün kenarı artık dümdüz."
+    },
+    {
+      "bookID": "pilot56_book_u1_bear_event03_v1",
+      "pageNumber": 7,
+      "assetID": "v4_burgundy_bag_on_hook_r1",
+      "priority": 150,
+      "templateID": "p56_runtime_p56_v4_pilot56_book_u1_bear_event03_v1_p07",
+      "templateSHA256": "bb68f2bbdb3376f5f9d76dfd292526fc144142fd41d5755c499b476c6e309572",
+      "pageText": "Böğürtlen sakin bir ninni mırıldandı. Hım hım… Bordo çantası askıda hafifçe sallandı. {{child.name}} örtüsünün altında rahatça uzandı, gözleri ağırlaştı.",
+      "review": "Bordo çanta askıda hafifçe sallanır."
+    },
+    {
+      "bookID": "pilot56_book_u2_hedgehog_event03_v1",
+      "pageNumber": 1,
+      "assetID": "v4_kestane_identity_r1",
+      "priority": 100,
+      "templateID": "p56_runtime_p56_v4_pilot56_book_u2_hedgehog_event03_v1_p01",
+      "templateSHA256": "aaeda342fb0c7ffc728f177106bbcd59c645fddfe45f59c1ec06fb8912f74bda",
+      "pageText": "Orman Kıyısındaki Oda’da akşam hazırlıkları neredeyse bitmişti. {{child.name}} yatağında oturuyordu. Kestane minderle örtünün arasında durdu. Dikenleri iki yana da değiyordu.",
+      "review": "Kestane minderle örtü arasında ayakta duruyor; hardal yaprağı dikeninde."
+    },
+    {
+      "bookID": "pilot56_book_u2_hedgehog_event03_v1",
+      "pageNumber": 4,
+      "assetID": "v4_resting_cushion_r1",
+      "priority": 150,
+      "templateID": "p56_runtime_p56_v4_pilot56_book_u2_hedgehog_event03_v1_p04",
+      "templateSHA256": "375d65be011bd6de70f43c518ba15fa93e1e94ec040b3da791cc02eac54515c1",
+      "pageText": "{{child.name}} Kestane’yi dinledi. Minderi duvarın önüne çekti. Örtünün yanındaki yol açıldı. Kestane yeni yoldan minik adımlarla geçti. {{child.name}} bir adım geri çekildi.",
+      "review": "Duvarın önüne çekilen minder; nesne kırpımı."
+    },
+    {
+      "bookID": "pilot56_book_u2_cat_event03_v1",
+      "pageNumber": 1,
+      "assetID": "v4_resting_cushion_r1",
+      "priority": 150,
+      "templateID": "p56_runtime_p56_v4_pilot56_book_u2_cat_event03_v1_p01",
+      "templateSHA256": "943d12745159583ac101d4e9897dfab267541ff33ab7ab435437e4000f93ad3a",
+      "pageText": "Orman Kıyısındaki Oda’da hazırlıklar neredeyse bitmişti. {{child.name}} yatağında oturuyordu. Simit minderle örtünün arasına sıkışmıştı. Kıvrık kuyruğu minderin üstüne taşıyordu.",
+      "review": "Simit'in kuyruğunun taştığı minder; kedi pozu üretilmez."
+    },
+    {
+      "bookID": "pilot56_book_u2_cat_event03_v1",
+      "pageNumber": 7,
+      "assetID": "v4_blanket_flat_r1",
+      "priority": 150,
+      "templateID": "p56_runtime_p56_v4_pilot56_book_u2_cat_event03_v1_p07",
+      "templateSHA256": "a2296770352beffbd0eb14f8804cc7a6d6d65ab8fddf20fa64ba7ededecff5bf",
+      "pageText": "Simit kuyruğunu burnunun üstüne doladı. Kırmızı tasması örtünün üstünde parlıyordu. Zilini patisiyle tuttu, sesi kesildi. Oda yavaş yavaş sessizleşti.",
+      "review": "Simit'in uzandığı düz örtü; nesne kırpımı."
+    },
+    {
+      "bookID": "pilot56_book_u2_bear_event02_v1",
+      "pageNumber": 2,
+      "assetID": "v4_blanket_folded_edge_r1",
+      "priority": 150,
+      "templateID": "p56_runtime_p56_v4_pilot56_book_u2_bear_event02_v1_p02",
+      "templateSHA256": "6a5220681493af9812a7b0d4fbcce0e74b9a57ff3c5834d115ae30b2a36db8c2",
+      "pageText": "{{child.name}} yatağının yanına bir örtü serdi. Örtünün bir kenarı katlı kalmıştı. \"Nasıl bir yer istersin?\" diye sordu. Sonra cevabı bekledi.",
+      "review": "Örtünün bir kenarı hâlâ katlı."
+    },
+    {
+      "bookID": "pilot56_book_u2_bear_event02_v1",
+      "pageNumber": 1,
+      "assetID": "v4_burgundy_bag_on_hook_r1",
+      "priority": 120,
+      "templateID": "p56_runtime_p56_v4_pilot56_book_u2_bear_event02_v1_p01",
+      "templateSHA256": "dd212416df15192803a93168506bebc237a5a8b3763436bde30c0f38b35b8af5",
+      "pageText": "Orman Kıyısındaki Oda’da lambalar kısılmıştı. {{child.name}} yatağının yanında geniş bir zemin açtı. Böğürtlen bordo çantasını askıya astı. Sonra açık alana baktı.",
+      "review": "Böğürtlen bordo çantasını askıya asar."
+    },
+    {
+      "bookID": "pilot56_book_u2_bear_event02_v1",
+      "pageNumber": 4,
+      "assetID": "v4_blanket_flat_r1",
+      "priority": 150,
+      "templateID": "p56_runtime_p56_v4_pilot56_book_u2_bear_event02_v1_p04",
+      "templateSHA256": "f3d486b1814769a615d35fbb0e9c8aab46fd2ec1e17f161bcf0463dd168243ff",
+      "pageText": "{{child.name}} arkadaşının sözünü dinledi. Örtünün katlı kenarını yavaşça açtı. Yüzey dümdüz oldu. {{child.name}} bir adım geri çekilip yer açtı.",
+      "review": "Katlı kenar açılmış, yüzey dümdüz; katlı p2'ye bağlanmaz."
+    },
+    {
+      "bookID": "pilot56_book_u2_bear_event03_v1",
+      "pageNumber": 1,
+      "assetID": "v4_bogurtlen_identity_r1",
+      "priority": 100,
+      "templateID": "p56_runtime_p56_v4_pilot56_book_u2_bear_event03_v1_p01",
+      "templateSHA256": "94913a6acfbc87640974bc31b29636ba2fb03e2e6a2b97feb40b5b6c3a3c936c",
+      "pageText": "Orman Kıyısındaki Oda’da akşam hazırlıkları neredeyse bitmişti. {{child.name}} yatağında oturuyordu. Böğürtlen açık zeminde duruyordu. Bordo çantası omzunda sallanıyordu.",
+      "review": "Böğürtlen açık zeminde ayakta, bordo çanta omzunda; kimlik çizimiyle aynı."
+    },
+    {
+      "bookID": "pilot56_book_u2_bear_event03_v1",
+      "pageNumber": 4,
+      "assetID": "v4_resting_cushion_r1",
+      "priority": 150,
+      "templateID": "p56_runtime_p56_v4_pilot56_book_u2_bear_event03_v1_p04",
+      "templateSHA256": "a0049fb892e216a8e2b02e9c9020e4ccfdb549f1cbedb4c0c2e0a5aaeb8c85fc",
+      "pageText": "{{child.name}} arkadaşını dinledi. Minderi duvarın önüne doğru çekti. Örtünün yanındaki yol genişledi. {{child.name}} kendi yatağına doğru bir adım geri çekildi.",
+      "review": "Duvarın önüne çekilen minder; nesne kırpımı."
+    },
+    {
+      "bookID": "pilot56_book_u3_fox_event02_v1",
+      "pageNumber": 1,
+      "assetID": "v4_fox_resting_awake_cushion_r1",
+      "priority": 150,
+      "templateID": "p56_runtime_p56_v4_pilot56_book_u3_fox_event02_v1_p01",
+      "templateSHA256": "8591c1cb4789b8b4d9212d4d36dad7996af62a9d07e4b3f3c81a75bc3c91e1d8",
+      "pageText": "Orman Kıyısındaki Oda’da gece lambası yanıyordu. {{child.name}} yatağında oturuyordu. Tarçın minderinde, burnu havada, odayı kokluyordu. Gündüzün yürüyüşü çoktan bitmişti.",
+      "review": "Tarçın minderinde, uyanık, odayı kokluyor."
+    },
+    {
+      "bookID": "pilot56_book_u3_fox_event02_v1",
+      "pageNumber": 4,
+      "assetID": "v4_fox_tail_sweep_cushion_r1",
+      "priority": 150,
+      "templateID": "p56_runtime_p56_v4_pilot56_book_u3_fox_event02_v1_p04",
+      "templateSHA256": "15546f4c3d4f1413d65e5495d4f1dcb992d89158f830d5beedb3a1d8d46b8a8a",
+      "pageText": "\"Ben durdum, gölgem de durdu,\" dedi {{child.name}}. Yürüyüşün gerisini de anlatacaktı, vazgeçti. \"Bu akşam yalnız durduğum an,\" dedi. Tarçın kuyruğunu salladı.",
+      "review": "Yerinden kalkmadan kuyruğunu sallar (p5: ikisi de yerinden kalkmadı)."
+    },
+    {
+      "bookID": "pilot56_book_u3_fox_event03_v1",
+      "pageNumber": 1,
+      "assetID": "v4_fox_resting_awake_cushion_r1",
+      "priority": 150,
+      "templateID": "p56_runtime_p56_v4_pilot56_book_u3_fox_event03_v1_p01",
+      "templateSHA256": "ba38960b0500f85a35a531c20cfb33bb2ffad38fb8b1b9f36ffc6f8a8bbb5d69",
+      "pageText": "Orman Kıyısındaki Oda’da {{child.name}} yatağına yerleşti. Tarçın yakındaki minderine kıvrıldı. Pencere kapalı, ışık yumuşaktı. Tarçın'ın burnu hâlâ gündüzü hatırlıyordu.",
+      "review": "Tarçın minderine kıvrılmış; burnu gündüzü hatırlıyor, uyanık."
+    },
+    {
+      "bookID": "pilot56_book_u3_hedgehog_event02_v1",
+      "pageNumber": 1,
+      "assetID": "v4_resting_cushion_r1",
+      "priority": 150,
+      "templateID": "p56_runtime_p56_v4_pilot56_book_u3_hedgehog_event02_v1_p01",
+      "templateSHA256": "06d7d1b1bfe1baddfd7228bad5634776f561da847a8470404530262a630ae205",
+      "pageText": "Orman Kıyısındaki Oda’da akşam yemeği bitmişti. {{child.name}} yatağında oturuyordu. Kestane minderinde burnunu kıpırdatıyordu. Gündüzün uzun yürüyüşü artık bitmişti. Şimdi dinlenme vaktiydi.",
+      "review": "Kestane'nin minderi; kirpi pozu üretilmez."
+    },
+    {
+      "bookID": "pilot56_book_u3_hedgehog_event03_v1",
+      "pageNumber": 1,
+      "assetID": "v4_resting_cushion_r1",
+      "priority": 150,
+      "templateID": "p56_runtime_p56_v4_pilot56_book_u3_hedgehog_event03_v1_p01",
+      "templateSHA256": "706fa0e7cfd21ce25a5aff93e7a523f8d4425fddd2ce6b70e33ab4502e2906e1",
+      "pageText": "Orman Kıyısındaki Oda’da {{child.name}} yatağına yerleşti. Kestane minderine kıvrıldı. Dikenindeki hardal yaprağı ışıkta parlıyordu. Gündüzün oyunları artık bitmişti.",
+      "review": "Kestane'nin minderi; kirpi pozu üretilmez."
+    },
+    {
+      "bookID": "pilot56_book_u3_owl_event02_v1",
+      "pageNumber": 1,
+      "assetID": "v4_yildiz_identity_r1",
+      "priority": 100,
+      "templateID": "p56_runtime_p56_v4_pilot56_book_u3_owl_event02_v1_p01",
+      "templateSHA256": "e57d8b465681741c54428d766724498400466a12c7683fac26d81bc4886efa7d",
+      "pageText": "Orman Kıyısındaki Oda’da lambalar kısılmıştı. {{child.name}} yatağında oturuyordu. Yıldız tüneğinde kımıldamadan duruyordu. Baykuşlar kıpırdamadan durmayı çok iyi bilir.",
+      "review": "Yıldız tüneğinde kımıldamadan duruyor; tek ayak p3'te, burada değil."
+    },
+    {
+      "bookID": "pilot56_book_u3_owl_event03_v1",
+      "pageNumber": 1,
+      "assetID": "v4_yildiz_identity_r1",
+      "priority": 100,
+      "templateID": "p56_runtime_p56_v4_pilot56_book_u3_owl_event03_v1_p01",
+      "templateSHA256": "f2c3272a0e705be9e3ee029f3dfbe2dcd73a2bb549dd87902995cff68a1ae570",
+      "pageText": "Orman Kıyısındaki Oda’da {{child.name}} yatağına yerleşti. Yıldız pencere yanındaki tüneğindeydi. Işık yumuşaktı. Yıldız'ın gözleri karanlıkta iki küçük ay gibi parlıyordu.",
+      "review": "Yıldız pencere yanındaki tüneğinde; gözleri parlıyor."
+    },
+    {
+      "bookID": "pilot56_book_u3_cat_event02_v1",
+      "pageNumber": 1,
+      "assetID": "v4_resting_cushion_r1",
+      "priority": 150,
+      "templateID": "p56_runtime_p56_v4_pilot56_book_u3_cat_event02_v1_p01",
+      "templateSHA256": "2633da9bbe814d0a81b96fea813fdd6dd738e8783eeb4537ddb5704157a63cc7",
+      "pageText": "Orman Kıyısındaki Oda’da pijama vakti gelmişti. {{child.name}} yatağında oturuyordu. Simit minderinde kıpır kıpırdı. Gündüz bütün gün zıplayıp durmuştu. Hâlâ da zıplamak istiyordu.",
+      "review": "Simit'in minderi; kıpır kıpır kedi çizilmez."
+    },
+    {
+      "bookID": "pilot56_book_u3_cat_event02_v1",
+      "pageNumber": 6,
+      "assetID": "v4_soft_pillow_r1",
+      "priority": 150,
+      "templateID": "p56_runtime_p56_v4_pilot56_book_u3_cat_event02_v1_p06",
+      "templateSHA256": "bde46d6ef588c9903afb51cb5b5bc58c007c22e6aca760bff6345245acaf7e79",
+      "pageText": "{{child.name}} ellerini örtüsüne koydu. \"Anlatacağım bu kadardı,\" dedi. Gündüzün adımları gündüzde kaldı. Oda sessiz ve sıcacıktı. Yastık da yumuşacıktı.",
+      "review": "Yastık yumuşacık; yalnız yastık nesnesi."
+    },
+    {
+      "bookID": "pilot56_book_u3_cat_event03_v1",
+      "pageNumber": 1,
+      "assetID": "v4_resting_cushion_r1",
+      "priority": 150,
+      "templateID": "p56_runtime_p56_v4_pilot56_book_u3_cat_event03_v1_p01",
+      "templateSHA256": "03d9343e4503b669496609b95d9aa4dcf8f8bf6cdc58d3b6a0f23077c72e584b",
+      "pageText": "Orman Kıyısındaki Oda’da {{child.name}} yatağına yerleşti. Simit yakınındaki minderdeydi. Pencere kapalı, ışık yumuşaktı. Simit'in zili sessizce, kıpırdamadan duruyordu.",
+      "review": "Simit'in yakınındaki minder; kedi pozu üretilmez."
+    },
+    {
+      "bookID": "pilot56_book_l1_owl_v1",
+      "pageNumber": 2,
+      "assetID": "v4_bare_low_branch_r1",
+      "priority": 150,
+      "templateID": "p56_runtime_p56_v4_pilot56_book_l1_owl_v1_p02",
+      "templateSHA256": "fa0d3190f0b33a630f2f314e844d1d23c58fd85f8c02ad2412bcadbae3aa75f9",
+      "pageText": "\"Dal mı ses çıkarıyor?\" diye sordu {{child.name}}. Dalın ucunu izledi. Dal kıpırdıyordu ama her kıpırdayışta ses gelmiyordu. Yıldız başını yana eğdi. Başka bir ipucu vardı.",
+      "review": "Kıpırdayan dalın ucu izlenir; her harekette ses yok."
+    },
+    {
+      "bookID": "pilot56_book_l1_owl_v1",
+      "pageNumber": 4,
+      "assetID": "v4_tree_trunk_soil_r1",
+      "priority": 150,
+      "templateID": "p56_runtime_p56_v4_pilot56_book_l1_owl_v1_p04",
+      "templateSHA256": "e655f44d43e01d7e5d0d93f10e92eb4b8d64022cb6d22d0fb86541bbc7896117",
+      "pageText": "{{child.name}} kuru yaprakla gövde arasındaki boşluğu gözledi. \"Değdiklerinde dinleyeceğim,\" dedi. Yıldız da aynı yere baktı. {{child.name}} bulunduğu yerden hem görüyor hem duyuyordu.",
+      "review": "Kuru yaprakla gövde arasındaki boşluk gözlenir; gövde kırpımı, temas iddiası yok."
+    },
+    {
+      "bookID": "pilot56_book_l1_owl_v1",
+      "pageNumber": 8,
+      "assetID": "v4_dry_leaf_r1",
+      "priority": 150,
+      "templateID": "p56_runtime_p56_v4_pilot56_book_l1_owl_v1_p08",
+      "templateSHA256": "5cff62e1f62239fd81aae8a1c2dc3c877f4c4650842e52894f5565af2d26d711",
+      "pageText": "İkisi geniş patikaya döndü. Kuru yaprak ağaçta kaldı. Yıldız yakındaki bir dala kondu. Tık tık sesini ninni gibi dinleyip gözlerini kapadı.",
+      "review": "Kuru yaprak ağaçta kalır; yalnız nesne kırpımı."
+    },
+    {
+      "bookID": "pilot56_book_l1_cat_v1",
+      "pageNumber": 2,
+      "assetID": "v4_bare_low_branch_r1",
+      "priority": 150,
+      "templateID": "p56_runtime_p56_v4_pilot56_book_l1_cat_v1_p02",
+      "templateSHA256": "d80a83a9b1bc8763fa2875020807bd8a53010be7913f122f5a0009fae5db80b7",
+      "pageText": "\"Dal mı ses çıkarıyor?\" dedi {{child.name}}. Dalın ucunu izledi. Dal kıpırdıyordu, ama her kıpırdayışta ses gelmiyordu. Demek başka bir ipucu vardı.",
+      "review": "Kıpırdayan dalın ucu izlenir; her harekette ses yok."
+    },
+    {
+      "bookID": "pilot56_book_l1_cat_v1",
+      "pageNumber": 4,
+      "assetID": "v4_tree_trunk_soil_r1",
+      "priority": 150,
+      "templateID": "p56_runtime_p56_v4_pilot56_book_l1_cat_v1_p04",
+      "templateSHA256": "c4d6bdee94f78a00130b14c1fbf34396338b425e504fc54ea87b8ea7225ceef1",
+      "pageText": "{{child.name}} kuru yaprakla gövde arasındaki boşluğa baktı. \"Birbirine değince dinleyeceğim,\" dedi. Bulunduğu yerden hem yaprağı görüyor hem sesi duyuyordu.",
+      "review": "Kuru yaprakla gövde arasındaki boşluk gözlenir; gövde kırpımı, temas iddiası yok."
+    },
+    {
+      "bookID": "pilot56_book_l1_cat_v1",
+      "pageNumber": 8,
+      "assetID": "v4_dry_leaf_r1",
+      "priority": 150,
+      "templateID": "p56_runtime_p56_v4_pilot56_book_l1_cat_v1_p08",
+      "templateSHA256": "d86703340c2c0ef190878583a677a63c9c490e4d6400d98c8c71192cf88c2c32",
+      "pageText": "İkisi geniş patikaya döndü. Kuru yaprak ağaçta kaldı. Simit yol boyunca patisiyle tık tık yaptı. Zili de ona tın tın eşlik etti.",
+      "review": "Kuru yaprak ağaçta kalır; yalnız nesne kırpımı."
+    },
+    {
+      "bookID": "pilot56_book_l2_owl_v1",
+      "pageNumber": 1,
+      "assetID": "v4_yildiz_identity_r1",
+      "priority": 100,
+      "templateID": "p56_runtime_p56_v4_pilot56_book_l2_owl_v1_p01",
+      "templateSHA256": "bc781ceb94a79cf0b4473ef524a3ea8f9d33b81de8b74dfe02c2276a1c1b22eb",
+      "pageText": "{{child.name}} ile Yıldız, Fısıldayan Orman’daki düz açıklıkta durdu. Düşmüş bir dalın altından yeşil bir uç görünüyordu. Yıldız dalın öbür yanındaki kalın köke kondu. Oradan başka bir şey görüyordu.",
+      "review": "Yıldız kalın bir köke konmuş, öbür yandan bakıyor."
+    },
+    {
+      "bookID": "pilot56_book_l3_hedgehog_v1",
+      "pageNumber": 1,
+      "assetID": "v4_leaf_round_drop_r1",
+      "priority": 150,
+      "templateID": "p56_runtime_p56_v4_pilot56_book_l3_hedgehog_v1_p01",
+      "templateSHA256": "2db25747953febc316b0ef8be328377c025bb3a0fa20ceb6a533008d7c0dacbb",
+      "pageText": "Fısıldayan Orman’da {{child.name}} ile Kestane, alçak bir yaprağın yanında durdu. Yaprağın ucunda küçük bir damla toplanıyordu. Kestane yaklaştı. Dikenlerinde başka damlalar parlıyordu.",
+      "review": "İlk küçük damla yaprak ucunda toplanıyor; henüz kopmadı."
+    },
+    {
+      "bookID": "pilot56_book_l3_hedgehog_v1",
+      "pageNumber": 5,
+      "assetID": "v4_leaf_elongated_drop_r1",
+      "priority": 150,
+      "templateID": "p56_runtime_p56_v4_pilot56_book_l3_hedgehog_v1_p05",
+      "templateSHA256": "974026beb9e037e8f292383b8cda8e60536fc2fed92bdc0368b871ef1215bf92",
+      "pageText": "Yaprakta biriken su uca doğru süzüldü. {{child.name}} damlanın altının uzadığını gördü. Kestane'nin burnu heyecandan kıpırdadı. Dikenleri hafifçe kabardı.",
+      "review": "Damlanın altı uzar; p7 düşme anına bağlanmaz."
+    },
+    {
+      "bookID": "pilot56_book_l3_hedgehog_v1",
+      "pageNumber": 8,
+      "assetID": "v4_green_leaf_r1",
+      "priority": 150,
+      "templateID": "p56_runtime_p56_v4_pilot56_book_l3_hedgehog_v1_p08",
+      "templateSHA256": "af473ce21e8fc3c55eda1fd4e005ae4019ca0a2391be0c78ba5ceaca7e8c8d90",
+      "pageText": "{{child.name}} doğrulup arkadaşına gülümsedi. Tek bir damlanın zamanını izlemişlerdi. Yaprak yerinde kaldı. Kestane dikenindeki damlayı güneşte parlatarak yürüdü.",
+      "review": "Damla p7'de düştü; yaprak yerinde kalır, damlasız kırpım."
+    },
+    {
+      "bookID": "pilot56_book_l3_cat_v1",
+      "pageNumber": 1,
+      "assetID": "v4_leaf_round_drop_r1",
+      "priority": 150,
+      "templateID": "p56_runtime_p56_v4_pilot56_book_l3_cat_v1_p01",
+      "templateSHA256": "32efdb220eca7752b70cdc3c3c79311636fdeca30da40447dc0234916bf8c49c",
+      "pageText": "Fısıldayan Orman’da {{child.name}} ile Simit, alçak bir yaprağın yanında durdu. Yaprağın ucunda küçük bir damla toplanıyordu. Simit merakla baktı. \"Şehirde damlalar musluktan gelir,\" dedi.",
+      "review": "İlk küçük damla yaprak ucunda toplanıyor; henüz kopmadı."
+    },
+    {
+      "bookID": "pilot56_book_l3_cat_v1",
+      "pageNumber": 5,
+      "assetID": "v4_leaf_elongated_drop_r1",
+      "priority": 150,
+      "templateID": "p56_runtime_p56_v4_pilot56_book_l3_cat_v1_p05",
+      "templateSHA256": "fad3aebdfed00528439d64a6b65a3c0601f925358ca37411f2be0dc12873870a",
+      "pageText": "Yaprakta biriken su uca doğru süzüldü. {{child.name}} damlanın altının uzadığını gördü. Simit'in kuyruğu merakla kıvrıldı. Gözleri de hep damladaydı.",
+      "review": "Damlanın altı uzar; p7 düşme anına bağlanmaz."
+    },
+    {
+      "bookID": "pilot56_book_l3_cat_v1",
+      "pageNumber": 8,
+      "assetID": "v4_green_leaf_r1",
+      "priority": 150,
+      "templateID": "p56_runtime_p56_v4_pilot56_book_l3_cat_v1_p08",
+      "templateSHA256": "2038b0450ec9f3b8d65412e57a0c61c1e500193794fc7d9b8991fbf7f305c154",
+      "pageText": "{{child.name}} doğrulup arkadaşına gülümsedi. Tek bir damlanın zamanını izlemişlerdi. Yaprak yerinde kaldı. Simit patikaya dönerken zilini tın tın çaldı.",
+      "review": "Damla p7'de düştü; yaprak yerinde kalır, damlasız kırpım."
+    },
+    {
+      "bookID": "pilot56_book_l3_bear_v1",
+      "pageNumber": 1,
+      "assetID": "v4_leaf_round_drop_r1",
+      "priority": 150,
+      "templateID": "p56_runtime_p56_v4_pilot56_book_l3_bear_v1_p01",
+      "templateSHA256": "15f640c0e686298f3a7db3d3fae846790c016a536167456c15f4adf163a5cb78",
+      "pageText": "Fısıldayan Orman’da {{child.name}} ile Böğürtlen, alçak bir yaprağın yanında durdu. Yaprağın ucunda küçük bir damla toplanıyordu. Böğürtlen usulca oturdu. \"Acele yok, ben buradayım,\" dedi.",
+      "review": "İlk küçük damla yaprak ucunda toplanıyor; henüz kopmadı."
+    },
+    {
+      "bookID": "pilot56_book_l3_bear_v1",
+      "pageNumber": 5,
+      "assetID": "v4_leaf_elongated_drop_r1",
+      "priority": 150,
+      "templateID": "p56_runtime_p56_v4_pilot56_book_l3_bear_v1_p05",
+      "templateSHA256": "b752debd2e04f738f6fa2fb15a7651864a12430dabef304a966e2175563ef1be",
+      "pageText": "Yaprakta biriken su uca doğru süzüldü. {{child.name}} damlanın altının uzadığını gördü. Böğürtlen yere dördüncü böğürtleni koydu. \"Uzun bir bekleyiş,\" dedi gülerek.",
+      "review": "Damlanın altı uzar; p7 düşme anına bağlanmaz."
+    },
+    {
+      "bookID": "pilot56_book_l3_bear_v1",
+      "pageNumber": 8,
+      "assetID": "v4_green_leaf_r1",
+      "priority": 150,
+      "templateID": "p56_runtime_p56_v4_pilot56_book_l3_bear_v1_p08",
+      "templateSHA256": "86014ae24c98c12161dc0ada3696cad75e6b601cf0e0e5f276a589c15678e393",
+      "pageText": "{{child.name}} doğrulup arkadaşına gülümsedi. Tek bir damlanın zamanını izlemişlerdi. Yaprak yerinde kaldı. Böğürtlen mırıl mırıl bir damla şarkısı söyleyerek yürüdü.",
+      "review": "Damla p7'de düştü; yaprak yerinde kalır, damlasız kırpım."
+    },
+    {
+      "bookID": "pilot56_book_l3_bear_v1",
+      "pageNumber": 3,
+      "assetID": "v4_blackberry_fruit_r1",
+      "priority": 120,
+      "templateID": "p56_runtime_p56_v4_pilot56_book_l3_bear_v1_p03",
+      "templateSHA256": "b6cdacf3a3c94eb2ea5123b9d183c3e7d98bca588409a6ced013d6a179bc3107",
+      "pageText": "Böğürtlen damlaya bakıp bordo çantasını açtı. \"Ben beklerken böğürtlenle sayarım,\" dedi. Yere bir böğürtlen koydu. Bir! {{child.name}} kahkahayı bastı.",
+      "review": "Böğürtlen yere gerçek bir böğürtlen koyar."
+    },
+    {
+      "bookID": "pilot56_book_l1_fox_event03_v1",
+      "pageNumber": 1,
+      "assetID": "v4_tarcin_identity_r1",
+      "priority": 100,
+      "templateID": "p56_runtime_p56_v4_pilot56_book_l1_fox_event03_v1_p01",
+      "templateSHA256": "254e6b1c11d03c47f9bc43148778e606e1c54b05e80d83a51a2241206ced27e2",
+      "pageText": "{{child.name}} alçak dalın yanında iki kuru yaprak gördü. Tarçın yanındaydı. Yapraklar aynı esintide sallanıyordu. Tık! Ses hangisinden geliyordu?",
+      "review": "Tarçın çocuğun yanında ayakta; iki yaprak dalda sallanıyor."
+    },
+    {
+      "bookID": "pilot56_book_l1_fox_event03_v1",
+      "pageNumber": 5,
+      "assetID": "v4_leaf_branch_contact_r1",
+      "priority": 150,
+      "templateID": "p56_runtime_p56_v4_pilot56_book_l1_fox_event03_v1_p05",
+      "templateSHA256": "aa79b0cae993df36253c468a0b544f53ec7c9c976e729d11b579322b4ae82e8e",
+      "pageText": "Uzaktaki yaprak sallandı; ses gelmedi. Sonra yakındaki yaprak dala değdi. Tık! Tarçın'ın kulakları hemen o yana döndü. Burnu da döndü.",
+      "review": "Yakındaki yaprak dala değer, tık; uzak yaprak kırpım dışında, tek kare temas anı."
+    },
+    {
+      "bookID": "pilot56_book_l1_owl_event03_v1",
+      "pageNumber": 1,
+      "assetID": "v4_yildiz_identity_r1",
+      "priority": 100,
+      "templateID": "p56_runtime_p56_v4_pilot56_book_l1_owl_event03_v1_p01",
+      "templateSHA256": "d996d818a6e2d9123937385edafb1ab594422c33bbc9dab5088033bd86bf852a",
+      "pageText": "{{child.name}} alçak dalın yanında iki kuru yaprak gördü. Yıldız yakındaki bir dala konmuştu. Yapraklar aynı esintide sallanıyordu. Tık! Ses hangisinden geliyordu?",
+      "review": "Yıldız yakındaki bir dala konmuş."
+    },
+    {
+      "bookID": "pilot56_book_l1_owl_event03_v1",
+      "pageNumber": 5,
+      "assetID": "v4_leaf_branch_contact_r1",
+      "priority": 150,
+      "templateID": "p56_runtime_p56_v4_pilot56_book_l1_owl_event03_v1_p05",
+      "templateSHA256": "2c306e9e6b27997c553dae5a4df797f8177747f57938e76f7c129d7b779f7dc2",
+      "pageText": "Uzaktaki yaprak sallandı; ses gelmedi. Sonra yakındaki yaprak dala değdi. Tık! Yıldız'ın kocaman gözleri hemen o yana döndü.",
+      "review": "Yakındaki yaprak dala değer, tık; uzak yaprak kırpım dışında, tek kare temas anı."
+    },
+    {
+      "bookID": "pilot56_book_l1_cat_event03_v1",
+      "pageNumber": 1,
+      "assetID": "v4_simit_identity_r1",
+      "priority": 100,
+      "templateID": "p56_runtime_p56_v4_pilot56_book_l1_cat_event03_v1_p01",
+      "templateSHA256": "dd913eddafe48bd6bb867c152b8d087d08d0bc0bec0703ba76b2048ac1a9d591",
+      "pageText": "{{child.name}} alçak dalın yanında iki kuru yaprak gördü. Simit yanındaydı. Yapraklar aynı esintide sallanıyordu. Tık! Ses hangisinden geliyordu?",
+      "review": "Simit çocuğun yanında ayakta."
+    },
+    {
+      "bookID": "pilot56_book_l1_cat_event03_v1",
+      "pageNumber": 5,
+      "assetID": "v4_leaf_branch_contact_r1",
+      "priority": 150,
+      "templateID": "p56_runtime_p56_v4_pilot56_book_l1_cat_event03_v1_p05",
+      "templateSHA256": "81dd13863b7225b253f324d8281adc80b5eae3a867b9263fe90e30f9d625a621",
+      "pageText": "Uzaktaki yaprak sallandı; ses gelmedi. Sonra yakındaki yaprak dala değdi. Tık! Simit'in kulakları hemen o yana döndü. Zili de kıpırdadı.",
+      "review": "Yakındaki yaprak dala değer, tık; uzak yaprak kırpım dışında, tek kare temas anı."
+    },
+    {
+      "bookID": "pilot56_book_l2_hedgehog_event03_v1",
+      "pageNumber": 1,
+      "assetID": "v4_kestane_identity_r1",
+      "priority": 100,
+      "templateID": "p56_runtime_p56_v4_pilot56_book_l2_hedgehog_event03_v1_p01",
+      "templateSHA256": "9af9bc405211765a13da203a16731bddfd6429f1c456333e452563af791733dc",
+      "pageText": "{{child.name}} yerde kıvrılmış büyük bir yaprak gördü. Kestane yanındaydı. Yakın kenar öteki kenarı gizliyordu. Bir yanında ince sapı görünüyordu.",
+      "review": "Kestane çocuğun yanında, kıvrık yaprağın önünde."
+    },
+    {
+      "bookID": "pilot56_book_l2_owl_event03_v1",
+      "pageNumber": 1,
+      "assetID": "v4_yildiz_identity_r1",
+      "priority": 100,
+      "templateID": "p56_runtime_p56_v4_pilot56_book_l2_owl_event03_v1_p01",
+      "templateSHA256": "b9b43cd76314a6e0e74232936dacd606935edb0086389ae6d9b917ac839f9048",
+      "pageText": "{{child.name}} yerde kıvrılmış büyük bir yaprak gördü. Yıldız alçak bir dala konmuştu. Yakın kenar öteki kenarı gizliyordu. Bir yanında ince sapı görünüyordu.",
+      "review": "Yıldız alçak bir dala konmuş."
+    },
+    {
+      "bookID": "pilot56_book_l2_bear_event03_v1",
+      "pageNumber": 1,
+      "assetID": "v4_bogurtlen_identity_r1",
+      "priority": 100,
+      "templateID": "p56_runtime_p56_v4_pilot56_book_l2_bear_event03_v1_p01",
+      "templateSHA256": "990550eff25359f95640f25ef6997499a0883d7d8bae712c39aca40ffa85ed6d",
+      "pageText": "{{child.name}} yerde kıvrılmış büyük bir yaprak gördü. Böğürtlen yanındaydı. Yakın kenar öteki kenarı gizliyordu. Bir yanında ince sapı görünüyordu.",
+      "review": "Böğürtlen çocuğun yanında; çantası p3'te anılır."
+    },
+    {
+      "bookID": "pilot56_book_l2_bear_event03_v1",
+      "pageNumber": 8,
+      "assetID": "v4_blackberry_fruit_r1",
+      "priority": 150,
+      "templateID": "p56_runtime_p56_v4_pilot56_book_l2_bear_event03_v1_p08",
+      "templateSHA256": "76f817c9b7356699c2388a0c55be321bbda21184f46b027c45d54906641d9d56",
+      "pageText": "{{child.name}} patikaya döndü, kıvrılmış yaprak yerde kaldı. Böğürtlen kendi çantasından bir böğürtlen çıkardı. \"Neyse ki benimkinde var,\" dedi. İkisi güldü.",
+      "review": "Böğürtlen kendi çantasından gerçek bir böğürtlen çıkarır."
+    },
+    {
+      "bookID": "pilot56_book_l2_owl_event02_v1",
+      "pageNumber": 1,
+      "assetID": "v4_occluded_leaf_overview_r1",
+      "priority": 150,
+      "templateID": "p56_runtime_p56_v4_pilot56_book_l2_owl_event02_v1_p01",
+      "templateSHA256": "cd9e0ff1a4bde88983b3ac218e1ad3a999e74b9a6806b3c2c268e26b11ae1e5e",
+      "pageText": "{{child.name}} yerde üst üste duran yapraklar gördü. Yıldız alçak bir dala konmuştu. İki kuru yaprak, yeşil bir yaprağın ortasını örtüyordu. İki yanda ayrı yeşil uçlar görünüyordu.",
+      "review": "İki kuru yaprak yeşil yaprağın ortasını örter; iki yanda ayrı uçlar."
+    },
+    {
+      "bookID": "pilot56_book_l2_owl_event02_v1",
+      "pageNumber": 5,
+      "assetID": "v4_occluded_leaf_vein_gap_r1",
+      "priority": 150,
+      "templateID": "p56_runtime_p56_v4_pilot56_book_l2_owl_event02_v1_p05",
+      "templateSHA256": "2be515d40cc0eff09e5344bc8d4f19935844cc32913387955269045e913cb82c",
+      "pageText": "{{child.name}} sivri uçtaki damarla sapın yanındaki damarı karşılaştırdı. \"Hımm… sen ne görüyorsun?\" dedi Yıldız. \"Aynı çizgi!\" dedi {{child.name}}.",
+      "review": "Uç ve sap damarı aynı çizgi; örtücüler kaldırılmaz."
+    },
+    {
+      "bookID": "pilot56_book_l3_fox_event02_v1",
+      "pageNumber": 5,
+      "assetID": "v4_leaf_round_drop_r1",
+      "priority": 150,
+      "templateID": "p56_runtime_p56_v4_pilot56_book_l3_fox_event02_v1_p05",
+      "templateSHA256": "1c0f5c69347792349f3fe54f3cb4997f671b66078a85fa0c9558907d38bc531c",
+      "pageText": "İki damla birleşip tek damla oldu! Ortadaki ince çizgi kayboldu. Tarçın şaşkınlıkla kulaklarını dikti. \"Kardeşler sarıldı,\" dedi usulca.",
+      "review": "İki damla birleşmiş, uçta tek yuvarlak damla; çizgi kaybolmuş."
+    },
+    {
+      "bookID": "pilot56_book_l3_fox_event02_v1",
+      "pageNumber": 7,
+      "assetID": "v4_green_leaf_r1",
+      "priority": 150,
+      "templateID": "p56_runtime_p56_v4_pilot56_book_l3_fox_event02_v1_p07",
+      "templateSHA256": "bf0913319b28aeb4aea175e2fac52fa60a3cc666a4a31afa7211e2f7f77c9e7e",
+      "pageText": "Büyük damla yapraktan ayrılıp toprağa düştü. Pıt! Yaprağın ucunda küçük bir ıslaklık kaldı. Tarçın toprağı kokladı ve hapşırdı. {{child.name}} karnını tutarak güldü.",
+      "review": "Damla ayrıldı; yaprak yerinde kalır. Düşüş anı çizilmez."
+    },
+    {
+      "bookID": "pilot56_book_l3_hedgehog_event02_v1",
+      "pageNumber": 2,
+      "assetID": "v4_kestane_identity_r1",
+      "priority": 100,
+      "templateID": "p56_runtime_p56_v4_pilot56_book_l3_hedgehog_event02_v1_p02",
+      "templateSHA256": "1cc7fc546cf6f1d167f10e755b07b843063e3851abb6ad8f2897a2263e29fa81",
+      "pageText": "{{child.name}} iki damlanın birbirine yaklaştığını fark etti. \"Biraz daha bekleyebilirim,\" dedi. Ellerini geri çekti. Kestane de yerinden kıpırdamadı. Ne olacağını görmek istiyordu.",
+      "review": "Kestane yerinden kıpırdamadan bekliyor."
+    },
+    {
+      "bookID": "pilot56_book_l3_hedgehog_event02_v1",
+      "pageNumber": 5,
+      "assetID": "v4_leaf_round_drop_r1",
+      "priority": 150,
+      "templateID": "p56_runtime_p56_v4_pilot56_book_l3_hedgehog_event02_v1_p05",
+      "templateSHA256": "4c5890105d6492b97ddd816d6b14e6af5f1f91730313c72581c15b6127adc1e2",
+      "pageText": "İki damla birleşip tek damla oldu! Ortadaki ince çizgi kayboldu. Kestane şaşırıp top oldu. Sonra yavaşça açıldı: \"İkimiz de kazandık!\"",
+      "review": "İki damla birleşmiş, uçta tek yuvarlak damla; çizgi kaybolmuş."
+    },
+    {
+      "bookID": "pilot56_book_l3_hedgehog_event02_v1",
+      "pageNumber": 7,
+      "assetID": "v4_green_leaf_r1",
+      "priority": 150,
+      "templateID": "p56_runtime_p56_v4_pilot56_book_l3_hedgehog_event02_v1_p07",
+      "templateSHA256": "30c696e9957905b2411c0b2e1fff34042d00e19d0be4af60b728af4ca368114f",
+      "pageText": "Büyük damla yapraktan ayrılıp toprağa düştü. Pıt! Yaprağın ucunda küçük bir ıslaklık kaldı. Kestane'nin dikeninde de minik bir damla parlıyordu.",
+      "review": "Damla ayrıldı; yaprak yerinde kalır. Düşüş anı çizilmez."
+    },
+    {
+      "bookID": "pilot56_book_l3_cat_event02_v1",
+      "pageNumber": 1,
+      "assetID": "v4_simit_identity_r1",
+      "priority": 100,
+      "templateID": "p56_runtime_p56_v4_pilot56_book_l3_cat_event02_v1_p01",
+      "templateSHA256": "63a7f97b11c1ea576a13e3a851449ffc3a04037d45ad5b0bf4b541f1c5a57b43",
+      "pageText": "{{child.name}} alçak yaprağın ucunda iki damla gördü. Biri küçük, öteki biraz büyüktü. Simit damlalara bakıp gözlerini kıstı. \"Bunlar yarışıyor mu?\" diye sordu.",
+      "review": "Simit damlalara bakıyor; patisi henüz uzanmadı."
+    },
+    {
+      "bookID": "pilot56_book_l3_cat_event02_v1",
+      "pageNumber": 5,
+      "assetID": "v4_leaf_round_drop_r1",
+      "priority": 150,
+      "templateID": "p56_runtime_p56_v4_pilot56_book_l3_cat_event02_v1_p05",
+      "templateSHA256": "5472bbc11640ebf1d234074879ce2202bb85b882baa0621939ff6e11a5fca8b2",
+      "pageText": "İki damla birleşip tek damla oldu! Ortadaki ince çizgi kayboldu. Simit'in gözleri kocaman oldu. \"Yarışmadılar, birleştiler!\" dedi şaşkın şaşkın.",
+      "review": "İki damla birleşmiş, uçta tek yuvarlak damla; çizgi kaybolmuş."
+    },
+    {
+      "bookID": "pilot56_book_l3_cat_event02_v1",
+      "pageNumber": 7,
+      "assetID": "v4_green_leaf_r1",
+      "priority": 150,
+      "templateID": "p56_runtime_p56_v4_pilot56_book_l3_cat_event02_v1_p07",
+      "templateSHA256": "8cfe9fce4adbcdf267c3572fe596c13a3dfedd2dba75c8d389e75489d5234836",
+      "pageText": "Büyük damla yapraktan ayrılıp toprağa düştü. Pıt! Simit'in burnuna minik bir sıçrama geldi. Simit hapşırdı, {{child.name}} de güldü.",
+      "review": "Damla ayrıldı; yaprak yerinde kalır. Düşüş anı çizilmez."
+    },
+    {
+      "bookID": "pilot56_book_l3_bear_event02_v1",
+      "pageNumber": 1,
+      "assetID": "v4_bogurtlen_identity_r1",
+      "priority": 100,
+      "templateID": "p56_runtime_p56_v4_pilot56_book_l3_bear_event02_v1_p01",
+      "templateSHA256": "6d482c45022093acfbfae768774dbec24bd303ea7e1fbcfc26b686d39905e0be",
+      "pageText": "{{child.name}} alçak yaprağın ucunda iki damla gördü. Biri küçük, öteki biraz büyüktü. Böğürtlen yanına usulca oturdu. Gözlerini damlalara dikti.",
+      "review": "Böğürtlen yaprağın yanına usulca oturmuş; çanta p3'te açılır."
+    },
+    {
+      "bookID": "pilot56_book_l3_bear_event02_v1",
+      "pageNumber": 5,
+      "assetID": "v4_leaf_round_drop_r1",
+      "priority": 150,
+      "templateID": "p56_runtime_p56_v4_pilot56_book_l3_bear_event02_v1_p05",
+      "templateSHA256": "c2863788a466a00a897aec171363bbdc544ae14e610285e6c826db537d5f77cd",
+      "pageText": "İki damla birleşip tek damla oldu! Ortadaki ince çizgi kayboldu. Böğürtlen gözlerini kırpıştırdı. \"Şimdi kocaman bir böğürtlen kadar,\" dedi.",
+      "review": "İki damla birleşmiş, uçta tek yuvarlak damla; çizgi kaybolmuş."
+    },
+    {
+      "bookID": "pilot56_book_l3_bear_event02_v1",
+      "pageNumber": 7,
+      "assetID": "v4_green_leaf_r1",
+      "priority": 150,
+      "templateID": "p56_runtime_p56_v4_pilot56_book_l3_bear_event02_v1_p07",
+      "templateSHA256": "d25af8049bd02d1a7db721fd9da12e7b1a1366f68b51177d49d5270f4bfa7a8c",
+      "pageText": "Büyük damla yapraktan ayrılıp toprağa düştü. Pıt! Yaprağın ucunda küçük bir ıslaklık kaldı. Böğürtlen elindeki böğürtleni keyifle yedi.",
+      "review": "Damla ayrıldı; yaprak yerinde kalır. Düşüş anı çizilmez."
+    },
+    {
+      "bookID": "pilot56_book_l3_bear_event02_v1",
+      "pageNumber": 3,
+      "assetID": "v4_blackberry_fruit_r1",
+      "priority": 120,
+      "templateID": "p56_runtime_p56_v4_pilot56_book_l3_bear_event02_v1_p03",
+      "templateSHA256": "731bcb04d178eb5cdcc4092cf37df271a4010005bb38ee02f65dbbdb37644c01",
+      "pageText": "Böğürtlen damlalara baktı. \"Biri böğürtlen kadar, biri yaban mersini kadar,\" dedi. Çantasından bir böğürtlen çıkarıp karşılaştırdı. {{child.name}} karnını tutarak güldü.",
+      "review": "Böğürtlen çantasından bir böğürtlen çıkarıp damlayla karşılaştırır."
+    },
+    {
+      "bookID": "pilot56_book_l3_fox_event03_v1",
+      "pageNumber": 6,
+      "assetID": "v4_leaf_round_drop_r1",
+      "priority": 150,
+      "templateID": "p56_runtime_p56_v4_pilot56_book_l3_fox_event03_v1_p06",
+      "templateSHA256": "ba3c5cc51400d6699b647caedfc2d26b9514432a2c6828b54fd17e7bdb266d4d",
+      "pageText": "{{child.name}} damlanın iki yerini karşılaştırdı. \"Önce ortadaydı, şimdi uçta!\" dedi. Değişen şeyi kendi gözleriyle bulmuştu. Tarçın sevinçle bir tur attı.",
+      "review": "Damla artık yaprağın ucunda; ortadaki ilk yer çizilmez."
+    },
+    {
+      "bookID": "pilot56_book_l3_hedgehog_event03_v1",
+      "pageNumber": 2,
+      "assetID": "v4_kestane_identity_r1",
+      "priority": 100,
+      "templateID": "p56_runtime_p56_v4_pilot56_book_l3_hedgehog_event03_v1_p02",
+      "templateSHA256": "3a55d2be2a61c7863d1dbc3b193b4deb61f6dd0b502449def9b3452a38850f33",
+      "pageText": "{{child.name}} damlanın yerini yaprak damarıyla düşündü. \"Şimdi ortada,\" dedi. Parmağını geri çekti. Kestane de yaprağın dibinde bekledi. Damlanın nereye gideceğini görmek istiyordu.",
+      "review": "Kestane yaprağın dibinde bekliyor."
+    },
+    {
+      "bookID": "pilot56_book_l3_hedgehog_event03_v1",
+      "pageNumber": 6,
+      "assetID": "v4_leaf_round_drop_r1",
+      "priority": 150,
+      "templateID": "p56_runtime_p56_v4_pilot56_book_l3_hedgehog_event03_v1_p06",
+      "templateSHA256": "6bd9f011ffe44e359ec99d99b2d6dc4734bbf8c05de8e625665aef8c72236b85",
+      "pageText": "{{child.name}} damlanın önceki ve şimdiki yerine baktı. \"Önce ortadaydı, şimdi uçta!\" dedi. Bunu kendi gözleriyle bulmuştu. Kestane hardal yaprağını salladı.",
+      "review": "Damla artık yaprağın ucunda; ortadaki ilk yer çizilmez."
+    },
+    {
+      "bookID": "pilot56_book_l3_cat_event03_v1",
+      "pageNumber": 6,
+      "assetID": "v4_leaf_round_drop_r1",
+      "priority": 150,
+      "templateID": "p56_runtime_p56_v4_pilot56_book_l3_cat_event03_v1_p06",
+      "templateSHA256": "c4c8bd3042e7dc0dd6240bfa45a2f3c9babea196a4b9c998fea5108d74c2c740",
+      "pageText": "{{child.name}} damlanın önceki ve şimdiki yerini karşılaştırdı. \"Önce ortadaydı, şimdi uçta!\" dedi. Değişeni kendi gözleriyle bulmuştu. Simit önce zıpladı, sonra düşündü.",
+      "review": "Damla artık yaprağın ucunda; ortadaki ilk yer çizilmez."
+    },
+    {
+      "bookID": "pilot56_book_l3_bear_event03_v1",
+      "pageNumber": 1,
+      "assetID": "v4_bogurtlen_identity_r1",
+      "priority": 100,
+      "templateID": "p56_runtime_p56_v4_pilot56_book_l3_bear_event03_v1_p01",
+      "templateSHA256": "2f2561d2e04d71a2f79f1eb9cc75206a99a363e36249e03f24c9a45e7cf7256a",
+      "pageText": "{{child.name}} alçak yaprağın ortasında bir damla gördü. İnce bir damar suyun altında görünüyordu. Böğürtlen yanına usulca oturdu. \"Acele yok, ben buradayım,\" dedi.",
+      "review": "Böğürtlen yaprağın yanına usulca oturmuş."
+    },
+    {
+      "bookID": "pilot56_book_l3_bear_event03_v1",
+      "pageNumber": 6,
+      "assetID": "v4_leaf_round_drop_r1",
+      "priority": 150,
+      "templateID": "p56_runtime_p56_v4_pilot56_book_l3_bear_event03_v1_p06",
+      "templateSHA256": "d9b4b5246841b991c5ae02b021c28aa265182fb8ed7fb20117540b9c5f077fd2",
+      "pageText": "{{child.name}} damlanın önceki ve şimdiki yerini karşılaştırdı. \"Önce ortadaydı, şimdi uçta!\" dedi. Değişen şeyi kendi gözleriyle bulmuştu, sevindi.",
+      "review": "Damla artık yaprağın ucunda; ortadaki ilk yer çizilmez."
+    },
+    {
+      "bookID": "pilot56_book_a1_fox_v1",
+      "pageNumber": 1,
+      "assetID": "v4_clearing_shadow_threshold_r1",
+      "priority": 150,
+      "templateID": "p56_runtime_p56_v4_pilot56_book_a1_fox_v1_p01",
+      "templateSHA256": "2dd2b1a145c1002c8ac409ed9d28616f439ad511878c06514b8683d15a1a81fa",
+      "pageText": "{{child.name}} ile Tarçın, Fısıldayan Orman’daki geniş patikadaydı. Yanlarında güneşli bir açıklık uzanıyordu. Karşıdaki büyük ağacın gölgesi serin görünüyordu. \"Oraya gidip dönelim,\" dedi {{child.name}}.",
+      "review": "Patika, güneşli düz açıklık, karşıda büyük ağacın gölgesi; adım henüz yok."
+    },
+    {
+      "bookID": "pilot56_book_a1_fox_v1",
+      "pageNumber": 4,
+      "assetID": "v4_round_stopping_stone_r1",
+      "priority": 150,
+      "templateID": "p56_runtime_p56_v4_pilot56_book_a1_fox_v1_p04",
+      "templateSHA256": "348a3bd4ff2c741439d4c243a9e2533fd8e02be6e1df08b39121e517e71f8382",
+      "pageText": "{{child.name}} önündeki toprağa baktı. \"Önce şu taşa kadar,\" dedi. Bir adımlık yer seçip oraya bastı. Tarçın kuyruğunu sallayarak yanına geldi.",
+      "review": "Çocuğun ilk hedef seçtiği taş; nesne kırpımı."
+    },
+    {
+      "bookID": "pilot56_book_a1_fox_v1",
+      "pageNumber": 7,
+      "assetID": "v4_tree_trunk_soil_r1",
+      "priority": 150,
+      "templateID": "p56_runtime_p56_v4_pilot56_book_a1_fox_v1_p07",
+      "templateSHA256": "210ea60b0b60d83e3bc65ccf2093f3bfb3b785c8ca94a996356ef4818a04baa6",
+      "pageText": "Büyük ağacın gölgesine vardıklarında {{child.name}} geriye baktı. Uzak görünen açıklık birkaç küçük adımdan oluşmuştu. Tarçın ağacın kabuğunu kokladı. \"Burası yosun ve gölge kokuyor,\" dedi.",
+      "review": "Büyük ağacın gövdesi; varılan gölge, gövde kırpımı."
+    },
+    {
+      "bookID": "pilot56_book_a1_hedgehog_v1",
+      "pageNumber": 1,
+      "assetID": "v4_clearing_shadow_threshold_r1",
+      "priority": 150,
+      "templateID": "p56_runtime_p56_v4_pilot56_book_a1_hedgehog_v1_p01",
+      "templateSHA256": "f767573109dfebdf63ed36752ec21832a073f1032ec2def7a7349636b1d6f197",
+      "pageText": "{{child.name}} ile Kestane, Fısıldayan Orman’daki geniş patikadaydı. Yanlarında güneşli bir açıklık uzanıyordu. Karşıdaki büyük ağacın gölgesi serin görünüyordu. \"Oraya gidip dönelim mi?\" dedi {{child.name}}.",
+      "review": "Patika, güneşli düz açıklık, karşıda büyük ağacın gölgesi; adım henüz yok."
+    },
+    {
+      "bookID": "pilot56_book_a1_hedgehog_v1",
+      "pageNumber": 4,
+      "assetID": "v4_round_stopping_stone_r1",
+      "priority": 150,
+      "templateID": "p56_runtime_p56_v4_pilot56_book_a1_hedgehog_v1_p04",
+      "templateSHA256": "f43c17f5f8e1dd1783e0b0f59c8110cba52e0d5f83ce281df82ebebd6bcce220",
+      "pageText": "{{child.name}} önündeki toprağa baktı. \"Önce şu taşa kadar,\" dedi. Bir adımlık yer seçip oraya bastı. Kestane papatyasını sallayarak yanına geldi.",
+      "review": "Çocuğun ilk hedef seçtiği taş; nesne kırpımı."
+    },
+    {
+      "bookID": "pilot56_book_a1_hedgehog_v1",
+      "pageNumber": 7,
+      "assetID": "v4_tree_trunk_soil_r1",
+      "priority": 150,
+      "templateID": "p56_runtime_p56_v4_pilot56_book_a1_hedgehog_v1_p07",
+      "templateSHA256": "100da5182e7d258068ab2062bf85d9e00103558c303d25ff93d9c0b5cd0513f6",
+      "pageText": "Büyük ağacın gölgesine vardıklarında {{child.name}} geriye baktı. Uzak görünen açıklık birkaç küçük adımdan oluşmuştu. Kestane dikenlerindekileri saydı. \"Papatya, yaprak… bir de sen varsın!\"",
+      "review": "Büyük ağacın gövdesi; varılan gölge, gövde kırpımı."
+    },
+    {
+      "bookID": "pilot56_book_a1_cat_v1",
+      "pageNumber": 1,
+      "assetID": "v4_clearing_shadow_threshold_r1",
+      "priority": 150,
+      "templateID": "p56_runtime_p56_v4_pilot56_book_a1_cat_v1_p01",
+      "templateSHA256": "630cb39c2198110268dc5ea626352f491838aecd57a818bb8742af53a0476cbe",
+      "pageText": "{{child.name}} ile Simit, Fısıldayan Orman’daki geniş patikadaydı. Simit bugün şehirden ziyarete gelmişti. Yanlarında güneşli bir açıklık uzanıyordu. Karşıdaki büyük ağaca gidip dönmek istediler.",
+      "review": "Patika, güneşli düz açıklık, karşıda büyük ağacın gölgesi; adım henüz yok."
+    },
+    {
+      "bookID": "pilot56_book_a1_cat_v1",
+      "pageNumber": 4,
+      "assetID": "v4_round_stopping_stone_r1",
+      "priority": 150,
+      "templateID": "p56_runtime_p56_v4_pilot56_book_a1_cat_v1_p04",
+      "templateSHA256": "e2a81dbc6c53204155ba0ccb9d58723cfa5c7e1c368a9020ea2cb1fde1e8c37e",
+      "pageText": "{{child.name}} önündeki toprağa baktı. \"Önce şu taşa kadar,\" dedi. Bir adımlık yer seçip oraya bastı. Simit heyecandan bir zıpladı, sonra geri dönüp yanına oturdu.",
+      "review": "Çocuğun ilk hedef seçtiği taş; nesne kırpımı."
+    },
+    {
+      "bookID": "pilot56_book_a1_cat_v1",
+      "pageNumber": 7,
+      "assetID": "v4_tree_trunk_soil_r1",
+      "priority": 150,
+      "templateID": "p56_runtime_p56_v4_pilot56_book_a1_cat_v1_p07",
+      "templateSHA256": "cd3a1c694147732863a54ed0a29f1e53203f0a965d501ed67bfdafde7312da8c",
+      "pageText": "Büyük ağacın gölgesine vardıklarında {{child.name}} geriye baktı. Uzak görünen açıklık birkaç küçük adımdan oluşmuştu. Simit ağacın gövdesine baktı. \"Bu ağaç bizim apartmandan uzun!\" dedi.",
+      "review": "Büyük ağacın gövdesi; varılan gölge, gövde kırpımı."
+    },
+    {
+      "bookID": "pilot56_book_a1_fox_event03_v1",
+      "pageNumber": 1,
+      "assetID": "v4_tarcin_identity_r1",
+      "priority": 100,
+      "templateID": "p56_runtime_p56_v4_pilot56_book_a1_fox_event03_v1_p01",
+      "templateSHA256": "e42b9af495b42ee41cc9d6b87f4f34640cfc67b6d77f9e5fdf21ab70da5e7f3b",
+      "pageText": "{{child.name}} düz açıklıkta iki renk toprak gördü. Bir yanı açık kahve, öbür yanı koyuydu. Tarçın yanındaydı. İlerideki geniş ağaca yürüyüp dönmek istiyorlardı.",
+      "review": "Tarçın açıklıkta çocuğun yanında ayakta."
+    },
+    {
+      "bookID": "pilot56_book_a1_fox_event03_v1",
+      "pageNumber": 7,
+      "assetID": "v4_tree_trunk_soil_r1",
+      "priority": 150,
+      "templateID": "p56_runtime_p56_v4_pilot56_book_a1_fox_event03_v1_p07",
+      "templateSHA256": "def7bb0d361dd4eb607bd2a968e99e3629af9a422ba215d69a80f13726ebde2c",
+      "pageText": "{{child.name}} ağacın gölgesine varıp sınıra baktı. İlk durduğu yer şimdi gerideydi. Tarçın'ın burnunda biraz koyu toprak vardı. {{child.name}} onu parmağıyla sildi.",
+      "review": "Varılan geniş ağacın gövdesi; iki renkli toprak sınırı çizilmez."
+    },
+    {
+      "bookID": "pilot56_book_a1_hedgehog_event03_v1",
+      "pageNumber": 1,
+      "assetID": "v4_kestane_identity_r1",
+      "priority": 100,
+      "templateID": "p56_runtime_p56_v4_pilot56_book_a1_hedgehog_event03_v1_p01",
+      "templateSHA256": "001ec2f0fb24c37f13a7564ced3d091b9cbfe9df39549e47754747a6797c2129",
+      "pageText": "{{child.name}} düz açıklıkta iki renk toprak gördü. Bir yanı açık kahve, öbür yanı koyuydu. Kestane yanındaydı. İlerideki geniş ağaca yürüyüp dönmek istiyorlardı.",
+      "review": "Kestane açıklıkta çocuğun yanında."
+    },
+    {
+      "bookID": "pilot56_book_a1_hedgehog_event03_v1",
+      "pageNumber": 7,
+      "assetID": "v4_tree_trunk_soil_r1",
+      "priority": 150,
+      "templateID": "p56_runtime_p56_v4_pilot56_book_a1_hedgehog_event03_v1_p07",
+      "templateSHA256": "06a79afba06dab5082f55e0d80afb62793d2003999c8226e64ef46d9b438e670",
+      "pageText": "{{child.name}} ağacın gölgesine varıp sınıra baktı. İlk durduğu yer şimdi gerideydi. Kestane’nin dikenlerinde iki renk toprak tozu vardı. \"Haritam üstümde,\" dedi Kestane.",
+      "review": "Varılan geniş ağacın gövdesi; iki renkli toprak sınırı çizilmez."
+    },
+    {
+      "bookID": "pilot56_book_a1_cat_event03_v1",
+      "pageNumber": 1,
+      "assetID": "v4_simit_identity_r1",
+      "priority": 100,
+      "templateID": "p56_runtime_p56_v4_pilot56_book_a1_cat_event03_v1_p01",
+      "templateSHA256": "db9c71c7c4e0e7233b5f5e021db6d542ed23b7e41e10fb036526bc74b060a0c8",
+      "pageText": "{{child.name}} düz açıklıkta iki renk toprak gördü. Bir yanı açık kahve, öbür yanı koyuydu. Simit yanındaydı. İlerideki geniş ağaca yürüyüp dönmek istiyorlardı.",
+      "review": "Simit açıklıkta çocuğun yanında."
+    },
+    {
+      "bookID": "pilot56_book_a1_cat_event03_v1",
+      "pageNumber": 7,
+      "assetID": "v4_tree_trunk_soil_r1",
+      "priority": 150,
+      "templateID": "p56_runtime_p56_v4_pilot56_book_a1_cat_event03_v1_p07",
+      "templateSHA256": "b1e4f52b5b278aa9fee060e633b4de3290bb099e7d7a262bdd8fd983fd539b95",
+      "pageText": "{{child.name}} ağacın gölgesine varıp sınıra baktı. İlk durduğu yer şimdi gerideydi. Simit'in patileri iki renge bulanmıştı. \"Şehre çizgili patilerle döneceğim,\" dedi gururla.",
+      "review": "Varılan geniş ağacın gövdesi; iki renkli toprak sınırı çizilmez."
+    },
+    {
+      "bookID": "pilot56_book_a2_fox_v1",
+      "pageNumber": 1,
+      "assetID": "v4_marker_parts_separate_reversed_r1",
+      "priority": 150,
+      "templateID": "p56_runtime_p56_v4_pilot56_book_a2_fox_v1_p01",
+      "templateSHA256": "a5b2af30f4d30a9c59a9f8a0e45d7a75c8935ba88c7499c6ea4001606a7029fe",
+      "pageText": "{{child.name}} ile Tarçın, Fısıldayan Orman’daki geniş patikada yürüdü. Yolun ayrıldığı yerde geniş bir kütük vardı. Üstünde iki tahta işaret parçası duruyordu. Yol işareti yarım kalmıştı.",
+      "review": "Kütükte ayrı çizgi ve ok ucu; p6'da ok yarım tur çevrilir, yani ters."
+    },
+    {
+      "bookID": "pilot56_book_a2_fox_v1",
+      "pageNumber": 7,
+      "assetID": "v4_marker_parts_completed_arrow_r1",
+      "priority": 150,
+      "templateID": "p56_runtime_p56_v4_pilot56_book_a2_fox_v1_p07",
+      "templateSHA256": "c5ac3b8b8708f92d7d4acff0edd47adff84564083c747619a50fcb06a33c1b1b",
+      "pageText": "Ok, yanlarındaki açıklığı gösteriyordu. \"Sırayı ben buldum, sen tuttun,\" dedi {{child.name}}. Tarçın kuyruğunu salladı. Sonra oku kokladı: \"Bu da başarı kokuyor.\"",
+      "review": "Tamamlanmış ok açıklığı gösterir."
+    },
+    {
+      "bookID": "pilot56_book_a2_owl_v1",
+      "pageNumber": 7,
+      "assetID": "v4_marker_parts_completed_arrow_r1",
+      "priority": 150,
+      "templateID": "p56_runtime_p56_v4_pilot56_book_a2_owl_v1_p07",
+      "templateSHA256": "eccee7780b0e2da782112666edc947a0d639d731d4ac908fd1e1c3a065df7c70",
+      "pageText": "Ok, yanlarındaki açıklığı gösteriyordu. \"Sen tuttun, ben yerleştirdim,\" dedi {{child.name}}. Yıldız tüylerini kabarttı. Göğsündeki yıldız biçimli tüy güneşte parladı.",
+      "review": "Tamamlanmış ok açıklığı gösterir. P1'de ters parça iddiası olmadığı için ayrı parça çizimi kullanılmaz."
+    },
+    {
+      "bookID": "pilot56_book_a2_bear_v1",
+      "pageNumber": 3,
+      "assetID": "v4_bogurtlen_identity_r1",
+      "priority": 100,
+      "templateID": "p56_runtime_p56_v4_pilot56_book_a2_bear_v1_p03",
+      "templateSHA256": "6a5999192bb1582f66096a25d5704739fb5ccd2d99d64c6e2126fd98619cc443",
+      "pageText": "Böğürtlen kütüğün yanına pat diye oturdu; kütük hafifçe sallanıp durdu. \"Hop, pardon!\" dedi, ağzındaki böğürtleni yutarak. \"Ben tutayım, sen yerleştir.\" {{child.name}} kıkır kıkır güldü.",
+      "review": "Böğürtlen kütüğün yanına oturmuş; çanta p7'de açılır."
+    },
+    {
+      "bookID": "pilot56_book_a2_bear_v1",
+      "pageNumber": 7,
+      "assetID": "v4_marker_parts_completed_arrow_r1",
+      "priority": 150,
+      "templateID": "p56_runtime_p56_v4_pilot56_book_a2_bear_v1_p07",
+      "templateSHA256": "7f619fbabb04305f5286f4af2e42fa03432ae5190e3bec6c39d226fd16fc2972",
+      "pageText": "Ok, yanlarındaki açıklığı gösteriyordu. \"Sen tuttun, ben sıraladım,\" dedi {{child.name}}. Böğürtlen çantasından iki böğürtlen çıkardı. Birini {{child.name}}'e uzattı.",
+      "review": "Tamamlanmış ok açıklığı gösterir."
+    },
+    {
+      "bookID": "pilot56_book_a2_fox_event02_v1",
+      "pageNumber": 1,
+      "assetID": "v4_marker_parts_separate_reversed_r1",
+      "priority": 150,
+      "templateID": "p56_runtime_p56_v4_pilot56_book_a2_fox_event02_v1_p01",
+      "templateSHA256": "bae5bf7ab49f853221c5a000606f7e84eb5f41950d558acab6dbac93a2359d3d",
+      "pageText": "{{child.name}} geniş kütüğün üstünde iki tahta parça gördü. Tarçın yanındaydı. Birinde çizgi, ötekinde ok ucu vardı. Açıklığın yol işareti yarım kalmıştı.",
+      "review": "Ok ucu çizgiye ters (p2); parçalar ayrı."
+    },
+    {
+      "bookID": "pilot56_book_a2_fox_event02_v1",
+      "pageNumber": 7,
+      "assetID": "v4_marker_parts_completed_arrow_r1",
+      "priority": 150,
+      "templateID": "p56_runtime_p56_v4_pilot56_book_a2_fox_event02_v1_p07",
+      "templateSHA256": "b22c52bfe91ca01fddc87b7b8d1b687d3ae3144c0f305fe0258ec77bf19a326a",
+      "pageText": "Ok, düz açıklığı gösteriyordu. {{child.name}} arkadaşına teşekkür etti. Tarçın hâlâ kendi kuyruğunun peşinde dönüp duruyordu. {{child.name}} gülmeden edemedi.",
+      "review": "Ok düz açıklığı gösterir."
+    },
+    {
+      "bookID": "pilot56_book_a2_fox_event03_v1",
+      "pageNumber": 1,
+      "assetID": "v4_tarcin_identity_r1",
+      "priority": 100,
+      "templateID": "p56_runtime_p56_v4_pilot56_book_a2_fox_event03_v1_p01",
+      "templateSHA256": "7f259e72a49573ee0b041f412bfb0b235302830a43c926a6a6a109b591396c9f",
+      "pageText": "{{child.name}} geniş kütüğün üstünde iki işaret parçası gördü. Tarçın de oradaydı. Tahtalarda kısa ve uzun çizgiler vardı. Açıklığı gösterecek ok yarım kalmıştı.",
+      "review": "Tarçın kütüğün yanında ayakta. Kısa/uzun çizgili parçalar mevcut çizimlerle uyuşmadığı için tahta çizilmez."
+    },
+    {
+      "bookID": "pilot56_book_a2_owl_event03_v1",
+      "pageNumber": 1,
+      "assetID": "v4_yildiz_identity_r1",
+      "priority": 100,
+      "templateID": "p56_runtime_p56_v4_pilot56_book_a2_owl_event03_v1_p01",
+      "templateSHA256": "8f6631f6344e21347e0ede624b68f1a725c38e52f76b91fe41c3d6eba5e6bc3e",
+      "pageText": "{{child.name}} geniş kütüğün üstünde iki işaret parçası gördü. Yıldız alçak bir dala konmuştu. Tahtalarda kısa ve uzun çizgiler vardı. Açıklığı gösterecek ok yarım kalmıştı.",
+      "review": "Yıldız alçak bir dala konmuş. Kısa/uzun çizgili parçalar çizilmez."
+    },
+    {
+      "bookID": "pilot56_book_a2_bear_event03_v1",
+      "pageNumber": 1,
+      "assetID": "v4_bogurtlen_identity_r1",
+      "priority": 100,
+      "templateID": "p56_runtime_p56_v4_pilot56_book_a2_bear_event03_v1_p01",
+      "templateSHA256": "9b5f5c68e312bed93e2d5ee59552da8c1f931cc703a647f9cacf08e96832073f",
+      "pageText": "{{child.name}} geniş kütüğün üstünde iki işaret parçası gördü. Böğürtlen yanındaydı. Tahtalarda kısa ve uzun çizgiler vardı. Açıklığı gösterecek ok yarım kalmıştı.",
+      "review": "Böğürtlen çocuğun yanında. Kısa/uzun çizgili parçalar çizilmez."
+    },
+    {
+      "bookID": "pilot56_book_a3_owl_v1",
+      "pageNumber": 1,
+      "assetID": "v4_yildiz_identity_r1",
+      "priority": 100,
+      "templateID": "p56_runtime_p56_v4_pilot56_book_a3_owl_v1_p01",
+      "templateSHA256": "60d245e22d310fc0e6892e25de86fd4c2ce215121255bda5c5c860084e39c561",
+      "pageText": "{{child.name}} ile Yıldız açıklıkta durdu. {{child.name}} cebine baktı; küçük mendili orada değildi! En sevdiği mendildi. Biraz önce patikada yürümüşlerdi.",
+      "review": "Yıldız açıklıkta çocuğun yanında."
+    },
+    {
+      "bookID": "pilot56_book_a3_owl_v1",
+      "pageNumber": 5,
+      "assetID": "v4_forked_root_r1",
+      "priority": 150,
+      "templateID": "p56_runtime_p56_v4_pilot56_book_a3_owl_v1_p05",
+      "templateSHA256": "7cb9f6c31e7684305a7f7db449faec6380a69419b103a0126dd8a923a9108431",
+      "pageText": "Yıldız yolda bir esnedi, bir daha esnedi. {{child.name}}'in yanakları gülümsemeyle kabardı. Gözleri patikanın kenarındaydı. İki ucu ayrılan bir kök görünce durdu: \"Ben burada durmuştum!\"",
+      "review": "P2'deki hatırlama değil; p5'te yeniden bulunan çatallı kök sahnede."
+    },
+    {
+      "bookID": "pilot56_book_a3_owl_v1",
+      "pageNumber": 6,
+      "assetID": "v4_leaflike_handkerchief_r1",
+      "priority": 120,
+      "templateID": "p56_runtime_p56_v4_pilot56_book_a3_owl_v1_p06",
+      "templateSHA256": "dfc341a83d7705680352c23217ea8977bb16677658975a1c8ec8a52a54128a84",
+      "pageText": "{{child.name}} kökün yanına eğildi. Mendil oradaydı! Kendi eliyle alıp silkeledi. Yıldız kanatlarını hafifçe açıp kapadı; bu onun alkışıydı.",
+      "review": "Mendil kökün yanında bulunup alınır."
+    },
+    {
+      "bookID": "pilot56_book_a3_owl_v1",
+      "pageNumber": 7,
+      "assetID": "v4_leaflike_handkerchief_r1",
+      "priority": 150,
+      "templateID": "p56_runtime_p56_v4_pilot56_book_a3_owl_v1_p07",
+      "templateSHA256": "73a3bda99ca9d6e6025fb1513f79285a70ef016070a0d658f700af36049d3489",
+      "pageText": "{{child.name}} mendili katlayıp cebine koydu. \"Kökü hatırladım, mendili buldum,\" dedi. Yıldız başını yana yatırdı. \"Ne iyi bakmışsın,\" dedi kısaca.",
+      "review": "Mendil katlanıp cebe konur; elde tutulan mendil nesnesi."
+    },
+    {
+      "bookID": "pilot56_book_a3_cat_v1",
+      "pageNumber": 1,
+      "assetID": "v4_simit_identity_r1",
+      "priority": 100,
+      "templateID": "p56_runtime_p56_v4_pilot56_book_a3_cat_v1_p01",
+      "templateSHA256": "ede9ab2a6e7e5a679113ef07eff3d8cbf176f552abcc7c5b24ad6f4b745578c5",
+      "pageText": "{{child.name}} ile Simit açıklıkta durdu. {{child.name}} cebine baktı; küçük mendili orada değildi! En sevdiği mendildi. Biraz önce patikada yürümüşlerdi.",
+      "review": "Simit açıklıkta çocuğun yanında."
+    },
+    {
+      "bookID": "pilot56_book_a3_cat_v1",
+      "pageNumber": 5,
+      "assetID": "v4_forked_root_r1",
+      "priority": 150,
+      "templateID": "p56_runtime_p56_v4_pilot56_book_a3_cat_v1_p05",
+      "templateSHA256": "fbd8ae02402e622421641d6ba57e178057d83ccfa62f93f0446ddb298d3ce091",
+      "pageText": "{{child.name}} çatallı bir kök arıyordu. Gözleri patika kenarındaydı. İki ucu ayrılan bir kök görünce yavaşladı. Simit de durdu. \"Ben burada durmuştum!\" dedi {{child.name}}.",
+      "review": "P2'deki hatırlama değil; p5'te yeniden bulunan çatallı kök sahnede."
+    },
+    {
+      "bookID": "pilot56_book_a3_cat_v1",
+      "pageNumber": 6,
+      "assetID": "v4_leaflike_handkerchief_r1",
+      "priority": 120,
+      "templateID": "p56_runtime_p56_v4_pilot56_book_a3_cat_v1_p06",
+      "templateSHA256": "793d9de395fae9213a9fdc1b89d8a6423e5ed60f659a95f629762aa14fc8dc4d",
+      "pageText": "{{child.name}} kökün yanına eğildi. Mendil oradaydı! Kendi eliyle alıp silkeledi. Simit'in kuyruğu sevinçten iyice kıvrıldı. Zili de tın tın etti.",
+      "review": "Mendil kökün yanında bulunup alınır."
+    },
+    {
+      "bookID": "pilot56_book_a3_cat_v1",
+      "pageNumber": 7,
+      "assetID": "v4_leaflike_handkerchief_r1",
+      "priority": 150,
+      "templateID": "p56_runtime_p56_v4_pilot56_book_a3_cat_v1_p07",
+      "templateSHA256": "6871066a8cce6f96f8e410edfdd759b73b7ff2e37d40cd30f450f720d356dd6d",
+      "pageText": "{{child.name}} mendili katlayıp cebine koydu. \"Kökü hatırladım, mendili buldum,\" dedi. Simit başını salladı. \"Senin hafızan şehir haritasından iyi,\" dedi.",
+      "review": "Mendil katlanıp cebe konur; elde tutulan mendil nesnesi."
+    },
+    {
+      "bookID": "pilot56_book_a3_hedgehog_event02_v1",
+      "pageNumber": 1,
+      "assetID": "v4_kestane_identity_r1",
+      "priority": 100,
+      "templateID": "p56_runtime_p56_v4_pilot56_book_a3_hedgehog_event02_v1_p01",
+      "templateSHA256": "0587cbea271279e9b721bc17c233ab9ebd68458a41e8c01b516204e7455b4ddb",
+      "pageText": "{{child.name}} açıklıkta cebine baktı; mendili orada değildi. Kestane yanındaydı. Mendili az önce kısa patikada çıkarmıştı. {{child.name}} durup düşündü.",
+      "review": "Kestane açıklıkta çocuğun yanında."
+    },
+    {
+      "bookID": "pilot56_book_a3_hedgehog_event02_v1",
+      "pageNumber": 5,
+      "assetID": "v4_forked_root_r1",
+      "priority": 150,
+      "templateID": "p56_runtime_p56_v4_pilot56_book_a3_hedgehog_event02_v1_p05",
+      "templateSHA256": "55255ff29b018e02fcb5874141674faaaecba3b0de75f3519f847246c7811195",
+      "pageText": "{{child.name}} yol kenarında çatallı bir kök gördü. Bir yanı güneşteydi. \"Tanıdığım kök bu!\" dedi. Kestane köke doğru minik adımlarla yürüdü. {{child.name}} aydınlık yana yaklaştı.",
+      "review": "P2'deki hatırlama değil; p5'te yeniden bulunan çatallı kök sahnede."
+    },
+    {
+      "bookID": "pilot56_book_a3_hedgehog_event02_v1",
+      "pageNumber": 6,
+      "assetID": "v4_leaflike_handkerchief_r1",
+      "priority": 120,
+      "templateID": "p56_runtime_p56_v4_pilot56_book_a3_hedgehog_event02_v1_p06",
+      "templateSHA256": "17e20c40609b477d1a4d2b7caf849f1c2a773917bfae0a6da336321e54b45a12",
+      "pageText": "Mendil oradaydı, güneşte ısınmıştı. {{child.name}} onu kendi eliyle aldı. \"İşte mendilim,\" dedi. Kestane sevinçten top olup yuvarlandı. Tıp, tıp!",
+      "review": "Mendil kökün yanında bulunup alınır."
+    },
+    {
+      "bookID": "pilot56_book_a3_hedgehog_event02_v1",
+      "pageNumber": 7,
+      "assetID": "v4_leaflike_handkerchief_r1",
+      "priority": 150,
+      "templateID": "p56_runtime_p56_v4_pilot56_book_a3_hedgehog_event02_v1_p07",
+      "templateSHA256": "d81c17738a937c41d8faf6197ff8c297f869039bcd4698ed6d800244da0c2f9a",
+      "pageText": "{{child.name}} mendili katlayıp cebine koydu. Cebine bir kez dokundu; mendil yerindeydi. \"Güneşi hatırlamak işe yaradı,\" dedi. \"Ne iyi bakıyorsun,\" dedi Kestane.",
+      "review": "Mendil katlanıp cebe konur; elde tutulan mendil nesnesi."
+    },
+    {
+      "bookID": "pilot56_book_a3_owl_event02_v1",
+      "pageNumber": 1,
+      "assetID": "v4_yildiz_identity_r1",
+      "priority": 100,
+      "templateID": "p56_runtime_p56_v4_pilot56_book_a3_owl_event02_v1_p01",
+      "templateSHA256": "49060c4bbfa11a5e8aa94605984ece5df06c283681ac5f5a2e2e7f697583f1b5",
+      "pageText": "{{child.name}} açıklıkta cebine baktı; mendili orada değildi. Yıldız alçak bir dala konmuştu. Mendili az önce kısa patikada çıkarmıştı. {{child.name}} durup düşündü.",
+      "review": "Yıldız alçak bir dala konmuş."
+    },
+    {
+      "bookID": "pilot56_book_a3_owl_event02_v1",
+      "pageNumber": 5,
+      "assetID": "v4_forked_root_r1",
+      "priority": 150,
+      "templateID": "p56_runtime_p56_v4_pilot56_book_a3_owl_event02_v1_p05",
+      "templateSHA256": "f2dba50312a25d24c8a5df0114669fafe1f981e55f28178dbb11abdc5416dbff",
+      "pageText": "{{child.name}} patikanın kenarında çatallı bir kök buldu. Bir yanı güneşte parlıyordu. \"Tanıdığım kök!\" dedi. Yıldız köke yakın bir dala kondu. {{child.name}} aydınlık yana yaklaştı.",
+      "review": "P2'deki hatırlama değil; p5'te yeniden bulunan çatallı kök sahnede."
+    },
+    {
+      "bookID": "pilot56_book_a3_owl_event02_v1",
+      "pageNumber": 6,
+      "assetID": "v4_leaflike_handkerchief_r1",
+      "priority": 120,
+      "templateID": "p56_runtime_p56_v4_pilot56_book_a3_owl_event02_v1_p06",
+      "templateSHA256": "67fbe31ffcfd382ec17ffd48e3d9c9681593489ec4b1add0a7ebe11e42e60704",
+      "pageText": "Mendil oradaydı, güneşte ısınmıştı. {{child.name}} onu kendi eliyle aldı. \"İşte mendilim,\" dedi. Yıldız gölgede kanatlarını hafifçe açıp kapadı.",
+      "review": "Mendil kökün yanında bulunup alınır."
+    },
+    {
+      "bookID": "pilot56_book_a3_owl_event02_v1",
+      "pageNumber": 7,
+      "assetID": "v4_leaflike_handkerchief_r1",
+      "priority": 150,
+      "templateID": "p56_runtime_p56_v4_pilot56_book_a3_owl_event02_v1_p07",
+      "templateSHA256": "51017265a4130b4d81479da90ef1ad4a0987b4ca5d56dc7c1f01f84e028abed7",
+      "pageText": "{{child.name}} mendili katlayıp cebine koydu. \"Güneşi hatırlamak işe yaradı,\" dedi. Yıldız başını yana yatırdı. \"Güneş de bir işe yarıyormuş,\" dedi.",
+      "review": "Mendil katlanıp cebe konur; elde tutulan mendil nesnesi."
+    },
+    {
+      "bookID": "pilot56_book_a3_cat_event02_v1",
+      "pageNumber": 1,
+      "assetID": "v4_simit_identity_r1",
+      "priority": 100,
+      "templateID": "p56_runtime_p56_v4_pilot56_book_a3_cat_event02_v1_p01",
+      "templateSHA256": "a8eab8f1f1dd6db702ba26c956e0f92dbc7d8b6cd0d1ad97725d7eea9e509c98",
+      "pageText": "{{child.name}} açıklıkta cebine baktı; mendili orada değildi. Simit yanındaydı. Mendili az önce kısa patikada çıkarmıştı. {{child.name}} durup düşündü.",
+      "review": "Simit açıklıkta çocuğun yanında."
+    },
+    {
+      "bookID": "pilot56_book_a3_cat_event02_v1",
+      "pageNumber": 5,
+      "assetID": "v4_forked_root_r1",
+      "priority": 150,
+      "templateID": "p56_runtime_p56_v4_pilot56_book_a3_cat_event02_v1_p05",
+      "templateSHA256": "d31d9ee7e4011b81654dc002e505666e531edcbbb0d6228624ddd0c1a7904b23",
+      "pageText": "{{child.name}} patikanın yanında çatallı bir kök gördü. Bir yanı güneşte parlıyordu. \"Tanıdığım kök bu!\" dedi. Simit önce zıpladı, sonra düşündü. {{child.name}} aydınlık yana yaklaştı.",
+      "review": "P2'deki hatırlama değil; p5'te yeniden bulunan çatallı kök sahnede."
+    },
+    {
+      "bookID": "pilot56_book_a3_cat_event02_v1",
+      "pageNumber": 6,
+      "assetID": "v4_leaflike_handkerchief_r1",
+      "priority": 120,
+      "templateID": "p56_runtime_p56_v4_pilot56_book_a3_cat_event02_v1_p06",
+      "templateSHA256": "f305f656a1ecac46a819fe5fe562de8b309dc55e5d01da877db6fe07ecdcd15f",
+      "pageText": "Mendil oradaydı, güneşte ısınmıştı. {{child.name}} onu kendi eliyle aldı. \"İşte mendilim,\" dedi. Simit sevinçle mırladı, kuyruğunu havaya kaldırdı.",
+      "review": "Mendil kökün yanında bulunup alınır."
+    },
+    {
+      "bookID": "pilot56_book_a3_cat_event02_v1",
+      "pageNumber": 7,
+      "assetID": "v4_leaflike_handkerchief_r1",
+      "priority": 150,
+      "templateID": "p56_runtime_p56_v4_pilot56_book_a3_cat_event02_v1_p07",
+      "templateSHA256": "9dd002aff1ffd0cc11c0e20c5ae7cd147e672a6a20d6d4216edf0b7e9ad5a7f5",
+      "pageText": "{{child.name}} mendili katlayıp cebine koydu. \"Güneşi hatırlamak işe yaradı,\" dedi. Simit güneşli köke uzandı. \"Ben de burada biraz ısınayım,\" dedi.",
+      "review": "Mendil katlanıp cebe konur; elde tutulan mendil nesnesi."
+    },
+    {
+      "bookID": "pilot56_book_a3_bear_event02_v1",
+      "pageNumber": 1,
+      "assetID": "v4_bogurtlen_identity_r1",
+      "priority": 100,
+      "templateID": "p56_runtime_p56_v4_pilot56_book_a3_bear_event02_v1_p01",
+      "templateSHA256": "a16d9d51b1029a6b6122567968dff94762d6a2eeda157f89330f2ba27026a238",
+      "pageText": "{{child.name}} açıklıkta cebine baktı; mendili orada değildi. Böğürtlen yanındaydı. Mendili az önce kısa patikada çıkarmıştı. {{child.name}} durup düşündü.",
+      "review": "Böğürtlen çocuğun yanında; çanta p3'te açılır."
+    },
+    {
+      "bookID": "pilot56_book_a3_bear_event02_v1",
+      "pageNumber": 5,
+      "assetID": "v4_forked_root_r1",
+      "priority": 150,
+      "templateID": "p56_runtime_p56_v4_pilot56_book_a3_bear_event02_v1_p05",
+      "templateSHA256": "69c12dc312f700916194c9d1de53e9d1f51155ec38c5592b875b3b19c103f62f",
+      "pageText": "{{child.name}} patikanın yanında çatallı bir kök gördü. Bir yanı güneşte parlıyordu. \"Tanıdığım kök bu!\" dedi. Aydınlık yana yaklaştı.",
+      "review": "P2'deki hatırlama değil; p5'te yeniden bulunan çatallı kök sahnede."
+    },
+    {
+      "bookID": "pilot56_book_a3_bear_event02_v1",
+      "pageNumber": 6,
+      "assetID": "v4_leaflike_handkerchief_r1",
+      "priority": 120,
+      "templateID": "p56_runtime_p56_v4_pilot56_book_a3_bear_event02_v1_p06",
+      "templateSHA256": "ef426a7e46a9eb54ec4f97dfbbd6035bcfa8a0b5cd45e7a70ebb9f0db434a79b",
+      "pageText": "Mendil oradaydı, güneşte ısınmıştı. {{child.name}} onu kendi eliyle aldı. \"İşte mendilim,\" dedi. Böğürtlen kocaman bir gülümsemeyle ona baktı.",
+      "review": "Mendil kökün yanında bulunup alınır."
+    },
+    {
+      "bookID": "pilot56_book_a3_bear_event02_v1",
+      "pageNumber": 7,
+      "assetID": "v4_leaflike_handkerchief_r1",
+      "priority": 150,
+      "templateID": "p56_runtime_p56_v4_pilot56_book_a3_bear_event02_v1_p07",
+      "templateSHA256": "9414d8a85c9dc6c8d007b1b9b5a252e88fe0ac2878808e8862438f9d9a4e2e1c",
+      "pageText": "{{child.name}} mendili katlayıp cebine koydu. Sonra Böğürtlen’in ağzının mor kenarını gösterdi. \"Mendil lazım mı?\" dedi. İkisi birden güldü.",
+      "review": "Mendil katlanıp cebe konur; elde tutulan mendil nesnesi."
+    },
+    {
+      "bookID": "pilot56_book_a3_hedgehog_event03_v1",
+      "pageNumber": 1,
+      "assetID": "v4_kestane_identity_r1",
+      "priority": 100,
+      "templateID": "p56_runtime_p56_v4_pilot56_book_a3_hedgehog_event03_v1_p01",
+      "templateSHA256": "32338733f0854c583ca6faa9c617c3cf7c4b87a605603dfd0a48c4a467183424",
+      "pageText": "{{child.name}} açıklıkta cebine dokundu. Mendili orada değildi! Kestane de oradaydı. İkisi biraz önce kısa patikada durduklarını hatırladılar. {{child.name}} düşündü.",
+      "review": "Kestane açıklıkta çocuğun yanında."
+    },
+    {
+      "bookID": "pilot56_book_a3_hedgehog_event03_v1",
+      "pageNumber": 5,
+      "assetID": "v4_forked_root_r1",
+      "priority": 150,
+      "templateID": "p56_runtime_p56_v4_pilot56_book_a3_hedgehog_event03_v1_p05",
+      "templateSHA256": "551d84b2e2dcc9fdb8877c5431ed67cc03e358d9c348fce61b1194267f98008f",
+      "pageText": "{{child.name}} çatallı köke gelince durdu. Kökün yanında küçük bir dönüş yeri vardı. \"O dönüş buradaydı!\" dedi. Kestane burnunu yere eğdi. {{child.name}} doğru yana yürüdü.",
+      "review": "P2'deki hatırlama değil; p5'te yeniden bulunan çatallı kök sahnede."
+    },
+    {
+      "bookID": "pilot56_book_a3_hedgehog_event03_v1",
+      "pageNumber": 6,
+      "assetID": "v4_leaflike_handkerchief_r1",
+      "priority": 120,
+      "templateID": "p56_runtime_p56_v4_pilot56_book_a3_hedgehog_event03_v1_p06",
+      "templateSHA256": "e87ad2b1aef5c17dad591fb759b83b641c555287e0bcbc60aa4d03bf813b109a",
+      "pageText": "Mendil kökün dibindeydi. {{child.name}} onu eliyle yerden aldı. \"Mendilimi buldum,\" dedi, sıkıca tuttu. Kestane ön ayaklarıyla yere pıt pıt vurarak sevindi.",
+      "review": "Mendil kökün yanında bulunup alınır."
+    },
+    {
+      "bookID": "pilot56_book_a3_hedgehog_event03_v1",
+      "pageNumber": 7,
+      "assetID": "v4_leaflike_handkerchief_r1",
+      "priority": 150,
+      "templateID": "p56_runtime_p56_v4_pilot56_book_a3_hedgehog_event03_v1_p07",
+      "templateSHA256": "b1c5dfb6ac6146a21b2ebf4e7eb5dbc246b75a9be818bc11ec208e1dade9908e",
+      "pageText": "{{child.name}} mendili katlayıp cebine yerleştirdi. Kök ve çevresi olduğu gibi kaldı. Kestane yoncasını {{child.name}}'e gösterdi. \"Ben de bir şey buldum,\" dedi gururla.",
+      "review": "Mendil katlanıp cebe konur; elde tutulan mendil nesnesi."
+    },
+    {
+      "bookID": "pilot56_book_a3_owl_event03_v1",
+      "pageNumber": 1,
+      "assetID": "v4_yildiz_identity_r1",
+      "priority": 100,
+      "templateID": "p56_runtime_p56_v4_pilot56_book_a3_owl_event03_v1_p01",
+      "templateSHA256": "39c2571de3efebe31b230e4e97f1f25164c608e23bf2b33488fa0331e3871f33",
+      "pageText": "{{child.name}} açıklıkta cebine dokundu. Mendili orada değildi! Yıldız alçak bir dala konmuştu. Biraz önce kısa patikada durduklarını hatırladılar.",
+      "review": "Yıldız alçak bir dala konmuş."
+    },
+    {
+      "bookID": "pilot56_book_a3_owl_event03_v1",
+      "pageNumber": 5,
+      "assetID": "v4_forked_root_r1",
+      "priority": 150,
+      "templateID": "p56_runtime_p56_v4_pilot56_book_a3_owl_event03_v1_p05",
+      "templateSHA256": "71d268589e081cbd9b7ee86b5e657f5006f5a16cee3cc3fc64d8fc13f407c82d",
+      "pageText": "{{child.name}} çatallı kökü görüp durdu. Yanında küçük bir dönüş yeri vardı. \"O dönüş buradaydı!\" dedi. Yıldız tepeden onayladı. {{child.name}} mendili aramak için yaklaştı.",
+      "review": "P2'deki hatırlama değil; p5'te yeniden bulunan çatallı kök sahnede."
+    },
+    {
+      "bookID": "pilot56_book_a3_owl_event03_v1",
+      "pageNumber": 6,
+      "assetID": "v4_leaflike_handkerchief_r1",
+      "priority": 120,
+      "templateID": "p56_runtime_p56_v4_pilot56_book_a3_owl_event03_v1_p06",
+      "templateSHA256": "29340a34f3233dac98eab08fd1ed802ed782ac60079a6743e9b1697af6c5804e",
+      "pageText": "Mendil kökün dibindeydi. {{child.name}} onu eliyle yerden aldı. \"Mendilimi buldum,\" dedi, sıkıca tuttu. Yıldız kısa ve mutlu bir \"Hu-hu\" diye öttü.",
+      "review": "Mendil kökün yanında bulunup alınır."
+    },
+    {
+      "bookID": "pilot56_book_a3_owl_event03_v1",
+      "pageNumber": 7,
+      "assetID": "v4_leaflike_handkerchief_r1",
+      "priority": 150,
+      "templateID": "p56_runtime_p56_v4_pilot56_book_a3_owl_event03_v1_p07",
+      "templateSHA256": "596b9f60676d05a123da0317ccab1ac7b94e89ad04b52aa8f4adc09556a8136c",
+      "pageText": "{{child.name}} mendili katlayıp cebine yerleştirdi. Yıldız ona başını yatırdı. \"Hımm… şimdi ne görüyorsun?\" diye sordu. \"Cebimde mendil!\" dedi {{child.name}} gülerek.",
+      "review": "Mendil katlanıp cebe konur; elde tutulan mendil nesnesi."
+    },
+    {
+      "bookID": "pilot56_book_a3_cat_event03_v1",
+      "pageNumber": 1,
+      "assetID": "v4_simit_identity_r1",
+      "priority": 100,
+      "templateID": "p56_runtime_p56_v4_pilot56_book_a3_cat_event03_v1_p01",
+      "templateSHA256": "c9b78ac3e59d2280830503c9a9da5bb2c3eba67d0cbdd793de0b0934cb64b714",
+      "pageText": "{{child.name}} açıklıkta cebine dokundu. Mendili orada değildi! Simit de oradaydı. İkisi biraz önce kısa patikada durduklarını hatırladılar. {{child.name}} başını kaşıdı.",
+      "review": "Simit açıklıkta çocuğun yanında."
+    },
+    {
+      "bookID": "pilot56_book_a3_cat_event03_v1",
+      "pageNumber": 5,
+      "assetID": "v4_forked_root_r1",
+      "priority": 150,
+      "templateID": "p56_runtime_p56_v4_pilot56_book_a3_cat_event03_v1_p05",
+      "templateSHA256": "10f2db0558dfad8c964323da65d9dfa151f0004ec9b474f379f16af97a2955c4",
+      "pageText": "{{child.name}} çatallı kökü görünce durdu. Yanında küçük bir dönüş yeri vardı. \"O dönüş buradaydı!\" dedi. Simit dönüş yerine zıpladı. {{child.name}} doğru yana yaklaştı.",
+      "review": "P2'deki hatırlama değil; p5'te yeniden bulunan çatallı kök sahnede."
+    },
+    {
+      "bookID": "pilot56_book_a3_cat_event03_v1",
+      "pageNumber": 6,
+      "assetID": "v4_leaflike_handkerchief_r1",
+      "priority": 120,
+      "templateID": "p56_runtime_p56_v4_pilot56_book_a3_cat_event03_v1_p06",
+      "templateSHA256": "6048ac0faa29a426d077829cdafb089358f2910301fd6893eeed34921eac9fd5",
+      "pageText": "Mendil kökün dibindeydi. {{child.name}} onu eliyle yerden aldı. \"Mendilimi buldum,\" dedi, sıkıca tuttu. Simit'in zili sevinçle çınladı. Tın tın!",
+      "review": "Mendil kökün yanında bulunup alınır."
+    },
+    {
+      "bookID": "pilot56_book_a3_cat_event03_v1",
+      "pageNumber": 7,
+      "assetID": "v4_leaflike_handkerchief_r1",
+      "priority": 150,
+      "templateID": "p56_runtime_p56_v4_pilot56_book_a3_cat_event03_v1_p07",
+      "templateSHA256": "f42875c81202765c75f6246d20518499d32a97ce73d540d373ab99379d5ca9c3",
+      "pageText": "{{child.name}} mendili katlayıp cebine yerleştirdi. Simit kökü kokladı. \"Şehirde böyle değil ama,\" dedi. \"Orada mendiller hep çamaşır ipinde!\"",
+      "review": "Mendil katlanıp cebe konur; elde tutulan mendil nesnesi."
+    },
+    {
+      "bookID": "pilot56_book_a3_bear_event03_v1",
+      "pageNumber": 1,
+      "assetID": "v4_bogurtlen_identity_r1",
+      "priority": 100,
+      "templateID": "p56_runtime_p56_v4_pilot56_book_a3_bear_event03_v1_p01",
+      "templateSHA256": "b4f73d5139270e95ffeb5d7edf9570bc98fdf0e9faa3e3c616561f890635c620",
+      "pageText": "{{child.name}} açıklıkta cebine dokundu. Mendili orada değildi! Böğürtlen de oradaydı. İkisi biraz önce kısa patikada durduklarını hatırladılar. {{child.name}} bir an durup düşündü.",
+      "review": "Böğürtlen açıklıkta çocuğun yanında."
+    },
+    {
+      "bookID": "pilot56_book_a3_bear_event03_v1",
+      "pageNumber": 5,
+      "assetID": "v4_forked_root_r1",
+      "priority": 150,
+      "templateID": "p56_runtime_p56_v4_pilot56_book_a3_bear_event03_v1_p05",
+      "templateSHA256": "bda878840ed7bb8564ce56b92d462d1f54e334cbbd0c643e6150770a86f58e68",
+      "pageText": "{{child.name}} çatallı kökü görünce durdu. Kökün yanında küçük bir dönüş yeri vardı. \"O dönüş buradaydı!\" dedi. Mendili aramak için doğru yana yaklaştı.",
+      "review": "P2'deki hatırlama değil; p5'te yeniden bulunan çatallı kök sahnede."
+    },
+    {
+      "bookID": "pilot56_book_a3_bear_event03_v1",
+      "pageNumber": 6,
+      "assetID": "v4_leaflike_handkerchief_r1",
+      "priority": 120,
+      "templateID": "p56_runtime_p56_v4_pilot56_book_a3_bear_event03_v1_p06",
+      "templateSHA256": "a996095ad71c567e4be1bdfb0915562c631a8a9aae4e6d307d64fac3bed0fcac",
+      "pageText": "Mendil kökün dibindeydi. {{child.name}} onu eliyle yerden aldı. \"Mendilimi buldum,\" dedi, sıkıca tuttu. Böğürtlen sevinçle mırıl mırıl şarkı söyledi.",
+      "review": "Mendil kökün yanında bulunup alınır."
+    },
+    {
+      "bookID": "pilot56_book_a3_bear_event03_v1",
+      "pageNumber": 7,
+      "assetID": "v4_leaflike_handkerchief_r1",
+      "priority": 150,
+      "templateID": "p56_runtime_p56_v4_pilot56_book_a3_bear_event03_v1_p07",
+      "templateSHA256": "0b00b07297c2fee934ae16b1139fe68cc0ab1b8a14ea196d91dece2a166b3c70",
+      "pageText": "{{child.name}} mendili katlayıp cebine yerleştirdi. Böğürtlen kökün yanına oturdu. \"Acele yok, ben buradayım,\" dedi. \"Biraz dinlenelim mi, ne dersin?\"",
+      "review": "Mendil katlanıp cebe konur; elde tutulan mendil nesnesi."
+    }
+  ]
+}
