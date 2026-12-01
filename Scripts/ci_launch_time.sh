@@ -67,14 +67,17 @@ measure() {
   APP="$(find "$DERIVED/Build/Products/$CONFIG-iphonesimulator" -maxdepth 1 -name '*.app' | head -1)"
   local SIZE_APP SIZE_BIN
   SIZE_APP="$(du -sm "$APP" | cut -f1)"
-  SIZE_BIN="$(du -sm "$APP/$(defaults read "$APP/Info" CFBundleExecutable)" | cut -f1)"
+  local EXE
+  EXE="$(defaults read "$APP/Info" CFBundleExecutable)"
+  # Debug'da kod ayrı bir .debug.dylib'de, çalıştırılabilir dosya yalnız bir başlatıcı.
+  SIZE_BIN="$(du -smc "$APP/$EXE" "$APP/$EXE.debug.dylib" 2>/dev/null | tail -1 | cut -f1)"
   echo "::notice::$CONFIG paket boyutu: ${SIZE_APP} MB (çalıştırılabilir dosya ${SIZE_BIN} MB)"
   echo "$CONFIG|$SIZE_APP|$SIZE_BIN" >> "$DERIVED/boyutlar.txt"
 
   xcrun simctl uninstall "$UDID" "$BUNDLE" 2>/dev/null || true
   xcrun simctl install "$UDID" "$APP"
 
-  local i KIND LINE
+  local i KIND LINE SUMMARY=""
   for i in $(seq 0 "$WARM"); do
     if [ "$i" = 0 ]; then KIND="soğuk (kurulumdan sonra ilk)"; else KIND="sıcak $i"; fi
     local SINCE
@@ -85,20 +88,22 @@ measure() {
     for _ in $(seq 1 40); do
       sleep 0.5
       LINE="$(xcrun simctl spawn "$UDID" log show --start "$SINCE" --style compact \
-        --predicate 'eventMessage CONTAINS "MP_LAUNCH"' 2>/dev/null | grep -o 'MP_LAUNCH.*' | tail -1 || true)"
+        --predicate 'eventMessage CONTAINS "MP_LAUNCH"' 2>/dev/null | grep -o 'MP_LAUNCH config=.*' | tail -1 || true)"
       [ -n "$LINE" ] && break
     done
     xcrun simctl terminate "$UDID" "$BUNDLE" 2>/dev/null || true
     sleep 2
     if [ -z "$LINE" ]; then
       echo "::warning::$CONFIG $KIND: MP_LAUNCH satırı 20 sn içinde gelmedi"
-      echo "| $CONFIG | $KIND | >20000 | | | |" >> "$OUT"
+      echo "| $CONFIG | $KIND | >20000 | | | |" >> "$OUT"; SUMMARY="$SUMMARY #$i:>20000ms"
       continue
     fi
-    echo "::notice::$CONFIG $KIND: $LINE"
+    SUMMARY="$SUMMARY #$i:$(echo "$LINE" | sed -n 's/.*total_ms=\([-0-9]*\).*premain_ms=\([-0-9]*\).*delegate_ms=\([-0-9]*\).*first_frame_ms=\([-0-9]*\).*/\1ms(\2+\3+\4)/p')"
     val() { echo "$LINE" | sed -n "s/.*$1=\([-0-9]*\).*/\1/p"; }
     echo "| $CONFIG | $KIND | $(val total_ms) | $(val premain_ms) | $(val delegate_ms) | $(val first_frame_ms) |" >> "$OUT"
   done
+  # Tek satır: GitHub iş başına 10 uyarı gösteriyor. toplam(main öncesi+açılış işi+ilk kareye)
+  echo "::notice::$CONFIG açılış toplam(main öncesi+didFinishLaunching+ilk kareye), #0 soğuk:$SUMMARY"
 }
 
 rm -f "$DERIVED/boyutlar.txt"
