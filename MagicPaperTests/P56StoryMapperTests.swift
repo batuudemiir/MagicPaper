@@ -149,6 +149,51 @@ final class P56StoryMapperTests: XCTestCase {
         XCTAssertEqual(reopened.pages.compactMap { $0.provenance?.p56?.parentSourceID }.count, 8)
     }
 
+    /// İkinci dalga (1 Aralık 2026): Debug önizlemesi iki genişleme dosyasını da
+    /// arşive yazar; Dalga 2 kitabı kendi kaynağıyla kaydedilir ve arşivden açılır.
+    @MainActor
+    func testWave2PreviewArchivesBothWavesAndReopensAWave2Book() throws {
+        let root = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
+        let base = try package("five-friends-56-runtime-v4")
+        let preview = P56Wave1Preview(includesWave2: true)
+        XCTAssertEqual(preview.payloads.map(\.version), [P56Wave1Preview.version, P56Wave1Preview.wave2Version])
+        XCTAssertEqual(P56Wave1Preview().payloads.count, 1)
+        let directory = FileManager.default.temporaryDirectory
+            .appendingPathComponent("p56.wave2.\(UUID().uuidString)", isDirectory: true)
+        defer { try? FileManager.default.removeItem(at: directory) }
+        let store = P56SnapshotStore(root: directory)
+        var references: [P56SourceReference] = []
+        for payload in preview.payloads {
+            let bytes = try Data(contentsOf: root.appendingPathComponent(
+                "MagicPaper/StoryEngineBridge/Pilots/P56/\(payload.version).p56payload.json"))
+            XCTAssertEqual(P56Digest.sha256(bytes), payload.digest, payload.version)
+            let reference = P56SourceReference(packageVersion: payload.version, payloadSHA256: payload.digest,
+                                               engineBehaviorID: payload.behavior)
+            try store.save(data: bytes, reference: reference)
+            XCTAssertThrowsError(try store.load(reference))
+            references.append(reference)
+        }
+        let candidate = try store.loadExpansions(references, base: base)
+        let friend = "companion_bear_001"
+        var history: [String] = []
+        var wave2: P56Wave1Candidate.Story?
+        for seed in 0..<18 where wave2 == nil {
+            let request = P56Request(childID: "wave2-app", name: "İrem", age: 6, seed: UInt64(seed),
+                                     mode: .adventure, companionID: friend, recentBookIDs: history)
+            let story = try candidate.compose(request)
+            history.insert(story.id, at: 0)
+            if story.sourceReference.packageVersion == P56Wave1Preview.wave2Version {
+                wave2 = story
+                let stored = P56StoryMapper.story(from: story, request: request, childProfileID: profileID,
+                                                  strategy: .direct)
+                XCTAssertEqual(stored.origin?.contentSource?.p56Reference, references[1])
+                XCTAssertEqual(stored.origin?.p56BookID, story.id)
+                XCTAssertEqual(stored.pages.map(\.text), story.pages)
+            }
+        }
+        XCTAssertNotNil(wave2, "18 macera kitabında Dalga 2 kitabı çıkmalı")
+    }
+
     func testFingerprintEdges() {
         let a = String(repeating: "a", count: 64), b = String(repeating: "b", count: 64)
         XCTAssertEqual(P56StoryMapper.fingerprint(ofRenderedDigests: [a, b]),

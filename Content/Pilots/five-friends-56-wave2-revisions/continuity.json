@@ -1,0 +1,139 @@
+{
+ "status": "editorial-candidates",
+ "note": "1 Aralık 2026: ikinci dalga semantik/güvenlik incelemesindeki süreklilik notları. Her sayfa yalnız işaret edilen olayı düzeltir.",
+ "books": [
+  {
+   "baseBookID": "pilot56_book_a7_hedgehog_event03_v1",
+   "baseBookSHA256": "563387a493be646fd21f95eedfe162e7c913a290f3f000506fb3c90b8d9cb532",
+   "candidateBookID": "pilot56_book_a7_hedgehog_event03_v2",
+   "pages": [
+    {
+     "pageNumber": 4,
+     "replacementText": "Deniz ipi Kestane'nin dikenlerinden yavaşça çözdü. Sonra yerdeki dallara baktı. \"Uzun olsun, ucunda küçük bir çatal olsun,\" dedi. Kestane küçük bir dal buldu, çok kısaydı. Deniz en uzun ve düz dalı seçti.",
+     "pageSource": {
+      "id": "p56_wave2_pilot56_book_a7_hedgehog_event03_v2_p04",
+      "sha256UTF8": "a5b6f0abf09d6cda361460169878efb19fecd8e8571178ec2d5b326cd5160e73",
+      "supersedes": {
+       "id": "p56_wave2_pilot56_book_a7_hedgehog_event03_v1_p04",
+       "sha256UTF8": "68c80572772f21d38df1595d267d2d74a2e2bf34a57ff4534e53e4dde183d30a"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "baseBookID": "pilot56_book_a8_bear_event03_v1",
+   "baseBookSHA256": "5a508b79196cd76bf072364b6d39fe738f1d84830d80112d056ec3317122fca3",
+   "candidateBookID": "pilot56_book_a8_bear_event03_v2",
+   "pages": [
+    {
+     "pageNumber": 6,
+     "replacementText": "Deniz kâğıtları ve fırçaları aldı. \"Sen kutuları, ben incecikleri taşıyorum,\" dedi. İkisine de uygun bir yük olmuştu. Böğürtlen kocaman başını salladı.",
+     "pageSource": {
+      "id": "p56_wave2_pilot56_book_a8_bear_event03_v2_p06",
+      "sha256UTF8": "ef927d7eb5a53b6c6106cf31c94f2c289208b72d067b5267d7dc6f8b981874ed",
+      "supersedes": {
+       "id": "p56_wave2_pilot56_book_a8_bear_event03_v1_p06",
+       "sha256UTF8": "454ef8613cd3ae5d5a2d49897bf42455317699f515b5f0662097d29920c91f18"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "baseBookID": "pilot56_book_a8_cat_v1",
+   "baseBookSHA256": "dac313ab28d31d1507c7abcc7fdd3e7896a2d1bab1e695f6b23a895a70d72687",
+   "candidateBookID": "pilot56_book_a8_cat_v2",
+   "pages": [
+    {
+     "pageNumber": 4,
+     "replacementText": "Deniz kaşlarını çatıp düşündü. \"Kozalakları bölelim,\" dedi. Büyükleri kucağına aldı, küçükleri sepette bıraktı. Sepetteki yük azaldı, kozalaklar dökülmedi. Simit küçük bir kozalağı kokladı.",
+     "pageSource": {
+      "id": "p56_wave2_pilot56_book_a8_cat_v2_p04",
+      "sha256UTF8": "4d90d7d4509e431b4df2f7ef00de760418344ff340562af460b7cef56853b5a9",
+      "supersedes": {
+       "id": "p56_wave2_pilot56_book_a8_cat_v1_p04",
+       "sha256UTF8": "f7b149bbf7193c0ee876f53467253c15112643d3decb8e7e2ccf32626b7ea581"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "baseBookID": "pilot56_book_a8_fox_event02_v1",
+   "baseBookSHA256": "621e759a168d2a162aa260825c53f22fd120b5577c3f9dd6fc261683a1666990",
+   "candidateBookID": "pilot56_book_a8_fox_event02_v2",
+   "pages": [
+    {
+     "pageNumber": 6,
+     "replacementText": "Deniz örtüyü, tabakları ve su şişesini kucağına aldı. \"Sen yumuşağı, ben katlıları taşıyorum,\" dedi. İkisine de uygun bir yük olmuştu. Tarçın’ın kuyruğu sağa sola gitti.",
+     "pageSource": {
+      "id": "p56_wave2_pilot56_book_a8_fox_event02_v2_p06",
+      "sha256UTF8": "b34bfea18837dc0ace7898d0a967f88f89f0db9dcf5d94435941e51777ea2b9d",
+      "supersedes": {
+       "id": "p56_wave2_pilot56_book_a8_fox_event02_v1_p06",
+       "sha256UTF8": "9e13b07eacad90dbcb6c9b70930ebf221e77d10f79e02a3cf8870e4a5e5e0d9a"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "baseBookID": "pilot56_book_a9_fox_v1",
+   "baseBookSHA256": "08d18fae9debbc5a983ff829e7feb8443e7f1facb4d0e74f3c83ecf2f3614075",
+   "candidateBookID": "pilot56_book_a9_fox_v2",
+   "pages": [
+    {
+     "pageNumber": 3,
+     "replacementText": "\"Bir koklayalım bakalım,\" dedi Tarçın. Burnunu böceğe biraz yaklaştırdı. Sonra başını çevirip kocaman hapşırdı! Böcek çimende kıpırdamadan bekledi. Deniz kahkahayı bastı.",
+     "pageSource": {
+      "id": "p56_wave2_pilot56_book_a9_fox_v2_p03",
+      "sha256UTF8": "39c0abad23505b02ed7b243b69c06905a7333ddd240919c6decbbc54d27351c3",
+      "supersedes": {
+       "id": "p56_wave2_pilot56_book_a9_fox_v1_p03",
+       "sha256UTF8": "38c23e43bb5e47f53f4ffa8f54479726c469be1a8fbfcffb8635a38319965c99"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "baseBookID": "pilot56_book_a9_hedgehog_event03_v1",
+   "baseBookSHA256": "600c802758a92905db1e8318689a9587ef18d06a97cbdfafd3814f038a72f7bd",
+   "candidateBookID": "pilot56_book_a9_hedgehog_event03_v2",
+   "pages": [
+    {
+     "pageNumber": 4,
+     "replacementText": "Deniz salyangoza dokunmadı. Geniş, ıslak bir yaprak buldu. \"Bununla serin bir yol yaparım,\" dedi. Yaprağı salyangozun önüne koydu. Kestane hâlâ mışıl mışıl uyuyordu.",
+     "pageSource": {
+      "id": "p56_wave2_pilot56_book_a9_hedgehog_event03_v2_p04",
+      "sha256UTF8": "af7a9baafe1fe4329630a32f456e78b978223327ef7340b42397ed9b528b4ad1",
+      "supersedes": {
+       "id": "p56_wave2_pilot56_book_a9_hedgehog_event03_v1_p04",
+       "sha256UTF8": "13babcb72c62f9a135942ca4d70aac3bf9d99bc280e04a358e88486de85602e7"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "baseBookID": "pilot56_book_u7_hedgehog_v1",
+   "baseBookSHA256": "9f5a1229c468a6603d6e3d7411366af225b14d1ef1494556d1cb7a740b5f0f6f",
+   "candidateBookID": "pilot56_book_u7_hedgehog_v2",
+   "pages": [
+    {
+     "pageNumber": 4,
+     "replacementText": "Deniz oyuncaklara yer seçti. \"Tavşan sepette, kuzu rafta uyusun,\" dedi. Önce kuzuyu rafa, küçük ayıyı sepetin yanına yatırdı. Tavşan hâlâ Kestane'nin dikenlerindeydi.",
+     "pageSource": {
+      "id": "p56_wave2_pilot56_book_u7_hedgehog_v2_p04",
+      "sha256UTF8": "412b3e43958e8940b16d429eca03ac20dcdc656e74ef1f493d094296cd244eca",
+      "supersedes": {
+       "id": "p56_wave2_pilot56_book_u7_hedgehog_v1_p04",
+       "sha256UTF8": "9ce66c4309aa945372540b3639bd5d4173aa85c4d8e183988478e9a5098a53ec"
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

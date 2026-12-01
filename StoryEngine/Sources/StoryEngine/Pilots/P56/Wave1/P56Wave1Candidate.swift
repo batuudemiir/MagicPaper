@@ -1,10 +1,39 @@
 import Foundation
 
 /// Internal text candidate. Historical books retain the v4 composition path;
-/// Wave 1 books carry their own source identities and still need release review.
+/// expansion books (Wave 1, and Wave 2 since 1 Aralık 2026) carry their own
+/// source identities and still need release review.
 public struct P56Wave1Candidate: Sendable {
     public static let packageVersion = "p56-wave1-text-candidate-v1"
     public static let behaviorID = "offline-p56-wave1-candidate-v1"
+    public static let wave2PackageVersion = "p56-wave2-text-candidate-v1"
+    public static let wave2BehaviorID = "offline-p56-wave2-candidate-v1"
+
+    /// Every expansion payload this engine can compose from, by package version.
+    private static let waves: [String: (behavior: String, templatePrefix: String)] = [
+        packageVersion: (behaviorID, "p56_wave1_runtime_"),
+        wave2PackageVersion: (wave2BehaviorID, "p56_wave2_runtime_")
+    ]
+
+    /// Whether a stored source reference names an expansion payload this engine composes.
+    public static func isExpansion(packageVersion: String, engineBehaviorID: String) -> Bool {
+        waves[packageVersion]?.behavior == engineBehaviorID
+    }
+
+    /// The decision pages each authored plot attributes to the child.
+    private static func childPages(for structure: String) -> Set<Int> {
+        ["L4", "L7", "L8", "L9"].contains(structure) ? [2, 6] : [4, 6]
+    }
+
+    /// One expansion payload as bundled: its exact bytes and their pinned SHA-256.
+    public struct Expansion: Sendable {
+        public let payload: Data
+        public let expectedSHA256: String
+        public init(payload: Data, expectedSHA256: String) {
+            self.payload = payload
+            self.expectedSHA256 = expectedSHA256
+        }
+    }
 
     public struct Story: Sendable {
         public let id: String
@@ -99,31 +128,61 @@ public struct P56Wave1Candidate: Sendable {
         let structure: String
     }
 
+    /// Where an expansion book came from: its payload, its index there, and
+    /// the template prefix its pages are traced with.
+    private struct Origin: Sendable {
+        let reference: P56SourceReference
+        let index: Int
+        let templatePrefix: String
+    }
+
     private let plotsByBookID: [String: Plot]
     private let base: P56Package
     private let added: [Book]
-    private let sourceReference: P56SourceReference
+    private let origins: [String: Origin]
 
     public init(base: P56Package, payload: Data, expectedSHA256: String) throws {
-        guard P56Digest.sha256(payload) == expectedSHA256 else { throw Failure.payloadDigest }
-        let decoded = try JSONDecoder().decode(Payload.self, from: payload)
-        let additions = decoded.books
-        let ids = base.books.map(\.id) + additions.map(\.id)
-        let existing = Dictionary(grouping: base.books) { Cell(mode: $0.mode, companion: $0.companionID) }
-        let new = Dictionary(grouping: additions) { Cell(mode: $0.mode, companion: $0.companionID) }
-        guard base.sourceReference.packageVersion == "five-friends-56-runtime-v4",
-              decoded.version == Self.packageVersion, ids.count == 180, Set(ids).count == ids.count,
-              existing.count == 15, Set(new.keys) == Set(existing.keys),
-              existing.values.allSatisfy({ $0.count == 6 }),
-              new.values.allSatisfy({ $0.count == 6 && Set($0.map(\.structure)).count == 2 }),
-              Set(additions.map(\.mechanism)).count == 9 else { throw Failure.coverage }
+        try self.init(base: base, expansions: [Expansion(payload: payload, expectedSHA256: expectedSHA256)])
+    }
 
-        guard decoded.structures.count == 9, Set(decoded.structures.map(\.id)).count == 9,
-              Set(decoded.structures.map(\.mechanism)) == Set(additions.map(\.mechanism)),
-              decoded.structures.allSatisfy({ $0.moves.count == 8 && $0.moves.allSatisfy { !$0.isEmpty } }) else {
-            throw Failure.coverage
+    /// Opens v4 with one or more expansion payloads. Each payload adds six
+    /// books to every one of the 15 friend-mode cells from nine plots of its
+    /// own; ids, plots and page sources may not repeat across payloads.
+    public init(base: P56Package, expansions: [Expansion]) throws {
+        let existing = Dictionary(grouping: base.books) { Cell(mode: $0.mode, companion: $0.companionID) }
+        guard base.sourceReference.packageVersion == "five-friends-56-runtime-v4", !expansions.isEmpty,
+              existing.count == 15, existing.values.allSatisfy({ $0.count == 6 }) else { throw Failure.coverage }
+        var additions: [Book] = []
+        var origins: [String: Origin] = [:]
+        var structures: [String: Structure] = [:]
+        var versions: Set<String> = []
+        for expansion in expansions {
+            guard P56Digest.sha256(expansion.payload) == expansion.expectedSHA256 else { throw Failure.payloadDigest }
+            let decoded = try JSONDecoder().decode(Payload.self, from: expansion.payload)
+            let books = decoded.books
+            let new = Dictionary(grouping: books) { Cell(mode: $0.mode, companion: $0.companionID) }
+            guard let wave = Self.waves[decoded.version], versions.insert(decoded.version).inserted,
+                  books.count == 90, Set(new.keys) == Set(existing.keys),
+                  new.values.allSatisfy({ $0.count == 6 && Set($0.map(\.structure)).count == 2 }),
+                  Set(books.map(\.mechanism)).count == 9 else { throw Failure.coverage }
+            guard decoded.structures.count == 9, Set(decoded.structures.map(\.id)).count == 9,
+                  Set(decoded.structures.map(\.mechanism)) == Set(books.map(\.mechanism)),
+                  decoded.structures.allSatisfy({ $0.moves.count == 8 && $0.moves.allSatisfy { !$0.isEmpty } }) else {
+                throw Failure.coverage
+            }
+            for structure in decoded.structures {
+                guard structures.updateValue(structure, forKey: structure.id) == nil else { throw Failure.coverage }
+            }
+            let reference = P56SourceReference(packageVersion: decoded.version,
+                payloadSHA256: expansion.expectedSHA256, engineBehaviorID: wave.behavior)
+            for (index, book) in books.enumerated() {
+                guard origins.updateValue(Origin(reference: reference, index: index,
+                    templatePrefix: wave.templatePrefix), forKey: book.id) == nil else { throw Failure.coverage }
+            }
+            additions += books
         }
-        let structures = Dictionary(uniqueKeysWithValues: decoded.structures.map { ($0.id, $0) })
+        let ids = base.books.map(\.id) + additions.map(\.id)
+        guard ids.count == 90 * (expansions.count + 1), Set(ids).count == ids.count else { throw Failure.coverage }
         var sources = Set(base.books.flatMap { $0.pages.map(\.parentSourceID) })
         for book in additions {
             guard let structure = structures[book.structure], structure.mode == book.mode,
@@ -154,8 +213,7 @@ public struct P56Wave1Candidate: Sendable {
             } else if !experimentPages.isEmpty {
                 throw Failure.experimentTransition(book: book.id)
             }
-            let childPages: Set<Int> = book.structure == "L4" ? [2, 6] : [4, 6]
-            guard Set(book.pages.filter { $0.childProof != nil }.map(\.number)) == childPages else {
+            guard Set(book.pages.filter { $0.childProof != nil }.map(\.number)) == Self.childPages(for: book.structure) else {
                 throw Failure.coverage
             }
             for page in book.pages {
@@ -187,11 +245,10 @@ public struct P56Wave1Candidate: Sendable {
         }) else { throw Failure.coverage }
         self.base = base
         self.added = additions
+        self.origins = origins
         self.plotsByBookID = Dictionary(uniqueKeysWithValues:
             base.books.map { ($0.id, Plot(mode: $0.mode, structure: $0.structureID)) }
             + additions.map { ($0.id, Plot(mode: $0.mode, structure: $0.structure)) })
-        self.sourceReference = P56SourceReference(packageVersion: decoded.version,
-            payloadSHA256: expectedSHA256, engineBehaviorID: Self.behaviorID)
     }
 
     public func compose(_ request: P56Request) throws -> Story {
@@ -257,8 +314,9 @@ public struct P56Wave1Candidate: Sendable {
                          provenance: story.pages.map(\.provenance), sourceReference: story.sourceReference,
                          historicalStory: story)
         }
-        guard let index = added.firstIndex(where: { $0.id == id }) else { throw Failure.unavailable }
-        let book = added[index]
+        guard let book = added.first(where: { $0.id == id }), let origin = origins[id] else {
+            throw Failure.unavailable
+        }
         let band = AgeBandResolver.mvp
         let rendered = try book.pages.map { page in
             let template = try P56Personalization.template(fromSyntheticText: page.text)
@@ -270,10 +328,10 @@ public struct P56Wave1Candidate: Sendable {
                 throw P56Error.ageBudget(page: page.number)
             }
             let trace = P56PageProvenance(
-                templateID: "p56_wave1_runtime_" + page.sourceID,
+                templateID: origin.templatePrefix + page.sourceID,
                 templateSHA256: P56Digest.sha256(Data(template.utf8)),
                 parentSourceID: page.sourceID, parentSHA256: page.sha256UTF8,
-                parentPointer: "#/books/\(index)/pages/\(page.number - 1)/text",
+                parentPointer: "#/books/\(origin.index)/pages/\(page.number - 1)/text",
                 renderedSHA256: P56Digest.sha256(Data(text.utf8)), order: 0)
             return (text, trace)
         }
@@ -281,6 +339,6 @@ public struct P56Wave1Candidate: Sendable {
             P56Personalization.template(fromSyntheticText: book.title), name: request.name),
             mode: book.mode, companionID: book.companionID, structureID: book.structure,
             pages: rendered.map { $0.0 }, provenance: rendered.map { $0.1 },
-            sourceReference: sourceReference, historicalStory: nil)
+            sourceReference: origin.reference, historicalStory: nil)
     }
 }

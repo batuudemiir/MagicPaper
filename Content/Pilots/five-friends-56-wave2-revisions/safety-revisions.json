@@ -1,0 +1,54 @@
+{
+ "status": "editorial-exact-source-review",
+ "pages": [
+  {
+   "sourceID": "p56_wave2_pilot56_book_a7_hedgehog_event03_v2_p04",
+   "sha256UTF8": "a5b6f0abf09d6cda361460169878efb19fecd8e8571178ec2d5b326cd5160e73",
+   "topics": [],
+   "emotion": "determination",
+   "evidence": "Deniz ipi Kestane'nin dikenlerinden yavaşça çözdü. Sonra yerdeki dallara baktı. \"Uzun olsun, ucunda küçük bir çatal olsun,\" dedi. Kestane küçük bir dal buldu, çok kısaydı. Deniz en uzun ve düz dalı seçti."
+  },
+  {
+   "sourceID": "p56_wave2_pilot56_book_a8_bear_event03_v2_p06",
+   "sha256UTF8": "ef927d7eb5a53b6c6106cf31c94f2c289208b72d067b5267d7dc6f8b981874ed",
+   "topics": [],
+   "emotion": "satisfaction",
+   "evidence": "Deniz kâğıtları ve fırçaları aldı. \"Sen kutuları, ben incecikleri taşıyorum,\" dedi. İkisine de uygun bir yük olmuştu. Böğürtlen kocaman başını salladı."
+  },
+  {
+   "sourceID": "p56_wave2_pilot56_book_a8_cat_v2_p04",
+   "sha256UTF8": "4d90d7d4509e431b4df2f7ef00de760418344ff340562af460b7cef56853b5a9",
+   "topics": [],
+   "emotion": "determination",
+   "evidence": "Deniz kaşlarını çatıp düşündü. \"Kozalakları bölelim,\" dedi. Büyükleri kucağına aldı, küçükleri sepette bıraktı. Sepetteki yük azaldı, kozalaklar dökülmedi. Simit küçük bir kozalağı kokladı."
+  },
+  {
+   "sourceID": "p56_wave2_pilot56_book_a8_fox_event02_v2_p06",
+   "sha256UTF8": "b34bfea18837dc0ace7898d0a967f88f89f0db9dcf5d94435941e51777ea2b9d",
+   "topics": [],
+   "emotion": "satisfaction",
+   "evidence": "Deniz örtüyü, tabakları ve su şişesini kucağına aldı. \"Sen yumuşağı, ben katlıları taşıyorum,\" dedi. İkisine de uygun bir yük olmuştu. Tarçın’ın kuyruğu sağa sola gitti."
+  },
+  {
+   "sourceID": "p56_wave2_pilot56_book_a9_fox_v2_p03",
+   "sha256UTF8": "39c0abad23505b02ed7b243b69c06905a7333ddd240919c6decbbc54d27351c3",
+   "topics": [],
+   "emotion": "delight",
+   "evidence": "\"Bir koklayalım bakalım,\" dedi Tarçın. Burnunu böceğe biraz yaklaştırdı. Sonra başını çevirip kocaman hapşırdı! Böcek çimende kıpırdamadan bekledi. Deniz kahkahayı bastı."
+  },
+  {
+   "sourceID": "p56_wave2_pilot56_book_a9_hedgehog_event03_v2_p04",
+   "sha256UTF8": "af7a9baafe1fe4329630a32f456e78b978223327ef7340b42397ed9b528b4ad1",
+   "topics": [],
+   "emotion": "determination",
+   "evidence": "Deniz salyangoza dokunmadı. Geniş, ıslak bir yaprak buldu. \"Bununla serin bir yol yaparım,\" dedi. Yaprağı salyangozun önüne koydu. Kestane hâlâ mışıl mışıl uyuyordu."
+  },
+  {
+   "sourceID": "p56_wave2_pilot56_book_u7_hedgehog_v2_p04",
+   "sha256UTF8": "412b3e43958e8940b16d429eca03ac20dcdc656e74ef1f493d094296cd244eca",
+   "topics": [],
+   "emotion": "determination",
+   "evidence": "Deniz oyuncaklara yer seçti. \"Tavşan sepette, kuzu rafta uyusun,\" dedi. Önce kuzuyu rafa, küçük ayıyı sepetin yanına yatırdı. Tavşan hâlâ Kestane'nin dikenlerindeydi."
+  }
+ ]
+}
