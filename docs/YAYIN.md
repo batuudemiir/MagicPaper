@@ -8,7 +8,7 @@ Yol haritası: `docs/STARTUP_PLANI.md`. Marka: `docs/MARKA.md`. Bu belge yayına
 |---|---|---|
 | Onaylı anonim huni | Kod ve Firestore kuralı hazır; gönderim kapalı (`funnelUpload` bayrağı) | Batuhan: politika ve onay metni, kural deploy, bayrak |
 | Uzaktan bayrak | Hazır: imzalı içerik akışındaki `flags` | Batuhan: akışı imzalayıp yayınlamak |
-| Web ve yasal sayfalar | Repodaki dört sayfa markada; yasal bağlantılar `magicpaper.app` (canlı, 11 Kasım `curl` ile denendi) | Batuhan: `magicpaperkids.com` web sitesi her yolda 404 (e-posta çalışıyor); erişilebilirlik sayfası hiçbir alan adında yok |
+| Web ve yasal sayfalar | **Yayına engel (1 Aralık).** `magicpaper.app` bizim değil: başka bir ürünün (fatura/sözleşme OCR) sitesi, gizlilik sayfası İngilizce ve ses kaydından söz etmiyor. Uygulamadaki Gizlilik/Koşullar bağlantıları oraya gidiyor. `magicpaperkids.com` hâlâ yanıt vermiyor. Erişilebilirlik sayfası repoda yazıldı (`accessibility.html`), hiçbir alan adında yayında değil | Batuhan: alan adı kararı, sayfaları yayınlamak, sonra uygulama bağlantıları (aşağıda) |
 | App Store görselleri | Testlerle birlikte, tüm fazlar bitince | Biz |
 | TestFlight 5-10 aile | Bekliyor | Batuhan: App Store Connect, aileler |
 | Kids Category | Öneri aşağıda | Batuhan karar verir |
@@ -42,7 +42,17 @@ Planın başarı ölçütleriyle eşleşme:
 
 O zamana kadar olaylar cihazda bekler. Ebeveyn paylaşımı kapatırsa bekleyenler silinir.
 
-**Fark edilen tutarsızlık:** gizlilik politikası "Toplanmayanlar: ses kaydı" diyor, ama FAZ 18'den beri ebeveyn masalı kendi sesiyle kaydedebiliyor ve kayıt aileyle senkronlanıyor. Politika bu bakımdan güncel değil; hukuk görüşüyle birlikte düzeltilmeli.
+**Ses kaydı (1 Aralık):** `PRIVACY_POLICY.md` ve `privacy_policy.html` 2.2 taslağına çekildi: "Kendi sesin" ne kaydeder, nerede durur, kim açar, ne zaman silinir. Uygulamadaki genel onay metni ("Ses kaydı yapılmaz") ve onay ekranı özeti hâlâ eski; önerilen cümleler ve avukata sorular `docs/KVKK_Onay_Taslagi_Ses_Kaydi.md`'de. Özellik Release'te kapalı; avukat onayı olmadan açılmaz.
+
+## Yasal bağlantılar (1 Aralık)
+
+Uygulamada `https://magicpaper.app/privacy` ve `/terms` geçen yerler: `Views/SettingsView.swift`, `Screens/PaywallView.swift` (iki yer), `Screens/Account/AccountCopy.swift`. `TERMS_OF_SERVICE.md`'deki `destek@` ve `legal@magicpaper.app` adresleri de o alan adında. Önerilen yol:
+
+1. `magicpaperkids.com`'u Firebase Hosting'e bağlamak (e-posta zaten bu alan adında).
+2. `privacy_policy.html`, `terms_of_service.html`, `accessibility.html`'i oraya `/gizlilik`, `/kosullar`, `/erisilebilirlik` olarak koymak.
+3. Uygulamadaki dört bağlantıyı ve koşullardaki e-postaları yeni adrese çevirmek; App Store Connect'teki gizlilik URL'sini de.
+
+Repodaki `privacy.html` artık `magicpaper.app`'e değil yanındaki `privacy_policy.html`'e yönlendiriyor; iki yasal sayfanın "Web:" satırı kaldırıldı.
 
 ## Uzaktan bayrak
 

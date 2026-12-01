@@ -51,7 +51,7 @@
         <div class="header">
             <div class="logo">MagicPaper</div>
             <h1>Gizlilik Politikası</h1>
-            <p class="last-updated">Son Güncelleme: 6 Ekim 2026 · Versiyon 2.0</p>
+            <p class="last-updated">Son Güncelleme: 1 Aralık 2026 · Versiyon 2.2 (taslak, hukuki onay bekliyor)</p>
         </div>
 
         <div class="highlight">
@@ -62,15 +62,15 @@
 
         <h3>Ebeveyn hesabı</h3>
         <ul>
-            <li>Apple ile Giriş Yap ya da Google ile giriş. Saklanan: hesap kimliği ve giriş yöntemi.</li>
-            <li>Apple ile girişte ad ve e-posta istenmez; Google'ın döndürdüğü ad ve e-posta MagicPaper tarafından saklanmaz.</li>
+            <li>Apple ile Giriş Yap ya da Google ile giriş. Saklanan: Firebase Authentication'ın verdiği hesap kimliği ve giriş yöntemi.</li>
+            <li>E-posta giriş hizmetinde durur; MagicPaper onu yalnızca ebeveyn Haftalık özeti açarsa kullanır. Ad saklanmaz.</li>
         </ul>
 
         <h3>Ebeveynin girdiği bilgiler</h3>
         <ul>
             <li>Çocuğun adı ve yaşı, sevdiği şeyler, kitap karakteri seçimleri (fotoğraf değil)</li>
             <li>Masal ailem: eklenen karakter adları ve ilişki türü</li>
-            <li><strong>Toplanmayanlar:</strong> çocuk fotoğrafı, ses kaydı, cinsiyet</li>
+            <li><strong>Toplanmayanlar:</strong> çocuk fotoğrafı, cinsiyet. Uygulama çocuktan ses kaydı istemez; mikrofon yalnızca ebeveynin başlattığı "Kendi sesin" kaydında açılır (aşağıda).</li>
         </ul>
 
         <h3>Uygulamanın ürettiği bilgiler</h3>
@@ -85,6 +85,26 @@
             <li>Yalnızca ebeveyn onay metnini gördükten sonraki okumalar gönderilir. Ayarlar &gt; Gizlilik ve veri'den kapatılabilir.</li>
         </ul>
 
+        <h3>Kendi sesin: ebeveynin ses kaydı (ebeveyn açarsa)</h3>
+        <p>Ebeveyn, ebeveyn alanından masal sayfalarını kendi sesiyle okuyup kaydedebilir; okuyucu o masalı bu sesle okur. Ebeveyn kayıt yapmadıkça hiçbir ses kaydedilmez.</p>
+        <ul>
+            <li><strong>Ne kaydedilir:</strong> kaydeden yetişkinin sesi, sayfa başına bir dosya (AAC, tek kanal, en çok 3 dakika). Ortamdaki başka sesler (örneğin yanındaki çocuğun sesi) de kayda girebilir; uygulama bunları ayıklamaz. Kayıt yazıya dökülmez, ses tanıma ya da sesten kimlik çıkarma yapılmaz.</li>
+            <li><strong>Birlikte saklananlar:</strong> hangi masalın hangi sayfasının kaydedildiği, kaydın süresi ve kaydeden yetişkinin hesap kimliği.</li>
+            <li><strong>Rıza:</strong> ilk kayıttan önce ayrı bir açık rıza istenir; kaydeden her yetişkin bir kez onaylar. Rıza metninin sürümü ve tarihi ailenin hesabında saklanır; rıza kaydı yoksa sunucu yüklemeyi reddeder. iOS mikrofon izni ayrıca sorulur.</li>
+            <li><strong>Nerede:</strong> önce cihazda (cihaz yedeğine girmez), sonra ailenin hesabında Firebase Storage'da.</li>
+            <li><strong>Kim açar:</strong> yalnızca ailenin hesabıyla giriş yapmış yetişkinler. Kaydetme ve silme yalnızca kurucu ve ebeveyn rolündekilere açıktır. Kalıcı indirme bağlantısı üretilmez.</li>
+            <li><strong>Paylaşım:</strong> ebeveyn sesli bir paylaşım bağlantısı oluşturursa seçilen masalların kayıtlarının kopyaları bağlantının süresi boyunca bağlantıyı bilen herkese açılır.</li>
+            <li><strong>Kullanılmadığı yerler:</strong> reklam, analiz, profil çıkarma, yapay zekâ eğitimi. Ses başka bir servise gönderilmez.</li>
+            <li><strong>Silme:</strong> bir masalın kayıtları Ayarlar &gt; Kendi sesin'den silinebilir. Rızayı geri çekmek o yetişkinin bütün kayıtlarını cihazdan ve sunucudan siler. Aileden ayrılan ya da hesabını silen üyenin kayıtları da silinir.</li>
+        </ul>
+
+        <h3>Diğer aile özellikleri (ebeveyn açarsa)</h3>
+        <ul>
+            <li><strong>Aile üyeleri:</strong> davet koduyla eklenen yetişkinlerin hesap kimliği, rolü ve görünen adı ailenin hesabında saklanır.</li>
+            <li><strong>Aileyle paylaş:</strong> seçilen masallar için 1, 7 ya da 30 günlük, salt okuma bağlantı. Bağlantıyı bilen herkes süre bitene kadar çocuğun yalnızca adını ve masal metnini (sesli paylaşımda ses kayıtlarını da) görür. Süre dolunca bağlantı kapanır ve kopyalar silinir.</li>
+            <li><strong>Haftalık özet e-postası:</strong> varsayılan kapalı. Açılırsa hesabın e-postasına çocuğun adı ve haftanın sayıları gider; masal metni gitmez.</li>
+        </ul>
+
         <h3>Otomatik bilgiler</h3>
         <ul>
             <li>Firebase Analytics, reklam kimliği ve çökme raporlama <strong>kullanılmaz</strong>.</li>
@@ -96,24 +116,27 @@
             <li>Masalları çocuğa göre yazmak</li>
             <li>Kütüphaneyi, serileri ve okuma ilerlemesini telefon değişse de kaybolmayacak biçimde saklamak</li>
             <li>Anonim okuma bilgisiyle masalları iyileştirmek (yalnızca açıksa)</li>
+            <li>Ebeveynin açtığı aile özellikleri: kendi sesiyle okuma, aile üyeleri, paylaşım bağlantısı, haftalık özet</li>
         </ul>
         <p>Bilgiler reklam, profil çıkarma ya da pazarlama için kullanılmaz ve satılmaz.</p>
 
         <h2>🔒 Saklama ve Güvenlik</h2>
         <ul>
             <li><strong>Cihazda:</strong> iOS dosya korumasıyla.</li>
-            <li><strong>Ebeveyn hesabında (Google Cloud Firestore):</strong> profiller (fotoğrafsız), Masal ailem, masallar, seriler, okuma ilerlemesi ve onay kaydı. Güvenlik kuralları yalnızca o ebeveynin hesabına izin verir.</li>
+            <li><strong>Ebeveyn hesabında (Google Cloud Firestore):</strong> profiller (fotoğrafsız), Masal ailem, masallar, seriler, okuma ilerlemesi ve onay kaydı. Aile özellikleri açıksa ayrıca aile üyeleri, ses kaydı rızaları, hangi sayfaların sesle kaydedildiği, paylaşım bağlantılarının listesi ve haftalık özet ayarı. Güvenlik kuralları yalnızca o ailenin hesaplarına izin verir.</li>
+            <li><strong>Firebase Storage:</strong> ses kayıtları ve sesli paylaşım kopyaları.</li>
+            <li>Ses kayıtları, ebeveyn silene, kaydeden yetişkin rızasını geri çekene ya da hesap silinene kadar saklanır. Paylaşım kopyaları en geç 31 günde silinir.</li>
             <li>Silinen masal ya da profil, diğer cihazların da silmesi için içeriksiz bir iz olarak kalır.</li>
             <li>Tüm iletişim TLS ile şifrelidir.</li>
         </ul>
 
         <h2>🗑️ Hesabı ve Verileri Silme</h2>
-        <p>Ayarlar &gt; Gizlilik ve veri &gt; <strong>Hesabı sil</strong>: yeniden giriş istenir, hesaptaki bütün belgeler sunucudan, giriş hesabı Firebase'den ve aile verileri cihazdan silinir. <strong>Çıkış yap</strong> yalnızca cihazdaki verileri kaldırır.</p>
+        <p>Ayarlar &gt; Gizlilik ve veri &gt; <strong>Hesabı sil</strong>: yeniden giriş istenir; hesaptaki bütün belgeler, ses kayıtları, rıza kayıtları, paylaşım bağlantıları ve kopyaları sunucudan, giriş hesabı Firebase'den ve aile verileri cihazdan silinir. <strong>Çıkış yap</strong> yalnızca cihazdaki verileri kaldırır.</p>
 
         <h2>👶 Çocukların Gizliliği</h2>
         <ul>
             <li>Reklam ve üçüncü taraf analitik yok; uygulama dışı bağlantılar ve satın alma ebeveyn kapısının arkasında.</li>
-            <li>Çocuk verileri ebeveynin açık rızasıyla (KVKK) işlenir; rıza sürümü ve tarihi hesaba kaydedilir, metin değişirse yeniden istenir.</li>
+            <li>Çocuk verileri ebeveynin açık rızasıyla (KVKK) işlenir; rıza sürümü ve tarihi hesaba kaydedilir, metin değişirse yeniden istenir. Ses kaydı için ayrıca ayrı bir açık rıza alınır.</li>
             <li>Firebase sunucuları Türkiye dışında olabilir; onay metni bu aktarımı belirtir.</li>
         </ul>
 
@@ -122,7 +145,8 @@
 
         <h2>🌐 Üçüncü Taraf Servisleri</h2>
         <ul>
-            <li><strong>Firebase Authentication, Cloud Firestore, Firebase Hosting (Google):</strong> giriş, hesap verileri, içerik indirme</li>
+            <li><strong>Firebase Authentication, Cloud Firestore, Firebase Storage, Firebase Hosting, Cloud Functions (Google):</strong> giriş, hesap verileri, ses kayıtları, içerik indirme, haftalık özet ve süresi dolan bağlantıların silinmesi</li>
+            <li><strong>Resend:</strong> haftalık özet e-postası (yalnızca açıksa)</li>
             <li><strong>Apple ile Giriş Yap / Google ile giriş:</strong> kimlik doğrulama</li>
             <li><strong>Apple App Store, RevenueCat:</strong> abonelik (ödeme bilgilerini görmeyiz)</li>
         </ul>
@@ -131,8 +155,7 @@
             <h2>📧 İletişim</h2>
             <p>Gizlilik ile ilgili sorularınız için:</p>
             <p><strong>E-posta:</strong> <a href="mailto:support@magicpaperkids.com">support@magicpaperkids.com</a></p>
-            <p><strong>Web:</strong> <a href="https://magicpaper.app">https://magicpaper.app</a></p>
-        </div>
+                    </div>
 
         <div class="footer">
             <p>© 2026 MagicPaper. Tüm hakları saklıdır.</p>

@@ -1,7 +1,7 @@
 # Gizlilik Politikası - MagicPaper
 
-**Son Güncelleme**: 8 Ekim 2026
-**Versiyon**: 2.1 (taslak)
+**Son Güncelleme**: 1 Aralık 2026
+**Versiyon**: 2.2 (taslak)
 
 > Hukuki gözden geçirme bekliyor. Bu sürüm, uygulamanın Ekim 2026'daki gerçek davranışını anlatmak için
 > FAZ 16'da yeniden yazıldı (ebeveyn hesabı, senkron, anonim okuma bilgisi, uzaktan içerik). Yayından önce
@@ -9,6 +9,10 @@
 >
 > 2.1 taslağı FAZ 18'in aile özelliklerini ekler (Kendi sesin, Aile üyeleri, Aileyle paylaş, Haftalık özet).
 > Bu özellikler yayında bayrakla kapalıdır; bayrak açılmadan önce bu sürüm onaylanmış olmalıdır.
+>
+> 2.2 taslağı (1 Aralık 2026) "Kendi sesin" bölümünü kodun bugünkü davranışına göre ayrıntılandırır
+> (ne kaydedilir, nerede durur, kim açar, ne zaman silinir) ve web adresinin henüz yayında olmadığını not eder.
+> Ses kaydı kişisel veri olarak açık rızayla işlenir; metin avukat onayı olmadan yayınlanmamalıdır.
 
 ## Giriş
 
@@ -38,7 +42,8 @@ Uygulama, ebeveynin Apple ile Giriş Yap ya da Google ile giriş yapmasını ist
 - Kitap karakteri seçimleri (hazır parçalardan; fotoğraf değil)
 - Masal ailem: ebeveynin eklediği karakter adları ve ilişki türü (kardeş, arkadaş, hayvan, hayali varlık)
 
-**Toplanmayanlar**: Çocuk fotoğrafı hiçbir yere gönderilmez. Çocuğun sesi kaydedilmez. Cinsiyet sorulmaz.
+**Toplanmayanlar**: Çocuk fotoğrafı hiçbir yere gönderilmez. Cinsiyet sorulmaz. Uygulama çocuktan ses
+kaydı istemez; mikrofon yalnızca ebeveynin başlattığı "Kendi sesin" kaydında açılır (aşağıda, 5. madde).
 
 ### 3. Uygulamanın ürettiği bilgiler
 
@@ -63,11 +68,32 @@ bitirilmediği, tekrar okunup okunmadığı ve gün (saat yok).
 
 ### 5. Aile özellikleri (ebeveyn açarsa)
 
-- **Kendi sesin**: Ebeveyn masal sayfalarını kendi sesiyle kaydedebilir. Kayıttan önce ayrı bir açık
-  rıza istenir (kaydeden her yetişkinden bir kez; sürümü ve tarihi hesapta saklanır). Kayıtlar cihazda ve
-  ailenin hesabında (Firebase Storage) saklanır, yalnızca ailenin yetişkinlerinin hesaplarıyla açılır.
-  Ebeveyn sesli bir paylaşım bağlantısı oluşturmadıkça başka hiçbir yerde açılmaz. Reklam, analiz ya da
-  yapay zekâ eğitimi için kullanılmaz. Rızayı geri çekmek o yetişkinin bütün kayıtlarını siler.
+- **Kendi sesin (ses kaydı)**: Ebeveyn, ebeveyn alanından masal sayfalarını kendi sesiyle okuyup
+  kaydedebilir; okuyucu o masalı bu sesle okur. Bu özellik ebeveyn açıp kayıt yapmadıkça hiçbir ses
+  kaydetmez.
+  - **Ne kaydedilir**: Kaydeden yetişkinin sesi, sayfa başına bir dosya (AAC, tek kanal, sayfa başına en
+    çok 3 dakika). Kayıt sırasında ortamdaki başka sesler (örneğin yanındaki çocuğun sesi) de kayda
+    girebilir; uygulama bunları ayıklamaz. Kayıt yazıya dökülmez, ses tanıma ya da sesten kimlik
+    çıkarma yapılmaz.
+  - **Ses dosyasıyla birlikte saklananlar**: hangi masalın hangi sayfasının kaydedildiği, kaydın
+    süresi ve sayfayı kaydeden yetişkinin hesap kimliği (rızasını geri çeken yetişkinin kayıtlarını
+    bulmak için).
+  - **Rıza**: İlk kayıttan önce ayrı bir açık rıza istenir; kaydeden her yetişkin bir kez onaylar. Rıza
+    metninin sürümü ve onay tarihi ailenin hesabında saklanır; sunucuda rıza kaydı yoksa yükleme
+    kurallar gereği reddedilir. iOS mikrofon izni ayrıca sorulur.
+  - **Nerede**: Önce cihazda (uygulama klasöründe, iCloud/iTunes cihaz yedeğine girmez), sonra ailenin
+    hesabında Firebase Storage'da. Ailenin diğer cihazları kaydı okunacağı an indirir.
+  - **Kim açar**: Yalnızca ailenin hesabıyla giriş yapmış yetişkinler (kurucu ve davetle katılan üyeler).
+    Kaydetme ve silme yalnızca kurucu ve ebeveyn rolündekilere açıktır. Kalıcı indirme bağlantısı
+    üretilmez; her okuma güvenlik kurallarından geçer.
+  - **Paylaşım**: Ebeveyn "Aileyle paylaş"ta sesli bağlantı seçerse, seçilen masalların kayıtlarının
+    birer kopyası bağlantının süresi boyunca bağlantıyı bilen herkese açılır (aşağıda).
+  - **Ne için kullanılmaz**: Reklam, analiz, profil çıkarma ya da yapay zekâ eğitimi. Ses başka bir
+    servise gönderilmez.
+  - **Silme**: Ebeveyn bir masalın kayıtlarını Ayarlar > Kendi sesin'den silebilir. Rızayı geri çekmek o
+    yetişkinin bütün kayıtlarını cihazdan ve sunucudan siler. Aileden ayrılan ya da hesabını silen
+    üyenin kayıtları da silinir. Kurucu hesabı silerse ailenin bütün ses kayıtları, rıza kayıtları ve
+    sesli paylaşım kopyaları silinir.
 - **Aile üyeleri**: Ailenin kurucusu başka yetişkinleri bir davet koduyla ekleyebilir. Her üyenin hesap
   kimliği, rolü (ebeveyn ya da sadece okuma) ve kendi yazdığı görünen adı ailenin hesabında saklanır.
   Üyeler ailenin masallarını ve okuma ilerlemesini görür; sadece okuma rolündekiler hiçbir şeyi değiştiremez.
@@ -109,8 +135,9 @@ Profiller, masallar, seriler, okuma ilerlemesi ve tercihler cihazda, iOS dosya k
 ve ebeveyn onayı kaydı (onay metninin sürümü ve tarihi). Bu belgeler yalnızca o ebeveynin hesabıyla
 okunup yazılabilir; güvenlik kuralları başka hiçbir hesabın erişimine izin vermez.
 
-Aile özellikleri açıksa ayrıca: aile üyeleri ve rolleri, davet kodları (7 gün), ses kaydı rızaları,
-paylaşım bağlantılarının listesi ve haftalık özet ayarı (e-posta adresiyle). Ses kayıtları ve sesli
+Aile özellikleri açıksa ayrıca: aile üyeleri ve rolleri, davet kodları (7 gün), ses kaydı rızaları
+(sürüm ve tarih), hangi sayfaların sesle kaydedildiği (süre ve kaydeden yetişkinin hesap kimliği),
+paylaşım bağlantılarının listesi ve haftalık özet ayarı (e-posta adresiyle). Ses dosyaları ve sesli
 paylaşım kopyaları Firebase Storage'da. Paylaşım bağlantısı belgesi (çocuğun adı ve masal metni) süre
 bitene kadar bağlantıyı bilen herkese açıktır.
 
@@ -119,6 +146,8 @@ için); izde ad ya da metin bulunmaz.
 
 ### Saklama süresi
 - Ebeveyn hesabındaki bilgiler, ebeveyn hesabı silinene kadar saklanır.
+- Ses kayıtları, ebeveyn onları silene, kaydeden yetişkin rızasını geri çekene ya da aileden ayrılana
+  veya hesap silinene kadar saklanır.
 - Paylaşım bağlantıları ve sesli paylaşım kopyaları süre dolunca (en geç 31 gün) silinir.
 - Kullanılmayan davet kodları 7 günde geçersiz olur.
 - Anonim okuma bilgisi kimseye bağlanmadığı için tek tek silinemez. Saklama süresi yayından önce
@@ -185,11 +214,11 @@ talepler için aşağıdaki adrese yazabilirsiniz; talepler en geç 30 gün içi
 ## İletişim
 
 **E-posta**: support@magicpaperkids.com
-**Web**: https://www.magicpaperkids.com/gizlilik
+**Web**: https://www.magicpaperkids.com/gizlilik *(henüz yayında değil, bkz. `docs/YAYIN.md`)*
 
 **Veri Sorumlusu**: MagicPaper, İstanbul, Türkiye — [adres bilgisi eklenecek]
 
 ---
 
-**Son Güncelleme**: 8 Ekim 2026
-**Versiyon**: 2.1 (taslak)
+**Son Güncelleme**: 1 Aralık 2026
+**Versiyon**: 2.2 (taslak)
