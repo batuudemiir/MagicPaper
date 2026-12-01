@@ -21,7 +21,7 @@ final class P56Wave1CandidateTests: XCTestCase {
         let root = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
             .deletingLastPathComponent().deletingLastPathComponent()
         let base = try P56PackageLoader.load(payload: Data(contentsOf: root.appendingPathComponent(
-            "Content/Pilots/five-friends-56-runtime-v4/payload.json")), expectedSHA256: P56PinnedSource.sha256)
+            "Content/Pilots/five-friends-56-runtime-v4/payload.json")), expectedSHA256: P56PinnedSource.v4SHA256)
         let url = root.appendingPathComponent(
             "MagicPaper/StoryEngineBridge/Pilots/P56/p56-wave1-text-candidate-v1.p56payload.json")
         var document = try XCTUnwrap(JSONSerialization.jsonObject(with: Data(contentsOf: url)) as? [String: Any])
@@ -47,7 +47,7 @@ final class P56Wave1CandidateTests: XCTestCase {
         let root = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
             .deletingLastPathComponent().deletingLastPathComponent()
         let base = try P56PackageLoader.load(payload: Data(contentsOf: root.appendingPathComponent(
-            "Content/Pilots/five-friends-56-runtime-v4/payload.json")), expectedSHA256: P56PinnedSource.sha256)
+            "Content/Pilots/five-friends-56-runtime-v4/payload.json")), expectedSHA256: P56PinnedSource.v4SHA256)
         let url = root.appendingPathComponent(
             "MagicPaper/StoryEngineBridge/Pilots/P56/p56-wave1-text-candidate-v1.p56payload.json")
         var document = try XCTUnwrap(JSONSerialization.jsonObject(with: Data(contentsOf: url)) as? [String: Any])
@@ -73,7 +73,7 @@ final class P56Wave1CandidateTests: XCTestCase {
         let root = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
             .deletingLastPathComponent().deletingLastPathComponent()
         let base = try P56PackageLoader.load(payload: Data(contentsOf: root.appendingPathComponent(
-            "Content/Pilots/five-friends-56-runtime-v4/payload.json")), expectedSHA256: P56PinnedSource.sha256)
+            "Content/Pilots/five-friends-56-runtime-v4/payload.json")), expectedSHA256: P56PinnedSource.v4SHA256)
         let payload = try Data(contentsOf: URL(fileURLWithPath: input))
         let hash = P56Digest.sha256(payload)
         let candidate = try P56Wave1Candidate(base: base, payload: payload, expectedSHA256: hash)

@@ -135,13 +135,16 @@ public struct P56Package: Sendable {
     public let settings: P56JSONValue
     public let worldID: String
     let safetyReview: P56SafetyReview?
+    /// True only for a package the loader accepted under a release name (v5).
+    /// Release builds route nothing to P56 from a package without it.
+    public let productionEnabled: Bool
 
     init(sourceReference: P56SourceReference, books: [P56Book], structures: [P56Structure],
          companions: [P56CompanionProfile], settings: P56JSONValue, worldID: String,
-         safetyReview: P56SafetyReview? = nil) {
+         safetyReview: P56SafetyReview? = nil, productionEnabled: Bool = false) {
         self.sourceReference = sourceReference; self.books = books; self.structures = structures
         self.companions = companions; self.settings = settings; self.worldID = worldID
-        self.safetyReview = safetyReview
+        self.safetyReview = safetyReview; self.productionEnabled = productionEnabled
     }
 }
 

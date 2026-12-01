@@ -7,11 +7,27 @@ enum P56V4PackageLoader {
     private struct EvidenceDocument: Decodable { let records: [P56CausalEvidence] }
     private static let corpusIDs: Set<String> = ["five-friends-56-voice-v4"]
 
+    /// Which header a v4-content package must carry. v4 itself stays a
+    /// pilot package forever: `productionEnabled: true` under the v4 name is
+    /// rejected, exactly as before. Only the v5 release name may (and must)
+    /// carry it; art approval stays with `P56StoryArtPolicy` for both.
+    struct Release: Equatable {
+        let packageVersion: String
+        let productionEnabled: Bool
+
+        static let pilot = Release(packageVersion: "five-friends-56-runtime-v4", productionEnabled: false)
+        static let production = Release(packageVersion: "five-friends-56-runtime-v5", productionEnabled: true)
+    }
+
     static func load(payload: Data, expectedSHA256: String) throws -> P56Package {
+        try load(payload: payload, expectedSHA256: expectedSHA256, release: .pilot)
+    }
+
+    static func load(payload: Data, expectedSHA256: String, release: Release) throws -> P56Package {
         let raw = try JSONDecoder().decode(Payload.self, from: payload)
-        guard raw.schemaVersion == 2, raw.packageVersion == "five-friends-56-runtime-v4",
-              raw.engineBehaviorID == "offline-p56-v1", !raw.productionEnabled, !raw.artApproved,
-              raw.worldID == "pilot56_world_whispering_forest_v1" else {
+        guard raw.schemaVersion == 2, raw.packageVersion == release.packageVersion,
+              raw.engineBehaviorID == "offline-p56-v1", raw.productionEnabled == release.productionEnabled,
+              !raw.artApproved, raw.worldID == "pilot56_world_whispering_forest_v1" else {
             throw P56Error.integrity("v4-schema-behavior-or-release")
         }
         try P56PackageLoader.validateProfiles(raw.companions)
@@ -31,7 +47,8 @@ enum P56V4PackageLoader {
         try review.validate(against: raw.books)
         return P56Package(sourceReference: P56SourceReference(packageVersion: raw.packageVersion,
             payloadSHA256: expectedSHA256), books: raw.books, structures: raw.structures,
-            companions: raw.companions, settings: raw.settings, worldID: raw.worldID, safetyReview: raw.safetyReview)
+            companions: raw.companions, settings: raw.settings, worldID: raw.worldID, safetyReview: raw.safetyReview,
+            productionEnabled: raw.productionEnabled)
     }
 
     private static func sources(_ corpus: Corpus) throws -> [P56PackageLoader.ParentSource] {

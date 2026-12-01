@@ -150,7 +150,8 @@ public struct P56Wave1Candidate: Sendable {
     /// own; ids, plots and page sources may not repeat across payloads.
     public init(base: P56Package, expansions: [Expansion]) throws {
         let existing = Dictionary(grouping: base.books) { Cell(mode: $0.mode, companion: $0.companionID) }
-        guard base.sourceReference.packageVersion == "five-friends-56-runtime-v4", !expansions.isEmpty,
+        // v5 is the v4 books under the release name (P56PinnedSource.contentBase).
+        guard P56PinnedSource.contentBase(of: base.sourceReference).packageVersion == "five-friends-56-runtime-v4", !expansions.isEmpty,
               existing.count == 15, existing.values.allSatisfy({ $0.count == 6 }) else { throw Failure.coverage }
         var additions: [Book] = []
         var origins: [String: Origin] = [:]
