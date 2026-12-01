@@ -49,6 +49,62 @@
    "topics": [],
    "emotion": "determination",
    "evidence": "Deniz oyuncaklara yer seçti. \"Tavşan sepette, kuzu rafta uyusun,\" dedi. Önce kuzuyu rafa, küçük ayıyı sepetin yanına yatırdı. Tavşan hâlâ Kestane'nin dikenlerindeydi."
+  },
+  {
+   "sourceID": "p56_wave2_pilot56_book_l8_bear_event03_v2_p06",
+   "sha256UTF8": "af58fc595e0e84312c3e6e63517d339e2b52ea22e01cb3177e110871abbf7c51",
+   "topics": [],
+   "emotion": "insight",
+   "evidence": "Deniz kendi adımlarıyla yürüdü ve saydı. Yedi adımda kıyıdaki büyük taşa vardı, suya girmeden durdu. \"İz üç, benim adımım yedi,\" dedi. \"Senin adımların benimkinden kocaman!\""
+  },
+  {
+   "sourceID": "p56_wave2_pilot56_book_l8_cat_event03_v2_p06",
+   "sha256UTF8": "7e87cfba480e5bb83a7f8d09ff3fb32639858be5950f9e6d00900808d3ac9d93",
+   "topics": [],
+   "emotion": "insight",
+   "evidence": "Deniz kendi adımlarıyla yürüdü ve saydı. Yedi adımda kıyıdaki büyük taşa vardı, suya girmeden durdu. \"İz on, benim adımım yedi,\" dedi. \"Zıplasan da adımların benimkinden küçük!\""
+  },
+  {
+   "sourceID": "p56_wave2_pilot56_book_l8_fox_event03_v2_p06",
+   "sha256UTF8": "ca4e074bb86aaf65b209f682670b12b0ecbfb076dc3846f8d5536f3f20aa54ba",
+   "topics": [],
+   "emotion": "insight",
+   "evidence": "Deniz kendi adımlarıyla yürüdü ve saydı. Yedi adımda kıyıdaki büyük taşa vardı, suya girmeden durdu. \"İz dokuz, benim adımım yedi,\" dedi. \"Senin adımların benimkinden biraz küçük.\""
+  },
+  {
+   "sourceID": "p56_wave2_pilot56_book_l8_hedgehog_event03_v2_p06",
+   "sha256UTF8": "dc98e4e24450afa37b0436dc32090d37e806c302186f226cf6d93528847aff15",
+   "topics": [],
+   "emotion": "insight",
+   "evidence": "Deniz kendi adımlarıyla yürüdü ve saydı. Yedi adımda kıyıdaki büyük taşa vardı, suya girmeden durdu. \"İz on iki, benim adımım yedi,\" dedi. \"Senin adımların benimkinden küçük!\""
+  },
+  {
+   "sourceID": "p56_wave2_pilot56_book_l8_bear_event02_v2_p07",
+   "sha256UTF8": "f1e36da48d3bdafbd0f443ed6ecd9e306bc90a213267c66341ca68c79432e230",
+   "topics": [],
+   "emotion": "relief",
+   "evidence": "İzleri takip edip kıyının kuru kumuna vardılar. Sudan geride, büyük taşın yanında bordo çanta duruyordu! \"Az önce burada ayaklarımı yıkamıştım,\" dedi Böğürtlen."
+  },
+  {
+   "sourceID": "p56_wave2_pilot56_book_l8_cat_event02_v2_p07",
+   "sha256UTF8": "ee35b2b645176799819be8670f28ab2ea0533ef5dd3c4011ecd500a1151f4ea3",
+   "topics": [],
+   "emotion": "relief",
+   "evidence": "İzleri takip edip kıyının kuru kumuna vardılar. Sudan geride, çakılların arasında küçük zil parlıyordu! \"Az önce burada balık izlemiştim,\" dedi Simit."
+  },
+  {
+   "sourceID": "p56_wave2_pilot56_book_l8_fox_event02_v2_p07",
+   "sha256UTF8": "43d62b2277e6ed2c9bdcb7aab5268804eff56ca259d70590aba398912ef49890",
+   "topics": [],
+   "emotion": "relief",
+   "evidence": "İzleri takip edip kıyının kuru kumuna vardılar. Sudan geride, alçak bir dalda turkuaz boyunluk asılıydı! \"Az önce burada eğilip su içmiştim,\" dedi Tarçın."
+  },
+  {
+   "sourceID": "p56_wave2_pilot56_book_l8_hedgehog_event02_v2_p07",
+   "sha256UTF8": "1c8e9b6f5ad8d5ccd2edd405c2c49a3fa7c5c7f1f471988fa901609376126ea0",
+   "topics": [],
+   "emotion": "relief",
+   "evidence": "İzleri takip edip kıyının kuru kumuna vardılar. Sudan geride, kuru bir taşın üstünde hardal yaprağı duruyordu! \"Az önce burada su içmiştim,\" dedi Kestane."
   }
  ]
 }

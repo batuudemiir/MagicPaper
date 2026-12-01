@@ -9,7 +9,7 @@ final class P56Wave1Preview {
     static let digest = "347231916ea8a8d48b133c123390e9ed1ff56318ce12ecbe4372bfadc04690bc"
     static let behavior = P56Wave1Candidate.behaviorID
     static let wave2Version = P56Wave1Candidate.wave2PackageVersion
-    static let wave2Digest = "212e7a408d45756ed6c39c58f38be8e7031fce42068a581fb3795517cc47afeb"
+    static let wave2Digest = "81e7c72d3f8bc649d3fb8b816e3cf65c0f8b1201da56babea472a0f3dc033bb9"
     static let wave2Behavior = P56Wave1Candidate.wave2BehaviorID
 
     static let shared: P56Wave1Preview? = {

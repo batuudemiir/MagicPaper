@@ -8,7 +8,7 @@ python3 Content/Pilots/five-friends-56-wave2-revisions/build_candidate.py \
 swift test --package-path StoryEngine --filter P56Wave2CandidateTests
 ```
 
-Aday SHA-256: `212e7a408d45756ed6c39c58f38be8e7031fce42068a581fb3795517cc47afeb`.
+Aday SHA-256: `81e7c72d3f8bc649d3fb8b816e3cf65c0f8b1201da56babea472a0f3dc033bb9`.
 
 ## Paket sözleşmesi
 
@@ -19,7 +19,7 @@ Aday SHA-256: `212e7a408d45756ed6c39c58f38be8e7031fce42068a581fb3795517cc47afeb`
 
 ## Süreklilik düzeltmeleri
 
-İkinci dalga incelemesindeki yedi not tek sayfalık düzeltmeyle kapatıldı (`continuity.json`, kitap kimliği `_v2`). Her yeni sayfanın ayrı güvenlik kaydı `safety-revisions.json` içinde.
+İkinci dalga incelemesindeki yedi not ve çocuk güvenliği okumasının sekiz L8 dere kenarı notu tek sayfalık düzeltmeyle kapatıldı (`continuity.json`, kitap kimliği `_v2`). Her yeni sayfanın ayrı güvenlik kaydı `safety-revisions.json` içinde.
 
 | Kitap | Sayfa | Düzeltme |
 |---|---|---|
@@ -30,6 +30,8 @@ Aday SHA-256: `212e7a408d45756ed6c39c58f38be8e7031fce42068a581fb3795517cc47afeb`
 | a8 cat v1 | 4 | "Sepet küçüldü" yerine "Sepetteki yük azaldı" |
 | a8 bear e3 | 6 | "Sen ağırları" yerine "Sen kutuları" (yük hantal, ağır değil) |
 | a8 fox e2 | 6 | Su şişesini Deniz taşıyor |
+| l8 bear/cat/fox/hedgehog e3 | 6 | Deniz "kıyıdaki büyük taşa vardı, suya girmeden durdu" (çocuk güvenliği okuması) |
+| l8 bear/cat/fox/hedgehog e2 | 7 | "Kıyının kuru kumuna vardılar. Sudan geride, …" (çocuk güvenliği okuması) |
 
 Metin denetimi (`bes-arkadas/p56_text_lint.py`): 90/90 geçti; v4 + Dalga 1 + Dalga 2 havuzunda başka kitapta birebir geçen sayfa %0, sık tekrar eden cümle 0. Motor bütçesi (sayfa 18-38 kelime, cümle en fazla 14) İrem ve Ali Can adlarıyla, uyku kapanışı CalmEnding kuralıyla Python'da yeniden ölçüldü; hata yok.
 
