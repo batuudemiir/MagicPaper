@@ -209,6 +209,11 @@ Bu dosya, MagicPaper Kids demo canvas'ının hafızası. Kaynak koddaki CLAUDE.m
 
 ## Değişiklik günlüğü
 
+### 2026-12-01 · main · Giriş hatası tanısı
+
+- `FirebaseAccountAuth.swift` Apple ve Google yetkilendirme hatalarını Firebase oturum hatalarından ayırarak günlükte aşama, hata alanı ve kodunu kaydediyor. İptal akışı ve kullanıcı mesajları korundu. Hesap bilgileri ve belirteçler kaydedilmiyor.
+- Swift sözdizimi ve diff kontrolü geçti. Cihaz ve TestFlight giriş testleri çalıştırılmadı. Firebase ayarları değiştirilmedi.
+
 ### 2026-12-01 · main · Apple ve Google giriş incelemesi
 
 - Yerel Firebase plist'indeki bundle ID ile iOS hedefi ve Google dönüş şemasıyla yerel Xcode ayarı eşleşiyor. Apple yetkisi kaynakta ve Release hedefinde mevcut.
