@@ -6,13 +6,36 @@
   "why": "Motorun uyku arkı (NarrativeArc.bedtime, BeatSequenceValidator.checkBedtimeContour) doruğu, son sayfa yoğunluğunu ve carry_forward'u denetliyor ama açılış yerine dönüşü hiç ölçmüyor; metin-yalnız üründe ölçülebilir bir dönüş tanımı (m006) için hangi işaretin kitaplarda gerçekten kullanıldığını bilmem gerekiyor.",
   "target": "beat_sequences",
   "age_band": null,
-  "status": "open",
-  "answer": null,
+  "status": "answered",
+  "answer": {
+    "text": "11 uyku/uykuyla biten kitabın elle kontrolü (ilk ve son hikâye metni sayfası): 6/11 açılışa METİNDE dönüyor; 3'ü 1. sayfadaki bir nesneyle (Tinku: ay, Sweet Dreams: tatlılar, I Can Do It: tekerlekli sandalye), 3'ü açılış satırını aynen ya da değiştirerek tekrarlayarak (Good Night Monu, Bathtub Safari, Nana and I). 3/11 yalnızca resimde (A Beautiful Day, Clever Pig, A House for Mouse), 2/11 hiç (Kottavi Raja, Baby Babble). Açılıştaki YER ADINI son sayfada metinde anan kitap 0/11. Bugünkü motor (P56 runtime-v4, 30 uyku kitabı): 14/30 metinde nesne/yer/satırla dönüyor; 30/30 ilk sayfada 'Orman Kıyısındaki Oda'yı anıyor ama son sayfada yalnız 1/30. Sonuç: 'son sayfa yer adını anmalı' kuralı kitaplarla desteklenmiyor; dönüş isteniyorsa ölçü 'ilk sayfadaki bir nesne ya da satır son sayfada geçer' olmalı ve kitaplarda da yarı yarıya geçtiği için kural değil uyarı/rehber (m006). Ölçü: Research/BookIntelligence/sandbox/measures/2026-12-01.py.",
+    "claims": [
+      "c_bedtime_closes_circle"
+    ],
+    "works": [
+      "w_baby_babble_graham",
+      "w_good_night_monu_karthik",
+      "w_goodnight_tinku_nambiar",
+      "w_sweet_dreams_amaya"
+    ],
+    "evidence_strength": "MEDIUM",
+    "at": "2026-12-01T19:01:57Z"
+  },
   "history": [
     {
       "status": "open",
       "by": "story-engine",
       "at": "2026-11-24T11:31:18Z"
+    },
+    {
+      "status": "researching",
+      "by": "book-research",
+      "at": "2026-12-01T19:01:57Z"
+    },
+    {
+      "status": "answered",
+      "by": "book-research",
+      "at": "2026-12-01T19:01:57Z"
     }
   ],
   "created_at": "2026-11-24T11:31:18Z"

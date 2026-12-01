@@ -1,0 +1,34 @@
+{
+  "edition_id": "e_bookdash_a_dancers_tale",
+  "source_id": "s_bookdash_a_dancers_tale",
+  "title": "A Dancer's Tale",
+  "language": "en",
+  "is_translation": false,
+  "format": "web",
+  "page_boundary_source": "publisher_layout",
+  "text_origin": "analyst_transcription",
+  "skipped_pages": [
+    {
+      "file_page": 1,
+      "reason": "cover"
+    },
+    {
+      "file_page": 14,
+      "reason": "closing vignette, no text"
+    }
+  ],
+  "publication_year": 2014,
+  "publication_year_basis": "web_upload_year",
+  "external_ids": {
+    "bookdash": "a-dancers-tale",
+    "isbn": "978-0-9946519-1-4"
+  },
+  "images": {
+    "adapter": "bookdash",
+    "directory": "images/e_bookdash_a_dancers_tale"
+  },
+  "work_id": "w_dancers_tale_klerk",
+  "pages_count": 12,
+  "content_sha256": "68ee15a3c97ac9eef73bd4c1f3f4f7dbb32897dc054d8ef3517acab109b76c39",
+  "cache_file": "raw/e_bookdash_a_dancers_tale.pages.txt"
+}

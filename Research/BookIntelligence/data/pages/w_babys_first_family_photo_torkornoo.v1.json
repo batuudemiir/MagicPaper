@@ -604,7 +604,7 @@
       "page_turn_mechanism": [
         "none"
       ],
-      "page_turn_strength": 0,
+      "page_turn_strength": null,
       "page_turn_note": null,
       "illustration": {
         "available": true,

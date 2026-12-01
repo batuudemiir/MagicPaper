@@ -1,0 +1,70 @@
+{
+  "work_id": "w_dancers_tale_klerk",
+  "title": "A Dancer's Tale",
+  "creators": [
+    {
+      "name": "Thea de Klerk",
+      "role": "author"
+    },
+    {
+      "name": "Samantha Cutler",
+      "role": "illustrator"
+    },
+    {
+      "name": "Roberto Pita",
+      "role": "designer"
+    },
+    {
+      "name": "Lisa Treffry-Goatley",
+      "role": "editor"
+    }
+  ],
+  "first_publication_year": 2014,
+  "original_language": "en",
+  "external_ids": {
+    "bookdash": "a-dancers-tale",
+    "isbn": "978-0-9946519-1-4"
+  },
+  "classification": {
+    "age_band": "5-6",
+    "age_band_basis": "analyst",
+    "story_types": [
+      "growing-up",
+      "celebration",
+      "helping-others"
+    ],
+    "structures": [
+      "journey",
+      "event-driven",
+      "home-away-home"
+    ],
+    "tones": [
+      "warm",
+      "energetic"
+    ],
+    "visual_style": [
+      "illustration+short-text"
+    ],
+    "age_band_confidence": "LOW",
+    "age_band_note": "Book Dash publishes no per-book band; placed by the analyst from text (about 414 words over 12 pages, rhymed verse, adult names and titles) and content (a biography)."
+  },
+  "protagonist": {
+    "kind": "adult",
+    "gender": "female"
+  },
+  "evidence": {
+    "popularity": [],
+    "quality": [],
+    "adult_interpretation": []
+  },
+  "content_flags": [],
+  "age_suitability": {
+    "magicpaper": "suitable",
+    "notes": "Gentle biography with no peril. One page notes the couple had no children, handled positively. Peak (the title) is research intensity 4 of 5, about 2-3 on the engine's 0-3 scale. Not bedtime-framed; the ending is an outward invitation, not a wind-down (m004)."
+  },
+  "editions": [
+    "e_bookdash_a_dancers_tale"
+  ],
+  "rejected": null,
+  "created_at": "2026-12-01T18:56:32Z"
+}

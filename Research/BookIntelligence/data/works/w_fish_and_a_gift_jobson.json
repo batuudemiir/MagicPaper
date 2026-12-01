@@ -1,0 +1,67 @@
+{
+  "work_id": "w_fish_and_a_gift_jobson",
+  "title": "A Fish and a Gift",
+  "creators": [
+    {
+      "name": "Andy Thesen",
+      "role": "designer"
+    },
+    {
+      "name": "Jesse Breytenbach",
+      "role": "illustrator"
+    },
+    {
+      "name": "Liesl Jobson",
+      "role": "author"
+    }
+  ],
+  "first_publication_year": 2014,
+  "original_language": "en",
+  "external_ids": {
+    "bookdash": "a-fish-and-a-gift",
+    "isbn": "978-0-9922357-8-9"
+  },
+  "classification": {
+    "age_band": "5-6",
+    "age_band_basis": "analyst",
+    "story_types": [
+      "family",
+      "everyday-life",
+      "animals"
+    ],
+    "structures": [
+      "repeated-pattern",
+      "event-driven"
+    ],
+    "tones": [
+      "warm",
+      "suspenseful"
+    ],
+    "visual_style": [
+      "illustration+short-text"
+    ],
+    "age_band_confidence": "LOW",
+    "age_band_note": "Book Dash publishes no per-book band; placed by the analyst from about 55 words per page, short sentences (mean 6.5 words), a joinable refrain and mild peril."
+  },
+  "protagonist": {
+    "kind": "child",
+    "gender": "male"
+  },
+  "evidence": {
+    "popularity": [],
+    "quality": [],
+    "adult_interpretation": []
+  },
+  "content_flags": [
+    "peril"
+  ],
+  "age_suitability": {
+    "magicpaper": "suitable",
+    "notes": "Mild peril: a shark siren clears the beach and a small shark thrashes in a net before being freed unharmed. A remembered quarrel with surfers mentions angry fists and shouting but no one is hurt. Fishing for food is shown as ordinary work."
+  },
+  "editions": [
+    "e_bookdash_a_fish_and_a_gift"
+  ],
+  "rejected": null,
+  "created_at": "2026-12-01T18:55:32Z"
+}
