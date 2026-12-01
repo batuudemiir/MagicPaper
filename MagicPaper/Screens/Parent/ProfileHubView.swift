@@ -192,6 +192,8 @@ struct ProfileHubView: View {
             app.showToast("Profil silindi", symbol: "trash", tone: .danger)
         case .failure(.lastProfile):
             app.showToast("Son profil silinemez", symbol: "exclamationmark.triangle", tone: .danger)
+        case .failure(.storiesCouldNotBeDeleted):
+            app.showToast("Bazı masallar silinemedi. Tekrar deneyin.", symbol: "exclamationmark.triangle", tone: .danger)
         }
     }
 }

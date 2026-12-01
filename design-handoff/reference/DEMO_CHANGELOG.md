@@ -242,6 +242,16 @@ Bu dosya, MagicPaper Kids demo canvas'ının hafızası. Kaynak koddaki CLAUDE.m
 - Profil bazlı kitap seçimi, masal tercihleri, çeşitlilik, hikâye hatırlaması ve seri bağlantıları main'e taşındı. Ana Sayfa'nın mevcut akışıyla bütünleştirildi.
 - Dört yaş bandında ve üç modda önce-sonra ölçümü `docs/STORY_ENGINE_OLCUM_TABANI.md` dosyasında. iOS simülatöründe uçtan uca deneme yapılmadı.
 
+### 2026-11-28 · codex/design-system-catalog · Yeni masal kaydetme hatası
+
+- Yeni masal, kitaplık kaydı tamamlanınca yayımlanıyor. Kayıt hatasında uygulama tekrar deneme mesajı gösteriyor ve masal hakkı tüketilmiyor.
+- Başarısız kayıt ve yeniden deneme için regresyon testi eklendi. iOS cihaz hedefinde uygulama ve testler derlendi. iOS 27 simülatör çalışma zamanı mevcut olmadığından test çalıştırılmadı.
+
+### 2026-11-28 · codex/design-system-catalog · Masal silme hataları
+
+- Masal kaydı silinemediğinde kitaplık öğesi ve ilişkili dosyalar korunuyor. Profil ve hesap eşitleme akışları silme hatasını başarı olarak işaretlemiyor.
+- Kitaplıkta başarısız silme ve yeniden deneme için regresyon testi eklendi. Cihaz hedefinde uygulama ve test hedefleri derlendi. iOS 27 simülatör çalışma zamanı kullanılamadığından test çalıştırılmadı.
+
 ### 2026-11-28 · codex/story-map-main@90fc8929 · Masal Haritam illüstrasyonları
 
 - 36 katalog kaydı 35 guaj illüstrasyonla eşleşti. Gidilmemiş yerler ilk masaldan önce soluk çizimleriyle gösterilir.

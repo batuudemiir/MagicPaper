@@ -63,7 +63,11 @@ struct StoryActionsSheet: View {
         }
         .confirmationDialog("Masalı sil", isPresented: $confirmDelete, titleVisibility: .visible) {
             Button("Sil", role: .destructive) {
-                storyManager.deleteStory(id: story.id)
+                guard storyManager.deleteStory(id: story.id) else {
+                    app.showToast("Masal silinemedi", symbol: "exclamationmark.triangle", tone: .danger)
+                    dismiss()
+                    return
+                }
                 app.showToast("Masal silindi", symbol: "trash", tone: .danger)
                 dismiss()
             }

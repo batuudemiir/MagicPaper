@@ -156,7 +156,7 @@ final class FamilySyncService: ObservableObject {
             }
             if !plan.apply.isEmpty {
                 applying = true
-                await local.apply(plan.apply)
+                try await local.apply(plan.apply)
                 applying = false
             }
             if !plan.push.isEmpty {
