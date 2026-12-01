@@ -288,6 +288,10 @@ public struct CatalogObject: Codable, Sendable, Hashable, Identifiable {
     /// indefinite prose name nor the capitalised title reads inside a sentence
     /// that looks back. Nil until authored; the slot then falls back to `name`.
     public let keepsakeName: String?
+    /// The keepsake register's own possessive ending, when it differs from
+    /// the prose name's: "yıldız tozundan bir iz" ends in a plain noun,
+    /// "yıldız tozu" in a possessive. Nil means the same as the prose name.
+    public let keepsakeHasPossessiveEnding: Bool?
     /// Turkish grammar the renderer cannot infer from spelling.
     ///
     /// `hasPossessiveEnding` is the one that genuinely cannot be guessed:
@@ -308,7 +312,7 @@ public struct CatalogObject: Codable, Sendable, Hashable, Identifiable {
     public let topics: [SafetyTopic]
     public let weights: SelectionWeights
 
-    private enum CodingKeys: String, CodingKey { case id, name, titleName, keepsakeName, description, compatibleThemes, tags, traits, explainedBy, factID, habitat, isProperNoun, hasPossessiveEnding, blocksSoftening, interests, topics }
+    private enum CodingKeys: String, CodingKey { case id, name, titleName, keepsakeName, keepsakeHasPossessiveEnding, description, compatibleThemes, tags, traits, explainedBy, factID, habitat, isProperNoun, hasPossessiveEnding, blocksSoftening, interests, topics }
 
     public init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
@@ -322,6 +326,7 @@ public struct CatalogObject: Codable, Sendable, Hashable, Identifiable {
         factID = try container.decodeIfPresent(ContentID.self, forKey: .factID)
         titleName = try container.decodeIfPresent(String.self, forKey: .titleName) ?? name
         keepsakeName = try container.decodeIfPresent(String.self, forKey: .keepsakeName)
+        keepsakeHasPossessiveEnding = try container.decodeIfPresent(Bool.self, forKey: .keepsakeHasPossessiveEnding)
         habitat = try container.decodeIfPresent(Set<Habitat>.self, forKey: .habitat) ?? []
         isProperNoun = try container.decodeIfPresent(Bool.self, forKey: .isProperNoun) ?? false
         hasPossessiveEnding = try container.decodeIfPresent(Bool.self, forKey: .hasPossessiveEnding) ?? false
@@ -343,6 +348,7 @@ public struct CatalogObject: Codable, Sendable, Hashable, Identifiable {
         try container.encodeIfPresent(factID, forKey: .factID)
         try container.encode(titleName, forKey: .titleName)
         try container.encodeIfPresent(keepsakeName, forKey: .keepsakeName)
+        try container.encodeIfPresent(keepsakeHasPossessiveEnding, forKey: .keepsakeHasPossessiveEnding)
         if !habitat.isEmpty { try container.encode(habitat, forKey: .habitat) }
         try container.encode(isProperNoun, forKey: .isProperNoun)
         try container.encode(hasPossessiveEnding, forKey: .hasPossessiveEnding)

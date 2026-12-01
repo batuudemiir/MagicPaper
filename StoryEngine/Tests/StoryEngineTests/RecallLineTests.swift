@@ -117,6 +117,38 @@ final class RecallLineTests: XCTestCase {
         XCTAssertEqual(story.fingerprint, plain.fingerprint)
     }
 
+    /// A discovery is remembered by its keepsake name, and a compound name
+    /// ("tramvay bileti", "deniz kabuğu") inflects through its possessive:
+    /// "tramvay biletini", never "tramvay biletiyi". Every object, every
+    /// discovery line, both bands.
+    func testEveryDiscoveryLineInflectsEveryKeepsakeName() throws {
+        let catalog = try catalog()
+        let lines = catalog.recallLines.filter { $0.tier == .discoveryAgain }
+        XCTAssertFalse(lines.isEmpty)
+        let compoundEnding = try NSRegularExpression(pattern: "^[^ ]+( [^ ]+)* [^ ]+[ıiuü]$")
+        for object in catalog.objects {
+            let slot = OfflineStoryComposer.keepsakeSlot(object)
+            let name = object.keepsakeName ?? object.name
+            let range = NSRange(name.startIndex..., in: name)
+            if compoundEnding.firstMatch(in: name, range: range) != nil {
+                XCTAssertTrue(slot.hasPossessiveEnding,
+                              "\(object.id.rawValue): '\(name)' reads as a compound and needs a possessive ending")
+            }
+            for line in lines {
+                let rendered = TurkishTextRenderer.render(line.text, slots: [
+                    "child.name": .init("Yeliz", isProperNoun: true),
+                    "companion.name": .init("Tarçın", isProperNoun: true),
+                    RecallComposer.discoverySlot: slot
+                ])
+                XCTAssertTrue(rendered.isClean, "\(line.id.rawValue) / \(object.id.rawValue): \(rendered.text)")
+                if slot.hasPossessiveEnding {
+                    XCTAssertFalse(rendered.text.contains(name + "y"),
+                                   "\(line.id.rawValue): \(rendered.text)")
+                }
+            }
+        }
+    }
+
     // MARK: - Where it goes
 
     /// Page 1, its own paragraph, clean, its id last among the page's lines.
