@@ -1,0 +1,13 @@
+{
+  "title": "A Light for the Path",
+  "pages": [
+    {"text": "{{child}} took the winding path through the woods. A little bell rang by the gate.", "scene": "Woodland path and a low wooden gate in late afternoon"},
+    {"text": "A paper lantern hung from the gate. One corner had come loose, and the paper tapped against the wood.", "scene": "Paper lantern with one loose corner hanging from the gate"},
+    {"text": "Tarçın the fox put one paw on the gate. “That’s my lantern,” said Tarçın. “I put it here so everyone can find the turn.”", "scene": "Red fox beside the gate looking at the lantern"},
+    {"text": "{{child}} held the paper up to the frame. It was still whole. The little loop that held it had slipped off.", "scene": "Child inspecting the lantern frame and paper loop"},
+    {"text": "{{child}} stretched up to reach the hook. The gate swung away, and the hook slipped just out of reach.", "scene": "Child reaching toward the hook as the gate swings"},
+    {"text": "“Can you hold the gate still?” asked {{child}}. Tarçın leaned against it. This time, the hook stayed right where it was.", "scene": "The fox gently holding the wooden gate in place"},
+    {"text": "{{child}} slipped the loop over the hook. The paper settled around the light, and a yellow circle fell across the path.", "scene": "Repaired lantern lighting a round patch on the woodland path"},
+    {"text": "At the next bend, {{child}} looked back. The lantern was still glowing. Tarçın sat beside it with a tail curled over two little paws.", "scene": "The child looking back at the fox and lantern from the bend"}
+  ]
+}

@@ -1,0 +1,632 @@
+[
+  {
+    "file": "01-front.png",
+    "width": 1199,
+    "height": 1312,
+    "mode": "RGBA",
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "transparent_fraction": 0.4996,
+    "near_opaque_fraction": 0.4661,
+    "bytes": 1718405,
+    "sha256": "b2d75d11ed01420414a20bc49f1efcb0679543ca699d2fd74aa6a8e4fd83a37c"
+  },
+  {
+    "file": "02-three-quarter.png",
+    "width": 1312,
+    "height": 1199,
+    "mode": "RGBA",
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "transparent_fraction": 0.5423,
+    "near_opaque_fraction": 0.4239,
+    "bytes": 1543088,
+    "sha256": "b50afda645f3eb0ddf477606785186c38940f56071c30fab93658ec65d88c80c"
+  },
+  {
+    "file": "03-profile.png",
+    "width": 1312,
+    "height": 1199,
+    "mode": "RGBA",
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "transparent_fraction": 0.6162,
+    "near_opaque_fraction": 0.3568,
+    "bytes": 1290563,
+    "sha256": "9b60df82387b42a257620caff3de259b3d00184a2628a9967df2d40334f75cb9"
+  },
+  {
+    "file": "04-back-three-quarter.png",
+    "width": 1199,
+    "height": 1312,
+    "mode": "RGBA",
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "transparent_fraction": 0.5875,
+    "near_opaque_fraction": 0.3828,
+    "bytes": 1389261,
+    "sha256": "6372541a15f14e18ee2dcd5ed12821de609302d38c0b9022e7792340121436fb"
+  },
+  {
+    "file": "05-back.png",
+    "width": 1199,
+    "height": 1312,
+    "mode": "RGBA",
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "transparent_fraction": 0.51,
+    "near_opaque_fraction": 0.4582,
+    "bytes": 1670837,
+    "sha256": "04764a2ef939587351216f92a86a219f15bdfff2bcef92524a00705b7eb6bb14"
+  },
+  {
+    "file": "06-face-happy.png",
+    "width": 1431,
+    "height": 1099,
+    "mode": "RGBA",
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "transparent_fraction": 0.5746,
+    "near_opaque_fraction": 0.4011,
+    "bytes": 1431233,
+    "sha256": "c4a1c4c5d0ff46aae8d44d8b14928b46e2901ba80f2203f4d9c5a171eb08944e"
+  },
+  {
+    "file": "07-face-calm.png",
+    "width": 1312,
+    "height": 1199,
+    "mode": "RGBA",
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "transparent_fraction": 0.5331,
+    "near_opaque_fraction": 0.4457,
+    "bytes": 1589206,
+    "sha256": "46eb76d4a4cad302c37adf32492cb6d66b42863751b977cb778bdf73d57381d0"
+  },
+  {
+    "file": "08-face-content.png",
+    "width": 1312,
+    "height": 1199,
+    "mode": "RGBA",
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "transparent_fraction": 0.5379,
+    "near_opaque_fraction": 0.4342,
+    "bytes": 1558354,
+    "sha256": "35752fe49b8ab6bf9a10fa7376cca72b246e23cfa7179861f71a7842055a8655"
+  },
+  {
+    "file": "09-face-laugh.png",
+    "width": 1312,
+    "height": 1199,
+    "mode": "RGBA",
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "transparent_fraction": 0.5477,
+    "near_opaque_fraction": 0.4299,
+    "bytes": 1542243,
+    "sha256": "37b1ad049814caa246da87380ba61b33edb2afbcb69ce43ad26a557ab6b52c8d"
+  },
+  {
+    "file": "10-face-surprised.png",
+    "width": 1312,
+    "height": 1199,
+    "mode": "RGBA",
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "transparent_fraction": 0.5408,
+    "near_opaque_fraction": 0.4322,
+    "bytes": 1624126,
+    "sha256": "970fcc7fa8135df2b932c443f0e3f4f7904dfd05c1f52a6c0a034e1ec7880ec7"
+  },
+  {
+    "file": "11-face-thinking.png",
+    "width": 1312,
+    "height": 1199,
+    "mode": "RGBA",
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "transparent_fraction": 0.4473,
+    "near_opaque_fraction": 0.5237,
+    "bytes": 1852912,
+    "sha256": "2f049edc88910024348839cbdf0ca7ab37d8c19c8013ef1724ed8066d2077c67"
+  },
+  {
+    "file": "12-wave.png",
+    "width": 1199,
+    "height": 1312,
+    "mode": "RGBA",
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "transparent_fraction": 0.5008,
+    "near_opaque_fraction": 0.464,
+    "bytes": 1686806,
+    "sha256": "dd5b68860a913ca726d5d0ecc25e83b63b79926056b807cf12998d219beb2c7e"
+  },
+  {
+    "file": "13-celebrate.png",
+    "width": 1312,
+    "height": 1199,
+    "mode": "RGBA",
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "transparent_fraction": 0.5947,
+    "near_opaque_fraction": 0.3784,
+    "bytes": 1374690,
+    "sha256": "486d017ec31e546c7498a10d032fdd047fddf3da72ef97f0c191fa48fef12c94"
+  },
+  {
+    "file": "14-magic-book.png",
+    "width": 1199,
+    "height": 1312,
+    "mode": "RGBA",
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "transparent_fraction": 0.5002,
+    "near_opaque_fraction": 0.4672,
+    "bytes": 1678363,
+    "sha256": "3e4d4d784ca49281a50fb7b59dcef13cac372a51d1395526463defb0e4d8f637"
+  },
+  {
+    "file": "15-reading.png",
+    "width": 1199,
+    "height": 1312,
+    "mode": "RGBA",
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "transparent_fraction": 0.518,
+    "near_opaque_fraction": 0.4413,
+    "bytes": 1591623,
+    "sha256": "d28ec03bdf42a8c3f43c0cef4716ded5fc5b73f40a96834d78aacf10831a28c9"
+  },
+  {
+    "file": "16-detective.png",
+    "width": 1199,
+    "height": 1312,
+    "mode": "RGBA",
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "transparent_fraction": 0.4856,
+    "near_opaque_fraction": 0.4838,
+    "bytes": 1742687,
+    "sha256": "5e081429cea2ce4bec56716ec139870504b14cf54c88304df754c71bc2dec0d0"
+  },
+  {
+    "file": "17-seated-reading.png",
+    "width": 1199,
+    "height": 1312,
+    "mode": "RGBA",
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "transparent_fraction": 0.4976,
+    "near_opaque_fraction": 0.4662,
+    "bytes": 1745202,
+    "sha256": "4c6d5ccbca8a4d490810629f5970c94651ef8f4d2595163e05e62e4200388c47"
+  },
+  {
+    "file": "18-curled-sleep.png",
+    "width": 1312,
+    "height": 1199,
+    "mode": "RGBA",
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "transparent_fraction": 0.4372,
+    "near_opaque_fraction": 0.5337,
+    "bytes": 2077266,
+    "sha256": "53d864dfacb36283c1aebbee1794615b720b0590450fce1f5e2ca3229b501d30"
+  },
+  {
+    "file": "19-seated-thinking.png",
+    "width": 1312,
+    "height": 1199,
+    "mode": "RGBA",
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "transparent_fraction": 0.5124,
+    "near_opaque_fraction": 0.4576,
+    "bytes": 1675535,
+    "sha256": "bcd74e528381cd44643d3ce2e362e47099756e807038bf2ceb88579ae4b22b98"
+  },
+  {
+    "file": "20-walking.png",
+    "width": 1199,
+    "height": 1312,
+    "mode": "RGBA",
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "transparent_fraction": 0.4952,
+    "near_opaque_fraction": 0.4708,
+    "bytes": 1713952,
+    "sha256": "dd1d483c1a7f85dc3d6fae66b9404eaba38e3ca7dc2c2d80661aafb75a0d626a"
+  },
+  {
+    "file": "21-running.png",
+    "width": 1199,
+    "height": 1312,
+    "mode": "RGBA",
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "transparent_fraction": 0.473,
+    "near_opaque_fraction": 0.4924,
+    "bytes": 1817747,
+    "sha256": "86063a6932f425a94df2a1770a8b46dc9163456f1fdd0664b2d05583eb775f88"
+  },
+  {
+    "file": "22-neutral.png",
+    "width": 1199,
+    "height": 1312,
+    "mode": "RGBA",
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "transparent_fraction": 0.4815,
+    "near_opaque_fraction": 0.4831,
+    "bytes": 1754509,
+    "sha256": "581617fa473a0c0fc1a72f4871b3b924ce5958ac12ba7b65b7146383dbf949b0"
+  },
+  {
+    "file": "23-seated.png",
+    "width": 1312,
+    "height": 1199,
+    "mode": "RGBA",
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "transparent_fraction": 0.5132,
+    "near_opaque_fraction": 0.4596,
+    "bytes": 1630210,
+    "sha256": "055621e973aa03c69d2aea7dde03d66e052b7529258d0e0a65a9fa4afdd2630a"
+  },
+  {
+    "file": "24-heart-hug.png",
+    "width": 1312,
+    "height": 1199,
+    "mode": "RGBA",
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "transparent_fraction": 0.4552,
+    "near_opaque_fraction": 0.5062,
+    "bytes": 1863079,
+    "sha256": "b2ef9c5d6251f6c1bfbc485da331dca62a58cca8c661ba25f7ee3cff009a73e1"
+  },
+  {
+    "file": "25-peek.png",
+    "width": 1199,
+    "height": 1312,
+    "mode": "RGBA",
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "transparent_fraction": 0.5216,
+    "near_opaque_fraction": 0.438,
+    "bytes": 1572125,
+    "sha256": "a34edcd77f8704f716360b5d19e52d5f56eec3274c0df2f600fa8280bc33b87a"
+  },
+  {
+    "file": "26-butterfly.png",
+    "width": 1199,
+    "height": 1312,
+    "mode": "RGBA",
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "transparent_fraction": 0.5873,
+    "near_opaque_fraction": 0.3874,
+    "bytes": 1410627,
+    "sha256": "2ea345b97495c5babd6b26fa838db4b91706e5e60b790956456f195305a43241"
+  },
+  {
+    "file": "27-tail-rest.png",
+    "width": 1312,
+    "height": 1199,
+    "mode": "RGBA",
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "transparent_fraction": 0.4083,
+    "near_opaque_fraction": 0.5641,
+    "bytes": 2078278,
+    "sha256": "1d67059e32f7ff107b5dde697a13019fd9dc693e7e4ae6dcebbec80dac12ebe6"
+  },
+  {
+    "file": "28-seated-back.png",
+    "width": 1312,
+    "height": 1199,
+    "mode": "RGBA",
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "transparent_fraction": 0.5268,
+    "near_opaque_fraction": 0.4375,
+    "bytes": 1649146,
+    "sha256": "58d14fdd155f5b5e74ca0157ea55425f4572a0a0439d7fe03560fc8bdac387bd"
+  },
+  {
+    "file": "29-paws-sleep.png",
+    "width": 1774,
+    "height": 887,
+    "mode": "RGBA",
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "transparent_fraction": 0.5497,
+    "near_opaque_fraction": 0.42,
+    "bytes": 1543218,
+    "sha256": "f8b9e86d441d59d6841b9338800baab6668cf5569a2cce3dc4aeaebdf634df08"
+  },
+  {
+    "file": "30-blanket-sleep.png",
+    "width": 1199,
+    "height": 1312,
+    "mode": "RGBA",
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "transparent_fraction": 0.4305,
+    "near_opaque_fraction": 0.5495,
+    "bytes": 2039260,
+    "sha256": "c43fa028d17202d6bdd60763a0a6113a087c08413aef8ff40bf3bdbebd5031bb"
+  },
+  {
+    "file": "31-blanket-awake.png",
+    "width": 1312,
+    "height": 1199,
+    "mode": "RGBA",
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "transparent_fraction": 0.4226,
+    "near_opaque_fraction": 0.5541,
+    "bytes": 2001928,
+    "sha256": "899f1a894b65c09690292d46a45e334eb9e87643772398bfc089882566e08bff"
+  },
+  {
+    "file": "32-crown.png",
+    "width": 1312,
+    "height": 1199,
+    "mode": "RGBA",
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "transparent_fraction": 0.4158,
+    "near_opaque_fraction": 0.5481,
+    "bytes": 1980046,
+    "sha256": "d7af43277e346c0db573561d1275eba8b78c1541f7e7c0ffc3618f81047e6990"
+  },
+  {
+    "file": "33-backpack.png",
+    "width": 1312,
+    "height": 1199,
+    "mode": "RGBA",
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "transparent_fraction": 0.6033,
+    "near_opaque_fraction": 0.3758,
+    "bytes": 1351289,
+    "sha256": "9a3510c9002b144b0e7be2c0bb0f1652e53e8119b99f73033d00c3a64752feb9"
+  },
+  {
+    "file": "34-book.png",
+    "width": 1312,
+    "height": 1199,
+    "mode": "RGBA",
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "transparent_fraction": 0.6499,
+    "near_opaque_fraction": 0.3357,
+    "bytes": 1346441,
+    "sha256": "1fa92b9aeadd35e60a01fb47f65e262bd30b3b70a71a05f8572d9108d422de06"
+  },
+  {
+    "file": "35-pencil.png",
+    "width": 2172,
+    "height": 724,
+    "mode": "RGBA",
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "transparent_fraction": 0.9247,
+    "near_opaque_fraction": 0.0679,
+    "bytes": 312645,
+    "sha256": "68b93f4cf28fee4503aff8e33491035a61fd7b61c0bacde1dde49a7541349a64"
+  },
+  {
+    "file": "36-magnifier.png",
+    "width": 1265,
+    "height": 1243,
+    "mode": "RGBA",
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "transparent_fraction": 0.6748,
+    "near_opaque_fraction": 0.3101,
+    "bytes": 1009398,
+    "sha256": "f5fbdf0d1293cf447d17b760078836c250ab2bd7a7160f460effb75531989db8"
+  },
+  {
+    "file": "37-star.png",
+    "width": 1312,
+    "height": 1199,
+    "mode": "RGBA",
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "transparent_fraction": 0.7868,
+    "near_opaque_fraction": 0.1971,
+    "bytes": 663437,
+    "sha256": "ad6ffb51df522ae930da2c649d07adecc29b6434a5870f0f1ccf159ea96e3151"
+  },
+  {
+    "file": "38-heart.png",
+    "width": 1312,
+    "height": 1199,
+    "mode": "RGBA",
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "transparent_fraction": 0.6217,
+    "near_opaque_fraction": 0.3532,
+    "bytes": 1220138,
+    "sha256": "a5846a7bceda33827e1cdd0b78d1495c29f6ea2bf758a42588e51f8645f601f4"
+  },
+  {
+    "file": "39-tail.png",
+    "width": 1536,
+    "height": 1024,
+    "mode": "RGBA",
+    "alpha_extrema": [
+      0,
+      254
+    ],
+    "transparent_fraction": 0.6255,
+    "near_opaque_fraction": 0.3442,
+    "bytes": 1954185,
+    "sha256": "34bb137ecc6b64ee150788bbdb1ed9bbba1f04c4cba5d6ebc1a84cedd6f08124"
+  },
+  {
+    "file": "40-pawprint.png",
+    "width": 1536,
+    "height": 1024,
+    "mode": "RGBA",
+    "alpha_extrema": [
+      0,
+      254
+    ],
+    "transparent_fraction": 0.8475,
+    "near_opaque_fraction": 0.1378,
+    "bytes": 1396289,
+    "sha256": "9bdc9a80e8b683c21289d0de88c34ba41c5c424616535618057222cb5f9c60b2"
+  },
+  {
+    "file": "41-sleep-symbol.png",
+    "width": 1536,
+    "height": 1024,
+    "mode": "RGBA",
+    "alpha_extrema": [
+      0,
+      254
+    ],
+    "transparent_fraction": 0.9661,
+    "near_opaque_fraction": 0.0297,
+    "bytes": 776597,
+    "sha256": "60889035ae3cb74433ff3a7dd0b8f1091e0a8099b6b74e3f01d4b06f8034c054"
+  },
+  {
+    "file": "42-exclamation.png",
+    "width": 1536,
+    "height": 1024,
+    "mode": "RGBA",
+    "alpha_extrema": [
+      0,
+      254
+    ],
+    "transparent_fraction": 0.9454,
+    "near_opaque_fraction": 0.0457,
+    "bytes": 993804,
+    "sha256": "9435c8ef0b8082412fbe260a6abf6631b3cfb99766ad51a8a5d4eb2c9ad8f134"
+  },
+  {
+    "file": "43-writing-new.png",
+    "width": 1312,
+    "height": 1199,
+    "mode": "RGBA",
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "transparent_fraction": 0.4822,
+    "near_opaque_fraction": 0.4859,
+    "bytes": 1793028,
+    "sha256": "27a9c57e3dbee37b0c0a08186e9ddad1711867a48d344bd7ff18796cf455bcc5"
+  },
+  {
+    "file": "44-guide-new.png",
+    "width": 1312,
+    "height": 1199,
+    "mode": "RGBA",
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "transparent_fraction": 0.5421,
+    "near_opaque_fraction": 0.4229,
+    "bytes": 1493643,
+    "sha256": "3d816da87481646cb28cd4775108bc230a3fe900dfbd903bdfbe43e434abf96c"
+  },
+  {
+    "file": "45-retry-new.png",
+    "width": 1312,
+    "height": 1199,
+    "mode": "RGBA",
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "transparent_fraction": 0.5113,
+    "near_opaque_fraction": 0.4602,
+    "bytes": 1612279,
+    "sha256": "ed64d429577096e5db0e02a342cf1584e7a5c7cbf9545de51e7f01437ee1d0e6"
+  }
+]

@@ -349,6 +349,50 @@ final class LibraryCutoverTests: XCTestCase {
         XCTAssertEqual(migration.store.storyIDsOnDisk(), [kept.id])
     }
 
+    func testNewStoryIsPublishedOnlyAfterItIsSaved() throws {
+        let existing = story("Kalan")
+        let newStory = story("Yeni")
+        let migration = try cutOver([existing])
+        let shelf = LibraryShelf(defaults: defaults, migration: migration)
+        let manager = StoryGenerationManager(library: shelf, notifications: NotificationCenter())
+        let folder = storyFile(newStory.id).deletingLastPathComponent()
+        let fm = FileManager.default
+        try fm.setAttributes([.posixPermissions: 0o555], ofItemAtPath: folder.path)
+        defer { try? fm.setAttributes([.posixPermissions: 0o755], ofItemAtPath: folder.path) }
+
+        XCTAssertThrowsError(try manager.persistNewStory(newStory)) { error in
+            XCTAssertEqual(StoryFailureReason(error), .storage)
+        }
+        XCTAssertEqual(manager.stories.map(\.id), [existing.id])
+        XCTAssertNil(try migration.store.readStory(id: newStory.id))
+
+        try fm.setAttributes([.posixPermissions: 0o755], ofItemAtPath: folder.path)
+        try manager.persistNewStory(newStory)
+        XCTAssertEqual(manager.stories.map(\.id), [newStory.id, existing.id])
+        XCTAssertEqual(try makeStore().readStory(id: newStory.id)?.id, newStory.id)
+    }
+
+    func testFailedDeleteKeepsStoryAndCanBeRetried() throws {
+        let book = story("Silinecek")
+        let migration = try cutOver([book])
+        let shelf = LibraryShelf(defaults: defaults, migration: migration)
+        let manager = StoryGenerationManager(library: shelf, notifications: NotificationCenter())
+        let folder = storyFile(book.id).deletingLastPathComponent()
+        let fm = FileManager.default
+        try fm.setAttributes([.posixPermissions: 0o555], ofItemAtPath: folder.path)
+        defer { try? fm.setAttributes([.posixPermissions: 0o755], ofItemAtPath: folder.path) }
+
+        XCTAssertFalse(manager.deleteStory(id: book.id))
+        XCTAssertEqual(manager.stories.map(\.id), [book.id])
+        XCTAssertEqual(try makeStore().readStory(id: book.id)?.id, book.id)
+
+        try fm.setAttributes([.posixPermissions: 0o755], ofItemAtPath: folder.path)
+        XCTAssertTrue(manager.deleteStory(id: book.id))
+        XCTAssertTrue(manager.deleteStory(id: book.id))
+        XCTAssertTrue(manager.stories.isEmpty)
+        XCTAssertNil(try makeStore().readStory(id: book.id))
+    }
+
     /// The manager's own path: a page turn after cutover writes one file and
     /// leaves `UserDefaults["stories"]` as it was.
     func testTheManagerWritesOneFileForAPageTurnAfterCutover() throws {

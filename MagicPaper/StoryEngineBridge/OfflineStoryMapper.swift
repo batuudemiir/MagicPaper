@@ -29,6 +29,7 @@ enum OfflineStoryMapper {
         familyCharacter: FamilyCharacter? = nil,
         series: (id: UUID, episode: Int)? = nil,
         occasion: OccasionRequest? = nil,
+        language: StoryLanguage = .turkish,
         spotCatalog: StorySpotCatalog? = .bundled
     ) -> MagicPaper.Story {
         var story = MagicPaper.Story(
@@ -36,7 +37,7 @@ enum OfflineStoryMapper {
             childName: childName,
             childProfileID: childProfileID,
             theme: theme(for: composed.content.setting),
-            language: .turkish,
+            language: language,
             status: .completed,
             pages: composed.pages
                 .sorted { $0.pageNumber < $1.pageNumber }

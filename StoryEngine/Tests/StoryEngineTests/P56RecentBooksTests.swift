@@ -38,6 +38,30 @@ final class P56RecentBooksTests: XCTestCase {
         }
     }
 
+    func testPinnedCatalogExhaustsAllFifteenCellsBeforeRepeating() throws {
+        let package = try Self.package.get()
+        let composer = P56StoryComposer(package: package)
+        for mode in P56Mode.allCases {
+            for companion in package.companions {
+                var history: [String] = []
+                let expected = Set(package.books.filter {
+                    $0.mode == mode && $0.companionID == companion.id
+                }.map(\.id))
+                XCTAssertEqual(expected.count, 6)
+                for seed in 0..<UInt64(expected.count) {
+                    let request = P56Request(
+                        childID: "catalog-recent-fixture", name: "İrem", age: 6,
+                        seed: seed, mode: mode, companionID: companion.id, recentBookIDs: history)
+                    let book = try composer.compose(request).bookID
+                    XCTAssertEqual(try composer.compose(request).bookID, book)
+                    XCTAssertFalse(history.contains(book))
+                    history.insert(book, at: 0)
+                }
+                XCTAssertEqual(Set(history), expected)
+            }
+        }
+    }
+
     /// Hepsi okunduysa en uzun süre önce okunan gelir; tohum bunu değiştirmez.
     func testWhenAllAreReadTheOldestComesBack() throws {
         let composer = P56StoryComposer(package: try Self.package.get())
@@ -125,5 +149,53 @@ final class P56RecentBooksTests: XCTestCase {
         XCTAssertEqual(counts.count, 5, "her arkadaş gelebilir: \(counts)")
         XCTAssertGreaterThan(counts["companion_owl_pilot_001", default: 0], counts["companion_fox_pilot_001", default: 0])
         XCTAssertGreaterThan(counts["companion_fox_pilot_001", default: 0], counts["companion_city_cat_001", default: 0])
+    }
+
+    // MARK: - Sevilen kitap geri gelir (1 Aralık 2026)
+
+    private func surprise(seed: UInt64, recent: [String], favorites: [String]) -> P56Request {
+        P56Request(childID: "fav", name: "İrem", age: 6, seed: seed, mode: .bedtime,
+                   recentBookIDs: recent, favoriteBookIDs: favorites)
+    }
+
+    /// Son dört kitapta sevilen yoksa Sürpriz onu geri verir; tekrar önlemeyi aşar.
+    func testFavoriteComesBackInSurpriseAfterAGap() throws {
+        let package = try Self.package.get()
+        let composer = P56StoryComposer(package: package)
+        let bedtime = package.books.filter { $0.mode == .bedtime }.map(\.id).sorted()
+        let loved = bedtime[0]
+        let recent = Array(bedtime[1...4]) + [loved]
+        for seed in [UInt64(0), 5, 99] {
+            XCTAssertEqual(try composer.compose(surprise(seed: seed, recent: recent, favorites: [loved])).bookID, loved)
+        }
+    }
+
+    /// Son dört kitaptan biri sevilense geri dönüş beklemeye alınır; tekrar önleme geçerli.
+    func testFavoriteWaitsWhenOneWasJustGiven() throws {
+        let package = try Self.package.get()
+        let composer = P56StoryComposer(package: package)
+        let bedtime = package.books.filter { $0.mode == .bedtime }.map(\.id).sorted()
+        let loved = bedtime[0]
+        let recent = [bedtime[1], loved, bedtime[2]]
+        for seed in UInt64(0)..<20 {
+            let book = try composer.compose(surprise(seed: seed, recent: recent, favorites: [loved])).bookID
+            XCTAssertFalse(recent.contains(book), "\(book) erken tekrar etti")
+        }
+    }
+
+    /// Arkadaş seçildiyse ya da sevilen kitap bu modda değilse geri dönüş yok.
+    func testFavoriteOnlyInSurpriseAndInTheSameMode() throws {
+        let package = try Self.package.get()
+        let composer = P56StoryComposer(package: package)
+        let cell = try cellBooks()
+        let loved = cell[0]
+        for seed in UInt64(0)..<10 {
+            let chosen = try composer.compose(P56Request(childID: "fav", name: "İrem", age: 6, seed: seed,
+                mode: .adventure, companionID: "companion_hedgehog_pilot_001",
+                recentBookIDs: [loved], favoriteBookIDs: [loved])).bookID
+            XCTAssertNotEqual(chosen, loved)
+            let otherMode = try composer.compose(surprise(seed: seed, recent: [loved], favorites: [loved])).bookID
+            XCTAssertNotEqual(otherMode, loved)
+        }
     }
 }

@@ -48,18 +48,49 @@ while [ $RETRY_COUNT -lt $MAX_RETRIES ]; do
     fi
 done
 
-# Secrets.xcconfig oluştur (Xcode Cloud için)
-# Değerler hiçbir zaman log'a yazılmaz; yalnızca hangi anahtarların bulunduğu.
+# Gizli dosyalar (Xcode Cloud için). 1 Aralık 2026 düzeltmesi: Xcode Cloud
+# betikleri ci_scripts/ içinden çalıştırır; eskiden Secrets.xcconfig oraya
+# yazılıyordu, proje ise MagicPaper/Secrets.xcconfig ile
+# MagicPaper/GoogleService-Info.plist'i okur. İkisi de eksik kalınca derleme
+# GoogleService-Info.plist yüzünden düşer, Google ile giriş URL şeması boş kalır.
+#
+# Xcode Cloud ortam değişkenleri (gizli işaretli):
+#   GOOGLE_SERVICE_INFO_PLIST_BASE64  base64 ile kodlanmış GoogleService-Info.plist
+#                                     (Mac'te: base64 -i GoogleService-Info.plist | pbcopy)
+#   REVENUECAT_API_KEY                RevenueCat public key (appl_ ile başlar)
+#   GOOGLE_REVERSED_CLIENT_ID         isteğe bağlı; yoksa plist'teki REVERSED_CLIENT_ID
+# Değerler hiçbir zaman log'a yazılmaz; yalnızca hangilerinin bulunduğu.
+REPO="${CI_PRIMARY_REPOSITORY_PATH:-$(cd "$(dirname "$0")/.." && pwd)}"
+PLIST="$REPO/MagicPaper/GoogleService-Info.plist"
+SECRETS="$REPO/MagicPaper/Secrets.xcconfig"
+
+if [ -n "$GOOGLE_SERVICE_INFO_PLIST_BASE64" ]; then
+    printf '%s' "$GOOGLE_SERVICE_INFO_PLIST_BASE64" | base64 -D > "$PLIST" 2>/dev/null \
+        || printf '%s' "$GOOGLE_SERVICE_INFO_PLIST_BASE64" | base64 --decode > "$PLIST"
+    echo "✅ GoogleService-Info.plist yazıldı"
+elif [ -f "$PLIST" ]; then
+    echo "✅ GoogleService-Info.plist zaten var"
+else
+    # Firebase'siz bir Release hesap ve senkron olmadan çıkar: derleme durur.
+    echo "❌ GOOGLE_SERVICE_INFO_PLIST_BASE64 yok; Firebase'siz derleme yapılmaz"
+    exit 1
+fi
+
+if [ -z "$GOOGLE_REVERSED_CLIENT_ID" ]; then
+    GOOGLE_REVERSED_CLIENT_ID=$(/usr/libexec/PlistBuddy -c "Print :REVERSED_CLIENT_ID" "$PLIST" 2>/dev/null)
+fi
+
 echo "🔐 Secrets.xcconfig oluşturuluyor..."
-: > Secrets.xcconfig
-# Release yalnızca RevenueCat anahtarını taşır; FAL yalnızca yerel Debug içindir.
-for KEY_NAME in REVENUECAT_API_KEY; do
+# Release yalnızca RevenueCat ve Google giriş anahtarlarını taşır; FAL yalnızca
+# yerel Debug içindir ve burada bilerek boş bırakılır.
+printf 'FAL_API_KEY =\n' > "$SECRETS"
+for KEY_NAME in REVENUECAT_API_KEY GOOGLE_REVERSED_CLIENT_ID; do
     eval "KEY_VALUE=\${$KEY_NAME}"
+    printf '%s = %s\n' "$KEY_NAME" "$KEY_VALUE" >> "$SECRETS"
     if [ -n "$KEY_VALUE" ]; then
-        printf '%s = %s\n' "$KEY_NAME" "$KEY_VALUE" >> Secrets.xcconfig
         echo "✅ $KEY_NAME bulundu"
     else
-        echo "⚠️ $KEY_NAME environment variable bulunamadı"
+        echo "⚠️ $KEY_NAME bulunamadı"
     fi
 done
 unset KEY_VALUE

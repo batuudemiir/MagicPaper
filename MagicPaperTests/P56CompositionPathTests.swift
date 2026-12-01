@@ -186,6 +186,27 @@ final class P56CompositionPathTests: XCTestCase {
         XCTAssertFalse(P56RecentBooks.hasReadAll([], recent: cell), "bilinmeyen hücre okunmuş sayılmaz")
     }
 
+    /// Sevilen kitap (1 Aralık): kopyaları dahil en az üç kez bitirilen kitap.
+    func testFavoriteBooksCountFinishesAcrossCopies() async throws {
+        let manager = manager(enabled: true)
+        let first = try await manager.createStory(for: profile, mode: .bedtime, storyIdeaID: nil,
+                                                  companionID: fox, seed: "1")
+        let other = try await manager.createStory(for: profile, mode: .bedtime, storyIdeaID: nil,
+                                                  companionID: fox, seed: "2")
+        let copy = MagicPaper.Story(title: first.title, childName: first.childName, childProfileID: profile.id,
+                                    theme: .custom, language: .turkish, status: .completed,
+                                    pages: first.pages, origin: first.origin)
+        manager.stories.insert(copy, at: 0)
+        func finished(_ n: Int) -> StoryUsageStore.Stats {
+            var value = StoryUsageStore.Stats()
+            value.sessions = n; value.completions = n; value.furthestPage = 7; value.lastSessionFinished = true
+            return value
+        }
+        let usage = [first.id: finished(2), copy.id: finished(1), other.id: finished(2)]
+        XCTAssertEqual(P56RecentBooks.favoriteIDs(forChild: profile.id, in: manager.stories, usage: usage),
+                       [try XCTUnwrap(first.origin?.p56BookID)])
+    }
+
     func testRecentBooksReadOlderStoriesFromTheirTemplate() {
         var page = MagicPaper.StoryPage(id: UUID(), title: "", text: "", imagePrompt: "")
         page.provenance = StoryPageProvenance(p56: .init(

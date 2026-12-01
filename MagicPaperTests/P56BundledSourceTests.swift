@@ -31,6 +31,17 @@ final class P56BundledSourceTests: XCTestCase {
         XCTAssertEqual(bundled, try contentCopy(), "uygulamadaki kopya içerik kaynağıyla bayt bayt aynı")
     }
 
+    /// Yayın kapısı: uygulamada yalnız etkin yayın yükü var (v5); v4 aynı
+    /// kitapları taşıdığı için ikinci kez paketlenmez. Boyut bütçesi:
+    /// Scripts/p56_release_check.py.
+    func testOnlyTheReleasePayloadIsBundled() throws {
+        let names = (Bundle.main.urls(forResourcesWithExtension: "json", subdirectory: nil) ?? [])
+            .map(\.lastPathComponent).filter { $0.hasPrefix("five-friends-56-runtime-") }
+        XCTAssertEqual(names, ["\(P56PinnedSource.packageVersion).p56payload.json"])
+        let (_, package) = try P56BundledSource(store: P56SnapshotStore(root: directory)).loadPackage()
+        XCTAssertTrue(package.productionEnabled)
+    }
+
     func testLoadReturnsVerifiedReference() throws {
         let source = P56BundledSource(store: P56SnapshotStore(root: directory))
         let reference = try source.load()

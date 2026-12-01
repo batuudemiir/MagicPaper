@@ -12,6 +12,8 @@ private let logger = Logger(subsystem: Bundle.main.bundleIdentifier ?? "com.magi
 class AppDelegate: NSObject, UIApplicationDelegate {
   func application(_ application: UIApplication,
                    didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey : Any]? = nil) -> Bool {
+    MPLaunchTiming.delegateWillStart()
+    defer { MPLaunchTiming.delegateDidFinish() }
     FirebaseApp.configure()
     // Ebeveyn hesabı ve senkron (FAZ 16): Firestore ayarı ilk kullanımdan
     // önce yapılmak zorunda; ardından önceki oturum varsa geri alınır.
@@ -96,6 +98,7 @@ struct MagicPaperApp: App {
   // register app delegate for Firebase setup
   @UIApplicationDelegateAdaptor(AppDelegate.self) var delegate
   @ObservedObject private var profileManager = ProfileManager.shared
+  @AppStorage(MPAppLanguage.preferenceKey) private var appLanguagePreference = "system"
   /// Sabit bekleme yalnızca ilk açılışta: Ragi selam verir. Sonra doğrudan uygulama.
   /// Ekran görüntüsü turunda (DEBUG, `-mpDemo`) açılış ekranı atlanır: Pro Max simülatöründe
   /// ilk açılışta 10 sn'de kapanmadı (21 Kasım 2026). Release davranışı aynı.
@@ -105,6 +108,18 @@ struct MagicPaperApp: App {
     #endif
     return !UserDefaults.standard.bool(forKey: SplashScreenView.seenKey)
   }()
+
+  private var interfaceLocale: Locale {
+    #if DEBUG
+    if ProcessInfo.processInfo.arguments.contains("-MP_EnglishInterface") {
+      return MPAppLanguage.english.interfaceLocale
+    }
+    #endif
+    return MPAppLanguage.resolve(
+      savedPreference: appLanguagePreference,
+      deviceLanguageTag: Locale.preferredLanguages.first
+    ).interfaceLocale
+  }
 
   var body: some Scene {
     WindowGroup {
@@ -131,8 +146,7 @@ struct MagicPaperApp: App {
         }
         #endif
       }
-      // Uygulama Türkçe: büyük harf (İ), tarih ve saat seçicileri tr_TR.
-      .environment(\.locale, Locale(identifier: "tr_TR"))
+      .environment(\.locale, interfaceLocale)
       // Google ile giriş tarayıcıdan bu adrese döner (FAZ 16).
       .onOpenURL { url in
         // Widget ve Live Activity (FAZ 19): çocuk alanında bir yer.
@@ -147,6 +161,8 @@ struct MagicPaperApp: App {
         }
         _ = GIDSignIn.sharedInstance.handle(url)
       }
+      // Açılış süresi (Konsol'da "Launch"): beyaz ekranın ne kadar sürdüğü.
+      .onAppear { MPLaunchTiming.firstFrame() }
     }
   }
 }

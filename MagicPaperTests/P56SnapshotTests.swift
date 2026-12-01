@@ -87,7 +87,7 @@ final class P56SnapshotTests: XCTestCase {
         defer { try? FileManager.default.removeItem(at: directory) }
         let store = P56SnapshotStore(root: directory)
         let root = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
-        let versions = ["v1", "v2", "v3", "v4"]
+        let versions = ["v1", "v2", "v3", "v4", "v5"]
         var references: [P56SourceReference] = []
         for version in versions {
             let bytes = try Data(contentsOf: root.appendingPathComponent("Content/Pilots/five-friends-56-runtime-\(version)/payload.json"))

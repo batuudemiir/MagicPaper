@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 2,
+  "packageVersion": "five-friends-56-runtime-v5",
+  "engineBehaviorID": "offline-p56-v1",
+  "payloadSHA256": "68152f181db04a35fe6df40104d7329391261f5629b568b2291135c3488863f0",
+  "productionEnabled": true,
+  "artApproved": false,
+  "contentBase": {
+    "packageVersion": "five-friends-56-runtime-v4",
+    "payloadSHA256": "c06a5dfc3f586eae5d837926cab915be6b22480c20e11e02c9ea7fd5894990d6"
+  },
+  "textCorrections": [
+    "pilot56_book_a2_bear_v1#p7",
+    "pilot56_book_a2_fox_event03_v1#p1",
+    "pilot56_book_a3_bear_event03_v1#p8",
+    "pilot56_book_a3_bear_v1#p8"
+  ],
+  "releaseChannel": "testflight",
+  "activationStatus": "testflight-only"
+}

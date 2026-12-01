@@ -1,14 +1,6 @@
 import SwiftUI
 
-/// Profil avatarı (23 Kasım 2026, İrem): çocuk profil resmini masal
-/// arkadaşlarının yüzlerinden seçer. Ragi maskottur, çocuğun kimliği olmaz;
-/// Ragi pozları seçiciden çıktı, eski seçim boş resme düşer (24 Kasım 2026, Batuhan). Yalnızca yüz,
-/// beden yok; renkli zeminli kare karo. Görseller `Assets.xcassets/Avatars`
-/// (karakter sayfalarından kırpıldı; `Avatars/ragi-*` dosyaları artık kullanılmıyor).
-///
-/// Tarçın: Batuhan'ın masal görsellerindeki tilki (`whole-book-art`).
-/// Kestane: Batuhan'ın karakter denemesi (`2026-11-18-character-comparison`);
-/// kendi notunda "nihai çizim değil".
+/// Masal arkadaşlarının yüzlerinden seçilen profil resmi. Ragi marka maskotudur.
 struct ProfileAvatar: Identifiable, Hashable {
     let id: String
     let name: String
@@ -18,23 +10,40 @@ struct ProfileAvatar: Identifiable, Hashable {
     var asset: String { "Avatars/\(id)" }
 
     enum Character: String, CaseIterable, Identifiable {
-        case tarcin, kestane
+        case tarcin, kestane, yildiz, simit, bogurtlen
         var id: String { rawValue }
         var title: String {
             switch self {
             case .tarcin: "Tarçın"
             case .kestane: "Kestane"
+            case .yildiz: "Yıldız"
+            case .simit: "Simit"
+            case .bogurtlen: "Böğürtlen"
             }
         }
     }
 
     static let all: [ProfileAvatar] = [
+        .init(id: "tarcin-portrait", name: "Tarçın portresi", character: .tarcin, tone: .mint),
         .init(id: "tarcin-standing", name: "Tarçın", character: .tarcin, tone: .mint),
-        .init(id: "tarcin-sitting", name: "Bakan Tarçın", character: .tarcin, tone: .sky),
+        .init(id: "tarcin-sitting", name: "Meraklı Tarçın", character: .tarcin, tone: .sky),
         .init(id: "tarcin-resting", name: "Mutlu Tarçın", character: .tarcin, tone: .lav),
-        .init(id: "kestane-neutral", name: "Kestane", character: .kestane, tone: .yellow),
-        .init(id: "kestane-looking", name: "Merak eden Kestane", character: .kestane, tone: .mint),
-        .init(id: "kestane-waiting", name: "Bekleyen Kestane", character: .kestane, tone: .pink)
+        .init(id: "kestane-portrait", name: "Kestane portresi", character: .kestane, tone: .yellow),
+        .init(id: "kestane-neutral", name: "Kestane", character: .kestane, tone: .mint),
+        .init(id: "kestane-looking", name: "Meraklı Kestane", character: .kestane, tone: .sky),
+        .init(id: "kestane-waiting", name: "Mutlu Kestane", character: .kestane, tone: .lav),
+        .init(id: "yildiz-portrait", name: "Yıldız portresi", character: .yildiz, tone: .lav),
+        .init(id: "yildiz-standing", name: "Yıldız", character: .yildiz, tone: .mint),
+        .init(id: "yildiz-sitting", name: "Meraklı Yıldız", character: .yildiz, tone: .sky),
+        .init(id: "yildiz-resting", name: "Mutlu Yıldız", character: .yildiz, tone: .lav),
+        .init(id: "simit-portrait", name: "Simit portresi", character: .simit, tone: .peach),
+        .init(id: "simit-standing", name: "Simit", character: .simit, tone: .mint),
+        .init(id: "simit-sitting", name: "Meraklı Simit", character: .simit, tone: .sky),
+        .init(id: "simit-resting", name: "Mutlu Simit", character: .simit, tone: .lav),
+        .init(id: "bogurtlen-portrait", name: "Böğürtlen portresi", character: .bogurtlen, tone: .pink),
+        .init(id: "bogurtlen-standing", name: "Böğürtlen", character: .bogurtlen, tone: .mint),
+        .init(id: "bogurtlen-sitting", name: "Meraklı Böğürtlen", character: .bogurtlen, tone: .sky),
+        .init(id: "bogurtlen-resting", name: "Mutlu Böğürtlen", character: .bogurtlen, tone: .lav)
     ]
 
     static func named(_ id: String?) -> ProfileAvatar? {
@@ -188,13 +197,12 @@ struct ProfileAvatarPicker: View {
     }
 
     private var characterTabs: some View {
-        HStack(spacing: MPSpacing.xs) {
+        MPWrapRow(spacing: MPSpacing.xs) {
             ForEach(ProfileAvatar.Character.allCases) { item in
                 MPChip(title: item.title, isSelected: item == character, height: MPSize.chipHeightKid) {
                     MPHaptics.selection()
                     character = item
                 }
-                .frame(maxWidth: .infinity)
             }
         }
     }

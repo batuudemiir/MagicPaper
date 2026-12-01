@@ -1,0 +1,106 @@
+[
+  {
+    "file": "01-masal-anlaticisi.png",
+    "width": 1199,
+    "height": 1312,
+    "mode": "RGBA",
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "bytes": 1879084,
+    "sha256": "ed5e6c90088fef882c8ee254239aafaddf3172e2a90881aeba884f4e51df9b0e",
+    "review": "concept; app-scale review pending"
+  },
+  {
+    "file": "02-uyku-arkadasi.png",
+    "width": 1199,
+    "height": 1312,
+    "mode": "RGBA",
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "bytes": 2103428,
+    "sha256": "b257cb7a01c294b3ba4da9e350e396af2850dc577c7eced2eb127f2d64c982e0",
+    "review": "concept; bedtime hat edge needs cleanup"
+  },
+  {
+    "file": "03-orman-kasifi.png",
+    "width": 1199,
+    "height": 1312,
+    "mode": "RGBA",
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "bytes": 1846781,
+    "sha256": "cd88ad18df7668c28867117111edab0aa7e0198e28efcbda0ec1320153b5aa70",
+    "review": "concept; app-scale review pending"
+  },
+  {
+    "file": "04-yildiz-gozlemcisi.png",
+    "width": 1199,
+    "height": 1312,
+    "mode": "RGBA",
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "bytes": 1837360,
+    "sha256": "7b3f1aa7bbe13e45cb4b1ae654a660616bd210eb867e772b91787f253e835972",
+    "review": "concept; app-scale review pending"
+  },
+  {
+    "file": "05-minik-ressam.png",
+    "width": 1199,
+    "height": 1312,
+    "mode": "RGBA",
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "bytes": 1881976,
+    "sha256": "09cdf9d196958bc726514fc11347d2321c54515c95f0d58b2d595ae382a8fa10",
+    "review": "concept; app-scale review pending"
+  },
+  {
+    "file": "06-bahce-dostu.png",
+    "width": 1199,
+    "height": 1312,
+    "mode": "RGBA",
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "bytes": 1829636,
+    "sha256": "2f890c04e65147a3d80135a09d9b294d39984fe4857b7fc7e692caf5f28dab1a",
+    "review": "concept; app-scale review pending"
+  },
+  {
+    "file": "07-kis-masali.png",
+    "width": 1254,
+    "height": 1254,
+    "mode": "RGBA",
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "bytes": 1798647,
+    "sha256": "857a53f6aab42e2cb1ff852597ca357f93eceb45dc2ce99fcfc1d2ebe6029375",
+    "review": "concept; app-scale review pending"
+  },
+  {
+    "file": "08-deniz-gezgini.png",
+    "width": 1199,
+    "height": 1312,
+    "mode": "RGBA",
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "bytes": 1770796,
+    "sha256": "55843db04fd4c4f539275b99ac3d6822e3c8b06624f4ee785c6df864b89fc955",
+    "review": "concept; app-scale review pending"
+  }
+]

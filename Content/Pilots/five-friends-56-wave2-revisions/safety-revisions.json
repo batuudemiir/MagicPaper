@@ -1,0 +1,110 @@
+{
+ "status": "editorial-exact-source-review",
+ "pages": [
+  {
+   "sourceID": "p56_wave2_pilot56_book_a7_hedgehog_event03_v2_p04",
+   "sha256UTF8": "a5b6f0abf09d6cda361460169878efb19fecd8e8571178ec2d5b326cd5160e73",
+   "topics": [],
+   "emotion": "determination",
+   "evidence": "Deniz ipi Kestane'nin dikenlerinden yavaşça çözdü. Sonra yerdeki dallara baktı. \"Uzun olsun, ucunda küçük bir çatal olsun,\" dedi. Kestane küçük bir dal buldu, çok kısaydı. Deniz en uzun ve düz dalı seçti."
+  },
+  {
+   "sourceID": "p56_wave2_pilot56_book_a8_bear_event03_v2_p06",
+   "sha256UTF8": "ef927d7eb5a53b6c6106cf31c94f2c289208b72d067b5267d7dc6f8b981874ed",
+   "topics": [],
+   "emotion": "satisfaction",
+   "evidence": "Deniz kâğıtları ve fırçaları aldı. \"Sen kutuları, ben incecikleri taşıyorum,\" dedi. İkisine de uygun bir yük olmuştu. Böğürtlen kocaman başını salladı."
+  },
+  {
+   "sourceID": "p56_wave2_pilot56_book_a8_cat_v2_p04",
+   "sha256UTF8": "4d90d7d4509e431b4df2f7ef00de760418344ff340562af460b7cef56853b5a9",
+   "topics": [],
+   "emotion": "determination",
+   "evidence": "Deniz kaşlarını çatıp düşündü. \"Kozalakları bölelim,\" dedi. Büyükleri kucağına aldı, küçükleri sepette bıraktı. Sepetteki yük azaldı, kozalaklar dökülmedi. Simit küçük bir kozalağı kokladı."
+  },
+  {
+   "sourceID": "p56_wave2_pilot56_book_a8_fox_event02_v2_p06",
+   "sha256UTF8": "b34bfea18837dc0ace7898d0a967f88f89f0db9dcf5d94435941e51777ea2b9d",
+   "topics": [],
+   "emotion": "satisfaction",
+   "evidence": "Deniz örtüyü, tabakları ve su şişesini kucağına aldı. \"Sen yumuşağı, ben katlıları taşıyorum,\" dedi. İkisine de uygun bir yük olmuştu. Tarçın’ın kuyruğu sağa sola gitti."
+  },
+  {
+   "sourceID": "p56_wave2_pilot56_book_a9_fox_v2_p03",
+   "sha256UTF8": "39c0abad23505b02ed7b243b69c06905a7333ddd240919c6decbbc54d27351c3",
+   "topics": [],
+   "emotion": "delight",
+   "evidence": "\"Bir koklayalım bakalım,\" dedi Tarçın. Burnunu böceğe biraz yaklaştırdı. Sonra başını çevirip kocaman hapşırdı! Böcek çimende kıpırdamadan bekledi. Deniz kahkahayı bastı."
+  },
+  {
+   "sourceID": "p56_wave2_pilot56_book_a9_hedgehog_event03_v2_p04",
+   "sha256UTF8": "af7a9baafe1fe4329630a32f456e78b978223327ef7340b42397ed9b528b4ad1",
+   "topics": [],
+   "emotion": "determination",
+   "evidence": "Deniz salyangoza dokunmadı. Geniş, ıslak bir yaprak buldu. \"Bununla serin bir yol yaparım,\" dedi. Yaprağı salyangozun önüne koydu. Kestane hâlâ mışıl mışıl uyuyordu."
+  },
+  {
+   "sourceID": "p56_wave2_pilot56_book_u7_hedgehog_v2_p04",
+   "sha256UTF8": "412b3e43958e8940b16d429eca03ac20dcdc656e74ef1f493d094296cd244eca",
+   "topics": [],
+   "emotion": "determination",
+   "evidence": "Deniz oyuncaklara yer seçti. \"Tavşan sepette, kuzu rafta uyusun,\" dedi. Önce kuzuyu rafa, küçük ayıyı sepetin yanına yatırdı. Tavşan hâlâ Kestane'nin dikenlerindeydi."
+  },
+  {
+   "sourceID": "p56_wave2_pilot56_book_l8_bear_event03_v2_p06",
+   "sha256UTF8": "af58fc595e0e84312c3e6e63517d339e2b52ea22e01cb3177e110871abbf7c51",
+   "topics": [],
+   "emotion": "insight",
+   "evidence": "Deniz kendi adımlarıyla yürüdü ve saydı. Yedi adımda kıyıdaki büyük taşa vardı, suya girmeden durdu. \"İz üç, benim adımım yedi,\" dedi. \"Senin adımların benimkinden kocaman!\""
+  },
+  {
+   "sourceID": "p56_wave2_pilot56_book_l8_cat_event03_v2_p06",
+   "sha256UTF8": "7e87cfba480e5bb83a7f8d09ff3fb32639858be5950f9e6d00900808d3ac9d93",
+   "topics": [],
+   "emotion": "insight",
+   "evidence": "Deniz kendi adımlarıyla yürüdü ve saydı. Yedi adımda kıyıdaki büyük taşa vardı, suya girmeden durdu. \"İz on, benim adımım yedi,\" dedi. \"Zıplasan da adımların benimkinden küçük!\""
+  },
+  {
+   "sourceID": "p56_wave2_pilot56_book_l8_fox_event03_v2_p06",
+   "sha256UTF8": "ca4e074bb86aaf65b209f682670b12b0ecbfb076dc3846f8d5536f3f20aa54ba",
+   "topics": [],
+   "emotion": "insight",
+   "evidence": "Deniz kendi adımlarıyla yürüdü ve saydı. Yedi adımda kıyıdaki büyük taşa vardı, suya girmeden durdu. \"İz dokuz, benim adımım yedi,\" dedi. \"Senin adımların benimkinden biraz küçük.\""
+  },
+  {
+   "sourceID": "p56_wave2_pilot56_book_l8_hedgehog_event03_v2_p06",
+   "sha256UTF8": "dc98e4e24450afa37b0436dc32090d37e806c302186f226cf6d93528847aff15",
+   "topics": [],
+   "emotion": "insight",
+   "evidence": "Deniz kendi adımlarıyla yürüdü ve saydı. Yedi adımda kıyıdaki büyük taşa vardı, suya girmeden durdu. \"İz on iki, benim adımım yedi,\" dedi. \"Senin adımların benimkinden küçük!\""
+  },
+  {
+   "sourceID": "p56_wave2_pilot56_book_l8_bear_event02_v2_p07",
+   "sha256UTF8": "f1e36da48d3bdafbd0f443ed6ecd9e306bc90a213267c66341ca68c79432e230",
+   "topics": [],
+   "emotion": "relief",
+   "evidence": "İzleri takip edip kıyının kuru kumuna vardılar. Sudan geride, büyük taşın yanında bordo çanta duruyordu! \"Az önce burada ayaklarımı yıkamıştım,\" dedi Böğürtlen."
+  },
+  {
+   "sourceID": "p56_wave2_pilot56_book_l8_cat_event02_v2_p07",
+   "sha256UTF8": "ee35b2b645176799819be8670f28ab2ea0533ef5dd3c4011ecd500a1151f4ea3",
+   "topics": [],
+   "emotion": "relief",
+   "evidence": "İzleri takip edip kıyının kuru kumuna vardılar. Sudan geride, çakılların arasında küçük zil parlıyordu! \"Az önce burada balık izlemiştim,\" dedi Simit."
+  },
+  {
+   "sourceID": "p56_wave2_pilot56_book_l8_fox_event02_v2_p07",
+   "sha256UTF8": "43d62b2277e6ed2c9bdcb7aab5268804eff56ca259d70590aba398912ef49890",
+   "topics": [],
+   "emotion": "relief",
+   "evidence": "İzleri takip edip kıyının kuru kumuna vardılar. Sudan geride, alçak bir dalda turkuaz boyunluk asılıydı! \"Az önce burada eğilip su içmiştim,\" dedi Tarçın."
+  },
+  {
+   "sourceID": "p56_wave2_pilot56_book_l8_hedgehog_event02_v2_p07",
+   "sha256UTF8": "1c8e9b6f5ad8d5ccd2edd405c2c49a3fa7c5c7f1f471988fa901609376126ea0",
+   "topics": [],
+   "emotion": "relief",
+   "evidence": "İzleri takip edip kıyının kuru kumuna vardılar. Sudan geride, kuru bir taşın üstünde hardal yaprağı duruyordu! \"Az önce burada su içmiştim,\" dedi Kestane."
+  }
+ ]
+}

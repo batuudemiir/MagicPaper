@@ -42,7 +42,7 @@ class StoryGenerationManager: ObservableObject {
 
     init(library: LibraryShelf, notifications: NotificationCenter = .default,
          runtime: StoryRuntimeRouter = .shared,
-         p56Writer: P56StoryWriter = P56StoryWriter(),
+         p56Writer: P56StoryWriter = .appDefault,
          p56Usage: StoryUsageStore = StoryUsageStore()) {
         self.library = library
         self.runtime = runtime
@@ -145,33 +145,26 @@ class StoryGenerationManager: ObservableObject {
     
     // MARK: - Public Helpers
     
-    func deleteStory(id: UUID) {
-        // Delete images from file system
-        fileManager.deleteStoryImages(storyId: id)
-        // Kendi sesin (FAZ 18): masalla birlikte kayıtları da gider.
-        VoiceRecordingStore.shared.deleteRecordings(for: id)
-        
-        // Remove from array
-        stories.removeAll { $0.id == id }
-        saveStories()
-        
-        logger.debug("✅ Story deleted: \(id)")
+    @discardableResult
+    func deleteStory(id: UUID) -> Bool {
+        deleteStories(ids: [id])
     }
 
-    /// Deletes several stories with one save — used when a child's profile,
-    /// and with it their shelf, is deleted.
-    func deleteStories(ids: Set<UUID>) {
-        guard !ids.isEmpty else { return }
-        for id in ids {
-            fileManager.deleteStoryImages(storyId: id)
-            VoiceRecordingStore.shared.deleteRecordings(for: id)
+    /// Keep any story whose authoritative record could not be removed.
+    @discardableResult
+    func deleteStories(ids: Set<UUID>) -> Bool {
+        guard !ids.isEmpty else { return true }
+        let deleted = library.deleteStories(ids, keeping: stories.filter { !ids.contains($0.id) })
+        if !deleted.isEmpty {
+            stories.removeAll { deleted.contains($0.id) }
+            for id in deleted {
+                fileManager.deleteStoryImages(storyId: id)
+                VoiceRecordingStore.shared.deleteRecordings(for: id)
+            }
         }
-        stories.removeAll { ids.contains($0.id) }
-        saveStories()
-
-        logger.debug("✅ \(ids.count) stories deleted")
+        return deleted == ids
     }
-    
+
     // Kütüphaneye hikaye ekle (metin/günlük hikayeler için)
     func addStoryToLibrary(_ story: Story) {
         // Aynı ID'ye sahip hikaye varsa güncelle, yoksa ekle
@@ -332,7 +325,13 @@ extension StoryGenerationManager {
                             recentBookIDs: P56RecentBooks.ids(forChild: profile.id, in: stories),
                             glancedBookIDs: P56RecentBooks.glancedIDs(forChild: profile.id, in: stories, usage: usage),
                             companionWeights: P56RecentBooks.companionWeights(forChild: profile.id, in: stories,
-                                                                               usage: usage))
+                                                                               usage: usage),
+                            // Sevilen kitap (1 Aralık): Sürpriz'de arada bir geri gelir.
+                            favoriteBookIDs: P56RecentBooks.favoriteIDs(forChild: profile.id, in: stories,
+                                                                        usage: usage))
+                        if let writtenSource = story.origin?.contentSource?.p56Reference {
+                            decision = StoryRuntimeDecision(route: .p56(writtenSource), reason: nil)
+                        }
                         lastRuntimeDecision = decision
                         stories.insert(story, at: 0)
                         saveStories()
@@ -366,7 +365,8 @@ extension StoryGenerationManager {
             ageBand: service.servedBand(forAge: profile.age),
             subOption: subOption,
             familyCharacter: family,
-            occasion: occasion
+            occasion: occasion,
+            language: composed.language
         )
         // Masal dünyası hatırlar: E3'ten beri motorun içinde. Hatırlama
         // cümlesi ilk sayfada zaten var, `origin.recalled` eşlemeden geliyor.
@@ -382,10 +382,14 @@ extension StoryGenerationManager {
             existing: stories
         )
 
-        stories.insert(story, at: 0)
-        saveStories()
+        try persistNewStory(story)
         MPFunnel().record(.firstStory)
         return story
+    }
+
+    func persistNewStory(_ story: Story) throws {
+        try library.saveNewStory(story, alongside: stories)
+        stories.insert(story, at: 0)
     }
 
     /// The modes of this child's most recent stories, newest first.

@@ -455,7 +455,7 @@ struct StoryCreationFlow: View {
                 // "Tekrar dene" okul öncesi çocuğu yine arkadaştan başlatır.
                 onRetry: { resetToModes(); enterLittleFriendFirstIfPossible() },
                 onClose: { dismiss() },
-                message: (failureReason ?? .general).message
+                reason: failureReason ?? .general
             )
         }
     }
@@ -581,12 +581,18 @@ struct StoryCreationFlow: View {
     private func surprise() {
         guard let profile else { return dismiss() }
         do {
-            chosenMode = try source.resolveMode(
+            let recent = storyManager.recentModes(for: profile)
+            let resolved = try source.resolveMode(
                 strategy: .surprise,
                 requested: nil,
                 forAge: age,
-                recent: storyManager.recentModes(for: profile)
+                recent: recent
             )
+            // Çocuğa göre (1 Aralık): gece uyku masalı, yoksa sonuna kadar okuduğu mod.
+            chosenMode = StoryCreationSteps.surpriseMode(
+                resolved: resolved, available: allowedModes, recent: recent,
+                isBedtime: MPBedtime.isBedtime(settings: MPSettingsStore.shared),
+                scores: StoryUsageStore().modeScores(of: storyManager.stories, for: profile.id))
             strategy = .surprise
             // Sürpriz başka soru sormaz: ebeveyn "sen seç" dedi. Konu ve arkadaş
             // boş kalınca motor bütün içerikten seçiyor, sürprizin istediği şey.

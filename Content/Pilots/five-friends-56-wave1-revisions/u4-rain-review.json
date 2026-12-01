@@ -1,0 +1,428 @@
+{
+  "status": "editorial-transition-review",
+  "books": [
+    {
+      "baseBookID": "pilot56_book_u4_hedgehog_v1",
+      "baseBookSHA256": "772d40ce3cdad3d635c6695e3a194581e68f19f0cbf8c1d82453374623c80faf",
+      "evidence": [
+        {
+          "pageNumber": 2,
+          "sourceSHA256UTF8": "b9bc6a8f2732309e2861ece6fae009660c47401366d91422dcf53b0fef722d14",
+          "quote": "Yağmur cama tıp tıp tıp vuruyordu. Kestane burnunu cama dayadı. \"Damlalar yarışıyor,\" dedi Deniz. Cam küçük bir davul gibi çalıyordu. Deniz sesi dinledi.",
+          "events": [
+            "rainHeard"
+          ]
+        },
+        {
+          "pageNumber": 4,
+          "sourceSHA256UTF8": "f15bbce9999e4d465e103d4542a71d20d609fab5619e34b75692fad9a55b2cdc",
+          "quote": "Deniz damlaları yavaş saymaya karar verdi. Bir damlada nefes aldı, bir damlada verdi. Kestane de her sayıda burnunu oynattı. Sayılar gittikçe yavaşladı.",
+          "events": [
+            "breathPaced"
+          ]
+        },
+        {
+          "pageNumber": 6,
+          "sourceSHA256UTF8": "eb18d5dcbf85cc536961c161a723fc1d5ed7489311b72c6283d9a8054ee33f90",
+          "quote": "\"Artık saymıyorum,\" dedi Deniz. Yağmur hâlâ cama vuruyordu. Deniz yalnız dinledi. Kestane’nin hardal yaprağı da hiç kıpırdamadı. Ses bir ninniye benzemişti.",
+          "events": [
+            "childStopsCounting",
+            "rainStillHeard"
+          ]
+        },
+        {
+          "pageNumber": 7,
+          "sourceSHA256UTF8": "521214850111d038d5ec95b8c88bd2dbe794ced30a9e221f4393c711e36cf61d",
+          "quote": "Kestane'nin bütün dikenleri yumuşacık yattı. Hardal yaprağı da kurumuştu. Kestane minderinde yuvarlandı. Deniz yağmurun sesini dinledi. \"Kurudun mu?\" diye sordu.",
+          "events": [
+            "resting"
+          ]
+        },
+        {
+          "pageNumber": 8,
+          "sourceSHA256UTF8": "55570865775cc4e9af238d331a7be39481d3052f8df24ad8394d6384c9e1eef4",
+          "quote": "\"Tatlı rüyalar, Deniz,\" dedi küçük top. Deniz gözlerini yumdu. Yağmur cama yavaş yavaş vurmaya devam etti. Kestane'nin burnu yorganın kenarında kaldı.",
+          "events": [
+            "eyesClosed"
+          ]
+        }
+      ]
+    },
+    {
+      "baseBookID": "pilot56_book_u4_hedgehog_event02_v1",
+      "baseBookSHA256": "ec9714d180ab7f23fe1cecfe18f7a9cce42c8d0f7c49aba00f926f829ec5c11d",
+      "evidence": [
+        {
+          "pageNumber": 2,
+          "sourceSHA256UTF8": "6c510e879282339e15caf7351f5436d32b4066ee1a9de89ae1e7843cb536a3fc",
+          "quote": "Çatıdan ince bir pıtırtı geliyordu. Çisenti başlamıştı. \"Yağmur çatıda yürüyor,\" dedi Deniz. Kestane kulaklarını dikti. Ses yumuşacıktı. Deniz başını yastığa yasladı.",
+          "events": [
+            "rainHeard"
+          ]
+        },
+        {
+          "pageNumber": 4,
+          "sourceSHA256UTF8": "1074c5e8cdff483e31fa7852d9fbccc613691701bf789a76bfec2097762b2bcf",
+          "quote": "Deniz pıtırtıları dinledi. Bir pıtırtıda nefes aldı, ötekinde verdi. Kestane de onunla birlikte burnunu inip kaldırdı. Deniz’in nefesi çisenti kadar yavaşladı.",
+          "events": [
+            "breathPaced"
+          ]
+        },
+        {
+          "pageNumber": 6,
+          "sourceSHA256UTF8": "ef8d03b023ddaaf59e9312b62759bf13e301e61c15b1a4b41f12cfb2291eeec7",
+          "quote": "\"Saymayı bıraktım,\" dedi Deniz. Çisenti çatıda sürüyordu. Bir pıtırtı geldi, bir tane daha. Deniz onları saymadı, yalnız dinledi. Kestane minderinde rahatça yayıldı.",
+          "events": [
+            "childStopsCounting",
+            "rainStillHeard"
+          ]
+        },
+        {
+          "pageNumber": 7,
+          "sourceSHA256UTF8": "42ef95942c445faf134ec48036a4a9327674975abb012ada312094ebb740ef07",
+          "quote": "Kestane hardal yaprağını burnuna yaklaştırdı. Gözleri yarı kapandı. Çisenti onun da nefesini yavaşlatmıştı. Deniz de nefesini çisentiye uydurdu. İkisi birlikte sessizce dinlediler.",
+          "events": [
+            "resting"
+          ]
+        },
+        {
+          "pageNumber": 8,
+          "sourceSHA256UTF8": "54dd50c16d6b0fb9fd3b65a730465b9e5bbc08ffbafaee804f02876f2ca6df99",
+          "quote": "\"İyi geceler,\" diye fısıldadı Kestane ve top oldu. Deniz’in göz kapakları indi. Çatıda çisenti usul usul sürdü. Hardal yaprağı yastığa düştü.",
+          "events": [
+            "eyesClosed"
+          ]
+        }
+      ]
+    },
+    {
+      "baseBookID": "pilot56_book_u4_hedgehog_event03_v1",
+      "baseBookSHA256": "a4a5c99ef4f391a792d7a3299c1058eaf2c4bbaa3acff208962732070b1be46f",
+      "evidence": [
+        {
+          "pageNumber": 2,
+          "sourceSHA256UTF8": "453d5038ebd0f8484bce1a216b6dd138ab7e0f419800eaf8361117b170d5e822",
+          "quote": "Yağmur dinmek üzereydi. Oluktan seyrek damlalar düşüyordu. Dıp… dıp… Kestane her damlada bir kez göz kırptı. \"Yağmur yoruldu,\" dedi Deniz. Pencereye bakıp bekledi.",
+          "events": [
+            "rainHeard"
+          ]
+        },
+        {
+          "pageNumber": 4,
+          "sourceSHA256UTF8": "9e1208e703382f2c7d0af2ac35a3b7ee550098ef6622334a94ef43656879de2b",
+          "quote": "Deniz her damlayı bekledi. Damla düşünce nefesini usulca bıraktı. Damlalar seyreldikçe nefesi uzadı. Kestane’nin burnu da yavaş yavaş kıpırdadı. Oda sessizdi.",
+          "events": [
+            "breathPaced"
+          ]
+        },
+        {
+          "pageNumber": 6,
+          "sourceSHA256UTF8": "37ae1453b465acbbeb6005ad4a9d3e46c2ed6fa9a9c0a007ca7eb9bf3ab50078",
+          "quote": "Son damla da düştü. Deniz yenisini beklemedi. \"Saymayı bitirdim,\" dedi. Kestane’nin dikenleri tek tek yattı. Gece yağmurdan da sessizdi artık.",
+          "events": [
+            "finalDrop",
+            "childStopsCounting"
+          ]
+        },
+        {
+          "pageNumber": 7,
+          "sourceSHA256UTF8": "b870367e3f4bc20a7fc8555bfeebb402e5d1db87a27534ba0a8f40e68c328d6e",
+          "quote": "Kestane minderin ortasına döndü. Dikenlerini indirip kıvrıldı. Oda serin ve sakindi. Deniz yastığına yaslandı. Pencerede yağmur artık durmuştu.",
+          "events": [
+            "resting"
+          ]
+        },
+        {
+          "pageNumber": 8,
+          "sourceSHA256UTF8": "85ca5d0e0632b4c6869f4a573017d3196e0b468bddf8a26eaf3c98234a1f5c69",
+          "quote": "\"Uyku vakti, Deniz,\" dedi küçük top. Deniz yavaşça gözlerini yumdu. Son damla düşmüş, gece başlamıştı. Kestane minderinde mışıl mışıl soludu.",
+          "events": [
+            "eyesClosed"
+          ]
+        }
+      ]
+    },
+    {
+      "baseBookID": "pilot56_book_u4_cat_v1",
+      "baseBookSHA256": "65e5f2b855fb07ab1b14d355a00a009941206b2a4ea75c01bb74ae5bc5316d3f",
+      "evidence": [
+        {
+          "pageNumber": 2,
+          "sourceSHA256UTF8": "c34aba1de9b245392fa4c82f00dab252ad3168b1ac3bdc742d8d7f8e0b9c7b17",
+          "quote": "Cama hızlı hızlı yağmur vuruyordu. Tıp tıp tıp! Simit pencere pervazına zıpladı. \"Damlalar koşu yapıyor,\" dedi Deniz. Cam yağmurla bir davula dönmüştü.",
+          "events": [
+            "rainHeard"
+          ]
+        },
+        {
+          "pageNumber": 4,
+          "sourceSHA256UTF8": "1e15032856a5bb802bb0fde33712cefdae30f897d58649aeae6b06f4212e8068",
+          "quote": "\"Ben yavaşça sayacağım,\" dedi Deniz. Bir damlada nefes aldı, ötekinde verdi. Simit kuyruğunu sayılarla birlikte salladı. Deniz’in sayısı da nefesi de yavaşladı.",
+          "events": [
+            "breathPaced"
+          ]
+        },
+        {
+          "pageNumber": 6,
+          "sourceSHA256UTF8": "ae3878172698fad5ef8ebb0f266009a15b09668a4f8fec9b0dfa34596d423650",
+          "quote": "Deniz saymayı bıraktı. Yağmur cama vurmaya devam etti. Simit de pervazdan inip yanına kıvrıldı. Deniz artık yalnız dinliyordu. Yağmur usul bir ninni söylüyordu.",
+          "events": [
+            "childStopsCounting",
+            "rainStillHeard"
+          ]
+        },
+        {
+          "pageNumber": 7,
+          "sourceSHA256UTF8": "762f4344c3e4a6f14cfedc2af60debfea9d78ee6eedf14229100c09056b9b2a1",
+          "quote": "Simit cama sırtını döndü. Kuyruğunu burnuna doladı. Yağmur davulu sürüyordu, ama Simit artık yalnız dinliyordu. Gözleri yavaş yavaş kapanıyordu.",
+          "events": [
+            "resting"
+          ]
+        },
+        {
+          "pageNumber": 8,
+          "sourceSHA256UTF8": "cc70c745204bab1761dfb89a4c3d80a0de7ca74bed2e2cdd8b73951cf42bd508",
+          "quote": "\"Uyu bakalım, Deniz,\" diye mırladı Simit. Deniz’in gözleri usulca kapandı. Yağmur camda yavaş bir ninni oldu. Kedi de kuyruğunu burnuna doladı.",
+          "events": [
+            "eyesClosed"
+          ]
+        }
+      ]
+    },
+    {
+      "baseBookID": "pilot56_book_u4_cat_event02_v1",
+      "baseBookSHA256": "2c578b5093b59af92391b909be538ea1e4d2574ad1b8894381a90f62919fc9f5",
+      "evidence": [
+        {
+          "pageNumber": 2,
+          "sourceSHA256UTF8": "5dcd93e91d8ec8721db2acec1fdea031b3c0c81d7e76ea9049dfbaa1f6b8105f",
+          "quote": "Çatıda minik ayaklar yürüyor gibiydi. Pıtır, pıtır… Çisentiydi bu. Simit tavana bakıp kulaklarını oynattı. \"Yağmur çatıda geziniyor,\" dedi Deniz. Ses çok yumuşaktı.",
+          "events": [
+            "rainHeard"
+          ]
+        },
+        {
+          "pageNumber": 4,
+          "sourceSHA256UTF8": "67d9f36d1ff863fa38df571155a75d834372e2f3a428e281ad81b120008af9c2",
+          "quote": "Deniz pıtırtılarla nefes almaya başladı. Bir pıtırtıda aldı, bir pıtırtıda verdi. Simit’in kuyruğu da aynı hızla inip kalktı. Nefesi yağmur kadar yavaşladı.",
+          "events": [
+            "breathPaced"
+          ]
+        },
+        {
+          "pageNumber": 6,
+          "sourceSHA256UTF8": "872f2f5767e78dd2fd24581baf2eac0bec3a4fbb06352b097beeda43d34495f2",
+          "quote": "\"Artık saymıyorum,\" dedi Deniz. Pıtırtılar sürdü ama Deniz yalnız dinledi. Simit patilerini altına topladı. Çatıdaki ses odaya yumuşak bir örtü gibi yayıldı.",
+          "events": [
+            "childStopsCounting",
+            "rainStillHeard"
+          ]
+        },
+        {
+          "pageNumber": 7,
+          "sourceSHA256UTF8": "69e069d39f2b426ff22010d11c15330166a70937b927a96a24bf5f0ff1dc1c63",
+          "quote": "Simit zilini patisinin altına sakladı. Tın sesi kesildi. Yalnız çisentinin pıtırtısı kaldı. Kedi gözlerini kapadı. Deniz de yastığına yaslandı ve dinledi.",
+          "events": [
+            "resting"
+          ]
+        },
+        {
+          "pageNumber": 8,
+          "sourceSHA256UTF8": "bea5a120ee5df995b96cab5db24576631cc01ab9160e6fb84bd79962216a7e93",
+          "quote": "\"İyi geceler,\" diye mırladı Simit. Deniz gözlerini kapattı. Çisenti çatıda usul usul yürüdü. Kedinin kuyruğu yavaşça kıvrıldı. Oda sakin ve sessizdi.",
+          "events": [
+            "eyesClosed"
+          ]
+        }
+      ]
+    },
+    {
+      "baseBookID": "pilot56_book_u4_cat_event03_v1",
+      "baseBookSHA256": "a139c1df353f47c4171bad7fe1fa249fbef70ce69635cc48ec9ac621fd880ee1",
+      "evidence": [
+        {
+          "pageNumber": 2,
+          "sourceSHA256UTF8": "22a56fb71c21987b0827dfee16fbb57cff21b2fa912359fc8e816504a435af90",
+          "quote": "Oluktan damlalar artık seyrek düşüyordu. Dıp… dıp… Simit her damlada bir patisini kaldırdı. \"Yağmur yavaşladı,\" dedi Deniz. Pencereye bakıp bir sonrakini bekledi.",
+          "events": [
+            "rainHeard"
+          ]
+        },
+        {
+          "pageNumber": 4,
+          "sourceSHA256UTF8": "2eaed962325b0020df1077f9ba7eff23f068b66ca6b3814266bed7cd4fd0269c",
+          "quote": "Deniz damlaları tek tek bekledi. Her damlada nefesini yavaşça verdi. Damlalar seyreldi, nefesi uzadı. Simit’in bıyıkları da artık kıpırdamıyordu. Odada damla sesi vardı.",
+          "events": [
+            "breathPaced"
+          ]
+        },
+        {
+          "pageNumber": 6,
+          "sourceSHA256UTF8": "07df95889d5706091ee13b8ffbe40487829a283527af4a2faa6a9361748441d6",
+          "quote": "Son damla oluktan düştü. Deniz bir sonrakini beklemedi. \"Saymak bitti,\" dedi. Simit esneyip kıvrıldı. Oda sessizleşti, gece pencerenin önüne yerleşti.",
+          "events": [
+            "finalDrop",
+            "childStopsCounting"
+          ]
+        },
+        {
+          "pageNumber": 7,
+          "sourceSHA256UTF8": "7b69731edcb23ca2cbf0c1a66738e226dfcb2085b6c5c86d1156c3f2005fecd5",
+          "quote": "Simit minderine döndü. Kırmızı tasması örtünün üstünde parladı. Kuyruğunu burnunun üstüne doladı. Zili artık hiç ses çıkarmıyordu. Gözleri yavaşça kapandı.",
+          "events": [
+            "resting"
+          ]
+        },
+        {
+          "pageNumber": 8,
+          "sourceSHA256UTF8": "991b294e2ea5cf8c8491ce7e02d69d658cdc503ee902c86c8be37cb98861824b",
+          "quote": "\"Gözlerin yoruldu, Deniz,\" diye mırladı Simit. Deniz’in gözleri kapandı. Oluk sustu, gece başladı. Kedinin kuyruğu yavaşça kıvrıldı. Oda sakin ve sessizdi.",
+          "events": [
+            "eyesClosed"
+          ]
+        }
+      ]
+    },
+    {
+      "baseBookID": "pilot56_book_u4_bear_v1",
+      "baseBookSHA256": "14f09f69e61f3293d3e6a242eeaa5ff8dbd5624b8edd464881a41ef5f87f5d81",
+      "evidence": [
+        {
+          "pageNumber": 2,
+          "sourceSHA256UTF8": "0815bd55096f9de3548ceef4bc8cfa2d9389f785f670a4c66dc4bedf91463046",
+          "quote": "Tıp tıp tıp! Yağmur cama hızlı hızlı vuruyordu. Deniz pencereye baktı. \"Damlalar koşuyor,\" dedi. Cam, yağmurla küçük bir davula dönmüştü. Deniz dinledi.",
+          "events": [
+            "rainHeard"
+          ]
+        },
+        {
+          "pageNumber": 4,
+          "sourceSHA256UTF8": "e6034e4e1611194fa1c3c9bc2bf870169876e4143cae8f74c4758c2057dac4a5",
+          "quote": "\"Ben yavaş sayacağım,\" dedi Deniz. Bir damlada nefes aldı. Bir damlada nefes verdi. Nefesi yavaşladı, sayısı da yavaşladı.",
+          "events": [
+            "breathPaced"
+          ]
+        },
+        {
+          "pageNumber": 6,
+          "sourceSHA256UTF8": "33c3e472044487c59b95462b8bf6177d722cbac3abd665948d15dd20d45bb779",
+          "quote": "\"Saymayı bırakıyorum,\" dedi Deniz. Yağmur yine cama vuruyordu. Ama Deniz artık damlaları saymıyordu, yalnız dinliyordu. Yağmurun sesi bir ninni gibi geliyordu.",
+          "events": [
+            "childStopsCounting",
+            "rainStillHeard"
+          ]
+        },
+        {
+          "pageNumber": 7,
+          "sourceSHA256UTF8": "44d8af25effa0456966d5a939233cd01fb065c010eae13565732810de262e32d",
+          "quote": "Böğürtlen alçak sesle mırıldandı. Hım hım… Ninnisi yağmurun sesine karıştı. Mor lekeli patisi döşeğin kenarında dinleniyordu. Oda ılık ve sakindi.",
+          "events": [
+            "resting"
+          ]
+        },
+        {
+          "pageNumber": 8,
+          "sourceSHA256UTF8": "3267fbd737ef9723eeaf4e731235f66f0e804ecf92d2aa664aa3768e57f1a9ef",
+          "quote": "\"Acele yok, ben buradayım,\" diye fısıldadı Böğürtlen. Deniz gözlerini kapattı. Yağmur çatıda usul usul yağdı. Ayının ninnisi yağmura karıştı.",
+          "events": [
+            "eyesClosed"
+          ]
+        }
+      ]
+    },
+    {
+      "baseBookID": "pilot56_book_u4_bear_event02_v1",
+      "baseBookSHA256": "d751ba111061df3665f3ceb71e38590b23b1f18da8e4200bedab86c5e82ceca8",
+      "evidence": [
+        {
+          "pageNumber": 2,
+          "sourceSHA256UTF8": "64694966bae2703926951649fc42a01662d6d2e70c1c21182ff977592eb4fad8",
+          "quote": "Çatıdan ince bir ses geliyordu. Pıtır, pıtır… Çisenti yağıyordu. \"Yağmur çatıda yürüyor,\" dedi Deniz. Çatıdan gelen ses yumuşacıktı. Deniz başını yastığa koydu.",
+          "events": [
+            "rainHeard"
+          ]
+        },
+        {
+          "pageNumber": 4,
+          "sourceSHA256UTF8": "7f3360cf75d2f924fbb7d1dfd270a29b82240e80ca609dbe65a7d1aa58a48e51",
+          "quote": "Deniz pıtırtıları dinledi. Bir pıtırtıda nefes aldı, bir pıtırtıda verdi. Nefesi yağmur kadar yavaşladı. Bir de gözlerini yavaşça kırptı.",
+          "events": [
+            "breathPaced"
+          ]
+        },
+        {
+          "pageNumber": 6,
+          "sourceSHA256UTF8": "3cbc77bae5e1cdf2c5fec21e9222f26c4223eec06bede5ab376c5f14199308ef",
+          "quote": "\"Artık saymıyorum,\" dedi Deniz. Çisenti çatıda sürüyordu. Deniz yalnız dinledi. Bir pıtırtı geldi, sonra bir pıtırtı daha. Deniz onları saymadan yalnız dinledi. Bu daha rahattı.",
+          "events": [
+            "childStopsCounting",
+            "rainStillHeard"
+          ]
+        },
+        {
+          "pageNumber": 7,
+          "sourceSHA256UTF8": "67baf6d9e06e21783e79ec9d78b9a32f77c02bce631b6140e99f12e76d347a67",
+          "quote": "Böğürtlen mor lekeli patisini yanağının altına koydu. Ninnisi yavaşladı. Çatıdaki çisentiyle aynı hızdaydı. Ayının sesi çisentiye karıştı. Deniz’in gözleri de ağırlaştı.",
+          "events": [
+            "resting"
+          ]
+        },
+        {
+          "pageNumber": 8,
+          "sourceSHA256UTF8": "4e49a3f11ebfcf47b3097cb36fe95432dbc3f9623d96b46899d63e15c4cf45a4",
+          "quote": "\"Acele yok, ben buradayım,\" diye fısıldadı Böğürtlen. Deniz gözlerini kapattı. Çisenti çatıyı usulca okşadı. Ayının ninnisi yavaşça sustu.",
+          "events": [
+            "eyesClosed"
+          ]
+        }
+      ]
+    },
+    {
+      "baseBookID": "pilot56_book_u4_bear_event03_v1",
+      "baseBookSHA256": "037cd6a4c0582941aae3fc16f2bea7693e2cce8268767be1d654824ca31b6222",
+      "evidence": [
+        {
+          "pageNumber": 2,
+          "sourceSHA256UTF8": "81a49d8afff53af27aefa94c40ae56cb9986d883e9f1de800c7638d1e0269e93",
+          "quote": "Yağmur dinmek üzereydi. Damlalar artık arada bir düşüyordu. Dıp… dıp… \"Yağmur yoruldu,\" dedi Deniz. Deniz pencereye bakıp damlaları bekledi.",
+          "events": [
+            "rainHeard"
+          ]
+        },
+        {
+          "pageNumber": 4,
+          "sourceSHA256UTF8": "6191a812d17a69afff7c71a6c075644fdc98f03414d2ab95477692172997d7de",
+          "quote": "Deniz her damlayı bekledi. Damla düşünce nefes verdi. Damlalar seyreldikçe nefesi de uzadı. Odada yalnız damlaların sesi vardı. Deniz yavaşça gülümsedi.",
+          "events": [
+            "breathPaced"
+          ]
+        },
+        {
+          "pageNumber": 6,
+          "sourceSHA256UTF8": "e64d33e2ca50c9455861d37f5265f57c15658c1b5819769a605c49ec68eb70c3",
+          "quote": "Son damla düştü. Deniz bir sonrakini beklemedi. \"Saymayı bitirdim,\" dedi. Oda sessizleşti. Ayının nefesi de yavaşlamıştı. Gece yağmurdan daha sessizdi.",
+          "events": [
+            "finalDrop",
+            "childStopsCounting"
+          ]
+        },
+        {
+          "pageNumber": 7,
+          "sourceSHA256UTF8": "4c702e82a95d58dc8e2de408b3dc2ea8e1ca722305f99b3e2c0b9a15145ec051",
+          "quote": "Böğürtlen yan yattı. Bordo çantası başucunda duruyordu. Alçak sesle bir ninni mırıldandı. Hım hım… Ninnisi odayı doldurdu. Deniz yastığına yaslandı.",
+          "events": [
+            "resting"
+          ]
+        },
+        {
+          "pageNumber": 8,
+          "sourceSHA256UTF8": "fca1ed0bc7eb71219c031540716003a33ea6de3d6c7dfed714f3995e60f7f4e8",
+          "quote": "\"Acele yok, ben buradayım,\" dedi Böğürtlen. Deniz’in gözleri kapandı. Yağmur dinmiş, gece başlamıştı. Pencereden serin bir gece kokusu geliyordu.",
+          "events": [
+            "eyesClosed"
+          ]
+        }
+      ]
+    }
+  ]
+}

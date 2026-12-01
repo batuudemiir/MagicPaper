@@ -10,11 +10,17 @@ import StoryEngine
 /// context, so the chosen companion, mode, topic, family and safety stay as
 /// the parent picked them.
 struct P56StoryWriter {
+    static var appDefault: Self { Self(preview: P56Wave1Preview.shared) }
+
+    private let preview: P56Wave1Preview?
+    private let wave1: P56Wave1Candidate?
     private let compose: (P56Request, P56Package) throws -> P56ComposedStory
 
-    init(compose: @escaping (P56Request, P56Package) throws -> P56ComposedStory = {
+    init(wave1: P56Wave1Candidate? = nil, preview: P56Wave1Preview? = nil, compose: @escaping (P56Request, P56Package) throws -> P56ComposedStory = {
         try P56StoryComposer(package: $1).compose($0)
     }) {
+        self.wave1 = wave1
+        self.preview = preview
         self.compose = compose
     }
 
@@ -27,7 +33,8 @@ struct P56StoryWriter {
         seed: String?,
         recentBookIDs: [String] = [],
         glancedBookIDs: [String] = [],
-        companionWeights: [String: Int] = [:]
+        companionWeights: [String: Int] = [:],
+        favoriteBookIDs: [String] = []
     ) throws -> Story {
         var contexts: [String] = []
         if context.family != nil { contexts.append("family") }
@@ -44,7 +51,18 @@ struct P56StoryWriter {
             contentSafety: safety,
             recentBookIDs: recentBookIDs,
             glancedBookIDs: glancedBookIDs,
-            companionWeights: companionWeights)
+            companionWeights: companionWeights,
+            favoriteBookIDs: favoriteBookIDs)
+        if let wave1 {
+            let candidate = try wave1.compose(request)
+            return P56StoryMapper.story(from: candidate, request: request,
+                                        childProfileID: context.childProfileID, strategy: strategy)
+        }
+        if let preview, let wave1 = try? preview.load(base: package),
+           let candidate = try? wave1.compose(request) {
+            return P56StoryMapper.story(from: candidate, request: request,
+                                        childProfileID: context.childProfileID, strategy: strategy)
+        }
         let composed = try compose(request, package)
         return P56StoryMapper.story(from: composed, childProfileID: context.childProfileID, strategy: strategy)
     }

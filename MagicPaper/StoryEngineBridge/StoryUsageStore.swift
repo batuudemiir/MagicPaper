@@ -128,6 +128,22 @@ struct StoryUsageStore: Sendable {
             .map { $0 }
     }
 
+    /// How this child reads each mode (1 Aralık 2026): over their latest
+    /// `learningWindow` stories, one point for a story finished, minus one for
+    /// a story left after its first third. "Bana sürpriz yap" leans on it.
+    func modeScores(of stories: [Story], for childID: UUID) -> [StoryMode: Int] {
+        let stats = stats(for: childID)
+        guard !stats.isEmpty else { return [:] }
+        var scores: [StoryMode: Int] = [:]
+        for story in stories.filter({ $0.childProfileID == childID })
+            .sorted(by: { $0.createdAt > $1.createdAt }).prefix(Self.learningWindow) {
+            guard let mode = story.origin?.mode, let read = stats[story.id], read.sessions > 0 else { continue }
+            if read.completions > 0 { scores[mode, default: 0] += 1 }
+            else if read.abandoned(pageCount: story.pages.count) { scores[mode, default: 0] -= 1 }
+        }
+        return scores
+    }
+
     /// When a profile is deleted.
     func delete(for childID: UUID) {
         guard let url = url(for: childID) else { return }

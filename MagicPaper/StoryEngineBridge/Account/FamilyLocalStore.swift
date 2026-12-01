@@ -11,7 +11,7 @@ private let logger = Logger(subsystem: Bundle.main.bundleIdentifier ?? "com.magi
 @MainActor
 protocol FamilyLocalStore: AnyObject {
     func records() async -> [LocalSyncRecord]
-    func apply(_ records: [RemoteSyncRecord]) async
+    func apply(_ records: [RemoteSyncRecord]) async throws
 }
 
 /// Posted by the family's stores after a local write, so the account sync
@@ -213,11 +213,15 @@ final class AppFamilyLocalStore: FamilyLocalStore {
         return records
     }
 
-    func apply(_ records: [RemoteSyncRecord]) async {
+    private enum ApplyFailure: Error { case deletionPending }
+
+    func apply(_ records: [RemoteSyncRecord]) async throws {
         var failures = 0
         for record in records {
             do {
                 try await apply(record)
+            } catch ApplyFailure.deletionPending {
+                throw ApplyFailure.deletionPending
             } catch {
                 failures += 1
             }
@@ -243,7 +247,11 @@ final class AppFamilyLocalStore: FamilyLocalStore {
                 }
                 profiles.applySyncedProfile(child.profile)
             } else {
-                profiles.removeSyncedProfile(id: id, library: library)
+                do {
+                    try profiles.removeSyncedProfile(id: id, library: library)
+                } catch {
+                    throw ApplyFailure.deletionPending
+                }
             }
         case .avatars:
             guard let id = UUID(uuidString: key.id) else { return }
@@ -285,7 +293,9 @@ final class AppFamilyLocalStore: FamilyLocalStore {
             if let payload = record.payload {
                 library.applySyncedStory(try SyncCoding.decode(Story.self, from: payload))
             } else {
-                library.deleteStories(ids: [id])
+                guard library.deleteStories(ids: [id]) else {
+                    throw ApplyFailure.deletionPending
+                }
             }
         case .progress:
             guard let id = UUID(uuidString: key.id), let payload = record.payload else { return }

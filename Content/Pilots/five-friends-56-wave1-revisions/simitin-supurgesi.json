@@ -1,0 +1,67 @@
+{
+  "status": "editorial-candidate",
+  "baseCommit": "27a5095968663cc17486814af3397d88e284ee6b",
+  "baseBookID": "pilot56_book_l5_cat_event02_v1",
+  "baseBookSHA256": "c9e4c6814b478704007422a5b2e39318bd8fc8c2edb5983d0900b9cd59c5151f",
+  "candidateBookID": "pilot56_book_l5_cat_event02_v2",
+  "pageNumber": 4,
+  "replacementText": "Deniz sarı yaprakları bir yana, yeşilleri öbür yana koydu. İki yığında da hem düz hem tırtıklı kenarlar gördü. “Şimdi kenarlarına göre ayıracağım,” dedi.",
+  "pageSource": {
+    "id": "p56_wave1_pilot56_book_l5_cat_event02_v2_p04",
+    "pointer": "#/replacementText",
+    "sha256UTF8": "9bb2d1196301a535d68c98c3c7a0b7e67ed073c84aa9c107e4079747bd5ec45c",
+    "supersedes": {
+      "id": "p56_wave1_pilot56_book_l5_cat_event02_v1_p04",
+      "sha256UTF8": "5da5648f01100d495aaf46442bb7d31f7df7159b83c6cacf28e1abab6bb065a2"
+    }
+  },
+  "causalEvidence": {
+    "sourceID": "p56_wave1_pilot56_book_l5_cat_event02_v2_p04",
+    "pageNumber": 4,
+    "actorID": "child",
+    "before": "leaves-mixed",
+    "after": "leaves-grouped-by-color",
+    "events": [
+      {
+        "kind": "childSorts",
+        "collection": "leaves",
+        "criterion": "color",
+        "quote": "Deniz sarı yaprakları bir yana, yeşilleri öbür yana koydu."
+      },
+      {
+        "kind": "childObservesGroups",
+        "collection": "leaves",
+        "criterion": "color",
+        "quote": "İki yığında da hem düz hem tırtıklı kenarlar gördü."
+      }
+    ],
+    "intention": {
+      "criterion": "edge",
+      "quote": "“Şimdi kenarlarına göre ayıracağım,” dedi."
+    }
+  },
+  "sceneEvidence": {
+    "sourceID": "p56_wave1_pilot56_book_l5_cat_event02_v2_p04",
+    "setting": "Kozalak Tepesi",
+    "visibleActors": [
+      {
+        "id": "child",
+        "action": "Deniz sarı ve yeşil yaprakları iki yığına ayırıyor."
+      }
+    ],
+    "props": [
+      {
+        "id": "leaves",
+        "state": "Sarı ve yeşil iki yığın. Her yığında hem düz hem tırtıklı yaprak var."
+      }
+    ],
+    "companionContext": {
+      "id": "companion_city_cat_001",
+      "lastExplicitActionPage": 3
+    },
+    "constraints": [
+      "Kenar biçimine göre gruplama bu sayfada yalnızca söylenen bir niyet.",
+      "Simit’e yeni bir eylem verilmez."
+    ]
+  }
+}

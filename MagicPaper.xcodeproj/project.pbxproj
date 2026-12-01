@@ -508,9 +508,10 @@
 			};
 			buildConfigurationList = A1000001000000000000002E /* Build configuration list for PBXProject "MagicPaper" */;
 			compatibilityVersion = "Xcode 14.0";
-			developmentRegion = en;
+			developmentRegion = tr;
 			hasScannedForEncodings = 0;
 			knownRegions = (
+				tr,
 				en,
 				Base,
 			);
@@ -903,7 +904,7 @@
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				DEVELOPMENT_ASSET_PATHS = "\"MagicPaper/Preview Content\"";
 				ENABLE_PREVIEWS = YES;
-				EXCLUDED_SOURCE_FILE_NAMES = "*.p56payload.json";
+				EXCLUDED_SOURCE_FILE_NAMES = "p56-wave1-text-candidate-v1.p56payload.json p56-wave2-text-candidate-v1.p56payload.json";
 				FAL_API_KEY = "";
 				INFOPLIST_FILE = MagicPaper/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = MagicPaper;

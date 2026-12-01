@@ -29,10 +29,15 @@ public struct ContentSourceMetadata: Codable, Hashable, Sendable {
         guard case .object(let fields) = raw,
               case .number(1)? = fields["schemaVersion"],
               case .string(let version)? = fields["packageVersion"],
-              ["five-friends-56-runtime-v1", "five-friends-56-runtime-v2", "five-friends-56-runtime-v3", "five-friends-56-runtime-v4"].contains(version),
-              case .string(P56Engine.behaviorID)? = fields["engineBehaviorID"],
+              case .string(let behavior)? = fields["engineBehaviorID"],
               case .string(let digest)? = fields["payloadSHA256"], Self.isDigest(digest) else { return nil }
-        return P56SourceReference(packageVersion: version, payloadSHA256: digest)
+        let historical = ["five-friends-56-runtime-v1", "five-friends-56-runtime-v2",
+                          "five-friends-56-runtime-v3", "five-friends-56-runtime-v4",
+                          "five-friends-56-runtime-v5"].contains(version)
+            && behavior == P56Engine.behaviorID
+        let expansion = P56Wave1Candidate.isExpansion(packageVersion: version, engineBehaviorID: behavior)
+        guard historical || expansion else { return nil }
+        return P56SourceReference(packageVersion: version, payloadSHA256: digest, engineBehaviorID: behavior)
     }
 
     private static func isDigest(_ value: String) -> Bool {

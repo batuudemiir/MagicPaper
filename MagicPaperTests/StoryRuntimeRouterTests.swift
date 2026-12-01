@@ -255,10 +255,57 @@ final class StoryRuntimeRouterTests: XCTestCase {
         await fulfillment(of: [received], timeout: 10)
     }
 
-    func testReleaseFlagIsOff() async {
+    func testReleaseFlagIsOffOutsideTestFlight() async {
         #if !DEBUG
-        XCTAssertFalse(StoryRuntimeFlags.fiveFriendsPilot)
+        XCTAssertEqual(StoryRuntimeFlags.fiveFriendsPilot, StoryRuntimeFlags.currentChannel == .testFlight)
         #endif
+    }
+
+    /// Yayın kapısı (1 Aralık 2026): önce yalnız TestFlight. Aynı ikili App
+    /// Store'a da gider; orada beşli kapalı kalır, kanal belirsizse de kapalı.
+    func testReleaseOpensOnlyForTestFlightAtThisStage() {
+        XCTAssertEqual(StoryRuntimeFlags.releaseStage, .testFlightOnly, "genel yayın ayrı PR ister")
+        let stage = StoryRuntimeFlags.releaseStage
+        XCTAssertTrue(StoryRuntimeFlags.resolve(debug: false, launchValue: nil, underTests: false,
+                                                stage: stage, channel: .testFlight))
+        XCTAssertFalse(StoryRuntimeFlags.resolve(debug: false, launchValue: nil, underTests: false,
+                                                 stage: stage, channel: .appStore), "App Store'da kapalı")
+        XCTAssertFalse(StoryRuntimeFlags.resolve(debug: false, launchValue: true, underTests: false,
+                                                 stage: stage, channel: .appStore), "açılış argümanı Release'i açmaz")
+        XCTAssertFalse(StoryRuntimeFlags.resolve(debug: false, launchValue: true, underTests: false,
+                                                 stage: .off, channel: .testFlight))
+        XCTAssertTrue(StoryRuntimeFlags.resolve(debug: false, launchValue: nil, underTests: false,
+                                                stage: .everyone, channel: .appStore))
+    }
+
+    func testChannelIsTestFlightOnlyForASandboxReceipt() {
+        XCTAssertEqual(StoryRuntimeFlags.channel(receiptFileName: "sandboxReceipt"), .testFlight)
+        XCTAssertEqual(StoryRuntimeFlags.channel(receiptFileName: "receipt"), .appStore)
+        XCTAssertEqual(StoryRuntimeFlags.channel(receiptFileName: nil), .appStore, "makbuz yoksa kapalı taraf")
+    }
+
+    /// Release yalnız yükleyicinin yayın adıyla kabul ettiği paketi (v5)
+    /// kullanır; pilot paketi (v4) bayrak açık olsa da eski motora gider.
+    func testReleaseRoutesOnlyAProductionPackage() async throws {
+        let (reference, package) = try Self.fixture.get()
+        XCTAssertTrue(package.productionEnabled, "etkin pin yayın paketi")
+        let root = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
+        let v4 = try Data(contentsOf: root.appendingPathComponent("Content/Pilots/five-friends-56-runtime-v4/payload.json"))
+        let pilot = try P56PackageLoader.load(payload: v4, expectedSHA256: P56PinnedSource.v4SHA256)
+        XCTAssertFalse(pilot.productionEnabled)
+
+        func release(_ loaded: (P56SourceReference, P56Package)) -> StoryRuntimeRouter {
+            StoryRuntimeRouter(isEnabled: true, requiresProductionPackage: true,
+                               loadSource: { P56VerifiedSource(loaded) }, archive: nil)
+        }
+        let routed = await release((reference, package)).decide(request())
+        XCTAssertEqual(routed, StoryRuntimeDecision(route: .p56(reference), reason: nil))
+        let refused = await release((pilot.sourceReference, pilot)).decide(request())
+        XCTAssertEqual(refused, StoryRuntimeDecision(route: .legacy, reason: .payloadUnavailable))
+        let debug = StoryRuntimeRouter(isEnabled: true, requiresProductionPackage: false,
+                                       loadSource: { P56VerifiedSource((pilot.sourceReference, pilot)) }, archive: nil)
+        let debugDecision = await debug.decide(request())
+        XCTAssertEqual(debugDecision.route, .p56(pilot.sourceReference), "Debug pilot paketini de okur")
     }
 
     func testDebugPilotIsOnByDefaultAndLaunchArgumentWins() {

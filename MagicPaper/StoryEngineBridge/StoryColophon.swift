@@ -48,11 +48,17 @@ enum StoryColophon {
     }
 
     static func dedication(childName: String, date: Date,
-                           calendar: Calendar = .current) -> Dedication {
+                           calendar: Calendar = .current, language: StoryLanguage = .turkish) -> Dedication {
         let formatter = DateFormatter()
-        formatter.locale = Locale(identifier: "tr_TR")
+        formatter.locale = Locale(identifier: language == .english ? "en_US" : "tr_TR")
         formatter.calendar = calendar
         formatter.timeZone = calendar.timeZone
+        if language == .english {
+            formatter.dateStyle = .full
+            return Dedication(
+                line: "This story was written for \(childName).",
+                date: formatter.string(from: date))
+        }
         formatter.dateFormat = "d MMMM yyyy, EEEE"
         let hour = calendar.component(.hour, from: date)
         return Dedication(
@@ -74,7 +80,10 @@ enum StoryColophon {
     // MARK: - Künye
 
     /// "MagicPaper Kitaplığı · İrem'in 12. masalı"
-    static func colophon(childName: String, ordinal: Int) -> String {
+    static func colophon(childName: String, ordinal: Int, language: StoryLanguage = .turkish) -> String {
+        if language == .english {
+            return "MagicPaper Library · Story \(max(1, ordinal)) for \(childName)"
+        }
         let nth = ordinal <= 1 ? "ilk" : "\(ordinal)."
         return "MagicPaper Kitaplığı · \(SeriesCopy.genitive(childName)) \(nth) masalı"
     }
