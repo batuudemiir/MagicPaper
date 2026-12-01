@@ -5,8 +5,12 @@ Every work the research knows about, with the rights of the material it was read
 <!-- bookintel:generated:start -->
 | Work | Creators | Year | Lang | Age | Rights of material | Pages | Analysis |
 |---|---|---|---|---|---|---|---|
+| A Beautiful Day (w_beautiful_day_bregin) | Raeesah Vawda, Lindy Pelzl, Elana Bregin | 2016 | en | 3-4 | open_license | publisher_layout | complete / full |
+| A Dancer's Tale (w_dancers_tale_klerk) | Thea de Klerk, Samantha Cutler, Roberto Pita, Lisa Treffry-Goatley | 2014 | en | 5-6 | open_license | publisher_layout | complete / full |
 | A Day Out (w_day_out_brain) | El Marto, Margot Bertelsmann, Helen Brain, Annika Brandow | 2020 | en | 3-4 | open_license | publisher_layout | complete / full |
+| A Fish and a Gift (w_fish_and_a_gift_jobson) | Andy Thesen, Jesse Breytenbach, Liesl Jobson | 2014 | en | 5-6 | open_license | publisher_layout | complete / full |
 | A house for Mouse (w_house_for_mouse_fry) | Michele Fry, Jennifer Jacobs, Amy Richards (Uzzell) | 2014 | en | 3-4 | open_license | publisher_layout | complete / full |
+| A Tiny Seed (w_tiny_seed_rijsdijk) | Maya Marshak, Nicola Rijsdijk, Tarryn-Anne Anderson | 2015 | en | 5-6 | open_license | publisher_layout | complete / full |
 | A trip to the tap (w_trip_to_the_tap_mandoyi) | Sindeka Mandoyi, Phumle April, Angela Briggs, Nadene Kriel | 2023 | en | 3-4 | open_license | publisher_layout | complete / full |
 | A very busy day! (w_very_busy_day_mukuka) | Joey Kok, El Marto, Christian Mokuba, Chisanga Mukuka | 2019 | en | 3-4 | open_license | publisher_layout | complete / full |
 | A Very Important Tree (w_very_important_tree_bregin) | Heni Andrag, Liam Longland, Elana Bregin, Carla Lever | 2021 | en | 5-6 | open_license | publisher_layout | complete / full |
@@ -16,8 +20,12 @@ Every work the research knows about, with the rights of the material it was read
 | Amazing Daisy! (w_amazing_daisy_herero) | Nozizwe Herero, Siya Masuku, Leona Ingram, Ester Levinrad | 2016 | en | 5-6 | open_license | publisher_layout | complete / full |
 | Amo and the missing mielies (w_amo_and_the_missing_mielies_phala) | Makgethwa Phala, Neil Badenhorst, Luke Mateman, David Mann | 2026 | en | 3-4 | open_license | publisher_layout | complete / full |
 | An unexpected adventure (w_unexpected_adventure_jooste) | Carina Jooste, Emma Bosman, Nadene Kriel, Melissa Fagan | 2021 | en | 5-6 | open_license | publisher_layout | complete / full |
+| And Also! (w_and_also_beukes) | Anja Venter, Nkosingiphile Mazibuko, Lauren Beukes, Helen Moffett | 2018 | en | 3-4 | open_license | publisher_layout | complete / full |
 | Ann-Nem-Oh-Nee finds Adventure (w_ann_nem_oh_nee_finds_adventure_griffiths) | Matthew Griffiths, Lauren Nel, Jessica Bosworth Smith, Diane Awerbuck | 2018 | en | 5-6 | open_license | publisher_layout | complete / full |
 | Auntie Boi's Gift (w_auntie_bois_gift_tsatsi) | Ndumiso Nyoni, Margot Bertelsmann, Bianca Wiesner, Baeletsi Tsatsi | 2019 | en | 5-6 | open_license | publisher_layout | complete / full |
+| Baby Babble (w_baby_babble_graham) | Nicola Anne Smith, Sarah Slater, Nicola Rijsdijk, Katherine Graham | 2019 | en | 0-2 | open_license | publisher_layout | complete / full |
+| Baby Talk (w_baby_talk_martins) | Zanri Kritzinger, Sope Martins, Thokozani Mkhize, Alex Latimer | 2023 | en | 3-4 | open_license | publisher_layout | complete / full |
+| Baby's First Family Photo (w_babys_first_family_photo_torkornoo) | Megan Andrews, Nadene Kriel, Glynis Lloyd, Edem Torkornoo | 2019 | en | 3-4 | open_license | publisher_layout | complete / full |
 | Banzi's Busy Bees (w_banzis_busy_bees_zazela) | Danielle Shay, Siphosethu Zazela, Hannah McDonald, Tania Kliphuis | 2025 | en | 5-6 | open_license | publisher_layout | complete / full |
 | Bathtub Safari (w_bathtub_safari_chemaly) | Robert McEwan, Sarah-Jane Williams, Tracy Chemaly | 2014 | en | 3-4 | open_license | publisher_layout | complete / full |
 | Best Friends (w_best_friends_louw) | Julia Smuts Louw, Katie Huston, Penny Waterkeyn, Gerhard van Wyk | 2025 | en | 5-6 | open_license | publisher_layout | complete / full |
@@ -26,6 +34,7 @@ Every work the research knows about, with the rights of the material it was read
 | Can we eat a rainbow? (w_can_we_eat_a_rainbow_drew) | Katlego Modubu, Marion Drew, Kelly Brown, Ester Levinrad | 2026 | en | 3-4 | open_license | publisher_layout | complete / full |
 | Catch That Cat! (w_catch_that_cat_pirie) | Sarah Heron, Jessica Bailing, Lindy Pelzl, Megan Pirie | 2022 | en | 3-4 | open_license | publisher_layout | complete / full |
 | Chicken and Millipede (w_chicken_and_millipede_asara) | Winny Asara, Magriet Brink | 2014 | en | 5-6 | open_license | publisher_layout | complete / full |
+| Circles (w_circles_latimer) | Patrick Latimer, Gordon Latimer, Diane Awerbuck, Alex Latimer | 2018 | en | 5-6 | open_license | publisher_layout | complete / full |
 | Clever Pig (w_clever_pig_koenig) | Josh Morgan, Carol Kagezi, Nathalie Koenig, Lee-Ann Knowles | 2017 | en | 3-4 | open_license | publisher_layout | complete / full |
 | Come back, cat! (w_come_back_cat_rijsdijk) | Sam Scarborough, Nicola Rijsdijk, Karen Lilje | 2014 | en | 3-4 | open_license | publisher_layout | complete / full |
 | Come stay with me (w_come_stay_with_me_siege) | Nasrin Siege, Nabeela Kalla, Job Mubinya, Subi Bosa | 2019 | en | 3-4 | open_license | publisher_layout | complete / full |
@@ -34,6 +43,7 @@ Every work the research knows about, with the rights of the material it was read
 | Detective JJ and the Case of the Missing Necklace (w_detective_jj_and_the_case_of_the_missing_necklace_minwalla) | Shabnam Minwalla, Sunaina Coelho | — | en | 7-8 | open_license | publisher_layout | complete / full |
 | Dudu's Hat (w_dudus_hat_mcgregor) | Nabeela Kalla, Benjamin Tetteh, Stephen Wallace, Sarah McGregor | 2019 | en | 5-6 | open_license | publisher_layout | complete / full |
 | Egg (w_egg_lawrence) | Nabeela Kalla, Mirna Lawrence, Megan Naudé, Georgia Demertzis | 2020 | en | 3-4 | open_license | publisher_layout | complete / full |
+| Fayu and the Dariya ka Jinn (w_fayu_and_the_dariya_ka_jinn_mohsin) | Rahil Mohsin, Rahil Mohsin | — | en | 7-8 | open_license | publisher_layout | draft / partial |
 | Feathered Friends (w_feathered_friends_ange) | Steph Pretorius, Jacqui L’Ange, Helen Moffett, Daniela Hammond | 2018 | en | 3-4 | open_license | publisher_layout | complete / full |
 | Fifi and Teddy (w_fifi_and_teddy_letsapa) | Tshepo Letsapa, Alison de Villiers, Zanri Kritzinger, Fathima Kathrada | 2022 | en | 3-4 | open_license | publisher_layout | complete / full |
 | Foxy Joxy Plays a Trick (w_foxy_joxy_plays_a_trick_esmail) | Samantha Rice, Mdu Ntuli, Nahida Esmail, Margot Bertelsmann | 2017 | en | 5-6 | open_license | publisher_layout | complete / full |

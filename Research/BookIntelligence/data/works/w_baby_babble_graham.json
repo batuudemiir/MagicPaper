@@ -1,0 +1,70 @@
+{
+  "work_id": "w_baby_babble_graham",
+  "title": "Baby Babble",
+  "creators": [
+    {
+      "name": "Nicola Anne Smith",
+      "role": "illustrator"
+    },
+    {
+      "name": "Sarah Slater",
+      "role": "designer"
+    },
+    {
+      "name": "Nicola Rijsdijk",
+      "role": "editor"
+    },
+    {
+      "name": "Katherine Graham",
+      "role": "author"
+    }
+  ],
+  "first_publication_year": 2019,
+  "original_language": "en",
+  "external_ids": {
+    "bookdash": "baby-babble",
+    "isbn": "978-1-928497-29-5"
+  },
+  "classification": {
+    "age_band": "0-2",
+    "age_band_basis": "analyst",
+    "story_types": [
+      "everyday-life",
+      "bedtime",
+      "concept"
+    ],
+    "structures": [
+      "episodic",
+      "slice-of-life"
+    ],
+    "tones": [
+      "warm",
+      "funny",
+      "comforting"
+    ],
+    "visual_style": [
+      "illustration+short-text"
+    ],
+    "age_band_confidence": "LOW",
+    "age_band_note": "Book Dash publishes no per-book band; placed by the analyst from text (45 words, two- to four-word lines) and content (a baby's day, dummy, teething)."
+  },
+  "protagonist": {
+    "kind": "child",
+    "gender": "unspecified"
+  },
+  "evidence": {
+    "popularity": [],
+    "quality": [],
+    "adult_interpretation": []
+  },
+  "content_flags": [],
+  "age_suitability": {
+    "magicpaper": "suitable",
+    "notes": "A toddler's day for 0-2, ending in sleep. Mild upset (sore teeth, crying for the dummy) is soothed on the next page. Peaks are research intensity 3 of 5, about 2 on the engine's 0-3 scale. Below MagicPaper's youngest band (3-4); useful as a pattern for very short bedtime lines."
+  },
+  "editions": [
+    "e_bookdash_baby_babble"
+  ],
+  "rejected": null,
+  "created_at": "2026-12-01T18:59:04Z"
+}

@@ -73,6 +73,11 @@ def _read(path: Path):
     return json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
 
 
+# Files that live in the owner's project folder on the Mac, one level above the git repo.
+# A cloud checkout has no such folder, so these named references are accepted as they are.
+PROJECT_FOLDER_FILES = {"CLAUDE.md", "../CLAUDE.md", "PROSE_PRODUCTION_GUIDE.md", "../PROSE_PRODUCTION_GUIDE.md"}
+
+
 def evidence_ok(store: Store, ref: str, claims: set[str] | None = None, works: set[str] | None = None) -> bool:
     """A claim, a work, a proposal, a URL, or a file in the repo or the project folder above it
     (CLAUDE.md and PROSE_PRODUCTION_GUIDE.md live one level above the git repo)."""
@@ -80,6 +85,7 @@ def evidence_ok(store: Store, ref: str, claims: set[str] | None = None, works: s
     works = works if works is not None else {w["work_id"] for w in store.all("work")}
     path = ref.split(":")[0]
     return (ref in claims or ref in works or ref.startswith(("http://", "https://", "p_"))
+            or path in PROJECT_FOLDER_FILES
             or (store.ws.repo / path).exists() or (store.ws.repo.parent / path).exists())
 
 

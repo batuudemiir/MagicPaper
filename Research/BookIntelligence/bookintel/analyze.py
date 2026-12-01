@@ -167,7 +167,9 @@ def refresh(store: Store, work_id: str, version: str) -> dict:
             texts.append(text)
             if pages_record.get("text_stored"):
                 page["text"] = text
-        elif (page.get("metrics") or {}).get("computed_by") == "cli":
+        elif segmented and (page.get("metrics") or {}).get("computed_by") == "cli":
+            # The segmented text exists but this page has none: the old metrics are stale.
+            # Without a local cache (a fresh cloud checkout) the stored metrics stay as they are.
             page["metrics"] = None
     if texts and len(texts) == len(pages_record["pages"]):
         analysis["metrics"] = language.book_metrics(texts, lang)

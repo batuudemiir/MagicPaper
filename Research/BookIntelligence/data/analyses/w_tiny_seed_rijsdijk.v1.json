@@ -1,0 +1,361 @@
+{
+  "work_id": "w_tiny_seed_rijsdijk",
+  "analysis_version": "1",
+  "edition_id": "e_bookdash_a_tiny_seed",
+  "status": "complete",
+  "analyst": "book-research",
+  "analyzed_at": "2026-12-01T18:58:14Z",
+  "completeness": "full",
+  "summary_paraphrase": "A picture-book biography of Wangari Maathai: a girl who plants seeds in her family garden below Mount Kenya gets to school with her brother's help, studies plants in America, comes home to a land stripped of trees where families go hungry, and teaches women to grow and sell trees. The forests and rivers return, she wins the Nobel Peace Prize, and the book closes by noting her death and asking readers to remember her when they see a tree.",
+  "beats": [
+    {
+      "beat": "HOOK",
+      "start_page": 1,
+      "end_page": 1,
+      "intensity": 1,
+      "function": "girl, mother, mountain village"
+    },
+    {
+      "beat": "SETUP",
+      "start_page": 2,
+      "end_page": 3,
+      "intensity": 2,
+      "function": "seeds in the garden; love of the land"
+    },
+    {
+      "beat": "DESIRE",
+      "start_page": 4,
+      "end_page": 4,
+      "intensity": 3,
+      "function": "wish for school, blocked then opened by her brother"
+    },
+    {
+      "beat": "DISCOVERY",
+      "start_page": 5,
+      "end_page": 6,
+      "intensity": 3,
+      "function": "learning, study abroad"
+    },
+    {
+      "beat": "TURN",
+      "start_page": 7,
+      "end_page": 7,
+      "intensity": 3,
+      "function": "learning becomes love of home"
+    },
+    {
+      "beat": "PROBLEM",
+      "start_page": 8,
+      "end_page": 8,
+      "intensity": 3,
+      "function": "Kenya stripped of trees; hunger"
+    },
+    {
+      "beat": "SOLUTION",
+      "start_page": 9,
+      "end_page": 9,
+      "intensity": 3,
+      "function": "women plant and sell trees"
+    },
+    {
+      "beat": "EMOTIONAL_PAYOFF",
+      "start_page": 10,
+      "end_page": 10,
+      "intensity": 4,
+      "function": "forests and rivers return"
+    },
+    {
+      "beat": "CLIMAX",
+      "start_page": 11,
+      "end_page": 11,
+      "intensity": 4,
+      "function": "Nobel Peace Prize"
+    },
+    {
+      "beat": "ENDING",
+      "start_page": 12,
+      "end_page": 12,
+      "intensity": 2,
+      "function": "death noted; remembrance through trees"
+    }
+  ],
+  "beat_positions": {
+    "HOOK": 0.0,
+    "SETUP": 0.091,
+    "DESIRE": 0.273,
+    "DISCOVERY": 0.364,
+    "TURN": 0.545,
+    "PROBLEM": 0.636,
+    "SOLUTION": 0.727,
+    "EMOTIONAL_PAYOFF": 0.818,
+    "CLIMAX": 0.909,
+    "ENDING": 1.0
+  },
+  "characters": [
+    {
+      "id": "wangari",
+      "name": "Wangari",
+      "role": "protagonist",
+      "age": "child to adult",
+      "personality": "curious, hard-working, clever",
+      "desire": "to learn, then to help her people",
+      "fear": null,
+      "goal": "bring trees and livelihoods back to Kenya",
+      "problem": "the land has been cleared and people are poor",
+      "strengths": "knowledge of plants, teaching",
+      "weakness": null,
+      "change": "from a girl planting seeds to a woman who teaches a nation to plant",
+      "relation_to_protagonist": "self",
+      "humor_source": null,
+      "tension_source": "blocked schooling; the ruined land"
+    },
+    {
+      "id": "mother",
+      "name": null,
+      "role": "family_member",
+      "relation_to_protagonist": "mother; works the fields with her; wants her at home"
+    },
+    {
+      "id": "father",
+      "name": null,
+      "role": "family_member",
+      "relation_to_protagonist": "father; wants her at home"
+    },
+    {
+      "id": "brother",
+      "name": null,
+      "role": "helper",
+      "relation_to_protagonist": "big brother who persuades the parents to send her to school"
+    },
+    {
+      "id": "women",
+      "name": null,
+      "role": "community",
+      "relation_to_protagonist": "the women she teaches to grow trees"
+    }
+  ],
+  "protagonist_agency": 4,
+  "emotional_curve": [
+    1,
+    2,
+    1,
+    3,
+    3,
+    2,
+    3,
+    3,
+    3,
+    4,
+    4,
+    2
+  ],
+  "humor_notes": "Almost none; one quiet visual joke in the row of American objects on page 7.",
+  "repetition": [
+    {
+      "type": "phrase",
+      "description": "Two parallel sentences on the same page both begin with 'the more she learnt'",
+      "pages": [
+        7
+      ],
+      "functions": [
+        "rhythm"
+      ],
+      "effective": true,
+      "why": "builds the turn from study to purpose in a read-aloud cadence"
+    },
+    {
+      "type": "callback",
+      "description": "Seeds planted by the child on page 2 return as the tool she teaches (page 9) and the source of millions of trees (page 10)",
+      "pages": [
+        2,
+        9,
+        10
+      ],
+      "functions": [
+        "memory"
+      ],
+      "effective": true,
+      "why": "one concrete object carries the whole life arc"
+    },
+    {
+      "type": "structure",
+      "description": "Silhouettes filled with landscape recur for Wangari and later for the women",
+      "pages": [
+        2,
+        3,
+        4,
+        7,
+        9
+      ],
+      "functions": [
+        "memory"
+      ],
+      "effective": true,
+      "why": "the visual motif links people to land without words"
+    }
+  ],
+  "visual_storytelling": {
+    "available": true,
+    "notes": [
+      "Wangari is drawn as a silhouette filled with the landscape she lives in (sky, crops, sunset, forest) until the prize page, where her face appears for the first time.",
+      "The problem page shows only tree stumps; the text never says the forest was cut.",
+      "Small rows of objects along the bottom of pages (vegetables, American things, ants, seedlings, leaves) act as a running margin commentary.",
+      "A wordless closing vignette shows her reading under a tree."
+    ]
+  },
+  "strengths": [
+    "one object (the seed) ties childhood to life's work",
+    "the problem is concrete for a child: no firewood, hungry children",
+    "clear cause and effect from planting to forests",
+    "the picture carries the cleared land and the motif of land-filled bodies"
+  ],
+  "weaknesses": [
+    "long time span with jumps (childhood, university, return) can lose young listeners",
+    "the child years end early; most of the agency is adult",
+    "death is stated plainly on the last page"
+  ],
+  "anti_patterns": [
+    {
+      "id": "unnecessary_exposition",
+      "pages": [
+        11
+      ],
+      "note": "the prize is explained in adult terms (name, first African woman)"
+    },
+    {
+      "id": "moral_stated_not_shown",
+      "pages": [
+        9
+      ],
+      "note": "the women's feelings are told (happy, powerful, strong) rather than shown"
+    }
+  ],
+  "child_appeal_heuristic": {
+    "label": "Research heuristic — not validated",
+    "scores": {
+      "curiosity": 3,
+      "humor": 1,
+      "participation": 1,
+      "emotional_identification": 3,
+      "surprise": 2,
+      "character_warmth": 3,
+      "agency": 4,
+      "visual_novelty": 4,
+      "predictability_balance": 3,
+      "resolution_satisfaction": 4
+    },
+    "rationale": "Scores are the analyst's reading of the pages, not observations of children."
+  },
+  "content_flags": [
+    "death_reference"
+  ],
+  "age_suitability": {
+    "magicpaper": "suitable",
+    "notes": "Gentle biography. The last story page states the subject's death in one plain clause and turns it into remembrance; poverty and hunger are named but not dwelt on. A parent may want to be ready for questions about death."
+  },
+  "metrics": {
+    "computed_by": "cli",
+    "pages": 12,
+    "total_words": 412,
+    "words_per_page": {
+      "min": 17,
+      "median": 36.5,
+      "max": 44
+    },
+    "mean_sentence_words": 10.56,
+    "longest_sentence": 22,
+    "type_token_ratio": 0.485,
+    "dialogue_ratio": 0.0,
+    "questions": 0,
+    "questions_per_page": 0.0,
+    "direct_address": 0,
+    "sound_words": 0,
+    "lexicon_note": "direct_address and sound_words are lexicon counts: a floor, not a measure. direct_address counts second-person words anywhere, dialogue included — it is not narrator-to-reader address",
+    "repetition": {
+      "repeated_phrases": {},
+      "refrains": {},
+      "top_sentence_openers": {
+        "wangari": 8,
+        "she": 8,
+        "the": 5,
+        "when": 3,
+        "in": 2
+      },
+      "end_rhyme_pairs": 0,
+      "end_rhyme_note": "heuristic: consecutive lines sharing a final two letters"
+    }
+  },
+  "_template_help": {
+    "beats": "[{beat, start_page, end_page, intensity 0-5, function}] — research beats from vocab",
+    "characters": "[{id, name, role, age, personality, desire, fear, goal, problem, strengths, weakness, change, relation_to_protagonist, humor_source, tension_source}]",
+    "repetition": "[{type, description, pages, functions[], effective: true|false|null, why}]",
+    "anti_patterns": "[{id, pages, note}]",
+    "child_appeal_heuristic": "scores 1-5 per appeal dimension; label is set by the CLI"
+  },
+  "craft": {
+    "causal_chain": [
+      {
+        "cause": "she loves the land and plants seeds as a child",
+        "effect": "a lasting bond with plants and soil",
+        "pages": [
+          2,
+          3
+        ],
+        "driver": "protagonist"
+      },
+      {
+        "cause": "her brother persuades the parents",
+        "effect": "she goes to school",
+        "pages": [
+          4
+        ],
+        "driver": "peer"
+      },
+      {
+        "cause": "she does well at school",
+        "effect": "she studies plants in America and remembers home",
+        "pages": [
+          5,
+          7
+        ],
+        "driver": "protagonist"
+      },
+      {
+        "cause": "she returns and finds the land cleared and people poor",
+        "effect": "she teaches women to grow trees from seeds",
+        "pages": [
+          8,
+          9
+        ],
+        "driver": "protagonist"
+      },
+      {
+        "cause": "the women plant and sell trees",
+        "effect": "forests and rivers return; the idea spreads",
+        "pages": [
+          9,
+          10
+        ],
+        "driver": "protagonist"
+      },
+      {
+        "cause": "her work is noticed",
+        "effect": "she wins the Nobel Peace Prize",
+        "pages": [
+          11
+        ],
+        "driver": "adult"
+      }
+    ],
+    "ending": {
+      "type": "open_invitation",
+      "answers": "what the girl who planted seeds would grow into",
+      "last_page_move": "the narrator notes her death and hands the reader a habit: think of her whenever you see a beautiful tree",
+      "returns_to_opening": false,
+      "pages_after_resolution": 2,
+      "returns_to_opening_marker": "none",
+      "returns_to_opening_note": "OBSERVED. The first story page names a village on the slopes of Mount Kenya, East Africa, the fields, her mother and Wangari. The last story page names only Wangari, a year and a tree; no place name, the mother or the fields return, and no opening sentence is echoed. The tree on the last page calls back the seeds/trees motif from page 2 onward (and the title), not the first page. In the pictures, the last page is a single tree, not the opening mountain scene; the skipped closing vignette (her reading under a tree) echoes the study pages, not the opening."
+    },
+    "writer_note": "Let one small object the child handles in the first pages (a seed) become the tool of the resolution and the thing that grows by the end; the reader sees the whole arc in one object. For MagicPaper, keep the child as the one who plants and solves, and close softly on an invitation to notice that object in the reader's own world rather than on a loss (bedtime: m004)."
+  }
+}
