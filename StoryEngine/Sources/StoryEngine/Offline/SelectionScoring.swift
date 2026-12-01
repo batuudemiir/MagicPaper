@@ -20,6 +20,8 @@ import EngineFoundation
 public enum SelectionScoring {
     /// A match multiplies weight by `1 + interestBoost`.
     public static let interestBoost = 2.0
+    static let readingInterestMultiplier = 1.25
+    static let completedPlotMultiplier = 0.5
     /// How many recent stories cool content down.
     public static let cooldownWindow = 4
 

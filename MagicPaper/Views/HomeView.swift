@@ -32,6 +32,12 @@ struct HomeView: View {
     /// Ekranın kararları ve canlı verisi (`HomeFeed`).
     @StateObject private var feedStore = HomeFeedStore()
     private var feed: HomeFeed { feedStore.feed }
+    @AppStorage(FirstRunView.firstStoryIDKey) private var firstStoryID = ""
+
+    private var firstStory: Story? {
+        guard let id = UUID(uuidString: firstStoryID), let child = profileManager.currentProfile else { return nil }
+        return storyManager.stories.first { $0.id == id && $0.belongs(to: child) && !$0.isFinished }
+    }
 
     @Environment(\.dynamicTypeSize) private var typeSize
 
@@ -78,8 +84,20 @@ struct HomeView: View {
             header(topInset: topInset)
 
             VStack(alignment: .leading, spacing: MPSpacing.xxxl) {
-                HomeTonightCard(state: feed.tonight, cover: feed.cover, onPrimary: tonightAction)
-                    .homeEntrance(0)
+                Group {
+                    if let firstStory {
+                        let started = MPContinueReading.isResumable(firstStory)
+                        HomeHeroCard(
+                            state: .unread(title: firstStory.title, meta: "Kitaplık’ta kayıtlı"),
+                            showsScene: false, art: LibraryShelfModel.coverArt(firstStory),
+                            eyebrowOverride: "İlk masalımız",
+                            buttonTitleOverride: started ? "Kaldığımız yerden devam" : "İlk masalımızı okuyalım"
+                        ) { app.read(firstStory, fromStart: !started) }
+                    } else {
+                        HomeTonightCard(state: feed.tonight, cover: feed.cover, onPrimary: tonightAction)
+                    }
+                }
+                .homeEntrance(0)
 
                 if !shownModes.isEmpty { modeSection.homeEntrance(1) }
 

@@ -16,8 +16,8 @@ enum LocalDataEraser {
     static let defaultsKeys = [
         "stories", "user_profiles", "current_profile_id",
         "mp_favoriteStoryIDs", "mp_readDays", "mp_readSeconds",
-        "mp_approvedStoryIDs", MPWelcome.pendingKey,
-        MPWelcome.continueAfterSignInKey, MPWelcome.signInFirstKey,
+        "mp_approvedStoryIDs", "mp_classicTodayID", "mp_classicTodayDay", MPWelcome.pendingKey,
+        MPWelcome.continueAfterSignInKey, MPWelcome.signInFirstKey, FirstRunView.firstStoryIDKey,
     ]
 
     /// Engine folders under `Documents/StoryEngine` that hold a family's
@@ -29,10 +29,16 @@ enum LocalDataEraser {
         // Reading ledgers are per child; their keys carry the profile id.
         MPStreak.eraseAllLedgers(in: defaults)
         MPBadgeStore.eraseAll(in: defaults)
+        let childKeyPrefixes = [
+            "mp_avatarColor_", MPStarWalletStore.keyPrefix, HeroLookStore.keyPrefix,
+            SpecialDayStore.keyPrefix, "read_history_", "mp_family_membership_",
+            StoryGenerationManager.undecodableBackupPrefix, "mp_classicToday.", "mp_classicProgress.",
+        ]
         for key in defaults.dictionaryRepresentation().keys
-        where key.hasPrefix("mp_avatarColor_") || key.hasPrefix(MPStarWalletStore.keyPrefix) || key.hasPrefix(HeroLookStore.keyPrefix) || key.hasPrefix(SpecialDayStore.keyPrefix) || key.hasPrefix("read_history_") || key.hasPrefix("mp_family_membership_") || key.hasPrefix(StoryGenerationManager.undecodableBackupPrefix) {
+        where childKeyPrefixes.contains(where: { key.hasPrefix($0) }) {
             defaults.removeObject(forKey: key)
         }
+        ClassicProgressStore.shared.invalidateCache()
         AvatarStore.eraseAll()
         FamilyCharacterStore.eraseAll()
         StorySeriesStore.eraseAll()

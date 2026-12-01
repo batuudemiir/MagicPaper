@@ -23,6 +23,8 @@ extension Story {
         return max(1, Int((Double(words) / Self.readAloudWordsPerMinute).rounded()))
     }
 
+    var mpReadingDurationLabel: String { "Ortalama \(mpReadingMinutes) dakika okuma" }
+
     static let readAloudWordsPerMinute: Double = 90
 
     /// Detay ekranında masalın ilk cümleleri — kapağı açmadan bir tadım.

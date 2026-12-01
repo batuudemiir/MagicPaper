@@ -321,6 +321,8 @@ struct HomeHeroCard: View {
     /// okumayan çocuk masalı adından değil kapağından tanır. Sahnesiz kartta
     /// (`showsScene == false`) kullanılır. Yarım masalda kapakta ilerleme halkası.
     var art: MPBookCover.Art? = nil
+    var eyebrowOverride: String? = nil
+    var buttonTitleOverride: String? = nil
     let onPrimary: () -> Void
 
     @Environment(\.dynamicTypeSize) private var typeSize
@@ -335,7 +337,7 @@ struct HomeHeroCard: View {
                         MPBookCover(art: art, badge: coverBadge, width: Self.coverSize.width)
                     }
                     VStack(alignment: .leading, spacing: MPSpacing.xxs) {
-                        Text(eyebrow).mpText(.footnote).fontWeight(.bold).foregroundStyle(MPColor.actionPrimary)
+                        Text(eyebrowOverride ?? eyebrow).mpText(.footnote).fontWeight(.bold).foregroundStyle(MPColor.actionPrimary)
                         Text(title).mpText(.section).foregroundStyle(MPColor.textPrimary)
                             .fixedSize(horizontal: false, vertical: true)
                         if showsSub {
@@ -345,7 +347,7 @@ struct HomeHeroCard: View {
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)
                 }
-                MPButton(title: buttonTitle, systemImage: buttonIcon, size: .hero, fullWidth: true, action: onPrimary)
+                MPButton(title: buttonTitleOverride ?? buttonTitle, systemImage: buttonIcon, size: .hero, fullWidth: true, action: onPrimary)
             }
             .padding(MPSpacing.lg)
         }
@@ -399,7 +401,7 @@ struct HomeHeroCard: View {
     private var showsSub: Bool {
         guard typeSize.isAccessibilitySize else { return true }
         switch state {
-        case .resume, .unread: return true
+        case .resume, .unread, .reread: return true
         case .readToday, .bedtime: return false
         }
     }
@@ -410,13 +412,13 @@ struct HomeHeroCard: View {
         return nil
     }
 
-    private var eyebrow: String { switch state { case .resume: "Kaldığın yerden"; case .unread: "Bu akşamın masalı"; case .readToday: "Bugün okudun"; case .bedtime(let t): "Saat \(t)" } }
-    private var title: String { switch state { case .resume(_, let t, _): t; case .unread(let t, _): t; case .readToday: "Yarın yeni bir masal var"; case .bedtime: "Uyku masalı zamanı" } }
+    private var eyebrow: String { switch state { case .resume: "Kaldığın yerden"; case .unread: "Bu akşamın masalı"; case .reread: "Sevdiğin masal"; case .readToday: "Bugün okudun"; case .bedtime(let t): "Saat \(t)" } }
+    private var title: String { switch state { case .resume(_, let t, _): t; case .unread(let t, _), .reread(let t, _): t; case .readToday: "Yarın yeni bir masal var"; case .bedtime: "Uyku masalı zamanı" } }
     // Ücretsiz günün masalı da yazıldıysa (`canWrite == false`) kart kilide
     // götürmez: kitaplığa çağırır. Sayı ve saat yok (21 Kasım 2026, A2).
-    private var sub: String { switch state { case .resume(_, _, let m): m; case .unread(_, let m): m; case .readToday(let canWrite): canWrite ? "İstersen bu akşam bir tane daha yazalım." : "Bu akşam kitaplığından bir masal okuyalım."; case .bedtime: "Kısa, sakin bir masalla günü kapatalım." } }
-    private var buttonTitle: String { switch state { case .resume: "Okumaya devam et"; case .unread: "Masalı oku"; case .readToday(let canWrite): canWrite ? "Yeni masal yaz" : "Kitaplığına bak"; case .bedtime: "Uyku masalı yaz" } }
-    private var buttonIcon: String { switch state { case .resume: "book"; case .unread: "book"; case .readToday(let canWrite): canWrite ? "wand.and.sparkles" : "books.vertical"; case .bedtime: "moon.fill" } }
+    private var sub: String { switch state { case .resume(_, _, let m): m; case .unread(_, let m), .reread(_, let m): m; case .readToday(let canWrite): canWrite ? "İstersen bu akşam bir tane daha yazalım." : "Bu akşam kitaplığından bir masal okuyalım."; case .bedtime: "Kısa, sakin bir masalla günü kapatalım." } }
+    private var buttonTitle: String { switch state { case .resume: "Okumaya devam et"; case .unread: "Masalı oku"; case .reread: "Tekrar oku"; case .readToday(let canWrite): canWrite ? "Yeni masal yaz" : "Kitaplığına bak"; case .bedtime: "Uyku masalı yaz" } }
+    private var buttonIcon: String { switch state { case .resume: "book"; case .unread, .reread: "book"; case .readToday(let canWrite): canWrite ? "wand.and.sparkles" : "books.vertical"; case .bedtime: "moon.fill" } }
 }
 
 // MARK: - Bölüm

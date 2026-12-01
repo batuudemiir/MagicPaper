@@ -25,6 +25,7 @@ struct StoryContext: Equatable {
     /// `SelectionScoring.historyWindow` (A1: satır penceresi içerikten uzun olabilir); stories without one are skipped.
     var recent: [StoryOrigin]
     var usage: [StoryUsage]
+    var readingInterests: Set<String> = []
     /// This child's newest titles, at most `StoryGenerationManager.titleMemory`.
     var recentTitles: Set<String>
     /// This child's stories, in library order.
@@ -84,6 +85,17 @@ struct StoryContextBuilder {
         occasion: OccasionRequest? = nil
     ) -> StoryContext {
         let own = Self.stories(of: profile, in: library)
+        let favorites = MPFavorites.shared
+        let progress = ClassicProgressStore.shared
+        let readingInterests: Set<String>
+        if progress.activeChildID == profile.id {
+            readingInterests = Set(progress.finishedIDs.flatMap { id -> [String] in
+                guard favorites.contains(id) else { return [] }
+                return ClassicsLibrary.shared.tale(id)?.storyInterestIDs ?? []
+            })
+        } else {
+            readingInterests = []
+        }
         return StoryContext(
             childName: profile.name,
             childProfileID: profile.id,
@@ -96,7 +108,8 @@ struct StoryContextBuilder {
             family: family,
             interests: profile.interests,
             recent: Self.recentOrigins(of: library, for: profile),
-            usage: usageStore.usage(of: own, for: profile.id),
+            usage: usageStore.usage(of: own, for: profile.id, favorites: favorites.ids),
+            readingInterests: readingInterests,
             recentTitles: Self.recentTitles(of: library, for: profile),
             childStories: own,
             recall: Self.recallHistory(of: own),
@@ -142,14 +155,20 @@ struct StoryContextBuilder {
             companions[companion] = .init(storyCount: count, firstSettingID: first)
             visited.insert(setting)
         }
-        let history = RecallHistory(companions: companions, visitedSettings: visited)
+        let discoveries: [RecallHistory.Discovery] = earlier.reversed().prefix(SelectionScoring.historyWindow).compactMap { story in
+            guard let origin = story.origin else { return nil }
+            return .init(blueprintID: ContentID(origin.blueprintID), settingID: ContentID(origin.settingID),
+                         companionID: ContentID(origin.companionID), discoveryID: ContentID(origin.discoveryID))
+        }
+        let history = RecallHistory(companions: companions, visitedSettings: visited, discoveries: discoveries)
         return history.isEmpty ? nil : history
     }
 
     /// The child's stories, in library order: by profile id, and by name for
     /// stories written before the id existed (`Story.belongs(to:)`).
     static func stories(of profile: UserProfile, in library: [Story]) -> [Story] {
-        library.filter { $0.belongs(to: profile) }
+        let familyProfiles = ProfileManager.shared.profiles
+        return library.filter { $0.isSolelyOwned(by: profile, among: familyProfiles) }
     }
 
     private static func newestFirst(of library: [Story], for profile: UserProfile) -> [Story] {

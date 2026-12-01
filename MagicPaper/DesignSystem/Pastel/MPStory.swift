@@ -56,7 +56,7 @@ struct WorldTile: View {
 
 /// `readToday(canWrite:)`: bugün okundu; `canWrite` false ise ücretsiz günün masalı
 /// da yazıldı, kart yeni masal yerine kitaplığa çağırır (21 Kasım 2026, ANA_SAYFA_HAZIRLIK A2).
-enum TonightState: Equatable { case resume(progress: Double, title: String, meta: String), unread(title: String, meta: String), readToday(canWrite: Bool), bedtime(time: String) }
+enum TonightState: Equatable { case resume(progress: Double, title: String, meta: String), unread(title: String, meta: String), reread(title: String, meta: String), readToday(canWrite: Bool), bedtime(time: String) }
 
 struct TonightHeroCard: View {
     let state: TonightState
@@ -89,11 +89,11 @@ struct TonightHeroCard: View {
     private var isNight: Bool { if case .bedtime = state { return true }; return false }
     private var primary: Color { isNight ? .white : MPColor.textPrimary }
     private var secondary: Color { isNight ? .white.opacity(0.82) : MPColor.textSecondary }
-    private var eyebrow: String { switch state { case .resume: "Kaldığın yerden"; case .unread: "Bu akşamın masalı"; case .readToday: "Bugün okudun"; case .bedtime(let t): "Saat \(t)" } }
-    private var title: String { switch state { case .resume(_, let t, _): t; case .unread(let t, _): t; case .readToday: "Yarın yeni bir masal var"; case .bedtime: "Uyku masalı zamanı" } }
-    private var sub: String { switch state { case .resume(_, _, let m): m; case .unread(_, let m): m; case .readToday: "İstersen bu akşam bir tane daha yazalım."; case .bedtime: "Kısa, sakin bir masal ve kısılan ışıklar." } }
-    private var buttonTitle: String { switch state { case .resume: "Devam et"; case .unread: "Masalı oku"; case .readToday: "Yeni masal yaz"; case .bedtime: "Uyku modunu aç" } }
-    private var buttonIcon: String { switch state { case .resume: "play.fill"; case .unread: "book"; case .readToday: "wand.and.sparkles"; case .bedtime: "moon.fill" } }
+    private var eyebrow: String { switch state { case .resume: "Kaldığın yerden"; case .unread: "Bu akşamın masalı"; case .reread: "Sevdiğin masal"; case .readToday: "Bugün okudun"; case .bedtime(let t): "Saat \(t)" } }
+    private var title: String { switch state { case .resume(_, let t, _): t; case .unread(let t, _), .reread(let t, _): t; case .readToday: "Yarın yeni bir masal var"; case .bedtime: "Uyku masalı zamanı" } }
+    private var sub: String { switch state { case .resume(_, _, let m): m; case .unread(_, let m), .reread(_, let m): m; case .readToday: "İstersen bu akşam bir tane daha yazalım."; case .bedtime: "Kısa, sakin bir masal ve kısılan ışıklar." } }
+    private var buttonTitle: String { switch state { case .resume: "Devam et"; case .unread: "Masalı oku"; case .reread: "Tekrar oku"; case .readToday: "Yeni masal yaz"; case .bedtime: "Uyku modunu aç" } }
+    private var buttonIcon: String { switch state { case .resume: "play.fill"; case .unread, .reread: "book"; case .readToday: "wand.and.sparkles"; case .bedtime: "moon.fill" } }
     @ViewBuilder private var art: some View {
         switch state {
         case .readToday: MascotImage(mascot: .waving, width: 140).padding(.top, MPSpacing.xl)
@@ -115,7 +115,7 @@ struct TonightHeroCard: View {
     private var background: Color {
         switch state {
         case .resume: MPWorldTone.pink.soft
-        case .unread: MPWorldTone.sky.soft
+        case .unread, .reread: MPWorldTone.sky.soft
         case .readToday: MPWorldTone.green.soft
         case .bedtime: MPColor.bedtimeSkyBottom
         }

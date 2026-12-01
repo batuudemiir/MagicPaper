@@ -545,6 +545,7 @@
     {
       "id": "setting_market_001",
       "name": "Pazar Yeri",
+      "hasPossessiveEnding": true,
       "description": "Köyün ortasında, sabahtan akşama kadar herkesin geçtiği pazar.",
       "visualKeywords": [
         "köy",

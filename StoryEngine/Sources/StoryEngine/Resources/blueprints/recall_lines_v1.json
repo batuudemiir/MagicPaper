@@ -1,5 +1,17 @@
 {
   "recallLines": [
+    { "id": "recall_discovery_again_01", "tier": "discoveryAgain",
+      "text": "{{companion.name}} ile {{child.name}}, burada bir gün {{recall.discovery.name}}'ı bulduklarını hatırladılar." },
+    { "id": "recall_discovery_again_02", "tier": "discoveryAgain",
+      "text": "{{child.name}}, {{companion.name}} ile birlikte burada bulduğu {{recall.discovery.name}}'ı anımsadı." },
+    { "id": "recall_discovery_again_03", "tier": "discoveryAgain",
+      "text": "{{companion.name}} ile {{child.name}}, bir zamanlar burada buldukları {{recall.discovery.name}}'ı unutmadılar." },
+    { "id": "recall_discovery_again_04", "tier": "discoveryAgain",
+      "text": "{{child.name}} burada {{companion.name}} ile bulduğu {{recall.discovery.name}}'ı düşündü." },
+    { "id": "recall_age3_discovery_again_01", "tier": "discoveryAgain", "ageBand": "3-4",
+      "text": "{{child.name}} burada buldukları {{recall.discovery.name}}'ı hatırladı." },
+    { "id": "recall_age3_discovery_again_02", "tier": "discoveryAgain", "ageBand": "3-4",
+      "text": "{{child.name}} ile {{companion.name}} burada {{recall.discovery.name}}'ı bulmuşlardı." },
     { "id": "recall_met_once_here_01", "tier": "metOnce", "firstMet": "here",
       "text": "{{companion.name}} ile {{child.name}} birbirini tanıyordu. İlk kez yine burada, {{setting.name}}'da karşılaşmışlardı.",
       "editorialNote": "taslak, Batuhan okuyacak" },

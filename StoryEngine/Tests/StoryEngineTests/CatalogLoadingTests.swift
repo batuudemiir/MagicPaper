@@ -79,7 +79,8 @@ final class CatalogBundleTests: XCTestCase {
         // saymak, aya konuşmak).
         // 66 ile Meslekler 7-10 (H2b, 19 Kasım 2026): 7-8 ve 9-10'a üçer.
         // 78 ile Sporlar (19 Kasım 2026): dört bantta üçer spor şekli.
-        XCTAssertEqual(catalog.blueprints.count, 78)
+        // 79 ile 3-4 yaş Ay Işığında Şekiller uyku örgüsü.
+        XCTAssertEqual(catalog.blueprints.count, 79)
         // 22 with Şenlik Çayırı, the library's only *occupied* place and so the
         // only one that can afford a threshold you join rather than cross.
         // 24 with the two bedrooms the bedtime arc opens and closes in.
@@ -139,7 +140,8 @@ final class CatalogBundleTests: XCTestCase {
         // 3-4, 5-6, 7-8; `companion_offers` 3-4, 7-8; `approach` ve
         // `self_recognize` 9-10).
         // 199 → 201 (H2b): 7-8 ve 9-10 için `ask_for_help`.
-        XCTAssertEqual(catalog.templates.count, 201)
+        // 201 → 202: 3-4 yaş uyku arkının approach dosyası.
+        XCTAssertEqual(catalog.templates.count, 202)
         // 547 → 583 (FAZ 11): 36 Masal ailem lines on the opening and closing beats.
         // 583 → 695 (21 Ekim 2026): 112 bedtime-arc lines, 48 of them family lines.
         // 695 → 705 (23 Ekim 2026): 5 `let_go` satırı + `restore`'a bırakmadan
@@ -179,7 +181,8 @@ final class CatalogBundleTests: XCTestCase {
         // Var olan satırlara dokunulmadı.
         // 2146 → 2227 (yeni dünyalar, 19 Kasım 2026): üç dünyanın dört bantta
         // ilk sayfa ve kapanış satırları, 81 satır.
-        XCTAssertEqual(catalog.recordCounts["variants"], 2227)
+        // 2227 → 2235: ay ışığı ve bakım satırları.
+        XCTAssertEqual(catalog.recordCounts["variants"], 2235)
     }
 
     /// Yay sekiz sayfa DEĞİL, bandının sayfa sayısı kadar.

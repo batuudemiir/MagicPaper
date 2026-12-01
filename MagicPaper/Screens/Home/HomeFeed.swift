@@ -60,6 +60,8 @@ struct HomeFeed: Equatable {
                            meta: "Sayfa \(resume.page) / \(resume.pageCount)")
         case .unread(let daily):
             return .unread(title: daily.title, meta: "\(daily.minutes) dakika")
+        case .reread(let daily):
+            return .reread(title: daily.title, meta: "\(daily.minutes) dakika")
         case .readToday:
             return .readToday(canWrite: canWrite)
         }
@@ -76,7 +78,7 @@ struct HomeFeed: Equatable {
         switch tonight {
         case .resume:
             return resume.map(LibraryShelfModel.coverArt)
-        case .unread:
+        case .unread, .reread:
             guard let daily else { return nil }
             if let original { return .image(original.cover, focus: original.coverFocus) }
             return .title(daily.title, tone: tone(for: daily.category), modeSymbol: nil,

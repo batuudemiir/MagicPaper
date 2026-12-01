@@ -97,6 +97,37 @@ final class PublisherKitTests: XCTestCase {
                                     publicKey: signer.publicKeyBase64))
     }
 
+    func testWeeklyPicksAreSignedAndRejectUnknownStories() throws {
+        let repo = Repo(root: temp)
+        let publisher = Publisher(repo: repo)
+        let signer = Signer(key: .init())
+        let id = UUID()
+        let catalog = temp.appendingPathComponent("MagicPaper/Screens/Gunluk/Model/classics_catalog.json")
+        try FileManager.default.createDirectory(at: catalog.deletingLastPathComponent(), withIntermediateDirectories: true)
+        try JSONSerialization.data(withJSONObject: ["tales": [["id": id.uuidString]], "series": []])
+            .write(to: catalog)
+
+        let source = temp.appendingPathComponent("Content/DailyFeed/weekly-picks.json")
+        let picks = FeedWeeklyPicks(startsAt: "2026-12-07T09:00:00+03:00",
+                                    endsAt: "2026-12-14T09:00:00+03:00", ids: [id])
+        try JSONEncoder().encode(picks).write(to: source)
+        let first = try publisher.publishFeed(signer: signer, package: .none, today: "2026-12-06", first: true)
+        let bytes = try Data(contentsOf: repo.feed)
+        XCTAssertEqual(first.weeklyPicks, picks)
+        XCTAssertEqual(try JSONDecoder().decode(FeedFile.self, from: bytes).weeklyPicks, picks)
+        XCTAssertTrue(Signer.verify(try Data(contentsOf: repo.signature), for: bytes, publicKey: signer.publicKeyBase64))
+
+        let invalid = FeedWeeklyPicks(startsAt: picks.startsAt, endsAt: picks.endsAt, ids: [UUID()])
+        try JSONEncoder().encode(invalid).write(to: source)
+        XCTAssertThrowsError(try publisher.publishFeed(signer: signer, package: .keep, today: "2026-12-07"))
+        XCTAssertEqual(try Data(contentsOf: repo.feed), bytes)
+
+        try FileManager.default.removeItem(at: source)
+        let cleared = try publisher.publishFeed(signer: signer, package: .keep, today: "2026-12-07")
+        XCTAssertNil(cleared.weeklyPicks)
+        XCTAssertEqual(cleared.feedVersion, first.feedVersion + 1)
+    }
+
     func testAMissingPackageIsAnError() throws {
         var publisher = Publisher(repo: Repo(root: temp))
         publisher.log = { _ in }

@@ -90,6 +90,33 @@ final class RecallLineTests: XCTestCase {
         XCTAssertEqual(try line(story.recallLineID, in: catalog).tier, .placeAgain)
     }
 
+    func testVerifiedEarlierDiscoveryAddsOneShortReference() throws {
+        let catalog = try catalog()
+        let plain = try compose(intent(), in: catalog)
+        let setting = plain.content.setting.id
+        let companion = plain.content.companion.id
+        let earlier = try XCTUnwrap(catalog.objects.first { $0.id != plain.content.discovery.id })
+        let history = RecallHistory(discoveries: [
+            .init(blueprintID: plain.blueprintID, settingID: setting,
+                  companionID: companion, discoveryID: earlier.id)
+        ])
+        let story = try compose(intent(recall: history), in: catalog)
+        XCTAssertEqual(try line(story.recallLineID, in: catalog).tier, .discoveryAgain)
+        XCTAssertEqual(story.pages[0].variantIDs.filter { $0 == story.recallLineID }.count, 1)
+        XCTAssertEqual(story.pages.dropFirst().map(\.text), plain.pages.dropFirst().map(\.text))
+    }
+
+    func testRemovedDiscoveryDoesNotAddReference() throws {
+        let catalog = try catalog()
+        let plain = try compose(intent(), in: catalog)
+        let history = RecallHistory(discoveries: [
+            .init(blueprintID: plain.blueprintID, settingID: plain.content.setting.id,
+                  companionID: plain.content.companion.id, discoveryID: "removed-discovery")
+        ])
+        let story = try compose(intent(recall: history), in: catalog)
+        XCTAssertEqual(story.fingerprint, plain.fingerprint)
+    }
+
     // MARK: - Where it goes
 
     /// Page 1, its own paragraph, clean, its id last among the page's lines.

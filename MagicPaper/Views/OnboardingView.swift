@@ -20,7 +20,7 @@ struct OnboardingView: View {
     @State private var band: AgeBand = AgeBandResolver.bands[1]
     @FocusState private var nameFocused: Bool
 
-    private var storyFirst: Bool { MPRemoteFlags.value(.storyBeforeAccount, default: false) }
+    private var storyFirst: Bool { MPFeatures.storyBeforeAccount }
 
     var body: some View {
         ScrollView(showsIndicators: false) {

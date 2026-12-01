@@ -78,11 +78,29 @@ public struct EpisodeContext: Sendable, Hashable {
     /// Lines the earlier episodes already used. A preference, not a rule:
     /// where every line of a page has been used, one is used again.
     public let avoiding: Set<ContentID>
+    public let previousDiscovery: CatalogObject?
+    let plotLine: PlotLine?
 
-    public init(number: Int, keepsake: CatalogObject, avoiding: Set<ContentID> = []) {
+    struct PlotLine: Sendable, Hashable {
+        let id: ContentID
+        let text: String
+    }
+
+    public init(
+        number: Int, keepsake: CatalogObject, avoiding: Set<ContentID> = [],
+        previousDiscovery: CatalogObject? = nil
+    ) {
+        self.init(number: number, keepsake: keepsake, avoiding: avoiding,
+                  previousDiscovery: previousDiscovery, plotLine: nil)
+    }
+
+    init(number: Int, keepsake: CatalogObject, avoiding: Set<ContentID>,
+         previousDiscovery: CatalogObject?, plotLine: PlotLine?) {
         self.number = number
         self.keepsake = keepsake
         self.avoiding = avoiding
+        self.previousDiscovery = previousDiscovery
+        self.plotLine = plotLine
     }
 }
 
@@ -128,8 +146,13 @@ public struct OfflineStoryComposer: Sendable {
         var failure: Error?
         for blueprint in candidates {
             do {
-                return try compose(
+                let draft = try compose(
                     blueprint: blueprint, catalog: catalog, intent: intent, idea: idea)
+                if let defect = StoryDraftQuality.defect(
+                    in: draft, blueprint: blueprint, intent: intent, catalog: catalog) {
+                    throw OfflineSelectionError.draftQuality(blueprint: blueprint.id, reason: defect)
+                }
+                return draft
             } catch {
                 if failure == nil { failure = error }
                 continue
@@ -358,19 +381,33 @@ public struct OfflineStoryComposer: Sendable {
                 page: last.pageNumber)
         }
 
-        // E3: hatırlama, içerik bağlandıktan sonra ve yalnızca bağımsız
-        // masalda. Seed'e girmiyor; satır kimliği ilk sayfanın `variantIDs`'ine
+        // Hatırlama içerik bağlandıktan sonra yazılır. Seri bölümü yalnızca
+        // planındaki önceki keşfe döner. Satır kimliği ilk sayfanın `variantIDs`'ine
         // girdiği için parmak izine yalnızca satır varken giriyor. Nakaratlı
         // sayfa atlanır: nakarat sayfanın sonunda kalmalı.
         var recallLineID: ContentID?
-        if episode == nil, intent.occasion == nil, let history = intent.recall,
+        let standaloneHistory = episode == nil && intent.occasion == nil ? intent.recall : nil
+        let previousDiscovery = episode?.previousDiscovery.flatMap { object in
+            object.id != content.discovery.id && (intent.safety?.admits(object) ?? true) ? object : nil
+        }
+        if standaloneHistory != nil || previousDiscovery != nil,
            let first = pages.first, first.refrain == nil,
            let recall = RecallComposer.line(
-               history: history, content: content, catalog: catalog, band: blueprint.ageRange,
-               slots: slots, recent: recentVariants, seed: storySeed) {
+               history: standaloneHistory ?? RecallHistory(), content: content, catalog: catalog,
+               band: blueprint.ageRange, slots: slots,
+               recent: episode.map { [$0.avoiding] } ?? recentVariants, seed: storySeed,
+               safety: intent.safety, previousEpisodeDiscovery: previousDiscovery) {
             let authored = catalog.recallLines.first { $0.id == recall.id }?.text ?? recall.text
             pages[0] = first.appendingRecall(id: recall.id, text: recall.text, authoredText: authored)
             recallLineID = recall.id
+        }
+
+        if let line = episode?.plotLine {
+            guard let index = pages.indices.dropLast().last(where: { pages[$0].refrain == nil }) else {
+                throw OfflineSelectionError.noVariantSatisfying(
+                    constraint: "a page for the series plot link", beat: .revisit, page: 1)
+            }
+            pages[index] = pages[index].appendingRecall(id: line.id, text: line.text)
         }
 
         let title = titles.compose(

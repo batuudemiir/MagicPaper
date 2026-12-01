@@ -16,6 +16,9 @@ enum StoryTalkPrompts {
         let key = story.id.uuidString.utf8.reduce(0) { ($0 &* 31 &+ Int($1)) & 0xFFFF }
         let first = key % pool.count
         let second = (first + 1 + key % (pool.count - 1)) % pool.count
+        if let word = story.pages.lazy.compactMap({ $0.words?.first }).first {
+            return ["Masalda “\(word.term)” sözcüğü geçti. Bu sözcük sana neyi hatırlatıyor?", pool[first]]
+        }
         return [pool[first], pool[second]]
     }
 

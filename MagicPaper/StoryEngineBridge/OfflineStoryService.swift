@@ -394,6 +394,7 @@ final class OfflineStoryService {
         interests: [String] = [],
         recent: [StoryOrigin] = [],
         usage: [StoryUsage] = [],
+        readingInterests: Set<String> = [],
         recentTitles: Set<String> = [],
         recall: RecallHistory? = nil,
         occasion: OccasionRequest? = nil
@@ -427,6 +428,12 @@ final class OfflineStoryService {
                     variantIDs: lines)
             }
         let learned = UsageLearner.profile(from: usage, catalog: catalog)
+        let completed = usage.filter { $0.completions > 0 }.map(\.blueprintID)
+        let linkedInterests = ChildInterests.offered(Array(readingInterests), from: interestChoices())
+        let recentDrafts = (seed == nil ? recent : []).prefix(SelectionScoring.historyWindow).filter {
+            $0.seriesEpisode == nil && $0.familyCharacterID == family?.id.uuidString
+                && $0.occasionID == occasion?.kind.rawValue && $0.variantIDs?.isEmpty == false
+        }
         let seeds = seed.map { [$0] }
             ?? (0..<Self.cleanDraftAttempts).map { _ in UUID().uuidString }
 
@@ -442,6 +449,8 @@ final class OfflineStoryService {
                 subOption: subOption,
                 family: familyCast,
                 interests: wanted,
+                readingInterests: Set(linkedInterests.map { InterestTag($0) }),
+                completedBlueprints: completed,
                 recent: Array(history),
                 usage: learned,
                 safety: currentSafety,
@@ -453,6 +462,10 @@ final class OfflineStoryService {
             do {
                 composed = try composer.compose(catalog: catalog, intent: intent)
             } catch let error as OfflineSelectionError {
+                if case .draftQuality = error {
+                    defects.append(error.explanation)
+                    continue
+                }
                 // The full account goes to the log; the caller shows one sentence.
                 throw Failure.noStoryForChoices(detail: error.explanation)
             } catch {
@@ -461,10 +474,22 @@ final class OfflineStoryService {
 
             // The gate between the engine and a child. Nothing that failed
             // `isClean` is returned, whatever else is true of it.
-            if composed.isClean {
-                return (composed, seed, catalog.version, resolved.contentSource)
+            guard composed.isClean else {
+                defects.append(Self.defectReport(composed))
+                continue
             }
-            defects.append(Self.defectReport(composed))
+            let lines = composed.pages.flatMap { $0.variantIDs.map(\.rawValue) }
+            if recentDrafts.contains(where: { origin in
+                origin.blueprintID == composed.blueprintID.rawValue
+                    && origin.settingID == composed.content.setting.id.rawValue
+                    && origin.companionID == composed.content.companion.id.rawValue
+                    && origin.discoveryID == composed.content.discovery.id.rawValue
+                    && origin.variantIDs == lines
+            }) {
+                defects.append("Yakın geçmişte aynı anlatım kullanıldı")
+                continue
+            }
+            return (composed, seed, catalog.version, resolved.contentSource)
         }
         throw Failure.defectiveDraft(detail: defects.joined(separator: " | "))
     }
@@ -486,6 +511,7 @@ final class OfflineStoryService {
             interests: context.interests,
             recent: context.recent,
             usage: context.usage,
+            readingInterests: context.readingInterests,
             recentTitles: context.recentTitles,
             recall: context.recall,
             occasion: context.occasion

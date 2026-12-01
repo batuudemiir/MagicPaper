@@ -10,7 +10,7 @@
   "variants": [
     {
       "id": "td_s_01",
-      "text": "{{child.name}} yapabileceği her şeyi yaptı. Su getirdi, gölgeye çekti, yanından ayrılmadı. Ne yaptığını tam bilmiyordu ama elinden geleni yaptı.",
+      "text": "{{child.name}} aceleyle dokunmak yerine bir adım geri çekildi. Yanından geçenlere dikkatli olmalarını söyledi. Biraz uzakta durup nelerin değiştiğini gözledi.",
       "requiredSlots": [
         "child.name"
       ],

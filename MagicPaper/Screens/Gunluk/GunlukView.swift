@@ -110,7 +110,7 @@ struct GunlukView: View {
     private static let top = "gunluk-top"
 
     private var titleBar: some View {
-        MPKidTabHeader(title: "Masallar") {
+        MPKidTabHeader(title: "Masallar", eyebrow: "Yeni masallar keşfet") {
             MPCircleButton(systemImage: "magnifyingglass", accessibilityLabel: "Masal ara") {
                 app.router.masallarPath.append(.search)
             }
@@ -150,18 +150,19 @@ struct GunlukView: View {
 
     /// Vitrinin slaytları; seçki bunları tekrarlamaz.
     private var slides: [ClassicHeaderSlide] {
-        library.headerSlides(isBedtime: isBedtime)
+        library.headerSlides(isBedtime: isBedtime, includesResume: false)
     }
 
-    @ViewBuilder
     private var weeklySection: some View {
         let shown = Set(slides.map(\.tale.id))
-        let picks = library.weeklyPicks.filter { !shown.contains($0.id) }
-        if !picks.isEmpty {
-            GunlukSection(title: "Bu haftanın seçkisi", subtitle: "Editörün bu hafta için seçtikleri") {
-                GunlukRow {
-                    ForEach(picks) { item in
-                        ClassicShelfCard(item: item, width: Self.coverWidth, height: Self.coverHeight) { open(item) }
+        return TimelineView(.periodic(from: .now, by: 60)) { _ in
+            let picks = library.weeklyPicks.filter { !shown.contains($0.id) }
+            if !picks.isEmpty {
+                GunlukSection(title: "Bu haftanın seçkisi", subtitle: "Editörün bu hafta için seçtikleri") {
+                    GunlukRow {
+                        ForEach(picks) { item in
+                            ClassicShelfCard(item: item, width: Self.coverWidth, height: Self.coverHeight) { open(item) }
+                        }
                     }
                 }
             }

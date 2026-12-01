@@ -26,9 +26,10 @@ enum MPTonightSource {
     static func visibleStories(settings: MPSettingsStore? = nil,
                                library: StoryGenerationManager? = nil,
                                profiles: ProfileManager? = nil) -> [Story] {
-        let profile = (profiles ?? .shared).currentProfile
+        let profiles = profiles ?? .shared
+        guard let profile = profiles.currentProfile else { return [] }
         return MPStoryGate.visible((library ?? .shared).stories)
-            .filter { $0.belongs(to: profile) }
+            .filter { $0.isSolelyOwned(by: profile, among: profiles.profiles) }
     }
 
     static func current(settings: MPSettingsStore? = nil,
@@ -38,15 +39,73 @@ enum MPTonightSource {
         let streak = streak ?? .shared
         let dailyManager = dailyManager ?? .shared
         let stories = visibleStories(settings: settings)
-        let unfinished = MPContinueReading.pick(from: stories)
+        let personal = MPContinueReading.pick(from: stories)
+        let classics = ClassicsLibrary.shared
+        let catalog = classics.progress.inProgress(limit: .max).lazy.compactMap { id, entry -> MPTonight.ResumeCandidate? in
+            let title: String
+            let source: MPTonight.BookSource
+            if let tale = classics.tale(id) {
+                guard classics.canRecommend(tale) else { return nil }
+                title = tale.title
+                source = .catalog
+            } else if let original = dailyManager.dailyStories.first(where: { $0.id == id }),
+                      classics.canRecommend(original) {
+                title = original.title
+                source = .original
+            } else {
+                return nil
+            }
+            return .init(book: .init(source: source, storyID: id, title: title, page: entry.page + 1,
+                                     pageCount: entry.pageCount, progress: entry.fraction),
+                         lastReadAt: entry.openedAt)
+        }.first
+        let personalCandidate = personal.map {
+            MPTonight.ResumeCandidate(book: resume(for: $0), lastReadAt: $0.lastReadAt)
+        }
+        let unreadPersonal = stories.first {
+            $0.isReadable && !$0.pages.isEmpty && $0.lastReadPage == nil && $0.lastReadAt == nil
+        }
         let daily = dailyManager.todaysPick
+        let recommendedOriginal = ([daily].compactMap { $0 } + dailyManager.dailyStories).first {
+            classics.canRecommend($0) && classics.progress.entry($0.id)?.wasOpened != true
+        }
+        let recommendation: MPTonight.Daily?
+        if let unreadPersonal {
+            recommendation = personalRecommendation(unreadPersonal)
+        } else if let original = recommendedOriginal {
+            recommendation = .init(title: original.title, minutes: original.readingTime,
+                                   storyID: original.id, source: .original)
+        } else if let tale = classics.unopenedRecommendation() {
+            recommendation = .init(title: tale.title, minutes: tale.minutes, storyID: tale.id, source: .catalog)
+        } else if let favorite = finishedFavorite(in: stories) {
+            recommendation = personalRecommendation(favorite, reread: true)
+        } else if let tale = classics.finishedRecommendation {
+            recommendation = .init(title: tale.title, minutes: tale.minutes, storyID: tale.id,
+                                   source: .catalog, isReread: true)
+        } else {
+            recommendation = nil
+        }
         let inputs = MPTonight.Inputs(
             bedtime: settings.bedtime
                 ? .init(hour: settings.bedtimeHour, minute: settings.bedtimeMinute) : nil,
-            resume: unfinished.map(resume(for:)),
+            resume: MPTonight.ResumeCandidate.latest(personalCandidate, catalog),
             readToday: streak.readToday,
-            daily: daily.map { .init(title: $0.title, minutes: $0.readingTime) })
-        return Resolved(inputs: inputs, resumeStory: unfinished, daily: daily)
+            daily: recommendation)
+        return Resolved(inputs: inputs, resumeStory: personal, daily: daily)
+    }
+
+    private static func finishedFavorite(in stories: [Story]) -> Story? {
+        stories.lazy.filter {
+            $0.isReadable && $0.isFinished && MPFavorites.shared.contains($0.id)
+        }.max {
+            let lhs = $0.lastReadAt ?? $0.createdAt
+            let rhs = $1.lastReadAt ?? $1.createdAt
+            return lhs == rhs ? $0.id.uuidString > $1.id.uuidString : lhs < rhs
+        }
+    }
+
+    private static func personalRecommendation(_ story: Story, reread: Bool = false) -> MPTonight.Daily {
+        .init(title: story.title, minutes: story.mpReadingMinutes, storyID: story.id, isReread: reread)
     }
 
     static func resume(for story: Story) -> MPTonight.Resume {
