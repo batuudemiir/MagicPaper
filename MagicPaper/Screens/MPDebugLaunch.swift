@@ -14,6 +14,7 @@ import Foundation
 /// - `mpDemoLibrary`: kitaplığa örnek masallar ve açılmış klasikler (yalnızca
 ///   kitaplık boşsa; kitaplık ekran görüntüleri için, 20 Ekim).
 /// - `mpOpenPaywall`: açılışta abonelik ekranını açar (CI ekran görüntüleri, 18 Kasım).
+/// - `mpDemoAge`: örnek çocuğun yaşı (varsayılan 6; okul öncesi yol için 5, 27 Kasım).
 enum MPDebugLaunch {
     private static var defaults: UserDefaults { .standard }
 
@@ -41,7 +42,8 @@ enum MPDebugLaunch {
         guard isDemo else { return }
         let profiles = ProfileManager.shared
         if profiles.profiles.isEmpty {
-            profiles.createProfile(name: "İrem", age: 6, profileType: .child)
+            let age = defaults.integer(forKey: "mpDemoAge")
+            profiles.createProfile(name: "İrem", age: age > 0 ? age : 6, profileType: .child)
         }
         profiles.hasCompletedOnboarding = true
         AccountService.shared.deferredSignIn = true
