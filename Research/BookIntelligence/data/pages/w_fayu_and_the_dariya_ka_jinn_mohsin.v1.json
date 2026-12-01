@@ -1,0 +1,1329 @@
+{
+  "work_id": "w_fayu_and_the_dariya_ka_jinn_mohsin",
+  "analysis_version": "1",
+  "edition_id": "e_manual_sw_fayu_jinn",
+  "page_boundary_source": "publisher_layout",
+  "text_stored": true,
+  "pages": [
+    {
+      "page": 1,
+      "spread": false,
+      "text": "Nakhuda Mohalla. Manki, Karnataka.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 4,
+        "sentences": 2,
+        "mean_sentence_words": 2,
+        "longest_sentence": 2,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": null,
+      "emotion": null,
+      "emotion_intensity": null,
+      "characters": [],
+      "location": null,
+      "action": null,
+      "change": null,
+      "question_created": null,
+      "page_turn_mechanism": [],
+      "page_turn_strength": null,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "a village yard; the boy stands on a stool reaching into a tree while his grandmother sits with a long hooked pole; a dog, a cat and a basket of vegetables"
+        ],
+        "only_in_image": null,
+        "functions": []
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [],
+      "label": null
+    },
+    {
+      "page": 2,
+      "spread": false,
+      "text": "Thanks, Daadi!\nAha, you have collected so many ingredients, Fayu.\nWhat are you planning for dinner?",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 16,
+        "sentences": 3,
+        "mean_sentence_words": 5.33,
+        "longest_sentence": 8,
+        "dialogue_ratio": 0.0,
+        "questions": 1,
+        "exclamations": 1,
+        "direct_address": 2,
+        "sound_words": 0
+      },
+      "beat": null,
+      "emotion": null,
+      "emotion_intensity": null,
+      "characters": [],
+      "location": null,
+      "action": null,
+      "change": null,
+      "question_created": null,
+      "page_turn_mechanism": [],
+      "page_turn_strength": null,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "the grandmother hooks pods down from the tree for him; she looks at his full vegetable basket"
+        ],
+        "only_in_image": null,
+        "functions": []
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [],
+      "label": null
+    },
+    {
+      "page": 3,
+      "spread": false,
+      "text": "Daadi, these are the ingredients for the BEST machchhi ka saalan ever.\nTangy, spicy, silky smooth—the most lip-smacking dish in the whole wide world!\nWah! That already sounds deli-\nBUT. Areyre... we don't have any fish!",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 36,
+        "sentences": 5,
+        "mean_sentence_words": 7.2,
+        "longest_sentence": 12,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 3,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": null,
+      "emotion": null,
+      "emotion_intensity": null,
+      "characters": [],
+      "location": null,
+      "action": null,
+      "change": null,
+      "question_created": null,
+      "page_turn_mechanism": [],
+      "page_turn_strength": null,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "the boy imagines a glowing plate of fish curry; the grandmother's face falls"
+        ],
+        "only_in_image": null,
+        "functions": []
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [],
+      "label": null
+    },
+    {
+      "page": 4,
+      "spread": false,
+      "text": "I'm off to catch FISH!\nKukkumani! Guard the house.\nWatch out for the Dariya ka Jinn!\nAnd be back before maghrib.\nAWOOO",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 22,
+        "sentences": 6,
+        "mean_sentence_words": 3.67,
+        "longest_sentence": 7,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 3,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": null,
+      "emotion": null,
+      "emotion_intensity": null,
+      "characters": [],
+      "location": null,
+      "action": null,
+      "change": null,
+      "question_created": null,
+      "page_turn_mechanism": [],
+      "page_turn_strength": null,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "the boy runs off with an oar, the cat following; the dog howls at home"
+        ],
+        "only_in_image": null,
+        "functions": []
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [],
+      "label": null
+    },
+    {
+      "page": 5,
+      "spread": false,
+      "text": "Here we are, Baabu.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 4,
+        "sentences": 1,
+        "mean_sentence_words": 4,
+        "longest_sentence": 4,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": null,
+      "emotion": null,
+      "emotion_intensity": null,
+      "characters": [],
+      "location": null,
+      "action": null,
+      "change": null,
+      "question_created": null,
+      "page_turn_mechanism": [],
+      "page_turn_strength": null,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "small panels of the boy and the cat crossing a stream and passing cows; he drags a wooden boat to the water"
+        ],
+        "only_in_image": null,
+        "functions": []
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [],
+      "label": null
+    },
+    {
+      "page": 6,
+      "spread": false,
+      "text": "",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 0,
+        "sentences": 0,
+        "mean_sentence_words": 0,
+        "longest_sentence": 0,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": null,
+      "emotion": null,
+      "emotion_intensity": null,
+      "characters": [],
+      "location": null,
+      "action": null,
+      "change": null,
+      "question_created": null,
+      "page_turn_mechanism": [],
+      "page_turn_strength": null,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "the boy rows out alone on the open sea, humming, the cat in the boat"
+        ],
+        "only_in_image": null,
+        "functions": []
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [],
+      "label": null
+    },
+    {
+      "page": 7,
+      "spread": false,
+      "text": "Would you look at that?\nNO FISH.\nShould we just go back and make boring tomato saalan?\nYou know, I REALLY wish you could talk.\nStrange... What's tha—\nFSHHH",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 29,
+        "sentences": 6,
+        "mean_sentence_words": 4.83,
+        "longest_sentence": 10,
+        "dialogue_ratio": 0.0,
+        "questions": 2,
+        "exclamations": 0,
+        "direct_address": 3,
+        "sound_words": 0
+      },
+      "beat": null,
+      "emotion": null,
+      "emotion_intensity": null,
+      "characters": [],
+      "location": null,
+      "action": null,
+      "change": null,
+      "question_created": null,
+      "page_turn_mechanism": [],
+      "page_turn_strength": null,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "the net comes up empty; the cat eyes a fish skeleton; something surfaces near the boat"
+        ],
+        "only_in_image": null,
+        "functions": []
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [],
+      "label": null
+    },
+    {
+      "page": 8,
+      "spread": false,
+      "text": "FSHHH",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 1,
+        "sentences": 1,
+        "mean_sentence_words": 1,
+        "longest_sentence": 1,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": null,
+      "emotion": null,
+      "emotion_intensity": null,
+      "characters": [],
+      "location": null,
+      "action": null,
+      "change": null,
+      "question_created": null,
+      "page_turn_mechanism": [],
+      "page_turn_strength": null,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "a huge wave lifts the boat; boy and cat are thrown into the air"
+        ],
+        "only_in_image": null,
+        "functions": []
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [],
+      "label": null
+    },
+    {
+      "page": 9,
+      "spread": false,
+      "text": "HAH!",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 1,
+        "sentences": 1,
+        "mean_sentence_words": 1,
+        "longest_sentence": 1,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 1,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": null,
+      "emotion": null,
+      "emotion_intensity": null,
+      "characters": [],
+      "location": null,
+      "action": null,
+      "change": null,
+      "question_created": null,
+      "page_turn_mechanism": [],
+      "page_turn_strength": null,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "boy and cat tumble underwater; he surfaces gasping and a green clawed hand reaches over the side of the boat"
+        ],
+        "only_in_image": null,
+        "functions": []
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [],
+      "label": null
+    },
+    {
+      "page": 10,
+      "spread": false,
+      "text": "Hello, little boy.\nPREPARE TO BE DEVOURED!",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 7,
+        "sentences": 2,
+        "mean_sentence_words": 3.5,
+        "longest_sentence": 4,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 1,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": null,
+      "emotion": null,
+      "emotion_intensity": null,
+      "characters": [],
+      "location": null,
+      "action": null,
+      "change": null,
+      "question_created": null,
+      "page_turn_mechanism": [],
+      "page_turn_strength": null,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "a giant green jinn with a curling purple moustache towers over the boy in the boat"
+        ],
+        "only_in_image": null,
+        "functions": []
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [],
+      "label": null
+    },
+    {
+      "page": 11,
+      "spread": false,
+      "text": "Before you eat me, you should know...\nyou're making a HUGE mistake.\nMistake? What kind of mistake?\nIf you eat me, you'll miss out on the BEST fish curry in the whole world,\nno, galaxy, no, the universe, no... the ENTIRE REALM!\nPRRR\nPRRR\nPRRR",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 45,
+        "sentences": 5,
+        "mean_sentence_words": 9,
+        "longest_sentence": 25,
+        "dialogue_ratio": 0.0,
+        "questions": 2,
+        "exclamations": 1,
+        "direct_address": 5,
+        "sound_words": 0
+      },
+      "beat": null,
+      "emotion": null,
+      "emotion_intensity": null,
+      "characters": [],
+      "location": null,
+      "action": null,
+      "change": null,
+      "question_created": null,
+      "page_turn_mechanism": [],
+      "page_turn_strength": null,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "the boy talks fast with a raised finger; the cat sits on the jinn's shoulder, purring"
+        ],
+        "only_in_image": null,
+        "functions": []
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [],
+      "label": null
+    },
+    {
+      "page": 12,
+      "spread": false,
+      "text": "Just try one bite of my curry.\nIf you don't like it, you can eat me.\nI promise.\nDeal?\nDEAL.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 20,
+        "sentences": 5,
+        "mean_sentence_words": 4,
+        "longest_sentence": 9,
+        "dialogue_ratio": 0.0,
+        "questions": 1,
+        "exclamations": 0,
+        "direct_address": 2,
+        "sound_words": 0
+      },
+      "beat": null,
+      "emotion": null,
+      "emotion_intensity": null,
+      "characters": [],
+      "location": null,
+      "action": null,
+      "change": null,
+      "question_created": null,
+      "page_turn_mechanism": [],
+      "page_turn_strength": null,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "the boy's hand and the jinn's green hand shake on it"
+        ],
+        "only_in_image": null,
+        "functions": []
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [],
+      "label": null
+    },
+    {
+      "page": 13,
+      "spread": false,
+      "text": "Let's go FISHING!",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 3,
+        "sentences": 1,
+        "mean_sentence_words": 3,
+        "longest_sentence": 3,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 1,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": null,
+      "emotion": null,
+      "emotion_intensity": null,
+      "characters": [],
+      "location": null,
+      "action": null,
+      "change": null,
+      "question_created": null,
+      "page_turn_mechanism": [],
+      "page_turn_strength": null,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "the jinn sits in the boat with the boy and the cat; the boy throws the net"
+        ],
+        "only_in_image": null,
+        "functions": []
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [],
+      "label": null
+    },
+    {
+      "page": 14,
+      "spread": false,
+      "text": "Looks like we make a good fishing team.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 8,
+        "sentences": 1,
+        "mean_sentence_words": 8,
+        "longest_sentence": 8,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": null,
+      "emotion": null,
+      "emotion_intensity": null,
+      "characters": [],
+      "location": null,
+      "action": null,
+      "change": null,
+      "question_created": null,
+      "page_turn_mechanism": [],
+      "page_turn_strength": null,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "the jinn hauls up a net bursting with fish"
+        ],
+        "only_in_image": null,
+        "functions": []
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [],
+      "label": null
+    },
+    {
+      "page": 15,
+      "spread": false,
+      "text": "We better hurry.\nIt's getting dark.\nDaadi must be worried.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 10,
+        "sentences": 3,
+        "mean_sentence_words": 3.33,
+        "longest_sentence": 4,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": null,
+      "emotion": null,
+      "emotion_intensity": null,
+      "characters": [],
+      "location": null,
+      "action": null,
+      "change": null,
+      "question_created": null,
+      "page_turn_mechanism": [],
+      "page_turn_strength": null,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "the boat rows home over dark blue waves, the jinn riding along"
+        ],
+        "only_in_image": null,
+        "functions": []
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [],
+      "label": null
+    },
+    {
+      "page": 16,
+      "spread": false,
+      "text": "FAAYUU!\nI was so worried!\nIt's pitch dark outside.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 9,
+        "sentences": 3,
+        "mean_sentence_words": 3,
+        "longest_sentence": 4,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 2,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": null,
+      "emotion": null,
+      "emotion_intensity": null,
+      "characters": [],
+      "location": null,
+      "action": null,
+      "change": null,
+      "question_created": null,
+      "page_turn_mechanism": [],
+      "page_turn_strength": null,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "the grandmother at the lit doorway; the jinn stands behind the boy"
+        ],
+        "only_in_image": null,
+        "functions": []
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [],
+      "label": null
+    },
+    {
+      "page": 17,
+      "spread": false,
+      "text": "You managed to fish so much!\nBahut achhe!\nHuh? How did she not see you?\nGrown-ups can't see me.\nI'm invisible to them.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 23,
+        "sentences": 6,
+        "mean_sentence_words": 3.83,
+        "longest_sentence": 6,
+        "dialogue_ratio": 0.0,
+        "questions": 2,
+        "exclamations": 2,
+        "direct_address": 2,
+        "sound_words": 0
+      },
+      "beat": null,
+      "emotion": null,
+      "emotion_intensity": null,
+      "characters": [],
+      "location": null,
+      "action": null,
+      "change": null,
+      "question_created": null,
+      "page_turn_mechanism": [],
+      "page_turn_strength": null,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "the grandmother admires the basket of fish; the dog and the cat can see the jinn"
+        ],
+        "only_in_image": null,
+        "functions": []
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [],
+      "label": null
+    },
+    {
+      "page": 18,
+      "spread": false,
+      "text": "You must be tired after all that fishing.\nLook what I got.\nNAARIAL PAANI!\nGRRR",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 15,
+        "sentences": 4,
+        "mean_sentence_words": 3.75,
+        "longest_sentence": 8,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 1,
+        "direct_address": 1,
+        "sound_words": 0
+      },
+      "beat": null,
+      "emotion": null,
+      "emotion_intensity": null,
+      "characters": [],
+      "location": null,
+      "action": null,
+      "change": null,
+      "question_created": null,
+      "page_turn_mechanism": [],
+      "page_turn_strength": null,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "the grandmother offers a coconut; the jinn drools over it; the dog growls at the jinn"
+        ],
+        "only_in_image": null,
+        "functions": []
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [],
+      "label": null
+    },
+    {
+      "page": 19,
+      "spread": false,
+      "text": "What's going on with you, Kukku Beta?\nLet go of my sari.\nRRRR",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 13,
+        "sentences": 3,
+        "mean_sentence_words": 4.33,
+        "longest_sentence": 7,
+        "dialogue_ratio": 0.0,
+        "questions": 1,
+        "exclamations": 0,
+        "direct_address": 1,
+        "sound_words": 0
+      },
+      "beat": null,
+      "emotion": null,
+      "emotion_intensity": null,
+      "characters": [],
+      "location": null,
+      "action": null,
+      "change": null,
+      "question_created": null,
+      "page_turn_mechanism": [],
+      "page_turn_strength": null,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "the jinn sneaks up and snatches the coconut while the dog tugs the grandmother's sari"
+        ],
+        "only_in_image": null,
+        "functions": []
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [],
+      "label": null
+    },
+    {
+      "page": 20,
+      "spread": false,
+      "text": "BURP\nHIC\nDone? So fast?\nOffo! You must have been really thirsty.\nBOW",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 13,
+        "sentences": 5,
+        "mean_sentence_words": 2.6,
+        "longest_sentence": 6,
+        "dialogue_ratio": 0.0,
+        "questions": 2,
+        "exclamations": 1,
+        "direct_address": 1,
+        "sound_words": 0
+      },
+      "beat": null,
+      "emotion": null,
+      "emotion_intensity": null,
+      "characters": [],
+      "location": null,
+      "action": null,
+      "change": null,
+      "question_created": null,
+      "page_turn_mechanism": [],
+      "page_turn_strength": null,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "the jinn floats behind the boy, hiccuping after drinking it all; the grandmother thinks the boy drank it"
+        ],
+        "only_in_image": null,
+        "functions": []
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [],
+      "label": null
+    },
+    {
+      "page": 21,
+      "spread": false,
+      "text": "Uhhmm... Daadi, I'll scale the fish so you can get chopping.\nSure, beta.\nThis better be worth the wait...\nOr I'll have YOU for dessert!",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 25,
+        "sentences": 5,
+        "mean_sentence_words": 5,
+        "longest_sentence": 10,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 1,
+        "direct_address": 2,
+        "sound_words": 0
+      },
+      "beat": null,
+      "emotion": null,
+      "emotion_intensity": null,
+      "characters": [],
+      "location": null,
+      "action": null,
+      "change": null,
+      "question_created": null,
+      "page_turn_mechanism": [],
+      "page_turn_strength": null,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "the jinn looms impatiently in the kitchen while the cooking starts"
+        ],
+        "only_in_image": null,
+        "functions": []
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [],
+      "label": null
+    },
+    {
+      "page": 22,
+      "spread": false,
+      "text": "THOK\nTHOK\nSNIFF\nWHEEEE\nFSSS\nWe're going to let the curry simmer for a while.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 15,
+        "sentences": 1,
+        "mean_sentence_words": 15,
+        "longest_sentence": 15,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 1
+      },
+      "beat": null,
+      "emotion": null,
+      "emotion_intensity": null,
+      "characters": [],
+      "location": null,
+      "action": null,
+      "change": null,
+      "question_created": null,
+      "page_turn_mechanism": [],
+      "page_turn_strength": null,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "onions, chillies and fish fly from the chopping board into a big pot; the dog sniffs"
+        ],
+        "only_in_image": null,
+        "functions": []
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [],
+      "label": null
+    },
+    {
+      "page": 23,
+      "spread": false,
+      "text": "In that case, let me go pray. It's almost time for Isha. I'll join you for dinner later.\nCan't wait to try your special machchhi ka saalan.\nslurp\nlick\nAt last! Time to try that curry you've been gloating about.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 40,
+        "sentences": 5,
+        "mean_sentence_words": 8,
+        "longest_sentence": 13,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 1,
+        "direct_address": 3,
+        "sound_words": 0
+      },
+      "beat": null,
+      "emotion": null,
+      "emotion_intensity": null,
+      "characters": [],
+      "location": null,
+      "action": null,
+      "change": null,
+      "question_created": null,
+      "page_turn_mechanism": [],
+      "page_turn_strength": null,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "the grandmother leaves; the jinn sits at the table; the boy brings a plate"
+        ],
+        "only_in_image": null,
+        "functions": []
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [],
+      "label": null
+    },
+    {
+      "page": 24,
+      "spread": false,
+      "text": "Here you go, my friend.\nSNIFF\nSNIFF\nCHEW\nCHEW",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 9,
+        "sentences": 2,
+        "mean_sentence_words": 4.5,
+        "longest_sentence": 5,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 1,
+        "sound_words": 0
+      },
+      "beat": null,
+      "emotion": null,
+      "emotion_intensity": null,
+      "characters": [],
+      "location": null,
+      "action": null,
+      "change": null,
+      "question_created": null,
+      "page_turn_mechanism": [],
+      "page_turn_strength": null,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "the jinn sniffs the plate and takes a first bite"
+        ],
+        "only_in_image": null,
+        "functions": []
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [],
+      "label": null
+    },
+    {
+      "page": 25,
+      "spread": false,
+      "text": "",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 0,
+        "sentences": 0,
+        "mean_sentence_words": 0,
+        "longest_sentence": 0,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": null,
+      "emotion": null,
+      "emotion_intensity": null,
+      "characters": [],
+      "location": null,
+      "action": null,
+      "change": null,
+      "question_created": null,
+      "page_turn_mechanism": [],
+      "page_turn_strength": null,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "the jinn freezes with wide eyes in a burst of light; the boy watches nervously"
+        ],
+        "only_in_image": null,
+        "functions": []
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [],
+      "label": null
+    },
+    {
+      "page": 26,
+      "spread": false,
+      "text": "MUNCH\nMUNCH\nMUNCH\nMUNCH",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 4,
+        "sentences": 1,
+        "mean_sentence_words": 4,
+        "longest_sentence": 4,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": null,
+      "emotion": null,
+      "emotion_intensity": null,
+      "characters": [],
+      "location": null,
+      "action": null,
+      "change": null,
+      "question_created": null,
+      "page_turn_mechanism": [],
+      "page_turn_strength": null,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "the jinn wolfs the curry with both hands"
+        ],
+        "only_in_image": null,
+        "functions": []
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [],
+      "label": null
+    },
+    {
+      "page": 27,
+      "spread": false,
+      "text": "You were right!\nThis is delicious!\nMy tongue is doing a breakdance!\nMy tummy just did a cartwheel!\nThis is spicy-sparkly-spectacular!\nI feel so—\nALIVE",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 25,
+        "sentences": 6,
+        "mean_sentence_words": 4.17,
+        "longest_sentence": 6,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 5,
+        "direct_address": 1,
+        "sound_words": 0
+      },
+      "beat": null,
+      "emotion": null,
+      "emotion_intensity": null,
+      "characters": [],
+      "location": null,
+      "action": null,
+      "change": null,
+      "question_created": null,
+      "page_turn_mechanism": [],
+      "page_turn_strength": null,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "the jinn dances round the kitchen; the boy laughs"
+        ],
+        "only_in_image": null,
+        "functions": []
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [],
+      "label": null
+    },
+    {
+      "page": 28,
+      "spread": false,
+      "text": "Thank you.\nI could never eat you now.\nNever have I tasted a curry SO divine.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 16,
+        "sentences": 3,
+        "mean_sentence_words": 5.33,
+        "longest_sentence": 8,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 2,
+        "sound_words": 0
+      },
+      "beat": null,
+      "emotion": null,
+      "emotion_intensity": null,
+      "characters": [],
+      "location": null,
+      "action": null,
+      "change": null,
+      "question_created": null,
+      "page_turn_mechanism": [],
+      "page_turn_strength": null,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "the jinn glows and rises; the cat's fur lights up"
+        ],
+        "only_in_image": null,
+        "functions": []
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [],
+      "label": null
+    },
+    {
+      "page": 29,
+      "spread": false,
+      "text": "The world needs your cooking!\nGoodbye, Fayu",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 7,
+        "sentences": 2,
+        "mean_sentence_words": 3.5,
+        "longest_sentence": 5,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 1,
+        "direct_address": 1,
+        "sound_words": 0
+      },
+      "beat": null,
+      "emotion": null,
+      "emotion_intensity": null,
+      "characters": [],
+      "location": null,
+      "action": null,
+      "change": null,
+      "question_created": null,
+      "page_turn_mechanism": [],
+      "page_turn_strength": null,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "the jinn shakes the boy's hand and leaves as a spout of water; a single fish drops in the light"
+        ],
+        "only_in_image": null,
+        "functions": []
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [],
+      "label": null
+    },
+    {
+      "page": 30,
+      "spread": false,
+      "text": "UFF! That smells like the best machchhi ka saalan.\nMMMM",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 10,
+        "sentences": 3,
+        "mean_sentence_words": 3.33,
+        "longest_sentence": 8,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 1,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": null,
+      "emotion": null,
+      "emotion_intensity": null,
+      "characters": [],
+      "location": null,
+      "action": null,
+      "change": null,
+      "question_created": null,
+      "page_turn_mechanism": [],
+      "page_turn_strength": null,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "the grandmother returns, tastes the curry and feeds the boy at the table"
+        ],
+        "only_in_image": null,
+        "functions": []
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [],
+      "label": null
+    },
+    {
+      "page": 31,
+      "spread": false,
+      "text": "Muah! Good night, my little chef.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 6,
+        "sentences": 2,
+        "mean_sentence_words": 3,
+        "longest_sentence": 5,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 1,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": null,
+      "emotion": null,
+      "emotion_intensity": null,
+      "characters": [],
+      "location": null,
+      "action": null,
+      "change": null,
+      "question_created": null,
+      "page_turn_mechanism": [],
+      "page_turn_strength": null,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "the grandmother washes up; she kisses the boy good night"
+        ],
+        "only_in_image": null,
+        "functions": []
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [],
+      "label": null
+    },
+    {
+      "page": 32,
+      "spread": false,
+      "text": "You know, Baabu, I wonder if the Jinn grants wishes.\nI'm so sleepy... Good night, my dear Baabu.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 18,
+        "sentences": 3,
+        "mean_sentence_words": 6,
+        "longest_sentence": 10,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 1,
+        "sound_words": 0
+      },
+      "beat": null,
+      "emotion": null,
+      "emotion_intensity": null,
+      "characters": [],
+      "location": null,
+      "action": null,
+      "change": null,
+      "question_created": null,
+      "page_turn_mechanism": [],
+      "page_turn_strength": null,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "the boy yawns in bed; the cat curls on the pillow"
+        ],
+        "only_in_image": null,
+        "functions": []
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [],
+      "label": null
+    },
+    {
+      "page": 33,
+      "spread": false,
+      "text": "SWEET DREAMS",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 2,
+        "sentences": 1,
+        "mean_sentence_words": 2,
+        "longest_sentence": 2,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": null,
+      "emotion": null,
+      "emotion_intensity": null,
+      "characters": [],
+      "location": null,
+      "action": null,
+      "change": null,
+      "question_created": null,
+      "page_turn_mechanism": [],
+      "page_turn_strength": null,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "seen from above, the sleeping boy; the speech bubble comes from the cat, which glows — only the picture shows that the cat now talks, the wish from page 7"
+        ],
+        "only_in_image": null,
+        "functions": []
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [],
+      "label": null
+    }
+  ]
+}

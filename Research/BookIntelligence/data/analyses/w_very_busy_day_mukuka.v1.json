@@ -1,0 +1,310 @@
+{
+  "work_id": "w_very_busy_day_mukuka",
+  "analysis_version": "1",
+  "edition_id": "e_bookdash_a_very_busy_day",
+  "status": "complete",
+  "analyst": "book-research",
+  "analyzed_at": "2026-11-24T05:07:54Z",
+  "completeness": "full",
+  "summary_paraphrase": "A small girl tells of a busy day in town with her mother. They queue for a minibus, watch traffic, gaze up at buildings, go in and out of shops, watch Mama try on shoes, hear greetings in several languages, picnic in the park, fill a trolley with food, and Mama lets her choose a toy. They ride home with their bags, and in the quiet house she takes out the special gift chosen just for her.",
+  "beats": [
+    {
+      "beat": "SETUP",
+      "start_page": 1,
+      "end_page": 1,
+      "intensity": 2,
+      "function": "a busy day announced, leaving home"
+    },
+    {
+      "beat": "DISCOVERY",
+      "start_page": 2,
+      "end_page": 9,
+      "intensity": 2,
+      "function": "a list of city sights and errands, each spread a set of opposites"
+    },
+    {
+      "beat": "DESIRE",
+      "start_page": 10,
+      "end_page": 10,
+      "intensity": 3,
+      "function": "Mama lets her choose a toy"
+    },
+    {
+      "beat": "ENDING",
+      "start_page": 11,
+      "end_page": 11,
+      "intensity": 2,
+      "function": "taxi home, the day summed up"
+    },
+    {
+      "beat": "EMOTIONAL_PAYOFF",
+      "start_page": 12,
+      "end_page": 12,
+      "intensity": 3,
+      "function": "home in the quiet house, the special gift taken out"
+    }
+  ],
+  "beat_positions": {
+    "SETUP": 0.0,
+    "DISCOVERY": 0.091,
+    "DESIRE": 0.818,
+    "ENDING": 0.909,
+    "EMOTIONAL_PAYOFF": 1.0
+  },
+  "characters": [
+    {
+      "id": "girl",
+      "name": "unnamed girl (narrator)",
+      "role": "protagonist",
+      "age": "about 4-5 (picture)",
+      "personality": "observant, content",
+      "desire": "to see everything in town",
+      "fear": null,
+      "goal": "none stated",
+      "problem": "none",
+      "strengths": "notices and sorts what she sees",
+      "change": "none inner; from setting out to home with a gift",
+      "relation_to_protagonist": "self",
+      "humor_source": null,
+      "tension_source": null
+    },
+    {
+      "id": "mama",
+      "name": "Mama",
+      "role": "family_member",
+      "personality": "brisk, generous",
+      "desire": "to get the errands done",
+      "relation_to_protagonist": "mother",
+      "strengths": "organises the day, lets the child choose",
+      "humor_source": "tries on shoes with relish (picture)",
+      "tension_source": null
+    },
+    {
+      "id": "teddy",
+      "name": "teddy bear",
+      "role": "companion",
+      "relation_to_protagonist": "toy carried on her back all day (picture only)",
+      "humor_source": "has its own juice at the picnic",
+      "tension_source": null
+    }
+  ],
+  "protagonist_agency": 2,
+  "emotional_curve": [
+    2,
+    2,
+    2,
+    3,
+    2,
+    2,
+    3,
+    1,
+    2,
+    3,
+    2,
+    3
+  ],
+  "humor_notes": "Very little humour in the text; small picture gags (Mama pleased in tall boots, ice skates among the shoes, the teddy with its own drink). (INFERRED)",
+  "repetition": [
+    {
+      "type": "structure",
+      "description": "most spreads name a category and then list it as pairs of opposites (old and young, fast and slow, tall and short, red and green)",
+      "pages": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        9,
+        10
+      ],
+      "functions": [
+        "rhythm",
+        "participation"
+      ],
+      "effective": true,
+      "why": "a concept-book rhythm a 3-4 listener can predict and join; it also turns a shopping list into a game of sorting"
+    },
+    {
+      "type": "callback",
+      "description": "the ride home lists what was bought on the way (clothes, shoes, food, treats)",
+      "pages": [
+        11
+      ],
+      "functions": [
+        "memory"
+      ],
+      "effective": true,
+      "why": "the day is summed up before the quiet close"
+    },
+    {
+      "type": "phrase",
+      "description": "'Mama and I' opens two spreads",
+      "pages": [
+        1,
+        5
+      ],
+      "functions": [
+        "comfort"
+      ],
+      "effective": null,
+      "why": "too infrequent to work as a refrain"
+    }
+  ],
+  "visual_storytelling": {
+    "available": true,
+    "notes": [
+      "In crowd scenes (pages 2 and 7) everyone is drawn in grey and only the girl and Mama are in colour. (OBSERVED)",
+      "Text sits in a rough-edged coloured disc on the right of most spreads, the colour cycling orange, blue, green; the wordless park and the final home spread break this. (OBSERVED)",
+      "Page 4 looks straight up at the buildings from the child's own point of view. (OBSERVED)",
+      "The teddy bear rides along on every spread where the girl appears and gets its own drink at the picnic; the text never mentions it. (OBSERVED)",
+      "The special gift is never shown; a pattern endpaper of the toys and shoes follows the last page. (OBSERVED)",
+      "The cover shows the girl flying horizontally behind her rushing mother, a joke about 'busy' that the calmer interior never repeats. (OBSERVED)"
+    ]
+  },
+  "strengths": [
+    "a day frame (leave home, return to a quiet house) that a young child can follow without a plot",
+    "pairs of opposites give each spread a sayable rhythm and a sorting game",
+    "one wordless rest spread in the middle of the day",
+    "a single small choice handed to the child (choose a toy) paid off on the last page"
+  ],
+  "weaknesses": [
+    "no problem, no change: an itinerary rather than a story",
+    "the protagonist mostly watches; her one act (choosing) happens off the page",
+    "much of the day is buying things"
+  ],
+  "anti_patterns": [
+    {
+      "id": "unclear_stakes",
+      "pages": [
+        2,
+        9
+      ],
+      "note": "nothing is at stake across eight spreads of sightseeing"
+    },
+    {
+      "id": "passive_protagonist",
+      "pages": [
+        2,
+        9
+      ],
+      "note": "the narrator observes; Mama acts"
+    },
+    {
+      "id": "boring_repetition",
+      "pages": [
+        5,
+        9
+      ],
+      "note": "the opposites list is repeated without variation across many spreads"
+    }
+  ],
+  "child_appeal_heuristic": {
+    "label": "Research heuristic — not validated",
+    "scores": {
+      "curiosity": 2,
+      "humor": 2,
+      "participation": 3,
+      "emotional_identification": 3,
+      "surprise": 2,
+      "character_warmth": 3,
+      "agency": 2,
+      "visual_novelty": 4,
+      "predictability_balance": 3,
+      "resolution_satisfaction": 3
+    },
+    "rationale": "Scores are the analyst's reading of the pages, not observations of children."
+  },
+  "content_flags": [],
+  "age_suitability": {
+    "magicpaper": "suitable",
+    "notes": "An everyday shopping day in town with Mama; nothing frightening, no conflict. The highest moments (looking up at the buildings, choosing a toy, the gift at home) are research intensity 3 of 5, about 1-2 on the engine's 0-3 scale. Shopping and buying are the activity of the book; a MagicPaper adaptation would keep the looking and choosing, not the buying. The ending holds an unshown gift, which works as a curiosity hook and does not suit a bedtime last page (m004)."
+  },
+  "metrics": {
+    "computed_by": "cli",
+    "pages": 12,
+    "total_words": 211,
+    "words_per_page": {
+      "min": 0,
+      "median": 19.5,
+      "max": 25
+    },
+    "mean_sentence_words": 8.12,
+    "longest_sentence": 19,
+    "type_token_ratio": 0.507,
+    "dialogue_ratio": 0.0,
+    "questions": 0,
+    "questions_per_page": 0.0,
+    "direct_address": 0,
+    "sound_words": 0,
+    "lexicon_note": "direct_address and sound_words are lexicon counts: a floor, not a measure. direct_address counts second-person words anywhere, dialogue included — it is not narrator-to-reader address",
+    "repetition": {
+      "repeated_phrases": {
+        "lots of things": 2,
+        "mama and i": 2
+      },
+      "refrains": {},
+      "top_sentence_openers": {
+        "mama": 4,
+        "today": 2,
+        "there": 2,
+        "bags": 2,
+        "we": 1
+      },
+      "end_rhyme_pairs": 0,
+      "end_rhyme_note": "heuristic: consecutive lines sharing a final two letters"
+    }
+  },
+  "_template_help": {
+    "beats": "[{beat, start_page, end_page, intensity 0-5, function}] — research beats from vocab",
+    "characters": "[{id, name, role, age, personality, desire, fear, goal, problem, strengths, weakness, change, relation_to_protagonist, humor_source, tension_source}]",
+    "repetition": "[{type, description, pages, functions[], effective: true|false|null, why}]",
+    "anti_patterns": "[{id, pages, note}]",
+    "child_appeal_heuristic": "scores 1-5 per appeal dimension; label is set by the CLI"
+  },
+  "craft": {
+    "causal_chain": [
+      {
+        "cause": "Mama has errands in town",
+        "effect": "mother and daughter take the minibus into the city",
+        "pages": [
+          1,
+          3
+        ],
+        "driver": "adult"
+      },
+      {
+        "cause": "a day of shops and sights",
+        "effect": "the trolley and bags fill up",
+        "pages": [
+          5,
+          9
+        ],
+        "driver": "adult"
+      },
+      {
+        "cause": "Mama offers a choice",
+        "effect": "the girl chooses a toy (off the page)",
+        "pages": [
+          10
+        ],
+        "driver": "protagonist"
+      },
+      {
+        "cause": "home again",
+        "effect": "she takes out the gift she chose",
+        "pages": [
+          12
+        ],
+        "driver": "protagonist"
+      }
+    ],
+    "ending": {
+      "type": "return_home",
+      "answers": "what the busy day held, ending in the quiet house with her own gift",
+      "last_page_move": "a quiet room and a box being opened, its contents left unseen",
+      "returns_to_opening": true,
+      "pages_after_resolution": 0
+    },
+    "writer_note": "A list-like day out can be given a small spine by planting one choice for the child late in the day and paying it off at home. In a MagicPaper tale the child should make the choice on the page and say why; the pairs-of-opposites rhythm (fast and slow, big and small) carries text-only reading well. For bedtime, keep the 'home, quiet house' close but name the gift, so the last page settles instead of asking a new question."
+  }
+}

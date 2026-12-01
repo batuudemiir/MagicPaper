@@ -1,0 +1,614 @@
+{
+  "work_id": "w_circles_latimer",
+  "analysis_version": "1",
+  "edition_id": "e_bookdash_circles",
+  "page_boundary_source": "publisher_layout",
+  "text_stored": true,
+  "pages": [
+    {
+      "page": 1,
+      "spread": false,
+      "text": "On a cliff there lived a young vulture with\nhis mother.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 11,
+        "sentences": 1,
+        "mean_sentence_words": 11,
+        "longest_sentence": 11,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "SETUP",
+      "emotion": "calm",
+      "emotion_intensity": 1,
+      "characters": [
+        "young_vulture",
+        "mother"
+      ],
+      "location": "cliff nest",
+      "action": "mother and son stand on the nest",
+      "change": "A young vulture and his mother are introduced on their cliff.",
+      "question_created": null,
+      "page_turn_mechanism": [
+        "none"
+      ],
+      "page_turn_strength": 1,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "the mother and the young vulture stand on a twig nest on a brown cliff ledge"
+        ],
+        "only_in_image": "The young vulture is drawn as small, unfledged-looking and close to his mother at the nest; the cliff is the home the book returns to.",
+        "functions": [
+          "environment",
+          "quiet_page"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 2,
+      "spread": false,
+      "text": "When he was old enough to fly, his mother\ntook him high into the air and they circled\ntogether, watching the ground below.\n“I want to show you something beautiful,”\nshe told her son.\nThey saw an old\ngemsbok staggering\nthrough the heat. “Look\nthere. That gemsbok\nwon’t last long.”",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 50,
+        "sentences": 5,
+        "mean_sentence_words": 10,
+        "longest_sentence": 23,
+        "dialogue_ratio": 0.28,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 1,
+        "sound_words": 0
+      },
+      "beat": "HOOK",
+      "emotion": "curiosity",
+      "emotion_intensity": 2,
+      "characters": [
+        "young_vulture",
+        "mother",
+        "gemsbok"
+      ],
+      "location": "sky over the desert",
+      "action": "they circle high and spot a weak old gemsbok",
+      "change": "The mother promises to show him something beautiful and points at an old buck that will not live long.",
+      "question_created": "What is the beautiful thing, and what will happen to the old buck?",
+      "page_turn_mechanism": [
+        "question",
+        "anticipation"
+      ],
+      "page_turn_strength": 3,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "left, the two vultures fly past the cliff; right, a thin gemsbok walks across a pale desert under two circling birds"
+        ],
+        "only_in_image": "Two small vultures circle above the gemsbok on the right page, echoing the title shape.",
+        "functions": [
+          "scale",
+          "motif"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 3,
+      "spread": false,
+      "text": "The two vultures flew down. “This isn’t\nbeautiful,” said the young vulture to his\nmother. “This is horrible!”\nSure enough, the buck collapsed\nright there and died.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 27,
+        "sentences": 4,
+        "mean_sentence_words": 6.75,
+        "longest_sentence": 10,
+        "dialogue_ratio": 0.222,
+        "questions": 0,
+        "exclamations": 1,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "PROBLEM",
+      "emotion": "sadness",
+      "emotion_intensity": 4,
+      "characters": [
+        "young_vulture",
+        "mother",
+        "gemsbok"
+      ],
+      "location": "desert floor",
+      "action": "the buck collapses and dies; the son protests",
+      "change": "The buck dies and the young vulture says this is horrible, not beautiful.",
+      "question_created": "How can a death be beautiful?",
+      "page_turn_mechanism": [
+        "emotional_curiosity"
+      ],
+      "page_turn_strength": 3,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "the gemsbok lies on its side on the sand, tongue out; the two vultures stand nearby"
+        ],
+        "only_in_image": "The dead gemsbok is drawn large across the spread with its tongue out; the two vultures stand at a distance.",
+        "functions": [
+          "mood",
+          "scale"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 4,
+      "spread": false,
+      "text": "“I know,” said his mother. “Death is very\ndifficult, and very sad. But it is also\nbeautiful.”\n“No ways,” said the young vulture. “Yuck.”\n“Just wait,” she said. “We will come back\nhere soon and you will see.”",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 38,
+        "sentences": 7,
+        "mean_sentence_words": 5.43,
+        "longest_sentence": 10,
+        "dialogue_ratio": 0.763,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 1,
+        "sound_words": 0
+      },
+      "beat": "COMPLICATION",
+      "emotion": "frustration",
+      "emotion_intensity": 3,
+      "characters": [
+        "young_vulture",
+        "mother"
+      ],
+      "location": "desert floor, close-up",
+      "action": "the mother names death as sad and also beautiful; the son refuses; she says to wait",
+      "change": "The disagreement is set: he rejects her view, she promises he will see if they come back.",
+      "question_created": "What will they find when they come back?",
+      "page_turn_mechanism": [
+        "anticipation",
+        "question"
+      ],
+      "page_turn_strength": 4,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "close-up of the two vulture heads; the young one has his beak open with tongue out, the mother looks back calmly"
+        ],
+        "only_in_image": "The son's open beak and stuck-out tongue show disgust; the mother looks back calm.",
+        "functions": [
+          "expression"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [
+        "character_behavior"
+      ],
+      "repetition": [],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 5,
+      "spread": false,
+      "text": "The next week, they visited the dead buck.\nIts skeleton was clean and white, and tiny\nplants had started to grow between\nthe bones.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 24,
+        "sentences": 2,
+        "mean_sentence_words": 12,
+        "longest_sentence": 16,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "DISCOVERY",
+      "emotion": "curiosity",
+      "emotion_intensity": 2,
+      "characters": [
+        "young_vulture",
+        "mother"
+      ],
+      "location": "desert floor, the bones",
+      "action": "a week later they find a clean skeleton with sprouts",
+      "change": "The body has become clean bones and tiny plants are starting.",
+      "question_created": "What will grow next?",
+      "page_turn_mechanism": [
+        "transformation",
+        "pattern_continuation"
+      ],
+      "page_turn_strength": 3,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "the white skeleton with long horns on the sand, small green sprouts around it; the vultures watch from a rock"
+        ],
+        "only_in_image": "A dotted trail of small tracks leads to and from the skeleton; the vultures watch from a rock rather than eating.",
+        "functions": [
+          "extends_text",
+          "environment"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [
+        "structure"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 6,
+      "spread": false,
+      "text": "The week after that, the shoots had\ngrown tall and blossomed. A butterfly\nsipped at the flowers and a songololo\nrested in their shade.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 24,
+        "sentences": 2,
+        "mean_sentence_words": 12,
+        "longest_sentence": 13,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "ESCALATION",
+      "emotion": "wonder",
+      "emotion_intensity": 3,
+      "characters": [
+        "young_vulture",
+        "mother"
+      ],
+      "location": "desert floor, the bones",
+      "action": "flowers bloom, a butterfly and a millipede arrive",
+      "change": "The sprouts have flowered and the first small animals use them.",
+      "question_created": null,
+      "page_turn_mechanism": [
+        "transformation",
+        "pattern_continuation"
+      ],
+      "page_turn_strength": 3,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "flowering plants through the ribs, a blue butterfly and a red millipede; the two vulture heads in the foreground"
+        ],
+        "only_in_image": "The young vulture's head in the foreground now looks on with wide eyes rather than disgust.",
+        "functions": [
+          "expression",
+          "extends_text"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [
+        "structure"
+      ],
+      "label": "INFERRED"
+    },
+    {
+      "page": 7,
+      "spread": false,
+      "text": "A week later, a pair of weavers was picking\nthe leaves to build a nest. Bees were\ncollecting pollen from the blossoms. And a\nspider had made her home\nbetween the buck’s horns.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 33,
+        "sentences": 3,
+        "mean_sentence_words": 11,
+        "longest_sentence": 15,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "ESCALATION",
+      "emotion": "wonder",
+      "emotion_intensity": 3,
+      "characters": [
+        "young_vulture",
+        "mother"
+      ],
+      "location": "desert floor, the bones",
+      "action": "weavers take leaves, bees take pollen, a spider builds between the horns",
+      "change": "More creatures make a living from the plants on the bones.",
+      "question_created": null,
+      "page_turn_mechanism": [
+        "transformation",
+        "pattern_continuation"
+      ],
+      "page_turn_strength": 3,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "taller plants over the skeleton with two weavers, bees, butterfly and a web between the horns; vultures on the rock"
+        ],
+        "only_in_image": "The plants now hide most of the skeleton; the vultures watch from the same rock as on the earlier visit.",
+        "functions": [
+          "extends_text",
+          "motif"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [
+        "structure",
+        "cumulative"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 8,
+      "spread": false,
+      "text": "And the week after that, they saw a young\ngemsbok nibbling the tasty shoots.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 14,
+        "sentences": 1,
+        "mean_sentence_words": 14,
+        "longest_sentence": 14,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "CLIMAX",
+      "emotion": "wonder",
+      "emotion_intensity": 4,
+      "characters": [
+        "young_vulture",
+        "mother",
+        "young_gemsbok"
+      ],
+      "location": "desert floor, the bones",
+      "action": "a young gemsbok eats the shoots",
+      "change": "A new young buck feeds where the old one died, closing the circle.",
+      "question_created": "Has the young vulture changed his mind?",
+      "page_turn_mechanism": [
+        "reveal",
+        "transformation"
+      ],
+      "page_turn_strength": 4,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "a thick patch of plants hides the bones; a young gemsbok's head eats at the right edge"
+        ],
+        "only_in_image": "Only the head and horns of the young gemsbok show at the page edge; the bones are almost gone under a thick green patch.",
+        "functions": [
+          "reveal",
+          "motif"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [
+        "structure",
+        "cumulative"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 9,
+      "spread": false,
+      "text": "“Well?” said the vulture’s mother. “Look at\nthe life one buck has given. He has given\na spider a home and weavers a nest, fed\nbees and butterflies, sheltered a songololo,\nand helped the next generation of buck\ngrow strong.”\nThe young vulture smiled.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 44,
+        "sentences": 4,
+        "mean_sentence_words": 11,
+        "longest_sentence": 27,
+        "dialogue_ratio": 0.818,
+        "questions": 1,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "SOLUTION",
+      "emotion": "joy",
+      "emotion_intensity": 3,
+      "characters": [
+        "young_vulture",
+        "mother"
+      ],
+      "location": "desert",
+      "action": "the mother lists what the buck gave; the son smiles",
+      "change": "The young vulture accepts her view; the disagreement is resolved.",
+      "question_created": null,
+      "page_turn_mechanism": [
+        "none"
+      ],
+      "page_turn_strength": 1,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "the two vultures face each other; round vignettes show the spider, butterfly and bee, millipede, weaver nest and the young gemsbok grazing"
+        ],
+        "only_in_image": "Round vignettes recap each creature from the visits, so the listener can name them before the mother does.",
+        "functions": [
+          "repeats_text",
+          "expression"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [
+        "callback"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 10,
+      "spread": false,
+      "text": "The two of them flew back to their nest\nhigh up on the cliff.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 14,
+        "sentences": 1,
+        "mean_sentence_words": 14,
+        "longest_sentence": 14,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "ENDING",
+      "emotion": "calm",
+      "emotion_intensity": 2,
+      "characters": [
+        "young_vulture",
+        "mother"
+      ],
+      "location": "flight to the cliff nest",
+      "action": "they fly home",
+      "change": "They return to the nest where the book began.",
+      "question_created": null,
+      "page_turn_mechanism": [
+        "none"
+      ],
+      "page_turn_strength": 1,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "the mother lands on the nest, the young vulture flies in behind her"
+        ],
+        "only_in_image": "The young vulture flies behind his mother, now drawn flying strongly on his own.",
+        "functions": [
+          "quiet_page",
+          "motif"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [
+        "callback"
+      ],
+      "label": "INFERRED"
+    },
+    {
+      "page": 11,
+      "spread": false,
+      "text": "“It is not just our bodies we leave behind\nwhen we die,” said the mother vulture. “We\nalso leave our lessons and our love and our\nmemories.”",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 27,
+        "sentences": 2,
+        "mean_sentence_words": 13.5,
+        "longest_sentence": 16,
+        "dialogue_ratio": 0.852,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "EMOTIONAL_PAYOFF",
+      "emotion": "love",
+      "emotion_intensity": 3,
+      "characters": [
+        "young_vulture",
+        "mother"
+      ],
+      "location": "cliff nest",
+      "action": "the mother says lessons, love and memories are also left behind",
+      "change": "The lesson widens from the buck to people and families.",
+      "question_created": "Where are those things left?",
+      "page_turn_mechanism": [
+        "question"
+      ],
+      "page_turn_strength": 2,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "mother and son stand on the cliff by the nest, facing each other"
+        ],
+        "only_in_image": "Mother and son stand facing each other on the ledge, as on the opening spread.",
+        "functions": [
+          "quiet_page",
+          "motif"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [
+        "callback"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 12,
+      "spread": false,
+      "text": "“Where do we leave\nall those things?”\nasked the little\nvulture.\n“We leave them in our children and in our\nfamily and friends. You are already my\ngreen patch on earth, Little Vulture. And\nyou will be, forever.”",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 38,
+        "sentences": 4,
+        "mean_sentence_words": 9.5,
+        "longest_sentence": 12,
+        "dialogue_ratio": 0.895,
+        "questions": 1,
+        "exclamations": 0,
+        "direct_address": 2,
+        "sound_words": 0
+      },
+      "beat": "EMOTIONAL_PAYOFF",
+      "emotion": "love",
+      "emotion_intensity": 3,
+      "characters": [
+        "young_vulture",
+        "mother"
+      ],
+      "location": "cliff edge above the desert",
+      "action": "the son asks where; the mother says in children, family and friends, and that he is her green patch",
+      "change": "The lesson is turned onto the son himself: he is what she will leave.",
+      "question_created": null,
+      "page_turn_mechanism": [
+        "none"
+      ],
+      "page_turn_strength": 1,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "wide view, the two vultures small on the cliff edge above a desert dotted with many small green patches"
+        ],
+        "only_in_image": "A wide view shows the desert dotted with many small green patches, each implying an earlier life; the two birds are tiny on the cliff.",
+        "functions": [
+          "extends_text",
+          "scale",
+          "motif"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [
+        "callback"
+      ],
+      "label": "OBSERVED"
+    }
+  ]
+}

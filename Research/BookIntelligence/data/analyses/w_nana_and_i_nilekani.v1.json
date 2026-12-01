@@ -1,0 +1,276 @@
+{
+  "work_id": "w_nana_and_i_nilekani",
+  "analysis_version": "1",
+  "edition_id": "e_manual_sw_nana_and_i",
+  "status": "complete",
+  "analyst": "book-research",
+  "analyzed_at": "2026-11-24T05:14:21Z",
+  "completeness": "full",
+  "summary_paraphrase": "In rhyming couplets a small boy lists what he cannot do and what his grandfather cannot do, from shelves and food to gadgets, bikes and glasses, each mirroring the other; then he names the one thing they enjoy together: being read to, and he falls asleep on his grandfather's chest.",
+  "beats": [
+    {
+      "beat": "HOOK",
+      "start_page": 1,
+      "end_page": 1,
+      "intensity": 2,
+      "function": "many things we can't do"
+    },
+    {
+      "beat": "SETUP",
+      "start_page": 2,
+      "end_page": 11,
+      "intensity": 2,
+      "function": "paired cannots"
+    },
+    {
+      "beat": "TURN",
+      "start_page": 12,
+      "end_page": 12,
+      "intensity": 3,
+      "function": "the glasses swap"
+    },
+    {
+      "beat": "SOLUTION",
+      "start_page": 13,
+      "end_page": 13,
+      "intensity": 3,
+      "function": "one thing together"
+    },
+    {
+      "beat": "ENDING",
+      "start_page": 14,
+      "end_page": 14,
+      "intensity": 2,
+      "function": "reading; sleep"
+    }
+  ],
+  "beat_positions": {
+    "HOOK": 0.0,
+    "SETUP": 0.077,
+    "TURN": 0.846,
+    "SOLUTION": 0.923,
+    "ENDING": 1.0
+  },
+  "characters": [
+    {
+      "id": "boy",
+      "name": "the narrator",
+      "role": "protagonist",
+      "age": "about 5",
+      "personality": "cheerful, honest",
+      "desire": "time with Nana",
+      "fear": null,
+      "goal": null,
+      "problem": "too small for some things",
+      "strengths": "notices what each can do",
+      "weakness": "forgets to brush",
+      "change": "none: a list that ends in togetherness",
+      "relation_to_protagonist": "self",
+      "humor_source": "mirrored limits",
+      "tension_source": "none"
+    },
+    {
+      "id": "nana",
+      "name": "Nana",
+      "role": "family_member",
+      "age": "grandfather",
+      "personality": "game, a little creaky",
+      "desire": "to share",
+      "fear": null,
+      "goal": null,
+      "problem": "ageing body",
+      "strengths": "reads a lot",
+      "weakness": "forgetful",
+      "change": null,
+      "relation_to_protagonist": "maternal grandfather",
+      "humor_source": "his creaks and lost things",
+      "tension_source": null
+    }
+  ],
+  "protagonist_agency": 2,
+  "emotional_curve": [
+    2,
+    1,
+    2,
+    2,
+    2,
+    1,
+    2,
+    1,
+    1,
+    2,
+    2,
+    3,
+    3,
+    2
+  ],
+  "humor_notes": "Mirror humour: each limit of the child is matched by one of age; the pictures add the help (the boy reaches the low shelf, wears the glasses).",
+  "repetition": [
+    {
+      "type": "structure",
+      "description": "Paired lines: I can't ... / He can't ..., rhymed",
+      "pages": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "functions": [
+        "rhythm",
+        "participation",
+        "humor"
+      ],
+      "effective": true,
+      "why": "a listener can predict the second half and the rhyme"
+    },
+    {
+      "type": "callback",
+      "description": "The opening line about the two of them returns in the turn",
+      "pages": [
+        1,
+        13
+      ],
+      "functions": [
+        "memory",
+        "comfort"
+      ],
+      "effective": true,
+      "why": "closes the list with the promise of the first page"
+    }
+  ],
+  "visual_storytelling": {
+    "available": true,
+    "notes": [
+      "The pictures show what the couplets only imply: the two help each other across each limit.",
+      "A cat appears on most pages as a silent companion.",
+      "The last picture shows the boy asleep: only the picture makes this a bedtime ending.",
+      "Pictures on pages 1-2 had not loaded when read; not described."
+    ]
+  },
+  "strengths": [
+    "a simple paired list that carries a warm relationship",
+    "rhyme and pattern a young child can join",
+    "a soft final page that ends in sleep (picture)"
+  ],
+  "weaknesses": [
+    "no problem or change; agency is low",
+    "a long list for the youngest"
+  ],
+  "anti_patterns": [
+    {
+      "id": "boring_repetition",
+      "pages": [
+        8,
+        9
+      ],
+      "note": "Mid-list couplets add little new."
+    }
+  ],
+  "child_appeal_heuristic": {
+    "label": "Research heuristic — not validated",
+    "rationale": "Scores are the analyst's reading of the pages, not observations of children.",
+    "scores": {
+      "curiosity": 2,
+      "humor": 4,
+      "participation": 4,
+      "emotional_identification": 4,
+      "surprise": 2,
+      "character_warmth": 5,
+      "agency": 2,
+      "visual_novelty": 3,
+      "predictability_balance": 4,
+      "resolution_satisfaction": 4
+    }
+  },
+  "content_flags": [],
+  "age_suitability": {
+    "magicpaper": "suitable",
+    "notes": "A grandparent book with no peril; peak 3 of 5 (p12-13), about 2 on the engine's 0-3 scale. Medicines go missing as a joke; harmless. Ends in sleep in the picture only."
+  },
+  "metrics": {
+    "computed_by": "cli",
+    "pages": 14,
+    "total_words": 193,
+    "words_per_page": {
+      "min": 8,
+      "median": 14.5,
+      "max": 21
+    },
+    "mean_sentence_words": 12.06,
+    "longest_sentence": 19,
+    "type_token_ratio": 0.596,
+    "dialogue_ratio": 0.0,
+    "questions": 0,
+    "questions_per_page": 0.0,
+    "direct_address": 0,
+    "sound_words": 0,
+    "lexicon_note": "direct_address and sound_words are lexicon counts: a floor, not a measure. direct_address counts second-person words anywhere, dialogue included — it is not narrator-to-reader address",
+    "repetition": {
+      "repeated_phrases": {
+        "there are many": 2
+      },
+      "refrains": {},
+      "top_sentence_openers": {
+        "i": 7,
+        "he": 5,
+        "my": 1,
+        "his": 1,
+        "sometimes": 1
+      },
+      "end_rhyme_pairs": 7,
+      "end_rhyme_note": "heuristic: consecutive lines sharing a final two letters"
+    }
+  },
+  "_template_help": {
+    "beats": "[{beat, start_page, end_page, intensity 0-5, function}] — research beats from vocab",
+    "characters": "[{id, name, role, age, personality, desire, fear, goal, problem, strengths, weakness, change, relation_to_protagonist, humor_source, tension_source}]",
+    "repetition": "[{type, description, pages, functions[], effective: true|false|null, why}]",
+    "anti_patterns": "[{id, pages, note}]",
+    "child_appeal_heuristic": "scores 1-5 per appeal dimension; label is set by the CLI"
+  },
+  "craft": {
+    "causal_chain": [
+      {
+        "cause": "the two of them are at opposite ends of life",
+        "effect": "each page pairs something the boy cannot do with something Nana cannot do",
+        "pages": [
+          1,
+          12
+        ],
+        "driver": "nature"
+      },
+      {
+        "cause": "the list reaches its funniest pair (the glasses)",
+        "effect": "the boy names the one thing they do together",
+        "pages": [
+          12,
+          13
+        ],
+        "driver": "protagonist"
+      },
+      {
+        "cause": "Nana reads him a book",
+        "effect": "he falls asleep on his chest",
+        "pages": [
+          14
+        ],
+        "driver": "adult"
+      }
+    ],
+    "ending": {
+      "type": "settling_to_sleep",
+      "answers": "what can the two of them do together",
+      "last_page_move": "grandfather reads; the boy sleeps on him (picture only)",
+      "returns_to_opening": true,
+      "pages_after_resolution": 1
+    },
+    "writer_note": "A list of mirrored limits (I can't, he can't) is a gentle bedtime engine: low stakes, predictable rhyme, and a last pair that turns into the thing they share. In text-only tales, say the sleep in words; the book leaves it to the picture."
+  }
+}

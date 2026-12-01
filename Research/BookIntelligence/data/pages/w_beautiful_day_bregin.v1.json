@@ -1,0 +1,650 @@
+{
+  "work_id": "w_beautiful_day_bregin",
+  "analysis_version": "1",
+  "edition_id": "e_bookdash_a_beautiful_day",
+  "page_boundary_source": "publisher_layout",
+  "text_stored": true,
+  "pages": [
+    {
+      "page": 1,
+      "spread": false,
+      "text": "“What a beautiful day,” says Mom.\n“Wake up Nicholas.”\n“Hello sun,” says Nicholas.\n“Good morning birds.”",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 16,
+        "sentences": 4,
+        "mean_sentence_words": 4,
+        "longest_sentence": 6,
+        "dialogue_ratio": 0.75,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "SETUP",
+      "emotion": "joy",
+      "emotion_intensity": 2,
+      "characters": [
+        "Nicholas",
+        "Mom",
+        "baby sister"
+      ],
+      "location": "Nicholas's bedroom at sunrise",
+      "action": "Mom wakes Nicholas; he greets the sun and birds",
+      "change": "Mom calls the day beautiful and wakes Nicholas, who greets the morning",
+      "question_created": "What will they do with the day?",
+      "page_turn_mechanism": [
+        "anticipation"
+      ],
+      "page_turn_strength": 2,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "The sun is rising in the window above the bed"
+        ],
+        "only_in_image": "The sun is rising in the window above the bed; Nicholas springs up with arms stretched. A baby peeks from Mom's back and a small lizard sits in the corner, neither mentioned.",
+        "functions": [
+          "mood",
+          "extends_text",
+          "environment"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [
+        "structure"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 2,
+      "spread": false,
+      "text": "“It’s a lovely day,” says Dad.\n“Let’s have a picnic by the river.”\n“Can my friend Jacob come?” asks Nicholas.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 20,
+        "sentences": 3,
+        "mean_sentence_words": 6.67,
+        "longest_sentence": 7,
+        "dialogue_ratio": 0.8,
+        "questions": 1,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "DESIRE",
+      "emotion": "anticipation",
+      "emotion_intensity": 2,
+      "characters": [
+        "Nicholas",
+        "Dad"
+      ],
+      "location": "breakfast table at home",
+      "action": "Dad proposes a river picnic; Nicholas asks to bring Jacob",
+      "change": "Dad suggests a picnic by the river and Nicholas asks if his friend Jacob may come",
+      "question_created": "Will Jacob come?",
+      "page_turn_mechanism": [
+        "question"
+      ],
+      "page_turn_strength": 2,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "Through the window Jacob already waves from beside a tree and a winding river, so the picture answers Nicholas's question and previews the picnic place before the text gets there."
+        ],
+        "only_in_image": "Through the window Jacob already waves from beside a tree and a winding river, so the picture answers Nicholas's question and previews the picnic place before the text gets there.",
+        "functions": [
+          "reveal",
+          "extends_text"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [
+        "structure"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 3,
+      "spread": false,
+      "text": "“Don’t forget me. I love picnics!” says Donkey.\n“And me. I want to come too!”\nsays Dog.\n“Follow us,” say the birds.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 22,
+        "sentences": 5,
+        "mean_sentence_words": 4.4,
+        "longest_sentence": 7,
+        "dialogue_ratio": 0.682,
+        "questions": 0,
+        "exclamations": 2,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "SETUP",
+      "emotion": "excitement",
+      "emotion_intensity": 3,
+      "characters": [
+        "Nicholas",
+        "Jacob",
+        "Donkey",
+        "Dog",
+        "birds",
+        "monkey"
+      ],
+      "location": "a dusty path outdoors",
+      "action": "the animals ask to come; the birds lead the way",
+      "change": "Donkey and Dog ask to join and the birds offer to lead, so the party grows",
+      "question_created": "Where will the birds take them?",
+      "page_turn_mechanism": [
+        "anticipation"
+      ],
+      "page_turn_strength": 2,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "Nicholas and Jacob hug"
+        ],
+        "only_in_image": "Nicholas and Jacob hug; a monkey points the way at the right edge, never named in the text.",
+        "functions": [
+          "expression",
+          "extends_text"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [
+        "animal_behavior"
+      ],
+      "repetition": [
+        "cumulative"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 4,
+      "spread": false,
+      "text": "",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 0,
+        "sentences": 0,
+        "mean_sentence_words": 0,
+        "longest_sentence": 0,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "DISCOVERY",
+      "emotion": "joy",
+      "emotion_intensity": 2,
+      "characters": [
+        "Nicholas",
+        "Jacob",
+        "Mom",
+        "baby sister",
+        "Dad",
+        "Donkey",
+        "Dog",
+        "birds"
+      ],
+      "location": "a green hill",
+      "action": "the whole party walks over the hill",
+      "change": "Wordless: everyone sets off together, Dad carrying the basket on his head",
+      "question_created": "What will happen on the way?",
+      "page_turn_mechanism": [
+        "pattern_continuation"
+      ],
+      "page_turn_strength": 1,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "The full procession only exists in the picture: dog, donkey, Jacob in a feathered hat, Nicholas, Mom with the baby on her back, Dad waving with the food basket on his head. It repeats the cover."
+        ],
+        "only_in_image": "The full procession only exists in the picture: dog, donkey, Jacob in a feathered hat, Nicholas, Mom with the baby on her back, Dad waving with the food basket on his head. It repeats the cover.",
+        "functions": [
+          "quiet_page",
+          "environment",
+          "motif"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [
+        "callback"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 5,
+      "spread": false,
+      "text": "“I’ll race you to that tree,” Nicholas says.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 8,
+        "sentences": 1,
+        "mean_sentence_words": 8,
+        "longest_sentence": 8,
+        "dialogue_ratio": 0.75,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 1,
+        "sound_words": 0
+      },
+      "beat": "FIRST_ATTEMPT",
+      "emotion": "excitement",
+      "emotion_intensity": 3,
+      "characters": [
+        "Nicholas",
+        "Dog",
+        "bird"
+      ],
+      "location": "bushes below a hill with a tall tree",
+      "action": "Nicholas challenges someone to race to the tree",
+      "change": "Nicholas points at a far tree and starts a race",
+      "question_created": "Who will win the race?",
+      "page_turn_mechanism": [
+        "question",
+        "anticipation"
+      ],
+      "page_turn_strength": 4,
+      "page_turn_note": "The challenge sits on a full spread with the tree far right; the answer (the donkey won, not Nicholas) waits behind the turn. Real publisher layout.",
+      "illustration": {
+        "available": true,
+        "notes": [
+          "The tree stands far off on the right page, on the edge the reader turns"
+        ],
+        "only_in_image": "The tree stands far off on the right page, on the edge the reader turns; who Nicholas is challenging is not shown.",
+        "functions": [
+          "environment",
+          "scale"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [
+        "structure"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 6,
+      "spread": false,
+      "text": "“I won, I won,” says Donkey.\n“Not fair,” says Nicholas. “You’ve got four legs.”",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 14,
+        "sentences": 3,
+        "mean_sentence_words": 4.67,
+        "longest_sentence": 6,
+        "dialogue_ratio": 0.714,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "COMPLICATION",
+      "emotion": "frustration",
+      "emotion_intensity": 2,
+      "characters": [
+        "Nicholas",
+        "Donkey",
+        "monkey",
+        "birds"
+      ],
+      "location": "under the tree",
+      "action": "Donkey crows that he won; Nicholas, panting, protests",
+      "change": "The donkey wins the race and Nicholas says it is unfair because the donkey has four legs",
+      "question_created": "Will Nicholas get his turn to shine?",
+      "page_turn_mechanism": [
+        "pattern_continuation"
+      ],
+      "page_turn_strength": 2,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "Nicholas is bent double and out of breath while the donkey grins with its tongue out and the monkey watches from a branch"
+        ],
+        "only_in_image": "Nicholas is bent double and out of breath while the donkey grins with its tongue out and the monkey watches from a branch; the comic gap between the boastful donkey and the puffed boy is drawn.",
+        "functions": [
+          "joke",
+          "expression"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [
+        "animal_behavior",
+        "surprise"
+      ],
+      "repetition": [],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 7,
+      "spread": false,
+      "text": "“Look what I can do,”\nsays Nicholas.\n“I bet you can’t do this,” says Jacob.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 15,
+        "sentences": 2,
+        "mean_sentence_words": 7.5,
+        "longest_sentence": 8,
+        "dialogue_ratio": 0.733,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 1,
+        "sound_words": 0
+      },
+      "beat": "ESCALATION",
+      "emotion": "pride",
+      "emotion_intensity": 3,
+      "characters": [
+        "Nicholas",
+        "Jacob",
+        "Dog",
+        "monkey",
+        "baby sister"
+      ],
+      "location": "open ground",
+      "action": "Nicholas does a handstand; Jacob a one-hand cartwheel",
+      "change": "The boys show off tricks to each other, each trying to top the other",
+      "question_created": "Who can do the best trick?",
+      "page_turn_mechanism": [
+        "humor"
+      ],
+      "page_turn_strength": 2,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "Everyone copies: the dog rolls over, the monkey hangs upside down, the baby tries a head-down crawl beside Jacob, whose hat falls off. None of the copying is in the text."
+        ],
+        "only_in_image": "Everyone copies: the dog rolls over, the monkey hangs upside down, the baby tries a head-down crawl beside Jacob, whose hat falls off. None of the copying is in the text.",
+        "functions": [
+          "joke",
+          "extends_text"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [
+        "animal_behavior",
+        "character_behavior"
+      ],
+      "repetition": [
+        "action"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 8,
+      "spread": false,
+      "text": "“Here’s our picnic spot,”\nsays Dad.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 6,
+        "sentences": 1,
+        "mean_sentence_words": 6,
+        "longest_sentence": 6,
+        "dialogue_ratio": 0.667,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "DISCOVERY",
+      "emotion": "wonder",
+      "emotion_intensity": 2,
+      "characters": [
+        "Dad",
+        "Mom",
+        "baby sister"
+      ],
+      "location": "a river bank with reeds and rocks",
+      "action": "Dad shows the picnic spot",
+      "change": "They reach the river and Dad says this is their picnic place",
+      "question_created": "What will they do at the river?",
+      "page_turn_mechanism": [
+        "new_information"
+      ],
+      "page_turn_strength": 2,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "The river is full of small life the text never names: fish jumping, dragonflies, a fish eagle in a tree, a kingfisher on a reed."
+        ],
+        "only_in_image": "The river is full of small life the text never names: fish jumping, dragonflies, a fish eagle in a tree, a kingfisher on a reed.",
+        "functions": [
+          "environment",
+          "mood"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 9,
+      "spread": false,
+      "text": "“Race you to the water!” says Jacob.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 7,
+        "sentences": 1,
+        "mean_sentence_words": 7,
+        "longest_sentence": 7,
+        "dialogue_ratio": 0.714,
+        "questions": 0,
+        "exclamations": 1,
+        "direct_address": 1,
+        "sound_words": 0
+      },
+      "beat": "CLIMAX",
+      "emotion": "excitement",
+      "emotion_intensity": 4,
+      "characters": [
+        "Nicholas",
+        "Jacob",
+        "Donkey",
+        "Dog"
+      ],
+      "location": "in the river",
+      "action": "everyone jumps into the water",
+      "change": "Jacob calls a race to the water and boys, dog and donkey all leap in",
+      "question_created": "What comes after the swim?",
+      "page_turn_mechanism": [
+        "humor"
+      ],
+      "page_turn_strength": 2,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "The donkey splashes in on its back with legs in the air, Nicholas cannonballs, the dog dives from the bank"
+        ],
+        "only_in_image": "The donkey splashes in on its back with legs in the air, Nicholas cannonballs, the dog dives from the bank; the loudest image in the book is carried only by the picture.",
+        "functions": [
+          "energetic_page",
+          "joke",
+          "extends_text"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [
+        "animal_behavior",
+        "physical"
+      ],
+      "repetition": [
+        "structure"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 10,
+      "spread": false,
+      "text": "“Come and eat, boys and girls,” says Mom.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 8,
+        "sentences": 1,
+        "mean_sentence_words": 8,
+        "longest_sentence": 8,
+        "dialogue_ratio": 0.75,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "EMOTIONAL_PAYOFF",
+      "emotion": "belonging",
+      "emotion_intensity": 2,
+      "characters": [
+        "Nicholas",
+        "Jacob",
+        "Mom",
+        "Dad",
+        "baby sister",
+        "Dog",
+        "Donkey"
+      ],
+      "location": "picnic blanket by the river",
+      "action": "everyone eats",
+      "change": "Mom calls everyone to eat and they share the picnic",
+      "question_created": "When will the day end?",
+      "page_turn_mechanism": [
+        "humor"
+      ],
+      "page_turn_strength": 1,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "Picture-only jokes: the donkey is chewing one of Jacob's shoes, the dog walks off with a sandwich, the baby crawls away to sniff a flower."
+        ],
+        "only_in_image": "Picture-only jokes: the donkey is chewing one of Jacob's shoes, the dog walks off with a sandwich, the baby crawls away to sniff a flower.",
+        "functions": [
+          "joke",
+          "extends_text"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [
+        "animal_behavior",
+        "irony_between_text_and_image"
+      ],
+      "repetition": [],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 11,
+      "spread": false,
+      "text": "“Time to go home,” says Mom.\n“Say goodbye to Jacob.”",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 10,
+        "sentences": 2,
+        "mean_sentence_words": 5,
+        "longest_sentence": 6,
+        "dialogue_ratio": 0.8,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "ENDING",
+      "emotion": "calm",
+      "emotion_intensity": 1,
+      "characters": [
+        "Nicholas",
+        "Mom",
+        "baby sister",
+        "Jacob"
+      ],
+      "location": "the hill at sunset, homes in view",
+      "action": "Nicholas waves goodbye to Jacob",
+      "change": "Mom says it is time to go home and Nicholas says goodbye to Jacob",
+      "question_created": null,
+      "page_turn_mechanism": [
+        "anticipation"
+      ],
+      "page_turn_strength": 1,
+      "page_turn_note": "Last words of the book; the turn lands on a wordless night page.",
+      "illustration": {
+        "available": true,
+        "notes": [
+          "The sky has turned pink and violet and the sun is setting behind the hill"
+        ],
+        "only_in_image": "The sky has turned pink and violet and the sun is setting behind the hill; Jacob walks home up a path toward the houses.",
+        "functions": [
+          "mood",
+          "environment"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [
+        "callback"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 12,
+      "spread": false,
+      "text": "",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 0,
+        "sentences": 0,
+        "mean_sentence_words": 0,
+        "longest_sentence": 0,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "ENDING",
+      "emotion": "calm",
+      "emotion_intensity": 0,
+      "characters": [
+        "Nicholas",
+        "Dog",
+        "Donkey"
+      ],
+      "location": "home at night",
+      "action": "Nicholas sleeps holding the dog; Donkey sleeps under a tree",
+      "change": "Wordless: night has come; Nicholas is asleep in bed with the dog and the donkey sleeps outside",
+      "question_created": null,
+      "page_turn_mechanism": [
+        "none"
+      ],
+      "page_turn_strength": 0,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "The whole page is the sleep: stars, Nicholas curled with the dog seen through the same kind of window that framed the sunrise on page 1, the donkey lying under a tree. The book ends with no words at all."
+        ],
+        "only_in_image": "The whole page is the sleep: stars, Nicholas curled with the dog seen through the same kind of window that framed the sunrise on page 1, the donkey lying under a tree. The book ends with no words at all.",
+        "functions": [
+          "quiet_page",
+          "mood",
+          "motif"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [
+        "callback"
+      ],
+      "label": "OBSERVED"
+    }
+  ]
+}

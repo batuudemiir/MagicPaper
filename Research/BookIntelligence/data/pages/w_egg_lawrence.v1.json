@@ -1,0 +1,647 @@
+{
+  "work_id": "w_egg_lawrence",
+  "analysis_version": "1",
+  "edition_id": "e_bookdash_egg",
+  "page_boundary_source": "publisher_layout",
+  "text_stored": true,
+  "pages": [
+    {
+      "page": 1,
+      "spread": false,
+      "text": "Egg",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 1,
+        "sentences": 1,
+        "mean_sentence_words": 1,
+        "longest_sentence": 1,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "HOOK",
+      "emotion": "curiosity",
+      "emotion_intensity": 2,
+      "characters": [
+        "egg",
+        "ladybird"
+      ],
+      "location": "grassy hillside",
+      "action": "a huge speckled egg lies alone on a hill; a tiny ladybird walks toward it",
+      "change": "An egg lies alone; nobody claims it",
+      "question_created": "Whose egg is this?",
+      "page_turn_mechanism": [
+        "question"
+      ],
+      "page_turn_strength": 3,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "the egg is much bigger than the ladybird and fills the right page"
+        ],
+        "only_in_image": "The egg's great size (a clue to whose it is) and the ladybird.",
+        "functions": [
+          "scale",
+          "environment"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 2,
+      "spread": false,
+      "text": "My egg?",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 2,
+        "sentences": 1,
+        "mean_sentence_words": 2,
+        "longest_sentence": 2,
+        "dialogue_ratio": 0.0,
+        "questions": 1,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "DISCOVERY",
+      "emotion": "curiosity",
+      "emotion_intensity": 2,
+      "characters": [
+        "crocodile",
+        "egg",
+        "ladybird"
+      ],
+      "location": "grassy hillside by the egg",
+      "action": "a crocodile leans close to the egg and wonders whether it is hers; a thought bubble shows a baby crocodile hatching from it",
+      "change": "The crocodile wonders if the egg is hers",
+      "question_created": "Is it hers?",
+      "page_turn_mechanism": [
+        "question",
+        "pattern_continuation"
+      ],
+      "page_turn_strength": 4,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "thought bubble of a baby crocodile breaking out of the shell",
+          "the ladybird sits on or beside the egg"
+        ],
+        "only_in_image": "What the crocodile imagines: her own baby hatching; the ladybird watching.",
+        "functions": [
+          "extends_text",
+          "motif"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [
+        "phrase",
+        "predictable_pattern"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 3,
+      "spread": false,
+      "text": "Not my egg.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 3,
+        "sentences": 1,
+        "mean_sentence_words": 3,
+        "longest_sentence": 3,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "ESCALATION",
+      "emotion": "humor",
+      "emotion_intensity": 1,
+      "characters": [
+        "crocodile",
+        "egg",
+        "ladybird"
+      ],
+      "location": "grassy hillside",
+      "action": "the crocodile strolls away over the hill, unbothered, leaving the egg behind",
+      "change": "Not the crocodile's egg; it is left alone again",
+      "question_created": "Who will come next?",
+      "page_turn_mechanism": [
+        "pattern_continuation"
+      ],
+      "page_turn_strength": 3,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "the crocodile walks off cheerfully with nose in the air; the egg stays small at the left edge with the ladybird"
+        ],
+        "only_in_image": "The crocodile's cheerful indifference as she leaves; why she decides it is not hers is never shown.",
+        "functions": [
+          "joke",
+          "repeats_text"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [
+        "animal_behavior",
+        "repetition"
+      ],
+      "repetition": [
+        "phrase",
+        "predictable_pattern"
+      ],
+      "label": "INFERRED"
+    },
+    {
+      "page": 4,
+      "spread": false,
+      "text": "My egg?",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 2,
+        "sentences": 1,
+        "mean_sentence_words": 2,
+        "longest_sentence": 2,
+        "dialogue_ratio": 0.0,
+        "questions": 1,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "ESCALATION",
+      "emotion": "curiosity",
+      "emotion_intensity": 2,
+      "characters": [
+        "tortoise",
+        "egg",
+        "ladybird"
+      ],
+      "location": "grassy hillside by the egg",
+      "action": "a tortoise leans close to the egg and wonders whether it is hers; a thought bubble shows a baby tortoise hatching from it",
+      "change": "The tortoise wonders if the egg is hers",
+      "question_created": "Is it hers?",
+      "page_turn_mechanism": [
+        "question",
+        "pattern_continuation"
+      ],
+      "page_turn_strength": 4,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "thought bubble of a baby tortoise breaking out of the shell",
+          "the ladybird sits on or beside the egg"
+        ],
+        "only_in_image": "What the tortoise imagines: her own baby hatching; the ladybird watching.",
+        "functions": [
+          "extends_text",
+          "motif"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [
+        "phrase",
+        "predictable_pattern"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 5,
+      "spread": false,
+      "text": "Not my egg.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 3,
+        "sentences": 1,
+        "mean_sentence_words": 3,
+        "longest_sentence": 3,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "ESCALATION",
+      "emotion": "humor",
+      "emotion_intensity": 1,
+      "characters": [
+        "tortoise",
+        "egg",
+        "ladybird"
+      ],
+      "location": "grassy hillside",
+      "action": "the tortoise strolls away over the hill, unbothered, leaving the egg behind",
+      "change": "Not the tortoise's egg; it is left alone again",
+      "question_created": "Who will come next?",
+      "page_turn_mechanism": [
+        "pattern_continuation"
+      ],
+      "page_turn_strength": 3,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "the tortoise walks off cheerfully with nose in the air; the egg stays small at the left edge with the ladybird"
+        ],
+        "only_in_image": "The tortoise's cheerful indifference as she leaves; why she decides it is not hers is never shown.",
+        "functions": [
+          "joke",
+          "repeats_text"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [
+        "animal_behavior",
+        "repetition"
+      ],
+      "repetition": [
+        "phrase",
+        "predictable_pattern"
+      ],
+      "label": "INFERRED"
+    },
+    {
+      "page": 6,
+      "spread": false,
+      "text": "My egg?",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 2,
+        "sentences": 1,
+        "mean_sentence_words": 2,
+        "longest_sentence": 2,
+        "dialogue_ratio": 0.0,
+        "questions": 1,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "ESCALATION",
+      "emotion": "curiosity",
+      "emotion_intensity": 2,
+      "characters": [
+        "penguin",
+        "egg",
+        "ladybird"
+      ],
+      "location": "grassy hillside by the egg",
+      "action": "a penguin leans close to the egg and wonders whether it is hers; a thought bubble shows a penguin chick hatching from it",
+      "change": "The penguin wonders if the egg is hers",
+      "question_created": "Is it hers?",
+      "page_turn_mechanism": [
+        "question",
+        "pattern_continuation"
+      ],
+      "page_turn_strength": 4,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "thought bubble of a baby penguin breaking out of the shell",
+          "the ladybird sits on or beside the egg"
+        ],
+        "only_in_image": "What the penguin imagines: her own baby hatching; the ladybird watching.",
+        "functions": [
+          "extends_text",
+          "motif"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [
+        "phrase",
+        "predictable_pattern"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 7,
+      "spread": false,
+      "text": "Not my egg.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 3,
+        "sentences": 1,
+        "mean_sentence_words": 3,
+        "longest_sentence": 3,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "ESCALATION",
+      "emotion": "humor",
+      "emotion_intensity": 1,
+      "characters": [
+        "penguin",
+        "egg",
+        "ladybird"
+      ],
+      "location": "grassy hillside",
+      "action": "the penguin strolls away over the hill, unbothered, leaving the egg behind",
+      "change": "Not the penguin's egg; it is left alone again",
+      "question_created": "Who will come next?",
+      "page_turn_mechanism": [
+        "pattern_continuation"
+      ],
+      "page_turn_strength": 3,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "the penguin walks off cheerfully with nose in the air; the egg stays small at the left edge with the ladybird"
+        ],
+        "only_in_image": "The penguin's cheerful indifference as she leaves; why she decides it is not hers is never shown.",
+        "functions": [
+          "joke",
+          "repeats_text"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [
+        "animal_behavior",
+        "repetition"
+      ],
+      "repetition": [
+        "phrase",
+        "predictable_pattern"
+      ],
+      "label": "INFERRED"
+    },
+    {
+      "page": 8,
+      "spread": false,
+      "text": "My egg?",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 2,
+        "sentences": 1,
+        "mean_sentence_words": 2,
+        "longest_sentence": 2,
+        "dialogue_ratio": 0.0,
+        "questions": 1,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "ESCALATION",
+      "emotion": "curiosity",
+      "emotion_intensity": 2,
+      "characters": [
+        "hen",
+        "egg",
+        "ladybird"
+      ],
+      "location": "grassy hillside by the egg",
+      "action": "a hen leans close to the egg and wonders whether it is hers; a thought bubble shows a chick hatching from it",
+      "change": "The hen wonders if the egg is hers",
+      "question_created": "Is it hers?",
+      "page_turn_mechanism": [
+        "question",
+        "pattern_continuation"
+      ],
+      "page_turn_strength": 4,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "thought bubble of a baby hen breaking out of the shell",
+          "the ladybird sits on or beside the egg"
+        ],
+        "only_in_image": "What the hen imagines: her own baby hatching; the ladybird watching.",
+        "functions": [
+          "extends_text",
+          "motif"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [
+        "phrase",
+        "predictable_pattern"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 9,
+      "spread": false,
+      "text": "Not my egg.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 3,
+        "sentences": 1,
+        "mean_sentence_words": 3,
+        "longest_sentence": 3,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "ESCALATION",
+      "emotion": "humor",
+      "emotion_intensity": 1,
+      "characters": [
+        "hen",
+        "egg",
+        "ladybird"
+      ],
+      "location": "grassy hillside",
+      "action": "the hen strolls away over the hill, unbothered, leaving the egg behind",
+      "change": "Not the hen's egg; it is left alone again",
+      "question_created": "Who will come next?",
+      "page_turn_mechanism": [
+        "pattern_continuation"
+      ],
+      "page_turn_strength": 3,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "the hen walks off cheerfully with nose in the air; the egg stays small at the left edge with the ladybird"
+        ],
+        "only_in_image": "The hen's cheerful indifference as she leaves; why she decides it is not hers is never shown.",
+        "functions": [
+          "joke",
+          "repeats_text"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [
+        "animal_behavior",
+        "repetition"
+      ],
+      "repetition": [
+        "phrase",
+        "predictable_pattern"
+      ],
+      "label": "INFERRED"
+    },
+    {
+      "page": 10,
+      "spread": false,
+      "text": "My egg.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 2,
+        "sentences": 1,
+        "mean_sentence_words": 2,
+        "longest_sentence": 2,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "TURN",
+      "emotion": "joy",
+      "emotion_intensity": 3,
+      "characters": [
+        "ostrich mother",
+        "ostrich father",
+        "egg",
+        "ladybird"
+      ],
+      "location": "hillside",
+      "action": "a mother ostrich bends to the egg and claims it; the head of a father ostrich peeks over a bush",
+      "change": "The owner arrives and claims the egg, without a question this time",
+      "question_created": "Who is watching from behind the bush?",
+      "page_turn_mechanism": [
+        "reveal",
+        "visual_surprise"
+      ],
+      "page_turn_strength": 4,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "the ostrich is the first visitor shown without a thought bubble; a second ostrich head peeks in at the far left"
+        ],
+        "only_in_image": "The father ostrich peeking from behind the bush; the size match between ostrich and egg.",
+        "functions": [
+          "reveal",
+          "scale"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [
+        "phrase"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 11,
+      "spread": false,
+      "text": "Our egg.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 2,
+        "sentences": 1,
+        "mean_sentence_words": 2,
+        "longest_sentence": 2,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "SOLUTION",
+      "emotion": "love",
+      "emotion_intensity": 3,
+      "characters": [
+        "ostrich mother",
+        "ostrich father",
+        "ladybird"
+      ],
+      "location": "hillside",
+      "action": "the mother sits on the egg while the father stands beside her; the ladybird flies off",
+      "change": "The egg belongs to two parents; it is being warmed",
+      "question_created": "What will hatch?",
+      "page_turn_mechanism": [
+        "anticipation"
+      ],
+      "page_turn_strength": 4,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "the egg is hidden under the sitting mother, only its edge shows; the ladybird leaves now the egg is cared for"
+        ],
+        "only_in_image": "The mother brooding the egg and the ladybird's departure.",
+        "functions": [
+          "mood",
+          "extends_text"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [
+        "callback"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 12,
+      "spread": false,
+      "text": "",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 0,
+        "sentences": 0,
+        "mean_sentence_words": 0,
+        "longest_sentence": 0,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "EMOTIONAL_PAYOFF",
+      "emotion": "joy",
+      "emotion_intensity": 4,
+      "characters": [
+        "ostrich mother",
+        "ostrich father",
+        "chick"
+      ],
+      "location": "hillside",
+      "action": "the egg cracks and an ostrich chick looks up at both parents bending down to it",
+      "change": "The egg hatches; the family meets",
+      "question_created": null,
+      "page_turn_mechanism": [],
+      "page_turn_strength": null,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "wordless: the chick pops out of the shell exactly as in the earlier thought bubbles; both long necks curve toward it"
+        ],
+        "only_in_image": "The hatching itself, wordless, echoing the visitors' imagined babies.",
+        "functions": [
+          "reveal",
+          "quiet_page",
+          "motif"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [
+        "callback"
+      ],
+      "label": "OBSERVED"
+    }
+  ]
+}

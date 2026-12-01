@@ -1,8 +1,8 @@
 # p_bedtime_closes_circle
 
-**Status:** decided · **Target:** `beat_sequences` · claim `c_bedtime_closes_circle` (LOW, 7/9 works)
+**Status:** decided · **Target:** `beat_sequences` · claim `c_bedtime_closes_circle` (MEDIUM, 8/10 works)
 
-> In 6 of 8 analysed books framed by bedtime or sleep, the last page returns to the opening place or image at low intensity (0-2 of 5) after a peak earlier in the book (Good Night, Monu; Bathtub Safari; Zuko and the crying tap; Goodnight, Tinku!; A House for Mouse; Clever Pig); Bohlale's adventure ends on a high payoff (4 of 5) and Kottavi Raja ends calm but in a different place, after a late second peak.
+> In 7 of 9 analysed books framed by bedtime or sleep, the last page returns to the opening place or image at low intensity (0-2 of 5) after a peak earlier in the book (Good Night, Monu; Bathtub Safari; Zuko and the crying tap; Goodnight, Tinku!; A House for Mouse; Clever Pig; Nana and I); Bohlale's adventure ends on a high payoff (4 of 5) and Kottavi Raja ends calm but in a different place, after a late second peak.
 
 - Current: bedtime mode shares beat sequences with the other modes; m004 already keeps hooks out of its last third
 - Suggested: For bedtime blueprints only: place the emotional peak no later than about two thirds through, and let the final page return to the opening setting (bed, room, window) at the lowest intensity of the story.

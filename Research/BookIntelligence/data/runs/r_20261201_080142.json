@@ -1,0 +1,55 @@
+{
+  "run_id": "r_20261201_080142",
+  "status": "closed",
+  "started_at": "2026-12-01T08:01:42Z",
+  "finished_at": "2026-12-01T08:07:43Z",
+  "goal": "weekly increment",
+  "query_strategy": [
+    "gaps: 7-8 (3/5), 9-10 (0), quest and lost-and-found 5-6; StoryWeaver level 3-4 from non-Pratham publishers for 7-8 (also answers story-engine sentence-length question), African Storybook tried once, Book Dash newest remaining titles (2016-2019) for 3-4/5-6"
+  ],
+  "queries": [],
+  "candidates": [],
+  "sources_added": [
+    "s_bookdash_circles",
+    "s_bookdash_and_also",
+    "s_bookdash_babys_first_family_photo",
+    "s_bookdash_a_beautiful_day",
+    "s_manual_sw_fayu_jinn"
+  ],
+  "works_added": [
+    "w_circles_latimer",
+    "w_and_also_beukes",
+    "w_babys_first_family_photo_torkornoo",
+    "w_beautiful_day_bregin",
+    "w_fayu_and_the_dariya_ka_jinn_mohsin"
+  ],
+  "editions_added": [
+    "e_bookdash_circles",
+    "e_bookdash_and_also",
+    "e_bookdash_babys_first_family_photo",
+    "e_bookdash_a_beautiful_day",
+    "e_manual_sw_fayu_jinn"
+  ],
+  "analyses_completed": [],
+  "failures": [],
+  "claims_snapshot_start": {
+    "c_adult_enables_resolution": "LOW",
+    "c_bedtime_closes_circle": "MEDIUM",
+    "c_bedtime_quiet_last_page": "LOW",
+    "c_companion_mirrors_feeling": "LOW",
+    "c_fear_named_and_supported": "HYPOTHESIS",
+    "c_length_twelve_spreads": "LOW",
+    "c_peak_in_last_third": "MEDIUM",
+    "c_picture_only_information": "MEDIUM",
+    "c_picture_tells_reader_first": "MEDIUM",
+    "c_repeated_line": "LOW",
+    "c_sentence_length": "LOW",
+    "c_spread_end_hook": "MEDIUM"
+  },
+  "confidence_changes": [],
+  "new_claims": [],
+  "summary": "Run cut short by the usage limit. Done: cycle (no usage data, 0 confidence changes); child data not downloaded (node_modules and gcloud credentials missing); African Storybook tried once, Read section does not open a listing; blind re-read of Alex's Super Medicine (beat 0.67, emotion 0.58, intensity 0.92, page_turn 0.75, only_in_image 0.83): emotion differed because I coded the protagonist's feeling while the first read coded the reader's laugh, from now on emotion is the protagonist's felt emotion and the laugh goes in humor. Fayu and the Dariya ka Jinn (StoryWeaver/Pratham, Level 3, year not shown) read once and ingested; its analysis is still a draft. Two Book Dash subagents (circles, and-also, babys-first-family-photo, a-beautiful-day) were still running. Not done: story-engine's two open questions, claims, craft backfill, original-writer questions, exchange round, engine brief hand-over.",
+  "rechecks_scored": [
+    "w_alexs_super_medicine_rex.1"
+  ]
+}

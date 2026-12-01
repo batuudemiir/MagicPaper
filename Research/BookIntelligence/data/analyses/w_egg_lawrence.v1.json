@@ -1,0 +1,337 @@
+{
+  "work_id": "w_egg_lawrence",
+  "analysis_version": "1",
+  "edition_id": "e_bookdash_egg",
+  "status": "complete",
+  "analyst": "book-research",
+  "analyzed_at": "2026-11-24T05:07:52Z",
+  "completeness": "full",
+  "summary_paraphrase": "A very large egg lies alone on a hill. A crocodile, a tortoise, a penguin and a hen each come by, wonder if it is theirs while imagining their own baby hatching, decide it is not and wander off. A mother ostrich then claims it, a father ostrich joins her, she sits on it, and on the last spread the chick hatches between its two parents. A ladybird stays by the egg the whole time until it is cared for. Twenty-five words in all, built from one question and its answer.",
+  "beats": [
+    {
+      "beat": "HOOK",
+      "start_page": 1,
+      "end_page": 1,
+      "intensity": 2,
+      "function": "the lone egg poses the question of whose it is"
+    },
+    {
+      "beat": "DISCOVERY",
+      "start_page": 2,
+      "end_page": 3,
+      "intensity": 2,
+      "function": "first visitor asks and leaves"
+    },
+    {
+      "beat": "ESCALATION",
+      "start_page": 4,
+      "end_page": 9,
+      "intensity": 2,
+      "function": "three more visitors repeat ask-and-leave"
+    },
+    {
+      "beat": "TURN",
+      "start_page": 10,
+      "end_page": 10,
+      "intensity": 3,
+      "function": "the mother claims it with a statement, not a question"
+    },
+    {
+      "beat": "SOLUTION",
+      "start_page": 11,
+      "end_page": 11,
+      "intensity": 3,
+      "function": "two parents: the egg is theirs and is warmed"
+    },
+    {
+      "beat": "EMOTIONAL_PAYOFF",
+      "start_page": 12,
+      "end_page": 12,
+      "intensity": 4,
+      "function": "wordless hatching"
+    }
+  ],
+  "beat_positions": {
+    "HOOK": 0.0,
+    "DISCOVERY": 0.091,
+    "ESCALATION": 0.273,
+    "TURN": 0.818,
+    "SOLUTION": 0.909,
+    "EMOTIONAL_PAYOFF": 1.0
+  },
+  "characters": [
+    {
+      "id": "egg",
+      "name": "the egg",
+      "role": "mysterious",
+      "desire": null,
+      "fear": null,
+      "problem": "no one has claimed it",
+      "change": "from lost to hatched",
+      "relation_to_protagonist": "the object of the question"
+    },
+    {
+      "id": "ostrich mother",
+      "name": "(mother ostrich)",
+      "role": "protagonist",
+      "desire": "her egg",
+      "change": "claims, broods and greets her chick",
+      "relation_to_protagonist": "self",
+      "tension_source": null
+    },
+    {
+      "id": "ostrich father",
+      "name": "(father ostrich)",
+      "role": "family_member",
+      "desire": null,
+      "change": "from peeking to standing by",
+      "relation_to_protagonist": "partner; turns 'my' into 'our'"
+    },
+    {
+      "id": "crocodile",
+      "name": "(crocodile)",
+      "role": "comic",
+      "relation_to_protagonist": "first wrong claimant",
+      "humor_source": "imagines a baby crocodile, then strolls off"
+    },
+    {
+      "id": "tortoise",
+      "name": "(tortoise)",
+      "role": "comic",
+      "relation_to_protagonist": "second wrong claimant"
+    },
+    {
+      "id": "penguin",
+      "name": "(penguin)",
+      "role": "comic",
+      "relation_to_protagonist": "third wrong claimant"
+    },
+    {
+      "id": "hen",
+      "name": "(hen)",
+      "role": "comic",
+      "relation_to_protagonist": "fourth wrong claimant"
+    },
+    {
+      "id": "ladybird",
+      "name": "(ladybird)",
+      "role": "animal_companion",
+      "relation_to_protagonist": "silent watcher of the egg on every spread; flies away once the parents are there"
+    },
+    {
+      "id": "chick",
+      "name": "(ostrich chick)",
+      "role": "family_member",
+      "relation_to_protagonist": "her baby"
+    }
+  ],
+  "protagonist_agency": 2,
+  "emotional_curve": [
+    2,
+    2,
+    1,
+    2,
+    1,
+    2,
+    1,
+    2,
+    1,
+    3,
+    3,
+    4
+  ],
+  "humor_notes": "Gentle: each visitor dreams up its own baby in a thought bubble, then saunters off with nose in the air; the deadpan repeat is the joke. The answer is partly visible from the start in the egg's size.",
+  "repetition": [
+    {
+      "type": "predictable_pattern",
+      "description": "Four times a visitor asks the two-word question and the next spread answers no; the same hill, bush and egg position each time",
+      "pages": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "functions": [
+        "participation",
+        "anticipation",
+        "rhythm"
+      ],
+      "effective": true,
+      "why": "with only 25 words a pre-reader can say the whole text after one round; the change of animal is the only variable"
+    },
+    {
+      "type": "phrase",
+      "description": "The question form shifts to a statement and then to the plural possessive at the end",
+      "pages": [
+        10,
+        11
+      ],
+      "functions": [
+        "anticipation",
+        "comfort"
+      ],
+      "effective": true,
+      "why": "the break in the pattern marks the answer; the move from one owner to two adds warmth"
+    },
+    {
+      "type": "callback",
+      "description": "The hatching image in each visitor's thought bubble comes true on the last spread, for the right animal",
+      "pages": [
+        2,
+        4,
+        6,
+        8,
+        12
+      ],
+      "functions": [
+        "memory"
+      ],
+      "effective": true,
+      "why": "the wordless payoff completes a picture the reader has seen four times"
+    }
+  ],
+  "visual_storytelling": {
+    "available": true,
+    "notes": [
+      "OBSERVED: thought bubbles carry each visitor's wish (her own baby hatching); the words never say it.",
+      "OBSERVED: the egg's size against each animal is the silent clue to the answer; only the ostrich is in scale with it.",
+      "OBSERVED: a ladybird appears with the egg on every spread and flies off once the parents sit on it: a silent watcher, not a feeling-mirror.",
+      "OBSERVED: the father ostrich peeks over the bush one spread before he is part of the answer.",
+      "OBSERVED: the hatching spread is wordless and the closing vignette is a close-up of the same moment.",
+      "OBSERVED: question spreads keep the text top left and the no-spread composition identical: the layout itself is the refrain."
+    ]
+  },
+  "strengths": [
+    "a whole story in twenty-five words",
+    "pattern a pre-reader can join after one round",
+    "pictures carry wishes, clue and payoff",
+    "break of pattern marks the answer",
+    "a warm, wordless payoff"
+  ],
+  "weaknesses": [
+    "little agency: the answer arrives, nobody solves it",
+    "visitors leave without a reason shown, so the 'why not' must be inferred",
+    "depends on pictures for nearly everything"
+  ],
+  "anti_patterns": [
+    {
+      "id": "passive_protagonist",
+      "note": "the egg and its owner wait; the mystery resolves by arrival, not by action"
+    }
+  ],
+  "child_appeal_heuristic": {
+    "label": "Research heuristic — not validated",
+    "scores": {
+      "curiosity": 4,
+      "humor": 3,
+      "participation": 5,
+      "emotional_identification": 3,
+      "surprise": 3,
+      "character_warmth": 4,
+      "agency": 2,
+      "visual_novelty": 3,
+      "predictability_balance": 4,
+      "resolution_satisfaction": 5
+    },
+    "rationale": "Scores are the analyst's reading of the pages, not observations of children."
+  },
+  "content_flags": [],
+  "age_suitability": {
+    "magicpaper": "suitable",
+    "notes": "No peril; the crocodile is drawn friendly. Peak research intensity 4 of 5 at the wordless hatching (warm joy), about 1-2 on the engine's 0-3 scale; the rest stays at 1-2 of 5 (about 1). 25 words, mean sentence 2.3 words, longest 3: a 3-4 (and younger) book. In text-only MagicPaper the question pattern transfers, but the clue (size), the wishes (thought bubbles) and the hatching live in the pictures."
+  },
+  "metrics": {
+    "computed_by": "cli",
+    "pages": 12,
+    "total_words": 25,
+    "words_per_page": {
+      "min": 0,
+      "median": 2.0,
+      "max": 3
+    },
+    "mean_sentence_words": 2.27,
+    "longest_sentence": 3,
+    "type_token_ratio": 0.16,
+    "dialogue_ratio": 0.0,
+    "questions": 4,
+    "questions_per_page": 0.33,
+    "direct_address": 0,
+    "sound_words": 0,
+    "lexicon_note": "direct_address and sound_words are lexicon counts: a floor, not a measure. direct_address counts second-person words anywhere, dialogue included — it is not narrator-to-reader address",
+    "repetition": {
+      "repeated_phrases": {
+        "not my egg": 4
+      },
+      "refrains": {
+        "not my egg": 4
+      },
+      "top_sentence_openers": {
+        "my": 5,
+        "not": 4,
+        "egg": 1,
+        "our": 1
+      },
+      "end_rhyme_pairs": 0,
+      "end_rhyme_note": "heuristic: consecutive lines sharing a final two letters"
+    }
+  },
+  "_template_help": {
+    "beats": "[{beat, start_page, end_page, intensity 0-5, function}] — research beats from vocab",
+    "characters": "[{id, name, role, age, personality, desire, fear, goal, problem, strengths, weakness, change, relation_to_protagonist, humor_source, tension_source}]",
+    "repetition": "[{type, description, pages, functions[], effective: true|false|null, why}]",
+    "anti_patterns": "[{id, pages, note}]",
+    "child_appeal_heuristic": "scores 1-5 per appeal dimension; label is set by the CLI"
+  },
+  "craft": {
+    "causal_chain": [
+      {
+        "cause": "an egg lies alone on the hill",
+        "effect": "passing animals wonder whose it is",
+        "pages": [
+          1,
+          2
+        ],
+        "driver": "chance"
+      },
+      {
+        "cause": "each visitor imagines her own baby and finds it does not fit",
+        "effect": "she leaves and the next one comes",
+        "pages": [
+          2,
+          9
+        ],
+        "driver": "peer"
+      },
+      {
+        "cause": "the mother ostrich arrives",
+        "effect": "she claims the egg and the father joins her",
+        "pages": [
+          10,
+          11
+        ],
+        "driver": "protagonist"
+      },
+      {
+        "cause": "the parents warm the egg",
+        "effect": "the chick hatches between them",
+        "pages": [
+          11,
+          12
+        ],
+        "driver": "nature"
+      }
+    ],
+    "ending": {
+      "type": "wish_fulfilled",
+      "answers": "whose egg is it",
+      "last_page_move": "a wordless hatching with both parents bending down to the chick",
+      "returns_to_opening": true,
+      "pages_after_resolution": 1
+    },
+    "writer_note": "One short question asked by four wrong visitors, then answered by a statement that breaks the pattern: the change of sentence form is the climax. In text, let the child be the one who guesses the owner from a clue (size, colour) before the answer arrives; for bedtime the hatching can end as a warm, quiet tableau."
+  }
+}

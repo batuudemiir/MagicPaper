@@ -1,0 +1,30 @@
+{
+  "edition_id": "e_bookdash_and_also",
+  "source_id": "s_bookdash_and_also",
+  "title": "And Also!",
+  "language": "en",
+  "is_translation": false,
+  "format": "web",
+  "page_boundary_source": "publisher_layout",
+  "text_origin": "analyst_transcription",
+  "skipped_pages": [
+    {
+      "file_page": 1,
+      "reason": "cover"
+    }
+  ],
+  "publication_year": 2018,
+  "publication_year_basis": "web_upload_year",
+  "external_ids": {
+    "bookdash": "and-also",
+    "isbn": "978-1-928442-06-6"
+  },
+  "images": {
+    "adapter": "bookdash",
+    "directory": "images/e_bookdash_and_also"
+  },
+  "work_id": "w_and_also_beukes",
+  "pages_count": 12,
+  "content_sha256": "0f95bcd827a0b7787b9ef61e2b878ac9a2f77dd5ff2cc5b2744e38b0d6e32b3b",
+  "cache_file": "raw/e_bookdash_and_also.pages.txt"
+}

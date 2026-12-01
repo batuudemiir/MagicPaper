@@ -1,0 +1,1829 @@
+{
+  "work_id": "w_detective_jj_and_the_case_of_the_missing_necklace_minwalla",
+  "analysis_version": "1",
+  "edition_id": "e_manual_sw_detective_jj",
+  "page_boundary_source": "publisher_layout",
+  "text_stored": true,
+  "pages": [
+    {
+      "page": 1,
+      "spread": false,
+      "text": "",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 0,
+        "sentences": 0,
+        "mean_sentence_words": 0,
+        "longest_sentence": 0,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "SETUP",
+      "emotion": "curiosity",
+      "emotion_intensity": 1,
+      "characters": [],
+      "location": "market street",
+      "action": "none",
+      "change": "A busy market street shows where the detective agency is",
+      "question_created": "Whose agency is this?",
+      "page_turn_mechanism": [
+        "visual_surprise"
+      ],
+      "page_turn_strength": 2,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "a crowded market street; the JJ detective agency sign above a general store, a girl on a scooter, vendors and shoppers"
+        ],
+        "only_in_image": "The whole setting and the agency sign exist only in the picture",
+        "functions": [
+          "environment"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 2,
+      "spread": false,
+      "text": "It has been many, many weeks since the phone rang at JJ Detective Agency.\nTRINGG\nTRINGG\nI NEED a detective.\nThis is himself... he is myself... I am me... he is him...\nI will be in your office in 20 minutes.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 41,
+        "sentences": 5,
+        "mean_sentence_words": 8.2,
+        "longest_sentence": 14,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 1,
+        "sound_words": 0
+      },
+      "beat": "HOOK",
+      "emotion": "excitement",
+      "emotion_intensity": 2,
+      "characters": [
+        "jj"
+      ],
+      "location": "agency office",
+      "action": "answers phone",
+      "change": "After weeks of nothing, a caller asks for a detective and the startled detective garbles his name",
+      "question_created": "Who needs him?",
+      "page_turn_mechanism": [
+        "question"
+      ],
+      "page_turn_strength": 3,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "the detective dozing with his feet on the desk in a cluttered office; then startled awake, fumbling the phone"
+        ],
+        "only_in_image": "He was asleep with his feet on the desk",
+        "functions": [
+          "joke",
+          "expression"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [
+        "character_behavior",
+        "wordplay"
+      ],
+      "repetition": [],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 3,
+      "spread": false,
+      "text": "While he waits, Detective Jaffer Jafri tries not to think of the last time a client visited his office. The client had been a Mr Shah who had lost his keys.\nDetective JJ had gone to Mr Shah's house with a van full of machines and a head full of ideas.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 51,
+        "sentences": 3,
+        "mean_sentence_words": 17,
+        "longest_sentence": 20,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "SETUP",
+      "emotion": "embarrassment",
+      "emotion_intensity": 2,
+      "characters": [
+        "jj",
+        "mr_shah"
+      ],
+      "location": "memory: client house",
+      "action": "recalls",
+      "change": "He remembers his last client, a man who lost his keys, and arriving with a van of machines",
+      "question_created": "What went wrong last time?",
+      "page_turn_mechanism": [
+        "question"
+      ],
+      "page_turn_strength": 3,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "JJ remembering an angry moustached client; JJ arriving in a small blue van with suitcases of gadgets"
+        ],
+        "only_in_image": null,
+        "functions": [
+          "extends_text"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [
+        "character_behavior"
+      ],
+      "repetition": [],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 4,
+      "spread": false,
+      "text": "WHIIIRRRR FLASH BOOP!\nA drill that could take X-rays at the same time. A magnetic metal-snatcher. A Truth-o-Meter that beeped if anyone in the room was lying.\nSadly, he had forgotten his spectacles.\nYour magnet machine pulled out my dental filling.\nYour lie machine called me a liar.\nYou are a FOOL.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 52,
+        "sentences": 8,
+        "mean_sentence_words": 6.5,
+        "longest_sentence": 11,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 1,
+        "direct_address": 3,
+        "sound_words": 0
+      },
+      "beat": "SETUP",
+      "emotion": "embarrassment",
+      "emotion_intensity": 2,
+      "characters": [
+        "jj",
+        "mr_shah"
+      ],
+      "location": "memory: client house",
+      "action": "gadgets fail",
+      "change": "His gadgets misfired without his spectacles and the client called him a fool",
+      "question_created": "Is he really a fool?",
+      "page_turn_mechanism": [
+        "question"
+      ],
+      "page_turn_strength": 3,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "gadgets going wrong; JJ squinting in a wrecked room; the client shouting him out of the door"
+        ],
+        "only_in_image": "The wrecked room and the client chasing him out",
+        "functions": [
+          "joke"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [
+        "physical",
+        "exaggeration"
+      ],
+      "repetition": [],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 5,
+      "spread": false,
+      "text": "Detective Jaffer Jafri is NOT a fool.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 7,
+        "sentences": 1,
+        "mean_sentence_words": 7,
+        "longest_sentence": 7,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "SETUP",
+      "emotion": "pride",
+      "emotion_intensity": 2,
+      "characters": [
+        "jj"
+      ],
+      "location": "poster",
+      "action": "none",
+      "change": "The narrator insists he is not a fool, shown as a boastful poster",
+      "question_created": "Can he prove it?",
+      "page_turn_mechanism": [
+        "anticipation"
+      ],
+      "page_turn_strength": 2,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "a poster of JJ with arms folded: identifies poisons, speaks dead languages, cases closed on a globe"
+        ],
+        "only_in_image": "The poster lists absurd skills",
+        "functions": [
+          "joke"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [
+        "exaggeration",
+        "irony_between_text_and_image"
+      ],
+      "repetition": [],
+      "label": "INFERRED"
+    },
+    {
+      "page": 6,
+      "spread": false,
+      "text": "My family owns a necklace called the Sultan's Blood. It is made out of 103 fabulous rubies. Everyone in the family has been fighting over the necklace.\nOkay, ji.\nOur cousin is getting married in Gwalior. She will be wearing the necklace for the wedding. Nobody knows this, but my grandmother has asked my sister and me to carry the necklace to Gwalior.\nHow will you be travelling, ji?\nWe are going by train on the evening of the 8th of May. My son Rohan is afraid and refuses to fly.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 91,
+        "sentences": 10,
+        "mean_sentence_words": 9.1,
+        "longest_sentence": 18,
+        "dialogue_ratio": 0.0,
+        "questions": 1,
+        "exclamations": 0,
+        "direct_address": 1,
+        "sound_words": 0
+      },
+      "beat": "DESIRE",
+      "emotion": "curiosity",
+      "emotion_intensity": 3,
+      "characters": [
+        "jj",
+        "nilima"
+      ],
+      "location": "agency office",
+      "action": "hires detective",
+      "change": "A client asks him to guard a family ruby necklace on a train trip; cousins are fighting over it",
+      "question_created": "Will someone try to steal it?",
+      "page_turn_mechanism": [
+        "question"
+      ],
+      "page_turn_strength": 3,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "the client, a smiling woman with a handbag, across the desk from a delighted JJ taking notes"
+        ],
+        "only_in_image": null,
+        "functions": [
+          "expression"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 7,
+      "spread": false,
+      "text": "Who will be with you?\nMy husband is in Singapore. So just my two sons, my unhelpful sister and I. I am worried that one of my cousins will try to steal the necklace.\nI want you to travel with us to Gwalior and keep the Sultan's Blood safe.\nOkay, ji.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 51,
+        "sentences": 6,
+        "mean_sentence_words": 8.5,
+        "longest_sentence": 15,
+        "dialogue_ratio": 0.0,
+        "questions": 1,
+        "exclamations": 0,
+        "direct_address": 2,
+        "sound_words": 0
+      },
+      "beat": "PROBLEM",
+      "emotion": "anticipation",
+      "emotion_intensity": 3,
+      "characters": [
+        "jj",
+        "nilima"
+      ],
+      "location": "agency office",
+      "action": "agrees",
+      "change": "She fears a cousin will steal it and hires him to travel with them; he agrees",
+      "question_created": "Who is the thief?",
+      "page_turn_mechanism": [
+        "question"
+      ],
+      "page_turn_strength": 3,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "close-up panels of the client and a grinning JJ"
+        ],
+        "only_in_image": null,
+        "functions": [
+          "expression"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [
+        "repetition"
+      ],
+      "repetition": [
+        "phrase"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 8,
+      "spread": false,
+      "text": "But his niece Kazvin was going to stay with him on the 8th. Detectives are meant to guard ruby necklaces, NOT look after children. Even if the child in question is an 11-year-old niece.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 34,
+        "sentences": 3,
+        "mean_sentence_words": 11.33,
+        "longest_sentence": 13,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "COMPLICATION",
+      "emotion": "frustration",
+      "emotion_intensity": 2,
+      "characters": [
+        "jj",
+        "kazvin"
+      ],
+      "location": "agency office",
+      "action": "none",
+      "change": "His 11-year-old niece is due to stay the same day, and he does not want to mind a child",
+      "question_created": "What will he do with her?",
+      "page_turn_mechanism": [
+        "question"
+      ],
+      "page_turn_strength": 3,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "a calendar with the 7th to 9th circled and a note that his niece is coming to stay"
+        ],
+        "only_in_image": "A circled calendar date",
+        "functions": [
+          "extends_text"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 9,
+      "spread": false,
+      "text": "FINALLY a case worthy of my skills. You must LISTEN and LEARN.\nUncle Jaffer, I will be the BEST detective's assistant in the world.\nDon't call me Uncle. Call me BOSS.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 31,
+        "sentences": 5,
+        "mean_sentence_words": 6.2,
+        "longest_sentence": 12,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 1,
+        "sound_words": 0
+      },
+      "beat": "SETUP",
+      "emotion": "excitement",
+      "emotion_intensity": 3,
+      "characters": [
+        "jj",
+        "kazvin"
+      ],
+      "location": "railway platform",
+      "action": "rush to train",
+      "change": "At the station the niece offers to be his best assistant; he tells her to listen and learn and call him Boss",
+      "question_created": "Will she get to help?",
+      "page_turn_mechanism": [
+        "anticipation"
+      ],
+      "page_turn_strength": 3,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "JJ rushing along a crowded station platform with bags, dropping gadgets and spectacles behind him; the girl following"
+        ],
+        "only_in_image": "He drops gadgets and his spectacles as he runs",
+        "functions": [
+          "joke",
+          "energetic_page"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [
+        "character_behavior",
+        "physical"
+      ],
+      "repetition": [
+        "phrase"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 10,
+      "spread": false,
+      "text": "Bogey No. 7 AC Two Tier Sleeper. Seat Nos, Passenger name, Age. 7 Nilima Parekh 32. 8 Yohaan Parekh 10. 9 Rohan Parekh 3. 10 Poornima Mehta 26. 11 Jaffer Jafri 45. 12 Kazvin Jafri 11.\nBogey No. 10 AC Three Tier Sleeper. 17 Robert Pinto 74. 18 Sheena Pinto 41. 19 Jude Aranha 24. 20 Seema Screwwala 26. 21 Rajesh Rao 39. 22 Meeta Rao 39.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 67,
+        "sentences": 17,
+        "mean_sentence_words": 3.94,
+        "longest_sentence": 5,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "SETUP",
+      "emotion": "curiosity",
+      "emotion_intensity": 2,
+      "characters": [
+        "jj",
+        "kazvin"
+      ],
+      "location": "platform",
+      "action": "reads chart",
+      "change": "The reservation chart lists every passenger in two coaches, with ages",
+      "question_created": "Which name matters?",
+      "page_turn_mechanism": [
+        "new_information"
+      ],
+      "page_turn_strength": 2,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "JJ points at the reservation chart pasted on the coach; the girl looks on"
+        ],
+        "only_in_image": null,
+        "functions": [
+          "extends_text"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 11,
+      "spread": false,
+      "text": "For a detective, it is always good to know more than is necessary. LISTEN and LEARN.\nWhat are you doing, Uncle Jaffer... Sir... Boss...",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 24,
+        "sentences": 5,
+        "mean_sentence_words": 4.8,
+        "longest_sentence": 13,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 1,
+        "sound_words": 0
+      },
+      "beat": "SETUP",
+      "emotion": "curiosity",
+      "emotion_intensity": 2,
+      "characters": [
+        "jj",
+        "kazvin"
+      ],
+      "location": "train coach",
+      "action": "boards",
+      "change": "Boarding, he says a detective should know more than necessary; she sees him doing something secret",
+      "question_created": "What is he doing?",
+      "page_turn_mechanism": [
+        "question"
+      ],
+      "page_turn_strength": 3,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "the two board the coach; JJ hides a small device on his jacket while the girl watches"
+        ],
+        "only_in_image": "He hides a small device on his jacket",
+        "functions": [
+          "extends_text"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [
+        "phrase"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 12,
+      "spread": false,
+      "text": "Checking for bugs and hidden cameras. Nilima's greedy cousins might have hired Hichki Hari or Moustache Maharaj to steal the necklace.\nHow can I help?\nYou are a child. You can't help. But you can...\nListen and learn.\nAnd practise being as watchful and quiet as a shadow.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 48,
+        "sentences": 8,
+        "mean_sentence_words": 6,
+        "longest_sentence": 15,
+        "dialogue_ratio": 0.0,
+        "questions": 1,
+        "exclamations": 0,
+        "direct_address": 3,
+        "sound_words": 0
+      },
+      "beat": "SETUP",
+      "emotion": "frustration",
+      "emotion_intensity": 2,
+      "characters": [
+        "jj",
+        "kazvin",
+        "nilima",
+        "poornima",
+        "rohan",
+        "yohaan"
+      ],
+      "location": "train coach",
+      "action": "searches",
+      "change": "He checks for bugs and names two famous crooks; he tells her she is too young to help, only to watch quietly",
+      "question_created": "Will she listen?",
+      "page_turn_mechanism": [
+        "anticipation"
+      ],
+      "page_turn_strength": 3,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "JJ crawling under the berth with a device; the family arriving with suitcases"
+        ],
+        "only_in_image": "He crawls under a berth",
+        "functions": [
+          "joke"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [
+        "physical"
+      ],
+      "repetition": [
+        "phrase"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 13,
+      "spread": false,
+      "text": "At 4.05pm, the train chugs out of CST station.\nCHAI... Chai... WAAFFER... HIC... HIC!\nUnc... uhh... the waferwala was hiccupping.\nCall me 'Boss'. Remember, quiet as a shadow.\nI WANT chips.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 31,
+        "sentences": 11,
+        "mean_sentence_words": 2.91,
+        "longest_sentence": 8,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 1,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "DISCOVERY",
+      "emotion": "curiosity",
+      "emotion_intensity": 2,
+      "characters": [
+        "jj",
+        "kazvin",
+        "rajesh"
+      ],
+      "location": "train coach",
+      "action": "train departs",
+      "change": "The train leaves; she whispers that the snack seller hiccups, and he shushes her",
+      "question_created": "Could the seller be a crook?",
+      "page_turn_mechanism": [
+        "question"
+      ],
+      "page_turn_strength": 3,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "a crowded compartment with tea and snack sellers; the girl whispers to JJ, who shushes her"
+        ],
+        "only_in_image": null,
+        "functions": [
+          "environment"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [
+        "character_behavior"
+      ],
+      "repetition": [
+        "phrase"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 14,
+      "spread": false,
+      "text": "You have hidden the necklace in the Batman suitcase belonging to Rohan?\nOH! Is it so obvious?\nNo, no, ji. I own one of the 12 Jewel Seekers in the world. Nobody else can tell.\nI WANT ice cream.\nWhen is dinner?",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 42,
+        "sentences": 8,
+        "mean_sentence_words": 5.25,
+        "longest_sentence": 12,
+        "dialogue_ratio": 0.0,
+        "questions": 3,
+        "exclamations": 1,
+        "direct_address": 1,
+        "sound_words": 0
+      },
+      "beat": "DISCOVERY",
+      "emotion": "humor",
+      "emotion_intensity": 2,
+      "characters": [
+        "jj",
+        "nilima",
+        "rohan",
+        "yohaan"
+      ],
+      "location": "train coach",
+      "action": "scans luggage",
+      "change": "His jewel-finder points straight at where the mother hid the necklace, and she is surprised it is so easy to find",
+      "question_created": "Is the necklace safe?",
+      "page_turn_mechanism": [
+        "anticipation"
+      ],
+      "page_turn_strength": 3,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "JJ waving a jewel-detector torch at the luggage; the mother surprised; the children demanding food"
+        ],
+        "only_in_image": null,
+        "functions": [
+          "joke"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [
+        "irony_between_text_and_image",
+        "character_behavior"
+      ],
+      "repetition": [],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 15,
+      "spread": false,
+      "text": "He is hiccuping so much. Could he be Hichki Hari?",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 10,
+        "sentences": 2,
+        "mean_sentence_words": 5,
+        "longest_sentence": 5,
+        "dialogue_ratio": 0.0,
+        "questions": 1,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "FIRST_ATTEMPT",
+      "emotion": "curiosity",
+      "emotion_intensity": 2,
+      "characters": [
+        "kazvin",
+        "rajesh"
+      ],
+      "location": "train corridor",
+      "action": "follows suspect",
+      "change": "The girl quietly follows the hiccuping seller through the train",
+      "question_created": "Is he the crook?",
+      "page_turn_mechanism": [
+        "question"
+      ],
+      "page_turn_strength": 4,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "wordless panels: the girl walks quietly through the coach past sleeping and reading passengers and follows the hiccuping snack seller"
+        ],
+        "only_in_image": "The whole silent pursuit is only in the pictures",
+        "functions": [
+          "extends_text",
+          "quiet_page"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 16,
+      "spread": false,
+      "text": "Thank you. I knew you were kind. Just by looking at the passengers, I know all about them. My name is Rajesh.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 22,
+        "sentences": 4,
+        "mean_sentence_words": 5.5,
+        "longest_sentence": 11,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 2,
+        "sound_words": 0
+      },
+      "beat": "DISCOVERY",
+      "emotion": "relief",
+      "emotion_intensity": 2,
+      "characters": [
+        "kazvin",
+        "rajesh"
+      ],
+      "location": "train corridor",
+      "action": "helps",
+      "change": "He drops his snacks, she helps, and he says he knows all about the passengers just by looking",
+      "question_created": "Who is he then?",
+      "page_turn_mechanism": [
+        "new_information"
+      ],
+      "page_turn_strength": 3,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "the seller stumbles and drops his snacks; the girl helps him pick them up; he smiles at her"
+        ],
+        "only_in_image": "She helps pick up the dropped snacks",
+        "functions": [
+          "expression"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [
+        "physical"
+      ],
+      "repetition": [],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 17,
+      "spread": false,
+      "text": "Poornima—unfriendly, unloving aunt, gets muddled between Rohan and Yohaan, fashionable with fancy nail art\nRohan and Yohaan—chatty, noisy, jumping from one berth to another. Getting irritated with their aunt\nNilima—keeps telling her sons to be quiet, obviously stressed",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 38,
+        "sentences": 2,
+        "mean_sentence_words": 19,
+        "longest_sentence": 24,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "DISCOVERY",
+      "emotion": "curiosity",
+      "emotion_intensity": 2,
+      "characters": [
+        "kazvin"
+      ],
+      "location": "berth",
+      "action": "notes",
+      "change": "She writes notes on each family member: the unfriendly aunt who mixes up the boys, the noisy boys, the stressed mother",
+      "question_created": "Which note is a clue?",
+      "page_turn_mechanism": [
+        "new_information"
+      ],
+      "page_turn_strength": 3,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "the girl on her berth writing notes about each passenger in a small notebook"
+        ],
+        "only_in_image": null,
+        "functions": [
+          "extends_text"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 18,
+      "spread": false,
+      "text": "I want batata vada.\nI also want.\nUnc... Boss... man with moustache. Could it be the Maharaj?\nVery suspicious.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 19,
+        "sentences": 6,
+        "mean_sentence_words": 3.17,
+        "longest_sentence": 5,
+        "dialogue_ratio": 0.0,
+        "questions": 1,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "COMPLICATION",
+      "emotion": "anticipation",
+      "emotion_intensity": 3,
+      "characters": [
+        "jj",
+        "kazvin",
+        "rohan",
+        "yohaan"
+      ],
+      "location": "train coach",
+      "action": "suspects",
+      "change": "A moustached snack seller looks suspicious to both of them; night falls",
+      "question_created": "Will something happen tonight?",
+      "page_turn_mechanism": [
+        "danger"
+      ],
+      "page_turn_strength": 3,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "a turbaned vendor with a big moustache sells snacks to the boys; JJ and the girl watch him; the train runs on under a crescent moon"
+        ],
+        "only_in_image": "The train runs on at night under a moon",
+        "functions": [
+          "mood"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 19,
+      "spread": false,
+      "text": "I will stay awake. A detective must NEVER let down his guard.\nEven though a detective never lets down his guard...",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 21,
+        "sentences": 3,
+        "mean_sentence_words": 7,
+        "longest_sentence": 9,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "COMPLICATION",
+      "emotion": "humor",
+      "emotion_intensity": 2,
+      "characters": [
+        "jj",
+        "kazvin"
+      ],
+      "location": "berths",
+      "action": "falls asleep",
+      "change": "He vows to stay awake and falls asleep at once, snoring",
+      "question_created": "Who will keep watch?",
+      "page_turn_mechanism": [
+        "anticipation"
+      ],
+      "page_turn_strength": 4,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "everyone in their berths; JJ grinning on the lower berth, then fast asleep and snoring behind the curtain while the girl watches from above"
+        ],
+        "only_in_image": "Only the picture shows him snoring while she watches",
+        "functions": [
+          "joke",
+          "contradicts_text"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [
+        "irony_between_text_and_image",
+        "character_behavior"
+      ],
+      "repetition": [
+        "phrase"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 20,
+      "spread": false,
+      "text": "Hours later, the train stops.\nIs this Khandwa?\nIce cream, ice cream. Chocolate, strawberry, red velvet...\nI want ice cream. Papa, give me ice cream.\nHey, ice cream-wala, I will have chocolate.\nMove, I have to get off.\nIce cream at this time of night?",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 45,
+        "sentences": 9,
+        "mean_sentence_words": 5,
+        "longest_sentence": 7,
+        "dialogue_ratio": 0.0,
+        "questions": 2,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "ESCALATION",
+      "emotion": "curiosity",
+      "emotion_intensity": 3,
+      "characters": [
+        "rohan"
+      ],
+      "location": "station at night",
+      "action": "night stop",
+      "change": "At a night stop voices crowd the dark: ice cream sellers, a child calling for Papa, someone getting off",
+      "question_created": "What happened in the dark?",
+      "page_turn_mechanism": [
+        "question"
+      ],
+      "page_turn_strength": 4,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "a dark night scene in silhouette; overlapping voices of sellers and passengers at a station"
+        ],
+        "only_in_image": "All figures are silhouettes",
+        "functions": [
+          "mood",
+          "quiet_page"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 21,
+      "spread": false,
+      "text": "CLATTER\nHours later...",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 3,
+        "sentences": 1,
+        "mean_sentence_words": 3,
+        "longest_sentence": 3,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "ESCALATION",
+      "emotion": "anticipation",
+      "emotion_intensity": 3,
+      "characters": [
+        "kazvin",
+        "poornima"
+      ],
+      "location": "berths at night",
+      "action": "watches",
+      "change": "A clatter wakes the girl; hours later she sees the aunt slipping away",
+      "question_created": "Where is the aunt going?",
+      "page_turn_mechanism": [
+        "question"
+      ],
+      "page_turn_strength": 4,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "the girl wakes in her berth at a noise and sees the aunt climbing down past the curtains in the dark"
+        ],
+        "only_in_image": "The aunt climbing down past the curtains is only in the picture",
+        "functions": [
+          "reveal"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 22,
+      "spread": false,
+      "text": "6:20am: Kazvin is awake and Detective Jaffer Jafri is back on the job.\nChai... Coffee... Chai... Coffee...",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 17,
+        "sentences": 5,
+        "mean_sentence_words": 3.4,
+        "longest_sentence": 13,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "TURN",
+      "emotion": "curiosity",
+      "emotion_intensity": 3,
+      "characters": [
+        "jj",
+        "kazvin"
+      ],
+      "location": "train coach",
+      "action": "scans",
+      "change": "In the morning his jewel-finder shows nothing",
+      "question_created": "Where is the necklace?",
+      "page_turn_mechanism": [
+        "question"
+      ],
+      "page_turn_strength": 4,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "morning in the compartment; JJ frowns at his jewel detector, which shows nothing, while tea sellers pass"
+        ],
+        "only_in_image": "He frowns at the silent detector",
+        "functions": [
+          "expression"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 23,
+      "spread": false,
+      "text": "Madam ji, have you moved it?\nWhat? NO.\nThen where has it gone?\nWHAT?\nOpen the bag. Quickly.\nOH NO!",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 20,
+        "sentences": 8,
+        "mean_sentence_words": 2.5,
+        "longest_sentence": 6,
+        "dialogue_ratio": 0.0,
+        "questions": 4,
+        "exclamations": 1,
+        "direct_address": 1,
+        "sound_words": 0
+      },
+      "beat": "PROBLEM",
+      "emotion": "fear",
+      "emotion_intensity": 4,
+      "characters": [
+        "jj",
+        "kazvin",
+        "nilima"
+      ],
+      "location": "train coach",
+      "action": "opens bag",
+      "change": "The suitcase is opened and the necklace is gone",
+      "question_created": "Who took it?",
+      "page_turn_mechanism": [
+        "question",
+        "danger"
+      ],
+      "page_turn_strength": 5,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "the mother opens the suitcase and everyone stares into it in shock"
+        ],
+        "only_in_image": null,
+        "functions": [
+          "reveal",
+          "expression"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 24,
+      "spread": false,
+      "text": "Where is your sister?\nShe wasn't there when I woke up. I thought she went to the toilet. But it's been a long time...\nLet me check.\nBoss, I noticed something important.\nInteresting. But how do we do this?\nMaybe Rajesh the waferwala can help.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 45,
+        "sentences": 9,
+        "mean_sentence_words": 5,
+        "longest_sentence": 7,
+        "dialogue_ratio": 0.0,
+        "questions": 2,
+        "exclamations": 0,
+        "direct_address": 1,
+        "sound_words": 0
+      },
+      "beat": "TURN",
+      "emotion": "curiosity",
+      "emotion_intensity": 3,
+      "characters": [
+        "jj",
+        "kazvin",
+        "nilima"
+      ],
+      "location": "train coach",
+      "action": "whispers plan",
+      "change": "The aunt is missing too; the girl tells her uncle she noticed something and suggests the snack seller can help",
+      "question_created": "What did she notice?",
+      "page_turn_mechanism": [
+        "question"
+      ],
+      "page_turn_strength": 5,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "silhouettes of JJ and the mother; the girl tugs at JJ's sleeve and whispers her idea"
+        ],
+        "only_in_image": null,
+        "functions": [
+          "expression"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 25,
+      "spread": false,
+      "text": "Detective Jaffer Jafri and his assistant return to their seats after 30 minutes.\nHave you found the necklace or my sister?\nNo.\nThe train stopped at Itarsi at 5am. My sister must have taken the necklace and gotten off there. YOU messed up!\nWe have informed the police.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 48,
+        "sentences": 7,
+        "mean_sentence_words": 6.86,
+        "longest_sentence": 13,
+        "dialogue_ratio": 0.0,
+        "questions": 1,
+        "exclamations": 1,
+        "direct_address": 2,
+        "sound_words": 0
+      },
+      "beat": "ESCALATION",
+      "emotion": "frustration",
+      "emotion_intensity": 4,
+      "characters": [
+        "jj",
+        "kazvin",
+        "nilima"
+      ],
+      "location": "train coach",
+      "action": "accused",
+      "change": "They come back without the necklace or the aunt; the mother blames him and calls the police",
+      "question_created": "Will he be blamed?",
+      "page_turn_mechanism": [
+        "anticipation"
+      ],
+      "page_turn_strength": 4,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "the mother looms over a sweating JJ; the girl sits beside him looking worried"
+        ],
+        "only_in_image": "He sweats and cowers",
+        "functions": [
+          "expression"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 26,
+      "spread": false,
+      "text": "Thirty minutes later, Nilima, Yohaan, Rohan, Detective Jaffer Jafri and Kazvin find themselves in the Bhopal railway police station.\nWe know who has stolen the Sultan's Blood.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 27,
+        "sentences": 2,
+        "mean_sentence_words": 13.5,
+        "longest_sentence": 19,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "CLIMAX",
+      "emotion": "anticipation",
+      "emotion_intensity": 4,
+      "characters": [
+        "jj",
+        "kazvin",
+        "nilima",
+        "police"
+      ],
+      "location": "police station",
+      "action": "announces",
+      "change": "At the railway police station he announces they know who stole it",
+      "question_created": "Who?",
+      "page_turn_mechanism": [
+        "question"
+      ],
+      "page_turn_strength": 5,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "the group walks into the railway police station; JJ raises a finger before the officer's desk"
+        ],
+        "only_in_image": null,
+        "functions": [
+          "environment"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 27,
+      "spread": false,
+      "text": "The THIEF is Nilima Parekh.\nHow dare you? It is YOUR fault that the necklace is lost. I should have listened when people told me that you were useless.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 29,
+        "sentences": 4,
+        "mean_sentence_words": 7.25,
+        "longest_sentence": 12,
+        "dialogue_ratio": 0.0,
+        "questions": 1,
+        "exclamations": 0,
+        "direct_address": 3,
+        "sound_words": 0
+      },
+      "beat": "CLIMAX",
+      "emotion": "excitement",
+      "emotion_intensity": 5,
+      "characters": [
+        "jj",
+        "kazvin",
+        "nilima"
+      ],
+      "location": "police station",
+      "action": "accuses",
+      "change": "He names the mother as the thief and she shouts that he is useless",
+      "question_created": "Can he prove it?",
+      "page_turn_mechanism": [
+        "question"
+      ],
+      "page_turn_strength": 5,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "JJ points at the mother, the girl beside him; the mother shouts back furiously"
+        ],
+        "only_in_image": null,
+        "functions": [
+          "expression"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 28,
+      "spread": false,
+      "text": "Madam ji, you hired me because you thought I was useless. You did not want a detective. You wanted someone who would be fooled by your lies. And would be a witness for you.\nMy lawyer will destroy YOU!\nSilence, madam. Detective Jafri, explain.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 44,
+        "sentences": 7,
+        "mean_sentence_words": 6.29,
+        "longest_sentence": 11,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 1,
+        "direct_address": 7,
+        "sound_words": 0
+      },
+      "beat": "SOLUTION",
+      "emotion": "pride",
+      "emotion_intensity": 4,
+      "characters": [
+        "jj",
+        "kazvin",
+        "nilima",
+        "police"
+      ],
+      "location": "police station",
+      "action": "explains",
+      "change": "He says she hired him because she thought him a fool who would be a witness to her lies; the officer asks him to explain",
+      "question_created": "How did she do it?",
+      "page_turn_mechanism": [
+        "new_information"
+      ],
+      "page_turn_strength": 4,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "the police officer at his desk; JJ explains with a raised hand, the girl beside him, the mother with folded arms"
+        ],
+        "only_in_image": null,
+        "functions": [
+          "expression"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 29,
+      "spread": false,
+      "text": "Nilima's grandmother decided that Nilima and Poornima should take the necklace to Gwalior together. She knew that the sisters did not get along, and would keep an eye on each other.\nNilima saw this as a chance to steal the necklace. First, Nilima kidnapped her sister, and we hope she hasn't done anything worse.\nThen Nilima hired another woman to act like Poornima during the train journey.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 67,
+        "sentences": 5,
+        "mean_sentence_words": 13.4,
+        "longest_sentence": 17,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "SOLUTION",
+      "emotion": "curiosity",
+      "emotion_intensity": 4,
+      "characters": [
+        "jj",
+        "nilima"
+      ],
+      "location": "police station",
+      "action": "explains",
+      "change": "He explains the plan: the grandmother sent both sisters, the mother kidnapped her sister and hired a lookalike",
+      "question_created": "Then who took the necklace?",
+      "page_turn_mechanism": [
+        "new_information"
+      ],
+      "page_turn_strength": 4,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "silhouettes of the grandmother and two sisters; the mother eyeing the necklace; the mother shaking hands with a woman who looks like the aunt"
+        ],
+        "only_in_image": "Silhouette flashbacks of the plan",
+        "functions": [
+          "extends_text"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 30,
+      "spread": false,
+      "text": "At Khandwa, Nilima's husband got onto the train dressed like an ice cream seller, and took the necklace from Nilima.\nThen the fake Poornima vanished. Everyone was meant to think that the real Poornima had stolen the necklace and run away.\nRubbish.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 42,
+        "sentences": 4,
+        "mean_sentence_words": 10.5,
+        "longest_sentence": 20,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "SOLUTION",
+      "emotion": "curiosity",
+      "emotion_intensity": 4,
+      "characters": [
+        "jj",
+        "nilima"
+      ],
+      "location": "police station",
+      "action": "explains",
+      "change": "Her husband, disguised as an ice cream seller, took the necklace at the night stop, and the fake aunt vanished; she scoffs",
+      "question_created": "What gave her away?",
+      "page_turn_mechanism": [
+        "new_information"
+      ],
+      "page_turn_strength": 4,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "a disguised man boards at Khandwa; the necklace is passed into an ice cream box; the fake aunt slips away in the dark; the mother scoffs"
+        ],
+        "only_in_image": "The passing of the necklace into the ice cream box",
+        "functions": [
+          "reveal"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 31,
+      "spread": false,
+      "text": "Madamji, you left a trail of lies. Firstly, you told us that your younger son refuses to fly but...\nSecondly, you told us that your husband is in Singapore.\nAt Khandwa station, when the ice cream vendor climbed into the train, Rohan called him \"Papa\". So that was your husband.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 50,
+        "sentences": 5,
+        "mean_sentence_words": 10,
+        "longest_sentence": 16,
+        "dialogue_ratio": 0.02,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 6,
+        "sound_words": 0
+      },
+      "beat": "SOLUTION",
+      "emotion": "pride",
+      "emotion_intensity": 4,
+      "characters": [
+        "jj",
+        "kazvin",
+        "nilima"
+      ],
+      "location": "police station",
+      "action": "shows evidence",
+      "change": "Clues: the boy who will not fly has airline stickers on his case; he called the ice cream man Papa",
+      "question_created": "More clues?",
+      "page_turn_mechanism": [
+        "pattern_continuation"
+      ],
+      "page_turn_strength": 4,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "the girl holds up the small boy's suitcase covered in airline stickers"
+        ],
+        "only_in_image": "The girl holds up the stickered suitcase",
+        "functions": [
+          "reveal"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [
+        "structure"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 32,
+      "spread": false,
+      "text": "Thirdly, the fake Poornima kept getting confused between Yohaan and Rohan. No aunt would mix up her nephews like that and the boys were clearly irritated.\nFourthly, the fake Poornima in the train had S written in crystal on both her thumbs. It would only make sense if her name started with an S.\nYou DON'T have a shred of proof.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 61,
+        "sentences": 5,
+        "mean_sentence_words": 12.2,
+        "longest_sentence": 16,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 1,
+        "sound_words": 0
+      },
+      "beat": "SOLUTION",
+      "emotion": "pride",
+      "emotion_intensity": 4,
+      "characters": [
+        "jj",
+        "kazvin",
+        "nilima"
+      ],
+      "location": "police station",
+      "action": "explains",
+      "change": "More clues: the fake aunt mixed up the boys and had an S on her thumbnails; the mother says there is no proof",
+      "question_created": "Is there proof?",
+      "page_turn_mechanism": [
+        "question"
+      ],
+      "page_turn_strength": 5,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "the fake aunt with the boys; a close-up of her thumbnails; the girl smiling; the mother glaring"
+        ],
+        "only_in_image": null,
+        "functions": [
+          "extends_text"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [
+        "structure",
+        "callback"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 33,
+      "spread": false,
+      "text": "Meet Seema Screwvala. Or if you prefer, the fake Poornima Mehta.\nHow...",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 12,
+        "sentences": 3,
+        "mean_sentence_words": 4,
+        "longest_sentence": 8,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 1,
+        "sound_words": 0
+      },
+      "beat": "SOLUTION",
+      "emotion": "excitement",
+      "emotion_intensity": 5,
+      "characters": [
+        "jj",
+        "nilima",
+        "seema",
+        "police"
+      ],
+      "location": "police station",
+      "action": "reveals",
+      "change": "Police bring in the fake aunt under her real name",
+      "question_created": "How did they find her?",
+      "page_turn_mechanism": [
+        "question"
+      ],
+      "page_turn_strength": 4,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "two policewomen bring in the woman in a green dupatta; the mother is stunned"
+        ],
+        "only_in_image": null,
+        "functions": [
+          "reveal"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 34,
+      "spread": false,
+      "text": "I spotted the fake Poornima on the train at 5.45am. The train leaves Itarsi at 5am. and the next stop is Bhopal Junction, which comes at 7am. So we knew she was still on the train.\nShe had changed her clothes and occupied a seat in Bogey No. 10 that had been booked under her real name, Seema Screwvala. Time was short but Rajesh, the waferwala, helped us, and her blue nail polish gave her away.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 76,
+        "sentences": 7,
+        "mean_sentence_words": 11,
+        "longest_sentence": 17,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "SOLUTION",
+      "emotion": "pride",
+      "emotion_intensity": 4,
+      "characters": [
+        "kazvin",
+        "seema",
+        "rajesh"
+      ],
+      "location": "police station",
+      "action": "explains",
+      "change": "The girl explains: she saw the woman at dawn, worked out from the timetable that she was still aboard, and with the seller's help found her in another coach by her nail polish",
+      "question_created": "What happens to the thief?",
+      "page_turn_mechanism": [
+        "new_information"
+      ],
+      "page_turn_strength": 3,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "the woman changing from pink to green clothes; climbing down from a berth with a bag; the girl explaining"
+        ],
+        "only_in_image": "The change of clothes is shown in the picture",
+        "functions": [
+          "extends_text"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [
+        "callback"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 35,
+      "spread": false,
+      "text": "I salute you, Nilima ji. YOU have the mind of a brilliant criminal.\nYour big mistake was that you involved the JJ Detective Agency.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 24,
+        "sentences": 3,
+        "mean_sentence_words": 8,
+        "longest_sentence": 11,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 4,
+        "sound_words": 0
+      },
+      "beat": "EMOTIONAL_PAYOFF",
+      "emotion": "pride",
+      "emotion_intensity": 4,
+      "characters": [
+        "jj",
+        "kazvin",
+        "nilima",
+        "police"
+      ],
+      "location": "police station",
+      "action": "case closed",
+      "change": "He mockingly salutes the mother; the girl says her mistake was hiring their agency",
+      "question_created": "What next for them?",
+      "page_turn_mechanism": [
+        "none"
+      ],
+      "page_turn_strength": null,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "the mother stamps in rage; the girl points at her; the officer writes the report"
+        ],
+        "only_in_image": "The mother stamps in rage",
+        "functions": [
+          "joke"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [
+        "character_behavior"
+      ],
+      "repetition": [],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 36,
+      "spread": false,
+      "text": "Later that evening, Detective Jaffer Jafri and Assistant Detective Kazvin Jafri fly back to Mumbai.\nYou did very well.\nI LISTENED and LEARNED, Boss.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 24,
+        "sentences": 3,
+        "mean_sentence_words": 8,
+        "longest_sentence": 15,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 1,
+        "sound_words": 0
+      },
+      "beat": "EMOTIONAL_PAYOFF",
+      "emotion": "joy",
+      "emotion_intensity": 3,
+      "characters": [
+        "jj",
+        "kazvin"
+      ],
+      "location": "aeroplane",
+      "action": "flies home",
+      "change": "Flying home, he praises her and she says she listened and learned",
+      "question_created": null,
+      "page_turn_mechanism": [
+        "none"
+      ],
+      "page_turn_strength": null,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "the two in an aeroplane over Mumbai, the girl grinning, JJ with hands together in thanks"
+        ],
+        "only_in_image": "They fly, though flying is what the fake story said the boy feared",
+        "functions": [
+          "mood"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [
+        "callback",
+        "refrain"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 37,
+      "spread": false,
+      "text": "On Monday, Detective Jaffer Jafri and Assistant Detective Kazvin Jafri are back in the office. It is a very different office from the one they had left.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 27,
+        "sentences": 2,
+        "mean_sentence_words": 13.5,
+        "longest_sentence": 15,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "ENDING",
+      "emotion": "joy",
+      "emotion_intensity": 3,
+      "characters": [
+        "jj",
+        "kazvin"
+      ],
+      "location": "agency office",
+      "action": "none",
+      "change": "Back at work, the agency now carries both their initials and is busy",
+      "question_created": null,
+      "page_turn_mechanism": [
+        "none"
+      ],
+      "page_turn_strength": null,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "the sign now reads JJ KJ Detective Agency with both faces, a note that they do not find lost keys and cats, ringing phones, newspaper headlines about the jewel thief caught, a calendar full of bookings"
+        ],
+        "only_in_image": "The new sign with both names, ringing phones and headlines: told only in the picture",
+        "functions": [
+          "reveal",
+          "motif"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [
+        "irony_between_text_and_image"
+      ],
+      "repetition": [
+        "callback"
+      ],
+      "label": "OBSERVED"
+    }
+  ]
+}

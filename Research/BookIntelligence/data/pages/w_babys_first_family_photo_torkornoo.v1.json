@@ -1,0 +1,631 @@
+{
+  "work_id": "w_babys_first_family_photo_torkornoo",
+  "analysis_version": "1",
+  "edition_id": "e_bookdash_babys_first_family_photo",
+  "page_boundary_source": "publisher_layout",
+  "text_stored": true,
+  "pages": [
+    {
+      "page": 1,
+      "spread": false,
+      "text": "Whose bright\norange\nwrapper is this?\nIt is Mama’s.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 9,
+        "sentences": 2,
+        "mean_sentence_words": 4.5,
+        "longest_sentence": 6,
+        "dialogue_ratio": 0.0,
+        "questions": 1,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "HOOK",
+      "emotion": "curiosity",
+      "emotion_intensity": 2,
+      "characters": [
+        "narrator (youngest girl)",
+        "Mama"
+      ],
+      "location": "plain coloured circle (no setting)",
+      "action": "Mama ties her orange wrapper",
+      "change": "The narrator asks whose orange wrapper this is and answers that it is Mama's",
+      "question_created": "Whose garment comes next?",
+      "page_turn_mechanism": [
+        "pattern_continuation"
+      ],
+      "page_turn_strength": 2,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "Mama is shown lifting the long wrapper over her head, mid-tying"
+        ],
+        "only_in_image": "Mama is shown lifting the long wrapper over her head, mid-tying; the text never says she is dressing up.",
+        "functions": [
+          "expression",
+          "extends_text"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [
+        "structure"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 2,
+      "spread": false,
+      "text": "Whose blue\nshirt is this?\nIt is Papa’s.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 8,
+        "sentences": 2,
+        "mean_sentence_words": 4,
+        "longest_sentence": 5,
+        "dialogue_ratio": 0.0,
+        "questions": 1,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "DISCOVERY",
+      "emotion": "curiosity",
+      "emotion_intensity": 2,
+      "characters": [
+        "narrator (youngest girl)",
+        "Papa"
+      ],
+      "location": "plain coloured circle",
+      "action": "Papa straightens his tie",
+      "change": "The same question is asked of a blue shirt, and the answer is Papa",
+      "question_created": "Whose garment comes next?",
+      "page_turn_mechanism": [
+        "pattern_continuation"
+      ],
+      "page_turn_strength": 2,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "Papa adjusts a tie and looks sideways with a small proud smile"
+        ],
+        "only_in_image": "Papa adjusts a tie and looks sideways with a small proud smile; the tie is never named.",
+        "functions": [
+          "expression",
+          "extends_text"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [
+        "structure"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 3,
+      "spread": false,
+      "text": "Whose yellow head\nwrap is this?\nIt is Gogo’s.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 9,
+        "sentences": 2,
+        "mean_sentence_words": 4.5,
+        "longest_sentence": 6,
+        "dialogue_ratio": 0.0,
+        "questions": 1,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "DISCOVERY",
+      "emotion": "curiosity",
+      "emotion_intensity": 2,
+      "characters": [
+        "narrator (youngest girl)",
+        "Gogo"
+      ],
+      "location": "plain coloured circle",
+      "action": "Gogo peeks up from the bottom of the frame",
+      "change": "The question moves to a yellow head wrap, which belongs to Gogo",
+      "question_created": "Whose garment comes next?",
+      "page_turn_mechanism": [
+        "pattern_continuation"
+      ],
+      "page_turn_strength": 2,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "Only the top of Gogo's head, her big round glasses and the wrap show above the bottom edge of the circle, as if she is short or peeking"
+        ],
+        "only_in_image": "Only the top of Gogo's head, her big round glasses and the wrap show above the bottom edge of the circle, as if she is short or peeking; the picture makes this a small visual joke.",
+        "functions": [
+          "joke",
+          "extends_text"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [
+        "surprise"
+      ],
+      "repetition": [
+        "structure"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 4,
+      "spread": false,
+      "text": "Whose pretty red\ndress is this?\nIt is Big Sister’s.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 10,
+        "sentences": 2,
+        "mean_sentence_words": 5,
+        "longest_sentence": 6,
+        "dialogue_ratio": 0.0,
+        "questions": 1,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "DISCOVERY",
+      "emotion": "curiosity",
+      "emotion_intensity": 2,
+      "characters": [
+        "narrator (youngest girl)",
+        "Big Sister"
+      ],
+      "location": "plain coloured circle",
+      "action": "Big Sister ties ribbons in her hair",
+      "change": "A red dress is asked about and belongs to Big Sister",
+      "question_created": "Whose garment comes next?",
+      "page_turn_mechanism": [
+        "pattern_continuation"
+      ],
+      "page_turn_strength": 2,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "Big Sister is tying long matching fabric ribbons into her hair puffs"
+        ],
+        "only_in_image": "Big Sister is tying long matching fabric ribbons into her hair puffs; the ribbons are not in the text and return as the closing vignette.",
+        "functions": [
+          "extends_text",
+          "motif"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [
+        "structure"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 5,
+      "spread": false,
+      "text": "Whose green and\nyellow flowery\ndress is this?\nIt is mine!",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 11,
+        "sentences": 2,
+        "mean_sentence_words": 5.5,
+        "longest_sentence": 8,
+        "dialogue_ratio": 0.0,
+        "questions": 1,
+        "exclamations": 1,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "TURN",
+      "emotion": "pride",
+      "emotion_intensity": 3,
+      "characters": [
+        "narrator (youngest girl)"
+      ],
+      "location": "plain coloured circle",
+      "action": "the narrator looks up, pleased",
+      "change": "The last garment in the pattern turns out to belong to the narrator herself, the first time she appears",
+      "question_created": "What will everyone do now that they are dressed?",
+      "page_turn_mechanism": [
+        "reveal",
+        "pattern_continuation"
+      ],
+      "page_turn_strength": 3,
+      "page_turn_note": "The question and its answer share one page, so the turn carries the pattern rather than suspense; this page is the one twist (the narrator is the owner).",
+      "illustration": {
+        "available": true,
+        "notes": [
+          "Only the picture shows who the speaking \"I\" is: a small girl with pigtails in the green and yellow print, the same print as the front endpaper."
+        ],
+        "only_in_image": "Only the picture shows who the speaking \"I\" is: a small girl with pigtails in the green and yellow print, the same print as the front endpaper.",
+        "functions": [
+          "reveal",
+          "expression"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [
+        "structure"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 6,
+      "spread": false,
+      "text": "“I love my orange\nwrapper.”\nMama twirls.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 7,
+        "sentences": 2,
+        "mean_sentence_words": 3.5,
+        "longest_sentence": 5,
+        "dialogue_ratio": 0.714,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "ESCALATION",
+      "emotion": "joy",
+      "emotion_intensity": 3,
+      "characters": [
+        "Mama"
+      ],
+      "location": "plain coloured circle",
+      "action": "Mama twirls in a full wrapper skirt",
+      "change": "The second pattern begins: Mama says she loves her wrapper and twirls",
+      "question_created": "How will each family member show their love for their clothes?",
+      "page_turn_mechanism": [
+        "pattern_continuation"
+      ],
+      "page_turn_strength": 2,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "The full outfit is now shown: matching skirt flaring as she spins, the head wrap ends flying."
+        ],
+        "only_in_image": "The full outfit is now shown: matching skirt flaring as she spins, the head wrap ends flying.",
+        "functions": [
+          "energetic_page",
+          "repeats_text"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [
+        "physical"
+      ],
+      "repetition": [
+        "structure",
+        "action"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 7,
+      "spread": false,
+      "text": "“I love my blue shirt.”\nPapa bows.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 7,
+        "sentences": 2,
+        "mean_sentence_words": 3.5,
+        "longest_sentence": 5,
+        "dialogue_ratio": 0.714,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "ESCALATION",
+      "emotion": "humor",
+      "emotion_intensity": 2,
+      "characters": [
+        "Papa"
+      ],
+      "location": "plain coloured circle",
+      "action": "Papa bows with a flourish",
+      "change": "Papa says he loves his shirt and takes a bow",
+      "question_created": "How will Gogo show hers?",
+      "page_turn_mechanism": [
+        "pattern_continuation",
+        "humor"
+      ],
+      "page_turn_strength": 2,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "Papa bows theatrically with one arm sweeping out and eyes closed, a little showman pose."
+        ],
+        "only_in_image": "Papa bows theatrically with one arm sweeping out and eyes closed, a little showman pose.",
+        "functions": [
+          "joke",
+          "expression"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [
+        "character_behavior",
+        "physical"
+      ],
+      "repetition": [
+        "structure",
+        "action"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 8,
+      "spread": false,
+      "text": "“I love my yellow\nhead wrap.”\nGogo jiggles.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 8,
+        "sentences": 2,
+        "mean_sentence_words": 4,
+        "longest_sentence": 6,
+        "dialogue_ratio": 0.75,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "ESCALATION",
+      "emotion": "humor",
+      "emotion_intensity": 3,
+      "characters": [
+        "Gogo"
+      ],
+      "location": "plain coloured circle",
+      "action": "Gogo jiggles in a full matching outfit",
+      "change": "Gogo says she loves her head wrap and jiggles",
+      "question_created": "What will Big Sister do?",
+      "page_turn_mechanism": [
+        "pattern_continuation",
+        "humor"
+      ],
+      "page_turn_strength": 2,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "Gogo, short and round in a full head-to-toe matching print, wiggles with a fist up and a deadpan face"
+        ],
+        "only_in_image": "Gogo, short and round in a full head-to-toe matching print, wiggles with a fist up and a deadpan face; the comedy of a grandmother dancing is drawn, not told.",
+        "functions": [
+          "joke",
+          "energetic_page"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [
+        "physical",
+        "character_behavior"
+      ],
+      "repetition": [
+        "structure",
+        "action"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 9,
+      "spread": false,
+      "text": "“I love my pretty\nred dress.”\nBig Sister jumps\nup and down.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 12,
+        "sentences": 2,
+        "mean_sentence_words": 6,
+        "longest_sentence": 6,
+        "dialogue_ratio": 0.5,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "ESCALATION",
+      "emotion": "excitement",
+      "emotion_intensity": 3,
+      "characters": [
+        "Big Sister"
+      ],
+      "location": "plain coloured circle",
+      "action": "Big Sister jumps with ribbons flying",
+      "change": "Big Sister says she loves her dress and jumps up and down",
+      "question_created": "What will the narrator do?",
+      "page_turn_mechanism": [
+        "pattern_continuation"
+      ],
+      "page_turn_strength": 2,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "Mid-jump with eyes shut and ribbons streaming, the frilled dress flaring."
+        ],
+        "only_in_image": "Mid-jump with eyes shut and ribbons streaming, the frilled dress flaring.",
+        "functions": [
+          "energetic_page",
+          "repeats_text"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [
+        "physical"
+      ],
+      "repetition": [
+        "structure",
+        "action"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 10,
+      "spread": false,
+      "text": "“I love my green\nflowery dress.”\nI clap my hands.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 10,
+        "sentences": 2,
+        "mean_sentence_words": 5,
+        "longest_sentence": 6,
+        "dialogue_ratio": 0.6,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "ESCALATION",
+      "emotion": "joy",
+      "emotion_intensity": 3,
+      "characters": [
+        "narrator (youngest girl)"
+      ],
+      "location": "plain coloured circle",
+      "action": "the narrator claps her hands",
+      "change": "The narrator says she loves her dress and claps; every family member has now shown off",
+      "question_created": "What are they all getting ready for?",
+      "page_turn_mechanism": [
+        "anticipation"
+      ],
+      "page_turn_strength": 3,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "The narrator is the smallest and her move is the smallest (a clap), drawn with a shy, delighted smile."
+        ],
+        "only_in_image": "The narrator is the smallest and her move is the smallest (a clap), drawn with a shy, delighted smile.",
+        "functions": [
+          "expression",
+          "repeats_text"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [
+        "structure",
+        "action"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 11,
+      "spread": false,
+      "text": "We are ready.\nSNAP!",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 4,
+        "sentences": 2,
+        "mean_sentence_words": 2,
+        "longest_sentence": 3,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 1,
+        "direct_address": 0,
+        "sound_words": 1
+      },
+      "beat": "CLIMAX",
+      "emotion": "excitement",
+      "emotion_intensity": 4,
+      "characters": [
+        "narrator (youngest girl)",
+        "Mama",
+        "Papa",
+        "Gogo",
+        "Big Sister"
+      ],
+      "location": "a white page with the family; a camera on a tripod",
+      "action": "the family poses together and the camera flashes",
+      "change": "For the first time the whole family stands together; the camera goes off with a loud flash",
+      "question_created": "What does the photo look like?",
+      "page_turn_mechanism": [
+        "anticipation",
+        "reveal"
+      ],
+      "page_turn_strength": 4,
+      "page_turn_note": "The flash and sound word sit at the right edge of the spread; the turn reveals the result (the photo). Real publisher layout.",
+      "illustration": {
+        "available": true,
+        "notes": [
+          "Left page: the family crowd together, Papa holding the narrator, Mama's hand on Big Sister. Right page: a camera on a tripod with a starburst flash and the sound word. No photographer is shown, so the reader infers a timer (INFERRED). This is the first page with a hint of the title's photo."
+        ],
+        "only_in_image": "Left page: the family crowd together, Papa holding the narrator, Mama's hand on Big Sister. Right page: a camera on a tripod with a starburst flash and the sound word. No photographer is shown, so the reader infers a timer (INFERRED). This is the first page with a hint of the title's photo.",
+        "functions": [
+          "reveal",
+          "energetic_page"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 12,
+      "spread": false,
+      "text": "",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 0,
+        "sentences": 0,
+        "mean_sentence_words": 0,
+        "longest_sentence": 0,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "ENDING",
+      "emotion": "belonging",
+      "emotion_intensity": 2,
+      "characters": [
+        "narrator (youngest girl)",
+        "Mama",
+        "Papa",
+        "Gogo",
+        "Big Sister"
+      ],
+      "location": "the photo itself, a patterned blue background",
+      "action": "the finished family photo",
+      "change": "The photo the book was building towards is shown, wordless: all five squeezed in, each in their own outfit",
+      "question_created": null,
+      "page_turn_mechanism": [
+        "none"
+      ],
+      "page_turn_strength": 0,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "The whole page is the finished portrait, the same image as the cover. The narrator sticks her tongue out and Big Sister has her hands on her head, small jokes the text never mentions"
+        ],
+        "only_in_image": "The whole page is the finished portrait, the same image as the cover. The narrator sticks her tongue out and Big Sister has her hands on her head, small jokes the text never mentions; Papa's eyes look off to the side.",
+        "functions": [
+          "quiet_page",
+          "joke",
+          "motif"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [
+        "surprise"
+      ],
+      "repetition": [
+        "callback"
+      ],
+      "label": "OBSERVED"
+    }
+  ]
+}

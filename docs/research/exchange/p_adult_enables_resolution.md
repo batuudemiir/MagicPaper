@@ -1,8 +1,8 @@
 # p_adult_enables_resolution
 
-**Status:** decided · **Target:** `writing_guidance` · claim `c_adult_enables_resolution` (LOW, 10/29 works)
+**Status:** decided · **Target:** `writing_guidance` · claim `c_adult_enables_resolution` (LOW, 11/35 works)
 
-> In 10 of 29 books with a problem an adult makes the resolution possible (a tickle, an injection, a 'yes', a repairer called, a carpenter's ramp, a grandmother's new bucket, a garden replanted, a scare explained away); in 19 the child, a peer or an animal resolves it.
+> In 11 of 35 books with a problem an adult makes the resolution possible (a tickle, an injection, a 'yes', a repairer called, a carpenter's ramp, a grandmother's new bucket, a garden replanted, a scare explained away, a grandmother's gift of dancing shoes); in 24 the child, a peer or an animal resolves it.
 
 - Current: MagicPaper beats favour the child acting (take_charge, find_own_courage)
 - Suggested: No change; record that adult-enabled endings are common in this population, and track agency as the corpus grows.

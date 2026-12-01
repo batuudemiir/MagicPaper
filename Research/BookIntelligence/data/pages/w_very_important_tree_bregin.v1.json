@@ -1,0 +1,617 @@
+{
+  "work_id": "w_very_important_tree_bregin",
+  "analysis_version": "1",
+  "edition_id": "e_bookdash_a_very_important_tree",
+  "page_boundary_source": "publisher_layout",
+  "text_stored": true,
+  "pages": [
+    {
+      "page": 1,
+      "spread": false,
+      "text": "",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 0,
+        "sentences": 0,
+        "mean_sentence_words": 0,
+        "longest_sentence": 0,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "SETUP",
+      "emotion": "joy",
+      "emotion_intensity": 2,
+      "characters": [
+        "girl",
+        "tree"
+      ],
+      "location": "front yard by the fence",
+      "action": "the girl stretches her arms up to the big purple-trunked tree; a green car is parked beside it",
+      "change": "The girl and her tree are introduced; the parked car sits under the branches",
+      "question_created": "What is so special about this tree?",
+      "page_turn_mechanism": [
+        "new_information"
+      ],
+      "page_turn_strength": 2,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "sunbeams fall through the canopy; the girl's arms are raised as if greeting the tree",
+          "the car is parked under the far branches"
+        ],
+        "only_in_image": "The girl's love for the tree and the car's spot under its branches, which later causes the problem.",
+        "functions": [
+          "mood",
+          "environment"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 2,
+      "spread": false,
+      "text": "",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 0,
+        "sentences": 0,
+        "mean_sentence_words": 0,
+        "longest_sentence": 0,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "SETUP",
+      "emotion": "wonder",
+      "emotion_intensity": 2,
+      "characters": [
+        "monkeys",
+        "bird",
+        "caterpillar"
+      ],
+      "location": "inside the tree's canopy",
+      "action": "monkeys eat and toss red berries, a crested bird perches, bees and a butterfly fly, a caterpillar crawls",
+      "change": "The tree is shown as a home full of animals",
+      "question_created": "Who else lives in the tree?",
+      "page_turn_mechanism": [
+        "new_information"
+      ],
+      "page_turn_strength": 2,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "close view inside the branches; leaves and berries fall down from the playing monkeys"
+        ],
+        "only_in_image": "That the tree is a home for many animals and that they drop berries and leaves, the cause of the coming mess.",
+        "functions": [
+          "environment",
+          "extends_text"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [
+        "animal_behavior"
+      ],
+      "repetition": [],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 3,
+      "spread": false,
+      "text": "",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 0,
+        "sentences": 0,
+        "mean_sentence_words": 0,
+        "longest_sentence": 0,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "SETUP",
+      "emotion": "anticipation",
+      "emotion_intensity": 2,
+      "characters": [
+        "girl",
+        "man"
+      ],
+      "location": "yard and house door",
+      "action": "left: the girl plays in a pile of fallen leaves; right: a young man steps out of the house with car keys",
+      "change": "The man is introduced on his way to the car",
+      "question_created": "What will he find at the car?",
+      "page_turn_mechanism": [
+        "anticipation"
+      ],
+      "page_turn_strength": 3,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "split spread: a framed vignette of the girl on the left, a full scene of the man on the right"
+        ],
+        "only_in_image": "The man is heading for the car, setting up the discovery; the girl's leaf play shows fallen leaves as joy for her.",
+        "functions": [
+          "extends_text"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [],
+      "label": "INFERRED"
+    },
+    {
+      "page": 4,
+      "spread": false,
+      "text": "",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 0,
+        "sentences": 0,
+        "mean_sentence_words": 0,
+        "longest_sentence": 0,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "PROBLEM",
+      "emotion": "frustration",
+      "emotion_intensity": 4,
+      "characters": [
+        "man",
+        "monkeys"
+      ],
+      "location": "under the tree by the car",
+      "action": "the man finds his car covered in droppings, berries and leaves and shouts with fists raised",
+      "change": "The tree's animals have dirtied the car; the man is furious",
+      "question_created": "What will the angry man do about the tree?",
+      "page_turn_mechanism": [
+        "new_information"
+      ],
+      "page_turn_strength": 4,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "anger lines and a red anger symbol above the man; a monkey peeks from the branches with a guilty face"
+        ],
+        "only_in_image": "The whole problem: the dirty car and its cause, and the monkey's guilty look.",
+        "functions": [
+          "expression",
+          "joke"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [
+        "exaggeration",
+        "animal_behavior"
+      ],
+      "repetition": [],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 5,
+      "spread": false,
+      "text": "",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 0,
+        "sentences": 0,
+        "mean_sentence_words": 0,
+        "longest_sentence": 0,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "ESCALATION",
+      "emotion": "fear",
+      "emotion_intensity": 4,
+      "characters": [
+        "man",
+        "girl",
+        "workers"
+      ],
+      "location": "yard under the tree",
+      "action": "left: the man phones someone angrily; right: two tree workers arrive with a saw, rope and a chainsaw while the girl covers her mouth in shock",
+      "change": "The man has called tree cutters; the tree is in danger",
+      "question_created": "Will they cut down the tree?",
+      "page_turn_mechanism": [
+        "danger"
+      ],
+      "page_turn_strength": 5,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "the worker holds a phone as if just called; the caterpillar watches from a branch"
+        ],
+        "only_in_image": "That the man has ordered the tree cut down, and the girl's shock.",
+        "functions": [
+          "expression",
+          "reveal"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 6,
+      "spread": false,
+      "text": "",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 0,
+        "sentences": 0,
+        "mean_sentence_words": 0,
+        "longest_sentence": 0,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "CLIMAX",
+      "emotion": "fear",
+      "emotion_intensity": 5,
+      "characters": [
+        "girl",
+        "man",
+        "workers",
+        "monkeys"
+      ],
+      "location": "at the tree trunk",
+      "action": "the girl hugs the trunk and glares at the adults; the man and the workers stop, unsure",
+      "change": "The girl protects the tree with her body and the cutting stops",
+      "question_created": "Will the adults give up or make her move?",
+      "page_turn_mechanism": [
+        "question"
+      ],
+      "page_turn_strength": 4,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "the girl is small against the trunk; the adults stand in a row facing her; the monkey hides its eyes in the branches"
+        ],
+        "only_in_image": "The child's protest and the adults' hesitation; nothing is said.",
+        "functions": [
+          "expression"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 7,
+      "spread": false,
+      "text": "",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 0,
+        "sentences": 0,
+        "mean_sentence_words": 0,
+        "longest_sentence": 0,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "ESCALATION",
+      "emotion": "frustration",
+      "emotion_intensity": 3,
+      "characters": [
+        "girl",
+        "worker",
+        "monkeys"
+      ],
+      "location": "in front of the tree",
+      "action": "a worker kneels and offers the girl a shiny apple; she stands with arms raised and a stubborn face",
+      "change": "First attempt to coax her away fails",
+      "question_created": "What will they try next?",
+      "page_turn_mechanism": [
+        "pattern_continuation"
+      ],
+      "page_turn_strength": 3,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "sparkles around the apple make the bribe obvious; the chainsaw waits on the ground"
+        ],
+        "only_in_image": "The bribe and her refusal are shown only by gesture and face.",
+        "functions": [
+          "expression",
+          "joke"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [
+        "character_behavior"
+      ],
+      "repetition": [
+        "structure"
+      ],
+      "label": "INFERRED"
+    },
+    {
+      "page": 8,
+      "spread": false,
+      "text": "",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 0,
+        "sentences": 0,
+        "mean_sentence_words": 0,
+        "longest_sentence": 0,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "ESCALATION",
+      "emotion": "frustration",
+      "emotion_intensity": 3,
+      "characters": [
+        "girl",
+        "man",
+        "monkeys"
+      ],
+      "location": "yard, house door",
+      "action": "the man, now in an apron, comes out holding a sparkling cupcake; the girl sits on the ground with a hand out in a 'no' gesture",
+      "change": "Second attempt fails; the girl stays by the tree",
+      "question_created": "What will they try next?",
+      "page_turn_mechanism": [
+        "pattern_continuation"
+      ],
+      "page_turn_strength": 3,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "the man grins hopefully; the girl's frown is unchanged"
+        ],
+        "only_in_image": "The man himself tries a sweeter bribe and she still refuses.",
+        "functions": [
+          "expression",
+          "joke"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [
+        "character_behavior",
+        "repetition"
+      ],
+      "repetition": [
+        "structure"
+      ],
+      "label": "INFERRED"
+    },
+    {
+      "page": 9,
+      "spread": false,
+      "text": "",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 0,
+        "sentences": 0,
+        "mean_sentence_words": 0,
+        "longest_sentence": 0,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "ESCALATION",
+      "emotion": "frustration",
+      "emotion_intensity": 3,
+      "characters": [
+        "girl",
+        "man"
+      ],
+      "location": "yard by the tree",
+      "action": "left: the man presents a shiny new bicycle with streamers; right: close-up of the girl, eyes shut, arms crossed, turning her head away",
+      "change": "Third and biggest offer refused; the girl will not move",
+      "question_created": "How can this end?",
+      "page_turn_mechanism": [
+        "pattern_continuation",
+        "question"
+      ],
+      "page_turn_strength": 3,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "the close-up vignette on the right enlarges her refusal"
+        ],
+        "only_in_image": "The biggest bribe and her firm refusal in a close-up.",
+        "functions": [
+          "expression",
+          "joke"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [
+        "character_behavior",
+        "repetition"
+      ],
+      "repetition": [
+        "structure"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 10,
+      "spread": false,
+      "text": "",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 0,
+        "sentences": 0,
+        "mean_sentence_words": 0,
+        "longest_sentence": 0,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "TURN",
+      "emotion": "wonder",
+      "emotion_intensity": 3,
+      "characters": [
+        "girl",
+        "man",
+        "bird"
+      ],
+      "location": "yard, looking up at the tree",
+      "action": "the girl takes the man's hand and points up; the bird flies to a nest high in the tree; close-up of the bird feeding two chicks",
+      "change": "The girl shows the man why the tree matters: it holds a nest of young birds",
+      "question_created": "Will he change his mind?",
+      "page_turn_mechanism": [
+        "reveal"
+      ],
+      "page_turn_strength": 4,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "the man kneels at her height and gapes in surprise; the right page is a round close-up of the nest"
+        ],
+        "only_in_image": "The reason the tree matters and the man's change of heart are shown only in the pictures.",
+        "functions": [
+          "reveal",
+          "expression"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 11,
+      "spread": false,
+      "text": "",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 0,
+        "sentences": 0,
+        "mean_sentence_words": 0,
+        "longest_sentence": 0,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "SOLUTION",
+      "emotion": "curiosity",
+      "emotion_intensity": 2,
+      "characters": [
+        "man",
+        "workers"
+      ],
+      "location": "yard by the tree",
+      "action": "left: the man has an idea (a lightbulb above his head); right: the workers carry a roof sheet and timber instead of saws",
+      "change": "The man finds a new plan: build a cover for the car instead of cutting the tree",
+      "question_created": "What are they building?",
+      "page_turn_mechanism": [
+        "anticipation"
+      ],
+      "page_turn_strength": 3,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "lightbulb symbol; the saws are gone, replaced by building materials"
+        ],
+        "only_in_image": "The idea and the change of plan; what they build is not yet shown.",
+        "functions": [
+          "extends_text",
+          "reveal"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 12,
+      "spread": false,
+      "text": "",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 0,
+        "sentences": 0,
+        "mean_sentence_words": 0,
+        "longest_sentence": 0,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "ENDING",
+      "emotion": "joy",
+      "emotion_intensity": 3,
+      "characters": [
+        "girl",
+        "man",
+        "worker",
+        "monkeys",
+        "bird"
+      ],
+      "location": "yard under the tree",
+      "action": "a carport now shelters the clean car; the man polishes it; the girl shares a cupcake with a worker under the tree; a monkey holds the apple; the new bicycle leans by the fence",
+      "change": "Everyone shares the yard: the tree stays, the car is covered",
+      "question_created": null,
+      "page_turn_mechanism": [],
+      "page_turn_strength": null,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "all three offered gifts reappear: apple with the monkey, cupcakes shared, bicycle by the fence; the bird sits on the carport roof"
+        ],
+        "only_in_image": "The whole resolution, including the return of the apple, cupcake and bicycle as shared goods.",
+        "functions": [
+          "reveal",
+          "motif",
+          "mood"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [
+        "animal_behavior"
+      ],
+      "repetition": [
+        "callback"
+      ],
+      "label": "OBSERVED"
+    }
+  ]
+}

@@ -1,0 +1,389 @@
+{
+  "work_id": "w_beautiful_day_bregin",
+  "analysis_version": "1",
+  "edition_id": "e_bookdash_a_beautiful_day",
+  "status": "draft",
+  "analyst": null,
+  "analyzed_at": null,
+  "completeness": "full",
+  "summary_paraphrase": "Mom wakes Nicholas on a sunny morning and Dad proposes a picnic by the river. Nicholas asks for his friend Jacob, and the donkey and dog invite themselves while the birds lead the way. On the walk Nicholas races the donkey to a tree and loses, complaining that four legs is unfair; the boys trade tricks, then everyone races into the river and eats together. At sunset Mom says it is time to go home, Nicholas waves goodbye to Jacob, and the last page shows him asleep with the dog while the donkey sleeps outside under the stars.",
+  "beats": [
+    {
+      "beat": "SETUP",
+      "start_page": 1,
+      "end_page": 1,
+      "intensity": 2,
+      "function": "a bright morning; the boy greets the sun"
+    },
+    {
+      "beat": "DESIRE",
+      "start_page": 2,
+      "end_page": 2,
+      "intensity": 2,
+      "function": "Dad proposes the picnic; Nicholas adds his friend"
+    },
+    {
+      "beat": "SETUP",
+      "start_page": 3,
+      "end_page": 4,
+      "intensity": 3,
+      "function": "animals join; the party walks out (wordless)"
+    },
+    {
+      "beat": "FIRST_ATTEMPT",
+      "start_page": 5,
+      "end_page": 6,
+      "intensity": 3,
+      "function": "the race to the tree, lost to the donkey"
+    },
+    {
+      "beat": "ESCALATION",
+      "start_page": 7,
+      "end_page": 7,
+      "intensity": 3,
+      "function": "show-off tricks"
+    },
+    {
+      "beat": "DISCOVERY",
+      "start_page": 8,
+      "end_page": 8,
+      "intensity": 2,
+      "function": "the river picnic spot"
+    },
+    {
+      "beat": "CLIMAX",
+      "start_page": 9,
+      "end_page": 9,
+      "intensity": 4,
+      "function": "everyone jumps in the river"
+    },
+    {
+      "beat": "EMOTIONAL_PAYOFF",
+      "start_page": 10,
+      "end_page": 10,
+      "intensity": 2,
+      "function": "shared meal"
+    },
+    {
+      "beat": "ENDING",
+      "start_page": 11,
+      "end_page": 12,
+      "intensity": 1,
+      "function": "sunset goodbye, then a wordless sleep page"
+    }
+  ],
+  "beat_positions": {
+    "SETUP": 0.0,
+    "DESIRE": 0.091,
+    "FIRST_ATTEMPT": 0.364,
+    "ESCALATION": 0.545,
+    "DISCOVERY": 0.636,
+    "CLIMAX": 0.727,
+    "EMOTIONAL_PAYOFF": 0.818,
+    "ENDING": 0.909
+  },
+  "characters": [
+    {
+      "id": "nicholas",
+      "name": "Nicholas",
+      "role": "protagonist",
+      "age": "about 5-6 (picture)",
+      "desire": "to enjoy the day with his friend and to win",
+      "fear": null,
+      "goal": "have the picnic with Jacob",
+      "problem": "loses the race to the donkey",
+      "change": "none inner; from waking to sleeping",
+      "relation_to_protagonist": "self",
+      "humor_source": "his protest that the donkey's four legs are unfair",
+      "tension_source": "the lost race"
+    },
+    {
+      "id": "jacob",
+      "name": "Jacob",
+      "role": "companion",
+      "desire": "to play and to out-trick Nicholas",
+      "change": "none",
+      "relation_to_protagonist": "best friend",
+      "humor_source": "his hat falls off; the donkey eats his shoe (picture)",
+      "tension_source": "friendly rivalry"
+    },
+    {
+      "id": "donkey",
+      "name": "Donkey",
+      "role": "comic",
+      "desire": "to come to the picnic and win",
+      "change": "none",
+      "relation_to_protagonist": "family animal",
+      "humor_source": "boasts after the race, back-flops into the river, eats a shoe",
+      "tension_source": "wins the race"
+    },
+    {
+      "id": "dog",
+      "name": "Dog",
+      "role": "animal_companion",
+      "desire": "to come too",
+      "change": "none",
+      "relation_to_protagonist": "pet who sleeps with him",
+      "humor_source": "rolls over during the tricks, steals a sandwich (picture)",
+      "tension_source": null
+    },
+    {
+      "id": "mom",
+      "name": "Mom",
+      "role": "family_member",
+      "relation_to_protagonist": "mother",
+      "desire": "a good day for the family",
+      "change": "none",
+      "humor_source": null,
+      "tension_source": null
+    },
+    {
+      "id": "dad",
+      "name": "Dad",
+      "role": "family_member",
+      "relation_to_protagonist": "father",
+      "desire": "a picnic by the river",
+      "change": "none",
+      "humor_source": "carries the basket on his head, arms waving (picture)",
+      "tension_source": null
+    },
+    {
+      "id": "monkey",
+      "name": "monkey (never named)",
+      "role": "comic",
+      "relation_to_protagonist": "a wild onlooker",
+      "desire": null,
+      "change": "none",
+      "humor_source": "copies the tricks; is the closing vignette",
+      "tension_source": null
+    }
+  ],
+  "protagonist_agency": 3,
+  "emotional_curve": [
+    2,
+    2,
+    3,
+    2,
+    3,
+    2,
+    3,
+    2,
+    4,
+    2,
+    1,
+    0
+  ],
+  "humor_notes": "Gentle situational comedy, mostly in the pictures: the donkey's victory grin, the donkey back-flopping into the river, the dog stealing a sandwich and the donkey chewing a shoe at the picnic, the baby and monkey copying the boys' tricks. The one spoken joke is Nicholas blaming his loss on the donkey's four legs. (INFERRED)",
+  "repetition": [
+    {
+      "type": "structure",
+      "description": "every line is a short speech followed by 'says [name]'",
+      "pages": [
+        1,
+        2,
+        3,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "functions": [
+        "rhythm"
+      ],
+      "effective": null,
+      "why": "a steady read-aloud rhythm, but it is a tag, not a line a child can join"
+    },
+    {
+      "type": "phrase",
+      "description": "a race challenge returns: to the tree (Nicholas) and to the water (Jacob)",
+      "pages": [
+        5,
+        9
+      ],
+      "functions": [
+        "anticipation",
+        "humor"
+      ],
+      "effective": true,
+      "why": "the second race is the friend's turn and ends in shared play rather than a winner"
+    },
+    {
+      "type": "callback",
+      "description": "the book opens with the boy in bed under a window at sunrise and closes with him asleep in bed seen through a window under stars",
+      "pages": [
+        1,
+        12
+      ],
+      "functions": [
+        "comfort",
+        "memory"
+      ],
+      "effective": true,
+      "why": "a picture bookend: the same bed frames the whole day"
+    }
+  ],
+  "visual_storytelling": {
+    "available": true,
+    "notes": [
+      "2 of 12 story pages are wordless (4: the walk; 12: the sleep), and the book ends without words. (OBSERVED)",
+      "A monkey appears on 3 spreads and the closing vignette but is never mentioned in the text. (OBSERVED)",
+      "The picnic jokes (shoe-eating donkey, sandwich-stealing dog, wandering baby) are picture-only. (OBSERVED)",
+      "The window on page 2 already shows Jacob waving by the river: the picture answers the question before the text. (OBSERVED)",
+      "Light runs from sunrise (page 1) through noon blues to a pink-violet sunset (11) and a starry night (12). (OBSERVED)"
+    ]
+  },
+  "strengths": [
+    "a complete day frame from waking to sleeping, with light carrying the time of day",
+    "short spoken lines (mean about 5 words), each with a named speaker",
+    "the child proposes the friend and starts the first race; the friend gets his own race later",
+    "a wordless sleep page lands the book at intensity 0"
+  ],
+  "weaknesses": [
+    "the one setback (the lost race) is dropped, not resolved",
+    "adults propose the outing, choose the spot, call the meal and end the day",
+    "much of the humour and the ending live only in pictures (text-only today, m005)"
+  ],
+  "anti_patterns": [
+    {
+      "id": "unclear_stakes",
+      "pages": [
+        5,
+        6
+      ],
+      "note": "the lost race has no consequence and is never returned to"
+    }
+  ],
+  "child_appeal_heuristic": {
+    "label": "Research heuristic — not validated",
+    "scores": {
+      "curiosity": 2,
+      "humor": 4,
+      "participation": 2,
+      "emotional_identification": 4,
+      "surprise": 3,
+      "character_warmth": 5,
+      "agency": 3,
+      "visual_novelty": 4,
+      "predictability_balance": 4,
+      "resolution_satisfaction": 4
+    },
+    "rationale": "Scores are the analyst's reading of the pages, not observations of children."
+  },
+  "content_flags": [
+    "unsafe_behavior_imitable"
+  ],
+  "age_suitability": {
+    "magicpaper": "suitable",
+    "notes": "A calm family day out that ends in sleep. Mild flag: children leap into a river (picture only, parents nearby on the previous page). The peak (the swim) is research intensity 4 of 5, about 2 on the engine's 0-3 scale, and is play, not peril. The text-only reading keeps the day frame but loses the wordless walk, the jokes and the wordless sleep page (m005)."
+  },
+  "metrics": {
+    "computed_by": "cli",
+    "pages": 12,
+    "total_words": 126,
+    "words_per_page": {
+      "min": 0,
+      "median": 9.0,
+      "max": 22
+    },
+    "mean_sentence_words": 5.48,
+    "longest_sentence": 8,
+    "type_token_ratio": 0.571,
+    "dialogue_ratio": 0.738,
+    "questions": 1,
+    "questions_per_page": 0.08,
+    "direct_address": 3,
+    "sound_words": 0,
+    "lexicon_note": "direct_address and sound_words are lexicon counts: a floor, not a measure. direct_address counts second-person words anywhere, dialogue included — it is not narrator-to-reader address",
+    "repetition": {
+      "repeated_phrases": {
+        "race you to": 2
+      },
+      "refrains": {},
+      "top_sentence_openers": {
+        "i": 4,
+        "what": 1,
+        "wake": 1,
+        "hello": 1,
+        "good": 1
+      },
+      "end_rhyme_pairs": 0,
+      "end_rhyme_note": "heuristic: consecutive lines sharing a final two letters"
+    }
+  },
+  "_template_help": {
+    "beats": "[{beat, start_page, end_page, intensity 0-5, function}] — research beats from vocab",
+    "characters": "[{id, name, role, age, personality, desire, fear, goal, problem, strengths, weakness, change, relation_to_protagonist, humor_source, tension_source}]",
+    "repetition": "[{type, description, pages, functions[], effective: true|false|null, why}]",
+    "anti_patterns": "[{id, pages, note}]",
+    "child_appeal_heuristic": "scores 1-5 per appeal dimension; label is set by the CLI"
+  },
+  "craft": {
+    "causal_chain": [
+      {
+        "cause": "a sunny morning",
+        "effect": "Dad proposes a picnic by the river",
+        "pages": [
+          1,
+          2
+        ],
+        "driver": "adult"
+      },
+      {
+        "cause": "Nicholas asks for his friend and the animals ask to come",
+        "effect": "a big party sets out behind the birds",
+        "pages": [
+          2,
+          4
+        ],
+        "driver": "protagonist"
+      },
+      {
+        "cause": "Nicholas challenges a race to the tree",
+        "effect": "the donkey wins and Nicholas protests",
+        "pages": [
+          5,
+          6
+        ],
+        "driver": "protagonist"
+      },
+      {
+        "cause": "the boys try to out-trick each other",
+        "effect": "everyone copies and plays",
+        "pages": [
+          7,
+          7
+        ],
+        "driver": "peer"
+      },
+      {
+        "cause": "they reach the river and Jacob calls a race",
+        "effect": "everyone swims",
+        "pages": [
+          8,
+          9
+        ],
+        "driver": "peer"
+      },
+      {
+        "cause": "Mom calls the meal and then the end of the day",
+        "effect": "they eat, say goodbye and Nicholas falls asleep",
+        "pages": [
+          10,
+          12
+        ],
+        "driver": "adult"
+      }
+    ],
+    "ending": {
+      "type": "settling_to_sleep",
+      "answers": "what will they do with this beautiful day",
+      "last_page_move": "a wordless night page: the boy asleep holding the dog, the donkey asleep outside under the stars",
+      "returns_to_opening": true,
+      "pages_after_resolution": 3
+    },
+    "writer_note": "Bookend the day in the same bed: open with the child greeting the morning at the window, close on the child asleep with the companion. Let the child propose the day's best ideas (who comes, the first game) so the adults only frame it. In MagicPaper's text-only bedtime stories say the sleep in one short calm sentence instead of a wordless page (m005), and keep the last third winding down (m004)."
+  }
+}

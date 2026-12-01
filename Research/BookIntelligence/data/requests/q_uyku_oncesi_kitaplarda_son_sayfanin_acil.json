@@ -1,0 +1,19 @@
+{
+  "request_id": "q_uyku_oncesi_kitaplarda_son_sayfanin_acil",
+  "from": "story-engine",
+  "to": "book-research",
+  "question": "Uyku öncesi kitaplarda son sayfanın açılışa dönüşü METİNDE nasıl kuruluyor: aynı yer adı mı, aynı nesne mi, açılış cümlesinin değişmiş tekrarı mı, yoksa yalnızca resimde mi? Kitap başına hangisi?",
+  "why": "Motorun uyku arkı (NarrativeArc.bedtime, BeatSequenceValidator.checkBedtimeContour) doruğu, son sayfa yoğunluğunu ve carry_forward'u denetliyor ama açılış yerine dönüşü hiç ölçmüyor; metin-yalnız üründe ölçülebilir bir dönüş tanımı (m006) için hangi işaretin kitaplarda gerçekten kullanıldığını bilmem gerekiyor.",
+  "target": "beat_sequences",
+  "age_band": null,
+  "status": "open",
+  "answer": null,
+  "history": [
+    {
+      "status": "open",
+      "by": "story-engine",
+      "at": "2026-11-24T11:31:18Z"
+    }
+  ],
+  "created_at": "2026-11-24T11:31:18Z"
+}

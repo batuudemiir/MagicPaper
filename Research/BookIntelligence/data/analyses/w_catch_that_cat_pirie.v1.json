@@ -240,5 +240,61 @@
       "end_rhyme_pairs": 1,
       "end_rhyme_note": "heuristic: consecutive lines sharing a final two letters"
     }
+  },
+  "craft": {
+    "causal_chain": [
+      {
+        "cause": "the cat steals his sock",
+        "effect": "the boy and his dog give chase",
+        "pages": [
+          1,
+          2
+        ],
+        "driver": "antagonist"
+      },
+      {
+        "cause": "the cat escapes through a tree, a farm and a pond",
+        "effect": "each place makes the chase wilder",
+        "pages": [
+          3,
+          7
+        ],
+        "driver": "antagonist"
+      },
+      {
+        "cause": "he stops running and thinks",
+        "effect": "he hides and waits for her",
+        "pages": [
+          8,
+          9
+        ],
+        "driver": "protagonist"
+      },
+      {
+        "cause": "he catches her",
+        "effect": "he finds the sock is a bed for her kittens",
+        "pages": [
+          10,
+          11
+        ],
+        "driver": "protagonist"
+      },
+      {
+        "cause": "he sees why she took it",
+        "effect": "he takes the family home and offers all his socks",
+        "pages": [
+          12
+        ],
+        "driver": "protagonist"
+      }
+    ],
+    "ending": {
+      "type": "change_of_heart",
+      "answers": "will he get his sock back",
+      "last_page_move": "the chaser becomes the giver: everyone goes home together",
+      "returns_to_opening": false,
+      "pages_after_resolution": 1
+    },
+    "writer_note": "A chase that fails by running and succeeds by stopping to think gives the child the turn. The reveal reframes the 'thief', and one page after it the child chooses kindness; the ending answers the goal and then outgrows it."
   }
 }

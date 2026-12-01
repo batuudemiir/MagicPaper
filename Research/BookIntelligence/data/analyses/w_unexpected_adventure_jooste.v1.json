@@ -221,5 +221,61 @@
       "end_rhyme_pairs": 0,
       "end_rhyme_note": "heuristic: consecutive lines sharing a final two letters"
     }
+  },
+  "craft": {
+    "causal_chain": [
+      {
+        "cause": "a reluctant boy opens a library book",
+        "effect": "the book opens into a world he enters",
+        "pages": [
+          1,
+          3
+        ],
+        "driver": "protagonist"
+      },
+      {
+        "cause": "he runs off the edge of each scene",
+        "effect": "he falls from land to sea to space",
+        "pages": [
+          4,
+          7
+        ],
+        "driver": "chance"
+      },
+      {
+        "cause": "his helmet floats off and he tumbles",
+        "effect": "an eagle catches him and carries him",
+        "pages": [
+          8,
+          9
+        ],
+        "driver": "companion"
+      },
+      {
+        "cause": "he rests on the eagle's white feathers",
+        "effect": "the feathers become the library floor, the carer beside him",
+        "pages": [
+          10,
+          11
+        ],
+        "driver": "chance"
+      },
+      {
+        "cause": "he has been on a journey",
+        "effect": "he walks home telling it, the opposite of the sullen walk in",
+        "pages": [
+          12
+        ],
+        "driver": "protagonist"
+      }
+    ],
+    "ending": {
+      "type": "return_home",
+      "answers": "will the boy who did not want to come enjoy the library",
+      "last_page_move": "the walk home mirrors the walk in, mood reversed",
+      "returns_to_opening": true,
+      "pages_after_resolution": 1
+    },
+    "writer_note": "A mirrored first and last scene shows the change without stating it. The way back is a soft dissolve (feathers become the floor), not a jolt. In a text-only tale, name the mirror in one line: the same street, now he is talking."
   }
 }

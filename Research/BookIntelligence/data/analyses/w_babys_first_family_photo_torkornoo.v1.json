@@ -1,0 +1,330 @@
+{
+  "work_id": "w_babys_first_family_photo_torkornoo",
+  "analysis_version": "1",
+  "edition_id": "e_bookdash_babys_first_family_photo",
+  "status": "draft",
+  "analyst": null,
+  "analyzed_at": null,
+  "completeness": "full",
+  "summary_paraphrase": "A small girl looks at the clothes her family has put on and, one by one, asks whose each piece is: her mother's wrapper, her father's shirt, her grandmother's head wrap, her big sister's dress, and finally her own flowery dress. Then each of them says they love their outfit and shows it with a movement: a twirl, a bow, a wiggle, a jump, a clap. Ready at last, they pose together, the camera flashes, and the last page is the family photo itself.",
+  "beats": [
+    {
+      "beat": "HOOK",
+      "start_page": 1,
+      "end_page": 1,
+      "intensity": 2,
+      "function": "the 'whose is this?' question pattern starts with Mama"
+    },
+    {
+      "beat": "DISCOVERY",
+      "start_page": 2,
+      "end_page": 4,
+      "intensity": 2,
+      "function": "the pattern names Papa, Gogo and Big Sister through one garment each"
+    },
+    {
+      "beat": "TURN",
+      "start_page": 5,
+      "end_page": 5,
+      "intensity": 3,
+      "function": "the last garment is the narrator's own: she enters the book"
+    },
+    {
+      "beat": "ESCALATION",
+      "start_page": 6,
+      "end_page": 10,
+      "intensity": 3,
+      "function": "second pattern: each says they love their outfit and shows it with a bigger body move"
+    },
+    {
+      "beat": "CLIMAX",
+      "start_page": 11,
+      "end_page": 11,
+      "intensity": 4,
+      "function": "all together, the camera flashes"
+    },
+    {
+      "beat": "ENDING",
+      "start_page": 12,
+      "end_page": 12,
+      "intensity": 2,
+      "function": "wordless: the finished family photo"
+    }
+  ],
+  "beat_positions": {
+    "HOOK": 0.0,
+    "DISCOVERY": 0.091,
+    "TURN": 0.364,
+    "ESCALATION": 0.455,
+    "CLIMAX": 0.909,
+    "ENDING": 1.0
+  },
+  "characters": [
+    {
+      "id": "narrator",
+      "name": "unnamed youngest girl (the 'Baby' of the title, INFERRED)",
+      "role": "protagonist",
+      "age": "toddler to about 4 (picture)",
+      "desire": "to have her own dress counted with the family's",
+      "fear": null,
+      "goal": "be part of the family photo",
+      "problem": "none",
+      "change": "from asker on the edge of the pattern to owner and member of the photo",
+      "relation_to_protagonist": "self",
+      "humor_source": "sticks her tongue out in the final photo (picture only)",
+      "tension_source": null
+    },
+    {
+      "id": "mama",
+      "name": "Mama",
+      "role": "family_member",
+      "desire": "to show her orange wrapper",
+      "change": "none",
+      "relation_to_protagonist": "mother",
+      "humor_source": "twirls",
+      "tension_source": null
+    },
+    {
+      "id": "papa",
+      "name": "Papa",
+      "role": "family_member",
+      "desire": "to show his blue shirt",
+      "change": "none",
+      "relation_to_protagonist": "father",
+      "humor_source": "theatrical bow",
+      "tension_source": null
+    },
+    {
+      "id": "gogo",
+      "name": "Gogo",
+      "role": "family_member",
+      "desire": "to show her yellow head wrap",
+      "change": "none",
+      "relation_to_protagonist": "grandmother",
+      "humor_source": "peeks in from the bottom of the frame; deadpan wiggle dance",
+      "tension_source": null
+    },
+    {
+      "id": "big_sister",
+      "name": "Big Sister",
+      "role": "family_member",
+      "desire": "to show her red dress",
+      "change": "none",
+      "relation_to_protagonist": "older sister",
+      "humor_source": "hands on her head in the photo",
+      "tension_source": null
+    }
+  ],
+  "protagonist_agency": 2,
+  "emotional_curve": [
+    2,
+    2,
+    2,
+    2,
+    3,
+    3,
+    2,
+    3,
+    3,
+    3,
+    4,
+    2
+  ],
+  "humor_notes": "Humour is gentle and almost all in the pictures: Gogo peeking up from the bottom edge of her frame, Papa's showman bow, Gogo's deadpan wiggle, the narrator's tongue in the final photo. The verbs (twirls, bows, jiggles, jumps) invite the reader and child to act them out. (INFERRED)",
+  "repetition": [
+    {
+      "type": "structure",
+      "description": "five pages repeat the frame 'whose [colour] [garment] is this? It is [person]'s', the fifth turning to the narrator",
+      "pages": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "functions": [
+        "participation",
+        "anticipation"
+      ],
+      "effective": true,
+      "why": "the frame is short and fixed, so a 3-4 child can answer before the line is read; the last slot breaks the pattern by naming the child herself"
+    },
+    {
+      "type": "structure",
+      "description": "five pages repeat 'I love my [garment]' plus a one-verb action, in the same family order",
+      "pages": [
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "functions": [
+        "participation",
+        "rhythm",
+        "memory"
+      ],
+      "effective": true,
+      "why": "the second pass replays the first in the same order, so the child predicts who comes next and does the movement"
+    },
+    {
+      "type": "callback",
+      "description": "the final photo gathers every garment named one by one; the cover is the same picture",
+      "pages": [
+        1,
+        12
+      ],
+      "functions": [
+        "memory",
+        "comfort"
+      ],
+      "effective": true,
+      "why": "the gathering pays off both lists in one image"
+    }
+  ],
+  "visual_storytelling": {
+    "available": true,
+    "notes": [
+      "Who 'I' is (a small girl in the green-and-yellow print) is shown only in pictures; the text never names or describes her. (OBSERVED)",
+      "Each family member appears alone in a coloured circle on pages 1-10, then together for the first time on page 11; the composition itself performs the gathering. (OBSERVED)",
+      "The endpaper prints match the narrator's dress (front) and Big Sister's dress (back); the closing vignette is Big Sister's ribbon. (OBSERVED)",
+      "The climax is a sound word and a camera on the right-hand page; the turn reveals the result, the wordless photo. (OBSERVED)",
+      "No photographer is drawn; a tripod implies a timer. (INFERRED)"
+    ]
+  },
+  "strengths": [
+    "two fixed sentence frames, each run five times in the same family order: strong call-and-response for 3-4",
+    "the first pattern ends by naming the child herself, a small twist that puts the child inside the list",
+    "a single clear goal (the photo) paid off with a spread-end flash and a wordless result page",
+    "action verbs are easy for a child to act out"
+  ],
+  "weaknesses": [
+    "no problem or tension; the only question is the next name in the list",
+    "the goal (a photo) is only in the title and the last two pages; read without the title or pictures, the reader does not know what they are getting ready for",
+    "the narrator's identity depends on pictures (text-only MagicPaper today cannot carry it, m005)"
+  ],
+  "anti_patterns": [
+    {
+      "id": "unclear_stakes",
+      "pages": [
+        1,
+        10
+      ],
+      "note": "nothing is at risk; this is a concept-and-pattern book, so it is a feature for 3-4 rather than a fault, but it does not model conflict"
+    }
+  ],
+  "child_appeal_heuristic": {
+    "label": "Research heuristic — not validated",
+    "scores": {
+      "curiosity": 3,
+      "humor": 3,
+      "participation": 5,
+      "emotional_identification": 4,
+      "surprise": 3,
+      "character_warmth": 5,
+      "agency": 2,
+      "visual_novelty": 4,
+      "predictability_balance": 4,
+      "resolution_satisfaction": 4
+    },
+    "rationale": "Scores are the analyst's reading of the pages, not observations of children."
+  },
+  "content_flags": [],
+  "age_suitability": {
+    "magicpaper": "suitable",
+    "notes": "A family dressing up for a photo; nothing frightening. The peak (the camera flash) is research intensity 4 of 5, about 2 on the engine's 0-3 scale, and is joyful, not tense. Text alone carries the pattern but not who 'I' is or what the photo looks like; as a MagicPaper model the naming-and-gathering pattern transfers, the wordless photo page does not (m005)."
+  },
+  "metrics": {
+    "computed_by": "cli",
+    "pages": 12,
+    "total_words": 95,
+    "words_per_page": {
+      "min": 0,
+      "median": 8.5,
+      "max": 12
+    },
+    "mean_sentence_words": 4.32,
+    "longest_sentence": 8,
+    "type_token_ratio": 0.453,
+    "dialogue_ratio": 0.295,
+    "questions": 5,
+    "questions_per_page": 0.42,
+    "direct_address": 0,
+    "sound_words": 1,
+    "lexicon_note": "direct_address and sound_words are lexicon counts: a floor, not a measure. direct_address counts second-person words anywhere, dialogue included — it is not narrator-to-reader address",
+    "repetition": {
+      "repeated_phrases": {
+        "i love my": 5,
+        "is this it is": 5,
+        "dress is this it is": 2,
+        "pretty red dress": 2,
+        "yellow head wrap": 2
+      },
+      "refrains": {},
+      "top_sentence_openers": {
+        "i": 6,
+        "whose": 5,
+        "it": 5,
+        "mama": 1,
+        "papa": 1
+      },
+      "end_rhyme_pairs": 0,
+      "end_rhyme_note": "heuristic: consecutive lines sharing a final two letters"
+    }
+  },
+  "_template_help": {
+    "beats": "[{beat, start_page, end_page, intensity 0-5, function}] — research beats from vocab",
+    "characters": "[{id, name, role, age, personality, desire, fear, goal, problem, strengths, weakness, change, relation_to_protagonist, humor_source, tension_source}]",
+    "repetition": "[{type, description, pages, functions[], effective: true|false|null, why}]",
+    "anti_patterns": "[{id, pages, note}]",
+    "child_appeal_heuristic": "scores 1-5 per appeal dimension; label is set by the CLI"
+  },
+  "craft": {
+    "causal_chain": [
+      {
+        "cause": "the family has dressed up (for the photo the title names)",
+        "effect": "the narrator names whose each garment is, ending with her own",
+        "pages": [
+          1,
+          5
+        ],
+        "driver": "protagonist"
+      },
+      {
+        "cause": "each person loves their outfit",
+        "effect": "each shows it with one movement, the narrator last",
+        "pages": [
+          6,
+          10
+        ],
+        "driver": "adult"
+      },
+      {
+        "cause": "everyone is dressed and gathered",
+        "effect": "the camera flashes",
+        "pages": [
+          11,
+          11
+        ],
+        "driver": "adult"
+      },
+      {
+        "cause": "the photo is taken",
+        "effect": "the finished family portrait appears",
+        "pages": [
+          12,
+          12
+        ],
+        "driver": "adult"
+      }
+    ],
+    "ending": {
+      "type": "celebration",
+      "answers": "whose clothes are these, and what is everyone getting ready for",
+      "last_page_move": "a wordless page showing the finished family photo with every named garment in it",
+      "returns_to_opening": false,
+      "pages_after_resolution": 1
+    },
+    "writer_note": "Name each loved one through one thing that is theirs, let the child's own thing come last so the list ends on the child, then gather everyone in one closing image. In MagicPaper's text-only stories the child says the gathering sentence herself; in bedtime mode replace the flash with a quiet gathering (m004)."
+  }
+}

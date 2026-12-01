@@ -1,6 +1,6 @@
 {
   "claim_id": "c_sentence_length",
-  "statement": "Mean sentence length is between 3 and 10 words in 38 of 39 analysed books with text (A Day Out, a 3-4 book of one-line cries, averages 2.4); the longest sentence stays at or under 14 words in 23 of 39 (the others reach 15-27, and 38 in the level-3 Kottavi Raja).",
+  "statement": "Mean sentence length is between 3 and 10 words in 44 of 47 analysed books with text (A Day Out, 2.4, and Egg, 2.3, fall below; Nana and I, 12.1, rhymed couplets joined by commas, falls above); the longest sentence stays at or under 14 words in 25 of 47 (the others reach 15-27, and 38 in the level-3 Kottavi Raja).",
   "kind": "OBSERVED",
   "layers": [
     "textual_mechanism"
@@ -8,7 +8,7 @@
   "scope": {
     "age_band": null,
     "language": "en",
-    "population": "contemporary open-licence picture books: Book Dash (35), African Storybook (2), StoryWeaver: Pratham Books (5), Room to Read (1); 2014-2026"
+    "population": "contemporary open-licence picture books: Book Dash (41), African Storybook (2), StoryWeaver: Pratham Books (8), Room to Read (1); 2014-2026"
   },
   "supporting_works": [
     "w_amahle_wants_to_help_nsibande",
@@ -33,7 +33,8 @@
     "w_aaaaahhh_mmawe_mcgregor",
     "w_can_we_eat_a_rainbow_drew",
     "w_play_with_me_seldon",
-    "w_sweet_dreams_amaya"
+    "w_sweet_dreams_amaya",
+    "w_dance_mihlali_fatman"
   ],
   "counterexample_works": [
     "w_ann_nem_oh_nee_finds_adventure_griffiths",
@@ -51,13 +52,20 @@
     "w_i_can_do_it_mathe",
     "w_banzis_busy_bees_zazela",
     "w_dance_khuzwayo_dance_nyirongo",
-    "w_alexs_super_medicine_rex"
+    "w_alexs_super_medicine_rex",
+    "w_egg_lawrence",
+    "w_auntie_bois_gift_tsatsi",
+    "w_very_busy_day_mukuka",
+    "w_amazing_daisy_herero",
+    "w_detective_jj_and_the_case_of_the_missing_necklace_minwalla",
+    "w_nikkas_truck_comes_home_kisana",
+    "w_nana_and_i_nilekani"
   ],
   "sources": [],
   "counterexamples_reviewed": true,
   "status": "active",
   "rejected_reason": null,
-  "analyst_note": "2026-10-14: Best Friends and An Unexpected Adventure (wordless) reviewed for this claim. Best Friends: mean 6.9, longest 13. The wordless book is not counted.\n2026-10-15: Added 8 books with text (Zuko is wordless, not counted). Book Dash: Bathtub Safari 4.2/10, Khumo 3.2/12, Come Back Cat 3.2/4, Feathered Friends 4.6/8 support; Ga Mohana 6.6/18 contradicts. African Storybook: Chicken and Millipede 6.8/14 supports, Bohlale 8.6/18 contradicts (7-8 band). StoryWeaver: Good Night, Monu 9.9/18 contradicts (rhymed read-aloud couplets).\n2026-10-28: +6 support, +2 counter. StoryWeaver: The Lost Ball 5.2/9 supports; Get Down, Rocky! 6.3/17 contradicts. Book Dash: Who Ate My Hat 4.3/6, Let's Go Looking 3.4/6, Clever Pig 3.2/6, A House for Mouse 6.5/9, A Day Out 2.4/5 support the longest-sentence half; Dudu's Hat 8.1/24 contradicts. A Day Out breaks the 'mean at least 3' half, so the statement no longer says 'all'. Sources of the new works: Book Dash — A Day Out, Who Ate My Hat, Let's Go Looking, Dudu's Hat, Clever Pig, A House for Mouse, Goldfish Genius; StoryWeaver — Get Down, Rocky! (Pratham Books), The Lost Ball (Room to Read, translated from Bangla).\n2026-10-28 older-book observation, NOT counted (SOURCES.md keeps populations apart): Millions of Cats (Internet Archive, 1928, Gág, study_only) contradicts (several 25-40-word sentences read from the scans; CLI metrics are inflated by OCR noise).\n2026-11-13: +5 support (A Trip to the Tap 7.8/14, Mmawe 4.2/12, Rainbow 4.2/12, Play with Me 6.3/10, Sweet Dreams 6.0/14), +5 counter (Going Places 8.7/18, I Can Do It! 10.0/27, Banzi 5.9/21, Khuzwayo 6.9/18, Alex 5.4/15). All 10 means fall in 3-10; the longest-sentence half now holds in fewer than 60%: the 14-word cap is tighter than many recent Book Dash books, but four of the five over-cap books are 5-6 and the cap applies to 5-6 too, so no change is suggested from this alone. Sources of the new works: Book Dash — A Trip to the Tap (2023), Going Places (2025), AAAAAHHH!!!! Mmawe! (2024), Can We Eat a Rainbow? (2026), I Can Do It! (2026), Play with Me (2026), Banzi's Busy Bees (2025), Dance, Khuzwayo, Dance! (2023), Alex's Super Medicine (2022); StoryWeaver — Sweet Dreams (Pratham Books, year not shown).",
+  "analyst_note": "2026-10-14: Best Friends and An Unexpected Adventure (wordless) reviewed for this claim. Best Friends: mean 6.9, longest 13. The wordless book is not counted.\n2026-10-15: Added 8 books with text (Zuko is wordless, not counted). Book Dash: Bathtub Safari 4.2/10, Khumo 3.2/12, Come Back Cat 3.2/4, Feathered Friends 4.6/8 support; Ga Mohana 6.6/18 contradicts. African Storybook: Chicken and Millipede 6.8/14 supports, Bohlale 8.6/18 contradicts (7-8 band). StoryWeaver: Good Night, Monu 9.9/18 contradicts (rhymed read-aloud couplets).\n2026-10-28: +6 support, +2 counter. StoryWeaver: The Lost Ball 5.2/9 supports; Get Down, Rocky! 6.3/17 contradicts. Book Dash: Who Ate My Hat 4.3/6, Let's Go Looking 3.4/6, Clever Pig 3.2/6, A House for Mouse 6.5/9, A Day Out 2.4/5 support the longest-sentence half; Dudu's Hat 8.1/24 contradicts. A Day Out breaks the 'mean at least 3' half, so the statement no longer says 'all'. Sources of the new works: Book Dash — A Day Out, Who Ate My Hat, Let's Go Looking, Dudu's Hat, Clever Pig, A House for Mouse, Goldfish Genius; StoryWeaver — Get Down, Rocky! (Pratham Books), The Lost Ball (Room to Read, translated from Bangla).\n2026-10-28 older-book observation, NOT counted (SOURCES.md keeps populations apart): Millions of Cats (Internet Archive, 1928, Gág, study_only) contradicts (several 25-40-word sentences read from the scans; CLI metrics are inflated by OCR noise).\n2026-11-13: +5 support (A Trip to the Tap 7.8/14, Mmawe 4.2/12, Rainbow 4.2/12, Play with Me 6.3/10, Sweet Dreams 6.0/14), +5 counter (Going Places 8.7/18, I Can Do It! 10.0/27, Banzi 5.9/21, Khuzwayo 6.9/18, Alex 5.4/15). All 10 means fall in 3-10; the longest-sentence half now holds in fewer than 60%: the 14-word cap is tighter than many recent Book Dash books, but four of the five over-cap books are 5-6 and the cap applies to 5-6 too, so no change is suggested from this alone. Sources of the new works: Book Dash — A Trip to the Tap (2023), Going Places (2025), AAAAAHHH!!!! Mmawe! (2024), Can We Eat a Rainbow? (2026), I Can Do It! (2026), Play with Me (2026), Banzi's Busy Bees (2025), Dance, Khuzwayo, Dance! (2023), Alex's Super Medicine (2022); StoryWeaver — Sweet Dreams (Pratham Books, year not shown).\n2026-11-24: New: Egg 2.3/3, Auntie Boi 7.3/21, A very busy day! 8.1/19, Mihlali 5.8/10, Daisy 8.7/20, Detective JJ 6.9/24, Nikka 8.3/21, Nana and I 12.1/19 (mean/longest). Only Mihlali meets both parts. New works this run (2026-11-24): Book Dash: A Very Important Tree (2021), Egg (2020), Auntie Boi's Gift (2019), A very busy day! (2019), Dance, Mihlali! (2019), Amazing Daisy! (2016); StoryWeaver/Pratham Books: Detective JJ and the Case of the Missing Necklace, Nikka's Truck Comes Home, Nana and I (years not shown on the story pages).",
   "magicpaper": {
     "target": "validator.MAX_SENTENCE_WORDS",
     "current": "14",
@@ -66,10 +74,10 @@
     "review_status": "reviewed"
   },
   "computed": {
-    "n_examined": 39,
-    "support": 23,
-    "counter": 16,
-    "support_ratio": 0.59,
+    "n_examined": 47,
+    "support": 24,
+    "counter": 23,
+    "support_ratio": 0.511,
     "sample_scope": "CORPUS",
     "best_source_tier": "A",
     "confidence": "LOW",

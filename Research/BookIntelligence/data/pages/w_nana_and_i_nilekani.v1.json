@@ -1,0 +1,702 @@
+{
+  "work_id": "w_nana_and_i_nilekani",
+  "analysis_version": "1",
+  "edition_id": "e_manual_sw_nana_and_i",
+  "page_boundary_source": "publisher_layout",
+  "text_stored": true,
+  "pages": [
+    {
+      "page": 1,
+      "spread": false,
+      "text": "My Nana and I have such fun, us two,\nBut there are many things we just can't do.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 18,
+        "sentences": 1,
+        "mean_sentence_words": 18,
+        "longest_sentence": 18,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "HOOK",
+      "emotion": "joy",
+      "emotion_intensity": 2,
+      "characters": [
+        "boy",
+        "nana"
+      ],
+      "location": "home",
+      "action": "none",
+      "change": "The boy says he and his grandfather have fun but there are things they cannot do",
+      "question_created": "What can't they do?",
+      "page_turn_mechanism": [
+        "question"
+      ],
+      "page_turn_strength": 3,
+      "page_turn_note": null,
+      "illustration": {
+        "available": false,
+        "notes": [],
+        "only_in_image": null,
+        "functions": []
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [
+        "structure"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 2,
+      "spread": false,
+      "text": "I can't stretch to the top shelf to reach the sugar jar,",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 12,
+        "sentences": 1,
+        "mean_sentence_words": 12,
+        "longest_sentence": 12,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "SETUP",
+      "emotion": "frustration",
+      "emotion_intensity": 1,
+      "characters": [
+        "boy"
+      ],
+      "location": "kitchen",
+      "action": "reaches",
+      "change": "He cannot reach the top shelf",
+      "question_created": "And Nana?",
+      "page_turn_mechanism": [
+        "pattern_continuation"
+      ],
+      "page_turn_strength": 4,
+      "page_turn_note": null,
+      "illustration": {
+        "available": false,
+        "notes": [],
+        "only_in_image": null,
+        "functions": []
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [
+        "structure"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 3,
+      "spread": false,
+      "text": "He can't bend to the bottom shelf for his chocolate bar.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 11,
+        "sentences": 1,
+        "mean_sentence_words": 11,
+        "longest_sentence": 11,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "SETUP",
+      "emotion": "humor",
+      "emotion_intensity": 2,
+      "characters": [
+        "boy",
+        "nana"
+      ],
+      "location": "kitchen",
+      "action": "bends",
+      "change": "His grandfather cannot bend to the bottom shelf",
+      "question_created": null,
+      "page_turn_mechanism": [
+        "pattern_continuation"
+      ],
+      "page_turn_strength": 3,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "the boy kneels at the open fridge reaching the bottom shelf while grandfather holds his back; a cat on the fridge"
+        ],
+        "only_in_image": "The boy reaches the bottom shelf for him",
+        "functions": [
+          "extends_text",
+          "joke"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [
+        "physical"
+      ],
+      "repetition": [
+        "structure"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 4,
+      "spread": false,
+      "text": "I can't swallow spinach without a scowl,\nHe can't eat ice cream without a howl.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 15,
+        "sentences": 1,
+        "mean_sentence_words": 15,
+        "longest_sentence": 15,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "SETUP",
+      "emotion": "humor",
+      "emotion_intensity": 2,
+      "characters": [
+        "boy",
+        "nana"
+      ],
+      "location": "dining table",
+      "action": "eat",
+      "change": "The boy hates spinach; the grandfather's teeth hurt with ice cream",
+      "question_created": null,
+      "page_turn_mechanism": [
+        "pattern_continuation"
+      ],
+      "page_turn_strength": 3,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "grandfather clutches his cheek with a sore tooth over ice cream; the boy eats greens; the cat on the table"
+        ],
+        "only_in_image": null,
+        "functions": [
+          "joke"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [
+        "physical"
+      ],
+      "repetition": [
+        "structure"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 5,
+      "spread": false,
+      "text": "His old TV remote I just cannot use,\nMy new mobile game makes him blow a fuse.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 17,
+        "sentences": 1,
+        "mean_sentence_words": 17,
+        "longest_sentence": 17,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "SETUP",
+      "emotion": "humor",
+      "emotion_intensity": 2,
+      "characters": [
+        "boy",
+        "nana"
+      ],
+      "location": "sofa",
+      "action": "gadgets",
+      "change": "Each cannot use the other's gadget",
+      "question_created": null,
+      "page_turn_mechanism": [
+        "pattern_continuation"
+      ],
+      "page_turn_strength": 3,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "the two on a sofa, each puzzling over the other's device"
+        ],
+        "only_in_image": null,
+        "functions": [
+          "joke"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [
+        "character_behavior"
+      ],
+      "repetition": [
+        "structure"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 6,
+      "spread": false,
+      "text": "I can't climb easily onto his tall dining chair,",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 9,
+        "sentences": 1,
+        "mean_sentence_words": 9,
+        "longest_sentence": 9,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "SETUP",
+      "emotion": "frustration",
+      "emotion_intensity": 1,
+      "characters": [
+        "boy",
+        "nana"
+      ],
+      "location": "dining room",
+      "action": "climbs",
+      "change": "He cannot climb onto the tall chair",
+      "question_created": "And Nana?",
+      "page_turn_mechanism": [
+        "pattern_continuation"
+      ],
+      "page_turn_strength": 4,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "the boy hauls himself up the chair beside grandfather"
+        ],
+        "only_in_image": "Grandfather is already seated",
+        "functions": [
+          "extends_text"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [
+        "structure"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 7,
+      "spread": false,
+      "text": "He can't crawl into my tent without gasping for air.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 10,
+        "sentences": 1,
+        "mean_sentence_words": 10,
+        "longest_sentence": 10,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "SETUP",
+      "emotion": "humor",
+      "emotion_intensity": 2,
+      "characters": [
+        "boy",
+        "nana"
+      ],
+      "location": "bedroom",
+      "action": "crawls",
+      "change": "Grandfather cannot crawl into the boy's tent without puffing",
+      "question_created": null,
+      "page_turn_mechanism": [
+        "pattern_continuation"
+      ],
+      "page_turn_strength": 3,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "grandfather bent and puffing outside a blanket tent; the boy and cat peep out"
+        ],
+        "only_in_image": "The cat peeps from the tent",
+        "functions": [
+          "joke"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [
+        "physical"
+      ],
+      "repetition": [
+        "structure"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 8,
+      "spread": false,
+      "text": "I can't name all the capitals of Indian states,\nHe can't remember important history dates.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 15,
+        "sentences": 1,
+        "mean_sentence_words": 15,
+        "longest_sentence": 15,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "SETUP",
+      "emotion": "curiosity",
+      "emotion_intensity": 1,
+      "characters": [
+        "boy",
+        "nana"
+      ],
+      "location": "living room",
+      "action": "none",
+      "change": "Neither remembers all the facts: capitals for one, dates for the other",
+      "question_created": null,
+      "page_turn_mechanism": [
+        "pattern_continuation"
+      ],
+      "page_turn_strength": 3,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "grandfather in an armchair with a newspaper, the boy beside him with a paper"
+        ],
+        "only_in_image": null,
+        "functions": []
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [
+        "structure"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 9,
+      "spread": false,
+      "text": "I cannot drive a car, not yet anyhow,",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 8,
+        "sentences": 1,
+        "mean_sentence_words": 8,
+        "longest_sentence": 8,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "SETUP",
+      "emotion": "anticipation",
+      "emotion_intensity": 1,
+      "characters": [
+        "boy",
+        "nana"
+      ],
+      "location": "car",
+      "action": "driving",
+      "change": "The boy cannot drive yet",
+      "question_created": "And Nana?",
+      "page_turn_mechanism": [
+        "pattern_continuation"
+      ],
+      "page_turn_strength": 4,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "grandfather drives an old blue car, the boy smiling in the back"
+        ],
+        "only_in_image": "Grandfather drives him",
+        "functions": [
+          "extends_text"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [
+        "structure"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 10,
+      "spread": false,
+      "text": "He cannot balance well on his bicycle, now.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 8,
+        "sentences": 1,
+        "mean_sentence_words": 8,
+        "longest_sentence": 8,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "SETUP",
+      "emotion": "humor",
+      "emotion_intensity": 2,
+      "characters": [
+        "boy",
+        "nana"
+      ],
+      "location": "lane",
+      "action": "cycling",
+      "change": "Grandfather wobbles on his bicycle now",
+      "question_created": null,
+      "page_turn_mechanism": [
+        "pattern_continuation"
+      ],
+      "page_turn_strength": 3,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "the boy rides a small bike in a helmet; grandfather wobbles on a big bicycle"
+        ],
+        "only_in_image": null,
+        "functions": [
+          "joke"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [
+        "physical"
+      ],
+      "repetition": [
+        "structure"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 11,
+      "spread": false,
+      "text": "Sometimes I forget to brush my teeth at night,\nSometimes, his medicines just disappear from sight.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 16,
+        "sentences": 1,
+        "mean_sentence_words": 16,
+        "longest_sentence": 16,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "SETUP",
+      "emotion": "humor",
+      "emotion_intensity": 2,
+      "characters": [
+        "boy",
+        "nana"
+      ],
+      "location": "bathroom",
+      "action": "searching",
+      "change": "The boy forgets to brush; the grandfather loses his medicines",
+      "question_created": null,
+      "page_turn_mechanism": [
+        "pattern_continuation"
+      ],
+      "page_turn_strength": 3,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "grandfather searches the bathroom cabinet; the boy on a stool brushes his teeth"
+        ],
+        "only_in_image": null,
+        "functions": [
+          "joke"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [
+        "character_behavior"
+      ],
+      "repetition": [
+        "structure"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 12,
+      "spread": false,
+      "text": "He can't see much without his glasses,\nI can't see anything with his glasses.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 14,
+        "sentences": 1,
+        "mean_sentence_words": 14,
+        "longest_sentence": 14,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "TURN",
+      "emotion": "humor",
+      "emotion_intensity": 3,
+      "characters": [
+        "boy",
+        "nana"
+      ],
+      "location": "bedroom",
+      "action": "swap glasses",
+      "change": "The grandfather cannot see without his glasses and the boy cannot see with them",
+      "question_created": "So what can they do?",
+      "page_turn_mechanism": [
+        "question"
+      ],
+      "page_turn_strength": 3,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "grandfather gropes about without glasses while the boy, wearing them, peers into a mirror"
+        ],
+        "only_in_image": "The boy is wearing the glasses in the mirror",
+        "functions": [
+          "joke"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [
+        "irony_between_text_and_image",
+        "physical"
+      ],
+      "repetition": [
+        "structure"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 13,
+      "spread": false,
+      "text": "There are many more things each one can't do,\nBut we can do one fun thing together, us two.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 19,
+        "sentences": 1,
+        "mean_sentence_words": 19,
+        "longest_sentence": 19,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "SOLUTION",
+      "emotion": "joy",
+      "emotion_intensity": 3,
+      "characters": [
+        "boy",
+        "nana"
+      ],
+      "location": "home / outdoors",
+      "action": "play together",
+      "change": "There are more things each cannot do, but there is one fun thing they can do together",
+      "question_created": "What is it?",
+      "page_turn_mechanism": [
+        "question"
+      ],
+      "page_turn_strength": 5,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "the two play carrom; grandfather shows the boy a kingfisher and ducks through binoculars"
+        ],
+        "only_in_image": "Pictures show other shared pleasures: a board game, birdwatching",
+        "functions": [
+          "extends_text"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [
+        "refrain",
+        "callback"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 14,
+      "spread": false,
+      "text": "I can read a little. He can read a lot.\nI love Nana to read me a book that he's bought.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 21,
+        "sentences": 3,
+        "mean_sentence_words": 7,
+        "longest_sentence": 11,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "ENDING",
+      "emotion": "love",
+      "emotion_intensity": 2,
+      "characters": [
+        "boy",
+        "nana"
+      ],
+      "location": "armchair",
+      "action": "reading; the boy sleeps",
+      "change": "He can read a little, grandfather a lot: grandfather reads him a book",
+      "question_created": null,
+      "page_turn_mechanism": [
+        "none"
+      ],
+      "page_turn_strength": null,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "grandfather reads a picture book in an armchair; the boy, in pyjamas, is asleep on his chest; the cat sleeps on the chair back"
+        ],
+        "only_in_image": "The boy has fallen asleep on his grandfather; the cat sleeps too",
+        "functions": [
+          "quiet_page",
+          "mood"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [
+        "callback"
+      ],
+      "label": "OBSERVED"
+    }
+  ]
+}

@@ -1,0 +1,237 @@
+{
+  "run_id": "r_20261124_045928",
+  "status": "closed",
+  "started_at": "2026-11-24T04:59:28Z",
+  "finished_at": "2026-11-24T05:16:07Z",
+  "goal": "weekly increment",
+  "query_strategy": [
+    "Gaps: 7-8 band, quest/lost-and-found and helping-others in 5-6, suspenseful tone, female protagonists; newest Book Dash titles plus StoryWeaver/African Storybook manual route"
+  ],
+  "queries": [
+    {
+      "adapter": "bookdash",
+      "query": "*",
+      "lang": null,
+      "shelf": null,
+      "results": 48
+    }
+  ],
+  "candidates": [
+    {
+      "title": "a beautiful day",
+      "creator": "Book Dash",
+      "url": "https://bookdash.org/books/a-beautiful-day/",
+      "decision": "listed",
+      "reason": "bookdash: *"
+    },
+    {
+      "title": "a dancers tale",
+      "creator": "Book Dash",
+      "url": "https://bookdash.org/books/a-dancers-tale/",
+      "decision": "listed",
+      "reason": "bookdash: *"
+    },
+    {
+      "title": "a day out",
+      "creator": "Book Dash",
+      "url": "https://bookdash.org/books/a-day-out/",
+      "decision": "listed",
+      "reason": "bookdash: *"
+    },
+    {
+      "title": "a fish and a gift",
+      "creator": "Book Dash",
+      "url": "https://bookdash.org/books/a-fish-and-a-gift/",
+      "decision": "listed",
+      "reason": "bookdash: *"
+    },
+    {
+      "title": "a house for mouse",
+      "creator": "Book Dash",
+      "url": "https://bookdash.org/books/a-house-for-mouse/",
+      "decision": "listed",
+      "reason": "bookdash: *"
+    },
+    {
+      "title": "a tiny seed",
+      "creator": "Book Dash",
+      "url": "https://bookdash.org/books/a-tiny-seed/",
+      "decision": "listed",
+      "reason": "bookdash: *"
+    },
+    {
+      "title": "a trip to the tap",
+      "creator": "Book Dash",
+      "url": "https://bookdash.org/books/a-trip-to-the-tap/",
+      "decision": "listed",
+      "reason": "bookdash: *"
+    },
+    {
+      "title": "a very busy day",
+      "creator": "Book Dash",
+      "url": "https://bookdash.org/books/a-very-busy-day/",
+      "decision": "listed",
+      "reason": "bookdash: *"
+    },
+    {
+      "title": "a very important tree",
+      "creator": "Book Dash",
+      "url": "https://bookdash.org/books/a-very-important-tree/",
+      "decision": "listed",
+      "reason": "bookdash: *"
+    },
+    {
+      "title": "aaaaahhh mmawe",
+      "creator": "Book Dash",
+      "url": "https://bookdash.org/books/aaaaahhh-mmawe/",
+      "decision": "listed",
+      "reason": "bookdash: *"
+    },
+    {
+      "title": "alexs super medicine",
+      "creator": "Book Dash",
+      "url": "https://bookdash.org/books/alexs-super-medicine/",
+      "decision": "listed",
+      "reason": "bookdash: *"
+    },
+    {
+      "title": "amahle wants to help",
+      "creator": "Book Dash",
+      "url": "https://bookdash.org/books/amahle-wants-to-help/",
+      "decision": "listed",
+      "reason": "bookdash: *"
+    },
+    {
+      "title": "amazing daisy",
+      "creator": "Book Dash",
+      "url": "https://bookdash.org/books/amazing-daisy/",
+      "decision": "listed",
+      "reason": "bookdash: *"
+    },
+    {
+      "title": "amo and the missing mielies",
+      "creator": "Book Dash",
+      "url": "https://bookdash.org/books/amo-and-the-missing-mielies/",
+      "decision": "listed",
+      "reason": "bookdash: *"
+    },
+    {
+      "title": "an unexpected adventure",
+      "creator": "Book Dash",
+      "url": "https://bookdash.org/books/an-unexpected-adventure/",
+      "decision": "listed",
+      "reason": "bookdash: *"
+    },
+    {
+      "title": "and also",
+      "creator": "Book Dash",
+      "url": "https://bookdash.org/books/and-also/",
+      "decision": "listed",
+      "reason": "bookdash: *"
+    },
+    {
+      "title": "ann nem oh nee finds adventure",
+      "creator": "Book Dash",
+      "url": "https://bookdash.org/books/ann-nem-oh-nee-finds-adventure/",
+      "decision": "listed",
+      "reason": "bookdash: *"
+    },
+    {
+      "title": "auntie bois gift",
+      "creator": "Book Dash",
+      "url": "https://bookdash.org/books/auntie-bois-gift/",
+      "decision": "listed",
+      "reason": "bookdash: *"
+    },
+    {
+      "title": "baby babble",
+      "creator": "Book Dash",
+      "url": "https://bookdash.org/books/baby-babble/",
+      "decision": "listed",
+      "reason": "bookdash: *"
+    },
+    {
+      "title": "baby talk",
+      "creator": "Book Dash",
+      "url": "https://bookdash.org/books/baby-talk/",
+      "decision": "listed",
+      "reason": "bookdash: *"
+    }
+  ],
+  "sources_added": [
+    "s_bookdash_dance_mihlali",
+    "s_bookdash_amazing_daisy",
+    "s_bookdash_auntie_bois_gift",
+    "s_bookdash_a_very_busy_day",
+    "s_bookdash_a_very_important_tree",
+    "s_bookdash_egg",
+    "s_manual_sw_detective_jj",
+    "s_manual_sw_nikkas_truck",
+    "s_manual_sw_nana_and_i"
+  ],
+  "works_added": [
+    "w_dance_mihlali_fatman",
+    "w_amazing_daisy_herero",
+    "w_auntie_bois_gift_tsatsi",
+    "w_very_busy_day_mukuka",
+    "w_very_important_tree_bregin",
+    "w_egg_lawrence",
+    "w_detective_jj_and_the_case_of_the_missing_necklace_minwalla",
+    "w_nikkas_truck_comes_home_kisana",
+    "w_nana_and_i_nilekani"
+  ],
+  "editions_added": [
+    "e_bookdash_dance_mihlali",
+    "e_bookdash_amazing_daisy",
+    "e_bookdash_auntie_bois_gift",
+    "e_bookdash_a_very_busy_day",
+    "e_bookdash_a_very_important_tree",
+    "e_bookdash_egg",
+    "e_manual_sw_detective_jj",
+    "e_manual_sw_nikkas_truck",
+    "e_manual_sw_nana_and_i"
+  ],
+  "analyses_completed": [
+    "w_auntie_bois_gift_tsatsi.v1",
+    "w_very_important_tree_bregin.v1",
+    "w_egg_lawrence.v1",
+    "w_very_busy_day_mukuka.v1",
+    "w_dance_mihlali_fatman.v1",
+    "w_amazing_daisy_herero.v1",
+    "w_detective_jj_and_the_case_of_the_missing_necklace_minwalla.v1",
+    "w_nikkas_truck_comes_home_kisana.v1",
+    "w_nana_and_i_nilekani.v1"
+  ],
+  "failures": [],
+  "claims_snapshot_start": {
+    "c_adult_enables_resolution": "LOW",
+    "c_bedtime_closes_circle": "LOW",
+    "c_bedtime_quiet_last_page": "LOW",
+    "c_companion_mirrors_feeling": "LOW",
+    "c_fear_named_and_supported": "HYPOTHESIS",
+    "c_length_twelve_spreads": "LOW",
+    "c_peak_in_last_third": "MEDIUM",
+    "c_picture_only_information": "MEDIUM",
+    "c_picture_tells_reader_first": "LOW",
+    "c_repeated_line": "LOW",
+    "c_sentence_length": "LOW",
+    "c_spread_end_hook": "MEDIUM"
+  },
+  "confidence_changes": [
+    {
+      "claim_id": "c_bedtime_closes_circle",
+      "from": "LOW",
+      "to": "MEDIUM"
+    },
+    {
+      "claim_id": "c_picture_tells_reader_first",
+      "from": "LOW",
+      "to": "MEDIUM"
+    }
+  ],
+  "new_claims": [],
+  "summary": "9 new books analysed (6 Book Dash 2016-2021 by three subagents; 3 StoryWeaver/Pratham Books read in the browser: Detective JJ fills the 7-8 gap), craft blocks backfilled for 3 adventure books, original-writer's open question answered and 2 questions asked. Claims updated with all 9; c_bedtime_closes_circle and c_picture_tells_reader_first rose LOW to MEDIUM. African Storybook's English filter again failed with a server database error; StoryWeaver's reader was opened by keyboard because the terms banner covers the Read button (terms not accepted). Blind re-read of AAAAAHHH!!!! Mmawe!: page_turn_mechanism 0.5 — I scored what the page reveals instead of what pulls to the next page; from now on judge it only as the pull toward the next page. Child data not downloaded: node_modules missing.",
+  "rechecks_scored": [
+    "w_aaaaahhh_mmawe_mcgregor.1"
+  ]
+}

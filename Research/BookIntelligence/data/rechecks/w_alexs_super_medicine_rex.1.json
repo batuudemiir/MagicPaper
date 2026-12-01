@@ -1,0 +1,342 @@
+{
+  "recheck_id": "w_alexs_super_medicine_rex.1",
+  "work_id": "w_alexs_super_medicine_rex",
+  "against_version": "1",
+  "status": "scored",
+  "started_at": "2026-12-01T08:02:05Z",
+  "instructions": "Read the book again from the page images and this text only. Do not open data/pages/ or data/analyses/ for this work until `recheck score`.",
+  "pages": [
+    {
+      "page": 1,
+      "spread": false,
+      "text": "I'm not feeling so good, Mom.\nLet's visit Dr Bongi.\nShe can help.",
+      "source_leaves": null,
+      "beat": "SETUP",
+      "emotion": "sadness",
+      "emotion_intensity": 1,
+      "label": "OBSERVED",
+      "change": "Alex says he feels unwell and his mother decides to take him to the doctor.",
+      "page_turn_mechanism": [
+        "anticipation"
+      ],
+      "humor": [],
+      "repetition": [],
+      "illustration": {
+        "available": true,
+        "only_in_image": "Mother and Alex sit on a rug at home; a small red toy car lies beside them."
+      }
+    },
+    {
+      "page": 2,
+      "spread": false,
+      "text": "Drink this medicine, Alex.\nIt will make you feel better.\nBut I don't like\nmedicine. It's yucky.",
+      "source_leaves": null,
+      "beat": "PROBLEM",
+      "emotion": "frustration",
+      "emotion_intensity": 2,
+      "label": "OBSERVED",
+      "change": "The doctor prescribes medicine and Alex privately decides he does not want it.",
+      "page_turn_mechanism": [
+        "question"
+      ],
+      "humor": [],
+      "repetition": [],
+      "illustration": {
+        "available": true,
+        "only_in_image": "Alex's refusal is a thought bubble, so the adults do not hear it; the bottle is green with a red cross."
+      }
+    },
+    {
+      "page": 3,
+      "spread": false,
+      "text": "Jett, I'll let you\nplay with my\nshiny red car if\nyou drink my\nmedicine.\nEeew, no way!",
+      "source_leaves": null,
+      "beat": "FIRST_ATTEMPT",
+      "emotion": "frustration",
+      "emotion_intensity": 2,
+      "label": "OBSERVED",
+      "change": "Alex tries to trade his toy car to his brother for drinking the medicine; the brother refuses.",
+      "page_turn_mechanism": [
+        "question"
+      ],
+      "humor": [
+        "character_behavior"
+      ],
+      "repetition": [],
+      "illustration": {
+        "available": true,
+        "only_in_image": "Brother stands with crossed arms, Alex holds out car and bottle."
+      }
+    },
+    {
+      "page": 4,
+      "spread": false,
+      "text": "How can I make my medicine\ntaste better?\nI know, I'll put it on my sandwich.",
+      "source_leaves": null,
+      "beat": "ESCALATION",
+      "emotion": "anticipation",
+      "emotion_intensity": 2,
+      "label": "OBSERVED",
+      "change": "Alex wonders how to improve the taste and decides to hide the medicine in a sandwich.",
+      "page_turn_mechanism": [
+        "anticipation"
+      ],
+      "humor": [],
+      "repetition": [
+        "structure"
+      ],
+      "illustration": {
+        "available": true,
+        "only_in_image": "Idea shown inside a big light-bulb shape; an overloaded sandwich."
+      }
+    },
+    {
+      "page": 5,
+      "spread": false,
+      "text": "Urgh!",
+      "source_leaves": null,
+      "beat": "COMPLICATION",
+      "emotion": "frustration",
+      "emotion_intensity": 2,
+      "label": "OBSERVED",
+      "change": "The sandwich plan fails: the medicine makes the food disgusting.",
+      "page_turn_mechanism": [
+        "pattern_continuation"
+      ],
+      "humor": [
+        "physical"
+      ],
+      "repetition": [
+        "structure"
+      ],
+      "illustration": {
+        "available": true,
+        "only_in_image": "Green medicine oozes over the collapsed sandwich; the words only voice disgust."
+      }
+    },
+    {
+      "page": 6,
+      "spread": false,
+      "text": "Maybe I should hide it away.\nI know, I'll hide it in the garden.",
+      "source_leaves": null,
+      "beat": "ESCALATION",
+      "emotion": "anticipation",
+      "emotion_intensity": 2,
+      "label": "OBSERVED",
+      "change": "Alex decides to hide the bottle in the garden instead.",
+      "page_turn_mechanism": [
+        "anticipation"
+      ],
+      "humor": [],
+      "repetition": [
+        "structure"
+      ],
+      "illustration": {
+        "available": true,
+        "only_in_image": "Bottle buried in the soil among flowers, inside the light-bulb frame."
+      }
+    },
+    {
+      "page": 7,
+      "spread": false,
+      "text": "Oh no!",
+      "source_leaves": null,
+      "beat": "COMPLICATION",
+      "emotion": "frustration",
+      "emotion_intensity": 3,
+      "label": "OBSERVED",
+      "change": "The garden plan fails because the dog digs the bottle up.",
+      "page_turn_mechanism": [
+        "pattern_continuation"
+      ],
+      "humor": [
+        "animal_behavior"
+      ],
+      "repetition": [
+        "structure"
+      ],
+      "illustration": {
+        "available": true,
+        "only_in_image": "Only the picture says why: the dog sits with the bottle in its mouth."
+      }
+    },
+    {
+      "page": 8,
+      "spread": false,
+      "text": "I'd better try something else.\nI know, I'll hide it in a bird's nest.",
+      "source_leaves": null,
+      "beat": "ESCALATION",
+      "emotion": "anticipation",
+      "emotion_intensity": 2,
+      "label": "OBSERVED",
+      "change": "Alex tries a third hiding place, a bird's nest.",
+      "page_turn_mechanism": [
+        "anticipation"
+      ],
+      "humor": [],
+      "repetition": [
+        "structure"
+      ],
+      "illustration": {
+        "available": true,
+        "only_in_image": "Bottle tucked between eggs in a nest."
+      }
+    },
+    {
+      "page": 9,
+      "spread": false,
+      "text": "Aaah!",
+      "source_leaves": null,
+      "beat": "COMPLICATION",
+      "emotion": "frustration",
+      "emotion_intensity": 3,
+      "label": "OBSERVED",
+      "change": "The nest plan fails too: the mother bird pushes the bottle out.",
+      "page_turn_mechanism": [
+        "pattern_continuation"
+      ],
+      "humor": [
+        "animal_behavior"
+      ],
+      "repetition": [
+        "structure"
+      ],
+      "illustration": {
+        "available": true,
+        "only_in_image": "Only the picture shows the bird returning and the bottle tumbling from the nest."
+      }
+    },
+    {
+      "page": 10,
+      "spread": false,
+      "text": "Hmm, maybe I should\njust try it?",
+      "source_leaves": null,
+      "beat": "TURN",
+      "emotion": "curiosity",
+      "emotion_intensity": 2,
+      "label": "INFERRED",
+      "change": "Out of hiding places, Alex considers simply trying the medicine.",
+      "page_turn_mechanism": [
+        "question"
+      ],
+      "humor": [],
+      "repetition": [],
+      "illustration": {
+        "available": true,
+        "only_in_image": "Family on the rug watching him; a thought bubble pictures him playing happily with his brother again, his motive."
+      }
+    },
+    {
+      "page": 11,
+      "spread": false,
+      "text": "Wooah, this is\nactually so much fun!\nI feel something...\nWhat's happening?",
+      "source_leaves": null,
+      "beat": "CLIMAX",
+      "emotion": "wonder",
+      "emotion_intensity": 4,
+      "label": "INFERRED",
+      "change": "Tasting it turns into a fantasy: Alex floats on a green sea of medicine and feels a change inside.",
+      "page_turn_mechanism": [
+        "transformation"
+      ],
+      "humor": [
+        "exaggeration"
+      ],
+      "repetition": [],
+      "illustration": {
+        "available": true,
+        "only_in_image": "The whole spread becomes a green sea with the dog, toys and objects from the failed plans floating by."
+      }
+    },
+    {
+      "page": 12,
+      "spread": false,
+      "text": "I feel\nso much\nbetter!\nAnd all I had\nto do was drink\nmy medicine.\nYou did it, Alex!\nWe're so proud of you.",
+      "source_leaves": null,
+      "beat": "EMOTIONAL_PAYOFF",
+      "emotion": "pride",
+      "emotion_intensity": 3,
+      "label": "OBSERVED",
+      "change": "Alex feels better, recognises that only the medicine was needed, and his family praises him.",
+      "page_turn_mechanism": [
+        "none"
+      ],
+      "humor": [],
+      "repetition": [
+        "callback"
+      ],
+      "illustration": {
+        "available": true,
+        "only_in_image": "Alex wears a cape like a superhero; the toy car and the bottle are back on the rug from page 1."
+      }
+    }
+  ],
+  "score": {
+    "beat": {
+      "agree": 8,
+      "total": 12,
+      "differ": [
+        1,
+        4,
+        6,
+        9
+      ],
+      "rate": 0.667
+    },
+    "emotion": {
+      "agree": 7,
+      "total": 12,
+      "differ": [
+        3,
+        5,
+        7,
+        9,
+        10
+      ],
+      "rate": 0.583
+    },
+    "emotion_intensity": {
+      "agree": 11,
+      "total": 12,
+      "differ": [
+        5
+      ],
+      "rate": 0.917
+    },
+    "page_turn_mechanism": {
+      "agree": 9,
+      "total": 12,
+      "differ": [
+        1,
+        2,
+        3
+      ],
+      "rate": 0.75
+    },
+    "humor": {
+      "agree": 12,
+      "total": 12,
+      "differ": [],
+      "rate": 1.0
+    },
+    "repetition": {
+      "agree": 10,
+      "total": 12,
+      "differ": [
+        11,
+        12
+      ],
+      "rate": 0.833
+    },
+    "only_in_image": {
+      "agree": 10,
+      "total": 12,
+      "differ": [
+        4,
+        6
+      ],
+      "rate": 0.833
+    }
+  },
+  "scored_at": "2026-12-01T08:03:00Z"
+}

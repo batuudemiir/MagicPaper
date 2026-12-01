@@ -1,0 +1,446 @@
+{
+  "work_id": "w_detective_jj_and_the_case_of_the_missing_necklace_minwalla",
+  "analysis_version": "1",
+  "edition_id": "e_manual_sw_detective_jj",
+  "status": "complete",
+  "analyst": "book-research",
+  "analyzed_at": "2026-11-24T05:10:30Z",
+  "completeness": "full",
+  "summary_paraphrase": "A detective whose gadgets once failed him is hired to guard a family necklace on an overnight train and has to take his 11-year-old niece along. He tells her only to watch and keep quiet; while he sleeps she notes the passengers, befriends a snack seller and sees the aunt slip away at night. When the necklace vanishes, the two expose the client herself as the thief, with the niece supplying the decisive sighting, and they return as joint partners.",
+  "beats": [
+    {
+      "beat": "HOOK",
+      "start_page": 1,
+      "end_page": 2,
+      "intensity": 2,
+      "function": "a quiet agency gets a call"
+    },
+    {
+      "beat": "SETUP",
+      "start_page": 3,
+      "end_page": 5,
+      "intensity": 2,
+      "function": "his past failure; is he a fool?"
+    },
+    {
+      "beat": "DESIRE",
+      "start_page": 6,
+      "end_page": 7,
+      "intensity": 3,
+      "function": "guard the necklace"
+    },
+    {
+      "beat": "COMPLICATION",
+      "start_page": 8,
+      "end_page": 12,
+      "intensity": 2,
+      "function": "the niece comes too; told to listen and learn"
+    },
+    {
+      "beat": "DISCOVERY",
+      "start_page": 13,
+      "end_page": 17,
+      "intensity": 2,
+      "function": "the girl watches, follows, notes"
+    },
+    {
+      "beat": "COMPLICATION",
+      "start_page": 18,
+      "end_page": 21,
+      "intensity": 3,
+      "function": "he sleeps; night stop; aunt slips away"
+    },
+    {
+      "beat": "PROBLEM",
+      "start_page": 22,
+      "end_page": 25,
+      "intensity": 4,
+      "function": "the necklace is gone; he is blamed"
+    },
+    {
+      "beat": "CLIMAX",
+      "start_page": 26,
+      "end_page": 27,
+      "intensity": 5,
+      "function": "accusation at the police station"
+    },
+    {
+      "beat": "SOLUTION",
+      "start_page": 28,
+      "end_page": 34,
+      "intensity": 4,
+      "function": "the explanation, clue by clue; the fake aunt brought in"
+    },
+    {
+      "beat": "EMOTIONAL_PAYOFF",
+      "start_page": 35,
+      "end_page": 37,
+      "intensity": 3,
+      "function": "partners: flight home and a new sign"
+    }
+  ],
+  "beat_positions": {
+    "HOOK": 0.0,
+    "SETUP": 0.056,
+    "DESIRE": 0.139,
+    "COMPLICATION": 0.194,
+    "DISCOVERY": 0.333,
+    "PROBLEM": 0.583,
+    "CLIMAX": 0.694,
+    "SOLUTION": 0.75,
+    "EMOTIONAL_PAYOFF": 0.944
+  },
+  "characters": [
+    {
+      "id": "kazvin",
+      "name": "Kazvin",
+      "role": "protagonist",
+      "age": "11",
+      "personality": "watchful, eager, quiet when it counts",
+      "desire": "to be a real detective's assistant",
+      "fear": "being dismissed as a child",
+      "goal": "help solve the case",
+      "problem": "her uncle tells her only to watch",
+      "strengths": "notices people, makes friends, reasons from the timetable",
+      "weakness": "none shown",
+      "change": "from a child told to keep quiet to a named partner",
+      "relation_to_protagonist": "self",
+      "humor_source": "her careful use of Boss",
+      "tension_source": "what she sees while he sleeps"
+    },
+    {
+      "id": "jj",
+      "name": "Detective Jaffer Jafri",
+      "role": "mentor",
+      "age": "45",
+      "personality": "pompous, gadget-loving, well meaning",
+      "desire": "a case worthy of his skills",
+      "fear": "being called a fool again",
+      "goal": "guard the necklace",
+      "problem": "he sleeps on watch and loses the necklace",
+      "strengths": "reasons aloud, knows the crooks",
+      "weakness": "vanity, falls asleep",
+      "change": "from dismissing his niece to sharing the agency with her",
+      "relation_to_protagonist": "uncle",
+      "humor_source": "boasts and gadgets that undercut him",
+      "tension_source": "he may fail again"
+    },
+    {
+      "id": "nilima",
+      "name": "Nilima",
+      "role": "antagonistic_force",
+      "age": "adult",
+      "personality": "charming, then furious",
+      "desire": "the necklace",
+      "fear": "being found out",
+      "goal": "steal it and blame her sister",
+      "problem": "the child noticed",
+      "strengths": "planning",
+      "weakness": "a trail of small lies",
+      "change": "unmasked",
+      "relation_to_protagonist": "client turned culprit",
+      "humor_source": "her rage",
+      "tension_source": "she hired the detective as a witness"
+    },
+    {
+      "id": "rajesh",
+      "name": "Rajesh",
+      "role": "helper",
+      "age": "adult",
+      "personality": "kind, observant",
+      "desire": "to sell snacks",
+      "fear": null,
+      "goal": null,
+      "problem": null,
+      "strengths": "knows every passenger by sight",
+      "weakness": "hiccups",
+      "change": "from suspect to helper",
+      "relation_to_protagonist": "friend she makes",
+      "humor_source": "hiccups",
+      "tension_source": "red herring"
+    }
+  ],
+  "protagonist_agency": 4,
+  "emotional_curve": [
+    1,
+    2,
+    2,
+    2,
+    2,
+    3,
+    3,
+    2,
+    3,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    3,
+    2,
+    3,
+    3,
+    3,
+    4,
+    3,
+    4,
+    4,
+    5,
+    4,
+    4,
+    4,
+    4,
+    4,
+    5,
+    4,
+    4,
+    3,
+    3
+  ],
+  "humor_notes": "Mostly character humour at the adult's expense: boasts, misfiring gadgets, the jewel-finder that only confirms the obvious, and falling asleep straight after vowing to stay awake (the snoring is only in the picture). The child is never the butt of the joke.",
+  "repetition": [
+    {
+      "type": "phrase",
+      "description": "The uncle's order to listen and learn recurs and the girl returns it as the last line of the trip",
+      "pages": [
+        9,
+        11,
+        12,
+        36
+      ],
+      "functions": [
+        "memory",
+        "humor"
+      ],
+      "effective": true,
+      "why": "the order a child resents becomes her proof; the callback marks the change"
+    },
+    {
+      "type": "phrase",
+      "description": "Her stumbling over what to call him (uncle, sir, boss)",
+      "pages": [
+        11,
+        13,
+        18
+      ],
+      "functions": [
+        "humor"
+      ],
+      "effective": true,
+      "why": "a small running joke that shows the relationship"
+    },
+    {
+      "type": "structure",
+      "description": "The explanation lists clues as firstly, secondly, thirdly, fourthly",
+      "pages": [
+        31,
+        32
+      ],
+      "functions": [
+        "anticipation",
+        "memory"
+      ],
+      "effective": true,
+      "why": "lets the reader check each clue against what they saw earlier"
+    }
+  ],
+  "visual_storytelling": {
+    "available": true,
+    "notes": [
+      "Comic-strip panels with speech bubbles; many plot facts are carried by panels without narration (the pursuit on p15, the aunt leaving on p21, the disguised husband on p30).",
+      "Clues are planted in the pictures before they are named: stickered suitcase, thumbnail crystals, the aunt climbing down in the dark.",
+      "The night stop (p20) is drawn in silhouette with overlapping voices: the reader hears the crime without seeing it.",
+      "The last page tells the change only in the picture: the sign now has both their initials.",
+      "Read as text only, the book loses its fair-play clues; the reasoning is restated in dialogue on pp. 31-34, which partly rescues it."
+    ]
+  },
+  "strengths": [
+    "fair-play mystery: every clue the solution uses was shown earlier",
+    "the child supplies the decisive sighting and reasoning while the adult performs the reveal",
+    "a running order (listen and learn) turned into the child's triumphant last line",
+    "a red herring (the hiccuping seller) who becomes the helper"
+  ],
+  "weaknesses": [
+    "37 pages and a large cast; the passenger list asks a lot of a read-aloud listener",
+    "the adult delivers most of the solution speech, so the child's role is partly told",
+    "the crime involves a mother kidnapping her sister, which the text leaves hanging"
+  ],
+  "anti_patterns": [
+    {
+      "id": "too_many_characters",
+      "pages": [
+        10,
+        12
+      ],
+      "note": "Twelve passengers are listed and six family members introduced in the first third."
+    },
+    {
+      "id": "unnecessary_exposition",
+      "pages": [
+        28,
+        30
+      ],
+      "note": "The solution is told in a long explanation rather than discovered on the page."
+    }
+  ],
+  "child_appeal_heuristic": {
+    "label": "Research heuristic — not validated",
+    "scores": {
+      "curiosity": 5,
+      "humor": 4,
+      "participation": 3,
+      "emotional_identification": 4,
+      "surprise": 4,
+      "character_warmth": 3,
+      "agency": 4,
+      "visual_novelty": 4,
+      "predictability_balance": 3,
+      "resolution_satisfaction": 5
+    },
+    "rationale": "Scores are the analyst's reading of the pages, not observations of children."
+  },
+  "content_flags": [
+    "peril"
+  ],
+  "age_suitability": {
+    "magicpaper": "adapt_with_care",
+    "notes": "Genre crime for 7-8: a mother steals from her family and has kidnapped her sister, with a hint something worse may have happened (p29) that is never resolved. Peak intensity 5 of 5 (p27 accusation), about 3 on the engine's 0-3 scale, but it is an argument, not danger to the child. For MagicPaper: keep the fair-play clue structure and the child's sighting; replace the crime with a lost or mislaid object and drop the kidnapping."
+  },
+  "metrics": {
+    "computed_by": "cli",
+    "pages": 37,
+    "total_words": 1341,
+    "words_per_page": {
+      "min": 0,
+      "median": 34,
+      "max": 91
+    },
+    "mean_sentence_words": 6.85,
+    "longest_sentence": 24,
+    "type_token_ratio": 0.386,
+    "dialogue_ratio": 0.001,
+    "questions": 18,
+    "questions_per_page": 0.49,
+    "direct_address": 42,
+    "sound_words": 0,
+    "lexicon_note": "direct_address and sound_words are lexicon counts: a floor, not a measure. direct_address counts second-person words anywhere, dialogue included — it is not narrator-to-reader address",
+    "repetition": {
+      "repeated_phrases": {
+        "detective jaffer jafri": 7,
+        "detective jaffer jafri and": 4,
+        "the fake poornima": 4,
+        "listen and learn": 3,
+        "the sultan's blood": 3,
+        "to steal the necklace": 3,
+        "bogey no 10": 2,
+        "call me boss": 2,
+        "detective jaffer jafri and assistant detective": 2,
+        "detective jaffer jafri is": 2,
+        "husband is in singapore": 2,
+        "i want ice cream": 2,
+        "i will be": 2,
+        "in the world": 2,
+        "itarsi at 5am": 2,
+        "jaffer jafri and assistant detective kazvin": 2,
+        "jafri and assistant detective kazvin jafri": 2,
+        "jj detective agency": 2,
+        "quiet as a shadow": 2,
+        "rajesh the waferwala": 2,
+        "refuses to fly": 2,
+        "the necklace and": 2,
+        "the necklace to gwalior": 2,
+        "you are a": 2
+      },
+      "refrains": {
+        "call me boss": 2,
+        "i want ice cream": 2,
+        "listen and learn": 2
+      },
+      "top_sentence_openers": {
+        "i": 17,
+        "you": 11,
+        "my": 6,
+        "it": 5,
+        "the": 4
+      },
+      "end_rhyme_pairs": 1,
+      "end_rhyme_note": "heuristic: consecutive lines sharing a final two letters"
+    }
+  },
+  "_template_help": {
+    "beats": "[{beat, start_page, end_page, intensity 0-5, function}] — research beats from vocab",
+    "characters": "[{id, name, role, age, personality, desire, fear, goal, problem, strengths, weakness, change, relation_to_protagonist, humor_source, tension_source}]",
+    "repetition": "[{type, description, pages, functions[], effective: true|false|null, why}]",
+    "anti_patterns": "[{id, pages, note}]",
+    "child_appeal_heuristic": "scores 1-5 per appeal dimension; label is set by the CLI"
+  },
+  "craft": {
+    "causal_chain": [
+      {
+        "cause": "a client hires the detective to guard a necklace on a train",
+        "effect": "he must take his niece along and tells her only to watch",
+        "pages": [
+          6,
+          12
+        ],
+        "driver": "adult"
+      },
+      {
+        "cause": "she is told to keep quiet and watch",
+        "effect": "she follows a suspect, befriends him, and notes every passenger",
+        "pages": [
+          13,
+          17
+        ],
+        "driver": "protagonist"
+      },
+      {
+        "cause": "he falls asleep on watch",
+        "effect": "at a night stop the necklace is passed to a disguised man and the fake aunt slips away, which only the girl half sees",
+        "pages": [
+          19,
+          21
+        ],
+        "driver": "antagonist"
+      },
+      {
+        "cause": "the necklace is found missing and he is blamed",
+        "effect": "she tells him what she noticed and proposes asking the snack seller",
+        "pages": [
+          22,
+          25
+        ],
+        "driver": "protagonist"
+      },
+      {
+        "cause": "her dawn sighting and the timetable show the woman is still aboard",
+        "effect": "with the seller's help they find the fake aunt by her nail polish",
+        "pages": [
+          24,
+          34
+        ],
+        "driver": "protagonist"
+      },
+      {
+        "cause": "the clues are laid out at the police station",
+        "effect": "the client is unmasked as the thief",
+        "pages": [
+          26,
+          33
+        ],
+        "driver": "adult"
+      }
+    ],
+    "ending": {
+      "type": "problem_solved",
+      "answers": "who stole the necklace, and can a child told to keep quiet help",
+      "last_page_move": "the agency sign now carries both their names: the child is a partner",
+      "returns_to_opening": true,
+      "pages_after_resolution": 3
+    },
+    "writer_note": "Tell the child to only watch, then let watching be what solves it: the clues she quietly gathered come back one by one at the reveal. Three pages after the unmasking carry the payoff (praise, the trip home, a changed opening place). In MagicPaper, let the child speak the deciding clue herself rather than the adult, and use a mislaid object, not a crime."
+  }
+}

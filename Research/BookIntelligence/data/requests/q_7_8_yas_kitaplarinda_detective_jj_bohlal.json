@@ -1,0 +1,19 @@
+{
+  "request_id": "q_7_8_yas_kitaplarinda_detective_jj_bohlal",
+  "from": "story-engine",
+  "to": "book-research",
+  "question": "7-8 yaş kitaplarında (Detective JJ, Bohlale, Kottavi Raja dışında, en az 2 başka yayınevinden) cümlelerin kaçta kaçı 14 kelimeyi aşıyor, ve uzun cümleler hangi sayfa rollerinde (doruk, açıklama, final) toplanıyor?",
+  "why": "Motorun 7-8 bandı bugün 5-6 ile aynı cümle tavanını (14) ve sayfa bütçesini (18-38) kullanıyor (ContentPrimitives.swift AgeBand); brief en uzun cümleyi 24 gösteriyor. Tavanı yalnızca belli sayfa rollerinde açıp açmamaya karar vermem buna bağlı.",
+  "target": "validator.BANDS",
+  "age_band": "7-8",
+  "status": "open",
+  "answer": null,
+  "history": [
+    {
+      "status": "open",
+      "by": "story-engine",
+      "at": "2026-11-24T11:31:18Z"
+    }
+  ],
+  "created_at": "2026-11-24T11:31:18Z"
+}

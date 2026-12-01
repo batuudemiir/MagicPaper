@@ -269,5 +269,52 @@
     "repetition": "[{type, description, pages, functions[], effective: true|false|null, why}]",
     "anti_patterns": "[{id, pages, note}]",
     "child_appeal_heuristic": "scores 1-5 per appeal dimension; label is set by the CLI"
+  },
+  "craft": {
+    "causal_chain": [
+      {
+        "cause": "a long car trip",
+        "effect": "she keeps asking if they have arrived and her parents point out animals",
+        "pages": [
+          1,
+          6
+        ],
+        "driver": "protagonist"
+      },
+      {
+        "cause": "they arrive at an enormous hole",
+        "effect": "she asks who made it and her father explains the diamond miners",
+        "pages": [
+          7,
+          9
+        ],
+        "driver": "adult"
+      },
+      {
+        "cause": "the explanation",
+        "effect": "she imagines diamonds everywhere and glimpses the miners of the past",
+        "pages": [
+          10,
+          11
+        ],
+        "driver": "protagonist"
+      },
+      {
+        "cause": "what she learned",
+        "effect": "she turns it on her own home with a new question",
+        "pages": [
+          12
+        ],
+        "driver": "protagonist"
+      }
+    ],
+    "ending": {
+      "type": "open_invitation",
+      "answers": "where are we going, and what is the hole",
+      "last_page_move": "on the way home she asks whether there are diamonds under her own house",
+      "returns_to_opening": false,
+      "pages_after_resolution": 1
+    },
+    "writer_note": "A learning trip can end with the child carrying the fact home as her own new question; the knowledge is handed over by an adult, but the last move is the child's wondering. A repeated 'are we there yet?' gives the youngest a line to join."
   }
 }

@@ -1,0 +1,364 @@
+{
+  "work_id": "w_dance_mihlali_fatman",
+  "analysis_version": "1",
+  "edition_id": "e_bookdash_dance_mihlali",
+  "status": "complete",
+  "analyst": "book-research",
+  "analyzed_at": "2026-11-24T05:08:03Z",
+  "completeness": "full",
+  "summary_paraphrase": "A school dance concert is coming and Mihlali, afraid of forgetting her steps, does not enjoy practising. Home practice ends in a fall and she wishes the concert away. A box arrives from her grandmother; too worried at first, she finally opens it and finds golden dancing shoes, remembers her grandmother was a great dancer, and practises everywhere. On the day she dances well, and her grandmother has come to watch and praises her.",
+  "beats": [
+    {
+      "beat": "HOOK",
+      "start_page": 1,
+      "end_page": 1,
+      "intensity": 2,
+      "function": "everyone else enjoys practice; she does not (engine 0-3: 1)"
+    },
+    {
+      "beat": "PROBLEM",
+      "start_page": 2,
+      "end_page": 2,
+      "intensity": 2,
+      "function": "worry named: forgetting the steps; help offered"
+    },
+    {
+      "beat": "FIRST_ATTEMPT",
+      "start_page": 3,
+      "end_page": 3,
+      "intensity": 3,
+      "function": "home practice ends in a fall; she wishes the concert away"
+    },
+    {
+      "beat": "ESCALATION",
+      "start_page": 4,
+      "end_page": 4,
+      "intensity": 3,
+      "function": "the day comes closer regardless"
+    },
+    {
+      "beat": "COMPLICATION",
+      "start_page": 5,
+      "end_page": 6,
+      "intensity": 2,
+      "function": "a gift from Granny that she is too worried to open; low point in bed"
+    },
+    {
+      "beat": "DISCOVERY",
+      "start_page": 7,
+      "end_page": 7,
+      "intensity": 3,
+      "function": "she opens it: golden dancing shoes"
+    },
+    {
+      "beat": "TURN",
+      "start_page": 8,
+      "end_page": 8,
+      "intensity": 3,
+      "function": "Granny was the best dancer; she ties the shoes on"
+    },
+    {
+      "beat": "SOLUTION",
+      "start_page": 9,
+      "end_page": 10,
+      "intensity": 3,
+      "function": "practice everywhere, then a quiet night's rest"
+    },
+    {
+      "beat": "CLIMAX",
+      "start_page": 11,
+      "end_page": 11,
+      "intensity": 4,
+      "function": "she dances just right; Granny is there (engine 0-3: 3)"
+    },
+    {
+      "beat": "EMOTIONAL_PAYOFF",
+      "start_page": 12,
+      "end_page": 12,
+      "intensity": 3,
+      "function": "hug and praise; the 'best dancer' title passes to her"
+    }
+  ],
+  "beat_positions": {
+    "HOOK": 0.0,
+    "PROBLEM": 0.091,
+    "FIRST_ATTEMPT": 0.182,
+    "ESCALATION": 0.273,
+    "COMPLICATION": 0.364,
+    "DISCOVERY": 0.545,
+    "TURN": 0.636,
+    "SOLUTION": 0.727,
+    "CLIMAX": 0.909,
+    "EMOTIONAL_PAYOFF": 1.0
+  },
+  "characters": [
+    {
+      "id": "mihlali",
+      "name": "Mihlali",
+      "role": "protagonist",
+      "age": "young school child (picture: about 5-6)",
+      "personality": "anxious, then determined",
+      "desire": "to dance well at the concert",
+      "fear": "forgetting her dance steps in front of everyone",
+      "goal": "get through the concert",
+      "problem": "worry stops her enjoying practice",
+      "strengths": "keeps practising once she has the shoes",
+      "weakness": "withdraws and refuses help when worried",
+      "change": "from frozen worry to confident joy",
+      "relation_to_protagonist": "self",
+      "humor_source": null,
+      "tension_source": "her worry about the concert"
+    },
+    {
+      "id": "granny",
+      "name": "Granny",
+      "role": "family_member",
+      "personality": "warm, absent until the end",
+      "desire": "to support her granddaughter",
+      "change": null,
+      "relation_to_protagonist": "grandmother; once the best dancer",
+      "humor_source": null,
+      "tension_source": null
+    },
+    {
+      "id": "mother",
+      "name": "the adult at home (unnamed, presumably mother)",
+      "role": "family_member",
+      "personality": "patient, encouraging",
+      "desire": "to help Mihlali practise",
+      "change": null,
+      "relation_to_protagonist": "parent (INFERRED from pictures)",
+      "humor_source": null,
+      "tension_source": null
+    },
+    {
+      "id": "classmates",
+      "name": "classmates and teacher",
+      "role": "community",
+      "personality": "happy, drawn only in grey",
+      "desire": "to practise for the concert",
+      "change": null,
+      "relation_to_protagonist": "the group she feels apart from",
+      "humor_source": null,
+      "tension_source": "their ease contrasts with her worry"
+    }
+  ],
+  "protagonist_agency": 3,
+  "emotional_curve": [
+    2,
+    2,
+    3,
+    3,
+    2,
+    2,
+    3,
+    3,
+    3,
+    1,
+    4,
+    3
+  ],
+  "humor_notes": "Almost none; the fall during home practice (page 3) is mildly physical but framed as frustration, not a joke.",
+  "repetition": [
+    {
+      "type": "callback",
+      "description": "The grey class-practice picture appears on pages 1 and 4 unchanged, while Mihlali stays apart",
+      "pages": [
+        1,
+        4
+      ],
+      "functions": [
+        "memory"
+      ],
+      "effective": true,
+      "why": "the unchanged picture shows time passing without her worry moving; a reader sees nothing has changed for her"
+    },
+    {
+      "type": "structure",
+      "description": "A short list of places she practises, each added with 'and', ending in her dreams",
+      "pages": [
+        9
+      ],
+      "functions": [
+        "rhythm"
+      ],
+      "effective": true,
+      "why": "a three-step build that a listener can feel growing, and that leads naturally to sleep on the next spread"
+    },
+    {
+      "type": "callback",
+      "description": "Granny as 'best dancer' is said about the past on page 8 and returned to Mihlali as praise on page 12",
+      "pages": [
+        8,
+        12
+      ],
+      "functions": [
+        "memory",
+        "comfort"
+      ],
+      "effective": true,
+      "why": "the echo turns a family memory into the child's own achievement"
+    }
+  ],
+  "visual_storytelling": {
+    "available": true,
+    "notes": [
+      "Colour marks emotional focus: Mihlali (and later the shoes and Granny) are in full colour, every other figure is grey pencil sketch. Granny is the only adult drawn in colour, and only on the final spread.",
+      "The practice at home and the fall (page 3) exist only in the pictures; the text is a single wish.",
+      "The refusal of the gift (page 5) and the moment she starts looking at it from bed (page 6) are carried by her expression, against what the text says.",
+      "The golden shoes become a motif: in every practice picture, still on her feet while she sleeps (page 10), and alone on the closing vignette.",
+      "The stage pose on page 11 repeats the cover, so the cover quietly promised the ending."
+    ]
+  },
+  "strengths": [
+    "a clear, childlike worry (forgetting the steps) named early and answered at the end",
+    "a token from a loved absent person that the child opens herself and turns into practice",
+    "colour vs grey pencil keeps the child's feeling at the centre of every spread",
+    "a quiet night-before page lowers intensity just before the peak",
+    "short sentences (mean under 6 words, longest 10)"
+  ],
+  "weaknesses": [
+    "the turn depends on an adult's gift; the book never shows how the shoes change her feelings, only that they do",
+    "the 'not a chance' narrator line answers the child's wish rather brusquely",
+    "the help offered at home (page 2-3) is dropped without consequence"
+  ],
+  "anti_patterns": [
+    {
+      "id": "resolves_too_quickly",
+      "pages": [
+        7,
+        9
+      ],
+      "note": "The worry lifts as soon as the shoes appear; the inner change is implied by the pictures, not earned on the page."
+    }
+  ],
+  "child_appeal_heuristic": {
+    "label": "Research heuristic — not validated",
+    "scores": {
+      "curiosity": 3,
+      "humor": 1,
+      "participation": 2,
+      "emotional_identification": 5,
+      "surprise": 3,
+      "character_warmth": 4,
+      "agency": 3,
+      "visual_novelty": 3,
+      "predictability_balance": 4,
+      "resolution_satisfaction": 4
+    },
+    "rationale": "Scores are the analyst's reading of the pages, not observations of children."
+  },
+  "content_flags": [],
+  "age_suitability": {
+    "magicpaper": "suitable",
+    "notes": "Performance worry handled gently; a fall at home with no injury; no peril."
+  },
+  "metrics": {
+    "computed_by": "cli",
+    "pages": 12,
+    "total_words": 150,
+    "words_per_page": {
+      "min": 6,
+      "median": 12.0,
+      "max": 22
+    },
+    "mean_sentence_words": 5.77,
+    "longest_sentence": 10,
+    "type_token_ratio": 0.587,
+    "dialogue_ratio": 0.24,
+    "questions": 0,
+    "questions_per_page": 0.0,
+    "direct_address": 5,
+    "sound_words": 0,
+    "lexicon_note": "direct_address and sound_words are lexicon counts: a floor, not a measure. direct_address counts second-person words anywhere, dialogue included — it is not narrator-to-reader address",
+    "repetition": {
+      "repeated_phrases": {
+        "the best dancer": 2,
+        "the big concert": 2
+      },
+      "refrains": {},
+      "top_sentence_openers": {
+        "mihlali": 4,
+        "granny": 3,
+        "and": 3,
+        "i": 2,
+        "the": 2
+      },
+      "end_rhyme_pairs": 0,
+      "end_rhyme_note": "heuristic: consecutive lines sharing a final two letters"
+    }
+  },
+  "_template_help": {
+    "beats": "[{beat, start_page, end_page, intensity 0-5, function}] — research beats from vocab",
+    "characters": "[{id, name, role, age, personality, desire, fear, goal, problem, strengths, weakness, change, relation_to_protagonist, humor_source, tension_source}]",
+    "repetition": "[{type, description, pages, functions[], effective: true|false|null, why}]",
+    "anti_patterns": "[{id, pages, note}]",
+    "child_appeal_heuristic": "scores 1-5 per appeal dimension; label is set by the CLI"
+  },
+  "craft": {
+    "causal_chain": [
+      {
+        "cause": "the concert is near and she fears forgetting her steps",
+        "effect": "she sits out the fun and an adult offers home practice",
+        "pages": [
+          1,
+          2
+        ],
+        "driver": "adult"
+      },
+      {
+        "cause": "home practice ends in a fall",
+        "effect": "she wishes the concert would not happen",
+        "pages": [
+          3,
+          4
+        ],
+        "driver": "protagonist"
+      },
+      {
+        "cause": "a box arrives from her grandmother",
+        "effect": "she is too worried to open it",
+        "pages": [
+          5,
+          6
+        ],
+        "driver": "adult"
+      },
+      {
+        "cause": "she opens it herself and finds golden dancing shoes of a grandmother who danced",
+        "effect": "worry turns into wanting to practise",
+        "pages": [
+          7,
+          8
+        ],
+        "driver": "protagonist"
+      },
+      {
+        "cause": "she practises at school, at home and in her dreams, then rests",
+        "effect": "she dances just right on the day",
+        "pages": [
+          9,
+          11
+        ],
+        "driver": "protagonist"
+      },
+      {
+        "cause": "her grandmother came to watch",
+        "effect": "a hug and praise that pass the 'best dancer' title to her",
+        "pages": [
+          11,
+          12
+        ],
+        "driver": "adult"
+      }
+    ],
+    "ending": {
+      "type": "problem_solved",
+      "answers": "will she manage her dance or forget the steps",
+      "last_page_move": "the grandmother hugs her and calls her the best dancer, echoing what was said about the grandmother herself",
+      "returns_to_opening": false,
+      "pages_after_resolution": 1
+    },
+    "writer_note": "Give a worried child a small token from someone they love who is far away; let the child decide to open it, and let the giver's own story make the child want to practise. Close with the giver's praise repeating a phrase said about the giver earlier. In MagicPaper the child must do the practising and the performing herself, and in text-only tales the token's look must be said in one line; in bedtime mode keep the quiet night-before page and end there, not on the stage."
+  }
+}

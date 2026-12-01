@@ -1,0 +1,34 @@
+{
+  "edition_id": "e_bookdash_amazing_daisy",
+  "source_id": "s_bookdash_amazing_daisy",
+  "title": "Amazing Daisy!",
+  "language": "en",
+  "is_translation": false,
+  "format": "web",
+  "page_boundary_source": "publisher_layout",
+  "text_origin": "analyst_transcription",
+  "skipped_pages": [
+    {
+      "file_page": 1,
+      "reason": "cover"
+    },
+    {
+      "file_page": 14,
+      "reason": "closing vignette of Daisy flapping, no text"
+    }
+  ],
+  "publication_year": 2016,
+  "publication_year_basis": "web_upload_year",
+  "external_ids": {
+    "bookdash": "amazing-daisy",
+    "isbn": "978-1-928318-32-3"
+  },
+  "images": {
+    "adapter": "bookdash",
+    "directory": "images/e_bookdash_amazing_daisy"
+  },
+  "work_id": "w_amazing_daisy_herero",
+  "pages_count": 12,
+  "content_sha256": "9dda2c637ef0eecadb4beb225cc0c22f4bb95e9fc8ddbfba346927e34e54a73c",
+  "cache_file": "raw/e_bookdash_amazing_daisy.pages.txt"
+}

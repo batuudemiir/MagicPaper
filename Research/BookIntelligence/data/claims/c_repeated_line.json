@@ -1,6 +1,6 @@
 {
   "claim_id": "c_repeated_line",
-  "statement": "A line returns on 2 or more spreads in 22 of 39 books with text (e.g. 'Come back, cat!', 'Good night, Monu.', the paired scream and 'don't be scared … it's just …' in AAAAAHHH!!!! Mmawe!, 'Sniff, sniff, sniff.' in Can We Eat a Rainbow?, 'I know, I'll …' in Alex's Super Medicine); the other 17 repeat a structure, a place or a callback but no line.",
+  "statement": "A line returns on 2 or more spreads in 26 of 47 books with text (e.g. 'Come back, cat!', 'Good night, Monu.', the paired scream and 'don't be scared … it's just …' in AAAAAHHH!!!! Mmawe!, 'Sniff, sniff, sniff.' in Can We Eat a Rainbow?, 'I know, I'll …' in Alex's Super Medicine, a two-word question and its 'no' answer four times in Egg); the other 21 repeat a structure, a place or a callback but no line.",
   "kind": "OBSERVED",
   "layers": [
     "textual_mechanism"
@@ -8,7 +8,7 @@
   "scope": {
     "age_band": null,
     "language": "en",
-    "population": "contemporary open-licence picture books: Book Dash (35), African Storybook (2), StoryWeaver: Pratham Books (5), Room to Read (1); 2014-2026"
+    "population": "contemporary open-licence picture books: Book Dash (41), African Storybook (2), StoryWeaver: Pratham Books (8), Room to Read (1); 2014-2026"
   },
   "supporting_works": [
     "w_amahle_wants_to_help_nsibande",
@@ -32,7 +32,11 @@
     "w_can_we_eat_a_rainbow_drew",
     "w_play_with_me_seldon",
     "w_banzis_busy_bees_zazela",
-    "w_alexs_super_medicine_rex"
+    "w_alexs_super_medicine_rex",
+    "w_egg_lawrence",
+    "w_auntie_bois_gift_tsatsi",
+    "w_amazing_daisy_herero",
+    "w_detective_jj_and_the_case_of_the_missing_necklace_minwalla"
   ],
   "counterexample_works": [
     "w_ann_nem_oh_nee_finds_adventure_griffiths",
@@ -51,13 +55,17 @@
     "w_going_places_reeves",
     "w_i_can_do_it_mathe",
     "w_dance_khuzwayo_dance_nyirongo",
-    "w_sweet_dreams_amaya"
+    "w_sweet_dreams_amaya",
+    "w_very_busy_day_mukuka",
+    "w_dance_mihlali_fatman",
+    "w_nikkas_truck_comes_home_kisana",
+    "w_nana_and_i_nilekani"
   ],
   "sources": [],
   "counterexamples_reviewed": true,
   "status": "active",
   "rejected_reason": null,
-  "analyst_note": "2026-10-14: Best Friends and An Unexpected Adventure (wordless) reviewed for this claim. Best Friends repeats a refusal line on 3 spreads, then reverses it by action rather than changing the line. The wordless book is not counted.\n2026-10-15: Book Dash: Khumo, Come Back Cat, Ga Mohana support; Bathtub Safari and Feathered Friends repeat structure only. African Storybook: Bohlale supports (near-quit line x3), Chicken and Millipede repeats a comparison structure. StoryWeaver: Good Night, Monu supports (refrain at pp 2, 5, 13 answers the child's good nights; comfort function, fits m003). 2026-10-20: The Red Umbrella is wordless and not counted.\n2026-10-28: +6 support, +2 counter. Both new non-Book Dash books support: The Lost Ball (Room to Read) repeats a shoutable answer on three spreads; Get Down, Rocky! (Pratham) gives each helper the same 'idea' line on three spreads. Book Dash: Who Ate My Hat, Dudu's Hat, Clever Pig (2-3 word lines, missed by the CLI's 4-word counter) and A House for Mouse support; A Day Out (no line returns) and Let's Go Looking (a frame on 2 spreads, not a line) count against. All repeated lines this week are positive or neutral (m003). Sources of the new works: Book Dash — A Day Out, Who Ate My Hat, Let's Go Looking, Dudu's Hat, Clever Pig, A House for Mouse, Goldfish Genius; StoryWeaver — Get Down, Rocky! (Pratham Books), The Lost Ball (Room to Read, translated from Bangla).\n2026-10-28 older-book observation, NOT counted (SOURCES.md keeps populations apart): Millions of Cats (Internet Archive, 1928, Gág, study_only) supports (a five-step cat count returns on five pages, passed between speakers).\n2026-11-13: +5 support, +5 counter. Sweet Dreams repeats each sweet's name twice inside its own verse but no line returns across spreads: counted as structure only. Sources of the new works: Book Dash — A Trip to the Tap (2023), Going Places (2025), AAAAAHHH!!!! Mmawe! (2024), Can We Eat a Rainbow? (2026), I Can Do It! (2026), Play with Me (2026), Banzi's Busy Bees (2025), Dance, Khuzwayo, Dance! (2023), Alex's Super Medicine (2022); StoryWeaver — Sweet Dreams (Pratham Books, year not shown).",
+  "analyst_note": "2026-10-14: Best Friends and An Unexpected Adventure (wordless) reviewed for this claim. Best Friends repeats a refusal line on 3 spreads, then reverses it by action rather than changing the line. The wordless book is not counted.\n2026-10-15: Book Dash: Khumo, Come Back Cat, Ga Mohana support; Bathtub Safari and Feathered Friends repeat structure only. African Storybook: Bohlale supports (near-quit line x3), Chicken and Millipede repeats a comparison structure. StoryWeaver: Good Night, Monu supports (refrain at pp 2, 5, 13 answers the child's good nights; comfort function, fits m003). 2026-10-20: The Red Umbrella is wordless and not counted.\n2026-10-28: +6 support, +2 counter. Both new non-Book Dash books support: The Lost Ball (Room to Read) repeats a shoutable answer on three spreads; Get Down, Rocky! (Pratham) gives each helper the same 'idea' line on three spreads. Book Dash: Who Ate My Hat, Dudu's Hat, Clever Pig (2-3 word lines, missed by the CLI's 4-word counter) and A House for Mouse support; A Day Out (no line returns) and Let's Go Looking (a frame on 2 spreads, not a line) count against. All repeated lines this week are positive or neutral (m003). Sources of the new works: Book Dash — A Day Out, Who Ate My Hat, Let's Go Looking, Dudu's Hat, Clever Pig, A House for Mouse, Goldfish Genius; StoryWeaver — Get Down, Rocky! (Pratham Books), The Lost Ball (Room to Read, translated from Bangla).\n2026-10-28 older-book observation, NOT counted (SOURCES.md keeps populations apart): Millions of Cats (Internet Archive, 1928, Gág, study_only) supports (a five-step cat count returns on five pages, passed between speakers).\n2026-11-13: +5 support, +5 counter. Sweet Dreams repeats each sweet's name twice inside its own verse but no line returns across spreads: counted as structure only. Sources of the new works: Book Dash — A Trip to the Tap (2023), Going Places (2025), AAAAAHHH!!!! Mmawe! (2024), Can We Eat a Rainbow? (2026), I Can Do It! (2026), Play with Me (2026), Banzi's Busy Bees (2025), Dance, Khuzwayo, Dance! (2023), Alex's Super Medicine (2022); StoryWeaver — Sweet Dreams (Pratham Books, year not shown).\n2026-11-24: Egg (the question and its no-answer, 4 times), Auntie Boi (a look-and-guess exchange on 4 spreads), Daisy (the flapping sound phrase), Detective JJ (the order to listen and learn, returned by the niece as the last line) support. A very busy day! (pairs of opposites), Mihlali (callbacks only), Nikka (place-by-place structure) and Nana and I (an I can't / he can't couplet pattern, no repeated line) are counterexamples. A Very Important Tree is wordless and not counted. New works this run (2026-11-24): Book Dash: A Very Important Tree (2021), Egg (2020), Auntie Boi's Gift (2019), A very busy day! (2019), Dance, Mihlali! (2019), Amazing Daisy! (2016); StoryWeaver/Pratham Books: Detective JJ and the Case of the Missing Necklace, Nikka's Truck Comes Home, Nana and I (years not shown on the story pages).",
   "magicpaper": {
     "target": "writing_guidance",
     "current": "repetition is measured as a defect to avoid (PROSE_PRODUCTION_GUIDE.md)",
@@ -66,10 +74,10 @@
     "review_status": "accepted"
   },
   "computed": {
-    "n_examined": 39,
-    "support": 22,
-    "counter": 17,
-    "support_ratio": 0.564,
+    "n_examined": 47,
+    "support": 26,
+    "counter": 21,
+    "support_ratio": 0.553,
     "sample_scope": "CORPUS",
     "best_source_tier": "A",
     "confidence": "LOW",

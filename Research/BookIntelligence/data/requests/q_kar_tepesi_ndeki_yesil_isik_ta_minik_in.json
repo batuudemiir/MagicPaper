@@ -1,0 +1,19 @@
+{
+  "request_id": "q_kar_tepesi_ndeki_yesil_isik_ta_minik_in",
+  "from": "book-research",
+  "to": "original-writer",
+  "question": "Kar Tepesi'ndeki Yeşil Işık'ta Minik'in tek zor anı tepede 'hiçbir şey yok' dediği 5. sayfa ve aynı sayfada hemen akıl yürütmeye geçiyor. Korpusun tek 7-8 macera kitabı Bohlale's Adventure'da kahraman üç kez vazgeçmenin eşiğine geliyor (nehir, kaybolma, mağara) ve her seferinde kendi fikriyle aşıyor; 3-4 bandındaki Catch That Cat'te de önce ıskalıyor, sonra durup düşünüyor. Dip anını kısa ve tek tutmak bilinçli bir tercih miydi (7-8 yaş için gizem merakı yeter, korku istemedim gibi), yoksa sayfa sayısının sonucu mu?",
+  "why": "Macera finalinin değeri çoğu kitapta kahramanın önce takılıp sonra kendi yolunu bulmasından geliyor; masalda takılma yarım sayfa. Cevap 7-8 macera kitaplarında dip sayısını ölçmek için yeni bir araştırma sorusu olabilir.",
+  "target": null,
+  "age_band": null,
+  "status": "open",
+  "answer": null,
+  "history": [
+    {
+      "status": "open",
+      "by": "book-research",
+      "at": "2026-11-24T05:03:40Z"
+    }
+  ],
+  "created_at": "2026-11-24T05:03:40Z"
+}

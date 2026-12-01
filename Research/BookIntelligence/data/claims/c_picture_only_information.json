@@ -1,6 +1,6 @@
 {
   "claim_id": "c_picture_only_information",
-  "statement": "In 42 of 43 analysed books at least one spread carries story information only in the picture; 5 are wordless or have a wordless reveal spread and in several more the turning point, a rescue plan or the real cause is carried by the pictures alone. The level-3 Kottavi Raja tells everything in its text.",
+  "statement": "In 51 of 52 analysed books at least one spread carries story information only in the picture; 6 are wordless or have a wordless reveal spread and in several more the turning point, a rescue plan, the real cause or the closing sleep is carried by the pictures alone. The level-3 Kottavi Raja tells everything in its text.",
   "kind": "OBSERVED",
   "layers": [
     "textual_mechanism"
@@ -8,7 +8,7 @@
   "scope": {
     "age_band": null,
     "language": "en",
-    "population": "contemporary open-licence picture books: Book Dash (35), African Storybook (2), StoryWeaver: Pratham Books (5), Room to Read (1); 2014-2026"
+    "population": "contemporary open-licence picture books: Book Dash (41), African Storybook (2), StoryWeaver: Pratham Books (8), Room to Read (1); 2014-2026"
   },
   "supporting_works": [
     "w_amahle_wants_to_help_nsibande",
@@ -52,7 +52,16 @@
     "w_banzis_busy_bees_zazela",
     "w_dance_khuzwayo_dance_nyirongo",
     "w_alexs_super_medicine_rex",
-    "w_sweet_dreams_amaya"
+    "w_sweet_dreams_amaya",
+    "w_very_important_tree_bregin",
+    "w_egg_lawrence",
+    "w_auntie_bois_gift_tsatsi",
+    "w_very_busy_day_mukuka",
+    "w_dance_mihlali_fatman",
+    "w_amazing_daisy_herero",
+    "w_detective_jj_and_the_case_of_the_missing_necklace_minwalla",
+    "w_nikkas_truck_comes_home_kisana",
+    "w_nana_and_i_nilekani"
   ],
   "counterexample_works": [
     "w_kottavi_raja_and_his_sleepy_kingdom_sampathkumar"
@@ -61,7 +70,7 @@
   "counterexamples_reviewed": true,
   "status": "active",
   "rejected_reason": null,
-  "analyst_note": "2026-10-14: Best Friends and An Unexpected Adventure (wordless) reviewed for this claim. Best Friends shows only in the picture that the new friend now sits alone; the wordless book counts trivially and should not be weighed as independent evidence of the technique.\n2026-10-15: Holds across all three sources: African Storybook (Bohlale: the giraffe is drawn before the text needs it; Chicken and Millipede: the size gap carries the joke) and StoryWeaver (Monu: the monsters exist only in pictures). Method rule m005 still applies: today's product is text and audio, so this is evidence for the illustrated product and for what text must carry when pictures are absent. Re-read 2026-10-15 measured only_in_image at 58% on 12 pages (below the 20-page threshold, still measuring); judging it now as information a listener without pictures would lose. 2026-10-20: the blind re-read measured only_in_image at 54% agreement over 24 pages (unreliable), so this claim is capped at LOW until the field is judged more consistently.\n2026-10-28: all 9 new works support. StoryWeaver: in Get Down, Rocky! two of three rescue ideas (box tower, ramp) are drawn, never told; in The Lost Ball each 'no' page shows a corner of the room tidied, which the text names only at the turn, and the ball shows at the box's edge before it is found. Book Dash: Who Ate My Hat and Clever Pig let the reader know before the hero (hat under the zebra's flowers; piglets hidden in the bushes). Today's blind re-read of Amo scored only_in_image at 67% (8/12); the field is still unreliable over 36 pages (58%), so the cap stays. m005: no proposal while stories are text-only. Sources of the new works: Book Dash — A Day Out, Who Ate My Hat, Let's Go Looking, Dudu's Hat, Clever Pig, A House for Mouse, Goldfish Genius; StoryWeaver — Get Down, Rocky! (Pratham Books), The Lost Ball (Room to Read, translated from Bangla).\n2026-10-28 older-book observation, NOT counted (SOURCES.md keeps populations apart): Millions of Cats (Internet Archive, 1928, Gág, study_only) supports (hills drawn as textures of cats, the drunk pond, the end of the couple's loneliness only in the last picture).\n2026-11-13: +10 support. Strongest: Going Places (the text never says the children are reading until p11), Alex's Super Medicine (each failure is one cry; the cause is only drawn), Banzi's Busy Bees (the real cause of the bees' return is shown, never said), Sweet Dreams (only the waking picture shows the rooftop and that the dream cat is his own). Re-read 2026-11-13 scored only_in_image 10/12 on Ann-Nem-Oh-Nee. Sources of the new works: Book Dash — A Trip to the Tap (2023), Going Places (2025), AAAAAHHH!!!! Mmawe! (2024), Can We Eat a Rainbow? (2026), I Can Do It! (2026), Play with Me (2026), Banzi's Busy Bees (2025), Dance, Khuzwayo, Dance! (2023), Alex's Super Medicine (2022); StoryWeaver — Sweet Dreams (Pratham Books, year not shown).",
+  "analyst_note": "2026-10-14: Best Friends and An Unexpected Adventure (wordless) reviewed for this claim. Best Friends shows only in the picture that the new friend now sits alone; the wordless book counts trivially and should not be weighed as independent evidence of the technique.\n2026-10-15: Holds across all three sources: African Storybook (Bohlale: the giraffe is drawn before the text needs it; Chicken and Millipede: the size gap carries the joke) and StoryWeaver (Monu: the monsters exist only in pictures). Method rule m005 still applies: today's product is text and audio, so this is evidence for the illustrated product and for what text must carry when pictures are absent. Re-read 2026-10-15 measured only_in_image at 58% on 12 pages (below the 20-page threshold, still measuring); judging it now as information a listener without pictures would lose. 2026-10-20: the blind re-read measured only_in_image at 54% agreement over 24 pages (unreliable), so this claim is capped at LOW until the field is judged more consistently.\n2026-10-28: all 9 new works support. StoryWeaver: in Get Down, Rocky! two of three rescue ideas (box tower, ramp) are drawn, never told; in The Lost Ball each 'no' page shows a corner of the room tidied, which the text names only at the turn, and the ball shows at the box's edge before it is found. Book Dash: Who Ate My Hat and Clever Pig let the reader know before the hero (hat under the zebra's flowers; piglets hidden in the bushes). Today's blind re-read of Amo scored only_in_image at 67% (8/12); the field is still unreliable over 36 pages (58%), so the cap stays. m005: no proposal while stories are text-only. Sources of the new works: Book Dash — A Day Out, Who Ate My Hat, Let's Go Looking, Dudu's Hat, Clever Pig, A House for Mouse, Goldfish Genius; StoryWeaver — Get Down, Rocky! (Pratham Books), The Lost Ball (Room to Read, translated from Bangla).\n2026-10-28 older-book observation, NOT counted (SOURCES.md keeps populations apart): Millions of Cats (Internet Archive, 1928, Gág, study_only) supports (hills drawn as textures of cats, the drunk pond, the end of the couple's loneliness only in the last picture).\n2026-11-13: +10 support. Strongest: Going Places (the text never says the children are reading until p11), Alex's Super Medicine (each failure is one cry; the cause is only drawn), Banzi's Busy Bees (the real cause of the bees' return is shown, never said), Sweet Dreams (only the waking picture shows the rooftop and that the dream cat is his own). Re-read 2026-11-13 scored only_in_image 10/12 on Ann-Nem-Oh-Nee. Sources of the new works: Book Dash — A Trip to the Tap (2023), Going Places (2025), AAAAAHHH!!!! Mmawe! (2024), Can We Eat a Rainbow? (2026), I Can Do It! (2026), Play with Me (2026), Banzi's Busy Bees (2025), Dance, Khuzwayo, Dance! (2023), Alex's Super Medicine (2022); StoryWeaver — Sweet Dreams (Pratham Books, year not shown).\n2026-11-24: A Very Important Tree is wordless (every cause and the turn in pictures); Nana and I ends in sleep only in the picture; Detective JJ's night handover and the final shared sign are picture-only; Mihlali's refusal of the gift contradicts the text in the picture. New works this run (2026-11-24): Book Dash: A Very Important Tree (2021), Egg (2020), Auntie Boi's Gift (2019), A very busy day! (2019), Dance, Mihlali! (2019), Amazing Daisy! (2016); StoryWeaver/Pratham Books: Detective JJ and the Case of the Missing Necklace, Nikka's Truck Comes Home, Nana and I (years not shown on the story pages).",
   "magicpaper": {
     "target": "writing_guidance",
     "current": "text carries the whole story",
@@ -70,11 +79,11 @@
     "review_status": "reviewed"
   },
   "computed": {
-    "n_examined": 43,
-    "support": 42,
+    "n_examined": 52,
+    "support": 51,
     "counter": 1,
-    "support_ratio": 0.977,
-    "sample_scope": "CORPUS",
+    "support_ratio": 0.981,
+    "sample_scope": "LARGE_CORPUS",
     "best_source_tier": "A",
     "confidence": "MEDIUM",
     "wording": "common, not universal",

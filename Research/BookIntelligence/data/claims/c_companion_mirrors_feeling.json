@@ -1,6 +1,6 @@
 {
   "claim_id": "c_companion_mirrors_feeling",
-  "statement": "In 6 of 42 books a toy or animal companion is drawn mirroring the protagonist's feeling while saying nothing in the text (a cat in The Lost Ball, a toy rhino in Dudu's Hat, a blue frog on every spread of Play with Me); in the other 36 there is no companion or it does not mirror.",
+  "statement": "In 6 of 51 books a toy or animal companion is drawn mirroring the protagonist's feeling while saying nothing in the text (a cat in The Lost Ball, a toy rhino in Dudu's Hat, a blue frog on every spread of Play with Me); in the other 45 there is no companion or it does not mirror.",
   "kind": "INFERRED",
   "layers": [
     "textual_mechanism"
@@ -8,7 +8,7 @@
   "scope": {
     "age_band": null,
     "language": "en",
-    "population": "contemporary open-licence picture books: Book Dash (35), African Storybook (2), StoryWeaver: Pratham Books (5), Room to Read (1); 2014-2026"
+    "population": "contemporary open-licence picture books: Book Dash (41), African Storybook (2), StoryWeaver: Pratham Books (8), Room to Read (1); 2014-2026"
   },
   "supporting_works": [
     "w_amahle_wants_to_help_nsibande",
@@ -54,13 +54,22 @@
     "w_banzis_busy_bees_zazela",
     "w_dance_khuzwayo_dance_nyirongo",
     "w_alexs_super_medicine_rex",
-    "w_sweet_dreams_amaya"
+    "w_sweet_dreams_amaya",
+    "w_very_important_tree_bregin",
+    "w_egg_lawrence",
+    "w_auntie_bois_gift_tsatsi",
+    "w_very_busy_day_mukuka",
+    "w_dance_mihlali_fatman",
+    "w_amazing_daisy_herero",
+    "w_detective_jj_and_the_case_of_the_missing_necklace_minwalla",
+    "w_nikkas_truck_comes_home_kisana",
+    "w_nana_and_i_nilekani"
   ],
   "sources": [],
   "counterexamples_reviewed": true,
   "status": "active",
   "rejected_reason": null,
-  "analyst_note": "2026-10-14: Best Friends and An Unexpected Adventure (wordless) reviewed for this claim. Neither new book has a silent mirroring companion (Best Friends' companion speaks; the wordless book has none).\n2026-10-15: No new support from any source. Khumo (Book Dash) and Good Night, Monu (StoryWeaver) carry a teddy on most spreads but its face does not track the child's. 2026-10-20: The Red Umbrella's duck hides when the children hide but reads as a running find-it joke; not counted either way.\n2026-10-28: +2 support, +7 counter. First non-Book Dash support: The Lost Ball (Room to Read) — a cat never mentioned in the text copies Jami's dismay and worry. Book Dash: Dudu's Hat's rhino supports; A Day Out's dog and Goldfish Genius's cat react but mostly to others, not counted as mirroring. Sources of the new works: Book Dash — A Day Out, Who Ate My Hat, Let's Go Looking, Dudu's Hat, Clever Pig, A House for Mouse, Goldfish Genius; StoryWeaver — Get Down, Rocky! (Pratham Books), The Lost Ball (Room to Read, translated from Bangla).\n2026-11-13: +1 support (Play with Me: an unnamed frog hides, cries when Jabu is alone and leaps when he plays), +9 counter (dogs in Can We Eat a Rainbow? and Alex's Super Medicine and the cat in Sweet Dreams act or sleep but do not mirror). Sources of the new works: Book Dash — A Trip to the Tap (2023), Going Places (2025), AAAAAHHH!!!! Mmawe! (2024), Can We Eat a Rainbow? (2026), I Can Do It! (2026), Play with Me (2026), Banzi's Busy Bees (2025), Dance, Khuzwayo, Dance! (2023), Alex's Super Medicine (2022); StoryWeaver — Sweet Dreams (Pratham Books, year not shown).",
+  "analyst_note": "2026-10-14: Best Friends and An Unexpected Adventure (wordless) reviewed for this claim. Neither new book has a silent mirroring companion (Best Friends' companion speaks; the wordless book has none).\n2026-10-15: No new support from any source. Khumo (Book Dash) and Good Night, Monu (StoryWeaver) carry a teddy on most spreads but its face does not track the child's. 2026-10-20: The Red Umbrella's duck hides when the children hide but reads as a running find-it joke; not counted either way.\n2026-10-28: +2 support, +7 counter. First non-Book Dash support: The Lost Ball (Room to Read) — a cat never mentioned in the text copies Jami's dismay and worry. Book Dash: Dudu's Hat's rhino supports; A Day Out's dog and Goldfish Genius's cat react but mostly to others, not counted as mirroring. Sources of the new works: Book Dash — A Day Out, Who Ate My Hat, Let's Go Looking, Dudu's Hat, Clever Pig, A House for Mouse, Goldfish Genius; StoryWeaver — Get Down, Rocky! (Pratham Books), The Lost Ball (Room to Read, translated from Bangla).\n2026-11-13: +1 support (Play with Me: an unnamed frog hides, cries when Jabu is alone and leaps when he plays), +9 counter (dogs in Can We Eat a Rainbow? and Alex's Super Medicine and the cat in Sweet Dreams act or sleep but do not mirror). Sources of the new works: Book Dash — A Trip to the Tap (2023), Going Places (2025), AAAAAHHH!!!! Mmawe! (2024), Can We Eat a Rainbow? (2026), I Can Do It! (2026), Play with Me (2026), Banzi's Busy Bees (2025), Dance, Khuzwayo, Dance! (2023), Alex's Super Medicine (2022); StoryWeaver — Sweet Dreams (Pratham Books, year not shown).\n2026-11-24: Present but not mirroring: a monkey and a caterpillar (Tree), a ladybird (Egg), a teddy (A very busy day!), a cat on most pages of Nana and I. None mirror the protagonist's feeling. New works this run (2026-11-24): Book Dash: A Very Important Tree (2021), Egg (2020), Auntie Boi's Gift (2019), A very busy day! (2019), Dance, Mihlali! (2019), Amazing Daisy! (2016); StoryWeaver/Pratham Books: Detective JJ and the Case of the Missing Necklace, Nikka's Truck Comes Home, Nana and I (years not shown on the story pages).",
   "magicpaper": {
     "target": "writing_guidance",
     "current": "catalog companions speak and act in text",
@@ -69,11 +78,11 @@
     "review_status": "accepted"
   },
   "computed": {
-    "n_examined": 42,
+    "n_examined": 51,
     "support": 6,
-    "counter": 36,
-    "support_ratio": 0.143,
-    "sample_scope": "CORPUS",
+    "counter": 45,
+    "support_ratio": 0.118,
+    "sample_scope": "LARGE_CORPUS",
     "best_source_tier": "A",
     "confidence": "LOW",
     "wording": "common, not universal",

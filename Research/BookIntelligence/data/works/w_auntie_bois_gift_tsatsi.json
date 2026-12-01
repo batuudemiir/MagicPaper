@@ -1,0 +1,71 @@
+{
+  "work_id": "w_auntie_bois_gift_tsatsi",
+  "title": "Auntie Boi's Gift",
+  "creators": [
+    {
+      "name": "Ndumiso Nyoni",
+      "role": "illustrator"
+    },
+    {
+      "name": "Margot Bertelsmann",
+      "role": "editor"
+    },
+    {
+      "name": "Bianca Wiesner",
+      "role": "designer"
+    },
+    {
+      "name": "Baeletsi Tsatsi",
+      "role": "author"
+    }
+  ],
+  "first_publication_year": 2019,
+  "original_language": "en",
+  "external_ids": {
+    "bookdash": "auntie-bois-gift",
+    "isbn": "978-1-928442-85-1"
+  },
+  "classification": {
+    "age_band": "5-6",
+    "age_band_basis": "analyst",
+    "story_types": [
+      "family",
+      "everyday-life",
+      "discovery",
+      "celebration"
+    ],
+    "structures": [
+      "journey",
+      "repeated-pattern"
+    ],
+    "tones": [
+      "warm",
+      "energetic"
+    ],
+    "visual_style": [
+      "illustration+short-text",
+      "graphic"
+    ],
+    "age_band_confidence": "LOW",
+    "age_band_note": "Book Dash publishes no per-book band; placed by the analyst at 5-6 (borderline 3-4): 285 words, mean sentence 7.3, longest 21, and a guessing game that asks the listener to remember four earlier sights. The predictable guess pattern also suits 3-4."
+  },
+  "protagonist": {
+    "kind": "group",
+    "gender": "female"
+  },
+  "evidence": {
+    "popularity": [],
+    "quality": [],
+    "adult_interpretation": []
+  },
+  "content_flags": [],
+  "age_suitability": {
+    "magicpaper": "suitable",
+    "notes": "A calm family errand with a gift at the end; nothing frightening. Seatbelts are shown being fastened. The peak is the moment before the box is opened, research intensity 4 of 5, about 2-3 on the engine's 0-3 scale (excited suspense, no danger). The Maasai dolls are presented respectfully as a gift from Kenya; a MagicPaper adaptation should not borrow a real culture's dress as a costume motif without care. The guessing game transfers well to text because every guess is spoken."
+  },
+  "editions": [
+    "e_bookdash_auntie_bois_gift"
+  ],
+  "rejected": null,
+  "created_at": "2026-11-24T05:04:27Z"
+}

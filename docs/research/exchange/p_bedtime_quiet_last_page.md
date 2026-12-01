@@ -1,8 +1,8 @@
 # p_bedtime_quiet_last_page
 
-**Status:** decided · **Target:** `reader.page_turn` · claim `c_bedtime_quiet_last_page` (LOW, 8/8 works)
+**Status:** decided · **Target:** `reader.page_turn` · claim `c_bedtime_quiet_last_page` (LOW, 8/9 works)
 
-> In 7 of 7 analysed books framed by bedtime or sleep the last spread is quieter than the book's average (0-2 of 5); in non-bedtime books this holds for about half, and many end on a joyful payoff at or above the average. None of the analysed books has a celebration after the story: they close with a picture, a vignette or credits.
+> In 7 of 8 analysed books framed by bedtime or sleep the last spread is quieter than the book's average (0-2 of 5); the exception, Nana and I, is quiet throughout (average 1.9) and its sleeping last page sits at the average (2), not below it. In non-bedtime books this holds for about half, and many end on a joyful payoff at or above the average. None of the analysed books has a celebration after the story: they close with a picture, a vignette or credits.
 
 - Current: After the last page StoryReaderView stops narration and goes straight to StoryEndingLeaf: Ragi waving, 'Masal bitti!', reading counts and a 400 ms celebration, the same in every mode.
 - Suggested: In bedtime mode only: let the last story page stand alone as a quiet moment (no auto-advance, narration ends softly), and make the ending leaf calm: no celebration animation and no reading counts on that screen; keep today's ending for adventure and learning.

@@ -1,0 +1,402 @@
+{
+  "work_id": "w_amazing_daisy_herero",
+  "analysis_version": "1",
+  "edition_id": "e_bookdash_amazing_daisy",
+  "status": "complete",
+  "analyst": "book-research",
+  "analyzed_at": "2026-11-24T05:08:03Z",
+  "completeness": "full",
+  "summary_paraphrase": "A little farm chicken, Daisy, says she wants to fly. The other chickens laugh and stop playing with her, and her mother says chickens hardly fly. Daisy practises alone every day and imagines being admired by the swallows; she lifts off and falls, despairs, and her mother now tells her she can do it. She jumps from the coop and crashes to laughter, then the next day jumps from the higher rondavel roof and flies. The birds marvel, and the chickens who laughed now want to be like her.",
+  "beats": [
+    {
+      "beat": "SETUP",
+      "start_page": 1,
+      "end_page": 1,
+      "intensity": 1,
+      "function": "fairy-tale opening on the farm (engine 0-3: 1)"
+    },
+    {
+      "beat": "DESIRE",
+      "start_page": 2,
+      "end_page": 2,
+      "intensity": 2,
+      "function": "she wants to fly; the others laugh"
+    },
+    {
+      "beat": "PROBLEM",
+      "start_page": 3,
+      "end_page": 3,
+      "intensity": 3,
+      "function": "exclusion by peers; Mama doubts too"
+    },
+    {
+      "beat": "FIRST_ATTEMPT",
+      "start_page": 4,
+      "end_page": 6,
+      "intensity": 3,
+      "function": "solitary daily practice, a daydream of success, lift-off and fall"
+    },
+    {
+      "beat": "COMPLICATION",
+      "start_page": 7,
+      "end_page": 7,
+      "intensity": 3,
+      "function": "despair; Mama now encourages"
+    },
+    {
+      "beat": "CLIMAX",
+      "start_page": 8,
+      "end_page": 9,
+      "intensity": 4,
+      "function": "jump from the coop, suspended on 'and ...', then a crash and laughter"
+    },
+    {
+      "beat": "ESCALATION",
+      "start_page": 10,
+      "end_page": 10,
+      "intensity": 4,
+      "function": "higher jump from the rondavel, suspended again"
+    },
+    {
+      "beat": "SOLUTION",
+      "start_page": 11,
+      "end_page": 11,
+      "intensity": 5,
+      "function": "she flies; the daydream comes true (engine 0-3: 3)"
+    },
+    {
+      "beat": "EMOTIONAL_PAYOFF",
+      "start_page": 12,
+      "end_page": 12,
+      "intensity": 4,
+      "function": "the mockers admire her and try to copy her"
+    }
+  ],
+  "beat_positions": {
+    "SETUP": 0.0,
+    "DESIRE": 0.091,
+    "PROBLEM": 0.182,
+    "FIRST_ATTEMPT": 0.273,
+    "COMPLICATION": 0.545,
+    "CLIMAX": 0.636,
+    "ESCALATION": 0.818,
+    "SOLUTION": 0.909,
+    "EMOTIONAL_PAYOFF": 1.0
+  },
+  "characters": [
+    {
+      "id": "daisy",
+      "name": "Daisy",
+      "role": "protagonist",
+      "age": "young chicken",
+      "personality": "dreamy, stubborn, persistent",
+      "desire": "to fly high into the sky",
+      "fear": "that the others are right and she never will",
+      "goal": "fly",
+      "problem": "chickens hardly fly; everyone says she cannot",
+      "strengths": "does not give up; practises daily; raises the stakes",
+      "weakness": "despairs once after repeated falls",
+      "change": "from a laughed-at dreamer to an admired flyer",
+      "relation_to_protagonist": "self",
+      "humor_source": "her falls and crash",
+      "tension_source": "each attempt might fail"
+    },
+    {
+      "id": "mama",
+      "name": "Mama",
+      "role": "family_member",
+      "personality": "realistic, then encouraging",
+      "desire": "to protect Daisy from disappointment, then to back her",
+      "change": "from doubt (chickens hardly fly) to belief (you can do it)",
+      "relation_to_protagonist": "mother",
+      "humor_source": null,
+      "tension_source": null
+    },
+    {
+      "id": "chickens",
+      "name": "the other chickens",
+      "role": "antagonistic_force",
+      "personality": "mocking, conformist",
+      "desire": "for everyone to be like them",
+      "change": "from mocking her to wanting to be like her",
+      "relation_to_protagonist": "peers",
+      "humor_source": "they fall when they copy her at the end",
+      "tension_source": "laughter and exclusion"
+    },
+    {
+      "id": "birds",
+      "name": "sparrows and swallows",
+      "role": "community",
+      "personality": "admiring",
+      "desire": null,
+      "change": null,
+      "relation_to_protagonist": "the audience of her dream, then of her real flight",
+      "humor_source": null,
+      "tension_source": null
+    }
+  ],
+  "protagonist_agency": 5,
+  "emotional_curve": [
+    1,
+    2,
+    3,
+    2,
+    3,
+    3,
+    3,
+    4,
+    4,
+    4,
+    5,
+    4
+  ],
+  "humor_notes": "Physical humour only: the hard landings (page 6), the face-down crash with a big sound word (page 9) and, in the last picture only, the other chickens tumbling as they try to copy her.",
+  "repetition": [
+    {
+      "type": "phrase",
+      "description": "The flapping sound phrase returns on most attempt spreads",
+      "pages": [
+        4,
+        6,
+        8,
+        10
+      ],
+      "functions": [
+        "participation",
+        "rhythm"
+      ],
+      "effective": true,
+      "why": "a short sound a listener can join; it marks each new try"
+    },
+    {
+      "type": "structure",
+      "description": "An attempt line repeated three times and broken off on an unfinished 'and ...' at the page edge, once answered by a crash and once by flight",
+      "pages": [
+        8,
+        9,
+        10,
+        11
+      ],
+      "functions": [
+        "anticipation",
+        "participation"
+      ],
+      "effective": true,
+      "why": "the second time the listener knows the shape but not the outcome, so the turn carries real suspense"
+    },
+    {
+      "type": "callback",
+      "description": "The swallows' imagined praise (page 5) is spoken for real when she flies (page 11)",
+      "pages": [
+        5,
+        11
+      ],
+      "functions": [
+        "memory",
+        "anticipation"
+      ],
+      "effective": true,
+      "why": "the daydream becomes the payoff, so the ending feels promised"
+    },
+    {
+      "type": "callback",
+      "description": "The chickens' laughter (pages 2, 9) reverses into admiration (page 12)",
+      "pages": [
+        2,
+        9,
+        12
+      ],
+      "functions": [
+        "memory"
+      ],
+      "effective": true,
+      "why": "the opening social scene returns inverted"
+    }
+  ],
+  "visual_storytelling": {
+    "available": true,
+    "notes": [
+      "Black ink line with one blue wash and red only for Daisy's comb and speckles: Daisy is picked out by colour on every spread.",
+      "Scale shows isolation: on page 4 she is tiny beside a huge coop while the others peck far away.",
+      "The daydream (page 5) and the real flight (page 11) are drawn alike, so the picture confirms the wish came true.",
+      "Page 10 shows three Daisys rising across the spread, telling the gain in height before the text does.",
+      "The last picture adds a joke the text omits: the copying chickens fall flat, as she once did."
+    ]
+  },
+  "strengths": [
+    "two suspended attempts with the same broken line: one fails, one succeeds",
+    "a daydream early that the ending fulfils word for word",
+    "the protagonist resolves her problem herself through persistence and rising effort",
+    "a sound phrase a listener can join"
+  ],
+  "weaknesses": [
+    "longest sentence 20 words; several lines are long for read-aloud to the youngest",
+    "peer cruelty (name-calling, exclusion) is never addressed, only reversed by success",
+    "the turn from despair to success rests on climbing higher and jumping, a move a child could imitate",
+    "on page 7 the picture is ambiguous about which hen is Daisy"
+  ],
+  "anti_patterns": [
+    {
+      "id": "repetitive_conflict",
+      "pages": [
+        4,
+        6
+      ],
+      "note": "Two nearly identical flap-and-fail spreads before the low point; the second adds only that she now lifts off."
+    }
+  ],
+  "child_appeal_heuristic": {
+    "label": "Research heuristic — not validated",
+    "scores": {
+      "curiosity": 3,
+      "humor": 3,
+      "participation": 4,
+      "emotional_identification": 4,
+      "surprise": 3,
+      "character_warmth": 3,
+      "agency": 5,
+      "visual_novelty": 3,
+      "predictability_balance": 4,
+      "resolution_satisfaction": 5
+    },
+    "rationale": "Scores are the analyst's reading of the pages, not observations of children."
+  },
+  "content_flags": [
+    "unsafe_behavior_imitable"
+  ],
+  "age_suitability": {
+    "magicpaper": "adapt_with_care",
+    "notes": "Success comes from jumping off a roof to fly, which a child could copy; peers mock and exclude without consequence. Adapt: a safe practice place and an explicit kindness beat."
+  },
+  "metrics": {
+    "computed_by": "cli",
+    "pages": 12,
+    "total_words": 331,
+    "words_per_page": {
+      "min": 16,
+      "median": 27.0,
+      "max": 41
+    },
+    "mean_sentence_words": 8.71,
+    "longest_sentence": 20,
+    "type_token_ratio": 0.372,
+    "dialogue_ratio": 0.272,
+    "questions": 0,
+    "questions_per_page": 0.0,
+    "direct_address": 6,
+    "sound_words": 0,
+    "lexicon_note": "direct_address and sound_words are lexicon counts: a floor, not a measure. direct_address counts second-person words anywhere, dialogue included — it is not narrator-to-reader address",
+    "repetition": {
+      "repeated_phrases": {
+        "flap flap flap": 4,
+        "the other chickens": 4,
+        "her wings she": 3,
+        "air and flapped her wings and": 2,
+        "and flapped her wings and flapped": 2,
+        "day daisy climbed": 2,
+        "flap flap flap she": 2,
+        "flapped her wings and flapped her": 2,
+        "flapped her wings she flew into": 2,
+        "flew into the air and flapped": 2,
+        "her wings and flapped her wings": 2,
+        "her wings she flew into the": 2,
+        "high into the sky": 2,
+        "into the air and flapped her": 2,
+        "lift off the ground": 2,
+        "she flew into the air and": 2,
+        "the air and flapped her wings": 2,
+        "the other chickens laughed": 2,
+        "the sparrows and": 2,
+        "to the top of the": 2,
+        "want to fly": 2,
+        "wings and flapped her wings and": 2,
+        "wings she flew into the air": 2,
+        "would flap her wings": 2
+      },
+      "refrains": {
+        "she flew into the air and flapped her wings and flapped her wings and flapped her wings and": 2
+      },
+      "top_sentence_openers": {
+        "she": 5,
+        "the": 5,
+        "daisy": 4,
+        "flap": 3,
+        "but": 2
+      },
+      "end_rhyme_pairs": 0,
+      "end_rhyme_note": "heuristic: consecutive lines sharing a final two letters"
+    }
+  },
+  "_template_help": {
+    "beats": "[{beat, start_page, end_page, intensity 0-5, function}] — research beats from vocab",
+    "characters": "[{id, name, role, age, personality, desire, fear, goal, problem, strengths, weakness, change, relation_to_protagonist, humor_source, tension_source}]",
+    "repetition": "[{type, description, pages, functions[], effective: true|false|null, why}]",
+    "anti_patterns": "[{id, pages, note}]",
+    "child_appeal_heuristic": "scores 1-5 per appeal dimension; label is set by the CLI"
+  },
+  "craft": {
+    "causal_chain": [
+      {
+        "cause": "Daisy says she wants to fly",
+        "effect": "the other chickens laugh and stop playing with her; Mama says chickens hardly fly",
+        "pages": [
+          2,
+          3
+        ],
+        "driver": "peer"
+      },
+      {
+        "cause": "she refuses to give up",
+        "effect": "daily solitary practice and a daydream of being admired",
+        "pages": [
+          4,
+          5
+        ],
+        "driver": "protagonist"
+      },
+      {
+        "cause": "she lifts off but keeps falling",
+        "effect": "she despairs and Mama tells her she can do it",
+        "pages": [
+          6,
+          7
+        ],
+        "driver": "adult"
+      },
+      {
+        "cause": "she jumps from the coop",
+        "effect": "a crash and more laughter",
+        "pages": [
+          8,
+          9
+        ],
+        "driver": "protagonist"
+      },
+      {
+        "cause": "she jumps from the higher rondavel roof",
+        "effect": "she flies, and the birds marvel",
+        "pages": [
+          10,
+          11
+        ],
+        "driver": "protagonist"
+      },
+      {
+        "cause": "her flight",
+        "effect": "the chickens who mocked her now want to be like her",
+        "pages": [
+          12
+        ],
+        "driver": "protagonist"
+      }
+    ],
+    "ending": {
+      "type": "wish_fulfilled",
+      "answers": "can a chicken who is laughed at for wanting to fly really fly",
+      "last_page_move": "the mocking chickens now admire her and try to copy her, while she flies above",
+      "returns_to_opening": true,
+      "pages_after_resolution": 1
+    },
+    "writer_note": "Let the child picture her success early in a daydream, try twice, and break both tries on the same unfinished line at the page end: the first lands in a soft failure, the second in success, and the success reuses the daydream's words. The suspension lives in the text, so it works text-only. For MagicPaper make the attempt safe (a low step, not a roof), keep the child as the one who succeeds, and keep this peak out of bedtime's last third."
+  }
+}

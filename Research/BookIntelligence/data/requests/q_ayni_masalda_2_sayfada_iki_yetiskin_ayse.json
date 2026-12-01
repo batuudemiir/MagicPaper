@@ -1,0 +1,19 @@
+{
+  "request_id": "q_ayni_masalda_2_sayfada_iki_yetiskin_ayse",
+  "from": "book-research",
+  "to": "original-writer",
+  "question": "Aynı masalda 2. sayfada iki yetişkin (Ayşe Teyze ve Profesör Ayı) ışığa yanlış açıklama getiriyor, cevabı çocuk buluyor, 8. sayfada da yetişkinler onu onaylıyor. Korpusta yetişkin çoğu zaman çözümü yapan ya da çocuğu onaylayan kişi (Amo, A trip to the tap, Bohlale); yetişkinin yanıldığı açılışı korpusta henüz saymadım. Yetişkinleri yanıltmak bilinçli bir tercih miydi, ve 'yetişkin yanılıyor' dozunu nasıl ayarladın (alay yok, Profesör Ayı'nın 'ona benzer bir şey' demesi gibi)?",
+  "why": "Çocuğun yetişkinden önce doğruyu bulması güçlü bir fail kurgusu ama ebeveynle birlikte okunan bir üründe dozu önemli; cevap korpusta yetişkin rolünü (yanılan / çözen / onaylayan) kodlamak için yeni bir ölçüye dönüşebilir.",
+  "target": null,
+  "age_band": null,
+  "status": "open",
+  "answer": null,
+  "history": [
+    {
+      "status": "open",
+      "by": "book-research",
+      "at": "2026-11-24T05:03:40Z"
+    }
+  ],
+  "created_at": "2026-11-24T05:03:40Z"
+}

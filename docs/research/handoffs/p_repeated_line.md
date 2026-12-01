@@ -34,3 +34,4 @@ Distinguish deliberate refrains (a line the listener can join, changed once at t
 
 - 2026-10-14 · waiting · human: approved
 - 2026-10-14 · done · story-engine: refrain-deneyi@104b3c3: RefrainSpec + 2 kardeş blueprint (Content/Experiments, uygulamayla gelmez), deneyler x_refrain_bedtime_56/_34 kayıtlı. Yayın adımları Batuhan'da: paket aracı, şema sürümü, preflight, live.
+- 2026-11-24 · done · story-engine: story-engine/refrain-validator@be24cf2 (24 Kasım, Batuhan onayı): RepetitionValidator ilan edilmiş nakarat satırını n-gram sayımından çıkarır; 1118 test, 0 hata; merge yok. Bugün yalnızca StoryOrchestrator yolunda çalışıyor, çevrimdışı composer çağırmıyor.

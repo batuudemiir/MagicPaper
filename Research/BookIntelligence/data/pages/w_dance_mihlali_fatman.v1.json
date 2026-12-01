@@ -1,0 +1,611 @@
+{
+  "work_id": "w_dance_mihlali_fatman",
+  "analysis_version": "1",
+  "edition_id": "e_bookdash_dance_mihlali",
+  "page_boundary_source": "publisher_layout",
+  "text_stored": true,
+  "pages": [
+    {
+      "page": 1,
+      "spread": false,
+      "text": "It is almost time for the big concert at school.\nAll the children are having fun practising.\nBut not Mihlali ...",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 20,
+        "sentences": 3,
+        "mean_sentence_words": 6.67,
+        "longest_sentence": 10,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "HOOK",
+      "emotion": "fear",
+      "emotion_intensity": 2,
+      "characters": [
+        "mihlali",
+        "classmates",
+        "teacher"
+      ],
+      "location": "school dance room",
+      "action": "the class practises happily while Mihlali sits apart",
+      "change": "The concert is near and the one child who is not enjoying practice is singled out.",
+      "question_created": "Why is Mihlali not having fun?",
+      "page_turn_mechanism": [
+        "emotional_curiosity",
+        "question"
+      ],
+      "page_turn_strength": 3,
+      "page_turn_note": "The line breaks off on 'but not Mihlali', so the reason waits for the next spread.",
+      "illustration": {
+        "available": true,
+        "notes": [
+          "Teacher and three classmates drawn in grey pencil on the left; Mihlali alone in colour in the bottom-right corner, sitting on the floor with a shoe off and her bag beside her"
+        ],
+        "only_in_image": "Mihlali sits alone on the floor away from the group, the only figure in colour; her worried face shows what the text leaves unfinished.",
+        "functions": [
+          "expression",
+          "mood",
+          "extends_text"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 2,
+      "spread": false,
+      "text": "She is worried she will forget her dance steps.\n\"I'll help you practise at home.\"",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 15,
+        "sentences": 2,
+        "mean_sentence_words": 7.5,
+        "longest_sentence": 9,
+        "dialogue_ratio": 0.4,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 1,
+        "sound_words": 0
+      },
+      "beat": "PROBLEM",
+      "emotion": "fear",
+      "emotion_intensity": 2,
+      "characters": [
+        "mihlali",
+        "mother"
+      ],
+      "location": "car",
+      "action": "riding home, she worries; the adult driving offers to practise with her at home",
+      "change": "The worry is named: she fears forgetting her steps; an adult offers help.",
+      "question_created": "Will practising at home help?",
+      "page_turn_mechanism": [
+        "anticipation"
+      ],
+      "page_turn_strength": 2,
+      "page_turn_note": "The offer of home practice points to the next scene.",
+      "illustration": {
+        "available": true,
+        "notes": [
+          "Close-up of Mihlali in a car seat looking out of the window; a second view from the front seat with the adult turned back smiling, drawn in grey"
+        ],
+        "only_in_image": "Who offers the help (a young adult at the wheel, presumably her mother) is only shown; the text gives an unattributed line.",
+        "functions": [
+          "expression",
+          "extends_text"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [],
+      "label": "INFERRED"
+    },
+    {
+      "page": 3,
+      "spread": false,
+      "text": "\"I wish this concert would never happen!\"",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 7,
+        "sentences": 1,
+        "mean_sentence_words": 7,
+        "longest_sentence": 7,
+        "dialogue_ratio": 1.0,
+        "questions": 0,
+        "exclamations": 1,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "FIRST_ATTEMPT",
+      "emotion": "frustration",
+      "emotion_intensity": 3,
+      "characters": [
+        "mihlali",
+        "mother",
+        "dog"
+      ],
+      "location": "home living room",
+      "action": "home practice to music ends with Mihlali tumbling to the floor and being helped up",
+      "change": "The first attempt fails and she wishes the concert would not happen.",
+      "question_created": "Will she give up on the concert?",
+      "page_turn_mechanism": [
+        "emotional_curiosity"
+      ],
+      "page_turn_strength": 3,
+      "page_turn_note": "Her wish hangs over the turn; the next spread answers it flatly.",
+      "illustration": {
+        "available": true,
+        "notes": [
+          "Left: the adult dances to a radio, two grey ghost figures show steps, Mihlali falls in colour with a small white dog's tail in the corner; right: the adult bends to pull her up"
+        ],
+        "only_in_image": "The whole practice session and the fall are only in the pictures; the text is only her cry of wishing the concert away.",
+        "functions": [
+          "extends_text",
+          "expression",
+          "energetic_page"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [
+        "physical"
+      ],
+      "repetition": [],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 4,
+      "spread": false,
+      "text": "Not a chance! The day of the concert is\ngetting closer...",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 11,
+        "sentences": 2,
+        "mean_sentence_words": 5.5,
+        "longest_sentence": 8,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 1,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "ESCALATION",
+      "emotion": "fear",
+      "emotion_intensity": 3,
+      "characters": [
+        "mihlali",
+        "classmates",
+        "teacher"
+      ],
+      "location": "school dance room",
+      "action": "the narrator refuses her wish; the concert keeps coming closer",
+      "change": "Time pressure rises: the wish cannot stop the day from coming.",
+      "question_created": "What will she do as the day arrives?",
+      "page_turn_mechanism": [
+        "countdown"
+      ],
+      "page_turn_strength": 3,
+      "page_turn_note": "'Getting closer' with trailing dots sets a countdown.",
+      "illustration": {
+        "available": true,
+        "notes": [
+          "The same grey class drawing as page 1 returns on the left; on the right Mihlali stands alone in colour against pink, hands clasped, eyes sideways"
+        ],
+        "only_in_image": "The reused class picture shows nothing has changed for the others while she stands frozen apart.",
+        "functions": [
+          "motif",
+          "expression",
+          "mood"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [
+        "callback"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 5,
+      "spread": false,
+      "text": "\"Granny has sent you a gift.\"",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 6,
+        "sentences": 1,
+        "mean_sentence_words": 6,
+        "longest_sentence": 6,
+        "dialogue_ratio": 1.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 1,
+        "sound_words": 0
+      },
+      "beat": "COMPLICATION",
+      "emotion": "frustration",
+      "emotion_intensity": 2,
+      "characters": [
+        "mihlali",
+        "mother"
+      ],
+      "location": "home",
+      "action": "an adult holds out a wrapped box labelled from Granny; Mihlali turns her head away with eyes shut",
+      "change": "A gift arrives from Granny, but Mihlali refuses to look.",
+      "question_created": "What is in Granny's box?",
+      "page_turn_mechanism": [
+        "question",
+        "emotional_curiosity"
+      ],
+      "page_turn_strength": 4,
+      "page_turn_note": "The unopened gift is a closed question carried across several turns.",
+      "illustration": {
+        "available": true,
+        "notes": [
+          "Grey hands offer a box glowing in yellow, its tag naming Granny; Mihlali in colour clutches her head, eyes squeezed shut"
+        ],
+        "only_in_image": "Her refusal (eyes shut, hand at her head, turning away) is only in the picture; the text only announces the gift.",
+        "functions": [
+          "expression",
+          "contradicts_text",
+          "motif"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 6,
+      "spread": false,
+      "text": "Mihlali is too worried about\nthe concert to open gifts.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 10,
+        "sentences": 1,
+        "mean_sentence_words": 10,
+        "longest_sentence": 10,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "COMPLICATION",
+      "emotion": "sadness",
+      "emotion_intensity": 2,
+      "characters": [
+        "mihlali"
+      ],
+      "location": "bedroom, in bed",
+      "action": "she lies in bed beside the unopened box",
+      "change": "The worry is now strong enough to block even a gift: the lowest point.",
+      "question_created": "Will she open it?",
+      "page_turn_mechanism": [
+        "anticipation"
+      ],
+      "page_turn_strength": 4,
+      "page_turn_note": "The box glows at the bed's edge, waiting.",
+      "illustration": {
+        "available": true,
+        "notes": [
+          "The box sits large in the foreground with a warm glow; Mihlali lies under a spotted blanket looking at it from the pillow"
+        ],
+        "only_in_image": "She is in bed looking at the box: the picture shows her curiosity starting while the text says she is too worried.",
+        "functions": [
+          "mood",
+          "quiet_page",
+          "contradicts_text"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [],
+      "label": "INFERRED"
+    },
+    {
+      "page": 7,
+      "spread": false,
+      "text": "Perhaps she should take a look inside.\nWhat great dancing shoes from Granny!",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 13,
+        "sentences": 2,
+        "mean_sentence_words": 6.5,
+        "longest_sentence": 7,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 1,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "DISCOVERY",
+      "emotion": "wonder",
+      "emotion_intensity": 3,
+      "characters": [
+        "mihlali"
+      ],
+      "location": "bedroom",
+      "action": "she opens the box and holds up golden dancing shoes",
+      "change": "The gift is revealed: dancing shoes from Granny.",
+      "question_created": "Why dancing shoes from Granny?",
+      "page_turn_mechanism": [
+        "new_information"
+      ],
+      "page_turn_strength": 2,
+      "page_turn_note": "The reveal happens inside the spread (open box left, shoes right); the turn brings the reason.",
+      "illustration": {
+        "available": true,
+        "notes": [
+          "Left: the opened empty box with loose ribbon; right: two brown hands hold sparkling golden pointe shoes against a purple circle"
+        ],
+        "only_in_image": "That she opened it herself is shown by the empty box and her own hands; the text only says she perhaps should look.",
+        "functions": [
+          "reveal",
+          "motif"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 8,
+      "spread": false,
+      "text": "Granny was the best dancer ever.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 6,
+        "sentences": 1,
+        "mean_sentence_words": 6,
+        "longest_sentence": 6,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "TURN",
+      "emotion": "belonging",
+      "emotion_intensity": 3,
+      "characters": [
+        "mihlali",
+        "granny"
+      ],
+      "location": "bedroom floor",
+      "action": "she ties on the shoes as she remembers Granny was the best dancer",
+      "change": "The shoes link her to Granny's dancing; worry gives way to wanting to try.",
+      "question_created": "Can she dance like Granny?",
+      "page_turn_mechanism": [
+        "anticipation"
+      ],
+      "page_turn_strength": 2,
+      "page_turn_note": "Putting on the shoes leads straight into practice.",
+      "illustration": {
+        "available": true,
+        "notes": [
+          "Mihlali in colour sits tying the gold ribbons, her face open and hopeful; the right page has only the line about Granny"
+        ],
+        "only_in_image": "Her change of mood (open eyes, small smile, already tying the shoes) is carried by the picture; the text only names Granny's past.",
+        "functions": [
+          "expression",
+          "extends_text",
+          "quiet_page"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [],
+      "label": "INFERRED"
+    },
+    {
+      "page": 9,
+      "spread": false,
+      "text": "Mihlali practises and practises at school...\nAnd at home!\nAnd she dances in her dreams.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 15,
+        "sentences": 3,
+        "mean_sentence_words": 5,
+        "longest_sentence": 6,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 1,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "SOLUTION",
+      "emotion": "joy",
+      "emotion_intensity": 3,
+      "characters": [
+        "mihlali",
+        "classmates",
+        "teacher"
+      ],
+      "location": "school, home and dreams",
+      "action": "she practises at school, at home and in her dreams",
+      "change": "She now practises everywhere, happily, in the golden shoes.",
+      "question_created": null,
+      "page_turn_mechanism": [
+        "pattern_continuation"
+      ],
+      "page_turn_strength": 2,
+      "page_turn_note": "A three-step list (school, home, dreams) builds toward rest and the big day.",
+      "illustration": {
+        "available": true,
+        "notes": [
+          "Left: Mihlali in colour leaps in the class, grey classmates behind; right: she dances at home by the radio with music notes, both times in the gold shoes"
+        ],
+        "only_in_image": "The golden shoes are on her feet in every practice picture; the text never says she wears them.",
+        "functions": [
+          "motif",
+          "energetic_page",
+          "repeats_text"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [
+        "structure"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 10,
+      "spread": false,
+      "text": "Mihlali must rest.\nThe big concert is tomorrow.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 8,
+        "sentences": 2,
+        "mean_sentence_words": 4,
+        "longest_sentence": 5,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "SOLUTION",
+      "emotion": "calm",
+      "emotion_intensity": 1,
+      "characters": [
+        "mihlali"
+      ],
+      "location": "bed",
+      "action": "she sleeps the night before the concert",
+      "change": "A pause: she rests; the concert is tomorrow.",
+      "question_created": "How will tomorrow go?",
+      "page_turn_mechanism": [
+        "countdown"
+      ],
+      "page_turn_strength": 3,
+      "page_turn_note": "'Tomorrow' ends the countdown that page 4 started.",
+      "illustration": {
+        "available": true,
+        "notes": [
+          "Top-down view of Mihlali asleep, smiling, under the spotted blanket; the golden shoes stick out at the foot of the bed"
+        ],
+        "only_in_image": "She sleeps with the golden shoes still on her feet, and smiles: only the picture shows the worry is gone.",
+        "functions": [
+          "quiet_page",
+          "motif",
+          "extends_text"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [
+        "callback"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 11,
+      "spread": false,
+      "text": "It's concert day. Mihlali does her dance\njust right. What great fun!\nAnd surprise! Granny has even come\nto watch Mihlali dance.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 22,
+        "sentences": 5,
+        "mean_sentence_words": 4.4,
+        "longest_sentence": 8,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 2,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "CLIMAX",
+      "emotion": "joy",
+      "emotion_intensity": 4,
+      "characters": [
+        "mihlali",
+        "audience",
+        "granny"
+      ],
+      "location": "school stage",
+      "action": "she dances her piece just right; Granny has come to watch",
+      "change": "The fear is answered: she dances well, and Granny is there as a surprise.",
+      "question_created": "Where is Granny?",
+      "page_turn_mechanism": [
+        "reveal"
+      ],
+      "page_turn_strength": 3,
+      "page_turn_note": "Granny is announced in the text but not shown; the next spread shows her.",
+      "illustration": {
+        "available": true,
+        "notes": [
+          "Mihlali in tutu and gold shoes in a yellow spotlight on a grey stage; grey audience heads in the foreground. The pose matches the cover"
+        ],
+        "only_in_image": "The stage pose repeats the cover image, closing the loop the cover opened.",
+        "functions": [
+          "energetic_page",
+          "motif",
+          "repeats_text"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [
+        "callback"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 12,
+      "spread": false,
+      "text": "\"I danced just like you, Granny.\"\n\"You were amazing!\nYou are the best dancer I've ever seen.\"",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 17,
+        "sentences": 3,
+        "mean_sentence_words": 5.67,
+        "longest_sentence": 8,
+        "dialogue_ratio": 1.0,
+        "questions": 0,
+        "exclamations": 1,
+        "direct_address": 3,
+        "sound_words": 0
+      },
+      "beat": "EMOTIONAL_PAYOFF",
+      "emotion": "love",
+      "emotion_intensity": 3,
+      "characters": [
+        "mihlali",
+        "granny"
+      ],
+      "location": "after the show",
+      "action": "she hugs Granny and says she danced like her; Granny praises her as the best dancer she has seen",
+      "change": "The title 'best dancer' passes from Granny to Mihlali.",
+      "question_created": null,
+      "page_turn_mechanism": [
+        "none"
+      ],
+      "page_turn_strength": null,
+      "page_turn_note": "Final story spread; a closing vignette of the shoes follows.",
+      "illustration": {
+        "available": true,
+        "notes": [
+          "Left: Granny in colour, eyes closed, hugging Mihlali; right: Mihlali beaming in her tutu, a grey adult arm at the right edge"
+        ],
+        "only_in_image": "Granny appears for the first time, in full colour like Mihlali; until now every adult was grey pencil.",
+        "functions": [
+          "expression",
+          "mood",
+          "reveal"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [
+        "callback"
+      ],
+      "label": "OBSERVED"
+    }
+  ]
+}
