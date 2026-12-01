@@ -49,13 +49,14 @@ final class ClassicsLibrary: ObservableObject {
         self.currentAge = currentAge ?? { ProfileManager.shared.currentProfile?.age }
         self.dailyStories = dailyStories ?? { DailyStoryManager.shared.dailyStories }
         self.remoteWeeklyPicks = remoteWeeklyPicks ?? { RemoteContentService.shared.feed?.weeklyPicks }
+        self.remoteOriginals = remoteOriginals ?? { RemoteContentService.shared.originals }
+        self.todaysOriginal = todaysOriginal ?? { DailyStoryManager.shared.todaysPick?.id }
+        // Abonelikler bütün alanlar atandıktan sonra: kapanış self'i yakalıyor.
         if remoteWeeklyPicks == nil {
             RemoteContentService.shared.$feed
                 .sink { [weak self] _ in self?.objectWillChange.send() }
                 .store(in: &cancellables)
         }
-        self.remoteOriginals = remoteOriginals ?? { RemoteContentService.shared.originals }
-        self.todaysOriginal = todaysOriginal ?? { DailyStoryManager.shared.todaysPick?.id }
         if remoteOriginals == nil {
             // Kapaklar inince raflar yenilensin.
             RemoteContentService.shared.$originals
