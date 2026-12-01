@@ -204,6 +204,117 @@ Bu dosya, MagicPaper Kids demo canvas'ının hafızası. Kaynak koddaki CLAUDE.m
 - Swift sözdizimi ve git diff kontrolü geçti. Xcode derlemesi önbellek yazma izni, ikinci deneme disk alanı nedeniyle engellendi. Uygulama testleri çalıştırılmadı.
 - Etkilenen dosya: `LibraryView.swift`.
 
+### 2026-11-30 · codex/p56-wave-runtime · L4 tahmin ve gözlem denetimi
+
+- Dokuz L4 kitabında tahmin, iki farklı nesnenin gözlemi ve çocuğun karşılaştırması dört ayrı kaynak alıntısına bağlandı. Yükleyici tahmini gözlem yerine kabul etmiyor.
+- Yeni regresyon önce açığı gösterdi. Dört seçili XCTest geçti ve 1.500 seçim yeniden sınandı. Tam motor paketi, iOS ve simülatör testleri çalıştırılmadı.
+- Etkilenen alanlar L4 kanıt kaydı, paket üreticisi, gömülü aday, Swift yükleyici ve testleri.
+
+### 2026-11-30 · codex/p56-wave-runtime · A4 yol ve geçiş denetimi
+
+- Dokuz A4 masalının yolu tamamlama ve karşıya geçme olayları doğrulanmış sayfa alıntılarına bağlandı. Yükleyici yanlış sırayı reddediyor.
+- Regresyon önce hatayı gösterdi, düzeltmeden sonra üç seçili XCTest geçti. 1.500 seçim ve 630 kişiselleştirme yeniden çalıştı. Tam motor paketi ve iOS testleri çalıştırılmadı.
+- Etkilenen alanlar Dalga 1 paket oluşturucusu, gömülü aday, Swift yükleyici ve testler.
+
+### 2026-11-30 · codex/p56-wave-runtime · Dalga 1 kurgu tekrarını azalt
+
+- Dalga 1 seçicisi okunmamış uygun kitaplar arasından modun son kurgusunu mümkünse atlıyor. Açık kurgu seçimi ve uygun tek aday korunuyor.
+- İki XCTest geçti. Kurgu tercihi, 1.500 seçim, 180 kitap, 630 kişiselleştirme ve kaynak kimliği yeniden doğrulandı. iOS testi çalıştırılmadı.
+- Etkilenen alanlar Dalga 1 seçicisi, aday testleri ve doğrulama kaydı.
+
+### 2026-11-29 · codex/p56-wave-runtime · Dalga 1 kitaplıkta yeniden açma
+
+- Dalga 1 kaynak kimliği doğru paket ve davranış çiftiyle yeniden okunuyor. Okuma geçmişi yeni kitapları tanıyor, kaynak eski katalog referansı olarak yorumlanmıyor.
+- Kaynak regresyonu geçti. Gerçek yazıcı, Story ve disk kitaplık katmanıyla yapılan macOS denemesinde v4 ve Dalga 1 yeniden açıldı. Dalga 1 sayfa konumu ve kaynak zinciri korundu. Denemede görsel bağlama ve iOS'a özgü bağımlılıklar yerine uyarlayıcı kullanıldı.
+- iOS XCTest, disk kesişimi ve okuma geçmişi denetimiyle genişletildi. Simülatör ve main entegrasyonu açık.
+
+### 2026-11-29 · codex/p56-wave-runtime · Dalga 1 süreklilik ve çocuk eylemi
+
+- Dokuz açık metin noktası düzeltildi. 31 değişen sayfanın içerik incelemesi bağlandı. 90 kitabın 180 karar ve sonuç sayfasında kaynaklı çocuk eylemi paket yüklemesinde denetleniyor.
+- Aday XCTest yeniden geçti. 1.500 seçim, 180 farklı kitap, 630 adla yazım ve Sürpriz koşuları geçti. iOS testi Dalga 1 ve v4 kayıtlarını aynı raf üzerinden yeniden açacak biçimde genişletildi.
+- iOS testi CoreSimulator erişimi nedeniyle çalıştırılamadı. Main ve etkin paket değiştirilmedi.
+
+### 2026-11-29 · codex/p56-wave-runtime · Dalga 1 paket sözleşmesi ve güncel main
+
+- Güncel main dalındaki ebeveyn akışı ve arkadaş kapakları Dalga 1 çalışma dalına alındı. Dokuz yeni kurgunun sayfa dizisi, modu, arkadaş listesi ve kaynak kanıtı paket doğrulamasına bağlandı.
+- Swift XCTest geçti. 1.500 seçimin tamamı başarılı, toplam 180 farklı kitap çıktı. Özeti doğru olsa bile hatalı sayfa hareketi olan paket reddedildi. iOS kayıt testi gömülü adayı doğrudan okuyor.
+- CoreSimulator bağlantıyı reddetti ve CoreDevice başlatılamadı. iOS testi, etkinleştirme ve main'e birleştirme yapılmadı.
+- Etkilenen alanlar Dalga 1 paket derleyicisi, Swift aday yükleyicisi, gömülü paket ve P56 testleri.
+
+### 2026-11-29 · codex/p56-wave-runtime · Dalga 1 Debug Masal yaz bağlantısı
+
+- Açık Debug bayrağıyla P56 yazıcısı 180 kitaplık adayı deniyor. Aday önce arşivleniyor, başarısızlıkta v4 seçicisine dönülüyor. Karar kaydı yazan masalın gerçek kaynak kimliğini taşıyor.
+- Gömülü dosya üretici çıktısına birebir eşleşti. Aday XCTest geçti, arşiv ve Debug yükleyicisi Swift tür denetiminden geçti. iOS ve simülatör doğrulaması açık.
+- Etkilenen alanlar StoryGenerationManager, P56 yazıcısı/arşivi ve Debug aday kaynağı.
+
+### 2026-11-29 · codex/p56-wave-runtime · Dalga 1 uygulama kayıt köprüsü
+
+- Uygulama P56 yazıcısı açıkça verilen Dalga 1 adayını kitaplık Story modeline çevirebiliyor. Yeni kayıtlar paket özeti ve sayfa kaynak zinciri taşıyor. v4 kayıtları mevcut eşleyiciden geçiyor.
+- StoryEngine derlemesi ve aday XCTest geçti. Uygulama kaynakları Swift sözdizimi denetiminden geçti. Xcode paket manifest önbellek izinleri ve CoreSimulator erişimi engellendi; iOS kayıt-açma testi çalıştırılamadı.
+- Etkin paket seçimi değişmedi. Etkilenen alanlar P56 aday motoru, uygulama yazıcısı/eşleyicisi ve P56StoryMapperTests.
+
+### 2026-11-29 · codex/p56-wave-runtime · Dalga 1 Sürpriz seçimi
+
+- İç adayda mod ve arkadaş seçimleri isteğe bağlı oldu. Açık seçimler korunuyor ve arkadaş serbest olduğunda okuma geçmişi ile tercih ağırlıkları uygulanıyor.
+- XCTest geçti. 40 tekrarsız Sürpriz, beş arkadaş, üç mod, ebeveyn filtresi ve önceki 630 kişiselleştirme koşusu doğrulandı. iOS bağlantısı ve simülatör açık.
+- Etkilenen alanlar Dalga 1 Swift seçici, XCTest ve aday doğrulama kaydı.
+
+### 2026-11-29 · codex/p56-wave-runtime · Dalga 1 ebeveyn içerik filtresi
+
+- Adayın 22 değişen sayfası güncel metin ve özetle içerik incelemesine bağlandı. 698 değişmeyen kaynak önceki kayıtlarıyla eşleşti.
+- Swift testinde koruyucu ayar yağmur temalı U4 adaylarını reddetti ve uygun L5 adayını sundu. Tekrarsız seçim ve 630 kişiselleştirme denemesi geçti. iOS entegrasyonu açık.
+- Etkilenen alanlar Dalga 1 aday derleyicisi, içerik inceleme kayıtları ve Swift seçici.
+
+### 2026-11-29 · codex/p56-wave-runtime · 180 kitaplık Dalga 1 metin adayı
+
+- Dalga 1'in 90 kitabı doğrulanmış v4 ile tek iç seçicide çalıştı. 15 eşleşmede 12 farklı kitap, yedi adla 630 yeni kitap çıktısı ve iki A6 cümle düzeltmesi doğrulandı.
+- Seçili XCTest geçti. 22 revize sayfanın güncel güvenlik incelemesi, kalan olay sözleşmeleri ve iOS uygulama entegrasyonu açık.
+- Etkilenen alanlar Dalga 1 aday paket oluşturucusu, Swift seçici ve XCTest.
+
+### 2026-11-29 · codex/p56-wave-runtime · U4 yağmur ve sakin kapanış denetimi
+
+- Dokuz U4 kitabının sayfa metinleriyle yağmur, nefes temposu, saymayı bırakma ve sakin kapanış geçişleri eşlendi.
+- Dokuz seçili XCTest geçti. Kestane ve Son Damla'nın eski sayfasındaki yeniden bekleme reddedildi, düzeltilmiş aday kabul edildi. Değiştirilen kaynak metni reddedildi. Paket entegrasyonu ve simülatör açık.
+- Etkilenen dosyalar `P56RainReview.swift`, `P56RainReviewTests.swift` ve `u4-rain-review.json`.
+
+### 2026-11-29 · codex/p56-wave-runtime · L5 adaylarının kaynaklı geçiş denetimi
+
+- Dokuz L5 adayındaki 19 değişen sayfa kaynak kanıtına bağlandı. Sekiz yeni karşılaştırma sahnesinde Deniz iki ölçüt arasındaki farkı kendisi söylüyor.
+- Sekiz XCTest geçti. Dokuz aday yüklenip mevcut ve güncel olay kayıtlarıyla sonuç adımına kadar denetlendi.
+- U4 Kestane ve Son Damla kapanışı için kaynak kimliği ve devamlılık kanıtı taşıyan düzeltme eklendi. U4 motor sözleşmesi, paket ve simülatör doğrulaması bekliyor.
+- Etkilenen alanlar `Content/Pilots/five-friends-56-wave1-revisions/`, L5 aday yükleyicisi ve XCTest.
+
+### 2026-11-29 · codex/p56-wave-runtime · L5 geçişlerini aday yükleyicisine bağla
+
+- Simit’in Süpürgesi adayının yeni sayfa olayları kaynak kimliği, aktör ve metin alıntısıyla doğrulanarak geçiş denetimine bağlandı. Değişen sayfanın yeni kanıtı eksikse eski olaylar devralınmıyor.
+- Sekiz seçili XCTest geçti. Yanlış kaynak ve eksik yeni kanıt reddedildi. Dalga 1 uygulama paketi ve simülatör testi açık.
+- Etkilenen dosyalar `P56L5CandidateLoader.swift`, `P56RegroupingReview.swift` ve `P56L5CandidateLoaderTests.swift`.
+
+### 2026-11-29 · codex/p56-wave-runtime · L5 aday yükleyicisi
+
+- Dokuz L5 kitabının kanonik kaynağı ve editoryal farkları Swift paket hazırlığında birleştirildi. Eski ve yeni sayfa kaynak kimlikleri ile özetleri doğrulanıyor.
+- Bir XCTest geçti. Dokuz kitap ve 72 sayfa yüklendi, özeti güncellenmeden değiştirilen metin reddedildi. Uygulama entegrasyonu ve simülatör koşusu yapılmadı.
+- Etkilenen dosyalar `P56L5CandidateLoader.swift` ve `P56L5CandidateLoaderTests.swift`.
+
+### 2026-11-29 · codex/p56-wave-runtime · L5 adaylarında kaynak ve gruplama regresyonu
+
+- Sekiz ek L5 adayının kitap ve sayfa özetleri, önceki kaynak kimlikleri ve gruplama olayları XCTest'e alındı. Simit’in Süpürgesi ile birlikte dokuz aday kaynak kontrolü kapsamında.
+- Yedi L5 testi geçti. Test, ek adayların elle incelenen geçişlerini sınar. Metinden otomatik çıkarım, paket yükleme ve simülatör koşusu yapılmadı.
+- Etkilenen dosya `StoryEngine/Tests/StoryEngineTests/P56RegroupingTests.swift`.
+
+### 2026-11-29 · codex/p56-wave-runtime · L5 nesne sürekliliği
+
+- L5 denetimine bir nesnenin kümeden ayrılması ve önceki grubuna ya da ortak yığına dönmesi eklendi. Eksik kümede toplu gözlem ve sınıflandırma reddediliyor.
+- StoryEngine test derlemesi ve altı L5 XCTest geçti. Paket entegrasyonu ve simülatör koşusu yapılmadı.
+- Etkilenen dosyalar `P56Regrouping.swift` ve `P56RegroupingTests.swift`.
+
+### 2026-11-29 · codex/p56-wave-runtime · P56 iki dalga preflight ve L5 adayları
+
+- Çalışma main@27a50959 tabanlı ayrı dala taşındı. İki dalganın 180 aday kitabı, 1.440 sayfa kaynağı ve olay kapsamı denetlendi.
+- Dokuz L5 kitabının gruplama sürekliliği okundu. Simit’in Süpürgesi için kaynak bağlı regresyon ve diğer sekiz kitap için on sayfalık editoryal aday eklendi.
+- Python denetimi ve doğrudan XCTest L5 ile P56 seçim geçmişi koşuları geçti. Geniş paket ve simülatör doğrulaması bekliyor.
+- Etkilenen alanlar `Content/Pilots/five-friends-56-wave1-revisions/`, `StoryEngine/Sources/StoryEngine/Pilots/P56/Wave1/`, P56 testleri ve genişletme belgeleri.
+
 ### 2026-11-29 · codex/design-system-catalog · Arkadaş portreli masal kapakları
 
 - Kişiye özel metin masalları Kitaplık ve okuyucuda krem zemin, sola yaslı başlık ve renkli kâğıt katmanları kullanır. Kapağın portresi kayıtlı arkadaş kimliğine göre mevcut beş görselden seçilir. Tanınmayan kimlikte kapak portresiz kalır.
