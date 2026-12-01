@@ -4,7 +4,7 @@
   "packageVersion": "five-friends-56-runtime-v4",
   "payloadSHA256": "c06a5dfc3f586eae5d837926cab915be6b22480c20e11e02c9ea7fd5894990d6",
   "engineBehaviorID": "offline-p56-v1",
-  "reviewID": "v4-app-art-review-2026-12-01-r2",
+  "reviewID": "v4-app-art-review-2026-12-01-r3",
   "assets": [
     {
       "assetID": "v4_bare_low_branch_r1",
@@ -423,6 +423,306 @@
         "yildiz_identity"
       ],
       "altText": "Yildiz V4 karakter çizimi.",
+      "revision": 1,
+      "styleRevision": "magicpaper-gouache-v4-1"
+    },
+    {
+      "assetID": "v4_bogurtlen_sleeping_r1",
+      "fileName": "v4_bogurtlen_sleeping_r1.mpart",
+      "digest": "aab96c823ed87826f65aa8c953899ccdedd38ea73d7147d754b670366134463e",
+      "subjectID": "companion_bear_001",
+      "subjectState": [
+        "bogurtlen_sleeping"
+      ],
+      "altText": "Böğürtlen · uyku pozu",
+      "revision": 1,
+      "styleRevision": "magicpaper-gouache-v4-1"
+    },
+    {
+      "assetID": "v4_kestane_sleeping_r1",
+      "fileName": "v4_kestane_sleeping_r1.mpart",
+      "digest": "2472181a58d27edf20fbe197ec69af43aac534d367aeb68ec4b54f9f79ff17f8",
+      "subjectID": "companion_hedgehog_pilot_001",
+      "subjectState": [
+        "kestane_sleeping"
+      ],
+      "altText": "Kestane · uyku pozu",
+      "revision": 1,
+      "styleRevision": "magicpaper-gouache-v4-1"
+    },
+    {
+      "assetID": "v4_simit_sleeping_r1",
+      "fileName": "v4_simit_sleeping_r1.mpart",
+      "digest": "67a017631e239f8492222ac5cd42654e8dc2d43d7d24e3662afd12d5d3609665",
+      "subjectID": "companion_city_cat_001",
+      "subjectState": [
+        "simit_sleeping"
+      ],
+      "altText": "Simit · uyku pozu",
+      "revision": 1,
+      "styleRevision": "magicpaper-gouache-v4-1"
+    },
+    {
+      "assetID": "v4_tarcin_sleeping_r1",
+      "fileName": "v4_tarcin_sleeping_r1.mpart",
+      "digest": "48d98c2e79656b46fa8d5e3cd10cf47ad215dc76aec27a00130f88580bbee305",
+      "subjectID": "companion_fox_pilot_001",
+      "subjectState": [
+        "tarcin_sleeping"
+      ],
+      "altText": "Tarçın · uyku pozu",
+      "revision": 1,
+      "styleRevision": "magicpaper-gouache-v4-1"
+    },
+    {
+      "assetID": "v4_yildiz_sleeping_r1",
+      "fileName": "v4_yildiz_sleeping_r1.mpart",
+      "digest": "d3dbcc1b6b83ea9b175531012f2f6bd539eb44df98204c1e0c5e5dfa2fd733fa",
+      "subjectID": "companion_owl_pilot_001",
+      "subjectState": [
+        "yildiz_sleeping"
+      ],
+      "altText": "Yıldız · uyku pozu",
+      "revision": 1,
+      "styleRevision": "magicpaper-gouache-v4-1"
+    },
+    {
+      "assetID": "v4_bogurtlen_walking_r1",
+      "fileName": "v4_bogurtlen_walking_r1.mpart",
+      "digest": "0441a6717b6c1c99ec69233f34fc00ced3faf525712dd9700a65a9611889f08a",
+      "subjectID": "companion_bear_001",
+      "subjectState": [
+        "bogurtlen_walking"
+      ],
+      "altText": "Böğürtlen · patikada yürüyüşü",
+      "revision": 1,
+      "styleRevision": "magicpaper-gouache-v4-1"
+    },
+    {
+      "assetID": "v4_kestane_walking_r1",
+      "fileName": "v4_kestane_walking_r1.mpart",
+      "digest": "5e2b748aef779a5f62efc10c7014669020d357eb2918a4e9e97691c8aef52cdf",
+      "subjectID": "companion_hedgehog_pilot_001",
+      "subjectState": [
+        "kestane_walking"
+      ],
+      "altText": "Kestane · patikada yürüyüşü",
+      "revision": 1,
+      "styleRevision": "magicpaper-gouache-v4-1"
+    },
+    {
+      "assetID": "v4_simit_walking_r1",
+      "fileName": "v4_simit_walking_r1.mpart",
+      "digest": "4e861224fc5bc574f854640e967f478a79a160e4c61627256bfd3c1bd69dc5f3",
+      "subjectID": "companion_city_cat_001",
+      "subjectState": [
+        "simit_walking"
+      ],
+      "altText": "Simit · patikada yürüyüşü",
+      "revision": 1,
+      "styleRevision": "magicpaper-gouache-v4-1"
+    },
+    {
+      "assetID": "v4_tarcin_walking_r1",
+      "fileName": "v4_tarcin_walking_r1.mpart",
+      "digest": "c43e607ff4ad9a4bfe1c07f5551b534ac5c1f1859f746289937dfb155e650c46",
+      "subjectID": "companion_fox_pilot_001",
+      "subjectState": [
+        "tarcin_walking"
+      ],
+      "altText": "Tarçın · patikada yürüyüşü",
+      "revision": 1,
+      "styleRevision": "magicpaper-gouache-v4-1"
+    },
+    {
+      "assetID": "v4_yildiz_walking_r1",
+      "fileName": "v4_yildiz_walking_r1.mpart",
+      "digest": "650c8b250aeb81a01064a8e3a0c0d00269fc53a9b0f3b11666c2fdc42b3a975c",
+      "subjectID": "companion_owl_pilot_001",
+      "subjectState": [
+        "yildiz_walking"
+      ],
+      "altText": "Yıldız · patikada yürüyüşü",
+      "revision": 1,
+      "styleRevision": "magicpaper-gouache-v4-1"
+    },
+    {
+      "assetID": "v4_bogurtlen_listening_r1",
+      "fileName": "v4_bogurtlen_listening_r1.mpart",
+      "digest": "adad8608884e30356de764756b84bce3b3552842629b516d0b417b2244375b2f",
+      "subjectID": "companion_bear_001",
+      "subjectState": [
+        "bogurtlen_listening"
+      ],
+      "altText": "Böğürtlen · odada dinleme pozu",
+      "revision": 1,
+      "styleRevision": "magicpaper-gouache-v4-1"
+    },
+    {
+      "assetID": "v4_kestane_listening_r1",
+      "fileName": "v4_kestane_listening_r1.mpart",
+      "digest": "bce26c38a45c6bfab6d9101d98ca01141127f54344280986a13b14ec07ac5354",
+      "subjectID": "companion_hedgehog_pilot_001",
+      "subjectState": [
+        "kestane_listening"
+      ],
+      "altText": "Kestane · odada dinleme pozu",
+      "revision": 1,
+      "styleRevision": "magicpaper-gouache-v4-1"
+    },
+    {
+      "assetID": "v4_simit_listening_r1",
+      "fileName": "v4_simit_listening_r1.mpart",
+      "digest": "b948c2ac00813353d482760d49f3128efc3e2a327eb927d035e499600de71cbc",
+      "subjectID": "companion_city_cat_001",
+      "subjectState": [
+        "simit_listening"
+      ],
+      "altText": "Simit · odada dinleme pozu",
+      "revision": 1,
+      "styleRevision": "magicpaper-gouache-v4-1"
+    },
+    {
+      "assetID": "v4_tarcin_listening_r1",
+      "fileName": "v4_tarcin_listening_r1.mpart",
+      "digest": "2214257de655835209ce51ffac8d5779e790ee005ada835adf92a9381a3239fb",
+      "subjectID": "companion_fox_pilot_001",
+      "subjectState": [
+        "tarcin_listening"
+      ],
+      "altText": "Tarçın · odada dinleme pozu",
+      "revision": 1,
+      "styleRevision": "magicpaper-gouache-v4-1"
+    },
+    {
+      "assetID": "v4_yildiz_listening_r1",
+      "fileName": "v4_yildiz_listening_r1.mpart",
+      "digest": "3955ed1d114550d313adac1568d7a2f28bf90a0997364a4fb7ae5d96c614a361",
+      "subjectID": "companion_owl_pilot_001",
+      "subjectState": [
+        "yildiz_listening"
+      ],
+      "altText": "Yıldız · odada dinleme pozu",
+      "revision": 1,
+      "styleRevision": "magicpaper-gouache-v4-1"
+    },
+    {
+      "assetID": "v4_a1_toprak_siniri_r1",
+      "fileName": "v4_a1_toprak_siniri_r1.mpart",
+      "digest": "71fc61a38e7aa5c843e8840decdb0d70f932016f6cdf9fd846ac823ace4bac7d",
+      "subjectID": "v4_object_a1_toprak_siniri",
+      "subjectState": [
+        "a1_toprak_siniri"
+      ],
+      "altText": "Geniş ağacın önünde açık ve koyu toprak sınırı",
+      "revision": 1,
+      "styleRevision": "magicpaper-gouache-v4-1"
+    },
+    {
+      "assetID": "v4_a2_kisa_uzun_tahtalar_r1",
+      "fileName": "v4_a2_kisa_uzun_tahtalar_r1.mpart",
+      "digest": "0ad82748455c3419872cc44362344d3667db0b769acbbc49daae7cb913d396fb",
+      "subjectID": "v4_object_a2_kisa_uzun_tahtalar",
+      "subjectState": [
+        "a2_kisa_uzun_tahtalar"
+      ],
+      "altText": "Kısa ve uzun çizgili iki ayrı tahta",
+      "revision": 1,
+      "styleRevision": "magicpaper-gouache-v4-1"
+    },
+    {
+      "assetID": "v4_a2_tamamlanmis_isaret_r1",
+      "fileName": "v4_a2_tamamlanmis_isaret_r1.mpart",
+      "digest": "0c47e80a2f8ffa5ac5695a2fe48f22f6c8879d694d17ffa5cef6cd890f6b272e",
+      "subjectID": "v4_object_a2_tamamlanmis_isaret",
+      "subjectState": [
+        "a2_tamamlanmis_isaret"
+      ],
+      "altText": "Kısa çizgi, uzun çizgi ve okla tamamlanmış tahta işaret",
+      "revision": 1,
+      "styleRevision": "magicpaper-gouache-v4-1"
+    },
+    {
+      "assetID": "v4_l1_iki_kuru_yaprak_r1",
+      "fileName": "v4_l1_iki_kuru_yaprak_r1.mpart",
+      "digest": "bbda4b32e791afdac16378f9c786d3977b496f7df07adaedbfc2edf5c5fe9183",
+      "subjectID": "v4_object_l1_iki_kuru_yaprak",
+      "subjectState": [
+        "l1_iki_kuru_yaprak"
+      ],
+      "altText": "Alçak daldaki iki kuru yaprak",
+      "revision": 1,
+      "styleRevision": "magicpaper-gouache-v4-1"
+    },
+    {
+      "assetID": "v4_l2_dal_butun_yaprak_r1",
+      "fileName": "v4_l2_dal_butun_yaprak_r1.mpart",
+      "digest": "d687719a1272d838be76542e8279a1b356951b1505a6486c144029a3216030a3",
+      "subjectID": "v4_object_l2_dal_butun_yaprak",
+      "subjectState": [
+        "l2_dal_butun_yaprak"
+      ],
+      "altText": "Düşmüş dalın altında görünen bütün yeşil yaprak",
+      "revision": 1,
+      "styleRevision": "magicpaper-gouache-v4-1"
+    },
+    {
+      "assetID": "v4_l2_dal_yaprak_ucu_r1",
+      "fileName": "v4_l2_dal_yaprak_ucu_r1.mpart",
+      "digest": "2cf6bf300a575d362ed5e43ddf631460aab7f8f2a02a0334617fbf2438717f88",
+      "subjectID": "v4_object_l2_dal_yaprak_ucu",
+      "subjectState": [
+        "l2_dal_yaprak_ucu"
+      ],
+      "altText": "Düşmüş dalın altından çıkan yeşil yaprak ucu",
+      "revision": 1,
+      "styleRevision": "magicpaper-gouache-v4-1"
+    },
+    {
+      "assetID": "v4_l2_kivrik_yaprak_arka_r1",
+      "fileName": "v4_l2_kivrik_yaprak_arka_r1.mpart",
+      "digest": "d7856d2e481c799153d6859f2a15988c399780521438f2504f87a41bfa4c6e10",
+      "subjectID": "v4_object_l2_kivrik_yaprak_arka",
+      "subjectState": [
+        "l2_kivrik_yaprak_arka"
+      ],
+      "altText": "Kıvrık yaprağın öbür taraftan görünüşü",
+      "revision": 1,
+      "styleRevision": "magicpaper-gouache-v4-1"
+    },
+    {
+      "assetID": "v4_l2_kivrik_yaprak_on_r1",
+      "fileName": "v4_l2_kivrik_yaprak_on_r1.mpart",
+      "digest": "76c8785c39df7dae2cb049716acf1e29d8a502af4659f836539b4d1afac213fa",
+      "subjectID": "v4_object_l2_kivrik_yaprak_on",
+      "subjectState": [
+        "l2_kivrik_yaprak_on"
+      ],
+      "altText": "Yakın kenarı öbür kenarı gizleyen kıvrık yaprak",
+      "revision": 1,
+      "styleRevision": "magicpaper-gouache-v4-1"
+    },
+    {
+      "assetID": "v4_l3_damar_uzerinde_damla_r1",
+      "fileName": "v4_l3_damar_uzerinde_damla_r1.mpart",
+      "digest": "525b97e5759e961176d337197e0bd6f58a15dc093bb80be8cd5219d714452035",
+      "subjectID": "v4_object_l3_damar_uzerinde_damla",
+      "subjectState": [
+        "l3_damar_uzerinde_damla"
+      ],
+      "altText": "Yaprağın ortasında, damar üzerindeki su damlası",
+      "revision": 1,
+      "styleRevision": "magicpaper-gouache-v4-1"
+    },
+    {
+      "assetID": "v4_l3_ucta_iki_damla_r1",
+      "fileName": "v4_l3_ucta_iki_damla_r1.mpart",
+      "digest": "d099bdbc3c4563f9f839e6600c8b49fa919f607be831c694b300afea69d3e465",
+      "subjectID": "v4_object_l3_ucta_iki_damla",
+      "subjectState": [
+        "l3_ucta_iki_damla"
+      ],
+      "altText": "Yaprak ucundaki yan yana iki damla",
       "revision": 1,
       "styleRevision": "magicpaper-gouache-v4-1"
     }
@@ -10443,6 +10743,438 @@
       "pageNumber": 7,
       "assetID": "v4_leaflike_handkerchief_r1",
       "priority": 150
+    },
+    {
+      "bookID": "pilot56_book_l2_hedgehog_v1",
+      "pageNumber": 1,
+      "assetID": "v4_l2_dal_yaprak_ucu_r1",
+      "priority": 165
+    },
+    {
+      "bookID": "pilot56_book_l2_hedgehog_v1",
+      "pageNumber": 7,
+      "assetID": "v4_l2_dal_butun_yaprak_r1",
+      "priority": 165
+    },
+    {
+      "bookID": "pilot56_book_l2_owl_v1",
+      "pageNumber": 1,
+      "assetID": "v4_l2_dal_yaprak_ucu_r1",
+      "priority": 165
+    },
+    {
+      "bookID": "pilot56_book_l2_owl_v1",
+      "pageNumber": 7,
+      "assetID": "v4_l2_dal_butun_yaprak_r1",
+      "priority": 165
+    },
+    {
+      "bookID": "pilot56_book_l2_bear_v1",
+      "pageNumber": 1,
+      "assetID": "v4_l2_dal_yaprak_ucu_r1",
+      "priority": 165
+    },
+    {
+      "bookID": "pilot56_book_l2_bear_v1",
+      "pageNumber": 7,
+      "assetID": "v4_l2_dal_butun_yaprak_r1",
+      "priority": 165
+    },
+    {
+      "bookID": "pilot56_book_a2_owl_v1",
+      "pageNumber": 1,
+      "assetID": "v4_yildiz_walking_r1",
+      "priority": 125
+    },
+    {
+      "bookID": "pilot56_book_l1_fox_event03_v1",
+      "pageNumber": 1,
+      "assetID": "v4_l1_iki_kuru_yaprak_r1",
+      "priority": 165
+    },
+    {
+      "bookID": "pilot56_book_l1_fox_event03_v1",
+      "pageNumber": 8,
+      "assetID": "v4_tarcin_walking_r1",
+      "priority": 130
+    },
+    {
+      "bookID": "pilot56_book_l1_owl_event03_v1",
+      "pageNumber": 1,
+      "assetID": "v4_l1_iki_kuru_yaprak_r1",
+      "priority": 165
+    },
+    {
+      "bookID": "pilot56_book_l1_cat_event02_v1",
+      "pageNumber": 8,
+      "assetID": "v4_simit_walking_r1",
+      "priority": 130
+    },
+    {
+      "bookID": "pilot56_book_l1_cat_event03_v1",
+      "pageNumber": 1,
+      "assetID": "v4_l1_iki_kuru_yaprak_r1",
+      "priority": 165
+    },
+    {
+      "bookID": "pilot56_book_l1_cat_event03_v1",
+      "pageNumber": 8,
+      "assetID": "v4_simit_walking_r1",
+      "priority": 130
+    },
+    {
+      "bookID": "pilot56_book_l2_hedgehog_event03_v1",
+      "pageNumber": 1,
+      "assetID": "v4_l2_kivrik_yaprak_on_r1",
+      "priority": 165
+    },
+    {
+      "bookID": "pilot56_book_l2_hedgehog_event03_v1",
+      "pageNumber": 4,
+      "assetID": "v4_l2_kivrik_yaprak_arka_r1",
+      "priority": 165
+    },
+    {
+      "bookID": "pilot56_book_l2_hedgehog_event03_v1",
+      "pageNumber": 8,
+      "assetID": "v4_kestane_walking_r1",
+      "priority": 130
+    },
+    {
+      "bookID": "pilot56_book_l2_owl_event03_v1",
+      "pageNumber": 1,
+      "assetID": "v4_l2_kivrik_yaprak_on_r1",
+      "priority": 165
+    },
+    {
+      "bookID": "pilot56_book_l2_owl_event03_v1",
+      "pageNumber": 4,
+      "assetID": "v4_l2_kivrik_yaprak_arka_r1",
+      "priority": 165
+    },
+    {
+      "bookID": "pilot56_book_l2_bear_event02_v1",
+      "pageNumber": 8,
+      "assetID": "v4_bogurtlen_walking_r1",
+      "priority": 130
+    },
+    {
+      "bookID": "pilot56_book_l2_bear_event03_v1",
+      "pageNumber": 1,
+      "assetID": "v4_l2_kivrik_yaprak_on_r1",
+      "priority": 165
+    },
+    {
+      "bookID": "pilot56_book_l2_bear_event03_v1",
+      "pageNumber": 4,
+      "assetID": "v4_l2_kivrik_yaprak_arka_r1",
+      "priority": 165
+    },
+    {
+      "bookID": "pilot56_book_l3_fox_event02_v1",
+      "pageNumber": 1,
+      "assetID": "v4_l3_ucta_iki_damla_r1",
+      "priority": 165
+    },
+    {
+      "bookID": "pilot56_book_l3_fox_event02_v1",
+      "pageNumber": 8,
+      "assetID": "v4_tarcin_walking_r1",
+      "priority": 130
+    },
+    {
+      "bookID": "pilot56_book_l3_fox_event03_v1",
+      "pageNumber": 1,
+      "assetID": "v4_l3_damar_uzerinde_damla_r1",
+      "priority": 165
+    },
+    {
+      "bookID": "pilot56_book_l3_hedgehog_event02_v1",
+      "pageNumber": 1,
+      "assetID": "v4_l3_ucta_iki_damla_r1",
+      "priority": 165
+    },
+    {
+      "bookID": "pilot56_book_l3_hedgehog_event02_v1",
+      "pageNumber": 8,
+      "assetID": "v4_kestane_walking_r1",
+      "priority": 130
+    },
+    {
+      "bookID": "pilot56_book_l3_hedgehog_event03_v1",
+      "pageNumber": 1,
+      "assetID": "v4_l3_damar_uzerinde_damla_r1",
+      "priority": 165
+    },
+    {
+      "bookID": "pilot56_book_l3_hedgehog_event03_v1",
+      "pageNumber": 8,
+      "assetID": "v4_kestane_walking_r1",
+      "priority": 130
+    },
+    {
+      "bookID": "pilot56_book_l3_cat_event02_v1",
+      "pageNumber": 1,
+      "assetID": "v4_l3_ucta_iki_damla_r1",
+      "priority": 165
+    },
+    {
+      "bookID": "pilot56_book_l3_cat_event03_v1",
+      "pageNumber": 1,
+      "assetID": "v4_l3_damar_uzerinde_damla_r1",
+      "priority": 165
+    },
+    {
+      "bookID": "pilot56_book_l3_cat_event03_v1",
+      "pageNumber": 8,
+      "assetID": "v4_simit_walking_r1",
+      "priority": 130
+    },
+    {
+      "bookID": "pilot56_book_l3_bear_event02_v1",
+      "pageNumber": 1,
+      "assetID": "v4_l3_ucta_iki_damla_r1",
+      "priority": 165
+    },
+    {
+      "bookID": "pilot56_book_l3_bear_event02_v1",
+      "pageNumber": 8,
+      "assetID": "v4_bogurtlen_walking_r1",
+      "priority": 130
+    },
+    {
+      "bookID": "pilot56_book_l3_bear_event03_v1",
+      "pageNumber": 1,
+      "assetID": "v4_l3_damar_uzerinde_damla_r1",
+      "priority": 165
+    },
+    {
+      "bookID": "pilot56_book_l3_bear_event03_v1",
+      "pageNumber": 8,
+      "assetID": "v4_bogurtlen_walking_r1",
+      "priority": 130
+    },
+    {
+      "bookID": "pilot56_book_a1_fox_event03_v1",
+      "pageNumber": 1,
+      "assetID": "v4_a1_toprak_siniri_r1",
+      "priority": 165
+    },
+    {
+      "bookID": "pilot56_book_a1_hedgehog_event03_v1",
+      "pageNumber": 1,
+      "assetID": "v4_a1_toprak_siniri_r1",
+      "priority": 165
+    },
+    {
+      "bookID": "pilot56_book_a1_cat_event03_v1",
+      "pageNumber": 1,
+      "assetID": "v4_a1_toprak_siniri_r1",
+      "priority": 165
+    },
+    {
+      "bookID": "pilot56_book_a2_fox_event03_v1",
+      "pageNumber": 1,
+      "assetID": "v4_a2_kisa_uzun_tahtalar_r1",
+      "priority": 165
+    },
+    {
+      "bookID": "pilot56_book_a2_fox_event03_v1",
+      "pageNumber": 6,
+      "assetID": "v4_a2_tamamlanmis_isaret_r1",
+      "priority": 165
+    },
+    {
+      "bookID": "pilot56_book_a2_owl_event03_v1",
+      "pageNumber": 1,
+      "assetID": "v4_a2_kisa_uzun_tahtalar_r1",
+      "priority": 165
+    },
+    {
+      "bookID": "pilot56_book_a2_owl_event03_v1",
+      "pageNumber": 6,
+      "assetID": "v4_a2_tamamlanmis_isaret_r1",
+      "priority": 165
+    },
+    {
+      "bookID": "pilot56_book_a2_bear_event02_v1",
+      "pageNumber": 8,
+      "assetID": "v4_bogurtlen_walking_r1",
+      "priority": 130
+    },
+    {
+      "bookID": "pilot56_book_a2_bear_event03_v1",
+      "pageNumber": 1,
+      "assetID": "v4_a2_kisa_uzun_tahtalar_r1",
+      "priority": 165
+    },
+    {
+      "bookID": "pilot56_book_a2_bear_event03_v1",
+      "pageNumber": 6,
+      "assetID": "v4_a2_tamamlanmis_isaret_r1",
+      "priority": 165
+    },
+    {
+      "bookID": "pilot56_book_a2_bear_event03_v1",
+      "pageNumber": 8,
+      "assetID": "v4_bogurtlen_walking_r1",
+      "priority": 130
+    },
+    {
+      "bookID": "pilot56_book_a3_cat_event03_v1",
+      "pageNumber": 8,
+      "assetID": "v4_simit_walking_r1",
+      "priority": 130
+    },
+    {
+      "bookID": "pilot56_book_u1_bear_v1",
+      "pageNumber": 7,
+      "assetID": "v4_bogurtlen_sleeping_r1",
+      "priority": 145
+    },
+    {
+      "bookID": "pilot56_book_u2_bear_v1",
+      "pageNumber": 7,
+      "assetID": "v4_bogurtlen_sleeping_r1",
+      "priority": 145
+    },
+    {
+      "bookID": "pilot56_book_u2_bear_event03_v1",
+      "pageNumber": 7,
+      "assetID": "v4_bogurtlen_sleeping_r1",
+      "priority": 145
+    },
+    {
+      "bookID": "pilot56_book_u1_fox_event03_v1",
+      "pageNumber": 7,
+      "assetID": "v4_tarcin_sleeping_r1",
+      "priority": 145
+    },
+    {
+      "bookID": "pilot56_book_u3_fox_event03_v1",
+      "pageNumber": 7,
+      "assetID": "v4_tarcin_sleeping_r1",
+      "priority": 145
+    },
+    {
+      "bookID": "pilot56_book_u1_fox_v1",
+      "pageNumber": 8,
+      "assetID": "v4_tarcin_sleeping_r1",
+      "priority": 145
+    },
+    {
+      "bookID": "pilot56_book_u1_fox_event02_v1",
+      "pageNumber": 8,
+      "assetID": "v4_tarcin_sleeping_r1",
+      "priority": 145
+    },
+    {
+      "bookID": "pilot56_book_u2_cat_v1",
+      "pageNumber": 7,
+      "assetID": "v4_simit_sleeping_r1",
+      "priority": 145
+    },
+    {
+      "bookID": "pilot56_book_u3_cat_event02_v1",
+      "pageNumber": 7,
+      "assetID": "v4_simit_sleeping_r1",
+      "priority": 145
+    },
+    {
+      "bookID": "pilot56_book_u3_cat_event03_v1",
+      "pageNumber": 7,
+      "assetID": "v4_simit_sleeping_r1",
+      "priority": 145
+    },
+    {
+      "bookID": "pilot56_book_u2_hedgehog_v1",
+      "pageNumber": 7,
+      "assetID": "v4_kestane_sleeping_r1",
+      "priority": 145
+    },
+    {
+      "bookID": "pilot56_book_u3_hedgehog_v1",
+      "pageNumber": 7,
+      "assetID": "v4_kestane_sleeping_r1",
+      "priority": 145
+    },
+    {
+      "bookID": "pilot56_book_u1_owl_event02_v1",
+      "pageNumber": 7,
+      "assetID": "v4_yildiz_sleeping_r1",
+      "priority": 145
+    },
+    {
+      "bookID": "pilot56_book_u3_owl_event02_v1",
+      "pageNumber": 7,
+      "assetID": "v4_yildiz_sleeping_r1",
+      "priority": 145
+    },
+    {
+      "bookID": "pilot56_book_u3_owl_v1",
+      "pageNumber": 7,
+      "assetID": "v4_yildiz_sleeping_r1",
+      "priority": 145
+    },
+    {
+      "bookID": "pilot56_book_u1_fox_event02_v1",
+      "pageNumber": 4,
+      "assetID": "v4_tarcin_listening_r1",
+      "priority": 125
+    },
+    {
+      "bookID": "pilot56_book_u3_fox_v1",
+      "pageNumber": 5,
+      "assetID": "v4_tarcin_listening_r1",
+      "priority": 125
+    },
+    {
+      "bookID": "pilot56_book_u3_fox_event02_v1",
+      "pageNumber": 5,
+      "assetID": "v4_tarcin_listening_r1",
+      "priority": 125
+    },
+    {
+      "bookID": "pilot56_book_u3_cat_v1",
+      "pageNumber": 5,
+      "assetID": "v4_simit_listening_r1",
+      "priority": 125
+    },
+    {
+      "bookID": "pilot56_book_u3_cat_event02_v1",
+      "pageNumber": 5,
+      "assetID": "v4_simit_listening_r1",
+      "priority": 125
+    },
+    {
+      "bookID": "pilot56_book_u3_hedgehog_v1",
+      "pageNumber": 5,
+      "assetID": "v4_kestane_listening_r1",
+      "priority": 125
+    },
+    {
+      "bookID": "pilot56_book_u3_hedgehog_event03_v1",
+      "pageNumber": 5,
+      "assetID": "v4_kestane_listening_r1",
+      "priority": 125
+    },
+    {
+      "bookID": "pilot56_book_u1_owl_v1",
+      "pageNumber": 4,
+      "assetID": "v4_yildiz_listening_r1",
+      "priority": 125
+    },
+    {
+      "bookID": "pilot56_book_u1_owl_event03_v1",
+      "pageNumber": 4,
+      "assetID": "v4_yildiz_listening_r1",
+      "priority": 125
+    },
+    {
+      "bookID": "pilot56_book_u1_bear_v1",
+      "pageNumber": 3,
+      "assetID": "v4_bogurtlen_listening_r1",
+      "priority": 125
     }
   ]
 }

@@ -209,6 +209,12 @@ Bu dosya, MagicPaper Kids demo canvas'ının hafızası. Kaynak koddaki CLAUDE.m
 
 ## Değişiklik günlüğü
 
+### 2026-12-01 · birlesim/main-aralik-1 · V4 masal çizimleri üçüncü tur
+
+- 25 şeffaf çizim ve 72 sayfa kuralı eklendi. Seçim ölçümü 90 kitapta 221 sayfa ve 25 yeni çizimin tamamını gösterdi.
+- Paket ve sayfa metni pinleri korundu. Çizim kaynağı SHA-256 değeri güncellendi. Kaynaklar StoryArtResources klasöründe, eşleşme dökümü kapsama raporunun yanında.
+- Kural bütünlüğü ve görsel SHA-256 değerleri doğrulandı. Simülatör çalıştırılmadı.
+
 ### 2026-12-01 · claude/project-thread-rniw5t@96e6cccb · Entegrasyon derleme düzeltmesi ve snapshot referansları
 
 - Ne değişti: PR #13'ün (entegrasyon/codex-dallari-aralik) derlemesini düşüren iki birleştirme hatası düzeltildi: `ContentView` iOS 26 sekme dalında `KidTabStack`'e `router` geçiriliyor; `ClassicsLibrary` haftalık seçki aboneliği bütün alanlar atandıktan sonra kuruluyor.

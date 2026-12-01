@@ -1,34 +1,30 @@
 {
   "books": 90,
-  "booksWithArt": 88,
-  "pagesWithArt": 181,
+  "booksWithArt": 90,
+  "pagesWithArt": 221,
   "imagesPerBook": {
-    "0": 2,
-    "1": 23,
+    "1": 6,
     "2": 37,
-    "3": 28
+    "3": 47
   },
-  "distinctAssetsShown": 35,
-  "identityPages": 38,
-  "booksWithoutArt": [
-    "pilot56_book_l2_bear_v1",
-    "pilot56_book_l2_hedgehog_v1"
-  ],
+  "distinctAssetsShown": 58,
+  "identityPages": 20,
+  "booksWithoutArt": [],
   "perMode": {
     "bedtime": {
       "books": 30,
       "withArt": 30,
-      "pages": 51
+      "pages": 68
     },
     "learning": {
       "books": 30,
-      "withArt": 28,
-      "pages": 63
+      "withArt": 30,
+      "pages": 81
     },
     "adventure": {
       "books": 30,
       "withArt": 30,
-      "pages": 67
+      "pages": 72
     }
   },
   "selection": {
@@ -37,7 +33,7 @@
       "8": "v4_round_stopping_stone_r1"
     },
     "pilot56_book_a1_cat_event03_v1": {
-      "1": "v4_simit_identity_r1",
+      "1": "v4_a1_toprak_siniri_r1",
       "7": "v4_tree_trunk_soil_r1"
     },
     "pilot56_book_a1_cat_v1": {
@@ -51,7 +47,7 @@
       "8": "v4_fox_sniff_round_stone_r1"
     },
     "pilot56_book_a1_fox_event03_v1": {
-      "1": "v4_tarcin_identity_r1",
+      "1": "v4_a1_toprak_siniri_r1",
       "7": "v4_tree_trunk_soil_r1"
     },
     "pilot56_book_a1_fox_v1": {
@@ -63,7 +59,7 @@
       "1": "v4_clearing_shadow_threshold_r1"
     },
     "pilot56_book_a1_hedgehog_event03_v1": {
-      "1": "v4_kestane_identity_r1",
+      "1": "v4_a1_toprak_siniri_r1",
       "7": "v4_tree_trunk_soil_r1"
     },
     "pilot56_book_a1_hedgehog_v1": {
@@ -76,7 +72,9 @@
       "7": "v4_marker_parts_completed_arrow_r1"
     },
     "pilot56_book_a2_bear_event03_v1": {
-      "1": "v4_bogurtlen_identity_r1"
+      "1": "v4_a2_kisa_uzun_tahtalar_r1",
+      "6": "v4_a2_tamamlanmis_isaret_r1",
+      "8": "v4_bogurtlen_walking_r1"
     },
     "pilot56_book_a2_bear_v1": {
       "3": "v4_bogurtlen_identity_r1",
@@ -87,7 +85,8 @@
       "7": "v4_marker_parts_completed_arrow_r1"
     },
     "pilot56_book_a2_fox_event03_v1": {
-      "1": "v4_tarcin_identity_r1"
+      "1": "v4_a2_kisa_uzun_tahtalar_r1",
+      "6": "v4_a2_tamamlanmis_isaret_r1"
     },
     "pilot56_book_a2_fox_v1": {
       "1": "v4_marker_parts_separate_reversed_r1",
@@ -98,9 +97,11 @@
       "7": "v4_marker_parts_completed_arrow_r1"
     },
     "pilot56_book_a2_owl_event03_v1": {
-      "1": "v4_yildiz_identity_r1"
+      "1": "v4_a2_kisa_uzun_tahtalar_r1",
+      "6": "v4_a2_tamamlanmis_isaret_r1"
     },
     "pilot56_book_a2_owl_v1": {
+      "1": "v4_yildiz_walking_r1",
       "7": "v4_marker_parts_completed_arrow_r1"
     },
     "pilot56_book_a3_bear_event02_v1": {
@@ -161,11 +162,13 @@
     },
     "pilot56_book_l1_cat_event02_v1": {
       "1": "v4_leaf_branch_gap_r1",
-      "5": "v4_leaf_branch_contact_r1"
+      "5": "v4_leaf_branch_contact_r1",
+      "8": "v4_simit_walking_r1"
     },
     "pilot56_book_l1_cat_event03_v1": {
-      "1": "v4_simit_identity_r1",
-      "5": "v4_leaf_branch_contact_r1"
+      "1": "v4_l1_iki_kuru_yaprak_r1",
+      "5": "v4_leaf_branch_contact_r1",
+      "8": "v4_simit_walking_r1"
     },
     "pilot56_book_l1_cat_v1": {
       "2": "v4_bare_low_branch_r1",
@@ -178,8 +181,9 @@
       "8": "v4_fox_sniff_flower_r1"
     },
     "pilot56_book_l1_fox_event03_v1": {
-      "1": "v4_tarcin_identity_r1",
-      "5": "v4_leaf_branch_contact_r1"
+      "1": "v4_l1_iki_kuru_yaprak_r1",
+      "5": "v4_leaf_branch_contact_r1",
+      "8": "v4_tarcin_walking_r1"
     },
     "pilot56_book_l1_fox_v1": {
       "2": "v4_bare_low_branch_r1",
@@ -191,7 +195,7 @@
       "5": "v4_leaf_branch_contact_r1"
     },
     "pilot56_book_l1_owl_event03_v1": {
-      "1": "v4_yildiz_identity_r1",
+      "1": "v4_l1_iki_kuru_yaprak_r1",
       "5": "v4_leaf_branch_contact_r1"
     },
     "pilot56_book_l1_owl_v1": {
@@ -202,39 +206,51 @@
     "pilot56_book_l2_bear_event02_v1": {
       "1": "v4_occluded_leaf_overview_r1",
       "5": "v4_occluded_leaf_vein_gap_r1",
-      "7": "v4_blackberry_fruit_r1"
+      "8": "v4_bogurtlen_walking_r1"
     },
     "pilot56_book_l2_bear_event03_v1": {
-      "1": "v4_bogurtlen_identity_r1",
+      "1": "v4_l2_kivrik_yaprak_on_r1",
+      "4": "v4_l2_kivrik_yaprak_arka_r1",
       "8": "v4_blackberry_fruit_r1"
     },
-    "pilot56_book_l2_bear_v1": {},
+    "pilot56_book_l2_bear_v1": {
+      "1": "v4_l2_dal_yaprak_ucu_r1",
+      "7": "v4_l2_dal_butun_yaprak_r1"
+    },
     "pilot56_book_l2_hedgehog_event02_v1": {
       "1": "v4_occluded_leaf_overview_r1",
       "5": "v4_occluded_leaf_vein_gap_r1"
     },
     "pilot56_book_l2_hedgehog_event03_v1": {
-      "1": "v4_kestane_identity_r1"
+      "1": "v4_l2_kivrik_yaprak_on_r1",
+      "4": "v4_l2_kivrik_yaprak_arka_r1",
+      "8": "v4_kestane_walking_r1"
     },
-    "pilot56_book_l2_hedgehog_v1": {},
+    "pilot56_book_l2_hedgehog_v1": {
+      "1": "v4_l2_dal_yaprak_ucu_r1",
+      "7": "v4_l2_dal_butun_yaprak_r1"
+    },
     "pilot56_book_l2_owl_event02_v1": {
       "1": "v4_occluded_leaf_overview_r1",
       "5": "v4_occluded_leaf_vein_gap_r1"
     },
     "pilot56_book_l2_owl_event03_v1": {
-      "1": "v4_yildiz_identity_r1"
+      "1": "v4_l2_kivrik_yaprak_on_r1",
+      "4": "v4_l2_kivrik_yaprak_arka_r1"
     },
     "pilot56_book_l2_owl_v1": {
-      "1": "v4_yildiz_identity_r1"
+      "1": "v4_l2_dal_yaprak_ucu_r1",
+      "7": "v4_l2_dal_butun_yaprak_r1"
     },
     "pilot56_book_l3_bear_event02_v1": {
-      "1": "v4_bogurtlen_identity_r1",
+      "1": "v4_l3_ucta_iki_damla_r1",
       "5": "v4_leaf_round_drop_r1",
       "7": "v4_green_leaf_r1"
     },
     "pilot56_book_l3_bear_event03_v1": {
-      "1": "v4_bogurtlen_identity_r1",
-      "6": "v4_leaf_round_drop_r1"
+      "1": "v4_l3_damar_uzerinde_damla_r1",
+      "6": "v4_leaf_round_drop_r1",
+      "8": "v4_bogurtlen_walking_r1"
     },
     "pilot56_book_l3_bear_v1": {
       "1": "v4_leaf_round_drop_r1",
@@ -242,12 +258,14 @@
       "8": "v4_green_leaf_r1"
     },
     "pilot56_book_l3_cat_event02_v1": {
-      "1": "v4_simit_identity_r1",
+      "1": "v4_l3_ucta_iki_damla_r1",
       "5": "v4_leaf_round_drop_r1",
       "7": "v4_green_leaf_r1"
     },
     "pilot56_book_l3_cat_event03_v1": {
-      "6": "v4_leaf_round_drop_r1"
+      "1": "v4_l3_damar_uzerinde_damla_r1",
+      "6": "v4_leaf_round_drop_r1",
+      "8": "v4_simit_walking_r1"
     },
     "pilot56_book_l3_cat_v1": {
       "1": "v4_leaf_round_drop_r1",
@@ -255,10 +273,12 @@
       "8": "v4_green_leaf_r1"
     },
     "pilot56_book_l3_fox_event02_v1": {
+      "1": "v4_l3_ucta_iki_damla_r1",
       "5": "v4_leaf_round_drop_r1",
       "7": "v4_green_leaf_r1"
     },
     "pilot56_book_l3_fox_event03_v1": {
+      "1": "v4_l3_damar_uzerinde_damla_r1",
       "6": "v4_leaf_round_drop_r1"
     },
     "pilot56_book_l3_fox_v1": {
@@ -267,13 +287,14 @@
       "8": "v4_green_leaf_r1"
     },
     "pilot56_book_l3_hedgehog_event02_v1": {
-      "2": "v4_kestane_identity_r1",
+      "1": "v4_l3_ucta_iki_damla_r1",
       "5": "v4_leaf_round_drop_r1",
       "7": "v4_green_leaf_r1"
     },
     "pilot56_book_l3_hedgehog_event03_v1": {
-      "2": "v4_kestane_identity_r1",
-      "6": "v4_leaf_round_drop_r1"
+      "1": "v4_l3_damar_uzerinde_damla_r1",
+      "6": "v4_leaf_round_drop_r1",
+      "8": "v4_kestane_walking_r1"
     },
     "pilot56_book_l3_hedgehog_v1": {
       "1": "v4_leaf_round_drop_r1",
@@ -290,7 +311,8 @@
     },
     "pilot56_book_u1_bear_v1": {
       "1": "v4_low_mattress_r1",
-      "3": "v4_burgundy_bag_on_hook_r1"
+      "3": "v4_bogurtlen_listening_r1",
+      "7": "v4_bogurtlen_sleeping_r1"
     },
     "pilot56_book_u1_fox_event02_v1": {
       "1": "v4_fox_resting_awake_cushion_r1",
@@ -299,21 +321,25 @@
     },
     "pilot56_book_u1_fox_event03_v1": {
       "1": "v4_fox_resting_awake_cushion_r1",
-      "4": "v4_blanket_flat_r1"
+      "4": "v4_blanket_flat_r1",
+      "7": "v4_tarcin_sleeping_r1"
     },
     "pilot56_book_u1_fox_v1": {
       "1": "v4_fox_resting_awake_cushion_r1",
-      "5": "v4_fox_tail_sweep_cushion_r1"
+      "5": "v4_fox_tail_sweep_cushion_r1",
+      "8": "v4_tarcin_sleeping_r1"
     },
     "pilot56_book_u1_owl_event02_v1": {
-      "1": "v4_yildiz_identity_r1"
+      "1": "v4_yildiz_identity_r1",
+      "7": "v4_yildiz_sleeping_r1"
     },
     "pilot56_book_u1_owl_event03_v1": {
       "1": "v4_yildiz_identity_r1",
       "4": "v4_blanket_flat_r1"
     },
     "pilot56_book_u1_owl_v1": {
-      "1": "v4_soft_pillow_r1"
+      "1": "v4_soft_pillow_r1",
+      "4": "v4_yildiz_listening_r1"
     },
     "pilot56_book_u2_bear_event02_v1": {
       "2": "v4_blanket_folded_edge_r1",
@@ -321,11 +347,13 @@
     },
     "pilot56_book_u2_bear_event03_v1": {
       "1": "v4_bogurtlen_identity_r1",
-      "4": "v4_resting_cushion_r1"
+      "4": "v4_resting_cushion_r1",
+      "7": "v4_bogurtlen_sleeping_r1"
     },
     "pilot56_book_u2_bear_v1": {
       "1": "v4_resting_cushion_r1",
-      "5": "v4_low_mattress_r1"
+      "5": "v4_low_mattress_r1",
+      "7": "v4_bogurtlen_sleeping_r1"
     },
     "pilot56_book_u2_cat_event02_v1": {
       "2": "v4_blanket_folded_edge_r1",
@@ -337,7 +365,8 @@
     },
     "pilot56_book_u2_cat_v1": {
       "1": "v4_simit_identity_r1",
-      "5": "v4_low_mattress_r1"
+      "5": "v4_low_mattress_r1",
+      "7": "v4_simit_sleeping_r1"
     },
     "pilot56_book_u2_hedgehog_event02_v1": {
       "2": "v4_blanket_folded_edge_r1",
@@ -349,17 +378,21 @@
     },
     "pilot56_book_u2_hedgehog_v1": {
       "1": "v4_kestane_identity_r1",
-      "5": "v4_low_mattress_r1"
+      "5": "v4_low_mattress_r1",
+      "7": "v4_kestane_sleeping_r1"
     },
     "pilot56_book_u3_cat_event02_v1": {
       "1": "v4_resting_cushion_r1",
-      "6": "v4_soft_pillow_r1"
+      "6": "v4_soft_pillow_r1",
+      "7": "v4_simit_sleeping_r1"
     },
     "pilot56_book_u3_cat_event03_v1": {
-      "1": "v4_resting_cushion_r1"
+      "1": "v4_resting_cushion_r1",
+      "7": "v4_simit_sleeping_r1"
     },
     "pilot56_book_u3_cat_v1": {
       "1": "v4_resting_cushion_r1",
+      "5": "v4_simit_listening_r1",
       "7": "v4_soft_pillow_r1"
     },
     "pilot56_book_u3_fox_event02_v1": {
@@ -367,22 +400,27 @@
       "4": "v4_fox_tail_sweep_cushion_r1"
     },
     "pilot56_book_u3_fox_event03_v1": {
-      "1": "v4_fox_resting_awake_cushion_r1"
+      "1": "v4_fox_resting_awake_cushion_r1",
+      "7": "v4_tarcin_sleeping_r1"
     },
     "pilot56_book_u3_fox_v1": {
-      "1": "v4_resting_cushion_r1"
+      "1": "v4_resting_cushion_r1",
+      "5": "v4_tarcin_listening_r1"
     },
     "pilot56_book_u3_hedgehog_event02_v1": {
       "1": "v4_resting_cushion_r1"
     },
     "pilot56_book_u3_hedgehog_event03_v1": {
-      "1": "v4_resting_cushion_r1"
+      "1": "v4_resting_cushion_r1",
+      "5": "v4_kestane_listening_r1"
     },
     "pilot56_book_u3_hedgehog_v1": {
-      "7": "v4_small_feather_r1"
+      "5": "v4_kestane_listening_r1",
+      "7": "v4_kestane_sleeping_r1"
     },
     "pilot56_book_u3_owl_event02_v1": {
-      "1": "v4_yildiz_identity_r1"
+      "1": "v4_yildiz_identity_r1",
+      "7": "v4_yildiz_sleeping_r1"
     },
     "pilot56_book_u3_owl_event03_v1": {
       "1": "v4_yildiz_identity_r1"
