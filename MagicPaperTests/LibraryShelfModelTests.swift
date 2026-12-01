@@ -40,7 +40,9 @@ final class LibraryShelfModelTests: XCTestCase {
         let byTitle = Dictionary(uniqueKeysWithValues: model.items.map { ($0.title, $0) })
         XCTAssertEqual(byTitle["Ay"]?.meta, "Dün · \(story.mpReadingMinutes) dk")
         XCTAssertEqual(byTitle["Rapunzel"]?.meta, "Klasik · 3 gün önce")
-        XCTAssertEqual(byTitle["Ay"]?.accessibilityStatus, "Uyku öncesi masalı", "mod VoiceOver'da yazıyla")
+        // Dün açılıp ilk sayfada kalan masal yarım sayılır (MPContinueReading.isResumable).
+        XCTAssertEqual(byTitle["Ay"]?.accessibilityStatus, "Uyku öncesi masalı, yarım, okumaya başlandı",
+                       "mod VoiceOver'da yazıyla")
     }
 
     func testEachBookAppearsOnceRecentFirst() {

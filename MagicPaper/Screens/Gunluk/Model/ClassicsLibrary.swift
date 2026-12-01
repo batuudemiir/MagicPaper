@@ -49,13 +49,14 @@ final class ClassicsLibrary: ObservableObject {
         self.currentAge = currentAge ?? { ProfileManager.shared.currentProfile?.age }
         self.dailyStories = dailyStories ?? { DailyStoryManager.shared.dailyStories }
         self.remoteWeeklyPicks = remoteWeeklyPicks ?? { RemoteContentService.shared.feed?.weeklyPicks }
+        self.remoteOriginals = remoteOriginals ?? { RemoteContentService.shared.originals }
+        self.todaysOriginal = todaysOriginal ?? { DailyStoryManager.shared.todaysPick?.id }
+        // Abonelikler bütün alanlar atandıktan sonra: kapanış self'i yakalıyor.
         if remoteWeeklyPicks == nil {
             RemoteContentService.shared.$feed
                 .sink { [weak self] _ in self?.objectWillChange.send() }
                 .store(in: &cancellables)
         }
-        self.remoteOriginals = remoteOriginals ?? { RemoteContentService.shared.originals }
-        self.todaysOriginal = todaysOriginal ?? { DailyStoryManager.shared.todaysPick?.id }
         if remoteOriginals == nil {
             // Kapaklar inince raflar yenilensin.
             RemoteContentService.shared.$originals
@@ -88,7 +89,10 @@ final class ClassicsLibrary: ObservableObject {
             ? saved?.last.flatMap(UUID.init(uuidString:)) : nil
         let started = Set(progress.entries.filter { $0.value.wasOpened }.map(\.key))
         guard let tale = catalog.todaysTale(day: today, age: age, read: progress.finishedIDs,
-                                           pinned: pinned, started: started, eligible: canRecommend) else {
+                                           pinned: pinned, started: started,
+                                           // Günün masalı vitrinde sayılır: isInFreeShowcase'e sormak
+                                           // todaysTale'i yeniden çağırır, sonsuz özyineleme olur.
+                                           eligible: { self.canRecommend($0, inShowcase: true) }) else {
             return nil
         }
         if let key, pinned != tale.id {
@@ -98,10 +102,15 @@ final class ClassicsLibrary: ObservableObject {
     }
 
     func canRecommend(_ tale: ClassicTale) -> Bool {
+        canRecommend(tale, inShowcase: nil)
+    }
+
+    /// `inShowcase` verilmezse vitrin durumu `isInFreeShowcase`'ten okunur.
+    private func canRecommend(_ tale: ClassicTale, inShowcase: Bool?) -> Bool {
         guard age.map(tale.fits(age:)) ?? true,
               !catalog.file.pendingCovers.contains(tale.cover) else { return false }
         return LiveEntitlementService.shared.evaluate(
-            .classicLibrary, usage: .classic(inShowcase: isInFreeShowcase(tale.id))).isAllowed
+            .classicLibrary, usage: .classic(inShowcase: inShowcase ?? isInFreeShowcase(tale.id))).isAllowed
     }
 
     func unopenedRecommendation(excluding id: UUID? = nil) -> ClassicTale? {

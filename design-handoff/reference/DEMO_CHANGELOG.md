@@ -209,6 +209,14 @@ Bu dosya, MagicPaper Kids demo canvas'ının hafızası. Kaynak koddaki CLAUDE.m
 
 ## Değişiklik günlüğü
 
+### 2026-12-01 · claude/project-thread-rniw5t@96e6cccb · Entegrasyon derleme düzeltmesi ve snapshot referansları
+
+- Ne değişti: PR #13'ün (entegrasyon/codex-dallari-aralik) derlemesini düşüren iki birleştirme hatası düzeltildi: `ContentView` iOS 26 sekme dalında `KidTabStack`'e `router` geçiriliyor; `ClassicsLibrary` haftalık seçki aboneliği bütün alanlar atandıktan sonra kuruluyor.
+- `DesignSystemSnapshotTests` referansları GitHub Actions macOS koşucusunda (Xcode 26.6, iPhone 17 Pro) yeniden kaydedildi. Yeni iş `snapshot-kaydet.yml`: commit mesajında `[snapshot-kaydet]` ya da elle başlatınca kaydeder, aynı cihazda doğrular, PNG'leri dala geri yazar. Cihaz seçimi `Scripts/ci_snapshot_device.sh`; `ios-build.yml` artık snapshot testlerini atlamıyor.
+- Ne bilerek değişmedi: bileşenlerin görünüşü; referans farkları yalnızca cihaz ve yazı işleme farkı.
+- Tam takımda çıkan üç entegrasyon hatası düzeltildi: `ClassicsLibrary.todaysTale` ile `isInFreeShowcase` birbirini sonsuz çağırıyordu (Masallar'da günün masalı açılırken çökme; `OriginalTalesTests` iki test); `StoryOrigin.p56BookID` kodlama anahtarlarında yoktu, kitaplık diske yazılınca kayboluyordu ve P56 okunan kitapları atlayamıyordu; ilk sayfada açık kalan masalın VoiceOver durumu "yüzde 0 okundu" yerine "yarım, okumaya başlandı".
+- Test: koşucuda 7 snapshot testi kayıttan sonra yeniden karşılaştırmada geçti. Tam test takımı bu kayıt yazılırken PR'ın CI'ında koşuyor.
+
 ### 2026-11-30 · main@c7cb30ec · Uzaktan içerik main entegrasyonu
 
 - İmzalı haftalık seçki (`a4de0132`) ve canlı Firebase adresi (`c7cb30ec`) main dalına alındı. Mevcut günün masalı davranışı korundu.
