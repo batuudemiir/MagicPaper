@@ -70,7 +70,7 @@ measure() {
   local EXE
   EXE="$(defaults read "$APP/Info" CFBundleExecutable)"
   # Debug'da kod ayrı bir .debug.dylib'de, çalıştırılabilir dosya yalnız bir başlatıcı.
-  SIZE_BIN="$(du -smc "$APP/$EXE" "$APP/$EXE.debug.dylib" 2>/dev/null | tail -1 | cut -f1)"
+  SIZE_BIN="$( (du -smc "$APP/$EXE" "$APP/$EXE.debug.dylib" 2>/dev/null || true) | tail -1 | cut -f1)"
   echo "::notice::$CONFIG paket boyutu: ${SIZE_APP} MB (çalıştırılabilir dosya ${SIZE_BIN} MB)"
   echo "$CONFIG|$SIZE_APP|$SIZE_BIN" >> "$DERIVED/boyutlar.txt"
 
