@@ -1,7 +1,7 @@
 import Foundation
 import StoryEngine
 
-/// Runs only while a new exact-source V4 story is mapped. Saved art is never
+/// Runs only while a new exact-source V4 (or its v5 release) story is mapped. Saved art is never
 /// selected again when reading, decoding, or using an older source archive.
 enum P56StoryArtBinder {
     private struct Candidate {
@@ -29,7 +29,9 @@ enum P56StoryArtBinder {
 
     private static func validSource(_ composed: P56ComposedStory, policy: P56StoryArtPolicy,
                                     book: P56StoryArtPolicy.Book) -> Bool {
-        let source = composed.sourceReference
+        // The v5 release pin carries the v4 books byte for byte, so the art
+        // reviewed for v4 binds to it; page traces are still checked below.
+        let source = P56PinnedSource.contentBase(of: composed.sourceReference)
         guard source.schemaVersion == 1, source.packageVersion == policy.packageVersion,
               source.payloadSHA256 == policy.payloadSHA256, source.engineBehaviorID == policy.engineBehaviorID,
               [5, 6].contains(composed.age), composed.companion.id == book.companionID,

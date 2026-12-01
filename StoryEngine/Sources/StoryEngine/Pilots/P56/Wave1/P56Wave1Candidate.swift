@@ -111,7 +111,8 @@ public struct P56Wave1Candidate: Sendable {
         let ids = base.books.map(\.id) + additions.map(\.id)
         let existing = Dictionary(grouping: base.books) { Cell(mode: $0.mode, companion: $0.companionID) }
         let new = Dictionary(grouping: additions) { Cell(mode: $0.mode, companion: $0.companionID) }
-        guard base.sourceReference.packageVersion == "five-friends-56-runtime-v4",
+        // v5 is the v4 books under the release name (P56PinnedSource.contentBase).
+        guard P56PinnedSource.contentBase(of: base.sourceReference).packageVersion == "five-friends-56-runtime-v4",
               decoded.version == Self.packageVersion, ids.count == 180, Set(ids).count == ids.count,
               existing.count == 15, Set(new.keys) == Set(existing.keys),
               existing.values.allSatisfy({ $0.count == 6 }),

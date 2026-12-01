@@ -40,26 +40,77 @@ struct StoryRuntimeRequest {
 }
 
 enum StoryRuntimeFlags {
-    /// Internal pilot only (K-C), never in Release. Debug builds have it on by
-    /// default so the phone opened from the home screen shows the five friends
-    /// (Batuhan, 26 Kasım 2026); `-mpFiveFriendsPilot NO` turns it off. Under
-    /// unit tests the default stays off, so tests see today's flow unless
-    /// they ask for the pilot.
+    /// How far the five friends are open in Release builds (yayın kapısı,
+    /// 1 Aralık 2026, Batuhan: önce TestFlight, altı madde kapanınca herkese).
+    /// The same binary goes to TestFlight and the App Store, so the channel is
+    /// read at run time; this constant is the code switch around it.
+    enum ReleaseStage: Equatable {
+        /// Release never shows the five friends (before 1 Aralık 2026).
+        case off
+        /// Release shows them only in a TestFlight install; App Store
+        /// installs keep today's flow.
+        case testFlightOnly
+        /// Everyone. Only after all six gate items are closed, the trademark
+        /// opinion included, and in its own PR.
+        case everyone
+    }
+
+    /// Where the running Release build came from.
+    enum Channel: Equatable { case appStore, testFlight }
+
+    static let releaseStage: ReleaseStage = .testFlightOnly
+
+    /// Debug builds have the pilot on by default so the phone opened from the
+    /// home screen shows the five friends (Batuhan, 26 Kasım 2026);
+    /// `-mpFiveFriendsPilot NO` turns it off. Under unit tests the default
+    /// stays off, so tests see today's flow unless they ask for the pilot.
+    /// Release follows `releaseStage` and the install channel; a launch
+    /// argument never turns it on there.
     static var fiveFriendsPilot: Bool {
         #if DEBUG
         resolve(debug: true,
                 launchValue: UserDefaults.standard.object(forKey: "mpFiveFriendsPilot") as? Bool,
                 underTests: ProcessInfo.processInfo.environment["XCTestConfigurationFilePath"] != nil)
         #else
-        false
+        resolve(debug: false, launchValue: nil, underTests: false, stage: releaseStage, channel: currentChannel)
         #endif
     }
 
-    /// The decision without the process: an explicit launch value wins in
-    /// Debug; otherwise on, except under tests. Release is always off.
-    static func resolve(debug: Bool, launchValue: Bool?, underTests: Bool) -> Bool {
-        guard debug else { return false }
+    /// Whether the router may only use a package the loader accepted under a
+    /// release name (`productionEnabled`). Always in Release; Debug may run
+    /// pilot packages too.
+    static var requiresProductionPackage: Bool {
+        #if DEBUG
+        false
+        #else
+        true
+        #endif
+    }
+
+    /// The decision without the process. Debug: an explicit launch value wins;
+    /// otherwise on, except under tests. Release: the stage and the channel
+    /// decide, nothing else; an unknown channel counts as the App Store.
+    static func resolve(debug: Bool, launchValue: Bool?, underTests: Bool,
+                        stage: ReleaseStage = .off, channel: Channel = .appStore) -> Bool {
+        guard debug else {
+            switch stage {
+            case .off: return false
+            case .testFlightOnly: return channel == .testFlight
+            case .everyone: return true
+            }
+        }
         return launchValue ?? !underTests
+    }
+
+    /// TestFlight installs carry a sandbox receipt; App Store installs carry
+    /// a production one, and a build without a receipt counts as App Store,
+    /// so the pilot stays closed whenever the channel is unclear.
+    static var currentChannel: Channel {
+        channel(receiptFileName: Bundle.main.appStoreReceiptURL?.lastPathComponent)
+    }
+
+    static func channel(receiptFileName: String?) -> Channel {
+        receiptFileName == "sandboxReceipt" ? .testFlight : .appStore
     }
 }
 
@@ -102,6 +153,7 @@ final class StoryRuntimeRouter: @unchecked Sendable {
     }
 
     private let isEnabled: Bool
+    private let requiresProductionPackage: Bool
     private let loadSource: () throws -> P56VerifiedSource
     private let archive: ((P56VerifiedSource) throws -> Void)?
     private let lock = NSLock()
@@ -110,9 +162,11 @@ final class StoryRuntimeRouter: @unchecked Sendable {
     private var archiveResult: ArchiveOutcome?
 
     init(isEnabled: Bool = StoryRuntimeFlags.fiveFriendsPilot,
+         requiresProductionPackage: Bool = StoryRuntimeFlags.requiresProductionPackage,
          loadSource: @escaping () throws -> P56VerifiedSource = StoryRuntimeRouter.bundledSource,
          archive: ((P56VerifiedSource) throws -> Void)? = StoryRuntimeRouter.archiveBundled) {
         self.isEnabled = isEnabled
+        self.requiresProductionPackage = requiresProductionPackage
         self.loadSource = loadSource
         self.archive = archive
     }
@@ -215,7 +269,8 @@ final class StoryRuntimeRouter: @unchecked Sendable {
     private static let flagOff = StoryRuntimeDecision(route: .legacy, reason: .flagOff)
 
     private func decision(_ request: StoryRuntimeRequest, loaded: Loaded) -> StoryRuntimeDecision {
-        guard case .success(let (reference, package)) = loaded else {
+        guard case .success(let (reference, package)) = loaded,
+              package.productionEnabled || !requiresProductionPackage else {
             return StoryRuntimeDecision(route: .legacy, reason: .payloadUnavailable)
         }
         let reasons = P56Support.unsupportedReasons(for: Self.p56Request(for: request), package: package)

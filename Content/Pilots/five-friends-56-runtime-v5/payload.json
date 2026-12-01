@@ -1,6 +1,6 @@
 {
   "engineBehaviorID": "offline-p56-v1",
-  "productionEnabled": false,
+  "productionEnabled": true,
   "artApproved": false,
   "companions": [
     {
@@ -290,7 +290,7 @@
     }
   ],
   "schemaVersion": 2,
-  "packageVersion": "five-friends-56-runtime-v4",
+  "packageVersion": "five-friends-56-runtime-v5",
   "corpora": [
     {
       "id": "five-friends-56-voice-v4",

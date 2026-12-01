@@ -16,9 +16,11 @@ final class P56StoryArtPolicyTests: XCTestCase {
                                                    expectedSHA256: P56StoryArtPolicy.resourceSHA256))
     }
 
-    private func composed(bookID: String, name: String = "İrem") throws -> P56ComposedStory {
-        let url = root.appendingPathComponent("Content/Pilots/five-friends-56-runtime-v4/payload.json")
-        let package = try P56PackageLoader.load(payload: Data(contentsOf: url), expectedSHA256: P56StoryArtPolicy.payloadPin)
+    private func composed(bookID: String, name: String = "İrem", release: Bool = false) throws -> P56ComposedStory {
+        let version = release ? P56PinnedSource.packageVersion : "five-friends-56-runtime-v4"
+        let url = root.appendingPathComponent("Content/Pilots/\(version)/payload.json")
+        let package = try P56PackageLoader.load(payload: Data(contentsOf: url),
+                                                expectedSHA256: release ? P56PinnedSource.sha256 : P56StoryArtPolicy.payloadPin)
         let book = try XCTUnwrap(package.books.first { $0.id == bookID })
         return try P56StoryComposer(package: package).compose(.init(
             childID: "art-test", name: name, age: 5, seed: 7, mode: book.mode,
@@ -56,6 +58,23 @@ final class P56StoryArtPolicyTests: XCTestCase {
         let reader = ReaderStory(from: restored).leaves.compactMap(\.page)
         XCTAssertEqual(reader.filter { $0.composition == .spot }.count, pins.count)
         XCTAssertTrue(reader.filter(\.hasIllustration).allSatisfy { $0.imageLabel?.isEmpty == false })
+    }
+
+    /// Yayın kapısı: v5 yayın paketi v4 kitaplarını taşır; v4 için incelenmiş
+    /// çizim aynen bağlanır, kayıtlı çizim v4 ad alanında kalır.
+    func testReleasePinBindsTheSameReviewedArtAsV4() throws {
+        let policy = try policy()
+        let bookID = try XCTUnwrap(policy.rules.first?.bookID)
+        let pilot = try composed(bookID: bookID)
+        let release = try composed(bookID: bookID, release: true)
+        XCTAssertEqual(release.sourceReference.packageVersion, P56PinnedSource.packageVersion)
+        XCTAssertEqual(release.pages.map(\.text), pilot.pages.map(\.text))
+        let pilotArt = P56StoryArtBinder.bind(bare(pilot), composed: pilot, policy: policy).pages.map(\.art)
+        let bound = P56StoryArtBinder.bind(bare(release), composed: release, policy: policy)
+        XCTAssertFalse(bound.pages.compactMap(\.art).isEmpty)
+        XCTAssertEqual(bound.pages.map(\.art), pilotArt)
+        XCTAssertEqual(bound.origin?.contentSource?.p56Reference, release.sourceReference)
+        XCTAssertTrue(bound.pages.compactMap(\.art).allSatisfy { $0.isBundledSpot && $0.catalogVersion == policy.packageVersion })
     }
 
     func testPayloadBookIdentityAndFullPageSourceMutationFailClosed() throws {

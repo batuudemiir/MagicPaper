@@ -56,7 +56,8 @@ struct P56SnapshotStore {
 
     private func url(for reference: P56SourceReference) throws -> URL {
         let historical = ["five-friends-56-runtime-v1", "five-friends-56-runtime-v2",
-                          "five-friends-56-runtime-v3", "five-friends-56-runtime-v4"].contains(reference.packageVersion)
+                          "five-friends-56-runtime-v3", "five-friends-56-runtime-v4",
+                          "five-friends-56-runtime-v5"].contains(reference.packageVersion)
             && reference.engineBehaviorID == "offline-p56-v1"
         let preview = reference.packageVersion == P56Wave1Preview.version
             && reference.engineBehaviorID == P56Wave1Preview.behavior
