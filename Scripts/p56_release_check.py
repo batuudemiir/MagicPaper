@@ -25,6 +25,9 @@ RAW_BUDGET = 16 * MB
 ZIP_BUDGET = 2 * MB
 P56_DIR = ROOT / 'MagicPaper/StoryEngineBridge/Pilots/P56'
 WAVE1 = 'p56-wave1-text-candidate-v1.p56payload.json'
+WAVE2 = 'p56-wave2-text-candidate-v1.p56payload.json'
+# Debug-only expansion previews; Release leaves them out of the bundle.
+CANDIDATES = [WAVE1, WAVE2]
 
 errors = []
 def fail(msg): errors.append(msg)
@@ -34,7 +37,7 @@ version = re.search(r'static let packageVersion = "([^"]+)"', pin).group(1)
 digest = re.search(r'static let sha256 = "([0-9a-f]{64})"', pin).group(1)
 
 payloads = sorted(p.name for p in P56_DIR.glob('*.p56payload.json'))
-runtime = [n for n in payloads if n != WAVE1]
+runtime = [n for n in payloads if n not in CANDIDATES]
 active = f'{version}.p56payload.json'
 if runtime != [active]:
     fail(f'paketteki çalışma zamanı yükleri {runtime}, beklenen yalnız [{active}]')
@@ -56,8 +59,8 @@ else:
 
 pbx = (ROOT / 'MagicPaper.xcodeproj/project.pbxproj').read_text()
 excluded = re.findall(r'EXCLUDED_SOURCE_FILE_NAMES = "?([^";]+)"?;', pbx)
-if excluded != [WAVE1]:
-    fail(f'EXCLUDED_SOURCE_FILE_NAMES {excluded}; beklenen yalnız Release için ["{WAVE1}"]')
+if [e.split() for e in excluded] != [CANDIDATES]:
+    fail(f'EXCLUDED_SOURCE_FILE_NAMES {excluded}; beklenen yalnız Release için {CANDIDATES}')
 
 flags = (ROOT / 'MagicPaper/StoryEngineBridge/StoryRuntimeRouter.swift').read_text()
 stage = re.search(r'static let releaseStage: ReleaseStage = \.(\w+)', flags)
