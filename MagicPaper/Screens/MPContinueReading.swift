@@ -42,7 +42,7 @@ enum MPContinueReading {
         guard !story.pages.isEmpty else { return false }
         // Açılmış olmalı. `lastReadPage == nil` ile "ilerleme 0" aynı şey
         // değil — ilki hiç açılmamış, ikincisi açılmış ve ilk sayfasında.
-        guard story.lastReadPage != nil else { return false }
+        guard story.lastReadPage != nil || story.lastReadAt != nil else { return false }
         // Ve bitmemiş olmalı: biten masalın teklifi "tekrar oku"dur, başka bir
         // şeydir, ve bu kartın yeri değildir.
         return !story.isFinished
@@ -57,9 +57,12 @@ enum MPContinueReading {
     /// aralarında eski davranışı sürdürür (yeni yaratılan önce), ve çocuk o
     /// masalı bir kez daha açtığında damgasını alıp bu sıradan çıkar.
     private static func moreRecentlyRead(_ a: Story, _ b: Story) -> Bool {
-        if let x = a.lastReadAt, let y = b.lastReadAt { return x > y }
-        if a.lastReadAt != nil { return true }
-        if b.lastReadAt != nil { return false }
-        return a.createdAt > b.createdAt
+        switch (a.lastReadAt, b.lastReadAt) {
+        case let (x?, y?) where x != y: return x > y
+        case (_?, nil): return true
+        case (nil, _?): return false
+        case (nil, nil) where a.createdAt != b.createdAt: return a.createdAt > b.createdAt
+        default: return a.id.uuidString < b.id.uuidString
+        }
     }
 }

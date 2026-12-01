@@ -42,6 +42,14 @@ struct UserProfile: Codable, Identifiable {
     /// "Kendi okuyor" (14 Kasım 2026): ebeveynin arayüz kademesi seçimi.
     /// `nil` = seçilmedi, kademeyi yaş belirler (`KidLevel`).
     var readsAlone: Bool?
+    var preferredStoryLanguageTag: String?
+
+    /// Older clients omit this field when they write a profile.
+    mutating func preserveStoryLanguage(from local: UserProfile) {
+        if preferredStoryLanguageTag == nil {
+            preferredStoryLanguageTag = local.preferredStoryLanguageTag
+        }
+    }
 
     /// Motora giden ayar: hiç seçilmediyse en korumacı.
     var effectiveSafety: ContentSafety { safety ?? .mostProtective }
@@ -59,6 +67,7 @@ struct UserProfile: Codable, Identifiable {
 
     private enum CodingKeys: String, CodingKey {
         case id, name, age, profileType, imageFileName, createdAt, interests, safety, readsAlone
+        case preferredStoryLanguageTag
     }
 
     /// Hand-written so a profile saved before FAZ 12 still loads.
@@ -78,6 +87,7 @@ struct UserProfile: Codable, Identifiable {
         // FAZ 17 öncesi profil: alan yok, en korumacı ayarla açılır.
         safety = try? container.decodeIfPresent(ContentSafety.self, forKey: .safety)
         readsAlone = try? container.decodeIfPresent(Bool.self, forKey: .readsAlone)
+        preferredStoryLanguageTag = try? container.decodeIfPresent(String.self, forKey: .preferredStoryLanguageTag)
     }
 }
 
@@ -287,7 +297,7 @@ class ProfileManager: ObservableObject {
     }
 
     /// Why a deletion did not happen, when it did not.
-    enum DeletionRefusal: Error { case lastProfile }
+    enum DeletionRefusal: Error { case lastProfile, storiesCouldNotBeDeleted }
 
     /// The stories that are deleted along with `profile`.
     ///
@@ -316,7 +326,9 @@ class ProfileManager: ObservableObject {
             return .failure(.lastProfile)
         }
 
-        removeProfileAndData(profile, library: library)
+        guard removeProfileAndData(profile, library: library) else {
+            return .failure(.storiesCouldNotBeDeleted)
+        }
         Self.log.debug("Profile deleted")
         return .success(())
     }
@@ -324,12 +336,12 @@ class ProfileManager: ObservableObject {
     /// Everything `deleteProfile` removes, without its last-profile guard:
     /// the account sync (FAZ 16) carries out a deletion another device has
     /// already confirmed.
-    private func removeProfileAndData(_ profile: UserProfile, library: StoryGenerationManager) {
+    private func removeProfileAndData(_ profile: UserProfile, library: StoryGenerationManager) -> Bool {
         // Before the profile leaves `profiles`: ownership is decided against
         // the full list, so a sibling with the same name still protects
         // pre-id stories.
         let stories = storiesDeleted(with: profile, library: library)
-        library.deleteStories(ids: Set(stories.map(\.id)))
+        guard library.deleteStories(ids: Set(stories.map(\.id))) else { return false }
 
         deleteProfileImage(for: profile.id)
         // Side tables keyed by profile id. Left behind, these outlive the
@@ -341,6 +353,8 @@ class ProfileManager: ObservableObject {
         UserDefaults.standard.removeObject(forKey: "read_history_\(profile.id.uuidString)")
         // The reading ledger is per child too (MPStreak): it goes with the child.
         MPStreak.eraseLedger(for: profile.id)
+        UserDefaults.standard.removeObject(forKey: ClassicsLibrary.Key.today(profile.id))
+        UserDefaults.standard.removeObject(forKey: "mp_classicProgress.\(profile.id.uuidString)")
         MPBadgeStore().erase(for: profile.id)
         // So does the book character (B2). The child's books keep their own
         // copy and go with `storiesDeleted` above.
@@ -373,6 +387,7 @@ class ProfileManager: ObservableObject {
                 userDefaults.removeObject(forKey: currentProfileKey)
             }
         }
+        return true
     }
 
     // MARK: - Account sync (FAZ 16)
@@ -385,6 +400,7 @@ class ProfileManager: ObservableObject {
         var profile = incoming
         if let index = profiles.firstIndex(where: { $0.id == incoming.id }) {
             profile.imageFileName = profiles[index].imageFileName
+            profile.preserveStoryLanguage(from: profiles[index])
             profiles[index] = profile
         } else {
             profile.imageFileName = nil
@@ -398,9 +414,11 @@ class ProfileManager: ObservableObject {
     }
 
     /// A profile another device deleted.
-    func removeSyncedProfile(id: UUID, library: StoryGenerationManager = .shared) {
+    func removeSyncedProfile(id: UUID, library: StoryGenerationManager = .shared) throws {
         guard let profile = profiles.first(where: { $0.id == id }) else { return }
-        removeProfileAndData(profile, library: library)
+        guard removeProfileAndData(profile, library: library) else {
+            throw DeletionRefusal.storiesCouldNotBeDeleted
+        }
         Self.log.debug("Profile removed by account")
     }
 

@@ -1,0 +1,176 @@
+{
+  "status": "editorial-candidates",
+  "books": [
+    {
+      "baseBookID": "pilot56_book_l6_hedgehog_event02_v1",
+      "baseBookSHA256": "54f219b544d09edd979a1a2c1eba451bdf97aa3420516927f30fb714a07b9efb",
+      "candidateBookID": "pilot56_book_l6_hedgehog_event02_v2",
+      "pages": [
+        {
+          "pageNumber": 4,
+          "replacementText": "Deniz örtüyü ayaklarıyla ölçmeye başladı. Topuğunu hep öbür ayağının ucuna koydu. Örtü sekiz ayak tuttu. “Sekiz!” dedi Deniz. Kestane bankın altında kıpırdamadı.",
+          "pageSource": {
+            "id": "p56_wave1_pilot56_book_l6_hedgehog_event02_v2_p04",
+            "sha256UTF8": "64a938f93a3d398ae298da19288438bc426f10430cf432abb87c0f7b68bac9bb",
+            "supersedes": {
+              "id": "p56_wave1_pilot56_book_l6_hedgehog_event02_v1_p04",
+              "sha256UTF8": "44dd8881cc4988da114c40fea106a7bfa1dac2e5051dc093344c3c05d138a897"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "baseBookID": "pilot56_book_u6_hedgehog_event02_v1",
+      "baseBookSHA256": "9655307f0d2dcc49ae0024ba4053fbfce65196088dc525d3996bec7fee9fa3da",
+      "candidateBookID": "pilot56_book_u6_hedgehog_event02_v2",
+      "pages": [
+        {
+          "pageNumber": 7,
+          "replacementText": "Kestane trenin yanına sokuldu. Burnunu vagonun kenarına dayadı. Trenin ışığı sönüktü. Kestane’nin gözleri yavaşça kapandı. Odada yalnız gece lambası kaldı.",
+          "pageSource": {
+            "id": "p56_wave1_pilot56_book_u6_hedgehog_event02_v2_p07",
+            "sha256UTF8": "b7cc2beb1c86b4fe94d8ef8f525278ed318bc589c08864da5d701a2f02cef017",
+            "supersedes": {
+              "id": "p56_wave1_pilot56_book_u6_hedgehog_event02_v1_p07",
+              "sha256UTF8": "a55073bf884b9cd4089ac12fbc834fdee7a7e4e3a814b749111941f64e3ff981"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "baseBookID": "pilot56_book_u6_hedgehog_event03_v1",
+      "baseBookSHA256": "d2fc02fb35113ba2a804cec9a7f6c4c2ed52e1c74319a221339f07ba953c8947",
+      "candidateBookID": "pilot56_book_u6_hedgehog_event03_v2",
+      "pages": [
+        {
+          "pageNumber": 1,
+          "replacementText": "Ağaç Ev Odası’nda masa lambası yanıyordu. Deniz battaniyesine sarıldı. Kestane pencerenin altındaki minderdeydi. Burnunu perdeye uzatmıştı. Ay ışığı perdenin aralığından sızıyordu.",
+          "pageSource": {
+            "id": "p56_wave1_pilot56_book_u6_hedgehog_event03_v2_p01",
+            "sha256UTF8": "8730ea914e9a0cb6b6fbf5f5398b5be9d9f78566fb4a30c147c7f8eba1c4f49a",
+            "supersedes": {
+              "id": "p56_wave1_pilot56_book_u6_hedgehog_event03_v1_p01",
+              "sha256UTF8": "ee00e532ba76c76604492db1a5c5ef736f51a29bf80dbc3bb7d4197024047af1"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "baseBookID": "pilot56_book_u4_cat_v1",
+      "baseBookSHA256": "65e5f2b855fb07ab1b14d355a00a009941206b2a4ea75c01bb74ae5bc5316d3f",
+      "candidateBookID": "pilot56_book_u4_cat_v2",
+      "pages": [
+        {
+          "pageNumber": 5,
+          "replacementText": "Simit’in zili bir kez tın etti. Sonra Simit zilini patisiyle tuttu. Damlaları Deniz gibi yavaş saydı. Kuyruğu her nefeste kıvrıldı. Deniz gülümsedi. Zil sustu.",
+          "pageSource": {
+            "id": "p56_wave1_pilot56_book_u4_cat_v2_p05",
+            "sha256UTF8": "712366d7621d9118d3ff6eaf8132845cd075d1dcb7b8cd1ffac43787517c0d62",
+            "supersedes": {
+              "id": "p56_wave1_pilot56_book_u4_cat_v1_p05",
+              "sha256UTF8": "68998a6a21c1005dc84f7b3463fae2028b5183d7b3e917caafc97939adb43af7"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "baseBookID": "pilot56_book_u6_cat_event02_v1",
+      "baseBookSHA256": "283a07c7b63e855651318b46a5ba5a7125cfe74b8f44f1e6c931773effb71d49",
+      "candidateBookID": "pilot56_book_u6_cat_event02_v2",
+      "pages": [
+        {
+          "pageNumber": 7,
+          "replacementText": "Simit trenin yanına kıvrıldı. Kuyruğunu burnuna doladı. Zilini patisinin altına aldı. Simit bir süre sessizce dinlendi. Deniz de ona bakıp gülümsedi.",
+          "pageSource": {
+            "id": "p56_wave1_pilot56_book_u6_cat_event02_v2_p07",
+            "sha256UTF8": "1e88223b81b99d636acff53b3860f280a95e930a6ef7e24ee7c528c2a9b3e691",
+            "supersedes": {
+              "id": "p56_wave1_pilot56_book_u6_cat_event02_v1_p07",
+              "sha256UTF8": "e1dff1bcce551552171f32555f8406b0956b97018c7ab47078f90bd84223011d"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "baseBookID": "pilot56_book_a6_cat_v1",
+      "baseBookSHA256": "556b1ea8c56c1699c85eb7d17daabba9b688fdd5914b4574a63f22fd3c3e4eef",
+      "candidateBookID": "pilot56_book_a6_cat_v2",
+      "pages": [
+        {
+          "pageNumber": 8,
+          "replacementText": "Deniz yol ayrımında çizdiği haritayı düşündü. “Dönüşte de işaretleri izleriz,” dedi. “Senin haritan tabeladan iyi,” dedi Simit. Deniz gülümsedi. Simit piknik örtüsüne kıvrıldı.",
+          "pageSource": {
+            "id": "p56_wave1_pilot56_book_a6_cat_v2_p08",
+            "sha256UTF8": "9762a5a8e86ce68f0493d2e32c56cedbdc996b134f3478948730c476e419cda9",
+            "supersedes": {
+              "id": "p56_wave1_pilot56_book_a6_cat_v1_p08",
+              "sha256UTF8": "1e327f10bb2c05894137d2188495200f1ea0c0ffe66f26ca61dca089a3111527"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "baseBookID": "pilot56_book_l4_bear_v1",
+      "baseBookSHA256": "8872bf0dc227566001ac9e4e1c5fbef544167a9a9befcb9c4a7c90a94e7e6e4f",
+      "candidateBookID": "pilot56_book_l4_bear_v2",
+      "pages": [
+        {
+          "pageNumber": 6,
+          "replacementText": "“Benim çakılım dibe indi,” dedi Deniz. “Bu yapraksa suyun üstünde kaldı.” Deniz iki sonucu karşılaştırdı. Böğürtlen başını sallayıp onu dinledi.",
+          "pageSource": {
+            "id": "p56_wave1_pilot56_book_l4_bear_v2_p06",
+            "sha256UTF8": "5f015b3c1457dd009240c96eb1ac9379eb6516e1cfbe72e7f0a18e852aded685",
+            "supersedes": {
+              "id": "p56_wave1_pilot56_book_l4_bear_v1_p06",
+              "sha256UTF8": "9a9090fd2eb197f156c03f35a725fa193ddab3344bbd3e0063c56e4f1a037264"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "baseBookID": "pilot56_book_l4_fox_v1",
+      "baseBookSHA256": "b4d45e839b931837d8df87f542a71922cc0636a4ad47f4e450237c1e8900cde3",
+      "candidateBookID": "pilot56_book_l4_fox_v2",
+      "pages": [
+        {
+          "pageNumber": 6,
+          "replacementText": "“Bu çakıl dibe gitti,” dedi Deniz. “Bu yaprak suyun üstünde kaldı.” Deniz ikisini karşılaştırdı. Tarçın kuyruğunu sallayarak onu dinledi.",
+          "pageSource": {
+            "id": "p56_wave1_pilot56_book_l4_fox_v2_p06",
+            "sha256UTF8": "f5c279c69401a03185884ba2a21649c22ec665d8800be4fe903daf1cfa90c907",
+            "supersedes": {
+              "id": "p56_wave1_pilot56_book_l4_fox_v1_p06",
+              "sha256UTF8": "d2d35e6fd6830b5d66457a88f90161d643328cfbd1179d0ac92e698d88705c6d"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "baseBookID": "pilot56_book_l4_owl_v1",
+      "baseBookSHA256": "1c1a367ad64b57663ae266c8cc1a02998b2ad52966230f24870771d0fa4b4096",
+      "candidateBookID": "pilot56_book_l4_owl_v2",
+      "pages": [
+        {
+          "pageNumber": 6,
+          "replacementText": "“Koyduğum çakıl dibe indi,” dedi Deniz. “Bu yaprak ise üstte kaldı.” Deniz iki sonucu karşılaştırdı. Yıldız onu dikkatle dinledi.",
+          "pageSource": {
+            "id": "p56_wave1_pilot56_book_l4_owl_v2_p06",
+            "sha256UTF8": "944f48461cf0eba353dd0c76cc2742e70500b8f022525b56bf3840bf09b4a745",
+            "supersedes": {
+              "id": "p56_wave1_pilot56_book_l4_owl_v1_p06",
+              "sha256UTF8": "a298fa9c5b9fe59e3519160a211565f9457883f94df6ff4afb47f5a0ff613969"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

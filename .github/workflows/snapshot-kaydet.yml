@@ -1,0 +1,86 @@
+name: Snapshot kaydet
+
+# DesignSystemSnapshotTests referanslarını macOS koşucusunda yeniden üretir ve
+# aynı dala commit'ler (1 Aralık 2026). Yerel Mac'te simülatör olmadan da
+# referans yenilenebilsin diye var.
+#
+# Tetik: elle (workflow_dispatch) ya da commit mesajında [snapshot-kaydet]
+# geçen bir gönderim. Bilinçli bir görsel değişiklikten sonra çalıştır; çıkan
+# PNG'lere PR'da göz at, sonra birleştir. macOS dakikası pahalı, her gönderimde
+# çalışmaz.
+on:
+  push:
+    branches-ignore: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  record:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[snapshot-kaydet]')
+    concurrency:
+      group: snapshot-kaydet-${{ github.ref }}
+      cancel-in-progress: true
+    runs-on: macos-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: maxim-lobanov/setup-xcode@v1
+        with:
+          xcode-version: latest-stable
+
+      - name: Placeholder secrets
+        env:
+          GOOGLE_SERVICE_INFO_PLIST: ${{ secrets.GOOGLE_SERVICE_INFO_PLIST }}
+        run: bash Scripts/ci_placeholders.sh
+
+      - name: Referansları kaydet
+        # Kayıt kipinde swift-snapshot-testing testi bilerek düşürür; bu adım
+        # o yüzden hatayı yutar, asıl kontrol bir sonraki adımda.
+        run: |
+          DEVICE=$(bash Scripts/ci_snapshot_device.sh)
+          rm -rf MagicPaperTests/__Snapshots__/DesignSystemSnapshotTests
+          set -o pipefail
+          TEST_RUNNER_SNAPSHOT_TESTING_RECORD=all xcodebuild test \
+            -project MagicPaper.xcodeproj \
+            -scheme MagicPaper \
+            -destination "id=$DEVICE" \
+            -only-testing:MagicPaperTests/DesignSystemSnapshotTests \
+            CODE_SIGN_IDENTITY="" \
+            CODE_SIGNING_REQUIRED=NO 2>&1 | tee "$RUNNER_TEMP/kayit.log" | grep -E "error:|Test Case|\*\* TEST" || true
+
+      - name: Kaydedilenleri doğrula
+        # Kayıttan sonra aynı cihazda karşılaştırma geçmeli; geçmezse referans
+        # kararlı değildir (saat, animasyon) ve commit'lenmez.
+        run: |
+          ls MagicPaperTests/__Snapshots__/DesignSystemSnapshotTests
+          DEVICE=$(bash Scripts/ci_snapshot_device.sh)
+          set -o pipefail
+          xcodebuild test \
+            -project MagicPaper.xcodeproj \
+            -scheme MagicPaper \
+            -destination "id=$DEVICE" \
+            -only-testing:MagicPaperTests/DesignSystemSnapshotTests \
+            CODE_SIGN_IDENTITY="" \
+            CODE_SIGNING_REQUIRED=NO 2>&1 | grep -E "error:|Test Case|\*\* TEST"
+
+      - name: Referansları sakla (indirilebilir kopya)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: snapshot-referanslari
+          path: MagicPaperTests/__Snapshots__/DesignSystemSnapshotTests
+          retention-days: 14
+
+      - name: Referansları dala yaz
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A MagicPaperTests/__Snapshots__/DesignSystemSnapshotTests
+          if git diff --cached --quiet; then echo "Değişen referans yok."; exit 0; fi
+          git commit -m "Snapshot referansları: ${GITHUB_SHA::7} koşucusunda yeniden kaydedildi"
+          # ci_placeholders.sh izlenen dosyalara dokunabiliyor; onları sakla.
+          git pull --rebase --autostash origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"

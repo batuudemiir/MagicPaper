@@ -3,6 +3,30 @@
 Günün masalı, eğitici hikâyeler ve motorun katalog paketi App Store güncellemesi olmadan değişir.
 Bu belge yayın sürecini ve uygulamanın neye nasıl güvendiğini anlatır.
 
+## İçerik yönetim paneli
+
+Finder’da repo kökündeki `MagicPaper-Icerik-Paneli.command` dosyasını açın.
+Panel bu Mac’te yerel olarak açılır. Başka cihazlar bağlanamaz. Firebase önizlemesi
+ve yayın, Mac’te daha önce oturum açılmış Firebase CLI ve mevcut imzalama
+anahtarını kullanır.
+
+1. **Yeni masal** ile sayfaları ve kapağı ekleyin. **Kaydet** ve **Onayla**
+   adımları doğrulanmış masalı sonraki akışa dahil eder.
+2. Mevcut bir masalı kartından açıp kaydedin. **Arşivle** sonraki uzak
+   akıştan çıkarır. **Taslağa al** ile tekrar düzenleyebilirsiniz.
+3. **Haftanın seçkisi** bölümünde kitapları sıralayıp Türkiye saatiyle
+   başlangıç ve bitiş girin.
+4. **Firebase önizlemesi hazırla** imzalı akışı hazırlar ve Hosting
+   önizlemesini açar. Önizlemede masal listesini ve gerekiyorsa diğer web
+   sayfalarını kontrol edin. **Canlıya al** doğruladığınız önizleme sürümünün
+   tamamını yayınlar. Yerel `hosting/public` ağacındaki sayfalar pakete dahildir.
+   Canlıda korunması gereken tüm web dosyalarının bu önizlemede bulunduğunu doğrulayın.
+5. Yayından sonra kaynak masalları, seçkiyi ve üretilen akış dosyalarını
+   repoda saklayın. Başka kopyadan yayın yapmadan önce bunları güncelleyin.
+
+Uygulama paketine gömülü bir masalın iOS’ta görünümü, uygulamanın gömülü katalog
+önceliğine tabidir. Panel, uzaktan yayımlanan kopyayı düzenler.
+
 ## Ne nerede
 
 | Parça | Yer |
@@ -13,7 +37,7 @@ Bu belge yayın sürecini ve uygulamanın neye nasıl güvendiğini anlatır.
 | Yayımlanan dosyalar | `hosting/public/content/feed.json`, `feed.json.sig`, `catalog/<sürüm>.json` |
 | MagicPaper Original masalları (bir masal = bir klasör) | `Content/Originals/published/<slug>/` (`Content/Originals/README.md`) |
 | Original kapakları (yayımlanan) | `hosting/public/content/originals/<slug>.jpg`, özeti `feed.json` içinde |
-| Barındırma | Firebase Hosting, proje `magicpaper-393a7` → `https://magicpaper-393a7.web.app/content/` |
+| Barındırma | Firebase Hosting, proje ve site `magicpaper-393a7-f2d31` → `https://magicpaper-393a7-f2d31.web.app/content/` |
 | Uygulama ayarı | `Info.plist`: `MPContentBaseURL`, `MPContentSigningKey` |
 
 ## Güven zinciri
@@ -73,6 +97,47 @@ yayımlanan yeni masal onu geçer.
 Uygulama kapağı indirir ve imzalı özetle karşılaştırır; tutmayan kapağın masalı o cihazda görünmez.
 Original yokken akışta `originals` anahtarı hiç yazılmaz. Eski uygulamalar anahtarı yok sayar;
 `schemaVersion` artmaz.
+
+## Masallar sekmesinde haftalık seçki
+
+Firebase CLI site listesinde proje ve Hosting sitesi `magicpaper-393a7-f2d31`.
+`MPContentBaseURL` aynı sitenin `/content/` adresine yönelir. İlk yayından önce
+`/content/feed.json` ve `/content/feed.json.sig` dosyalarını önizlemede doğrulayın.
+Yayın anahtarının açık yarısı, dağıtımdaki uygulamanın `MPContentSigningKey` değeriyle
+eşleşmelidir. Mevcut anahtar için önce `content-publisher public-key` kullanın.
+
+1. Yeni masalı önizleyip onaylayın. Seçki için `Content/DailyFeed/weekly-picks.json`
+   dosyasına başlangıç ve bitiş ile bir ila on iki masal veya seri kimliği yazın.
+   UUID'yi Original için `tale.json` dosyasından, klasikler ve seriler için
+   `classics_catalog.json` dosyasından alın. Aşağıdaki UUID örnek değerdir.
+
+   ```json
+   {
+     "startsAt": "2026-12-07T09:00:00+03:00",
+     "endsAt": "2026-12-14T09:00:00+03:00",
+     "ids": ["00000000-0000-0000-0000-000000000001"]
+   }
+   ```
+
+2. `Scripts/ContentPublisher` klasöründen `swift run content-publisher publish`
+   ile akışı hazırlayın. Bilinmeyen veya tekrar eden kimlikler ve geçersiz tarih
+   aralığı yayını durdurur. `verify --public-key <MPContentSigningKey>` ile doğrulayın,
+   ardından hedefi teyit edilmiş Hosting sürümünü yayımlayın. Hosting yayını
+   `hosting/public` ağacının tamamını kapsar.
+3. Seçki zamanından önce akışı gönderebilirsiniz. Dosyalar yayın anından itibaren
+   herkese açık olduğundan, masalın metni veya kapağı saatine kadar gizli kalacaksa
+   Hosting yayını da o saatte yapılmalıdır. Original rafına girişte masalın kendi
+   `publishDate` alanı da kontrol edilir.
+4. Bitiş anında veya seçkideki hiçbir içerik cihazda çözülemediğinde uygulama paketle
+   gelen seçkiye döner. Haftalık seçki mevcut ücretsiz vitrin kuralına dahildir.
+   Seçkiden çıkış Original masalı raftan kaldırmaz. Seçkiyi erken geri almak için
+   dosyayı kaldırıp daha yüksek akış sürümüyle tekrar yayımlayın.
+
+Seçki alanı mevcut imzalı biçime isteğe bağlı olarak eklenir. Eski iOS sürümleri
+alanı yok sayar. Uzaktan seçki desteğini içeren ilk iOS sürümünden sonra haftalık
+değişiklikler akış yayınıyla gelir. Bu işlem tek bir yayın penceresini tanımlar.
+Sonraki pencereyi yayımlamak önceki uzak seçkiyi değiştirir. Arka plan yenilemesi
+cihazın seçkiyi tam başlangıç anında indirmesini garanti etmez.
 
 ## Katalog paketi yayımlamak
 

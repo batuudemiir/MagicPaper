@@ -154,20 +154,24 @@ struct ClassicsCatalog: Equatable {
     ///    sayılmaz, gün ortasında okununca başka masala geçilmesin.
     /// 3. Havuz id'ye göre sıralanır, gün sırası havuzun boyuna bölünür:
     ///    aynı gün, aynı geçmiş, aynı masal — her cihazda.
-    func todaysTale(day: String, age: Int?, read: Set<UUID>, pinned: UUID?) -> ClassicTale? {
+    func todaysTale(day: String, age: Int?, read: Set<UUID>, pinned: UUID?,
+                    started: Set<UUID> = [], honorsFeatured: Bool = true, eligible: (ClassicTale) -> Bool = { _ in true }) -> ClassicTale? {
         // Editörün seçimi her şeyin önünde: yaş ve okuma geçmişi onu değiştirmez.
-        if let id = file.featuredID, let featured = tale(id), !featured.isEpisode { return featured }
-        if let pinned, let tale = tale(pinned), !tale.isEpisode, !file.pendingCovers.contains(tale.cover),
+        if honorsFeatured, let id = file.featuredID, let featured = tale(id), !featured.isEpisode { return featured }
+        if let pinned, let tale = tale(pinned), eligible(tale), !tale.isEpisode, !file.pendingCovers.contains(tale.cover),
            age.map(tale.fits(age:)) ?? true { return tale }
         // Günün masalı boyalı kapakla gelir: kapağı bekleyenler yalnızca başka
         // masal kalmadıysa seçilir.
         let pending = Set(file.pendingCovers)
-        let illustrated = standaloneTales.filter { !pending.contains($0.cover) }
-        let all = illustrated.isEmpty ? standaloneTales : illustrated
+        let available = standaloneTales.filter(eligible)
+        let illustrated = available.filter { !pending.contains($0.cover) }
+        let all = illustrated.isEmpty ? available : illustrated
         let forAge = age.map { age in all.filter { $0.fits(age: age) } } ?? all
         let pool = forAge.isEmpty ? all : forAge
         let unread = pool.filter { !read.contains($0.id) }
-        let candidates = (unread.isEmpty ? pool : unread).sorted { $0.id.uuidString < $1.id.uuidString }
+        let unopened = unread.filter { !started.contains($0.id) }
+        let candidates = (unopened.isEmpty ? (unread.isEmpty ? pool : unread) : unopened)
+            .sorted { $0.id.uuidString < $1.id.uuidString }
         guard !candidates.isEmpty else { return nil }
         return candidates[Self.dayOrdinal(day) % candidates.count]
     }
@@ -189,17 +193,27 @@ struct ClassicsCatalog: Equatable {
 
 /// Günlük'ün en üstündeki kaydırılan vitrinin bir slaytı.
 struct ClassicHeaderSlide: Identifiable, Equatable {
-    enum Kind: Equatable { case resume, today, bedtime, weekly }
+    enum Kind: Equatable { case resume, today, discovery, bedtime, weekly, reread }
     let kind: Kind
     let tale: ClassicTale
     var id: String { "\(kind)-\(tale.id)" }
+
+    var actionTitle: String {
+        switch kind {
+        case .resume: return "Devam et"
+        case .reread: return "Tekrar oku"
+        default: return "Oku"
+        }
+    }
 
     var eyebrow: String {
         switch kind {
         case .resume: return "Kaldığın yerden"
         case .today: return "Günün masalı"
+        case .discovery: return "Yeni bir masal"
         case .bedtime: return "Uyku vakti"
         case .weekly: return "Bu haftanın seçkisi"
+        case .reread: return "Sevdiğin masal"
         }
     }
 }
@@ -211,7 +225,9 @@ extension ClassicsCatalog {
     /// 3. uyku saatindeyse bir uyku masalı,
     /// 4. kalan yerler haftanın seçkisinden.
     /// Yalnızca boyalı kapağı olan tek masallar; aynı masal iki kez gelmez.
-    func headerSlides(today: ClassicTale?, inProgress: [UUID], isBedtime: Bool, limit: Int = 5) -> [ClassicHeaderSlide] {
+    func headerSlides(today: ClassicTale?, inProgress: [UUID], isBedtime: Bool, limit: Int = 5,
+                      finished: Set<UUID> = [], favorites: [UUID] = [], discovery: ClassicTale? = nil,
+                      eligible: (ClassicTale) -> Bool = { _ in true }) -> [ClassicHeaderSlide] {
         let pending = Set(file.pendingCovers)
         var used = Set<UUID>()
         var slides: [ClassicHeaderSlide] = []
@@ -221,10 +237,49 @@ extension ClassicsCatalog {
             used.insert(tale.id)
             slides.append(ClassicHeaderSlide(kind: kind, tale: tale))
         }
-        add(inProgress.lazy.compactMap(tale).first { !$0.isEpisode }, .resume)
-        add(today, .today)
-        if isBedtime { add(items(in: .uyku).compactMap { if case .tale(let t) = $0, !pending.contains(t.cover) { return t } else { return nil } }.first, .bedtime) }
-        for item in weeklyPicks { if case .tale(let t) = item { add(t, .weekly) } }
+        func rank(_ tale: ClassicTale) -> Int {
+            if finished.contains(tale.id) { return 2 }
+            if inProgress.contains(tale.id) { return 1 }
+            return 0
+        }
+        func ordered(_ tales: [ClassicTale]) -> [ClassicTale] {
+            tales.filter { eligible($0) && !$0.isEpisode && !pending.contains($0.cover) }
+                .enumerated().sorted {
+                    let lhs = rank($0.element), rhs = rank($1.element)
+                    return lhs == rhs ? $0.offset < $1.offset : lhs < rhs
+                }.map(\.element)
+        }
+        add(inProgress.lazy.compactMap(tale).first {
+            eligible($0) && !$0.isEpisode && !pending.contains($0.cover)
+        }, .resume)
+        if let today { add(today, inProgress.contains(today.id) ? .resume : .today) }
+        add(discovery, .discovery)
+        let noNewBooks = ordered(standaloneTales).allSatisfy { rank($0) == 2 }
+        if noNewBooks {
+            if let today, favorites.contains(today.id), finished.contains(today.id),
+               let index = slides.firstIndex(where: { $0.tale.id == today.id }) {
+                slides[index] = .init(kind: .reread, tale: today)
+            } else {
+                add(favorites.lazy.compactMap(tale).first {
+                    finished.contains($0.id) && eligible($0) && !$0.isEpisode && !pending.contains($0.cover)
+                }, .reread)
+            }
+        }
+        if isBedtime {
+            let bedtime = ordered(items(in: .uyku).compactMap {
+                if case .tale(let tale) = $0 { return tale }
+                return nil
+            })
+            if let next = bedtime.first(where: { !used.contains($0.id) }) {
+                add(next, rank(next) == 1 ? .resume : .bedtime)
+            }
+        }
+        for next in ordered(weeklyPicks.compactMap {
+            if case .tale(let tale) = $0 { return tale }
+            return nil
+        }) {
+            add(next, rank(next) == 1 ? .resume : .weekly)
+        }
         return slides
     }
 }

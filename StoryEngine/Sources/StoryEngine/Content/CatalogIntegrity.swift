@@ -237,15 +237,21 @@ public struct CatalogIntegrityChecker: Sendable {
                 issues.append(.init(severity: .error, code: "recall_place_slot", recordID: line.id,
                                     message: "'\(RecallComposer.placeSlot)' belongs in, and only in, a line that met elsewhere."))
             }
-            if line.tier == .placeAgain && line.firstMet != nil {
+            if slots.contains(RecallComposer.discoverySlot) != (line.tier == .discoveryAgain) {
+                issues.append(.init(severity: .error, code: "recall_discovery_slot", recordID: line.id,
+                                    message: "Only discoveryAgain lines can and must name a discovery."))
+            }
+            if !line.tier.isCompanionTier && line.firstMet != nil {
                 issues.append(.init(severity: .error, code: "recall_place_first_met", recordID: line.id,
-                                    message: "A placeAgain line has no companion to have met."))
+                                    message: "Only companion recall tiers can specify where they first met."))
             }
         }
 
         let elsewhere = catalog.settings.first
         for band in AgeBandResolver.bands {
             for tier in RecallTier.allCases {
+                // Older pinned catalogs predate discovery recall.
+                if tier == .discoveryAgain && !lines.contains(where: { $0.tier == tier }) { continue }
                 let cues: [RecallComposer.Cue] = tier.isCompanionTier
                     ? [.init(tier: tier, firstMet: .here, firstSetting: nil),
                        .init(tier: tier, firstMet: .elsewhere, firstSetting: elsewhere)]
@@ -317,6 +323,16 @@ public struct CatalogIntegrityChecker: Sendable {
             where OfflineStoryComposer.templates(for: beat, in: catalog, blueprint: blueprint, series: true).isEmpty {
                 issues.append(.init(severity: .error, code: "series_beat_without_templates", recordID: blueprint.id,
                                     message: "Continuation '\(blueprint.id)' needs '\(beat.rawValue)' in \(blueprint.ageRange) and nothing writes it."))
+            }
+        }
+
+        var seenThreads = Set<ContentID>()
+        for thread in catalog.series.plotThreads {
+            if !seenThreads.insert(thread.id).inserted || !thread.isWellFormed
+                || catalog.setting(thread.settingID) == nil
+                || !AgeBandResolver.bands.contains(where: { $0.description == thread.ageBand }) {
+                issues.append(.init(severity: .error, code: "invalid_series_plot_thread", recordID: thread.id,
+                                    message: "Series plot thread needs a known setting and two ordered episode lines."))
             }
         }
 

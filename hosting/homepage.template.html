@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#fbf7ef" />
+    <meta
+      name="description"
+      content="3–10 yaş için kişisel çocuk masalları. Bir sayfa okuyun, yeni bir kelime keşfedin ve ertesi akşam ailece kaldığınız yerden devam edin."
+    />
+    <title>MagicPaper · Bir sayfa daha okuyalım mı?</title>
+    <link rel="icon" href="masal-assets/icon.webp" />
+    <!-- INLINE_STYLES -->
+  </head>
+  <body>
+    <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <symbol id="book" viewBox="0 0 24 24">
+          <path
+            d="M12 6.7C9.3 4.9 6.2 4.5 2.5 5.4v13c3.8-.9 6.9-.4 9.5 1.5 2.6-1.9 5.7-2.4 9.5-1.5v-13c-3.7-.9-6.8-.5-9.5 1.3Zm0 0v13"
+          />
+        </symbol>
+        <symbol id="spark" viewBox="0 0 24 24">
+          <path
+            d="m10 4 1.8 5.6 5.2 2-5.2 2L10 19l-2-5.4-5-2 5-2L10 4Zm9-3 .9 2.8L22.5 5l-2.6 1.1L19 9l-1-2.9L15.5 5 18 3.8 19 1Z"
+          />
+        </symbol>
+        <symbol id="moon" viewBox="0 0 24 24">
+          <path d="M19.9 15.7A8.8 8.8 0 0 1 8.2 4a8.8 8.8 0 1 0 11.7 11.7Z" />
+        </symbol>
+        <symbol id="sun" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="4" />
+          <path
+            d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"
+          />
+        </symbol>
+        <symbol id="compass" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="9" />
+          <path d="m16.5 7.5-3 6-6 3 3-6Z" />
+        </symbol>
+        <symbol id="leaf" viewBox="0 0 24 24">
+          <path
+            d="M20 3c-1 4 2 11-5 15-4 2-8 0-9-4C4 6 14 8 20 3ZM4 21c2-5 5-8 10-10"
+          />
+        </symbol>
+        <symbol id="menu" viewBox="0 0 24 24">
+          <path d="M3 6h18M3 12h18M3 18h18" />
+        </symbol>
+        <symbol id="close" viewBox="0 0 24 24">
+          <path d="m5 5 14 14M19 5 5 19" />
+        </symbol>
+        <symbol id="soundoff" viewBox="0 0 24 24">
+          <path d="M8 5v14m8-14v14" />
+        </symbol>
+        <symbol id="play" viewBox="0 0 24 24">
+          <path d="m8 4 12 8-12 8Z" />
+        </symbol>
+      </defs>
+    </svg>
+    <a class="skip" href="#main">İçeriğe geç</a>
+    <header class="mast">
+      <div class="wrap bar">
+        <a class="brand" href="#main" aria-label="MagicPaper ana sayfa"
+          ><img
+            src="masal-assets/icon.webp"
+            width="42"
+            height="42"
+            alt=""
+          />MagicPaper</a
+        >
+        <nav id="nav" aria-label="Ana menü">
+          <a href="#deneyin">Birlikte deneyin</a
+          ><a href="#rituel">Okuma alışkanlığı</a
+          ><a href="#kitaplik">Kitaplık</a><a href="#ortaklik">Yatırımcılar</a>
+        </nav>
+        <div class="header-actions">
+          <a class="btn purple compact" href="#uygulama">Uygulamaya geç</a
+          ><button
+            class="menu iconbtn"
+            aria-label="Menüyü aç"
+            aria-controls="nav"
+            aria-expanded="false"
+          >
+            <svg aria-hidden="true"><use href="#menu" /></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+    <main id="main">
+      <section class="opening" aria-labelledby="hero-title">
+        <div class="wrap opening-grid">
+          <div class="opening-copy">
+            <p class="eyebrow">
+              <span aria-hidden="true">✦</span> 3–10 yaş için kişisel masallar
+            </p>
+            <h1 id="hero-title">Bir sayfa daha<br /><em>okuyalım mı?</em></h1>
+            <p class="lead">
+              Kahramanı çocuğunuz olan bir masal seçin. Bugün bir kelime
+              keşfedin, yarın kaldığınız sayfaya dönün. MagicPaper, birlikte
+              okumaya her akşam küçük bir yer açar.
+            </p>
+            <div class="actions">
+              <a class="btn purple" href="#uygulama"
+                ><svg><use href="#book" /></svg>MagicPaper’ı aç</a
+              ><a class="btn quiet" href="#deneyin">Bir sayfa deneyin</a>
+            </div>
+            <p class="hero-foot">Her akşam bir masal ücretsiz.</p>
+          </div>
+          <figure class="hero-art">
+            <img
+              class="family-art"
+              src="masal-assets/family-reading.webp"
+              width="1500"
+              height="1000"
+              alt="Bir anne ve çocuğu ağacın altında kitabı birlikte okurken Ragi onlara eşlik ediyor."
+              fetchpriority="high"
+            />
+            <div class="fireflies" aria-hidden="true"></div>
+            <button
+              id="motion"
+              class="motion"
+              aria-label="Animasyonları duraklat"
+              aria-pressed="false"
+            >
+              <svg><use href="#soundoff" /></svg>
+            </button>
+          </figure>
+        </div>
+      </section>
+      <section id="deneyin" class="discovery">
+        <div class="wrap">
+          <div class="sectionhead">
+            <div>
+              <p class="eyebrow"><span>✦</span> Masalın içinden</p>
+              <h2>Bir sayfa, bir keşif.</h2>
+            </div>
+            <p>
+              Çocuğunuzun merakını ne uyandırır? Bir sahne seçin. Altı çizili
+              kelimeye dokunun, sonra hikâyeyi evinize taşıyın.
+            </p>
+          </div>
+          <div
+            class="scene-tabs"
+            role="group"
+            aria-label="Bir keşif sahnesi seçin"
+          >
+            <button data-discovery="clock" aria-pressed="true">
+              <svg><use href="#moon" /></svg>Bir sesin peşinde</button
+            ><button data-discovery="snow" aria-pressed="false">
+              <svg><use href="#spark" /></svg>Kar nereye gitti?</button
+            ><button data-discovery="light" aria-pressed="false">
+              <svg><use href="#compass" /></svg>Işığın sırrı
+            </button>
+          </div>
+          <div class="spread" id="spread">
+            <figure class="leaf-art">
+              <img
+                id="discovery-image"
+                src="masal-assets/saatin-icindeki-ninni-2.webp"
+                width="900"
+                height="600"
+                alt="Minik ile Mısra eski saatin dişli çarklarını dinliyor."
+                loading="lazy"
+              />
+            </figure>
+            <article class="leaf-text">
+              <p class="book-credit" id="sample-credit">
+                Saatin İçindeki Ninni · Sayfa 2
+              </p>
+              <blockquote id="sample-excerpt">
+                İki kardeş kulaklarını dikti. Arkalarında küçük pirinç
+                <button
+                  class="word"
+                  aria-expanded="false"
+                  aria-controls="word-detail"
+                >
+                  çarklar
+                </button>
+                yavaş yavaş dönüyordu.
+              </blockquote>
+              <p id="word-detail" class="word-note" hidden></p>
+              <div class="family-prompt">
+                <h3>Birlikte deneyin</h3>
+                <p id="sample-prompt">
+                  Gözlerinizi kapatıp odadaki en hafif sesi dinleyin. O sesi
+                  yalnızca ağzınızla nasıl taklit edersiniz?
+                </p>
+              </div>
+              <button class="text-action" id="sample-book">
+                Kitabın tamamını oku
+              </button>
+            </article>
+          </div>
+        </div>
+      </section>
+      <section id="rituel" class="ritual">
+        <div class="wrap ritual-grid">
+          <div class="ritual-intro">
+            <p class="eyebrow"><span>✦</span> Ailede okuma alışkanlığı</p>
+            <h2>Bu akşam bir seçim.<br />Yarın bir devam.</h2>
+            <p>
+              Birlikte okumayı günün tanıdık bir anına bağlayın. Kitabı
+              çocuğunuz seçsin, sayfayı ne zaman çevireceğinize birlikte karar
+              verin.
+            </p>
+            <div
+              class="ritual-steps"
+              role="group"
+              aria-label="Okuma adımları ve uygulama ekranları"
+            >
+              <button data-step="tales" aria-pressed="true">
+                <span class="step-icon"
+                  ><svg><use href="#compass" /></svg></span
+                ><span
+                  ><strong>Kitabı o seçsin.</strong
+                  ><small
+                    >Kapaklara birlikte bakın. “Bu akşam hangisini
+                    açalım?”</small
+                  ></span
+                >
+              </button>
+              <button data-step="library" aria-pressed="false">
+                <span class="step-icon"
+                  ><svg><use href="#book" /></svg></span
+                ><span
+                  ><strong>Ayracı birlikte koyun.</strong
+                  ><small
+                    >Burada dururken sorun. “Sence sonra ne olacak?”</small
+                  ></span
+                >
+              </button>
+              <button data-step="home" aria-pressed="false">
+                <span class="step-icon"
+                  ><svg><use href="#moon" /></svg></span
+                ><span
+                  ><strong>Ertesi akşam geri dönün.</strong
+                  ><small
+                    >Kaldığınız sayfayı açıp dünkü tahmini hatırlayın.</small
+                  ></span
+                >
+              </button>
+            </div>
+          </div>
+          <figure class="screen-stage">
+            <div class="screen-ring"></div>
+            <span class="stage-star" aria-hidden="true">✧</span>
+            <div class="handset">
+              <img
+                id="screen-image"
+                src="masal-assets/screen-tales.webp"
+                alt="MagicPaper Masallar ekranında kitap kapakları ve masal rafları."
+                width="440"
+                height="956"
+                loading="lazy"
+              />
+            </div>
+            <figcaption id="screen-caption" aria-live="polite">
+              MagicPaper’da Masallar
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+      <section class="personal">
+        <div class="wrap personal-grid">
+          <div class="personal-art">
+            <img
+              src="masal-assets/ragi.webp"
+              alt="Ragi açık kitabıyla masal okumaya hazır."
+              width="340"
+              height="400"
+              loading="lazy"
+            />
+          </div>
+          <div>
+            <p class="eyebrow"><span>✦</span> Kendi hikâyesinin kahramanı</p>
+            <h2>“Kitapta benim adım var!”</h2>
+            <p>
+              Ragi ile bir dünya seçin. Çocuğunuzun takma adı ve seçtiği
+              arkadaş, üç sayfalık örnek masalın içinde yerini alsın.
+            </p>
+            <div class="mode-picks">
+              <button class="btn mode" data-mode="adventure">
+                <svg><use href="#compass" /></svg>Macera</button
+              ><button class="btn mode" data-mode="learning">
+                <svg><use href="#leaf" /></svg>Keşif</button
+              ><button class="btn mode" data-mode="bedtime">
+                <svg><use href="#moon" /></svg>Uyku öncesi
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="kitaplik" class="bookcase">
+        <div class="wrap">
+          <div class="sectionhead">
+            <div>
+              <p class="eyebrow"><span>✦</span> MagicPaper Originals</p>
+              <h2>Rafınızdan bir masal.</h2>
+            </div>
+            <p>
+              Minik ile bir ninni yazın, Tozkar’la kar tanesini inceleyin.
+              Kapaklardan birine dokunup kitabı baştan sona okuyabilirsiniz.
+            </p>
+          </div>
+          <div class="shelf" id="shelf"></div>
+        </div>
+      </section>
+      <section id="uygulama" class="download">
+        <div class="wrap download-grid">
+          <div>
+            <p class="eyebrow pale"><span>✦</span> iPhone ve iPad için</p>
+            <h2>Bu akşam kitabı<br />birlikte açın.</h2>
+            <p>
+              MagicPaper yüklüyse akşamın masalına buradan geçin. İlk kez
+              kullanacaksanız ekibimizden erişim bilgisi isteyebilirsiniz.
+            </p>
+            <div class="actions">
+              <a class="btn cream" href="magicpaper://tonight"
+                ><svg><use href="#book" /></svg>Uygulamayı aç</a
+              ><a
+                class="btn ghost"
+                href="mailto:support@magicpaperkids.com?subject=MagicPaper%20iOS%20eri%C5%9Fim%20bilgisi"
+                >Erişim bilgisi iste</a
+              >
+            </div>
+          </div>
+          <figure class="qr">
+            <img
+              src="masal-assets/app-code.webp"
+              alt="Yüklü MagicPaper uygulamasını açan QR kod"
+              width="145"
+              height="145"
+            />
+            <figcaption>iPhone ile okutun</figcaption>
+          </figure>
+        </div>
+      </section>
+      <section id="ortaklik" class="partnership">
+        <div class="wrap partner-grid">
+          <div>
+            <p class="eyebrow">
+              <span>✦</span> Yatırımcılar ve yayıncılar için
+            </p>
+            <h2>Birlikte büyüyen<br />bir çocuk kitaplığı.</h2>
+            <a
+              class="text-action"
+              href="mailto:support@magicpaperkids.com?subject=MagicPaper%20yat%C4%B1r%C4%B1m%20ve%20yay%C4%B1n%20ortakl%C4%B1%C4%9F%C4%B1"
+              >Ekiple görüşün</a
+            >
+          </div>
+          <div class="partner-details">
+            <details open>
+              <summary>Kişisel masallar nasıl yazılıyor?</summary>
+              <p>
+                Cihazdaki hikâye motoru yaş aralığını, masal dünyasını ve
+                arkadaş seçimini bir araya getirir. Çocuğun kendi masalları
+                klasikler ve Originals kitaplarıyla aynı kitaplıkta buluşur.
+              </p>
+            </details>
+            <details>
+              <summary>Aileler hangi içeriklere erişebilir?</summary>
+              <p>
+                Her akşam bir masal ücretsizdir. MagicPaper Premium ile aileler
+                gün içinde ek masallar yazabilir ve kitaplığın tamamını
+                açabilir.
+              </p>
+            </details>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="wrap foot">
+        <a class="brand" href="#main">MagicPaper</a
+        ><a href="mailto:support@magicpaperkids.com"
+          >support@magicpaperkids.com</a
+        >
+      </div>
+    </footer>
+    <dialog id="reader" aria-labelledby="dialog-title">
+      <div class="dialog-bar">
+        <span class="dialog-brand"
+          ><svg><use href="#book" /></svg> MagicPaper</span
+        ><button class="iconbtn" id="exit" aria-label="Pencereyi kapat">
+          <svg><use href="#close" /></svg>
+        </button>
+      </div>
+      <div id="panel"></div>
+    </dialog>
+    <!-- INLINE_SCRIPTS -->
+  </body>
+</html>

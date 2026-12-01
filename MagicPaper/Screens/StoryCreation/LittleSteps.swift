@@ -43,6 +43,7 @@ struct LittleChoiceTile: View {
                     .fixedSize(horizontal: false, vertical: true)
                 if let note {
                     Text(note).mpText(.footnote).foregroundStyle(MPColor.actionPrimary)
+                        .multilineTextAlignment(.center)
                 }
             }
             .padding(MPSpacing.md)
@@ -79,9 +80,10 @@ struct LittleModeStep: View {
                     ForEach(StoryCreationSteps.shownModes(modes, emphasized: emphasized), id: \.self) { mode in
                         LittleChoiceTile(
                             title: mode.title, systemImage: mode.symbol, tone: mode.tone,
-                            note: mode == emphasized ? "Bu akşam" : nil,
+                            note: mode == emphasized ? "Bu akşam · \(mode.promise)" : mode.promise,
                             accessibilityLabel: mode == emphasized
-                                ? "\(mode.title), bu akşam için önerilen" : mode.title
+                                ? "\(mode.title), bu akşam için önerilen. \(mode.promise)"
+                                : "\(mode.title). \(mode.promise)"
                         ) {
                             MPHaptics.selection()
                             onChoose(mode)

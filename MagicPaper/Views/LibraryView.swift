@@ -49,7 +49,6 @@ struct LibraryView: View {
                     // arama ve süzgeç Kitaplarım'ın başlığında.
                     greeting
                         .homeEntrance(1)
-                    if isBrowsing { highlights }
                     shelf
                 }
             }
@@ -76,7 +75,7 @@ struct LibraryView: View {
     // MARK: - Üst bölüm
 
     private var titleBar: some View {
-        MPKidTabHeader(title: "Kitaplık") {
+        MPKidTabHeader(title: "Kitaplık", eyebrow: "Sizin masallarınız ve okuduklarınız") {
             if !model.isEmpty, LibraryShelfModel.showsFinding(itemCount: model.items.count) { searchButton }
         }
         .padding(.top, MPSpacing.lg)
@@ -138,8 +137,8 @@ struct LibraryView: View {
     /// Yalnızca süzgeçsiz, aramasız görünümde: yarım kalan kitap ve açık seri.
     @ViewBuilder
     private var highlights: some View {
-        // "Kaldığın yerden"in tek evi: yarım kitaplar tek rafta, en çok altı.
-        let continuing = model.continueItems(limit: 6)
+        // Yarım kitaplar doğrudan kaldıkları sayfayı açar.
+        let continuing = model.continueItems(limit: model.items.count)
         if !continuing.isEmpty {
             VStack(alignment: .leading, spacing: MPSpacing.md) {
                 MPSectionHeader(title: "Yarım kalanlar")
@@ -172,13 +171,33 @@ struct LibraryView: View {
             if items.isEmpty {
                 noMatch
             } else {
-                LibraryCoverGrid(items: items, pageWidth: width,
-                                 wide: true,
-                                 open: { open($0) }, menu: { quickActions($0) },
-                                 tone: shelfTone)
+                if isBrowsing {
+                    bookSection("Yazdığımız masallar", items: items.filter {
+                        $0.kind == .story && $0.progress == 0 && !$0.isPartlyRead
+                    })
+                    highlights
+                    bookSection("Bitirdiğimiz kitaplar", items: items.filter { $0.progress >= 1 })
+                    bookSection("Okumayı bekleyen kitaplar", items: items.filter {
+                        $0.kind == .classic && $0.progress == 0
+                    })
+                } else {
+                    bookGrid(items)
+                }
             }
         }
         .homeEntrance(5)
+    }
+
+    @ViewBuilder
+    private func bookSection(_ title: String, items: [LibraryItem]) -> some View {
+        if !items.isEmpty {
+            HomeSection(title: title) { bookGrid(items) }
+        }
+    }
+
+    private func bookGrid(_ items: [LibraryItem]) -> some View {
+        LibraryCoverGrid(items: items, pageWidth: width, wide: true,
+                         open: { open($0) }, menu: { quickActions($0) }, tone: shelfTone)
     }
 
     /// Büyüteç: arama kutusunu açar ya da kapatıp aramayı temizler.
@@ -226,7 +245,7 @@ struct LibraryView: View {
     private var emptyLibrary: some View {
         VStack(spacing: MPSpacing.lg) {
             MPStateView(mascot: .reading, tone: .lav, title: "Kitaplığın henüz boş",
-                        message: "İlk masalını yaz ya da Masallar'dan bir klasik aç. Okuduğun masallar burada durur.") {
+                        message: "İlk masalını yaz. Okuduğun masallar burada birikir; klasikler Masallar sekmesinde.") {
                 MPButton(title: "İlk masalını yaz", systemImage: "wand.and.sparkles") {
                     app.startStoryCreation()
                 }

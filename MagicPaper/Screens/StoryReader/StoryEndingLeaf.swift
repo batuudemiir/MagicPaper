@@ -153,9 +153,12 @@ struct StoryEndingLeaf: View {
             }
     }
 
-    private var question: String? { StoryTalkPrompts.questions(for: story).first }
+    private var question: String? {
+        guard settings.talkPrompts else { return nil }
+        return StoryTalkPrompts.questions(for: story).first
+    }
 
-    /// Sıra: 1 Ragi ve başlık, sonra her kazanılan, en son Ragi'nin sorusu.
+    /// Sıra: Ragi ve başlık, sonra her kazanılan.
     /// Rozet anı az önce titreşimi ve sesi verdiyse burada tekrar verilmez:
     /// eylem başına bir titreşim.
     private func celebrate(fanfare: Bool = true) async {
@@ -223,6 +226,15 @@ struct StoryEndingLeaf: View {
 
             // Faz 21: masalın tek gerçek bilgisi, yalnızca gündüz.
             if let fact = story.fact { factLeaf(fact) }
+
+            if let question, revealed > 0 {
+                VStack(spacing: MPSpacing.xs) {
+                    Text("Birlikte konuşalım").mpText(.cardTitle).foregroundStyle(theme.foreground)
+                    Text(question).mpText(.body).foregroundStyle(theme.muted)
+                }
+                .multilineTextAlignment(.center)
+                .accessibilityElement(children: .combine)
+            }
 
             if StoryColophon.hasDedication(story) { colophon }
 
@@ -441,7 +453,7 @@ struct StoryEndingLeaf: View {
     /// Kitabın son sayfasındaki künye: "MagicPaper Kitaplığı · İrem'in 12. masalı".
     private var colophon: some View {
         let ordinal = StoryColophon.ordinal(of: story, among: StoryGenerationManager.shared.stories)
-        return Text(StoryColophon.colophon(childName: story.childName, ordinal: ordinal))
+        return Text(StoryColophon.colophon(childName: story.childName, ordinal: ordinal, language: story.language))
             .font(MP.F.labelSM(.semibold))
             .foregroundStyle(onSky.muted)
             .multilineTextAlignment(.center)

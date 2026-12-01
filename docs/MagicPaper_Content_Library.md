@@ -468,6 +468,7 @@ Onaylı pilot: bantta iki continuation, mekanizmaları isimler silinince de ayr�
 - Yol arkadaşı tanıdık bir dosttur: tanıştırılmaz, bakıma muhtaç olan o değil. Satırlarda `castRoles` yok.
 - Açılış `revisit`: çocuk tanıdık yere döner. Aile satırında ilk cümle çocuğun adını söyler. Aile karakteri her bölümde vardır: "yeni misafir", "tanışmayı merak ediyordu" gibi ilk karşılaşma dili yazılmaz.
 - Hatıra `{{keepsake.name}}` hatırlanan bir şeydir, sahip olunan değil ("İkisi küçük yuvayı hatırladı"). Cümle başına konmaz (küçük harfle başlar).
+- `series.plotThreads` aynı mekân, mod ve yaş bandına uyan serilere kısa bir soru ve karşılığını bağlar. 5–6 gece bahçesi macerasında üçüncü bölümde görülen iz dördüncü bölümde açıklanır. Satırlar kapanıştan önce gelir. Plan satırların katalog kimliğini taşır, eski planlar alanı boş çözer.
 - Son sayfa (`warm_close`) sakin kapanır: `?`, "yarın", "acaba", "birden", "sonra ne olacak" yok. Doğrulayıcı (`check_series_lines`) ve motor ikisi de denetler.
 - 3-4'te bakım satırları bulunan şeyi adlandırmaz ("küçük şey"), çünkü yuva, fide ve ses aynı cümleye oturmalı; açılış satırları adlandırır.
 - Her bölüm önceki bölümlerin satırlarından kaçınır; bu yüzden her beat için en az 4, aile anında ilişki türü başına en az 4 satır gerekir (4 bölüm).
@@ -514,7 +515,9 @@ Resimli masallar canlı olmadığı için yalnızca **metin hali** onaylandı.
 ## 15. Hatırlama satırları (E3, 15 Kasım 2026)
 
 Yol arkadaşı ya da yer çocuğun daha önceki bir masalından tanıdıksa ilk sayfanın sonuna ayrı paragraf olarak tek bir
-cümle eklenir. Cümleyi motor yazar (`Offline/RecallLines.swift`), içerik bağlandıktan sonra; seri bölümünde yazılmaz.
+cümle eklenir. Cümleyi motor içerik bağlandıktan sonra yazar (`Offline/RecallLines.swift`).
+Yeni seri planlarında önceki devam bölümünün keşfi plan kimliğiyle taşınır. İlk devam bölümü serinin
+başlangıç nesnesini mevcut `keepsake.name` alanıyla hatırlar; eski seri planları mevcut metinlerini kullanır.
 Satırlar ayrı bir kütüphane belgesinde: `Resources/blueprints/recall_lines_v1.json` (`ContentCatalog.recallLines`).
 Bu belgeyi taşımayan eski bir paket hatırlama yazmaz; masal aynı kalır.
 
@@ -526,14 +529,15 @@ Bu belgeyi taşımayan eski bir paket hatırlama yazmaz; masal aynı kalır.
 ```
 
 - `tier`: `metOnce` (yol arkadaşı 1 masalda), `friends` (2-3), `oldFriends` (4 ve üstü), `placeAgain` (yol arkadaşı
-  yeni, yer tanıdık). Yol arkadaşı yere göre önce gelir.
+  yeni, yer tanıdık) ve `discoveryAgain` (aynı yer ve arkadaşla bitirilen önceki masaldaki keşif).
+  Katalogda yer alan ve güvenlik seçimine uyan geçmiş keşif önce gelir; ardından yol arkadaşı ve yer değerlendirilir.
 - `firstMet` (isteğe bağlı, yalnızca yol arkadaşı kademelerinde): `here` aynı yerde tanıştılar, `elsewhere` başka
   yerde (o zaman `{{recall.place.name}}` zorunlu ve yalnızca orada). Yoksa satır nerede tanıştıklarını söylemez ve iki
   durumda da kullanılır.
 - `ageBand` (isteğe bağlı): kendi satırı olan bant yalnızca onları kullanır (bugün 3-4, daha kısa ve somut), öbür
   bantlar bantsız satırları.
 - Slotlar: `child.name`, `companion.name`, `companion.type`, `setting.name`, `recall.place.name`; ekler bilinen
-  sözdizimiyle (`{{setting.name}}'da`). Ekle biten bir satır `isClean` kapısından geçmezse hatırlama düşer, masal düşmez.
+  sözdizimiyle (`{{setting.name}}'da`). `recall.discovery.name` yalnızca `discoveryAgain` satırlarında kullanılır. Ekle biten bir satır `isClean` kapısından geçmezse hatırlama düşer, masal düşmez.
 - Seçim seed'le deterministik; çocuğun son masallarında geçen satır (aynı soğuma penceresi) başka biri varken
   seçilmez. Satırın kimliği ilk sayfanın `variantIDs`'ine girer: soğur ve parmak izine yalnızca satır varken girer.
 - Seyreklik uygulamada: çocuğun en yeni iki masalından birinde hatırlama varsa (`origin.recalled`) bu masalda yok.

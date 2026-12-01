@@ -30,10 +30,13 @@ final class OfflineStoryService {
         /// A story was built, but its text has holes — a slot left unfilled or
         /// a suffix the renderer did not know — so it is not shown to a child.
         case defectiveDraft(detail: String)
+        case unsupportedStoryLanguage
 
         /// What to log.
         var detail: String {
             switch self {
+            case .unsupportedStoryLanguage:
+                return "Requested story language is unavailable"
             case .contentUnavailable(let detail),
                  .noStoryForChoices(let detail),
                  .defectiveDraft(let detail):
@@ -394,6 +397,7 @@ final class OfflineStoryService {
         interests: [String] = [],
         recent: [StoryOrigin] = [],
         usage: [StoryUsage] = [],
+        readingInterests: Set<String> = [],
         recentTitles: Set<String> = [],
         recall: RecallHistory? = nil,
         occasion: OccasionRequest? = nil
@@ -427,6 +431,12 @@ final class OfflineStoryService {
                     variantIDs: lines)
             }
         let learned = UsageLearner.profile(from: usage, catalog: catalog)
+        let completed = usage.filter { $0.completions > 0 }.map(\.blueprintID)
+        let linkedInterests = ChildInterests.offered(Array(readingInterests), from: interestChoices())
+        let recentDrafts = (seed == nil ? recent : []).prefix(SelectionScoring.historyWindow).filter {
+            $0.seriesEpisode == nil && $0.familyCharacterID == family?.id.uuidString
+                && $0.occasionID == occasion?.kind.rawValue && $0.variantIDs?.isEmpty == false
+        }
         let seeds = seed.map { [$0] }
             ?? (0..<Self.cleanDraftAttempts).map { _ in UUID().uuidString }
 
@@ -442,6 +452,8 @@ final class OfflineStoryService {
                 subOption: subOption,
                 family: familyCast,
                 interests: wanted,
+                readingInterests: Set(linkedInterests.map { InterestTag($0) }),
+                completedBlueprints: completed,
                 recent: Array(history),
                 usage: learned,
                 safety: currentSafety,
@@ -453,6 +465,10 @@ final class OfflineStoryService {
             do {
                 composed = try composer.compose(catalog: catalog, intent: intent)
             } catch let error as OfflineSelectionError {
+                if case .draftQuality = error {
+                    defects.append(error.explanation)
+                    continue
+                }
                 // The full account goes to the log; the caller shows one sentence.
                 throw Failure.noStoryForChoices(detail: error.explanation)
             } catch {
@@ -461,20 +477,52 @@ final class OfflineStoryService {
 
             // The gate between the engine and a child. Nothing that failed
             // `isClean` is returned, whatever else is true of it.
-            if composed.isClean {
-                return (composed, seed, catalog.version, resolved.contentSource)
+            guard composed.isClean else {
+                defects.append(Self.defectReport(composed))
+                continue
             }
-            defects.append(Self.defectReport(composed))
+            let lines = composed.pages.flatMap { $0.variantIDs.map(\.rawValue) }
+            if recentDrafts.contains(where: { origin in
+                origin.blueprintID == composed.blueprintID.rawValue
+                    && origin.settingID == composed.content.setting.id.rawValue
+                    && origin.companionID == composed.content.companion.id.rawValue
+                    && origin.discoveryID == composed.content.discovery.id.rawValue
+                    && origin.variantIDs == lines
+            }) {
+                defects.append("Yakın geçmişte aynı anlatım kullanıldı")
+                continue
+            }
+            return (composed, seed, catalog.version, resolved.contentSource)
         }
         throw Failure.defectiveDraft(detail: defects.joined(separator: " | "))
     }
 
-    /// Builds a story from a `StoryContext` (E2). The same book as the
-    /// field-by-field `compose` with the same inputs; that call is what runs.
+    /// Validates the request before opening the catalog or composing any text.
     func compose(
         _ context: StoryContext, seed: String? = nil
-    ) throws -> (story: ComposedStory, seed: String, catalogVersion: String, contentSource: ContentSourceMetadata) {
-        try compose(
+    ) throws -> (story: ComposedStory, seed: String, catalogVersion: String,
+                 contentSource: ContentSourceMetadata, language: StoryLanguage) {
+        #if DEBUG
+        if ProcessInfo.processInfo.arguments.contains("-MP_EnglishStoryPilot"),
+           context.preferredStoryLanguageTag.map({
+               Locale(identifier: $0).language.languageCode?.identifier == StoryLanguage.english.rawValue
+           }) ?? true,
+           (5...6).contains(context.age), context.mode == .adventure,
+           context.companionID == EnglishStoryPilot.companionID.rawValue,
+           context.storyIdeaID == nil, context.subOption == nil,
+           context.family == nil, context.occasion == nil {
+            let resolved = try source()
+            let catalog = resolved.result.catalog
+            let draft = try EnglishStoryPilot.compose(
+                catalog: catalog, childName: context.childName, seed: seed ?? UUID().uuidString)
+            return (draft, draft.seed, catalog.version, resolved.contentSource, .english)
+        }
+        #endif
+        if let tag = context.preferredStoryLanguageTag,
+           Locale(identifier: tag).language.languageCode?.identifier != StoryLanguage.turkish.rawValue {
+            throw Failure.unsupportedStoryLanguage
+        }
+        let result = try compose(
             childName: context.childName,
             ideaID: context.storyIdeaID,
             companionID: context.companionID,
@@ -486,10 +534,12 @@ final class OfflineStoryService {
             interests: context.interests,
             recent: context.recent,
             usage: context.usage,
+            readingInterests: context.readingInterests,
             recentTitles: context.recentTitles,
             recall: context.recall,
             occasion: context.occasion
         )
+        return (result.story, result.seed, result.catalogVersion, result.contentSource, .turkish)
     }
 
     // MARK: - Series (FAZ 13)

@@ -27,7 +27,7 @@ struct StickerView: View {
     @ViewBuilder
     private var face: some View {
         switch sticker.art {
-        case .title(_, let tone, let modeSymbol, let worldSymbol):
+        case .title(_, let tone, let modeSymbol, let worldSymbol, _):
             ZStack {
                 tone.soft
                 MPIcon(modeSymbol ?? worldSymbol, size: size * 0.38, weight: .semibold)
@@ -103,7 +103,8 @@ struct StickerAlbumView: View {
             StickerSheet(sticker: sticker,
                          colophon: story.map {
                              StoryColophon.colophon(childName: $0.childName,
-                                                    ordinal: StoryColophon.ordinal(of: $0, among: storyManager.stories))
+                                                    ordinal: StoryColophon.ordinal(of: $0, among: storyManager.stories),
+                                                    language: $0.language)
                          },
                          onOpen: story.map { story in { pendingRead = story; opened = nil } },
                          onClose: { opened = nil })

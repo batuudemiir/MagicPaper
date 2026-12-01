@@ -105,21 +105,27 @@ struct StoryUsageStore: Sendable {
 
     /// What the engine learns from: the child's latest stories that were read,
     /// as ids and outcomes. Stories without an origin say nothing.
-    func usage(of stories: [Story], for childID: UUID) -> [StoryUsage] {
+    func usage(of stories: [Story], for childID: UUID, favorites: Set<String> = []) -> [StoryUsage] {
         let stats = stats(for: childID)
-        guard !stats.isEmpty else { return [] }
         return stories
-            .sorted { $0.createdAt > $1.createdAt }
-            .prefix(Self.learningWindow)
-            .compactMap { story in
-                guard let origin = story.origin, let read = stats[story.id], read.sessions > 0 else { return nil }
+            .sorted { ($0.lastReadAt ?? $0.createdAt) > ($1.lastReadAt ?? $1.createdAt) }
+            .lazy
+            .compactMap { story -> StoryUsage? in
+                guard let origin = story.origin else { return nil }
+                let read = stats[story.id]
+                let favorite = favorites.contains(story.id.uuidString)
+                let completions = max(read?.completions ?? 0, story.isFinished ? 1 : 0)
+                guard favorite || completions > 0 || (read?.sessions ?? 0) > 0 else { return nil }
                 return StoryUsage(
                     blueprintID: ContentID(origin.blueprintID),
                     companionID: ContentID(origin.companionID),
                     mode: origin.mode,
-                    completions: read.completions,
-                    abandoned: read.abandoned(pageCount: story.pages.count))
+                    completions: completions,
+                    abandoned: read?.abandoned(pageCount: story.pages.count) ?? false,
+                    isFavorite: favorite)
             }
+            .prefix(Self.learningWindow)
+            .map { $0 }
     }
 
     /// When a profile is deleted.

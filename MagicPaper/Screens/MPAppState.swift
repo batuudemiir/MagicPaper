@@ -119,7 +119,12 @@ final class MPAppState: ObservableObject {
     /// "Bu akşamın masalı" (`MPTonight`): Ana sayfa kartının düğmesi, widget
     /// ve Siri (FAZ 19). Dışarıdan gelindiğinde (widget, Siri) "bugün
     /// okudun" durumu yeni masal akışını açmaz, Ana sayfada kalır.
-    func openTonight(fromSurface: Bool = false, now: Date = Date()) {
+    func openTonight(fromSurface: Bool = false, now: Date = Date(),
+                     matching link: MPSurfaceLink? = nil) {
+        if let link {
+            openSurfaceBook(link)
+            return
+        }
         let resolved = MPTonightSource.current()
         switch resolved.tonight(at: now) {
         case .bedtime:
@@ -127,10 +132,36 @@ final class MPAppState: ObservableObject {
             // seçeneklerden biri ("Uyku modunda dinle"). Widget ve Siri'nin
             // uyku bağlantısı doğrudan `openSleepMode()`'a gider.
             showBedtimeSheet = true
-        case .resume:
-            if let story = resolved.resumeStory { read(story) }
-        case .unread:
-            if let daily = resolved.daily { readOriginal(daily) }
+        case .resume(let book):
+            switch book.source {
+            case .catalog:
+                if let tale = ClassicsLibrary.shared.tale(book.storyID) { readClassic(tale) }
+            case .original:
+                if let daily = DailyStoryManager.shared.dailyStories.first(where: { $0.id == book.storyID }) {
+                    readOriginal(daily)
+                }
+            case nil:
+                if let story = resolved.resumeStory {
+                    read(story)
+                    if story.lastReadPage == nil { readerStartPage = 0 }
+                }
+            }
+        case .unread(let recommendation), .reread(let recommendation):
+            guard let id = recommendation.storyID else {
+                if let daily = resolved.daily { readOriginal(daily) }
+                return
+            }
+            switch recommendation.source {
+            case .catalog:
+                if let tale = ClassicsLibrary.shared.tale(id) { readClassic(tale) }
+            case .original:
+                if let daily = DailyStoryManager.shared.dailyStories.first(where: { $0.id == id })
+                    ?? resolved.daily.flatMap({ $0.id == id ? $0 : nil }) { readOriginal(daily) }
+            case nil:
+                if let story = MPTonightSource.visibleStories().first(where: { $0.id == id }) {
+                    read(story, fromStart: recommendation.isReread == true)
+                }
+            }
         case .readToday:
             guard !fromSurface else { return }
             // Bugün okundu: kart her zaman kitaplığa çağırır (24 Kasım 2026,
@@ -149,6 +180,31 @@ final class MPAppState: ObservableObject {
     /// Aynı soru, `MPAppState` örneği olmadan (`HomeFeedStore`).
     static var canWriteNewStoryToday: Bool {
         LiveEntitlementService.shared.evaluate(.unlimitedTextStories, usage: .plain).isAllowed
+    }
+
+    private func openSurfaceBook(_ link: MPSurfaceLink) {
+        guard let child = ProfileManager.shared.currentProfile else { return }
+        let classics = ClassicsLibrary.shared
+        switch link {
+        case .resumeBook(let id, .catalog), .recommendedBook(let id, .catalog):
+            if case .resumeBook = link, classics.progress.entry(id)?.wasOpened != true { return }
+            guard let tale = classics.tale(id), classics.canRecommend(tale) else { return }
+            readClassic(tale)
+        case .resumeBook(let id, .original), .recommendedBook(let id, .original):
+            if case .resumeBook = link, classics.progress.entry(id)?.wasOpened != true { return }
+            guard let daily = DailyStoryManager.shared.dailyStories.first(where: { $0.id == id }),
+                  classics.canRecommend(daily) else { return }
+            readOriginal(daily)
+        case .resumeBook(let id, nil), .recommendedBook(let id, nil):
+            guard let story = MPTonightSource.visibleStories().first(where: {
+                $0.id == id && $0.isReadable && !$0.pages.isEmpty
+            }) else { return }
+            if story.childProfileID == nil,
+               !story.isSolelyOwned(by: child, among: ProfileManager.shared.profiles) { return }
+            read(story, fromStart: story.isFinished)
+        case .tonight, .series, .sleep:
+            break
+        }
     }
 
     /// 26 · Uyku modu: çocuğun son uyku masalı, yoksa günün masalı; ikisi de
@@ -181,6 +237,8 @@ final class MPAppState: ObservableObject {
         switch link {
         case .tonight:
             openTonight(fromSurface: true)
+        case .resumeBook, .recommendedBook:
+            openTonight(fromSurface: true, matching: link)
         case .sleep:
             // Uyku modu v2'de; eski widget ve kısayol dokunuşları boşa düşmez.
             if MPFeatures.sleepMode { openSleepMode() } else { openTonight(fromSurface: true) }

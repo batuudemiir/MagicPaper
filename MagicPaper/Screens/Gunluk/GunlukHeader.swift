@@ -103,7 +103,7 @@ struct GunlukHeaderCarousel: View {
                 .accessibilityLabel("\(slide.eyebrow): \(slide.tale.title). \(slide.tale.fullMeta)")
                 .accessibilityHint("Masalın sayfasını açar")
 
-                MPButton(title: slide.kind == .resume ? "Devam et" : "Oku",
+                MPButton(title: slide.actionTitle,
                          systemImage: slide.kind == .resume ? "play.fill" : "book",
                          kind: .secondary, size: .small) { onRead(slide.tale) }
                     .accessibilityHint("\(slide.tale.title) masalını okuyucuda açar")

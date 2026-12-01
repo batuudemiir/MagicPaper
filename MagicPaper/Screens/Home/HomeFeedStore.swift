@@ -58,6 +58,7 @@ final class HomeFeedStore: ObservableObject {
             StoryGenerationManager.shared.objectWillChange.map { _ in () }.eraseToAnyPublisher(),
             ProfileManager.shared.objectWillChange.map { _ in () }.eraseToAnyPublisher(),
             MPStreak.shared.objectWillChange.map { _ in () }.eraseToAnyPublisher(),
+            ClassicsLibrary.shared.objectWillChange.map { _ in () }.eraseToAnyPublisher(),
             DailyStoryManager.shared.objectWillChange.map { _ in () }.eraseToAnyPublisher(),
             SeriesManager.shared.objectWillChange.map { _ in () }.eraseToAnyPublisher(),
             LiveEntitlementService.shared.objectWillChange.map { _ in () }.eraseToAnyPublisher(),
@@ -116,15 +117,33 @@ final class HomeFeedStore: ObservableObject {
         let stories = StoryGenerationManager.shared.stories
         let resolved = MPTonightSource.current()
         let tonight = resolved.tonight(at: now)
-        let original = resolved.daily.flatMap { ClassicsLibrary.shared.original($0.id)?.cover }
+        let cover: MPBookCover.Art?
+        switch tonight {
+        case .resume(let book) where book.source == .catalog:
+            cover = ClassicsLibrary.shared.tale(book.storyID).map { .image($0.cover, focus: $0.coverFocus) }
+        case .resume(let book) where book.source == .original:
+            cover = ClassicsLibrary.shared.original(book.storyID).map { .image($0.cover.cover, focus: $0.cover.coverFocus) }
+        case .unread(let book), .reread(let book):
+            switch book.source {
+            case .catalog:
+                cover = book.storyID.flatMap(ClassicsLibrary.shared.tale).map { .image($0.cover, focus: $0.coverFocus) }
+            case .original:
+                let daily = DailyStoryManager.shared.dailyStories.first { $0.id == book.storyID }
+                let original = book.storyID.flatMap(ClassicsLibrary.shared.original)?.cover
+                cover = HomeFeed.cover(for: tonight, resume: nil, daily: daily, original: original)
+            case nil:
+                cover = MPTonightSource.visibleStories().first { $0.id == book.storyID }.map(LibraryShelfModel.coverArt)
+            }
+        default:
+            cover = HomeFeed.cover(for: tonight, resume: resolved.resumeStory, daily: resolved.daily, original: nil)
+        }
         return HomeFeed.Inputs(
             tonight: tonight,
             canWriteNewStory: MPAppState.canWriteNewStoryToday,
             stars: profile.map { MPStars.score(for: $0, stories: stories, now: now) } ?? 0,
             streak: MPStreak.shared.currentStreak,
             hasSeriesCard: profile.map { SeriesManager.shared.cardState(for: $0.id) != nil } ?? false,
-            cover: HomeFeed.cover(for: tonight, resume: resolved.resumeStory, daily: resolved.daily,
-                                  original: original),
+            cover: cover,
             stories: MPTonightSource.visibleStories().count)
     }
 

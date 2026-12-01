@@ -436,3 +436,9 @@ Future systems may include:
 Do not implement future features prematurely.
 
 Build foundations that allow them later.
+
+## Graphify
+
+For codebase questions, start with `.git/graphify-bin/graphify query "<question>"` from the MagicPaper repository root when `graphify-out/graph.json` exists. Use `path` and `explain` for focused relationship queries. Verify relevant findings in the source and use ordinary search when the graph is unavailable, stale, or lacks coverage.
+
+Use the project Graphify skill for explicit `$graphify` requests. After changing code, refresh the local graph with `.git/graphify-bin/graphify update .`. To create the graph from scratch, run `.git/graphify-bin/graphify extract . --code-only`.

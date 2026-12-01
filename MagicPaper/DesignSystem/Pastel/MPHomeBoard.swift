@@ -93,7 +93,7 @@ struct HomeTonightBoard: View {
     /// Yalnızca masal sunan durumlarda ve boyalı kapakta.
     private var paintedCover: (name: String, focus: ClassicFocus)? {
         switch state {
-        case .resume, .unread:
+        case .resume, .unread, .reread:
             if case let .image(name, focus)? = cover { return (name, focus) }
             return nil
         case .readToday, .bedtime:
@@ -146,7 +146,7 @@ struct HomeTonightBoard: View {
 
     private var mascot: Mascot {
         switch state {
-        case .resume, .unread: .reading
+        case .resume, .unread, .reread: .reading
         case .readToday: .happy
         case .bedtime: .sleepy
         }
@@ -171,6 +171,8 @@ struct HomeTonightCopy: Equatable {
             .init(eyebrow: "Kaldığın yerden", title: title, tag: meta, button: "Devam et", icon: "play.fill")
         case .unread(let title, let meta):
             .init(eyebrow: "Bu akşamın masalı", title: title, tag: meta, button: "Masalı oku", icon: "book")
+        case .reread(let title, let meta):
+            .init(eyebrow: "Sevdiğin masal", title: title, tag: meta, button: "Tekrar oku", icon: "book")
         case .readToday:
             .init(eyebrow: "Bugün okudun", title: "Yarın yeni bir masal var", tag: "Kitaplığın hazır",
                   button: "Kitaplığına bak", icon: "books.vertical")

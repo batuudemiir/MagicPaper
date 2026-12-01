@@ -134,6 +134,25 @@ final class SeriesPlannerTests: XCTestCase {
         XCTAssertEqual(again.map { $0.pages.map(\.text) }, result.episodes.map { $0.pages.map(\.text) })
     }
 
+    func testGardenAdventurePlansAndPaysOffItsOwnOpenQuestion() throws {
+        let catalog = try catalog()
+        let setting: ContentID = "setting_night_garden_001"
+        let first = try OfflineStoryComposer().compose(
+            catalog: catalog, intent: OfflineStoryIntent(
+                childName: "Yeliz", settingID: setting, seed: "garden-trail",
+                mode: .adventure, ageBand: Self.age5))
+        let result = try SeriesPlanner().plan(
+            anchor: anchor(first), mode: .adventure, band: Self.age5, family: nil, familyCharacterID: nil,
+            childName: "Yeliz", seed: "garden-trail", catalog: catalog)
+        XCTAssertEqual(result.plan.plotThreadID, "series_garden_snail_trail")
+        XCTAssertTrue(result.episodes[1].pages.dropLast().contains { $0.text.contains("gümüş gibi ince bir iz") })
+        XCTAssertTrue(result.episodes[2].pages.dropLast().contains { $0.text.contains("salyangoz") })
+        XCTAssertFalse(result.episodes[1].pages.last?.text.contains("gümüş gibi") ?? true)
+        let saved = try JSONDecoder().decode(SeriesPlan.self, from: JSONEncoder().encode(result.plan))
+        let replay = try SeriesPlanner().compose(saved, childName: "Yeliz", family: nil, catalog: catalog)
+        XCTAssertEqual(replay, result.episodes)
+    }
+
     func testDifferentStoriesContinueDifferently() throws {
         let catalog = try catalog()
         let plans = try ["s1", "s2", "s3", "s4", "s5"].map {
@@ -157,6 +176,10 @@ final class SeriesPlannerTests: XCTestCase {
                                   "the keepsake is remembered, never found again")
                 XCTAssertEqual(story.pages.count, band.pageCount)
                 XCTAssertTrue(story.isClean, "\(story.blueprintID): \(story.pages.map(\.missingSlots))")
+            }
+            XCTAssertNil(result.plan.episodes.first?.previousDiscoveryID)
+            for (previous, next) in zip(result.plan.episodes, result.plan.episodes.dropFirst()) {
+                XCTAssertEqual(next.previousDiscoveryID, previous.discoveryID)
             }
             let discoveries = result.plan.episodes.map(\.discoveryID)
             for (a, b) in zip(discoveries, discoveries.dropFirst()) {
@@ -390,6 +413,13 @@ final class SeriesPlannerTests: XCTestCase {
         ]
         let codes = BeatSequenceValidator().validate(slots).issues.map(\.code)
         XCTAssertTrue(codes.contains("revisit_out_of_place"))
+    }
+
+    func testOlderEpisodePayloadWithoutPreviousDiscoveryStillDecodes() throws {
+        let payload = Data(#"{"number":3,"blueprintID":"plot","discoveryID":"object","seed":"seed"}"#.utf8)
+        let episode = try JSONDecoder().decode(PlannedEpisode.self, from: payload)
+        XCTAssertEqual(episode.number, 3)
+        XCTAssertNil(episode.previousDiscoveryID)
     }
 
     func testAnObjectWrittenBeforeFaz13StillDecodes() throws {

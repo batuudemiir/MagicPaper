@@ -32,6 +32,8 @@ struct ContentView: View {
     @State private var firstRun: FirstRunName?
     /// İlk masal hazırsa, kapak kapandıktan sonra okunur.
     @State private var firstStory: Story?
+    @State private var savedFirstStoryForLater = false
+    @AppStorage("mp_hasOpenedStoryCreation") private var hasOpenedStoryCreation = false
 
     var body: some View {
         content
@@ -202,16 +204,25 @@ struct ContentView: View {
                 ParentalGateView(kind: app.router.gateIsRoomEntry ? .hold : .quiz,
                                  onSuccess: { app.router.gateSucceeded() }, onCancel: { app.router.showGate = false })
             }
+            .onChange(of: app.showStoryCreation) { _, isOpen in
+                if isOpen { hasOpenedStoryCreation = true }
+            }
             .fullScreenCover(item: $firstRun, onDismiss: {
                 if let story = firstStory {
                     firstStory = nil
                     app.read(story, fromStart: true)
+                } else if savedFirstStoryForLater {
+                    savedFirstStoryForLater = false
+                    app.showToast("İlk masalın Kitaplık’a kaydedildi.", symbol: "book")
                 }
             }) { run in
-                FirstRunView(childName: run.name) { story in
+                FirstRunView(childName: run.name, onFinish: { story in
                     firstStory = story
                     firstRun = nil
-                }
+                }, onSaveForLater: {
+                    savedFirstStoryForLater = true
+                    firstRun = nil
+                })
             }
             .fullScreenCover(isPresented: $app.router.showProfileAdd) {
                 ProfileCreationView(mode: .addAnother) { name in
@@ -302,16 +313,16 @@ struct ContentView: View {
             }
         )) {
             Tab("Ana sayfa", systemImage: "house", value: KidTabSlot.tab(.home)) {
-                KidTabStack(tab: .home) { HomeView() }
+                KidTabStack(router: app.router, tab: .home) { HomeView() }
             }
             Tab("Masallar", systemImage: "book", value: KidTabSlot.tab(.gunluk)) {
                 GunlukView()
             }
             Tab("Kitaplık", systemImage: "books.vertical", value: KidTabSlot.tab(.library)) {
-                KidTabStack(tab: .library) { LibraryView() }
+                KidTabStack(router: app.router, tab: .library) { LibraryView() }
             }
             Tab("Profil", systemImage: "person.crop.circle", value: KidTabSlot.tab(.corner)) {
-                KidTabStack(tab: .corner) { KidCornerView() }
+                KidTabStack(router: app.router, tab: .corner) { KidCornerView() }
             }
             // Taze çıkartma ya da yeni rozet: Profil'de bir kez sessiz nokta.
             .badge(hasCornerNews ? Text("") : nil)
@@ -334,10 +345,10 @@ struct ContentView: View {
         // yalnızca solma.
         ZStack {
             switch app.router.tab {
-            case .home:    KidTabStack(tab: .home) { HomeView() }.transition(tabTransition)
+            case .home:    KidTabStack(router: app.router, tab: .home) { HomeView() }.transition(tabTransition)
             case .gunluk:  GunlukView().transition(tabTransition)
-            case .library: KidTabStack(tab: .library) { LibraryView() }.transition(tabTransition)
-            case .corner:  KidTabStack(tab: .corner) { KidCornerView() }.transition(tabTransition)
+            case .library: KidTabStack(router: app.router, tab: .library) { LibraryView() }.transition(tabTransition)
+            case .corner:  KidTabStack(router: app.router, tab: .corner) { KidCornerView() }.transition(tabTransition)
             }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -349,7 +360,8 @@ struct ContentView: View {
                     createFromBar = true
                     app.startStoryCreation()
                 },
-                zoom: createZoom
+                zoom: createZoom,
+                showsCreateLabel: !hasOpenedStoryCreation
             )
         }
     }
@@ -364,7 +376,7 @@ struct ContentView: View {
     /// Ebeveyn odası tek sayfa (14 Kasım 2026): "Büyükler için". Güvenlik ve
     /// Ayarlar oradan itilen alt sayfalar; sekme çubuğu yok.
     private var parentRoot: some View {
-        ParentTabStack(tab: .overview) { ParentOverviewView() }
+        ParentTabStack(router: app.router, tab: .overview) { ParentOverviewView() }
     }
 
     // MARK: - Sheet'ler
@@ -400,14 +412,13 @@ struct ContentView: View {
 /// alt çubuk görünür kalır, sekme değişince yol korunur (SCREENS.md, HIG). Masallar
 /// kendi yığınını `GunlukRoute` ile kurar.
 private struct KidTabStack<Root: View>: View {
+    @ObservedObject var router: MPRouter
     let tab: MPTab
     @ViewBuilder var root: Root
 
-    @EnvironmentObject private var app: MPAppState
-
     var body: some View {
-        NavigationStack(path: Binding(get: { app.router.kidPaths[tab] ?? [] },
-                                      set: { app.router.kidPaths[tab] = $0 })) {
+        NavigationStack(path: Binding(get: { router.kidPaths[tab] ?? [] },
+                                      set: { router.kidPaths[tab] = $0 })) {
             root
                 .toolbar(.hidden, for: .navigationBar)
                 .navigationDestination(for: MPKidRoute.self) { route in
@@ -467,15 +478,14 @@ struct KidPageView: View {
 /// Ebeveyn sekmesinin yığını: alt sayfalar (`MPParentRoute`) açık olan sekmeye
 /// itilir; "Geri" `app.router.parentRoute`'u temizler.
 private struct ParentTabStack<Root: View>: View {
+    @ObservedObject var router: MPRouter
     let tab: MPParentTab
     @ViewBuilder var root: Root
 
-    @EnvironmentObject private var app: MPAppState
-
     var body: some View {
         NavigationStack(path: Binding(
-            get: { app.router.parentTab == tab ? app.router.parentPath : [] },
-            set: { if app.router.parentTab == tab { app.router.parentPath = $0 } }
+            get: { router.parentTab == tab ? router.parentPath : [] },
+            set: { if router.parentTab == tab { router.parentPath = $0 } }
         )) {
             root
                 .toolbar(.hidden, for: .navigationBar)

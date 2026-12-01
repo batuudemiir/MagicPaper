@@ -64,6 +64,9 @@ struct StorySeries: Codable, Identifiable, Equatable,
     let childName: String
     let firstStoryID: UUID
     let firstStoryTitle: String
+    // Older series predate this field and were written in Turkish.
+    private var storedLanguage: StoryLanguage?
+    var language: StoryLanguage { storedLanguage ?? .turkish }
     var plan: SeriesPlan
     var episodes: [SeriesEpisode]
     /// The first story counts as read when "Devam ettir" is pressed: the
@@ -82,7 +85,8 @@ struct StorySeries: Codable, Identifiable, Equatable,
         plan: SeriesPlan,
         episodes: [SeriesEpisode],
         firstRead: SeriesReadMark,
-        createdAt: Date
+        createdAt: Date,
+        language: StoryLanguage = .turkish
     ) {
         self.schemaVersion = Self.currentSchemaVersion
         self.id = id
@@ -90,6 +94,7 @@ struct StorySeries: Codable, Identifiable, Equatable,
         self.childName = childName
         self.firstStoryID = firstStoryID
         self.firstStoryTitle = firstStoryTitle
+        self.storedLanguage = language
         self.plan = plan
         self.episodes = episodes
         self.firstRead = firstRead

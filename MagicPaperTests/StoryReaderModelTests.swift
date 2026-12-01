@@ -124,6 +124,16 @@ final class StoryReaderModelTests: XCTestCase {
         XCTAssertEqual(m.furthestPageReached, 5, "geri sayfalamak ilerlemeyi silmez")
     }
 
+    func testRestartingAFinishedStoryDoesNotEraseCompletion() {
+        let store = SpyProgressStore()
+        let reader = StoryReaderModel(
+            story: ReaderFixtures.reader(ReaderFixtures.textStory(pages: 8)),
+            startingAt: 0, savedPage: 7, progressStore: store)
+        reader.next()
+        reader.persistProgress()
+        XCTAssertEqual(store.writeCount, 0)
+    }
+
     // 12 — kapaktan gelen okuyucu ilk sayfada başlar
     func testCoverHandoffStartsAtFirstPage() {
         let m = StoryReaderModel(

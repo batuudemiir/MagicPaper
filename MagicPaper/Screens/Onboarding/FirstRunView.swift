@@ -10,9 +10,12 @@ private let logger = Logger(subsystem: Bundle.main.bundleIdentifier ?? "com.magi
 /// kapanınca bir kez sorulur (`ReminderSheet`, `MPAppState.noteFirstFinishedStory`).
 /// İlk masal "Bana sürpriz yap" yoluyla kurulur (çocuk için mod motor seçer).
 struct FirstRunView: View {
+    static let firstStoryIDKey = "mp_firstStoryID"
+
     let childName: String
     /// Masal hazırsa okunacak masal; `nil` ise ana sayfaya dönülür.
     let onFinish: (Story?) -> Void
+    let onSaveForLater: () -> Void
 
     @ObservedObject private var settings = MPSettingsStore.shared
     @ObservedObject private var profileManager = ProfileManager.shared
@@ -33,7 +36,7 @@ struct FirstRunView: View {
                 if failed {
                     StoryCreationFailureView(onRetry: { failed = false; buildFirstStory() },
                                              onClose: { onFinish(nil) },
-                                             message: failureReason.message)
+                                             reason: failureReason)
                 } else {
                     StoryPreparationView(
                         childName: childName,
@@ -42,9 +45,9 @@ struct FirstRunView: View {
                         facts: facts,
                         childColor: profileManager.currentProfile?.mpColor,
                         onRead: { onFinish(story) },
-                        onCancel: { onFinish(nil) },
+                        onCancel: onSaveForLater,
                         title: "\(SeriesCopy.genitive(childName)) ilk masalı yazılıyor",
-                        cancelTitle: "Sonra oku")
+                        opensAutomatically: false)
                     .transition(.opacity)
                 }
             }
@@ -74,6 +77,7 @@ struct FirstRunView: View {
                     for: profile, mode: mode, strategy: .surprise,
                     storyIdeaID: nil, companionID: nil)
                 facts = .gather(story: built, profile: profile, family: nil, isFirstRun: true)
+                UserDefaults.standard.set(built.id.uuidString, forKey: Self.firstStoryIDKey)
                 story = built
             } catch {
                 // §29: the detail goes to the log, never to the parent.

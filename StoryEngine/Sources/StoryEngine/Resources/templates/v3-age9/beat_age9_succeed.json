@@ -248,7 +248,7 @@
       "id": "a9_sc_j_ah_01",
       "visual": [{"subject": "discovery", "presence": "present", "states": []}, {"subject": "companion", "presence": "present", "states": []}],
       "visualReview": "auto",
-      "text": "Soru doğru kişiye sorulunca cevap yerine oturdu. {{child.name}} ipucunu kendi gözleriyle denedi ve {{discovery.name}}'in sırrını çözdü. Sonra koşmadan, ama sevinçle, {{companion.name}}'e döndü ve anlattı. İkisi de memnundu: biri öğretmişti, öbürü öğrenmişti, ve ikisi de bunun tadını çıkardı.",
+      "text": "Bu kez {{child.name}} adımlarını ters sırayla izledi. {{discovery.name}}'i en son nereye bakarken gördüğünü hatırladı ve oraya döndü. İlk denemede atladığı noktayı bulunca {{companion.name}}'e seslendi: \"Nerede yanıldığımı gördüm. Başa dönmek yerine o adıma dönmem gerekiyormuş.\"",
       "requiredSlots": [
         "child.name",
         "companion.name",

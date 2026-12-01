@@ -54,7 +54,7 @@
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
 	<key>MPContentBaseURL</key>
-	<string>https://magicpaper-393a7.web.app/content/</string>
+	<string>https://magicpaper-393a7-f2d31.web.app/content/</string>
 	<key>MPContentSigningKey</key>
 	<string>h+MJK0PO3aOrCrKjN7BQ6mcFGQVm6+CmnBfCKMTiyto=</string>
 	<key>NSAppTransportSecurity</key>

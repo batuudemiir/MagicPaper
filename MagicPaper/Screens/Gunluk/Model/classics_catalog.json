@@ -522,6 +522,7 @@
   {
    "id": "99CD32C5-E5B2-574B-99BE-37E728D196F9",
    "slug": "bremen-mizikacilari",
+   "storyInterestIDs": ["animals", "music"],
    "title": "Bremen Mızıkacıları",
    "origin": "grimm",
    "byline": "Grimm",
@@ -559,6 +560,7 @@
   {
    "id": "39C381A9-5E1D-5C08-BDF2-28A160549FDE",
    "slug": "cirkin-ordek-yavrusu",
+   "storyInterestIDs": ["animals"],
    "title": "Çirkin Ördek Yavrusu",
    "origin": "andersen",
    "byline": "Andersen",
@@ -596,6 +598,7 @@
   {
    "id": "6E08BA55-B984-5273-8EE9-A8DB72FA8A81",
    "slug": "tavsan-ile-kaplumbaga",
+   "storyInterestIDs": ["animals"],
    "title": "Tavşan ile Kaplumbağa",
    "origin": "aesop",
    "byline": "Ezop",
@@ -628,6 +631,7 @@
   {
    "id": "66C7399E-C630-5663-849B-806999C1B9EB",
    "slug": "kadife-tavsan",
+   "storyInterestIDs": ["animals"],
    "title": "Kadife Tavşan",
    "origin": "modern",
    "byline": "M. Williams",

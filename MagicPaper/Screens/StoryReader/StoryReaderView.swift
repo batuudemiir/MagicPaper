@@ -152,7 +152,7 @@ struct StoryReaderView: View {
                         .accessibilityHidden(true)
                     ReaderWordCard(word: word, theme: theme,
                                    onSpeak: MPFeatures.deviceNarration
-                                       ? { speech.speak("\(word.term). \(word.meaning)") } : nil,
+                                       ? { speech.speak("\(word.term). \(word.meaning)", language: story.language.narrationLanguage) } : nil,
                                    onClose: { words.selected = nil })
                         // "Meraklı parmak": rozet masal sonunda verilir.
                         .onAppear { markWordCardOpened() }
@@ -229,6 +229,12 @@ struct StoryReaderView: View {
                 pauseReading()
             } else {
                 resumeReading()
+            }
+        }
+        .onChange(of: speech.voiceUnavailable) { _, unavailable in
+            if unavailable {
+                app.showToast("Bu masalın dilinde ses bulunamadı. Okumaya devam edebilirsin.",
+                              symbol: "speaker.slash")
             }
         }
         .onChange(of: model.leafIndex) { _, _ in pageChanged() }
@@ -517,7 +523,7 @@ struct StoryReaderView: View {
         let recorded = recordedAudio
         // Cihaz anlatıcısı kapalıyken (`MPFeatures.deviceNarration`) kayıtsız sayfa sessiz kalır.
         guard recorded != nil || MPFeatures.deviceNarration else { return }
-        speech.speak(text, recording: recorded)
+        speech.speak(text, language: story.language.narrationLanguage, recording: recorded)
         if family != nil { heardFamilyVoice = true }
     }
 
@@ -563,7 +569,7 @@ struct StoryReaderView: View {
     private func toggleSpeech() {
         let recording = recordedAudio
         guard recording != nil || MPFeatures.deviceNarration || speech.isSpeaking else { return }
-        speech.toggle(model.currentPage?.spokenText ?? "", recording: recording)
+        speech.toggle(model.currentPage?.spokenText ?? "", language: story.language.narrationLanguage, recording: recording)
         if familyRecording != nil, speech.isSpeaking { heardFamilyVoice = true }
         scheduleAutoHide()
     }

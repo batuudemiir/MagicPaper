@@ -141,11 +141,14 @@ enum MPStoryPDF {
                   in: CGRect(x: margin, y: y, width: width, height: 200), alignment: .center) + 16
 
         if !story.childName.isEmpty {
-            y += draw("\(story.childName) için", font: bodyFont(15), color: muted,
+            let recipient = story.language == .english ? "For \(story.childName)" : "\(story.childName) için"
+            y += draw(recipient, font: bodyFont(15), color: muted,
                       in: CGRect(x: margin, y: y, width: width, height: 40), alignment: .center) + 8
         }
 
-        _ = draw("\(story.pages.count) sayfa", font: bodyFont(13), color: muted,
+        let count = story.pages.count
+        let pageCount = story.language == .english ? (count == 1 ? "1 page" : "\(count) pages") : "\(count) sayfa"
+        _ = draw(pageCount, font: bodyFont(13), color: muted,
                  in: CGRect(x: margin, y: y, width: width, height: 30), alignment: .center)
 
         _ = draw("MagicPaper", font: displayFont(13), color: muted,
@@ -178,7 +181,7 @@ enum MPStoryPDF {
     private static func drawDedication(_ story: Story, context: UIGraphicsPDFRendererContext) {
         beginPage(context, fill: paper)
 
-        let dedication = StoryColophon.dedication(childName: story.childName, date: story.createdAt)
+        let dedication = StoryColophon.dedication(childName: story.childName, date: story.createdAt, language: story.language)
         let width = pageSize.width - margin * 2
         var y = pageSize.height / 3
         y += draw(dedication.line, font: italicBodyFont(17), color: ink,
@@ -195,7 +198,7 @@ enum MPStoryPDF {
         let y = pageSize.height - margin * 3
         muted.withAlphaComponent(0.4).setFill()
         context.cgContext.fill(CGRect(x: pageSize.width / 2 - 24, y: y - 16, width: 48, height: 0.5))
-        _ = draw(StoryColophon.colophon(childName: story.childName, ordinal: ordinal),
+        _ = draw(StoryColophon.colophon(childName: story.childName, ordinal: ordinal, language: story.language),
                  font: bodyFont(12), color: muted,
                  in: CGRect(x: margin, y: y, width: width, height: 40), alignment: .center)
     }

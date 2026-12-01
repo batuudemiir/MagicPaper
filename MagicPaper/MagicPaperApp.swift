@@ -96,6 +96,7 @@ struct MagicPaperApp: App {
   // register app delegate for Firebase setup
   @UIApplicationDelegateAdaptor(AppDelegate.self) var delegate
   @ObservedObject private var profileManager = ProfileManager.shared
+  @AppStorage(MPAppLanguage.preferenceKey) private var appLanguagePreference = "system"
   /// Sabit bekleme yalnızca ilk açılışta: Ragi selam verir. Sonra doğrudan uygulama.
   /// Ekran görüntüsü turunda (DEBUG, `-mpDemo`) açılış ekranı atlanır: Pro Max simülatöründe
   /// ilk açılışta 10 sn'de kapanmadı (21 Kasım 2026). Release davranışı aynı.
@@ -105,6 +106,18 @@ struct MagicPaperApp: App {
     #endif
     return !UserDefaults.standard.bool(forKey: SplashScreenView.seenKey)
   }()
+
+  private var interfaceLocale: Locale {
+    #if DEBUG
+    if ProcessInfo.processInfo.arguments.contains("-MP_EnglishInterface") {
+      return MPAppLanguage.english.interfaceLocale
+    }
+    #endif
+    return MPAppLanguage.resolve(
+      savedPreference: appLanguagePreference,
+      deviceLanguageTag: Locale.preferredLanguages.first
+    ).interfaceLocale
+  }
 
   var body: some Scene {
     WindowGroup {
@@ -131,8 +144,7 @@ struct MagicPaperApp: App {
         }
         #endif
       }
-      // Uygulama Türkçe: büyük harf (İ), tarih ve saat seçicileri tr_TR.
-      .environment(\.locale, Locale(identifier: "tr_TR"))
+      .environment(\.locale, interfaceLocale)
       // Google ile giriş tarayıcıdan bu adrese döner (FAZ 16).
       .onOpenURL { url in
         // Widget ve Live Activity (FAZ 19): çocuk alanında bir yer.
@@ -176,7 +188,7 @@ struct MainContentView: View {
             restoreSettled: sync.restored,
             hasProfiles: !profileManager.profiles.isEmpty,
             hasCurrentProfile: profileManager.currentProfile != nil,
-            storyFirst: MPRemoteFlags.value(.storyBeforeAccount, default: false) && !firstStoryDone && !signInFirst))
+            storyFirst: MPFeatures.storyBeforeAccount && !firstStoryDone && !signInFirst))
     }
 
     var body: some View {

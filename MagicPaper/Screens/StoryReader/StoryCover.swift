@@ -56,6 +56,10 @@ struct StoryCover: View {
     /// Görseli olmayan masalın kapağı için.
     var symbol: String = "book"
     var accent: Color = MP.C.brand
+    /// Metin masalları için tipografik kapak.
+    var usesTitleCover = false
+    var companionID: String? = nil
+    var coverTone: MPWorldTone = .sky
     /// Generative mosaic cover for text-only stories.
     var mosaicCover: MagicPaperCoverConfiguration? = nil
     /// Görselli masalın cihazdaki kapak dosyası; yüklenemezse mozaik kalır.
@@ -64,6 +68,7 @@ struct StoryCover: View {
     /// "Kim okusun?" (vizyon planı düzen 9, Nosy Crow deseni): okuyucunun
     /// kapağında, ayarlarda değil. `nil` ise seçim gösterilmez (yaratma akışı).
     var listens: Bool? = nil
+    var readingDuration: String? = nil
     var onChooseListening: (Bool) -> Void = { _ in }
 
     @State private var fileImage: UIImage?
@@ -80,16 +85,23 @@ struct StoryCover: View {
                 VStack(spacing: 0) {
                     Spacer(minLength: 0)
 
-                    artwork(width: width, height: geo.size.height)
+                    if coverAsset == nil && usesTitleCover {
+                        TitleCoverFace(title: title, tone: coverTone, companionID: companionID)
+                            .frame(width: width, height: min(width * MPBookCover.aspect, geo.size.height * 0.54))
+                            .clipShape(RoundedRectangle(cornerRadius: MP.R.lg))
+                            .accessibilityHidden(true)
+                    } else {
+                        artwork(width: width, height: geo.size.height)
 
-                    Spacer(minLength: MP.S.x5)
+                        Spacer(minLength: MP.S.x5)
 
-                    MPArcText(
-                        text: title,
-                        size: 28,
-                        color: theme.foreground,
-                        availableWidth: width
-                    )
+                        MPArcText(
+                            text: title,
+                            size: 28,
+                            color: theme.foreground,
+                            availableWidth: width
+                        )
+                    }
 
                     Spacer(minLength: MP.S.x3)
 
@@ -136,7 +148,8 @@ struct StoryCover: View {
 
     /// Kimin için yazıldığı; Günlük masalları kimse için yazılmadı (ad boş).
     private var footer: String {
-        childName.isEmpty ? "\(pageCount) sayfa" : "\(childName) için · \(pageCount) sayfa"
+        let pages = childName.isEmpty ? "\(pageCount) sayfa" : "\(childName) için · \(pageCount) sayfa"
+        return readingDuration.map { "\(pages) · \($0)" } ?? pages
     }
 
     /// Original kapakları asset kataloğunda değil, cihazda (`OriginalCovers`).
@@ -145,7 +158,7 @@ struct StoryCover: View {
         return Image(name)
     }
 
-    /// Kapağın ağırlık merkezi: illüstrasyon, mozaik kapak, veya dünya ikonu.
+    /// Kapağın ağırlık merkezi: illüstrasyon veya dünya ikonu.
     @ViewBuilder
     private func artwork(width: CGFloat, height: CGFloat) -> some View {
         let side = min(width * 1.32, height * 0.56)
@@ -167,7 +180,6 @@ struct StoryCover: View {
                 .clipShape(RoundedRectangle(cornerRadius: MP.R.lg, style: .continuous))
                 .accessibilityHidden(true)
         } else if let mosaicCover {
-            // Generative paper-mosaic cover for text-only stories.
             MagicPaperCoverView(configuration: mosaicCover, title: title)
                 .frame(width: width, height: side)
                 .clipShape(RoundedRectangle(cornerRadius: MP.R.lg, style: .continuous))
@@ -190,7 +202,7 @@ struct StoryCover: View {
 
 extension StoryCover {
     /// Okuyucunun kapak yaprağı.
-    init(story: ReaderStory, theme: MP.ReadTheme, listens: Bool? = nil,
+    init(story: ReaderStory, theme: MP.ReadTheme, listens: Bool? = nil, readingDuration: String? = nil,
          onChooseListening: @escaping (Bool) -> Void = { _ in }) {
         self.init(title: story.title,
                   childName: story.childName,
@@ -198,10 +210,14 @@ extension StoryCover {
                   coverAsset: story.coverAsset,
                   symbol: story.symbol,
                   accent: story.accent,
+                  usesTitleCover: story.coverStyle == .magicPaperMosaic,
+                  companionID: story.companionID,
+                  coverTone: story.coverTone,
                   mosaicCover: story.mosaicCover,
                   coverFile: story.coverFile,
                   theme: theme,
                   listens: listens,
+                  readingDuration: readingDuration,
                   onChooseListening: onChooseListening)
     }
 
@@ -210,10 +226,13 @@ extension StoryCover {
         self.init(title: story.title,
                   childName: childName,
                   pageCount: story.pages.count,
-                  coverAsset: story.mpDefaultCoverAsset,
+                  coverAsset: story.mpKitCoverAsset ?? story.mpDefaultCoverAsset,
                   symbol: story.mpSymbol,
                   accent: story.mpAccent,
-                  mosaicCover: story.mpCoverStyle == .magicPaperMosaic ? story.mpMosaicCover : nil,
+                  usesTitleCover: story.mpCoverStyle == .magicPaperMosaic,
+                  companionID: story.origin?.companionID,
+                  coverTone: story.mpMode?.tone ?? .sky,
+                  mosaicCover: story.mpCoverStyle == .illustrated ? story.mpMosaicCover : nil,
                   theme: .light)
     }
 }

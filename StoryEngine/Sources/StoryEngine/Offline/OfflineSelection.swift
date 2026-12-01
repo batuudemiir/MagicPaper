@@ -38,6 +38,10 @@ public struct OfflineStoryIntent: Sendable, Hashable {
     /// and never filter: an interest the catalog cannot serve today leaves the
     /// story exactly as it would have been. Empty is every story before FAZ 12.
     public let interests: [InterestTag]
+    /// Catalog interests inferred from this child's reading, weaker than profile choices.
+    public let readingInterests: Set<InterestTag>
+    /// Recently completed plot blueprints, newest first.
+    public let completedBlueprints: [ContentID]
     /// What the child's last stories were made of, newest first. Recently used
     /// content loses weight, which is what keeps an interest from turning every
     /// story into the same one. Empty means no history, and selection is then
@@ -81,6 +85,8 @@ public struct OfflineStoryIntent: Sendable, Hashable {
         subOption: String? = nil,
         family: FamilyCast? = nil,
         interests: [InterestTag] = [],
+        readingInterests: Set<InterestTag> = [],
+        completedBlueprints: [ContentID] = [],
         recent: [RecentContent] = [],
         usage: UsageProfile = .neutral,
         safety: ContentSafety? = nil,
@@ -99,6 +105,8 @@ public struct OfflineStoryIntent: Sendable, Hashable {
         self.subOption = subOption
         self.family = family
         self.interests = interests
+        self.readingInterests = readingInterests
+        self.completedBlueprints = completedBlueprints
         self.recent = recent
         self.usage = usage
         self.safety = safety
@@ -127,6 +135,8 @@ extension OfflineStoryIntent {
             subOption: subOption,
             family: family,
             interests: interests,
+            readingInterests: readingInterests,
+            completedBlueprints: completedBlueprints,
             recent: recent,
             usage: usage,
             safety: safety,
@@ -191,6 +201,7 @@ public enum OfflineSelectionError: Error, Sendable, Equatable {
     case noVariantForFamily(relation: FamilyRelationKind, beat: StoryBeat, page: Int)
     case noVariantSatisfying(constraint: String, beat: StoryBeat, page: Int)
     case blueprintNotBeatAuthored(id: ContentID)
+    case draftQuality(blueprint: ContentID, reason: String)
     /// Katalogda karşılığı olmayan bir alt seçenek istendi.
     case unknownTopic(String)
     /// Bir özel gün istendi ama bu bant, mod ve seçimlerle o özel günün hiçbir
@@ -237,6 +248,8 @@ public enum OfflineSelectionError: Error, Sendable, Equatable {
                 + "than quietly dropped."
         case .blueprintNotBeatAuthored(let id):
             return "Blueprint '\(id.rawValue)' declares no beats and cannot be composed."
+        case .draftQuality(let blueprint, let reason):
+            return "Blueprint '\(blueprint.rawValue)' did not pass draft quality: \(reason)."
         case .noOccasionStory(let occasion, let reasons):
             return "No '\(occasion)' story can be written for these choices:\n"
                 + reasons.joined(separator: "\n")
@@ -470,12 +483,14 @@ public struct OfflineContentBinder: Sendable {
         learned: ((ContentID) -> Double)? = nil
     ) -> (Record) -> Double {
         let wanted = Set(intent.interests)
+        let learnedInterests = intent.readingInterests.subtracting(wanted)
         let recent = intent.recent.map { $0[keyPath: axis] }
         return { record in
             SelectionScoring.weight(
                 id: record.id, matchesInterest: record.matches(wanted),
                 cooldown: record.weights.cooldown, recent: recent,
-                usage: learned?(record.id) ?? 1)
+                usage: (learned?(record.id) ?? 1)
+                    * (record.matches(learnedInterests) ? SelectionScoring.readingInterestMultiplier : 1))
         }
     }
 

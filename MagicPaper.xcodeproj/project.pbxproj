@@ -508,9 +508,10 @@
 			};
 			buildConfigurationList = A1000001000000000000002E /* Build configuration list for PBXProject "MagicPaper" */;
 			compatibilityVersion = "Xcode 14.0";
-			developmentRegion = en;
+			developmentRegion = tr;
 			hasScannedForEncodings = 0;
 			knownRegions = (
+				tr,
 				en,
 				Base,
 			);

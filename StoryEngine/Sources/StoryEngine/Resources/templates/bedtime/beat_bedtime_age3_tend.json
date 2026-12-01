@@ -173,6 +173,69 @@
       "afterBeat": [
         "examine"
       ]
+    },
+    {
+      "id": "bt3_moon_td_01",
+      "text": "\"Bak,\" dedi {{child.name}}. {{companion.name}} da aynı yere baktı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "paired",
+      "move": "bt3_moon_show_01",
+      "settingTraits": [
+        "isRestingPlace"
+      ],
+      "afterBeat": [
+        "approach"
+      ]
+    },
+    {
+      "id": "bt3_moon_td_02",
+      "text": "{{child.name}} ışığı gösterdi. {{companion.name}} yanına sokuldu.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "paired",
+      "move": "bt3_moon_show_02",
+      "settingTraits": [
+        "isRestingPlace"
+      ],
+      "afterBeat": [
+        "approach"
+      ]
+    },
+    {
+      "id": "bt3_moon_td_03",
+      "text": "{{child.name}} parmağıyla gösterdi. {{companion.name}} başını yavaşça çevirdi.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "paired",
+      "move": "bt3_moon_show_03",
+      "settingTraits": [
+        "isRestingPlace"
+      ],
+      "afterBeat": [
+        "approach"
+      ]
+    },
+    {
+      "id": "bt3_moon_td_04",
+      "text": "{{child.name}} eliyle işaret etti. İkisi de sessizce baktı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "paired",
+      "move": "bt3_moon_show_04",
+      "settingTraits": [
+        "isRestingPlace"
+      ],
+      "afterBeat": [
+        "approach"
+      ]
     }
   ]
 }

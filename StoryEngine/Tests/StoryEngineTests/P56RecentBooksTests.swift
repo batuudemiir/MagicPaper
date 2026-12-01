@@ -38,6 +38,30 @@ final class P56RecentBooksTests: XCTestCase {
         }
     }
 
+    func testPinnedCatalogExhaustsAllFifteenCellsBeforeRepeating() throws {
+        let package = try Self.package.get()
+        let composer = P56StoryComposer(package: package)
+        for mode in P56Mode.allCases {
+            for companion in package.companions {
+                var history: [String] = []
+                let expected = Set(package.books.filter {
+                    $0.mode == mode && $0.companionID == companion.id
+                }.map(\.id))
+                XCTAssertEqual(expected.count, 6)
+                for seed in 0..<UInt64(expected.count) {
+                    let request = P56Request(
+                        childID: "catalog-recent-fixture", name: "İrem", age: 6,
+                        seed: seed, mode: mode, companionID: companion.id, recentBookIDs: history)
+                    let book = try composer.compose(request).bookID
+                    XCTAssertEqual(try composer.compose(request).bookID, book)
+                    XCTAssertFalse(history.contains(book))
+                    history.insert(book, at: 0)
+                }
+                XCTAssertEqual(Set(history), expected)
+            }
+        }
+    }
+
     /// Hepsi okunduysa en uzun süre önce okunan gelir; tohum bunu değiştirmez.
     func testWhenAllAreReadTheOldestComesBack() throws {
         let composer = P56StoryComposer(package: try Self.package.get())

@@ -179,6 +179,7 @@ extension StoryOrigin {
         case seed, storyIdeaID, blueprintID, settingID, companionID, discoveryID, fingerprint, catalogVersion
         case contentSource, worldID, modeID, selectionStrategy, ageBand, subOptionID
         case familyCharacterID, familyRelation, seriesID, seriesEpisode, variantIDs, recalled, occasionID
+        case p56BookID
     }
 
     init(from decoder: Decoder) throws {
@@ -205,6 +206,7 @@ extension StoryOrigin {
         variantIDs = try value.decodeIfPresent([String].self, forKey: .variantIDs)
         recalled = try value.decodeIfPresent(Bool.self, forKey: .recalled)
         occasionID = try value.decodeIfPresent(String.self, forKey: .occasionID)
+        p56BookID = try value.decodeIfPresent(String.self, forKey: .p56BookID)
     }
 }
 
@@ -587,6 +589,14 @@ enum StoryLanguage: String, CaseIterable, Codable {
         }
     }
     
+    var narrationLanguage: String {
+        switch self {
+        case .turkish: "tr-TR"
+        case .english: "en-US"
+        default: rawValue
+        }
+    }
+
     var isRTL: Bool {
         return self == .arabic
     }

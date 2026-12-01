@@ -63,6 +63,16 @@ final class StoryColophonTests: XCTestCase {
         XCTAssertEqual(d.date, "16 Ekim 2026, Cuma akşamı")
     }
 
+    func testEnglishBookHasAnEnglishDedicationAndColophon() {
+        let dedication = StoryColophon.dedication(
+            childName: "İrem", date: date(16, 20, 15), calendar: calendar, language: .english)
+        XCTAssertEqual(dedication.line, "This story was written for İrem.")
+        XCTAssertTrue(dedication.date.contains("October"))
+        XCTAssertEqual(
+            StoryColophon.colophon(childName: "İrem", ordinal: 2, language: .english),
+            "MagicPaper Library · Story 2 for İrem")
+    }
+
     func testThePartOfTheDayFollowsTheClock() {
         func part(_ hour: Int, _ minute: Int = 0) -> String {
             StoryColophon.dedication(childName: "Ela", date: date(15, hour, minute), calendar: calendar).date

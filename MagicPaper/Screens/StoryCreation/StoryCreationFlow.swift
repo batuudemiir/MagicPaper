@@ -150,7 +150,16 @@ struct StoryCreationFlow: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            if showsHeader { header }
+            if showsHeader {
+                header
+                if let freeStoryNote {
+                    Text(freeStoryNote)
+                        .mpText(.footnote)
+                        .foregroundStyle(MPColor.textSecondary)
+                        .multilineTextAlignment(.center)
+                        .padding(.horizontal, MPSpacing.screenH)
+                }
+            }
             content
         }
         // Zemin ana sayfayla aynı düz beyaz (22 Ekim 2026).
@@ -232,6 +241,20 @@ struct StoryCreationFlow: View {
 
     /// Başlık yalnızca seçim adımlarında: okuyucu, masal yazılıyor ve hata
     /// ekranlarının kendi düzeni var.
+    private var freeStoryNote: String? {
+        let entitlements = LiveEntitlementService.shared
+        guard !entitlements.snapshot.plan.isPaid else { return nil }
+        switch entitlements.evaluate(.unlimitedTextStories) {
+        case .allowedUsingTrial(let remaining):
+            return "\(remaining) deneme hakkın var. Bu masal 1 hak kullanır."
+        case .allowed:
+            let hours = Int(EntitlementPolicy.freeTextStoryCooldownHours)
+            return "Bu masalı ücretsiz yazabilirsin. Bir sonraki ücretsiz hak \(hours) saat sonra açılır."
+        case .allowedUsingQuota, .denied:
+            return nil
+        }
+    }
+
     private var showsHeader: Bool {
         switch phase {
         case .child, .mode, .topic, .companion, .little: return true
@@ -432,7 +455,7 @@ struct StoryCreationFlow: View {
                 // "Tekrar dene" okul öncesi çocuğu yine arkadaştan başlatır.
                 onRetry: { resetToModes(); enterLittleFriendFirstIfPossible() },
                 onClose: { dismiss() },
-                message: (failureReason ?? .general).message
+                reason: failureReason ?? .general
             )
         }
     }
