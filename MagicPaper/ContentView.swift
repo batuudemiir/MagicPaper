@@ -313,16 +313,16 @@ struct ContentView: View {
             }
         )) {
             Tab("Ana sayfa", systemImage: "house", value: KidTabSlot.tab(.home)) {
-                KidTabStack(tab: .home) { HomeView() }
+                KidTabStack(router: app.router, tab: .home) { HomeView() }
             }
             Tab("Masallar", systemImage: "book", value: KidTabSlot.tab(.gunluk)) {
                 GunlukView()
             }
             Tab("Kitaplık", systemImage: "books.vertical", value: KidTabSlot.tab(.library)) {
-                KidTabStack(tab: .library) { LibraryView() }
+                KidTabStack(router: app.router, tab: .library) { LibraryView() }
             }
             Tab("Profil", systemImage: "person.crop.circle", value: KidTabSlot.tab(.corner)) {
-                KidTabStack(tab: .corner) { KidCornerView() }
+                KidTabStack(router: app.router, tab: .corner) { KidCornerView() }
             }
             // Taze çıkartma ya da yeni rozet: Profil'de bir kez sessiz nokta.
             .badge(hasCornerNews ? Text("") : nil)

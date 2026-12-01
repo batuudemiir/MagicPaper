@@ -6,8 +6,10 @@ import XCTest
 /// Faz 0 korkuluğu (`docs/STARTUP_PLANI.md`): ortak bileşenlerin ve masal
 /// sayfasının görüntü testleri. Sonraki yazı, düğme ve kart işleri (Faz 1) buradan
 /// geçer: fark bir hatadır ya da bilinçli değişikliktir, bilinçliyse referans
-/// yenilenir. Referanslar `iPhone 17 Pro` (iOS 27) simülatöründe üretildi; başka
-/// cihazda değil yalnız bu cihazda çalıştır.
+/// yenilenir. Referanslar GitHub Actions'ın macOS koşucusunda, `iPhone 17 Pro`
+/// simülatöründe üretilir (`.github/workflows/snapshot-kaydet.yml`; commit
+/// mesajına `[snapshot-kaydet]` yaz ya da elle başlat). Cihaz seçimi
+/// `Scripts/ci_snapshot_device.sh`'ta; yerelde başka cihazda kırmızı beklenir.
 ///
 /// Tam ekranlar henüz burada değil: saate ve tekil servislere bağlılar, kararlı
 /// görüntü vermezler. Bağımlılıklar `@Environment`'a geçtikçe eklenir (Faz 2).
