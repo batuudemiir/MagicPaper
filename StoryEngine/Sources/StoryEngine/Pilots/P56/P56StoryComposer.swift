@@ -27,11 +27,17 @@ public struct P56Request: Sendable {
     /// Only matters when no friend was chosen ("Sürpriz"): the draw leans
     /// toward the friends this child reads to the end, never shuts one out.
     public let companionWeights: [String: Int]
+    /// Books this child finished again and again (1 Aralık 2026). A 5-6 year
+    /// old asks for a loved story back; when no friend was chosen and none of
+    /// the child's last `P56Selection.favoriteGap` books was a favorite, the
+    /// favorite read longest ago comes back, past the repeat rule. Empty: no
+    /// comeback.
+    public let favoriteBookIDs: [String]
     public init(childID: String, name: String, age: Int, seed: UInt64, mode: P56Mode? = nil,
                 companionID: String? = nil, forcedStructure: String? = nil, contexts: [String] = [],
                 characterIdentityReference: String? = nil, contentSafety: ContentSafety? = nil,
                 recentBookIDs: [String] = [], glancedBookIDs: [String] = [],
-                companionWeights: [String: Int] = [:]) {
+                companionWeights: [String: Int] = [:], favoriteBookIDs: [String] = []) {
         self.childID = childID; self.name = name; self.age = age; self.seed = seed
         self.mode = mode; self.companionID = companionID; self.forcedStructure = forcedStructure
         self.contexts = contexts; self.characterIdentityReference = characterIdentityReference
@@ -39,6 +45,7 @@ public struct P56Request: Sendable {
         self.recentBookIDs = recentBookIDs
         self.glancedBookIDs = glancedBookIDs
         self.companionWeights = companionWeights
+        self.favoriteBookIDs = favoriteBookIDs
     }
 }
 
@@ -93,6 +100,9 @@ public struct P56StoryComposer: Sendable {
         let candidates = P56Support.candidates(for: request, package: package)
         guard !candidates.isEmpty else { throw P56Error.unsupported("selection-outside-pilot") }
         // One deterministic draw, no retry or fallback after a validation failure.
+        if let favorite = P56Selection.favoriteComeback(candidates, request: request) {
+            return try composeFixture(book: favorite, request: request)
+        }
         let pool = P56Selection.varied(
             P56Selection.unread(candidates, recent: request.recentBookIDs, glanced: request.glancedBookIDs),
             recent: request.recentBookIDs, package: package)
@@ -210,6 +220,25 @@ enum P56Selection {
         let age = Dictionary(recent.enumerated().map { ($1, $0) }, uniquingKeysWith: { first, _ in first })
         let oldest = candidates.max { (age[$0.id] ?? .max) < (age[$1.id] ?? .max) }
         return oldest.map { [$0] } ?? candidates
+    }
+
+    /// A favorite comes back at most once in this many books: after it, the
+    /// next `favoriteGap` books are new ones.
+    static let favoriteGap = 4
+
+    /// The loved book to give again, or nil. Only for "Sürpriz" (no friend
+    /// chosen: a chosen friend means the child asked for that friend's next
+    /// story), only a favorite this request can be given (mode, safety), and
+    /// only when none of the last `favoriteGap` books was a favorite. Of the
+    /// favorites, the one given longest ago.
+    static func favoriteComeback(_ candidates: [P56Book], request: P56Request) -> P56Book? {
+        guard request.companionID == nil, !request.favoriteBookIDs.isEmpty else { return nil }
+        let favorites = Set(request.favoriteBookIDs)
+        guard !request.recentBookIDs.prefix(favoriteGap).contains(where: favorites.contains) else { return nil }
+        let loved = candidates.filter { favorites.contains($0.id) }
+        guard !loved.isEmpty else { return nil }
+        let age = Dictionary(request.recentBookIDs.enumerated().map { ($1, $0) }, uniquingKeysWith: { first, _ in first })
+        return loved.max { (age[$0.id] ?? .max) < (age[$1.id] ?? .max) }
     }
 
     /// How many of the child's latest books a discovery is kept from coming back.

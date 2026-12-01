@@ -33,7 +33,8 @@ struct P56StoryWriter {
         seed: String?,
         recentBookIDs: [String] = [],
         glancedBookIDs: [String] = [],
-        companionWeights: [String: Int] = [:]
+        companionWeights: [String: Int] = [:],
+        favoriteBookIDs: [String] = []
     ) throws -> Story {
         var contexts: [String] = []
         if context.family != nil { contexts.append("family") }
@@ -50,7 +51,8 @@ struct P56StoryWriter {
             contentSafety: safety,
             recentBookIDs: recentBookIDs,
             glancedBookIDs: glancedBookIDs,
-            companionWeights: companionWeights)
+            companionWeights: companionWeights,
+            favoriteBookIDs: favoriteBookIDs)
         if let wave1 {
             let candidate = try wave1.compose(request)
             return P56StoryMapper.story(from: candidate, request: request,

@@ -325,7 +325,10 @@ extension StoryGenerationManager {
                             recentBookIDs: P56RecentBooks.ids(forChild: profile.id, in: stories),
                             glancedBookIDs: P56RecentBooks.glancedIDs(forChild: profile.id, in: stories, usage: usage),
                             companionWeights: P56RecentBooks.companionWeights(forChild: profile.id, in: stories,
-                                                                               usage: usage))
+                                                                               usage: usage),
+                            // Sevilen kitap (1 Aralık): Sürpriz'de arada bir geri gelir.
+                            favoriteBookIDs: P56RecentBooks.favoriteIDs(forChild: profile.id, in: stories,
+                                                                        usage: usage))
                         if let writtenSource = story.origin?.contentSource?.p56Reference {
                             decision = StoryRuntimeDecision(route: .p56(writtenSource), reason: nil)
                         }
