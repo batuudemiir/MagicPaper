@@ -81,5 +81,6 @@ jobs:
           git add -A MagicPaperTests/__Snapshots__/DesignSystemSnapshotTests
           if git diff --cached --quiet; then echo "Değişen referans yok."; exit 0; fi
           git commit -m "Snapshot referansları: ${GITHUB_SHA::7} koşucusunda yeniden kaydedildi"
-          git pull --rebase origin "${GITHUB_REF_NAME}"
+          # ci_placeholders.sh izlenen dosyalara dokunabiliyor; onları sakla.
+          git pull --rebase --autostash origin "${GITHUB_REF_NAME}"
           git push origin "HEAD:${GITHUB_REF_NAME}"
