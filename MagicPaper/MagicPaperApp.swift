@@ -12,6 +12,8 @@ private let logger = Logger(subsystem: Bundle.main.bundleIdentifier ?? "com.magi
 class AppDelegate: NSObject, UIApplicationDelegate {
   func application(_ application: UIApplication,
                    didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey : Any]? = nil) -> Bool {
+    MPLaunchTiming.delegateWillStart()
+    defer { MPLaunchTiming.delegateDidFinish() }
     FirebaseApp.configure()
     // Ebeveyn hesabı ve senkron (FAZ 16): Firestore ayarı ilk kullanımdan
     // önce yapılmak zorunda; ardından önceki oturum varsa geri alınır.
@@ -159,6 +161,8 @@ struct MagicPaperApp: App {
         }
         _ = GIDSignIn.sharedInstance.handle(url)
       }
+      // Açılış süresi (Konsol'da "Launch"): beyaz ekranın ne kadar sürdüğü.
+      .onAppear { MPLaunchTiming.firstFrame() }
     }
   }
 }
