@@ -209,6 +209,12 @@ Bu dosya, MagicPaper Kids demo canvas'ının hafızası. Kaynak koddaki CLAUDE.m
 
 ## Değişiklik günlüğü
 
+### 2026-12-02 · main@273a22e8 · Birleştirilmiş Release arşivi
+
+- MagicPaper 2.0 (4) arm64 Release arşivi oluşturuldu. İmza, hata ayıklama simgeleri ve Apple ile Google giriş tanısı kodunun derlenen uygulamada bulunduğu doğrulandı.
+- Arşivde P56 v5 var. Dalga 1 ve Dalga 2 önizleme yükleri arşivde yer almıyor. P56 Release kontrolü geçti.
+- Arşiv çalışma alanındaki MagicPaper-builds klasörüne kaydedildi. iOS simülatör testi, kullanılabilir çalışma zamanı bulunmadığı için çalıştırılamadı.
+
 ### 2026-12-01 · main · Giriş hatası tanısı
 
 - `FirebaseAccountAuth.swift` Apple ve Google yetkilendirme hatalarını Firebase oturum hatalarından ayırarak günlükte aşama, hata alanı ve kodunu kaydediyor. İptal akışı ve kullanıcı mesajları korundu. Hesap bilgileri ve belirteçler kaydedilmiyor.
