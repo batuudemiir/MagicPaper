@@ -131,24 +131,27 @@
     "corpus": "v4",
     "bookID": "pilot56_book_a2_bear_v1",
     "page": 7,
-    "kind": "yemek-karar",
+    "kind": "yemek",
     "before": "Ok, yanlarındaki açıklığı gösteriyordu. \"Sen tuttun, ben sıraladım,\" dedi Deniz. Böğürtlen çantasından iki böğürtlen çıkardı. Birini Deniz’e uzattı.",
-    "after": "Ok, yanlarındaki açıklığı gösteriyordu. \"Sen tuttun, ben sıraladım,\" dedi Deniz. Böğürtlen çantasından bir böğürtlen çıkardı. Onu afiyetle kendisi yedi."
+    "after": "Ok, yanlarındaki açıklığı gösteriyordu. \"Sen tuttun, ben sıraladım,\" dedi Deniz. Böğürtlen çantasından bir böğürtlen çıkardı. Onu afiyetle kendisi yedi.",
+    "note": "Batuhan onayladı 2026-12-01: ayı kendisi yer"
   },
   {
     "corpus": "v4",
     "bookID": "pilot56_book_a3_bear_v1",
     "page": 8,
-    "kind": "yemek-karar",
+    "kind": "yemek",
     "before": "İkisi açıklığa geri yürüdü. Böğürtlen çantasından bir avuç böğürtlen çıkardı. Birini kendi ağzına, birini Deniz’in avucuna koydu. Mendil cepte, avuç tatlıydı.",
-    "after": "İkisi açıklığa geri yürüdü. Böğürtlen çantasından bir avuç böğürtlen çıkardı. Hepsini tek tek kendi ağzına attı. Mendil cepte, ayının ağzı mor mordu."
+    "after": "İkisi açıklığa geri yürüdü. Böğürtlen çantasından bir avuç böğürtlen çıkardı. Hepsini tek tek kendi ağzına attı. Mendil cepte, ayının ağzı mor mordu.",
+    "note": "Batuhan onayladı 2026-12-01: ayı kendisi yer"
   },
   {
     "corpus": "v4",
     "bookID": "pilot56_book_a3_bear_event03_v1",
     "page": 8,
-    "kind": "yemek-karar",
+    "kind": "yemek",
     "before": "Kökün yanında kısa bir mola verdiler. Sonra aynı geniş patikadan açıklığa döndüler. Deniz cebindeki mendile dokundu. Böğürtlen çantasından iki böğürtlen çıkardı, biri Deniz’e.",
-    "after": "Kökün yanında kısa bir mola verdiler. Sonra aynı geniş patikadan açıklığa döndüler. Deniz cebindeki mendile dokundu. Böğürtlen çantasından bir böğürtlen çıkarıp keyifle yedi."
+    "after": "Kökün yanında kısa bir mola verdiler. Sonra aynı geniş patikadan açıklığa döndüler. Deniz cebindeki mendile dokundu. Böğürtlen çantasından bir böğürtlen çıkarıp keyifle yedi.",
+    "note": "Batuhan onayladı 2026-12-01: ayı kendisi yer"
   }
 ]
