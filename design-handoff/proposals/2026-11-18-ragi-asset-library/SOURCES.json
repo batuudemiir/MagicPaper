@@ -1,0 +1,362 @@
+[
+  {
+    "id": "01-front",
+    "label": "Önden",
+    "source": "/Users/batudemir/.codex/generated_images/01a1eef2-089f-7241-a29a-6c6e3ea22042/exec-b9d01588-9c68-4422-8899-46c927663b1e.png",
+    "status": "visual-review",
+    "tool": "built-in image_gen",
+    "transparent_background_requested": true
+  },
+  {
+    "id": "02-three-quarter",
+    "label": "Üç çeyrek",
+    "source": "/Users/batudemir/.codex/generated_images/01a1eef2-089f-7241-a29a-6c6e3ea22042/exec-77723c44-578c-4b28-b8e4-daad11fc050e.png",
+    "status": "visual-review",
+    "tool": "built-in image_gen",
+    "transparent_background_requested": true
+  },
+  {
+    "id": "03-profile",
+    "label": "Sağ profil",
+    "source": "/Users/batudemir/.codex/generated_images/01a1eef2-089f-7241-a29a-6c6e3ea22042/exec-9e9da1cf-6627-4b7a-b38c-960c08f41adf.png",
+    "status": "visual-review",
+    "tool": "built-in image_gen",
+    "transparent_background_requested": true
+  },
+  {
+    "id": "04-back-three-quarter",
+    "label": "Arkadan üç çeyrek",
+    "source": "/Users/batudemir/.codex/generated_images/01a1eef2-089f-7241-a29a-6c6e3ea22042/exec-0ffac5c7-4116-4f97-aae6-23500ba73eed.png",
+    "status": "visual-review",
+    "tool": "built-in image_gen",
+    "transparent_background_requested": true
+  },
+  {
+    "id": "05-back",
+    "label": "Arkadan",
+    "source": "/Users/batudemir/.codex/generated_images/01a1eef2-089f-7241-a29a-6c6e3ea22042/exec-36eb17cf-8f6e-40c9-b4db-1a4011484e11.png",
+    "status": "visual-review",
+    "tool": "built-in image_gen",
+    "transparent_background_requested": true
+  },
+  {
+    "id": "06-face-happy",
+    "label": "Mutlu yüz",
+    "source": "/Users/batudemir/.codex/generated_images/01a1eef2-089f-7241-a29a-6c6e3ea22042/exec-567213aa-7113-473d-ac3b-267ed70fe9f4.png",
+    "status": "visual-review",
+    "tool": "built-in image_gen",
+    "transparent_background_requested": true
+  },
+  {
+    "id": "07-face-calm",
+    "label": "Sakin yüz",
+    "source": "/Users/batudemir/.codex/generated_images/01a1eef2-089f-7241-a29a-6c6e3ea22042/exec-4d05fc4f-fea9-472e-9666-0866c889fc35.png",
+    "status": "visual-review",
+    "tool": "built-in image_gen",
+    "transparent_background_requested": true
+  },
+  {
+    "id": "08-face-content",
+    "label": "Huzurlu yüz",
+    "source": "/Users/batudemir/.codex/generated_images/01a1eef2-089f-7241-a29a-6c6e3ea22042/exec-0f7e550f-bb33-4df4-b7ff-b5e3930ba481.png",
+    "status": "visual-review",
+    "tool": "built-in image_gen",
+    "transparent_background_requested": true
+  },
+  {
+    "id": "09-face-laugh",
+    "label": "Gülen yüz",
+    "source": "/Users/batudemir/.codex/generated_images/01a1eef2-089f-7241-a29a-6c6e3ea22042/exec-6d464d49-13f8-4d72-a93d-a492486afe39.png",
+    "status": "visual-review",
+    "tool": "built-in image_gen",
+    "transparent_background_requested": true
+  },
+  {
+    "id": "10-face-surprised",
+    "label": "Şaşıran yüz",
+    "source": "/Users/batudemir/.codex/generated_images/01a1eef2-089f-7241-a29a-6c6e3ea22042/exec-bbe297c6-2d6b-4dba-99ed-06a5ced79aa2.png",
+    "status": "visual-review",
+    "tool": "built-in image_gen",
+    "transparent_background_requested": true
+  },
+  {
+    "id": "11-face-thinking",
+    "label": "Düşünen yüz",
+    "source": "/Users/batudemir/.codex/generated_images/01a1eef2-089f-7241-a29a-6c6e3ea22042/exec-2858e440-d39b-44f2-95d6-68e17de91e31.png",
+    "status": "visual-review",
+    "tool": "built-in image_gen",
+    "transparent_background_requested": true
+  },
+  {
+    "id": "12-wave",
+    "label": "El sallama",
+    "source": "/Users/batudemir/.codex/generated_images/01a1eef2-089f-7241-a29a-6c6e3ea22042/exec-eedae821-daf6-440d-830d-088bcd450569.png",
+    "status": "visual-review",
+    "tool": "built-in image_gen",
+    "transparent_background_requested": true
+  },
+  {
+    "id": "13-celebrate",
+    "label": "Küçük kutlama",
+    "source": "/Users/batudemir/.codex/generated_images/01a1eef2-089f-7241-a29a-6c6e3ea22042/exec-77858559-6035-4fe8-b117-f97185540aa1.png",
+    "status": "visual-review",
+    "tool": "built-in image_gen",
+    "transparent_background_requested": true
+  },
+  {
+    "id": "14-magic-book",
+    "label": "Masal kitabı",
+    "source": "/Users/batudemir/.codex/generated_images/01a1eef2-089f-7241-a29a-6c6e3ea22042/exec-95697d73-68cb-40ad-8fe8-ff8b43c3ee40.png",
+    "status": "visual-review",
+    "tool": "built-in image_gen",
+    "transparent_background_requested": true
+  },
+  {
+    "id": "15-reading",
+    "label": "Ayakta okuma",
+    "source": "/Users/batudemir/.codex/generated_images/01a1eef2-089f-7241-a29a-6c6e3ea22042/exec-ec9eb5e8-cea9-4f26-a9d1-609635088e20.png",
+    "status": "visual-review",
+    "tool": "built-in image_gen",
+    "transparent_background_requested": true
+  },
+  {
+    "id": "16-detective",
+    "label": "Büyüteçle keşif",
+    "source": "/Users/batudemir/.codex/generated_images/01a1eef2-089f-7241-a29a-6c6e3ea22042/exec-a3d74215-91cc-4c93-98a8-6eb0e77b5e49.png",
+    "status": "visual-review",
+    "tool": "built-in image_gen",
+    "transparent_background_requested": true
+  },
+  {
+    "id": "17-seated-reading",
+    "label": "Oturarak okuma",
+    "source": "/Users/batudemir/.codex/generated_images/01a1eef2-089f-7241-a29a-6c6e3ea22042/exec-2adb16d2-6dab-4c65-8ae8-57576b548642.png",
+    "status": "visual-review",
+    "tool": "built-in image_gen",
+    "transparent_background_requested": true
+  },
+  {
+    "id": "18-curled-sleep",
+    "label": "Kıvrılarak uyku",
+    "source": "/Users/batudemir/.codex/generated_images/01a1eef2-089f-7241-a29a-6c6e3ea22042/exec-17ccca3c-948e-4570-bd58-d8b292ef827d.png",
+    "status": "visual-review",
+    "tool": "built-in image_gen",
+    "transparent_background_requested": true
+  },
+  {
+    "id": "19-seated-thinking",
+    "label": "Oturarak düşünme",
+    "source": "/Users/batudemir/.codex/generated_images/01a1eef2-089f-7241-a29a-6c6e3ea22042/exec-f66bfd50-0881-404a-8e84-0ddfe9238cbc.png",
+    "status": "visual-review",
+    "tool": "built-in image_gen",
+    "transparent_background_requested": true
+  },
+  {
+    "id": "20-walking",
+    "label": "Yürüyüş",
+    "source": "/Users/batudemir/.codex/generated_images/01a1eef2-089f-7241-a29a-6c6e3ea22042/exec-745aa3c0-8526-4459-9c12-de3ef1b1ef73.png",
+    "status": "visual-review",
+    "tool": "built-in image_gen",
+    "transparent_background_requested": true
+  },
+  {
+    "id": "21-running",
+    "label": "Koşu",
+    "source": "/Users/batudemir/.codex/generated_images/01a1eef2-089f-7241-a29a-6c6e3ea22042/exec-4a1822da-4bf0-4dbf-b339-bca303611eee.png",
+    "status": "visual-review",
+    "tool": "built-in image_gen",
+    "transparent_background_requested": true
+  },
+  {
+    "id": "22-neutral",
+    "label": "Sakin duruş",
+    "source": "/Users/batudemir/.codex/generated_images/01a1eef2-089f-7241-a29a-6c6e3ea22042/exec-0b7c17cb-c3fd-460b-a22c-2494dd9f797a.png",
+    "status": "visual-review",
+    "tool": "built-in image_gen",
+    "transparent_background_requested": true
+  },
+  {
+    "id": "23-seated",
+    "label": "Oturuş",
+    "source": "/Users/batudemir/.codex/generated_images/01a1eef2-089f-7241-a29a-6c6e3ea22042/exec-e600cace-7e46-4f55-bb93-c53e979f0983.png",
+    "status": "visual-review",
+    "tool": "built-in image_gen",
+    "transparent_background_requested": true
+  },
+  {
+    "id": "24-heart-hug",
+    "label": "Kalbe sarılma",
+    "source": "/Users/batudemir/.codex/generated_images/01a1eef2-089f-7241-a29a-6c6e3ea22042/exec-0bef3468-d627-415b-bb21-ecca9a0c34aa.png",
+    "status": "visual-review",
+    "tool": "built-in image_gen",
+    "transparent_background_requested": true
+  },
+  {
+    "id": "25-peek",
+    "label": "Kenardan bakış",
+    "source": "/Users/batudemir/.codex/generated_images/01a1eef2-089f-7241-a29a-6c6e3ea22042/exec-8e894d9a-c819-4865-877a-7b481211ec9e.png",
+    "status": "visual-review",
+    "tool": "built-in image_gen",
+    "transparent_background_requested": true
+  },
+  {
+    "id": "26-butterfly",
+    "label": "Kelebeği izleme",
+    "source": "/Users/batudemir/.codex/generated_images/01a1eef2-089f-7241-a29a-6c6e3ea22042/exec-27268c94-180e-4307-bf56-e38a0a8b70cd.png",
+    "status": "visual-review",
+    "tool": "built-in image_gen",
+    "transparent_background_requested": true
+  },
+  {
+    "id": "27-tail-rest",
+    "label": "Kuyrukta dinlenme",
+    "source": "/Users/batudemir/.codex/generated_images/01a1eef2-089f-7241-a29a-6c6e3ea22042/exec-77f122b8-1496-4286-8a05-51608cff1166.png",
+    "status": "visual-review",
+    "tool": "built-in image_gen",
+    "transparent_background_requested": true
+  },
+  {
+    "id": "28-seated-back",
+    "label": "Arkadan oturuş",
+    "source": "/Users/batudemir/.codex/generated_images/01a1eef2-089f-7241-a29a-6c6e3ea22042/exec-bb3582c5-9c3e-4bf2-98c9-134fb8718bb4.png",
+    "status": "visual-review",
+    "tool": "built-in image_gen",
+    "transparent_background_requested": true
+  },
+  {
+    "id": "29-paws-sleep",
+    "label": "Patilerde uyku",
+    "source": "/Users/batudemir/.codex/generated_images/01a1eef2-089f-7241-a29a-6c6e3ea22042/exec-b3ff2532-fbc3-4682-9e2d-c6f8a39b5fa2.png",
+    "status": "visual-review",
+    "tool": "built-in image_gen",
+    "transparent_background_requested": true
+  },
+  {
+    "id": "30-blanket-sleep",
+    "label": "Battaniyede uyku",
+    "source": "/Users/batudemir/.codex/generated_images/01a1eef2-089f-7241-a29a-6c6e3ea22042/exec-85fad9db-949c-438f-9f8c-75dc03eda5bf.png",
+    "status": "visual-review",
+    "tool": "built-in image_gen",
+    "transparent_background_requested": true
+  },
+  {
+    "id": "31-blanket-awake",
+    "label": "Battaniyede uyanık",
+    "source": "/Users/batudemir/.codex/generated_images/01a1eef2-089f-7241-a29a-6c6e3ea22042/exec-d384463d-ed45-4115-8d17-6db635e1e757.png",
+    "status": "visual-review",
+    "tool": "built-in image_gen",
+    "transparent_background_requested": true
+  },
+  {
+    "id": "32-crown",
+    "label": "Taçlı Ragi",
+    "source": "/Users/batudemir/.codex/generated_images/01a1eef2-089f-7241-a29a-6c6e3ea22042/exec-19b57dc8-c8c2-4759-9d12-fe8a87e3b582.png",
+    "status": "visual-review",
+    "tool": "built-in image_gen",
+    "transparent_background_requested": true
+  },
+  {
+    "id": "33-backpack",
+    "label": "Çanta",
+    "source": "/Users/batudemir/.codex/generated_images/01a1eef2-089f-7241-a29a-6c6e3ea22042/exec-5aacaa2a-12eb-409d-95e1-0b0f1d41eba2.png",
+    "status": "visual-review",
+    "tool": "built-in image_gen",
+    "transparent_background_requested": true
+  },
+  {
+    "id": "34-book",
+    "label": "Kitap",
+    "source": "/Users/batudemir/.codex/generated_images/01a1eef2-089f-7241-a29a-6c6e3ea22042/exec-0dc708a8-ce4d-4f29-9af8-18595962ce55.png",
+    "status": "visual-review",
+    "tool": "built-in image_gen",
+    "transparent_background_requested": true
+  },
+  {
+    "id": "35-pencil",
+    "label": "Kalem",
+    "source": "/Users/batudemir/.codex/generated_images/01a1eef2-089f-7241-a29a-6c6e3ea22042/exec-894fd12c-07c8-494c-bc62-108602b8343a.png",
+    "status": "visual-review",
+    "tool": "built-in image_gen",
+    "transparent_background_requested": true
+  },
+  {
+    "id": "36-magnifier",
+    "label": "Büyüteç",
+    "source": "/Users/batudemir/.codex/generated_images/01a1eef2-089f-7241-a29a-6c6e3ea22042/exec-1da9058c-ed9e-4d47-8374-c7d7d402acd0.png",
+    "status": "visual-review",
+    "tool": "built-in image_gen",
+    "transparent_background_requested": true
+  },
+  {
+    "id": "37-star",
+    "label": "Yıldız",
+    "source": "/Users/batudemir/.codex/generated_images/01a1eef2-089f-7241-a29a-6c6e3ea22042/exec-ea199863-da2b-4cb0-8de1-68f0e0a1e590.png",
+    "status": "visual-review",
+    "tool": "built-in image_gen",
+    "transparent_background_requested": true
+  },
+  {
+    "id": "38-heart",
+    "label": "Kalp",
+    "source": "/Users/batudemir/.codex/generated_images/01a1eef2-089f-7241-a29a-6c6e3ea22042/exec-fdbe9faf-caa4-4ebc-b339-b737933bb2e2.png",
+    "status": "visual-review",
+    "tool": "built-in image_gen",
+    "transparent_background_requested": true
+  },
+  {
+    "id": "39-tail",
+    "label": "Kuyruk",
+    "source": "/Users/batudemir/.codex/generated_images/01a1eef2-089f-7241-a29a-6c6e3ea22042/exec-a79293d5-f079-4a86-8750-41edde5cce4b.png",
+    "status": "needs-edge-cleanup",
+    "tool": "built-in image_gen",
+    "transparent_background_requested": true
+  },
+  {
+    "id": "40-pawprint",
+    "label": "Pati izi",
+    "source": "/Users/batudemir/.codex/generated_images/01a1eef2-089f-7241-a29a-6c6e3ea22042/exec-948662a7-fd06-4218-aa63-04b6da15f2fa.png",
+    "status": "needs-edge-cleanup",
+    "tool": "built-in image_gen",
+    "transparent_background_requested": true
+  },
+  {
+    "id": "41-sleep-symbol",
+    "label": "Uyku işareti",
+    "source": "/Users/batudemir/.codex/generated_images/01a1eef2-089f-7241-a29a-6c6e3ea22042/exec-b59db4aa-f537-4718-8b25-1815b14fe7dd.png",
+    "status": "needs-edge-cleanup",
+    "tool": "built-in image_gen",
+    "transparent_background_requested": true
+  },
+  {
+    "id": "42-exclamation",
+    "label": "Heyecan işareti",
+    "source": "/Users/batudemir/.codex/generated_images/01a1eef2-089f-7241-a29a-6c6e3ea22042/exec-1e04266a-7717-456b-8eca-c79bbad00856.png",
+    "status": "needs-edge-cleanup",
+    "tool": "built-in image_gen",
+    "transparent_background_requested": true
+  },
+  {
+    "id": "43-writing-new",
+    "label": "Yeni: masal yazma",
+    "source": "/Users/batudemir/.codex/generated_images/01a1eef2-089f-7241-a29a-6c6e3ea22042/exec-1562101c-0ba8-41ad-b55e-b2522d47c564.png",
+    "status": "visual-review",
+    "tool": "built-in image_gen",
+    "transparent_background_requested": true
+  },
+  {
+    "id": "44-guide-new",
+    "label": "Yeni: rehberlik",
+    "source": "/Users/batudemir/.codex/generated_images/01a1eef2-089f-7241-a29a-6c6e3ea22042/exec-cd7dc0ed-3e38-483c-a754-82527587c697.png",
+    "status": "visual-review",
+    "tool": "built-in image_gen",
+    "transparent_background_requested": true
+  },
+  {
+    "id": "45-retry-new",
+    "label": "Yeni: yeniden deneyelim",
+    "source": "/Users/batudemir/.codex/generated_images/01a1eef2-089f-7241-a29a-6c6e3ea22042/exec-c3d7e456-0ee2-4841-9ebc-264b60605dfd.png",
+    "status": "visual-review",
+    "tool": "built-in image_gen",
+    "transparent_background_requested": true
+  }
+]
