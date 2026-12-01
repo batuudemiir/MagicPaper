@@ -75,7 +75,8 @@ struct LibraryItem: Identifiable, Equatable {
     var accessibilityStatus: String? {
         let status: String?
         switch badge {
-        case .progress(let p): status = "yarım, yüzde \(Int(p * 100)) okundu"
+        // İlk sayfada açık kalan masal da yarım sayılır; "yüzde 0 okundu" denmez.
+        case .progress(let p): status = Int(p * 100) > 0 ? "yarım, yüzde \(Int(p * 100)) okundu" : "yarım, okumaya başlandı"
         case .episode(let n, let total): status = "seri, \(n). bölüm, \(total) bölümden"
         case .favorite: status = "favori"
         case nil: status = progress >= 1 ? "okundu" : nil
