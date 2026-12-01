@@ -1305,6 +1305,7 @@
     {
       "id": "object_shell_001",
       "name": "deniz kabuğu",
+      "hasPossessiveEnding": true,
       "description": "İçinden deniz sesi gelen kabuk.",
       "compatibleThemes": [
         "discovery",
@@ -1351,6 +1352,7 @@
     {
       "id": "object_star_stone_001",
       "name": "yıldız taşı",
+      "hasPossessiveEnding": true,
       "description": "Yıldız şeklinde parlak taş.",
       "compatibleThemes": [
         "courage"
@@ -1570,6 +1572,7 @@
     {
       "id": "object_goggles_001",
       "name": "kaşif gözlüğü",
+      "hasPossessiveEnding": true,
       "description": "Her şeyi daha net gösteren gözlük.",
       "compatibleThemes": [
         "discovery"
@@ -1587,7 +1590,8 @@
       "interests": [
         "treasure"
       ],
-      "keepsakeName": "gözlük"
+      "keepsakeName": "gözlük",
+      "keepsakeHasPossessiveEnding": false
     },
     {
       "id": "object_music_box_001",

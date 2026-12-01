@@ -403,9 +403,17 @@ public struct OfflineStoryComposer: Sendable {
         }
 
         if let line = episode?.plotLine {
-            guard let index = pages.indices.dropLast().last(where: { pages[$0].refrain == nil }) else {
+            // The latest page of the second half that can carry the line and
+            // still be read aloud inside the band's page budget. Never the
+            // closing page, never a refrain page. With none, this episode is
+            // not written and the planner picks another.
+            let budget = blueprint.ageRange.pageBudget.upper
+            let lineWords = TextMetrics.wordCount(line.text)
+            guard let index = pages.indices.dropFirst(pages.count / 2).dropLast().last(where: {
+                pages[$0].refrain == nil && TextMetrics.wordCount(pages[$0].text) + lineWords <= budget
+            }) else {
                 throw OfflineSelectionError.noVariantSatisfying(
-                    constraint: "a page for the series plot link", beat: .revisit, page: 1)
+                    constraint: "a page for the series plot link within the page budget", beat: .revisit, page: 1)
             }
             pages[index] = pages[index].appendingRecall(id: line.id, text: line.text)
         }
@@ -973,7 +981,9 @@ public struct OfflineStoryComposer: Sendable {
         .init(
             object.keepsakeName ?? object.name,
             isProperNoun: object.isProperNoun,
-            hasPossessiveEnding: object.hasPossessiveEnding,
+            hasPossessiveEnding: object.keepsakeName == nil
+                ? object.hasPossessiveEnding
+                : object.keepsakeHasPossessiveEnding ?? object.hasPossessiveEnding,
             blocksSoftening: object.blocksSoftening)
     }
 

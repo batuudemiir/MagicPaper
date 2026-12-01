@@ -231,9 +231,9 @@ enum RecallComposer {
                 hasPossessiveEnding: place.hasPossessiveEnding, blocksSoftening: place.blocksSoftening)
         }
         if cue.tier == .discoveryAgain, let object {
-            table[discoverySlot] = .init(
-                object.name, isProperNoun: object.isProperNoun,
-                hasPossessiveEnding: object.hasPossessiveEnding, blocksSoftening: object.blocksSoftening)
+            // The remembered register ("kâğıt fener", not "renkli bir kâğıt
+            // fener"), as a series episode remembers its keepsake.
+            table[discoverySlot] = OfflineStoryComposer.keepsakeSlot(object)
         }
         let rendered = TurkishTextRenderer.render(chosen.text, slots: table)
         guard rendered.isClean else { return nil }

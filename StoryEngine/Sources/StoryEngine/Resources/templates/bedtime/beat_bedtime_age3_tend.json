@@ -176,7 +176,7 @@
     },
     {
       "id": "bt3_moon_td_01",
-      "text": "\"Bak,\" dedi {{child.name}}. {{companion.name}} da aynı yere baktı.",
+      "text": "\"Bak,\" dedi {{child.name}}. {{companion.name}} başını çevirip baktı.",
       "requiredSlots": [
         "child.name",
         "companion.name"
