@@ -55,6 +55,29 @@ enum StoryCreationSteps {
         isBedtime && available.contains(.bedtime) ? .bedtime : nil
     }
 
+    /// "Bana sürpriz yap"ın modu, çocuğa göre (1 Aralık 2026).
+    ///
+    /// - Uyku saatinde uyku masalı: gece sürprizi sakin biter.
+    /// - Yoksa son masallarda en az görülen modlar arasından (`StoryModeResolver`
+    ///   ile aynı pencere ve ağırlık) çocuğun en çok sonuna kadar okuduğu mod,
+    ///   tek başına öndeyse. Eşitlikte motorun kararı (`resolved`) kalır.
+    static func surpriseMode(resolved: StoryMode, available: [StoryMode], recent: [StoryMode],
+                             isBedtime: Bool, scores: [StoryMode: Int]) -> StoryMode {
+        if isBedtime, available.contains(.bedtime) { return .bedtime }
+        let window = Array(recent.prefix(StoryModeResolver.historyWindow))
+        func weight(_ mode: StoryMode) -> Int {
+            window.enumerated().reduce(0) { sum, entry in
+                entry.element == mode ? sum + (StoryModeResolver.historyWindow - entry.offset) : sum
+            }
+        }
+        let candidates = StoryMode.allCases.filter(available.contains)
+        guard let lowest = candidates.map(weight).min() else { return resolved }
+        let freshest = candidates.filter { weight($0) == lowest }
+        guard freshest.count > 1, let best = freshest.map({ scores[$0, default: 0] }).max() else { return resolved }
+        let leaders = freshest.filter { scores[$0, default: 0] == best }
+        return leaders.count == 1 ? leaders[0] : resolved
+    }
+
     /// Kurulabilir modlar, ekran sırasıyla (K5). Kurulamayan mod gösterilmez;
     /// öne çıkan mod varsa ilk sırada.
     static func shownModes(_ available: [StoryMode], emphasized: StoryMode? = nil) -> [StoryMode] {

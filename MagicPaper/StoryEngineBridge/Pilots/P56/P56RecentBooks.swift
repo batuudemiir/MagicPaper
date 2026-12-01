@@ -57,6 +57,22 @@ enum P56RecentBooks {
         return score.compactMapValues { $0 > 0 ? 3 : ($0 < 0 ? 1 : nil) }
     }
 
+    /// Kaç kez bitirilen kitap "sevilen" sayılır (1 Aralık 2026).
+    static let favoriteCompletions = 3
+
+    /// Çocuğun en az `favoriteCompletions` kez bitirdiği kitaplar, en yenisi
+    /// önce. Aynı kitabın kopyaları (geri dönüşte yeniden yazılan) toplanır.
+    /// Motor bunları yalnız Sürpriz'de ve arada bir geri verir.
+    static func favoriteIDs(forChild childID: UUID, in stories: [Story],
+                            usage: [UUID: StoryUsageStore.Stats]) -> [String] {
+        var finished: [String: Int] = [:]
+        for story in stories where story.childProfileID == childID {
+            guard let id = bookID(of: story), let stats = usage[story.id] else { continue }
+            finished[id, default: 0] += stats.completions
+        }
+        return ids(forChild: childID, in: stories).filter { finished[$0, default: 0] >= favoriteCompletions }
+    }
+
     /// Bu çocuğun beşliden en az bir masalını aldığı arkadaşlar. Seçim
     /// ekranı tanışılmamış arkadaşa "Yeni" der (27 Kasım 2026).
     static func metCompanionIDs(forChild childID: UUID, in stories: [Story]) -> Set<String> {
