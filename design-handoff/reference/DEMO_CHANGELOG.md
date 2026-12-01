@@ -258,6 +258,23 @@ Bu dosya, MagicPaper Kids demo canvas'ının hafızası. Kaynak koddaki CLAUDE.m
 - Main sürümündeki MPSkyPage düzeni korundu. Etkilenen dosyalar StoryMapView.swift ve Assets.xcassets/StoryMap.
 - Katalog eşleşmeleri ve Swift sözdizimi kontrol edildi. Uygulama testleri ve simülatör doğrulaması yapılmadı.
 
+### 2026-11-28 · codex/profile-portraits-main · Beş karakter için eşleşen profil pozları
+
+- Beş karakterin her birinde profil portresi, sakin bakış, meraklı yan bakış ve gözleri kapalı gülümseme bulunuyor. Tarçın referans alındı, diğer dört karakter için 12 yeni çizim üretildi. Kestane'nin kayıtlı seçim kimlikleri korundu.
+- Katalog kontrolünde her karakter için dört benzersiz seçenek doğrulandı. iPhone Debug derlemesi geçti, pakette 20 avatar bulundu ve iPhone 16 üzerinde 2.0 (6) kurulumu doğrulandı. Cihaz kilitli olduğu için uygulama uzaktan açılamadı. XCTest çalıştırılmadı.
+- Dosyalar: `MagicPaper/Screens/Hero/ProfileAvatar.swift`, `MagicPaper/Assets.xcassets/Avatars/`, `MagicPaperTests/ProfileAvatarTests.swift` ve bu günlük.
+
+### 2026-11-27 · codex/profile-portraits-main@80e4dc3f · Güncel main tabanlı paket telefona kuruldu
+
+- GitHub main (98415af6) ile profil portresi değişikliğini içeren imzalı Debug paketine yerel derleme numarası 5 verildi.
+- Derleme başarılı, beş portre varlık kataloğunda doğrulandı. iPhone 16 uygulama listesi 2.0 (5) gösterdi ve uygulama açıldı. Profil ekranı telefonda ayrıca incelenmedi.
+
+### 2026-11-27 · codex/profile-portraits-main · Beş portre güncel profil seçicisinde
+
+- GitHub main ile eşleşen 98415af6 tabanında, Profilini düzenle seçicisine beş V4 portre eklendi. Tarçın ve Kestane'nin önceki avatarları ile kayıtlı seçimleri kullanılabiliyor. Karakter çipleri dar ekranda alt satıra geçiyor.
+- İmzalı iPhone Debug derlemesi geçti. Beş portre uygulamanın derlenmiş varlık kataloğunda Avatars ad alanıyla doğrulandı. Kablosuz iPhone yüklemesi bağlantı kopması ve zaman aşımı nedeniyle doğrulanamadı. Test paketi ve simülatör çalıştırılmadı.
+- Dosyalar: `MagicPaper/Screens/Hero/ProfileAvatar.swift`, `MagicPaper/Assets.xcassets/Avatars/` ve bu günlük.
+
 ### 2026-11-27 · main@445c0f3 · Alt çubuk, ana sayfa ve akıllı motor main'e alındı
 
 - Batuhan'ın isteğiyle (27 Kasım, "tümünü maine birleştir, telefonda bakarım") üç dal main'e birleşti: `claude/project-thread-ccophg` (PR #10, iOS 26'da mor Masal yaz dairesi geri, sekmeler Liquid Glass), `claude/project-thread-4oo21x` (ana sayfa: boyalı başlık, kapaklı bu akşam kartı, resimli modlar ve raflar) ve `claude/project-thread-6lpubi` (masal motoru okuma geçmişine bakar: göz atma, çeşitlilik, Sürpriz ağırlıkları; seçim ekranında "Yeni" ipucu).
