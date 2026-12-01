@@ -122,12 +122,13 @@ function start(mode = "adventure") {
   section.append(form);
   show(section);
 }
-function openBook(nextBook) {
+function openBook(nextBook, firstPage = 0) {
   book = nextBook;
-  pageNumber = 0;
+  pageNumber = firstPage;
   renderPage();
 }
 function renderPage() {
+  if (book.id) saveBookmark(book, pageNumber);
   const page = book.pages[pageNumber];
   const section = make("article", "page");
   const title = heading(book.title);
@@ -189,6 +190,7 @@ function renderPage() {
   show(section);
 }
 function finishBook() {
+  if (book.id) saveBookmark(book, 0);
   const section = make("section", "ending");
   section.append(
     art("ragi-wave"),
@@ -234,105 +236,183 @@ document
   .forEach((button) =>
     button.addEventListener("click", () => start(button.dataset.mode)),
   );
+const bookmarks = new Map();
+const shelfLabels = new Map();
+
+function savedPage(original) {
+  let page = bookmarks.get(original.id);
+  if (page === undefined) {
+    try {
+      page = Number(localStorage.getItem("magicpaper.web.page." + original.id));
+    } catch {
+      return 0;
+    }
+  }
+  return Number.isInteger(page) && page >= 0 && page < original.pages.length
+    ? page
+    : 0;
+}
+function shelfLabel(original, page) {
+  const details = original.age + " yaş · " + original.minutes + " dk";
+  return page ? details + " · " + (page + 1) + ". sayfadan devam" : details;
+}
+function saveBookmark(original, page) {
+  bookmarks.set(original.id, page);
+  try {
+    const key = "magicpaper.web.page." + original.id;
+    if (page) localStorage.setItem(key, String(page));
+    else localStorage.removeItem(key);
+  } catch {
+    /* This tab still remembers the place if the browser blocks storage. */
+  }
+  shelfLabels.get(original.id).textContent = shelfLabel(original, page);
+}
 for (const original of originals) {
   const tile = action("", "book-card", () =>
-    openBook({ ...original, label: "MagicPaper Originals" }),
+    openBook(
+      { ...original, label: "MagicPaper Originals" },
+      savedPage(original),
+    ),
   );
   const cover = make("span", "cover-wrap");
-  const img = art(original.id + "-cover");
-  img.loading = "lazy";
-  cover.append(img);
-  tile.append(
-    cover,
-    make("strong", "", original.title),
-    make("span", "meta", original.age + " yaş · " + original.minutes + " dk"),
-  );
+  const image = art(original.id + "-cover");
+  image.loading = "lazy";
+  cover.append(image);
+  const label = make("span", "meta", shelfLabel(original, savedPage(original)));
+  shelfLabels.set(original.id, label);
+  tile.append(cover, make("strong", "", original.title), label);
   select("#shelf").append(tile);
 }
 
-const screenDescriptions = {
-  home: {
-    title: "Ana sayfa",
-    alt: "MagicPaper ana sayfasında İrem için masal önerisi ve okumaya devam düğmesi",
+const discoveryScenes = {
+  clock: {
+    id: "saatin-icindeki-ninni",
+    page: 2,
+    excerpt:
+      "İki kardeş kulaklarını dikti. Arkalarında küçük pirinç çarklar yavaş yavaş dönüyordu.",
+    word: "çarklar",
+    definition:
+      "Çark, dönerken başka bir parçayı da hareket ettirebilen dişli bir tekerlektir.",
+    alt: "Minik ile Mısra eski saatin dişli çarklarını dinliyor.",
+    prompt:
+      "Gözlerinizi kapatıp odadaki en hafif sesi dinleyin. O sesi yalnızca ağzınızla nasıl taklit edersiniz?",
   },
-  tales: {
-    title: "Masallar",
-    alt: "Masallar ekranında öne çıkan Kırmızı Başlıklı Kız ve hikâye rafları",
+  snow: {
+    id: "kirmizi-atkidaki-kar-tanesi",
+    page: 2,
+    excerpt:
+      "Tozkar patisine yakından baktı. Ama kar tanesi gitmişti. Yerinde küçük bir su damlası vardı.",
+    word: "damlası",
+    definition:
+      "Damla, suyun veya başka bir sıvının tek başına duran küçücük parçasıdır.",
+    alt: "Tozkar, patisine konan kar tanesinin yerinde bir su damlası görüyor.",
+    prompt:
+      "Bir buz parçasını tabağa koyun. Çocuğunuza sorun: “Biraz beklersek tabakta ne göreceğiz?” Sonra birlikte bakın.",
   },
-  library: {
-    title: "Kitaplık",
-    alt: "Kitaplık ekranında filtreler, okumaya devam alanı ve kişisel kitap rafı",
+  light: {
+    id: "kar-tepesindeki-yesil-isik",
+    page: 3,
+    excerpt:
+      "Trenin sarı lambası dönemece vardı. Tık. Kar Tepesi'nde yeşil ışık yandı.",
+    word: "dönemece",
+    definition: "Dönemeç, bir yolun kıvrılıp yön değiştirdiği yerdir.",
+    alt: "Minik trenin lambasını ve tepedeki yeşil ışığı izliyor.",
+    prompt:
+      "Bir kaşığı pencereye doğru tutun. Çocuğunuz kaşığı yavaşça çevirdiğinde üzerindeki aydınlık yer nasıl değişiyor?",
   },
 };
-const screenButtons = document.querySelectorAll("[data-screen]");
-const screenImage = select("#screen-image");
-let screenTransition;
-for (const button of screenButtons) {
+let activeScene;
+const sceneButtons = document.querySelectorAll("[data-discovery]");
+function enterScene(key) {
+  activeScene = discoveryScenes[key];
+  const original = originals.find((item) => item.id === activeScene.id);
+  const page = original.pages[activeScene.page - 1];
+  const sceneArt = select("#discovery-image");
+  sceneArt.src = storyArt[page.art];
+  sceneArt.alt = activeScene.alt;
+  select("#sample-credit").textContent =
+    original.title + " · Sayfa " + activeScene.page;
+  const note = select("#word-detail");
+  note.hidden = true;
+  note.textContent = activeScene.definition;
+  const word = action(activeScene.word, "word", () => {
+    note.hidden = !note.hidden;
+    word.setAttribute("aria-expanded", String(!note.hidden));
+  });
+  word.setAttribute("aria-expanded", "false");
+  word.setAttribute("aria-controls", "word-detail");
+  const [before, after] = activeScene.excerpt.split(activeScene.word);
+  select("#sample-excerpt").replaceChildren(before, word, after);
+  select("#sample-prompt").textContent = activeScene.prompt;
+  sceneButtons.forEach((b) =>
+    b.setAttribute("aria-pressed", String(b.dataset.discovery === key)),
+  );
+}
+function animateChange(element) {
+  if (document.documentElement.classList.contains("paused") || !element.animate)
+    return;
+  element.animate(
+    [
+      { opacity: 0.55, transform: "translateY(4px)" },
+      { opacity: 1, transform: "none" },
+    ],
+    { duration: 240, easing: "ease-out" },
+  );
+}
+for (const button of sceneButtons)
   button.addEventListener("click", () => {
     if (button.getAttribute("aria-pressed") === "true") return;
-    const key = button.dataset.screen;
-    for (const item of screenButtons)
-      item.setAttribute("aria-pressed", String(item === button));
-    screenImage.src = storyArt["screen-" + key];
-    screenImage.alt = screenDescriptions[key].alt;
-    select("#screen-caption").textContent =
-      "iPhone · " + screenDescriptions[key].title;
-    screenTransition?.cancel();
-    if (
-      !document.documentElement.classList.contains("paused") &&
-      screenImage.animate
-    ) {
-      screenTransition = screenImage.animate(
-        [
-          { opacity: 0.3, transform: "translateX(5px)" },
-          { opacity: 1, transform: "none" },
-        ],
-        { duration: 260, easing: "ease-out" },
-      );
-    }
+    enterScene(button.dataset.discovery);
+    animateChange(select("#spread"));
   });
-}
-const hotspots = document.querySelectorAll("[data-note]");
-const sceneNote = select("#scene-note");
-function closeSceneNote() {
-  sceneNote.hidden = true;
-  for (const spot of hotspots) spot.setAttribute("aria-expanded", "false");
-}
-for (const spot of hotspots) {
-  spot.addEventListener("click", () => {
-    const open = spot.getAttribute("aria-expanded") !== "true";
-    closeSceneNote();
-    if (open) {
-      spot.setAttribute("aria-expanded", "true");
-      sceneNote.textContent = spot.dataset.note;
-      sceneNote.hidden = false;
-    }
-  });
-}
-document.addEventListener("keydown", (event) => {
-  if (event.key === "Escape") closeSceneNote();
-});
-document.addEventListener("click", (event) => {
-  if (!event.target.closest(".hero-art")) closeSceneNote();
+enterScene("clock");
+select("#sample-book").addEventListener("click", () => {
+  const original = originals.find((item) => item.id === activeScene.id);
+  openBook(
+    { ...original, label: "MagicPaper Originals" },
+    activeScene.page - 1,
+  );
 });
 
+const steps = {
+  tales: ["Masallar", "Masallar ekranında kitap kapakları ve masal rafları."],
+  library: [
+    "Kitaplık",
+    "Kitaplık ekranında okumaya devam alanı ve kişisel kitap rafı.",
+  ],
+  home: ["Ana sayfa", "Ana sayfada İrem’in okuduğu kitaba devam etme düğmesi."],
+};
+const stepButtons = document.querySelectorAll("[data-step]");
+for (const button of stepButtons)
+  button.addEventListener("click", () => {
+    const key = button.dataset.step;
+    if (button.getAttribute("aria-pressed") === "true") return;
+    const image = select("#screen-image");
+    image.src = storyArt["screen-" + key];
+    image.alt = steps[key][1];
+    select("#screen-caption").textContent = "MagicPaper’da " + steps[key][0];
+    stepButtons.forEach((item) =>
+      item.setAttribute("aria-pressed", String(item === button)),
+    );
+    animateChange(image);
+  });
 const heroArt = select(".hero-art");
 if (matchMedia("(hover: hover) and (pointer: fine)").matches) {
   heroArt.addEventListener("pointermove", (event) => {
     if (document.documentElement.classList.contains("paused")) return;
-    const bounds = heroArt.getBoundingClientRect();
+    const r = heroArt.getBoundingClientRect();
     heroArt.style.setProperty(
-      "--px",
-      ((event.clientX - bounds.left) / bounds.width) * 9 - 4.5 + "px",
+      "--x",
+      ((event.clientX - r.left) / r.width) * 6 - 3 + "px",
     );
     heroArt.style.setProperty(
-      "--py",
-      ((event.clientY - bounds.top) / bounds.height) * 7 - 3.5 + "px",
+      "--y",
+      ((event.clientY - r.top) / r.height) * 6 - 3 + "px",
     );
   });
   heroArt.addEventListener("pointerleave", () => {
-    heroArt.style.removeProperty("--px");
-    heroArt.style.removeProperty("--py");
+    heroArt.style.removeProperty("--x");
+    heroArt.style.removeProperty("--y");
   });
 }
 if ("IntersectionObserver" in window) {
@@ -344,11 +424,11 @@ if ("IntersectionObserver" in window) {
         observer.unobserve(entry.target);
       }
     },
-    { threshold: 0.12 },
+    { threshold: 0.1 },
   );
   document
     .querySelectorAll(
-      ".section-heading,.device-stage,.world,.book-card,.invest-layout,.access-copy",
+      ".sectionhead,.spread,.screen-stage,.personal-grid,.book-card,.download-grid",
     )
     .forEach((node) => observer.observe(node));
 }

@@ -34,7 +34,7 @@ def build():
 
     images = []
     for path in sorted(ASSETS.glob("*.webp")):
-        if path.name in {"night.webp", "day.webp", "icon.webp"}:
+        if path.name in {"night.webp", "day.webp", "icon.webp", "popup-studio.webp"}:
             continue
         if path.name in static_images:
             selector = f'[data-inline-art="{static_images[path.name]}"]'
