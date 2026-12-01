@@ -209,6 +209,11 @@ Bu dosya, MagicPaper Kids demo canvas'ının hafızası. Kaynak koddaki CLAUDE.m
 
 ## Değişiklik günlüğü
 
+### 2026-12-01 · main · Apple ve Google giriş incelemesi
+
+- Yerel Firebase plist'indeki bundle ID ile iOS hedefi ve Google dönüş şemasıyla yerel Xcode ayarı eşleşiyor. Apple yetkisi kaynakta ve Release hedefinde mevcut.
+- Uygulama kodu ve yapılandırma dosyaları değiştirilmedi. Test çalıştırılmadı. TestFlight paketi, canlı Firebase sağlayıcı ayarları ve cihazdaki giriş hatası doğrulanamadı.
+
 ### 2026-12-01 · main (513d82e2 entegrasyonu) · Claude ve Codex çalışmalarının birleşimi
 
 - PR #13–#23'ün güncel GitHub commit'leri, yerel main ve son V4 çizimleri hedef Xcode projesinin çalışma kopyasında birleşti. İki dalın günlük kayıtları korundu.
