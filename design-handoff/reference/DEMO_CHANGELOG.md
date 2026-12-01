@@ -180,6 +180,12 @@ Bu dosya, MagicPaper Kids demo canvas'ının hafızası. Kaynak koddaki CLAUDE.m
 
 ## Değişiklik günlüğü
 
+### 2026-12-01 · main · V4 çizim kapsamı ve yeni sahne çizimleri
+
+- İkinci tur çizim eşleşmeleri ile üçüncü turdaki 25 şeffaf PNG ve 72 sayfa eşleşmesi main dalına aktarıldı.
+- StoryArtResources kaynakları ve politika SHA-256 değeri doğrulandı. Seçim ölçümünde 90 kitabın tamamına, toplam 221 sayfaya çizim bağlanıyor.
+- Görseller yeni üretilen V4 masallarda seçiliyor. iOS 27 simülatör çalışma zamanı kullanılamadığı için cihaz testi çalıştırılmadı.
+
 ### 2026-11-30 · main@c7cb30ec · Uzaktan içerik main entegrasyonu
 
 - İmzalı haftalık seçki (`a4de0132`) ve canlı Firebase adresi (`c7cb30ec`) main dalına alındı. Mevcut günün masalı davranışı korundu.
