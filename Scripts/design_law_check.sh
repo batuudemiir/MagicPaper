@@ -1,7 +1,7 @@
 #!/bin/bash
 # Tasarım yasası denetimi (AGENTS.md > Design law > Doğrulama), 25 Kasım 2026.
 #
-# AGENTS.md'deki altı grep'i tek yerde koşar. İsabet varsa hepsini yazar ve
+# AGENTS.md'deki yedi grep'i tek yerde koşar. İsabet varsa hepsini yazar ve
 # 1 ile çıkar. Bilinçli istisnalar Scripts/design_law_allowlist.txt'te.
 # CI: .github/workflows/design-law.yml (her PR'da, Linux'ta, saniyeler sürer).
 # Yerelde: Scripts/design_law_check.sh
@@ -61,6 +61,9 @@ grep -rn -e "UIImpactFeedbackGenerator" -e "sensoryFeedback" "${SW[@]}" | grep -
 grep -rnE "\"[^\"]*([Üü]ret|[Oo]luştur|saniyeler içinde|anında|[Yy]apay zeka)[^\"]*\"" "${SW[@]}" \
   | grep -v -e "///" -e "#Preview" -e "print(" -e "logger\." -e "[Pp]rofil" -e PDF -e "[Dd]avet" -e hesab \
   | report dil "Masal yazılır; 'üretilir/oluşturulur', hız vaadi ve 'yapay zeka' yok"
+
+grep -rnE "MPColor\.(backgroundSurface|backgroundKid)\.opacity\(0\)" "${SW[@]}" \
+  | report kagit "Sahne beyaza degrade ile erimez; altına kâğıt kenarı (MPPaperLip) gelir"
 
 if [ "$fail" -ne 0 ]; then
   echo

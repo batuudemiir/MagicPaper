@@ -180,6 +180,15 @@ Bu dosya, MagicPaper Kids demo canvas'ının hafızası. Kaynak koddaki CLAUDE.m
 
 ## Değişiklik günlüğü
 
+### 2026-12-02 · claude/project-thread-ap8dos · Kitap sayfası kimliği
+
+- Batuhan'ın seçtiği yön: arayüz resimli kitabın sayfası, çizimler levha, Ragi rehber (maket https://claude.ai/artifact/2pGLfWWTMKd8hS14WhQYry; tasarım ve plan `docs/superpowers/`).
+- `MPPaperLip`: ana sayfa başlığındaki kâğıt kenarı paylaşılan bileşen oldu ve `MPArtHero`'ya (klasik ve seri detayı) girdi; metin kenarın üstünde kalsın diye alt dolgu büyüdü.
+- Bu akşam kartının eski sahneli çeşidindeki eğik kapak düz. Kilitli rozet ve segment izi bej yerine lila nötr (`MPColor.locked*`, `segmentTrack`).
+- Kural: AGENTS.md Design law'a "Kitap sayfası", MARKA.md'ye beşinci imza "Kâğıt kenarı"; yeni grep `kagit` (beyaza degrade yok, istisna `GunlukSceneFooter`).
+- Fısıldayan Orman manzarası için çizim tarifi: `docs/marka/FISILDAYAN_ORMAN_MANZARA_TARIFI.md`.
+- Test: tasarım yasası grep'leri temiz; derleme CI'da. Telefonda bakılmadı.
+
 ### 2026-12-02 · claude/project-thread-ap8dos · Ana sayfa başlığının alt kenarı, mor Masal yaz dairesi
 
 - Batuhan: "yukarıdaki çizimin beyaza geçiş degradesi amatörce". Manzara görsellerinin (`Scenes/homeSceneDay`, `homeSceneNight`) altındaki sarıdan kreme boyanmış geçiş kırpıldı (1536×1024 → 1536×864); krem bant beyaz sayfaya ikinci bir dikiş veriyordu. Sayfanın beyaz kâğıdı artık manzaranın üstüne yuvarlak omuzlarla biner (`HomeHeaderScene.band`, yarıçap `MPRadius.sheet`), Ragi ayakları o kenarda. İlk kartla aradaki boşluk daraldı.

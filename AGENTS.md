@@ -239,6 +239,7 @@ history: `docs/MagicPaper_Design_System.md`.
 - Düğme yalnızca `MPButton` ve `MPCircleButton` (karar: 7 Kasım 2026): `primary` 56 pt, ekranda bir tane, basınca yüzü kenarın üstüne iner (`MPPressStyle.onEdge`); `secondary` lavanta 52; `ghost` 48; `danger` yalnızca ebeveyn alanı; `outline` yalnızca giriş sağlayıcısı. Devre dışı düz gri ve kenarsız, saydamlık yok.
 - Gölge yalnızca `mpShadow(MP.Sh.*)`; çıplak `.shadow(...)` yok.
 - Gradient arayüz yüzeyinde ve butonda yok. Yalnızca malzeme taklidinde: kâğıt gölgelemesi, sayfa kıvrımı, kapak sanatı, parlaklık maskesi — ve illüstrasyon üstü metnin karartması (`MP.Scrim`, yalnızca `MPArtHero`; metin `MP.C.textOnArt*`). Tek arayüz istisnası gündüz masal sonunun mor zemini (`MP.C.endingSky`; karar: 24 Kasım 2026); yazı her zaman koyu durağın üstünde, ≥ 4.5:1. Ana sayfa başlığı, Profil ve menü sayfalarının (`MPSkyPage`) tepesi düz kâğıttır, koyu yazıyla (karar: 26 Kasım 2026, Batuhan: mor gök gradienti kötü duruyordu; İrem'in öğeleri ve dizilimi kaldı).
+- **Kitap sayfası** (karar: 2 Aralık 2026, Batuhan; `docs/superpowers/specs/2026-12-02-kitap-sayfasi-kimlik-design.md`): arayüz bir resimli kitabın sayfasıdır. Tam genişlikte boyalı sahne yalnızca ana sayfa başlığında (`HomeHeaderScene`), masal detayının başında (`MPArtHero`) ve okuyucuda; altında sayfanın kâğıdı yuvarlak omuzlarla sahnenin üstüne biner (`MPPaperLip`), sahne beyaza ya da kreme degrade ile erimez. Başka her çizim (kapak, Originals, klasik, mod resmi, arkadaş portresi) bir levhadır: `MPBookCover` ya da `mpKidSurface` sert kenarlı çerçevede, düz durur, eğilmez. Ragi okuru gezdiren rehberdir; beşli yalnızca masalların içindedir.
 - Cam (Liquid Glass) yalnızca içeriğin üstünde yüzen gezinme kontrollerinde: alt sekme çubuğu ve okuyucunun yüzen kontrolleri: kapat, favori/ayarlar kapsülü, alt çubuk ve sayfa kaydırıcısı (karar: 21 Ekim 2026). Yalnızca sistemin `glassEffect`'i, ayarı `MP.Glass`'tan; elle yapılmış cam taklidi yok. Çocuk alanının alt çubuğu bütün sürümlerde kendi çubuğumuz (`KidTabBar`; karar: 13 Kasım 2026, Batuhan, 22 Ekim'deki "iOS 26'da sistemin `TabView`'ı" kararının yerine): dört sekme cam kapsülde, "Masal yaz" yanında ayrı, marka renginde sert kenarlı dairede (cam değil), seçilmez, masal yazmayı açar; sürükleyerek seçme bizde, lavanta seçim yastığı parmağı izleyerek kayar. Kart, sayfa, sheet ve içerik butonu cam olmaz. iOS 26 öncesi yedek `.ultraThinMaterial` + `MP.C.edgeGlass`; Saydamlığı Azalt açıkken opak `MP.C.surfaceCard`. Üst başlıklar henüz bu kurala dahil değil.
 
 **Hareket**
@@ -294,9 +295,10 @@ grep -rnE "\.padding\((\.[a-z]+, )?[0-9]" --include='*.swift' MagicPaper
 grep -rn "fixedSize:" --include='*.swift' MagicPaper
 grep -rn -e "UIImpactFeedbackGenerator" -e "sensoryFeedback" --include='*.swift' MagicPaper | grep -v MPHaptics.swift
 grep -rnE "\"[^\"]*([Üü]ret|[Oo]luştur|saniyeler içinde|anında|[Yy]apay zeka)[^\"]*\"" --include='*.swift' MagicPaper | grep -v -e "///" -e "#Preview" -e "print(" -e "logger\." -e "[Pp]rofil" -e PDF -e "[Dd]avet" -e hesab
+grep -rnE "MPColor\.(backgroundSurface|backgroundKid)\.opacity\(0\)" --include='*.swift' MagicPaper
 ```
 
-Bu altı kontrol tek komutta: `Scripts/design_law_check.sh` (bilinçli istisnalar `Scripts/design_law_allowlist.txt`). GitHub her PR'da ve `main` / `irem` gönderiminde aynı betiği koşar (`.github/workflows/design-law.yml`); ihlal PR'ı kırmızı yapar ve satırı gösterir (karar: 25 Kasım 2026, Batuhan).
+Bu yedi kontrol tek komutta: `Scripts/design_law_check.sh` (bilinçli istisnalar `Scripts/design_law_allowlist.txt`). GitHub her PR'da ve `main` / `irem` gönderiminde aynı betiği koşar (`.github/workflows/design-law.yml`); ihlal PR'ı kırmızı yapar ve satırı gösterir (karar: 25 Kasım 2026, Batuhan).
 
 Dil grep'inin bilinen, canlı olmayan isabetleri (20 Ekim 2026): `Story.swift`'teki `displayName`'ler, `MPMascot` katalog notu, örnek masal metinleri ve `ClassicsCatalog` doğrulama mesajı.
 
