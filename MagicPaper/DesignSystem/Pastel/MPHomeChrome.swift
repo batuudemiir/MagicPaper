@@ -242,7 +242,7 @@ struct HomeHeaderScene<Header: View>: View {
     /// 2 Aralık 2026 (Batuhan: "beyaza geçiş degradesi amatörce"): resmin
     /// altındaki sarıdan kreme boyanmış geçiş kırpıldı, krem bant beyaz
     /// sayfaya dikiş veriyordu. Artık sayfanın beyaz kâğıdı manzaranın üstüne
-    /// yuvarlak omuzlarla biner (`sheetLip`), alttan açılan bir sayfa gibi; Ragi
+    /// yuvarlak omuzlarla biner (`MPPaperLip`), alttan açılan bir sayfa gibi; Ragi
     /// ayakları o kenarda durur. Kısa bantta Ragi küçülür.
     private func band(height: CGFloat) -> some View {
         let lip = compact ? MPSpacing.xl : MPRadius.sheet
@@ -264,11 +264,7 @@ struct HomeHeaderScene<Header: View>: View {
             .clipped()
             .animation(MP.M.gated(MP.M.slow), value: isNight)
             .accessibilityHidden(true)
-            UnevenRoundedRectangle(topLeadingRadius: lip, topTrailingRadius: lip, style: .continuous)
-                .fill(MPColor.backgroundSurface)
-                .frame(maxWidth: .infinity)
-                .frame(height: lip)
-                .accessibilityHidden(true)
+            MPPaperLip(radius: lip)
             HomeSceneMascot(isNight: isNight)
                 .scaleEffect(compact ? 0.7 : 1, anchor: .bottomTrailing)
                 .padding(.trailing, MPSpacing.xl)
@@ -384,8 +380,8 @@ struct HomeHeroCard: View {
                     ClassicCoverImage(asset: cover.asset, focus: cover.focus, seed: cover.asset)
                         .frame(width: Self.coverSize.width, height: Self.coverSize.height)
                         .clipShape(RoundedRectangle(cornerRadius: MPRadius.sm, style: .continuous))
-                        .mpKidSurface(MPColor.backgroundSurface, edge: MPWorldTone.lav.deep, radius: MPRadius.sm)
-                        .rotationEffect(.degrees(-5))
+                        // Levha düz durur (kitap sayfası kimliği, 2 Aralık 2026).
+                        .mpKidSurface(MPColor.backgroundSurface, edge: MPWorldTone.lav.edge, radius: MPRadius.sm)
                         .padding(.leading, MPSpacing.xl)
                         .padding(.bottom, MPSpacing.md)
                         .transition(.opacity)
