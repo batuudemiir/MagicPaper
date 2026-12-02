@@ -10,10 +10,10 @@ Yol haritası: `docs/STARTUP_PLANI.md`. Marka: `docs/MARKA.md`. Bu belge yayına
 | Uzaktan bayrak | Hazır: imzalı içerik akışındaki `flags` | Batuhan: akışı imzalayıp yayınlamak |
 | Web ve yasal sayfalar | Repodaki dört sayfa markada; yasal bağlantılar `magicpaper.app` (canlı, 11 Kasım `curl` ile denendi) | Batuhan: `magicpaperkids.com` web sitesi her yolda 404 (e-posta çalışıyor); erişilebilirlik sayfası hiçbir alan adında yok |
 | App Store görselleri | Testlerle birlikte, tüm fazlar bitince | Biz |
-| TestFlight 5-10 aile | Bekliyor | Batuhan: App Store Connect, aileler |
-| Kids Category | Öneri aşağıda | Batuhan karar verir |
+| TestFlight 5-10 aile | Bekliyor; aileler dış test grubuna eklenir | Batuhan: App Store Connect, aileler |
+| Kids Category | Karar (2 Aralık 2026): ilk sürüm kategori dışında, Kitaplar (ikincil Eğitim) | |
 | String Catalog | Bilerek ertelendi | |
-| iPad | Bilerek ertelendi | |
+| iPad | İlk sürüm yalnız iPhone (2 Aralık 2026) | |
 
 ## Huni
 
@@ -67,7 +67,7 @@ Kategori dışında da aynı kurallara uyuyoruz: üçüncü taraf analitik yok, 
 
 ## TestFlight (5-10 aile)
 
-1. App Store Connect'te iç test grubu; ailelerin Apple kimlikleri Batuhan'da.
+1. App Store Connect'te dış test grubu (iç test yalnız ekip üyeleri içindir); ilk derleme Beta App Review'dan geçer. Genel bağlantı ya da ailelerin Apple kimlikleri.
 2. Derleme: `ci_scripts` ve Xcode Cloud, ya da `ExportOptions.plist` ile arşiv.
 3. Ailelerden istenen: bir hafta, akşam okuması. Ebeveyne üç soru: ilk masala nasıl vardınız, masal sonu çocukta ne yaptı, "Büyükler için"i buldunuz mu?
 4. Huni açıksa sayılar; değilse gözlem notları.
@@ -75,4 +75,4 @@ Kategori dışında da aynı kurallara uyuyoruz: üçüncü taraf analitik yok, 
 ## Bilerek ertelenenler
 
 - **String Catalog:** uygulama yalnızca Türkçe. Taşıma bütün ekranlara dokunur, bugün kullanıcıya bir şey kazandırmaz. İkinci dil kararıyla yapılır.
-- **iPad (`sidebarAdaptable`):** cihaz ailesi iPad'i içeriyor, uygulama orada telefon düzeniyle açılıyor. Kenar çubuğu "Masal yaz" dairesinin rolünü değiştirir; iPad simülatöründe ayrı tasarım turu ister.
+- **iPad (`sidebarAdaptable`):** ilk sürüm yalnız iPhone (`TARGETED_DEVICE_FAMILY = 1`, 2 Aralık 2026). Yayınlanmış bir uygulamanın iPad desteği sonradan kaldırılamaz; iPad sonradan eklenebilir. Kenar çubuğu "Masal yaz" dairesinin rolünü değiştirir; iPad simülatöründe ayrı tasarım turu ister.
