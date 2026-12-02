@@ -74,7 +74,9 @@ struct HomeView: View {
     /// mod karosu · devam eden seri · yarım kalanlar rafı · haftanın seçkisi ·
     /// MagicPaper Originals · okuma yolculuğu. Bölümleri boşluk ayırır.
     private func content(topInset: CGFloat) -> some View {
-        VStack(alignment: .leading, spacing: MPSpacing.xxl) {
+        // Manzaranın altında beyaz kâğıdın yuvarlak kenarı zaten boşluk verir
+        // (2 Aralık 2026): kartı ona yaklaştır. Kısa bantta başlık kâğıtta.
+        VStack(alignment: .leading, spacing: typeSize.isAccessibilitySize ? MPSpacing.xxl : MPSpacing.sm) {
             header(topInset: topInset)
 
             VStack(alignment: .leading, spacing: MPSpacing.xxxl) {

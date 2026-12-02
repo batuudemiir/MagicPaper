@@ -237,10 +237,16 @@ struct HomeHeaderScene<Header: View>: View {
         }
     }
 
-    /// Manzara ve Ragi. Görsel hep alttan hizalı: boyanmış krem kenar iki
-    /// düzende de sayfaya oturur. Kısa bantta Ragi küçülür.
+    /// Manzara ve Ragi. Görsel hep alttan hizalı, alt kenarı çimende biter.
+    ///
+    /// 2 Aralık 2026 (Batuhan: "beyaza geçiş degradesi amatörce"): resmin
+    /// altındaki sarıdan kreme boyanmış geçiş kırpıldı, krem bant beyaz
+    /// sayfaya dikiş veriyordu. Artık sayfanın beyaz kâğıdı manzaranın üstüne
+    /// yuvarlak omuzlarla biner (`sheetLip`), alttan açılan bir sayfa gibi; Ragi
+    /// ayakları o kenarda durur. Kısa bantta Ragi küçülür.
     private func band(height: CGFloat) -> some View {
-        ZStack(alignment: .bottomTrailing) {
+        let lip = compact ? MPSpacing.xl : MPRadius.sheet
+        return ZStack(alignment: .bottomTrailing) {
             // Görsel `overlay`'de: dolduran (fill) resim yerleşime genişliğini
             // dayatmasın. İlk turda sayfa ekrandan taştı (19 Kasım, CI görüntüsü).
             ZStack {
@@ -258,10 +264,16 @@ struct HomeHeaderScene<Header: View>: View {
             .clipped()
             .animation(MP.M.gated(MP.M.slow), value: isNight)
             .accessibilityHidden(true)
+            UnevenRoundedRectangle(topLeadingRadius: lip, topTrailingRadius: lip, style: .continuous)
+                .fill(MPColor.backgroundSurface)
+                .frame(maxWidth: .infinity)
+                .frame(height: lip)
+                .accessibilityHidden(true)
             HomeSceneMascot(isNight: isNight)
                 .scaleEffect(compact ? 0.7 : 1, anchor: .bottomTrailing)
                 .padding(.trailing, MPSpacing.xl)
-                .padding(.bottom, compact ? MPSpacing.lg : MPSpacing.xxl)
+                // Ayaklar kâğıdın kenarında, birkaç nokta içeride.
+                .padding(.bottom, lip - MPSpacing.xs)
         }
         .frame(maxWidth: .infinity)
     }
