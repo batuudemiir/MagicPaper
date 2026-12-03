@@ -329,10 +329,11 @@ struct HomeView: View {
 
     private func refreshHalfRead() {
         let profile = profileManager.currentProfile
-        let stories = MPStoryGate.visible(storyManager.stories).filter { $0.belongs(to: profile) }
+        let stories = MPStoryGate.visible(storyManager.stories).filter { $0.belongs(to: profile) && ($0.mpProgress > 0 || MPContinueReading.isResumable($0)) && $0.mpProgress < 1 }
         let library = ClassicsLibrary.shared
-        let classics = ClassicProgressStore.shared.entries.compactMap { id, entry in
-            library.tale(id).map { (tale: $0, fraction: entry.isFinished ? 1 : entry.fraction, openedAt: entry.openedAt) }
+        let classics: [(tale: ClassicTale, fraction: Double, openedAt: Date)] = ClassicProgressStore.shared.entries.compactMap { id, entry in
+            guard !entry.isFinished, entry.fraction > 0, entry.fraction < 1 else { return nil }
+            return library.tale(id).map { (tale: $0, fraction: entry.isFinished ? 1 : entry.fraction, openedAt: entry.openedAt) }
         }
         let model = LibraryShelfModel.build(
             stories: stories,
@@ -342,7 +343,7 @@ struct HomeView: View {
         var items = model.continueItems(limit: 7)
         // En yenisi bu akşamın kartında ("Kaldığın yerden").
         if case .resume = feed.tonight, !items.isEmpty { items.removeFirst() }
-        if items.map(\.id) != halfRead.map(\.id) { halfRead = items }
+        if items != halfRead { halfRead = items }
         avatarID = profile.flatMap { HeroLookStore().look(for: $0.id)?.avatar }
     }
 

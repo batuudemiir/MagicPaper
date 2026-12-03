@@ -127,6 +127,23 @@ final class LibraryShelfModelTests: XCTestCase {
         XCTAssertEqual(model.continueItems().map(\.title), ["B"], "varsayılan: tek kart")
     }
 
+    func testLargeShelfCountsAndContinuationLimit() {
+        let stories = (0..<500).map { index -> Story in
+            var story = Self.story("Kitap \(index)", mode: "bedtime", pages: 4)
+            if index < 10 {
+                story.lastReadPage = 1
+                story.lastReadAt = Date(timeIntervalSince1970: Double(index))
+            }
+            return story
+        }
+        let model = Self.model(stories)
+        XCTAssertEqual(model.storyCount, 500)
+        XCTAssertEqual(model.classicCount, 0)
+        XCTAssertEqual(model.continueItems(limit: 7).count, 7)
+        XCTAssertTrue(model.continueItems(limit: 0).isEmpty)
+        XCTAssertTrue(model.continueItems(limit: -1).isEmpty)
+    }
+
     func testStoryOpenedOnFirstPageCanResumeAtZeroPercent() {
         var opened = Self.story("Açılan", mode: "bedtime", pages: 4)
         opened.lastReadPage = 0

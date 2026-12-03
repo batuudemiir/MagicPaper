@@ -224,6 +224,15 @@ Bu dosya, MagicPaper Kids demo canvas'ının hafızası. Kaynak koddaki CLAUDE.m
 ## Değişiklik günlüğü
 
 
+### 2026-12-04 · main · Quality First Dalga 3 performans
+
+- Okuyucu ve Original kapak önbelleklerine maliyet sınırları (32/24 MiB, NSCache hedefleri), piksel boyutu doğrulaması, iptal edilmiş okuyucu isteklerini atlama ve değişen görselde eski içeriği temizleme.
+- Kitaplık sayaçları önceden hesaplanır, devam listesi sınırlı ve lazy; tarih biçimleyici tek model kurulumunda paylaşılır. Ana sayfa yalnız yarım kitapları modeller, aynı ID'deki değişimleri de günceller. Yatay raflar LazyHStack.
+- MetricKit kayıt işlemi ilk kare ölçümü sonrasına taşındı; Firebase/hesap/ödeme kurulumu ve ilk açılış karşılama davranışı korunuyor.
+- 500 tarihli bağımsız Foundation mikro ölçümü 119.78 ms → 0.71 ms, aynı çıktı; tam uygulama benchmark'ı değil. 15 statik kontrol, shell regresyonu, tasarım yasası ve Swift parse geçti; 500 kitap ve geçersiz görsel boyutu XCTest eklendi, çalıştırılmadı. CoreSimulatorService bağlantısı reddedildi; cihaz açılış/FPS/bellek ölçümleri açık.
+- Eşzamanlı P56 görsel havuzu değişiklikleri bu commit'e dahil edilmedi. Canlı servis veya tasarım değişikliği yok.
+
+
 ### 2026-12-04 · main · Quality First Dalga 2 erişilebilirlik
 
 - Masallar vitrini büyük Dynamic Type ve VoiceOver'da sonlu dikey liste; otomatik ilerleme ve metin küçültme yok. Normal görünüm korunuyor.

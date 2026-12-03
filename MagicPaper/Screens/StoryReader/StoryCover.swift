@@ -138,6 +138,7 @@ struct StoryCover: View {
         .accessibilityElement(children: .contain)
         .accessibilityLabel("Kapak. \(title). \(footer).")
         .task(id: coverFile) {
+            fileImage = nil
             guard let coverFile else { return }
             let loaded = await ReaderImageLoader.shared.image(named: coverFile,
                                                               targetPixelWidth: 600 * displayScale)

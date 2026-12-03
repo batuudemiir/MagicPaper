@@ -202,14 +202,14 @@ struct GunlukRow<Content: View>: View {
     var body: some View {
         if let inset {
             ScrollView(.horizontal, showsIndicators: false) {
-                HStack(alignment: .top, spacing: spacing) { content() }
+                LazyHStack(alignment: .top, spacing: spacing) { content() }
                     .padding(.horizontal, inset)
                     // Kapakların sert alt kenarı kesilmesin.
                     .padding(.bottom, MP.E.widthLG + MPSpacing.xxs)
             }
         } else {
             ScrollView(.horizontal, showsIndicators: false) {
-                HStack(alignment: .top, spacing: spacing) { content() }
+                LazyHStack(alignment: .top, spacing: spacing) { content() }
                     .padding(.horizontal, MPSpacing.screenH)
                     .padding(.vertical, MPSpacing.xxs)
             }

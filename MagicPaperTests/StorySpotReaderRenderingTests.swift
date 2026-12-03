@@ -8,6 +8,13 @@ import XCTest
 /// inside the installed simulator, not presented as separate physical devices.
 @MainActor
 final class StorySpotReaderRenderingTests: XCTestCase {
+    func testReaderRejectsInvalidImageDimensions() async {
+        for width in [CGFloat.zero, -1, .infinity, .nan] {
+            let result = await ReaderImageLoader.shared.image(named: "asset:original-missing", targetPixelWidth: width)
+            XCTAssertNil(result)
+        }
+    }
+
     private func pageFixture() async throws -> ReaderPage {
         let catalog = try ContentCatalogLoader().load().catalog
         let blueprint = try XCTUnwrap(catalog.blueprints.first { $0.id.rawValue == "blueprint_absence_looking_001" })

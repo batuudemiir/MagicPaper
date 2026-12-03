@@ -53,7 +53,6 @@ class AppDelegate: NSObject, UIApplicationDelegate {
     MPReviewPolicy.markLaunch()
     // Ebeveyn alanının ipuçları (Faz 14).
     MPTips.configure()
-    MPMetrics.shared.start()
     MPFunnel().appOpened()
     return true
   }
@@ -162,7 +161,7 @@ struct MagicPaperApp: App {
         _ = GIDSignIn.sharedInstance.handle(url)
       }
       // Açılış süresi (Konsol'da "Launch"): beyaz ekranın ne kadar sürdüğü.
-      .onAppear { MPLaunchTiming.firstFrame() }
+      .onAppear { MPLaunchTiming.firstFrame { MPMetrics.shared.start() } }
     }
   }
 }

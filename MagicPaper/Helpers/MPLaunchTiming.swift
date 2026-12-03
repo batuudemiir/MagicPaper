@@ -31,11 +31,12 @@ enum MPLaunchTiming {
     static func delegateDidFinish() { delegateEnd = Date() }
 
     /// Kök görünüm ilk kez göründüğünde çağrılır; yalnızca bir kez yazar.
-    static func firstFrame() {
+    static func firstFrame(after: @escaping () -> Void = {}) {
         guard !reported else { return }
         reported = true
         // Bir tur sonra: kare ekrana işlenmiş olsun.
         DispatchQueue.main.async {
+            defer { after() }
             let now = Date()
             guard let processStart = processStartDate() else {
                 logger.notice("Açılış: işlem başlangıcı okunamadı")

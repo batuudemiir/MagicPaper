@@ -20,11 +20,14 @@ actor ReaderImageLoader {
     private init() {
         // Bir masalda aynı anda en çok üç yaprak canlıdır; sınır cömert.
         cache.countLimit = 12
+        cache.totalCostLimit = 32 * 1024 * 1024
     }
 
     /// `fileName` için görüntü. Bulunamazsa `nil` — çağıran yer kâğıdı gösterir.
     func image(named fileName: String, targetPixelWidth: CGFloat) -> UIImage? {
-        let key = "\(fileName)@\(Int(targetPixelWidth))" as NSString
+        guard targetPixelWidth.isFinite, targetPixelWidth > 0, !Task.isCancelled else { return nil }
+        let targetPixelWidth = min(targetPixelWidth.rounded(.up), 4096)
+        let key = "\(fileName)@\(Int(targetPixelWidth.rounded(.up)))" as NSString
         if let hit = cache.object(forKey: key) { return hit }
 
         // Explicit namespace: bundled art never falls through to private story files.
@@ -36,7 +39,7 @@ actor ReaderImageLoader {
             let ratio = min(max(targetPixelWidth, 1) / longest, 1)
             let size = CGSize(width: original.size.width * ratio, height: original.size.height * ratio)
             guard let thumbnail = original.preparingThumbnail(of: size) else { return nil }
-            cache.setObject(thumbnail, forKey: key)
+            store(thumbnail, key: key)
             return thumbnail
         }
 
@@ -49,20 +52,26 @@ actor ReaderImageLoader {
             return nil
         }
 
-        cache.setObject(downsampled, forKey: key)
+        store(downsampled, key: key)
         return downsampled
     }
 
     /// New story spots use the exact bundle revision saved with the page.
     /// Checksum verification and decoding run on this actor, away from the view.
     func image(art: StoryPageArt, targetPixelWidth: CGFloat) -> UIImage? {
-        guard art.isBundledSpot else { return nil }
-        let key = "bundle:\(art.bundledFileName ?? ""):\(art.assetDigest ?? "")@\(Int(targetPixelWidth))" as NSString
+        guard art.isBundledSpot, targetPixelWidth.isFinite, targetPixelWidth > 0, !Task.isCancelled else { return nil }
+        let targetPixelWidth = min(targetPixelWidth.rounded(.up), 4096)
+        let key = "bundle:\(art.bundledFileName ?? ""):\(art.assetDigest ?? "")@\(Int(targetPixelWidth.rounded(.up)))" as NSString
         if let hit = cache.object(forKey: key) { return hit }
         guard let url = StorySpotAssetResolver.url(for: art),
               let image = ReaderImageLoader.downsample(url, to: targetPixelWidth) else { return nil }
-        cache.setObject(image, forKey: key)
+        store(image, key: key)
         return image
+    }
+
+    private func store(_ image: UIImage, key: NSString) {
+        guard let cg = image.cgImage else { return }
+        cache.setObject(image, forKey: key, cost: cg.bytesPerRow * cg.height)
     }
 
     /// Tam çözünürlüklü bir kareyi belleğe açmadan, çizileceği boyutta üretir.

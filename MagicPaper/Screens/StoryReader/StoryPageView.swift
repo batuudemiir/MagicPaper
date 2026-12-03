@@ -527,6 +527,7 @@ private struct PageIllustration: View {
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             .task(id: "\(fileName):\(art?.assetDigest ?? "")@\(Int(geo.size.width * displayScale))") {
+                image = nil
                 guard !fileName.isEmpty || art?.isBundledSpot == true else { return }
                 let width = geo.size.width * displayScale
                 let loaded: UIImage?
