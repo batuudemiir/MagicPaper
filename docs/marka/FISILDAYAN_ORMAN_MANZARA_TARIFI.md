@@ -15,6 +15,12 @@ gösterdiği için Tarçın kesiliyor, Ragi ayının üstüne biniyordu; 6:5'te
 genişliğin ~%91'i görünür, üstteki gök selamın yeri olur. Aşağıdaki
 16:9 ölçüsü ve "beşli olmasın" maddesi bu güncellemeyle geçersiz.
 
+**3 Aralık 2026, son hâli:** sahne "Masal Çayırı · Buluşma Ağacı". Geniş
+çayırda tek kovuklu ağaç, beşli uzakta köklerinde; üst yarı açık gök.
+Dört zaman dilimi, dört görsel (`homeSceneMorning`, `homeSceneDay`,
+`homeSceneEvening`, `homeSceneNight`), hepsi 1374 × 1145 ve aynı kadraj.
+Saat aralıkları ve kural `HomeScenePhase` (`Screens/Home/HomeFeed.swift`).
+
 ## Teslim
 
 | | Gündüz | Gece |

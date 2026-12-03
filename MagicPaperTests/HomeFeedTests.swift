@@ -52,7 +52,7 @@ final class HomeFeedTests: XCTestCase {
         XCTAssertEqual(HomeFeed.state(for: .readToday, canWrite: false), .readToday(canWrite: false))
     }
 
-    func testOnlyBedtimeTurnsTheSceneToNight() {
+    func testBedtimeTurnsTheSceneToNight() {
         let night = HomeFeed.make(inputs(.bedtime(bedtime)), now: date("21:00"), calendar: calendar)
         XCTAssertTrue(night.isNight)
         XCTAssertEqual(night.greeting, "İyi akşamlar,")
@@ -140,7 +140,46 @@ final class HomeFeedTests: XCTestCase {
     }
 
     func testABoundaryExactlyNowIsNotTheNextChange() {
+        // 17.00 akşam sahnesinin başı; sonraki değişim 20.00, gece sahnesi.
         XCTAssertEqual(HomeFeed.nextChange(after: date("17:00"), bedtime: nil, writeOpensAt: nil, calendar: calendar),
-                       date("22:00"))
+                       date("20:00"))
+    }
+
+    func testSceneStartsAreChanges() {
+        XCTAssertEqual(HomeFeed.nextChange(after: date("05:30"), bedtime: nil, writeOpensAt: nil, calendar: calendar),
+                       date("06:00"))
+        XCTAssertEqual(HomeFeed.nextChange(after: date("09:15"), bedtime: nil, writeOpensAt: nil, calendar: calendar),
+                       date("10:00"))
+    }
+
+    // MARK: - Sahne (Masal Çayırı, 3 Aralık 2026)
+
+    func testScenePhaseFollowsTheClock() {
+        XCTAssertEqual(HomeScenePhase.at(date("05:59"), calendar: calendar), .gece)
+        XCTAssertEqual(HomeScenePhase.at(date("06:00"), calendar: calendar), .sabah)
+        XCTAssertEqual(HomeScenePhase.at(date("09:59"), calendar: calendar), .sabah)
+        XCTAssertEqual(HomeScenePhase.at(date("10:00"), calendar: calendar), .gunduz)
+        XCTAssertEqual(HomeScenePhase.at(date("16:59"), calendar: calendar), .gunduz)
+        XCTAssertEqual(HomeScenePhase.at(date("17:00"), calendar: calendar), .aksam)
+        XCTAssertEqual(HomeScenePhase.at(date("19:59"), calendar: calendar), .aksam)
+        XCTAssertEqual(HomeScenePhase.at(date("20:00"), calendar: calendar), .gece)
+    }
+
+    func testBedtimeIsNightWhateverTheClock() {
+        let feed = HomeFeed.make(inputs(.bedtime(bedtime)), now: date("18:30"), calendar: calendar)
+        XCTAssertEqual(feed.scene, .gece)
+        XCTAssertTrue(feed.isNight)
+    }
+
+    func testTheEveningSceneIsNotNight() {
+        let feed = HomeFeed.make(inputs(.readToday), now: date("18:30"), calendar: calendar)
+        XCTAssertEqual(feed.scene, .aksam)
+        XCTAssertFalse(feed.isNight)
+    }
+
+    func testLateWithoutBedtimeIsStillTheNightScene() {
+        let feed = HomeFeed.make(inputs(.readToday), now: date("22:30"), calendar: calendar)
+        XCTAssertEqual(feed.scene, .gece)
+        XCTAssertTrue(feed.isNight)
     }
 }

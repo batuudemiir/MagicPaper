@@ -125,7 +125,8 @@ struct HomeView: View {
     /// adı, sağda zil ve arama; altında yıldız ve okuma günü satırı. Ekranın
     /// tek Ragi'si manzarada.
     private func header(topInset: CGFloat) -> some View {
-        HomeHeaderScene(isNight: feed.isNight, topInset: topInset, compact: typeSize.isAccessibilitySize) {
+        HomeHeaderScene(isNight: feed.isNight, topInset: topInset, compact: typeSize.isAccessibilitySize,
+                        scene: feed.scene) {
             VStack(alignment: .leading, spacing: MPSpacing.sm) {
                 HStack(alignment: .center, spacing: MPSpacing.sm) {
                     Button(action: openMenu) {
