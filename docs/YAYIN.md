@@ -10,10 +10,10 @@ Yol haritası: `docs/STARTUP_PLANI.md`. Marka: `docs/MARKA.md`. Bu belge yayına
 | Uzaktan bayrak | Hazır: imzalı içerik akışındaki `flags` | Batuhan: akışı imzalayıp yayınlamak |
 | Web ve yasal sayfalar | **Yayına engel (1 Aralık).** `magicpaper.app` bizim değil: başka bir ürünün (fatura/sözleşme OCR) sitesi, gizlilik sayfası İngilizce ve ses kaydından söz etmiyor. Uygulamadaki Gizlilik/Koşullar bağlantıları oraya gidiyor. `magicpaperkids.com` hâlâ yanıt vermiyor. Erişilebilirlik sayfası repoda yazıldı (`accessibility.html`), hiçbir alan adında yayında değil | Batuhan: alan adı kararı, sayfaları yayınlamak, sonra uygulama bağlantıları (aşağıda) |
 | App Store görselleri | Testlerle birlikte, tüm fazlar bitince | Biz |
-| TestFlight 5-10 aile | Bekliyor | Batuhan: App Store Connect, aileler |
-| Kids Category | Öneri aşağıda | Batuhan karar verir |
+| TestFlight 5-10 aile | Bekliyor; aileler dış test grubuna eklenir | Batuhan: App Store Connect, aileler |
+| Kids Category | Karar (2 Aralık 2026): ilk sürüm kategori dışında, Kitaplar (ikincil Eğitim) | |
 | String Catalog | Bilerek ertelendi | |
-| iPad | Bilerek ertelendi | |
+| iPad | İlk sürüm yalnız iPhone (2 Aralık 2026) | |
 
 ## Huni
 
@@ -85,4 +85,4 @@ Kategori dışında da aynı kurallara uyuyoruz: üçüncü taraf analitik yok, 
 ## Bilerek ertelenenler
 
 - **String Catalog:** uygulama yalnızca Türkçe. Taşıma bütün ekranlara dokunur, bugün kullanıcıya bir şey kazandırmaz. İkinci dil kararıyla yapılır.
-- **iPad (`sidebarAdaptable`):** cihaz ailesi iPad'i içeriyor, uygulama orada telefon düzeniyle açılıyor. Kenar çubuğu "Masal yaz" dairesinin rolünü değiştirir; iPad simülatöründe ayrı tasarım turu ister.
+- **iPad (`sidebarAdaptable`):** ilk sürüm yalnız iPhone (`TARGETED_DEVICE_FAMILY = 1`, 2 Aralık 2026). Yayınlanmış bir uygulamanın iPad desteği sonradan kaldırılamaz; iPad sonradan eklenebilir. Kenar çubuğu "Masal yaz" dairesinin rolünü değiştirir; iPad simülatöründe ayrı tasarım turu ister.
