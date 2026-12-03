@@ -79,11 +79,9 @@
 	<key>NSMicrophoneUsageDescription</key>
 	<string>Kendi sesin: masalı senin sesinle kaydetmek için. Kayıt yalnızca ebeveyn alanından başlar ve aile hesabında saklanır.</string>
 	<key>NSPhotoLibraryAddUsageDescription</key>
-	<string>Masallarını galerine kaydedebilmen için erişim gerekir.</string>
+	<string>Masalların görsellerini fotoğraflarınıza kaydetmek için.</string>
 	<key>NSSupportsLiveActivities</key>
 	<true/>
-	<key>NSUserNotificationsUsageDescription</key>
-	<string>Günlük hikayeler ve yeni özellikler hakkında bildirim almak için izin gereklidir.</string>
 	<key>REVENUECAT_API_KEY</key>
 	<string>$(REVENUECAT_API_KEY)</string>
 	<key>UIAppFonts</key>
@@ -101,7 +99,6 @@
 	<true/>
 	<key>UIBackgroundModes</key>
 	<array>
-		<string>audio</string>
 		<string>fetch</string>
 	</array>
 	<key>UILaunchScreen</key>
@@ -111,7 +108,7 @@
 	</dict>
 	<key>UIRequiredDeviceCapabilities</key>
 	<array>
-		<string>armv7</string>
+		<string>arm64</string>
 	</array>
 	<key>UISupportedInterfaceOrientations</key>
 	<array>
