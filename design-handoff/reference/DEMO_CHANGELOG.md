@@ -216,6 +216,14 @@ Bu dosya, MagicPaper Kids demo canvas'ının hafızası. Kaynak koddaki CLAUDE.m
 
 ## Değişiklik günlüğü
 
+
+### 2026-12-03 · main@61354a6d · Ürün ve teknik durum denetimi
+
+- Graphify ve mevcut kaynak kodu üzerinden UX, yayın, hesap, veri, erişilebilirlik, test ve performans riskleri incelendi. Uygulama kodu, özellikler ve canlı servisler değiştirilmedi.
+- Bulgular: CI UI testlerini atlıyor; erişilebilirlik ağacı için beklenen başarısızlık, kontrast istisnaları, 20 anahtarlı İngilizce katalog ve macOS Bash lastpipe uyumsuzluğu mevcut. Paylaşılmış ses silme hata yolu ayrıca doğrulanmalı.
+- P56 statik Release kapısı geçti; tasarım kontrolünde lastpipe hatası nedeniyle sonuç kesin kabul edilmedi. Derleme, birim/UI testleri ve gerçek cihaz testi çalıştırılmadı; CoreSimulatorService erişilemedi.
+- Etkilenen dosya: yalnızca bu günlük. İnceleme ve önceliklendirilmiş öneriler sohbet raporunda.
+
 ### 2026-12-02 · claude/project-thread-ap8dos · Kitap sayfası kimliği
 
 - Batuhan'ın seçtiği yön: arayüz resimli kitabın sayfası, çizimler levha, Ragi rehber (maket https://claude.ai/artifact/2pGLfWWTMKd8hS14WhQYry; tasarım ve plan `docs/superpowers/`).
