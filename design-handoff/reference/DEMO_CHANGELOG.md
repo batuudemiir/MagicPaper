@@ -1,3 +1,10 @@
+### 2026-12-03 · main@338a4871 · Açık işler main'e birleşti, iPhone'a kuruldu
+
+- Birleşenler: origin/main (#26, #27), #28 gizlilik beyanı, #16'nın son commit'i (YAYIN.md iPad/Kids kararı), #23'ün son main birleşmesi, #29 ana sayfa dört saat sahnesi. #14, #15, #17-#22 zaten yerel main'deydi (1 Aralık birleşimleri), şimdi origin'e de gidiyor.
+- Çakışmalar: DEMO_CHANGELOG iki tarafın kayıtları korunarak; YAYIN.md TestFlight maddesinde ayrıntılı (main) metin tutuldu.
+- Bilerek alınmadı: #13 (CI kırmızı, içeriği #23 ile zaten main'de), #25 (book-intelligence dalına açık).
+- Test: Debug derlemesi iPhone 16'ya BUILD SUCCEEDED ve `devicectl` ile kuruldu. Birim testleri koşulmadı; #29 ve #23'ün GitHub CI'ı birleşme anında bitmemişti.
+
 ## 27 Kasım 2026 — V4 görseller uygulama bağlayıcısına eklendi
 
 - İzole `codex/v4-story-art-integration` dalı güncel V4 uygulama tabanından açıldı.35seçili görsel paketli;5kimlik yeni asset adlarıyla arkadaş seçimine,30hikâye görseli44tam-kaynak kurala bağlı. Reddedilen çizimler dışarıda.
