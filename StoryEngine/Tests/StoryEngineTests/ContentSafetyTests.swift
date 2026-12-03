@@ -193,7 +193,15 @@ final class ContentSafetyTests: XCTestCase {
             childName: "Yeliz", seed: "dark", mode: .bedtime, ageBand: Self.band, safety: avoiding)
         let (admitted, rejections) = BlueprintSelector().admissible(catalog: catalog, intent: intent)
         XCTAssertTrue(admitted.isEmpty)
-        XCTAssertTrue(rejections.allSatisfy { $0.contains("every 'warm_close' line carries a topic") }, "\(rejections)")
+        // Bant ya da mod yüzünden zaten elenen blueprint'in gerekçesi o satırdır;
+        // güvenlik taraması yalnız ikisini de geçenlere yapılır (3 Aralık 2026,
+        // hız: `BlueprintSelector.admissible`). Kural, bant ve modu geçen her
+        // blueprint'in beat adıyla elenmesi.
+        let reachable = rejections.filter {
+            !$0.contains("written for") && !$0.contains("does not serve mode")
+        }
+        XCTAssertFalse(reachable.isEmpty, "\(rejections)")
+        XCTAssertTrue(reachable.allSatisfy { $0.contains("every 'warm_close' line carries a topic") }, "\(rejections)")
         XCTAssertTrue(BlueprintSelector().availableModes(
             catalog: catalog, ageBand: Self.band, safety: avoiding).isEmpty)
         XCTAssertTrue(BlueprintSelector().availableFamilyRelations(
