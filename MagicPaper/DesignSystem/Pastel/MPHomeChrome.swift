@@ -361,19 +361,20 @@ struct HomeHeroCard: View {
         .clipShape(RoundedRectangle(cornerRadius: MPRadius.card, style: .continuous))
     }
 
-    /// Manzara sabit yükseklikte, üstten hizalı: kule, güneş ve ay hep
-    /// görünür, kırpılan yalnızca alttaki çayır. Gündüz ve gece çapraz
+    /// Manzara sabit yükseklikte, alttan hizalı: Fısıldayan Orman'da beşli
+    /// (Patikadaşlar) çimende durur, kırpılan ağacın tacı ve gök olur (3 Aralık
+    /// 2026; önceki köy sahnesi üstten hizalıydı). Gündüz ve gece çapraz
     /// geçişle; Ragi sağ altta.
     private var scene: some View {
         ZStack(alignment: .bottomTrailing) {
             ZStack(alignment: .bottomLeading) {
                 MPColor.sceneSkyDay
                 Image("Scenes/homeSceneDay").resizable().aspectRatio(contentMode: .fill)
-                    .frame(height: Self.sceneHeight, alignment: .top).clipped()
+                    .frame(height: Self.sceneHeight, alignment: .bottom).clipped()
                 ZStack {
                     MPColor.sceneSkyNight
                     Image("Scenes/homeSceneNight").resizable().aspectRatio(contentMode: .fill)
-                        .frame(height: Self.sceneHeight, alignment: .top).clipped()
+                        .frame(height: Self.sceneHeight, alignment: .bottom).clipped()
                 }
                 .opacity(isNight ? 1 : 0)
                 if let cover, !isNight {
