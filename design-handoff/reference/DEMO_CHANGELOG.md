@@ -209,6 +209,11 @@ Bu dosya, MagicPaper Kids demo canvas'ının hafızası. Kaynak koddaki CLAUDE.m
 
 ## Değişiklik günlüğü
 
+### 2026-12-03 · claude/project-thread-rniw5t · main birleştirildi, snapshot referansları yenilendi
+
+- main (82f61e9, PR #26 kitap sayfası kimliği) bu dala alındı; tek çakışma bu günlüktü, iki tarafın kayıtları da tutuldu.
+- #26 Bu akşam kartındaki eğik kapağı düzleştirdiği için `testSnapshotHeroCardStates` eski referansla eşleşmedi (beklenen görsel değişiklik). Referanslar Snapshot kaydet işiyle yeniden kaydedilir.
+
 ### 2026-12-02 · claude/project-thread-ap8dos · Kitap sayfası kimliği
 
 - Batuhan'ın seçtiği yön: arayüz resimli kitabın sayfası, çizimler levha, Ragi rehber (maket https://claude.ai/artifact/2pGLfWWTMKd8hS14WhQYry; tasarım ve plan `docs/superpowers/`).
