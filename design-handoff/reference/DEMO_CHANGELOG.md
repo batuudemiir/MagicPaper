@@ -209,6 +209,14 @@ Bu dosya, MagicPaper Kids demo canvas'ının hafızası. Kaynak koddaki CLAUDE.m
 
 ## Değişiklik günlüğü
 
+### 2026-12-03 · main, commit bu kayıtla · MagicPaper Original: Bulutların Arkasındaki Büyük Ayı onaya kondu
+
+- Yeni taslak: `Content/Originals/drafts/bulutlarin-arkasindaki-buyuk-ayi/` (`tale.json`, `review.md`). Uyku öncesi (`bedtime`), 9-10 yaş, 8 sayfa, 456 kelime, 12 dk; ana karakter Profesör Ayı (ilk kez), yanında Tozkar, Ayşe Teyze, Yıldız Treni. Yayın tarihi önerisi 2026-12-07.
+- Bulutlu gecede yıldızlarını göremeyen Profesör Ayı, trenin sisin içinden tam vaktinde gelişinden gökyüzünün de bir saati olduğunu çıkarır ve Büyük Ayı'yı boş defter sayfasına kendisi çizer; bulutlar açılmaz, sakinleşme bilmekten gelir.
+- `originals check`: yalnızca "kapak yok (cover.jpg)", beklenen tek hata. Kapak bekliyor: ChatGPT promptu `review.md` içinde; eski `## Kapak stili` ile 20 Kasım çizim dili arasındaki referans farkı orada not edildi.
+- Araştırma ajanıyla: iki açık soru cevaplandı (Kar Tepesi'nde yetişkinlerin yanılması ve tek dip anı), bir soru soruldu (`q_uyku_oncesi_kitaplarinda_kahramanin_huzu`).
+- Değişmeyen: `published/`, `WORLD.md`, uygulama kodu; onay ve yayın yapılmadı, push yok. Uygulama testi ve simülatör çalıştırılmadı (yalnız içerik).
+
 ### 2026-12-02 · main · Dalga 2 testinin v4 özeti
 
 - Dalga 2 testleri, yerel v4 paketini v4 SHA-256 değeriyle açacak şekilde düzeltildi. Uygulama ve paket dosyaları aynı kaldı.
