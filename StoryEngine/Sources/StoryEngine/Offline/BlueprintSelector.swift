@@ -69,7 +69,13 @@ public struct BlueprintSelector: Sendable {
             }
             // What the parent allows (FAZ 17). A rule, not a preference, so it
             // rules out here with its reason rather than lowering a weight.
-            if let safety = intent.safety {
+            //
+            // `safetyGap` bütün beat'lerin bütün satırlarını tarıyor; bant ya
+            // da mod yüzünden zaten elenen bir blueprint için çalıştırmak
+            // kabul edilen kümeyi değiştirmeden her masala ~100 ms ekliyordu
+            // (motor denetimi, 3 Aralık 2026: mostProtective p50 120 ms,
+            // ayarsız 6 ms). Elenmişin gerekçesi bant/mod satırıyla zaten var.
+            if let safety = intent.safety, failures.isEmpty {
                 if let why = safety.rejection(of: blueprint) { failures.append(why) }
                 if let gap = OfflineStoryComposer.safetyGap(in: blueprint, catalog: catalog, safety: safety) {
                     failures.append("every '\(gap.rawValue)' line carries a topic the parent avoids")
