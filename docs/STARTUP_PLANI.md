@@ -41,7 +41,7 @@ Apple'ın [marka rehberi](https://developer.apple.com/design/human-interface-gui
 | Renk: belge birincil #5C3A8F diyor, eylem #6A47B8 | Birincil #6A47B8 (3 Ekim kararı), belge ve yasal sayfalar buna göre |
 | `privacy.html` ve `terms` #9449FA, sistem fontu | Marka fontu ve rengi |
 | Tanıtım filmi Fraunces + Inter Tight, promo Pixelify Sans, Ragi'nin adı metinlerde yok | Baloo 2 + Nunito, Ragi ön planda |
-| `AppLogo` "Adsız tasarım-2.png" | Adlandırılmış varlıklar: logo, ikon, kelime işareti |
+| `AppLogo` "Adsız tasarım-2.png" (3 Aralık 2026: kullanılmıyordu, silindi) | Adlandırılmış varlıklar: logo, ikon, kelime işareti |
 | Paywall'da Ragi var, kural ebeveyn alanında yok diyor | Kural netleşir: öneri paywall'da Ragi kalkar, satın alma yetişkin ekranıdır |
 | Boş durumlar farklı: Masallar rafı, Yeni kelimeler, Masal ailem kendi düzeninde | Hepsi `MPStateView` |
 | Spinner 7 yerde düz `ProgressView` | Ragi'li tek yükleme bileşeni, buton içi hariç |
