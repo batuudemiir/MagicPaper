@@ -198,7 +198,11 @@ struct PaywallView: View {
             .padding(MPSpacing.lg)
             .padding(.top, c == .yearly && yearlySaving != nil ? MPSpacing.xs : 0)
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-            .background(MPColor.backgroundSurface, in: RoundedRectangle(cornerRadius: MPRadius.card, style: .continuous))
+            // Dokunulan kart sert alt kenar taşır (Design law, Derinlik); seçili
+            // plan prototipteki gibi marka gecesi kenarıyla öne çıkar.
+            .mpEdge(fill: MPColor.backgroundSurface,
+                    edge: selected ? MP.C.brandEdge : MP.C.edgeCard,
+                    radius: MPRadius.card)
             .overlay(RoundedRectangle(cornerRadius: MPRadius.card, style: .continuous)
                 .strokeBorder(selected ? MPColor.actionPrimary : MPColor.borderKid, lineWidth: selected ? 3 : 1.5))
             .overlay(alignment: .topLeading) {
@@ -241,20 +245,32 @@ struct PaywallView: View {
             ("bell", "\(max(1, days - 2)). gün", "Deneme bitmeden sana hatırlatırız."),
             ("star", "\(days). gün", "Abonelik başlar. Öncesinde tek dokunuşla iptal edebilirsin.")
         ]
-        return VStack(alignment: .leading, spacing: MPSpacing.md) {
+        let node = MPSize.circleButton - MPSpacing.sm
+        // Prototipteki ray: adımlar arasında lavanta çizgi, son adımda yok.
+        return VStack(alignment: .leading, spacing: 0) {
             ForEach(Array(steps.enumerated()), id: \.offset) { index, step in
                 HStack(alignment: .top, spacing: MPSpacing.md) {
-                    MPIcon(step.icon, size: MP.G.sm, weight: .semibold)
-                        .foregroundStyle(index == 0 ? MPColor.textOnAction : MPColor.actionPrimary)
-                        .frame(width: MPSize.circleButton - MPSpacing.sm, height: MPSize.circleButton - MPSpacing.sm)
-                        .background(index == 0 ? MPColor.actionPrimary : MPColor.actionSoft, in: Circle())
-                        .accessibilityHidden(true)
+                    VStack(spacing: 0) {
+                        MPIcon(step.icon, size: MP.G.sm, weight: .semibold)
+                            .foregroundStyle(index == 0 ? MPColor.textOnAction : MPColor.actionPrimary)
+                            .frame(width: node, height: node)
+                            .background(index == 0 ? MPColor.actionPrimary : MPColor.actionSoft, in: Circle())
+                        if index < steps.count - 1 {
+                            Capsule().fill(MPColor.actionSoft)
+                                .frame(width: MP.E.width)
+                                .frame(minHeight: MPSpacing.md, maxHeight: .infinity)
+                        }
+                    }
+                    .frame(width: node)
+                    .accessibilityHidden(true)
                     VStack(alignment: .leading, spacing: MPSpacing.xxs) {
                         Text(step.title).mpText(.cardTitle).foregroundStyle(MPColor.textPrimary)
                         Text(step.body).mpText(.supporting).foregroundStyle(MPColor.textSecondary)
                             .fixedSize(horizontal: false, vertical: true)
                     }
+                    .padding(.bottom, index < steps.count - 1 ? MPSpacing.md : 0)
                 }
+                .fixedSize(horizontal: false, vertical: true)
                 .accessibilityElement(children: .combine)
             }
         }
