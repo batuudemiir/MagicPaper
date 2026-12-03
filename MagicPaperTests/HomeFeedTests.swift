@@ -28,12 +28,14 @@ final class HomeFeedTests: XCTestCase {
     // MARK: - Selam
 
     func testGreetingChangesAtItsHours() {
-        XCTAssertEqual(HomeFeed.greeting(at: date("04:59"), calendar: calendar), "İyi geceler,")
-        XCTAssertEqual(HomeFeed.greeting(at: date("05:00"), calendar: calendar), "Günaydın,")
-        XCTAssertEqual(HomeFeed.greeting(at: date("10:59"), calendar: calendar), "Günaydın,")
-        XCTAssertEqual(HomeFeed.greeting(at: date("11:00"), calendar: calendar), "İyi günler,")
+        // Selam sahneyle aynı saatlerde döner (3 Aralık 2026).
+        XCTAssertEqual(HomeFeed.greeting(at: date("05:59"), calendar: calendar), "İyi geceler,")
+        XCTAssertEqual(HomeFeed.greeting(at: date("06:00"), calendar: calendar), "Günaydın,")
+        XCTAssertEqual(HomeFeed.greeting(at: date("09:59"), calendar: calendar), "Günaydın,")
+        XCTAssertEqual(HomeFeed.greeting(at: date("10:00"), calendar: calendar), "İyi günler,")
         XCTAssertEqual(HomeFeed.greeting(at: date("17:00"), calendar: calendar), "İyi akşamlar,")
-        XCTAssertEqual(HomeFeed.greeting(at: date("22:00"), calendar: calendar), "İyi geceler,")
+        XCTAssertEqual(HomeFeed.greeting(at: date("19:59"), calendar: calendar), "İyi akşamlar,")
+        XCTAssertEqual(HomeFeed.greeting(at: date("20:00"), calendar: calendar), "İyi geceler,")
     }
 
     // MARK: - Bu akşamın kartı
@@ -62,7 +64,7 @@ final class HomeFeedTests: XCTestCase {
     func testBedtimeTurnsTheSceneToNight() {
         let night = HomeFeed.make(inputs(.bedtime(bedtime)), now: date("21:00"), calendar: calendar)
         XCTAssertTrue(night.isNight)
-        XCTAssertEqual(night.greeting, "İyi akşamlar,")
+        XCTAssertEqual(night.greeting, "İyi geceler,")
         let day = HomeFeed.make(inputs(.readToday), now: date("15:00"), calendar: calendar)
         XCTAssertFalse(day.isNight)
         XCTAssertEqual(day.stars, 7)
@@ -124,9 +126,9 @@ final class HomeFeedTests: XCTestCase {
                        date("20:30"))
     }
 
-    func testWithoutBedtimeTheEveningWaitsForTheNightGreeting() {
+    func testAfterTheNightStartsTheNextChangeIsMidnight() {
         XCTAssertEqual(HomeFeed.nextChange(after: date("20:00"), bedtime: nil, writeOpensAt: nil, calendar: calendar),
-                       date("22:00"))
+                       date("00:00", day: "2026-11-22"))
     }
 
     func testAfterTheLastGreetingTheDayTurnsAtMidnight() {
@@ -143,7 +145,7 @@ final class HomeFeedTests: XCTestCase {
     func testAnOpeningInThePastIsIgnored() {
         XCTAssertEqual(HomeFeed.nextChange(after: date("20:40"), bedtime: bedtime, writeOpensAt: date("19:00"),
                                            calendar: calendar),
-                       date("22:00"))
+                       date("00:00", day: "2026-11-22"))
     }
 
     func testABoundaryExactlyNowIsNotTheNextChange() {
