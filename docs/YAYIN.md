@@ -77,7 +77,7 @@ Kategori dışında da aynı kurallara uyuyoruz: üçüncü taraf analitik yok, 
 
 ## TestFlight (5-10 aile)
 
-1. App Store Connect'te iç test grubu; ailelerin Apple kimlikleri Batuhan'da.
+1. App Store Connect'te **dış test (External Testing)** grubu: aileler ekibin üyesi olmadığı için iç test grubuna eklenemez; ilk dış derleme Apple'ın beta incelemesinden geçer (genellikle 1 gün). Ailelerin e-postaları Batuhan'da.
 2. Derleme: `ci_scripts` ve Xcode Cloud, ya da `ExportOptions.plist` ile arşiv.
 3. Ailelerden istenen: bir hafta, akşam okuması. Ebeveyne üç soru: ilk masala nasıl vardınız, masal sonu çocukta ne yaptı, "Büyükler için"i buldunuz mu?
 4. Huni açıksa sayılar; değilse gözlem notları.
