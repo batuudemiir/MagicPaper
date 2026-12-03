@@ -69,7 +69,8 @@ struct MPArtHero<Backdrop: View, Content: View>: View {
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding(.horizontal, MP.S.screenGutter)
             .padding(.top, MP.S.x4)
-            .padding(.bottom, MP.S.x7)
+            // Metin kâğıt kenarının üstünde kalır.
+            .padding(.bottom, MP.S.x7 + MPRadius.sheet)
             .background(alignment: .top) {
                 VStack(spacing: 0) {
                     MP.Scrim.feather.frame(height: MP.Scrim.featherHeight)
@@ -81,6 +82,9 @@ struct MPArtHero<Backdrop: View, Content: View>: View {
             }
         }
         .background { backdrop.accessibilityHidden(true) }
+        // Sayfanın kâğıdı sahnenin üstüne biner (kitap sayfası kimliği,
+        // 2 Aralık 2026); ana sayfa başlığıyla aynı imza.
+        .overlay(alignment: .bottom) { MPPaperLip() }
         .clipped()
         .accessibilityElement(children: .contain)
     }

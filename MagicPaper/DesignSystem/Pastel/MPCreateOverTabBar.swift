@@ -23,8 +23,9 @@ struct MPCreateCircle: View {
 /// Sistemin `.search` rollü "Masal yaz" sekmesinin dairesini bulur ve mor
 /// daireyi tam üstüne koyar. Sekmenin kendisi yerinde kalır: VoiceOver,
 /// sürükleyerek seçme ve basılı tutunca büyük içerik onunla çalışır. Daire
-/// bulunamazsa (sistem düzeni değişirse) hiçbir şey çizilmez, sistemin cam
-/// dairesi görünür ve masal yazma yine açılır.
+/// önce adıyla, bulunamazsa çubuğun sağ ucundaki kare cam olarak aranır.
+/// İkisi de olmazsa (sistem düzeni değişirse) hiçbir şey çizilmez, sistemin
+/// cam dairesi görünür ve masal yazma yine açılır.
 @available(iOS 26.0, *)
 struct MPCreateOverTabBar: View {
     /// Sistem sekmesinin adı; daire bu adla bulunur.
@@ -117,14 +118,66 @@ private struct MPTabItemLocator: UIViewRepresentable {
                 .lazy
                 .compactMap { bar -> CGRect? in
                     guard !bar.isHidden, bar.alpha > 0.01,
-                          let item = Self.view(labelled: self.label, in: bar) else { return nil }
+                          let item = Self.view(labelled: self.label, in: bar)
+                            ?? Self.trailingCircle(in: bar) else { return nil }
                     return item.convert(item.bounds, to: window)
                 }
                 .first
                 .flatMap { $0.width > 1 && $0.height > 1 ? $0 : nil }
+            #if DEBUG
+            if frame == nil, !didLogMiss, let bar = Self.tabBars(in: window).first, bar.bounds.width > 1 {
+                didLogMiss = true
+                print("MPCreateOverTabBar: Masal yaz dairesi bulunamadı\n" + Self.dump(bar, in: bar))
+            }
+            #endif
             guard frame != last else { return }
             last = frame
             onFrame?(frame)
+        }
+
+        #if DEBUG
+        private var didLogMiss = false
+
+        /// Sekme çubuğunun görünüm ağacı: sınıf, çerçeve, ad. Daire bulunamazsa
+        /// bir kez konsola yazılır; sistem düzeni değişince yol buradan bulunur.
+        private static func dump(_ view: UIView, in bar: UIView, depth: Int = 0) -> String {
+            let f = view.convert(view.bounds, to: bar).integral
+            var line = String(repeating: "  ", count: depth)
+                + "\(type(of: view)) \(f) \(view.accessibilityLabel ?? "-")\n"
+            for sub in view.subviews { line += dump(sub, in: bar, depth: depth + 1) }
+            return line
+        }
+        #endif
+
+        /// Yedek yol (2 Aralık 2026, Batuhan: "masal yaz butonu mor yuvarlak
+        /// içindeydi, eski haline getir"): telefonda sistem dairesi adıyla
+        /// bulunamadı, mor daire hiç çizilmedi. iOS 26'da sekme düğmelerinin adı
+        /// çoğu zaman `UIView.accessibilityLabel`'da değil, erişilebilirlik
+        /// öğesinde duruyor. `.search` rollü sekme çubuğun sağ ucunda ayrı, kare
+        /// bir cam daire: çubuğun içindeki en sağdaki kare görünümü al (en
+        /// dıştakini, içindeki ikonu değil).
+        private static func trailingCircle(in bar: UITabBar) -> UIView? {
+            var best: (view: UIView, frame: CGRect)?
+            func walk(_ view: UIView) {
+                for sub in view.subviews where !sub.isHidden && sub.alpha > 0.01 {
+                    let f = sub.convert(sub.bounds, to: bar)
+                    let square = abs(f.width - f.height) <= 4 && f.width >= 40 && f.width <= 96
+                    // Çubuğun sağ ucuna yakın (sekmelerin camı daha solda biter).
+                    if square, f.maxX > bar.bounds.maxX - 48 {
+                        if let b = best {
+                            if f.midX > b.frame.midX + 4
+                                || (abs(f.midX - b.frame.midX) <= 4 && f.width > b.frame.width) {
+                                best = (sub, f)
+                            }
+                        } else {
+                            best = (sub, f)
+                        }
+                    }
+                    walk(sub)
+                }
+            }
+            walk(bar)
+            return best?.view
         }
 
         private static func tabBars(in view: UIView) -> [UITabBar] {
@@ -134,7 +187,8 @@ private struct MPTabItemLocator: UIViewRepresentable {
 
         /// Adı taşıyan en dıştaki görünüm (düğmenin kendisi, içindeki ikon değil).
         private static func view(labelled label: String, in view: UIView) -> UIView? {
-            if view.accessibilityLabel == label, !view.isHidden { return view }
+            if !view.isHidden, view.accessibilityLabel == label
+                || (view as? UIControl)?.largeContentTitle == label { return view }
             for sub in view.subviews {
                 if let found = self.view(labelled: label, in: sub) { return found }
             }

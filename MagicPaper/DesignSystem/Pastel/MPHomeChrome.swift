@@ -237,10 +237,16 @@ struct HomeHeaderScene<Header: View>: View {
         }
     }
 
-    /// Manzara ve Ragi. Görsel hep alttan hizalı: boyanmış krem kenar iki
-    /// düzende de sayfaya oturur. Kısa bantta Ragi küçülür.
+    /// Manzara ve Ragi. Görsel hep alttan hizalı, alt kenarı çimende biter.
+    ///
+    /// 2 Aralık 2026 (Batuhan: "beyaza geçiş degradesi amatörce"): resmin
+    /// altındaki sarıdan kreme boyanmış geçiş kırpıldı, krem bant beyaz
+    /// sayfaya dikiş veriyordu. Artık sayfanın beyaz kâğıdı manzaranın üstüne
+    /// yuvarlak omuzlarla biner (`MPPaperLip`), alttan açılan bir sayfa gibi; Ragi
+    /// ayakları o kenarda durur. Kısa bantta Ragi küçülür.
     private func band(height: CGFloat) -> some View {
-        ZStack(alignment: .bottomTrailing) {
+        let lip = compact ? MPSpacing.xl : MPRadius.sheet
+        return ZStack(alignment: .bottomTrailing) {
             // Görsel `overlay`'de: dolduran (fill) resim yerleşime genişliğini
             // dayatmasın. İlk turda sayfa ekrandan taştı (19 Kasım, CI görüntüsü).
             ZStack {
@@ -258,10 +264,12 @@ struct HomeHeaderScene<Header: View>: View {
             .clipped()
             .animation(MP.M.gated(MP.M.slow), value: isNight)
             .accessibilityHidden(true)
+            MPPaperLip(radius: lip)
             HomeSceneMascot(isNight: isNight)
                 .scaleEffect(compact ? 0.7 : 1, anchor: .bottomTrailing)
                 .padding(.trailing, MPSpacing.xl)
-                .padding(.bottom, compact ? MPSpacing.lg : MPSpacing.xxl)
+                // Ayaklar kâğıdın kenarında, birkaç nokta içeride.
+                .padding(.bottom, lip - MPSpacing.xs)
         }
         .frame(maxWidth: .infinity)
     }
@@ -372,8 +380,8 @@ struct HomeHeroCard: View {
                     ClassicCoverImage(asset: cover.asset, focus: cover.focus, seed: cover.asset)
                         .frame(width: Self.coverSize.width, height: Self.coverSize.height)
                         .clipShape(RoundedRectangle(cornerRadius: MPRadius.sm, style: .continuous))
-                        .mpKidSurface(MPColor.backgroundSurface, edge: MPWorldTone.lav.deep, radius: MPRadius.sm)
-                        .rotationEffect(.degrees(-5))
+                        // Levha düz durur (kitap sayfası kimliği, 2 Aralık 2026).
+                        .mpKidSurface(MPColor.backgroundSurface, edge: MPWorldTone.lav.edge, radius: MPRadius.sm)
                         .padding(.leading, MPSpacing.xl)
                         .padding(.bottom, MPSpacing.md)
                         .transition(.opacity)
