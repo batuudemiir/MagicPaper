@@ -4,7 +4,7 @@
   "packageVersion": "five-friends-56-runtime-v4",
   "payloadSHA256": "c06a5dfc3f586eae5d837926cab915be6b22480c20e11e02c9ea7fd5894990d6",
   "engineBehaviorID": "offline-p56-v1",
-  "reviewID": "v4-app-art-review-2026-12-01-r3",
+  "reviewID": "v4-app-art-review-2026-12-04-r4",
   "assets": [
     {
       "assetID": "v4_bare_low_branch_r1",
@@ -723,6 +723,33 @@
         "l3_ucta_iki_damla"
       ],
       "altText": "Yaprak ucundaki yan yana iki damla",
+      "revision": 1,
+      "styleRevision": "magicpaper-gouache-v4-1"
+    },
+    {
+      "assetID": "v4_a1_soil_color_boundary_detail_r1",
+      "fileName": "v4_a1_soil_color_boundary_detail_r1.mpart",
+      "digest": "67e39e6aaa655785e9496778263fe7080ad4a576b442cecae44b0f1e4be4571a",
+      "subjectID": "v4_object_soil_color_boundary",
+      "subjectState": [
+        "flat_ground",
+        "light_and_dark_soil_same_height"
+      ],
+      "altText": "Aynı seviyedeki açık ve koyu renkli toprak",
+      "revision": 1,
+      "styleRevision": "magicpaper-gouache-v4-1"
+    },
+    {
+      "assetID": "v4_a2_marker_line_first_slot_r1",
+      "fileName": "v4_a2_marker_line_first_slot_r1.mpart",
+      "digest": "aeece41aead69114e02bf5e276c6d7bd063c3b548ec4bb0fa9743e49783f0ddb",
+      "subjectID": "v4_object_marker_parts",
+      "subjectState": [
+        "line_in_first_slot",
+        "second_slot_empty",
+        "arrow_not_inserted"
+      ],
+      "altText": "İlk yuvada çizgili tahta, ikinci yuva boş",
       "revision": 1,
       "styleRevision": "magicpaper-gouache-v4-1"
     }
@@ -11175,6 +11202,48 @@
       "pageNumber": 3,
       "assetID": "v4_bogurtlen_listening_r1",
       "priority": 125
+    },
+    {
+      "bookID": "pilot56_book_a1_fox_event03_v1",
+      "pageNumber": 5,
+      "assetID": "v4_a1_soil_color_boundary_detail_r1",
+      "priority": 160
+    },
+    {
+      "bookID": "pilot56_book_a1_hedgehog_event03_v1",
+      "pageNumber": 5,
+      "assetID": "v4_a1_soil_color_boundary_detail_r1",
+      "priority": 160
+    },
+    {
+      "bookID": "pilot56_book_a1_cat_event03_v1",
+      "pageNumber": 5,
+      "assetID": "v4_a1_soil_color_boundary_detail_r1",
+      "priority": 160
+    },
+    {
+      "bookID": "pilot56_book_u3_fox_v1",
+      "pageNumber": 7,
+      "assetID": "v4_fox_nose_between_paws_resting_r1",
+      "priority": 160
+    },
+    {
+      "bookID": "pilot56_book_a1_hedgehog_event02_v1",
+      "pageNumber": 4,
+      "assetID": "v4_round_stopping_stone_r1",
+      "priority": 160
+    },
+    {
+      "bookID": "pilot56_book_a2_fox_event02_v1",
+      "pageNumber": 5,
+      "assetID": "v4_a2_marker_line_first_slot_r1",
+      "priority": 160
+    },
+    {
+      "bookID": "pilot56_book_a2_bear_event02_v1",
+      "pageNumber": 5,
+      "assetID": "v4_a2_marker_line_first_slot_r1",
+      "priority": 160
     }
   ]
 }

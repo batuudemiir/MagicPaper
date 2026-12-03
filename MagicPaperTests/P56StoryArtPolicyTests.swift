@@ -89,6 +89,28 @@ final class P56StoryArtPolicyTests: XCTestCase {
         XCTAssertTrue(P56StoryArtBinder.bind(bare(release), composed: release, policy: policy).pages.allSatisfy { $0.art == nil })
     }
 
+    func testSoilBoundaryDetailFillsMiddleWithoutRepeatingOpening() throws {
+        let policy = try policy()
+        for companion in ["fox", "hedgehog", "cat"] {
+            let story = try composed(bookID: "pilot56_book_a1_\(companion)_event03_v1", release: true)
+            let bound = P56StoryArtBinder.bind(bare(story), composed: story, policy: policy)
+            XCTAssertEqual(bound.pages.compactMap(\.art).count, 3)
+            XCTAssertEqual(bound.pages[4].art?.bundledFileName, "v4_a1_soil_color_boundary_detail_r1.mpart")
+            XCTAssertEqual(bound.pages.map(\.text), story.pages.map(\.text))
+        }
+    }
+
+    func testIncompleteMarkerIsDistinctFromCompletedMarker() throws {
+        let policy = try policy()
+        for companion in ["fox", "bear"] {
+            let story = try composed(bookID: "pilot56_book_a2_\(companion)_event02_v1", release: true)
+            let bound = P56StoryArtBinder.bind(bare(story), composed: story, policy: policy)
+            XCTAssertEqual(bound.pages.compactMap(\.art).count, 3)
+            XCTAssertEqual(bound.pages[4].art?.bundledFileName, "v4_a2_marker_line_first_slot_r1.mpart")
+            XCTAssertEqual(bound.pages[6].art?.bundledFileName, "v4_marker_parts_completed_arrow_r1.mpart")
+        }
+    }
+
     func testPayloadBookIdentityAndFullPageSourceMutationFailClosed() throws {
         let policy = try policy()
         let original = try composed(bookID: XCTUnwrap(policy.rules.first?.bookID))

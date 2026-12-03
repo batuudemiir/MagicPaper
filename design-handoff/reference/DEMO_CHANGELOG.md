@@ -1,3 +1,10 @@
+### 2026-12-04 · main, commit yok · Story Model görsel havuzu r4
+
+- İki yeni şeffaf guaj çizim: aynı yükseklikte iki renkli toprak yakın planı ve ilk yuvada çizgi, ikinci yuva boş işaret. Açık/gece zemini görsel kontrolü yapıldı. 60 → 62 varlık; 271 → 278 tam sayfa kaynaklı kural.
+- V5 kaynak iziyle statik bağlayıcı seçimi: 213 → 220 sayfa; üç görselli kitap 46 → 52. 86 kitabın önceki seçimleri korunuyor; 4 değişmiş kaynaklı kitap kapalı kalıyor. Metin, seed, motor ve önceki pinler değişmedi.
+- SHA256, 62 görsel decode, yeni alpha ve bütün önceki seçimin korunması kontrolleri geçti; iki iOS regresyon testi eklendi fakat Xcode test/build/simülatör çalıştırılmadı (disk yaklaşık 3 GB boş; diğer yerel çalışmalar korunuyor).
+- Dosyalar: StoryArtResources/p56-story-art-v4.json ve iki yeni .mpart, P56StoryArtPolicy.swift, P56StoryArtPolicyTests.swift.
+
 ### 2026-12-03 · main@338a4871 · Açık işler main'e birleşti, iPhone'a kuruldu
 
 - Birleşenler: origin/main (#26, #27), #28 gizlilik beyanı, #16'nın son commit'i (YAYIN.md iPad/Kids kararı), #23'ün son main birleşmesi, #29 ana sayfa dört saat sahnesi. #14, #15, #17-#22 zaten yerel main'deydi (1 Aralık birleşimleri), şimdi origin'e de gidiyor.
