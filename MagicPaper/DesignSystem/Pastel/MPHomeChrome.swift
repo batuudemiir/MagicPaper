@@ -102,6 +102,18 @@ struct HomeSky: View {
 
 // MARK: - Sahne (illüstrasyonlu başlık)
 
+extension HomeScenePhase {
+    /// Görselin en üst satırının rengi: saat çubuğunun altı ve esneme payı.
+    var sky: Color {
+        switch self {
+        case .sabah:  return MPColor.sceneSkyMorning
+        case .gunduz: return MPColor.sceneSkyDay
+        case .aksam:  return MPColor.sceneSkyEvening
+        case .gece:   return MPColor.sceneSkyNight
+        }
+    }
+}
+
 /// Sahnenin üstündeki Ragi: markanın kendi görseli, ayrı katman. Gündüz kitap
 /// okur ve yavaşça nefes alır; gece uyur. Açılışta tepeye süzülür, dokununca
 /// bir kez zıplar. Reduce Motion açıkken yerinde durur. Süs: erişilebilirlikten gizli.
@@ -211,7 +223,11 @@ struct HomeHeaderScene<Header: View>: View {
     /// Büyüyen ad ve selam kırpılmaz, okunurluğu resme bağlı kalmaz ve bu
     /// akşamın kartının düğmesi ilk ekrana sığar. Ragi bantta, küçülerek kalır.
     var compact: Bool = false
+    /// Günün saatine göre sahne. Verilmezse `isNight`'tan gece ya da gündüz.
+    var scene: HomeScenePhase? = nil
     @ViewBuilder var header: Header
+
+    private var shownScene: HomeScenePhase { scene ?? (isNight ? .gece : .gunduz) }
 
     static var height: CGFloat { 300 }
     /// Kısa bandın yüksekliği (üst güvenli alan hariç).
@@ -249,20 +265,20 @@ struct HomeHeaderScene<Header: View>: View {
         return ZStack(alignment: .bottomTrailing) {
             // Görsel `overlay`'de: dolduran (fill) resim yerleşime genişliğini
             // dayatmasın. İlk turda sayfa ekrandan taştı (19 Kasım, CI görüntüsü).
+            // 3 Aralık 2026: dört zaman dilimi (`HomeScenePhase`), aynı
+            // kadrajın dört ışığı; aralarında yavaş çapraz geçiş.
             ZStack {
-                MPColor.sceneSkyDay
-                    .overlay(alignment: .bottom) {
-                        Image("Scenes/homeSceneDay").resizable().aspectRatio(contentMode: .fill)
-                    }
-                MPColor.sceneSkyNight
-                    .overlay(alignment: .bottom) {
-                        Image("Scenes/homeSceneNight").resizable().aspectRatio(contentMode: .fill)
-                    }
-                    .opacity(isNight ? 1 : 0)
+                ForEach(HomeScenePhase.allCases, id: \.self) { phase in
+                    phase.sky
+                        .overlay(alignment: .bottom) {
+                            Image(phase.asset).resizable().aspectRatio(contentMode: .fill)
+                        }
+                        .opacity(phase == shownScene ? 1 : 0)
+                }
             }
             .frame(height: height)
             .clipped()
-            .animation(MP.M.gated(MP.M.slow), value: isNight)
+            .animation(MP.M.gated(MP.M.slow), value: shownScene)
             .accessibilityHidden(true)
             MPPaperLip(radius: lip)
             HomeSceneMascot(isNight: isNight)
@@ -363,19 +379,20 @@ struct HomeHeroCard: View {
         .clipShape(RoundedRectangle(cornerRadius: MPRadius.card, style: .continuous))
     }
 
-    /// Manzara sabit yükseklikte, üstten hizalı: kule, güneş ve ay hep
-    /// görünür, kırpılan yalnızca alttaki çayır. Gündüz ve gece çapraz
+    /// Manzara sabit yükseklikte, alttan hizalı: Fısıldayan Orman'da beşli
+    /// (Patikadaşlar) çimende durur, kırpılan ağacın tacı ve gök olur (3 Aralık
+    /// 2026; önceki köy sahnesi üstten hizalıydı). Gündüz ve gece çapraz
     /// geçişle; Ragi sağ altta.
     private var scene: some View {
         ZStack(alignment: .bottomTrailing) {
             ZStack(alignment: .bottomLeading) {
                 MPColor.sceneSkyDay
                 Image("Scenes/homeSceneDay").resizable().aspectRatio(contentMode: .fill)
-                    .frame(height: Self.sceneHeight, alignment: .top).clipped()
+                    .frame(height: Self.sceneHeight, alignment: .bottom).clipped()
                 ZStack {
                     MPColor.sceneSkyNight
                     Image("Scenes/homeSceneNight").resizable().aspectRatio(contentMode: .fill)
-                        .frame(height: Self.sceneHeight, alignment: .top).clipped()
+                        .frame(height: Self.sceneHeight, alignment: .bottom).clipped()
                 }
                 .opacity(isNight ? 1 : 0)
                 if let cover, !isNight {

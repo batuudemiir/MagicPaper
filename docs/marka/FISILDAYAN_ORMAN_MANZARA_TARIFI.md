@@ -4,8 +4,22 @@
 `Scenes/homeSceneNight`) bugün dağlı, yel değirmenli bir Avrupa köyü. Kitap
 sayfası kimliğinde (`docs/MARKA.md`) bu sahne masalların dünyası olur:
 Fısıldayan Orman. Çizimi Batuhan üretir (önceki sahneler gibi); bu belge
-ölçüyü, yerleşimi ve üslubu sabitler. Ragi ve beşli sahneye çizilmez: Ragi
-ayrı katman olarak sağ altta durur, beşli yalnızca masalların içinde.
+ölçüyü, yerleşimi ve üslubu sabitler. Ragi sahneye çizilmez, ayrı katman
+olarak sağ altta durur.
+
+**3 Aralık 2026 güncellemesi (Batuhan):** beşli (Patikadaşlar) sahneye
+çizildi; her biri kendi işiyle meşgul, gece aynı yerlerde uyuyor (istem:
+proje dosyalarında `marka/ana-sayfa-besli-prompt.md`). Görsel 16:9 değil
+**6:5** (1374 × 1145): telefon 16:9'un yalnızca ortadaki %62'sini
+gösterdiği için Tarçın kesiliyor, Ragi ayının üstüne biniyordu; 6:5'te
+genişliğin ~%91'i görünür, üstteki gök selamın yeri olur. Aşağıdaki
+16:9 ölçüsü ve "beşli olmasın" maddesi bu güncellemeyle geçersiz.
+
+**3 Aralık 2026, son hâli:** sahne "Masal Çayırı · Buluşma Ağacı". Geniş
+çayırda tek kovuklu ağaç, beşli uzakta köklerinde; üst yarı açık gök.
+Dört zaman dilimi, dört görsel (`homeSceneMorning`, `homeSceneDay`,
+`homeSceneEvening`, `homeSceneNight`), hepsi 1374 × 1145 ve aynı kadraj.
+Saat aralıkları ve kural `HomeScenePhase` (`Screens/Home/HomeFeed.swift`).
 
 ## Teslim
 
