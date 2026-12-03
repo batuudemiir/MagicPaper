@@ -58,6 +58,12 @@ class AppDelegate: NSObject, UIApplicationDelegate {
     return true
   }
   
+  /// Uygulama dikey; okuyucu açıkken yatay da olur (`MPOrientationLock`).
+  func application(_ application: UIApplication,
+                   supportedInterfaceOrientationsFor window: UIWindow?) -> UIInterfaceOrientationMask {
+    MainActor.assumeIsolated { MPOrientationLock.mask }
+  }
+
   #if canImport(RevenueCat)
   private func configureRevenueCat() {
     // Get API key from Info.plist (configured via Secrets.xcconfig)
