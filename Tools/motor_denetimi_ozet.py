@@ -40,6 +40,43 @@ def testlog(path):
         print("\nDERLEME HATASI olabilir; son satırlar yukarıda.")
 
 
+def xunit(path, logpath=None):
+    import xml.etree.ElementTree as ET
+    try:
+        root = ET.parse(path).getroot()
+    except Exception as e:  # noqa: BLE001
+        print("xunit okunamadı:", e)
+        if logpath:
+            text = open(logpath, encoding="utf-8", errors="replace").read()
+            for line in [l for l in text.splitlines() if "error" in l][:80]:
+                print("  ", line[:400])
+        return
+    cases = []
+    for tc in root.iter("testcase"):
+        failure = tc.find("failure")
+        skipped = tc.find("skipped")
+        state = "failed" if failure is not None else ("skipped" if skipped is not None else "passed")
+        msg = (failure.get("message") if failure is not None else "") or ""
+        cases.append((tc.get("classname"), tc.get("name"), state, float(tc.get("time") or 0), msg))
+    by = collections.Counter(c[2] for c in cases)
+    print(f"vaka: {len(cases)}  geçti: {by['passed']}  kırmızı: {by['failed']}  atlandı: {by['skipped']}")
+    print("\nKIRMIZI VAKALAR:")
+    for c, t, s, d, m in cases:
+        if s == "failed":
+            print(f"  - {c}.{t}: {m[:700]}")
+    print("\nEN YAVAŞ 25:")
+    for c, t, s, d, m in sorted(cases, key=lambda x: -x[3])[:25]:
+        print(f"  {d:8.2f}s {s:7} {c}.{t}")
+    total = collections.defaultdict(float)
+    per = collections.Counter()
+    for c, _, _, d, _ in cases:
+        total[c] += d
+        per[c] += 1
+    print("\nSINIF BAŞINA (vaka, toplam sn):")
+    for c in sorted(total, key=lambda k: -total[k]):
+        print(f"  {per[c]:4} {total[c]:8.2f}s {c}")
+
+
 def audit(path):
     d = json.load(open(path, encoding="utf-8"))
     print("katalog sürümü:", d["inventory"]["version"], " yükleme ms:", [round(x) for x in d["catalogLoadMillis"]])
@@ -58,4 +95,4 @@ def audit(path):
 
 
 if __name__ == "__main__":
-    {"testlog": testlog, "audit": audit}[sys.argv[1]](sys.argv[2])
+    {"testlog": testlog, "audit": audit, "xunit": xunit}[sys.argv[1]](*sys.argv[2:])
