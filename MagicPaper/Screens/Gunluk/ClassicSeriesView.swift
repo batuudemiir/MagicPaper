@@ -9,6 +9,7 @@ struct ClassicSeriesView: View {
     let series: ClassicSeries
     @Binding var path: [GunlukRoute]
 
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @EnvironmentObject private var app: MPAppState
     @ObservedObject private var library = ClassicsLibrary.shared
     @ObservedObject private var favorites = MPFavorites.shared
@@ -20,6 +21,18 @@ struct ClassicSeriesView: View {
         ScrollView(showsIndicators: false) {
             VStack(spacing: MPSpacing.xxl) {
                 art
+                if dynamicTypeSize.isAccessibilitySize {
+                    VStack(alignment: .leading, spacing: MPSpacing.sm) {
+                        Text(series.title).mpText(.cover)
+                            .foregroundStyle(MPColor.textPrimary)
+                            .accessibilityAddTraits(.isHeader)
+                        Text("\(series.byline) · \(episodes.count) \(series.unitName) · \(series.ageLabel)").mpText(.supporting)
+                            .foregroundStyle(MPColor.textSecondary)
+                    }
+                    .fixedSize(horizontal: false, vertical: true)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding(.horizontal, MPSpacing.screenH)
+                }
 
                 // Detay ekranıyla aynı kart dili.
                 VStack(spacing: MPSpacing.xxl) {
@@ -72,14 +85,14 @@ struct ClassicSeriesView: View {
                 .frame(height: Self.artHeight)
                 .frame(maxWidth: .infinity)
         } content: {
-            Text(series.title).mpText(.cover).foregroundStyle(MP.C.textOnArt)
-                .fixedSize(horizontal: false, vertical: true)
-                .accessibilityAddTraits(.isHeader)
-            Text("\(series.byline) · \(episodes.count) \(series.unitName) · \(series.ageLabel)")
-                .mpText(.supporting).foregroundStyle(MP.C.textOnArtMuted)
+            if !dynamicTypeSize.isAccessibilitySize {
+                Text(series.title).mpText(.cover).foregroundStyle(MP.C.textOnArt)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .accessibilityAddTraits(.isHeader)
+                Text("\(series.byline) · \(episodes.count) \(series.unitName) · \(series.ageLabel)")
+                    .mpText(.supporting).foregroundStyle(MP.C.textOnArtMuted)
+            }
         }
-        // Sabit yükseklikli sahne: en büyük yazı boyutunda geri düğmesine binmez.
-        .dynamicTypeSize(...DynamicTypeSize.accessibility1)
         .lineLimit(3)
         .minimumScaleFactor(0.6)
         .frame(height: Self.artHeight)

@@ -68,8 +68,7 @@ final class AccessibilityAuditTests: XCTestCase {
     }
 
     func testAuditHome() throws { try auditKidTab("home") }
-    /// Başlık ve vitrin resim üstünde, yazıları bilerek `accessibility1` ile sınırlı.
-    func testAuditMasallar() throws { try auditKidTab("gunluk", types: XCUIAccessibilityAuditType.all.subtracting([.contrast, .dynamicType])) }
+    func testAuditMasallar() throws { try auditKidTab("gunluk") }
     func testAuditLibrary() throws { try auditKidTab("library") }
     func testAuditProfile() throws { try auditKidTab("corner") }
 
@@ -87,6 +86,13 @@ final class AccessibilityAuditTests: XCTestCase {
         XCTAssertTrue(app.buttons["Çocuk modu"].waitForExistence(timeout: 15))
         XCTAssertFalse(app.buttons["Masal yaz"].exists)
         XCTAssertFalse(app.staticTexts["Maceraya çıkalım"].exists)
+    }
+
+    func testMasallarAtLargestTextSize() throws {
+        let app = launch(["-mpStartTab", "gunluk", "-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"])
+        XCTAssertTrue(app.buttons["Masal ara"].waitForExistence(timeout: 15))
+        XCTAssertTrue(app.staticTexts["Masallar"].exists)
+        try audit(app, types: [.dynamicType, .textClipped])
     }
 
     func testAuditCreateFlow() throws {

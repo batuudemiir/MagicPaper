@@ -56,6 +56,16 @@ final class HomeTonightCopyTests: XCTestCase {
         XCTAssertEqual(end.b, start.b, accuracy: 0.001)
     }
 
+    /// Every reader paper must preserve readable body, metadata and name accents.
+    func testReaderPaperContrastAcrossAllThemes() {
+        for theme in MP.ReadTheme.allCases {
+            for ink in [theme.foreground, theme.muted, theme.highlight] {
+                XCTAssertGreaterThanOrEqual(Self.contrast(Self.rgb(ink), Self.rgb(theme.paper)), 4.5,
+                                            "Okuma teması: \(theme.rawValue)")
+            }
+        }
+    }
+
     private static func rgb(_ color: Color) -> (r: Double, g: Double, b: Double) {
         var r: CGFloat = 0, g: CGFloat = 0, b: CGFloat = 0, a: CGFloat = 0
         UIColor(color).getRed(&r, green: &g, blue: &b, alpha: &a)

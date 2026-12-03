@@ -217,6 +217,15 @@ Bu dosya, MagicPaper Kids demo canvas'ının hafızası. Kaynak koddaki CLAUDE.m
 ## Değişiklik günlüğü
 
 
+### 2026-12-04 · main · Quality First Dalga 2 erişilebilirlik
+
+- Masallar vitrini büyük Dynamic Type ve VoiceOver'da sonlu dikey liste; otomatik ilerleme ve metin küçültme yok. Normal görünüm korunuyor.
+- Klasik/seri detay başlıkları büyük yazıda kâğıda taşındı; ortak çocuk başlığı dikey yerleşime geçiyor. Ebeveyn alanında avatar seçici kapanır, modal erişilebilirlik sınırı eklendi; VoiceOver ağacı cihazda doğrulanmadığı için eski beklenen başarısızlık kaldırılmadı.
+- Okuyucunun beş temasında 15 renk eşleşmesi 4.5:1 üzerinde (en düşük 4.60). Statik kontrast testi ve XCTest eklendi, Masallar Dynamic Type denetimi yeniden açıldı, AX5 UI testi eklendi. Genel görünümün Light ayarı bilerek korunuyor.
+- 4 Dalga 2 + 6 Dalga 1 statik kontrolü, shell regresyonu, tasarım yasası, P56 kapısı ve Swift parse geçti. CoreSimulatorService bağlantısı reddedildi; Xcode UI testleri, SE/Pro Max ve gerçek ekran görüntüleri doğrulanmadı.
+- Dosyalar: ContentView, MPNavigationChrome, GunlukHeader, ClassicDetailView, ClassicSeriesView, MPParentHeader, HomeTonightCopyTests, AccessibilityAuditTests, quality_wave2_contracts.py, design-law workflow ve günlük.
+
+
 ### 2026-12-03 · main · Quality First Dalga 1 stabilizasyonu
 
 - Giriş: ebeveyn kapısının kapanması sabit 450 ms yerine onDismiss ile bekleniyor; eşzamanlı girişler engellendi. Xcode Cloud OAuth şeması ve Firebase uygulama kimliğini doğruluyor. Yerel plist/şema uyuşuyor; canlı Apple/Google testi yapılmadı.

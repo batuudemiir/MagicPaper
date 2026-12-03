@@ -9,6 +9,7 @@ struct ClassicDetailView: View {
     let tale: ClassicTale
     @Binding var path: [GunlukRoute]
 
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @EnvironmentObject private var app: MPAppState
     @ObservedObject private var library = ClassicsLibrary.shared
     @ObservedObject private var progress = ClassicProgressStore.shared
@@ -23,6 +24,18 @@ struct ClassicDetailView: View {
         ScrollView(showsIndicators: false) {
             VStack(spacing: MPSpacing.xxl) {
                 art
+                if dynamicTypeSize.isAccessibilitySize {
+                    VStack(alignment: .leading, spacing: MPSpacing.sm) {
+                        Text(tale.title).mpText(.cover)
+                            .foregroundStyle(MPColor.textPrimary)
+                            .accessibilityAddTraits(.isHeader)
+                        Text(tale.fullMeta).mpText(.supporting)
+                            .foregroundStyle(MPColor.textSecondary)
+                    }
+                    .fixedSize(horizontal: false, vertical: true)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding(.horizontal, MPSpacing.screenH)
+                }
 
                 // Ana sayfanın dili: düz mor düğme, bölümleri boşluk ayırır, pastel
                 // tonlar yalnızca dokunulan kutularda.
@@ -81,13 +94,13 @@ struct ClassicDetailView: View {
                 .frame(height: artHeight)
                 .frame(maxWidth: .infinity)
         } content: {
-            Text(tale.title).mpText(.cover).foregroundStyle(MP.C.textOnArt)
-                .fixedSize(horizontal: false, vertical: true)
-                .accessibilityAddTraits(.isHeader)
-            Text(tale.fullMeta).mpText(.supporting).foregroundStyle(MP.C.textOnArtMuted)
+            if !dynamicTypeSize.isAccessibilitySize {
+                Text(tale.title).mpText(.cover).foregroundStyle(MP.C.textOnArt)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .accessibilityAddTraits(.isHeader)
+                Text(tale.fullMeta).mpText(.supporting).foregroundStyle(MP.C.textOnArtMuted)
+            }
         }
-        // Sabit yükseklikli sahne: en büyük yazı boyutunda geri düğmesine binmez.
-        .dynamicTypeSize(...DynamicTypeSize.accessibility1)
         .lineLimit(3)
         .minimumScaleFactor(0.6)
         .frame(height: artHeight)

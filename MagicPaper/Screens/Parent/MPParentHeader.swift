@@ -94,7 +94,7 @@ struct MPParentHeader: View {
                 .overlay(Capsule().strokeBorder(MPColor.borderParentControl, lineWidth: 1.5))
         }
         .buttonStyle(MPPressStyle())
-        .accessibilityHint("Çocuğun ana sayfasına döner")
+        .accessibilityHint("Çocuğun kaldığı sayfaya döner")
     }
 }
 

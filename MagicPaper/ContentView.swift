@@ -246,16 +246,22 @@ struct ContentView: View {
 
             if app.router.isParentMode {
                 parentRoot
+                    .accessibilityElement(children: .contain)
+                    .accessibilityAddTraits(.isModal)
                     .transition(reduceMotion ? .opacity : .move(edge: .bottom))
                     .zIndex(1)
             }
 
             // Profil avatarı: alt çubuğun da üstünde, zıplayarak açılır (23 Kasım 2026).
-            if let id = app.avatarPickerProfileID,
+            if !app.router.isParentMode,
+               let id = app.avatarPickerProfileID,
                let profile = profileManager.profiles.first(where: { $0.id == id }) {
                 ProfileAvatarPicker(profile: profile) { app.avatarPickerProfileID = nil }
                     .zIndex(2)
             }
+        }
+        .onChange(of: app.router.isParentMode) { _, isParent in
+            if isParent { app.avatarPickerProfileID = nil }
         }
         .animation(reduceMotion ? MP.M.easeOut : MP.M.base, value: app.router.isParentMode)
     }

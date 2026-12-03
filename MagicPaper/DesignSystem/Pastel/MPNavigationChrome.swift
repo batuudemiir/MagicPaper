@@ -238,6 +238,7 @@ struct KidTabBar: View {
 /// kendi denetimi sağda. Üst ve yan boşluk sayfanın: üstte `MPSpacing.lg`, yanda
 /// `screenH`.
 struct MPKidTabHeader<Accessory: View>: View {
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     let title: String
     /// Başlığın üstündeki küçük satır (Ana sayfa'nın selamı).
     var eyebrow: String? = nil
@@ -249,19 +250,23 @@ struct MPKidTabHeader<Accessory: View>: View {
     var body: some View {
         // Üste hizalı ve sabit satır yüksekliği: selamlı başlık daha uzun olsa
         // da sağdaki denetim aynı hizada durur.
-        HStack(alignment: .top, spacing: MPSpacing.sm) {
+        let layout = dynamicTypeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: MPSpacing.sm))
+            : AnyLayout(HStackLayout(alignment: .top, spacing: MPSpacing.sm))
+        return layout {
             VStack(alignment: .leading, spacing: 0) {
                 if let eyebrow {
                     Text(eyebrow).mpText(.supporting)
                         .foregroundStyle(onArt ? MP.C.textOnArtMuted : MPColor.textSecondary)
                 }
                 Text(title).mpText(.cover).foregroundStyle(onArt ? MP.C.textOnArt : MPColor.textPrimary)
-                    .lineLimit(2).minimumScaleFactor(0.7)
+                    .lineLimit(dynamicTypeSize.isAccessibilitySize ? nil : 2)
+                    .minimumScaleFactor(dynamicTypeSize.isAccessibilitySize ? 1 : 0.7)
                     .accessibilityAddTraits(.isHeader)
             }
             .frame(minHeight: MPSize.headerAvatar)
             .accessibilityElement(children: .combine)
-            Spacer(minLength: MPSpacing.sm)
+            if !dynamicTypeSize.isAccessibilitySize { Spacer(minLength: MPSpacing.sm) }
             accessory
                 .frame(minHeight: MPSize.headerAvatar)
         }
