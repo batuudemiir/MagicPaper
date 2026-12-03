@@ -131,7 +131,14 @@ struct FirestoreFamilyRemote: FamilyRemote {
         for share in shares.documents {
             // Ses kopyaları açık belge silinmeden: kural ona bakarak izin verir.
             for key in share.data()["audio"] as? [String] ?? [] {
-                try? await Storage.storage().reference(withPath: "shares/\(share.documentID)/\(key).m4a").delete()
+                do {
+                    try await Storage.storage().reference(withPath: "shares/\(share.documentID)/\(key).m4a").delete()
+                } catch {
+                    // A previous attempt may already have deleted this object.
+                    let failure = error as NSError
+                    guard failure.domain == StorageErrorDomain,
+                          failure.code == StorageErrorCode.objectNotFound.rawValue else { throw error }
+                }
             }
             // Açık belge silinemezse liste satırı da kalır: yeniden denenince bulunur.
             try await db.collection("shares").document(share.documentID).delete()

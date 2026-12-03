@@ -76,8 +76,19 @@ else
     exit 1
 fi
 
+# Never ship an OAuth URL scheme that disagrees with the Firebase configuration.
+EXPECTED_REVERSED_CLIENT_ID=$(/usr/libexec/PlistBuddy -c "Print :REVERSED_CLIENT_ID" "$PLIST" 2>/dev/null)
+FIREBASE_BUNDLE_ID=$(/usr/libexec/PlistBuddy -c "Print :BUNDLE_ID" "$PLIST" 2>/dev/null)
+FIREBASE_CLIENT_ID=$(/usr/libexec/PlistBuddy -c "Print :CLIENT_ID" "$PLIST" 2>/dev/null)
+if [ -z "$EXPECTED_REVERSED_CLIENT_ID" ] || [ -z "$FIREBASE_CLIENT_ID" ] || [ "$FIREBASE_BUNDLE_ID" != "com.batu.magicpaper.v1" ]; then
+    echo "❌ Firebase OAuth yapılandırması eksik veya uygulama kimliğiyle uyumsuz"
+    exit 1
+fi
 if [ -z "$GOOGLE_REVERSED_CLIENT_ID" ]; then
-    GOOGLE_REVERSED_CLIENT_ID=$(/usr/libexec/PlistBuddy -c "Print :REVERSED_CLIENT_ID" "$PLIST" 2>/dev/null)
+    GOOGLE_REVERSED_CLIENT_ID="$EXPECTED_REVERSED_CLIENT_ID"
+elif [ "$GOOGLE_REVERSED_CLIENT_ID" != "$EXPECTED_REVERSED_CLIENT_ID" ]; then
+    echo "❌ Google OAuth URL şeması Firebase yapılandırmasıyla uyumsuz"
+    exit 1
 fi
 
 echo "🔐 Secrets.xcconfig oluşturuluyor..."

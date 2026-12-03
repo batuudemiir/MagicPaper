@@ -9,6 +9,7 @@ struct AccountSignInView: View {
     @ObservedObject private var account = AccountService.shared
     @ObservedObject private var profiles = ProfileManager.shared
     @State private var gateFor: SignInProvider?
+    @State private var approvedProvider: SignInProvider?
     @State private var working: SignInProvider?
     @State private var message: String?
     @State private var wasOffline = false
@@ -56,7 +57,7 @@ struct AccountSignInView: View {
                     }
 
                     VStack(spacing: MPSpacing.md) {
-                        AppleSignInButton(isBusy: working == .apple) { gateFor = .apple }
+                        AppleSignInButton(isBusy: working != nil || approvedProvider != nil) { gateFor = .apple }
                             .frame(height: MPSize.buttonHeightAuth)
                             .frame(maxWidth: .infinity)
                             .accessibilityLabel(AccountCopy.continueWithApple)
@@ -68,7 +69,7 @@ struct AccountSignInView: View {
                                      kind: .outline, size: .auth, fullWidth: true) {
                                 gateFor = .google
                             }
-                            .disabled(working != nil)
+                            .disabled(working != nil || approvedProvider != nil)
                         }
 
                         if FirebaseBackend.emulatorHost != nil {
@@ -76,7 +77,7 @@ struct AccountSignInView: View {
                                      fullWidth: true) {
                                 Task { await signIn(.emulator) }
                             }
-                            .disabled(working != nil)
+                            .disabled(working != nil || approvedProvider != nil)
                         }
 
                         if let message, !wasOffline {
@@ -124,16 +125,20 @@ struct AccountSignInView: View {
                 .padding(.bottom, MPSpacing.xxl)
             }
         }
-        .fullScreenCover(item: $gateFor) { provider in
+        .fullScreenCover(item: $gateFor, onDismiss: {
+            guard let provider = approvedProvider else { return }
+            Task {
+                approvedProvider = nil
+                await signIn(provider)
+            }
+        }) { provider in
             ParentalGateView(onSuccess: {
+                approvedProvider = provider
                 gateFor = nil
-                // The gate's cover must be gone before Apple's or Google's
-                // sheet can be presented.
-                Task {
-                    try? await Task.sleep(nanoseconds: 450_000_000)
-                    await signIn(provider)
-                }
-            }, onCancel: { gateFor = nil })
+            }, onCancel: {
+                approvedProvider = nil
+                gateFor = nil
+            })
         }
     }
 

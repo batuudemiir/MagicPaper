@@ -68,10 +68,20 @@ jobs:
           CODE_SIGN_IDENTITY="" \
           CODE_SIGNING_REQUIRED=NO
 
+    - name: Navigation smoke tests
+      run: |
+        DEVICE=$(bash Scripts/ci_snapshot_device.sh)
+        xcodebuild test \
+          -project MagicPaper.xcodeproj -scheme MagicPaper \
+          -destination "id=$DEVICE" \
+          -resultBundlePath "$RUNNER_TEMP/NavigationResults.xcresult" \
+          -only-testing:MagicPaperUITests/NavigationFlowTests \
+          CODE_SIGN_IDENTITY="" CODE_SIGNING_REQUIRED=NO
+
     - name: Upload Test Results
       if: failure()
       uses: actions/upload-artifact@v4
       with:
         name: TestResults
-        path: ${{ runner.temp }}/TestResults.xcresult
+        path: ${{ runner.temp }}/*Results.xcresult
         retention-days: 14

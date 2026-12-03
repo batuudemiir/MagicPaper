@@ -217,6 +217,16 @@ Bu dosya, MagicPaper Kids demo canvas'ının hafızası. Kaynak koddaki CLAUDE.m
 ## Değişiklik günlüğü
 
 
+### 2026-12-03 · main · Quality First Dalga 1 stabilizasyonu
+
+- Giriş: ebeveyn kapısının kapanması sabit 450 ms yerine onDismiss ile bekleniyor; eşzamanlı girişler engellendi. Xcode Cloud OAuth şeması ve Firebase uygulama kimliğini doğruluyor. Yerel plist/şema uyuşuyor; canlı Apple/Google testi yapılmadı.
+- Abonelik: yalnızca etkin Premium yetkisi satın alma/restore başarısı sayılıyor; yapılandırılmamış RevenueCat koruması, eşzamanlı işlem koruması ve gerçek fiyat yokken fiyat uydurmama.
+- Hesap silme: paylaşılmış ses dosyası silme hatası artık yutulmuyor; zaten silinmiş nesne hariç hata yeniden denemeye bırakılıyor.
+- CI: navigasyon smoke testleri ve tasarım betiğinin macOS Bash uyumluluğu; iki yeni regresyon betiği. Statik 6 kontrol, shell temiz/ihlal örneği, tasarım yasası, P56 kapısı ve Swift parse geçti.
+- Xcode tam testleri GitHub DNS erişimi ve simülatör servisi kısıtı, Firebase emülatörü localhost port EPERM nedeniyle tamamlanamadı. Dalga 1 cihaz ve canlı servis doğrulaması açık; canlı dağıtım yapılmadı.
+- Dosyalar: AccountSignInView, PaywallView, RevenueCatManager, FirestoreFamilyRemote, ci_post_clone.sh, design_law_check.sh, iki workflow, Scripts/tests ve bu günlük.
+
+
 ### 2026-12-03 · main@61354a6d · Ürün ve teknik durum denetimi
 
 - Graphify ve mevcut kaynak kodu üzerinden UX, yayın, hesap, veri, erişilebilirlik, test ve performans riskleri incelendi. Uygulama kodu, özellikler ve canlı servisler değiştirilmedi.

@@ -30,10 +30,10 @@ struct PaywallView: View {
     private var period: RevenueCatManager.BillingPeriod { period(cycle) }
 
     /// Fiyat önce StoreKit'ten yerelleştirilmiş olarak okunur; ürün henüz
-    /// tanımlı değilse kararın referans fiyatına düşülür.
+    /// tanımlı değilse fiyat gösterilmez.
     private func priceLabel(_ c: Cycle) -> String {
         if let live = revenueCat.localizedPrice(for: tier, period: period(c)) { return live }
-        return c == .yearly ? "₺999" : tier.price   // karar: 20 Kasım 2026
+        return "Fiyat alınamadı"
     }
 
     private func periodLabel(_ c: Cycle) -> String { c == .yearly ? "/yıl" : "/ay" }
@@ -71,6 +71,7 @@ struct PaywallView: View {
 
     /// App Store 3.1.2: dönem, fiyat ve otomatik yenileme satın alma düğmesinin yanında.
     private var renewalNote: String {
+        guard hasLiveProduct else { return "Güncel fiyat mağazadan alınamadı. Biraz sonra tekrar deneyebilirsin." }
         let trial = trialDays.map { "İlk \($0) gün ücretsiz, sonra " } ?? ""
         return "\(trial)\(priceLabel(cycle))\(periodLabel(cycle)). Ödeme Apple Kimliği hesabından alınır. "
             + "Abonelik, dönem bitmeden en az 24 saat önce iptal edilmezse aynı fiyatla kendiliğinden yenilenir."
@@ -254,6 +255,7 @@ struct PaywallView: View {
     /// Seçilen plan için gerçek ürün varsa doğrudan satın alınır; ürün
     /// tanımlı değilse sakin bir mesaj gösterilir; başka bir ekran açılmaz.
     private func startPurchase() {
+        guard !isPurchasing, !isRestoring else { return }
         guard hasLiveProduct else {
             // Paywall kendi örtüsünde açık; kökteki toast onun arkasında kalır,
             // bu yüzden mesaj mevcut satır içi alanda gösterilir.
@@ -322,7 +324,7 @@ struct PaywallView: View {
 
     private var restoreButton: some View {
         Button(isRestoring ? "Geri yükleniyor…" : "Satın alımları geri yükle", action: restore)
-            .disabled(isRestoring)
+            .disabled(isRestoring || isPurchasing)
     }
 
     @ViewBuilder private var legalLinks: some View {
@@ -333,6 +335,7 @@ struct PaywallView: View {
     }
 
     private func restore() {
+        guard !isPurchasing, !isRestoring else { return }
         isRestoring = true
         purchaseError = nil
         revenueCat.restorePurchases { success, error in

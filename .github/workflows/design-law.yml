@@ -15,6 +15,8 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
+      - run: bash Scripts/tests/design_law_check_test.sh
+      - run: python3 Scripts/tests/quality_first_contracts.py
       - run: bash Scripts/design_law_check.sh
 
   p56-release:

@@ -153,7 +153,7 @@ class RevenueCatManager: ObservableObject {
                     logger.debug("✅ Purchase successful!")
                     self?.customerInfo = customerInfo
                     self?.updateSubscriptionManager(with: customerInfo)
-                    completion(true, nil)
+                    completion(customerInfo.entitlements["premium"]?.isActive == true, nil)
                 } else {
                     logger.warning("⚠️ Purchase completed but no customer info")
                     completion(false, nil)
@@ -165,6 +165,10 @@ class RevenueCatManager: ObservableObject {
     // MARK: - Restore
     
     func restorePurchases(completion: @escaping (Bool, Error?) -> Void) {
+        guard Purchases.isConfigured else {
+            completion(false, nil)
+            return
+        }
         logger.debug("🔄 RevenueCat: Restoring purchases...")
         isLoading = true
         errorMessage = nil
@@ -192,7 +196,7 @@ class RevenueCatManager: ObservableObject {
                         logger.debug("ℹ️ No active subscriptions found")
                     }
                     
-                    completion(true, nil)
+                    completion(hasPremium, nil)
                 } else {
                     logger.warning("⚠️ Restore completed but no customer info")
                     completion(false, nil)
@@ -397,6 +401,10 @@ class RevenueCatManager: ObservableObject {
     func purchaseTier(_ tier: SubscriptionManager.SubscriptionTier,
                       period: BillingPeriod,
                       completion: @escaping (Bool, Error?) -> Void) {
+        completion(false, nil)
+    }
+
+    func restorePurchases(completion: @escaping (Bool, Error?) -> Void) {
         completion(false, nil)
     }
 
