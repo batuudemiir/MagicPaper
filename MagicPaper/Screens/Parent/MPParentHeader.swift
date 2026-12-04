@@ -65,12 +65,12 @@ struct MPParentHeader: View {
 
     private var titleBlock: some View {
         VStack(alignment: .leading, spacing: MPSpacing.xxs) {
-            Text(title)
+            Text(LocalizedStringKey(title))
                 .mpText(isRoot ? .page : .section)
                 .foregroundStyle(MPColor.textPrimary)
                 .accessibilityAddTraits(.isHeader)
             if let subtitle {
-                Text(subtitle)
+                Text(LocalizedStringKey(subtitle))
                     .mpText(.footnote)
                     .foregroundStyle(MPColor.textSecondary)
                     .fixedSize(horizontal: false, vertical: true)

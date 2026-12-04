@@ -164,7 +164,7 @@ struct MPSectionHeader<Leading: View, Trailing: View>: View {
                 if let titleArt {
                     MPSectionTitleArt(image: titleArt, label: title)
                 } else {
-                    Text(title)
+                    Text(LocalizedStringKey(title))
                         .mpText(area == .kid ? .section : .section)
                         .foregroundStyle(MPColor.textPrimary)
                         .fixedSize(horizontal: false, vertical: true)
@@ -178,7 +178,7 @@ struct MPSectionHeader<Leading: View, Trailing: View>: View {
                 if let link {
                     Button(action: link.action) {
                         HStack(spacing: MPSpacing.xxs) {
-                            Text(link.title).mpText(.supporting)
+                            Text(LocalizedStringKey(link.title)).mpText(.supporting)
                             MPIcon("chevron.right", size: MP.G.xs, weight: .bold)
                         }
                         .foregroundStyle(MPColor.actionPrimary)

@@ -39,11 +39,11 @@ struct AccountSignInView: View {
                             .frame(maxWidth: 200)
                             .accessibilityLabel("MagicPaper")
                         VStack(spacing: MPSpacing.md) {
-                            Text(AccountCopy.signInTitle)
+                            Text(LocalizedStringKey(AccountCopy.signInTitle))
                                 .mpText(.page)
                                 .foregroundStyle(MPColor.textPrimary)
                                 .accessibilityAddTraits(.isHeader)
-                            Text(afterFirstStory ? AccountCopy.afterFirstStoryBody : AccountCopy.signInBody)
+                            Text(LocalizedStringKey(afterFirstStory ? AccountCopy.afterFirstStoryBody : AccountCopy.signInBody))
                                 .mpText(.body)
                                 .foregroundStyle(MPColor.textSecondary)
                         }
@@ -60,7 +60,7 @@ struct AccountSignInView: View {
                         AppleSignInButton(isBusy: working != nil || approvedProvider != nil) { gateFor = .apple }
                             .frame(height: MPSize.buttonHeightAuth)
                             .frame(maxWidth: .infinity)
-                            .accessibilityLabel(AccountCopy.continueWithApple)
+                            .accessibilityLabel(LocalizedStringKey(AccountCopy.continueWithApple))
 
                         // Ürün kararı: Apple + Google (tasarımdaki "E-posta ile
                         // devam et" yerine). Aynı dış çizgili görünüm.
@@ -81,7 +81,7 @@ struct AccountSignInView: View {
                         }
 
                         if let message, !wasOffline {
-                            Text(message)
+                            Text(LocalizedStringKey(message))
                                 .mpText(.footnote)
                                 .foregroundStyle(MPColor.statusDanger)
                                 .multilineTextAlignment(.center)
@@ -105,7 +105,7 @@ struct AccountSignInView: View {
                             MPButton(title: AccountCopy.deferSignIn, kind: .ghost) {
                                 account.deferredSignIn = true
                             }
-                            Text(AccountCopy.deferFootnote)
+                            Text(LocalizedStringKey(AccountCopy.deferFootnote))
                                 .mpText(.footnote)
                                 .foregroundStyle(MPColor.textSecondary)
                                 .multilineTextAlignment(.center)

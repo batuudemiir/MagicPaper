@@ -16,6 +16,7 @@ struct ContentView: View {
     @ObservedObject private var account = AccountService.shared
     /// Widget, Live Activity ve Siri'nin açtığı yer (FAZ 19).
     @ObservedObject private var surfaceRouter = MPSurfaceRouter.shared
+    @Environment(\.locale) private var interfaceLocale
     @Environment(\.scenePhase) private var scenePhase
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     /// Profil sekmesinin sessiz noktası (iOS 26 sistem çubuğu; eskisi `KidTabBar`'da).
@@ -277,7 +278,7 @@ struct ContentView: View {
             if #available(iOS 26.0, *) {
                 systemKidTabs
                 // Eski mor Masal yaz dairesi, sistemin dairesinin üstünde (27 Kasım 2026).
-                MPCreateOverTabBar(label: "Masal yaz", onCreate: {
+                MPCreateOverTabBar(label: MPAppLanguage.interfaceText("Masal yaz", locale: interfaceLocale), onCreate: {
                     createFromBar = true
                     app.startStoryCreation()
                 }, zoom: reduceMotion ? nil : createZoom)
@@ -332,7 +333,7 @@ struct ContentView: View {
             }
             // Taze çıkartma ya da yeni rozet: Profil'de bir kez sessiz nokta.
             .badge(hasCornerNews ? Text("") : nil)
-            Tab("Masal yaz", systemImage: "wand.and.sparkles", value: KidTabSlot.create, role: .search) {
+            Tab(MPAppLanguage.interfaceText("Masal yaz", locale: interfaceLocale), systemImage: "wand.and.sparkles", value: KidTabSlot.create, role: .search) {
                 MPColor.backgroundKid.ignoresSafeArea()
             }
         }

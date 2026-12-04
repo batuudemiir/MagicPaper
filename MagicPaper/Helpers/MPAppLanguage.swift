@@ -27,6 +27,14 @@ enum MPAppLanguage: String {
         return .turkish
     }
 
+    /// Fixed UI copy for UIKit bridges that do not inherit SwiftUI's locale.
+    static func interfaceText(_ key: String, locale: Locale, bundle: Bundle = .main) -> String {
+        guard let code = locale.language.languageCode?.identifier,
+              let path = bundle.path(forResource: code, ofType: "lproj"),
+              let localized = Bundle(path: path) else { return key }
+        return localized.localizedString(forKey: key, value: key, table: nil)
+    }
+
     var interfaceLocale: Locale {
         switch self {
         case .turkish: Locale(identifier: "tr_TR")

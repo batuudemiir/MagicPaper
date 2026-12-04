@@ -33,8 +33,8 @@ struct OnboardingView: View {
                     Text("Her çocuğun kendi masal dünyası")
                         .mpText(.cover).foregroundStyle(MPColor.textPrimary)
                         .accessibilityAddTraits(.isHeader)
-                    Text(storyFirst ? "Adını söyle, ilk masalı birlikte yazalım. Kahramanı o olsun."
-                                    : "Kahramanı çocuğun olan masallar. Her akşam yeniden yazılır, kitaplığında kalır.")
+                    Text(LocalizedStringKey(storyFirst ? "Adını söyle, ilk masalı birlikte yazalım. Kahramanı o olsun."
+                                    : "Kahramanı çocuğun olan masallar. Her akşam yeniden yazılır, kitaplığında kalır."))
                         .mpText(.body).foregroundStyle(MPColor.textSecondary)
                 }
                 .multilineTextAlignment(.center)
@@ -47,7 +47,7 @@ struct OnboardingView: View {
                              systemImage: storyFirst ? "wand.and.sparkles" : nil,
                              size: .hero, fullWidth: true, action: start)
                         .disabled(storyFirst && trimmedName.isEmpty)
-                    Text(OnboardingCopy.trust)
+                    Text(LocalizedStringKey(OnboardingCopy.trust))
                         .mpText(.footnote).foregroundStyle(MPColor.textSecondary)
                         .multilineTextAlignment(.center)
                         .fixedSize(horizontal: false, vertical: true)

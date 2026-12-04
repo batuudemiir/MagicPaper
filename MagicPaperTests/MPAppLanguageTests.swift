@@ -39,6 +39,12 @@ final class MPAppLanguageTests: XCTestCase {
         ), .turkish)
     }
 
+    func testEnglishUIKitLabelUsesExplicitLocaleAndPreservesUnknownKeys() {
+        XCTAssertEqual(MPAppLanguage.interfaceText("Masal yaz", locale: Locale(identifier: "en_GB")), "Write a story")
+        XCTAssertEqual(MPAppLanguage.interfaceText("Masal yaz", locale: Locale(identifier: "tr_TR")), "Masal yaz")
+        XCTAssertEqual(MPAppLanguage.interfaceText("fixture-not-a-catalog-key", locale: Locale(identifier: "en")), "fixture-not-a-catalog-key")
+    }
+
     func testUnsupportedDeviceLanguageFallsBackToTurkish() {
         XCTAssertEqual(MPAppLanguage.resolve(
             savedPreference: "system",

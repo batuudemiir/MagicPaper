@@ -206,7 +206,7 @@ struct KidTabBar: View {
                                 .accessibilityHidden(true)
                         }
                     }
-                Text(item.label)
+                Text(LocalizedStringKey(item.label))
                     .font(MP.F.caption(.bold))
                     .lineLimit(1)
                     .minimumScaleFactor(0.8)
@@ -229,7 +229,7 @@ struct KidTabBar: View {
         .accessibilityAddTraits(selected ? .isSelected : [])
         .accessibilityShowsLargeContentViewer {
             MPIcon("\(item.symbol).fill", size: MP.G.lg, weight: .bold, symbolOnly: true)
-            Text(item.label)
+            Text(LocalizedStringKey(item.label))
         }
     }
 }
@@ -256,10 +256,10 @@ struct MPKidTabHeader<Accessory: View>: View {
         return layout {
             VStack(alignment: .leading, spacing: 0) {
                 if let eyebrow {
-                    Text(eyebrow).mpText(.supporting)
+                    Text(LocalizedStringKey(eyebrow)).mpText(.supporting)
                         .foregroundStyle(onArt ? MP.C.textOnArtMuted : MPColor.textSecondary)
                 }
-                Text(title).mpText(.cover).foregroundStyle(onArt ? MP.C.textOnArt : MPColor.textPrimary)
+                Text(LocalizedStringKey(title)).mpText(.cover).foregroundStyle(onArt ? MP.C.textOnArt : MPColor.textPrimary)
                     .lineLimit(dynamicTypeSize.isAccessibilitySize ? nil : 2)
                     .minimumScaleFactor(dynamicTypeSize.isAccessibilitySize ? 1 : 0.7)
                     .accessibilityAddTraits(.isHeader)
@@ -304,9 +304,9 @@ struct MPTopBar<Trailing: View>: View {
         HStack(spacing: 10) {
             if let onBack { MPCircleButton(systemImage: "chevron.left", accessibilityLabel: "Geri", fill: backFill, action: onBack) } else { Color.clear.frame(width: MPSize.circleButton, height: MPSize.circleButton) }
             VStack(spacing: 0) {
-                Text(title).mpText(.section).foregroundStyle(MPColor.textPrimary)
+                Text(LocalizedStringKey(title)).mpText(.section).foregroundStyle(MPColor.textPrimary)
                     .accessibilityAddTraits(.isHeader)
-                if let subtitle { Text(subtitle).mpText(.footnote).foregroundStyle(MPColor.textSecondary) }
+                if let subtitle { Text(LocalizedStringKey(subtitle)).mpText(.footnote).foregroundStyle(MPColor.textSecondary) }
             }
             .frame(maxWidth: .infinity)
             trailing.frame(minWidth: MPSize.circleButton)

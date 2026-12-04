@@ -50,8 +50,8 @@ struct ParentConsentView: View {
                                     MPIconTile(systemImage: row.icon, tone: row.tone, size: 44)
                                         .accessibilityHidden(true)
                                     VStack(alignment: .leading, spacing: MPSpacing.xxs) {
-                                        Text(row.title).mpText(.cardTitle).foregroundStyle(MPColor.textPrimary)
-                                        Text(row.body).mpText(.supporting).fontWeight(.regular)
+                                        Text(LocalizedStringKey(row.title)).mpText(.cardTitle).foregroundStyle(MPColor.textPrimary)
+                                        Text(LocalizedStringKey(row.body)).mpText(.supporting).fontWeight(.regular)
                                             .foregroundStyle(MPColor.textSecondary)
                                             .fixedSize(horizontal: false, vertical: true)
                                     }
@@ -76,8 +76,8 @@ struct ParentConsentView: View {
                     MPCard(padding: MPSpacing.lg) {
                         Toggle(isOn: $shareUsage) {
                             VStack(alignment: .leading, spacing: MPSpacing.xxs) {
-                                Text(AccountCopy.usageRowTitle).mpText(.cardTitle).foregroundStyle(MPColor.textPrimary)
-                                Text(AccountCopy.usageRowBody).mpText(.footnote).fontWeight(.regular)
+                                Text(LocalizedStringKey(AccountCopy.usageRowTitle)).mpText(.cardTitle).foregroundStyle(MPColor.textPrimary)
+                                Text(LocalizedStringKey(AccountCopy.usageRowBody)).mpText(.footnote).fontWeight(.regular)
                                     .foregroundStyle(MPColor.textSecondary)
                                     .fixedSize(horizontal: false, vertical: true)
                             }
@@ -167,10 +167,10 @@ struct AccountRestoreView: View {
                 ProgressView().controlSize(.large).tint(MPColor.actionPrimary)
                     .accessibilityHidden(true)
             }
-            Text(failed ? AccountCopy.restoreFailedTitle : AccountCopy.restoringTitle)
+            Text(LocalizedStringKey(failed ? AccountCopy.restoreFailedTitle : AccountCopy.restoringTitle))
                 .mpText(.section).foregroundStyle(MPColor.textPrimary)
                 .accessibilityAddTraits(.isHeader)
-            Text(failed ? AccountCopy.restoreFailedBody : AccountCopy.restoringBody)
+            Text(LocalizedStringKey(failed ? AccountCopy.restoreFailedBody : AccountCopy.restoringBody))
                 .mpText(.body).foregroundStyle(MPColor.textSecondary)
                 .fixedSize(horizontal: false, vertical: true)
             if failed {

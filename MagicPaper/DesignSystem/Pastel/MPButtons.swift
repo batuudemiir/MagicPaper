@@ -53,14 +53,14 @@ struct MPButton: View {
         }
         .buttonStyle(MPPressStyle(kind == .primary && isEnabled ? .onEdge(MPColor.brandNight) : .sink))
         .disabled(isLoading)
-        .accessibilityLabel(title)
+        .accessibilityLabel(LocalizedStringKey(title))
     }
 
     @ViewBuilder private var label: some View {
         if size == .small {
-            Text(title).mpText(.supporting).fontWeight(.bold)
+            Text(LocalizedStringKey(title)).mpText(.supporting).fontWeight(.bold)
         } else {
-            Text(title).mpText(.button)
+            Text(LocalizedStringKey(title)).mpText(.button)
         }
     }
 
@@ -131,7 +131,7 @@ struct MPCircleButton: View {
                 .contentShape(Circle().inset(by: -6))
         }
         .buttonStyle(MPPressStyle())
-        .accessibilityLabel(accessibilityLabel)
+        .accessibilityLabel(LocalizedStringKey(accessibilityLabel))
     }
 }
 
