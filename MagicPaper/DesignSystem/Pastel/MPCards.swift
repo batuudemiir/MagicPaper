@@ -65,8 +65,8 @@ struct MPListRow<Trailing: View>: View {
                     .accessibilityHidden(true)
             }
             VStack(alignment: .leading, spacing: 1) {
-                Text(title).mpText(.cardTitle).foregroundStyle(isDestructive ? MPColor.statusDanger : MPColor.textPrimary)
-                if let subtitle { Text(subtitle).mpText(.footnote).foregroundStyle(MPColor.textSecondary) }
+                Text(LocalizedStringKey(title)).mpText(.cardTitle).foregroundStyle(isDestructive ? MPColor.statusDanger : MPColor.textPrimary)
+                if let subtitle { Text(LocalizedStringKey(subtitle)).mpText(.footnote).foregroundStyle(MPColor.textSecondary) }
             }
             Spacer(minLength: MPSpacing.sm)
             trailing
@@ -190,7 +190,7 @@ struct MPSectionHeader<Leading: View, Trailing: View>: View {
                 trailing
             }
             if let subtitle {
-                Text(subtitle).mpText(.footnote).foregroundStyle(MPColor.textSecondary)
+                Text(LocalizedStringKey(subtitle)).mpText(.footnote).foregroundStyle(MPColor.textSecondary)
                     .fixedSize(horizontal: false, vertical: true)
             }
         }

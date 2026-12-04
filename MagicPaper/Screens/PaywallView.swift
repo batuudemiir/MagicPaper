@@ -10,6 +10,7 @@ import SwiftUI
 /// Fiyat baştan görünür. Model: tek plan MagicPaper Premium (karar: Batuhan 20 Kasım 2026).
 struct PaywallView: View {
     @EnvironmentObject private var app: MPAppState
+    @Environment(\.locale) private var interfaceLocale
     @Environment(\.dismiss) private var dismiss
     @Environment(\.dynamicTypeSize) private var typeSize
     @ObservedObject private var subscriptionManager = SubscriptionManager.shared
@@ -33,10 +34,10 @@ struct PaywallView: View {
     /// tanımlı değilse fiyat gösterilmez.
     private func priceLabel(_ c: Cycle) -> String {
         if let live = revenueCat.localizedPrice(for: tier, period: period(c)) { return live }
-        return "Fiyat alınamadı"
+        return MPAppLanguage.interfaceText("Fiyat alınamadı", locale: interfaceLocale)
     }
 
-    private func periodLabel(_ c: Cycle) -> String { c == .yearly ? "/yıl" : "/ay" }
+    private func periodLabel(_ c: Cycle) -> String { MPAppLanguage.interfaceText(c == .yearly ? "/yıl" : "/ay", locale: interfaceLocale) }
 
     /// Yıllığın aylığa göre avantajı, gerçek mağaza fiyatlarından. Ürünler
     /// gelmemişse rozet hiç görünmez: sabit bir yüzde yazılmaz.
@@ -71,10 +72,11 @@ struct PaywallView: View {
 
     /// App Store 3.1.2: dönem, fiyat ve otomatik yenileme satın alma düğmesinin yanında.
     private var renewalNote: String {
-        guard hasLiveProduct else { return "Güncel fiyat mağazadan alınamadı. Biraz sonra tekrar deneyebilirsin." }
-        let trial = trialDays.map { "İlk \($0) gün ücretsiz, sonra " } ?? ""
-        return "\(trial)\(priceLabel(cycle))\(periodLabel(cycle)). Ödeme Apple Kimliği hesabından alınır. "
-            + "Abonelik, dönem bitmeden en az 24 saat önce iptal edilmezse aynı fiyatla kendiliğinden yenilenir."
+        guard hasLiveProduct else { return MPAppLanguage.interfaceText("Güncel fiyat mağazadan alınamadı. Biraz sonra tekrar deneyebilirsin.", locale: interfaceLocale) }
+        let trial = trialDays.map { $0 == 1 ? MPAppLanguage.interfaceText("İlk 1 gün ücretsiz, sonra ", locale: interfaceLocale) : MPAppLanguage.interfaceFormat("İlk %@ gün ücretsiz, sonra ", locale: interfaceLocale, String($0)) } ?? ""
+        return trial + priceLabel(cycle) + periodLabel(cycle) + ". "
+            + MPAppLanguage.interfaceText("Ödeme Apple Kimliği hesabından alınır.", locale: interfaceLocale) + " "
+            + MPAppLanguage.interfaceText("Abonelik, dönem bitmeden en az 24 saat önce iptal edilmezse aynı fiyatla kendiliğinden yenilenir.", locale: interfaceLocale)
     }
 
     var body: some View {
@@ -137,20 +139,20 @@ struct PaywallView: View {
     private func planCard(_ c: Cycle) -> some View {
         let selected = cycle == c
         let note = c == .yearly
-            ? revenueCat.localizedPricePerMonth(for: tier, period: .yearly).map { "Ayda \($0)" } ?? "Yılda bir ödeme"
+            ? revenueCat.localizedPricePerMonth(for: tier, period: .yearly).map { MPAppLanguage.interfaceFormat("Ayda %@", locale: interfaceLocale, $0) } ?? "Yılda bir ödeme"
             : "İstediğin ay bırak"
         return Button {
             withAnimation(MP.M.gated(MP.M.press)) { cycle = c }
         } label: {
             VStack(alignment: .leading, spacing: MPSpacing.xxs) {
                 HStack {
-                    Text(c == .yearly ? "Yıllık" : "Aylık").mpText(.cardTitle).foregroundStyle(MPColor.textPrimary)
+                    Text(LocalizedStringKey(c == .yearly ? "Yıllık" : "Aylık")).mpText(.cardTitle).foregroundStyle(MPColor.textPrimary)
                     Spacer(minLength: MPSpacing.xs)
                     MPIcon(selected ? "checkmark.circle.fill" : "circle", size: MP.G.md, weight: .semibold)
                         .foregroundStyle(selected ? MPColor.actionPrimary : MPColor.borderKid)
                         .accessibilityHidden(true)
                 }
-                Text(note).mpText(.footnote).fontWeight(.regular).foregroundStyle(MPColor.textSecondary)
+                Text(LocalizedStringKey(note)).mpText(.footnote).fontWeight(.regular).foregroundStyle(MPColor.textSecondary)
                     .fixedSize(horizontal: false, vertical: true)
                 Spacer(minLength: MPSpacing.sm)
                 HStack(alignment: .firstTextBaseline, spacing: MPSpacing.xxs) {
@@ -195,7 +197,7 @@ struct PaywallView: View {
                     MPIcon("checkmark", size: MP.G.md, weight: .bold)
                         .foregroundStyle(MPColor.statusSuccess)
                         .accessibilityHidden(true)
-                    Text(text).mpText(.body).foregroundStyle(MPColor.textPrimary)
+                    Text(LocalizedStringKey(text)).mpText(.body).foregroundStyle(MPColor.textPrimary)
                         .fixedSize(horizontal: false, vertical: true)
                 }
             }
@@ -207,8 +209,8 @@ struct PaywallView: View {
     private func trialTimeline(days: Int) -> some View {
         let steps: [(icon: String, title: String, body: String)] = [
             ("sparkles", "Bugün", "Her şey açılır, ücret alınmaz."),
-            ("bell", "\(max(1, days - 2)). gün", "Deneme bitmeden sana hatırlatırız."),
-            ("star", "\(days). gün", "Abonelik başlar. Öncesinde tek dokunuşla iptal edebilirsin.")
+            ("bell", MPAppLanguage.interfaceFormat("%@. gün", locale: interfaceLocale, String(max(1, days - 2))), "Deneme bitmeden sana hatırlatırız."),
+            ("star", MPAppLanguage.interfaceFormat("%@. gün", locale: interfaceLocale, String(days)), "Abonelik başlar. Öncesinde tek dokunuşla iptal edebilirsin.")
         ]
         let node = MPSize.circleButton - MPSpacing.sm
         // Prototipteki ray: adımlar arasında lavanta çizgi, son adımda yok.
@@ -229,8 +231,8 @@ struct PaywallView: View {
                     .frame(width: node)
                     .accessibilityHidden(true)
                     VStack(alignment: .leading, spacing: MPSpacing.xxs) {
-                        Text(step.title).mpText(.cardTitle).foregroundStyle(MPColor.textPrimary)
-                        Text(step.body).mpText(.supporting).foregroundStyle(MPColor.textSecondary)
+                        Text(LocalizedStringKey(step.title)).mpText(.cardTitle).foregroundStyle(MPColor.textPrimary)
+                        Text(LocalizedStringKey(step.body)).mpText(.supporting).foregroundStyle(MPColor.textSecondary)
                             .fixedSize(horizontal: false, vertical: true)
                     }
                     .padding(.bottom, index < steps.count - 1 ? MPSpacing.md : 0)
@@ -283,14 +285,14 @@ struct PaywallView: View {
     private var footer: some View {
         VStack(spacing: MPSpacing.xs) {
             if let purchaseError {
-                Text(purchaseError)
+                Text(LocalizedStringKey(purchaseError))
                     .mpText(.footnote)
                     .foregroundStyle(MPColor.statusDanger)
                     .multilineTextAlignment(.center)
                     .fixedSize(horizontal: false, vertical: true)
             }
 
-            MPButton(title: trialDays.map { "\($0) gün ücretsiz başla" } ?? "Abone ol",
+            MPButton(title: trialDays.map { $0 == 1 ? MPAppLanguage.interfaceText("1 gün ücretsiz başla", locale: interfaceLocale) : MPAppLanguage.interfaceFormat("%@ gün ücretsiz başla", locale: interfaceLocale, String($0)) } ?? "Abone ol",
                      fullWidth: true, isLoading: isPurchasing) {
                 startPurchase()
             }
@@ -323,7 +325,7 @@ struct PaywallView: View {
     }
 
     private var restoreButton: some View {
-        Button(isRestoring ? "Geri yükleniyor…" : "Satın alımları geri yükle", action: restore)
+        Button(LocalizedStringKey(isRestoring ? "Geri yükleniyor…" : "Satın alımları geri yükle"), action: restore)
             .disabled(isRestoring || isPurchasing)
     }
 

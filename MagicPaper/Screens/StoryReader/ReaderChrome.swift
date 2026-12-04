@@ -62,6 +62,7 @@ struct ReaderChrome: View {
 
     /// Kaydırırken parmağın altındaki sayfa; kaydırılmıyorsa `nil`.
     @State private var scrubPage: Int?
+    @Environment(\.locale) private var interfaceLocale
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.dynamicTypeSize) private var typeSize
     @Environment(\.verticalSizeClass) private var verticalClass
@@ -145,7 +146,7 @@ struct ReaderChrome: View {
                 .contentShape(Circle())
         }
         .buttonStyle(MPPressStyle())
-        .accessibilityLabel(label)
+        .accessibilityLabel(LocalizedStringKey(label))
     }
 
     private func iconButton(symbol: String, label: String, tint: Color,
@@ -157,7 +158,7 @@ struct ReaderChrome: View {
                 .contentShape(Rectangle())
         }
         .buttonStyle(MPPressStyle(.highlight))
-        .accessibilityLabel(label)
+        .accessibilityLabel(LocalizedStringKey(label))
     }
 
     // MARK: - Alt çubuk
@@ -222,7 +223,7 @@ struct ReaderChrome: View {
     }
 
     private func positionLabel(_ label: String) -> some View {
-        Text(scrubPage.map { "Sayfa \($0 + 1)" } ?? label)
+        Text(verbatim: scrubPage.map { MPAppLanguage.interfaceFormat("Sayfa %@", locale: interfaceLocale, String($0 + 1)) } ?? label)
             .mpText(.footnote).fontWeight(.heavy)
             .foregroundStyle(theme.muted)
             .fixedSize(horizontal: false, vertical: true)
@@ -234,7 +235,7 @@ struct ReaderChrome: View {
             HStack(spacing: MPSpacing.xxs) {
                 MPIcon(isSpeaking ? "pause.fill" : (familyVoice ? "heart.fill" : "play.fill"), size: MP.G.md, weight: .bold, symbolOnly: true)
                 if !compact {
-                    Text(isSpeaking ? "Duraklat" : (familyVoice ? "Ailenin sesi" : "Sesli oku"))
+                    Text(LocalizedStringKey(isSpeaking ? "Duraklat" : (familyVoice ? "Ailenin sesi" : "Sesli oku")))
                         .mpText(.footnote).fontWeight(.heavy)
                         .fixedSize(horizontal: false, vertical: true)
                 }
@@ -244,7 +245,7 @@ struct ReaderChrome: View {
             .contentShape(Rectangle())
         }
         .buttonStyle(MPPressStyle(.highlight))
-        .accessibilityLabel(isSpeaking ? "Sesli okumayı duraklat" : (familyVoice ? "Ailenin sesiyle dinle" : "Sesli oku"))
+        .accessibilityLabel(LocalizedStringKey(isSpeaking ? "Sesli okumayı duraklat" : (familyVoice ? "Ailenin sesiyle dinle" : "Sesli oku")))
     }
 
     /// İnce ilerleme çizgisi; basılı tutunca kaydırıcı. VoiceOver'da
@@ -341,6 +342,6 @@ struct ReaderChrome: View {
         }
         .buttonStyle(MPPressStyle())
         .disabled(!enabled)
-        .accessibilityLabel(label)
+        .accessibilityLabel(LocalizedStringKey(label))
     }
 }

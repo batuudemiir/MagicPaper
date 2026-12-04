@@ -24,4 +24,11 @@ class Wave5(unittest.TestCase):
         self.assertIn('locale: interfaceLocale',read('MagicPaper/Views/LibraryView.swift'))
         self.assertIn('locale: interfaceLocale',read('MagicPaper/Views/HomeView.swift'))
         self.assertIn('interfaceFormat("%@ için nasıl bir masal?"',read('MagicPaper/Screens/StoryCreation/StoryModeStep.swift'))
+    def test_reader_and_store_use_locale_without_replacing_story_or_price(self):
+        self.assertIn('interfaceFormat("Sayfa %@"',read('MagicPaper/Screens/StoryReader/StoryReaderView.swift'))
+        s=read('MagicPaper/Screens/PaywallView.swift')
+        self.assertIn('revenueCat.localizedPrice(for: tier',s)
+        self.assertIn('interfaceFormat("İlk %@ gün ücretsiz, sonra "',s)
+        self.assertIn('İlk 1 gün ücretsiz, sonra ',s)
+        self.assertIn('Text(pagePreviews[page])',read('MagicPaper/Screens/StoryReader/ReaderChrome.swift'))
 if __name__=='__main__': unittest.main()

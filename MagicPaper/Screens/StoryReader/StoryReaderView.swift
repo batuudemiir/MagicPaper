@@ -12,6 +12,7 @@ struct StoryReaderView: View {
 
     @EnvironmentObject private var app: MPAppState
     @EnvironmentObject private var settings: MPSettingsStore
+    @Environment(\.locale) private var interfaceLocale
     @Environment(\.dismiss) private var dismiss
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.scenePhase) private var scenePhase
@@ -96,7 +97,7 @@ struct StoryReaderView: View {
                 familyVoice: familyRecording != nil,
                 // Masal sonu tam ekran bir an: yalnızca kapat kalır.
                 showsSecondary: model.controlsVisible && !isOnEnding,
-                pageLabel: model.folio.map { "Sayfa \($0)" },
+                pageLabel: model.folio.map { MPAppLanguage.interfaceFormat("Sayfa %@", locale: interfaceLocale, $0) },
                 progress: model.currentPage.map { Double($0.index + 1) / Double(max(story.pages.count, 1)) } ?? 0,
                 canGoPrevious: model.canGoPrevious,
                 canGoNext: model.canGoNext,
