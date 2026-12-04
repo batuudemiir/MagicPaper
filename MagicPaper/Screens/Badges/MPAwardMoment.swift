@@ -16,6 +16,7 @@ struct MPAwardMoment: View {
     let isCurrent: Bool
     let onContinue: () -> Void
 
+    @Environment(\.locale) private var interfaceLocale
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var shown = false
 
@@ -50,11 +51,11 @@ struct MPAwardMoment: View {
                     .accessibilityHidden(true)
 
                 VStack(spacing: MPSpacing.xs) {
-                    Text(MPBadgeCopy.momentHeadline(badge: lead, level: level))
+                    Text(MPBadgeCopy.momentHeadline(badge: lead, level: level, locale: interfaceLocale))
                         .mpText(.page).foregroundStyle(theme.foreground)
                         .multilineTextAlignment(.center)
                         .accessibilityAddTraits(.isHeader)
-                    if let detail = MPBadgeCopy.momentDetail(badge: lead, level: level) {
+                    if let detail = MPBadgeCopy.momentDetail(badge: lead, level: level, locale: interfaceLocale) {
                         Text(detail).mpText(.body).foregroundStyle(theme.muted)
                             .multilineTextAlignment(.center)
                     }

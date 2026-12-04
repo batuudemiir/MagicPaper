@@ -91,27 +91,35 @@ enum MPBadgeCopy {
     }()
 
     /// "12 Kasım tarihinde kazandın."
-    static func earnedLine(_ date: Date) -> String {
-        "\(formatter.string(from: date)) tarihinde kazandın."
+    static func earnedLine(_ date: Date, locale: Locale = Locale(identifier: "tr_TR")) -> String {
+        MPAppLanguage.interfaceFormat("%@ tarihinde kazandın.", locale: locale, dateText(date, locale: locale))
     }
 
-    static func reachedLine(_ date: Date) -> String {
-        "\(formatter.string(from: date)) tarihinde ulaştın."
+    static func reachedLine(_ date: Date, locale: Locale = Locale(identifier: "tr_TR")) -> String {
+        MPAppLanguage.interfaceFormat("%@ tarihinde ulaştın.", locale: locale, dateText(date, locale: locale))
+    }
+
+    private static func dateText(_ date: Date, locale: Locale) -> String {
+        if locale.language.languageCode?.identifier == "tr" { return formatter.string(from: date) }
+        let localized = DateFormatter()
+        localized.locale = locale
+        localized.setLocalizedDateFormatFromTemplate("MMMMd")
+        return localized.string(from: date)
     }
 
     /// Tam ekran anın başlığı: kat önce, sonra ilk rozet.
-    static func momentHeadline(badge: MPBadge?, level: MPStarLevel?) -> String {
-        if let level { return "Yıldızın \(level.title) oldu!" }
+    static func momentHeadline(badge: MPBadge?, level: MPStarLevel?, locale: Locale = Locale(identifier: "tr_TR")) -> String {
+        if let level { return MPAppLanguage.interfaceFormat("Yıldızın %@ oldu!", locale: locale, MPAppLanguage.interfaceText(level.title, locale: locale)) }
         guard let badge else { return "" }
-        if badge.family.isTiered, badge.tier > 1 { return "\(badge.family.title) rozetin büyüdü!" }
-        return "Yeni rozet: \(badge.title)!"
+        if badge.family.isTiered, badge.tier > 1 { return MPAppLanguage.interfaceFormat("%@ rozetin büyüdü!", locale: locale, MPAppLanguage.interfaceText(badge.family.title, locale: locale)) }
+        return MPAppLanguage.interfaceFormat("Yeni rozet: %@!", locale: locale, MPAppLanguage.interfaceText(badge.title, locale: locale))
     }
 
     /// Başlığın altındaki tek satır (kademeli rozetin katı); yoksa nil.
-    static func momentDetail(badge: MPBadge?, level: MPStarLevel?) -> String? {
-        if level != nil, let badge { return "Yeni rozet: \(badge.title)" }
+    static func momentDetail(badge: MPBadge?, level: MPStarLevel?, locale: Locale = Locale(identifier: "tr_TR")) -> String? {
+        if level != nil, let badge { return MPAppLanguage.interfaceFormat("Yeni rozet: %@", locale: locale, MPAppLanguage.interfaceText(badge.title, locale: locale)) }
         guard let badge, badge.family.isTiered, badge.tier > 1 else { return nil }
-        return badge.title
+        return MPAppLanguage.interfaceText(badge.title, locale: locale)
     }
 
     /// Ana sayfa selamının üst satırı, bir kez; arkasından çocuğun adı gelir.

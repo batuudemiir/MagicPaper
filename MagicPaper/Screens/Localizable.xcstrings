@@ -5530,6 +5530,106 @@
           }
         }
       }
+    },
+    "%@ tarihinde kazandın.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You earned it on %@."
+          }
+        }
+      }
+    },
+    "%@ tarihinde ulaştın.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You reached it on %@."
+          }
+        }
+      }
+    },
+    "Yıldızın %@ oldu!": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your star is now %@!"
+          }
+        }
+      }
+    },
+    "%@ rozetin büyüdü!": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your %@ badge grew!"
+          }
+        }
+      }
+    },
+    "Yeni rozet: %@!": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New badge: %@!"
+          }
+        }
+      }
+    },
+    "Yeni rozet: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New badge: %@"
+          }
+        }
+      }
+    },
+    "Bravo, %@!": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Well done, %@!"
+          }
+        }
+      }
+    },
+    "Bravo!": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Well done!"
+          }
+        }
+      }
+    },
+    "İyi geceler.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Good night."
+          }
+        }
+      }
+    },
+    "İyi geceler, %@.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Good night, %@."
+          }
+        }
+      }
     }
   },
   "version": "1.0"

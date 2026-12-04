@@ -190,6 +190,7 @@ enum MPBadgeSheetItem: Identifiable, Equatable {
 /// Rozet, kademeli yol ya da Yıldız katı ayrıntısı (sistem sheet'i). Kilitli
 /// olan yalnızca nasıl açıldığını söyler, kalanı söylemez (R0 kararı 2).
 struct MPBadgeDetailSheet: View {
+    @Environment(\.locale) private var interfaceLocale
     let item: MPBadgeSheetItem
     let ledger: MPBadgeLedger
     let score: Int
@@ -225,7 +226,7 @@ struct MPBadgeDetailSheet: View {
         let date = ledger.earned[badge.id]
         return VStack(spacing: MPSpacing.md) {
             MPBadgeArt(badge: badge, unlocked: date != nil, size: 120)
-            Text(LocalizedStringKey(date.map(MPBadgeCopy.earnedLine) ?? badge.lockedHint))
+            Text(LocalizedStringKey(date.map { MPBadgeCopy.earnedLine($0, locale: interfaceLocale) } ?? badge.lockedHint))
                 .mpText(.body).multilineTextAlignment(.center)
                 .foregroundStyle(MPColor.textPrimary)
                 .fixedSize(horizontal: false, vertical: true)
@@ -241,7 +242,7 @@ struct MPBadgeDetailSheet: View {
             VStack(alignment: .leading, spacing: MPSpacing.xxs) {
                 Text(LocalizedStringKey(badge.displayTitle(unlocked: date != nil))).mpText(.cardTitle)
                     .foregroundStyle(date != nil ? MPColor.textPrimary : MPColor.textSecondary)
-                Text(LocalizedStringKey(date.map(MPBadgeCopy.earnedLine) ?? badge.lockedHint))
+                Text(LocalizedStringKey(date.map { MPBadgeCopy.earnedLine($0, locale: interfaceLocale) } ?? badge.lockedHint))
                     .mpText(.footnote).foregroundStyle(MPColor.textSecondary)
                     .fixedSize(horizontal: false, vertical: true)
             }
@@ -262,7 +263,7 @@ struct MPBadgeDetailSheet: View {
             VStack(alignment: .leading, spacing: MPSpacing.xxs) {
                 Text(LocalizedStringKey(level.title)).mpText(.cardTitle)
                     .foregroundStyle(reached ? MPColor.textPrimary : MPColor.textSecondary)
-                Text(LocalizedStringKey(date.map(MPBadgeCopy.reachedLine) ?? (reached ? "Ulaştın." : level.lockedHint)))
+                Text(LocalizedStringKey(date.map { MPBadgeCopy.reachedLine($0, locale: interfaceLocale) } ?? (reached ? "Ulaştın." : level.lockedHint)))
                     .mpText(.footnote).foregroundStyle(MPColor.textSecondary)
             }
             Spacer(minLength: 0)

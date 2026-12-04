@@ -38,6 +38,7 @@ struct StoryEndingLeaf: View {
     @StateObject private var streak = MPStreak.shared
     @StateObject private var news = MPBadgeNews.shared
     @StateObject private var settings = MPSettingsStore.shared
+    @Environment(\.locale) private var interfaceLocale
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.dynamicTypeSize) private var typeSize
     /// Kaçıncı öğeye kadar göründüğü: 0 hiçbiri.
@@ -211,7 +212,7 @@ struct StoryEndingLeaf: View {
             hero
 
             VStack(spacing: MPSpacing.xs) {
-                Text(StoryEndingCopy.bravo(story.childName)).mpText(.cover).foregroundStyle(MP.C.textOnArt)
+                Text(StoryEndingCopy.bravo(story.childName, locale: interfaceLocale)).mpText(.cover).foregroundStyle(MP.C.textOnArt)
                     .multilineTextAlignment(.center)
                     .accessibilityAddTraits(.isHeader)
                 Text("\(story.title) masalını bitirdin.")
@@ -371,7 +372,7 @@ struct StoryEndingLeaf: View {
             VStack(spacing: MPSpacing.sm) {
                 Text("Son").mpText(.cover).foregroundStyle(theme.foreground)
                     .accessibilityAddTraits(.isHeader)
-                Text(StoryEndingCopy.goodNight(story.childName))
+                Text(StoryEndingCopy.goodNight(story.childName, locale: interfaceLocale))
                     .mpText(.body).foregroundStyle(theme.muted)
                     .multilineTextAlignment(.center)
                 if streak.currentStreak > 1 {
@@ -532,14 +533,14 @@ struct PaperStar: Shape {
 
 /// Masal sonunun sözleri. Klasiklerde çocuğun adı yok: "Bravo, !" yazılmaz.
 enum StoryEndingCopy {
-    static func bravo(_ name: String) -> String {
+    static func bravo(_ name: String, locale: Locale = Locale(identifier: "tr_TR")) -> String {
         let n = name.trimmingCharacters(in: .whitespaces)
-        return n.isEmpty ? "Bravo!" : "Bravo, \(n)!"
+        return n.isEmpty ? MPAppLanguage.interfaceText("Bravo!", locale: locale) : MPAppLanguage.interfaceFormat("Bravo, %@!", locale: locale, n)
     }
 
-    static func goodNight(_ name: String) -> String {
+    static func goodNight(_ name: String, locale: Locale = Locale(identifier: "tr_TR")) -> String {
         let n = name.trimmingCharacters(in: .whitespaces)
-        return n.isEmpty ? "İyi geceler." : "İyi geceler, \(n)."
+        return n.isEmpty ? MPAppLanguage.interfaceText("İyi geceler.", locale: locale) : MPAppLanguage.interfaceFormat("İyi geceler, %@.", locale: locale, n)
     }
 }
 

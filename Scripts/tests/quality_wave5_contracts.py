@@ -37,4 +37,11 @@ class Wave5(unittest.TestCase):
         self.assertIn('uppercased(with: interfaceLocale) == confirmWord',s)
         self.assertIn('.disabled(!confirmed)',s)
         self.assertIn('interfaceFormat("Onaylamak için %@ yaz"',s)
+    def test_dynamic_badge_and_ending_copy(self):
+        catalog=json.loads(read('MagicPaper/Screens/Localizable.xcstrings'))['strings']
+        for key in ('%@ tarihinde kazandın.', '%@ tarihinde ulaştın.', 'Yıldızın %@ oldu!', 'Yeni rozet: %@!', 'Bravo, %@!', 'İyi geceler, %@.'):
+            self.assertIn(key,catalog)
+        self.assertIn('setLocalizedDateFormatFromTemplate("MMMMd")',read('MagicPaper/Screens/Badges/MPBadgeMemories.swift'))
+        self.assertIn('earnedLine($0, locale: interfaceLocale)',read('MagicPaper/Screens/Badges/BadgesView.swift'))
+        self.assertIn('goodNight(story.childName, locale: interfaceLocale)',read('MagicPaper/Screens/StoryReader/StoryEndingLeaf.swift'))
 if __name__=='__main__': unittest.main()
