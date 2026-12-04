@@ -72,7 +72,7 @@ struct SpeechBubble: View {
     let text: String
     var style: MPTextStyle = .cardTitle
     var body: some View {
-        Text(text)
+        Text(LocalizedStringKey(text))
             .mpText(style)
             .foregroundStyle(MPColor.textPrimary)
             .padding(.horizontal, MPSpacing.lg).padding(.vertical, MPSpacing.md)
@@ -97,7 +97,7 @@ struct MascotSays: View {
             Spacer(minLength: 0)
         }
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel(text)
+        .accessibilityLabel(LocalizedStringKey(text))
     }
 }
 

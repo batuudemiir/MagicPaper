@@ -101,7 +101,7 @@ struct StoryPreparationView: View {
                 VStack(spacing: MP.S.x5) {
                     Spacer(minLength: MP.S.x3)
 
-                    Text(isDone ? (steps.last?.line ?? "Masal hazır.") : title)
+                    Text(LocalizedStringKey(isDone ? (steps.last?.line ?? "Masal hazır.") : title))
                         .mpText(.page).foregroundStyle(MPColor.textPrimary)
                         .multilineTextAlignment(.center)
                         .accessibilityAddTraits(.isHeader)
@@ -110,7 +110,7 @@ struct StoryPreparationView: View {
                     stage
 
                     if !isDone {
-                        Text(step?.line ?? waitingLine)
+                        Text(LocalizedStringKey(step?.line ?? waitingLine))
                             .mpText(.cardTitle).foregroundStyle(MPColor.textSecondary)
                             .multilineTextAlignment(.center)
                             .fixedSize(horizontal: false, vertical: true)

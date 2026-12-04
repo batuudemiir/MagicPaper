@@ -21,6 +21,7 @@ import SwiftUI
 /// Kendi masalına dokununca Masal aksiyonları (17), klasiğe dokununca okuyucu.
 /// İçerik `LibraryShelfModel`'den gelir ve yalnızca veri değişince kurulur.
 struct LibraryView: View {
+    @Environment(\.locale) private var interfaceLocale
     @Environment(\.dynamicTypeSize) private var typeSize
     @EnvironmentObject private var app: MPAppState
     @EnvironmentObject private var settings: MPSettingsStore
@@ -61,6 +62,7 @@ struct LibraryView: View {
         .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { width = $0 }
         // İçerik kaydırırken değil, veri değişince kurulur.
         .onAppear(perform: refresh)
+        .onChange(of: interfaceLocale) { _, _ in refresh() }
         .onChange(of: storyManager.stories) { _, _ in refresh() }
         .onChange(of: favorites.ids) { _, _ in refresh() }
         .onChange(of: classicProgress.entries) { _, _ in refresh() }
@@ -322,7 +324,7 @@ struct LibraryView: View {
             stories: stories,
             isFavorite: { favorites.contains($0) },
             seriesTotal: { series.series(containing: $0)?.episodes.count },
-            classics: classics)
+            classics: classics, locale: interfaceLocale)
         if next != model { model = next }
         if !model.availableFilters.contains(filter) { filter = .all }
     }

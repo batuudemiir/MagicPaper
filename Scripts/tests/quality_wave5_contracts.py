@@ -5,12 +5,12 @@ class Wave5(unittest.TestCase):
     def test_translation_catalog(self):
         d=json.loads(read('MagicPaper/Screens/Localizable.xcstrings'))
         self.assertEqual(d['sourceLanguage'],'tr')
-        self.assertGreaterEqual(len(d['strings']),187)
+        self.assertGreaterEqual(len(d['strings']),207)
         for key,entry in d['strings'].items():
             unit=entry['localizations']['en']['stringUnit']
             self.assertEqual(unit['state'],'translated',key)
             self.assertTrue(unit['value'].strip(),key)
-            self.assertEqual(re.findall(r'%[0-9$]*[a-z]+',key),re.findall(r'%[0-9$]*[a-z]+',unit['value']),key)
+            self.assertEqual(re.findall(r'%[0-9$]*(?:[a-z]+|@)',key),re.findall(r'%[0-9$]*(?:[a-z]+|@)',unit['value']),key)
             self.assertEqual(re.findall(r'https://[^)\s]+',key),re.findall(r'https://[^)\s]+',unit['value']),key)
     def test_root_locale_not_overridden(self):
         self.assertNotIn('.environment(\\.locale, Locale(identifier: "tr_TR"))', read('MagicPaper/DesignSystem/Pastel/MPTypography.swift'))
@@ -20,4 +20,8 @@ class Wave5(unittest.TestCase):
         self.assertEqual(s.count('MPAppLanguage.interfaceText("Masal yaz", locale: interfaceLocale)'),2)
     def test_release_stays_gated(self):
         self.assertIn('releasedLanguages: Set<Self> = [.turkish]',read('MagicPaper/Helpers/MPAppLanguage.swift'))
+    def test_date_and_creation_locale_propagation(self):
+        self.assertIn('locale: interfaceLocale',read('MagicPaper/Views/LibraryView.swift'))
+        self.assertIn('locale: interfaceLocale',read('MagicPaper/Views/HomeView.swift'))
+        self.assertIn('interfaceFormat("%@ için nasıl bir masal?"',read('MagicPaper/Screens/StoryCreation/StoryModeStep.swift'))
 if __name__=='__main__': unittest.main()

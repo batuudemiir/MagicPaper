@@ -15,14 +15,14 @@ struct CreationTitle: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: MPSpacing.xs) {
-            Text(title)
+            Text(LocalizedStringKey(title))
                 .mpText(.page).foregroundStyle(MPColor.textPrimary)
                 .accessibilityAddTraits(.isHeader)
             if let subtitle {
-                Text(subtitle).mpText(.body).foregroundStyle(MPColor.textSecondary)
+                Text(LocalizedStringKey(subtitle)).mpText(.body).foregroundStyle(MPColor.textSecondary)
             }
             if let note {
-                Text(note).mpText(.footnote).foregroundStyle(MPColor.actionPrimary)
+                Text(LocalizedStringKey(note)).mpText(.footnote).foregroundStyle(MPColor.actionPrimary)
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -54,9 +54,9 @@ struct CreationChoiceRow<Leading: View, Detail: View>: View {
                         leading().accessibilityHidden(true)
                     }
                     VStack(alignment: .leading, spacing: MPSpacing.xxs) {
-                        Text(title).mpText(.cardTitle).foregroundStyle(MPColor.textPrimary)
+                        Text(LocalizedStringKey(title)).mpText(.cardTitle).foregroundStyle(MPColor.textPrimary)
                         if let subtitle {
-                            Text(subtitle).mpText(.footnote).foregroundStyle(MPColor.textSecondary)
+                            Text(LocalizedStringKey(subtitle)).mpText(.footnote).foregroundStyle(MPColor.textSecondary)
                         }
                     }
                     .multilineTextAlignment(.leading)
@@ -68,7 +68,7 @@ struct CreationChoiceRow<Leading: View, Detail: View>: View {
                 .contentShape(Rectangle())
             }
             .buttonStyle(MPPressStyle())
-            .accessibilityLabel(accessibilityLabel ?? title)
+            .accessibilityLabel(LocalizedStringKey(accessibilityLabel ?? title))
             .accessibilityAddTraits(isSelected ? .isSelected : [])
 
             if isSelected {
@@ -133,6 +133,7 @@ struct CreationFooter<Content: View>: View {
 /// "İrem için ▾": masalın çocuğu, tek satır (7 Kasım 2026). Seçim akışa özeldir,
 /// aktif profili değiştirmez.
 struct CreationChildPicker: View {
+    @Environment(\.locale) private var interfaceLocale
     let profiles: [UserProfile]
     var authoredBands: [AgeBand] = []
     @Binding var selectedID: UUID?
@@ -155,7 +156,7 @@ struct CreationChildPicker: View {
                 if let selected {
                     MPAvatar(name: selected.name, color: selected.mpColor, size: MP.S.x6)
                         .accessibilityHidden(true)
-                    Text("\(selected.name) için").mpText(.cardTitle).foregroundStyle(MPColor.textPrimary)
+                    Text(verbatim: MPAppLanguage.interfaceFormat("%@ için", locale: interfaceLocale, selected.name)).mpText(.cardTitle).foregroundStyle(MPColor.textPrimary)
                 }
                 MPIcon("chevron.down", size: MP.G.sm, weight: .bold)
                     .foregroundStyle(MPColor.actionPrimary)
@@ -164,7 +165,7 @@ struct CreationChildPicker: View {
             .frame(minHeight: MP.S.tapMin)
             .contentShape(Rectangle())
         }
-        .accessibilityLabel(selected.map { "Masal \($0.name) için" } ?? "Masal kimin için")
+        .accessibilityLabel(selected.map { MPAppLanguage.interfaceFormat("Masal %@ için", locale: interfaceLocale, $0.name) } ?? MPAppLanguage.interfaceText("Masal kimin için", locale: interfaceLocale))
         .accessibilityHint("Masalın çocuğunu değiştirir")
     }
 

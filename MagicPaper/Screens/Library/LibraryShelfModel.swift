@@ -179,26 +179,31 @@ struct LibraryShelfModel: Equatable {
     }
 
     /// Göreli gün adı: Bugün · Dün · "3 gün önce" · "12 Ekim" (başka yılsa yılıyla).
-    static func relativeLabel(for date: Date, now: Date, calendar: Calendar, formatter: DateFormatter? = nil) -> String {
-        if calendar.isDate(date, inSameDayAs: now) { return "Bugün" }
+    static func relativeLabel(for date: Date, now: Date, calendar: Calendar, formatter: DateFormatter? = nil, locale: Locale = Locale(identifier: "tr_TR")) -> String {
+        let english = locale.language.languageCode?.identifier == "en"
+        if calendar.isDate(date, inSameDayAs: now) { return english ? "Today" : "Bugün" }
         let days = calendar.dateComponents([.day], from: calendar.startOfDay(for: date),
                                            to: calendar.startOfDay(for: now)).day ?? 0
-        if days == 1 { return "Dün" }
-        if days > 1, days < 7 { return "\(days) gün önce" }
-        let formatter = formatter ?? labelFormatter(calendar: calendar)
+        if days == 1 { return english ? "Yesterday" : "Dün" }
+        if days > 1, days < 7 { return english ? "\(days) days ago" : "\(days) gün önce" }
+        let formatter = formatter ?? labelFormatter(calendar: calendar, locale: locale)
         return formattedLabel(for: date, now: now, calendar: calendar, formatter: formatter)
     }
 
-    private static func labelFormatter(calendar: Calendar) -> DateFormatter {
+    private static func labelFormatter(calendar: Calendar, locale: Locale) -> DateFormatter {
         let formatter = DateFormatter()
-        formatter.locale = Locale(identifier: "tr_TR")
+        formatter.locale = locale
         formatter.calendar = calendar
         formatter.timeZone = calendar.timeZone
         return formatter
     }
 
     private static func formattedLabel(for date: Date, now: Date, calendar: Calendar, formatter: DateFormatter) -> String {
-        let format = calendar.isDate(date, equalTo: now, toGranularity: .year) ? "d MMMM" : "d MMMM yyyy"
+        let sameYear = calendar.isDate(date, equalTo: now, toGranularity: .year)
+        let english = formatter.locale.language.languageCode?.identifier == "en"
+        let monthFirst = english && formatter.locale.region?.identifier != "GB"
+        let format = monthFirst ? (sameYear ? "MMMM d" : "MMMM d, yyyy")
+            : (sameYear ? "d MMMM" : "d MMMM yyyy")
         if formatter.dateFormat != format { formatter.dateFormat = format }
         return formatter.string(from: date)
     }
@@ -235,8 +240,9 @@ extension LibraryShelfModel {
                       seriesTotal: (Story) -> Int? = { _ in nil },
                       classics: [(tale: ClassicTale, fraction: Double, openedAt: Date)] = [],
                       art: (Story) -> MPBookCover.Art = LibraryShelfModel.coverArt,
-                      now: Date = Date(), calendar: Calendar = .current) -> LibraryShelfModel {
-        let formatter = labelFormatter(calendar: calendar)
+                      now: Date = Date(), calendar: Calendar = .current,
+                      locale: Locale = Locale(identifier: "tr_TR")) -> LibraryShelfModel {
+        let formatter = labelFormatter(calendar: calendar, locale: locale)
         var list: [LibraryItem] = stories.map { story in
             let mode = story.mpMode
             let words = [story.title, story.childName, mode?.title, mode?.shortTitle, story.mpWorld.name]
@@ -248,7 +254,7 @@ extension LibraryShelfModel {
                                isFavorite: isFavorite(story.id), episode: episode,
                                lastActivity: story.lastReadAt ?? story.createdAt,
                                writtenAt: story.createdAt,
-                               when: relativeLabel(for: story.lastReadAt ?? story.createdAt, now: now, calendar: calendar, formatter: formatter),
+                               when: relativeLabel(for: story.lastReadAt ?? story.createdAt, now: now, calendar: calendar, formatter: formatter, locale: locale),
                                art: art(story),
                                searchText: fold(words.compactMap { $0 }.joined(separator: " ")),
                                page: story.pages.isEmpty ? nil
@@ -262,7 +268,7 @@ extension LibraryShelfModel {
                                isFavorite: isFavorite(tale.id), episode: nil,
                                lastActivity: entry.openedAt,
                                writtenAt: entry.openedAt,
-                               when: relativeLabel(for: entry.openedAt, now: now, calendar: calendar, formatter: formatter),
+                               when: relativeLabel(for: entry.openedAt, now: now, calendar: calendar, formatter: formatter, locale: locale),
                                art: .image(tale.cover, focus: tale.coverFocus),
                                searchText: fold([tale.title, tale.byline, "Klasik", "Klasikler"].joined(separator: " ")))
         }

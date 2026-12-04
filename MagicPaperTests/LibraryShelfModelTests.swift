@@ -33,6 +33,17 @@ final class LibraryShelfModelTests: XCTestCase {
         XCTAssertEqual(t(Self.daysAgo(400)), "16 Eylül 2025")
     }
 
+    func testRelativeLabelsFollowEnglishInterfaceLocale() {
+        let locale = Locale(identifier: "en_GB")
+        let label = { (date: Date) in
+            LibraryShelfModel.relativeLabel(for: date, now: Self.now, calendar: Self.calendar, locale: locale)
+        }
+        XCTAssertEqual(label(Self.now), "Today")
+        XCTAssertEqual(label(Self.daysAgo(1)), "Yesterday")
+        XCTAssertEqual(label(Self.daysAgo(3)), "3 days ago")
+        XCTAssertEqual(label(Self.daysAgo(9)), "12 October")
+    }
+
     /// Kapak altı: ne zaman · süre; klasikte "Klasik · ne zaman".
     func testMetaShowsWhenAndMinutes() {
         var story = Self.story("Ay", mode: "bedtime"); story.lastReadAt = Self.daysAgo(1)

@@ -39,6 +39,7 @@ struct HomeView: View {
         return storyManager.stories.first { $0.id == id && $0.belongs(to: child) && !$0.isFinished }
     }
 
+    @Environment(\.locale) private var interfaceLocale
     @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
@@ -60,6 +61,7 @@ struct HomeView: View {
         }
         // Rozet notu bir kez söylenir: ana sayfadan çıkınca düşer.
         .onDisappear { badgeNews.consumeHomeNote(profileManager.currentProfile?.id) }
+        .onChange(of: interfaceLocale) { _, _ in refreshHalfRead() }
         .onChange(of: storyManager.stories) { _, _ in refreshCaches(); refreshHalfRead() }
         .onChange(of: profileManager.currentProfile?.id) { _, _ in refreshCaches(); refreshNews(); refreshHalfRead() }
         .onChange(of: feed) { _, _ in refreshNews(); refreshHalfRead() }
@@ -339,7 +341,7 @@ struct HomeView: View {
             stories: stories,
             isFavorite: { MPFavorites.shared.contains($0) },
             seriesTotal: { SeriesManager.shared.series(containing: $0)?.episodes.count },
-            classics: classics)
+            classics: classics, locale: interfaceLocale)
         var items = model.continueItems(limit: 7)
         // En yenisi bu akşamın kartında ("Kaldığın yerden").
         if case .resume = feed.tonight, !items.isEmpty { items.removeFirst() }

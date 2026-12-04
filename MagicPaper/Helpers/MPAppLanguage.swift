@@ -35,6 +35,11 @@ enum MPAppLanguage: String {
         return localized.localizedString(forKey: key, value: key, table: nil)
     }
 
+    /// Named UI interpolation; the child's name remains verbatim.
+    static func interfaceFormat(_ key: String, locale: Locale, _ arguments: CVarArg...) -> String {
+        String(format: interfaceText(key, locale: locale), locale: locale, arguments: arguments)
+    }
+
     var interfaceLocale: Locale {
         switch self {
         case .turkish: Locale(identifier: "tr_TR")

@@ -13,6 +13,7 @@ import StoryEngine
 /// Kurulamayan bir mod gösterilmez: seçildiğinde hiçbir şey üretemeyecek
 /// bir kart, verdiği sözü sessizce başka bir masala çevirir.
 struct StoryModeStep: View {
+    @Environment(\.locale) private var interfaceLocale
 
     let modes: [StoryMode]
     /// Uyku saatinde öne çıkan mod: ilk sırada ve vurgulu, diğerleri serbest
@@ -39,21 +40,19 @@ struct StoryModeStep: View {
                     }
                     CreationTitle(
                         // Seçici varken ad zaten hemen üstünde.
-                        title: childName.isEmpty || showsPicker ? "Nasıl bir masal olsun?" : "\(childName) için nasıl bir masal?",
+                        title: childName.isEmpty || showsPicker ? "Nasıl bir masal olsun?" : MPAppLanguage.interfaceFormat("%@ için nasıl bir masal?", locale: interfaceLocale, childName),
                         subtitle: "Birini seç, gerisini biz hazırlayalım.",
-                        note: emphasized.map { "Bu akşam için önerimiz: \($0.title)." }
+                        note: emphasized.map { MPAppLanguage.interfaceFormat("Bu akşam için önerimiz: %@.", locale: interfaceLocale, MPAppLanguage.interfaceText($0.title, locale: interfaceLocale)) }
                     )
                 }
 
                 VStack(spacing: MPSpacing.md) {
                     ForEach(StoryCreationSteps.shownModes(modes, emphasized: emphasized), id: \.self) { mode in
                         CreationChoiceRow(
-                            title: mode.title,
-                            subtitle: mode.promise,
+                            title: MPAppLanguage.interfaceText(mode.title, locale: interfaceLocale),
+                            subtitle: MPAppLanguage.interfaceText(mode.promise, locale: interfaceLocale),
                             isSelected: mode == emphasized,
-                            accessibilityLabel: mode == emphasized
-                                ? "\(mode.title), bu akşam için önerilen. \(mode.promise)"
-                                : "\(mode.title). \(mode.promise)",
+                            accessibilityLabel: MPAppLanguage.interfaceText(mode.title, locale: interfaceLocale) + ". " + MPAppLanguage.interfaceText(mode.promise, locale: interfaceLocale),
                             action: {
                                 MPHaptics.selection()
                                 onChoose(mode)

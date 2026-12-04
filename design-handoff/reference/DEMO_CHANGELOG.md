@@ -231,6 +231,14 @@ Bu dosya, MagicPaper Kids demo canvas'ının hafızası. Kaynak koddaki CLAUDE.m
 ## Değişiklik günlüğü
 
 
+### 2026-12-04 · main · Quality First Dalga 5 devamı
+
+- 187 → 207 çeviri anahtarı; masal yazma seçenekleri, hazırlama, Ragi balonları ve isim içeren arayüz kalıpları lokalizasyona bağlandı.
+- Kitaplık ve ana sayfada tarih biçimi arayüz dilini izliyor; Türkçe tarih dizilimi korundu, en_GB/en_US ayrımı eklendi. Dil değişince ilgili modeller yenileniyor.
+- 5 lokalizasyon statik kontrolü, 5 performans regresyon kontrolü, gerçek kaynak tarih fonksiyonlarıyla 12 Foundation assertion, Swift parse, Xcode katalog derlemesi ve tasarım yasası geçti. iOS XCTest eklenmiş ancak cihazda çalıştırılmadı.
+- İngilizce genel yayın kapalı; hukuki metinler, diğer dinamik ifadeler, masal havuzu ve gerçek cihaz doğrulaması açık. Paralel P56 görsel çalışması hariç tutuldu.
+
+
 ### 2026-12-04 · main · Quality First Dalga 5 lokalizasyon altyapısı
 
 - Türkçe kaynak katalog 20 → 187 İngilizce karşılık; ortak arayüz kontrolleri, gezinme, giriş ve onboarding metinleri lokalizasyona bağlandı. Tipografi kök locale'i artık Türkçeye zorlamıyor; UIKit sekme etiketi ve konum bulucu aynı çeviriyi kullanıyor.

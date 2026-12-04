@@ -1,6 +1,26 @@
 {
   "sourceLanguage": "tr",
   "strings": {
+    "%@ için": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "For %@"
+          }
+        }
+      }
+    },
+    "%@ için nasıl bir masal?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What kind of story for %@?"
+          }
+        }
+      }
+    },
     "Abone ol": {
       "localizations": {
         "en": {
@@ -267,6 +287,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Finished books"
+          }
+        }
+      }
+    },
+    "Bu akşam": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tonight"
+          }
+        }
+      }
+    },
+    "Bu akşam için önerimiz: %@.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Our suggestion for tonight: %@."
           }
         }
       }
@@ -831,6 +871,26 @@
         }
       }
     },
+    "Kim gelsin?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Who should come along?"
+          }
+        }
+      }
+    },
+    "Kimler": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Friends"
+          }
+        }
+      }
+    },
     "Kitaplarım": {
       "localizations": {
         "en": {
@@ -891,6 +951,16 @@
         }
       }
     },
+    "Konu": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Topic"
+          }
+        }
+      }
+    },
     "Kopyala": {
       "localizations": {
         "en": {
@@ -927,6 +997,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Let's go on an adventure"
+          }
+        }
+      }
+    },
+    "Masal": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Story"
+          }
+        }
+      }
+    },
+    "Masal %@ için": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Story for %@"
           }
         }
       }
@@ -981,6 +1071,16 @@
         }
       }
     },
+    "Masal hazır.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your story is ready."
+          }
+        }
+      }
+    },
     "Masal karakterleri": {
       "localizations": {
         "en": {
@@ -991,12 +1091,42 @@
         }
       }
     },
+    "Masal kimin için": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Who is the story for?"
+          }
+        }
+      }
+    },
+    "Masal kimin için?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Who is the story for?"
+          }
+        }
+      }
+    },
     "Masal kitaplığa kaydedilemedi. Tekrar deneyebilirsin.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "We couldn’t save the story to your library. You can try again."
+          }
+        }
+      }
+    },
+    "Masal neyle ilgili olsun?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What should the story be about?"
           }
         }
       }
@@ -1037,6 +1167,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Back to story"
+          }
+        }
+      }
+    },
+    "Masalda kimler olsun?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Who should join the story?"
           }
         }
       }
@@ -1121,6 +1261,36 @@
         }
       }
     },
+    "Masalın hazır": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your story is ready"
+          }
+        }
+      }
+    },
+    "Masalın kahramanı o olacak.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "They'll be the hero of the story."
+          }
+        }
+      }
+    },
+    "Masalın çocuğunu değiştirir": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Changes the child this story is for"
+          }
+        }
+      }
+    },
     "Nasıl bir masal olsun?": {
       "localizations": {
         "en": {
@@ -1137,6 +1307,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "What can they do?"
+          }
+        }
+      }
+    },
+    "Nereye gidelim?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Where shall we go?"
+          }
+        }
+      }
+    },
+    "Neyi öğrenelim?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What shall we learn?"
           }
         }
       }
@@ -1347,6 +1537,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Reading aloud"
+          }
+        }
+      }
+    },
+    "Seçmezsen en uygun arkadaşı biz seçeriz.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "If you don't choose, we'll pick a friend for you."
           }
         }
       }
