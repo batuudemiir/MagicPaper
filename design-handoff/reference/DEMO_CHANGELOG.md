@@ -230,6 +230,11 @@ Bu dosya, MagicPaper Kids demo canvas'ının hafızası. Kaynak koddaki CLAUDE.m
 
 ## Değişiklik günlüğü
 
+### 2026-12-04 · main · Story Engine İngilizce uyarlama planı
+
+- DEBUG pilotu, P56 dil kontrolü, İngilizce içerik, kayıt ve yayın adımları belgelendi.
+- Plan: `docs/superpowers/plans/2026-12-04-story-engine-ingilizce.md`. Doğrulama kaynak kodu ve belge incelemesiyle yapıldı. Uygulama testleri çalıştırılmadı.
+
 
 ### 2026-12-04 · main · Quality First Dalga 5 devamı
 
