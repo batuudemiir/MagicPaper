@@ -7,7 +7,7 @@ struct P56StoryArtPolicy: Decodable {
     static let packagePin = "five-friends-56-runtime-v4"
     static let payloadPin = "c06a5dfc3f586eae5d837926cab915be6b22480c20e11e02c9ea7fd5894990d6"
     // Updated with the exact resource bytes by the resource author.
-    static let resourceSHA256 = "89c5934e37d628e2ac7eb7eb7b17a0418ca16d97eb453ec27d4a0de3ea8209e4"
+    static let resourceSHA256 = "03668f145c1f32153e52cbd4aebff32fc8732ced4f1c522cab1073ccb7147115"
 
     struct Asset: Decodable {
         let assetID: String

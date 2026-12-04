@@ -1,3 +1,10 @@
+### 2026-12-04 · main, commit yok · Story art r5: Yıldız
+
+- İki yeni referanslı guaj poz: uyanık tünekte dinlenme ve tek ayak dengesi. Altı kitapta kaynak sayfasına özgü 7 yeni kural, uyku kanıtı olmayan 3 eski uyku kuralı çıkarıldı; eski asset dosyaları/pinler korunuyor.
+- V5 statik seçim: 64 görsel, 282 kural, 224 görselli sayfa, 55 üç görselli kitap. Önceki 220 sayfa kaybolmadı; 4 değişmiş kaynaklı kitap kapalı. Metin, motor, seed değişmedi.
+- 64 asset SHA/decode, alpha ve kapsama gerilemesi kontrolü geçti. iOS regresyon testi eklendi; Xcode test, simülatör ve cihaz çalıştırılmadı.
+- Dosyalar: P56StoryArtPolicy.swift, p56-story-art-v4.json, iki yeni Yıldız .mpart, P56StoryArtPolicyTests.swift.
+
 ### 2026-12-04 · main, commit yok · Story Model görsel havuzu r4
 
 - İki yeni şeffaf guaj çizim: aynı yükseklikte iki renkli toprak yakın planı ve ilk yuvada çizgi, ikinci yuva boş işaret. Açık/gece zemini görsel kontrolü yapıldı. 60 → 62 varlık; 271 → 278 tam sayfa kaynaklı kural.

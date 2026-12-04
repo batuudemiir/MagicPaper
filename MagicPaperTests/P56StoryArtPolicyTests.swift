@@ -111,6 +111,16 @@ final class P56StoryArtPolicyTests: XCTestCase {
         }
     }
 
+    func testOwlAwakeClosingAndBalanceUseDistinctPoses() throws {
+        let policy = try policy()
+        let story = try composed(bookID: "pilot56_book_u3_owl_event02_v1", release: true)
+        let bound = P56StoryArtBinder.bind(bare(story), composed: story, policy: policy)
+        XCTAssertEqual(bound.pages.compactMap(\.art).count, 3)
+        XCTAssertEqual(bound.pages[2].art?.bundledFileName, "v4_yildiz_one_foot_balance_r1.mpart")
+        XCTAssertEqual(bound.pages[6].art?.bundledFileName, "v4_yildiz_awake_puffed_perch_r1.mpart")
+        XCTAssertEqual(bound.pages.map(\.text), story.pages.map(\.text))
+    }
+
     func testPayloadBookIdentityAndFullPageSourceMutationFailClosed() throws {
         let policy = try policy()
         let original = try composed(bookID: XCTUnwrap(policy.rules.first?.bookID))

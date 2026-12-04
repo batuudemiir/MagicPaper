@@ -4,7 +4,7 @@
   "packageVersion": "five-friends-56-runtime-v4",
   "payloadSHA256": "c06a5dfc3f586eae5d837926cab915be6b22480c20e11e02c9ea7fd5894990d6",
   "engineBehaviorID": "offline-p56-v1",
-  "reviewID": "v4-app-art-review-2026-12-04-r4",
+  "reviewID": "v4-app-art-review-2026-12-04-r5",
   "assets": [
     {
       "assetID": "v4_bare_low_branch_r1",
@@ -750,6 +750,35 @@
         "arrow_not_inserted"
       ],
       "altText": "İlk yuvada çizgili tahta, ikinci yuva boş",
+      "revision": 1,
+      "styleRevision": "magicpaper-gouache-v4-1"
+    },
+    {
+      "assetID": "v4_yildiz_awake_puffed_perch_r1",
+      "fileName": "v4_yildiz_awake_puffed_perch_r1.mpart",
+      "digest": "7dcc1b38899b53e2ecf6641b55937e304a64850c8a09dd17a2f8189c2a642099",
+      "subjectID": "companion_owl_pilot_001",
+      "subjectState": [
+        "awake",
+        "puffed_feathers",
+        "wings_folded",
+        "perched"
+      ],
+      "altText": "Yıldız tüneğinde uyanık, tüyleri kabarmış ve kanatları toplu.",
+      "revision": 1,
+      "styleRevision": "magicpaper-gouache-v4-1"
+    },
+    {
+      "assetID": "v4_yildiz_one_foot_balance_r1",
+      "fileName": "v4_yildiz_one_foot_balance_r1.mpart",
+      "digest": "6edb425ae77c90aaa8da664c1c1020ef65cfddb38b34db29d0403102acf46982",
+      "subjectID": "companion_owl_pilot_001",
+      "subjectState": [
+        "awake",
+        "one_foot_balance",
+        "perched"
+      ],
+      "altText": "Yıldız tüneğinde tek ayağının üzerinde dengede duruyor.",
       "revision": 1,
       "styleRevision": "magicpaper-gouache-v4-1"
     }
@@ -11126,24 +11155,6 @@
       "priority": 145
     },
     {
-      "bookID": "pilot56_book_u1_owl_event02_v1",
-      "pageNumber": 7,
-      "assetID": "v4_yildiz_sleeping_r1",
-      "priority": 145
-    },
-    {
-      "bookID": "pilot56_book_u3_owl_event02_v1",
-      "pageNumber": 7,
-      "assetID": "v4_yildiz_sleeping_r1",
-      "priority": 145
-    },
-    {
-      "bookID": "pilot56_book_u3_owl_v1",
-      "pageNumber": 7,
-      "assetID": "v4_yildiz_sleeping_r1",
-      "priority": 145
-    },
-    {
       "bookID": "pilot56_book_u1_fox_event02_v1",
       "pageNumber": 4,
       "assetID": "v4_tarcin_listening_r1",
@@ -11244,6 +11255,48 @@
       "pageNumber": 5,
       "assetID": "v4_a2_marker_line_first_slot_r1",
       "priority": 160
+    },
+    {
+      "bookID": "pilot56_book_u1_owl_v1",
+      "pageNumber": 7,
+      "assetID": "v4_yildiz_awake_puffed_perch_r1",
+      "priority": 170
+    },
+    {
+      "bookID": "pilot56_book_u3_owl_v1",
+      "pageNumber": 7,
+      "assetID": "v4_yildiz_awake_puffed_perch_r1",
+      "priority": 170
+    },
+    {
+      "bookID": "pilot56_book_u1_owl_event02_v1",
+      "pageNumber": 7,
+      "assetID": "v4_yildiz_awake_puffed_perch_r1",
+      "priority": 170
+    },
+    {
+      "bookID": "pilot56_book_u1_owl_event03_v1",
+      "pageNumber": 7,
+      "assetID": "v4_yildiz_awake_puffed_perch_r1",
+      "priority": 170
+    },
+    {
+      "bookID": "pilot56_book_u3_owl_event02_v1",
+      "pageNumber": 7,
+      "assetID": "v4_yildiz_awake_puffed_perch_r1",
+      "priority": 170
+    },
+    {
+      "bookID": "pilot56_book_u3_owl_event03_v1",
+      "pageNumber": 7,
+      "assetID": "v4_yildiz_awake_puffed_perch_r1",
+      "priority": 170
+    },
+    {
+      "bookID": "pilot56_book_u3_owl_event02_v1",
+      "pageNumber": 3,
+      "assetID": "v4_yildiz_one_foot_balance_r1",
+      "priority": 170
     }
   ]
 }
