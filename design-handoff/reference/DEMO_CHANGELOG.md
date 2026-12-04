@@ -231,6 +231,14 @@ Bu dosya, MagicPaper Kids demo canvas'ının hafızası. Kaynak koddaki CLAUDE.m
 ## Değişiklik günlüğü
 
 
+### 2026-12-04 · main · Quality First Dalga 4 masal kalitesi
+
+- P56 Sürpriz seçiminde karma modlar için son olay örgüsü her modun geçmişinden ayrı hesaplanıyor; okunmamış kitap ve güvenlik kuralları korunuyor. Arkadaş ağırlığı sözleşmedeki 1–3 aralığına sıkıştırıldı.
+- P56QualityMatrixTests gerçek pin ile 90 kitap × 2 yaş × 4 isim (720 üretim, 5760 sayfa) geçti; karma mod ve uç ağırlık regresyonu geçti. 37 Türkçe dilbilgisi, 9 yaş/mod matrisi, 12 tekrar seçimi ve etkin pin testi geçti.
+- CI statik kalite denetimi: 90 kitap, 720 kaynak sayfa, 15 hücre, 9 kurgu, 0 tam tekrar başlığı/sayfa metni; 64 onaylı görsel, 282 kural. Mevcut bağlayıcı simülasyonu 55 kitapta 3, 28 kitapta 2, 3 kitapta 1, dört kaynak düzeltmeli kitapta 0 görsel. Dört kitap için eski çizimi açmadan yeni kaynak incelemesi gerekli.
+- P56 pin, içerik ve yayın bayrağı değiştirilmedi; 5–6 sınırı korunuyor. Diğer yaşlar eski motor kapsam testiyle doğrulandı. Tam editoryal değerlendirme, iOS gerçek görsel bağlama/render testi ve tüm XCTest paketi çalıştırılmadı. Release kapısı geçti.
+
+
 ### 2026-12-04 · main · Quality First Dalga 3 performans
 
 - Okuyucu ve Original kapak önbelleklerine maliyet sınırları (32/24 MiB, NSCache hedefleri), piksel boyutu doğrulaması, iptal edilmiş okuyucu isteklerini atlama ve değişen görselde eski içeriği temizleme.

@@ -250,13 +250,18 @@ enum P56Selection {
     /// their last few books waits. Each rule is a preference: when it would
     /// empty the pool, it is dropped and the pool stays as it was.
     static func varied(_ pool: [P56Book], recent: [String], package: P56Package) -> [P56Book] {
-        guard pool.count > 1, !recent.isEmpty, let mode = pool.first?.mode else { return pool }
+        guard pool.count > 1, !recent.isEmpty else { return pool }
         let byID = Dictionary(package.books.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
         let given = recent.compactMap { byID[$0] }
-        var result = pool
-        if let lastPlot = given.first(where: { $0.mode == mode })?.structureID {
-            let other = result.filter { $0.structureID != lastPlot }
-            if !other.isEmpty { result = other }
+        // Surprise can mix modes. Keep each mode available while avoiding its
+        // own last plot whenever that mode has an alternative.
+        let lastPlots = Dictionary(given.map { ($0.mode, $0.structureID) },
+                                   uniquingKeysWith: { first, _ in first })
+        let modesWithAlternatives = Set(pool.compactMap { book in
+            lastPlots[book.mode].map { $0 != book.structureID } == true ? book.mode : nil
+        })
+        var result = pool.filter { book in
+            !modesWithAlternatives.contains(book.mode) || lastPlots[book.mode] != book.structureID
         }
         let seen = Set(given.prefix(discoveryMemory).map(\.discoveryID))
         let newDiscovery = result.filter { !seen.contains($0.discoveryID) }
@@ -268,7 +273,7 @@ enum P56Selection {
     /// chosen friend's books are picked as before; otherwise each book counts
     /// as many times as its friend's weight (at least 1).
     static func draw(_ pool: [P56Book], seed: UInt64, weights: [String: Int]) -> P56Book {
-        let units = pool.map { max(1, weights[$0.companionID] ?? 2) }
+        let units = pool.map { min(3, max(1, weights[$0.companionID] ?? 2)) }
         let mixed = mix(seed)
         guard Set(units).count > 1 else { return pool[Int(mixed % UInt64(pool.count))] }
         var ticket = Int(mixed % UInt64(units.reduce(0, +)))
