@@ -218,8 +218,8 @@ struct HomeListRow: View {
             HStack(spacing: MPSpacing.md) {
                 MPIconTile(systemImage: systemImage, tone: tone, size: MPSize.iconTile - MPSpacing.xxs)
                 VStack(alignment: .leading, spacing: MPSpacing.xxs) {
-                    Text(title).mpText(.cardTitle).foregroundStyle(MPColor.textPrimary)
-                    Text(subtitle)
+                    Text(LocalizedStringKey(title)).mpText(.cardTitle).foregroundStyle(MPColor.textPrimary)
+                    Text(LocalizedStringKey(subtitle))
                         .mpText(.supporting).foregroundStyle(MPColor.textSecondary)
                         .fixedSize(horizontal: false, vertical: true)
                 }
@@ -242,8 +242,8 @@ struct HomeListRow: View {
         }
         .buttonStyle(MPPressStyle())
         .accessibilityElement(children: .combine)
-        .accessibilityLabel(accessibilityLabel ?? title)
-        .accessibilityHint(hint ?? "")
+        .accessibilityLabel(LocalizedStringKey(accessibilityLabel ?? title))
+        .accessibilityHint(LocalizedStringKey(hint ?? ""))
     }
 }
 

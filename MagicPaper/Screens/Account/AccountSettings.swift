@@ -2,6 +2,7 @@ import SwiftUI
 
 /// Ayarlar · Hesap satırları (FAZ 16): who is signed in, the sync, sign out.
 struct AccountStatusRows: View {
+    @Environment(\.locale) private var interfaceLocale
     @ObservedObject private var account = AccountService.shared
     var onSignOut: () -> Void
 
@@ -34,7 +35,7 @@ struct AccountStatusRows: View {
         case .offline: return AccountCopy.syncOffline
         case .failed: return AccountCopy.syncFailed
         case .synced(let date):
-            return AccountCopy.synced(at: date.formatted(.dateTime.hour().minute()))
+            return MPAppLanguage.interfaceFormat("Son eşitleme %@", locale: interfaceLocale, date.formatted(.dateTime.hour().minute().locale(interfaceLocale)))
         }
     }
 }
@@ -50,12 +51,12 @@ struct AccountSignOutSheet: View {
     var body: some View {
         ScrollView(showsIndicators: false) {
             VStack(alignment: .leading, spacing: MPSpacing.lg) {
-                Text(AccountCopy.signOut).mpText(.section).foregroundStyle(MPColor.textPrimary)
+                Text(LocalizedStringKey(AccountCopy.signOut)).mpText(.section).foregroundStyle(MPColor.textPrimary)
                     .accessibilityAddTraits(.isHeader)
-                Text(AccountCopy.signOutBody).mpText(.body).foregroundStyle(MPColor.textSecondary)
+                Text(LocalizedStringKey(AccountCopy.signOutBody)).mpText(.body).foregroundStyle(MPColor.textSecondary)
                     .fixedSize(horizontal: false, vertical: true)
                 if let message {
-                    Text(message).mpText(.footnote).foregroundStyle(MPColor.statusDanger)
+                    Text(LocalizedStringKey(message)).mpText(.footnote).foregroundStyle(MPColor.statusDanger)
                         .fixedSize(horizontal: false, vertical: true)
                 }
                 VStack(spacing: MPSpacing.xs) {
@@ -90,6 +91,7 @@ struct AccountSignOutSheet: View {
 /// Tasarımdaki ses kaydı ve paylaşım bağlantısı satırları yalnızca o
 /// özellikler açıkken görünür (FAZ 18).
 struct AccountDeletionSheet: View {
+    @Environment(\.locale) private var interfaceLocale
     @ObservedObject private var account = AccountService.shared
     @ObservedObject private var profiles = ProfileManager.shared
     @ObservedObject private var storyManager = StoryGenerationManager.shared
@@ -100,14 +102,20 @@ struct AccountDeletionSheet: View {
     @State private var exportFile: MPExportFile?
     @State private var isExporting = false
 
-    private static let confirmWord = "SİL"
+    private var confirmWord: String { MPAppLanguage.interfaceText("SİL", locale: interfaceLocale) }
     private var confirmed: Bool {
-        typed.trimmingCharacters(in: .whitespaces).uppercased(with: Locale(identifier: "tr_TR")) == Self.confirmWord
+        typed.trimmingCharacters(in: .whitespaces).uppercased(with: interfaceLocale) == confirmWord
     }
 
     private var lines: [String] {
-        var out = ["\(profiles.profiles.count) çocuk profili ve kahramanları",
-                   "\(storyManager.stories.count) masal, seriler ve okuma ilerlemesi"]
+        let profilesCount = profiles.profiles.count
+        let storiesCount = storyManager.stories.count
+        var out = [
+            profilesCount == 1 ? MPAppLanguage.interfaceText("1 çocuk profili ve kahramanı", locale: interfaceLocale)
+                : MPAppLanguage.interfaceFormat("%@ çocuk profili ve kahramanları", locale: interfaceLocale, String(profilesCount)),
+            storiesCount == 1 ? MPAppLanguage.interfaceText("1 masal, seriler ve okuma ilerlemesi", locale: interfaceLocale)
+                : MPAppLanguage.interfaceFormat("%@ masal, seriler ve okuma ilerlemesi", locale: interfaceLocale, String(storiesCount))
+        ]
         if FamilyFeatureAccess.isEnabled(.voiceRecording) { out.append("Kendi sesinle yaptığın kayıtlar") }
         if FamilyFeatureAccess.isEnabled(.shareLink) { out.append("Paylaşım bağlantıları") }
         return out
@@ -136,7 +144,7 @@ struct AccountDeletionSheet: View {
                                     MPIcon("xmark", size: 14, weight: .bold)
                                         .foregroundStyle(MPColor.statusDanger)
                                         .accessibilityHidden(true)
-                                    Text(line).mpText(.cardTitle).foregroundStyle(MPColor.textPrimary)
+                                    Text(LocalizedStringKey(line)).mpText(.cardTitle).foregroundStyle(MPColor.textPrimary)
                                 }
                             }
                         }
@@ -148,20 +156,20 @@ struct AccountDeletionSheet: View {
                         .fixedSize(horizontal: false, vertical: true)
 
                     if !storyManager.stories.isEmpty {
-                        Button(isExporting ? "PDF hazırlanıyor" : "Önce masalları indir", action: exportBook)
+                        Button(LocalizedStringKey(isExporting ? "PDF hazırlanıyor" : "Önce masalları indir"), action: exportBook)
                             .mpText(.cardTitle)
                             .foregroundStyle(MPColor.actionPrimary)
                             .disabled(isExporting || step != nil)
                             .frame(minHeight: MPSize.minTouchParent)
                     }
 
-                    MPTextField(label: "Onaylamak için \(Self.confirmWord) yaz", placeholder: Self.confirmWord,
+                    MPTextField(label: MPAppLanguage.interfaceFormat("Onaylamak için %@ yaz", locale: interfaceLocale, confirmWord), placeholder: confirmWord,
                                 text: $typed, isError: confirmed)
                         .textInputAutocapitalization(.characters)
                         .autocorrectionDisabled()
                         .disabled(step != nil)
 
-                    Text(AccountCopy.deleteAccountBody)
+                    Text(LocalizedStringKey(AccountCopy.deleteAccountBody))
                         .mpText(.footnote).fontWeight(.regular)
                         .foregroundStyle(MPColor.textSecondary)
                         .fixedSize(horizontal: false, vertical: true)
@@ -169,12 +177,12 @@ struct AccountDeletionSheet: View {
                     if let step {
                         HStack(spacing: MPSpacing.sm) {
                             ProgressView().tint(MPColor.actionPrimary).accessibilityHidden(true)
-                            Text(AccountCopy.deletionStep(step)).mpText(.supporting).foregroundStyle(MPColor.textPrimary)
+                            Text(LocalizedStringKey(AccountCopy.deletionStep(step))).mpText(.supporting).foregroundStyle(MPColor.textPrimary)
                         }
                         .accessibilityElement(children: .combine)
                     }
                     if let message {
-                        Text(message).mpText(.footnote).foregroundStyle(MPColor.statusDanger)
+                        Text(LocalizedStringKey(message)).mpText(.footnote).foregroundStyle(MPColor.statusDanger)
                             .fixedSize(horizontal: false, vertical: true)
                     }
                 }

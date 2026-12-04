@@ -15,6 +15,7 @@ struct ReaderSettingsSheet: View {
     @EnvironmentObject private var settings: MPSettingsStore
     /// Ses, hız ve titreşim "Daha fazla"nın altında.
     @State private var showsMore = false
+    @Environment(\.locale) private var interfaceLocale
     @Environment(\.dynamicTypeSize) private var typeSize
 
     private let sizes = MP.ReadSize.allCases
@@ -36,7 +37,7 @@ struct ReaderSettingsSheet: View {
                     HStack {
                         Text("Yazı boyutu").mpText(.footnote).foregroundStyle(MPColor.textSecondary)
                         Spacer()
-                        Text(app.readSize.rawValue).mpText(.footnote).fontWeight(.bold)
+                        Text(LocalizedStringKey(app.readSize.rawValue)).mpText(.footnote).fontWeight(.bold)
                             .foregroundStyle(MPColor.actionPrimary)
                     }
                     sizeSlider
@@ -147,7 +148,7 @@ struct ReaderSettingsSheet: View {
                                         .accessibilityHidden(true)
                                 }
                             }
-                        Text(theme.label)
+                        Text(LocalizedStringKey(theme.label))
                             .font(MP.F.caption(on ? .heavy : .semibold))
                             .foregroundStyle(on ? MPColor.textPrimary : MPColor.textSecondary)
                             .multilineTextAlignment(.center)
@@ -156,7 +157,7 @@ struct ReaderSettingsSheet: View {
                     .contentShape(Rectangle())
                 }
                 .buttonStyle(MPPressStyle())
-                .accessibilityLabel("\(theme.label) kâğıt")
+                .accessibilityLabel(MPAppLanguage.interfaceFormat("%@ kâğıt", locale: interfaceLocale, MPAppLanguage.interfaceText(theme.label, locale: interfaceLocale)))
                 .accessibilityAddTraits(on ? .isSelected : [])
             }
         }
@@ -181,7 +182,7 @@ struct ReaderSettingsSheet: View {
                    in: 0...Double(sizes.count - 1), step: 1)
                 .tint(MPColor.actionPrimary)
                 .accessibilityLabel("Yazı boyutu")
-                .accessibilityValue(app.readSize.rawValue)
+                .accessibilityValue(LocalizedStringKey(app.readSize.rawValue))
             Text("A").font(MP.F.displaySM()).foregroundStyle(MPColor.textPrimary)
                 .accessibilityHidden(true)
         }
@@ -254,7 +255,7 @@ struct ReaderSettingsSheet: View {
 
     private func group<Content: View>(_ title: String, @ViewBuilder content: () -> Content) -> some View {
         VStack(alignment: .leading, spacing: MPSpacing.sm) {
-            Text(title).mpText(.cardTitle).foregroundStyle(MPColor.textPrimary)
+            Text(LocalizedStringKey(title)).mpText(.cardTitle).foregroundStyle(MPColor.textPrimary)
             content()
         }
     }

@@ -31,4 +31,10 @@ class Wave5(unittest.TestCase):
         self.assertIn('interfaceFormat("İlk %@ gün ücretsiz, sonra "',s)
         self.assertIn('İlk 1 gün ücretsiz, sonra ',s)
         self.assertIn('Text(pagePreviews[page])',read('MagicPaper/Screens/StoryReader/ReaderChrome.swift'))
+    def test_account_confirmation_word_matches_input_locale(self):
+        s=read('MagicPaper/Screens/Account/AccountSettings.swift')
+        self.assertIn('interfaceText("SİL", locale: interfaceLocale)',s)
+        self.assertIn('uppercased(with: interfaceLocale) == confirmWord',s)
+        self.assertIn('.disabled(!confirmed)',s)
+        self.assertIn('interfaceFormat("Onaylamak için %@ yaz"',s)
 if __name__=='__main__': unittest.main()
