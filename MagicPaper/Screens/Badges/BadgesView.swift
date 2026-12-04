@@ -11,6 +11,7 @@ struct BadgesView: View {
 
     @EnvironmentObject private var app: MPAppState
     @ObservedObject private var storyManager = StoryGenerationManager.shared
+    @Environment(\.locale) private var interfaceLocale
     @Environment(\.dynamicTypeSize) private var typeSize
     @State private var ledger = MPBadgeLedger()
     @State private var opened: MPBadgeSheetItem?
@@ -23,9 +24,9 @@ struct BadgesView: View {
         MPSkyPage(title: "Rozetlerim", onBack: { app.router.closeKidPage() }) {
             MPSkyIntro(mascot: .happy,
                        // 26 Kasım 2026: "x / 69" kalktı; çocuk eksik saymasın, biriktirdiğini görsün.
-                       headline: "\(earned.count) rozet",
+                       headline: earned.count == 1 ? MPAppLanguage.interfaceText("1 rozet", locale: interfaceLocale) : MPAppLanguage.interfaceFormat("%@ rozet", locale: interfaceLocale, String(earned.count)),
                        message: MPBadgeCopy.greeting(earned: earned.count))
-                .accessibilityValue("\(earned.count) rozet kazanıldı")
+                .accessibilityValue(earned.count == 1 ? MPAppLanguage.interfaceText("1 rozet kazanıldı", locale: interfaceLocale) : MPAppLanguage.interfaceFormat("%@ rozet kazanıldı", locale: interfaceLocale, String(earned.count)))
         } content: {
             starLevelCard
             pathsSection
@@ -61,10 +62,10 @@ struct BadgesView: View {
                 MPStarLevelArt(level: level, size: 72)
                 VStack(alignment: .leading, spacing: MPSpacing.xxs) {
                     Text("Yıldız katın").mpText(.footnote).foregroundStyle(MPColor.textSecondary)
-                    Text(level?.title ?? "İlk kat yolda").mpText(.cardTitle).foregroundStyle(MPColor.textPrimary)
+                    Text(LocalizedStringKey(level?.title ?? "İlk kat yolda")).mpText(.cardTitle).foregroundStyle(MPColor.textPrimary)
                     HStack(spacing: MPSpacing.xs) {
                         MPStarMark(size: 14)
-                        Text("\(score) yıldız").mpText(.supporting).fontWeight(.bold).monospacedDigit()
+                        Text(verbatim: score == 1 ? MPAppLanguage.interfaceText("1 yıldız", locale: interfaceLocale) : MPAppLanguage.interfaceFormat("%@ yıldız", locale: interfaceLocale, String(score))).mpText(.supporting).fontWeight(.bold).monospacedDigit()
                             .foregroundStyle(MPColor.textSecondary)
                     }
                 }
@@ -107,8 +108,8 @@ struct BadgesView: View {
         } label: {
             VStack(alignment: .leading, spacing: MPSpacing.xs) {
                 MPBadgeArt(badge: shown, unlocked: top != nil)
-                Text(family.title).mpText(.cardTitle).foregroundStyle(MPColor.textPrimary)
-                Text(top?.title ?? "Kilitli").mpText(.footnote)
+                Text(LocalizedStringKey(family.title)).mpText(.cardTitle).foregroundStyle(MPColor.textPrimary)
+                Text(LocalizedStringKey(top?.title ?? "Kilitli")).mpText(.footnote)
                     .foregroundStyle(MPColor.textSecondary).lineLimit(2)
             }
             .padding(MPSpacing.md)
@@ -118,7 +119,7 @@ struct BadgesView: View {
         }
         .buttonStyle(MPPressStyle())
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel(family.title)
+        .accessibilityLabel(LocalizedStringKey(family.title))
         .accessibilityValue(top.map { "\($0.title), \($0.tier). kat" } ?? "Kilitli")
         .accessibilityHint("Bütün katları açar")
         .accessibilityAddTraits(.isButton)
@@ -224,7 +225,7 @@ struct MPBadgeDetailSheet: View {
         let date = ledger.earned[badge.id]
         return VStack(spacing: MPSpacing.md) {
             MPBadgeArt(badge: badge, unlocked: date != nil, size: 120)
-            Text(date.map(MPBadgeCopy.earnedLine) ?? badge.lockedHint)
+            Text(LocalizedStringKey(date.map(MPBadgeCopy.earnedLine) ?? badge.lockedHint))
                 .mpText(.body).multilineTextAlignment(.center)
                 .foregroundStyle(MPColor.textPrimary)
                 .fixedSize(horizontal: false, vertical: true)
@@ -238,9 +239,9 @@ struct MPBadgeDetailSheet: View {
         return HStack(spacing: MPSpacing.md) {
             MPBadgeArt(badge: badge, unlocked: date != nil, size: 48)
             VStack(alignment: .leading, spacing: MPSpacing.xxs) {
-                Text(badge.displayTitle(unlocked: date != nil)).mpText(.cardTitle)
+                Text(LocalizedStringKey(badge.displayTitle(unlocked: date != nil))).mpText(.cardTitle)
                     .foregroundStyle(date != nil ? MPColor.textPrimary : MPColor.textSecondary)
-                Text(date.map(MPBadgeCopy.earnedLine) ?? badge.lockedHint)
+                Text(LocalizedStringKey(date.map(MPBadgeCopy.earnedLine) ?? badge.lockedHint))
                     .mpText(.footnote).foregroundStyle(MPColor.textSecondary)
                     .fixedSize(horizontal: false, vertical: true)
             }
@@ -259,9 +260,9 @@ struct MPBadgeDetailSheet: View {
         return HStack(spacing: MPSpacing.md) {
             MPStarLevelArt(level: reached ? level : nil, size: 48)
             VStack(alignment: .leading, spacing: MPSpacing.xxs) {
-                Text(level.title).mpText(.cardTitle)
+                Text(LocalizedStringKey(level.title)).mpText(.cardTitle)
                     .foregroundStyle(reached ? MPColor.textPrimary : MPColor.textSecondary)
-                Text(date.map(MPBadgeCopy.reachedLine) ?? (reached ? "Ulaştın." : level.lockedHint))
+                Text(LocalizedStringKey(date.map(MPBadgeCopy.reachedLine) ?? (reached ? "Ulaştın." : level.lockedHint)))
                     .mpText(.footnote).foregroundStyle(MPColor.textSecondary)
             }
             Spacer(minLength: 0)

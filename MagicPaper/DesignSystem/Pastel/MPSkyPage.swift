@@ -110,9 +110,9 @@ struct MPSkyIntro: View {
                     .accessibilityHidden(true)
             }
             VStack(alignment: .leading, spacing: MPSpacing.xxs) {
-                Text(headline).mpText(.section).foregroundStyle(MPColor.textPrimary)
+                Text(LocalizedStringKey(headline)).mpText(.section).foregroundStyle(MPColor.textPrimary)
                     .fixedSize(horizontal: false, vertical: true)
-                Text(message).mpText(.supporting).foregroundStyle(MPColor.textSecondary)
+                Text(LocalizedStringKey(message)).mpText(.supporting).foregroundStyle(MPColor.textSecondary)
                     .fixedSize(horizontal: false, vertical: true)
             }
             .frame(maxWidth: .infinity, alignment: .leading)
