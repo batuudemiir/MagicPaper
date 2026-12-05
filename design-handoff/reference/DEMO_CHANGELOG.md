@@ -230,6 +230,13 @@ Bu dosya, MagicPaper Kids demo canvas'ının hafızası. Kaynak koddaki CLAUDE.m
 
 ## Değişiklik günlüğü
 
+### 2026-12-05 · main, commit bu kayıtla · Sosyal medya teaser kurgusu ve görsel paketi
+
+- Ne değişti: `docs/marka/TEASER_BU_AKSAMIN_KAHRAMANI.md` eklendi. 30 sn dikey teaser "Bu akşamın kahramanı" dokuz sahne halinde kurgulandı (kanca, uygulama ekranı, masal sayfası, çocuğun adını duyduğu an, üç mod, son kart), 15 sn kısa kesim, kapak karesi ve üç alternatif kanca yazıldı. Üretim paketi: 6 fotoğraf karesi (kurgusal çocuk Elif, tutarlılık için referans kare), 4 boyalı masal sayfası (Tarçın, Yıldız, Simit, Böğürtlen; karakter kartları referans), kâğıt zemin, her hareketli kare için görselden-videoya promptu, müzik ve foley tarifi, ekran kaydı listesi.
+- Bilerek değişmeyen: önceki "Bu ben miyim?" paketi yerinde duruyor. Yeni film çocuğu masal çizimine koymuyor (20 Kasım kararı: sayfa resminde çocuk yok); çocuk masala adıyla girer. Ragi yeniden ürettirilmiyor, onaylı kütüphaneden kullanılıyor. Uygulama görüntüleri üretilmiyor, gerçek ekran kaydı. "Yapay zeka" ve hız vaadi yok.
+- Test: belge işi, test çalıştırılmadı. Görseller henüz üretilmedi, montaj görseller gelince Remotion ile yapılacak.
+- Dosyalar: `docs/marka/TEASER_BU_AKSAMIN_KAHRAMANI.md`, bu kayıt.
+
 ### 2026-12-05 · main, commit bu kayıtla · Masallar paket entegrasyonu
 
 - Uygulama hedefinin paket kataloğunu Masallar ekranı ve okuyucu üzerinden kullandığı doğrulandı. Yedi yeni masal Dünya klasikleri, üçü Fabllar rafında.
