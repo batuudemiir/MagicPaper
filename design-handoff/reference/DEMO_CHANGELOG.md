@@ -230,6 +230,12 @@ Bu dosya, MagicPaper Kids demo canvas'ının hafızası. Kaynak koddaki CLAUDE.m
 
 ## Değişiklik günlüğü
 
+### 2026-12-05 · main · Hesap silme emülatör doğrulaması
+
+- Sentetik kurucu ve üye hesaplarıyla yeniden giriş ve silme kapsamı doğrulandı. Üyelik silme yazımının tekrarında aile masalı korundu.
+- Firebase Auth, Firestore ve Storage emülatör testleri: 57 geçti. Kullanılabilir iOS simülatör çalışma zamanı yok. Mevcut önbellekle iOS derlemesi derleme çıktısı üretmeden bekledi ve durduruldu.
+- Dosyalar: firebase/package.json, firebase/tests/account-deletion.test.mjs, firebase/tests/family.test.mjs.
+
 ### 2026-12-05 · main · Okumaya dönüş ve ebeveyn özeti
 
 - Okuyucu en ileri sayfayı koruyarak son görülen metin sayfasını çocuk ve kitap bazında kaydediyor. Komşu çizimler mevcut önbellekle hazırlanıyor. Ana sayfa kartı aynı kitabı doğru sayfada açıyor ve kitap rafta tekrarlanmıyor.

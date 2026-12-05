@@ -163,6 +163,30 @@ test('ebeveyn başka üyeyi çıkaramaz; kurucu çıkarır, üye ayrılır', asy
   await assertFails(getDoc(doc(db(MURAT), 'families', OWNER, 'stories', 's1')));
 });
 
+test('üye hesabı silme yazımı yeniden denenebilir ve aile masalını korur', async () => {
+  await join(MURAT, 'ABCDEFGH', 'parent');
+  const familyStory = doc(db(OWNER), 'families', OWNER, 'stories', 's1');
+  await assertSucceeds(setDoc(familyStory, record('{"t":1}')));
+  const member = db(MURAT);
+  await assertSucceeds(setDoc(doc(member, 'families', OWNER, 'voiceConsents', MURAT), {
+    version: 'voice-2026-10', acceptedAt: serverTimestamp(), clientAcceptedAt: 1,
+  }));
+
+  const deleteMembership = () => {
+    const batch = writeBatch(member);
+    batch.delete(doc(member, 'families', OWNER, 'voiceConsents', MURAT));
+    batch.delete(doc(member, 'families', OWNER, 'members', MURAT));
+    batch.delete(doc(member, 'memberships', MURAT));
+    return batch.commit();
+  };
+
+  await assertSucceeds(deleteMembership());
+  await assertSucceeds(deleteMembership());
+  await assertFails(getDoc(doc(member, 'families', OWNER, 'stories', 's1')));
+  const story = await assertSucceeds(getDoc(familyStory));
+  if (!story.exists()) throw new Error('Ailenin masalı korunmalı');
+});
+
 test('üye aile belgesini silemez; yalnızca kurucu', async () => {
   await join(MURAT, 'ABCDEFGH', 'parent');
   await assertFails(deleteDoc(doc(db(MURAT), 'families', OWNER)));
