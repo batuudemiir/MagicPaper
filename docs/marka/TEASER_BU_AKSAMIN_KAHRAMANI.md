@@ -1,5 +1,52 @@
 # MagicPaper teaser · "Bu akşamın kahramanı"
 
+## Sürüm 3 (geçerli): yalnızca var olan görsellerle, Remotion
+
+Batuhan yeni görsel üretemedi. Film, yeni hiçbir görsel istemeden var olan onaylı çizimlerle ve uygulamanın gerçek ekranlarıyla yapıldı. Aşağıdaki sürüm 2 paketi (Y1-Y8) ileride oda ve çocuk sahneleri eklenmek istenirse diye duruyor.
+
+- Proje: `MagicPaperAPP/video/teaser-kahraman/studio` (Remotion 4.0.545, depo dışında). Açmak: `npx remotion studio src/index.ts`. Render: `npx remotion render src/index.ts Teaser30 ../MagicPaper-Teaser-30sn.mp4`. Bu Mac'te GPU ile render takılıyor; `remotion.config.ts` yazılımsal çizime (`swangle`) ayarlı.
+- Çıktılar: `video/teaser-kahraman/MagicPaper-Teaser.mp4` (31,4 sn), `MagicPaper-Teaser-Kisa.mp4` (17,7 sn), `MagicPaper-Teaser-Kapak.png` (1080 × 1920). Render: `npx remotion render src/index.ts Teaser30 ../MagicPaper-Teaser.mp4` (kısa kesim `TeaserKisa`).
+- Seslendirme ElevenLabs ile (Batuhan, 5 Aralık): ebeveyn sesi `public/ses/ebeveyn.mp3` (Şevval Kılınç), çocuk sesi `public/ses/cocuk.mp3` (Deniz). Ebeveyn kaydı satırlara aradaki sessizliklerden ayrıldı; satır sınırları `src/Root.tsx` içinde saniye olarak duruyor. Sahne süreleri seslere göre ayarlandı, masal satırının kelimeleri okuma hızında (11 kare arayla) belirir.
+- Odada çocuk yok, çocuk filme adıyla girer: "Elif" yazılır, masal satırında mor ve kalın geçer, "Benim adım!" ekran yazısıdır.
+- Kitap sayfasında süs çizimi yok (uygulamadan da kalktı): yalnızca yol arkadaşı ve masal satırı.
+
+| # | Süre | Sahne | Kaynak |
+|---|---|---|---|
+| 1 | 0-3,5 | Akşam çayırı, beşi ağacın altında: "Bu akşamın masalında bir kahraman var." | `homeSceneEvening` |
+| 2 | 3,5-7 | Kâğıda "Elif" yazılır, altını çizen mor çizgi, el sallayan Ragi | Ragi `12-wave` |
+| 3 | 7-11,5 | Telefonda gerçek ekran: "Kim gelsin?" → Simit → "Simit ile ne yapalım?" → Maceraya çıkalım | `cocuk-akisi-ekranlar/1, 1b, 2` |
+| 4 | 11,5-14 | "Masal yazılıyor..." Ragi kitabıyla; "Elif için, Simit'le." | Ragi `43-writing-new` |
+| 5 | 14-21 | Kâğıt kenarı açılır: Simit koşuyor, satır kelime kelime: "**Elif** ile Simit, çayırın öbür ucuna kadar koştu." Sonra "Benim adım!" | Simit `macera` |
+| 6 | 21-25 | Her akşam bir masal: Uyku öncesi (Yıldız), Yeni şeyler öğrenelim (Kestane), Maceraya çıkalım (Tarçın) | mod çizimleri |
+| 7 | 25-27 | Gece, beşi uyuyor, yıldızlar: "Her akşam, yeni bir masal." | `homeSceneNight` |
+| 8 | 27-30 | MagicPaper, uyuyan Ragi, "Her çocuğun kendi masal dünyası.", "Yakında App Store'da" | Ragi `18-curled-sleep` |
+
+### Seslendirme transkripti
+
+İki ses: **Ebeveyn** (sakin, sıcak, yatak başında okur gibi; fısıltıya yakın ama net) ve **Çocuk** (5-7 yaş, şaşkın bir sevinç). Her satır ayrı dosya olarak kaydedilir: önünde ve arkasında yarım saniye sessizlik, sessiz bir oda, telefonun ses kaydı yeterli. Dosya adı satır kodu (`S1.m4a` gibi). Zamanlar hedeftir; kayıt gelince görüntü sesin süresine uyar.
+
+**30 sn**
+
+| Kod | Zaman | Kim | Söz | Not |
+|---|---|---|---|---|
+| S1 | 0,3-3,2 | Ebeveyn | Bu akşamın masalında bir kahraman var. | Merak uyandıran, yavaş |
+| S2 | 3,8-5,8 | Ebeveyn | Adı... Elif. | "Adı"dan sonra kısa durak, "Elif" gülümseyerek |
+| S3 | 8,0-10,8 | Ebeveyn | Yol arkadaşını Elif seçiyor. | Düz, sıcak |
+| | 11,5-14 | | (söz yok) | Kalem sesi, Ragi yazıyor |
+| S4 | 14,8-18,0 | Ebeveyn | Elif ile Simit, çayırın öbür ucuna kadar koştu. | Masal okur gibi, "Elif"i hafif vurgula |
+| S5 | 18,2-19,4 | Çocuk | Benim adım! | Şaşkın sevinç, bağırmadan |
+| S6 | 21,3-24,6 | Ebeveyn | Uyku öncesi... yeni şeyler... ya da macera. | Her biri bir sayfa çevirmesi kadar aralıklı |
+| S7 | 25,3-27,0 | Ebeveyn | Her akşam, yeni bir masal. | Yavaşlayan, uykulu |
+| S8 | 27,8-29,8 | Ebeveyn | MagicPaper. Her çocuğun kendi masal dünyası. | Son, en sakin satır |
+
+**15 sn** (aynı kayıtlar kullanılır): S1 · S2 · S4 · S5 · S8.
+
+Alternatif: S2'deki "Elif" yerine kendi çocuğunun adı söylenecekse ekrandaki ad da değişir; bunu Remotion'da tek yerden değiştiririm.
+
+Açık: müzik yok, yalnızca seslendirme. Platformun kendi müzik kütüphanesinden sakin bir piyano parçası eklenebilir ya da aşağıdaki müzik tarifiyle bir parça alınıp Remotion'a eklenir. "Yakında App Store'da" satırı yayın tarihine göre değişmeli.
+
+---
+
 Sosyal medya için lansman öncesi teaser. İlk sürüm: 5 Aralık 2026. **Sürüm 2 (aynı gün): animasyon.**
 
 Sürüm 1 fotoğraf gerçekçi kareler ve görselden-videoya araçları üzerine kuruluydu. Batuhan "çok yapay zeka gibi durur" dedi, haklı: yapay zekâ havasını en çok iki şey verir, gerçekçi insan yüzü ve videoya çevrilen karenin akıp eriyen hareketi. Sürüm 2'de ikisi de yok:

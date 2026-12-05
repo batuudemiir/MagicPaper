@@ -230,6 +230,15 @@ Bu dosya, MagicPaper Kids demo canvas'ının hafızası. Kaynak koddaki CLAUDE.m
 
 ## Değişiklik günlüğü
 
+### 2026-12-05 · main, commit bu kayıtla · Teaser sürüm 3: var olan görsellerle, seslendirmeli Remotion filmi
+
+- Ne değişti: Batuhan yeni görsel üretemediği için dikey teaser yalnızca var olan onaylı çizimlerle (akşam ve gece sahnesi, beş arkadaşın mod çizimleri, Ragi kütüphanesi) ve uygulamanın gerçek çocuk akışı ekranlarıyla Remotion'da yapıldı. Çıktılar depo dışında: `video/teaser-kahraman/MagicPaper-Teaser.mp4` (31,4 sn), `MagicPaper-Teaser-Kisa.mp4` (17,7 sn), `MagicPaper-Teaser-Kapak.png`; proje `video/teaser-kahraman/studio`. Çocuğun adı tek sabitte (`AD`).
+- Seslendirme: Batuhan ElevenLabs ile üretti (ebeveyn Şevval Kılınç, çocuk Deniz). Ebeveyn kaydı satırlara aradaki sessizliklerden ayrıldı, sahne süreleri ve masal satırının kelime hızı seslere göre ayarlandı. Müzik yok.
+- Batuhan'ın isteğiyle kitap sayfasındaki çizgi süsler kaldırıldı (uygulamadan da kalktı). Kâğıt kenarı geçişine hafif gölge eklendi, geçiş bitince gizleniyor.
+- Belgeye sürüm 3 sahne tablosu, ElevenLabs için seslendirme transkripti ve render notları eklendi. Sürüm 2 görsel paketi ileride kullanılmak üzere duruyor.
+- Test: anahtar kareler ve iki videodan örnek kareler gözle kontrol edildi; video 1080 × 1920, ses akışı var (ortalama -28 dB, tepe -6 dB). Satır-sahne eşleşmesi kulakla dinlenmedi; telefonda izlenmedi. Bu Mac'te GPU ile headless render takılıyor, `swangle` ile çalışıyor.
+- Dosyalar: `docs/marka/TEASER_BU_AKSAMIN_KAHRAMANI.md`, bu kayıt.
+
 ### 2026-12-05 · main, commit bu kayıtla · Teaser sürüm 2: animasyon
 
 - Ne değişti: `docs/marka/TEASER_BU_AKSAMIN_KAHRAMANI.md` fotoğraf gerçekçi kareler ve görselden-videoya araçları yerine resimli kitap animasyonuna çevrildi (Batuhan: "çok yapay zeka gibi durur"). Hareket kodla yapılan katmanlı kesme animasyonu (Remotion): nefes, salınım, göz kırpma, ışık, paralaks, kâğıt kenarı geçişi. Hareket dili kuralları eklendi.
