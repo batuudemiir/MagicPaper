@@ -35,6 +35,11 @@ struct Story: Identifiable, Codable, Equatable {
     var lastReadPage: Int?
     /// Last text page seen on this device, independent of furthest progress.
     var resumePage: Int?
+    var awaitsFirstOpening: Bool?
+
+    static func awaitingFirstOpening(in stories: [Story], for childID: UUID) -> Story? {
+        stories.first { $0.childProfileID == childID && $0.awaitsFirstOpening == true && $0.lastReadAt == nil }
+    }
     /// Bu masal en son ne zaman okundu.
     ///
     /// `lastReadPage` "nerede kalındı"yı söylüyordu, "ne zaman"ı hiçbir şey

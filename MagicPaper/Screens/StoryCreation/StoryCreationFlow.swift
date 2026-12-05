@@ -446,6 +446,7 @@ struct StoryCreationFlow: View {
                 onRead: { if let story = preparedStory { phase = .reading(story) } },
                 onCancel: {
                     preparationTask?.cancel()
+                    if let preparedStory { storyManager.leavePreparedStoryOnShelf(preparedStory.id) }
                     dismiss()
                 },
                 cancelTitle: preparedStory == nil ? "Vazgeç" : "Sonra oku"
@@ -670,7 +671,8 @@ struct StoryCreationFlow: View {
                     companionID: chosenCompanionID,
                     subOption: chosenTopicID,
                     family: chosenFamily,
-                    occasion: chosenOccasionRequest
+                    occasion: chosenOccasionRequest,
+                    awaitsFirstOpening: true
                 )
                 // E7: the story is in the library, so the free day closes (or a
                 // trial star is spent). A subscriber spends nothing.

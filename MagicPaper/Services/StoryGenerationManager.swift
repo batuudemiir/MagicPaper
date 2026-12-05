@@ -255,6 +255,13 @@ class StoryGenerationManager: ObservableObject {
     func markOpened(storyId: UUID) {
         guard let index = stories.firstIndex(where: { $0.id == storyId }) else { return }
         stories[index].lastReadAt = Date()
+        stories[index].awaitsFirstOpening = nil
+        saveStories()
+    }
+
+    func leavePreparedStoryOnShelf(_ id: UUID) {
+        guard let index = stories.firstIndex(where: { $0.id == id && $0.awaitsFirstOpening == true }) else { return }
+        stories[index].awaitsFirstOpening = nil
         saveStories()
     }
 
@@ -291,7 +298,8 @@ extension StoryGenerationManager {
         subOption: String? = nil,
         seed: String? = nil,
         family: FamilyCharacter? = nil,
-        occasion: OccasionRequest? = nil
+        occasion: OccasionRequest? = nil,
+        awaitsFirstOpening: Bool = false
     ) async throws -> Story {
         try Task.checkCancellation()
         isGenerating = true
@@ -336,6 +344,7 @@ extension StoryGenerationManager {
                         }
                         lastRuntimeDecision = decision
                         try Task.checkCancellation()
+                        story.awaitsFirstOpening = awaitsFirstOpening ? true : nil
                         try persistNewStory(story)
                         MPFunnel().record(.firstStory)
                         return story
@@ -388,6 +397,7 @@ extension StoryGenerationManager {
         )
 
         try Task.checkCancellation()
+        story.awaitsFirstOpening = awaitsFirstOpening ? true : nil
         try persistNewStory(story)
         MPFunnel().record(.firstStory)
         return story

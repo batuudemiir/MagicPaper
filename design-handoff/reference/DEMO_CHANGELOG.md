@@ -230,6 +230,13 @@ Bu dosya, MagicPaper Kids demo canvas'ının hafızası. Kaynak koddaki CLAUDE.m
 
 ## Değişiklik günlüğü
 
+### 2026-12-05 · main · Hazır masalı yeniden açma
+
+- Hazırlık ekranı kapanmadan önce kaydedilen masal, uygulama tekrar açıldığında ilgili çocuğun ana sayfasında gösteriliyor. Masal açıldığında veya Sonra oku seçildiğinde işaret kaldırılıyor.
+- Eski kitap kayıtları opsiyonel alanla okunabiliyor. Kurtarma işareti cihazda tutuluyor. Henüz kaydedilmemiş masal isteğini sürdürme bu değişiklikte bulunmuyor.
+- Swift sözdizimi ve tasarım yasası geçti. iOS çalışma zamanı olmadığı için XCTest çalıştırılmadı.
+- Dosyalar: Story.swift, StoryGenerationManager.swift, FamilyLocalStore.swift, StoryCreationFlow.swift, HomeView.swift, StoryPersistenceTests.swift.
+
 ### 2026-12-05 · main, commit bu kayıtla · Masallar: 30 bağımsız klasik
 
 - On özgün Türkçe uyarlama eklendi. Okuma kimlikleri, mevcut anlatımlar, beş seri ve üç Original korundu.

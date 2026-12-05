@@ -39,6 +39,11 @@ struct HomeView: View {
         return storyManager.stories.first { $0.id == id && $0.belongs(to: child) && !$0.isFinished }
     }
 
+    private var recoveredStory: Story? {
+        guard let id = profileManager.currentProfile?.id else { return nil }
+        return Story.awaitingFirstOpening(in: MPStoryGate.visible(storyManager.stories), for: id)
+    }
+
     @Environment(\.locale) private var interfaceLocale
     @Environment(\.dynamicTypeSize) private var typeSize
 
@@ -89,7 +94,14 @@ struct HomeView: View {
 
             VStack(alignment: .leading, spacing: MPSpacing.xxxl) {
                 Group {
-                    if let firstStory {
+                    if let recoveredStory {
+                        HomeHeroCard(
+                            state: .unread(title: recoveredStory.title, meta: "Kitaplık’ta kayıtlı"),
+                            showsScene: false, art: LibraryShelfModel.coverArt(recoveredStory),
+                            eyebrowOverride: "Masal hazır",
+                            buttonTitleOverride: "Masalı aç"
+                        ) { app.read(recoveredStory, fromStart: true) }
+                    } else if let firstStory {
                         let started = MPContinueReading.isResumable(firstStory)
                         HomeHeroCard(
                             state: started
@@ -349,7 +361,7 @@ struct HomeView: View {
             isFavorite: { MPFavorites.shared.contains($0) },
             seriesTotal: { SeriesManager.shared.series(containing: $0)?.episodes.count },
             classics: classics, locale: interfaceLocale)
-        let heroID = firstStory?.id ?? feed.resumeBook?.storyID
+        let heroID = recoveredStory?.id ?? firstStory?.id ?? feed.resumeBook?.storyID
         let items = model.continueItems(limit: 7).filter { $0.id != heroID }
         if items != halfRead { halfRead = items }
         avatarID = profile.flatMap { HeroLookStore().look(for: $0.id)?.avatar }
