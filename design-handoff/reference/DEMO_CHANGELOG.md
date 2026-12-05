@@ -230,6 +230,12 @@ Bu dosya, MagicPaper Kids demo canvas'ının hafızası. Kaynak koddaki CLAUDE.m
 
 ## Değişiklik günlüğü
 
+### 2026-12-05 · main · İngilizce masal pilotu entegrasyonu
+
+- P56 açıkken İngilizce pilotun normal yazma akışında doğru dilde ve kişiselleştirilmiş kitap kaydedip yeniden açmasını sınayan XCTest eklendi. Test, yerel servis örneğinde mevcut pilotu açıyor.
+- Swift parse ve dokuz statik sözleşme testi geçti. Kullanılabilir iOS simülatörü bulunmadığı için XCTest çalıştırılmadı.
+- Dosyalar: StoryGenerationManager.swift, OfflineStoryService.swift, P56CompositionPathTests.swift.
+
 ### 2026-12-04 · main · Story Engine İngilizce uyarlama planı
 
 - DEBUG pilotu, P56 dil kontrolü, İngilizce içerik, kayıt ve yayın adımları belgelendi.

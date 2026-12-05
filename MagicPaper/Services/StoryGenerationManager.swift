@@ -31,6 +31,7 @@ class StoryGenerationManager: ObservableObject {
     private let library: LibraryShelf
     private var cancellables = Set<AnyCancellable>()
 
+    private let offlineService: OfflineStoryService
     /// Beş arkadaş pilotu (B4): yeni masalı eski motorun mu P56'nın mı yazacağı.
     private let runtime: StoryRuntimeRouter
     private let p56Writer: P56StoryWriter
@@ -43,8 +44,10 @@ class StoryGenerationManager: ObservableObject {
     init(library: LibraryShelf, notifications: NotificationCenter = .default,
          runtime: StoryRuntimeRouter = .shared,
          p56Writer: P56StoryWriter = .appDefault,
-         p56Usage: StoryUsageStore = StoryUsageStore()) {
+         p56Usage: StoryUsageStore = StoryUsageStore(),
+         offlineService: OfflineStoryService? = nil) {
         self.library = library
+        self.offlineService = offlineService ?? .shared
         self.runtime = runtime
         self.p56Writer = p56Writer
         self.p56Usage = p56Usage
@@ -295,7 +298,7 @@ extension StoryGenerationManager {
         isGenerating = true
         defer { isGenerating = false }
 
-        let service = OfflineStoryService.shared
+        let service = offlineService
         // E2: everything the story is written from, gathered in one place.
         let context = StoryContextBuilder().build(
             for: profile, library: stories, mode: mode, strategy: strategy,

@@ -62,12 +62,23 @@ final class OfflineStoryService {
 
     private let currentSource: () throws -> CatalogSourceResolver.Resolved
     private let historical: HistoricalCatalogResolver
+    private let englishPilotEnabled: Bool
+
+    private static var englishPilotRequested: Bool {
+        #if DEBUG
+        ProcessInfo.processInfo.arguments.contains("-MP_EnglishStoryPilot")
+        #else
+        false
+        #endif
+    }
 
     init(currentSource: @escaping () throws -> CatalogSourceResolver.Resolved = {
         try CatalogSourceResolver.forThisLaunch().resolve()
-    }, historical: HistoricalCatalogResolver = .forThisBuild()) {
+    }, historical: HistoricalCatalogResolver = .forThisBuild(),
+       englishPilotEnabled: Bool? = nil) {
         self.currentSource = currentSource
         self.historical = historical
+        self.englishPilotEnabled = englishPilotEnabled ?? Self.englishPilotRequested
     }
 
     /// Etkin çocuğun içerik güvenliği ayarı (FAZ 17). Uygulama profil
@@ -502,8 +513,7 @@ final class OfflineStoryService {
         _ context: StoryContext, seed: String? = nil
     ) throws -> (story: ComposedStory, seed: String, catalogVersion: String,
                  contentSource: ContentSourceMetadata, language: StoryLanguage) {
-        #if DEBUG
-        if ProcessInfo.processInfo.arguments.contains("-MP_EnglishStoryPilot"),
+        if englishPilotEnabled,
            context.requestedLanguage == .english,
            (5...6).contains(context.age), context.mode == .adventure,
            context.companionID == EnglishStoryPilot.companionID.rawValue,
@@ -515,7 +525,6 @@ final class OfflineStoryService {
                 catalog: catalog, childName: context.childName, seed: seed ?? UUID().uuidString)
             return (draft, draft.seed, catalog.version, resolved.contentSource, .english)
         }
-        #endif
         if context.requestedLanguage != .turkish {
             throw Failure.unsupportedStoryLanguage
         }
