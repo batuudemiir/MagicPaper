@@ -54,7 +54,8 @@ struct ClassicDetailView: View {
                             Text(tale.summary).mpText(.body).foregroundStyle(MPColor.textPrimary)
                                 .fixedSize(horizontal: false, vertical: true)
                             if tale.classic != nil { narrationPicker }
-                            Text(tale.creditLine).mpText(.footnote).foregroundStyle(MPColor.textSecondary)
+                            Text((try? AttributedString(markdown: tale.creditLine)) ?? AttributedString(tale.creditLine))
+                                .mpText(.footnote).foregroundStyle(MPColor.textSecondary)
                                 .fixedSize(horizontal: false, vertical: true)
                         }
                         .frame(maxWidth: .infinity, alignment: .leading)

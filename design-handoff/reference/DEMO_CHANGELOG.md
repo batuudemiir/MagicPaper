@@ -230,6 +230,14 @@ Bu dosya, MagicPaper Kids demo canvas'ının hafızası. Kaynak koddaki CLAUDE.m
 
 ## Değişiklik günlüğü
 
+### 2026-12-05 · main, commit bu kayıtla · Masallar: 30 bağımsız klasik
+
+- On özgün Türkçe uyarlama eklendi. Okuma kimlikleri, mevcut anlatımlar, beş seri ve üç Original korundu.
+- Kurbağa Prens ve Rumpelstiltskin kapaklarında Walter Crane'in 1882 çizimleri kullanıldı. İki MCAD kartpostalının tam künyesi ve bağlantıları masal detayına eklendi.
+- Tarihî metin dayanakları ve mevcut yazım izleri `Content/Classics/TEXT_SOURCES.md` içinde kaydedildi. İlk 16 metnin fiilen kullanılan nüshaları ve beş ikinci anlatımın kaynak geçmişi açık.
+- Paket kataloğunda 30 bağımsız klasik ve mevcut 63 kaydın kimlikleri doğrulandı. Swift sözdizimi kontrolü geçti. iOS simülatör runtime'ı kullanılamadığı için XCTest ve cihaz görünümü doğrulanmadı.
+- Dosyalar arasında `Content/Classics/`, iki klasik kapak, masal detay ekranı ve paket kataloğu var.
+
 ### 2026-12-05 · main · Masal hazırlığında iptal ve kitaplıkta profil geçişi
 
 - Yazma görevi kapanışta iptal ediliyor. İptal, kitap kaydından önce kontrol ediliyor. Hazır kitap için çıkış metni Sonra oku olarak gösteriliyor.

@@ -60,16 +60,16 @@
     "kurbaga-prens": {
       "focus": [
         0.5,
-        0.4
+        0.5
       ],
-      "credit": "Görsel: Anne Anderson, yaklaşık 1922. Kamu malı."
+      "credit": "Görsel: Walter Crane, Household Stories, Macmillan, 1882, s. 32. Kamu malı."
     },
     "rumpelstiltskin": {
       "focus": [
-        0.4,
+        0.5,
         0.5
       ],
-      "credit": "Görsel: Anne Anderson, yaklaşık 1922. Kamu malı."
+      "credit": "Görsel: Walter Crane, Household Stories, Macmillan, 1882, s. 228. Kamu malı."
     },
     "alti-kugu": {
       "focus": [
@@ -97,14 +97,14 @@
         0.5,
         0.45
       ],
-      "credit": "Görsel: Otto Kubel, kartpostal. Kamu malı. Tarama: MCAD Library, CC BY 2.0."
+      "credit": "Görsel: Otto Kubel, Elves and the Shoemaker. The Jack Zipes Historic Fairy Tale Postcard Collection / Minneapolis College of Art and Design. [Kaynak](https://www.flickr.com/photos/69184488@N06/53080335211/) · [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/). MagicPaper tarafından kırpıldı ve yeniden boyutlandırıldı."
     },
     "bremen-mizikacilari": {
       "focus": [
         0.6,
         0.45
       ],
-      "credit": "Görsel: Oskar Herrfurth, kartpostal. Kamu malı. Tarama: MCAD Library, CC BY 2.0."
+      "credit": "Görsel: Oskar Herrfurth, Bremen Town Musicians. The Jack Zipes Historic Fairy Tale Postcard Collection / Minneapolis College of Art and Design. [Kaynak](https://www.flickr.com/photos/69184488@N06/53063696894/) · [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/). MagicPaper tarafından kırpıldı ve yeniden boyutlandırıldı."
     },
     "cirkin-ordek-yavrusu": {
       "focus": [
@@ -132,7 +132,17 @@
     "kelile-ve-dimne",
     "orijinal-ayin-ninni-sarkisi",
     "orijinal-yildiz-tozu-battaniyesi",
-    "orijinal-uyku-perisi-lila"
+    "orijinal-uyku-perisi-lila",
+    "cizmeli-kedi",
+    "uc-kucuk-domuz",
+    "jack-ve-sihirli-fasulye",
+    "altin-sacli-kiz-ve-uc-ayi",
+    "parmak-kiz",
+    "bezelye-tanesi-ve-prenses",
+    "bulbul",
+    "aslan-ile-fare",
+    "sehir-faresi-ile-tarla-faresi",
+    "tilki-ile-karga"
   ],
   "pendingCredit": "Kapak görseli hazırlanıyor.",
   "weeklyPicks": {

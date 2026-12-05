@@ -243,9 +243,9 @@
    "cover": "classic-kurbaga-prens",
    "coverFocus": {
     "x": 0.5,
-    "y": 0.4
+    "y": 0.5
    },
-   "coverCredit": "Görsel: Anne Anderson, yaklaşık 1922. Kamu malı.",
+   "coverCredit": "Görsel: Walter Crane, Household Stories, Macmillan, 1882, s. 32. Kamu malı.",
    "attribution": "Grimm Kardeşler, 1812.",
    "soft": {
     "pages": [
@@ -381,10 +381,10 @@
    ],
    "cover": "classic-rumpelstiltskin",
    "coverFocus": {
-    "x": 0.4,
+    "x": 0.5,
     "y": 0.5
    },
-   "coverCredit": "Görsel: Anne Anderson, yaklaşık 1922. Kamu malı.",
+   "coverCredit": "Görsel: Walter Crane, Household Stories, Macmillan, 1882, s. 228. Kamu malı.",
    "attribution": "Grimm Kardeşler, 1812.",
    "soft": {
     "pages": [
@@ -502,7 +502,7 @@
     "x": 0.5,
     "y": 0.45
    },
-   "coverCredit": "Görsel: Otto Kubel, kartpostal. Kamu malı. Tarama: MCAD Library, CC BY 2.0.",
+   "coverCredit": "Görsel: Otto Kubel, Elves and the Shoemaker. The Jack Zipes Historic Fairy Tale Postcard Collection / Minneapolis College of Art and Design. [Kaynak](https://www.flickr.com/photos/69184488@N06/53080335211/) · [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/). MagicPaper tarafından kırpıldı ve yeniden boyutlandırıldı.",
    "attribution": "Grimm Kardeşler, 1812.",
    "soft": {
     "pages": [
@@ -522,7 +522,6 @@
   {
    "id": "99CD32C5-E5B2-574B-99BE-37E728D196F9",
    "slug": "bremen-mizikacilari",
-   "storyInterestIDs": ["animals", "music"],
    "title": "Bremen Mızıkacıları",
    "origin": "grimm",
    "byline": "Grimm",
@@ -539,7 +538,7 @@
     "x": 0.6,
     "y": 0.45
    },
-   "coverCredit": "Görsel: Oskar Herrfurth, kartpostal. Kamu malı. Tarama: MCAD Library, CC BY 2.0.",
+   "coverCredit": "Görsel: Oskar Herrfurth, Bremen Town Musicians. The Jack Zipes Historic Fairy Tale Postcard Collection / Minneapolis College of Art and Design. [Kaynak](https://www.flickr.com/photos/69184488@N06/53063696894/) · [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/). MagicPaper tarafından kırpıldı ve yeniden boyutlandırıldı.",
    "attribution": "Grimm Kardeşler, 1819.",
    "soft": {
     "pages": [
@@ -560,7 +559,6 @@
   {
    "id": "39C381A9-5E1D-5C08-BDF2-28A160549FDE",
    "slug": "cirkin-ordek-yavrusu",
-   "storyInterestIDs": ["animals"],
    "title": "Çirkin Ördek Yavrusu",
    "origin": "andersen",
    "byline": "Andersen",
@@ -598,7 +596,6 @@
   {
    "id": "6E08BA55-B984-5273-8EE9-A8DB72FA8A81",
    "slug": "tavsan-ile-kaplumbaga",
-   "storyInterestIDs": ["animals"],
    "title": "Tavşan ile Kaplumbağa",
    "origin": "aesop",
    "byline": "Ezop",
@@ -631,7 +628,6 @@
   {
    "id": "66C7399E-C630-5663-849B-806999C1B9EB",
    "slug": "kadife-tavsan",
-   "storyInterestIDs": ["animals"],
    "title": "Kadife Tavşan",
    "origin": "modern",
    "byline": "M. Williams",
@@ -771,6 +767,326 @@
      "\"Yol uzun,\" demiş Anka. \"Kırk testi su, kırk somun ekmek hazırla. 'Ak' dersem su, 'kara' dersem ekmek ver.\" Şehzade azığı hazırlamış, kuşun sırtına binmiş.\n\nAnka kanatlarını açmış, yukarı, hep yukarı uçmuş. Şehzade her seslenişte ona su ya da ekmek vermiş. Yeryüzüne az kala ekmek bitmiş. Şehzade cebindeki son bir avuç kuru üzümü uzatmış. \"Yetti bana,\" demiş Anka. \"Paylaşılan lokma bereketli olur.\"",
      "Bir kanat çırpışında yeryüzüne çıkmışlar. Anka şehzadeyi elma ağacının dibine indirmiş, ona bir tüyünü vermiş. \"Başın sıkışırsa bu tüyü rüzgâra bırak, gelirim,\" demiş ve göğe uçup gitmiş.\n\nŞehzade saraya girince ağabeyleri yerlerinden fırlamış. Utançtan başlarını önlerine eğmişler. \"Bizi affet,\" demişler.",
      "Küçük şehzade ağabeylerine sarılmış. \"Kardeş kardeşe kırgın kalmaz,\" demiş. Kurtardığı kızlar da evlerine, analarına babalarına kavuşmuş.\n\nO yıl elma ağacı bol bol meyve vermiş, kimse elmalara dokunmamış. Padişah bahçede kırk gün kırk gece şenlik yaptırmış. Onlar ermiş muradına, biz çıkalım kerevetine."
+    ]
+   },
+   "classic": null,
+   "seriesID": null,
+   "episode": null
+  },
+  {
+   "id": "EA23EFD5-4391-5068-BD96-FBCD2BF1EA2F",
+   "slug": "altin-sacli-kiz-ve-uc-ayi",
+   "title": "Altın Saçlı Kız ve Üç Ayı",
+   "origin": "modern",
+   "byline": "İngiliz halk masalı",
+   "ageMin": 3,
+   "ageMax": 7,
+   "minutes": 5,
+   "summary": "Ormandaki küçük evde her şeyden üç tane varmış.",
+   "shelves": [
+    "klasikler"
+   ],
+   "cover": "classic-altin-sacli-kiz-ve-uc-ayi",
+   "coverFocus": {
+    "x": 0.5,
+    "y": 0.4
+   },
+   "coverCredit": "Kapak görseli hazırlanıyor.",
+   "attribution": "Flora Annie Steel, English Fairy Tales (1918), Gutenberg 17034.",
+   "soft": {
+    "pages": [
+     "Ormanda üç ayı yaşarmış. Birinin kâsesi büyük, birininki orta boy, en küçüğününkiyse kuş yuvası kadar ufakmış. Bir sabah lapaları sıcakken yürüyüşe çıkmışlar. “Dönünceye kadar soğur,” demiş en küçük ayı. Az sonra evin önünden Altın Saçlı Kız geçmiş. Kapıyı çalmış. Kapı aralanınca içeri bakmış.",
+     "Önce büyük kâseden bir kaşık almış. Çok sıcakmış. Orta boy kâsedeki lapa çok soğukmuş. Küçük kâsedeki tam ağzına göreymiş. Kız, küçücük sandalyeye oturup lapayı bitirmiş. Derken sandalye çat diye kırılmış. Kız üst kata çıkmış. En küçük yatağa yatınca da gözleri kapanmış.",
+     "Ayılar dönmüş. Büyük ayı kaşığının yer değiştirdiğini görmüş. Orta boy ayı da kendi kaşığına bakmış. Küçük ayı, “Benim kâsem boş!” demiş. Sonra kırık sandalyeyi bulmuşlar. Üçü sessizce yukarı çıkınca küçük ayı, yatağında uyuyan kızı görmüş. Altın Saçlı Kız gözlerini açıp doğrulmuş.",
+     "“Kapıyı çaldım ama kimseyi beklemeden girdim,” demiş kız. “Lapayı ben yedim. Sandalyen için de üzgünüm.” Küçük ayı sandalyenin bacağını göstermiş. Ertesi gün kız, tamir için bir parça tahta getirmiş. Bu kez kapıyı çalıp beklemiş. Küçük ayı kapıyı açmış. Masada dördüncü bir kâse varmış."
+    ]
+   },
+   "classic": null,
+   "seriesID": null,
+   "episode": null
+  },
+  {
+   "id": "59A5D5E6-7EE4-5654-A892-0503D077675E",
+   "slug": "aslan-ile-fare",
+   "title": "Aslan ile Fare",
+   "origin": "aesop",
+   "byline": "Ezop",
+   "ageMin": 3,
+   "ageMax": 7,
+   "minutes": 3,
+   "summary": "Küçük bir fare, koca bir aslanın yardımına koşar.",
+   "shelves": [
+    "fabllar",
+    "hayvanlar"
+   ],
+   "cover": "classic-aslan-ile-fare",
+   "coverFocus": {
+    "x": 0.5,
+    "y": 0.4
+   },
+   "coverCredit": "Kapak görseli hazırlanıyor.",
+   "attribution": "Ezop, Joseph Jacobs derlemesi, Gutenberg 28.",
+   "soft": {
+    "pages": [
+     "Aslan bir ağacın altında uyurken fare dalgınlıkla onun patisine basmış. Aslan gözlerini açıp fareyi durdurmuş. “Geçebilir miyim?” demiş fare. “Belki bir gün ben de sana yardım ederim.” Aslan, küçücük farenin bunu nasıl yapacağını merak etmiş ama patisini kaldırmış.",
+     "Bir sabah aslan yerdeki eski bir ağa takılmış. Çekiştirdikçe ipler sıkışmış. Fare, aslanın sesini duyup yanına gelmiş. Düğüme yakın bir ipi dişleriyle kemirmiş. Ardından bir ip daha kopmuş. Aslan başını eğince ağ omzundan kaymış.",
+     "Aslan ayağa kalkıp patisini farenin yanına koymuş. Bu defa fare patinin üstüne kendi isteğiyle çıkmış. Birlikte ağacın gölgesine yürümüşler. Fare orada aslanın yelesine yapışmış kuru bir yaprak bulmuş. Onu da alıp yuvasına götürmüş."
+    ]
+   },
+   "classic": null,
+   "seriesID": null,
+   "episode": null
+  },
+  {
+   "id": "9150468C-E432-567F-AC7D-684FC6B499E5",
+   "slug": "bezelye-tanesi-ve-prenses",
+   "title": "Bezelye Tanesi ve Prenses",
+   "origin": "andersen",
+   "byline": "Andersen",
+   "ageMin": 4,
+   "ageMax": 8,
+   "minutes": 5,
+   "summary": "Yağmurlu bir gecede küçücük bir bezelye, kocaman bir yatağın altında kalır.",
+   "shelves": [
+    "klasikler"
+   ],
+   "cover": "classic-bezelye-tanesi-ve-prenses",
+   "coverFocus": {
+    "x": 0.5,
+    "y": 0.4
+   },
+   "coverCredit": "Kapak görseli hazırlanıyor.",
+   "attribution": "Hans Christian Andersen, Fairy Tales of Hans Christian Andersen, Gutenberg 27200.",
+   "soft": {
+    "pages": [
+     "Yağmurun taş duvarlara vurduğu bir akşam, sarayın kapısı çalınmış. Kapının önündeki genç kızın saçlarından ve paltosundan su damlıyormuş. “Yolumu kaybettim,” demiş. “Bir gece burada kalabilir miyim?” Kraliçe kapıyı açmış, kızın paltosunu sobanın yanına asmış. Sonra ona sıcak bir tas çorba vermiş.",
+     "Sarayda o gün bezelye ayıklanmış. Kraliçenin cebinde tek bir bezelye kalmış. Misafirin odasında yatağı hazırlarken bezelyeyi en alta koymuş. Üstüne bir döşek, onun üstüne bir döşek daha sermiş. En sonunda yatak öyle yükselmiş ki kenarına küçük bir merdiven dayamak gerekmiş.",
+     "Sabah kraliçe misafire nasıl uyuduğunu sormuş. “Battaniye sıcacıktı,” demiş genç kız. “Ama yatağın bir yerinde küçücük, sert bir şey vardı.” Birlikte döşekleri birer birer kaldırmışlar. Bezelye yuvarlanıp kızın avucuna düşmüş. İkisi de bunca döşeğin altında tek bezelyenin fark edilmesine gülmüş.",
+     "Güneş çıkınca genç kız, paltosunu giyip yola hazırlanmış. Gitmeden önce bezelyeyi sarayın bahçesine ekmiş. İlkbaharda orada ince bir filiz belirmiş. Sarayın bahçıvanı boyu uzadıkça yanına bir çubuk dikmiş. Yazın ilk bezelyeler toplanınca kraliçe, misafire bir avuç göndermiş. Bu kez yanına yumuşacık bir yastık koymuş."
+    ]
+   },
+   "classic": null,
+   "seriesID": null,
+   "episode": null
+  },
+  {
+   "id": "950FCFAD-FD05-50EA-902E-51071DF1181A",
+   "slug": "bulbul",
+   "title": "Bülbül",
+   "origin": "andersen",
+   "byline": "Andersen",
+   "ageMin": 4,
+   "ageMax": 8,
+   "minutes": 4,
+   "summary": "Saraydaki en güzel şarkı, bahçeden gelen küçük bir kuşa aitmiş.",
+   "shelves": [
+    "klasikler"
+   ],
+   "cover": "classic-bulbul",
+   "coverFocus": {
+    "x": 0.5,
+    "y": 0.4
+   },
+   "coverCredit": "Kapak görseli hazırlanıyor.",
+   "attribution": "Hans Christian Andersen, Fairy Tales of Hans Christian Andersen, Gutenberg 27200.",
+   "soft": {
+    "pages": [
+     "Bir imparatorun sarayında ince porselen fincanlar ve gümüş çanlar varmış. Ama bahçenin en güzel sesi çanlardan gelmezmiş. Akşamları bir bülbül dut ağacına konar, dalların arasından şarkı söylermiş. Bahçıvan işini bitirince bir süre ağacın altında oturur, eve öyle dönermiş.",
+     "İmparator bir gün bu sesi duyup bülbülü saraya çağırmış. Kuş, açık pencerenin önüne konup şarkısını söylemiş. Bir süre sonra saraya kurmalı bir kuş gelmiş. Altın kanatlı oyuncak hep aynı ezgiyi çalıyormuş. Herkes onu tekrar tekrar kurarken bülbül pencereden çıkıp dut ağacına dönmüş.",
+     "Bir gece kurmalı kuşun yayı durmuş. İmparator uyuyamamış, bahçe de rüzgârsız kalınca odası sessizleşmiş. Derken pencerenin önünden tanıdık bir ses gelmiş. Bülbül, imparatorun başucuna yakın dala konmuş. İmparator gözlerini kapatmış ve kuş şarkısını bitirene dek sessizce dinlemiş.",
+     "Sabah imparator, “Sana sarayda bir yer ayıralım mı?” diye sormuş. Bülbül kanadını açıp ağacını göstermiş. O günden sonra imparator bahçeye bir bank koydurmuş. Akşamları pencereyi açmak yerine oraya oturmuş. Bazen bülbül gelmiş, bazen yalnızca yapraklar hışırdamış. İmparator ikisini de dinlemiş."
+    ]
+   },
+   "classic": null,
+   "seriesID": null,
+   "episode": null
+  },
+  {
+   "id": "04B2F6CE-2279-5346-AE0E-7DA5A59598E2",
+   "slug": "cizmeli-kedi",
+   "title": "Çizmeli Kedi",
+   "origin": "perrault",
+   "byline": "Perrault",
+   "ageMin": 5,
+   "ageMax": 8,
+   "minutes": 5,
+   "summary": "Bir kedi, bir çift çizme ve değirmenin ardında başlayan bir macera.",
+   "shelves": [
+    "klasikler"
+   ],
+   "cover": "classic-cizmeli-kedi",
+   "coverFocus": {
+    "x": 0.5,
+    "y": 0.4
+   },
+   "coverCredit": "Kapak görseli hazırlanıyor.",
+   "attribution": "Charles Perrault, The Fairy Tales of Charles Perrault (1922), Gutenberg 29021.",
+   "soft": {
+    "pages": [
+     "Değirmencinin küçük oğlu, bir sabah elinde boş bir çuvalla değirmenin önünde oturuyormuş. Yanındaki kedi, çuvalı patisiyle yoklamış. “Bana bunu verir misin? Bir de çamurda yürüyebileceğim iki çizme gerek.” Oğlan şaşırmış ama kedinin isteğini yerine getirmiş. Çizmeler öyle büyükmüş ki kedi yürürken çatıdaki serçeler bile dönüp bakmış.",
+     "Kedi, çuvalına bahçeden topladığı armutları doldurmuş. Saraya gidip meyveleri krala sunmuş. “Bunlar değirmencinin oğlundan,” demiş. Kral armutları mutfaktakilerle paylaşmış. “Derenin kıyısından geçeceğim,” diye cevap vermiş. “Arkadaşına teşekkür etmek isterim.” Kedi bahçeden koşarak dönmüş, her adımda çizmesinden bir damla su sıçramış.",
+     "Derenin ilerisinde bir şato varmış. Şatonun sahibi, kendini türlü hayvanlara dönüştürebilen bir devmiş. Kedi kapıyı çalıp onunla tanışmış. Dev bir aslana dönüşünce kedi irkilmiş. Sonra, “Peki küçücük bir fare olabilir misin?” diye sormuş. Dev fareye dönüşür dönüşmez kedi çuvalını önüne tutmuş. Fare, çuvalın öbür yanından sıvışıp bahçeye kaçmış.",
+     "Kral dereye vardığında kedi, değirmencinin oğluyla birlikte onu karşılamış. Üçü şatonun önündeki dut ağacının altında oturmuş. Dev de eski boyuna dönüp kapıya çıkmış. Kedi, “İstersen sen de gel,” diyerek ona bir armut uzatmış. O günden sonra değirmencinin oğlu değirmeninde ekmek yapmış, kedi de yağmur yağdığında çizmelerini giyip ona armut toplamış."
+    ]
+   },
+   "classic": null,
+   "seriesID": null,
+   "episode": null
+  },
+  {
+   "id": "1CC1BA70-E277-5B5C-93D5-91EE54AF80D9",
+   "slug": "jack-ve-sihirli-fasulye",
+   "title": "Jack ve Sihirli Fasulye",
+   "origin": "modern",
+   "byline": "İngiliz halk masalı",
+   "ageMin": 4,
+   "ageMax": 8,
+   "minutes": 5,
+   "summary": "Jack, bahçesinden gökyüzüne uzanan bir dala tırmanır.",
+   "shelves": [
+    "klasikler"
+   ],
+   "cover": "classic-jack-ve-sihirli-fasulye",
+   "coverFocus": {
+    "x": 0.5,
+    "y": 0.4
+   },
+   "coverCredit": "Kapak görseli hazırlanıyor.",
+   "attribution": "Joseph Jacobs, English Fairy Tales, Gutenberg 7439.",
+   "soft": {
+    "pages": [
+     "Jack ile annesinin bahçesinde boş bir tarh varmış. Jack bir gün pazarda, elindeki süt testisini bir avuç fasulyeyle değiştirmiş. Annesi fasulyeleri görünce, “Bari şu boş tarha ekelim,” demiş. Gece yağmur yağmış. Sabah Jack pencereyi açınca önünde, yaprakları bulutlara değen bir fasulye dalı görmüş.",
+     "Jack dala tırmanmış. Bulutların üstünde geniş kapılı bir ev varmış. Pencereden ince bir müzik sesi geliyormuş. İçeride küçük bir arp duruyormuş. Tellerine kimse dokunmadığı halde çalan arp, Jack’i görünce susmuş. “Buraya nereden geldin?” diye sormuş. Jack, yaprakların arasındaki bahçesini göstermiş.",
+     "Tam o sırada evin sahibi dev dönmüş. Ayak sesleri döşemeyi sarsınca Jack perde arkasına saklanmış. Dev elindeki sepeti masaya bırakmış. Sepette bir tavuk oturuyormuş. Arp, Jack’in saklandığı yeri gösterip “Bir misafirimiz var,” demiş. Jack perdeden çıkıp selam vermiş. Dev de tavuğun altından çıkan altın yumurtayı ona uzatmış.",
+     "Jack yumurtayı almış, karşılığında cebindeki son fasulyeyi deve vermiş. “Bunun yaprakları çok büyür. Tavuğuna gölge olur,” demiş. Sonra aşağı inip annesine bulutların üstündeki evi anlatmış. Yaz gelince dalın dibinde çiçekler açmış. Jack rüzgârlı akşamlarda pencereyi açık bırakır, yukarıdan arp sesi gelip gelmediğini dinlermiş."
+    ]
+   },
+   "classic": null,
+   "seriesID": null,
+   "episode": null
+  },
+  {
+   "id": "2A878A83-B4DE-5966-BFC4-7754E13E5F85",
+   "slug": "parmak-kiz",
+   "title": "Parmak Kız",
+   "origin": "andersen",
+   "byline": "Andersen",
+   "ageMin": 4,
+   "ageMax": 8,
+   "minutes": 5,
+   "summary": "Bir çiçeğin içinde doğan küçük kız, kendine bir yuva arar.",
+   "shelves": [
+    "klasikler"
+   ],
+   "cover": "classic-parmak-kiz",
+   "coverFocus": {
+    "x": 0.5,
+    "y": 0.4
+   },
+   "coverCredit": "Kapak görseli hazırlanıyor.",
+   "attribution": "Hans Christian Andersen, Fairy Tales of Hans Christian Andersen, Gutenberg 27200.",
+   "soft": {
+    "pages": [
+     "Bir kadının pencere önünde bir çiçek açmış. Yaprakların arasında başparmağından küçük bir kız oturuyormuş. Kadın ona ceviz kabuğundan bir yatak yapmış. Parmak Kız gündüzleri bir lale yaprağını tekne gibi kullanır, su dolu tabağın içinde gezermiş. Bir sabah rüzgâr pencereyi açmış ve küçük tekne dereye kadar uçmuş.",
+     "Derede yaşayan balıklar, yaprağın iki yanına dizilip onu kıyıya itmişler. Parmak Kız yazı otların arasında geçirmiş. Hava soğuyunca bir tarla faresi onu yuvasına almış. Parmak Kız orada, kanadı incinmiş bir kırlangıç bulmuş. Her gün ona birkaç damla su getirmiş. Kırlangıç bahara doğru kanadını yeniden açabilmiş.",
+     "“Ben sıcak ülkelere gidiyorum,” demiş kırlangıç. “Yolun bir kısmını beraber uçalım mı?” Parmak Kız kuşun sırtına çıkmış. Aşağıda evler küçülmüş, dereler ince mavi ipliklere benzemiş. Kırlangıç onu beyaz çiçeklerle dolu bir bahçeye indirmiş. Çiçeklerden birinin içinde onun boyunda bir çocuk oturuyormuş.",
+     "Çocuk, “Boş çiçekler var, dilediğini seçebilirsin,” demiş. Parmak Kız pencere önündeki ilk çiçeğini hatırlatan bir lale seçmiş. Kırlangıç yola çıkmadan önce pencere kenarındaki kadına haber götürmeyi kabul etmiş. O akşam Parmak Kız lalenin içinden gökyüzünü seyretmiş. Bir çiçeğin yaprakları yine ona ev olmuş."
+    ]
+   },
+   "classic": null,
+   "seriesID": null,
+   "episode": null
+  },
+  {
+   "id": "2E9F625B-64A6-5230-803F-D57409D3D010",
+   "slug": "sehir-faresi-ile-tarla-faresi",
+   "title": "Şehir Faresi ile Tarla Faresi",
+   "origin": "aesop",
+   "byline": "Ezop",
+   "ageMin": 3,
+   "ageMax": 7,
+   "minutes": 3,
+   "summary": "İki arkadaş birbirlerinin evini ve sofrasını görür.",
+   "shelves": [
+    "fabllar",
+    "hayvanlar"
+   ],
+   "cover": "classic-sehir-faresi-ile-tarla-faresi",
+   "coverFocus": {
+    "x": 0.5,
+    "y": 0.4
+   },
+   "coverCredit": "Kapak görseli hazırlanıyor.",
+   "attribution": "Ezop, Joseph Jacobs derlemesi, Gutenberg 28.",
+   "soft": {
+    "pages": [
+     "Tarla faresi, şehirde yaşayan arkadaşını yemeğe çağırmış. Önüne buğday taneleri ve birkaç böğürtlen koymuş. Şehir faresi hepsinden tatmış. “Bir de bizim mutfağı gör,” demiş. İkisi, akşam olunca taş sokaklardan geçip büyük bir evin kilerine girmiş.",
+     "Kilerde ekmek kırıntıları, kuru üzümler ve bir parça peynir varmış. Tarla faresi tam bir üzüm alacakken kapı gıcırdamış. İki fare dolabın arkasına saklanmış. Ortalık yatışınca sofraya dönmüşler. Bu kez merdivende ayak sesleri duyulunca üzümü bırakıp tekrar saklanmışlar.",
+     "Tarla faresi eve dönmeye karar vermiş. Arkadaşı ona yol için iki kuru üzüm vermiş. Ertesi sabah şehir faresi tarlaya gelince minderin üstünde onun için ayrılmış bir yer bulmuş. İki dost buğdayla üzümleri bölüşmüş. Önlerinden yalnızca rüzgâr geçmiş."
+    ]
+   },
+   "classic": null,
+   "seriesID": null,
+   "episode": null
+  },
+  {
+   "id": "56062F8C-6E1A-5255-B3AB-73F2791740B6",
+   "slug": "tilki-ile-karga",
+   "title": "Tilki ile Karga",
+   "origin": "aesop",
+   "byline": "Ezop",
+   "ageMin": 3,
+   "ageMax": 7,
+   "minutes": 3,
+   "summary": "Karga, tilkinin güzel sözler söylemesine neden olan şeyi fark eder.",
+   "shelves": [
+    "fabllar",
+    "hayvanlar"
+   ],
+   "cover": "classic-tilki-ile-karga",
+   "coverFocus": {
+    "x": 0.5,
+    "y": 0.4
+   },
+   "coverCredit": "Kapak görseli hazırlanıyor.",
+   "attribution": "Ezop, Joseph Jacobs derlemesi, Gutenberg 28.",
+   "soft": {
+    "pages": [
+     "Karga bir ceviz ağacının dalına konmuş. Gagasında küçük bir parça peynir varmış. Yoldan geçen tilki durup yukarı bakmış. Karnı acıkmış, ayaklarının dibindeyse bir tek kuru yaprak varmış. “Ne güzel tüylerin var,” demiş. “Sesin de böylesine güzel mi?”",
+     "Karga çok sevindiği için şarkı söylemeye karar vermiş. Gagasını açar açmaz peynir yere düşmüş. Tilki peyniri kapmış. Karga aşağıya bakınca tilkinin bütün bu zaman boyunca gözünü peynirden ayırmadığını anlamış. “Şarkımı duymak için durmamışsın,” demiş.",
+     "Ertesi gün karga ağaca bir parça ekmek getirmiş. Tilki yine aynı daldan seslenmiş. Karga önce ekmeği dal ile gövde arasına sıkıştırmış. Sonra istediği kadar şarkı söylemiş. Tilki bir süre oturup dinlemiş. Bu kez karga, şarkısı bitince bir lokmayı kendi isteğiyle ona uzatmış."
+    ]
+   },
+   "classic": null,
+   "seriesID": null,
+   "episode": null
+  },
+  {
+   "id": "A1E73F92-4A4D-5455-B26E-144669CC2DC6",
+   "slug": "uc-kucuk-domuz",
+   "title": "Üç Küçük Domuz",
+   "origin": "modern",
+   "byline": "İngiliz halk masalı",
+   "ageMin": 4,
+   "ageMax": 8,
+   "minutes": 5,
+   "summary": "Üç kardeş kendilerine ev yapınca bir kurt kapılarına gelir.",
+   "shelves": [
+    "klasikler"
+   ],
+   "cover": "classic-uc-kucuk-domuz",
+   "coverFocus": {
+    "x": 0.5,
+    "y": 0.4
+   },
+   "coverCredit": "Kapak görseli hazırlanıyor.",
+   "attribution": "Joseph Jacobs, English Fairy Tales, Gutenberg 7439.",
+   "soft": {
+    "pages": [
+     "Üç küçük domuz, çayıra komşu üç ev yapmaya karar vermiş. İlki samanları çatıp akşam olmadan evine girmiş. İkincisi çalıları birbirine bağlamış. Üçüncüsü taşların yanına tuğla dizmiş. Kardeşleri oyuna çağırınca bir sıra daha tuğla koymuş. Sonra kapısını asıp onlarla gün batana kadar oynamış.",
+     "Ertesi gün bir kurt, saman evin kapısına gelmiş. “Aç kapıyı!” demiş. İçeriden ses çıkmayınca koca bir nefes alıp üflemiş. Samanlar çayırın her yanına dağılmış. Küçük domuz arka taraftan çıkıp çalı eve koşmuş. İki kardeş kapıyı kapatıp yan yana durmuş.",
+     "Kurt çalı eve de üflemiş. Çalılar birbirinden ayrılıp yere serilmiş. İki kardeş yokuştaki tuğla eve koşmuş. Üçüncü kardeş kapıyı açmış, içeri girenlerin üstündeki yaprakları silkelemiş. Ardından üçü de pencereden bakmış. Kurt başlamış üflemeye. Üflemiş, üflemiş. Tuğlalardan biri bile yerinden oynamamış.",
+     "Kurt sonunda yokuş aşağı yürüyüp gitmiş. Üç küçük domuz, ertesi gün çayırdan samanları ve çalıları toplamış. Samanlardan yumuşak minderler, çalılardan bir bahçe çiti yapmışlar. Akşam üç minder de tuğla evin penceresinin önündeymiş. Yağmur başlayınca kardeşler pencereyi aralayıp çatıya düşen damlaları dinlemişler."
     ]
    },
    "classic": null,
@@ -2344,8 +2660,14 @@
   }
  ],
  "pendingCovers": [
+  "classic-altin-sacli-kiz-ve-uc-ayi",
+  "classic-aslan-ile-fare",
+  "classic-bezelye-tanesi-ve-prenses",
   "classic-billur-kosk",
+  "classic-bulbul",
+  "classic-cizmeli-kedi",
   "classic-dede-korkut-bamsi-beyrek",
+  "classic-jack-ve-sihirli-fasulye",
   "classic-karagoz-ile-hacivat",
   "classic-kelile-ve-dimne",
   "classic-keloglan",
@@ -2354,6 +2676,10 @@
   "classic-orijinal-uyku-perisi-lila",
   "classic-orijinal-yildiz-tozu-battaniyesi",
   "classic-ormandaki-ev",
+  "classic-parmak-kiz",
+  "classic-sehir-faresi-ile-tarla-faresi",
+  "classic-tilki-ile-karga",
+  "classic-uc-kucuk-domuz",
   "classic-uc-turunclar"
  ],
  "featuredID": "115AA01D-9CD3-5605-A3C7-765D17B4474C"
