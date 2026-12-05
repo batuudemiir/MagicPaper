@@ -230,6 +230,15 @@ Bu dosya, MagicPaper Kids demo canvas'ının hafızası. Kaynak koddaki CLAUDE.m
 
 ## Değişiklik günlüğü
 
+### 2026-12-05 · main, commit bu kayıtla · Teaser sürüm 2: animasyon
+
+- Ne değişti: `docs/marka/TEASER_BU_AKSAMIN_KAHRAMANI.md` fotoğraf gerçekçi kareler ve görselden-videoya araçları yerine resimli kitap animasyonuna çevrildi (Batuhan: "çok yapay zeka gibi durur"). Hareket kodla yapılan katmanlı kesme animasyonu (Remotion): nefes, salınım, göz kırpma, ışık, paralaks, kâğıt kenarı geçişi. Hareket dili kuralları eklendi.
+- Var olan onaylı çizimler katman olarak kullanılıyor: beş arkadaşın mod çizimlerinden dördü, ana sayfanın gece sahnesi, uyuyan Ragi. Yeni üretilecek görsel 11'den 8'e indi: oda, Elif'in dört hâli tek levhada, el ve telefon, dört boş masal sayfası, kâğıt zemin. Masal satırı Tarçın'ın macera çizimine uyacak şekilde "patikadaki izi takip etti" oldu.
+- Referanslar: `video/teaser-kahraman/_referans/cocuk-stil.png` (boy karşılaştırmasındaki çocuk, Elif'in çizim kaynağı) ve `stil-tarcin.png` (çizim dili). Bu klasör depo dışında.
+- Bilerek değişmeyen: kurgunun dokuz sahnesi, süreler, ekran kayıtları, müzik ve efekt tarifleri. Masal sayfasında çocuk yok kuralı korunuyor.
+- Test: belge işi, test çalıştırılmadı. Görseller henüz üretilmedi.
+- Dosyalar: `docs/marka/TEASER_BU_AKSAMIN_KAHRAMANI.md`, bu kayıt.
+
 ### 2026-12-05 · main, commit bu kayıtla · Sosyal medya teaser kurgusu ve görsel paketi
 
 - Ne değişti: `docs/marka/TEASER_BU_AKSAMIN_KAHRAMANI.md` eklendi. 30 sn dikey teaser "Bu akşamın kahramanı" dokuz sahne halinde kurgulandı (kanca, uygulama ekranı, masal sayfası, çocuğun adını duyduğu an, üç mod, son kart), 15 sn kısa kesim, kapak karesi ve üç alternatif kanca yazıldı. Üretim paketi: 6 fotoğraf karesi (kurgusal çocuk Elif, tutarlılık için referans kare), 4 boyalı masal sayfası (Tarçın, Yıldız, Simit, Böğürtlen; karakter kartları referans), kâğıt zemin, her hareketli kare için görselden-videoya promptu, müzik ve foley tarifi, ekran kaydı listesi.
