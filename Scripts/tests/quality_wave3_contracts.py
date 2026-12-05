@@ -20,6 +20,14 @@ class Wave3(unittest.TestCase):
         self.assertIn('LazyHStack',s)
     def test_original_cover_cache_bounded(self):
         s=source('MagicPaper/Screens/Gunluk/Model/OriginalTales.swift')
-        self.assertIn('totalCostLimit',s)
-        self.assertIn('cost:',s)
+        if 'static func image(named' in s:
+            self.assertIn('totalCostLimit',s)
+            self.assertIn('cost:',s)
+        else:
+            loader=source('MagicPaper/Screens/StoryReader/ReaderImageLoader.swift')
+            branch=loader.split('if fileName.hasPrefix(OriginalCovers.prefix)')[1].split('// Explicit namespace')[0]
+            self.assertIn('store(thumbnail, key: key)',branch)
+            self.assertIn('cache.totalCostLimit',loader)
+            self.assertIn('cost: cg.bytesPerRow * cg.height',loader)
+            self.assertIn('ReaderImageLoader.shared.image(named: asset',source('MagicPaper/Screens/Gunluk/GunlukComponents.swift'))
 if __name__=='__main__': unittest.main()
