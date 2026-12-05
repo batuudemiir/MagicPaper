@@ -504,9 +504,7 @@ final class OfflineStoryService {
                  contentSource: ContentSourceMetadata, language: StoryLanguage) {
         #if DEBUG
         if ProcessInfo.processInfo.arguments.contains("-MP_EnglishStoryPilot"),
-           context.preferredStoryLanguageTag.map({
-               Locale(identifier: $0).language.languageCode?.identifier == StoryLanguage.english.rawValue
-           }) ?? true,
+           context.requestedLanguage == .english,
            (5...6).contains(context.age), context.mode == .adventure,
            context.companionID == EnglishStoryPilot.companionID.rawValue,
            context.storyIdeaID == nil, context.subOption == nil,
@@ -518,8 +516,7 @@ final class OfflineStoryService {
             return (draft, draft.seed, catalog.version, resolved.contentSource, .english)
         }
         #endif
-        if let tag = context.preferredStoryLanguageTag,
-           Locale(identifier: tag).language.languageCode?.identifier != StoryLanguage.turkish.rawValue {
+        if context.requestedLanguage != .turkish {
             throw Failure.unsupportedStoryLanguage
         }
         let result = try compose(

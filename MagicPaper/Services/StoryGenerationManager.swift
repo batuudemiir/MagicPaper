@@ -305,7 +305,7 @@ extension StoryGenerationManager {
         // Beş arkadaş pilotu (B4, K-B): P56 yalnız isteğin tamamını taşıyabildiğinde
         // yazar; taşıyamazsa ya da yazamazsa aynı bağlamla eski yol yazar.
         lastRuntimeDecision = nil
-        if let mode {
+        if let mode, context.requestedLanguage == .turkish {
             var decision = await runtime.decide(StoryRuntimeRequest(
                 age: profile.age, mode: mode, companionID: companionID, family: family,
                 topicID: subOption, occasion: occasion?.kind.rawValue, safety: service.currentSafety))

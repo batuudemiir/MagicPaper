@@ -37,6 +37,14 @@ struct StoryContext: Equatable {
     /// The special day this story is written for (E6), nil for every other.
     var occasion: OccasionRequest? = nil
     var preferredStoryLanguageTag: String? = nil
+
+    /// A missing preference preserves the Turkish default; an unknown explicit
+    /// language is not a license to silently compose a Turkish story.
+    var requestedLanguage: StoryLanguage? {
+        guard let tag = preferredStoryLanguageTag else { return .turkish }
+        guard let code = Locale(identifier: tag).language.languageCode?.identifier else { return nil }
+        return StoryLanguage(rawValue: code)
+    }
 }
 
 /// A context never prints what it holds: `"\(context)"` in a log line would

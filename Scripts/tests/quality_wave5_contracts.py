@@ -44,4 +44,12 @@ class Wave5(unittest.TestCase):
         self.assertIn('setLocalizedDateFormatFromTemplate("MMMMd")',read('MagicPaper/Screens/Badges/MPBadgeMemories.swift'))
         self.assertIn('earnedLine($0, locale: interfaceLocale)',read('MagicPaper/Screens/Badges/BadgesView.swift'))
         self.assertIn('goodNight(story.childName, locale: interfaceLocale)',read('MagicPaper/Screens/StoryReader/StoryEndingLeaf.swift'))
+    def test_story_language_checked_before_routing(self):
+        manager=read('MagicPaper/Services/StoryGenerationManager.swift')
+        self.assertIn('if let mode, context.requestedLanguage == .turkish {',manager)
+        service=read('MagicPaper/StoryEngineBridge/OfflineStoryService.swift')
+        self.assertIn('context.requestedLanguage == .english,',service)
+        self.assertIn('if context.requestedLanguage != .turkish',service)
+        context=read('MagicPaper/StoryEngineBridge/StoryContextBuilder.swift')
+        self.assertIn('guard let tag = preferredStoryLanguageTag else { return .turkish }',context)
 if __name__=='__main__': unittest.main()

@@ -66,6 +66,24 @@ final class P56CompositionPathTests: XCTestCase {
         XCTAssertEqual(manager.lastRuntimeDecision, StoryRuntimeDecision(route: .p56(reference), reason: nil))
     }
 
+    func testNonTurkishRequestCannotSaveATurkishP56Story() async throws {
+        for tag in ["en-US", "en-GB", "fr-FR"] {
+            let manager = manager(enabled: true)
+            var child = profile
+            child.preferredStoryLanguageTag = tag
+            do {
+                _ = try await manager.createStory(for: child, mode: .learning,
+                                                  storyIdeaID: nil, companionID: fox, seed: "42")
+                XCTFail("Unsupported request must not produce a Turkish book: \(tag)")
+            } catch OfflineStoryService.Failure.unsupportedStoryLanguage {
+                XCTAssertTrue(manager.stories.isEmpty)
+                XCTAssertNil(manager.lastRuntimeDecision)
+            } catch {
+                XCTFail("Unexpected error: \(error)")
+            }
+        }
+    }
+
     func testWriterUsesRealChildForCompose() async throws {
         var seen: P56Request?
         let writer = P56StoryWriter(compose: { request, package in
