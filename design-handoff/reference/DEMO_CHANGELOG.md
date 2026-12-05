@@ -230,6 +230,12 @@ Bu dosya, MagicPaper Kids demo canvas'ının hafızası. Kaynak koddaki CLAUDE.m
 
 ## Değişiklik günlüğü
 
+### 2026-12-05 · main, commit bu kayıtla · Masallar paket entegrasyonu
+
+- Uygulama hedefinin paket kataloğunu Masallar ekranı ve okuyucu üzerinden kullandığı doğrulandı. Yedi yeni masal Dünya klasikleri, üçü Fabllar rafında.
+- Yeni başlıkların paket kataloğunda ve doğru rafta bulunduğunu kontrol eden regresyon testi eklendi.
+- Test dosyasının Swift sözdizimi ve paket kaynak JSON sayı kontrolü geçti.
+
 ### 2026-12-05 · main · Hazır masalı yeniden açma
 
 - Hazırlık ekranı kapanmadan önce kaydedilen masal, uygulama tekrar açıldığında ilgili çocuğun ana sayfasında gösteriliyor. Masal açıldığında veya Sonra oku seçildiğinde işaret kaldırılıyor.

@@ -266,6 +266,25 @@ final class ClassicsCatalogTests: XCTestCase {
         XCTAssertTrue(problems.contains { $0.hasPrefix("katalogda olmayan id") })
     }
 
+    func testExpandedClassicsAreDiscoverableInBundledCatalog() {
+        let catalog = ClassicsCatalog.load(from: Bundle(for: ClassicProgressStore.self))
+        let newTitlesByShelf: [(ClassicShelf, Set<String>)] = [
+            (.klasikler, [
+                "cizmeli-kedi", "uc-kucuk-domuz", "jack-ve-sihirli-fasulye",
+                "altin-sacli-kiz-ve-uc-ayi", "parmak-kiz", "bezelye-tanesi-ve-prenses", "bulbul"
+            ]),
+            (.fabllar, ["aslan-ile-fare", "sehir-faresi-ile-tarla-faresi", "tilki-ile-karga"])
+        ]
+
+        for (shelf, expectedSlugs) in newTitlesByShelf {
+            let readableSlugs = catalog.items(in: shelf).compactMap { item -> String? in
+                guard case .tale(let tale) = item, !tale.soft.pages.isEmpty else { return nil }
+                return tale.slug
+            }
+            XCTAssertTrue(expectedSlugs.isSubset(of: Set(readableSlugs)), shelf.title)
+        }
+    }
+
     /// Pakete giren gerçek katalog: her kapak asset catalog'da, her masalın
     /// kaynak bilgisi ve sayfaları var.
     func testBundledCatalogIsValid() {
