@@ -62,6 +62,7 @@ enum MPParentRoute: Identifiable, Hashable {
     case profileHub(UUID)        // Çocuk profil sayfası (Faz 7; önceden sheet)
     case specialDays(UUID)       // E6 · Özel günler, profil sayfasından
     case safety                  // 31 · Masal güvenliği (14 Kasım 2026'ya kadar sekme)
+    case account
     case settings                // 32 · Ayarlar (14 Kasım 2026'ya kadar sekme)
 
     var id: String {
@@ -77,6 +78,7 @@ enum MPParentRoute: Identifiable, Hashable {
         case .bookCharacter(let i): return "bookCharacter-\(i)"
         case .safety: return "safety"
         case .settings: return "settings"
+        case .account: return "account"
         }
     }
 

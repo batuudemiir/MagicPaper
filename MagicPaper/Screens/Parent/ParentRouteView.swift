@@ -30,6 +30,8 @@ struct ParentRouteView: View {
             ParentSafetyView(onBack: close)
         case .settings:
             SettingsView(onBack: close)
+        case .account:
+            SettingsView(onBack: close, accountOnly: true)
         case .profileEdit(let id):
             if let profile = profile(id) {
                 ProfileCreationView(mode: .addAnother, onCreated: { _ in

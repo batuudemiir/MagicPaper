@@ -1,6 +1,116 @@
 {
   "sourceLanguage": "tr",
   "strings": {
+    "Yeniden giriş doğrulanamadı. Tekrar deneyebilirsin.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "We couldn't verify your sign-in. You can try again."
+          }
+        }
+      }
+    },
+    "Yeniden giriş iptal edildi.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sign-in was cancelled."
+          }
+        }
+      }
+    },
+    "Ailenin profilleri ve masalları ailede kalır. Bu cihazdaki aile verileri kaldırılır. Devam etmek için yeniden giriş yapman gerekir.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your family keeps its profiles and stories. Family data is removed from this device. Sign in again to continue."
+          }
+        }
+      }
+    },
+    "Aileye eklediğin kendi ses kayıtların": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voice recordings you added to the family"
+          }
+        }
+      }
+    },
+    "Hesabın ve aile üyeliğin": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your account and family membership"
+          }
+        }
+      }
+    },
+    "Hesabın silinecek": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your account will be deleted"
+          }
+        }
+      }
+    },
+    "Hesap ve aile verileri silinecek": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your account and family data will be deleted"
+          }
+        }
+      }
+    },
+    "Oturum, gizlilik ve hesap silme": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sign-in, privacy, and account deletion"
+          }
+        }
+      }
+    },
+    "Bu hafta henüz okuma kaydı yok.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No reading recorded this week yet."
+          }
+        }
+      }
+    },
+    "Okunan günlerde ortalama: %lld dk": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Average on reading days: %lld min"
+          }
+        }
+      }
+    },
+    "Kaldığın yerden oku": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pick up where you left off"
+          }
+        }
+      }
+    },
     "%@ gün ücretsiz başla": {
       "localizations": {
         "en": {

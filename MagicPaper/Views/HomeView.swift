@@ -92,10 +92,13 @@ struct HomeView: View {
                     if let firstStory {
                         let started = MPContinueReading.isResumable(firstStory)
                         HomeHeroCard(
-                            state: .unread(title: firstStory.title, meta: "Kitaplık’ta kayıtlı"),
+                            state: started
+                                ? .resume(progress: firstStory.mpProgress, title: firstStory.title,
+                                          meta: "Kitaplık’ta kayıtlı")
+                                : .unread(title: firstStory.title, meta: "Kitaplık’ta kayıtlı"),
                             showsScene: false, art: LibraryShelfModel.coverArt(firstStory),
                             eyebrowOverride: "İlk masalımız",
-                            buttonTitleOverride: started ? "Kaldığımız yerden devam" : "İlk masalımızı okuyalım"
+                            buttonTitleOverride: started ? "Kaldığın yerden oku" : "İlk masalımızı okuyalım"
                         ) { app.read(firstStory, fromStart: !started) }
                     } else {
                         HomeTonightCard(state: feed.tonight, cover: feed.cover, onPrimary: tonightAction)
@@ -245,7 +248,11 @@ struct HomeView: View {
 
     private func tonightAction() {
         MPHaptics.tap()
-        app.openTonight()
+        if let book = feed.resumeBook {
+            app.openTonight(matching: .resumeBook(book.storyID, book.source))
+        } else {
+            app.openTonight()
+        }
     }
 
     // MARK: - Yeni bir masal yaz
@@ -342,9 +349,8 @@ struct HomeView: View {
             isFavorite: { MPFavorites.shared.contains($0) },
             seriesTotal: { SeriesManager.shared.series(containing: $0)?.episodes.count },
             classics: classics, locale: interfaceLocale)
-        var items = model.continueItems(limit: 7)
-        // En yenisi bu akşamın kartında ("Kaldığın yerden").
-        if case .resume = feed.tonight, !items.isEmpty { items.removeFirst() }
+        let heroID = firstStory?.id ?? feed.resumeBook?.storyID
+        let items = model.continueItems(limit: 7).filter { $0.id != heroID }
         if items != halfRead { halfRead = items }
         avatarID = profile.flatMap { HeroLookStore().look(for: $0.id)?.avatar }
     }

@@ -230,6 +230,13 @@ Bu dosya, MagicPaper Kids demo canvas'ının hafızası. Kaynak koddaki CLAUDE.m
 
 ## Değişiklik günlüğü
 
+### 2026-12-05 · main · Okumaya dönüş ve ebeveyn özeti
+
+- Okuyucu en ileri sayfayı koruyarak son görülen metin sayfasını çocuk ve kitap bazında kaydediyor. Komşu çizimler mevcut önbellekle hazırlanıyor. Ana sayfa kartı aynı kitabı doğru sayfada açıyor ve kitap rafta tekrarlanmıyor.
+- Ebeveyn özeti haftanın okunan gün sayısını ve gün başına ortalamasını gösteriyor. Hesap ve abonelik girişleri sadeleşti. Hesap silmede aile kapsamı ve tamamlanan uzak adımlar yeniden denemede korunuyor.
+- Doğrulama: 18 yerel kaynak davranışı kontrolü, Swift sözdizimi, dizgi kataloğu derlemesi ve tasarım yasası geçti. Xcode bağımlılıkları hazırlanırken disk alanı tükendi ve kullanılabilir iOS simülatörü yoktu. iOS XCTest, cihaz görüntüleri ve Firebase test hesabıyla silme doğrulanamadı.
+- Alanlar: Ana sayfa, okuyucu ve okuma defteri, ebeveyn özeti, ebeveyn kapısı ve hesap silme.
+
 ### 2026-12-05 · main · İngilizce masal pilotu entegrasyonu
 
 - P56 açıkken İngilizce pilotun normal yazma akışında doğru dilde ve kişiselleştirilmiş kitap kaydedip yeniden açmasını sınayan XCTest eklendi. Test, yerel servis örneğinde mevcut pilotu açıyor.

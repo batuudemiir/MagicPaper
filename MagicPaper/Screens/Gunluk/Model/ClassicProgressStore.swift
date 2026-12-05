@@ -15,6 +15,7 @@ final class ClassicProgressStore: ObservableObject {
     struct Entry: Codable, Equatable {
         /// Ulaşılan en ileri sayfa (0'dan).
         var page: Int
+        var resumePage: Int?
         var pageCount: Int
         var openedAt: Date
         var finishedAt: Date?
@@ -79,6 +80,7 @@ final class ClassicProgressStore: ObservableObject {
         if entry.narration != narration || entry.pageCount != pageCount {
             // Başka anlatım başka sayfalar demek: yer baştan.
             entry.page = 0
+            entry.resumePage = nil
             entry.pageCount = pageCount
             entry.narration = narration
         }
@@ -89,15 +91,33 @@ final class ClassicProgressStore: ObservableObject {
 
     /// Okuyucunun her kalıcı sayfa değişiminde.
     func saveProgress(_ id: UUID, page: Int) {
-        reload()
-        guard var entry = entries[id] else { return }
-        entry.page = max(0, min(page, max(entry.pageCount - 1, 0)))
-        entry.openedAt = now()
-        if entry.pageCount > 0, entry.page >= entry.pageCount - 1, entry.finishedAt == nil {
-            entry.finishedAt = now()
+        saveReadingPosition(id, for: activeChildID, resumePage: nil, furthestPage: page)
+    }
+
+    func saveReadingPosition(_ id: UUID, for childID: UUID?, resumePage: Int?, furthestPage: Int?) {
+        let isActive = childID == activeChildID
+        if isActive { reload() }
+        let storageKey = "mp_classicProgress." + (childID?.uuidString ?? "none")
+        var ledger = isActive ? entries : defaults.data(forKey: storageKey).flatMap {
+            try? JSONDecoder().decode([UUID: Entry].self, from: $0)
+        } ?? [:]
+        guard var entry = ledger[id] else { return }
+        let lastPage = max(entry.pageCount - 1, 0)
+        if let furthestPage {
+            entry.page = max(entry.page, min(furthestPage, lastPage))
+            if entry.pageCount > 0, entry.page >= lastPage, entry.finishedAt == nil {
+                entry.finishedAt = now()
+            }
         }
-        entries[id] = entry
-        save()
+        if let resumePage { entry.resumePage = min(max(0, resumePage), lastPage) }
+        entry.openedAt = now()
+        ledger[id] = entry
+        if isActive {
+            entries = ledger
+            save()
+        } else if let data = try? JSONEncoder().encode(ledger) {
+            defaults.set(data, forKey: storageKey)
+        }
     }
 
     /// Detaydaki "ANLATIM" seçimi; okuyucu bu anlatımla açılır.
@@ -115,6 +135,7 @@ final class ClassicProgressStore: ObservableObject {
         guard entry.narration != narration else { return }
         entry.narration = narration
         entry.page = 0
+        entry.resumePage = nil
         entries[id] = entry
         save()
     }

@@ -330,6 +330,8 @@ actor FakeFamilyRemote: FamilyRemote {
         }
     }
 
+    func deleteRecordings(recordedBy memberID: String) async throws {}
+
     func deleteEverything() async throws {
         if offline { throw AccountError.offline }
         log.append("deleteEverything")

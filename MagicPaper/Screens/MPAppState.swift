@@ -288,9 +288,10 @@ final class MPAppState: ObservableObject {
         let entry = progress.entry(tale.id)
         let finished = entry?.isFinished ?? false
         let child = ProfileManager.shared.currentProfile
-        let story = ClassicReading.story(
+        var story = ClassicReading.story(
             for: tale, narration: narration, childID: child?.id, childName: "",
             savedPage: finished ? 0 : entry?.page)
+        story.resumePage = finished ? nil : entry?.resumePage
         read(story, fromStart: finished)
         readerListens = listen
     }
@@ -312,6 +313,7 @@ final class MPAppState: ObservableObject {
         let finished = entry?.isFinished ?? false
         var story = draft
         story.lastReadPage = finished ? 0 : entry?.page
+        story.resumePage = finished ? nil : entry?.resumePage
         DailyStoryManager.shared.markAsRead(storyId: daily.id)
         read(story, fromStart: finished)
     }

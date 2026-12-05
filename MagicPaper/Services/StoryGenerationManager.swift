@@ -220,30 +220,28 @@ class StoryGenerationManager: ObservableObject {
     /// kaynağı olur — bu projede defalarca canımızı yakan şey. Tek kaynak
     /// kalsın, yazı da gerçekten insin.
     func updateLastReadPage(storyId: UUID, page: Int) {
-        guard let index = stories.firstIndex(where: { $0.id == storyId }) else {
-            // Sessizce dönüyordu. Okuyucuya kütüphanede olmayan bir masal
-            // verildiğinde ilerleme hiçbir yere yazılmıyor, hiçbir şey de
-            // söylenmiyordu — okuma çalışıyor, kayıt çalışmıyor, arada fark
-            // yok gibi görünüyordu.
-            assertionFailure("İlerleme yazılamadı: '\(storyId)' kütüphanede yok.")
-            logger.error("🛑 İlerleme yazılamadı: '\(storyId)' kütüphanede yok.")
+        guard let story = getStory(id: storyId) else { return }
+        saveReadingPosition(storyID: storyId, childID: story.childProfileID,
+                            resumePage: nil, furthestPage: page)
+    }
+
+    func saveReadingPosition(storyID: UUID, childID: UUID?, resumePage: Int?, furthestPage: Int?) {
+        guard let index = stories.firstIndex(where: { $0.id == storyID && $0.childProfileID == childID }) else {
             return
         }
-
-        guard stories[index].lastReadPage != page else { return }
-        stories[index].lastReadPage = page
-        stories[index].lastReadAt = Date()
+        var story = stories[index]
+        if let furthestPage, furthestPage > (story.lastReadPage ?? -1) {
+            story.lastReadPage = furthestPage
+        }
+        if let resumePage { story.resumePage = resumePage }
+        guard story.lastReadPage != stories[index].lastReadPage ||
+              story.resumePage != stories[index].resumePage else { return }
+        story.lastReadAt = Date()
+        stories[index] = story
         saveStories()
-        // Tembel yazımı zorla indir. `synchronize()` kullanımdan kaldırıldı
-        // sayılır ve çoğu yerde gereksizdir; burada gereklidir, çünkü bu değeri
-        // yazan an ile sürecin öldüğü an arasında saniyeler olabiliyor.
-        // Kesişimden sonra (E1) dosya yazımı zaten anında iner; `flush` yalnızca
-        // eski yolda `synchronize()` çağırır.
         library.flush()
-
-        logger.debug("📖 Updated reading progress for story \(storyId): page \(page)")
     }
-    
+
     /// Masal açıldı — sayfa ilerlemese bile.
     ///
     /// `updateLastReadPage` yalnızca EN İLERİ sayfa değiştiğinde yazar, ki

@@ -94,6 +94,13 @@ final class FamilySyncService: ObservableObject {
         status = .idle
     }
 
+    /// Drain any request already sent before a destructive remote operation.
+    func stopAndDrain() async {
+        let inFlight = running
+        stop()
+        _ = await inFlight?.value
+    }
+
     /// Gives up waiting for the first pull (offline, new device): the parent
     /// can start a profile; the account's children arrive when it connects.
     func settleRestoreWithoutPull() {

@@ -70,7 +70,7 @@ actor ReaderImageLoader {
     }
 
     private func store(_ image: UIImage, key: NSString) {
-        guard let cg = image.cgImage else { return }
+        guard !Task.isCancelled, let cg = image.cgImage else { return }
         cache.setObject(image, forKey: key, cost: cg.bytesPerRow * cg.height)
     }
 

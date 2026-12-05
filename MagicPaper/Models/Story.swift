@@ -33,6 +33,8 @@ struct Story: Identifiable, Codable, Equatable {
     var coverImageUrl: String?
     var createdAt: Date
     var lastReadPage: Int?
+    /// Last text page seen on this device, independent of furthest progress.
+    var resumePage: Int?
     /// Bu masal en son ne zaman okundu.
     ///
     /// `lastReadPage` "nerede kalındı"yı söylüyordu, "ne zaman"ı hiçbir şey

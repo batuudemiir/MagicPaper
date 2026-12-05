@@ -168,7 +168,7 @@ struct HomeTonightCopy: Equatable {
     static func make(_ state: TonightState) -> HomeTonightCopy {
         switch state {
         case .resume(_, let title, let meta):
-            .init(eyebrow: "Kaldığın yerden", title: title, tag: meta, button: "Devam et", icon: "play.fill")
+            .init(eyebrow: "Kaldığın yerden", title: title, tag: meta, button: "Kaldığın yerden oku", icon: "play.fill")
         case .unread(let title, let meta):
             .init(eyebrow: "Bu akşamın masalı", title: title, tag: meta, button: "Masalı oku", icon: "book")
         case .reread(let title, let meta):

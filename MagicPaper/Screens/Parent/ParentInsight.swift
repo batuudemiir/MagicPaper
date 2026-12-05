@@ -53,7 +53,7 @@ enum ParentInsight {
         guard gains.evenings > 0 || gains.finished > 0 else { return "Bu hafta henüz masal okunmadı." }
         var parts: [String] = []
         if gains.evenings > 0 {
-            parts.append("Bu hafta \(gains.evenings) akşam masal okudunuz.")
+            parts.append("Bu hafta \(gains.evenings) gün masal okudunuz.")
         } else {
             parts.append("Bu hafta \(gains.finished) masal okundu.")
         }

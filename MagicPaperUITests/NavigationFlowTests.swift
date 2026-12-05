@@ -106,6 +106,23 @@ final class NavigationFlowTests: XCTestCase {
         XCTAssertTrue(app.staticTexts.matching(turned).firstMatch.waitForExistence(timeout: 5))
     }
 
+    func testReleasingParentGateEarlyAndCancellingKeepsChildMode() {
+        let app = launch(["-mpStartTab", "corner"])
+        let room = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", "Büyükler için")).firstMatch
+        XCTAssertTrue(room.waitForExistence(timeout: 10))
+        room.tap()
+
+        let hold = app.buttons["Büyükler için bölümünü aç"]
+        XCTAssertTrue(hold.waitForExistence(timeout: 5))
+        hold.press(forDuration: 0.4)
+        XCTAssertFalse(app.buttons["Çocuk modu"].waitForExistence(timeout: 2))
+        XCTAssertTrue(hold.exists)
+
+        app.buttons["Geri"].tap()
+        XCTAssertTrue(room.waitForExistence(timeout: 5))
+        XCTAssertFalse(app.buttons["Çocuk modu"].exists)
+    }
+
     /// "Çocuk modu" odayı kapatır, çocuk bıraktığı sekmede olur.
     func testLeavingParentRoomReturnsToKidTab() {
         let app = launch(["-mpStartTab", "library", "-mpStartParent", "YES"])

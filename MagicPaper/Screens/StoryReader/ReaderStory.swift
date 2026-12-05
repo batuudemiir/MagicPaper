@@ -12,6 +12,7 @@ import SwiftUI
 /// Sınır burada çizilir: okuyucuya geçen şey metin, görsel ve sayfa sırasıdır.
 struct ReaderStory {
     let id: UUID
+    let childProfileID: UUID?
     let title: String
     let childName: String
     let companionID: String?
@@ -150,6 +151,7 @@ extension ReaderStory {
 
     init(from story: Story) {
         self.id = story.id
+        self.childProfileID = story.childProfileID
         self.title = story.title
         self.childName = story.childName
         self.companionID = story.origin?.companionID

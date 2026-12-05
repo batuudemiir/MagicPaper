@@ -36,21 +36,29 @@ struct SettingsView: View {
     /// "Büyükler için" sayfasından itilir (14 Kasım 2026); "Geri" oraya döner.
     var onBack: (() -> Void)? = nil
 
-    init(onBack: (() -> Void)? = nil) { self.onBack = onBack }
+    private let accountOnly: Bool
+
+    init(onBack: (() -> Void)? = nil, accountOnly: Bool = false) {
+        self.onBack = onBack
+        self.accountOnly = accountOnly
+    }
 
     var body: some View {
         ScrollView(showsIndicators: false) {
             VStack(alignment: .leading, spacing: MPSpacing.section) {
-                MPParentHeader(title: "Ayarlar", onBack: onBack)
-                profilesSection
-                if showsFamilySection { familySection }
-                notificationsSection
-                accountSection
-                supportSection
-                deleteSection
-                #if DEBUG
-                developerSection
-                #endif
+                MPParentHeader(title: accountOnly ? "Hesap" : "Ayarlar", onBack: onBack)
+                if accountOnly {
+                    accountSection
+                    deleteSection
+                } else {
+                    profilesSection
+                    if showsFamilySection { familySection }
+                    notificationsSection
+                    supportSection
+                    #if DEBUG
+                    developerSection
+                    #endif
+                }
             }
             .padding(.horizontal, MPSpacing.screenH)
             .padding(.top, MPSpacing.lg)
@@ -261,13 +269,8 @@ struct SettingsView: View {
     // MARK: - Hesap
 
     private var accountSection: some View {
-        ParentSection(title: "Hesap") {
+        MPGroupedList(area: .parent) {
             AccountStatusRows(onSignOut: { app.router.sheet = .signOut })
-            MPRowDivider(area: .parent)
-            ParentRowButton(systemImage: "crown", tone: .yellow, title: "Abonelik",
-                            subtitle: subscriptionManager.isPremium ? "Hikaye Kahramanı" : "Ücretsiz plan") {
-                app.openPaywall()
-            }
             MPRowDivider(area: .parent)
             ParentRowButton(systemImage: "lock", tone: .gray, title: "Gizlilik ve veri",
                             subtitle: "Ne tuttuğumuz, nasıl sildiğimiz") { showPrivacy = true }
@@ -294,7 +297,7 @@ struct SettingsView: View {
     private var deleteSection: some View {
         MPGroupedList(area: .parent) {
             ParentRowButton(systemImage: "trash", title: account.account != nil
-                                ? "Hesabı ve tüm verileri sil" : "Tüm verileri sil",
+                                ? "Hesabı sil" : "Tüm verileri sil",
                             subtitle: "Geri alınamaz", isDestructive: true) {
                 if account.account != nil { confirmDelete = true } else { confirmClear = true }
             }

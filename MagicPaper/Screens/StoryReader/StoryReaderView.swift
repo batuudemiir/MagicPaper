@@ -16,6 +16,8 @@ struct StoryReaderView: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.scenePhase) private var scenePhase
+    @Environment(\.displayScale) private var displayScale
+    @Environment(\.horizontalSizeClass) private var horizontalClass
     @Environment(\.dynamicTypeSize) private var typeSize
     @Environment(\.verticalSizeClass) private var verticalClass
 
@@ -24,6 +26,8 @@ struct StoryReaderView: View {
     @State private var recorder: ReadingSessionRecorder
     @StateObject private var favorites = MPFavorites.shared
     @StateObject private var streak = MPStreak.shared
+    @ObservedObject private var profileManager = ProfileManager.shared
+    @State private var readingChildID: UUID?
     @StateObject private var speech = MPSpeech.shared
     @StateObject private var words = ReaderWordSelection.shared
 
@@ -57,7 +61,8 @@ struct StoryReaderView: View {
         _model = StateObject(wrappedValue: StoryReaderModel(
             story: ReaderStory(from: story),
             startingAt: startingPage,
-            savedPage: story.lastReadPage
+            savedPage: story.lastReadPage,
+            resumePage: story.isFinished ? nil : story.resumePage
         ))
         _recorder = State(initialValue: ReadingSessionRecorder(story: story))
     }
@@ -85,6 +90,18 @@ struct StoryReaderView: View {
             // SwiftUI denetleyiciyi baştan kurar, koordinatör de bulunduğu
             // yaprakta yeniden bağlanır.
             .id(reduceMotion)
+            .background {
+                GeometryReader { geometry in
+                    Color.clear.task(id: "\(model.leafIndex):\(scenePhase):\(geometry.size):\(typeSize):\(displayScale)") {
+                        guard scenePhase == .active else { return }
+                        // The visible leaf gets its first opportunity to request its artwork.
+                        do { try await Task.sleep(for: .milliseconds(180)) } catch { return }
+                        await prefetchAdjacentArt(size: geometry.size)
+                    }
+                }
+                .allowsHitTesting(false)
+                .accessibilityHidden(true)
+            }
             .ignoresSafeArea()
 
             // Koşulsuz. Kapat düğmesinin kendisi hep burada, geri kalanı
@@ -232,13 +249,44 @@ struct StoryReaderView: View {
                 resumeReading()
             }
         }
+        .onChange(of: profileManager.currentProfile?.id) { _, id in
+            guard id != readingChildID else { return }
+            closeDown()
+            dismiss()
+        }
         .onChange(of: speech.voiceUnavailable) { _, unavailable in
             if unavailable {
                 app.showToast("Bu masalın dilinde ses bulunamadı. Okumaya devam edebilirsin.",
                               symbol: "speaker.slash")
             }
         }
-        .onChange(of: model.leafIndex) { _, _ in pageChanged() }
+        .onChange(of: model.leafIndex) { _, _ in
+            model.persistProgress()
+            pageChanged()
+        }
+    }
+
+    private func prefetchAdjacentArt(size: CGSize) async {
+        let isSpread = horizontalClass == .regular && size.width > size.height * 1.15
+            && !typeSize.isAccessibilitySize
+        let index = model.leafIndex
+        for neighbor in [index + 1, index - 1] {
+            guard !Task.isCancelled else { return }
+            guard model.story.leaves.indices.contains(neighbor),
+                  case let .page(page) = model.story.leaves[neighbor],
+                  page.scene == nil else { continue }
+            if page.composition == .spot {
+                let spotWidth = min(size.width - StoryPageView.gutter * 2, MP.S.x10 * 5) * displayScale
+                if let art = page.art, art.isBundledSpot {
+                    _ = await ReaderImageLoader.shared.image(art: art, targetPixelWidth: spotWidth)
+                } else if let file = page.imageRef {
+                    _ = await ReaderImageLoader.shared.image(named: file, targetPixelWidth: spotWidth)
+                }
+            } else if let file = page.imageRef {
+                let width = isSpread ? size.width / 2 : size.width
+                _ = await ReaderImageLoader.shared.image(named: file, targetPixelWidth: width * displayScale)
+            }
+        }
     }
 
     // MARK: - Yapraklar
@@ -273,8 +321,9 @@ struct StoryReaderView: View {
         // için açmak gerçekten bir olaydır — kaldığı yerden devam edebilmek
         // için masalın açıldığını bilmek gerekir (`markOpened`'ın gerekçesi).
         // İki defter, iki farklı soru.
+        readingChildID = story.childProfileID ?? profileManager.currentProfile?.id
         StoryGenerationManager.shared.markOpened(storyId: story.id)
-        openedAt = Date()
+        if scenePhase == .active { openedAt = Date() }
         talkPrompts = StoryTalkPrompts.pagePrompts(for: story)
         MPHaptics.prepare()
         if app.readerShouldSpeak(settings: settings), let text = model.currentPage?.spokenText {
@@ -309,7 +358,7 @@ struct StoryReaderView: View {
     /// Öne dönerken: sayaç yeniden başlar, bütçe bugünün güncel toplamıyla
     /// yeniden hesaplanır (arada gün değişmiş bile olabilir).
     private func resumeReading() {
-        guard !budgetSpent, openedAt == nil else { return }
+        guard !budgetSpent, openedAt == nil, readingChildID == profileManager.currentProfile?.id else { return }
         openedAt = Date()
         startBudgetWatch()
     }
@@ -319,8 +368,10 @@ struct StoryReaderView: View {
         let elapsed = max(Date().timeIntervalSince(openedAt), 0)
         self.openedAt = nil
         sessionSeconds += elapsed
-        streak.addReadingTime(elapsed)
-        markStreakIfEarned()
+        if let readingChildID, !profileManager.profiles.contains(where: { $0.id == readingChildID }) { return }
+        let ledger = readingChildID == streak.profileID ? streak : MPStreak(profileID: readingChildID)
+        ledger.addReadingTime(elapsed)
+        markStreakIfEarned(in: ledger)
     }
 
     // MARK: - Okuma oturumu
@@ -336,9 +387,9 @@ struct StoryReaderView: View {
 
     /// Günü işaretlemenin tek yeri. Kural `MPReadingSession`'da; burada
     /// yalnızca "bir kez" garantisi var.
-    private func markStreakIfEarned() {
+    private func markStreakIfEarned(in ledger: MPStreak? = nil) {
         guard !streakMarked else { return }
-        if streak.markReadingSession(readingSession) {
+        if (ledger ?? streak).markReadingSession(readingSession) {
             streakMarked = true
             // Faz 14: okunan akşam hatırlatma gitmez.
             if settings.reminder { MPReminder.readTonight() }

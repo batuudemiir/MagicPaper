@@ -36,6 +36,15 @@ final class HomeFeedTests: XCTestCase {
         XCTAssertEqual(HomeFeed.greeting(at: date("22:00"), calendar: calendar), "İyi geceler,")
     }
 
+    func testResumeCardCarriesTheSpecificBookIdentity() {
+        let id = UUID()
+        let resume = MPTonight.Resume(storyID: id, title: "Ay Işığı", page: 2, pageCount: 8, progress: 0.6)
+        let feed = HomeFeed.make(inputs(.resume(resume)), now: date("17:00"), calendar: calendar)
+
+        XCTAssertEqual(feed.resumeBook?.storyID, id)
+        XCTAssertEqual(feed.tonight, .resume(progress: 0.6, title: "Ay Işığı", meta: "Sayfa 2 / 8"))
+    }
+
     // MARK: - Bu akşamın kartı
 
     func testEachTonightBecomesItsCardState() {

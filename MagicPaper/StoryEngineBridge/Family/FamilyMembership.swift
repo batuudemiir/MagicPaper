@@ -164,5 +164,23 @@ struct FamilyMembershipCache {
         defaults.set(try? JSONEncoder().encode(membership), forKey: key(uid))
     }
 
+    struct PendingDeletion: Codable {
+        let membership: FamilyMembership
+        var dataDeleted = false
+        var memberRecordingsDeleted = false
+    }
+
+    private func deletionKey(_ uid: String) -> String { "mp_account_deletion_\(uid)" }
+
+    func pendingDeletion(for uid: String) -> PendingDeletion? {
+        guard let data = defaults.data(forKey: deletionKey(uid)) else { return nil }
+        return try? JSONDecoder().decode(PendingDeletion.self, from: data)
+    }
+
+    func saveDeletion(_ progress: PendingDeletion, for uid: String) {
+        defaults.set(try? JSONEncoder().encode(progress), forKey: deletionKey(uid))
+    }
+
     func clear(for uid: String) { defaults.removeObject(forKey: key(uid)) }
+    func clearDeletion(for uid: String) { defaults.removeObject(forKey: deletionKey(uid)) }
 }

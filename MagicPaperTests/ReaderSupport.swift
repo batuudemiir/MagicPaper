@@ -71,8 +71,11 @@ enum ReaderFixtures {
 final class SpyProgressStore: ReaderProgressStore {
     private(set) var writes: [(storyID: UUID, page: Int)] = []
 
-    func saveProgress(storyID: UUID, page: Int) {
-        writes.append((storyID, page))
+    private(set) var lastResumePage: Int?
+
+    func saveReadingPosition(storyID: UUID, childID: UUID?, resumePage: Int?, furthestPage: Int?) {
+        if let resumePage { lastResumePage = resumePage }
+        if let furthestPage { writes.append((storyID, furthestPage)) }
     }
 
     var lastWrittenPage: Int? { writes.last?.page }

@@ -10,6 +10,21 @@ import XCTest
 @MainActor
 final class ReadingStreakTests: XCTestCase {
 
+    func testAverageUsesUnroundedWeeklySecondsAndReadingDays() {
+        var now = date("2026-03-09")
+        let streak = MPStreak(defaults: defaults, calendar: calendar, now: { now })
+        XCTAssertNil(streak.averageMinutesPerReadingDayThisWeek)
+
+        streak.addReadingTime(59)
+        _ = streak.markReadingSession(.init(secondsRead: 59, pagesTurned: 0))
+        now = date("2026-03-10")
+        streak.addReadingTime(119)
+        _ = streak.markReadingSession(.init(secondsRead: 119, pagesTurned: 0))
+
+        XCTAssertEqual(streak.readingDaysThisWeek, 2)
+        XCTAssertEqual(streak.averageMinutesPerReadingDayThisWeek, 1)
+    }
+
     // MARK: - Kurulum
 
     private var suiteName: String!

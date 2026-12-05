@@ -375,6 +375,8 @@ actor RefusingFamilyRemote: FamilyRemote {
             key: record.key, payload: record.payload, updatedAt: record.updatedAt, serverUpdatedAt: clock)
     }
 
+    func deleteRecordings(recordedBy memberID: String) async throws {}
+
     func deleteEverything() async throws { documents = [:] }
     func recordConsent(_ record: ConsentRecord) async throws {}
     func consent(version: String) async throws -> ConsentRecord? { nil }

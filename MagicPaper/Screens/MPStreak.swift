@@ -304,16 +304,21 @@ final class MPStreak: ObservableObject {
     /// Bu haftanın günlük okuma dakikaları, Pazartesi'den Pazar'a
     /// (Ebeveyn · Özet "Günlük okuma" grafiği).
     var minutesThisWeekByDay: [Int] {
-        let cal = weekCalendar
-        let today = cal.startOfDay(for: now())
-        guard let weekStart = cal.dateInterval(of: .weekOfYear, for: today)?.start else {
-            return Array(repeating: 0, count: 7)
-        }
+        let minutes = secondsThisWeekByDay.map { Int(($0 / 60).rounded()) }
+        return minutes.isEmpty ? Array(repeating: 0, count: 7) : minutes
+    }
+
+    private var secondsThisWeekByDay: [Double] {
         let seconds = readSeconds
-        return (0..<7).map { offset in
-            guard let d = cal.date(byAdding: .day, value: offset, to: weekStart) else { return 0 }
-            return Int(((seconds[dayKey(d)] ?? 0) / 60).rounded())
-        }
+        return daysThisWeek.map { seconds[dayKey($0.date)] ?? 0 }
+    }
+
+    var readingDaysThisWeek: Int { daysThisWeek.filter { $0.read }.count }
+
+    var averageMinutesPerReadingDayThisWeek: Int? {
+        let days = readingDaysThisWeek
+        guard days > 0 else { return nil }
+        return Int((secondsThisWeekByDay.reduce(0, +) / Double(days) / 60).rounded())
     }
 
     // MARK: - Okuma süresi
@@ -388,15 +393,7 @@ final class MPStreak: ObservableObject {
 
     /// Bu hafta (Pzt→Paz) okunan toplam dakika.
     var minutesThisWeek: Int {
-        let cal = weekCalendar
-        let today = cal.startOfDay(for: now())
-        guard let weekStart = cal.dateInterval(of: .weekOfYear, for: today)?.start else { return 0 }
-        let map = readSeconds
-        let total = (0..<7).reduce(0.0) { sum, offset in
-            guard let d = cal.date(byAdding: .day, value: offset, to: weekStart) else { return sum }
-            return sum + (map[dayKey(d)] ?? 0)
-        }
-        return Int((total / 60).rounded())
+        Int((secondsThisWeekByDay.reduce(0, +) / 60).rounded())
     }
 
     // MARK: - Budama

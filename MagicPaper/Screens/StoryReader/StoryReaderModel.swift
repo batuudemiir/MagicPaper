@@ -1,25 +1,21 @@
 import SwiftUI
 
-/// Okuma ilerlemesini nereye yazacağını bilen şey.
-///
-/// Protokol, testler için: sayfa çevirme mantığı `UserDefaults`'a dokunmadan
-/// doğrulanabilsin diye. Yeni bir kalıcılık katmanı değil — tek gerçek
-/// uygulama `StoryGenerationManager`'a gider, ki masalların tek sahibi odur.
+/// Persists the last visible text page and the furthest progress independently.
 @MainActor
 protocol ReaderProgressStore {
-    func saveProgress(storyID: UUID, page: Int)
+    func saveReadingPosition(storyID: UUID, childID: UUID?, resumePage: Int?, furthestPage: Int?)
 }
 
-/// Gerçek kalıcılık: mevcut yönetici, mevcut anahtar.
-/// Günlük masalları (FAZ 20) Kitaplık'a ait değil; kendi defterlerine gider.
 @MainActor
 struct LiveReaderProgressStore: ReaderProgressStore {
-    func saveProgress(storyID: UUID, page: Int) {
+    func saveReadingPosition(storyID: UUID, childID: UUID?, resumePage: Int?, furthestPage: Int?) {
         if ClassicsCatalog.contains(storyID) {
-            ClassicProgressStore.shared.saveProgress(storyID, page: page)
-            return
+            ClassicProgressStore.shared.saveReadingPosition(
+                storyID, for: childID, resumePage: resumePage, furthestPage: furthestPage)
+        } else {
+            StoryGenerationManager.shared.saveReadingPosition(
+                storyID: storyID, childID: childID, resumePage: resumePage, furthestPage: furthestPage)
         }
-        StoryGenerationManager.shared.updateLastReadPage(storyId: storyID, page: page)
     }
 }
 
@@ -59,11 +55,14 @@ final class StoryReaderModel: ObservableObject {
     private let progressStore: ReaderProgressStore
     /// En son diske yazılan değer — aynı sayfayı iki kez yazmamak için.
     private var lastPersistedPage: Int
+    private var lastSeenPage: Int?
+    private var lastPersistedResumePage: Int?
 
     init(
         story: ReaderStory,
         startingAt requestedPage: Int? = nil,
         savedPage: Int? = nil,
+        resumePage: Int? = nil,
         // Varsayılan argümanlar aktör bağlamının dışında değerlendirildiği
         // için burada `LiveReaderProgressStore()` yazılamaz; `nil` gelirse
         // init'in kendi @MainActor gövdesinde kurulur.
@@ -75,14 +74,16 @@ final class StoryReaderModel: ObservableObject {
         // Bozuk ya da aralık dışı kayıtlı veri geçerli bir sayfada açılır,
         // çökmez (§25).
         let openingPage = StoryReaderModel.clamp(
-            requestedPage ?? savedPage ?? 0,
+            requestedPage ?? resumePage ?? savedPage ?? 0,
             pageCount: story.pageCount
         )
         // Hiç okunmamış masal kapaktan açılır — kitap da kapağından açılır.
         // Devam eden okuma kaldığı sayfadan açılır, kapağı tekrar göstermez.
-        let resumes = requestedPage != nil || savedPage != nil
+        let resumes = requestedPage != nil || resumePage != nil || savedPage != nil
         self.leafIndex = resumes ? story.leafIndex(forPage: openingPage) : 0
-        self.furthestPageReached = openingPage
+        self.furthestPageReached = max(openingPage, Self.clamp(savedPage ?? 0, pageCount: story.pageCount))
+        self.lastSeenPage = resumes ? openingPage : nil
+        self.lastPersistedResumePage = resumePage ?? (requestedPage == nil ? savedPage : nil)
         // Kayıtlı ilerleme yoksa -1: ilk gerçek sayfa (0) da bir yazım sayılsın.
         //
         // `openingPage` ile başlatmak, bir masalın YALNIZCA ilk sayfasını okuyan
@@ -165,6 +166,7 @@ final class StoryReaderModel: ObservableObject {
         leafIndex = index
 
         if let page = currentPage {
+            lastSeenPage = page.index
             furthestPageReached = max(furthestPageReached, page.index)
         }
 
@@ -178,19 +180,16 @@ final class StoryReaderModel: ObservableObject {
 
     // MARK: - Kalıcılık
 
-    /// İlerlemeyi yazar.
-    ///
-    /// Her karede değil, sayfa yerine oturduğunda, okuyucu kapandığında ve
-    /// uygulama arka plana geçtiğinde. Her çevirmede yazmak bütün `[Story]`
-    /// dizisini yeniden JSON'a çevirmek demek — `StoryGenerationManager` 1 MB
-    /// üzerinde kendi kendini uyarıyor — ve parmağı takip eden bir çevirmede
-    /// bu baskı yalnızca artar.
+    /// Writes only changes to settled pages, including backwards navigation.
     func persistProgress() {
         guard !story.isEmpty else { return }
-        let page = clampedFurthest
-        guard page > lastPersistedPage else { return }
-        lastPersistedPage = page
-        progressStore.saveProgress(storyID: story.id, page: page)
+        let furthest = clampedFurthest > lastPersistedPage ? clampedFurthest : nil
+        let resume = lastSeenPage != lastPersistedResumePage ? lastSeenPage : nil
+        guard furthest != nil || resume != nil else { return }
+        if let furthest { lastPersistedPage = furthest }
+        if let resume { lastPersistedResumePage = resume }
+        progressStore.saveReadingPosition(storyID: story.id, childID: story.childProfileID,
+                                          resumePage: resume, furthestPage: furthest)
     }
 
     /// Kapanış yaprağı ilerleme değildir: masalın son sayfasından ileri

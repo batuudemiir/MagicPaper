@@ -108,6 +108,9 @@ struct AccountDeletionSheet: View {
     }
 
     private var lines: [String] {
+        guard account.deletionIncludesFamily else {
+            return ["Hesabın ve aile üyeliğin", "Aileye eklediğin kendi ses kayıtların"]
+        }
         let profilesCount = profiles.profiles.count
         let storiesCount = storyManager.stories.count
         var out = [
@@ -134,7 +137,7 @@ struct AccountDeletionSheet: View {
                         .frame(width: 64, height: 64)
                         .background(MPColor.statusDangerSoft, in: RoundedRectangle(cornerRadius: MPRadius.tile, style: .continuous))
                         .accessibilityHidden(true)
-                    Text("Her şey kalıcı olarak silinecek").mpText(.page).foregroundStyle(MPColor.textPrimary)
+                    Text(LocalizedStringKey(account.deletionIncludesFamily ? "Hesap ve aile verileri silinecek" : "Hesabın silinecek")).mpText(.page).foregroundStyle(MPColor.textPrimary)
                         .accessibilityAddTraits(.isHeader)
 
                     MPCard(area: .parent, padding: MPSpacing.lg) {
@@ -169,7 +172,9 @@ struct AccountDeletionSheet: View {
                         .autocorrectionDisabled()
                         .disabled(step != nil)
 
-                    Text(LocalizedStringKey(AccountCopy.deleteAccountBody))
+                    Text(LocalizedStringKey(account.deletionIncludesFamily
+                        ? AccountCopy.deleteAccountBody
+                        : "Ailenin profilleri ve masalları ailede kalır. Bu cihazdaki aile verileri kaldırılır. Devam etmek için yeniden giriş yapman gerekir."))
                         .mpText(.footnote).fontWeight(.regular)
                         .foregroundStyle(MPColor.textSecondary)
                         .fixedSize(horizontal: false, vertical: true)
@@ -192,25 +197,33 @@ struct AccountDeletionSheet: View {
 
             VStack(spacing: MPSpacing.xs) {
                 MPButton(title: AccountCopy.deleteConfirm, kind: .danger, fullWidth: true, isLoading: step != nil) {
+                    guard confirmed, step == nil else { return }
                     message = nil
+                    step = .reauthenticating
                     Task {
                         do {
                             try await account.deleteAccount { step = $0 }
                         } catch {
                             step = nil
-                            if (error as? AccountError) != .cancelled {
+                            switch error as? AccountError {
+                            case .cancelled:
+                                message = "Yeniden giriş iptal edildi."
+                            case .reauthenticationFailed:
+                                message = "Yeniden giriş doğrulanamadı. Tekrar deneyebilirsin."
+                            default:
                                 message = AccountCopy.deleteFailed
                             }
                         }
                     }
                 }
-                .disabled(!confirmed)
+                .disabled(!confirmed || step != nil || isExporting)
                 MPButton(title: "Vazgeç", kind: .ghost, action: onClose).disabled(step != nil)
             }
             .padding(.horizontal, MPSpacing.xl)
             .padding(.vertical, MPSpacing.md)
         }
         .background(MPColor.backgroundParent.ignoresSafeArea())
+        .interactiveDismissDisabled(step != nil)
         .sheet(item: $exportFile) { file in ShareSheet(items: [file.url]) }
     }
 

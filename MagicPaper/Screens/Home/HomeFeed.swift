@@ -12,6 +12,7 @@ struct HomeFeed: Equatable {
     var greeting: String
     /// Bu akşamın kartı.
     var tonight: TonightState
+    var resumeBook: MPTonight.Resume?
     /// Gece sahnesi: uyku saati ya da saat 20.00–06.00. Başlık yazısı açık
     /// renge, Ragi uykuya geçer.
     var isNight: Bool
@@ -43,8 +44,15 @@ struct HomeFeed: Equatable {
         let tonight = state(for: inputs.tonight, canWrite: inputs.canWriteNewStory)
         var scene = HomeScenePhase.at(now, calendar: calendar)
         if case .bedtime = tonight { scene = .gece }
+        let resumeBook: MPTonight.Resume?
+        if case .resume(let book) = inputs.tonight {
+            resumeBook = book
+        } else {
+            resumeBook = nil
+        }
         return HomeFeed(greeting: greeting(at: now, calendar: calendar),
                         tonight: tonight,
+                        resumeBook: resumeBook,
                         isNight: scene == .gece,
                         scene: scene,
                         stars: inputs.stars,

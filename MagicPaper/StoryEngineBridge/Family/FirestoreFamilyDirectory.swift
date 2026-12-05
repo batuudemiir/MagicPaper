@@ -87,18 +87,18 @@ struct FirestoreFamilyDirectory: FamilyDirectory {
     }
 
     func remove(uid: String, from familyID: String) async throws {
-        // Önce üye satırı: üyelik bağı kalsa bile hiçbir şeye erişmez.
-        try await members(familyID).document(uid).delete()
-        try await db.collection("memberships").document(uid).delete()
-        try? await db.collection("families").document(familyID).collection("voiceConsents").document(uid).delete()
+        let batch = db.batch()
+        batch.deleteDocument(db.collection("families").document(familyID).collection("voiceConsents").document(uid))
+        batch.deleteDocument(members(familyID).document(uid))
+        batch.deleteDocument(db.collection("memberships").document(uid))
+        try await batch.commit()
     }
 
     func dissolve(familyID: String) async throws {
         for member in try await members(of: familyID) where member.uid != familyID {
-            try await db.collection("memberships").document(member.uid).delete()
-            try await members(familyID).document(member.uid).delete()
+            try await remove(uid: member.uid, from: familyID)
         }
-        try? await members(familyID).document(familyID).delete()
+        try await members(familyID).document(familyID).delete()
         for invite in try await invites(of: familyID) {
             try await deleteInvite(code: invite.code)
         }

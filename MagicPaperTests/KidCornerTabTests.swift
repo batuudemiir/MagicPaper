@@ -316,11 +316,11 @@ final class PageStructureCopyTests: XCTestCase {
                        "Bu hafta henüz masal okunmadı.")
         XCTAssertEqual(ParentInsight.sentence(G(evenings: 4, finished: 3, words: ["pusula", "fener"], friends: ["Kestane", "Tarçın"]),
                                               childName: "İrem"),
-                       "Bu hafta 4 akşam masal okudunuz. İrem pusula ve fener kelimeleriyle ilk kez karşılaştı. Masal arkadaşları: Kestane, Tarçın.")
+                       "Bu hafta 4 gün masal okudunuz. İrem pusula ve fener kelimeleriyle ilk kez karşılaştı. Masal arkadaşları: Kestane, Tarçın.")
         XCTAssertEqual(ParentInsight.sentence(G(evenings: 1, finished: 1, words: ["dalga"], friends: []), childName: " "),
-                       "Bu hafta 1 akşam masal okudunuz. Çocuk dalga kelimesiyle ilk kez karşılaştı.")
+                       "Bu hafta 1 gün masal okudunuz. Çocuk dalga kelimesiyle ilk kez karşılaştı.")
         XCTAssertEqual(ParentInsight.sentence(G(evenings: 2, finished: 2, words: ["a", "b", "c", "d", "e"], friends: []), childName: "Can"),
-                       "Bu hafta 2 akşam masal okudunuz. Can a, b ve c gibi 5 kelimeyle ilk kez karşılaştı.")
+                       "Bu hafta 2 gün masal okudunuz. Can a, b ve c gibi 5 kelimeyle ilk kez karşılaştı.")
     }
 
     func testOverviewSentenceCarriesNoStreakOrPressure() {

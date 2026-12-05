@@ -127,7 +127,7 @@ struct ParentOverviewView: View {
 
     /// Bu haftanın kazançları: akşamlar, ilk kez karşılaşılan kelimeler, masal arkadaşları.
     private var weekGains: ParentInsight.WeekGains {
-        let evenings = streak.thisWeek.filter { $0 }.count
+        let evenings = streak.readingDaysThisWeek
         guard let week = ParentInsight.weekInterval() else {
             return .init(evenings: evenings, finished: 0, words: [], friends: [])
         }
@@ -144,7 +144,7 @@ struct ParentOverviewView: View {
             MPStatTile(systemImage: "book", tone: .lav, value: "\(readThisWeek)",
                        label: "Okunan masal", area: .parent)
             MPStatTile(systemImage: "moon.stars", tone: .peach, value: "\(weekGains.evenings)",
-                       unit: "akşam", label: "Bu hafta okuma", area: .parent)
+                       unit: "gün", label: "Bu hafta okuma", area: .parent)
             MPStatTile(systemImage: "character.book.closed", tone: .green, value: "\(weekGains.words.count)",
                        label: "Yeni kelime", area: .parent)
             // Vizyon planı düzen 11: ebeveyn çocuğun bu hafta ne topladığını görür.
@@ -166,6 +166,13 @@ struct ParentOverviewView: View {
                     Spacer()
                     Text("dakika").mpText(.footnote).foregroundStyle(MPColor.textSecondary)
                 }
+                if let average = streak.averageMinutesPerReadingDayThisWeek {
+                    Text("Okunan günlerde ortalama: \(average) dk")
+                        .mpText(.supporting).foregroundStyle(MPColor.textSecondary)
+                } else {
+                    Text("Bu hafta henüz okuma kaydı yok.")
+                        .mpText(.supporting).foregroundStyle(MPColor.textSecondary)
+                }
                 HStack(alignment: .bottom, spacing: MPSpacing.sm) {
                     ForEach(0..<7, id: \.self) { i in
                         VStack(spacing: MPSpacing.sm) {
@@ -182,7 +189,15 @@ struct ParentOverviewView: View {
         }
         .accessibilityElement(children: .ignore)
         .accessibilityLabel("Bu haftanın günlük okuma süresi")
-        .accessibilityValue(zip(days, minutes).map { "\($0) \($1) dakika" }.joined(separator: ", "))
+        .accessibilityValue(chartAccessibilityValue(days: days, minutes: minutes))
+    }
+
+    private func chartAccessibilityValue(days: [String], minutes: [Int]) -> String {
+        guard let average = streak.averageMinutesPerReadingDayThisWeek else {
+            return "Bu hafta henüz okuma kaydı yok."
+        }
+        let daily = zip(days, minutes).map { "\($0) \($1) dakika" }.joined(separator: ", ")
+        return "Okunan günlerde ortalama \(average) dakika. \(daily)"
     }
 
     // MARK: - Son masallar
@@ -262,8 +277,13 @@ struct ParentOverviewView: View {
             }
             MPRowDivider(area: .parent)
             ParentRowButton(systemImage: "gearshape", tone: .lav, title: "Ayarlar",
-                            subtitle: "Profiller, aile, bildirimler, hesap, destek") {
+                            subtitle: "Profiller, aile, bildirimler, destek") {
                 app.router.parentRoute = .settings
+            }
+            MPRowDivider(area: .parent)
+            ParentRowButton(systemImage: "person.crop.circle", tone: .lav, title: "Hesap",
+                            subtitle: "Oturum, gizlilik ve hesap silme") {
+                app.router.parentRoute = .account
             }
         }
     }
@@ -293,6 +313,11 @@ struct ParentOverviewView: View {
                     Spacer(minLength: MPSpacing.sm)
                     if subscriptionManager.hasUnseenLapse && !subscriptionManager.isPremium {
                         MPButton(title: "Ayrıntı", kind: .secondary, size: .small) { showsLapse = true }
+                    } else if subscriptionManager.isPremium {
+                        Link("Aboneliği yönet", destination: URL(string: "https://apps.apple.com/account/subscriptions")!)
+                            .mpText(.supporting)
+                            .foregroundStyle(MPColor.actionPrimary)
+                            .frame(minHeight: MPSize.minTouchParent)
                     } else {
                         MPButton(title: "Planlar", kind: .secondary, size: .small) { app.openPaywall() }
                     }

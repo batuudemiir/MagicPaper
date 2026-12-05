@@ -39,6 +39,7 @@ final class AccountService: ObservableObject {
     let directory: FamilyDirectory
     private let membershipCache: FamilyMembershipCache
     private var forward: AnyCancellable?
+    private var deletingAccount = false
 
     init(
         auth: AccountAuth,
@@ -99,8 +100,14 @@ final class AccountService: ObservableObject {
 
     var isFounder: Bool { role == .admin }
 
+    var deletionIncludesFamily: Bool {
+        guard let uid = account?.uid else { return false }
+        return membershipCache.pendingDeletion(for: uid)?.membership.isFounder ?? isFounder
+    }
+
     private func startSync() {
-        guard let familyID else { return }
+        guard let familyID, let uid = account?.uid,
+              membershipCache.pendingDeletion(for: uid) == nil else { return }
         sync.start(uid: familyID, remote: makeRemote(familyID), readOnly: role == .reader)
     }
 
@@ -110,13 +117,16 @@ final class AccountService: ObservableObject {
     @discardableResult
     func refreshMembership() async -> FamilyMembership? {
         guard let uid = account?.uid else { return nil }
+        if let pending = membershipCache.pendingDeletion(for: uid) { return pending.membership }
+        guard !deletingAccount else { return membership }
         let found: FamilyMembership
         do {
             found = try await directory.membership(for: uid) ?? .founder(uid)
         } catch {
             return membership
         }
-        guard account?.uid == uid else { return membership }
+        guard account?.uid == uid, !deletingAccount,
+              membershipCache.pendingDeletion(for: uid) == nil else { return membership }
         let changed = found != membership
         let familyChanged = found.familyID != membership?.familyID
         membership = found
@@ -312,6 +322,7 @@ final class AccountService: ObservableObject {
     /// account keeps it. Refused while the device has changes the account
     /// does not, so signing out never loses a story.
     func signOut() async throws {
+        guard !deletingAccount else { throw AccountError.failed }
         // Always one more sync: it is what notices a change made a moment ago,
         // and a change it cannot send keeps the parent signed in.
         _ = await sync.syncNow()
@@ -341,25 +352,43 @@ final class AccountService: ObservableObject {
     /// members lose access first); a member's deletion only takes the
     /// member out, the family's data stays the family's.
     func deleteAccount(progress: @escaping (DeletionStep) -> Void = { _ in }) async throws {
-        guard let account else { throw AccountError.failed }
-        let membership = self.membership ?? .founder(account.uid)
+        guard !deletingAccount, let account else { throw AccountError.failed }
+        deletingAccount = true
+        defer { deletingAccount = false }
+
         progress(.reauthenticating)
         try await auth.reauthenticateForDeletion()
-        sync.stop()
+        guard self.account?.uid == account.uid, auth.current?.uid == account.uid else { throw AccountError.failed }
+
+        var pending = membershipCache.pendingDeletion(for: account.uid)
+            ?? .init(membership: membership ?? .founder(account.uid))
+        membershipCache.saveDeletion(pending, for: account.uid)
+        await sync.stopAndDrain()
+
         do {
-            progress(.deletingData)
-            if membership.isFounder {
-                try await directory.dissolve(familyID: account.uid)
-                try await makeRemote(account.uid).deleteEverything()
-            } else {
-                await deleteOwnRecordings(uid: account.uid)
-                try await directory.remove(uid: account.uid, from: membership.familyID)
+            if !pending.dataDeleted {
+                progress(.deletingData)
+                let family = pending.membership
+                let remote = makeRemote(family.familyID)
+                if family.isFounder {
+                    try await directory.dissolve(familyID: family.familyID)
+                    try await remote.deleteEverything()
+                } else {
+                    if family.role.canWrite, !pending.memberRecordingsDeleted {
+                        try await remote.deleteRecordings(recordedBy: account.uid)
+                        pending.memberRecordingsDeleted = true
+                        membershipCache.saveDeletion(pending, for: account.uid)
+                    }
+                    try await directory.remove(uid: account.uid, from: family.familyID)
+                }
+                pending.dataDeleted = true
+                membershipCache.saveDeletion(pending, for: account.uid)
             }
             progress(.deletingAccount)
+            guard auth.current?.uid == account.uid else { throw AccountError.failed }
             try await auth.deleteUser()
         } catch {
-            // Nothing local was touched: the parent can try again.
-            startSync()
+            // Keep sync suspended while the deletion can still be retried.
             throw FirebaseAccountAuth.map(error)
         }
         progress(.erasingDevice)
@@ -369,6 +398,7 @@ final class AccountService: ObservableObject {
         consent = nil
         deferredSignIn = false
         eraseLocal(false)
+        membershipCache.clearDeletion(for: account.uid)
         logger.debug("Hesap silindi")
     }
 }
