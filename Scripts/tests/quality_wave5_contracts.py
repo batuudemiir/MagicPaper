@@ -35,7 +35,8 @@ class Wave5(unittest.TestCase):
         s=read('MagicPaper/Screens/Account/AccountSettings.swift')
         self.assertIn('interfaceText("SİL", locale: interfaceLocale)',s)
         self.assertIn('uppercased(with: interfaceLocale) == confirmWord',s)
-        self.assertIn('.disabled(!confirmed)',s)
+        self.assertIn('.disabled(!confirmed || step != nil || isExporting)',s)
+        self.assertIn('guard confirmed, step == nil else { return }',s)
         self.assertIn('interfaceFormat("Onaylamak için %@ yaz"',s)
     def test_dynamic_badge_and_ending_copy(self):
         catalog=json.loads(read('MagicPaper/Screens/Localizable.xcstrings'))['strings']
