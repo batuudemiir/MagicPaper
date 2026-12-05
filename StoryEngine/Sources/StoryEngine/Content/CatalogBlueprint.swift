@@ -116,6 +116,10 @@ public struct RefrainSpec: Codable, Sendable, Hashable {
         self.finalPage = finalPage
     }
 
+    /// Both lines, as `ValidationContext.declaredRefrains` takes them: the
+    /// repetition validator leaves exactly these sentences out of its count.
+    public var declaredLines: [String] { [line, finalLine] }
+
     /// The refrain sentence a page ends with, if it carries one.
     public func text(onPage page: Int) -> String? {
         if page == finalPage { return finalLine }
@@ -174,6 +178,9 @@ public struct CatalogBlueprint: Codable, Sendable, Hashable, Identifiable {
     /// `BlueprintOutcome` rows. 1 — the default, and every shipped blueprint
     /// today — changes nothing.
     public let aggregateWeight: Double
+    /// Supplemental plots intended to add variety after a child's first story.
+    /// With empty history they remain available behind the established choices.
+    public let preferAfterHistory: Bool
     /// A declared refrain (experimental). Nil for every shipped blueprint.
     public let refrain: RefrainSpec?
     /// The contour this blueprint is written in (`NarrativeArc`). `standard`
@@ -184,7 +191,7 @@ public struct CatalogBlueprint: Codable, Sendable, Hashable, Identifiable {
     private enum CodingKeys: String, CodingKey {
         case id, genre, theme, ageRange, pageCount, pageRoles, pages, titlePatterns, family
         case premise, editorialName, editorialGuidance, requires, forbids, interests, topics
-        case continuation, aggregateWeight, refrain, arc
+        case continuation, aggregateWeight, refrain, arc, preferAfterHistory
     }
 
     public init(from decoder: Decoder) throws {
@@ -211,6 +218,7 @@ public struct CatalogBlueprint: Codable, Sendable, Hashable, Identifiable {
         topics = try container.decodeIfPresent([SafetyTopic].self, forKey: .topics) ?? []
         continuation = try container.decodeIfPresent(ContinuationSpec.self, forKey: .continuation)
         aggregateWeight = try container.decodeIfPresent(Double.self, forKey: .aggregateWeight) ?? 1
+        preferAfterHistory = try container.decodeIfPresent(Bool.self, forKey: .preferAfterHistory) ?? false
         refrain = try container.decodeIfPresent(RefrainSpec.self, forKey: .refrain)
         arc = try container.decodeIfPresent(NarrativeArc.self, forKey: .arc) ?? .standard
     }
@@ -234,6 +242,7 @@ public struct CatalogBlueprint: Codable, Sendable, Hashable, Identifiable {
         if !topics.isEmpty { try container.encode(topics, forKey: .topics) }
         try container.encodeIfPresent(continuation, forKey: .continuation)
         if aggregateWeight != 1 { try container.encode(aggregateWeight, forKey: .aggregateWeight) }
+        if preferAfterHistory { try container.encode(true, forKey: .preferAfterHistory) }
         try container.encodeIfPresent(refrain, forKey: .refrain)
         if arc != .standard { try container.encode(arc, forKey: .arc) }
     }

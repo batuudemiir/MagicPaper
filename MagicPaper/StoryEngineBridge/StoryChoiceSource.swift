@@ -103,6 +103,10 @@ protocol StoryChoiceSource {
         forIdeaID ideaID: String?, mode: StoryMode?, age: Int?,
         topicID: String?, family: FamilyCharacter?
     ) -> [CompanionChoice]
+    /// How many of `companionChoices` "Masalda kimler olsun?" shows. Three for
+    /// the catalog's ranked list; the five-friends pilot shows all five (B5).
+    func companionDisplayLimit(forIdeaID ideaID: String?, age: Int?, mode: StoryMode?,
+                               topicID: String?, family: FamilyCharacter?) -> Int
     /// Masal ailem relations a story of this mode can carry for this child.
     func availableFamilyRelations(mode: StoryMode?, age: Int) -> [FamilyRelationKind]
     /// The animal kinds a Masal ailem pet can be.
@@ -116,12 +120,38 @@ protocol StoryChoiceSource {
         forAge age: Int,
         recent: [StoryMode]
     ) throws -> StoryMode
+    /// False while the source is still reading what it needs to give its
+    /// final companion list (the five-friends payload). The list it returns
+    /// meanwhile is provisional; screens ask again after `waitUntilReady`.
+    var isReady: Bool { get }
+    /// Returns once `isReady`, without blocking the main thread.
+    func waitUntilReady() async
+
+    // Okul öncesi "önce arkadaş" akışı (26 Kasım 2026, Batuhan K1-K4).
+
+    /// Beş arkadaş pilotunun modsuz listesi: en az bir modda yazılabilenler.
+    /// Boşsa okul öncesi akış bugünkü sırada (mod → konu → kimler) kalır.
+    func pilotFriendChoices(age: Int) -> [CompanionChoice]
+    /// Bu arkadaşla (`nil`: herhangi biriyle) beşlinin yazabildiği modlar.
+    func pilotModes(forCompanionID companionID: String?, age: Int) -> [StoryMode]
+    /// Beşlinin bu modda bu arkadaşla (`nil`: Sürpriz, herhangi biriyle)
+    /// verebileceği kitapların kimlikleri, güvenlik süzgecinden sonra. Boşsa
+    /// bilinmiyor: ekran "hepsi okundu" demez (27 Kasım 2026).
+    func pilotBookIDs(mode: StoryMode, companionID: String?, age: Int) -> [String]
+    /// Konu seçilince istek eski motora gider (K4). Eski motorun bu istekte
+    /// gerçekten yazabildiği arkadaşlar, ekran süzgeci (`drawable`) olmadan.
+    func legacyWritableCompanionIDs(mode: StoryMode, age: Int, topicID: String?) -> [String]
 }
 
 /// The source the creation flow uses. The one place that names a provider.
 @MainActor
 enum StoryChoiceSources {
-    static var current: any StoryChoiceSource { OfflineStoryService.shared }
+    static var current: any StoryChoiceSource {
+        // Beş arkadaş pilotu (B5, K-C): yalnız Debug'da bayrakla.
+        StoryRuntimeFlags.fiveFriendsPilot
+            ? FiveFriendsChoiceSource(base: OfflineStoryService.shared)
+            : OfflineStoryService.shared
+    }
 }
 
 /// What to log when a source or the build fails.
@@ -135,15 +165,25 @@ func storyFailureDetail(_ error: Error) -> String {
 
 /// Why a story could not be written, as far as the parent needs to know (43).
 ///
-/// Only one reason is worth telling apart: the parent's content safety
-/// setting (FAZ 17) left nothing to tell. Everything else is one calm
-/// sentence; the detail goes to the log.
+/// Content safety and storage failures have distinct recovery messages.
+/// An unavailable story language asks the family to check the profile.
 enum StoryFailureReason: Equatable {
     case general
+    case storage
     /// The safety setting ruled out every story for these choices.
     case safetySetting
+    case unsupportedStoryLanguage
 
     init(_ error: Error) {
+        if error is LibraryShelf.NewStorySaveFailure {
+            self = .storage
+            return
+        }
+        if let failure = error as? OfflineStoryService.Failure,
+           case .unsupportedStoryLanguage = failure {
+            self = .unsupportedStoryLanguage
+            return
+        }
         let detail = storyFailureDetail(error)
         // The engine's rejection reasons for a safety rule (`ContentSafety`,
         // `OfflineStoryComposer.pool`) all name the parent's setting.
@@ -154,12 +194,16 @@ enum StoryFailureReason: Equatable {
                                 "clear of the topics the parent avoids", "carries a topic the parent avoids"]
 
     /// The sentence under the title. Never blames the child.
-    var message: String {
+    func message(in locale: Locale) -> String {
         switch self {
         case .general:
-            return "Bir şeyler yolunda gitmedi ama sorun sende değil. Tekrar deneyelim mi?"
+            return String(localized: "Bir şeyler yolunda gitmedi ama sorun sende değil. Tekrar deneyelim mi?", locale: locale)
+        case .storage:
+            return String(localized: "Masal kitaplığa kaydedilemedi. Tekrar deneyebilirsin.", locale: locale)
+        case .unsupportedStoryLanguage:
+            return String(localized: "Bu dilde henüz masal yazamıyoruz. Bir büyüğün profil ayarlarına bakabilir.", locale: locale)
         case .safetySetting:
-            return "Bu seçimlerle, güvenlik ayarlarına uyan bir masal bulunamadı. Başka bir masal türü deneyebilirsin; ayarlara bir büyüğün bakması da olur."
+            return String(localized: "Bu seçimlerle, güvenlik ayarlarına uyan bir masal bulunamadı. Başka bir masal türü deneyebilirsin; ayarlara bir büyüğün bakması da olur.", locale: locale)
         }
     }
 }
@@ -227,6 +271,11 @@ extension OfflineStoryService: StoryChoiceSource {
     func familyAnimalKindChoices() -> [FamilyAnimalKindChoice] {
         familyAnimalKinds().map { FamilyAnimalKindChoice(id: $0.id.rawValue, name: $0.name) }
     }
+
+    func legacyWritableCompanionIDs(mode: StoryMode, age: Int, topicID: String?) -> [String] {
+        companionCandidates(forIdeaID: nil, mode: mode, age: age, topicID: topicID, family: nil)
+            .map(\.id.rawValue)
+    }
 }
 
 extension StoryIdeaChoice {
@@ -254,4 +303,17 @@ extension CompanionChoice {
 extension StoryChoiceSource {
     /// Özel gün bilmeyen bir kaynak (örnekler, testler) çip göstermez.
     func occasionChoices(forAge age: Int, mode: StoryMode) -> [String] { [] }
+    /// Bugünkü sınır: sıralı listenin ilk üçü.
+    func companionDisplayLimit(forIdeaID ideaID: String?, age: Int?, mode: StoryMode?,
+                               topicID: String?, family: FamilyCharacter?) -> Int { 3 }
+    /// The catalog is read before the flow opens: always ready.
+    var isReady: Bool { true }
+    func waitUntilReady() async {}
+    /// Beş arkadaşı bilmeyen kaynak: okul öncesi akış bugünkü sırada.
+    func pilotFriendChoices(age: Int) -> [CompanionChoice] { [] }
+    func pilotModes(forCompanionID companionID: String?, age: Int) -> [StoryMode] { [] }
+    func pilotBookIDs(mode: StoryMode, companionID: String?, age: Int) -> [String] { [] }
+    func legacyWritableCompanionIDs(mode: StoryMode, age: Int, topicID: String?) -> [String] {
+        companionChoices(forIdeaID: nil, mode: mode, age: age, topicID: topicID, family: nil).map(\.id)
+    }
 }

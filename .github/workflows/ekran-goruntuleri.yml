@@ -47,8 +47,10 @@ jobs:
           path: design-preview/screens
           retention-days: 14
 
+      # Başka daldan elle başlatılan tur yalnızca indirilebilir kopya bırakır;
+      # irem'e yalnızca irem'in kendi turu yazar (2 Aralık 2026).
       - name: Görüntüleri ve günlüğü irem dalına yaz
-        if: always()
+        if: always() && github.ref_name == 'irem'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

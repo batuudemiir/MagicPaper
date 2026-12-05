@@ -34,6 +34,7 @@ final class MPSpeech: NSObject, ObservableObject {
 
     @Published private(set) var isSpeaking = false
     @Published private(set) var isPaused = false
+    @Published private(set) var voiceUnavailable = false
 
     private let synthesizer = AVSpeechSynthesizer()
     /// Ailenin sesi çalarken.
@@ -67,33 +68,55 @@ final class MPSpeech: NSObject, ObservableObject {
         try? AVAudioSession.sharedInstance().setActive(false, options: .notifyOthersOnDeactivation)
     }
 
-    /// Cihazdaki en iyi Türkçe ses (FAZ 17): yüklüyse premium ya da
-    /// geliştirilmiş ses, yoksa sistem varsayılanı.
     private func voice(for language: String) -> AVSpeechSynthesisVoice? {
-        let candidates = AVSpeechSynthesisVoice.speechVoices().filter { $0.language == language }
-        if let best = candidates.max(by: { $0.quality.rawValue < $1.quality.rawValue }) { return best }
-        return AVSpeechSynthesisVoice(language: language) ?? AVSpeechSynthesisVoice(language: "tr-TR")
+        let voices = AVSpeechSynthesisVoice.speechVoices()
+        let exact = voices.filter { $0.language == language }
+        if let best = exact.max(by: { $0.quality.rawValue < $1.quality.rawValue }) { return best }
+
+        let code = Locale(identifier: language).language.languageCode
+        if let systemVoice = AVSpeechSynthesisVoice(language: language),
+           Locale(identifier: systemVoice.language).language.languageCode == code {
+            return systemVoice
+        }
+        return voices.filter { Locale(identifier: $0.language).language.languageCode == code }
+            .max(by: { $0.quality.rawValue < $1.quality.rawValue })
     }
 
     func speak(_ text: String, language: String = "tr-TR", recording: URL? = nil) {
+        speak(text, language: language, recording: recording, pitch: 1.05)
+    }
+
+    /// - Parameter pitch: okul öncesi akışta arkadaşları ayırmak için perde
+    ///   (26 Kasım 2026); anlatıcının perdesi 1.05.
+    func speak(_ text: String, language: String = "tr-TR", recording: URL? = nil, pitch: Float) {
         if let recording, play(recording) { return }
         let trimmed = text.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !trimmed.isEmpty else { return }
 
         stop()
+        guard let voice = voice(for: language) else {
+            voiceUnavailable = true
+            return
+        }
         activateSession()
 
         let utterance = AVSpeechUtterance(string: trimmed)
-        utterance.voice = voice(for: language)
+        utterance.voice = voice
         // Çocuğa okurken varsayılan hız fazla hızlı geliyor.
         utterance.rate = AVSpeechUtteranceDefaultSpeechRate * MPSettingsStore.shared.speechRate.multiplier
-        utterance.pitchMultiplier = 1.05
+        utterance.pitchMultiplier = pitch
         utterance.postUtteranceDelay = 0.2
 
         current = ObjectIdentifier(utterance)
         synthesizer.speak(utterance)
         isSpeaking = true
         isPaused = false
+    }
+
+    /// Arayüzün sesli cümlesi: stüdyo kaydı pakette varsa o, yoksa cihazın
+    /// sesi aynı cümleyi satırın perdesiyle okur (26 Kasım 2026).
+    func speak(_ line: MPVoiceLine) {
+        speak(line.text, recording: line.recording, pitch: line.pitch)
     }
 
     /// Ailenin sesiyle kaydedilmiş sayfa. Dosya açılmazsa anlatıcıya kalır.
@@ -133,6 +156,7 @@ final class MPSpeech: NSObject, ObservableObject {
     }
 
     func stop() {
+        voiceUnavailable = false
         player?.stop()
         player = nil
         if synthesizer.isSpeaking || synthesizer.isPaused {

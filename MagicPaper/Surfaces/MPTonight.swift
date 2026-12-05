@@ -9,7 +9,16 @@ enum MPTonight: Equatable, Sendable {
     case bedtime(Bedtime)
     case resume(Resume)
     case unread(Daily)
+    case reread(Daily)
     case readToday
+
+    var bookLink: MPSurfaceLink? {
+        switch self {
+        case .resume(let book): return .resumeBook(book.storyID, book.source)
+        case .unread(let book), .reread(let book): return book.storyID.map { .recommendedBook($0, book.source) }
+        default: return nil
+        }
+    }
 
     struct Bedtime: Codable, Equatable, Sendable {
         let hour: Int
@@ -19,7 +28,11 @@ enum MPTonight: Equatable, Sendable {
         var clockLabel: String { MPTonight.clockLabel(hour: hour, minute: minute) }
     }
 
+    enum BookSource: String, Codable, Sendable { case catalog, original }
+
     struct Resume: Codable, Equatable, Sendable {
+        // A missing source is a personal book, including older widget snapshots.
+        var source: BookSource? = nil
         let storyID: UUID
         let title: String
         /// 1'den başlayan, okunacak sayfa.
@@ -28,9 +41,30 @@ enum MPTonight: Equatable, Sendable {
         let progress: Double
     }
 
+    struct ResumeCandidate {
+        let book: Resume
+        let lastReadAt: Date?
+
+        static func latest(_ personal: ResumeCandidate?, _ catalog: ResumeCandidate?) -> Resume? {
+            guard let personal else { return catalog?.book }
+            guard let catalog else { return personal.book }
+            switch (personal.lastReadAt, catalog.lastReadAt) {
+            case let (a?, b?) where a != b: return a > b ? personal.book : catalog.book
+            case (nil, _?): return catalog.book
+            case (_?, nil): return personal.book
+            default:
+                return personal.book.storyID.uuidString <= catalog.book.storyID.uuidString
+                    ? personal.book : catalog.book
+            }
+        }
+    }
+
     struct Daily: Codable, Equatable, Sendable {
         let title: String
         let minutes: Int
+        var storyID: UUID? = nil
+        var source: BookSource? = nil
+        var isReread: Bool? = nil
     }
 
     struct Inputs: Equatable, Sendable {
@@ -46,7 +80,9 @@ enum MPTonight: Equatable, Sendable {
             return .bedtime(bedtime)
         }
         if let resume = inputs.resume { return .resume(resume) }
-        if !inputs.readToday, let daily = inputs.daily { return .unread(daily) }
+        if !inputs.readToday, let daily = inputs.daily {
+            return daily.isReread == true ? .reread(daily) : .unread(daily)
+        }
         return .readToday
     }
 

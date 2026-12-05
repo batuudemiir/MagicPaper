@@ -323,10 +323,13 @@ public struct Publisher {
             package = try packageReference(path: "catalog/\(version).json")
         }
 
-        let originals = try publishOriginalCovers()
+        let entries = try OriginalLibrary.loadPublished(repo: repo)
+        let weeklyPicks = try loadWeeklyPicks(originals: entries)
+        let originals = try publishOriginalCovers(entries)
         let feed = FeedFile(feedVersion: (previous?.feedVersion ?? 0) + 1, publishedAt: today,
                             stories: stories, catalogPackage: package,
-                            originals: originals.isEmpty ? nil : originals)
+                            originals: originals.isEmpty ? nil : originals, weeklyPicks: weeklyPicks,
+                            flags: previous?.flags)
         let data = try feed.encoded()
         try FileManager.default.createDirectory(at: repo.content, withIntermediateDirectories: true)
         try data.write(to: repo.feed, options: .atomic)
@@ -338,10 +341,38 @@ public struct Publisher {
         return feed
     }
 
+    private func loadWeeklyPicks(originals: [OriginalEntry]) throws -> FeedWeeklyPicks? {
+        let source = repo.root.appendingPathComponent("Content/DailyFeed/weekly-picks.json")
+        let data: Data
+        do {
+            data = try Data(contentsOf: source)
+        } catch let error as CocoaError where error.code == .fileReadNoSuchFile {
+            return nil
+        }
+        let selection = try JSONDecoder().decode(FeedWeeklyPicks.self, from: data)
+        guard selection.isWellFormed else {
+            throw PublishError.message("weekly-picks.json: geçerli tarih aralığı ve 1–12 benzersiz masal kimliği gerekli.")
+        }
+
+        struct Catalog: Decodable {
+            struct Item: Decodable { let id: UUID }
+            let tales: [Item]
+            let series: [Item]
+        }
+        let bundled = repo.root.appendingPathComponent("MagicPaper/Screens/Gunluk/Model/classics_catalog.json")
+        let catalog = try JSONDecoder().decode(Catalog.self, from: Data(contentsOf: bundled))
+        let known = Set(catalog.tales.map(\.id) + catalog.series.map(\.id)
+            + originals.compactMap { UUID(uuidString: $0.tale.id) })
+        let unknown = selection.ids.filter { !known.contains($0) }
+        guard unknown.isEmpty else {
+            throw PublishError.message("weekly-picks.json: katalogda veya onaylı Original rafında bulunmayan kimlikler: \(unknown)")
+        }
+        return selection
+    }
+
     /// Yayımlanmış Original'lerin kapaklarını `content/originals/`'a yazar,
     /// akıştan çıkanları siler. Akışa girecek kayıtları kapak özetiyle döndürür.
-    func publishOriginalCovers() throws -> [OriginalFile] {
-        let entries = try OriginalLibrary.loadPublished(repo: repo)
+    private func publishOriginalCovers(_ entries: [OriginalEntry]) throws -> [OriginalFile] {
         let folder = repo.hostedOriginals
         try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
         let keep = Set(entries.map { "\($0.tale.slug).jpg" })

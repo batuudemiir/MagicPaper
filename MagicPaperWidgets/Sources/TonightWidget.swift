@@ -59,7 +59,7 @@ struct TonightWidgetView: View {
                 .scaleEffect(1.08)
                 .accessibilityHidden(true)
         }
-        .widgetURL(MPSurfaceLink.tonight.url)
+        .widgetURL((tonight?.bookLink ?? .tonight).url)
         .accessibilityElement(children: .combine)
     }
 }

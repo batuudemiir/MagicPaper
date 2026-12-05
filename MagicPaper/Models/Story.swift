@@ -1,4 +1,5 @@
 import Foundation
+import StoryEngine
 import SwiftUI
 
 struct Story: Identifiable, Codable, Equatable {
@@ -98,6 +99,8 @@ struct StoryOrigin: Codable, Equatable {
     /// Which catalog produced it. Content grows; without this, "the same seed"
     /// stops meaning the same story and nobody can tell why.
     var catalogVersion: String
+    /// Exact source for future continuation; never backfilled by catalog version alone.
+    var contentSource: ContentSourceMetadata? = nil
     /// The cover this story was given, decided once from where it is set.
     ///
     /// Stored rather than derived on demand: a cover is a property of the book,
@@ -161,9 +164,50 @@ struct StoryOrigin: Codable, Equatable {
     /// sıradan masal ve bu alandan önce yazılmış her masal. Özel gün masalı
     /// devam ettirilmez.
     var occasionID: String? = nil
+    /// Beş arkadaş pilotu: masalın yazıldığı P56 kitabının kimliği (26 Kasım
+    /// 2026). Bir sonraki masalda motor bu çocuğun okuduğu kitapları atlasın
+    /// diye saklanıyor (`P56RecentBooks`). Kimlik, metin değil. Nil, eski
+    /// motorun her masalı ve bu alandan önce yazılmış her P56 masalı.
+    var p56BookID: String? = nil
 
     /// The mode this story was written in, old names included.
     var mode: StoryMode? { modeID.flatMap(StoryMode.init(storedID:)) }
+}
+
+extension StoryOrigin {
+    private enum CodingKeys: String, CodingKey {
+        case seed, storyIdeaID, blueprintID, settingID, companionID, discoveryID, fingerprint, catalogVersion
+        case contentSource, worldID, modeID, selectionStrategy, ageBand, subOptionID
+        case familyCharacterID, familyRelation, seriesID, seriesEpisode, variantIDs, recalled, occasionID
+        case p56BookID
+    }
+
+    init(from decoder: Decoder) throws {
+        let value = try decoder.container(keyedBy: CodingKeys.self)
+        seed = try value.decode(String.self, forKey: .seed)
+        storyIdeaID = try value.decodeIfPresent(String.self, forKey: .storyIdeaID)
+        blueprintID = try value.decode(String.self, forKey: .blueprintID)
+        settingID = try value.decode(String.self, forKey: .settingID)
+        companionID = try value.decode(String.self, forKey: .companionID)
+        discoveryID = try value.decode(String.self, forKey: .discoveryID)
+        fingerprint = try value.decode(String.self, forKey: .fingerprint)
+        catalogVersion = try value.decode(String.self, forKey: .catalogVersion)
+        contentSource = value.contains(.contentSource)
+            ? try value.decode(ContentSourceMetadata.self, forKey: .contentSource) : nil
+        worldID = try value.decodeIfPresent(String.self, forKey: .worldID)
+        modeID = try value.decodeIfPresent(String.self, forKey: .modeID)
+        selectionStrategy = try value.decodeIfPresent(String.self, forKey: .selectionStrategy)
+        ageBand = try value.decodeIfPresent(String.self, forKey: .ageBand)
+        subOptionID = try value.decodeIfPresent(String.self, forKey: .subOptionID)
+        familyCharacterID = try value.decodeIfPresent(String.self, forKey: .familyCharacterID)
+        familyRelation = try value.decodeIfPresent(String.self, forKey: .familyRelation)
+        seriesID = try value.decodeIfPresent(String.self, forKey: .seriesID)
+        seriesEpisode = try value.decodeIfPresent(Int.self, forKey: .seriesEpisode)
+        variantIDs = try value.decodeIfPresent([String].self, forKey: .variantIDs)
+        recalled = try value.decodeIfPresent(Bool.self, forKey: .recalled)
+        occasionID = try value.decodeIfPresent(String.self, forKey: .occasionID)
+        p56BookID = try value.decodeIfPresent(String.self, forKey: .p56BookID)
+    }
 }
 
 extension Story {
@@ -310,15 +354,31 @@ struct StoryPageArt: Codable, Equatable {
     }
 
     var isBundledSpot: Bool {
-        guard isSpot, schemaVersion == 1, let bindingPolicyVersion, [1, 2, 3].contains(bindingPolicyVersion),
+        guard isSpot, schemaVersion == 1, let bindingPolicyVersion, [1, 2, 3, 4].contains(bindingPolicyVersion),
               let assetRevision, assetRevision > 0,
               let subjectState, !subjectState.isEmpty, subjectState.allSatisfy({ !$0.isEmpty }),
               let variantIDs, !variantIDs.isEmpty, variantIDs.allSatisfy({ !$0.isEmpty }) else { return false }
+        if bindingPolicyVersion == 4 && !hasValidV4Metadata { return false }
         return [sourceID, assetDigest, styleRevision, bundledFileName, subjectID,
                 authoredSourceFingerprint, catalogVersion].allSatisfy {
             guard let value = $0 else { return false }
             return !value.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
         }
+    }
+
+    /// V4 pins have their own namespace; merely changing an old policy number
+    /// cannot make an unrelated saved image valid. No current policy is loaded here.
+    private var hasValidV4Metadata: Bool {
+        guard catalogVersion == "five-friends-56-runtime-v4",
+              styleRevision == "magicpaper-gouache-v4-1",
+              sourceID?.hasPrefix("v4_") == true,
+              let file = bundledFileName, file.hasPrefix("v4_"), file.hasSuffix(".mpart"),
+              StorySpotAssetResolver.isSafeFileName(file),
+              let digest = assetDigest, let proof = authoredSourceFingerprint,
+              P56StoryArtPolicy.isDigest(digest), P56StoryArtPolicy.isDigest(proof),
+              variantIDs?.count == 1,
+              variantIDs?.allSatisfy({ $0.hasPrefix("p56_runtime_p56_v4_") }) == true else { return false }
+        return true
     }
 
     var description: String? {
@@ -529,6 +589,14 @@ enum StoryLanguage: String, CaseIterable, Codable {
         }
     }
     
+    var narrationLanguage: String {
+        switch self {
+        case .turkish: "tr-TR"
+        case .english: "en-US"
+        default: rawValue
+        }
+    }
+
     var isRTL: Bool {
         return self == .arabic
     }

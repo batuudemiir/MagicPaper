@@ -1136,3 +1136,62 @@ Doğrulama: uygulama 145 test/0 hata/1 skip; render 1/0, sekiz sabit viewport g�
 **21 Kasım — kitap boyunca görsel başlangıç ölçümü:** Kullanıcı yol haritasını uygulamayı istedi, Tarçın kimlik taslağını onayladı. `docs/STORY_ART_ROADMAP.md` aktif takip. Altı açık5–6macera blueprint×100sabitseed, doğrudan composer→appmapper→JSON:600/600temizbaşarılı,4.800sayfa,221kitap1pin/379kitap0pin; tüm pinler açılışta, orta/son0. `WholeBookArtCoverageTests`1testgeçti; mevcut UI/motor/seçim/metin değişmedi, tam paket/cihaz doğrulaması değil. HamJSON ve rapor `design-handoff/proposals/2026-11-21-whole-book-art/`. Otomatik kaynak etiketleri yalnız aday sayılır. Pilot üç nesnenin p2detayları ve kanonikTarçın pozları; kapanış/orta katkısı için tam sayfa kaynak onayı gerekli. Kimlik onayı runtimepozların tüm durumlara onayı değildir.
 
 **22 Kasım — kitap boyunca pilot politika3:**6yeni görünüm/poz,21tam-sayfa kaynak kuralı; eski1/2pinleri korunur, yeni3kaydedilir/4reddedilir. AX ve kompakt spot sayfası çizim+metin tek scroll.101seçili test100geçti/1skip/0hata. Sabit600masal251pin(221önce),orta9/son2;356kitap görselsiz. Metin/eskiart karşılaştırması geçti. Telefon/VoiceOver/eklerin elle matrisi bekliyor. Kanıt `design-handoff/proposals/2026-11-21-whole-book-art/VALIDATION.md`.
+
+
+---
+
+## bes-arkadas-k01
+
+**22 Kasım 2026 — B yaklaşımı kullanıcı tarafından onaylandı, kaynak koruma temeli uygulandı.** Beş ana arkadaş, gerektiğinde ayrı konuk/uzman; üç modda kişiliğe uygun repertuvar, bütün şablonlara zorlama yok. `ContentSourceReference` (tam payload SHA + `offline-legacy-v1`), kayıpsız `ContentSourceMetadata`, `CatalogSnapshotStore` ve tarihsel resolver eklendi. Origin/SeriesPlan kaynak kimliği taşıyor; devam/ailesiz yeniden yazım tarihsel kaynağı kullanıyor, unlock kayıtlı sayfayı kopyalıyor. Ref'siz geçmişe bugünkü 2.1.0 otomatik atanmaz: compatibility tablosu boş, yeniden yazımda missing/ambiguous açık sınırdır; saved text/precomposed episodes kalır.
+
+Sabit ID binder yolu tüm havuzu gereksiz denetlemeyecek biçimde ortaklaştırıldı; habitat/safety/cast/konu ve ilk uygun duplicate/red sözleşmesi korunuyor. `StoryPage.==` ID-only olduğundan eski istemcinin source metadata'sını koruma kontrolü tam encoded sayfa değeriyle yapılır. Hesap silmede history + service source cache sıfırlanır.
+
+P56, `Content/Pilots/five-friends-56-v1/` altında yalnız editoryal korpus: 9 kurgu,30 kitap,240sayfa,15hücre,1251kaynak; üretim bundle'ında değil.8sayfa inceleme düzeltmesi yeni `_v2` kimliği aldı, önceki metin/hash korundu. Runtime beat/state, kişiselleştirme,1500seed ve art kabulü yapılmadı. Meslek/deniz/uzay ayrı teslim; Ragi marka/Originals rolünde. Yeni beşli üretim politikası açılmadı, push/deploy yok.
+
+Ayrıntı ve güncel test sonuçları: `docs/research/five-friends-k01-baseline/IMPLEMENTATION_REPORT.md` + `verification-summary.json`; okunabilir pilot: `docs/research/five-friends-pilot/OKUMA_DOSYASI.md`. Testte eski9–10learning devam yok varsayımı düzeltilip desteklenen9–10 ve desteksiz11–12 ayrı kontrol edildi. Mevcut252motor içerik dosyası hash0değişim. Başka oturumun seçim portresi/UI değişiklikleri bu teslimin sahipliğinde değil.
+
+
+## bes-arkadas-p56-runtime
+
+**25 Kasım 2026 — internal motor uygulanıp ölçüldü; üretim hâlâ kapalı.** Ayrı `offline-p56-v1` davranış/codec ve `P56ComposedStory`; legacy ContentPackage/StoryBeat/validator/katalog değişmez. Full payloadSHA, embedded authored source/book/causal evidence, açık ad-slot türevleri ve typed9kurgu faktları; U3 sahte need/anomaly kullanmaz, L3 bekleme gözlem değil destektir.15hücrede2mekanizma/30eşleşme; tek seededseçim/retry0. App P56InternalService yalnız explicit repo/payload/ref alır; singleton/UI/bundle kaydı yok. P56draft legacyStory/Series'e sahte ref ile yazılmaz. Kayıp/bozuk exactkaynağa currentfallback yok.
+
+Authoring30kitap240sayfa bağımsız okundu.4yeni metin düzeltmesi (2bağlaç, U2ayıçiftdönüş, gerçektestteyakalanan L2ayı16kelime cümlesinin bölünmesi) önceki8ile12revizyon; eskiID/metin/SHA ledger'da.240metadatarevizyonu aktör dizileri/kitap özeliprops/A3offscene kökleri ayırır.1252source. Atomicartmapping/soneditorialapproval yok.
+
+Sonuçlar `docs/research/five-friends-p56-runtime/verification-summary.json`, rapor `REPORT.md`. Seçili motor36test0hata; seçili iOS21test0hata;1500ilkdeneme1500başarı/0hata/0retry/30sabitkitap. İlk kitap tekrarı herhücrede2istek; sayfatekrarlarıglobaldir, hücrede1görünebilir. Bu genişkombinatoryalçeşitlilik değildir. Art1500kitap0pin; onaylıP56ruleyok;30tamkitap240sayfanın metin/kaynak/önce-sonra/eylem/temporalkanıtı art-handoff.json içinde. Görseliçinseeddeğişmez.
+
+SağlananContentSafety bağımsızetiketlerhenüzyokken unsupported; aile/konuk/recall/özelgün/seri/konu/diğeryaşbağlamları sessizce atılmaz, nedenlerbiriktirilir. L/FveA0kolları çalıştırılmadı.252legacyresourcehash0değişim; K1'in ref'siztarihselkaynak sınırı sürer. Meslek/deniz/uzay ayrıteslimler. Claude'a kullanıcıisteğiyle araçsızClaudeCodeüzerinden koordinasyonnotu iletildi ve yanıt alındı; bu bağımsızkodreviewdeğil. Detay/session `CLAUDE_ACKNOWLEDGEMENT.json`. Üretimyayını/artkabulü/çeşitlilikkabulü yok; push/deployyok.
+
+
+### 25 Kasım 2026 · P56 runtime v2 / ContentSafety (motor hattı)
+
+C4 v1 entegrasyonda `d4cb8c1`; b099d9b dışarıda. Ayrı runtime-v2 90 kitap/720 sayfa, hücre başına 6 kitap içerir; v1 exact bayt ve tarihsel kimliği korunur. P56PinnedSource etkin packageVersion+SHA, ayrı v1SHA256 taşır. Metadata iki sürümü birbirine dönüştürmez. Kaynak bağlı sayfa/başlık güvenlik incelemesi, sağlanan ContentSafety politikasını tek seçimden önce süzer; nil avoided bütün konulardan kaçınır. Konu/aile/seri/recall henüz unsupported. Seçili Release 65 test/1 skip/0 hata; uygulama ve tam entegrasyon kapısı açık. Ölçümler ve kapsam sınırları `docs/research/five-friends-p56-runtime/v2/REPORT.md`; görsel teslim aynı klasörde art-handoff.json. Yeni teslim karşı inceleme bekler, üretim kapalıdır.
+
+
+### 26 Kasım 2026 · V3 sesli karakter metinleri — aday, etkin değil
+
+Onaylı metin girişi yeni voice-v3 korpusuna ve runtime-v3 paketine taşındı; v1/v2 snapshot baytları ve aktif pin v2 korundu. 90 başlık/720 tam sayfa yeni safety/semantik/causal/art incelemesi aldı. Loader kaynak/safety bütünlüğünü kabul etse de 171 sayfa 12–17 kelime (5–6 bütçesi 18–38), 78 kitap composer'da reddediliyor. N1500:171 başarı/1329 ageBudget/retry0; lint90/0 ve ortak sayfa30% tek başına kabul değil. Metinler değiştirilmez; kimlikli düzeltme listesi research/five-friends-p56-runtime/v3/METIN_DUZELTME_LISTESI.md. L3 bear nefes tutma editoryal karar bekler; A2owl inherited agency açıklığı var. A3 sırası Swift ile uyumlu, ilk aksi inceleme geri çekildi. V3 etkinleştirilmez; app pin değişikliği Claude'da, doğrulama geçince ayrı teslim.
+
+
+### 26 Kasım 2026 · Düzeltilmiş V3 karakter sesi metinleri — kapılar geçti, pin v2
+
+Metin sahibinin177sayfa/1başlık düzeltmesi yeni kaynak/güvenlik/semantik/causal/art hash'leriyle yeniden kuruldu. V3güncelSHA855870c8462f167b4031058897c2ddfc8c5f513802ad057758c86e3ff5316c3c. SonRelease10/0;630fixture630başarı;N15001500başarı/0hata/0retry. Lint90/90,ortaksayfa30%,720sayfadaPython–Swiftmetrikfarkı0. Önceki171kısa sayfa,L3bearnefes tutma,A2owlkatkıengelleri kapandı. Pençeyle tutuş açık;kanat tutuşu yok. Küçük editoryal notlar raporda. Pin Batuhan onayı olmadan değişmez; etkinv2,v1/v2baytları korunur. Uygulama/bundlegeçişi ayrı;SnapshotStorev3 ve tarihselv2pin/testayrımı geçişte unutulmaz. Dalga1yeniiskelet/historyAPI ayrıteslim;buaday90kitaptır. Görsel/yayınonayı yok.
+
+
+### 26 Kasım2026 · Onaylı v3 motor pin geçişi
+
+Batuhan'ın“geçir”onayıyla etkinP56pinv3/SHA855870c8462f167b4031058897c2ddfc8c5f513802ad057758c86e3ff5316c3c. v2SHA ayrıimmutabletarihsel sabit; eskiV2testler aktifsabittenayrıldı.27Release/0hata;v1/v2/v3byteeşitliği korundu. Appbundle/SnapshotStorev3 ve gerçekappsave/reopensimülatör kapısı Claude'da,rootbunlarıkanıtlamadı. Kullanıcısırapin→dalga1→dalga2;appkapısıbeklenirken dalga runtimekoduyok,yalnızenvanter/typedhistoryplanıvar. Kaynak:research/five-friends-p56-runtime/v3-pin/REPORT.md.
+
+
+### 26 Kasım2026 · V4 kaynak adayı: yeni metin, kırmızı içerik kapısı
+
+V4ayrı90kitaplık voice/runtime,SHA1c8a21b56c40f051873b2f1bd956c21e016846911a082c1f11f37cb510b6a077;pinv3vev1/v2/v3bytekorundu.270güncelmetin/2160sayfa yeniden source-boundC3/semantic/causal/art aldı;kanonik270poollintpass,8eskikopyadahilham318poolfail. V4fixture616/630,N15001475/1500,retry0;iki p8“Yarın görüşürüz”CalmEndinguyumsuzluğu.15testtek kabul testinde4assertionred;V4entegrasyon/pinonayıyok. Dalga1bearleak+Dalga2bell+3conemath=5kesinsemantikengel;waveauthoringnotruntime. İkinci dalga teslimine nefes tutma geçmişiatfedilmedi. Actionlistresearch/five-friends-p56-runtime/v4/METIN_DUZELTME_LISTESI.md;metniClaudedüzeltir.
+
+
+## 26 Kasım 2026 — V4 düzeltme 2 sonucu
+
+18 sayfa/17 kitap yeniden bağlandı; 630/630 ve N1500/1500, Release 15/0, metrik720/0. Kaynak dalga engelleri kapandı; typed/runtime beklemede. Pin v3 korunur; v4 onayı ayrı. Güncel rapor: docs/research/five-friends-p56-runtime/v4/REPORT.md.
+
+
+## 26 Kasım 2026 — V4 motor pini etkin
+
+Kullanıcının sonraki pin commit’i talimatıyla etkin motor pini V4’e geçti. SHA256 `c06a5dfc3f586eae5d837926cab915be6b22480c20e11e02c9ea7fd5894990d6`; v3SHA256 geçmiş sabiti eklendi. V1–V4 payload baytları değişmedi. Yeniden derlenen Release: 7 test/0 hata. Önceki aday: 630/630, N1500/1500. Uygulama hattı V4 baytlarını paketleyip app testleri ve simülatör bayrak açık/kapalı kontrolünü tamamlayabilir; snapshot kayıtları yerel main birleşmesinden sonra. productionEnabled=false, artApproved=false. Push/merge yapılmadı. Kanıt: docs/research/five-friends-p56-runtime/v4/pin-transition.md.

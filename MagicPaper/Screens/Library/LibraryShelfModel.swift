@@ -5,9 +5,8 @@
 // 166 ms'lik donmanın dersi).
 //
 // İki tür kitap: çocuğun kendi masalları ve Günlük'ten açtığı klasikler.
-// Tek, başlıksız dizi (karar 21 Ekim 2026; Apple Books, Kindle, Audible
-// gibi): varsayılan son okunan önde, istenirse yeni yazılan ya da ada göre.
-// Her kitap bir kez görünür; ne zaman okunduğu kapağın altında yazar
+// Varsayılan görünümde kitaplar okuma durumuna göre gruplanır. Arama, süzgeç
+// ve alternatif sıralamalar tek dizi kullanır. Ne zaman okunduğu kapağın altında yazar
 // ("Dün · 4 dk"). Mod raf değil, süzgeç ve kapaktaki işarettir.
 
 import Foundation
@@ -48,7 +47,9 @@ struct LibraryItem: Identifiable, Equatable {
         return progress >= 0.5 ? "Yarısından çoğu okundu" : "Okumaya başladın"
     }
 
-    var isPartlyRead: Bool { progress > 0 && progress < 1 }
+    var canResumeFromFirstPage = false
+
+    var isPartlyRead: Bool { (progress > 0 || canResumeFromFirstPage) && progress < 1 }
 
     /// Tek rozet yeri: yarım → bölüm → favori.
     var badge: MPBookCover.Badge? {
@@ -74,7 +75,8 @@ struct LibraryItem: Identifiable, Equatable {
     var accessibilityStatus: String? {
         let status: String?
         switch badge {
-        case .progress(let p): status = "yarım, yüzde \(Int(p * 100)) okundu"
+        // İlk sayfada açık kalan masal da yarım sayılır; "yüzde 0 okundu" denmez.
+        case .progress(let p): status = Int(p * 100) > 0 ? "yarım, yüzde \(Int(p * 100)) okundu" : "yarım, okumaya başlandı"
         case .episode(let n, let total): status = "seri, \(n). bölüm, \(total) bölümden"
         case .favorite: status = "favori"
         case nil: status = progress >= 1 ? "okundu" : nil
@@ -84,7 +86,7 @@ struct LibraryItem: Identifiable, Equatable {
 
     static func == (lhs: LibraryItem, rhs: LibraryItem) -> Bool {
         lhs.id == rhs.id && lhs.progress == rhs.progress && lhs.isFavorite == rhs.isFavorite
-            && lhs.page?.current == rhs.page?.current
+            && lhs.page?.current == rhs.page?.current && lhs.canResumeFromFirstPage == rhs.canResumeFromFirstPage
             && lhs.title == rhs.title && lhs.episode?.number == rhs.episode?.number
             && lhs.lastActivity == rhs.lastActivity && lhs.art == rhs.art && lhs.when == rhs.when
     }
@@ -93,6 +95,8 @@ struct LibraryItem: Identifiable, Equatable {
 /// Kitaplığın süzgeci: çipler ve rafların "Tümü" bağlantısı.
 enum LibraryFilter: Hashable, Identifiable {
     case all
+    /// Çocuğun kendi yazdığı masallar (26 Kasım 2026: çipler üçe indi).
+    case stories
     case favorites
     case mode(StoryMode)
     case classics
@@ -102,6 +106,7 @@ enum LibraryFilter: Hashable, Identifiable {
     var title: String {
         switch self {
         case .all: return "Tümü"
+        case .stories: return "Masallarım"
         case .favorites: return "Favoriler"
         case .mode(let mode): return mode.title
         case .classics: return "Klasikler"
@@ -117,6 +122,7 @@ enum LibraryFilter: Hashable, Identifiable {
     func admits(_ item: LibraryItem) -> Bool {
         switch self {
         case .all: return true
+        case .stories: return item.kind == .story
         case .favorites: return item.isFavorite
         case .mode(let mode): return item.kind == .story && item.mode == mode
         case .classics: return item.kind == .classic
@@ -162,11 +168,13 @@ struct LibraryShelfModel: Equatable {
         Array(items.filter(\.isPartlyRead).prefix(limit))
     }
 
-    /// Çiplerde gösterilecek süzgeçler: içi dolu olanlar, sabit sırada.
-    /// "Tümü" her zaman başta.
+    /// Çiplerde gösterilecek süzgeçler (26 Kasım 2026, Batuhan: kitaplık
+    /// karışık görünüyordu): yalnızca "Tümü · Masallarım · Klasikler", ikisi de
+    /// doluysa. Tek tür kitap varsa çip yok, yalnızca "Tümü". Mod ve favori
+    /// süzgeçleri kalktı; mod kapağın renginden ve simgesinden belli.
     var availableFilters: [LibraryFilter] {
-        let candidates: [LibraryFilter] = [.favorites] + StoryMode.displayOrder.map { .mode($0) } + [.classics]
-        return [.all] + candidates.filter { filter in items.contains(where: filter.admits) }
+        guard storyCount > 0, classicCount > 0 else { return [.all] }
+        return [.all, .stories, .classics]
     }
 
     /// Göreli gün adı: Bugün · Dün · "3 gün önce" · "12 Ekim" (başka yılsa yılıyla).
@@ -232,7 +240,8 @@ extension LibraryShelfModel {
                                art: art(story),
                                searchText: fold(words.compactMap { $0 }.joined(separator: " ")),
                                page: story.pages.isEmpty ? nil
-                                   : (min((story.lastReadPage ?? 0) + 1, story.pages.count), story.pages.count))
+                                   : (min((story.lastReadPage ?? 0) + 1, story.pages.count), story.pages.count),
+                               canResumeFromFirstPage: MPContinueReading.isResumable(story))
         }
         list += classics.map { entry in
             let tale = entry.tale
@@ -255,6 +264,6 @@ extension LibraryShelfModel {
         if let asset = story.mpKitCoverAsset ?? story.mpDefaultCoverAsset { return .image(asset) }
         let mode = story.mpMode
         return .title(story.title, tone: mode?.tone ?? .sky, modeSymbol: mode?.symbol,
-                      worldSymbol: story.mpWorld.icon)
+                      worldSymbol: story.mpWorld.icon, companionID: story.origin?.companionID)
     }
 }

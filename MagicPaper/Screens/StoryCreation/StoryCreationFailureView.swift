@@ -8,23 +8,22 @@ struct StoryCreationFailureView: View {
 
     let onRetry: () -> Void
     let onClose: () -> Void
-    /// `StoryFailureReason(error).message`: güvenlik ayarının elediği masal
-    /// için ayrı, sakin bir cümle.
-    var message: String = "Bir şeyler yolunda gitmedi ama sorun sende değil. Tekrar deneyelim mi?"
+    var reason: StoryFailureReason = .general
+    @Environment(\.locale) private var locale
 
     var body: some View {
         VStack(spacing: 0) {
             HStack {
-                MPCircleButton(systemImage: "xmark", accessibilityLabel: "Kapat", action: onClose)
+                MPCircleButton(systemImage: "xmark", accessibilityLabel: String(localized: "Kapat", locale: locale), action: onClose)
                 Spacer()
             }
             .padding(.top, MPSpacing.sm)
 
-            MPStateView(mascot: .surprised, tone: .pink, title: "Masal biraz takılı kaldı",
-                        message: message) {
-                MPButton(title: "Tekrar dene", systemImage: "arrow.counterclockwise", fullWidth: true, action: onRetry)
+            MPStateView(mascot: .surprised, tone: .pink, title: String(localized: "Masal biraz takılı kaldı", locale: locale),
+                        message: reason.message(in: locale)) {
+                MPButton(title: String(localized: "Tekrar dene", locale: locale), systemImage: "arrow.counterclockwise", fullWidth: true, action: onRetry)
                     .padding(.horizontal, MPSpacing.xl)
-                MPButton(title: "Ana sayfaya dön", kind: .ghost, action: onClose)
+                MPButton(title: String(localized: "Ana sayfaya dön", locale: locale), kind: .ghost, action: onClose)
             }
         }
         .padding(.horizontal, MPSpacing.screenH)

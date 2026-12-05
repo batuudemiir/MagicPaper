@@ -31,8 +31,23 @@ class StoryGenerationManager: ObservableObject {
     private let library: LibraryShelf
     private var cancellables = Set<AnyCancellable>()
 
-    init(library: LibraryShelf, notifications: NotificationCenter = .default) {
+    /// Beş arkadaş pilotu (B4): yeni masalı eski motorun mu P56'nın mı yazacağı.
+    private let runtime: StoryRuntimeRouter
+    private let p56Writer: P56StoryWriter
+    /// How the child read their stories; P56 learns from it (27 Kasım 2026).
+    private let p56Usage: StoryUsageStore
+    /// The last `createStory` routing decision, reason code only; nil when the
+    /// request had no mode and the router was not asked.
+    private(set) var lastRuntimeDecision: StoryRuntimeDecision?
+
+    init(library: LibraryShelf, notifications: NotificationCenter = .default,
+         runtime: StoryRuntimeRouter = .shared,
+         p56Writer: P56StoryWriter = .appDefault,
+         p56Usage: StoryUsageStore = StoryUsageStore()) {
         self.library = library
+        self.runtime = runtime
+        self.p56Writer = p56Writer
+        self.p56Usage = p56Usage
         loadStories()
         auditStoriesMissingImageURLs()
         // A background launch on a locked device cannot read the story files
@@ -130,33 +145,26 @@ class StoryGenerationManager: ObservableObject {
     
     // MARK: - Public Helpers
     
-    func deleteStory(id: UUID) {
-        // Delete images from file system
-        fileManager.deleteStoryImages(storyId: id)
-        // Kendi sesin (FAZ 18): masalla birlikte kayıtları da gider.
-        VoiceRecordingStore.shared.deleteRecordings(for: id)
-        
-        // Remove from array
-        stories.removeAll { $0.id == id }
-        saveStories()
-        
-        logger.debug("✅ Story deleted: \(id)")
+    @discardableResult
+    func deleteStory(id: UUID) -> Bool {
+        deleteStories(ids: [id])
     }
 
-    /// Deletes several stories with one save — used when a child's profile,
-    /// and with it their shelf, is deleted.
-    func deleteStories(ids: Set<UUID>) {
-        guard !ids.isEmpty else { return }
-        for id in ids {
-            fileManager.deleteStoryImages(storyId: id)
-            VoiceRecordingStore.shared.deleteRecordings(for: id)
+    /// Keep any story whose authoritative record could not be removed.
+    @discardableResult
+    func deleteStories(ids: Set<UUID>) -> Bool {
+        guard !ids.isEmpty else { return true }
+        let deleted = library.deleteStories(ids, keeping: stories.filter { !ids.contains($0.id) })
+        if !deleted.isEmpty {
+            stories.removeAll { deleted.contains($0.id) }
+            for id in deleted {
+                fileManager.deleteStoryImages(storyId: id)
+                VoiceRecordingStore.shared.deleteRecordings(for: id)
+            }
         }
-        stories.removeAll { ids.contains($0.id) }
-        saveStories()
-
-        logger.debug("✅ \(ids.count) stories deleted")
+        return deleted == ids
     }
-    
+
     // Kütüphaneye hikaye ekle (metin/günlük hikayeler için)
     func addStoryToLibrary(_ story: Story) {
         // Aynı ID'ye sahip hikaye varsa güncelle, yoksa ekle
@@ -293,6 +301,56 @@ extension StoryGenerationManager {
             for: profile, library: stories, mode: mode, strategy: strategy,
             storyIdeaID: storyIdeaID, companionID: companionID,
             subOption: subOption, family: family, occasion: occasion)
+
+        // Beş arkadaş pilotu (B4, K-B): P56 yalnız isteğin tamamını taşıyabildiğinde
+        // yazar; taşıyamazsa ya da yazamazsa aynı bağlamla eski yol yazar.
+        lastRuntimeDecision = nil
+        if let mode {
+            var decision = await runtime.decide(StoryRuntimeRequest(
+                age: profile.age, mode: mode, companionID: companionID, family: family,
+                topicID: subOption, occasion: occasion?.kind.rawValue, safety: service.currentSafety))
+            // Seçilen kart bir söz; P56 onu taşıyamaz.
+            if case .p56 = decision.route, storyIdeaID != nil {
+                decision = StoryRuntimeDecision(route: .legacy, reason: .unsupportedRequest)
+            }
+            if case .p56(let source) = decision.route {
+                if let package = runtime.package(for: source) {
+                    do {
+                        // Okuma geçmişi (27 Kasım): okunanlar atlanır, göz atılanlar
+                        // sonra gelir, Sürpriz çocuğun bitirdiği arkadaşlara yaslanır.
+                        let usage = p56Usage.stats(for: profile.id)
+                        let story = try p56Writer.write(
+                            context: context, mode: mode, strategy: strategy,
+                            safety: service.currentSafety, package: package, seed: seed,
+                            recentBookIDs: P56RecentBooks.ids(forChild: profile.id, in: stories),
+                            glancedBookIDs: P56RecentBooks.glancedIDs(forChild: profile.id, in: stories, usage: usage),
+                            companionWeights: P56RecentBooks.companionWeights(forChild: profile.id, in: stories,
+                                                                               usage: usage),
+                            // Sevilen kitap (1 Aralık): Sürpriz'de arada bir geri gelir.
+                            favoriteBookIDs: P56RecentBooks.favoriteIDs(forChild: profile.id, in: stories,
+                                                                        usage: usage))
+                        if let writtenSource = story.origin?.contentSource?.p56Reference {
+                            decision = StoryRuntimeDecision(route: .p56(writtenSource), reason: nil)
+                        }
+                        lastRuntimeDecision = decision
+                        stories.insert(story, at: 0)
+                        saveStories()
+                        MPFunnel().record(.firstStory)
+                        return story
+                    } catch {
+                        // Son rota gerçekten yazan motordur (Codex incelemesi, 25 Kasım).
+                        decision = StoryRuntimeDecision(route: .legacy, reason: .composeFailed)
+                    }
+                } else {
+                    decision = StoryRuntimeDecision(route: .legacy, reason: .payloadUnavailable)
+                }
+            }
+            lastRuntimeDecision = decision
+            if let reason = decision.reason {
+                logger.info("Story runtime: legacy (\(reason.rawValue, privacy: .public))")
+            }
+        }
+
         let composed = try service.compose(context, seed: seed)
 
         let mapped = OfflineStoryMapper.appStory(
@@ -301,12 +359,14 @@ extension StoryGenerationManager {
             childProfileID: profile.id,
             storyIdeaID: storyIdeaID,
             catalogVersion: composed.catalogVersion,
+            contentSource: composed.contentSource,
             mode: mode,
             selectionStrategy: strategy,
             ageBand: service.servedBand(forAge: profile.age),
             subOption: subOption,
             familyCharacter: family,
-            occasion: occasion
+            occasion: occasion,
+            language: composed.language
         )
         // Masal dünyası hatırlar: E3'ten beri motorun içinde. Hatırlama
         // cümlesi ilk sayfada zaten var, `origin.recalled` eşlemeden geliyor.
@@ -322,10 +382,14 @@ extension StoryGenerationManager {
             existing: stories
         )
 
-        stories.insert(story, at: 0)
-        saveStories()
+        try persistNewStory(story)
         MPFunnel().record(.firstStory)
         return story
+    }
+
+    func persistNewStory(_ story: Story) throws {
+        try library.saveNewStory(story, alongside: stories)
+        stories.insert(story, at: 0)
     }
 
     /// The modes of this child's most recent stories, newest first.

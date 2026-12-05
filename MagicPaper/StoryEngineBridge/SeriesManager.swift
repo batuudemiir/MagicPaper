@@ -197,15 +197,14 @@ final class SeriesManager: ObservableObject {
         let finished = readToEnd || (library.getStory(id: story.id) ?? story).isFinished
         guard finished,
               story.status == .completed,
+              story.language == .turkish,
               let origin = story.origin,
               origin.selectionStrategy == StorySelectionStrategy.direct.rawValue,
               origin.seriesID == nil,
               // E6: a special day's story is one day's, like a surprise.
               origin.occasionID == nil,
               let childID = story.childProfileID,
-              let mode = origin.mode,
-              let band = origin.ageBand.flatMap(AgeBand.init),
-              service.seriesAvailable(mode: mode, band: band, settingID: origin.settingID)
+              service.seriesAvailable(from: origin)
         else { return .unavailable }
         let all = list(for: childID)
         // A story continues once (karar: 6 Ekim 2026): after its series is
@@ -242,7 +241,8 @@ final class SeriesManager: ObservableObject {
         let series = StorySeries(
             id: id, childID: childID, childName: story.childName,
             firstStoryID: story.id, firstStoryTitle: story.title,
-            plan: planned.plan, episodes: episodes, firstRead: clock.mark(), createdAt: clock.now())
+            plan: planned.plan, episodes: episodes, firstRead: clock.mark(),
+            createdAt: clock.now(), language: story.language)
         guard save(series) else { throw StartFailure.couldNotWrite }
         logger.info("Seri başladı (4 bölüm)")
         revision += 1
@@ -323,6 +323,8 @@ final class SeriesManager: ObservableObject {
     func familyCharacterRemoved(id: UUID, childID: UUID) {
         for var series in list(for: childID)
         where series.isOpen && series.plan.family?.characterID == id.uuidString {
+            // The current composer can only rewrite Turkish episodes.
+            guard series.language == .turkish else { continue }
             let plan = series.plan.withoutFamily()
             do {
                 let composed = try service.composeSeries(plan, childName: series.childName, family: nil)
@@ -371,6 +373,7 @@ final class SeriesManager: ObservableObject {
             childProfileID: childID,
             storyIdeaID: nil,
             catalogVersion: plan.catalogVersion,
+            contentSource: plan.contentSource,
             mode: plan.mode,
             selectionStrategy: strategy.flatMap(StorySelectionStrategy.init(rawValue:)),
             ageBand: plan.ageBand,
@@ -389,7 +392,7 @@ final class SeriesManager: ObservableObject {
     static func story(for episode: SeriesEpisode, of series: StorySeries, id: UUID) -> Story {
         Story(
             id: id, title: episode.title, childName: series.childName,
-            childProfileID: series.childID, theme: episode.theme, language: .turkish,
+            childProfileID: series.childID, theme: episode.theme, language: series.language,
             status: .completed, pages: episode.pages, origin: episode.origin)
     }
 }

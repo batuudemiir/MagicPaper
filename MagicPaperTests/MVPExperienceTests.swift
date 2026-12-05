@@ -204,7 +204,8 @@ final class MVPExperienceTests: XCTestCase {
             detail: calmOnly.explanation)), .safetySetting)
         XCTAssertEqual(StoryFailureReason(OfflineStoryService.Failure.noStoryForChoices(detail: "No template")),
                        .general)
-        XCTAssertNotEqual(StoryFailureReason.safetySetting.message, StoryFailureReason.general.message)
+        XCTAssertNotEqual(StoryFailureReason.safetySetting.message(in: Locale(identifier: "tr")),
+                          StoryFailureReason.general.message(in: Locale(identifier: "tr")))
     }
 
     /// The markers the app looks for are the ones the engine writes.

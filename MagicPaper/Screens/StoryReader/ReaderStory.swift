@@ -14,6 +14,8 @@ struct ReaderStory {
     let id: UUID
     let title: String
     let childName: String
+    let companionID: String?
+    let coverTone: MPWorldTone
     let accent: Color
     let symbol: String
     /// Masalın dünyası — dekorasyon ortamının ikincil sinyali.
@@ -24,6 +26,9 @@ struct ReaderStory {
     let coverAsset: String?
     let coverStyle: StoryCoverStyle
     let mosaicCover: MagicPaperCoverConfiguration?
+    /// Görselli masalın kendi kapak dosyası (cihazda); set ya da Günlük kapağı
+    /// varsa `nil`.
+    var coverFile: String? = nil
     /// Kapaktan sonraki ithaf yaprağının metni; yaprak yoksa `nil`.
     let dedication: StoryColophon.Dedication?
 
@@ -147,6 +152,8 @@ extension ReaderStory {
         self.id = story.id
         self.title = story.title
         self.childName = story.childName
+        self.companionID = story.origin?.companionID
+        self.coverTone = story.mpMode?.tone ?? .sky
         self.accent = story.mpAccent
         self.symbol = story.mpSymbol
         self.world = story.mpWorld
@@ -178,20 +185,25 @@ extension ReaderStory {
         self.pageCount = pages.count
         self.textLayout = ReaderTextLayout(ageBand: story.origin?.ageBand)
         
-        let cover = story.mpDefaultCoverAsset
+        // Kapak her kitabın ilk yaprağı (26 Kasım 2026, Batuhan): rafta
+        // görünen kapak okuyucuda da ilk sayfa. Önce setin teslim edilmiş
+        // kapağı (`mpKitCoverAsset`, Kitaplık'la aynı sıra), sonra Günlük
+        // kapağı, sonra görselli masalın kendi kapak dosyası; hiçbiri yoksa
+        // masalın kendi kâğıt mozaiği.
+        let cover = story.mpKitCoverAsset ?? story.mpDefaultCoverAsset
         self.coverAsset = cover
         self.coverStyle = story.mpCoverStyle
-        self.mosaicCover = story.mpCoverStyle == .magicPaperMosaic ? story.mpMosaicCover : nil
-        
-        // Metin masallarının kendi kapağı yok; ortak illüstrasyon veya
-        // jeneratif mozaik kapak yaprağı olarak kitabın başına konur.
-        // Görselli masal kendi kapağını taşıdığı için burada yaprak eklenmez.
-        let hasCoverLeaf = cover != nil || self.coverStyle == .magicPaperMosaic
+        let file = cover == nil && story.mpCoverStyle == .illustrated
+            ? [story.coverImageFileName, story.coverImageUrl].compactMap { $0 }.first { !$0.isEmpty }
+            : nil
+        self.coverFile = file
+        self.mosaicCover = cover == nil ? story.mpMosaicCover : nil
+        let hasCoverLeaf = true
         // İthaf kapağın arkasındadır: kapaksız (görselli) masal ithafla
         // açılmasın, boş masal da ithaf taşımasın.
         let dedicated = hasCoverLeaf && !pages.isEmpty && StoryColophon.hasDedication(story)
         self.dedication = dedicated
-            ? StoryColophon.dedication(childName: story.childName, date: story.createdAt)
+            ? StoryColophon.dedication(childName: story.childName, date: story.createdAt, language: story.language)
             : nil
         self.leaves = (hasCoverLeaf ? [ReaderLeaf.cover] : [])
             + (dedicated ? [ReaderLeaf.dedication] : [])

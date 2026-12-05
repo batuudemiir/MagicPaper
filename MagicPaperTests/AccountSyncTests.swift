@@ -135,6 +135,14 @@ final class AccountSyncTests: XCTestCase {
         XCTAssertEqual(back.createdAt, profile.createdAt, "dates keep full precision")
     }
 
+    func testAProfileLanguageTagSurvivesTheCloudPayload() throws {
+        var profile = UserProfile(name: "Ada")
+        profile.preferredStoryLanguageTag = "en-GB"
+        let payload = try FamilyRecordMapping.payload(for: profile, avatarColor: nil)
+        let child = try SyncCoding.decode(FamilyRecordMapping.SyncedChild.self, from: payload)
+        XCTAssertEqual(child.profile.preferredStoryLanguageTag, "en-GB")
+    }
+
     func testAStoryTravelsWithoutItsReadingPosition() throws {
         var story = ReaderFixtures.textStory(pages: 4)
         story.lastReadPage = 2

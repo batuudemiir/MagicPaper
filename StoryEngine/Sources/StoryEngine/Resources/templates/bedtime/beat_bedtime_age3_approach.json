@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 3,
+  "beat": "approach",
+  "locale": "tr",
+  "ageBand": "3-4",
+  "arc": "bedtime",
+  "editorialNote": "Ay ışığı mekanizmasının dördüncü sayfası.",
+  "lengthClasses": {
+    "paired": "5–12 kelime"
+  },
+  "variants": [
+    {
+      "id": "bt3_moon_ap_01",
+      "text": "{{child.name}} pencereye eğildi. Ayın ince ışığı perdeye vuruyordu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "paired",
+      "move": "bt3_moon_look_01",
+      "settingTraits": [
+        "isRestingPlace"
+      ]
+    },
+    {
+      "id": "bt3_moon_ap_02",
+      "text": "{{child.name}} lambanın yanına baktı. Ay yuvarlak tabağı aydınlatmıştı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "paired",
+      "move": "bt3_moon_look_02",
+      "settingTraits": [
+        "isRestingPlace"
+      ]
+    },
+    {
+      "id": "bt3_moon_ap_03",
+      "text": "Pencereden gelen ışık, yerde uzun bir çizgiye benziyordu.",
+      "requiredSlots": [],
+      "lengthClass": "paired",
+      "move": "bt3_moon_look_03",
+      "settingTraits": [
+        "isRestingPlace"
+      ]
+    },
+    {
+      "id": "bt3_moon_ap_04",
+      "text": "Ayın ışığı yastığın köşesini usulca aydınlattı.",
+      "requiredSlots": [],
+      "lengthClass": "paired",
+      "move": "bt3_moon_look_04",
+      "settingTraits": [
+        "isRestingPlace"
+      ]
+    }
+  ]
+}

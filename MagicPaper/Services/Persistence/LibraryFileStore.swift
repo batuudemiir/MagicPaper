@@ -296,8 +296,13 @@ final class LibraryFileStore {
         return urls.contains { $0.pathExtension == "json" }
     }
 
-    func deleteStory(id: UUID) {
-        try? fileManager.removeItem(at: storyURL(id))
+    func deleteStory(id: UUID) throws {
+        do {
+            try fileManager.removeItem(at: storyURL(id))
+        } catch let error as NSError where error.domain == NSCocoaErrorDomain
+            && error.code == NSFileNoSuchFileError {
+            // An already absent story satisfies a repeated deletion.
+        }
         writtenDigests[id] = nil
     }
 

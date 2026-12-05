@@ -18,6 +18,9 @@ struct ContentView: View {
     @ObservedObject private var surfaceRouter = MPSurfaceRouter.shared
     @Environment(\.scenePhase) private var scenePhase
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    /// Profil sekmesinin sessiz noktası (iOS 26 sistem çubuğu; eskisi `KidTabBar`'da).
+    @ObservedObject private var stickerNews = MPStickerNews.shared
+    @ObservedObject private var badgeNews = MPBadgeNews.shared
     /// Masal yaz dairesinden masal yazma ekranına yakınlaşma.
     @Namespace private var createZoom
     /// Kitaplıktaki kapaktan okuyucuya yakınlaşma (Faz 13).
@@ -29,6 +32,8 @@ struct ContentView: View {
     @State private var firstRun: FirstRunName?
     /// İlk masal hazırsa, kapak kapandıktan sonra okunur.
     @State private var firstStory: Story?
+    @State private var savedFirstStoryForLater = false
+    @AppStorage("mp_hasOpenedStoryCreation") private var hasOpenedStoryCreation = false
 
     var body: some View {
         content
@@ -111,8 +116,11 @@ struct ContentView: View {
             .onChange(of: profileManager.currentProfile?.safety) { _, _ in
                 OfflineStoryService.shared.currentSafety = profileManager.currentProfile?.effectiveSafety
             }
-            .onChange(of: profileManager.currentProfile?.id, initial: true) { _, id in
-                app.router.closePagesOfPreviousChild()
+            .onChange(of: profileManager.currentProfile?.id, initial: true) { previous, id in
+                // Yalnızca çocuk gerçekten değişince: ilk çağrıda (initial) önceki
+                // çocuk yok. Açılışta itilmiş sayfayı silmesin (24 Kasım 2026: ekran
+                // turunda menü sayfaları bu yüzden ana sayfa olarak çekiliyordu).
+                if previous != id { app.router.closePagesOfPreviousChild() }
                 MPStreak.shared.activate(profileID: id)
             // İçerik güvenliği (FAZ 17) çocuk başına: her sorgu ve masal bunu okur.
             OfflineStoryService.shared.currentSafety = profileManager.currentProfile?.effectiveSafety
@@ -197,23 +205,32 @@ struct ContentView: View {
                     .mpZoomDestination(story.id.uuidString,
                                        in: app.readerZoomID == story.id && !reduceMotion ? readerZoom : nil)
             }
-            .fullScreenCover(isPresented: $app.showPaywall) {
+            .fullScreenCover(isPresented: $app.showPaywall, onDismiss: { app.paywallDismissed() }) {
                 PaywallView().environmentObject(app)
             }
             .fullScreenCover(isPresented: $app.router.showGate, onDismiss: { app.router.gateDismissed() }) {
                 ParentalGateView(kind: app.router.gateIsRoomEntry ? .hold : .quiz,
                                  onSuccess: { app.router.gateSucceeded() }, onCancel: { app.router.showGate = false })
             }
+            .onChange(of: app.showStoryCreation) { _, isOpen in
+                if isOpen { hasOpenedStoryCreation = true }
+            }
             .fullScreenCover(item: $firstRun, onDismiss: {
                 if let story = firstStory {
                     firstStory = nil
                     app.read(story, fromStart: true)
+                } else if savedFirstStoryForLater {
+                    savedFirstStoryForLater = false
+                    app.showToast("İlk masalın Kitaplık’a kaydedildi.", symbol: "book")
                 }
             }) { run in
-                FirstRunView(childName: run.name) { story in
+                FirstRunView(childName: run.name, onFinish: { story in
                     firstStory = story
                     firstRun = nil
-                }
+                }, onSaveForLater: {
+                    savedFirstStoryForLater = true
+                    firstRun = nil
+                })
             }
             .fullScreenCover(isPresented: $app.router.showProfileAdd) {
                 ProfileCreationView(mode: .addAnother) { name in
@@ -259,21 +276,87 @@ struct ContentView: View {
         ZStack(alignment: .bottom) {
             MPColor.backgroundKid.ignoresSafeArea()
 
-            customKidTabs
+            if #available(iOS 26.0, *) {
+                systemKidTabs
+                // Eski mor Masal yaz dairesi, sistemin dairesinin üstünde (27 Kasım 2026).
+                MPCreateOverTabBar(label: "Masal yaz", onCreate: {
+                    createFromBar = true
+                    app.startStoryCreation()
+                }, zoom: reduceMotion ? nil : createZoom)
+            } else {
+                customKidTabs
+            }
         }
     }
 
-    /// Bütün sürümlerde kendi yüzen çubuğumuz (`KidTabBar`; 13 Kasım 2026:
-    /// "Masal yaz" ortada ve kapsülün içinde, sistemin `TabView`'ı bunu yapamıyor).
+    /// Alt çubuğun yuvası: dört sekme ve "Masal yaz".
+    private enum KidTabSlot: Hashable {
+        case tab(KidTab)
+        case create
+    }
+
+    /// iOS 26: sistemin Liquid Glass sekme çubuğu (26 Kasım 2026, Batuhan:
+    /// "drag to select değil, liquid glass uygula").
+    ///
+    /// Cam, mercek, sürükleyerek seçme, basılı tutunca büyük içerik ve
+    /// VoiceOver sistemden gelir. "Masal yaz" `.search` rolüyle sistemin ayrı
+    /// dairesinde, sekmelerin yanında durur (eski `KidTabBar` düzeni gibi).
+    /// Bir yer değil eylem: seçimi hiç tutulmaz, bağlama ona geçmek istediğinde
+    /// masal yazma açılır ve seçili sekme yerinde kalır. Sistem dairesinin
+    /// üstünde eski mor daire durur (`MPCreateOverTabBar`, 27 Kasım 2026);
+    /// ona dokununca masal yazma daireden büyüyerek açılır.
+    /// Seçili sekmeye yeniden dokununca bağlama aynı değeri yazar;
+    /// `selectKidTab` bunu "başa dön" sayar.
+    @available(iOS 26.0, *)
+    private var systemKidTabs: some View {
+        TabView(selection: Binding<KidTabSlot>(
+            get: { .tab(app.router.tab.kidTab) },
+            set: { next in
+                switch next {
+                case .tab(let tab): selectKidTab(tab)
+                case .create:
+                    MPHaptics.selection()
+                    app.startStoryCreation()
+                }
+            }
+        )) {
+            Tab("Ana sayfa", systemImage: "house", value: KidTabSlot.tab(.home)) {
+                KidTabStack(router: app.router, tab: .home) { HomeView() }
+            }
+            Tab("Masallar", systemImage: "book", value: KidTabSlot.tab(.gunluk)) {
+                GunlukView()
+            }
+            Tab("Kitaplık", systemImage: "books.vertical", value: KidTabSlot.tab(.library)) {
+                KidTabStack(router: app.router, tab: .library) { LibraryView() }
+            }
+            Tab("Profil", systemImage: "person.crop.circle", value: KidTabSlot.tab(.corner)) {
+                KidTabStack(router: app.router, tab: .corner) { KidCornerView() }
+            }
+            // Taze çıkartma ya da yeni rozet: Profil'de bir kez sessiz nokta.
+            .badge(hasCornerNews ? Text("") : nil)
+            Tab("Masal yaz", systemImage: "wand.and.sparkles", value: KidTabSlot.create, role: .search) {
+                MPColor.backgroundKid.ignoresSafeArea()
+            }
+        }
+        .tint(MP.C.brand)
+    }
+
+    /// Taze çıkartma ya da yeni rozet/kat (`KidTabBar.cornerNews` ile aynı kural).
+    private var hasCornerNews: Bool {
+        let child = profileManager.currentProfile?.id
+        return stickerNews.isFresh(child) || badgeNews.hasDot(child)
+    }
+
+    /// iOS 26 öncesi: kendi yüzen çubuğumuz (`KidTabBar`, cam `mpGlassSurface`).
     private var customKidTabs: some View {
         // Sekmeler yumuşak bir kayma ve solmayla değişir; Reduce Motion'da
         // yalnızca solma.
         ZStack {
             switch app.router.tab {
-            case .home:    KidTabStack(tab: .home) { HomeView() }.transition(tabTransition)
+            case .home:    KidTabStack(router: app.router, tab: .home) { HomeView() }.transition(tabTransition)
             case .gunluk:  GunlukView().transition(tabTransition)
-            case .library: KidTabStack(tab: .library) { LibraryView() }.transition(tabTransition)
-            case .corner:  KidTabStack(tab: .corner) { KidCornerView() }.transition(tabTransition)
+            case .library: KidTabStack(router: app.router, tab: .library) { LibraryView() }.transition(tabTransition)
+            case .corner:  KidTabStack(router: app.router, tab: .corner) { KidCornerView() }.transition(tabTransition)
             }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -285,7 +368,8 @@ struct ContentView: View {
                     createFromBar = true
                     app.startStoryCreation()
                 },
-                zoom: createZoom
+                zoom: createZoom,
+                showsCreateLabel: !hasOpenedStoryCreation
             )
         }
     }
@@ -300,7 +384,7 @@ struct ContentView: View {
     /// Ebeveyn odası tek sayfa (14 Kasım 2026): "Büyükler için". Güvenlik ve
     /// Ayarlar oradan itilen alt sayfalar; sekme çubuğu yok.
     private var parentRoot: some View {
-        ParentTabStack(tab: .overview) { ParentOverviewView() }
+        ParentTabStack(router: app.router, tab: .overview) { ParentOverviewView() }
     }
 
     // MARK: - Sheet'ler
@@ -320,6 +404,8 @@ struct ContentView: View {
             MPLockedSheet(capability: capability)
         case .menu:
             KidMenuSheet()
+        case .news:
+            HomeNewsSheet()
         }
     }
 }
@@ -334,14 +420,13 @@ struct ContentView: View {
 /// alt çubuk görünür kalır, sekme değişince yol korunur (SCREENS.md, HIG). Masallar
 /// kendi yığınını `GunlukRoute` ile kurar.
 private struct KidTabStack<Root: View>: View {
+    @ObservedObject var router: MPRouter
     let tab: MPTab
     @ViewBuilder var root: Root
 
-    @EnvironmentObject private var app: MPAppState
-
     var body: some View {
-        NavigationStack(path: Binding(get: { app.router.kidPaths[tab] ?? [] },
-                                      set: { app.router.kidPaths[tab] = $0 })) {
+        NavigationStack(path: Binding(get: { router.kidPaths[tab] ?? [] },
+                                      set: { router.kidPaths[tab] = $0 })) {
             root
                 .toolbar(.hidden, for: .navigationBar)
                 .navigationDestination(for: MPKidRoute.self) { route in
@@ -401,15 +486,14 @@ struct KidPageView: View {
 /// Ebeveyn sekmesinin yığını: alt sayfalar (`MPParentRoute`) açık olan sekmeye
 /// itilir; "Geri" `app.router.parentRoute`'u temizler.
 private struct ParentTabStack<Root: View>: View {
+    @ObservedObject var router: MPRouter
     let tab: MPParentTab
     @ViewBuilder var root: Root
 
-    @EnvironmentObject private var app: MPAppState
-
     var body: some View {
         NavigationStack(path: Binding(
-            get: { app.router.parentTab == tab ? app.router.parentPath : [] },
-            set: { if app.router.parentTab == tab { app.router.parentPath = $0 } }
+            get: { router.parentTab == tab ? router.parentPath : [] },
+            set: { if router.parentTab == tab { router.parentPath = $0 } }
         )) {
             root
                 .toolbar(.hidden, for: .navigationBar)
@@ -424,8 +508,14 @@ private struct ParentTabStack<Root: View>: View {
 private extension View {
     /// Kendi alt çubuğumuzun boşluğu yığının içine ulaşmaz (`GunlukLayout`);
     /// itilen sayfanın alt düğmesi çubuğun altında kalmasın.
+    /// iOS 26'da sistemin sekme çubuğu boşluğunu kendisi verir.
+    @ViewBuilder
     func kidTabBarClearance() -> some View {
-        safeAreaPadding(.bottom, MPSize.kidTabBarHeight)
+        if #available(iOS 26.0, *) {
+            self
+        } else {
+            safeAreaPadding(.bottom, MPSize.kidTabBarHeight)
+        }
     }
 }
 

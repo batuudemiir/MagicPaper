@@ -1,0 +1,228 @@
+{
+  "status": "editorial-exact-source-review",
+  "pages": [
+    {
+      "sourceID": "p56_wave1_pilot56_book_l5_hedgehog_v2_p04",
+      "sha256UTF8": "16191df6d6289d188b70e620cf376157a3e28a4216dc045be6fc8ddba4581da6",
+      "topics": [],
+      "emotion": "puzzlement",
+      "evidence": "Deniz kozalakları Kestane’nin dikenlerinden aldı. Onları boylarına göre yerlerine koydu. Büyük grupta hem taş hem kozalak vardı. “Başka türlü ayırmalıyım,” dedi Deniz."
+    },
+    {
+      "sourceID": "p56_wave1_pilot56_book_l5_hedgehog_v2_p07",
+      "sha256UTF8": "f343388e677745ecfb3423fb3216395434117e156c7e0a610163345f615e6ace",
+      "topics": [],
+      "emotion": "satisfaction",
+      "evidence": "Deniz bir kozalağı gösterdi. “İlk sırada boyuna baktım. Bu sırada pütürüne.” Kestane top gibi kıvrıldı. “Ben de pütürlüler grubundayım!” Deniz kıkırdadı."
+    },
+    {
+      "sourceID": "p56_wave1_pilot56_book_l5_hedgehog_event02_v2_p04",
+      "sha256UTF8": "16fdd8be5019c6467881d7ae57a375df6d3b8b942594edc0fbcef99451031451",
+      "topics": [],
+      "emotion": "puzzlement",
+      "evidence": "Deniz dikenlerdeki yaprakları renklerine göre geri koydu. İki gruba baktı. İkisinde de tırtıklı ve düz kenarlı yapraklar vardı. “Şimdi kenarlarına bakacağım,” dedi."
+    },
+    {
+      "sourceID": "p56_wave1_pilot56_book_l5_hedgehog_event02_v2_p07",
+      "sha256UTF8": "75098a16ebba0304c1fba73ab6ce6da04798fc80e784778f4648c765dc2c44f6",
+      "topics": [],
+      "emotion": "satisfaction",
+      "evidence": "Deniz tırtıklı yaprağı kaldırdı. “Önce sarıların yanındaydı. Şimdi kenarı tırtıklı olanların yanında.” Kestane yaprağa baktı. “Bu benim kuzenim!” Deniz gülümsedi."
+    },
+    {
+      "sourceID": "p56_wave1_pilot56_book_l5_hedgehog_event03_v2_p02",
+      "sha256UTF8": "034de0fb4d1a9c4860b277776957f73068f545ff98145075f6efee0dbd0a05b7",
+      "topics": [],
+      "emotion": "determination",
+      "evidence": "Deniz yere dallar dizdi. Kestane dalların arasından geçmeye çalıştı. “Önce uzun ve kısa diye ayıracağım,” dedi Deniz. Uzunları bir yana, kısaları öbür yana koydu."
+    },
+    {
+      "sourceID": "p56_wave1_pilot56_book_l5_hedgehog_event03_v2_p07",
+      "sha256UTF8": "497c7b3c80789a897bf44c1ea5deb7f78aae8bd26548428da875c9664741fbeb",
+      "topics": [],
+      "emotion": "satisfaction",
+      "evidence": "Deniz kısa, eğri dalı gösterdi. “Önce kısaların yanındaydı. Şimdi eğrilerin yanında.” Kestane dalın yanına kıvrıldı. “Ben de eğri gruptayım!” Deniz güldü."
+    },
+    {
+      "sourceID": "p56_wave1_pilot56_book_l5_owl_v2_p02",
+      "sha256UTF8": "249fcc5b306c8d04b4ff1046b91bf6030c7ef90ca9e10f534cb735cf443fc8ec",
+      "topics": [],
+      "emotion": "determination",
+      "evidence": "Deniz yığına baktı. Taşlar ve kozalaklar karışıktı. “Önce büyüklere ve küçüklere ayıracağım,” dedi. Yıldız yukarıdan izledi. Deniz büyükleri bir yana, küçükleri öbür yana koydu."
+    },
+    {
+      "sourceID": "p56_wave1_pilot56_book_l5_owl_v2_p07",
+      "sha256UTF8": "34c73015f12e719aef951d32aa58b5bdcd2648d55b65c0fc6ce5ff1406fa901d",
+      "topics": [],
+      "emotion": "satisfaction",
+      "evidence": "Deniz küçük kozalağı işaret etti. “Önce boyuna baktım. Şimdi pütürüne baktım. Kozalak aynı kozalak.” Yıldız iki yığına sırayla baktı. Deniz gülümsedi."
+    },
+    {
+      "sourceID": "p56_wave1_pilot56_book_l5_owl_event02_v2_p04",
+      "sha256UTF8": "908cee8b65a0392ffd004f8bbe226cde3ff9b66a15769cf77e05d1f1ecd338a3",
+      "topics": [],
+      "emotion": "puzzlement",
+      "evidence": "Yıldız yaprağı aldığı gruba bıraktı. Deniz iki gruba baktı. Her grupta hem tırtıklı hem düz kenarlı yaprak vardı. “Şimdi kenarlarına göre ayıracağım,” dedi."
+    },
+    {
+      "sourceID": "p56_wave1_pilot56_book_l5_owl_event02_v2_p07",
+      "sha256UTF8": "a5e6071f5d52dd01e9ada9ef6656f9a341cc9f9d0f226270634807a59fa68bc4",
+      "topics": [],
+      "emotion": "satisfaction",
+      "evidence": "Yıldız iki yığına baktı. “Hımm… sen ne görüyorsun?” dedi. Deniz bir sarı yaprağı gösterdi. “Önce sarı diye ayırdım. Şimdi kenarı düz diye ayırdım.” Yıldız gözlerini kıstı."
+    },
+    {
+      "sourceID": "p56_wave1_pilot56_book_l5_owl_event03_v2_p04",
+      "sha256UTF8": "f3c173f7b8a6801967e7a3c4a7d98cf8d5f24d50adee8b2cd2076adaba9f40ac",
+      "topics": [],
+      "emotion": "puzzlement",
+      "evidence": "Yıldız dalı aldığı yere bıraktı. Deniz iki gruba baktı. Her grupta düz dal da eğri dal da vardı. “Şimdi başka türlü ayıracağım,” dedi."
+    },
+    {
+      "sourceID": "p56_wave1_pilot56_book_l5_owl_event03_v2_p07",
+      "sha256UTF8": "ac880de8a83572f6c7bd8f32f4074fb4bd8e85fb3b1a092c7f7c510929f51989",
+      "topics": [],
+      "emotion": "satisfaction",
+      "evidence": "Yıldız düz dallara baktı. “Bunlar tünemek için iyi,” dedi. Deniz kısa dalı gösterdi. “Önce kısaların yanındaydı. Şimdi düzlerin yanında.” Yıldız bir dala tünemeyi denedi."
+    },
+    {
+      "sourceID": "p56_wave1_pilot56_book_l5_cat_v2_p03",
+      "sha256UTF8": "0f9e1de6f271d15c9a7797e39990d818edd01fbdc3cd1ddad06ec02876d91bb1",
+      "topics": [],
+      "emotion": "delight",
+      "evidence": "Simit yığınların yanından geçti. “Şehirde böyle değil ama,” dedi. “Orada her şey sıraya girer!” Kuyruğuyla yere uzun bir çizgi çizdi. Deniz kıkırdadı."
+    },
+    {
+      "sourceID": "p56_wave1_pilot56_book_l5_cat_v2_p07",
+      "sha256UTF8": "02d6a76af3cb3e205ea5a145bc8997d6107c91b082d154f2697a279f646cfecb",
+      "topics": [],
+      "emotion": "satisfaction",
+      "evidence": "Deniz bir taşı işaret etti. “Önce küçük diye ayırdım. Şimdi pürüzsüz diye ayırdım.” Simit iki gruba baktı. “Aynı taş, iki ayrı sıra!” Deniz gülümsedi."
+    },
+    {
+      "sourceID": "p56_wave1_pilot56_book_l5_cat_event03_v2_p02",
+      "sha256UTF8": "c5734b9844701a7107ea0e806b7bfd5ea83f9d96b6164a8304da98c79abe8758",
+      "topics": [],
+      "emotion": "determination",
+      "evidence": "Deniz yere dallar dizdi. “Önce uzunlara ve kısalara ayıracağım,” dedi. Uzunları bir yana, kısaları öbür yana koydu. Simit dallara merakla baktı."
+    },
+    {
+      "sourceID": "p56_wave1_pilot56_book_l5_cat_event03_v2_p03",
+      "sha256UTF8": "913f9a673c7e27c56bd44a6f5c9253b3c54859edc81d788ca14dc0115d1f1519",
+      "topics": [],
+      "emotion": "delight",
+      "evidence": "Simit en eğri dalı aldı ve kuyruğunun yanına koydu. “Bu dal benim kuyruğuma benziyor!” dedi. Deniz güldü. Simit’in kuyruğu da dal gibi kıvrıldı."
+    },
+    {
+      "sourceID": "p56_wave1_pilot56_book_l5_cat_event03_v2_p04",
+      "sha256UTF8": "ae661c14ee8709b3c4baf32ceea313742f49966c9ba8685ff638949261fb7f5e",
+      "topics": [],
+      "emotion": "puzzlement",
+      "evidence": "Simit dalı aldığı yere bıraktı. Deniz iki gruba baktı. Her grupta düz dal da eğri dal da vardı. “Şimdi başka türlü ayıracağım,” dedi."
+    },
+    {
+      "sourceID": "p56_wave1_pilot56_book_l5_cat_event03_v2_p07",
+      "sha256UTF8": "20bcb7bec1bca9ad748c1c38dc01a5cf955a8ca28d4fb9621b319a42714e1699",
+      "topics": [],
+      "emotion": "satisfaction",
+      "evidence": "Deniz kısa ve eğri dalı gösterdi. “Önce kısaların yanındaydı. Şimdi eğrilerin yanında.” Simit kuyruğunu kıvırdı. Deniz bıyıkların oynadığını görünce güldü."
+    },
+    {
+      "sourceID": "p56_wave1_pilot56_book_a6_hedgehog_v2_p04",
+      "sha256UTF8": "b422c141ad558948dd1d18c44158df421b7802283f97d0638caaf9a04fb94402",
+      "topics": [],
+      "emotion": "determination",
+      "evidence": "Deniz bir dal alıp toprağa harita çizdi. Haritada bir kaya, eğri bir ağaç ve bir çalılık vardı. Sonuna küçük bir piknik örtüsü koydu. Kestane kayanın yanında durdu."
+    },
+    {
+      "sourceID": "p56_wave1_pilot56_book_a6_cat_event02_v2_p04",
+      "sha256UTF8": "b3d3ba35c1c11fd370f8bca76aaa78e2622a632ff0e46b28906e138294493556",
+      "topics": [],
+      "emotion": "determination",
+      "evidence": "Deniz bir dal alıp toprağa resim çizdi. Bir kütük, beyaz bir taş ve iki çam çizdi. Sonuna minik bir bank ekledi. Simit çizimin üstüne basmamaya çalıştı."
+    },
+    {
+      "sourceID": "p56_wave1_pilot56_book_l5_cat_event02_v2_p04",
+      "sha256UTF8": "9bb2d1196301a535d68c98c3c7a0b7e67ed073c84aa9c107e4079747bd5ec45c",
+      "topics": [],
+      "emotion": "puzzlement",
+      "evidence": "Deniz sarı yaprakları bir yana, yeşilleri öbür yana koydu. İki yığında da hem düz hem tırtıklı kenarlar gördü. “Şimdi kenarlarına göre ayıracağım,” dedi."
+    },
+    {
+      "sourceID": "p56_wave1_pilot56_book_u4_hedgehog_event03_v2_p07",
+      "sha256UTF8": "b870367e3f4bc20a7fc8555bfeebb402e5d1db87a27534ba0a8f40e68c328d6e",
+      "topics": [
+        "weather"
+      ],
+      "emotion": "calm",
+      "evidence": "Pencerede yağmur artık durmuştu."
+    },
+    {
+      "sourceID": "p56_wave1_pilot56_book_l6_hedgehog_event02_v2_p04",
+      "sha256UTF8": "64a938f93a3d398ae298da19288438bc426f10430cf432abb87c0f7b68bac9bb",
+      "topics": [],
+      "emotion": "determination",
+      "evidence": "Deniz örtüyü ayaklarıyla ölçmeye başladı. Topuğunu hep öbür ayağının ucuna koydu. Örtü sekiz ayak tuttu. “Sekiz!” dedi Deniz. Kestane bankın altında kıpırdamadı."
+    },
+    {
+      "sourceID": "p56_wave1_pilot56_book_u6_hedgehog_event02_v2_p07",
+      "sha256UTF8": "b7cc2beb1c86b4fe94d8ef8f525278ed318bc589c08864da5d701a2f02cef017",
+      "topics": [
+        "darkness"
+      ],
+      "emotion": "calm",
+      "evidence": "Kestane trenin yanına sokuldu. Burnunu vagonun kenarına dayadı. Trenin ışığı sönüktü. Kestane’nin gözleri yavaşça kapandı. Odada yalnız gece lambası kaldı."
+    },
+    {
+      "sourceID": "p56_wave1_pilot56_book_u6_hedgehog_event03_v2_p01",
+      "sha256UTF8": "8730ea914e9a0cb6b6fbf5f5398b5be9d9f78566fb4a30c147c7f8eba1c4f49a",
+      "topics": [
+        "darkness"
+      ],
+      "emotion": "ease",
+      "evidence": "Ağaç Ev Odası’nda masa lambası yanıyordu. Deniz battaniyesine sarıldı. Kestane pencerenin altındaki minderdeydi. Burnunu perdeye uzatmıştı. Ay ışığı perdenin aralığından sızıyordu."
+    },
+    {
+      "sourceID": "p56_wave1_pilot56_book_u4_cat_v2_p05",
+      "sha256UTF8": "712366d7621d9118d3ff6eaf8132845cd075d1dcb7b8cd1ffac43787517c0d62",
+      "topics": [],
+      "emotion": "warmth",
+      "evidence": "Simit’in zili bir kez tın etti. Sonra Simit zilini patisiyle tuttu. Damlaları Deniz gibi yavaş saydı. Kuyruğu her nefeste kıvrıldı. Deniz gülümsedi. Zil sustu."
+    },
+    {
+      "sourceID": "p56_wave1_pilot56_book_u6_cat_event02_v2_p07",
+      "sha256UTF8": "1e88223b81b99d636acff53b3860f280a95e930a6ef7e24ee7c528c2a9b3e691",
+      "topics": [],
+      "emotion": "calm",
+      "evidence": "Simit trenin yanına kıvrıldı. Kuyruğunu burnuna doladı. Zilini patisinin altına aldı. Simit bir süre sessizce dinlendi. Deniz de ona bakıp gülümsedi."
+    },
+    {
+      "sourceID": "p56_wave1_pilot56_book_a6_cat_v2_p08",
+      "sha256UTF8": "9762a5a8e86ce68f0493d2e32c56cedbdc996b134f3478948730c476e419cda9",
+      "topics": [],
+      "emotion": "warmth",
+      "evidence": "Deniz yol ayrımında çizdiği haritayı düşündü. “Dönüşte de işaretleri izleriz,” dedi. “Senin haritan tabeladan iyi,” dedi Simit. Deniz gülümsedi. Simit piknik örtüsüne kıvrıldı."
+    },
+    {
+      "sourceID": "p56_wave1_pilot56_book_l4_bear_v2_p06",
+      "sha256UTF8": "5f015b3c1457dd009240c96eb1ac9379eb6516e1cfbe72e7f0a18e852aded685",
+      "topics": [],
+      "emotion": "insight",
+      "evidence": "“Benim çakılım dibe indi,” dedi Deniz. “Bu yapraksa suyun üstünde kaldı.” Deniz iki sonucu karşılaştırdı. Böğürtlen başını sallayıp onu dinledi."
+    },
+    {
+      "sourceID": "p56_wave1_pilot56_book_l4_fox_v2_p06",
+      "sha256UTF8": "f5c279c69401a03185884ba2a21649c22ec665d8800be4fe903daf1cfa90c907",
+      "topics": [],
+      "emotion": "insight",
+      "evidence": "“Bu çakıl dibe gitti,” dedi Deniz. “Bu yaprak suyun üstünde kaldı.” Deniz ikisini karşılaştırdı. Tarçın kuyruğunu sallayarak onu dinledi."
+    },
+    {
+      "sourceID": "p56_wave1_pilot56_book_l4_owl_v2_p06",
+      "sha256UTF8": "944f48461cf0eba353dd0c76cc2742e70500b8f022525b56bf3840bf09b4a745",
+      "topics": [],
+      "emotion": "insight",
+      "evidence": "“Koyduğum çakıl dibe indi,” dedi Deniz. “Bu yaprak ise üstte kaldı.” Deniz iki sonucu karşılaştırdı. Yıldız onu dikkatle dinledi."
+    }
+  ]
+}

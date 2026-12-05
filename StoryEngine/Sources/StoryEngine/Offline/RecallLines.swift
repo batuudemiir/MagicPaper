@@ -12,6 +12,8 @@ public enum RecallTier: String, Codable, Sendable, Hashable, CaseIterable {
     case oldFriends
     /// No companion to remember, but the child has been to this place.
     case placeAgain
+    /// The child and this companion found something together here.
+    case discoveryAgain
 
     /// The tier for a companion met in `stories` earlier stories.
     public static func forCompanion(storyCount: Int) -> RecallTier? {
@@ -23,7 +25,7 @@ public enum RecallTier: String, Codable, Sendable, Hashable, CaseIterable {
         }
     }
 
-    public var isCompanionTier: Bool { self != .placeAgain }
+    public var isCompanionTier: Bool { self != .placeAgain && self != .discoveryAgain }
 }
 
 /// Where a companion line says the two first met, if it says so at all.
@@ -69,7 +71,7 @@ public struct CatalogRecallLine: Decodable, Sendable, Hashable {
     /// The slots a recall line may use. `recall.place.name` only in a line
     /// whose `firstMet` is `elsewhere`, which must use it.
     public static let allowedSlots: Set<String> = [
-        "child.name", "companion.name", "companion.type", "setting.name", RecallComposer.placeSlot
+        "child.name", "companion.name", "companion.type", "setting.name", RecallComposer.placeSlot, RecallComposer.discoverySlot
     ]
 }
 
@@ -90,15 +92,35 @@ public struct RecallHistory: Sendable, Hashable {
         }
     }
 
+    public struct Discovery: Sendable, Hashable {
+        public let blueprintID: ContentID
+        public let settingID: ContentID
+        public let companionID: ContentID
+        public let discoveryID: ContentID
+
+        public init(blueprintID: ContentID, settingID: ContentID, companionID: ContentID, discoveryID: ContentID) {
+            self.blueprintID = blueprintID
+            self.settingID = settingID
+            self.companionID = companionID
+            self.discoveryID = discoveryID
+        }
+    }
+
+    public let discoveries: [Discovery]
     public let companions: [ContentID: Companion]
     public let visitedSettings: Set<ContentID>
 
-    public init(companions: [ContentID: Companion] = [:], visitedSettings: Set<ContentID> = []) {
+    public init(
+        companions: [ContentID: Companion] = [:],
+        visitedSettings: Set<ContentID> = [],
+        discoveries: [Discovery] = []
+    ) {
+        self.discoveries = discoveries
         self.companions = companions
         self.visitedSettings = visitedSettings
     }
 
-    public var isEmpty: Bool { companions.isEmpty && visitedSettings.isEmpty }
+    public var isEmpty: Bool { companions.isEmpty && visitedSettings.isEmpty && discoveries.isEmpty }
 }
 
 // MARK: - Choosing and writing the line
@@ -106,10 +128,11 @@ public struct RecallHistory: Sendable, Hashable {
 /// Picks and renders the recall sentence once the story's content is bound.
 ///
 /// Decided after binding because a surprise story's companion and place are
-/// not known before. The order is the one the app used (Faz 10): the
-/// companion first, a friendship being the stronger tie, then the place.
+/// not known before. A compatible past discovery takes precedence, then
+/// the companion and the place.
 enum RecallComposer {
     static let placeSlot = "recall.place.name"
+    static let discoverySlot = "recall.discovery.name"
 
     /// What this story can recall: the tier and, for a companion, where they
     /// first met. Nil when nothing in it is familiar.
@@ -117,6 +140,21 @@ enum RecallComposer {
         let tier: RecallTier
         let firstMet: RecallFirstMet?
         let firstSetting: CatalogSetting?
+    }
+
+    private static func recalledDiscovery(
+        history: RecallHistory, content: BoundContent, catalog: ContentCatalog, safety: ContentSafety?
+    ) -> CatalogObject? {
+        for event in history.discoveries {
+            guard event.settingID == content.setting.id, event.companionID == content.companion.id,
+                  event.discoveryID != content.discovery.id,
+                  let blueprint = catalog.blueprints.first(where: { $0.id == event.blueprintID }),
+                  safety?.admits(blueprint: blueprint) ?? true,
+                  let object = catalog.object(event.discoveryID),
+                  safety?.admits(object) ?? true else { continue }
+            return object
+        }
+        return nil
     }
 
     static func cue(history: RecallHistory, content: BoundContent, catalog: ContentCatalog) -> Cue? {
@@ -166,10 +204,17 @@ enum RecallComposer {
         band: AgeBand?,
         slots: [String: TurkishTextRenderer.Slot],
         recent: [Set<ContentID>],
-        seed: String
+        seed: String,
+        safety: ContentSafety? = nil,
+        previousEpisodeDiscovery: CatalogObject? = nil
     ) -> (id: ContentID, text: String)? {
-        guard let cue = cue(history: history, content: content, catalog: catalog) else { return nil }
-        let pool = pool(for: cue, band: band, in: catalog.recallLines)
+        let object = previousEpisodeDiscovery ?? recalledDiscovery(
+            history: history, content: content, catalog: catalog, safety: safety)
+        let discoveryCue = Cue(tier: .discoveryAgain, firstMet: nil, firstSetting: nil)
+        let discoveryLines = object == nil ? [] : pool(for: discoveryCue, band: band, in: catalog.recallLines)
+        guard let cue = discoveryLines.isEmpty ? cue(history: history, content: content, catalog: catalog) : discoveryCue
+        else { return nil }
+        let pool = discoveryLines.isEmpty ? pool(for: cue, band: band, in: catalog.recallLines) : discoveryLines
         guard !pool.isEmpty else { return nil }
 
         let window = recent.prefix(SelectionScoring.cooldownWindow)
@@ -184,6 +229,11 @@ enum RecallComposer {
             table[placeSlot] = .init(
                 place.name, isProperNoun: place.isProperNoun,
                 hasPossessiveEnding: place.hasPossessiveEnding, blocksSoftening: place.blocksSoftening)
+        }
+        if cue.tier == .discoveryAgain, let object {
+            // The remembered register ("kâğıt fener", not "renkli bir kâğıt
+            // fener"), as a series episode remembers its keepsake.
+            table[discoverySlot] = OfflineStoryComposer.keepsakeSlot(object)
         }
         let rendered = TurkishTextRenderer.render(chosen.text, slots: table)
         guard rendered.isClean else { return nil }

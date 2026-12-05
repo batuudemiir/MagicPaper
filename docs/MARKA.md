@@ -16,12 +16,13 @@ cevaplar. Söz için: `docs/SES_VE_SOZ.md`. Yol haritası: `docs/STARTUP_PLANI.m
 
 ## İmzalar
 
-Bir ekran, adı görünmese de bu dördünden tanınır:
+Bir ekran, adı görünmese de bu beşinden tanınır:
 
 1. **Sert alt kenar:** dokunulan kart ve birincil düğme gölgeyle değil, altındaki sert kenarla yükselir. Düğmeye basınca yüzü kenarın üstüne iner.
 2. **Ragi:** ekran başına en fazla bir tane, tek duygu.
 3. **Kitap ve kâğıt dili:** kapak, sayfa, cilt, ithaf, künye.
 4. **Mor ve beyaz:** eylem moru `#6A47B8`, çocuk zemini beyaz (`#FFFFFF`), gömük yüzey çok açık lila (`#F6F3FC`).
+5. **Kâğıt kenarı:** boyalı sahne bittiğinde sayfanın beyaz kâğıdı onun üstüne yuvarlak omuzlarla biner (`MPPaperLip`). Sahne beyaza degrade ile erimez.
 
 ## Renk
 
@@ -93,3 +94,13 @@ Batuhan’ın kararı: ana uygulama arayüzünde krem kullanılmaz. Çocuk zemin
 ## Sosyal medya illüstrasyonu · 17 Kasım 2026
 
 Batuhan’ın onayladığı yön: mat guaj dokulu, yumuşak hatlı çağdaş çocuk kitabı illüstrasyonu; beyaz ve mor/lila ana kimlik, çizimde ölçülü turkuaz ve mercan. Referans ve kurallar: [Sosyal medya görsel yönü](../marketing/social/brand/ART_DIRECTION.md). Bu onay uygulama illüstrasyonlarını değiştirmez.
+
+## Kitap sayfası · 2 Aralık 2026
+
+Batuhan'ın seçtiği yön (maket: https://claude.ai/artifact/2pGLfWWTMKd8hS14WhQYry, tasarım: `docs/superpowers/specs/2026-12-02-kitap-sayfasi-kimlik-design.md`). Uygulamada beş çizim dili yan yana duruyor: Ragi (parlak dijital çizgi film), Patikadaşlar (yumuşak boya), Originals (sinematik boya), Klasikler (eski gravür) ve ana sayfa manzarası. Üslupları birleştirmek yerine hepsi aynı kitabın levhaları gibi davranır:
+
+- **Sayfa:** beyaz kâğıt, mor mürekkep, sert alt kenar.
+- **Levha:** her çizim aynı çerçevede (`MPBookCover`, `mpKidSurface`), düz durur.
+- **Sahne:** tam genişlik boya yalnızca ana sayfa başlığında, masal detayının başında ve okuyucuda; altında kâğıt kenarı.
+- **Rehber:** Ragi ekranda en fazla bir kez; boş ekranlarda `MPStateView` (Ragi, başlık, bir cümle, tek düğme).
+- **Dünya:** ana sayfa manzarası Fısıldayan Orman olur; tarif `docs/marka/FISILDAYAN_ORMAN_MANZARA_TARIFI.md` Ana sayfa başlığı, Ragi ile beşlinin aynı karede durduğu tek yerdir (3 Aralık 2026, Batuhan): beşli sahneye boyanmıştır, her biri kendi işinde; Ragi ayrı katman olarak sağ altta, ekrandaki tek Ragi. Sahne: Masal Çayırı, Buluşma Ağacı; günün dört saati (sabah uyanıyorlar, gündüz birlikte okuyorlar, akşam Böğürtlen masal anlatıyor, gece uyuyorlar ve Yıldız nöbette).

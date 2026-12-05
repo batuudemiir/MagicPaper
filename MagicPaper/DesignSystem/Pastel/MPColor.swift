@@ -187,16 +187,19 @@ extension MPColor {
     static let shadowInk = Color(red: 45 / 255, green: 42 / 255, blue: 50 / 255)
     /// Kapak ve görsel üstü metnin karartması.
     static let coverScrim = Color(red: 20 / 255, green: 18 / 255, blue: 26 / 255)
-    /// Segment ve parça izi (çocuk alanı).
-    static let segmentTrack = Color(red: 0xEF / 255, green: 0xE8 / 255, blue: 0xDD / 255)
+    /// Segment ve parça izi (çocuk alanı). Lila nötr: arayüzde krem/bej yok
+    /// (17 Kasım kararı; kitap sayfası kimliği, 2 Aralık 2026).
+    static let segmentTrack = Color(red: 0xEE / 255, green: 0xEA / 255, blue: 0xF5 / 255)
     /// Sarı tonun okunur metni (hap, rozet, kapak başlığı; sarı zeminde 4.77:1).
     static let yellowText = Color(red: 0x8A / 255, green: 0x64 / 255, blue: 0)
     /// Yeşil tonun okunur metni (kapak başlığı; yeşil zeminde 5.1:1, 21 Ekim).
     static let greenText = Color(red: 0x35 / 255, green: 0x70 / 255, blue: 0x32 / 255)
-    /// Kilitli rozet: simge, daire, zemin.
-    static let lockedIcon = Color(red: 0xA3 / 255, green: 0x9D / 255, blue: 0x94 / 255)
-    static let lockedCircle = Color(red: 0xE4 / 255, green: 0xDE / 255, blue: 0xD4 / 255)
-    static let lockedFill = Color(red: 0xF1 / 255, green: 0xEC / 255, blue: 0xE4 / 255)
+    /// Kilitli rozet: simge, daire, zemin. Bej yerine lila nötr (2 Aralık
+    /// 2026, Batuhan: kitap sayfası kimliği); kilit simgesi ve "Kilitli"
+    /// yazısı ayrımı renkten bağımsız taşır.
+    static let lockedIcon = Color(red: 0xA2 / 255, green: 0x9B / 255, blue: 0xB3 / 255)
+    static let lockedCircle = Color(red: 0xE3 / 255, green: 0xDE / 255, blue: 0xEE / 255)
+    static let lockedFill = Color(red: 0xF2 / 255, green: 0xEF / 255, blue: 0xF7 / 255)
     /// Masal yazılıyor halkasının izi ve bekleyen aşama simgesi.
     static let ringTrack = Color(red: 0xEF / 255, green: 0xE6 / 255, blue: 0xF7 / 255)
     static let stageTodo = Color(red: 0x8C / 255, green: 0x87 / 255, blue: 0x92 / 255)
@@ -205,8 +208,12 @@ extension MPColor {
     static let bedtimeSkyBottom = Color(red: 0x1E / 255, green: 0x22 / 255, blue: 0x38 / 255)
     /// Ana sayfa sahnesinin gökyüzü: görselin en üst satırının rengi; görsel
     /// ekran genişliğine sığar, üstündeki boşluk bu renkle devam eder.
-    static let sceneSkyDay = Color(red: 0x3D / 255, green: 0xA0 / 255, blue: 0xF3 / 255)
-    static let sceneSkyNight = Color(red: 0x0C / 255, green: 0x21 / 255, blue: 0x5D / 255)
+    /// 3 Aralık 2026: Masal Çayırı · Buluşma Ağacı, dört zaman diliminin
+    /// görsellerinin üst satırı (`HomeScenePhase`).
+    static let sceneSkyMorning = Color(red: 0x94 / 255, green: 0xC0 / 255, blue: 0xF6 / 255)
+    static let sceneSkyDay = Color(red: 0x83 / 255, green: 0xC4 / 255, blue: 0xFC / 255)
+    static let sceneSkyEvening = Color(red: 0xF5 / 255, green: 0x89 / 255, blue: 0x69 / 255)
+    static let sceneSkyNight = Color(red: 0x01 / 255, green: 0x1A / 255, blue: 0x3F / 255)
     /// Başlık arkasındaki gökkuşağı (HeaderWash).
     static let washPink = Color(red: 0xFB / 255, green: 0xD3 / 255, blue: 0xE0 / 255)
     static let washYellow = Color(red: 0xFC / 255, green: 0xE8 / 255, blue: 0xB6 / 255)

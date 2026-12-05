@@ -13,9 +13,9 @@ enum KidTab: Hashable { case home, gunluk, library, corner }
 /// sert kenarlı bir dairede (cam değil; adı VoiceOver'da ve basılı tutunca
 /// okunur). Masal yazma ekranı dairenin içinden büyüyerek açılır (`mpZoomSource`).
 ///
-/// Bütün iOS sürümlerinde bu çubuk: 22 Ekim 2026'daki "iOS 26'da sistemin
-/// `TabView`'ı" kararının yerine geçti, çünkü sistem dairesi marka rengini ve
-/// sert kenarı taşıyamıyor. Kapsülün camı yine sistemin (`mpGlassSurface`).
+/// Yalnızca iOS 26 öncesinde (26 Kasım 2026, Batuhan): iOS 26'da sistemin
+/// Liquid Glass sekme çubuğu kullanılır (`ContentView.systemKidTabs`), "Masal
+/// yaz" orada `.search` rolüyle ayrı dairede. Kapsülün camı `mpGlassSurface`.
 ///
 /// Seçili sekmenin ikonu dolar, ikon ve adı marka renginde olur, arkasında
 /// lavanta bir yastık durur; diğerleri çizgi ve ikincil mürekkepte. Yastık
@@ -34,6 +34,7 @@ struct KidTabBar: View {
     let onCreate: () -> Void
     /// Masal yazma ekranının yakınlaşma kaynağı; `nil` ise olağan geçiş.
     var zoom: Namespace.ID? = nil
+    var showsCreateLabel = false
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
@@ -153,7 +154,15 @@ struct KidTabBar: View {
     /// değil, eylem; adı VoiceOver'da ve basılı tutunca okunur.
     private var createButton: some View {
         Button(action: onCreate) {
-            MPIcon(Self.createSymbol, size: MP.G.lg, weight: .semibold, symbolOnly: true)
+            VStack(spacing: 0) {
+                MPIcon(Self.createSymbol, size: showsCreateLabel ? MP.G.sm : MP.G.lg,
+                       weight: .semibold, symbolOnly: true)
+                if showsCreateLabel {
+                    Text("Masal yaz").mpText(.footnote).fontWeight(.bold)
+                        .dynamicTypeSize(...DynamicTypeSize.large)
+                        .fixedSize()
+                }
+            }
                 .foregroundStyle(MP.C.textOnBrand)
                 .frame(width: createSize, height: createSize)
                 .mpEdge(fill: MP.C.brand, edge: MP.C.brandEdge, radius: createSize / 2)

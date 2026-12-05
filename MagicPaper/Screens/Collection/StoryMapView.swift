@@ -1,8 +1,9 @@
 import SwiftUI
+import UIKit
 
 /// Masal haritası (Faz 10): çocuğun masallarda gittiği yerler. Her yer bir iğne:
-/// adı, kaç masal ve orada tanıştığı yol arkadaşları. Gidilmemiş yerler soluk bir
-/// "?" olarak durur; sayı ya da "kaldı" sözü yok (CLAUDE.md ilke 7).
+/// adı, kaç masal ve orada tanıştığı yol arkadaşları. Gidilmemiş yerler soluk
+/// bir çizimle görünür; adları ilk tamamlanan masalla açılır.
 struct StoryMapPlace: Identifiable, Equatable {
     let id: String
     let name: String
@@ -63,15 +64,14 @@ struct StoryMapView: View {
         } content: {
             if visitedCount == 0 {
                 MPStateView(mascot: .walking, title: "Haritan seni bekliyor",
-                            message: "Masalda gittiğin yerler bu haritada toplanır. İlk masalını yaz, ilk iğne buraya düşsün.") {
+                            message: "İlk masalını bitirdiğinde gittiğin yer burada renklenir.") {
                     MPButton(title: "Masal yaz", systemImage: "wand.and.sparkles") { app.startStoryCreation() }
                 }
-            } else {
-                LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: MPSpacing.md),
-                                         count: typeSize.isAccessibilitySize ? 1 : 2),
-                          spacing: MPSpacing.md) {
-                    ForEach(all) { place in pin(place) }
-                }
+            }
+            LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: MPSpacing.md),
+                                     count: typeSize.isAccessibilitySize ? 1 : 2),
+                      spacing: MPSpacing.md) {
+                ForEach(all) { place in pin(place) }
             }
         }
     }
@@ -81,8 +81,7 @@ struct StoryMapView: View {
         let tone = place.world?.tone ?? .lav
         if place.visited {
             VStack(alignment: .leading, spacing: MPSpacing.xs) {
-                MPIconTile(systemImage: place.world?.icon ?? "mappin", tone: tone, size: 44, filled: true)
-                    .accessibilityHidden(true)
+                illustration(place)
                 Text(place.name).mpText(.cardTitle).foregroundStyle(MPColor.textPrimary)
                     .fixedSize(horizontal: false, vertical: true)
                 Text(place.storyCount == 1 ? "1 masal" : "\(place.storyCount) masal")
@@ -94,18 +93,39 @@ struct StoryMapView: View {
                 }
             }
             .padding(MPSpacing.md)
-            .frame(maxWidth: .infinity, minHeight: 132, alignment: .topLeading)
+            .frame(maxWidth: .infinity, alignment: .topLeading)
             .mpKidSurface(tone.soft, edge: tone.edge)
             .accessibilityElement(children: .combine)
         } else {
             VStack(spacing: MPSpacing.xs) {
-                Text("?").mpText(.page).foregroundStyle(MPColor.textSecondary.opacity(0.6))
+                illustration(place)
                 Text("Henüz gidilmedi").mpText(.footnote).foregroundStyle(MPColor.textSecondary)
             }
-            .frame(maxWidth: .infinity, minHeight: 132)
+            .padding(MPSpacing.md)
+            .frame(maxWidth: .infinity)
             .background(RoundedRectangle(cornerRadius: MPRadius.card, style: .continuous)
                 .strokeBorder(MPColor.borderDashed, style: StrokeStyle(lineWidth: 2, dash: [6, 5])))
             .accessibilityLabel("Henüz gidilmemiş bir yer")
         }
+    }
+
+    private func illustration(_ place: StoryMapPlace) -> some View {
+        // Both catalog entries describe the same Fısıldayan Orman.
+        let artID = place.id == "setting_whispering_forest_001" ? "setting_forest_001" : place.id
+        return Color.clear
+            .aspectRatio(1.25, contentMode: .fit)
+            .overlay {
+                if let image = UIImage(named: "story_map_\(artID)") {
+                    Image(uiImage: image)
+                        .resizable()
+                        .scaledToFit()
+                        .saturation(place.visited ? 1 : 0)
+                        .opacity(place.visited ? 1 : 0.4)
+                } else {
+                    MPIconTile(systemImage: place.world?.icon ?? "mappin",
+                               tone: place.world?.tone ?? .lav, size: 44, filled: place.visited)
+                }
+            }
+            .accessibilityHidden(true)
     }
 }

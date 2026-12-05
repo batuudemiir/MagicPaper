@@ -134,6 +134,9 @@ struct ClassicTale: Codable, Identifiable, Equatable {
     let seriesID: UUID?
     let episode: Int?
 
+    /// Optional authored links to the story engine's interest vocabulary.
+    var storyInterestIDs: [String]? = nil
+
     var isEpisode: Bool { seriesID != nil }
 
     func text(_ narration: ClassicNarration) -> ClassicText {

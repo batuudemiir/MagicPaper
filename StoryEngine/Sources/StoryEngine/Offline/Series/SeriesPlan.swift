@@ -48,12 +48,18 @@ public struct PlannedEpisode: Codable, Sendable, Hashable {
     public let number: Int
     public let blueprintID: ContentID
     public let discoveryID: ContentID
+    /// The preceding continuation's discovery, absent on older saved episodes.
+    public let previousDiscoveryID: ContentID?
+    public let plotThreadID: ContentID?
     public let seed: String
 
-    public init(number: Int, blueprintID: ContentID, discoveryID: ContentID, seed: String) {
+    public init(number: Int, blueprintID: ContentID, discoveryID: ContentID, seed: String, previousDiscoveryID: ContentID? = nil,
+                plotThreadID: ContentID? = nil) {
         self.number = number
         self.blueprintID = blueprintID
         self.discoveryID = discoveryID
+        self.previousDiscoveryID = previousDiscoveryID
+        self.plotThreadID = plotThreadID
         self.seed = seed
     }
 }
@@ -71,6 +77,8 @@ public struct SeriesPlan: Codable, Sendable, Hashable {
     public let schemaVersion: Int
     public let seed: String
     public let catalogVersion: String
+    /// Exact authored source, absent on plans made before source pinning.
+    public private(set) var contentSource: ContentSourceMetadata?
     public let mode: StoryMode
     public let ageBand: AgeBand
     public let anchor: SeriesAnchor
@@ -89,12 +97,14 @@ public struct SeriesPlan: Codable, Sendable, Hashable {
         anchor: SeriesAnchor,
         family: SeriesFamily?,
         episodes: [PlannedEpisode],
-        safety: ContentSafety? = nil
+        safety: ContentSafety? = nil,
+        contentSource: ContentSourceMetadata? = nil
     ) {
         self.schemaVersion = Self.currentSchemaVersion
         self.safety = safety
         self.seed = seed
         self.catalogVersion = catalogVersion
+        self.contentSource = contentSource
         self.mode = mode
         self.ageBand = ageBand
         self.anchor = anchor
@@ -109,7 +119,38 @@ public struct SeriesPlan: Codable, Sendable, Hashable {
         return copy
     }
 
+    /// Used only after the host verified an omitted metadata field belongs to
+    /// the identical saved plan, e.g. a read mark sent by an older client.
+    public func withContentSource(_ source: ContentSourceMetadata) -> SeriesPlan {
+        var copy = self
+        copy.contentSource = source
+        return copy
+    }
+
+    public var plotThreadID: ContentID? { episodes.compactMap(\.plotThreadID).first }
+
     public func episode(_ number: Int) -> PlannedEpisode? { episodes.first { $0.number == number } }
+}
+
+extension SeriesPlan {
+    private enum CodingKeys: String, CodingKey {
+        case schemaVersion, seed, catalogVersion, contentSource, mode, ageBand, anchor, family, episodes, safety
+    }
+
+    public init(from decoder: Decoder) throws {
+        let values = try decoder.container(keyedBy: CodingKeys.self)
+        schemaVersion = try values.decode(Int.self, forKey: .schemaVersion)
+        seed = try values.decode(String.self, forKey: .seed)
+        catalogVersion = try values.decode(String.self, forKey: .catalogVersion)
+        contentSource = values.contains(.contentSource)
+            ? try values.decode(ContentSourceMetadata.self, forKey: .contentSource) : nil
+        mode = try values.decode(StoryMode.self, forKey: .mode)
+        ageBand = try values.decode(AgeBand.self, forKey: .ageBand)
+        anchor = try values.decode(SeriesAnchor.self, forKey: .anchor)
+        family = try values.decodeIfPresent(SeriesFamily.self, forKey: .family)
+        episodes = try values.decode([PlannedEpisode].self, forKey: .episodes)
+        safety = try values.decodeIfPresent(ContentSafety.self, forKey: .safety)
+    }
 }
 
 // MARK: - Planning
@@ -123,6 +164,7 @@ public enum SeriesPlanningError: Error, Sendable, Equatable, CustomStringConvert
     case noContinuation(mode: StoryMode, band: AgeBand, episode: Int)
     /// No discovery could be bound for this episode.
     case noDiscovery(episode: Int)
+    case sourceMismatch
 
     public var description: String {
         switch self {
@@ -130,6 +172,7 @@ public enum SeriesPlanningError: Error, Sendable, Equatable, CustomStringConvert
         case .noContinuation(let mode, let band, let episode):
             return "No continuation serves \(mode.rawValue) \(band) episode \(episode)"
         case .noDiscovery(let episode): return "No discovery fits episode \(episode)"
+        case .sourceMismatch: return "Series source is unavailable, unsupported or does not match the pinned source"
         }
     }
 }
@@ -174,8 +217,14 @@ public struct SeriesPlanner: Sendable {
         childName: String,
         seed: String,
         catalog: ContentCatalog,
-        safety: ContentSafety? = nil
+        safety: ContentSafety? = nil,
+        sourceReference: ContentSourceReference? = nil
     ) throws -> Result {
+        if let sourceReference {
+            guard sourceReference.isSupported, sourceReference.catalogVersion == catalog.version else {
+                throw SeriesPlanningError.sourceMismatch
+            }
+        }
         guard let keepsake = catalog.object(anchor.keepsakeID) else {
             throw SeriesPlanningError.unknownContent(anchor.keepsakeID)
         }
@@ -191,6 +240,9 @@ public struct SeriesPlanner: Sendable {
             try blueprint(for: number, mode: mode, band: band, arc: arc, seed: seed, catalog: catalog)
         }
 
+        let plotThread = catalog.series.plotThreads.first {
+            $0.isWellFormed && $0.settingID == anchor.settingID && $0.mode == mode && $0.ageBand == band.description
+        }
         let seriesFamily = family.map {
             SeriesFamily(characterID: familyCharacterID ?? "", relation: $0.relation,
                          animalKindID: $0.animalKind?.id)
@@ -215,7 +267,8 @@ public struct SeriesPlanner: Sendable {
                 seed: episodeSeed, allowReuse: allowReuse) {
                 let planned = PlannedEpisode(
                     number: number, blueprintID: blueprints[index].id,
-                    discoveryID: discovery, seed: episodeSeed)
+                    discoveryID: discovery, seed: episodeSeed, previousDiscoveryID: previous,
+                    plotThreadID: plotThread?.id)
                 guard let story = try? compose(
                     planned, blueprint: blueprints[index], anchor: anchor, keepsake: keepsake,
                     mode: mode, band: band, childName: childName, family: family,
@@ -246,7 +299,8 @@ public struct SeriesPlanner: Sendable {
 
         let plan = SeriesPlan(
             seed: seed, catalogVersion: catalog.version, mode: mode, ageBand: band,
-            anchor: anchor, family: seriesFamily, episodes: chosen.map(\.0), safety: safety)
+            anchor: anchor, family: seriesFamily, episodes: chosen.map(\.0), safety: safety,
+            contentSource: sourceReference.map { ContentSourceMetadata($0) })
         return Result(plan: plan, episodes: chosen.map(\.1))
     }
 
@@ -261,8 +315,16 @@ public struct SeriesPlanner: Sendable {
         _ plan: SeriesPlan,
         childName: String,
         family: FamilyCast?,
-        catalog: ContentCatalog
+        catalog: ContentCatalog,
+        sourceReference: ContentSourceReference? = nil
     ) throws -> [ComposedStory] {
+        guard plan.catalogVersion == catalog.version else { throw SeriesPlanningError.sourceMismatch }
+        if let pinned = plan.contentSource {
+            guard let expected = pinned.reference, expected.isSupported,
+                  expected.catalogVersion == catalog.version, expected == sourceReference else {
+                throw SeriesPlanningError.sourceMismatch
+            }
+        }
         guard let keepsake = catalog.object(plan.anchor.keepsakeID) else {
             throw SeriesPlanningError.unknownContent(plan.anchor.keepsakeID)
         }
@@ -306,9 +368,20 @@ public struct SeriesPlanner: Sendable {
             ageBand: band,
             family: family,
             safety: safety)
+        let thread = catalog.series.plotThreads.first {
+            $0.isWellFormed && $0.id == episode.plotThreadID && $0.settingID == anchor.settingID
+                && $0.mode == mode && $0.ageBand == band.description
+        }
         return try composer.composeEpisode(
             blueprint: blueprint, catalog: catalog, intent: intent,
-            episode: EpisodeContext(number: episode.number, keepsake: keepsake, avoiding: avoiding))
+            episode: EpisodeContext(
+                number: episode.number, keepsake: keepsake, avoiding: avoiding,
+                previousDiscovery: blueprint.arc == .bedtime ? nil : episode.previousDiscoveryID.flatMap(catalog.object),
+                plotLine: thread.flatMap { thread in
+                    thread.lines.first { $0.episode == episode.number }.map { line in
+                        .init(id: ContentID("\(thread.id.rawValue)_\(line.episode)"), text: line.text)
+                    }
+                }))
     }
 
     /// The continuation for one episode.

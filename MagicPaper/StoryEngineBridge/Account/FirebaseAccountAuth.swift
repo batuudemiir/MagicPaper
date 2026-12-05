@@ -80,6 +80,8 @@ final class FirebaseAccountAuth: AccountAuth {
             if provider == .emulator { UserDefaults.standard.set(true, forKey: Self.emulatorFlagKey) }
             return ParentAccount(uid: result.user.uid, provider: provider)
         } catch {
+            let failure = error as NSError
+            logger.error("Firebase sign-in failed for \(provider.rawValue, privacy: .public), domain \(failure.domain, privacy: .public), code \(failure.code, privacy: .public)")
             throw Self.map(error)
         }
     }
@@ -131,11 +133,17 @@ final class FirebaseAccountAuth: AccountAuth {
 
     private func googleCredential() async throws -> AuthCredential {
         guard let clientID = Self.googleClientID else { throw AccountError.googleUnavailable }
-        guard let presenter = Self.topViewController() else { throw AccountError.failed }
+        guard let presenter = Self.topViewController() else {
+            logger.error("Google sign-in has no presenting view controller")
+            throw AccountError.failed
+        }
         GIDSignIn.sharedInstance.configuration = GIDConfiguration(clientID: clientID)
         do {
             let result = try await GIDSignIn.sharedInstance.signIn(withPresenting: presenter)
-            guard let idToken = result.user.idToken?.tokenString else { throw AccountError.failed }
+            guard let idToken = result.user.idToken?.tokenString else {
+                logger.error("Google sign-in returned no identity token")
+                throw AccountError.failed
+            }
             return GoogleAuthProvider.credential(withIDToken: idToken,
                                                  accessToken: result.user.accessToken.tokenString)
         } catch let error as NSError where error.domain == kGIDSignInErrorDomain
@@ -144,6 +152,8 @@ final class FirebaseAccountAuth: AccountAuth {
         } catch let error as AccountError {
             throw error
         } catch {
+            let failure = error as NSError
+            logger.error("Google authorization failed, domain \(failure.domain, privacy: .public), code \(failure.code, privacy: .public)")
             throw Self.map(error)
         }
     }
@@ -192,8 +202,7 @@ final class FirebaseAccountAuth: AccountAuth {
     }
 }
 
-/// One Sign in with Apple request, nonce included. Asks for neither name nor
-/// e-mail: the account needs neither.
+/// One Sign in with Apple request with a nonce and an email scope.
 @MainActor
 final class AppleSignInFlow: NSObject, ASAuthorizationControllerDelegate, ASAuthorizationControllerPresentationContextProviding {
     struct Result {
@@ -230,6 +239,7 @@ final class AppleSignInFlow: NSObject, ASAuthorizationControllerDelegate, ASAuth
         guard let apple = authorization.credential as? ASAuthorizationAppleIDCredential,
               let tokenData = apple.identityToken,
               let token = String(data: tokenData, encoding: .utf8) else {
+            logger.error("Apple authorization returned no usable identity token")
             finish(.failure(AccountError.failed))
             return
         }
@@ -240,7 +250,13 @@ final class AppleSignInFlow: NSObject, ASAuthorizationControllerDelegate, ASAuth
 
     func authorizationController(controller: ASAuthorizationController, didCompleteWithError error: Error) {
         let code = (error as? ASAuthorizationError)?.code
-        finish(.failure(code == .canceled ? AccountError.cancelled : AccountError.failed))
+        guard code != .canceled else {
+            finish(.failure(AccountError.cancelled))
+            return
+        }
+        let failure = error as NSError
+        logger.error("Apple authorization failed, domain \(failure.domain, privacy: .public), code \(failure.code, privacy: .public)")
+        finish(.failure(AccountError.failed))
     }
 
     private func finish(_ result: Swift.Result<Result, Error>) {

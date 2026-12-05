@@ -25,6 +25,7 @@ struct StoryContext: Equatable {
     /// `SelectionScoring.historyWindow` (A1: satır penceresi içerikten uzun olabilir); stories without one are skipped.
     var recent: [StoryOrigin]
     var usage: [StoryUsage]
+    var readingInterests: Set<String> = []
     /// This child's newest titles, at most `StoryGenerationManager.titleMemory`.
     var recentTitles: Set<String>
     /// This child's stories, in library order.
@@ -35,6 +36,7 @@ struct StoryContext: Equatable {
     var recall: RecallHistory? = nil
     /// The special day this story is written for (E6), nil for every other.
     var occasion: OccasionRequest? = nil
+    var preferredStoryLanguageTag: String? = nil
 }
 
 /// A context never prints what it holds: `"\(context)"` in a log line would
@@ -84,6 +86,17 @@ struct StoryContextBuilder {
         occasion: OccasionRequest? = nil
     ) -> StoryContext {
         let own = Self.stories(of: profile, in: library)
+        let favorites = MPFavorites.shared
+        let progress = ClassicProgressStore.shared
+        let readingInterests: Set<String>
+        if progress.activeChildID == profile.id {
+            readingInterests = Set(progress.finishedIDs.flatMap { id -> [String] in
+                guard favorites.contains(id) else { return [] }
+                return ClassicsLibrary.shared.tale(id)?.storyInterestIDs ?? []
+            })
+        } else {
+            readingInterests = []
+        }
         return StoryContext(
             childName: profile.name,
             childProfileID: profile.id,
@@ -96,11 +109,13 @@ struct StoryContextBuilder {
             family: family,
             interests: profile.interests,
             recent: Self.recentOrigins(of: library, for: profile),
-            usage: usageStore.usage(of: own, for: profile.id),
+            usage: usageStore.usage(of: own, for: profile.id, favorites: favorites.ids),
+            readingInterests: readingInterests,
             recentTitles: Self.recentTitles(of: library, for: profile),
             childStories: own,
             recall: Self.recallHistory(of: own),
-            occasion: occasion
+            occasion: occasion,
+            preferredStoryLanguageTag: profile.preferredStoryLanguageTag
         )
     }
 
@@ -108,6 +123,13 @@ struct StoryContextBuilder {
     /// recall. One in either keeps this story without one: at most one recall
     /// in three stories, so the memory stays a surprise and not a formula.
     static let recallSpacing = 2
+
+    /// A story written by the five-friends P56 engine (B6).
+    static func isP56(_ origin: StoryOrigin?) -> Bool {
+        guard let origin else { return false }
+        return origin.contentSource?.p56Reference != nil
+            || origin.catalogVersion.hasPrefix("five-friends-56-runtime-")
+    }
 
     /// What the engine may recall from this child's stories (E3), or nil.
     ///
@@ -121,6 +143,9 @@ struct StoryContextBuilder {
 
         let earlier = childStories
             .filter { $0.isFinished && $0.origin != nil && $0.origin?.seriesEpisode == nil }
+            // Beş arkadaş pilotu (B6): P56 hatırlamayı henüz desteklemiyor; kaynağı
+            // düşmüş olsa da paket sürümünden tanınır.
+            .filter { !Self.isP56($0.origin) }
             .sorted { ($0.lastReadAt ?? $0.createdAt) < ($1.lastReadAt ?? $1.createdAt) }
         var companions: [ContentID: RecallHistory.Companion] = [:]
         var visited: Set<ContentID> = []
@@ -132,14 +157,20 @@ struct StoryContextBuilder {
             companions[companion] = .init(storyCount: count, firstSettingID: first)
             visited.insert(setting)
         }
-        let history = RecallHistory(companions: companions, visitedSettings: visited)
+        let discoveries: [RecallHistory.Discovery] = earlier.reversed().prefix(SelectionScoring.historyWindow).compactMap { story in
+            guard let origin = story.origin else { return nil }
+            return .init(blueprintID: ContentID(origin.blueprintID), settingID: ContentID(origin.settingID),
+                         companionID: ContentID(origin.companionID), discoveryID: ContentID(origin.discoveryID))
+        }
+        let history = RecallHistory(companions: companions, visitedSettings: visited, discoveries: discoveries)
         return history.isEmpty ? nil : history
     }
 
     /// The child's stories, in library order: by profile id, and by name for
     /// stories written before the id existed (`Story.belongs(to:)`).
     static func stories(of profile: UserProfile, in library: [Story]) -> [Story] {
-        library.filter { $0.belongs(to: profile) }
+        let familyProfiles = ProfileManager.shared.profiles
+        return library.filter { $0.isSolelyOwned(by: profile, among: familyProfiles) }
     }
 
     private static func newestFirst(of library: [Story], for profile: UserProfile) -> [Story] {

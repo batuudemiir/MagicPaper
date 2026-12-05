@@ -30,10 +30,13 @@ final class OfflineStoryService {
         /// A story was built, but its text has holes — a slot left unfilled or
         /// a suffix the renderer did not know — so it is not shown to a child.
         case defectiveDraft(detail: String)
+        case unsupportedStoryLanguage
 
         /// What to log.
         var detail: String {
             switch self {
+            case .unsupportedStoryLanguage:
+                return "Requested story language is unavailable"
             case .contentUnavailable(let detail),
                  .noStoryForChoices(let detail),
                  .defectiveDraft(let detail):
@@ -48,7 +51,7 @@ final class OfflineStoryService {
     /// variant shares will fail every attempt, and should.
     static let cleanDraftAttempts = 3
 
-    private var cached: ContentCatalog?
+    private var cachedSource: CatalogSourceResolver.Resolved?
     private var cachedReport: CatalogLoadReport?
     /// Interest coverage asks the binder about every tagged record; the answer
     /// only changes with the catalog, which is loaded once.
@@ -57,7 +60,15 @@ final class OfflineStoryService {
     private let selector = BlueprintSelector()
     private let composer = OfflineStoryComposer()
 
-    private init() {}
+    private let currentSource: () throws -> CatalogSourceResolver.Resolved
+    private let historical: HistoricalCatalogResolver
+
+    init(currentSource: @escaping () throws -> CatalogSourceResolver.Resolved = {
+        try CatalogSourceResolver.forThisLaunch().resolve()
+    }, historical: HistoricalCatalogResolver = .forThisBuild()) {
+        self.currentSource = currentSource
+        self.historical = historical
+    }
 
     /// Etkin çocuğun içerik güvenliği ayarı (FAZ 17). Uygulama profil
     /// değişince kurar (`ContentView`); `nil` süzgeç yok demektir, testler ve
@@ -72,22 +83,57 @@ final class OfflineStoryService {
     /// The bundle's, or a downloaded content package that passed every check
     /// (FAZ 15, `CatalogSourceResolver`). Decided once per launch: a package
     /// that arrives mid-session waits for the next one.
-    private func catalog() throws -> ContentCatalog {
-        if let cached { return cached }
+    private func source() throws -> CatalogSourceResolver.Resolved {
+        if let cachedSource { return cachedSource }
         do {
-            let result = try CatalogSourceResolver.forThisLaunch().resolve().result
-            cached = result.catalog
-            cachedReport = result.report
-            logger.debug("📚 \(result.report.summary)")
-            return result.catalog
+            let resolved = try currentSource()
+            guard let reference = resolved.contentSource.reference,
+                  reference.catalogVersion == resolved.result.catalog.version else {
+                throw Failure.contentUnavailable(detail: "Current catalog source is invalid")
+            }
+            cachedSource = resolved
+            cachedReport = resolved.result.report
+            return resolved
         } catch {
-            throw Failure.contentUnavailable(detail: String(describing: error))
+            throw Failure.contentUnavailable(detail: "Catalog source could not be archived or loaded")
+        }
+    }
+
+    private func catalog() throws -> ContentCatalog { try source().result.catalog }
+
+    /// Never asks the launch-current source to stand in for an old book.
+    private func historicalCatalog(_ metadata: ContentSourceMetadata?, version: String)
+        throws -> (catalog: ContentCatalog, reference: ContentSourceReference) {
+        let resolution = metadata.map { historical.resolve(metadata: $0) }
+            ?? historical.resolveLegacy(catalogVersion: version)
+        switch resolution {
+        case .exact(let result, let reference), .verifiedLegacy(let result, let reference):
+            guard reference.catalogVersion == version, result.catalog.version == version else {
+                throw Failure.contentUnavailable(detail: "Historical catalog version mismatch")
+            }
+            return (result.catalog, reference)
+        case .missing:
+            throw Failure.contentUnavailable(detail: "Historical catalog source is missing")
+        case .ambiguous:
+            throw Failure.contentUnavailable(detail: "Historical catalog source is ambiguous")
+        case .unsupported:
+            throw Failure.contentUnavailable(detail: "Historical catalog source is unsupported")
+        case .corrupt:
+            throw Failure.contentUnavailable(detail: "Historical catalog source is corrupt")
         }
     }
 
     var loadReport: CatalogLoadReport? { cachedReport }
 
     var catalogVersion: String { (try? catalog().version) ?? "unknown" }
+
+    /// Account erasure also removes source archives. The next new book must
+    /// archive again instead of reusing an in-memory reference to deleted bytes.
+    func resetSourceCache() {
+        cachedSource = nil
+        cachedReport = nil
+        cachedInterests = nil
+    }
 
     // MARK: - Age
 
@@ -294,6 +340,12 @@ final class OfflineStoryService {
         (try? catalog())?.companions.first { $0.id.rawValue == id }?.name
     }
 
+    /// One catalog companion as a choice, by id (B5: the five friends' names
+    /// and lines on the selection screen).
+    func companionChoice(id: String) -> CompanionChoice? {
+        (try? catalog())?.companions.first { $0.id.rawValue == id }.map(CompanionChoice.init)
+    }
+
     /// The fixed list of animal kinds a pet can be, in catalog order.
     func familyAnimalKinds() -> [CatalogFamilyAnimalKind] {
         (try? catalog())?.familyAnimalKinds ?? []
@@ -345,11 +397,13 @@ final class OfflineStoryService {
         interests: [String] = [],
         recent: [StoryOrigin] = [],
         usage: [StoryUsage] = [],
+        readingInterests: Set<String> = [],
         recentTitles: Set<String> = [],
         recall: RecallHistory? = nil,
         occasion: OccasionRequest? = nil
-    ) throws -> (story: ComposedStory, seed: String, catalogVersion: String) {
-        let catalog = try catalog()
+    ) throws -> (story: ComposedStory, seed: String, catalogVersion: String, contentSource: ContentSourceMetadata) {
+        let resolved = try source()
+        let catalog = resolved.result.catalog
         let familyCast = try family.map { character -> FamilyCast in
             guard let cast = self.familyCast(for: character, in: catalog) else {
                 // The relation, never the name.
@@ -377,6 +431,12 @@ final class OfflineStoryService {
                     variantIDs: lines)
             }
         let learned = UsageLearner.profile(from: usage, catalog: catalog)
+        let completed = usage.filter { $0.completions > 0 }.map(\.blueprintID)
+        let linkedInterests = ChildInterests.offered(Array(readingInterests), from: interestChoices())
+        let recentDrafts = (seed == nil ? recent : []).prefix(SelectionScoring.historyWindow).filter {
+            $0.seriesEpisode == nil && $0.familyCharacterID == family?.id.uuidString
+                && $0.occasionID == occasion?.kind.rawValue && $0.variantIDs?.isEmpty == false
+        }
         let seeds = seed.map { [$0] }
             ?? (0..<Self.cleanDraftAttempts).map { _ in UUID().uuidString }
 
@@ -392,6 +452,8 @@ final class OfflineStoryService {
                 subOption: subOption,
                 family: familyCast,
                 interests: wanted,
+                readingInterests: Set(linkedInterests.map { InterestTag($0) }),
+                completedBlueprints: completed,
                 recent: Array(history),
                 usage: learned,
                 safety: currentSafety,
@@ -403,6 +465,10 @@ final class OfflineStoryService {
             do {
                 composed = try composer.compose(catalog: catalog, intent: intent)
             } catch let error as OfflineSelectionError {
+                if case .draftQuality = error {
+                    defects.append(error.explanation)
+                    continue
+                }
                 // The full account goes to the log; the caller shows one sentence.
                 throw Failure.noStoryForChoices(detail: error.explanation)
             } catch {
@@ -411,20 +477,52 @@ final class OfflineStoryService {
 
             // The gate between the engine and a child. Nothing that failed
             // `isClean` is returned, whatever else is true of it.
-            if composed.isClean {
-                return (composed, seed, catalog.version)
+            guard composed.isClean else {
+                defects.append(Self.defectReport(composed))
+                continue
             }
-            defects.append(Self.defectReport(composed))
+            let lines = composed.pages.flatMap { $0.variantIDs.map(\.rawValue) }
+            if recentDrafts.contains(where: { origin in
+                origin.blueprintID == composed.blueprintID.rawValue
+                    && origin.settingID == composed.content.setting.id.rawValue
+                    && origin.companionID == composed.content.companion.id.rawValue
+                    && origin.discoveryID == composed.content.discovery.id.rawValue
+                    && origin.variantIDs == lines
+            }) {
+                defects.append("Yakın geçmişte aynı anlatım kullanıldı")
+                continue
+            }
+            return (composed, seed, catalog.version, resolved.contentSource)
         }
         throw Failure.defectiveDraft(detail: defects.joined(separator: " | "))
     }
 
-    /// Builds a story from a `StoryContext` (E2). The same book as the
-    /// field-by-field `compose` with the same inputs; that call is what runs.
+    /// Validates the request before opening the catalog or composing any text.
     func compose(
         _ context: StoryContext, seed: String? = nil
-    ) throws -> (story: ComposedStory, seed: String, catalogVersion: String) {
-        try compose(
+    ) throws -> (story: ComposedStory, seed: String, catalogVersion: String,
+                 contentSource: ContentSourceMetadata, language: StoryLanguage) {
+        #if DEBUG
+        if ProcessInfo.processInfo.arguments.contains("-MP_EnglishStoryPilot"),
+           context.preferredStoryLanguageTag.map({
+               Locale(identifier: $0).language.languageCode?.identifier == StoryLanguage.english.rawValue
+           }) ?? true,
+           (5...6).contains(context.age), context.mode == .adventure,
+           context.companionID == EnglishStoryPilot.companionID.rawValue,
+           context.storyIdeaID == nil, context.subOption == nil,
+           context.family == nil, context.occasion == nil {
+            let resolved = try source()
+            let catalog = resolved.result.catalog
+            let draft = try EnglishStoryPilot.compose(
+                catalog: catalog, childName: context.childName, seed: seed ?? UUID().uuidString)
+            return (draft, draft.seed, catalog.version, resolved.contentSource, .english)
+        }
+        #endif
+        if let tag = context.preferredStoryLanguageTag,
+           Locale(identifier: tag).language.languageCode?.identifier != StoryLanguage.turkish.rawValue {
+            throw Failure.unsupportedStoryLanguage
+        }
+        let result = try compose(
             childName: context.childName,
             ideaID: context.storyIdeaID,
             companionID: context.companionID,
@@ -436,10 +534,12 @@ final class OfflineStoryService {
             interests: context.interests,
             recent: context.recent,
             usage: context.usage,
+            readingInterests: context.readingInterests,
             recentTitles: context.recentTitles,
             recall: context.recall,
             occasion: context.occasion
         )
+        return (result.story, result.seed, result.catalogVersion, result.contentSource, .turkish)
     }
 
     // MARK: - Series (FAZ 13)
@@ -448,6 +548,13 @@ final class OfflineStoryService {
     /// continued at all: some continuation serves it. A story that opened in a
     /// bedroom (uyku arkı, 21 Ekim 2026) continues only with bedtime-arc
     /// episodes. Cheap; the plan itself is made on "Devam ettir".
+    func seriesAvailable(from origin: StoryOrigin) -> Bool {
+        guard let mode = origin.mode, let bandID = origin.ageBand, let band = AgeBand(bandID),
+              let source = try? historicalCatalog(origin.contentSource, version: origin.catalogVersion) else { return false }
+        return SeriesPlanner.isAvailable(settingID: ContentID(origin.settingID), mode: mode, band: band,
+                                         catalog: source.catalog)
+    }
+
     func seriesAvailable(mode: StoryMode, band: AgeBand, settingID: String) -> Bool {
         guard let catalog = try? catalog() else { return false }
         return SeriesPlanner.isAvailable(
@@ -464,7 +571,8 @@ final class OfflineStoryService {
         childName: String,
         family: FamilyCharacter?
     ) throws -> (plan: SeriesPlan, episodes: [ComposedStory]) {
-        let catalog = try catalog()
+        let source = try historicalCatalog(origin.contentSource, version: origin.catalogVersion)
+        let catalog = source.catalog
         guard let mode = origin.mode, let bandID = origin.ageBand, let band = AgeBand(bandID) else {
             throw Failure.noStoryForChoices(detail: "origin has no mode or band")
         }
@@ -479,7 +587,7 @@ final class OfflineStoryService {
                 familyCharacterID: cast == nil ? nil : family?.id.uuidString,
                 childName: childName,
                 seed: SeriesPlanner.seed(storySeed: origin.seed, fingerprint: origin.fingerprint),
-                catalog: catalog, safety: currentSafety)
+                catalog: catalog, safety: currentSafety, sourceReference: source.reference)
             try Self.requireClean(result.episodes)
             return (result.plan, result.episodes)
         } catch let error as SeriesPlanningError {
@@ -490,10 +598,12 @@ final class OfflineStoryService {
     /// Writes every episode of a plan again (a plan whose Masal ailem
     /// character was removed composes without it).
     func composeSeries(_ plan: SeriesPlan, childName: String, family: FamilyCharacter?) throws -> [ComposedStory] {
-        let catalog = try catalog()
+        let source = try historicalCatalog(plan.contentSource, version: plan.catalogVersion)
+        let catalog = source.catalog
         let cast = family.flatMap { familyCast(for: $0, in: catalog) }
         do {
-            let episodes = try SeriesPlanner().compose(plan, childName: childName, family: cast, catalog: catalog)
+            let episodes = try SeriesPlanner().compose(plan, childName: childName, family: cast,
+                                                       catalog: catalog, sourceReference: source.reference)
             try Self.requireClean(episodes)
             return episodes
         } catch let error as SeriesPlanningError {

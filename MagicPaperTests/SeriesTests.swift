@@ -182,7 +182,7 @@ final class SeriesManagerTests: XCTestCase {
             family: character)
         var story = OfflineStoryMapper.appStory(
             from: composed.story, childName: "Yeliz", childProfileID: child, storyIdeaID: nil,
-            catalogVersion: composed.catalogVersion, mode: mode, selectionStrategy: strategy,
+            catalogVersion: composed.catalogVersion, contentSource: composed.contentSource, mode: mode, selectionStrategy: strategy,
             ageBand: service.servedBand(forAge: age), familyCharacter: character)
         // Read to its last page, unless a test says otherwise.
         if finished { story.lastReadPage = story.pages.count - 1 }
@@ -199,6 +199,31 @@ final class SeriesManagerTests: XCTestCase {
         XCTAssertEqual(manager().eligibility(for: try firstStory()), .available)
     }
 
+    func testSeriesKeepsItsLanguageAndLegacySeriesDefaultsToTurkish() throws {
+        let series = try manager().startSeries(from: firstStory())
+        let data = try JSONEncoder().encode(series)
+        var fields = try XCTUnwrap(JSONSerialization.jsonObject(with: data) as? [String: Any])
+        fields.removeValue(forKey: "storedLanguage")
+        let legacy = try JSONSerialization.data(withJSONObject: fields)
+        let decoded = try JSONDecoder().decode(StorySeries.self, from: legacy)
+        XCTAssertEqual(decoded.language, .turkish)
+        XCTAssertEqual(decoded.id, series.id)
+        XCTAssertEqual(decoded.episodes, series.episodes)
+
+        fields["storedLanguage"] = "en"
+        let english = try JSONDecoder().decode(
+            StorySeries.self, from: JSONSerialization.data(withJSONObject: fields)
+        )
+        let episode = try XCTUnwrap(english.episodes.first)
+        XCTAssertEqual(SeriesManager.story(for: episode, of: english, id: UUID()).language, .english)
+    }
+
+    func testEnglishStoryCannotStartASeriesWithTheTurkishComposer() throws {
+        var story = try firstStory()
+        story.language = .english
+        XCTAssertEqual(manager().eligibility(for: story), .unavailable)
+    }
+
     func testASurpriseStoryMayNot() throws {
         XCTAssertEqual(manager().eligibility(for: try firstStory(strategy: .surprise)), .unavailable)
     }
@@ -210,11 +235,14 @@ final class SeriesManagerTests: XCTestCase {
     }
 
     func testAModeNoContinuationServesMayNot() throws {
-        // 5-6 learning is served; a 5-6 story whose origin claims an
-        // unserved band is not.
+        // 5-6 learning is served. Since H4 (19 Kasım 2026, docs/HAVUZ_PLANI.md)
+        // 9-10 is served too, so the same story claiming 9-10 stays available;
+        // an origin whose band the engine does not serve at all may not.
         var story = try firstStory(age: 5, mode: .learning)
         XCTAssertEqual(manager().eligibility(for: story), .available)
         story.origin?.ageBand = "9-10"
+        XCTAssertEqual(manager().eligibility(for: story), .available)
+        story.origin?.ageBand = "11-12"
         XCTAssertEqual(manager().eligibility(for: story), .unavailable)
     }
 

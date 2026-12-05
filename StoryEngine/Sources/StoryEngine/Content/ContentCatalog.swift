@@ -233,12 +233,33 @@ public struct ContentCatalog: Decodable, Sendable {
 /// an episode the Masal ailem character appears. An episode opens with
 /// `revisit`, not `notice_anomaly`, so its family moments differ from a
 /// standalone story's.
+struct SeriesPlotThread: Decodable, Sendable {
+    struct Line: Decodable, Sendable {
+        let episode: Int
+        let text: String
+    }
+
+    let id: ContentID
+    let settingID: ContentID
+    let mode: StoryMode
+    let ageBand: String
+    let lines: [Line]
+
+    var isWellFormed: Bool {
+        guard let first = lines.first, let last = lines.last else { return false }
+        return lines.count == 2 && ContinuationSpec.allEpisodes.contains(first.episode)
+            && ContinuationSpec.allEpisodes.contains(last.episode) && last.episode > first.episode
+            && lines.allSatisfy { !$0.text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }
+    }
+}
+
 public struct SeriesCatalog: Decodable, Sendable {
     public let continuations: [CatalogBlueprint]
     /// Episode-only lines, one template per beat file and band. Loaded from
     /// `beat_series_*.json` files; never in `ContentCatalog.templates`.
     public let templates: [CatalogTemplate]
     public let familyMoments: [StoryBeat]
+    private(set) var plotThreads: [SeriesPlotThread] = []
 
     public init(
         continuations: [CatalogBlueprint] = [],
@@ -250,13 +271,14 @@ public struct SeriesCatalog: Decodable, Sendable {
         self.familyMoments = familyMoments
     }
 
-    private enum CodingKeys: String, CodingKey { case continuations, templates, familyMoments }
+    private enum CodingKeys: String, CodingKey { case continuations, templates, familyMoments, plotThreads }
 
     public init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         continuations = try container.decodeIfPresent([CatalogBlueprint].self, forKey: .continuations) ?? []
         templates = try container.decodeIfPresent([CatalogTemplate].self, forKey: .templates) ?? []
         familyMoments = try container.decodeIfPresent([StoryBeat].self, forKey: .familyMoments) ?? []
+        plotThreads = try container.decodeIfPresent([SeriesPlotThread].self, forKey: .plotThreads) ?? []
     }
 
     public var isEmpty: Bool { continuations.isEmpty }
@@ -264,17 +286,21 @@ public struct SeriesCatalog: Decodable, Sendable {
     public func continuation(_ id: ContentID) -> CatalogBlueprint? { continuations.first { $0.id == id } }
 
     static func merging(_ parts: [SeriesCatalog]) -> SeriesCatalog {
-        SeriesCatalog(
+        var combined = SeriesCatalog(
             continuations: parts.flatMap(\.continuations),
             templates: parts.flatMap(\.templates),
             familyMoments: parts.flatMap(\.familyMoments).reduce(into: []) {
                 if !$0.contains($1) { $0.append($1) }
             })
+        combined.plotThreads = parts.flatMap(\.plotThreads)
+        return combined
     }
 
     /// The same layer with the corpus' series lines added.
     func adding(templates extra: [CatalogTemplate]) -> SeriesCatalog {
-        SeriesCatalog(continuations: continuations, templates: extra + templates, familyMoments: familyMoments)
+        var combined = SeriesCatalog(continuations: continuations, templates: extra + templates, familyMoments: familyMoments)
+        combined.plotThreads = plotThreads
+        return combined
     }
 }
 

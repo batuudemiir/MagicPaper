@@ -40,7 +40,9 @@ final class LibraryShelfModelTests: XCTestCase {
         let byTitle = Dictionary(uniqueKeysWithValues: model.items.map { ($0.title, $0) })
         XCTAssertEqual(byTitle["Ay"]?.meta, "Dün · \(story.mpReadingMinutes) dk")
         XCTAssertEqual(byTitle["Rapunzel"]?.meta, "Klasik · 3 gün önce")
-        XCTAssertEqual(byTitle["Ay"]?.accessibilityStatus, "Uyku öncesi masalı", "mod VoiceOver'da yazıyla")
+        // Dün açılıp ilk sayfada kalan masal yarım sayılır (MPContinueReading.isResumable).
+        XCTAssertEqual(byTitle["Ay"]?.accessibilityStatus, "Uyku öncesi masalı, yarım, okumaya başlandı",
+                       "mod VoiceOver'da yazıyla")
     }
 
     func testEachBookAppearsOnceRecentFirst() {
@@ -87,12 +89,12 @@ final class LibraryShelfModelTests: XCTestCase {
 
     // MARK: Süzgeçler
 
-    func testFiltersListOnlyNonEmptyCategoriesInFixedOrder() {
+    func testFiltersAreOnlyAllStoriesAndClassics() {
         let half = Self.story("Öğren", mode: "learning")
         let model = Self.model([half, Self.story("Ay", mode: "bedtime")], favorites: [half.id],
                                classics: [Self.classic(1, "Rapunzel")])
-        XCTAssertEqual(model.availableFilters,
-                       [.all, .favorites, .mode(.bedtime), .mode(.learning), .classics])
+        XCTAssertEqual(model.availableFilters, [.all, .stories, .classics])
+        XCTAssertEqual(Self.model([half]).availableFilters, [.all], "tek tür kitap: çip yok")
     }
 
     func testModeFilterExcludesClassics() {
@@ -123,6 +125,16 @@ final class LibraryShelfModelTests: XCTestCase {
         let model = Self.model([a, b, done], classics: [Self.classic(1, "Rapunzel", fraction: 0.5, openedAt: 5)])
         XCTAssertEqual(model.continueItems(limit: 2).map(\.title), ["B", "A"])
         XCTAssertEqual(model.continueItems().map(\.title), ["B"], "varsayılan: tek kart")
+    }
+
+    func testStoryOpenedOnFirstPageCanResumeAtZeroPercent() {
+        var opened = Self.story("Açılan", mode: "bedtime", pages: 4)
+        opened.lastReadPage = 0
+        let unopened = Self.story("Yeni", mode: "bedtime", pages: 4)
+        let model = Self.model([opened, unopened])
+
+        XCTAssertEqual(model.continueItems().map(\.id), [opened.id])
+        XCTAssertEqual(model.continueItems().first?.progress, 0)
     }
 
     // MARK: Arama
@@ -168,11 +180,13 @@ final class LibraryShelfModelTests: XCTestCase {
 
     /// Kendi masalının kapağı başlık kapağı: adı ve modun tonu kapakta.
     func testOwnStoryCoverIsATitleCoverInItsModeTone() {
-        let bedtime = Self.story("Ay Dede", mode: "bedtime")
+        let companionID = "companion_fox_pilot_001"
+        let bedtime = Self.story("Ay Dede", mode: "bedtime", companionID: companionID)
         XCTAssertEqual(LibraryShelfModel.coverArt(bedtime),
                        .title("Ay Dede", tone: .lav, modeSymbol: StoryMode.bedtime.symbol,
-                              worldSymbol: MP.World.orman.icon))
-        guard case .title(_, let tone, let symbol, _) = LibraryShelfModel.coverArt(ReaderFixtures.textStory(pages: 2)) else {
+                              worldSymbol: MP.World.orman.icon, companionID: companionID))
+        XCTAssertEqual(ReaderStory(from: bedtime).companionID, companionID)
+        guard case .title(_, let tone, let symbol, _, _) = LibraryShelfModel.coverArt(ReaderFixtures.textStory(pages: 2)) else {
             return XCTFail("modsuz masal da başlık kapağı almalı")
         }
         XCTAssertEqual(tone, .sky)
@@ -195,11 +209,11 @@ final class LibraryShelfModelTests: XCTestCase {
                                 now: now, calendar: calendar)
     }
 
-    private static func story(_ title: String, mode: String, pages: Int = 2) -> Story {
+    private static func story(_ title: String, mode: String, pages: Int = 2, companionID: String = "c") -> Story {
         var story = ReaderFixtures.textStory(pages: pages, title: title)
         story.origin = StoryOrigin(
             seed: "s", storyIdeaID: nil, blueprintID: "b", settingID: "st",
-            companionID: "c", discoveryID: "d", fingerprint: "f", catalogVersion: "v",
+            companionID: companionID, discoveryID: "d", fingerprint: "f", catalogVersion: "v",
             worldID: "orman", modeID: mode, selectionStrategy: "direct", ageBand: "5-6"
         )
         return story

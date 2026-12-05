@@ -102,6 +102,18 @@ struct HomeSky: View {
 
 // MARK: - Sahne (illüstrasyonlu başlık)
 
+extension HomeScenePhase {
+    /// Görselin en üst satırının rengi: saat çubuğunun altı ve esneme payı.
+    var sky: Color {
+        switch self {
+        case .sabah:  return MPColor.sceneSkyMorning
+        case .gunduz: return MPColor.sceneSkyDay
+        case .aksam:  return MPColor.sceneSkyEvening
+        case .gece:   return MPColor.sceneSkyNight
+        }
+    }
+}
+
 /// Sahnenin üstündeki Ragi: markanın kendi görseli, ayrı katman. Gündüz kitap
 /// okur ve yavaşça nefes alır; gece uyur. Açılışta tepeye süzülür, dokununca
 /// bir kez zıplar. Reduce Motion açıkken yerinde durur. Süs: erişilebilirlikten gizli.
@@ -211,7 +223,11 @@ struct HomeHeaderScene<Header: View>: View {
     /// Büyüyen ad ve selam kırpılmaz, okunurluğu resme bağlı kalmaz ve bu
     /// akşamın kartının düğmesi ilk ekrana sığar. Ragi bantta, küçülerek kalır.
     var compact: Bool = false
+    /// Günün saatine göre sahne. Verilmezse `isNight`'tan gece ya da gündüz.
+    var scene: HomeScenePhase? = nil
     @ViewBuilder var header: Header
+
+    private var shownScene: HomeScenePhase { scene ?? (isNight ? .gece : .gunduz) }
 
     static var height: CGFloat { 300 }
     /// Kısa bandın yüksekliği (üst güvenli alan hariç).
@@ -237,31 +253,39 @@ struct HomeHeaderScene<Header: View>: View {
         }
     }
 
-    /// Manzara ve Ragi. Görsel hep alttan hizalı: boyanmış krem kenar iki
-    /// düzende de sayfaya oturur. Kısa bantta Ragi küçülür.
+    /// Manzara ve Ragi. Görsel hep alttan hizalı, alt kenarı çimende biter.
+    ///
+    /// 2 Aralık 2026 (Batuhan: "beyaza geçiş degradesi amatörce"): resmin
+    /// altındaki sarıdan kreme boyanmış geçiş kırpıldı, krem bant beyaz
+    /// sayfaya dikiş veriyordu. Artık sayfanın beyaz kâğıdı manzaranın üstüne
+    /// yuvarlak omuzlarla biner (`MPPaperLip`), alttan açılan bir sayfa gibi; Ragi
+    /// ayakları o kenarda durur. Kısa bantta Ragi küçülür.
     private func band(height: CGFloat) -> some View {
-        ZStack(alignment: .bottomTrailing) {
+        let lip = compact ? MPSpacing.xl : MPRadius.sheet
+        return ZStack(alignment: .bottomTrailing) {
             // Görsel `overlay`'de: dolduran (fill) resim yerleşime genişliğini
             // dayatmasın. İlk turda sayfa ekrandan taştı (19 Kasım, CI görüntüsü).
+            // 3 Aralık 2026: dört zaman dilimi (`HomeScenePhase`), aynı
+            // kadrajın dört ışığı; aralarında yavaş çapraz geçiş.
             ZStack {
-                MPColor.sceneSkyDay
-                    .overlay(alignment: .bottom) {
-                        Image("Scenes/homeSceneDay").resizable().aspectRatio(contentMode: .fill)
-                    }
-                MPColor.sceneSkyNight
-                    .overlay(alignment: .bottom) {
-                        Image("Scenes/homeSceneNight").resizable().aspectRatio(contentMode: .fill)
-                    }
-                    .opacity(isNight ? 1 : 0)
+                ForEach(HomeScenePhase.allCases, id: \.self) { phase in
+                    phase.sky
+                        .overlay(alignment: .bottom) {
+                            Image(phase.asset).resizable().aspectRatio(contentMode: .fill)
+                        }
+                        .opacity(phase == shownScene ? 1 : 0)
+                }
             }
             .frame(height: height)
             .clipped()
-            .animation(MP.M.gated(MP.M.slow), value: isNight)
+            .animation(MP.M.gated(MP.M.slow), value: shownScene)
             .accessibilityHidden(true)
+            MPPaperLip(radius: lip)
             HomeSceneMascot(isNight: isNight)
                 .scaleEffect(compact ? 0.7 : 1, anchor: .bottomTrailing)
                 .padding(.trailing, MPSpacing.xl)
-                .padding(.bottom, compact ? MPSpacing.lg : MPSpacing.xxl)
+                // Ayaklar kâğıdın kenarında, birkaç nokta içeride.
+                .padding(.bottom, lip - MPSpacing.xs)
         }
         .frame(maxWidth: .infinity)
     }
@@ -321,6 +345,8 @@ struct HomeHeroCard: View {
     /// okumayan çocuk masalı adından değil kapağından tanır. Sahnesiz kartta
     /// (`showsScene == false`) kullanılır. Yarım masalda kapakta ilerleme halkası.
     var art: MPBookCover.Art? = nil
+    var eyebrowOverride: String? = nil
+    var buttonTitleOverride: String? = nil
     let onPrimary: () -> Void
 
     @Environment(\.dynamicTypeSize) private var typeSize
@@ -335,7 +361,7 @@ struct HomeHeroCard: View {
                         MPBookCover(art: art, badge: coverBadge, width: Self.coverSize.width)
                     }
                     VStack(alignment: .leading, spacing: MPSpacing.xxs) {
-                        Text(eyebrow).mpText(.footnote).fontWeight(.bold).foregroundStyle(MPColor.actionPrimary)
+                        Text(eyebrowOverride ?? eyebrow).mpText(.footnote).fontWeight(.bold).foregroundStyle(MPColor.actionPrimary)
                         Text(title).mpText(.section).foregroundStyle(MPColor.textPrimary)
                             .fixedSize(horizontal: false, vertical: true)
                         if showsSub {
@@ -345,7 +371,7 @@ struct HomeHeroCard: View {
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)
                 }
-                MPButton(title: buttonTitle, systemImage: buttonIcon, size: .hero, fullWidth: true, action: onPrimary)
+                MPButton(title: buttonTitleOverride ?? buttonTitle, systemImage: buttonIcon, size: .hero, fullWidth: true, action: onPrimary)
             }
             .padding(MPSpacing.lg)
         }
@@ -353,27 +379,28 @@ struct HomeHeroCard: View {
         .clipShape(RoundedRectangle(cornerRadius: MPRadius.card, style: .continuous))
     }
 
-    /// Manzara sabit yükseklikte, üstten hizalı: kule, güneş ve ay hep
-    /// görünür, kırpılan yalnızca alttaki çayır. Gündüz ve gece çapraz
+    /// Manzara sabit yükseklikte, alttan hizalı: Fısıldayan Orman'da beşli
+    /// (Patikadaşlar) çimende durur, kırpılan ağacın tacı ve gök olur (3 Aralık
+    /// 2026; önceki köy sahnesi üstten hizalıydı). Gündüz ve gece çapraz
     /// geçişle; Ragi sağ altta.
     private var scene: some View {
         ZStack(alignment: .bottomTrailing) {
             ZStack(alignment: .bottomLeading) {
                 MPColor.sceneSkyDay
                 Image("Scenes/homeSceneDay").resizable().aspectRatio(contentMode: .fill)
-                    .frame(height: Self.sceneHeight, alignment: .top).clipped()
+                    .frame(height: Self.sceneHeight, alignment: .bottom).clipped()
                 ZStack {
                     MPColor.sceneSkyNight
                     Image("Scenes/homeSceneNight").resizable().aspectRatio(contentMode: .fill)
-                        .frame(height: Self.sceneHeight, alignment: .top).clipped()
+                        .frame(height: Self.sceneHeight, alignment: .bottom).clipped()
                 }
                 .opacity(isNight ? 1 : 0)
                 if let cover, !isNight {
                     ClassicCoverImage(asset: cover.asset, focus: cover.focus, seed: cover.asset)
                         .frame(width: Self.coverSize.width, height: Self.coverSize.height)
                         .clipShape(RoundedRectangle(cornerRadius: MPRadius.sm, style: .continuous))
-                        .mpKidSurface(MPColor.backgroundSurface, edge: MPWorldTone.lav.deep, radius: MPRadius.sm)
-                        .rotationEffect(.degrees(-5))
+                        // Levha düz durur (kitap sayfası kimliği, 2 Aralık 2026).
+                        .mpKidSurface(MPColor.backgroundSurface, edge: MPWorldTone.lav.edge, radius: MPRadius.sm)
                         .padding(.leading, MPSpacing.xl)
                         .padding(.bottom, MPSpacing.md)
                         .transition(.opacity)
@@ -399,7 +426,7 @@ struct HomeHeroCard: View {
     private var showsSub: Bool {
         guard typeSize.isAccessibilitySize else { return true }
         switch state {
-        case .resume, .unread: return true
+        case .resume, .unread, .reread: return true
         case .readToday, .bedtime: return false
         }
     }
@@ -410,13 +437,13 @@ struct HomeHeroCard: View {
         return nil
     }
 
-    private var eyebrow: String { switch state { case .resume: "Kaldığın yerden"; case .unread: "Bu akşamın masalı"; case .readToday: "Bugün okudun"; case .bedtime(let t): "Saat \(t)" } }
-    private var title: String { switch state { case .resume(_, let t, _): t; case .unread(let t, _): t; case .readToday: "Yarın yeni bir masal var"; case .bedtime: "Uyku masalı zamanı" } }
+    private var eyebrow: String { switch state { case .resume: "Kaldığın yerden"; case .unread: "Bu akşamın masalı"; case .reread: "Sevdiğin masal"; case .readToday: "Bugün okudun"; case .bedtime(let t): "Saat \(t)" } }
+    private var title: String { switch state { case .resume(_, let t, _): t; case .unread(let t, _), .reread(let t, _): t; case .readToday: "Yarın yeni bir masal var"; case .bedtime: "Uyku masalı zamanı" } }
     // Ücretsiz günün masalı da yazıldıysa (`canWrite == false`) kart kilide
     // götürmez: kitaplığa çağırır. Sayı ve saat yok (21 Kasım 2026, A2).
-    private var sub: String { switch state { case .resume(_, _, let m): m; case .unread(_, let m): m; case .readToday(let canWrite): canWrite ? "İstersen bu akşam bir tane daha yazalım." : "Bu akşam kitaplığından bir masal okuyalım."; case .bedtime: "Kısa, sakin bir masalla günü kapatalım." } }
-    private var buttonTitle: String { switch state { case .resume: "Okumaya devam et"; case .unread: "Masalı oku"; case .readToday(let canWrite): canWrite ? "Yeni masal yaz" : "Kitaplığına bak"; case .bedtime: "Uyku masalı yaz" } }
-    private var buttonIcon: String { switch state { case .resume: "book"; case .unread: "book"; case .readToday(let canWrite): canWrite ? "wand.and.sparkles" : "books.vertical"; case .bedtime: "moon.fill" } }
+    private var sub: String { switch state { case .resume(_, _, let m): m; case .unread(_, let m), .reread(_, let m): m; case .readToday(let canWrite): canWrite ? "İstersen bu akşam bir tane daha yazalım." : "Bu akşam kitaplığından bir masal okuyalım."; case .bedtime: "Kısa, sakin bir masalla günü kapatalım." } }
+    private var buttonTitle: String { switch state { case .resume: "Okumaya devam et"; case .unread: "Masalı oku"; case .reread: "Tekrar oku"; case .readToday(let canWrite): canWrite ? "Yeni masal yaz" : "Kitaplığına bak"; case .bedtime: "Uyku masalı yaz" } }
+    private var buttonIcon: String { switch state { case .resume: "book"; case .unread, .reread: "book"; case .readToday(let canWrite): canWrite ? "wand.and.sparkles" : "books.vertical"; case .bedtime: "moon.fill" } }
 }
 
 // MARK: - Bölüm

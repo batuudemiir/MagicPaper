@@ -21,6 +21,7 @@ enum OfflineStoryMapper {
         childProfileID: UUID,
         storyIdeaID: String?,
         catalogVersion: String,
+        contentSource: ContentSourceMetadata? = nil,
         mode: StoryMode? = nil,
         selectionStrategy: StorySelectionStrategy? = nil,
         ageBand: AgeBand? = nil,
@@ -28,6 +29,7 @@ enum OfflineStoryMapper {
         familyCharacter: FamilyCharacter? = nil,
         series: (id: UUID, episode: Int)? = nil,
         occasion: OccasionRequest? = nil,
+        language: StoryLanguage = .turkish,
         spotCatalog: StorySpotCatalog? = .bundled
     ) -> MagicPaper.Story {
         var story = MagicPaper.Story(
@@ -35,7 +37,7 @@ enum OfflineStoryMapper {
             childName: childName,
             childProfileID: childProfileID,
             theme: theme(for: composed.content.setting),
-            language: .turkish,
+            language: language,
             status: .completed,
             pages: composed.pages
                 .sorted { $0.pageNumber < $1.pageNumber }
@@ -49,6 +51,7 @@ enum OfflineStoryMapper {
                 discoveryID: composed.content.discovery.id.rawValue,
                 fingerprint: composed.fingerprint,
                 catalogVersion: catalogVersion,
+                contentSource: contentSource,
                 worldID: MP.World.from(
                     settingTags: composed.content.setting.tags.map(\.rawValue))?.rawValue,
                 modeID: mode?.rawValue,
@@ -63,8 +66,8 @@ enum OfflineStoryMapper {
             )
         )
         story.currentProgress = nil
-        // E3: hatırlama cümlesini motor yazdı; yazmadıysa alan eskisi gibi nil.
-        if composed.recallLineID != nil { story.origin?.recalled = true }
+        // Yalnızca bağımsız masalın hatırlaması sonraki masalın aralığını etkiler.
+        if series == nil, composed.recallLineID != nil { story.origin?.recalled = true }
         // E6: the special day, by id; nil for every other story.
         story.origin?.occasionID = occasion?.kind.rawValue
         // Olgu metne değil kapanış yaprağına gidiyor; motor onu zaten onaylı ve

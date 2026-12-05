@@ -1,0 +1,21 @@
+{
+  "status": "editorial-candidate",
+  "baseBookID": "pilot56_book_u4_hedgehog_event03_v1",
+  "baseBookSHA256": "a4a5c99ef4f391a792d7a3299c1058eaf2c4bbaa3acff208962732070b1be46f",
+  "candidateBookID": "pilot56_book_u4_hedgehog_event03_v2",
+  "pageNumber": 7,
+  "replacementText": "Kestane minderin ortasına döndü. Dikenlerini indirip kıvrıldı. Oda serin ve sakindi. Deniz yastığına yaslandı. Pencerede yağmur artık durmuştu.",
+  "pageSource": {
+    "id": "p56_wave1_pilot56_book_u4_hedgehog_event03_v2_p07",
+    "sha256UTF8": "b870367e3f4bc20a7fc8555bfeebb402e5d1db87a27534ba0a8f40e68c328d6e",
+    "supersedes": {
+      "id": "p56_wave1_pilot56_book_u4_hedgehog_event03_v1_p07",
+      "sha256UTF8": "a02f47a278c6fe94e81f14f910ef28974ddd55e77da393905158bd4310d2f813"
+    }
+  },
+  "continuity": {
+    "precedingPage": 6,
+    "precedingQuote": "Son damla da düştü. Deniz yenisini beklemedi.",
+    "quote": "Deniz yastığına yaslandı. Pencerede yağmur artık durmuştu."
+  }
+}

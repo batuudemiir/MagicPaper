@@ -103,8 +103,8 @@ extension StoryMode {
 
     var promise: String {
         switch self {
-        case .learning:  return "Yeni bir şey keşfedelim."
-        case .adventure: return "Birlikte bir maceraya çıkalım."
+        case .learning:  return "Hayvanları, doğayı ya da gökyüzünü keşfedelim."
+        case .adventure: return "Yeni bir yere gidelim, bir engeli birlikte aşalım."
         case .bedtime:   return "Günü sakin bir hikâyeyle kapatalım."
         }
     }

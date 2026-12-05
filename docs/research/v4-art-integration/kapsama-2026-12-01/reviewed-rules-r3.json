@@ -1,0 +1,578 @@
+[
+  {
+    "bookID": "pilot56_book_l2_hedgehog_v1",
+    "pageNumber": 1,
+    "assetID": "v4_l2_dal_yaprak_ucu_r1",
+    "priority": 165,
+    "templateID": "p56_runtime_p56_v4_pilot56_book_l2_hedgehog_v1_p01",
+    "templateSHA256": "e3a8bb89aa823841a246f0ee06cebba07b2333b5e2f8d26fd5c90250d0cb9e26"
+  },
+  {
+    "bookID": "pilot56_book_l2_hedgehog_v1",
+    "pageNumber": 7,
+    "assetID": "v4_l2_dal_butun_yaprak_r1",
+    "priority": 165,
+    "templateID": "p56_runtime_p56_v4_pilot56_book_l2_hedgehog_v1_p07",
+    "templateSHA256": "52b0ed157c2780d7605da03a91ff4c28e8967a3ebcb38b7bc8f8c181aef9b7b9"
+  },
+  {
+    "bookID": "pilot56_book_l2_owl_v1",
+    "pageNumber": 1,
+    "assetID": "v4_l2_dal_yaprak_ucu_r1",
+    "priority": 165,
+    "templateID": "p56_runtime_p56_v4_pilot56_book_l2_owl_v1_p01",
+    "templateSHA256": "bc781ceb94a79cf0b4473ef524a3ea8f9d33b81de8b74dfe02c2276a1c1b22eb"
+  },
+  {
+    "bookID": "pilot56_book_l2_owl_v1",
+    "pageNumber": 7,
+    "assetID": "v4_l2_dal_butun_yaprak_r1",
+    "priority": 165,
+    "templateID": "p56_runtime_p56_v4_pilot56_book_l2_owl_v1_p07",
+    "templateSHA256": "71a89657a7e4ff1577dea3946bb3254a2d0b03451a0495ef816d1a2c430c41f8"
+  },
+  {
+    "bookID": "pilot56_book_l2_bear_v1",
+    "pageNumber": 1,
+    "assetID": "v4_l2_dal_yaprak_ucu_r1",
+    "priority": 165,
+    "templateID": "p56_runtime_p56_v4_pilot56_book_l2_bear_v1_p01",
+    "templateSHA256": "e2354c06e747811fea27d97ccceeca53cb6f76a58e89201b08b504df29075b11"
+  },
+  {
+    "bookID": "pilot56_book_l2_bear_v1",
+    "pageNumber": 7,
+    "assetID": "v4_l2_dal_butun_yaprak_r1",
+    "priority": 165,
+    "templateID": "p56_runtime_p56_v4_pilot56_book_l2_bear_v1_p07",
+    "templateSHA256": "899524e7d4640b7c3049e9575e5ded6556992e387f1fd34d676b3c0eaced034c"
+  },
+  {
+    "bookID": "pilot56_book_a2_owl_v1",
+    "pageNumber": 1,
+    "assetID": "v4_yildiz_walking_r1",
+    "priority": 125,
+    "templateID": "p56_runtime_p56_v4_pilot56_book_a2_owl_v1_p01",
+    "templateSHA256": "08b3d7b1781d8cd59a041acde428639e717fc52c30f22bac904cebe02bc69a61"
+  },
+  {
+    "bookID": "pilot56_book_l1_fox_event03_v1",
+    "pageNumber": 1,
+    "assetID": "v4_l1_iki_kuru_yaprak_r1",
+    "priority": 165,
+    "templateID": "p56_runtime_p56_v4_pilot56_book_l1_fox_event03_v1_p01",
+    "templateSHA256": "254e6b1c11d03c47f9bc43148778e606e1c54b05e80d83a51a2241206ced27e2"
+  },
+  {
+    "bookID": "pilot56_book_l1_fox_event03_v1",
+    "pageNumber": 8,
+    "assetID": "v4_tarcin_walking_r1",
+    "priority": 130,
+    "templateID": "p56_runtime_p56_v4_pilot56_book_l1_fox_event03_v1_p08",
+    "templateSHA256": "42fa738c58e46f2b385053ec6a56b3323546cf13dc4f6a7256371e8906b7d3ea"
+  },
+  {
+    "bookID": "pilot56_book_l1_owl_event03_v1",
+    "pageNumber": 1,
+    "assetID": "v4_l1_iki_kuru_yaprak_r1",
+    "priority": 165,
+    "templateID": "p56_runtime_p56_v4_pilot56_book_l1_owl_event03_v1_p01",
+    "templateSHA256": "d996d818a6e2d9123937385edafb1ab594422c33bbc9dab5088033bd86bf852a"
+  },
+  {
+    "bookID": "pilot56_book_l1_cat_event02_v1",
+    "pageNumber": 8,
+    "assetID": "v4_simit_walking_r1",
+    "priority": 130,
+    "templateID": "p56_runtime_p56_v4_pilot56_book_l1_cat_event02_v1_p08",
+    "templateSHA256": "acc2da3cdc1d8a98da8ee8c28aa01587ddc3bbf7498f3222f83f54ac9ae92def"
+  },
+  {
+    "bookID": "pilot56_book_l1_cat_event03_v1",
+    "pageNumber": 1,
+    "assetID": "v4_l1_iki_kuru_yaprak_r1",
+    "priority": 165,
+    "templateID": "p56_runtime_p56_v4_pilot56_book_l1_cat_event03_v1_p01",
+    "templateSHA256": "dd913eddafe48bd6bb867c152b8d087d08d0bc0bec0703ba76b2048ac1a9d591"
+  },
+  {
+    "bookID": "pilot56_book_l1_cat_event03_v1",
+    "pageNumber": 8,
+    "assetID": "v4_simit_walking_r1",
+    "priority": 130,
+    "templateID": "p56_runtime_p56_v4_pilot56_book_l1_cat_event03_v1_p08",
+    "templateSHA256": "adb80af3e5ce97da586e9882a867c0381a27009659608db225ddfc5a570bf806"
+  },
+  {
+    "bookID": "pilot56_book_l2_hedgehog_event03_v1",
+    "pageNumber": 1,
+    "assetID": "v4_l2_kivrik_yaprak_on_r1",
+    "priority": 165,
+    "templateID": "p56_runtime_p56_v4_pilot56_book_l2_hedgehog_event03_v1_p01",
+    "templateSHA256": "9af9bc405211765a13da203a16731bddfd6429f1c456333e452563af791733dc"
+  },
+  {
+    "bookID": "pilot56_book_l2_hedgehog_event03_v1",
+    "pageNumber": 4,
+    "assetID": "v4_l2_kivrik_yaprak_arka_r1",
+    "priority": 165,
+    "templateID": "p56_runtime_p56_v4_pilot56_book_l2_hedgehog_event03_v1_p04",
+    "templateSHA256": "6c9bc0f7fe40bd209dcea6be1df2e3d60ddbf120af8ca1efef1deafda4d024b2"
+  },
+  {
+    "bookID": "pilot56_book_l2_hedgehog_event03_v1",
+    "pageNumber": 8,
+    "assetID": "v4_kestane_walking_r1",
+    "priority": 130,
+    "templateID": "p56_runtime_p56_v4_pilot56_book_l2_hedgehog_event03_v1_p08",
+    "templateSHA256": "4624f7261e54f0d694c268aa54ffdc01a0ef923b881845d8e3fc144c810466d0"
+  },
+  {
+    "bookID": "pilot56_book_l2_owl_event03_v1",
+    "pageNumber": 1,
+    "assetID": "v4_l2_kivrik_yaprak_on_r1",
+    "priority": 165,
+    "templateID": "p56_runtime_p56_v4_pilot56_book_l2_owl_event03_v1_p01",
+    "templateSHA256": "b9b43cd76314a6e0e74232936dacd606935edb0086389ae6d9b917ac839f9048"
+  },
+  {
+    "bookID": "pilot56_book_l2_owl_event03_v1",
+    "pageNumber": 4,
+    "assetID": "v4_l2_kivrik_yaprak_arka_r1",
+    "priority": 165,
+    "templateID": "p56_runtime_p56_v4_pilot56_book_l2_owl_event03_v1_p04",
+    "templateSHA256": "9b494a7550d338b293a91128a670e2230dffbc81764d35c18c1775a77e73812b"
+  },
+  {
+    "bookID": "pilot56_book_l2_bear_event02_v1",
+    "pageNumber": 8,
+    "assetID": "v4_bogurtlen_walking_r1",
+    "priority": 130,
+    "templateID": "p56_runtime_p56_v4_pilot56_book_l2_bear_event02_v1_p08",
+    "templateSHA256": "6467b4ba217be42dc0c9e73c0f645842609aa1ea67ae4b0b5597b0e4570b2f97"
+  },
+  {
+    "bookID": "pilot56_book_l2_bear_event03_v1",
+    "pageNumber": 1,
+    "assetID": "v4_l2_kivrik_yaprak_on_r1",
+    "priority": 165,
+    "templateID": "p56_runtime_p56_v4_pilot56_book_l2_bear_event03_v1_p01",
+    "templateSHA256": "990550eff25359f95640f25ef6997499a0883d7d8bae712c39aca40ffa85ed6d"
+  },
+  {
+    "bookID": "pilot56_book_l2_bear_event03_v1",
+    "pageNumber": 4,
+    "assetID": "v4_l2_kivrik_yaprak_arka_r1",
+    "priority": 165,
+    "templateID": "p56_runtime_p56_v4_pilot56_book_l2_bear_event03_v1_p04",
+    "templateSHA256": "82c16549985887a1d0362cf80016d97a94f3c7f61f563976ac38c060a976f40f"
+  },
+  {
+    "bookID": "pilot56_book_l3_fox_event02_v1",
+    "pageNumber": 1,
+    "assetID": "v4_l3_ucta_iki_damla_r1",
+    "priority": 165,
+    "templateID": "p56_runtime_p56_v4_pilot56_book_l3_fox_event02_v1_p01",
+    "templateSHA256": "6d503c4d45933e9bf4848e375ce484a681b9344c23c8b03a07ae9a4f84805db8"
+  },
+  {
+    "bookID": "pilot56_book_l3_fox_event02_v1",
+    "pageNumber": 8,
+    "assetID": "v4_tarcin_walking_r1",
+    "priority": 130,
+    "templateID": "p56_runtime_p56_v4_pilot56_book_l3_fox_event02_v1_p08",
+    "templateSHA256": "8e23defbe975a97f3f37c61bd720ba280003efac17c5db2a276d94aa9e025a1f"
+  },
+  {
+    "bookID": "pilot56_book_l3_fox_event03_v1",
+    "pageNumber": 1,
+    "assetID": "v4_l3_damar_uzerinde_damla_r1",
+    "priority": 165,
+    "templateID": "p56_runtime_p56_v4_pilot56_book_l3_fox_event03_v1_p01",
+    "templateSHA256": "0a33ea34c89b9724b8c61ed02c138436139cbc46087247a30bbf711d3db60157"
+  },
+  {
+    "bookID": "pilot56_book_l3_hedgehog_event02_v1",
+    "pageNumber": 1,
+    "assetID": "v4_l3_ucta_iki_damla_r1",
+    "priority": 165,
+    "templateID": "p56_runtime_p56_v4_pilot56_book_l3_hedgehog_event02_v1_p01",
+    "templateSHA256": "fdf275bdac71bb6966367568280b1ba41c507f9525e767c390adca2467a4fe9a"
+  },
+  {
+    "bookID": "pilot56_book_l3_hedgehog_event02_v1",
+    "pageNumber": 8,
+    "assetID": "v4_kestane_walking_r1",
+    "priority": 130,
+    "templateID": "p56_runtime_p56_v4_pilot56_book_l3_hedgehog_event02_v1_p08",
+    "templateSHA256": "7864723d1bf5e132760f79b244743d2d1d819a2a6d4f3899ca4106b40e9fe57a"
+  },
+  {
+    "bookID": "pilot56_book_l3_hedgehog_event03_v1",
+    "pageNumber": 1,
+    "assetID": "v4_l3_damar_uzerinde_damla_r1",
+    "priority": 165,
+    "templateID": "p56_runtime_p56_v4_pilot56_book_l3_hedgehog_event03_v1_p01",
+    "templateSHA256": "0f76593ce0781f43600e6ae8632c797824e3ced1f1d9859cbce826d7e5d0e256"
+  },
+  {
+    "bookID": "pilot56_book_l3_hedgehog_event03_v1",
+    "pageNumber": 8,
+    "assetID": "v4_kestane_walking_r1",
+    "priority": 130,
+    "templateID": "p56_runtime_p56_v4_pilot56_book_l3_hedgehog_event03_v1_p08",
+    "templateSHA256": "6eadca5a368eb1d03cd5707947af22d9672f8ec5012fda710629ef43271a095d"
+  },
+  {
+    "bookID": "pilot56_book_l3_cat_event02_v1",
+    "pageNumber": 1,
+    "assetID": "v4_l3_ucta_iki_damla_r1",
+    "priority": 165,
+    "templateID": "p56_runtime_p56_v4_pilot56_book_l3_cat_event02_v1_p01",
+    "templateSHA256": "63a7f97b11c1ea576a13e3a851449ffc3a04037d45ad5b0bf4b541f1c5a57b43"
+  },
+  {
+    "bookID": "pilot56_book_l3_cat_event03_v1",
+    "pageNumber": 1,
+    "assetID": "v4_l3_damar_uzerinde_damla_r1",
+    "priority": 165,
+    "templateID": "p56_runtime_p56_v4_pilot56_book_l3_cat_event03_v1_p01",
+    "templateSHA256": "b81494caefcb2b5eb9a43d8b40e3e1346cef5fff732a3ef90f7c58835dd4662c"
+  },
+  {
+    "bookID": "pilot56_book_l3_cat_event03_v1",
+    "pageNumber": 8,
+    "assetID": "v4_simit_walking_r1",
+    "priority": 130,
+    "templateID": "p56_runtime_p56_v4_pilot56_book_l3_cat_event03_v1_p08",
+    "templateSHA256": "f1c4b84c64bbfe4efda1e763dd7d505c45cc463904d1e0322eb8fc01fe1b34e5"
+  },
+  {
+    "bookID": "pilot56_book_l3_bear_event02_v1",
+    "pageNumber": 1,
+    "assetID": "v4_l3_ucta_iki_damla_r1",
+    "priority": 165,
+    "templateID": "p56_runtime_p56_v4_pilot56_book_l3_bear_event02_v1_p01",
+    "templateSHA256": "6d482c45022093acfbfae768774dbec24bd303ea7e1fbcfc26b686d39905e0be"
+  },
+  {
+    "bookID": "pilot56_book_l3_bear_event02_v1",
+    "pageNumber": 8,
+    "assetID": "v4_bogurtlen_walking_r1",
+    "priority": 130,
+    "templateID": "p56_runtime_p56_v4_pilot56_book_l3_bear_event02_v1_p08",
+    "templateSHA256": "9a2ec92f916f241a85ffc59ef66586b570d7d2a5c57ba78a4fc16daa49149f2f"
+  },
+  {
+    "bookID": "pilot56_book_l3_bear_event03_v1",
+    "pageNumber": 1,
+    "assetID": "v4_l3_damar_uzerinde_damla_r1",
+    "priority": 165,
+    "templateID": "p56_runtime_p56_v4_pilot56_book_l3_bear_event03_v1_p01",
+    "templateSHA256": "2f2561d2e04d71a2f79f1eb9cc75206a99a363e36249e03f24c9a45e7cf7256a"
+  },
+  {
+    "bookID": "pilot56_book_l3_bear_event03_v1",
+    "pageNumber": 8,
+    "assetID": "v4_bogurtlen_walking_r1",
+    "priority": 130,
+    "templateID": "p56_runtime_p56_v4_pilot56_book_l3_bear_event03_v1_p08",
+    "templateSHA256": "3a2db1e7a9e2c1cce93557ef1f11210001cb14b9b8d8b640dca257a499e2a01a"
+  },
+  {
+    "bookID": "pilot56_book_a1_fox_event03_v1",
+    "pageNumber": 1,
+    "assetID": "v4_a1_toprak_siniri_r1",
+    "priority": 165,
+    "templateID": "p56_runtime_p56_v4_pilot56_book_a1_fox_event03_v1_p01",
+    "templateSHA256": "e42b9af495b42ee41cc9d6b87f4f34640cfc67b6d77f9e5fdf21ab70da5e7f3b"
+  },
+  {
+    "bookID": "pilot56_book_a1_hedgehog_event03_v1",
+    "pageNumber": 1,
+    "assetID": "v4_a1_toprak_siniri_r1",
+    "priority": 165,
+    "templateID": "p56_runtime_p56_v4_pilot56_book_a1_hedgehog_event03_v1_p01",
+    "templateSHA256": "001ec2f0fb24c37f13a7564ced3d091b9cbfe9df39549e47754747a6797c2129"
+  },
+  {
+    "bookID": "pilot56_book_a1_cat_event03_v1",
+    "pageNumber": 1,
+    "assetID": "v4_a1_toprak_siniri_r1",
+    "priority": 165,
+    "templateID": "p56_runtime_p56_v4_pilot56_book_a1_cat_event03_v1_p01",
+    "templateSHA256": "db9c71c7c4e0e7233b5f5e021db6d542ed23b7e41e10fb036526bc74b060a0c8"
+  },
+  {
+    "bookID": "pilot56_book_a2_fox_event03_v1",
+    "pageNumber": 1,
+    "assetID": "v4_a2_kisa_uzun_tahtalar_r1",
+    "priority": 165,
+    "templateID": "p56_runtime_p56_v4_pilot56_book_a2_fox_event03_v1_p01",
+    "templateSHA256": "7f259e72a49573ee0b041f412bfb0b235302830a43c926a6a6a109b591396c9f"
+  },
+  {
+    "bookID": "pilot56_book_a2_fox_event03_v1",
+    "pageNumber": 6,
+    "assetID": "v4_a2_tamamlanmis_isaret_r1",
+    "priority": 165,
+    "templateID": "p56_runtime_p56_v4_pilot56_book_a2_fox_event03_v1_p06",
+    "templateSHA256": "1619df4413a9899327233de6292dc681e2b52cb4b08687a6bf6ada95640b1712"
+  },
+  {
+    "bookID": "pilot56_book_a2_owl_event03_v1",
+    "pageNumber": 1,
+    "assetID": "v4_a2_kisa_uzun_tahtalar_r1",
+    "priority": 165,
+    "templateID": "p56_runtime_p56_v4_pilot56_book_a2_owl_event03_v1_p01",
+    "templateSHA256": "8f6631f6344e21347e0ede624b68f1a725c38e52f76b91fe41c3d6eba5e6bc3e"
+  },
+  {
+    "bookID": "pilot56_book_a2_owl_event03_v1",
+    "pageNumber": 6,
+    "assetID": "v4_a2_tamamlanmis_isaret_r1",
+    "priority": 165,
+    "templateID": "p56_runtime_p56_v4_pilot56_book_a2_owl_event03_v1_p06",
+    "templateSHA256": "61b08c5f940f4c99a8d43cf6dfa976fe3259caff9b4898b0054c9b0740ae0cfd"
+  },
+  {
+    "bookID": "pilot56_book_a2_bear_event02_v1",
+    "pageNumber": 8,
+    "assetID": "v4_bogurtlen_walking_r1",
+    "priority": 130,
+    "templateID": "p56_runtime_p56_v4_pilot56_book_a2_bear_event02_v1_p08",
+    "templateSHA256": "d194f827a38a0e1f5aa1328c0e13a1915f2c8b085891992a0119c5d586377ed8"
+  },
+  {
+    "bookID": "pilot56_book_a2_bear_event03_v1",
+    "pageNumber": 1,
+    "assetID": "v4_a2_kisa_uzun_tahtalar_r1",
+    "priority": 165,
+    "templateID": "p56_runtime_p56_v4_pilot56_book_a2_bear_event03_v1_p01",
+    "templateSHA256": "9b5f5c68e312bed93e2d5ee59552da8c1f931cc703a647f9cacf08e96832073f"
+  },
+  {
+    "bookID": "pilot56_book_a2_bear_event03_v1",
+    "pageNumber": 6,
+    "assetID": "v4_a2_tamamlanmis_isaret_r1",
+    "priority": 165,
+    "templateID": "p56_runtime_p56_v4_pilot56_book_a2_bear_event03_v1_p06",
+    "templateSHA256": "b7c94b2f2ae6bde66daa77c9a2f07984bf6b94084f8af6cb84866cd0a5a6b2e7"
+  },
+  {
+    "bookID": "pilot56_book_a2_bear_event03_v1",
+    "pageNumber": 8,
+    "assetID": "v4_bogurtlen_walking_r1",
+    "priority": 130,
+    "templateID": "p56_runtime_p56_v4_pilot56_book_a2_bear_event03_v1_p08",
+    "templateSHA256": "0a115f1fb416941e1d01991d1408ecd726f1636aa3d3b7f40978bc40b0f4cef0"
+  },
+  {
+    "bookID": "pilot56_book_a3_cat_event03_v1",
+    "pageNumber": 8,
+    "assetID": "v4_simit_walking_r1",
+    "priority": 130,
+    "templateID": "p56_runtime_p56_v4_pilot56_book_a3_cat_event03_v1_p08",
+    "templateSHA256": "a74acb827710f8febceb0eed6b27d89e99bcf1f24cf7bb5b740cf593ebb047d0"
+  },
+  {
+    "bookID": "pilot56_book_u1_bear_v1",
+    "pageNumber": 7,
+    "assetID": "v4_bogurtlen_sleeping_r1",
+    "priority": 145,
+    "templateID": "p56_runtime_p56_v4_pilot56_book_u1_bear_v1_p07",
+    "templateSHA256": "1c1df10ae80e014a7e921073c97a9aa2c2db158785bf86d3b2603f308e0421ee"
+  },
+  {
+    "bookID": "pilot56_book_u2_bear_v1",
+    "pageNumber": 7,
+    "assetID": "v4_bogurtlen_sleeping_r1",
+    "priority": 145,
+    "templateID": "p56_runtime_p56_v4_pilot56_book_u2_bear_v1_p07",
+    "templateSHA256": "ad6c4b881e5aff625829cc8d9ed6f5571a9e0cafca7564407a003ba4deb6d7cb"
+  },
+  {
+    "bookID": "pilot56_book_u2_bear_event03_v1",
+    "pageNumber": 7,
+    "assetID": "v4_bogurtlen_sleeping_r1",
+    "priority": 145,
+    "templateID": "p56_runtime_p56_v4_pilot56_book_u2_bear_event03_v1_p07",
+    "templateSHA256": "b3f10ba17bac20a8a24297e8866e41d13932da0c0d493b49cfcf0b63a9f00803"
+  },
+  {
+    "bookID": "pilot56_book_u1_fox_event03_v1",
+    "pageNumber": 7,
+    "assetID": "v4_tarcin_sleeping_r1",
+    "priority": 145,
+    "templateID": "p56_runtime_p56_v4_pilot56_book_u1_fox_event03_v1_p07",
+    "templateSHA256": "2d5e10e9d5bb908dd0bdda6dbc7672c7dd8b9ecd925c3acec1549d105882889c"
+  },
+  {
+    "bookID": "pilot56_book_u3_fox_event03_v1",
+    "pageNumber": 7,
+    "assetID": "v4_tarcin_sleeping_r1",
+    "priority": 145,
+    "templateID": "p56_runtime_p56_v4_pilot56_book_u3_fox_event03_v1_p07",
+    "templateSHA256": "942ad418d57001af8910b1aadd1fea9f8994befe6ec85f57467f85d6bfb54f59"
+  },
+  {
+    "bookID": "pilot56_book_u1_fox_v1",
+    "pageNumber": 8,
+    "assetID": "v4_tarcin_sleeping_r1",
+    "priority": 145,
+    "templateID": "p56_runtime_p56_v4_pilot56_book_u1_fox_v1_p08",
+    "templateSHA256": "f8ad7512206f46d79302b9eed8a93c92c411029b8525d7064c615f86bd9acb48"
+  },
+  {
+    "bookID": "pilot56_book_u1_fox_event02_v1",
+    "pageNumber": 8,
+    "assetID": "v4_tarcin_sleeping_r1",
+    "priority": 145,
+    "templateID": "p56_runtime_p56_v4_pilot56_book_u1_fox_event02_v1_p08",
+    "templateSHA256": "6fd1350ecf74d889afe5d69063ad63f844347de71b2cfda3b19589453ad65d16"
+  },
+  {
+    "bookID": "pilot56_book_u2_cat_v1",
+    "pageNumber": 7,
+    "assetID": "v4_simit_sleeping_r1",
+    "priority": 145,
+    "templateID": "p56_runtime_p56_v4_pilot56_book_u2_cat_v1_p07",
+    "templateSHA256": "75ee168b54df7c1d21f46fe0054b02f7859794f99fd3360fcebdf840947df2a5"
+  },
+  {
+    "bookID": "pilot56_book_u3_cat_event02_v1",
+    "pageNumber": 7,
+    "assetID": "v4_simit_sleeping_r1",
+    "priority": 145,
+    "templateID": "p56_runtime_p56_v4_pilot56_book_u3_cat_event02_v1_p07",
+    "templateSHA256": "729a20654761d5b6829df5d82b36b9e841dcafe17abf472deef329b1176969a0"
+  },
+  {
+    "bookID": "pilot56_book_u3_cat_event03_v1",
+    "pageNumber": 7,
+    "assetID": "v4_simit_sleeping_r1",
+    "priority": 145,
+    "templateID": "p56_runtime_p56_v4_pilot56_book_u3_cat_event03_v1_p07",
+    "templateSHA256": "2c2f919c1b70dc265df22e0d0c173f5d590b9e2ff7214fb87f7f086c9b9147f4"
+  },
+  {
+    "bookID": "pilot56_book_u2_hedgehog_v1",
+    "pageNumber": 7,
+    "assetID": "v4_kestane_sleeping_r1",
+    "priority": 145,
+    "templateID": "p56_runtime_p56_v4_pilot56_book_u2_hedgehog_v1_p07",
+    "templateSHA256": "a346ca2b7a7235ef378b9b401bbd41a4dad6aea42228372af49f8ecb1c8cdcb0"
+  },
+  {
+    "bookID": "pilot56_book_u3_hedgehog_v1",
+    "pageNumber": 7,
+    "assetID": "v4_kestane_sleeping_r1",
+    "priority": 145,
+    "templateID": "p56_runtime_p56_v4_pilot56_book_u3_hedgehog_v1_p07",
+    "templateSHA256": "3d28c35bed523844761989b533af30e6751e591a0f34e79c3d3bbe766a61dbda"
+  },
+  {
+    "bookID": "pilot56_book_u1_owl_event02_v1",
+    "pageNumber": 7,
+    "assetID": "v4_yildiz_sleeping_r1",
+    "priority": 145,
+    "templateID": "p56_runtime_p56_v4_pilot56_book_u1_owl_event02_v1_p07",
+    "templateSHA256": "e47292e2a064c7c8cdadaac4f38397e198a94b72b3b73aaab7912e78174a6f5e"
+  },
+  {
+    "bookID": "pilot56_book_u3_owl_event02_v1",
+    "pageNumber": 7,
+    "assetID": "v4_yildiz_sleeping_r1",
+    "priority": 145,
+    "templateID": "p56_runtime_p56_v4_pilot56_book_u3_owl_event02_v1_p07",
+    "templateSHA256": "7d228a8eb9b55d8a9473c9d1ebab69961b81bc65dd292e4dd535194755dd4d99"
+  },
+  {
+    "bookID": "pilot56_book_u3_owl_v1",
+    "pageNumber": 7,
+    "assetID": "v4_yildiz_sleeping_r1",
+    "priority": 145,
+    "templateID": "p56_runtime_p56_v4_pilot56_book_u3_owl_v1_p07",
+    "templateSHA256": "7fff6ce6994bb0a3af537618289e73d50ddec2461bcd3fe210884ff71bcd558c"
+  },
+  {
+    "bookID": "pilot56_book_u1_fox_event02_v1",
+    "pageNumber": 4,
+    "assetID": "v4_tarcin_listening_r1",
+    "priority": 125,
+    "templateID": "p56_runtime_p56_v4_pilot56_book_u1_fox_event02_v1_p04",
+    "templateSHA256": "a3f12b00b1ad1a243eab002f028724f2a591eb628c3f57963c229ac9f7c840f6"
+  },
+  {
+    "bookID": "pilot56_book_u3_fox_v1",
+    "pageNumber": 5,
+    "assetID": "v4_tarcin_listening_r1",
+    "priority": 125,
+    "templateID": "p56_runtime_p56_v4_pilot56_book_u3_fox_v1_p05",
+    "templateSHA256": "d3775ec9d4730c89bceab17583f1a9e80ace0ff8a219ea6e8bd2f9208d388a29"
+  },
+  {
+    "bookID": "pilot56_book_u3_fox_event02_v1",
+    "pageNumber": 5,
+    "assetID": "v4_tarcin_listening_r1",
+    "priority": 125,
+    "templateID": "p56_runtime_p56_v4_pilot56_book_u3_fox_event02_v1_p05",
+    "templateSHA256": "c3e61fdfc9c4f5077406c06bcd7a9f2be0b60862f880f3ab080559d0586c83c9"
+  },
+  {
+    "bookID": "pilot56_book_u3_cat_v1",
+    "pageNumber": 5,
+    "assetID": "v4_simit_listening_r1",
+    "priority": 125,
+    "templateID": "p56_runtime_p56_v4_pilot56_book_u3_cat_v1_p05",
+    "templateSHA256": "90826b559e8030079980548b79aeaaf689a7de6866d20b3949309a02dd66fbf7"
+  },
+  {
+    "bookID": "pilot56_book_u3_cat_event02_v1",
+    "pageNumber": 5,
+    "assetID": "v4_simit_listening_r1",
+    "priority": 125,
+    "templateID": "p56_runtime_p56_v4_pilot56_book_u3_cat_event02_v1_p05",
+    "templateSHA256": "ee88318440f7a1982587149f5ecf1436d099a7e5914b28214e69dc575264950b"
+  },
+  {
+    "bookID": "pilot56_book_u3_hedgehog_v1",
+    "pageNumber": 5,
+    "assetID": "v4_kestane_listening_r1",
+    "priority": 125,
+    "templateID": "p56_runtime_p56_v4_pilot56_book_u3_hedgehog_v1_p05",
+    "templateSHA256": "3edfc37c9df5f5dea9c7051d60d72eca61328f6e2b8d9f6baf0cde32f6b3c9d6"
+  },
+  {
+    "bookID": "pilot56_book_u3_hedgehog_event03_v1",
+    "pageNumber": 5,
+    "assetID": "v4_kestane_listening_r1",
+    "priority": 125,
+    "templateID": "p56_runtime_p56_v4_pilot56_book_u3_hedgehog_event03_v1_p05",
+    "templateSHA256": "ad871cac90a352ca69036c12d21b992335605b2e05e551cfcb19a2212374af90"
+  },
+  {
+    "bookID": "pilot56_book_u1_owl_v1",
+    "pageNumber": 4,
+    "assetID": "v4_yildiz_listening_r1",
+    "priority": 125,
+    "templateID": "p56_runtime_p56_v4_pilot56_book_u1_owl_v1_p04",
+    "templateSHA256": "906182dc0ffc43aef07322007ddf03e9bc1e98c07ae2ddea0ca54a36c17c7611"
+  },
+  {
+    "bookID": "pilot56_book_u1_owl_event03_v1",
+    "pageNumber": 4,
+    "assetID": "v4_yildiz_listening_r1",
+    "priority": 125,
+    "templateID": "p56_runtime_p56_v4_pilot56_book_u1_owl_event03_v1_p04",
+    "templateSHA256": "2a3a4236b73a78ad7d5562e84ef2b58558c7fce46e0904a9b7fe072eaa9627a5"
+  },
+  {
+    "bookID": "pilot56_book_u1_bear_v1",
+    "pageNumber": 3,
+    "assetID": "v4_bogurtlen_listening_r1",
+    "priority": 125,
+    "templateID": "p56_runtime_p56_v4_pilot56_book_u1_bear_v1_p03",
+    "templateSHA256": "b2b377caaa9af8b8ea2d051504794b488475474fc67e67d91b66b05c9f4d3b80"
+  }
+]

@@ -1,0 +1,188 @@
+<title>MagicPaper İş Bölümü</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Nunito:wght@400;600;700;800&display=swap">
+<style>
+/* Düzen: tek sütun okuma belgesi; sahiplik tablosu ve akış adımları tek vurgu alanı */
+:root {
+  --bg: #FBFAFE;
+  --surface: #FFFFFF;
+  --soft: #F1ECFA;
+  --fg: #2A2340;
+  --muted: #6B6482;
+  --line: #E4DEF0;
+  --accent: #6A47B8;
+  --irem: #B4527A;
+  --batu: #2F6F8F;
+  --display: "Baloo 2", "Nunito", system-ui, sans-serif;
+  --body: "Nunito", system-ui, -apple-system, sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #17141F; --surface: #211C2C; --soft: #2A2338; --fg: #EEEAF6; --muted: #A9A2BC; --line: #3A3249;
+  --accent: #A88BE8; --irem: #E58FB2; --batu: #7FC0DE; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #17141F; --surface: #211C2C; --soft: #2A2338; --fg: #EEEAF6; --muted: #A9A2BC; --line: #3A3249;
+  --accent: #A88BE8; --irem: #E58FB2; --batu: #7FC0DE; color-scheme: dark }
+
+body { background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 16px; line-height: 1.6; }
+.wrap { max-width: 760px; margin: 0 auto; padding-block: 40px 64px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: flex; flex-direction: column; gap: 40px; }
+h1, h2 { font-family: var(--display); line-height: 1.15; text-wrap: balance; margin: 0; }
+h1 { font-size: 34px; }
+h2 { font-size: 22px; }
+h3 { font-size: 16px; margin: 0; font-weight: 800; }
+p { margin: 0; }
+section { display: flex; flex-direction: column; gap: 14px; }
+.meta { color: var(--muted); font-size: 14px; }
+.lead { font-size: 18px; max-width: 62ch; }
+code { font-size: 0.88em; background: var(--soft); padding: 1px 6px; border-radius: 6px; overflow-wrap: anywhere; }
+.who { font-weight: 800; }
+.who.i { color: var(--irem); } .who.b { color: var(--batu); }
+
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.role { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.role.i { border-top: 4px solid var(--irem); } .role.b { border-top: 4px solid var(--batu); }
+.role ul { margin: 0; padding-left: 18px; }
+
+.tbl { overflow-x: auto; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; min-width: 560px; font-size: 15px; }
+th, td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); font-weight: 800; }
+tr:last-child td { border-bottom: 0; }
+td:first-child { font-weight: 700; width: 30%; }
+.dash { color: var(--muted); }
+
+ol.flow { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; counter-reset: s; }
+ol.flow li { counter-increment: s; display: grid; grid-template-columns: 32px 1fr; gap: 12px; align-items: start; }
+ol.flow li::before { content: counter(s); font-family: var(--display); font-weight: 700; color: #fff; background: var(--accent);
+  width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-size: 15px; margin-top: 1px; }
+:root[data-theme="dark"] ol.flow li::before { color: var(--bg); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) ol.flow li::before { color: var(--bg); } }
+
+ul.rules { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; }
+.note { background: var(--soft); border-radius: 14px; padding: 16px 18px; }
+.check { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; }
+.check li { display: grid; grid-template-columns: 22px 1fr; gap: 8px; }
+.check li::before { content: ""; width: 14px; height: 14px; border: 2px solid var(--muted); border-radius: 4px; margin-top: 5px; }
+
+@media (max-width: 600px) { .pair { grid-template-columns: 1fr; } h1 { font-size: 28px; } }
+</style>
+
+<div class="wrap">
+  <header style="display:flex;flex-direction:column;gap:10px">
+    <p class="meta">MagicPaper · öneri · 18 Kasım 2026</p>
+    <h1>İrem ve Batuhan: iş bölümü</h1>
+    <p class="lead"><span class="who i">İrem</span> uygulamanın neye benzediğinin ve ne dediğinin sahibi. <span class="who b">Batuhan</span> uygulamanın çalışmasının ve yayına çıkmasının sahibi. İrem Windows'ta çalıştığı için Swift'i derleyemiyor ve simülatörü açamıyor; bu yüzden derleme, doğrulama ve birleştirme Batuhan'da kalıyor.</p>
+  </header>
+
+  <section>
+    <h2>Kim ne yapar</h2>
+    <div class="pair">
+      <div class="role i">
+        <h3><span class="who i">İrem</span> · tasarım</h3>
+        <ul>
+          <li>Ekran tasarımları ve yenilemeler (<code>design-preview/</code> taslakları)</li>
+          <li>Tasarım sistemi değerleri: renk, yazı, boşluk, köşe</li>
+          <li>Arayüz metinleri, boş durumlar, Ragi'nin sözleri</li>
+          <li>Ragi ve illüstrasyon yönetimi, illüstratörle iletişim</li>
+          <li>App Store görselleri ve pazarlama görselleri</li>
+          <li>Erişilebilirlik denetimi (kontrast, büyük yazı ekranları)</li>
+        </ul>
+      </div>
+      <div class="role b">
+        <h3><span class="who b">Batuhan</span> · ürün ve kod</h3>
+        <ul>
+          <li>Ürün kararları: ne ücretsiz, ne Premium, fiyat</li>
+          <li>Masal motoru, içerik, modeller, servisler</li>
+          <li>Abonelik (StoreKit), Firebase, hesap, gezinme</li>
+          <li>Tasarımları SwiftUI'a geçirmek</li>
+          <li>Derleme, test, simülatör ekranları, birleştirme</li>
+          <li>CI, TestFlight, App Store gönderimi</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Dosya sahipliği</h2>
+    <p>İrem Swift koduna yalnızca görünüş için dokunur. Mantık, veri ve servis dosyaları Batuhan'da kalır. Böylece İrem'in değişikliği uygulamayı bozamaz, Batuhan'ın değişikliği de tasarımı sessizce değiştirmez.</p>
+    <div class="tbl">
+      <table>
+        <thead><tr><th>Klasör / dosya</th><th>İrem</th><th>Batuhan</th></tr></thead>
+        <tbody>
+          <tr><td><code>design-preview/</code></td><td>Sahibi</td><td class="dash">Okur</td></tr>
+          <tr><td><code>design-handoff/</code> ve <code>docs/MARKA.md</code>, tasarım belgeleri</td><td>Sahibi</td><td class="dash">Kararları yazar</td></tr>
+          <tr><td><code>MagicPaper/DesignSystem/</code> (<code>MPTheme.swift</code>, renkler, ölçüler)</td><td>Değerleri değiştirir</td><td>Derler, onaylar</td></tr>
+          <tr><td><code>MagicPaper/Assets.xcassets</code>, <code>Assets/</code>, <code>marketing/</code></td><td>Sahibi</td><td class="dash">Derler</td></tr>
+          <tr><td><code>MagicPaper/Screens/</code>, <code>Views/</code></td><td>Yalnızca görsel düzen: boşluk, renk ve yazı token'ı, sıralama</td><td>Sahibi; mantık, durum, gezinme</td></tr>
+          <tr><td><code>Models/</code>, <code>Services/</code>, <code>StoryEngine/</code>, <code>StoryEngineBridge/</code>, <code>Content/</code></td><td class="dash">Dokunmaz</td><td>Sahibi</td></tr>
+          <tr><td><code>Products.storekit</code>, <code>firebase/</code>, <code>.github/workflows/ios-build.yml</code></td><td class="dash">Dokunmaz</td><td>Sahibi</td></tr>
+          <tr><td><code>.github/workflows/ekran-goruntuleri.yml</code>, <code>Scripts/ci_screenshots.sh</code></td><td>Sahibi</td><td>Mac'te çalıştırır</td></tr>
+          <tr><td><code>design-handoff/reference/DEMO_CHANGELOG.md</code></td><td colspan="2">İkisi de; herkes yalnızca kendi kaydını en üste ekler</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>Bir tasarım işi nasıl ilerler</h2>
+    <ol class="flow">
+      <li><p><span class="who i">İrem</span> taslağı ve kısa bir açıklamayı <code>design-handoff/proposals/YYYY-AA-GG-konu/</code> içine koyar: ne değişiyor, neden, hangi kurala dayanıyor. Taslak <code>design-preview</code> ile aynı renk ve ölçüleri kullanır.</p></li>
+      <li><p><span class="who b">Batuhan</span> iki gün içinde karar verir: onay, değişiklik isteği ya da ret. Karar PR yorumuna yazılır, kural haline geliyorsa <code>AGENTS.md</code>'ye işlenir.</p></li>
+      <li><p>Onaydan sonra yalnızca görünüş değişiyorsa <span class="who i">İrem</span> kodlar. Yeni durum, veri ya da gezinme varsa <span class="who b">Batuhan</span> kodlar.</p></li>
+      <li><p><span class="who b">Batuhan</span> kendi Mac'inde <code>bash Scripts/ci_screenshots.sh</code> çalıştırır ve ekran görüntülerini dala gönderir. <span class="who i">İrem</span> önizleyicide taslakla karşılaştırır ve “tamam” der.</p></li>
+      <li><p><span class="who b">Batuhan</span> <code>main</code>'e birleştirir. İkisi de kendi değişiklik günlüğü kaydını yazar.</p></li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Dal ve gönderim kuralları</h2>
+    <ul class="rules">
+      <li>İrem her iş için ayrı dal açar: <code>irem/paywall</code>, <code>irem/token-temizligi</code> gibi. <code>main</code>'e doğrudan gönderim yok, her iş PR ile gelir.</li>
+      <li>Bir PR tek bir iş içerir. Taslak ile Swift değişikliği aynı işse aynı PR'da olabilir.</li>
+      <li>“Batuhan için” notları README'de değil, PR açıklamasında ya da önerinin klasöründe durur. Böylece <code>main</code>'e karışmaz.</li>
+      <li>İkisi aynı Swift dosyasında aynı anda çalışmaz. Batuhan bir ekranın mantığını değiştiriyorsa İrem o ekranı bekler.</li>
+    </ul>
+    <div class="note">
+      <h3>CI dakikası sınırlı</h3>
+      <p>Özel depoda GitHub'ın Mac dakikası on kat sayılıyor; ücretsiz planda ayda yaklaşık 200 dakika, bir ekran turu 20-30 dakika. Bu ayda en fazla 7-8 tur demek. Bu yüzden <code>[ekran]</code> etiketi haftada en fazla bir kez kullanılır; diğer turları Batuhan Mac'inde çeker.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Haftalık düzen</h2>
+    <ul class="rules">
+      <li><strong>Pazartesi, 30 dakika:</strong> İrem bu hafta ne tasarlayacağını, Batuhan neyi kodlayacağını söyler. Bekleyen kararlar burada kapanır.</li>
+      <li><strong>Perşembe:</strong> Batuhan ekran görüntülerini çeker, İrem kontrol eder, onaylanan PR'lar birleşir.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>İlk iki hafta</h2>
+    <div class="pair">
+      <div class="role i">
+        <h3><span class="who i">İrem</span></h3>
+        <ul class="check">
+          <li><span><code>design-handoff/</code> başına “tarihsel; geçerli kararlar <code>AGENTS.md</code>'de” notu ve README'deki <code>CLAUDE.md</code> göndermesinin düzeltilmesi</span></li>
+          <li><span>Tasarım sistemi bulguları, her biri ayrı küçük PR: çift token kaynağı, Reduce Motion'a uymayan iki animasyon, 40 pt segment, sabit yükseklikli metin alanı</span></li>
+          <li><span>Batuhan'ın Premium kararından sonra Paywall taslağının son hali ve metinleri</span></li>
+          <li><span>İlk ekran turundan erişilebilirlik raporu: en büyük yazıda kesilen ya da taşan yerler</span></li>
+        </ul>
+      </div>
+      <div class="role b">
+        <h3><span class="who b">Batuhan</span></h3>
+        <ul class="check">
+          <li><span><code>MagicPaperPageTurnRenderer.swift:48</code> düzeltmesini <code>main</code>'e almak (Xcode 26.6 derleme hatası)</span></li>
+          <li><span>Premium kararı: ne ücretsiz kalacak, ne Premium olacak, fiyat</span></li>
+          <li><span><code>ios-build.yml</code> onarımı: gizli dosyaları üretmek, <code>upload-artifact</code> v3'ten çıkmak</span></li>
+          <li><span><code>irem</code> dalındaki önizleyici ve ekran hattını <code>main</code>'e almak (README notları hariç)</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Karar</h2>
+    <p><strong>İrem Swift koduna görünüş için dokunabilir</strong> (Batuhan, 18 Kasım 2026). Kapsam: <code>DesignSystem/</code> değerleri ve ekranlarda boşluk, renk ve yazı token'ı seçimi, öğe sırası. Durum, veri, gezinme ve servis kodu Batuhan'da kalır. İrem'in her Swift değişikliği PR ile gelir; Batuhan Mac'te derleyip ekranına bakmadan birleşmez.</p>
+  </section>
+</div>

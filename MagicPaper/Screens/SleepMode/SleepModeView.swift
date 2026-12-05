@@ -10,17 +10,19 @@ struct MPSleepSession: Identifiable, Equatable {
     /// kaydı varsa o çalınır (FAZ 18). Günün masalında yok.
     let storyID: UUID?
     let pageIndexes: [Int]
+    let language: StoryLanguage
 
-    init(title: String, pages: [String], storyID: UUID? = nil) {
+    init(title: String, pages: [String], storyID: UUID? = nil, language: StoryLanguage = .turkish) {
         self.title = title
         let kept = pages.enumerated().filter { !$0.element.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }
         self.pages = kept.map(\.element)
         self.pageIndexes = kept.map(\.offset)
         self.storyID = storyID
+        self.language = language
     }
 
     init(story: Story) {
-        self.init(title: story.title, pages: story.pages.map(\.text), storyID: story.id)
+        self.init(title: story.title, pages: story.pages.map(\.text), storyID: story.id, language: story.language)
     }
 
     init(daily: DailyStory) {
@@ -67,6 +69,7 @@ struct SleepModeView: View {
     let session: MPSleepSession
 
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.locale) private var locale
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @StateObject private var playback: MPSleepPlayback
 
@@ -84,6 +87,17 @@ struct SleepModeView: View {
     private var isPlaying: Bool { playback.isPlaying }
     private var finished: Bool { playback.finished }
 
+    private var playbackStatus: LocalizedStringKey {
+        if playback.voiceUnavailable { return "Ses bulunamadı" }
+        return finished ? "İyi uykular" : "Sesli okunuyor"
+    }
+
+    private var playbackNote: LocalizedStringKey {
+        if playback.voiceUnavailable { return "Bu masalı okuyucuda okumaya devam edebilirsin." }
+        if finished { return "Ekran yavaşça kararır, masal bitince kapanır." }
+        return "Ekran yavaşça kararır. \(playback.remainingMinutes) dk sonra kapanır."
+    }
+
     private let tick = Timer.publish(every: 1, on: .main, in: .common).autoconnect()
 
     var body: some View {
@@ -95,11 +109,11 @@ struct SleepModeView: View {
             VStack(spacing: MPSpacing.lg) {
                 ZStack {
                     HStack {
-                        MPCircleButton(systemImage: "xmark", accessibilityLabel: "Uyku modundan çık",
+                        MPCircleButton(systemImage: "xmark", accessibilityLabel: String(localized: "Uyku modundan çık", locale: locale),
                                        bordered: false, tint: MPColor.readerNightText,
                                        fill: MPColor.readerNightTrack, action: close)
                         Spacer()
-                        MPCircleButton(systemImage: "moon.zzz", accessibilityLabel: "Ekranı karart",
+                        MPCircleButton(systemImage: "moon.zzz", accessibilityLabel: String(localized: "Ekranı karart", locale: locale),
                                        bordered: false, tint: MPColor.readerNightText,
                                        fill: MPColor.readerNightTrack, action: dimByHand)
                     }
@@ -120,13 +134,12 @@ struct SleepModeView: View {
                 .accessibilityHidden(true)
 
                 VStack(spacing: MPSpacing.sm) {
-                    Text(finished ? "İyi uykular" : "Sesli okunuyor")
+                    Text(playbackStatus)
                         .mpText(.eyebrow).foregroundStyle(MPColor.readerNightSecondary)
                     Text(session.title).mpText(.page).foregroundStyle(MPColor.readerNightText)
                         .multilineTextAlignment(.center)
                         .fixedSize(horizontal: false, vertical: true)
-                    Text(finished ? "Ekran yavaşça kararır, masal bitince kapanır."
-                         : "Ekran yavaşça kararır. \(playback.remainingMinutes) dk sonra kapanır.")
+                    Text(playbackNote)
                         .mpText(.body).foregroundStyle(MPColor.readerNightSecondary)
                         .multilineTextAlignment(.center)
                         .fixedSize(horizontal: false, vertical: true)
@@ -143,7 +156,7 @@ struct SleepModeView: View {
                         .background(MPColor.readerNightTrack, in: Circle())
                 }
                 .buttonStyle(MPPressStyle())
-                .accessibilityLabel(isPlaying ? "Duraklat" : "Oynat")
+                .accessibilityLabel(isPlaying ? Text("Duraklat") : Text("Oynat"))
 
                 VStack(spacing: MPSpacing.sm) {
                     Text("Kapanma süresi").mpText(.supporting).foregroundStyle(MPColor.readerNightSecondary)

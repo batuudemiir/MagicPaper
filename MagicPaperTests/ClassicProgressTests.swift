@@ -47,15 +47,16 @@ final class ClassicProgressTests: XCTestCase {
         XCTAssertTrue(store.inProgress().isEmpty)
     }
 
-    func testContinueReadingIsNewestFirstAndSkipsUnstarted() {
-        let a = UUID(), b = UUID(), c = UUID()
+    func testContinueReadingIncludesFirstPageButSkipsUnopened() {
+        let a = UUID(), b = UUID(), c = UUID(), unopened = UUID()
         let store = makeStore()
         store.markOpened(a, pageCount: 6, narration: .soft); store.saveProgress(a, page: 2)
         clock += 60
         store.markOpened(b, pageCount: 6, narration: .soft); store.saveProgress(b, page: 1)
         clock += 60
         store.markOpened(c, pageCount: 6, narration: .soft)
-        XCTAssertEqual(store.inProgress().map(\.id), [b, a])
+        store.setNarration(.classic, for: unopened)
+        XCTAssertEqual(store.inProgress().map(\.id), [c, b, a])
     }
 
     func testChangingNarrationStartsOver() {
