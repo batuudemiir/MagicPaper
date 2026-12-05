@@ -230,6 +230,13 @@ Bu dosya, MagicPaper Kids demo canvas'ının hafızası. Kaynak koddaki CLAUDE.m
 
 ## Değişiklik günlüğü
 
+### 2026-12-05 · main · Masal hazırlığında iptal ve kitaplıkta profil geçişi
+
+- Yazma görevi kapanışta iptal ediliyor. İptal, kitap kaydından önce kontrol ediliyor. Hazır kitap için çıkış metni Sonra oku olarak gösteriliyor.
+- Profil değişince kitaplık araması sıfırlanıyor ve klasik okuma defteri yeniden yükleniyor. 120 kitaplık arama ile kardeşler arası geç kayıt için XCTest senaryoları eklendi.
+- Swift sözdizimi ve tasarım yasası geçti. Kullanılabilir iOS simülatörü bulunmadı. XCTest çalıştırılamadı.
+- Dosyalar: StoryCreationFlow.swift, StoryGenerationManager.swift, LibraryView.swift, LibraryShelfModelTests.swift, ClassicProgressTests.swift.
+
 ### 2026-12-05 · main · Hesap silme emülatör doğrulaması
 
 - Sentetik kurucu ve üye hesaplarıyla yeniden giriş ve silme kapsamı doğrulandı. Üyelik silme yazımının tekrarında aile masalı korundu.

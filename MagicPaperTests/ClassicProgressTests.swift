@@ -78,6 +78,23 @@ final class ClassicProgressTests: XCTestCase {
         XCTAssertNil(store.entry(id))
     }
 
+    func testLateReaderSaveStaysWithTheChildWhoOpenedTheBook() {
+        let id = UUID()
+        let originalChild = child
+        let store = makeStore()
+        store.markOpened(id, pageCount: 8, narration: .soft)
+        store.saveProgress(id, page: 4)
+
+        child = UUID()
+        store.markOpened(id, pageCount: 8, narration: .soft)
+        store.saveReadingPosition(id, for: originalChild, resumePage: 2, furthestPage: nil)
+
+        XCTAssertNil(store.entry(id)?.resumePage)
+        child = originalChild
+        XCTAssertEqual(store.entry(id)?.resumePage, 2)
+        XCTAssertEqual(store.entry(id)?.page, 4)
+    }
+
     // MARK: - Okuyucu
 
     func testReaderStoryCarriesPagesCoverAndSavedPage() {

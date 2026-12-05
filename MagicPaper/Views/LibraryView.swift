@@ -66,7 +66,13 @@ struct LibraryView: View {
         .onChange(of: storyManager.stories) { _, _ in refresh() }
         .onChange(of: favorites.ids) { _, _ in refresh() }
         .onChange(of: classicProgress.entries) { _, _ in refresh() }
-        .onChange(of: profileManager.currentProfile?.id) { _, _ in refresh() }
+        .onChange(of: profileManager.currentProfile?.id) { _, _ in
+            query = ""
+            searching = false
+            searchFocused = false
+            filter = .all
+            refresh()
+        }
     }
 
     /// Süzgeç ve arama yokken öne çıkanlar ("Kaldığın yerden", Serim) görünür.
@@ -317,6 +323,7 @@ struct LibraryView: View {
         let stories = MPStoryGate.visible(storyManager.stories)
             .filter { $0.belongs(to: profile) }
         let library = ClassicsLibrary.shared
+        classicProgress.reload()
         let classics = classicProgress.entries.compactMap { id, entry in
             library.tale(id).map { (tale: $0, fraction: entry.isFinished ? 1 : entry.fraction, openedAt: entry.openedAt) }
         }

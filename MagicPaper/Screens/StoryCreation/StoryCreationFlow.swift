@@ -73,6 +73,7 @@ struct StoryCreationFlow: View {
     @State private var phase: Phase
     /// The story built during `.preparing`, read once "Masalı oku" is tapped.
     @State private var preparedStory: Story?
+    @State private var preparationTask: Task<Void, Never>?
     /// What the masal atölyesi shows about `preparedStory`.
     @State private var preparationFacts: PreparationFacts?
     /// Why the last attempt failed (43 shows a calmer sentence for safety).
@@ -191,6 +192,7 @@ struct StoryCreationFlow: View {
             refreshFamilyRelations()
             enterLittleFriendFirstIfPossible()
         }
+        .onDisappear { preparationTask?.cancel() }
         .onChange(of: chosenMode) { _, _ in refreshFamilyRelations() }
         .onChange(of: chosenProfileID) { _, _ in
             chosenFamilyID = nil
@@ -442,7 +444,11 @@ struct StoryCreationFlow: View {
                 facts: preparationFacts,
                 childColor: profile?.mpColor,
                 onRead: { if let story = preparedStory { phase = .reading(story) } },
-                onCancel: { dismiss() }
+                onCancel: {
+                    preparationTask?.cancel()
+                    dismiss()
+                },
+                cancelTitle: preparedStory == nil ? "Vazgeç" : "Sonra oku"
             )
 
         case .reading(let story):
@@ -646,15 +652,16 @@ struct StoryCreationFlow: View {
     }
 
     private func begin() {
+        guard preparationTask == nil else { return }
         guard let profile else { return dismiss() }
         preparedStory = nil
         preparationFacts = nil
         phase = .preparing
 
-        Task {
-            // Kapak açılışı bitsin, sonra kur (kurulum ana iş parçacığında).
-            try? await Task.sleep(for: .seconds(StoryPreparationScript.composeDelay))
+        preparationTask = Task {
+            defer { preparationTask = nil }
             do {
+                try await Task.sleep(for: .seconds(StoryPreparationScript.composeDelay))
                 let story = try await storyManager.createStory(
                     for: profile,
                     mode: chosenMode,
@@ -673,6 +680,8 @@ struct StoryCreationFlow: View {
                 preparationFacts = .gather(story: story, profile: profile, family: chosenFamily,
                                            isFirstRun: false)
                 preparedStory = story
+            } catch is CancellationError {
+                return
             } catch {
                 // §29: the detail goes to the log, never to the parent.
                 logger.error("Masal yazılamadı: \(storyFailureDetail(error), privacy: .private)")

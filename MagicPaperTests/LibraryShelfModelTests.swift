@@ -177,6 +177,16 @@ final class LibraryShelfModelTests: XCTestCase {
         XCTAssertTrue(model.items(for: .all, query: "  ").count == 2, "boş arama süzmez")
     }
 
+    func testFindingOneFavoriteInALibraryWith120Books() {
+        let books = (0..<120).map { Self.story("Işık Masalı \($0)", mode: "bedtime") }
+        let favorite = books[119]
+        let model = Self.model(books, favorites: [favorite.id])
+
+        XCTAssertEqual(model.items.count, 120)
+        XCTAssertEqual(model.items(for: .all, query: "ışık masalı 119").map(\.id), [favorite.id])
+        XCTAssertEqual(model.items.filter { $0.isFavorite }.map(\.id), [favorite.id])
+    }
+
     func testSearchAndFilterCombine() {
         let model = Self.model([Self.story("Ay", mode: "bedtime"), Self.story("Ay Dede", mode: "adventure")])
         XCTAssertEqual(model.items(for: .mode(.adventure), query: "ay").map(\.title), ["Ay Dede"])

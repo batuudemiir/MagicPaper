@@ -293,6 +293,7 @@ extension StoryGenerationManager {
         family: FamilyCharacter? = nil,
         occasion: OccasionRequest? = nil
     ) async throws -> Story {
+        try Task.checkCancellation()
         isGenerating = true
         defer { isGenerating = false }
 
@@ -334,10 +335,12 @@ extension StoryGenerationManager {
                             decision = StoryRuntimeDecision(route: .p56(writtenSource), reason: nil)
                         }
                         lastRuntimeDecision = decision
-                        stories.insert(story, at: 0)
-                        saveStories()
+                        try Task.checkCancellation()
+                        try persistNewStory(story)
                         MPFunnel().record(.firstStory)
                         return story
+                    } catch is CancellationError {
+                        throw CancellationError()
                     } catch {
                         // Son rota gerçekten yazan motordur (Codex incelemesi, 25 Kasım).
                         decision = StoryRuntimeDecision(route: .legacy, reason: .composeFailed)
@@ -352,6 +355,7 @@ extension StoryGenerationManager {
             }
         }
 
+        try Task.checkCancellation()
         let composed = try service.compose(context, seed: seed)
 
         let mapped = OfflineStoryMapper.appStory(
@@ -383,6 +387,7 @@ extension StoryGenerationManager {
             existing: stories
         )
 
+        try Task.checkCancellation()
         try persistNewStory(story)
         MPFunnel().record(.firstStory)
         return story
