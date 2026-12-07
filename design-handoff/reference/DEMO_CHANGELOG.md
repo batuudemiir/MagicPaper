@@ -230,6 +230,11 @@ Bu dosya, MagicPaper Kids demo canvas'ının hafızası. Kaynak koddaki CLAUDE.m
 
 ## Değişiklik günlüğü
 
+### 2026-12-07 · main, commit yok · Offline şablon sözleşmesi
+
+- [Onaylanan sözleşme](../../docs/superpowers/specs/2026-12-07-offline-story-template.md) yaş, mod, karakter, kişiselleştirme, güvenli dil ve son sayfa kurallarını bir araya getirir.
+- Belgedeki dört kaynak bağlantısı doğrulandı. Yalnızca belge ve günlük düzenlendiği için uygulama testi çalıştırılmadı.
+
 ### 2026-12-05 · main, commit bu kayıtla · Teaser sürüm 3: var olan görsellerle, seslendirmeli Remotion filmi
 
 - Ne değişti: Batuhan yeni görsel üretemediği için dikey teaser yalnızca var olan onaylı çizimlerle (akşam ve gece sahnesi, beş arkadaşın mod çizimleri, Ragi kütüphanesi) ve uygulamanın gerçek çocuk akışı ekranlarıyla Remotion'da yapıldı. Çıktılar depo dışında: `video/teaser-kahraman/MagicPaper-Teaser.mp4` (31,4 sn), `MagicPaper-Teaser-Kisa.mp4` (17,7 sn), `MagicPaper-Teaser-Kapak.png`; proje `video/teaser-kahraman/studio`. Çocuğun adı tek sabitte (`AD`).
