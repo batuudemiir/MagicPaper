@@ -127,6 +127,14 @@ public struct RefrainSpec: Codable, Sendable, Hashable {
     }
 }
 
+public struct DiscoveryStory: Codable, Sendable, Hashable {
+    public let discoveryID: ContentID
+    public let factID: ContentID
+    public let title: String
+    /// Authored beats after the ordinary illustrated discovery page, in reading order.
+    public let templates: [CatalogTemplate]
+}
+
 /// A reusable narrative skeleton — *not* a story.
 ///
 /// It says what shape a book has: which beats, in what order, for whom. It says
@@ -145,6 +153,7 @@ public struct CatalogBlueprint: Codable, Sendable, Hashable, Identifiable {
     /// Title patterns, e.g. `"{{child.name}} ve {{setting.name}}'ndeki Sır"`.
     /// Absent from the shipped catalog; titles are currently hard-coded in the
     /// prototype, which is what this replaces.
+    public let discoveryStory: DiscoveryStory?
     public let titlePatterns: [String]
 
     /// One line saying what shape this story is, in semantic terms and without
@@ -191,7 +200,7 @@ public struct CatalogBlueprint: Codable, Sendable, Hashable, Identifiable {
     private enum CodingKeys: String, CodingKey {
         case id, genre, theme, ageRange, pageCount, pageRoles, pages, titlePatterns, family
         case premise, editorialName, editorialGuidance, requires, forbids, interests, topics
-        case continuation, aggregateWeight, refrain, arc, preferAfterHistory
+        case continuation, aggregateWeight, refrain, arc, preferAfterHistory, discoveryStory
     }
 
     public init(from decoder: Decoder) throws {
@@ -206,6 +215,7 @@ public struct CatalogBlueprint: Codable, Sendable, Hashable, Identifiable {
             ?? container.decodeIfPresent([BlueprintPageSlot].self, forKey: .pageRoles)
             ?? []
         family = try container.decodeIfPresent(NarrativeFamily.self, forKey: .family)
+        discoveryStory = try container.decodeIfPresent(DiscoveryStory.self, forKey: .discoveryStory)
         titlePatterns = try container.decodeIfPresent([String].self, forKey: .titlePatterns) ?? []
         premise = try container.decodeIfPresent(String.self, forKey: .premise)
         editorialName = try container.decodeIfPresent(String.self, forKey: .editorialName)
@@ -232,6 +242,7 @@ public struct CatalogBlueprint: Codable, Sendable, Hashable, Identifiable {
         try container.encode(pageCount, forKey: .pageCount)
         try container.encode(pagePlan, forKey: .pages)
         try container.encodeIfPresent(family, forKey: .family)
+        try container.encodeIfPresent(discoveryStory, forKey: .discoveryStory)
         try container.encode(titlePatterns, forKey: .titlePatterns)
         try container.encodeIfPresent(premise, forKey: .premise)
         try container.encodeIfPresent(editorialName, forKey: .editorialName)

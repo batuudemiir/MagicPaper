@@ -230,6 +230,13 @@ Bu dosya, MagicPaper Kids demo canvas'ının hafızası. Kaynak koddaki CLAUDE.m
 
 ## Değişiklik günlüğü
 
+### 2026-12-08 · main, commit yok · Kurdele Kalkınca
+
+- Öğrenme akışının Sporlar konusu, kâğıt uçurtma keşfinde iki yaşa uyarlanmış bir masal yazabiliyor. 3–4 yaşta Deniz kurdelenin kalktığını görüyor. 7–8 yaşta ipin gerileceğini tahmin edip deniyor. Sayfa kelimesi “kurdele”, kapanış bilgisi rüzgârın kurdeleye etkisi.
+- Açılış, mevcut kâğıt uçurtma çizimini sayfa kaynağına göre kullanıyor. İki yaş örneği için eşleme, dosya özeti ve PNG çözümlemesi doğrulandı. Simülatör ve cihaz testi yapılmadı.
+- Öğrenme konusu, sözlük, kapanış olgusu ve uçurtma regresyon testleri geçti.
+- Dosyalar arasında CatalogBlueprint.swift, CatalogIntegrity.swift, OfflineStoryComposer.swift, pilot_library_v1.json, CuratedFactTests.swift ve KiteDiscoveryTests.swift var.
+
 ### 2026-12-07 · main, commit yok · Offline şablon sözleşmesi
 
 - [Onaylanan sözleşme](../../docs/superpowers/specs/2026-12-07-offline-story-template.md) yaş, mod, karakter, kişiselleştirme, güvenli dil ve son sayfa kurallarını bir araya getirir.

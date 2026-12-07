@@ -8843,6 +8843,98 @@
     },
     {
       "id": "bp_sports_wind_age3_001",
+      "discoveryStory": {
+        "discoveryID": "object_kite_001",
+        "factID": "fact_wind_ribbon",
+        "title": "Kurdele Kalkınca",
+        "templates": [
+          {
+            "id": "line_kite_34_1",
+            "role": "problem",
+            "realizesBeat": "commit",
+            "variants": [
+              {
+                "id": "kite_34_1",
+                "text": "Uçurtma uçacaktı! {{child.name}} ipi tuttu.",
+                "requiredSlots": [
+                  "child.name"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "line_kite_34_2",
+            "role": "problem",
+            "realizesBeat": "obstacle_raises",
+            "variants": [
+              {
+                "id": "kite_34_2",
+                "text": "Ama kuyruğundaki kurdele çimenlerin üstünde yatıyordu.",
+                "requiredSlots": [],
+                "words": [
+                  "w_kurdele"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "line_kite_34_3",
+            "role": "attempt",
+            "realizesBeat": "first_attempt",
+            "variants": [
+              {
+                "id": "kite_34_3",
+                "text": "{{child.name}} uçurtmayı yukarı kaldırdı. Bırakınca uçurtma pıt diye çimene kondu.",
+                "requiredSlots": [
+                  "child.name"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "line_kite_34_4",
+            "role": "challenge",
+            "realizesBeat": "patient_wait",
+            "variants": [
+              {
+                "id": "kite_34_4",
+                "text": "Bir yaprak kıpırdadı. Sonra kurdele de kalktı. {{child.name}} yanağında rüzgârı hissetti.",
+                "requiredSlots": [
+                  "child.name"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "line_kite_34_5",
+            "role": "resolution",
+            "realizesBeat": "succeed",
+            "variants": [
+              {
+                "id": "kite_34_5",
+                "text": "“Şimdi!” dedi {{child.name}}. Uçurtmayı rüzgâra doğru kaldırıp bıraktı. Bu kez ip gerildi. Uçurtma havadaydı!",
+                "requiredSlots": [
+                  "child.name"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "line_kite_34_6",
+            "role": "emotional_ending",
+            "realizesBeat": "warm_close",
+            "variants": [
+              {
+                "id": "kite_34_6",
+                "text": "Kurdele gökte dalgalandı. {{child.name}} aşağıdan el salladı. Sanki uçurtma da ona el sallıyordu.",
+                "requiredSlots": [
+                  "child.name"
+                ]
+              }
+            ]
+          }
+        ]
+      },
       "interests": [
         "sports"
       ],
@@ -9610,6 +9702,163 @@
     },
     {
       "id": "bp_sports_howitmoves_age7_001",
+      "discoveryStory": {
+        "discoveryID": "object_kite_001",
+        "factID": "fact_wind_ribbon",
+        "title": "Kurdele Kalkınca",
+        "templates": [
+          {
+            "id": "line_kite_78_1",
+            "role": "discovery",
+            "realizesBeat": "meet_companion",
+            "variants": [
+              {
+                "id": "kite_78_1",
+                "text": "{{companion.name}} uçurtmanın kuyruğu boyunca yürüdü.",
+                "requiredSlots": [
+                  "companion.name"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "line_kite_78_2",
+            "role": "discovery",
+            "realizesBeat": "companion_offers",
+            "variants": [
+              {
+                "id": "kite_78_2",
+                "text": "“Şu kurdeleye bak,” dedi. Kurdele bir kalkıyor, bir çimenlerin arasına saklanıyordu.",
+                "requiredSlots": [],
+                "words": [
+                  "w_kurdele"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "line_kite_78_3",
+            "role": "companion",
+            "realizesBeat": "examine",
+            "variants": [
+              {
+                "id": "kite_78_3",
+                "text": "{{child.name}} uçurtmayı kaldırmak istiyordu ama ne zaman bırakacağını kestiremiyordu. Biraz önce kuyruğu havadayken ip elini hafifçe çekmişti.",
+                "requiredSlots": [
+                  "child.name"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "line_kite_78_4",
+            "role": "problem",
+            "realizesBeat": "commit",
+            "variants": [
+              {
+                "id": "kite_78_4",
+                "text": "“Kurdele yine kalkınca ip de gerilir mi dersin?” diye sordu {{child.name}}.",
+                "requiredSlots": [
+                  "child.name"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "line_kite_78_5",
+            "role": "problem",
+            "realizesBeat": "form_belief",
+            "variants": [
+              {
+                "id": "kite_78_5",
+                "text": "{{companion.name}} kuyruğun yanına geçti. İkisi gözlerini kurdeleye dikti.",
+                "requiredSlots": [
+                  "companion.name"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "line_kite_78_6",
+            "role": "attempt",
+            "realizesBeat": "obstacle_raises",
+            "variants": [
+              {
+                "id": "kite_78_6",
+                "text": "Kurdele yerdeyken ip gevşekti.",
+                "requiredSlots": []
+              }
+            ]
+          },
+          {
+            "id": "line_kite_78_7",
+            "role": "attempt",
+            "realizesBeat": "first_attempt",
+            "variants": [
+              {
+                "id": "kite_78_7",
+                "text": "{{child.name}} uçurtmayı kaldırıp bıraktı. Bir an yükselen kâğıt burnunu eğip otların üstüne kondu.",
+                "requiredSlots": [
+                  "child.name"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "line_kite_78_8",
+            "role": "challenge",
+            "realizesBeat": "examine",
+            "variants": [
+              {
+                "id": "kite_78_8",
+                "text": "Derken otlar aynı yana eğildi. Kurdele de o yana uzandı.",
+                "requiredSlots": []
+              }
+            ]
+          },
+          {
+            "id": "line_kite_78_9",
+            "role": "challenge",
+            "realizesBeat": "insight",
+            "variants": [
+              {
+                "id": "kite_78_9",
+                "text": "{{child.name}} yanağında serinliği duydu. “Bu kez ipi çekmesini bekleyeceğim.”",
+                "requiredSlots": [
+                  "child.name"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "line_kite_78_10",
+            "role": "resolution",
+            "realizesBeat": "succeed",
+            "variants": [
+              {
+                "id": "kite_78_10",
+                "text": "Uçurtmayı rüzgâra doğru kaldırdı. İp parmaklarının arasında gerilince uçurtmayı bıraktı. Kâğıt kanatlar otların üstünden yükseldi, kurdele arkalarında dalgalandı.",
+                "requiredSlots": []
+              }
+            ]
+          },
+          {
+            "id": "line_kite_78_11",
+            "role": "emotional_ending",
+            "realizesBeat": "warm_close",
+            "variants": [
+              {
+                "id": "kite_78_11",
+                "text": "{{companion.name}} başını kaldırdı. “Geleceğini nasıl bildin?” {{child.name}} gülümsedi. Bir eliyle ipi tuttu, ötekiyle aşağıdaki otları gösterdi. Onlar hâlâ aynı yana yatıyordu.",
+                "requiredSlots": [
+                  "companion.name",
+                  "child.name"
+                ]
+              }
+            ]
+          }
+        ]
+      },
       "interests": [
         "sports"
       ],
@@ -11056,6 +11305,15 @@
     }
   ],
   "glossary": [
+    {
+      "id": "w_kurdele",
+      "term": "kurdele",
+      "meaning": "İnce, uzun bir kumaş şerit.",
+      "bands": [
+        "3-4",
+        "7-8"
+      ]
+    },
     {
       "id": "w56_siper",
       "term": "siper etmek",
@@ -13223,6 +13481,19 @@
     }
   ],
   "facts": [
+    {
+      "id": "fact_wind_ribbon",
+      "statement": "Rüzgâr hareket eden havadır. Uçurtmanın kuyruğundaki hafif kurdele, hava hangi yana eserse o yana uzanır.",
+      "basis": "sourced",
+      "sourceName": "NOAA National Weather Service, Wind and Wind Sock",
+      "sourceURL": "https://forecast.weather.gov/glossary.php?word=wind",
+      "verifiedOn": "2026-12-08",
+      "review": "approved",
+      "bands": [
+        "3-4",
+        "7-8"
+      ]
+    },
     {
       "id": "fact_sun_is_a_star",
       "statement": "Güneş de bir yıldızdır. Bize en yakın yıldız olduğu için bu kadar büyük ve parlak görünür.",

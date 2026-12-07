@@ -227,7 +227,19 @@ public struct OfflineStoryComposer: Sendable {
 
         var pages: [ComposedPage] = []
         var carried: [Int: (beats: [StoryBeat], role: PageRole, emotion: EmotionalState?)] = [:]
-        for step in try Self.plan(blueprint) {
+        let steps = try Self.plan(blueprint)
+        let tail = steps.filter { $0.pageNumber > 1 }
+        let discoveryStory = blueprint.discoveryStory.flatMap { story -> DiscoveryStory? in
+            guard intent.mode == .learning, episode == nil, intent.family == nil, intent.occasion == nil,
+                  story.discoveryID == content.discovery.id,
+                  story.templates.map(\.realizesBeat) == tail.map(\.beat),
+                  story.templates.allSatisfy({ !$0.variants.isEmpty }),
+                  catalog.fact(story.factID)?.isApproved == true,
+                  catalog.fact(story.factID)?.suits(band: blueprint.ageRange) == true else { return nil }
+            return story
+        }
+        let openingCount = steps.count - tail.count
+        for step in steps {
             carried[step.pageNumber] = (step.beats, step.role, step.emotion)
         }
 
@@ -278,7 +290,7 @@ public struct OfflineStoryComposer: Sendable {
             words = []; authoredSources = []; provenance = []; pageLength = 0
         }
 
-        for step in try Self.plan(blueprint) {
+        for (index, step) in steps.enumerated() {
             if step.pageNumber != currentPage {
                 flush()
                 currentPage = step.pageNumber
@@ -287,9 +299,14 @@ public struct OfflineStoryComposer: Sendable {
             let occasionLines = intent.occasion.map {
                 Self.occasionTemplates(for: step.beat, in: catalog, blueprint: blueprint, occasion: $0.kind)
             } ?? []
-            let candidates = occasionLines.isEmpty
-                ? Self.templates(for: step.beat, in: catalog, blueprint: blueprint, series: episode != nil)
-                : occasionLines
+            let candidates: [CatalogTemplate]
+            if let discoveryStory, index >= openingCount {
+                candidates = [discoveryStory.templates[index - openingCount]]
+            } else {
+                candidates = occasionLines.isEmpty
+                    ? Self.templates(for: step.beat, in: catalog, blueprint: blueprint, series: episode != nil)
+                    : occasionLines
+            }
             guard !candidates.isEmpty else {
                 throw OfflineSelectionError.noTemplate(beat: step.beat, page: step.pageNumber)
             }
@@ -418,7 +435,7 @@ public struct OfflineStoryComposer: Sendable {
             pages[index] = pages[index].appendingRecall(id: line.id, text: line.text)
         }
 
-        let title = titles.compose(
+        let title = discoveryStory?.title ?? titles.compose(
             blueprint: blueprint, slots: slots, seed: storySeed, avoiding: intent.recentTitles)
 
         // Masalın olgusu, **masalın neyle ilgili olduğundan** geliyor.
@@ -436,6 +453,7 @@ public struct OfflineStoryComposer: Sendable {
         // blueprint'lerde — çoğunluk — keşif, yani 23 Ekim'den beri olan
         // davranış hiç değişmiyor.
         let carriedFact: CatalogFact? = {
+            if let discoveryStory { return catalog.fact(discoveryStory.factID) }
             let declared = Set(blueprint.interests)
             let carriers: [ContentID?] = declared.isEmpty
                 ? [content.discovery.factID]

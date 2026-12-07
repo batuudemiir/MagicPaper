@@ -35,35 +35,20 @@ final class CuratedFactTests: XCTestCase {
         return ContentCatalog(version: "test", objects: [object], facts: facts)
     }
 
-    // MARK: - Yayınlanan sekiz olgu
+    // MARK: - Yayınlanan olgular
 
-    /// Hepsi onaylı, bandı kayıtlı (iki NASA olgusu 5-10, gerisi 5-6), ve dayanağına uygun.
-    ///
-    /// "Dayanağına uygun" 30 Ekim'de iki kola ayrıldı (karar: karma kaynak).
-    /// Kaynak alanları `sourced` olguda boş geçilemiyor (decoder hata veriyor),
-    /// ama "var" ile "anlamlı" ayrı şeyler: bu test adresin gerçekten bir
-    /// adres, tarihin gerçekten bir tarih olduğuna bakıyor. `editorial` olguda
-    /// kaynağın **bulunmaması** denetleniyor — yanlış etiketlenmiş bir kaydı
-    /// kaynaksız göstermek, kaynaksızlığın yayılma yolu.
+    /// Yayınlanan her olgu onaylıdır ve hedef yaş bantlarını taşır.
     func testEveryShippedFactIsApprovedAndMatchesItsBasis() throws {
-        // Beş: iki bilim olgusu (NASA) + üç meslek olgusu (editoryal, onay:
-        // Batuhan, 30 Ekim). İnceleme dosyasında daha fazla onaylı bilim olgusu
-        // var ama katalog yalnızca bir çocuğa ULAŞABİLENİ taşıyor: konusu
-        // havuzda olmayan olguyu katalogda tutmak ölü içeriktir.
-        // Sporlar (19 Kasım 2026): beden öğretmeninin editoryal olgusu altıncı.
-        XCTAssertEqual(catalog.facts.count, 6)
+        XCTAssertEqual(catalog.facts.count, 7)
         let band = AgeBand(lowerBound: 5, upperBound: 6)
-        // H2 (18 Kasım 2026, karar: Batuhan): iki NASA olgusu 7-8 ve 9-10'a
-        // da açıldı (mevcut kaydın değişmesi, sıra kuralının istisnası).
-        // Meslek olguları yalnızca 5-6'da kalıyor.
-        // H2b (19 Kasım 2026): meslek olguları da 7-10'a açıldı; artık beşi de 5-10.
         let widened: Set<String> = ["fact_sun_is_a_star", "fact_shooting_star_is_not_a_star",
                                     "fact_baker_rests_the_dough", "fact_postman_sorts_by_street",
                                     "fact_teacher_writes_the_order", "fact_coach_shows_slowly"]
         let upper = [band, AgeBand(lowerBound: 7, upperBound: 8), AgeBand(lowerBound: 9, upperBound: 10)]
         for fact in catalog.facts {
             XCTAssertTrue(fact.isApproved, fact.id.rawValue)
-            let expected = widened.contains(fact.id.rawValue) ? upper : [band]
+            let expected = widened.contains(fact.id.rawValue) ? upper
+                : [AgeBand(lowerBound: 3, upperBound: 4), AgeBand(lowerBound: 7, upperBound: 8)]
             XCTAssertEqual(fact.bands, expected, "\(fact.id.rawValue): olgunun bantları değişti")
             XCTAssertNotNil(ISO8601DateFormatter.date(fromDay: fact.verifiedOn),
                             "\(fact.id.rawValue): doğrulama tarihi bir tarih değil (\(fact.verifiedOn))")
@@ -83,14 +68,12 @@ final class CuratedFactTests: XCTestCase {
         }
     }
 
-    /// Kaynaklı olguların hepsi NASA Space Place'ten, ve bu kayıtlı: provenans
-    /// bir turda sessizce genişlemesin. Editoryal olgular bu soruya girmiyor —
-    /// onların provenansı bizim onayımız.
+    /// Kaynaklı olguların kuruluşları katalogda kayıtlıdır.
     func testEverySourcedFactComesFromTheRecordedSource() {
         let hosts = Set(catalog.facts
             .filter { $0.basis == .sourced }
             .map { $0.sourceURL.flatMap(URL.init(string:))?.host })
-        XCTAssertEqual(hosts, ["spaceplace.nasa.gov"])
+        XCTAssertEqual(hosts, ["spaceplace.nasa.gov", "forecast.weather.gov"])
         XCTAssertEqual(catalog.facts.filter { $0.basis == .editorial }.count, 4,
                        "dört meslek olgusu editoryal (dördüncüsü beden öğretmeni, Sporlar, 19 Kasım 2026: \"tümünü yap\"); beşincisi eklenirse kararı yazılmalı")
     }
