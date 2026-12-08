@@ -62,6 +62,89 @@
       "settingTraits": [
         "isRestingPlace"
       ]
+    },
+    {
+      "id": "bt_tc_05",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} doğruldu. Uyku zor geldiğinde ne iyi gelirdi, biliyordu. Yumuşak bir ses, sıcak bir köşe ve biraz sabır. \"Gel,\" dedi {{companion.name}}'a. \"Birlikte deneyelim.\"",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "solo",
+      "move": "bt_tc_05",
+      "settingTraits": [
+        "isRestingPlace"
+      ]
+    },
+    {
+      "id": "bt_tc_06",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "\"Sana bir sır vereyim,\" dedi {{child.name}} fısıltıyla. \"Uyku, onu çağırmayınca gelir. Biz sadece rahat edelim, gerisini o halleder.\" {{companion.name}} buna şaşırdı ama dinledi.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "solo",
+      "move": "bt_tc_06",
+      "settingTraits": [
+        "isRestingPlace"
+      ]
+    },
+    {
+      "id": "bt_tc_07",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} yorganından bir köşe ayırdı ve pencerenin önüne serdi. \"Bu gece seni ben uyutacağım,\" dedi. Bunu söylerken kendini biraz büyümüş gibi hissetti.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "solo",
+      "move": "bt_tc_07",
+      "settingTraits": [
+        "isRestingPlace"
+      ]
+    },
+    {
+      "id": "bt_tc_08",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} her akşam duyduğu sözleri hatırladı. \"Gözlerini kapat, derin nefes al, ben buradayım.\" Şimdi bu sözleri {{companion.name}}'a söyleme sırası ondaydı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "solo",
+      "move": "bt_tc_08",
+      "settingTraits": [
+        "isRestingPlace"
+      ]
     }
   ]
 }

@@ -91,7 +91,9 @@ final class CatalogBundleTests: XCTestCase {
         // 29 ile Köy Çayırı (Sporlar, 19 Kasım 2026).
         // 36 ile yeni dünyalar (19 Kasım 2026): iki şehir, iki uzak ülke, üç tarih
         // mekânı; yol arkadaşı 34, nesne 43. Hepsi dizinin sonunda.
-        XCTAssertEqual(catalog.settings.count, 36)
+        // 40 ile uyku odaları (Faz 1, 8 Aralık 2026): Yıldız Tavanlı, Çatı
+        // Katındaki, Ranzalı ve Sarı Lambalı Oda. Dizinin sonunda.
+        XCTAssertEqual(catalog.settings.count, 40)
         // 23 ile fırıncı, postacı ve öğretmen — kütüphanenin ilk insan yol
         // arkadaşları (29 Ekim 2026). `CompanionNature` ekseni bu yüzden var:
         // insan bir masala hayvanın girdiği her yerden giremez.
@@ -111,7 +113,9 @@ final class CatalogBundleTests: XCTestCase {
         // bir keşif bulamadığı için hiç seçilemiyordu.
         // 33 ile yıldız tozu izi, küçük kuyruklu yıldız ve yıldız haritası (E5).
         // 36 ile top, atlama ipi ve uçurtma (Sporlar).
-        XCTAssertEqual(catalog.objects.count, 43)
+        // 49 ile altı uyku sesi (Faz 1, 8 Aralık 2026): hıçkırık, esneme, iç
+        // çekiş, mırıltı, tıkırtı, mızıldanma. Dizinin sonunda.
+        XCTAssertEqual(catalog.objects.count, 49)
         // 85 with the corpus complete at 33 beat files, each replacing the
         // library's thinner scaffolding for the beat it covers.
         //
@@ -182,7 +186,11 @@ final class CatalogBundleTests: XCTestCase {
         // 2146 → 2227 (yeni dünyalar, 19 Kasım 2026): üç dünyanın dört bantta
         // ilk sayfa ve kapanış satırları, 81 satır.
         // 2227 → 2235: ay ışığı ve bakım satırları.
-        XCTAssertEqual(catalog.recordCounts["variants"], 2235)
+        // 2235 → 2299 (uyku odaları, Faz 1, 8 Aralık 2026): dört yeni odanın
+        // dört bantta ikişer açılış ve kapanış satırı, 64 satır.
+        // 2299 → 2383 (uyku orta sayfaları, Faz 1): 3-4, 5-6 ve 7-8
+        // bantlarında yedi beat'e dörder yeni satır (4 → 8), 84 satır.
+        XCTAssertEqual(catalog.recordCounts["variants"], 2383)
     }
 
     /// Yay sekiz sayfa DEĞİL, bandının sayfa sayısı kadar.

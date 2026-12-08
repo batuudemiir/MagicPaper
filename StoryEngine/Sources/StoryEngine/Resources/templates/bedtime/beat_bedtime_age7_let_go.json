@@ -65,6 +65,90 @@
       "settingTraits": [
         "isRestingPlace"
       ]
+    },
+    {
+      "id": "bt7_lg_f1_01",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} pencerenin önünde ay ışığının düştüğü yeri gösterdi. \"Burası senin yerin,\" dedi. {{companion.name}} o yumuşak ışığın içine kıvrıldı. {{child.name}} biraz durdu, sonra gülümseyip geri çekildi.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "solo",
+      "move": "bt7_lg_f1_01",
+      "settingTraits": [
+        "isRestingPlace"
+      ]
+    },
+    {
+      "id": "bt7_lg_f1_02",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} ellerini yavaşça açtı ve {{companion.name}}'ı pencerenin kenarındaki yuvasına bıraktı. Biraz daha tutmak isterdi, ama dostu orada çok daha rahattı. Bunu görmek, tutmaktan da güzeldi.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "solo",
+      "move": "bt7_lg_f1_02",
+      "settingTraits": [
+        "isRestingPlace"
+      ]
+    },
+    {
+      "id": "bt7_lg_f1_03",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} minik bir yastığı pencerenin köşesine koydu. \"Senin uyku yerin,\" dedi. {{companion.name}} yastığa yerleşti, bir kez döndü, iki kez döndü ve sonunda tam yerini buldu.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "solo",
+      "move": "bt7_lg_f1_03",
+      "settingTraits": [
+        "isRestingPlace"
+      ]
+    },
+    {
+      "id": "bt7_lg_f1_04",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "\"Herkesin en iyi uyuduğu bir yer vardır,\" dedi {{child.name}}. \"Benimki yatağım, seninki pencere.\" {{companion.name}} başını salladı ve pencerenin kenarındaki kendi yerine yavaşça yerleşti.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "solo",
+      "move": "bt7_lg_f1_04",
+      "settingTraits": [
+        "isRestingPlace"
+      ]
     }
   ]
 }

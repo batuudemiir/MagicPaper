@@ -437,6 +437,110 @@
       "familyRelations": [
         "imaginary"
       ]
+    },
+    {
+      "id": "bt7_na_f1_01",
+      "visual": [
+        {
+          "subject": "discovery",
+          "presence": "present",
+          "states": [
+            "found"
+          ]
+        }
+      ],
+      "visualReview": "reviewed",
+      "text": "{{child.name}} yastığını ters çevirmişti, serin tarafı yanağına gelsin diye. Tam o sırada pencereden {{discovery.name}} duyuldu. Bir kez, sonra bir kez daha. {{child.name}} gözlerini açıp dinlemeye başladı.",
+      "requiredSlots": [
+        "child.name",
+        "discovery.name"
+      ],
+      "lengthClass": "solo",
+      "move": "bt7_na_f1_01",
+      "settingTraits": [
+        "isRestingPlace"
+      ],
+      "discoveryTraits": [
+        "isAudible"
+      ]
+    },
+    {
+      "id": "bt7_na_f1_02",
+      "visual": [
+        {
+          "subject": "discovery",
+          "presence": "present",
+          "states": [
+            "found"
+          ]
+        }
+      ],
+      "visualReview": "reviewed",
+      "text": "Saat tik tak ediyordu, perde usulca kıpırdıyordu. Sonra bu tanıdık seslerin arasına yeni biri karıştı: {{discovery.name}}. Pencerenin dibinden geliyordu. {{child.name}} merakla başını yastıktan kaldırdı.",
+      "requiredSlots": [
+        "child.name",
+        "discovery.name"
+      ],
+      "lengthClass": "solo",
+      "move": "bt7_na_f1_02",
+      "settingTraits": [
+        "isRestingPlace"
+      ],
+      "discoveryTraits": [
+        "isAudible"
+      ]
+    },
+    {
+      "id": "bt7_na_f1_03",
+      "visual": [
+        {
+          "subject": "discovery",
+          "presence": "present",
+          "states": [
+            "found"
+          ]
+        }
+      ],
+      "visualReview": "reviewed",
+      "text": "{{child.name}} gün boyu olanları aklından geçiriyordu ki pencereden {{discovery.name}} geldi. Düşünceler bir kenara çekildi. Bu ses, günün bütün anılarından daha taze ve daha meraklıydı.",
+      "requiredSlots": [
+        "child.name",
+        "discovery.name"
+      ],
+      "lengthClass": "solo",
+      "move": "bt7_na_f1_03",
+      "settingTraits": [
+        "isRestingPlace"
+      ],
+      "discoveryTraits": [
+        "isAudible"
+      ]
+    },
+    {
+      "id": "bt7_na_f1_04",
+      "visual": [
+        {
+          "subject": "discovery",
+          "presence": "present",
+          "states": [
+            "found"
+          ]
+        }
+      ],
+      "visualReview": "reviewed",
+      "text": "Bütün ev uyumuştu, buzdolabı bile susmuştu. İşte tam o sessizlikte pencerenin önünden {{discovery.name}} yükseldi. Küçük ve uykulu bir sesti. {{child.name}} yorganı omzuna çekip kulak verdi.",
+      "requiredSlots": [
+        "child.name",
+        "discovery.name"
+      ],
+      "lengthClass": "solo",
+      "move": "bt7_na_f1_04",
+      "settingTraits": [
+        "isRestingPlace"
+      ],
+      "discoveryTraits": [
+        "isAudible"
+      ]
     }
   ]
 }

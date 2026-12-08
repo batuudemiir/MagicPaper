@@ -57,6 +57,53 @@
       "settingTraits": [
         "isRestingPlace"
       ]
+    },
+    {
+      "id": "bt3_pw_f1_01",
+      "text": "{{child.name}} yavaş yavaş nefes aldı. {{companion.name}} onu taklit etti.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "paired",
+      "move": "bt3_pw_f1_01",
+      "settingTraits": [
+        "isRestingPlace"
+      ]
+    },
+    {
+      "id": "bt3_pw_f1_02",
+      "text": "Saat tik tak etti. {{child.name}} sessizce bekledi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "paired",
+      "move": "bt3_pw_f1_02",
+      "settingTraits": [
+        "isRestingPlace"
+      ]
+    },
+    {
+      "id": "bt3_pw_f1_03",
+      "text": "Perde bir gitti, bir geldi. İkisi de izledi.",
+      "requiredSlots": [],
+      "lengthClass": "paired",
+      "move": "bt3_pw_f1_03",
+      "settingTraits": [
+        "isRestingPlace"
+      ]
+    },
+    {
+      "id": "bt3_pw_f1_04",
+      "text": "{{child.name}} hiç acele etmedi. Uyku yavaş gelirdi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "paired",
+      "move": "bt3_pw_f1_04",
+      "settingTraits": [
+        "isRestingPlace"
+      ]
     }
   ]
 }

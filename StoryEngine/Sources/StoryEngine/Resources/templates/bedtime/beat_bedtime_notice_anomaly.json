@@ -439,6 +439,110 @@
       "familyRelations": [
         "imaginary"
       ]
+    },
+    {
+      "id": "bt_na_05",
+      "visual": [
+        {
+          "subject": "discovery",
+          "presence": "present",
+          "states": [
+            "found"
+          ]
+        }
+      ],
+      "visualReview": "reviewed",
+      "text": "{{child.name}} yastığını son kez düzeltiyordu. Tam o anda pencerenin önünden {{discovery.name}} geldi. Bir daha, bir daha. {{child.name}} yorganı çenesine çekip usulca dinledi.",
+      "requiredSlots": [
+        "child.name",
+        "discovery.name"
+      ],
+      "lengthClass": "solo",
+      "move": "bt_na_05",
+      "settingTraits": [
+        "isRestingPlace"
+      ],
+      "discoveryTraits": [
+        "isAudible"
+      ]
+    },
+    {
+      "id": "bt_na_06",
+      "visual": [
+        {
+          "subject": "discovery",
+          "presence": "present",
+          "states": [
+            "found"
+          ]
+        }
+      ],
+      "visualReview": "reviewed",
+      "text": "Saat tik tak ederken başka bir ses daha karıştı araya: {{discovery.name}}. Pencerenin tam dibinden geliyordu. {{child.name}} gözlerini açtı ve merakla o tarafa döndü.",
+      "requiredSlots": [
+        "child.name",
+        "discovery.name"
+      ],
+      "lengthClass": "solo",
+      "move": "bt_na_06",
+      "settingTraits": [
+        "isRestingPlace"
+      ],
+      "discoveryTraits": [
+        "isAudible"
+      ]
+    },
+    {
+      "id": "bt_na_07",
+      "visual": [
+        {
+          "subject": "discovery",
+          "presence": "present",
+          "states": [
+            "found"
+          ]
+        }
+      ],
+      "visualReview": "reviewed",
+      "text": "{{child.name}} koyunları saymaya başlamıştı. Üçüncü koyun çitin üstündeyken pencereden {{discovery.name}} duyuldu. Koyunlar bekleyebilirdi. {{child.name}} yavaşça yastıktan başını kaldırdı.",
+      "requiredSlots": [
+        "child.name",
+        "discovery.name"
+      ],
+      "lengthClass": "solo",
+      "move": "bt_na_07",
+      "settingTraits": [
+        "isRestingPlace"
+      ],
+      "discoveryTraits": [
+        "isAudible"
+      ]
+    },
+    {
+      "id": "bt_na_08",
+      "visual": [
+        {
+          "subject": "discovery",
+          "presence": "present",
+          "states": [
+            "found"
+          ]
+        }
+      ],
+      "visualReview": "reviewed",
+      "text": "Ev uykuya dalmıştı, perde bile kıpırdamıyordu. Sonra pencerenin önünden {{discovery.name}} yükseldi. Küçük, tatlı ve biraz yorgun bir sesti. {{child.name}} kulak verdi.",
+      "requiredSlots": [
+        "child.name",
+        "discovery.name"
+      ],
+      "lengthClass": "solo",
+      "move": "bt_na_08",
+      "settingTraits": [
+        "isRestingPlace"
+      ],
+      "discoveryTraits": [
+        "isAudible"
+      ]
     }
   ]
 }
