@@ -211,11 +211,11 @@ class StoryGenerationManager: ObservableObject {
     /// "kaldığın yer" bir sonraki açılışta yok olur. Ana sayfanın birincil
     /// kartı buna bağlı olduğu için burada bekleyemeyiz.
     ///
-    /// Maliyeti bilerek kabul ediliyor: `saveStories()` bütün kütüphaneyi
-    /// yeniden kodluyor (~37 KB) ve bu her sayfa çevirmede oluyor. Doğru çözüm
-    /// ilerlemeyi kendi küçük deposuna almak, ama o zaman aynı olgunun iki
-    /// kaynağı olur — bu projede defalarca canımızı yakan şey. Tek kaynak
-    /// kalsın, yazı da gerçekten insin.
+    /// Yalnız bu masal yazılır (`LibraryShelf.saveChanged`, 8 Aralık 2026).
+    /// Önceden her sayfa çevirmede bütün kütüphane ana iş parçacığında yeniden
+    /// kodlanıyordu; kitaplık büyüdükçe sayfa geçişi takılıyordu. Kaynak yine
+    /// tek: ilerleme masalın kendi dosyasında durur. Kesişimden önce (eski
+    /// blob) blob tek değer olduğu için yine bütün raf yazılır.
     func updateLastReadPage(storyId: UUID, page: Int) {
         guard let index = stories.firstIndex(where: { $0.id == storyId }) else {
             // Sessizce dönüyordu. Okuyucuya kütüphanede olmayan bir masal
@@ -230,7 +230,7 @@ class StoryGenerationManager: ObservableObject {
         guard stories[index].lastReadPage != page else { return }
         stories[index].lastReadPage = page
         stories[index].lastReadAt = Date()
-        saveStories()
+        library.saveChanged(stories[index], alongside: stories)
         // Tembel yazımı zorla indir. `synchronize()` kullanımdan kaldırıldı
         // sayılır ve çoğu yerde gereksizdir; burada gereklidir, çünkü bu değeri
         // yazan an ile sürecin öldüğü an arasında saniyeler olabiliyor.
@@ -244,7 +244,7 @@ class StoryGenerationManager: ObservableObject {
     /// Masal açıldı — sayfa ilerlemese bile.
     ///
     /// `updateLastReadPage` yalnızca EN İLERİ sayfa değiştiğinde yazar, ki
-    /// doğrusu budur: gereksiz yazma bütün `[Story]` dizisini yeniden JSON'a
+    /// doğrusu budur: gereksiz yazma masalı (eski blobda bütün rafı) yeniden JSON'a
     /// çevirmek demek. Ama o kural tek başına "en son hangi masalı okudu"
     /// sorusunu yanlış cevaplıyor: 3. sayfada bıraktığı masalı bu akşam açıp
     /// aynı sayfayı tekrar okuyan bir çocuk hiçbir iz bırakmıyor, ve ana sayfa
@@ -254,7 +254,7 @@ class StoryGenerationManager: ObservableObject {
     func markOpened(storyId: UUID) {
         guard let index = stories.firstIndex(where: { $0.id == storyId }) else { return }
         stories[index].lastReadAt = Date()
-        saveStories()
+        library.saveChanged(stories[index], alongside: stories)
     }
 
     func getStory(id: UUID) -> Story? {
