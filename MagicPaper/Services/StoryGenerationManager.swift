@@ -410,9 +410,12 @@ extension StoryGenerationManager {
         StoryContextBuilder.recentTitles(of: stories, for: profile, limit: limit)
     }
 
-    /// How many recent titles are avoided. A blueprint has 4-6 title
-    /// patterns; a longer memory would mark every one used and change nothing.
-    static let titleMemory = 12
+    /// How many of the child's titles are avoided: in practice the whole
+    /// library (motor denetimi, 8 Aralık 2026). With the last 12 only, a
+    /// child reading bedtime stories got a title they already had in 60-71 of
+    /// 180 stories. When every pattern of a blueprint is used, `TitleComposer`
+    /// keeps today's title, so a long memory never blocks a story.
+    static let titleMemory = 1_000
 
     /// What this child's most recent stories were made of, newest first
     /// (FAZ 12). The engine cools that content down, so the next story is

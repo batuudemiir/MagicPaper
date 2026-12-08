@@ -246,6 +246,8 @@ public struct OfflineStoryComposer: Sendable {
         var unrecognised: [String] = []
         var words: [PageWord] = []
         var pageLength = 0
+        // Bu masalda şimdiye dek seçilen satırların yazılı hali (0.4).
+        var usedTexts = Set<String>()
 
         func flush() {
             guard currentPage != 0, let page = carried[currentPage] else { return }
@@ -341,9 +343,11 @@ public struct OfflineStoryComposer: Sendable {
                 safety: intent.safety,
                 episode: episode,
                 recentVariants: recentVariants,
+                usedInStory: usedTexts,
                 seed: storySeed,
                 salt: step.salt + ".v"
             )
+            usedTexts.insert(variant.text)
 
             let rendered = TurkishTextRenderer.render(variant.text, slots: slots)
             // Sentences are joined with one space; offsets count from the
@@ -663,6 +667,7 @@ public struct OfflineStoryComposer: Sendable {
         safety: ContentSafety? = nil,
         episode: EpisodeContext? = nil,
         recentVariants: [Set<ContentID>] = [],
+        usedInStory: Set<String> = [],
         seed: String,
         salt: String
     ) throws -> CatalogVariant {
@@ -690,23 +695,35 @@ public struct OfflineStoryComposer: Sendable {
         // D2: çocuğun son masallarında geçen satır soğur. Geçmiş yoksa seçim
         // bit bit eskisiyle aynı kalıyor — bu yüzden iki ayrı yol var, biri
         // "eskisi gibi", öbürü ağırlıklı.
-        guard !recentVariants.isEmpty else {
-            guard episode != nil else {
-                return DeterministicPicker.pick(from: choices, seed: seed, salt: salt)
+        func pick(_ choices: [CatalogVariant]) throws -> CatalogVariant {
+            guard !recentVariants.isEmpty else {
+                guard episode != nil else {
+                    return DeterministicPicker.pick(from: choices, seed: seed, salt: salt)
+                }
+                return choices[DeterministicPicker.mixedIndex(
+                    count: choices.count, seed: seed, salt: salt)]
             }
-            return choices[DeterministicPicker.mixedIndex(
-                count: choices.count, seed: seed, salt: salt)]
+            let weights = choices.map {
+                SelectionScoring.variantWeight(id: $0.id, recent: recentVariants)
+            }
+            let ordered = SelectionScoring.ordered(
+                choices, weights: weights, id: \.id, seed: seed, salt: salt + ".cool")
+            guard let best = ordered.first else {
+                throw OfflineSelectionError.noVariantSatisfying(
+                    constraint: "a line for this page", beat: beat, page: page)
+            }
+            return best
         }
-        let weights = choices.map {
-            SelectionScoring.variantWeight(id: $0.id, recent: recentVariants)
-        }
-        let ordered = SelectionScoring.ordered(
-            choices, weights: weights, id: \.id, seed: seed, salt: salt + ".cool")
-        guard let best = ordered.first else {
-            throw OfflineSelectionError.noVariantSatisfying(
-                constraint: "a line for this page", beat: beat, page: page)
-        }
-        return best
+
+        // Aynı masalda aynı cümle iki kez okunmaz (motor denetimi, 8 Aralık
+        // 2026: 2.400 masalın 24'ünde oluyordu). Önce eskisi gibi seçilir;
+        // yalnız seçilen satır bu masalda zaten geçtiyse, geçmemiş olanlar
+        // arasından yeniden seçilir. Böylece tekrar olmayan her masal bit bit
+        // aynı kalır. Geçmemiş satır yoksa sayfa yine kurulur.
+        let first = try pick(choices)
+        guard usedInStory.contains(first.text) else { return first }
+        let unused = choices.filter { !usedInStory.contains($0.text) }
+        return unused.isEmpty ? first : try pick(unused)
     }
 
     /// Every line that could serve this page for this binding.
@@ -929,7 +946,7 @@ public struct OfflineStoryComposer: Sendable {
         family: FamilyCast? = nil
     ) -> [String: TurkishTextRenderer.Slot] {
         var table: [String: TurkishTextRenderer.Slot] = [
-            "child.name": .init(childName, isProperNoun: true),
+            "child.name": .init(TurkishGrammar.displayName(childName), isProperNoun: true),
             "setting.name": .init(
                 content.setting.name,
                 isProperNoun: content.setting.isProperNoun,
@@ -962,7 +979,7 @@ public struct OfflineStoryComposer: Sendable {
         ]
         if let family {
             // The parent typed it, so it is a name: "Ela'ya", never "elaya".
-            table["family.name"] = .init(family.name, isProperNoun: true)
+            table["family.name"] = .init(TurkishGrammar.displayName(family.name), isProperNoun: true)
             if let kind = family.animalKind {
                 // A kind is a common noun and softens: "köpeğe".
                 table["family.kind"] = .init(
