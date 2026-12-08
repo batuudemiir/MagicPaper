@@ -224,6 +224,18 @@ Bu dosya, MagicPaper Kids demo canvas'ının hafızası. Kaynak koddaki CLAUDE.m
 
 ## Değişiklik günlüğü
 
+### 2026-12-08 · claude/motor-faz0-1796716809 · Masal motoru Faz 0: başlık, Türkçe ek, ad ve tekrar düzeltmeleri
+
+- Motor denetimi planının (https://claude.ai/artifact/FT2edTJiyVbEsP7rjccH5i) karar istemeyen maddeleri, PR #34.
+- 0.2: `shared_content_library_v2.json`'da 20 nesneye kapak adı (`titleName`). Küçük harfli başlık 168/2.400 → 0. Katalog sürümü 2.1.0 bilerek artırılmadı (sanat manifestoları bu sürüme bağlı).
+- 0.3: ince *l* ile biten cins isimler ince ek alıyor ("kristalin", "rolü"); "kristalın/kristala" 20 → 0. ë, é, ï, ä, á, ó, ú ünlü sayılıyor ("Zoë'ye"). Küçük harfle girilen ad masalda Türkçe kurala göre büyüyor (`TurkishGrammar.displayName`, "irem" → "İrem"); çocuk adı, Masal ailem adı ve P56.
+- 0.4: seçilen satırın bir cümlesi masalda zaten okunduysa okunmamış satırlardan seçiliyor (yazılmış haliyle karşılaştırılır). Tekrarı olmayan masallar bit bit aynı.
+- 0.5: uygulama son 12 yerine bütün kütüphanenin başlıklarını motora veriyor (`titleMemory = 1_000`). Okuma dizilerinde tekrar başlık 720 → 186 (180 masallık 16 dizi).
+- 0.6: çeşitlilik ölçümü 5 yerine 12 kesitte; `motor-denetimi` iş akışı ölçümü günlüğe yazıyor.
+- Bilerek değişmeyen: uyku ve macera içeriği (Faz 1-2, Batuhan'ın kararını bekliyor), içerik kopyasının tekleştirilmesi (Faz 4).
+- Test: ilk commit'te (a074f61) motor paketi 1.243 vakadan 1.242 yeşil; kırmızı olan yeni tekrar testiydi ("Ay Pencereli Oda sessizdi" iki ayrı satırda), cümle düzeyi karşılaştırmayla düzeltildi. Düzeltmeli commit'te (9c2d009) motor paketi 1.243/1.243 yeşil, deneyde masal içi aynı cümle 24/2.400 → 0, uygulama CI'ı (Build and Test) yeşil. Taban kaydı `Content/variation_baseline.json`'ın 8. kaydı (CI ölçümü). Telefonda bakılmadı.
+- Dosyalar: `TurkishGrammar.swift`, `OfflineStoryComposer.swift`, `P56Personalization.swift`, `shared_content_library_v2.json`, `StoryGenerationManager.swift`, `EngineAuditFixTests.swift`, `EngineAuditExperimentTests.swift`, `VariationBaselineTests.swift`, `StoryContextBuilderTests.swift`, `motor-denetimi.yml`.
+
 ### 2026-12-02 · claude/project-thread-ap8dos · Kitap sayfası kimliği
 
 - Batuhan'ın seçtiği yön: arayüz resimli kitabın sayfası, çizimler levha, Ragi rehber (maket https://claude.ai/artifact/2pGLfWWTMKd8hS14WhQYry; tasarım ve plan `docs/superpowers/`).

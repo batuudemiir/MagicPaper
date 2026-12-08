@@ -40,6 +40,14 @@ jobs:
         echo "=== HAM DOKUM BASLA ==="
         gzip -9 -c "$RUNNER_TEMP/denetim.json" | base64 | fold -w 4000
         echo "=== HAM DOKUM BITTI ==="
+    - name: Çeşitlilik tabanı ölçümü (kaydedilmez, günlüğe yazılır)
+      working-directory: StoryEngine
+      run: |
+        MP_RECORD_BASELINE=1 MP_REVISION=$(git rev-parse --short HEAD) MP_NOTE="${MP_NOTE:-motor-denetimi CI}" \
+          swift test --filter testRecordBaseline 2>&1 | grep -E "Taban kaydı|masal,|error" || true
+        echo "=== TABAN BASLA ==="
+        gzip -9 -c ../Content/variation_baseline.json | base64 | fold -w 4000
+        echo "=== TABAN BITTI ==="
 
   tam-test:
     if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, 'motor-denetimi')

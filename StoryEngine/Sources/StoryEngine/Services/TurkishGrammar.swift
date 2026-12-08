@@ -164,10 +164,17 @@ public enum TurkishGrammar {
     // "Nihâl" — and they mark exactly the palatal sound that takes a front
     // suffix. Left out of the table, they were not vowels at all, so the
     // harmony came from whatever vowel stood before them.
-    private static let frontUnrounded: Set<Character> = ["e", "i", "E", "İ", "â", "Â", "î", "Î"]
+    // Yabancı adlardaki işaretli ünlüler (8 Aralık 2026): "Zoë", "René",
+    // "Anaïs", "José". Tabloda yokken ünlü sayılmıyorlardı; "Zoë" "Zo" gibi
+    // çekilip "Zoë'a" oluyordu. Okunuşlarına göre yerleştirildi: ë, é, è, ê,
+    // ï, ä ince düz; á, à arka düz; ó, ò, ú, ù arka yuvarlak.
+    private static let frontUnrounded: Set<Character> = [
+        "e", "i", "E", "İ", "â", "Â", "î", "Î",
+        "ë", "Ë", "é", "É", "è", "È", "ê", "Ê", "ï", "Ï", "ä", "Ä"
+    ]
     private static let frontRounded: Set<Character> = ["ö", "ü", "Ö", "Ü", "û", "Û"]
-    private static let backUnrounded: Set<Character> = ["a", "ı", "A", "I"]
-    private static let backRounded: Set<Character> = ["o", "u", "O", "U"]
+    private static let backUnrounded: Set<Character> = ["a", "ı", "A", "I", "á", "Á", "à", "À"]
+    private static let backRounded: Set<Character> = ["o", "u", "O", "U", "ó", "Ó", "ò", "Ò", "ú", "Ú", "ù", "Ù"]
 
     static let vowels: Set<Character> = frontUnrounded
         .union(frontRounded).union(backUnrounded).union(backRounded)
@@ -200,14 +207,34 @@ public enum TurkishGrammar {
         "kemal", "celal", "cemal", "hilal", "bilal", "nihal", "iclal"
     ]
 
+    /// Common nouns with the same palatal final *l*: "kristali", "kristale",
+    /// "rolü", "sembolü" (motor denetimi, 8 Aralık 2026: "Parlayan kristalın
+    /// Sırrı" 20 masalda). Same rule as the names: only words whose front form
+    /// is the standard one. Words ending in a softening consonant ("saat",
+    /// "kalp") are left out on purpose; softening would break them first.
+    static let frontHarmonyCommonNouns: Set<String> = [
+        "kristal", "metal", "hayal", "ideal", "hal", "misal", "ihtimal",
+        "rol", "gol", "sembol", "kontrol", "petrol", "alkol", "protokol",
+        "kabul", "usul"
+    ]
+
+    /// The front vowel that stands for a back one when the final *l* is
+    /// palatal: "Kemal" → e, "rol" → ö. Rounding is kept, so "rolü", not "roli".
+    private static let frontCounterpart: [Character: Character] = [
+        "a": "e", "ı": "i", "o": "ö", "u": "ü", "A": "e", "I": "i", "O": "ö", "U": "ü"
+    ]
+
     /// The vowel suffix harmony follows for this noun.
     private static func harmonyVowel(of noun: TurkishNoun) -> Character {
-        if noun.isProperNoun,
-           let lastWord = noun.text.split(separator: " ").last,
-           frontHarmonyNames.contains(lastWord.lowercased(with: Locale(identifier: "tr_TR"))) {
-            return "e"
+        let last = lastVowel(of: noun.text) ?? "a"
+        guard let lastWord = noun.text.split(separator: " ").last else { return last }
+        let folded = lastWord.lowercased(with: Locale(identifier: "tr_TR"))
+        // Both lists serve both kinds: "Kristal" is also a given name
+        // ("Kristal'e"), and a place may end in one of these words.
+        guard frontHarmonyNames.contains(folded) || frontHarmonyCommonNouns.contains(folded) else {
+            return last
         }
-        return lastVowel(of: noun.text) ?? "a"
+        return frontCounterpart[last] ?? last
     }
 
     private static func endsWithVowel(_ text: String) -> Bool {
@@ -298,6 +325,25 @@ public enum TurkishGrammar {
         }
 
         return body + (noun.isProperNoun ? "'" : "") + buffer + ending
+    }
+
+    /// A name as it is written in a book: each part starts with a capital,
+    /// by Turkish rules ("irem" → "İrem", "elif-su" → "Elif-Su", "ışıl" →
+    /// "Işıl"). Only a lowercase first letter is changed; the rest is the
+    /// parent's own spelling ("IŞIL", "McKenzie" stay as typed). Motor
+    /// denetimi, 8 Aralık 2026: küçük harfle girilen ad masalda öyle kalıyordu.
+    public static func displayName(_ name: String) -> String {
+        var result = ""
+        var atStart = true
+        for character in name {
+            if atStart, character.isLowercase {
+                result += String(character).uppercased(with: Locale(identifier: "tr_TR"))
+            } else {
+                result.append(character)
+            }
+            atStart = character == " " || character == "-"
+        }
+        return result
     }
 
     /// Realises a suffix request on a noun.
