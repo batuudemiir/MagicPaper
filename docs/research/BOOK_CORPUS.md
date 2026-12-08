@@ -5,6 +5,7 @@ Every work the research knows about, with the rights of the material it was read
 <!-- bookintel:generated:start -->
 | Work | Creators | Year | Lang | Age | Rights of material | Pages | Analysis |
 |---|---|---|---|---|---|---|---|
+| A Beautiful Day (w_beautiful_day_bregin) | Raeesah Vawda, Lindy Pelzl, Elana Bregin | 2016 | en | 3-4 | open_license | publisher_layout | complete / full |
 | A Day Out (w_day_out_brain) | El Marto, Margot Bertelsmann, Helen Brain, Annika Brandow | 2020 | en | 3-4 | open_license | publisher_layout | complete / full |
 | A house for Mouse (w_house_for_mouse_fry) | Michele Fry, Jennifer Jacobs, Amy Richards (Uzzell) | 2014 | en | 3-4 | open_license | publisher_layout | complete / full |
 | A trip to the tap (w_trip_to_the_tap_mandoyi) | Sindeka Mandoyi, Phumle April, Angela Briggs, Nadene Kriel | 2023 | en | 3-4 | open_license | publisher_layout | complete / full |
@@ -16,8 +17,10 @@ Every work the research knows about, with the rights of the material it was read
 | Amazing Daisy! (w_amazing_daisy_herero) | Nozizwe Herero, Siya Masuku, Leona Ingram, Ester Levinrad | 2016 | en | 5-6 | open_license | publisher_layout | complete / full |
 | Amo and the missing mielies (w_amo_and_the_missing_mielies_phala) | Makgethwa Phala, Neil Badenhorst, Luke Mateman, David Mann | 2026 | en | 3-4 | open_license | publisher_layout | complete / full |
 | An unexpected adventure (w_unexpected_adventure_jooste) | Carina Jooste, Emma Bosman, Nadene Kriel, Melissa Fagan | 2021 | en | 5-6 | open_license | publisher_layout | complete / full |
+| And Also! (w_and_also_beukes) | Anja Venter, Nkosingiphile Mazibuko, Lauren Beukes, Helen Moffett | 2018 | en | 3-4 | open_license | publisher_layout | complete / full |
 | Ann-Nem-Oh-Nee finds Adventure (w_ann_nem_oh_nee_finds_adventure_griffiths) | Matthew Griffiths, Lauren Nel, Jessica Bosworth Smith, Diane Awerbuck | 2018 | en | 5-6 | open_license | publisher_layout | complete / full |
 | Auntie Boi's Gift (w_auntie_bois_gift_tsatsi) | Ndumiso Nyoni, Margot Bertelsmann, Bianca Wiesner, Baeletsi Tsatsi | 2019 | en | 5-6 | open_license | publisher_layout | complete / full |
+| Baby's First Family Photo (w_babys_first_family_photo_torkornoo) | Megan Andrews, Nadene Kriel, Glynis Lloyd, Edem Torkornoo | 2019 | en | 3-4 | open_license | publisher_layout | complete / full |
 | Banzi's Busy Bees (w_banzis_busy_bees_zazela) | Danielle Shay, Siphosethu Zazela, Hannah McDonald, Tania Kliphuis | 2025 | en | 5-6 | open_license | publisher_layout | complete / full |
 | Bathtub Safari (w_bathtub_safari_chemaly) | Robert McEwan, Sarah-Jane Williams, Tracy Chemaly | 2014 | en | 3-4 | open_license | publisher_layout | complete / full |
 | Best Friends (w_best_friends_louw) | Julia Smuts Louw, Katie Huston, Penny Waterkeyn, Gerhard van Wyk | 2025 | en | 5-6 | open_license | publisher_layout | complete / full |
@@ -26,6 +29,7 @@ Every work the research knows about, with the rights of the material it was read
 | Can we eat a rainbow? (w_can_we_eat_a_rainbow_drew) | Katlego Modubu, Marion Drew, Kelly Brown, Ester Levinrad | 2026 | en | 3-4 | open_license | publisher_layout | complete / full |
 | Catch That Cat! (w_catch_that_cat_pirie) | Sarah Heron, Jessica Bailing, Lindy Pelzl, Megan Pirie | 2022 | en | 3-4 | open_license | publisher_layout | complete / full |
 | Chicken and Millipede (w_chicken_and_millipede_asara) | Winny Asara, Magriet Brink | 2014 | en | 5-6 | open_license | publisher_layout | complete / full |
+| Circles (w_circles_latimer) | Patrick Latimer, Gordon Latimer, Diane Awerbuck, Alex Latimer | 2018 | en | 5-6 | open_license | publisher_layout | complete / full |
 | Clever Pig (w_clever_pig_koenig) | Josh Morgan, Carol Kagezi, Nathalie Koenig, Lee-Ann Knowles | 2017 | en | 3-4 | open_license | publisher_layout | complete / full |
 | Come back, cat! (w_come_back_cat_rijsdijk) | Sam Scarborough, Nicola Rijsdijk, Karen Lilje | 2014 | en | 3-4 | open_license | publisher_layout | complete / full |
 | Come stay with me (w_come_stay_with_me_siege) | Nasrin Siege, Nabeela Kalla, Job Mubinya, Subi Bosa | 2019 | en | 3-4 | open_license | publisher_layout | complete / full |
@@ -34,6 +38,7 @@ Every work the research knows about, with the rights of the material it was read
 | Detective JJ and the Case of the Missing Necklace (w_detective_jj_and_the_case_of_the_missing_necklace_minwalla) | Shabnam Minwalla, Sunaina Coelho | — | en | 7-8 | open_license | publisher_layout | complete / full |
 | Dudu's Hat (w_dudus_hat_mcgregor) | Nabeela Kalla, Benjamin Tetteh, Stephen Wallace, Sarah McGregor | 2019 | en | 5-6 | open_license | publisher_layout | complete / full |
 | Egg (w_egg_lawrence) | Nabeela Kalla, Mirna Lawrence, Megan Naudé, Georgia Demertzis | 2020 | en | 3-4 | open_license | publisher_layout | complete / full |
+| Fayu and the Dariya ka Jinn (w_fayu_and_the_dariya_ka_jinn_mohsin) | Rahil Mohsin, Rahil Mohsin | — | en | 7-8 | open_license | publisher_layout | draft / partial |
 | Feathered Friends (w_feathered_friends_ange) | Steph Pretorius, Jacqui L’Ange, Helen Moffett, Daniela Hammond | 2018 | en | 3-4 | open_license | publisher_layout | complete / full |
 | Fifi and Teddy (w_fifi_and_teddy_letsapa) | Tshepo Letsapa, Alison de Villiers, Zanri Kritzinger, Fathima Kathrada | 2022 | en | 3-4 | open_license | publisher_layout | complete / full |
 | Foxy Joxy Plays a Trick (w_foxy_joxy_plays_a_trick_esmail) | Samantha Rice, Mdu Ntuli, Nahida Esmail, Margot Bertelsmann | 2017 | en | 5-6 | open_license | publisher_layout | complete / full |
@@ -44,15 +49,19 @@ Every work the research knows about, with the rights of the material it was read
 | Good Night, Monu (w_good_night_monu_karthik) | Lavanya Karthik, Lavanya Karthik | — | en | 5-6 | open_license | publisher_layout | complete / full |
 | Goodnight, Tinku! (w_goodnight_tinku_nambiar) | Preethi Nambiar, Sonal Goyal, Sumit Sakhuja | — | en | 5-6 | open_license | publisher_layout | complete / full |
 | Grumpy Cloud (w_grumpy_cloud_ditlhareng) | Oarabetse Ditlhareng, Mbali Magubane, Neil Badenhorst, Tiffany Mac Sherry | 2024 | en | 5-6 | open_license | publisher_layout | complete / full |
+| How do you sleep? (w_how_do_you_sleep_awerbuck) | Georgia Demertzis, Diane Awerbuck, Alex Latimer | 2022 | en | 3-4 | open_license | publisher_layout | complete / full |
 | I can do it! (w_i_can_do_it_mathe) | Terri Lourens, Elliot Taylor, Cherie Wright, Wandile Mathe | 2026 | en | 5-6 | open_license | publisher_layout | complete / full |
+| I don't want to go to sleep! (w_i_dont_want_to_go_to_sleep_mcgregor) | Subi Bosa, Sarah McGregor, Anna Stroud, Alexia Greeff | 2019 | en | 3-4 | open_license | publisher_layout | complete / full |
 | Khumo's Big Trip (w_khumos_big_trip_sedibe) | Tamsin Lotz, Mogale Sedibe, Musonda Kabwe, Ester Levinrad | 2026 | en | 3-4 | open_license | publisher_layout | complete / full |
 | Kottavi Raja and his Sleepy Kingdom (w_kottavi_raja_and_his_sleepy_kingdom_sampathkumar) | Yasaswini Sampathkumar, Henu | — | en | 7-8 | open_license | publisher_layout | complete / full |
 | Let's Go Looking (w_lets_go_looking_ngaba) | Hlumela Ngaba, Aaminah Darsot, Rebecca Potterton, Ester Levinrad | 2026 | en | 5-6 | open_license | publisher_layout | complete / full |
 | Millions of Cats (w_millions_of_cats_gag) | Gág, Wanda | 1928 | en | 5-6 | public_domain | reconstructed | complete / full |
 | MUD! (w_mud_waterkeyn) | Katie Huston, Hannah McDonald, Penny Waterkeyn, Thea de Klerk | 2023 | en | 5-6 | open_license | publisher_layout | complete / full |
+| My Special Blankie (w_my_special_blankie_fagan) | Kobie Nieuwoudt, Melissa Fagan, Claire Shortt, Claire Shaban | 2019 | en | 3-4 | open_license | publisher_layout | complete / full |
 | Nana and I (w_nana_and_i_nilekani) | Rohini Nilekani, Niloufer Wadia | — | en | 3-4 | open_license | publisher_layout | complete / full |
 | Nikka's Truck Comes Home (w_nikkas_truck_comes_home_kisana) | Ravikant Kisana, Studio Babakiki | — | en | 5-6 | open_license | publisher_layout | complete / full |
 | Play with me (w_play_with_me_seldon) | Sabina Mutangadura Seldon, Jamie Calf, Heleen Steyn van der Merwe, David Mann | 2026 | en | 3-4 | open_license | publisher_layout | complete / full |
+| Sing to me (w_sing_to_me_levin) | Sasha-Lee Bing, Nicole Levin, Nicola Rijsdijk, Lauren Nel | 2019 | en | 3-4 | open_license | publisher_layout | complete / full |
 | Sweet Dreams (w_sweet_dreams_amaya) | Alankrita Amaya, Alankrita Amaya | — | hi | 5-6 | open_license | publisher_layout | complete / full |
 | The cock, the mouse and the little red hen; (w_cock_the_mouse_and_the_little_red_hen_sarg) | Sarg, Tony, 1882-1942, ill | 1907 | en | 5-6 | public_domain | original_scan | ingested |
 | The Little Red Hen (w_little_red_hen_hader) | Berta & Elmer Hader | 1928 | en | 5-6 | public_domain | original_scan | ingested |

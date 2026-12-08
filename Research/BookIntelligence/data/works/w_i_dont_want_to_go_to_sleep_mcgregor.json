@@ -1,0 +1,72 @@
+{
+  "work_id": "w_i_dont_want_to_go_to_sleep_mcgregor",
+  "title": "I don't want to go to sleep!",
+  "creators": [
+    {
+      "name": "Subi Bosa",
+      "role": "illustrator"
+    },
+    {
+      "name": "Sarah McGregor",
+      "role": "author"
+    },
+    {
+      "name": "Anna Stroud",
+      "role": "editor"
+    },
+    {
+      "name": "Alexia Greeff",
+      "role": "designer"
+    }
+  ],
+  "first_publication_year": 2019,
+  "original_language": "en",
+  "external_ids": {
+    "bookdash": "i-dont-want-to-go-to-sleep",
+    "isbn": "978-1-928442-79-0"
+  },
+  "classification": {
+    "age_band": "3-4",
+    "age_band_basis": "analyst",
+    "story_types": [
+      "bedtime",
+      "family",
+      "imagination",
+      "funny"
+    ],
+    "structures": [
+      "problem-attempt-failure-solution",
+      "circular"
+    ],
+    "tones": [
+      "funny",
+      "energetic",
+      "warm",
+      "comforting"
+    ],
+    "visual_style": [
+      "illustration+short-text"
+    ],
+    "age_band_confidence": "LOW",
+    "age_band_note": "Book Dash publishes no per-book band; placed by the analyst from text metrics (210 words, mean sentence about 5.5 words, a title refrain) and content (a bedtime standoff). The longer wish spreads could suit 5-6 as well."
+  },
+  "protagonist": {
+    "kind": "child",
+    "gender": "female"
+  },
+  "evidence": {
+    "popularity": [],
+    "quality": [],
+    "adult_interpretation": []
+  },
+  "content_flags": [],
+  "age_suitability": {
+    "magicpaper": "suitable",
+    "notes": "A bedtime-refusal story that ends in sleep, no flags. The shouting peak is research intensity 4 of 5 (about 2-3 on the engine's 0-3 scale) but playful; the imagination run (6-9) is also 4, then pages 10-12 drop to 2, 1 and 0. For MagicPaper bedtime mode the energetic wishes would sit too late (m004): move them earlier or soften them. Text only loses the door motif and the missing reply on page 11, which need a word (m005). The last page is a drawing prompt, not story."
+  },
+  "editions": [
+    "e_bookdash_i_dont_want_to_go_to_sleep"
+  ],
+  "rejected": null,
+  "created_at": "2026-12-08T02:05:55Z"
+}

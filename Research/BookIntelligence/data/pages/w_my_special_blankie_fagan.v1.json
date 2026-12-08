@@ -1,0 +1,633 @@
+{
+  "work_id": "w_my_special_blankie_fagan",
+  "analysis_version": "1",
+  "edition_id": "e_bookdash_my_special_blankie",
+  "page_boundary_source": "publisher_layout",
+  "text_stored": true,
+  "pages": [
+    {
+      "page": 1,
+      "spread": false,
+      "text": "Can you see me?\n\nI’m on Mama’s back\nin my special blankie.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 12,
+        "sentences": 2,
+        "mean_sentence_words": 6,
+        "longest_sentence": 8,
+        "dialogue_ratio": 0.0,
+        "questions": 1,
+        "exclamations": 0,
+        "direct_address": 1,
+        "sound_words": 0
+      },
+      "beat": "SETUP",
+      "emotion": "belonging",
+      "emotion_intensity": 2,
+      "characters": [
+        "the child (narrator)",
+        "Mama",
+        "yellow chick"
+      ],
+      "location": "front door of the home, Mama coming in with a bag of groceries",
+      "action": "the child rides on Mama's back, tied on with the blankie",
+      "change": "the narrator greets the reader and shows where it is: on Mama's back, wrapped in its blanket",
+      "question_created": "What is so special about this blankie?",
+      "page_turn_mechanism": [
+        "question"
+      ],
+      "page_turn_strength": 2,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "The blanket is used as a baby-carrying wrap; Mama carries a bag of vegetables through the open door and a yellow chick watches from the corner."
+        ],
+        "only_in_image": "The blanket is used as a baby-carrying wrap; Mama carries a bag of vegetables through the open door and a yellow chick watches from the corner.",
+        "functions": [
+          "extends_text",
+          "environment",
+          "expression"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 2,
+      "spread": false,
+      "text": "I love Mama.\nAnd Mama loves me.\n\nAnd I love, love, LOVE\nmy special blankie.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 15,
+        "sentences": 3,
+        "mean_sentence_words": 5,
+        "longest_sentence": 8,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "SETUP",
+      "emotion": "love",
+      "emotion_intensity": 2,
+      "characters": [
+        "the child (narrator)",
+        "Mama",
+        "yellow chick"
+      ],
+      "location": "inside the home",
+      "action": "Mama steadies the child, who stands barefoot on the spread-out blanket",
+      "change": "the child states three loves: Mama, Mama's love back, and most of all the blanket",
+      "question_created": "What does the child do with the blankie all day?",
+      "page_turn_mechanism": [
+        "pattern_continuation"
+      ],
+      "page_turn_strength": 1,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "The blanket lies flat on the floor like a mat and the child stands on it holding Mama's arm, so it is already a play space."
+        ],
+        "only_in_image": "The blanket lies flat on the floor like a mat and the child stands on it holding Mama's arm, so it is already a play space.",
+        "functions": [
+          "extends_text",
+          "expression"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [
+        "refrain"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 3,
+      "spread": false,
+      "text": "I like to make a noise.\n\nBoom!\nBang!\nBash!",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 9,
+        "sentences": 4,
+        "mean_sentence_words": 2.25,
+        "longest_sentence": 6,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 3,
+        "direct_address": 0,
+        "sound_words": 2
+      },
+      "beat": "SETUP",
+      "emotion": "excitement",
+      "emotion_intensity": 3,
+      "characters": [
+        "the child (narrator)",
+        "Mama",
+        "yellow chick"
+      ],
+      "location": "kitchen floor, on the blanket",
+      "action": "the child bangs pots with a spoon",
+      "change": "the child says it likes being loud, with three bang-words",
+      "question_created": "What will Mama say about the noise?",
+      "page_turn_mechanism": [
+        "anticipation"
+      ],
+      "page_turn_strength": 3,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "Only Mama's legs and skirt are in frame while the child drums on saucepans sitting on the blanket, grinning; the chick hides by the pots."
+        ],
+        "only_in_image": "Only Mama's legs and skirt are in frame while the child drums on saucepans sitting on the blanket, grinning; the chick hides by the pots.",
+        "functions": [
+          "energetic_page",
+          "extends_text",
+          "joke"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [
+        "character_behavior"
+      ],
+      "repetition": [
+        "structure"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 4,
+      "spread": false,
+      "text": "But Mama likes quiet.\n\nShhh\nShhh\nShhh",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 7,
+        "sentences": 2,
+        "mean_sentence_words": 3.5,
+        "longest_sentence": 4,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 3
+      },
+      "beat": "COMPLICATION",
+      "emotion": "calm",
+      "emotion_intensity": 2,
+      "characters": [
+        "the child (narrator)",
+        "Mama",
+        "yellow chick"
+      ],
+      "location": "inside, at a table with a laundry basket",
+      "action": "Mama shushes; the child sits in the laundry basket under the blanket",
+      "change": "Mama prefers quiet, a gentle contrast to the child's noise, with three hushes",
+      "question_created": "Will the child be quiet?",
+      "page_turn_mechanism": [
+        "pattern_continuation"
+      ],
+      "page_turn_strength": 2,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "The child, hand over mouth, has climbed into the laundry basket under the blanket with the chick; the hushes shrink in size down the page."
+        ],
+        "only_in_image": "The child, hand over mouth, has climbed into the laundry basket under the blanket with the chick; the hushes shrink in size down the page.",
+        "functions": [
+          "joke",
+          "expression",
+          "extends_text"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [
+        "character_behavior"
+      ],
+      "repetition": [
+        "structure"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 5,
+      "spread": false,
+      "text": "Mama does her work.\n\nGo!\nGo!\nGo!",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 7,
+        "sentences": 4,
+        "mean_sentence_words": 1.75,
+        "longest_sentence": 4,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 3,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "SETUP",
+      "emotion": "calm",
+      "emotion_intensity": 1,
+      "characters": [
+        "the child (narrator)",
+        "Mama",
+        "yellow chick",
+        "brown hen"
+      ],
+      "location": "the yard by the washing line",
+      "action": "Mama hangs washing; the child lies on the blanket in the grass",
+      "change": "Mama gets on with her work, cheered on with three go-words",
+      "question_created": "What will the child do while Mama works?",
+      "page_turn_mechanism": [
+        "pattern_continuation"
+      ],
+      "page_turn_strength": 1,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "Mama is seen from behind pegging clothes; the child lies on its back on the blanket kicking its feet, a toy motorbike and a hen nearby."
+        ],
+        "only_in_image": "Mama is seen from behind pegging clothes; the child lies on its back on the blanket kicking its feet, a toy motorbike and a hen nearby.",
+        "functions": [
+          "environment",
+          "extends_text"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [
+        "structure"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 6,
+      "spread": false,
+      "text": "And I like to play.\n\nWoah!\nWoah!\nWoah!",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 8,
+        "sentences": 4,
+        "mean_sentence_words": 2,
+        "longest_sentence": 5,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 3,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "ESCALATION",
+      "emotion": "excitement",
+      "emotion_intensity": 3,
+      "characters": [
+        "the child (narrator)",
+        "yellow chick"
+      ],
+      "location": "the yard",
+      "action": "the child rides a ride-on bike with the blanket flying as a cape",
+      "change": "the child plays hard, with three whoa-words, the blanket streaming behind",
+      "question_created": "What does the blankie become next?",
+      "page_turn_mechanism": [
+        "anticipation"
+      ],
+      "page_turn_strength": 2,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "The blanket is tied at the neck as a huge superhero cape billowing across the whole spread; the chick runs after."
+        ],
+        "only_in_image": "The blanket is tied at the neck as a huge superhero cape billowing across the whole spread; the chick runs after.",
+        "functions": [
+          "energetic_page",
+          "extends_text",
+          "scale"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [
+        "exaggeration"
+      ],
+      "repetition": [
+        "structure"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 7,
+      "spread": false,
+      "text": "Oh, I love, love, LOVE\nmy special blankie.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 8,
+        "sentences": 1,
+        "mean_sentence_words": 8,
+        "longest_sentence": 8,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "EMOTIONAL_PAYOFF",
+      "emotion": "love",
+      "emotion_intensity": 2,
+      "characters": [
+        "the child (narrator)",
+        "yellow chick"
+      ],
+      "location": "indoors, plain background",
+      "action": "the child is wrapped head to toe in the blanket, hands under chin",
+      "change": "the blanket-love line returns, opened with a happy sigh, closing the play section",
+      "question_created": "Can the blankie go everywhere?",
+      "page_turn_mechanism": [
+        "question"
+      ],
+      "page_turn_strength": 2,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "The same hooded, wrapped-up pose as the cover; the child's face beams."
+        ],
+        "only_in_image": "The same hooded, wrapped-up pose as the cover; the child's face beams.",
+        "functions": [
+          "repeats_text",
+          "motif",
+          "quiet_page"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [
+        "refrain",
+        "callback"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 8,
+      "spread": false,
+      "text": "But when I eat, Mama\nsays my special blankie\nmust watch.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 11,
+        "sentences": 1,
+        "mean_sentence_words": 11,
+        "longest_sentence": 11,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "PROBLEM",
+      "emotion": "calm",
+      "emotion_intensity": 2,
+      "characters": [
+        "the child (narrator)",
+        "Mama",
+        "yellow chick"
+      ],
+      "location": "high chair at mealtime",
+      "action": "the child eats in the high chair; the blanket waits on the floor",
+      "change": "a first limit: at meals Mama says the blanket only watches",
+      "question_created": "Where does the blankie go at bath time?",
+      "page_turn_mechanism": [
+        "anticipation"
+      ],
+      "page_turn_strength": 2,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "The blanket is heaped on the floor with the chick perched on top, as if the blanket were sitting and watching."
+        ],
+        "only_in_image": "The blanket is heaped on the floor with the chick perched on top, as if the blanket were sitting and watching.",
+        "functions": [
+          "joke",
+          "extends_text"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [
+        "irony_between_text_and_image"
+      ],
+      "repetition": [
+        "structure"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 9,
+      "spread": false,
+      "text": "And when I wash, my\nspecial blankie must\nwait where it is dry.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 13,
+        "sentences": 1,
+        "mean_sentence_words": 13,
+        "longest_sentence": 13,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "PROBLEM",
+      "emotion": "joy",
+      "emotion_intensity": 2,
+      "characters": [
+        "the child (narrator)",
+        "yellow chick"
+      ],
+      "location": "bath time, a tin tub full of bubbles",
+      "action": "the child waves from a bubble bath; the blanket hangs over a stool",
+      "change": "a second limit: in the bath the blanket waits somewhere dry",
+      "question_created": "When do child and blankie get back together?",
+      "page_turn_mechanism": [
+        "anticipation"
+      ],
+      "page_turn_strength": 2,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "The child waves from a tub piled high with foam; the chick holds a bubble; the blanket is draped over a stool across the spread, apart from the child."
+        ],
+        "only_in_image": "The child waves from a tub piled high with foam; the chick holds a bubble; the blanket is draped over a stool across the spread, apart from the child.",
+        "functions": [
+          "extends_text",
+          "joke"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [
+        "exaggeration"
+      ],
+      "repetition": [
+        "structure"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 10,
+      "spread": false,
+      "text": "I love bedtime stories\nwith Mama.\n\nMy special blankie\nlistens with me ...",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 12,
+        "sentences": 2,
+        "mean_sentence_words": 6,
+        "longest_sentence": 6,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "ENDING",
+      "emotion": "calm",
+      "emotion_intensity": 1,
+      "characters": [
+        "the child (narrator)",
+        "Mama",
+        "yellow chick"
+      ],
+      "location": "in bed",
+      "action": "Mama reads a picture book; the child is under the blanket",
+      "change": "bedtime: the child loves stories with Mama and the blanket is back, listening too; the sentence runs on over the page turn",
+      "question_created": "What does the blankie do at bedtime?",
+      "page_turn_mechanism": [
+        "anticipation"
+      ],
+      "page_turn_strength": 3,
+      "page_turn_note": "the sentence is split by an ellipsis across the page turn, so the turn completes it",
+      "illustration": {
+        "available": true,
+        "notes": [
+          "Mama and child share a pillow; the blanket covers them both and the picture book shows a dog and a cat; the chick peeks over the book."
+        ],
+        "only_in_image": "Mama and child share a pillow; the blanket covers them both and the picture book shows a dog and a cat; the chick peeks over the book.",
+        "functions": [
+          "mood",
+          "extends_text"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 11,
+      "spread": false,
+      "text": "... and helps me\ngo to sleep.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 6,
+        "sentences": 1,
+        "mean_sentence_words": 6,
+        "longest_sentence": 6,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "ENDING",
+      "emotion": "calm",
+      "emotion_intensity": 1,
+      "characters": [
+        "the child (narrator)",
+        "Mama",
+        "yellow chick",
+        "brown hen"
+      ],
+      "location": "the child's bed at night",
+      "action": "Mama tucks the blanket around the child",
+      "change": "the sentence finishes: the blanket helps the child fall asleep",
+      "question_created": null,
+      "page_turn_mechanism": [
+        "pattern_continuation"
+      ],
+      "page_turn_strength": 1,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "A dark window with stars; Mama tucks the blanket in; the child's eyes are still open, smiling; hen and chick wait at the edge."
+        ],
+        "only_in_image": "A dark window with stars; Mama tucks the blanket in; the child's eyes are still open, smiling; hen and chick wait at the edge.",
+        "functions": [
+          "mood",
+          "quiet_page",
+          "environment"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 12,
+      "spread": false,
+      "text": "I love, love, LOVE\nmy special blankie.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 7,
+        "sentences": 1,
+        "mean_sentence_words": 7,
+        "longest_sentence": 7,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "ENDING",
+      "emotion": "love",
+      "emotion_intensity": 1,
+      "characters": [
+        "the child (narrator)",
+        "yellow chick",
+        "brown hen"
+      ],
+      "location": "the child's bed at night",
+      "action": "the child sleeps hugging the blanket",
+      "change": "the blanket-love line returns a third time, now said over a sleeping child",
+      "question_created": null,
+      "page_turn_mechanism": [
+        "none"
+      ],
+      "page_turn_strength": null,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "The child is asleep under the blanket; hen and chick sleep on the bed; stars fill the window. Mama is no longer in the picture."
+        ],
+        "only_in_image": "The child is asleep under the blanket; hen and chick sleep on the bed; stars fill the window. Mama is no longer in the picture.",
+        "functions": [
+          "mood",
+          "quiet_page",
+          "motif"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [
+        "refrain",
+        "callback"
+      ],
+      "label": "OBSERVED"
+    }
+  ]
+}

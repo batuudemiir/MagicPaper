@@ -1,0 +1,85 @@
+{
+  "run_id": "r_20261207_025217",
+  "status": "closed",
+  "started_at": "2026-12-07T02:52:17Z",
+  "finished_at": "2026-12-08T02:11:02Z",
+  "goal": "Uyku modunda son sayfanın METNİ açılış sayfasındaki yeri ya da nesneyi adlandırmak zorunda mı olsun? (evet/hayır; BeatSequenceValidator.swift checkBedtimeContour, uyku blueprint'leri) — story-engine isteği q_uyku_oncesi_kitaplarda_son_sayfanin_acil",
+  "query_strategy": [
+    "Book Dash'in henüz okunmamış uyku/gece kitapları, en yeniden (2019-2022): how-do-you-sleep, i-dont-want-to-go-to-sleep, my-special-blankie, sing-to-me; düşündüren kitap odağından imagine (2021). Listeleme artık Book Dash'in tüm sayfalarını geziyor (231 kitap)."
+  ],
+  "queries": [],
+  "candidates": [],
+  "sources_added": [
+    "s_bookdash_my_special_blankie",
+    "s_bookdash_sing_to_me",
+    "s_bookdash_how_do_you_sleep",
+    "s_bookdash_i_dont_want_to_go_to_sleep"
+  ],
+  "works_added": [
+    "w_my_special_blankie_fagan",
+    "w_sing_to_me_levin",
+    "w_how_do_you_sleep_awerbuck",
+    "w_i_dont_want_to_go_to_sleep_mcgregor"
+  ],
+  "editions_added": [
+    "e_bookdash_my_special_blankie",
+    "e_bookdash_sing_to_me",
+    "e_bookdash_how_do_you_sleep",
+    "e_bookdash_i_dont_want_to_go_to_sleep"
+  ],
+  "analyses_completed": [
+    "w_my_special_blankie_fagan.v1",
+    "w_sing_to_me_levin.v1",
+    "w_how_do_you_sleep_awerbuck.v1",
+    "w_i_dont_want_to_go_to_sleep_mcgregor.v1"
+  ],
+  "failures": [
+    {
+      "url": null,
+      "reason": "Ilk iki alt ajan haftalik kullanim siniri yuzunden yarida kesildi (7 Aralik); is 8 Aralik'ta yeniden baslatildi."
+    },
+    {
+      "url": null,
+      "reason": "imagine (Book Dash 2021, dusunduren kitap odagi) okunamadi: kullanim butcesi; gorselleri indirildi, gelecek kosuya kaldi."
+    },
+    {
+      "url": null,
+      "reason": "Book Dash listesi yalniz ilk sayfayi okuyordu (48 kitap); adaptor artik sayfalari geziyor (231 kitap)."
+    },
+    {
+      "url": null,
+      "reason": "Fayu and the Dariya ka Jinn (StoryWeaver) taslagi bulutta tamamlanamaz: StoryWeaver bu ortamda kapali."
+    },
+    {
+      "url": null,
+      "reason": "Ayin ilk kosusu adimlari (kor okuma, takas turu, original-writer sorulari) atlandi: 1 Aralik kosusu ayin ilkiydi ama yarida kesilmisti; butce icin bu koşuda da yapilmadi."
+    },
+    {
+      "url": null,
+      "reason": "Cocuk verisi yok (bu ortamda kimlik bilgisi yok)."
+    }
+  ],
+  "claims_snapshot_start": {
+    "c_adult_enables_resolution": "LOW",
+    "c_bedtime_closes_circle": "MEDIUM",
+    "c_bedtime_quiet_last_page": "LOW",
+    "c_companion_mirrors_feeling": "LOW",
+    "c_fear_named_and_supported": "HYPOTHESIS",
+    "c_length_twelve_spreads": "LOW",
+    "c_peak_in_last_third": "MEDIUM",
+    "c_picture_only_information": "MEDIUM",
+    "c_picture_tells_reader_first": "MEDIUM",
+    "c_repeated_line": "LOW",
+    "c_sentence_length": "LOW",
+    "c_spread_end_hook": "MEDIUM"
+  },
+  "confidence_changes": [
+    {
+      "claim_id": "c_bedtime_quiet_last_page",
+      "from": "LOW",
+      "to": "MEDIUM"
+    }
+  ],
+  "new_claims": [],
+  "summary": "Story-engine'in uyku finali sorusu 4 yeni Book Dash uyku kitabıyla (2019-2022) ve önceki koşudan kalan 2 taslakla cevaplandı: kitaplar dönüşü metinde yer adıyla değil nesneyle ya da açılış cümlesinin tekrarıyla kuruyor, son metin sayfası ilk sayfayla kelime paylaşıyor 7/14, motor 21/30 (P56) ve 800/800 (üretilmiş). Zorunlu kural gerekmiyor; c_bedtime_quiet_last_page MEDIUM'a çıktı, çocuk verisi yok."
+}

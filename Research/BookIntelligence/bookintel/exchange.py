@@ -73,12 +73,19 @@ def _read(path: Path):
     return json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
 
 
+# Documents that live one level above the git repo on the owner's Mac. A cloud checkout
+# has no parent folder, so they are accepted by name instead of failing validation.
+OUTSIDE_REPO_DOCS = {"CLAUDE.md", "../PROSE_PRODUCTION_GUIDE.md", "PROSE_PRODUCTION_GUIDE.md"}
+
+
 def evidence_ok(store: Store, ref: str, claims: set[str] | None = None, works: set[str] | None = None) -> bool:
     """A claim, a work, a proposal, a URL, or a file in the repo or the project folder above it
     (CLAUDE.md and PROSE_PRODUCTION_GUIDE.md live one level above the git repo)."""
     claims = claims if claims is not None else {c["claim_id"] for c in store.all("claim")}
     works = works if works is not None else {w["work_id"] for w in store.all("work")}
     path = ref.split(":")[0]
+    if path in OUTSIDE_REPO_DOCS:
+        return True
     return (ref in claims or ref in works or ref.startswith(("http://", "https://", "p_"))
             or (store.ws.repo / path).exists() or (store.ws.repo.parent / path).exists())
 

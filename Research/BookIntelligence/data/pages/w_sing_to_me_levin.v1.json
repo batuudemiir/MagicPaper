@@ -1,0 +1,606 @@
+{
+  "work_id": "w_sing_to_me_levin",
+  "analysis_version": "1",
+  "edition_id": "e_bookdash_sing_to_me",
+  "page_boundary_source": "publisher_layout",
+  "text_stored": true,
+  "pages": [
+    {
+      "page": 1,
+      "spread": false,
+      "text": "Mama loves to sing.\n\nShe sings high.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 7,
+        "sentences": 2,
+        "mean_sentence_words": 3.5,
+        "longest_sentence": 4,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "SETUP",
+      "emotion": "joy",
+      "emotion_intensity": 2,
+      "characters": [
+        "Mama",
+        "the baby (narrator)"
+      ],
+      "location": "kitchen with a wall shelf of jars",
+      "action": "Mama reaches up to the shelf on one leg, singing; the baby watches from the floor",
+      "change": "we meet Mama, a keen singer, and her high note",
+      "question_created": "How else does she sing?",
+      "page_turn_mechanism": [
+        "pattern_continuation"
+      ],
+      "page_turn_strength": 2,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "Mama reaches high to the top shelf on one foot as if dancing, so the high note is acted out; the baby sits on the floor smiling up."
+        ],
+        "only_in_image": "Mama reaches high to the top shelf on one foot as if dancing, so the high note is acted out; the baby sits on the floor smiling up.",
+        "functions": [
+          "extends_text",
+          "environment",
+          "expression"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [
+        "refrain"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 2,
+      "spread": false,
+      "text": "She sings low.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 3,
+        "sentences": 1,
+        "mean_sentence_words": 3,
+        "longest_sentence": 3,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "SETUP",
+      "emotion": "love",
+      "emotion_intensity": 2,
+      "characters": [
+        "Mama",
+        "the baby (narrator)"
+      ],
+      "location": "kitchen floor",
+      "action": "Mama kneels and feeds the baby from a bowl",
+      "change": "the low note: Mama comes down to the baby's level",
+      "question_created": "What does her singing sound like?",
+      "page_turn_mechanism": [
+        "anticipation"
+      ],
+      "page_turn_strength": 2,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "Mama kneels low to feed the baby, so low matches her body as well as her voice; the jar she took down is the food."
+        ],
+        "only_in_image": "Mama kneels low to feed the baby, so low matches her body as well as her voice; the jar she took down is the food.",
+        "functions": [
+          "extends_text",
+          "expression"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [
+        "refrain"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 3,
+      "spread": false,
+      "text": "She sings like a\ntwittering bird.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 6,
+        "sentences": 1,
+        "mean_sentence_words": 6,
+        "longest_sentence": 6,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "DISCOVERY",
+      "emotion": "wonder",
+      "emotion_intensity": 3,
+      "characters": [],
+      "location": "no setting: a bird alone on a plain page",
+      "action": "a long-tailed bird flies, beak open",
+      "change": "her singing is likened to a chirping bird",
+      "question_created": "Where will Mama sing next?",
+      "page_turn_mechanism": [
+        "new_information"
+      ],
+      "page_turn_strength": 2,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "No people at all: one bright, long-tailed bird in flight on an empty page."
+        ],
+        "only_in_image": "No people at all: one bright, long-tailed bird in flight on an empty page.",
+        "functions": [
+          "mood",
+          "extends_text",
+          "quiet_page"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [
+        "structure"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 4,
+      "spread": false,
+      "text": "Mama loves to sing.\n\nShe sings high.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 7,
+        "sentences": 2,
+        "mean_sentence_words": 3.5,
+        "longest_sentence": 4,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "SETUP",
+      "emotion": "joy",
+      "emotion_intensity": 2,
+      "characters": [
+        "Mama",
+        "the baby (narrator)"
+      ],
+      "location": "outdoors at the washing line under a blue sky",
+      "action": "Mama pegs up washing on one leg; the baby sits in the laundry basket",
+      "change": "the first two lines return in a new place: the washing line",
+      "question_created": "How will she sing low here?",
+      "page_turn_mechanism": [
+        "pattern_continuation"
+      ],
+      "page_turn_strength": 2,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "Scene change to the yard; Mama again stretches high on one foot, eyes closed, singing; the baby looks up from inside the laundry basket."
+        ],
+        "only_in_image": "Scene change to the yard; Mama again stretches high on one foot, eyes closed, singing; the baby looks up from inside the laundry basket.",
+        "functions": [
+          "environment",
+          "extends_text"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [
+        "refrain"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 5,
+      "spread": false,
+      "text": "She sings low.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 3,
+        "sentences": 1,
+        "mean_sentence_words": 3,
+        "longest_sentence": 3,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "SETUP",
+      "emotion": "love",
+      "emotion_intensity": 2,
+      "characters": [
+        "Mama",
+        "the baby (narrator)"
+      ],
+      "location": "the yard by the washing line",
+      "action": "Mama kneels and puts socks on the baby",
+      "change": "the low line again, now while dressing the baby",
+      "question_created": "What will she sound like this time?",
+      "page_turn_mechanism": [
+        "anticipation"
+      ],
+      "page_turn_strength": 2,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "Mama kneels to pull socks onto the baby's feet; more small clothes now hang on the line."
+        ],
+        "only_in_image": "Mama kneels to pull socks onto the baby's feet; more small clothes now hang on the line.",
+        "functions": [
+          "extends_text",
+          "expression"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [
+        "refrain"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 6,
+      "spread": false,
+      "text": "She sings like\nan angel.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 5,
+        "sentences": 1,
+        "mean_sentence_words": 5,
+        "longest_sentence": 5,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "CLIMAX",
+      "emotion": "wonder",
+      "emotion_intensity": 3,
+      "characters": [
+        "Mama"
+      ],
+      "location": "the washing line",
+      "action": "Mama stands with arms wide, a white sheet behind her like wings",
+      "change": "her singing is compared to an angel",
+      "question_created": "Where next?",
+      "page_turn_mechanism": [
+        "new_information"
+      ],
+      "page_turn_strength": 2,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "A white sheet on the line opens behind Mama's outstretched arms so she seems to have wings: the picture makes the comparison literal."
+        ],
+        "only_in_image": "A white sheet on the line opens behind Mama's outstretched arms so she seems to have wings: the picture makes the comparison literal.",
+        "functions": [
+          "extends_text",
+          "mood",
+          "scale"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [
+        "structure"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 7,
+      "spread": false,
+      "text": "Mama loves to sing.\n\nShe sings high.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 7,
+        "sentences": 2,
+        "mean_sentence_words": 3.5,
+        "longest_sentence": 4,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "SETUP",
+      "emotion": "joy",
+      "emotion_intensity": 2,
+      "characters": [
+        "Mama",
+        "the baby (narrator)"
+      ],
+      "location": "bathroom shelves and a steaming tub",
+      "action": "Mama reaches up for the soap on one leg; the baby sits by the bath",
+      "change": "the first two lines return in a third place: bath time",
+      "question_created": "How will she sing low here?",
+      "page_turn_mechanism": [
+        "pattern_continuation"
+      ],
+      "page_turn_strength": 1,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "Bathroom shelves with a rubber duck and toothbrushes; a basin of hot water steams; same one-legged reach for the soap."
+        ],
+        "only_in_image": "Bathroom shelves with a rubber duck and toothbrushes; a basin of hot water steams; same one-legged reach for the soap.",
+        "functions": [
+          "environment",
+          "extends_text"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [
+        "refrain"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 8,
+      "spread": false,
+      "text": "She sings low.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 3,
+        "sentences": 1,
+        "mean_sentence_words": 3,
+        "longest_sentence": 3,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "SETUP",
+      "emotion": "love",
+      "emotion_intensity": 2,
+      "characters": [
+        "Mama",
+        "the baby (narrator)"
+      ],
+      "location": "bathroom",
+      "action": "Mama kneels and washes the baby in the tub",
+      "change": "the low line, now while bathing the baby",
+      "question_created": "What will she sound like this time?",
+      "page_turn_mechanism": [
+        "anticipation"
+      ],
+      "page_turn_strength": 1,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "Mama kneels at the tub with the soap; the baby looks up at her from the water."
+        ],
+        "only_in_image": "Mama kneels at the tub with the soap; the baby looks up at her from the water.",
+        "functions": [
+          "extends_text",
+          "expression"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [
+        "refrain"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 9,
+      "spread": false,
+      "text": "She sings like\nthe pattering rain.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 6,
+        "sentences": 1,
+        "mean_sentence_words": 6,
+        "longest_sentence": 6,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "DISCOVERY",
+      "emotion": "calm",
+      "emotion_intensity": 2,
+      "characters": [],
+      "location": "no setting: rain across the whole spread",
+      "action": "raindrops fall across both pages",
+      "change": "her singing is likened to soft falling rain, gentler than the bird and the angel",
+      "question_created": "Where next?",
+      "page_turn_mechanism": [
+        "new_information"
+      ],
+      "page_turn_strength": 2,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "The whole spread is falling blue raindrops with the words set among them; darker blues than before, a quieter mood."
+        ],
+        "only_in_image": "The whole spread is falling blue raindrops with the words set among them; darker blues than before, a quieter mood.",
+        "functions": [
+          "mood",
+          "quiet_page",
+          "extends_text"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 10,
+      "spread": false,
+      "text": "Mama loves to sing.\n\nShe sings high.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 7,
+        "sentences": 2,
+        "mean_sentence_words": 3.5,
+        "longest_sentence": 4,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "SETUP",
+      "emotion": "joy",
+      "emotion_intensity": 2,
+      "characters": [
+        "Mama",
+        "the baby (narrator)"
+      ],
+      "location": "bedroom with a mattress and toy shelf",
+      "action": "Mama reaches up for a teddy bear on one leg; the baby sits on the bed in a nappy",
+      "change": "the first two lines return a fourth time, now in the bedroom",
+      "question_created": "Will the pattern go on?",
+      "page_turn_mechanism": [
+        "pattern_continuation"
+      ],
+      "page_turn_strength": 2,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "Bedroom: a mattress with pillow and wrap, a shelf with a teddy, books and a ball; Mama reaches for the teddy."
+        ],
+        "only_in_image": "Bedroom: a mattress with pillow and wrap, a shelf with a teddy, books and a ball; Mama reaches for the teddy.",
+        "functions": [
+          "environment",
+          "extends_text"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [
+        "refrain"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 11,
+      "spread": false,
+      "text": "She sings low.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 3,
+        "sentences": 1,
+        "mean_sentence_words": 3,
+        "longest_sentence": 3,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "ENDING",
+      "emotion": "love",
+      "emotion_intensity": 1,
+      "characters": [
+        "Mama",
+        "the baby (narrator)"
+      ],
+      "location": "bedroom",
+      "action": "Mama kneels and hands the teddy to the baby on the bed",
+      "change": "the low line a last time, while handing over the teddy",
+      "question_created": "What will she sound like now?",
+      "page_turn_mechanism": [
+        "anticipation"
+      ],
+      "page_turn_strength": 3,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "Mama kneels at the bed and gives the teddy; the shelf behind is now partly empty."
+        ],
+        "only_in_image": "Mama kneels at the bed and gives the teddy; the shelf behind is now partly empty.",
+        "functions": [
+          "extends_text",
+          "expression"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [
+        "refrain"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 12,
+      "spread": false,
+      "text": "My mama loves\nto sing to me.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 7,
+        "sentences": 1,
+        "mean_sentence_words": 7,
+        "longest_sentence": 7,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "ENDING",
+      "emotion": "love",
+      "emotion_intensity": 1,
+      "characters": [
+        "Mama",
+        "the baby (narrator)"
+      ],
+      "location": "close-up in Mama's arms, no background",
+      "action": "Mama holds the sleeping baby close and sings",
+      "change": "instead of a third comparison, the opening line returns turned toward the narrator: Mama sings to me",
+      "question_created": null,
+      "page_turn_mechanism": [
+        "none"
+      ],
+      "page_turn_strength": null,
+      "page_turn_note": "the fourth cycle breaks the pattern: the expected comparison is replaced by the opening line turned toward the narrator",
+      "illustration": {
+        "available": true,
+        "notes": [
+          "The baby is asleep in cloud-print pyjamas against Mama's chest, eyes closed; she sings with eyes half shut. Sleep is only in the picture; the image repeats the cover."
+        ],
+        "only_in_image": "The baby is asleep in cloud-print pyjamas against Mama's chest, eyes closed; she sings with eyes half shut. Sleep is only in the picture; the image repeats the cover.",
+        "functions": [
+          "mood",
+          "quiet_page",
+          "extends_text",
+          "motif"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [
+        "callback"
+      ],
+      "label": "INFERRED"
+    }
+  ]
+}

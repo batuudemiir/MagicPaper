@@ -1,6 +1,6 @@
 # p_bedtime_quiet_last_page
 
-**Status:** decided · **Target:** `reader.page_turn` · claim `c_bedtime_quiet_last_page` (LOW, 8/9 works)
+**Status:** decided · **Target:** `reader.page_turn` · claim `c_bedtime_quiet_last_page` (MEDIUM, 13/14 works)
 
 > In 7 of 8 analysed books framed by bedtime or sleep the last spread is quieter than the book's average (0-2 of 5); the exception, Nana and I, is quiet throughout (average 1.9) and its sleeping last page sits at the average (2), not below it. In non-bedtime books this holds for about half, and many end on a joyful payoff at or above the average. None of the analysed books has a celebration after the story: they close with a picture, a vignette or credits.
 

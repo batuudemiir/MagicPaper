@@ -1,0 +1,70 @@
+{
+  "work_id": "w_my_special_blankie_fagan",
+  "title": "My Special Blankie",
+  "creators": [
+    {
+      "name": "Kobie Nieuwoudt",
+      "role": "illustrator"
+    },
+    {
+      "name": "Melissa Fagan",
+      "role": "author"
+    },
+    {
+      "name": "Claire Shortt",
+      "role": "editor"
+    },
+    {
+      "name": "Claire Shaban",
+      "role": "designer"
+    }
+  ],
+  "first_publication_year": 2019,
+  "original_language": "en",
+  "external_ids": {
+    "bookdash": "my-special-blankie",
+    "isbn": "978-1-928497-31-8"
+  },
+  "classification": {
+    "age_band": "3-4",
+    "age_band_basis": "analyst",
+    "story_types": [
+      "bedtime",
+      "family",
+      "everyday-life"
+    ],
+    "structures": [
+      "slice-of-life",
+      "repeated-pattern"
+    ],
+    "tones": [
+      "warm",
+      "comforting",
+      "calm"
+    ],
+    "visual_style": [
+      "illustration+short-text"
+    ],
+    "age_band_confidence": "LOW",
+    "age_band_note": "Book Dash publishes no per-book band; placed by the analyst from text (about 115 words, 12 story pages) and content (a toddler's day with a comfort object). The content fits younger listeners too (about 2-4); 3-4 is the youngest band used in this corpus."
+  },
+  "protagonist": {
+    "kind": "child",
+    "gender": "unspecified"
+  },
+  "evidence": {
+    "popularity": [],
+    "quality": [],
+    "adult_interpretation": []
+  },
+  "content_flags": [],
+  "age_suitability": {
+    "magicpaper": null,
+    "notes": null
+  },
+  "editions": [
+    "e_bookdash_my_special_blankie"
+  ],
+  "rejected": null,
+  "created_at": "2026-12-07T02:55:23Z"
+}

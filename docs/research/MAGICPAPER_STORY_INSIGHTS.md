@@ -10,7 +10,7 @@ Every entry names the engine field or content gate it would affect. The research
 ### c_bedtime_closes_circle
 
 - **Finding:** In 7 of 9 analysed books framed by bedtime or sleep, the last page returns to the opening place or image at low intensity (0-2 of 5) after a peak earlier in the book (Good Night, Monu; Bathtub Safari; Zuko and the crying tap; Goodnight, Tinku!; A House for Mouse; Clever Pig; Nana and I); Bohlale's adventure ends on a high payoff (4 of 5) and Kottavi Raja ends calm but in a different place, after a late second peak.
-- **Evidence:** 8 of 10 works (corpus), confidence **MEDIUM**, counterexamples: w_bohlales_adventure_ambrosano, w_kottavi_raja_and_his_sleepy_kingdom_sampathkumar
+- **Evidence:** 13 of 15 works (corpus), confidence **MEDIUM**, counterexamples: w_bohlales_adventure_ambrosano, w_kottavi_raja_and_his_sleepy_kingdom_sampathkumar
 - **Target:** `beat_sequences` · current: bedtime mode shares beat sequences with the other modes; m004 already keeps hooks out of its last third · suggested: For bedtime blueprints only: place the emotional peak no later than about two thirds through, and let the final page return to the opening setting (bed, room, window) at the lowest intensity of the story.
 - **Note:** Hypothesis from 4 books; bedtime-specific, does not apply to adventure or learning modes.
 
@@ -47,7 +47,7 @@ Every entry names the engine field or content gate it would affect. The research
 ### c_bedtime_quiet_last_page
 
 - **Finding:** In 7 of 8 analysed books framed by bedtime or sleep the last spread is quieter than the book's average (0-2 of 5); the exception, Nana and I, is quiet throughout (average 1.9) and its sleeping last page sits at the average (2), not below it. In non-bedtime books this holds for about half, and many end on a joyful payoff at or above the average. None of the analysed books has a celebration after the story: they close with a picture, a vignette or credits.
-- **Evidence:** 8 of 9 works (small sample), confidence **LOW**, counterexamples: w_nana_and_i_nilekani
+- **Evidence:** 13 of 14 works (corpus), confidence **MEDIUM**, counterexamples: w_nana_and_i_nilekani
 - **Target:** `reader.page_turn` · current: After the last page StoryReaderView stops narration and goes straight to StoryEndingLeaf: Ragi waving, 'Masal bitti!', reading counts and a 400 ms celebration, the same in every mode. · suggested: In bedtime mode only: let the last story page stand alone as a quiet moment (no auto-advance, narration ends softly), and make the ending leaf calm: no celebration animation and no reading counts on that screen; keep today's ending for adventure and learning.
 - **Note:** Bedtime-specific; 5 bedtime books from 2 publishers.
 
