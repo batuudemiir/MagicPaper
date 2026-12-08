@@ -246,8 +246,8 @@ public struct OfflineStoryComposer: Sendable {
         var unrecognised: [String] = []
         var words: [PageWord] = []
         var pageLength = 0
-        // Bu masalda şimdiye dek seçilen satırların yazılı hali (0.4).
-        var usedTexts = Set<String>()
+        // Bu masalda şimdiye dek okunan cümleler (0.4).
+        var usedSentences = Set<String>()
 
         func flush() {
             guard currentPage != 0, let page = carried[currentPage] else { return }
@@ -343,11 +343,11 @@ public struct OfflineStoryComposer: Sendable {
                 safety: intent.safety,
                 episode: episode,
                 recentVariants: recentVariants,
-                usedInStory: usedTexts,
+                usedInStory: usedSentences,
+                render: { TurkishTextRenderer.render($0, slots: slots).text },
                 seed: storySeed,
                 salt: step.salt + ".v"
             )
-            usedTexts.insert(variant.text)
 
             let rendered = TurkishTextRenderer.render(variant.text, slots: slots)
             // Sentences are joined with one space; offsets count from the
@@ -358,6 +358,7 @@ public struct OfflineStoryComposer: Sendable {
                 catalog: catalog, band: blueprint.ageRange)
             pageLength = sentenceStart + rendered.text.count
             sentences.append(rendered.text)
+            usedSentences.formUnion(Self.sentenceKeys(rendered.text))
             if !variant.visualScene.isEmpty { scenes.append(variant.visualScene) }
             variantIDs.append(variant.id)
             authoredSources.append(.init(templateID: template.id.rawValue, variantID: variant.id.rawValue, text: variant.text))
@@ -668,6 +669,7 @@ public struct OfflineStoryComposer: Sendable {
         episode: EpisodeContext? = nil,
         recentVariants: [Set<ContentID>] = [],
         usedInStory: Set<String> = [],
+        render: (String) -> String = { $0 },
         seed: String,
         salt: String
     ) throws -> CatalogVariant {
@@ -717,13 +719,28 @@ public struct OfflineStoryComposer: Sendable {
 
         // Aynı masalda aynı cümle iki kez okunmaz (motor denetimi, 8 Aralık
         // 2026: 2.400 masalın 24'ünde oluyordu). Önce eskisi gibi seçilir;
-        // yalnız seçilen satır bu masalda zaten geçtiyse, geçmemiş olanlar
-        // arasından yeniden seçilir. Böylece tekrar olmayan her masal bit bit
-        // aynı kalır. Geçmemiş satır yoksa sayfa yine kurulur.
+        // yalnız seçilen satırın bir cümlesi bu masalda zaten okunduysa,
+        // okunmamış olanlar arasından yeniden seçilir. Karşılaştırma yazılmış
+        // haliyle yapılır: "{{setting.name}} sessizdi." iki ayrı satırın
+        // içinde olabilir. Tekrar olmayan her masal bit bit aynı kalır;
+        // okunmamış satır yoksa sayfa yine kurulur.
+        guard !usedInStory.isEmpty else { return try pick(choices) }
+        func repeats(_ variant: CatalogVariant) -> Bool {
+            !usedInStory.isDisjoint(with: sentenceKeys(render(variant.text)))
+        }
         let first = try pick(choices)
-        guard usedInStory.contains(first.text) else { return first }
-        let unused = choices.filter { !usedInStory.contains($0.text) }
+        guard repeats(first) else { return first }
+        let unused = choices.filter { !repeats($0) }
         return unused.isEmpty ? first : try pick(unused)
+    }
+
+    /// The sentences of a rendered line that count as "the same sentence"
+    /// when read twice: longer than three words, compared as written.
+    /// Short ones ("Yeliz gülümsedi.") may come back without being noticed.
+    static func sentenceKeys(_ text: String) -> Set<String> {
+        Set(text.split(whereSeparator: { ".!?\n…".contains($0) })
+            .map { $0.trimmingCharacters(in: .whitespaces) }
+            .filter { $0.split(separator: " ").count > 3 })
     }
 
     /// Every line that could serve this page for this binding.
