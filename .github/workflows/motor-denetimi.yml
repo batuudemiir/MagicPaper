@@ -75,3 +75,40 @@ jobs:
         echo "=== OZET exit=$CODE sure=$((END-START))s ==="
         python3 ../Tools/motor_denetimi_ozet.py xunit "$RUNNER_TEMP/xunit.xml" "$RUNNER_TEMP/swift-test.log"
         exit 0
+
+  # Hızlı tur: commit mesajında `motor-hizli` geçerse yalnız seçili testler
+  # koşar. Filtre, mesajdaki `motor-filtre: <regex>` satırından okunur
+  # (yoksa uyku içeriğine dokunan testler). Masal ailem fixture'ının gerçek
+  # çıktısı da günlüğe yazılır; fixture bilerek yenilenecekse oradan alınır.
+  hizli:
+    if: contains(github.event.head_commit.message, 'motor-hizli')
+    runs-on: macos-latest
+    timeout-minutes: 60
+    steps:
+    - uses: actions/checkout@v4
+    - name: Setup Xcode
+      uses: maxim-lobanov/setup-xcode@v1
+      with:
+        xcode-version: latest-stable
+    - name: Seçili testler
+      working-directory: StoryEngine
+      env:
+        MESSAGE: ${{ github.event.head_commit.message }}
+      run: |
+        set +e
+        FILTER=$(printf '%s\n' "$MESSAGE" | sed -n 's/^motor-filtre: *//p' | head -1)
+        FILTER=${FILTER:-'BedtimeArcTests|CatalogBundleTests|FamilyCastTests|FamilyStoryFixtureTests|MatrixCoverageTests|SeriesPlannerTests|SkyWorldTests'}
+        echo "filtre: $FILTER"
+        START=$(date +%s)
+        MP_FIXTURE_OUT="$RUNNER_TEMP/family_stories.json" swift test --filter "$FILTER" > "$RUNNER_TEMP/secili.log" 2>&1
+        CODE=$?
+        END=$(date +%s)
+        grep -E "error:|Executed|failed \(" "$RUNNER_TEMP/secili.log" | tail -150
+        echo "=== HIZLI exit=$CODE sure=$((END-START))s ==="
+        if [ -f "$RUNNER_TEMP/family_stories.json" ]; then
+          echo "=== FIXTURE BASLA ==="
+          cat "$RUNNER_TEMP/family_stories.json"
+          echo
+          echo "=== FIXTURE BITTI ==="
+        fi
+        exit 0

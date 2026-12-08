@@ -232,102 +232,6 @@
       ]
     },
     {
-      "id": "setting_star_ceiling_room_001",
-      "name": "Yıldız Tavanlı Oda",
-      "description": "Tavanına parlayan küçük yıldızlar yapıştırılmış, penceresi sokağa bakan bir çocuk odası. Uyku öncesi masalların başladığı ve bittiği yer.",
-      "tags": [
-        "home",
-        "bedroom",
-        "star_ceiling"
-      ],
-      "traits": [
-        "isRestingPlace"
-      ],
-      "compatibleThemes": [
-        "calm",
-        "kindness"
-      ],
-      "isProperNoun": true,
-      "hasPossessiveEnding": false,
-      "habitat": [
-        "garden",
-        "forest",
-        "bedroom"
-      ]
-    },
-    {
-      "id": "setting_attic_room_001",
-      "name": "Çatı Katındaki Oda",
-      "description": "Eğik tavanlı, yuvarlak penceresi ağaçlara bakan küçük bir çatı odası. Uyku öncesi masalların başladığı ve bittiği yer.",
-      "tags": [
-        "home",
-        "bedroom",
-        "attic"
-      ],
-      "traits": [
-        "isRestingPlace"
-      ],
-      "compatibleThemes": [
-        "calm",
-        "kindness"
-      ],
-      "isProperNoun": true,
-      "hasPossessiveEnding": false,
-      "habitat": [
-        "garden",
-        "forest",
-        "bedroom"
-      ]
-    },
-    {
-      "id": "setting_bunk_room_001",
-      "name": "Ranzalı Oda",
-      "description": "İki katlı ranzası, kalın perdeleri ve geniş bir penceresi olan bir çocuk odası. Uyku öncesi masalların başladığı ve bittiği yer.",
-      "tags": [
-        "home",
-        "bedroom",
-        "bunk"
-      ],
-      "traits": [
-        "isRestingPlace"
-      ],
-      "compatibleThemes": [
-        "calm",
-        "kindness"
-      ],
-      "isProperNoun": true,
-      "hasPossessiveEnding": false,
-      "habitat": [
-        "garden",
-        "forest",
-        "bedroom"
-      ]
-    },
-    {
-      "id": "setting_yellow_lamp_room_001",
-      "name": "Sarı Lambalı Oda",
-      "description": "Başucunda sarı ışıklı küçük bir lamba, pencerenin önünde bir minder olan sıcacık bir oda. Uyku öncesi masalların başladığı ve bittiği yer.",
-      "tags": [
-        "home",
-        "bedroom",
-        "yellow_lamp"
-      ],
-      "traits": [
-        "isRestingPlace"
-      ],
-      "compatibleThemes": [
-        "calm",
-        "kindness"
-      ],
-      "isProperNoun": true,
-      "hasPossessiveEnding": false,
-      "habitat": [
-        "garden",
-        "forest",
-        "bedroom"
-      ]
-    },
-    {
       "id": "setting_moon_shore_001",
       "interests": [
         "space"
@@ -642,6 +546,102 @@
       "hasPossessiveEnding": false,
       "habitat": [
         "oldstone"
+      ]
+    },
+    {
+      "id": "setting_star_ceiling_room_001",
+      "name": "Yıldız Tavanlı Oda",
+      "description": "Tavanına parlayan küçük yıldızlar yapıştırılmış, penceresi sokağa bakan bir çocuk odası. Uyku öncesi masalların başladığı ve bittiği yer.",
+      "tags": [
+        "home",
+        "bedroom",
+        "star_ceiling"
+      ],
+      "traits": [
+        "isRestingPlace"
+      ],
+      "compatibleThemes": [
+        "calm",
+        "kindness"
+      ],
+      "isProperNoun": true,
+      "hasPossessiveEnding": false,
+      "habitat": [
+        "garden",
+        "forest",
+        "bedroom"
+      ]
+    },
+    {
+      "id": "setting_attic_room_001",
+      "name": "Çatı Katındaki Oda",
+      "description": "Eğik tavanlı, yuvarlak penceresi ağaçlara bakan küçük bir çatı odası. Uyku öncesi masalların başladığı ve bittiği yer.",
+      "tags": [
+        "home",
+        "bedroom",
+        "attic"
+      ],
+      "traits": [
+        "isRestingPlace"
+      ],
+      "compatibleThemes": [
+        "calm",
+        "kindness"
+      ],
+      "isProperNoun": true,
+      "hasPossessiveEnding": false,
+      "habitat": [
+        "garden",
+        "forest",
+        "bedroom"
+      ]
+    },
+    {
+      "id": "setting_bunk_room_001",
+      "name": "Ranzalı Oda",
+      "description": "İki katlı ranzası, kalın perdeleri ve geniş bir penceresi olan bir çocuk odası. Uyku öncesi masalların başladığı ve bittiği yer.",
+      "tags": [
+        "home",
+        "bedroom",
+        "bunk"
+      ],
+      "traits": [
+        "isRestingPlace"
+      ],
+      "compatibleThemes": [
+        "calm",
+        "kindness"
+      ],
+      "isProperNoun": true,
+      "hasPossessiveEnding": false,
+      "habitat": [
+        "garden",
+        "forest",
+        "bedroom"
+      ]
+    },
+    {
+      "id": "setting_yellow_lamp_room_001",
+      "name": "Sarı Lambalı Oda",
+      "description": "Başucunda sarı ışıklı küçük bir lamba, pencerenin önünde bir minder olan sıcacık bir oda. Uyku öncesi masalların başladığı ve bittiği yer.",
+      "tags": [
+        "home",
+        "bedroom",
+        "yellow_lamp"
+      ],
+      "traits": [
+        "isRestingPlace"
+      ],
+      "compatibleThemes": [
+        "calm",
+        "kindness"
+      ],
+      "isProperNoun": true,
+      "hasPossessiveEnding": false,
+      "habitat": [
+        "garden",
+        "forest",
+        "bedroom"
       ]
     }
   ],
@@ -1347,150 +1347,6 @@
       ]
     },
     {
-      "id": "object_bedtime_hiccup_001",
-      "name": "minik bir hıçkırık",
-      "titleName": "Minik Hıçkırık",
-      "keepsakeName": "hıçkırık",
-      "keepsakeHasPossessiveEnding": false,
-      "description": "Uyumak isteyen ama hıçkırığı bir türlü geçmeyen birinden gelen küçük, düzenli bir ses.",
-      "compatibleThemes": [
-        "calm",
-        "kindness"
-      ],
-      "tags": [
-        "sound"
-      ],
-      "traits": [
-        "impliesNeed",
-        "isAudible"
-      ],
-      "isProperNoun": false,
-      "hasPossessiveEnding": false,
-      "habitat": [
-        "bedroom"
-      ]
-    },
-    {
-      "id": "object_bedtime_yawn_001",
-      "name": "küçük bir esneme sesi",
-      "titleName": "Küçük Esneme Sesi",
-      "keepsakeName": "esneme sesi",
-      "keepsakeHasPossessiveEnding": true,
-      "description": "Uykusu gelmiş ama yerini bulamamış birinin uzun, yumuşak esnemesi.",
-      "compatibleThemes": [
-        "calm",
-        "kindness"
-      ],
-      "tags": [
-        "sound"
-      ],
-      "traits": [
-        "impliesNeed",
-        "isAudible"
-      ],
-      "isProperNoun": false,
-      "hasPossessiveEnding": true,
-      "habitat": [
-        "bedroom"
-      ]
-    },
-    {
-      "id": "object_bedtime_sigh_001",
-      "name": "uykulu bir iç çekiş",
-      "titleName": "Uykulu İç Çekiş",
-      "keepsakeName": "iç çekiş",
-      "keepsakeHasPossessiveEnding": false,
-      "description": "Yorgun ama dinlenemeyen birinin arada bir duyulan iç çekişi.",
-      "compatibleThemes": [
-        "calm",
-        "kindness"
-      ],
-      "tags": [
-        "sound"
-      ],
-      "traits": [
-        "impliesNeed",
-        "isAudible"
-      ],
-      "isProperNoun": false,
-      "hasPossessiveEnding": false,
-      "habitat": [
-        "bedroom"
-      ]
-    },
-    {
-      "id": "object_bedtime_murmur_001",
-      "name": "yumuşak bir mırıltı",
-      "titleName": "Yumuşak Mırıltı",
-      "keepsakeName": "mırıltı",
-      "keepsakeHasPossessiveEnding": false,
-      "description": "Kendi kendine bir şeyler söyleyip duran uykulu birinin mırıltısı.",
-      "compatibleThemes": [
-        "calm",
-        "kindness"
-      ],
-      "tags": [
-        "sound"
-      ],
-      "traits": [
-        "impliesNeed",
-        "isAudible"
-      ],
-      "isProperNoun": false,
-      "hasPossessiveEnding": false,
-      "habitat": [
-        "bedroom"
-      ]
-    },
-    {
-      "id": "object_bedtime_tap_001",
-      "name": "usul bir tıkırtı",
-      "titleName": "Usul Tıkırtı",
-      "keepsakeName": "tıkırtı",
-      "keepsakeHasPossessiveEnding": false,
-      "description": "Pencerenin camına arada bir dokunan, içeri seslenmek isteyen birinin kibar tıkırtısı.",
-      "compatibleThemes": [
-        "calm",
-        "kindness"
-      ],
-      "tags": [
-        "sound"
-      ],
-      "traits": [
-        "impliesNeed",
-        "isAudible"
-      ],
-      "isProperNoun": false,
-      "hasPossessiveEnding": false,
-      "habitat": [
-        "bedroom"
-      ]
-    },
-    {
-      "id": "object_bedtime_whimper_001",
-      "name": "ince bir mızıldanma",
-      "titleName": "İnce Mızıldanma",
-      "keepsakeName": "mızıldanma",
-      "keepsakeHasPossessiveEnding": false,
-      "description": "Uykusu gelmiş, biraz da huysuzlanmış küçük birinin ince mızıldanması.",
-      "compatibleThemes": [
-        "calm",
-        "kindness"
-      ],
-      "tags": [
-        "sound"
-      ],
-      "traits": [
-        "impliesNeed",
-        "isAudible"
-      ],
-      "isProperNoun": false,
-      "hasPossessiveEnding": false,
-      "habitat": [
-        "bedroom"
-      ]
-    },
-    {
       "id": "object_footprints_001",
       "name": "küçük ayak izleri",
       "description": "Toprakta ilerleyip bir yerde kesilen izler.",
@@ -2040,6 +1896,156 @@
       ],
       "interests": [
         "history"
+      ]
+    },
+    {
+      "id": "object_bedtime_hiccup_001",
+      "name": "minik bir hıçkırık",
+      "titleName": "Minik Hıçkırık",
+      "keepsakeName": "hıçkırık",
+      "keepsakeHasPossessiveEnding": false,
+      "description": "Uyumak isteyen ama hıçkırığı bir türlü geçmeyen birinden gelen küçük, düzenli bir ses.",
+      "compatibleThemes": [
+        "calm",
+        "kindness"
+      ],
+      "tags": [
+        "sound",
+        "hiccup"
+      ],
+      "traits": [
+        "impliesNeed",
+        "isAudible"
+      ],
+      "isProperNoun": false,
+      "hasPossessiveEnding": false,
+      "habitat": [
+        "bedroom"
+      ]
+    },
+    {
+      "id": "object_bedtime_yawn_001",
+      "name": "küçük bir esneme sesi",
+      "titleName": "Küçük Esneme Sesi",
+      "keepsakeName": "esneme sesi",
+      "keepsakeHasPossessiveEnding": true,
+      "description": "Uykusu gelmiş ama yerini bulamamış birinin uzun, yumuşak esnemesi.",
+      "compatibleThemes": [
+        "calm",
+        "kindness"
+      ],
+      "tags": [
+        "sound",
+        "yawn"
+      ],
+      "traits": [
+        "impliesNeed",
+        "isAudible"
+      ],
+      "isProperNoun": false,
+      "hasPossessiveEnding": true,
+      "habitat": [
+        "bedroom"
+      ]
+    },
+    {
+      "id": "object_bedtime_sigh_001",
+      "name": "uykulu bir iç çekiş",
+      "titleName": "Uykulu İç Çekiş",
+      "keepsakeName": "iç çekiş",
+      "keepsakeHasPossessiveEnding": false,
+      "description": "Yorgun ama dinlenemeyen birinin arada bir duyulan iç çekişi.",
+      "compatibleThemes": [
+        "calm",
+        "kindness"
+      ],
+      "tags": [
+        "sound",
+        "sigh"
+      ],
+      "traits": [
+        "impliesNeed",
+        "isAudible"
+      ],
+      "isProperNoun": false,
+      "hasPossessiveEnding": false,
+      "habitat": [
+        "bedroom"
+      ]
+    },
+    {
+      "id": "object_bedtime_murmur_001",
+      "name": "yumuşak bir mırıltı",
+      "titleName": "Yumuşak Mırıltı",
+      "keepsakeName": "mırıltı",
+      "keepsakeHasPossessiveEnding": false,
+      "description": "Kendi kendine bir şeyler söyleyip duran uykulu birinin mırıltısı.",
+      "compatibleThemes": [
+        "calm",
+        "kindness"
+      ],
+      "tags": [
+        "sound",
+        "murmur"
+      ],
+      "traits": [
+        "impliesNeed",
+        "isAudible"
+      ],
+      "isProperNoun": false,
+      "hasPossessiveEnding": false,
+      "habitat": [
+        "bedroom"
+      ]
+    },
+    {
+      "id": "object_bedtime_tap_001",
+      "name": "usul bir tıkırtı",
+      "titleName": "Usul Tıkırtı",
+      "keepsakeName": "tıkırtı",
+      "keepsakeHasPossessiveEnding": false,
+      "description": "Pencerenin camına arada bir dokunan, içeri seslenmek isteyen birinin kibar tıkırtısı.",
+      "compatibleThemes": [
+        "calm",
+        "kindness"
+      ],
+      "tags": [
+        "sound",
+        "tap"
+      ],
+      "traits": [
+        "impliesNeed",
+        "isAudible"
+      ],
+      "isProperNoun": false,
+      "hasPossessiveEnding": false,
+      "habitat": [
+        "bedroom"
+      ]
+    },
+    {
+      "id": "object_bedtime_whimper_001",
+      "name": "ince bir mızıldanma",
+      "titleName": "İnce Mızıldanma",
+      "keepsakeName": "mızıldanma",
+      "keepsakeHasPossessiveEnding": false,
+      "description": "Uykusu gelmiş, biraz da huysuzlanmış küçük birinin ince mızıldanması.",
+      "compatibleThemes": [
+        "calm",
+        "kindness"
+      ],
+      "tags": [
+        "sound",
+        "whimper"
+      ],
+      "traits": [
+        "impliesNeed",
+        "isAudible"
+      ],
+      "isProperNoun": false,
+      "hasPossessiveEnding": false,
+      "habitat": [
+        "bedroom"
       ]
     }
   ],

@@ -52,6 +52,11 @@ final class FamilyStoryFixtureTests: XCTestCase {
 
         let encoder = JSONEncoder()
         encoder.outputFormatting = [.prettyPrinted, .sortedKeys, .withoutEscapingSlashes]
+        // CI'da fixture'ı yeniden üretmek için: MP_FIXTURE_OUT verilirse gerçek
+        // çıktı oraya da yazılır (karşılaştırma yine yapılır).
+        if let out = ProcessInfo.processInfo.environment["MP_FIXTURE_OUT"] {
+            try encoder.encode(stories).write(to: URL(fileURLWithPath: out))
+        }
         if regenerateFixture {
             try encoder.encode(stories).write(to: Self.fixtureURL)
             XCTFail("Fixture regenerated at \(Self.fixtureURL.path); set regenerateFixture back to false.")
