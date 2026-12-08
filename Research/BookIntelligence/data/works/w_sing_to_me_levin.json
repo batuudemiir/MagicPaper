@@ -1,0 +1,71 @@
+{
+  "work_id": "w_sing_to_me_levin",
+  "title": "Sing to me",
+  "creators": [
+    {
+      "name": "Sasha-Lee Bing",
+      "role": "designer"
+    },
+    {
+      "name": "Nicole Levin",
+      "role": "author"
+    },
+    {
+      "name": "Nicola Rijsdijk",
+      "role": "editor"
+    },
+    {
+      "name": "Lauren Nel",
+      "role": "illustrator"
+    }
+  ],
+  "first_publication_year": 2019,
+  "original_language": "en",
+  "external_ids": {
+    "bookdash": "sing-to-me",
+    "isbn": "978-1-928497-33-2"
+  },
+  "classification": {
+    "age_band": "3-4",
+    "age_band_basis": "analyst",
+    "story_types": [
+      "bedtime",
+      "family",
+      "everyday-life"
+    ],
+    "structures": [
+      "repeated-pattern",
+      "circular",
+      "slice-of-life"
+    ],
+    "tones": [
+      "warm",
+      "calm",
+      "comforting"
+    ],
+    "visual_style": [
+      "illustration+short-text"
+    ],
+    "age_band_confidence": "LOW",
+    "age_band_note": "Book Dash publishes no per-book band; placed by the analyst from text (64 words, 12 story pages, chant-like) and content (a baby's day of care). The content fits younger listeners too (about 1-3); 3-4 is the youngest band used in this corpus."
+  },
+  "protagonist": {
+    "kind": "child",
+    "gender": "unspecified"
+  },
+  "evidence": {
+    "popularity": [],
+    "quality": [],
+    "adult_interpretation": []
+  },
+  "content_flags": [],
+  "age_suitability": {
+    "magicpaper": null,
+    "notes": null
+  },
+  "editions": [
+    "e_bookdash_sing_to_me"
+  ],
+  "rejected": null,
+  "created_at": "2026-12-07T02:55:47Z"
+}

@@ -3,18 +3,25 @@
 Kitap araştırmasından Story Engine'e. story-engine ajanı blueprint, beat dizisi, anlatı kuralı ya da bant ayarı yazmadan önce bunu okur. Aşağıdaki blok her haftalık döngüde yeniden yazılır; bloğun dışına yazılan yorum korunur.
 
 <!-- bookintel:generated:start -->
-53 tam analizli kitaptan, her haftalık döngüde yeniden yazılır. Kanıt kitaplar hakkında: çocukların neyi sevdiğini söylemez. Güven düzeyini CLI hesaplar (HYPOTHESIS < LOW < MEDIUM < HIGH). Motora bir şey ancak onaylanmış bir öneriyle ya da ürün sahibi isteyince girer.
+61 tam analizli kitaptan, her haftalık döngüde yeniden yazılır. Kanıt kitaplar hakkında: çocukların neyi sevdiğini söylemez. Güven düzeyini CLI hesaplar (HYPOTHESIS < LOW < MEDIUM < HIGH). Motora bir şey ancak onaylanmış bir öneriyle ya da ürün sahibi isteyince girer.
 
 ## Son 7 günde okunan kitaplar
 
-- Yok.
+- *A Beautiful Day* (2016, 3-4): Bookend the day in the same bed: open with the child greeting the morning at the window, close on the child asleep with the companion. Let the child propose the day's best ideas (who comes, the first game) so the adults only frame it. In MagicPaper's text-only bedtime stories say the sleep in one short calm sentence instead of a wordless page (m005), and keep the last third winding down (m004).
+- *And Also!* (2018, 3-4): Show a change of heart by who speaks the refrain: a line the companion says while the child refuses becomes the child's own line after the turn. For MagicPaper the child makes the choice to say yes (no adult), the refrain is a positive joinable line declared in the blueprint (m003), and in text-only tales the split world is said in one short line ('but the bed was just a bed again'); in bedtime mode close on the quiet bedroom, not on the wild climax.
+- *Baby's First Family Photo* (2019, 3-4): Name each loved one through one thing that is theirs, let the child's own thing come last so the list ends on the child, then gather everyone in one closing image. In MagicPaper's text-only stories the child says the gathering sentence herself; in bedtime mode replace the flash with a quiet gathering (m004).
+- *Circles* (2018, 5-6): Use a return-visit rhythm: the same place is visited several times, each visit adds one new thing, and the child sees the change before anyone explains it. For MagicPaper, let the child name the last addition and draw the conclusion herself (the adult only proposes the visits), say each change in one line of text since there is no picture yet, and in a bedtime tale end on the walk home, not on the lesson.
+- *How do you sleep?* (2022, 3-4): In a list bedtime story, keep one short question the child can join, give each answer one actable pose, order the list from alone to together, and end by asking the listener's stand-in the same question. In MagicPaper's text-only bedtime mode say the child's answer in words (one calm line that the child is curled up and sleepy) instead of leaving it to a picture (m005), and keep the last third free of new surprises (m004).
+- *I don't want to go to sleep!* (2019, 3-4): Let the opening bedtime line return word for word at the end with no reply: the silence says the child is asleep. Turn the bed into the vehicle for the adventure so going to sleep is the next step of the game rather than its end. In MagicPaper's text-only bedtime mode, give the child the idea of the bed-boat (child resolves), place the wildest wishes in the first half and let the last third wind down (m004), and state the missing reply in one quiet line, since there is no picture to show it (m005).
+- *My Special Blankie* (2019, 3-4): Give the child one comfort object and let it do a different job in each scene, then bring it back to cover the child at sleep, closing on the refrain the child has said all along. In MagicPaper's text-only stories name each job in words (m005), let the child, not the adult, decide where the object goes next, and keep the last third quiet (m004).
+- *Sing to me* (2019, 3-4): Build the book on a two-line chant plus one changing slot, and on the last page fill the slot with the chant itself, turned toward the child. In MagicPaper's text-only stories say the place and the sleep in words (m005), let the child sing or answer back somewhere so it is not only receiving care, and keep the comparisons getting softer toward the end (m004).
 
 ## 1. Kitaplar nasıl yazılmış: yaş bandına göre
 
 | Bant | Kitap | Sayfa | Toplam kelime (aralık) | Sayfa başına kelime | Ortalama cümle | En uzun cümle | Nakaratlı |
 |---|---|---|---|---|---|---|---|
-| 3-4 | 23 | 12 | 118 (24-286) | 8.5 | 4.6 | 10 | 9/23 |
-| 5-6 | 22 | 12 | 208 (93-1395) | 17 | 7.1 | 18 | 7/22 |
+| 3-4 | 30 | 12 | 116.5 (24-286) | 8.75 | 4.5 | 10 | 12/30 |
+| 5-6 | 23 | 12 | 211 (93-1395) | 18 | 7.3 | 18 | 7/23 |
 | 7-8 | 3 | 17 | 1124 (569-1341) | 40 | 8.6 | 24 | 1/3 |
 | 9-10 | 0 | — | — | — | — | — | — |
 
@@ -22,7 +29,7 @@ Ortanca değerler. Motorun sayfa sayısı bant başına ayrıdır (m002); 5'ten 
 
 ## 2. Hikâye nasıl kurulmuş: moda göre
 
-24 kitapta neden-sonuç zinciri ve final notu var.
+32 kitapta neden-sonuç zinciri ve final notu var.
 
 ### Maceraya çıkalım (8 kitap)
 
@@ -39,22 +46,26 @@ Yazım notları (en yeni kitaplardan):
 - *An unexpected adventure* (5-6; eve dönüş, çözüm: kahraman): A mirrored first and last scene shows the change without stating it. The way back is a soft dissolve (feathers become the floor), not a jolt. In a text-only tale, name the mirror in one line: the same street, now he is talking.
 - *A Very Important Tree* (5-6; sorun çözülür, çözüm: yetişkin): Let the child win not by arguing but by showing: after the refusals, she leads the adult to the one thing that makes him see (here a nest), and a compromise saves both sides. In text, a child's 'come and look' line can carry the turn; for bedtime keep the stand-off brief and end in the shared, quiet yard.
 
-### Uyku öncesi (2 kitap)
+### Uyku öncesi (6 kitap)
 
-- Final: uykuya yatışma 2/2
-- Çözümü yürüten: yetişkin 1/2, kahraman 1/2
-- Zincir ortanca 3.5 halka; final açılışa döner 2/2; çözümden sonra ortanca 1 sayfa
+- Final: uykuya yatışma 6/6
+- Çözümü yürüten: yetişkin 5/6, kahraman 1/6
+- Zincir ortanca 3.5 halka; final açılışa döner 6/6; çözümden sonra ortanca 1 sayfa
 
 Yazım notları (en yeni kitaplardan):
 
+- *How do you sleep?* (3-4; uykuya yatışma, çözüm: yetişkin): In a list bedtime story, keep one short question the child can join, give each answer one actable pose, order the list from alone to together, and end by asking the listener's stand-in the same question. In MagicPaper's text-only bedtime mode say the child's answer in words (one calm line that the child is curled up and sleepy) instead of leaving it to a picture (m005), and keep the last third free of new surprises (m004).
+- *I don't want to go to sleep!* (3-4; uykuya yatışma, çözüm: yetişkin): Let the opening bedtime line return word for word at the end with no reply: the silence says the child is asleep. Turn the bed into the vehicle for the adventure so going to sleep is the next step of the game rather than its end. In MagicPaper's text-only bedtime mode, give the child the idea of the bed-boat (child resolves), place the wildest wishes in the first half and let the last third wind down (m004), and state the missing reply in one quiet line, since there is no picture to show it (m005).
+- *My Special Blankie* (3-4; uykuya yatışma, çözüm: yetişkin): Give the child one comfort object and let it do a different job in each scene, then bring it back to cover the child at sleep, closing on the refrain the child has said all along. In MagicPaper's text-only stories name each job in words (m005), let the child, not the adult, decide where the object goes next, and keep the last third quiet (m004).
+- *Sing to me* (3-4; uykuya yatışma, çözüm: yetişkin): Build the book on a two-line chant plus one changing slot, and on the last page fill the slot with the chant itself, turned toward the child. In MagicPaper's text-only stories say the place and the sleep in words (m005), let the child sing or answer back somewhere so it is not only receiving care, and keep the comparisons getting softer toward the end (m004).
 - *Nana and I* (3-4; uykuya yatışma, çözüm: yetişkin): A list of mirrored limits (I can't, he can't) is a gentle bedtime engine: low stakes, predictable rhyme, and a last pair that turns into the thing they share. In text-only tales, say the sleep in words; the book leaves it to the picture.
 - *Sweet Dreams* (5-6; uykuya yatışma, çözüm: kahraman): A bedtime list can carry its own turn: break the dream once late in the book, then let the child choose to go back to sleep; the last move is the child's.
 
-### Yeni şeyler öğrenelim (14 kitap)
+### Yeni şeyler öğrenelim (18 kitap)
 
-- Final: sorun çözülür 4/14, okura açık davet 3/14, eve dönüş 3/14, fikir/duygu değişir 2/14, kutlama 1/14, istek gerçekleşir 1/14
-- Çözümü yürüten: kahraman 6/14, yetişkin 6/14, doğa 2/14
-- Zincir ortanca 4.5 halka; final açılışa döner 10/14; çözümden sonra ortanca 1 sayfa
+- Final: sorun çözülür 4/18, fikir/duygu değişir 3/18, okura açık davet 3/18, eve dönüş 3/18, kutlama 2/18, uykuya yatışma 2/18, istek gerçekleşir 1/18
+- Çözümü yürüten: yetişkin 9/18, kahraman 7/18, doğa 2/18
+- Zincir ortanca 4.5 halka; final açılışa döner 13/18; çözümden sonra ortanca 1 sayfa
 
 Yazım notları (en yeni kitaplardan):
 
@@ -65,11 +76,11 @@ Yazım notları (en yeni kitaplardan):
 - *A trip to the tap* (3-4; okura açık davet, çözüm: yetişkin): A small loss can end by spreading to friends: the fix for one child becomes a gift for three. Here an adult makes every fix; give the child the making step.
 - *Alex's Super Medicine* (3-4; fikir/duygu değişir, çözüm: kahraman): Three failed plans with a fixed 'I know, I'll...' opener make the change of heart land; the imagined reward should come from the child's own choice. Keep medicine in adult hands.
 
-### Diğer (4 kitap)
+### Diğer (5 kitap)
 
-- Final: barışma 1/4, sorun çözülür 1/4, uykuya yatışma 1/4, istek gerçekleşir 1/4
-- Çözümü yürüten: yetişkin 2/4, kahraman 2/4
-- Zincir ortanca 4 halka; final açılışa döner 1/4; çözümden sonra ortanca 1 sayfa
+- Final: barışma 1/5, fikir/duygu değişir 1/5, sorun çözülür 1/5, uykuya yatışma 1/5, istek gerçekleşir 1/5
+- Çözümü yürüten: yetişkin 2/5, kahraman 2/5, akran 1/5
+- Zincir ortanca 4 halka; final açılışa döner 2/5; çözümden sonra ortanca 1 sayfa
 
 Yazım notları (en yeni kitaplardan):
 
@@ -77,14 +88,15 @@ Yazım notları (en yeni kitaplardan):
 - *Play with me* (3-4; istek gerçekleşir, çözüm: kahraman): The resolution undoes the refusals in reverse order, and the child causes it by acting, not by asking again. A wordless joy page before the last page lets the payoff breathe.
 - *AAAAAHHH!!!! Mmawe!* (3-4; barışma, çözüm: yetişkin): A fear pattern that repeats four times needs its last round to change the answer (here, the scare is the person he missed). An adult explains every scare; a child explaining one would raise agency.
 - *Dance, Mihlali!* (3-4; sorun çözülür, çözüm: yetişkin): Give a worried child a small token from someone they love who is far away; let the child decide to open it, and let the giver's own story make the child want to practise. Close with the giver's praise repeating a phrase said about the giver earlier. In MagicPaper the child must do the practising and the performing herself, and in text-only tales the token's look must be said in one line; in bedtime mode keep the quiet night-before page and end there, not on the stage.
+- *And Also!* (3-4; fikir/duygu değişir, çözüm: akran): Show a change of heart by who speaks the refrain: a line the companion says while the child refuses becomes the child's own line after the turn. For MagicPaper the child makes the choice to say yes (no adult), the refrain is a positive joinable line declared in the blueprint (m003), and in text-only tales the split world is said in one short line ('but the bed was just a bed again'); in bedtime mode close on the quiet bedroom, not on the wild climax.
 
 ## 3. Bulgular ve durumları
 
 | İddia | Güven | Destek | Motor hedefi ve önerisi | Durum |
 |---|---|---|---|---|
 | In 11 of 35 books with a problem an adult makes the resolution possible (a tickle, an injection, a 'yes', a repairer called, a carpenter's ramp, a grandmother's new bucket, a garden replanted, a scare explained away, a grandmother's gift of dancing shoes); in 24 the child, a peer or an animal resolves it. | LOW | 11/35 | `writing_guidance`: No change; record that adult-enabled endings are common in this population, and track agency as the corpus grows. | reddedildi: Çocuk çözer kuralı kalıyor |
-| In 7 of 9 analysed books framed by bedtime or sleep, the last page returns to the opening place or image at low intensity (0-2 of 5) after a peak earlier in the book (Good Night, Monu; Bathtub Safari; Zuko and the crying tap; Goodnight, Tinku!; A House for Mouse; Clever Pig; Nana and I); Bohlale's adventure ends on a high payoff (4 of 5) and Kottavi Raja ends calm but in a different place, after a late second peak. | MEDIUM | 8/10 | `beat_sequences`: For bedtime blueprints only: place the emotional peak no later than about two thirds through, and let the final page return to the opening setting (bed, room, window) at the lowest intensity of the story. | bekletildi: Uyku kitapları okunsun (en az 4 yeni), sonra bp_charge_tending_001 varyantıyla deney olarak geri gelsin; privacy-safety'nin 5 koşulu geçerli. |
-| In 7 of 8 analysed books framed by bedtime or sleep the last spread is quieter than the book's average (0-2 of 5); the exception, Nana and I, is quiet throughout (average 1.9) and its sleeping last page sits at the average (2), not below it. In non-bedtime books this holds for about half, and many end on a joyful payoff at or above the average. None of the analysed books has a celebration after the story: they close with a picture, a vignette or credits. | LOW | 8/9 | `reader.page_turn`: In bedtime mode only: let the last story page stand alone as a quiet moment (no auto-advance, narration ends softly), and make the ending leaf calm: no celebration animation and no reading counts on that screen; keep today's ending for adventure and learning. | onaylandı: Uyku bitişi sakin; rozet tek satır |
+| In 7 of 9 analysed books framed by bedtime or sleep, the last page returns to the opening place or image at low intensity (0-2 of 5) after a peak earlier in the book (Good Night, Monu; Bathtub Safari; Zuko and the crying tap; Goodnight, Tinku!; A House for Mouse; Clever Pig; Nana and I); Bohlale's adventure ends on a high payoff (4 of 5) and Kottavi Raja ends calm but in a different place, after a late second peak. | MEDIUM | 13/15 | `beat_sequences`: For bedtime blueprints only: place the emotional peak no later than about two thirds through, and let the final page return to the opening setting (bed, room, window) at the lowest intensity of the story. | bekletildi: Uyku kitapları okunsun (en az 4 yeni), sonra bp_charge_tending_001 varyantıyla deney olarak geri gelsin; privacy-safety'nin 5 koşulu geçerli. |
+| In 7 of 8 analysed books framed by bedtime or sleep the last spread is quieter than the book's average (0-2 of 5); the exception, Nana and I, is quiet throughout (average 1.9) and its sleeping last page sits at the average (2), not below it. In non-bedtime books this holds for about half, and many end on a joyful payoff at or above the average. None of the analysed books has a celebration after the story: they close with a picture, a vignette or credits. | MEDIUM | 13/14 | `reader.page_turn`: In bedtime mode only: let the last story page stand alone as a quiet moment (no auto-advance, narration ends softly), and make the ending leaf calm: no celebration animation and no reading counts on that screen; keep today's ending for adventure and learning. | onaylandı: Uyku bitişi sakin; rozet tek satır |
 | In 6 of 51 books a toy or animal companion is drawn mirroring the protagonist's feeling while saying nothing in the text (a cat in The Lost Ball, a toy rhino in Dudu's Hat, a blue frog on every spread of Play with Me); in the other 45 there is no companion or it does not mirror. | LOW | 6/51 | `writing_guidance`: Hypothesis: a companion can amplify feeling silently, through the picture; relevant to companion illustration briefs. | onaylandı: Yalnızca metin hali, yazım rehberine |
 | Fear is a subject in 6 of the analysed books with five different handlings: Brave Bora names it and a parent supports him; AAAAAHHH!!!! Mmawe! has an adult name each scare and reframe it as ordinary; Bohlale names it herself and defuses it by looking again; Dance, Khuzwayo, Dance! has the child name it and two friends support him; Dance, Mihlali! has the narrator name a stage fright, a parent's practice fail, and a token and story from an absent grandmother settle it; Good Night, Monu shows it only in pictures and the child settles it alone. | HYPOTHESIS | 3/6 | `EmotionalState.intensity`: Open question, not a recommendation: whether named fear followed by adult support could be allowed mid-story. One book cannot answer it. | reddedildi: Korku sınırı kalıyor |
 | Outside Book Dash, whose format fixes 12 spreads, 1 of 8 analysed books runs 12 pages (Chicken and Millipede, African Storybook); the others run 11 (Goodnight, Tinku!; Get Down, Rocky!), 13 (Good Night, Monu), 14 (Sweet Dreams), 15 (Bohlale's adventure), 17 (Kottavi Raja) and 18 (The Lost Ball). The 12-spread pattern is not shown beyond one publisher. | LOW | 1/8 | `validator.BANDS`: Similar total length, but these books spend it on ~12 page turns of ~10-20 words. Worth testing shorter pages and more turns once the corpus is larger. | bekletildi: Başka kaynaklardan kitap gelince yeniden bakılsın |
@@ -109,20 +121,17 @@ Yazım notları (en yeni kitaplardan):
 ## 5. story-engine ↔ araştırma soruları
 
 - `q_7_8_yas_kitaplarinda_detective_jj_bohlal` story-engine → book-research (open): 7-8 yaş kitaplarında (Detective JJ, Bohlale, Kottavi Raja dışında, en az 2 başka yayınevinden) cümlelerin kaçta kaçı 14 kelimeyi aşıyor, ve uzun cümleler hangi sayfa rollerinde (doruk, açıklama, final) toplanıyor?
-- `q_uyku_oncesi_kitaplarda_son_sayfanin_acil` story-engine → book-research (open): Uyku öncesi kitaplarda son sayfanın açılışa dönüşü METİNDE nasıl kuruluyor: aynı yer adı mı, aynı nesne mi, açılış cümlesinin değişmiş tekrarı mı, yoksa yalnızca resimde mi? Kitap başına hangisi?
+- `q_uyku_oncesi_kitaplarda_son_sayfanin_acil` story-engine → book-research (answered): Uyku öncesi kitaplarda son sayfanın açılışa dönüşü METİNDE nasıl kuruluyor: aynı yer adı mı, aynı nesne mi, açılış cümlesinin değişmiş tekrarı mı, yoksa yalnızca resimde mi? Kitap başına hangisi?
+  - Cevap: 14 analysed bedtime books (5 new Book Dash this week). In the TEXT the return is made by an object or a repeated/varied opening line, almost never by naming the opening place: object named again (My Special Blankie), opening sentence varied or repeated (Sing to Me, How Do You Sleep?, I Don't Want to Go to Sleep!), picture only (A Beautiful Day, A House for Mouse, Nana and I). Measure (sandbox/measures/2026-12-07.py: last text page shares a content word with the first text page): books 7/14; today's engine P56 v4 bedtime books 21/30, generated bedtime stories in the 3 Dec audit 800/800 (16/16 blueprints; window, quilt, curtain, bed). The engine already returns to the opening more often than the books; a hard rule is not needed. If one is added, it should accept an object or a repeated opening line, not only the place name.
 - `q_uyku_oncesi_resimli_kitaplarda_doruk_say` story-engine → book-research (answered): Uyku öncesi resimli kitaplarda doruk sayfası hangi duyguyla kuruluyor (merak/hafif şaşkınlık mı, yoksa hafif gerilim mi) ve kahraman yatak odasında mı kalıyor, dışarı mı çıkıyor?
   - Cevap: 5 uyku temalı kitap. Doruk duygusu: 2'sinde hafif korku (Monu: canavarlar p7-8, Bathtub Safari: banyo-savan oyununun sonunda p10; araştırma 4/5, motor ölçeğinde yaklaşık 2), 1'inde merak/hayranlık platosu (Tinku p4-8, 3/5, motor ~2), 1'inde gurur (Zuko p10, 4/5), 1'inde komik sıkıntı (Kottavi, 3/5). Mekân: yatak odasında kalan 1 (Monu); 4'ü dışarı ya da hayal mekânına çıkıp yatağa/eve dönüyor (Bathtub: banyo→hayali savan→yatak odası; Zuko: yatak odası→avlu→yatak odası; Tinku: ahır→gece doğası→ahır; Kottavi: saray→şehir). Yani 'yatak odasından çık, sakin dön' kalıbı 4/5; korkulu doruk 2/5 ve privacy-safety'nin koşulu gereği bizde alınmamalı (merak/hayranlık doruğu: Tinku). Kanıt LOW.
 <!-- bookintel:generated:end -->
 
-## Bu hafta motor için (24 Kasım 2026)
+## Bu hafta motor için (7 Aralık 2026)
 
-- **7-8 bandı:** korpustaki ilk çok şüphelili gizem kitabı Detective JJ (StoryWeaver, 37 sayfa) okundu; 7-8 artık 3 kitap: ortalama cümle 8.6, en uzun 24 kelime. Sayfa sayısı motorunkiyle karşılaştırılamaz (m002: motor 7-8 → 8 sayfa); yön olarak: ipuçları önce sessizce toplanır, sonda tek tek geri gelir. Tek kitap: ipucu, kural değil.
-- **Uyku finali (`c_bedtime_closes_circle`, LOW → MEDIUM, 7/9 kitap):** son sayfa açılış yerine/imgesine düşük yoğunlukta (motor ölçeğinde 0-1) dönüyor. Öneri ürün sahibinde "bekletildi"; koşulu (en az 4 yeni uyku kitabı) karşılandı. Düzeltme (story-engine, 24 Kasım): sakin dönüş kısmı motorda zaten var (`NarrativeArc.swift`, `BeatSequenceValidator.checkBedtimeContour`: doruk en geç üçte ikide, son sayfa 0); eksik olan yalnızca "son sayfa açılıştaki yere ya da nesneye döner" ölçüsü. O ölçünün eklenmesi yeni bir öneri ve onay ister; story-engine önce uyarı olarak, mevcut uyku blueprint'lerinde geçme oranını ölçerek koymayı öneriyor (m006).
-- **Doruk son üçte birde (`c_peak_in_last_third`, MEDIUM, 35/52):** bekletildi, değişiklik yok. Beat dizisi yazarken yön olarak kullan; uyku modunda doruk ortada kalıp sakinleşiyor (m004).
-- **Sayfa sonunda soru (`c_spread_end_hook`, MEDIUM, 37/47):** onaylı yazım rehberi. Uyku masalının son üçte birinde ve son sayfasında yok (m004).
-- **Macera çözümü:** yazım notlu 8 macera kitabının 4'ünde çözümü kahraman, 4'ünde yetişkin yürütüyor. Ürün kuralı (çocuk çözer) geçerli; kitaplardaki iyi hamle: çocuk sessizce gözler, belirleyici ipucunu ya da son cümleyi kendisi söyler (Detective JJ, Bohlale).
-- **3-4 bandının dili:** ortanca 118 kelime, ortalama cümle 4.6, en uzun 10; 23 kitabın 9'unda nakarat. Yeni örnek Egg: iki kelimelik soru dört kez, cevabı cümle biçimini değiştirerek veriyor (m003: yalnızca ilan edilmiş nakarat).
-- **story-engine'in cevabı (24 Kasım):** 3-4 cümle tavanı 10 kitaplarla aynı; uyku arkı notun yönünde. Çelişen: 7-8 kodda 5-6 ile aynı dalda (tavan 14), kitaplarda en uzun 24, ama 3 kitapla dokunmuyor. Batuhan onayladı ve yapıldı: `RepetitionValidator` ilan edilmiş nakarat satırını n-gram sayımından çıkarıyor (`story-engine/refrain-validator@be24cf2`, 1118 test, 0 hata, merge bekliyor). Düzeltme: bu doğrulayıcı bugün yalnızca `StoryOrchestrator` yolunda çalışıyor, çevrimdışı composer onu çağırmıyor; yani nakaratlı masallar bugün uyarı almıyordu, değişiklik ileriye hazırlık. Soruları: `q_7_8_yas_kitaplarinda_detective_jj_bohlal`, `q_uyku_oncesi_kitaplarda_son_sayfanin_acil` (gelecek koşuda önce cevaplanır).
+- **Soru (story-engine, `q_uyku_oncesi_kitaplarda_son_sayfanin_acil`):** uyku modunda son sayfanın METNİ açılış sayfasındaki yeri ya da nesneyi adlandırmak zorunda olsun mu? (`BeatSequenceValidator.checkBedtimeContour`, uyku blueprint'leri)
+- **Cevap: hayır, zorunlu kural gerekmiyor.** Kitaplar dönüşü metinde yer adıyla neredeyse hiç kurmuyor; nesneyle ya da açılış cümlesinin tekrarıyla kuruyor, çoğu zaman yalnız resimde. Ölçü (`sandbox/measures/2026-12-07.py`, son metin sayfası ilk metin sayfasıyla bir içerik kelimesi paylaşıyor mu): kitaplar **7/14**; bugünkü motor P56 v4 uyku kitapları **21/30**, 3 Aralık denetimindeki üretilmiş uyku masalları **800/800** (16/16 blueprint; pencere, yorgan, perde, yatak).
+- **Öneri gerekmiyor:** motor kitaplardan daha sık dönüyor, çelişki yok; `ba exchange open` açılmadı. İleride ölçü eklenirse yalnız yer adını değil nesneyi ve açılış cümlesinin tekrarını da kabul etmeli. `c_bedtime_quiet_last_page` LOW → MEDIUM (+5 kitap).
 
 ## Arşiv: 23 Ekim 2026 elle yazılmış not
 

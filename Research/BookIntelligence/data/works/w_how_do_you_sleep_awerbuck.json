@@ -1,0 +1,68 @@
+{
+  "work_id": "w_how_do_you_sleep_awerbuck",
+  "title": "How do you sleep?",
+  "creators": [
+    {
+      "name": "Georgia Demertzis",
+      "role": "designer"
+    },
+    {
+      "name": "Diane Awerbuck",
+      "role": "author"
+    },
+    {
+      "name": "Alex Latimer",
+      "role": "illustrator"
+    }
+  ],
+  "first_publication_year": 2022,
+  "original_language": "en",
+  "external_ids": {
+    "bookdash": "how-do-you-sleep",
+    "isbn": "978-1-77632-444-6"
+  },
+  "classification": {
+    "age_band": "3-4",
+    "age_band_basis": "analyst",
+    "story_types": [
+      "bedtime",
+      "animals",
+      "nature",
+      "concept"
+    ],
+    "structures": [
+      "repeated-pattern",
+      "circular"
+    ],
+    "tones": [
+      "calm",
+      "warm",
+      "comforting",
+      "funny"
+    ],
+    "visual_style": [
+      "illustration+short-text"
+    ],
+    "age_band_confidence": "LOW",
+    "age_band_note": "Book Dash publishes no per-book band; placed by the analyst from text metrics (114 words, one repeated question, answers of 3-9 words) and content (a concept list ending in sleep)."
+  },
+  "protagonist": {
+    "kind": "child",
+    "gender": "unspecified"
+  },
+  "evidence": {
+    "popularity": [],
+    "quality": [],
+    "adult_interpretation": []
+  },
+  "content_flags": [],
+  "age_suitability": {
+    "magicpaper": "suitable",
+    "notes": "A calm list book about how animals sleep that ends on the child asleep. No flags. Peak is the octopus dream at research intensity 3 of 5 (about 2 on the engine's 0-3 scale); the last page is 0. As text only, the frame and ending lose their picture half (m005): the child's wakefulness at the window and the answer (already asleep) would need a short spoken line."
+  },
+  "editions": [
+    "e_bookdash_how_do_you_sleep"
+  ],
+  "rejected": null,
+  "created_at": "2026-12-08T02:05:49Z"
+}

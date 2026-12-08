@@ -1,0 +1,50 @@
+{
+  "edition_id": "e_bookdash_my_special_blankie",
+  "source_id": "s_bookdash_my_special_blankie",
+  "title": "My Special Blankie",
+  "language": "en",
+  "is_translation": false,
+  "format": "web",
+  "page_boundary_source": "publisher_layout",
+  "text_origin": "analyst_transcription",
+  "skipped_pages": [
+    {
+      "file_page": 1,
+      "reason": "cover"
+    },
+    {
+      "file_page": 2,
+      "reason": "title page, this book belongs to"
+    },
+    {
+      "file_page": 3,
+      "reason": "endpaper pattern"
+    },
+    {
+      "file_page": 4,
+      "reason": "Book Dash credits and licence page with title vignette"
+    },
+    {
+      "file_page": 17,
+      "reason": "endpaper pattern"
+    },
+    {
+      "file_page": 18,
+      "reason": "back cover vignette"
+    }
+  ],
+  "publication_year": 2019,
+  "publication_year_basis": "web_upload_year",
+  "external_ids": {
+    "bookdash": "my-special-blankie",
+    "isbn": "978-1-928497-31-8"
+  },
+  "images": {
+    "adapter": "bookdash",
+    "directory": "images/e_bookdash_my_special_blankie"
+  },
+  "work_id": "w_my_special_blankie_fagan",
+  "pages_count": 12,
+  "content_sha256": "6c169275224d9a482795cf8d50250475dd6786350374adaef65b1d73cd53710e",
+  "cache_file": "raw/e_bookdash_my_special_blankie.pages.txt"
+}
