@@ -1,3 +1,11 @@
+### 2026-12-03 · claude/project-thread-twmm4y · Denetim düzeltmeleri (PR #31)
+
+- Deneme bitmeden hatırlatma: deneme sürerken bitişten 2 gün önce 19.00'da yerel bildirim (`MPTrialReminder`); izin satın almanın hemen ardından istenir, iptalde silinir.
+- Release beyanları: `UIBackgroundModes` içinden `audio` ve manifestten `AudioData` çıktı (sesli özellikler kapalı); geçersiz bildirim izin anahtarı silindi, `armv7` yerine `arm64`.
+- Ekran yönü: uygulama dikey, yalnızca okuyucu yatay da olur (`MPOrientationLock`).
+- Boyut: 16 kullanılmayan görsel seti silindi, v4 portreler 1024 px; asset kataloğu 94 MB'tan 68 MB'a.
+- Test: `TrialReminderTests` CI'da geçti; HeroCard snapshot referansı CI koşucusunda yeniden kaydedildi. Telefonda denenmedi.
+
 ### 2026-12-03 · main@338a4871 · Açık işler main'e birleşti, iPhone'a kuruldu
 
 - Birleşenler: origin/main (#26, #27), #28 gizlilik beyanı, #16'nın son commit'i (YAYIN.md iPad/Kids kararı), #23'ün son main birleşmesi, #29 ana sayfa dört saat sahnesi. #14, #15, #17-#22 zaten yerel main'deydi (1 Aralık birleşimleri), şimdi origin'e de gidiyor.

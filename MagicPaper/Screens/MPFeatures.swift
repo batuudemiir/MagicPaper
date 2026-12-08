@@ -14,6 +14,12 @@ enum MPFeatures {
     /// anlatıcısıyla okuyor ve ses robot gibi; stüdyo seslendirmesi gelene
     /// kadar giriş noktaları gizli. Kod duruyor: sesler hazır olunca
     /// `sleepModeVoiceReady` açılır, imzalı akış (`MPRemoteFlags`) yine kapatabilir.
+    ///
+    /// 3 Aralık 2026: sesli özelliklerin hepsi Release'te kapalı olduğu için
+    /// `Info.plist` `UIBackgroundModes` içinden `audio`, gizlilik manifestinden
+    /// `NSPrivacyCollectedDataTypeAudioData` çıkarıldı (App Review 2.5.4: gerekçesiz
+    /// arka plan sesi). Uyku modu, cihaz anlatıcısı ya da "Kendi sesin" açılırken
+    /// ikisi de geri eklenir; App Store Connect'teki gizlilik etiketi de.
     static let sleepModeVoiceReady = false
 
     /// Cihazın anlatıcısıyla sesli okuma (okuyucuda "Sesli oku", kapakta
