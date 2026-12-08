@@ -115,6 +115,32 @@ final class LibraryShelf {
         }
     }
 
+    /// Saves one story whose fields changed in place (reading progress, the
+    /// moment a book was opened). After cutover only that story is encoded
+    /// and written; the rest of the shelf is not touched. Before cutover the
+    /// blob is one value, so the whole shelf is written as `save` would.
+    ///
+    /// Not for adding or removing a book: `save` and `deleteStories` own
+    /// those, because only they compare the shelf with `knownIDs`.
+    func saveChanged(_ story: Story, alongside stories: [Story]) {
+        lastWrittenStoryIDs = []
+        switch mode {
+        case .legacy:
+            saveLegacy(stories)
+        case .disk:
+            guard let store = migration?.store,
+                  knownIDs.contains(story.id),
+                  !protectedIDs.contains(story.id) else { return }
+            do {
+                if try store.writeStory(story) { lastWrittenStoryIDs = [story.id] }
+            } catch {
+                logger.error("🛑 Masal dosyası yazılamadı: \(story.id.uuidString, privacy: .public)")
+            }
+        case .readOnly:
+            noteReadOnlySave()
+        }
+    }
+
     /// Forces a lazy write down, for the moment just before the process may
     /// die (reading progress). A file write is already on disk when it
     /// returns; only the legacy blob needs this.

@@ -410,6 +410,42 @@ final class LibraryCutoverTests: XCTestCase {
         XCTAssertEqual(try makeStore().readStory(id: stories[0].id)?.lastReadPage, 2)
     }
 
+    /// A page turn encodes and writes only the book being read. An in-memory
+    /// change to another book is not swept along with it: before 8 December
+    /// 2026 every page turn re-encoded the whole shelf on the main thread.
+    func testAPageTurnTouchesOnlyTheBookBeingRead() throws {
+        let stories = [story("Bir"), story("İki")]
+        try cutOver(stories)
+        let shelf = LibraryShelf(defaults: defaults, migration: try launch())
+        let manager = StoryGenerationManager(library: shelf, notifications: NotificationCenter())
+        let other = try XCTUnwrap(manager.stories.firstIndex { $0.id == stories[1].id })
+        manager.stories[other].title = "Kaydedilmemiş"
+
+        manager.updateLastReadPage(storyId: stories[0].id, page: 2)
+        XCTAssertEqual(shelf.lastWrittenStoryIDs, [stories[0].id])
+        XCTAssertEqual(try makeStore().readStory(id: stories[1].id)?.title, "İki")
+
+        manager.markOpened(storyId: stories[0].id)
+        XCTAssertEqual(shelf.lastWrittenStoryIDs, [stories[0].id])
+        XCTAssertEqual(try makeStore().readStory(id: stories[1].id)?.title, "İki")
+        XCTAssertEqual(try makeStore().readStory(id: stories[0].id)?.lastReadPage, 2)
+    }
+
+    /// Before cutover the blob is one value: progress still lands in it.
+    func testAPageTurnBeforeCutoverStillWritesTheBlob() throws {
+        let stories = [story("Bir"), story("İki")]
+        try seedLegacy(stories: stories, favorites: [])
+        let shelf = LibraryShelf(defaults: defaults, migration: nil)
+        XCTAssertEqual(shelf.mode, .legacy)
+        let manager = StoryGenerationManager(library: shelf, notifications: NotificationCenter())
+
+        manager.updateLastReadPage(storyId: stories[0].id, page: 2)
+
+        let blob = try XCTUnwrap(legacyBlob)
+        let saved = try JSONDecoder().decode([Story].self, from: blob)
+        XCTAssertEqual(saved.first { $0.id == stories[0].id }?.lastReadPage, 2)
+    }
+
     // MARK: - Damaged files
 
     func testADamagedFileIsSetAsideAndTheRestOfTheShelfOpens() throws {
