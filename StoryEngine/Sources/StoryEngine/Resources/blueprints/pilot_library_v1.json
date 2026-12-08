@@ -12074,6 +12074,9 @@
           }
         },
         "forbids": {
+          "discovery": [
+            "isAudible"
+          ],
           "companion": [
             "canCarry"
           ],
@@ -12268,6 +12271,9 @@
           }
         },
         "forbids": {
+          "discovery": [
+            "isAudible"
+          ],
           "companion": [
             "canCarry"
           ],
@@ -12773,6 +12779,9 @@
           }
         },
         "forbids": {
+          "discovery": [
+            "isAudible"
+          ],
           "companion": [
             "canCarry"
           ],
@@ -13172,6 +13181,9 @@
           }
         },
         "forbids": {
+          "discovery": [
+            "isAudible"
+          ],
           "companion": [
             "canCarry"
           ],
