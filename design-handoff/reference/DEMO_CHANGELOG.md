@@ -1,3 +1,11 @@
+### 2026-12-09 · claude/motor-faz1-uyku-1796741797 · Masal motoru Faz 1: uyku içeriği
+
+- Uyku masalları için 4 yeni oda (Yıldız Tavanlı, Çatı Katındaki, Ranzalı, Sarı Lambalı) ve 6 yeni ses (hıçkırık, esneme, iç çekiş, mırıltı, tıkırtı, mızıldanma). Her odanın dört bantta kendi açılış ve kapanış satırları (64 satır).
+- 3-4, 5-6 ve 7-8 bantlarında uyku masalının ortadaki yedi sahnesine dörder yeni satır (84 satır, sahne başına 4 → 8). Uyku başlıklarına sesin kapak adıyla kalıplar.
+- Uyku serisinin "kalma" bölümleri sesi keşif olarak almıyor (pencerede bulunan küçük şeyi anlatıyorlar).
+- Masal ailem fixture'ı yeni içerikle yenilendi; motor-denetimi iş akışına seçili testleri koşan hızlı tur eklendi.
+- Test: StoryEngine CI'da (macOS). Telefonda denenmedi.
+
 ### 2026-12-03 · claude/project-thread-twmm4y · Denetim düzeltmeleri (PR #31)
 
 - Deneme bitmeden hatırlatma: deneme sürerken bitişten 2 gün önce 19.00'da yerel bildirim (`MPTrialReminder`); izin satın almanın hemen ardından istenir, iptalde silinir.
