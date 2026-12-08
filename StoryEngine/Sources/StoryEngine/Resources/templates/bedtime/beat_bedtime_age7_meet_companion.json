@@ -82,6 +82,111 @@
       "castRoles": [
         "needsCare"
       ]
+    },
+    {
+      "id": "bt7_mc_f1_01",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": [
+            "greeting"
+          ]
+        }
+      ],
+      "visualReview": "auto",
+      "text": "Pencerenin pervazında {{companion.name}} adında küçük bir {{companion.type}} oturuyordu. Bir sağa döndü, bir sola. \"Herkes uyudu,\" dedi esneyerek, \"ama benim uykum yolda bir yerde kaldı.\"",
+      "requiredSlots": [
+        "companion.name",
+        "companion.type"
+      ],
+      "lengthClass": "solo",
+      "move": "bt7_mc_f1_01",
+      "settingTraits": [
+        "isRestingPlace"
+      ],
+      "castRoles": [
+        "needsCare"
+      ]
+    },
+    {
+      "id": "bt7_mc_f1_02",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": [
+            "greeting"
+          ]
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} perdenin kenarından baktı. Ay ışığında {{companion.name}} adında minik bir {{companion.type}} vardı. Gözlerini sımsıkı kapatmış ama kaşlarını çatmıştı. \"Uyumaya çalışıyorum,\" dedi, \"ama çalıştıkça kaçıyor.\"",
+      "requiredSlots": [
+        "child.name",
+        "companion.name",
+        "companion.type"
+      ],
+      "lengthClass": "solo",
+      "move": "bt7_mc_f1_02",
+      "settingTraits": [
+        "isRestingPlace"
+      ],
+      "castRoles": [
+        "needsCare"
+      ]
+    },
+    {
+      "id": "bt7_mc_f1_03",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": [
+            "greeting"
+          ]
+        }
+      ],
+      "visualReview": "auto",
+      "text": "Ses, pencerenin önündeki {{companion.name}}'dan geliyordu. Küçük bir {{companion.type}} olan {{companion.name}}, yorgun yorgun esnedi. \"Bütün gün koşturdum,\" dedi. \"Şimdi bacaklarım uyudu ama kafam hâlâ koşuyor.\"",
+      "requiredSlots": [
+        "companion.name",
+        "companion.type"
+      ],
+      "lengthClass": "solo",
+      "move": "bt7_mc_f1_03",
+      "settingTraits": [
+        "isRestingPlace"
+      ],
+      "castRoles": [
+        "needsCare"
+      ]
+    },
+    {
+      "id": "bt7_mc_f1_04",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": [
+            "greeting"
+          ]
+        }
+      ],
+      "visualReview": "auto",
+      "text": "Pencerenin önünde, ay ışığının tam ortasında {{companion.name}} adında küçük bir {{companion.type}} duruyordu. \"Uyku nasıl çağrılır, biliyor musun?\" diye sordu. \"Ben her şeyi denedim, hiçbiri işe yaramadı.\"",
+      "requiredSlots": [
+        "companion.name",
+        "companion.type"
+      ],
+      "lengthClass": "solo",
+      "move": "bt7_mc_f1_04",
+      "settingTraits": [
+        "isRestingPlace"
+      ],
+      "castRoles": [
+        "needsCare"
+      ]
     }
   ]
 }

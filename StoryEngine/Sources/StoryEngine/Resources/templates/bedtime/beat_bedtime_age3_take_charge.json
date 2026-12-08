@@ -56,6 +56,54 @@
       "settingTraits": [
         "isRestingPlace"
       ]
+    },
+    {
+      "id": "bt3_tc_f1_01",
+      "text": "{{child.name}} yorganından bir köşe ayırdı. \"Gel,\" dedi usulca. \"Seni uyutacağım.\"",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "solo",
+      "move": "bt3_tc_f1_01",
+      "settingTraits": [
+        "isRestingPlace"
+      ]
+    },
+    {
+      "id": "bt3_tc_f1_02",
+      "text": "\"Ben buradayım,\" dedi {{child.name}}. Her akşam ona da böyle denirdi. Şimdi sıra ondaydı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "solo",
+      "move": "bt3_tc_f1_02",
+      "settingTraits": [
+        "isRestingPlace"
+      ]
+    },
+    {
+      "id": "bt3_tc_f1_03",
+      "text": "{{child.name}} pencereye yürüdü, yavaş yavaş. \"Uyku gelecek,\" dedi. \"Birlikte bekleyelim.\"",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "solo",
+      "move": "bt3_tc_f1_03",
+      "settingTraits": [
+        "isRestingPlace"
+      ]
+    },
+    {
+      "id": "bt3_tc_f1_04",
+      "text": "{{child.name}} gülümsedi. Uyutmayı biliyordu! Işık kısılır, ses alçalır, biri yanında beklerdi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "solo",
+      "move": "bt3_tc_f1_04",
+      "settingTraits": [
+        "isRestingPlace"
+      ]
     }
   ]
 }

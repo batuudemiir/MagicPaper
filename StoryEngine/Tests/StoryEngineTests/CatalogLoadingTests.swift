@@ -188,7 +188,9 @@ final class CatalogBundleTests: XCTestCase {
         // 2227 → 2235: ay ışığı ve bakım satırları.
         // 2235 → 2299 (uyku odaları, Faz 1, 8 Aralık 2026): dört yeni odanın
         // dört bantta ikişer açılış ve kapanış satırı, 64 satır.
-        XCTAssertEqual(catalog.recordCounts["variants"], 2299)
+        // 2299 → 2383 (uyku orta sayfaları, Faz 1): 3-4, 5-6 ve 7-8
+        // bantlarında yedi beat'e dörder yeni satır (4 → 8), 84 satır.
+        XCTAssertEqual(catalog.recordCounts["variants"], 2383)
     }
 
     /// Yay sekiz sayfa DEĞİL, bandının sayfa sayısı kadar.

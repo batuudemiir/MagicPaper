@@ -59,6 +59,57 @@
       "settingTraits": [
         "isRestingPlace"
       ]
+    },
+    {
+      "id": "bt7_tc_f1_01",
+      "text": "{{child.name}} doğruldu ve aklında bir liste yaptı: yumuşak bir ses, sıcak bir köşe, biraz da sabır. Hepsi bu odada vardı. \"Gel,\" dedi {{companion.name}}'a. \"Birlikte deneyelim.\"",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "solo",
+      "move": "bt7_tc_f1_01",
+      "settingTraits": [
+        "isRestingPlace"
+      ]
+    },
+    {
+      "id": "bt7_tc_f1_02",
+      "text": "\"Sana bir sır vereyim,\" diye fısıldadı {{child.name}}. \"Uyku, onu kovalayınca kaçar. Ama rahatça uzanıp beklersen kendisi gelir.\" {{companion.name}} buna şaşırdı, ama denemeye hazırdı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "solo",
+      "move": "bt7_tc_f1_02",
+      "settingTraits": [
+        "isRestingPlace"
+      ]
+    },
+    {
+      "id": "bt7_tc_f1_03",
+      "text": "{{child.name}} yorganının bir köşesini ayırıp pencerenin önüne serdi. \"Bu gece seni ben uyutacağım,\" dedi. Bunu söylerken kendini biraz büyümüş, biraz da önemli bir işe başlamış gibi hissetti.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "solo",
+      "move": "bt7_tc_f1_03",
+      "settingTraits": [
+        "isRestingPlace"
+      ]
+    },
+    {
+      "id": "bt7_tc_f1_04",
+      "text": "{{child.name}} her akşam duyduğu sözleri hatırladı: \"Gözlerini kapat, derin nefes al, ben buradayım.\" Bu sözlerin ne kadar işe yaradığını biliyordu. Şimdi onları {{companion.name}}'a söyleme sırası ondaydı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "solo",
+      "move": "bt7_tc_f1_04",
+      "settingTraits": [
+        "isRestingPlace"
+      ]
     }
   ]
 }

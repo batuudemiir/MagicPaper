@@ -100,6 +100,90 @@
       "requiredSlots": [],
       "move": "tp_bp7_tp_01",
       "lengthClass": "paired"
+    },
+    {
+      "id": "bt7_pw_f1_01",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} pencerenin önündeki minderde bekledi. Konuşmadı, kıpırdamadı, sadece yavaş yavaş nefes aldı. Bir süre sonra {{companion.name}}'ın nefesi de onunkine uydu ve aynı yavaşlıkta inip kalkmaya başladı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "solo",
+      "move": "bt7_pw_f1_01",
+      "settingTraits": [
+        "isRestingPlace"
+      ]
+    },
+    {
+      "id": "bt7_pw_f1_02",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "Duvardaki saat tik tak ediyordu. {{child.name}} saatle birlikte usulca saydı: bir, iki, üç, dört. Her sayı bir öncekinden biraz daha yavaştı. {{companion.name}}'ın göz kapakları yavaş yavaş ağırlaştı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "solo",
+      "move": "bt7_pw_f1_02",
+      "settingTraits": [
+        "isRestingPlace"
+      ]
+    },
+    {
+      "id": "bt7_pw_f1_03",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "Uyumak bir tohumun büyümesi gibiydi, diye düşündü {{child.name}}. Başında durup bakarsan büyümezdi; beklersen kendi kendine büyürdü. O yüzden sessizce bekledi. {{companion.name}}'ın nefesi derinleşti.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "solo",
+      "move": "bt7_pw_f1_03",
+      "settingTraits": [
+        "isRestingPlace"
+      ]
+    },
+    {
+      "id": "bt7_pw_f1_04",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} perdenin ay ışığındaki dalgalanmasını izledi. Perde bir gitti, bir geldi, tıpkı yavaş bir nefes gibi. {{companion.name}} onunla birlikte izliyordu. Her dalgada biraz daha sakinleşti.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "solo",
+      "move": "bt7_pw_f1_04",
+      "settingTraits": [
+        "isRestingPlace"
+      ]
     }
   ]
 }

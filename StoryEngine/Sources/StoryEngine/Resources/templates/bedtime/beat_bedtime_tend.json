@@ -131,6 +131,90 @@
       "afterBeat": [
         "examine"
       ]
+    },
+    {
+      "id": "bt_td_05",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} {{companion.name}}'a nefes oyunu öğretti: burnundan bir çiçek kokla, ağzından bir mum üfle. {{companion.name}} mumu öyle güçlü üfledi ki perde bile kıpırdadı. İkisi de kıkırdadı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "solo",
+      "move": "bt_td_05",
+      "settingTraits": [
+        "isRestingPlace"
+      ]
+    },
+    {
+      "id": "bt_td_06",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} parmağıyla camın buğusuna küçük bir ay çizdi. {{companion.name}} yanına minicik bir yıldız ekledi, ama yıldız biraz yamuk oldu. Bu yamuk yıldıza ikisi de çok güldü.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "solo",
+      "move": "bt_td_06",
+      "settingTraits": [
+        "isRestingPlace"
+      ]
+    },
+    {
+      "id": "bt_td_07",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} usulca bir uyku tekerlemesi söyledi. \"Yastık yumuşak, yorgan sıcak, gözler ağır, uyku yakın.\" {{companion.name}} tekerlemeyi tekrarlamak istedi ama yarısında esneyiverdi.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "solo",
+      "move": "bt_td_07",
+      "settingTraits": [
+        "isRestingPlace"
+      ]
+    },
+    {
+      "id": "bt_td_08",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} {{companion.name}}'ın başını tüy kadar hafif bir dokunuşla okşadı. {{companion.name}} önce şaşırdı, sonra gözlerini kırpıştırdı ve tatlı bir mırıltı çıkardı. Bu hiç beklenmedik bir teşekkürdü.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "solo",
+      "move": "bt_td_08",
+      "settingTraits": [
+        "isRestingPlace"
+      ]
     }
   ]
 }
