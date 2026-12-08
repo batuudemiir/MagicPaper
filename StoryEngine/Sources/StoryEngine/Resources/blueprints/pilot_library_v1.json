@@ -237,7 +237,8 @@
       "description": "Tavanına parlayan küçük yıldızlar yapıştırılmış, penceresi sokağa bakan bir çocuk odası. Uyku öncesi masalların başladığı ve bittiği yer.",
       "tags": [
         "home",
-        "bedroom"
+        "bedroom",
+        "star_ceiling"
       ],
       "traits": [
         "isRestingPlace"
@@ -260,7 +261,8 @@
       "description": "Eğik tavanlı, yuvarlak penceresi ağaçlara bakan küçük bir çatı odası. Uyku öncesi masalların başladığı ve bittiği yer.",
       "tags": [
         "home",
-        "bedroom"
+        "bedroom",
+        "attic"
       ],
       "traits": [
         "isRestingPlace"
@@ -283,7 +285,8 @@
       "description": "İki katlı ranzası, kalın perdeleri ve geniş bir penceresi olan bir çocuk odası. Uyku öncesi masalların başladığı ve bittiği yer.",
       "tags": [
         "home",
-        "bedroom"
+        "bedroom",
+        "bunk"
       ],
       "traits": [
         "isRestingPlace"
@@ -306,7 +309,8 @@
       "description": "Başucunda sarı ışıklı küçük bir lamba, pencerenin önünde bir minder olan sıcacık bir oda. Uyku öncesi masalların başladığı ve bittiği yer.",
       "tags": [
         "home",
-        "bedroom"
+        "bedroom",
+        "yellow_lamp"
       ],
       "traits": [
         "isRestingPlace"
