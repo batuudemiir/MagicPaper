@@ -233,7 +233,7 @@ Bu dosya, MagicPaper Kids demo canvas'ının hafızası. Kaynak koddaki CLAUDE.m
 - 0.5: uygulama son 12 yerine bütün kütüphanenin başlıklarını motora veriyor (`titleMemory = 1_000`). Okuma dizilerinde tekrar başlık 720 → 186 (180 masallık 16 dizi).
 - 0.6: çeşitlilik ölçümü 5 yerine 12 kesitte; `motor-denetimi` iş akışı ölçümü günlüğe yazıyor.
 - Bilerek değişmeyen: uyku ve macera içeriği (Faz 1-2, Batuhan'ın kararını bekliyor), içerik kopyasının tekleştirilmesi (Faz 4).
-- Test: ilk commit'te (a074f61) motor paketi 1.243 vakadan 1.242 yeşil; kırmızı olan yeni tekrar testiydi ("Ay Pencereli Oda sessizdi" iki ayrı satırda), cümle düzeyi karşılaştırmayla düzeltildi. Uygulama CI'ı yeşil. Düzeltmeli commit'in sonucu PR #34'te. Telefonda bakılmadı.
+- Test: ilk commit'te (a074f61) motor paketi 1.243 vakadan 1.242 yeşil; kırmızı olan yeni tekrar testiydi ("Ay Pencereli Oda sessizdi" iki ayrı satırda), cümle düzeyi karşılaştırmayla düzeltildi. Düzeltmeli commit'te (9c2d009) motor paketi 1.243/1.243 yeşil, deneyde masal içi aynı cümle 24/2.400 → 0, uygulama CI'ı (Build and Test) yeşil. Taban kaydı `Content/variation_baseline.json`'ın 8. kaydı (CI ölçümü). Telefonda bakılmadı.
 - Dosyalar: `TurkishGrammar.swift`, `OfflineStoryComposer.swift`, `P56Personalization.swift`, `shared_content_library_v2.json`, `StoryGenerationManager.swift`, `EngineAuditFixTests.swift`, `EngineAuditExperimentTests.swift`, `VariationBaselineTests.swift`, `StoryContextBuilderTests.swift`, `motor-denetimi.yml`.
 
 ### 2026-12-02 · claude/project-thread-ap8dos · Kitap sayfası kimliği
