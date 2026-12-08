@@ -3651,7 +3651,8 @@
         "{{companion.name}}'ın Ninnisi",
         "{{setting.name}}'nda Sessizlik",
         "Uykulu {{companion.name}}",
-        "{{child.name}} ile {{companion.name}}"
+        "{{child.name}} ile {{companion.name}}",
+        "Pencerede {{discovery.title}}"
       ],
       "pages": [
         {
@@ -3749,7 +3750,8 @@
         "{{companion.name}}'ın Ninnisi",
         "Uykulu {{companion.name}}",
         "{{setting.name}}'nda Sessizlik",
-        "{{child.name}} ile {{companion.name}}"
+        "{{child.name}} ile {{companion.name}}",
+        "Pencerede {{discovery.title}}"
       ],
       "pages": [
         {
@@ -3836,7 +3838,9 @@
         "Pencereden Gelen Ses",
         "{{companion.name}} ile Ay Işığı",
         "Gece Yürüyüşü",
-        "{{child.name}} ile {{companion.name}}"
+        "{{child.name}} ile {{companion.name}}",
+        "Pencerede {{discovery.title}}",
+        "{{discovery.title}} ve {{companion.name}}"
       ],
       "pages": [
         {
@@ -3934,7 +3938,9 @@
         "{{companion.name}}'ın Uyku Yeri",
         "Herkesin Bir Yuvası Var",
         "{{companion.name}}'a İyi Geceler",
-        "{{child.name}} ile {{companion.name}}"
+        "{{child.name}} ile {{companion.name}}",
+        "Pencerede {{discovery.title}}",
+        "{{discovery.title}} ve {{companion.name}}"
       ],
       "pages": [
         {
@@ -4031,7 +4037,9 @@
         "{{companion.name}}'ın Minik Yeri",
         "{{companion.name}}'a İyi Geceler",
         "Herkesin Bir Yuvası Var",
-        "{{child.name}} ile {{companion.name}}"
+        "{{child.name}} ile {{companion.name}}",
+        "Pencerede {{discovery.title}}",
+        "{{companion.name}} ve {{discovery.title}}"
       ],
       "pages": [
         {
@@ -4934,7 +4942,8 @@
         "{{companion.name}} İçin Bir Ninni",
         "{{setting.name}}'nda Bir Gece",
         "Uykusu Kaçan {{companion.name}}",
-        "{{child.name}} Nöbette"
+        "{{child.name}} Nöbette",
+        "Pencerede {{discovery.title}}"
       ],
       "pages": [
         {
@@ -5032,7 +5041,8 @@
         "Herkesin Bir Yuvası Var",
         "{{companion.name}}'a İyi Geceler",
         "Pencere Kenarındaki Yuva",
-        "{{child.name}} ile {{companion.name}}"
+        "{{child.name}} ile {{companion.name}}",
+        "Pencerede {{discovery.title}}"
       ],
       "pages": [
         {
@@ -5130,7 +5140,8 @@
         "{{companion.name}} İçin Bir Ninni",
         "{{setting.name}}'nda Bir Gece",
         "Uykusu Kaçan {{companion.name}}",
-        "{{child.name}} Nöbette"
+        "{{child.name}} Nöbette",
+        "Pencerede {{discovery.title}}"
       ],
       "pages": [
         {
@@ -5240,7 +5251,8 @@
         "Herkesin Bir Yuvası Var",
         "{{companion.name}}'a İyi Geceler",
         "Pencere Kenarındaki Yuva",
-        "{{child.name}} ile {{companion.name}}"
+        "{{child.name}} ile {{companion.name}}",
+        "Pencerede {{discovery.title}}"
       ],
       "pages": [
         {
@@ -7580,7 +7592,8 @@
         "Tik Tak, Fış Fış",
         "{{companion.name}} Dinliyor",
         "{{setting.name}}'nda Sesler",
-        "{{child.name}} ile Sesler"
+        "{{child.name}} ile Sesler",
+        "Pencerede {{discovery.title}}"
       ],
       "pages": [
         {
@@ -7669,7 +7682,8 @@
         "Bir, İki, Uyku",
         "{{companion.name}} ile Bugün",
         "Güzel Bir Gündü",
-        "{{child.name}} Günü Sayıyor"
+        "{{child.name}} Günü Sayıyor",
+        "Pencerede {{discovery.title}}"
       ],
       "pages": [
         {
@@ -7758,7 +7772,9 @@
         "Ay Işığında Şekiller",
         "Penceredeki Ay",
         "{{companion.name}} Ay Işığında",
-        "Ayın Aydınlattığı Oda"
+        "Ayın Aydınlattığı Oda",
+        "Pencerede {{discovery.title}}",
+        "Gece Duyulan {{discovery.title}}"
       ],
       "pages": [
         {
@@ -7847,7 +7863,8 @@
         "Tik Tak, Fış Fış",
         "{{companion.name}} ile Dinlemek",
         "{{setting.name}}'nda Sesler",
-        "{{child.name}} Kulak Veriyor"
+        "{{child.name}} Kulak Veriyor",
+        "Pencerede {{discovery.title}}"
       ],
       "pages": [
         {
@@ -7946,7 +7963,8 @@
         "Sesleri Tanımak",
         "{{companion.name}} ile Dinlemek",
         "{{setting.name}}'nda Gece Sesleri",
-        "{{child.name}} Kulak Veriyor"
+        "{{child.name}} Kulak Veriyor",
+        "Pencerede {{discovery.title}}"
       ],
       "pages": [
         {
@@ -8045,7 +8063,8 @@
         "Sondan Başa Bir Gün",
         "{{companion.name}} ile Üç Güzel Şey",
         "{{setting.name}}'nda Gün Biterken",
-        "{{child.name}} Günü Sayıyor"
+        "{{child.name}} Günü Sayıyor",
+        "Pencerede {{discovery.title}}"
       ],
       "pages": [
         {
@@ -8144,7 +8163,8 @@
         "Pencerede Bir Söz",
         "{{companion.name}} Uyurken",
         "{{setting.name}}'nda Ay Işığı",
-        "{{child.name}} ve Ay"
+        "{{child.name}} ve Ay",
+        "Pencerede {{discovery.title}}"
       ],
       "pages": [
         {
@@ -8254,7 +8274,8 @@
         "Sondan Başa Bir Gün",
         "{{companion.name}} ile Bir Gece",
         "{{setting.name}}'nda Gün Biterken",
-        "{{child.name}} Günü Sayıyor"
+        "{{child.name}} Günü Sayıyor",
+        "Pencerede {{discovery.title}}"
       ],
       "pages": [
         {
