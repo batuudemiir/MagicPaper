@@ -1,0 +1,69 @@
+name: Motor denetimi
+
+# StoryEngine paketini simülatörsüz, doğrudan macOS'ta koşar (3 Aralık 2026).
+#
+# 1. Tam `swift test`: kaç test, hangisi kırmızı, en yavaş 25 test.
+# 2. Denetim deneyi (`EngineAuditExperimentTests`, MP_AUDIT_OUT): 2.400 masal
+#    korpusu, okuma dizileri, 40 ad; özet günlüğe yazılır, ham döküm de
+#    günlükte gzip+base64 olarak durur (artifact indirmesi bu ortamdan
+#    erişilemiyor).
+#
+# Yalnızca `motor-denetimi` geçen commit mesajlarında ya da elle tetiklenir;
+# macOS dakikası pahalı.
+
+on:
+  push:
+    branches-ignore: [ main ]
+  workflow_dispatch:
+
+jobs:
+  deney:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, 'motor-denetimi')
+    runs-on: macos-latest
+    timeout-minutes: 60
+    steps:
+    - uses: actions/checkout@v4
+    - name: Setup Xcode
+      uses: maxim-lobanov/setup-xcode@v1
+      with:
+        xcode-version: latest-stable
+    - name: Denetim deneyi
+      working-directory: StoryEngine
+      run: |
+        sysctl -n hw.model hw.ncpu hw.memsize
+        START=$(date +%s)
+        MP_AUDIT_OUT="$RUNNER_TEMP/denetim.json" swift test --filter EngineAuditExperimentTests 2>&1 | tail -30
+        END=$(date +%s)
+        echo "=== DENEY sure=$((END-START))s ==="
+        ls -la "$RUNNER_TEMP/denetim.json"
+        python3 ../Tools/motor_denetimi_ozet.py audit "$RUNNER_TEMP/denetim.json"
+        echo "=== HAM DOKUM BASLA ==="
+        gzip -9 -c "$RUNNER_TEMP/denetim.json" | base64 | fold -w 4000
+        echo "=== HAM DOKUM BITTI ==="
+
+  tam-test:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, 'motor-denetimi')
+    runs-on: macos-latest
+    timeout-minutes: 150
+    steps:
+    - uses: actions/checkout@v4
+    - name: Setup Xcode
+      uses: maxim-lobanov/setup-xcode@v1
+      with:
+        xcode-version: latest-stable
+    - name: Tam paket testi (paralel)
+      working-directory: StoryEngine
+      run: |
+        set +e
+        swift --version
+        sysctl -n hw.model hw.ncpu hw.memsize
+        START=$(date +%s)
+        swift test --parallel --xunit-output "$RUNNER_TEMP/xunit.xml" > "$RUNNER_TEMP/swift-test.log" 2>&1
+        CODE=$?
+        END=$(date +%s)
+        echo "::group::swift test son 300 satır"
+        tail -300 "$RUNNER_TEMP/swift-test.log"
+        echo "::endgroup::"
+        echo "=== OZET exit=$CODE sure=$((END-START))s ==="
+        python3 ../Tools/motor_denetimi_ozet.py xunit "$RUNNER_TEMP/xunit.xml" "$RUNNER_TEMP/swift-test.log"
+        exit 0
