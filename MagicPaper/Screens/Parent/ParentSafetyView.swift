@@ -78,6 +78,21 @@ struct ParentSafetyView: View {
                         .fixedSize(horizontal: false, vertical: true)
                 }
                 .padding(.horizontal, MPSpacing.xs)
+
+                // 9 Aralık 2026 (Batuhan): Patikadaşlar'da çocuk masal dünyasında
+                // tilkinin burnuna, baykuşun tüyüne dokunuyor. Metin değişmedi;
+                // ebeveyne gerçek hayattaki kuralı hatırlatan not.
+                HStack(alignment: .top, spacing: MPSpacing.sm) {
+                    Image(systemName: "pawprint")
+                        .font(.mp(.footnote))
+                        .foregroundStyle(MPColor.textSecondary)
+                        .accessibilityHidden(true)
+                    Text("Masallarda orman hayvanları çocuğun arkadaşıdır ve ona dokunmasına izin verir. Okuduktan sonra gerçek yabani hayvanlara dokunmadığımızı birlikte konuşabilirsiniz.")
+                        .mpText(.footnote)
+                        .foregroundStyle(MPColor.textSecondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                .padding(.horizontal, MPSpacing.xs)
             }
             .padding(.horizontal, MPSpacing.screenH)
             .padding(.top, MPSpacing.lg)
