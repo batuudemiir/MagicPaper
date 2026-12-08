@@ -105,16 +105,13 @@ struct ContentView: View {
             }
             // The reading ledger belongs to the child (MPStreak): open the active
             // child's, and switch when the parent switches profiles.
-            .onChange(of: profileManager.currentProfile?.safety) { _, _ in
-                OfflineStoryService.shared.currentSafety = profileManager.currentProfile?.effectiveSafety
-            }
             .onChange(of: profileManager.currentProfile?.id, initial: true) { previous, id in
                 // Yalnızca çocuk gerçekten değişince: ilk çağrıda (initial) önceki
                 // çocuk yok. Açılışta itilmiş sayfayı silmesin (24 Kasım 2026: ekran
                 // turunda menü sayfaları bu yüzden ana sayfa olarak çekiliyordu).
                 if previous != id { app.router.closePagesOfPreviousChild() }
                 MPStreak.shared.activate(profileID: id)
-            // İçerik güvenliği (FAZ 17) çocuk başına: her sorgu ve masal bunu okur.
+            // İçerik güvenliği: her çocuk en korumacı ayarla okur (`effectiveSafety`).
             OfflineStoryService.shared.currentSafety = profileManager.currentProfile?.effectiveSafety
                 // A series episode whose day has come opens here (FAZ 13); no
                 // notification announces it.

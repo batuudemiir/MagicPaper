@@ -36,8 +36,8 @@ struct UserProfile: Codable, Identifiable {
     /// edit never silently drops a parent's choice; `ChildInterests` decides
     /// what is shown and what reaches the engine.
     var interests: [String]
-    /// İçerik güvenliği (FAZ 17, 31 · Güvenlik): korku seviyesi ve kaçınılan
-    /// konular. `nil` = hiç ayarlanmadı = en korumacı (`effectiveSafety`).
+    /// İçerik güvenliği (FAZ 17). 8 Aralık 2026'dan beri ebeveyn ayarı yok ve
+    /// bu alan okunmaz: eski kayıtlar bozulmasın diye yalnızca taşınır.
     var safety: ContentSafety?
     /// "Kendi okuyor" (14 Kasım 2026): ebeveynin arayüz kademesi seçimi.
     /// `nil` = seçilmedi, kademeyi yaş belirler (`KidLevel`).
@@ -51,8 +51,9 @@ struct UserProfile: Codable, Identifiable {
         }
     }
 
-    /// Motora giden ayar: hiç seçilmediyse en korumacı.
-    var effectiveSafety: ContentSafety { safety ?? .mostProtective }
+    /// Motora giden ayar: her çocuk için en korumacı (8 Aralık 2026, Batuhan).
+    /// Masallar yaşa göre yazılıyor; daha önce kaydedilmiş bir ayar yok sayılır.
+    var effectiveSafety: ContentSafety { .mostProtective }
 
     init(id: UUID = UUID(), name: String = "", age: Int = 6, profileType: ProfileType = .child,
          imageFileName: String? = nil, interests: [String] = []) {
@@ -273,17 +274,6 @@ class ProfileManager: ObservableObject {
         }
         // A count only: which interests a child has is family content.
         Self.log.debug("Interests updated: \(self.profiles[index].interests.count, privacy: .private)")
-    }
-
-    /// Replaces a child's content safety setting (FAZ 17).
-    func setSafety(_ safety: ContentSafety, for profileID: UUID) {
-        guard let index = profiles.firstIndex(where: { $0.id == profileID }) else { return }
-        profiles[index].safety = safety
-        saveProfiles()
-        if currentProfile?.id == profileID {
-            currentProfile = profiles[index]
-        }
-        Self.log.debug("Safety updated: \(safety.level.rawValue, privacy: .public)")
     }
 
     /// "Kendi okuyor": çocuğun arayüz kademesini ebeveyn seçer (`KidLevel`).
