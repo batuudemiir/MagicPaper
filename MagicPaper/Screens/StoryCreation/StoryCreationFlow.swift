@@ -47,10 +47,10 @@ struct StoryCreationFlow: View {
         case topic
         case companion
         /// Okul öncesi "önce arkadaş" yolu (26 Kasım 2026, Batuhan K1-K4;
-        /// kısaltma aynı gün: Kim → Ne yapalım → Kitap oluştur):
+        /// Kim gelsin? → Ne yapalım? → varsa konu):
         /// hangi adımda olduğu `littlePath`'te. Yalnızca beşli bu çocuğa
         /// yazabildiğinde; yoksa okul öncesi akış bugünkü `.mode` sırasında.
-        case little
+        case little, littleTopic
         /// 21 · Masal yazılıyor; masal hazır olunca aynı ekranda "Masalı oku".
         case preparing
         /// Okuyucu akışın *içinde* açılır.
@@ -245,7 +245,7 @@ struct StoryCreationFlow: View {
     /// ekranlarının kendi düzeni var.
     private var freeStoryNote: String? {
         let entitlements = LiveEntitlementService.shared
-        guard !entitlements.snapshot.plan.isPaid else { return nil }
+        guard app.router.isParentMode, !entitlements.snapshot.plan.isPaid else { return nil }
         switch entitlements.evaluate(.unlimitedTextStories) {
         case .allowedUsingTrial(let remaining):
             return "\(remaining) deneme hakkın var. Bu masal 1 hak kullanır."
@@ -259,7 +259,7 @@ struct StoryCreationFlow: View {
 
     private var showsHeader: Bool {
         switch phase {
-        case .child, .mode, .topic, .companion, .little: return true
+        case .child, .mode, .topic, .companion, .little, .littleTopic: return true
         // Açıklama ekranının kendi kapatma düğmesi var; adım noktaları ise
         // yanlış olurdu, çünkü bu bir adım değil, akışın durduğu yer.
         default: return false
@@ -302,8 +302,8 @@ struct StoryCreationFlow: View {
     private var showsBack: Bool {
         switch phase {
         case .topic, .companion: return true
-        // Okul öncesi yol tek sayfa: seçimler yerinde değişir, geri adımı yok.
-        case .little: return false
+        case .little: return littlePath.step == .mode
+        case .littleTopic: return true
         default: return false
         }
     }
@@ -312,7 +312,8 @@ struct StoryCreationFlow: View {
     private var hasTopicStep: Bool { !topicChoices.isEmpty }
 
     private var stepLabels: [String] {
-        phase == .little ? littlePath.labels : StoryCreationSteps.stepLabels(hasTopicStep: hasTopicStep)
+        if phase == .littleTopic { return littlePath.labels + ["Konu"] }
+        return phase == .little ? littlePath.labels : StoryCreationSteps.stepLabels(hasTopicStep: hasTopicStep)
     }
 
     /// Nokta sırası etiket listesinden türetiliyor, elle sayılmıyor: iki yerde
@@ -323,6 +324,7 @@ struct StoryCreationFlow: View {
         case .mode:      return stepLabels.firstIndex(of: "Masal")
         case .topic:     return stepLabels.firstIndex(of: "Konu")
         case .companion: return stepLabels.count - 1
+        case .littleTopic: return 2
         case .little:    return littlePath.stepIndex
         default:         return nil
         }
@@ -332,7 +334,9 @@ struct StoryCreationFlow: View {
         switch phase {
         case .little:
             MPSpeech.shared.stop()
-            dismiss()
+            apply(littlePath.back())
+        case .littleTopic:
+            phase = .little
         case .companion where hasTopicStep && strategy == .direct:
             chosenCompanionID = nil
             chosenTopicID = nil
@@ -392,14 +396,15 @@ struct StoryCreationFlow: View {
                 onChoose: chooseMode,
                 onSurprise: surprise
             )
-        case .topic:
+        case .topic, .littleTopic:
             if let mode = chosenMode {
                 TopicStep(
-                    mode: mode, topics: topicChoices,
+                    mode: mode, topics: phase == .littleTopic ? littleTopics : topicChoices,
+                    showsRagi: phase == .littleTopic,
                     lockedTopicIDs: app.isUnlocked(.premiumWorlds) ? [] : Capability.lockedTopicIDs
                 ) { topicID in
                     chosenTopicID = topicID
-                    phase = .companion
+                    if phase == .littleTopic { begin() } else { phase = .companion }
                 }
             }
         case .companion where level == .little:
@@ -469,7 +474,7 @@ struct StoryCreationFlow: View {
 
     // MARK: - Okul öncesi: önce arkadaş (26 Kasım 2026)
 
-    /// Tek sayfa: seçim yapılınca sıradaki soru altta açılır (`LittleCreationPage`).
+    /// Arkadaş ve mod soruları kendi kaydırma alanlarında açılır.
     private var littleContent: some View {
         LittleCreationPage(
             path: littlePath,
@@ -484,8 +489,7 @@ struct StoryCreationFlow: View {
             authoredBands: authoredBands,
             selectedProfileID: $chosenProfileID,
             onChooseFriend: { apply(littlePath.chooseFriend($0)) },
-            onChooseMode: { apply(littlePath.chooseMode($0)) },
-            onStart: { apply(littlePath.start()) }
+            onChooseMode: { apply(littlePath.chooseMode($0)) }
         )
     }
 
@@ -533,12 +537,19 @@ struct StoryCreationFlow: View {
             MPSpeech.shared.stop()
             chosenMode = mode
             strategy = .direct
-            // Konu sorulmaz: istek beşliye gider, seçilen arkadaş masalda kalır.
             chosenTopicID = nil
             chosenCompanionID = littlePath.companionID
             chosenOccasion = nil
             refreshFamilyRelations()
-            begin()
+            if littleTopics.isEmpty { begin() } else { phase = .littleTopic }
+        }
+    }
+
+    private var littleTopics: [StoryTopicChoice] {
+        guard age >= 6, let mode = chosenMode else { return [] }
+        guard let friendID = littlePath.companionID else { return topicChoices }
+        return topicChoices.filter {
+            source.legacyWritableCompanionIDs(mode: mode, age: age, topicID: $0.id).contains(friendID)
         }
     }
 
@@ -610,7 +621,7 @@ struct StoryCreationFlow: View {
             // `chosenMode`'un onChange'i `begin` sonrasına kalır; aile adayı
             // yeni moda göre şimdi süzülmeli.
             refreshFamilyRelations()
-            begin()
+            if littleTopics.isEmpty { begin() } else { phase = .littleTopic }
         } catch {
             logger.error("Sürpriz mod seçilemedi: \(storyFailureDetail(error), privacy: .private)")
             failureReason = StoryFailureReason(error)

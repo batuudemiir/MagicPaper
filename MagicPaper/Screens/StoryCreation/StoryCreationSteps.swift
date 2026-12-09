@@ -162,13 +162,9 @@ enum StoryCreationSteps {
         !pilotFriends.isEmpty && !hasPresetFamily
     }
 
-    /// Okul öncesi "önce arkadaş" yolu: Kim gelsin? → {Arkadaş} ile ne yapalım?
-    /// → Kitap oluştur (26 Kasım 2026, Batuhan: "kısa ve net"; konu adımı ve
-    /// "Hazır mısın?" sorusu kalktı). Masal yalnızca son ekrandaki "Kitap
-    /// oluştur" ile yazılır. Konu sorulmadığı için istek her zaman beşliye
-    /// gider ve seçilen arkadaş masalda kalır.
+    /// Arkadaş ve mod seçimi. Uygun konuları akış seçilen moda göre açar.
     struct LittlePath: Equatable {
-        enum Step: Equatable { case friend, mode, start }
+        enum Step: Equatable { case friend, mode }
         /// Bir dokunuşun sonucu: bir adım göster, masalı yaz ya da akışı kapat.
         enum Outcome: Equatable { case show(Step), begin, close }
 
@@ -180,13 +176,12 @@ enum StoryCreationSteps {
         init() {}
 
         /// Adım çizgilerinin etiketleri.
-        var labels: [String] { ["Kim", "Masal", "Kitap"] }
+        var labels: [String] { ["Kim", "Masal"] }
 
         var stepIndex: Int {
             switch step {
             case .friend: return 0
             case .mode:   return 1
-            case .start:  return 2
             }
         }
 
@@ -200,13 +195,7 @@ enum StoryCreationSteps {
 
         mutating func chooseMode(_ chosen: StoryMode) -> Outcome {
             mode = chosen
-            step = .start
-            return .show(step)
-        }
-
-        /// "Kitap oluştur": masal yalnızca son adımda yazılır.
-        func start() -> Outcome {
-            step == .start && mode != nil ? .begin : .show(step)
+            return .begin
         }
 
         /// Geri seçimleri korur; ilk adımda akışı kapatır.
@@ -214,7 +203,6 @@ enum StoryCreationSteps {
             switch step {
             case .friend: return .close
             case .mode:   step = .friend
-            case .start:  step = .mode
             }
             return .show(step)
         }

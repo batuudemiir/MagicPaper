@@ -3,9 +3,7 @@ import StoryEngine
 
 /// Okul öncesi "önce arkadaş" akışında sesle okunan her cümle, tek yerde.
 ///
-/// Akış (26 Kasım 2026, Batuhan: "kısa ve net"): Kim gelsin? → {Arkadaş} ile
-/// ne yapalım? → Kitap oluştur. Konu adımı ve "Hazır mısın?" sorusu bu yoldan
-/// kalktı. Her cümle bir `MPVoiceLine`: stüdyo kaydının adı + kayıt yokken
+/// Her cümle bir `MPVoiceLine`: stüdyo kaydının adı + kayıt yokken
 /// cihaz sesinin okuyacağı metin. Liste ve dosya adları `docs/SESLENDIRME.md`;
 /// `allLines` ile aynı kalır (testte karşılaştırılır).
 ///
@@ -82,7 +80,7 @@ enum LittleCreationCopy {
         return MPVoiceLine(key: key, text: "\(friendName) ile ne yapalım?")
     }
 
-    // MARK: - 3 · Kitap oluştur
+    // MARK: - Arşivdeki başlangıç sesleri
 
     /// Son ekranın başlığı ve sesi: kim geliyor ve ne yapıyoruz (Ragi). Soru değil.
     static func startLine(friendName: String?, companionID: String? = nil, mode: StoryMode) -> MPVoiceLine {
@@ -98,10 +96,6 @@ enum LittleCreationCopy {
         let friend = friendKey(companionID) ?? "diger"
         return MPVoiceLine(key: keyPrefix + "basla_\(friend)_\(modeKey(mode))", text: text)
     }
-
-    /// Son ekranın tek düğmesi (Batuhan'ın sözü, 26 Kasım 2026; dil kuralının
-    /// istisnası: AGENTS.md "Dil").
-    static let startButton = "Kitap oluştur"
 
     /// Henüz tanışılmamış arkadaşın karosunda (27 Kasım 2026). Seslendirilmez:
     /// ebeveynin göreceği kısa etiket.

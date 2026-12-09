@@ -1,15 +1,6 @@
 import SwiftUI
 import StoryEngine
 
-// Okul öncesi "önce arkadaş" akışı (karar: 25-26 Kasım 2026, Batuhan K1-K4;
-// `cocuk-akisi-is-tanimi.md`). Yalnızca beş arkadaş pilotu bu çocuğa yazabildiğinde:
-// Kim gelsin? → {Arkadaş} ile ne yapalım? → Kitap oluştur (kısaltma: 26 Kasım
-// 2026, Batuhan; konu adımı ve "Hazır mısın?" kalktı). Kararlar
-// `StoryCreationSteps.LittlePath`'te; bu dosya yalnızca çizer.
-//
-// Ragi bu ekranlarda çizilmez (Ragi ve beşli aynı karede olmaz); soruyu sesle
-// sorar. Satış, kilit notu, sayaç ve geri sayım yok.
-
 /// Başlık + sağda büyük ses tekrar düğmesi. Cümle ekran açılınca bir kez
 /// okunur (stüdyo kaydı varsa o); önceki cümle (arkadaşın tanıtımı) bitmeden başlamaz.
 struct LittleSpokenTitle: View {
@@ -97,12 +88,6 @@ struct LittleFriendTile: View {
     }
 }
 
-/// Okul öncesi yolun tek sayfası (26 Kasım 2026, Batuhan: "seçilince aşağıya
-/// kaysın, sayfa sayfa yapmak yerine"). Üç bölüm alt alta: Kim gelsin? →
-/// {Arkadaş} ile ne yapalım? → Kitap oluştur. Bir seçim yapılınca sıradaki
-/// bölüm altta açılır ve sayfa oraya kayar; yapılan seçimler yukarıda seçili
-/// kalır, dokunarak değiştirilir. Adım `StoryCreationSteps.LittlePath`'te;
-/// bu görünüm yalnızca çizer ve kaydırır.
 struct LittleCreationPage: View {
     let path: StoryCreationSteps.LittlePath
     let friends: [CompanionChoice]
@@ -121,10 +106,6 @@ struct LittleCreationPage: View {
     /// `nil`: Sürpriz.
     let onChooseFriend: (String?) -> Void
     let onChooseMode: (StoryMode) -> Void
-    let onStart: () -> Void
-
-    private enum Section: Hashable { case friend, mode, start }
-
     /// Dokunulan karo; tanıtım okunurken ikinci dokunuş yok sayılır.
     @State private var tapped: String??
     @Environment(\.dynamicTypeSize) private var typeSize
@@ -135,47 +116,21 @@ struct LittleCreationPage: View {
               count: typeSize.isAccessibilitySize ? 1 : 2)
     }
 
-    private var showsModes: Bool { path.step != .friend }
-    private var showsStart: Bool { path.step == .start && path.mode != nil }
-
-    /// Arkadaş seçildiyse onun karosu seçili görünür (Sürpriz dahil).
     private func isChosenFriend(_ id: String?) -> Bool {
-        if tapped != nil { return tapped == .some(id) }
-        return showsModes && path.companionID == id
+        tapped == .some(id)
     }
 
     var body: some View {
-        ScrollViewReader { proxy in
-            ScrollView(showsIndicators: false) {
-                VStack(alignment: .leading, spacing: MPSpacing.xxxl) {
-                    friendSection.id(Section.friend)
-                    if showsModes {
-                        modeSection.id(Section.mode)
-                            .transition(.opacity.combined(with: .move(edge: .bottom)))
-                    }
-                    if showsStart, let mode = path.mode {
-                        startSection(mode).id(Section.start)
-                            .transition(.opacity.combined(with: .move(edge: .bottom)))
-                    }
-                }
-                .padding(.horizontal, MPSpacing.screenH)
-                .padding(.top, MPSpacing.sm)
-                .padding(.bottom, MPSpacing.xxxl)
+        ScrollView(showsIndicators: false) {
+            VStack(alignment: .leading, spacing: MPSpacing.md) {
+                MascotImage(mascot: .pencil, width: MPSize.minTouchHero)
+                    .accessibilityHidden(true)
+                if path.step == .friend { friendSection } else { modeSection }
             }
-            .animation(MP.M.gated(MP.M.page), value: path)
-            .onChange(of: path.step) { _, step in
-                let target: Section = switch step {
-                case .friend: .friend
-                case .mode: .mode
-                case .start: .start
-                }
-                // Bölüm çizildikten sonra kaydır: yeni bölüm o an ekranda yok.
-                Task { @MainActor in
-                    try? await Task.sleep(for: .seconds(MP.M.RagiBeat.frame * 3))
-                    withAnimation(MP.M.gated(MP.M.slow)) { proxy.scrollTo(target, anchor: .top) }
-                }
-            }
+            .padding(.horizontal, MPSpacing.screenH)
+            .padding(.vertical, MPSpacing.md)
         }
+        .id(path.step)
     }
 
     // MARK: - 1 · Kim gelsin?
@@ -234,15 +189,19 @@ struct LittleCreationPage: View {
     }
 
     private func modeCard(_ mode: StoryMode) -> some View {
-        let isChosen = showsStart && path.mode == mode
-        return Button {
+        Button {
             MPHaptics.selection()
             onChooseMode(mode)
         } label: {
             HStack(spacing: MPSpacing.lg) {
-                LittleFriendModeArt(companionID: friend?.id, mode: mode)
+                MPIcon(mode.symbol, size: MP.G.hero, weight: .semibold)
+                    .foregroundStyle(mode.tone.deep)
+                    .accessibilityHidden(true)
                 VStack(alignment: .leading, spacing: MPSpacing.xxs) {
-                    LittleCardTitle(text: mode.title, alignment: .leading)
+                    Text(mode.title).mpText(.cardTitle)
+                        .foregroundStyle(MPColor.textPrimary)
+                        .multilineTextAlignment(.leading)
+                        .fixedSize(horizontal: false, vertical: true)
                     if mode == emphasized {
                         Text("Bu akşam").mpText(.footnote).foregroundStyle(MPColor.actionPrimary)
                     }
@@ -253,91 +212,15 @@ struct LittleCreationPage: View {
                     }
                 }
                 Spacer(minLength: 0)
-                if isChosen {
-                    MPIcon("checkmark.circle.fill", size: MP.G.lg, weight: .semibold)
-                        .foregroundStyle(MPColor.actionPrimary)
-                        .accessibilityHidden(true)
-                }
             }
             .padding(MPSpacing.lg)
             .frame(maxWidth: .infinity, minHeight: MPSize.minTouchHero * 1.5)
             .mpKidSurface(mode.tone.soft, edge: mode.tone.edge)
-            .overlay {
-                RoundedRectangle(cornerRadius: MPRadius.tile, style: .continuous)
-                    .strokeBorder(isChosen ? MPColor.actionPrimary : .clear, lineWidth: 4)
-            }
             .contentShape(Rectangle())
         }
         .buttonStyle(MPPressStyle())
         .accessibilityLabel([mode.title, mode == emphasized ? "bu akşam için önerilen" : nil,
                              readAllModes.contains(mode) ? LittleCreationCopy.readAllNote : nil]
             .compactMap { $0 }.joined(separator: ", "))
-        .accessibilityAddTraits(isChosen ? .isSelected : [])
-    }
-
-    // MARK: - 3 · Kitap oluştur
-
-    /// Soru yok ("Hazır mısın?" kalktı): kim geldiğini ve ne yapıldığını söyleyen
-    /// tek cümle ve büyük "Kitap oluştur". Masal yalnızca buradan yazılır.
-    private func startSection(_ mode: StoryMode) -> some View {
-        let line = LittleCreationCopy.startLine(friendName: friend?.name, companionID: friend?.id, mode: mode)
-        return VStack(spacing: MPSpacing.xl) {
-            LittleSpokenTitle(line: line)
-            MPButton(title: LittleCreationCopy.startButton, systemImage: "book.fill", size: .hero) {
-                MPHaptics.selection()
-                onStart()
-            }
-            .accessibilityHint(line.text)
-        }
-        .frame(maxWidth: .infinity)
-        // Düğme alt kenara yapışmasın: altında bir ekranlık nefes (tasarım
-        // yasası: okul öncesinde alt kenarda aktif hedef yok).
-        .padding(.bottom, MPSpacing.xxxl)
-    }
-}
-
-/// Portre ve mod simgesi yan yana (çizim gelene kadar); Sürpriz'de yalnızca simge.
-struct LittleFriendModeArt: View {
-    let companionID: String?
-    let mode: StoryMode
-
-    var body: some View {
-        HStack(spacing: MPSpacing.sm) {
-            if let companionID {
-                MPCompanionPortrait(companionID: companionID, fallbackSymbol: "pawprint.fill",
-                                    size: MPSize.minTouchHero)
-            }
-            MPIcon(mode.symbol, size: MP.G.hero, weight: .semibold)
-                .foregroundStyle(mode.tone.deep)
-                .frame(width: MPSize.minTouchHero, height: MPSize.minTouchHero)
-        }
-        .accessibilityHidden(true)
-    }
-}
-
-/// Kart adı: sığarsa tek satır; sığmazsa her kelime kendi satırında ve
-/// gerekirse küçülür. Kelime ortasından kırılmaz ("Macera / ya", en büyük
-/// yazıda; 26 Kasım 2026).
-private struct LittleCardTitle: View {
-    let text: String
-    var alignment: HorizontalAlignment = .center
-
-    var body: some View {
-        ViewThatFits(in: .horizontal) {
-            line(text)
-            VStack(alignment: alignment, spacing: 0) {
-                ForEach(Array(text.split(separator: " ").enumerated()), id: \.offset) { _, word in
-                    line(String(word))
-                }
-            }
-        }
-        .foregroundStyle(MPColor.textPrimary)
-    }
-
-    private func line(_ string: String) -> some View {
-        Text(string).mpText(.cardTitle)
-            .multilineTextAlignment(alignment == .leading ? .leading : .center)
-            .lineLimit(1)
-            .minimumScaleFactor(0.5)
     }
 }

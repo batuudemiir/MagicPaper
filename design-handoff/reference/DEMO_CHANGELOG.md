@@ -230,6 +230,14 @@ Bu dosya, MagicPaper Kids demo canvas'ının hafızası. Kaynak koddaki CLAUDE.m
 
 ## Değişiklik günlüğü
 
+### 2026-12-09 · main, commit yok · Masal yaz seçimleri
+
+- Çocuk alanındaki deneme sayacı kaldırıldı. Hak tüketimi kitaplığa başarılı kayıt sonrası sürer.
+- Okul öncesi arkadaş ve mod ayrı adımlarda açılır. Ragi ve soru sesi görünür. Mod satırı yalnız mod simgesini taşır. Mod dokunuşu uygun konuya veya yazmaya geçer. Altı yaşta konu listesi seçilmiş arkadaşın yazılabilir konularıyla sınırlıdır.
+- Akış, adım modeli, konu görünümü, ses metinleri, LittleFriendFirstTests, tasarım yasası istisnaları ve çalışma kuralları güncellendi.
+- Swift sözdizimi, üç modun bağımsız adım testi ve tasarım yasası kontrolleri geçti. Disk alanı nedeniyle simülatör testi ve ekran görüntüleri tamamlanamadı.
+
+
 ### 2026-12-08 · main, commit yok · Kurdele Kalkınca
 
 - Öğrenme akışının Sporlar konusu, kâğıt uçurtma keşfinde iki yaşa uyarlanmış bir masal yazabiliyor. 3–4 yaşta Deniz kurdelenin kalktığını görüyor. 7–8 yaşta ipin gerileceğini tahmin edip deniyor. Sayfa kelimesi “kurdele”, kapanış bilgisi rüzgârın kurdeleye etkisi.

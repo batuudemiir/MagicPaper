@@ -43,7 +43,7 @@ Where an older doc disagrees with that plan, the plan wins.
 
 - Text stories: on-device offline engine only. No LLM for text stories.
 - Modes: Uyku öncesi (`bedtime`), Yeni şeyler öğrenelim (`learning`), Maceraya çıkalım (`adventure`); "Bana sürpriz yap" is a selection strategy, not a mode.
-- Creation: mode → "Masalda kimler olsun?" (catalog companions + the child's Masal ailem). No free text. Length comes from age band, tone from mode. Moda dokununca geçilir, "Bana sürpriz yap" doğrudan yazar, konu "kimler" adımında, çocuk tek satır "İrem için"; hazırlık 6-8 sn, 2 sn sonra atlanır, masal kendiliğinden açılır (karar: 7 Kasım 2026).
+- Okul öncesinde beş arkadaş akışı “Kim gelsin?” ile başlar (26 Kasım). Ardından mod seçilir. Altı yaşta seçilen arkadaşla yazılabilen konular varsa konu sorulur. Son seçime dokununca masal yazılır. Diğer akışlarda sıra mod, varsa konu ve arkadaştır.
 - Age bands: 3-4 / 5-6 / 7-8 / 9-10 (`AgeBandResolver`).
 - Series: a liked story (not a surprise one) can be continued; 5 episodes, one unlocks per day, one active series per child.
 - Parent account: Google + Apple sign-in, required in onboarding.
@@ -282,7 +282,7 @@ history: `docs/MagicPaper_Design_System.md`.
 - İkon yalnızca `MPIcon`, boyut `MP.G`'den.
 
 **Dil** (karar: 20 Ekim 2026)
-- Masal **yazılır, hazırlanır, ciltlenir**; "üretilmez", "oluşturulmaz", "generate" edilmez. Profil, PDF, davet ve hesap için "oluştur" serbesttir. Tek istisna okul öncesi akışın son düğmesi "Kitap oluştur" (karar: 26 Kasım 2026, Batuhan; `LittleCreationCopy.startButton`).
+- Masal **yazılır, hazırlanır, ciltlenir**; "üretilmez", "oluşturulmaz", "generate" edilmez. Profil, PDF, davet ve hesap için "oluştur" serbesttir.
 - Hız bir özellik olarak sunulmaz: "saniyeler içinde", "anında", "hızlı" ve "hemen" masal anlatısında geçmez.
 - "Yapay zeka" arayüzde ve masal metninde geçmez.
 

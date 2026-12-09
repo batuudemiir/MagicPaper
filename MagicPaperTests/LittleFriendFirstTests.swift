@@ -35,27 +35,15 @@ final class LittleFriendFirstTests: XCTestCase {
 
     // MARK: - Sıra ve adımlar (kısaltma: 26 Kasım 2026, Batuhan)
 
-    /// Kim gelsin? → Ne yapalım? → Kitap oluştur. Konu adımı yok, her modda üç adım.
-    func testLittleOrderIsFriendModeStart() {
+    func testModeTapCompletesTheFriendAndModeChoices() {
         for mode in StoryMode.allCases {
             var path = StoryCreationSteps.LittlePath()
-            XCTAssertEqual(path.step, .friend)
             XCTAssertEqual(path.chooseFriend(kestane), .show(.mode))
-            XCTAssertEqual(path.chooseMode(mode), .show(.start))
-            XCTAssertEqual(path.labels, ["Kim", "Masal", "Kitap"])
-            XCTAssertEqual(path.stepIndex, 2)
-            XCTAssertEqual(path.start(), .begin)
+            XCTAssertEqual(path.labels, ["Kim", "Masal"])
+            XCTAssertEqual(path.stepIndex, 1)
+            XCTAssertEqual(path.chooseMode(mode), .begin)
+            XCTAssertEqual(path.mode, mode)
         }
-    }
-
-    /// Son adıma kadar masal yazılmaz: yalnızca "Kitap oluştur" `.begin` verir.
-    func testNoStoryBeforeTheStartStep() {
-        var path = StoryCreationSteps.LittlePath()
-        var outcomes: [StoryCreationSteps.LittlePath.Outcome] = [path.start()]
-        outcomes.append(path.chooseFriend(simit)); outcomes.append(path.start())
-        outcomes.append(path.chooseMode(.adventure))
-        XCTAssertFalse(outcomes.contains(.begin))
-        XCTAssertEqual(path.start(), .begin)
     }
 
     /// Geri seçimleri korur; ilk adımda akışı kapatır.
@@ -64,7 +52,6 @@ final class LittleFriendFirstTests: XCTestCase {
         XCTAssertEqual(path.back(), .close)
         _ = path.chooseFriend(yildiz)
         _ = path.chooseMode(.learning)
-        XCTAssertEqual(path.back(), .show(.mode))
         XCTAssertEqual(path.back(), .show(.friend))
         XCTAssertEqual(path.companionID, yildiz)
         XCTAssertEqual(path.mode, .learning)
