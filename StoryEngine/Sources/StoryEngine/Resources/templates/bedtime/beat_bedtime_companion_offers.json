@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 3,
+  "beat": "companion_offers",
+  "locale": "tr",
+  "ageBand": "5-6",
+  "arc": "bedtime",
+  "editorialNote": "Uyku arkı (arc: bedtime). H3 (18 Kasım 2026): bu satırları yalnızca kendi mekanizmasının blueprint'i okur. Karanlık, yalnızlık, korku, gölge ve tanımsız ses yok; son sayfada soru, \"yarın\", \"acaba\", \"birden\" yok (CalmEnding). Taslak, Batuhan okuyacak.",
+  "lengthClasses": {
+    "solo": "18-38 words — sayfa 5, günü geri saymak (H3)"
+  },
+  "variants": [
+    {
+      "id": "bo5_01",
+      "text": "{{companion.name}} usulca bir oyun önerdi: günün en güzel üç şeyini saymak. {{child.name}} düşündü. Sabahki sıcak süt, parktaki salıncak, bir de akşamki masal. Üçü de yumuşacık duruyordu.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "solo",
+      "move": "bo5_01"
+    },
+    {
+      "id": "bo5_02",
+      "text": "\"Bugün ne gördün?\" diye fısıldadı {{companion.name}}. {{child.name}} günü sondan başa saydı. Şimdi yatak, az önce banyo, daha önce yemek. Saydıkça gün yavaşladı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "solo",
+      "move": "bo5_02"
+    },
+    {
+      "id": "bo5_03",
+      "text": "{{companion.name}} kendi gününü anlattı: bir yaprak, bir damla yağmur, bir de bu pencere. Sonra sıra {{child.name}}'e geldi. O da üç şey saydı, en sevdiği en sona kaldı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "solo",
+      "move": "bo5_03"
+    },
+    {
+      "id": "bo5_04",
+      "text": "{{companion.name}} parmaklarıyla saymayı önerdi. Bir parmak sabah için, bir parmak öğle için, bir parmak akşam için. {{child.name}} üç parmağını yorganın üstüne koydu. Gün avucuna sığmıştı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "solo",
+      "move": "bo5_04"
+    },
+    {
+      "id": "bo5_05",
+      "text": "\"Günü küçültelim,\" dedi {{companion.name}}. \"Her şeyi bir kelimeyle söyleyelim.\" {{child.name}} denedi: sabah süt, öğlen oyun, akşam masal. Kelimeler kısaldıkça gözleri ağırlaştı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "solo",
+      "move": "bo5_05"
+    },
+    {
+      "id": "bo5_06",
+      "text": "{{companion.name}} günün en sessiz anını sordu. {{child.name}} uzun uzun düşündü. Belki öğle uykusundan önceki o an, belki de şimdi. Sonra ikisi de bunun şimdi olduğuna karar verdi.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "solo",
+      "move": "bo5_06"
+    }
+  ]
+}

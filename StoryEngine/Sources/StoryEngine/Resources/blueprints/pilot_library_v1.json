@@ -10366,6 +10366,206 @@
           "supportingBeat": "self_recognize"
         }
       ]
+    },
+    {
+      "id": "bp_bedtime_countingday_001",
+      "schemaVersion": 2,
+      "version": "1.0.0",
+      "family": "charge",
+      "arc": "bedtime",
+      "editorialName": "countingTheDay",
+      "genre": "bedtime",
+      "theme": "kindness",
+      "ageRange": "5-6",
+      "pageCount": 8,
+      "premise": "Yatmadan önce günü geri sayarlar: küçük biri kendi gününü anlatır, çocuk da kendininkini; sayıldıkça gün yavaşlar ve uyku gelir.",
+      "editorialGuidance": "Faz 1 (9 Aralık 2026): uyku olay örgüsü 5-6'ya taşındı, 7-8'deki countingTheDay'in kardeşi. Taslak, Batuhan okuyacak. Mekanizma imza sayfasında (`companion_offers`): gün sırayla, sakin bir liste gibi sayılır (bir, iki, üç; sondan başa). Liste uzamaz.",
+      "requires": {
+        "setting": {
+          "allOf": [
+            "isRestingPlace"
+          ]
+        },
+        "casting": [
+          "needsCare"
+        ],
+        "discovery": {
+          "allOf": [
+            "isAudible",
+            "impliesNeed"
+          ]
+        }
+      },
+      "forbids": {
+        "companion": [
+          "canCarry"
+        ],
+        "setting": [
+          "isHazardous"
+        ],
+        "nature": [
+          "person"
+        ]
+      },
+      "titlePatterns": [
+        "Günü Sayalım",
+        "Üç Güzel Şey",
+        "{{companion.name}} ile Bugün",
+        "{{setting.name}}'nda Gün Biterken",
+        "{{child.name}} Günü Sayıyor",
+        "Pencerede {{discovery.title}}"
+      ],
+      "pages": [
+        {
+          "pageNumber": 1,
+          "role": "hook",
+          "beat": "establish_ordinary",
+          "emotion": "ease"
+        },
+        {
+          "pageNumber": 2,
+          "role": "discovery",
+          "beat": "notice_anomaly",
+          "emotion": "curiosity"
+        },
+        {
+          "pageNumber": 3,
+          "role": "companion",
+          "beat": "meet_companion",
+          "emotion": "tenderness"
+        },
+        {
+          "pageNumber": 4,
+          "role": "problem",
+          "beat": "take_charge",
+          "emotion": "duty"
+        },
+        {
+          "pageNumber": 5,
+          "role": "attempt",
+          "beat": "companion_offers",
+          "emotion": "tenderness"
+        },
+        {
+          "pageNumber": 6,
+          "role": "challenge",
+          "beat": "tend",
+          "emotion": "calm",
+          "supportingBeat": "patient_wait"
+        },
+        {
+          "pageNumber": 7,
+          "role": "resolution",
+          "beat": "restore",
+          "emotion": "relief"
+        },
+        {
+          "pageNumber": 8,
+          "role": "emotional_ending",
+          "beat": "warm_close",
+          "emotion": "calm"
+        }
+      ]
+    },
+    {
+      "id": "bp_bedtime_moontalk_age7_001",
+      "schemaVersion": 2,
+      "version": "1.0.0",
+      "family": "charge",
+      "arc": "bedtime",
+      "editorialName": "moonTalk (7-8)",
+      "genre": "bedtime",
+      "theme": "kindness",
+      "ageRange": "7-8",
+      "pageCount": 8,
+      "premise": "Küçük biri uykuya dalarken çocuk pencereye gider ve aya, kimseye söylemediği küçük şeyleri içinden anlatır; sonra yatağına döner ve uyur.",
+      "editorialGuidance": "Faz 1 (9 Aralık 2026): 9-10'daki moonTalk'un 7-8 kardeşi. Taslak, Batuhan okuyacak. Mekanizma sayfa 6'da (`approach`, yanında `patient_wait`): ev sessizleşince pencereye gitmek, aya içinden konuşmak; toparlanma sayfa 7'de. Ay cevap vermez; yalnızca orada. Çocuk yataktan uzağa gitmez.",
+      "requires": {
+        "setting": {
+          "allOf": [
+            "isRestingPlace"
+          ]
+        },
+        "casting": [
+          "needsCare"
+        ],
+        "discovery": {
+          "allOf": [
+            "isAudible",
+            "impliesNeed"
+          ]
+        }
+      },
+      "forbids": {
+        "companion": [
+          "canCarry"
+        ],
+        "setting": [
+          "isHazardous"
+        ],
+        "nature": [
+          "person"
+        ]
+      },
+      "titlePatterns": [
+        "Aya İyi Geceler",
+        "Penceredeki Ay",
+        "{{companion.name}} Uyurken",
+        "{{setting.name}}'nda Ay Işığı",
+        "{{child.name}} ve Ay",
+        "Pencerede {{discovery.title}}"
+      ],
+      "pages": [
+        {
+          "pageNumber": 1,
+          "role": "hook",
+          "beat": "establish_ordinary",
+          "emotion": "ease"
+        },
+        {
+          "pageNumber": 2,
+          "role": "discovery",
+          "beat": "notice_anomaly",
+          "emotion": "curiosity"
+        },
+        {
+          "pageNumber": 3,
+          "role": "companion",
+          "beat": "meet_companion",
+          "emotion": "tenderness"
+        },
+        {
+          "pageNumber": 4,
+          "role": "problem",
+          "beat": "take_charge",
+          "emotion": "duty"
+        },
+        {
+          "pageNumber": 5,
+          "role": "attempt",
+          "beat": "tend",
+          "emotion": "surprise"
+        },
+        {
+          "pageNumber": 6,
+          "role": "challenge",
+          "beat": "approach",
+          "emotion": "calm",
+          "supportingBeat": "patient_wait"
+        },
+        {
+          "pageNumber": 7,
+          "role": "resolution",
+          "beat": "restore",
+          "emotion": "relief"
+        },
+        {
+          "pageNumber": 8,
+          "role": "emotional_ending",
+          "beat": "warm_close",
+          "emotion": "calm"
+        }
+      ]
     }
   ],
   "templates": [

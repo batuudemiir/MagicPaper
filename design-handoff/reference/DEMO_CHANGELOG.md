@@ -1,3 +1,10 @@
+### 2026-12-09 · claude/motor-uyku-olay-orgusu-1796776539 · Uyku masallarına iki yeni olay örgüsü
+
+- 5-6 yaş: "Günü geri saymak". Küçük dost bugünü birlikte saymayı önerir, çocuk sabırla bakar, ev toparlanır (6 yeni öneri satırı, 4 eşli bakım satırı).
+- 7-8 yaş: "Aya konuşmak". Ev sessizleşince çocuk pencereye gider, aya içinden günü anlatır (6 yeni satır). 9-10'daki örgünün küçük kardeşi.
+- İki örgü de yalnız kendi satırlarını okuyor; diğer uyku masallarının metni değişmedi.
+- Test: StoryEngine CI'da (macOS). Telefonda denenmedi. Metinler taslak, Batuhan okuyacak.
+
 ### 2026-12-09 · claude/motor-faz1-uyku-1796741797 · Masal motoru Faz 1: uyku içeriği
 
 - Uyku masalları için 4 yeni oda (Yıldız Tavanlı, Çatı Katındaki, Ranzalı, Sarı Lambalı) ve 6 yeni ses (hıçkırık, esneme, iç çekiş, mırıltı, tıkırtı, mızıldanma). Her odanın dört bantta kendi açılış ve kapanış satırları (64 satır).
