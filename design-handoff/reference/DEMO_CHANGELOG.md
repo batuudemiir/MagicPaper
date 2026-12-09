@@ -1,3 +1,9 @@
+### 2026-12-09 · claude/motor-gece-testi-1796807979 · Masal motoru testleri her gece
+
+- Masal motorunun tam testi (yaklaşık 50 dk) ve 2.400 masallık deneyi her gece 03:23'te (İstanbul) main üzerinde kendiliğinden koşacak. O gün main'e bir şey girmediyse atlanır. Tam testte hata çıkarsa iş kırmızı biter ve GitHub e-postası gider.
+- main'e açılan her PR'da yalnız hızlı tur koşar (seçili testler, birkaç dakika). Hata varsa PR'da kırmızı görünür.
+- Test: iş akışı dosyası YAML olarak doğrulandı. Gece turu ancak main'e birleştikten sonra çalışır, ilk gece sonucu ondan sonra görülecek.
+
 ### 2026-12-03 · claude/project-thread-twmm4y · Denetim düzeltmeleri (PR #31)
 
 - Deneme bitmeden hatırlatma: deneme sürerken bitişten 2 gün önce 19.00'da yerel bildirim (`MPTrialReminder`); izin satın almanın hemen ardından istenir, iptalde silinir.

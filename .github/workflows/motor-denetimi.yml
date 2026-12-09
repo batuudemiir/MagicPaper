@@ -10,15 +10,47 @@ name: Motor denetimi
 #
 # Yalnızca `motor-denetimi` geçen commit mesajlarında ya da elle tetiklenir;
 # macOS dakikası pahalı.
+#
+# Gece turu (9 Aralık 2026, Batuhan: "gece tam, PR'da kısa"): her gece
+# 00:23 UTC (03:23 İstanbul) main üzerinde deney + tam test. Son 25 saatte
+# main'e commit girmediyse atlanır. Tam testte hata varsa iş kırmızı biter,
+# GitHub e-postası gider. main'e açılan her PR'da yalnız hızlı tur koşar.
 
 on:
   push:
     branches-ignore: [ main ]
+  pull_request:
+    branches: [ main ]
+  schedule:
+    - cron: '23 0 * * *'
   workflow_dispatch:
 
+# Yalnız PR'da eski hızlı turu iptal et; push'ta her koşu kendi grubunda
+# (değişiklik içermeyen bir push, süren tam testi iptal etmesin).
+concurrency:
+  group: motor-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
+  # Gece turu yalnız main değiştiyse koşar; diğer tetiklerde hep "evet".
+  gece-kontrol:
+    runs-on: ubuntu-latest
+    outputs:
+      kos: ${{ steps.k.outputs.kos }}
+    steps:
+    - uses: actions/checkout@v4
+      with:
+        fetch-depth: 50
+    - id: k
+      run: |
+        if [ "${{ github.event_name }}" != "schedule" ]; then echo "kos=evet" >> "$GITHUB_OUTPUT"; exit 0; fi
+        SON=$(git log -1 --since='25 hours ago' --format=%h)
+        if [ -n "$SON" ]; then echo "kos=evet" >> "$GITHUB_OUTPUT"; else echo "kos=hayir" >> "$GITHUB_OUTPUT"; fi
+        echo "son 25 saatteki son commit: ${SON:-yok}"
+
   deney:
-    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, 'motor-denetimi')
+    needs: gece-kontrol
+    if: needs.gece-kontrol.outputs.kos == 'evet' && (github.event_name == 'workflow_dispatch' || github.event_name == 'schedule' || contains(github.event.head_commit.message, 'motor-denetimi'))
     runs-on: macos-latest
     timeout-minutes: 60
     steps:
@@ -50,7 +82,8 @@ jobs:
         echo "=== TABAN BITTI ==="
 
   tam-test:
-    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, 'motor-denetimi')
+    needs: gece-kontrol
+    if: needs.gece-kontrol.outputs.kos == 'evet' && (github.event_name == 'workflow_dispatch' || github.event_name == 'schedule' || contains(github.event.head_commit.message, 'motor-denetimi'))
     runs-on: macos-latest
     timeout-minutes: 150
     steps:
@@ -74,4 +107,46 @@ jobs:
         echo "::endgroup::"
         echo "=== OZET exit=$CODE sure=$((END-START))s ==="
         python3 ../Tools/motor_denetimi_ozet.py xunit "$RUNNER_TEMP/xunit.xml" "$RUNNER_TEMP/swift-test.log"
+        # Gece turunda kırmızı test işi kırmızı bitirir (bildirim gitsin).
+        if [ "${{ github.event_name }}" = "schedule" ] && [ "$CODE" != "0" ]; then exit 1; fi
+        exit 0
+
+  # Hızlı tur: commit mesajında `motor-hizli` geçerse ya da main'e açılan bir
+  # PR güncellenirse yalnız seçili testler koşar (PR'da varsayılan filtre;
+  # PR'da kırmızı test işi kırmızı bitirir). Filtre, mesajdaki `motor-filtre: <regex>` satırından okunur
+  # (yoksa uyku içeriğine dokunan testler). Masal ailem fixture'ının gerçek
+  # çıktısı da günlüğe yazılır; fixture bilerek yenilenecekse oradan alınır.
+  hizli:
+    if: github.event_name == 'pull_request' || contains(github.event.head_commit.message, 'motor-hizli')
+    runs-on: macos-latest
+    timeout-minutes: 60
+    steps:
+    - uses: actions/checkout@v4
+    - name: Setup Xcode
+      uses: maxim-lobanov/setup-xcode@v1
+      with:
+        xcode-version: latest-stable
+    - name: Seçili testler
+      working-directory: StoryEngine
+      env:
+        MESSAGE: ${{ github.event.head_commit.message }}
+        EVENT: ${{ github.event_name }}
+      run: |
+        set +e
+        FILTER=$(printf '%s\n' "$MESSAGE" | sed -n 's/^motor-filtre: *//p' | head -1)
+        FILTER=${FILTER:-'BedtimeArcTests|CatalogBundleTests|FamilyCastTests|FamilyStoryFixtureTests|MatrixCoverageTests|SeriesPlannerTests|SkyWorldTests'}
+        echo "filtre: $FILTER"
+        START=$(date +%s)
+        MP_FIXTURE_OUT="$RUNNER_TEMP/family_stories.json" swift test --filter "$FILTER" > "$RUNNER_TEMP/secili.log" 2>&1
+        CODE=$?
+        END=$(date +%s)
+        grep -E "error:|Executed|failed \(" "$RUNNER_TEMP/secili.log" | tail -150
+        echo "=== HIZLI exit=$CODE sure=$((END-START))s ==="
+        if [ -f "$RUNNER_TEMP/family_stories.json" ]; then
+          echo "=== FIXTURE BASLA ==="
+          cat "$RUNNER_TEMP/family_stories.json"
+          echo
+          echo "=== FIXTURE BITTI ==="
+        fi
+        if [ "$EVENT" = "pull_request" ] && [ "$CODE" != "0" ]; then exit 1; fi
         exit 0
