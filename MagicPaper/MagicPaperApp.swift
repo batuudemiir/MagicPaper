@@ -19,6 +19,9 @@ class AppDelegate: NSObject, UIApplicationDelegate {
     // önce yapılmak zorunda; ardından önceki oturum varsa geri alınır.
     FirebaseBackend.configure()
     AccountService.shared.bootstrap()
+    // Alt çubuktaki "yeni" noktası sistem kırmızısı değil, marka moru:
+    // çocuk alanında kırmızı uyarı noktası yok (9 Aralık incelemesi).
+    UITabBarItem.appearance().badgeColor = UIColor(MP.C.brand)
     // Yeni kurulumda ilk profil okumadan yıldızla başlamasın (`MPStars`).
     MPStars.seedRuleSinceForFreshInstall(hasProfiles: !ProfileManager.shared.profiles.isEmpty)
 
