@@ -10566,6 +10566,353 @@
           "emotion": "calm"
         }
       ]
+    },
+    {
+      "id": "bp_appeal_speakingup_age9_001",
+      "schemaVersion": 2,
+      "version": "1.0.0",
+      "family": "appeal",
+      "editorialName": "III-2 - advocacy (9-10)",
+      "genre": "gentle_adventure",
+      "theme": "helping_others",
+      "ageRange": "9-10",
+      "pageCount": 10,
+      "premise": "Söyleyemeyen biri adına konuşmak: çocuk gördüğünden çıkardığını sakin ve net anlatır.",
+      "editorialGuidance": "9 Aralık 2026: 9-10'un kendi örgüsü (7-8'de yok). Taslak, Batuhan okuyacak. Arkadaş ihtiyacını dile getirmez; çocuk izleyerek çıkarır (sayfa 3 inceleme, sayfa 7 ilk deneme), sayfa 8'de onun adına konuşur. Dinleyenler azarlanmaz, kimse çocuğu övmez.",
+      "requires": {
+        "setting": {
+          "anyOf": [
+            [
+              "isTended",
+              "isOpen"
+            ]
+          ]
+        },
+        "casting": [
+          "needsCare"
+        ],
+        "companion": {
+          "allOf": [
+            "isSmall"
+          ]
+        }
+      },
+      "forbids": {
+        "companion": [
+          "canCarry"
+        ],
+        "nature": [
+          "person"
+        ],
+        "setting": [
+          "isHazardous"
+        ]
+      },
+      "titlePatterns": [
+        "{{companion.name}} Adına",
+        "{{setting.name}}'nda Kim Konuşacak?",
+        "Söyleyemeyenin Sesi",
+        "{{child.name}} Söz Aldı",
+        "Küçük Bir Ses"
+      ],
+      "pages": [
+        {
+          "pageNumber": 1,
+          "role": "hook",
+          "beat": "notice_anomaly",
+          "emotion": "ease"
+        },
+        {
+          "pageNumber": 2,
+          "role": "discovery",
+          "beat": "approach",
+          "emotion": "curiosity"
+        },
+        {
+          "pageNumber": 3,
+          "role": "discovery",
+          "beat": "examine",
+          "emotion": "wonder"
+        },
+        {
+          "pageNumber": 4,
+          "role": "companion",
+          "beat": "meet_companion",
+          "emotion": "sympathy"
+        },
+        {
+          "pageNumber": 5,
+          "role": "problem",
+          "beat": "take_charge",
+          "emotion": "determination"
+        },
+        {
+          "pageNumber": 6,
+          "role": "problem",
+          "beat": "obstacle_raises",
+          "emotion": "concern"
+        },
+        {
+          "pageNumber": 7,
+          "role": "attempt",
+          "beat": "first_attempt",
+          "emotion": "doubt"
+        },
+        {
+          "pageNumber": 8,
+          "role": "challenge",
+          "beat": "speak_for",
+          "emotion": "effort"
+        },
+        {
+          "pageNumber": 9,
+          "role": "resolution",
+          "beat": "restore",
+          "emotion": "relief"
+        },
+        {
+          "pageNumber": 10,
+          "role": "emotional_ending",
+          "beat": "warm_close",
+          "emotion": "pride",
+          "supportingBeat": "carry_forward"
+        }
+      ]
+    },
+    {
+      "id": "bp_appeal_sharing_age9_001",
+      "schemaVersion": 2,
+      "version": "1.0.0",
+      "family": "appeal",
+      "editorialName": "III-3 - givingSomethingUp (9-10)",
+      "genre": "gentle_adventure",
+      "theme": "kindness",
+      "ageRange": "9-10",
+      "pageCount": 10,
+      "premise": "Çocuk kendine ait bir şeyi tartar ve gönüllü vererek çözer.",
+      "editorialGuidance": "9 Aralık 2026: 9-10'un kendi örgüsü (7-8'de yok). Taslak, Batuhan okuyacak. Vazgeçilen şey yerine konabilir ve gönüllü verilir; sayfa 8'de çocuk tartar, karar verir. Zorlanmış fedakârlık yok, yetişkin yoksunluğu övmez.",
+      "requires": {
+        "setting": {
+          "anyOf": [
+            [
+              "isTended",
+              "canConceal"
+            ]
+          ]
+        },
+        "casting": [
+          "needsCare"
+        ],
+        "companion": {
+          "allOf": [
+            "isSmall"
+          ]
+        },
+        "discovery": {
+          "allOf": [
+            "impliesNeed"
+          ]
+        }
+      },
+      "forbids": {
+        "companion": [
+          "canCarry"
+        ],
+        "nature": [
+          "person"
+        ],
+        "setting": [
+          "isHazardous"
+        ]
+      },
+      "titlePatterns": [
+        "{{companion.name}} ile Paylaşınca",
+        "Avuçtaki Şey",
+        "{{setting.name}}'nda Bir Hediye",
+        "Vermenin Hafifliği",
+        "{{child.name}}'in Kararı"
+      ],
+      "pages": [
+        {
+          "pageNumber": 1,
+          "role": "hook",
+          "beat": "notice_anomaly",
+          "emotion": "ease"
+        },
+        {
+          "pageNumber": 2,
+          "role": "discovery",
+          "beat": "approach",
+          "emotion": "curiosity"
+        },
+        {
+          "pageNumber": 3,
+          "role": "discovery",
+          "beat": "examine",
+          "emotion": "wonder"
+        },
+        {
+          "pageNumber": 4,
+          "role": "companion",
+          "beat": "meet_companion",
+          "emotion": "sympathy",
+          "supportingBeat": "receive_appeal"
+        },
+        {
+          "pageNumber": 5,
+          "role": "problem",
+          "beat": "commit",
+          "emotion": "determination"
+        },
+        {
+          "pageNumber": 6,
+          "role": "problem",
+          "beat": "obstacle_raises",
+          "emotion": "concern"
+        },
+        {
+          "pageNumber": 7,
+          "role": "attempt",
+          "beat": "tend",
+          "emotion": "tenderness"
+        },
+        {
+          "pageNumber": 8,
+          "role": "challenge",
+          "beat": "give_up_something",
+          "emotion": "effort"
+        },
+        {
+          "pageNumber": 9,
+          "role": "resolution",
+          "beat": "restore",
+          "emotion": "relief"
+        },
+        {
+          "pageNumber": 10,
+          "role": "emotional_ending",
+          "beat": "warm_close",
+          "emotion": "pride",
+          "supportingBeat": "self_recognize"
+        }
+      ]
+    },
+    {
+      "id": "bp_misreading_twosides_age9_001",
+      "schemaVersion": 2,
+      "version": "1.0.0",
+      "family": "misreading",
+      "editorialName": "V-2 - perspectiveShift (9-10)",
+      "genre": "gentle_adventure",
+      "theme": "friendship",
+      "ageRange": "9-10",
+      "pageCount": 10,
+      "premise": "İkisi de gerçeğin yarısını tutuyor; yer değiştirince bütünü görürler.",
+      "editorialGuidance": "9 Aralık 2026: 9-10'un kendi örgüsü (7-8'de yok). Taslak, Batuhan okuyacak. Kimse suçlu değil, kimse düzeltilmiyor. Çocuğun inancı sayfa 2'de kurulur, sayfa 5'te tutmaz; sayfa 8'de iki bakış birleşir. Yol arkadaşı cevabı vermez, bakış açısını verir.",
+      "requires": {
+        "setting": {
+          "anyOf": [
+            [
+              "isOpen",
+              "isTended"
+            ]
+          ]
+        },
+        "casting": [
+          "needsCare",
+          "hesitant"
+        ],
+        "discovery": {
+          "allOf": [
+            "impliesPresence",
+            "impliesNeed"
+          ]
+        }
+      },
+      "forbids": {
+        "companion": [
+          "isLiteralMinded"
+        ],
+        "nature": [
+          "person"
+        ],
+        "setting": [
+          "isHazardous"
+        ]
+      },
+      "titlePatterns": [
+        "{{discovery.title}}'e İki Bakış",
+        "{{companion.name}} Ne Görüyor?",
+        "Yer Değiştirince",
+        "{{setting.name}}'nda İki Hikâye",
+        "Yarım Yarım Bir Gerçek"
+      ],
+      "pages": [
+        {
+          "pageNumber": 1,
+          "role": "hook",
+          "beat": "notice_anomaly",
+          "emotion": "curiosity"
+        },
+        {
+          "pageNumber": 2,
+          "role": "discovery",
+          "beat": "approach",
+          "emotion": "certainty",
+          "supportingBeat": "form_belief"
+        },
+        {
+          "pageNumber": 3,
+          "role": "discovery",
+          "beat": "examine",
+          "emotion": "wonder"
+        },
+        {
+          "pageNumber": 4,
+          "role": "companion",
+          "beat": "meet_companion",
+          "emotion": "surprise",
+          "supportingBeat": "receive_appeal"
+        },
+        {
+          "pageNumber": 5,
+          "role": "problem",
+          "beat": "belief_fails",
+          "emotion": "concern",
+          "supportingBeat": "commit"
+        },
+        {
+          "pageNumber": 6,
+          "role": "attempt",
+          "beat": "first_attempt",
+          "emotion": "doubt"
+        },
+        {
+          "pageNumber": 7,
+          "role": "challenge",
+          "beat": "obstacle_raises",
+          "emotion": "puzzlement"
+        },
+        {
+          "pageNumber": 8,
+          "role": "challenge",
+          "beat": "exchange_views",
+          "emotion": "insight"
+        },
+        {
+          "pageNumber": 9,
+          "role": "resolution",
+          "beat": "restore",
+          "emotion": "relief"
+        },
+        {
+          "pageNumber": 10,
+          "role": "emotional_ending",
+          "beat": "warm_close",
+          "emotion": "warmth",
+          "supportingBeat": "self_recognize"
+        }
+      ]
     }
   ],
   "templates": [

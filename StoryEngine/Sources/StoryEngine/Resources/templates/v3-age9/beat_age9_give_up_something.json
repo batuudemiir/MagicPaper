@@ -1,0 +1,160 @@
+{
+  "schemaVersion": 3,
+  "beat": "give_up_something",
+  "locale": "tr",
+  "ageBand": "9-10",
+  "editorialNote": "9-10 bandı (9 Aralık 2026, 9-10'un kendi örgüleri). AgeBand 9-10: masal 10 sayfa, sayfa 30-60 kelime, cümle en çok 20. Taslak, Batuhan okuyacak. Sayfa 8 (III-3 givingSomethingUp 9-10). Vazgeçilen şey çocuğun kendisinindir, yerine konabilir ve gönüllü verilir. Çocuk tartar, karar verir; yetişkin yoksunluğu övmez.",
+  "lengthClasses": {
+    "solo": "30-60 words — give_up_something is the whole page"
+  },
+  "bannedConstructions": [
+    "hemen",
+    " anında",
+    "yapay zeka",
+    "üret",
+    "oluştur"
+  ],
+  "variants": [
+    {
+      "id": "a9_gu_01",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} cebine elini attı. Orada en sevdiği şey duruyordu, bütün hafta sakladığı şey. Bir an tarttı: kendisi mi daha çok istiyordu, yoksa {{companion.name}} mı daha çok ihtiyaç duyuyordu? Cevap belliydi. Uzattı. Vermek, tahmin ettiğinden daha hafif bir duyguydu.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "solo",
+      "move": "age9_a9_gu_01"
+    },
+    {
+      "id": "a9_gu_02",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "Çözüm aslında {{child.name}}'in yanındaydı, başından beri. Atkısı. Sıcacık, yumuşacık, en sevdiği atkı. Biraz düşündü, çünkü düşünmeden vermek ona göre değildi. Sonra atkıyı çözdü ve {{companion.name}}'ın yanına serdi. Boynu biraz üşüdü ama içi ısındı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "solo",
+      "move": "age9_a9_gu_02"
+    },
+    {
+      "id": "a9_gu_03",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} kendi payını ikiye böldü, sonra o ikinin büyüğünü uzattı. Kimse istememişti; kendisi karar vermişti. {{companion.name}} önce şaşırdı, sonra yavaşça aldı. {{child.name}} kalan küçük parçaya baktı. Fena değildi. Hatta paylaşınca daha güzel görünüyordu.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "solo",
+      "move": "age9_a9_gu_03"
+    },
+    {
+      "id": "a9_gu_04",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "Elinde tek bir şey vardı ve onu kendisi için getirmişti. Bunu ikisi de biliyordu. Yine de verdi. Gönülsüzce değil, düşünerek. \"Sonra bir tane daha bulurum,\" dedi. Bu doğruydu; bazı şeylerin yenisi bulunurdu, bazı anların bulunmazdı.",
+      "requiredSlots": [],
+      "lengthClass": "solo",
+      "move": "age9_a9_gu_04"
+    },
+    {
+      "id": "a9_gu_05",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} çantasını açıp içine baktı: bir defter, bir kalem, bir de en sevdiği mendil. Mendili çıkardı. Bir köşesine kendi adını işlemişti, ama şu an bir yuvaya dönüşmesi gerekiyordu. Katlayıp {{companion.name}}'ın altına yerleştirdi. Ad hâlâ oradaydı, sadece işi değişmişti.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "solo",
+      "move": "age9_a9_gu_05"
+    },
+    {
+      "id": "a9_gu_06",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "Vazgeçmek kolay değildi; {{child.name}} bunu dürüstçe kabul etti. Saklamak istediği şey avucunun içindeydi. Ama {{companion.name}}'ın ona daha çok ihtiyacı vardı, bu da ortadaydı. {{child.name}} avucunu açtı. Bir an boş kaldı, sonra o boşluğu bir sıcaklık doldurdu.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "solo",
+      "move": "age9_a9_gu_06"
+    },
+    {
+      "id": "a9_gu_07",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "\"Bunu al,\" dedi {{child.name}} ve kendi şeyini uzattı. {{companion.name}} almadı önce, emin değildi. {{child.name}} biraz daha yaklaştırdı. \"Gerçekten,\" dedi, \"ben istiyorum.\" Sonunda aldı. {{child.name}} kendini garip bir şekilde zengin hissetti, oysa elinde bir şey eksikti.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "solo",
+      "move": "age9_a9_gu_07"
+    },
+    {
+      "id": "a9_gu_08",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} biraz hesap yaptı, çünkü hesap yapmayı severdi. Kendisinde iki tane vardı, {{companion.name}}'da hiç yoktu. Demek ki adil olan, birini vermekti. Verdi. Hesap tuttu, ama içindeki his hesaptan daha büyük çıktı; bunu da not etti.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "solo",
+      "move": "age9_a9_gu_08"
+    }
+  ]
+}
