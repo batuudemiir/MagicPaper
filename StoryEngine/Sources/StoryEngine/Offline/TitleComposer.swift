@@ -12,8 +12,11 @@ import Foundation
 /// short enough for the band's cover and free of a repeated word — "Kayıp
 /// Kayıp Eldiven" is what a pattern and a discovery's own title can make
 /// together, and neither is wrong alone. A title already in the child's
-/// library is skipped while another pattern is clean; when every one is used,
-/// today's choice stays.
+/// library is skipped while another pattern is clean. When every authored
+/// pattern is used, a reserve of slot-combining titles is tried (9 Aralık
+/// 2026: in a 60-story reading sequence of one mode, the same blueprint comes
+/// back often enough to use up its 5-6 patterns, and the duplicate titles all
+/// came from there). When those are used too, today's choice stays.
 public struct TitleComposer: Sendable {
     public init() {}
 
@@ -52,8 +55,27 @@ public struct TitleComposer: Sendable {
         }
         guard !avoiding.isEmpty else { return today }
         let used = Set(avoiding.map(Self.fold))
-        return usable.first { !used.contains(Self.fold($0)) } ?? today
+        if let fresh = usable.first(where: { !used.contains(Self.fold($0)) }) { return fresh }
+        let reserve = Self.rotate(Self.reservePatterns, seed: seed, salt: blueprint.id.rawValue + ".reserve")
+            .compactMap { pattern -> String? in
+                let rendered = TurkishTextRenderer.render(pattern, slots: slots)
+                guard rendered.isClean, Self.defects(of: rendered.text, band: band).isEmpty else { return nil }
+                return rendered.text
+            }
+        return reserve.first { !used.contains(Self.fold($0)) } ?? today
     }
+
+    /// Tried only after every authored pattern is already in the child's
+    /// library. Each one joins two slots that vary from story to story, so a
+    /// child who has read the same plot many times still meets a new cover.
+    /// No question or exclamation mark (bedtime titles have none), and the
+    /// child's name never leads.
+    static let reservePatterns = [
+        "{{companion.name}} ve {{discovery.title}}",
+        "{{setting.name}}'nda {{discovery.title}}",
+        "{{discovery.title}} ve {{companion.name}}",
+        "{{setting.name}}'nda {{companion.name}}"
+    ]
 
     // MARK: - Cover-readiness
 

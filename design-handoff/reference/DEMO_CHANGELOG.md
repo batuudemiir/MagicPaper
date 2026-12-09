@@ -1,3 +1,9 @@
+### 2026-12-09 · claude/motor-baslik-yedek-1796824092 · Aynı başlığın tekrarı azaldı
+
+- Bir çocuk aynı olay örgüsünü çok kez okuyunca örgünün 5-6 başlık kalıbı tükeniyor ve başlık tekrar ediyordu. Artık kalıplar bitince, iki değişen parçayı birleştiren yedek başlıklar deneniyor ("Tarçın ve Solan Fide", "Gece Bahçesi'nde Solan Fide" gibi). Onlar da bittiyse eski davranış sürüyor.
+- Yedek başlıklarda soru ya da ünlem işareti yok ve çocuğun adıyla başlamıyorlar.
+- Test: StoryEngine CI'da (macOS). Telefonda denenmedi.
+
 ### 2026-12-09 · claude/motor-uyku-orgu2-1796822603 · Uyku masallarına "paylaşılan battaniye" örgüsü (3-4, 9-10)
 
 - Yeni uyku örgüsü: küçük dost serinde uyuyamıyor, çocuk kendi yastığını, battaniyesinin ucunu ya da mendilini kendi isteğiyle paylaşıyor. Engel korku değil, serinlik.

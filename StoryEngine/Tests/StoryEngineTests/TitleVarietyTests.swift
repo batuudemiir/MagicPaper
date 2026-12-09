@@ -87,12 +87,35 @@ final class TitleVarietyTests: XCTestCase {
         XCTAssertNotEqual(TitleComposer.fold("Işık"), TitleComposer.fold("İşik"))
     }
 
+    /// 9 Aralık 2026: authored patterns used up → a reserve title that joins
+    /// two varying slots, not a repeat.
+    func testWhenEveryAuthoredTitleIsUsedAReserveTitleComesNext() throws {
+        let blueprint = try blueprint(patterns: fourPatterns)
+        let authored = Set(fourPatterns.map { TurkishTextRenderer.render($0, slots: slots()).text })
+        let next = composer.compose(blueprint: blueprint, slots: slots(), seed: "s2", avoiding: authored)
+        XCTAssertFalse(authored.contains(next), next)
+        let reserve = Set(TitleComposer.reservePatterns.map { TurkishTextRenderer.render($0, slots: slots()).text })
+        XCTAssertTrue(reserve.contains(next), next)
+        XCTAssertFalse(TitleComposer.isNameLed(next))
+    }
+
     func testWhenEveryTitleIsUsedTodaysChoiceStays() throws {
         let blueprint = try blueprint(patterns: fourPatterns)
         let today = composer.compose(blueprint: blueprint, slots: slots(), seed: "s2")
-        let everything = Set(fourPatterns.map { TurkishTextRenderer.render($0, slots: slots()).text })
+        let everything = Set((fourPatterns + TitleComposer.reservePatterns)
+            .map { TurkishTextRenderer.render($0, slots: slots()).text })
         XCTAssertEqual(
             composer.compose(blueprint: blueprint, slots: slots(), seed: "s2", avoiding: everything), today)
+    }
+
+    /// The reserve renders cleanly for every shipped setting, companion and
+    /// discovery in every band, or is skipped; it never puts a question or an
+    /// exclamation mark on a bedtime cover.
+    func testReservePatternsCarryNoMarks() {
+        for pattern in TitleComposer.reservePatterns {
+            XCTAssertFalse(pattern.contains("?") || pattern.contains("!"), pattern)
+            XCTAssertFalse(TitleComposer.isNameLed(pattern), pattern)
+        }
     }
 
     func testSameInputsIncludingTheLibraryGiveTheSameTitle() throws {
