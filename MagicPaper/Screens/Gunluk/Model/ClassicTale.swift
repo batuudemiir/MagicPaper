@@ -278,7 +278,7 @@ enum ClassicItem: Identifiable, Equatable {
     /// Kapağın altındaki ikinci satır: "Grimm · 12 dk", "Anadolu · 6 masal".
     var meta: String {
         switch self {
-        case .tale(let t): return t.shortMeta
+        case .tale(let t): return t.byline
         case .series(let s, let n): return "\(s.byline) · \(n) \(s.unitName)"
         }
     }

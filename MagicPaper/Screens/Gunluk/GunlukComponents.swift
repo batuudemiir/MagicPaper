@@ -31,6 +31,15 @@ struct ClassicCoverImage: View {
                             y: (geo.size.height - size.height) * focus.y)
                     .frame(width: geo.size.width, height: geo.size.height, alignment: .topLeading)
                     .clipped()
+                    .overlay(alignment: .top) {
+                        // Diğer iki basılı Original kapakta logo çizime dahil.
+                        if asset == "original-kirmizi-atkidaki-kar-tanesi" {
+                            Image("Brand/originalsLogo")
+                                .resizable().scaledToFit()
+                                .frame(width: geo.size.width * 0.42)
+                                .padding(.top, geo.size.height * 0.045)
+                        }
+                    }
             } else {
                 let tone = Self.fallbackTone(seed)
                 // Ana sayfanın dili: pastel ton yalnızca zeminde, simge koyu tonda.
@@ -126,9 +135,8 @@ struct ClassicShelfCard: View {
             VStack(alignment: .leading, spacing: MPSpacing.sm) {
                 ClassicCoverTile(asset: cover, focus: focus, seed: title, width: width, height: height)
                 VStack(alignment: .leading, spacing: 1) {
-                    // İki satır: "Kırmızı Başlıklı Kız" dar kartta kesilmesin.
                     Text(title).mpText(.supporting).foregroundStyle(onDark ? MPColor.textOnAction : MPColor.textPrimary)
-                        .lineLimit(2).multilineTextAlignment(.leading)
+                        .lineLimit(nil).multilineTextAlignment(.leading)
                         .fixedSize(horizontal: false, vertical: true)
                     Text(meta).mpText(.footnote).foregroundStyle(onDark ? MPWorldTone.lav.soft : MPColor.textSecondary)
                         .lineLimit(1)
@@ -418,7 +426,6 @@ struct GunlukNightZone<Content: View>: View {
 /// boşluğunu her sekmenin kaydırmasına verir; yalnızca nefes payı kalır.
 enum GunlukLayout {
     static var bottomClearance: CGFloat {
-        if #available(iOS 26.0, *) { return MPSpacing.xxxl }
         return MPSize.kidTabBarHeight + MPSize.minTouchKid
     }
 }

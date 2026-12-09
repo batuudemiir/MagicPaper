@@ -12,6 +12,7 @@ struct HomeFeed: Equatable {
     var greeting: String
     /// Bu akşamın kartı.
     var tonight: TonightState
+    var featuredBookID: UUID?
     var resumeBook: MPTonight.Resume?
     /// Gece sahnesi: uyku saati ya da saat 20.00–06.00. Başlık yazısı açık
     /// renge, Ragi uykuya geçer.
@@ -45,13 +46,21 @@ struct HomeFeed: Equatable {
         var scene = HomeScenePhase.at(now, calendar: calendar)
         if case .bedtime = tonight { scene = .gece }
         let resumeBook: MPTonight.Resume?
-        if case .resume(let book) = inputs.tonight {
+        let featuredBookID: UUID?
+        switch inputs.tonight {
+        case .resume(let book):
             resumeBook = book
-        } else {
+            featuredBookID = book.storyID
+        case .unread(let daily), .reread(let daily):
             resumeBook = nil
+            featuredBookID = daily.storyID
+        case .readToday, .bedtime:
+            resumeBook = nil
+            featuredBookID = nil
         }
         return HomeFeed(greeting: greeting(at: now, calendar: calendar),
                         tonight: tonight,
+                        featuredBookID: featuredBookID,
                         resumeBook: resumeBook,
                         isNight: scene == .gece,
                         scene: scene,
@@ -71,9 +80,9 @@ struct HomeFeed: Equatable {
             return .resume(progress: resume.progress, title: resume.title,
                            meta: "Sayfa \(resume.page) / \(resume.pageCount)")
         case .unread(let daily):
-            return .unread(title: daily.title, meta: "\(daily.minutes) dakika")
+            return .unread(title: daily.title, meta: "Günün masalı")
         case .reread(let daily):
-            return .reread(title: daily.title, meta: "\(daily.minutes) dakika")
+            return .reread(title: daily.title, meta: "Günün masalı")
         case .readToday:
             return .readToday(canWrite: canWrite)
         }

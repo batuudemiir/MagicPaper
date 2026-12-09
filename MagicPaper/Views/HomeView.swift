@@ -180,12 +180,12 @@ struct HomeView: View {
                     }
                     .accessibilityElement(children: .combine)
                     Spacer(minLength: 0)
-                    MPCircleButton(systemImage: "bell", accessibilityLabel: news.isEmpty ? "Yenilikler" : "Yenilikler, yeni bir şey var",
+                    MPCircleButton(systemImage: "bell", accessibilityLabel: hasUnseenNews ? "Yenilikler, yeni bir şey var" : "Yenilikler",
                                    action: openNews)
                         .overlay(alignment: .topTrailing) {
                             // Sessiz marka noktası: görülmemiş bir yenilik var.
                             if hasUnseenNews {
-                                Circle().fill(MP.C.brand)
+                                Circle().fill(MPWorldTone.lav.edge)
                                     .frame(width: MP.S.x2 + MP.S.x1, height: MP.S.x2 + MP.S.x1)
                                     .overlay(Circle().strokeBorder(MPColor.backgroundSurface, lineWidth: 2))
                                     .offset(x: -MP.S.x1, y: MP.S.x1)
@@ -361,8 +361,15 @@ struct HomeView: View {
             isFavorite: { MPFavorites.shared.contains($0) },
             seriesTotal: { SeriesManager.shared.series(containing: $0)?.episodes.count },
             classics: classics, locale: interfaceLocale)
-        let heroID = recoveredStory?.id ?? firstStory?.id ?? feed.resumeBook?.storyID
-        let items = model.continueItems(limit: 7).filter { $0.id != heroID }
+        let heroID = recoveredStory?.id ?? firstStory?.id ?? feed.featuredBookID
+        let entries = ClassicProgressStore.shared.entries
+        let items = model.continueItems(limit: 7).filter { $0.id != heroID }.map { item in
+            var item = item
+            if item.kind == .classic, let entry = entries[item.id], entry.pageCount > 0 {
+                item.page = (min(max(0, entry.resumePage ?? entry.page) + 1, entry.pageCount), entry.pageCount)
+            }
+            return item
+        }
         if items != halfRead { halfRead = items }
         avatarID = profile.flatMap { HeroLookStore().look(for: $0.id)?.avatar }
     }
@@ -375,11 +382,21 @@ struct HomeView: View {
 
     // MARK: - Haftanın seçkisi
 
-    private var weeklyPicks: [ClassicItem] { Array(ClassicsLibrary.shared.weeklyPicks.prefix(6)) }
+    private var visibleBookIDs: Set<UUID> {
+        var ids = Set(halfRead.map(\.id))
+        if let hero = recoveredStory?.id ?? firstStory?.id ?? feed.featuredBookID { ids.insert(hero) }
+        return ids
+    }
+
+    private var weeklyPicks: [ClassicItem] {
+        let shown = visibleBookIDs
+        return Array(ClassicsLibrary.shared.weeklyPicks.filter { !shown.contains($0.id) }.prefix(6))
+    }
 
     /// MagicPaper Originals rafı: Masallar'daki raf, ana sayfada ilk sekiz kitap.
     private var originals: [ClassicItem] {
-        Array(ClassicsLibrary.shared.items(in: .orijinal).prefix(8))
+        let shown = visibleBookIDs.union(weeklyPicks.map(\.id))
+        return Array(ClassicsLibrary.shared.items(in: .orijinal).filter { !shown.contains($0.id) }.prefix(8))
     }
 
     /// Masallar'dan bir raf: kapaklar yatay kayar, "Tümü" Masallar'da açar.

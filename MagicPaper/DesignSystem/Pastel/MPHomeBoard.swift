@@ -313,9 +313,9 @@ struct HomeModeArtTile: View {
                 Image(asset).resizable().aspectRatio(contentMode: .fit)
                     .frame(height: Self.artHeight)
                     .accessibilityHidden(true)
-                Text(mode.shortTitle).mpText(.supporting).fontWeight(.bold).foregroundStyle(MPColor.textPrimary)
+                Text(mode.title).mpText(.supporting).fontWeight(.bold).foregroundStyle(MPColor.textPrimary)
                     .multilineTextAlignment(.center)
-                    .lineLimit(2)
+                    .lineLimit(nil)
                     .fixedSize(horizontal: false, vertical: true)
             }
             .padding(.vertical, MPSpacing.md)

@@ -171,11 +171,9 @@ struct LibraryHalfReadCover: View {
                     .mpZoomSource(item.id.uuidString, in: readerZoom)
                 ProgressLine(fraction: item.progress)
                     .frame(height: MPSpacing.xs)
-                if !item.art.showsTitle {
-                    Text(item.title).mpText(.footnote).fontWeight(.bold).foregroundStyle(MPColor.textPrimary)
-                        .lineLimit(2).multilineTextAlignment(.leading)
-                        .fixedSize(horizontal: false, vertical: true)
-                }
+                Text(item.title).mpText(.footnote).fontWeight(.bold).foregroundStyle(MPColor.textPrimary)
+                    .lineLimit(nil).multilineTextAlignment(.leading)
+                    .fixedSize(horizontal: false, vertical: true)
                 Text(item.pageLabel).mpText(.footnote).foregroundStyle(MPColor.textSecondary)
                     .lineLimit(2).multilineTextAlignment(.leading)
                     .fixedSize(horizontal: false, vertical: true)

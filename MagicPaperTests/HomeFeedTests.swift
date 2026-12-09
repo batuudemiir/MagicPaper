@@ -52,14 +52,14 @@ final class HomeFeedTests: XCTestCase {
         XCTAssertEqual(HomeFeed.state(for: .resume(resume), canWrite: true),
                        .resume(progress: 0.3, title: "Ay Işığı", meta: "Sayfa 3 / 8"))
         XCTAssertEqual(HomeFeed.state(for: .unread(.init(title: "Kayıp Yıldız", minutes: 6)), canWrite: true),
-                       .unread(title: "Kayıp Yıldız", meta: "6 dakika"))
+                       .unread(title: "Kayıp Yıldız", meta: "Günün masalı"))
         XCTAssertEqual(HomeFeed.state(for: .bedtime(bedtime), canWrite: true), .bedtime(time: "20.30"))
     }
 
     func testFinishedFavoriteOffersToReadAgain() {
         let daily = MPTonight.Daily(title: "Kayıp Yıldız", minutes: 6, isReread: true)
         let state = HomeFeed.state(for: .reread(daily), canWrite: true)
-        XCTAssertEqual(state, .reread(title: "Kayıp Yıldız", meta: "6 dakika"))
+        XCTAssertEqual(state, .reread(title: "Kayıp Yıldız", meta: "Günün masalı"))
         XCTAssertEqual(HomeTonightCopy.make(state).button, "Tekrar oku")
     }
 

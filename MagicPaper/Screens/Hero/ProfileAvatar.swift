@@ -23,8 +23,10 @@ struct ProfileAvatar: Identifiable, Hashable {
         }
     }
 
+    static let defaultAvatar = ProfileAvatar(id: "tarcin-portrait", name: "Tarçın portresi", character: .tarcin, tone: .mint)
+
     static let all: [ProfileAvatar] = [
-        .init(id: "tarcin-portrait", name: "Tarçın portresi", character: .tarcin, tone: .mint),
+        defaultAvatar,
         .init(id: "tarcin-standing", name: "Tarçın", character: .tarcin, tone: .mint),
         .init(id: "tarcin-sitting", name: "Meraklı Tarçın", character: .tarcin, tone: .sky),
         .init(id: "tarcin-resting", name: "Mutlu Tarçın", character: .tarcin, tone: .lav),
@@ -54,35 +56,15 @@ struct ProfileAvatar: Identifiable, Hashable {
     static func of(_ character: Character) -> [ProfileAvatar] { all.filter { $0.character == character } }
 }
 
-/// Profil resmi (24 Kasım 2026, İrem): çocuğun seçtiği avatar; seçilmediyse
-/// yeni hesaplardaki gibi boş yer: lavanta daire ve beyaz sade siluet.
-/// Kahramanın büstü profil resmi olarak kullanılmaz (kahraman kitabındır).
-/// Süs; etiketi çağırandan.
+/// Seçilmiş masal arkadaşı veya varsayılan Tarçın portresi.
 struct ProfilePhoto: View {
     let avatarID: String?
     var size: CGFloat
 
     var body: some View {
-        Group {
-            if let avatar = ProfileAvatar.named(avatarID) {
-                ProfileAvatarFace(avatar: avatar, circle: true)
-            } else {
-                ZStack(alignment: .bottom) {
-                    Circle().fill(MPWorldTone.lav.edge)
-                    MPIcon("person.fill", size: glyph, weight: .regular)
-                        .foregroundStyle(MPColor.backgroundSurface)
-                        .offset(y: glyph * 0.12)
-                }
-                .clipShape(Circle())
-            }
-        }
-        .frame(width: size, height: size)
-        .accessibilityHidden(true)
-    }
-
-    /// Siluet boyu `MP.G`'den, dairenin büyüklüğüne göre.
-    private var glyph: CGFloat {
-        size >= 88 ? MP.G.display : size >= 60 ? MP.G.hero : size >= 40 ? MP.G.xl : MP.G.md
+        ProfileAvatarFace(avatar: ProfileAvatar.named(avatarID) ?? ProfileAvatar.defaultAvatar, circle: true)
+            .frame(width: size, height: size)
+            .accessibilityHidden(true)
     }
 }
 
@@ -139,10 +121,10 @@ struct ProfileAvatarPicker: View {
         }
         .onAppear {
             let look = HeroLookStore().look(for: profile.id)
-            let current = ProfileAvatar.named(look?.avatar)
+            let current = ProfileAvatar.named(look?.avatar) ?? ProfileAvatar.defaultAvatar
             selected = current
             saved = current
-            character = current?.character ?? .tarcin
+            character = current.character
             withAnimation(reduceMotion ? MP.M.easeOut : MP.M.spring) { shown = true }
         }
     }
@@ -157,7 +139,6 @@ struct ProfileAvatarPicker: View {
             }
 
             HStack(spacing: MPSpacing.lg) {
-                // Seçim yokken boş profil resmi (24 Kasım 2026).
                 Group {
                     if let selected {
                         ProfileAvatarFace(avatar: selected)

@@ -200,7 +200,7 @@ struct KidTabBar: View {
                     // Düzen 10: taze çıkartma, Odam'da bir kez sessiz nokta.
                     .overlay(alignment: .topTrailing) {
                         if item.tab == .corner && cornerNews != nil {
-                            Circle().fill(MP.C.brand)
+                            Circle().fill(MPWorldTone.lav.edge)
                                 .frame(width: MP.S.x2, height: MP.S.x2)
                                 .offset(x: MP.S.x1)
                                 .accessibilityHidden(true)
