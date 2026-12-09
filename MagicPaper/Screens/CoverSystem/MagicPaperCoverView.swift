@@ -355,12 +355,12 @@ struct MagicPaperCoverView: View {
                 .minimumScaleFactor(0.55)
 
             if showsBrand {
-                Text("MagicPaper")
+                // Büyük harf elle: Türkçe yerel ayarda `.textCase` "MAGİCPAPER" yazar.
+                Text(verbatim: "MAGICPAPER")
                     .font(.custom(MP.F.body, size: max(size.width * 0.036, 7)).weight(.bold))
                     .tracking(size.width * 0.01)
                     .foregroundStyle(Color.white.opacity(0.55))
                     .shadow(color: Color.black.opacity(0.15), radius: 2, x: 0, y: 1)
-                    .textCase(.uppercase)
                     .lineLimit(1)
             }
         }
