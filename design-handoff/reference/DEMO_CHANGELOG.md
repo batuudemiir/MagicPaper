@@ -1,3 +1,11 @@
+### 2026-12-09 · claude/motor-dokuz-on-orgu-1796785546 · 9-10 yaşa kendi üç olay örgüsü
+
+- "Onun adına konuşmak": çocuk, derdini anlatamayan küçük arkadaşı adına sakin ve net konuşur (8 yeni 9-10 satırı).
+- "Vazgeçmek": çocuk kendine ait bir şeyi tartar ve gönüllü verir; kimse övmez, kimse zorlamaz (8 yeni satır).
+- "İki bakış": çocuk ve arkadaş gerçeğin yarısını tutar, yer değiştirince bütünü görürler (4 yeni satır).
+- Üçü de 7-8'de yok; 9-10 artık 7-8'in örgülerini tekrarlamaktan fazlasını sunuyor.
+- Test: StoryEngine CI'da (macOS). Telefonda denenmedi. Metinler taslak, Batuhan okuyacak.
+
 ### 2026-12-09 · claude/motor-uyku-olay-orgusu-1796776539 · Uyku masallarına iki yeni olay örgüsü
 
 - 5-6 yaş: "Günü geri saymak". Küçük dost bugünü birlikte saymayı önerir, çocuk sabırla bakar, ev toparlanır (6 yeni öneri satırı, 4 eşli bakım satırı).
