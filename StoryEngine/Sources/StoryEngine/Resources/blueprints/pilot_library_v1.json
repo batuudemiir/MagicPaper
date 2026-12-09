@@ -10479,7 +10479,7 @@
       "ageRange": "7-8",
       "pageCount": 8,
       "premise": "Küçük biri uykuya dalarken çocuk pencereye gider ve aya, kimseye söylemediği küçük şeyleri içinden anlatır; sonra yatağına döner ve uyur.",
-      "editorialGuidance": "Faz 1 (9 Aralık 2026): 9-10'daki moonTalk'un 7-8 kardeşi. Taslak, Batuhan okuyacak. Mekanizma sayfa 7'de (`approach`): küçük dost uyuduktan sonra pencereye gitmek, aya içinden konuşmak. Ay cevap vermez; yalnızca orada. Çocuk yataktan uzağa gitmez.",
+      "editorialGuidance": "Faz 1 (9 Aralık 2026): 9-10'daki moonTalk'un 7-8 kardeşi. Taslak, Batuhan okuyacak. Mekanizma sayfa 6'da (`approach`, yanında `patient_wait`): ev sessizleşince pencereye gitmek, aya içinden konuşmak; toparlanma sayfa 7'de. Ay cevap vermez; yalnızca orada. Çocuk yataktan uzağa gitmez.",
       "requires": {
         "setting": {
           "allOf": [
@@ -10550,7 +10550,8 @@
           "pageNumber": 6,
           "role": "challenge",
           "beat": "approach",
-          "emotion": "calm"
+          "emotion": "calm",
+          "supportingBeat": "patient_wait"
         },
         {
           "pageNumber": 7,
