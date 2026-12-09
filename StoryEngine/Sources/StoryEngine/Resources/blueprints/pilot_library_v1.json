@@ -10727,7 +10727,7 @@
       },
       "titlePatterns": [
         "{{companion.name}} ile Paylaşınca",
-        "Avuçtaki Şey",
+        "Avuçta Ne Var?",
         "{{setting.name}}'nda Bir Hediye",
         "Vermenin Hafifliği",
         "{{child.name}}'in Kararı"
@@ -10808,7 +10808,7 @@
       "ageRange": "9-10",
       "pageCount": 10,
       "premise": "İkisi de gerçeğin yarısını tutuyor; yer değiştirince bütünü görürler.",
-      "editorialGuidance": "9 Aralık 2026: 9-10'un kendi örgüsü (7-8'de yok). Taslak, Batuhan okuyacak. Kimse suçlu değil, kimse düzeltilmiyor. Çocuğun inancı sayfa 2'de kurulur, sayfa 5'te tutmaz; sayfa 8'de iki bakış birleşir. Yol arkadaşı cevabı vermez, bakış açısını verir.",
+      "editorialGuidance": "9 Aralık 2026: 9-10'un kendi örgüsü (7-8'de yok). Taslak, Batuhan okuyacak. Kimse suçlu değil, kimse düzeltilmiyor. Çocuğun inancı sayfa 2'de kurulur, sayfa 5'te tutmaz; sayfa 8'de iki bakış birleşir, sayfa 9 çözer (`succeed`, 9-10 V-1 gibi). Yol arkadaşı cevabı vermez, bakış açısını verir.",
       "requires": {
         "setting": {
           "anyOf": [
@@ -10902,7 +10902,7 @@
         {
           "pageNumber": 9,
           "role": "resolution",
-          "beat": "restore",
+          "beat": "succeed",
           "emotion": "relief"
         },
         {
