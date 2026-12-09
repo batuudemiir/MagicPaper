@@ -19,6 +19,8 @@ class AppDelegate: NSObject, UIApplicationDelegate {
     // önce yapılmak zorunda; ardından önceki oturum varsa geri alınır.
     FirebaseBackend.configure()
     AccountService.shared.bootstrap()
+    // Yeni kurulumda ilk profil okumadan yıldızla başlamasın (`MPStars`).
+    MPStars.seedRuleSinceForFreshInstall(hasProfiles: !ProfileManager.shared.profiles.isEmpty)
 
     // Günün masalı ve içerik paketleri arka planda da yenilenir (FAZ 15).
     // Kayıt, açılış bitmeden yapılmak zorunda.
