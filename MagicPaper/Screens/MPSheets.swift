@@ -65,16 +65,16 @@ struct ReaderSettingsSheet: View {
                 }
 
                 moreSection
+
+                // Düğme içeriğin sonunda: alta yapışık durunca son ayarları
+                // ("Uyku saatinde Gece") örtüyordu (9 Aralık incelemesi).
+                // Kapatmak için üstte X ve aşağı çekme zaten var.
+                MPButton(title: "Okumaya dön", fullWidth: true, action: onClose)
+                    .padding(.horizontal, MPSpacing.xl)
             }
             .padding(.horizontal, MPSpacing.screenH)
             .padding(.top, MPSpacing.md)
-            .padding(.bottom, MPSpacing.lg)
-        }
-        .safeAreaInset(edge: .bottom, spacing: 0) {
-            MPButton(title: "Okumaya dön", fullWidth: true, action: onClose)
-                .padding(.horizontal, MPSpacing.xxxl)
-                .padding(.vertical, MPSpacing.md)
-                .background(MPColor.backgroundKid)
+            .padding(.bottom, MPSpacing.xxl)
         }
         // Yarım sayfa açılır: masal arkada görünür kalır, kâğıt ve yazı
         // değişince arkada hemen döner. Kalan ayarlar için yukarı çekilir.
