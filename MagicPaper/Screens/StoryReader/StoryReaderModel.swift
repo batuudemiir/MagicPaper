@@ -15,7 +15,11 @@ protocol ReaderProgressStore {
 @MainActor
 struct LiveReaderProgressStore: ReaderProgressStore {
     func saveProgress(storyID: UUID, page: Int) {
-        if ClassicsCatalog.contains(storyID) {
+        // Original'lar ve günlük akış masalları (`openOriginal`) katalogda yok
+        // ama açılırken klasik defterine yazılıyor (`markOpened`). Defterde
+        // girdisi olan her masalın ilerlemesi oraya gider; yoksa kütüphaneye
+        // yazılmaya çalışılıp DEBUG'da çöküyordu (9 Aralık incelemesi).
+        if ClassicsCatalog.contains(storyID) || ClassicProgressStore.shared.entry(storyID) != nil {
             ClassicProgressStore.shared.saveProgress(storyID, page: page)
             return
         }
