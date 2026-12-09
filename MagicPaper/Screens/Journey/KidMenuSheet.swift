@@ -37,7 +37,9 @@ struct KidMenuSheet: View {
     var body: some View {
         // Ragi'siz (24 Kasım 2026): arkadaki ana sayfanın Ragi'si yeter,
         // ekranda tek Ragi. Soru sheet'in başlığı.
-        MPSheet(title: "Nereye gidelim, \(name)?", onClose: close) {
+        // Tam boy: yedi satır ve "Büyükler için" yarım sayfaya sığmıyor,
+        // menü kesik açılıyordu (9 Aralık incelemesi).
+        MPSheet(title: "Nereye gidelim, \(name)?", onClose: close, height: .full) {
             VStack(alignment: .leading, spacing: MPSpacing.lg) {
                 VStack(spacing: MPSpacing.sm) {
                     ForEach(Self.items) { item in
