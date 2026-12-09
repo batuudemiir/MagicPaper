@@ -2384,7 +2384,7 @@
       "ageRange": "5-6",
       "pageCount": 8,
       "premise": "Önce küçük bir hâli, sonra tamamı: çocuk eşiği kendi geçer.",
-      "editorialGuidance": "Arkadaş AYNI engele tabi olmalı - uçarak, yüzerek veya taşıyarak geçebilen bir arkadaş, yardım etmeyi reddediyor gibi okunur. Eşik ürkütücü olabilir, tehlikeli asla.",
+      "editorialGuidance": "Arkadaş AYNI engele tabi olmalı - uçarak, yüzerek veya taşıyarak geçebilen bir arkadaş, yardım etmeyi reddediyor gibi okunur. Eşik yeni ve bilinmez olabilir; ürkütücü ya da tehlikeli asla. Sakin sürüm (9 Aralık 2026): çocuk korktuğu için değil, emin olmak istediği için durur.",
       "requires": {
         "setting": {
           "allOf": [
@@ -2450,13 +2450,13 @@
           "pageNumber": 3,
           "role": "companion",
           "beat": "meet_companion",
-          "emotion": "hesitation"
+          "emotion": "curiosity"
         },
         {
           "pageNumber": 4,
           "role": "problem",
           "beat": "hesitate",
-          "emotion": "unease"
+          "emotion": "patience"
         },
         {
           "pageNumber": 5,
@@ -2552,14 +2552,14 @@
           "pageNumber": 2,
           "role": "discovery",
           "beat": "examine",
-          "emotion": "unease"
+          "emotion": "curiosity"
         },
         {
           "pageNumber": 3,
           "role": "companion",
           "beat": "meet_companion",
           "supportingBeat": "companion_offers",
-          "emotion": "hesitation"
+          "emotion": "warmth"
         },
         {
           "pageNumber": 4,
