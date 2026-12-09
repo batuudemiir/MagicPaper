@@ -224,6 +224,16 @@ Bu dosya, MagicPaper Kids demo canvas'ının hafızası. Kaynak koddaki CLAUDE.m
 
 ## Değişiklik günlüğü
 
+### 2026-12-09 · claude/rapor-duzeltmeler-p0 · 9 Aralık simülatör incelemesinin düzeltmeleri
+
+- İnceleme raporu: https://claude.ai/artifact/HU4LMtti7yF3ujFHFmD4zC ("Yapılacaklar" listesi). İlk açılış ve yasal sayfalar Batuhan'ın isteğiyle bu turun dışında.
+- Okuyucu: Original ve günlük masalın ilerlemesi klasik defterine yazılıyor (DEBUG çökmesi ve takılı "Kaldığın yerden" kartı); cümle ve paragraf arası satır aralığından dar kalmıyor; düz tırnak “ ” oluyor; Aa ayarlarında "Okumaya dön" son ayarları örtmüyor; "Dinle" ile açılan masal ilk sayfada sesli başlıyor.
+- Masal sonu: karanlık kâğıtta biten uyku masalı gece biçiminde; boş yere ya da karoya dokunmak sayfa çevirmiyor; "Birlikte konuşalım" sorusu bir kez.
+- Çocuk alanı: "Masal yaz"daki ücretsiz hak sayacı kalktı; Profil "+ Ekle" kilitliyken ebeveyn kapısı ve planlar; yeni kurulumda ilk profil okumadan yıldız almıyor; Dolap ve kitaplık renklerinde eksik yıldız sayısı yerine yalnız fiyat; menü tam boy; Profil noktası kırmızı değil mor; Masallar'da boş Sesli rafı gizli, süzgeçli boş sonuçta "Bütün masalları göster"; ana sayfadan açılan aramada Geri ana sayfaya dönüyor; kilit penceresinde Masal ailem/profil için ilgisiz "Kitaplığa bak" yerine "Tamam"; "Tilki Tarçın" etiketi; Masal ailem Kaydet'i soluk değil.
+- Ebeveyn ve diğer: plan adı "MagicPaper Premium"; profil düzenlemede çocuğun seçtiği resim; kapıda Otomatik Doldur balonu yok; özet simgeleri Lucide; kapakta "MAGICPAPER" yerel ayardan bağımsız.
+- Bilerek değişmedi: rozet "x / 69" sayımı (26 Kasım kararı), avatarın menü açması (İrem tasarımı), koyu mod ve masal doğrulayıcısı (onay bekliyor), kullanım verisi varsayılanı (6 Ekim kararı, gönderim onaya bağlı).
+- Test: çalıştırılmadı, derlenmedi, simülatörde görülmedi (disk dolu; plan sonunda tek tur). Eklenen testler: `StarCountTests` (2), `ReaderStoryMappingTests` (1).
+
 ### 2026-12-08 · claude/motor-faz0-1796716809 · Masal motoru Faz 0: başlık, Türkçe ek, ad ve tekrar düzeltmeleri
 
 - Motor denetimi planının (https://claude.ai/artifact/FT2edTJiyVbEsP7rjccH5i) karar istemeyen maddeleri, PR #34.
