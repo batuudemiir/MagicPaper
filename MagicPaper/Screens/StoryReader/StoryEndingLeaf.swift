@@ -84,7 +84,12 @@ struct StoryEndingLeaf: View {
         }
     }
 
-    private var isBedtime: Bool { MPBedtime.isBedtime(settings: settings) }
+    /// Uyku saati ya da karanlık kâğıtta okunan uyku masalı: ikisinde de masal
+    /// sonu sessiz gece biçiminde. Gece kâğıdıyla biten uyku masalının ardından
+    /// parlak mor gök ve tam ekran rozet gelmesin (9 Aralık incelemesi).
+    private var isBedtime: Bool {
+        MPBedtime.isBedtime(settings: settings) || (story.mode == .bedtime && theme.isDark)
+    }
 
     private var hasAwards: Bool { !news.fresh.isEmpty || !news.freshStarLevels.isEmpty }
     /// Anın yalnızca gündüz ve yalnızca bir kez gösterildiği.
