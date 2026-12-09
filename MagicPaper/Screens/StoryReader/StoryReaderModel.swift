@@ -9,7 +9,11 @@ protocol ReaderProgressStore {
 @MainActor
 struct LiveReaderProgressStore: ReaderProgressStore {
     func saveReadingPosition(storyID: UUID, childID: UUID?, resumePage: Int?, furthestPage: Int?) {
-        if ClassicsCatalog.contains(storyID) {
+        // Original'lar ve günlük akış masalları (`openOriginal`) katalogda yok
+        // ama açılırken klasik defterine yazılıyor (`markOpened`). Defterde
+        // girdisi olan her masalın ilerlemesi oraya gider; yoksa hiçbir yere
+        // yazılmıyor, "Kaldığın yerden" kartı takılı kalıyordu (9 Aralık incelemesi).
+        if ClassicsCatalog.contains(storyID) || ClassicProgressStore.shared.entry(storyID) != nil {
             ClassicProgressStore.shared.saveReadingPosition(
                 storyID, for: childID, resumePage: resumePage, furthestPage: furthestPage)
         } else {

@@ -86,11 +86,14 @@ final class StoryContextBuilderTests: XCTestCase {
         XCTAssertEqual(one.map(\.seed), ["s-y1"])
     }
 
-    func testRecentTitlesAreCappedAtTheTitleMemory() {
+    func testRecentTitlesCoverTheWholeLibrary() {
         let library = (0..<20).map { story("Masal \($0)", for: yeliz, daysAgo: Double($0)) }
         let context = build(yeliz, library)
-        XCTAssertEqual(StoryGenerationManager.titleMemory, 12)
-        XCTAssertEqual(context.recentTitles, Set((0..<12).map { "Masal \($0)" }))
+        XCTAssertEqual(StoryGenerationManager.titleMemory, 1_000)
+        XCTAssertEqual(context.recentTitles, Set((0..<20).map { "Masal \($0)" }),
+                       "20. masalın başlığı da kaçınılır; eskiden yalnız son 12'ye bakılıyordu.")
+        let capped = StoryContextBuilder.recentTitles(of: library, for: yeliz, limit: 12)
+        XCTAssertEqual(capped, Set((0..<12).map { "Masal \($0)" }))
     }
 
     func testRecentModesAreNewestFirst() {

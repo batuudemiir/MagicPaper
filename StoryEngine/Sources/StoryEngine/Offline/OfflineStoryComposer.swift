@@ -258,6 +258,8 @@ public struct OfflineStoryComposer: Sendable {
         var unrecognised: [String] = []
         var words: [PageWord] = []
         var pageLength = 0
+        // Bu masalda şimdiye dek okunan cümleler (0.4).
+        var usedSentences = Set<String>()
 
         func flush() {
             guard currentPage != 0, let page = carried[currentPage] else { return }
@@ -358,6 +360,8 @@ public struct OfflineStoryComposer: Sendable {
                 safety: intent.safety,
                 episode: episode,
                 recentVariants: recentVariants,
+                usedInStory: usedSentences,
+                render: { TurkishTextRenderer.render($0, slots: slots).text },
                 seed: storySeed,
                 salt: step.salt + ".v"
             )
@@ -371,6 +375,7 @@ public struct OfflineStoryComposer: Sendable {
                 catalog: catalog, band: blueprint.ageRange)
             pageLength = sentenceStart + rendered.text.count
             sentences.append(rendered.text)
+            usedSentences.formUnion(Self.sentenceKeys(rendered.text))
             if !variant.visualScene.isEmpty { scenes.append(variant.visualScene) }
             variantIDs.append(variant.id)
             authoredSources.append(.init(templateID: template.id.rawValue, variantID: variant.id.rawValue, text: variant.text))
@@ -681,6 +686,8 @@ public struct OfflineStoryComposer: Sendable {
         safety: ContentSafety? = nil,
         episode: EpisodeContext? = nil,
         recentVariants: [Set<ContentID>] = [],
+        usedInStory: Set<String> = [],
+        render: (String) -> String = { $0 },
         seed: String,
         salt: String
     ) throws -> CatalogVariant {
@@ -708,23 +715,50 @@ public struct OfflineStoryComposer: Sendable {
         // D2: çocuğun son masallarında geçen satır soğur. Geçmiş yoksa seçim
         // bit bit eskisiyle aynı kalıyor — bu yüzden iki ayrı yol var, biri
         // "eskisi gibi", öbürü ağırlıklı.
-        guard !recentVariants.isEmpty else {
-            guard episode != nil else {
-                return DeterministicPicker.pick(from: choices, seed: seed, salt: salt)
+        func pick(_ choices: [CatalogVariant]) throws -> CatalogVariant {
+            guard !recentVariants.isEmpty else {
+                guard episode != nil else {
+                    return DeterministicPicker.pick(from: choices, seed: seed, salt: salt)
+                }
+                return choices[DeterministicPicker.mixedIndex(
+                    count: choices.count, seed: seed, salt: salt)]
             }
-            return choices[DeterministicPicker.mixedIndex(
-                count: choices.count, seed: seed, salt: salt)]
+            let weights = choices.map {
+                SelectionScoring.variantWeight(id: $0.id, recent: recentVariants)
+            }
+            let ordered = SelectionScoring.ordered(
+                choices, weights: weights, id: \.id, seed: seed, salt: salt + ".cool")
+            guard let best = ordered.first else {
+                throw OfflineSelectionError.noVariantSatisfying(
+                    constraint: "a line for this page", beat: beat, page: page)
+            }
+            return best
         }
-        let weights = choices.map {
-            SelectionScoring.variantWeight(id: $0.id, recent: recentVariants)
+
+        // Aynı masalda aynı cümle iki kez okunmaz (motor denetimi, 8 Aralık
+        // 2026: 2.400 masalın 24'ünde oluyordu). Önce eskisi gibi seçilir;
+        // yalnız seçilen satırın bir cümlesi bu masalda zaten okunduysa,
+        // okunmamış olanlar arasından yeniden seçilir. Karşılaştırma yazılmış
+        // haliyle yapılır: "{{setting.name}} sessizdi." iki ayrı satırın
+        // içinde olabilir. Tekrar olmayan her masal bit bit aynı kalır;
+        // okunmamış satır yoksa sayfa yine kurulur.
+        guard !usedInStory.isEmpty else { return try pick(choices) }
+        func repeats(_ variant: CatalogVariant) -> Bool {
+            !usedInStory.isDisjoint(with: sentenceKeys(render(variant.text)))
         }
-        let ordered = SelectionScoring.ordered(
-            choices, weights: weights, id: \.id, seed: seed, salt: salt + ".cool")
-        guard let best = ordered.first else {
-            throw OfflineSelectionError.noVariantSatisfying(
-                constraint: "a line for this page", beat: beat, page: page)
-        }
-        return best
+        let first = try pick(choices)
+        guard repeats(first) else { return first }
+        let unused = choices.filter { !repeats($0) }
+        return unused.isEmpty ? first : try pick(unused)
+    }
+
+    /// The sentences of a rendered line that count as "the same sentence"
+    /// when read twice: longer than three words, compared as written.
+    /// Short ones ("Yeliz gülümsedi.") may come back without being noticed.
+    static func sentenceKeys(_ text: String) -> Set<String> {
+        Set(text.split(whereSeparator: { ".!?\n…".contains($0) })
+            .map { $0.trimmingCharacters(in: .whitespaces) }
+            .filter { $0.split(separator: " ").count > 3 })
     }
 
     /// Every line that could serve this page for this binding.
@@ -947,7 +981,7 @@ public struct OfflineStoryComposer: Sendable {
         family: FamilyCast? = nil
     ) -> [String: TurkishTextRenderer.Slot] {
         var table: [String: TurkishTextRenderer.Slot] = [
-            "child.name": .init(childName, isProperNoun: true),
+            "child.name": .init(TurkishGrammar.displayName(childName), isProperNoun: true),
             "setting.name": .init(
                 content.setting.name,
                 isProperNoun: content.setting.isProperNoun,
@@ -980,7 +1014,7 @@ public struct OfflineStoryComposer: Sendable {
         ]
         if let family {
             // The parent typed it, so it is a name: "Ela'ya", never "elaya".
-            table["family.name"] = .init(family.name, isProperNoun: true)
+            table["family.name"] = .init(TurkishGrammar.displayName(family.name), isProperNoun: true)
             if let kind = family.animalKind {
                 // A kind is a common noun and softens: "köpeğe".
                 table["family.kind"] = .init(

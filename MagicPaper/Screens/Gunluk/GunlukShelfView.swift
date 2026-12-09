@@ -65,7 +65,11 @@ struct GunlukShelfView: View {
                     VStack(alignment: .leading, spacing: MPSpacing.lg) {
                         HStack(spacing: MPSpacing.md) {
                             GunlukStageButton(systemImage: "chevron.left", label: "Geri") {
-                                if !path.isEmpty { path.removeLast() }
+                                if startsSearching && app.router.searchReturnsHome {
+                                    app.router.searchReturnsHome = false
+                                    path.removeAll()
+                                    app.router.tab = .home
+                                } else if !path.isEmpty { path.removeLast() }
                             }
                             if let shelf {
                                 MPIcon(shelf.symbol, size: MP.G.md, weight: .semibold)
@@ -181,7 +185,11 @@ struct GunlukShelfView: View {
         MPStateView(mascot: .thinking,
                     title: startsSearching && !query.isEmpty ? "Bu adla bir masal bulamadık" : "Bu rafta henüz masal yok",
                     message: startsSearching ? "Başka bir kelimeyle dene ya da raflara göz at." : "Yeni masallar yolda.") {
-            EmptyView()
+            // Süzgeç seçiliyken boş sonuç: tek dokunuşla bütün masallara dön
+            // (9 Aralık incelemesi).
+            if narrow != .all {
+                MPButton(title: "Bütün masalları göster", kind: .secondary) { narrow = .all }
+            }
         }
         .padding(.vertical, MPSpacing.xl)
     }

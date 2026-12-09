@@ -62,6 +62,23 @@ final class StarCountTests: XCTestCase {
         XCTAssertEqual(score, 2, "yalnızca 12 Ekim'in okuma sabahı ve masalı")
     }
 
+    func testAFreshInstallStartsWithoutAMorningStar() {
+        let defaults = UserDefaults(suiteName: "StarCountTests.fresh")!
+        defaults.removePersistentDomain(forName: "StarCountTests.fresh")
+        MPStars.seedRuleSinceForFreshInstall(hasProfiles: false, defaults: defaults)
+        let ruleSince = MPStars.ruleSince(in: defaults, now: at(13, 9))
+        let score = MPStars.score(createdAt: at(13, 9), ruleSince: ruleSince, readingDays: [], finished: 0,
+                                  now: at(13, 10), calendar: calendar)
+        XCTAssertEqual(score, 0, "okumadan yıldız yok")
+    }
+
+    func testAnUpdatedDeviceKeepsItsSwitchMoment() {
+        let defaults = UserDefaults(suiteName: "StarCountTests.update")!
+        defaults.removePersistentDomain(forName: "StarCountTests.update")
+        MPStars.seedRuleSinceForFreshInstall(hasProfiles: true, defaults: defaults)
+        XCTAssertNil(defaults.object(forKey: MPStars.ruleSinceKey))
+    }
+
     func testSkippedDaysAfterTheSwitchBringNothing() {
         let quiet = MPStars.score(createdAt: at(1, 9), ruleSince: at(1, 9), readingDays: [], finished: 0,
                                   now: at(11, 9), calendar: calendar)

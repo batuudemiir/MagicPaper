@@ -153,6 +153,8 @@ struct StoryCreationFlow: View {
         VStack(spacing: 0) {
             if showsHeader {
                 header
+                // Ücretsiz hak notu yalnızca ebeveyn modunda (`freeStoryNote`):
+                // çocuk alanında sayı ve geri sayım yok (CLAUDE.md, 20 Kasım 2026).
                 if let freeStoryNote {
                     Text(freeStoryNote)
                         .mpText(.footnote)

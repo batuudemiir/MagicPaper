@@ -342,7 +342,7 @@ struct SettingsView: View {
             MPRowDivider(area: .parent)
             ParentRowButton(systemImage: "crown", tone: .yellow,
                             title: subscriptionManager.isPremium ? "Aboneliği kapat" : "Aboneliği aç",
-                            subtitle: subscriptionManager.isPremium ? "Ücretsiz plana döner" : "Hikaye Kahramanı planını açar") {
+                            subtitle: subscriptionManager.isPremium ? "Ücretsiz plana döner" : "MagicPaper Premium'u açar") {
                 if subscriptionManager.isPremium {
                     subscriptionManager.cancelSubscription()
                     app.showToast("Abonelik kapatıldı", symbol: "crown.fill")

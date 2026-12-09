@@ -123,17 +123,19 @@ struct HomeFeed: Equatable {
 
     // MARK: - Selam
 
-    /// Selamın değiştiği saatler: 05, 11, 17, 22.
-    static let greetingHours = [5, 11, 17, 22]
+    /// Selamın değiştiği saatler: sahnenin saatleriyle aynı, 06, 10, 17, 20
+    /// (3 Aralık 2026, Batuhan). Gündüz sahnesinde "Günaydın", gece
+    /// sahnesinde "İyi akşamlar" yazmasın.
+    static let greetingHours = HomeScenePhase.startHours
 
     /// Saate göre selam: akşam açılan bir masal uygulamasına "günaydın"
     /// demek, ürünün ne için var olduğunu bilmemek olurdu.
     static func greeting(at date: Date, calendar: Calendar = .current) -> String {
-        switch calendar.component(.hour, from: date) {
-        case 5..<11:  return "Günaydın,"
-        case 11..<17: return "İyi günler,"
-        case 17..<22: return "İyi akşamlar,"
-        default:      return "İyi geceler,"
+        switch HomeScenePhase.at(date, calendar: calendar) {
+        case .sabah:  return "Günaydın,"
+        case .gunduz: return "İyi günler,"
+        case .aksam:  return "İyi akşamlar,"
+        case .gece:   return "İyi geceler,"
         }
     }
 
@@ -149,7 +151,7 @@ struct HomeFeed: Equatable {
         let startOfDay = calendar.startOfDay(for: now)
         for dayOffset in 0...1 {
             guard let day = calendar.date(byAdding: .day, value: dayOffset, to: startOfDay) else { continue }
-            for hour in greetingHours + HomeScenePhase.startHours {
+            for hour in greetingHours {
                 if let mark = calendar.date(bySettingHour: hour, minute: 0, second: 0, of: day) { marks.append(mark) }
             }
         }

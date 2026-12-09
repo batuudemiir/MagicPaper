@@ -244,6 +244,7 @@ struct HomeView: View {
         MPHaptics.tap()
         app.router.tab = .gunluk
         app.router.masallarPath = [.search]
+        app.router.searchReturnsHome = true
     }
 
     /// Açık çocuğun kademesi; profil yokken okuyan çocuğun düzeni.

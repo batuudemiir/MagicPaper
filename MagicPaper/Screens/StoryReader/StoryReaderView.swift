@@ -232,6 +232,8 @@ struct StoryReaderView: View {
         .accessibilityAction(named: "Önceki sayfa") { model.previous() }
         .onAppear(perform: open)
         .onDisappear(perform: closeDown)
+        // Masal yatayda da okunur; uygulamanın geri kalanı dikey.
+        .mpAllowsLandscape()
         .onChange(of: scenePhase) { _, phase in
             // Sayfa çevrilirken arka plana geçilebilir (§25).
             if phase != .active {
@@ -326,6 +328,13 @@ struct StoryReaderView: View {
         if scenePhase == .active { openedAt = Date() }
         talkPrompts = StoryTalkPrompts.pagePrompts(for: story)
         MPHaptics.prepare()
+        // "Dinle" ile açılan masal kapakta beklemesin: ilk sayfaya geçip
+        // okumaya başlar. Eskiden kapakta sessiz kalıyordu, düğme hiçbir şey
+        // yapmıyor sanılıyordu (9 Aralık incelemesi).
+        if app.readerListens, model.currentPage == nil, !model.isOnEndingLeaf,
+           let first = model.story.leaves.firstIndex(where: { $0.page != nil }) {
+            model.go(toLeaf: first)
+        }
         if app.readerShouldSpeak(settings: settings), let text = model.currentPage?.spokenText {
             speakPage(text)
         }

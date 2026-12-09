@@ -81,6 +81,8 @@ final class DesignSystemSnapshotTests: XCTestCase {
             height: 200, largeHeight: 420)
     }
 
+    /// 3 Aralık 2026: kartın sahnesi Masal Çayırı (6:5, alttan hizalı); referans
+    /// o gün yeniden kaydedildi.
     func testSnapshotHeroCardStates() {
         assertBoth(
             VStack(spacing: MP.S.x4) {

@@ -52,7 +52,10 @@ struct PreparationNotebook: View {
             if let facts, reached(.cast) {
                 MPFlowLayout(spacing: MP.S.x2) {
                     ForEach(Array(StoryPreparationScript.castNames(facts).enumerated()), id: \.offset) { index, name in
-                        CastTag(name: name, color: index == 0 ? childColor : nil)
+                        // Etiket kendi başına durur: "tilki Tarçın" değil "Tilki Tarçın"
+                        // (cümle içindeki küçük harf, `line(for:)`, doğru kalır).
+                        CastTag(name: name.prefix(1).uppercased(with: Locale(identifier: "tr_TR")) + name.dropFirst(),
+                                color: index == 0 ? childColor : nil)
                     }
                 }
                 .transition(.opacity)

@@ -12,6 +12,14 @@
 - SHA256, 62 görsel decode, yeni alpha ve bütün önceki seçimin korunması kontrolleri geçti; iki iOS regresyon testi eklendi fakat Xcode test/build/simülatör çalıştırılmadı (disk yaklaşık 3 GB boş; diğer yerel çalışmalar korunuyor).
 - Dosyalar: StoryArtResources/p56-story-art-v4.json ve iki yeni .mpart, P56StoryArtPolicy.swift, P56StoryArtPolicyTests.swift.
 
+### 2026-12-03 · claude/project-thread-twmm4y · Denetim düzeltmeleri (PR #31)
+
+- Deneme bitmeden hatırlatma: deneme sürerken bitişten 2 gün önce 19.00'da yerel bildirim (`MPTrialReminder`); izin satın almanın hemen ardından istenir, iptalde silinir.
+- Release beyanları: `UIBackgroundModes` içinden `audio` ve manifestten `AudioData` çıktı (sesli özellikler kapalı); geçersiz bildirim izin anahtarı silindi, `armv7` yerine `arm64`.
+- Ekran yönü: uygulama dikey, yalnızca okuyucu yatay da olur (`MPOrientationLock`).
+- Boyut: 16 kullanılmayan görsel seti silindi, v4 portreler 1024 px; asset kataloğu 94 MB'tan 68 MB'a.
+- Test: `TrialReminderTests` CI'da geçti; HeroCard snapshot referansı CI koşucusunda yeniden kaydedildi. Telefonda denenmedi.
+
 ### 2026-12-03 · main@338a4871 · Açık işler main'e birleşti, iPhone'a kuruldu
 
 - Birleşenler: origin/main (#26, #27), #28 gizlilik beyanı, #16'nın son commit'i (YAYIN.md iPad/Kids kararı), #23'ün son main birleşmesi, #29 ana sayfa dört saat sahnesi. #14, #15, #17-#22 zaten yerel main'deydi (1 Aralık birleşimleri), şimdi origin'e de gidiyor.
@@ -230,6 +238,16 @@ Bu dosya, MagicPaper Kids demo canvas'ının hafızası. Kaynak koddaki CLAUDE.m
 
 ## Değişiklik günlüğü
 
+### 2026-12-09 · claude/rapor-duzeltmeler-p0 · 9 Aralık simülatör incelemesinin düzeltmeleri
+
+- İnceleme raporu: https://claude.ai/artifact/HU4LMtti7yF3ujFHFmD4zC ("Yapılacaklar" listesi). İlk açılış ve yasal sayfalar Batuhan'ın isteğiyle bu turun dışında.
+- Okuyucu: Original ve günlük masalın ilerlemesi klasik defterine yazılıyor (DEBUG çökmesi ve takılı "Kaldığın yerden" kartı); cümle ve paragraf arası satır aralığından dar kalmıyor; düz tırnak “ ” oluyor; Aa ayarlarında "Okumaya dön" son ayarları örtmüyor; "Dinle" ile açılan masal ilk sayfada sesli başlıyor.
+- Masal sonu: karanlık kâğıtta biten uyku masalı gece biçiminde; boş yere ya da karoya dokunmak sayfa çevirmiyor; "Birlikte konuşalım" sorusu bir kez.
+- Çocuk alanı: "Masal yaz"daki ücretsiz hak sayacı kalktı; Profil "+ Ekle" kilitliyken ebeveyn kapısı ve planlar; yeni kurulumda ilk profil okumadan yıldız almıyor; Dolap ve kitaplık renklerinde eksik yıldız sayısı yerine yalnız fiyat; menü tam boy; Profil noktası kırmızı değil mor; Masallar'da boş Sesli rafı gizli, süzgeçli boş sonuçta "Bütün masalları göster"; ana sayfadan açılan aramada Geri ana sayfaya dönüyor; kilit penceresinde Masal ailem/profil için ilgisiz "Kitaplığa bak" yerine "Tamam"; "Tilki Tarçın" etiketi; Masal ailem Kaydet'i soluk değil.
+- Ebeveyn ve diğer: plan adı "MagicPaper Premium"; profil düzenlemede çocuğun seçtiği resim; kapıda Otomatik Doldur balonu yok; özet simgeleri Lucide; kapakta "MAGICPAPER" yerel ayardan bağımsız.
+- Bilerek değişmedi: rozet "x / 69" sayımı (26 Kasım kararı), avatarın menü açması (İrem tasarımı), koyu mod ve masal doğrulayıcısı (onay bekliyor), kullanım verisi varsayılanı (6 Ekim kararı, gönderim onaya bağlı).
+- Test: çalıştırılmadı, derlenmedi, simülatörde görülmedi (disk dolu; plan sonunda tek tur). Eklenen testler: `StarCountTests` (2), `ReaderStoryMappingTests` (1).
+
 ### 2026-12-09 · claude/masal-yaz-kontrol · 78c7aa01 üstüne dört küçük düzeltme
 
 - Profil kartı: resim her zaman bir yüz olduğu için ipucu hep "Profilini düzenle" (önce varsayılan Tarçın görünürken "Profil resmini seç" ve "+" yazıyordu).
@@ -410,6 +428,18 @@ Bu dosya, MagicPaper Kids demo canvas'ının hafızası. Kaynak koddaki CLAUDE.m
 - Bulgular: CI UI testlerini atlıyor; erişilebilirlik ağacı için beklenen başarısızlık, kontrast istisnaları, 20 anahtarlı İngilizce katalog ve macOS Bash lastpipe uyumsuzluğu mevcut. Paylaşılmış ses silme hata yolu ayrıca doğrulanmalı.
 - P56 statik Release kapısı geçti; tasarım kontrolünde lastpipe hatası nedeniyle sonuç kesin kabul edilmedi. Derleme, birim/UI testleri ve gerçek cihaz testi çalıştırılmadı; CoreSimulatorService erişilemedi.
 - Etkilenen dosya: yalnızca bu günlük. İnceleme ve önceliklendirilmiş öneriler sohbet raporunda.
+
+### 2026-12-08 · claude/motor-faz0-1796716809 · Masal motoru Faz 0: başlık, Türkçe ek, ad ve tekrar düzeltmeleri
+
+- Motor denetimi planının (https://claude.ai/artifact/FT2edTJiyVbEsP7rjccH5i) karar istemeyen maddeleri, PR #34.
+- 0.2: `shared_content_library_v2.json`'da 20 nesneye kapak adı (`titleName`). Küçük harfli başlık 168/2.400 → 0. Katalog sürümü 2.1.0 bilerek artırılmadı (sanat manifestoları bu sürüme bağlı).
+- 0.3: ince *l* ile biten cins isimler ince ek alıyor ("kristalin", "rolü"); "kristalın/kristala" 20 → 0. ë, é, ï, ä, á, ó, ú ünlü sayılıyor ("Zoë'ye"). Küçük harfle girilen ad masalda Türkçe kurala göre büyüyor (`TurkishGrammar.displayName`, "irem" → "İrem"); çocuk adı, Masal ailem adı ve P56.
+- 0.4: seçilen satırın bir cümlesi masalda zaten okunduysa okunmamış satırlardan seçiliyor (yazılmış haliyle karşılaştırılır). Tekrarı olmayan masallar bit bit aynı.
+- 0.5: uygulama son 12 yerine bütün kütüphanenin başlıklarını motora veriyor (`titleMemory = 1_000`). Okuma dizilerinde tekrar başlık 720 → 186 (180 masallık 16 dizi).
+- 0.6: çeşitlilik ölçümü 5 yerine 12 kesitte; `motor-denetimi` iş akışı ölçümü günlüğe yazıyor.
+- Bilerek değişmeyen: uyku ve macera içeriği (Faz 1-2, Batuhan'ın kararını bekliyor), içerik kopyasının tekleştirilmesi (Faz 4).
+- Test: ilk commit'te (a074f61) motor paketi 1.243 vakadan 1.242 yeşil; kırmızı olan yeni tekrar testiydi ("Ay Pencereli Oda sessizdi" iki ayrı satırda), cümle düzeyi karşılaştırmayla düzeltildi. Düzeltmeli commit'te (9c2d009) motor paketi 1.243/1.243 yeşil, deneyde masal içi aynı cümle 24/2.400 → 0, uygulama CI'ı (Build and Test) yeşil. Taban kaydı `Content/variation_baseline.json`'ın 8. kaydı (CI ölçümü). Telefonda bakılmadı.
+- Dosyalar: `TurkishGrammar.swift`, `OfflineStoryComposer.swift`, `P56Personalization.swift`, `shared_content_library_v2.json`, `StoryGenerationManager.swift`, `EngineAuditFixTests.swift`, `EngineAuditExperimentTests.swift`, `VariationBaselineTests.swift`, `StoryContextBuilderTests.swift`, `motor-denetimi.yml`.
 
 ### 2026-12-02 · claude/project-thread-ap8dos · Kitap sayfası kimliği
 

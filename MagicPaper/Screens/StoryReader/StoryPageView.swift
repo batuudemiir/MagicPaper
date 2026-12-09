@@ -298,7 +298,8 @@ struct StoryPageView: View {
     }
 
     private var legacyNarrative: some View {
-        VStack(alignment: .leading, spacing: readSize.points * 0.55) {
+        // Paragraf arası satır aralığının üstünde kalır (9 Aralık incelemesi).
+        VStack(alignment: .leading, spacing: readSize.points * (spacing.factor + 0.4)) {
             if !page.title.isEmpty {
                 Text(page.title)
                     .font(MP.F.displaySM())
@@ -325,11 +326,15 @@ struct StoryPageView: View {
         let hasTitle = !page.title.isEmpty
         let offset = hasTitle ? 1 : 0
         let size = layout == .breath ? readSize.larger.points : readSize.points
+        // Bloklar arası boşluk, bloğun kendi satır aralığından küçük olursa
+        // cümle içinde kırılan satır cümleler arasından açık duruyordu
+        // (9 Aralık incelemesi). Ayrım her zaman satır aralığının üstünde.
+        let lineGap = size * (layout == .breath ? max(spacing.factor, MP.ReadSpacing.rahat.factor) : spacing.factor)
         let gaps = blocks.enumerated().map { index, block in
             if index == 0 { return hasTitle ? readSize.points * 0.55 : 0 }
-            if layout == .paragraphs { return readSize.points * 0.55 }
+            if layout == .paragraphs { return lineGap + readSize.points * 0.4 }
             return block.sourceParagraph == blocks[index - 1].sourceParagraph
-                ? size * 0.55 : readSize.points * 0.55 + size * 0.5
+                ? lineGap + size * 0.2 : lineGap + size * 0.7
         }
         let quiet = Set(blocks.indices.filter { $0 > 0 && blocks[$0].quiet }.map { $0 + offset })
         return ReaderRhythmLayout(gaps: (hasTitle ? [0] : []) + gaps,
@@ -421,7 +426,8 @@ struct StoryPageView: View {
         let lineGap = size * max(spacing.factor, MP.ReadSpacing.rahat.factor)
         let word = breathWordMark
         ForEach(Array(ReaderText.breathLines(of: page.paragraphs).enumerated()), id: \.offset) { p, lines in
-            VStack(alignment: .leading, spacing: size * 0.55) {
+            // Cümleler arası, cümle içi satır aralığından biraz açık (9 Aralık).
+            VStack(alignment: .leading, spacing: lineGap + size * 0.2) {
                 ForEach(Array(lines.enumerated()), id: \.offset) { l, line in
                     // Sesli okumada okunan kelime fosforlu kalemle; satırın gerisi olduğu gibi.
                     let mark = word.flatMap { $0.paragraph == p && $0.line == l ? $0 : nil }

@@ -225,7 +225,27 @@ extension ReaderStory {
             .components(separatedBy: "\n")
             .map { $0.trimmingCharacters(in: .whitespaces) }
             .split(whereSeparator: \.isEmpty)
-            .map { $0.joined(separator: " ") }
+            .map { typographicQuotes($0.joined(separator: " ")) }
+    }
+
+    /// Düz tırnak (") kâğıtta daktilo gibi duruyor (9 Aralık incelemesi):
+    /// açılan “, kapanan ” olur. Boşluktan ya da satır başından sonra gelen
+    /// tırnak açar, gerisi kapatır. Karakter sayısı değişmez; sesli okuma ve
+    /// kelime işaretleri aynı aralıkları kullanır.
+    static func typographicQuotes(_ text: String) -> String {
+        guard text.contains("\"") else { return text }
+        var out = ""
+        var previous: Character?
+        for ch in text {
+            if ch == "\"" {
+                let opens = previous == nil || previous!.isWhitespace || "([{—–-".contains(previous!)
+                out.append(opens ? "\u{201C}" : "\u{201D}")
+            } else {
+                out.append(ch)
+            }
+            previous = ch
+        }
+        return out
     }
 
     /// Hangi dosya adının yükleneceği.

@@ -29,16 +29,30 @@ struct MPLockedSheet: View {
             .frame(maxWidth: .infinity, alignment: .leading)
         } footer: {
             VStack(spacing: MP.S.x2) {
-                MPButton(title: "Kitaplığa bak", fullWidth: true) {
-                    app.router.closeSheet { app.router.tab = .library }
+                // Kitaplık yalnızca masalla ilgili kilitlerde bir çıkış; Masal
+                // ailem ya da yeni profil kilidinde konuyla ilgisizdi
+                // (9 Aralık incelemesi). Orada tek düğme: "Tamam".
+                if pointsToLibrary {
+                    MPButton(title: "Kitaplığa bak", fullWidth: true) {
+                        app.router.closeSheet { app.router.tab = .library }
+                    }
+                    MPButton(title: "Şimdi değil", kind: .ghost, fullWidth: true, action: close)
+                } else {
+                    MPButton(title: "Tamam", fullWidth: true, action: close)
                 }
-                MPButton(title: "Şimdi değil", kind: .ghost, fullWidth: true, action: close)
             }
         }
         .onAppear { MPLockedInterest.record(capability, childName: ProfileManager.shared.currentProfile?.name) }
     }
 
     private func close() { app.router.sheet = nil }
+
+    private var pointsToLibrary: Bool {
+        switch capability {
+        case .familyCast, .multipleChildren, .ownVoice, .pdfBook: return false
+        default: return true
+        }
+    }
 
     private var copy: MPLockedCopy { MPLockedCopy(capability) }
 }

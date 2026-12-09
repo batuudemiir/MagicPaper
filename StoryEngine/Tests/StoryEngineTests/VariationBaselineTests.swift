@@ -25,7 +25,16 @@ final class VariationBaselineTests: XCTestCase {
         // kesit kazandı. Yeni kesit tabanda yok, o yüzden eşik testi onu
         // atlıyor (`baseline.report(mode:band:)` nil döner) ve ilk kaydı
         // bu turun ölçümüyle giriyor.
-        (.learning, AgeBand(lowerBound: 3, upperBound: 4))
+        (.learning, AgeBand(lowerBound: 3, upperBound: 4)),
+        // 8 Aralık 2026 (motor denetimi, plan 0.6): ölçülmeyen yedi kesit.
+        // Eşik, ilk kayıtları alınana dek onları atlar.
+        (.adventure, AgeBand(lowerBound: 3, upperBound: 4)),
+        (.learning, AgeBand(lowerBound: 7, upperBound: 8)),
+        (.adventure, AgeBand(lowerBound: 7, upperBound: 8)),
+        (.bedtime, AgeBand(lowerBound: 7, upperBound: 8)),
+        (.learning, AgeBand(lowerBound: 9, upperBound: 10)),
+        (.adventure, AgeBand(lowerBound: 9, upperBound: 10)),
+        (.bedtime, AgeBand(lowerBound: 9, upperBound: 10))
     ]
 
     /// Baseline dosyası repo kökünde, doğrulayıcı tabanının yanında.

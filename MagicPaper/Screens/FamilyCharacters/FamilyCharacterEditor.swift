@@ -120,8 +120,8 @@ struct FamilyCharacterEditor: View {
 
             MPButton(title: FamilyCharacterCopy.save, fullWidth: true) { save() }
                 // Devre dışı değil: eksik bir şey varsa basınca söyler. Ad
-                // kuralları ancak böyle görünür olur.
-                .opacity(canSave ? 1 : 0.6)
+                // kuralları ancak böyle görünür olur. Saydamlık yok: soluk mor
+                // ne etkin ne devre dışı görünüyordu (tasarım yasası, Derinlik).
                 .accessibilityHint(canSave ? "" : FamilyCharacterCopy.saveIncompleteHint)
                 .padding(.horizontal, MPSpacing.xxxl)
                 .padding(.vertical, MPSpacing.md)

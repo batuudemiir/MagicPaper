@@ -152,7 +152,9 @@ class RevenueCatManager: ObservableObject {
                 if let customerInfo = customerInfo {
                     logger.debug("✅ Purchase successful!")
                     self?.customerInfo = customerInfo
-                    self?.updateSubscriptionManager(with: customerInfo)
+                    // Paywall deneme takviminde hatırlatma sözünü okudu; izin
+                    // yalnızca bu anda istenir (MPTrialReminder).
+                    self?.updateSubscriptionManager(with: customerInfo, askForTrialReminder: true)
                     completion(customerInfo.entitlements["premium"]?.isActive == true, nil)
                 } else {
                     logger.warning("⚠️ Purchase completed but no customer info")
@@ -207,8 +209,16 @@ class RevenueCatManager: ObservableObject {
     
     // MARK: - Subscription Manager Integration
     
-    private func updateSubscriptionManager(with customerInfo: CustomerInfo) {
+    private func updateSubscriptionManager(with customerInfo: CustomerInfo,
+                                           askForTrialReminder: Bool = false) {
         let hasPremium = customerInfo.entitlements["premium"]?.isActive == true
+
+        // Deneme bitiş hatırlatması: deneme sürüyorsa planlanır, iptal ya da
+        // ücretli döneme geçişte silinir (Paywall'un deneme takvimi sözü).
+        let trialEnd = Self.trialEnd(in: customerInfo)
+        Task { @MainActor in
+            await MPTrialReminder.sync(trialEnd: trialEnd, requestPermission: askForTrialReminder)
+        }
         
         logger.debug("🔄 Updating SubscriptionManager...")
         logger.debug("   Premium active: \(hasPremium)")
@@ -232,7 +242,14 @@ class RevenueCatManager: ObservableObject {
     }
     
     // MARK: - Helpers
-    
+
+    /// Süren ve yenilenecek ücretsiz denemenin bitişi; yoksa `nil`.
+    static func trialEnd(in customerInfo: CustomerInfo) -> Date? {
+        guard let premium = customerInfo.entitlements["premium"], premium.isActive,
+              premium.periodType == .trial, premium.willRenew else { return nil }
+        return premium.expirationDate
+    }
+
     var isPremium: Bool {
         customerInfo?.entitlements["premium"]?.isActive == true
     }

@@ -74,6 +74,12 @@ struct StoryEndingLeaf: View {
                     .accessibilityHidden(true)
             }
         }
+        // Masal sonunda boş bir yere ya da karoya dokunmak sayfa çevirmesin:
+        // sol kenar dokunuşu çocuğu son sayfaya geri atıyordu (9 Aralık
+        // incelemesi). Düğmeler kendi dokunuşunu alır; geri dönmek için
+        // kaydırma yerinde (`ReaderTimeUpLeaf` ile aynı yol).
+        .contentShape(Rectangle())
+        .onTapGesture { }
         .accessibilityElement(children: .contain)
         .accessibilityLabel("Masal bitti")
         .task(id: "\(isCurrent)-\(momentDone)") {
@@ -85,7 +91,12 @@ struct StoryEndingLeaf: View {
         }
     }
 
-    private var isBedtime: Bool { MPBedtime.isBedtime(settings: settings) }
+    /// Uyku saati ya da karanlık kâğıtta okunan uyku masalı: ikisinde de masal
+    /// sonu sessiz gece biçiminde. Gece kâğıdıyla biten uyku masalının ardından
+    /// parlak mor gök ve tam ekran rozet gelmesin (9 Aralık incelemesi).
+    private var isBedtime: Bool {
+        MPBedtime.isBedtime(settings: settings) || (story.mode == .bedtime && theme.isDark)
+    }
 
     private var hasAwards: Bool { !news.fresh.isEmpty || !news.freshStarLevels.isEmpty }
     /// Anın yalnızca gündüz ve yalnızca bir kez gösterildiği.
@@ -228,15 +239,6 @@ struct StoryEndingLeaf: View {
             // Faz 21: masalın tek gerçek bilgisi, yalnızca gündüz.
             if let fact = story.fact { factLeaf(fact) }
 
-            if let question, revealed > 0 {
-                VStack(spacing: MPSpacing.xs) {
-                    Text("Birlikte konuşalım").mpText(.cardTitle).foregroundStyle(theme.foreground)
-                    Text(question).mpText(.body).foregroundStyle(theme.muted)
-                }
-                .multilineTextAlignment(.center)
-                .accessibilityElement(children: .combine)
-            }
-
             if StoryColophon.hasDedication(story) { colophon }
 
             SeriesEndingSection(story: story, theme: onSky, accent: MP.C.textOnArt)
@@ -286,8 +288,14 @@ struct StoryEndingLeaf: View {
     }
 
     /// Ragi'nin sorusu (Birlikte konuşalım, puansız): kazanılanlar bitince tek satır.
+    /// Soru bir kez, başlığıyla birlikte: eskiden aynı soru altta kâğıt
+    /// renginde ikinci kez yazılıyor, mor gökte okunmuyordu (9 Aralık
+    /// incelemesi). Dokunulacak bir şey değil, okunacak bir söz.
     private func talkLine(_ text: String) -> some View {
-        Text(text).mpText(.supporting).fontWeight(.semibold).foregroundStyle(MP.C.textOnArt)
+        VStack(spacing: MPSpacing.xxs) {
+            Text("Birlikte konuşalım").mpText(.footnote).foregroundStyle(MP.C.textOnArtMuted)
+            Text(text).mpText(.supporting).fontWeight(.semibold).foregroundStyle(MP.C.textOnArt)
+        }
             .multilineTextAlignment(.center)
             .fixedSize(horizontal: false, vertical: true)
             .padding(.horizontal, MPSpacing.lg)

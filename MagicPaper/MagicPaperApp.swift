@@ -19,6 +19,11 @@ class AppDelegate: NSObject, UIApplicationDelegate {
     // önce yapılmak zorunda; ardından önceki oturum varsa geri alınır.
     FirebaseBackend.configure()
     AccountService.shared.bootstrap()
+    // Alt çubuktaki "yeni" noktası sistem kırmızısı değil, marka moru:
+    // çocuk alanında kırmızı uyarı noktası yok (9 Aralık incelemesi).
+    UITabBarItem.appearance().badgeColor = UIColor(MP.C.brand)
+    // Yeni kurulumda ilk profil okumadan yıldızla başlamasın (`MPStars`).
+    MPStars.seedRuleSinceForFreshInstall(hasProfiles: !ProfileManager.shared.profiles.isEmpty)
 
     // Günün masalı ve içerik paketleri arka planda da yenilenir (FAZ 15).
     // Kayıt, açılış bitmeden yapılmak zorunda.
@@ -57,6 +62,12 @@ class AppDelegate: NSObject, UIApplicationDelegate {
     return true
   }
   
+  /// Uygulama dikey; okuyucu açıkken yatay da olur (`MPOrientationLock`).
+  func application(_ application: UIApplication,
+                   supportedInterfaceOrientationsFor window: UIWindow?) -> UIInterfaceOrientationMask {
+    MainActor.assumeIsolated { MPOrientationLock.mask }
+  }
+
   #if canImport(RevenueCat)
   private func configureRevenueCat() {
     // Get API key from Info.plist (configured via Secrets.xcconfig)
