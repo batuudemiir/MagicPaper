@@ -181,10 +181,8 @@ struct PaywallView: View {
                 }
             }
         }
-        .padding(MPSpacing.lg)
-        .background(MPColor.backgroundSurface, in: RoundedRectangle(cornerRadius: MPRadius.card, style: .continuous))
-        .overlay(RoundedRectangle(cornerRadius: MPRadius.card, style: .continuous)
-            .strokeBorder(MPColor.borderKid, lineWidth: 1.5))
+        // Kartın içinde ikinci bir kart yok: yüzey, kenar ve çerçeve yukarıdaki
+        // etiketin içinde (9 Aralık incelemesi, "kart içinde kart").
         .accessibilityElement(children: .combine)
     }
 

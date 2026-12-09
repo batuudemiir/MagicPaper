@@ -238,6 +238,14 @@ Bu dosya, MagicPaper Kids demo canvas'ının hafızası. Kaynak koddaki CLAUDE.m
 
 ## Değişiklik günlüğü
 
+### 2026-12-09 · claude/p1-bitir · P1 maddelerinin kalanı
+
+- Abonelik: plan kartı artık kart içinde kart değil (etiketin dışına konan ikinci yüzey, dolgu ve çerçeve kaldırıldı). Yasal metin zaten kaydırma içinde; 7 gün deneme yalnızca mağazada tanımlıysa görünür (söz verilmeyen deneme gösterilmez).
+- Açılış ekranı: marka yazısı (`Brand/wordmarkLight`) açık zeminde; beyaz ekran markalı. Süreyi kısaltmak değil, ölçüm release'te.
+- Masal haritası: gidilmemiş on sekiz soluk kutu yerine dünya başına tek satır ("Orman Macerası, 4 yer, henüz gidilmedi"); gidilenler kutu olarak kalır.
+- Bilerek yapılmadı: Masal ailem'in "Kim gelsin?" adımına eklenmesi (26 Kasım kararı: yalnızca beş arkadaş), koyu mod (onay), dokunuş gecikmesi (release ölçümü), kapak ve Dolap görselleri (çizim paketinde).
+- Test: çalıştırılmadı, simülatörde görülmedi (disk). Değişen Swift dosyalarının sözdizimi geçti.
+
 ### 2026-12-09 · claude/main-birlesim · ChatGPT çizim paketi
 
 - `docs/art/CHATGPT_CIZIM_PAKETI.md`: bütün çizim işleri tek yerde (inceleme işleri, 12 dünya kapağı, Dolap parçaları, rozet armaları, sayfa görselleri, Ragi). `Cizim-Taslaklari` içindeki yedi görsel kontrol edildi: `uyku.png` ile `ogrenelim.png` aynı dosya, `ragi.png` kenarında leke var.
