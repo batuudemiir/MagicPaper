@@ -107,9 +107,10 @@ jobs:
         echo "::endgroup::"
         echo "=== OZET exit=$CODE sure=$((END-START))s ==="
         python3 ../Tools/motor_denetimi_ozet.py xunit "$RUNNER_TEMP/xunit.xml" "$RUNNER_TEMP/swift-test.log"
-        # Gece turunda kırmızı test işi kırmızı bitirir (bildirim gitsin).
-        if [ "${{ github.event_name }}" = "schedule" ] && [ "$CODE" != "0" ]; then exit 1; fi
-        exit 0
+        # Kırmızı test işi kırmızı bitirir (9 Aralık 2026: önceden her zaman
+        # yeşil bitiyordu ve iki PR'ın kırmızı testi gözden kaçtı). Gece
+        # turunda bu, GitHub bildirimi demek.
+        exit $CODE
 
   # Hızlı tur: commit mesajında `motor-hizli` geçerse ya da main'e açılan bir
   # PR güncellenirse yalnız seçili testler koşar (PR'da varsayılan filtre;
@@ -148,5 +149,4 @@ jobs:
           echo
           echo "=== FIXTURE BITTI ==="
         fi
-        if [ "$EVENT" = "pull_request" ] && [ "$CODE" != "0" ]; then exit 1; fi
-        exit 0
+        exit $CODE
