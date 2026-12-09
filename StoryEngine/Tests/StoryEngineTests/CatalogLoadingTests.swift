@@ -203,8 +203,11 @@ final class CatalogBundleTests: XCTestCase {
         // yaklaşma (6) ve öneriden sonra gelen dört eşli bakım satırı.
         // 2399 → 2419 (9-10'un kendi örgüleri): sekizer `speak_for` ve
         // `give_up_something`, dört `exchange_views`.
-        // 2419 → 2435: sharingWarmth, dört dosyada dörder satır.
-        XCTAssertEqual(catalog.recordCounts["variants"], 2435)
+        // 2419 → 2425: 9-10 `restore`, `speak_for` ve `give_up_something`
+        // sonrasına üçer satır (BoundPool: önceki satırların hepsi başka bir
+        // beat'ten sonra gelmeyi istiyordu).
+        // 2425 → 2441: sharingWarmth, dört dosyada dörder satır.
+        XCTAssertEqual(catalog.recordCounts["variants"], 2441)
     }
 
     /// Yay sekiz sayfa DEĞİL, bandının sayfa sayısı kadar.

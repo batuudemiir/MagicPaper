@@ -75,7 +75,7 @@ final class UsageLearningTests: XCTestCase {
         // 20 Kasım 2026: yeni dünyaların mekânları referans kitabı değiştirdi
         // (yaşsız niyet bütün bantları gezer; geçmiş verilmez, satır penceresi
         // etkisiz).
-        XCTAssertEqual(story.fingerprint, "3d18e46007132ed4")
+        XCTAssertEqual(story.fingerprint, "71ed541c151ded40")
     }
 
     func testANeutralUsageArgumentKeepsEveryWeight() {

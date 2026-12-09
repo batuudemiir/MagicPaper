@@ -289,6 +289,132 @@
       "afterBeat": [
         "cooperative_effort"
       ]
+    },
+    {
+      "id": "a9_rs_sf_01",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "Sonunda herkes anladı. {{companion.name}} için bir yer açıldı, tam da ihtiyacı olan gibi. {{companion.name}} oraya yerleşti ve rahat bir nefes aldı. {{child.name}} bunu izlerken bir şey fark etti: bazen yardım etmek, doğru şeyi yüksek sesle söylemekti.",
+      "requiredSlots": [
+        "companion.name",
+        "child.name"
+      ],
+      "lengthClass": "solo",
+      "move": "age9_a9_rs_sf_01",
+      "afterBeat": [
+        "speak_for"
+      ]
+    },
+    {
+      "id": "a9_rs_sf_02",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "Söylenen söz yerini buldu. Kimse itiraz etmedi; herkes biraz kenara çekildi, biraz yer açtı. {{companion.name}} yavaşça ilerledi ve sonunda istediği yere ulaştı. {{child.name}} omuzlarının gevşediğini hissetti. Konuşmak, düşündüğünden daha çok işe yaramıştı.",
+      "requiredSlots": [
+        "companion.name",
+        "child.name"
+      ],
+      "lengthClass": "solo",
+      "move": "age9_a9_rs_sf_02",
+      "afterBeat": [
+        "speak_for"
+      ]
+    },
+    {
+      "id": "a9_rs_sf_03",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "Bir süre sonra her şey yoluna girdi. {{companion.name}} artık rahattı, çünkü sonunda biri onu anlamıştı. Ötekiler de anlamıştı, {{child.name}} sayesinde. {{child.name}} bir an durup baktı. Küçük bir ses, doğru yerde söylenince büyük bir iş görüyordu.",
+      "requiredSlots": [
+        "companion.name",
+        "child.name"
+      ],
+      "lengthClass": "solo",
+      "move": "age9_a9_rs_sf_03",
+      "afterBeat": [
+        "speak_for"
+      ]
+    },
+    {
+      "id": "a9_rs_gu_01",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{companion.name}} verilen şeye sarındı ve bir süre hiç kıpırdamadı. Sonra yavaşça başını kaldırdı; gözleri artık rahattı. Sorun çözülmüştü. {{child.name}} elinin boş kaldığını fark etti ama içi doluydu. Bu takası her gün yapabilirdi.",
+      "requiredSlots": [
+        "companion.name",
+        "child.name"
+      ],
+      "lengthClass": "solo",
+      "move": "age9_a9_rs_gu_01",
+      "afterBeat": [
+        "give_up_something"
+      ]
+    },
+    {
+      "id": "a9_rs_gu_02",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "Küçük hediye tam da gereken şeydi. {{companion.name}} onu kendine göre yerleştirdi, sonra memnun bir sesle mırıldandı. Her şey yerli yerine oturmuştu. {{child.name}} gülümsedi. Kendi payı küçülmüştü ama günün tadı büyümüştü.",
+      "requiredSlots": [
+        "companion.name",
+        "child.name"
+      ],
+      "lengthClass": "solo",
+      "move": "age9_a9_rs_gu_02",
+      "afterBeat": [
+        "give_up_something"
+      ]
+    },
+    {
+      "id": "a9_rs_gu_03",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "Verilen şey işe yaradı. {{companion.name}} artık ihtiyacı olana kavuşmuştu ve bunu bütün hâliyle belli ediyordu. {{child.name}} bir an eksikliği düşündü, sonra vazgeçti. Eksik değildi aslında; sadece bir şey yer değiştirmişti, doğru yere.",
+      "requiredSlots": [
+        "companion.name",
+        "child.name"
+      ],
+      "lengthClass": "solo",
+      "move": "age9_a9_rs_gu_03",
+      "afterBeat": [
+        "give_up_something"
+      ]
     }
   ]
 }
