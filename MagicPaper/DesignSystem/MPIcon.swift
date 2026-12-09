@@ -84,6 +84,10 @@ enum MPIconMap {
         "house": "house",
         "lock.fill": "lock",
         "moon": "moon",
+        // Ebeveyn özetinin karoları SF'ye düşüp çevresiyle uyumsuz, kimi
+        // cihazda boş görünüyordu (9 Aralık incelemesi).
+        "moon.stars": "moon",
+        "star.circle": "star",
         "pause.fill": "pause",
         "play.fill": "play",
         "pencil": "pencil",
