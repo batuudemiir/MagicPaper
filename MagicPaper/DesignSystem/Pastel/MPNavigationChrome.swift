@@ -13,9 +13,11 @@ enum KidTab: Hashable { case home, gunluk, library, corner }
 /// sert kenarlı bir dairede (cam değil; adı VoiceOver'da ve basılı tutunca
 /// okunur). Masal yazma ekranı dairenin içinden büyüyerek açılır (`mpZoomSource`).
 ///
-/// Yalnızca iOS 26 öncesinde (26 Kasım 2026, Batuhan): iOS 26'da sistemin
-/// Liquid Glass sekme çubuğu kullanılır (`ContentView.systemKidTabs`), "Masal
-/// yaz" orada `.search` rolüyle ayrı dairede. Kapsülün camı `mpGlassSurface`.
+/// Bütün sürümlerde bu çubuk (9 Aralık 2026, Batuhan: "4 sekme ve masal yaz
+/// butonu"). iOS 26'da kapsülün camı sistemin Liquid Glass'ı (`mpGlassSurface`
+/// → `glassEffect`). Sistemin `TabView`'ı denendi (26 Kasım): "Masal yaz"
+/// telefonda ayrı daire değil beşinci sekme olarak dizildi, üstüne konan mor
+/// daire yazıyı örttü; o yol kaldırıldı.
 ///
 /// Seçili sekmenin ikonu dolar, ikon ve adı marka renginde olur, arkasında
 /// lavanta bir yastık durur; diğerleri çizgi ve ikincil mürekkepte. Yastık

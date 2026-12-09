@@ -230,6 +230,12 @@ Bu dosya, MagicPaper Kids demo canvas'ının hafızası. Kaynak koddaki CLAUDE.m
 
 ## Değişiklik günlüğü
 
+### 2026-12-09 · claude/masal-yaz-kontrol · Alt çubuk: dört cam sekme + mor Masal yaz
+
+- 78c7aa01 (Codex) incelendi ve tutuldu: iOS 26'da da kendi `KidTabBar`'ımız. Dört sekme sistemin Liquid Glass'ıyla cam kapsülde, "Masal yaz" yanında marka renginde ayrı dairede (Batuhan, 9 Aralık). Sistem `TabView`'ında "Masal yaz" beşinci sekme olarak diziliyor, mor daire "Masa…" yazısını örtüyordu (inceleme bulgu 4).
+- Kullanılmayan `MPCreateOverTabBar.swift` silindi; `KidTabBar` notu güncellendi.
+- Test: çalıştırılmadı, simülatörde görülmedi (disk).
+
 ### 2026-12-09 · claude/masal-yaz-kontrol (36c607f4 üstüne) · Masal yaz kontrolü
 
 - 36c607f4 incelendi. İki hata düzeltildi: okul öncesi konu listesi `topicChoices`'tan okunuyordu, o liste yalnız büyük yolda doluyor; konu adımı ya hiç açılmıyor ya da önceki modun konularını gösteriyordu. Artık seçilen moddan alınıyor. "Bana sürpriz yap" altı yaş ve üstünde konu adımına gidiyordu (büyük yolda da `.littleTopic`); sürpriz yeniden doğrudan yazıyor.
