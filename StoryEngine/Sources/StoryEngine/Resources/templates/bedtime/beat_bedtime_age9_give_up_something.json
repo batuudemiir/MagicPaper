@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 3,
+  "beat": "give_up_something",
+  "locale": "tr",
+  "ageBand": "9-10",
+  "arc": "bedtime",
+  "editorialNote": "Uyku arkı (arc: bedtime), 9-10 bandı. H3: bu satırları yalnızca kendi mekanizmasının blueprint'i (sharingWarmth, 9 Aralık 2026) okur. Engel korku değil, serinlik ya da rahat bir yerin yokluğu; çocuk kendi yumuşak bir şeyini gönüllü paylaşır, kimse övmez. Karanlık, yalnızlık, korku, gölge ve tanımsız ses yok. Taslak, Batuhan okuyacak.",
+  "lengthClasses": {
+    "solo": "30-60 words — sayfa 8 (H3)"
+  },
+  "variants": [
+    {
+      "id": "bgu9_01",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} kendi küçük yastığını aldı; en sevdiği, kenarı yıpranmış olanı. Bir an elinde tuttu. Sonra {{companion.name}}'ın yanına koydu. \"Bu gece senin,\" dedi. Kendi başı biraz alçakta kaldı ama içi rahatladı. Bazen bir şeyi vermek, almaktan daha iyi uyutuyordu.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "solo",
+      "move": "bgu9_01",
+      "settingTraits": [
+        "isRestingPlace"
+      ]
+    },
+    {
+      "id": "bgu9_02",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "Battaniyenin bir ucu vardı ki {{child.name}} onu kimseye vermezdi; en yumuşak uç oydu. Biraz düşündü, sonra o ucu açıp {{companion.name}}'ın üstüne serdi. Kendi omzu biraz açıkta kaldı. Önemli değildi; bir battaniyeye iki kişi sığardı, yeter ki biri yer açsın.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "solo",
+      "move": "bgu9_02",
+      "settingTraits": [
+        "isRestingPlace"
+      ]
+    },
+    {
+      "id": "bgu9_03",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} yastığının altından en sevdiği mendili çıkardı. Bütün günün kokusu hâlâ üzerindeydi. Vermek kolay değildi, ama {{companion.name}}'ın ihtiyacı daha büyüktü. Mendili usulca onun üstüne örttü. \"Ödünç,\" dedi, sonra gülümsedi; geri istemeyeceğini biliyordu.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "solo",
+      "move": "bgu9_03",
+      "settingTraits": [
+        "isRestingPlace"
+      ]
+    },
+    {
+      "id": "bgu9_04",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} kendi yatağının en sıcak köşesini gösterdi. \"Buraya gel,\" dedi ve kenara kaydı. Yer biraz daraldı ama sorun değildi. {{companion.name}} oraya kıvrıldı. {{child.name}} kendi yerinin küçüldüğünü fark etti; tuhaftır, uykusu ise büyümüştü.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "solo",
+      "move": "bgu9_04",
+      "settingTraits": [
+        "isRestingPlace"
+      ]
+    }
+  ]
+}

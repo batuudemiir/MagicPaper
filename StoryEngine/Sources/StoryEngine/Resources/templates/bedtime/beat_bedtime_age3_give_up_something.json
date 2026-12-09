@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 3,
+  "beat": "give_up_something",
+  "locale": "tr",
+  "ageBand": "3-4",
+  "arc": "bedtime",
+  "editorialNote": "Uyku arkı (arc: bedtime), 3-4 bandı. H3: bu satırları yalnızca kendi mekanizmasının blueprint'i (sharingWarmth, 9 Aralık 2026) okur. Karanlık, yalnızlık, korku, gölge ve tanımsız ses yok. Taslak, Batuhan okuyacak.",
+  "lengthClasses": {
+    "paired": "5-12 words — sayfa 5, restore ile paylaşılır (H3)"
+  },
+  "variants": [
+    {
+      "id": "bgu3_01",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} kendi küçük yastığını ona verdi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "paired",
+      "move": "bgu3_01",
+      "settingTraits": [
+        "isRestingPlace"
+      ]
+    },
+    {
+      "id": "bgu3_02",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} battaniyesinin ucunu açtı: \"Gel, sana da yer var.\"",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "paired",
+      "move": "bgu3_02",
+      "settingTraits": [
+        "isRestingPlace"
+      ]
+    },
+    {
+      "id": "bgu3_03",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} en yumuşak mendilini usulca üstüne örttü.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "paired",
+      "move": "bgu3_03",
+      "settingTraits": [
+        "isRestingPlace"
+      ]
+    },
+    {
+      "id": "bgu3_04",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "\"Bu gece sende kalsın,\" dedi {{child.name}}.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "paired",
+      "move": "bgu3_04",
+      "settingTraits": [
+        "isRestingPlace"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 3,
+  "beat": "obstacle_raises",
+  "locale": "tr",
+  "ageBand": "9-10",
+  "arc": "bedtime",
+  "editorialNote": "Uyku arkı (arc: bedtime), 9-10 bandı. H3: bu satırları yalnızca kendi mekanizmasının blueprint'i (sharingWarmth, 9 Aralık 2026) okur. Engel korku değil, serinlik ya da rahat bir yerin yokluğu; çocuk kendi yumuşak bir şeyini gönüllü paylaşır, kimse övmez. Karanlık, yalnızlık, korku, gölge ve tanımsız ses yok. Taslak, Batuhan okuyacak.",
+  "lengthClasses": {
+    "solo": "30-60 words — sayfa 7 (H3)"
+  },
+  "variants": [
+    {
+      "id": "bor9_01",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "Ama bir şey hâlâ yerine oturmamıştı. {{companion.name}} kıvrıldı, açıldı, yine kıvrıldı. Belli ki biraz üşüyordu; gece serinlemişti ve onun küçük köşesinde örtü yoktu. {{child.name}} bunu fark etti ve bir süre ne yapabileceğini düşündü.",
+      "requiredSlots": [
+        "companion.name",
+        "child.name"
+      ],
+      "lengthClass": "solo",
+      "move": "bor9_01",
+      "settingTraits": [
+        "isRestingPlace"
+      ]
+    },
+    {
+      "id": "bor9_02",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} her şeyi yapmıştı, ya da öyle sanıyordu. Ama {{companion.name}} hâlâ rahat değildi; başını koyacak yumuşak bir yer arıyor, bulamıyordu. Sert bir yerde uyumaya çalışmak zordur, bunu {{child.name}} iyi bilirdi. Küçük ama gerçek bir meseleydi bu.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "solo",
+      "move": "bor9_02",
+      "settingTraits": [
+        "isRestingPlace"
+      ]
+    },
+    {
+      "id": "bor9_03",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "Bir eksik vardı, {{child.name}} bunu hissediyordu. {{companion.name}} esnemiş, gözlerini kırpıştırmıştı ama bir türlü yerleşemiyordu. Altı serin, üstü açıktı. Böyle bir yerde en uykulu olan bile uyuyamazdı. {{child.name}} kendi yorganına baktı, sonra ona.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "solo",
+      "move": "bor9_03",
+      "settingTraits": [
+        "isRestingPlace"
+      ]
+    },
+    {
+      "id": "bor9_04",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{companion.name}} uyumak istiyordu, bu belliydi. Ama küçük bedeni her döndüğünde serin bir yere denk geliyordu. {{child.name}} kendi sıcacık yatağından bunu izledi. Kendisi bu kadar rahatken onun üşümesi içine pek sinmedi.",
+      "requiredSlots": [
+        "companion.name",
+        "child.name"
+      ],
+      "lengthClass": "solo",
+      "move": "bor9_04",
+      "settingTraits": [
+        "isRestingPlace"
+      ]
+    }
+  ]
+}
