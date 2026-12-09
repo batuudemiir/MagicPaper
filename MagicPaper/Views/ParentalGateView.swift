@@ -78,6 +78,10 @@ struct ParentalGateView: View {
                     VStack(spacing: MPSpacing.xs) {
                         TextField("Cevap", text: $answer)
                             .keyboardType(.numberPad)
+                            // Alan bir parola sanılıp "Otomatik Doldur" balonu
+                            // sorunun üstüne çıkıyordu (9 Aralık incelemesi).
+                            .textContentType(.oneTimeCode)
+                            .autocorrectionDisabled()
                             .focused($focused)
                             .multilineTextAlignment(.center)
                             .mpText(.page)
