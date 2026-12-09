@@ -238,6 +238,15 @@ Bu dosya, MagicPaper Kids demo canvas'ının hafızası. Kaynak koddaki CLAUDE.m
 
 ## Değişiklik günlüğü
 
+### 2026-12-09 · claude/p1-bitir · Kodla yapılabilen kalan P1 ve P2 maddeleri
+
+- Ebeveyn özeti: günlük okuma çubuklarının üstüne dakika sayısı yazıldı (eksen sayısızdı); simge eşlemesi önceki turda.
+- Masal sonu: gündüz tam ekran rozet anı gösterildiyse aynı rozet "kazandıkların" listesinde ikinci kez çıkmaz.
+- Masal yazma: Masallar sekmesinden yeni masal yazılıp kapanınca Kitaplık açılır (önceden Külkedisi detayına dönülüyordu).
+- Zaten kapalı bulundu, değişiklik yok: kontroller açıkken alt ince çubuk ve sayfa numarası gizli (`showsFolio`, `hiddenProgress`); "Sesli 0" rafı boşken görünmüyor; Dolap önizlemeleri kod olarak her türü ayrı çiziyor (aynı tilki görüntüsü simülatörde doğrulanmalı).
+- Bilerek yapılmadı: Apple girişi hata metni (hesap akışı, Batuhan ertelendi), koyu mod, Masal ailem'in beşli adımda görünmesi.
+- Test: çalıştırılmadı, simülatörde görülmedi. Değişen Swift dosyalarının sözdizimi geçti.
+
 ### 2026-12-09 · claude/p1-bitir · P1 maddelerinin kalanı
 
 - Abonelik: plan kartı artık kart içinde kart değil (etiketin dışına konan ikinci yüzey, dolgu ve çerçeve kaldırıldı). Yasal metin zaten kaydırma içinde; 7 gün deneme yalnızca mağazada tanımlıysa görünür (söz verilmeyen deneme gösterilmez).

@@ -175,7 +175,12 @@ struct ParentOverviewView: View {
                 }
                 HStack(alignment: .bottom, spacing: MPSpacing.sm) {
                     ForEach(0..<7, id: \.self) { i in
-                        VStack(spacing: MPSpacing.sm) {
+                        VStack(spacing: MPSpacing.xs) {
+                            // Her çubuğun üstünde dakikası yazılı: eksen sayısız kalmasın
+                            // (9 Aralık incelemesi); sıfır günlerde yer boş kalır.
+                            Text(minutes[i] > 0 ? "\(minutes[i])" : " ")
+                                .mpText(.footnote).foregroundStyle(MPColor.textSecondary)
+                                .accessibilityHidden(true)
                             RoundedRectangle(cornerRadius: MPRadius.sm)
                                 .fill(i == todayIndex ? MPColor.actionPrimary : MPColor.brandLilac.opacity(0.7))
                                 .frame(height: max(MPSpacing.lg, 100 * CGFloat(minutes[i]) / CGFloat(peak)))
@@ -184,7 +189,7 @@ struct ParentOverviewView: View {
                         .frame(maxWidth: .infinity)
                     }
                 }
-                .frame(height: 130, alignment: .bottom)
+                .frame(height: 150, alignment: .bottom)
             }
         }
         .accessibilityElement(children: .ignore)

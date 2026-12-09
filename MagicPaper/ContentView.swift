@@ -31,6 +31,9 @@ struct ContentView: View {
     @State private var firstStory: Story?
     @State private var savedFirstStoryForLater = false
     @AppStorage("mp_hasOpenedStoryCreation") private var hasOpenedStoryCreation = false
+    /// Masal yazma açılırken kitaplıktaki masal sayısı: yeni masal yazıldıysa
+    /// kapanınca Kitaplık açılır (9 Aralık incelemesi: yazılan masal görünmüyordu).
+    @State private var storyCountWhenCreationOpened = 0
 
     var body: some View {
         content
@@ -167,6 +170,10 @@ struct ContentView: View {
                 app.creationPreset = nil
                 app.creationFamilyID = nil
                 createFromBar = false
+                if app.router.tab == .gunluk, storyManager.stories.count > storyCountWhenCreationOpened {
+                    app.router.kidPaths[app.router.tab] = []
+                    app.router.tab = .library
+                }
                 app.runAfterReader()
             }) {
                 StoryCreationFlow(preset: app.creationPreset, family: app.creationFamilyID).environmentObject(app).environmentObject(settings)
@@ -202,7 +209,10 @@ struct ContentView: View {
                                  onSuccess: { app.router.gateSucceeded() }, onCancel: { app.router.showGate = false })
             }
             .onChange(of: app.showStoryCreation) { _, isOpen in
-                if isOpen { hasOpenedStoryCreation = true }
+                if isOpen {
+                    hasOpenedStoryCreation = true
+                    storyCountWhenCreationOpened = storyManager.stories.count
+                }
             }
             .fullScreenCover(item: $firstRun, onDismiss: {
                 if let story = firstStory {

@@ -144,8 +144,10 @@ struct StoryEndingLeaf: View {
             $0.id != story.id && $0.childProfileID == story.childProfileID
         }
         let words = MPVocabulary.newWordCount(in: story, comparedTo: others)
+        // Gündüz tam ekran rozet anı gösterildiyse aynı rozet burada ikinci kez
+        // çıkmaz (9 Aralık incelemesi: çocuk aynı ödülü iki kez görüyordu).
         let badge = news.fresh.first
-        return StoryEndingEarned.ids(isFinished: story.isFinished, hasBadge: badge != nil, newWords: words)
+        return StoryEndingEarned.ids(isFinished: story.isFinished, hasBadge: badge != nil && !hadMoment, newWords: words)
             .compactMap { id -> Earned? in
                 switch id {
                 case "sticker":
