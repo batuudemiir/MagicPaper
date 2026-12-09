@@ -19,7 +19,7 @@
     },
     {
       "id": "pr_s_02",
-      "text": "Acele etmedi {{child.name}}. Önce durdu, baktı, nasıl olacağını kafasında canlandırdı. Hazırlanmak da işin bir parçasıydı. Hazırlanınca korkusu da küçüldü.",
+      "text": "Acele etmedi {{child.name}}. Önce durdu, baktı, nasıl olacağını kafasında canlandırdı. Hazırlanmak da işin bir parçasıydı. Hazırlanınca iş de küçüldü.",
       "words": ["w56_canlandirmak"],
       "requiredSlots": [
         "child.name"
@@ -74,7 +74,7 @@
     },
     {
       "id": "pr_s_08",
-      "text": "{{child.name}} oturdu, biraz bekledi, kalbinin yavaşlamasını dinledi. Yavaşladı. Şimdi eli de titremiyordu. Hazır olmak buymuş demek ki, başka bir şey değil.",
+      "text": "{{child.name}} oturdu, biraz bekledi, nefesini dinledi. Yavaş ve düzgündü. Elleri de sakindi. Hazır olmak buymuş demek ki, başka bir şey değil.",
       "requiredSlots": [
         "child.name"
       ],
