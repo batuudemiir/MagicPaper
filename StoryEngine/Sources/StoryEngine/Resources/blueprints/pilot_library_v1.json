@@ -10548,15 +10548,15 @@
         },
         {
           "pageNumber": 6,
-          "role": "resolution",
-          "beat": "restore",
-          "emotion": "relief"
-        },
-        {
-          "pageNumber": 7,
           "role": "challenge",
           "beat": "approach",
           "emotion": "calm"
+        },
+        {
+          "pageNumber": 7,
+          "role": "resolution",
+          "beat": "restore",
+          "emotion": "relief"
         },
         {
           "pageNumber": 8,

@@ -6,12 +6,12 @@
   "arc": "bedtime",
   "editorialNote": "Uyku arkı (arc: bedtime). H3 (18 Kasım 2026): bu satırları yalnızca kendi mekanizmasının blueprint'i okur. Karanlık, yalnızlık, korku, gölge ve tanımsız ses yok; son sayfada soru, \"yarın\", \"acaba\", \"birden\" yok (CalmEnding). Taslak, Batuhan okuyacak.",
   "lengthClasses": {
-    "solo": "18-38 words — sayfa 7, aya konuşmak (H3)"
+    "solo": "18-38 words — sayfa 6, aya konuşmak (H3)"
   },
   "variants": [
     {
       "id": "ba7_01",
-      "text": "{{companion.name}} uyuyunca {{child.name}} usulca pencereye gitti. Ay her geceki yerindeydi. {{child.name}} ona içinden bugünü anlattı: küçük bir sevinci, küçük bir yorgunluğu. Ay sessizce dinler gibi duruyordu.",
+      "text": "Ev sessizleşince {{child.name}} usulca pencereye gitti. Ay her geceki yerindeydi. {{child.name}} ona içinden bugünü anlattı: küçük bir sevinci, küçük bir yorgunluğu. Ay sessizce dinler gibi duruyordu.",
       "requiredSlots": [
         "child.name",
         "companion.name"
@@ -39,7 +39,7 @@
     },
     {
       "id": "ba7_04",
-      "text": "{{child.name}} parmak uçlarında pencereye gitti, {{companion.name}}'ı uyandırmamak için. Ay ışığı yüzüne düştü. İçinden aya üç güzel şey anlattı. Üçüncüsünü anlatırken esnedi ve yatağına geri döndü.",
+      "text": "{{child.name}} parmak uçlarında pencereye gitti, kimseyi uyandırmamak için. Ay ışığı yüzüne düştü. İçinden aya üç güzel şey anlattı. Üçüncüsünü anlatırken esnedi.",
       "requiredSlots": [
         "child.name",
         "companion.name"
