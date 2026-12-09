@@ -230,6 +230,11 @@ Bu dosya, MagicPaper Kids demo canvas'ının hafızası. Kaynak koddaki CLAUDE.m
 
 ## Değişiklik günlüğü
 
+### 2026-12-09 · claude/masal-yaz-kontrol · Konu adımı her yaşta
+
+- Okul öncesi yolda konu, seçilen arkadaşla yazılabilen konu varsa her yaşta soruluyor (Batuhan, 9 Aralık; Codex yalnız altı yaşta soruyordu). AGENTS.md güncellendi.
+- Test: çalıştırılmadı.
+
 ### 2026-12-09 · claude/masal-yaz-kontrol · Alt çubuk: dört cam sekme + mor Masal yaz
 
 - 78c7aa01 (Codex) incelendi ve tutuldu: iOS 26'da da kendi `KidTabBar`'ımız. Dört sekme sistemin Liquid Glass'ıyla cam kapsülde, "Masal yaz" yanında marka renginde ayrı dairede (Batuhan, 9 Aralık). Sistem `TabView`'ında "Masal yaz" beşinci sekme olarak diziliyor, mor daire "Masa…" yazısını örtüyordu (inceleme bulgu 4).

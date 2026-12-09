@@ -43,7 +43,7 @@ Where an older doc disagrees with that plan, the plan wins.
 
 - Text stories: on-device offline engine only. No LLM for text stories.
 - Modes: Uyku öncesi (`bedtime`), Yeni şeyler öğrenelim (`learning`), Maceraya çıkalım (`adventure`); "Bana sürpriz yap" is a selection strategy, not a mode.
-- Okul öncesinde beş arkadaş akışı “Kim gelsin?” ile başlar (26 Kasım). Ardından mod seçilir. Altı yaşta seçilen arkadaşla yazılabilen konular varsa konu sorulur. Son seçime dokununca masal yazılır. Diğer akışlarda sıra mod, varsa konu ve arkadaştır.
+- Okul öncesinde beş arkadaş akışı “Kim gelsin?” ile başlar (26 Kasım). Ardından mod seçilir. Seçilen arkadaşla yazılabilen konular varsa her yaşta konu sorulur (karar: 9 Aralık 2026, Batuhan); uyku öncesinde konu yok. Son seçime dokununca masal yazılır. Diğer akışlarda sıra mod, varsa konu ve arkadaştır.
 - Age bands: 3-4 / 5-6 / 7-8 / 9-10 (`AgeBandResolver`).
 - Series: a liked story (not a surprise one) can be continued; 5 episodes, one unlocks per day, one active series per child.
 - Parent account: Google + Apple sign-in, required in onboarding.

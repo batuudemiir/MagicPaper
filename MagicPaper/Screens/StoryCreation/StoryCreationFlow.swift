@@ -549,7 +549,7 @@ struct StoryCreationFlow: View {
     /// `chooseMode`'unda dolar; burada okunursa boş ya da önceki modun
     /// listesi geliyordu. Konular seçilen moddan şimdi alınır.
     private var littleTopics: [StoryTopicChoice] {
-        guard phase == .little || phase == .littleTopic, age >= 6, let mode = chosenMode else { return [] }
+        guard phase == .little || phase == .littleTopic, let mode = chosenMode else { return [] }
         let choices = source.topicChoices(forAge: age, mode: mode)
         guard let friendID = littlePath.companionID else { return choices }
         return choices.filter {
