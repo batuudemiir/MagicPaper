@@ -135,10 +135,21 @@ struct KidCornerView: View {
                     .accessibilityLabel(child.name)
                     .accessibilityAddTraits(selected ? .isSelected : [])
                 }
-                // İkinci çocuk abonelikle (20 Kasım 2026); kilitliyse sakin pencere.
+                // İkinci çocuk abonelikle (20 Kasım 2026). Profil eklemek zaten
+                // ebeveynin işi (çarpma kapısı); kilitliyse çocuğa "şimdilik
+                // eklenmiyor" çıkmazı gösterilmez, kapıdan geçen ebeveyn odada
+                // planları görür (9 Aralık incelemesi).
                 Button {
-                    app.unlock(.multipleChildren, usage: .adding(existing: profileManager.profiles.count)) {
+                    let usage = EntitlementUsage.adding(existing: profileManager.profiles.count)
+                    if app.isUnlocked(.multipleChildren, usage: usage) {
                         app.router.requestProfileAdd()
+                        return
+                    }
+                    app.router.requestGate {
+                        app.router.unlockParent()
+                        app.unlock(.multipleChildren, usage: usage) {
+                            app.router.requestProfileAdd()
+                        }
                     }
                 } label: {
                     HStack(spacing: MPSpacing.xs) {
