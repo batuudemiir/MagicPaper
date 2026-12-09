@@ -545,10 +545,14 @@ struct StoryCreationFlow: View {
         }
     }
 
+    /// Okul öncesi yolun konuları. `topicChoices` yalnızca büyük yolun
+    /// `chooseMode`'unda dolar; burada okunursa boş ya da önceki modun
+    /// listesi geliyordu. Konular seçilen moddan şimdi alınır.
     private var littleTopics: [StoryTopicChoice] {
-        guard age >= 6, let mode = chosenMode else { return [] }
-        guard let friendID = littlePath.companionID else { return topicChoices }
-        return topicChoices.filter {
+        guard phase == .little || phase == .littleTopic, age >= 6, let mode = chosenMode else { return [] }
+        let choices = source.topicChoices(forAge: age, mode: mode)
+        guard let friendID = littlePath.companionID else { return choices }
+        return choices.filter {
             source.legacyWritableCompanionIDs(mode: mode, age: age, topicID: $0.id).contains(friendID)
         }
     }
@@ -621,7 +625,9 @@ struct StoryCreationFlow: View {
             // `chosenMode`'un onChange'i `begin` sonrasına kalır; aile adayı
             // yeni moda göre şimdi süzülmeli.
             refreshFamilyRelations()
-            if littleTopics.isEmpty { begin() } else { phase = .littleTopic }
+            // Sürpriz konu sormaz (yukarıdaki not, CLAUDE.md "Bana sürpriz yap
+            // doğrudan yazar"); konu adımı yalnız çocuğun kendi seçtiği yolda.
+            begin()
         } catch {
             logger.error("Sürpriz mod seçilemedi: \(storyFailureDetail(error), privacy: .private)")
             failureReason = StoryFailureReason(error)

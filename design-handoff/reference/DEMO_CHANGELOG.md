@@ -230,6 +230,12 @@ Bu dosya, MagicPaper Kids demo canvas'ının hafızası. Kaynak koddaki CLAUDE.m
 
 ## Değişiklik günlüğü
 
+### 2026-12-09 · claude/masal-yaz-kontrol (36c607f4 üstüne) · Masal yaz kontrolü
+
+- 36c607f4 incelendi. İki hata düzeltildi: okul öncesi konu listesi `topicChoices`'tan okunuyordu, o liste yalnız büyük yolda doluyor; konu adımı ya hiç açılmıyor ya da önceki modun konularını gösteriyordu. Artık seçilen moddan alınıyor. "Bana sürpriz yap" altı yaş ve üstünde konu adımına gidiyordu (büyük yolda da `.littleTopic`); sürpriz yeniden doğrudan yazıyor.
+- Bilerek değişmedi: konu yalnız altı yaşta soruluyor (Codex'in kararı); CLAUDE.md'deki 19 Kasım kuralı "her yaşta" diyor, karar Batuhan'da.
+- Test: çalıştırılmadı, simülatörde görülmedi (disk).
+
 ### 2026-12-09 · main, commit yok · Masal yaz seçimleri
 
 - Çocuk alanındaki deneme sayacı kaldırıldı. Hak tüketimi kitaplığa başarılı kayıt sonrası sürer.
