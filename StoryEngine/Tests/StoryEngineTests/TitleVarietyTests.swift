@@ -118,6 +118,47 @@ final class TitleVarietyTests: XCTestCase {
         }
     }
 
+    /// 9 Aralık 2026: the reserve's locative follows each shipped setting's
+    /// own vowels ("Gece Bahçesi'nde", never "Bahçesi'nda"), and every
+    /// shipped companion and discovery renders into a reserve title cleanly.
+    func testReserveRendersCleanlyForEveryShippedSettingCompanionAndDiscovery() throws {
+        let catalog = try catalog()
+        let frontVowels: Set<Character> = ["e", "i", "ö", "ü"]
+        let vowels: Set<Character> = ["a", "ı", "o", "u", "e", "i", "ö", "ü", "â", "î", "û"]
+        for setting in catalog.settings {
+            let slot = TurkishTextRenderer.Slot(
+                setting.name,
+                isProperNoun: setting.isProperNoun,
+                hasPossessiveEnding: setting.hasPossessiveEnding,
+                blocksSoftening: setting.blocksSoftening)
+            let rendered = TurkishTextRenderer.render("{{setting.name}}'nda", slots: ["setting.name": slot])
+            XCTAssertTrue(rendered.isClean, setting.name)
+            let lastVowel = try XCTUnwrap(setting.name.lowercased().last { vowels.contains($0) }, setting.name)
+            let suffixVowel = try XCTUnwrap(rendered.text.lowercased().last { vowels.contains($0) }, rendered.text)
+            XCTAssertEqual(frontVowels.contains(lastVowel), frontVowels.contains(suffixVowel),
+                           "\(setting.name) → \(rendered.text)")
+        }
+        for companion in catalog.companions {
+            for discovery in catalog.objects {
+                let table: [String: TurkishTextRenderer.Slot] = [
+                    "companion.name": .init(
+                        companion.name, isProperNoun: companion.isProperNoun,
+                        hasPossessiveEnding: companion.hasPossessiveEnding,
+                        blocksSoftening: companion.blocksSoftening),
+                    "discovery.title": .init(
+                        discovery.titleName, isProperNoun: discovery.isProperNoun,
+                        hasPossessiveEnding: discovery.hasPossessiveEnding,
+                        blocksSoftening: discovery.blocksSoftening)
+                ]
+                for pattern in TitleComposer.reservePatterns where !pattern.contains("setting.name") {
+                    let rendered = TurkishTextRenderer.render(pattern, slots: table)
+                    XCTAssertTrue(rendered.isClean, "\(pattern): \(rendered.text)")
+                    XCTAssertFalse(rendered.text.contains("{{"), rendered.text)
+                }
+            }
+        }
+    }
+
     func testSameInputsIncludingTheLibraryGiveTheSameTitle() throws {
         let blueprint = try blueprint(patterns: fourPatterns)
         for seed in ["a", "b", "c", "d", "e"] {

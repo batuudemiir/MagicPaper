@@ -2,6 +2,7 @@
 
 - Bir çocuk aynı olay örgüsünü çok kez okuyunca örgünün 5-6 başlık kalıbı tükeniyor ve başlık tekrar ediyordu. Artık kalıplar bitince, iki değişen parçayı birleştiren yedek başlıklar deneniyor ("Tarçın ve Solan Fide", "Gece Bahçesi'nde Solan Fide" gibi). Onlar da bittiyse eski davranış sürüyor.
 - Yedek başlıklarda soru ya da ünlem işareti yok ve çocuğun adıyla başlamıyorlar.
+- Yeni test: her mekânın adında "-de/-da" eki doğru ünlüyle geliyor ("Gece Bahçesi'nde"), her dost ve keşifle yedek başlık temiz yazılıyor.
 - Test: StoryEngine CI'da (macOS). Telefonda denenmedi.
 
 ### 2026-12-09 · claude/motor-uyku-orgu2-1796822603 · Uyku masallarına "paylaşılan battaniye" örgüsü (3-4, 9-10)
