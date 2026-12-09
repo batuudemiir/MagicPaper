@@ -230,6 +230,14 @@ Bu dosya, MagicPaper Kids demo canvas'ının hafızası. Kaynak koddaki CLAUDE.m
 
 ## Değişiklik günlüğü
 
+### 2026-12-09 · claude/masal-yaz-kontrol · 78c7aa01 üstüne dört küçük düzeltme
+
+- Profil kartı: resim her zaman bir yüz olduğu için ipucu hep "Profilini düzenle" (önce varsayılan Tarçın görünürken "Profil resmini seç" ve "+" yazıyordu).
+- Profil resmi seçici: kayıtlı seçim yoksa Tarçın önerilir ama kaydedilmiş sayılmaz; çocuk Tarçın'ı seçip kaydedebilir.
+- Raf, devam ve mod karosu başlıkları: en fazla iki satır, iki satırlık yer ayrılı (`lineLimit(2, reservesSpace: true)`); kart boyları eşit.
+- Original logosu: kapak adı satır içinde değil, `OriginalCoverBranding` listesinde.
+- Test: çalıştırılmadı, simülatörde görülmedi (disk).
+
 ### 2026-12-09 · claude/masal-yaz-kontrol · Konu adımı her yaşta
 
 - Okul öncesi yolda konu, seçilen arkadaşla yazılabilen konu varsa her yaşta soruluyor (Batuhan, 9 Aralık; Codex yalnız altı yaşta soruyordu). AGENTS.md güncellendi.

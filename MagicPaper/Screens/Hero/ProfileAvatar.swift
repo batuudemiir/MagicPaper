@@ -121,9 +121,12 @@ struct ProfileAvatarPicker: View {
         }
         .onAppear {
             let look = HeroLookStore().look(for: profile.id)
-            let current = ProfileAvatar.named(look?.avatar) ?? ProfileAvatar.defaultAvatar
+            // Kayıtlı seçim yoksa Tarçın önerilir ama kaydedilmiş sayılmaz:
+            // çocuk onu da seçip kaydedebilsin (9 Aralık incelemesi).
+            let stored = ProfileAvatar.named(look?.avatar)
+            let current = stored ?? ProfileAvatar.defaultAvatar
             selected = current
-            saved = current
+            saved = stored
             character = current.character
             withAnimation(reduceMotion ? MP.M.easeOut : MP.M.spring) { shown = true }
         }

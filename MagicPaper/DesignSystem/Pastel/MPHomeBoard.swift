@@ -315,7 +315,7 @@ struct HomeModeArtTile: View {
                     .accessibilityHidden(true)
                 Text(mode.title).mpText(.supporting).fontWeight(.bold).foregroundStyle(MPColor.textPrimary)
                     .multilineTextAlignment(.center)
-                    .lineLimit(nil)
+                    .lineLimit(2, reservesSpace: true)
                     .fixedSize(horizontal: false, vertical: true)
             }
             .padding(.vertical, MPSpacing.md)

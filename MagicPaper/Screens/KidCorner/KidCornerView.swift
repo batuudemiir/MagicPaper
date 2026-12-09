@@ -170,9 +170,8 @@ struct KidCornerView: View {
 
     private var starLevel: MPStarLevel? { MPStarLevel.current(score: stars) }
 
-    /// Seçilen profil resmi; yoksa kart boş yeri ve "Profil resmini seç"i gösterir.
+    /// Seçilen profil resmi; seçilmediyse varsayılan Tarçın (`ProfilePhoto`).
     private var avatarID: String? { heroLook?.avatar }
-    private var hasPhoto: Bool { ProfileAvatar.named(avatarID) != nil }
 
     private var storyCount: Int {
         guard let profile else { return 0 }
@@ -196,13 +195,14 @@ struct KidCornerView: View {
             app.avatarPickerProfileID = profile.id
         } label: {
             layout {
-                // Profil resmi: seçilmediyse boş yer ve "+" (24 Kasım 2026, İrem).
+                // Profil resmi her zaman bir yüz (seçilmediyse Tarçın), bu yüzden
+                // ipucu hep "Profilini düzenle" (9 Aralık incelemesi).
                 ProfilePhoto(avatarID: avatarID, size: 96)
                     .overlay(alignment: .bottomTrailing) {
                         if let starLevel { MPStarLevelArt(level: starLevel, size: 36) }
                     }
                     .overlay(alignment: .topTrailing) {
-                        MPIcon(hasPhoto ? "pencil" : "plus", size: MP.G.xs, weight: .bold)
+                        MPIcon("pencil", size: MP.G.xs, weight: .bold)
                             .foregroundStyle(MPColor.textOnAction)
                             .frame(width: MP.G.lg, height: MP.G.lg)
                             .background(MPColor.actionPrimary, in: Circle())
@@ -215,8 +215,8 @@ struct KidCornerView: View {
                     Text(starLevel.map { "\($0.title) katı" } ?? "İlk yıldız katı yolda")
                         .mpText(.supporting).fontWeight(.bold).foregroundStyle(MPColor.textSecondary)
                     HStack(spacing: MPSpacing.xxs) {
-                        MPIcon(hasPhoto ? "pencil" : "plus", size: MP.G.xs, weight: .bold).accessibilityHidden(true)
-                        Text(hasPhoto ? "Profilini düzenle" : "Profil resmini seç").mpText(.footnote).fontWeight(.bold)
+                        MPIcon("pencil", size: MP.G.xs, weight: .bold).accessibilityHidden(true)
+                        Text("Profilini düzenle").mpText(.footnote).fontWeight(.bold)
                     }
                     .foregroundStyle(MPColor.actionPrimary)
                     .padding(.top, MPSpacing.xxs)

@@ -172,7 +172,7 @@ struct LibraryHalfReadCover: View {
                 ProgressLine(fraction: item.progress)
                     .frame(height: MPSpacing.xs)
                 Text(item.title).mpText(.footnote).fontWeight(.bold).foregroundStyle(MPColor.textPrimary)
-                    .lineLimit(nil).multilineTextAlignment(.leading)
+                    .lineLimit(2, reservesSpace: true).multilineTextAlignment(.leading)
                     .fixedSize(horizontal: false, vertical: true)
                 Text(item.pageLabel).mpText(.footnote).foregroundStyle(MPColor.textSecondary)
                     .lineLimit(2).multilineTextAlignment(.leading)

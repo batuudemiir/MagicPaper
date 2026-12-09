@@ -7,6 +7,18 @@ import SwiftUI
 
 // MARK: - Kapak
 
+/// Original kapaklarında MagicPaper Originals logosu. Çoğu kapakta logo
+/// çizimin içinde; çizimde olmayan kapaklar burada, tek yerde listelenir.
+/// Yeni bir kapak logosuz gelirse adı buraya eklenir; kapak yeniden logolu
+/// çizilince buradan silinir.
+enum OriginalCoverBranding {
+    static let coversWithoutPrintedLogo: Set<String> = [
+        "original-kirmizi-atkidaki-kar-tanesi",
+    ]
+
+    static func needsLogo(_ asset: String) -> Bool { coversWithoutPrintedLogo.contains(asset) }
+}
+
 /// Boyalı kapak: yüzeyi doldurur, `focus` CSS `object-position` gibi neyin
 /// görünür kalacağını seçer. Çizimi henüz gelmemiş kapak düz renkli bir yedek
 /// olur (Rapunzel kuralının tek istisnası, `pendingCovers`).
@@ -32,8 +44,7 @@ struct ClassicCoverImage: View {
                     .frame(width: geo.size.width, height: geo.size.height, alignment: .topLeading)
                     .clipped()
                     .overlay(alignment: .top) {
-                        // Diğer iki basılı Original kapakta logo çizime dahil.
-                        if asset == "original-kirmizi-atkidaki-kar-tanesi" {
+                        if OriginalCoverBranding.needsLogo(asset) {
                             Image("Brand/originalsLogo")
                                 .resizable().scaledToFit()
                                 .frame(width: geo.size.width * 0.42)
@@ -136,7 +147,9 @@ struct ClassicShelfCard: View {
                 ClassicCoverTile(asset: cover, focus: focus, seed: title, width: width, height: height)
                 VStack(alignment: .leading, spacing: 1) {
                     Text(title).mpText(.supporting).foregroundStyle(onDark ? MPColor.textOnAction : MPColor.textPrimary)
-                        .lineLimit(nil).multilineTextAlignment(.leading)
+                        // İki satır, iki satırlık yer ayrılı: rafta kart boyları eşit,
+                        // "Kırmızı Başlıklı Kız" da kesilmez (9 Aralık incelemesi).
+                        .lineLimit(2, reservesSpace: true).multilineTextAlignment(.leading)
                         .fixedSize(horizontal: false, vertical: true)
                     Text(meta).mpText(.footnote).foregroundStyle(onDark ? MPWorldTone.lav.soft : MPColor.textSecondary)
                         .lineLimit(1)
