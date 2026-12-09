@@ -204,7 +204,8 @@ struct HeroWardrobeView: View {
             Text("Kahramanın hazır.").mpText(.supporting).foregroundStyle(MPColor.textSecondary)
                 .frame(maxWidth: .infinity, minHeight: MPSize.minTouchHero)
         } else if due.total > 0 && balance < due.total {
-            Text("★ \(due.total) gerekiyor, \(balance) yıldızın var.")
+            // Fiyat yazılır, eksik sayı yazılmaz: "N yıldız kaldı" dili yok (CLAUDE.md).
+            Text("Bu kıyafet ★ \(due.total). Masal okudukça yıldızların birikir.")
                 .mpText(.supporting).foregroundStyle(MPColor.textSecondary)
                 .frame(maxWidth: .infinity, minHeight: MPSize.minTouchHero)
         } else {
