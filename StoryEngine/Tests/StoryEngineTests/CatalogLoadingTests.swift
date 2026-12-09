@@ -147,7 +147,9 @@ final class CatalogBundleTests: XCTestCase {
         // `self_recognize` 9-10).
         // 199 → 201 (H2b): 7-8 ve 9-10 için `ask_for_help`.
         // 201 → 202: 3-4 yaş uyku arkının approach dosyası.
-        XCTAssertEqual(catalog.templates.count, 202)
+        // 202 → 204 (9 Aralık 2026): 5-6 uyku `companion_offers` ve 7-8 uyku
+        // `approach` (aya konuşmak).
+        XCTAssertEqual(catalog.templates.count, 204)
         // 547 → 583 (FAZ 11): 36 Masal ailem lines on the opening and closing beats.
         // 583 → 695 (21 Ekim 2026): 112 bedtime-arc lines, 48 of them family lines.
         // 695 → 705 (23 Ekim 2026): 5 `let_go` satırı + `restore`'a bırakmadan
