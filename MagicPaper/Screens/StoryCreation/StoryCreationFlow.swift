@@ -151,14 +151,11 @@ struct StoryCreationFlow: View {
     var body: some View {
         VStack(spacing: 0) {
             if showsHeader {
+                // Ücretsiz hak sayacı ("N deneme hakkın var", "N saat sonra")
+                // çocuk alanında gösterilmez: sayı ve geri sayım yok, satış
+                // ebeveyn kapısının arkasında (CLAUDE.md, 20 Kasım 2026).
+                // Hak bitince kilit penceresi zaten ebeveyne gider.
                 header
-                if let freeStoryNote {
-                    Text(freeStoryNote)
-                        .mpText(.footnote)
-                        .foregroundStyle(MPColor.textSecondary)
-                        .multilineTextAlignment(.center)
-                        .padding(.horizontal, MPSpacing.screenH)
-                }
             }
             content
         }
@@ -241,20 +238,6 @@ struct StoryCreationFlow: View {
 
     /// Başlık yalnızca seçim adımlarında: okuyucu, masal yazılıyor ve hata
     /// ekranlarının kendi düzeni var.
-    private var freeStoryNote: String? {
-        let entitlements = LiveEntitlementService.shared
-        guard !entitlements.snapshot.plan.isPaid else { return nil }
-        switch entitlements.evaluate(.unlimitedTextStories) {
-        case .allowedUsingTrial(let remaining):
-            return "\(remaining) deneme hakkın var. Bu masal 1 hak kullanır."
-        case .allowed:
-            let hours = Int(EntitlementPolicy.freeTextStoryCooldownHours)
-            return "Bu masalı ücretsiz yazabilirsin. Bir sonraki ücretsiz hak \(hours) saat sonra açılır."
-        case .allowedUsingQuota, .denied:
-            return nil
-        }
-    }
-
     private var showsHeader: Bool {
         switch phase {
         case .child, .mode, .topic, .companion, .little: return true
