@@ -238,6 +238,11 @@ Bu dosya, MagicPaper Kids demo canvas'ının hafızası. Kaynak koddaki CLAUDE.m
 
 ## Değişiklik günlüğü
 
+### 2026-12-09 · claude/main-birlesim · ChatGPT çizim paketi
+
+- `docs/art/CHATGPT_CIZIM_PAKETI.md`: bütün çizim işleri tek yerde (inceleme işleri, 12 dünya kapağı, Dolap parçaları, rozet armaları, sayfa görselleri, Ragi). `Cizim-Taslaklari` içindeki yedi görsel kontrol edildi: `uyku.png` ile `ogrenelim.png` aynı dosya, `ragi.png` kenarında leke var.
+- Test gerekmez (yalnız belge).
+
 ### 2026-12-09 · claude/rapor-duzeltmeler-p0 · 9 Aralık simülatör incelemesinin düzeltmeleri
 
 - İnceleme raporu: https://claude.ai/artifact/HU4LMtti7yF3ujFHFmD4zC ("Yapılacaklar" listesi). İlk açılış ve yasal sayfalar Batuhan'ın isteğiyle bu turun dışında.
