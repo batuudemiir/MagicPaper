@@ -65,7 +65,11 @@ struct GunlukShelfView: View {
                     VStack(alignment: .leading, spacing: MPSpacing.lg) {
                         HStack(spacing: MPSpacing.md) {
                             GunlukStageButton(systemImage: "chevron.left", label: "Geri") {
-                                if !path.isEmpty { path.removeLast() }
+                                if startsSearching && app.router.searchReturnsHome {
+                                    app.router.searchReturnsHome = false
+                                    path.removeAll()
+                                    app.router.tab = .home
+                                } else if !path.isEmpty { path.removeLast() }
                             }
                             if let shelf {
                                 MPIcon(shelf.symbol, size: MP.G.md, weight: .semibold)

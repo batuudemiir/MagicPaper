@@ -160,6 +160,10 @@ final class MPRouter: ObservableObject {
     /// Masallar sekmesinin yolu: rafları ve detayları da taşıdığı için ayrı.
     @Published var masallarPath: [GunlukRoute] = []
 
+    /// Arama ana sayfadan açıldıysa "Geri" ana sayfaya döner; yoksa çocuk
+    /// Masallar'da kalıp nereden geldiğini kaybediyordu (9 Aralık incelemesi).
+    var searchReturnsHome = false
+
     func reselectTab() {
         kidPaths[tab] = []
         tabReselections += 1
