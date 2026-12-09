@@ -415,6 +415,90 @@
       "afterBeat": [
         "give_up_something"
       ]
+    },
+    {
+      "id": "a9_rs_sf_04",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "Söylediği söz havada asılı kalmadı. Biri başını salladı, sonra bir başkası. Az sonra {{companion.name}} için gereken şey yapılmıştı bile. {{companion.name}} rahatladı, kıpırtısı durdu. {{child.name}} derin bir nefes aldı; demek ki sesini kullanmak bazen en iyi araçtı.",
+      "requiredSlots": [
+        "companion.name",
+        "child.name"
+      ],
+      "lengthClass": "solo",
+      "move": "age9_a9_rs_sf_04",
+      "afterBeat": [
+        "speak_for"
+      ]
+    },
+    {
+      "id": "a9_rs_sf_05",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "Dinleyenler önce şaşırdı, sonra hak verdi. Kimse bunu daha önce düşünmemişti. {{companion.name}} sonunda istediğine kavuştu ve sakin sakin yerleşti. {{child.name}} geriye çekilip izledi. İçinde küçük ama sağlam bir şey yerine oturmuştu.",
+      "requiredSlots": [
+        "companion.name",
+        "child.name"
+      ],
+      "lengthClass": "solo",
+      "move": "age9_a9_rs_sf_05",
+      "afterBeat": [
+        "speak_for"
+      ]
+    },
+    {
+      "id": "a9_rs_gu_04",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{companion.name}} verilen şeyi önce kokladı, sonra kabul etti. Birkaç dakika içinde bütün huzursuzluğu geçti. Artık ihtiyacı olan her şey yanındaydı. {{child.name}} kendi eksiğine baktı ve omuz silkti. Bu eksik, ona hiç de eksik gibi gelmiyordu.",
+      "requiredSlots": [
+        "companion.name",
+        "child.name"
+      ],
+      "lengthClass": "solo",
+      "move": "age9_a9_rs_gu_04",
+      "afterBeat": [
+        "give_up_something"
+      ]
+    },
+    {
+      "id": "a9_rs_gu_05",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "İşe yaramıştı. {{companion.name}} rahatça yerleşti ve sonunda sakinleşti. {{child.name}} bir süre yanında oturdu, hiçbir şey söylemeden. Verdiği şeyi düşündü; özlemedi. Doğrusu, onu doğru yerde görmek, kendi cebinde tutmaktan daha güzeldi.",
+      "requiredSlots": [
+        "companion.name",
+        "child.name"
+      ],
+      "lengthClass": "solo",
+      "move": "age9_a9_rs_gu_05",
+      "afterBeat": [
+        "give_up_something"
+      ]
     }
   ]
 }
