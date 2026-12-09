@@ -3,7 +3,7 @@
 - Sakin ayarda hiç görünmeyen iki 5-6 macerası ("Öbür yana geçmek" ve "Oyuna katılmak") artık sakin masallar arasında. Sayfa duyguları tedirginlik ve çekingenlik yerine merak, sabır ve sıcaklık.
 - Çocuk artık korktuğu için değil, emin olmak istediği için duruyor: bu iki örgünün 16 satırı yeniden yazıldı ("ayakları ilerlemedi", "kalbi hızlandı", "korkusuyla yürüdü" gibi ifadeler çıktı).
 - Bu satırları yalnız bu iki örgü okuyor; başka masalın metni değişmedi.
-- Test: StoryEngine CI'da (macOS). Telefonda denenmedi. Metinler taslak, Batuhan okuyacak.
+- Test: StoryEngine hızlı testleri CI'da (macOS) yeşil, tam tur çalışıyor. Telefonda denenmedi. Metinler taslak, Batuhan okuyacak.
 
 ### 2026-12-09 · claude/motor-dokuz-on-orgu-1796785546 · 9-10 yaşa kendi üç olay örgüsü
 
