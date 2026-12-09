@@ -128,6 +128,11 @@ final class ReaderStoryMappingTests: XCTestCase {
         XCTAssertEqual(p, ["Tek paragrafın ikinci satırı."])
     }
 
+    func testStraightQuotesBecomeTypographic() {
+        let p = ReaderStory.paragraphs(of: "\"Gel bakalım,\" dedi Ragi. (\"Evet!\")")
+        XCTAssertEqual(p, ["\u{201C}Gel bakalım,\u{201D} dedi Ragi. (\u{201C}Evet!\u{201D})"])
+    }
+
     func testEmptyTextProducesNoParagraphs() {
         XCTAssertTrue(ReaderStory.paragraphs(of: "").isEmpty)
         XCTAssertTrue(ReaderStory.paragraphs(of: "\n\n  \n").isEmpty)
