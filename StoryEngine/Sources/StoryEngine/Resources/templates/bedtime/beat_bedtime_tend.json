@@ -215,6 +215,88 @@
       "settingTraits": [
         "isRestingPlace"
       ]
+    },
+    {
+      "id": "bt5c_01",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} saydıkça yorganı biraz daha çekti, {{companion.name}}'ın yastığını da düzeltti.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "paired",
+      "move": "bt5c_01",
+      "afterBeat": [
+        "companion_offers"
+      ]
+    },
+    {
+      "id": "bt5c_02",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "Her güzel şeyi sayınca {{child.name}} derin bir nefes aldı. Sonra bir tane daha.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "paired",
+      "move": "bt5c_02",
+      "afterBeat": [
+        "companion_offers"
+      ]
+    },
+    {
+      "id": "bt5c_03",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} saydığı güzel şeyleri yastığın altına koyar gibi yaptı ve gülümsedi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "paired",
+      "move": "bt5c_03",
+      "afterBeat": [
+        "companion_offers"
+      ]
+    },
+    {
+      "id": "bt5c_04",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "Sayılan gün yorganın altında ısındı; {{child.name}} {{companion.name}}'ın üstünü usulca örttü.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "paired",
+      "move": "bt5c_04",
+      "afterBeat": [
+        "companion_offers"
+      ]
     }
   ]
 }

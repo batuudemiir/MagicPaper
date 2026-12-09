@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 3,
+  "beat": "approach",
+  "locale": "tr",
+  "ageBand": "7-8",
+  "arc": "bedtime",
+  "editorialNote": "Uyku arkı (arc: bedtime). H3 (18 Kasım 2026): bu satırları yalnızca kendi mekanizmasının blueprint'i okur. Karanlık, yalnızlık, korku, gölge ve tanımsız ses yok; son sayfada soru, \"yarın\", \"acaba\", \"birden\" yok (CalmEnding). Taslak, Batuhan okuyacak.",
+  "lengthClasses": {
+    "solo": "18-38 words — sayfa 7, aya konuşmak (H3)"
+  },
+  "variants": [
+    {
+      "id": "ba7_01",
+      "text": "{{companion.name}} uyuyunca {{child.name}} usulca pencereye gitti. Ay her geceki yerindeydi. {{child.name}} ona içinden bugünü anlattı: küçük bir sevinci, küçük bir yorgunluğu. Ay sessizce dinler gibi duruyordu.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "solo",
+      "move": "ba7_01"
+    },
+    {
+      "id": "ba7_02",
+      "text": "{{child.name}} yorganını omzuna alıp pencerenin önüne oturdu. Aya kimseye söylemediği bir şey fısıldadı, sadece içinden. Ay cevap vermedi ama orada olması yetiyordu. Sonra yatağına döndü.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "solo",
+      "move": "ba7_02"
+    },
+    {
+      "id": "ba7_03",
+      "text": "Pencereden bakan aya {{child.name}} bir iyi geceler borçluydu. Kalktı, cama yaklaştı ve onu içinden söyledi. Bir de teşekkür ekledi, bugünkü güzel hava için. Ay biraz daha parlak görünüyordu sanki.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "solo",
+      "move": "ba7_03"
+    },
+    {
+      "id": "ba7_04",
+      "text": "{{child.name}} parmak uçlarında pencereye gitti, {{companion.name}}'ı uyandırmamak için. Ay ışığı yüzüne düştü. İçinden aya üç güzel şey anlattı. Üçüncüsünü anlatırken esnedi ve yatağına geri döndü.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "solo",
+      "move": "ba7_04"
+    },
+    {
+      "id": "ba7_05",
+      "text": "Ay pencerenin tam ortasındaydı. {{child.name}} kalkıp ona baktı ve içinden konuştu: bugün ne yaptığını, kimi sevdiğini, neye güldüğünü. Ay hiçbir şey söylemedi. Söylemesine gerek de yoktu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "solo",
+      "move": "ba7_05"
+    },
+    {
+      "id": "ba7_06",
+      "text": "{{child.name}} yataktan kalkmadan perdeyi biraz araladı. Ay oradaydı, sabırla bekliyordu. {{child.name}} ona içinden iyi geceler dedi, sonra bir sır verdi. Sır ayda kaldı, {{child.name}} yastığına döndü.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "solo",
+      "move": "ba7_06"
+    }
+  ]
+}
