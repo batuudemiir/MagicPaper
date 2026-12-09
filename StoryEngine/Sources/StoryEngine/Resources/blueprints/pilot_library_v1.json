@@ -10913,6 +10913,207 @@
           "supportingBeat": "self_recognize"
         }
       ]
+    },
+    {
+      "id": "bp_bedtime_sharing_age3_001",
+      "schemaVersion": 2,
+      "version": "1.0.0",
+      "family": "charge",
+      "arc": "bedtime",
+      "editorialName": "sharingWarmth (3-4)",
+      "genre": "bedtime",
+      "theme": "kindness",
+      "ageRange": "3-4",
+      "pageCount": 6,
+      "premise": "Küçük dost serinde uyuyamıyor; çocuk kendi yumuşak bir şeyini gönüllü paylaşır.",
+      "editorialGuidance": "9 Aralık 2026, yeni uyku örgüsü. Taslak, Batuhan okuyacak. Mekanizma sayfa 4-5'te: serinlik (obstacle_raises) ve çocuğun kendi yastığını, battaniyesinin ucunu ya da mendilini paylaşması (give_up_something).",
+      "requires": {
+        "setting": {
+          "allOf": [
+            "isRestingPlace"
+          ]
+        },
+        "casting": [
+          "needsCare"
+        ],
+        "discovery": {
+          "allOf": [
+            "isAudible",
+            "impliesNeed"
+          ]
+        }
+      },
+      "forbids": {
+        "companion": [
+          "canCarry"
+        ],
+        "setting": [
+          "isHazardous"
+        ],
+        "nature": [
+          "person"
+        ]
+      },
+      "titlePatterns": [
+        "Bir Yastık İki Uyku",
+        "Yumuşak Bir Yer",
+        "{{companion.name}} Isınıyor",
+        "Paylaşılan Battaniye",
+        "{{child.name}} Yer Açtı",
+        "Pencerede {{discovery.title}}"
+      ],
+      "pages": [
+        {
+          "pageNumber": 1,
+          "role": "hook",
+          "beat": "establish_ordinary",
+          "emotion": "ease"
+        },
+        {
+          "pageNumber": 2,
+          "role": "discovery",
+          "beat": "notice_anomaly",
+          "emotion": "tenderness",
+          "supportingBeat": "meet_companion"
+        },
+        {
+          "pageNumber": 3,
+          "role": "problem",
+          "beat": "take_charge",
+          "emotion": "duty"
+        },
+        {
+          "pageNumber": 4,
+          "role": "attempt",
+          "beat": "tend",
+          "emotion": "tenderness",
+          "supportingBeat": "obstacle_raises"
+        },
+        {
+          "pageNumber": 5,
+          "role": "resolution",
+          "beat": "give_up_something",
+          "emotion": "calm",
+          "supportingBeat": "restore"
+        },
+        {
+          "pageNumber": 6,
+          "role": "emotional_ending",
+          "beat": "warm_close",
+          "emotion": "calm"
+        }
+      ]
+    },
+    {
+      "id": "bp_bedtime_sharing_age9_001",
+      "schemaVersion": 2,
+      "version": "1.0.0",
+      "family": "charge",
+      "arc": "bedtime",
+      "editorialName": "sharingWarmth (9-10)",
+      "genre": "bedtime",
+      "theme": "kindness",
+      "ageRange": "9-10",
+      "pageCount": 10,
+      "premise": "Küçük dost serinde uyuyamıyor; çocuk kendi yumuşak bir şeyini gönüllü paylaşır.",
+      "editorialGuidance": "9 Aralık 2026, yeni uyku örgüsü. Taslak, Batuhan okuyacak. Mekanizma sayfa 7-8'de: serinlik ya da rahat yer eksikliği (obstacle_raises), sonra çocuğun kendi yumuşak bir şeyini gönüllü paylaşması (give_up_something). Engel korku değil.",
+      "requires": {
+        "setting": {
+          "allOf": [
+            "isRestingPlace"
+          ]
+        },
+        "casting": [
+          "needsCare"
+        ],
+        "discovery": {
+          "allOf": [
+            "isAudible",
+            "impliesNeed"
+          ]
+        }
+      },
+      "forbids": {
+        "companion": [
+          "canCarry"
+        ],
+        "setting": [
+          "isHazardous"
+        ],
+        "nature": [
+          "person"
+        ]
+      },
+      "titlePatterns": [
+        "Paylaşılan Battaniye",
+        "Bu Gece Senin",
+        "{{companion.name}} İçin Bir Köşe",
+        "Yumuşak Bir Yer",
+        "{{child.name}} Yer Açtı",
+        "Pencerede {{discovery.title}}"
+      ],
+      "pages": [
+        {
+          "pageNumber": 1,
+          "role": "hook",
+          "beat": "establish_ordinary",
+          "emotion": "ease"
+        },
+        {
+          "pageNumber": 2,
+          "role": "discovery",
+          "beat": "notice_anomaly",
+          "emotion": "curiosity"
+        },
+        {
+          "pageNumber": 3,
+          "role": "discovery",
+          "beat": "examine",
+          "emotion": "curiosity"
+        },
+        {
+          "pageNumber": 4,
+          "role": "companion",
+          "beat": "meet_companion",
+          "emotion": "tenderness"
+        },
+        {
+          "pageNumber": 5,
+          "role": "problem",
+          "beat": "take_charge",
+          "emotion": "duty"
+        },
+        {
+          "pageNumber": 6,
+          "role": "attempt",
+          "beat": "tend",
+          "emotion": "surprise"
+        },
+        {
+          "pageNumber": 7,
+          "role": "challenge",
+          "beat": "obstacle_raises",
+          "emotion": "tenderness"
+        },
+        {
+          "pageNumber": 8,
+          "role": "challenge",
+          "beat": "give_up_something",
+          "emotion": "calm"
+        },
+        {
+          "pageNumber": 9,
+          "role": "resolution",
+          "beat": "restore",
+          "emotion": "relief"
+        },
+        {
+          "pageNumber": 10,
+          "role": "emotional_ending",
+          "beat": "warm_close",
+          "emotion": "calm"
+        }
+      ]
     }
   ],
   "templates": [

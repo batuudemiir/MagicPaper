@@ -1,3 +1,9 @@
+### 2026-12-09 · claude/motor-uyku-orgu2-1796822603 · Uyku masallarına "paylaşılan battaniye" örgüsü (3-4, 9-10)
+
+- Yeni uyku örgüsü: küçük dost serinde uyuyamıyor, çocuk kendi yastığını, battaniyesinin ucunu ya da mendilini kendi isteğiyle paylaşıyor. Engel korku değil, serinlik.
+- 3-4 ve 9-10 bantlarına eklendi (16 yeni satır). Bu satırları yalnız bu örgü okuyor; başka masalın metni değişmedi.
+- Test: StoryEngine CI'da (macOS). Telefonda denenmedi. Metinler taslak, Batuhan okuyacak.
+
 ### 2026-12-09 · claude/motor-sakin-esik-1796792571 · 5-6 yaş eşik masalları sakin hâle geldi
 
 - Sakin ayarda hiç görünmeyen iki 5-6 macerası ("Öbür yana geçmek" ve "Oyuna katılmak") artık sakin masallar arasında. Sayfa duyguları tedirginlik ve çekingenlik yerine merak, sabır ve sıcaklık.
