@@ -131,9 +131,11 @@ final class MPSettingsStore: ObservableObject {
         sounds = d.object(forKey: K.sounds) == nil ? true : d.bool(forKey: K.sounds)
         // Kayıt yapan aile bunu duymak ister: varsayılan açık.
         familyVoice = d.object(forKey: K.familyVoice) == nil ? true : d.bool(forKey: K.familyVoice)
-        // Varsayılan açık (karar: 6 Ekim 2026). FAZ 16'daki ebeveyn onayı
-        // metni bunu açıkça söyler.
-        shareUsageData = d.object(forKey: K.shareUsageData) == nil ? true : d.bool(forKey: K.shareUsageData)
+        // Varsayılan kapalı (karar: 10 Aralık 2026, Batuhan önerisiyle; 6 Ekim'deki
+        // "açık" kararının yerine). Almanya ve Hollanda'da çocuk uygulamasında
+        // paylaşım açık rıza ister: ebeveyn onay ekranında ya da Gizlilik ve veri'de
+        // kendisi açar. Daha önce seçim yapmış cihazların değeri korunur.
+        shareUsageData = d.object(forKey: K.shareUsageData) == nil ? false : d.bool(forKey: K.shareUsageData)
         // Aynı sebeple `seeded` bloğunun dışında: bu üç değer ekranda zaten
         // yazılı olan sabitlerin (30 dakika, 20.30) yerini alıyor, yani
         // anahtarı olmayan bir kullanıcıda ekranın bugüne kadar söylediği şey

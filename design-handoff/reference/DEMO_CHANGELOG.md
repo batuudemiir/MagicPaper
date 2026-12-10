@@ -238,6 +238,12 @@ Bu dosya, MagicPaper Kids demo canvas'ının hafızası. Kaynak koddaki CLAUDE.m
 
 ## Değişiklik günlüğü
 
+### 2026-12-10 · claude/p1-bitir · Okuma bilgisi paylaşımı varsayılan olarak kapalı
+
+- `shareUsageData` seçim yapılmamış cihazlarda artık kapalı (önceden açık, 6 Ekim kararı). Daha önce açıkça seçilmiş değer korunur. Gerekçe: DE/NL açık rıza, Kids kategorisi; rapor P0 #12.
+- Onay ekranındaki anahtar zaten kapalı başlıyordu; paylaşım için onay kaydı da gerekiyor (`ReadingEvent`).
+- Test: çalıştırılmadı. Karar belgeleri (CLAUDE.md, AGENTS.md) bu dalda güncellenmedi: Batuhan onaylayınca.
+
 ### 2026-12-10 · claude/p1-bitir · Rapordaki ekran notlarından kalanlar (Batuhan'ın yorumu)
 
 - Masal sonu: yıldız kartında "toplam N" etiketi kalktı (yalnızca "+1"); kazanılan kartlar 2 yerine 1,6 kat genişlikte, üç kart ekrana sığar.
