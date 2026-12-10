@@ -135,9 +135,9 @@ struct FirestoreFamilyRemote: FamilyRemote {
                 set.pages[String(page)] = nil
                 set.by?[String(page)] = nil
             }
-            let payload = set.isEmpty ? nil : String(decoding: try JSONEncoder().encode(set), as: UTF8.self)
+            let remaining = set.isEmpty ? nil : String(decoding: try JSONEncoder().encode(set), as: UTF8.self)
             try await write([.init(key: .init(collection: .recordings, id: document.documentID),
-                                   payload: payload, updatedAt: SyncPlanner.milliseconds(Date()),
+                                   payload: remaining, updatedAt: SyncPlanner.milliseconds(Date()),
                                    serverUpdatedAt: nil)])
         }
     }
