@@ -28,7 +28,7 @@
     },
     {
       "id": "wc3_02",
-      "text": "İkisi yan yana oturdu. Hava güzeldi. Kimse bir şey söylemedi.",
+      "text": "İkisi yan yana oturdu. Omuzları birbirine değdi. Biraz daha öyle kaldılar.",
       "requiredSlots": [],
       "afterClosing": [
         "restore"
@@ -50,7 +50,7 @@
     },
     {
       "id": "wc3_04",
-      "text": "Akşam oldu. {{child.name}} yatağına girdi. Bugün çok iyi bir gündü.",
+      "text": "Akşam {{child.name}} yorganına sokuldu. Yastığına doğru usulca “İyi geceler,” diye fısıldadı.",
       "requiredSlots": [
         "child.name"
       ],

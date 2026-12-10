@@ -13,7 +13,9 @@ enum MagicPaperPageTurnPhase {
 }
 
 /// Holds transient animation state for the page-turn engine.
-struct MagicPaperPageTurnState: Equatable {
+@Observable
+final class MagicPaperPageTurnState {
+    private(set) var interactionID = UUID()
     var phase: MagicPaperPageTurnPhase = .idle
     var direction: MagicPaperPageTurnDirection? = nil
     
@@ -23,7 +25,8 @@ struct MagicPaperPageTurnState: Equatable {
     /// Tracks whether the commitment haptic has fired for this interaction.
     var hapticTriggered: Bool = false
     
-    mutating func reset() {
+    func reset() {
+        interactionID = UUID()
         phase = .idle
         direction = nil
         progress = 0.0

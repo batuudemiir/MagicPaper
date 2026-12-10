@@ -670,9 +670,9 @@ enum MP {
         }
         var factor: CGFloat {
             switch self {
-            case .normal: return 0.72
-            case .rahat:  return 0.9
-            case .genis:  return 1.1
+            case .normal: return 0.18
+            case .rahat:  return 0.30
+            case .genis:  return 0.42
             }
         }
     }

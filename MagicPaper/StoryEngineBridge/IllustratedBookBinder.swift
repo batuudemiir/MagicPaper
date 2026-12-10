@@ -14,14 +14,8 @@ private let logger = Logger(subsystem: Bundle.main.bundleIdentifier ?? "com.magi
 /// kaydı okunur.
 enum IllustratedBookBinder {
 
-    /// `createStory`'nin tek çağrısı: bayrak açık ve çocuğun çizilebilir bir
-    /// kahramanı varsa sahneleri ekler; değilse masalı **dokunmadan** döndürür,
-    /// bugünkü metin masalının aynısı.
-    ///
-    /// E4'ten beri karakter kahramandan türetilir (`BookCharacterSource`):
-    /// `HeroLook` varsa ondan (hayvan kahramanda kitap yok), yoksa eski
-    /// kurulumun kayıtlı `AvatarSpec`'inden. Uygulama çocuğun tenini ya da
-    /// saçını kendisi seçmez (plan §8.1): kahraman da kayıt da yoksa metin.
+    /// Yeni kitapta seçilmiş avatar varsa onu sahneye ekler. Avatar yoksa
+    /// uygun sayfalara manzara bağlar ve önceden atanmış çizimleri korur.
     @MainActor
     static func illustrateIfEnabled(
         _ story: MagicPaper.Story,
@@ -37,8 +31,8 @@ enum IllustratedBookBinder {
         library: SceneLibrary? = .bundled
     ) async -> MagicPaper.Story {
         let source = BookCharacterSource(heroes: heroes, avatars: avatars, kit: kit)
-        guard isEnabled, let kit, let library,
-              let avatar = await source.avatar(for: profile.id) else { return story }
+        guard isEnabled, let kit, let library else { return story }
+        let avatar = await source.avatar(for: profile.id)
 
         let illustrated = illustrate(
             story, composed: composed, avatar: avatar, kit: kit, library: library,
@@ -91,7 +85,7 @@ enum IllustratedBookBinder {
     static func illustrate(
         _ story: MagicPaper.Story,
         composed: ComposedStory,
-        avatar: AvatarSpec,
+        avatar: AvatarSpec?,
         kit: AvatarKit,
         library: SceneLibrary,
         mode: StoryMode?,
@@ -106,15 +100,23 @@ enum IllustratedBookBinder {
         var out = story
         let numbers = composed.pages.map(\.pageNumber).sorted()
         for (index, number) in numbers.enumerated() where out.pages.indices.contains(index) {
-            out.pages[index].scene = selection.plates[number]
+            guard var plate = selection.plates[number] else { continue }
+            if avatar == nil {
+                let page = out.pages[index]
+                guard page.art == nil, page.scene == nil, page.imageFileName == nil, page.imageUrl == nil else { continue }
+                plate.sceneryOnly = true
+            }
+            out.pages[index].scene = plate
         }
-        out.illustration = StoryIllustration(
-            avatar: kit.resolved(avatar),
-            avatarKitVersion: kit.version,
-            avatarArtVersion: kit.artVersion,
-            sceneLibraryVersion: library.version,
-            gaps: selection.gaps
-        )
+        if let avatar {
+            out.illustration = StoryIllustration(
+                avatar: kit.resolved(avatar),
+                avatarKitVersion: kit.version,
+                avatarArtVersion: kit.artVersion,
+                sceneLibraryVersion: library.version,
+                gaps: selection.gaps
+            )
+        }
         return out
     }
 

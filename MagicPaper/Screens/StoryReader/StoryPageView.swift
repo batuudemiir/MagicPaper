@@ -18,6 +18,7 @@ struct StoryPageView: View {
     var layout: ReaderTextLayout = .paragraphs
     /// Metinde vurgulanan ad: masal çocuğa ait.
     var childName: String? = nil
+    var openingPortrait: String? = nil
     /// Sesli okumada okunan yer (cümle takibi, yalnızca paragraf düzeninde).
     @ObservedObject private var spoken = MPSpokenPosition.shared
     let folio: String?
@@ -269,10 +270,15 @@ struct StoryPageView: View {
 
     private func textScroll(available: CGSize) -> some View {
         ScrollView(.vertical) {
+            if let openingPortrait {
+                Image(openingPortrait).resizable().scaledToFit()
+                    .frame(height: min(available.height * 0.25, 120))
+                    .accessibilityHidden(true)
+            }
             narrative(available: available)
             .frame(maxWidth: measure, alignment: .leading)
             .frame(maxWidth: .infinity, alignment: .leading)
-            .frame(minHeight: max(available.height, 0), alignment: .center)
+            .frame(minHeight: openingPortrait == nil ? max(available.height, 0) : 0, alignment: composition == .text ? .topLeading : .center)
         }
         .scrollBounceBehavior(.basedOnSize)
         .scrollIndicators(.hidden)
