@@ -238,6 +238,14 @@ Bu dosya, MagicPaper Kids demo canvas'ının hafızası. Kaynak koddaki CLAUDE.m
 
 ## Değişiklik günlüğü
 
+### 2026-12-10 · claude/p1-bitir · Çizim paketinin ilk teslimi uygulamada
+
+- `MagicPaper-Cizim-Paketi-Ilk-Teslim.zip` (31 dosya) gözden geçirildi.
+- Kataloğa girenler: üç klasik kapağı (Üç Turunçlar, Billur Köşk, Kelile ve Dimne), 12 dünya kapağı (`Covers/cover-world-*`), üç boyalı mod karosu (`Scenes/mode-*`; gece SVG'si kalktı).
+- Kendi masalının kapağı artık dünyasının boyalı sahnesi, adı üstteki sakin gökte; arkadaş portresi bu kapakta yok. Mod karosunun resmi 64 → 80 pt.
+- Bilerek bağlanmayanlar: `ragi.png` (Ragi kuklası ölçülü pozlarla çalışıyor), altı aksesuar (poza yerleştirme yeri yok), üç rozet, referans büst ve stil sayfası (stil onayı bekliyor).
+- Testler güncellendi, yeni test: her dünyanın kapağı katalogda. Bu değişiklikle derleme ve test henüz koşulmadı.
+
 ### 2026-12-10 · claude/p1-bitir · Çocuk kartlarından süre kalktı
 
 - Çocuğa görünen "N dk" ve "N dk kaldı" yazıları kalktı (24 Kasım kararı: çocuğa okuma süresi gösterilmez; rapor "Ekran ekran bulgular, Ana sayfa"): Kitaplık kapak altı satırı yalnızca zaman ("Dün"), klasik "Klasik · 3 gün önce"; Günlük kartları ve detay satırı yazar (+ yaş); Original "Orijinal"; seri bölüm satırı "Okunmadı"; "Kaldığın yerden" kartı artık geri sayım yerine "Kaldığın yerden" yazar, böylece iki yarım kalan kart aynı dili konuşur. "5 dakika" süzgeci ve ebeveyn sayfaları değişmedi.

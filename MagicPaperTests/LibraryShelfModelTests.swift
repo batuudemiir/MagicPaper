@@ -1,4 +1,5 @@
 import XCTest
+import UIKit
 @testable import MagicPaper
 
 /// Kitaplığın içeriği (20 Ekim 2026): raflar, süzgeçler, sıralama, arama,
@@ -222,13 +223,21 @@ final class LibraryShelfModelTests: XCTestCase {
         let bedtime = Self.story("Ay Dede", mode: "bedtime", companionID: companionID)
         XCTAssertEqual(LibraryShelfModel.coverArt(bedtime),
                        .title("Ay Dede", tone: .lav, modeSymbol: StoryMode.bedtime.symbol,
-                              worldSymbol: MP.World.orman.icon, companionID: companionID))
+                              worldSymbol: MP.World.orman.icon, companionID: companionID,
+                              world: .orman))
         XCTAssertEqual(ReaderStory(from: bedtime).companionID, companionID)
-        guard case .title(_, let tone, let symbol, _, _) = LibraryShelfModel.coverArt(ReaderFixtures.textStory(pages: 2)) else {
+        guard case .title(_, let tone, let symbol, _, _, _) = LibraryShelfModel.coverArt(ReaderFixtures.textStory(pages: 2)) else {
             return XCTFail("modsuz masal da başlık kapağı almalı")
         }
         XCTAssertEqual(tone, .sky)
         XCTAssertNil(symbol, "modu bilinmeyen masalda mod simgesi yok")
+    }
+
+    /// Her dünyanın boyalı kapağı katalogda; eksik biri sessizce kâğıda düşmesin.
+    func testEveryWorldHasAPaintedCover() {
+        for world in MP.World.allCases {
+            XCTAssertNotNil(UIImage(named: "Covers/cover-world-\(world.rawValue)"), world.rawValue)
+        }
     }
 
     /// Sarı ve yeşil kapakta başlık koyu tonda okunmuyordu (2.0:1, 3.0:1).

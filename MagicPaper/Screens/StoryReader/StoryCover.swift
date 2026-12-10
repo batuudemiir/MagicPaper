@@ -60,6 +60,7 @@ struct StoryCover: View {
     var usesTitleCover = false
     var companionID: String? = nil
     var coverTone: MPWorldTone = .sky
+    var coverWorld: MP.World? = nil
     /// Generative mosaic cover for text-only stories.
     var mosaicCover: MagicPaperCoverConfiguration? = nil
     /// Görselli masalın cihazdaki kapak dosyası; yüklenemezse mozaik kalır.
@@ -86,7 +87,7 @@ struct StoryCover: View {
                     Spacer(minLength: 0)
 
                     if coverAsset == nil && usesTitleCover {
-                        TitleCoverFace(title: title, tone: coverTone, companionID: companionID)
+                        TitleCoverFace(title: title, tone: coverTone, companionID: companionID, world: coverWorld)
                             .frame(width: width, height: min(width * MPBookCover.aspect, geo.size.height * 0.54))
                             .clipShape(RoundedRectangle(cornerRadius: MP.R.lg))
                             .accessibilityHidden(true)
@@ -214,6 +215,7 @@ extension StoryCover {
                   usesTitleCover: story.coverStyle == .magicPaperMosaic,
                   companionID: story.companionID,
                   coverTone: story.coverTone,
+                  coverWorld: story.world,
                   mosaicCover: story.mosaicCover,
                   coverFile: story.coverFile,
                   theme: theme,
@@ -233,6 +235,7 @@ extension StoryCover {
                   usesTitleCover: story.mpCoverStyle == .magicPaperMosaic,
                   companionID: story.origin?.companionID,
                   coverTone: story.mpMode?.tone ?? .sky,
+                  coverWorld: story.mpWorld,
                   mosaicCover: story.mpCoverStyle == .illustrated ? story.mpMosaicCover : nil,
                   theme: .light)
     }

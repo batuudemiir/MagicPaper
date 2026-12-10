@@ -312,6 +312,7 @@ struct HomeModeArtTile: View {
         Button(action: action) {
             VStack(spacing: MPSpacing.sm) {
                 Image(asset).resizable().aspectRatio(contentMode: .fit)
+                    .clipShape(RoundedRectangle(cornerRadius: MPRadius.md, style: .continuous))
                     .frame(height: Self.artHeight)
                     .accessibilityHidden(true)
                 Text(mode.title).mpText(.supporting).fontWeight(.bold).foregroundStyle(MPColor.textPrimary)
@@ -335,11 +336,11 @@ struct HomeModeArtTile: View {
         .accessibilityHint("Masalda kimlerin olacağını seçmeye geçer")
     }
 
-    private static let artHeight: CGFloat = 64
+    private static let artHeight: CGFloat = 80
 
     private var asset: String {
         switch mode {
-        case .bedtime: return isNight ? "Scenes/mode-bedtime-night" : "Scenes/mode-bedtime"
+        case .bedtime: return "Scenes/mode-bedtime"
         case .learning: return "Scenes/mode-learning"
         case .adventure: return "Scenes/mode-adventure"
         }
