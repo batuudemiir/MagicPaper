@@ -51,6 +51,9 @@ final class AccessibilityAuditTests: XCTestCase {
             // Denetim sekmenin içindeki yazıyı raporluyor, kimliği değil: çubuğun
             // satırındaki dört sekme adı da aynı gerekçeyle elenir.
             if element?.identifier.hasPrefix("kidTab.") == true { return true }
+            // Kapağın üstündeki ad kapak resminin parçası: boyu kapağın boyuna bağlı,
+            // erişilebilirlikten gizli; okunacak ad kartın etiketinde (11 Aralık).
+            if element?.identifier == "bookCover.title" { return true }
             let frame = element?.frame ?? .zero
             if ["Ana sayfa", "Masallar", "Kitaplık", "Profil"].contains(element?.label ?? ""), frame.minY > 780 { return true }
             // Kaydırma kenarında, yüzen çubuğun altında kalan satır "kesik" ölçülür.

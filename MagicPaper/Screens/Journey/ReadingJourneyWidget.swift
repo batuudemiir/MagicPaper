@@ -66,7 +66,7 @@ struct ReadingJourneyWidget: View {
                 VStack(spacing: MPSpacing.xxs) {
                     Text(day.label).mpText(.footnote).fontWeight(.bold)
                         .foregroundStyle(day.isToday ? MPColor.actionPrimary : MPColor.textSecondary)
-                        .lineLimit(1).minimumScaleFactor(0.7)
+                        .lineLimit(1).fixedSize()
                     mark(day)
                 }
                 .frame(maxWidth: .infinity)
@@ -86,7 +86,7 @@ struct ReadingJourneyWidget: View {
                     .frame(width: size, height: size)
                     .background(MPColor.actionPrimary, in: Circle())
             } else if day.isFuture {
-                Text("\(day.dayOfMonth)").mpText(.footnote).foregroundStyle(MPColor.textSecondary)
+                Circle().strokeBorder(MPColor.borderKid.opacity(0.6), style: StrokeStyle(lineWidth: 1.5, dash: [3, 3]))
                     .frame(width: size, height: size)
             } else {
                 Circle().strokeBorder(MPColor.borderKid, lineWidth: 2)

@@ -31,6 +31,7 @@ struct KidCornerView: View {
     @State private var heroLooks: [UUID: HeroLook] = [:]
     /// Okuma yolculuğum kartının verisi (24 Kasım 2026).
     @State private var journey: ReadingJourney?
+    @State private var scrolled = false
     @ObservedObject private var streak = MPStreak.shared
     @Environment(\.dynamicTypeSize) private var typeSize
 
@@ -40,7 +41,7 @@ struct KidCornerView: View {
     var body: some View {
         // Gök saat çubuğunun altına uzanır (ana sayfa ile aynı kurgu).
         GeometryReader { geo in
-            MPTabScroll(tab: .corner) {
+            MPTabScroll(tab: .corner, scrolled: $scrolled) {
                 VStack(alignment: .leading, spacing: 0) {
                     header(topInset: geo.safeAreaInsets.top)
                     VStack(alignment: .leading, spacing: MPSpacing.xxxl) {
@@ -60,6 +61,10 @@ struct KidCornerView: View {
                 .padding(.bottom, GunlukLayout.bottomClearance)
             }
             .ignoresSafeArea(edges: .top)
+            .overlay(alignment: .top) {
+                MPStatusBarBackdrop(visible: scrolled, height: geo.safeAreaInsets.top)
+                    .ignoresSafeArea(edges: .top)
+            }
         }
         .background(MPColor.backgroundSurface.ignoresSafeArea())
         .onAppear {

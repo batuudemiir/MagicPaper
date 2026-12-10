@@ -162,6 +162,10 @@ final class MPRouter: ObservableObject {
     /// Masallar sekmesinin yolu: rafları ve detayları da taşıdığı için ayrı.
     @Published var masallarPath: [GunlukRoute] = []
 
+    /// Masallar açılınca kaydırılacak bölüm (ör. zildeki "Bu haftanın seçkisi");
+    /// sayfa kaydırınca boşaltır.
+    @Published var masallarScrollTarget: String?
+
     /// Arama ana sayfadan açıldıysa "Geri" ana sayfaya döner; yoksa çocuk
     /// Masallar'da kalıp nereden geldiğini kaybediyordu (9 Aralık incelemesi).
     var searchReturnsHome = false

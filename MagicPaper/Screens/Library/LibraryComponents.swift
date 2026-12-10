@@ -99,9 +99,11 @@ struct LibraryCoverGrid<QuickActions: View>: View {
     var tone: MPWorldTone? = nil
 
     @Environment(\.mpReaderZoom) private var readerZoom
+    @Environment(\.dynamicTypeSize) private var gridTypeSize
     @EnvironmentObject private var app: MPAppState
 
-    private var columns: Int { wide ? 2 : 3 }
+    /// En büyük yazıda iki sütun: üç dar sütunda etiket kesiliyordu.
+    private var columns: Int { wide || gridTypeSize.isAccessibilitySize ? 2 : 3 }
     private var gap: CGFloat { MPSpacing.md }
     private var coverWidth: CGFloat {
         let inner = max(0, pageWidth - MPSpacing.screenH * 2)
@@ -137,13 +139,15 @@ struct LibraryCoverGrid<QuickActions: View>: View {
     /// bilgi; boyalı kapakta ad ve bilgi.
     private func label(_ item: LibraryItem) -> some View {
         VStack(alignment: .leading, spacing: 1) {
-            if !item.art.showsTitle {
+            // Kapaktaki ad sabit ölçüde süs; en büyük yazıda ad kapağın altında da yazar.
+            if !item.art.showsTitle || gridTypeSize.isAccessibilitySize {
                 Text(item.title).mpText(.footnote).fontWeight(.bold).foregroundStyle(MPColor.textPrimary)
-                    .lineLimit(2).multilineTextAlignment(.leading)
+                    .multilineTextAlignment(.leading)
                     .fixedSize(horizontal: false, vertical: true)
             }
-            Text(item.meta).mpText(.footnote).foregroundStyle(MPColor.textSecondary).lineLimit(2)
+            Text(item.meta).mpText(.footnote).foregroundStyle(MPColor.textSecondary)
                 .multilineTextAlignment(.leading)
+                .fixedSize(horizontal: false, vertical: true)
         }
         .frame(width: coverWidth, alignment: .leading)
     }
@@ -158,6 +162,7 @@ struct LibraryHalfReadCover: View {
     let action: () -> Void
 
     @Environment(\.mpReaderZoom) private var readerZoom
+    @Environment(\.dynamicTypeSize) private var typeSize
     @EnvironmentObject private var app: MPAppState
 
     var body: some View {
@@ -171,9 +176,13 @@ struct LibraryHalfReadCover: View {
                     .mpZoomSource(item.id.uuidString, in: readerZoom)
                 ProgressLine(fraction: item.progress)
                     .frame(height: MPSpacing.xs)
-                Text(item.title).mpText(.footnote).fontWeight(.bold).foregroundStyle(MPColor.textPrimary)
-                    .lineLimit(2, reservesSpace: true).multilineTextAlignment(.leading)
-                    .fixedSize(horizontal: false, vertical: true)
+                // Başlık kapağında ad zaten kapakta: altında ikinci kez yazılmaz
+                // (9 Aralık incelemesi, "tekrar eden" başlıklar).
+                if !item.art.showsTitle || typeSize.isAccessibilitySize {
+                    Text(item.title).mpText(.footnote).fontWeight(.bold).foregroundStyle(MPColor.textPrimary)
+                        .lineLimit(2).multilineTextAlignment(.leading)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
                 Text(item.pageLabel).mpText(.footnote).foregroundStyle(MPColor.textSecondary)
                     .lineLimit(2).multilineTextAlignment(.leading)
                     .fixedSize(horizontal: false, vertical: true)

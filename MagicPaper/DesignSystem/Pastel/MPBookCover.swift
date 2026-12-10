@@ -181,6 +181,9 @@ struct TitleCoverFace: View {
                     .multilineTextAlignment(.leading)
                     .lineLimit(4)
                     .minimumScaleFactor(0.5)
+                    // Kapaktaki ad kitabın resmi; okunacak ad kartın etiketinde.
+                    .accessibilityHidden(true)
+                    .accessibilityIdentifier("bookCover.title")
                     .frame(width: max(0, size.width - inset * 2),
                            height: max(0, size.height * (painted == nil ? 0.57 : 0.40) - inset * 2),
                            alignment: painted == nil ? .leading : .topLeading)

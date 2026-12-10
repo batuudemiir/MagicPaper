@@ -23,6 +23,7 @@ struct ParentOverviewView: View {
     /// Çocuğun son dokunduğu kapalı şey (`MPLockedInterest`); "Tamam" deyince silinir.
     @State private var lockedInterest = MPLockedInterest.latest()
     @Environment(\.requestReview) private var requestReview
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
         ScrollView(showsIndicators: false) {
@@ -137,20 +138,28 @@ struct ParentOverviewView: View {
     }
 
     private var statsGrid: some View {
-        let columns = [GridItem(.flexible(), spacing: MPSpacing.md), GridItem(.flexible(), spacing: MPSpacing.md)]
-        return LazyVGrid(columns: columns, spacing: MPSpacing.md) {
-            // 26 Kasım 2026: "Üst üste gün" (alev) kalktı. Sıfırlanan sayı yerine
-            // haftanın akşamları; dakikalar aşağıdaki grafikte duruyor.
+        // En büyük yazıda tek sütun: iki dar karoda etiket kesiliyordu. Dört karo
+        // için tembel ızgara gerekmez; düz ızgara yazı boyutu değişince yeniden ölçülür.
+        // 26 Kasım 2026: "Üst üste gün" (alev) kalktı. Sıfırlanan sayı yerine
+        // haftanın akşamları; dakikalar aşağıdaki grafikte duruyor.
+        // Vizyon planı düzen 11: ebeveyn çocuğun bu hafta ne topladığını görür.
+        let tiles = [
             MPStatTile(systemImage: "book", tone: .lav, value: "\(readThisWeek)",
-                       label: "Okunan masal", area: .parent)
+                       label: "Okunan masal", area: .parent),
             MPStatTile(systemImage: "moon.stars", tone: .peach, value: "\(weekGains.evenings)",
-                       unit: "gün", label: "Bu hafta okuma", area: .parent)
+                       unit: "gün", label: "Bu hafta okuma", area: .parent),
             MPStatTile(systemImage: "character.book.closed", tone: .green, value: "\(weekGains.words.count)",
-                       label: "Yeni kelime", area: .parent)
-            // Vizyon planı düzen 11: ebeveyn çocuğun bu hafta ne topladığını görür.
-            // Kelimeler çocuğun "Yeni kelimelerim" sayfasında duruyor.
+                       label: "Yeni kelime", area: .parent),
             MPStatTile(systemImage: "star", tone: .yellow, value: "\(stickersThisWeek)",
-                       label: "Bu hafta çıkartma", area: .parent)
+                       label: "Bu hafta çıkartma", area: .parent),
+        ]
+        let perRow = typeSize.isAccessibilitySize ? 1 : 2
+        return Grid(alignment: .topLeading, horizontalSpacing: MPSpacing.md, verticalSpacing: MPSpacing.md) {
+            ForEach(Array(stride(from: 0, to: tiles.count, by: perRow)), id: \.self) { start in
+                GridRow {
+                    ForEach(start..<min(start + perRow, tiles.count), id: \.self) { tiles[$0] }
+                }
+            }
         }
     }
 

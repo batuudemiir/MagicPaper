@@ -150,7 +150,8 @@ struct StoryReaderView: View {
                     .onAppear { model.readerSafeTop = proxy.safeAreaInsets.top }
                     .onChange(of: proxy.safeAreaInsets.top) { _, top in model.readerSafeTop = top }
             }
-            .ignoresSafeArea()
+            // Güvenli alanı yok saymaz: yok sayan ölçüm üst boşluğu sıfır okuyordu ve
+            // metnin ilk satırı Kapat düğmesinin altına giriyordu (11 Aralık).
             .accessibilityHidden(true)
         }
         .animation(MP.M.gated(MP.M.easeOut), value: model.controlsVisible)

@@ -238,6 +238,21 @@ Bu dosya, MagicPaper Kids demo canvas'ının hafızası. Kaynak koddaki CLAUDE.m
 
 ## Değişiklik günlüğü
 
+### 2026-12-11 · claude/p1-bitir · 9 Aralık raporunun kalan P2 ve ekran bulguları
+
+- Zil: "Bu haftanın seçkisi" Masallar'ı seçki bölümüne kaydırarak açar (`MPRouter.masallarScrollTarget`).
+- Okuma yolculuğum: dokunulmayan hafta ve yıldız kartları sert kenarsız; "Yeni kelimelerim"de ok, boşken masal yazmayı açar; gün adları ("Cum", "Cmt") kesilmez; gelecek günler sayı yerine kesik çizgili daire (Profil önizlemesi de).
+- Masal güvenliği: kaçınılacak konu çiplerinde seçili olan işaretle de ayrılır (✓ / +); TipKit "Birlikte konuşalım" kartı kalktı, aynı cümle anahtarın altında.
+- Saat çubuğunun arkası: ana sayfa, Profil, Kitaplık ve menü sayfalarında (`MPSkyPage`) kaydırınca zemin dolar.
+- Masal haritam: bitmiş masal varken (yeri haritada olmayan beş arkadaş ya da uyku masalı) "Haritan seni bekliyor" demez.
+- Ana sayfa: bu akşamın kartında kapağa dokunmak da kitabı açar; yarım kalan kartlarında ad kapaktaysa altında ikinci kez yazılmaz.
+- Kitap kapağı ekranında "Ortalama N dakika okuma" çocuğa gösterilmez.
+- Okuyucu: metnin ilk satırı Kapat düğmesinin altına giriyordu (üst güvenli alan sıfır ölçülüyordu); kontroller gizliyken ince ilerleme çizgisi ile sayfa numarası çift göstergeydi, yalnızca numara kaldı.
+- Erişilebilirlik: Büyükler için istatistik karoları düz ızgarada ve en büyük yazıda tek sütun; Kitaplık ızgarası en büyük yazıda iki sütun, ad ve bilgi kesilmez; kapak üstündeki ad kapak resminin parçası sayılır (`bookCover.title`, denetimde elenir).
+- Bilerek değişmeyenler: hesap önce, giriş hatası, yasal sayfalar (Batuhan erteledi); paylaşım varsayılanı, koyu mod, masal doğrulayıcısı, Masal ailem'in arkadaş adımına girmesi (karar bekliyor); rozet "x / 69" sayımı (26 Kasım kararıyla yok); avatar menüsü İrem'in tasarımı. 7 günlük deneme kodda hazır, App Store Connect'te tanımlanınca görünür.
+- Test: erişilebilirlik denetimi 10/10, gezinme 9/9; birim testleri 1334 (17 beklenen hata: CI referanslı ekran görüntüsü testleri, 1 atlandı). Simülatörde ana sayfa, kapak ve okuyucu görüldü. Koyu mod ve SE ekranı görülmedi.
+- Dosyalar: `MPRouter`, `HomeNewsSheet`, `GunlukView`, `ReadingJourneyView`, `ReadingJourneyWidget`, `ParentSafetyView`, `MPTips`, `MPStatusBarBackdrop`, `MPTabScroll`, `MPSkyPage`, `HomeView`, `KidCornerView`, `StoryMapView`, `MPHomeBoard`, `LibraryComponents`, `MPBookCover`, `MPCards`, `ParentOverviewView`, `StoryLeafView`, `StoryReaderView`, `ReaderChrome`, `AccessibilityAuditTests`.
+
 ### 2026-12-11 · claude/p1-bitir · Derleme, testler, iPhone kurulumu ve kapak düzeltmesi
 
 - Derleme yeniden yeşil: üç derleme hatası düzeltildi (`FirestoreFamilyRemote` kayıt silme, `StoryEndingLeaf` gece kontrolü, `StoryGenerationManager`'da değişmez `story`). Codex'in 9147f0f9 commit'i dala birleştirildi; `PreparationNotebook` çakışmasında Türkçe büyük harf korundu.

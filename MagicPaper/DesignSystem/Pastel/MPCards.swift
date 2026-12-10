@@ -251,12 +251,14 @@ struct MPStatTile: View {
     var body: some View {
         MPCard(area: area, padding: 14) {
             VStack(alignment: .leading, spacing: 8) {
-                MPIconTile(systemImage: systemImage, tone: tone, size: 34)
+                MPIconTile(systemImage: systemImage, tone: tone, size: 34).accessibilityHidden(true)
                 HStack(alignment: .firstTextBaseline, spacing: 3) {
-                    Text(value).font(.mp(.page)).foregroundStyle(MPColor.textPrimary).monospacedDigit()
+                    // Sayı da Dynamic Type ile büyür; etiket kesilmez, alt satıra iner.
+                    Text(value).mpText(.page).foregroundStyle(MPColor.textPrimary).monospacedDigit()
                     if let unit { Text(unit).mpText(.footnote).foregroundStyle(MPColor.textSecondary) }
                 }
                 Text(label).mpText(.footnote).foregroundStyle(MPColor.textSecondary)
+                    .fixedSize(horizontal: false, vertical: true)
             }
         }
     }

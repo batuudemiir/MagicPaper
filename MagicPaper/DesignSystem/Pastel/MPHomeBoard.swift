@@ -268,7 +268,12 @@ struct HomeTonightCard: View {
         VStack(alignment: .leading, spacing: MPSpacing.lg) {
             HStack(alignment: .top, spacing: MPSpacing.lg) {
                 if let cover, !typeSize.isAccessibilitySize {
-                    MPBookCover(art: cover, badge: badge, width: Self.coverWidth)
+                    // Kapak da kitabı açar: çocuk önce resme dokunuyor (9 Aralık incelemesi).
+                    Button(action: onPrimary) {
+                        MPBookCover(art: cover, badge: badge, width: Self.coverWidth)
+                    }
+                    .buttonStyle(MPPressStyle())
+                    .accessibilityHidden(true)
                 } else if !typeSize.isAccessibilitySize {
                     MPIconTile(systemImage: copy.icon, tone: .lav, size: MPSize.iconTile)
                 }

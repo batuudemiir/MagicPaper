@@ -15,6 +15,7 @@ struct MPSkyPage<Trailing: View, Hero: View, Content: View>: View {
     /// Sayfanın alt kenarında sabit bir çubuk varsa (Süsler, Masal ailem) çubuk
     /// kendi boşluğunu taşır; kaydırılan içerik yalnızca kısa bir pay bırakır.
     var bottomPadding: CGFloat = GunlukLayout.bottomClearance
+    @State private var scrolled = false
     private let trailing: Trailing
     private let hero: Hero
     private let content: Content
@@ -42,8 +43,10 @@ struct MPSkyPage<Trailing: View, Hero: View, Content: View>: View {
                         .padding(.horizontal, MPSpacing.screenH)
                 }
                 .padding(.bottom, bottomPadding)
+                .mpTracksScroll($scrolled)
             }
             .ignoresSafeArea(edges: .top)
+            .overlay(alignment: .top) { MPStatusBarBackdrop(visible: scrolled, height: geo.safeAreaInsets.top) }
         }
         .background(MPColor.backgroundSurface.ignoresSafeArea())
     }

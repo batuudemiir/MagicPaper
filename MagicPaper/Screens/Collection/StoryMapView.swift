@@ -52,6 +52,10 @@ struct StoryMapView: View {
                                     companionName: { service.companionName(id: $0) })
     }
 
+    private var hasFinishedStory: Bool {
+        storyManager.stories.contains { $0.belongs(to: profile) && $0.isFinished }
+    }
+
     var body: some View {
         let all = places
         let visitedCount = all.filter(\.visited).count
@@ -62,7 +66,14 @@ struct StoryMapView: View {
                            message: "Gittiğin her yer burada. Yeniden gidince seni hatırlarlar.", tone: .green)
             }
         } content: {
-            if visitedCount == 0 {
+            if visitedCount == 0 && hasFinishedStory {
+                // Bitmiş masal var ama yeri haritada değil (ör. beş arkadaşın evi,
+                // uyku odası): "seni bekliyor" demek yanlış olur (9 Aralık incelemesi).
+                MPStateView(mascot: .walking, title: "İlk yolculuğun bitti",
+                            message: "Bir macera ya da öğrenme masalında gittiğin yer burada renklenir.") {
+                    MPButton(title: "Masal yaz", systemImage: "wand.and.sparkles") { app.startStoryCreation() }
+                }
+            } else if visitedCount == 0 {
                 MPStateView(mascot: .walking, title: "Haritan seni bekliyor",
                             message: "İlk masalını bitirdiğinde gittiğin yer burada renklenir.") {
                     MPButton(title: "Masal yaz", systemImage: "wand.and.sparkles") { app.startStoryCreation() }

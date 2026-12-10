@@ -32,7 +32,8 @@ struct StoryLeafView: View {
             // kapalıyken (`MPFeatures.deviceNarration`) kayıtlı ses gerekir.
             StoryCover(story: model.story, theme: theme,
                        listens: canListen ? app.readerShouldSpeak(settings: settings) : nil,
-                       readingDuration: story.mpReadingDurationLabel) { listen in
+                       // Çocuğa okuma süresi gösterilmez (24 Kasım 2026 kararı).
+                       readingDuration: nil) { listen in
                 MPHaptics.selection()
                 app.readerVoiceChoice = listen
                 // Ayarın kendisi değişmez: seçim bu okumaya ait.

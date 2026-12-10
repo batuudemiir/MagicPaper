@@ -33,6 +33,7 @@ struct HomeView: View {
     @StateObject private var feedStore = HomeFeedStore()
     private var feed: HomeFeed { feedStore.feed }
     @AppStorage(FirstRunView.firstStoryIDKey) private var firstStoryID = ""
+    @State private var scrolled = false
 
     private var firstStory: Story? {
         guard let id = UUID(uuidString: firstStoryID), let child = profileManager.currentProfile else { return nil }
@@ -51,10 +52,15 @@ struct HomeView: View {
         // Başlığın göğü saat çubuğunun altına uzanır: kaydırma üst güvenli alanı
         // yok sayar, düğmeler güvenli alanın altından başlar.
         GeometryReader { geo in
-            MPTabScroll(tab: .home) {
+            MPTabScroll(tab: .home, scrolled: $scrolled) {
                 content(topInset: geo.safeAreaInsets.top)
             }
             .ignoresSafeArea(edges: .top)
+            // Kaydırınca içerik saatin arkasından geçmesin (9 Aralık incelemesi).
+            .overlay(alignment: .top) {
+                MPStatusBarBackdrop(visible: scrolled, height: geo.safeAreaInsets.top)
+                    .ignoresSafeArea(edges: .top)
+            }
         }
         .background(MPColor.backgroundSurface.ignoresSafeArea())
         .onAppear {
