@@ -95,7 +95,7 @@ struct StoryEndingLeaf: View {
     /// sonu sessiz gece biçiminde. Gece kâğıdıyla biten uyku masalının ardından
     /// parlak mor gök ve tam ekran rozet gelmesin (9 Aralık incelemesi).
     private var isBedtime: Bool {
-        MPBedtime.isBedtime(settings: settings) || (story.mode == .bedtime && theme.isDark)
+        MPBedtime.isBedtime(settings: settings) || (story.origin?.mode == .bedtime && theme.isDark)
     }
 
     private var hasAwards: Bool { !news.fresh.isEmpty || !news.freshStarLevels.isEmpty }
