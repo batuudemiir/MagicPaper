@@ -215,7 +215,7 @@ extension StoryCover {
                   usesTitleCover: story.coverStyle == .magicPaperMosaic,
                   companionID: story.companionID,
                   coverTone: story.coverTone,
-                  coverWorld: story.world,
+                  coverWorld: story.paintedWorld,
                   mosaicCover: story.mosaicCover,
                   coverFile: story.coverFile,
                   theme: theme,
@@ -235,7 +235,7 @@ extension StoryCover {
                   usesTitleCover: story.mpCoverStyle == .magicPaperMosaic,
                   companionID: story.origin?.companionID,
                   coverTone: story.mpMode?.tone ?? .sky,
-                  coverWorld: story.mpWorld,
+                  coverWorld: story.mpPaintedWorld,
                   mosaicCover: story.mpCoverStyle == .illustrated ? story.mpMosaicCover : nil,
                   theme: .light)
     }

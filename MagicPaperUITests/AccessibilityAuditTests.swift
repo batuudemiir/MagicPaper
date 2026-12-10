@@ -55,7 +55,7 @@ final class AccessibilityAuditTests: XCTestCase {
     private func auditKidTab(_ tab: String, types: XCUIAccessibilityAuditType = XCUIAccessibilityAuditType.all.subtracting(.contrast),
                              file: StaticString = #filePath, line: UInt = #line) throws {
         let app = launch(["-mpStartTab", tab])
-        XCTAssertTrue(app.tabBars.firstMatch.waitForExistence(timeout: 15), file: file, line: line)
+        XCTAssertTrue(app.kidTab("Ana sayfa").waitForExistence(timeout: 15), file: file, line: line)
         try audit(app, types: types)
     }
 
@@ -97,7 +97,7 @@ final class AccessibilityAuditTests: XCTestCase {
 
     func testAuditCreateFlow() throws {
         let app = launch(["-mpStartTab", "home"])
-        let create = app.tabBars.buttons["Masal yaz"]
+        let create = app.kidTab("Masal yaz")
         XCTAssertTrue(create.waitForExistence(timeout: 15))
         create.tap()
         XCTAssertTrue(app.buttons["Kapat"].waitForExistence(timeout: 10))

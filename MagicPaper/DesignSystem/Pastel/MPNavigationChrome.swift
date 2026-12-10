@@ -105,6 +105,7 @@ struct KidTabBar: View {
         // VoiceOver ve arayüz testleri için sistem sekme çubuğu gibi okunur.
         .accessibilityElement(children: .contain)
         .accessibilityAddTraits(.isTabBar)
+
         // Sistem sekme çubuğu gibi: yazı en fazla xLarge büyür, daha büyük
         // boyutta basılı tutunca büyük içerik görüntüleyici adı gösterir.
         .dynamicTypeSize(...DynamicTypeSize.xLarge)
@@ -186,6 +187,7 @@ struct KidTabBar: View {
         .buttonStyle(MPPressStyle(.highlight))
         .mpZoomSource(Self.createZoomID, in: reduceMotion ? nil : zoom)
         .accessibilityLabel("Masal yaz")
+        .accessibilityIdentifier("kidTab.Masal yaz")
         .accessibilityShowsLargeContentViewer {
             MPIcon(Self.createSymbol, size: MP.G.lg, weight: .bold, symbolOnly: true)
             Text("Masal yaz")
@@ -232,6 +234,8 @@ struct KidTabBar: View {
         .buttonStyle(MPPressStyle(.highlight))
         .accessibilityLabel(item.tab == .corner ? cornerNews.map { "\(item.label), \($0)" } ?? item.label : item.label)
         .accessibilityAddTraits(selected ? .isSelected : [])
+        // Arayüz testleri sekmeyi adıyla bulur; sayfa başlığıyla karışmasın.
+        .accessibilityIdentifier("kidTab.\(item.label)")
         .accessibilityShowsLargeContentViewer {
             MPIcon("\(item.symbol).fill", size: MP.G.lg, weight: .bold, symbolOnly: true)
             Text(LocalizedStringKey(item.label))

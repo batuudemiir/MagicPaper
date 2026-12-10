@@ -22,6 +22,8 @@ struct ReaderStory {
     let symbol: String
     /// Masalın dünyası — dekorasyon ortamının ikincil sinyali.
     let world: MP.World
+    /// Boyalı kapağın dünyası; bilinmiyorsa kâğıt kapak.
+    let paintedWorld: MP.World?
     /// Kapak yaprağı, masalın sayfaları, ve kapanış yaprağı.
     let leaves: [ReaderLeaf]
     /// Kapak varlığının adı; kapak yaprağı yoksa `nil`.
@@ -160,6 +162,7 @@ extension ReaderStory {
         self.accent = story.mpAccent
         self.symbol = story.mpSymbol
         self.world = story.mpWorld
+        self.paintedWorld = story.mpPaintedWorld
 
         // Takılı kalmış eski masal metin masalı olarak açılır: asla gelmeyecek
         // bir çizimi okuyucu beklemesin.
