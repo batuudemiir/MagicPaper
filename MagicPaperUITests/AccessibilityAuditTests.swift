@@ -17,7 +17,8 @@ final class AccessibilityAuditTests: XCTestCase {
 
     private func launch(_ arguments: [String]) -> XCUIApplication {
         let app = XCUIApplication()
-        app.launchArguments = ["-mpDemo", "YES", "-mpDemoLibrary", "YES", "-mp_approveBeforeShow", "NO"] + arguments
+        app.launchArguments = ["-mpDemo", "YES", "-mpDemoLibrary", "YES", "-mp_approveBeforeShow", "NO",
+                               "-lastFreeTextStoryDate", "<date>2000-01-01T00:00:00Z</date>"] + arguments
         app.launch()
         return app
     }

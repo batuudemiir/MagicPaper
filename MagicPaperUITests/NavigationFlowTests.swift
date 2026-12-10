@@ -18,7 +18,10 @@ final class NavigationFlowTests: XCTestCase {
 
     private func launch(_ arguments: [String] = []) -> XCUIApplication {
         let app = XCUIApplication()
-        app.launchArguments = ["-mpDemo", "YES", "-mpDemoLibrary", "YES", "-mp_approveBeforeShow", "NO"] + arguments
+        // Ücretsiz planda günde bir masal: önceki koşunun masalı bugünün hakkını
+        // yemesin diye son ücretsiz masal tarihi eskiye çekilir (argüman alanı).
+        app.launchArguments = ["-mpDemo", "YES", "-mpDemoLibrary", "YES", "-mp_approveBeforeShow", "NO",
+                               "-lastFreeTextStoryDate", "<date>2000-01-01T00:00:00Z</date>"] + arguments
         app.launch()
         XCTAssertTrue(app.kidTab("Ana sayfa").waitForExistence(timeout: 15))
         return app
@@ -85,6 +88,16 @@ final class NavigationFlowTests: XCTestCase {
 
     /// Okul öncesinde "Sürpriz" arkadaşı seçer; mod ve (varsa) konu yine sorulur,
     /// son seçimle masal yazılır, ayrı "Masalı yaz" düğmesi yok.
+    /// "Sürpriz" kutusu tembel ızgaranın son hücresi: ekranın altında kalınca
+    /// çizilmez, kaydırınca görünür.
+    static func revealSurprise(_ app: XCUIApplication) -> XCUIElement {
+        let surprise = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", "Sürpriz")).firstMatch
+        let friend = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", "Tarçın")).firstMatch
+        _ = friend.waitForExistence(timeout: 10)
+        for _ in 0..<3 where !surprise.exists { app.swipeUp() }
+        return surprise
+    }
+
     static func chooseModeAndTopic(_ app: XCUIApplication) {
         let mode = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", "Maceraya çıkalım")).firstMatch
         XCTAssertTrue(mode.waitForExistence(timeout: 10))
@@ -96,29 +109,35 @@ final class NavigationFlowTests: XCTestCase {
     func testSurpriseWritesWithoutMoreQuestions() {
         let app = launch()
         app.kidTab("Masal yaz").tap()
-        let surprise = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", "Sürpriz")).firstMatch
-        XCTAssertTrue(surprise.waitForExistence(timeout: 10))
+        let surprise = Self.revealSurprise(app)
+        XCTAssertTrue(surprise.exists)
         surprise.tap()
         XCTAssertFalse(app.buttons["Masalı yaz"].exists)
         Self.chooseModeAndTopic(app)
         let skip = app.buttons["Masalı aç"]
         XCTAssertTrue(skip.waitForExistence(timeout: 20))
         skip.tap()
-        XCTAssertTrue(app.buttons["Kapat"].waitForExistence(timeout: 5))
+        // "Masalı aç" yazılırken de görünür; yazım bitince kapak ekranı "Masalı oku" ile açar.
+        let read = app.buttons.matching(NSPredicate(format: "label CONTAINS %@", "Masalı oku")).firstMatch
+        if read.waitForExistence(timeout: 10) { read.tap() }
+        XCTAssertTrue(app.buttons["Kapat"].waitForExistence(timeout: 10))
     }
 
     /// Kenara dokunmak sayfa çevirir; sürükleme küçük çocuğa zor (`STARTUP_PLANI.md`).
     func testEdgeTapTurnsThePage() {
         let app = launch()
         app.kidTab("Masal yaz").tap()
-        let surprise = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", "Sürpriz")).firstMatch
-        XCTAssertTrue(surprise.waitForExistence(timeout: 10))
+        let surprise = Self.revealSurprise(app)
+        XCTAssertTrue(surprise.exists)
         surprise.tap()
         Self.chooseModeAndTopic(app)
         let skip = app.buttons["Masalı aç"]
         XCTAssertTrue(skip.waitForExistence(timeout: 20))
         skip.tap()
-        XCTAssertTrue(app.buttons["Kapat"].waitForExistence(timeout: 5))
+        // "Masalı aç" yazılırken de görünür; yazım bitince kapak ekranı "Masalı oku" ile açar.
+        let read = app.buttons.matching(NSPredicate(format: "label CONTAINS %@", "Masalı oku")).firstMatch
+        if read.waitForExistence(timeout: 10) { read.tap() }
+        XCTAssertTrue(app.buttons["Kapat"].waitForExistence(timeout: 10))
         let folio = app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH %@", "Sayfa ")).firstMatch
         XCTAssertTrue(folio.waitForExistence(timeout: 5))
         let before = folio.label
