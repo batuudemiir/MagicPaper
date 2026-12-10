@@ -225,18 +225,14 @@ extension ReaderStory {
     /// içinde kaybolur. Paragrafları ayrı ayrı dizmek, konuşmayı balonsuz ve
     /// ikinci bir yazı stili olmadan ayıran şeydir (§15).
     static func paragraphs(of text: String, typesetQuotes: Bool = true) -> [String] {
-        var opening = true
-        let typeset = text.map { character -> Character in
-            guard typesetQuotes, character == "\"" else { return character }
-            defer { opening.toggle() }
-            return opening ? "“" : "”"
-        }
-        return String(typeset)
-            .replacingOccurrences(of: "\r\n", with: "\n")
+        text.replacingOccurrences(of: "\r\n", with: "\n")
             .components(separatedBy: "\n")
             .map { $0.trimmingCharacters(in: .whitespaces) }
             .split(whereSeparator: \.isEmpty)
-            .map { typographicQuotes($0.joined(separator: " ")) }
+            .map { lines in
+                let paragraph = lines.joined(separator: " ")
+                return typesetQuotes ? typographicQuotes(paragraph) : paragraph
+            }
     }
 
     /// Düz tırnak (") kâğıtta daktilo gibi duruyor (9 Aralık incelemesi):

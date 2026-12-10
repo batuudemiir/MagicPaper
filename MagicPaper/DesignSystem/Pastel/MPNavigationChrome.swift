@@ -102,6 +102,9 @@ struct KidTabBar: View {
         }
         .coordinateSpace(.named(Self.space))
         .simultaneousGesture(dragToSelect)
+        // VoiceOver ve arayüz testleri için sistem sekme çubuğu gibi okunur.
+        .accessibilityElement(children: .contain)
+        .accessibilityAddTraits(.isTabBar)
         // Sistem sekme çubuğu gibi: yazı en fazla xLarge büyür, daha büyük
         // boyutta basılı tutunca büyük içerik görüntüleyici adı gösterir.
         .dynamicTypeSize(...DynamicTypeSize.xLarge)

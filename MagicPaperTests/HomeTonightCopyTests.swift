@@ -32,7 +32,7 @@ final class HomeTonightCopyTests: XCTestCase {
         XCTAssertEqual(unread.title, "Ay Köprüsü")
         XCTAssertEqual(unread.button, "Masalı oku")
         let resume = HomeTonightCopy.make(.resume(progress: 0.4, title: "Ay Köprüsü", meta: "5 dk"))
-        XCTAssertEqual(resume.button, "Devam et")
+        XCTAssertEqual(resume.button, "Kaldığın yerden oku")
     }
 
     // MARK: - Selam
