@@ -72,7 +72,7 @@
       "id": "bt_wc_fs_01",
       "visual": [{"subject": "setting", "presence": "present", "states": []}],
       "visualReview": "auto",
-      "text": "{{child.name}} yatağına döndü. Kardeşi {{family.name}} çoktan uyumuştu. {{setting.name}}'da artık üç küçük nefes vardı. {{child.name}} yorganını çekti ve gözlerini kapadı.",
+      "text": "{{child.name}} yatağına döndü. Kardeşi {{family.name}} çoktan uyumuştu. Yorganı ikisinin de omzuna çekti. {{setting.name}}'da şimdi üç küçük nefes duyuluyordu.",
       "requiredSlots": [
         "child.name",
         "family.name",
@@ -110,7 +110,7 @@
       "id": "bt_wc_ff_01",
       "visual": [{"subject": "setting", "presence": "present", "states": []}],
       "visualReview": "auto",
-      "text": "{{child.name}} yatağına döndüğünde arkadaşı {{family.name}} uyumuştu. {{setting.name}}'da yumuşak bir sessizlik vardı. {{child.name}} yorganına sarındı ve gözlerini usulca kapadı.",
+      "text": "{{child.name}} yatağına döndüğünde arkadaşı {{family.name}} uyumuştu. Yorganın boşta kalan ucunu arkadaşının ayağına örttü. {{setting.name}}'da birazdan ikisinin de soluğu yavaşladı.",
       "requiredSlots": [
         "child.name",
         "family.name",
@@ -148,7 +148,7 @@
       "id": "bt_wc_fa_01",
       "visual": [{"subject": "setting", "presence": "present", "states": ["evening"]}],
       "visualReview": "auto",
-      "text": "{{child.name}} yatağına döndü. Ayakucunda {{family.possessive}} {{family.name}} yine kıvrılmıştı. {{setting.name}}'da her şey akşamın başındaki gibiydi. {{child.name}} gözlerini kapadı.",
+      "text": "{{child.name}} yatağına döndü. Ayakucunda {{family.possessive}} {{family.name}} yine kıvrılmıştı. Yorganın ucunu usulca kaldırıp ona yer açtı. {{setting.name}}'da son hışırtı da dindi.",
       "requiredSlots": [
         "child.name",
         "family.possessive",

@@ -18,9 +18,8 @@ enum MPFeatures {
 
     /// Cihazın anlatıcısıyla sesli okuma (okuyucuda "Sesli oku", kapakta
     /// "Ragi okusun", kelime kartında dinle, ayarlarda "Sesli okuma").
-    /// 26 Kasım 2026 (Batuhan): kapalı, ses robot gibi. Kayıtlı ses (ailenin
-    /// sesi, stüdyo seslendirmesi) olan sayfada okuma yine çalışır.
-    static let deviceNarration = false
+    /// Kayıt varsa önce o çalar. Diğer sayfalarda cihazın sesi kullanılır.
+    static let deviceNarration = true
     static var sleepMode: Bool {
         sleepModeVoiceReady && MPRemoteFlags.value(.sleepMode, default: true)
     }

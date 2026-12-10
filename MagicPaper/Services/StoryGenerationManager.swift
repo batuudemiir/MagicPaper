@@ -214,11 +214,7 @@ class StoryGenerationManager: ObservableObject {
     /// "kaldığın yer" bir sonraki açılışta yok olur. Ana sayfanın birincil
     /// kartı buna bağlı olduğu için burada bekleyemeyiz.
     ///
-    /// Maliyeti bilerek kabul ediliyor: `saveStories()` bütün kütüphaneyi
-    /// yeniden kodluyor (~37 KB) ve bu her sayfa çevirmede oluyor. Doğru çözüm
-    /// ilerlemeyi kendi küçük deposuna almak, ama o zaman aynı olgunun iki
-    /// kaynağı olur — bu projede defalarca canımızı yakan şey. Tek kaynak
-    /// kalsın, yazı da gerçekten insin.
+    /// Dosya tabanlı kitaplıkta yalnız okunan masal yazılır.
     func updateLastReadPage(storyId: UUID, page: Int) {
         guard let story = getStory(id: storyId) else { return }
         saveReadingPosition(storyID: storyId, childID: story.childProfileID,
@@ -238,7 +234,7 @@ class StoryGenerationManager: ObservableObject {
               story.resumePage != stories[index].resumePage else { return }
         story.lastReadAt = Date()
         stories[index] = story
-        saveStories()
+        saveReaderChange(story)
         library.flush()
     }
 
@@ -256,7 +252,15 @@ class StoryGenerationManager: ObservableObject {
         guard let index = stories.firstIndex(where: { $0.id == storyId }) else { return }
         stories[index].lastReadAt = Date()
         stories[index].awaitsFirstOpening = nil
-        saveStories()
+        saveReaderChange(stories[index])
+    }
+
+    private func saveReaderChange(_ story: Story) {
+        do {
+            try library.saveStory(story, keeping: stories)
+        } catch {
+            logger.error("Okuma konumu kaydedilemedi")
+        }
     }
 
     func leavePreparedStoryOnShelf(_ id: UUID) {

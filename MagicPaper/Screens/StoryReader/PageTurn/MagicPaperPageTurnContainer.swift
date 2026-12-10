@@ -17,7 +17,9 @@ struct MagicPaperPageTurnContainer<Page: View>: View {
     /// Called when the user taps on the center of the page.
     let onTap: () -> Void
     
+    @Environment(\.scenePhase) private var scenePhase
     @State private var state = MagicPaperPageTurnState()
+    @State private var queuedTurn: MagicPaperPageTurnDirection?
     
     var body: some View {
         GeometryReader { proxy in
@@ -28,9 +30,7 @@ struct MagicPaperPageTurnContainer<Page: View>: View {
                 let adjacentIndex = getAdjacentIndex()
                 
                 MagicPaperPageTurnRenderer(
-                    direction: state.direction ?? .forward,
-                    progress: state.progress,
-                    isTransitioning: state.phase == .dragging || state.phase == .completing || state.phase == .cancelling,
+                    state: state,
                     theme: theme,
                     currentPage: {
                         page(leafIndex)
@@ -45,6 +45,18 @@ struct MagicPaperPageTurnContainer<Page: View>: View {
                     }
                 )
             }
+            .onChange(of: leafIndex) { _, index in
+                state.reset()
+                if let direction = queuedTurn {
+                    queuedTurn = nil
+                    let target = index + (direction == .forward ? 1 : -1)
+                    if (0..<leafCount).contains(target) { onTurnCompleted(direction) }
+                }
+            }
+            .onChange(of: scenePhase) { _, phase in
+                if phase != .active { queuedTurn = nil; state.reset() }
+            }
+            .onDisappear { queuedTurn = nil; state.reset() }
             .contentShape(Rectangle())
             .gesture(
                 DragGesture(minimumDistance: 10)
@@ -101,40 +113,44 @@ struct MagicPaperPageTurnContainer<Page: View>: View {
     }
     
     private func handleDragEnded(value: DragGesture.Value, width: CGFloat) {
+        if state.phase == .completing {
+            guard MagicPaperPageTurnGesture.isHorizontalDrag(translation: value.translation) else { return }
+            let direction: MagicPaperPageTurnDirection = value.translation.width < 0 ? .forward : .backward
+            let progress = MagicPaperPageTurnGesture.progress(translation: value.translation.width,
+                                                              totalWidth: width, direction: direction)
+            if MagicPaperPageTurnGesture.shouldComplete(progress: progress, velocity: value.velocity.width, direction: direction) {
+                queuedTurn = direction
+            }
+            return
+        }
+        if state.phase == .idle { handleDragChanged(value: value, width: width) }
         guard state.phase == .dragging, let direction = state.direction else { return }
         
         let velocity = value.velocity.width
         let shouldComplete = MagicPaperPageTurnGesture.shouldComplete(progress: state.progress, velocity: velocity, direction: direction)
         
+        let interaction = state.interactionID
         if shouldComplete {
             state.phase = .completing
-            withAnimation(MP.M.page) {
-                state.progress = 1.0
-            }
-            
-            // Dispatch completion after animation
-            // Using a slight delay matching the animation duration
-            DispatchQueue.main.asyncAfter(deadline: .now() + 0.52) { // 0.52 matches MP.M.page duration approximately
-                if state.phase == .completing {
-                    onTurnCompleted(direction)
-                    state.reset()
-                }
+            withAnimation(.easeOut(duration: 0.20 * Double(1 - min(state.progress, 1))), completionCriteria: .logicallyComplete) {
+                state.progress = 1
+            } completion: {
+                guard state.interactionID == interaction, state.phase == .completing else { return }
+                state.reset()
+                onTurnCompleted(direction)
             }
         } else {
             state.phase = .cancelling
-            withAnimation(MP.M.easeOut) {
-                state.progress = 0.0
-            }
-            
-            DispatchQueue.main.asyncAfter(deadline: .now() + 0.18) { // 0.18 matches MP.M.easeOut
-                if state.phase == .cancelling {
-                    state.reset()
-                }
+            withAnimation(MP.M.easeOut, completionCriteria: .removed) {
+                state.progress = 0
+            } completion: {
+                if state.interactionID == interaction, state.phase == .cancelling { state.reset() }
             }
         }
     }
     
     private func handleTap(location: CGPoint, width: CGFloat) {
+        guard state.phase == .idle else { return }
         let edgeTapWidth = width * MagicPaperPageTurnConfiguration.edgeTapWidthRatio
         
         if location.x < edgeTapWidth {

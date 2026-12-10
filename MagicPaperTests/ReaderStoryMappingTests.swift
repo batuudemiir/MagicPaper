@@ -123,6 +123,12 @@ final class ReaderStoryMappingTests: XCTestCase {
         XCTAssertEqual(p[1], "“İkinci.” dedi.")
     }
 
+    func testTurkishDialogueUsesPairedQuotesAcrossSoftWraps() {
+        let source = #""Bak," dedi. "Işık!""#
+        XCTAssertEqual(ReaderStory.paragraphs(of: source), ["“Bak,” dedi. “Işık!”"])
+        XCTAssertEqual(ReaderStory.paragraphs(of: source, typesetQuotes: false), [source])
+    }
+
     func testParagraphsJoinSoftWrappedLines() {
         let p = ReaderStory.paragraphs(of: "Tek paragrafın\nikinci satırı.")
         XCTAssertEqual(p, ["Tek paragrafın ikinci satırı."])

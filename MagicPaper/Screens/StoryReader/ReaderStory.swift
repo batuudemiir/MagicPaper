@@ -16,6 +16,7 @@ struct ReaderStory {
     let title: String
     let childName: String
     let companionID: String?
+    var openingPortrait: String? = nil
     let coverTone: MPWorldTone
     let accent: Color
     let symbol: String
@@ -171,7 +172,7 @@ extension ReaderStory {
             return ReaderPage(
                 index: index,
                 title: page.title,
-                paragraphs: ReaderStory.paragraphs(of: page.text),
+                paragraphs: ReaderStory.paragraphs(of: page.text, typesetQuotes: story.language == .turkish),
                 imageRef: imageRef,
                 // Hazır sahnenin Türkçe tarifi; `visualScene` İngilizce olduğu
                 // için hiçbir zaman okunmaz (aşağıdaki `imageLabel`).
@@ -184,6 +185,10 @@ extension ReaderStory {
             )
         }
 
+        if IllustratedBookAccess.isEnabled(), !textOnly,
+           !pages.contains(where: \.hasIllustration), let companionID = story.origin?.companionID {
+            openingPortrait = CompanionPortraitCatalog.assetName(for: companionID)
+        }
         self.pageCount = pages.count
         self.textLayout = ReaderTextLayout(ageBand: story.origin?.ageBand)
         
@@ -219,8 +224,14 @@ extension ReaderStory {
     /// satırdan ayırt edemez — hepsi aynı aralıkta akar ve diyalog gövdenin
     /// içinde kaybolur. Paragrafları ayrı ayrı dizmek, konuşmayı balonsuz ve
     /// ikinci bir yazı stili olmadan ayıran şeydir (§15).
-    static func paragraphs(of text: String) -> [String] {
-        text
+    static func paragraphs(of text: String, typesetQuotes: Bool = true) -> [String] {
+        var opening = true
+        let typeset = text.map { character -> Character in
+            guard typesetQuotes, character == "\"" else { return character }
+            defer { opening.toggle() }
+            return opening ? "“" : "”"
+        }
+        return String(typeset)
             .replacingOccurrences(of: "\r\n", with: "\n")
             .components(separatedBy: "\n")
             .map { $0.trimmingCharacters(in: .whitespaces) }

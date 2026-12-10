@@ -447,7 +447,6 @@ struct StoryCreationFlow: View {
                 modeTitle: chosenMode?.title,
                 story: preparedStory,
                 facts: preparationFacts,
-                childColor: profile?.mpColor,
                 onRead: { if let story = preparedStory { phase = .reading(story) } },
                 onCancel: {
                     preparationTask?.cancel()

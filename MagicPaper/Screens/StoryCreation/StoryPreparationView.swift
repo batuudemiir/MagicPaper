@@ -24,7 +24,6 @@ struct StoryPreparationView: View {
     let story: Story?
     /// Masal kurulunca akışın topladığı gerçekler; `nil` iken defter bekler.
     var facts: PreparationFacts? = nil
-    var childColor: Color? = nil
     let onRead: () -> Void
     let onCancel: () -> Void
     /// 10 · İlk masal: "Elif'in ilk masalı yazılıyor", "Sonra oku".
@@ -64,11 +63,8 @@ struct StoryPreparationView: View {
     }
 
     var body: some View {
-        ZStack {
-            PreparationSky(mode: facts?.mode, isBedtime: facts?.isBedtime ?? false)
-                .ignoresSafeArea()
-            page
-        }
+        page
+        .background(MPColor.backgroundKid.ignoresSafeArea())
         .animation(MP.M.base, value: index)
         .animation(MP.M.gated(MP.M.page) ?? MP.M.base, value: isDone)
         .animation(MP.M.base, value: showsSkip)
@@ -108,6 +104,8 @@ struct StoryPreparationView: View {
                         .contentTransition(.opacity)
 
                     stage
+                        .background { PreparationSky(mode: facts?.mode, isBedtime: facts?.isBedtime ?? false) }
+                        .clipped()
 
                     if !isDone {
                         Text(LocalizedStringKey(step?.line ?? waitingLine))
@@ -162,18 +160,19 @@ struct StoryPreparationView: View {
             VStack(spacing: MP.S.x3) {
                 MascotImage(mascot: beat == .reread ? .reading : .pencil, width: 80)
                     .contentTransition(.opacity)
-                PreparationNotebook(
-                    facts: facts,
-                    beat: beat,
-                    beats: steps.map(\.beat),
-                    childColor: childColor,
-                    inkDuration: min(MP.M.inkDuration, (step?.hold ?? MP.M.inkDuration) * 0.85)
-                )
-                .modifier(PageTurn(trigger: index))
-                .modifier(NotebookCoverOpening(tone: facts?.mode?.tone ?? .lav,
-                                               symbol: facts?.mode?.symbol ?? "book.closed"))
-                .accessibilityElement(children: .ignore)
-                .accessibilityLabel(step?.line ?? waitingLine)
+                if facts != nil {
+                    PreparationNotebook(
+                        facts: facts,
+                        beat: beat,
+                        beats: steps.map(\.beat),
+                        inkDuration: min(MP.M.inkDuration, (step?.hold ?? MP.M.inkDuration) * 0.85)
+                    )
+                    .modifier(PageTurn(trigger: index))
+                    .modifier(NotebookCoverOpening(tone: facts?.mode?.tone ?? .lav,
+                                                   symbol: facts?.mode?.symbol ?? "book.closed"))
+                    .accessibilityElement(children: .ignore)
+                    .accessibilityLabel(step?.line ?? waitingLine)
+                }
             }
             .transition(.opacity)
         }
@@ -185,26 +184,20 @@ struct StoryPreparationView: View {
     private var actions: some View {
         if isDone {
             VStack(spacing: MPSpacing.xxs) {
-                if let story {
-                    Text(story.mpReadingDurationLabel)
-                        .mpText(.footnote)
-                        .foregroundStyle(MPColor.textSecondary)
-                        .multilineTextAlignment(.center)
-                }
                 MPButton(title: "Masalı oku", systemImage: "book", fullWidth: true, action: onRead)
                 MPButton(title: "Sonra oku", kind: .ghost, action: onCancel)
             }
             .padding(.horizontal, MPSpacing.xxxl)
             .transition(.opacity)
         } else {
-            HStack(spacing: MPSpacing.md) {
-                if opensAutomatically {
-                    MPButton(title: cancelTitle, kind: .ghost, action: onCancel)
-                }
+            VStack(spacing: MPSpacing.sm) {
                 if showsSkip {
-                    MPButton(title: "Masalı aç", kind: .ghost, action: skip)
+                    MPButton(title: "Masalı aç", systemImage: "book", fullWidth: true, action: skip)
                         .accessibilityHint("Masalın yazılmasını beklemeden açar")
                         .transition(.opacity)
+                }
+                if opensAutomatically {
+                    MPButton(title: cancelTitle, kind: .secondary, action: onCancel)
                 }
             }
         }

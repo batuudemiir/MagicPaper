@@ -13,8 +13,6 @@ struct PreparationNotebook: View {
     let beat: StoryPreparationScript.Beat
     /// The steps this story's ritual has; a note shows only for these.
     var beats: [StoryPreparationScript.Beat] = []
-    /// The child's avatar colour for their name tag.
-    var childColor: Color?
     /// How long the ink may take; the writing step can be shorter than
     /// `MP.M.inkDuration` in the short ritual.
     var inkDuration: Double = MP.M.inkDuration
@@ -51,8 +49,8 @@ struct PreparationNotebook: View {
 
             if let facts, reached(.cast) {
                 MPFlowLayout(spacing: MP.S.x2) {
-                    ForEach(Array(StoryPreparationScript.castNames(facts).enumerated()), id: \.offset) { index, name in
-                        CastTag(name: name, color: index == 0 ? childColor : nil)
+                    ForEach(Array(StoryPreparationScript.castNames(facts).enumerated()), id: \.offset) { _, name in
+                        CastTag(name: name)
                     }
                 }
                 .transition(.opacity)
@@ -80,10 +78,9 @@ struct PreparationNotebook: View {
                     .accessibilityHidden(true)
             }
 
-            Spacer(minLength: 0)
         }
         .padding(MP.S.x6)
-        .frame(maxWidth: .infinity, minHeight: 240, alignment: .topLeading)
+        .frame(maxWidth: .infinity, alignment: .topLeading)
         .mpEdge(fill: MP.C.surfaceCard, edge: MP.C.edgeCard, radius: MP.R.card)
         .animation(MP.M.gated(MP.M.page) ?? MP.M.base, value: beat)
     }
@@ -116,15 +113,9 @@ private struct NoteTag: View {
 /// A name in the cast: "Ela", "tilki Tarçın".
 private struct CastTag: View {
     let name: String
-    var color: Color?
 
     var body: some View {
         HStack(spacing: MP.S.x2) {
-            if let color {
-                Circle().fill(color)
-                    .frame(width: MP.S.x3, height: MP.S.x3)
-                    .accessibilityHidden(true)
-            }
             Text(name)
                 .font(MP.F.labelMD())
                 .foregroundStyle(MP.C.brandInk)

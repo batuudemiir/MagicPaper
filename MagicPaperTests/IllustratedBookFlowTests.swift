@@ -120,13 +120,14 @@ final class IllustratedBookFlowTests: XCTestCase {
         XCTAssertEqual(try json(out), try json(story))
     }
 
-    /// Kayıtlı avatar yoksa masal bayt bayt aynıdır: uygulama ebeveyn adına
-    /// bir görünüş seçmez.
-    func testWithoutASavedAvatarTheStoryIsUntouched() async throws {
+    func testWithoutASavedAvatarTheBookUsesSceneryWithoutInventingAChild() async throws {
         let c = try composed()
         let story = mapped(c)
         let out = await illustrate(story, c)
-        XCTAssertEqual(try json(out), try json(story))
+        let plate = try XCTUnwrap(out.pages.compactMap(\.scene).first)
+        XCTAssertEqual(plate.sceneryOnly, true)
+        let scene = try XCTUnwrap(ResolvedScene.resolve(plate, illustration: nil))
+        XCTAssertNil(scene.avatar)
         XCTAssertNil(out.illustration)
     }
 
@@ -282,8 +283,7 @@ final class IllustratedBookFlowTests: XCTestCase {
         XCTAssertEqual(out.illustration?.avatar.hairStyle, "hair_braided")
     }
 
-    /// Hayvan kahramanda kitap metin kalır, eski kayıtlı karakter olsa bile.
-    func testAnAnimalHeroWritesATextBook() async throws {
+    func testAnimalHeroGetsSceneryWithoutTheOldHumanAvatar() async throws {
         let suite = "HeroBookTests.\(UUID().uuidString)"
         let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
         defer { defaults.removePersistentDomain(forName: suite) }
@@ -298,6 +298,6 @@ final class IllustratedBookFlowTests: XCTestCase {
             ageBand: AgeBand(lowerBound: 5, upperBound: 6), existing: [],
             isEnabled: true, avatars: store, heroes: heroes)
         XCTAssertNil(out.illustration)
-        XCTAssertEqual(try json(out), try json(story))
+        XCTAssertTrue(out.pages.contains { $0.scene?.sceneryOnly == true })
     }
 }

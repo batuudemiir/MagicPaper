@@ -313,7 +313,7 @@ struct SettingsView: View {
     private var developerSection: some View {
         ParentSection(title: "Geliştirici", subtitle: "Yalnızca test derlemesinde görünür") {
             ParentToggleRow(systemImage: "sparkles", title: "Görselli kitap (B2)",
-                            subtitle: "Kitap karakteri ve hazır sahneler",
+                            subtitle: "Yeni masallara uygun sahneleri ekler. Kitap karakteri seçilmişse sahnede görünür.",
                             isOn: Binding(get: { illustratedBooks },
                                           set: { illustratedBooks = $0; IllustratedBookAccess.setDeveloperFlag($0) }))
             ForEach(FamilyFeature.allCases, id: \.self) { feature in

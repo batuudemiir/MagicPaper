@@ -81,9 +81,10 @@ struct ScenePlate: Codable, Equatable {
     /// anında kopyalanır: okuyucu içerik kataloğuna bağımlı olmadan doğru
     /// hayvanı çizer.
     var companionKind: String?
+    var sceneryOnly: Bool?
 
     private enum CodingKeys: String, CodingKey {
-        case sceneID, sceneVersion, pose, facing, companionID, companionKind
+        case sceneID, sceneVersion, pose, facing, companionID, companionKind, sceneryOnly
     }
 
     init(sceneID: String, sceneVersion: Int, pose: String, facing: String,
@@ -105,6 +106,7 @@ struct ScenePlate: Codable, Equatable {
         pose         = (try? c?.decode(String.self, forKey: .pose)) ?? ""
         facing       = (try? c?.decode(String.self, forKey: .facing)) ?? "right"
         companionID  = (try? c?.decodeIfPresent(String.self, forKey: .companionID)) ?? nil
+        sceneryOnly = try? c?.decodeIfPresent(Bool.self, forKey: .sceneryOnly)
         companionKind = (try? c?.decodeIfPresent(String.self, forKey: .companionKind)) ?? nil
     }
 }
