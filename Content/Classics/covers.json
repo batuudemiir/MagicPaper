@@ -1,6 +1,9 @@
 {
   "_comment": "Günlük kapakları: slug -> asset, odak, görsel kaynağı. Kaynaklar COVER_SOURCES.md'de. pending: çizimi henüz yok, düz renkli yedek kapak.",
   "covers": {
+    "uc-turunclar": {"focus": [0.5, 0.55], "credit": "Kapak: MagicPaper."},
+    "billur-kosk": {"focus": [0.5, 0.55], "credit": "Kapak: MagicPaper."},
+    "kelile-ve-dimne": {"focus": [0.5, 0.65], "credit": "Kapak: MagicPaper."},
     "rapunzel": {
       "focus": [
         0.5,
@@ -123,13 +126,10 @@
   },
   "pending": [
     "ormandaki-ev",
-    "uc-turunclar",
-    "billur-kosk",
     "keloglan",
     "dede-korkut-bamsi-beyrek",
     "karagoz-ile-hacivat",
     "nasreddin-hoca",
-    "kelile-ve-dimne",
     "orijinal-ayin-ninni-sarkisi",
     "orijinal-yildiz-tozu-battaniyesi",
     "orijinal-uyku-perisi-lila",

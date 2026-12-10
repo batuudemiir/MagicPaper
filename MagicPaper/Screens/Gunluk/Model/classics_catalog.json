@@ -680,9 +680,9 @@
    "cover": "classic-uc-turunclar",
    "coverFocus": {
     "x": 0.5,
-    "y": 0.4
+    "y": 0.55
    },
-   "coverCredit": "Kapak görseli hazırlanıyor.",
+   "coverCredit": "Kapak: MagicPaper.",
    "attribution": "Anadolu sözlü halk anlatısı.",
    "soft": {
     "pages": [
@@ -716,9 +716,9 @@
    "cover": "classic-billur-kosk",
    "coverFocus": {
     "x": 0.5,
-    "y": 0.4
+    "y": 0.55
    },
-   "coverCredit": "Kapak görseli hazırlanıyor.",
+   "coverCredit": "Kapak: MagicPaper.",
    "attribution": "Anadolu sözlü halk anlatısı.",
    "soft": {
     "pages": [
@@ -2019,9 +2019,9 @@
    "cover": "classic-kelile-ve-dimne",
    "coverFocus": {
     "x": 0.5,
-    "y": 0.4
+    "y": 0.65
    },
-   "coverCredit": "Kapak görseli hazırlanıyor.",
+   "coverCredit": "Kapak: MagicPaper.",
    "attribution": "Beydebâ, Kelile ve Dimne, eski Hint fablları.",
    "soft": {
     "pages": [
@@ -2048,9 +2048,9 @@
    "cover": "classic-kelile-ve-dimne",
    "coverFocus": {
     "x": 0.5,
-    "y": 0.4
+    "y": 0.65
    },
-   "coverCredit": "Kapak görseli hazırlanıyor.",
+   "coverCredit": "Kapak: MagicPaper.",
    "attribution": "Beydebâ, Kelile ve Dimne, eski Hint fablları.",
    "soft": {
     "pages": [
@@ -2077,9 +2077,9 @@
    "cover": "classic-kelile-ve-dimne",
    "coverFocus": {
     "x": 0.5,
-    "y": 0.4
+    "y": 0.65
    },
-   "coverCredit": "Kapak görseli hazırlanıyor.",
+   "coverCredit": "Kapak: MagicPaper.",
    "attribution": "Beydebâ, Kelile ve Dimne, eski Hint fablları.",
    "soft": {
     "pages": [
@@ -2106,9 +2106,9 @@
    "cover": "classic-kelile-ve-dimne",
    "coverFocus": {
     "x": 0.5,
-    "y": 0.4
+    "y": 0.65
    },
-   "coverCredit": "Kapak görseli hazırlanıyor.",
+   "coverCredit": "Kapak: MagicPaper.",
    "attribution": "Beydebâ, Kelile ve Dimne, eski Hint fablları.",
    "soft": {
     "pages": [
@@ -2135,9 +2135,9 @@
    "cover": "classic-kelile-ve-dimne",
    "coverFocus": {
     "x": 0.5,
-    "y": 0.4
+    "y": 0.65
    },
-   "coverCredit": "Kapak görseli hazırlanıyor.",
+   "coverCredit": "Kapak: MagicPaper.",
    "attribution": "Beydebâ, Kelile ve Dimne, eski Hint fablları.",
    "soft": {
     "pages": [
@@ -2164,9 +2164,9 @@
    "cover": "classic-kelile-ve-dimne",
    "coverFocus": {
     "x": 0.5,
-    "y": 0.4
+    "y": 0.65
    },
-   "coverCredit": "Kapak görseli hazırlanıyor.",
+   "coverCredit": "Kapak: MagicPaper.",
    "attribution": "Beydebâ, Kelile ve Dimne, eski Hint fablları.",
    "soft": {
     "pages": [
@@ -2193,9 +2193,9 @@
    "cover": "classic-kelile-ve-dimne",
    "coverFocus": {
     "x": 0.5,
-    "y": 0.4
+    "y": 0.65
    },
-   "coverCredit": "Kapak görseli hazırlanıyor.",
+   "coverCredit": "Kapak: MagicPaper.",
    "attribution": "Beydebâ, Kelile ve Dimne, eski Hint fablları.",
    "soft": {
     "pages": [
@@ -2222,9 +2222,9 @@
    "cover": "classic-kelile-ve-dimne",
    "coverFocus": {
     "x": 0.5,
-    "y": 0.4
+    "y": 0.65
    },
-   "coverCredit": "Kapak görseli hazırlanıyor.",
+   "coverCredit": "Kapak: MagicPaper.",
    "attribution": "Beydebâ, Kelile ve Dimne, eski Hint fablları.",
    "soft": {
     "pages": [
@@ -2251,9 +2251,9 @@
    "cover": "classic-kelile-ve-dimne",
    "coverFocus": {
     "x": 0.5,
-    "y": 0.4
+    "y": 0.65
    },
-   "coverCredit": "Kapak görseli hazırlanıyor.",
+   "coverCredit": "Kapak: MagicPaper.",
    "attribution": "Beydebâ, Kelile ve Dimne, eski Hint fablları.",
    "soft": {
     "pages": [
@@ -2280,9 +2280,9 @@
    "cover": "classic-kelile-ve-dimne",
    "coverFocus": {
     "x": 0.5,
-    "y": 0.4
+    "y": 0.65
    },
-   "coverCredit": "Kapak görseli hazırlanıyor.",
+   "coverCredit": "Kapak: MagicPaper.",
    "attribution": "Beydebâ, Kelile ve Dimne, eski Hint fablları.",
    "soft": {
     "pages": [
@@ -2598,9 +2598,9 @@
    "cover": "classic-kelile-ve-dimne",
    "coverFocus": {
     "x": 0.5,
-    "y": 0.4
+    "y": 0.65
    },
-   "coverCredit": "Kapak görseli hazırlanıyor.",
+   "coverCredit": "Kapak: MagicPaper.",
    "attribution": "Beydebâ, Kelile ve Dimne, eski Hint fablları.",
    "bookTitle": "Hayvanların dilinden",
    "unitName": "fabl"
@@ -2663,13 +2663,11 @@
   "classic-altin-sacli-kiz-ve-uc-ayi",
   "classic-aslan-ile-fare",
   "classic-bezelye-tanesi-ve-prenses",
-  "classic-billur-kosk",
   "classic-bulbul",
   "classic-cizmeli-kedi",
   "classic-dede-korkut-bamsi-beyrek",
   "classic-jack-ve-sihirli-fasulye",
   "classic-karagoz-ile-hacivat",
-  "classic-kelile-ve-dimne",
   "classic-keloglan",
   "classic-nasreddin-hoca",
   "classic-orijinal-ayin-ninni-sarkisi",
@@ -2679,8 +2677,7 @@
   "classic-parmak-kiz",
   "classic-sehir-faresi-ile-tarla-faresi",
   "classic-tilki-ile-karga",
-  "classic-uc-kucuk-domuz",
-  "classic-uc-turunclar"
+  "classic-uc-kucuk-domuz"
  ],
  "featuredID": "115AA01D-9CD3-5605-A3C7-765D17B4474C"
 }
