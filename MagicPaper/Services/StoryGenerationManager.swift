@@ -333,7 +333,7 @@ extension StoryGenerationManager {
                         // Okuma geçmişi (27 Kasım): okunanlar atlanır, göz atılanlar
                         // sonra gelir, Sürpriz çocuğun bitirdiği arkadaşlara yaslanır.
                         let usage = p56Usage.stats(for: profile.id)
-                        let story = try p56Writer.write(
+                        var story = try p56Writer.write(
                             context: context, mode: mode, strategy: strategy,
                             safety: service.currentSafety, package: package, seed: seed,
                             recentBookIDs: P56RecentBooks.ids(forChild: profile.id, in: stories),
@@ -391,7 +391,7 @@ extension StoryGenerationManager {
         let remembered = mapped
         // Görselli kitap (B2): kayıtlı bir kitap karakteri varsa ve bayrak
         // açıksa hazır sahneler eklenir; yoksa masal bugünkü gibi metin çıkar.
-        let story = await IllustratedBookBinder.illustrateIfEnabled(
+        var story = await IllustratedBookBinder.illustrateIfEnabled(
             remembered,
             composed: composed.story,
             profile: profile,
