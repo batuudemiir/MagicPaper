@@ -238,6 +238,18 @@ Bu dosya, MagicPaper Kids demo canvas'ının hafızası. Kaynak koddaki CLAUDE.m
 
 ## Değişiklik günlüğü
 
+### 2026-12-11 · claude/p1-bitir · Derleme, testler, iPhone kurulumu ve kapak düzeltmesi
+
+- Derleme yeniden yeşil: üç derleme hatası düzeltildi (`FirestoreFamilyRemote` kayıt silme, `StoryEndingLeaf` gece kontrolü, `StoryGenerationManager`'da değişmez `story`). Codex'in 9147f0f9 commit'i dala birleştirildi; `PreparationNotebook` çakışmasında Türkçe büyük harf korundu.
+- Klasik katalogda üç kapağı gelen masal "kapak bekliyor" listesinden çıktı (`classics_catalog.json`, `covers.json`).
+- Boyalı dünya kapağı yalnızca dünyası bilinen masalda: beş arkadaş masallarının hepsi dinozor kapağı alıyordu (temadan tahmin). Fısıldayan Orman masalları orman kapağını alır, dünyası bilinmeyen masal kâğıt kapakta kalır (`mpPaintedWorld`).
+- Alt çubuk sekmelerine test kimliği (`kidTab.<ad>`); çubuk sistemin sekme çubuğu olmadığı için arayüz testleri onu bulamıyordu.
+- Arayüz testleri bugünkü akışa göre: Kim gelsin?, mod, konu; Sürpriz kutusu tembel ızgarada kaydırarak bulunur; ücretsiz günlük hak testte argümanla sıfırlanır; "Masalı aç"tan sonra kapak ekranının "Masalı oku"su.
+- Erişilebilirlik denetiminde yanlış alarm olarak elenenler: alt çubuk yazısı (bilerek sınırlı, büyük içerik görünümü var) ve yüzen çubuğun altında kalan satır.
+- Test: birim testleri 1325 geçti (önceki koşu; tasarım sistemi görüntü testleri yerelde atlandı, referansları CI'da), Klasikler 30/30, gezinme 9/9, erişilebilirlik denetimi 6/10.
+- Bilerek düzeltilmeyen, açık kalan erişilebilirlik bulguları: Kitaplık kapak başlıkları ve "Dün" (büyük yazı / kesilme), Büyükler için özet kartlarında "Yeni kelime", "Bu hafta çıkartma" ve sayılar, Güvenlik'teki "Birlikte konuşalım" ipucu (TipKit), Profil'in hafta şeridinde "Cum", "Cmt".
+- iPhone 16'ya kuruldu (dd2b908d). Simülatörde masal yazma akışı baştan sona görüldü.
+
 ### 2026-12-10 · claude/p1-bitir · Stil onayı ve ilk üç rozet arması
 
 - Batuhan stil örneklerini onayladı ("devam et"): rozet armaları, referans büst, orman stil sayfası. Çizim paketi belgesine yazıldı.

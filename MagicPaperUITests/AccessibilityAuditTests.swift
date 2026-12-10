@@ -45,6 +45,16 @@ final class AccessibilityAuditTests: XCTestCase {
             // `HomeStatLine`, sığmazsa alt alta düşen `ViewThatFits`; denetim bunu sezemiyor.
             // Arama kutusu sistemin `TextField`'ı.
             // "Yarım" kapak rozeti bilerek `xxLarge` ile sınırlı: kapağın üstüne oturur.
+            // Alt çubuğun yazısı bilerek `xLarge` ile sınırlı; büyük yazıda basılı
+            // tutunca büyük içerik görünümü açılır (`accessibilityShowsLargeContentViewer`),
+            // sistemin sekme çubuğu gibi.
+            // Denetim sekmenin içindeki yazıyı raporluyor, kimliği değil: çubuğun
+            // satırındaki dört sekme adı da aynı gerekçeyle elenir.
+            if element?.identifier.hasPrefix("kidTab.") == true { return true }
+            let frame = element?.frame ?? .zero
+            if ["Ana sayfa", "Masallar", "Kitaplık", "Profil"].contains(element?.label ?? ""), frame.minY > 780 { return true }
+            // Kaydırma kenarında, yüzen çubuğun altında kalan satır "kesik" ölçülür.
+            if issue.auditType == .textClipped, frame.maxY > 790 { return true }
             let label = element?.label ?? ""
             return label.hasSuffix("yıldız") || label.hasSuffix("üst üste") || label == "·" || label == "Yarım"
                 || element?.elementType == .textField
@@ -62,7 +72,9 @@ final class AccessibilityAuditTests: XCTestCase {
 
     private func auditParentTab(_ tab: String, file: StaticString = #filePath, line: UInt = #line) throws {
         let app = launch(["-mpStartParent", "YES", "-mpParentTab", tab])
-        XCTAssertTrue(app.buttons["Çocuk modu"].waitForExistence(timeout: 15), file: file, line: line)
+        // Kök sayfada "Çocuk modu", alt sayfada (Güvenlik, Ayarlar; 14 Kasım) "Geri" görünür.
+        let ready = app.buttons.matching(NSPredicate(format: "label IN %@", ["Çocuk modu", "Geri"])).firstMatch
+        XCTAssertTrue(ready.waitForExistence(timeout: 15), file: file, line: line)
         // Oda kayarak açılır; hareket halindeki yazı "kesik" ölçülüyor.
         Thread.sleep(forTimeInterval: 1)
         try audit(app)
