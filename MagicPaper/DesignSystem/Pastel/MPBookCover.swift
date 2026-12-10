@@ -82,7 +82,9 @@ struct MPBookCover: View {
             .padding(.vertical, MPSpacing.xxs)
             .background(MPColor.backgroundSurface, in: Capsule())
         case let .episode(number, total):
-            Text("\(number)/\(total)")
+            // Açıklamasız "2/5" yerine geniş kapakta "2. bölüm" (9 Aralık incelemesi);
+            // dar kapakta sığan kısa hâl.
+            Text(width >= Self.wideBadgeWidth ? "\(number). bölüm" : "\(number)/\(total)")
                 .mpText(.footnote)
                 .monospacedDigit()
                 .foregroundStyle(MPColor.textPrimary)

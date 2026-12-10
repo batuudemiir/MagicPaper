@@ -22,7 +22,8 @@ struct HomeStatCard: View {
                 .padding(.bottom, MPSpacing.xxs)
             Text(label).mpText(.footnote).fontWeight(.bold).foregroundStyle(MPColor.textSecondary)
             Text(value).mpText(.section).foregroundStyle(MPColor.textPrimary).monospacedDigit()
-            Text(unit).mpText(.footnote).foregroundStyle(MPColor.textSecondary)
+            // Birim boşsa satır yok: "Yıldız / 2 / yıldız" tekrarı kalktı (9 Aralık incelemesi).
+            if !unit.isEmpty { Text(unit).mpText(.footnote).foregroundStyle(MPColor.textSecondary) }
         }
         .multilineTextAlignment(.center)
         .lineLimit(2)
@@ -31,7 +32,7 @@ struct HomeStatCard: View {
         .padding(.horizontal, MPSpacing.xs)
         .mpKidSurface(MPColor.backgroundSurface, edge: MPWorldTone.lav.edge)
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel("\(label): \(value) \(unit)")
+        .accessibilityLabel(unit.isEmpty ? "\(label): \(value)" : "\(label): \(value) \(unit)")
     }
 }
 

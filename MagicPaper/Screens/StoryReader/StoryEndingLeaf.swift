@@ -114,13 +114,6 @@ struct StoryEndingLeaf: View {
         MPBadgeStore().markSeen(news.fresh.map(\.id) + news.freshStarLevels.map(\.id), for: child)
     }
 
-    /// Yıldız puanı (rozet planı 5b): harcamayla düşmez.
-    private var starScore: Int? {
-        ProfileManager.shared.currentProfile.map {
-            MPStars.score(for: $0, stories: StoryGenerationManager.shared.stories)
-        }
-    }
-
     @ViewBuilder
     private var column: some View {
         if isBedtime { nightColumn } else { dayColumn }
@@ -158,7 +151,7 @@ struct StoryEndingLeaf: View {
                     return .init(id: id, icon: badge.icon, tone: badge.tone, value: badge.title, label: "yeni rozet")
                 case "star":
                     return .init(id: id, icon: "star.fill", tone: .yellow, value: "+1",
-                                 label: starScore.map { "yıldız · toplam \($0)" } ?? "yıldız")
+                                 label: "yıldız")
                 case "words":
                     return .init(id: id, icon: "book.closed", tone: .sky, value: "\(words)", label: "yeni kelime")
                 default:
@@ -323,7 +316,7 @@ struct StoryEndingLeaf: View {
                     ForEach(Array(items.enumerated()), id: \.element.id) { index, item in
                         let shown = revealed >= index + 2
                         tile(item, shown: shown)
-                            .frame(width: MPSize.minTouchHero * 2)
+                            .frame(width: MPSize.minTouchHero * 1.6)
                             .opacity(shown ? 1 : 0)
                             .scaleEffect(shown || reduceMotion ? 1 : 0.6)
                             .offset(y: shown || reduceMotion ? 0 : MPSpacing.md)

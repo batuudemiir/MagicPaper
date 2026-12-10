@@ -252,9 +252,9 @@ struct KidCornerView: View {
             ? AnyLayout(VStackLayout(spacing: MPSpacing.sm))
             : AnyLayout(HStackLayout(alignment: .top, spacing: MPSpacing.sm))
         return layout {
-            HomeStatCard(systemImage: "star.fill", tone: .yellow, label: "Yıldız", value: "\(stars)", unit: "yıldız")
-            HomeStatCard(systemImage: "book.fill", tone: .lav, label: "Masallarım", value: "\(storyCount)", unit: "masal")
-            HomeStatCard(systemImage: "rosette", tone: .peach, label: "Rozetler", value: "\(earned.count)", unit: "rozet")
+            HomeStatCard(systemImage: "star.fill", tone: .yellow, label: "Yıldız", value: "\(stars)", unit: "")
+            HomeStatCard(systemImage: "book.fill", tone: .lav, label: "Masallarım", value: "\(storyCount)", unit: "")
+            HomeStatCard(systemImage: "rosette", tone: .peach, label: "Rozetler", value: "\(earned.count)", unit: "")
         }
         .fixedSize(horizontal: false, vertical: true)
     }

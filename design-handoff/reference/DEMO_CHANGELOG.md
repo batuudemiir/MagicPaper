@@ -238,6 +238,15 @@ Bu dosya, MagicPaper Kids demo canvas'ının hafızası. Kaynak koddaki CLAUDE.m
 
 ## Değişiklik günlüğü
 
+### 2026-12-10 · claude/p1-bitir · Rapordaki ekran notlarından kalanlar (Batuhan'ın yorumu)
+
+- Masal sonu: yıldız kartında "toplam N" etiketi kalktı (yalnızca "+1"); kazanılan kartlar 2 yerine 1,6 kat genişlikte, üç kart ekrana sığar.
+- Kitaplık: seri rozeti geniş kapakta "2. bölüm", dar kapakta "2/5".
+- Profil: istatistik kartlarında "Yıldız / 2 / yıldız" tekrarı kalktı (başlık + sayı); birimi boş kart satır çizmez.
+- Doğrulandı, değişiklik yok: Masal yazılıyor eylemleri `MPButton`; Kitaplık kartındaki "dk" masalın uzunluğu (okuma süresi değil, testlerde sabit).
+- Hâlâ açık: Kelile ve Dimne kapağı ve alt yazısı (çizim paketinde), klasik ve Original kapak stil farkı, rozet armaları, İrem çipindeki nokta, konfeti örtüşmesi, okuma yolculuğu kartı dili: simülatörde bakılacak.
+- Test: çalıştırılmadı, simülatörde görülmedi.
+
 ### 2026-12-09 · claude/p1-bitir · Kodla yapılabilen kalan P1 ve P2 maddeleri
 
 - Ebeveyn özeti: günlük okuma çubuklarının üstüne dakika sayısı yazıldı (eksen sayısızdı); simge eşlemesi önceki turda.
