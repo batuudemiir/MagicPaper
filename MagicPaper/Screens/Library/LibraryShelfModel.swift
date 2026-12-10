@@ -59,10 +59,10 @@ struct LibraryItem: Identifiable, Equatable {
         return nil
     }
 
-    /// Kapağın altındaki satır: ne zaman · süre. Mod kapağın renginden ve
+    /// Kapağın altındaki satır: ne zaman (çocuğa süre gösterilmez, 24 Kasım kararı). Mod kapağın renginden ve
     /// simgesinden belli; klasikte "Klasik" yazar.
     var meta: String {
-        kind == .classic ? "Klasik · \(when)" : "\(when) · \(minutes) dk"
+        kind == .classic ? "Klasik · \(when)" : when
     }
 
     /// VoiceOver: kapakta renkle ve simgeyle verilen tür yazıyla da söylenir.

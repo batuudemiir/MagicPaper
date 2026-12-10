@@ -128,7 +128,7 @@ struct EpisodeRow: View {
         switch state.status {
         case .finished: return "Okundu"
         case .current: return "Kaldığın yer"
-        case .unread: return "\(episode.minutes) dk"
+        case .unread: return "Okunmadı"
         }
     }
 

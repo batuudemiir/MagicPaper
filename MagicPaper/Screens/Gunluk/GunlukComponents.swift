@@ -197,7 +197,7 @@ struct ContinueClassicCard: View {
                     .mpKidSurface(MPColor.backgroundSurface, edge: MPWorldTone.lav.edge, radius: MPRadius.md)
                 VStack(alignment: .leading, spacing: 1) {
                     Text(item.title).mpText(.supporting).foregroundStyle(MPColor.textPrimary).lineLimit(1)
-                    Text("\(item.minutesLeft) dk kaldı").mpText(.footnote).foregroundStyle(MPColor.textSecondary)
+                    Text("Kaldığın yerden").mpText(.footnote).foregroundStyle(MPColor.textSecondary)
                 }
                 .padding(.horizontal, MPSpacing.xxs / 2)
             }
@@ -205,7 +205,7 @@ struct ContinueClassicCard: View {
         }
         .buttonStyle(MPPressStyle())
         .accessibilityElement(children: .combine)
-        .accessibilityLabel("\(item.title), \(item.minutesLeft) dakika kaldı")
+        .accessibilityLabel("\(item.title), kaldığın yerden devam et")
         .accessibilityHint("Kaldığın yerden devam eder")
     }
 }

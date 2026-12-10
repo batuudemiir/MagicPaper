@@ -238,6 +238,13 @@ Bu dosya, MagicPaper Kids demo canvas'ının hafızası. Kaynak koddaki CLAUDE.m
 
 ## Değişiklik günlüğü
 
+### 2026-12-10 · claude/p1-bitir · Çocuk kartlarından süre kalktı
+
+- Çocuğa görünen "N dk" ve "N dk kaldı" yazıları kalktı (24 Kasım kararı: çocuğa okuma süresi gösterilmez; rapor "Ekran ekran bulgular, Ana sayfa"): Kitaplık kapak altı satırı yalnızca zaman ("Dün"), klasik "Klasik · 3 gün önce"; Günlük kartları ve detay satırı yazar (+ yaş); Original "Orijinal"; seri bölüm satırı "Okunmadı"; "Kaldığın yerden" kartı artık geri sayım yerine "Kaldığın yerden" yazar, böylece iki yarım kalan kart aynı dili konuşur. "5 dakika" süzgeci ve ebeveyn sayfaları değişmedi.
+- Testler güncellendi (LibraryShelfModelTests, OriginalTalesTests, ClassicsCatalogTests); çalıştırılmadı.
+- Giriş ekranı maddeleri (Google "G" logosu, yazı gömülü slogan) hesap akışı ile birlikte ertelendi; Google'ın resmi logosu çizim/varlık gerektirir.
+- Bilerek değişmedi: mod adları (karo kısa, akış tam; tek ad kararı Batuhan'da).
+
 ### 2026-12-10 · claude/p1-bitir · Okuma bilgisi paylaşımı varsayılan olarak kapalı
 
 - `shareUsageData` seçim yapılmamış cihazlarda artık kapalı (önceden açık, 6 Ekim kararı). Daha önce açıkça seçilmiş değer korunur. Gerekçe: DE/NL açık rıza, Kids kategorisi; rapor P0 #12.

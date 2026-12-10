@@ -146,10 +146,10 @@ struct ClassicTale: Codable, Identifiable, Equatable {
     /// "5-7 yaş" — tasarımdaki biçim.
     var ageLabel: String { "\(ageMin)-\(ageMax) yaş" }
 
-    /// "Grimm · 9 dk"
-    var shortMeta: String { "\(byline) · \(minutes) dk" }
+    /// "Grimm"
+    var shortMeta: String { byline }
 
-    /// "Grimm · 9 dk · 5-7 yaş"
+    /// "Grimm · 5-7 yaş"
     var fullMeta: String { "\(shortMeta) · \(ageLabel)" }
 
     func fits(age: Int) -> Bool { (ageMin...ageMax).contains(age) }

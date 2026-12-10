@@ -83,7 +83,7 @@ final class ClassicsCatalogTests: XCTestCase {
     func testSeriesMetaCountsEpisodes() {
         XCTAssertEqual(catalog.item(Self.seriesID)?.meta, "Anadolu · 2 masal")
         XCTAssertEqual(catalog.tale(UUID(uuidString: "00000000-0000-0000-0000-000000000001")!)?.fullMeta,
-                       "Grimm · 8 dk · 5-7 yaş")
+                       "Grimm · 5-7 yaş")
     }
 
     func testEpisodesAreInOrder() {

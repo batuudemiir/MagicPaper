@@ -44,7 +44,7 @@ final class OriginalTalesTests: XCTestCase {
         let tale = TestPublisher.original("fener", mode: "bedtime").classicTale
         XCTAssertEqual(tale.origin, .orijinal)
         XCTAssertEqual(tale.shelves, [.orijinal, .uyku])
-        XCTAssertEqual(tale.shortMeta, "Original · 4 dk")
+        XCTAssertEqual(tale.shortMeta, "Original")
         XCTAssertEqual(tale.soft.pages, ["Bir.", "İki.", "Üç."])
         XCTAssertFalse(tale.creditLine.contains("uyarlaması"))
         XCTAssertEqual(TestPublisher.original("orman", mode: "adventure").classicTale.shelves, [.orijinal])

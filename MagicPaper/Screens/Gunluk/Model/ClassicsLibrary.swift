@@ -259,7 +259,7 @@ final class ClassicsLibrary: ObservableObject {
         let story: DailyStory
         let cover: ClassicOriginalCover
         var id: UUID { story.id }
-        var meta: String { "Orijinal · \(story.readingTime) dk" }
+        var meta: String { "Orijinal" }
     }
 
     /// Kapağı olan akış masalları, rafıyla. Kapaksız masal Günlük'te
