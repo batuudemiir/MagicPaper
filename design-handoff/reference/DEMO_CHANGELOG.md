@@ -238,6 +238,12 @@ Bu dosya, MagicPaper Kids demo canvas'ının hafızası. Kaynak koddaki CLAUDE.m
 
 ## Değişiklik günlüğü
 
+### 2026-12-10 · claude/p1-bitir · Stil onayı ve ilk üç rozet arması
+
+- Batuhan stil örneklerini onayladı ("devam et"): rozet armaları, referans büst, orman stil sayfası. Çizim paketi belgesine yazıldı.
+- "İlk masal", "İlk uyku masalı" ve "İlk macera" açılınca nakış yama arması görünür; kilitliyken eskisi gibi gri. Diğer rozetler kodla çizilen yer tutucuda.
+- Derleme ve test bu değişiklikle henüz koşulmadı.
+
 ### 2026-12-10 · claude/p1-bitir · Çizim paketinin ilk teslimi uygulamada
 
 - `MagicPaper-Cizim-Paketi-Ilk-Teslim.zip` (31 dosya) gözden geçirildi.

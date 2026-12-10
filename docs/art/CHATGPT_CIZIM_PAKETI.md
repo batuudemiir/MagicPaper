@@ -4,6 +4,10 @@
 **İş bölümü:** çizimleri Batuhan ChatGPT ile yaptırır; adlandırma, katalog ve kod bağlantısı Claude'da (karar: 20 Kasım 2026).
 Bu dosya ChatGPT'ye verilecek bütün çizim işlerinin tek listesidir. Her bölüm kendi başına ChatGPT'ye verilebilir.
 
+## İlk teslim ve stil onayı (10 Aralık 2026)
+
+İlk teslim (31 dosya) geldi; kapaklar, mod karoları ve üç rozet uygulamada. **Stil onayı (Batuhan, 10 Aralık): rozet armaları, referans büst ve orman stil sayfası devam eder.** Sıradaki üç iş: 5. bölümde Kademe 1, 3. bölümde Dolap parçaları, 4. bölümde kalan armalar (12'şerli).
+
 ## 0. Her işte aynı kurallar
 
 **Üslup cümlesi** (her isteme olduğu gibi eklenir):

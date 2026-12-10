@@ -1,8 +1,9 @@
 import SwiftUI
 
-// Rozet arması (rozet planı 4.1). Bugün kodla çizilen yer tutucu: simge, dünya
-// tonu ve kademeli rozetlerde dikiş halkası + kat numarası. İllüstratörün
-// armaları gelince yalnızca bu dosya değişir; ekranlar `MPBadgeArt` çizer.
+// Rozet arması (rozet planı 4.1). Çizimi gelen rozet nakış yamasıyla
+// (`Badges/badge-<kimlik>`), gelmeyen kodla çizilen yer tutucuyla: simge, dünya
+// tonu ve kademeli rozetlerde dikiş halkası + kat numarası. Ekranlar
+// `MPBadgeArt` çizer. Kilitli rozet her zaman gri yer tutucudur.
 //
 // Kat bilgisi yalnızca renkle verilmez: halka ve numara ikisi birden taşır.
 
@@ -13,18 +14,28 @@ struct MPBadgeArt: View {
     var tier: Int? = nil
     var isUnlocked = true
     var size: CGFloat = 56
+    var badgeID: String? = nil
+
+    private var patch: UIImage? {
+        guard isUnlocked, let badgeID else { return nil }
+        return UIImage(named: "Badges/badge-\(badgeID)")
+    }
 
     var body: some View {
         ZStack {
-            Circle().fill(isUnlocked ? MPColor.backgroundSurface : MPColor.lockedCircle)
-            if isUnlocked, tier != nil {
-                // Nakış dikişi: kademeli yolun işareti.
-                Circle()
-                    .strokeBorder(tone.deep.opacity(0.45), style: StrokeStyle(lineWidth: 2, dash: [3, 3]))
-                    .padding(MPSpacing.xxs)
+            if let patch {
+                Image(uiImage: patch).resizable().scaledToFit()
+            } else {
+                Circle().fill(isUnlocked ? MPColor.backgroundSurface : MPColor.lockedCircle)
+                if isUnlocked, tier != nil {
+                    // Nakış dikişi: kademeli yolun işareti.
+                    Circle()
+                        .strokeBorder(tone.deep.opacity(0.45), style: StrokeStyle(lineWidth: 2, dash: [3, 3]))
+                        .padding(MPSpacing.xxs)
+                }
+                MPIcon(icon, size: size >= 96 ? MP.G.hero : MP.G.lg, weight: .semibold)
+                    .foregroundStyle(isUnlocked ? tone.deep : MPColor.lockedIcon)
             }
-            MPIcon(icon, size: size >= 96 ? MP.G.hero : MP.G.lg, weight: .semibold)
-                .foregroundStyle(isUnlocked ? tone.deep : MPColor.lockedIcon)
         }
         .frame(width: size, height: size)
         .overlay(alignment: .bottomTrailing) {
@@ -44,7 +55,8 @@ struct MPBadgeArt: View {
 extension MPBadgeArt {
     init(badge: MPBadge, unlocked: Bool, size: CGFloat = 56) {
         self.init(icon: badge.displayIcon(unlocked: unlocked), tone: badge.tone,
-                  tier: badge.family.isTiered ? badge.tier : nil, isUnlocked: unlocked, size: size)
+                  tier: badge.family.isTiered ? badge.tier : nil, isUnlocked: unlocked, size: size,
+                  badgeID: badge.id)
     }
 }
 
