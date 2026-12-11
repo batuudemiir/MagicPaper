@@ -238,6 +238,17 @@ Bu dosya, MagicPaper Kids demo canvas'ının hafızası. Kaynak koddaki CLAUDE.m
 
 ## Değişiklik günlüğü
 
+### 2026-12-11 · claude/p1-bitir · Paylaşım varsayılanı açık, Masal ailem "Kim gelsin?"te
+
+Batuhan'ın 11 Aralık kararları.
+
+- Okuma bilgisini paylaşma varsayılanı yeniden açık (`MPSettingsStore`, `ParentConsentView`'daki anahtar da açık başlıyor). 10 Aralık'taki "kapalı" önerisinin yerine. Daha önce seçim yapmış cihazların değeri korunur; ebeveyn onay ekranından ya da Gizlilik ve veri'den kapatabilir.
+- Okul öncesi "Kim gelsin?" ızgarasında beşlinin yanında Masal ailem'den en çok iki kişi (şeftali karo), Sürpriz'den önce. Yalnızca en az bir modun taşıyabildiği ilişkideki ve abonelikte açık olan kişiler görünür.
+- Aile karosuna dokununca mod adımı açılır (yalnızca o kişiyi taşıyabilen modlar), varsa konu sorulur, arkadaş yeniden sorulmaz; masal o kişiyle yazılır. Mod adımında "Geri" "Kim gelsin?"e döner ve seçimi bırakır.
+- Bilerek değişmedi: koyu mod (Batuhan: şimdilik kalsın), masal doğrulayıcısı (karar bekliyor), büyük çocuk akışı.
+- Test: ReadingEventTests, AccountServiceTests, StoryCreationStepsTests 50/0; LittleFriendFirstTests 12/0. Simülatörde (iPhone 17 Pro, açık mod): Ela karosu → Nasıl bir masal olsun? → Uyku öncesi → masal Ela ile yazıldı. Koyu mod, SE ve en büyük Dynamic Type görülmedi.
+- Dosyalar: `Screens/MPSettingsStore.swift`, `Screens/Account/ParentConsentView.swift`, `Screens/StoryCreation/StoryCreationFlow.swift`, `Screens/StoryCreation/LittleFriendSteps.swift`, `MagicPaperTests/ReadingEventTests.swift`.
+
 ### 2026-12-11 · claude/p1-bitir · 9 Aralık raporunun kalan P2 ve ekran bulguları
 
 - Zil: "Bu haftanın seçkisi" Masallar'ı seçki bölümüne kaydırarak açar (`MPRouter.masallarScrollTarget`).

@@ -266,10 +266,10 @@ final class ReadingEventTests: XCTestCase {
         XCTAssertEqual(queue.count, 0)
     }
 
-    /// An absent key reads as off (10 Aralık 2026; replaces the 6 Ekim default).
-    func testTheSettingDefaultsToNotSharing() {
+    /// An absent key reads as on (11 Aralık 2026, Batuhan; back to the 6 Ekim default).
+    func testTheSettingDefaultsToSharing() {
         let stored = UserDefaults.standard.object(forKey: "mp_shareUsageData") as? Bool
-        XCTAssertEqual(MPSettingsStore.shared.shareUsageData, stored ?? false)
+        XCTAssertEqual(MPSettingsStore.shared.shareUsageData, stored ?? true)
     }
 
     // MARK: - What the engine learns from

@@ -103,9 +103,13 @@ struct LittleCreationPage: View {
     var profiles: [UserProfile] = []
     var authoredBands: [AgeBand] = []
     @Binding var selectedProfileID: UUID?
+    /// Masal ailem'den bu çocuğun masalına girebilenler (11 Aralık 2026, Batuhan):
+    /// beşlinin yanında, Sürpriz'den önce.
+    var family: [FamilyCharacter] = []
     /// `nil`: Sürpriz.
     let onChooseFriend: (String?) -> Void
     let onChooseMode: (StoryMode) -> Void
+    var onChooseFamily: (UUID) -> Void = { _ in }
     /// Dokunulan karo; tanıtım okunurken ikinci dokunuş yok sayılır.
     @State private var tapped: String??
     @Environment(\.dynamicTypeSize) private var typeSize
@@ -151,6 +155,18 @@ struct LittleCreationPage: View {
                                      isChosen: isChosenFriend(friend.id),
                                      isNew: newFriendIDs.contains(friend.id)) {
                         chooseFriend(friend.id, line: LittleCreationCopy.intro(for: friend.id, name: friend.name))
+                    }
+                }
+                ForEach(family) { character in
+                    LittleChoiceTile(
+                        title: character.name,
+                        systemImage: FamilyCharacterCopy.relationSymbol(character.relation.kind),
+                        tone: .peach,
+                        accessibilityLabel: "\(character.name), \(FamilyCharacterCopy.relation(character.relation.kind))"
+                    ) {
+                        guard tapped == nil else { return }
+                        MPHaptics.selection()
+                        onChooseFamily(character.id)
                     }
                 }
                 LittleFriendTile(name: "Sürpriz", companionID: nil, isChosen: isChosenFriend(nil),

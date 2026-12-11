@@ -96,6 +96,10 @@ struct StoryCreationFlow: View {
     /// Masal ailem (FAZ 11). Chosen on the companion step, optional, one at
     /// most. A surprise picks the mode, never the cast: this survives it.
     @State private var chosenFamilyID: UUID?
+    /// Okul öncesi "Kim gelsin?"te Masal ailem'den biri seçildi (11 Aralık 2026):
+    /// sonra yalnızca onu taşıyabilen modlar ve varsa konu sorulur, arkadaş
+    /// yeniden sorulmaz.
+    @State private var familyFromFriendStep = false
     @State private var familyCharacters: [FamilyCharacter] = []
     @State private var showsFamilyEditor = false
     /// Relations the chosen mode can carry for this child, computed once per
@@ -304,6 +308,7 @@ struct StoryCreationFlow: View {
     private var showsBack: Bool {
         switch phase {
         case .topic, .companion: return true
+        case .mode: return familyFromFriendStep
         case .little: return littlePath.step == .mode
         case .littleTopic: return true
         default: return false
@@ -334,6 +339,15 @@ struct StoryCreationFlow: View {
 
     private func goBack() {
         switch phase {
+        case .mode where familyFromFriendStep:
+            // "Kim gelsin?"e döner; seçilen kişi bırakılır.
+            familyFromFriendStep = false
+            chosenFamilyID = nil
+            enterLittleFriendFirstIfPossible()
+        case .topic where familyFromFriendStep:
+            chosenMode = nil
+            chosenTopicID = nil
+            phase = .mode
         case .little:
             MPSpeech.shared.stop()
             apply(littlePath.back())
@@ -378,8 +392,8 @@ struct StoryCreationFlow: View {
                 onClose: { dismiss() })
         case .mode where level == .little:
             LittleModeStep(
-                modes: allowedModes,
-                emphasized: StoryCreationSteps.emphasizedMode(allowedModes,
+                modes: littleStepModes,
+                emphasized: StoryCreationSteps.emphasizedMode(littleStepModes,
                                                               isBedtime: MPBedtime.isBedtime(settings: MPSettingsStore.shared)),
                 profiles: profiles,
                 authoredBands: authoredBands,
@@ -406,7 +420,7 @@ struct StoryCreationFlow: View {
                     lockedTopicIDs: app.isUnlocked(.premiumWorlds) ? [] : Capability.lockedTopicIDs
                 ) { topicID in
                     chosenTopicID = topicID
-                    if phase == .littleTopic { begin() } else { phase = .companion }
+                    if phase == .littleTopic || familyFromFriendStep { begin() } else { phase = .companion }
                 }
             }
         case .companion where level == .little:
@@ -466,7 +480,11 @@ struct StoryCreationFlow: View {
         case .failed:
             StoryCreationFailureView(
                 // "Tekrar dene" okul öncesi çocuğu yine arkadaştan başlatır.
-                onRetry: { resetToModes(); enterLittleFriendFirstIfPossible() },
+                onRetry: {
+                    resetToModes()
+                    if familyFromFriendStep { familyFromFriendStep = false; chosenFamilyID = nil }
+                    enterLittleFriendFirstIfPossible()
+                },
                 onClose: { dismiss() },
                 reason: failureReason ?? .general
             )
@@ -489,9 +507,38 @@ struct StoryCreationFlow: View {
             profiles: profiles,
             authoredBands: authoredBands,
             selectedProfileID: $chosenProfileID,
+            family: littleFamily,
             onChooseFriend: { apply(littlePath.chooseFriend($0)) },
-            onChooseMode: { apply(littlePath.chooseMode($0)) }
+            onChooseMode: { apply(littlePath.chooseMode($0)) },
+            onChooseFamily: chooseFamilyFirst
         )
+    }
+
+    /// "Kim gelsin?"te gösterilen Masal ailem kişileri: açık olanlardan, en az
+    /// bir modun taşıyabildiği ilişkideki ilk ikisi.
+    private var littleFamily: [FamilyCharacter] {
+        Array(openFamilyCharacters.filter { !modes(carrying: $0).isEmpty }.prefix(2))
+    }
+
+    /// Bu kişiyi masala alabilen modlar.
+    private func modes(carrying character: FamilyCharacter) -> [StoryMode] {
+        allowedModes.filter { source.availableFamilyRelations(mode: $0, age: age).contains(character.relation.kind) }
+    }
+
+    /// Okul öncesi mod adımının modları: Masal ailem'den biri seçildiyse onu taşıyabilenler.
+    private var littleStepModes: [StoryMode] {
+        guard familyFromFriendStep,
+              let character = familyCharacters.first(where: { $0.id == chosenFamilyID }) else { return allowedModes }
+        let modes = modes(carrying: character)
+        return modes.isEmpty ? allowedModes : modes
+    }
+
+    private func chooseFamilyFirst(_ id: UUID) {
+        MPSpeech.shared.stop()
+        chosenFamilyID = id
+        chosenCompanionID = nil
+        familyFromFriendStep = true
+        phase = .mode
     }
 
     /// Bu çocuğun beşliden hiç masal almadığı arkadaşlar (27 Kasım 2026).
@@ -596,6 +643,12 @@ struct StoryCreationFlow: View {
         chosenOccasion = nil
         // `onChange(of: chosenMode)` sonra da tazeler; adım kararı şimdi gerekli.
         topicChoices = source.topicChoices(forAge: age, mode: mode)
+        if familyFromFriendStep {
+            // Kişi "Kim gelsin?"te seçildi: arkadaş yeniden sorulmaz.
+            refreshFamilyRelations()
+            if topicChoices.isEmpty { begin() } else { phase = .topic }
+            return
+        }
         phase = topicChoices.isEmpty ? .companion : .topic
     }
 
