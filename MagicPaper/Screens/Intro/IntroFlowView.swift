@@ -40,45 +40,48 @@ struct IntroFlowView<Welcome: View>: View {
                         .transition(reduceMotion ? .opacity : .move(edge: .bottom).combined(with: .opacity))
                 } else {
                     GeometryReader { screen in
-                        if reduceMotion || preview {
-                            introduction(page, size: screen.size, insets: safe.safeAreaInsets)
-                                .id(page)
-                                .transition(.opacity)
-                                .simultaneousGesture(DragGesture(minimumDistance: 40).onEnded { gesture in
-                                    let x = gesture.translation.width
-                                    guard abs(x) > abs(gesture.translation.height) else { return }
-                                    if let target = IntroPage(rawValue: page.rawValue + (x < 0 ? 1 : -1)) { open(target) }
-                                })
-                        } else {
-                            ScrollViewReader { reader in
-                                ScrollView(.horizontal) {
-                                    LazyHStack(spacing: 0) {
-                                        ForEach(IntroPage.allCases) { current in
-                                            Group {
-                                                if current == .welcome {
-                                                    MPColor.backgroundKid
-                                                } else {
-                                                    introduction(current, size: screen.size, insets: safe.safeAreaInsets)
+                        ZStack {
+                            if reduceMotion || preview {
+                                introduction(page, size: screen.size, insets: safe.safeAreaInsets)
+                                    .id(page)
+                                    .transition(.opacity)
+                                    .simultaneousGesture(DragGesture(minimumDistance: 40).onEnded { gesture in
+                                        let x = gesture.translation.width
+                                        guard abs(x) > abs(gesture.translation.height) else { return }
+                                        if let target = IntroPage(rawValue: page.rawValue + (x < 0 ? 1 : -1)) { open(target) }
+                                    })
+                            } else {
+                                ScrollViewReader { reader in
+                                    ScrollView(.horizontal) {
+                                        LazyHStack(spacing: 0) {
+                                            ForEach(IntroPage.allCases) { current in
+                                                Group {
+                                                    if current == .welcome {
+                                                        MPColor.backgroundKid
+                                                    } else {
+                                                        introduction(current, size: screen.size, insets: safe.safeAreaInsets)
+                                                    }
                                                 }
+                                                .frame(width: screen.size.width, height: screen.size.height)
+                                                .id(current)
                                             }
-                                            .frame(width: screen.size.width, height: screen.size.height)
-                                            .id(current)
                                         }
+                                        .scrollTargetLayout()
                                     }
-                                    .scrollTargetLayout()
-                                }
-                                .scrollIndicators(.hidden)
-                                .scrollTargetBehavior(.paging)
-                                .scrollPosition(id: $position)
-                                .scrollDisabled(zoomingLamp)
-                                .onAppear {
-                                    if page != .lamp { reader.scrollTo(page, anchor: .center) }
-                                }
-                                .onChange(of: position) { _, target in
-                                    guard let target, target != page else { return }
-                                    change(to: target)
+                                    .scrollIndicators(.hidden)
+                                    .scrollTargetBehavior(.paging)
+                                    .scrollPosition(id: $position)
+                                    .scrollDisabled(zoomingLamp)
+                                    .onAppear {
+                                        if page != .lamp { reader.scrollTo(page, anchor: .center) }
+                                    }
+                                    .onChange(of: position) { _, target in
+                                        guard let target, target != page else { return }
+                                        change(to: target)
+                                    }
                                 }
                             }
+                            chrome(insets: safe.safeAreaInsets)
                         }
                     }
                     .ignoresSafeArea(.container)
@@ -144,30 +147,9 @@ struct IntroFlowView<Welcome: View>: View {
                                 compact: compact, reduceMotion: reduceMotion, paging: !preview && !reduceMotion,
                                 zoomingLamp: zoomingLamp && current == .lamp)
                 VStack(spacing: MPSpacing.sm) {
-                    HStack(spacing: MPSpacing.sm) {
-                        Spacer()
-                        Button { settings.sounds.toggle() } label: {
-                            MPIcon(settings.sounds ? "speaker.wave.2" : "speaker.slash", size: MP.G.sm)
-                                .frame(width: MPSize.minTouchParent, height: MPSize.minTouchParent)
-                        }
-                        .accessibilityLabel(settings.sounds ? "Sesler açık" : "Sesler kapalı")
-                        .background {
-                            if current == .lamp && hasArt { Capsule().fill(MPColor.brandNight) }
-                        }
-                        Button { open(.welcome) } label: {
-                            Text(LocalizedStringKey(IntroCopy.skip)).mpText(.button)
-                                .padding(.horizontal, MPSpacing.sm)
-                                .frame(minHeight: MPSize.minTouchParent)
-                        }
-                        .background {
-                            if current == .lamp && hasArt { Capsule().fill(MPColor.brandNight) }
-                        }
-                        .accessibilityIdentifier("intro.skip")
-                    }
-                    .buttonStyle(.plain)
-                    .foregroundStyle(foreground)
-                    .padding(.horizontal, MPSpacing.screenH)
-                    .padding(.top, insets.top)
+                    Color.clear
+                        .frame(height: insets.top + MPSize.minTouchParent)
+                        .accessibilityHidden(true)
                     ScrollView(.vertical) {
                         VStack {
                             Color.clear
@@ -182,23 +164,60 @@ struct IntroFlowView<Welcome: View>: View {
                     }
                     .scrollIndicators(.hidden)
                     .scrollBounceBehavior(.basedOnSize)
-                    HStack(spacing: MPSpacing.xs) {
-                        ForEach(IntroPage.allCases) { dot in
-                            Circle().fill(foreground.opacity(dot == current ? 1 : 0.4))
-                                .frame(width: 8, height: 8)
-                        }
-                    }
-                    .accessibilityHidden(true)
-                    MPButton(title: current == .forest ? IntroCopy.start : IntroCopy.next, fullWidth: true) { advance() }
-                        .accessibilityIdentifier("intro.next")
-                        .padding(.horizontal, MPSpacing.screenH)
-                        .padding(.bottom, insets.bottom + MPSpacing.lg)
+                    Color.clear
+                        .frame(height: insets.bottom + MPSpacing.lg + MPSize.minTouchParent + MPSpacing.xl)
+                        .accessibilityHidden(true)
                 }
             }
         }
         .contentShape(Rectangle())
         .onTapGesture { if current == .lamp && page == current { advance() } }
+        .accessibilityElement(children: .contain)
         .accessibilityHidden(current != page)
+    }
+
+    private func chrome(insets: EdgeInsets) -> some View {
+        let current = page
+        let hasArt = current.layers.first.flatMap { IntroArt.image($0.name) } != nil
+        let foreground = hasArt ? MP.C.textOnArt : MPColor.textPrimary
+        return VStack(spacing: MPSpacing.sm) {
+            HStack(spacing: MPSpacing.sm) {
+                Spacer()
+                Button { settings.sounds.toggle() } label: {
+                    MPIcon(settings.sounds ? "speaker.wave.2" : "speaker.slash", size: MP.G.sm)
+                        .frame(width: MPSize.minTouchParent, height: MPSize.minTouchParent)
+                }
+                .accessibilityLabel(settings.sounds ? "Sesler açık" : "Sesler kapalı")
+                .background {
+                    if current == .lamp && hasArt { Capsule().fill(MPColor.brandNight) }
+                }
+                Button { open(.welcome) } label: {
+                    Text(LocalizedStringKey(IntroCopy.skip)).mpText(.button)
+                        .padding(.horizontal, MPSpacing.sm)
+                        .frame(minHeight: MPSize.minTouchParent)
+                }
+                .background {
+                    if current == .lamp && hasArt { Capsule().fill(MPColor.brandNight) }
+                }
+                .accessibilityIdentifier("intro.skip")
+            }
+            .buttonStyle(.plain)
+            .foregroundStyle(foreground)
+            .padding(.horizontal, MPSpacing.screenH)
+            .padding(.top, insets.top)
+            Spacer()
+            HStack(spacing: MPSpacing.xs) {
+                ForEach(IntroPage.allCases) { dot in
+                    Circle().fill(foreground.opacity(dot == current ? 1 : 0.4))
+                        .frame(width: 8, height: 8)
+                }
+            }
+            .accessibilityHidden(true)
+            MPButton(title: current == .forest ? IntroCopy.start : IntroCopy.next, fullWidth: true) { advance() }
+                .accessibilityIdentifier("intro.next")
+                .padding(.horizontal, MPSpacing.screenH)
+                .padding(.bottom, insets.bottom + MPSpacing.lg)
+        }
     }
 
     private func advance() {

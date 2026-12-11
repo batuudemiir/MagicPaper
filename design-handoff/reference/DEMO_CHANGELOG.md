@@ -238,6 +238,13 @@ Bu dosya, MagicPaper Kids demo canvas'ının hafızası. Kaynak koddaki CLAUDE.m
 
 ## Değişiklik günlüğü
 
+### 2026-12-11 · codex/acilis-karsilama · Tekil tanıtım kontrolleri
+
+- Sayfalar kayarken Atla, ses düğmesi, noktalar ve Devam tek bir sabit katmanda durur. Komşu sayfaların başlığı erişilebilirlik ağacında gizli kalır.
+- Önceki koşuda 21 birim testi ve Atla UI testi geçti. İlk masal UI testi birden fazla Atla öğesi buldu. Ortak kontrol katmanı bu hatayı giderir; CI yeniden çalışır.
+- `IntroFlowView.swift` değişti. Tasarım denetimi ve Swift sözdizimi kontrolü geçti.
+
+
 ### 2026-12-11 · codex/acilis-karsilama · Görselli ve sesli ilk açılış
 
 - Onboarding kataloğuna 14 ImageGen görseli eklendi. Katmanlar hizalandı. Paket 3.873.933 bayt. İstemler görsel paket belgesinde.
