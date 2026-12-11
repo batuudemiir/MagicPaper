@@ -9,6 +9,8 @@ import Foundation
 /// "İyi geceler" okuyucuyu kapatır, `magicpaper://sleep` bu akşamın
 /// masalına düşer.
 enum MPFeatures {
+    static let animatedIntro = true
+
     /// Faz 11 (11 Kasım 2026, `docs/VIZYON_PLANI.md`): uyku kapısı açıldı.
     /// 26 Kasım 2026 (Batuhan): yeniden kapalı. Uyku modu masalı cihazın
     /// anlatıcısıyla okuyor ve ses robot gibi; stüdyo seslendirmesi gelene

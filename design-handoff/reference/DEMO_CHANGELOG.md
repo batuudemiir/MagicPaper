@@ -238,6 +238,15 @@ Bu dosya, MagicPaper Kids demo canvas'ının hafızası. Kaynak koddaki CLAUDE.m
 
 ## Değişiklik günlüğü
 
+### 2026-12-11 · codex/acilis-karsilama · İlk açılış ve karşılama
+
+- Yazısız iOS açılışının ardından yeni kurulumda lamba, kahraman, anlatıcı, orman ve karşılama görünür. Daha önce splash'i görmüş veya onboarding'i tamamlamış kurulumlar tanıtımı atlar.
+- Çizimler için katalog adları ve yer tutucular eklendi. Karşılama, giriş ve onay aynı sahne bandı bileşenini kullanır. Tanıtım Türkçe ve İngilizce çalışır.
+- Önce masal bayrağının varsayılanı kapalı. Bayrak açıkken form mevcut kısa masal akışını açar. Neleri sever adımı, onay içeriği ve hukuk bağlantıları korundu.
+- Tasarım kuralı denetimi, plist doğrulaması ve 11 bağımsız yönlendirme kontrolü geçti. Xcode iOS Simulator uygulama ve test ürünlerini derledi. CoreSimulator kurulum servisindeki zaman aşımı nedeniyle XCTest sonuçları, cihaz ekran görüntüleri ve karşılaştırmalı açılış ölçümü doğrulanamadı. Snapshot referansları CI kaydı bekliyor.
+- Etkilenen alanlar `MagicPaper/Screens/Intro`, `MagicPaperApp`, `OnboardingView`, hesap ve onay ekranları, `MPWelcome`, yerelleştirme, açılış plist'leri ve ilk açılış testleri.
+
+
 ### 2026-12-11 · claude/p1-bitir · Paylaşım varsayılanı açık, Masal ailem "Kim gelsin?"te
 
 Batuhan'ın 11 Aralık kararları.

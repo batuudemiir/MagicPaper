@@ -68,7 +68,7 @@ jobs:
           CODE_SIGN_IDENTITY="" \
           CODE_SIGNING_REQUIRED=NO
 
-    - name: Navigation smoke tests
+    - name: Navigation and onboarding smoke tests
       run: |
         DEVICE=$(bash Scripts/ci_snapshot_device.sh)
         xcodebuild test \
@@ -76,6 +76,7 @@ jobs:
           -destination "id=$DEVICE" \
           -resultBundlePath "$RUNNER_TEMP/NavigationResults.xcresult" \
           -only-testing:MagicPaperUITests/NavigationFlowTests \
+          -only-testing:MagicPaperUITests/IntroFlowTests \
           CODE_SIGN_IDENTITY="" CODE_SIGNING_REQUIRED=NO
 
     - name: Upload Test Results

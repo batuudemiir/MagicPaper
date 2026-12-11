@@ -19,6 +19,10 @@ enum MPDebugLaunch {
     private static var defaults: UserDefaults { .standard }
 
     static var designSystemCatalog: Bool { defaults.bool(forKey: "mpDesignSystemCatalog") }
+    static var introPage: IntroPage? {
+        defaults.string(forKey: "mpIntroPage").flatMap(Int.init).flatMap(IntroPage.init(rawValue:))
+    }
+
     static var isDemo: Bool { defaults.bool(forKey: "mpDemo") }
     static var startsInParent: Bool { defaults.bool(forKey: "mpStartParent") }
     static var startTab: MPTab? { defaults.string(forKey: "mpStartTab").flatMap(MPTab.init(rawValue:)) }

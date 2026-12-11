@@ -1,6 +1,105 @@
 {
   "sourceLanguage": "tr",
   "strings": {
+    "Bir varmış, bir yokmuş…": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Once upon a time…"
+          }
+        }
+      }
+    },
+    "Kahramanı o.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "They’re the hero."
+          }
+        }
+      }
+    },
+    "Her masal çocuğunun adıyla yazılır ve kitaplığında kalır.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Every story is written with your child’s name and kept in their library."
+          }
+        }
+      }
+    },
+    "Anlatıcısı sen.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You’re the storyteller."
+          }
+        }
+      }
+    },
+    "Bu akşamın on beş dakikası ikinizin. Reklam yok, satın alma çocuğa kapalı.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fifteen minutes together tonight. No ads, and purchases are off-limits to children."
+          }
+        }
+      }
+    },
+    "Fısıldayan Orman'da beş arkadaş bekliyor.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Five friends are waiting in the Whispering Forest."
+          }
+        }
+      }
+    },
+    "Her masalda biri çocuğuna yol arkadaşı olur.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In each story, one of them joins your child on the journey."
+          }
+        }
+      }
+    },
+    "Adını yaz, ilk masalı birlikte okuyalım.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enter their name and read your first story together."
+          }
+        }
+      }
+    },
+    "Atla": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skip"
+          }
+        }
+      }
+    },
     "Yeniden giriş doğrulanamadı. Tekrar deneyebilirsin.": {
       "localizations": {
         "en": {

@@ -13,32 +13,33 @@ import StoryEngine
 /// Kapalıyken bugünkü sıra: karşılama → giriş → onay → profil → ilk masal.
 struct OnboardingView: View {
     @Binding var isOnboardingComplete: Bool
+    var storyFirstOverride: Bool? = nil
 
     @ObservedObject private var profileManager = ProfileManager.shared
     @Environment(\.dynamicTypeSize) private var typeSize
     @State private var name = ""
     @State private var band: AgeBand = AgeBandResolver.bands[1]
     @FocusState private var nameFocused: Bool
+    @AccessibilityFocusState private var headingFocused: Bool
 
-    private var storyFirst: Bool { MPFeatures.storyBeforeAccount }
+    private var storyFirst: Bool { storyFirstOverride ?? MPFeatures.storyBeforeAccount }
 
     var body: some View {
         ScrollView(showsIndicators: false) {
+            IntroSceneBand(welcome: true, height: typeSize.isAccessibilitySize ? 130 : 220)
             VStack(spacing: MPSpacing.xl) {
-                MascotImage(mascot: .onBook, width: typeSize.isAccessibilitySize ? 80 : 160)
-                    .padding(.top, MPSpacing.xxl)
-                    .accessibilityHidden(true)
-
                 VStack(spacing: MPSpacing.md) {
-                    Text("Her çocuğun kendi masal dünyası")
+                    Text(LocalizedStringKey(storyFirst ? IntroCopy.welcome : "Her çocuğun kendi masal dünyası"))
                         .mpText(.cover).foregroundStyle(MPColor.textPrimary)
                         .accessibilityAddTraits(.isHeader)
-                    Text(LocalizedStringKey(storyFirst ? "Adını söyle, ilk masalı birlikte yazalım. Kahramanı o olsun."
-                                    : "Kahramanı çocuğun olan masallar. Her akşam yeniden yazılır, kitaplığında kalır."))
-                        .mpText(.body).foregroundStyle(MPColor.textSecondary)
+                        .accessibilityIdentifier("onboarding.heading")
+                        .accessibilityFocused($headingFocused)
+                    if !storyFirst {
+                        Text("Kahramanı çocuğun olan masallar. Her akşam yeniden yazılır, kitaplığında kalır.")
+                            .mpText(.body).foregroundStyle(MPColor.textSecondary)
+                    }
                 }
                 .multilineTextAlignment(.center)
-                .fixedSize(horizontal: false, vertical: true)
 
                 if storyFirst { childFields }
 
@@ -47,20 +48,25 @@ struct OnboardingView: View {
                              systemImage: storyFirst ? "wand.and.sparkles" : nil,
                              size: .hero, fullWidth: true, action: start)
                         .disabled(storyFirst && trimmedName.isEmpty)
+                        .accessibilityIdentifier("onboarding.start")
                     Text(LocalizedStringKey(OnboardingCopy.trust))
                         .mpText(.footnote).foregroundStyle(MPColor.textSecondary)
                         .multilineTextAlignment(.center)
-                        .fixedSize(horizontal: false, vertical: true)
                     if storyFirst {
                         // Dönen ebeveyn adı yeniden yazmaz: çocuklar hesaptan gelir.
                         MPButton(title: OnboardingCopy.haveAccount, kind: .ghost, action: signInFirst)
                     }
                 }
             }
+            .padding(.top, MPSpacing.lg)
             .padding(.horizontal, MPSpacing.screenH)
             .padding(.bottom, MPSpacing.xxl)
             .frame(maxWidth: 560)
             .frame(maxWidth: .infinity)
+        }
+        .task {
+            await Task.yield()
+            headingFocused = true
         }
         .scrollDismissesKeyboard(.interactively)
         .background(MPColor.backgroundKid.ignoresSafeArea())
@@ -74,6 +80,7 @@ struct OnboardingView: View {
         VStack(alignment: .leading, spacing: MPSpacing.lg) {
             MPTextField(label: nil, placeholder: "Çocuğun adı", text: $name)
                 .focused($nameFocused)
+                .accessibilityIdentifier("onboarding.childName")
                 .textContentType(.givenName)
                 .submitLabel(.done)
                 .accessibilityLabel("Çocuğun adı")
@@ -92,7 +99,6 @@ struct OnboardingView: View {
                 Text("Şimdilik \(offeredBands.first?.lowerBound ?? 3)-\(offeredBands.last?.upperBound ?? 6) yaş için masal yazıyoruz, "
                      + "daha büyük yaşların masalları hazırlanıyor.")
                     .mpText(.footnote).foregroundStyle(MPColor.textSecondary)
-                    .fixedSize(horizontal: false, vertical: true)
             }
         }
     }
@@ -110,10 +116,10 @@ struct OnboardingView: View {
     private func start() {
         MPHaptics.tap()
         if storyFirst {
-            // İlk profil burada kurulur; ilk masal ContentView'da, karşılama adıyla açılır.
+            // ContentView ilk profil için kısa masal akışını açar.
             let profile = profileManager.createProfile(name: trimmedName, age: chosenBand.upperBound, profileType: .child)
             profileManager.switchProfile(to: profile)
-            UserDefaults.standard.set(profile.name, forKey: MPWelcome.pendingKey)
+            UserDefaults.standard.set(true, forKey: MPWelcome.beginFirstStoryKey)
         }
         profileManager.completeOnboarding()
         isOnboardingComplete = true

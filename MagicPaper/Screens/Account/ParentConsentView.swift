@@ -27,10 +27,10 @@ struct ParentConsentView: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            MPTopBar(title: "Ebeveyn onayı") { EmptyView() }
-                .padding(.horizontal, MPSpacing.screenH)
-
             ScrollView(showsIndicators: false) {
+                IntroSceneBand()
+                MPTopBar(title: "Ebeveyn onayı") { EmptyView() }
+                    .padding(.horizontal, MPSpacing.screenH)
                 VStack(alignment: .leading, spacing: MPSpacing.xl) {
                     // Ebeveyn alanı: Ragi yok (CLAUDE.md, Design law · Ragi).
                     Text("Çocuğunun verileri güvende")
