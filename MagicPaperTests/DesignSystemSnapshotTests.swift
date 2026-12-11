@@ -44,6 +44,7 @@ final class DesignSystemSnapshotTests: XCTestCase {
     }
 
     func testSnapshotIntroPages() {
+        let noon = Calendar.current.date(bySettingHour: 12, minute: 0, second: 0, of: .now)
         for page in IntroPage.allCases {
             for (name, motion, size) in [
                 ("normal", false, DynamicTypeSize.large),
@@ -51,7 +52,7 @@ final class DesignSystemSnapshotTests: XCTestCase {
                 ("ax3", false, .accessibility3)
             ] {
                 let view = IntroFlowView(start: page, preview: true, reduceMotionOverride: motion) {
-                    OnboardingView(isOnboardingComplete: .constant(false), storyFirstOverride: true)
+                    OnboardingView(isOnboardingComplete: .constant(false), storyFirstOverride: true, greetingDate: noon)
                 }
                 .environment(\.locale, Locale(identifier: "tr"))
                 .environment(\.dynamicTypeSize, size)

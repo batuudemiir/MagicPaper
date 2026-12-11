@@ -14,6 +14,7 @@ import StoryEngine
 struct OnboardingView: View {
     @Binding var isOnboardingComplete: Bool
     var storyFirstOverride: Bool? = nil
+    var greetingDate: Date? = nil
     var replay: Bool = false
     var onReplayComplete: (() -> Void)? = nil
 
@@ -34,6 +35,11 @@ struct OnboardingView: View {
     @AccessibilityFocusState private var headingFocused: Bool
 
     private var storyFirst: Bool { storyFirstOverride ?? MPFeatures.storyBeforeAccount }
+
+    private var greeting: String {
+        let date = greetingDate ?? .now
+        return IntroCopy.greeting(at: date, bedtime: MPBedtime.isBedtime(settings: settings, now: date))
+    }
 
     var body: some View {
         GeometryReader { geometry in
@@ -60,7 +66,7 @@ struct OnboardingView: View {
                            coverTitle: storyFirst ? coverTitle : nil, coverLit: coverLit)
             VStack(spacing: MPSpacing.xl) {
                 VStack(spacing: MPSpacing.md) {
-                    Text(LocalizedStringKey(IntroCopy.greeting(at: .now, bedtime: MPBedtime.isBedtime(settings: settings))))
+                    Text(LocalizedStringKey(greeting))
                         .mpText(.cover).foregroundStyle(MPColor.textPrimary)
                         .accessibilityAddTraits(.isHeader)
                         .accessibilityIdentifier("onboarding.heading")

@@ -2,7 +2,11 @@ import SwiftUI
 
 @MainActor
 enum IntroArt {
-    private static let images = NSCache<NSString, UIImage>()
+    private static let images: NSCache<NSString, UIImage> = {
+        let cache = NSCache<NSString, UIImage>()
+        cache.totalCostLimit = 80 * 1024 * 1024
+        return cache
+    }()
     static let required = IntroPage.allCases.flatMap { $0.layers.map(\.name) }
 
     static func hasAll(_ exists: (String) -> Bool) -> Bool { required.allSatisfy(exists) }
@@ -14,7 +18,8 @@ enum IntroArt {
         let ratio = min(1, 1160 / source.size.width, 2520 / source.size.height)
         let size = CGSize(width: source.size.width * ratio, height: source.size.height * ratio)
         let image = source.preparingThumbnail(of: size) ?? source
-        images.setObject(image, forKey: key)
+        let cost = image.cgImage.map { $0.bytesPerRow * $0.height } ?? 0
+        images.setObject(image, forKey: key, cost: cost)
         return image
     }
 
@@ -144,6 +149,7 @@ struct IntroSceneBand: View {
     var coverLit = false
     @Environment(\.dynamicTypeSize) private var typeSize
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.ragiHoldsStill) private var holdsStill
     @State private var appeared = false
 
     var body: some View {
@@ -155,7 +161,7 @@ struct IntroSceneBand: View {
                         Image(uiImage: image)
                             .resizable().scaledToFill()
                             .frame(width: proxy.size.width, height: proxy.size.height, alignment: .bottom)
-                            .scaleEffect(welcome && !reduceMotion && !appeared ? 1.04 : 1)
+                            .scaleEffect(welcome && !reduceMotion && !holdsStill && !appeared ? 1.04 : 1)
                             .clipped()
                     } else if !welcome {
                         MPIconTile(systemImage: "lamp.desk", tone: .sky, size: 64)
