@@ -242,6 +242,7 @@ Bu dosya, MagicPaper Kids demo canvas'ının hafızası. Kaynak koddaki CLAUDE.m
 
 - Karşılama sahnesinde Ragi sağ alta taşındı. Karşılama, giriş ve onay bantlarının kaydırma alanı üst güvenli alana uzatıldı.
 - VoiceOver açıkken lamba sayfası kullanıcı eylemini bekler. Başlayalım düğmeleri ortak yerelleştirme anahtarını kullanır. Önce masal varsayılanı kapalı.
+- Son derlemede iPhone 17 Pro karşılama ekranında Ragi’nin durum simgelerinin altında kaldığı doğrulandı. Bandın yüksekliği üst güvenli alanı hesaba katar.
 - iPhone 17 Pro simülatöründe sekiz birim testi ve iki onboarding UI testi geçti. Tasarım kuralları ve SwiftUI tip denetimi geçti. Sahne çizimlerinin durum çubuğuyla birleşimi final görselleriyle kontrol edilecek.
 - Etkilenen dosyalar `IntroFlowView.swift`, `IntroLayerStack.swift`, `IntroCopy.swift`, `OnboardingView.swift`, `AccountSignInView.swift` ve `ParentConsentView.swift`.
 

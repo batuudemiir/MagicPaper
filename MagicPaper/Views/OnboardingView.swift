@@ -25,8 +25,14 @@ struct OnboardingView: View {
     private var storyFirst: Bool { storyFirstOverride ?? MPFeatures.storyBeforeAccount }
 
     var body: some View {
+        GeometryReader { geometry in
+            welcomeScroll(topInset: geometry.safeAreaInsets.top)
+        }
+    }
+
+    private func welcomeScroll(topInset: CGFloat) -> some View {
         ScrollView(showsIndicators: false) {
-            IntroSceneBand(welcome: true, height: typeSize.isAccessibilitySize ? 130 : 220)
+            IntroSceneBand(welcome: true, height: (typeSize.isAccessibilitySize ? 130 : 220) + topInset)
             VStack(spacing: MPSpacing.xl) {
                 VStack(spacing: MPSpacing.md) {
                     Text(LocalizedStringKey(storyFirst ? IntroCopy.welcome : "Her çocuğun kendi masal dünyası"))
