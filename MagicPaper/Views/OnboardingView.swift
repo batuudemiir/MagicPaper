@@ -44,7 +44,7 @@ struct OnboardingView: View {
                 if storyFirst { childFields }
 
                 VStack(spacing: MPSpacing.sm) {
-                    MPButton(title: storyFirst ? "Masalı yaz" : "Başlayalım",
+                    MPButton(title: storyFirst ? "Masalı yaz" : IntroCopy.begin,
                              systemImage: storyFirst ? "wand.and.sparkles" : nil,
                              size: .hero, fullWidth: true, action: start)
                         .disabled(storyFirst && trimmedName.isEmpty)
@@ -64,6 +64,7 @@ struct OnboardingView: View {
             .frame(maxWidth: 560)
             .frame(maxWidth: .infinity)
         }
+        .ignoresSafeArea(.container, edges: .top)
         .task {
             await Task.yield()
             headingFocused = true

@@ -72,11 +72,15 @@ struct IntroSceneBand: View {
                     } else if !welcome {
                         MPIconTile(systemImage: "lamp.desk", tone: .sky, size: 64)
                     }
-                    if welcome {
-                        MascotImage(mascot: .onBook, width: typeSize.isAccessibilitySize ? 80 : 160)
-                    }
                 }
                 .frame(width: proxy.size.width, height: proxy.size.height)
+                .overlay(alignment: .bottomTrailing) {
+                    if welcome {
+                        MascotImage(mascot: .onBook, width: typeSize.isAccessibilitySize ? 80 : 160)
+                            .padding(.trailing, MPSpacing.screenH)
+                            .padding(.bottom, MPRadius.sheet)
+                    }
+                }
             }
             MPPaperLip(fill: MPColor.backgroundKid)
         }

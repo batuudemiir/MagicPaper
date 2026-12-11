@@ -88,6 +88,7 @@ struct ParentConsentView: View {
                 .padding(.horizontal, MPSpacing.xl)
                 .padding(.vertical, MPSpacing.lg)
             }
+            .ignoresSafeArea(.container, edges: .top)
 
             MPButton(title: AccountCopy.agreeLabel, fullWidth: true, isLoading: saving) {
                 saving = true

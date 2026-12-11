@@ -115,6 +115,7 @@ struct AccountSignInView: View {
                 .padding(.horizontal, MPSpacing.xl)
                 .padding(.bottom, MPSpacing.xxl)
             }
+            .ignoresSafeArea(.container, edges: .top)
         }
         .fullScreenCover(item: $gateFor, onDismiss: {
             guard let provider = approvedProvider else { return }

@@ -4,6 +4,7 @@ enum IntroCopy {
     static let welcome = "Adını yaz, ilk masalı birlikte okuyalım."
     static let skip = "Atla"
     static let next = "Devam"
+    static let begin = "Başlayalım"
 
     static func title(_ page: IntroPage) -> String {
         switch page {

@@ -238,6 +238,14 @@ Bu dosya, MagicPaper Kids demo canvas'ının hafızası. Kaynak koddaki CLAUDE.m
 
 ## Değişiklik günlüğü
 
+### 2026-12-11 · codex/acilis-karsilama · Açılış incelemesi düzeltmeleri
+
+- Karşılama sahnesinde Ragi sağ alta taşındı. Karşılama, giriş ve onay bantlarının kaydırma alanı üst güvenli alana uzatıldı.
+- VoiceOver açıkken lamba sayfası kullanıcı eylemini bekler. Başlayalım düğmeleri ortak yerelleştirme anahtarını kullanır. Önce masal varsayılanı kapalı.
+- iPhone 17 Pro simülatöründe sekiz birim testi ve iki onboarding UI testi geçti. Tasarım kuralları ve SwiftUI tip denetimi geçti. Sahne çizimlerinin durum çubuğuyla birleşimi final görselleriyle kontrol edilecek.
+- Etkilenen dosyalar `IntroFlowView.swift`, `IntroLayerStack.swift`, `IntroCopy.swift`, `OnboardingView.swift`, `AccountSignInView.swift` ve `ParentConsentView.swift`.
+
+
 ### 2026-12-11 · codex/acilis-karsilama · İlk açılış ve karşılama
 
 - Yazısız iOS açılışının ardından yeni kurulumda lamba, kahraman, anlatıcı, orman ve karşılama görünür. Daha önce splash'i görmüş veya onboarding'i tamamlamış kurulumlar tanıtımı atlar.

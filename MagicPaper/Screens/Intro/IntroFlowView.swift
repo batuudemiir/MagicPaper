@@ -6,12 +6,14 @@ struct IntroFlowView<Welcome: View>: View {
     @State private var liftingLamp = false
     @GestureState private var swipe: CGFloat = 0
     @AccessibilityFocusState private var headingFocused: Bool
+    @Environment(\.accessibilityVoiceOverEnabled) private var voiceOverEnabled
     @Environment(\.accessibilityReduceMotion) private var systemReduceMotion
     @Environment(\.dynamicTypeSize) private var typeSize
     @Environment(\.layoutDirection) private var layoutDirection
 
     private let preview: Bool
     private let reduceMotionOverride: Bool?
+    private var autoAdvanceLamp: Bool { page == .lamp && !preview && !voiceOverEnabled }
     private var reduceMotion: Bool { reduceMotionOverride ?? systemReduceMotion }
     private let welcome: () -> Welcome
 
@@ -53,10 +55,11 @@ struct IntroFlowView<Welcome: View>: View {
                 }
             }
         }
-        .task(id: page) {
-            guard page == .lamp, !preview else { return }
+        .task(id: autoAdvanceLamp) {
+            guard autoAdvanceLamp else { return }
             do {
                 try await Task.sleep(for: .seconds(2))
+                try Task.checkCancellation()
                 advance()
             } catch {
                 // Sayfa değiştiğinde SwiftUI beklemeyi iptal eder.
@@ -104,7 +107,7 @@ struct IntroFlowView<Welcome: View>: View {
                 }
             }
             .accessibilityHidden(true)
-            MPButton(title: current == .forest ? "Başlayalım" : IntroCopy.next, fullWidth: true) { advance() }
+            MPButton(title: current == .forest ? IntroCopy.begin : IntroCopy.next, fullWidth: true) { advance() }
                 .accessibilityIdentifier("intro.next")
                 .padding(.horizontal, MPSpacing.screenH)
                 .padding(.bottom, MPSpacing.sm)
