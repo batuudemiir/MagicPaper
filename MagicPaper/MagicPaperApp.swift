@@ -129,8 +129,13 @@ struct MagicPaperApp: App {
           MPDesignSystemCatalogView()
         } else if MPDebugLaunch.ragiStudio {
           RagiStudioView()
+        } else if let preview = MPDebugLaunch.onboardingPreview {
+          switch preview {
+          case .signIn: AccountSignInView()
+          case .consent: ParentConsentView()
+          }
         } else if let page = MPDebugLaunch.introPage {
-          IntroFlowView(start: page, preview: true) {
+          IntroFlowView(start: page, preview: true, reduceMotionOverride: MPDebugLaunch.introReduceMotion) {
             OnboardingView(isOnboardingComplete: $profileManager.hasCompletedOnboarding)
           }
         } else {

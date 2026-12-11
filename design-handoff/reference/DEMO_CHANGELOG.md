@@ -238,6 +238,15 @@ Bu dosya, MagicPaper Kids demo canvas'ının hafızası. Kaynak koddaki CLAUDE.m
 
 ## Değişiklik günlüğü
 
+### 2026-12-11 · codex/acilis-karsilama · Görselli ve sesli ilk açılış
+
+- Onboarding kataloğuna 14 ImageGen görseli eklendi. Katmanlar hizalandı. Paket 3.873.933 bayt. İstemler görsel paket belgesinde.
+- Tanıtım kenardan kenara çiziliyor. Yatay sayfalama, derinlik katmanları, lamba geçişi, eğim ve Hareketi Azalt davranışı eklendi. Release tanıtımı 12 katmanın tümünü gerektirir.
+- Sıcak karşılama, canlı kitap kapağı, sentezlenen açılış sesleri ve Ayarlar’daki Onboarding dene eylemi eklendi. Deneme, ilk açılış ve profil durumuna yazmaz. Önce masal varsayılanı kapalı.
+- Katalog ölçüleri, alfa, dosya sınırları ve tasarım kuralları doğrulandı. Xcode Simulator hedefi derlendi. XCTest, ekran görüntüsü ve CI snapshot doğrulaması bu dalda sürüyor.
+- Etkilenen alanlar `Screens/Intro`, `OnboardingView`, `SettingsView`, `DesignSystem/Sounds`, yerelleştirme ve ilk açılış testleri.
+
+
 ### 2026-12-11 · codex/acilis-karsilama · Açılış incelemesi düzeltmeleri
 
 - Karşılama sahnesinde Ragi sağ alta taşındı. Karşılama, giriş ve onay bantlarının kaydırma alanı üst güvenli alana uzatıldı.

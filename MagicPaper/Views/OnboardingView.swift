@@ -14,10 +14,21 @@ import StoryEngine
 struct OnboardingView: View {
     @Binding var isOnboardingComplete: Bool
     var storyFirstOverride: Bool? = nil
+    var replay: Bool = false
+    var onReplayComplete: (() -> Void)? = nil
 
     @ObservedObject private var profileManager = ProfileManager.shared
+    @ObservedObject private var settings = MPSettingsStore.shared
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.ragiHoldsStill) private var holdsStill
     @Environment(\.dynamicTypeSize) private var typeSize
     @State private var name = ""
+    @State private var nameStarted = false
+    @State private var nameSettled = false
+    @State private var coverLit = false
+    @State private var lampLit = false
+    @State private var starting = false
+    @State private var welcomed = false
     @State private var band: AgeBand = AgeBandResolver.bands[1]
     @FocusState private var nameFocused: Bool
     @AccessibilityFocusState private var headingFocused: Bool
@@ -27,20 +38,37 @@ struct OnboardingView: View {
     var body: some View {
         GeometryReader { geometry in
             welcomeScroll(topInset: geometry.safeAreaInsets.top)
+                .overlay {
+                    if lampLit {
+                        MPWorldTone.yellow.soft.opacity(0.83)
+                            .ignoresSafeArea()
+                            .allowsHitTesting(false)
+                            .transition(.opacity)
+                    }
+                }
         }
+    }
+
+    private var coverTitle: String {
+        let format = String(localized: "%@'in masalı")
+        return String(format: format, trimmedName.isEmpty ? "…" : trimmedName)
     }
 
     private func welcomeScroll(topInset: CGFloat) -> some View {
         ScrollView(showsIndicators: false) {
-            IntroSceneBand(welcome: true, height: (typeSize.isAccessibilitySize ? 130 : 220) + topInset)
+            IntroSceneBand(welcome: true, height: (typeSize.isAccessibilitySize ? 130 : 220) + topInset,
+                           coverTitle: storyFirst ? coverTitle : nil, coverLit: coverLit)
             VStack(spacing: MPSpacing.xl) {
                 VStack(spacing: MPSpacing.md) {
-                    Text(LocalizedStringKey(storyFirst ? IntroCopy.welcome : "Her çocuğun kendi masal dünyası"))
+                    Text(LocalizedStringKey(IntroCopy.greeting(at: .now, bedtime: MPBedtime.isBedtime(settings: settings))))
                         .mpText(.cover).foregroundStyle(MPColor.textPrimary)
                         .accessibilityAddTraits(.isHeader)
                         .accessibilityIdentifier("onboarding.heading")
                         .accessibilityFocused($headingFocused)
-                    if !storyFirst {
+                    if storyFirst {
+                        Text(LocalizedStringKey(IntroCopy.welcome))
+                            .mpText(.body).foregroundStyle(MPColor.textSecondary)
+                    } else {
                         Text("Kahramanı çocuğun olan masallar. Her akşam yeniden yazılır, kitaplığında kalır.")
                             .mpText(.body).foregroundStyle(MPColor.textSecondary)
                     }
@@ -50,15 +78,15 @@ struct OnboardingView: View {
                 if storyFirst { childFields }
 
                 VStack(spacing: MPSpacing.sm) {
-                    MPButton(title: storyFirst ? "Masalı yaz" : IntroCopy.begin,
+                    MPButton(title: storyFirst ? "Masalı yaz" : IntroCopy.start,
                              systemImage: storyFirst ? "wand.and.sparkles" : nil,
                              size: .hero, fullWidth: true, action: start)
-                        .disabled(storyFirst && trimmedName.isEmpty)
+                        .disabled(starting || (storyFirst && trimmedName.isEmpty))
                         .accessibilityIdentifier("onboarding.start")
                     Text(LocalizedStringKey(OnboardingCopy.trust))
                         .mpText(.footnote).foregroundStyle(MPColor.textSecondary)
                         .multilineTextAlignment(.center)
-                    if storyFirst {
+                    if storyFirst && !replay {
                         // Dönen ebeveyn adı yeniden yazmaz: çocuklar hesaptan gelir.
                         MPButton(title: OnboardingCopy.haveAccount, kind: .ghost, action: signInFirst)
                     }
@@ -74,6 +102,22 @@ struct OnboardingView: View {
         .task {
             await Task.yield()
             headingFocused = true
+            guard !welcomed, !holdsStill else { return }
+            welcomed = true
+            MPSound.play(.welcome)
+            do { try await Task.sleep(for: .milliseconds(300)) } catch { return }
+            MPSound.play(.ragi)
+        }
+        .onChange(of: trimmedName) { _, newName in
+            guard storyFirst, !newName.isEmpty, !nameStarted else { return }
+            nameStarted = true
+            nameCue()
+        }
+        .task(id: trimmedName) {
+            guard storyFirst, !trimmedName.isEmpty, !nameSettled else { return }
+            do { try await Task.sleep(for: .seconds(2)) } catch { return }
+            nameSettled = true
+            nameCue()
         }
         .scrollDismissesKeyboard(.interactively)
         .background(MPColor.backgroundKid.ignoresSafeArea())
@@ -120,8 +164,36 @@ struct OnboardingView: View {
         offeredBands.contains(band) ? band : (offeredBands.first ?? band)
     }
 
+    private func nameCue() {
+        MPSound.play(.name)
+        guard !reduceMotion else { return }
+        withAnimation(MP.M.gated(MP.M.base)) { coverLit = true }
+        Task { @MainActor in
+            try? await Task.sleep(for: .milliseconds(260))
+            withAnimation(MP.M.gated(MP.M.base)) { coverLit = false }
+        }
+    }
+
     private func start() {
+        guard !starting else { return }
+        if replay {
+            onReplayComplete?()
+            return
+        }
+        guard storyFirst else { finish(); return }
+        starting = true
+        nameFocused = false
+        MPSound.play(.lamp)
         MPHaptics.tap()
+        if reduceMotion { finish(); return }
+        withAnimation(MP.M.gated(MP.M.base)) { lampLit = true }
+        Task { @MainActor in
+            try? await Task.sleep(for: .milliseconds(500))
+            finish()
+        }
+    }
+
+    private func finish() {
         if storyFirst {
             // ContentView ilk profil için kısa masal akışını açar.
             let profile = profileManager.createProfile(name: trimmedName, age: chosenBand.upperBound, profileType: .child)

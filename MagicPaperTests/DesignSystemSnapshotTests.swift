@@ -62,6 +62,11 @@ final class DesignSystemSnapshotTests: XCTestCase {
                                           layout: .fixed(width: Self.width, height: 874),
                                           traits: Self.traits),
                                named: "\(page.rawValue)-\(name)")
+                assertSnapshot(of: view,
+                               as: .image(perceptualPrecision: 0.98,
+                                          layout: .fixed(width: 375, height: 667),
+                                          traits: Self.traits),
+                               named: "\(page.rawValue)-se-\(name)")
             }
         }
     }

@@ -8,6 +8,7 @@ Kurallar: docs/RAGI.md (Ses bölümü).
 
 Çıktı: MagicPaper/DesignSystem/Sounds/*.m4a (macOS `afconvert` ile AAC).
 """
+import argparse
 import os
 import subprocess
 import tempfile
@@ -116,6 +117,32 @@ SOUNDS = {
 }
 
 
+def forest_ambience():
+    t = times(12)
+    wind = biquad_bandpass(rng.normal(0, 1, len(t)), 360, 0.75)
+    bed = wind * (0.52 + 0.18 * np.sin(2 * np.pi * t / 12))
+    for start in (2.0, 5.8, 9.4):
+        chirp_t = times(0.16)
+        cricket = (np.sin(2 * np.pi * 3400 * chirp_t) * np.sin(np.pi * chirp_t / 0.16) ** 2
+                   * (0.5 - 0.5 * np.cos(2 * np.pi * 25 * chirp_t)))
+        index = int(start * RATE)
+        bed[index:index + len(cricket)] += 0.11 * cricket
+    fade = int(0.08 * RATE)
+    bed[:fade] *= np.linspace(0, 1, fade)
+    bed[-fade:] *= np.linspace(1, 0, fade)
+    return bed
+
+
+INTRO_SOUNDS = {
+    "mp_lamp": (room(place([(0, paper(0.24) * 0.18), (0.15, kalimba(G5, 0.8))], 1.05)), -19),
+    "mp_twinkle": (room(place([(0, kalimba(D6, 0.36)), (0.13, kalimba(G6, 0.4))], 0.58)), -25),
+    "mp_name": (room(kalimba(B5, 0.36)), -24),
+    "mp_welcome": (room(place([(0, kalimba(G5, 0.68)), (0.25, kalimba(B5, 0.68)),
+                               (0.52, kalimba(D6, 0.82))], 1.45)), -20),
+    "mp_forest_ambience": (forest_ambience(), -24),
+}
+
+
 def write_wav(path, samples):
     with wave.open(path, "wb") as f:
         f.setnchannels(1)
@@ -125,16 +152,24 @@ def write_wav(path, samples):
 
 
 def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--intro-only", action="store_true", help="Yalnızca açılış seslerini yaz.")
+    args = parser.parse_args()
+    selected = INTRO_SOUNDS if args.intro_only else {**SOUNDS, **INTRO_SOUNDS}
     os.makedirs(OUT, exist_ok=True)
     with tempfile.TemporaryDirectory() as scratch:
-        for name, (signal, peak) in SOUNDS.items():
+        for name, (signal, peak) in selected.items():
             signal = normalized(signal, peak)
             fade = int(0.02 * RATE)
             signal[-fade:] *= np.linspace(1, 0, fade)
             wav = os.path.join(scratch, name + ".wav")
             write_wav(wav, signal)
-            target = os.path.join(OUT, name + ".m4a")
-            subprocess.run(["afconvert", wav, target, "-f", "m4af", "-d", "aac", "-b", "96000"], check=True)
+            if name == "mp_forest_ambience":
+                target = os.path.join(OUT, name + ".wav")
+                write_wav(target, signal)
+            else:
+                target = os.path.join(OUT, name + ".m4a")
+                subprocess.run(["afconvert", wav, target, "-f", "m4af", "-d", "aac", "-b", "96000"], check=True)
             rms = 20 * np.log10(np.sqrt(np.mean(signal ** 2)))
             print(f"{name}: {len(signal) / RATE:.2f} sn, tepe {peak} dB, RMS {rms:.1f} dB, {os.path.getsize(target)} bayt")
 

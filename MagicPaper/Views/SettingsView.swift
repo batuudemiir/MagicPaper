@@ -12,11 +12,11 @@ struct SettingsView: View {
     @EnvironmentObject private var app: MPAppState
     @EnvironmentObject private var settings: MPSettingsStore
     @Environment(\.requestReview) private var requestReview
-    @ObservedObject private var subscriptionManager = SubscriptionManager.shared
     @ObservedObject private var storyManager = StoryGenerationManager.shared
     @ObservedObject private var profileManager = ProfileManager.shared
     @ObservedObject private var account = AccountService.shared
     @State private var showPrivacy = false
+    @State private var showOnboardingReplay = false
     /// Destek penceresi (düzen 12).
     @State private var showSupport = false
     @State private var confirmDelete = false
@@ -27,11 +27,6 @@ struct SettingsView: View {
     @State private var notificationsDenied = false
     /// Haftalık özet (FAZ 18): sunucudaki ayar; açılışta okunur.
     @State private var weeklyEmail = false
-    #if DEBUG
-    @State private var illustratedBooks = IllustratedBookAccess.isEnabled()
-    @State private var familyFlags: [FamilyFeature: Bool] = Dictionary(
-        uniqueKeysWithValues: FamilyFeature.allCases.map { ($0, FamilyFeatureAccess.isEnabled($0)) })
-    #endif
 
     /// "Büyükler için" sayfasından itilir (14 Kasım 2026); "Geri" oraya döner.
     var onBack: (() -> Void)? = nil
@@ -55,9 +50,11 @@ struct SettingsView: View {
                     if showsFamilySection { familySection }
                     notificationsSection
                     supportSection
-                    #if DEBUG
-                    developerSection
-                    #endif
+                    if MPFeatures.animatedIntro {
+                        ParentRowButton(systemImage: "sparkles", title: "Onboarding dene") {
+                            showOnboardingReplay = true
+                        }
+                    }
                 }
             }
             .padding(.horizontal, MPSpacing.screenH)
@@ -70,6 +67,12 @@ struct SettingsView: View {
         }
         .navigationDestination(isPresented: $showPrivacy) {
             PrivacyAndDataView().toolbar(.hidden, for: .navigationBar)
+        }
+        .fullScreenCover(isPresented: $showOnboardingReplay) {
+            IntroFlowView(onClose: { showOnboardingReplay = false }) {
+                OnboardingView(isOnboardingComplete: .constant(false), storyFirstOverride: false,
+                               replay: true, onReplayComplete: { showOnboardingReplay = false })
+            }
         }
         .fullScreenCover(isPresented: $confirmDelete) {
             AccountDeletionSheet(onClose: { confirmDelete = false })
@@ -304,59 +307,7 @@ struct SettingsView: View {
         }
     }
 
-    // MARK: - Geliştirici
-    //
-    // Yalnızca DEBUG derlemesinde görünür. Yayınlanan uygulamada satın almayı
-    // baypas eden bir yol bulunmamalı.
 
-    #if DEBUG
-    private var developerSection: some View {
-        ParentSection(title: "Geliştirici", subtitle: "Yalnızca test derlemesinde görünür") {
-            ParentToggleRow(systemImage: "sparkles", title: "Görselli kitap (B2)",
-                            subtitle: "Yeni masallara uygun sahneleri ekler. Kitap karakteri seçilmişse sahnede görünür.",
-                            isOn: Binding(get: { illustratedBooks },
-                                          set: { illustratedBooks = $0; IllustratedBookAccess.setDeveloperFlag($0) }))
-            ForEach(FamilyFeature.allCases, id: \.self) { feature in
-                MPRowDivider(area: .parent)
-                ParentToggleRow(systemImage: "person.2", tone: .sky, title: feature.title,
-                                subtitle: "FAZ 18 ekranı (bayrak)",
-                                isOn: Binding(get: { familyFlags[feature] ?? false },
-                                              set: { familyFlags[feature] = $0; FamilyFeatureAccess.setDeveloperFlag(feature, $0) }))
-            }
-            MPRowDivider(area: .parent)
-            ParentRowButton(systemImage: "clock", title: SeriesCopy.debugAdvance,
-                            subtitle: "Seri bölümünü simülatörde açmak için") {
-                let key = SeriesClock.debugDayOffsetKey
-                UserDefaults.standard.set(UserDefaults.standard.integer(forKey: key) + 1, forKey: key)
-                if let id = ProfileManager.shared.currentProfile?.id {
-                    SeriesManager.shared.refreshUnlocks(for: id)
-                }
-                app.showToast("Seri saati +1 gün", symbol: "clock")
-            }
-            MPRowDivider(area: .parent)
-            ParentRowButton(systemImage: "clock", tone: .gray, title: SeriesCopy.debugReset) {
-                UserDefaults.standard.removeObject(forKey: SeriesClock.debugDayOffsetKey)
-                UserDefaults.standard.removeObject(forKey: SeriesClock.highWaterKey)
-                app.showToast("Seri saati sıfırlandı", symbol: "clock")
-            }
-            MPRowDivider(area: .parent)
-            ParentRowButton(systemImage: "crown", tone: .yellow,
-                            title: subscriptionManager.isPremium ? "Aboneliği kapat" : "Aboneliği aç",
-                            subtitle: subscriptionManager.isPremium ? "Ücretsiz plana döner" : "MagicPaper Premium'u açar") {
-                if subscriptionManager.isPremium {
-                    subscriptionManager.cancelSubscription()
-                    app.showToast("Abonelik kapatıldı", symbol: "crown.fill")
-                } else {
-                    subscriptionManager.purchaseSubscription(tier: .premium)
-                    // E7: kapılar doğrulanmamış planı saymaz; geliştirici anahtarı
-                    // RevenueCat yerine damgayı kendisi atar (yalnızca DEBUG).
-                    subscriptionManager.recordEntitlementVerification()
-                    app.showToast("Premium açıldı, iyi masallar", symbol: "crown.fill", tone: .reward)
-                }
-            }
-        }
-    }
-    #endif
 }
 
 // MARK: - Gizlilik ve veri
