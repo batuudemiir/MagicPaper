@@ -70,7 +70,9 @@ struct SettingsView: View {
         }
         .fullScreenCover(isPresented: $showOnboardingReplay) {
             IntroFlowView(onClose: { showOnboardingReplay = false }) {
-                OnboardingView(isOnboardingComplete: .constant(false), storyFirstOverride: false,
+                // Baştan sona dene: tanıtım sayfaları, ad ve yaş, kapakta ad. Profil açılmaz,
+                // hesap ve onay değişmez (`replay`).
+                OnboardingView(isOnboardingComplete: .constant(false), storyFirstOverride: true,
                                replay: true, onReplayComplete: { showOnboardingReplay = false })
             }
         }
