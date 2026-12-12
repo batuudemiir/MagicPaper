@@ -168,13 +168,14 @@ struct IntroFlowView<Welcome: View>: View {
     private var stageView: some View {
         GeometryReader { geo in
             let size = geo.size
+            // Ragi arkada, çıkartmalar önünde: çip ve balon Ragi'nin kenarına biner.
             ZStack(alignment: .topLeading) {
+                ragi(in: size)
                 IntroStage(page: page, size: size, shown: entered, lively: lively,
                            reduceMotion: reduceMotion, compact: compact)
                     .id(page)
                     .transition(reduceMotion ? .opacity : .opacity.combined(with: .offset(x: forward ? -40 : 40)))
                     .offset(x: drag * 0.5)
-                ragi(in: size)
             }
             .frame(width: size.width, height: size.height)
         }
@@ -185,7 +186,7 @@ struct IntroFlowView<Welcome: View>: View {
     /// Aynı Ragi bütün sayfalarda: sayfaya göre yeri ve pozu değişir, lamba ve beşli
     /// sayfasında kenardan çıkar. Konumu yaylanarak değiştiği için sayfadan sayfaya yürür.
     private func ragi(in size: CGSize) -> some View {
-        let width = min(size.width * (compact ? 0.42 : 0.66), size.height * 0.86 * 0.87)
+        let width = IntroStage.ragiWidth(size, compact: compact)
         let height = width / 0.87
         let pose = page.ragi
         let x: CGFloat
@@ -197,6 +198,12 @@ struct IntroFlowView<Welcome: View>: View {
         }
         let y = size.height - height / 2 + MPSpacing.lg
         return ZStack {
+            // Anlatıcı sayfasında Ragi'nin arkasında yumuşak bir ışık dairesi.
+            Circle()
+                .fill(MP.C.introPaper.opacity(0.55))
+                .frame(width: width * 1.25, height: width * 1.25)
+                .scaleEffect(page == .narrator ? 1 : 0.2)
+                .opacity(page == .narrator ? 1 : 0)
             if let pose {
                 MascotImage(mascot: pose, width: width)
                     .id(pose)
@@ -313,6 +320,11 @@ private struct IntroStage: View {
         }
     }
 
+    /// Ragi'nin genişliği (sahne ve balon aynı ölçüyü kullanır).
+    static func ragiWidth(_ size: CGSize, compact: Bool) -> CGFloat {
+        min(size.width * (compact ? 0.42 : 0.66), size.height * 0.86 * 0.87)
+    }
+
     private var w: CGFloat { size.width }
     private var h: CGFloat { size.height }
 
@@ -346,23 +358,18 @@ private struct IntroStage: View {
                     .piece(at: CGPoint(x: w * 0.3, y: h * 0.06), tilt: -5, order: 2, shown: shown,
                            reduceMotion: reduceMotion, float: float(time, 3, 3))
                 IntroChip(symbol: chips[1].symbol, text: chips[1].text, tint: MPWorldTone.pink.deep)
-                    .piece(at: CGPoint(x: w * 0.28, y: h * 0.82), tilt: 4, order: 3, shown: shown,
+                    .piece(at: CGPoint(x: w * 0.25, y: h * 0.84), tilt: 4, order: 3, shown: shown,
                            reduceMotion: reduceMotion, float: float(time, 5, 3))
             }
+            let ragiTop = h + MPSpacing.lg - Self.ragiWidth(size, compact: compact) / 0.87
             IntroBubble(text: IntroCopy.heroBubble)
-                .piece(at: CGPoint(x: w * 0.68, y: max(h * 0.12, h - min(w * 0.66, h * 0.75) * 1.05)),
+                .piece(at: CGPoint(x: w * 0.6, y: max(h * 0.2, ragiTop - MPSpacing.xxxl)),
                        tilt: 3, order: 4, shown: shown, reduceMotion: reduceMotion, float: float(time, 4, 3))
         }
     }
 
     // Anlatıcı: yumuşak ışık dairesi (Ragi'nin arkası), "15 dk" etiketi, çip, küçük ay.
     @ViewBuilder private func narrator(_ time: Double) -> some View {
-        let glow = min(w * 0.78, h * 0.9)
-        Circle()
-            .fill(MP.C.introPaper.opacity(0.55))
-            .frame(width: glow, height: glow)
-            .piece(at: CGPoint(x: w * 0.68, y: h * 0.58), tilt: 0, order: 0, shown: shown,
-                   reduceMotion: reduceMotion, float: .zero)
         IntroMinutesBadge(text: IntroCopy.minutes, diameter: min(w * 0.27, h * 0.3))
             .piece(at: CGPoint(x: w * 0.2, y: h * 0.26), tilt: -10, order: 1, shown: shown,
                    reduceMotion: reduceMotion, float: float(time, 0, 5))

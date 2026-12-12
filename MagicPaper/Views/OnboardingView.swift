@@ -55,15 +55,12 @@ struct OnboardingView: View {
         }
     }
 
-    private var coverTitle: String {
-        let format = String(localized: "%@'in masalı")
-        return String(format: format, trimmedName.isEmpty ? "…" : trimmedName)
-    }
+    private var coverName: String { trimmedName.isEmpty ? "…" : trimmedName }
 
     private func welcomeScroll(topInset: CGFloat) -> some View {
         ScrollView(showsIndicators: false) {
             IntroSceneBand(welcome: true, height: (typeSize.isAccessibilitySize ? 150 : 260) + topInset,
-                           coverTitle: storyFirst ? coverTitle : nil, coverLit: coverLit)
+                           coverName: storyFirst ? coverName : nil, coverLit: coverLit)
             VStack(spacing: MPSpacing.xl) {
                 VStack(spacing: MPSpacing.md) {
                     Text(LocalizedStringKey(greeting))

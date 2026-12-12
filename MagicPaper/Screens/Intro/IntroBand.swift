@@ -8,7 +8,8 @@ import SwiftUI
 struct IntroSceneBand: View {
     var welcome = false
     var height: CGFloat = 220
-    var coverTitle: String?
+    /// Kapakta yazacak ad; `nil` kapak yok.
+    var coverName: String?
     var coverLit = false
     @Environment(\.dynamicTypeSize) private var typeSize
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -34,8 +35,8 @@ struct IntroSceneBand: View {
                             .position(x: w * spot.0, y: h * spot.1)
                     }
                     if welcome {
-                        if let coverTitle {
-                            IntroBookCard(name: "", width: typeSize.isAccessibilitySize ? 60 : 96, titleOverride: coverTitle)
+                        if let coverName {
+                            IntroBookCard(name: coverName, width: typeSize.isAccessibilitySize ? 60 : 96)
                                 .scaleEffect(coverLit ? 1.06 : 1)
                                 .rotationEffect(.degrees(shown ? -8 : -24))
                                 .scaleEffect(shown ? 1 : 0.5)

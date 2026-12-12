@@ -22,20 +22,23 @@ struct IntroSparkle: Shape {
     }
 }
 
-/// Hilal ay: dolu daire, içinden kaydırılmış ikinci daire oyulur.
+/// Hilal ay: dolu daireden kaydırılmış ikinci daire çıkarılır.
+struct IntroCrescent: Shape {
+    func path(in rect: CGRect) -> Path {
+        let d = min(rect.width, rect.height)
+        let disc = Path(ellipseIn: CGRect(x: rect.midX - d / 2, y: rect.midY - d / 2, width: d, height: d))
+        let bite = d * 0.84
+        let cut = Path(ellipseIn: CGRect(x: rect.midX - bite / 2 + d * 0.3, y: rect.midY - bite / 2 - d * 0.2,
+                                         width: bite, height: bite))
+        return disc.subtracting(cut)
+    }
+}
+
 struct IntroMoon: View {
     let diameter: CGFloat
     var body: some View {
-        Circle()
+        IntroCrescent()
             .fill(MP.C.introMoon)
-            .overlay {
-                Circle()
-                    .fill(MP.C.introPaper)
-                    .frame(width: diameter * 0.84, height: diameter * 0.84)
-                    .offset(x: diameter * 0.3, y: -diameter * 0.2)
-                    .blendMode(.destinationOut)
-            }
-            .compositingGroup()
             .frame(width: diameter, height: diameter)
             .accessibilityHidden(true)
     }
@@ -92,15 +95,6 @@ struct IntroBubble: View {
 struct IntroBookCard: View {
     let name: String
     let width: CGFloat
-    /// Hazır başlık (karşılama bandı: ad henüz yazılmadıysa "…'in masalı").
-    var titleOverride: String? = nil
-    @Environment(\.locale) private var locale
-
-    private var title: String {
-        if let titleOverride { return titleOverride }
-        let format = String(localized: "%@'in masalı", locale: locale)
-        return String(format: format, name)
-    }
 
     var body: some View {
         let height = width * 4 / 3
@@ -109,7 +103,8 @@ struct IntroBookCard: View {
             .scaledToFill()
             .frame(width: width, height: height)
             .overlay(alignment: .top) {
-                Text(title)
+                // Yerelleştirme görünümün diline göre ("Elif'in masalı" / "Elif’s story").
+                Text("\(name)'in masalı")
                     .font(MP.F.displayHeavy(width * 0.13))
                     .foregroundStyle(MP.C.introInk)
                     .multilineTextAlignment(.center)
@@ -118,7 +113,7 @@ struct IntroBookCard: View {
                     .padding(.horizontal, width * 0.08)
                     .padding(.top, width * 0.1)
                     .contentTransition(.opacity)
-                    .id(title)
+                    .id(name)
                     .transition(.opacity.combined(with: .scale(scale: 0.92)))
             }
             .clipShape(RoundedRectangle(cornerRadius: MPRadius.md, style: .continuous))
