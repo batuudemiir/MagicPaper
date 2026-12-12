@@ -1,3 +1,12 @@
+### 2026-12-12 · claude/project-thread-v8jcbn · İlk açılış: geçişler ikinci tur
+
+- Batuhan "animasyon ve geçişler"i seçti. Sayfa artık parmağı izliyor: zemin rengi kaydırırken bir sonrakine karışıyor, yazı sayfadan yavaş, çıkartmalar hızlı kayıyor (derinlik); bırakınca ya da düğmeyle yaylanarak oturuyor, kenarlarda esniyor.
+- Başlık kelime kelime yükseliyor (`IntroWordFlow`, satır arası sıkı), ilerleme çizgisi dolarak ilerliyor.
+- Ragi iki sayfa arasında parmakla yürüyor, yeni sayfaya kısa bir zıplamayla iniyor, dokununca seviniyor (ses + titreşim). Anlatıcı sayfasının ışık dairesi Ragi'yle geliyor.
+- Çıkartmalara dokununca sallanıyor (titreşim + parıltı sesi). "Başlayalım"/"Atla": mor daire düğmeden yayılıp karşılamaya geçiyor.
+- Reduce Motion ve görüntü testi: tek sayfa, çapraz geçiş.
+- Test: Linux'ta derlenmedi; CI bekleniyor. Cihazda görülmedi.
+
 ### 2026-12-12 · claude/project-thread-v8jcbn · İlk açılış: cesur, renkli tanıtım sayfaları
 
 - Batuhan PR #44'teki boyalı tam ekran sayfaları beğenmedi; referanslarındaki startup App Store diliyle yeniden yazıldı: dört sayfa tek renk zemin (mor, sarı, lila, gece moru), dev Baloo başlık, büyük Ragi kenardan taşar, beyaz çıkartmalar (çip, balon, adı değişen kitap kapağı, "15 dk" etiketi, beş arkadaş madalyonu, hilal, parıltılar).

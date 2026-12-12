@@ -5,16 +5,25 @@ import SwiftUI
 /// Karar (12 Aralık 2026, Batuhan): App Store'daki startup uygulamaları gibi cesur.
 /// Her sayfa tek, doygun bir renk; dev Baloo başlık; büyük Ragi kenardan taşar;
 /// beyaz çıkartmalar (çip, balon, kitap kapağı, madalyon) hafif eğik yüzer.
-/// Geçiş: zemin renkten renge döner, başlık satır satır yükselir, çıkartmalar sırayla
-/// yaylanarak girer, Ragi sayfadan sayfaya yürür (aynı Ragi; poz değişir).
-/// Reduce Motion: yalnızca çapraz geçiş, yüzme ve yaylanma yok.
+///
+/// Geçişler (ikinci tur, 12 Aralık 2026, Batuhan "animasyon ve geçişler"):
+/// - sayfa parmağı izler; zemin rengi kaydırırken bir sonrakine karışır, yazı
+///   sayfadan yavaş, çıkartmalar hızlı kayar (derinlik),
+/// - başlık kelime kelime yükselir, ilerleme çizgisi dolarak ilerler,
+/// - aynı Ragi sayfadan sayfaya yürür, yeni sayfaya zıplayarak iner, dokununca sevinir,
+/// - çıkartmaya dokununca sallanır (titreşim + parıltı sesi),
+/// - "Başlayalım" rengi düğmeden yayarak karşılamaya geçer.
+/// Reduce Motion: yalnızca çapraz geçiş; kaydırma, yüzme, zıplama yok.
 struct IntroFlowView<Welcome: View>: View {
     @State private var page: IntroPage
-    /// Sayfa değişince önce `false`, bir kare sonra `true`: girişleri tetikler.
-    @State private var entered: Bool
-    @State private var forward = true
+    /// Sayfanın kaydırma payı (pt). Bırakınca ya da düğmeyle geçince sıfıra yaylanır.
     @State private var drag: CGFloat = 0
+    @State private var revealed: Set<IntroPage>
     @State private var visited: Set<IntroPage> = []
+    @State private var ragiCheer = false
+    @State private var wipe = false
+    @State private var wipeGrow = false
+    @State private var wipeOrigin = CGPoint.zero
     @AccessibilityFocusState private var focusedPage: IntroPage?
     @ObservedObject private var settings = MPSettingsStore.shared
     @Environment(\.accessibilityReduceMotion) private var systemReduceMotion
@@ -30,13 +39,15 @@ struct IntroFlowView<Welcome: View>: View {
     private var reduceMotion: Bool { reduceMotionOverride ?? systemReduceMotion }
     /// Süren hareket (yüzme, parıltı, ad döngüsü) yalnızca canlı ekranda.
     private var lively: Bool { !preview && !reduceMotion && !holdsStill && scenePhase == .active }
+    /// Parmağı izleyen sayfalama; Reduce Motion ve görüntü testinde tek sayfa, çapraz geçiş.
+    private var paging: Bool { !preview && !reduceMotion }
     private var compact: Bool { typeSize.isAccessibilitySize }
     private var playsAmbience: Bool { page == .narrator || page == .forest }
 
     init(start: IntroPage = .lamp, preview: Bool = false, reduceMotionOverride: Bool? = nil,
          onClose: (() -> Void)? = nil, @ViewBuilder welcome: @escaping () -> Welcome) {
         _page = State(initialValue: start)
-        _entered = State(initialValue: preview)
+        _revealed = State(initialValue: preview ? Set(IntroPage.allCases) : [])
         self.preview = preview
         self.reduceMotionOverride = reduceMotionOverride
         self.onClose = onClose
@@ -47,9 +58,20 @@ struct IntroFlowView<Welcome: View>: View {
         ZStack(alignment: .topLeading) {
             if page == .welcome {
                 welcome()
-                    .transition(reduceMotion ? .opacity : .move(edge: .bottom).combined(with: .opacity))
+                    .transition(.opacity)
             } else {
                 story
+                    .transition(.opacity)
+            }
+
+            if wipe {
+                Circle()
+                    .fill(MP.C.introPurple)
+                    .frame(width: 80, height: 80)
+                    .scaleEffect(wipeGrow ? 30 : 0.2)
+                    .position(wipeOrigin)
+                    .ignoresSafeArea()
+                    .allowsHitTesting(false)
                     .transition(.opacity)
             }
 
@@ -74,36 +96,46 @@ struct IntroFlowView<Welcome: View>: View {
     // MARK: - Tanıtım sayfaları
 
     private var story: some View {
-        GeometryReader { _ in
+        GeometryReader { proxy in
+            let width = max(proxy.size.width, 1)
             ZStack(alignment: .top) {
-                page.background
-                    .ignoresSafeArea()
-                    .animation(reduceMotion ? .easeInOut(duration: 0.2) : MP.M.page, value: page)
+                backdrop(width: width)
 
-                VStack(alignment: .leading, spacing: 0) {
+                VStack(spacing: 0) {
                     topBar
-                    textBlock
-                        .id(page)
-                        .transition(textTransition)
-                        .offset(x: drag * 0.25)
-                    stageView
+                    pages(width: width)
                     MPButton(title: page == .forest ? IntroCopy.start : IntroCopy.next,
                              kind: .onColor, size: .hero, fullWidth: true) { advance() }
                         .accessibilityIdentifier("intro.next")
+                        .background {
+                            GeometryReader { button in
+                                Color.clear
+                                    .onAppear { wipeOrigin = button.frame(in: .global).center }
+                                    .onChange(of: button.frame(in: .global)) { _, frame in wipeOrigin = frame.center }
+                            }
+                        }
                         .padding(.horizontal, MPSpacing.screenH)
                         .padding(.bottom, MPSpacing.lg)
                         .zIndex(2)
                 }
             }
             .contentShape(Rectangle())
-            .gesture(swipe)
+            .gesture(swipe(width: width))
         }
     }
 
-    private var textTransition: AnyTransition {
-        guard !reduceMotion else { return .opacity }
-        return .asymmetric(insertion: .opacity,
-                           removal: .opacity.combined(with: .offset(x: forward ? -60 : 60)))
+    /// Zemin: bu sayfanın rengi, üstünde kaydırılan komşunun rengi kaydırma oranında.
+    private func backdrop(width: CGFloat) -> some View {
+        let toward = IntroPage(rawValue: page.rawValue + (drag < 0 ? 1 : -1))
+        let share = min(1, abs(drag) / width)
+        return ZStack {
+            page.background
+            if let toward, toward != .welcome, drag != 0 {
+                toward.background.opacity(share)
+            }
+        }
+        .ignoresSafeArea()
+        .animation(reduceMotion ? .easeInOut(duration: 0.2) : nil, value: page)
     }
 
     private var topBar: some View {
@@ -111,8 +143,14 @@ struct IntroFlowView<Welcome: View>: View {
             HStack(spacing: MPSpacing.xs) {
                 ForEach(IntroPage.story) { step in
                     Capsule()
-                        .fill(page.ink.opacity(step.rawValue <= page.rawValue ? 1 : 0.28))
+                        .fill(page.ink.opacity(0.28))
+                        .overlay(alignment: .leading) {
+                            Capsule()
+                                .fill(page.ink)
+                                .scaleEffect(x: filled(step) ? 1 : 0.001, anchor: .leading)
+                        }
                         .frame(height: 5)
+                        .animation(reduceMotion ? nil : .easeOut(duration: 0.6), value: filled(step))
                 }
             }
             .padding(.leading, onClose == nil ? 0 : MPSize.minTouchParent)
@@ -123,7 +161,7 @@ struct IntroFlowView<Welcome: View>: View {
                     .frame(width: MPSize.minTouchParent, height: MPSize.minTouchParent)
             }
             .accessibilityLabel(settings.sounds ? "Sesler açık" : "Sesler kapalı")
-            Button { open(.welcome) } label: {
+            Button { finish() } label: {
                 Text(LocalizedStringKey(IntroCopy.skip)).mpText(.button)
                     .frame(minHeight: MPSize.minTouchParent)
             }
@@ -135,125 +173,225 @@ struct IntroFlowView<Welcome: View>: View {
         .animation(MP.M.gated(MP.M.base), value: page)
     }
 
-    private var textBlock: some View {
+    private func filled(_ step: IntroPage) -> Bool {
+        step.rawValue < page.rawValue || (step == page && revealed.contains(page))
+    }
+
+    /// Sayfalar yan yana; görünen sayfa ve iki komşusu çizilir.
+    private func pages(width: CGFloat) -> some View {
+        GeometryReader { geo in
+            let size = geo.size
+            ZStack(alignment: .topLeading) {
+                ragi(in: size, width: width)
+                if paging {
+                    ForEach(IntroPage.story.filter { abs($0.rawValue - page.rawValue) <= 1 }) { current in
+                        let shift = CGFloat(current.rawValue - page.rawValue) * width + drag
+                        pageContent(current, size: size, relative: shift / width)
+                            .offset(x: shift)
+                            .accessibilityHidden(current != page)
+                    }
+                } else {
+                    pageContent(page, size: size, relative: 0)
+                        .id(page)
+                        .transition(.opacity)
+                }
+            }
+            .frame(width: size.width, height: size.height)
+        }
+        .frame(maxHeight: .infinity)
+    }
+
+    /// Bir sayfanın yazısı ve çıkartmaları. `relative`: sayfanın ekrana göre yeri
+    /// (0 ortada, -1 solda, 1 sağda); yazı biraz geride, çıkartmalar biraz önde kalır.
+    private func pageContent(_ current: IntroPage, size: CGSize, relative: CGFloat) -> some View {
+        let shown = revealed.contains(current)
+        return ZStack(alignment: .topLeading) {
+            IntroStage(page: current, size: size, shown: shown, lively: lively && current == page,
+                       reduceMotion: reduceMotion, compact: compact)
+                .offset(x: relative * size.width * 0.35)
+                .accessibilityHidden(true)
+            textBlock(current, shown: shown)
+                .offset(x: -relative * size.width * 0.18)
+        }
+        .frame(width: size.width, height: size.height, alignment: .topLeading)
+    }
+
+    private func textBlock(_ current: IntroPage, shown: Bool) -> some View {
         VStack(alignment: .leading, spacing: MPSpacing.md) {
-            Text(LocalizedStringKey(IntroCopy.title(page)))
-                .font(MP.F.introDisplay(compact))
-                .tracking(MP.tightTracking(54) * 2)
-                .dynamicTypeSize(...DynamicTypeSize.accessibility1)
-                .foregroundStyle(page.ink)
-                .fixedSize(horizontal: false, vertical: true)
-                .accessibilityAddTraits(.isHeader)
-                .accessibilityFocused($focusedPage, equals: page)
-                .accessibilityIdentifier("intro.heading")
-                .modifier(Rise(shown: entered, delay: 0, reduceMotion: reduceMotion))
-            if let body = IntroCopy.body(page) {
+            IntroHeadline(key: IntroCopy.title(current), compact: compact, shown: shown, reduceMotion: reduceMotion)
+                .foregroundStyle(current.ink)
+                .accessibilityFocused($focusedPage, equals: current)
+            if let body = IntroCopy.body(current) {
                 Text(LocalizedStringKey(body))
                     .font(MP.F.bodyLG(.semibold))
                     .dynamicTypeSize(...DynamicTypeSize.accessibility2)
-                    .foregroundStyle(page.ink.opacity(0.86))
+                    .foregroundStyle(current.ink.opacity(0.86))
                     .fixedSize(horizontal: false, vertical: true)
                     .frame(maxWidth: 320, alignment: .leading)
-                    .modifier(Rise(shown: entered, delay: 0.08, reduceMotion: reduceMotion))
+                    .modifier(Rise(shown: shown, delay: 0.3, reduceMotion: reduceMotion))
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(.horizontal, MPSpacing.screenH)
         .padding(.top, compact ? MPSpacing.md : MPSpacing.xxl)
-        .zIndex(1)
+        .allowsHitTesting(false)
     }
 
-    // MARK: - Sahne
+    // MARK: - Ragi
 
-    private var stageView: some View {
-        GeometryReader { geo in
-            let size = geo.size
-            // Ragi arkada, çıkartmalar önünde: çip ve balon Ragi'nin kenarına biner.
-            ZStack(alignment: .topLeading) {
-                ragi(in: size)
-                IntroStage(page: page, size: size, shown: entered, lively: lively,
-                           reduceMotion: reduceMotion, compact: compact)
-                    .id(page)
-                    .transition(reduceMotion ? .opacity : .opacity.combined(with: .offset(x: forward ? -40 : 40)))
-                    .offset(x: drag * 0.5)
-            }
-            .frame(width: size.width, height: size.height)
+    /// Ragi'nin sayfadaki yatay yeri. Lambada sağdan dışarıda bekler, beşlide soldan çıkar.
+    private func ragiX(_ target: IntroPage, size: CGSize, ragi: CGFloat) -> CGFloat {
+        switch target {
+        case .hero: size.width - ragi * 0.48
+        case .narrator: size.width - ragi * 0.42
+        case .lamp: size.width + ragi
+        case .forest, .welcome: -ragi
         }
-        .frame(maxHeight: .infinity)
-        .accessibilityHidden(true)
     }
 
-    /// Aynı Ragi bütün sayfalarda: sayfaya göre yeri ve pozu değişir, lamba ve beşli
-    /// sayfasında kenardan çıkar. Konumu yaylanarak değiştiği için sayfadan sayfaya yürür.
-    private func ragi(in size: CGSize) -> some View {
-        let width = IntroStage.ragiWidth(size, compact: compact)
-        let height = width / 0.87
-        let pose = page.ragi
-        let x: CGFloat
-        switch page {
-        case .hero: x = size.width - width * 0.48
-        case .narrator: x = size.width - width * 0.42
-        case .lamp: x = size.width + width
-        case .forest, .welcome: x = -width
-        }
-        let y = size.height - height / 2 + MPSpacing.lg
+    /// Aynı Ragi bütün sayfalarda. Kaydırırken iki sayfadaki yeri arasında yürür;
+    /// yeni sayfaya varınca kısa bir zıplamayla iner, dokununca sevinir.
+    private func ragi(in size: CGSize, width: CGFloat) -> some View {
+        let ragiWidth = IntroStage.ragiWidth(size, compact: compact)
+        let height = ragiWidth / 0.87
+        let toward = IntroPage(rawValue: page.rawValue + (drag < 0 ? 1 : -1)) ?? page
+        let share = min(1, abs(drag) / width)
+        let here = ragiX(page, size: size, ragi: ragiWidth)
+        let there = ragiX(toward, size: size, ragi: ragiWidth)
+        let x = here + (there - here) * share
+        let pose = (share > 0.5 ? toward.ragi : nil) ?? page.ragi ?? toward.ragi
+        let glow: Double = page == .narrator ? 1 - share : (toward == .narrator ? share : 0)
         return ZStack {
             // Anlatıcı sayfasında Ragi'nin arkasında yumuşak bir ışık dairesi.
             Circle()
                 .fill(MP.C.introPaper.opacity(0.55))
-                .frame(width: width * 1.25, height: width * 1.25)
-                .scaleEffect(page == .narrator ? 1 : 0.2)
-                .opacity(page == .narrator ? 1 : 0)
+                .frame(width: ragiWidth * 1.25, height: ragiWidth * 1.25)
+                .scaleEffect(0.3 + 0.7 * glow)
+                .opacity(glow)
             if let pose {
-                MascotImage(mascot: pose, width: width)
+                MascotImage(mascot: pose, width: ragiWidth, act: ragiCheer ? .cheer : nil)
                     .id(pose)
                     .transition(.opacity)
+                    .keyframeAnimator(initialValue: CGFloat.zero, trigger: page) { content, hop in
+                        content.offset(y: -hop)
+                    } keyframes: { _ in
+                        KeyframeTrack {
+                            LinearKeyframe(0, duration: 0.3)
+                            SpringKeyframe(lively ? ragiWidth * 0.1 : 0, duration: 0.18, spring: .snappy)
+                            SpringKeyframe(0, duration: 0.4, spring: .bouncy)
+                        }
+                    }
+                    .contentShape(Rectangle())
+                    .onTapGesture { cheer() }
             }
         }
-        .frame(width: width, height: height)
-        .position(x: x, y: y)
+        .frame(width: ragiWidth, height: height)
+        .position(x: x, y: size.height - height / 2 + MPSpacing.lg)
         .animation(reduceMotion ? .easeInOut(duration: 0.2) : MP.M.pop, value: page)
+        .accessibilityHidden(true)
+    }
+
+    private func cheer() {
+        guard !ragiCheer, !preview else { return }
+        MPHaptics.tap()
+        MPSound.play(.ragi)
+        ragiCheer = true
+        Task { @MainActor in
+            try? await Task.sleep(for: .seconds(1.4))
+            ragiCheer = false
+        }
     }
 
     // MARK: - Gezinme
 
-    private var swipe: some Gesture {
-        DragGesture(minimumDistance: 24)
+    private func swipe(width: CGFloat) -> some Gesture {
+        DragGesture(minimumDistance: 16)
             .onChanged { gesture in
-                guard abs(gesture.translation.width) > abs(gesture.translation.height) else { return }
-                drag = reduceMotion ? 0 : gesture.translation.width
+                guard paging, abs(gesture.translation.width) > abs(gesture.translation.height) else { return }
+                var x = gesture.translation.width
+                let target = IntroPage(rawValue: page.rawValue + (x < 0 ? 1 : -1))
+                // İlk sayfanın solunda ve karşılamanın önünde kenar esner, gitmez.
+                if target == nil || target == .welcome { x *= 0.3 }
+                drag = x
+                if let target, target != .welcome, abs(x) > 20, !revealed.contains(target) {
+                    revealed.insert(target)
+                }
             }
             .onEnded { gesture in
                 let x = gesture.translation.width
-                withAnimation(MP.M.gated(MP.M.base)) { drag = 0 }
-                guard abs(x) > 60, abs(x) > abs(gesture.translation.height) else { return }
-                if let target = IntroPage(rawValue: page.rawValue + (x < 0 ? 1 : -1)) { open(target) }
+                let flung = gesture.predictedEndTranslation.width
+                let target = IntroPage(rawValue: page.rawValue + (x < 0 ? 1 : -1))
+                let sideways = abs(x) > abs(gesture.translation.height)
+                if !paging {
+                    if let target, sideways, abs(x) > 60 { target == .welcome ? finish() : open(target) }
+                    return
+                }
+                let commits = sideways && (abs(x) > width * 0.33 || abs(flung) > width * 0.6)
+                guard let target, target != .welcome, commits else {
+                    withAnimation(MP.M.pop) { drag = 0 }
+                    return
+                }
+                open(target, width: width)
             }
     }
 
     private func advance() {
         guard let next = IntroPage(rawValue: page.rawValue + 1) else { return }
-        open(next)
+        if next == .welcome { finish() } else { open(next) }
     }
 
-    private func open(_ target: IntroPage) {
-        guard page != target else { return }
+    private func open(_ target: IntroPage, width: CGFloat? = nil) {
+        guard page != target, target != .welcome else { return }
         if !preview {
             MPSound.play(.page)
             MPHaptics.pageTurn()
         }
-        forward = target.rawValue > page.rawValue
-        entered = preview || reduceMotion
-        withAnimation(reduceMotion ? .easeInOut(duration: 0.2) : MP.M.page) {
+        let forward = target.rawValue > page.rawValue
+        guard paging else {
+            withAnimation(.easeInOut(duration: 0.2)) { page = target }
+            return
+        }
+        // Sayfa değişir ve kaydırma payı aynı karede bir sayfa kayar: ekran yerinde
+        // kalır, sonra yeni sayfaya yaylanır. Düğme de parmak da aynı yoldan geçer.
+        let step = width ?? UIScreen.main.bounds.width
+        var instant = Transaction()
+        instant.disablesAnimations = true
+        withTransaction(instant) {
+            drag += forward ? step : -step
             page = target
+        }
+        withAnimation(MP.M.pop) { drag = 0 }
+    }
+
+    /// Karşılamaya geçiş: renk düğmeden yayılır, form yerine oturur.
+    private func finish() {
+        guard page != .welcome else { return }
+        if !preview {
+            MPSound.play(.page)
+            MPHaptics.pageTurn()
+        }
+        guard paging else {
+            withAnimation(.easeInOut(duration: 0.2)) { page = .welcome }
+            return
+        }
+        // Önce daire düğmenin üstünde belirir, sonra ekranı kaplar; altında karşılama
+        // açılır ve mor çekilirken bandın moru yerinde kalır.
+        wipe = true
+        Task { @MainActor in
+            await Task.yield()
+            withAnimation(.easeIn(duration: 0.4)) { wipeGrow = true }
+            try? await Task.sleep(for: .milliseconds(400))
+            page = .welcome
+            withAnimation(MP.M.slow) { wipe = false }
+            wipeGrow = false
         }
     }
 
     private func pageOpened() async {
         focusedPage = page
-        if !entered {
-            do { try await Task.sleep(for: .milliseconds(120)) } catch { return }
-            entered = true
+        if !revealed.contains(page) {
+            do { try await Task.sleep(for: .milliseconds(90)) } catch { return }
+            revealed.insert(page)
         }
         guard !preview else { return }
         updateAmbience()
@@ -276,6 +414,84 @@ struct IntroFlowView<Welcome: View>: View {
         } else {
             MPSound.stopLoop(fadeOut: page == .welcome && scenePhase == .active ? 1 : 0)
         }
+    }
+}
+
+private extension CGRect {
+    var center: CGPoint { CGPoint(x: midX, y: midY) }
+}
+
+/// Dev başlık: kelimeler sırayla aşağıdan yükselir. Erişilebilirlikte tek başlık.
+private struct IntroHeadline: View {
+    let key: String
+    let compact: Bool
+    let shown: Bool
+    let reduceMotion: Bool
+    @Environment(\.locale) private var locale
+
+    var body: some View {
+        let words = IntroCopy.localized(key, locale: locale).split(separator: " ").map(String.init)
+        IntroWordFlow(spacing: compact ? 10 : 13, lineSpacing: compact ? -6 : -10) {
+            ForEach(Array(words.enumerated()), id: \.offset) { index, word in
+                Text(word)
+                    .font(MP.F.introDisplay(compact))
+                    .tracking(MP.tightTracking(54) * 2)
+                    .dynamicTypeSize(...DynamicTypeSize.accessibility1)
+                    .modifier(Rise(shown: shown, delay: Double(index) * 0.07, reduceMotion: reduceMotion))
+            }
+        }
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(Text(LocalizedStringKey(key)))
+        .accessibilityAddTraits(.isHeader)
+        .accessibilityIdentifier("intro.heading")
+    }
+}
+
+/// Kelimeleri satıra dizen düzen; satır arası Baloo'nun geniş satır kutusunu sıkıştırır.
+private struct IntroWordFlow: Layout {
+    var spacing: CGFloat
+    var lineSpacing: CGFloat
+
+    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
+        let rows = arrange(subviews, width: proposal.width ?? .infinity)
+        let height = rows.reduce(0) { $0 + $1.height } + lineSpacing * CGFloat(max(rows.count - 1, 0))
+        return CGSize(width: rows.map(\.width).max() ?? 0, height: max(0, height))
+    }
+
+    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
+        var y = bounds.minY
+        for row in arrange(subviews, width: bounds.width) {
+            var x = bounds.minX
+            for index in row.items {
+                let size = subviews[index].sizeThatFits(.unspecified)
+                subviews[index].place(at: CGPoint(x: x, y: y), proposal: ProposedViewSize(size))
+                x += size.width + spacing
+            }
+            y += row.height + lineSpacing
+        }
+    }
+
+    private struct Row {
+        var items: [Int] = []
+        var width: CGFloat = 0
+        var height: CGFloat = 0
+    }
+
+    private func arrange(_ subviews: Subviews, width: CGFloat) -> [Row] {
+        var rows = [Row()]
+        for index in subviews.indices {
+            let size = subviews[index].sizeThatFits(.unspecified)
+            let last = rows.count - 1
+            let extra = rows[last].items.isEmpty ? size.width : size.width + spacing
+            if rows[last].width + extra > width, !rows[last].items.isEmpty {
+                rows.append(Row())
+            }
+            let current = rows.count - 1
+            rows[current].width += rows[current].items.isEmpty ? size.width : size.width + spacing
+            rows[current].height = max(rows[current].height, size.height)
+            rows[current].items.append(index)
+        }
+        return rows
     }
 }
 
@@ -385,7 +601,7 @@ private struct IntroStage: View {
             .fill(MP.C.introPurple)
             .frame(width: 26, height: 26)
             .piece(at: CGPoint(x: w * 0.42, y: h * 0.1), tilt: 0, order: 4, shown: shown,
-                   reduceMotion: reduceMotion, float: float(time, 1, 3))
+                   reduceMotion: reduceMotion, float: float(time, 1, 3), tappable: false)
     }
 
     // Orman: beş arkadaş madalyonu, gece gökte parıltılar. Ragi bu karede yok.
@@ -419,7 +635,7 @@ private struct IntroStage: View {
                 .frame(width: spot.2, height: spot.2)
                 .scaleEffect(pulse)
                 .piece(at: CGPoint(x: w * spot.0, y: h * spot.1), tilt: 0, order: 1 + index % 4,
-                       shown: shown, reduceMotion: reduceMotion, float: .zero)
+                       shown: shown, reduceMotion: reduceMotion, float: .zero, tappable: false)
         }
     }
 
@@ -431,9 +647,48 @@ private struct IntroStage: View {
 
 private extension View {
     /// Çıkartmayı yerine koyar: sırası gelince küçükten, düz açıdan eğikliğine yaylanır.
+    /// Dokununca sallanır (parıltılar hariç).
     func piece(at point: CGPoint, tilt: Double, order: Int, shown: Bool,
-               reduceMotion: Bool, float: CGSize) -> some View {
-        self
+               reduceMotion: Bool, float: CGSize, tappable: Bool = true) -> some View {
+        modifier(IntroPiece(point: point, tilt: tilt, order: order, shown: shown,
+                            reduceMotion: reduceMotion, float: float, tappable: tappable))
+    }
+}
+
+private struct IntroPiece: ViewModifier {
+    let point: CGPoint
+    let tilt: Double
+    let order: Int
+    let shown: Bool
+    let reduceMotion: Bool
+    let float: CGSize
+    let tappable: Bool
+    @State private var taps = 0
+
+    func body(content: Content) -> some View {
+        content
+            .keyframeAnimator(initialValue: Wiggle(), trigger: taps) { view, wiggle in
+                view.rotationEffect(.degrees(wiggle.angle)).scaleEffect(wiggle.scale)
+            } keyframes: { _ in
+                KeyframeTrack(\.angle) {
+                    SpringKeyframe(reduceMotion ? 0 : -9, duration: 0.1)
+                    SpringKeyframe(reduceMotion ? 0 : 7, duration: 0.12)
+                    SpringKeyframe(reduceMotion ? 0 : -4, duration: 0.12)
+                    SpringKeyframe(0, duration: 0.3, spring: .bouncy)
+                }
+                KeyframeTrack(\.scale) {
+                    SpringKeyframe(reduceMotion ? 1 : 1.12, duration: 0.14)
+                    SpringKeyframe(1, duration: 0.4, spring: .bouncy)
+                }
+            }
+            .contentShape(Rectangle())
+            .onTapGesture {
+                guard tappable, shown else { return }
+                taps += 1
+                MPHaptics.selection()
+                MPSound.play(.twinkle)
+            }
+            .allowsHitTesting(tappable)
             .scaleEffect(shown || reduceMotion ? 1 : 0.4)
             .rotationEffect(.degrees(shown || reduceMotion ? tilt : tilt - 18))
             .opacity(shown ? 1 : 0)
@@ -442,4 +697,9 @@ private extension View {
             .offset(float)
             .position(point)
     }
+}
+
+private struct Wiggle {
+    var angle: Double = 0
+    var scale: CGFloat = 1
 }
