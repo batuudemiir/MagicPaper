@@ -26,18 +26,9 @@ struct AccountSignInView: View {
             // Düz beyaz zemin, karşılamayla aynı: arayüz yüzeyinde gradient yok.
             MPColor.backgroundKid.ignoresSafeArea()
             ScrollView(showsIndicators: false) {
+                IntroSceneBand()
                 VStack(spacing: MPSpacing.xxl) {
                     VStack(spacing: MPSpacing.xl) {
-                        Image("Brand/appIconLight")
-                            .resizable().scaledToFit()
-                            .frame(width: 128, height: 128)
-                            .clipShape(RoundedRectangle(cornerRadius: MPRadius.hero, style: .continuous))
-                            .mpShadow(.card)
-                            .accessibilityHidden(true)
-                        Image("Brand/wordmarkLight")
-                            .resizable().scaledToFit()
-                            .frame(maxWidth: 200)
-                            .accessibilityLabel("MagicPaper")
                         VStack(spacing: MPSpacing.md) {
                             Text(LocalizedStringKey(AccountCopy.signInTitle))
                                 .mpText(.page)
@@ -50,7 +41,7 @@ struct AccountSignInView: View {
                         .multilineTextAlignment(.center)
                         .fixedSize(horizontal: false, vertical: true)
                     }
-                    .padding(.top, MPSpacing.xxxl)
+                    .padding(.top, MPSpacing.lg)
 
                     if wasOffline {
                         MPOfflineNotice(showsMascot: false)
@@ -124,6 +115,7 @@ struct AccountSignInView: View {
                 .padding(.horizontal, MPSpacing.xl)
                 .padding(.bottom, MPSpacing.xxl)
             }
+            .ignoresSafeArea(.container, edges: .top)
         }
         .fullScreenCover(item: $gateFor, onDismiss: {
             guard let provider = approvedProvider else { return }

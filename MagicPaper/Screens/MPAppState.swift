@@ -420,6 +420,19 @@ final class MPAppState: ObservableObject {
 // oluşturuluyor; toast'ı taşımak için küçük bir bayrak kullanılır.
 
 enum MPWelcome {
+    static let introSeenKey = "mp_intro_seen"
+    static let beginFirstStoryKey = "mp_beginFirstStory"
+
+    static func shouldShowIntro(onboardingDone: Bool, enabled: Bool, defaults: UserDefaults = .standard) -> Bool {
+        enabled && !onboardingDone && !defaults.bool(forKey: introSeenKey) && !defaults.bool(forKey: "mp_splash_seen")
+    }
+
+    static func consumeFirstStory(defaults: UserDefaults = .standard) -> Bool {
+        guard defaults.bool(forKey: beginFirstStoryKey) else { return false }
+        defaults.removeObject(forKey: beginFirstStoryKey)
+        return true
+    }
+
     static let pendingKey = "mp_pendingWelcomeName"
     /// İlk masal bitip okuyucu kapandı (Faz 8): "önce masal" sırasında girişin
     /// zamanı ve hatırlatma sorusunun anı.

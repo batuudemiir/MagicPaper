@@ -46,6 +46,7 @@ jobs:
           TEST_RUNNER_SNAPSHOT_TESTING_RECORD=all xcodebuild test \
             -project MagicPaper.xcodeproj \
             -scheme MagicPaper \
+            -derivedDataPath "$RUNNER_TEMP/onboarding-snapshots" \
             -destination "id=$DEVICE" \
             -only-testing:MagicPaperTests/DesignSystemSnapshotTests \
             CODE_SIGN_IDENTITY="" \
@@ -61,6 +62,7 @@ jobs:
           xcodebuild test \
             -project MagicPaper.xcodeproj \
             -scheme MagicPaper \
+            -derivedDataPath "$RUNNER_TEMP/onboarding-snapshots" \
             -destination "id=$DEVICE" \
             -only-testing:MagicPaperTests/DesignSystemSnapshotTests \
             CODE_SIGN_IDENTITY="" \
@@ -84,3 +86,18 @@ jobs:
           # ci_placeholders.sh izlenen dosyalara dokunabiliyor; onları sakla.
           git pull --rebase --autostash origin "${GITHUB_REF_NAME}"
           git push origin "HEAD:${GITHUB_REF_NAME}"
+
+      - name: Onboarding cihaz ekranları
+        if: github.ref_name == 'codex/acilis-karsilama'
+        run: |
+          python3 Scripts/ci_onboarding_capture.py \
+            "$RUNNER_TEMP/onboarding-snapshots/Build/Products/Debug-iphonesimulator/MagicPaper.app" \
+            "$RUNNER_TEMP/onboarding-device-screens"
+
+      - name: Onboarding cihaz ekranlarını arşivle
+        if: always() && github.ref_name == 'codex/acilis-karsilama'
+        uses: actions/upload-artifact@v4
+        with:
+          name: onboarding-cihaz-ekranlari
+          path: ${{ runner.temp }}/onboarding-device-screens
+          retention-days: 14

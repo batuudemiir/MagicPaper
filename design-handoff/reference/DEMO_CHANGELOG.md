@@ -1,3 +1,13 @@
+### 2026-12-12 · claude/project-thread-v8jcbn · İlk açılış: cesur, renkli tanıtım sayfaları
+
+- Batuhan PR #44'teki boyalı tam ekran sayfaları beğenmedi; referanslarındaki startup App Store diliyle yeniden yazıldı: dört sayfa tek renk zemin (mor, sarı, lila, gece moru), dev Baloo başlık, büyük Ragi kenardan taşar, beyaz çıkartmalar (çip, balon, adı değişen kitap kapağı, "15 dk" etiketi, beş arkadaş madalyonu, hilal, parıltılar).
+- Geçiş: zemin renkten renge döner, başlık yükselir, çıkartmalar sırayla eğikliğine yaylanır, aynı Ragi sayfadan sayfaya yürür ve poz değiştirir; parmakla kaydırma; ses ve titreşim; Reduce Motion'da yalnızca çapraz geçiş. Lamba sayfası artık kendiliğinden geçmez.
+- Karşılama ve giriş/onay bandı aynı dile geldi (mor bant, hilal; karşılamada Ragi ve adın yazdığı kapak). Karşılama selamı dev başlıkla.
+- Codex'in 14 boyalı görseli (~3,9 MB), katman yığını ve CoreMotion eğimi kaldırıldı; `animatedIntro` her yapılandırmada açık. Yeni token'lar: `MP.C.intro*`, `MP.F.introDisplay`, `MP.M.pop`, `MPButtonKind.onColor`. AGENTS.md'ye ilk açılış istisnası yazıldı.
+- NavigationFlowTests'te birden çok "Masalı aç" eşleşmesi `.firstMatch` ile düzeltildi.
+- Bilerek değişmedi: `storyBeforeAccount` kapalı, onay metni ve hukuk bağlantıları.
+- Test: Linux'ta derlenemedi; CI ve snapshot kaydı bekleniyor. Cihazda/simülatörde görülmedi.
+
 ### 2026-12-04 · main, commit yok · Story art r5: Yıldız
 
 - İki yeni referanslı guaj poz: uyanık tünekte dinlenme ve tek ayak dengesi. Altı kitapta kaynak sayfasına özgü 7 yeni kural, uyku kanıtı olmayan 3 eski uyku kuralı çıkarıldı; eski asset dosyaları/pinler korunuyor.
@@ -237,6 +247,41 @@ Bu dosya, MagicPaper Kids demo canvas'ının hafızası. Kaynak koddaki CLAUDE.m
 - Basılı kitap fiyatı belirlenmedi (ekranda "fiyat ve teslimat bir sonraki adımda" yazıyor).
 
 ## Değişiklik günlüğü
+
+### 2026-12-11 · codex/acilis-karsilama · Tekil tanıtım kontrolleri
+
+- Sayfalar kayarken Atla, ses düğmesi, noktalar ve Devam tek bir sabit katmanda durur. Komşu sayfaların başlığı erişilebilirlik ağacında gizli kalır.
+- Önceki koşuda 21 birim testi ve Atla UI testi geçti. İlk masal UI testi birden fazla Atla öğesi buldu. Ortak kontrol katmanı bu hatayı giderir; CI yeniden çalışır.
+- `IntroFlowView.swift` değişti. Tasarım denetimi ve Swift sözdizimi kontrolü geçti.
+
+
+### 2026-12-11 · codex/acilis-karsilama · Görselli ve sesli ilk açılış
+
+- Onboarding kataloğuna 14 ImageGen görseli eklendi. Katmanlar hizalandı. Paket 3.873.933 bayt. İstemler görsel paket belgesinde.
+- Tanıtım kenardan kenara çiziliyor. Yatay sayfalama, derinlik katmanları, lamba geçişi, eğim ve Hareketi Azalt davranışı eklendi. Release tanıtımı 12 katmanın tümünü gerektirir.
+- Sıcak karşılama, canlı kitap kapağı, sentezlenen açılış sesleri ve Ayarlar’daki Onboarding dene eylemi eklendi. Deneme, ilk açılış ve profil durumuna yazmaz. Önce masal varsayılanı kapalı.
+- Snapshot karşılaması sabit saatle çizilir. iPhone 17 Pro ve SE (3. nesil) ekranları CI artefaktına yazılır. Yerel CoreSimulator örneklemesinde boş karede kalan uygulama henüz dyld aşamasındaydı.
+- Katalog ölçüleri, alfa, dosya sınırları ve tasarım kuralları doğrulandı. Xcode Simulator hedefi derlendi. XCTest, ekran görüntüsü ve CI snapshot doğrulaması bu dalda sürüyor.
+- Etkilenen alanlar `Screens/Intro`, `OnboardingView`, `SettingsView`, `DesignSystem/Sounds`, yerelleştirme ve ilk açılış testleri.
+
+
+### 2026-12-11 · codex/acilis-karsilama · Açılış incelemesi düzeltmeleri
+
+- Karşılama sahnesinde Ragi sağ alta taşındı. Karşılama, giriş ve onay bantlarının kaydırma alanı üst güvenli alana uzatıldı.
+- VoiceOver açıkken lamba sayfası kullanıcı eylemini bekler. Başlayalım düğmeleri ortak yerelleştirme anahtarını kullanır. Önce masal varsayılanı kapalı.
+- Son derlemede iPhone 17 Pro karşılama ekranında Ragi’nin durum simgelerinin altında kaldığı doğrulandı. Bandın yüksekliği üst güvenli alanı hesaba katar.
+- iPhone 17 Pro simülatöründe sekiz birim testi ve iki onboarding UI testi geçti. Tasarım kuralları ve SwiftUI tip denetimi geçti. Sahne çizimlerinin durum çubuğuyla birleşimi final görselleriyle kontrol edilecek.
+- Etkilenen dosyalar `IntroFlowView.swift`, `IntroLayerStack.swift`, `IntroCopy.swift`, `OnboardingView.swift`, `AccountSignInView.swift` ve `ParentConsentView.swift`.
+
+
+### 2026-12-11 · codex/acilis-karsilama · İlk açılış ve karşılama
+
+- Yazısız iOS açılışının ardından yeni kurulumda lamba, kahraman, anlatıcı, orman ve karşılama görünür. Daha önce splash'i görmüş veya onboarding'i tamamlamış kurulumlar tanıtımı atlar.
+- Çizimler için katalog adları ve yer tutucular eklendi. Karşılama, giriş ve onay aynı sahne bandı bileşenini kullanır. Tanıtım Türkçe ve İngilizce çalışır.
+- Önce masal bayrağının varsayılanı kapalı. Bayrak açıkken form mevcut kısa masal akışını açar. Neleri sever adımı, onay içeriği ve hukuk bağlantıları korundu.
+- Tasarım kuralı denetimi, plist doğrulaması ve 11 bağımsız yönlendirme kontrolü geçti. Xcode iOS Simulator uygulama ve test ürünlerini derledi. CoreSimulator kurulum servisindeki zaman aşımı nedeniyle XCTest sonuçları, cihaz ekran görüntüleri ve karşılaştırmalı açılış ölçümü doğrulanamadı. Snapshot referansları CI kaydı bekliyor.
+- Etkilenen alanlar `MagicPaper/Screens/Intro`, `MagicPaperApp`, `OnboardingView`, hesap ve onay ekranları, `MPWelcome`, yerelleştirme, açılış plist'leri ve ilk açılış testleri.
+
 
 ### 2026-12-11 · claude/p1-bitir · Paylaşım varsayılanı açık, Masal ailem "Kim gelsin?"te
 

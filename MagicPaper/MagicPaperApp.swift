@@ -109,16 +109,6 @@ struct MagicPaperApp: App {
   @UIApplicationDelegateAdaptor(AppDelegate.self) var delegate
   @ObservedObject private var profileManager = ProfileManager.shared
   @AppStorage(MPAppLanguage.preferenceKey) private var appLanguagePreference = "system"
-  /// Sabit bekleme yalnızca ilk açılışta: Ragi selam verir. Sonra doğrudan uygulama.
-  /// Ekran görüntüsü turunda (DEBUG, `-mpDemo`) açılış ekranı atlanır: Pro Max simülatöründe
-  /// ilk açılışta 10 sn'de kapanmadı (21 Kasım 2026). Release davranışı aynı.
-  @State private var showSplash: Bool = {
-    #if DEBUG
-    if UserDefaults.standard.bool(forKey: "mpDemo") { return false }
-    #endif
-    return !UserDefaults.standard.bool(forKey: SplashScreenView.seenKey)
-  }()
-
   private var interfaceLocale: Locale {
     #if DEBUG
     if ProcessInfo.processInfo.arguments.contains("-MP_EnglishInterface") {
@@ -139,21 +129,22 @@ struct MagicPaperApp: App {
           MPDesignSystemCatalogView()
         } else if MPDebugLaunch.ragiStudio {
           RagiStudioView()
-        } else if showSplash {
-          SplashScreenView(isActive: $showSplash)
+        } else if let preview = MPDebugLaunch.onboardingPreview {
+          switch preview {
+          case .signIn: AccountSignInView()
+          case .consent: ParentConsentView()
+          }
+        } else if let page = MPDebugLaunch.introPage {
+          IntroFlowView(start: page, preview: true, reduceMotionOverride: MPDebugLaunch.introReduceMotion) {
+            OnboardingView(isOnboardingComplete: $profileManager.hasCompletedOnboarding)
+          }
         } else {
           MainContentView()
             .environmentObject(profileManager)
         }
         #else
-        if showSplash {
-          // Splash screen
-          SplashScreenView(isActive: $showSplash)
-        } else {
-          // Main app content
-          MainContentView()
-            .environmentObject(profileManager)
-        }
+        MainContentView()
+          .environmentObject(profileManager)
         #endif
       }
       .environment(\.locale, interfaceLocale)
@@ -209,7 +200,7 @@ struct MainContentView: View {
         Group {
             switch gate {
             case .intro:
-                OnboardingView(isOnboardingComplete: $profileManager.hasCompletedOnboarding)
+                FirstRunWelcomeView(isOnboardingComplete: $profileManager.hasCompletedOnboarding)
             case .signIn:
                 AccountSignInView()
             case .consent:
@@ -234,41 +225,6 @@ struct MainContentView: View {
             #endif
             // Çocuğun adı loglanmaz (CLAUDE.md §10); yalnızca seçili profil var mı.
             logger.debug("Aktif profil seçili: \(profileManager.currentProfile != nil, privacy: .public)")
-        }
-    }
-}
-
-// MARK: - Splash Screen View
-
-/// Açılış ekranı (01 · Marka): yazı markası ve kitaptaki Ragi, karşılamayla
-/// aynı düz beyaz zeminde.
-struct SplashScreenView: View {
-    static let seenKey = "mp_splash_seen"
-    @Binding var isActive: Bool
-    @State private var appeared = false
-
-    var body: some View {
-        ZStack {
-            // Düz beyaz zemin, karşılamayla aynı: arayüz yüzeyinde gradient yok.
-            MPColor.backgroundKid.ignoresSafeArea()
-            VStack(spacing: MPSpacing.xxl) {
-                Image("Brand/wordmarkLight")
-                    .resizable().scaledToFit()
-                    .frame(maxWidth: 240)
-                    .accessibilityLabel("MagicPaper")
-                MascotImage(mascot: .waving, width: 200)
-                    .accessibilityHidden(true)
-            }
-            .opacity(appeared ? 1 : 0)
-            .scaleEffect(appeared ? 1 : 0.94)
-        }
-        .onAppear {
-            withAnimation(MP.M.spring) { appeared = true }
-            UserDefaults.standard.set(true, forKey: Self.seenKey)
-            MPSound.play(.ragi)
-            DispatchQueue.main.asyncAfter(deadline: .now() + 1.6) {
-                withAnimation(MP.M.base) { isActive = false }
-            }
         }
     }
 }

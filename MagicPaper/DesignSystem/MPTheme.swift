@@ -316,6 +316,20 @@ enum MP {
         /// Görseli henüz gelmemiş bir sanat setinin gece zemini.
         static let surfaceNight   = Palette.gece700
 
+        /// İlk açılışın düz, doygun sayfa zeminleri (karar: 12 Aralık 2026, Batuhan:
+        /// App Store'daki startup uygulamaları gibi cesur renk, dev yazı, büyük Ragi).
+        /// Degrade yok; her sayfa tek renk, sayfa değişince renk renge döner.
+        /// Yazı: mor ve gece zeminde beyaz (≥ 6:1), sarı ve lila zeminde mürekkep (≥ 9:1).
+        static let introPurple = Palette.mor500
+        static let introYellow = Palette.hardal300
+        static let introLilac  = Palette.mor100
+        static let introNight  = Palette.mor900
+        static let introInk    = Palette.murekkep900
+        static let introPaper  = Palette.kagit0
+        /// Ay ve yıldız çıkartmaları.
+        static let introMoon   = Palette.hardal200
+        static let introStar   = Palette.hardal300
+
         /// Avatar madalyonunun renk kümesi.
         ///
         /// Sıra ve uzunluk sabittir: seçilen renk `UserDefaults`'ta *indeks*
@@ -575,6 +589,12 @@ enum MP {
         static func displaySM() -> Font { .custom(display, size: 21).weight(.semibold) }
         /// StatCard / PlanCard fiyatı gibi ağır (800) display kullanımları
         static func displayHeavy(_ size: CGFloat) -> Font { .custom(display, size: size).weight(.heavy) }
+        /// İlk açılışın dev başlığı ("Kahramanı o."; karar: 12 Aralık 2026, Batuhan).
+        /// Ölçeğin dışında tek rol; yalnızca `IntroFlowView` ve karşılama bandında.
+        /// Dynamic Type'la büyür, ekran onu `accessibility1`'de durdurur.
+        static func introDisplay(_ compact: Bool = false) -> Font {
+            .custom(display, size: compact ? 44 : 54, relativeTo: .largeTitle).weight(.heavy)
+        }
 
         // Body — Nunito
         static func bodyLG(_ w: Font.Weight = .regular) -> Font { .custom(body, size: 17).weight(w) }
@@ -733,6 +753,9 @@ enum MP {
         static let slow    = Animation.timingCurve(0.2, 0.8, 0.3, 1, duration: 0.42)
         static let page    = Animation.timingCurve(0.2, 0.8, 0.3, 1, duration: 0.52)
         static let spring  = Animation.spring(response: 0.32, dampingFraction: 0.62)
+        /// İlk açılışta çıkartmaların ve Ragi'nin sahneye yaylanarak girişi: biraz
+        /// taşar, yerine oturur. Yalnızca `IntroFlowView`; Reduce Motion'da çapraz geçiş.
+        static let pop     = Animation.spring(response: 0.5, dampingFraction: 0.64)
         /// Ortam hareketi: ana sayfa bulutlarının birkaç noktalık gidip gelişi.
         /// Bir tepki değil, bir dekor; yalnızca Reduce Motion kapalıyken başlar.
         static let ambient = Animation.easeInOut(duration: 14).repeatForever(autoreverses: true)

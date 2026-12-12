@@ -1,6 +1,259 @@
 {
   "sourceLanguage": "tr",
   "strings": {
+    "Kahramanımızın adı ne?": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What’s our hero’s name?"
+          }
+        }
+      }
+    },
+    "Günaydın, hoş geldin.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Good morning. Welcome."
+          }
+        }
+      }
+    },
+    "Merhaba, hoş geldin.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hello. Welcome."
+          }
+        }
+      }
+    },
+    "İyi akşamlar, hoş geldin.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Good evening. Welcome."
+          }
+        }
+      }
+    },
+    "İyi geceler, hoş geldin.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Good night. Welcome."
+          }
+        }
+      }
+    },
+    "Hoş geldin.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Welcome."
+          }
+        }
+      }
+    },
+    "Adıyla, sevdikleriyle, kendi masalında.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Their name, their favorite things, their very own story."
+          }
+        }
+      }
+    },
+    "Işığı kıs, yanına uzan. Bu akşamın on beş dakikası ikinizin.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dim the light and snuggle up. These fifteen minutes are yours together."
+          }
+        }
+      }
+    },
+    "Fısıldayan Orman sizi bekliyor.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The Whispering Forest is waiting for you."
+          }
+        }
+      }
+    },
+    "Beş küçük arkadaş, her akşam yeni bir patika.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Five little friends and a new trail every evening."
+          }
+        }
+      }
+    },
+    "%@'in masalı": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@’s story"
+          }
+        }
+      }
+    },
+    "Sesler açık": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sounds on"
+          }
+        }
+      }
+    },
+    "Sesler kapalı": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sounds off"
+          }
+        }
+      }
+    },
+    "Onboarding dene": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Try onboarding"
+          }
+        }
+      }
+    },
+    "Bir varmış, bir yokmuş…": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Once upon a time…"
+          }
+        }
+      }
+    },
+    "Kahramanı o.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "They’re the hero."
+          }
+        }
+      }
+    },
+    "Her masal çocuğunun adıyla yazılır ve kitaplığında kalır.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Every story is written with your child’s name and kept in their library."
+          }
+        }
+      }
+    },
+    "Anlatıcısı sen.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You’re the storyteller."
+          }
+        }
+      }
+    },
+    "Bu akşamın on beş dakikası ikinizin. Reklam yok, satın alma çocuğa kapalı.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fifteen minutes together tonight. No ads, and purchases are off-limits to children."
+          }
+        }
+      }
+    },
+    "Fısıldayan Orman'da beş arkadaş bekliyor.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Five friends are waiting in the Whispering Forest."
+          }
+        }
+      }
+    },
+    "Her masalda biri çocuğuna yol arkadaşı olur.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In each story, one of them joins your child on the journey."
+          }
+        }
+      }
+    },
+    "Adını yaz, ilk masalı birlikte okuyalım.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enter their name and read your first story together."
+          }
+        }
+      }
+    },
+    "Atla": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skip"
+          }
+        }
+      }
+    },
     "Yeniden giriş doğrulanamadı. Tekrar deneyebilirsin.": {
       "localizations": {
         "en": {
@@ -5737,6 +5990,94 @@
           "stringUnit": {
             "state": "translated",
             "value": "Good night, %@."
+          }
+        }
+      }
+    },
+    "Hoş geldin. Burası her akşam yeni bir masalın açıldığı yer.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Welcome. This is where a new story opens every evening."
+          }
+        }
+      }
+    },
+    "Uyku öncesi masallar": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bedtime stories"
+          }
+        }
+      }
+    },
+    "Adıyla": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "By name"
+          }
+        }
+      }
+    },
+    "Sevdikleriyle": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "With the things they love"
+          }
+        }
+      }
+    },
+    "Sen oku, o dinlesin": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You read, they listen"
+          }
+        }
+      }
+    },
+    "Bu akşam ne okuyalım?": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What shall we read tonight?"
+          }
+        }
+      }
+    },
+    "15 dk": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "15 min"
+          }
+        }
+      }
+    },
+    "Sayfa %lld / %lld": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Page %lld of %lld"
           }
         }
       }
