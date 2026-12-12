@@ -10,13 +10,9 @@ import UIKit
 /// "İyi geceler" okuyucuyu kapatır, `magicpaper://sleep` bu akşamın
 /// masalına düşer.
 enum MPFeatures {
-    @MainActor static var animatedIntro: Bool {
-        #if DEBUG
-        true
-        #else
-        IntroArt.hasAll { UIImage(named: $0) != nil }
-        #endif
-    }
+    /// Renkli tanıtım sayfaları (12 Aralık 2026): kodla çizildiği için görsel
+    /// beklemez, her yapılandırmada açık.
+    static let animatedIntro = true
 
     /// Faz 11 (11 Kasım 2026, `docs/VIZYON_PLANI.md`): uyku kapısı açıldı.
     /// 26 Kasım 2026 (Batuhan): yeniden kapalı. Uyku modu masalı cihazın

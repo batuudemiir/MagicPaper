@@ -8,7 +8,9 @@ import SwiftUI
 /// Roller: `docs/MARKA.md`. `outline` yalnızca giriş sağlayıcısı içindir.
 /// `onArt`: renkli ya da resimli zemin üstünde yazı düğmesi (`ghost`'un açık yazılısı,
 /// `MP.C.textOnArt`; 23 Kasım 2026, masal sonu).
-enum MPButtonKind { case primary, secondary, outline, ghost, danger, onArt }
+/// `onColor`: ilk açılışın renkli sayfalarında beyaz yüzlü, mürekkep yazılı birincil düğme
+/// (12 Aralık 2026); mor zeminde mor düğme kaybolur.
+enum MPButtonKind { case primary, secondary, outline, ghost, danger, onArt, onColor }
 /// `hero`: çocuk ekranının tek birincil düğmesi, 64 pt (Faz 7).
 enum MPButtonSize { case regular, small, auth, hero }
 
@@ -43,7 +45,7 @@ struct MPButton: View {
             .frame(maxWidth: fullWidth ? .infinity : nil)
             // Küçük düğme satır içinde durur (seri bölümü "Oku"): 220 pt'lik taban
             // onu sıkıştırıp etiketi harf harf alt alta kırıyordu.
-            .frame(minWidth: kind == .primary && !fullWidth && size != .small ? 220 : nil)
+            .frame(minWidth: (kind == .primary || kind == .onColor) && !fullWidth && size != .small ? 220 : nil)
             .background(background)
             .overlay(border)
             .clipShape(Capsule())
@@ -51,9 +53,18 @@ struct MPButton: View {
             .padding(.vertical, size == .small ? (MP.S.tapMin - MPSize.buttonHeightSmall) / 2 : 0)
             .contentShape(Rectangle())
         }
-        .buttonStyle(MPPressStyle(kind == .primary && isEnabled ? .onEdge(MPColor.brandNight) : .sink))
+        .buttonStyle(MPPressStyle(pressFeel))
         .disabled(isLoading)
         .accessibilityLabel(LocalizedStringKey(title))
+    }
+
+    private var pressFeel: MPPressStyle.Feel {
+        guard isEnabled else { return .sink }
+        switch kind {
+        case .primary: return .onEdge(MPColor.brandNight)
+        case .onColor: return .onEdge(MP.C.edgeOnColor)
+        default: return .sink
+        }
     }
 
     @ViewBuilder private var label: some View {
@@ -71,7 +82,7 @@ struct MPButton: View {
         case .hero: MPSize.minTouchHero
         case .regular:
             switch kind {
-            case .primary: MPSize.buttonHeight
+            case .primary, .onColor: MPSize.buttonHeight
             case .ghost, .onArt: MP.S.tapMin
             case .secondary, .outline, .danger: MPSize.buttonHeightSecondary
             }
@@ -85,6 +96,7 @@ struct MPButton: View {
         // İkincil düğme lavanta zeminde mor yazı (karar: 22 Ekim 2026, A).
         case .secondary, .outline, .ghost: MPColor.actionPrimary
         case .onArt: MP.C.textOnArt
+        case .onColor: MP.C.introInk
         }
     }
 
@@ -97,6 +109,7 @@ struct MPButton: View {
         case .danger: MPColor.statusDanger
         case .outline: MPColor.backgroundSurface
         case .secondary: MPColor.actionSoft
+        case .onColor: MP.C.introPaper
         }
     }
 

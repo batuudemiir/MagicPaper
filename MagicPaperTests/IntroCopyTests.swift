@@ -24,12 +24,16 @@ final class IntroCopyTests: XCTestCase {
         }
     }
 
-    func testReleaseArtRequirementRejectsAnyMissingLayer() throws {
-        XCTAssertEqual(IntroArt.required.count, 12)
-        XCTAssertTrue(IntroArt.hasAll { _ in true })
-        for missing in IntroArt.required {
-            XCTAssertFalse(IntroArt.hasAll { $0 != missing })
+    func testStoryPagesHaveOneRagiAtMostAndNoneWithTheFive() {
+        XCTAssertNil(IntroPage.forest.ragi)
+        XCTAssertEqual(IntroPage.story.count, 4)
+        let chips = IntroPage.allCases.flatMap(IntroCopy.chips).map(\.text)
+        let copy = (chips + [IntroCopy.heroBubble]).joined(separator: " ").lowercased(with: Locale(identifier: "tr"))
+        for term in ["yapay zeka", "anında", "böğürtlen", "tarçın", "kestane", "simit", "yıldız"] {
+            XCTAssertFalse(copy.contains(term))
         }
+        XCTAssertNotNil(UIImage(named: "Covers/cover-world-orman"))
+        XCTAssertFalse(IntroCopy.sampleNames.isEmpty)
     }
 
     func testIntroAudioFilesAndGate() {

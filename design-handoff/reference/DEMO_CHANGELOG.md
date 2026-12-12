@@ -1,3 +1,13 @@
+### 2026-12-12 · claude/project-thread-v8jcbn · İlk açılış: cesur, renkli tanıtım sayfaları
+
+- Batuhan PR #44'teki boyalı tam ekran sayfaları beğenmedi; referanslarındaki startup App Store diliyle yeniden yazıldı: dört sayfa tek renk zemin (mor, sarı, lila, gece moru), dev Baloo başlık, büyük Ragi kenardan taşar, beyaz çıkartmalar (çip, balon, adı değişen kitap kapağı, "15 dk" etiketi, beş arkadaş madalyonu, hilal, parıltılar).
+- Geçiş: zemin renkten renge döner, başlık yükselir, çıkartmalar sırayla eğikliğine yaylanır, aynı Ragi sayfadan sayfaya yürür ve poz değiştirir; parmakla kaydırma; ses ve titreşim; Reduce Motion'da yalnızca çapraz geçiş. Lamba sayfası artık kendiliğinden geçmez.
+- Karşılama ve giriş/onay bandı aynı dile geldi (mor bant, hilal; karşılamada Ragi ve adın yazdığı kapak). Karşılama selamı dev başlıkla.
+- Codex'in 14 boyalı görseli (~3,9 MB), katman yığını ve CoreMotion eğimi kaldırıldı; `animatedIntro` her yapılandırmada açık. Yeni token'lar: `MP.C.intro*`, `MP.F.introDisplay`, `MP.M.pop`, `MPButtonKind.onColor`. AGENTS.md'ye ilk açılış istisnası yazıldı.
+- NavigationFlowTests'te birden çok "Masalı aç" eşleşmesi `.firstMatch` ile düzeltildi.
+- Bilerek değişmedi: `storyBeforeAccount` kapalı, onay metni ve hukuk bağlantıları.
+- Test: Linux'ta derlenemedi; CI ve snapshot kaydı bekleniyor. Cihazda/simülatörde görülmedi.
+
 ### 2026-12-04 · main, commit yok · Story art r5: Yıldız
 
 - İki yeni referanslı guaj poz: uyanık tünekte dinlenme ve tek ayak dengesi. Altı kitapta kaynak sayfasına özgü 7 yeni kural, uyku kanıtı olmayan 3 eski uyku kuralı çıkarıldı; eski asset dosyaları/pinler korunuyor.

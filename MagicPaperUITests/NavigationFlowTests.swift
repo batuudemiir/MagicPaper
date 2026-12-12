@@ -114,7 +114,7 @@ final class NavigationFlowTests: XCTestCase {
         surprise.tap()
         XCTAssertFalse(app.buttons["Masalı yaz"].exists)
         Self.chooseModeAndTopic(app)
-        let skip = app.buttons["Masalı aç"]
+        let skip = app.buttons["Masalı aç"].firstMatch
         XCTAssertTrue(skip.waitForExistence(timeout: 20))
         skip.tap()
         // "Masalı aç" yazılırken de görünür; yazım bitince kapak ekranı "Masalı oku" ile açar.
@@ -131,7 +131,7 @@ final class NavigationFlowTests: XCTestCase {
         XCTAssertTrue(surprise.exists)
         surprise.tap()
         Self.chooseModeAndTopic(app)
-        let skip = app.buttons["Masalı aç"]
+        let skip = app.buttons["Masalı aç"].firstMatch
         XCTAssertTrue(skip.waitForExistence(timeout: 20))
         skip.tap()
         // "Masalı aç" yazılırken de görünür; yazım bitince kapak ekranı "Masalı oku" ile açar.

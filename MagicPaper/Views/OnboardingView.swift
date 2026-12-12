@@ -62,12 +62,14 @@ struct OnboardingView: View {
 
     private func welcomeScroll(topInset: CGFloat) -> some View {
         ScrollView(showsIndicators: false) {
-            IntroSceneBand(welcome: true, height: (typeSize.isAccessibilitySize ? 130 : 220) + topInset,
+            IntroSceneBand(welcome: true, height: (typeSize.isAccessibilitySize ? 150 : 260) + topInset,
                            coverTitle: storyFirst ? coverTitle : nil, coverLit: coverLit)
             VStack(spacing: MPSpacing.xl) {
                 VStack(spacing: MPSpacing.md) {
                     Text(LocalizedStringKey(greeting))
-                        .mpText(.cover).foregroundStyle(MPColor.textPrimary)
+                        .font(MP.F.introDisplay(true))
+                        .dynamicTypeSize(...DynamicTypeSize.accessibility1)
+                        .foregroundStyle(MPColor.textPrimary)
                         .accessibilityAddTraits(.isHeader)
                         .accessibilityIdentifier("onboarding.heading")
                         .accessibilityFocused($headingFocused)

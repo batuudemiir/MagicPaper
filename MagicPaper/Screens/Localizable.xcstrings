@@ -5993,6 +5993,94 @@
           }
         }
       }
+    },
+    "Hoş geldin. Burası her akşam yeni bir masalın açıldığı yer.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Welcome. This is where a new story opens every evening."
+          }
+        }
+      }
+    },
+    "Uyku öncesi masallar": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bedtime stories"
+          }
+        }
+      }
+    },
+    "Adıyla": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "By name"
+          }
+        }
+      }
+    },
+    "Sevdikleriyle": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "With the things they love"
+          }
+        }
+      }
+    },
+    "Sen oku, o dinlesin": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You read, they listen"
+          }
+        }
+      }
+    },
+    "Bu akşam ne okuyalım?": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What shall we read tonight?"
+          }
+        }
+      }
+    },
+    "15 dk": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "15 min"
+          }
+        }
+      }
+    },
+    "Sayfa %lld / %lld": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Page %lld of %lld"
+          }
+        }
+      }
     }
   },
   "version": "1.0"

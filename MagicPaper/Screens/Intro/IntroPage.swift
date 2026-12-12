@@ -1,42 +1,42 @@
 import SwiftUI
 
+/// İlk açılışın sayfaları. `welcome` karşılama formudur (`OnboardingView`), diğer dördü
+/// renkli tanıtım sayfaları (karar: 12 Aralık 2026, Batuhan: cesur renk, dev yazı, büyük Ragi).
 enum IntroPage: Int, CaseIterable, Identifiable {
     case lamp, hero, narrator, forest, welcome
 
     var id: Int { rawValue }
 
-    var symbol: String {
+    /// Tanıtım sayfaları (ilerleme çizgileri bunları sayar).
+    static let story: [IntroPage] = [.lamp, .hero, .narrator, .forest]
+
+    /// Sayfanın düz zemini. Sayfa değişince renk renge döner.
+    var background: Color {
         switch self {
-        case .lamp: "lamp.desk"
-        case .hero, .welcome: "book"
-        case .narrator: "person.2"
-        case .forest: "leaf"
+        case .lamp: MP.C.introPurple
+        case .hero: MP.C.introYellow
+        case .narrator: MP.C.introLilac
+        case .forest: MP.C.introNight
+        case .welcome: MPColor.backgroundKid
         }
     }
 
-    struct Layer {
-        static let backgroundSpeed: CGFloat = 0.3
-        let name: String
-        let speed: CGFloat
-        var glows = false
+    /// Zemin üstündeki yazı ve çizgi rengi.
+    var ink: Color {
+        switch self {
+        case .lamp, .forest: MP.C.introPaper
+        case .hero, .narrator: MP.C.introInk
+        case .welcome: MPColor.textPrimary
+        }
     }
 
-    var layers: [Layer] {
+    /// Ragi'nin bu sayfadaki pozu; `nil` sahnede yok (lamba ve beşli sayfası).
+    /// Beşli ile Ragi aynı karede durmaz (AGENTS.md, Ragi kuralı).
+    var ragi: Mascot? {
         switch self {
-        case .lamp: [.init(name: "intro_lamp_bg", speed: Layer.backgroundSpeed), .init(name: "intro_lamp_glow", speed: 0.9, glows: true)]
-        case .hero: [
-            .init(name: "intro_hero_bg", speed: Layer.backgroundSpeed), .init(name: "intro_hero_book", speed: 0.6),
-            .init(name: "intro_hero_child", speed: 1.0)
-        ]
-        case .narrator: [
-            .init(name: "intro_narrator_bg", speed: Layer.backgroundSpeed), .init(name: "intro_narrator_people", speed: 1.0),
-            .init(name: "intro_narrator_glow", speed: 0.9, glows: true)
-        ]
-        case .forest: [
-            .init(name: "intro_forest_bg", speed: Layer.backgroundSpeed), .init(name: "intro_forest_mid", speed: 0.6),
-            .init(name: "intro_forest_friends", speed: 1.0), .init(name: "intro_forest_fg", speed: 1.3)
-        ]
-        case .welcome: []
+        case .hero: .waving
+        case .narrator: .reading
+        case .lamp, .forest, .welcome: nil
         }
     }
 }
