@@ -1,0 +1,362 @@
+{
+  "work_id": "w_window_seat_mandoyi",
+  "analysis_version": "1",
+  "edition_id": "e_bookdash_the_window_seat",
+  "status": "complete",
+  "analyst": "book-research",
+  "analyzed_at": "2026-12-15T02:10:09Z",
+  "completeness": "full",
+  "summary_paraphrase": "Two sisters take the long train to Joburg with their mother every December, and both want the window seat. They try a race and then a hand game, which only leave them even, so their mother says they will share it half and half. On board every window seat is already taken, and the sisters sit glumly in the aisle. When the woman at the window drops her bag, they pick it up for her, and she thanks them by giving them her seat. Each gets her half: one sees the tunnel, the other the sunny country after it, and they fall asleep together, looking forward to telling their grandfather.",
+  "beats": [
+    {
+      "beat": "SETUP",
+      "start_page": 1,
+      "end_page": 1,
+      "intensity": 2,
+      "function": "yearly train ritual and the sisters' favourite part"
+    },
+    {
+      "beat": "PROBLEM",
+      "start_page": 2,
+      "end_page": 2,
+      "intensity": 3,
+      "function": "both claim the window seat"
+    },
+    {
+      "beat": "FIRST_ATTEMPT",
+      "start_page": 3,
+      "end_page": 4,
+      "intensity": 3,
+      "function": "two contests (race, hand game) end level"
+    },
+    {
+      "beat": "TURN",
+      "start_page": 5,
+      "end_page": 5,
+      "intensity": 2,
+      "function": "Mom imposes half-and-half sharing"
+    },
+    {
+      "beat": "COMPLICATION",
+      "start_page": 6,
+      "end_page": 7,
+      "intensity": 3,
+      "function": "every window seat is taken; rivals become allies in disappointment"
+    },
+    {
+      "beat": "CLIMAX",
+      "start_page": 8,
+      "end_page": 8,
+      "intensity": 3,
+      "function": "the sisters help the lady with her dropped bag"
+    },
+    {
+      "beat": "SOLUTION",
+      "start_page": 9,
+      "end_page": 9,
+      "intensity": 4,
+      "function": "the lady gives them her window seat"
+    },
+    {
+      "beat": "EMOTIONAL_PAYOFF",
+      "start_page": 10,
+      "end_page": 11,
+      "intensity": 4,
+      "function": "each sister gets her half: tunnel, then the sunny view"
+    },
+    {
+      "beat": "ENDING",
+      "start_page": 12,
+      "end_page": 12,
+      "intensity": 1,
+      "function": "they fall asleep together on the way to Joburg"
+    }
+  ],
+  "beat_positions": {
+    "SETUP": 0.0,
+    "PROBLEM": 0.091,
+    "FIRST_ATTEMPT": 0.182,
+    "TURN": 0.364,
+    "COMPLICATION": 0.455,
+    "CLIMAX": 0.636,
+    "SOLUTION": 0.727,
+    "EMOTIONAL_PAYOFF": 0.818,
+    "ENDING": 1.0
+  },
+  "characters": [
+    {
+      "id": "gugu",
+      "name": "Gugu",
+      "role": "protagonist",
+      "age": "about 6-7 (picture, older sister)",
+      "personality": "quick to protest, playful",
+      "desire": "the window seat, because it is her turn",
+      "fear": null,
+      "goal": "see the view",
+      "problem": "her sister claims the seat first",
+      "strengths": "proposes a contest; helps the lady",
+      "weakness": "shouts",
+      "change": "from rival to sharing partner",
+      "relation_to_protagonist": "co-protagonist",
+      "humor_source": "faces at the window, tongue out",
+      "tension_source": "seat rivalry"
+    },
+    {
+      "id": "cici",
+      "name": "Cici",
+      "role": "protagonist",
+      "age": "about 4-5 (picture, younger sister)",
+      "personality": "determined",
+      "desire": "the window seat again",
+      "fear": null,
+      "goal": "see the view",
+      "problem": "her sister protests",
+      "strengths": "helps the lady",
+      "weakness": "claims what she had last year",
+      "change": "from claimant to sharer",
+      "relation_to_protagonist": "co-protagonist (sister)",
+      "humor_source": "smug smirk; asleep with drool",
+      "tension_source": "seat rivalry"
+    },
+    {
+      "id": "mom",
+      "name": "Mom",
+      "role": "family_member",
+      "desire": "a fair, calm trip",
+      "change": "none",
+      "relation_to_protagonist": "mother",
+      "humor_source": null,
+      "tension_source": null
+    },
+    {
+      "id": "lady",
+      "name": "the lady in the window seat",
+      "role": "helper",
+      "desire": "her bag back",
+      "change": "none",
+      "relation_to_protagonist": "stranger who rewards kindness",
+      "humor_source": null,
+      "tension_source": null
+    }
+  ],
+  "protagonist_agency": 3,
+  "emotional_curve": [
+    2,
+    3,
+    3,
+    3,
+    2,
+    3,
+    2,
+    3,
+    4,
+    4,
+    4,
+    1
+  ],
+  "humor_notes": "Light and mostly in the pictures: Gugu's stuck-out tongue at the ruling, her squashed face at the window, Cici's smirk and her drool when asleep. The text is matter-of-fact. (INFERRED)",
+  "repetition": [
+    {
+      "type": "structure",
+      "description": "two contest pages in a row, each named by a one-word call and ending with a winner",
+      "pages": [
+        3,
+        4
+      ],
+      "functions": [
+        "anticipation",
+        "rhythm"
+      ],
+      "effective": true,
+      "why": "the second contest reverses the first, which shows the rivalry cannot be won and sets up the adult ruling"
+    },
+    {
+      "type": "callback",
+      "description": "the cover image (the lady between the two glum sisters at the window) returns inside on page 7",
+      "pages": [
+        7
+      ],
+      "functions": [
+        "memory"
+      ],
+      "effective": true,
+      "why": "the reader meets the cover moment at the low point and learns what it meant"
+    },
+    {
+      "type": "phrase",
+      "description": "the phrase \"window seat\" recurs from the claim to the gift and the final turn-taking",
+      "pages": [
+        2,
+        6,
+        8,
+        9,
+        11
+      ],
+      "functions": [
+        "memory"
+      ],
+      "effective": true,
+      "why": "keeps the single goal in view on every stage"
+    }
+  ],
+  "visual_storytelling": {
+    "available": true,
+    "notes": [
+      "Which sister is which (Gugu older with glasses, Cici small with bows) is only in the pictures. (OBSERVED)",
+      "The window view after the tunnel (hills, water, zebras) is only in the picture; the text says only 'Look!'. (OBSERVED)",
+      "The tunnel spread uses a black right edge so the turn of the page is the exit into light. (OBSERVED)",
+      "The final sleeping picture shows the sisters leaning on each other, the reconciliation the text never states. (OBSERVED)",
+      "The closing vignette (skipped as non-story) repeats the sisters' sulky pose from the ruling page. (OBSERVED)"
+    ]
+  },
+  "strengths": [
+    "a single concrete goal (the window seat) that a child understands at once",
+    "two failed contests and an adult ruling, then a reversal that turns rivals into allies",
+    "the solution comes from the sisters' own kind act, not from the parent",
+    "short sentences, at most 10 words; easy read-aloud",
+    "quiet sleepy ending after the peak"
+  ],
+  "weaknesses": [
+    "the stranger's gift is a lucky coincidence; the act of kindness is not chosen to get the seat, but the link may read as reward-for-good-deed",
+    "the final page reveals a grandfather (Tata) not set up before",
+    "the view and the reconciliation are carried by the pictures (m005)"
+  ],
+  "anti_patterns": [
+    {
+      "id": "adult_rescues_child",
+      "pages": [
+        5,
+        5
+      ],
+      "note": "Mom's ruling is a partial adult rescue, but it fails at once and the real solution comes from the children's act; so the pattern is set up and then undercut"
+    }
+  ],
+  "child_appeal_heuristic": {
+    "label": "Research heuristic — not validated",
+    "scores": {
+      "curiosity": 3,
+      "humor": 3,
+      "participation": 3,
+      "emotional_identification": 5,
+      "surprise": 3,
+      "character_warmth": 4,
+      "agency": 3,
+      "visual_novelty": 4,
+      "predictability_balance": 4,
+      "resolution_satisfaction": 4
+    },
+    "rationale": "Scores are the analyst's reading of the pages, not observations of children."
+  },
+  "content_flags": [],
+  "age_suitability": {
+    "magicpaper": "suitable",
+    "notes": "Sibling squabble over a train seat, resolved by sharing and a kindness returned by a stranger; nothing frightening. The dark tunnel is a moment of excitement, not fear. Peak research intensity 4 of 5 (about 2 on the engine's 0-3 scale, m001). Most of the story is in the text; the view and the sisters' faces are in the pictures (m005)."
+  },
+  "metrics": {
+    "computed_by": "cli",
+    "pages": 12,
+    "total_words": 178,
+    "words_per_page": {
+      "min": 9,
+      "median": 14.5,
+      "max": 19
+    },
+    "mean_sentence_words": 5.56,
+    "longest_sentence": 10,
+    "type_token_ratio": 0.601,
+    "dialogue_ratio": 0.27,
+    "questions": 2,
+    "questions_per_page": 0.17,
+    "direct_address": 3,
+    "sound_words": 0,
+    "lexicon_note": "direct_address and sound_words are lexicon counts: a floor, not a measure. direct_address counts second-person words anywhere, dialogue included — it is not narrator-to-reader address",
+    "repetition": {
+      "repeated_phrases": {
+        "the window seat": 3
+      },
+      "refrains": {},
+      "top_sentence_openers": {
+        "they": 5,
+        "the": 3,
+        "every": 2,
+        "this": 2,
+        "cici": 2
+      },
+      "end_rhyme_pairs": 1,
+      "end_rhyme_note": "heuristic: consecutive lines sharing a final two letters"
+    }
+  },
+  "_template_help": {
+    "beats": "[{beat, start_page, end_page, intensity 0-5, function}] — research beats from vocab",
+    "characters": "[{id, name, role, age, personality, desire, fear, goal, problem, strengths, weakness, change, relation_to_protagonist, humor_source, tension_source}]",
+    "repetition": "[{type, description, pages, functions[], effective: true|false|null, why}]",
+    "anti_patterns": "[{id, pages, note}]",
+    "child_appeal_heuristic": "scores 1-5 per appeal dimension; label is set by the CLI"
+  },
+  "craft": {
+    "causal_chain": [
+      {
+        "cause": "both sisters want the window seat",
+        "effect": "Gugu calls a race and Cici wins it",
+        "pages": [
+          2,
+          3
+        ],
+        "driver": "protagonist"
+      },
+      {
+        "cause": "Gugu will not accept the race",
+        "effect": "a hand game, which Gugu wins, leaves them level",
+        "pages": [
+          4,
+          4
+        ],
+        "driver": "protagonist"
+      },
+      {
+        "cause": "the contests cannot settle it",
+        "effect": "Mom rules they will share the window half and half",
+        "pages": [
+          5,
+          5
+        ],
+        "driver": "adult"
+      },
+      {
+        "cause": "every window seat is already taken",
+        "effect": "the sisters sit in the aisle, wanting the view together",
+        "pages": [
+          6,
+          7
+        ],
+        "driver": "chance"
+      },
+      {
+        "cause": "the lady drops her bag and the sisters return it",
+        "effect": "she offers them her window seat",
+        "pages": [
+          8,
+          9
+        ],
+        "driver": "protagonist"
+      },
+      {
+        "cause": "they have the window",
+        "effect": "each takes her half, tunnel then sunshine, and they sleep side by side",
+        "pages": [
+          10,
+          12
+        ],
+        "driver": "protagonist"
+      }
+    ],
+    "ending": {
+      "type": "wish_fulfilled",
+      "answers": "who will get the window seat",
+      "last_page_move": "the sisters fall asleep together on the night train, looking forward to telling their grandfather what they saw",
+      "returns_to_opening": true,
+      "pages_after_resolution": 3
+    },
+    "writer_note": "Let two rivals fail to settle a quarrel between themselves, let the adult's fix fail too, and then let a shared setback make them a team whose small kind act earns what they both wanted. In MagicPaper the child performs the kind act herself (m005: say the view in words); in bedtime mode keep the tunnel excitement before the last third and end on the sleepy carriage (m004)."
+  }
+}

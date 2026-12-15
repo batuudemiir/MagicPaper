@@ -1,0 +1,71 @@
+{
+  "work_id": "w_memory_tree_goldridge",
+  "title": "The Memory Tree",
+  "creators": [
+    {
+      "name": "Mariam Mahomed",
+      "role": "editor"
+    },
+    {
+      "name": "Savnola Goldridge",
+      "role": "author"
+    },
+    {
+      "name": "Agrippa Hlophe",
+      "role": "illustrator"
+    },
+    {
+      "name": "Jason Gien",
+      "role": "designer"
+    }
+  ],
+  "first_publication_year": 2022,
+  "original_language": "en",
+  "external_ids": {
+    "bookdash": "the-memory-tree",
+    "isbn": "978-1-928497-96-7"
+  },
+  "classification": {
+    "age_band": "5-6",
+    "age_band_basis": "analyst",
+    "story_types": [
+      "family",
+      "emotions"
+    ],
+    "structures": [
+      "event-driven",
+      "character-driven"
+    ],
+    "tones": [
+      "warm",
+      "melancholic",
+      "comforting"
+    ],
+    "visual_style": [
+      "illustration+short-text"
+    ],
+    "age_band_confidence": "LOW",
+    "age_band_note": "Book Dash publishes no per-book band; placed by the analyst from text (363 words, mean 7.6 words a sentence, death and funeral explained) and content (two grief reactions a 5-6 child can name). A bereaved 4-year-old could also hear it."
+  },
+  "protagonist": {
+    "kind": "child",
+    "gender": "female"
+  },
+  "evidence": {
+    "popularity": [],
+    "quality": [],
+    "adult_interpretation": []
+  },
+  "content_flags": [
+    "death"
+  ],
+  "age_suitability": {
+    "magicpaper": "study_only",
+    "notes": "The death of a grandparent is told directly, with hospital, funeral and grief. It is a bibliotherapy book a parent chooses for a bereaved child; MagicPaper should not generate such a story uninvited. Study it for how two grief reactions are named and accepted and for the concrete remembering ritual. The peak (news of death) is research intensity 5 of 5, about 3 on the engine's 0-3 scale (m001), above what bedtime mode allows (m004). INFERRED"
+  },
+  "editions": [
+    "e_bookdash_the_memory_tree"
+  ],
+  "rejected": null,
+  "created_at": "2026-12-15T02:08:45Z"
+}

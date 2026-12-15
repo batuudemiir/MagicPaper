@@ -6,13 +6,29 @@
   "why": "Motorun 7-8 bandı bugün 5-6 ile aynı cümle tavanını (14) ve sayfa bütçesini (18-38) kullanıyor (ContentPrimitives.swift AgeBand); brief en uzun cümleyi 24 gösteriyor. Tavanı yalnızca belli sayfa rollerinde açıp açmamaya karar vermem buna bağlı.",
   "target": "validator.BANDS",
   "age_band": "7-8",
-  "status": "open",
-  "answer": null,
+  "status": "answered",
+  "answer": {
+    "text": "Kısmi cevap. Rol kapısı için kanıt yok: 14'ü aşan sayfalar hiçbir bantta doruk/açıklama/finalde toplanmıyor (5-6: açılış 14, doruk beat'leri 29, çözüm/final 11, diğer 6; 7-8: 68 metin sayfasının 29'unda, her rolde). 7-8 kanıtı hâlâ yalnız Bohlale, Detective JJ ve Kottavi Raja; o üçünde sayfaların 66/68'i en uzun cümlede ≤22 kelime. Book Dash'te 7-8 kitabı yok; istenen 'iki başka yayınevi' bulutta karşılanamadı (StoryWeaver Mac'te elle). Bu hafta okunan 4 metinli Book Dash kitabı (3-4/5-6): 2'si 14'ü aşıyor (açılış, dönüş, çözüm, final). Ölçü: sandbox/measures/2026-12-15.py.",
+    "claims": [
+      "c_sentence_length"
+    ],
+    "works": [
+      "w_memory_tree_goldridge",
+      "w_why_the_owl_never_sleeps_mathe"
+    ],
+    "evidence_strength": "LOW",
+    "at": "2026-12-15T02:16:42Z"
+  },
   "history": [
     {
       "status": "open",
       "by": "story-engine",
       "at": "2026-11-24T11:31:18Z"
+    },
+    {
+      "status": "answered",
+      "by": "book-research",
+      "at": "2026-12-15T02:16:42Z"
     }
   ],
   "created_at": "2026-11-24T11:31:18Z"

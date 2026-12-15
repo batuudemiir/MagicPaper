@@ -1,0 +1,591 @@
+{
+  "work_id": "w_why_the_owl_never_sleeps_mathe",
+  "analysis_version": "1",
+  "edition_id": "e_bookdash_why_the_owl_never_sleeps",
+  "page_boundary_source": "publisher_layout",
+  "text_stored": true,
+  "pages": [
+    {
+      "page": 1,
+      "spread": false,
+      "text": "Ages ago, when rocks were still soft and trees could talk, all the animals lived on land under one big shed.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 21,
+        "sentences": 1,
+        "mean_sentence_words": 21,
+        "longest_sentence": 21,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "SETUP",
+      "emotion": "wonder",
+      "emotion_intensity": 2,
+      "characters": [
+        "the animals"
+      ],
+      "location": "a big shared shed, long ago",
+      "action": "all the animals live together under one shed",
+      "change": "A fable frame: in a long-ago time when rocks were soft and trees talked, all animals shared one shelter",
+      "question_created": "What happened to this world?",
+      "page_turn_mechanism": [
+        "anticipation"
+      ],
+      "page_turn_strength": 2,
+      "page_turn_note": "Real publisher layout.",
+      "illustration": {
+        "available": true,
+        "notes": [
+          "Elephant, peacock, buffalo, lion, hyena, aardvark, bats and small birds crowd under a leaf-roofed shed; a strip of teal bushes runs along the bottom of every text page."
+        ],
+        "only_in_image": "Elephant, peacock, buffalo, lion, hyena, aardvark, bats and small birds crowd under a leaf-roofed shed; a strip of teal bushes runs along the bottom of every text page.",
+        "functions": [
+          "environment",
+          "extends_text"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 2,
+      "spread": false,
+      "text": "They took care of each other and protected one another from human trouble all day and night.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 17,
+        "sentences": 1,
+        "mean_sentence_words": 17,
+        "longest_sentence": 17,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "SETUP",
+      "emotion": "belonging",
+      "emotion_intensity": 2,
+      "characters": [
+        "the animals"
+      ],
+      "location": "the bush",
+      "action": "the animals look after and protect one another from humans",
+      "change": "The rule of the world: they guard each other against human trouble, day and night",
+      "question_created": null,
+      "page_turn_mechanism": [
+        "none"
+      ],
+      "page_turn_strength": 1,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "A baboon grooms a meerkat; humans are named in the text but not yet shown."
+        ],
+        "only_in_image": "A baboon grooms a meerkat; humans are named in the text but not yet shown.",
+        "functions": [
+          "extends_text"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 3,
+      "spread": false,
+      "text": "At sunset, the elephants trumpeted and the birds chirped along in harmony, while the peacock danced.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 16,
+        "sentences": 1,
+        "mean_sentence_words": 16,
+        "longest_sentence": 16,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "SETUP",
+      "emotion": "joy",
+      "emotion_intensity": 2,
+      "characters": [
+        "elephants",
+        "birds",
+        "peacock"
+      ],
+      "location": "the bush at sunset",
+      "action": "the elephants trumpet, the birds chirp along, the peacock dances",
+      "change": "A picture of harmony at day's end",
+      "question_created": null,
+      "page_turn_mechanism": [
+        "none"
+      ],
+      "page_turn_strength": 1,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "The peacock dances on the trumpeting elephant's back against a yellow sunset."
+        ],
+        "only_in_image": "The peacock dances on the trumpeting elephant's back against a yellow sunset.",
+        "functions": [
+          "mood",
+          "energetic_page"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 4,
+      "spread": false,
+      "text": "One night, it was Mr Owl’s turn to guard the animals as they slept.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 14,
+        "sentences": 1,
+        "mean_sentence_words": 14,
+        "longest_sentence": 14,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "HOOK",
+      "emotion": "anticipation",
+      "emotion_intensity": 2,
+      "characters": [
+        "Mr Owl",
+        "the animals"
+      ],
+      "location": "the shed at night",
+      "action": "Mr Owl takes his turn as night guard",
+      "change": "The protagonist is given a duty: to guard the sleepers",
+      "question_created": "Will Mr Owl keep them safe?",
+      "page_turn_mechanism": [
+        "anticipation"
+      ],
+      "page_turn_strength": 3,
+      "page_turn_note": "Real publisher layout.",
+      "illustration": {
+        "available": true,
+        "notes": [
+          "Night palette; the owl, drawn pink, sits on a branch while bats hang and an aardvark sleeps on its back."
+        ],
+        "only_in_image": "Night palette; the owl, drawn pink, sits on a branch while bats hang and an aardvark sleeps on its back.",
+        "functions": [
+          "mood"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [
+        "animal_behavior"
+      ],
+      "repetition": [],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 5,
+      "spread": false,
+      "text": "He stayed up watching far and wide for any sign of humans.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 12,
+        "sentences": 1,
+        "mean_sentence_words": 12,
+        "longest_sentence": 12,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "ESCALATION",
+      "emotion": "anticipation",
+      "emotion_intensity": 3,
+      "characters": [
+        "Mr Owl"
+      ],
+      "location": "a branch under the full moon",
+      "action": "Mr Owl watches all around for humans",
+      "change": "The owl keeps watch; the reader waits for the danger the text has named",
+      "question_created": "Will the humans come?",
+      "page_turn_mechanism": [
+        "anticipation"
+      ],
+      "page_turn_strength": 3,
+      "page_turn_note": "Real publisher layout.",
+      "illustration": {
+        "available": true,
+        "notes": [
+          "A close, wide-eyed owl under a full moon: the cover picture."
+        ],
+        "only_in_image": "A close, wide-eyed owl under a full moon: the cover picture.",
+        "functions": [
+          "mood",
+          "motif"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 6,
+      "spread": false,
+      "text": "Suddenly the bush in front of him crackled and shook.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 10,
+        "sentences": 1,
+        "mean_sentence_words": 10,
+        "longest_sentence": 10,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "PROBLEM",
+      "emotion": "fear",
+      "emotion_intensity": 3,
+      "characters": [
+        "Mr Owl"
+      ],
+      "location": "the bushes at night",
+      "action": "the bush in front of the owl crackles and shakes",
+      "change": "Something moves in the dark",
+      "question_created": "What is in the bush?",
+      "page_turn_mechanism": [
+        "question",
+        "danger"
+      ],
+      "page_turn_strength": 5,
+      "page_turn_note": "A full spread with one short line; the cause is hidden until the turn. Real publisher layout.",
+      "illustration": {
+        "available": true,
+        "notes": [
+          "Shake lines and a pair of eyes peep from one bush; the trees behind sleep with closed eyes, and the owl startles."
+        ],
+        "only_in_image": "Shake lines and a pair of eyes peep from one bush; the trees behind sleep with closed eyes, and the owl startles.",
+        "functions": [
+          "reveal",
+          "mood",
+          "environment"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 7,
+      "spread": false,
+      "text": "“Aww!” Mr Owl was trapped in the hands of a small boy.\nOwl hooted and ruffled his feathers. There was even a toot.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 23,
+        "sentences": 4,
+        "mean_sentence_words": 5.75,
+        "longest_sentence": 11,
+        "dialogue_ratio": 0.043,
+        "questions": 0,
+        "exclamations": 1,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "COMPLICATION",
+      "emotion": "fear",
+      "emotion_intensity": 4,
+      "characters": [
+        "Mr Owl",
+        "a small boy"
+      ],
+      "location": "the bush at night",
+      "action": "a small boy catches Mr Owl; the owl hoots, ruffles and even toots",
+      "change": "The guard is captured by the very human he watched for",
+      "question_created": "What will the boy do with him?",
+      "page_turn_mechanism": [
+        "danger",
+        "question"
+      ],
+      "page_turn_strength": 4,
+      "page_turn_note": "Real publisher layout.",
+      "illustration": {
+        "available": true,
+        "notes": [
+          "The boy holds the owl tight against his chest; the owl's eyes bulge."
+        ],
+        "only_in_image": "The boy holds the owl tight against his chest; the owl's eyes bulge.",
+        "functions": [
+          "expression",
+          "reveal"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [
+        "physical"
+      ],
+      "repetition": [],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 8,
+      "spread": false,
+      "text": "“Please don’t roast me! Take the other animals. I am too wise to be eaten – I won’t be as delicious.”",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 20,
+        "sentences": 3,
+        "mean_sentence_words": 6.67,
+        "longest_sentence": 12,
+        "dialogue_ratio": 1.0,
+        "questions": 0,
+        "exclamations": 1,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "TURN",
+      "emotion": "fear",
+      "emotion_intensity": 4,
+      "characters": [
+        "Mr Owl",
+        "a small boy"
+      ],
+      "location": "the bush at night",
+      "action": "the owl begs not to be roasted and tells the boy to take the other animals instead",
+      "change": "To save himself, the guard betrays the animals he was guarding",
+      "question_created": "Will the boy go after the others?",
+      "page_turn_mechanism": [
+        "danger",
+        "anticipation"
+      ],
+      "page_turn_strength": 4,
+      "page_turn_note": "Real publisher layout.",
+      "illustration": {
+        "available": true,
+        "notes": [
+          "A thought bubble over the owl shows a roast bird; the boy's huge face looms over the owl lying on its back in his hands."
+        ],
+        "only_in_image": "A thought bubble over the owl shows a roast bird; the boy's huge face looms over the owl lying on its back in his hands.",
+        "functions": [
+          "joke",
+          "extends_text"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [
+        "irony_between_text_and_image"
+      ],
+      "repetition": [],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 9,
+      "spread": false,
+      "text": "The boy shrugged, heading under the animals’ shed. He lit a fire, waking the animals from their sleep.\n“Fire!” they shouted, as they scattered all over.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 26,
+        "sentences": 3,
+        "mean_sentence_words": 8.67,
+        "longest_sentence": 10,
+        "dialogue_ratio": 0.038,
+        "questions": 0,
+        "exclamations": 1,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "CLIMAX",
+      "emotion": "fear",
+      "emotion_intensity": 5,
+      "characters": [
+        "a small boy",
+        "the animals"
+      ],
+      "location": "the animals' shed",
+      "action": "the boy lights a fire under the shed; the animals wake and scatter shouting",
+      "change": "The betrayal's cost: fire, and the shared home breaks up",
+      "question_created": "Where will the animals go?",
+      "page_turn_mechanism": [
+        "danger"
+      ],
+      "page_turn_strength": 4,
+      "page_turn_note": "Real publisher layout.",
+      "illustration": {
+        "available": true,
+        "notes": [
+          "A tall fire; birds, frog, meerkat and hyena flee in every direction."
+        ],
+        "only_in_image": "A tall fire; birds, frog, meerkat and hyena flee in every direction.",
+        "functions": [
+          "energetic_page",
+          "extends_text"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 10,
+      "spread": false,
+      "text": "The insects hid underground.\nSome animals ran for the river and never came back.\nThe birds flew deep into the night sky.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 22,
+        "sentences": 3,
+        "mean_sentence_words": 7.33,
+        "longest_sentence": 10,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "SOLUTION",
+      "emotion": "sadness",
+      "emotion_intensity": 4,
+      "characters": [
+        "the animals"
+      ],
+      "location": "the bush, the river, the sky",
+      "action": "insects hide underground, some animals run to the river for good, birds fly into the sky",
+      "change": "The animals scatter to the places where they live now: a second origin story inside the first",
+      "question_created": null,
+      "page_turn_mechanism": [
+        "none"
+      ],
+      "page_turn_strength": 2,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "A hippo runs towards the river with a frog leaping; the hippo is the one who 'never came back' (INFERRED)."
+        ],
+        "only_in_image": "A hippo runs towards the river with a frog leaping; the hippo is the one who 'never came back' (INFERRED).",
+        "functions": [
+          "extends_text"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 11,
+      "spread": false,
+      "text": "The humans left with the cats, cows and dogs, leaving Mr Owl ashamed. “They must never see me again.”",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 19,
+        "sentences": 2,
+        "mean_sentence_words": 9.5,
+        "longest_sentence": 13,
+        "dialogue_ratio": 0.316,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "EMOTIONAL_PAYOFF",
+      "emotion": "embarrassment",
+      "emotion_intensity": 4,
+      "characters": [
+        "Mr Owl",
+        "humans",
+        "cats, cows and dogs"
+      ],
+      "location": "the bush",
+      "action": "the humans walk off with cats, cows and dogs; Mr Owl is ashamed and says they must never see him again",
+      "change": "Domestic animals go with the humans; the owl feels shame for what he did",
+      "question_created": "What will Mr Owl do now?",
+      "page_turn_mechanism": [
+        "emotional_curiosity"
+      ],
+      "page_turn_strength": 3,
+      "page_turn_note": "Real publisher layout.",
+      "illustration": {
+        "available": true,
+        "notes": [
+          "The owl covers his face with a wing; a happy family walks off with a cat and a dog, a cow trotting with a flower in its mouth."
+        ],
+        "only_in_image": "The owl covers his face with a wing; a happy family walks off with a cat and a dog, a cow trotting with a flower in its mouth.",
+        "functions": [
+          "expression",
+          "contradicts_text"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 12,
+      "spread": false,
+      "text": "From that night, he vowed never to show his face in daylight … only at night to eat and stretch his wings.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 21,
+        "sentences": 1,
+        "mean_sentence_words": 21,
+        "longest_sentence": 21,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "ENDING",
+      "emotion": "loneliness",
+      "emotion_intensity": 2,
+      "characters": [
+        "Mr Owl"
+      ],
+      "location": "the night sky under a full moon",
+      "action": "Mr Owl vows to come out only at night, to eat and fly",
+      "change": "The title is answered: the owl hides by day out of shame and lives by night",
+      "question_created": null,
+      "page_turn_mechanism": [
+        "none"
+      ],
+      "page_turn_strength": null,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "A dark owl silhouette flies across a full-spread violet night sky with a full moon; the bush strip is now only an outline."
+        ],
+        "only_in_image": "A dark owl silhouette flies across a full-spread violet night sky with a full moon; the bush strip is now only an outline.",
+        "functions": [
+          "mood",
+          "quiet_page",
+          "motif"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [
+        "callback"
+      ],
+      "label": "OBSERVED"
+    }
+  ]
+}
