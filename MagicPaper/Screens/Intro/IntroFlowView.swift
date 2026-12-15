@@ -205,13 +205,17 @@ struct IntroFlowView<Welcome: View>: View {
     /// (0 ortada, -1 solda, 1 sağda); yazı biraz geride, çıkartmalar biraz önde kalır.
     private func pageContent(_ current: IntroPage, size: CGSize, relative: CGFloat) -> some View {
         let shown = revealed.contains(current)
-        return ZStack(alignment: .topLeading) {
-            IntroStage(page: current, size: size, shown: shown, lively: lively && current == page,
-                       reduceMotion: reduceMotion, compact: compact)
-                .offset(x: relative * size.width * 0.35)
-                .accessibilityHidden(true)
+        let ragi = IntroStage.ragiWidth(size, compact: compact)
+        return VStack(alignment: .leading, spacing: 0) {
             textBlock(current, shown: shown)
                 .offset(x: -relative * size.width * 0.18)
+                .zIndex(1)
+            GeometryReader { stage in
+                IntroStage(page: current, size: stage.size, ragi: ragi, shown: shown,
+                           lively: lively && current == page, reduceMotion: reduceMotion, compact: compact)
+                    .offset(x: relative * size.width * 0.35)
+                    .accessibilityHidden(true)
+            }
         }
         .frame(width: size.width, height: size.height, alignment: .topLeading)
     }
@@ -515,6 +519,8 @@ private struct Rise: ViewModifier {
 private struct IntroStage: View {
     let page: IntroPage
     let size: CGSize
+    /// Ragi'nin genişliği (ekranın Ragi katmanıyla aynı).
+    let ragi: CGFloat
     let shown: Bool
     let lively: Bool
     let reduceMotion: Bool
@@ -538,7 +544,7 @@ private struct IntroStage: View {
 
     /// Ragi'nin genişliği (sahne ve balon aynı ölçüyü kullanır).
     static func ragiWidth(_ size: CGSize, compact: Bool) -> CGFloat {
-        min(size.width * (compact ? 0.42 : 0.66), size.height * 0.86 * 0.87)
+        min(size.width * (compact ? 0.42 : 0.66), size.height * 0.45)
     }
 
     private var w: CGFloat { size.width }
@@ -577,7 +583,7 @@ private struct IntroStage: View {
                     .piece(at: CGPoint(x: w * 0.25, y: h * 0.84), tilt: 4, order: 3, shown: shown,
                            reduceMotion: reduceMotion, float: float(time, 5, 3))
             }
-            let ragiTop = h + MPSpacing.lg - Self.ragiWidth(size, compact: compact) / 0.87
+            let ragiTop = h + MPSpacing.lg - ragi / 0.87
             IntroBubble(text: IntroCopy.heroBubble)
                 .piece(at: CGPoint(x: w * 0.6, y: max(h * 0.2, ragiTop - MPSpacing.xxxl)),
                        tilt: 3, order: 4, shown: shown, reduceMotion: reduceMotion, float: float(time, 4, 3))
