@@ -11963,6 +11963,339 @@
           "emotion": "calm"
         }
       ]
+    },
+    {
+      "id": "bp_bedtime_listening_age9_001",
+      "schemaVersion": 2,
+      "version": "1.0.0",
+      "family": "charge",
+      "arc": "bedtime",
+      "editorialName": "listeningSounds (9-10)",
+      "genre": "bedtime",
+      "theme": "kindness",
+      "ageRange": "9-10",
+      "pageCount": 10,
+      "premise": "Uyuyamayan küçük biri evin gece seslerinden huzursuzdur; çocuk sesleri tek tek dinler ve adını koyar, adı konan ses tanıdık olur, ikisi de uykuya dalar.",
+      "editorialGuidance": "15 Aralık 2026: listeningSounds'un 9-10 kardeşi. Taslak, Batuhan okuyacak. Mekanizma sayfa 6'da (`examine`, take_charge'tan sonra): evin sesleri sırayla sayılır ve adlandırılır. Tanımsız ses yok; her ses evin bilinen bir şeyi.",
+      "requires": {
+        "setting": {
+          "allOf": [
+            "isRestingPlace"
+          ]
+        },
+        "casting": [
+          "needsCare"
+        ],
+        "discovery": {
+          "allOf": [
+            "isAudible",
+            "impliesNeed"
+          ]
+        }
+      },
+      "forbids": {
+        "companion": [
+          "canCarry"
+        ],
+        "setting": [
+          "isHazardous"
+        ],
+        "nature": [
+          "person"
+        ]
+      },
+      "titlePatterns": [
+        "Evin Gece Sesleri",
+        "Tik Tak, Fış Fış",
+        "{{companion.name}} ile Dinlemek",
+        "{{setting.name}}'nda Sesler",
+        "{{child.name}} Kulak Veriyor",
+        "Pencerede {{discovery.title}}"
+      ],
+      "pages": [
+        {
+          "pageNumber": 1,
+          "role": "hook",
+          "beat": "establish_ordinary",
+          "emotion": "ease"
+        },
+        {
+          "pageNumber": 2,
+          "role": "discovery",
+          "beat": "notice_anomaly",
+          "emotion": "curiosity"
+        },
+        {
+          "pageNumber": 3,
+          "role": "discovery",
+          "beat": "examine",
+          "emotion": "curiosity"
+        },
+        {
+          "pageNumber": 4,
+          "role": "companion",
+          "beat": "meet_companion",
+          "emotion": "tenderness"
+        },
+        {
+          "pageNumber": 5,
+          "role": "problem",
+          "beat": "take_charge",
+          "emotion": "duty"
+        },
+        {
+          "pageNumber": 6,
+          "role": "attempt",
+          "beat": "examine",
+          "emotion": "curiosity"
+        },
+        {
+          "pageNumber": 7,
+          "role": "challenge",
+          "beat": "tend",
+          "emotion": "surprise"
+        },
+        {
+          "pageNumber": 8,
+          "role": "resolution",
+          "beat": "patient_wait",
+          "emotion": "calm"
+        },
+        {
+          "pageNumber": 9,
+          "role": "resolution",
+          "beat": "restore",
+          "emotion": "relief"
+        },
+        {
+          "pageNumber": 10,
+          "role": "emotional_ending",
+          "beat": "warm_close",
+          "emotion": "calm"
+        }
+      ]
+    },
+    {
+      "id": "bp_bedtime_nightwalk_age9_001",
+      "schemaVersion": 2,
+      "version": "1.0.0",
+      "family": "charge",
+      "arc": "bedtime",
+      "editorialName": "night walk (9-10)",
+      "genre": "bedtime",
+      "theme": "kindness",
+      "ageRange": "9-10",
+      "pageCount": 10,
+      "premise": "Çocuk yatağındadır; bir sesin peşinden pencereye gider, gecenin güzelliğini görür, orada uyuyamayan küçük birini bulur, onu uyutur ve aynı odada kendisi de uykuya dalar.",
+      "editorialGuidance": "15 Aralık 2026: gece yürüyüşünün 9-10 kardeşi. Taslak, Batuhan okuyacak. Sayfa 3 hayranlıktır, tehlike değil. Doruk sayfa 6'da gülümseten bir şaşkınlık; sonrası yatışır. Son sayfa ilk sayfanın odasına döner; yarın için söz yok.",
+      "requires": {
+        "setting": {
+          "allOf": [
+            "isRestingPlace"
+          ]
+        },
+        "casting": [
+          "needsCare"
+        ],
+        "discovery": {
+          "allOf": [
+            "isAudible",
+            "impliesNeed"
+          ]
+        }
+      },
+      "forbids": {
+        "companion": [
+          "canCarry"
+        ],
+        "setting": [
+          "isHazardous"
+        ],
+        "nature": [
+          "person"
+        ]
+      },
+      "titlePatterns": [
+        "Pencereden Gelen Ses",
+        "{{companion.name}} ile Ay Işığı",
+        "Gece Yürüyüşü",
+        "Pervazdaki Misafir",
+        "{{child.name}} Pencerede",
+        "{{discovery.title}} ve {{companion.name}}"
+      ],
+      "pages": [
+        {
+          "pageNumber": 1,
+          "role": "hook",
+          "beat": "establish_ordinary",
+          "emotion": "ease"
+        },
+        {
+          "pageNumber": 2,
+          "role": "discovery",
+          "beat": "notice_anomaly",
+          "emotion": "curiosity"
+        },
+        {
+          "pageNumber": 3,
+          "role": "companion",
+          "beat": "approach",
+          "emotion": "wonder"
+        },
+        {
+          "pageNumber": 4,
+          "role": "companion",
+          "beat": "meet_companion",
+          "emotion": "tenderness"
+        },
+        {
+          "pageNumber": 5,
+          "role": "problem",
+          "beat": "take_charge",
+          "emotion": "duty"
+        },
+        {
+          "pageNumber": 6,
+          "role": "attempt",
+          "beat": "tend",
+          "emotion": "surprise"
+        },
+        {
+          "pageNumber": 7,
+          "role": "challenge",
+          "beat": "patient_wait",
+          "emotion": "calm"
+        },
+        {
+          "pageNumber": 8,
+          "role": "resolution",
+          "beat": "companion_offers",
+          "emotion": "calm"
+        },
+        {
+          "pageNumber": 9,
+          "role": "resolution",
+          "beat": "restore",
+          "emotion": "relief"
+        },
+        {
+          "pageNumber": 10,
+          "role": "emotional_ending",
+          "beat": "warm_close",
+          "emotion": "calm"
+        }
+      ]
+    },
+    {
+      "id": "bp_bedtime_moon_shapes_age9_001",
+      "schemaVersion": 2,
+      "version": "1.0.0",
+      "family": "charge",
+      "arc": "bedtime",
+      "editorialName": "moonShapes (9-10)",
+      "genre": "bedtime",
+      "theme": "kindness",
+      "ageRange": "9-10",
+      "pageCount": 10,
+      "premise": "Uyuyamayan küçük birine çocuk, ay ışığının odada çizdiği şekilleri tek tek gösterir; şekiller sayıldıkça gözler ağırlaşır.",
+      "editorialGuidance": "15 Aralık 2026: moonShapes'in 9-10 kardeşi. Taslak, Batuhan okuyacak. Mekanizma sayfa 6'da (`approach`, take_charge'tan sonra): ay ışığının duvara, yere, yorgana çizdiği şekillere ad koymak (tabak, köprü, göl). Yalnız ışık; gölge oyunu yok.",
+      "requires": {
+        "setting": {
+          "allOf": [
+            "isRestingPlace"
+          ]
+        },
+        "casting": [
+          "needsCare"
+        ],
+        "discovery": {
+          "allOf": [
+            "isAudible",
+            "impliesNeed"
+          ]
+        }
+      },
+      "forbids": {
+        "companion": [
+          "canCarry"
+        ],
+        "setting": [
+          "isHazardous"
+        ],
+        "nature": [
+          "person"
+        ]
+      },
+      "titlePatterns": [
+        "Ay Işığından Şekiller",
+        "Duvarda Bir Ay Tabağı",
+        "{{companion.name}} ile Ay Oyunu",
+        "{{setting.name}}'nda Ay Şekilleri",
+        "{{child.name}} Ayı Gösteriyor",
+        "Pencerede {{discovery.title}}"
+      ],
+      "pages": [
+        {
+          "pageNumber": 1,
+          "role": "hook",
+          "beat": "establish_ordinary",
+          "emotion": "ease"
+        },
+        {
+          "pageNumber": 2,
+          "role": "discovery",
+          "beat": "notice_anomaly",
+          "emotion": "curiosity"
+        },
+        {
+          "pageNumber": 3,
+          "role": "discovery",
+          "beat": "examine",
+          "emotion": "curiosity"
+        },
+        {
+          "pageNumber": 4,
+          "role": "companion",
+          "beat": "meet_companion",
+          "emotion": "tenderness"
+        },
+        {
+          "pageNumber": 5,
+          "role": "problem",
+          "beat": "take_charge",
+          "emotion": "duty"
+        },
+        {
+          "pageNumber": 6,
+          "role": "attempt",
+          "beat": "approach",
+          "emotion": "wonder"
+        },
+        {
+          "pageNumber": 7,
+          "role": "challenge",
+          "beat": "tend",
+          "emotion": "surprise"
+        },
+        {
+          "pageNumber": 8,
+          "role": "resolution",
+          "beat": "patient_wait",
+          "emotion": "calm"
+        },
+        {
+          "pageNumber": 9,
+          "role": "resolution",
+          "beat": "restore",
+          "emotion": "relief"
+        },
+        {
+          "pageNumber": 10,
+          "role": "emotional_ending",
+          "beat": "warm_close",
+          "emotion": "calm"
+        }
+      ]
     }
   ],
   "templates": [
