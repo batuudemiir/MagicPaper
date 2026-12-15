@@ -1,3 +1,10 @@
+### 2026-12-16 · main · Önce masal: masal sonu da onboarding'de ("Devam et")
+
+- Batuhan (15 Aralık 2026 gece): masal bitiminde ana sayfa görünüyordu. Onboarding'deki ilk masalın sonunda artık "Ana sayfaya dön" (gündüz) ya da "İyi geceler" (gece, ekranı karartıp "İyi geceler" bildirimi gösteriyordu) yok; tek düğme "Devam et", okuyucu kapanır ve doğrudan hesap oluşturma gelir (`MPAppState.readerInOnboarding`, `StoryEndingCopy.onboardingNext`).
+- Bilerek değişmedi: hesaptan sonraki masalların sonu aynı; ilk masalın akışı (`OnboardingFirstStoryView`, 077436f) aynı.
+- Doğrulama: iPhone 17 Pro simülatöründe temiz kurulumla baştan sona yürütüldü (Atla → ad → Masalı yaz → Masalı oku → son sayfa "Devam et" → "Ebeveyn hesabını oluştur"); ana sayfa hiçbir adımda görünmedi. `FirstRunFlowTests` + `AccountServiceTests` 25/25 geçti, `Scripts/design_law_check.sh` temiz. Gündüz masal sonu simülatörde görülmedi (gece saatiydi).
+- Dosyalar: `MagicPaper/Screens/MPAppState.swift`, `MagicPaper/Screens/StoryReader/StoryEndingLeaf.swift`, `MagicPaper/Views/OnboardingView.swift`.
+
 ### 2026-12-15 · claude/project-thread-v8jcbn · Önce masal: rastgele ilk masal, sonra hesap
 
 - Batuhan: "Masalı yaz"dan sonra seçim sorulmaz; çocuğun adıyla rastgele bir masal yazılır (mevcut `FirstRunView`, "Bana sürpriz yap" yolu). Masal hazır olunca "Masalı oku" ya da "Şimdilik geç"; okuyucu nerede kapanırsa kapansın ya da geçilince hesap oluşturma gelir. Masal Kitaplık'ta kalır.

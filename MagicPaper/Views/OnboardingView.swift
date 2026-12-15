@@ -261,6 +261,8 @@ private struct OnboardingFirstStoryView: View {
             } else {
                 FirstRunView(childName: childName, beforeAccount: true, onFinish: { built in
                     guard let built else { onClose(); return }
+                    // Masal sonu "Ana sayfaya dön" değil "Devam et" der: sırada hesap var.
+                    app.readerInOnboarding = true
                     withAnimation(reduceMotion ? nil : MP.M.gated(MP.M.base)) { story = built }
                 }, onSaveForLater: onClose)
                 .transition(.opacity)

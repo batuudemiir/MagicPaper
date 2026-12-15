@@ -47,6 +47,9 @@ final class MPAppState: ObservableObject {
     /// "Önce masal": ilk masalın okuyucusu kapanınca, sonuna kadar okunmasa da
     /// hesap oluşturma gelir (15 Aralık 2026).
     var signInAfterReader = false
+    /// Okuyucu onboarding'in içinde açık (ilk masal, hesaptan önce): masal sonu
+    /// ana sayfaya değil, hesap oluşturmaya götürür (16 Aralık 2026, Batuhan).
+    var readerInOnboarding = false
     /// 26 · Uyku modu (v2, `MPFeatures.sleepMode`).
     @Published var sleepSession: MPSleepSession?
     /// Uyku saatinde akşam kartının açtığı "Uyku masalı yaz" penceresi.

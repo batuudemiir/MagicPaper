@@ -240,7 +240,11 @@ struct StoryEndingLeaf: View {
 
             Spacer(minLength: MPSpacing.md)
 
-            MPButton(title: "Ana sayfaya dön", systemImage: "house", kind: .onArt, action: goHome)
+            if app.readerInOnboarding {
+                MPButton(title: StoryEndingCopy.onboardingNext, systemImage: "arrow.right", kind: .onArt, action: onClose)
+            } else {
+                MPButton(title: "Ana sayfaya dön", systemImage: "house", kind: .onArt, action: goHome)
+            }
         }
         .frame(maxWidth: 560)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -404,8 +408,17 @@ struct StoryEndingLeaf: View {
 
             Spacer(minLength: MPSpacing.md)
 
-            MPButton(title: "İyi geceler", systemImage: "moon", size: .hero, fullWidth: true, action: sayGoodNight)
-                .padding(.horizontal, MPSpacing.lg)
+            Group {
+                if app.readerInOnboarding {
+                    // İlk masal onboarding'de: ekran kararmaz, "İyi geceler" denmez;
+                    // okuyucu kapanır ve hesap oluşturma gelir.
+                    MPButton(title: StoryEndingCopy.onboardingNext, systemImage: "arrow.right",
+                             size: .hero, fullWidth: true, action: onClose)
+                } else {
+                    MPButton(title: "İyi geceler", systemImage: "moon", size: .hero, fullWidth: true, action: sayGoodNight)
+                }
+            }
+            .padding(.horizontal, MPSpacing.lg)
         }
         .frame(maxWidth: 560)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -536,6 +549,8 @@ struct PaperStar: Shape {
 
 /// Masal sonunun sözleri. Klasiklerde çocuğun adı yok: "Bravo, !" yazılmaz.
 enum StoryEndingCopy {
+    /// İlk masal onboarding'in içinde okununca tek yol hesap oluşturmaya gider.
+    static let onboardingNext = "Devam et"
     static func bravo(_ name: String, locale: Locale = Locale(identifier: "tr_TR")) -> String {
         let n = name.trimmingCharacters(in: .whitespaces)
         return n.isEmpty ? MPAppLanguage.interfaceText("Bravo!", locale: locale) : MPAppLanguage.interfaceFormat("Bravo, %@!", locale: locale, n)
