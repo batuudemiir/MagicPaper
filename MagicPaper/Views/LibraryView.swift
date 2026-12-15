@@ -66,6 +66,7 @@ struct LibraryView: View {
         .onChange(of: storyManager.stories) { _, _ in refresh() }
         .onChange(of: favorites.ids) { _, _ in refresh() }
         .onChange(of: classicProgress.entries) { _, _ in refresh() }
+        .onReceive(NotificationCenter.default.publisher(for: .mpStoryUsageChanged)) { _ in refresh() }
         .onChange(of: profileManager.currentProfile?.id) { _, _ in
             query = ""
             searching = false

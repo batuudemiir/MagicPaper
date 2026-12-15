@@ -101,6 +101,7 @@ enum StoryColophon {
         guard hasDedication(story), story.language != .english else { return nil }
         if story.pages.contains(where: { ritualKey($0.text).contains("gokten uc elma") }) { return nil }
         let name = story.childName.trimmingCharacters(in: .whitespaces)
+        guard !name.isEmpty else { return nil }
         let dative = TurkishGrammar.inflect(TurkishNoun(name, isProperNoun: true), into: .dative)
         return "Gökten üç elma düştü: biri anlatana, biri dinleyene, biri de \(dative)."
     }

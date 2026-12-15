@@ -139,6 +139,7 @@ final class StoryColophonTests: XCTestCase {
     func testNoRitualClosingWithoutADedicationOrInEnglish() {
         XCTAssertNil(StoryColophon.ritualClosing(for: told("")))
         XCTAssertNil(StoryColophon.ritualClosing(for: told(language: .english)))
+        XCTAssertNil(StoryColophon.ritualClosing(for: told("  ")), "boşluklu ad \"biri de .\" yazdırmaz")
     }
 
     // MARK: - Künye

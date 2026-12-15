@@ -128,6 +128,8 @@ struct StoryUsageStore: Sendable {
         stats.lastSessionInterrupted = interrupted && completions == 0
         all[storyID] = stats
         write(all, for: childID)
+        // Kitaplıktaki "En çok okunan" okuyucu kapanır kapanmaz güncellensin.
+        NotificationCenter.default.post(name: .mpStoryUsageChanged, object: childID)
     }
 
     /// What the engine learns from: the child's latest stories that were read,
@@ -196,4 +198,9 @@ struct StoryUsageStore: Sendable {
             logger.error("🛑 Kullanım dosyası yazılamadı")
         }
     }
+}
+
+extension Notification.Name {
+    /// Bir çocuğun okuma kaydı değişti (`StoryUsageStore.recordSession`).
+    static let mpStoryUsageChanged = Notification.Name("mpStoryUsageChanged")
 }

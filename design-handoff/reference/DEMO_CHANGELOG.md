@@ -298,6 +298,12 @@ Bu dosya, MagicPaper Kids demo canvas'ının hafızası. Kaynak koddaki CLAUDE.m
 
 ## Değişiklik günlüğü
 
+### 2026-12-15 · claude/project-thread-64nie6 · Ritüel kapıları: PDF ve kitaplık yenilemesi
+
+- PDF kitapta da ithaf sayfasında açılış, künye sayfasında kapanış cümlesi (`MPStoryPDF`).
+- Okuyucu kapanınca kitaplık yenilenir (`.mpStoryUsageChanged`); "En çok okunan" 3. okumadan hemen sonra görünür.
+- Boşluklu çocuk adında kapanış cümlesi yazılmaz. Test: StoryColophonTests'e bir assert; testler CI'da koşar. Simülatörde görülmedi.
+
 ### 2026-12-15 · claude/project-thread-64nie6@cd7557f · Ritüel kapıları ve en çok okunan masal
 
 - İthaf yaprağında, ithafın üstünde "Bir varmış, bir yokmuş…" (İngilizcede "Once upon a time…"). Masal sonunda, gündüz ve gece, künyenin üstünde "Gökten üç elma düştü: biri anlatana, biri dinleyene, biri de <ad>'a." (`StoryColophon.ritualOpening/ritualClosing`).
