@@ -58,6 +58,13 @@
 - Yeni test: her mekânın adında "-de/-da" eki doğru ünlüyle geliyor ("Gece Bahçesi'nde"), her dost ve keşifle yedek başlık temiz yazılıyor.
 - Test: StoryEngine CI'da (macOS). Telefonda denenmedi.
 
+### 2026-12-09 · claude/motor-gece-testi-1796807979 · Masal motoru testleri her gece
+
+- Masal motorunun tam testi (yaklaşık 50 dk) ve 2.400 masallık deneyi her gece 03:23'te (İstanbul) main üzerinde kendiliğinden koşacak. O gün main'e bir şey girmediyse atlanır. Tam testte hata çıkarsa iş kırmızı biter ve GitHub e-postası gider.
+- main'e açılan her PR'da yalnız hızlı tur koşar (seçili testler, birkaç dakika). Hata varsa PR'da kırmızı görünür.
+- Tam test ve hızlı tur artık kırmızı test varken kırmızı bitiyor (önceden tam test her zaman yeşil görünüyordu).
+- Test: iş akışı dosyası YAML olarak doğrulandı. Gece turu ancak main'e birleştikten sonra çalışır, ilk gece sonucu ondan sonra görülecek.
+
 ### 2026-12-04 · main, commit yok · Story art r5: Yıldız
 
 - İki yeni referanslı guaj poz: uyanık tünekte dinlenme ve tek ayak dengesi. Altı kitapta kaynak sayfasına özgü 7 yeni kural, uyku kanıtı olmayan 3 eski uyku kuralı çıkarıldı; eski asset dosyaları/pinler korunuyor.
