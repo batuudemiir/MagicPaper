@@ -14,9 +14,15 @@ import XCTest
 ///       swift test --filter EngineAuditExperimentTests
 ///
 /// Uygulamanın yaptığını taklit eden noktalar: ebeveyn ayarı varsayılanı
-/// `.mostProtective`, geçmiş penceresi `SelectionScoring.historyWindow`, son 12
-/// başlık, temiz olmayan taslakta üç deneme (`OfflineStoryService`).
+/// `.mostProtective`, geçmiş penceresi `SelectionScoring.historyWindow`,
+/// çocuğun bütün başlıkları (8 Aralık 2026'dan önce son 12; eski davranışı
+/// ölçmek için `MP_AUDIT_TITLE_MEMORY=12`), temiz olmayan taslakta üç deneme
+/// (`OfflineStoryService`).
 final class EngineAuditExperimentTests: XCTestCase {
+
+    /// Uygulamadaki `StoryGenerationManager.titleMemory` ile aynı.
+    private static let titleMemory =
+        Int(ProcessInfo.processInfo.environment["MP_AUDIT_TITLE_MEMORY"] ?? "") ?? 1_000
 
     private static let names = [
         "İrem", "Deniz", "Ali", "Ayşe", "Öykü", "Ümit", "Can", "Ece", "Burak", "Berk",
@@ -152,7 +158,7 @@ final class EngineAuditExperimentTests: XCTestCase {
                                 variantIDs: Set(used)), at: 0)
                             history = Array(history.prefix(SelectionScoring.historyWindow))
                             titles.insert(s.title, at: 0)
-                            titles = Array(titles.prefix(12))
+                            titles = Array(titles.prefix(Self.titleMemory))
                         } else {
                             row["ok"] = false
                             row["error"] = lastError

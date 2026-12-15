@@ -18,6 +18,10 @@ struct GunlukHeaderCarousel: View {
     let onRead: (ClassicTale) -> Void
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.accessibilityVoiceOverEnabled) private var voiceOver
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+
+    private var accessibleLayout: Bool { dynamicTypeSize.isAccessibilitySize || voiceOver }
     /// Döngüdeki konum (`GunlukLoop`): slayt `position % slides.count`.
     @State private var selection: Int?
     @State private var userTookOver = false
@@ -35,13 +39,21 @@ struct GunlukHeaderCarousel: View {
 
     var body: some View {
         VStack(spacing: MPSpacing.md) {
-            pager
-            if slides.count > 1 {
+            if accessibleLayout {
+                ForEach(Array(slides.enumerated()), id: \.offset) { _, slide in
+                    slideView(slide)
+                }
+            } else {
+                pager
+            }
+            if slides.count > 1 && !accessibleLayout {
                 MPPageDots(count: slides.count, current: current)
                     .accessibilityHidden(true)
             }
         }
         .task(id: selection) { await advanceLater() }
+        .onChange(of: accessibleLayout) { _, enabled in if enabled { userTookOver = true } }
+        .onChange(of: reduceMotion) { _, enabled in if enabled { userTookOver = true } }
         .onAppear { if selection == nil { selection = GunlukLoop.start(count: slides.count) } }
         // Kenara yaklaşınca ortadaki aynı slayta görünmeden atlar: sondan sonra
         // baş gelir, kaydırma iki yönde de bitmez.
@@ -71,12 +83,13 @@ struct GunlukHeaderCarousel: View {
         .scrollTargetBehavior(.viewAligned)
         .scrollPosition(id: $selection)
         .simultaneousGesture(DragGesture(minimumDistance: 8).onChanged { _ in userTookOver = true })
-        // Kartlar aynı yükseklikte kalsın diye yazı büyümesi sınırlı.
-        .dynamicTypeSize(...DynamicTypeSize.accessibility1)
     }
 
     private func slideView(_ slide: ClassicHeaderSlide) -> some View {
-        HStack(alignment: .center, spacing: MPSpacing.lg) {
+        let layout = accessibleLayout
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: MPSpacing.lg))
+            : AnyLayout(HStackLayout(alignment: .center, spacing: MPSpacing.lg))
+        return layout {
             Button { onOpen(slide.tale) } label: {
                 ClassicCoverTile(asset: slide.tale.cover, focus: slide.tale.coverFocus, seed: slide.tale.title,
                                  width: Self.coverWidth, height: Self.coverHeight)
@@ -88,12 +101,12 @@ struct GunlukHeaderCarousel: View {
                 Button { onOpen(slide.tale) } label: {
                     VStack(alignment: .leading, spacing: MPSpacing.xxs) {
                         Text(slide.eyebrow).mpText(.eyebrow).foregroundStyle(MPColor.actionPrimary)
-                            .lineLimit(1).minimumScaleFactor(0.7)
+                            .lineLimit(accessibleLayout ? nil : 1).minimumScaleFactor(accessibleLayout ? 1 : 0.7)
                         Text(slide.tale.title).mpText(.section).foregroundStyle(MPColor.textPrimary)
-                            .lineLimit(3).minimumScaleFactor(0.7)
+                            .lineLimit(accessibleLayout ? nil : 3).minimumScaleFactor(accessibleLayout ? 1 : 0.7)
                             .multilineTextAlignment(.leading)
                         Text(slide.tale.fullMeta).mpText(.footnote).foregroundStyle(MPColor.textSecondary)
-                            .lineLimit(2).minimumScaleFactor(0.7)
+                            .lineLimit(accessibleLayout ? nil : 2).minimumScaleFactor(accessibleLayout ? 1 : 0.7)
                             .multilineTextAlignment(.leading)
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)
@@ -110,16 +123,16 @@ struct GunlukHeaderCarousel: View {
             }
         }
         .padding(MPSpacing.lg)
-        .frame(height: Self.coverHeight + MP.E.widthLG + MPSpacing.lg * 2)
+        .frame(height: accessibleLayout ? nil : Self.coverHeight + MP.E.widthLG + MPSpacing.lg * 2)
         .mpKidSurface(MPColor.backgroundSurface, edge: MPWorldTone.lav.edge)
     }
 
     // MARK: - Kendiliğinden geçiş
 
     private func advanceLater() async {
-        guard !reduceMotion, !userTookOver, slides.count > 1 else { return }
+        guard !reduceMotion, !voiceOver, !accessibleLayout, !userTookOver, slides.count > 1 else { return }
         try? await Task.sleep(nanoseconds: Self.autoAdvance)
-        guard !Task.isCancelled, !userTookOver else { return }
+        guard !Task.isCancelled, !reduceMotion, !voiceOver, !accessibleLayout, !userTookOver else { return }
         let next = (selection ?? GunlukLoop.start(count: slides.count)) + 1
         withAnimation(MP.M.gated(MP.M.page)) { selection = next }
     }

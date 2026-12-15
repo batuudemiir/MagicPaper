@@ -1143,6 +1143,7 @@
     {
       "id": "object_lantern_001",
       "name": "eski fener",
+      "titleName": "Eski Fener",
       "description": "Etrafı aydınlatan bir fener.",
       "compatibleThemes": [
         "courage",
@@ -1163,6 +1164,7 @@
     {
       "id": "object_map_001",
       "name": "eski harita",
+      "titleName": "Eski Harita",
       "description": "Yolu gösteren çizimli kağıt.",
       "compatibleThemes": [
         "discovery",
@@ -1187,6 +1189,7 @@
     {
       "id": "object_compass_001",
       "name": "pirinç pusula",
+      "titleName": "Pirinç Pusula",
       "description": "Yönü gösteren alet.",
       "compatibleThemes": [
         "discovery"
@@ -1209,6 +1212,7 @@
     {
       "id": "object_key_001",
       "name": "altın anahtar",
+      "titleName": "Altın Anahtar",
       "description": "Kilitli yerleri açan anahtar.",
       "compatibleThemes": [
         "discovery",
@@ -1233,6 +1237,7 @@
     {
       "id": "object_crystal_001",
       "name": "parlayan kristal",
+      "titleName": "Parlayan Kristal",
       "description": "Mavi renkte parlayan taş.",
       "compatibleThemes": [
         "courage",
@@ -1258,6 +1263,7 @@
     {
       "id": "object_bell_001",
       "name": "gümüş çan",
+      "titleName": "Gümüş Çan",
       "description": "Güzel ses çıkaran küçük çan.",
       "compatibleThemes": [
         "friendship"
@@ -1281,6 +1287,7 @@
     {
       "id": "object_feather_001",
       "name": "renkli tüy",
+      "titleName": "Renkli Tüy",
       "description": "Kuşlardan düşmüş yumuşak tüy.",
       "compatibleThemes": [
         "discovery"
@@ -1305,6 +1312,7 @@
     {
       "id": "object_shell_001",
       "name": "deniz kabuğu",
+      "titleName": "Deniz Kabuğu",
       "hasPossessiveEnding": true,
       "description": "İçinden deniz sesi gelen kabuk.",
       "compatibleThemes": [
@@ -1332,6 +1340,7 @@
     {
       "id": "object_tiny_book_001",
       "name": "minik kitap",
+      "titleName": "Minik Kitap",
       "description": "İçinde sırlar yazan kitap.",
       "compatibleThemes": [
         "problem_solving",
@@ -1352,6 +1361,7 @@
     {
       "id": "object_star_stone_001",
       "name": "yıldız taşı",
+      "titleName": "Yıldız Taşı",
       "hasPossessiveEnding": true,
       "description": "Yıldız şeklinde parlak taş.",
       "compatibleThemes": [
@@ -1378,6 +1388,7 @@
     {
       "id": "object_ribbon_001",
       "name": "kırmızı kurdele",
+      "titleName": "Kırmızı Kurdele",
       "description": "İpekten yapılmış uzun kurdele.",
       "compatibleThemes": [
         "friendship"
@@ -1402,6 +1413,7 @@
     {
       "id": "object_magnifying_glass_001",
       "name": "büyüteç",
+      "titleName": "Büyüteç",
       "description": "Küçük şeyleri büyüten cam.",
       "compatibleThemes": [
         "discovery"
@@ -1421,6 +1433,7 @@
     {
       "id": "object_rope_001",
       "name": "sağlam ip",
+      "titleName": "Sağlam İp",
       "description": "Uzun ve kalın bir ip.",
       "compatibleThemes": [
         "problem_solving",
@@ -1439,6 +1452,7 @@
     {
       "id": "object_flute_001",
       "name": "tahta flüt",
+      "titleName": "Tahta Flüt",
       "description": "Üfleyince güzel ses çıkaran alet.",
       "compatibleThemes": [
         "friendship",
@@ -1462,6 +1476,7 @@
     {
       "id": "object_seed_001",
       "name": "sihirli tohum",
+      "titleName": "Sihirli Tohum",
       "description": "Hemen büyüyebilen tohum.",
       "compatibleThemes": [
         "discovery",
@@ -1486,6 +1501,7 @@
     {
       "id": "object_coin_001",
       "name": "eski madeni para",
+      "titleName": "Eski Madeni Para",
       "description": "Üzerinde garip şekiller olan para.",
       "compatibleThemes": [
         "discovery"
@@ -1508,6 +1524,7 @@
     {
       "id": "object_mirror_001",
       "name": "el aynası",
+      "titleName": "El Aynası",
       "description": "Işığı yansıtabilen küçük ayna.",
       "compatibleThemes": [
         "problem_solving"
@@ -1527,6 +1544,7 @@
     {
       "id": "object_bag_001",
       "name": "bez çanta",
+      "titleName": "Bez Çanta",
       "description": "İçine eşya konulabilen çanta.",
       "compatibleThemes": [
         "discovery"
@@ -1550,6 +1568,7 @@
     {
       "id": "object_stick_001",
       "name": "parlak asa",
+      "titleName": "Parlak Asa",
       "description": "Ucu parlayan tahta çubuk.",
       "compatibleThemes": [
         "courage",
@@ -1572,6 +1591,7 @@
     {
       "id": "object_goggles_001",
       "name": "kaşif gözlüğü",
+      "titleName": "Kaşif Gözlüğü",
       "hasPossessiveEnding": true,
       "description": "Her şeyi daha net gösteren gözlük.",
       "compatibleThemes": [

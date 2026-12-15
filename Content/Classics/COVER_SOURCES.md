@@ -8,13 +8,13 @@ Asset adları `MagicPaper/Assets.xcassets/Classics/classic-<slug>.imageset` içi
 
 Kural:
 - Ressam en az 70 yıl önce ölmüş olmalı (TR ve AB).
-- Eser 1930'dan önce basılmış olmalı (ABD).
-- Commons lisansı "Public domain" olmalı.
+- 2026 ABD kontrolünde 1 Ocak 1931 öncesi basım ve ilgili yayın geçmişi belgelenir.
+- Kamu malı durumu veya ticari kullanıma izin veren lisans belgelenir.
 - Kaynak URL Wikimedia Commons dosya sayfası.
 
 İndirme tarihi 13 Ekim 2026. İndirmeyi Batuhan onayladı.
 
-| slug | ressam (ölüm) | eser, yıl | Commons dosyası |
+| slug | ressam (ölüm) | eser, yıl | Kaynak |
 |---|---|---|---|
 | rapunzel | Johnny Gruelle (1938) | Grimm's Fairy Stories, Cupples & Leon, 1914/1922 | File:Johnny Gruelle illustration - Rapunzel - Project Gutenberg etext 11027.jpg |
 | kirmizi-baslikli-kiz | Jessie Willcox Smith (1935) | A Child's Book of Stories, 1911 | File:Little Red Riding Hood - J. W. Smith.jpg |
@@ -24,8 +24,8 @@ Kural:
 | uyuyan-guzel | Jessie Willcox Smith (1935) | A Child's Book of Stories, 1911 | File:A Child's Book of Stories The Sleeping Beauty.jpg |
 | pamuk-ile-gul | Jessie Willcox Smith (1935) | A Child's Book of Stories, 1911 | File:Smithsnowred.jpg |
 | kaz-cobani-kiz | Jessie Willcox Smith (1935) | A Child's Book of Stories, 1911 | File:A Child's Book of Stories The Goose Girl.jpg |
-| kurbaga-prens | Anne Anderson (1952) | Grimm's Fairy Tales, yaklaşık 1922 | File:The Frog Prince - Anne Anderson.jpg |
-| rumpelstiltskin | Anne Anderson (1952) | Grimm's Fairy Tales, yaklaşık 1922 | File:Rumplestiltskin - Anne Anderson.jpg |
+| kurbaga-prens | Walter Crane (1915) | Household Stories, Macmillan, 1882, s. 32 | [Bölüm başı çizimi](https://www.gutenberg.org/cache/epub/19068/images/illus-043.jpg) |
+| rumpelstiltskin | Walter Crane (1915) | Household Stories, Macmillan, 1882, s. 228 | [Bölüm başı çizimi](https://www.gutenberg.org/cache/epub/19068/images/illus-255.jpg) |
 | alti-kugu | Elenore Abbott (1935) | Grimm's Fairy Tales, 1920 | File:Elenore Abbott - Six Swans - 1920.jpg |
 | tavsan-ile-kaplumbaga | Arthur Rackham (1939) | Aesop's Fables, 1912 | File:Tortoise and hare rackham.jpg |
 | kadife-tavsan | William Nicholson (1949) | The Velveteen Rabbit, 1922 (kapak) | File:The Velveteen Rabbit Cover.jpg |
@@ -46,14 +46,16 @@ Batuhan 13 Ekim'de görsel üretimini onaylamadı. Bu kapaklar `pendingCovers` l
 
 İndirmeyi Batuhan onayladı (12 Kasım 2026). Kırpma: kart kenarı ve alt yazı, kitap başlığı, minyatürün yazı panelleri çıkarıldı; yükseklik en çok 1500 px, JPEG kalitesi 78-80.
 
-| slug | ressam (ölüm) | eser, yıl | Commons dosyası |
+| slug | ressam (ölüm) | eser, yıl | Kaynak |
 |---|---|---|---|
 | cirkin-ordek-yavrusu | Theo van Hoytema (1917) | Het leelijke jonge eendje, kapak, 1893 | File:Theo van Hoytema Het lelijke jonge eendje.jpg |
-| ayakkabici-ile-cuceler | Otto Kubel (1951) | "Die Heinzelmännchen" kartpostalı, tarih yazmıyor | File:Elves and the Shoemaker - Jack Zipes Historic Fairy Tale Postcard Collection - Kubel, Otto (German, 1868-1951).jpg |
-| bremen-mizikacilari | Oskar Herrfurth (1934) | "Die Bremer Stadtmusikanten" kartpostalı, tarih yazmıyor | File:Bremen Town Musicians - 53063696894 - Jack Zipes Historic Fairy Tale Postcard Collection - Herrfurth, Oskar (German, 1862-1934).jpg |
+| ayakkabici-ile-cuceler | Otto Kubel (1951) | "Die Heinzelmännchen" kartpostalı, yaklaşık 1920’lerin ortası veya öncesi | File:Elves and the Shoemaker - Jack Zipes Historic Fairy Tale Postcard Collection - Kubel, Otto (German, 1868-1951).jpg |
+| bremen-mizikacilari | Oskar Herrfurth (1934) | "Die Bremer Stadtmusikanten" kartpostalı, yaklaşık 1920’lerin ortası veya öncesi | File:Bremen Town Musicians - 53063696894 - Jack Zipes Historic Fairy Tale Postcard Collection - Herrfurth, Oskar (German, 1862-1934).jpg |
 | zumruduanka | adı bilinmeyen Safevî ressam | "Zal'ı Simurg kurtarıyor", Şehname, İsfahan, 16. yüzyılın ikinci yarısı | File:Zal rescued by the Simurgh, from a Shahnama of Firdawsi, Safavid Isfahan, Iran, second half 16th century.jpg |
 
 Notlar:
-- Kubel ve Herrfurth kartpostallarının basım yılı kaynakta yok. İki ressam da 70 yıldan önce öldüğü için TR ve AB'de serbest; "1930'dan önce basılmış" koşulu (ABD) doğrulanmadı. Commons taramayı MCAD Library adına CC BY 2.0 ile veriyor, bu yüzden künyede tarama da anılıyor.
+- MCAD Library [Kubel](https://www.flickr.com/photos/69184488@N06/53080335211/) ve [Herrfurth](https://www.flickr.com/photos/69184488@N06/53063696894/) kartlarını yaklaşık 1920’lerin ortası veya öncesine tarihlendiriyor. Taramaların lisansı [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/). Tam koleksiyon künyesi, kaynak bağlantısı, lisans ve kırpma bilgisi masal detayında yer alır.
 - Kubel kartı Heinzelmännchen adını taşıyor ama arka yazısı Grimm'in ayakkabıcı masalını anlatıyor.
 - Zümrüdüanka için Pogány'nin 1913 çizimleri Commons'ta tek tek yok (yalnızca kitabın PDF'i); onun yerine Simurg minyatürü seçildi. Minyatürde küçük Zal çıplak çizilmiş.
+
+Walter Crane çizimleri 5 Aralık 2026’da eklendi. Bölüm başı çizimlerinden odak kırpıldı, kapak oranına uyması için kâğıt tonunda boşluk eklendi. [1882 baskı kaydı](https://collections.monash.edu/nodes/view/132895).

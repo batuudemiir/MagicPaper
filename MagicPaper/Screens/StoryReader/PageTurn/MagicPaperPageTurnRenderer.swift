@@ -1,25 +1,19 @@
 import SwiftUI
 
 struct MagicPaperPageTurnRenderer<CurrentPage: View, AdjacentPage: View>: View {
-    let direction: MagicPaperPageTurnDirection
-    let progress: CGFloat
-    let isTransitioning: Bool
+    let state: MagicPaperPageTurnState
     let theme: MP.ReadTheme
     
     let currentPage: CurrentPage
     let adjacentPage: AdjacentPage
     
     init(
-        direction: MagicPaperPageTurnDirection,
-        progress: CGFloat,
-        isTransitioning: Bool,
+        state: MagicPaperPageTurnState,
         theme: MP.ReadTheme,
         @ViewBuilder currentPage: () -> CurrentPage,
         @ViewBuilder adjacentPage: () -> AdjacentPage
     ) {
-        self.direction = direction
-        self.progress = progress
-        self.isTransitioning = isTransitioning
+        self.state = state
         self.theme = theme
         self.currentPage = currentPage()
         self.adjacentPage = adjacentPage()
@@ -30,12 +24,15 @@ struct MagicPaperPageTurnRenderer<CurrentPage: View, AdjacentPage: View>: View {
             let width = proxy.size.width
             let height = proxy.size.height
             
+            let progress = state.progress
+            let direction = state.direction ?? .forward
+
             ZStack {
                 // 1. NEXT PAGE (Background)
                 adjacentPage
                     .frame(width: width, height: height)
                 
-                if isTransitioning {
+                if state.phase != .idle, width > 0 {
                     let isForward = direction == .forward
                     
                     // foldX moves from width to 0 (forward) or 0 to width (backward)
@@ -96,7 +93,6 @@ struct MagicPaperPageTurnRenderer<CurrentPage: View, AdjacentPage: View>: View {
                     // 4. TURNING PART OF CURRENT PAGE
                     let targetRotation = MagicPaperPageTurnConfiguration.maximumRotationDegrees
                     let rotationAngle = isForward ? -targetRotation * progress : targetRotation * progress
-                    let anchorX = foldX / width
                     
                     // We switch to showing the back face when rotation passes 90 degrees
                     let isBackFaceVisible = progress > (90.0 / targetRotation)

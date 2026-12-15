@@ -79,15 +79,20 @@ final class LibraryShelf {
 
     /// Creation needs confirmation before publishing the new book or charging a use.
     func saveNewStory(_ story: Story, alongside stories: [Story]) throws {
+        try saveStory(story, keeping: [story] + stories)
+    }
+
+    func saveStory(_ story: Story, keeping stories: [Story]) throws {
+        lastWrittenStoryIDs = []
         switch mode {
         case .legacy:
-            guard saveLegacy([story] + stories) else { throw NewStorySaveFailure.writeFailed }
+            guard saveLegacy(stories) else { throw NewStorySaveFailure.writeFailed }
         case .disk:
             guard let store = migration?.store, !protectedIDs.contains(story.id) else {
                 throw NewStorySaveFailure.unavailable
             }
             do {
-                try store.writeStory(story)
+                if try store.writeStory(story) { lastWrittenStoryIDs = [story.id] }
                 knownIDs.insert(story.id)
             } catch {
                 throw NewStorySaveFailure.writeFailed
@@ -112,32 +117,6 @@ final class LibraryShelf {
         case .legacy: saveLegacy(stories)
         case .disk: saveDisk(stories)
         case .readOnly: noteReadOnlySave()
-        }
-    }
-
-    /// Saves one story whose fields changed in place (reading progress, the
-    /// moment a book was opened). After cutover only that story is encoded
-    /// and written; the rest of the shelf is not touched. Before cutover the
-    /// blob is one value, so the whole shelf is written as `save` would.
-    ///
-    /// Not for adding or removing a book: `save` and `deleteStories` own
-    /// those, because only they compare the shelf with `knownIDs`.
-    func saveChanged(_ story: Story, alongside stories: [Story]) {
-        lastWrittenStoryIDs = []
-        switch mode {
-        case .legacy:
-            saveLegacy(stories)
-        case .disk:
-            guard let store = migration?.store,
-                  knownIDs.contains(story.id),
-                  !protectedIDs.contains(story.id) else { return }
-            do {
-                if try store.writeStory(story) { lastWrittenStoryIDs = [story.id] }
-            } catch {
-                logger.error("🛑 Masal dosyası yazılamadı: \(story.id.uuidString, privacy: .public)")
-            }
-        case .readOnly:
-            noteReadOnlySave()
         }
     }
 

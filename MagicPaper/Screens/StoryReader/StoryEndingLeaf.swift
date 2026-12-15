@@ -38,6 +38,7 @@ struct StoryEndingLeaf: View {
     @StateObject private var streak = MPStreak.shared
     @StateObject private var news = MPBadgeNews.shared
     @StateObject private var settings = MPSettingsStore.shared
+    @Environment(\.locale) private var interfaceLocale
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.dynamicTypeSize) private var typeSize
     /// Kaçıncı öğeye kadar göründüğü: 0 hiçbiri.
@@ -73,6 +74,12 @@ struct StoryEndingLeaf: View {
                     .accessibilityHidden(true)
             }
         }
+        // Masal sonunda boş bir yere ya da karoya dokunmak sayfa çevirmesin:
+        // sol kenar dokunuşu çocuğu son sayfaya geri atıyordu (9 Aralık
+        // incelemesi). Düğmeler kendi dokunuşunu alır; geri dönmek için
+        // kaydırma yerinde (`ReaderTimeUpLeaf` ile aynı yol).
+        .contentShape(Rectangle())
+        .onTapGesture { }
         .accessibilityElement(children: .contain)
         .accessibilityLabel("Masal bitti")
         .task(id: "\(isCurrent)-\(momentDone)") {
@@ -84,7 +91,12 @@ struct StoryEndingLeaf: View {
         }
     }
 
-    private var isBedtime: Bool { MPBedtime.isBedtime(settings: settings) }
+    /// Uyku saati ya da karanlık kâğıtta okunan uyku masalı: ikisinde de masal
+    /// sonu sessiz gece biçiminde. Gece kâğıdıyla biten uyku masalının ardından
+    /// parlak mor gök ve tam ekran rozet gelmesin (9 Aralık incelemesi).
+    private var isBedtime: Bool {
+        MPBedtime.isBedtime(settings: settings) || (story.origin?.mode == .bedtime && theme.isDark)
+    }
 
     private var hasAwards: Bool { !news.fresh.isEmpty || !news.freshStarLevels.isEmpty }
     /// Anın yalnızca gündüz ve yalnızca bir kez gösterildiği.
@@ -100,13 +112,6 @@ struct StoryEndingLeaf: View {
     private func markAwardsSeen() {
         guard let child = story.childProfileID, hasAwards else { return }
         MPBadgeStore().markSeen(news.fresh.map(\.id) + news.freshStarLevels.map(\.id), for: child)
-    }
-
-    /// Yıldız puanı (rozet planı 5b): harcamayla düşmez.
-    private var starScore: Int? {
-        ProfileManager.shared.currentProfile.map {
-            MPStars.score(for: $0, stories: StoryGenerationManager.shared.stories)
-        }
     }
 
     @ViewBuilder
@@ -132,8 +137,10 @@ struct StoryEndingLeaf: View {
             $0.id != story.id && $0.childProfileID == story.childProfileID
         }
         let words = MPVocabulary.newWordCount(in: story, comparedTo: others)
+        // Gündüz tam ekran rozet anı gösterildiyse aynı rozet burada ikinci kez
+        // çıkmaz (9 Aralık incelemesi: çocuk aynı ödülü iki kez görüyordu).
         let badge = news.fresh.first
-        return StoryEndingEarned.ids(isFinished: story.isFinished, hasBadge: badge != nil, newWords: words)
+        return StoryEndingEarned.ids(isFinished: story.isFinished, hasBadge: badge != nil && !hadMoment, newWords: words)
             .compactMap { id -> Earned? in
                 switch id {
                 case "sticker":
@@ -144,7 +151,7 @@ struct StoryEndingLeaf: View {
                     return .init(id: id, icon: badge.icon, tone: badge.tone, value: badge.title, label: "yeni rozet")
                 case "star":
                     return .init(id: id, icon: "star.fill", tone: .yellow, value: "+1",
-                                 label: starScore.map { "yıldız · toplam \($0)" } ?? "yıldız")
+                                 label: "yıldız")
                 case "words":
                     return .init(id: id, icon: "book.closed", tone: .sky, value: "\(words)", label: "yeni kelime")
                 default:
@@ -211,7 +218,7 @@ struct StoryEndingLeaf: View {
             hero
 
             VStack(spacing: MPSpacing.xs) {
-                Text(StoryEndingCopy.bravo(story.childName)).mpText(.cover).foregroundStyle(MP.C.textOnArt)
+                Text(StoryEndingCopy.bravo(story.childName, locale: interfaceLocale)).mpText(.cover).foregroundStyle(MP.C.textOnArt)
                     .multilineTextAlignment(.center)
                     .accessibilityAddTraits(.isHeader)
                 Text("\(story.title) masalını bitirdin.")
@@ -226,15 +233,6 @@ struct StoryEndingLeaf: View {
 
             // Faz 21: masalın tek gerçek bilgisi, yalnızca gündüz.
             if let fact = story.fact { factLeaf(fact) }
-
-            if let question, revealed > 0 {
-                VStack(spacing: MPSpacing.xs) {
-                    Text("Birlikte konuşalım").mpText(.cardTitle).foregroundStyle(theme.foreground)
-                    Text(question).mpText(.body).foregroundStyle(theme.muted)
-                }
-                .multilineTextAlignment(.center)
-                .accessibilityElement(children: .combine)
-            }
 
             if StoryColophon.hasDedication(story) { colophon }
 
@@ -285,8 +283,14 @@ struct StoryEndingLeaf: View {
     }
 
     /// Ragi'nin sorusu (Birlikte konuşalım, puansız): kazanılanlar bitince tek satır.
+    /// Soru bir kez, başlığıyla birlikte: eskiden aynı soru altta kâğıt
+    /// renginde ikinci kez yazılıyor, mor gökte okunmuyordu (9 Aralık
+    /// incelemesi). Dokunulacak bir şey değil, okunacak bir söz.
     private func talkLine(_ text: String) -> some View {
-        Text(text).mpText(.supporting).fontWeight(.semibold).foregroundStyle(MP.C.textOnArt)
+        VStack(spacing: MPSpacing.xxs) {
+            Text("Birlikte konuşalım").mpText(.footnote).foregroundStyle(MP.C.textOnArtMuted)
+            Text(text).mpText(.supporting).fontWeight(.semibold).foregroundStyle(MP.C.textOnArt)
+        }
             .multilineTextAlignment(.center)
             .fixedSize(horizontal: false, vertical: true)
             .padding(.horizontal, MPSpacing.lg)
@@ -312,7 +316,7 @@ struct StoryEndingLeaf: View {
                     ForEach(Array(items.enumerated()), id: \.element.id) { index, item in
                         let shown = revealed >= index + 2
                         tile(item, shown: shown)
-                            .frame(width: MPSize.minTouchHero * 2)
+                            .frame(width: MPSize.minTouchHero * 1.6)
                             .opacity(shown ? 1 : 0)
                             .scaleEffect(shown || reduceMotion ? 1 : 0.6)
                             .offset(y: shown || reduceMotion ? 0 : MPSpacing.md)
@@ -371,7 +375,7 @@ struct StoryEndingLeaf: View {
             VStack(spacing: MPSpacing.sm) {
                 Text("Son").mpText(.cover).foregroundStyle(theme.foreground)
                     .accessibilityAddTraits(.isHeader)
-                Text(StoryEndingCopy.goodNight(story.childName))
+                Text(StoryEndingCopy.goodNight(story.childName, locale: interfaceLocale))
                     .mpText(.body).foregroundStyle(theme.muted)
                     .multilineTextAlignment(.center)
                 if streak.currentStreak > 1 {
@@ -532,14 +536,14 @@ struct PaperStar: Shape {
 
 /// Masal sonunun sözleri. Klasiklerde çocuğun adı yok: "Bravo, !" yazılmaz.
 enum StoryEndingCopy {
-    static func bravo(_ name: String) -> String {
+    static func bravo(_ name: String, locale: Locale = Locale(identifier: "tr_TR")) -> String {
         let n = name.trimmingCharacters(in: .whitespaces)
-        return n.isEmpty ? "Bravo!" : "Bravo, \(n)!"
+        return n.isEmpty ? MPAppLanguage.interfaceText("Bravo!", locale: locale) : MPAppLanguage.interfaceFormat("Bravo, %@!", locale: locale, n)
     }
 
-    static func goodNight(_ name: String) -> String {
+    static func goodNight(_ name: String, locale: Locale = Locale(identifier: "tr_TR")) -> String {
         let n = name.trimmingCharacters(in: .whitespaces)
-        return n.isEmpty ? "İyi geceler." : "İyi geceler, \(n)."
+        return n.isEmpty ? MPAppLanguage.interfaceText("İyi geceler.", locale: locale) : MPAppLanguage.interfaceFormat("İyi geceler, %@.", locale: locale, n)
     }
 }
 

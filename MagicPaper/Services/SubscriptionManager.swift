@@ -73,7 +73,7 @@ class SubscriptionManager: ObservableObject {
             switch self {
             case .none: return "Ücretsiz"
             case .basic: return "Yıldız Kaşifi"
-            case .premium: return "Hikaye Kahramanı"
+            case .premium: return "MagicPaper Premium"
             case .ultimate: return "Sihir Ustası"
             }
         }

@@ -31,6 +31,7 @@ class StoryGenerationManager: ObservableObject {
     private let library: LibraryShelf
     private var cancellables = Set<AnyCancellable>()
 
+    private let offlineService: OfflineStoryService
     /// Beş arkadaş pilotu (B4): yeni masalı eski motorun mu P56'nın mı yazacağı.
     private let runtime: StoryRuntimeRouter
     private let p56Writer: P56StoryWriter
@@ -43,8 +44,10 @@ class StoryGenerationManager: ObservableObject {
     init(library: LibraryShelf, notifications: NotificationCenter = .default,
          runtime: StoryRuntimeRouter = .shared,
          p56Writer: P56StoryWriter = .appDefault,
-         p56Usage: StoryUsageStore = StoryUsageStore()) {
+         p56Usage: StoryUsageStore = StoryUsageStore(),
+         offlineService: OfflineStoryService? = nil) {
         self.library = library
+        self.offlineService = offlineService ?? .shared
         self.runtime = runtime
         self.p56Writer = p56Writer
         self.p56Usage = p56Usage
@@ -211,40 +214,34 @@ class StoryGenerationManager: ObservableObject {
     /// "kaldığın yer" bir sonraki açılışta yok olur. Ana sayfanın birincil
     /// kartı buna bağlı olduğu için burada bekleyemeyiz.
     ///
-    /// Yalnız bu masal yazılır (`LibraryShelf.saveChanged`, 8 Aralık 2026).
-    /// Önceden her sayfa çevirmede bütün kütüphane ana iş parçacığında yeniden
-    /// kodlanıyordu; kitaplık büyüdükçe sayfa geçişi takılıyordu. Kaynak yine
-    /// tek: ilerleme masalın kendi dosyasında durur. Kesişimden önce (eski
-    /// blob) blob tek değer olduğu için yine bütün raf yazılır.
+    /// Dosya tabanlı kitaplıkta yalnız okunan masal yazılır.
     func updateLastReadPage(storyId: UUID, page: Int) {
-        guard let index = stories.firstIndex(where: { $0.id == storyId }) else {
-            // Sessizce dönüyordu. Okuyucuya kütüphanede olmayan bir masal
-            // verildiğinde ilerleme hiçbir yere yazılmıyor, hiçbir şey de
-            // söylenmiyordu — okuma çalışıyor, kayıt çalışmıyor, arada fark
-            // yok gibi görünüyordu.
-            assertionFailure("İlerleme yazılamadı: '\(storyId)' kütüphanede yok.")
-            logger.error("🛑 İlerleme yazılamadı: '\(storyId)' kütüphanede yok.")
+        guard let story = getStory(id: storyId) else { return }
+        saveReadingPosition(storyID: storyId, childID: story.childProfileID,
+                            resumePage: nil, furthestPage: page)
+    }
+
+    func saveReadingPosition(storyID: UUID, childID: UUID?, resumePage: Int?, furthestPage: Int?) {
+        guard let index = stories.firstIndex(where: { $0.id == storyID && $0.childProfileID == childID }) else {
             return
         }
-
-        guard stories[index].lastReadPage != page else { return }
-        stories[index].lastReadPage = page
-        stories[index].lastReadAt = Date()
-        library.saveChanged(stories[index], alongside: stories)
-        // Tembel yazımı zorla indir. `synchronize()` kullanımdan kaldırıldı
-        // sayılır ve çoğu yerde gereksizdir; burada gereklidir, çünkü bu değeri
-        // yazan an ile sürecin öldüğü an arasında saniyeler olabiliyor.
-        // Kesişimden sonra (E1) dosya yazımı zaten anında iner; `flush` yalnızca
-        // eski yolda `synchronize()` çağırır.
+        var story = stories[index]
+        if let furthestPage, furthestPage > (story.lastReadPage ?? -1) {
+            story.lastReadPage = furthestPage
+        }
+        if let resumePage { story.resumePage = resumePage }
+        guard story.lastReadPage != stories[index].lastReadPage ||
+              story.resumePage != stories[index].resumePage else { return }
+        story.lastReadAt = Date()
+        stories[index] = story
+        saveReaderChange(story)
         library.flush()
-
-        logger.debug("📖 Updated reading progress for story \(storyId): page \(page)")
     }
-    
+
     /// Masal açıldı — sayfa ilerlemese bile.
     ///
     /// `updateLastReadPage` yalnızca EN İLERİ sayfa değiştiğinde yazar, ki
-    /// doğrusu budur: gereksiz yazma masalı (eski blobda bütün rafı) yeniden JSON'a
+    /// doğrusu budur: gereksiz yazma bütün `[Story]` dizisini yeniden JSON'a
     /// çevirmek demek. Ama o kural tek başına "en son hangi masalı okudu"
     /// sorusunu yanlış cevaplıyor: 3. sayfada bıraktığı masalı bu akşam açıp
     /// aynı sayfayı tekrar okuyan bir çocuk hiçbir iz bırakmıyor, ve ana sayfa
@@ -254,7 +251,22 @@ class StoryGenerationManager: ObservableObject {
     func markOpened(storyId: UUID) {
         guard let index = stories.firstIndex(where: { $0.id == storyId }) else { return }
         stories[index].lastReadAt = Date()
-        library.saveChanged(stories[index], alongside: stories)
+        stories[index].awaitsFirstOpening = nil
+        saveReaderChange(stories[index])
+    }
+
+    private func saveReaderChange(_ story: Story) {
+        do {
+            try library.saveStory(story, keeping: stories)
+        } catch {
+            logger.error("Okuma konumu kaydedilemedi")
+        }
+    }
+
+    func leavePreparedStoryOnShelf(_ id: UUID) {
+        guard let index = stories.firstIndex(where: { $0.id == id && $0.awaitsFirstOpening == true }) else { return }
+        stories[index].awaitsFirstOpening = nil
+        saveStories()
     }
 
     func getStory(id: UUID) -> Story? {
@@ -290,12 +302,14 @@ extension StoryGenerationManager {
         subOption: String? = nil,
         seed: String? = nil,
         family: FamilyCharacter? = nil,
-        occasion: OccasionRequest? = nil
+        occasion: OccasionRequest? = nil,
+        awaitsFirstOpening: Bool = false
     ) async throws -> Story {
+        try Task.checkCancellation()
         isGenerating = true
         defer { isGenerating = false }
 
-        let service = OfflineStoryService.shared
+        let service = offlineService
         // E2: everything the story is written from, gathered in one place.
         let context = StoryContextBuilder().build(
             for: profile, library: stories, mode: mode, strategy: strategy,
@@ -305,7 +319,7 @@ extension StoryGenerationManager {
         // Beş arkadaş pilotu (B4, K-B): P56 yalnız isteğin tamamını taşıyabildiğinde
         // yazar; taşıyamazsa ya da yazamazsa aynı bağlamla eski yol yazar.
         lastRuntimeDecision = nil
-        if let mode {
+        if let mode, context.requestedLanguage == .turkish {
             var decision = await runtime.decide(StoryRuntimeRequest(
                 age: profile.age, mode: mode, companionID: companionID, family: family,
                 topicID: subOption, occasion: occasion?.kind.rawValue, safety: service.currentSafety))
@@ -319,7 +333,7 @@ extension StoryGenerationManager {
                         // Okuma geçmişi (27 Kasım): okunanlar atlanır, göz atılanlar
                         // sonra gelir, Sürpriz çocuğun bitirdiği arkadaşlara yaslanır.
                         let usage = p56Usage.stats(for: profile.id)
-                        let story = try p56Writer.write(
+                        var story = try p56Writer.write(
                             context: context, mode: mode, strategy: strategy,
                             safety: service.currentSafety, package: package, seed: seed,
                             recentBookIDs: P56RecentBooks.ids(forChild: profile.id, in: stories),
@@ -333,10 +347,13 @@ extension StoryGenerationManager {
                             decision = StoryRuntimeDecision(route: .p56(writtenSource), reason: nil)
                         }
                         lastRuntimeDecision = decision
-                        stories.insert(story, at: 0)
-                        saveStories()
+                        try Task.checkCancellation()
+                        story.awaitsFirstOpening = awaitsFirstOpening ? true : nil
+                        try persistNewStory(story)
                         MPFunnel().record(.firstStory)
                         return story
+                    } catch is CancellationError {
+                        throw CancellationError()
                     } catch {
                         // Son rota gerçekten yazan motordur (Codex incelemesi, 25 Kasım).
                         decision = StoryRuntimeDecision(route: .legacy, reason: .composeFailed)
@@ -351,6 +368,7 @@ extension StoryGenerationManager {
             }
         }
 
+        try Task.checkCancellation()
         let composed = try service.compose(context, seed: seed)
 
         let mapped = OfflineStoryMapper.appStory(
@@ -373,7 +391,7 @@ extension StoryGenerationManager {
         let remembered = mapped
         // Görselli kitap (B2): kayıtlı bir kitap karakteri varsa ve bayrak
         // açıksa hazır sahneler eklenir; yoksa masal bugünkü gibi metin çıkar.
-        let story = await IllustratedBookBinder.illustrateIfEnabled(
+        var story = await IllustratedBookBinder.illustrateIfEnabled(
             remembered,
             composed: composed.story,
             profile: profile,
@@ -382,6 +400,8 @@ extension StoryGenerationManager {
             existing: stories
         )
 
+        try Task.checkCancellation()
+        story.awaitsFirstOpening = awaitsFirstOpening ? true : nil
         try persistNewStory(story)
         MPFunnel().record(.firstStory)
         return story
@@ -410,9 +430,12 @@ extension StoryGenerationManager {
         StoryContextBuilder.recentTitles(of: stories, for: profile, limit: limit)
     }
 
-    /// How many recent titles are avoided. A blueprint has 4-6 title
-    /// patterns; a longer memory would mark every one used and change nothing.
-    static let titleMemory = 12
+    /// How many of the child's titles are avoided: in practice the whole
+    /// library (motor denetimi, 8 Aralık 2026). With the last 12 only, a
+    /// child reading bedtime stories got a title they already had in 60-71 of
+    /// 180 stories. When every pattern of a blueprint is used, `TitleComposer`
+    /// keeps today's title, so a long memory never blocks a story.
+    static let titleMemory = 1_000
 
     /// What this child's most recent stories were made of, newest first
     /// (FAZ 12). The engine cools that content down, so the next story is

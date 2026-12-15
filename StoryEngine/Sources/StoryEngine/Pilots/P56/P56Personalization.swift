@@ -22,7 +22,7 @@ public enum P56Personalization {
         guard !name.isEmpty, name == name.trimmingCharacters(in: .whitespacesAndNewlines),
               name.count <= 60, name.allSatisfy({ $0.isLetter || $0 == " " || $0 == "-" }),
               name.contains(where: \.isLetter) else { throw P56Error.unsupported("child-name") }
-        let result = TurkishTextRenderer.render(template, slots: ["child.name": .init(name, isProperNoun: true)])
+        let result = TurkishTextRenderer.render(template, slots: ["child.name": .init(TurkishGrammar.displayName(name), isProperNoun: true)])
         guard result.isClean, !result.text.contains("{{") else { throw P56Error.integrity("rendering") }
         return result.text
     }

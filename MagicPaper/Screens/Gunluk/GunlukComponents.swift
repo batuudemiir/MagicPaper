@@ -7,6 +7,18 @@ import SwiftUI
 
 // MARK: - Kapak
 
+/// Original kapaklarında MagicPaper Originals logosu. Çoğu kapakta logo
+/// çizimin içinde; çizimde olmayan kapaklar burada, tek yerde listelenir.
+/// Yeni bir kapak logosuz gelirse adı buraya eklenir; kapak yeniden logolu
+/// çizilince buradan silinir.
+enum OriginalCoverBranding {
+    static let coversWithoutPrintedLogo: Set<String> = [
+        "original-kirmizi-atkidaki-kar-tanesi",
+    ]
+
+    static func needsLogo(_ asset: String) -> Bool { coversWithoutPrintedLogo.contains(asset) }
+}
+
 /// Boyalı kapak: yüzeyi doldurur, `focus` CSS `object-position` gibi neyin
 /// görünür kalacağını seçer. Çizimi henüz gelmemiş kapak düz renkli bir yedek
 /// olur (Rapunzel kuralının tek istisnası, `pendingCovers`).
@@ -31,6 +43,14 @@ struct ClassicCoverImage: View {
                             y: (geo.size.height - size.height) * focus.y)
                     .frame(width: geo.size.width, height: geo.size.height, alignment: .topLeading)
                     .clipped()
+                    .overlay(alignment: .top) {
+                        if OriginalCoverBranding.needsLogo(asset) {
+                            Image("Brand/originalsLogo")
+                                .resizable().scaledToFit()
+                                .frame(width: geo.size.width * 0.42)
+                                .padding(.top, geo.size.height * 0.045)
+                        }
+                    }
             } else {
                 let tone = Self.fallbackTone(seed)
                 // Ana sayfanın dili: pastel ton yalnızca zeminde, simge koyu tonda.
@@ -126,9 +146,10 @@ struct ClassicShelfCard: View {
             VStack(alignment: .leading, spacing: MPSpacing.sm) {
                 ClassicCoverTile(asset: cover, focus: focus, seed: title, width: width, height: height)
                 VStack(alignment: .leading, spacing: 1) {
-                    // İki satır: "Kırmızı Başlıklı Kız" dar kartta kesilmesin.
                     Text(title).mpText(.supporting).foregroundStyle(onDark ? MPColor.textOnAction : MPColor.textPrimary)
-                        .lineLimit(2).multilineTextAlignment(.leading)
+                        // İki satır, iki satırlık yer ayrılı: rafta kart boyları eşit,
+                        // "Kırmızı Başlıklı Kız" da kesilmez (9 Aralık incelemesi).
+                        .lineLimit(2, reservesSpace: true).multilineTextAlignment(.leading)
                         .fixedSize(horizontal: false, vertical: true)
                     Text(meta).mpText(.footnote).foregroundStyle(onDark ? MPWorldTone.lav.soft : MPColor.textSecondary)
                         .lineLimit(1)
@@ -176,7 +197,7 @@ struct ContinueClassicCard: View {
                     .mpKidSurface(MPColor.backgroundSurface, edge: MPWorldTone.lav.edge, radius: MPRadius.md)
                 VStack(alignment: .leading, spacing: 1) {
                     Text(item.title).mpText(.supporting).foregroundStyle(MPColor.textPrimary).lineLimit(1)
-                    Text("\(item.minutesLeft) dk kaldı").mpText(.footnote).foregroundStyle(MPColor.textSecondary)
+                    Text("Kaldığın yerden").mpText(.footnote).foregroundStyle(MPColor.textSecondary)
                 }
                 .padding(.horizontal, MPSpacing.xxs / 2)
             }
@@ -184,7 +205,7 @@ struct ContinueClassicCard: View {
         }
         .buttonStyle(MPPressStyle())
         .accessibilityElement(children: .combine)
-        .accessibilityLabel("\(item.title), \(item.minutesLeft) dakika kaldı")
+        .accessibilityLabel("\(item.title), kaldığın yerden devam et")
         .accessibilityHint("Kaldığın yerden devam eder")
     }
 }
@@ -202,14 +223,14 @@ struct GunlukRow<Content: View>: View {
     var body: some View {
         if let inset {
             ScrollView(.horizontal, showsIndicators: false) {
-                HStack(alignment: .top, spacing: spacing) { content() }
+                LazyHStack(alignment: .top, spacing: spacing) { content() }
                     .padding(.horizontal, inset)
                     // Kapakların sert alt kenarı kesilmesin.
                     .padding(.bottom, MP.E.widthLG + MPSpacing.xxs)
             }
         } else {
             ScrollView(.horizontal, showsIndicators: false) {
-                HStack(alignment: .top, spacing: spacing) { content() }
+                LazyHStack(alignment: .top, spacing: spacing) { content() }
                     .padding(.horizontal, MPSpacing.screenH)
                     .padding(.vertical, MPSpacing.xxs)
             }
@@ -418,7 +439,6 @@ struct GunlukNightZone<Content: View>: View {
 /// boşluğunu her sekmenin kaydırmasına verir; yalnızca nefes payı kalır.
 enum GunlukLayout {
     static var bottomClearance: CGFloat {
-        if #available(iOS 26.0, *) { return MPSpacing.xxxl }
         return MPSize.kidTabBarHeight + MPSize.minTouchKid
     }
 }

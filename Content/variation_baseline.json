@@ -1019,5 +1019,292 @@
       "var-50"
     ],
     "takenAt" : "2026-10-29T08:12:45Z"
+  },
+  {
+    "note" : "Faz 0 sonrası, 12 kesit (motor denetimi 0.6)",
+    "reports" : [
+      {
+        "band" : "5-6",
+        "blueprints" : 16,
+        "casts" : 45,
+        "closings" : 26,
+        "companions" : 22,
+        "composed" : 50,
+        "discoveries" : 21,
+        "failures" : [
+
+        ],
+        "mechanisms" : 13,
+        "mode" : "learning",
+        "openings" : 29,
+        "repeatedSentenceRate" : 0.44126984126984126,
+        "repeatedSentenceRateExcludingRefrains" : 0.44126984126984126,
+        "requested" : 50,
+        "settings" : 20
+      },
+      {
+        "band" : "5-6",
+        "blueprints" : 6,
+        "casts" : 50,
+        "closings" : 28,
+        "companions" : 19,
+        "composed" : 50,
+        "discoveries" : 17,
+        "failures" : [
+
+        ],
+        "mechanisms" : 6,
+        "mode" : "adventure",
+        "openings" : 29,
+        "repeatedSentenceRate" : 0.5349412492269635,
+        "repeatedSentenceRateExcludingRefrains" : 0.5349412492269635,
+        "requested" : 50,
+        "settings" : 17
+      },
+      {
+        "band" : "5-6",
+        "blueprints" : 4,
+        "casts" : 8,
+        "closings" : 4,
+        "companions" : 8,
+        "composed" : 50,
+        "discoveries" : 1,
+        "failures" : [
+
+        ],
+        "mechanisms" : 4,
+        "mode" : "bedtime",
+        "openings" : 7,
+        "repeatedSentenceRate" : 0.8017118402282454,
+        "repeatedSentenceRateExcludingRefrains" : 0.8017118402282454,
+        "requested" : 50,
+        "settings" : 2
+      },
+      {
+        "band" : "3-4",
+        "blueprints" : 4,
+        "casts" : 8,
+        "closings" : 4,
+        "companions" : 8,
+        "composed" : 50,
+        "discoveries" : 1,
+        "failures" : [
+
+        ],
+        "mechanisms" : 4,
+        "mode" : "bedtime",
+        "openings" : 6,
+        "repeatedSentenceRate" : 0.8103448275862069,
+        "repeatedSentenceRateExcludingRefrains" : 0.8103448275862069,
+        "requested" : 50,
+        "settings" : 2
+      },
+      {
+        "band" : "3-4",
+        "blueprints" : 8,
+        "casts" : 34,
+        "closings" : 16,
+        "companions" : 13,
+        "composed" : 50,
+        "discoveries" : 17,
+        "failures" : [
+
+        ],
+        "mechanisms" : 8,
+        "mode" : "learning",
+        "openings" : 23,
+        "repeatedSentenceRate" : 0.6153100775193798,
+        "repeatedSentenceRateExcludingRefrains" : 0.6153100775193798,
+        "requested" : 50,
+        "settings" : 14
+      },
+      {
+        "band" : "3-4",
+        "blueprints" : 4,
+        "casts" : 46,
+        "closings" : 19,
+        "companions" : 18,
+        "composed" : 50,
+        "discoveries" : 14,
+        "failures" : [
+
+        ],
+        "mechanisms" : 4,
+        "mode" : "adventure",
+        "openings" : 11,
+        "repeatedSentenceRate" : 0.7203389830508474,
+        "repeatedSentenceRateExcludingRefrains" : 0.7203389830508474,
+        "requested" : 50,
+        "settings" : 17
+      },
+      {
+        "band" : "7-8",
+        "blueprints" : 10,
+        "casts" : 41,
+        "closings" : 20,
+        "companions" : 19,
+        "composed" : 50,
+        "discoveries" : 19,
+        "failures" : [
+
+        ],
+        "mechanisms" : 10,
+        "mode" : "learning",
+        "openings" : 18,
+        "repeatedSentenceRate" : 0.5291695264241593,
+        "repeatedSentenceRateExcludingRefrains" : 0.5291695264241593,
+        "requested" : 50,
+        "settings" : 15
+      },
+      {
+        "band" : "7-8",
+        "blueprints" : 4,
+        "casts" : 44,
+        "closings" : 18,
+        "companions" : 19,
+        "composed" : 50,
+        "discoveries" : 15,
+        "failures" : [
+
+        ],
+        "mechanisms" : 4,
+        "mode" : "adventure",
+        "openings" : 21,
+        "repeatedSentenceRate" : 0.6106770833333334,
+        "repeatedSentenceRateExcludingRefrains" : 0.6106770833333334,
+        "requested" : 50,
+        "settings" : 16
+      },
+      {
+        "band" : "7-8",
+        "blueprints" : 4,
+        "casts" : 8,
+        "closings" : 4,
+        "companions" : 8,
+        "composed" : 50,
+        "discoveries" : 1,
+        "failures" : [
+
+        ],
+        "mechanisms" : 4,
+        "mode" : "bedtime",
+        "openings" : 6,
+        "repeatedSentenceRate" : 0.8139372822299652,
+        "repeatedSentenceRateExcludingRefrains" : 0.8139372822299652,
+        "requested" : 50,
+        "settings" : 2
+      },
+      {
+        "band" : "9-10",
+        "blueprints" : 10,
+        "casts" : 41,
+        "closings" : 16,
+        "companions" : 19,
+        "composed" : 50,
+        "discoveries" : 19,
+        "failures" : [
+
+        ],
+        "mechanisms" : 10,
+        "mode" : "learning",
+        "openings" : 21,
+        "repeatedSentenceRate" : 0.6185121107266436,
+        "repeatedSentenceRateExcludingRefrains" : 0.6185121107266436,
+        "requested" : 50,
+        "settings" : 15
+      },
+      {
+        "band" : "9-10",
+        "blueprints" : 4,
+        "casts" : 44,
+        "closings" : 14,
+        "companions" : 19,
+        "composed" : 50,
+        "discoveries" : 15,
+        "failures" : [
+
+        ],
+        "mechanisms" : 4,
+        "mode" : "adventure",
+        "openings" : 24,
+        "repeatedSentenceRate" : 0.6725265739983647,
+        "repeatedSentenceRateExcludingRefrains" : 0.6725265739983647,
+        "requested" : 50,
+        "settings" : 16
+      },
+      {
+        "band" : "9-10",
+        "blueprints" : 4,
+        "casts" : 8,
+        "closings" : 11,
+        "companions" : 8,
+        "composed" : 50,
+        "discoveries" : 1,
+        "failures" : [
+
+        ],
+        "mechanisms" : 4,
+        "mode" : "bedtime",
+        "openings" : 11,
+        "repeatedSentenceRate" : 0.7568165070007369,
+        "repeatedSentenceRateExcludingRefrains" : 0.7568165070007369,
+        "requested" : 50,
+        "settings" : 2
+      }
+    ],
+    "revision" : "9c2d009",
+    "seeds" : [
+      "var-1",
+      "var-2",
+      "var-3",
+      "var-4",
+      "var-5",
+      "var-6",
+      "var-7",
+      "var-8",
+      "var-9",
+      "var-10",
+      "var-11",
+      "var-12",
+      "var-13",
+      "var-14",
+      "var-15",
+      "var-16",
+      "var-17",
+      "var-18",
+      "var-19",
+      "var-20",
+      "var-21",
+      "var-22",
+      "var-23",
+      "var-24",
+      "var-25",
+      "var-26",
+      "var-27",
+      "var-28",
+      "var-29",
+      "var-30",
+      "var-31",
+      "var-32",
+      "var-33",
+      "var-34",
+      "var-35",
+      "var-36",
+      "var-37",
+      "var-38",
+      "var-39",
+      "var-40",
+      "var-41",
+      "var-42",
+      "var-43",
+      "var-44",
+      "var-45",
+      "var-46",
+      "var-47",
+      "var-48",
+      "var-49",
+      "var-50"
+    ],
+    "takenAt" : "2026-12-08T09:02:06Z"
   }
 ]
