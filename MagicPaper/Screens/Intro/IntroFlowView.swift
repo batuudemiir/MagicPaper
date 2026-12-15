@@ -23,6 +23,9 @@ struct IntroFlowView<Welcome: View>: View {
     @State private var ragiCheer = false
     @State private var wipe = false
     @State private var wipeGrow = false
+    /// Açılış anı (splash C): mor ekranda hilal belirir, parıltılar yanar, sonra
+    /// ilk sayfa yerine oturur. Yalnızca ilk sayfadan başlarken, bir kez.
+    @State private var opening: Bool
     @State private var wipeOrigin = CGPoint.zero
     @AccessibilityFocusState private var focusedPage: IntroPage?
     @ObservedObject private var settings = MPSettingsStore.shared
@@ -48,6 +51,7 @@ struct IntroFlowView<Welcome: View>: View {
          onClose: (() -> Void)? = nil, @ViewBuilder welcome: @escaping () -> Welcome) {
         _page = State(initialValue: start)
         _revealed = State(initialValue: preview ? Set(IntroPage.allCases) : [])
+        _opening = State(initialValue: start == .lamp && !preview)
         self.preview = preview
         self.reduceMotionOverride = reduceMotionOverride
         self.onClose = onClose
@@ -61,6 +65,11 @@ struct IntroFlowView<Welcome: View>: View {
                     .transition(.opacity)
             } else {
                 story
+                    .transition(.opacity)
+            }
+
+            if opening {
+                IntroOpening(reduceMotion: reduceMotion)
                     .transition(.opacity)
             }
 
@@ -103,6 +112,7 @@ struct IntroFlowView<Welcome: View>: View {
 
                 VStack(spacing: 0) {
                     topBar
+                        .opacity(opening ? 0 : 1)
                     pages(width: width)
                     MPButton(title: page == .forest ? IntroCopy.start : IntroCopy.next,
                              kind: .onColor, size: .hero, fullWidth: true) { advance() }
@@ -116,6 +126,8 @@ struct IntroFlowView<Welcome: View>: View {
                         }
                         .padding(.horizontal, MPSpacing.screenH)
                         .padding(.bottom, MPSpacing.lg)
+                        .opacity(opening ? 0 : 1)
+                        .offset(y: opening ? MPSpacing.xxxl : 0)
                         .zIndex(2)
                 }
             }
@@ -392,6 +404,12 @@ struct IntroFlowView<Welcome: View>: View {
     }
 
     private func pageOpened() async {
+        if opening {
+            if !preview { MPSound.play(.lamp) }
+            do { try await Task.sleep(for: .milliseconds(reduceMotion ? 700 : 1500)) } catch { return }
+            withAnimation(reduceMotion ? .easeInOut(duration: 0.3) : MP.M.slow) { opening = false }
+            visited.insert(.lamp)
+        }
         focusedPage = page
         if !revealed.contains(page) {
             do { try await Task.sleep(for: .milliseconds(90)) } catch { return }
@@ -418,6 +436,47 @@ struct IntroFlowView<Welcome: View>: View {
         } else {
             MPSound.stopLoop(fadeOut: page == .welcome && scenePhase == .active ? 1 : 0)
         }
+    }
+}
+
+/// Açılış anı: lansman ekranının morunda hilal büyüyerek belirir, etrafında
+/// parıltılar sırayla yanar. Yazı yok; ilk sayfanın başlığı ardından gelir.
+private struct IntroOpening: View {
+    let reduceMotion: Bool
+    @State private var lit = false
+
+    var body: some View {
+        GeometryReader { proxy in
+            let d = min(proxy.size.width * 0.42, 180)
+            ZStack {
+                MP.C.introPurple
+                Circle()
+                    .fill(MP.C.introMoon.opacity(0.18))
+                    .frame(width: d * 1.9, height: d * 1.9)
+                    .scaleEffect(lit ? 1 : 0.4)
+                    .opacity(lit ? 1 : 0)
+                IntroMoon(diameter: d)
+                    .rotationEffect(.degrees(lit ? -12 : -40))
+                    .scaleEffect(lit ? 1 : 0.3)
+                    .opacity(lit ? 1 : 0)
+                ForEach(0..<5) { index in
+                    let angle = Double(index) * 72 - 90
+                    let r = d * 0.95
+                    IntroSparkle()
+                        .fill(index.isMultiple(of: 2) ? MP.C.introStar : MP.C.introPaper)
+                        .frame(width: index == 0 ? 26 : 16, height: index == 0 ? 26 : 16)
+                        .scaleEffect(lit ? 1 : 0)
+                        .offset(x: cos(angle * .pi / 180) * r, y: sin(angle * .pi / 180) * r)
+                        .animation(reduceMotion ? nil : MP.M.pop.delay(0.35 + Double(index) * 0.08), value: lit)
+                }
+            }
+            .frame(width: proxy.size.width, height: proxy.size.height)
+        }
+        .ignoresSafeArea()
+        .animation(reduceMotion ? .easeOut(duration: 0.2) : MP.M.pop, value: lit)
+        .task { lit = true }
+        .accessibilityHidden(true)
+        .allowsHitTesting(false)
     }
 }
 

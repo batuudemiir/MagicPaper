@@ -1,3 +1,10 @@
+### 2026-12-15 · claude/project-thread-v8jcbn · Splash C + önce masal (onboarding 2)
+
+- Splash C: lansman ekranı yazısız mor (`Colors/actionPrimary`), beyaz flaş yok. İlk açılışta bir kez "masal lambası" anı: morda hilal büyüyerek belirir, beş parıltı sırayla yanar, lamba sesi; ~1,5 sn sonra ilk sayfa ("Bir varmış, bir yokmuş…") yerine oturur. Reduce Motion'da kısa çapraz geçiş.
+- Onboarding 2 "önce masal": karar (15 Aralık 2026, Batuhan) Debug ve TestFlight'ta açık (`MPFeatures.isTestFlight`: sanal alan makbuzu), App Store'da avukat onayına kadar kapalı (yalnızca imzalı uzak bayrak). Giriş ekranı da aynı kaynağı okuyor.
+- Sahne yazının altına geri alındı (sayfalama turunda çıkartmalar başlığın üstüne biniyordu).
+- Test: Linux'ta derlenmedi; CI bekleniyor. Cihazda görülmedi.
+
 ### 2026-12-12 · claude/project-thread-v8jcbn · İlk açılış: geçişler ikinci tur
 
 - Batuhan "animasyon ve geçişler"i seçti. Sayfa artık parmağı izliyor: zemin rengi kaydırırken bir sonrakine karışıyor, yazı sayfadan yavaş, çıkartmalar hızlı kayıyor (derinlik); bırakınca ya da düğmeyle yaylanarak oturuyor, kenarlarda esniyor.
