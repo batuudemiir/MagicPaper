@@ -16,8 +16,11 @@ class Wave5(unittest.TestCase):
         self.assertNotIn('.environment(\\.locale, Locale(identifier: "tr_TR"))', read('MagicPaper/DesignSystem/Pastel/MPTypography.swift'))
     def test_ui_labels_and_tab_locator(self):
         self.assertIn('LocalizedStringKey(title)',read('MagicPaper/DesignSystem/Pastel/MPButtons.swift'))
-        s=read('MagicPaper/ContentView.swift')
-        self.assertEqual(s.count('MPAppLanguage.interfaceText("Masal yaz", locale: interfaceLocale)'),2)
+        # 78c7aa01: alt çubuk sistemin TabView'ından KidTabBar'a taşındı.
+        s=read('MagicPaper/DesignSystem/Pastel/MPNavigationChrome.swift')
+        self.assertEqual(s.count('MPAppLanguage.interfaceText("Masal yaz", locale: interfaceLocale)'),1)
+        self.assertEqual(s.count('Text(verbatim: createLabel)'),2)
+        self.assertIn('.accessibilityLabel(createLabel)',s)
     def test_release_stays_gated(self):
         self.assertIn('releasedLanguages: Set<Self> = [.turkish]',read('MagicPaper/Helpers/MPAppLanguage.swift'))
     def test_date_and_creation_locale_propagation(self):
