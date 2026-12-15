@@ -602,12 +602,12 @@
               "contexts": [],
               "kind": "beat_line",
               "sourceID": "hz_s_03",
-              "sourceTextDigest": "ed4b6f2e1aae27ea",
+              "sourceTextDigest": "4037651facce161c",
               "templateID": "corpus_5-6_hesitate"
             }
           ],
           "role": "problem",
-          "text": "Deniz elini uzattı ve geri çekti. İki kez daha aynısını yaptı. Üçüncüde elini cebine soktu ve orada tuttu.",
+          "text": "Deniz elini uzattı, sonra cebine koydu. Henüz emin değildi. Emin olmak için biraz daha bakması gerekiyordu, hepsi bu kadar.",
           "unrecognisedSuffixes": [],
           "variantIDs": [
             "hz_s_03"
@@ -963,12 +963,12 @@
               "contexts": [],
               "kind": "beat_line",
               "sourceID": "hz_s_02",
-              "sourceTextDigest": "483812c29b03bb13",
+              "sourceTextDigest": "b24fdad4cb682cc7",
               "templateID": "corpus_5-6_hesitate"
             }
           ],
           "role": "problem",
-          "text": "Bir adım attı Deniz, sonra geri çekildi. Sonra bir adım daha, yine geri. Vücudu ona bir şey söylüyordu.",
+          "text": "Bir adım attı Deniz, sonra durup düşündü. Burası yeni bir yerdi ve yeni yerlerle önce tanışmak gerekirdi. Tanışmak için de biraz zaman lazımdı.",
           "unrecognisedSuffixes": [],
           "variantIDs": [
             "hz_s_02"
@@ -1295,12 +1295,12 @@
               "contexts": [],
               "kind": "beat_line",
               "sourceID": "hz_s_03",
-              "sourceTextDigest": "ed4b6f2e1aae27ea",
+              "sourceTextDigest": "4037651facce161c",
               "templateID": "corpus_5-6_hesitate"
             }
           ],
           "role": "problem",
-          "text": "Deniz elini uzattı ve geri çekti. İki kez daha aynısını yaptı. Üçüncüde elini cebine soktu ve orada tuttu.",
+          "text": "Deniz elini uzattı, sonra cebine koydu. Henüz emin değildi. Emin olmak için biraz daha bakması gerekiyordu, hepsi bu kadar.",
           "unrecognisedSuffixes": [],
           "variantIDs": [
             "hz_s_03"
@@ -1357,12 +1357,12 @@
               "contexts": [],
               "kind": "beat_line",
               "sourceID": "fc_s_03",
-              "sourceTextDigest": "ba5bcf44c6fa65c7",
+              "sourceTextDigest": "8ebf387cc9f11aca",
               "templateID": "corpus_5-6_find_own_courage"
             }
           ],
           "role": "challenge",
-          "text": "Korkusu gitmedi. Ama Deniz korkusuyla birlikte yürümeyi öğrendi, işte o kadar. Adım adım ilerledi ve bir kez bile geri bakmadı.",
+          "text": "Acele etmedi ama durmadı da. Deniz kendi hızında yürümeyi öğrendi, işte o kadar. Adım adım ilerledi ve bir kez bile geri bakmadı.",
           "unrecognisedSuffixes": [],
           "variantIDs": [
             "fc_s_03"

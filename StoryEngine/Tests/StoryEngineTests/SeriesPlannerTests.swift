@@ -558,9 +558,11 @@ final class SeriesPlannerTests: XCTestCase {
                     // pages are where a repeat would show.
                     if family == nil {
                         for (a, b) in [(0, 2), (1, 3)] {
-                            let shared = zip(result.episodes[a].pages, result.episodes[b].pages)
-                                .filter { $0.text == $1.text }.map(\.0.pageNumber)
-                            XCTAssertEqual(shared, [], "\(label): episodes \(a + 2) and \(b + 2)")
+                            let repeated = zip(result.episodes[a].pages, result.episodes[b].pages)
+                                .filter { $0.text == $1.text }
+                            let shared = repeated.map(\.0.pageNumber)
+                            let detail = repeated.map { "\($0.0.variantIDs.map(\.rawValue)) / \($0.1.variantIDs.map(\.rawValue)): \($0.0.text)" }
+                            XCTAssertEqual(shared, [], "\(label): episodes \(a + 2) and \(b + 2) \(detail)")
                         }
                     }
                     // Composing again from the plan alone gives the same text.

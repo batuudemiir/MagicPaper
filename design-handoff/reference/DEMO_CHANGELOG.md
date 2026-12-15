@@ -1,3 +1,10 @@
+### 2026-12-15 · claude/motor-faz1-uyku-1796741797 · Motor yığınının birleşme öncesi düzeltmeleri
+
+- 3-4 yaş "paylaşılan battaniye" uyku masalında 4. sayfa bazı mekân ve dost eşleşmelerinde kurulamıyordu; bu sayfaya beş kısa satır eklendi ("... yanına usulca sokuldu" gibi).
+- 5-6 "küçük adım" satırı yeniden yazılırken öğrettiği "karıncalanmak" kelimesi düşmüştü; kelime sakin bir anlamla geri kondu ("Parmak uçları tatlı tatlı karıncalanıyordu").
+- Uygulama testleri: eski beş kitabın sabit metni yeni eşik satırlarına güncellendi (kaydedilmiş masallar değişmez); güvenlik cümlesi testi artık gece bahçesinin "karanlık" konusuyla sınanıyor, çünkü katalogda tedirgin sayfalı örgü kalmadı.
+- Test: StoryEngine ve iOS testleri CI'da (macOS). Telefonda denenmedi.
+
 ### 2026-12-12 · claude/project-thread-v8jcbn · İlk açılış: cesur, renkli tanıtım sayfaları
 
 - Batuhan PR #44'teki boyalı tam ekran sayfaları beğenmedi; referanslarındaki startup App Store diliyle yeniden yazıldı: dört sayfa tek renk zemin (mor, sarı, lila, gece moru), dev Baloo başlık, büyük Ragi kenardan taşar, beyaz çıkartmalar (çip, balon, adı değişen kitap kapağı, "15 dk" etiketi, beş arkadaş madalyonu, hilal, parıltılar).
@@ -7,6 +14,49 @@
 - NavigationFlowTests'te birden çok "Masalı aç" eşleşmesi `.firstMatch` ile düzeltildi.
 - Bilerek değişmedi: `storyBeforeAccount` kapalı, onay metni ve hukuk bağlantıları.
 - Test: Linux'ta derlenemedi; CI ve snapshot kaydı bekleniyor. Cihazda/simülatörde görülmedi.
+
+### 2026-12-09 · claude/motor-faz1-uyku-1796741797 · Masal motoru Faz 1: uyku içeriği
+
+- Uyku masalları için 4 yeni oda (Yıldız Tavanlı, Çatı Katındaki, Ranzalı, Sarı Lambalı) ve 6 yeni ses (hıçkırık, esneme, iç çekiş, mırıltı, tıkırtı, mızıldanma). Her odanın dört bantta kendi açılış ve kapanış satırları (64 satır).
+- 3-4, 5-6 ve 7-8 bantlarında uyku masalının ortadaki yedi sahnesine dörder yeni satır (84 satır, sahne başına 4 → 8). Uyku başlıklarına sesin kapak adıyla kalıplar.
+- Uyku serisinin "kalma" bölümleri sesi keşif olarak almıyor (pencerede bulunan küçük şeyi anlatıyorlar).
+- Masal ailem fixture'ı yeni içerikle yenilendi; motor-denetimi iş akışına seçili testleri koşan hızlı tur eklendi.
+- Test: StoryEngine CI'da (macOS). Telefonda denenmedi.
+
+### 2026-12-09 · claude/motor-uyku-olay-orgusu-1796776539 · Uyku masallarına iki yeni olay örgüsü
+
+- 5-6 yaş: "Günü geri saymak". Küçük dost bugünü birlikte saymayı önerir, çocuk sabırla bakar, ev toparlanır (6 yeni öneri satırı, 4 eşli bakım satırı).
+- 7-8 yaş: "Aya konuşmak". Ev sessizleşince çocuk pencereye gider, aya içinden günü anlatır (6 yeni satır). 9-10'daki örgünün küçük kardeşi.
+- İki örgü de yalnız kendi satırlarını okuyor; diğer uyku masallarının metni değişmedi.
+- Test: StoryEngine CI'da (macOS). Telefonda denenmedi. Metinler taslak, Batuhan okuyacak.
+
+### 2026-12-09 · claude/motor-dokuz-on-orgu-1796785546 · 9-10 yaşa kendi üç olay örgüsü
+
+- "Onun adına konuşmak": çocuk, derdini anlatamayan küçük arkadaşı adına sakin ve net konuşur (8 yeni 9-10 satırı).
+- "Vazgeçmek": çocuk kendine ait bir şeyi tartar ve gönüllü verir; kimse övmez, kimse zorlamaz (8 yeni satır).
+- "İki bakış": çocuk ve arkadaş gerçeğin yarısını tutar, yer değiştirince bütünü görürler (4 yeni satır).
+- Üçü de 7-8'de yok; 9-10 artık 7-8'in örgülerini tekrarlamaktan fazlasını sunuyor.
+- Test: StoryEngine CI'da (macOS). Telefonda denenmedi. Metinler taslak, Batuhan okuyacak.
+
+### 2026-12-09 · claude/motor-sakin-esik-1796792571 · 5-6 yaş eşik masalları sakin hâle geldi
+
+- Sakin ayarda hiç görünmeyen iki 5-6 macerası ("Öbür yana geçmek" ve "Oyuna katılmak") artık sakin masallar arasında. Sayfa duyguları tedirginlik ve çekingenlik yerine merak, sabır ve sıcaklık.
+- Çocuk artık korktuğu için değil, emin olmak istediği için duruyor: bu iki örgünün 16 satırı yeniden yazıldı ("ayakları ilerlemedi", "kalbi hızlandı", "korkusuyla yürüdü" gibi ifadeler çıktı).
+- Bu satırları yalnız bu iki örgü okuyor; başka masalın metni değişmedi.
+- Test: StoryEngine hızlı testleri CI'da (macOS) yeşil, tam tur çalışıyor. Telefonda denenmedi. Metinler taslak, Batuhan okuyacak.
+
+### 2026-12-09 · claude/motor-uyku-orgu2-1796822603 · Uyku masallarına "paylaşılan battaniye" örgüsü (3-4, 9-10)
+
+- Yeni uyku örgüsü: küçük dost serinde uyuyamıyor, çocuk kendi yastığını, battaniyesinin ucunu ya da mendilini kendi isteğiyle paylaşıyor. Engel korku değil, serinlik.
+- 3-4 ve 9-10 bantlarına eklendi (16 yeni satır). Bu satırları yalnız bu örgü okuyor; başka masalın metni değişmedi.
+- Test: StoryEngine CI'da (macOS). Telefonda denenmedi. Metinler taslak, Batuhan okuyacak.
+
+### 2026-12-09 · claude/motor-baslik-yedek-1796824092 · Aynı başlığın tekrarı azaldı
+
+- Bir çocuk aynı olay örgüsünü çok kez okuyunca örgünün 5-6 başlık kalıbı tükeniyor ve başlık tekrar ediyordu. Artık kalıplar bitince, iki değişen parçayı birleştiren yedek başlıklar deneniyor ("Tarçın ve Solan Fide", "Gece Bahçesi'nde Solan Fide" gibi). Onlar da bittiyse eski davranış sürüyor.
+- Yedek başlıklarda soru ya da ünlem işareti yok ve çocuğun adıyla başlamıyorlar.
+- Yeni test: her mekânın adında "-de/-da" eki doğru ünlüyle geliyor ("Gece Bahçesi'nde"), her dost ve keşifle yedek başlık temiz yazılıyor.
+- Test: StoryEngine CI'da (macOS). Telefonda denenmedi.
 
 ### 2026-12-09 · claude/motor-gece-testi-1796807979 · Masal motoru testleri her gece
 
@@ -254,6 +304,16 @@ Bu dosya, MagicPaper Kids demo canvas'ının hafızası. Kaynak koddaki CLAUDE.m
 - Basılı kitap fiyatı belirlenmedi (ekranda "fiyat ve teslimat bir sonraki adımda" yazıyor).
 
 ## Değişiklik günlüğü
+
+### 2026-12-15 · claude/kok-duzeni · Depo kökü sadeleşti
+
+Batuhan'ın isteği: klasörler düzenli olsun, kullanılmayanlar temizlensin.
+
+- Altı yasal sayfa (`PRIVACY_POLICY.md`, `TERMS_OF_SERVICE.md`, `privacy.html`, `privacy_policy.html`, `terms_of_service.html`, `accessibility.html`) kökten `legal/`'e taşındı. Uygulama bu dosyalara bağlanmıyor: bağlantılar `magicpaper.app/privacy` ve `/terms` (`hosting/public`); GitHub Pages yok.
+- `ExportOptions.plist` (Ocak 2026, hiçbir betik ve iş akışı kullanmıyor) `_arsiv/`'e taşındı.
+- README'deki yasal sayfa satırı yeni yolu söylüyor. Eski planlardaki kök yollarına (`docs/*.md`) bilerek dokunulmadı: tarihsel kayıt.
+- Çalışma alanında (git dışı): `Gorseller/`, `Tanitim/`, `_arsiv/` düzeni; kökteki eski `Secrets.xcconfig` kopyası bilerek yerinde bırakıldı: içinde canlı kopyada olmayan bir RevenueCat anahtarı var, silinirse tek yerel kopyası kaybolabilir.
+- Test çalıştırılmadı: yalnızca dosya taşıma; derlemeye giren dosya yok.
 
 ### 2026-12-11 · codex/acilis-karsilama · Tekil tanıtım kontrolleri
 

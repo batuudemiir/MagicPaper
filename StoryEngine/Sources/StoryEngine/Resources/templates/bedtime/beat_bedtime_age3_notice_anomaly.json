@@ -377,6 +377,108 @@
       "familyRelations": [
         "imaginary"
       ]
+    },
+    {
+      "id": "bt3_na_f1_01",
+      "visual": [
+        {
+          "subject": "discovery",
+          "presence": "present",
+          "states": [
+            "found"
+          ]
+        }
+      ],
+      "visualReview": "reviewed",
+      "text": "Sonra pencereden {{discovery.name}} geldi. Bir kez daha.",
+      "requiredSlots": [
+        "discovery.name"
+      ],
+      "lengthClass": "paired",
+      "move": "bt3_na_f1_01",
+      "settingTraits": [
+        "isRestingPlace"
+      ],
+      "discoveryTraits": [
+        "isAudible"
+      ]
+    },
+    {
+      "id": "bt3_na_f1_02",
+      "visual": [
+        {
+          "subject": "discovery",
+          "presence": "present",
+          "states": [
+            "found"
+          ]
+        }
+      ],
+      "visualReview": "reviewed",
+      "text": "{{child.name}} tam esniyordu ki {{discovery.name}} duyuldu.",
+      "requiredSlots": [
+        "child.name",
+        "discovery.name"
+      ],
+      "lengthClass": "paired",
+      "move": "bt3_na_f1_02",
+      "settingTraits": [
+        "isRestingPlace"
+      ],
+      "discoveryTraits": [
+        "isAudible"
+      ]
+    },
+    {
+      "id": "bt3_na_f1_03",
+      "visual": [
+        {
+          "subject": "discovery",
+          "presence": "present",
+          "states": [
+            "found"
+          ]
+        }
+      ],
+      "visualReview": "reviewed",
+      "text": "Her şey sustu. Sonra pencereden {{discovery.name}} yükseldi.",
+      "requiredSlots": [
+        "discovery.name"
+      ],
+      "lengthClass": "paired",
+      "move": "bt3_na_f1_03",
+      "settingTraits": [
+        "isRestingPlace"
+      ],
+      "discoveryTraits": [
+        "isAudible"
+      ]
+    },
+    {
+      "id": "bt3_na_f1_04",
+      "visual": [
+        {
+          "subject": "discovery",
+          "presence": "present",
+          "states": [
+            "found"
+          ]
+        }
+      ],
+      "visualReview": "reviewed",
+      "text": "{{child.name}} kulak verdi. Pencereden minicik {{discovery.name}} geliyordu.",
+      "requiredSlots": [
+        "child.name",
+        "discovery.name"
+      ],
+      "lengthClass": "paired",
+      "move": "bt3_na_f1_04",
+      "settingTraits": [
+        "isRestingPlace"
+      ],
+      "discoveryTraits": [
+        "isAudible"
+      ]
     }
   ]
 }
