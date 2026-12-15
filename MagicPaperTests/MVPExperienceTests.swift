@@ -30,11 +30,13 @@ final class MVPExperienceTests: XCTestCase {
         XCTAssertEqual(profile.interests, ["animals"])
     }
 
-    func testTheSettingSurvivesARoundTrip() throws {
+    /// 8 Aralık 2026: ebeveyn ayarı kalktı. Eskiden kaydedilmiş gevşek bir
+    /// ayar artık motora gitmez; her çocuk en korumacı ayarla okur.
+    func testAStoredOlderSettingIsIgnored() throws {
         var profile = UserProfile(name: "Ada", age: 6)
         profile.safety = ContentSafety(level: .someExcitement, avoided: ["darkness"])
         let decoded = try JSONDecoder().decode(UserProfile.self, from: JSONEncoder().encode(profile))
-        XCTAssertEqual(decoded.effectiveSafety, ContentSafety(level: .someExcitement, avoided: ["darkness"]))
+        XCTAssertEqual(decoded.effectiveSafety, .mostProtective)
     }
 
     func testTheCatalogOffersTheApprovedTopicsAndNoDeath() {
