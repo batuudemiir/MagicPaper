@@ -86,8 +86,7 @@ private struct MPTextModifier: ViewModifier {
             .tracking(style.tracking)
             .lineSpacing(max(0, style.size * (style.lineHeight - 1.2)))
             .textCase(style.isUppercase ? .uppercase : nil)
-            // Türkçe büyük harf: "yeni" → "YENİ", "sesli" → "SESLİ".
-            .environment(\.locale, Locale(identifier: "tr_TR"))
+            // Respect the app locale inherited from the root view.
     }
 }
 

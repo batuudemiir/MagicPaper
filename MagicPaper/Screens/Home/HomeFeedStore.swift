@@ -22,7 +22,7 @@ final class HomeFeedStore: ObservableObject {
     /// Son hesaplanan gün: gün dönünce günün masalı ve seri yeniden seçilir.
     private var computedDay: Date
 
-    init(now: @escaping () -> Date = Date.init, calendar: Calendar = .current) {
+    init(now: @escaping () -> Date = Date.init, calendar: Calendar = .autoupdatingCurrent) {
         self.now = now
         self.calendar = calendar
         let date = now()
@@ -58,6 +58,7 @@ final class HomeFeedStore: ObservableObject {
             StoryGenerationManager.shared.objectWillChange.map { _ in () }.eraseToAnyPublisher(),
             ProfileManager.shared.objectWillChange.map { _ in () }.eraseToAnyPublisher(),
             MPStreak.shared.objectWillChange.map { _ in () }.eraseToAnyPublisher(),
+            ClassicProgressStore.shared.objectWillChange.map { _ in () }.eraseToAnyPublisher(),
             ClassicsLibrary.shared.objectWillChange.map { _ in () }.eraseToAnyPublisher(),
             DailyStoryManager.shared.objectWillChange.map { _ in () }.eraseToAnyPublisher(),
             SeriesManager.shared.objectWillChange.map { _ in () }.eraseToAnyPublisher(),

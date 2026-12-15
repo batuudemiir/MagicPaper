@@ -583,7 +583,7 @@ struct HomeModeTile: View {
                            height: large ? MPSize.minTouchHero : MPSize.iconTile)
                     .background(MPColor.backgroundSurface, in: RoundedRectangle(cornerRadius: MPRadius.md, style: .continuous))
                     .accessibilityHidden(true)
-                Text(title).mpText(.supporting).foregroundStyle(MPColor.textPrimary)
+                Text(LocalizedStringKey(title)).mpText(.supporting).foregroundStyle(MPColor.textPrimary)
                     .multilineTextAlignment(.center)
                     .fixedSize(horizontal: false, vertical: true)
             }

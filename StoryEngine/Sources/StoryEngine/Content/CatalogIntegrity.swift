@@ -994,6 +994,7 @@ public struct CatalogIntegrityChecker: Sendable {
         let carriers: [(ContentID, ContentID)] =
             catalog.objects.compactMap { o in o.factID.map { (o.id, $0) } }
             + catalog.companions.compactMap { c in c.factID.map { (c.id, $0) } }
+            + catalog.blueprints.compactMap { b in b.discoveryStory.map { (b.id, $0.factID) } }
         for (recordID, id) in carriers {
             guard let fact = defined[id] else {
                 issues.append(.init(
@@ -1331,7 +1332,8 @@ public struct CatalogIntegrityChecker: Sendable {
                                     message: "Glossary entry '\(entry.id)' has no meaning."))
             }
         }
-        for template in catalog.templates + catalog.series.templates {
+        let discoveryTemplates = catalog.blueprints.flatMap { $0.discoveryStory?.templates ?? [] }
+        for template in catalog.templates + catalog.series.templates + discoveryTemplates {
             for variant in template.variants {
                 for id in variant.words {
                     guard let entry = entries[id] else {

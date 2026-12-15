@@ -19,8 +19,5 @@ dil MagicPaper/Screens/Gunluk/Model/ClassicsCatalog.swift
 # mpShadow'un kendi gövdesi (tek kaynak).
 golge MagicPaper/DesignSystem/MPTheme.swift
 
-# "Kitap oluştur" düğmesi: Batuhan'ın sözü (26 Kasım 2026), dil kuralının istisnası (AGENTS.md "Dil").
-dil MagicPaper/Screens/StoryCreation/LittleCreationCopy.swift
-
 # Günlük'ün sonu: gece manzarası aynı renkteki gece bölgesine erir, beyaz kâğıda değil (2 Aralık 2026).
 kagit MagicPaper/Screens/Gunluk/GunlukComponents.swift

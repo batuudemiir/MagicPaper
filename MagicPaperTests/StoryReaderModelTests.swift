@@ -54,6 +54,20 @@ final class StoryReaderModelTests: XCTestCase {
         XCTAssertEqual(m.folio, "3 / 8")
     }
 
+    func testReturningToAnEarlierPageKeepsFurthestProgress() {
+        let story = ReaderFixtures.reader(ReaderFixtures.textStory(pages: 8))
+        let store = SpyProgressStore()
+        let model = StoryReaderModel(story: story, savedPage: 4, resumePage: 2, progressStore: store)
+        XCTAssertEqual(model.currentPage?.index, 2)
+        XCTAssertEqual(model.furthestPageReached, 4)
+
+        model.previous()
+        model.persistProgress()
+
+        XCTAssertEqual(store.lastResumePage, 1)
+        XCTAssertEqual(store.writeCount, 0)
+    }
+
     // 2c: sahipsiz masal (başlangıç kitabı gibi) ithaf taşımaz
     func testAStoryWithoutAChildHasNoDedication() {
         var story = ReaderFixtures.textStory(pages: 3)

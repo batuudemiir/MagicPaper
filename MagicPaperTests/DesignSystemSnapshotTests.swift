@@ -43,6 +43,35 @@ final class DesignSystemSnapshotTests: XCTestCase {
                        named: "buyuk", file: file, testName: testName, line: line)
     }
 
+    func testSnapshotIntroPages() {
+        let noon = Calendar.current.date(bySettingHour: 12, minute: 0, second: 0, of: .now)
+        for page in IntroPage.allCases {
+            for (name, motion, size) in [
+                ("normal", false, DynamicTypeSize.large),
+                ("reduce-motion", true, .large),
+                ("ax3", false, .accessibility3)
+            ] {
+                let view = IntroFlowView(start: page, preview: true, reduceMotionOverride: motion) {
+                    OnboardingView(isOnboardingComplete: .constant(false), storyFirstOverride: true, greetingDate: noon)
+                }
+                .environment(\.locale, Locale(identifier: "tr"))
+                .environment(\.dynamicTypeSize, size)
+                .environment(\.ragiHoldsStill, true)
+
+                assertSnapshot(of: view,
+                               as: .image(perceptualPrecision: 0.98,
+                                          layout: .fixed(width: Self.width, height: 874),
+                                          traits: Self.traits),
+                               named: "\(page.rawValue)-\(name)")
+                assertSnapshot(of: view,
+                               as: .image(perceptualPrecision: 0.98,
+                                          layout: .fixed(width: 375, height: 667),
+                                          traits: Self.traits),
+                               named: "\(page.rawValue)-se-\(name)")
+            }
+        }
+    }
+
     func testSnapshotButtons() {
         assertBoth(
             VStack(spacing: MP.S.x3) {

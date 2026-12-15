@@ -8,8 +8,8 @@ import SwiftUI
 /// the default the product chose is a default the parent saw.
 struct ParentConsentView: View {
     @ObservedObject private var account = AccountService.shared
-    /// Varsayılan kapalı (Faz 8; COPPA 2025, AB DSA md. 28): ebeveyn açıkça seçer.
-    @State private var shareUsage = false
+    /// Varsayılan açık (karar: 11 Aralık 2026, Batuhan); ebeveyn burada kapatabilir.
+    @State private var shareUsage = true
     @State private var agreed = false
     @State private var saving = false
     @State private var showFullText = false
@@ -27,10 +27,10 @@ struct ParentConsentView: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            MPTopBar(title: "Ebeveyn onayı") { EmptyView() }
-                .padding(.horizontal, MPSpacing.screenH)
-
             ScrollView(showsIndicators: false) {
+                IntroSceneBand()
+                MPTopBar(title: "Ebeveyn onayı") { EmptyView() }
+                    .padding(.horizontal, MPSpacing.screenH)
                 VStack(alignment: .leading, spacing: MPSpacing.xl) {
                     // Ebeveyn alanı: Ragi yok (CLAUDE.md, Design law · Ragi).
                     Text("Çocuğunun verileri güvende")
@@ -50,8 +50,8 @@ struct ParentConsentView: View {
                                     MPIconTile(systemImage: row.icon, tone: row.tone, size: 44)
                                         .accessibilityHidden(true)
                                     VStack(alignment: .leading, spacing: MPSpacing.xxs) {
-                                        Text(row.title).mpText(.cardTitle).foregroundStyle(MPColor.textPrimary)
-                                        Text(row.body).mpText(.supporting).fontWeight(.regular)
+                                        Text(LocalizedStringKey(row.title)).mpText(.cardTitle).foregroundStyle(MPColor.textPrimary)
+                                        Text(LocalizedStringKey(row.body)).mpText(.supporting).fontWeight(.regular)
                                             .foregroundStyle(MPColor.textSecondary)
                                             .fixedSize(horizontal: false, vertical: true)
                                     }
@@ -76,8 +76,8 @@ struct ParentConsentView: View {
                     MPCard(padding: MPSpacing.lg) {
                         Toggle(isOn: $shareUsage) {
                             VStack(alignment: .leading, spacing: MPSpacing.xxs) {
-                                Text(AccountCopy.usageRowTitle).mpText(.cardTitle).foregroundStyle(MPColor.textPrimary)
-                                Text(AccountCopy.usageRowBody).mpText(.footnote).fontWeight(.regular)
+                                Text(LocalizedStringKey(AccountCopy.usageRowTitle)).mpText(.cardTitle).foregroundStyle(MPColor.textPrimary)
+                                Text(LocalizedStringKey(AccountCopy.usageRowBody)).mpText(.footnote).fontWeight(.regular)
                                     .foregroundStyle(MPColor.textSecondary)
                                     .fixedSize(horizontal: false, vertical: true)
                             }
@@ -88,6 +88,7 @@ struct ParentConsentView: View {
                 .padding(.horizontal, MPSpacing.xl)
                 .padding(.vertical, MPSpacing.lg)
             }
+            .ignoresSafeArea(.container, edges: .top)
 
             MPButton(title: AccountCopy.agreeLabel, fullWidth: true, isLoading: saving) {
                 saving = true
@@ -167,10 +168,10 @@ struct AccountRestoreView: View {
                 ProgressView().controlSize(.large).tint(MPColor.actionPrimary)
                     .accessibilityHidden(true)
             }
-            Text(failed ? AccountCopy.restoreFailedTitle : AccountCopy.restoringTitle)
+            Text(LocalizedStringKey(failed ? AccountCopy.restoreFailedTitle : AccountCopy.restoringTitle))
                 .mpText(.section).foregroundStyle(MPColor.textPrimary)
                 .accessibilityAddTraits(.isHeader)
-            Text(failed ? AccountCopy.restoreFailedBody : AccountCopy.restoringBody)
+            Text(LocalizedStringKey(failed ? AccountCopy.restoreFailedBody : AccountCopy.restoringBody))
                 .mpText(.body).foregroundStyle(MPColor.textSecondary)
                 .fixedSize(horizontal: false, vertical: true)
             if failed {

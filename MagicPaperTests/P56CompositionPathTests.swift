@@ -31,12 +31,13 @@ final class P56CompositionPathTests: XCTestCase {
         UserDefaults().removePersistentDomain(forName: suite)
     }
 
-    private func manager(enabled: Bool, writer: P56StoryWriter = P56StoryWriter()) -> StoryGenerationManager {
+    private func manager(enabled: Bool, writer: P56StoryWriter = P56StoryWriter(),
+                         service: OfflineStoryService = .shared) -> StoryGenerationManager {
         let shelf = LibraryShelf(defaults: UserDefaults(suiteName: suite)!, migration: nil)
         return StoryGenerationManager(library: shelf, notifications: NotificationCenter(),
                                       runtime: StoryRuntimeRouter(isEnabled: enabled, loadSource: { P56VerifiedSource(try Self.fixture.get()) },
                                                                   archive: nil),
-                                      p56Writer: writer)
+                                      p56Writer: writer, offlineService: service)
     }
 
     private let profile = UserProfile(name: "Deniz", age: 5)
@@ -64,6 +65,45 @@ final class P56CompositionPathTests: XCTestCase {
         XCTAssertEqual(story.pages.count, 8)
         XCTAssertEqual(manager.stories.first?.id, story.id)
         XCTAssertEqual(manager.lastRuntimeDecision, StoryRuntimeDecision(route: .p56(reference), reason: nil))
+    }
+
+    func testNonTurkishRequestCannotSaveATurkishP56Story() async throws {
+        for tag in ["en-US", "en-GB", "fr-FR"] {
+            let manager = manager(enabled: true)
+            var child = profile
+            child.preferredStoryLanguageTag = tag
+            do {
+                _ = try await manager.createStory(for: child, mode: .learning,
+                                                  storyIdeaID: nil, companionID: fox, seed: "42")
+                XCTFail("Unsupported request must not produce a Turkish book: \(tag)")
+            } catch OfflineStoryService.Failure.unsupportedStoryLanguage {
+                XCTAssertTrue(manager.stories.isEmpty)
+                XCTAssertNil(manager.lastRuntimeDecision)
+            } catch {
+                XCTFail("Unexpected error: \(error)")
+            }
+        }
+    }
+
+    func testEnglishPilotWritesAndReopensWithTurkishP56Enabled() async throws {
+        let service = OfflineStoryService(englishPilotEnabled: true)
+        let manager = manager(enabled: true, service: service)
+        var child = profile
+        child.preferredStoryLanguageTag = "en-GB"
+
+        let story = try await manager.createStory(
+            for: child, mode: .adventure, storyIdeaID: nil, companionID: fox, seed: "42")
+        XCTAssertEqual(story.language, .english)
+        XCTAssertEqual(story.title, "A Light for the Path")
+        XCTAssertEqual(story.pages.count, 8)
+        XCTAssertTrue(story.pages.contains { $0.text.contains("Deniz") })
+        XCTAssertNil(story.origin?.contentSource?.p56Reference)
+        XCTAssertNil(manager.lastRuntimeDecision)
+
+        let reopened = try XCTUnwrap(self.manager(enabled: false).getStory(id: story.id))
+        XCTAssertEqual(reopened.language, .english)
+        XCTAssertEqual(reopened.title, story.title)
+        XCTAssertEqual(reopened.pages.map(\.text), story.pages.map(\.text))
     }
 
     func testWriterUsesRealChildForCompose() async throws {

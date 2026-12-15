@@ -56,7 +56,8 @@ final class AccountServiceTests: XCTestCase {
             eventQueue: queue,
             shareUsageData: { sharing },
             setShareUsageData: { _ in },
-            eraseLocal: { erasures.append($0) })
+            eraseLocal: { erasures.append($0) },
+            membershipCache: FamilyMembershipCache(defaults: defaults))
         addTeardownBlock { @MainActor in sync.stop() }
         return Harness(service: service, auth: auth, remote: remote, sink: sink, local: local, erased: { erasures })
     }
@@ -245,6 +246,26 @@ final class AccountServiceTests: XCTestCase {
         XCTAssertNotNil(h.service.account)
     }
 
+    func testRetryAfterAccountDeletionFailureKeepsDeviceAndSkipsDeletedData() async throws {
+        let h = harness()
+        try await h.service.signIn(with: .apple)
+        h.auth.deletionError = .failed
+
+        do {
+            try await h.service.deleteAccount()
+            XCTFail("expected a failure")
+        } catch {}
+        XCTAssertTrue(h.erased().isEmpty)
+
+        h.auth.deletionError = nil
+        await h.remote.setOffline(true)
+        var steps: [AccountService.DeletionStep] = []
+        try await h.service.deleteAccount { steps.append($0) }
+
+        XCTAssertEqual(steps, [.reauthenticating, .deletingAccount, .erasingDevice])
+        XCTAssertEqual(h.erased(), [false])
+    }
+
     func testCancellingTheFreshSignInDeletesNothing() async throws {
         let h = harness()
         try await h.service.signIn(with: .apple)
@@ -297,6 +318,7 @@ final class FakeAccountAuth: AccountAuth {
     var googleAvailable = true
     var calls: [String] = []
     var reauthenticationError: AccountError?
+    var deletionError: AccountError?
 
     func signIn(with provider: SignInProvider) async throws -> ParentAccount {
         calls.append("signIn")
@@ -312,6 +334,7 @@ final class FakeAccountAuth: AccountAuth {
 
     func deleteUser() async throws {
         calls.append("deleteUser")
+        if let deletionError { throw deletionError }
         current = nil
     }
 

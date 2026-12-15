@@ -10,6 +10,8 @@ struct MPSheet<Content: View, Footer: View>: View {
     var onClose: (() -> Void)? = nil
     /// Ebeveyn alanında açılan pencere ebeveyn zeminini alır (`mpSheet(area:)`).
     var area: MPArea = .kid
+    /// Boy; verilmezse çocuk alanında yarım, ebeveyn alanında tam.
+    var height: MPSheetHeight? = nil
     @ViewBuilder var content: () -> Content
     @ViewBuilder var footer: () -> Footer
 
@@ -41,13 +43,13 @@ struct MPSheet<Content: View, Footer: View>: View {
                 .padding(.bottom, MP.S.x3)
         }
         .interactiveDismissDisabled(onClose == nil)
-        .mpSheet(area == .parent ? .full : .half, area: area)
+        .mpSheet(height ?? (area == .parent ? .full : .half), area: area)
     }
 }
 
 extension MPSheet where Footer == EmptyView {
     init(title: String? = nil, onClose: (() -> Void)? = nil, area: MPArea = .kid,
-         @ViewBuilder content: @escaping () -> Content) {
-        self.init(title: title, onClose: onClose, area: area, content: content) { EmptyView() }
+         height: MPSheetHeight? = nil, @ViewBuilder content: @escaping () -> Content) {
+        self.init(title: title, onClose: onClose, area: area, height: height, content: content) { EmptyView() }
     }
 }

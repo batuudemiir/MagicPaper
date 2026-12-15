@@ -56,7 +56,8 @@ struct ReadingJourneyView: View {
         }
         .frame(maxWidth: .infinity)
         .padding(MPSpacing.lg)
-        .mpKidSurface(MPColor.backgroundSurface, edge: MPWorldTone.lav.edge)
+        // Dokunulmayan kart sert alt kenar taşımaz (tasarım yasası, 9 Aralık incelemesi).
+        .background(MPColor.backgroundSurface, in: RoundedRectangle(cornerRadius: MPRadius.card, style: .continuous))
     }
 
     private func weekStrip(_ journey: ReadingJourney) -> some View {
@@ -65,7 +66,7 @@ struct ReadingJourneyView: View {
                 VStack(spacing: MPSpacing.xs) {
                     Text(day.label).mpText(.footnote).fontWeight(.bold)
                         .foregroundStyle(day.isToday ? MPColor.actionPrimary : MPColor.textSecondary)
-                        .lineLimit(1).minimumScaleFactor(0.7)
+                        .lineLimit(1).fixedSize()
                     dayMark(day)
                 }
                 .frame(maxWidth: .infinity)
@@ -87,7 +88,8 @@ struct ReadingJourneyView: View {
                 .background(MPColor.actionPrimary, in: Circle())
                 .overlay { if day.isToday { todayRing(size) } }
         } else if day.isFuture {
-            Text("\(day.dayOfMonth)").mpText(.footnote).foregroundStyle(MPColor.textSecondary)
+            // Gelecek gün: kesik çizgili soluk daire. Üç hâl aynı dilde, hep daire.
+            Circle().strokeBorder(MPColor.borderKid.opacity(0.6), style: StrokeStyle(lineWidth: 1.5, dash: [3, 3]))
                 .frame(width: size, height: size)
         } else {
             // Okunmamış gün: boş daire, başarısızlık işareti değil.
@@ -136,7 +138,7 @@ struct ReadingJourneyView: View {
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .padding(MPSpacing.md)
-        .mpKidSurface(MPColor.backgroundSurface, edge: MPWorldTone.lav.edge)
+        .background(MPColor.backgroundSurface, in: RoundedRectangle(cornerRadius: MPRadius.card, style: .continuous))
         .accessibilityElement(children: .combine)
     }
 
@@ -145,14 +147,15 @@ struct ReadingJourneyView: View {
     private func wordsRow(_ journey: ReadingJourney) -> some View {
         Button {
             MPHaptics.tap()
-            app.router.openKidPage(.newWords(profile.id))
+            // Boşken gidilecek sayfa da boş: kelimeler masaldan gelir.
+            if journey.words.isEmpty { app.startStoryCreation() } else { app.router.openKidPage(.newWords(profile.id)) }
         } label: {
             HStack(spacing: MPSpacing.md) {
                 MPIconTile(systemImage: "textformat", tone: .mint, size: MPSize.iconTile - MPSpacing.xxs)
                 VStack(alignment: .leading, spacing: MPSpacing.xs) {
                     Text("Yeni kelimelerim").mpText(.cardTitle).foregroundStyle(MPColor.textPrimary)
                     if journey.words.isEmpty {
-                        Text("Masallarda yeni kelimeler seni bekliyor.").mpText(.supporting)
+                        Text("Bir masal oku, yeni kelimeler burada toplansın.").mpText(.supporting)
                             .foregroundStyle(MPColor.textSecondary)
                             .fixedSize(horizontal: false, vertical: true)
                     } else {
@@ -175,6 +178,9 @@ struct ReadingJourneyView: View {
                         .padding(.vertical, MPSpacing.xs)
                         .background(MPWorldTone.mint.soft, in: Capsule())
                 }
+                MPIcon("chevron.right", size: MP.G.sm, weight: .bold)
+                    .foregroundStyle(MPColor.textSecondary)
+                    .accessibilityHidden(true)
             }
             .padding(MPSpacing.md)
             .frame(minHeight: MPSize.choiceRowKid)
@@ -182,7 +188,7 @@ struct ReadingJourneyView: View {
         }
         .buttonStyle(MPPressStyle())
         .accessibilityElement(children: .combine)
-        .accessibilityHint("Yeni kelimelerimi açar")
+        .accessibilityHint(journey.words.isEmpty ? "Masal yazmayı açar" : "Yeni kelimelerimi açar")
     }
 
     private func badgeRow(_ journey: ReadingJourney) -> some View {

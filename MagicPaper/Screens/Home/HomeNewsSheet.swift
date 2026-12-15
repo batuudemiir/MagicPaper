@@ -52,6 +52,8 @@ struct HomeNewsSheet: View {
             case .masallar:
                 app.router.tab = .gunluk
                 app.router.masallarPath = []
+                // Zil seçkiyi haber veriyor: sayfanın başı değil, seçkinin kendisi.
+                app.router.masallarScrollTarget = GunlukView.weeklyAnchor
             case .tale(let id):
                 app.router.tab = .gunluk
                 app.router.masallarPath = [.tale(id)]
