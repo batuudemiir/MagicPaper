@@ -4,6 +4,7 @@
 - "Paylaşılan battaniye": dost serinde uyuyamaz, çocuk kendi yastığını ya da battaniyesinin ucunu gönüllü paylaşır (3-4 ve 9-10'da zaten vardı).
 - "Ay ışığından şekiller": çocuk ay ışığının duvara, yere, yorgana çizdiği şekillere ad koyar (tabak, köprü, göl). Gölge oyunu yok, yalnız ışık.
 - 7-8'e paylaşılan battaniye, gece yürüyüşü (5-6'da vardı) ve ay şekilleri geldi; 29 yeni satır. Aya konuşmanın eski satırları yalnız kendi masalında kalsın diye öncüllerine bağlandı.
+- 7-8 ay şekillerinde sıra: çocuk önce dostunu yatıştırıp bekler (5. sayfa), ay şekillerine sonra bakar (6. sayfa); motor beklemeyi bir emekten önce kabul etmiyor. Arkadaş adından hemen sonra gelen "de" bağlacı iki satırdan çıkarıldı.
 - 9-10'a sesleri dinlemek, gece yürüyüşü ve ay şekilleri geldi; 18 yeni satır. 9-10'un eski keşif ve aya konuşma satırları öncüllerine bağlandı, metinleri değişmedi.
 - 3-4'e gece yürüyüşü ve aya konuşmak geldi; 15 yeni kısa satır. Ay şekillerinin eski satırları kendi masalına bağlandı.
 - Uyku örgüsü her yaşta 8: 3-4'te 6'dan, diğerlerinde 5'ten. 5-6'da 24 yeni satır; gece yürüyüşünün eski satırları yalnız kendi masalında kalsın diye öncüllerine bağlandı, metinleri değişmedi.
