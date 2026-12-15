@@ -62,12 +62,23 @@ final class OfflineStoryService {
 
     private let currentSource: () throws -> CatalogSourceResolver.Resolved
     private let historical: HistoricalCatalogResolver
+    private let englishPilotEnabled: Bool
+
+    private static var englishPilotRequested: Bool {
+        #if DEBUG
+        ProcessInfo.processInfo.arguments.contains("-MP_EnglishStoryPilot")
+        #else
+        false
+        #endif
+    }
 
     init(currentSource: @escaping () throws -> CatalogSourceResolver.Resolved = {
         try CatalogSourceResolver.forThisLaunch().resolve()
-    }, historical: HistoricalCatalogResolver = .forThisBuild()) {
+    }, historical: HistoricalCatalogResolver = .forThisBuild(),
+       englishPilotEnabled: Bool? = nil) {
         self.currentSource = currentSource
         self.historical = historical
+        self.englishPilotEnabled = englishPilotEnabled ?? Self.englishPilotRequested
     }
 
     /// Etkin çocuğun içerik güvenliği ayarı (FAZ 17). Uygulama profil
@@ -502,11 +513,8 @@ final class OfflineStoryService {
         _ context: StoryContext, seed: String? = nil
     ) throws -> (story: ComposedStory, seed: String, catalogVersion: String,
                  contentSource: ContentSourceMetadata, language: StoryLanguage) {
-        #if DEBUG
-        if ProcessInfo.processInfo.arguments.contains("-MP_EnglishStoryPilot"),
-           context.preferredStoryLanguageTag.map({
-               Locale(identifier: $0).language.languageCode?.identifier == StoryLanguage.english.rawValue
-           }) ?? true,
+        if englishPilotEnabled,
+           context.requestedLanguage == .english,
            (5...6).contains(context.age), context.mode == .adventure,
            context.companionID == EnglishStoryPilot.companionID.rawValue,
            context.storyIdeaID == nil, context.subOption == nil,
@@ -517,9 +525,7 @@ final class OfflineStoryService {
                 catalog: catalog, childName: context.childName, seed: seed ?? UUID().uuidString)
             return (draft, draft.seed, catalog.version, resolved.contentSource, .english)
         }
-        #endif
-        if let tag = context.preferredStoryLanguageTag,
-           Locale(identifier: tag).language.languageCode?.identifier != StoryLanguage.turkish.rawValue {
+        if context.requestedLanguage != .turkish {
             throw Failure.unsupportedStoryLanguage
         }
         let result = try compose(

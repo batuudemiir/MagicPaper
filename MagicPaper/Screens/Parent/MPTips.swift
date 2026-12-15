@@ -17,13 +17,6 @@ struct YearbookTip: Tip {
     var image: Image? { Image(systemName: "calendar") }
 }
 
-/// Güvenlik: okuyucuda "Konuşalım" (Faz 11).
-struct TalkPromptsTip: Tip {
-    var title: Text { Text("Birlikte konuşalım") }
-    var message: Text? { Text("Okurken birkaç sayfada size bir soru önerilir. Cevabı yok, kaydedilmez. İsterseniz buradan kapatabilirsiniz.") }
-    var image: Image? { Image(systemName: "bubble.left.and.bubble.right") }
-}
-
 /// Ayarlar: akıllı hatırlatma (Faz 14).
 struct SmartReminderTip: Tip {
     var title: Text { Text("Sakin hatırlatma") }

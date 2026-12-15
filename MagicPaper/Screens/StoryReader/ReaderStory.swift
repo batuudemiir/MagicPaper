@@ -12,14 +12,18 @@ import SwiftUI
 /// Sınır burada çizilir: okuyucuya geçen şey metin, görsel ve sayfa sırasıdır.
 struct ReaderStory {
     let id: UUID
+    let childProfileID: UUID?
     let title: String
     let childName: String
     let companionID: String?
+    var openingPortrait: String? = nil
     let coverTone: MPWorldTone
     let accent: Color
     let symbol: String
     /// Masalın dünyası — dekorasyon ortamının ikincil sinyali.
     let world: MP.World
+    /// Boyalı kapağın dünyası; bilinmiyorsa kâğıt kapak.
+    let paintedWorld: MP.World?
     /// Kapak yaprağı, masalın sayfaları, ve kapanış yaprağı.
     let leaves: [ReaderLeaf]
     /// Kapak varlığının adı; kapak yaprağı yoksa `nil`.
@@ -150,6 +154,7 @@ extension ReaderStory {
 
     init(from story: Story) {
         self.id = story.id
+        self.childProfileID = story.childProfileID
         self.title = story.title
         self.childName = story.childName
         self.companionID = story.origin?.companionID
@@ -157,6 +162,7 @@ extension ReaderStory {
         self.accent = story.mpAccent
         self.symbol = story.mpSymbol
         self.world = story.mpWorld
+        self.paintedWorld = story.mpPaintedWorld
 
         // Takılı kalmış eski masal metin masalı olarak açılır: asla gelmeyecek
         // bir çizimi okuyucu beklemesin.
@@ -169,7 +175,7 @@ extension ReaderStory {
             return ReaderPage(
                 index: index,
                 title: page.title,
-                paragraphs: ReaderStory.paragraphs(of: page.text),
+                paragraphs: ReaderStory.paragraphs(of: page.text, typesetQuotes: story.language == .turkish),
                 imageRef: imageRef,
                 // Hazır sahnenin Türkçe tarifi; `visualScene` İngilizce olduğu
                 // için hiçbir zaman okunmaz (aşağıdaki `imageLabel`).
@@ -182,6 +188,10 @@ extension ReaderStory {
             )
         }
 
+        if IllustratedBookAccess.isEnabled(), !textOnly,
+           !pages.contains(where: \.hasIllustration), let companionID = story.origin?.companionID {
+            openingPortrait = CompanionPortraitCatalog.assetName(for: companionID)
+        }
         self.pageCount = pages.count
         self.textLayout = ReaderTextLayout(ageBand: story.origin?.ageBand)
         
@@ -217,13 +227,35 @@ extension ReaderStory {
     /// satırdan ayırt edemez — hepsi aynı aralıkta akar ve diyalog gövdenin
     /// içinde kaybolur. Paragrafları ayrı ayrı dizmek, konuşmayı balonsuz ve
     /// ikinci bir yazı stili olmadan ayıran şeydir (§15).
-    static func paragraphs(of text: String) -> [String] {
-        text
-            .replacingOccurrences(of: "\r\n", with: "\n")
+    static func paragraphs(of text: String, typesetQuotes: Bool = true) -> [String] {
+        text.replacingOccurrences(of: "\r\n", with: "\n")
             .components(separatedBy: "\n")
             .map { $0.trimmingCharacters(in: .whitespaces) }
             .split(whereSeparator: \.isEmpty)
-            .map { $0.joined(separator: " ") }
+            .map { lines in
+                let paragraph = lines.joined(separator: " ")
+                return typesetQuotes ? typographicQuotes(paragraph) : paragraph
+            }
+    }
+
+    /// Düz tırnak (") kâğıtta daktilo gibi duruyor (9 Aralık incelemesi):
+    /// açılan “, kapanan ” olur. Boşluktan ya da satır başından sonra gelen
+    /// tırnak açar, gerisi kapatır. Karakter sayısı değişmez; sesli okuma ve
+    /// kelime işaretleri aynı aralıkları kullanır.
+    static func typographicQuotes(_ text: String) -> String {
+        guard text.contains("\"") else { return text }
+        var out = ""
+        var previous: Character?
+        for ch in text {
+            if ch == "\"" {
+                let opens = previous == nil || previous!.isWhitespace || "([{—–-".contains(previous!)
+                out.append(opens ? "\u{201C}" : "\u{201D}")
+            } else {
+                out.append(ch)
+            }
+            previous = ch
+        }
+        return out
     }
 
     /// Hangi dosya adının yükleneceği.

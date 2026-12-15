@@ -38,11 +38,11 @@ struct LittleChoiceTile: View {
                 // Simgelerin boyu farklı: sabit kutu, yan yana karolar eşit dursun.
                 .frame(width: MPSize.minTouchHero, height: MPSize.minTouchHero)
                 .accessibilityHidden(true)
-                Text(title).mpText(.cardTitle).foregroundStyle(MPColor.textPrimary)
+                Text(LocalizedStringKey(title)).mpText(.cardTitle).foregroundStyle(MPColor.textPrimary)
                     .multilineTextAlignment(.center)
                     .fixedSize(horizontal: false, vertical: true)
                 if let note {
-                    Text(note).mpText(.footnote).foregroundStyle(MPColor.actionPrimary)
+                    Text(LocalizedStringKey(note)).mpText(.footnote).foregroundStyle(MPColor.actionPrimary)
                         .multilineTextAlignment(.center)
                 }
             }
@@ -52,7 +52,7 @@ struct LittleChoiceTile: View {
             .contentShape(Rectangle())
         }
         .buttonStyle(MPPressStyle())
-        .accessibilityLabel(accessibilityLabel ?? title)
+        .accessibilityLabel(LocalizedStringKey(accessibilityLabel ?? title))
     }
 }
 

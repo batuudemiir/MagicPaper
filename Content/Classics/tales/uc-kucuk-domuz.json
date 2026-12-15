@@ -1,0 +1,25 @@
+{
+  "slug": "uc-kucuk-domuz",
+  "title": "Üç Küçük Domuz",
+  "origin": "modern",
+  "byline": "İngiliz halk masalı",
+  "ageMin": 4,
+  "ageMax": 8,
+  "minutes": 5,
+  "summary": "Üç kardeş kendilerine ev yapınca bir kurt kapılarına gelir.",
+  "shelves": [
+    "klasikler"
+  ],
+  "attribution": "Joseph Jacobs, English Fairy Tales, Gutenberg 7439.",
+  "series": null,
+  "episode": null,
+  "soft": {
+    "pages": [
+      "Üç küçük domuz, çayıra komşu üç ev yapmaya karar vermiş. İlki samanları çatıp akşam olmadan evine girmiş. İkincisi çalıları birbirine bağlamış. Üçüncüsü taşların yanına tuğla dizmiş. Kardeşleri oyuna çağırınca bir sıra daha tuğla koymuş. Sonra kapısını asıp onlarla gün batana kadar oynamış.",
+      "Ertesi gün bir kurt, saman evin kapısına gelmiş. “Aç kapıyı!” demiş. İçeriden ses çıkmayınca koca bir nefes alıp üflemiş. Samanlar çayırın her yanına dağılmış. Küçük domuz arka taraftan çıkıp çalı eve koşmuş. İki kardeş kapıyı kapatıp yan yana durmuş.",
+      "Kurt çalı eve de üflemiş. Çalılar birbirinden ayrılıp yere serilmiş. İki kardeş yokuştaki tuğla eve koşmuş. Üçüncü kardeş kapıyı açmış, içeri girenlerin üstündeki yaprakları silkelemiş. Ardından üçü de pencereden bakmış. Kurt başlamış üflemeye. Üflemiş, üflemiş. Tuğlalardan biri bile yerinden oynamamış.",
+      "Kurt sonunda yokuş aşağı yürüyüp gitmiş. Üç küçük domuz, ertesi gün çayırdan samanları ve çalıları toplamış. Samanlardan yumuşak minderler, çalılardan bir bahçe çiti yapmışlar. Akşam üç minder de tuğla evin penceresinin önündeymiş. Yağmur başlayınca kardeşler pencereyi aralayıp çatıya düşen damlaları dinlemişler."
+    ]
+  },
+  "classic": null
+}
