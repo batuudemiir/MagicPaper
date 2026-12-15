@@ -38,6 +38,15 @@ final class HomeFeedTests: XCTestCase {
         XCTAssertEqual(HomeFeed.greeting(at: date("20:00"), calendar: calendar), "İyi geceler,")
     }
 
+    func testResumeCardCarriesTheSpecificBookIdentity() {
+        let id = UUID()
+        let resume = MPTonight.Resume(storyID: id, title: "Ay Işığı", page: 2, pageCount: 8, progress: 0.6)
+        let feed = HomeFeed.make(inputs(.resume(resume)), now: date("17:00"), calendar: calendar)
+
+        XCTAssertEqual(feed.resumeBook?.storyID, id)
+        XCTAssertEqual(feed.tonight, .resume(progress: 0.6, title: "Ay Işığı", meta: "Sayfa 2 / 8"))
+    }
+
     // MARK: - Bu akşamın kartı
 
     func testEachTonightBecomesItsCardState() {
@@ -45,14 +54,14 @@ final class HomeFeedTests: XCTestCase {
         XCTAssertEqual(HomeFeed.state(for: .resume(resume), canWrite: true),
                        .resume(progress: 0.3, title: "Ay Işığı", meta: "Sayfa 3 / 8"))
         XCTAssertEqual(HomeFeed.state(for: .unread(.init(title: "Kayıp Yıldız", minutes: 6)), canWrite: true),
-                       .unread(title: "Kayıp Yıldız", meta: "6 dakika"))
+                       .unread(title: "Kayıp Yıldız", meta: "Günün masalı"))
         XCTAssertEqual(HomeFeed.state(for: .bedtime(bedtime), canWrite: true), .bedtime(time: "20.30"))
     }
 
     func testFinishedFavoriteOffersToReadAgain() {
         let daily = MPTonight.Daily(title: "Kayıp Yıldız", minutes: 6, isReread: true)
         let state = HomeFeed.state(for: .reread(daily), canWrite: true)
-        XCTAssertEqual(state, .reread(title: "Kayıp Yıldız", meta: "6 dakika"))
+        XCTAssertEqual(state, .reread(title: "Kayıp Yıldız", meta: "Günün masalı"))
         XCTAssertEqual(HomeTonightCopy.make(state).button, "Tekrar oku")
     }
 

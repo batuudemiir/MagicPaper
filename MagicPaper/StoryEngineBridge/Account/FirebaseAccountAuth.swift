@@ -110,7 +110,7 @@ final class FirebaseAccountAuth: AccountAuth {
     }
 
     func deleteUser() async throws {
-        guard let user = Auth.auth().currentUser else { return }
+        guard let user = Auth.auth().currentUser else { throw AccountError.failed }
         do { try await user.delete() } catch { throw Self.map(error) }
     }
 

@@ -78,6 +78,10 @@ struct ParentalGateView: View {
                     VStack(spacing: MPSpacing.xs) {
                         TextField("Cevap", text: $answer)
                             .keyboardType(.numberPad)
+                            // Alan bir parola sanılıp "Otomatik Doldur" balonu
+                            // sorunun üstüne çıkıyordu (9 Aralık incelemesi).
+                            .textContentType(.oneTimeCode)
+                            .autocorrectionDisabled()
                             .focused($focused)
                             .multilineTextAlignment(.center)
                             .mpText(.page)
@@ -148,7 +152,8 @@ struct ParentalHoldGate: View {
     static let holdSeconds: Double = 2
 
     @State private var progress: Double = 0
-    @State private var pressing = false
+    @Environment(\.scenePhase) private var scenePhase
+    @GestureState private var pressing = false
     @State private var done = false
 
     var body: some View {
@@ -183,10 +188,15 @@ struct ParentalHoldGate: View {
                 // burada izlenir, süre dolunca kapı açılır.
                 .highPriorityGesture(
                     DragGesture(minimumDistance: 0)
-                        .onChanged { _ in if !pressing { pressing = true } }
-                        .onEnded { _ in release() }
+                        .updating($pressing) { _, isPressing, _ in isPressing = true }
                 )
-                .task(id: pressing) { await fill() }
+                .task(id: pressing && scenePhase == .active) {
+                    if pressing && scenePhase == .active {
+                        await fill()
+                    } else if !done {
+                        progress = 0
+                    }
+                }
                 .accessibilityElement(children: .ignore)
                 .accessibilityLabel("Büyükler için bölümünü aç")
                 .accessibilityHint("İki saniye basılı tut")
@@ -209,12 +219,6 @@ struct ParentalHoldGate: View {
             if progress >= 1 { finish(); return }
             try? await Task.sleep(for: .milliseconds(30))
         }
-    }
-
-    /// Erken bırakıldı: halka boşalır.
-    private func release() {
-        pressing = false
-        if !done { progress = 0 }
     }
 
     private func finish() {

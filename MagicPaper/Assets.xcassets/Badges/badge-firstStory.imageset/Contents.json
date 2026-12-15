@@ -1,0 +1,12 @@
+{
+  "images": [
+    {
+      "filename": "badge-firstStory.png",
+      "idiom": "universal"
+    }
+  ],
+  "info": {
+    "author": "xcode",
+    "version": 1
+  }
+}

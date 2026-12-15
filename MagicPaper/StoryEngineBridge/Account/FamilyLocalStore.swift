@@ -74,6 +74,8 @@ enum FamilyRecordMapping {
     static func payload(for story: Story) throws -> String {
         var sent = story
         sent.lastReadPage = nil
+        sent.resumePage = nil
+        sent.awaitsFirstOpening = nil
         sent.lastReadAt = nil
         sent.currentProgress = nil
         sent.coverImageFileName = nil
