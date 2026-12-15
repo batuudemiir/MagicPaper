@@ -12296,6 +12296,188 @@
           "emotion": "calm"
         }
       ]
+    },
+    {
+      "id": "bp_bedtime_nightwalk_age3_001",
+      "schemaVersion": 2,
+      "version": "1.0.0",
+      "family": "charge",
+      "arc": "bedtime",
+      "editorialName": "night walk (3-4)",
+      "preferAfterHistory": true,
+      "genre": "bedtime",
+      "theme": "kindness",
+      "ageRange": "3-4",
+      "pageCount": 6,
+      "premise": "Çocuk bir sesin peşinden pencereye gider, orada uyuyamayan küçük birini bulur, onu uyutur ve kendisi de uykuya dalar.",
+      "editorialGuidance": "15 Aralık 2026: gece yürüyüşünün 3-4 kardeşi. Taslak, Batuhan okuyacak. Sayfa 2'de pencereye yürüyüş (approach, notice_anomaly ile), sayfa 3'te tanışma ve sahiplenme birlikte. Tehlike yok; pencere yatağın üç adım ötesinde.",
+      "requires": {
+        "setting": {
+          "allOf": [
+            "isRestingPlace"
+          ]
+        },
+        "casting": [
+          "needsCare"
+        ],
+        "discovery": {
+          "allOf": [
+            "isAudible",
+            "impliesNeed"
+          ]
+        }
+      },
+      "forbids": {
+        "companion": [
+          "canCarry"
+        ],
+        "setting": [
+          "isHazardous"
+        ],
+        "nature": [
+          "person"
+        ]
+      },
+      "titlePatterns": [
+        "Pencereden Gelen Ses",
+        "Gece Yürüyüşü",
+        "Pervazdaki Misafir",
+        "{{companion.name}} ile Ay Işığı",
+        "{{child.name}} Pencerede",
+        "Pencerede {{discovery.title}}"
+      ],
+      "pages": [
+        {
+          "pageNumber": 1,
+          "role": "hook",
+          "beat": "establish_ordinary",
+          "emotion": "ease"
+        },
+        {
+          "pageNumber": 2,
+          "role": "discovery",
+          "beat": "notice_anomaly",
+          "emotion": "curiosity",
+          "supportingBeat": "approach"
+        },
+        {
+          "pageNumber": 3,
+          "role": "problem",
+          "beat": "meet_companion",
+          "emotion": "tenderness",
+          "supportingBeat": "take_charge"
+        },
+        {
+          "pageNumber": 4,
+          "role": "attempt",
+          "beat": "tend",
+          "emotion": "tenderness"
+        },
+        {
+          "pageNumber": 5,
+          "role": "resolution",
+          "beat": "patient_wait",
+          "emotion": "calm",
+          "supportingBeat": "restore"
+        },
+        {
+          "pageNumber": 6,
+          "role": "emotional_ending",
+          "beat": "warm_close",
+          "emotion": "calm"
+        }
+      ]
+    },
+    {
+      "id": "bp_bedtime_moontalk_age3_001",
+      "schemaVersion": 2,
+      "version": "1.0.0",
+      "family": "charge",
+      "arc": "bedtime",
+      "editorialName": "moonTalk (3-4)",
+      "preferAfterHistory": true,
+      "genre": "bedtime",
+      "theme": "kindness",
+      "ageRange": "3-4",
+      "pageCount": 6,
+      "premise": "Küçük biri uykuya dalarken çocuk pencereden aya bakar ve içinden iyi geceler der; sonra ikisi de uyur.",
+      "editorialGuidance": "15 Aralık 2026: moonTalk'un 3-4 kardeşi. Taslak, Batuhan okuyacak. Mekanizma sayfa 4'te (tend, yanında approach): ilgilendikten sonra aya içinden konuşmak. Ay cevap vermez; yalnızca orada.",
+      "requires": {
+        "setting": {
+          "allOf": [
+            "isRestingPlace"
+          ]
+        },
+        "casting": [
+          "needsCare"
+        ],
+        "discovery": {
+          "allOf": [
+            "isAudible",
+            "impliesNeed"
+          ]
+        }
+      },
+      "forbids": {
+        "companion": [
+          "canCarry"
+        ],
+        "setting": [
+          "isHazardous"
+        ],
+        "nature": [
+          "person"
+        ]
+      },
+      "titlePatterns": [
+        "Aya Bir Fısıltı",
+        "Ay Dinliyor",
+        "İyi Geceler Ay",
+        "{{companion.name}} Uyurken",
+        "{{child.name}} ve Ay",
+        "Pencerede {{discovery.title}}"
+      ],
+      "pages": [
+        {
+          "pageNumber": 1,
+          "role": "hook",
+          "beat": "establish_ordinary",
+          "emotion": "ease"
+        },
+        {
+          "pageNumber": 2,
+          "role": "discovery",
+          "beat": "notice_anomaly",
+          "emotion": "tenderness",
+          "supportingBeat": "meet_companion"
+        },
+        {
+          "pageNumber": 3,
+          "role": "problem",
+          "beat": "take_charge",
+          "emotion": "duty"
+        },
+        {
+          "pageNumber": 4,
+          "role": "attempt",
+          "beat": "tend",
+          "emotion": "tenderness",
+          "supportingBeat": "approach"
+        },
+        {
+          "pageNumber": 5,
+          "role": "resolution",
+          "beat": "patient_wait",
+          "emotion": "calm",
+          "supportingBeat": "restore"
+        },
+        {
+          "pageNumber": 6,
+          "role": "emotional_ending",
+          "beat": "warm_close",
+          "emotion": "calm"
+        }
+      ]
     }
   ],
   "templates": [

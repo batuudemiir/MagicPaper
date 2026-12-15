@@ -89,7 +89,9 @@ final class CatalogBundleTests: XCTestCase {
         // (15 Aralık 2026).
         // 92 ile 7-8 uykuya üç örgü: sharingWarmth, gece yürüyüşü, moonShapes.
         // 95 ile 9-10 uykuya üç örgü: sesleri dinlemek, gece yürüyüşü, moonShapes.
-        XCTAssertEqual(catalog.blueprints.count, 95)
+        // 97 ile 3-4 uykuya iki örgü: gece yürüyüşü ve moonTalk. Artık her
+        // bantta sekiz uyku örgüsü var.
+        XCTAssertEqual(catalog.blueprints.count, 97)
         // 22 with Şenlik Çayırı, the library's only *occupied* place and so the
         // only one that can afford a threshold you join rather than cross.
         // 24 with the two bedrooms the bedtime arc opens and closes in.
@@ -221,7 +223,9 @@ final class CatalogBundleTests: XCTestCase {
         // serinlik (6), paylaşmak (6) ve nöbetten sonraki eşli bakım (5).
         // 2503 → 2521: 9-10 uyku, üç örgü: gece yürüyüşü (6), ay şekilleri (6),
         // sesleri dinlemek (6).
-        XCTAssertEqual(catalog.recordCounts["variants"], 2521)
+        // 2521 → 2536: 3-4 uyku, iki örgü: pencereye yürümek (5), aya
+        // konuşmak (5) ve tanışmayla paylaşılan kısa sahiplenme (5).
+        XCTAssertEqual(catalog.recordCounts["variants"], 2536)
     }
 
     /// Yay sekiz sayfa DEĞİL, bandının sayfa sayısı kadar.
