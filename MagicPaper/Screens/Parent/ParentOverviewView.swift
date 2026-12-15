@@ -300,7 +300,7 @@ struct ParentOverviewView: View {
     private var moreSection: some View {
         ParentSection(title: "Daha fazla") {
             ParentRowButton(systemImage: "checkmark.shield", tone: .mint, title: "Masal güvenliği",
-                            subtitle: "Heyecan sınırı, kaçınılacak konular, yıldızlar") {
+                            subtitle: "Akşam sırası, konuşalım soruları, yıldızlar") {
                 app.router.parentRoute = .safety
             }
             MPRowDivider(area: .parent)
