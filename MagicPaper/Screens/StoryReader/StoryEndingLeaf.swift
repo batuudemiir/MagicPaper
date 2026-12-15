@@ -234,7 +234,7 @@ struct StoryEndingLeaf: View {
             // Faz 21: masalın tek gerçek bilgisi, yalnızca gündüz.
             if let fact = story.fact { factLeaf(fact) }
 
-            if StoryColophon.hasDedication(story) { colophon }
+            if StoryColophon.hasDedication(story) { closingAndColophon }
 
             SeriesEndingSection(story: story, theme: onSky, accent: MP.C.textOnArt)
 
@@ -398,7 +398,7 @@ struct StoryEndingLeaf: View {
                 BedtimeRoutineCard(interactive: false, foreground: theme.foreground, muted: theme.muted)
             }
 
-            if StoryColophon.hasDedication(story) { colophon }
+            if StoryColophon.hasDedication(story) { closingAndColophon }
 
             SeriesEndingSection(story: story, theme: theme, accent: accent)
 
@@ -452,6 +452,21 @@ struct StoryEndingLeaf: View {
         .opacity(revealed >= earned.count + 2 ? 1 : 0)
         .accessibilityElement(children: .combine)
         .accessibilityLabel("Bunu biliyor muydun? \(fact.statement)" + (fact.sourceName.map { " Kaynak: \($0)." } ?? ""))
+    }
+
+    /// Ritüel kapanışı (15 Aralık 2026) ve hemen altında künye: masaldan her
+    /// akşam aynı cümleyle çıkılır. Künye ile aynı küçük yazı.
+    private var closingAndColophon: some View {
+        VStack(spacing: MPSpacing.xs) {
+            if let closing = StoryColophon.ritualClosing(for: story) {
+                Text(closing)
+                    .font(MP.F.labelSM(.semibold))
+                    .foregroundStyle(onSky.muted)
+                    .multilineTextAlignment(.center)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            colophon
+        }
     }
 
     /// Kitabın son sayfasındaki künye: "MagicPaper Kitaplığı · İrem'in 12. masalı".
