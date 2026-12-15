@@ -36,7 +36,7 @@ The product should feel like a premium children's publishing experience first an
 
 ---
 
-## Current product decisions (3 Ekim 2026)
+## Current product decisions (3 Ekim 2026'dan beri; son güncelleme 11 Aralık 2026)
 
 Active roadmap: `docs/MagicPaper_Faz_Plani_Ekim.md` (continues `MagicPaper_Faz_Plani.md` from Faz 9).
 Where an older doc disagrees with that plan, the plan wins.
@@ -44,6 +44,9 @@ Where an older doc disagrees with that plan, the plan wins.
 - Text stories: on-device offline engine only. No LLM for text stories.
 - Modes: Uyku öncesi (`bedtime`), Yeni şeyler öğrenelim (`learning`), Maceraya çıkalım (`adventure`); "Bana sürpriz yap" is a selection strategy, not a mode.
 - Okul öncesinde beş arkadaş akışı “Kim gelsin?” ile başlar (26 Kasım). Ardından mod seçilir. Seçilen arkadaşla yazılabilen konular varsa her yaşta konu sorulur (karar: 9 Aralık 2026, Batuhan); uyku öncesinde konu yok. Son seçime dokununca masal yazılır. Diğer akışlarda sıra mod, varsa konu ve arkadaştır.
+- Masal ailem okul öncesi "Kim gelsin?"te (karar: 11 Aralık 2026, Batuhan): beşlinin yanında, Sürpriz'den önce en çok iki kişi (yalnızca en az bir modun taşıyabildiği ilişkide ve abonelikte açık olanlar). Kişiye dokununca onu taşıyabilen modlar, varsa konu sorulur; arkadaş yeniden sorulmaz.
+- Okuma bilgisini paylaşma (`shareUsageData`) varsayılan açık (karar: 11 Aralık 2026, Batuhan; 10 Aralık'taki "kapalı" önerisinin yerine). Ebeveyn onay ekranı bunu söyler; ebeveyn orada ya da Gizlilik ve veri'de kapatır.
+- Koyu mod şimdilik olduğu gibi kalır (karar: 11 Aralık 2026, Batuhan); yeni ekran yine koyu modda bozulmamalı.
 - Age bands: 3-4 / 5-6 / 7-8 / 9-10 (`AgeBandResolver`).
 - Series: a liked story (not a surprise one) can be continued; 5 episodes, one unlocks per day, one active series per child.
 - Parent account: Google + Apple sign-in, required in onboarding.
@@ -133,8 +136,8 @@ Calm milestone badges (rozet) are allowed (karar: 3 Ekim 2026). Rules:
 - earned only by reading (e.g. "İlk masal", "7 uyku masalı", "10 masal"), never by time spent in the app
 - never lost, never expire, no countdowns, no "almost there" pressure
 - no comparison with other children or families
-- shown at the end of a story and in "Benim köşem"; never announced by push notification
-- Benim köşem shows all badges, unearned ones locked, with an "3 / 8" count (karar: 13 Ekim 2026); no progress bars or "2 masal kaldı" copy
+- shown at the end of a story and in Profil (eski adı Benim köşem); never announced by push notification
+- Profil shows all badges, unearned ones locked, with an "3 / 8" count (karar: 13 Ekim 2026); no progress bars or "2 masal kaldı" copy
 - Rozet planı (karar: 15 Kasım 2026, Batuhan; `docs/ROZET_PLANI.md`): 69 rozet, 12 aile, kademeli katlar ve 4 gizli rozet; Rozetlerim sonunda "Masal anıları" (rekor değil). Okuma günü rozeti toplam farklı günü sayar, ardışık günü değil. Kilitli rozete dokununca yalnızca eylem cümlesi ("Bir macera masalı okuyunca açılır"), sayı yok. Gündüz masal sonunda tam ekran rozet anı (okuyucunun içinde sahne, yeni modal değil); gece sessiz tek satır. Rozet yıldız vermez
 
 Stars (yıldız, karar: 13 Ekim 2026; sabah kuralı 15 Kasım 2026): one per finished story, and one morning star only on a day a story is finished (earlier passive mornings are kept, the score never drops). Spending (karar: 8 ve 11 Kasım 2026, Batuhan; `docs/VIZYON_PLANI.md` Faz 9): a calm collection, not a reward economy:
