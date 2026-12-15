@@ -2,6 +2,7 @@
 
 - Batuhan: "Masalı yaz"dan sonra seçim sorulmaz; çocuğun adıyla rastgele bir masal yazılır (mevcut `FirstRunView`, "Bana sürpriz yap" yolu). Masal hazır olunca "Masalı oku" ya da "Şimdilik geç"; okuyucu nerede kapanırsa kapansın ya da geçilince hesap oluşturma gelir. Masal Kitaplık'ta kalır.
 - Sayfa geçişinde komşu sayfanın başlığı ekrana taşıyordu (yazı sayfadan yavaş kaydığı için %18 içeride duruyordu). Yazı artık kendi sayfasında kırpılıyor ve kayarken soluyor.
+- Batuhan (15 Aralık 2026 gece): ilk masal açılırken ve kapanırken ana sayfa görünüyordu. İlk masal artık karşılamanın içinde, üstüne açılan örtüde yazılıyor ve okunuyor (`OnboardingFirstStoryView`); kapanınca doğrudan hesap oluşturma geliyor, ana sayfa hiç görünmüyor.
 - Test: Linux'ta derlenmedi; CI bekleniyor. Cihazda görülmedi.
 
 ### 2026-12-15 · claude/project-thread-v8jcbn · Splash C + önce masal (onboarding 2)
