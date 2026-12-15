@@ -32,7 +32,7 @@ final class HomeTonightCopyTests: XCTestCase {
         XCTAssertEqual(unread.title, "Ay Köprüsü")
         XCTAssertEqual(unread.button, "Masalı oku")
         let resume = HomeTonightCopy.make(.resume(progress: 0.4, title: "Ay Köprüsü", meta: "5 dk"))
-        XCTAssertEqual(resume.button, "Devam et")
+        XCTAssertEqual(resume.button, "Kaldığın yerden oku")
     }
 
     // MARK: - Selam
@@ -54,6 +54,16 @@ final class HomeTonightCopyTests: XCTestCase {
         XCTAssertEqual(end.r, start.r, accuracy: 0.001)
         XCTAssertEqual(end.g, start.g, accuracy: 0.001)
         XCTAssertEqual(end.b, start.b, accuracy: 0.001)
+    }
+
+    /// Every reader paper must preserve readable body, metadata and name accents.
+    func testReaderPaperContrastAcrossAllThemes() {
+        for theme in MP.ReadTheme.allCases {
+            for ink in [theme.foreground, theme.muted, theme.highlight] {
+                XCTAssertGreaterThanOrEqual(Self.contrast(Self.rgb(ink), Self.rgb(theme.paper)), 4.5,
+                                            "Okuma teması: \(theme.rawValue)")
+            }
+        }
     }
 
     private static func rgb(_ color: Color) -> (r: Double, g: Double, b: Double) {

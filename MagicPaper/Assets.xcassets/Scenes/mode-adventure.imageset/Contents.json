@@ -1,5 +1,12 @@
 {
-  "images" : [ { "filename" : "mode-adventure.svg", "idiom" : "universal" } ],
-  "info" : { "author" : "xcode", "version" : 1 },
-  "properties" : { "preserves-vector-representation" : true }
+  "images": [
+    {
+      "filename": "mode-adventure.jpg",
+      "idiom": "universal"
+    }
+  ],
+  "info": {
+    "author": "xcode",
+    "version": 1
+  }
 }

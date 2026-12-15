@@ -403,8 +403,13 @@ final class LibraryCutoverTests: XCTestCase {
 
         let manager = StoryGenerationManager(library: shelf, notifications: NotificationCenter())
         XCTAssertEqual(Set(manager.stories.map(\.id)), Set(stories.map(\.id)))
+        let other = try XCTUnwrap(manager.stories.firstIndex { $0.id == stories[1].id })
+        manager.stories[other].title = "Kaydedilmemiş başlık"
+        manager.markOpened(storyId: stories[0].id)
+        XCTAssertEqual(try makeStore().readStory(id: stories[1].id)?.title, stories[1].title)
         manager.updateLastReadPage(storyId: stories[0].id, page: 2)
 
+        XCTAssertEqual(try makeStore().readStory(id: stories[1].id)?.title, stories[1].title)
         XCTAssertEqual(shelf.lastWrittenStoryIDs, [stories[0].id])
         XCTAssertEqual(legacyBlob, before)
         XCTAssertEqual(try makeStore().readStory(id: stories[0].id)?.lastReadPage, 2)

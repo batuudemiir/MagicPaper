@@ -1,0 +1,25 @@
+{
+  "slug": "bulbul",
+  "title": "Bülbül",
+  "origin": "andersen",
+  "byline": "Andersen",
+  "ageMin": 4,
+  "ageMax": 8,
+  "minutes": 4,
+  "summary": "Saraydaki en güzel şarkı, bahçeden gelen küçük bir kuşa aitmiş.",
+  "shelves": [
+    "klasikler"
+  ],
+  "attribution": "Hans Christian Andersen, Fairy Tales of Hans Christian Andersen, Gutenberg 27200.",
+  "series": null,
+  "episode": null,
+  "soft": {
+    "pages": [
+      "Bir imparatorun sarayında ince porselen fincanlar ve gümüş çanlar varmış. Ama bahçenin en güzel sesi çanlardan gelmezmiş. Akşamları bir bülbül dut ağacına konar, dalların arasından şarkı söylermiş. Bahçıvan işini bitirince bir süre ağacın altında oturur, eve öyle dönermiş.",
+      "İmparator bir gün bu sesi duyup bülbülü saraya çağırmış. Kuş, açık pencerenin önüne konup şarkısını söylemiş. Bir süre sonra saraya kurmalı bir kuş gelmiş. Altın kanatlı oyuncak hep aynı ezgiyi çalıyormuş. Herkes onu tekrar tekrar kurarken bülbül pencereden çıkıp dut ağacına dönmüş.",
+      "Bir gece kurmalı kuşun yayı durmuş. İmparator uyuyamamış, bahçe de rüzgârsız kalınca odası sessizleşmiş. Derken pencerenin önünden tanıdık bir ses gelmiş. Bülbül, imparatorun başucuna yakın dala konmuş. İmparator gözlerini kapatmış ve kuş şarkısını bitirene dek sessizce dinlemiş.",
+      "Sabah imparator, “Sana sarayda bir yer ayıralım mı?” diye sormuş. Bülbül kanadını açıp ağacını göstermiş. O günden sonra imparator bahçeye bir bank koydurmuş. Akşamları pencereyi açmak yerine oraya oturmuş. Bazen bülbül gelmiş, bazen yalnızca yapraklar hışırdamış. İmparator ikisini de dinlemiş."
+    ]
+  },
+  "classic": null
+}

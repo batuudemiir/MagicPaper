@@ -1,0 +1,25 @@
+{
+  "slug": "aslan-ile-fare",
+  "title": "Aslan ile Fare",
+  "origin": "aesop",
+  "byline": "Ezop",
+  "ageMin": 3,
+  "ageMax": 7,
+  "minutes": 3,
+  "summary": "Küçük bir fare, koca bir aslanın yardımına koşar.",
+  "shelves": [
+    "fabllar",
+    "hayvanlar"
+  ],
+  "attribution": "Ezop, Joseph Jacobs derlemesi, Gutenberg 28.",
+  "series": null,
+  "episode": null,
+  "soft": {
+    "pages": [
+      "Aslan bir ağacın altında uyurken fare dalgınlıkla onun patisine basmış. Aslan gözlerini açıp fareyi durdurmuş. “Geçebilir miyim?” demiş fare. “Belki bir gün ben de sana yardım ederim.” Aslan, küçücük farenin bunu nasıl yapacağını merak etmiş ama patisini kaldırmış.",
+      "Bir sabah aslan yerdeki eski bir ağa takılmış. Çekiştirdikçe ipler sıkışmış. Fare, aslanın sesini duyup yanına gelmiş. Düğüme yakın bir ipi dişleriyle kemirmiş. Ardından bir ip daha kopmuş. Aslan başını eğince ağ omzundan kaymış.",
+      "Aslan ayağa kalkıp patisini farenin yanına koymuş. Bu defa fare patinin üstüne kendi isteğiyle çıkmış. Birlikte ağacın gölgesine yürümüşler. Fare orada aslanın yelesine yapışmış kuru bir yaprak bulmuş. Onu da alıp yuvasına götürmüş."
+    ]
+  },
+  "classic": null
+}

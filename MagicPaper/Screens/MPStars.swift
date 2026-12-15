@@ -23,6 +23,16 @@ enum MPStars {
         return now
     }
 
+    /// İlk kurulum: cihazda hiç profil yokken geçiş anı yazılmamışsa, bu
+    /// cihazın eski kurala göre kazanılmış sabahı yoktur. Geçiş "çok eskiden"
+    /// sayılır; yoksa ilk profil, geçiş anı ondan birkaç saniye sonra yazıldığı
+    /// için hiç okumadan 1 sabah yıldızıyla başlıyordu (9 Aralık incelemesi).
+    /// Açılışta, profiller okunmadan önce bir kez çağrılır.
+    static func seedRuleSinceForFreshInstall(hasProfiles: Bool, defaults: UserDefaults = .standard) {
+        guard !hasProfiles, defaults.object(forKey: ruleSinceKey) == nil else { return }
+        defaults.set(Date.distantPast, forKey: ruleSinceKey)
+    }
+
     /// Puan. `ruleSince` profilden önceyse profilin hiç kendiliğinden sabahı
     /// olmaz; değilse açılış gününden geçiş gününe (dahil) her sabah sayılır,
     /// sonrasında yalnızca okuma günleri.

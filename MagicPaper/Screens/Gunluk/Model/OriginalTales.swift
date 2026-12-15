@@ -23,7 +23,12 @@ extension FeedOriginal {
 /// (`RemoteContentStore.originalCoverURL`).
 enum OriginalCovers {
     static let prefix = "original:"
-    private static let cache = NSCache<NSString, UIImage>()
+    private static let cache: NSCache<NSString, UIImage> = {
+        let cache = NSCache<NSString, UIImage>()
+        cache.countLimit = 32
+        cache.totalCostLimit = 24 * 1024 * 1024
+        return cache
+    }()
 
     static func name(slug: String, sha256: String) -> String { "\(prefix)\(slug):\(sha256.prefix(12))" }
 
@@ -36,7 +41,9 @@ enum OriginalCovers {
         guard let slug = slug(in: name) else { return nil }
         if let hit = cache.object(forKey: name as NSString) { return hit }
         guard let image = UIImage(contentsOfFile: store.originalCoverURL(slug: slug).path) else { return nil }
-        cache.setObject(image, forKey: name as NSString)
+        if let cg = image.cgImage {
+            cache.setObject(image, forKey: name as NSString, cost: cg.bytesPerRow * cg.height)
+        }
         return image
     }
 }

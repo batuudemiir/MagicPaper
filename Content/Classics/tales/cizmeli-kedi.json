@@ -1,0 +1,25 @@
+{
+  "slug": "cizmeli-kedi",
+  "title": "Çizmeli Kedi",
+  "origin": "perrault",
+  "byline": "Perrault",
+  "ageMin": 5,
+  "ageMax": 8,
+  "minutes": 5,
+  "summary": "Bir kedi, bir çift çizme ve değirmenin ardında başlayan bir macera.",
+  "shelves": [
+    "klasikler"
+  ],
+  "attribution": "Charles Perrault, The Fairy Tales of Charles Perrault (1922), Gutenberg 29021.",
+  "series": null,
+  "episode": null,
+  "soft": {
+    "pages": [
+      "Değirmencinin küçük oğlu, bir sabah elinde boş bir çuvalla değirmenin önünde oturuyormuş. Yanındaki kedi, çuvalı patisiyle yoklamış. “Bana bunu verir misin? Bir de çamurda yürüyebileceğim iki çizme gerek.” Oğlan şaşırmış ama kedinin isteğini yerine getirmiş. Çizmeler öyle büyükmüş ki kedi yürürken çatıdaki serçeler bile dönüp bakmış.",
+      "Kedi, çuvalına bahçeden topladığı armutları doldurmuş. Saraya gidip meyveleri krala sunmuş. “Bunlar değirmencinin oğlundan,” demiş. Kral armutları mutfaktakilerle paylaşmış. “Derenin kıyısından geçeceğim,” diye cevap vermiş. “Arkadaşına teşekkür etmek isterim.” Kedi bahçeden koşarak dönmüş, her adımda çizmesinden bir damla su sıçramış.",
+      "Derenin ilerisinde bir şato varmış. Şatonun sahibi, kendini türlü hayvanlara dönüştürebilen bir devmiş. Kedi kapıyı çalıp onunla tanışmış. Dev bir aslana dönüşünce kedi irkilmiş. Sonra, “Peki küçücük bir fare olabilir misin?” diye sormuş. Dev fareye dönüşür dönüşmez kedi çuvalını önüne tutmuş. Fare, çuvalın öbür yanından sıvışıp bahçeye kaçmış.",
+      "Kral dereye vardığında kedi, değirmencinin oğluyla birlikte onu karşılamış. Üçü şatonun önündeki dut ağacının altında oturmuş. Dev de eski boyuna dönüp kapıya çıkmış. Kedi, “İstersen sen de gel,” diyerek ona bir armut uzatmış. O günden sonra değirmencinin oğlu değirmeninde ekmek yapmış, kedi de yağmur yağdığında çizmelerini giyip ona armut toplamış."
+    ]
+  },
+  "classic": null
+}

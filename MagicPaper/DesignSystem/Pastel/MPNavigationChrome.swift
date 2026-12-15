@@ -13,9 +13,11 @@ enum KidTab: Hashable { case home, gunluk, library, corner }
 /// sert kenarlı bir dairede (cam değil; adı VoiceOver'da ve basılı tutunca
 /// okunur). Masal yazma ekranı dairenin içinden büyüyerek açılır (`mpZoomSource`).
 ///
-/// Yalnızca iOS 26 öncesinde (26 Kasım 2026, Batuhan): iOS 26'da sistemin
-/// Liquid Glass sekme çubuğu kullanılır (`ContentView.systemKidTabs`), "Masal
-/// yaz" orada `.search` rolüyle ayrı dairede. Kapsülün camı `mpGlassSurface`.
+/// Bütün sürümlerde bu çubuk (9 Aralık 2026, Batuhan: "4 sekme ve masal yaz
+/// butonu"). iOS 26'da kapsülün camı sistemin Liquid Glass'ı (`mpGlassSurface`
+/// → `glassEffect`). Sistemin `TabView`'ı denendi (26 Kasım): "Masal yaz"
+/// telefonda ayrı daire değil beşinci sekme olarak dizildi, üstüne konan mor
+/// daire yazıyı örttü; o yol kaldırıldı.
 ///
 /// Seçili sekmenin ikonu dolar, ikon ve adı marka renginde olur, arkasında
 /// lavanta bir yastık durur; diğerleri çizgi ve ikincil mürekkepte. Yastık
@@ -100,6 +102,10 @@ struct KidTabBar: View {
         }
         .coordinateSpace(.named(Self.space))
         .simultaneousGesture(dragToSelect)
+        // VoiceOver ve arayüz testleri için sistem sekme çubuğu gibi okunur.
+        .accessibilityElement(children: .contain)
+        .accessibilityAddTraits(.isTabBar)
+
         // Sistem sekme çubuğu gibi: yazı en fazla xLarge büyür, daha büyük
         // boyutta basılı tutunca büyük içerik görüntüleyici adı gösterir.
         .dynamicTypeSize(...DynamicTypeSize.xLarge)
@@ -181,6 +187,7 @@ struct KidTabBar: View {
         .buttonStyle(MPPressStyle(.highlight))
         .mpZoomSource(Self.createZoomID, in: reduceMotion ? nil : zoom)
         .accessibilityLabel("Masal yaz")
+        .accessibilityIdentifier("kidTab.Masal yaz")
         .accessibilityShowsLargeContentViewer {
             MPIcon(Self.createSymbol, size: MP.G.lg, weight: .bold, symbolOnly: true)
             Text("Masal yaz")
@@ -200,13 +207,13 @@ struct KidTabBar: View {
                     // Düzen 10: taze çıkartma, Odam'da bir kez sessiz nokta.
                     .overlay(alignment: .topTrailing) {
                         if item.tab == .corner && cornerNews != nil {
-                            Circle().fill(MP.C.brand)
+                            Circle().fill(MPWorldTone.lav.edge)
                                 .frame(width: MP.S.x2, height: MP.S.x2)
                                 .offset(x: MP.S.x1)
                                 .accessibilityHidden(true)
                         }
                     }
-                Text(item.label)
+                Text(LocalizedStringKey(item.label))
                     .font(MP.F.caption(.bold))
                     .lineLimit(1)
                     .minimumScaleFactor(0.8)
@@ -227,9 +234,11 @@ struct KidTabBar: View {
         .buttonStyle(MPPressStyle(.highlight))
         .accessibilityLabel(item.tab == .corner ? cornerNews.map { "\(item.label), \($0)" } ?? item.label : item.label)
         .accessibilityAddTraits(selected ? .isSelected : [])
+        // Arayüz testleri sekmeyi adıyla bulur; sayfa başlığıyla karışmasın.
+        .accessibilityIdentifier("kidTab.\(item.label)")
         .accessibilityShowsLargeContentViewer {
             MPIcon("\(item.symbol).fill", size: MP.G.lg, weight: .bold, symbolOnly: true)
-            Text(item.label)
+            Text(LocalizedStringKey(item.label))
         }
     }
 }
@@ -238,6 +247,7 @@ struct KidTabBar: View {
 /// kendi denetimi sağda. Üst ve yan boşluk sayfanın: üstte `MPSpacing.lg`, yanda
 /// `screenH`.
 struct MPKidTabHeader<Accessory: View>: View {
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     let title: String
     /// Başlığın üstündeki küçük satır (Ana sayfa'nın selamı).
     var eyebrow: String? = nil
@@ -249,19 +259,23 @@ struct MPKidTabHeader<Accessory: View>: View {
     var body: some View {
         // Üste hizalı ve sabit satır yüksekliği: selamlı başlık daha uzun olsa
         // da sağdaki denetim aynı hizada durur.
-        HStack(alignment: .top, spacing: MPSpacing.sm) {
+        let layout = dynamicTypeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: MPSpacing.sm))
+            : AnyLayout(HStackLayout(alignment: .top, spacing: MPSpacing.sm))
+        return layout {
             VStack(alignment: .leading, spacing: 0) {
                 if let eyebrow {
-                    Text(eyebrow).mpText(.supporting)
+                    Text(LocalizedStringKey(eyebrow)).mpText(.supporting)
                         .foregroundStyle(onArt ? MP.C.textOnArtMuted : MPColor.textSecondary)
                 }
-                Text(title).mpText(.cover).foregroundStyle(onArt ? MP.C.textOnArt : MPColor.textPrimary)
-                    .lineLimit(2).minimumScaleFactor(0.7)
+                Text(LocalizedStringKey(title)).mpText(.cover).foregroundStyle(onArt ? MP.C.textOnArt : MPColor.textPrimary)
+                    .lineLimit(dynamicTypeSize.isAccessibilitySize ? nil : 2)
+                    .minimumScaleFactor(dynamicTypeSize.isAccessibilitySize ? 1 : 0.7)
                     .accessibilityAddTraits(.isHeader)
             }
             .frame(minHeight: MPSize.headerAvatar)
             .accessibilityElement(children: .combine)
-            Spacer(minLength: MPSpacing.sm)
+            if !dynamicTypeSize.isAccessibilitySize { Spacer(minLength: MPSpacing.sm) }
             accessory
                 .frame(minHeight: MPSize.headerAvatar)
         }
@@ -299,9 +313,9 @@ struct MPTopBar<Trailing: View>: View {
         HStack(spacing: 10) {
             if let onBack { MPCircleButton(systemImage: "chevron.left", accessibilityLabel: "Geri", fill: backFill, action: onBack) } else { Color.clear.frame(width: MPSize.circleButton, height: MPSize.circleButton) }
             VStack(spacing: 0) {
-                Text(title).mpText(.section).foregroundStyle(MPColor.textPrimary)
+                Text(LocalizedStringKey(title)).mpText(.section).foregroundStyle(MPColor.textPrimary)
                     .accessibilityAddTraits(.isHeader)
-                if let subtitle { Text(subtitle).mpText(.footnote).foregroundStyle(MPColor.textSecondary) }
+                if let subtitle { Text(LocalizedStringKey(subtitle)).mpText(.footnote).foregroundStyle(MPColor.textSecondary) }
             }
             .frame(maxWidth: .infinity)
             trailing.frame(minWidth: MPSize.circleButton)

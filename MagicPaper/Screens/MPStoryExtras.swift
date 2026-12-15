@@ -19,6 +19,17 @@ extension Story {
         return MP.World.from(theme: theme)
     }
 
+    /// Boyalı dünya kapağı için masalın gerçekten bilinen dünyası. Temadan
+    /// tahmin edilen dünya (`mpWorld`'ün geri düşüşü) kapağa konmaz: beş arkadaş
+    /// masallarının hepsi dinozor vadisi kapağı alıyordu (10 Aralık simülatör turu).
+    var mpPaintedWorld: MP.World? {
+        guard let id = origin?.worldID else { return nil }
+        if let world = MP.World(rawValue: id) { return world }
+        // Beş arkadaş pilotunun tek dünyası Fısıldayan Orman.
+        if id.hasPrefix("pilot56_world_whispering_forest") { return .orman }
+        return nil
+    }
+
     var mpAccent: Color { mpWorld.accent }
     var mpSymbol: String { mpWorld.symbol }
 
