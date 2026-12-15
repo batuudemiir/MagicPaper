@@ -238,7 +238,7 @@ enum MPBadgeCatalog {
         ])
         out += [
             single("familyInStory", .family, tier: 1, .familyMembers, 1, "Ailem masalda",
-                   icon: "house", tone: .peach, hint: "Masal ailen'den biri masala girince açılır."),
+                   icon: "house", tone: .peach, hint: "Masal ailenden biri masala girince açılır."),
             single("bigFamily", .family, tier: 2, .familyMembers, 3, "Büyük aile",
                    icon: "house", tone: .peach, hint: "Ailenden başka kişiler de masallara girdikçe açılır."),
             single("hugeFamily", .family, tier: 3, .familyMembers, 5, "Kocaman aile",

@@ -43,7 +43,6 @@ struct FirstRunView: View {
                         modeTitle: modeTitle,
                         story: story,
                         facts: facts,
-                        childColor: profileManager.currentProfile?.mpColor,
                         onRead: { onFinish(story) },
                         onCancel: onSaveForLater,
                         title: "\(SeriesCopy.genitive(childName)) ilk masalı yazılıyor",

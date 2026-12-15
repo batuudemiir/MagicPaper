@@ -62,6 +62,8 @@ struct GunlukView: View {
                     .mpTracksScroll($scrolled)
                 }
                 // Sekmeye yeniden dokunmak: açık sayfalar kapanır, sayfa başa döner.
+                .onAppear { scrollToTarget(reader) }
+                .onChange(of: app.router.masallarScrollTarget) { _, _ in scrollToTarget(reader) }
                 .onChange(of: app.router.tabReselections) { _, _ in
                     guard app.router.tab == .gunluk else { return }
                     if app.router.masallarPath.isEmpty {
@@ -108,10 +110,13 @@ struct GunlukView: View {
     }
 
     private static let top = "gunluk-top"
+    /// "Bu haftanın seçkisi" bölümü; zilden açılınca buraya kaydırılır.
+    static let weeklyAnchor = "gunluk-weekly"
 
     private var titleBar: some View {
         MPKidTabHeader(title: "Masallar", eyebrow: "Yeni masallar keşfet") {
             MPCircleButton(systemImage: "magnifyingglass", accessibilityLabel: "Masal ara") {
+                app.router.searchReturnsHome = false
                 app.router.masallarPath.append(.search)
             }
         }
@@ -148,6 +153,16 @@ struct GunlukView: View {
     // MARK: - Raflar
 
 
+    /// Bekleyen bölüme kaydırır ve isteği boşaltır.
+    private func scrollToTarget(_ reader: ScrollViewProxy) {
+        guard let target = app.router.masallarScrollTarget else { return }
+        app.router.masallarScrollTarget = nil
+        // Sayfa sekmeyle birlikte kuruluyor: kaydırma bir sonraki turda.
+        DispatchQueue.main.async {
+            withAnimation(MP.M.gated(MP.M.base)) { reader.scrollTo(target, anchor: .top) }
+        }
+    }
+
     /// Vitrinin slaytları; seçki bunları tekrarlamaz.
     private var slides: [ClassicHeaderSlide] {
         library.headerSlides(isBedtime: isBedtime, includesResume: false)
@@ -165,6 +180,7 @@ struct GunlukView: View {
                         }
                     }
                 }
+                .id(Self.weeklyAnchor)
             }
         }
     }

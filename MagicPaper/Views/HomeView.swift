@@ -33,22 +33,34 @@ struct HomeView: View {
     @StateObject private var feedStore = HomeFeedStore()
     private var feed: HomeFeed { feedStore.feed }
     @AppStorage(FirstRunView.firstStoryIDKey) private var firstStoryID = ""
+    @State private var scrolled = false
 
     private var firstStory: Story? {
         guard let id = UUID(uuidString: firstStoryID), let child = profileManager.currentProfile else { return nil }
         return storyManager.stories.first { $0.id == id && $0.belongs(to: child) && !$0.isFinished }
     }
 
+    private var recoveredStory: Story? {
+        guard let id = profileManager.currentProfile?.id else { return nil }
+        return Story.awaitingFirstOpening(in: MPStoryGate.visible(storyManager.stories), for: id)
+    }
+
+    @Environment(\.locale) private var interfaceLocale
     @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
         // Başlığın göğü saat çubuğunun altına uzanır: kaydırma üst güvenli alanı
         // yok sayar, düğmeler güvenli alanın altından başlar.
         GeometryReader { geo in
-            MPTabScroll(tab: .home) {
+            MPTabScroll(tab: .home, scrolled: $scrolled) {
                 content(topInset: geo.safeAreaInsets.top)
             }
             .ignoresSafeArea(edges: .top)
+            // Kaydırınca içerik saatin arkasından geçmesin (9 Aralık incelemesi).
+            .overlay(alignment: .top) {
+                MPStatusBarBackdrop(visible: scrolled, height: geo.safeAreaInsets.top)
+                    .ignoresSafeArea(edges: .top)
+            }
         }
         .background(MPColor.backgroundSurface.ignoresSafeArea())
         .onAppear {
@@ -60,6 +72,7 @@ struct HomeView: View {
         }
         // Rozet notu bir kez söylenir: ana sayfadan çıkınca düşer.
         .onDisappear { badgeNews.consumeHomeNote(profileManager.currentProfile?.id) }
+        .onChange(of: interfaceLocale) { _, _ in refreshHalfRead() }
         .onChange(of: storyManager.stories) { _, _ in refreshCaches(); refreshHalfRead() }
         .onChange(of: profileManager.currentProfile?.id) { _, _ in refreshCaches(); refreshNews(); refreshHalfRead() }
         .onChange(of: feed) { _, _ in refreshNews(); refreshHalfRead() }
@@ -87,13 +100,23 @@ struct HomeView: View {
 
             VStack(alignment: .leading, spacing: MPSpacing.xxxl) {
                 Group {
-                    if let firstStory {
+                    if let recoveredStory {
+                        HomeHeroCard(
+                            state: .unread(title: recoveredStory.title, meta: "Kitaplık’ta kayıtlı"),
+                            showsScene: false, art: LibraryShelfModel.coverArt(recoveredStory),
+                            eyebrowOverride: "Masal hazır",
+                            buttonTitleOverride: "Masalı aç"
+                        ) { app.read(recoveredStory, fromStart: true) }
+                    } else if let firstStory {
                         let started = MPContinueReading.isResumable(firstStory)
                         HomeHeroCard(
-                            state: .unread(title: firstStory.title, meta: "Kitaplık’ta kayıtlı"),
+                            state: started
+                                ? .resume(progress: firstStory.mpProgress, title: firstStory.title,
+                                          meta: "Kitaplık’ta kayıtlı")
+                                : .unread(title: firstStory.title, meta: "Kitaplık’ta kayıtlı"),
                             showsScene: false, art: LibraryShelfModel.coverArt(firstStory),
                             eyebrowOverride: "İlk masalımız",
-                            buttonTitleOverride: started ? "Kaldığımız yerden devam" : "İlk masalımızı okuyalım"
+                            buttonTitleOverride: started ? "Kaldığın yerden oku" : "İlk masalımızı okuyalım"
                         ) { app.read(firstStory, fromStart: !started) }
                     } else {
                         HomeTonightCard(state: feed.tonight, cover: feed.cover, onPrimary: tonightAction)
@@ -163,12 +186,12 @@ struct HomeView: View {
                     }
                     .accessibilityElement(children: .combine)
                     Spacer(minLength: 0)
-                    MPCircleButton(systemImage: "bell", accessibilityLabel: news.isEmpty ? "Yenilikler" : "Yenilikler, yeni bir şey var",
+                    MPCircleButton(systemImage: "bell", accessibilityLabel: hasUnseenNews ? "Yenilikler, yeni bir şey var" : "Yenilikler",
                                    action: openNews)
                         .overlay(alignment: .topTrailing) {
                             // Sessiz marka noktası: görülmemiş bir yenilik var.
                             if hasUnseenNews {
-                                Circle().fill(MP.C.brand)
+                                Circle().fill(MPWorldTone.lav.edge)
                                     .frame(width: MP.S.x2 + MP.S.x1, height: MP.S.x2 + MP.S.x1)
                                     .overlay(Circle().strokeBorder(MPColor.backgroundSurface, lineWidth: 2))
                                     .offset(x: -MP.S.x1, y: MP.S.x1)
@@ -227,6 +250,7 @@ struct HomeView: View {
         MPHaptics.tap()
         app.router.tab = .gunluk
         app.router.masallarPath = [.search]
+        app.router.searchReturnsHome = true
     }
 
     /// Açık çocuğun kademesi; profil yokken okuyan çocuğun düzeni.
@@ -243,7 +267,11 @@ struct HomeView: View {
 
     private func tonightAction() {
         MPHaptics.tap()
-        app.openTonight()
+        if let book = feed.resumeBook {
+            app.openTonight(matching: .resumeBook(book.storyID, book.source))
+        } else {
+            app.openTonight()
+        }
     }
 
     // MARK: - Yeni bir masal yaz
@@ -329,20 +357,27 @@ struct HomeView: View {
 
     private func refreshHalfRead() {
         let profile = profileManager.currentProfile
-        let stories = MPStoryGate.visible(storyManager.stories).filter { $0.belongs(to: profile) }
+        let stories = MPStoryGate.visible(storyManager.stories).filter { $0.belongs(to: profile) && ($0.mpProgress > 0 || MPContinueReading.isResumable($0)) && $0.mpProgress < 1 }
         let library = ClassicsLibrary.shared
-        let classics = ClassicProgressStore.shared.entries.compactMap { id, entry in
-            library.tale(id).map { (tale: $0, fraction: entry.isFinished ? 1 : entry.fraction, openedAt: entry.openedAt) }
+        let classics: [(tale: ClassicTale, fraction: Double, openedAt: Date)] = ClassicProgressStore.shared.entries.compactMap { id, entry in
+            guard !entry.isFinished, entry.fraction > 0, entry.fraction < 1 else { return nil }
+            return library.tale(id).map { (tale: $0, fraction: entry.isFinished ? 1 : entry.fraction, openedAt: entry.openedAt) }
         }
         let model = LibraryShelfModel.build(
             stories: stories,
             isFavorite: { MPFavorites.shared.contains($0) },
             seriesTotal: { SeriesManager.shared.series(containing: $0)?.episodes.count },
-            classics: classics)
-        var items = model.continueItems(limit: 7)
-        // En yenisi bu akşamın kartında ("Kaldığın yerden").
-        if case .resume = feed.tonight, !items.isEmpty { items.removeFirst() }
-        if items.map(\.id) != halfRead.map(\.id) { halfRead = items }
+            classics: classics, locale: interfaceLocale)
+        let heroID = recoveredStory?.id ?? firstStory?.id ?? feed.featuredBookID
+        let entries = ClassicProgressStore.shared.entries
+        let items = model.continueItems(limit: 7).filter { $0.id != heroID }.map { item in
+            var item = item
+            if item.kind == .classic, let entry = entries[item.id], entry.pageCount > 0 {
+                item.page = (min(max(0, entry.resumePage ?? entry.page) + 1, entry.pageCount), entry.pageCount)
+            }
+            return item
+        }
+        if items != halfRead { halfRead = items }
         avatarID = profile.flatMap { HeroLookStore().look(for: $0.id)?.avatar }
     }
 
@@ -354,11 +389,21 @@ struct HomeView: View {
 
     // MARK: - Haftanın seçkisi
 
-    private var weeklyPicks: [ClassicItem] { Array(ClassicsLibrary.shared.weeklyPicks.prefix(6)) }
+    private var visibleBookIDs: Set<UUID> {
+        var ids = Set(halfRead.map(\.id))
+        if let hero = recoveredStory?.id ?? firstStory?.id ?? feed.featuredBookID { ids.insert(hero) }
+        return ids
+    }
+
+    private var weeklyPicks: [ClassicItem] {
+        let shown = visibleBookIDs
+        return Array(ClassicsLibrary.shared.weeklyPicks.filter { !shown.contains($0.id) }.prefix(6))
+    }
 
     /// MagicPaper Originals rafı: Masallar'daki raf, ana sayfada ilk sekiz kitap.
     private var originals: [ClassicItem] {
-        Array(ClassicsLibrary.shared.items(in: .orijinal).prefix(8))
+        let shown = visibleBookIDs.union(weeklyPicks.map(\.id))
+        return Array(ClassicsLibrary.shared.items(in: .orijinal).filter { !shown.contains($0.id) }.prefix(8))
     }
 
     /// Masallar'dan bir raf: kapaklar yatay kayar, "Tümü" Masallar'da açar.

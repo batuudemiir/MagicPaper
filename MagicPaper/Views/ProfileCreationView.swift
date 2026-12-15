@@ -173,8 +173,16 @@ struct ProfileCreationView: View {
                 .fill(color.opacity(0.18))
                 .frame(width: 150, height: 134)
                 .rotationEffect(.degrees(-18))
-            MPAvatar(name: trimmedName, color: color, size: 76).accessibilityHidden(true)
-                .mpShadow(.card)
+            // Düzenlerken çocuğun seçtiği profil resmi (arkadaş yüzü) görünür;
+            // yoksa adın baş harfi. Eskiden çocuk tarafında Tarçın, burada "İ"
+            // vardı: aynı çocuğun iki resmi (9 Aralık incelemesi).
+            if let editing, ProfileAvatar.named(HeroLookStore().look(for: editing.id)?.avatar) != nil {
+                ProfilePhoto(avatarID: HeroLookStore().look(for: editing.id)?.avatar, size: 96)
+                    .accessibilityHidden(true)
+            } else {
+                MPAvatar(name: trimmedName, color: color, size: 76).accessibilityHidden(true)
+                    .mpShadow(.card)
+            }
         }
         .accessibilityHidden(true)
         .animation(MP.M.gated(MP.M.easeOut), value: colorIndex)

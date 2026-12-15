@@ -42,9 +42,11 @@ struct StorySceneView: View {
     private func layerView(_ layer: SceneLibrary.Layer, size: CGSize) -> some View {
         switch layer.role {
         case SceneLayerRole.avatar:
-            figure(anchor: scene.version.characterAnchor, size: size) { height in
-                AvatarView(spec: scene.avatar, pose: scene.pose, facing: scene.plate.facing, kit: kit)
-                    .frame(width: height / AvatarFigure.canvasAspect, height: height)
+            if let avatar = scene.avatar {
+                figure(anchor: scene.version.characterAnchor, size: size) { height in
+                    AvatarView(spec: avatar, pose: scene.pose, facing: scene.plate.facing, kit: kit)
+                        .frame(width: height / AvatarFigure.canvasAspect, height: height)
+                }
             }
         case SceneLayerRole.companion:
             if let anchor = scene.version.companionAnchor, scene.plate.companionID != nil {
@@ -86,9 +88,12 @@ struct ResolvedScene: Equatable {
     let plate: ScenePlate
     let scene: SceneLibrary.Scene
     let version: SceneLibrary.Version
-    let avatar: AvatarSpec
+    let avatar: AvatarSpec?
 
-    var altText: String { scene.altTextTR }
+    var altText: String {
+        if avatar != nil { return scene.altTextTR }
+        return plate.companionID == nil ? "Masalın geçtiği yer." : "Masal arkadaşı manzarada."
+    }
 
     /// Çizilecek poz: plate'teki poz sahnenin izinli pozlarındaysa o, değilse
     /// sahnenin varsayılanı.
@@ -98,10 +103,10 @@ struct ResolvedScene: Equatable {
 
     static func resolve(_ plate: ScenePlate?, illustration: StoryIllustration?,
                         library: SceneLibrary? = .bundled) -> ResolvedScene? {
-        guard let plate, let illustration, illustration.isUsable,
+        guard let plate, plate.sceneryOnly == true || illustration?.isUsable == true,
               let library, let scene = library.scene(plate.sceneID),
               let version = scene.renderable(pinned: plate.sceneVersion) else { return nil }
-        return ResolvedScene(plate: plate, scene: scene, version: version, avatar: illustration.avatar)
+        return ResolvedScene(plate: plate, scene: scene, version: version, avatar: plate.sceneryOnly == true ? nil : illustration?.avatar)
     }
 }
 

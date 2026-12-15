@@ -65,8 +65,8 @@ struct MPListRow<Trailing: View>: View {
                     .accessibilityHidden(true)
             }
             VStack(alignment: .leading, spacing: 1) {
-                Text(title).mpText(.cardTitle).foregroundStyle(isDestructive ? MPColor.statusDanger : MPColor.textPrimary)
-                if let subtitle { Text(subtitle).mpText(.footnote).foregroundStyle(MPColor.textSecondary) }
+                Text(LocalizedStringKey(title)).mpText(.cardTitle).foregroundStyle(isDestructive ? MPColor.statusDanger : MPColor.textPrimary)
+                if let subtitle { Text(LocalizedStringKey(subtitle)).mpText(.footnote).foregroundStyle(MPColor.textSecondary) }
             }
             Spacer(minLength: MPSpacing.sm)
             trailing
@@ -164,7 +164,7 @@ struct MPSectionHeader<Leading: View, Trailing: View>: View {
                 if let titleArt {
                     MPSectionTitleArt(image: titleArt, label: title)
                 } else {
-                    Text(title)
+                    Text(LocalizedStringKey(title))
                         .mpText(area == .kid ? .section : .section)
                         .foregroundStyle(MPColor.textPrimary)
                         .fixedSize(horizontal: false, vertical: true)
@@ -178,7 +178,7 @@ struct MPSectionHeader<Leading: View, Trailing: View>: View {
                 if let link {
                     Button(action: link.action) {
                         HStack(spacing: MPSpacing.xxs) {
-                            Text(link.title).mpText(.supporting)
+                            Text(LocalizedStringKey(link.title)).mpText(.supporting)
                             MPIcon("chevron.right", size: MP.G.xs, weight: .bold)
                         }
                         .foregroundStyle(MPColor.actionPrimary)
@@ -190,7 +190,7 @@ struct MPSectionHeader<Leading: View, Trailing: View>: View {
                 trailing
             }
             if let subtitle {
-                Text(subtitle).mpText(.footnote).foregroundStyle(MPColor.textSecondary)
+                Text(LocalizedStringKey(subtitle)).mpText(.footnote).foregroundStyle(MPColor.textSecondary)
                     .fixedSize(horizontal: false, vertical: true)
             }
         }
@@ -251,12 +251,14 @@ struct MPStatTile: View {
     var body: some View {
         MPCard(area: area, padding: 14) {
             VStack(alignment: .leading, spacing: 8) {
-                MPIconTile(systemImage: systemImage, tone: tone, size: 34)
+                MPIconTile(systemImage: systemImage, tone: tone, size: 34).accessibilityHidden(true)
                 HStack(alignment: .firstTextBaseline, spacing: 3) {
-                    Text(value).font(.mp(.page)).foregroundStyle(MPColor.textPrimary).monospacedDigit()
+                    // Sayı da Dynamic Type ile büyür; etiket kesilmez, alt satıra iner.
+                    Text(value).mpText(.page).foregroundStyle(MPColor.textPrimary).monospacedDigit()
                     if let unit { Text(unit).mpText(.footnote).foregroundStyle(MPColor.textSecondary) }
                 }
                 Text(label).mpText(.footnote).foregroundStyle(MPColor.textSecondary)
+                    .fixedSize(horizontal: false, vertical: true)
             }
         }
     }
