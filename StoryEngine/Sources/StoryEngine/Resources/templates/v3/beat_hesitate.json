@@ -11,7 +11,7 @@
   "variants": [
     {
       "id": "hz_s_01",
-      "text": "{{child.name}}'in ayakları durdu. Gitmek istiyordu, bunu biliyordu. Ama ayakları bir türlü ilerlemedi. Öylece orada kaldı, uzun bir süre.",
+      "text": "{{child.name}} durdu. Gitmek istiyordu ama önce iyice bakmak istedi. Karşıya baktı, yola baktı, sonra yine karşıya. Acele etmedi. Bakmak da yolun bir parçasıydı.",
       "requiredSlots": [
         "child.name"
       ],
@@ -20,7 +20,7 @@
     },
     {
       "id": "hz_s_02",
-      "text": "Bir adım attı {{child.name}}, sonra geri çekildi. Sonra bir adım daha, yine geri. Vücudu ona bir şey söylüyordu.",
+      "text": "Bir adım attı {{child.name}}, sonra durup düşündü. Burası yeni bir yerdi ve yeni yerlerle önce tanışmak gerekirdi. Tanışmak için de biraz zaman lazımdı.",
       "requiredSlots": [
         "child.name"
       ],
@@ -29,7 +29,7 @@
     },
     {
       "id": "hz_s_03",
-      "text": "{{child.name}} elini uzattı ve geri çekti. İki kez daha aynısını yaptı. Üçüncüde elini cebine soktu ve orada tuttu.",
+      "text": "{{child.name}} elini uzattı, sonra cebine koydu. Henüz emin değildi. Emin olmak için biraz daha bakması gerekiyordu, hepsi bu kadar.",
       "requiredSlots": [
         "child.name"
       ],
@@ -38,7 +38,7 @@
     },
     {
       "id": "hz_s_04",
-      "text": "Orada durdu {{child.name}}. Uzun uzun durdu. Kimse acele ettirmedi, kendisi de etmedi. Ama kıpırdayamadı da, bir türlü kıpırdayamadı.",
+      "text": "Orada durdu {{child.name}}. Uzun uzun durdu. Kimse acele ettirmedi, kendisi de etmedi. İçinden \"birazdan\" dedi. Önce biraz daha bakacak, sonra gidecekti.",
       "requiredSlots": [
         "child.name"
       ],
@@ -47,7 +47,7 @@
     },
     {
       "id": "hz_s_05",
-      "text": "{{child.name}} bir süre hiç konuşmadı. Yutkundu. Sonra \"biraz bekleyelim mi?\" diye sordu, çok yavaş bir sesle, neredeyse fısıltıyla.",
+      "text": "{{child.name}} bir süre hiç konuşmadı. Sonra \"Biraz bekleyelim mi?\" diye sordu. Beklemek kötü bir fikir değildi. Bazen insan önce bakar, sonra gider.",
       "requiredSlots": [
         "child.name"
       ],
@@ -56,7 +56,7 @@
     },
     {
       "id": "hz_s_06",
-      "text": "Kalbi hızlandı {{child.name}}'in. Elleri biraz terledi. Bunun adını koymadı ama ne olduğunu gayet iyi biliyordu. Yine de söylemedi.",
+      "text": "{{child.name}} karşıya baktı ve düşündü. Gitmek istiyordu ama nasıl gideceğini henüz bilmiyordu. Bilmediği bir işe acele etmezdi. Biraz daha düşünmeye karar verdi.",
       "requiredSlots": [
         "child.name"
       ],
@@ -65,7 +65,7 @@
     },
     {
       "id": "hz_p_01",
-      "text": "{{child.name}} olduğu yerde kaldı. Ayakları onu bir türlü dinlemek istemiyordu.",
+      "text": "{{child.name}} olduğu yerde durdu. Önce her şeye iyice bakmak istiyordu.",
       "requiredSlots": [
         "child.name"
       ],
@@ -74,7 +74,7 @@
     },
     {
       "id": "hz_p_02",
-      "text": "{{child.name}} yutkundu. Bir adım ileri gitti, sonra iki adım geri geldi.",
+      "text": "{{child.name}} bir adım ileri gitti, sonra durdu. Henüz emin değildi, acele de etmedi.",
       "requiredSlots": [
         "child.name"
       ],
@@ -83,7 +83,7 @@
     },
     {
       "id": "hz_p_03",
-      "text": "Eli havada kaldı {{child.name}}'in. Yavaşça indirdi, cebine soktu, öylece bekledi.",
+      "text": "Eli havada kaldı {{child.name}}'in. Yavaşça indirdi, cebine soktu ve biraz daha düşündü.",
       "requiredSlots": [
         "child.name"
       ],
@@ -92,7 +92,7 @@
     },
     {
       "id": "hz_p_04",
-      "text": "{{child.name}} uzun uzun baktı ama hiç kıpırdamadı. Kimse de zorlamadı.",
+      "text": "{{child.name}} uzun uzun baktı ama henüz adım atmadı. Kimse de acele ettirmedi.",
       "requiredSlots": [
         "child.name"
       ],
@@ -101,7 +101,7 @@
     },
     {
       "id": "hz_p_05",
-      "text": "{{child.name}} parmaklarını birbirine kenetledi. Sonra bir süre öylece, hiç ses çıkarmadan bekledi.",
+      "text": "{{child.name}} ellerini cebine koydu. Bir süre öylece, sessizce bekleyip düşündü.",
       "requiredSlots": [
         "child.name"
       ],
@@ -110,7 +110,7 @@
     },
     {
       "id": "hz_p_06",
-      "text": "{{child.name}} dudağını ısırdı. İleriye baktı, sonra yere, sonra yine ileriye.",
+      "text": "{{child.name}} ileriye baktı, sonra yere, sonra yine ileriye. Yolu ezberliyordu sanki.",
       "requiredSlots": [
         "child.name"
       ],

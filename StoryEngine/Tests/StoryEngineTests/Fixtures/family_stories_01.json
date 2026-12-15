@@ -1,53 +1,53 @@
 [
   {
     "band" : "3-4",
-    "blueprintID" : "bp_bedtime_listening_age3_001",
+    "blueprintID" : "bp_bedtime_lullaby_age3_001",
     "pages" : [
-      "Yeliz ile kardeşi Ela yorganlarına girdi. Mavi Perdeli Oda'da uyku saatiydi.",
-      "Yeliz ile kardeşi Ela bir ses duydu. Pırıltı gözlerini kapattı, sonra yine açtı. Uyuyamıyordu.",
-      "Yeliz yataktan usulca kalktı. \"Merak etme,\" dedi. \"Seni ben uyutacağım.\"",
-      "Vın vın, dedi buzdolabı. Hepsi evin sesiydi. Sonra Pırıltı'nın kulağına fısıldadı: \"Bunlar evin sesleri.\"",
-      "Birlikte aya baktılar, hiç acele etmeden. Pırıltı küçük bir iç çekti ve uyudu.",
-      "Kardeşi Ela çoktan uyumuştu. Yeliz yorganına sarındı. Mavi Perdeli Oda sessizdi."
+      "Yeliz ile kardeşi Ela dişlerini fırçaladı. Sonra yataklarına girdiler. Ay pencereden bakıyordu.",
+      "Yeliz pencereye baktı. Kardeşi Ela fısıldadı: \"Bak!\" Küçük ateşböceği Pırıltı esniyordu ama uyuyamıyordu.",
+      "\"Sana ninni söyleyeceğim,\" dedi Yeliz. Yorganını omzuna alıp pencereye gitti.",
+      "Yeliz bir ninni söyledi. Ninninin ortasında kendisi esnedi. Pırıltı kıkır kıkır güldü.",
+      "Yeliz yavaş yavaş nefes aldı. Pırıltı onu taklit etti. Pırıltı uykusunda gülümsedi. Tatlı bir rüya başlamıştı.",
+      "Yeliz kardeşi Ela'ya doğru döndü. İkisinin de gözleri kapandı. Mavi Perdeli Oda sessizdi."
     ],
     "relation" : "sibling"
   },
   {
     "band" : "3-4",
-    "blueprintID" : "bp_bedtime_listening_age3_001",
+    "blueprintID" : "bp_bedtime_lullaby_age3_001",
     "pages" : [
-      "Yeliz çok sevinçliydi. Arkadaşı Deniz yatıya kalmıştı. Mavi Perdeli Oda sessizdi.",
-      "Yeliz yumuşak bir mırıltı duydu. Arkadaşı Deniz doğruldu. Pırıltı kocaman esnedi. \"Uyuyamıyorum,\" dedi.",
-      "Yeliz pencereye yürüdü, yavaş yavaş. \"Uyku gelecek,\" dedi. \"Birlikte bekleyelim.\"",
-      "Tik tak, dedi saat. Yeliz dinledi. Yeliz her sesi tek tek söyledi. Pırıltı dinledi.",
-      "Yeliz hiç acele etmedi. Uyku yavaş gelirdi. Sonunda Pırıltı kıvrıldı ve mışıl mışıl uyudu.",
-      "Yeliz ile arkadaşı Deniz yan yana uzandı. Mavi Perdeli Oda'da her şey sakindi."
+      "Yeliz yatağına uzandı. Arkadaşı Deniz yanındaydı. Mavi Perdeli Oda'da lamba yanıyordu.",
+      "Yeliz ile arkadaşı Deniz bir ses duydu. Pırıltı pencerede kımıldıyor, bir türlü uyuyamıyordu.",
+      "\"Ben buradayım,\" dedi Yeliz. Her akşam ona da böyle denirdi. Şimdi sıra ondaydı.",
+      "Yeliz perdeyi yarıya çekti. Pırıltı kocaman esnedi, sonra güldü. Bu çok komikti!",
+      "Perde bir gitti, bir geldi. İkisi de izledi. Sonunda Pırıltı gözlerini kapadı ve uyudu.",
+      "Arkadaşı Deniz mışıl mışıl uyuyordu. Yeliz yorganını çekti. Mavi Perdeli Oda sessizdi."
     ],
     "relation" : "friend"
   },
   {
     "band" : "3-4",
-    "blueprintID" : "bp_bedtime_listening_age3_001",
+    "blueprintID" : "bp_bedtime_lullaby_age3_001",
     "pages" : [
-      "Yeliz yastığına uzandı. Yanında kedisi Boncuk gözlerini yumdu. Oda sıcacıktı. Gece başlıyordu.",
-      "Yeliz kıpırdamadı. Kedisi Boncuk uyanmıştı. Pencerede Pırıltı vardı. Esnedi, döndü, yine uyuyamadı.",
-      "Yeliz gülümsedi. Uyutmayı biliyordu! Işık kısılır, ses alçalır, biri yanında beklerdi.",
-      "Fış fış, dedi perde. Sadece rüzgârmış. \"Hepsini tanıyoruz,\" dedi Yeliz usulca.",
-      "Yeliz yavaşça saydı: bir, iki, üç. Az sonra Pırıltı mışıl mışıl uyuyordu.",
-      "Kedisi Boncuk derin derin uyuyordu. Yeliz ona iyi geceler dedi ve gözlerini kapadı."
+      "Yeliz yatağına girdi. Ayakucuna kedisi Boncuk kıvrıldı. Mavi Perdeli Oda sessizdi.",
+      "Yeliz bir ses duydu. Pencereye kedisi Boncuk baktı. Pırıltı kocaman esnedi. \"Uyuyamıyorum,\" dedi.",
+      "Yeliz pencereye yürüdü, yavaş yavaş. \"Uyku gelecek,\" dedi. \"Birlikte bekleyelim.\"",
+      "Yeliz pencereye minik bir yastık koydu. Pırıltı yastığa oturup hapşırdı: hapşu! İkisi de gülümsedi.",
+      "Yeliz hiç acele etmedi. Uyku yavaş gelirdi. Sonunda Pırıltı kıvrıldı ve mışıl mışıl uyudu.",
+      "Yeliz yorganını çekti. Yanına kedisi Boncuk sokuldu. Mavi Perdeli Oda'da her şey sakindi."
     ],
     "relation" : "animal"
   },
   {
     "band" : "3-4",
-    "blueprintID" : "bp_bedtime_listening_age3_001",
+    "blueprintID" : "bp_bedtime_lullaby_age3_001",
     "pages" : [
-      "Yeliz yatağına uzandı. Hayali arkadaşı Bulut pencerenin yanındaydı. Mavi Perdeli Oda sessizdi.",
-      "Yeliz, hayali arkadaşı Bulut ile bir ses duydu. Minik ateşböceği Pırıltı pencerede bekliyordu. \"Uykum gelmiyor,\" dedi.",
-      "Yeliz usulca pencereye yaklaştı. \"Gel, seni uyutayım,\" dedi yumuşacık bir sesle.",
-      "Tik tak, dedi saat. Yeliz dinledi. Yeliz her sesi tek tek söyledi. Pırıltı dinledi.",
-      "Yeliz yanında durdu, hiç konuşmadan bekledi. Pırıltı derin bir nefes aldı ve uyudu.",
-      "Yeliz, hayali arkadaşı Bulut'a \"İyi geceler\" dedi. Mavi Perdeli Oda'da her şey sakindi."
+      "Yeliz yorganına girdi. Hayali arkadaşı Bulut yastığın yanına oturdu. Lamba kısıktı.",
+      "Yeliz, hayali arkadaşı Bulut'a \"Şşş,\" dedi. Pervazda Pırıltı oturuyordu. Gözleri açıktı, uykusu yoktu.",
+      "\"Ben seni uyuturum,\" dedi Yeliz. Tıpkı onu her akşam uyuttukları gibi.",
+      "Yeliz çiçek kokladı, mum üfledi. Sonra Pırıltı denedi. Mum yerine perde uçtu! İkisi de güldü.",
+      "Yeliz sessizce bekledi ve ninniyi tekrarladı. Pırıltı son bir kez esnedi ve uykuya daldı.",
+      "Yeliz hayali arkadaşı Bulut ile son kez el salladı. Sonra uykuya daldı. Oda sessizdi."
     ],
     "relation" : "imaginary"
   },
