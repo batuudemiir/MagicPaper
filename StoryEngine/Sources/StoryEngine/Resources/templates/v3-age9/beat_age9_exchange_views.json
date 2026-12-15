@@ -98,6 +98,78 @@
       ],
       "lengthClass": "solo",
       "move": "age9_a9_ev_07"
+    },
+    {
+      "id": "a9_ev_08",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} ilk kez kendi fikrini bir kenara koydu ve {{companion.name}}'ı baştan sona dinledi. Onun anlattığı, kendi gördüğünden çok farklıydı. Önce itiraz etmek istedi. Sonra durdu, çünkü itiraz edecek bir yer bulamadı. İkisi de doğruydu, sadece farklı yerlerden bakıyorlardı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "solo",
+      "move": "age9_a9_ev_08"
+    },
+    {
+      "id": "a9_ev_09",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "\"Sen ne gördün?\" diye sordu {{child.name}}. {{companion.name}} anlattı, yavaş yavaş, kendi sırasıyla. {{child.name}} kendi gördüklerini onunkilerin yanına koydu, bir yapbozun parçaları gibi. Parçalar birbirine oturdu. Ortaya, ikisinin de tek başına göremeyeceği bir resim çıktı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "solo",
+      "move": "age9_a9_ev_09"
+    },
+    {
+      "id": "a9_ev_10",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "Bir süre ikisi de kendi bildiğini söyledi. Sonra {{child.name}} bir oyun önerdi: yer değiştirmek. {{companion.name}}'ın durduğu yerde durdu, onun gördüğü açıdan baktı. Gerçekten de başka türlü görünüyordu. Demek ki mesele kimin haklı olduğu değil, nereden bakıldığıydı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "solo",
+      "move": "age9_a9_ev_10"
+    },
+    {
+      "id": "a9_ev_11",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{companion.name}}'ın açıklaması {{child.name}}'e önce tuhaf geldi; neredeyse güldü. Sonra bir kere daha düşündü. Tuhaf ama mantıklıydı. Hatta kendi açıklamasında eksik kalan bir parçayı tamamlıyordu. {{child.name}} iki açıklamayı birleştirdi ve sonunda bütün hikâyeyi gördü.",
+      "requiredSlots": [
+        "companion.name",
+        "child.name"
+      ],
+      "lengthClass": "solo",
+      "move": "age9_a9_ev_11"
     }
   ]
 }
