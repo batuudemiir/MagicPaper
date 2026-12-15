@@ -248,6 +248,15 @@ Bu dosya, MagicPaper Kids demo canvas'ının hafızası. Kaynak koddaki CLAUDE.m
 
 ## Değişiklik günlüğü
 
+### 2026-12-15 · claude/project-thread-64nie6@cd7557f · Ritüel kapıları ve en çok okunan masal
+
+- İthaf yaprağında, ithafın üstünde "Bir varmış, bir yokmuş…" (İngilizcede "Once upon a time…"). Masal sonunda, gündüz ve gece, künyenin üstünde "Gökten üç elma düştü: biri anlatana, biri dinleyene, biri de <ad>'a." (`StoryColophon.ritualOpening/ritualClosing`).
+- En az 3 kez tamamlanmış, en çok okunan masal: kitaplıkta "En çok okunan · Dün", Büyükler için'de "En çok okunan masal: “<başlık>”, <n> kez." (`StoryUsageStore.mostRead`).
+- Bilerek değişmedi: masal metni, motor, P56 paketi; klasikler ve metni zaten bu cümlelerle açılan/kapanan masallar; yıldız, rozet ve kapak rozeti.
+- Kaynak: Bernays raporu (10 Aralık), plan `docs/superpowers/plans/2026-12-15-rituel-ve-tekrar.md`.
+- Test: yeni birim testleri yazıldı (StoryColophonTests, MostReadStoryTests, LibraryShelfModelTests, KidCornerTabTests); bu ortamda Swift yok, testler CI'da koşar. `design_law_check.sh` temiz. Simülatörde görülmedi.
+- Dosyalar: StoryColophon.swift, ReaderStory.swift, StoryDedicationLeaf.swift, StoryEndingLeaf.swift, StoryUsageStore.swift, LibraryShelfModel.swift, LibraryView.swift, ParentInsight.swift, ParentOverviewView.swift.
+
 ### 2026-12-11 · codex/acilis-karsilama · Tekil tanıtım kontrolleri
 
 - Sayfalar kayarken Atla, ses düğmesi, noktalar ve Devam tek bir sabit katmanda durur. Komşu sayfaların başlığı erişilebilirlik ağacında gizli kalır.
