@@ -299,7 +299,7 @@
         }
       ],
       "visualReview": "auto",
-      "text": "{{child.name}} yastığını pencerenin önüne çekti. Oradan ay kocaman ve yuvarlak görünüyordu. \"Ay bize gülümsüyor,\" dedi. {{companion.name}} de ona gülümsedi.",
+      "text": "{{child.name}} yastığını pencerenin önüne çekti. Oradan ay kocaman ve yuvarlak görünüyordu. \"Ay bize gülümsüyor,\" dedi. {{companion.name}} ona gülümseyerek karşılık verdi.",
       "requiredSlots": [
         "child.name",
         "companion.name"
