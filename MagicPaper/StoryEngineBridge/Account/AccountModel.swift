@@ -104,6 +104,7 @@ protocol FamilyRemote: Sendable {
     func push(_ records: [RemoteSyncRecord]) async throws
     /// Every document of the family, consents included (account deletion).
     func deleteEverything() async throws
+    func deleteRecordings(recordedBy memberID: String) async throws
     func recordConsent(_ record: ConsentRecord) async throws
     func consent(version: String) async throws -> ConsentRecord?
 }

@@ -1,5 +1,4 @@
 import SwiftUI
-import TipKit
 
 /// 31 · Ebeveyn · Güvenlik (`IcerikGuvenligi`).
 ///
@@ -28,8 +27,9 @@ struct ParentSafetyView: View {
             VStack(alignment: .leading, spacing: MPSpacing.section) {
                 MPParentHeader(title: "Masal güvenliği", subtitle: "Masallar iki kez kontrol edilir", onBack: onBack)
 
-                // Faz 11: akşam ritüeli.
-                TipView(TalkPromptsTip())
+                // Faz 11: akşam ritüeli. "Konuşalım" ipucu kartı kalktı (9 Aralık
+                // incelemesi): aynı cümle anahtarın altında yazıyor, TipKit kartı
+                // sayfanın dilinden ayrı duruyordu.
                 ParentSection(title: "Akşam ve birlikte okuma") {
                     ParentToggleRow(systemImage: "checklist", tone: .lav, title: "Akşam sırası",
                                     subtitle: settings.bedtimeRoutine

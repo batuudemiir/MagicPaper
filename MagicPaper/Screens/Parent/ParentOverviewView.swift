@@ -23,6 +23,7 @@ struct ParentOverviewView: View {
     /// Çocuğun son dokunduğu kapalı şey (`MPLockedInterest`); "Tamam" deyince silinir.
     @State private var lockedInterest = MPLockedInterest.latest()
     @Environment(\.requestReview) private var requestReview
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
         ScrollView(showsIndicators: false) {
@@ -127,7 +128,7 @@ struct ParentOverviewView: View {
 
     /// Bu haftanın kazançları: akşamlar, ilk kez karşılaşılan kelimeler, masal arkadaşları.
     private var weekGains: ParentInsight.WeekGains {
-        let evenings = streak.thisWeek.filter { $0 }.count
+        let evenings = streak.readingDaysThisWeek
         guard let week = ParentInsight.weekInterval() else {
             return .init(evenings: evenings, finished: 0, words: [], friends: [])
         }
@@ -137,20 +138,28 @@ struct ParentOverviewView: View {
     }
 
     private var statsGrid: some View {
-        let columns = [GridItem(.flexible(), spacing: MPSpacing.md), GridItem(.flexible(), spacing: MPSpacing.md)]
-        return LazyVGrid(columns: columns, spacing: MPSpacing.md) {
-            // 26 Kasım 2026: "Üst üste gün" (alev) kalktı. Sıfırlanan sayı yerine
-            // haftanın akşamları; dakikalar aşağıdaki grafikte duruyor.
+        // En büyük yazıda tek sütun: iki dar karoda etiket kesiliyordu. Dört karo
+        // için tembel ızgara gerekmez; düz ızgara yazı boyutu değişince yeniden ölçülür.
+        // 26 Kasım 2026: "Üst üste gün" (alev) kalktı. Sıfırlanan sayı yerine
+        // haftanın akşamları; dakikalar aşağıdaki grafikte duruyor.
+        // Vizyon planı düzen 11: ebeveyn çocuğun bu hafta ne topladığını görür.
+        let tiles = [
             MPStatTile(systemImage: "book", tone: .lav, value: "\(readThisWeek)",
-                       label: "Okunan masal", area: .parent)
+                       label: "Okunan masal", area: .parent),
             MPStatTile(systemImage: "moon.stars", tone: .peach, value: "\(weekGains.evenings)",
-                       unit: "akşam", label: "Bu hafta okuma", area: .parent)
+                       unit: "gün", label: "Bu hafta okuma", area: .parent),
             MPStatTile(systemImage: "character.book.closed", tone: .green, value: "\(weekGains.words.count)",
-                       label: "Yeni kelime", area: .parent)
-            // Vizyon planı düzen 11: ebeveyn çocuğun bu hafta ne topladığını görür.
-            // Kelimeler çocuğun "Yeni kelimelerim" sayfasında duruyor.
+                       label: "Yeni kelime", area: .parent),
             MPStatTile(systemImage: "star", tone: .yellow, value: "\(stickersThisWeek)",
-                       label: "Bu hafta çıkartma", area: .parent)
+                       label: "Bu hafta çıkartma", area: .parent),
+        ]
+        let perRow = typeSize.isAccessibilitySize ? 1 : 2
+        return Grid(alignment: .topLeading, horizontalSpacing: MPSpacing.md, verticalSpacing: MPSpacing.md) {
+            ForEach(Array(stride(from: 0, to: tiles.count, by: perRow)), id: \.self) { start in
+                GridRow {
+                    ForEach(start..<min(start + perRow, tiles.count), id: \.self) { tiles[$0] }
+                }
+            }
         }
     }
 
@@ -166,9 +175,21 @@ struct ParentOverviewView: View {
                     Spacer()
                     Text("dakika").mpText(.footnote).foregroundStyle(MPColor.textSecondary)
                 }
+                if let average = streak.averageMinutesPerReadingDayThisWeek {
+                    Text("Okunan günlerde ortalama: \(average) dk")
+                        .mpText(.supporting).foregroundStyle(MPColor.textSecondary)
+                } else {
+                    Text("Bu hafta henüz okuma kaydı yok.")
+                        .mpText(.supporting).foregroundStyle(MPColor.textSecondary)
+                }
                 HStack(alignment: .bottom, spacing: MPSpacing.sm) {
                     ForEach(0..<7, id: \.self) { i in
-                        VStack(spacing: MPSpacing.sm) {
+                        VStack(spacing: MPSpacing.xs) {
+                            // Her çubuğun üstünde dakikası yazılı: eksen sayısız kalmasın
+                            // (9 Aralık incelemesi); sıfır günlerde yer boş kalır.
+                            Text(minutes[i] > 0 ? "\(minutes[i])" : " ")
+                                .mpText(.footnote).foregroundStyle(MPColor.textSecondary)
+                                .accessibilityHidden(true)
                             RoundedRectangle(cornerRadius: MPRadius.sm)
                                 .fill(i == todayIndex ? MPColor.actionPrimary : MPColor.brandLilac.opacity(0.7))
                                 .frame(height: max(MPSpacing.lg, 100 * CGFloat(minutes[i]) / CGFloat(peak)))
@@ -177,12 +198,20 @@ struct ParentOverviewView: View {
                         .frame(maxWidth: .infinity)
                     }
                 }
-                .frame(height: 130, alignment: .bottom)
+                .frame(height: 150, alignment: .bottom)
             }
         }
         .accessibilityElement(children: .ignore)
         .accessibilityLabel("Bu haftanın günlük okuma süresi")
-        .accessibilityValue(zip(days, minutes).map { "\($0) \($1) dakika" }.joined(separator: ", "))
+        .accessibilityValue(chartAccessibilityValue(days: days, minutes: minutes))
+    }
+
+    private func chartAccessibilityValue(days: [String], minutes: [Int]) -> String {
+        guard let average = streak.averageMinutesPerReadingDayThisWeek else {
+            return "Bu hafta henüz okuma kaydı yok."
+        }
+        let daily = zip(days, minutes).map { "\($0) \($1) dakika" }.joined(separator: ", ")
+        return "Okunan günlerde ortalama \(average) dakika. \(daily)"
     }
 
     // MARK: - Son masallar
@@ -262,8 +291,13 @@ struct ParentOverviewView: View {
             }
             MPRowDivider(area: .parent)
             ParentRowButton(systemImage: "gearshape", tone: .lav, title: "Ayarlar",
-                            subtitle: "Profiller, aile, bildirimler, hesap, destek") {
+                            subtitle: "Profiller, aile, bildirimler, destek") {
                 app.router.parentRoute = .settings
+            }
+            MPRowDivider(area: .parent)
+            ParentRowButton(systemImage: "person.crop.circle", tone: .lav, title: "Hesap",
+                            subtitle: "Oturum, gizlilik ve hesap silme") {
+                app.router.parentRoute = .account
             }
         }
     }
@@ -293,6 +327,11 @@ struct ParentOverviewView: View {
                     Spacer(minLength: MPSpacing.sm)
                     if subscriptionManager.hasUnseenLapse && !subscriptionManager.isPremium {
                         MPButton(title: "Ayrıntı", kind: .secondary, size: .small) { showsLapse = true }
+                    } else if subscriptionManager.isPremium {
+                        Link("Aboneliği yönet", destination: URL(string: "https://apps.apple.com/account/subscriptions")!)
+                            .mpText(.supporting)
+                            .foregroundStyle(MPColor.actionPrimary)
+                            .frame(minHeight: MPSize.minTouchParent)
                     } else {
                         MPButton(title: "Planlar", kind: .secondary, size: .small) { app.openPaywall() }
                     }

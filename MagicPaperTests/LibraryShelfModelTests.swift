@@ -1,4 +1,5 @@
 import XCTest
+import UIKit
 @testable import MagicPaper
 
 /// Kitaplığın içeriği (20 Ekim 2026): raflar, süzgeçler, sıralama, arama,
@@ -33,12 +34,23 @@ final class LibraryShelfModelTests: XCTestCase {
         XCTAssertEqual(t(Self.daysAgo(400)), "16 Eylül 2025")
     }
 
+    func testRelativeLabelsFollowEnglishInterfaceLocale() {
+        let locale = Locale(identifier: "en_GB")
+        let label = { (date: Date) in
+            LibraryShelfModel.relativeLabel(for: date, now: Self.now, calendar: Self.calendar, locale: locale)
+        }
+        XCTAssertEqual(label(Self.now), "Today")
+        XCTAssertEqual(label(Self.daysAgo(1)), "Yesterday")
+        XCTAssertEqual(label(Self.daysAgo(3)), "3 days ago")
+        XCTAssertEqual(label(Self.daysAgo(9)), "12 October")
+    }
+
     /// Kapak altı: ne zaman · süre; klasikte "Klasik · ne zaman".
     func testMetaShowsWhenAndMinutes() {
         var story = Self.story("Ay", mode: "bedtime"); story.lastReadAt = Self.daysAgo(1)
         let model = Self.model([story], classics: [Self.classic(1, "Rapunzel", openedAt: Self.daysAgo(3).timeIntervalSince1970)])
         let byTitle = Dictionary(uniqueKeysWithValues: model.items.map { ($0.title, $0) })
-        XCTAssertEqual(byTitle["Ay"]?.meta, "Dün · \(story.mpReadingMinutes) dk")
+        XCTAssertEqual(byTitle["Ay"]?.meta, "Dün")
         XCTAssertEqual(byTitle["Rapunzel"]?.meta, "Klasik · 3 gün önce")
         // Dün açılıp ilk sayfada kalan masal yarım sayılır (MPContinueReading.isResumable).
         XCTAssertEqual(byTitle["Ay"]?.accessibilityStatus, "Uyku öncesi masalı, yarım, okumaya başlandı",
@@ -127,6 +139,23 @@ final class LibraryShelfModelTests: XCTestCase {
         XCTAssertEqual(model.continueItems().map(\.title), ["B"], "varsayılan: tek kart")
     }
 
+    func testLargeShelfCountsAndContinuationLimit() {
+        let stories = (0..<500).map { index -> Story in
+            var story = Self.story("Kitap \(index)", mode: "bedtime", pages: 4)
+            if index < 10 {
+                story.lastReadPage = 1
+                story.lastReadAt = Date(timeIntervalSince1970: Double(index))
+            }
+            return story
+        }
+        let model = Self.model(stories)
+        XCTAssertEqual(model.storyCount, 500)
+        XCTAssertEqual(model.classicCount, 0)
+        XCTAssertEqual(model.continueItems(limit: 7).count, 7)
+        XCTAssertTrue(model.continueItems(limit: 0).isEmpty)
+        XCTAssertTrue(model.continueItems(limit: -1).isEmpty)
+    }
+
     func testStoryOpenedOnFirstPageCanResumeAtZeroPercent() {
         var opened = Self.story("Açılan", mode: "bedtime", pages: 4)
         opened.lastReadPage = 0
@@ -147,6 +176,16 @@ final class LibraryShelfModelTests: XCTestCase {
         XCTAssertEqual(model.items(for: .all, query: "uyku").map(\.title), ["İrem ve Işık"])
         XCTAssertEqual(model.items(for: .all, query: "orman").count, 2, "dünya adı: Orman Macerası")
         XCTAssertTrue(model.items(for: .all, query: "  ").count == 2, "boş arama süzmez")
+    }
+
+    func testFindingOneFavoriteInALibraryWith120Books() {
+        let books = (0..<120).map { Self.story("Işık Masalı \($0)", mode: "bedtime") }
+        let favorite = books[119]
+        let model = Self.model(books, favorites: [favorite.id])
+
+        XCTAssertEqual(model.items.count, 120)
+        XCTAssertEqual(model.items(for: .all, query: "ışık masalı 119").map(\.id), [favorite.id])
+        XCTAssertEqual(model.items.filter { $0.isFavorite }.map(\.id), [favorite.id])
     }
 
     func testSearchAndFilterCombine() {
@@ -184,13 +223,21 @@ final class LibraryShelfModelTests: XCTestCase {
         let bedtime = Self.story("Ay Dede", mode: "bedtime", companionID: companionID)
         XCTAssertEqual(LibraryShelfModel.coverArt(bedtime),
                        .title("Ay Dede", tone: .lav, modeSymbol: StoryMode.bedtime.symbol,
-                              worldSymbol: MP.World.orman.icon, companionID: companionID))
+                              worldSymbol: MP.World.orman.icon, companionID: companionID,
+                              world: .orman))
         XCTAssertEqual(ReaderStory(from: bedtime).companionID, companionID)
-        guard case .title(_, let tone, let symbol, _, _) = LibraryShelfModel.coverArt(ReaderFixtures.textStory(pages: 2)) else {
+        guard case .title(_, let tone, let symbol, _, _, _) = LibraryShelfModel.coverArt(ReaderFixtures.textStory(pages: 2)) else {
             return XCTFail("modsuz masal da başlık kapağı almalı")
         }
         XCTAssertEqual(tone, .sky)
         XCTAssertNil(symbol, "modu bilinmeyen masalda mod simgesi yok")
+    }
+
+    /// Her dünyanın boyalı kapağı katalogda; eksik biri sessizce kâğıda düşmesin.
+    func testEveryWorldHasAPaintedCover() {
+        for world in MP.World.allCases {
+            XCTAssertNotNil(UIImage(named: "Covers/cover-world-\(world.rawValue)"), world.rawValue)
+        }
     }
 
     /// Sarı ve yeşil kapakta başlık koyu tonda okunmuyordu (2.0:1, 3.0:1).

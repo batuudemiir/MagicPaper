@@ -22,7 +22,8 @@ struct HomeStatCard: View {
                 .padding(.bottom, MPSpacing.xxs)
             Text(label).mpText(.footnote).fontWeight(.bold).foregroundStyle(MPColor.textSecondary)
             Text(value).mpText(.section).foregroundStyle(MPColor.textPrimary).monospacedDigit()
-            Text(unit).mpText(.footnote).foregroundStyle(MPColor.textSecondary)
+            // Birim boşsa satır yok: "Yıldız / 2 / yıldız" tekrarı kalktı (9 Aralık incelemesi).
+            if !unit.isEmpty { Text(unit).mpText(.footnote).foregroundStyle(MPColor.textSecondary) }
         }
         .multilineTextAlignment(.center)
         .lineLimit(2)
@@ -31,7 +32,7 @@ struct HomeStatCard: View {
         .padding(.horizontal, MPSpacing.xs)
         .mpKidSurface(MPColor.backgroundSurface, edge: MPWorldTone.lav.edge)
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel("\(label): \(value) \(unit)")
+        .accessibilityLabel(unit.isEmpty ? "\(label): \(value)" : "\(label): \(value) \(unit)")
     }
 }
 
@@ -168,7 +169,7 @@ struct HomeTonightCopy: Equatable {
     static func make(_ state: TonightState) -> HomeTonightCopy {
         switch state {
         case .resume(_, let title, let meta):
-            .init(eyebrow: "Kaldığın yerden", title: title, tag: meta, button: "Devam et", icon: "play.fill")
+            .init(eyebrow: "Kaldığın yerden", title: title, tag: meta, button: "Kaldığın yerden oku", icon: "play.fill")
         case .unread(let title, let meta):
             .init(eyebrow: "Bu akşamın masalı", title: title, tag: meta, button: "Masalı oku", icon: "book")
         case .reread(let title, let meta):
@@ -218,8 +219,8 @@ struct HomeListRow: View {
             HStack(spacing: MPSpacing.md) {
                 MPIconTile(systemImage: systemImage, tone: tone, size: MPSize.iconTile - MPSpacing.xxs)
                 VStack(alignment: .leading, spacing: MPSpacing.xxs) {
-                    Text(title).mpText(.cardTitle).foregroundStyle(MPColor.textPrimary)
-                    Text(subtitle)
+                    Text(LocalizedStringKey(title)).mpText(.cardTitle).foregroundStyle(MPColor.textPrimary)
+                    Text(LocalizedStringKey(subtitle))
                         .mpText(.supporting).foregroundStyle(MPColor.textSecondary)
                         .fixedSize(horizontal: false, vertical: true)
                 }
@@ -242,8 +243,8 @@ struct HomeListRow: View {
         }
         .buttonStyle(MPPressStyle())
         .accessibilityElement(children: .combine)
-        .accessibilityLabel(accessibilityLabel ?? title)
-        .accessibilityHint(hint ?? "")
+        .accessibilityLabel(LocalizedStringKey(accessibilityLabel ?? title))
+        .accessibilityHint(LocalizedStringKey(hint ?? ""))
     }
 }
 
@@ -267,7 +268,12 @@ struct HomeTonightCard: View {
         VStack(alignment: .leading, spacing: MPSpacing.lg) {
             HStack(alignment: .top, spacing: MPSpacing.lg) {
                 if let cover, !typeSize.isAccessibilitySize {
-                    MPBookCover(art: cover, badge: badge, width: Self.coverWidth)
+                    // Kapak da kitabı açar: çocuk önce resme dokunuyor (9 Aralık incelemesi).
+                    Button(action: onPrimary) {
+                        MPBookCover(art: cover, badge: badge, width: Self.coverWidth)
+                    }
+                    .buttonStyle(MPPressStyle())
+                    .accessibilityHidden(true)
                 } else if !typeSize.isAccessibilitySize {
                     MPIconTile(systemImage: copy.icon, tone: .lav, size: MPSize.iconTile)
                 }
@@ -311,11 +317,12 @@ struct HomeModeArtTile: View {
         Button(action: action) {
             VStack(spacing: MPSpacing.sm) {
                 Image(asset).resizable().aspectRatio(contentMode: .fit)
+                    .clipShape(RoundedRectangle(cornerRadius: MPRadius.md, style: .continuous))
                     .frame(height: Self.artHeight)
                     .accessibilityHidden(true)
-                Text(mode.shortTitle).mpText(.supporting).fontWeight(.bold).foregroundStyle(MPColor.textPrimary)
+                Text(mode.title).mpText(.supporting).fontWeight(.bold).foregroundStyle(MPColor.textPrimary)
                     .multilineTextAlignment(.center)
-                    .lineLimit(2)
+                    .lineLimit(2, reservesSpace: true)
                     .fixedSize(horizontal: false, vertical: true)
             }
             .padding(.vertical, MPSpacing.md)
@@ -334,11 +341,11 @@ struct HomeModeArtTile: View {
         .accessibilityHint("Masalda kimlerin olacağını seçmeye geçer")
     }
 
-    private static let artHeight: CGFloat = 64
+    private static let artHeight: CGFloat = 80
 
     private var asset: String {
         switch mode {
-        case .bedtime: return isNight ? "Scenes/mode-bedtime-night" : "Scenes/mode-bedtime"
+        case .bedtime: return "Scenes/mode-bedtime"
         case .learning: return "Scenes/mode-learning"
         case .adventure: return "Scenes/mode-adventure"
         }

@@ -12,11 +12,11 @@ struct SettingsView: View {
     @EnvironmentObject private var app: MPAppState
     @EnvironmentObject private var settings: MPSettingsStore
     @Environment(\.requestReview) private var requestReview
-    @ObservedObject private var subscriptionManager = SubscriptionManager.shared
     @ObservedObject private var storyManager = StoryGenerationManager.shared
     @ObservedObject private var profileManager = ProfileManager.shared
     @ObservedObject private var account = AccountService.shared
     @State private var showPrivacy = false
+    @State private var showOnboardingReplay = false
     /// Destek penceresi (düzen 12).
     @State private var showSupport = false
     @State private var confirmDelete = false
@@ -27,30 +27,35 @@ struct SettingsView: View {
     @State private var notificationsDenied = false
     /// Haftalık özet (FAZ 18): sunucudaki ayar; açılışta okunur.
     @State private var weeklyEmail = false
-    #if DEBUG
-    @State private var illustratedBooks = IllustratedBookAccess.isEnabled()
-    @State private var familyFlags: [FamilyFeature: Bool] = Dictionary(
-        uniqueKeysWithValues: FamilyFeature.allCases.map { ($0, FamilyFeatureAccess.isEnabled($0)) })
-    #endif
 
     /// "Büyükler için" sayfasından itilir (14 Kasım 2026); "Geri" oraya döner.
     var onBack: (() -> Void)? = nil
 
-    init(onBack: (() -> Void)? = nil) { self.onBack = onBack }
+    private let accountOnly: Bool
+
+    init(onBack: (() -> Void)? = nil, accountOnly: Bool = false) {
+        self.onBack = onBack
+        self.accountOnly = accountOnly
+    }
 
     var body: some View {
         ScrollView(showsIndicators: false) {
             VStack(alignment: .leading, spacing: MPSpacing.section) {
-                MPParentHeader(title: "Ayarlar", onBack: onBack)
-                profilesSection
-                if showsFamilySection { familySection }
-                notificationsSection
-                accountSection
-                supportSection
-                deleteSection
-                #if DEBUG
-                developerSection
-                #endif
+                MPParentHeader(title: accountOnly ? "Hesap" : "Ayarlar", onBack: onBack)
+                if accountOnly {
+                    accountSection
+                    deleteSection
+                } else {
+                    profilesSection
+                    if showsFamilySection { familySection }
+                    notificationsSection
+                    supportSection
+                    if MPFeatures.animatedIntro {
+                        ParentRowButton(systemImage: "sparkles", title: "Onboarding dene") {
+                            showOnboardingReplay = true
+                        }
+                    }
+                }
             }
             .padding(.horizontal, MPSpacing.screenH)
             .padding(.top, MPSpacing.lg)
@@ -62,6 +67,14 @@ struct SettingsView: View {
         }
         .navigationDestination(isPresented: $showPrivacy) {
             PrivacyAndDataView().toolbar(.hidden, for: .navigationBar)
+        }
+        .fullScreenCover(isPresented: $showOnboardingReplay) {
+            IntroFlowView(onClose: { showOnboardingReplay = false }) {
+                // Baştan sona dene: tanıtım sayfaları, ad ve yaş, kapakta ad. Profil açılmaz,
+                // hesap ve onay değişmez (`replay`).
+                OnboardingView(isOnboardingComplete: .constant(false), storyFirstOverride: true,
+                               replay: true, onReplayComplete: { showOnboardingReplay = false })
+            }
         }
         .fullScreenCover(isPresented: $confirmDelete) {
             AccountDeletionSheet(onClose: { confirmDelete = false })
@@ -261,13 +274,8 @@ struct SettingsView: View {
     // MARK: - Hesap
 
     private var accountSection: some View {
-        ParentSection(title: "Hesap") {
+        MPGroupedList(area: .parent) {
             AccountStatusRows(onSignOut: { app.router.sheet = .signOut })
-            MPRowDivider(area: .parent)
-            ParentRowButton(systemImage: "crown", tone: .yellow, title: "Abonelik",
-                            subtitle: subscriptionManager.isPremium ? "Hikaye Kahramanı" : "Ücretsiz plan") {
-                app.openPaywall()
-            }
             MPRowDivider(area: .parent)
             ParentRowButton(systemImage: "lock", tone: .gray, title: "Gizlilik ve veri",
                             subtitle: "Ne tuttuğumuz, nasıl sildiğimiz") { showPrivacy = true }
@@ -294,66 +302,14 @@ struct SettingsView: View {
     private var deleteSection: some View {
         MPGroupedList(area: .parent) {
             ParentRowButton(systemImage: "trash", title: account.account != nil
-                                ? "Hesabı ve tüm verileri sil" : "Tüm verileri sil",
+                                ? "Hesabı sil" : "Tüm verileri sil",
                             subtitle: "Geri alınamaz", isDestructive: true) {
                 if account.account != nil { confirmDelete = true } else { confirmClear = true }
             }
         }
     }
 
-    // MARK: - Geliştirici
-    //
-    // Yalnızca DEBUG derlemesinde görünür. Yayınlanan uygulamada satın almayı
-    // baypas eden bir yol bulunmamalı.
 
-    #if DEBUG
-    private var developerSection: some View {
-        ParentSection(title: "Geliştirici", subtitle: "Yalnızca test derlemesinde görünür") {
-            ParentToggleRow(systemImage: "sparkles", title: "Görselli kitap (B2)",
-                            subtitle: "Kitap karakteri ve hazır sahneler",
-                            isOn: Binding(get: { illustratedBooks },
-                                          set: { illustratedBooks = $0; IllustratedBookAccess.setDeveloperFlag($0) }))
-            ForEach(FamilyFeature.allCases, id: \.self) { feature in
-                MPRowDivider(area: .parent)
-                ParentToggleRow(systemImage: "person.2", tone: .sky, title: feature.title,
-                                subtitle: "FAZ 18 ekranı (bayrak)",
-                                isOn: Binding(get: { familyFlags[feature] ?? false },
-                                              set: { familyFlags[feature] = $0; FamilyFeatureAccess.setDeveloperFlag(feature, $0) }))
-            }
-            MPRowDivider(area: .parent)
-            ParentRowButton(systemImage: "clock", title: SeriesCopy.debugAdvance,
-                            subtitle: "Seri bölümünü simülatörde açmak için") {
-                let key = SeriesClock.debugDayOffsetKey
-                UserDefaults.standard.set(UserDefaults.standard.integer(forKey: key) + 1, forKey: key)
-                if let id = ProfileManager.shared.currentProfile?.id {
-                    SeriesManager.shared.refreshUnlocks(for: id)
-                }
-                app.showToast("Seri saati +1 gün", symbol: "clock")
-            }
-            MPRowDivider(area: .parent)
-            ParentRowButton(systemImage: "clock", tone: .gray, title: SeriesCopy.debugReset) {
-                UserDefaults.standard.removeObject(forKey: SeriesClock.debugDayOffsetKey)
-                UserDefaults.standard.removeObject(forKey: SeriesClock.highWaterKey)
-                app.showToast("Seri saati sıfırlandı", symbol: "clock")
-            }
-            MPRowDivider(area: .parent)
-            ParentRowButton(systemImage: "crown", tone: .yellow,
-                            title: subscriptionManager.isPremium ? "Aboneliği kapat" : "Aboneliği aç",
-                            subtitle: subscriptionManager.isPremium ? "Ücretsiz plana döner" : "Hikaye Kahramanı planını açar") {
-                if subscriptionManager.isPremium {
-                    subscriptionManager.cancelSubscription()
-                    app.showToast("Abonelik kapatıldı", symbol: "crown.fill")
-                } else {
-                    subscriptionManager.purchaseSubscription(tier: .premium)
-                    // E7: kapılar doğrulanmamış planı saymaz; geliştirici anahtarı
-                    // RevenueCat yerine damgayı kendisi atar (yalnızca DEBUG).
-                    subscriptionManager.recordEntitlementVerification()
-                    app.showToast("Premium açıldı, iyi masallar", symbol: "crown.fill", tone: .reward)
-                }
-            }
-        }
-    }
-    #endif
 }
 
 // MARK: - Gizlilik ve veri

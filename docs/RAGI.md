@@ -90,3 +90,15 @@ xcrun simctl launch booted com.batu.magicpaper.v1 -mpDemo YES -mpRagiStudio YES
 ```
 
 Vitrin: `Screens/RagiStudioView.swift`, yalnızca DEBUG. Video: `Tools/record_ragi_preview.swift`.
+
+### Açılış sesleri
+
+| Dosya | Ses | Kullanım |
+| --- | --- | --- |
+| `mp_lamp` | Kibrit nefesi, Sol5 ve kısa kuyruk | Alev tutuşunca ve Masalı yaz eyleminde. Alev tutuşurken tek hafif dokunuş. |
+| `mp_twinkle` | Re6 → Sol6 | Ormanda ateş böcekleri belirince bir kez. |
+| `mp_name` | Si5 | İlk harfte ve ad iki saniye sabit kalınca bir kez. |
+| `mp_welcome` | Sol5 → Si5 → Re6 | Ragi'nin karşılama sesinden önce. |
+| `mp_forest_ambience` | Rüzgâr ve seyrek cırcır böceği | Anlatıcı ve ormanda düşük sesli 12 saniyelik PCM döngüsü. |
+
+Sesler uygulama arka plana geçince durur. `python3 Tools/make_ragi_sounds.py --intro-only` açılış dosyalarını yeniden üretir.

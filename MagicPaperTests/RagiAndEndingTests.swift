@@ -53,7 +53,7 @@ final class RagiAndEndingTests: XCTestCase {
     @MainActor
     func testEverySoundFileExists() {
         for cue in MPSound.Cue.allCases {
-            XCTAssertNotNil(Bundle.main.url(forResource: cue.rawValue, withExtension: "m4a"), cue.rawValue)
+            XCTAssertNotNil(MPSound.fileURL(for: cue), cue.rawValue)
         }
     }
 

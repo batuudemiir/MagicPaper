@@ -27,7 +27,7 @@ struct StickerView: View {
     @ViewBuilder
     private var face: some View {
         switch sticker.art {
-        case .title(_, let tone, let modeSymbol, let worldSymbol, _):
+        case .title(_, let tone, let modeSymbol, let worldSymbol, _, _):
             ZStack {
                 tone.soft
                 MPIcon(modeSymbol ?? worldSymbol, size: size * 0.38, weight: .semibold)
@@ -262,7 +262,8 @@ struct DecorShopView: View {
         } else if balance >= price {
             MPButton(title: "★ \(price) · Al", size: .hero, fullWidth: true) { buy() }
         } else {
-            Text("★ \(price) gerekiyor, \(balance) yıldızın var.")
+            // Fiyat yazılır, eksik sayı yazılmaz: "N yıldız kaldı" dili yok (CLAUDE.md).
+            Text("Bu renk ★ \(price). Masal okudukça yıldızların birikir.")
                 .mpText(.supporting).foregroundStyle(MPColor.textSecondary)
                 .frame(maxWidth: .infinity, minHeight: MPSize.minTouchHero)
         }

@@ -17,7 +17,7 @@ struct MPBookCover: View {
         case image(String, focus: ClassicFocus = .center)
         /// Başlık kapağı ve çıkartma için masalın işaretleri.
         case title(String, tone: MPWorldTone, modeSymbol: String?, worldSymbol: String,
-                   companionID: String? = nil)
+                   companionID: String? = nil, world: MP.World? = nil)
     }
 
     enum Badge: Equatable {
@@ -56,8 +56,8 @@ struct MPBookCover: View {
         switch art {
         case let .image(name, focus):
             ClassicCoverImage(asset: name, focus: focus, seed: name)
-        case let .title(title, tone, _, _, companionID):
-            TitleCoverFace(title: title, tone: tone, companionID: companionID)
+        case let .title(title, tone, _, _, companionID, world):
+            TitleCoverFace(title: title, tone: tone, companionID: companionID, world: world)
         }
     }
 
@@ -82,7 +82,9 @@ struct MPBookCover: View {
             .padding(.vertical, MPSpacing.xxs)
             .background(MPColor.backgroundSurface, in: Capsule())
         case let .episode(number, total):
-            Text("\(number)/\(total)")
+            // Açıklamasız "2/5" yerine geniş kapakta "2. bölüm" (9 Aralık incelemesi);
+            // dar kapakta sığan kısa hâl.
+            Text(width >= Self.wideBadgeWidth ? "\(number). bölüm" : "\(number)/\(total)")
                 .mpText(.footnote)
                 .monospacedDigit()
                 .foregroundStyle(MPColor.textPrimary)
@@ -118,11 +120,18 @@ extension MPWorldTone {
     }
 }
 
-/// Kitap kartı ve okuyucu aynı kâğıt katmanlarını ve arkadaş portresini kullanır.
+/// Kitap kartı ve okuyucu aynı yüzü kullanır: dünyanın boyalı kapağı ve üstteki
+/// sakin gökte masalın adı (10 Aralık çizim paketi). Dünyası bilinmeyen kapakta
+/// kâğıt katmanları ve arkadaş portresi.
 struct TitleCoverFace: View {
     let title: String
     let tone: MPWorldTone
     let companionID: String?
+    var world: MP.World? = nil
+
+    private var painted: UIImage? {
+        world.flatMap { UIImage(named: "Covers/cover-world-\($0.rawValue)") }
+    }
 
     private var portrait: UIImage? {
         companionID.flatMap(CompanionPortraitCatalog.assetName(for:)).flatMap { UIImage(named: $0) }
@@ -136,25 +145,34 @@ struct TitleCoverFace: View {
             ZStack(alignment: .bottomTrailing) {
                 MPColor.glowDawnBase
 
-                RoundedRectangle(cornerRadius: MP.R.lg)
-                    .fill(MPColor.glowGold)
-                    .frame(width: size.width, height: size.height * 0.36)
-                    .rotationEffect(.degrees(-12))
-                    .offset(x: size.width * 0.18, y: size.height * 0.09)
-
-                RoundedRectangle(cornerRadius: MP.R.lg)
-                    .fill(tone.soft)
-                    .frame(width: size.width, height: size.height * 0.33)
-                    .rotationEffect(.degrees(12))
-                    .offset(x: -size.width * 0.25, y: size.height * 0.11)
-
-                if let portrait {
-                    Image(uiImage: portrait)
+                if let painted {
+                    Image(uiImage: painted)
                         .resizable()
-                        .scaledToFit()
-                        .frame(width: portraitSize, height: portraitSize, alignment: .bottomTrailing)
-                        .padding(inset)
+                        .scaledToFill()
+                        .frame(width: size.width, height: size.height)
+                        .clipped()
                         .accessibilityHidden(true)
+                } else {
+                    RoundedRectangle(cornerRadius: MP.R.lg)
+                        .fill(MPColor.glowGold)
+                        .frame(width: size.width, height: size.height * 0.36)
+                        .rotationEffect(.degrees(-12))
+                        .offset(x: size.width * 0.18, y: size.height * 0.09)
+
+                    RoundedRectangle(cornerRadius: MP.R.lg)
+                        .fill(tone.soft)
+                        .frame(width: size.width, height: size.height * 0.33)
+                        .rotationEffect(.degrees(12))
+                        .offset(x: -size.width * 0.25, y: size.height * 0.11)
+
+                    if let portrait {
+                        Image(uiImage: portrait)
+                            .resizable()
+                            .scaledToFit()
+                            .frame(width: portraitSize, height: portraitSize, alignment: .bottomTrailing)
+                            .padding(inset)
+                            .accessibilityHidden(true)
+                    }
                 }
 
                 Text(title)
@@ -163,8 +181,12 @@ struct TitleCoverFace: View {
                     .multilineTextAlignment(.leading)
                     .lineLimit(4)
                     .minimumScaleFactor(0.5)
+                    // Kapaktaki ad kitabın resmi; okunacak ad kartın etiketinde.
+                    .accessibilityHidden(true)
+                    .accessibilityIdentifier("bookCover.title")
                     .frame(width: max(0, size.width - inset * 2),
-                           height: max(0, size.height * 0.57 - inset * 2), alignment: .leading)
+                           height: max(0, size.height * (painted == nil ? 0.57 : 0.40) - inset * 2),
+                           alignment: painted == nil ? .leading : .topLeading)
                     .padding(inset)
                     .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
             }
