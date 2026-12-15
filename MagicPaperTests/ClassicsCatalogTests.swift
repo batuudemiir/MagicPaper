@@ -83,7 +83,7 @@ final class ClassicsCatalogTests: XCTestCase {
     func testSeriesMetaCountsEpisodes() {
         XCTAssertEqual(catalog.item(Self.seriesID)?.meta, "Anadolu · 2 masal")
         XCTAssertEqual(catalog.tale(UUID(uuidString: "00000000-0000-0000-0000-000000000001")!)?.fullMeta,
-                       "Grimm · 8 dk · 5-7 yaş")
+                       "Grimm · 5-7 yaş")
     }
 
     func testEpisodesAreInOrder() {
@@ -264,6 +264,25 @@ final class ClassicsCatalogTests: XCTestCase {
         XCTAssertTrue(problems.contains("kapak yok: yok"))
         XCTAssertTrue(problems.contains("bölümler 1'den ardışık değil"))
         XCTAssertTrue(problems.contains { $0.hasPrefix("katalogda olmayan id") })
+    }
+
+    func testExpandedClassicsAreDiscoverableInBundledCatalog() {
+        let catalog = ClassicsCatalog.load(from: Bundle(for: ClassicProgressStore.self))
+        let newTitlesByShelf: [(ClassicShelf, Set<String>)] = [
+            (.klasikler, [
+                "cizmeli-kedi", "uc-kucuk-domuz", "jack-ve-sihirli-fasulye",
+                "altin-sacli-kiz-ve-uc-ayi", "parmak-kiz", "bezelye-tanesi-ve-prenses", "bulbul"
+            ]),
+            (.fabllar, ["aslan-ile-fare", "sehir-faresi-ile-tarla-faresi", "tilki-ile-karga"])
+        ]
+
+        for (shelf, expectedSlugs) in newTitlesByShelf {
+            let readableSlugs = catalog.items(in: shelf).compactMap { item -> String? in
+                guard case .tale(let tale) = item, !tale.soft.pages.isEmpty else { return nil }
+                return tale.slug
+            }
+            XCTAssertTrue(expectedSlugs.isSubset(of: Set(readableSlugs)), shelf.title)
+        }
     }
 
     /// Pakete giren gerçek katalog: her kapak asset catalog'da, her masalın

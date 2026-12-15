@@ -21,6 +21,7 @@ import SwiftUI
 /// Kendi masalına dokununca Masal aksiyonları (17), klasiğe dokununca okuyucu.
 /// İçerik `LibraryShelfModel`'den gelir ve yalnızca veri değişince kurulur.
 struct LibraryView: View {
+    @Environment(\.locale) private var interfaceLocale
     @Environment(\.dynamicTypeSize) private var typeSize
     @EnvironmentObject private var app: MPAppState
     @EnvironmentObject private var settings: MPSettingsStore
@@ -61,10 +62,17 @@ struct LibraryView: View {
         .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { width = $0 }
         // İçerik kaydırırken değil, veri değişince kurulur.
         .onAppear(perform: refresh)
+        .onChange(of: interfaceLocale) { _, _ in refresh() }
         .onChange(of: storyManager.stories) { _, _ in refresh() }
         .onChange(of: favorites.ids) { _, _ in refresh() }
         .onChange(of: classicProgress.entries) { _, _ in refresh() }
-        .onChange(of: profileManager.currentProfile?.id) { _, _ in refresh() }
+        .onChange(of: profileManager.currentProfile?.id) { _, _ in
+            query = ""
+            searching = false
+            searchFocused = false
+            filter = .all
+            refresh()
+        }
     }
 
     /// Süzgeç ve arama yokken öne çıkanlar ("Kaldığın yerden", Serim) görünür.
@@ -315,6 +323,7 @@ struct LibraryView: View {
         let stories = MPStoryGate.visible(storyManager.stories)
             .filter { $0.belongs(to: profile) }
         let library = ClassicsLibrary.shared
+        classicProgress.reload()
         let classics = classicProgress.entries.compactMap { id, entry in
             library.tale(id).map { (tale: $0, fraction: entry.isFinished ? 1 : entry.fraction, openedAt: entry.openedAt) }
         }
@@ -322,7 +331,7 @@ struct LibraryView: View {
             stories: stories,
             isFavorite: { favorites.contains($0) },
             seriesTotal: { series.series(containing: $0)?.episodes.count },
-            classics: classics)
+            classics: classics, locale: interfaceLocale)
         if next != model { model = next }
         if !model.availableFilters.contains(filter) { filter = .all }
     }

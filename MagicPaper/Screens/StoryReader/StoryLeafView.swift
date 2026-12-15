@@ -32,7 +32,8 @@ struct StoryLeafView: View {
             // kapalıyken (`MPFeatures.deviceNarration`) kayıtlı ses gerekir.
             StoryCover(story: model.story, theme: theme,
                        listens: canListen ? app.readerShouldSpeak(settings: settings) : nil,
-                       readingDuration: story.mpReadingDurationLabel) { listen in
+                       // Çocuğa okuma süresi gösterilmez (24 Kasım 2026 kararı).
+                       readingDuration: nil) { listen in
                 MPHaptics.selection()
                 app.readerVoiceChoice = listen
                 // Ayarın kendisi değişmez: seçim bu okumaya ait.
@@ -51,6 +52,7 @@ struct StoryLeafView: View {
                 easyReading: settings.easyReading,
                 layout: model.story.textLayout,
                 childName: model.story.childName,
+                openingPortrait: page.index == 0 ? model.story.openingPortrait : nil,
                 folio: "\(page.index + 1) / \(model.story.pageCount)",
                 // Kontroller görünürken sayfa numarası alt çubukta ("Sayfa X / Y",
                 // 23); çekilince sayfanın altında sessiz künye.

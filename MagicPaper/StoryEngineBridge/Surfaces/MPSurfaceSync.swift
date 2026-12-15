@@ -55,7 +55,7 @@ enum MPTonightSource {
             } else {
                 return nil
             }
-            return .init(book: .init(source: source, storyID: id, title: title, page: entry.page + 1,
+            return .init(book: .init(source: source, storyID: id, title: title, page: (entry.resumePage ?? entry.page) + 1,
                                      pageCount: entry.pageCount, progress: entry.fraction),
                          lastReadAt: entry.openedAt)
         }.first
@@ -110,7 +110,7 @@ enum MPTonightSource {
 
     static func resume(for story: Story) -> MPTonight.Resume {
         .init(storyID: story.id, title: story.title,
-              page: min((story.lastReadPage ?? 0) + 1, story.pages.count),
+              page: min((story.resumePage ?? story.lastReadPage ?? 0) + 1, story.pages.count),
               pageCount: story.pages.count, progress: story.mpProgress)
     }
 

@@ -31,6 +31,7 @@ struct KidCornerView: View {
     @State private var heroLooks: [UUID: HeroLook] = [:]
     /// Okuma yolculuğum kartının verisi (24 Kasım 2026).
     @State private var journey: ReadingJourney?
+    @State private var scrolled = false
     @ObservedObject private var streak = MPStreak.shared
     @Environment(\.dynamicTypeSize) private var typeSize
 
@@ -40,7 +41,7 @@ struct KidCornerView: View {
     var body: some View {
         // Gök saat çubuğunun altına uzanır (ana sayfa ile aynı kurgu).
         GeometryReader { geo in
-            MPTabScroll(tab: .corner) {
+            MPTabScroll(tab: .corner, scrolled: $scrolled) {
                 VStack(alignment: .leading, spacing: 0) {
                     header(topInset: geo.safeAreaInsets.top)
                     VStack(alignment: .leading, spacing: MPSpacing.xxxl) {
@@ -60,6 +61,10 @@ struct KidCornerView: View {
                 .padding(.bottom, GunlukLayout.bottomClearance)
             }
             .ignoresSafeArea(edges: .top)
+            .overlay(alignment: .top) {
+                MPStatusBarBackdrop(visible: scrolled, height: geo.safeAreaInsets.top)
+                    .ignoresSafeArea(edges: .top)
+            }
         }
         .background(MPColor.backgroundSurface.ignoresSafeArea())
         .onAppear {
@@ -135,10 +140,21 @@ struct KidCornerView: View {
                     .accessibilityLabel(child.name)
                     .accessibilityAddTraits(selected ? .isSelected : [])
                 }
-                // İkinci çocuk abonelikle (20 Kasım 2026); kilitliyse sakin pencere.
+                // İkinci çocuk abonelikle (20 Kasım 2026). Profil eklemek zaten
+                // ebeveynin işi (çarpma kapısı); kilitliyse çocuğa "şimdilik
+                // eklenmiyor" çıkmazı gösterilmez, kapıdan geçen ebeveyn odada
+                // planları görür (9 Aralık incelemesi).
                 Button {
-                    app.unlock(.multipleChildren, usage: .adding(existing: profileManager.profiles.count)) {
+                    let usage = EntitlementUsage.adding(existing: profileManager.profiles.count)
+                    if app.isUnlocked(.multipleChildren, usage: usage) {
                         app.router.requestProfileAdd()
+                        return
+                    }
+                    app.router.requestGate {
+                        app.router.unlockParent()
+                        app.unlock(.multipleChildren, usage: usage) {
+                            app.router.requestProfileAdd()
+                        }
                     }
                 } label: {
                     HStack(spacing: MPSpacing.xs) {
@@ -170,9 +186,8 @@ struct KidCornerView: View {
 
     private var starLevel: MPStarLevel? { MPStarLevel.current(score: stars) }
 
-    /// Seçilen profil resmi; yoksa kart boş yeri ve "Profil resmini seç"i gösterir.
+    /// Seçilen profil resmi; seçilmediyse varsayılan Tarçın (`ProfilePhoto`).
     private var avatarID: String? { heroLook?.avatar }
-    private var hasPhoto: Bool { ProfileAvatar.named(avatarID) != nil }
 
     private var storyCount: Int {
         guard let profile else { return 0 }
@@ -196,13 +211,14 @@ struct KidCornerView: View {
             app.avatarPickerProfileID = profile.id
         } label: {
             layout {
-                // Profil resmi: seçilmediyse boş yer ve "+" (24 Kasım 2026, İrem).
+                // Profil resmi her zaman bir yüz (seçilmediyse Tarçın), bu yüzden
+                // ipucu hep "Profilini düzenle" (9 Aralık incelemesi).
                 ProfilePhoto(avatarID: avatarID, size: 96)
                     .overlay(alignment: .bottomTrailing) {
                         if let starLevel { MPStarLevelArt(level: starLevel, size: 36) }
                     }
                     .overlay(alignment: .topTrailing) {
-                        MPIcon(hasPhoto ? "pencil" : "plus", size: MP.G.xs, weight: .bold)
+                        MPIcon("pencil", size: MP.G.xs, weight: .bold)
                             .foregroundStyle(MPColor.textOnAction)
                             .frame(width: MP.G.lg, height: MP.G.lg)
                             .background(MPColor.actionPrimary, in: Circle())
@@ -215,8 +231,8 @@ struct KidCornerView: View {
                     Text(starLevel.map { "\($0.title) katı" } ?? "İlk yıldız katı yolda")
                         .mpText(.supporting).fontWeight(.bold).foregroundStyle(MPColor.textSecondary)
                     HStack(spacing: MPSpacing.xxs) {
-                        MPIcon(hasPhoto ? "pencil" : "plus", size: MP.G.xs, weight: .bold).accessibilityHidden(true)
-                        Text(hasPhoto ? "Profilini düzenle" : "Profil resmini seç").mpText(.footnote).fontWeight(.bold)
+                        MPIcon("pencil", size: MP.G.xs, weight: .bold).accessibilityHidden(true)
+                        Text("Profilini düzenle").mpText(.footnote).fontWeight(.bold)
                     }
                     .foregroundStyle(MPColor.actionPrimary)
                     .padding(.top, MPSpacing.xxs)
@@ -241,9 +257,9 @@ struct KidCornerView: View {
             ? AnyLayout(VStackLayout(spacing: MPSpacing.sm))
             : AnyLayout(HStackLayout(alignment: .top, spacing: MPSpacing.sm))
         return layout {
-            HomeStatCard(systemImage: "star.fill", tone: .yellow, label: "Yıldız", value: "\(stars)", unit: "yıldız")
-            HomeStatCard(systemImage: "book.fill", tone: .lav, label: "Masallarım", value: "\(storyCount)", unit: "masal")
-            HomeStatCard(systemImage: "rosette", tone: .peach, label: "Rozetler", value: "\(earned.count)", unit: "rozet")
+            HomeStatCard(systemImage: "star.fill", tone: .yellow, label: "Yıldız", value: "\(stars)", unit: "")
+            HomeStatCard(systemImage: "book.fill", tone: .lav, label: "Masallarım", value: "\(storyCount)", unit: "")
+            HomeStatCard(systemImage: "rosette", tone: .peach, label: "Rozetler", value: "\(earned.count)", unit: "")
         }
         .fixedSize(horizontal: false, vertical: true)
     }

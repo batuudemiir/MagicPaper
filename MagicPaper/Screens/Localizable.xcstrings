@@ -1,12 +1,1635 @@
 {
   "sourceLanguage": "tr",
   "strings": {
+    "Kahramanımızın adı ne?": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What’s our hero’s name?"
+          }
+        }
+      }
+    },
+    "Günaydın, hoş geldin.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Good morning. Welcome."
+          }
+        }
+      }
+    },
+    "Merhaba, hoş geldin.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hello. Welcome."
+          }
+        }
+      }
+    },
+    "İyi akşamlar, hoş geldin.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Good evening. Welcome."
+          }
+        }
+      }
+    },
+    "İyi geceler, hoş geldin.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Good night. Welcome."
+          }
+        }
+      }
+    },
+    "Hoş geldin.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Welcome."
+          }
+        }
+      }
+    },
+    "Adıyla, sevdikleriyle, kendi masalında.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Their name, their favorite things, their very own story."
+          }
+        }
+      }
+    },
+    "Işığı kıs, yanına uzan. Bu akşamın on beş dakikası ikinizin.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dim the light and snuggle up. These fifteen minutes are yours together."
+          }
+        }
+      }
+    },
+    "Fısıldayan Orman sizi bekliyor.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The Whispering Forest is waiting for you."
+          }
+        }
+      }
+    },
+    "Beş küçük arkadaş, her akşam yeni bir patika.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Five little friends and a new trail every evening."
+          }
+        }
+      }
+    },
+    "%@'in masalı": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@’s story"
+          }
+        }
+      }
+    },
+    "Sesler açık": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sounds on"
+          }
+        }
+      }
+    },
+    "Sesler kapalı": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sounds off"
+          }
+        }
+      }
+    },
+    "Onboarding dene": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Try onboarding"
+          }
+        }
+      }
+    },
+    "Bir varmış, bir yokmuş…": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Once upon a time…"
+          }
+        }
+      }
+    },
+    "Kahramanı o.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "They’re the hero."
+          }
+        }
+      }
+    },
+    "Her masal çocuğunun adıyla yazılır ve kitaplığında kalır.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Every story is written with your child’s name and kept in their library."
+          }
+        }
+      }
+    },
+    "Anlatıcısı sen.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You’re the storyteller."
+          }
+        }
+      }
+    },
+    "Bu akşamın on beş dakikası ikinizin. Reklam yok, satın alma çocuğa kapalı.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fifteen minutes together tonight. No ads, and purchases are off-limits to children."
+          }
+        }
+      }
+    },
+    "Fısıldayan Orman'da beş arkadaş bekliyor.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Five friends are waiting in the Whispering Forest."
+          }
+        }
+      }
+    },
+    "Her masalda biri çocuğuna yol arkadaşı olur.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In each story, one of them joins your child on the journey."
+          }
+        }
+      }
+    },
+    "Adını yaz, ilk masalı birlikte okuyalım.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enter their name and read your first story together."
+          }
+        }
+      }
+    },
+    "Atla": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skip"
+          }
+        }
+      }
+    },
+    "Yeniden giriş doğrulanamadı. Tekrar deneyebilirsin.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "We couldn't verify your sign-in. You can try again."
+          }
+        }
+      }
+    },
+    "Yeniden giriş iptal edildi.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sign-in was cancelled."
+          }
+        }
+      }
+    },
+    "Ailenin profilleri ve masalları ailede kalır. Bu cihazdaki aile verileri kaldırılır. Devam etmek için yeniden giriş yapman gerekir.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your family keeps its profiles and stories. Family data is removed from this device. Sign in again to continue."
+          }
+        }
+      }
+    },
+    "Aileye eklediğin kendi ses kayıtların": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voice recordings you added to the family"
+          }
+        }
+      }
+    },
+    "Hesabın ve aile üyeliğin": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your account and family membership"
+          }
+        }
+      }
+    },
+    "Hesabın silinecek": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your account will be deleted"
+          }
+        }
+      }
+    },
+    "Hesap ve aile verileri silinecek": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your account and family data will be deleted"
+          }
+        }
+      }
+    },
+    "Oturum, gizlilik ve hesap silme": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sign-in, privacy, and account deletion"
+          }
+        }
+      }
+    },
+    "Bu hafta henüz okuma kaydı yok.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No reading recorded this week yet."
+          }
+        }
+      }
+    },
+    "Okunan günlerde ortalama: %lld dk": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Average on reading days: %lld min"
+          }
+        }
+      }
+    },
+    "Kaldığın yerden oku": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pick up where you left off"
+          }
+        }
+      }
+    },
+    "%@ gün ücretsiz başla": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start %@ days free"
+          }
+        }
+      }
+    },
+    "%@ için": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "For %@"
+          }
+        }
+      }
+    },
+    "%@ için nasıl bir masal?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What kind of story for %@?"
+          }
+        }
+      }
+    },
+    "%@ kâğıt": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ paper"
+          }
+        }
+      }
+    },
+    "%@ masal, seriler ve okuma ilerlemesi": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ stories, series and reading progress"
+          }
+        }
+      }
+    },
+    "%@ rozet": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ badges"
+          }
+        }
+      }
+    },
+    "%@ rozet kazanıldı": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ badges earned"
+          }
+        }
+      }
+    },
+    "%@ yıldız": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ stars"
+          }
+        }
+      }
+    },
+    "%@ çocuk profili ve kahramanları": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ child profiles and their heroes"
+          }
+        }
+      }
+    },
+    "%@. gün": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Day %@"
+          }
+        }
+      }
+    },
+    "/ay": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "/month"
+          }
+        }
+      }
+    },
+    "/yıl": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "/year"
+          }
+        }
+      }
+    },
+    "1 gün ücretsiz başla": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start one day free"
+          }
+        }
+      }
+    },
+    "1 masal, seriler ve okuma ilerlemesi": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 story, series and reading progress"
+          }
+        }
+      }
+    },
+    "1 rozet": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 badge"
+          }
+        }
+      }
+    },
+    "1 rozet kazanıldı": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 badge earned"
+          }
+        }
+      }
+    },
+    "1 yıldız": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 star"
+          }
+        }
+      }
+    },
+    "1 çocuk profili ve kahramanı": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 child profile and its hero"
+          }
+        }
+      }
+    },
+    "10 dost": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "10 friends"
+          }
+        }
+      }
+    },
+    "10 kelime": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "10 words"
+          }
+        }
+      }
+    },
+    "10 klasik": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "10 classics"
+          }
+        }
+      }
+    },
+    "10 macera": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "10 adventures"
+          }
+        }
+      }
+    },
+    "10 masal": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "10 stories"
+          }
+        }
+      }
+    },
+    "10 yer": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "10 places"
+          }
+        }
+      }
+    },
+    "10 öğrenelim masalı": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "10 learning stories"
+          }
+        }
+      }
+    },
+    "100 gün okuduk": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "100 days of reading"
+          }
+        }
+      }
+    },
+    "100 kelime": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "100 words"
+          }
+        }
+      }
+    },
+    "100 masal": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "100 stories"
+          }
+        }
+      }
+    },
+    "100 uyku masalı": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "100 bedtime stories"
+          }
+        }
+      }
+    },
+    "14 gün okuduk": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "14 days of reading"
+          }
+        }
+      }
+    },
+    "15 masal": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "15 stories"
+          }
+        }
+      }
+    },
+    "15 uyku masalı": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "15 bedtime stories"
+          }
+        }
+      }
+    },
+    "15 yer": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "15 places"
+          }
+        }
+      }
+    },
+    "150 masal": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "150 stories"
+          }
+        }
+      }
+    },
+    "20 dost": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "20 friends"
+          }
+        }
+      }
+    },
+    "20 macera": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "20 adventures"
+          }
+        }
+      }
+    },
+    "20 öğrenelim masalı": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "20 learning stories"
+          }
+        }
+      }
+    },
+    "200 kelime": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "200 words"
+          }
+        }
+      }
+    },
+    "25 kelime": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "25 words"
+          }
+        }
+      }
+    },
+    "25 masal": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "25 stories"
+          }
+        }
+      }
+    },
+    "3 dost": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "3 friends"
+          }
+        }
+      }
+    },
+    "3 gün okuduk": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "3 days of reading"
+          }
+        }
+      }
+    },
+    "3 seri": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "3 series"
+          }
+        }
+      }
+    },
+    "3 yer": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "3 places"
+          }
+        }
+      }
+    },
+    "30 gün okuduk": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "30 days of reading"
+          }
+        }
+      }
+    },
+    "30 macera": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "30 adventures"
+          }
+        }
+      }
+    },
+    "30 uyku masalı": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "30 bedtime stories"
+          }
+        }
+      }
+    },
+    "30 öğrenelim masalı": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "30 learning stories"
+          }
+        }
+      }
+    },
+    "5 Original": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "5 Originals"
+          }
+        }
+      }
+    },
+    "5 dost": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "5 friends"
+          }
+        }
+      }
+    },
+    "5 klasik": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "5 classics"
+          }
+        }
+      }
+    },
+    "5 macera": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "5 adventures"
+          }
+        }
+      }
+    },
+    "5 masal": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "5 stories"
+          }
+        }
+      }
+    },
+    "5 seri": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "5 series"
+          }
+        }
+      }
+    },
+    "5 yer": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "5 places"
+          }
+        }
+      }
+    },
+    "5 öğrenelim masalı": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "5 learning stories"
+          }
+        }
+      }
+    },
+    "50 gün okuduk": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "50 days of reading"
+          }
+        }
+      }
+    },
+    "50 kelime": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "50 words"
+          }
+        }
+      }
+    },
+    "50 masal": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "50 stories"
+          }
+        }
+      }
+    },
+    "50 uyku masalı": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "50 bedtime stories"
+          }
+        }
+      }
+    },
+    "7 gün okuduk": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "7 days of reading"
+          }
+        }
+      }
+    },
+    "7 uyku masalı": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "7 bedtime stories"
+          }
+        }
+      }
+    },
+    "75 gün okuduk": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "75 days of reading"
+          }
+        }
+      }
+    },
+    "75 masal": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "75 stories"
+          }
+        }
+      }
+    },
+    "Abone ol": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Subscribe"
+          }
+        }
+      }
+    },
+    "Abonelik": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Subscription"
+          }
+        }
+      }
+    },
+    "Abonelik başlar. Öncesinde tek dokunuşla iptal edebilirsin.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your subscription begins. You can cancel before then."
+          }
+        }
+      }
+    },
+    "Abonelik şu an açılamıyor. Biraz sonra yeniden dene.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Subscriptions are unavailable right now. Please try again shortly."
+          }
+        }
+      }
+    },
+    "Abonelik, dönem bitmeden en az 24 saat önce iptal edilmezse aynı fiyatla kendiliğinden yenilenir.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The subscription renews automatically unless cancelled at least 24 hours before the current period ends, at the same price."
+          }
+        }
+      }
+    },
+    "Aboneliği yönet": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Manage subscription"
+          }
+        }
+      }
+    },
+    "Aboneliğin App Store üzerinden ayrıca iptal edilmeli. Silmeden önce masalları PDF olarak indirebilirsin.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You must cancel your subscription separately in the App Store. You can download stories as PDFs before deleting."
+          }
+        }
+      }
+    },
+    "Ad, renk ve yaş": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name, colour and age"
+          }
+        }
+      }
+    },
+    "Ad, yaş ve sevdiği şeyler": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name, age and interests"
+          }
+        }
+      }
+    },
+    "Adınla, sevdiklerinle yepyeni bir masal": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A new story with your name and the people you love"
+          }
+        }
+      }
+    },
+    "Adını söyle, ilk masalı birlikte yazalım. Kahramanı o olsun.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tell us their name and let's write their first story together, with them as the hero."
+          }
+        }
+      }
+    },
+    "Aile ve ses": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Family and voice"
+          }
+        }
+      }
+    },
+    "Aile üyeleri": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Family members"
+          }
+        }
+      }
+    },
+    "Ailedeki her çocuk": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Every child in the family"
+          }
+        }
+      }
+    },
+    "Aileden ayrıl": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leave family"
+          }
+        }
+      }
+    },
+    "Aileden çıkan kişi masalları artık göremez.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Someone who leaves the family can no longer see its stories."
+          }
+        }
+      }
+    },
+    "Ailem masalda": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "My family in a story"
+          }
+        }
+      }
+    },
+    "Ailemle": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "With my family"
+          }
+        }
+      }
+    },
+    "Ailenden başka kişiler de masallara girdikçe açılır.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unlocks as more family members join stories."
+          }
+        }
+      }
+    },
+    "Ailenin sesi": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Family voice"
+          }
+        }
+      }
+    },
+    "Ailenin sesiyle dinle": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Listen to your family's voice"
+          }
+        }
+      }
+    },
+    "Ailenin sesiyle masallar dinledikçe açılır.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unlocks as you listen to stories in your family's voice."
+          }
+        }
+      }
+    },
+    "Aileye katıl": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Join family"
+          }
+        }
+      }
+    },
+    "Aileyle paylaş": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Share with family"
+          }
+        }
+      }
+    },
+    "Akşam": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dusk"
+          }
+        }
+      }
+    },
+    "Akşam sırası": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bedtime routine"
+          }
+        }
+      }
+    },
+    "Akşam ve birlikte okuma": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bedtime and reading together"
+          }
+        }
+      }
+    },
+    "Ana sayfa": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Home"
+          }
+        }
+      }
+    },
     "Ana sayfaya dön": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Back to home"
+          }
+        }
+      }
+    },
+    "Anlatım": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Narration"
+          }
+        }
+      }
+    },
+    "Apple ile devam et": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Continue with Apple"
+          }
+        }
+      }
+    },
+    "Apple ile giriş yapıldı": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Signed in with Apple"
+          }
+        }
+      }
+    },
+    "Avatar rengi": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avatar colour"
+          }
+        }
+      }
+    },
+    "Ay arkadaşı": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Moon friend"
+          }
+        }
+      }
+    },
+    "Ay ışığı": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Moonlight"
+          }
+        }
+      }
+    },
+    "Ayarlar": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Settings"
+          }
+        }
+      }
+    },
+    "Ayarlar'dan tüm verileri tek dokunuşla silersin.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You can delete all data from Settings."
+          }
+        }
+      }
+    },
+    "Ayarlar, abonelik ve okuma özeti": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Settings, subscription and reading summary"
+          }
+        }
+      }
+    },
+    "Ayda %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ per month"
+          }
+        }
+      }
+    },
+    "Aydınlatma metni": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Privacy notice"
+          }
+        }
+      }
+    },
+    "Aylık": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Monthly"
+          }
+        }
+      }
+    },
+    "Ayrıntı": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Details"
+          }
+        }
+      }
+    },
+    "Açmak için düğmeyi iki saniye basılı tut.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Press and hold for two seconds to open."
+          }
+        }
+      }
+    },
+    "Açık": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "On"
+          }
+        }
+      }
+    },
+    "Bana sürpriz yap": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Surprise me"
+          }
+        }
+      }
+    },
+    "Bağlantıda çocuğunun yalnızca adı ve masal metni görünür. Hesap, yaş ya da diğer masallar görünmez.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The link shows only your child's name and the story text. It does not show the account, age or other stories."
+          }
+        }
+      }
+    },
+    "Bağlantıyı paylaş": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Share link"
+          }
+        }
+      }
+    },
+    "Başka bir masal seçeyim": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose another story"
+          }
+        }
+      }
+    },
+    "Başka bir çocuk seç": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose another child"
+          }
+        }
+      }
+    },
+    "Başlayalım": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Let's begin"
+          }
+        }
+      }
+    },
+    "Bildirimler": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notifications"
+          }
+        }
+      }
+    },
+    "Bildirimlere izin verilmedi": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notifications are not allowed"
+          }
+        }
+      }
+    },
+    "Bir MagicPaper Original masalı okuyunca açılır.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unlocks when you read a MagicPaper Original."
+          }
+        }
+      }
+    },
+    "Bir aileye davet edildim": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I've been invited to a family"
+          }
+        }
+      }
+    },
+    "Bir aileye katıl": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Join a family"
+          }
+        }
+      }
+    },
+    "Bir klasik masal okuyunca açılır.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unlocks when you read a classic story."
+          }
+        }
+      }
+    },
+    "Bir macera masalı okuyunca açılır.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unlocks when you read an adventure story."
+          }
+        }
+      }
+    },
+    "Bir masalı ailenin sesiyle dinleyince açılır.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unlocks when you hear a story in your family's voice."
+          }
+        }
+      }
+    },
+    "Bir masalı sonuna kadar okuyunca açılır.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unlocks when you finish a story."
+          }
+        }
+      }
+    },
+    "Bir serinin beş bölümünü bitirince açılır.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unlocks when you finish all five chapters of a series."
+          }
+        }
+      }
+    },
+    "Bir serinin ikinci bölümünü okuyunca açılır.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unlocks when you read the second chapter of a series."
+          }
+        }
+      }
+    },
+    "Bir uyku masalı okuyunca açılır.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unlocks when you read a bedtime story."
+          }
+        }
+      }
+    },
+    "Bir öğrenelim masalı okuyunca açılır.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unlocks when you read a learning story."
           }
         }
       }
@@ -21,12 +1644,182 @@
         }
       }
     },
+    "Birini seç, gerisini biz hazırlayalım.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose one and we'll take care of the rest."
+          }
+        }
+      }
+    },
+    "Birlikte konuşalım": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Let's talk together"
+          }
+        }
+      }
+    },
+    "Birlikte okuyacağımız masalı seçelim": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Let's choose a story to read together"
+          }
+        }
+      }
+    },
+    "Birlikte okuyalım.\nBir sayfa daha.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Let's read together.\nOne more page."
+          }
+        }
+      }
+    },
+    "Bitirdiğimiz kitaplar": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Finished books"
+          }
+        }
+      }
+    },
+    "Bize yaz, sık sorulanlar, sürüm": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Contact us, FAQs, version"
+          }
+        }
+      }
+    },
+    "Bu Premium'da açık. Çocuğa fiyat ya da teklif gösterilmedi; karar senin.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This is included in Premium. Your child has not seen a price or offer; the choice is yours."
+          }
+        }
+      }
+    },
+    "Bu ailenin masalları bu cihazdan kaldırılır. Aile verisi silinmez, aile kurucusunda kalır.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This family's stories are removed from this device. Family data is not deleted and remains with the family organiser."
+          }
+        }
+      }
+    },
+    "Bu akşam": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tonight"
+          }
+        }
+      }
+    },
+    "Bu akşam için önerimiz: %@.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Our suggestion for tonight: %@."
+          }
+        }
+      }
+    },
+    "Bu akşamın sorusu": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tonight's question"
+          }
+        }
+      }
+    },
+    "Bu bölüm büyükler için": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This area is for grown-ups"
+          }
+        }
+      }
+    },
+    "Bu cihazda hesaba henüz gitmemiş değişiklikler var. İnternete bağlanınca tekrar dene.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Some changes haven't synced to your account yet. Try again when connected."
+          }
+        }
+      }
+    },
+    "Bu cihazdaki profiller ve masallar kaldırılır; hepsi hesabında kalır. Tekrar giriş yapınca geri gelir.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Profiles and stories are removed from this device but remain in your account. They return when you sign in again."
+          }
+        }
+      }
+    },
     "Bu dilde henüz masal yazamıyoruz. Bir büyüğün profil ayarlarına bakabilir.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "We can’t write a story in this language yet. Ask a grown-up to check your profile settings."
+          }
+        }
+      }
+    },
+    "Bu hesabın ailesindeki her şey sunucudan ve bu cihazdan silinir, davet ettiğin yetişkinlerin erişimi kapanır. Bu işlem geri alınamaz.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Everything in this account's family is deleted from the server and this device, and invited adults lose access. This cannot be undone."
+          }
+        }
+      }
+    },
+    "Bu karakterle masal yaz": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Write a story with this friend"
+          }
+        }
+      }
+    },
+    "Bu masalla": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "With this story"
           }
         }
       }
@@ -41,6 +1834,16 @@
         }
       }
     },
+    "Bu rozet bir sürpriz. Okudukça bulacaksın.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This badge is a surprise. You'll discover it as you read."
+          }
+        }
+      }
+    },
     "Bu seçimlerle, güvenlik ayarlarına uyan bir masal bulunamadı. Başka bir masal türü deneyebilirsin; ayarlara bir büyüğün bakması da olur.": {
       "localizations": {
         "en": {
@@ -51,12 +1854,342 @@
         }
       }
     },
+    "Bu çocuğun masalları": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This child's stories"
+          }
+        }
+      }
+    },
+    "Bugün": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Today"
+          }
+        }
+      }
+    },
+    "Bugünlük bu kadar": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "That's all for today"
+          }
+        }
+      }
+    },
+    "Bugünün masalını biz seçip yazalım.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Let us choose and write today's story."
+          }
+        }
+      }
+    },
+    "Bulut Durağı": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cloud stop"
+          }
+        }
+      }
+    },
+    "Bunu biliyor muydun?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Did you know?"
+          }
+        }
+      }
+    },
+    "Bütün katları açar": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shows all levels"
+          }
+        }
+      }
+    },
+    "Bütün klasikler ve seriler": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All classics and series"
+          }
+        }
+      }
+    },
+    "Büyük": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Large"
+          }
+        }
+      }
+    },
+    "Büyük aile": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Big family"
+          }
+        }
+      }
+    },
+    "Büyükler için": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "For grown-ups"
+          }
+        }
+      }
+    },
+    "Cevabın doğrusu yanlışı yok. Konuşunca masala dönebilirsiniz.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "There is no right or wrong answer. Return to the story when you're ready."
+          }
+        }
+      }
+    },
+    "Cihazdaki bilgiler siliniyor": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deleting device data"
+          }
+        }
+      }
+    },
+    "Daha fazla": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "More"
+          }
+        }
+      }
+    },
+    "Daha fazla ayar": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "More settings"
+          }
+        }
+      }
+    },
+    "Davet ettiğin kişi MagicPaper'ı kendi telefonuna kurup giriş yapar, sonra bu kodu yazar. Masalları ve okuma ilerlemesini görür; çocuğun fotoğrafı hiçbir yere gitmez.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The invited person installs MagicPaper on their phone, signs in and enters this code. They can see stories and reading progress; the child's photo is not sent anywhere."
+          }
+        }
+      }
+    },
+    "Davet oluştur": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Create invitation"
+          }
+        }
+      }
+    },
+    "Daveti paylaş": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Share invitation"
+          }
+        }
+      }
+    },
+    "Deneme bitmeden sana hatırlatırız.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "We'll remind you before the trial ends."
+          }
+        }
+      }
+    },
+    "Destek": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Support"
+          }
+        }
+      }
+    },
+    "Devam": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Continue"
+          }
+        }
+      }
+    },
+    "Devam ederek [Kullanım koşulları](https://magicpaper.app/terms) ve [Gizlilik politikası](https://magicpaper.app/privacy)'nı kabul etmiş olursun.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "By continuing, you agree to the [Terms of use](https://magicpaper.app/terms) and [Privacy policy](https://magicpaper.app/privacy)."
+          }
+        }
+      }
+    },
+    "Devam et": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Continue"
+          }
+        }
+      }
+    },
+    "Devam etmek için işlemi çöz": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Solve the problem to continue"
+          }
+        }
+      }
+    },
+    "Dinle": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Listen"
+          }
+        }
+      }
+    },
+    "Dinlemeyi durdur": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stop listening"
+          }
+        }
+      }
+    },
+    "Dokunsal geri bildirim": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Haptic feedback"
+          }
+        }
+      }
+    },
+    "Dostlar": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Friends"
+          }
+        }
+      }
+    },
     "Duraklat": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Pause"
+          }
+        }
+      }
+    },
+    "Dün": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yesterday"
+          }
+        }
+      }
+    },
+    "Düzenle": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Edit"
+          }
+        }
+      }
+    },
+    "Ebeveyn hesabını oluştur": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Create a parent account"
+          }
+        }
+      }
+    },
+    "Ebeveyn onayı": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Parent consent"
+          }
+        }
+      }
+    },
+    "Ekle": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add"
           }
         }
       }
@@ -91,6 +2224,646 @@
         }
       }
     },
+    "Eşitlemek için dokun": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap to sync"
+          }
+        }
+      }
+    },
+    "Eşitlemek için dokunun": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap to sync"
+          }
+        }
+      }
+    },
+    "Eşitlenemedi; daha sonra yeniden denenecek": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't sync; will retry later"
+          }
+        }
+      }
+    },
+    "Eşitleniyor": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Syncing"
+          }
+        }
+      }
+    },
+    "Favorilerden çıkar": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remove from favourites"
+          }
+        }
+      }
+    },
+    "Favorilere ekle": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add to favourites"
+          }
+        }
+      }
+    },
+    "Fiyat alınamadı": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Price unavailable"
+          }
+        }
+      }
+    },
+    "Fotoğraf, konum ya da ses kaydı istemiyoruz.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "We do not ask for photos, location or voice recordings."
+          }
+        }
+      }
+    },
+    "Gece": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Night"
+          }
+        }
+      }
+    },
+    "Geniş": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wide"
+          }
+        }
+      }
+    },
+    "Geri": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Back"
+          }
+        }
+      }
+    },
+    "Geri alınamaz": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cannot be undone"
+          }
+        }
+      }
+    },
+    "Geri yüklenecek bir abonelik bulunamadı.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No subscription was found to restore."
+          }
+        }
+      }
+    },
+    "Geri yükleniyor…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restoring…"
+          }
+        }
+      }
+    },
+    "Gezdiğin masal dünyaları": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Story worlds you've visited"
+          }
+        }
+      }
+    },
+    "Gezgin": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Traveller"
+          }
+        }
+      }
+    },
+    "Giriş doğrulanıyor": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verifying sign-in"
+          }
+        }
+      }
+    },
+    "Giriş yapılamadı. Biraz sonra tekrar dene.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't sign in. Please try again shortly."
+          }
+        }
+      }
+    },
+    "Giriş yapılmadı": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not signed in"
+          }
+        }
+      }
+    },
+    "Gizli": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Secret"
+          }
+        }
+      }
+    },
+    "Gizlilik": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Privacy"
+          }
+        }
+      }
+    },
+    "Gizlilik politikası": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Privacy policy"
+          }
+        }
+      }
+    },
+    "Gizlilik ve veri": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Privacy and data"
+          }
+        }
+      }
+    },
+    "Google ile devam et": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Continue with Google"
+          }
+        }
+      }
+    },
+    "Google ile giriş bu sürümde henüz açık değil.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Google sign-in isn't available in this version yet."
+          }
+        }
+      }
+    },
+    "Google ile giriş yapıldı": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Signed in with Google"
+          }
+        }
+      }
+    },
+    "Gökada": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Galaxy"
+          }
+        }
+      }
+    },
+    "Gün boyu yeni masal": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New stories throughout the day"
+          }
+        }
+      }
+    },
+    "Güncel fiyat mağazadan alınamadı. Biraz sonra tekrar deneyebilirsin.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The store price is unavailable. Please try again shortly."
+          }
+        }
+      }
+    },
+    "Gündüz": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Day"
+          }
+        }
+      }
+    },
+    "Günlük okuma": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Daily reading"
+          }
+        }
+      }
+    },
+    "Günü sakin bir hikâyeyle kapatalım.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Let's end the day with a peaceful story."
+          }
+        }
+      }
+    },
+    "Hafta sonu masalı": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weekend story"
+          }
+        }
+      }
+    },
+    "Hangi masalların bitirildiği; ad, yaş ve hesap bilgisi olmadan.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Which stories were finished, without names, ages or account details."
+          }
+        }
+      }
+    },
+    "Hangi masalların bitirildiği; ad, yaş, hesap ve cihaz bilgisi olmadan. Kapatınca bekleyen bilgiler silinir.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Which stories were finished, without names, ages, account or device details. Turning this off deletes pending information."
+          }
+        }
+      }
+    },
+    "Harflerin arası açılır": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Extra space between letters"
+          }
+        }
+      }
+    },
+    "Hatırlat": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remind me"
+          }
+        }
+      }
+    },
+    "Hatırlatma saati": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reminder time"
+          }
+        }
+      }
+    },
+    "Hayvanları, doğayı ya da gökyüzünü keşfedelim.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Let's explore animals, nature or the sky."
+          }
+        }
+      }
+    },
+    "Hazırlanıyor": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Getting ready"
+          }
+        }
+      }
+    },
+    "Henüz gidilmedi": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not visited yet"
+          }
+        }
+      }
+    },
+    "Her akşam aynı saatte bir masal, uyku öncesi rutininizin parçası olsun. Seçtiğin saatte tek bir hatırlatma; başka bildirim göndermeyiz.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Make an evening story part of your bedtime routine. One reminder at your chosen time, with no other notifications."
+          }
+        }
+      }
+    },
+    "Her akşam yeni bir bölüm açılır. Bölümler bir öncekinin kaldığı yerden devam eder.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A new chapter opens each evening, continuing where the previous one left off."
+          }
+        }
+      }
+    },
+    "Her çocuğun kendi masal dünyası": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A story world for every child"
+          }
+        }
+      }
+    },
+    "Her şey açılır, ücret alınmaz.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Everything unlocks, with no charge."
+          }
+        }
+      }
+    },
+    "Her şey kalıcı olarak silinecek": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Everything will be permanently deleted"
+          }
+        }
+      }
+    },
+    "Hesabı kalıcı olarak sil": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Permanently delete account"
+          }
+        }
+      }
+    },
+    "Hesabı sil": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete account"
+          }
+        }
+      }
+    },
+    "Hesabım var, giriş yap": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I have an account. Sign in"
+          }
+        }
+      }
+    },
+    "Hesabım yok, önce masalı yazalım": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I don't have an account. Let's write a story first."
+          }
+        }
+      }
+    },
+    "Hesabın, çocuk profilleri, masallar, seriler ve okuma ilerlemesi sunucudan ve bu cihazdan kalıcı olarak silinir. Bu işlem geri alınamaz. Devam etmek için bir kez daha giriş yapman istenecek.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your account, child profiles, stories, series and reading progress will be permanently deleted from the server and this device. This cannot be undone. You'll be asked to sign in again to continue."
+          }
+        }
+      }
+    },
+    "Hesabındaki profiller ve masallar bu cihaza geliyor.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your profiles and stories are being restored to this device."
+          }
+        }
+      }
+    },
+    "Hesap": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Account"
+          }
+        }
+      }
+    },
+    "Hesap senin adına açılır. Çocuğun hiçbir zaman giriş yapmaz, şifre ya da e-posta girmez.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The account is yours. Your child never signs in or enters a password or email address."
+          }
+        }
+      }
+    },
+    "Hesap silinemedi. İnternet bağlantını kontrol edip tekrar dene.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't delete the account. Check your internet connection and try again."
+          }
+        }
+      }
+    },
+    "Hesap siliniyor": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deleting account"
+          }
+        }
+      }
+    },
+    "Heyecan sınırı, kaçınılacak konular, yıldızlar": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Excitement limit, topics to avoid, stars"
+          }
+        }
+      }
+    },
+    "Hiçbir masal silinmedi. Ücretsiz planda şunlar devam ediyor:": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No stories have been deleted. The free plan still includes:"
+          }
+        }
+      }
+    },
+    "Kahramanı çocuğun olan masallar. Her akşam yeniden yazılır, kitaplığında kalır.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stories starring your child. A new adventure each evening, saved in their library."
+          }
+        }
+      }
+    },
+    "Kahramanın hazır.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your hero is ready."
+          }
+        }
+      }
+    },
+    "Kahramanını değiştirmek için bir büyük kaydeder.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A grown-up saves changes to your hero."
+          }
+        }
+      }
+    },
+    "Kaldığın yerden devam et": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Continue reading"
+          }
+        }
+      }
+    },
+    "Kapalı": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Off"
+          }
+        }
+      }
+    },
+    "Kapalı. Masal çıkartmaları yine albüme girer.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Off. Story stickers still go into the album."
+          }
+        }
+      }
+    },
     "Kapanma süresi": {
       "localizations": {
         "en": {
@@ -111,12 +2884,672 @@
         }
       }
     },
+    "Kayan yıldız": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shooting star"
+          }
+        }
+      }
+    },
+    "Kaydet": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save"
+          }
+        }
+      }
+    },
+    "Kaydı bitir": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Finish recording"
+          }
+        }
+      }
+    },
+    "Kaydı dinle": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Listen to recording"
+          }
+        }
+      }
+    },
+    "Kayıtlarımı sil": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete my recordings"
+          }
+        }
+      }
+    },
+    "Kaçınılacak konular": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Topics to avoid"
+          }
+        }
+      }
+    },
+    "Kelime avcısı": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Word hunter"
+          }
+        }
+      }
+    },
+    "Kendi masalını yaz": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Write your own story"
+          }
+        }
+      }
+    },
+    "Kendi sesin": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your voice"
+          }
+        }
+      }
+    },
+    "Kendi sesinle yaptığın kayıtlar": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recordings in your own voice"
+          }
+        }
+      }
+    },
+    "Keşif": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Discovery"
+          }
+        }
+      }
+    },
+    "Kilitli": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Locked"
+          }
+        }
+      }
+    },
+    "Kilitli olanlar şimdilik kapalı.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Locked choices are unavailable for now."
+          }
+        }
+      }
+    },
+    "Kim gelsin?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Who should come along?"
+          }
+        }
+      }
+    },
+    "Kim okusun?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Who should read?"
+          }
+        }
+      }
+    },
+    "Kimler": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Friends"
+          }
+        }
+      }
+    },
+    "Kitaplarım": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "My books"
+          }
+        }
+      }
+    },
+    "Kitapların bu renkte duruyor.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your books are displayed in this colour."
+          }
+        }
+      }
+    },
+    "Kitaplık": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Library"
+          }
+        }
+      }
+    },
+    "Kitaplık renklerim": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "My library colours"
+          }
+        }
+      }
+    },
+    "Kitaplığa bak": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Explore library"
+          }
+        }
+      }
+    },
+    "Kitaplığa dön": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Back to library"
+          }
+        }
+      }
+    },
+    "Kitaplığın henüz boş": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your library is empty"
+          }
+        }
+      }
+    },
+    "Kitaplığının rengi": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your library colour"
+          }
+        }
+      }
+    },
+    "Klasik masallar okudukça açılır.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unlocks as you read classic stories."
+          }
+        }
+      }
+    },
+    "Kocaman aile": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Huge family"
+          }
+        }
+      }
+    },
+    "Kolay fiyatlar": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lower star prices"
+          }
+        }
+      }
+    },
+    "Kolay okuma": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Easy reading"
+          }
+        }
+      }
+    },
+    "Konu": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Topic"
+          }
+        }
+      }
+    },
+    "Konuşalım": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Let's talk"
+          }
+        }
+      }
+    },
+    "Konuşalım soruları": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conversation starters"
+          }
+        }
+      }
+    },
+    "Kopyala": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copy"
+          }
+        }
+      }
+    },
+    "Korku ve gerilim": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fear and suspense"
+          }
+        }
+      }
+    },
+    "Koşullar": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Terms"
+          }
+        }
+      }
+    },
+    "Krem": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cream"
+          }
+        }
+      }
+    },
+    "Kullan": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Use"
+          }
+        }
+      }
+    },
+    "Kullanılıyor": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In use"
+          }
+        }
+      }
+    },
+    "Kullanım koşulları": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Terms of use"
+          }
+        }
+      }
+    },
+    "Kuyruklu yıldız": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comet"
+          }
+        }
+      }
+    },
+    "Kâğıt": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paper"
+          }
+        }
+      }
+    },
+    "Kâğıt dokusu": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paper texture"
+          }
+        }
+      }
+    },
+    "Küçük": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Small"
+          }
+        }
+      }
+    },
+    "Küçük yıldız": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Little star"
+          }
+        }
+      }
+    },
+    "Kısa, sakin ve uykuya hazırlayan bir masal.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A short, peaceful story to get ready for sleep."
+          }
+        }
+      }
+    },
+    "Kıvılcım": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spark"
+          }
+        }
+      }
+    },
+    "Macera masalları okudukça açılır.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unlocks as you read adventure stories."
+          }
+        }
+      }
+    },
+    "Maceraya çıkalım": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Let's go on an adventure"
+          }
+        }
+      }
+    },
+    "Masal": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Story"
+          }
+        }
+      }
+    },
+    "Masal %@ için": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Story for %@"
+          }
+        }
+      }
+    },
+    "Masal ailem": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "My story family"
+          }
+        }
+      }
+    },
+    "Masal ailen'den biri masala girince açılır.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unlocks when someone from your story family joins a story."
+          }
+        }
+      }
+    },
+    "Masal anlatıcısı": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Story narrator"
+          }
+        }
+      }
+    },
+    "Masal anıları": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Story memories"
+          }
+        }
+      }
+    },
+    "Masal ara": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Search stories"
+          }
+        }
+      }
+    },
     "Masal biraz takılı kaldı": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Your story got stuck"
+          }
+        }
+      }
+    },
+    "Masal bitti": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Story finished"
+          }
+        }
+      }
+    },
+    "Masal bitti!": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Story finished!"
+          }
+        }
+      }
+    },
+    "Masal dünyam": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "My story world"
+          }
+        }
+      }
+    },
+    "Masal göğü": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Story sky"
+          }
+        }
+      }
+    },
+    "Masal güvenliği": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Story safety"
+          }
+        }
+      }
+    },
+    "Masal hakkında": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "About the story"
+          }
+        }
+      }
+    },
+    "Masal haritam": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "My story map"
+          }
+        }
+      }
+    },
+    "Masal hazır.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your story is ready."
+          }
+        }
+      }
+    },
+    "Masal kaldığı yerde bekliyor. Yarın devam ederiz.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your story will wait right here. We'll continue tomorrow."
+          }
+        }
+      }
+    },
+    "Masal karakterleri": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Story friends"
+          }
+        }
+      }
+    },
+    "Masal kimin için": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Who is the story for?"
+          }
+        }
+      }
+    },
+    "Masal kimin için?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Who is the story for?"
           }
         }
       }
@@ -131,12 +3564,1032 @@
         }
       }
     },
+    "Masal neyle ilgili olsun?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What should the story be about?"
+          }
+        }
+      }
+    },
+    "Masal okudukça açılır.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unlocks as you read stories."
+          }
+        }
+      }
+    },
+    "Masal okudukça rozetlerin ve serinin yeni bölümleri burada görünür.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your badges and new story chapters appear here as you read."
+          }
+        }
+      }
+    },
+    "Masal okunan akşam hatırlatma gelmez. Gelen bildirim o akşamın masalını söyler.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No reminder is sent on an evening when a story has been read. Any reminder tells you about that evening's story."
+          }
+        }
+      }
+    },
+    "Masal okunan günler toplandıkça açılır.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unlocks as your reading days add up."
+          }
+        }
+      }
+    },
+    "Masal okurken bir kelimeye dokununca açılır.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unlocks when you tap a word while reading."
+          }
+        }
+      }
+    },
+    "Masal saati hatırlatması": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Storytime reminder"
+          }
+        }
+      }
+    },
+    "Masal saatini hatırlatalım mı?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shall we remind you about storytime?"
+          }
+        }
+      }
+    },
+    "Masal sonunda ve sayfa çevrilince kısa sesler. Uyku vaktinde çalmaz.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Short sounds at the end of a story and when turning pages. Silent at bedtime."
+          }
+        }
+      }
+    },
+    "Masal ustası": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Story master"
+          }
+        }
+      }
+    },
+    "Masal yaz": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Write a story"
+          }
+        }
+      }
+    },
+    "Masal yazabilmek için çok az şey bilmemiz gerekiyor. Neyi neden tuttuğumuz aşağıda.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "We need very little information to write stories. Here's what we keep and why."
+          }
+        }
+      }
+    },
+    "Masal yazılıyor": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Writing your story"
+          }
+        }
+      }
+    },
+    "Masal yolu": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Story trail"
+          }
+        }
+      }
+    },
+    "Masal yıldönümü": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Story anniversary"
+          }
+        }
+      }
+    },
+    "Masala dön": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Back to story"
+          }
+        }
+      }
+    },
+    "Masalda kimler olsun?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Who should join the story?"
+          }
+        }
+      }
+    },
+    "Masalda yeni bir kelime öğrenince açılır.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unlocks when you learn a new word in a story."
+          }
+        }
+      }
+    },
+    "Masallar": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stories"
+          }
+        }
+      }
+    },
+    "Masallar cihazda yazılır ve okunur. Giriş için bağlantı gerekir; bağlanınca tekrar dene.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stories are written and read on your device. You need a connection to sign in."
+          }
+        }
+      }
+    },
+    "Masallar cihazda, çocuklar için yazılmış parçalardan kurulur. Her masal gösterilmeden önce bir kez daha kontrol edilir.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stories are built on the device from passages written for children. Each story is checked again before it is shown."
+          }
+        }
+      }
+    },
+    "Masallar iki kez kontrol edilir": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stories are checked twice"
+          }
+        }
+      }
+    },
+    "Masallar ve profiller cihazdan kaldırılır": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stories and profiles are removed from the device"
+          }
+        }
+      }
+    },
+    "Masallar, profiller ve okuma ilerlemen cihazdan kaldırılır. Bu işlem geri alınamaz.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stories, profiles and reading progress will be removed from this device. This cannot be undone."
+          }
+        }
+      }
+    },
+    "Masallarda yeni dostlarla tanıştıkça açılır.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unlocks as you meet new friends in stories."
+          }
+        }
+      }
+    },
+    "Masallarda yeni yerlere gittikçe açılır.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unlocks as you visit new places in stories."
+          }
+        }
+      }
+    },
+    "Masallardaki heyecanın üst sınırı.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Maximum excitement in stories."
+          }
+        }
+      }
+    },
+    "Masalların cihazda. Bağlantı gelince giriş yapabilirsin.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your stories are on this device. You can sign in when you're connected."
+          }
+        }
+      }
+    },
+    "Masalların getiriliyor": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restoring your stories"
+          }
+        }
+      }
+    },
+    "Masalı aç": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open story"
+          }
+        }
+      }
+    },
+    "Masalı bitir": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Finish story"
+          }
+        }
+      }
+    },
+    "Masalı kendi sesinle oku": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Read the story in your own voice"
+          }
+        }
+      }
+    },
+    "Masalı oku": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Read story"
+          }
+        }
+      }
+    },
+    "Masalı yaz": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Write the story"
+          }
+        }
+      }
+    },
+    "Masalın dili ve uzunluğu yaşa göre ayarlanır.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Story language and length are adapted to age."
+          }
+        }
+      }
+    },
+    "Masalın hazır": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your story is ready"
+          }
+        }
+      }
+    },
+    "Masalın kahramanı o olacak.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "They'll be the hero of the story."
+          }
+        }
+      }
+    },
+    "Masalın çocuğunu değiştirir": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Changes the child this story is for"
+          }
+        }
+      }
+    },
+    "Meraklı": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Curious explorer"
+          }
+        }
+      }
+    },
+    "Meraklı parmak": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Curious finger"
+          }
+        }
+      }
+    },
+    "Nasıl bir masal olsun?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What kind of story?"
+          }
+        }
+      }
+    },
+    "Ne tuttuğumuz, nasıl sildiğimiz": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What we keep and how to delete it"
+          }
+        }
+      }
+    },
+    "Ne yapabilsin?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What can they do?"
+          }
+        }
+      }
+    },
+    "Nereye gidelim?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Where shall we go?"
+          }
+        }
+      }
+    },
+    "Neyi öğrenelim?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What shall we learn?"
+          }
+        }
+      }
+    },
+    "Normal": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Normal"
+          }
+        }
+      }
+    },
+    "Okuma ayarları": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reading settings"
+          }
+        }
+      }
+    },
+    "Okuma bilgisi": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reading information"
+          }
+        }
+      }
+    },
+    "Okuma bilgisini paylaş": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Share reading information"
+          }
+        }
+      }
+    },
+    "Okuma günleri": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reading days"
+          }
+        }
+      }
+    },
+    "Okuma hızı": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reading speed"
+          }
+        }
+      }
+    },
+    "Okuma yazısı örneği. Birlikte okuyalım. Bir sayfa daha.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reading sample. Let's read together. One more page."
+          }
+        }
+      }
+    },
+    "Okuma yolculuğum": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "My reading journey"
+          }
+        }
+      }
+    },
+    "Okumaya başla": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start reading"
+          }
+        }
+      }
+    },
+    "Okumaya dön": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Back to reading"
+          }
+        }
+      }
+    },
+    "Okumayı bekleyen kitaplar": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Books to read"
+          }
+        }
+      }
+    },
+    "Okurken birkaç sayfada size bir soru önerilir. Cevabı yok, kaydedilmez.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A question is suggested on a few pages. No right answer, and nothing is recorded."
+          }
+        }
+      }
+    },
+    "Okurken birkaç sayfada size bir soru önerilir. Cevabı yok, kaydedilmez. İsterseniz buradan kapatabilirsiniz.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A question is suggested on a few pages. There is no right answer, and nothing is recorded. You can turn this off here."
+          }
+        }
+      }
+    },
+    "Onayla": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Confirm"
+          }
+        }
+      }
+    },
+    "Onayla ve devam et": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Agree and continue"
+          }
+        }
+      }
+    },
+    "Onaylamak için %@ yaz": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Type %@ to confirm"
+          }
+        }
+      }
+    },
+    "Onaylıyorum": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I agree"
+          }
+        }
+      }
+    },
+    "Original masallar okudukça açılır.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unlocks as you read Originals."
+          }
+        }
+      }
+    },
     "Oynat": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Play"
+          }
+        }
+      }
+    },
+    "PDF hazırlanıyor": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Preparing PDF"
+          }
+        }
+      }
+    },
+    "PDF masal kitabı": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PDF storybook"
+          }
+        }
+      }
+    },
+    "Parlak yıldız": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bright star"
+          }
+        }
+      }
+    },
+    "Parıltı": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shimmer"
+          }
+        }
+      }
+    },
+    "Paylaş": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Share"
+          }
+        }
+      }
+    },
+    "Paylaşım bağlantıları": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sharing links"
+          }
+        }
+      }
+    },
+    "Paylaşım bağlantısı hazır": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sharing link is ready"
+          }
+        }
+      }
+    },
+    "Planlar": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plans"
+          }
+        }
+      }
+    },
+    "Planlara bak": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "View plans"
+          }
+        }
+      }
+    },
+    "Premium açıldı, iyi masallar": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Premium is unlocked. Happy reading!"
+          }
+        }
+      }
+    },
+    "Premium süren doldu": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your Premium subscription has ended"
+          }
+        }
+      }
+    },
+    "Premium'u yenile": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Renew Premium"
+          }
+        }
+      }
+    },
+    "Profil": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Profile"
+          }
+        }
+      }
+    },
+    "Profil ekle": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add profile"
+          }
+        }
+      }
+    },
+    "Profilini düzenle": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Edit your profile"
+          }
+        }
+      }
+    },
+    "Profiller, aile, bildirimler, hesap, destek": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Profiles, family, notifications, account, support"
+          }
+        }
+      }
+    },
+    "Rahat": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comfortable"
+          }
+        }
+      }
+    },
+    "Reklam ve takip yok": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No ads or tracking"
+          }
+        }
+      }
+    },
+    "Reklam yok · Veriler satılmaz · İnternetsiz çalışır": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No ads · Data is not sold · Works offline"
+          }
+        }
+      }
+    },
+    "Reklam yok, satın alma çocuğa kapalı. Masallar cihazda yazılır.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No ads or purchases for children. Stories are written on your device."
+          }
+        }
+      }
+    },
+    "Reklam yok. Masallar cihazda yazılır. Çocuğun verisi satılmaz, çocuk fotoğrafı toplanmaz. Profiller ve masallar cihazında ve yalnızca senin erişebildiğin ebeveyn hesabında saklanır. Her şeyi bu sayfadan silebilirsin.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No ads. Stories are written on your device. Your child's data is not sold, and child photos are not collected. Profiles and stories are stored on your device and in the parent account that only you can access. You can delete everything from this page."
+          }
+        }
+      }
+    },
+    "Ritüel ücretsiz kalır. Premium kitaplığı büyütür.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Storytime stays free. Premium grows your library."
+          }
+        }
+      }
+    },
+    "Rozetlerim": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "My badges"
+          }
+        }
+      }
+    },
+    "Sabah masalı": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Morning story"
+          }
+        }
+      }
+    },
+    "Sakin hatırlatma": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gentle reminder"
+          }
+        }
+      }
+    },
+    "Samanyolu": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Milky Way"
+          }
+        }
+      }
+    },
+    "Satın alımlar geri yüklendi": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Purchases restored"
+          }
+        }
+      }
+    },
+    "Satın alımları geri yükle": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restore purchases"
+          }
+        }
+      }
+    },
+    "Satır aralığı": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Line spacing"
+          }
+        }
+      }
+    },
+    "Sayfa": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Page"
+          }
+        }
+      }
+    },
+    "Sayfa %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Page %@"
+          }
+        }
+      }
+    },
+    "Sayfa açılınca kendiliğinden okunur": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Read automatically when a page opens"
+          }
+        }
+      }
+    },
+    "Sayfa çevrilince hafif bir dokunuş": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A gentle tap when turning pages"
+          }
+        }
+      }
+    },
+    "Sen seç, masalı birlikte yazalım!": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You choose, and we'll write the story together!"
+          }
+        }
+      }
+    },
+    "Senin": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yours"
+          }
+        }
+      }
+    },
+    "Senin sesinle kaydedilen bütün sayfalar bu cihazdan ve aile hesabından silinir.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All pages recorded in your voice are deleted from this device and the family account."
+          }
+        }
+      }
+    },
+    "Sepya": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sepia"
+          }
+        }
+      }
+    },
+    "Seri": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Series"
+          }
+        }
+      }
+    },
+    "Serileri bitirdikçe açılır.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unlocks as you finish series."
           }
         }
       }
@@ -151,12 +4604,272 @@
         }
       }
     },
+    "Ses kaydı onayı": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voice recording consent"
+          }
+        }
+      }
+    },
+    "Sesler": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sounds"
+          }
+        }
+      }
+    },
+    "Sesli kitaplık": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Audio library"
+          }
+        }
+      }
+    },
+    "Sesli oku": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Read aloud"
+          }
+        }
+      }
+    },
+    "Sesli okuma": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Read aloud"
+          }
+        }
+      }
+    },
+    "Sesli okumayı duraklat": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pause reading aloud"
+          }
+        }
+      }
+    },
     "Sesli okunuyor": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Reading aloud"
+          }
+        }
+      }
+    },
+    "Seçilen konular hiçbir masalda geçmez.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Selected topics are excluded from stories."
+          }
+        }
+      }
+    },
+    "Seçmezsen en uygun arkadaşı biz seçeriz.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "If you don't choose, we'll pick a friend for you."
+          }
+        }
+      }
+    },
+    "Sistem Ayarları'ndan açabilirsin": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enable them in Settings"
+          }
+        }
+      }
+    },
+    "Sizin masallarınız ve okuduklarınız": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your stories and reading"
+          }
+        }
+      }
+    },
+    "Son": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The end"
+          }
+        }
+      }
+    },
+    "Son eşitleme %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Last synced %@"
+          }
+        }
+      }
+    },
+    "Son masallar": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recent stories"
+          }
+        }
+      }
+    },
+    "Sonra oku": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Read later"
+          }
+        }
+      }
+    },
+    "Sonraki": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Next"
+          }
+        }
+      }
+    },
+    "Sonraki sayfa": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Next page"
+          }
+        }
+      }
+    },
+    "Soruyu yeniden dinle": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hear the question again"
+          }
+        }
+      }
+    },
+    "Sunucudaki bilgiler siliniyor": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deleting server data"
+          }
+        }
+      }
+    },
+    "Sözümüz": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Our promise"
+          }
+        }
+      }
+    },
+    "Sürprizci": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Surprise explorer"
+          }
+        }
+      }
+    },
+    "Süsler yarı fiyat; küçük çocuklar için uzun biriktirme olmaz.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Decorations cost half as many stars, so younger children need not save for long."
+          }
+        }
+      }
+    },
+    "SİL": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DELETE"
+          }
+        }
+      }
+    },
+    "Sıradaki masal": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Next story"
+          }
+        }
+      }
+    },
+    "Takımyıldız": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Constellation"
+          }
+        }
+      }
+    },
+    "Tamam": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OK"
+          }
+        }
+      }
+    },
+    "Tanıdık ses": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Familiar voice"
           }
         }
       }
@@ -171,12 +4884,112 @@
         }
       }
     },
+    "Tekrar tekrar": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Again and again"
+          }
+        }
+      }
+    },
+    "Test hesabıyla gir (emülatör)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sign in with test account (emulator)"
+          }
+        }
+      }
+    },
+    "Tüm verileri sil": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete all data"
+          }
+        }
+      }
+    },
+    "Tümü": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All"
+          }
+        }
+      }
+    },
+    "Ulaştın.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You made it."
+          }
+        }
+      }
+    },
+    "Uygulamada reklam ve üçüncü taraf takip aracı yok.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "There are no ads or third-party tracking tools in the app."
+          }
+        }
+      }
+    },
+    "Uygulamayı değerlendir": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rate the app"
+          }
+        }
+      }
+    },
+    "Uyku masalları okudukça açılır.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unlocks as you read bedtime stories."
+          }
+        }
+      }
+    },
+    "Uyku masalı yaz": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Write a bedtime story"
+          }
+        }
+      }
+    },
     "Uyku modu": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Sleep mode"
+          }
+        }
+      }
+    },
+    "Uyku modunda dinle": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Listen in bedtime mode"
           }
         }
       }
@@ -191,12 +5004,1080 @@
         }
       }
     },
+    "Uyku saatinde Gece": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Night paper at bedtime"
+          }
+        }
+      }
+    },
+    "Uyku saatinde diş, pijama, masal, ışık sırası görünür.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "At bedtime, see the routine: teeth, pyjamas, story, lights out."
+          }
+        }
+      }
+    },
+    "Uyku saatinden sonra kâğıt kendiliğinden kararır": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paper darkens automatically at bedtime"
+          }
+        }
+      }
+    },
+    "Uyku öncesi": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bedtime"
+          }
+        }
+      }
+    },
+    "Uyku, macera ve öğrenelim masallarından birer tane okuyunca açılır.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unlocks when you read one bedtime, adventure and learning story."
+          }
+        }
+      }
+    },
+    "Vazgeç": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancel"
+          }
+        }
+      }
+    },
+    "Veriler": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Data"
+          }
+        }
+      }
+    },
+    "Yardım ve iletişim": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Help and contact"
+          }
+        }
+      }
+    },
+    "Yarım": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unfinished"
+          }
+        }
+      }
+    },
+    "Yarım kalanlar": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Continue reading"
+          }
+        }
+      }
+    },
+    "Yarım kaldı": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unfinished"
+          }
+        }
+      }
+    },
+    "Yasal": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Legal"
+          }
+        }
+      }
+    },
+    "Yazdığımız masallar": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stories we've written"
+          }
+        }
+      }
+    },
+    "Yazı": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Text"
+          }
+        }
+      }
+    },
+    "Yazı boyutu": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Text size"
+          }
+        }
+      }
+    },
+    "Yazı önizlemesi": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Text preview"
+          }
+        }
+      }
+    },
+    "Yaş": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Age"
+          }
+        }
+      }
+    },
+    "Yaş aralığı": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Age range"
+          }
+        }
+      }
+    },
+    "Yeni bir masal yaz": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Write a new story"
+          }
+        }
+      }
+    },
+    "Yeni bir yere gidelim, bir engeli birlikte aşalım.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Let's visit somewhere new and overcome a challenge together."
+          }
+        }
+      }
+    },
+    "Yeni kelimeler öğrendikçe açılır.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unlocks as you learn new words."
+          }
+        }
+      }
+    },
+    "Yeni kelimelerim": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "My new words"
+          }
+        }
+      }
+    },
+    "Yeni masallar keşfet": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Discover new stories"
+          }
+        }
+      }
+    },
+    "Yeni profil ekle": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add profile"
+          }
+        }
+      }
+    },
+    "Yeni profil oluştur": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Create a new profile"
+          }
+        }
+      }
+    },
+    "Yeni şeyler öğrenelim": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Let's learn something new"
+          }
+        }
+      }
+    },
+    "Yeniden kaydet": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Record again"
+          }
+        }
+      }
+    },
+    "Yetişkin davet et": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Invite a grown-up"
+          }
+        }
+      }
+    },
+    "Yol açan": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trailblazer"
+          }
+        }
+      }
+    },
+    "Yollar": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paths"
+          }
+        }
+      }
+    },
+    "Yükleniyor": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Loading"
+          }
+        }
+      }
+    },
+    "Yılda bir ödeme": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Billed yearly"
+          }
+        }
+      }
+    },
+    "Yıldız katın": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your star level"
+          }
+        }
+      }
+    },
+    "Yıldız tozu": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stardust"
+          }
+        }
+      }
+    },
+    "Yıldız ve koleksiyon": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stars and collections"
+          }
+        }
+      }
+    },
+    "Yıldızla süs alma": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Decorate with stars"
+          }
+        }
+      }
+    },
+    "Yıldızlar yalnızca okuyarak kazanılır: her sabah 1, her masal 1. Aldığın süs hep senin.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stars are earned only by reading: one each morning and one per story. Decorations you earn are yours to keep."
+          }
+        }
+      }
+    },
+    "Yıldızlarınla süsle": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Decorate with your stars"
+          }
+        }
+      }
+    },
+    "Yıllık": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yearly"
+          }
+        }
+      }
+    },
+    "Yıllık sekmesi bu yılın bütün masallarını, gidilen yerleri ve dostları tek kitapta toplar.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The yearbook brings together this year's stories, places and friends in one book."
+          }
+        }
+      }
+    },
+    "Yılın kitabı": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yearbook"
+          }
+        }
+      }
+    },
+    "dakika": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "minutes"
+          }
+        }
+      }
+    },
+    "Çocuk modu": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Child mode"
+          }
+        }
+      }
+    },
+    "Çocuk okuyarak kazandığı yıldızlarla kitaplığını süsler. Parayla yıldız yok.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Children decorate their library with stars earned by reading. Stars cannot be bought."
+          }
+        }
+      }
+    },
+    "Çocuk profilleri": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Child profiles"
+          }
+        }
+      }
+    },
+    "Çocuğun adı": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Child's name"
+          }
+        }
+      }
+    },
+    "Çocuğun masalı senin sesinle dinlesin.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Let your child hear the story in your voice."
+          }
+        }
+      }
+    },
+    "Çocuğunun adı ne?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What's your child's name?"
+          }
+        }
+      }
+    },
+    "Çocuğunun verileri güvende": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your child's data is safe"
+          }
+        }
+      }
+    },
+    "Çok büyük": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Extra large"
+          }
+        }
+      }
+    },
+    "Çıkartma albümüm": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "My sticker album"
+          }
+        }
+      }
+    },
+    "Çıkış yap": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sign out"
+          }
+        }
+      }
+    },
+    "Ödeme Apple Kimliği hesabından alınır.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Payment is charged to your Apple Account."
+          }
+        }
+      }
+    },
+    "Önce masalları indir": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Download stories first"
+          }
+        }
+      }
+    },
+    "Önceki": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Previous"
+          }
+        }
+      }
+    },
+    "Önceki sayfa": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Previous page"
+          }
+        }
+      }
+    },
+    "Örn. Elif": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "e.g. Emma"
+          }
+        }
+      }
+    },
+    "Öğrenelim masalları okudukça açılır.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unlocks as you read learning stories."
+          }
+        }
+      }
+    },
+    "Ücretsiz devam et": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Continue for free"
+          }
+        }
+      }
+    },
+    "Üç kapı": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Three doors"
+          }
+        }
+      }
+    },
+    "Üç masal": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Three stories"
+          }
+        }
+      }
+    },
+    "İlk %@ gün ücretsiz, sonra ": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "First %@ days free, then "
+          }
+        }
+      }
+    },
+    "İlk 1 gün ücretsiz, sonra ": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "First day free, then "
+          }
+        }
+      }
+    },
+    "İlk devam": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "First next chapter"
+          }
+        }
+      }
+    },
+    "İlk kat yolda": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your first level is on the way"
+          }
+        }
+      }
+    },
+    "İlk klasik": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "First classic"
+          }
+        }
+      }
+    },
+    "İlk macera": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "First adventure"
+          }
+        }
+      }
+    },
+    "İlk masal": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "First story"
+          }
+        }
+      }
+    },
+    "İlk masal kitaplıkta. Masallarını saklamak ve yenilerini yazmak için hesabını bağla.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The first story is in the library. Link your account to keep your stories and write new ones."
+          }
+        }
+      }
+    },
+    "İlk masalını yaz": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Write your first story"
+          }
+        }
+      }
+    },
+    "İlk masalını yaz. Okuduğun masallar burada durur.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Write your first story. The stories you read will stay here."
+          }
+        }
+      }
+    },
+    "İlk seri tamamlandı": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "First series completed"
+          }
+        }
+      }
+    },
+    "İlk uyku masalı": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "First bedtime story"
+          }
+        }
+      }
+    },
+    "İlk yeni kelime": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "First new word"
+          }
+        }
+      }
+    },
+    "İlk öğrenelim masalı": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "First learning story"
+          }
+        }
+      }
+    },
+    "İnternet bağlantısı gelince masalların kendiliğinden gelir.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your stories will return automatically when you're connected."
+          }
+        }
+      }
+    },
+    "İnternet bağlantısı yok. Bağlanınca tekrar dene.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No internet connection. Try again when you're connected."
+          }
+        }
+      }
+    },
+    "İnternet yok gibi": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Looks like you're offline"
+          }
+        }
+      }
+    },
+    "İnternet yok; değişiklikler cihazda bekliyor": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Offline; changes are waiting on this device"
+          }
+        }
+      }
+    },
+    "İstediğin an silebilirsin": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete whenever you like"
+          }
+        }
+      }
+    },
+    "İstediğin ay bırak": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancel any month"
+          }
+        }
+      }
+    },
+    "İyi geceler": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Good night"
+          }
+        }
+      }
+    },
     "İyi uykular": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Sleep tight"
+          }
+        }
+      }
+    },
+    "İzni sonra Ebeveyn bölümünden değiştirebilirsin.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You can change permission later in the parent area."
+          }
+        }
+      }
+    },
+    "Şimdi değil": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not now"
+          }
+        }
+      }
+    },
+    "Şimdilik masallara dön": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Return to stories for now"
+          }
+        }
+      }
+    },
+    "Şimdilik yeni bir şey yok": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nothing new just yet"
+          }
+        }
+      }
+    },
+    "Şu an getirilemedi": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't restore right now"
+          }
+        }
+      }
+    },
+    "Şu an uyku saati: kâğıt Gece.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It's bedtime: night paper is on."
+          }
+        }
+      }
+    },
+    "%@ tarihinde kazandın.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You earned it on %@."
+          }
+        }
+      }
+    },
+    "%@ tarihinde ulaştın.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You reached it on %@."
+          }
+        }
+      }
+    },
+    "Yıldızın %@ oldu!": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your star is now %@!"
+          }
+        }
+      }
+    },
+    "%@ rozetin büyüdü!": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your %@ badge grew!"
+          }
+        }
+      }
+    },
+    "Yeni rozet: %@!": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New badge: %@!"
+          }
+        }
+      }
+    },
+    "Yeni rozet: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New badge: %@"
+          }
+        }
+      }
+    },
+    "Bravo, %@!": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Well done, %@!"
+          }
+        }
+      }
+    },
+    "Bravo!": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Well done!"
+          }
+        }
+      }
+    },
+    "İyi geceler.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Good night."
+          }
+        }
+      }
+    },
+    "İyi geceler, %@.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Good night, %@."
+          }
+        }
+      }
+    },
+    "Hoş geldin. Burası her akşam yeni bir masalın açıldığı yer.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Welcome. This is where a new story opens every evening."
+          }
+        }
+      }
+    },
+    "Uyku öncesi masallar": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bedtime stories"
+          }
+        }
+      }
+    },
+    "Adıyla": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "By name"
+          }
+        }
+      }
+    },
+    "Sevdikleriyle": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "With the things they love"
+          }
+        }
+      }
+    },
+    "Sen oku, o dinlesin": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You read, they listen"
+          }
+        }
+      }
+    },
+    "Bu akşam ne okuyalım?": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What shall we read tonight?"
+          }
+        }
+      }
+    },
+    "15 dk": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "15 min"
+          }
+        }
+      }
+    },
+    "Sayfa %lld / %lld": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Page %lld of %lld"
           }
         }
       }

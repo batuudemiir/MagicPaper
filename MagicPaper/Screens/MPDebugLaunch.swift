@@ -19,6 +19,20 @@ enum MPDebugLaunch {
     private static var defaults: UserDefaults { .standard }
 
     static var designSystemCatalog: Bool { defaults.bool(forKey: "mpDesignSystemCatalog") }
+    enum OnboardingPreview: String { case signIn, consent }
+
+    static var onboardingPreview: OnboardingPreview? {
+        defaults.string(forKey: "mpOnboardingPreview").flatMap(OnboardingPreview.init(rawValue:))
+    }
+
+    static var introReduceMotion: Bool? {
+        defaults.bool(forKey: "mpIntroReduceMotion") ? true : nil
+    }
+
+    static var introPage: IntroPage? {
+        defaults.string(forKey: "mpIntroPage").flatMap(Int.init).flatMap(IntroPage.init(rawValue:))
+    }
+
     static var isDemo: Bool { defaults.bool(forKey: "mpDemo") }
     static var startsInParent: Bool { defaults.bool(forKey: "mpStartParent") }
     static var startTab: MPTab? { defaults.string(forKey: "mpStartTab").flatMap(MPTab.init(rawValue:)) }

@@ -29,6 +29,18 @@ final class StoryPersistenceTests: XCTestCase {
 
     // MARK: - Identity
 
+    func testPreparedBookSurvivesEncodingAndBelongsOnlyToItsChild() throws {
+        let child = UUID()
+        var book = ReaderFixtures.textStory(pages: 4)
+        book.childProfileID = child
+        book.awaitsFirstOpening = true
+        let recovered = try JSONDecoder().decode(Story.self, from: JSONEncoder().encode(book))
+        XCTAssertEqual(Story.awaitingFirstOpening(in: [recovered], for: child)?.id, book.id)
+        XCTAssertNil(Story.awaitingFirstOpening(in: [recovered], for: UUID()))
+        book.lastReadAt = Date()
+        XCTAssertNil(Story.awaitingFirstOpening(in: [book], for: child))
+    }
+
     func testAStoryBelongsToTheProfileItWasCreatedFor() {
         let yeliz = profile("Yeliz")
         XCTAssertTrue(story("A", childName: "Yeliz", childProfileID: yeliz.id).belongs(to: yeliz))

@@ -104,11 +104,11 @@ struct MPBrandLine: View {
     var color: Color = MP.C.textMuted
 
     var body: some View {
-        Text("MagicPaper")
+        // Büyük harf elle: Türkçe yerel ayarda `.textCase` "MAGİCPAPER" yazar.
+        Text(verbatim: "MAGICPAPER")
             .font(MP.F.labelSM(.bold))
             .tracking(2.2)
             .foregroundStyle(color.opacity(0.7))
-            .textCase(.uppercase)
             .accessibilityHidden(true)
     }
 }

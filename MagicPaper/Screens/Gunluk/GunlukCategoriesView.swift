@@ -18,9 +18,11 @@ struct GunlukCategoriesView: View {
         _band = State(initialValue: age.map(MPAgeRange.from(age:)))
     }
 
-    /// Boş raf listede durmaz ("Sesli" seslendirme gelene kadar).
+    /// Boş raf listede durmaz ("Sesli" seslendirme gelene kadar). Seçili yaşa
+    /// göre sayılır: yaş seçiliyken "Sesli 0" boş raf olarak görünüyordu
+    /// (9 Aralık incelemesi).
     private var shelves: [ClassicShelf] {
-        ClassicShelf.allCases.filter { !library.items(in: $0).isEmpty || $0 == .uyku }
+        ClassicShelf.allCases.filter { $0 == .uyku || count($0) > 0 }
     }
 
     private func count(_ shelf: ClassicShelf?) -> Int {
