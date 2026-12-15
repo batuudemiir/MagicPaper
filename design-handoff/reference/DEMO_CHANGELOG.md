@@ -255,7 +255,7 @@ Batuhan'ın isteği: klasörler düzenli olsun, kullanılmayanlar temizlensin.
 - Altı yasal sayfa (`PRIVACY_POLICY.md`, `TERMS_OF_SERVICE.md`, `privacy.html`, `privacy_policy.html`, `terms_of_service.html`, `accessibility.html`) kökten `legal/`'e taşındı. Uygulama bu dosyalara bağlanmıyor: bağlantılar `magicpaper.app/privacy` ve `/terms` (`hosting/public`); GitHub Pages yok.
 - `ExportOptions.plist` (Ocak 2026, hiçbir betik ve iş akışı kullanmıyor) `_arsiv/`'e taşındı.
 - README'deki yasal sayfa satırı yeni yolu söylüyor. Eski planlardaki kök yollarına (`docs/*.md`) bilerek dokunulmadı: tarihsel kayıt.
-- Çalışma alanında (git dışı): `Gorseller/`, `Tanitim/`, `_arsiv/` düzeni; kökteki eski `Secrets.xcconfig` kopyası silindi (proje `MagicPaper/MagicPaper/Secrets.xcconfig`'i okur).
+- Çalışma alanında (git dışı): `Gorseller/`, `Tanitim/`, `_arsiv/` düzeni; kökteki eski `Secrets.xcconfig` kopyası bilerek yerinde bırakıldı: içinde canlı kopyada olmayan bir RevenueCat anahtarı var, silinirse tek yerel kopyası kaybolabilir.
 - Test çalıştırılmadı: yalnızca dosya taşıma; derlemeye giren dosya yok.
 
 ### 2026-12-11 · codex/acilis-karsilama · Tekil tanıtım kontrolleri
