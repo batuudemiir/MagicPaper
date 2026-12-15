@@ -88,6 +88,33 @@ struct StoryUsageStore: Sendable {
 
     func stats(of storyID: UUID, for childID: UUID) -> Stats? { stats(for: childID)[storyID] }
 
+    // MARK: - En çok okunan (15 Aralık 2026)
+
+    /// Tekrar ustalıktır: aynı masalı yeniden istemek eksik değil, sahiplenmek.
+    /// En az bu kadar tamamlanmış okuması olmayan masal "en çok okunan" sayılmaz.
+    static let mostReadThreshold = 3
+
+    struct MostRead: Equatable {
+        let storyID: UUID
+        let completions: Int
+    }
+
+    /// Çocuğun verilen masalları içinde en çok tamamlanan; eşitlikte en son
+    /// okunan. Yalnızca `stories` içindekiler aday: silinmiş masalın kaydı ve
+    /// kardeşin okumaları anılmaz. Yeni bir şey saklanmaz.
+    func mostRead(among stories: [Story], for childID: UUID) -> MostRead? {
+        let all = stats(for: childID)
+        return stories
+            .compactMap { story -> (Story, Int)? in
+                guard let done = all[story.id]?.completions, done >= Self.mostReadThreshold else { return nil }
+                return (story, done)
+            }
+            .max { a, b in
+                a.1 != b.1 ? a.1 < b.1 : (a.0.lastReadAt ?? a.0.createdAt) < (b.0.lastReadAt ?? b.0.createdAt)
+            }
+            .map { MostRead(storyID: $0.0.id, completions: $0.1) }
+    }
+
     /// One reading session of one story ended.
     func recordSession(
         storyID: UUID, childID: UUID, completions: Int, furthestPage: Int, interrupted: Bool = false
