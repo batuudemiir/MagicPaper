@@ -6081,6 +6081,16 @@
           }
         }
       }
+    },
+    "Şimdilik geç": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skip for now"
+          }
+        }
+      }
     }
   },
   "version": "1.0"

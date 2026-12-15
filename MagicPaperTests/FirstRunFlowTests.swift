@@ -47,6 +47,22 @@ final class FirstRunFlowTests: XCTestCase {
         XCTAssertEqual(AppGate.resolve(inputs(hasProfiles: true, storyFirst: false)), .signIn)
     }
 
+    @MainActor
+    func testClosingTheFirstStoryReaderLeadsToSignIn() {
+        // "Önce masal" (15 Aralık 2026): sonuna kadar okunmasa da okuyucu
+        // kapanınca hesap oluşturma gelir.
+        let defaults = UserDefaults.standard
+        let before = defaults.object(forKey: MPWelcome.firstStoryDoneKey)
+        defer { defaults.set(before, forKey: MPWelcome.firstStoryDoneKey) }
+        defaults.removeObject(forKey: MPWelcome.firstStoryDoneKey)
+
+        let app = MPAppState()
+        app.signInAfterReader = true
+        app.runAfterReader()
+        XCTAssertTrue(defaults.bool(forKey: MPWelcome.firstStoryDoneKey))
+        XCTAssertFalse(app.signInAfterReader)
+    }
+
     func testSignedInParentsAreUnaffected() {
         XCTAssertEqual(AppGate.resolve(inputs(signedIn: true, hasProfiles: true, storyFirst: true)), .app)
     }

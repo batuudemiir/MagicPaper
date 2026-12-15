@@ -67,7 +67,7 @@
 	<key>UILaunchScreen</key>
 	<dict>
 		<key>UIColorName</key>
-		<string>Colors/backgroundKid</string>
+		<string>Colors/actionPrimary</string>
 	</dict>
 	<key>UIRequiredDeviceCapabilities</key>
 	<array>
