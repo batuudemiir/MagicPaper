@@ -1,6 +1,5 @@
 import StoryEngine
 import SwiftUI
-import TipKit
 
 /// 31 · Ebeveyn · Güvenlik (`IcerikGuvenligi`).
 ///
@@ -37,8 +36,9 @@ struct ParentSafetyView: View {
                     if !topics.isEmpty { topicsCard(profile) }
                 }
 
-                // Faz 11: akşam ritüeli.
-                TipView(TalkPromptsTip())
+                // Faz 11: akşam ritüeli. "Konuşalım" ipucu kartı kalktı (9 Aralık
+                // incelemesi): aynı cümle anahtarın altında yazıyor, TipKit kartı
+                // sayfanın dilinden ayrı duruyordu.
                 ParentSection(title: "Akşam ve birlikte okuma") {
                     ParentToggleRow(systemImage: "checklist", tone: .lav, title: "Akşam sırası",
                                     subtitle: settings.bedtimeRoutine
@@ -141,7 +141,8 @@ struct ParentSafetyView: View {
                 MPFlowLayout(spacing: MPSpacing.sm) {
                     ForEach(topics) { topic in
                         let avoided = safety.avoids(topic.id)
-                        MPChip(title: topic.name, isSelected: avoided) {
+                        // Seçili olan yalnızca renkle değil işaretle de ayrılır (9 Aralık incelemesi).
+                        MPChip(title: topic.name, systemImage: avoided ? "checkmark" : "plus", isSelected: avoided) {
                             toggle(topic.id, in: safety, profile: profile)
                         }
                         .frame(minHeight: MPSize.minTouchParent)

@@ -47,10 +47,10 @@ struct StoryCreationFlow: View {
         case topic
         case companion
         /// Okul öncesi "önce arkadaş" yolu (26 Kasım 2026, Batuhan K1-K4;
-        /// kısaltma aynı gün: Kim → Ne yapalım → Kitap oluştur):
+        /// Kim gelsin? → Ne yapalım? → varsa konu):
         /// hangi adımda olduğu `littlePath`'te. Yalnızca beşli bu çocuğa
         /// yazabildiğinde; yoksa okul öncesi akış bugünkü `.mode` sırasında.
-        case little
+        case little, littleTopic
         /// 21 · Masal yazılıyor; masal hazır olunca aynı ekranda "Masalı oku".
         case preparing
         /// Okuyucu akışın *içinde* açılır.
@@ -73,6 +73,7 @@ struct StoryCreationFlow: View {
     @State private var phase: Phase
     /// The story built during `.preparing`, read once "Masalı oku" is tapped.
     @State private var preparedStory: Story?
+    @State private var preparationTask: Task<Void, Never>?
     /// What the masal atölyesi shows about `preparedStory`.
     @State private var preparationFacts: PreparationFacts?
     /// Why the last attempt failed (43 shows a calmer sentence for safety).
@@ -95,6 +96,10 @@ struct StoryCreationFlow: View {
     /// Masal ailem (FAZ 11). Chosen on the companion step, optional, one at
     /// most. A surprise picks the mode, never the cast: this survives it.
     @State private var chosenFamilyID: UUID?
+    /// Okul öncesi "Kim gelsin?"te Masal ailem'den biri seçildi (11 Aralık 2026):
+    /// sonra yalnızca onu taşıyabilen modlar ve varsa konu sorulur, arkadaş
+    /// yeniden sorulmaz.
+    @State private var familyFromFriendStep = false
     @State private var familyCharacters: [FamilyCharacter] = []
     @State private var showsFamilyEditor = false
     /// Relations the chosen mode can carry for this child, computed once per
@@ -152,6 +157,8 @@ struct StoryCreationFlow: View {
         VStack(spacing: 0) {
             if showsHeader {
                 header
+                // Ücretsiz hak notu yalnızca ebeveyn modunda (`freeStoryNote`):
+                // çocuk alanında sayı ve geri sayım yok (CLAUDE.md, 20 Kasım 2026).
                 if let freeStoryNote {
                     Text(freeStoryNote)
                         .mpText(.footnote)
@@ -191,6 +198,7 @@ struct StoryCreationFlow: View {
             refreshFamilyRelations()
             enterLittleFriendFirstIfPossible()
         }
+        .onDisappear { preparationTask?.cancel() }
         .onChange(of: chosenMode) { _, _ in refreshFamilyRelations() }
         .onChange(of: chosenProfileID) { _, _ in
             chosenFamilyID = nil
@@ -243,7 +251,7 @@ struct StoryCreationFlow: View {
     /// ekranlarının kendi düzeni var.
     private var freeStoryNote: String? {
         let entitlements = LiveEntitlementService.shared
-        guard !entitlements.snapshot.plan.isPaid else { return nil }
+        guard app.router.isParentMode, !entitlements.snapshot.plan.isPaid else { return nil }
         switch entitlements.evaluate(.unlimitedTextStories) {
         case .allowedUsingTrial(let remaining):
             return "\(remaining) deneme hakkın var. Bu masal 1 hak kullanır."
@@ -257,7 +265,7 @@ struct StoryCreationFlow: View {
 
     private var showsHeader: Bool {
         switch phase {
-        case .child, .mode, .topic, .companion, .little: return true
+        case .child, .mode, .topic, .companion, .little, .littleTopic: return true
         // Açıklama ekranının kendi kapatma düğmesi var; adım noktaları ise
         // yanlış olurdu, çünkü bu bir adım değil, akışın durduğu yer.
         default: return false
@@ -300,8 +308,9 @@ struct StoryCreationFlow: View {
     private var showsBack: Bool {
         switch phase {
         case .topic, .companion: return true
-        // Okul öncesi yol tek sayfa: seçimler yerinde değişir, geri adımı yok.
-        case .little: return false
+        case .mode: return familyFromFriendStep
+        case .little: return littlePath.step == .mode
+        case .littleTopic: return true
         default: return false
         }
     }
@@ -310,7 +319,8 @@ struct StoryCreationFlow: View {
     private var hasTopicStep: Bool { !topicChoices.isEmpty }
 
     private var stepLabels: [String] {
-        phase == .little ? littlePath.labels : StoryCreationSteps.stepLabels(hasTopicStep: hasTopicStep)
+        if phase == .littleTopic { return littlePath.labels + ["Konu"] }
+        return phase == .little ? littlePath.labels : StoryCreationSteps.stepLabels(hasTopicStep: hasTopicStep)
     }
 
     /// Nokta sırası etiket listesinden türetiliyor, elle sayılmıyor: iki yerde
@@ -321,6 +331,7 @@ struct StoryCreationFlow: View {
         case .mode:      return stepLabels.firstIndex(of: "Masal")
         case .topic:     return stepLabels.firstIndex(of: "Konu")
         case .companion: return stepLabels.count - 1
+        case .littleTopic: return 2
         case .little:    return littlePath.stepIndex
         default:         return nil
         }
@@ -328,9 +339,20 @@ struct StoryCreationFlow: View {
 
     private func goBack() {
         switch phase {
+        case .mode where familyFromFriendStep:
+            // "Kim gelsin?"e döner; seçilen kişi bırakılır.
+            familyFromFriendStep = false
+            chosenFamilyID = nil
+            enterLittleFriendFirstIfPossible()
+        case .topic where familyFromFriendStep:
+            chosenMode = nil
+            chosenTopicID = nil
+            phase = .mode
         case .little:
             MPSpeech.shared.stop()
-            dismiss()
+            apply(littlePath.back())
+        case .littleTopic:
+            phase = .little
         case .companion where hasTopicStep && strategy == .direct:
             chosenCompanionID = nil
             chosenTopicID = nil
@@ -370,8 +392,8 @@ struct StoryCreationFlow: View {
                 onClose: { dismiss() })
         case .mode where level == .little:
             LittleModeStep(
-                modes: allowedModes,
-                emphasized: StoryCreationSteps.emphasizedMode(allowedModes,
+                modes: littleStepModes,
+                emphasized: StoryCreationSteps.emphasizedMode(littleStepModes,
                                                               isBedtime: MPBedtime.isBedtime(settings: MPSettingsStore.shared)),
                 profiles: profiles,
                 authoredBands: authoredBands,
@@ -390,14 +412,15 @@ struct StoryCreationFlow: View {
                 onChoose: chooseMode,
                 onSurprise: surprise
             )
-        case .topic:
+        case .topic, .littleTopic:
             if let mode = chosenMode {
                 TopicStep(
-                    mode: mode, topics: topicChoices,
+                    mode: mode, topics: phase == .littleTopic ? littleTopics : topicChoices,
+                    showsRagi: phase == .littleTopic,
                     lockedTopicIDs: app.isUnlocked(.premiumWorlds) ? [] : Capability.lockedTopicIDs
                 ) { topicID in
                     chosenTopicID = topicID
-                    phase = .companion
+                    if phase == .littleTopic || familyFromFriendStep { begin() } else { phase = .companion }
                 }
             }
         case .companion where level == .little:
@@ -440,9 +463,13 @@ struct StoryCreationFlow: View {
                 modeTitle: chosenMode?.title,
                 story: preparedStory,
                 facts: preparationFacts,
-                childColor: profile?.mpColor,
                 onRead: { if let story = preparedStory { phase = .reading(story) } },
-                onCancel: { dismiss() }
+                onCancel: {
+                    preparationTask?.cancel()
+                    if let preparedStory { storyManager.leavePreparedStoryOnShelf(preparedStory.id) }
+                    dismiss()
+                },
+                cancelTitle: preparedStory == nil ? "Vazgeç" : "Sonra oku"
             )
 
         case .reading(let story):
@@ -453,7 +480,11 @@ struct StoryCreationFlow: View {
         case .failed:
             StoryCreationFailureView(
                 // "Tekrar dene" okul öncesi çocuğu yine arkadaştan başlatır.
-                onRetry: { resetToModes(); enterLittleFriendFirstIfPossible() },
+                onRetry: {
+                    resetToModes()
+                    if familyFromFriendStep { familyFromFriendStep = false; chosenFamilyID = nil }
+                    enterLittleFriendFirstIfPossible()
+                },
                 onClose: { dismiss() },
                 reason: failureReason ?? .general
             )
@@ -462,7 +493,7 @@ struct StoryCreationFlow: View {
 
     // MARK: - Okul öncesi: önce arkadaş (26 Kasım 2026)
 
-    /// Tek sayfa: seçim yapılınca sıradaki soru altta açılır (`LittleCreationPage`).
+    /// Arkadaş ve mod soruları kendi kaydırma alanlarında açılır.
     private var littleContent: some View {
         LittleCreationPage(
             path: littlePath,
@@ -476,10 +507,38 @@ struct StoryCreationFlow: View {
             profiles: profiles,
             authoredBands: authoredBands,
             selectedProfileID: $chosenProfileID,
+            family: littleFamily,
             onChooseFriend: { apply(littlePath.chooseFriend($0)) },
             onChooseMode: { apply(littlePath.chooseMode($0)) },
-            onStart: { apply(littlePath.start()) }
+            onChooseFamily: chooseFamilyFirst
         )
+    }
+
+    /// "Kim gelsin?"te gösterilen Masal ailem kişileri: açık olanlardan, en az
+    /// bir modun taşıyabildiği ilişkideki ilk ikisi.
+    private var littleFamily: [FamilyCharacter] {
+        Array(openFamilyCharacters.filter { !modes(carrying: $0).isEmpty }.prefix(2))
+    }
+
+    /// Bu kişiyi masala alabilen modlar.
+    private func modes(carrying character: FamilyCharacter) -> [StoryMode] {
+        allowedModes.filter { source.availableFamilyRelations(mode: $0, age: age).contains(character.relation.kind) }
+    }
+
+    /// Okul öncesi mod adımının modları: Masal ailem'den biri seçildiyse onu taşıyabilenler.
+    private var littleStepModes: [StoryMode] {
+        guard familyFromFriendStep,
+              let character = familyCharacters.first(where: { $0.id == chosenFamilyID }) else { return allowedModes }
+        let modes = modes(carrying: character)
+        return modes.isEmpty ? allowedModes : modes
+    }
+
+    private func chooseFamilyFirst(_ id: UUID) {
+        MPSpeech.shared.stop()
+        chosenFamilyID = id
+        chosenCompanionID = nil
+        familyFromFriendStep = true
+        phase = .mode
     }
 
     /// Bu çocuğun beşliden hiç masal almadığı arkadaşlar (27 Kasım 2026).
@@ -526,12 +585,23 @@ struct StoryCreationFlow: View {
             MPSpeech.shared.stop()
             chosenMode = mode
             strategy = .direct
-            // Konu sorulmaz: istek beşliye gider, seçilen arkadaş masalda kalır.
             chosenTopicID = nil
             chosenCompanionID = littlePath.companionID
             chosenOccasion = nil
             refreshFamilyRelations()
-            begin()
+            if littleTopics.isEmpty { begin() } else { phase = .littleTopic }
+        }
+    }
+
+    /// Okul öncesi yolun konuları. `topicChoices` yalnızca büyük yolun
+    /// `chooseMode`'unda dolar; burada okunursa boş ya da önceki modun
+    /// listesi geliyordu. Konular seçilen moddan şimdi alınır.
+    private var littleTopics: [StoryTopicChoice] {
+        guard phase == .little || phase == .littleTopic, let mode = chosenMode else { return [] }
+        let choices = source.topicChoices(forAge: age, mode: mode)
+        guard let friendID = littlePath.companionID else { return choices }
+        return choices.filter {
+            source.legacyWritableCompanionIDs(mode: mode, age: age, topicID: $0.id).contains(friendID)
         }
     }
 
@@ -573,6 +643,12 @@ struct StoryCreationFlow: View {
         chosenOccasion = nil
         // `onChange(of: chosenMode)` sonra da tazeler; adım kararı şimdi gerekli.
         topicChoices = source.topicChoices(forAge: age, mode: mode)
+        if familyFromFriendStep {
+            // Kişi "Kim gelsin?"te seçildi: arkadaş yeniden sorulmaz.
+            refreshFamilyRelations()
+            if topicChoices.isEmpty { begin() } else { phase = .topic }
+            return
+        }
         phase = topicChoices.isEmpty ? .companion : .topic
     }
 
@@ -603,6 +679,8 @@ struct StoryCreationFlow: View {
             // `chosenMode`'un onChange'i `begin` sonrasına kalır; aile adayı
             // yeni moda göre şimdi süzülmeli.
             refreshFamilyRelations()
+            // Sürpriz konu sormaz (yukarıdaki not, CLAUDE.md "Bana sürpriz yap
+            // doğrudan yazar"); konu adımı yalnız çocuğun kendi seçtiği yolda.
             begin()
         } catch {
             logger.error("Sürpriz mod seçilemedi: \(storyFailureDetail(error), privacy: .private)")
@@ -646,15 +724,16 @@ struct StoryCreationFlow: View {
     }
 
     private func begin() {
+        guard preparationTask == nil else { return }
         guard let profile else { return dismiss() }
         preparedStory = nil
         preparationFacts = nil
         phase = .preparing
 
-        Task {
-            // Kapak açılışı bitsin, sonra kur (kurulum ana iş parçacığında).
-            try? await Task.sleep(for: .seconds(StoryPreparationScript.composeDelay))
+        preparationTask = Task {
+            defer { preparationTask = nil }
             do {
+                try await Task.sleep(for: .seconds(StoryPreparationScript.composeDelay))
                 let story = try await storyManager.createStory(
                     for: profile,
                     mode: chosenMode,
@@ -663,7 +742,8 @@ struct StoryCreationFlow: View {
                     companionID: chosenCompanionID,
                     subOption: chosenTopicID,
                     family: chosenFamily,
-                    occasion: chosenOccasionRequest
+                    occasion: chosenOccasionRequest,
+                    awaitsFirstOpening: true
                 )
                 // E7: the story is in the library, so the free day closes (or a
                 // trial star is spent). A subscriber spends nothing.
@@ -673,6 +753,8 @@ struct StoryCreationFlow: View {
                 preparationFacts = .gather(story: story, profile: profile, family: chosenFamily,
                                            isFirstRun: false)
                 preparedStory = story
+            } catch is CancellationError {
+                return
             } catch {
                 // §29: the detail goes to the log, never to the parent.
                 logger.error("Masal yazılamadı: \(storyFailureDetail(error), privacy: .private)")

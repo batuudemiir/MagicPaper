@@ -52,6 +52,10 @@ struct StoryMapView: View {
                                     companionName: { service.companionName(id: $0) })
     }
 
+    private var hasFinishedStory: Bool {
+        storyManager.stories.contains { $0.belongs(to: profile) && $0.isFinished }
+    }
+
     var body: some View {
         let all = places
         let visitedCount = all.filter(\.visited).count
@@ -62,7 +66,14 @@ struct StoryMapView: View {
                            message: "Gittiğin her yer burada. Yeniden gidince seni hatırlarlar.", tone: .green)
             }
         } content: {
-            if visitedCount == 0 {
+            if visitedCount == 0 && hasFinishedStory {
+                // Bitmiş masal var ama yeri haritada değil (ör. beş arkadaşın evi,
+                // uyku odası): "seni bekliyor" demek yanlış olur (9 Aralık incelemesi).
+                MPStateView(mascot: .walking, title: "İlk yolculuğun bitti",
+                            message: "Bir macera ya da öğrenme masalında gittiğin yer burada renklenir.") {
+                    MPButton(title: "Masal yaz", systemImage: "wand.and.sparkles") { app.startStoryCreation() }
+                }
+            } else if visitedCount == 0 {
                 MPStateView(mascot: .walking, title: "Haritan seni bekliyor",
                             message: "İlk masalını bitirdiğinde gittiğin yer burada renklenir.") {
                     MPButton(title: "Masal yaz", systemImage: "wand.and.sparkles") { app.startStoryCreation() }
@@ -71,15 +82,45 @@ struct StoryMapView: View {
             LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: MPSpacing.md),
                                      count: typeSize.isAccessibilitySize ? 1 : 2),
                       spacing: MPSpacing.md) {
-                ForEach(all) { place in pin(place) }
+                ForEach(all.filter(\.visited)) { place in pin(place) }
             }
+            unvisitedWorlds(all.filter { !$0.visited })
+        }
+    }
+
+    /// Gidilmemiş yerler tek tek soluk kutular değil, dünya başına tek satır
+    /// (9 Aralık incelemesi: on sekiz aynı gri kutu). Yer adları ilk masalla açılır.
+    @ViewBuilder
+    private func unvisitedWorlds(_ unvisited: [StoryMapPlace]) -> some View {
+        let groups = Dictionary(grouping: unvisited) { $0.world }
+        let order = unvisited.reduce(into: [MP.World?]()) { if !$0.contains($1.world) { $0.append($1.world) } }
+        if !unvisited.isEmpty {
+            VStack(alignment: .leading, spacing: MPSpacing.sm) {
+                Text("Seni bekleyen yerler").mpText(.section).foregroundStyle(MPColor.textPrimary)
+                    .accessibilityAddTraits(.isHeader)
+                ForEach(order, id: \.self) { world in
+                    let count = groups[world]?.count ?? 0
+                    HStack(spacing: MPSpacing.md) {
+                        MPIconTile(systemImage: world?.icon ?? "mappin", tone: world?.tone ?? .lav, size: 44, filled: false)
+                            .accessibilityHidden(true)
+                        VStack(alignment: .leading, spacing: MPSpacing.xxs) {
+                            Text(world?.name ?? "Başka yerler").mpText(.cardTitle).foregroundStyle(MPColor.textPrimary)
+                            Text(count == 1 ? "1 yer, henüz gidilmedi" : "\(count) yer, henüz gidilmedi")
+                                .mpText(.footnote).foregroundStyle(MPColor.textSecondary)
+                        }
+                        Spacer(minLength: 0)
+                    }
+                    .accessibilityElement(children: .combine)
+                }
+            }
+            .padding(.top, MPSpacing.md)
         }
     }
 
     @ViewBuilder
     private func pin(_ place: StoryMapPlace) -> some View {
         let tone = place.world?.tone ?? .lav
-        if place.visited {
+        do {
             VStack(alignment: .leading, spacing: MPSpacing.xs) {
                 illustration(place)
                 Text(place.name).mpText(.cardTitle).foregroundStyle(MPColor.textPrimary)
@@ -96,16 +137,6 @@ struct StoryMapView: View {
             .frame(maxWidth: .infinity, alignment: .topLeading)
             .mpKidSurface(tone.soft, edge: tone.edge)
             .accessibilityElement(children: .combine)
-        } else {
-            VStack(spacing: MPSpacing.xs) {
-                illustration(place)
-                Text("Henüz gidilmedi").mpText(.footnote).foregroundStyle(MPColor.textSecondary)
-            }
-            .padding(MPSpacing.md)
-            .frame(maxWidth: .infinity)
-            .background(RoundedRectangle(cornerRadius: MPRadius.card, style: .continuous)
-                .strokeBorder(MPColor.borderDashed, style: StrokeStyle(lineWidth: 2, dash: [6, 5])))
-            .accessibilityLabel("Henüz gidilmemiş bir yer")
         }
     }
 

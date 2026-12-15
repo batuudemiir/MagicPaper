@@ -115,13 +115,20 @@ enum ReaderReadingRhythm {
     }
 
     /// Only an exact, authored final suffix at existing sentence boundaries qualifies.
+    private static func foldedQuotes(_ text: String) -> String {
+        text.replacingOccurrences(of: "“", with: "\"").replacingOccurrences(of: "”", with: "\"")
+    }
+
     private static func refrainRange(_ refrain: String?, paragraphs: [String],
                                      sentences: [[Range<Int>]]) -> Range<Int>? {
         guard let refrain, !refrain.isEmpty, let paragraph = paragraphs.last,
-              paragraph.hasSuffix(refrain), let final = sentences.last?.last,
+              let final = sentences.last?.last,
               final.upperBound == paragraph.utf16.count else { return nil }
         let start = paragraph.utf16.count - refrain.utf16.count
-        guard sentences.last?.contains(where: { $0.lowerBound == start }) == true else { return nil }
+        guard let suffix = ReaderRhythmBlock.substring(paragraphs, paragraph: paragraphs.count - 1,
+                                                       range: max(0, start)..<paragraph.utf16.count),
+              start >= 0, suffix == refrain || foldedQuotes(suffix) == foldedQuotes(refrain),
+              sentences.last?.contains(where: { $0.lowerBound == start }) == true else { return nil }
         return start..<paragraph.utf16.count
     }
 }

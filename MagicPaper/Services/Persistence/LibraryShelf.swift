@@ -79,15 +79,20 @@ final class LibraryShelf {
 
     /// Creation needs confirmation before publishing the new book or charging a use.
     func saveNewStory(_ story: Story, alongside stories: [Story]) throws {
+        try saveStory(story, keeping: [story] + stories)
+    }
+
+    func saveStory(_ story: Story, keeping stories: [Story]) throws {
+        lastWrittenStoryIDs = []
         switch mode {
         case .legacy:
-            guard saveLegacy([story] + stories) else { throw NewStorySaveFailure.writeFailed }
+            guard saveLegacy(stories) else { throw NewStorySaveFailure.writeFailed }
         case .disk:
             guard let store = migration?.store, !protectedIDs.contains(story.id) else {
                 throw NewStorySaveFailure.unavailable
             }
             do {
-                try store.writeStory(story)
+                if try store.writeStory(story) { lastWrittenStoryIDs = [story.id] }
                 knownIDs.insert(story.id)
             } catch {
                 throw NewStorySaveFailure.writeFailed

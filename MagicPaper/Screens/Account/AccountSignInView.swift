@@ -9,6 +9,7 @@ struct AccountSignInView: View {
     @ObservedObject private var account = AccountService.shared
     @ObservedObject private var profiles = ProfileManager.shared
     @State private var gateFor: SignInProvider?
+    @State private var approvedProvider: SignInProvider?
     @State private var working: SignInProvider?
     @State private var message: String?
     @State private var wasOffline = false
@@ -25,41 +26,32 @@ struct AccountSignInView: View {
             // Düz beyaz zemin, karşılamayla aynı: arayüz yüzeyinde gradient yok.
             MPColor.backgroundKid.ignoresSafeArea()
             ScrollView(showsIndicators: false) {
+                IntroSceneBand()
                 VStack(spacing: MPSpacing.xxl) {
                     VStack(spacing: MPSpacing.xl) {
-                        Image("Brand/appIconLight")
-                            .resizable().scaledToFit()
-                            .frame(width: 128, height: 128)
-                            .clipShape(RoundedRectangle(cornerRadius: MPRadius.hero, style: .continuous))
-                            .mpShadow(.card)
-                            .accessibilityHidden(true)
-                        Image("Brand/wordmarkLight")
-                            .resizable().scaledToFit()
-                            .frame(maxWidth: 200)
-                            .accessibilityLabel("MagicPaper")
                         VStack(spacing: MPSpacing.md) {
-                            Text(AccountCopy.signInTitle)
+                            Text(LocalizedStringKey(AccountCopy.signInTitle))
                                 .mpText(.page)
                                 .foregroundStyle(MPColor.textPrimary)
                                 .accessibilityAddTraits(.isHeader)
-                            Text(afterFirstStory ? AccountCopy.afterFirstStoryBody : AccountCopy.signInBody)
+                            Text(LocalizedStringKey(afterFirstStory ? AccountCopy.afterFirstStoryBody : AccountCopy.signInBody))
                                 .mpText(.body)
                                 .foregroundStyle(MPColor.textSecondary)
                         }
                         .multilineTextAlignment(.center)
                         .fixedSize(horizontal: false, vertical: true)
                     }
-                    .padding(.top, MPSpacing.xxxl)
+                    .padding(.top, MPSpacing.lg)
 
                     if wasOffline {
                         MPOfflineNotice(showsMascot: false)
                     }
 
                     VStack(spacing: MPSpacing.md) {
-                        AppleSignInButton(isBusy: working == .apple) { gateFor = .apple }
+                        AppleSignInButton(isBusy: working != nil || approvedProvider != nil) { gateFor = .apple }
                             .frame(height: MPSize.buttonHeightAuth)
                             .frame(maxWidth: .infinity)
-                            .accessibilityLabel(AccountCopy.continueWithApple)
+                            .accessibilityLabel(LocalizedStringKey(AccountCopy.continueWithApple))
 
                         // Ürün kararı: Apple + Google (tasarımdaki "E-posta ile
                         // devam et" yerine). Aynı dış çizgili görünüm.
@@ -68,7 +60,7 @@ struct AccountSignInView: View {
                                      kind: .outline, size: .auth, fullWidth: true) {
                                 gateFor = .google
                             }
-                            .disabled(working != nil)
+                            .disabled(working != nil || approvedProvider != nil)
                         }
 
                         if FirebaseBackend.emulatorHost != nil {
@@ -76,11 +68,11 @@ struct AccountSignInView: View {
                                      fullWidth: true) {
                                 Task { await signIn(.emulator) }
                             }
-                            .disabled(working != nil)
+                            .disabled(working != nil || approvedProvider != nil)
                         }
 
                         if let message, !wasOffline {
-                            Text(message)
+                            Text(LocalizedStringKey(message))
                                 .mpText(.footnote)
                                 .foregroundStyle(MPColor.statusDanger)
                                 .multilineTextAlignment(.center)
@@ -104,7 +96,7 @@ struct AccountSignInView: View {
                             MPButton(title: AccountCopy.deferSignIn, kind: .ghost) {
                                 account.deferredSignIn = true
                             }
-                            Text(AccountCopy.deferFootnote)
+                            Text(LocalizedStringKey(AccountCopy.deferFootnote))
                                 .mpText(.footnote)
                                 .foregroundStyle(MPColor.textSecondary)
                                 .multilineTextAlignment(.center)
@@ -123,17 +115,22 @@ struct AccountSignInView: View {
                 .padding(.horizontal, MPSpacing.xl)
                 .padding(.bottom, MPSpacing.xxl)
             }
+            .ignoresSafeArea(.container, edges: .top)
         }
-        .fullScreenCover(item: $gateFor) { provider in
+        .fullScreenCover(item: $gateFor, onDismiss: {
+            guard let provider = approvedProvider else { return }
+            Task {
+                approvedProvider = nil
+                await signIn(provider)
+            }
+        }) { provider in
             ParentalGateView(onSuccess: {
+                approvedProvider = provider
                 gateFor = nil
-                // The gate's cover must be gone before Apple's or Google's
-                // sheet can be presented.
-                Task {
-                    try? await Task.sleep(nanoseconds: 450_000_000)
-                    await signIn(provider)
-                }
-            }, onCancel: { gateFor = nil })
+            }, onCancel: {
+                approvedProvider = nil
+                gateFor = nil
+            })
         }
     }
 

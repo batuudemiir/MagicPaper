@@ -266,7 +266,7 @@ final class ReadingEventTests: XCTestCase {
         XCTAssertEqual(queue.count, 0)
     }
 
-    /// The live store reads an absent key as on (karar: 6 Ekim 2026).
+    /// An absent key reads as on (11 Aralık 2026, Batuhan; back to the 6 Ekim default).
     func testTheSettingDefaultsToSharing() {
         let stored = UserDefaults.standard.object(forKey: "mp_shareUsageData") as? Bool
         XCTAssertEqual(MPSettingsStore.shared.shareUsageData, stored ?? true)

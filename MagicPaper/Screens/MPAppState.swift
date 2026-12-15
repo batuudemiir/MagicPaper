@@ -288,9 +288,10 @@ final class MPAppState: ObservableObject {
         let entry = progress.entry(tale.id)
         let finished = entry?.isFinished ?? false
         let child = ProfileManager.shared.currentProfile
-        let story = ClassicReading.story(
+        var story = ClassicReading.story(
             for: tale, narration: narration, childID: child?.id, childName: "",
             savedPage: finished ? 0 : entry?.page)
+        story.resumePage = finished ? nil : entry?.resumePage
         read(story, fromStart: finished)
         readerListens = listen
     }
@@ -312,6 +313,7 @@ final class MPAppState: ObservableObject {
         let finished = entry?.isFinished ?? false
         var story = draft
         story.lastReadPage = finished ? 0 : entry?.page
+        story.resumePage = finished ? nil : entry?.resumePage
         DailyStoryManager.shared.markAsRead(storyId: daily.id)
         read(story, fromStart: finished)
     }
@@ -418,6 +420,19 @@ final class MPAppState: ObservableObject {
 // oluşturuluyor; toast'ı taşımak için küçük bir bayrak kullanılır.
 
 enum MPWelcome {
+    static let introSeenKey = "mp_intro_seen"
+    static let beginFirstStoryKey = "mp_beginFirstStory"
+
+    static func shouldShowIntro(onboardingDone: Bool, enabled: Bool, defaults: UserDefaults = .standard) -> Bool {
+        enabled && !onboardingDone && !defaults.bool(forKey: introSeenKey) && !defaults.bool(forKey: "mp_splash_seen")
+    }
+
+    static func consumeFirstStory(defaults: UserDefaults = .standard) -> Bool {
+        guard defaults.bool(forKey: beginFirstStoryKey) else { return false }
+        defaults.removeObject(forKey: beginFirstStoryKey)
+        return true
+    }
+
     static let pendingKey = "mp_pendingWelcomeName"
     /// İlk masal bitip okuyucu kapandı (Faz 8): "önce masal" sırasında girişin
     /// zamanı ve hatırlatma sorusunun anı.

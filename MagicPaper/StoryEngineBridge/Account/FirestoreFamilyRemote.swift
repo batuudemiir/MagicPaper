@@ -121,6 +121,27 @@ struct FirestoreFamilyRemote: FamilyRemote {
         }
     }
 
+    func deleteRecordings(recordedBy memberID: String) async throws {
+        let collection = family.collection(SyncCollection.recordings.rawValue)
+        let snapshot = try await collection.getDocuments(source: .server)
+        for document in snapshot.documents {
+            guard let payload = document.data()["payload"] as? String,
+                  var set = try? JSONDecoder().decode(VoiceRecordingSet.self, from: Data(payload.utf8)) else { continue }
+            let pages = set.pageIndexes.filter { set.by?[String($0)] == memberID }
+            guard !pages.isEmpty else { continue }
+            for page in pages {
+                let file = Storage.storage().reference(withPath: "families/\(uid)/voice/\(document.documentID)/\(page).m4a")
+                try await Self.deleteIfPresent(file)
+                set.pages[String(page)] = nil
+                set.by?[String(page)] = nil
+            }
+            let remaining = set.isEmpty ? nil : String(decoding: try JSONEncoder().encode(set), as: UTF8.self)
+            try await write([.init(key: .init(collection: .recordings, id: document.documentID),
+                                   payload: remaining, updatedAt: SyncPlanner.milliseconds(Date()),
+                                   serverUpdatedAt: nil)])
+        }
+    }
+
     func deleteEverything() async throws {
         // Ses kayıtları (FAZ 18) önce: Firestore'daki `recordings` kaydı
         // gittikten sonra hangi dosyaların kaldığını bilen kalmaz.
@@ -131,7 +152,14 @@ struct FirestoreFamilyRemote: FamilyRemote {
         for share in shares.documents {
             // Ses kopyaları açık belge silinmeden: kural ona bakarak izin verir.
             for key in share.data()["audio"] as? [String] ?? [] {
-                try? await Storage.storage().reference(withPath: "shares/\(share.documentID)/\(key).m4a").delete()
+                do {
+                    try await Storage.storage().reference(withPath: "shares/\(share.documentID)/\(key).m4a").delete()
+                } catch {
+                    // A previous attempt may already have deleted this object.
+                    let failure = error as NSError
+                    guard failure.domain == StorageErrorDomain,
+                          failure.code == StorageErrorCode.objectNotFound.rawValue else { throw error }
+                }
             }
             // Açık belge silinemezse liste satırı da kalır: yeniden denenince bulunur.
             try await db.collection("shares").document(share.documentID).delete()
@@ -165,8 +193,18 @@ struct FirestoreFamilyRemote: FamilyRemote {
     /// Bir Storage klasörünü alt klasörleriyle siler. Yoksa hiçbir şey yapmaz.
     static func deleteFolder(_ folder: StorageReference) async throws {
         let listing = try await folder.listAll()
-        for item in listing.items { try await item.delete() }
+        for item in listing.items { try await deleteIfPresent(item) }
         for prefix in listing.prefixes { try await deleteFolder(prefix) }
+    }
+
+    private static func deleteIfPresent(_ object: StorageReference) async throws {
+        do {
+            try await object.delete()
+        } catch {
+            let failure = error as NSError
+            guard failure.domain == StorageErrorDomain,
+                  failure.code == StorageErrorCode.objectNotFound.rawValue else { throw error }
+        }
     }
 
     func recordConsent(_ record: ConsentRecord) async throws {

@@ -72,7 +72,7 @@ struct SpeechBubble: View {
     let text: String
     var style: MPTextStyle = .cardTitle
     var body: some View {
-        Text(text)
+        Text(LocalizedStringKey(text))
             .mpText(style)
             .foregroundStyle(MPColor.textPrimary)
             .padding(.horizontal, MPSpacing.lg).padding(.vertical, MPSpacing.md)
@@ -97,7 +97,7 @@ struct MascotSays: View {
             Spacer(minLength: 0)
         }
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel(text)
+        .accessibilityLabel(LocalizedStringKey(text))
     }
 }
 
@@ -118,8 +118,8 @@ struct MPStateView<Actions: View, Extra: View>: View {
                 MascotImage(mascot: mascot, width: 190).padding(.bottom, MPSpacing.md)
             }
             .frame(height: 200)
-            Text(title).mpText(.page).multilineTextAlignment(.center).foregroundStyle(MPColor.textPrimary)
-            Text(message).mpText(.body).multilineTextAlignment(.center).foregroundStyle(MPColor.textSecondary).frame(maxWidth: 300)
+            Text(LocalizedStringKey(title)).mpText(.page).multilineTextAlignment(.center).foregroundStyle(MPColor.textPrimary)
+            Text(LocalizedStringKey(message)).mpText(.body).multilineTextAlignment(.center).foregroundStyle(MPColor.textSecondary).frame(maxWidth: 300)
             extra
             VStack(spacing: 6) { actions }.padding(.top, MPSpacing.xs)
         }

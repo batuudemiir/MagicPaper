@@ -6,7 +6,6 @@
 # CI: .github/workflows/design-law.yml (her PR'da, Linux'ta, saniyeler sürer).
 # Yerelde: Scripts/design_law_check.sh
 set -uo pipefail
-shopt -s lastpipe  # report son komut olarak bu kabukta koşar; fail görünür
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 ALLOW="$ROOT/Scripts/design_law_allowlist.txt"
@@ -43,27 +42,20 @@ report() { # $1 kural, $2 açıklama; stdin: grep -n çıktısı (yol:satır:met
   fi
 }
 
-grep -rn "Color(hex:" "${SW[@]}" | grep -v -e MPTheme.swift -e MagicPaperCoverPalette.swift \
-  | report renk "Color(hex:) yalnızca MP.Palette içinde (MPTheme.swift)"
+report renk "Color(hex:) yalnızca MP.Palette içinde (MPTheme.swift)" < <(grep -rn "Color(hex:" "${SW[@]}" | grep -v -e MPTheme.swift -e MagicPaperCoverPalette.swift)
 
-grep -rn "\.shadow(" "${SW[@]}" | grep -v "func mpShadow" \
-  | report golge "Gölge yalnızca mpShadow(MP.Sh.*)"
+report golge "Gölge yalnızca mpShadow(MP.Sh.*)" < <(grep -rn "\.shadow(" "${SW[@]}" | grep -v "func mpShadow")
 
-grep -rnE "\.padding\((\.[a-z]+, )?[0-9]" "${SW[@]}" \
-  | report bosluk "Boşluk yalnızca MP.S; çıplak sayı yok"
+report bosluk "Boşluk yalnızca MP.S; çıplak sayı yok" < <(grep -rnE "\.padding\((\.[a-z]+, )?[0-9]" "${SW[@]}")
 
-grep -rn "fixedSize:" "${SW[@]}" \
-  | report font ".custom(_:fixedSize:) yok (Dynamic Type'ı öldürür)"
+report font ".custom(_:fixedSize:) yok (Dynamic Type'ı öldürür)" < <(grep -rn "fixedSize:" "${SW[@]}")
 
-grep -rn -e "UIImpactFeedbackGenerator" -e "sensoryFeedback" "${SW[@]}" | grep -v MPHaptics.swift \
-  | report titresim "Titreşim yalnızca MPHaptics üzerinden"
+report titresim "Titreşim yalnızca MPHaptics üzerinden" < <(grep -rn -e "UIImpactFeedbackGenerator" -e "sensoryFeedback" "${SW[@]}" | grep -v MPHaptics.swift)
 
-grep -rnE "\"[^\"]*([Üü]ret|[Oo]luştur|saniyeler içinde|anında|[Yy]apay zeka)[^\"]*\"" "${SW[@]}" \
-  | grep -v -e "///" -e "#Preview" -e "print(" -e "logger\." -e "[Pp]rofil" -e PDF -e "[Dd]avet" -e hesab \
-  | report dil "Masal yazılır; 'üretilir/oluşturulur', hız vaadi ve 'yapay zeka' yok"
+report dil "Masal yazılır; 'üretilir/oluşturulur', hız vaadi ve 'yapay zeka' yok" < <(grep -rnE "\"[^\"]*([Üü]ret|[Oo]luştur|saniyeler içinde|anında|[Yy]apay zeka)[^\"]*\"" "${SW[@]}" \
+  | grep -v -e "///" -e "#Preview" -e "print(" -e "logger\." -e "[Pp]rofil" -e PDF -e "[Dd]avet" -e hesab)
 
-grep -rnE "MPColor\.(backgroundSurface|backgroundKid)\.opacity\(0\)" "${SW[@]}" \
-  | report kagit "Sahne beyaza degrade ile erimez; altına kâğıt kenarı (MPPaperLip) gelir"
+report kagit "Sahne beyaza degrade ile erimez; altına kâğıt kenarı (MPPaperLip) gelir" < <(grep -rnE "MPColor\.(backgroundSurface|backgroundKid)\.opacity\(0\)" "${SW[@]}")
 
 if [ "$fail" -ne 0 ]; then
   echo

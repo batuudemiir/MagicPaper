@@ -11,9 +11,30 @@ final class FirstRunFlowTests: XCTestCase {
                        hasProfiles: hasProfiles, hasCurrentProfile: hasProfiles, storyFirst: storyFirst)
     }
 
+    func testAnimatedIntroOnlyShowsOnNewInstall() {
+        let suite = "FirstRunFlowTests.intro"
+        let defaults = UserDefaults(suiteName: suite)!
+        defaults.removePersistentDomain(forName: suite)
+        defer { defaults.removePersistentDomain(forName: suite) }
+
+        XCTAssertTrue(MPWelcome.shouldShowIntro(onboardingDone: false, enabled: true, defaults: defaults))
+        XCTAssertFalse(MPWelcome.shouldShowIntro(onboardingDone: true, enabled: true, defaults: defaults))
+        XCTAssertFalse(MPWelcome.shouldShowIntro(onboardingDone: false, enabled: false, defaults: defaults))
+        defaults.set(true, forKey: "mp_splash_seen")
+        XCTAssertFalse(MPWelcome.shouldShowIntro(onboardingDone: false, enabled: true, defaults: defaults))
+        defaults.removeObject(forKey: "mp_splash_seen")
+        defaults.set(true, forKey: MPWelcome.introSeenKey)
+        XCTAssertFalse(MPWelcome.shouldShowIntro(onboardingDone: false, enabled: true, defaults: defaults))
+    }
+
     func testFlagOffKeepsSignInBeforeTheChild() {
         XCTAssertEqual(AppGate.resolve(inputs()), .signIn)
         XCTAssertEqual(AppGate.resolve(inputs(hasProfiles: true)), .signIn)
+        var signedIn = inputs(signedIn: true)
+        signedIn.consentCurrent = false
+        XCTAssertEqual(AppGate.resolve(signedIn), .consent)
+        signedIn.consentCurrent = true
+        XCTAssertEqual(AppGate.resolve(signedIn), .createProfile)
     }
 
     func testStoryFirstLetsTheChildInBeforeSignIn() {

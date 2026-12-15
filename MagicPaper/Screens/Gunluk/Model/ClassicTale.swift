@@ -146,10 +146,10 @@ struct ClassicTale: Codable, Identifiable, Equatable {
     /// "5-7 yaş" — tasarımdaki biçim.
     var ageLabel: String { "\(ageMin)-\(ageMax) yaş" }
 
-    /// "Grimm · 9 dk"
-    var shortMeta: String { "\(byline) · \(minutes) dk" }
+    /// "Grimm"
+    var shortMeta: String { byline }
 
-    /// "Grimm · 9 dk · 5-7 yaş"
+    /// "Grimm · 5-7 yaş"
     var fullMeta: String { "\(shortMeta) · \(ageLabel)" }
 
     func fits(age: Int) -> Bool { (ageMin...ageMax).contains(age) }
@@ -278,7 +278,7 @@ enum ClassicItem: Identifiable, Equatable {
     /// Kapağın altındaki ikinci satır: "Grimm · 12 dk", "Anadolu · 6 masal".
     var meta: String {
         switch self {
-        case .tale(let t): return t.shortMeta
+        case .tale(let t): return t.byline
         case .series(let s, let n): return "\(s.byline) · \(n) \(s.unitName)"
         }
     }

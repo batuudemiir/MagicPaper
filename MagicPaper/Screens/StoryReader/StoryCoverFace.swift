@@ -71,11 +71,12 @@ struct StoryCoverFace: View {
                     }
 
                     if showsBrand && w >= 86 {
-                        Text("MagicPaper")
+                        // Büyük harf elle: `.textCase(.uppercase)` Türkçe yerel
+                        // ayarda "i"yi "İ" yapıp markayı "MAGİCPAPER" yazıyordu.
+                        Text(verbatim: "MAGICPAPER")
                             .font(.custom(MP.F.body, size: max(w * 0.052, 6)).weight(.bold))
                             .tracking(w * 0.012)
                             .foregroundStyle(theme.muted.opacity(0.65))
-                            .textCase(.uppercase)
                             .lineLimit(1)
                             .minimumScaleFactor(0.8)
                             // Dünya rozeti sağ altta duruyor ve marka satırını
