@@ -29,6 +29,7 @@
 - 9-10'a sesleri dinlemek, gece yürüyüşü ve ay şekilleri geldi; 18 yeni satır. 9-10'un eski keşif ve aya konuşma satırları öncüllerine bağlandı, metinleri değişmedi.
 - 3-4'e gece yürüyüşü ve aya konuşmak geldi; 15 yeni kısa satır. Ay şekillerinin eski satırları kendi masalına bağlandı.
 - Uyku örgüsü her yaşta 8: 3-4'te 6'dan, diğerlerinde 5'ten. 5-6'da 24 yeni satır; gece yürüyüşünün eski satırları yalnız kendi masalında kalsın diye öncüllerine bağlandı, metinleri değişmedi.
+- 9-10'da üç satırdaki "yalnızca" "sadece" oldu (uyku satırlarında "yalnız" kökü yasak). Aile masalı fixture'ı yeni çekilişlere göre CI çıktısından güncellendi.
 - Test: StoryEngine CI'da (macOS). Telefonda denenmedi. Metinler taslak, Batuhan okuyacak.
 
 ### 2026-12-12 · claude/project-thread-v8jcbn · İlk açılış: geçişler ikinci tur
