@@ -30,6 +30,8 @@ struct ContentView: View {
     /// İlk masal hazırsa, kapak kapandıktan sonra okunur.
     @State private var firstStory: Story?
     @State private var savedFirstStoryForLater = false
+    /// Kapanan ilk masal kapağı "önce masal" sırasındaydı.
+    @State private var firstRunBeforeAccount = false
     @AppStorage("mp_hasOpenedStoryCreation") private var hasOpenedStoryCreation = false
     /// Masal yazma açılırken kitaplıktaki masal sayısı: yeni masal yazıldıysa
     /// kapanınca Kitaplık açılır (9 Aralık incelemesi: yazılan masal görünmüyordu).
@@ -89,9 +91,14 @@ struct ContentView: View {
                 if let name = MPWelcome.consume() {
                     firstRun = FirstRunName(name: name)
                 }
-                // "Önce masal": ilk masalın sonundaki "Bir masal daha" girişten sonra sürer.
-                let beginFirstStory = MPFeatures.storyBeforeAccount && MPWelcome.consumeFirstStory()
-                if beginFirstStory || MPWelcome.consumeContinue() {
+                // "Önce masal" (Batuhan, 15 Aralık 2026): seçim sorulmaz, çocuğun
+                // adıyla rastgele bir masal yazılır; ebeveyn okur ya da geçer,
+                // sonra hesap oluşturma gelir.
+                if MPFeatures.storyBeforeAccount && MPWelcome.consumeFirstStory(),
+                   let child = profileManager.currentProfile {
+                    firstRun = FirstRunName(name: child.name, beforeAccount: true)
+                } else if MPWelcome.consumeContinue() {
+                    // İlk masalın sonundaki "Bir masal daha" girişten sonra sürer.
                     app.startStoryCreation()
                 }
                 // Hatırlatma planı iOS'ta kalıcı ama izin Sistem Ayarları'ndan geri
@@ -216,18 +223,27 @@ struct ContentView: View {
                 }
             }
             .fullScreenCover(item: $firstRun, onDismiss: {
+                let beforeAccount = firstRunBeforeAccount
+                firstRunBeforeAccount = false
                 if let story = firstStory {
                     firstStory = nil
+                    // Okuyucu nerede kapanırsa kapansın hesap oluşturma gelir.
+                    app.signInAfterReader = beforeAccount
                     app.read(story, fromStart: true)
+                } else if beforeAccount {
+                    savedFirstStoryForLater = false
+                    MPWelcome.markFirstStoryDone()
                 } else if savedFirstStoryForLater {
                     savedFirstStoryForLater = false
                     app.showToast("İlk masalın Kitaplık’a kaydedildi.", symbol: "book")
                 }
             }) { run in
-                FirstRunView(childName: run.name, onFinish: { story in
+                FirstRunView(childName: run.name, beforeAccount: run.beforeAccount, onFinish: { story in
+                    firstRunBeforeAccount = run.beforeAccount
                     firstStory = story
                     firstRun = nil
                 }, onSaveForLater: {
+                    firstRunBeforeAccount = run.beforeAccount
                     savedFirstStoryForLater = true
                     firstRun = nil
                 })
@@ -455,5 +471,8 @@ private extension View {
 /// İlk kurulum kapağının kimliği (09 + 10).
 private struct FirstRunName: Identifiable {
     let name: String
+    /// "Önce masal" (15 Aralık 2026): masal okunduktan ya da geçildikten sonra
+    /// hesap oluşturma gelir.
+    var beforeAccount = false
     var id: String { name }
 }

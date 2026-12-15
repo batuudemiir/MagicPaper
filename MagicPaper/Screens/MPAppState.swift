@@ -44,6 +44,9 @@ final class MPAppState: ObservableObject {
     /// Okuyucu kapanınca yapılacak iş (masal sonu: "Bir masal daha", "İyi geceler").
     enum AfterReader { case create, sleep(Story) }
     var afterReader: AfterReader?
+    /// "Önce masal": ilk masalın okuyucusu kapanınca, sonuna kadar okunmasa da
+    /// hesap oluşturma gelir (15 Aralık 2026).
+    var signInAfterReader = false
     /// 26 · Uyku modu (v2, `MPFeatures.sleepMode`).
     @Published var sleepSession: MPSleepSession?
     /// Uyku saatinde akşam kartının açtığı "Uyku masalı yaz" penceresi.
@@ -56,6 +59,10 @@ final class MPAppState: ObservableObject {
     /// Okuyucu kapandıktan sonra (iki tam ekran sunum üst üste açılamaz).
     func runAfterReader() {
         noteFirstFinishedStory()
+        if signInAfterReader {
+            signInAfterReader = false
+            MPWelcome.markFirstStoryDone()
+        }
         guard let next = afterReader else { return }
         afterReader = nil
         switch next {
@@ -73,7 +80,7 @@ final class MPAppState: ObservableObject {
         let profile = ProfileManager.shared.currentProfile
         guard StoryGenerationManager.shared.stories.contains(where: { $0.isFinished && $0.belongs(to: profile) })
         else { return }
-        UserDefaults.standard.set(true, forKey: MPWelcome.firstStoryDoneKey)
+        MPWelcome.markFirstStoryDone()
         let settings = MPSettingsStore.shared
         // "Önce masal": giriş yoksa kapı şimdi girişe döner, bu sheet'i
         // taşıyan ContentView kapanır. Soru harcanmaz; girişten sonra biten
@@ -437,6 +444,11 @@ enum MPWelcome {
     /// İlk masal bitip okuyucu kapandı (Faz 8): "önce masal" sırasında girişin
     /// zamanı ve hatırlatma sorusunun anı.
     static let firstStoryDoneKey = "mp_firstStoryDone"
+
+    /// "Önce masal" sırası biter: kapı hesap oluşturmaya geçer.
+    static func markFirstStoryDone(defaults: UserDefaults = .standard) {
+        defaults.set(true, forKey: firstStoryDoneKey)
+    }
     /// "Önce masal": çocuk ilk masalın sonunda "Bir masal daha" dedi, giriş araya
     /// girdi. Girişten sonra ikinci masal açılır.
     static let continueAfterSignInKey = "mp_continueAfterSignIn"

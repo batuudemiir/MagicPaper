@@ -219,8 +219,13 @@ struct IntroFlowView<Welcome: View>: View {
         let shown = revealed.contains(current)
         let ragi = IntroStage.ragiWidth(size, compact: compact)
         return VStack(alignment: .leading, spacing: 0) {
+            // Yazı sayfasından biraz geride kayar ama kendi şeridinde kırpılır:
+            // komşu sayfanın başlığı bu sayfaya hiç taşmaz, kayarken solar.
             textBlock(current, shown: shown)
                 .offset(x: -relative * size.width * 0.18)
+                .opacity(1 - min(abs(relative), 1) * 0.6)
+                .frame(width: size.width, alignment: .leading)
+                .clipped()
                 .zIndex(1)
             GeometryReader { stage in
                 IntroStage(page: current, size: stage.size, ragi: ragi, shown: shown,

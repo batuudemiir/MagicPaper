@@ -1,3 +1,9 @@
+### 2026-12-15 · claude/project-thread-v8jcbn · Önce masal: rastgele ilk masal, sonra hesap
+
+- Batuhan: "Masalı yaz"dan sonra seçim sorulmaz; çocuğun adıyla rastgele bir masal yazılır (mevcut `FirstRunView`, "Bana sürpriz yap" yolu). Masal hazır olunca "Masalı oku" ya da "Şimdilik geç"; okuyucu nerede kapanırsa kapansın ya da geçilince hesap oluşturma gelir. Masal Kitaplık'ta kalır.
+- Sayfa geçişinde komşu sayfanın başlığı ekrana taşıyordu (yazı sayfadan yavaş kaydığı için %18 içeride duruyordu). Yazı artık kendi sayfasında kırpılıyor ve kayarken soluyor.
+- Test: Linux'ta derlenmedi; CI bekleniyor. Cihazda görülmedi.
+
 ### 2026-12-15 · claude/project-thread-v8jcbn · Splash C + önce masal (onboarding 2)
 
 - Splash C: lansman ekranı yazısız mor (`Colors/actionPrimary`), beyaz flaş yok. İlk açılışta bir kez "masal lambası" anı: morda hilal büyüyerek belirir, beş parıltı sırayla yanar, lamba sesi; ~1,5 sn sonra ilk sayfa ("Bir varmış, bir yokmuş…") yerine oturur. Reduce Motion'da kısa çapraz geçiş.
