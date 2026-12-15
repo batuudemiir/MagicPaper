@@ -44,6 +44,13 @@
 - 3-4 ve 9-10 bantlarına eklendi (16 yeni satır). Bu satırları yalnız bu örgü okuyor; başka masalın metni değişmedi.
 - Test: StoryEngine CI'da (macOS). Telefonda denenmedi. Metinler taslak, Batuhan okuyacak.
 
+### 2026-12-09 · claude/motor-baslik-yedek-1796824092 · Aynı başlığın tekrarı azaldı
+
+- Bir çocuk aynı olay örgüsünü çok kez okuyunca örgünün 5-6 başlık kalıbı tükeniyor ve başlık tekrar ediyordu. Artık kalıplar bitince, iki değişen parçayı birleştiren yedek başlıklar deneniyor ("Tarçın ve Solan Fide", "Gece Bahçesi'nde Solan Fide" gibi). Onlar da bittiyse eski davranış sürüyor.
+- Yedek başlıklarda soru ya da ünlem işareti yok ve çocuğun adıyla başlamıyorlar.
+- Yeni test: her mekânın adında "-de/-da" eki doğru ünlüyle geliyor ("Gece Bahçesi'nde"), her dost ve keşifle yedek başlık temiz yazılıyor.
+- Test: StoryEngine CI'da (macOS). Telefonda denenmedi.
+
 ### 2026-12-04 · main, commit yok · Story art r5: Yıldız
 
 - İki yeni referanslı guaj poz: uyanık tünekte dinlenme ve tek ayak dengesi. Altı kitapta kaynak sayfasına özgü 7 yeni kural, uyku kanıtı olmayan 3 eski uyku kuralı çıkarıldı; eski asset dosyaları/pinler korunuyor.
