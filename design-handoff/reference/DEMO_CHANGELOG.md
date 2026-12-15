@@ -1,9 +1,10 @@
-### 2026-12-15 · claude/motor-uyku-sekiz-1797367895 · 5-6 yaş uyku masallarına üç yeni olay örgüsü
+### 2026-12-15 · claude/motor-uyku-sekiz-1797367895 · 5-6 ve 7-8 yaş uyku masallarına üçer yeni olay örgüsü
 
 - "Aya bir fısıltı": küçük dost uykuya dalarken çocuk pencereye gider, aya içinden günü anlatır.
 - "Paylaşılan battaniye": dost serinde uyuyamaz, çocuk kendi yastığını ya da battaniyesinin ucunu gönüllü paylaşır (3-4 ve 9-10'da zaten vardı).
 - "Ay ışığından şekiller": çocuk ay ışığının duvara, yere, yorgana çizdiği şekillere ad koyar (tabak, köprü, göl). Gölge oyunu yok, yalnız ışık.
-- 5-6 uyku örgüsü 5'ten 8'e çıktı. 24 yeni satır; gece yürüyüşünün eski satırları yalnız kendi masalında kalsın diye öncüllerine bağlandı, metinleri değişmedi.
+- 7-8'e paylaşılan battaniye, gece yürüyüşü (5-6'da vardı) ve ay şekilleri geldi; 29 yeni satır. Aya konuşmanın eski satırları yalnız kendi masalında kalsın diye öncüllerine bağlandı.
+- 5-6 ve 7-8 uyku örgüsü 5'ten 8'e çıktı. 5-6'da 24 yeni satır; gece yürüyüşünün eski satırları yalnız kendi masalında kalsın diye öncüllerine bağlandı, metinleri değişmedi.
 - Test: StoryEngine CI'da (macOS). Telefonda denenmedi. Metinler taslak, Batuhan okuyacak.
 
 ### 2026-12-15 · claude/motor-faz1-uyku-1796741797 · Motor yığınının birleşme öncesi düzeltmeleri

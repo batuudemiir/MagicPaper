@@ -1,0 +1,133 @@
+{
+  "schemaVersion": 3,
+  "beat": "obstacle_raises",
+  "locale": "tr",
+  "ageBand": "7-8",
+  "arc": "bedtime",
+  "editorialNote": "Uyku arkı (arc: bedtime), 7-8 bandı. H3: bu satırları yalnızca kendi mekanizmasının blueprint'i (sharingWarmth, 15 Aralık 2026) okur. Karanlık, yalnızlık, korku, gölge ve tanımsız ses yok. Taslak, Batuhan okuyacak.",
+  "lengthClasses": {
+    "paired": "10-16 words — sayfa 6, give_up_something ile paylaşılır (H3)"
+  },
+  "variants": [
+    {
+      "id": "bor7_01",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "Ama {{companion.name}} hâlâ biraz üşüyordu; küçük köşesinde hiç örtü yoktu.",
+      "requiredSlots": [
+        "companion.name"
+      ],
+      "lengthClass": "paired",
+      "move": "bor7_01",
+      "settingTraits": [
+        "isRestingPlace"
+      ]
+    },
+    {
+      "id": "bor7_02",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{companion.name}} döndü, döndü, ama başını koyacak yumuşak bir yer bulamadı.",
+      "requiredSlots": [
+        "companion.name"
+      ],
+      "lengthClass": "paired",
+      "move": "bor7_02",
+      "settingTraits": [
+        "isRestingPlace"
+      ]
+    },
+    {
+      "id": "bor7_03",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "Pencereden serin bir esinti geldi ve {{companion.name}} küçücük bir top gibi büzüldü.",
+      "requiredSlots": [
+        "companion.name"
+      ],
+      "lengthClass": "paired",
+      "move": "bor7_03",
+      "settingTraits": [
+        "isRestingPlace"
+      ]
+    },
+    {
+      "id": "bor7_04",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{companion.name}}'in altı sertti, üstü serindi; gözleri bir kapanıyor, bir açılıyordu.",
+      "requiredSlots": [
+        "companion.name"
+      ],
+      "lengthClass": "paired",
+      "move": "bor7_04",
+      "settingTraits": [
+        "isRestingPlace"
+      ]
+    },
+    {
+      "id": "bor7_05",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "Her şey hazırdı ama bir şey eksikti: {{companion.name}}'in battaniyesi yoktu.",
+      "requiredSlots": [
+        "companion.name"
+      ],
+      "lengthClass": "paired",
+      "move": "bor7_05",
+      "settingTraits": [
+        "isRestingPlace"
+      ]
+    },
+    {
+      "id": "bor7_06",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{companion.name}} esnedi ama bir türlü uyuyamadı, çünkü minik ayakları serinlemişti.",
+      "requiredSlots": [
+        "companion.name"
+      ],
+      "lengthClass": "paired",
+      "move": "bor7_06",
+      "settingTraits": [
+        "isRestingPlace"
+      ]
+    }
+  ]
+}

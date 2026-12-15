@@ -11663,6 +11663,306 @@
           "emotion": "calm"
         }
       ]
+    },
+    {
+      "id": "bp_bedtime_sharing_age7_001",
+      "schemaVersion": 2,
+      "version": "1.0.0",
+      "family": "charge",
+      "arc": "bedtime",
+      "editorialName": "sharingWarmth (7-8)",
+      "genre": "bedtime",
+      "theme": "kindness",
+      "ageRange": "7-8",
+      "pageCount": 8,
+      "premise": "Küçük dost serinde uyuyamıyor; çocuk kendi yumuşak bir şeyini gönüllü paylaşır.",
+      "editorialGuidance": "15 Aralık 2026: sharingWarmth'ün 7-8 kardeşi. Taslak, Batuhan okuyacak. Mekanizma sayfa 6'da: serinlik ya da rahat yer eksikliği (obstacle_raises), hemen ardından çocuğun kendi yumuşak bir şeyini gönüllü paylaşması (give_up_something). Engel korku değil; kimse övmez.",
+      "requires": {
+        "setting": {
+          "allOf": [
+            "isRestingPlace"
+          ]
+        },
+        "casting": [
+          "needsCare"
+        ],
+        "discovery": {
+          "allOf": [
+            "isAudible",
+            "impliesNeed"
+          ]
+        }
+      },
+      "forbids": {
+        "companion": [
+          "canCarry"
+        ],
+        "setting": [
+          "isHazardous"
+        ],
+        "nature": [
+          "person"
+        ]
+      },
+      "titlePatterns": [
+        "Paylaşılan Battaniye",
+        "Bu Gece Senin",
+        "{{companion.name}} İçin Bir Köşe",
+        "Yumuşak Bir Yer",
+        "{{child.name}} Yer Açtı",
+        "Pencerede {{discovery.title}}"
+      ],
+      "pages": [
+        {
+          "pageNumber": 1,
+          "role": "hook",
+          "beat": "establish_ordinary",
+          "emotion": "ease"
+        },
+        {
+          "pageNumber": 2,
+          "role": "discovery",
+          "beat": "notice_anomaly",
+          "emotion": "curiosity"
+        },
+        {
+          "pageNumber": 3,
+          "role": "companion",
+          "beat": "meet_companion",
+          "emotion": "tenderness"
+        },
+        {
+          "pageNumber": 4,
+          "role": "problem",
+          "beat": "take_charge",
+          "emotion": "duty"
+        },
+        {
+          "pageNumber": 5,
+          "role": "attempt",
+          "beat": "tend",
+          "emotion": "surprise"
+        },
+        {
+          "pageNumber": 6,
+          "role": "challenge",
+          "beat": "obstacle_raises",
+          "emotion": "tenderness",
+          "supportingBeat": "give_up_something"
+        },
+        {
+          "pageNumber": 7,
+          "role": "resolution",
+          "beat": "restore",
+          "emotion": "relief"
+        },
+        {
+          "pageNumber": 8,
+          "role": "emotional_ending",
+          "beat": "warm_close",
+          "emotion": "calm"
+        }
+      ]
+    },
+    {
+      "id": "bp_bedtime_nightwalk_age7_001",
+      "schemaVersion": 2,
+      "version": "1.0.0",
+      "family": "charge",
+      "arc": "bedtime",
+      "editorialName": "night walk (7-8)",
+      "genre": "bedtime",
+      "theme": "kindness",
+      "ageRange": "7-8",
+      "pageCount": 8,
+      "premise": "Çocuk yatağındadır; bir sesin peşinden pencereye gider, gecenin güzelliğini görür, orada uyuyamayan küçük birini bulur, onu uyutur ve aynı odada kendisi de uykuya dalar.",
+      "editorialGuidance": "15 Aralık 2026: 5-6'daki gece yürüyüşünün 7-8 kardeşi. Taslak, Batuhan okuyacak. Sayfa 3 hayranlıktır, tehlike değil. Doruk sayfa 6'da gülümseten bir şaşkınlık; 7-8 yatışır. Sayfa 8 sayfa 1'in odasına döner; yarın için söz yok.",
+      "requires": {
+        "setting": {
+          "allOf": [
+            "isRestingPlace"
+          ]
+        },
+        "casting": [
+          "needsCare"
+        ],
+        "discovery": {
+          "allOf": [
+            "isAudible",
+            "impliesNeed"
+          ]
+        }
+      },
+      "forbids": {
+        "companion": [
+          "canCarry"
+        ],
+        "setting": [
+          "isHazardous"
+        ],
+        "nature": [
+          "person"
+        ]
+      },
+      "titlePatterns": [
+        "Pencereden Gelen Ses",
+        "{{companion.name}} ile Ay Işığı",
+        "Gece Yürüyüşü",
+        "Pervazdaki Misafir",
+        "{{child.name}} Pencerede",
+        "{{discovery.title}} ve {{companion.name}}"
+      ],
+      "pages": [
+        {
+          "pageNumber": 1,
+          "role": "hook",
+          "beat": "establish_ordinary",
+          "emotion": "ease"
+        },
+        {
+          "pageNumber": 2,
+          "role": "discovery",
+          "beat": "notice_anomaly",
+          "emotion": "curiosity"
+        },
+        {
+          "pageNumber": 3,
+          "role": "companion",
+          "beat": "approach",
+          "emotion": "wonder"
+        },
+        {
+          "pageNumber": 4,
+          "role": "problem",
+          "beat": "meet_companion",
+          "emotion": "tenderness"
+        },
+        {
+          "pageNumber": 5,
+          "role": "attempt",
+          "beat": "take_charge",
+          "emotion": "duty"
+        },
+        {
+          "pageNumber": 6,
+          "role": "challenge",
+          "beat": "tend",
+          "emotion": "surprise",
+          "supportingBeat": "patient_wait"
+        },
+        {
+          "pageNumber": 7,
+          "role": "resolution",
+          "beat": "restore",
+          "emotion": "relief"
+        },
+        {
+          "pageNumber": 8,
+          "role": "emotional_ending",
+          "beat": "warm_close",
+          "emotion": "calm"
+        }
+      ]
+    },
+    {
+      "id": "bp_bedtime_moon_shapes_age7_001",
+      "schemaVersion": 2,
+      "version": "1.0.0",
+      "family": "charge",
+      "arc": "bedtime",
+      "editorialName": "moonShapes (7-8)",
+      "genre": "bedtime",
+      "theme": "kindness",
+      "ageRange": "7-8",
+      "pageCount": 8,
+      "premise": "Uyuyamayan küçük birine çocuk, ay ışığının odada çizdiği şekilleri tek tek gösterir; şekiller sayıldıkça gözler ağırlaşır.",
+      "editorialGuidance": "15 Aralık 2026: moonShapes'in 7-8 kardeşi. Taslak, Batuhan okuyacak. Mekanizma sayfa 5'te (`approach`, yanında `patient_wait`): ay ışığının duvara, yere, yorgana çizdiği şekillere ad koymak (tabak, köprü, göl). Yalnız ışık; gölge oyunu yok.",
+      "requires": {
+        "setting": {
+          "allOf": [
+            "isRestingPlace"
+          ]
+        },
+        "casting": [
+          "needsCare"
+        ],
+        "discovery": {
+          "allOf": [
+            "isAudible",
+            "impliesNeed"
+          ]
+        }
+      },
+      "forbids": {
+        "companion": [
+          "canCarry"
+        ],
+        "setting": [
+          "isHazardous"
+        ],
+        "nature": [
+          "person"
+        ]
+      },
+      "titlePatterns": [
+        "Ay Işığından Şekiller",
+        "Duvarda Bir Ay Tabağı",
+        "{{companion.name}} ile Ay Oyunu",
+        "{{setting.name}}'nda Ay Şekilleri",
+        "{{child.name}} Ayı Gösteriyor",
+        "Pencerede {{discovery.title}}"
+      ],
+      "pages": [
+        {
+          "pageNumber": 1,
+          "role": "hook",
+          "beat": "establish_ordinary",
+          "emotion": "ease"
+        },
+        {
+          "pageNumber": 2,
+          "role": "discovery",
+          "beat": "notice_anomaly",
+          "emotion": "curiosity"
+        },
+        {
+          "pageNumber": 3,
+          "role": "companion",
+          "beat": "meet_companion",
+          "emotion": "tenderness"
+        },
+        {
+          "pageNumber": 4,
+          "role": "problem",
+          "beat": "take_charge",
+          "emotion": "duty"
+        },
+        {
+          "pageNumber": 5,
+          "role": "attempt",
+          "beat": "approach",
+          "emotion": "wonder",
+          "supportingBeat": "patient_wait"
+        },
+        {
+          "pageNumber": 6,
+          "role": "challenge",
+          "beat": "tend",
+          "emotion": "surprise"
+        },
+        {
+          "pageNumber": 7,
+          "role": "resolution",
+          "beat": "restore",
+          "emotion": "relief"
+        },
+        {
+          "pageNumber": 8,
+          "role": "emotional_ending",
+          "beat": "warm_close",
+          "emotion": "calm"
+        }
+      ]
     }
   ],
   "templates": [
