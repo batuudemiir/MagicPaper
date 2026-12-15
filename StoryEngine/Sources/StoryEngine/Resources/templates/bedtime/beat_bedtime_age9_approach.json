@@ -59,7 +59,7 @@
     },
     {
       "id": "ban9_01",
-      "text": "{{child.name}} yorganı usulca kenara itti ve parmak uçlarında pencereye yürüdü. Sesin nereden geldiğini bulmak, yatakta tahmin yürütmekten daha kolaydı. Camın ardında gece, ay ışığıyla yumuşacık parlıyordu. Bahçedeki her şey yerli yerindeydi, yalnızca biraz daha gümüş rengiydi.",
+      "text": "{{child.name}} yorganı usulca kenara itti ve parmak uçlarında pencereye yürüdü. Sesin nereden geldiğini bulmak, yatakta tahmin yürütmekten daha kolaydı. Camın ardında gece, ay ışığıyla yumuşacık parlıyordu. Bahçedeki her şey yerli yerindeydi, sadece biraz daha gümüş rengiydi.",
       "requiredSlots": [
         "child.name"
       ],
@@ -182,7 +182,7 @@
         }
       ],
       "visualReview": "auto",
-      "text": "Pencereden süzülen ay ışığı yere uzun, parlak bir çizgi bıraktı. {{child.name}} parmağıyla gösterdi: \"Bu bir köprü. Yalnızca gece açık.\" {{companion.name}} köprünün ucuna kadar gözleriyle yürüdü. Karşı tarafta ne olduğunu sormadı, çünkü cevap belliydi: yatak.",
+      "text": "Pencereden süzülen ay ışığı yere uzun, parlak bir çizgi bıraktı. {{child.name}} parmağıyla gösterdi: \"Bu bir köprü. Sadece gece açık.\" {{companion.name}} köprünün ucuna kadar gözleriyle yürüdü. Karşı tarafta ne olduğunu sormadı, çünkü cevap belliydi: yatak.",
       "requiredSlots": [
         "child.name",
         "companion.name"
@@ -254,7 +254,7 @@
         }
       ],
       "visualReview": "auto",
-      "text": "Ayın ışığı halının desenlerini gümüşe boyamıştı. {{child.name}} {{companion.name}}'e desenleri tek tek gösterdi: bir yıldız, bir çiçek, bir de minicik bir ev. Gündüz bu desenleri hiç fark etmemişti. Demek ki bazı şeyler yalnızca ay ışığında görünürdü.",
+      "text": "Ayın ışığı halının desenlerini gümüşe boyamıştı. {{child.name}} {{companion.name}}'e desenleri tek tek gösterdi: bir yıldız, bir çiçek, bir de minicik bir ev. Gündüz bu desenleri hiç fark etmemişti. Demek ki bazı şeyler sadece ay ışığında görünürdü.",
       "requiredSlots": [
         "child.name",
         "companion.name"
