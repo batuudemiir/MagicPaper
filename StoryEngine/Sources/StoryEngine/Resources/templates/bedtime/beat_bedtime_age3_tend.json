@@ -320,6 +320,51 @@
       "settingTraits": [
         "isRestingPlace"
       ]
+    },
+    {
+      "id": "bt3s_td_01",
+      "text": "{{child.name}} {{companion.name}}'i yavaşça, usulca sıvazladı.",
+      "requiredSlots": ["child.name", "companion.name"],
+      "afterBeat": ["take_charge"],
+      "lengthClass": "paired",
+      "move": "bt3s_td_01",
+      "settingTraits": ["isRestingPlace"]
+    },
+    {
+      "id": "bt3s_td_02",
+      "text": "{{child.name}} ona usulca bir ninni mırıldandı.",
+      "requiredSlots": ["child.name"],
+      "afterBeat": ["take_charge"],
+      "lengthClass": "paired",
+      "move": "bt3s_td_02",
+      "settingTraits": ["isRestingPlace"]
+    },
+    {
+      "id": "bt3s_td_03",
+      "text": "{{child.name}} {{companion.name}}'e yatağın kenarında yer açtı.",
+      "requiredSlots": ["child.name", "companion.name"],
+      "afterBeat": ["take_charge"],
+      "lengthClass": "paired",
+      "move": "bt3s_td_03",
+      "settingTraits": ["isRestingPlace"]
+    },
+    {
+      "id": "bt3s_td_04",
+      "text": "{{child.name}} lambayı biraz daha kıstı.",
+      "requiredSlots": ["child.name"],
+      "afterBeat": ["take_charge"],
+      "lengthClass": "paired",
+      "move": "bt3s_td_04",
+      "settingTraits": ["isRestingPlace"]
+    },
+    {
+      "id": "bt3s_td_05",
+      "text": "{{child.name}} {{companion.name}}'in yanına usulca sokuldu.",
+      "requiredSlots": ["child.name", "companion.name"],
+      "afterBeat": ["take_charge"],
+      "lengthClass": "paired",
+      "move": "bt3s_td_05",
+      "settingTraits": ["isRestingPlace"]
     }
   ]
 }

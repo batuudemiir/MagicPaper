@@ -207,7 +207,9 @@ final class CatalogBundleTests: XCTestCase {
         // sonrasına beşer satır (BoundPool: önceki satırların hepsi başka bir
         // beat'ten sonra gelmeyi istiyordu; hücre başına en az 4 seçenek).
         // 2429 → 2445: sharingWarmth, dört dosyada dörder satır.
-        XCTAssertEqual(catalog.recordCounts["variants"], 2445)
+        // 2445 → 2450 (15 Aralık 2026): 3-4 paylaşma masalında sayfa 4'ün
+        // "ilgilenme" yarısı take_charge'tan sonra gelebilsin diye beş kısa satır.
+        XCTAssertEqual(catalog.recordCounts["variants"], 2450)
     }
 
     /// Yay sekiz sayfa DEĞİL, bandının sayfa sayısı kadar.

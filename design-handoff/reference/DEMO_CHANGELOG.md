@@ -1,3 +1,10 @@
+### 2026-12-15 · claude/motor-faz1-uyku-1796741797 · Motor yığınının birleşme öncesi düzeltmeleri
+
+- 3-4 yaş "paylaşılan battaniye" uyku masalında 4. sayfa bazı mekân ve dost eşleşmelerinde kurulamıyordu; bu sayfaya beş kısa satır eklendi ("... yanına usulca sokuldu" gibi).
+- 5-6 "küçük adım" satırı yeniden yazılırken öğrettiği "karıncalanmak" kelimesi düşmüştü; kelime sakin bir anlamla geri kondu ("Parmak uçları tatlı tatlı karıncalanıyordu").
+- Uygulama testleri: eski beş kitabın sabit metni yeni eşik satırlarına güncellendi (kaydedilmiş masallar değişmez); güvenlik cümlesi testi artık gece bahçesinin "karanlık" konusuyla sınanıyor, çünkü katalogda tedirgin sayfalı örgü kalmadı.
+- Test: StoryEngine ve iOS testleri CI'da (macOS). Telefonda denenmedi.
+
 ### 2026-12-12 · claude/project-thread-v8jcbn · İlk açılış: cesur, renkli tanıtım sayfaları
 
 - Batuhan PR #44'teki boyalı tam ekran sayfaları beğenmedi; referanslarındaki startup App Store diliyle yeniden yazıldı: dört sayfa tek renk zemin (mor, sarı, lila, gece moru), dev Baloo başlık, büyük Ragi kenardan taşar, beyaz çıkartmalar (çip, balon, adı değişen kitap kapağı, "15 dk" etiketi, beş arkadaş madalyonu, hilal, parıltılar).
