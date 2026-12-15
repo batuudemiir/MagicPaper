@@ -305,6 +305,13 @@ Bu dosya, MagicPaper Kids demo canvas'ının hafızası. Kaynak koddaki CLAUDE.m
 
 ## Değişiklik günlüğü
 
+### 2026-12-15 · claude/agents-kararlar · CLAUDE.md ve AGENTS.md güncellendi
+
+- Çalışma alanının `CLAUDE.md`'si (git dışı): başa "nasıl okunur" notu; 11 Aralık kararları (Masal ailem "Kim gelsin?"te, okuma paylaşımı varsayılan açık, koyu mod şimdilik aynı); rozet kurallarında "Benim köşem" → Profil; depo kökü düzeni (`legal/`, `_arsiv/`); yeni "Çalışma kuralları" bölümü (ortak checkout, main'e ileri sarma, iCloud " 2" tuzağı, disk, test yalnızca plan sonunda, simülatör demo komutu, gizli bilgi).
+- `AGENTS.md`: aynı üç karar ve Profil adı (iki dosya birlikte güncellenir kuralı).
+- Bilerek değişmedi: tasarım yasası ve öteki kararlar.
+- Test çalıştırılmadı: yalnızca belge.
+
 ### 2026-12-15 · claude/kok-duzeni · Depo kökü sadeleşti
 
 Batuhan'ın isteği: klasörler düzenli olsun, kullanılmayanlar temizlensin.
