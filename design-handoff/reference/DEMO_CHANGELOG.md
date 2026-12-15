@@ -1,3 +1,26 @@
+### 2026-12-15 · claude/project-thread-v8jcbn · Önce masal: rastgele ilk masal, sonra hesap
+
+- Batuhan: "Masalı yaz"dan sonra seçim sorulmaz; çocuğun adıyla rastgele bir masal yazılır (mevcut `FirstRunView`, "Bana sürpriz yap" yolu). Masal hazır olunca "Masalı oku" ya da "Şimdilik geç"; okuyucu nerede kapanırsa kapansın ya da geçilince hesap oluşturma gelir. Masal Kitaplık'ta kalır.
+- Sayfa geçişinde komşu sayfanın başlığı ekrana taşıyordu (yazı sayfadan yavaş kaydığı için %18 içeride duruyordu). Yazı artık kendi sayfasında kırpılıyor ve kayarken soluyor.
+- Batuhan (15 Aralık 2026 gece): ilk masal açılırken ve kapanırken ana sayfa görünüyordu. İlk masal artık karşılamanın içinde, üstüne açılan örtüde yazılıyor ve okunuyor (`OnboardingFirstStoryView`); kapanınca doğrudan hesap oluşturma geliyor, ana sayfa hiç görünmüyor.
+- Test: Linux'ta derlenmedi; CI bekleniyor. Cihazda görülmedi.
+
+### 2026-12-15 · claude/project-thread-v8jcbn · Splash C + önce masal (onboarding 2)
+
+- Splash C: lansman ekranı yazısız mor (`Colors/actionPrimary`), beyaz flaş yok. İlk açılışta bir kez "masal lambası" anı: morda hilal büyüyerek belirir, beş parıltı sırayla yanar, lamba sesi; ~1,5 sn sonra ilk sayfa ("Bir varmış, bir yokmuş…") yerine oturur. Reduce Motion'da kısa çapraz geçiş.
+- Onboarding 2 "önce masal": karar (15 Aralık 2026, Batuhan) Debug ve TestFlight'ta açık (`MPFeatures.isTestFlight`: sanal alan makbuzu), App Store'da avukat onayına kadar kapalı (yalnızca imzalı uzak bayrak). Giriş ekranı da aynı kaynağı okuyor.
+- Sahne yazının altına geri alındı (sayfalama turunda çıkartmalar başlığın üstüne biniyordu).
+- Test: Linux'ta derlenmedi; CI bekleniyor. Cihazda görülmedi.
+
+### 2026-12-12 · claude/project-thread-v8jcbn · İlk açılış: geçişler ikinci tur
+
+- Batuhan "animasyon ve geçişler"i seçti. Sayfa artık parmağı izliyor: zemin rengi kaydırırken bir sonrakine karışıyor, yazı sayfadan yavaş, çıkartmalar hızlı kayıyor (derinlik); bırakınca ya da düğmeyle yaylanarak oturuyor, kenarlarda esniyor.
+- Başlık kelime kelime yükseliyor (`IntroWordFlow`, satır arası sıkı), ilerleme çizgisi dolarak ilerliyor.
+- Ragi iki sayfa arasında parmakla yürüyor, yeni sayfaya kısa bir zıplamayla iniyor, dokununca seviniyor (ses + titreşim). Anlatıcı sayfasının ışık dairesi Ragi'yle geliyor.
+- Çıkartmalara dokununca sallanıyor (titreşim + parıltı sesi). "Başlayalım"/"Atla": mor daire düğmeden yayılıp karşılamaya geçiyor.
+- Reduce Motion ve görüntü testi: tek sayfa, çapraz geçiş.
+- Test: Linux'ta derlenmedi; CI bekleniyor. Cihazda görülmedi.
+
 ### 2026-12-15 · claude/motor-faz1-uyku-1796741797 · Motor yığınının birleşme öncesi düzeltmeleri
 
 - 3-4 yaş "paylaşılan battaniye" uyku masalında 4. sayfa bazı mekân ve dost eşleşmelerinde kurulamıyordu; bu sayfaya beş kısa satır eklendi ("... yanına usulca sokuldu" gibi).

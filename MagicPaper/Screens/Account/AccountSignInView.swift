@@ -18,7 +18,7 @@ struct AccountSignInView: View {
 
     /// "Önce masal": çocuk ilk masalını okudu, giriş şimdi geldi.
     private var afterFirstStory: Bool {
-        MPRemoteFlags.value(.storyBeforeAccount, default: false) && firstStoryDone && !profiles.profiles.isEmpty
+        MPFeatures.storyBeforeAccount && firstStoryDone && !profiles.profiles.isEmpty
     }
 
     var body: some View {
