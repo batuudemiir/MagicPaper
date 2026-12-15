@@ -1,4 +1,5 @@
 import Foundation
+import StoryEngine
 
 /// Bir masalı ürün çıktısı değil kitap yapan küçük metinler: ithaf ve künye.
 ///
@@ -39,6 +40,8 @@ enum StoryColophon {
         let line: String
         /// "16 Ekim 2026, Cuma akşamı"
         let date: String
+        /// "Bir varmış, bir yokmuş…": ithafın üstündeki ritüel açılışı.
+        var opening: String? = nil
     }
 
     /// Yalnızca bir çocuk için yazılmış masallarda: başlangıç kitapları ve
@@ -75,6 +78,40 @@ enum StoryColophon {
         case 18..<22: "akşamı"
         default: "gecesi"
         }
+    }
+
+    // MARK: - Ritüel kapıları (15 Aralık 2026)
+
+    /// Masala her akşam aynı cümleyle girilir: ithafın üstünde
+    /// "Bir varmış, bir yokmuş…". Metin değişmez; kapı okuyucunun yaprağındadır
+    /// (`docs/superpowers/specs/2026-12-15-rituel-ve-tekrar-design.md`).
+    ///
+    /// İthafsız masallarda (klasik, başlangıç kitabı) yok; metni zaten bu
+    /// cümleyle açılan masalda iki kez söylenmez.
+    static func ritualOpening(for story: Story) -> String? {
+        guard hasDedication(story) else { return nil }
+        if let first = story.pages.first, ritualKey(first.text).hasPrefix("bir varmis") { return nil }
+        return story.language == .english ? "Once upon a time…" : "Bir varmış, bir yokmuş…"
+    }
+
+    /// Masaldan aynı cümleyle çıkılır, künyenin üstünde:
+    /// "Gökten üç elma düştü: biri anlatana, biri dinleyene, biri de İrem'e."
+    /// İngilizcede karşılığı bir gelenek olmadığı için yok.
+    static func ritualClosing(for story: Story) -> String? {
+        guard hasDedication(story), story.language != .english else { return nil }
+        if story.pages.contains(where: { ritualKey($0.text).contains("gokten uc elma") }) { return nil }
+        let name = story.childName.trimmingCharacters(in: .whitespaces)
+        let dative = TurkishGrammar.inflect(TurkishNoun(name, isProperNoun: true), into: .dative)
+        return "Gökten üç elma düştü: biri anlatana, biri dinleyene, biri de \(dative)."
+    }
+
+    /// Karşılaştırma anahtarı: Türkçe küçük harf, aksansız, noktalamasız.
+    private static func ritualKey(_ text: String) -> String {
+        let folded = text.lowercased(with: Locale(identifier: "tr_TR"))
+            .folding(options: .diacriticInsensitive, locale: Locale(identifier: "tr_TR"))
+            .replacingOccurrences(of: "ı", with: "i")
+        let kept = folded.unicodeScalars.map { CharacterSet.letters.contains($0) ? Character($0) : " " }
+        return String(kept).split(separator: " ").joined(separator: " ")
     }
 
     // MARK: - Künye

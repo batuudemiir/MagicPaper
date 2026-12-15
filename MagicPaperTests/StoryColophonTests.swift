@@ -97,6 +97,50 @@ final class StoryColophonTests: XCTestCase {
         XCTAssertFalse(StoryColophon.hasDedication(sample))
     }
 
+    // MARK: - Ritüel kapıları (15 Aralık 2026)
+
+    private func told(_ name: String = "Ela", first: String = "Deniz patikada yürüdü.",
+                      last: String = "Sonra eve döndü.", language: StoryLanguage = .turkish) -> Story {
+        Story(title: "Masal", childName: name, childProfileID: name.isEmpty ? nil : ela,
+              theme: .fantasy, language: language, status: .completed,
+              pages: [StoryPage(title: "", text: first, imagePrompt: ""),
+                      StoryPage(title: "", text: last, imagePrompt: "")])
+    }
+
+    func testRitualOpeningForAChildsStory() {
+        XCTAssertEqual(StoryColophon.ritualOpening(for: told()), "Bir varmış, bir yokmuş…")
+    }
+
+    func testNoRitualOpeningWhenTheTextAlreadyOpensWithIt() {
+        XCTAssertNil(StoryColophon.ritualOpening(for: told(first: "Bir varmış bir yokmuş, uzak bir gezegende…")))
+        XCTAssertNil(StoryColophon.ritualOpening(for: told(first: "BİR VARMIŞ, bir yokmuş.")))
+    }
+
+    func testNoRitualOpeningWithoutADedication() {
+        XCTAssertNil(StoryColophon.ritualOpening(for: told("")))
+    }
+
+    func testEnglishRitualOpening() {
+        XCTAssertEqual(StoryColophon.ritualOpening(for: told(language: .english)), "Once upon a time…")
+    }
+
+    func testRitualClosingNamesTheChild() {
+        let head = "Gökten üç elma düştü: biri anlatana, biri dinleyene, biri de "
+        XCTAssertEqual(StoryColophon.ritualClosing(for: told("Ela")), head + "Ela'ya.")
+        XCTAssertEqual(StoryColophon.ritualClosing(for: told("Can")), head + "Can'a.")
+        XCTAssertEqual(StoryColophon.ritualClosing(for: told("İrem")), head + "İrem'e.")
+        XCTAssertEqual(StoryColophon.ritualClosing(for: told("Ayşe Nur")), head + "Ayşe Nur'a.")
+    }
+
+    func testNoRitualClosingWhenTheTextAlreadyHasIt() {
+        XCTAssertNil(StoryColophon.ritualClosing(for: told(last: "Gökten üç elma düşmüş: biri bana, biri sana.")))
+    }
+
+    func testNoRitualClosingWithoutADedicationOrInEnglish() {
+        XCTAssertNil(StoryColophon.ritualClosing(for: told("")))
+        XCTAssertNil(StoryColophon.ritualClosing(for: told(language: .english)))
+    }
+
     // MARK: - Künye
 
     func testTheColophonReadsLikeABooksLastPage() {
