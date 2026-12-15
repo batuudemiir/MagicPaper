@@ -331,6 +331,8 @@ struct LibraryView: View {
             stories: stories,
             isFavorite: { favorites.contains($0) },
             seriesTotal: { series.series(containing: $0)?.episodes.count },
+            // En çok okunan masal (15 Aralık 2026): alt satırda, sayısız.
+            mostRead: profile.flatMap { StoryUsageStore().mostRead(among: stories, for: $0.id)?.storyID },
             classics: classics, locale: interfaceLocale)
         if next != model { model = next }
         if !model.availableFilters.contains(filter) { filter = .all }
