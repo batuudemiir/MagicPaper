@@ -82,6 +82,111 @@
       "castRoles": [
         "needsCare"
       ]
+    },
+    {
+      "id": "bt_mc_05",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": [
+            "greeting"
+          ]
+        }
+      ],
+      "visualReview": "auto",
+      "text": "Pencerenin pervazında {{companion.name}} oturuyordu, küçük bir {{companion.type}}. Bir sağa döndü, bir sola. \"Herkes uyudu, bir ben kaldım,\" dedi esneyerek. Gözleri ağırdı ama kapanmıyordu.",
+      "requiredSlots": [
+        "companion.name",
+        "companion.type"
+      ],
+      "lengthClass": "solo",
+      "move": "bt_mc_05",
+      "settingTraits": [
+        "isRestingPlace"
+      ],
+      "castRoles": [
+        "needsCare"
+      ]
+    },
+    {
+      "id": "bt_mc_06",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": [
+            "greeting"
+          ]
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} perdenin kenarından baktı. Orada {{companion.name}} adında küçük bir {{companion.type}} vardı. Ayaklarını, kulaklarını, bütün bedenini rahat ettirmeye çalışıyor ama bir türlü uyuyamıyordu.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name",
+        "companion.type"
+      ],
+      "lengthClass": "solo",
+      "move": "bt_mc_06",
+      "settingTraits": [
+        "isRestingPlace"
+      ],
+      "castRoles": [
+        "needsCare"
+      ]
+    },
+    {
+      "id": "bt_mc_07",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": [
+            "greeting"
+          ]
+        }
+      ],
+      "visualReview": "auto",
+      "text": "Ses, pencerenin önündeki küçük bir {{companion.type}} olan {{companion.name}}'dan geliyordu. \"Uyku gelmiyor,\" dedi mahcup bir sesle. \"Gözlerimi kapatıyorum ama yine açılıyorlar.\"",
+      "requiredSlots": [
+        "companion.name",
+        "companion.type"
+      ],
+      "lengthClass": "solo",
+      "move": "bt_mc_07",
+      "settingTraits": [
+        "isRestingPlace"
+      ],
+      "castRoles": [
+        "needsCare"
+      ]
+    },
+    {
+      "id": "bt_mc_08",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": [
+            "greeting"
+          ]
+        }
+      ],
+      "visualReview": "auto",
+      "text": "Pencerenin önünde, ay ışığında {{companion.name}} adında küçük bir {{companion.type}} duruyordu. Yorgun yorgun esnedi, sonra yine dışarı baktı. Uyumak istiyor ama nasıl uyuyacağını bilemiyordu.",
+      "requiredSlots": [
+        "companion.name",
+        "companion.type"
+      ],
+      "lengthClass": "solo",
+      "move": "bt_mc_08",
+      "settingTraits": [
+        "isRestingPlace"
+      ],
+      "castRoles": [
+        "needsCare"
+      ]
     }
   ]
 }

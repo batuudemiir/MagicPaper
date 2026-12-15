@@ -211,9 +211,15 @@ final class MVPExperienceTests: XCTestCase {
     }
 
     /// The markers the app looks for are the ones the engine writes.
+    ///
+    /// 15 Aralık 2026: no shipped blueprint has an uneasy page any more (the
+    /// 5-6 threshold stories were rewritten calm), so the engine's safety
+    /// sentence is reached through a setting that carries a topic: the night
+    /// garden's darkness, which `.mostProtective` avoids.
     func testTheSafetyMarkersMatchTheEngine() throws {
         let catalog = try ContentCatalogLoader().load().catalog
-        let calm = OfflineStoryIntent(childName: "Ada", seed: "s", mode: .adventure,
+        let calm = OfflineStoryIntent(childName: "Ada", settingID: ContentID("setting_night_garden_001"),
+                                      seed: "s", mode: .adventure,
                                       ageBand: AgeBand(lowerBound: 5, upperBound: 6), safety: .mostProtective)
         let reasons = BlueprintSelector().admissible(catalog: catalog, intent: calm).rejections
         XCTAssertTrue(reasons.contains { line in StoryFailureReason.safetyMarkers.contains(where: line.contains) },

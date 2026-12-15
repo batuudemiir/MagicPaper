@@ -204,7 +204,8 @@
       "hasPossessiveEnding": false,
       "habitat": [
         "garden",
-        "forest"
+        "forest",
+        "bedroom"
       ]
     },
     {
@@ -226,7 +227,8 @@
       "hasPossessiveEnding": false,
       "habitat": [
         "garden",
-        "forest"
+        "forest",
+        "bedroom"
       ]
     },
     {
@@ -544,6 +546,102 @@
       "hasPossessiveEnding": false,
       "habitat": [
         "oldstone"
+      ]
+    },
+    {
+      "id": "setting_star_ceiling_room_001",
+      "name": "Yıldız Tavanlı Oda",
+      "description": "Tavanına parlayan küçük yıldızlar yapıştırılmış, penceresi sokağa bakan bir çocuk odası. Uyku öncesi masalların başladığı ve bittiği yer.",
+      "tags": [
+        "home",
+        "bedroom",
+        "star_ceiling"
+      ],
+      "traits": [
+        "isRestingPlace"
+      ],
+      "compatibleThemes": [
+        "calm",
+        "kindness"
+      ],
+      "isProperNoun": true,
+      "hasPossessiveEnding": false,
+      "habitat": [
+        "garden",
+        "forest",
+        "bedroom"
+      ]
+    },
+    {
+      "id": "setting_attic_room_001",
+      "name": "Çatı Katındaki Oda",
+      "description": "Eğik tavanlı, yuvarlak penceresi ağaçlara bakan küçük bir çatı odası. Uyku öncesi masalların başladığı ve bittiği yer.",
+      "tags": [
+        "home",
+        "bedroom",
+        "attic"
+      ],
+      "traits": [
+        "isRestingPlace"
+      ],
+      "compatibleThemes": [
+        "calm",
+        "kindness"
+      ],
+      "isProperNoun": true,
+      "hasPossessiveEnding": false,
+      "habitat": [
+        "garden",
+        "forest",
+        "bedroom"
+      ]
+    },
+    {
+      "id": "setting_bunk_room_001",
+      "name": "Ranzalı Oda",
+      "description": "İki katlı ranzası, kalın perdeleri ve geniş bir penceresi olan bir çocuk odası. Uyku öncesi masalların başladığı ve bittiği yer.",
+      "tags": [
+        "home",
+        "bedroom",
+        "bunk"
+      ],
+      "traits": [
+        "isRestingPlace"
+      ],
+      "compatibleThemes": [
+        "calm",
+        "kindness"
+      ],
+      "isProperNoun": true,
+      "hasPossessiveEnding": false,
+      "habitat": [
+        "garden",
+        "forest",
+        "bedroom"
+      ]
+    },
+    {
+      "id": "setting_yellow_lamp_room_001",
+      "name": "Sarı Lambalı Oda",
+      "description": "Başucunda sarı ışıklı küçük bir lamba, pencerenin önünde bir minder olan sıcacık bir oda. Uyku öncesi masalların başladığı ve bittiği yer.",
+      "tags": [
+        "home",
+        "bedroom",
+        "yellow_lamp"
+      ],
+      "traits": [
+        "isRestingPlace"
+      ],
+      "compatibleThemes": [
+        "calm",
+        "kindness"
+      ],
+      "isProperNoun": true,
+      "hasPossessiveEnding": false,
+      "habitat": [
+        "garden",
+        "forest",
+        "bedroom"
       ]
     }
   ],
@@ -1799,6 +1897,156 @@
       "interests": [
         "history"
       ]
+    },
+    {
+      "id": "object_bedtime_hiccup_001",
+      "name": "minik bir hıçkırık",
+      "titleName": "Minik Hıçkırık",
+      "keepsakeName": "hıçkırık",
+      "keepsakeHasPossessiveEnding": false,
+      "description": "Uyumak isteyen ama hıçkırığı bir türlü geçmeyen birinden gelen küçük, düzenli bir ses.",
+      "compatibleThemes": [
+        "calm",
+        "kindness"
+      ],
+      "tags": [
+        "sound",
+        "hiccup"
+      ],
+      "traits": [
+        "impliesNeed",
+        "isAudible"
+      ],
+      "isProperNoun": false,
+      "hasPossessiveEnding": false,
+      "habitat": [
+        "bedroom"
+      ]
+    },
+    {
+      "id": "object_bedtime_yawn_001",
+      "name": "küçük bir esneme sesi",
+      "titleName": "Küçük Esneme Sesi",
+      "keepsakeName": "esneme sesi",
+      "keepsakeHasPossessiveEnding": true,
+      "description": "Uykusu gelmiş ama yerini bulamamış birinin uzun, yumuşak esnemesi.",
+      "compatibleThemes": [
+        "calm",
+        "kindness"
+      ],
+      "tags": [
+        "sound",
+        "yawn"
+      ],
+      "traits": [
+        "impliesNeed",
+        "isAudible"
+      ],
+      "isProperNoun": false,
+      "hasPossessiveEnding": true,
+      "habitat": [
+        "bedroom"
+      ]
+    },
+    {
+      "id": "object_bedtime_sigh_001",
+      "name": "uykulu bir iç çekiş",
+      "titleName": "Uykulu İç Çekiş",
+      "keepsakeName": "iç çekiş",
+      "keepsakeHasPossessiveEnding": false,
+      "description": "Yorgun ama dinlenemeyen birinin arada bir duyulan iç çekişi.",
+      "compatibleThemes": [
+        "calm",
+        "kindness"
+      ],
+      "tags": [
+        "sound",
+        "sigh"
+      ],
+      "traits": [
+        "impliesNeed",
+        "isAudible"
+      ],
+      "isProperNoun": false,
+      "hasPossessiveEnding": false,
+      "habitat": [
+        "bedroom"
+      ]
+    },
+    {
+      "id": "object_bedtime_murmur_001",
+      "name": "yumuşak bir mırıltı",
+      "titleName": "Yumuşak Mırıltı",
+      "keepsakeName": "mırıltı",
+      "keepsakeHasPossessiveEnding": false,
+      "description": "Kendi kendine bir şeyler söyleyip duran uykulu birinin mırıltısı.",
+      "compatibleThemes": [
+        "calm",
+        "kindness"
+      ],
+      "tags": [
+        "sound",
+        "murmur"
+      ],
+      "traits": [
+        "impliesNeed",
+        "isAudible"
+      ],
+      "isProperNoun": false,
+      "hasPossessiveEnding": false,
+      "habitat": [
+        "bedroom"
+      ]
+    },
+    {
+      "id": "object_bedtime_tap_001",
+      "name": "usul bir tıkırtı",
+      "titleName": "Usul Tıkırtı",
+      "keepsakeName": "tıkırtı",
+      "keepsakeHasPossessiveEnding": false,
+      "description": "Pencerenin camına arada bir dokunan, içeri seslenmek isteyen birinin kibar tıkırtısı.",
+      "compatibleThemes": [
+        "calm",
+        "kindness"
+      ],
+      "tags": [
+        "sound",
+        "tap"
+      ],
+      "traits": [
+        "impliesNeed",
+        "isAudible"
+      ],
+      "isProperNoun": false,
+      "hasPossessiveEnding": false,
+      "habitat": [
+        "bedroom"
+      ]
+    },
+    {
+      "id": "object_bedtime_whimper_001",
+      "name": "ince bir mızıldanma",
+      "titleName": "İnce Mızıldanma",
+      "keepsakeName": "mızıldanma",
+      "keepsakeHasPossessiveEnding": false,
+      "description": "Uykusu gelmiş, biraz da huysuzlanmış küçük birinin ince mızıldanması.",
+      "compatibleThemes": [
+        "calm",
+        "kindness"
+      ],
+      "tags": [
+        "sound",
+        "whimper"
+      ],
+      "traits": [
+        "impliesNeed",
+        "isAudible"
+      ],
+      "isProperNoun": false,
+      "hasPossessiveEnding": false,
+      "habitat": [
+        "bedroom"
+      ]
     }
   ],
   "blueprints": [
@@ -2136,7 +2384,7 @@
       "ageRange": "5-6",
       "pageCount": 8,
       "premise": "Önce küçük bir hâli, sonra tamamı: çocuk eşiği kendi geçer.",
-      "editorialGuidance": "Arkadaş AYNI engele tabi olmalı - uçarak, yüzerek veya taşıyarak geçebilen bir arkadaş, yardım etmeyi reddediyor gibi okunur. Eşik ürkütücü olabilir, tehlikeli asla.",
+      "editorialGuidance": "Arkadaş AYNI engele tabi olmalı - uçarak, yüzerek veya taşıyarak geçebilen bir arkadaş, yardım etmeyi reddediyor gibi okunur. Eşik yeni ve bilinmez olabilir; ürkütücü ya da tehlikeli asla. Sakin sürüm (9 Aralık 2026): çocuk korktuğu için değil, emin olmak istediği için durur.",
       "requires": {
         "setting": {
           "allOf": [
@@ -2202,13 +2450,13 @@
           "pageNumber": 3,
           "role": "companion",
           "beat": "meet_companion",
-          "emotion": "hesitation"
+          "emotion": "curiosity"
         },
         {
           "pageNumber": 4,
           "role": "problem",
           "beat": "hesitate",
-          "emotion": "unease"
+          "emotion": "patience"
         },
         {
           "pageNumber": 5,
@@ -2304,14 +2552,14 @@
           "pageNumber": 2,
           "role": "discovery",
           "beat": "examine",
-          "emotion": "unease"
+          "emotion": "curiosity"
         },
         {
           "pageNumber": 3,
           "role": "companion",
           "beat": "meet_companion",
           "supportingBeat": "companion_offers",
-          "emotion": "hesitation"
+          "emotion": "warmth"
         },
         {
           "pageNumber": 4,
@@ -3403,7 +3651,8 @@
         "{{companion.name}}'ın Ninnisi",
         "{{setting.name}}'nda Sessizlik",
         "Uykulu {{companion.name}}",
-        "{{child.name}} ile {{companion.name}}"
+        "{{child.name}} ile {{companion.name}}",
+        "Pencerede {{discovery.title}}"
       ],
       "pages": [
         {
@@ -3501,7 +3750,8 @@
         "{{companion.name}}'ın Ninnisi",
         "Uykulu {{companion.name}}",
         "{{setting.name}}'nda Sessizlik",
-        "{{child.name}} ile {{companion.name}}"
+        "{{child.name}} ile {{companion.name}}",
+        "Pencerede {{discovery.title}}"
       ],
       "pages": [
         {
@@ -3588,7 +3838,9 @@
         "Pencereden Gelen Ses",
         "{{companion.name}} ile Ay Işığı",
         "Gece Yürüyüşü",
-        "{{child.name}} ile {{companion.name}}"
+        "{{child.name}} ile {{companion.name}}",
+        "Pencerede {{discovery.title}}",
+        "{{discovery.title}} ve {{companion.name}}"
       ],
       "pages": [
         {
@@ -3686,7 +3938,9 @@
         "{{companion.name}}'ın Uyku Yeri",
         "Herkesin Bir Yuvası Var",
         "{{companion.name}}'a İyi Geceler",
-        "{{child.name}} ile {{companion.name}}"
+        "{{child.name}} ile {{companion.name}}",
+        "Pencerede {{discovery.title}}",
+        "{{discovery.title}} ve {{companion.name}}"
       ],
       "pages": [
         {
@@ -3783,7 +4037,9 @@
         "{{companion.name}}'ın Minik Yeri",
         "{{companion.name}}'a İyi Geceler",
         "Herkesin Bir Yuvası Var",
-        "{{child.name}} ile {{companion.name}}"
+        "{{child.name}} ile {{companion.name}}",
+        "Pencerede {{discovery.title}}",
+        "{{companion.name}} ve {{discovery.title}}"
       ],
       "pages": [
         {
@@ -4686,7 +4942,8 @@
         "{{companion.name}} İçin Bir Ninni",
         "{{setting.name}}'nda Bir Gece",
         "Uykusu Kaçan {{companion.name}}",
-        "{{child.name}} Nöbette"
+        "{{child.name}} Nöbette",
+        "Pencerede {{discovery.title}}"
       ],
       "pages": [
         {
@@ -4784,7 +5041,8 @@
         "Herkesin Bir Yuvası Var",
         "{{companion.name}}'a İyi Geceler",
         "Pencere Kenarındaki Yuva",
-        "{{child.name}} ile {{companion.name}}"
+        "{{child.name}} ile {{companion.name}}",
+        "Pencerede {{discovery.title}}"
       ],
       "pages": [
         {
@@ -4882,7 +5140,8 @@
         "{{companion.name}} İçin Bir Ninni",
         "{{setting.name}}'nda Bir Gece",
         "Uykusu Kaçan {{companion.name}}",
-        "{{child.name}} Nöbette"
+        "{{child.name}} Nöbette",
+        "Pencerede {{discovery.title}}"
       ],
       "pages": [
         {
@@ -4992,7 +5251,8 @@
         "Herkesin Bir Yuvası Var",
         "{{companion.name}}'a İyi Geceler",
         "Pencere Kenarındaki Yuva",
-        "{{child.name}} ile {{companion.name}}"
+        "{{child.name}} ile {{companion.name}}",
+        "Pencerede {{discovery.title}}"
       ],
       "pages": [
         {
@@ -7332,7 +7592,8 @@
         "Tik Tak, Fış Fış",
         "{{companion.name}} Dinliyor",
         "{{setting.name}}'nda Sesler",
-        "{{child.name}} ile Sesler"
+        "{{child.name}} ile Sesler",
+        "Pencerede {{discovery.title}}"
       ],
       "pages": [
         {
@@ -7421,7 +7682,8 @@
         "Bir, İki, Uyku",
         "{{companion.name}} ile Bugün",
         "Güzel Bir Gündü",
-        "{{child.name}} Günü Sayıyor"
+        "{{child.name}} Günü Sayıyor",
+        "Pencerede {{discovery.title}}"
       ],
       "pages": [
         {
@@ -7510,7 +7772,9 @@
         "Ay Işığında Şekiller",
         "Penceredeki Ay",
         "{{companion.name}} Ay Işığında",
-        "Ayın Aydınlattığı Oda"
+        "Ayın Aydınlattığı Oda",
+        "Pencerede {{discovery.title}}",
+        "Gece Duyulan {{discovery.title}}"
       ],
       "pages": [
         {
@@ -7599,7 +7863,8 @@
         "Tik Tak, Fış Fış",
         "{{companion.name}} ile Dinlemek",
         "{{setting.name}}'nda Sesler",
-        "{{child.name}} Kulak Veriyor"
+        "{{child.name}} Kulak Veriyor",
+        "Pencerede {{discovery.title}}"
       ],
       "pages": [
         {
@@ -7698,7 +7963,8 @@
         "Sesleri Tanımak",
         "{{companion.name}} ile Dinlemek",
         "{{setting.name}}'nda Gece Sesleri",
-        "{{child.name}} Kulak Veriyor"
+        "{{child.name}} Kulak Veriyor",
+        "Pencerede {{discovery.title}}"
       ],
       "pages": [
         {
@@ -7797,7 +8063,8 @@
         "Sondan Başa Bir Gün",
         "{{companion.name}} ile Üç Güzel Şey",
         "{{setting.name}}'nda Gün Biterken",
-        "{{child.name}} Günü Sayıyor"
+        "{{child.name}} Günü Sayıyor",
+        "Pencerede {{discovery.title}}"
       ],
       "pages": [
         {
@@ -7896,7 +8163,8 @@
         "Pencerede Bir Söz",
         "{{companion.name}} Uyurken",
         "{{setting.name}}'nda Ay Işığı",
-        "{{child.name}} ve Ay"
+        "{{child.name}} ve Ay",
+        "Pencerede {{discovery.title}}"
       ],
       "pages": [
         {
@@ -8006,7 +8274,8 @@
         "Sondan Başa Bir Gün",
         "{{companion.name}} ile Bir Gece",
         "{{setting.name}}'nda Gün Biterken",
-        "{{child.name}} Günü Sayıyor"
+        "{{child.name}} Günü Sayıyor",
+        "Pencerede {{discovery.title}}"
       ],
       "pages": [
         {
@@ -10346,6 +10615,754 @@
           "supportingBeat": "self_recognize"
         }
       ]
+    },
+    {
+      "id": "bp_bedtime_countingday_001",
+      "schemaVersion": 2,
+      "version": "1.0.0",
+      "family": "charge",
+      "arc": "bedtime",
+      "editorialName": "countingTheDay",
+      "genre": "bedtime",
+      "theme": "kindness",
+      "ageRange": "5-6",
+      "pageCount": 8,
+      "premise": "Yatmadan önce günü geri sayarlar: küçük biri kendi gününü anlatır, çocuk da kendininkini; sayıldıkça gün yavaşlar ve uyku gelir.",
+      "editorialGuidance": "Faz 1 (9 Aralık 2026): uyku olay örgüsü 5-6'ya taşındı, 7-8'deki countingTheDay'in kardeşi. Taslak, Batuhan okuyacak. Mekanizma imza sayfasında (`companion_offers`): gün sırayla, sakin bir liste gibi sayılır (bir, iki, üç; sondan başa). Liste uzamaz.",
+      "requires": {
+        "setting": {
+          "allOf": [
+            "isRestingPlace"
+          ]
+        },
+        "casting": [
+          "needsCare"
+        ],
+        "discovery": {
+          "allOf": [
+            "isAudible",
+            "impliesNeed"
+          ]
+        }
+      },
+      "forbids": {
+        "companion": [
+          "canCarry"
+        ],
+        "setting": [
+          "isHazardous"
+        ],
+        "nature": [
+          "person"
+        ]
+      },
+      "titlePatterns": [
+        "Günü Sayalım",
+        "Üç Güzel Şey",
+        "{{companion.name}} ile Bugün",
+        "{{setting.name}}'nda Gün Biterken",
+        "{{child.name}} Günü Sayıyor",
+        "Pencerede {{discovery.title}}"
+      ],
+      "pages": [
+        {
+          "pageNumber": 1,
+          "role": "hook",
+          "beat": "establish_ordinary",
+          "emotion": "ease"
+        },
+        {
+          "pageNumber": 2,
+          "role": "discovery",
+          "beat": "notice_anomaly",
+          "emotion": "curiosity"
+        },
+        {
+          "pageNumber": 3,
+          "role": "companion",
+          "beat": "meet_companion",
+          "emotion": "tenderness"
+        },
+        {
+          "pageNumber": 4,
+          "role": "problem",
+          "beat": "take_charge",
+          "emotion": "duty"
+        },
+        {
+          "pageNumber": 5,
+          "role": "attempt",
+          "beat": "companion_offers",
+          "emotion": "tenderness"
+        },
+        {
+          "pageNumber": 6,
+          "role": "challenge",
+          "beat": "tend",
+          "emotion": "calm",
+          "supportingBeat": "patient_wait"
+        },
+        {
+          "pageNumber": 7,
+          "role": "resolution",
+          "beat": "restore",
+          "emotion": "relief"
+        },
+        {
+          "pageNumber": 8,
+          "role": "emotional_ending",
+          "beat": "warm_close",
+          "emotion": "calm"
+        }
+      ]
+    },
+    {
+      "id": "bp_bedtime_moontalk_age7_001",
+      "schemaVersion": 2,
+      "version": "1.0.0",
+      "family": "charge",
+      "arc": "bedtime",
+      "editorialName": "moonTalk (7-8)",
+      "genre": "bedtime",
+      "theme": "kindness",
+      "ageRange": "7-8",
+      "pageCount": 8,
+      "premise": "Küçük biri uykuya dalarken çocuk pencereye gider ve aya, kimseye söylemediği küçük şeyleri içinden anlatır; sonra yatağına döner ve uyur.",
+      "editorialGuidance": "Faz 1 (9 Aralık 2026): 9-10'daki moonTalk'un 7-8 kardeşi. Taslak, Batuhan okuyacak. Mekanizma sayfa 6'da (`approach`, yanında `patient_wait`): ev sessizleşince pencereye gitmek, aya içinden konuşmak; toparlanma sayfa 7'de. Ay cevap vermez; yalnızca orada. Çocuk yataktan uzağa gitmez.",
+      "requires": {
+        "setting": {
+          "allOf": [
+            "isRestingPlace"
+          ]
+        },
+        "casting": [
+          "needsCare"
+        ],
+        "discovery": {
+          "allOf": [
+            "isAudible",
+            "impliesNeed"
+          ]
+        }
+      },
+      "forbids": {
+        "companion": [
+          "canCarry"
+        ],
+        "setting": [
+          "isHazardous"
+        ],
+        "nature": [
+          "person"
+        ]
+      },
+      "titlePatterns": [
+        "Aya İyi Geceler",
+        "Penceredeki Ay",
+        "{{companion.name}} Uyurken",
+        "{{setting.name}}'nda Ay Işığı",
+        "{{child.name}} ve Ay",
+        "Pencerede {{discovery.title}}"
+      ],
+      "pages": [
+        {
+          "pageNumber": 1,
+          "role": "hook",
+          "beat": "establish_ordinary",
+          "emotion": "ease"
+        },
+        {
+          "pageNumber": 2,
+          "role": "discovery",
+          "beat": "notice_anomaly",
+          "emotion": "curiosity"
+        },
+        {
+          "pageNumber": 3,
+          "role": "companion",
+          "beat": "meet_companion",
+          "emotion": "tenderness"
+        },
+        {
+          "pageNumber": 4,
+          "role": "problem",
+          "beat": "take_charge",
+          "emotion": "duty"
+        },
+        {
+          "pageNumber": 5,
+          "role": "attempt",
+          "beat": "tend",
+          "emotion": "surprise"
+        },
+        {
+          "pageNumber": 6,
+          "role": "challenge",
+          "beat": "approach",
+          "emotion": "calm",
+          "supportingBeat": "patient_wait"
+        },
+        {
+          "pageNumber": 7,
+          "role": "resolution",
+          "beat": "restore",
+          "emotion": "relief"
+        },
+        {
+          "pageNumber": 8,
+          "role": "emotional_ending",
+          "beat": "warm_close",
+          "emotion": "calm"
+        }
+      ]
+    },
+    {
+      "id": "bp_appeal_speakingup_age9_001",
+      "schemaVersion": 2,
+      "version": "1.0.0",
+      "family": "appeal",
+      "editorialName": "III-2 - advocacy (9-10)",
+      "genre": "gentle_adventure",
+      "theme": "helping_others",
+      "ageRange": "9-10",
+      "pageCount": 10,
+      "premise": "Söyleyemeyen biri adına konuşmak: çocuk gördüğünden çıkardığını sakin ve net anlatır.",
+      "editorialGuidance": "9 Aralık 2026: 9-10'un kendi örgüsü (7-8'de yok). Taslak, Batuhan okuyacak. Arkadaş ihtiyacını dile getirmez; çocuk izleyerek çıkarır (sayfa 3 inceleme, sayfa 7 ilk deneme), sayfa 8'de onun adına konuşur. Dinleyenler azarlanmaz, kimse çocuğu övmez.",
+      "requires": {
+        "setting": {
+          "anyOf": [
+            [
+              "isTended",
+              "isOpen"
+            ]
+          ]
+        },
+        "casting": [
+          "needsCare"
+        ],
+        "companion": {
+          "allOf": [
+            "isSmall"
+          ]
+        }
+      },
+      "forbids": {
+        "companion": [
+          "canCarry"
+        ],
+        "nature": [
+          "person"
+        ],
+        "setting": [
+          "isHazardous"
+        ]
+      },
+      "titlePatterns": [
+        "{{companion.name}} Adına",
+        "{{setting.name}}'nda Kim Konuşacak?",
+        "Söyleyemeyenin Sesi",
+        "{{child.name}} Söz Aldı",
+        "Küçük Bir Ses"
+      ],
+      "pages": [
+        {
+          "pageNumber": 1,
+          "role": "hook",
+          "beat": "notice_anomaly",
+          "emotion": "ease"
+        },
+        {
+          "pageNumber": 2,
+          "role": "discovery",
+          "beat": "approach",
+          "emotion": "curiosity"
+        },
+        {
+          "pageNumber": 3,
+          "role": "discovery",
+          "beat": "examine",
+          "emotion": "wonder"
+        },
+        {
+          "pageNumber": 4,
+          "role": "companion",
+          "beat": "meet_companion",
+          "emotion": "sympathy"
+        },
+        {
+          "pageNumber": 5,
+          "role": "problem",
+          "beat": "take_charge",
+          "emotion": "determination"
+        },
+        {
+          "pageNumber": 6,
+          "role": "problem",
+          "beat": "obstacle_raises",
+          "emotion": "concern"
+        },
+        {
+          "pageNumber": 7,
+          "role": "attempt",
+          "beat": "first_attempt",
+          "emotion": "determination"
+        },
+        {
+          "pageNumber": 8,
+          "role": "challenge",
+          "beat": "speak_for",
+          "emotion": "effort"
+        },
+        {
+          "pageNumber": 9,
+          "role": "resolution",
+          "beat": "restore",
+          "emotion": "relief"
+        },
+        {
+          "pageNumber": 10,
+          "role": "emotional_ending",
+          "beat": "warm_close",
+          "emotion": "pride",
+          "supportingBeat": "carry_forward"
+        }
+      ]
+    },
+    {
+      "id": "bp_appeal_sharing_age9_001",
+      "schemaVersion": 2,
+      "version": "1.0.0",
+      "family": "appeal",
+      "editorialName": "III-3 - givingSomethingUp (9-10)",
+      "genre": "gentle_adventure",
+      "theme": "kindness",
+      "ageRange": "9-10",
+      "pageCount": 10,
+      "premise": "Çocuk kendine ait bir şeyi tartar ve gönüllü vererek çözer.",
+      "editorialGuidance": "9 Aralık 2026: 9-10'un kendi örgüsü (7-8'de yok). Taslak, Batuhan okuyacak. Vazgeçilen şey yerine konabilir ve gönüllü verilir; sayfa 8'de çocuk tartar, karar verir. Zorlanmış fedakârlık yok, yetişkin yoksunluğu övmez.",
+      "requires": {
+        "setting": {
+          "anyOf": [
+            [
+              "isTended",
+              "canConceal"
+            ]
+          ]
+        },
+        "casting": [
+          "needsCare"
+        ],
+        "companion": {
+          "allOf": [
+            "isSmall"
+          ]
+        },
+        "discovery": {
+          "allOf": [
+            "impliesNeed"
+          ]
+        }
+      },
+      "forbids": {
+        "companion": [
+          "canCarry"
+        ],
+        "nature": [
+          "person"
+        ],
+        "setting": [
+          "isHazardous"
+        ]
+      },
+      "titlePatterns": [
+        "{{companion.name}} ile Paylaşınca",
+        "Avuçta Ne Var?",
+        "{{setting.name}}'nda Bir Hediye",
+        "Vermenin Hafifliği",
+        "{{child.name}}'in Kararı"
+      ],
+      "pages": [
+        {
+          "pageNumber": 1,
+          "role": "hook",
+          "beat": "notice_anomaly",
+          "emotion": "ease"
+        },
+        {
+          "pageNumber": 2,
+          "role": "discovery",
+          "beat": "approach",
+          "emotion": "curiosity"
+        },
+        {
+          "pageNumber": 3,
+          "role": "discovery",
+          "beat": "examine",
+          "emotion": "wonder"
+        },
+        {
+          "pageNumber": 4,
+          "role": "companion",
+          "beat": "meet_companion",
+          "emotion": "sympathy",
+          "supportingBeat": "receive_appeal"
+        },
+        {
+          "pageNumber": 5,
+          "role": "problem",
+          "beat": "commit",
+          "emotion": "determination"
+        },
+        {
+          "pageNumber": 6,
+          "role": "problem",
+          "beat": "obstacle_raises",
+          "emotion": "concern"
+        },
+        {
+          "pageNumber": 7,
+          "role": "attempt",
+          "beat": "tend",
+          "emotion": "tenderness"
+        },
+        {
+          "pageNumber": 8,
+          "role": "challenge",
+          "beat": "give_up_something",
+          "emotion": "effort"
+        },
+        {
+          "pageNumber": 9,
+          "role": "resolution",
+          "beat": "restore",
+          "emotion": "relief"
+        },
+        {
+          "pageNumber": 10,
+          "role": "emotional_ending",
+          "beat": "warm_close",
+          "emotion": "pride",
+          "supportingBeat": "self_recognize"
+        }
+      ]
+    },
+    {
+      "id": "bp_misreading_twosides_age9_001",
+      "schemaVersion": 2,
+      "version": "1.0.0",
+      "family": "misreading",
+      "editorialName": "V-2 - perspectiveShift (9-10)",
+      "genre": "gentle_adventure",
+      "theme": "friendship",
+      "ageRange": "9-10",
+      "pageCount": 10,
+      "premise": "İkisi de gerçeğin yarısını tutuyor; yer değiştirince bütünü görürler.",
+      "editorialGuidance": "9 Aralık 2026: 9-10'un kendi örgüsü (7-8'de yok). Taslak, Batuhan okuyacak. Kimse suçlu değil, kimse düzeltilmiyor. Çocuğun inancı sayfa 2'de kurulur, sayfa 5'te tutmaz; sayfa 8'de iki bakış birleşir, sayfa 9 çözer (`succeed`, 9-10 V-1 gibi). Yol arkadaşı cevabı vermez, bakış açısını verir.",
+      "requires": {
+        "setting": {
+          "anyOf": [
+            [
+              "isOpen",
+              "isTended"
+            ]
+          ]
+        },
+        "casting": [
+          "needsCare",
+          "hesitant"
+        ],
+        "discovery": {
+          "allOf": [
+            "impliesPresence",
+            "impliesNeed"
+          ]
+        }
+      },
+      "forbids": {
+        "companion": [
+          "isLiteralMinded"
+        ],
+        "nature": [
+          "person"
+        ],
+        "setting": [
+          "isHazardous"
+        ]
+      },
+      "titlePatterns": [
+        "{{discovery.title}}'e İki Bakış",
+        "{{companion.name}} Ne Görüyor?",
+        "Yer Değiştirince",
+        "{{setting.name}}'nda İki Hikâye",
+        "Yarım Yarım Bir Gerçek"
+      ],
+      "pages": [
+        {
+          "pageNumber": 1,
+          "role": "hook",
+          "beat": "notice_anomaly",
+          "emotion": "curiosity"
+        },
+        {
+          "pageNumber": 2,
+          "role": "discovery",
+          "beat": "approach",
+          "emotion": "certainty",
+          "supportingBeat": "form_belief"
+        },
+        {
+          "pageNumber": 3,
+          "role": "discovery",
+          "beat": "examine",
+          "emotion": "wonder"
+        },
+        {
+          "pageNumber": 4,
+          "role": "companion",
+          "beat": "meet_companion",
+          "emotion": "surprise",
+          "supportingBeat": "receive_appeal"
+        },
+        {
+          "pageNumber": 5,
+          "role": "problem",
+          "beat": "belief_fails",
+          "emotion": "concern",
+          "supportingBeat": "commit"
+        },
+        {
+          "pageNumber": 6,
+          "role": "attempt",
+          "beat": "first_attempt",
+          "emotion": "doubt"
+        },
+        {
+          "pageNumber": 7,
+          "role": "challenge",
+          "beat": "obstacle_raises",
+          "emotion": "puzzlement"
+        },
+        {
+          "pageNumber": 8,
+          "role": "challenge",
+          "beat": "exchange_views",
+          "emotion": "insight"
+        },
+        {
+          "pageNumber": 9,
+          "role": "resolution",
+          "beat": "succeed",
+          "emotion": "relief"
+        },
+        {
+          "pageNumber": 10,
+          "role": "emotional_ending",
+          "beat": "warm_close",
+          "emotion": "warmth",
+          "supportingBeat": "self_recognize"
+        }
+      ]
+    },
+    {
+      "id": "bp_bedtime_sharing_age3_001",
+      "schemaVersion": 2,
+      "version": "1.0.0",
+      "family": "charge",
+      "arc": "bedtime",
+      "editorialName": "sharingWarmth (3-4)",
+      "genre": "bedtime",
+      "theme": "kindness",
+      "ageRange": "3-4",
+      "pageCount": 6,
+      "premise": "Küçük dost serinde uyuyamıyor; çocuk kendi yumuşak bir şeyini gönüllü paylaşır.",
+      "editorialGuidance": "9 Aralık 2026, yeni uyku örgüsü. Taslak, Batuhan okuyacak. Mekanizma sayfa 4-5'te: serinlik (obstacle_raises) ve çocuğun kendi yastığını, battaniyesinin ucunu ya da mendilini paylaşması (give_up_something).",
+      "requires": {
+        "setting": {
+          "allOf": [
+            "isRestingPlace"
+          ]
+        },
+        "casting": [
+          "needsCare"
+        ],
+        "discovery": {
+          "allOf": [
+            "isAudible",
+            "impliesNeed"
+          ]
+        }
+      },
+      "forbids": {
+        "companion": [
+          "canCarry"
+        ],
+        "setting": [
+          "isHazardous"
+        ],
+        "nature": [
+          "person"
+        ]
+      },
+      "titlePatterns": [
+        "Bir Yastık İki Uyku",
+        "Yumuşak Bir Yer",
+        "{{companion.name}} Isınıyor",
+        "Paylaşılan Battaniye",
+        "{{child.name}} Yer Açtı",
+        "Pencerede {{discovery.title}}"
+      ],
+      "pages": [
+        {
+          "pageNumber": 1,
+          "role": "hook",
+          "beat": "establish_ordinary",
+          "emotion": "ease"
+        },
+        {
+          "pageNumber": 2,
+          "role": "discovery",
+          "beat": "notice_anomaly",
+          "emotion": "tenderness",
+          "supportingBeat": "meet_companion"
+        },
+        {
+          "pageNumber": 3,
+          "role": "problem",
+          "beat": "take_charge",
+          "emotion": "duty"
+        },
+        {
+          "pageNumber": 4,
+          "role": "attempt",
+          "beat": "tend",
+          "emotion": "tenderness",
+          "supportingBeat": "obstacle_raises"
+        },
+        {
+          "pageNumber": 5,
+          "role": "resolution",
+          "beat": "give_up_something",
+          "emotion": "calm",
+          "supportingBeat": "restore"
+        },
+        {
+          "pageNumber": 6,
+          "role": "emotional_ending",
+          "beat": "warm_close",
+          "emotion": "calm"
+        }
+      ]
+    },
+    {
+      "id": "bp_bedtime_sharing_age9_001",
+      "schemaVersion": 2,
+      "version": "1.0.0",
+      "family": "charge",
+      "arc": "bedtime",
+      "editorialName": "sharingWarmth (9-10)",
+      "genre": "bedtime",
+      "theme": "kindness",
+      "ageRange": "9-10",
+      "pageCount": 10,
+      "premise": "Küçük dost serinde uyuyamıyor; çocuk kendi yumuşak bir şeyini gönüllü paylaşır.",
+      "editorialGuidance": "9 Aralık 2026, yeni uyku örgüsü. Taslak, Batuhan okuyacak. Mekanizma sayfa 7-8'de: serinlik ya da rahat yer eksikliği (obstacle_raises), sonra çocuğun kendi yumuşak bir şeyini gönüllü paylaşması (give_up_something). Engel korku değil.",
+      "requires": {
+        "setting": {
+          "allOf": [
+            "isRestingPlace"
+          ]
+        },
+        "casting": [
+          "needsCare"
+        ],
+        "discovery": {
+          "allOf": [
+            "isAudible",
+            "impliesNeed"
+          ]
+        }
+      },
+      "forbids": {
+        "companion": [
+          "canCarry"
+        ],
+        "setting": [
+          "isHazardous"
+        ],
+        "nature": [
+          "person"
+        ]
+      },
+      "titlePatterns": [
+        "Paylaşılan Battaniye",
+        "Bu Gece Senin",
+        "{{companion.name}} İçin Bir Köşe",
+        "Yumuşak Bir Yer",
+        "{{child.name}} Yer Açtı",
+        "Pencerede {{discovery.title}}"
+      ],
+      "pages": [
+        {
+          "pageNumber": 1,
+          "role": "hook",
+          "beat": "establish_ordinary",
+          "emotion": "ease"
+        },
+        {
+          "pageNumber": 2,
+          "role": "discovery",
+          "beat": "notice_anomaly",
+          "emotion": "curiosity"
+        },
+        {
+          "pageNumber": 3,
+          "role": "discovery",
+          "beat": "examine",
+          "emotion": "curiosity"
+        },
+        {
+          "pageNumber": 4,
+          "role": "companion",
+          "beat": "meet_companion",
+          "emotion": "tenderness"
+        },
+        {
+          "pageNumber": 5,
+          "role": "problem",
+          "beat": "take_charge",
+          "emotion": "duty"
+        },
+        {
+          "pageNumber": 6,
+          "role": "attempt",
+          "beat": "tend",
+          "emotion": "surprise"
+        },
+        {
+          "pageNumber": 7,
+          "role": "challenge",
+          "beat": "obstacle_raises",
+          "emotion": "tenderness"
+        },
+        {
+          "pageNumber": 8,
+          "role": "challenge",
+          "beat": "give_up_something",
+          "emotion": "calm"
+        },
+        {
+          "pageNumber": 9,
+          "role": "resolution",
+          "beat": "restore",
+          "emotion": "relief"
+        },
+        {
+          "pageNumber": 10,
+          "role": "emotional_ending",
+          "beat": "warm_close",
+          "emotion": "calm"
+        }
+      ]
     }
   ],
   "templates": [
@@ -12063,6 +13080,9 @@
           }
         },
         "forbids": {
+          "discovery": [
+            "isAudible"
+          ],
           "companion": [
             "canCarry"
           ],
@@ -12257,6 +13277,9 @@
           }
         },
         "forbids": {
+          "discovery": [
+            "isAudible"
+          ],
           "companion": [
             "canCarry"
           ],
@@ -12762,6 +13785,9 @@
           }
         },
         "forbids": {
+          "discovery": [
+            "isAudible"
+          ],
           "companion": [
             "canCarry"
           ],
@@ -13161,6 +14187,9 @@
           }
         },
         "forbids": {
+          "discovery": [
+            "isAudible"
+          ],
           "companion": [
             "canCarry"
           ],
