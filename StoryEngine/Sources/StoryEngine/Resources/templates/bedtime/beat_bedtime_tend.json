@@ -131,6 +131,172 @@
       "afterBeat": [
         "examine"
       ]
+    },
+    {
+      "id": "bt_td_05",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} {{companion.name}}'a nefes oyunu öğretti: burnundan bir çiçek kokla, ağzından bir mum üfle. {{companion.name}} mumu öyle güçlü üfledi ki perde bile kıpırdadı. İkisi de kıkırdadı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "solo",
+      "move": "bt_td_05",
+      "settingTraits": [
+        "isRestingPlace"
+      ]
+    },
+    {
+      "id": "bt_td_06",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} parmağıyla camın buğusuna küçük bir ay çizdi. {{companion.name}} yanına minicik bir yıldız ekledi, ama yıldız biraz yamuk oldu. Bu yamuk yıldıza ikisi de çok güldü.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "solo",
+      "move": "bt_td_06",
+      "settingTraits": [
+        "isRestingPlace"
+      ]
+    },
+    {
+      "id": "bt_td_07",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} usulca bir uyku tekerlemesi söyledi. \"Yastık yumuşak, yorgan sıcak, gözler ağır, uyku yakın.\" {{companion.name}} tekerlemeyi tekrarlamak istedi ama yarısında esneyiverdi.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "solo",
+      "move": "bt_td_07",
+      "settingTraits": [
+        "isRestingPlace"
+      ]
+    },
+    {
+      "id": "bt_td_08",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} {{companion.name}}'ın başını tüy kadar hafif bir dokunuşla okşadı. {{companion.name}} önce şaşırdı, sonra gözlerini kırpıştırdı ve tatlı bir mırıltı çıkardı. Bu hiç beklenmedik bir teşekkürdü.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "solo",
+      "move": "bt_td_08",
+      "settingTraits": [
+        "isRestingPlace"
+      ]
+    },
+    {
+      "id": "bt5c_01",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} saydıkça yorganı biraz daha çekti, {{companion.name}}'ın yastığını da düzeltti.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "paired",
+      "move": "bt5c_01",
+      "afterBeat": [
+        "companion_offers"
+      ]
+    },
+    {
+      "id": "bt5c_02",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "Her güzel şeyi sayınca {{child.name}} derin bir nefes aldı. Sonra bir tane daha.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "paired",
+      "move": "bt5c_02",
+      "afterBeat": [
+        "companion_offers"
+      ]
+    },
+    {
+      "id": "bt5c_03",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} saydığı güzel şeyleri yastığın altına koyar gibi yaptı ve gülümsedi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "paired",
+      "move": "bt5c_03",
+      "afterBeat": [
+        "companion_offers"
+      ]
+    },
+    {
+      "id": "bt5c_04",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "Sayılan gün yorganın altında ısındı; {{child.name}} {{companion.name}}'ın üstünü usulca örttü.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "paired",
+      "move": "bt5c_04",
+      "afterBeat": [
+        "companion_offers"
+      ]
     }
   ]
 }

@@ -56,6 +56,54 @@
       "settingTraits": [
         "isRestingPlace"
       ]
+    },
+    {
+      "id": "bt3_lg_f1_01",
+      "text": "{{child.name}} ona ay ışığında küçük bir yer gösterdi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "paired",
+      "move": "bt3_lg_f1_01",
+      "settingTraits": [
+        "isRestingPlace"
+      ]
+    },
+    {
+      "id": "bt3_lg_f1_02",
+      "text": "\"Senin yerin pencere, benimki yatak,\" dedi {{child.name}}.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "paired",
+      "move": "bt3_lg_f1_02",
+      "settingTraits": [
+        "isRestingPlace"
+      ]
+    },
+    {
+      "id": "bt3_lg_f1_03",
+      "text": "{{child.name}} minik bir yastık koydu ve geri çekildi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "paired",
+      "move": "bt3_lg_f1_03",
+      "settingTraits": [
+        "isRestingPlace"
+      ]
+    },
+    {
+      "id": "bt3_lg_f1_04",
+      "text": "{{child.name}} ellerini usulca açtı. Dostu yerine kıvrıldı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "paired",
+      "move": "bt3_lg_f1_04",
+      "settingTraits": [
+        "isRestingPlace"
+      ]
     }
   ]
 }
