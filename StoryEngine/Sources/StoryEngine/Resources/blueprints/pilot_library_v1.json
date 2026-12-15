@@ -11876,7 +11876,7 @@
       "ageRange": "7-8",
       "pageCount": 8,
       "premise": "Uyuyamayan küçük birine çocuk, ay ışığının odada çizdiği şekilleri tek tek gösterir; şekiller sayıldıkça gözler ağırlaşır.",
-      "editorialGuidance": "15 Aralık 2026: moonShapes'in 7-8 kardeşi. Taslak, Batuhan okuyacak. Mekanizma sayfa 5'te (`approach`, yanında `patient_wait`): ay ışığının duvara, yere, yorgana çizdiği şekillere ad koymak (tabak, köprü, göl). Yalnız ışık; gölge oyunu yok.",
+      "editorialGuidance": "15 Aralık 2026: moonShapes'in 7-8 kardeşi. Taslak, Batuhan okuyacak. Mekanizma sayfa 6'da (`approach`, sayfa 5'teki `tend` + `patient_wait` sonrası): ay ışığının duvara, yere, yorgana çizdiği şekillere ad koymak (tabak, köprü, göl). Yalnız ışık; gölge oyunu yok.",
       "requires": {
         "setting": {
           "allOf": [
@@ -11940,14 +11940,14 @@
         {
           "pageNumber": 5,
           "role": "attempt",
-          "beat": "approach",
+          "beat": "tend",
           "emotion": "wonder",
           "supportingBeat": "patient_wait"
         },
         {
           "pageNumber": 6,
           "role": "challenge",
-          "beat": "tend",
+          "beat": "approach",
           "emotion": "surprise"
         },
         {

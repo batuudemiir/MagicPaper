@@ -190,7 +190,7 @@
         "companion.name"
       ],
       "afterBeat": [
-        "take_charge"
+        "patient_wait"
       ],
       "lengthClass": "solo",
       "move": "bms7_01",
@@ -214,7 +214,7 @@
         "companion.name"
       ],
       "afterBeat": [
-        "take_charge"
+        "patient_wait"
       ],
       "lengthClass": "solo",
       "move": "bms7_02",
@@ -238,7 +238,7 @@
         "companion.name"
       ],
       "afterBeat": [
-        "take_charge"
+        "patient_wait"
       ],
       "lengthClass": "solo",
       "move": "bms7_03",
@@ -262,7 +262,7 @@
         "companion.name"
       ],
       "afterBeat": [
-        "take_charge"
+        "patient_wait"
       ],
       "lengthClass": "solo",
       "move": "bms7_04",
@@ -286,7 +286,7 @@
         "companion.name"
       ],
       "afterBeat": [
-        "take_charge"
+        "patient_wait"
       ],
       "lengthClass": "solo",
       "move": "bms7_05",
@@ -310,7 +310,7 @@
         "companion.name"
       ],
       "afterBeat": [
-        "take_charge"
+        "patient_wait"
       ],
       "lengthClass": "solo",
       "move": "bms7_06",
