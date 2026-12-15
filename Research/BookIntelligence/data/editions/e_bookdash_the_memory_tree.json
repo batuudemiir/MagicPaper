@@ -1,0 +1,30 @@
+{
+  "edition_id": "e_bookdash_the_memory_tree",
+  "source_id": "s_bookdash_the_memory_tree",
+  "title": "The Memory Tree",
+  "language": "en",
+  "is_translation": false,
+  "format": "web",
+  "page_boundary_source": "publisher_layout",
+  "text_origin": "analyst_transcription",
+  "skipped_pages": [
+    {
+      "file_page": 1,
+      "reason": "cover"
+    }
+  ],
+  "publication_year": 2022,
+  "publication_year_basis": "book_dash_event",
+  "external_ids": {
+    "bookdash": "the-memory-tree",
+    "isbn": "978-1-928497-96-7"
+  },
+  "images": {
+    "adapter": "bookdash",
+    "directory": "images/e_bookdash_the_memory_tree"
+  },
+  "work_id": "w_memory_tree_goldridge",
+  "pages_count": 12,
+  "content_sha256": "a950e0d2aa51fd0ffe63addca6afc5094c3dc2d034399519abb39b1abf16d1fb",
+  "cache_file": "raw/e_bookdash_the_memory_tree.pages.txt"
+}

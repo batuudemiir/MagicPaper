@@ -10,7 +10,7 @@ Every entry names the engine field or content gate it would affect. The research
 ### c_bedtime_closes_circle
 
 - **Finding:** In 7 of 9 analysed books framed by bedtime or sleep, the last page returns to the opening place or image at low intensity (0-2 of 5) after a peak earlier in the book (Good Night, Monu; Bathtub Safari; Zuko and the crying tap; Goodnight, Tinku!; A House for Mouse; Clever Pig; Nana and I); Bohlale's adventure ends on a high payoff (4 of 5) and Kottavi Raja ends calm but in a different place, after a late second peak.
-- **Evidence:** 8 of 10 works (corpus), confidence **MEDIUM**, counterexamples: w_bohlales_adventure_ambrosano, w_kottavi_raja_and_his_sleepy_kingdom_sampathkumar
+- **Evidence:** 13 of 15 works (corpus), confidence **MEDIUM**, counterexamples: w_bohlales_adventure_ambrosano, w_kottavi_raja_and_his_sleepy_kingdom_sampathkumar
 - **Target:** `beat_sequences` · current: bedtime mode shares beat sequences with the other modes; m004 already keeps hooks out of its last third · suggested: For bedtime blueprints only: place the emotional peak no later than about two thirds through, and let the final page return to the opening setting (bed, room, window) at the lowest intensity of the story.
 - **Note:** Hypothesis from 4 books; bedtime-specific, does not apply to adventure or learning modes.
 
@@ -37,17 +37,17 @@ Every entry names the engine field or content gate it would affect. The research
 
 ### c_sentence_length
 
-- **Finding:** Mean sentence length is between 3 and 10 words in 44 of 47 analysed books with text (A Day Out, 2.4, and Egg, 2.3, fall below; Nana and I, 12.1, rhymed couplets joined by commas, falls above); the longest sentence stays at or under 14 words in 25 of 47 (the others reach 15-27, and 38 in the level-3 Kottavi Raja).
-- **Evidence:** 24 of 47 works (corpus), confidence **LOW**, counterexamples: w_ann_nem_oh_nee_finds_adventure_griffiths, w_bohlales_adventure_ambrosano, w_brave_bora_gicovi, w_foxy_joxy_plays_a_trick_esmail, w_ga_mohana_the_hill_of_wonders_itumeleng, w_good_night_monu_karthik, w_goodnight_tinku_nambiar, w_grumpy_cloud_ditlhareng, w_kottavi_raja_and_his_sleepy_kingdom_sampathkumar, w_get_down_rocky_besant, w_dudus_hat_mcgregor, w_going_places_reeves, w_i_can_do_it_mathe, w_banzis_busy_bees_zazela, w_dance_khuzwayo_dance_nyirongo, w_alexs_super_medicine_rex, w_egg_lawrence, w_auntie_bois_gift_tsatsi, w_very_busy_day_mukuka, w_amazing_daisy_herero, w_detective_jj_and_the_case_of_the_missing_necklace_minwalla, w_nikkas_truck_comes_home_kisana, w_nana_and_i_nilekani
+- **Finding:** Mean sentence length is between 3 and 10 words in 47 of 51 analysed books with text (A Day Out, 2.4, and Egg, 2.3, fall below; Nana and I, 12.1, rhymed couplets joined by commas, and the 2024 owl pourquoi tale, 10.05, fall above); the longest sentence stays at or under 14 words in 26 of 51 (the others reach 15-27, and 38 in the level-3 Kottavi Raja). Over-14 sentences are not tied to one page role: in 5-6 books the long pages fall on setup (14), peak beats (29), solution/ending (11) and other beats (6); in the three 7-8 books on 29 of 68 text pages, across all roles.
+- **Evidence:** 26 of 51 works (large corpus), confidence **LOW**, counterexamples: w_ann_nem_oh_nee_finds_adventure_griffiths, w_bohlales_adventure_ambrosano, w_brave_bora_gicovi, w_foxy_joxy_plays_a_trick_esmail, w_ga_mohana_the_hill_of_wonders_itumeleng, w_good_night_monu_karthik, w_goodnight_tinku_nambiar, w_grumpy_cloud_ditlhareng, w_kottavi_raja_and_his_sleepy_kingdom_sampathkumar, w_get_down_rocky_besant, w_dudus_hat_mcgregor, w_going_places_reeves, w_i_can_do_it_mathe, w_banzis_busy_bees_zazela, w_dance_khuzwayo_dance_nyirongo, w_alexs_super_medicine_rex, w_egg_lawrence, w_auntie_bois_gift_tsatsi, w_very_busy_day_mukuka, w_amazing_daisy_herero, w_detective_jj_and_the_case_of_the_missing_necklace_minwalla, w_nikkas_truck_comes_home_kisana, w_nana_and_i_nilekani, w_memory_tree_goldridge, w_why_the_owl_never_sleeps_mathe
 - **Target:** `validator.MAX_SENTENCE_WORDS` · current: 14 · suggested: No change suggested: the pilot sits around the current cap.
-- **Note:** —
+- **Note:** 2026-12-15: books do not cluster long sentences in climax/explanation/final pages; a role-gated ceiling has no support. The 7-8 evidence is still only Bohlale, Detective JJ and Kottavi Raja (29/68 pages over 14; 66/68 at or under 22).
 
 ## Accepted
 
 ### c_bedtime_quiet_last_page
 
 - **Finding:** In 7 of 8 analysed books framed by bedtime or sleep the last spread is quieter than the book's average (0-2 of 5); the exception, Nana and I, is quiet throughout (average 1.9) and its sleeping last page sits at the average (2), not below it. In non-bedtime books this holds for about half, and many end on a joyful payoff at or above the average. None of the analysed books has a celebration after the story: they close with a picture, a vignette or credits.
-- **Evidence:** 8 of 9 works (small sample), confidence **LOW**, counterexamples: w_nana_and_i_nilekani
+- **Evidence:** 13 of 14 works (corpus), confidence **MEDIUM**, counterexamples: w_nana_and_i_nilekani
 - **Target:** `reader.page_turn` · current: After the last page StoryReaderView stops narration and goes straight to StoryEndingLeaf: Ragi waving, 'Masal bitti!', reading counts and a 400 ms celebration, the same in every mode. · suggested: In bedtime mode only: let the last story page stand alone as a quiet moment (no auto-advance, narration ends softly), and make the ending leaf calm: no celebration animation and no reading counts on that screen; keep today's ending for adventure and learning.
 - **Note:** Bedtime-specific; 5 bedtime books from 2 publishers.
 

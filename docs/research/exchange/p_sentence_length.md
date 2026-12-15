@@ -1,8 +1,8 @@
 # p_sentence_length
 
-**Status:** decided · **Target:** `validator.MAX_SENTENCE_WORDS` · claim `c_sentence_length` (LOW, 24/47 works)
+**Status:** decided · **Target:** `validator.MAX_SENTENCE_WORDS` · claim `c_sentence_length` (LOW, 26/51 works)
 
-> Mean sentence length is between 3 and 10 words in 44 of 47 analysed books with text (A Day Out, 2.4, and Egg, 2.3, fall below; Nana and I, 12.1, rhymed couplets joined by commas, falls above); the longest sentence stays at or under 14 words in 25 of 47 (the others reach 15-27, and 38 in the level-3 Kottavi Raja).
+> Mean sentence length is between 3 and 10 words in 47 of 51 analysed books with text (A Day Out, 2.4, and Egg, 2.3, fall below; Nana and I, 12.1, rhymed couplets joined by commas, and the 2024 owl pourquoi tale, 10.05, fall above); the longest sentence stays at or under 14 words in 26 of 51 (the others reach 15-27, and 38 in the level-3 Kottavi Raja). Over-14 sentences are not tied to one page role: in 5-6 books the long pages fall on setup (14), peak beats (29), solution/ending (11) and other beats (6); in the three 7-8 books on 29 of 68 text pages, across all roles.
 
 - Current: 14
 - Suggested: No change suggested: the pilot sits around the current cap.

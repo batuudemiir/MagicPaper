@@ -1,0 +1,602 @@
+{
+  "work_id": "w_imagine_martins",
+  "analysis_version": "1",
+  "edition_id": "e_bookdash_imagine",
+  "page_boundary_source": "publisher_layout",
+  "text_stored": true,
+  "pages": [
+    {
+      "page": 1,
+      "spread": false,
+      "text": "",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 0,
+        "sentences": 0,
+        "mean_sentence_words": 0,
+        "longest_sentence": 0,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "SETUP",
+      "emotion": "anticipation",
+      "emotion_intensity": 2,
+      "characters": [
+        "older boy (yellow stripes)",
+        "younger brother",
+        "father"
+      ],
+      "location": "the family's living room",
+      "action": "the father hands the older boy a wrapped present; the younger brother already plays with a purple one-eyed alien toy",
+      "change": "A gift is given; a thought bubble shows what the boy hopes it is (a bike, a doll, a dog, a game console)",
+      "question_created": "What is in the box?",
+      "page_turn_mechanism": [
+        "anticipation",
+        "question"
+      ],
+      "page_turn_strength": 4,
+      "page_turn_note": "Wordless; real publisher layout.",
+      "illustration": {
+        "available": true,
+        "notes": [
+          "Whole page is picture: gift with a star tag, the wish bubble, the brother kneeling with the alien and torn star-print wrapping."
+        ],
+        "only_in_image": "the father hands the older boy a wrapped present; the younger brother already plays with a purple one-eyed alien toy. Whole page is picture: gift with a star tag, the wish bubble, the brother kneeling with the alien and torn star-print wrapping.",
+        "functions": [
+          "extends_text",
+          "reveal"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 2,
+      "spread": false,
+      "text": "",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 0,
+        "sentences": 0,
+        "mean_sentence_words": 0,
+        "longest_sentence": 0,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "PROBLEM",
+      "emotion": "frustration",
+      "emotion_intensity": 3,
+      "characters": [
+        "older boy (yellow stripes)",
+        "younger brother"
+      ],
+      "location": "the living room",
+      "action": "the present turns out to be a box of coloured pencils; the boy crosses his arms",
+      "change": "Disappointment: none of his wishes, only pencils",
+      "question_created": "What will he do with pencils he did not want?",
+      "page_turn_mechanism": [
+        "emotional_curiosity"
+      ],
+      "page_turn_strength": 3,
+      "page_turn_note": "Wordless; real publisher layout.",
+      "illustration": {
+        "available": true,
+        "notes": [
+          "The boy's sulky face fills the left; the brother and the alien peer from behind; the pencil box glows on the right."
+        ],
+        "only_in_image": "the present turns out to be a box of coloured pencils; the boy crosses his arms. The boy's sulky face fills the left; the brother and the alien peer from behind; the pencil box glows on the right.",
+        "functions": [
+          "expression",
+          "reveal"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 3,
+      "spread": false,
+      "text": "",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 0,
+        "sentences": 0,
+        "mean_sentence_words": 0,
+        "longest_sentence": 0,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "TURN",
+      "emotion": "curiosity",
+      "emotion_intensity": 2,
+      "characters": [
+        "older boy (yellow stripes)",
+        "younger brother",
+        "father"
+      ],
+      "location": "the living room",
+      "action": "the father offers him a pencil, then draws a door on a sheet of paper while both boys watch over the table edge",
+      "change": "The adult shows, without words, what a pencil can open: a door",
+      "question_created": "Where does the door go?",
+      "page_turn_mechanism": [
+        "question",
+        "anticipation"
+      ],
+      "page_turn_strength": 4,
+      "page_turn_note": "Wordless; real publisher layout.",
+      "illustration": {
+        "available": true,
+        "notes": [
+          "Two vignettes: the hesitant hand-over of a red pencil; the drawn door with a knob, the boy now half-smiling."
+        ],
+        "only_in_image": "the father offers him a pencil, then draws a door on a sheet of paper while both boys watch over the table edge. Two vignettes: the hesitant hand-over of a red pencil; the drawn door with a knob, the boy now half-smiling.",
+        "functions": [
+          "extends_text",
+          "motif"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 4,
+      "spread": false,
+      "text": "",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 0,
+        "sentences": 0,
+        "mean_sentence_words": 0,
+        "longest_sentence": 0,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "DISCOVERY",
+      "emotion": "wonder",
+      "emotion_intensity": 3,
+      "characters": [
+        "older boy (yellow stripes)"
+      ],
+      "location": "a drawn starry world beyond a door",
+      "action": "the boy steps through a real-looking door onto drawn stairs that lead down to a paper boat on drawn water",
+      "change": "The drawing becomes a place the boy enters; he now holds the pencil and is drawn in pencil-hatching himself",
+      "question_created": "What will he draw next?",
+      "page_turn_mechanism": [
+        "visual_surprise",
+        "anticipation"
+      ],
+      "page_turn_strength": 5,
+      "page_turn_note": "Wordless; real publisher layout.",
+      "illustration": {
+        "available": true,
+        "notes": [
+          "The room's white wall and plant sit on the left edge; a blue night spills out of the doorway; the boy is half shaded yellow like a pencil drawing."
+        ],
+        "only_in_image": "the boy steps through a real-looking door onto drawn stairs that lead down to a paper boat on drawn water. The room's white wall and plant sit on the left edge; a blue night spills out of the doorway; the boy is half shaded yellow like a pencil drawing.",
+        "functions": [
+          "reveal",
+          "scale",
+          "environment"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 5,
+      "spread": false,
+      "text": "",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 0,
+        "sentences": 0,
+        "mean_sentence_words": 0,
+        "longest_sentence": 0,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "DISCOVERY",
+      "emotion": "joy",
+      "emotion_intensity": 3,
+      "characters": [
+        "older boy (yellow stripes)",
+        "alien outline"
+      ],
+      "location": "a starry night sea",
+      "action": "sailing in the paper boat, the boy draws a smile on the moon; a large pink outline of the one-eyed alien floats nearby",
+      "change": "He makes the world friendly by drawing; his brother's toy appears as a drawn creature",
+      "question_created": "Is the alien friend or foe?",
+      "page_turn_mechanism": [
+        "question",
+        "visual_surprise"
+      ],
+      "page_turn_strength": 4,
+      "page_turn_note": "Wordless; real publisher layout.",
+      "illustration": {
+        "available": true,
+        "notes": [
+          "This is the cover image. The alien is only an outline, like a drawing not yet coloured."
+        ],
+        "only_in_image": "sailing in the paper boat, the boy draws a smile on the moon; a large pink outline of the one-eyed alien floats nearby. This is the cover image. The alien is only an outline, like a drawing not yet coloured.",
+        "functions": [
+          "motif",
+          "reveal"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [
+        "character_behavior"
+      ],
+      "repetition": [
+        "callback"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 6,
+      "spread": false,
+      "text": "",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 0,
+        "sentences": 0,
+        "mean_sentence_words": 0,
+        "longest_sentence": 0,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "COMPLICATION",
+      "emotion": "frustration",
+      "emotion_intensity": 3,
+      "characters": [
+        "older boy (yellow stripes)",
+        "alien outline"
+      ],
+      "location": "the dark starry sea",
+      "action": "frowning, the boy scribbles at a pink outline shaped like a question mark; the moon is now small behind him",
+      "change": "Something in the drawing does not go his way (INFERRED: he erases or redraws the alien)",
+      "question_created": "What is the shape becoming?",
+      "page_turn_mechanism": [
+        "question"
+      ],
+      "page_turn_strength": 3,
+      "page_turn_note": "Wordless; real publisher layout.",
+      "illustration": {
+        "available": true,
+        "notes": [
+          "Pencil crumbs fly off the shape; his trail behind the boat loops back to the moon."
+        ],
+        "only_in_image": "frowning, the boy scribbles at a pink outline shaped like a question mark; the moon is now small behind him. Pencil crumbs fly off the shape; his trail behind the boat loops back to the moon.",
+        "functions": [
+          "expression",
+          "extends_text"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 7,
+      "spread": false,
+      "text": "",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 0,
+        "sentences": 0,
+        "mean_sentence_words": 0,
+        "longest_sentence": 0,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "ESCALATION",
+      "emotion": "excitement",
+      "emotion_intensity": 3,
+      "characters": [
+        "older boy (yellow stripes)"
+      ],
+      "location": "a hot red land with flame-tipped trees",
+      "action": "the boy tightrope-walks along a line he has drawn; the paper boat flies off behind",
+      "change": "New world, new skill: the pencil line becomes a bridge over a glowing land",
+      "question_created": "What is waiting in the red land?",
+      "page_turn_mechanism": [
+        "anticipation"
+      ],
+      "page_turn_strength": 3,
+      "page_turn_note": "Wordless; real publisher layout.",
+      "illustration": {
+        "available": true,
+        "notes": [
+          "All red and coral; small yellow flames in the ground; the boy smiles, arms out for balance."
+        ],
+        "only_in_image": "the boy tightrope-walks along a line he has drawn; the paper boat flies off behind. All red and coral; small yellow flames in the ground; the boy smiles, arms out for balance.",
+        "functions": [
+          "environment",
+          "energetic_page"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 8,
+      "spread": false,
+      "text": "",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 0,
+        "sentences": 0,
+        "mean_sentence_words": 0,
+        "longest_sentence": 0,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "CLIMAX",
+      "emotion": "excitement",
+      "emotion_intensity": 4,
+      "characters": [
+        "older boy (yellow stripes)",
+        "alien outline"
+      ],
+      "location": "the red land",
+      "action": "the boy leaps at the huge alien, a beam of light shooting from his pencil; the alien recoils",
+      "change": "Face to face with the creature: the boy acts, pencil as a magic wand",
+      "question_created": "What will the beam do?",
+      "page_turn_mechanism": [
+        "danger",
+        "anticipation"
+      ],
+      "page_turn_strength": 4,
+      "page_turn_note": "Wordless; real publisher layout.",
+      "illustration": {
+        "available": true,
+        "notes": [
+          "Speed lines across the whole spread; the boy's fierce face; the alien drawn upside down and wide-eyed."
+        ],
+        "only_in_image": "the boy leaps at the huge alien, a beam of light shooting from his pencil; the alien recoils. Speed lines across the whole spread; the boy's fierce face; the alien drawn upside down and wide-eyed.",
+        "functions": [
+          "energetic_page",
+          "expression"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 9,
+      "spread": false,
+      "text": "",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 0,
+        "sentences": 0,
+        "mean_sentence_words": 0,
+        "longest_sentence": 0,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "SOLUTION",
+      "emotion": "joy",
+      "emotion_intensity": 4,
+      "characters": [
+        "older boy (yellow stripes)",
+        "alien outline"
+      ],
+      "location": "outer space",
+      "action": "now wearing an orange cape, the boy flies like a superhero among the planets; below, the alien outline smiles",
+      "change": "The confrontation turns to play: he has drawn himself a cape and the alien is friendly",
+      "question_created": null,
+      "page_turn_mechanism": [
+        "none"
+      ],
+      "page_turn_strength": 2,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "Earth, a smiling moon, a striped planet, a red rocket; the pink pencil line trails from his hand."
+        ],
+        "only_in_image": "now wearing an orange cape, the boy flies like a superhero among the planets; below, the alien outline smiles. Earth, a smiling moon, a striped planet, a red rocket; the pink pencil line trails from his hand.",
+        "functions": [
+          "environment",
+          "reveal"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 10,
+      "spread": false,
+      "text": "",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 0,
+        "sentences": 0,
+        "mean_sentence_words": 0,
+        "longest_sentence": 0,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "EMOTIONAL_PAYOFF",
+      "emotion": "joy",
+      "emotion_intensity": 4,
+      "characters": [
+        "older boy (yellow stripes)",
+        "alien outline"
+      ],
+      "location": "outer space, in three slanted panels",
+      "action": "the boy and the alien zoom and tumble after each other",
+      "change": "Chase becomes game; three panels show motion and fun",
+      "question_created": null,
+      "page_turn_mechanism": [
+        "none"
+      ],
+      "page_turn_strength": 2,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "Comic-style panels: the boy loops, dives and shoots off the edge, the alien following."
+        ],
+        "only_in_image": "the boy and the alien zoom and tumble after each other. Comic-style panels: the boy loops, dives and shoots off the edge, the alien following.",
+        "functions": [
+          "energetic_page",
+          "joke"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [
+        "physical"
+      ],
+      "repetition": [],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 11,
+      "spread": false,
+      "text": "",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 0,
+        "sentences": 0,
+        "mean_sentence_words": 0,
+        "longest_sentence": 0,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "EMOTIONAL_PAYOFF",
+      "emotion": "wonder",
+      "emotion_intensity": 3,
+      "characters": [
+        "older boy (yellow stripes)",
+        "alien outline"
+      ],
+      "location": "a crowded space panorama",
+      "action": "the boy lies on his cape as if on a bed, gliding past an astronaut, satellite, UFO, comet and planets, the alien beside him",
+      "change": "The adventure winds down: the boy rests, contented, in the world he drew",
+      "question_created": "Will he go home?",
+      "page_turn_mechanism": [
+        "anticipation"
+      ],
+      "page_turn_strength": 3,
+      "page_turn_note": "Wordless; real publisher layout.",
+      "illustration": {
+        "available": true,
+        "notes": [
+          "Every earlier motif (smiling moon, rocket, ringed planet, pencil line) gathered on one spread; eyes closed, a smile."
+        ],
+        "only_in_image": "the boy lies on his cape as if on a bed, gliding past an astronaut, satellite, UFO, comet and planets, the alien beside him. Every earlier motif (smiling moon, rocket, ringed planet, pencil line) gathered on one spread; eyes closed, a smile.",
+        "functions": [
+          "motif",
+          "quiet_page",
+          "environment"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [
+        "callback"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 12,
+      "spread": false,
+      "text": "",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 0,
+        "sentences": 0,
+        "mean_sentence_words": 0,
+        "longest_sentence": 0,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "ENDING",
+      "emotion": "joy",
+      "emotion_intensity": 3,
+      "characters": [
+        "older boy (yellow stripes)",
+        "younger brother"
+      ],
+      "location": "the living room",
+      "action": "back home the older boy and his brother sit drawing together, the brother's alien between them; the adventure's pictures hang around them",
+      "change": "The gift is now loved and shared: the boy draws with his brother, and the drawings are the pages we just read",
+      "question_created": null,
+      "page_turn_mechanism": [
+        "none"
+      ],
+      "page_turn_strength": null,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "Four sheets float on the right showing the door-and-stairs, the moon boat, the red land and the space panorama. The brother draws a rocket."
+        ],
+        "only_in_image": "back home the older boy and his brother sit drawing together, the brother's alien between them; the adventure's pictures hang around them. Four sheets float on the right showing the door-and-stairs, the moon boat, the red land and the space panorama. The brother draws a rocket.",
+        "functions": [
+          "reveal",
+          "motif"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [
+        "callback"
+      ],
+      "label": "OBSERVED"
+    }
+  ]
+}

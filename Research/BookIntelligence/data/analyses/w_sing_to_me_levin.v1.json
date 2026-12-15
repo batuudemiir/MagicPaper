@@ -1,0 +1,287 @@
+{
+  "work_id": "w_sing_to_me_levin",
+  "analysis_version": "1",
+  "edition_id": "e_bookdash_sing_to_me",
+  "status": "complete",
+  "analyst": "book-research",
+  "analyzed_at": "2026-12-08T02:07:56Z",
+  "completeness": "full",
+  "summary_paraphrase": "A baby narrates how its mother sings through the day. In four settings, the kitchen, the washing line, the bath and the bedroom, Mama sings a high note while reaching up for something and a low note while kneeling to care for the baby. After each of the first three settings comes a page of comparison: her singing is like a bird, like an angel, like rain. In the fourth setting the comparison is replaced by the book's last line: the opening statement about Mama loving to sing, now turned to say she sings to me, over a picture of the baby asleep in her arms.",
+  "beats": [
+    {
+      "beat": "SETUP",
+      "start_page": 1,
+      "end_page": 3,
+      "intensity": 2,
+      "function": "kitchen cycle: high, low, like a bird"
+    },
+    {
+      "beat": "SETUP",
+      "start_page": 4,
+      "end_page": 6,
+      "intensity": 3,
+      "function": "washing-line cycle: high, low, like an angel (the brightest picture)"
+    },
+    {
+      "beat": "SETUP",
+      "start_page": 7,
+      "end_page": 9,
+      "intensity": 2,
+      "function": "bath cycle: high, low, like rain (quieter colours)"
+    },
+    {
+      "beat": "ENDING",
+      "start_page": 10,
+      "end_page": 12,
+      "intensity": 1,
+      "function": "bedroom cycle: high, low, then the opening line turned to the child, asleep"
+    }
+  ],
+  "beat_positions": {
+    "SETUP": 0.0,
+    "ENDING": 0.818
+  },
+  "characters": [
+    {
+      "id": "mama",
+      "name": "Mama",
+      "role": "family_member",
+      "personality": "joyful, dancing, tender",
+      "desire": "to sing while she cares for her baby",
+      "change": "none",
+      "relation_to_protagonist": "mother; the focus of every page",
+      "humor_source": "sings standing on one leg as she reaches up (picture)",
+      "tension_source": null
+    },
+    {
+      "id": "baby",
+      "name": "the baby (unnamed narrator)",
+      "role": "protagonist",
+      "age": "under 2 (picture)",
+      "desire": null,
+      "change": "from awake to asleep (picture only)",
+      "relation_to_protagonist": "self",
+      "humor_source": null,
+      "tension_source": null
+    }
+  ],
+  "protagonist_agency": 1,
+  "emotional_curve": [
+    2,
+    2,
+    3,
+    2,
+    2,
+    3,
+    2,
+    2,
+    2,
+    2,
+    1,
+    1
+  ],
+  "humor_notes": "Almost none; the only light touch is Mama singing on one leg as she reaches up, a pose repeated in every setting (picture only). (INFERRED)",
+  "repetition": [
+    {
+      "type": "refrain",
+      "description": "the opening pair of lines (Mama's love of singing, then her high note) returns at the start of each of four settings",
+      "pages": [
+        1,
+        4,
+        7,
+        10
+      ],
+      "functions": [
+        "participation",
+        "rhythm",
+        "comfort"
+      ],
+      "effective": true,
+      "why": "a two-line chant a very young listener can say along by the second cycle"
+    },
+    {
+      "type": "refrain",
+      "description": "the low-note line follows every high-note line",
+      "pages": [
+        2,
+        5,
+        8,
+        11
+      ],
+      "functions": [
+        "rhythm",
+        "participation"
+      ],
+      "effective": true,
+      "why": "high then low is a sound game the reader can perform"
+    },
+    {
+      "type": "predictable_pattern",
+      "description": "three-page cycle (high, low, like-something) whose third slot changes each time and is broken in the last cycle",
+      "pages": [
+        3,
+        6,
+        9,
+        12
+      ],
+      "functions": [
+        "anticipation",
+        "memory"
+      ],
+      "effective": true,
+      "why": "the only new words sit in the third slot, so the break on the last page is heard"
+    },
+    {
+      "type": "callback",
+      "description": "the last line varies the opening line, and the last picture repeats the cover",
+      "pages": [
+        1,
+        12
+      ],
+      "functions": [
+        "comfort",
+        "memory"
+      ],
+      "effective": true,
+      "why": "the book closes on the sentence it began with, now addressed to the child"
+    }
+  ],
+  "visual_storytelling": {
+    "available": true,
+    "notes": [
+      "The text names no place or object; the four settings (kitchen, washing line, bath, bedroom) and the day running toward bed exist only in pictures. (OBSERVED)",
+      "High and low are acted by Mama's body: reaching up on one leg, then kneeling to the baby. (OBSERVED)",
+      "The three comparison pages drop the people: a bird, Mama with sheet-wings, a field of rain. (OBSERVED)",
+      "Sleep is picture-only: the last page shows the baby asleep in pyjamas, the same image as the cover. (OBSERVED)",
+      "Colours cool from the bright washing-line blue to the darker rain page before the warm close-up. (OBSERVED)"
+    ]
+  },
+  "strengths": [
+    "a strict three-beat cycle a pre-reader can join, broken once at the very end",
+    "the last line returns to the opening line and turns it toward the child",
+    "the comparisons soften in order (bird, angel, rain) as the day moves toward bed",
+    "very short: 64 words over 12 pages"
+  ],
+  "weaknesses": [
+    "no story or problem; the narrator does nothing",
+    "the day, the places and the sleep are carried only by pictures (text-only today, m005)",
+    "low variety of words; the comparison pages carry all of the language"
+  ],
+  "anti_patterns": [
+    {
+      "id": "passive_protagonist",
+      "pages": [
+        1,
+        12
+      ],
+      "note": "the narrating baby only receives care; fine for the age, but nothing is chosen by the child"
+    }
+  ],
+  "child_appeal_heuristic": {
+    "label": "Research heuristic — not validated",
+    "scores": {
+      "curiosity": 2,
+      "humor": 1,
+      "participation": 5,
+      "emotional_identification": 4,
+      "surprise": 2,
+      "character_warmth": 5,
+      "agency": 1,
+      "visual_novelty": 4,
+      "predictability_balance": 4,
+      "resolution_satisfaction": 4
+    },
+    "rationale": "Scores are the analyst's reading of the pages, not observations of children."
+  },
+  "content_flags": [],
+  "age_suitability": {
+    "magicpaper": "suitable",
+    "notes": "A lullaby-like book for the youngest listeners; no flags. Peak is research intensity 3 of 5 (the angel and bird pages), about 2 on the engine's 0-3 scale (m001), and is wonder, not tension. Text alone keeps the chant and the final turn to the child but loses the day, the places and the sleep (m005)."
+  },
+  "metrics": {
+    "computed_by": "cli",
+    "pages": 12,
+    "total_words": 64,
+    "words_per_page": {
+      "min": 3,
+      "median": 6.0,
+      "max": 7
+    },
+    "mean_sentence_words": 4,
+    "longest_sentence": 7,
+    "type_token_ratio": 0.297,
+    "dialogue_ratio": 0.0,
+    "questions": 0,
+    "questions_per_page": 0.0,
+    "direct_address": 0,
+    "sound_words": 0,
+    "lexicon_note": "direct_address and sound_words are lexicon counts: a floor, not a measure. direct_address counts second-person words anywhere, dialogue included — it is not narrator-to-reader address",
+    "repetition": {
+      "repeated_phrases": {
+        "mama loves to sing": 5,
+        "loves to sing she sings high": 4,
+        "mama loves to sing she sings": 4,
+        "she sings low": 4,
+        "she sings like": 3
+      },
+      "refrains": {
+        "mama loves to sing": 4,
+        "she sings high": 4,
+        "she sings low": 4
+      },
+      "top_sentence_openers": {
+        "she": 11,
+        "mama": 4,
+        "my": 1
+      },
+      "end_rhyme_pairs": 0,
+      "end_rhyme_note": "heuristic: consecutive lines sharing a final two letters"
+    }
+  },
+  "_template_help": {
+    "beats": "[{beat, start_page, end_page, intensity 0-5, function}] — research beats from vocab",
+    "characters": "[{id, name, role, age, personality, desire, fear, goal, problem, strengths, weakness, change, relation_to_protagonist, humor_source, tension_source}]",
+    "repetition": "[{type, description, pages, functions[], effective: true|false|null, why}]",
+    "anti_patterns": "[{id, pages, note}]",
+    "child_appeal_heuristic": "scores 1-5 per appeal dimension; label is set by the CLI"
+  },
+  "craft": {
+    "causal_chain": [
+      {
+        "cause": "Mama loves to sing",
+        "effect": "she sings high and low in each place as she cares for the baby",
+        "pages": [
+          1,
+          11
+        ],
+        "driver": "adult"
+      },
+      {
+        "cause": "each cycle ends with a comparison",
+        "effect": "the singing is likened to a bird, an angel and rain, getting softer",
+        "pages": [
+          3,
+          9
+        ],
+        "driver": "adult"
+      },
+      {
+        "cause": "the bedtime cycle reaches its third slot",
+        "effect": "instead of a comparison, the singing is named as for the child, who is asleep",
+        "pages": [
+          10,
+          12
+        ],
+        "driver": "adult"
+      }
+    ],
+    "ending": {
+      "type": "settling_to_sleep",
+      "answers": "who Mama is singing for",
+      "last_page_move": "the opening line said again and turned toward the narrator, over a picture of the baby asleep in Mama's arms",
+      "returns_to_opening": true,
+      "pages_after_resolution": 0
+    },
+    "writer_note": "Build the book on a two-line chant plus one changing slot, and on the last page fill the slot with the chant itself, turned toward the child. In MagicPaper's text-only stories say the place and the sleep in words (m005), let the child sing or answer back somewhere so it is not only receiving care, and keep the comparisons getting softer toward the end (m004)."
+  }
+}

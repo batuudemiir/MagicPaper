@@ -1,0 +1,14 @@
+{
+  "source_id": "s_bookdash_i_dont_want_to_go_to_sleep",
+  "url": "https://bookdash.org/books/i-dont-want-to-go-to-sleep/",
+  "kind": "authorized_full_text",
+  "tier": "A",
+  "rights": "open_license",
+  "rights_detail": {
+    "license": "CC BY 4.0",
+    "attribution": "Originally published by Book Dash under a Creative Commons CC BY 4.0 licence. This book can be read for free on www.bookdash.org and was created by Subi Bosa (illustrator), Sarah McGregor (author), Anna Stroud (editor), Alexia Greeff (designer).",
+    "verified_on": "2026-12-08"
+  },
+  "note": "Book Dash web reader page images; text transcribed by the analyst from the images.",
+  "retrieved_at": "2026-12-08T02:05:55Z"
+}

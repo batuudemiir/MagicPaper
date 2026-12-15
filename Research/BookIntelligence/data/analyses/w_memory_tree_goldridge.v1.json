@@ -1,0 +1,396 @@
+{
+  "work_id": "w_memory_tree_goldridge",
+  "analysis_version": "1",
+  "edition_id": "e_bookdash_the_memory_tree",
+  "status": "complete",
+  "analyst": "book-research",
+  "analyzed_at": "2026-12-15T02:10:14Z",
+  "completeness": "full",
+  "summary_paraphrase": "Two siblings love walks in the park with their grandfather. He falls ill in hospital, and their parents come home to say he has died. The boy withdraws under his grandfather's favourite tree; the girl gets angry and her mother tells her anger is allowed. The family sings his favourite songs at the funeral, but at night the girl still cannot sleep for missing him. Next morning the father brings a big cardboard tree, and the family covers it with photos of the grandfather, remembering good times; the father says they can come back to it whenever they want to remember.",
+  "beats": [
+    {
+      "beat": "SETUP",
+      "start_page": 1,
+      "end_page": 1,
+      "intensity": 2,
+      "function": "the loved grandfather in an ordinary happy walk"
+    },
+    {
+      "beat": "PROBLEM",
+      "start_page": 2,
+      "end_page": 2,
+      "intensity": 3,
+      "function": "grandfather very ill in hospital"
+    },
+    {
+      "beat": "ESCALATION",
+      "start_page": 3,
+      "end_page": 3,
+      "intensity": 3,
+      "function": "waiting at home for news"
+    },
+    {
+      "beat": "COMPLICATION",
+      "start_page": 4,
+      "end_page": 4,
+      "intensity": 5,
+      "function": "the death is told"
+    },
+    {
+      "beat": "ESCALATION",
+      "start_page": 5,
+      "end_page": 6,
+      "intensity": 4,
+      "function": "two ways of grieving: withdrawal and anger"
+    },
+    {
+      "beat": "TURN",
+      "start_page": 7,
+      "end_page": 8,
+      "intensity": 3,
+      "function": "the funeral: remembering together in song"
+    },
+    {
+      "beat": "CLIMAX",
+      "start_page": 9,
+      "end_page": 9,
+      "intensity": 4,
+      "function": "the girl's sleepless night; she names her sore heart and calls for help"
+    },
+    {
+      "beat": "SOLUTION",
+      "start_page": 10,
+      "end_page": 10,
+      "intensity": 3,
+      "function": "the parents bring the memory tree"
+    },
+    {
+      "beat": "EMOTIONAL_PAYOFF",
+      "start_page": 11,
+      "end_page": 11,
+      "intensity": 4,
+      "function": "filling the tree with photos; joy returns"
+    },
+    {
+      "beat": "ENDING",
+      "start_page": 12,
+      "end_page": 12,
+      "intensity": 2,
+      "function": "a ritual to return to; he stays in their hearts"
+    }
+  ],
+  "beat_positions": {
+    "SETUP": 0.0,
+    "PROBLEM": 0.091,
+    "ESCALATION": 0.182,
+    "COMPLICATION": 0.273,
+    "TURN": 0.545,
+    "CLIMAX": 0.727,
+    "SOLUTION": 0.818,
+    "EMOTIONAL_PAYOFF": 0.909,
+    "ENDING": 1.0
+  },
+  "characters": [
+    {
+      "id": "thembi",
+      "name": "Thembi",
+      "role": "protagonist",
+      "age": "about 4-6 (picture)",
+      "desire": "to have her grandfather back, to sing with him",
+      "fear": "losing him",
+      "goal": "to stop her heart hurting",
+      "problem": "grief, anger, sleeplessness",
+      "change": "from anger and a sore heart to joy at the memory tree",
+      "relation_to_protagonist": "self",
+      "humor_source": null,
+      "tension_source": "her questions and her anger"
+    },
+    {
+      "id": "thulani",
+      "name": "Thulani",
+      "role": "companion",
+      "age": "older brother (picture)",
+      "desire": "for his grandfather to read him a story",
+      "fear": null,
+      "change": "from withdrawn to joining in the tree",
+      "relation_to_protagonist": "brother",
+      "humor_source": null,
+      "tension_source": "quiet withdrawal"
+    },
+    {
+      "id": "grandpa",
+      "name": "Grandpa Nathi",
+      "role": "family_member",
+      "desire": null,
+      "change": "dies; becomes a remembered presence",
+      "relation_to_protagonist": "grandfather",
+      "humor_source": null,
+      "tension_source": "his illness"
+    },
+    {
+      "id": "mommy",
+      "name": "Mommy",
+      "role": "mentor",
+      "desire": "to comfort the children",
+      "change": "none; she grieves too",
+      "relation_to_protagonist": "mother",
+      "humor_source": null,
+      "tension_source": null
+    },
+    {
+      "id": "daddy",
+      "name": "Daddy",
+      "role": "helper",
+      "desire": "to give the children a way to remember",
+      "change": "none",
+      "relation_to_protagonist": "father",
+      "humor_source": null,
+      "tension_source": null
+    }
+  ],
+  "protagonist_agency": 2,
+  "emotional_curve": [
+    2,
+    3,
+    3,
+    5,
+    4,
+    4,
+    3,
+    3,
+    4,
+    3,
+    4,
+    2
+  ],
+  "humor_notes": "No humour; the book is gentle and serious throughout. (OBSERVED)",
+  "repetition": [
+    {
+      "type": "callback",
+      "description": "the grandfather's favourite tree (page 5) returns as the cardboard memory tree and Thembi's 'new favourite tree' (pages 10-12)",
+      "pages": [
+        5,
+        10,
+        11,
+        12
+      ],
+      "functions": [
+        "memory",
+        "comfort"
+      ],
+      "effective": true,
+      "why": "the object of loss becomes the object of remembering, so the remedy grows out of the story's own image"
+    },
+    {
+      "type": "callback",
+      "description": "singing and the heart: Grandpa cannot sing on page 2 but his 'heart is singing'; the family sings at the funeral (page 8); Thembi's heart is sore (page 9); he stays in their hearts (page 12)",
+      "pages": [
+        2,
+        8,
+        9,
+        12
+      ],
+      "functions": [
+        "memory",
+        "comfort"
+      ],
+      "effective": true,
+      "why": "one body image carries grief from first symptom to comfort without abstract words"
+    },
+    {
+      "type": "phrase",
+      "description": "the full name 'Grandpa Nathi' is repeated on almost every page",
+      "pages": [
+        1,
+        2,
+        4,
+        5,
+        6,
+        7,
+        8,
+        10,
+        11,
+        12
+      ],
+      "functions": [
+        "rhythm",
+        "memory"
+      ],
+      "effective": null,
+      "why": "keeps the lost person present but reads heavily aloud"
+    }
+  ],
+  "visual_storytelling": {
+    "available": true,
+    "notes": [
+      "Mood is carried by palette: rainy blue windows for hospital and waiting, warm yellow for the news and anger, purple-grey stripes for the memory tree. (OBSERVED)",
+      "The thought bubble on the night page replays the opening park walk, the only flashback in the book. (OBSERVED)",
+      "Siblings are drawn apart on the news page (Thulani in a dark doorway) and close again at the tree. (OBSERVED)",
+      "The thrown doll is drawn like Thembi herself. (INFERRED: a picture of the self she is angry with or for)"
+    ]
+  },
+  "strengths": [
+    "names two different ways children grieve (withdrawal, anger) and has an adult accept both",
+    "a concrete, copyable ritual (a photo tree) as the resolution",
+    "the remedy repeats the story's own image (the favourite tree), so the ending feels prepared",
+    "short sentences on the hard pages; the death is told plainly, without euphemism beyond 'won't be seeing again', then named by the child"
+  ],
+  "weaknesses": [
+    "adults supply both comfort and the solution; the children's own act is only sticking pictures",
+    "the full name 'Grandpa Nathi' is repeated so often that it weighs on read-aloud",
+    "the longest sentences sit on transitional pages (funeral arrival, breakfast) rather than the emotional peaks"
+  ],
+  "anti_patterns": [
+    {
+      "id": "adult_rescues_child",
+      "pages": [
+        10,
+        12
+      ],
+      "note": "the father brings the tree and the moral; the child calls for help but does not find the way herself"
+    },
+    {
+      "id": "moral_stated_not_shown",
+      "pages": [
+        12
+      ],
+      "note": "the last line states that he will always be in their hearts; the tree had already shown it"
+    }
+  ],
+  "child_appeal_heuristic": {
+    "label": "Research heuristic — not validated",
+    "scores": {
+      "curiosity": 2,
+      "humor": 1,
+      "participation": 2,
+      "emotional_identification": 5,
+      "surprise": 2,
+      "character_warmth": 5,
+      "agency": 2,
+      "visual_novelty": 3,
+      "predictability_balance": 3,
+      "resolution_satisfaction": 4
+    },
+    "rationale": "Scores are the analyst's reading of the pages, not observations of children."
+  },
+  "content_flags": [
+    "death"
+  ],
+  "age_suitability": {
+    "magicpaper": "study_only",
+    "notes": "The death of a grandparent is told directly, with hospital, funeral and grief. It is a bibliotherapy book a parent chooses for a bereaved child; MagicPaper should not generate such a story uninvited. Study it for how two grief reactions are named and accepted and for the concrete remembering ritual. The peak (news of death) is research intensity 5 of 5, about 3 on the engine's 0-3 scale (m001), above what bedtime mode allows (m004). INFERRED"
+  },
+  "metrics": {
+    "computed_by": "cli",
+    "pages": 12,
+    "total_words": 363,
+    "words_per_page": {
+      "min": 16,
+      "median": 28.5,
+      "max": 51
+    },
+    "mean_sentence_words": 7.56,
+    "longest_sentence": 19,
+    "type_token_ratio": 0.474,
+    "dialogue_ratio": 0.336,
+    "questions": 2,
+    "questions_per_page": 0.17,
+    "direct_address": 3,
+    "sound_words": 3,
+    "lexicon_note": "direct_address and sound_words are lexicon counts: a floor, not a measure. direct_address counts second-person words anywhere, dialogue included — it is not narrator-to-reader address",
+    "repetition": {
+      "repeated_phrases": {
+        "thembi and thulani": 3,
+        "grandpa nathi’s favourite": 2,
+        "mommy and daddy are": 2,
+        "mommy i miss grandpa": 2,
+        "pictures of grandpa nathi": 2,
+        "thembi and thulani are": 2,
+        "to remember grandpa": 2
+      },
+      "refrains": {},
+      "top_sentence_openers": {
+        "mommy": 8,
+        "thembi": 5,
+        "he": 4,
+        "they": 3,
+        "his": 2
+      },
+      "end_rhyme_pairs": 0,
+      "end_rhyme_note": "heuristic: consecutive lines sharing a final two letters"
+    }
+  },
+  "_template_help": {
+    "beats": "[{beat, start_page, end_page, intensity 0-5, function}] — research beats from vocab",
+    "characters": "[{id, name, role, age, personality, desire, fear, goal, problem, strengths, weakness, change, relation_to_protagonist, humor_source, tension_source}]",
+    "repetition": "[{type, description, pages, functions[], effective: true|false|null, why}]",
+    "anti_patterns": "[{id, pages, note}]",
+    "child_appeal_heuristic": "scores 1-5 per appeal dimension; label is set by the CLI"
+  },
+  "craft": {
+    "causal_chain": [
+      {
+        "cause": "Grandpa Nathi is very ill",
+        "effect": "he cannot sing with Thembi in hospital",
+        "pages": [
+          2,
+          2
+        ],
+        "driver": "nature"
+      },
+      {
+        "cause": "the doctors cannot make him better",
+        "effect": "the parents bring home the news that he has died",
+        "pages": [
+          3,
+          4
+        ],
+        "driver": "nature"
+      },
+      {
+        "cause": "the children grieve",
+        "effect": "Thulani withdraws and Thembi throws her doll in anger; Mommy accepts the anger",
+        "pages": [
+          5,
+          6
+        ],
+        "driver": "adult"
+      },
+      {
+        "cause": "the funeral",
+        "effect": "the family remembers him by singing his songs together",
+        "pages": [
+          7,
+          8
+        ],
+        "driver": "adult"
+      },
+      {
+        "cause": "Thembi still cannot sleep and says her heart is sore",
+        "effect": "the parents make a memory tree and the children fill it with photos",
+        "pages": [
+          9,
+          11
+        ],
+        "driver": "adult"
+      },
+      {
+        "cause": "the tree is full",
+        "effect": "the family has a place to return to whenever they want to remember",
+        "pages": [
+          12,
+          12
+        ],
+        "driver": "adult"
+      }
+    ],
+    "ending": {
+      "type": "change_of_heart",
+      "answers": "how can the children live with missing their grandfather",
+      "last_page_move": "the father names the tree as a place to come back to and says the grandfather stays in their hearts",
+      "returns_to_opening": true,
+      "pages_after_resolution": 1
+    },
+    "writer_note": "Turn a feeling of loss into one object the child can make and return to, and let that object grow out of something already in the story. In MagicPaper the child, not the parent, would propose the object (m005 text-only: describe the object in words); keep the subject itself for parent-chosen tales, not bedtime (m004)."
+  }
+}
