@@ -41,6 +41,12 @@ struct ParentOverviewView: View {
                 Text(ParentInsight.sentence(weekGains, childName: profileManager.currentProfile?.name ?? ""))
                     .mpText(.body).foregroundStyle(MPColor.textPrimary)
                     .fixedSize(horizontal: false, vertical: true)
+                // 15 Aralık 2026: tekrar görünür olur; eşiğin altında satır yok.
+                if let mostRead = mostReadStory {
+                    Text(ParentInsight.mostReadSentence(title: mostRead.title, completions: mostRead.completions))
+                        .mpText(.supporting).foregroundStyle(MPColor.textSecondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
                 statsGrid
                 dailyChart
                 if !recentStories.isEmpty { recentSection }
@@ -108,6 +114,14 @@ struct ParentOverviewView: View {
     }
 
     // MARK: - Sayılar
+
+    /// Seçili çocuğun en çok okunan masalı (`StoryUsageStore.mostRead`).
+    private var mostReadStory: (title: String, completions: Int)? {
+        guard let child = profileManager.currentProfile,
+              let found = StoryUsageStore().mostRead(among: childStories, for: child.id),
+              let story = childStories.first(where: { $0.id == found.storyID }) else { return nil }
+        return (story.title, found.completions)
+    }
 
     private var childStories: [Story] {
         storyManager.stories.filter { $0.isReadable && $0.belongs(to: profileManager.currentProfile) }
