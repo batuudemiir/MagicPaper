@@ -13,7 +13,7 @@ final class IntroFlowTests: XCTestCase {
         XCTAssertTrue(app.staticTexts["onboarding.heading"].waitForExistence(timeout: 5))
     }
 
-    func testStoryFirstStartsWithChoosingACompanion() {
+    func testStoryFirstWritesARandomStoryThenAsksForTheAccount() {
         let app = XCUIApplication()
         app.launchArguments = [
             "-has_completed_onboarding", "NO", "-mp_intro_seen", "NO", "-mp_splash_seen", "NO",
@@ -35,7 +35,15 @@ final class IntroFlowTests: XCTestCase {
         if !start.isHittable { app.swipeUp() }
         start.tap()
 
-        let friend = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", "Tarçın")).firstMatch
-        XCTAssertTrue(friend.waitForExistence(timeout: 10))
+        // Seçim sorulmaz: Deniz'in adıyla rastgele bir masal yazılır (15 Aralık 2026).
+        let read = app.buttons["Masalı oku"]
+        XCTAssertTrue(read.waitForExistence(timeout: 30))
+        let later = app.buttons["Şimdilik geç"]
+        XCTAssertTrue(later.exists)
+        later.tap()
+
+        // Geçince hesap oluşturma gelir.
+        let google = app.buttons.matching(NSPredicate(format: "label CONTAINS %@", "Google")).firstMatch
+        XCTAssertTrue(google.waitForExistence(timeout: 10))
     }
 }

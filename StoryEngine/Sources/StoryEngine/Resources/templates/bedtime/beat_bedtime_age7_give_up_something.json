@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 3,
+  "beat": "give_up_something",
+  "locale": "tr",
+  "ageBand": "7-8",
+  "arc": "bedtime",
+  "editorialNote": "Uyku arkı (arc: bedtime), 7-8 bandı. H3: bu satırları yalnızca kendi mekanizmasının blueprint'i (sharingWarmth, 15 Aralık 2026) okur. Karanlık, yalnızlık, korku, gölge ve tanımsız ses yok. Taslak, Batuhan okuyacak.",
+  "lengthClasses": {
+    "paired": "10-16 words — sayfa 6, obstacle_raises'ten sonra (H3)"
+  },
+  "variants": [
+    {
+      "id": "bgu7_01",
+      "text": "{{child.name}} biraz düşündü, sonra kendi küçük yastığını ona uzattı: \"Bu gece senin.\"",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "paired",
+      "move": "bgu7_01",
+      "settingTraits": [
+        "isRestingPlace"
+      ]
+    },
+    {
+      "id": "bgu7_02",
+      "text": "{{child.name}} yorganının ucunu kaldırdı: \"Gel, burada ikimize de yer var.\"",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "paired",
+      "move": "bgu7_02",
+      "settingTraits": [
+        "isRestingPlace"
+      ]
+    },
+    {
+      "id": "bgu7_03",
+      "text": "{{child.name}} en sevdiği yumuşak mendili katlayıp usulca {{companion.name}}'in üstüne örttü.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "paired",
+      "move": "bgu7_03",
+      "settingTraits": [
+        "isRestingPlace"
+      ]
+    },
+    {
+      "id": "bgu7_04",
+      "text": "\"Bu gece sende kalsın,\" dedi {{child.name}} ve peluş battaniyesini ona verdi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "paired",
+      "move": "bgu7_04",
+      "settingTraits": [
+        "isRestingPlace"
+      ]
+    },
+    {
+      "id": "bgu7_05",
+      "text": "{{child.name}} yastığının bir köşesini boşalttı ve {{companion.name}}'e sıcacık bir yer açtı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "paired",
+      "move": "bgu7_05",
+      "settingTraits": [
+        "isRestingPlace"
+      ]
+    },
+    {
+      "id": "bgu7_06",
+      "text": "{{child.name}} hırkasını çıkarıp {{companion.name}}'in etrafına usulca sardı; hırka hâlâ sıcacıktı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "paired",
+      "move": "bgu7_06",
+      "settingTraits": [
+        "isRestingPlace"
+      ]
+    }
+  ]
+}

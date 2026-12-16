@@ -33,8 +33,9 @@ Metin masallar cihazda, internetsiz bir masal motoruyla yazılır (LLM yok).
 | `docs/` | Belgeler — başlangıç noktası `docs/README.md` |
 | `marketing/`, `promo/` | Tanıtım videoları |
 
-Yasal sayfalar: `PRIVACY_POLICY.md`, `TERMS_OF_SERVICE.md`, `privacy.html`, `privacy_policy.html`,
-`terms_of_service.html`, `accessibility.html`.
+Yasal sayfaların kaynakları `legal/` altında: `PRIVACY_POLICY.md`, `TERMS_OF_SERVICE.md`, `privacy.html`,
+`privacy_policy.html`, `terms_of_service.html`, `accessibility.html`. Yayındaki sayfalar `hosting/public` üzerinden
+magicpaper.app/privacy ve magicpaper.app/terms adreslerinde. Kullanılmayan eski dosyalar `_arsiv/` altında.
 
 ## Çalıştırma
 

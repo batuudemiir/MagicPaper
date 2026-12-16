@@ -128,6 +128,90 @@
       "settingTraits": [
         "isRestingPlace"
       ]
+    },
+    {
+      "id": "bt_rs_05",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{companion.name}} küçük bir iç çekti, sonra bir tane daha. Üçüncüsü gelmedi; çünkü {{companion.name}} çoktan uykuya dalmıştı. {{child.name}} gülümsedi, bu güzel bir sessizlikti.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "solo",
+      "move": "bt_rs_05",
+      "settingTraits": [
+        "isRestingPlace"
+      ]
+    },
+    {
+      "id": "bt_rs_06",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{companion.name}}'ın başı yavaşça yana düştü ve yorganın köşesine yaslandı. Nefesi düzenli, yüzü rahattı. {{child.name}} onu uyandırmamak için bir süre hiç kıpırdamadı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "solo",
+      "move": "bt_rs_06",
+      "settingTraits": [
+        "isRestingPlace"
+      ]
+    },
+    {
+      "id": "bt_rs_07",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "Önce {{companion.name}}'ın kulakları gevşedi, sonra omuzları, sonra minik ayakları. En son gözleri kapandı. {{child.name}} bu yavaş uykuyu izlerken içinin ısındığını hissetti.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "solo",
+      "move": "bt_rs_07",
+      "settingTraits": [
+        "isRestingPlace"
+      ]
+    },
+    {
+      "id": "bt_rs_08",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{companion.name}} uykusunda belli belirsiz gülümsedi. Güzel bir rüyaya başlamış olmalıydı. {{child.name}} ona son bir kez baktı. Sonra perdeyi, ay ışığını kesmeden, yarıya kadar usulca çekti.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "solo",
+      "move": "bt_rs_08",
+      "settingTraits": [
+        "isRestingPlace"
+      ]
     }
   ]
 }

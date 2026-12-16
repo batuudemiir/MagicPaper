@@ -80,7 +80,18 @@ final class CatalogBundleTests: XCTestCase {
         // 66 ile Meslekler 7-10 (H2b, 19 Kasım 2026): 7-8 ve 9-10'a üçer.
         // 78 ile Sporlar (19 Kasım 2026): dört bantta üçer spor şekli.
         // 79 ile 3-4 yaş Ay Işığında Şekiller uyku örgüsü.
-        XCTAssertEqual(catalog.blueprints.count, 79)
+        // 81 ile 5-6'ya günü geri saymak, 7-8'e aya konuşmak (uyku örgüleri,
+        // 9 Aralık 2026). Dizinin sonuna eklendi.
+        // 84 ile 9-10'un kendi üç örgüsü (9 Aralık 2026): advocacy,
+        // givingSomethingUp, perspectiveShift. 7-8'de yoklar.
+        // 86 ile 3-4 ve 9-10'a uyku örgüsü "sharingWarmth" (9 Aralık 2026).
+        // 89 ile 5-6 uykuya üç örgü: moonTalk, sharingWarmth, moonShapes
+        // (15 Aralık 2026).
+        // 92 ile 7-8 uykuya üç örgü: sharingWarmth, gece yürüyüşü, moonShapes.
+        // 95 ile 9-10 uykuya üç örgü: sesleri dinlemek, gece yürüyüşü, moonShapes.
+        // 97 ile 3-4 uykuya iki örgü: gece yürüyüşü ve moonTalk. Artık her
+        // bantta sekiz uyku örgüsü var.
+        XCTAssertEqual(catalog.blueprints.count, 97)
         // 22 with Şenlik Çayırı, the library's only *occupied* place and so the
         // only one that can afford a threshold you join rather than cross.
         // 24 with the two bedrooms the bedtime arc opens and closes in.
@@ -91,7 +102,9 @@ final class CatalogBundleTests: XCTestCase {
         // 29 ile Köy Çayırı (Sporlar, 19 Kasım 2026).
         // 36 ile yeni dünyalar (19 Kasım 2026): iki şehir, iki uzak ülke, üç tarih
         // mekânı; yol arkadaşı 34, nesne 43. Hepsi dizinin sonunda.
-        XCTAssertEqual(catalog.settings.count, 36)
+        // 40 ile uyku odaları (Faz 1, 8 Aralık 2026): Yıldız Tavanlı, Çatı
+        // Katındaki, Ranzalı ve Sarı Lambalı Oda. Dizinin sonunda.
+        XCTAssertEqual(catalog.settings.count, 40)
         // 23 ile fırıncı, postacı ve öğretmen — kütüphanenin ilk insan yol
         // arkadaşları (29 Ekim 2026). `CompanionNature` ekseni bu yüzden var:
         // insan bir masala hayvanın girdiği her yerden giremez.
@@ -111,7 +124,9 @@ final class CatalogBundleTests: XCTestCase {
         // bir keşif bulamadığı için hiç seçilemiyordu.
         // 33 ile yıldız tozu izi, küçük kuyruklu yıldız ve yıldız haritası (E5).
         // 36 ile top, atlama ipi ve uçurtma (Sporlar).
-        XCTAssertEqual(catalog.objects.count, 43)
+        // 49 ile altı uyku sesi (Faz 1, 8 Aralık 2026): hıçkırık, esneme, iç
+        // çekiş, mırıltı, tıkırtı, mızıldanma. Dizinin sonunda.
+        XCTAssertEqual(catalog.objects.count, 49)
         // 85 with the corpus complete at 33 beat files, each replacing the
         // library's thinner scaffolding for the beat it covers.
         //
@@ -141,7 +156,13 @@ final class CatalogBundleTests: XCTestCase {
         // `self_recognize` 9-10).
         // 199 → 201 (H2b): 7-8 ve 9-10 için `ask_for_help`.
         // 201 → 202: 3-4 yaş uyku arkının approach dosyası.
-        XCTAssertEqual(catalog.templates.count, 202)
+        // 202 → 204 (9 Aralık 2026): 5-6 uyku `companion_offers` ve 7-8 uyku
+        // `approach` (aya konuşmak).
+        // 204 → 206: 9-10 `speak_for` ve `give_up_something`.
+        // 206 → 210: 3-4 ve 9-10 uyku `obstacle_raises` ve `give_up_something`.
+        // 210 → 212 (15 Aralık 2026): 5-6 uyku `obstacle_raises` ve `give_up_something`.
+        // 212 → 214: 7-8 uyku `obstacle_raises` ve `give_up_something`.
+        XCTAssertEqual(catalog.templates.count, 214)
         // 547 → 583 (FAZ 11): 36 Masal ailem lines on the opening and closing beats.
         // 583 → 695 (21 Ekim 2026): 112 bedtime-arc lines, 48 of them family lines.
         // 695 → 705 (23 Ekim 2026): 5 `let_go` satırı + `restore`'a bırakmadan
@@ -182,7 +203,29 @@ final class CatalogBundleTests: XCTestCase {
         // 2146 → 2227 (yeni dünyalar, 19 Kasım 2026): üç dünyanın dört bantta
         // ilk sayfa ve kapanış satırları, 81 satır.
         // 2227 → 2235: ay ışığı ve bakım satırları.
-        XCTAssertEqual(catalog.recordCounts["variants"], 2235)
+        // 2235 → 2299 (uyku odaları, Faz 1, 8 Aralık 2026): dört yeni odanın
+        // dört bantta ikişer açılış ve kapanış satırı, 64 satır.
+        // 2299 → 2383 (uyku orta sayfaları, Faz 1): 3-4, 5-6 ve 7-8
+        // bantlarında yedi beat'e dörder yeni satır (4 → 8), 84 satır.
+        // 2383 → 2399 (yeni uyku örgüleri): 5-6 arkadaşın önerisi (6), 7-8 aya
+        // yaklaşma (6) ve öneriden sonra gelen dört eşli bakım satırı.
+        // 2399 → 2419 (9-10'un kendi örgüleri): sekizer `speak_for` ve
+        // `give_up_something`, dört `exchange_views`.
+        // 2419 → 2429: 9-10 `restore`, `speak_for` ve `give_up_something`
+        // sonrasına beşer satır (BoundPool: önceki satırların hepsi başka bir
+        // beat'ten sonra gelmeyi istiyordu; hücre başına en az 4 seçenek).
+        // 2429 → 2445: sharingWarmth, dört dosyada dörder satır.
+        // 2445 → 2450 (15 Aralık 2026): 3-4 paylaşma masalında sayfa 4'ün
+        // "ilgilenme" yarısı take_charge'tan sonra gelebilsin diye beş kısa satır.
+        // 2450 → 2474 (15 Aralık 2026): 5-6 uyku, üç örgü: aya konuşmak (6),
+        // ay şekilleri (6), serinlik (6) ve paylaşmak (6).
+        // 2474 → 2503: 7-8 uyku, üç örgü: gece yürüyüşü (6), ay şekilleri (6),
+        // serinlik (6), paylaşmak (6) ve nöbetten sonraki eşli bakım (5).
+        // 2503 → 2521: 9-10 uyku, üç örgü: gece yürüyüşü (6), ay şekilleri (6),
+        // sesleri dinlemek (6).
+        // 2521 → 2536: 3-4 uyku, iki örgü: pencereye yürümek (5), aya
+        // konuşmak (5) ve tanışmayla paylaşılan kısa sahiplenme (5).
+        XCTAssertEqual(catalog.recordCounts["variants"], 2536)
     }
 
     /// Yay sekiz sayfa DEĞİL, bandının sayfa sayısı kadar.

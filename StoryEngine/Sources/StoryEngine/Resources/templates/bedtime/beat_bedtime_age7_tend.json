@@ -12,7 +12,13 @@
   "variants": [
     {
       "id": "bt7_te_01",
-      "visual": [{"subject": "companion", "presence": "present", "states": []}],
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
       "visualReview": "auto",
       "text": "{{child.name}} en yumuşak sesiyle bir ninni söylemeye başladı. İkinci dizede kendisi kocaman esnedi. {{companion.name}} buna öyle güldü ki ikisi birden kıkırdamaya başladı.",
       "requiredSlots": [
@@ -27,7 +33,13 @@
     },
     {
       "id": "bt7_te_02",
-      "visual": [{"subject": "companion", "presence": "present", "states": []}],
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
       "visualReview": "auto",
       "text": "{{child.name}} {{companion.name}}'e bir uyku hikâyesi anlattı. Hikâyenin kahramanı, uyuyamayan küçük bir {{companion.type}}. {{companion.name}} şaşırdı: \"Bu benim!\" dedi. İkisi de güldü.",
       "requiredSlots": [
@@ -43,7 +55,13 @@
     },
     {
       "id": "bt7_te_03",
-      "visual": [{"subject": "companion", "presence": "present", "states": []}],
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
       "visualReview": "auto",
       "text": "{{child.name}} lambayı kıstı, perdeyi yarıya çekti. Tam sessizlik olmuştu ki {{companion.name}} hapşırdı! Hem de üç kez üst üste. İkisi de gülmemek için kendini zor tuttu.",
       "requiredSlots": [
@@ -58,7 +76,13 @@
     },
     {
       "id": "bt7_te_04",
-      "visual": [{"subject": "companion", "presence": "present", "states": []}],
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
       "visualReview": "auto",
       "text": "{{child.name}} {{companion.name}}'e uykunun bir sırrını fısıldadı: \"Gözlerini kapat ve en sevdiğin şeyi düşün.\" {{companion.name}} düşündü, sonra sordu: \"Seni düşünebilir miyim?\" {{child.name}} çok sevindi.",
       "requiredSlots": [
@@ -73,7 +97,13 @@
     },
     {
       "id": "bt7_te_05",
-      "visual": [{"subject": "companion", "presence": "present", "states": []}],
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
       "visualReview": "auto",
       "text": "{{child.name}} {{companion.name}}'e yıldızları saymayı önerdi. {{companion.name}} saymaya başladı ama bir yıldızı hep iki kez sayıyordu. \"Sayılar karıştı,\" dedi şaşkınlıkla. İkisi de güldü.",
       "requiredSlots": [
@@ -88,7 +118,13 @@
     },
     {
       "id": "bt7l_01",
-      "visual": [{"subject": "companion", "presence": "present", "states": []}],
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
       "visualReview": "auto",
       "text": "{{child.name}} yorganı {{companion.name}}'in omzuna kadar çekti; sesler artık yabancı değildi.",
       "requiredSlots": [
@@ -113,7 +149,13 @@
     },
     {
       "id": "bt7c_01",
-      "visual": [{"subject": "companion", "presence": "present", "states": []}],
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
       "visualReview": "auto",
       "text": "{{child.name}} sayarken {{companion.name}}'in yastığını düzeltti, sonra kendi yastığını da yavaşça kabarttı.",
       "requiredSlots": [
@@ -138,7 +180,13 @@
     },
     {
       "id": "bt7l_h5_01",
-      "visual": [{"subject": "companion", "presence": "present", "states": []}],
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
       "visualReview": "auto",
       "text": "{{child.name}}, {{companion.name}}'in yanına bir yastık daha koydu; artık ikisi de rahattı.",
       "requiredSlots": [
@@ -153,7 +201,13 @@
     },
     {
       "id": "bt7l_h5_02",
-      "visual": [{"subject": "companion", "presence": "present", "states": []}],
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
       "visualReview": "auto",
       "text": "Ne olduğunu anlayınca {{child.name}} yorganın ucunu açtı ve {{companion.name}}'e yer verdi.",
       "requiredSlots": [
@@ -180,7 +234,13 @@
     },
     {
       "id": "bt7c_h5_02",
-      "visual": [{"subject": "companion", "presence": "present", "states": []}],
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
       "visualReview": "auto",
       "text": "{{companion.name}}'in dediği gibi derin bir nefes aldı, sonra yastığı onun için kabarttı.",
       "requiredSlots": [
@@ -190,6 +250,210 @@
       "move": "h5_bt7c_02",
       "afterBeat": [
         "companion_offers"
+      ]
+    },
+    {
+      "id": "bt7_te_f1_01",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} {{companion.name}}'a nefes oyunu öğretti: burnundan bir çiçek kokla, ağzından bir mum üfle. {{companion.name}} mumu öyle güçlü üfledi ki perde havalandı. İkisi de yastıklara gömülüp kıkırdadı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "solo",
+      "move": "bt7_te_f1_01",
+      "settingTraits": [
+        "isRestingPlace"
+      ]
+    },
+    {
+      "id": "bt7_te_f1_02",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} parmağıyla camın buğusuna küçük bir ay çizdi. {{companion.name}} yanına bir yıldız eklemek istedi, ama yıldızın beş köşesi yerine yedi köşesi oldu. Bu yedi köşeli yıldıza ikisi de çok güldü.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "solo",
+      "move": "bt7_te_f1_02",
+      "settingTraits": [
+        "isRestingPlace"
+      ]
+    },
+    {
+      "id": "bt7_te_f1_03",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} bir uyku tekerlemesi uydurdu: \"Yastık yumuşak, yorgan sıcak, gözler ağır, uyku yakın.\" {{companion.name}} tekerlemeyi tekrarlamaya çalıştı, ama \"uyku\" kelimesine gelince kocaman esneyiverdi.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "solo",
+      "move": "bt7_te_f1_03",
+      "settingTraits": [
+        "isRestingPlace"
+      ]
+    },
+    {
+      "id": "bt7_te_f1_04",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} {{companion.name}}'ın başını tüy kadar hafif bir dokunuşla usulca okşadı. {{companion.name}} önce şaşırdı, sonra gözlerini kırpıştırdı ve minicik, tatlı bir mırıltı çıkardı. Bu hiç beklenmedik bir teşekkürdü.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "solo",
+      "move": "bt7_te_f1_04",
+      "settingTraits": [
+        "isRestingPlace"
+      ]
+    },
+    {
+      "id": "bt7s_td_01",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} lambayı biraz daha kıstı ve {{companion.name}}'e usulca bir ninni mırıldandı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "afterBeat": [
+        "take_charge"
+      ],
+      "lengthClass": "paired",
+      "move": "bt7s_td_01",
+      "settingTraits": [
+        "isRestingPlace"
+      ]
+    },
+    {
+      "id": "bt7s_td_02",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} pencerenin kenarına yumuşak bir yastık koydu, {{companion.name}} hemen yerleşti.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "afterBeat": [
+        "take_charge"
+      ],
+      "lengthClass": "paired",
+      "move": "bt7s_td_02",
+      "settingTraits": [
+        "isRestingPlace"
+      ]
+    },
+    {
+      "id": "bt7s_td_03",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} {{companion.name}}'in başını tüy kadar hafif bir dokunuşla usulca okşadı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "afterBeat": [
+        "take_charge"
+      ],
+      "lengthClass": "paired",
+      "move": "bt7s_td_03",
+      "settingTraits": [
+        "isRestingPlace"
+      ]
+    },
+    {
+      "id": "bt7s_td_04",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} perdeyi yarıya çekti ve {{companion.name}}'e kısa bir uyku tekerlemesi söyledi.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "afterBeat": [
+        "take_charge"
+      ],
+      "lengthClass": "paired",
+      "move": "bt7s_td_04",
+      "settingTraits": [
+        "isRestingPlace"
+      ]
+    },
+    {
+      "id": "bt7s_td_05",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} {{companion.name}}'in yanına çömeldi ve ona yavaşça nefes almayı gösterdi.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "afterBeat": [
+        "take_charge"
+      ],
+      "lengthClass": "paired",
+      "move": "bt7s_td_05",
+      "settingTraits": [
+        "isRestingPlace"
       ]
     }
   ]

@@ -1,0 +1,139 @@
+{
+  "schemaVersion": 3,
+  "beat": "obstacle_raises",
+  "locale": "tr",
+  "ageBand": "5-6",
+  "arc": "bedtime",
+  "editorialNote": "Uyku arkı (arc: bedtime), 5-6 bandı. H3: bu satırları yalnızca kendi mekanizmasının blueprint'i (sharingWarmth, 15 Aralık 2026) okur. Karanlık, yalnızlık, korku, gölge ve tanımsız ses yok. Taslak, Batuhan okuyacak.",
+  "lengthClasses": {
+    "solo": "18-38 words — sayfa 6 (H3)"
+  },
+  "variants": [
+    {
+      "id": "bor5_01",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "Ama {{companion.name}} hâlâ biraz üşüyordu. Bir kıvrıldı, bir açıldı. Gece serinlemişti ve onun küçük köşesinde hiç örtü yoktu. {{child.name}} bunu hemen fark etti.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "solo",
+      "move": "bor5_01",
+      "settingTraits": [
+        "isRestingPlace"
+      ]
+    },
+    {
+      "id": "bor5_02",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{companion.name}} döndü, döndü, bir türlü rahat edemedi. Başını koyacak yumuşak bir yer yoktu. {{child.name}} onun kıpır kıpır hâline bakıp bir süre düşündü.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "solo",
+      "move": "bor5_02",
+      "settingTraits": [
+        "isRestingPlace"
+      ]
+    },
+    {
+      "id": "bor5_03",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "Pencereden serin bir esinti geldi. {{companion.name}} küçücük bir top gibi büzüldü. {{child.name}} kendi yorganının ne kadar sıcak olduğunu düşündü.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "solo",
+      "move": "bor5_03",
+      "settingTraits": [
+        "isRestingPlace"
+      ]
+    },
+    {
+      "id": "bor5_04",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{companion.name}}'in gözleri kapanacak gibi oluyor, sonra yine açılıyordu. Altı sertti, üstü serindi. {{child.name}} onun için ne yapabileceğini düşündü.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "solo",
+      "move": "bor5_04",
+      "settingTraits": [
+        "isRestingPlace"
+      ]
+    },
+    {
+      "id": "bor5_05",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "Her şey hazırdı ama bir şey eksikti. {{companion.name}}'in küçük bir battaniyesi yoktu. {{child.name}} önce kendi yatağına, sonra {{companion.name}}'e baktı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "solo",
+      "move": "bor5_05",
+      "settingTraits": [
+        "isRestingPlace"
+      ]
+    },
+    {
+      "id": "bor5_06",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{companion.name}} esnedi ama uyuyamadı; minik ayakları serinlemişti. {{child.name}} yorganının içinde ne kadar sıcak olduğunu fark etti ve gülümsedi.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "solo",
+      "move": "bor5_06",
+      "settingTraits": [
+        "isRestingPlace"
+      ]
+    }
+  ]
+}
