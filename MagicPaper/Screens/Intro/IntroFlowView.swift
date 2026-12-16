@@ -102,6 +102,9 @@ struct IntroFlowView<Welcome: View>: View {
             IntroImageCache.shared.prewarm(IntroImageCache.friendAssets + [IntroImageCache.coverAsset],
                                            longestPixels: 640)
             StoryRuntimeRouter.shared.prewarm()
+            // Sesler ve dokunsal desen de (16 Aralık 2026): çevirme karesinde dosya açılmaz.
+            MPSound.warmUp()
+            MPHaptics.prepare()
         }
         .onChange(of: scenePhase) { _, _ in updateAmbience() }
         .onChange(of: settings.sounds) { _, enabled in
@@ -372,8 +375,7 @@ struct IntroFlowView<Welcome: View>: View {
     private func open(_ target: IntroPage, width: CGFloat? = nil) {
         guard page != target, target != .welcome else { return }
         if !preview {
-            MPSound.play(.page)
-            MPHaptics.pageTurn()
+            MPHaptics.pageTurn()  // sayfa sesini de çalar; ayrıca çalınınca ses iki kez çalıyordu
         }
         let forward = target.rawValue > page.rawValue
         guard paging else {
@@ -396,8 +398,7 @@ struct IntroFlowView<Welcome: View>: View {
     private func finish() {
         guard page != .welcome else { return }
         if !preview {
-            MPSound.play(.page)
-            MPHaptics.pageTurn()
+            MPHaptics.pageTurn()  // sayfa sesini de çalar; ayrıca çalınınca ses iki kez çalıyordu
         }
         guard paging else {
             withAnimation(.easeInOut(duration: 0.2)) { page = .welcome }

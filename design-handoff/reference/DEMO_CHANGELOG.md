@@ -1,3 +1,13 @@
+### 2026-12-16 · main · Akıcılık 2: ses, titreşim ve katalog ana iş parçacığından (#53'ün üstüne)
+
+- Batuhan: sayfalar arası geçişte takılma, masal yazış ekranında donma. Time Profiler ile ölçüldü (iPhone 17 Pro simülatörü), bulunan her şey ana iş parçacığından alındı:
+  - Sayfa çevirme: ses dosyası çevirme karesinde açılıyor, ses oturumu her seste yeniden kuruluyor, `play()`/`currentTime` eşzamanlı ses kuyruğu işi yapıyordu; sayfa sesi de iki kez çalıyordu (`MPSound.play(.page)` + `MPHaptics.pageTurn()`). Artık sesler tanıtım açılırken arka planda hazırlanıyor (`MPSound.warmUp`), oturum bir kez kuruluyor, çalma/durdurma seri ses kuyruğunda; sayfa sesi bir kez.
+  - Dokunsal desen (`.ahap`) her sayfada diskten okunuyor, motor eşzamanlı başlıyordu: desen bir kez okunup saklanıyor, motor `start(completionHandler:)` ile beklemeden başlıyor.
+  - Karşılama ekranı yaş bantlarını sorunca bütün katalog ana iş parçacığında okunup doğrulanıyordu (Debug'da ~2 sn donma; "Atla"dan sonra mor ekranda kalma). Katalog açılışta arka planda okunuyor (`OfflineStoryService.prewarm`, kilitli tek okuma); bantlar bir kez sayılıyor.
+- Bilerek değişmedi: App Store kanalındaki eski motor yolu (`service.compose`) hâlâ ana iş parçacığında (Release'te P56 yalnızca TestFlight'ta açık); açılıştaki tarihsel katalog doğrulaması (~150 ms) yerinde.
+- Doğrulama: düzeltme sonrası profilde katalog ana iş parçacığında ~2000 ms'den ~100 ms'ye indi. 20 test sınıfı (235 test) geçti, 1 atlandı; `Scripts/design_law_check.sh` temiz. Gerçek cihazda Instruments ile ölçülmedi.
+- Dosyalar: `MagicPaper/DesignSystem/MPSound.swift`, `MagicPaper/DesignSystem/MPHaptics.swift`, `MagicPaper/Screens/Intro/IntroFlowView.swift`, `MagicPaper/StoryEngineBridge/OfflineStoryService.swift`, ses ısıtması #53'ün ısıtma bloğuna eklendi. P56 yazımının arka plana alınması ve yazılıyor ekranı #53/#54'te; bu kayıttaki ölçümler #53'ten önce alındı.
+
 ### 2026-12-16 · claude/project-thread-v8jcbn · Akıcılık: tanıtım geçişleri ve masal yazılırken donma
 
 - Batuhan: sayfa geçişlerinde ara ara takılma, masal yazılırken donma.
