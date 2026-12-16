@@ -360,6 +360,21 @@ Bu dosya, MagicPaper Kids demo canvas'ının hafızası. Kaynak koddaki CLAUDE.m
 
 ## Değişiklik günlüğü
 
+### 2026-12-15 · claude/project-thread-64nie6 · Ritüel kapıları: PDF ve kitaplık yenilemesi
+
+- PDF kitapta da ithaf sayfasında açılış, künye sayfasında kapanış cümlesi (`MPStoryPDF`).
+- Okuyucu kapanınca kitaplık yenilenir (`.mpStoryUsageChanged`); "En çok okunan" 3. okumadan hemen sonra görünür.
+- Boşluklu çocuk adında kapanış cümlesi yazılmaz. Test: StoryColophonTests'e bir assert; testler CI'da koşar. Simülatörde görülmedi.
+
+### 2026-12-15 · claude/project-thread-64nie6@cd7557f · Ritüel kapıları ve en çok okunan masal
+
+- İthaf yaprağında, ithafın üstünde "Bir varmış, bir yokmuş…" (İngilizcede "Once upon a time…"). Masal sonunda, gündüz ve gece, künyenin üstünde "Gökten üç elma düştü: biri anlatana, biri dinleyene, biri de <ad>'a." (`StoryColophon.ritualOpening/ritualClosing`).
+- En az 3 kez tamamlanmış, en çok okunan masal: kitaplıkta "En çok okunan · Dün", Büyükler için'de "En çok okunan masal: “<başlık>”, <n> kez." (`StoryUsageStore.mostRead`).
+- Bilerek değişmedi: masal metni, motor, P56 paketi; klasikler ve metni zaten bu cümlelerle açılan/kapanan masallar; yıldız, rozet ve kapak rozeti.
+- Kaynak: Bernays raporu (10 Aralık), plan `docs/superpowers/plans/2026-12-15-rituel-ve-tekrar.md`.
+- Test: yeni birim testleri yazıldı (StoryColophonTests, MostReadStoryTests, LibraryShelfModelTests, KidCornerTabTests); bu ortamda Swift yok, testler CI'da koşar. `design_law_check.sh` temiz. Simülatörde görülmedi.
+- Dosyalar: StoryColophon.swift, ReaderStory.swift, StoryDedicationLeaf.swift, StoryEndingLeaf.swift, StoryUsageStore.swift, LibraryShelfModel.swift, LibraryView.swift, ParentInsight.swift, ParentOverviewView.swift.
+
 ### 2026-12-15 · claude/agents-kararlar · CLAUDE.md ve AGENTS.md güncellendi
 
 - Çalışma alanının `CLAUDE.md`'si (git dışı): başa "nasıl okunur" notu; 11 Aralık kararları (Masal ailem "Kim gelsin?"te, okuma paylaşımı varsayılan açık, koyu mod şimdilik aynı); rozet kurallarında "Benim köşem" → Profil; depo kökü düzeni (`legal/`, `_arsiv/`); yeni "Çalışma kuralları" bölümü (ortak checkout, main'e ileri sarma, iCloud " 2" tuzağı, disk, test yalnızca plan sonunda, simülatör demo komutu, gizli bilgi).

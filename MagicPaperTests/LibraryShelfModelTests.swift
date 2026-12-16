@@ -57,6 +57,44 @@ final class LibraryShelfModelTests: XCTestCase {
                        "mod VoiceOver'da yazıyla")
     }
 
+    // MARK: - En çok okunan (15 Aralık 2026)
+
+    private static func finished(_ title: String) -> Story {
+        var story = Self.story(title, mode: "bedtime")
+        story.lastReadAt = Self.daysAgo(1)
+        story.lastReadPage = story.pages.count - 1
+        return story
+    }
+
+    func testTheMostReadStorySaysSoUnderItsCover() {
+        let loved = Self.finished("Ay"), other = Self.finished("Yıldız")
+        let model = LibraryShelfModel.build(
+            stories: [loved, other], isFavorite: { _ in false }, mostRead: loved.id,
+            art: { .title($0.title, tone: .lav, modeSymbol: nil, worldSymbol: "book") },
+            now: Self.now, calendar: Self.calendar)
+        let byTitle = Dictionary(uniqueKeysWithValues: model.items.map { ($0.title, $0) })
+        XCTAssertEqual(byTitle["Ay"]?.meta, "En çok okunan · Dün")
+        XCTAssertEqual(byTitle["Yıldız"]?.meta, "Dün")
+    }
+
+    func testMostReadIsAlsoSpokenToVoiceOver() {
+        let loved = Self.finished("Ay")
+        let model = LibraryShelfModel.build(
+            stories: [loved], isFavorite: { _ in false }, mostRead: loved.id,
+            art: { .title($0.title, tone: .lav, modeSymbol: nil, worldSymbol: "book") },
+            now: Self.now, calendar: Self.calendar)
+        XCTAssertTrue(model.items.first?.accessibilityStatus?.contains("en çok okunan") == true)
+    }
+
+    func testTheCoverBadgeIsUnchanged() {
+        let loved = Self.finished("Ay")
+        let model = LibraryShelfModel.build(
+            stories: [loved], isFavorite: { _ in true }, mostRead: loved.id,
+            art: { .title($0.title, tone: .lav, modeSymbol: nil, worldSymbol: "book") },
+            now: Self.now, calendar: Self.calendar)
+        XCTAssertEqual(model.items.first?.badge, .favorite)
+    }
+
     func testEachBookAppearsOnceRecentFirst() {
         var today = Self.story("Bugünkü", mode: "bedtime"); today.lastReadAt = Self.now.addingTimeInterval(-60)
         var yesterday = Self.story("Dünkü", mode: "adventure"); yesterday.createdAt = Self.daysAgo(1)

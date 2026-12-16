@@ -309,6 +309,12 @@ final class PageStructureCopyTests: XCTestCase {
         XCTAssertEqual(StoryEndingCopy.goodNight(" "), "İyi geceler.")
     }
 
+    /// 15 Aralık 2026: en çok okunan masal tek cümle, sayı birimiyle.
+    func testMostReadSentence() {
+        XCTAssertEqual(ParentInsight.mostReadSentence(title: "Böğürtlen Tutuyor", completions: 4),
+                       "En çok okunan masal: “Böğürtlen Tutuyor”, 4 kez.")
+    }
+
     /// 26 Kasım 2026: cümle dakika ve "üst üste" değil, haftanın kazançlarını söyler.
     func testOverviewSentence() {
         typealias G = ParentInsight.WeekGains
