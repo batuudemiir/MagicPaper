@@ -85,7 +85,13 @@ final class CatalogBundleTests: XCTestCase {
         // 84 ile 9-10'un kendi üç örgüsü (9 Aralık 2026): advocacy,
         // givingSomethingUp, perspectiveShift. 7-8'de yoklar.
         // 86 ile 3-4 ve 9-10'a uyku örgüsü "sharingWarmth" (9 Aralık 2026).
-        XCTAssertEqual(catalog.blueprints.count, 86)
+        // 89 ile 5-6 uykuya üç örgü: moonTalk, sharingWarmth, moonShapes
+        // (15 Aralık 2026).
+        // 92 ile 7-8 uykuya üç örgü: sharingWarmth, gece yürüyüşü, moonShapes.
+        // 95 ile 9-10 uykuya üç örgü: sesleri dinlemek, gece yürüyüşü, moonShapes.
+        // 97 ile 3-4 uykuya iki örgü: gece yürüyüşü ve moonTalk. Artık her
+        // bantta sekiz uyku örgüsü var.
+        XCTAssertEqual(catalog.blueprints.count, 97)
         // 22 with Şenlik Çayırı, the library's only *occupied* place and so the
         // only one that can afford a threshold you join rather than cross.
         // 24 with the two bedrooms the bedtime arc opens and closes in.
@@ -154,7 +160,9 @@ final class CatalogBundleTests: XCTestCase {
         // `approach` (aya konuşmak).
         // 204 → 206: 9-10 `speak_for` ve `give_up_something`.
         // 206 → 210: 3-4 ve 9-10 uyku `obstacle_raises` ve `give_up_something`.
-        XCTAssertEqual(catalog.templates.count, 210)
+        // 210 → 212 (15 Aralık 2026): 5-6 uyku `obstacle_raises` ve `give_up_something`.
+        // 212 → 214: 7-8 uyku `obstacle_raises` ve `give_up_something`.
+        XCTAssertEqual(catalog.templates.count, 214)
         // 547 → 583 (FAZ 11): 36 Masal ailem lines on the opening and closing beats.
         // 583 → 695 (21 Ekim 2026): 112 bedtime-arc lines, 48 of them family lines.
         // 695 → 705 (23 Ekim 2026): 5 `let_go` satırı + `restore`'a bırakmadan
@@ -209,7 +217,15 @@ final class CatalogBundleTests: XCTestCase {
         // 2429 → 2445: sharingWarmth, dört dosyada dörder satır.
         // 2445 → 2450 (15 Aralık 2026): 3-4 paylaşma masalında sayfa 4'ün
         // "ilgilenme" yarısı take_charge'tan sonra gelebilsin diye beş kısa satır.
-        XCTAssertEqual(catalog.recordCounts["variants"], 2450)
+        // 2450 → 2474 (15 Aralık 2026): 5-6 uyku, üç örgü: aya konuşmak (6),
+        // ay şekilleri (6), serinlik (6) ve paylaşmak (6).
+        // 2474 → 2503: 7-8 uyku, üç örgü: gece yürüyüşü (6), ay şekilleri (6),
+        // serinlik (6), paylaşmak (6) ve nöbetten sonraki eşli bakım (5).
+        // 2503 → 2521: 9-10 uyku, üç örgü: gece yürüyüşü (6), ay şekilleri (6),
+        // sesleri dinlemek (6).
+        // 2521 → 2536: 3-4 uyku, iki örgü: pencereye yürümek (5), aya
+        // konuşmak (5) ve tanışmayla paylaşılan kısa sahiplenme (5).
+        XCTAssertEqual(catalog.recordCounts["variants"], 2536)
     }
 
     /// Yay sekiz sayfa DEĞİL, bandının sayfa sayısı kadar.

@@ -6,6 +6,18 @@
 - Masal yazılırken: P56 masalı ana iş parçacığında yazılıyordu, atölye animasyonu o sırada duruyordu. Yazım artık arka planda (`Task.detached`). İlk masal ekranı örtü yerine oturmadan yazmaya başlamıyor.
 - Test: Linux'ta derlenmedi. Görüntü testleri değişmemeli (önizlemede hareket kapalı).
 
+### 2026-12-16 · claude/project-thread-wcezng · Masal yazılıyor ekranı yeni yüz: ilk açılışın dili, atlama yok
+
+- Batuhan: "daha yeni bir yazılıyor sayfası", "onboardingde yaptığımız animasyonlara, efektlere benzer", "özenle hazırlanıyor hissi; o saniyeyi bekleyecek, en sonunda kitap hazır olacak".
+- Zemin masalın moduna göre ilk açılışın tek doygun rengi (macera sarı, öğrenme lila, uyku gece moru, diğerleri mor; `PreparationPalette`). Dev başlık (`MP.F.introDisplay`) ve durum cümlesi her adımda aşağıdan yükselir; üstte adım çizgileri dolar; parıltılar yavaşça yanıp söner.
+- Her adım bir iz bırakır: kadro (çocuk, arkadaş, Masal ailem) ve yaş/mod notları beyaz çipler olarak eğik yaylanır; beyaz kâğıtta masalın gerçek ilk cümlesi mürekkeple yazılır (öncesinde soluk satırlar); "Ragi okudu" mührü kâğıdın köşesine yapışır. Büyük Ragi sağ alttan taşar: kalemli, okurken kitaplı, hazır olunca kollar havada; poz değişince zıplar.
+- Masal hazır: kapak beyaz çerçevede yaylanarak gelir, "Masalı oku" (beyaz, kahraman boy) ve "Sonra oku". Masal yine 1,6 sn sonra kendiliğinden açılır (ilk masal ve VoiceOver hariç).
+- "Masalı aç" atlaması kalktı (7 Kasım kararının yerine); çıkış yalnızca sol üstteki X. `StoryPreparationScript.skipDelay` ve testi silindi; UI testleri kapağı/okuyucuyu bekliyor.
+- Kalkanlar: defter kapağı açılışı, sayfa çevirme, yıldız yolu, süzülen kâğıt gök, dönen kapak (`PreparationMotion.swift`, `PreparationNotebook.swift`). Yeni: `Preparation/PreparationParts.swift`.
+- Bilerek değişmedi: adımların sırası, metinleri, süreleri; masalın yazılması (PR #53'ün arka plan yazımına dokunulmadı).
+- AGENTS.md: ilk açılış istisnası bu ekranı da kapsıyor.
+- Test: Linux'ta derlenmedi; Mac'te derleme ve simülatör görüntüsü bekleniyor.
+
 ### 2026-12-16 · main · Önce masal: masal sonu da onboarding'de ("Devam et")
 
 - Batuhan (15 Aralık 2026 gece): masal bitiminde ana sayfa görünüyordu. Onboarding'deki ilk masalın sonunda artık "Ana sayfaya dön" (gündüz) ya da "İyi geceler" (gece, ekranı karartıp "İyi geceler" bildirimi gösteriyordu) yok; tek düğme "Devam et", okuyucu kapanır ve doğrudan hesap oluşturma gelir (`MPAppState.readerInOnboarding`, `StoryEndingCopy.onboardingNext`).
@@ -26,6 +38,19 @@
 - Onboarding 2 "önce masal": karar (15 Aralık 2026, Batuhan) Debug ve TestFlight'ta açık (`MPFeatures.isTestFlight`: sanal alan makbuzu), App Store'da avukat onayına kadar kapalı (yalnızca imzalı uzak bayrak). Giriş ekranı da aynı kaynağı okuyor.
 - Sahne yazının altına geri alındı (sayfalama turunda çıkartmalar başlığın üstüne biniyordu).
 - Test: Linux'ta derlenmedi; CI bekleniyor. Cihazda görülmedi.
+
+### 2026-12-15 · claude/motor-uyku-sekiz-1797367895 · Uyku masallarında her yaşta sekiz olay örgüsü
+
+- "Aya bir fısıltı": küçük dost uykuya dalarken çocuk pencereye gider, aya içinden günü anlatır.
+- "Paylaşılan battaniye": dost serinde uyuyamaz, çocuk kendi yastığını ya da battaniyesinin ucunu gönüllü paylaşır (3-4 ve 9-10'da zaten vardı).
+- "Ay ışığından şekiller": çocuk ay ışığının duvara, yere, yorgana çizdiği şekillere ad koyar (tabak, köprü, göl). Gölge oyunu yok, yalnız ışık.
+- 7-8'e paylaşılan battaniye, gece yürüyüşü (5-6'da vardı) ve ay şekilleri geldi; 29 yeni satır. Aya konuşmanın eski satırları yalnız kendi masalında kalsın diye öncüllerine bağlandı.
+- 7-8 ay şekillerinde sıra: çocuk önce dostunu yatıştırıp bekler (5. sayfa), ay şekillerine sonra bakar (6. sayfa); motor beklemeyi bir emekten önce kabul etmiyor. Arkadaş adından hemen sonra gelen "de" bağlacı iki satırdan çıkarıldı.
+- 9-10'a sesleri dinlemek, gece yürüyüşü ve ay şekilleri geldi; 18 yeni satır. 9-10'un eski keşif ve aya konuşma satırları öncüllerine bağlandı, metinleri değişmedi.
+- 3-4'e gece yürüyüşü ve aya konuşmak geldi; 15 yeni kısa satır. Ay şekillerinin eski satırları kendi masalına bağlandı.
+- Uyku örgüsü her yaşta 8: 3-4'te 6'dan, diğerlerinde 5'ten. 5-6'da 24 yeni satır; gece yürüyüşünün eski satırları yalnız kendi masalında kalsın diye öncüllerine bağlandı, metinleri değişmedi.
+- 9-10'da üç satırdaki "yalnızca" "sadece" oldu (uyku satırlarında "yalnız" kökü yasak). Aile masalı fixture'ı yeni çekilişlere göre CI çıktısından güncellendi.
+- Test: StoryEngine CI'da (macOS). Telefonda denenmedi. Metinler taslak, Batuhan okuyacak.
 
 ### 2026-12-12 · claude/project-thread-v8jcbn · İlk açılış: geçişler ikinci tur
 

@@ -4,7 +4,7 @@
   "locale": "tr",
   "ageBand": "3-4",
   "arc": "bedtime",
-  "editorialNote": "Ay ışığı mekanizmasının dördüncü sayfası.",
+  "editorialNote": "Ay ışığı mekanizmasının dördüncü sayfası. 15 Aralık 2026: üç mekanizma bu dosyayı paylaşıyor, her satır kendi öncülüne bağlı (afterBeat): ay şekilleri take_charge'tan, gece yürüyüşü notice_anomaly'den, aya konuşmak tend'den sonra.",
   "lengthClasses": {
     "paired": "5–12 kelime"
   },
@@ -14,6 +14,9 @@
       "text": "{{child.name}} pencereye eğildi. Ayın ince ışığı perdeye vuruyordu.",
       "requiredSlots": [
         "child.name"
+      ],
+      "afterBeat": [
+        "take_charge"
       ],
       "lengthClass": "paired",
       "move": "bt3_moon_look_01",
@@ -27,6 +30,9 @@
       "requiredSlots": [
         "child.name"
       ],
+      "afterBeat": [
+        "take_charge"
+      ],
       "lengthClass": "paired",
       "move": "bt3_moon_look_02",
       "settingTraits": [
@@ -37,6 +43,9 @@
       "id": "bt3_moon_ap_03",
       "text": "Pencereden gelen ışık, yerde uzun bir çizgiye benziyordu.",
       "requiredSlots": [],
+      "afterBeat": [
+        "take_charge"
+      ],
       "lengthClass": "paired",
       "move": "bt3_moon_look_03",
       "settingTraits": [
@@ -47,8 +56,161 @@
       "id": "bt3_moon_ap_04",
       "text": "Ayın ışığı yastığın köşesini usulca aydınlattı.",
       "requiredSlots": [],
+      "afterBeat": [
+        "take_charge"
+      ],
       "lengthClass": "paired",
       "move": "bt3_moon_look_04",
+      "settingTraits": [
+        "isRestingPlace"
+      ]
+    },
+    {
+      "id": "ban3_01",
+      "text": "{{child.name}} parmak uçlarında pencereye yürüdü.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "afterBeat": [
+        "notice_anomaly"
+      ],
+      "lengthClass": "paired",
+      "move": "ban3_01",
+      "settingTraits": [
+        "isRestingPlace"
+      ]
+    },
+    {
+      "id": "ban3_02",
+      "text": "{{child.name}} yorganı itti, sesin peşinden usulca gitti.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "afterBeat": [
+        "notice_anomaly"
+      ],
+      "lengthClass": "paired",
+      "move": "ban3_02",
+      "settingTraits": [
+        "isRestingPlace"
+      ]
+    },
+    {
+      "id": "ban3_03",
+      "text": "{{child.name}} pencereye vardı. Dışarıda ay parlıyordu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "afterBeat": [
+        "notice_anomaly"
+      ],
+      "lengthClass": "paired",
+      "move": "ban3_03",
+      "settingTraits": [
+        "isRestingPlace"
+      ]
+    },
+    {
+      "id": "ban3_04",
+      "text": "{{child.name}} perdeyi araladı. Yıldızlar göz kırpıyordu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "afterBeat": [
+        "notice_anomaly"
+      ],
+      "lengthClass": "paired",
+      "move": "ban3_04",
+      "settingTraits": [
+        "isRestingPlace"
+      ]
+    },
+    {
+      "id": "ban3_05",
+      "text": "{{child.name}} kalktı. Halı ayaklarının altında yumuşacıktı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "afterBeat": [
+        "notice_anomaly"
+      ],
+      "lengthClass": "paired",
+      "move": "ban3_05",
+      "settingTraits": [
+        "isRestingPlace"
+      ]
+    },
+    {
+      "id": "bmt3_01",
+      "text": "Sonra {{child.name}} aya baktı ve içinden iyi geceler dedi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "afterBeat": [
+        "tend"
+      ],
+      "lengthClass": "paired",
+      "move": "bmt3_01",
+      "settingTraits": [
+        "isRestingPlace"
+      ]
+    },
+    {
+      "id": "bmt3_02",
+      "text": "{{child.name}} aya bugünü anlattı, sadece içinden.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "afterBeat": [
+        "tend"
+      ],
+      "lengthClass": "paired",
+      "move": "bmt3_02",
+      "settingTraits": [
+        "isRestingPlace"
+      ]
+    },
+    {
+      "id": "bmt3_03",
+      "text": "Ay pencerede parlıyordu. {{child.name}} ona usulca el salladı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "afterBeat": [
+        "tend"
+      ],
+      "lengthClass": "paired",
+      "move": "bmt3_03",
+      "settingTraits": [
+        "isRestingPlace"
+      ]
+    },
+    {
+      "id": "bmt3_04",
+      "text": "{{child.name}} aya bir sır fısıldadı. Ay sessizce dinledi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "afterBeat": [
+        "tend"
+      ],
+      "lengthClass": "paired",
+      "move": "bmt3_04",
+      "settingTraits": [
+        "isRestingPlace"
+      ]
+    },
+    {
+      "id": "bmt3_05",
+      "text": "\"İyi geceler, ay,\" diye fısıldadı {{child.name}}.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "afterBeat": [
+        "tend"
+      ],
+      "lengthClass": "paired",
+      "move": "bmt3_05",
       "settingTraits": [
         "isRestingPlace"
       ]
