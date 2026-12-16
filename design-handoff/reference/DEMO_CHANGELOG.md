@@ -1,3 +1,15 @@
+### 2026-12-16 · claude/project-thread-wcezng · Masal yazılıyor ekranı yeni yüz: ilk açılışın dili, atlama yok
+
+- Batuhan: "daha yeni bir yazılıyor sayfası", "onboardingde yaptığımız animasyonlara, efektlere benzer", "özenle hazırlanıyor hissi; o saniyeyi bekleyecek, en sonunda kitap hazır olacak".
+- Zemin masalın moduna göre ilk açılışın tek doygun rengi (macera sarı, öğrenme lila, uyku gece moru, diğerleri mor; `PreparationPalette`). Dev başlık (`MP.F.introDisplay`) ve durum cümlesi her adımda aşağıdan yükselir; üstte adım çizgileri dolar; parıltılar yavaşça yanıp söner.
+- Her adım bir iz bırakır: kadro (çocuk, arkadaş, Masal ailem) ve yaş/mod notları beyaz çipler olarak eğik yaylanır; beyaz kâğıtta masalın gerçek ilk cümlesi mürekkeple yazılır (öncesinde soluk satırlar); "Ragi okudu" mührü kâğıdın köşesine yapışır. Büyük Ragi sağ alttan taşar: kalemli, okurken kitaplı, hazır olunca kollar havada; poz değişince zıplar.
+- Masal hazır: kapak beyaz çerçevede yaylanarak gelir, "Masalı oku" (beyaz, kahraman boy) ve "Sonra oku". Masal yine 1,6 sn sonra kendiliğinden açılır (ilk masal ve VoiceOver hariç).
+- "Masalı aç" atlaması kalktı (7 Kasım kararının yerine); çıkış yalnızca sol üstteki X. `StoryPreparationScript.skipDelay` ve testi silindi; UI testleri kapağı/okuyucuyu bekliyor.
+- Kalkanlar: defter kapağı açılışı, sayfa çevirme, yıldız yolu, süzülen kâğıt gök, dönen kapak (`PreparationMotion.swift`, `PreparationNotebook.swift`). Yeni: `Preparation/PreparationParts.swift`.
+- Bilerek değişmedi: adımların sırası, metinleri, süreleri; masalın yazılması (PR #53'ün arka plan yazımına dokunulmadı).
+- AGENTS.md: ilk açılış istisnası bu ekranı da kapsıyor.
+- Test: Linux'ta derlenmedi; Mac'te derleme ve simülatör görüntüsü bekleniyor.
+
 ### 2026-12-16 · main · Önce masal: masal sonu da onboarding'de ("Devam et")
 
 - Batuhan (15 Aralık 2026 gece): masal bitiminde ana sayfa görünüyordu. Onboarding'deki ilk masalın sonunda artık "Ana sayfaya dön" (gündüz) ya da "İyi geceler" (gece, ekranı karartıp "İyi geceler" bildirimi gösteriyordu) yok; tek düğme "Devam et", okuyucu kapanır ve doğrudan hesap oluşturma gelir (`MPAppState.readerInOnboarding`, `StoryEndingCopy.onboardingNext`).

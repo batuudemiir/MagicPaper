@@ -1,21 +1,21 @@
 import SwiftUI
 
-/// 21 · Masal yazılıyor (`Uretim`) ve bitmiş durumu (`state-Uretim-bitti`):
-/// masal atölyesi (`docs/MASAL_ATOLYESI_PLANI.md`, karar 16 Ekim 2026).
+/// 21 · Masal yazılıyor (`Uretim`) ve bitmiş durumu (`state-Uretim-bitti`).
 ///
-/// Çevrimdışı motor masalı milisaniyede kurar. Ekran bu işi saklamaz,
-/// gösterir: kadro sayfaya girer, mod masala dokunur, masalın gerçek ilk
-/// cümlesi mürekkeple yazılır, Ragi masalı bir kez daha okur, kapak gelir.
-/// Sıra, metin ve süre `StoryPreparationScript`'ten; bu görünüm yalnızca oynatır.
+/// Çevrimdışı motor masalı milisaniyede kurar. Ekran bu işi saklamaz, özenle
+/// gösterir: kimlerin masala girdiği, yaşa ve moda göre ne yapıldığı, masalın
+/// gerçek ilk cümlesi, Ragi'nin son okuması. Sıra, metin ve süre
+/// `StoryPreparationScript`'ten; bu görünüm yalnızca oynatır.
 ///
-/// Ritüel 6-8 sn, her masalda "Masalı aç" ile atlanabilir (karar 7 Kasım 2026).
-/// Kapak kısa görünür, sonra masal kendiliğinden açılır; "Sonra oku" kitaplıkta
-/// bırakır. İlk masalda ve VoiceOver açıkken okuyucu kullanıcının seçimini bekler.
-/// Reduce Motion açıkken adımlar aynı sırayla, hareket yerine çapraz geçişle gelir.
-///
-/// Hareketli sahne (26 Kasım 2026, Batuhan): arkada moda göre süzülen kâğıt
-/// yıldızlar, açılan defter kapağı, her adımda çevrilen sayfa, ilerleyen yıldız
-/// yolu ve dönerek gelen kapak (`PreparationMotion.swift`).
+/// Yeni yüz (16 Aralık 2026, Batuhan): ilk açılışın dili. Masalın moduna göre
+/// doygun tek renk zemin (`PreparationPalette`), dev başlık, beyaz çıkartmalar
+/// her adımda eğik yaylanarak gelir, büyük Ragi sağ alttan taşar ve adımda
+/// zıplar. Atlama yok (Batuhan: "o saniyeyi bekleyecek, en sonunda kitap hazır
+/// olacak"); ritüel bitince kapak gelir. Kapak kısa görünür, sonra masal
+/// kendiliğinden açılır; "Sonra oku" kitaplıkta bırakır. İlk masalda ve
+/// VoiceOver açıkken okuyucu kullanıcının seçimini bekler. X her zaman
+/// masalı yazmadan çıkar. Reduce Motion açıkken adımlar aynı sırayla,
+/// hareket yerine çapraz geçişle gelir.
 struct StoryPreparationView: View {
 
     let childName: String
@@ -33,14 +33,10 @@ struct StoryPreparationView: View {
     /// Masal hazırken ikinci düğme ("önce masal"da "Şimdilik geç").
     var laterTitle: String = "Sonra oku"
 
-    /// Kapağın ölçüsü: 2:3, en küçük iPhone'a da sığar.
-    private static let coverSize = CGSize(width: 260, height: 390)
-
     @State private var index = 0
-    @State private var skipped = false
-    @State private var showsSkip = false
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.accessibilityVoiceOverEnabled) private var voiceOver
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     private var steps: [StoryPreparationScript.Step] {
         facts.map(StoryPreparationScript.steps(for:)) ?? []
@@ -51,6 +47,8 @@ struct StoryPreparationView: View {
     }
 
     private var beat: StoryPreparationScript.Beat { step?.beat ?? .openBook }
+
+    private var palette: PreparationPalette { .of(facts) }
 
     /// Masal var ve kapağa gelindi. Gerçekleri olmayan bir masal (olmaması
     /// gerekir) beklemeden kapağa geçer.
@@ -64,12 +62,47 @@ struct StoryPreparationView: View {
         "Ragi, \(SeriesCopy.genitive(childName)) masal defterini açıyor."
     }
 
+    private var headline: String {
+        isDone ? (steps.last?.line ?? "Masal hazır.") : title
+    }
+
+    private var statusLine: String {
+        isDone ? "Kitaplığında da yerini aldı." : (step?.line ?? waitingLine)
+    }
+
+    private func reached(_ b: StoryPreparationScript.Beat) -> Bool {
+        guard facts != nil else { return false }
+        let order: [StoryPreparationScript.Beat] = [.openBook, .cast, .ageFit, .modeTouch, .writing, .reread, .bind]
+        return (order.firstIndex(of: beat) ?? 0) >= (order.firstIndex(of: b) ?? 0)
+    }
+
     var body: some View {
-        page
-        .background(MPColor.backgroundKid.ignoresSafeArea())
-        .animation(MP.M.base, value: index)
-        .animation(MP.M.gated(MP.M.page) ?? MP.M.base, value: isDone)
-        .animation(MP.M.base, value: showsSkip)
+        GeometryReader { geo in
+            let compact = typeSize.isAccessibilitySize || geo.size.height < 720
+            ZStack(alignment: .bottomTrailing) {
+                palette.background.ignoresSafeArea()
+
+                PreparationSparkles(palette: palette, reduceMotion: reduceMotion)
+                    .ignoresSafeArea()
+
+                ragi(width: min(geo.size.width * (compact ? 0.32 : 0.4), 190))
+
+                VStack(spacing: 0) {
+                    topBar
+                    ScrollView {
+                        content(compact: compact, width: geo.size.width)
+                            .padding(.horizontal, MP.S.screenGutter)
+                            .padding(.top, compact ? MP.S.x3 : MP.S.x6)
+                            .padding(.bottom, MP.S.x10)
+                    }
+                    .scrollBounceBehavior(.basedOnSize)
+                    actions
+                }
+            }
+        }
+        .animation(MP.M.gated(MP.M.slow), value: palette)
+        .animation(MP.M.gated(MP.M.base), value: index)
+        .animation(MP.M.gated(MP.M.base), value: isDone)
         .onChange(of: isDone) { _, done in
             guard done else { return }
             MPHaptics.success()
@@ -79,11 +112,6 @@ struct StoryPreparationView: View {
             AccessibilityNotification.Announcement(title).post()
         }
         .task(id: facts) { await play() }
-        .task(id: facts?.storyOrdinal) {
-            guard let facts else { return }
-            try? await Task.sleep(for: .seconds(StoryPreparationScript.skipDelay(for: facts)))
-            if !Task.isCancelled && !isDone { showsSkip = true }
-        }
         .task(id: isDone) {
             guard isDone else { return }
             MPSound.play(.ready)
@@ -93,91 +121,174 @@ struct StoryPreparationView: View {
         }
     }
 
-    private var page: some View {
-        GeometryReader { geo in
-            ScrollView {
-                VStack(spacing: MP.S.x5) {
-                    Spacer(minLength: MP.S.x3)
+    // MARK: - Üst çubuk
 
-                    Text(LocalizedStringKey(isDone ? (steps.last?.line ?? "Masal hazır.") : title))
-                        .mpText(.page).foregroundStyle(MPColor.textPrimary)
-                        .multilineTextAlignment(.center)
-                        .accessibilityAddTraits(.isHeader)
-                        .contentTransition(.opacity)
-
-                    stage
-                        .background { PreparationSky(mode: facts?.mode, isBedtime: facts?.isBedtime ?? false) }
-                        .clipped()
-
-                    if !isDone {
-                        Text(LocalizedStringKey(step?.line ?? waitingLine))
-                            .mpText(.cardTitle).foregroundStyle(MPColor.textSecondary)
-                            .multilineTextAlignment(.center)
-                            .fixedSize(horizontal: false, vertical: true)
-                            .id(index)
-                            .transition(.opacity)
-                            .accessibilityHidden(true)
-
-                        StarPath(count: max(steps.count - 1, 1), current: min(index, max(steps.count - 2, 0)))
-                            .frame(maxWidth: MPSize.minTouchHero * 3)
-                    }
-
-                    Spacer(minLength: MP.S.x5)
-
-                    actions
+    /// Solda X, yanında adım çizgileri: her adımda bir çizgi dolar.
+    private var topBar: some View {
+        HStack(spacing: MP.S.x3) {
+            if opensAutomatically || isDone {
+                Button(action: onCancel) {
+                    MPIcon("xmark", size: MP.G.sm, weight: .bold)
+                        .foregroundStyle(palette.ink)
+                        .frame(width: MP.S.tapMin, height: MP.S.tapMin)
+                        .contentShape(Rectangle())
                 }
-                .padding(.horizontal, MPSpacing.screenH + MPSpacing.lg)
-                .padding(.bottom, MPSpacing.lg)
-                .frame(maxWidth: .infinity, minHeight: geo.size.height)
+                .buttonStyle(MPPressStyle())
+                .accessibilityLabel(isDone ? laterTitle : cancelTitle)
             }
-            .scrollBounceBehavior(.basedOnSize)
+            HStack(spacing: MP.S.x2) {
+                let count = max(steps.count - 1, 1)
+                ForEach(0..<count, id: \.self) { i in
+                    Capsule()
+                        .fill(palette.ink.opacity(0.28))
+                        .overlay(alignment: .leading) {
+                            Capsule()
+                                .fill(palette.ink)
+                                .scaleEffect(x: isDone || (facts != nil && i <= index) ? 1 : 0.001, anchor: .leading)
+                        }
+                        .frame(height: MP.S.x1 + 1)
+                        .animation(MP.M.gated(MP.M.slow), value: index)
+                }
+            }
+            .frame(minHeight: MP.S.tapMin)
+            .accessibilityHidden(true)
+        }
+        .padding(.horizontal, MP.S.screenGutter)
+        .padding(.top, MP.S.x2)
+    }
+
+    // MARK: - İçerik
+
+    private func content(compact: Bool, width: CGFloat) -> some View {
+        VStack(alignment: .leading, spacing: compact ? MP.S.x5 : MP.S.x7) {
+            VStack(alignment: .leading, spacing: MP.S.x3) {
+                Text(LocalizedStringKey(headline))
+                    .font(MP.F.introDisplay(compact))
+                    .tracking(MP.tightTracking(54) * 2)
+                    .dynamicTypeSize(...DynamicTypeSize.accessibility1)
+                    .foregroundStyle(palette.ink)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .accessibilityAddTraits(.isHeader)
+                    .id(headline)
+                    .preparationRise(reduceMotion: reduceMotion)
+
+                Text(LocalizedStringKey(statusLine))
+                    .font(MP.F.bodyLG(.semibold))
+                    .dynamicTypeSize(...DynamicTypeSize.accessibility2)
+                    .foregroundStyle(palette.ink.opacity(0.86))
+                    .fixedSize(horizontal: false, vertical: true)
+                    .id(statusLine)
+                    .preparationRise(reduceMotion: reduceMotion)
+                    .accessibilityAddTraits(.updatesFrequently)
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+
+            if isDone, let story {
+                cover(story, width: width)
+                    .transition(.opacity)
+            } else {
+                workbench
+                    .transition(.opacity)
+            }
         }
     }
 
-    // MARK: - Sahne
-
-    /// Defter; kapağa gelince masalın kendi kapağı. Ragi defterin üstünde,
-    /// yazarken kalemiyle, okurken kitabıyla.
-    @ViewBuilder
-    private var stage: some View {
-        if isDone, let story {
-            // Kapak ortada, sabit ölçüde (27 Kasım 2026, Batuhan: kapak
-            // ortalanmıyordu). Kâğıt yıldızlar yerleşimi etkilemesin diye arkada.
-            StoryCover(story: story, childName: childName)
-                .frame(width: Self.coverSize.width, height: Self.coverSize.height)
-                .clipShape(RoundedRectangle(cornerRadius: MP.R.card, style: .continuous))
-                .mpShadow(MP.Sh.lifted)
-                .background {
-                    // Gündüz bir kez kâğıt yıldız; uyku vaktinde ve Hareketi Azalt'ta yok.
-                    if !reduceMotion && !(facts?.isBedtime ?? false) {
-                        PaperBurst()
-                            .frame(width: Self.coverSize.width * 2, height: Self.coverSize.height * 1.4)
-                            .allowsHitTesting(false)
-                            .accessibilityHidden(true)
+    /// Yazılırken: masala girenler ve yapılan işler çip çip, altında ilk
+    /// cümlenin yazıldığı kâğıt, köşesinde Ragi'nin okuma mührü.
+    private var workbench: some View {
+        VStack(alignment: .leading, spacing: MP.S.x6) {
+            if let facts {
+                MPFlowLayout(spacing: MP.S.x3) {
+                    ForEach(Array(chips(facts).enumerated()), id: \.offset) { i, chip in
+                        PreparationChip(symbol: chip.symbol, text: chip.text, tint: palette.accent)
+                            .preparationPop(chip.shown, tilt: Self.tilts[i % Self.tilts.count],
+                                            delay: Double(i) * 0.08, reduceMotion: reduceMotion)
                     }
                 }
-                .frame(maxWidth: .infinity, alignment: .center)
-                .transition(.coverFlip(reduceMotion: reduceMotion))
-        } else {
-            VStack(spacing: MP.S.x3) {
-                MascotImage(mascot: beat == .reread ? .reading : .pencil, width: 80)
-                    .contentTransition(.opacity)
-                if facts != nil {
-                    PreparationNotebook(
-                        facts: facts,
-                        beat: beat,
-                        beats: steps.map(\.beat),
-                        inkDuration: min(MP.M.inkDuration, (step?.hold ?? MP.M.inkDuration) * 0.85)
-                    )
-                    .modifier(PageTurn(trigger: index))
-                    .modifier(NotebookCoverOpening(tone: facts?.mode?.tone ?? .lav,
-                                                   symbol: facts?.mode?.symbol ?? "book.closed"))
-                    .accessibilityElement(children: .ignore)
-                    .accessibilityLabel(step?.line ?? waitingLine)
+                .accessibilityHidden(true)
+            }
+
+            PreparationPaper(
+                facts: facts,
+                isWriting: reached(.writing),
+                inkDuration: min(MP.M.inkDuration, (step?.hold ?? MP.M.inkDuration) * 0.85)
+            )
+            .rotationEffect(.degrees(-1.5))
+            .overlay(alignment: .bottomTrailing) {
+                if let facts, let seal = StoryPreparationScript.note(for: .reread, facts: facts) {
+                    PreparationChip(symbol: seal.icon, text: seal.text, tint: MP.C.calmEdge)
+                        .preparationPop(reached(.reread), tilt: 6, reduceMotion: reduceMotion)
+                        .offset(x: MP.S.x2, y: MP.S.x6)
+                        .accessibilityHidden(true)
                 }
             }
-            .transition(.opacity)
         }
+    }
+
+    private static let tilts: [Double] = [-4, 3, -2, 5, -3]
+
+    private struct Chip {
+        let symbol: String
+        let text: String
+        let shown: Bool
+    }
+
+    /// Kadro (çocuk, arkadaş, Masal ailem), sonra yaşın ve modun notu. Henüz
+    /// gelmeyen çip yerini tutar, görünmez: sahne kaymaz.
+    private func chips(_ facts: PreparationFacts) -> [Chip] {
+        let turkish = Locale(identifier: "tr_TR")
+        var chips: [Chip] = []
+        for (i, name) in StoryPreparationScript.castNames(facts).enumerated() {
+            let symbol = i == 0 ? "star.fill" : (facts.companion != nil && i == 1 ? "pawprint.fill" : "heart.fill")
+            // Etiket kendi başına durur: "tilki Tarçın" değil "Tilki Tarçın".
+            let label = name.prefix(1).uppercased(with: turkish) + name.dropFirst()
+            chips.append(Chip(symbol: symbol, text: label, shown: reached(.cast)))
+        }
+        for b in [StoryPreparationScript.Beat.ageFit, .modeTouch] where steps.contains(where: { $0.beat == b }) {
+            if let note = StoryPreparationScript.note(for: b, facts: facts) {
+                chips.append(Chip(symbol: note.icon, text: note.text, shown: reached(b)))
+            }
+        }
+        return chips
+    }
+
+    /// Masal hazır: kapak beyaz çerçevede, hafif eğik yaylanarak gelir.
+    private func cover(_ story: Story, width: CGFloat) -> some View {
+        let coverWidth = min(width * 0.62, 250)
+        return StoryCover(story: story, childName: childName)
+            .frame(width: coverWidth, height: coverWidth * 1.5)
+            .clipShape(RoundedRectangle(cornerRadius: MP.R.card, style: .continuous))
+            .padding(MP.S.x2)
+            .background(MP.C.introPaper, in: RoundedRectangle(cornerRadius: MP.R.card + MP.S.x2, style: .continuous))
+            .mpShadow(MP.Sh.lifted)
+            .modifier(CoverArrival(tilt: -3, reduceMotion: reduceMotion))
+            .frame(maxWidth: .infinity)
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel("Masalın kapağı: \(story.title)")
+    }
+
+    // MARK: - Ragi
+
+    /// Tek Ragi, sağ alttan taşar: yazarken kalemiyle, okurken kitabıyla,
+    /// hazır olunca kollar havada. Poz değişince kısa bir zıplamayla iner.
+    private func ragi(width: CGFloat) -> some View {
+        let pose: Mascot = isDone ? .cheer : (beat == .reread ? .reading : .pencil)
+        return MascotImage(mascot: pose, width: width)
+            .id(pose)
+            .transition(.opacity)
+            .keyframeAnimator(initialValue: CGFloat.zero, trigger: pose) { content, hop in
+                content.offset(y: -hop)
+            } keyframes: { _ in
+                KeyframeTrack {
+                    LinearKeyframe(0, duration: 0.15)
+                    SpringKeyframe(reduceMotion ? 0 : width * 0.1, duration: 0.18, spring: .snappy)
+                    SpringKeyframe(0, duration: 0.4, spring: .bouncy)
+                }
+            }
+            .offset(x: width * 0.18, y: -(isDone ? MP.S.x10 * 2.6 : MP.S.x6))
+            .animation(MP.M.gated(MP.M.pop), value: isDone)
+            .allowsHitTesting(false)
+            .accessibilityHidden(true)
     }
 
     // MARK: - Eylemler
@@ -185,57 +296,75 @@ struct StoryPreparationView: View {
     @ViewBuilder
     private var actions: some View {
         if isDone {
-            VStack(spacing: MPSpacing.xxs) {
-                MPButton(title: "Masalı oku", systemImage: "book", fullWidth: true, action: onRead)
-                MPButton(title: laterTitle, kind: .ghost, action: onCancel)
-            }
-            .padding(.horizontal, MPSpacing.xxxl)
-            .transition(.opacity)
-        } else {
-            VStack(spacing: MPSpacing.sm) {
-                if showsSkip {
-                    MPButton(title: "Masalı aç", systemImage: "book", fullWidth: true, action: skip)
-                        .accessibilityHint("Masalın yazılmasını beklemeden açar")
-                        .transition(.opacity)
+            VStack(spacing: MP.S.x1) {
+                MPButton(title: "Masalı oku", systemImage: "book", kind: .onColor, size: .hero,
+                         fullWidth: true, action: onRead)
+                Button(action: onCancel) {
+                    Text(LocalizedStringKey(laterTitle))
+                        .mpText(.button)
+                        .foregroundStyle(palette.ink)
+                        .frame(minHeight: MP.S.tapMin)
+                        .frame(maxWidth: .infinity)
+                        .contentShape(Rectangle())
                 }
-                if opensAutomatically {
-                    MPButton(title: cancelTitle, kind: .secondary, action: onCancel)
-                }
+                .buttonStyle(MPPressStyle())
             }
+            .padding(.horizontal, MP.S.screenGutter)
+            .padding(.bottom, MP.S.x4)
+            .transition(.opacity.combined(with: .offset(y: reduceMotion ? 0 : MP.S.x7)))
         }
     }
 
     // MARK: - Oynatma
 
+    /// Adımlar sırayla, her biri kendi süresince. Atlanmaz.
     private func play() async {
         guard facts != nil else { return }
         let steps = self.steps
-        skipped = false
         for i in steps.indices {
-            if skipped || Task.isCancelled { break }
+            if Task.isCancelled { break }
             index = i
             let hold = steps[i].hold
             if hold > 0 { try? await Task.sleep(for: .seconds(hold)) }
         }
         if !Task.isCancelled { index = max(steps.count - 1, 0) }
     }
+}
 
-    /// Kalan adımlar tek geçişle tamamlanır; liste atlanmaz, yalnızca hızlanır.
-    private func skip() {
-        skipped = true
-        showsSkip = false
-        index = max(steps.count - 1, 0)
-        if story != nil { onRead() }
+/// Kapağın gelişi: küçükten, ters eğiklikten yerine yaylanır. Hareketi
+/// Azalt'ta yalnızca belirir.
+private struct CoverArrival: ViewModifier {
+    let tilt: Double
+    let reduceMotion: Bool
+    @State private var shown = false
+
+    func body(content: Content) -> some View {
+        content
+            .scaleEffect(shown || reduceMotion ? 1 : 0.5)
+            .rotationEffect(.degrees(shown || reduceMotion ? tilt : tilt + 14))
+            .opacity(shown ? 1 : 0)
+            .onAppear {
+                withAnimation(reduceMotion ? MP.M.base : MP.M.pop) { shown = true }
+            }
     }
 }
 
 #Preview("21 · Masal yazılıyor") {
     StoryPreparationView(
-        childName: "Ela", modeTitle: "Uyku öncesi", story: nil,
+        childName: "Ela", modeTitle: "Macera", story: nil,
         facts: PreparationFacts(childName: "Ela", companion: .init(name: "Tarçın", kind: "tilki"),
-                                familyName: "Mia", mode: .bedtime, hasNewWord: false,
-                                firstSentence: "Ela, ay ışığının pencereden süzüldüğünü gördü.",
+                                familyName: "Mia", mode: .adventure, hasNewWord: false,
+                                firstSentence: "Ela, ağaçların arasında parlayan küçük bir yol gördü.",
                                 pageCount: 8, storyOrdinal: 1, isFirstRun: false, isBedtime: false),
         onRead: {}, onCancel: {})
-        .background(MPColor.backgroundKid)
+}
+
+#Preview("21 · Uyku masalı") {
+    StoryPreparationView(
+        childName: "Ela", modeTitle: "Uyku öncesi", story: nil,
+        facts: PreparationFacts(childName: "Ela", companion: .init(name: "Kestane", kind: "ayı"),
+                                familyName: nil, mode: .bedtime, hasNewWord: false,
+                                firstSentence: "Ela, ay ışığının pencereden süzüldüğünü gördü.",
+                                pageCount: 8, storyOrdinal: 4, isFirstRun: false, isBedtime: true),
+        onRead: {}, onCancel: {})
 }

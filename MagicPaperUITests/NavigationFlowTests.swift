@@ -83,7 +83,8 @@ final class NavigationFlowTests: XCTestCase {
         let any = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", "Fark etmez")).firstMatch
         if any.waitForExistence(timeout: 5) { any.tap() }
         XCTAssertFalse(app.buttons["Masalı yaz"].exists, "son seçim masalı yazar, ayrı düğme yok")
-        XCTAssertTrue(app.buttons["Masalı aç"].waitForExistence(timeout: 20))
+        let leave = app.buttons.matching(NSPredicate(format: "label IN %@", ["Vazgeç", "Sonra oku"])).firstMatch
+        XCTAssertTrue(leave.waitForExistence(timeout: 10), "masal yazılıyor ekranı açıldı")
     }
 
     /// Okul öncesinde "Sürpriz" arkadaşı seçer; mod ve (varsa) konu yine sorulur,
@@ -114,13 +115,10 @@ final class NavigationFlowTests: XCTestCase {
         surprise.tap()
         XCTAssertFalse(app.buttons["Masalı yaz"].exists)
         Self.chooseModeAndTopic(app)
-        let skip = app.buttons["Masalı aç"].firstMatch
-        XCTAssertTrue(skip.waitForExistence(timeout: 20))
-        skip.tap()
-        // "Masalı aç" yazılırken de görünür; yazım bitince kapak ekranı "Masalı oku" ile açar.
+        // Atlama yok (16 Aralık 2026): ritüel biter, kapak gelir, masal kendiliğinden açılır.
         let read = app.buttons.matching(NSPredicate(format: "label CONTAINS %@", "Masalı oku")).firstMatch
-        if read.waitForExistence(timeout: 10) { read.tap() }
-        XCTAssertTrue(app.buttons["Kapat"].waitForExistence(timeout: 10))
+        if read.waitForExistence(timeout: 20), read.isHittable { read.tap() }
+        XCTAssertTrue(app.buttons["Kapat"].waitForExistence(timeout: 15))
     }
 
     /// Kenara dokunmak sayfa çevirir; sürükleme küçük çocuğa zor (`STARTUP_PLANI.md`).
@@ -131,13 +129,10 @@ final class NavigationFlowTests: XCTestCase {
         XCTAssertTrue(surprise.exists)
         surprise.tap()
         Self.chooseModeAndTopic(app)
-        let skip = app.buttons["Masalı aç"].firstMatch
-        XCTAssertTrue(skip.waitForExistence(timeout: 20))
-        skip.tap()
-        // "Masalı aç" yazılırken de görünür; yazım bitince kapak ekranı "Masalı oku" ile açar.
+        // Atlama yok (16 Aralık 2026): ritüel biter, kapak gelir, masal kendiliğinden açılır.
         let read = app.buttons.matching(NSPredicate(format: "label CONTAINS %@", "Masalı oku")).firstMatch
-        if read.waitForExistence(timeout: 10) { read.tap() }
-        XCTAssertTrue(app.buttons["Kapat"].waitForExistence(timeout: 10))
+        if read.waitForExistence(timeout: 20), read.isHittable { read.tap() }
+        XCTAssertTrue(app.buttons["Kapat"].waitForExistence(timeout: 15))
         let folio = app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH %@", "Sayfa ")).firstMatch
         XCTAssertTrue(folio.waitForExistence(timeout: 5))
         let before = folio.label
