@@ -91,7 +91,10 @@ final class CatalogBundleTests: XCTestCase {
         // 95 ile 9-10 uykuya üç örgü: sesleri dinlemek, gece yürüyüşü, moonShapes.
         // 97 ile 3-4 uykuya iki örgü: gece yürüyüşü ve moonTalk. Artık her
         // bantta sekiz uyku örgüsü var.
-        XCTAssertEqual(catalog.blueprints.count, 97)
+        // 103 (16 Aralık 2026): maceraya altı örgü. 7-8: tek tek cesaret,
+        // oyuna katılmak, sora sora bulmak; 9-10: tek tek cesaret, sora sora
+        // bulmak; 3-4: tek tek cesaret.
+        XCTAssertEqual(catalog.blueprints.count, 103)
         // 22 with Şenlik Çayırı, the library's only *occupied* place and so the
         // only one that can afford a threshold you join rather than cross.
         // 24 with the two bedrooms the bedtime arc opens and closes in.
@@ -162,7 +165,10 @@ final class CatalogBundleTests: XCTestCase {
         // 206 → 210: 3-4 ve 9-10 uyku `obstacle_raises` ve `give_up_something`.
         // 210 → 212 (15 Aralık 2026): 5-6 uyku `obstacle_raises` ve `give_up_something`.
         // 212 → 214: 7-8 uyku `obstacle_raises` ve `give_up_something`.
-        XCTAssertEqual(catalog.templates.count, 214)
+        // 214 → 225 (16 Aralık 2026): macera cesaret beat'leri. 7-8 ve 9-10
+        // `hesitate`, `small_step`, `find_own_courage`, `prepare`; 3-4
+        // `hesitate`, `small_step`, `find_own_courage`.
+        XCTAssertEqual(catalog.templates.count, 225)
         // 547 → 583 (FAZ 11): 36 Masal ailem lines on the opening and closing beats.
         // 583 → 695 (21 Ekim 2026): 112 bedtime-arc lines, 48 of them family lines.
         // 695 → 705 (23 Ekim 2026): 5 `let_go` satırı + `restore`'a bırakmadan
@@ -225,7 +231,9 @@ final class CatalogBundleTests: XCTestCase {
         // sesleri dinlemek (6).
         // 2521 → 2536: 3-4 uyku, iki örgü: pencereye yürümek (5), aya
         // konuşmak (5) ve tanışmayla paylaşılan kısa sahiplenme (5).
-        XCTAssertEqual(catalog.recordCounts["variants"], 2536)
+        // 2536 → 2654 (16 Aralık 2026): macera, altı örgü. 7-8: 56 satır,
+        // 9-10: 43 satır, 3-4: 19 satır.
+        XCTAssertEqual(catalog.recordCounts["variants"], 2654)
     }
 
     /// Yay sekiz sayfa DEĞİL, bandının sayfa sayısı kadar.

@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 3,
+  "beat": "find_own_courage",
+  "locale": "tr",
+  "ageBand": "3-4",
+  "editorialNote": "3-4 bandı, macera genişlemesi (16 Aralık 2026). Kısa, ritmik cümleler (en çok 10 kelime). Çocuk korktuğu için değil, emin olmak için durur; kimse acele ettirmez. Taslak, Batuhan okuyacak. Sayfa 4, II-1: küçük adım tuttu, çocuk kendi gider. 'Cesur' kelimesi geçmez.",
+  "lengthClasses": {
+    "paired": "5-12 words — sayfa 4 small_step ile paylaşılır"
+  },
+  "variants": [
+    {
+      "id": "a3_fc_01",
+      "text": "Bir adım olduysa ikincisi de olurdu. Yürüdü.",
+      "requiredSlots": [],
+      "afterBeat": [
+        "small_step"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_fc_01"
+    },
+    {
+      "id": "a3_fc_02",
+      "text": "\"Ben yapabilirim,\" dedi {{child.name}}. Ve yürüdü.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "afterBeat": [
+        "small_step"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_fc_02"
+    },
+    {
+      "id": "a3_fc_03",
+      "text": "{{child.name}} adım adım ilerledi. Hiç durmadı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "afterBeat": [
+        "small_step"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_fc_03"
+    },
+    {
+      "id": "a3_fc_04",
+      "text": "Sonra bir adım daha, bir adım daha.",
+      "requiredSlots": [],
+      "afterBeat": [
+        "small_step"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_fc_04"
+    },
+    {
+      "id": "a3_fc_05",
+      "text": "{{child.name}} kendi ayaklarıyla, yavaş yavaş gitti.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "afterBeat": [
+        "small_step"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_fc_05"
+    }
+  ]
+}

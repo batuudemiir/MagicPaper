@@ -13050,6 +13050,106 @@
           "supportingBeat": "carry_forward"
         }
       ]
+    },
+    {
+      "id": "bp_threshold_crossing_age3_001",
+      "schemaVersion": 2,
+      "version": "1.0.0",
+      "family": "threshold",
+      "editorialName": "II-1 - incrementalCourage (3-4)",
+      "genre": "adventure",
+      "theme": "courage",
+      "ageRange": "3-4",
+      "pageCount": 6,
+      "premise": "Çocuk yeni bir yerin önünde durur, küçük bir adım atar, sonra kendi ayaklarıyla geçer.",
+      "editorialGuidance": "Arkadaş AYNI engele tabi; uçan, yüzen ya da taşıyan arkadaş yasak. Çocuk korktuğu için değil, emin olmak için durur. 16 Aralık 2026: 5-6'daki örgünün 3-4 kardeşi (templates/v3-age3), altı sayfa. Taslak, Batuhan okuyacak.",
+      "requires": {
+        "setting": {
+          "allOf": [
+            "hasThreshold"
+          ]
+        },
+        "thresholdKind": [
+          "opening",
+          "span",
+          "social"
+        ],
+        "casting": [
+          "hesitant",
+          "reassuring"
+        ],
+        "discovery": {
+          "anyOf": [
+            [
+              "isBeautiful",
+              "emitsSignal",
+              "isUnexplained"
+            ]
+          ]
+        }
+      },
+      "forbids": {
+        "companion": [
+          "canCarry",
+          "canFly",
+          "canSwim"
+        ],
+        "setting": [
+          "isHazardous"
+        ],
+        "discovery": [
+          "impliesNeed"
+        ],
+        "nature": [
+          "person"
+        ]
+      },
+      "titlePatterns": [
+        "Önce Bir Adım",
+        "Adım Adım",
+        "{{child.name}} Yürüdü",
+        "Küçük Adım, Büyük Yol",
+        "{{companion.name}} ile Öbür Yana"
+      ],
+      "pages": [
+        {
+          "pageNumber": 1,
+          "role": "hook",
+          "beat": "notice_anomaly",
+          "emotion": "curiosity"
+        },
+        {
+          "pageNumber": 2,
+          "role": "companion",
+          "beat": "meet_companion",
+          "emotion": "wonder"
+        },
+        {
+          "pageNumber": 3,
+          "role": "problem",
+          "beat": "hesitate",
+          "emotion": "patience"
+        },
+        {
+          "pageNumber": 4,
+          "role": "attempt",
+          "beat": "small_step",
+          "emotion": "determination",
+          "supportingBeat": "find_own_courage"
+        },
+        {
+          "pageNumber": 5,
+          "role": "resolution",
+          "beat": "succeed",
+          "emotion": "relief"
+        },
+        {
+          "pageNumber": 6,
+          "role": "emotional_ending",
+          "beat": "warm_close",
+          "emotion": "pride"
+        }
+      ]
     }
   ],
   "templates": [

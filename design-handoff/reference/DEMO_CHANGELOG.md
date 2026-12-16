@@ -1,3 +1,13 @@
+### 2026-12-16 · claude/motor-macera-orgu · Macerada yeni örgüler: tek tek cesaret, oyuna katılmak, sora sora bulmak
+
+- 7-8 maceraya üç örgü: "tek tek cesaret" (çocuk yeni bir yerin önünde durur, küçük bir adım atar, sonra kendi adımlarıyla geçer), "oyuna katılmak" (çoktan başlamış bir oyuna hazırlanıp kendisi sorar) ve "sora sora bulmak" (bulduğu izi tek başına çözemez, sorarak bulur). 56 yeni satır.
+- 9-10 maceraya iki örgü: tek tek cesaret (on sayfa; hazırlanmak kendi sayfasında) ve sora sora bulmak. 43 yeni satır.
+- 3-4 maceraya tek tek cesaret: altı kısa sayfa, 19 yeni satır.
+- Macera örgüsü: 3-4'te 4'ten 5'e, 7-8'de 4'ten 7'ye, 9-10'da 4'ten 6'ya. 5-6 aynı (6).
+- Mevcut meslek satırları (fırıncı, postacı, öğretmen, beden öğretmeni) artık açıkça yalnız insan yol arkadaşına bağlı; davranış değişmedi. 7-8 ve 9-10'da kendini tanıma satırlarının eskileri kapanıştan sonraya, yenileri cesaret masalının sonuna bağlandı.
+- Sakin macera: çocuk korktuğu için değil, emin olmak istediği için durur; "korku", "cesur" kelimeleri satırlarda yok.
+- Test: StoryEngine CI'da (macOS). Telefonda denenmedi. Metinler taslak, Batuhan okuyacak.
+
 ### 2026-12-16 · main · Önce masal: masal sonu da onboarding'de ("Devam et")
 
 - Batuhan (15 Aralık 2026 gece): masal bitiminde ana sayfa görünüyordu. Onboarding'deki ilk masalın sonunda artık "Ana sayfaya dön" (gündüz) ya da "İyi geceler" (gece, ekranı karartıp "İyi geceler" bildirimi gösteriyordu) yok; tek düğme "Devam et", okuyucu kapanır ve doğrudan hesap oluşturma gelir (`MPAppState.readerInOnboarding`, `StoryEndingCopy.onboardingNext`).
