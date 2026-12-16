@@ -231,9 +231,11 @@ final class CatalogBundleTests: XCTestCase {
         // sesleri dinlemek (6).
         // 2521 → 2536: 3-4 uyku, iki örgü: pencereye yürümek (5), aya
         // konuşmak (5) ve tanışmayla paylaşılan kısa sahiplenme (5).
+        // 2654 → 2664 (16 Aralık 2026): 9-10 V-2 için kısa approach ve
+        // belief_fails satırları (paylaşılan sayfa).
         // 2536 → 2654 (16 Aralık 2026): macera, altı örgü. 7-8: 56 satır,
         // 9-10: 43 satır, 3-4: 19 satır.
-        XCTAssertEqual(catalog.recordCounts["variants"], 2654)
+        XCTAssertEqual(catalog.recordCounts["variants"], 2664)
     }
 
     /// Yay sekiz sayfa DEĞİL, bandının sayfa sayısı kadar.
