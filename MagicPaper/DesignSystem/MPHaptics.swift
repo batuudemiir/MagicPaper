@@ -38,36 +38,61 @@ enum MPHaptics {
     }
 
     private static var engine: CHHapticEngine?
+    private static let supportsHaptics = CHHapticEngine.capabilitiesForHardware().supportsHaptics
+    /// Desen dosyası bir kez okunur (16 Aralık 2026, akıcılık): her sayfada
+    /// `.ahap` diskten okunup ayrıştırılıyor, motor eşzamanlı başlatılıyordu ve
+    /// bu ana iş parçacığında sayfanın kaymaya başladığı karede oluyordu.
+    private static var patterns: [Pattern: CHHapticPattern] = [:]
+    private static var engineRunning = false
 
     private static func hapticEngine() -> CHHapticEngine? {
-        guard CHHapticEngine.capabilitiesForHardware().supportsHaptics else { return nil }
+        guard supportsHaptics else { return nil }
         if let engine { return engine }
         guard let made = try? CHHapticEngine() else { return nil }
         made.isAutoShutdownEnabled = true
         made.playsHapticsOnly = true
-        made.resetHandler = { try? made.start() }
-        try? made.start()
+        made.stoppedHandler = { _ in Task { @MainActor in engineRunning = false } }
+        made.resetHandler = { Task { @MainActor in engineRunning = false; startEngine() } }
         engine = made
+        return made
+    }
+
+    /// Motoru beklemeden başlatır (Apple: `start(completionHandler:)` çağıranı tutmaz).
+    private static func startEngine(then work: (@Sendable () -> Void)? = nil) {
+        guard let engine = hapticEngine() else { return }
+        engine.start { error in
+            guard error == nil else { return }
+            Task { @MainActor in engineRunning = true }
+            work?()
+        }
+    }
+
+    private static func pattern(_ pattern: Pattern) -> CHHapticPattern? {
+        if let cached = patterns[pattern] { return cached }
+        guard let url = Bundle.main.url(forResource: pattern.rawValue, withExtension: "ahap"),
+              let made = try? CHHapticPattern(contentsOf: url) else { return nil }
+        patterns[pattern] = made
         return made
     }
 
     /// Deseni çalar; çalamazsa `false` döner ve çağıran yedeğe düşer.
     private static func play(_ pattern: Pattern) -> Bool {
-        guard let engine = hapticEngine(),
-              let url = Bundle.main.url(forResource: pattern.rawValue, withExtension: "ahap") else { return false }
-        do {
-            try engine.start()
-            try engine.playPattern(from: url)
-            return true
-        } catch {
-            return false
-        }
+        guard let engine = hapticEngine(), let made = self.pattern(pattern),
+              let player = try? engine.makePlayer(with: made) else { return false }
+        if engineRunning, (try? player.start(atTime: CHHapticTimeImmediate)) != nil { return true }
+        // Motor uyuyordu (otomatik kapanma): beklemeden uyanır, desen hemen ardından çalar.
+        startEngine { try? player.start(atTime: CHHapticTimeImmediate) }
+        return true
     }
 
-    /// Okuyucuya girerken çağrılır. Jeneratörler kısa süre "sıcak" kalır.
+    /// Okuyucuya ya da ilk açılışa girerken çağrılır: jeneratörler ve desen
+    /// motoru önceden ısınır, ilk sayfa çevirmesi beklemez.
     static func prepare() {
         guard enabled else { return }
         light.prepare()
+        guard supportsHaptics else { return }
+        _ = pattern(.page)
+        if !engineRunning { startEngine() }
     }
 
     /// Sayfa yerine oturduğunda — kâğıdın masaya değmesi.

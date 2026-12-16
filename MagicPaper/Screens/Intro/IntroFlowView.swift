@@ -95,6 +95,17 @@ struct IntroFlowView<Welcome: View>: View {
             }
         }
         .task(id: page) { await pageOpened() }
+        .onAppear {
+            guard !preview else { return }
+            // Kaydırırken takılmasın: büyük resimler ve ilk masalın paketi şimdi,
+            // arka planda hazırlanır.
+            IntroImageCache.shared.prewarm(IntroImageCache.friendAssets + [IntroImageCache.coverAsset],
+                                           longestPixels: 640)
+            StoryRuntimeRouter.shared.prewarm()
+            // Sesler ve dokunsal desen de (16 Aralık 2026): çevirme karesinde dosya açılmaz.
+            MPSound.warmUp()
+            MPHaptics.prepare()
+        }
         .onChange(of: scenePhase) { _, _ in updateAmbience() }
         .onChange(of: settings.sounds) { _, enabled in
             if enabled { updateAmbience() } else { MPSound.stopAll() }
@@ -364,8 +375,7 @@ struct IntroFlowView<Welcome: View>: View {
     private func open(_ target: IntroPage, width: CGFloat? = nil) {
         guard page != target, target != .welcome else { return }
         if !preview {
-            MPSound.play(.page)
-            MPHaptics.pageTurn()
+            MPHaptics.pageTurn()  // sayfa sesini de çalar; ayrıca çalınınca ses iki kez çalıyordu
         }
         let forward = target.rawValue > page.rawValue
         guard paging else {
@@ -388,8 +398,7 @@ struct IntroFlowView<Welcome: View>: View {
     private func finish() {
         guard page != .welcome else { return }
         if !preview {
-            MPSound.play(.page)
-            MPHaptics.pageTurn()
+            MPHaptics.pageTurn()  // sayfa sesini de çalar; ayrıca çalınınca ses iki kez çalıyordu
         }
         guard paging else {
             withAnimation(.easeInOut(duration: 0.2)) { page = .welcome }
@@ -591,19 +600,19 @@ private struct IntroStage: View {
     let compact: Bool
 
     var body: some View {
-        TimelineView(.animation(paused: !lively)) { timeline in
-            let time = lively ? timeline.date.timeIntervalSinceReferenceDate : 0
-            ZStack(alignment: .topLeading) {
-                switch page {
-                case .lamp: lamp(time)
-                case .hero: hero(time)
-                case .narrator: narrator(time)
-                case .forest: forest(time)
-                case .welcome: EmptyView()
-                }
+        // Süzülme ve parıltı ekranın kendi animasyonuyla (repeatForever): eskiden
+        // TimelineView her karede bütün sahneyi yeniden kuruyordu, kaydırırken
+        // takılmanın ana nedeni buydu (16 Aralık 2026).
+        ZStack(alignment: .topLeading) {
+            switch page {
+            case .lamp: lamp()
+            case .hero: hero()
+            case .narrator: narrator()
+            case .forest: forest()
+            case .welcome: EmptyView()
             }
-            .frame(width: size.width, height: size.height, alignment: .topLeading)
         }
+        .frame(width: size.width, height: size.height, alignment: .topLeading)
     }
 
     /// Ragi'nin genişliği (sahne ve balon aynı ölçüyü kullanır).
@@ -615,67 +624,64 @@ private struct IntroStage: View {
     private var h: CGFloat { size.height }
 
     // Lamba: dev hilal, parıltılar, tek çip.
-    @ViewBuilder private func lamp(_ time: Double) -> some View {
+    @ViewBuilder private func lamp() -> some View {
         let moon = min(w * 0.74, h * 0.82)
         IntroMoon(diameter: moon)
             .piece(at: CGPoint(x: w * 0.7, y: h * 0.5), tilt: -12, order: 0, shown: shown,
-                   reduceMotion: reduceMotion, float: float(time, 0, 6))
-        sparkles(time, color: MP.C.introPaper, accent: MP.C.introStar)
+                   reduceMotion: reduceMotion, float: drift(0, 6))
+        sparkles(color: MP.C.introPaper, accent: MP.C.introStar)
         if !compact, let chip = IntroCopy.chips(.lamp).first {
             IntroChip(symbol: chip.symbol, text: chip.text)
                 .piece(at: CGPoint(x: w * 0.38, y: h * 0.8), tilt: -4, order: 3, shown: shown,
-                       reduceMotion: reduceMotion, float: float(time, 2, 4))
+                       reduceMotion: reduceMotion, float: drift(2, 4))
         }
     }
 
     // Kahraman: eğik kitap kapağı (ad sırayla değişir), iki çip, Ragi'nin balonu.
-    @ViewBuilder private func hero(_ time: Double) -> some View {
+    @ViewBuilder private func hero() -> some View {
         let card = min(w * 0.4, h * 0.46)
-        let names = IntroCopy.sampleNames
-        let name = lively ? names[Int(time / 2.4) % names.count] : names[0]
-        IntroBookCard(name: name, width: card)
-            .animation(MP.M.gated(MP.M.slow), value: name)
+        IntroCyclingBookCard(width: card, lively: lively)
             .piece(at: CGPoint(x: w * 0.27, y: h * 0.42), tilt: -8, order: 0, shown: shown,
-                   reduceMotion: reduceMotion, float: float(time, 1, 4))
+                   reduceMotion: reduceMotion, float: drift(1, 4))
         if !compact {
             let chips = IntroCopy.chips(.hero)
             if chips.count == 2 {
                 IntroChip(symbol: chips[0].symbol, text: chips[0].text, tint: MPWorldTone.pink.deep)
                     .piece(at: CGPoint(x: w * 0.3, y: h * 0.06), tilt: -5, order: 2, shown: shown,
-                           reduceMotion: reduceMotion, float: float(time, 3, 3))
+                           reduceMotion: reduceMotion, float: drift(3, 3))
                 IntroChip(symbol: chips[1].symbol, text: chips[1].text, tint: MPWorldTone.pink.deep)
                     .piece(at: CGPoint(x: w * 0.25, y: h * 0.84), tilt: 4, order: 3, shown: shown,
-                           reduceMotion: reduceMotion, float: float(time, 5, 3))
+                           reduceMotion: reduceMotion, float: drift(5, 3))
             }
             let ragiTop = h + MPSpacing.lg - ragi / 0.87
             IntroBubble(text: IntroCopy.heroBubble)
                 .piece(at: CGPoint(x: w * 0.6, y: max(h * 0.2, ragiTop - MPSpacing.xxxl)),
-                       tilt: 3, order: 4, shown: shown, reduceMotion: reduceMotion, float: float(time, 4, 3))
+                       tilt: 3, order: 4, shown: shown, reduceMotion: reduceMotion, float: drift(4, 3))
         }
     }
 
     // Anlatıcı: yumuşak ışık dairesi (Ragi'nin arkası), "15 dk" etiketi, çip, küçük ay.
-    @ViewBuilder private func narrator(_ time: Double) -> some View {
+    @ViewBuilder private func narrator() -> some View {
         IntroMinutesBadge(text: IntroCopy.minutes, diameter: min(w * 0.27, h * 0.3))
             .piece(at: CGPoint(x: w * 0.2, y: h * 0.26), tilt: -10, order: 1, shown: shown,
-                   reduceMotion: reduceMotion, float: float(time, 0, 5))
+                   reduceMotion: reduceMotion, float: drift(0, 5))
         IntroMoon(diameter: min(w * 0.14, h * 0.16))
             .piece(at: CGPoint(x: w * 0.86, y: h * 0.08), tilt: -20, order: 2, shown: shown,
-                   reduceMotion: reduceMotion, float: float(time, 2, 3))
+                   reduceMotion: reduceMotion, float: drift(2, 3))
         if !compact, let chip = IntroCopy.chips(.narrator).first {
             IntroChip(symbol: chip.symbol, text: chip.text)
                 .piece(at: CGPoint(x: w * 0.3, y: h * 0.62), tilt: 4, order: 3, shown: shown,
-                       reduceMotion: reduceMotion, float: float(time, 4, 4))
+                       reduceMotion: reduceMotion, float: drift(4, 4))
         }
         IntroSparkle()
             .fill(MP.C.introPurple)
             .frame(width: 26, height: 26)
             .piece(at: CGPoint(x: w * 0.42, y: h * 0.1), tilt: 0, order: 4, shown: shown,
-                   reduceMotion: reduceMotion, float: float(time, 1, 3), tappable: false)
+                   reduceMotion: reduceMotion, float: drift(1, 3), tappable: false)
     }
 
     // Orman: beş arkadaş madalyonu, gece gökte parıltılar. Ragi bu karede yok.
-    @ViewBuilder private func forest(_ time: Double) -> some View {
+    @ViewBuilder private func forest() -> some View {
         let d = min(w * 0.36, h * 0.38)
         let friends: [(String, MPWorldTone, CGPoint, Double, CGFloat)] = [
             ("profile_character_tarcin", .peach, CGPoint(x: 0.24, y: 0.22), -7, 1),
@@ -684,34 +690,107 @@ private struct IntroStage: View {
             ("profile_character_kestane", .pink, CGPoint(x: 0.2, y: 0.8), 5, 0.92),
             ("profile_character_simit", .mint, CGPoint(x: 0.8, y: 0.78), -6, 1)
         ]
-        sparkles(time, color: MP.C.introStar, accent: MP.C.introPaper)
+        sparkles(color: MP.C.introStar, accent: MP.C.introPaper)
         ForEach(Array(friends.enumerated()), id: \.offset) { index, friend in
             IntroFriendSticker(asset: friend.0, tone: friend.1, diameter: d * friend.4)
                 .piece(at: CGPoint(x: w * friend.2.x, y: h * friend.2.y), tilt: friend.3, order: index,
-                       shown: shown, reduceMotion: reduceMotion, float: float(time, Double(index), 4))
+                       shown: shown, reduceMotion: reduceMotion, float: drift(Double(index), 4))
         }
     }
 
     /// Sahneye serpilmiş parıltılar; canlıyken yavaşça büyüyüp küçülür.
-    @ViewBuilder private func sparkles(_ time: Double, color: Color, accent: Color) -> some View {
+    @ViewBuilder private func sparkles(color: Color, accent: Color) -> some View {
         let spots: [(CGFloat, CGFloat, CGFloat)] = [
             (0.12, 0.1, 22), (0.44, 0.04, 14), (0.9, 0.06, 18), (0.08, 0.5, 14),
             (0.36, 0.42, 30), (0.94, 0.42, 12), (0.6, 0.94, 16), (0.06, 0.94, 20)
         ]
         ForEach(Array(spots.enumerated()), id: \.offset) { index, spot in
-            let pulse = lively ? 0.75 + 0.25 * sin(time * 1.6 + Double(index) * 1.3) : 1
             IntroSparkle()
                 .fill(index.isMultiple(of: 3) ? accent : color)
                 .frame(width: spot.2, height: spot.2)
-                .scaleEffect(pulse)
+                .modifier(IntroPulse(active: lively, delay: Double(index) * 0.45))
                 .piece(at: CGPoint(x: w * spot.0, y: h * spot.1), tilt: 0, order: 1 + index % 4,
-                       shown: shown, reduceMotion: reduceMotion, float: .zero, tappable: false)
+                       shown: shown, reduceMotion: reduceMotion, float: .still, tappable: false)
         }
     }
 
-    private func float(_ time: Double, _ seed: Double, _ amount: CGFloat) -> CGSize {
-        guard lively else { return .zero }
-        return CGSize(width: 0, height: amount * sin(time * 0.9 + seed * 1.7))
+    /// Yavaş yukarı aşağı süzülme; her çıkartma kendi gecikmesiyle.
+    private func drift(_ seed: Double, _ amount: CGFloat) -> IntroDrift {
+        IntroDrift(amount: amount, delay: seed * 0.45, active: lively)
+    }
+}
+
+/// Kapaktaki ad sırayla değişir; yalnızca kapak yeniden çizilir.
+private struct IntroCyclingBookCard: View {
+    let width: CGFloat
+    let lively: Bool
+    @State private var index = 0
+
+    var body: some View {
+        let names = IntroCopy.sampleNames
+        IntroBookCard(name: names[index % names.count], width: width)
+            .animation(MP.M.gated(MP.M.slow), value: index)
+            .task(id: lively) {
+                guard lively else { return }
+                while !Task.isCancelled {
+                    do { try await Task.sleep(for: .seconds(2.4)) } catch { return }
+                    index += 1
+                }
+            }
+    }
+}
+
+/// Çıkartmanın süzülmesi: ekranın kendi animasyonu, gövde yeniden kurulmaz.
+struct IntroDrift: Equatable {
+    var amount: CGFloat
+    var delay: Double
+    var active: Bool
+    static let still = IntroDrift(amount: 0, delay: 0, active: false)
+}
+
+private struct IntroFloat: ViewModifier {
+    let drift: IntroDrift
+    @State private var up = false
+
+    func body(content: Content) -> some View {
+        content
+            .offset(y: drift.active && drift.amount > 0 ? (up ? drift.amount : -drift.amount) : 0)
+            .onAppear(perform: restart)
+            .onChange(of: drift.active) { _, _ in restart() }
+    }
+
+    private func restart() {
+        var still = Transaction()
+        still.disablesAnimations = true
+        withTransaction(still) { up = false }
+        guard drift.active, drift.amount > 0 else { return }
+        withAnimation(.easeInOut(duration: 3.4).repeatForever(autoreverses: true).delay(drift.delay)) {
+            up = true
+        }
+    }
+}
+
+/// Parıltının yavaşça büyüyüp küçülmesi.
+private struct IntroPulse: ViewModifier {
+    let active: Bool
+    let delay: Double
+    @State private var small = false
+
+    func body(content: Content) -> some View {
+        content
+            .scaleEffect(active && small ? 0.6 : 1)
+            .onAppear(perform: restart)
+            .onChange(of: active) { _, _ in restart() }
+    }
+
+    private func restart() {
+        var still = Transaction()
+        still.disablesAnimations = true
+        withTransaction(still) { small = false }
+        guard active else { return }
+        withAnimation(.easeInOut(duration: 1.9).repeatForever(autoreverses: true).delay(delay)) {
+            small = true
+        }
     }
 }
 
@@ -719,7 +798,7 @@ private extension View {
     /// Çıkartmayı yerine koyar: sırası gelince küçükten, düz açıdan eğikliğine yaylanır.
     /// Dokununca sallanır (parıltılar hariç).
     func piece(at point: CGPoint, tilt: Double, order: Int, shown: Bool,
-               reduceMotion: Bool, float: CGSize, tappable: Bool = true) -> some View {
+               reduceMotion: Bool, float: IntroDrift, tappable: Bool = true) -> some View {
         modifier(IntroPiece(point: point, tilt: tilt, order: order, shown: shown,
                             reduceMotion: reduceMotion, float: float, tappable: tappable))
     }
@@ -731,7 +810,7 @@ private struct IntroPiece: ViewModifier {
     let order: Int
     let shown: Bool
     let reduceMotion: Bool
-    let float: CGSize
+    let float: IntroDrift
     let tappable: Bool
     @State private var taps = 0
 
@@ -764,7 +843,7 @@ private struct IntroPiece: ViewModifier {
             .opacity(shown ? 1 : 0)
             .animation(reduceMotion ? .easeOut(duration: 0.2)
                        : MP.M.pop.delay(0.12 + Double(order) * 0.07), value: shown)
-            .offset(float)
+            .modifier(IntroFloat(drift: float))
             .position(point)
     }
 }

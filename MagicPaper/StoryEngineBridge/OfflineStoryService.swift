@@ -15,7 +15,14 @@ private let logger = Logger(subsystem: Bundle.main.bundleIdentifier ?? "com.magi
 @MainActor
 final class OfflineStoryService {
 
-    static let shared = OfflineStoryService()
+    /// Açılışta katalog arka planda okunmaya başlar (16 Aralık 2026, akıcılık):
+    /// karşılama ekranı yaş bantlarını sorunca katalog ana iş parçacığında
+    /// okunup doğrulanıyordu ve ekran 1-2 sn donuyordu (Time Profiler).
+    static let shared: OfflineStoryService = {
+        let service = OfflineStoryService()
+        service.prewarm()
+        return service
+    }()
 
     /// Why the engine could not produce a story, in terms the caller can act on.
     ///
@@ -56,11 +63,12 @@ final class OfflineStoryService {
     /// Interest coverage asks the binder about every tagged record; the answer
     /// only changes with the catalog, which is loaded once.
     private var cachedInterests: [InterestChoice]?
+    private var cachedBands: [AgeBand]?
 
     private let selector = BlueprintSelector()
     private let composer = OfflineStoryComposer()
 
-    private let currentSource: () throws -> CatalogSourceResolver.Resolved
+    private let sourceLoader: SourceLoader
     private let historical: HistoricalCatalogResolver
     private let englishPilotEnabled: Bool
 
@@ -72,11 +80,11 @@ final class OfflineStoryService {
         #endif
     }
 
-    init(currentSource: @escaping () throws -> CatalogSourceResolver.Resolved = {
+    init(currentSource: @escaping @Sendable () throws -> CatalogSourceResolver.Resolved = {
         try CatalogSourceResolver.forThisLaunch().resolve()
     }, historical: HistoricalCatalogResolver = .forThisBuild(),
        englishPilotEnabled: Bool? = nil) {
-        self.currentSource = currentSource
+        self.sourceLoader = SourceLoader(load: currentSource)
         self.historical = historical
         self.englishPilotEnabled = englishPilotEnabled ?? Self.englishPilotRequested
     }
@@ -97,7 +105,8 @@ final class OfflineStoryService {
     private func source() throws -> CatalogSourceResolver.Resolved {
         if let cachedSource { return cachedSource }
         do {
-            let resolved = try currentSource()
+            // Arka plandaki okuma sürüyorsa onu bekler, aynı işi ikinci kez yapmaz.
+            let resolved = try sourceLoader.get()
             guard let reference = resolved.contentSource.reference,
                   reference.catalogVersion == resolved.result.catalog.version else {
                 throw Failure.contentUnavailable(detail: "Current catalog source is invalid")
@@ -111,6 +120,39 @@ final class OfflineStoryService {
     }
 
     private func catalog() throws -> ContentCatalog { try source().result.catalog }
+
+    /// Kataloğu ana iş parçacığını tutmadan okur; ilk soran hazır bulur.
+    func prewarm() {
+        let loader = sourceLoader
+        DispatchQueue.global(qos: .userInitiated).async {
+            _ = try? loader.get()
+        }
+    }
+
+    /// Bir kez okunan kaynak, kilitle korunur: arka plan ve ana iş parçacığı
+    /// aynı anda isterse ikincisi birincinin sonucunu bekler.
+    private final class SourceLoader: @unchecked Sendable {
+        private let lock = NSLock()
+        private let load: @Sendable () throws -> CatalogSourceResolver.Resolved
+        private var loaded: CatalogSourceResolver.Resolved?
+
+        init(load: @escaping @Sendable () throws -> CatalogSourceResolver.Resolved) { self.load = load }
+
+        func get() throws -> CatalogSourceResolver.Resolved {
+            lock.lock()
+            defer { lock.unlock() }
+            if let loaded { return loaded }
+            let resolved = try load()
+            loaded = resolved
+            return resolved
+        }
+
+        func reset() {
+            lock.lock()
+            loaded = nil
+            lock.unlock()
+        }
+    }
 
     /// Never asks the launch-current source to stand in for an old book.
     private func historicalCatalog(_ metadata: ContentSourceMetadata?, version: String)
@@ -141,6 +183,8 @@ final class OfflineStoryService {
     /// Account erasure also removes source archives. The next new book must
     /// archive again instead of reusing an in-memory reference to deleted bytes.
     func resetSourceCache() {
+        sourceLoader.reset()
+        cachedBands = nil
         cachedSource = nil
         cachedReport = nil
         cachedInterests = nil
@@ -158,9 +202,13 @@ final class OfflineStoryService {
     /// Boş dönerse katalog okunamıyor demektir; çağıran bunu bir içerik hatası
     /// gibi değil, "henüz bilmiyorum" gibi ele almalı.
     func authoredBands() -> [AgeBand] {
+        if let cachedBands { return cachedBands }
         guard let catalog = try? catalog() else { return [] }
         let authored = Set(catalog.blueprints.filter(\.isBeatAuthored).map(\.ageRange))
-        return AgeBandResolver.bands.filter(authored.contains)
+        // Karşılama formu her harfte bunu sorar: katalog değişmedikçe bir kez sayılır.
+        let bands = AgeBandResolver.bands.filter(authored.contains)
+        cachedBands = bands
+        return bands
     }
 
     /// The band this child is served from.

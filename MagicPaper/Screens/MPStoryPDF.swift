@@ -184,6 +184,11 @@ enum MPStoryPDF {
         let dedication = StoryColophon.dedication(childName: story.childName, date: story.createdAt, language: story.language)
         let width = pageSize.width - margin * 2
         var y = pageSize.height / 3
+        // Ritüel açılışı (15 Aralık 2026): okuyucudaki ithaf yaprağıyla aynı.
+        if let opening = StoryColophon.ritualOpening(for: story) {
+            y += draw(opening, font: bodyFont(17), color: ink,
+                      in: CGRect(x: margin, y: y, width: width, height: 60), alignment: .center) + 16
+        }
         y += draw(dedication.line, font: italicBodyFont(17), color: ink,
                   in: CGRect(x: margin, y: y, width: width, height: 80), alignment: .center) + 12
         _ = draw(dedication.date, font: bodyFont(12), color: muted,
@@ -198,6 +203,11 @@ enum MPStoryPDF {
         let y = pageSize.height - margin * 3
         muted.withAlphaComponent(0.4).setFill()
         context.cgContext.fill(CGRect(x: pageSize.width / 2 - 24, y: y - 16, width: 48, height: 0.5))
+        // Ritüel kapanışı (15 Aralık 2026), künyenin üstünde.
+        if let closing = StoryColophon.ritualClosing(for: story) {
+            _ = draw(closing, font: bodyFont(12), color: muted,
+                     in: CGRect(x: margin, y: y - 64, width: width, height: 40), alignment: .center)
+        }
         _ = draw(StoryColophon.colophon(childName: story.childName, ordinal: ordinal, language: story.language),
                  font: bodyFont(12), color: muted,
                  in: CGRect(x: margin, y: y, width: width, height: 40), alignment: .center)

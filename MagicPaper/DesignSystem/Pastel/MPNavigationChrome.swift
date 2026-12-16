@@ -39,6 +39,8 @@ struct KidTabBar: View {
     var showsCreateLabel = false
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    /// Uygulama içi dil seçimi (`MPAppLanguage`): sistem dilinden bağımsız.
+    @Environment(\.locale) private var interfaceLocale
 
     /// Sürüklemenin hedefi: bir sekme ya da Masal yaz dairesi.
     private enum Target: Hashable {
@@ -158,13 +160,17 @@ struct KidTabBar: View {
 
     /// Masal yaz: sekmelerin yanında, marka renginde sert kenarlı daire. Sekme
     /// değil, eylem; adı VoiceOver'da ve basılı tutunca okunur.
+    private var createLabel: String {
+        MPAppLanguage.interfaceText("Masal yaz", locale: interfaceLocale)
+    }
+
     private var createButton: some View {
         Button(action: onCreate) {
             VStack(spacing: 0) {
                 MPIcon(Self.createSymbol, size: showsCreateLabel ? MP.G.sm : MP.G.lg,
                        weight: .semibold, symbolOnly: true)
                 if showsCreateLabel {
-                    Text("Masal yaz").mpText(.footnote).fontWeight(.bold)
+                    Text(verbatim: createLabel).mpText(.footnote).fontWeight(.bold)
                         .dynamicTypeSize(...DynamicTypeSize.large)
                         .fixedSize()
                 }
@@ -186,11 +192,11 @@ struct KidTabBar: View {
         }
         .buttonStyle(MPPressStyle(.highlight))
         .mpZoomSource(Self.createZoomID, in: reduceMotion ? nil : zoom)
-        .accessibilityLabel("Masal yaz")
+        .accessibilityLabel(createLabel)
         .accessibilityIdentifier("kidTab.Masal yaz")
         .accessibilityShowsLargeContentViewer {
             MPIcon(Self.createSymbol, size: MP.G.lg, weight: .bold, symbolOnly: true)
-            Text("Masal yaz")
+            Text(verbatim: createLabel)
         }
     }
 

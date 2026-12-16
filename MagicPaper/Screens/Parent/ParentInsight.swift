@@ -74,6 +74,12 @@ enum ParentInsight {
         return parts.joined(separator: " ")
     }
 
+    /// En çok okunan masal (15 Aralık 2026): olanı söyler, gelişim iddiası yok.
+    /// "En çok okunan masal: “Böğürtlen Tutuyor”, 4 kez."
+    static func mostReadSentence(title: String, completions: Int) -> String {
+        "En çok okunan masal: “\(title)”, \(completions) kez."
+    }
+
     /// "a", "a ve b", "a, b ve c".
     static func listed(_ items: [String]) -> String {
         guard items.count > 1, let last = items.last else { return items.first ?? "" }

@@ -212,9 +212,11 @@ extension ReaderStory {
         // İthaf kapağın arkasındadır: kapaksız (görselli) masal ithafla
         // açılmasın, boş masal da ithaf taşımasın.
         let dedicated = hasCoverLeaf && !pages.isEmpty && StoryColophon.hasDedication(story)
-        self.dedication = dedicated
+        var dedication = dedicated
             ? StoryColophon.dedication(childName: story.childName, date: story.createdAt, language: story.language)
             : nil
+        dedication?.opening = StoryColophon.ritualOpening(for: story)
+        self.dedication = dedication
         self.leaves = (hasCoverLeaf ? [ReaderLeaf.cover] : [])
             + (dedicated ? [ReaderLeaf.dedication] : [])
             + pages.map(ReaderLeaf.page)

@@ -70,6 +70,8 @@ struct FirstRunView: View {
         facts = nil
         Task {
             do {
+                // Örtü yerine oturana kadar yazılmaz: sunum kayarken iş başlarsa takılır.
+                try await Task.sleep(for: .seconds(StoryPreparationScript.composeDelay))
                 let manager = StoryGenerationManager.shared
                 let mode = try StoryChoiceSources.current.resolveMode(
                     strategy: .surprise, requested: nil, forAge: profile.age,

@@ -1,3 +1,40 @@
+### 2026-12-16 · main · Akıcılık 2: ses, titreşim ve katalog ana iş parçacığından (#53'ün üstüne)
+
+- Batuhan: sayfalar arası geçişte takılma, masal yazış ekranında donma. Time Profiler ile ölçüldü (iPhone 17 Pro simülatörü), bulunan her şey ana iş parçacığından alındı:
+  - Sayfa çevirme: ses dosyası çevirme karesinde açılıyor, ses oturumu her seste yeniden kuruluyor, `play()`/`currentTime` eşzamanlı ses kuyruğu işi yapıyordu; sayfa sesi de iki kez çalıyordu (`MPSound.play(.page)` + `MPHaptics.pageTurn()`). Artık sesler tanıtım açılırken arka planda hazırlanıyor (`MPSound.warmUp`), oturum bir kez kuruluyor, çalma/durdurma seri ses kuyruğunda; sayfa sesi bir kez.
+  - Dokunsal desen (`.ahap`) her sayfada diskten okunuyor, motor eşzamanlı başlıyordu: desen bir kez okunup saklanıyor, motor `start(completionHandler:)` ile beklemeden başlıyor.
+  - Karşılama ekranı yaş bantlarını sorunca bütün katalog ana iş parçacığında okunup doğrulanıyordu (Debug'da ~2 sn donma; "Atla"dan sonra mor ekranda kalma). Katalog açılışta arka planda okunuyor (`OfflineStoryService.prewarm`, kilitli tek okuma); bantlar bir kez sayılıyor.
+- Bilerek değişmedi: App Store kanalındaki eski motor yolu (`service.compose`) hâlâ ana iş parçacığında (Release'te P56 yalnızca TestFlight'ta açık); açılıştaki tarihsel katalog doğrulaması (~150 ms) yerinde.
+- Doğrulama: düzeltme sonrası profilde katalog ana iş parçacığında ~2000 ms'den ~100 ms'ye indi. 20 test sınıfı (235 test) geçti, 1 atlandı; `Scripts/design_law_check.sh` temiz. Gerçek cihazda Instruments ile ölçülmedi.
+- Dosyalar: `MagicPaper/DesignSystem/MPSound.swift`, `MagicPaper/DesignSystem/MPHaptics.swift`, `MagicPaper/Screens/Intro/IntroFlowView.swift`, `MagicPaper/StoryEngineBridge/OfflineStoryService.swift`, ses ısıtması #53'ün ısıtma bloğuna eklendi. P56 yazımının arka plana alınması ve yazılıyor ekranı #53/#54'te; bu kayıttaki ölçümler #53'ten önce alındı.
+
+### 2026-12-16 · claude/project-thread-v8jcbn · Akıcılık: tanıtım geçişleri ve masal yazılırken donma
+
+- Batuhan: sayfa geçişlerinde ara ara takılma, masal yazılırken donma.
+- Tanıtım: sahnedeki süzülme, parıltı ve kapaktaki ad değişimi `TimelineView` ile her karede bütün sahneyi (gölgeli çıkartmalar, dokunma ve keyframe katmanları) yeniden kuruyordu; kaydırma kareleriyle üst üste binince kare kaçıyordu. Artık ekranın kendi tekrarlayan animasyonları (`IntroFloat`, `IntroPulse`), gövde yeniden kurulmuyor; kapaktaki ad yalnızca kendi görünümünü yeniler.
+- Beş arkadaşın portreleri ve orman kapağı (1024 px) orman sayfası kayarken ilk kez ana iş parçacığında çözülüyordu. Tanıtım açılırken arka planda gösterilecek ölçüde çözülüyor (`IntroImageCache`); ilk masalın paketi de o anda okunmaya başlıyor.
+- Masal yazılırken: P56 masalı ana iş parçacığında yazılıyordu, atölye animasyonu o sırada duruyordu. Yazım artık arka planda (`Task.detached`). İlk masal ekranı örtü yerine oturmadan yazmaya başlamıyor.
+- Test: Linux'ta derlenmedi. Görüntü testleri değişmemeli (önizlemede hareket kapalı).
+
+### 2026-12-16 · claude/project-thread-wcezng · Masal yazılıyor ekranı yeni yüz: ilk açılışın dili, atlama yok
+
+- Batuhan: "daha yeni bir yazılıyor sayfası", "onboardingde yaptığımız animasyonlara, efektlere benzer", "özenle hazırlanıyor hissi; o saniyeyi bekleyecek, en sonunda kitap hazır olacak".
+- Zemin masalın moduna göre ilk açılışın tek doygun rengi (macera sarı, öğrenme lila, uyku gece moru, diğerleri mor; `PreparationPalette`). Dev başlık (`MP.F.introDisplay`) ve durum cümlesi her adımda aşağıdan yükselir; üstte adım çizgileri dolar; parıltılar yavaşça yanıp söner.
+- Her adım bir iz bırakır: kadro (çocuk, arkadaş, Masal ailem) ve yaş/mod notları beyaz çipler olarak eğik yaylanır; beyaz kâğıtta masalın gerçek ilk cümlesi mürekkeple yazılır (öncesinde soluk satırlar); "Ragi okudu" mührü kâğıdın köşesine yapışır. Büyük Ragi sağ alttan taşar: kalemli, okurken kitaplı, hazır olunca kollar havada; poz değişince zıplar.
+- Masal hazır: kapak beyaz çerçevede yaylanarak gelir, "Masalı oku" (beyaz, kahraman boy) ve "Sonra oku". Masal yine 1,6 sn sonra kendiliğinden açılır (ilk masal ve VoiceOver hariç).
+- "Masalı aç" atlaması kalktı (7 Kasım kararının yerine); çıkış yalnızca sol üstteki X. `StoryPreparationScript.skipDelay` ve testi silindi; UI testleri kapağı/okuyucuyu bekliyor.
+- Kalkanlar: defter kapağı açılışı, sayfa çevirme, yıldız yolu, süzülen kâğıt gök, dönen kapak (`PreparationMotion.swift`, `PreparationNotebook.swift`). Yeni: `Preparation/PreparationParts.swift`.
+- Bilerek değişmedi: adımların sırası, metinleri, süreleri; masalın yazılması (PR #53'ün arka plan yazımına dokunulmadı).
+- AGENTS.md: ilk açılış istisnası bu ekranı da kapsıyor.
+- Test: Linux'ta derlenmedi; Mac'te derleme ve simülatör görüntüsü bekleniyor.
+
+### 2026-12-16 · main · Önce masal: masal sonu da onboarding'de ("Devam et")
+
+- Batuhan (15 Aralık 2026 gece): masal bitiminde ana sayfa görünüyordu. Onboarding'deki ilk masalın sonunda artık "Ana sayfaya dön" (gündüz) ya da "İyi geceler" (gece, ekranı karartıp "İyi geceler" bildirimi gösteriyordu) yok; tek düğme "Devam et", okuyucu kapanır ve doğrudan hesap oluşturma gelir (`MPAppState.readerInOnboarding`, `StoryEndingCopy.onboardingNext`).
+- Bilerek değişmedi: hesaptan sonraki masalların sonu aynı; ilk masalın akışı (`OnboardingFirstStoryView`, 077436f) aynı.
+- Doğrulama: iPhone 17 Pro simülatöründe temiz kurulumla baştan sona yürütüldü (Atla → ad → Masalı yaz → Masalı oku → son sayfa "Devam et" → "Ebeveyn hesabını oluştur"); ana sayfa hiçbir adımda görünmedi. `FirstRunFlowTests` + `AccountServiceTests` 25/25 geçti, `Scripts/design_law_check.sh` temiz. Gündüz masal sonu simülatörde görülmedi (gece saatiydi).
+- Dosyalar: `MagicPaper/Screens/MPAppState.swift`, `MagicPaper/Screens/StoryReader/StoryEndingLeaf.swift`, `MagicPaper/Views/OnboardingView.swift`.
+
 ### 2026-12-16 · claude/motor-macera-orgu-1797435540 · Macerada yeni örgüler: tek tek cesaret, oyuna katılmak, sora sora bulmak
 
 - 7-8 maceraya üç örgü: "tek tek cesaret" (çocuk yeni bir yerin önünde durur, küçük bir adım atar, sonra kendi adımlarıyla geçer), "oyuna katılmak" (çoktan başlamış bir oyuna hazırlanıp kendisi sorar) ve "sora sora bulmak" (bulduğu izi tek başına çözemez, sorarak bulur). 56 yeni satır.
@@ -7,13 +44,6 @@
 - Mevcut meslek satırları (fırıncı, postacı, öğretmen, beden öğretmeni) artık açıkça yalnız insan yol arkadaşına bağlı; davranış değişmedi. 7-8 ve 9-10'da kendini tanıma satırlarının eskileri kapanıştan sonraya, yenileri cesaret masalının sonuna bağlandı.
 - Sakin macera: çocuk korktuğu için değil, emin olmak istediği için durur; "korku", "cesur" kelimeleri satırlarda yok.
 - Test: StoryEngine CI'da (macOS). Telefonda denenmedi. Metinler taslak, Batuhan okuyacak.
-
-### 2026-12-16 · main · Önce masal: masal sonu da onboarding'de ("Devam et")
-
-- Batuhan (15 Aralık 2026 gece): masal bitiminde ana sayfa görünüyordu. Onboarding'deki ilk masalın sonunda artık "Ana sayfaya dön" (gündüz) ya da "İyi geceler" (gece, ekranı karartıp "İyi geceler" bildirimi gösteriyordu) yok; tek düğme "Devam et", okuyucu kapanır ve doğrudan hesap oluşturma gelir (`MPAppState.readerInOnboarding`, `StoryEndingCopy.onboardingNext`).
-- Bilerek değişmedi: hesaptan sonraki masalların sonu aynı; ilk masalın akışı (`OnboardingFirstStoryView`, 077436f) aynı.
-- Doğrulama: iPhone 17 Pro simülatöründe temiz kurulumla baştan sona yürütüldü (Atla → ad → Masalı yaz → Masalı oku → son sayfa "Devam et" → "Ebeveyn hesabını oluştur"); ana sayfa hiçbir adımda görünmedi. `FirstRunFlowTests` + `AccountServiceTests` 25/25 geçti, `Scripts/design_law_check.sh` temiz. Gündüz masal sonu simülatörde görülmedi (gece saatiydi).
-- Dosyalar: `MagicPaper/Screens/MPAppState.swift`, `MagicPaper/Screens/StoryReader/StoryEndingLeaf.swift`, `MagicPaper/Views/OnboardingView.swift`.
 
 ### 2026-12-15 · claude/project-thread-v8jcbn · Önce masal: rastgele ilk masal, sonra hesap
 
@@ -357,6 +387,21 @@ Bu dosya, MagicPaper Kids demo canvas'ının hafızası. Kaynak koddaki CLAUDE.m
 - Basılı kitap fiyatı belirlenmedi (ekranda "fiyat ve teslimat bir sonraki adımda" yazıyor).
 
 ## Değişiklik günlüğü
+
+### 2026-12-15 · claude/project-thread-64nie6 · Ritüel kapıları: PDF ve kitaplık yenilemesi
+
+- PDF kitapta da ithaf sayfasında açılış, künye sayfasında kapanış cümlesi (`MPStoryPDF`).
+- Okuyucu kapanınca kitaplık yenilenir (`.mpStoryUsageChanged`); "En çok okunan" 3. okumadan hemen sonra görünür.
+- Boşluklu çocuk adında kapanış cümlesi yazılmaz. Test: StoryColophonTests'e bir assert; testler CI'da koşar. Simülatörde görülmedi.
+
+### 2026-12-15 · claude/project-thread-64nie6@cd7557f · Ritüel kapıları ve en çok okunan masal
+
+- İthaf yaprağında, ithafın üstünde "Bir varmış, bir yokmuş…" (İngilizcede "Once upon a time…"). Masal sonunda, gündüz ve gece, künyenin üstünde "Gökten üç elma düştü: biri anlatana, biri dinleyene, biri de <ad>'a." (`StoryColophon.ritualOpening/ritualClosing`).
+- En az 3 kez tamamlanmış, en çok okunan masal: kitaplıkta "En çok okunan · Dün", Büyükler için'de "En çok okunan masal: “<başlık>”, <n> kez." (`StoryUsageStore.mostRead`).
+- Bilerek değişmedi: masal metni, motor, P56 paketi; klasikler ve metni zaten bu cümlelerle açılan/kapanan masallar; yıldız, rozet ve kapak rozeti.
+- Kaynak: Bernays raporu (10 Aralık), plan `docs/superpowers/plans/2026-12-15-rituel-ve-tekrar.md`.
+- Test: yeni birim testleri yazıldı (StoryColophonTests, MostReadStoryTests, LibraryShelfModelTests, KidCornerTabTests); bu ortamda Swift yok, testler CI'da koşar. `design_law_check.sh` temiz. Simülatörde görülmedi.
+- Dosyalar: StoryColophon.swift, ReaderStory.swift, StoryDedicationLeaf.swift, StoryEndingLeaf.swift, StoryUsageStore.swift, LibraryShelfModel.swift, LibraryView.swift, ParentInsight.swift, ParentOverviewView.swift.
 
 ### 2026-12-15 · claude/agents-kararlar · CLAUDE.md ve AGENTS.md güncellendi
 
