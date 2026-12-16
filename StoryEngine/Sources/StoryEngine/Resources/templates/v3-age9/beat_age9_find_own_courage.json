@@ -55,7 +55,7 @@
       "id": "a9_fc_04",
       "visual": [{"subject": "companion", "presence": "present", "states": []}],
       "visualReview": "auto",
-      "text": "{{companion.name}} yanında yürüyordu ama onu ne çekiyor ne itiyordu. Adımları atan {{child.name}}'di ve bunu bilmek, yürümenin kendisinden bile iyi geliyordu. Her adımda biraz daha dik durdu, biraz daha uzağa baktı.",
+      "text": "{{companion.name}} yanında yürüyordu ama onu ne çekiyor ne itiyordu. Her adımı {{child.name}} kendisi atıyordu ve bunu bilmek, yürümekten bile iyi geliyordu. Yürüdükçe biraz daha dik durdu, biraz daha uzağa baktı.",
       "requiredSlots": [
         "child.name",
         "companion.name"

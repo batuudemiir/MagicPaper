@@ -48,7 +48,7 @@
       "id": "a7_fc_04",
       "visual": [{"subject": "companion", "presence": "present", "states": []}],
       "visualReview": "auto",
-      "text": "{{companion.name}} yanında yürüyordu ama onu çekmiyordu. Adımları atan {{child.name}}'di. Bunu bilmek ona iyi geldi. Her adımda biraz daha dik yürüdü.",
+      "text": "{{companion.name}} yanında yürüyordu ama onu çekmiyordu. Her adımı {{child.name}} kendisi atıyordu. Bunu bilmek ona iyi geldi. Yürüdükçe biraz daha dikleşti.",
       "requiredSlots": [
         "child.name",
         "companion.name"
