@@ -31,6 +31,9 @@ struct OnboardingView: View {
     @State private var starting = false
     @State private var welcomed = false
     @State private var band: AgeBand = AgeBandResolver.bands[1]
+    /// "Önce masal": ilk masal karşılamanın içinde yazılır ve okunur (Batuhan,
+    /// 15 Aralık 2026). Ana sayfa arkada görünmez; masal kapanınca hesap gelir.
+    @State private var firstStoryChild: FirstStoryChild?
     @FocusState private var nameFocused: Bool
     @AccessibilityFocusState private var headingFocused: Bool
 
@@ -126,6 +129,9 @@ struct OnboardingView: View {
         }
         .scrollDismissesKeyboard(.interactively)
         .background(MPColor.backgroundKid.ignoresSafeArea())
+        .fullScreenCover(item: $firstStoryChild, onDismiss: finishAfterFirstStory) { child in
+            OnboardingFirstStoryView(childName: child.name) { firstStoryChild = nil }
+        }
     }
 
     // MARK: - Önce masal: ad ve yaş
@@ -200,11 +206,21 @@ struct OnboardingView: View {
 
     private func finish() {
         if storyFirst {
-            // ContentView ilk profil için kısa masal akışını açar.
+            // İlk masal burada, karşılamanın üstünde yazılır ve okunur.
             let profile = profileManager.createProfile(name: trimmedName, age: chosenBand.upperBound, profileType: .child)
             profileManager.switchProfile(to: profile)
-            UserDefaults.standard.set(true, forKey: MPWelcome.beginFirstStoryKey)
+            firstStoryChild = FirstStoryChild(name: profile.name)
+            return
         }
+        profileManager.completeOnboarding()
+        isOnboardingComplete = true
+    }
+
+    /// İlk masal okundu, yarıda kapandı ya da geçildi: kapı hesap oluşturmaya geçer.
+    private func finishAfterFirstStory() {
+        lampLit = false
+        starting = false
+        MPWelcome.markFirstStoryDone()
         profileManager.completeOnboarding()
         isOnboardingComplete = true
     }
@@ -214,6 +230,50 @@ struct OnboardingView: View {
         UserDefaults.standard.set(true, forKey: MPWelcome.signInFirstKey)
         profileManager.completeOnboarding()
         isOnboardingComplete = true
+    }
+}
+
+private struct FirstStoryChild: Identifiable {
+    let name: String
+    var id: String { name }
+}
+
+/// "Önce masal"ın ilk masalı, baştan sona karşılamanın içinde: masal atölyesi,
+/// "Masalı oku" ya da "Şimdilik geç", okuyucu. Uygulamanın kendi durumu henüz
+/// yok; okuyucu bu ekranın kendi `MPAppState`'iyle açılır.
+private struct OnboardingFirstStoryView: View {
+    let childName: String
+    let onClose: () -> Void
+
+    @StateObject private var app = MPAppState()
+    @ObservedObject private var settings = MPSettingsStore.shared
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @State private var story: Story?
+
+    var body: some View {
+        ZStack {
+            if let story {
+                // Okuyucu kapanınca (dismiss) bu örtü de kapanır.
+                StoryReaderView(story: story, startingPage: 0)
+                    .environmentObject(app)
+                    .environmentObject(settings)
+                    .transition(.opacity)
+            } else {
+                FirstRunView(childName: childName, beforeAccount: true, onFinish: { built in
+                    guard let built else { onClose(); return }
+                    // Masal sonu "Ana sayfaya dön" değil "Devam et" der: sırada hesap var.
+                    app.readerInOnboarding = true
+                    withAnimation(reduceMotion ? nil : MP.M.gated(MP.M.base)) { story = built }
+                }, onSaveForLater: onClose)
+                .transition(.opacity)
+            }
+        }
+        .onDisappear {
+            // Masal sonundaki "Bir masal daha": hesap ve onaydan sonra ikinci masal açılır.
+            if case .create = app.afterReader {
+                UserDefaults.standard.set(true, forKey: MPWelcome.continueAfterSignInKey)
+            }
+        }
     }
 }
 

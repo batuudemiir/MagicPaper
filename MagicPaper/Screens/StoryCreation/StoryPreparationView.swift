@@ -30,6 +30,8 @@ struct StoryPreparationView: View {
     var title: String = "Masal yazılıyor"
     var opensAutomatically = true
     var cancelTitle: String = "Vazgeç"
+    /// Masal hazırken ikinci düğme ("önce masal"da "Şimdilik geç").
+    var laterTitle: String = "Sonra oku"
 
     /// Kapağın ölçüsü: 2:3, en küçük iPhone'a da sığar.
     private static let coverSize = CGSize(width: 260, height: 390)
@@ -185,7 +187,7 @@ struct StoryPreparationView: View {
         if isDone {
             VStack(spacing: MPSpacing.xxs) {
                 MPButton(title: "Masalı oku", systemImage: "book", fullWidth: true, action: onRead)
-                MPButton(title: "Sonra oku", kind: .ghost, action: onCancel)
+                MPButton(title: laterTitle, kind: .ghost, action: onCancel)
             }
             .padding(.horizontal, MPSpacing.xxxl)
             .transition(.opacity)

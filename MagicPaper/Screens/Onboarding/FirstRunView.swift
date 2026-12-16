@@ -13,6 +13,8 @@ struct FirstRunView: View {
     static let firstStoryIDKey = "mp_firstStoryID"
 
     let childName: String
+    /// "Önce masal": ikinci düğme masalı geçer, ardından hesap oluşturma gelir.
+    var beforeAccount = false
     /// Masal hazırsa okunacak masal; `nil` ise ana sayfaya dönülür.
     let onFinish: (Story?) -> Void
     let onSaveForLater: () -> Void
@@ -46,7 +48,8 @@ struct FirstRunView: View {
                         onRead: { onFinish(story) },
                         onCancel: onSaveForLater,
                         title: "\(SeriesCopy.genitive(childName)) ilk masalı yazılıyor",
-                        opensAutomatically: false)
+                        opensAutomatically: false,
+                        laterTitle: beforeAccount ? FirstRunCopy.skip : "Sonra oku")
                     .transition(.opacity)
                 }
             }
@@ -86,6 +89,11 @@ struct FirstRunView: View {
             }
         }
     }
+}
+
+enum FirstRunCopy {
+    /// "Önce masal"da okumadan hesap oluşturmaya geçer; masal Kitaplık'ta kalır.
+    static let skip = "Şimdilik geç"
 }
 
 /// 09 · Bildirim izni ön ekranı.

@@ -1,3 +1,33 @@
+### 2026-12-16 · main · Önce masal: masal sonu da onboarding'de ("Devam et")
+
+- Batuhan (15 Aralık 2026 gece): masal bitiminde ana sayfa görünüyordu. Onboarding'deki ilk masalın sonunda artık "Ana sayfaya dön" (gündüz) ya da "İyi geceler" (gece, ekranı karartıp "İyi geceler" bildirimi gösteriyordu) yok; tek düğme "Devam et", okuyucu kapanır ve doğrudan hesap oluşturma gelir (`MPAppState.readerInOnboarding`, `StoryEndingCopy.onboardingNext`).
+- Bilerek değişmedi: hesaptan sonraki masalların sonu aynı; ilk masalın akışı (`OnboardingFirstStoryView`, 077436f) aynı.
+- Doğrulama: iPhone 17 Pro simülatöründe temiz kurulumla baştan sona yürütüldü (Atla → ad → Masalı yaz → Masalı oku → son sayfa "Devam et" → "Ebeveyn hesabını oluştur"); ana sayfa hiçbir adımda görünmedi. `FirstRunFlowTests` + `AccountServiceTests` 25/25 geçti, `Scripts/design_law_check.sh` temiz. Gündüz masal sonu simülatörde görülmedi (gece saatiydi).
+- Dosyalar: `MagicPaper/Screens/MPAppState.swift`, `MagicPaper/Screens/StoryReader/StoryEndingLeaf.swift`, `MagicPaper/Views/OnboardingView.swift`.
+
+### 2026-12-15 · claude/project-thread-v8jcbn · Önce masal: rastgele ilk masal, sonra hesap
+
+- Batuhan: "Masalı yaz"dan sonra seçim sorulmaz; çocuğun adıyla rastgele bir masal yazılır (mevcut `FirstRunView`, "Bana sürpriz yap" yolu). Masal hazır olunca "Masalı oku" ya da "Şimdilik geç"; okuyucu nerede kapanırsa kapansın ya da geçilince hesap oluşturma gelir. Masal Kitaplık'ta kalır.
+- Sayfa geçişinde komşu sayfanın başlığı ekrana taşıyordu (yazı sayfadan yavaş kaydığı için %18 içeride duruyordu). Yazı artık kendi sayfasında kırpılıyor ve kayarken soluyor.
+- Batuhan (15 Aralık 2026 gece): ilk masal açılırken ve kapanırken ana sayfa görünüyordu. İlk masal artık karşılamanın içinde, üstüne açılan örtüde yazılıyor ve okunuyor (`OnboardingFirstStoryView`); kapanınca doğrudan hesap oluşturma geliyor, ana sayfa hiç görünmüyor.
+- Test: Linux'ta derlenmedi; CI bekleniyor. Cihazda görülmedi.
+
+### 2026-12-15 · claude/project-thread-v8jcbn · Splash C + önce masal (onboarding 2)
+
+- Splash C: lansman ekranı yazısız mor (`Colors/actionPrimary`), beyaz flaş yok. İlk açılışta bir kez "masal lambası" anı: morda hilal büyüyerek belirir, beş parıltı sırayla yanar, lamba sesi; ~1,5 sn sonra ilk sayfa ("Bir varmış, bir yokmuş…") yerine oturur. Reduce Motion'da kısa çapraz geçiş.
+- Onboarding 2 "önce masal": karar (15 Aralık 2026, Batuhan) Debug ve TestFlight'ta açık (`MPFeatures.isTestFlight`: sanal alan makbuzu), App Store'da avukat onayına kadar kapalı (yalnızca imzalı uzak bayrak). Giriş ekranı da aynı kaynağı okuyor.
+- Sahne yazının altına geri alındı (sayfalama turunda çıkartmalar başlığın üstüne biniyordu).
+- Test: Linux'ta derlenmedi; CI bekleniyor. Cihazda görülmedi.
+
+### 2026-12-12 · claude/project-thread-v8jcbn · İlk açılış: geçişler ikinci tur
+
+- Batuhan "animasyon ve geçişler"i seçti. Sayfa artık parmağı izliyor: zemin rengi kaydırırken bir sonrakine karışıyor, yazı sayfadan yavaş, çıkartmalar hızlı kayıyor (derinlik); bırakınca ya da düğmeyle yaylanarak oturuyor, kenarlarda esniyor.
+- Başlık kelime kelime yükseliyor (`IntroWordFlow`, satır arası sıkı), ilerleme çizgisi dolarak ilerliyor.
+- Ragi iki sayfa arasında parmakla yürüyor, yeni sayfaya kısa bir zıplamayla iniyor, dokununca seviniyor (ses + titreşim). Anlatıcı sayfasının ışık dairesi Ragi'yle geliyor.
+- Çıkartmalara dokununca sallanıyor (titreşim + parıltı sesi). "Başlayalım"/"Atla": mor daire düğmeden yayılıp karşılamaya geçiyor.
+- Reduce Motion ve görüntü testi: tek sayfa, çapraz geçiş.
+- Test: Linux'ta derlenmedi; CI bekleniyor. Cihazda görülmedi.
+
 ### 2026-12-15 · claude/motor-faz1-uyku-1796741797 · Motor yığınının birleşme öncesi düzeltmeleri
 
 - 3-4 yaş "paylaşılan battaniye" uyku masalında 4. sayfa bazı mekân ve dost eşleşmelerinde kurulamıyordu; bu sayfaya beş kısa satır eklendi ("... yanına usulca sokuldu" gibi).
@@ -57,6 +87,13 @@
 - Yedek başlıklarda soru ya da ünlem işareti yok ve çocuğun adıyla başlamıyorlar.
 - Yeni test: her mekânın adında "-de/-da" eki doğru ünlüyle geliyor ("Gece Bahçesi'nde"), her dost ve keşifle yedek başlık temiz yazılıyor.
 - Test: StoryEngine CI'da (macOS). Telefonda denenmedi.
+
+### 2026-12-09 · claude/motor-gece-testi-1796807979 · Masal motoru testleri her gece
+
+- Masal motorunun tam testi (yaklaşık 50 dk) ve 2.400 masallık deneyi her gece 03:23'te (İstanbul) main üzerinde kendiliğinden koşacak. O gün main'e bir şey girmediyse atlanır. Tam testte hata çıkarsa iş kırmızı biter ve GitHub e-postası gider.
+- main'e açılan her PR'da yalnız hızlı tur koşar (seçili testler, birkaç dakika). Hata varsa PR'da kırmızı görünür.
+- Tam test ve hızlı tur artık kırmızı test varken kırmızı bitiyor (önceden tam test her zaman yeşil görünüyordu).
+- Test: iş akışı dosyası YAML olarak doğrulandı. Gece turu ancak main'e birleştikten sonra çalışır, ilk gece sonucu ondan sonra görülecek.
 
 ### 2026-12-04 · main, commit yok · Story art r5: Yıldız
 
@@ -312,6 +349,13 @@ Bu dosya, MagicPaper Kids demo canvas'ının hafızası. Kaynak koddaki CLAUDE.m
 - Kaynak: Bernays raporu (10 Aralık), plan `docs/superpowers/plans/2026-12-15-rituel-ve-tekrar.md`.
 - Test: yeni birim testleri yazıldı (StoryColophonTests, MostReadStoryTests, LibraryShelfModelTests, KidCornerTabTests); bu ortamda Swift yok, testler CI'da koşar. `design_law_check.sh` temiz. Simülatörde görülmedi.
 - Dosyalar: StoryColophon.swift, ReaderStory.swift, StoryDedicationLeaf.swift, StoryEndingLeaf.swift, StoryUsageStore.swift, LibraryShelfModel.swift, LibraryView.swift, ParentInsight.swift, ParentOverviewView.swift.
+
+### 2026-12-15 · claude/agents-kararlar · CLAUDE.md ve AGENTS.md güncellendi
+
+- Çalışma alanının `CLAUDE.md`'si (git dışı): başa "nasıl okunur" notu; 11 Aralık kararları (Masal ailem "Kim gelsin?"te, okuma paylaşımı varsayılan açık, koyu mod şimdilik aynı); rozet kurallarında "Benim köşem" → Profil; depo kökü düzeni (`legal/`, `_arsiv/`); yeni "Çalışma kuralları" bölümü (ortak checkout, main'e ileri sarma, iCloud " 2" tuzağı, disk, test yalnızca plan sonunda, simülatör demo komutu, gizli bilgi).
+- `AGENTS.md`: aynı üç karar ve Profil adı (iki dosya birlikte güncellenir kuralı).
+- Bilerek değişmedi: tasarım yasası ve öteki kararlar.
+- Test çalıştırılmadı: yalnızca belge.
 
 ### 2026-12-15 · claude/kok-duzeni · Depo kökü sadeleşti
 

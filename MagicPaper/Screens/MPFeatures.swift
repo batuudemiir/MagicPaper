@@ -35,14 +35,25 @@ enum MPFeatures {
         sleepModeVoiceReady && MPRemoteFlags.value(.sleepMode, default: true)
     }
 
+    /// "Önce masal" (onboarding 2): ilk masal hesaptan önce.
+    /// Karar (15 Aralık 2026, Batuhan): Xcode (Debug) ve TestFlight'ta açık; App Store
+    /// sürümünde avukat onayına kadar kapalı, yalnızca imzalı uzak bayrak açabilir.
     static var storyBeforeAccount: Bool {
         #if DEBUG
         let arguments = UserDefaults.standard.volatileDomain(forName: UserDefaults.argumentDomain)
         let value = arguments["mpStudyStoryFirst"] as? String
         if value == "YES" { return true }
         if value == "NO" { return false }
-        #endif
+        return true
+        #else
+        if isTestFlight { return true }
         return MPRemoteFlags.value(.storyBeforeAccount, default: false)
+        #endif
+    }
+
+    /// TestFlight kurulumu: makbuz sanal alandan gelir. App Store'da `receipt`.
+    static var isTestFlight: Bool {
+        Bundle.main.appStoreReceiptURL?.lastPathComponent == "sandboxReceipt"
     }
 }
 
