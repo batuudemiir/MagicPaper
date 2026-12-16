@@ -537,7 +537,7 @@
       "id": "a9_sca_02",
       "visual": [{"subject": "companion", "presence": "present", "states": []}],
       "visualReview": "auto",
-      "text": "Cevap, kapalı duran bir kapıyı aralamıştı. {{child.name}} gerisini kendisi yaptı: baktı, eşleştirdi, sonunda buldu. {{companion.name}} yanında gülümsüyordu. Soruyu soran da cevabı kullanan da {{child.name}}'di ve bu ikisi birlikte bir bütün oluyordu.",
+      "text": "Cevap, kapalı duran bir kapıyı aralamıştı. {{child.name}} gerisini kendisi yaptı: baktı, eşleştirdi, sonunda buldu. {{companion.name}} yanında gülümsüyordu. Soruyu soran da cevabı kullanan da {{child.name}} olmuştu; bu ikisi birlikte bir bütündü.",
       "requiredSlots": [
         "child.name",
         "companion.name"
