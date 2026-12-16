@@ -4,7 +4,7 @@
 
 Okul öncesi "önce arkadaş" akışında sesle okunan her cümle. Yeni akış tek sayfa: **Kim gelsin? → {Arkadaş} ile ne yapalım? → Kitap oluştur**; seçim yapılınca sıradaki soru altta açılır ve sayfa oraya kayar. Konu adımı ("Nereye gidelim?" / "Neyi öğrenelim?") bu yoldan kalktığı için onun cümleleri ve "Hazırsan Başla'ya dokun." artık yok.
 
-**Toplam 29 dosya.** ⚠️ işaretli 5 satır (arkadaş tanıtımları) henüz onaylı değil; sıra da (Kestane, Böğürtlen, Tarçın, Yıldız, Simit) onay bekliyor. Onaylarsan aynen kaydet; değiştirirsen yeni cümleyi bana yaz, koddaki metni de aynı yapayım.
+**Toplam 29 dosya.** Arkadaş tanıtımlarının metni 15 Aralık 2026'da güncellendi (kitaplardaki huylara göre); ses kayıtları henüz yok, dosya yoksa cihaz sesi okur.
 
 ## Dosyalar nasıl verilecek
 
@@ -30,11 +30,11 @@ Okul öncesi "önce arkadaş" akışında sesle okunan her cümle. Yeni akış t
 
 | # | Dosya adı | Kim söyler | Cümle | Durum |
 |---|---|---|---|---|
-| 8 | `ses_olustur_tanitim_kestane` | Kestane (kirpi) | Ben Kestane! Küçük adımlarla cesaret ederim. | ⚠️ onay bekliyor |
-| 9 | `ses_olustur_tanitim_bogurtlen` | Böğürtlen (ayı) | Ben Böğürtlen! Büyüğüm ama seni hep dinlerim. | ⚠️ onay bekliyor |
-| 10 | `ses_olustur_tanitim_tarcin` | Tarçın (tilki) | Ben Tarçın! Acele etmem, seni beklerim. | ⚠️ onay bekliyor |
-| 11 | `ses_olustur_tanitim_yildiz` | Yıldız (baykuş) | Ben Yıldız! Az konuşur, dikkatle bakarım. | ⚠️ onay bekliyor |
-| 12 | `ses_olustur_tanitim_simit` | Simit (kedi) | Ben Simit! Şehirden geldim, her şeyi merak ederim. | ⚠️ onay bekliyor |
+| 8 | `ses_olustur_tanitim_kestane` | Kestane (kirpi) | Ben Kestane! Korkunca top olurum, sonra yine denerim. | metin onaylı (15 Aralık), kayıt bekliyor |
+| 9 | `ses_olustur_tanitim_bogurtlen` | Böğürtlen (ayı) | Ben Böğürtlen! Uykun gelince sana ninni söylerim. | metin onaylı (15 Aralık), kayıt bekliyor |
+| 10 | `ses_olustur_tanitim_tarcin` | Tarçın (tilki) | Ben Tarçın! Burnum her kokuyu bulur. | metin onaylı (15 Aralık), kayıt bekliyor |
+| 11 | `ses_olustur_tanitim_yildiz` | Yıldız (baykuş) | Ben Yıldız! Benim hep bir sorum var. | metin onaylı (15 Aralık), kayıt bekliyor |
+| 12 | `ses_olustur_tanitim_simit` | Simit (kedi) | Ben Simit! Zilimi duyarsan, ben geldim! | metin onaylı (15 Aralık), kayıt bekliyor |
 | 13 | `ses_olustur_tanitim_surpriz` | Ragi | Sürpriz! Kim gelecek, birlikte göreceğiz. | |
 
 ## Son bölüm (Kitap oluştur düğmesinin üstündeki cümle)

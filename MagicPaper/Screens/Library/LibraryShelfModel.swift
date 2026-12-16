@@ -48,6 +48,9 @@ struct LibraryItem: Identifiable, Equatable {
     }
 
     var canResumeFromFirstPage = false
+    /// Çocuğun en çok okunan masalı (`StoryUsageStore.mostRead`, 15 Aralık
+    /// 2026). Kapak rozeti değişmez; anılması alt satırda, sayısız.
+    var isMostRead = false
 
     var isPartlyRead: Bool { (progress > 0 || canResumeFromFirstPage) && progress < 1 }
 
@@ -62,7 +65,8 @@ struct LibraryItem: Identifiable, Equatable {
     /// Kapağın altındaki satır: ne zaman (çocuğa süre gösterilmez, 24 Kasım kararı). Mod kapağın renginden ve
     /// simgesinden belli; klasikte "Klasik" yazar.
     var meta: String {
-        kind == .classic ? "Klasik · \(when)" : when
+        if kind == .classic { return "Klasik · \(when)" }
+        return isMostRead ? "En çok okunan · \(when)" : when
     }
 
     /// VoiceOver: kapakta renkle ve simgeyle verilen tür yazıyla da söylenir.
@@ -81,12 +85,13 @@ struct LibraryItem: Identifiable, Equatable {
         case .favorite: status = "favori"
         case nil: status = progress >= 1 ? "okundu" : nil
         }
-        return [kindLabel, status].compactMap { $0 }.joined(separator: ", ")
+        return [kindLabel, isMostRead ? "en çok okunan" : nil, status].compactMap { $0 }.joined(separator: ", ")
     }
 
     static func == (lhs: LibraryItem, rhs: LibraryItem) -> Bool {
         lhs.id == rhs.id && lhs.progress == rhs.progress && lhs.isFavorite == rhs.isFavorite
             && lhs.page?.current == rhs.page?.current && lhs.canResumeFromFirstPage == rhs.canResumeFromFirstPage
+            && lhs.isMostRead == rhs.isMostRead
             && lhs.title == rhs.title && lhs.episode?.number == rhs.episode?.number
             && lhs.lastActivity == rhs.lastActivity && lhs.art == rhs.art && lhs.when == rhs.when
     }
@@ -238,6 +243,7 @@ extension LibraryShelfModel {
     static func build(stories: [Story],
                       isFavorite: (UUID) -> Bool,
                       seriesTotal: (Story) -> Int? = { _ in nil },
+                      mostRead: UUID? = nil,
                       classics: [(tale: ClassicTale, fraction: Double, openedAt: Date)] = [],
                       art: (Story) -> MPBookCover.Art = LibraryShelfModel.coverArt,
                       now: Date = Date(), calendar: Calendar = .current,
@@ -259,7 +265,8 @@ extension LibraryShelfModel {
                                searchText: fold(words.compactMap { $0 }.joined(separator: " ")),
                                page: story.pages.isEmpty ? nil
                                    : (min((story.lastReadPage ?? 0) + 1, story.pages.count), story.pages.count),
-                               canResumeFromFirstPage: MPContinueReading.isResumable(story))
+                               canResumeFromFirstPage: MPContinueReading.isResumable(story),
+                               isMostRead: story.id == mostRead)
         }
         list += classics.map { entry in
             let tale = entry.tale
