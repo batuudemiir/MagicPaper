@@ -1,0 +1,119 @@
+{
+  "schemaVersion": 3,
+  "beat": "small_step",
+  "locale": "tr",
+  "ageBand": "7-8",
+  "editorialNote": "7-8 bandı, macera genişlemesi (16 Aralık 2026). Uzunluk ve cümle sınırı 5-6 ile aynı (sayfa 18-38 kelime, cümle en çok 14); fark seste: çocuk kendi akıl yürütmesini söyler, küçük bir mizah taşır. Sakin macera: çocuk korktuğu için değil, emin olmak istediği için durur. Kimse acele ettirmez, kimse çocuğu övmez. Taslak, Batuhan okuyacak. Sayfa 5, II-1. Gerçekten küçük bir parça ve mutlaka tutar; arkadaş çocuğu tutmaz.",
+  "lengthClasses": {
+    "solo": "18-38 words — the whole page"
+  },
+  "variants": [
+    {
+      "id": "a7_ss_01",
+      "text": "{{child.name}} sadece bir adım attı. Tek bir adım. Ayağının altı sağlamdı ve hiçbir şey olmadı. \"Demek ki bir adım oluyormuş,\" dedi, biraz da kendine gülerek.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "afterBeat": [
+        "hesitate",
+        "prepare"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_ss_01"
+    },
+    {
+      "id": "a7_ss_02",
+      "text": "Önce parmak ucuyla yokladı {{child.name}}, sonra bütün ayağını koydu. Tuttu. Hiçbir şey sallanmadı. Bir süre öylece durdu ve bunun tadını çıkardı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "afterBeat": [
+        "hesitate",
+        "prepare"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_ss_02"
+    },
+    {
+      "id": "a7_ss_03",
+      "text": "\"Sadece bir adım,\" dedi {{child.name}}. Attı o adımı. Dünya yerinde duruyordu, ağaçlar da evler de. Hatta biraz sıkılmış gibiydiler. Bu {{child.name}}'i güldürdü.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "afterBeat": [
+        "hesitate",
+        "prepare"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_ss_03"
+    },
+    {
+      "id": "a7_ss_04",
+      "text": "{{child.name}} kendine küçük bir hedef koydu: şu taşa kadar, daha uzağa değil. Taşa vardı ve durdu. Hiçbir şey olmamıştı. Sadece bulunduğu yer değişmişti.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "afterBeat": [
+        "hesitate",
+        "prepare"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_ss_04"
+    },
+    {
+      "id": "a7_ss_05",
+      "text": "{{child.name}} elini uzattı ve dokundu. Sandığından daha yumuşaktı. Bu kez elini geri çekmedi. \"Tamam,\" dedi, \"bunu artık biliyorum.\"",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "afterBeat": [
+        "hesitate",
+        "prepare"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_ss_05"
+    },
+    {
+      "id": "a7_ss_06",
+      "visual": [{"subject": "companion", "presence": "present", "states": []}],
+      "visualReview": "auto",
+      "text": "{{companion.name}} bakarken {{child.name}} küçük bir adım attı. Sonra bir tane daha, ama ilkinden büyük değil. İki küçük adım, bir büyük adımdan kolaydı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "afterBeat": [
+        "hesitate",
+        "prepare"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_ss_06"
+    },
+    {
+      "id": "a7_ss_07",
+      "text": "Bir adım. {{child.name}} durup ayaklarına baktı, ikisi de yerindeydi. Bu kadar basit miydi? Belki de öyleydi. Yine de acele etmedi, bir an daha bekledi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "afterBeat": [
+        "hesitate",
+        "prepare"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_ss_07"
+    },
+    {
+      "id": "a7_ss_08",
+      "text": "{{child.name}} üç küçük adım attı ve durdu. Arkasına baktı: başladığı yer hâlâ oradaydı, kaçmamıştı. Bu, nedense içini rahatlattı. Geri dönmek istese dönebilirdi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "afterBeat": [
+        "hesitate",
+        "prepare"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_ss_08"
+    }
+  ]
+}

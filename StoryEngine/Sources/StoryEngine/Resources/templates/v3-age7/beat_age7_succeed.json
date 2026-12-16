@@ -248,6 +248,9 @@
       "lengthClass": "solo",
       "afterBeat": [
         "ask_for_help"
+      ],
+      "natureRequire": [
+        "person"
       ]
     },
     {
@@ -263,6 +266,9 @@
       "lengthClass": "solo",
       "afterBeat": [
         "ask_for_help"
+      ],
+      "natureRequire": [
+        "person"
       ]
     },
     {
@@ -377,6 +383,9 @@
       "move": "h5_a7_sc_j_ah_01",
       "afterBeat": [
         "ask_for_help"
+      ],
+      "natureRequire": [
+        "person"
       ]
     },
     {
@@ -393,6 +402,9 @@
       "move": "h5_a7_sc_j_ah_02",
       "afterBeat": [
         "ask_for_help"
+      ],
+      "natureRequire": [
+        "person"
       ]
     },
     {
@@ -439,6 +451,124 @@
       "afterBeat": [
         "persist"
       ]
+    },
+    {
+      "id": "a7_scc_01",
+      "text": "{{child.name}} öbür tarafa vardı. Kalbi hızlı atıyordu ama gülüyordu. Dönüp geldiği yola baktı. \"O kadar da uzun değilmiş,\" dedi kendi kendine.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "afterBeat": [
+        "find_own_courage"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_scc_01"
+    },
+    {
+      "id": "a7_scc_02",
+      "visual": [{"subject": "companion", "presence": "present", "states": []}],
+      "visualReview": "auto",
+      "text": "Ve işte oradaydı. {{child.name}} geçmişti, hem de kendi adımlarıyla. Az sonra {{companion.name}} yanına geldi. İkisi bir süre hiç konuşmadan etrafa baktı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "afterBeat": [
+        "find_own_courage"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_scc_02"
+    },
+    {
+      "id": "a7_scc_03",
+      "text": "Son adım da atıldı. {{child.name}} durdu ve yeni yeri seyretti. Buradan her şey başka görünüyordu, geldiği taraf bile. Gelmeye değermiş, diye düşündü.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "afterBeat": [
+        "find_own_courage"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_scc_03"
+    },
+    {
+      "id": "a7_scc_04",
+      "text": "{{child.name}} vardığında bir kahkaha attı. Neye güldüğünü kendisi de bilmiyordu. Belki de az önce orada uzun uzun durmasına gülüyordu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "afterBeat": [
+        "find_own_courage"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_scc_04"
+    },
+    {
+      "id": "a7_sca_01",
+      "text": "Sormak işe yaramıştı. {{child.name}} aldığı cevapla yolunu buldu. Tek başına bu kadar kolay olmazdı. Bunu bilmek onu hiç rahatsız etmedi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "afterBeat": [
+        "ask_for_help"
+      ],
+      "natureRequire": [
+        "animal",
+        "fantastic"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_sca_01"
+    },
+    {
+      "id": "a7_sca_02",
+      "visual": [{"subject": "companion", "presence": "present", "states": []}],
+      "visualReview": "auto",
+      "text": "Cevap güzeldi. {{child.name}} önce inanamadı, sonra gülümsedi. Bir soru, kapalı duran bir şeyi açmıştı. Yanındaki {{companion.name}} sevinçle zıpladı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "afterBeat": [
+        "ask_for_help"
+      ],
+      "natureRequire": [
+        "animal",
+        "fantastic"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_sca_02"
+    },
+    {
+      "id": "a7_sca_03",
+      "text": "{{child.name}} cevabı aldı ve gerisini kendisi yaptı. Sormak yolu göstermişti, yürümek yine ona kalmıştı. İkisi de iyi gelmişti.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "afterBeat": [
+        "ask_for_help"
+      ],
+      "natureRequire": [
+        "animal",
+        "fantastic"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_sca_03"
+    },
+    {
+      "id": "a7_sca_04",
+      "text": "Bir soru, bir cevap, ve her şey yerine oturdu. {{child.name}} şaşırdı: neden daha önce sormamıştı? Bir dahaki sefere bu kadar beklemeyecekti.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "afterBeat": [
+        "ask_for_help"
+      ],
+      "natureRequire": [
+        "animal",
+        "fantastic"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_sca_04"
     }
   ]
 }

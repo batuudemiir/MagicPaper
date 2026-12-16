@@ -292,6 +292,197 @@
       "natureRequire": [
         "person"
       ]
+    },
+    {
+      "id": "a7_ahj_01",
+      "text": "{{child.name}} yaklaştı ve sorusunu sordu: \"Ben de katılabilir miyim?\" Sesi biraz alçak çıktı ama cümle tamamdı. Sorduktan sonra omuzlarının hafiflediğini fark etti.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "afterBeat": [
+        "prepare"
+      ],
+      "natureRequire": [
+        "animal",
+        "fantastic"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_ahj_01"
+    },
+    {
+      "id": "a7_ahj_02",
+      "text": "Hazırladığı cümle tam zamanında geldi. \"Merhaba, ben {{child.name}}. Sıraya ben de girebilir miyim?\" Sormak, düşündüğünden çok daha kısa sürdü.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "afterBeat": [
+        "prepare"
+      ],
+      "natureRequire": [
+        "animal",
+        "fantastic"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_ahj_02"
+    },
+    {
+      "id": "a7_ahj_03",
+      "text": "{{child.name}} bir kez yutkundu ve sordu. Prova ettiği gibi olmadı, biraz hızlı, biraz karışık. Ama soru sorulmuştu. Gerisi artık cevabındı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "afterBeat": [
+        "prepare"
+      ],
+      "natureRequire": [
+        "animal",
+        "fantastic"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_ahj_03"
+    },
+    {
+      "id": "a7_ahj_04",
+      "visual": [{"subject": "companion", "presence": "present", "states": []}],
+      "visualReview": "auto",
+      "text": "{{companion.name}} yanında durdu, konuşan {{child.name}} oldu. \"Bir kişi daha olur mu?\" diye sordu. Soruyu kendisi sormuştu ve bunu biliyordu. Bu bile güzel bir şeydi.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "afterBeat": [
+        "prepare"
+      ],
+      "natureRequire": [
+        "animal",
+        "fantastic"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_ahj_04"
+    },
+    {
+      "id": "a7_ahj_05",
+      "text": "Araya girmek için doğru anı yakaladı {{child.name}}. \"Ben de oynayabilir miyim?\" dedi. Sesi beklediğinden daha sakin çıktı. Kendine biraz şaşırdı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "afterBeat": [
+        "prepare"
+      ],
+      "natureRequire": [
+        "animal",
+        "fantastic"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_ahj_05"
+    },
+    {
+      "id": "a7_aha_01",
+      "visual": [{"subject": "companion", "presence": "present", "states": []}],
+      "visualReview": "auto",
+      "text": "{{child.name}} kendi başına bulamayacağını anladı. Bunda utanılacak bir şey yoktu. {{companion.name}}'e döndü: \"Sen olsan nereye bakardın?\" Birlikte düşünmeye başladılar.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "afterBeat": [
+        "first_attempt"
+      ],
+      "natureRequire": [
+        "animal",
+        "fantastic"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_aha_01"
+    },
+    {
+      "id": "a7_aha_02",
+      "visual": [{"subject": "companion", "presence": "present", "states": []}],
+      "visualReview": "auto",
+      "text": "\"Bilmiyorum,\" dedi {{child.name}} sonunda. Bunu söylemek sandığından kolay oldu. Yanındaki {{companion.name}} bilmiyordu. \"O hâlde soralım,\" dedi {{child.name}}. \"Buralarda bilen biri vardır.\"",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "afterBeat": [
+        "first_attempt"
+      ],
+      "natureRequire": [
+        "animal",
+        "fantastic"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_aha_02"
+    },
+    {
+      "id": "a7_aha_03",
+      "text": "{{child.name}} oradan geçen birine seslendi: \"Bunu daha önce gördünüz mü?\" Adam durdu, düşündü, sonra bir yönü gösterdi. Tek bir işaret, yeni bir yol demekti.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "afterBeat": [
+        "first_attempt"
+      ],
+      "natureRequire": [
+        "animal",
+        "fantastic"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_aha_03"
+    },
+    {
+      "id": "a7_aha_04",
+      "text": "{{child.name}} sorusunu yüksek sesle sordu, kime sorduğunu bilmeden. Yakındaki bir pencere aralandı. \"Sabah o yöne gitti,\" dedi bir ses. {{child.name}} teşekkür etti.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "afterBeat": [
+        "first_attempt"
+      ],
+      "natureRequire": [
+        "animal",
+        "fantastic"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_aha_04"
+    },
+    {
+      "id": "a7_aha_05",
+      "visual": [{"subject": "companion", "presence": "present", "states": []}],
+      "visualReview": "auto",
+      "text": "{{child.name}} sormaya karar verdi. Önce {{companion.name}}'e, sonra ilk rastladığı kişiye. Herkes küçük bir parça biliyordu. Parçalar yan yana gelince bir yön çıktı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "afterBeat": [
+        "first_attempt"
+      ],
+      "natureRequire": [
+        "animal",
+        "fantastic"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_aha_05"
+    },
+    {
+      "id": "a7_aha_06",
+      "visual": [{"subject": "companion", "presence": "present", "states": []}],
+      "visualReview": "auto",
+      "text": "\"Sormak da aramanın bir yolu,\" dedi {{child.name}}. {{companion.name}} itiraz etmedi. Birlikte sordular, dinlediler, bir daha sordular. Her cevap aramayı biraz küçülttü.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "afterBeat": [
+        "first_attempt"
+      ],
+      "natureRequire": [
+        "animal",
+        "fantastic"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_aha_06"
     }
   ]
 }
