@@ -98,7 +98,7 @@ struct IntroBookCard: View {
 
     var body: some View {
         let height = width * 4 / 3
-        Image("Covers/cover-world-orman")
+        introCachedImage(name: IntroImageCache.coverAsset)
             .resizable()
             .scaledToFill()
             .frame(width: width, height: height)
@@ -131,7 +131,7 @@ struct IntroFriendSticker: View {
     let diameter: CGFloat
 
     var body: some View {
-        Image(decorative: asset)
+        introCachedImage(name: asset)
             .resizable()
             .scaledToFill()
             .frame(width: diameter * 1.08, height: diameter * 1.08)
@@ -169,4 +169,11 @@ struct IntroMinutesBadge: View {
             .mpShadow(MP.Sh.lifted)
             .accessibilityHidden(true)
     }
+}
+
+/// Önceden çözülmüş resim varsa o, yoksa katalogdaki (`IntroImageCache`).
+@MainActor
+private func introCachedImage(name: String) -> Image {
+    if let ready = IntroImageCache.shared.image(name) { return Image(uiImage: ready) }
+    return Image(decorative: name)
 }
