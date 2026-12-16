@@ -43,11 +43,11 @@ enum LittleCreationCopy {
     static func intro(for companionID: String, name: String) -> MPVoiceLine {
         let text: String
         switch companionID {
-        case "companion_hedgehog_pilot_001": text = "Ben Kestane! Küçük adımlarla cesaret ederim."
-        case "companion_bear_001":           text = "Ben Böğürtlen! Büyüğüm ama seni hep dinlerim."
-        case "companion_fox_pilot_001":      text = "Ben Tarçın! Acele etmem, seni beklerim."
-        case "companion_owl_pilot_001":      text = "Ben Yıldız! Az konuşur, dikkatle bakarım."
-        case "companion_city_cat_001":       text = "Ben Simit! Şehirden geldim, her şeyi merak ederim."
+        case "companion_hedgehog_pilot_001": text = "Ben Kestane! Korkunca top olurum, sonra yine denerim."
+        case "companion_bear_001":           text = "Ben Böğürtlen! Uykun gelince sana ninni söylerim."
+        case "companion_fox_pilot_001":      text = "Ben Tarçın! Burnum her kokuyu bulur."
+        case "companion_owl_pilot_001":      text = "Ben Yıldız! Benim hep bir sorum var."
+        case "companion_city_cat_001":       text = "Ben Simit! Zilimi duyarsan, ben geldim!"
         default:                             text = "Ben \(name)! Seninle gelmek isterim."
         }
         let key = friendKey(companionID).map { keyPrefix + "tanitim_" + $0 } ?? keyPrefix + "tanitim_diger"
