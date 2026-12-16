@@ -22,7 +22,10 @@
         "child.name"
       ],
       "lengthClass": "paired",
-      "move": "age9_a9_sr_01"
+      "move": "age9_a9_sr_01",
+      "afterBeat": [
+        "warm_close"
+      ]
     },
     {
       "id": "a9_sr_02",
@@ -31,7 +34,10 @@
         "child.name"
       ],
       "lengthClass": "paired",
-      "move": "age9_a9_sr_02"
+      "move": "age9_a9_sr_02",
+      "afterBeat": [
+        "warm_close"
+      ]
     },
     {
       "id": "a9_sr_03",
@@ -40,7 +46,10 @@
         "child.name"
       ],
       "lengthClass": "paired",
-      "move": "age9_a9_sr_03"
+      "move": "age9_a9_sr_03",
+      "afterBeat": [
+        "warm_close"
+      ]
     },
     {
       "id": "a9_sr_04",
@@ -49,7 +58,10 @@
         "child.name"
       ],
       "lengthClass": "paired",
-      "move": "age9_a9_sr_04"
+      "move": "age9_a9_sr_04",
+      "afterBeat": [
+        "warm_close"
+      ]
     },
     {
       "id": "a9_sr_05",
@@ -58,7 +70,10 @@
         "child.name"
       ],
       "lengthClass": "paired",
-      "move": "age9_a9_sr_05"
+      "move": "age9_a9_sr_05",
+      "afterBeat": [
+        "warm_close"
+      ]
     },
     {
       "id": "a9_sr_06",
@@ -67,7 +82,10 @@
         "child.name"
       ],
       "lengthClass": "paired",
-      "move": "age9_a9_sr_06"
+      "move": "age9_a9_sr_06",
+      "afterBeat": [
+        "warm_close"
+      ]
     },
     {
       "id": "a9_sr_07",
@@ -76,7 +94,70 @@
         "child.name"
       ],
       "lengthClass": "paired",
-      "move": "age9_a9_sr_07"
+      "move": "age9_a9_sr_07",
+      "afterBeat": [
+        "warm_close"
+      ]
+    },
+    {
+      "id": "a9_src_01",
+      "text": "{{child.name}} kendi hakkında yeni bir şey öğrendi: durup bakmak onu yavaşlatmıyordu, tam tersine doğru yere götürüyordu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "afterBeat": [
+        "succeed"
+      ],
+      "lengthClass": "paired",
+      "move": "a9_src_01"
+    },
+    {
+      "id": "a9_src_02",
+      "text": "Kimse bir şey söylemedi ama {{child.name}} biliyordu. Bugün kendi adımlarına güvenmişti ve adımları bu güveni boşa çıkarmamıştı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "afterBeat": [
+        "succeed"
+      ],
+      "lengthClass": "paired",
+      "move": "a9_src_02"
+    },
+    {
+      "id": "a9_src_03",
+      "text": "{{child.name}} içinden güldü. Eşiğin önünde beklemek de, sonunda onu geçmek de kendisine aitti; ikisinde de utanacak bir şey yoktu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "afterBeat": [
+        "succeed"
+      ],
+      "lengthClass": "paired",
+      "move": "a9_src_03"
+    },
+    {
+      "id": "a9_src_04",
+      "text": "{{child.name}} fark etti ki büyük bir yol, küçük bir adımla başlıyordu. Bunu okumuştu, ama bugün ilk kez kendi ayaklarıyla öğrenmişti.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "afterBeat": [
+        "succeed"
+      ],
+      "lengthClass": "paired",
+      "move": "a9_src_04"
+    },
+    {
+      "id": "a9_src_05",
+      "text": "Bugün {{child.name}} kendini biraz daha tanıdı: yavaş gitmek de gitmekti ve kendi hızında yürüyen hiçbir zaman geride kalmıyordu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "afterBeat": [
+        "succeed"
+      ],
+      "lengthClass": "paired",
+      "move": "a9_src_05"
     }
   ]
 }

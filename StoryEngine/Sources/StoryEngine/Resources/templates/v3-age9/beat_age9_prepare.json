@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 3,
+  "beat": "prepare",
+  "locale": "tr",
+  "ageBand": "9-10",
+  "editorialNote": "9-10 bandı, macera genişlemesi (16 Aralık 2026). AgeBand 9-10: masal 10 sayfa, sayfa 30-60 kelime, cümle en çok 20. Düşünce adım adım kurulur, mizah kendine yöneliktir, ses sıcak ve sakindir. Çocuk korktuğu için değil, emin olmak istediği için durur. 'Hemen', 'anında' yok; kimse çocuğu övmez. Taslak, Batuhan okuyacak. Sayfa 6, II-1 (9-10). Bir şey denemez, hazırlanır: yolu kafasında yürür, planını söyler.",
+  "lengthClasses": {
+    "solo": "30-60 words — the whole page"
+  },
+  "bannedConstructions": [
+    "hemen",
+    " anında",
+    "yapay zeka",
+    "üret",
+    "oluştur"
+  ],
+  "variants": [
+    {
+      "id": "a9_pr_01",
+      "text": "{{child.name}} kafasında yolu baştan sona bir kez yürüdü. Nereye basacağını, nerede duracağını, ne zaman soluklanacağını tek tek düşündü. Sonra bir kez daha yürüdü. İkinci yürüyüş birincisinden kısa sürdü. Demek ki hazırlanmak, yolu kısaltan bir şeydi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "afterBeat": [
+        "hesitate"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_pr_01"
+    },
+    {
+      "id": "a9_pr_02",
+      "text": "Önce ayakkabılarının bağlarını kontrol etti {{child.name}}. Sonra ceplerini, sonra nefesini. Bunların bazısının yolla hiçbir ilgisi yoktu ve bunu biliyordu. Ama hazırlık bir sıra işiydi ve sıranın kendisi, adım adım, insanı sakinleştiriyordu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "afterBeat": [
+        "hesitate"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_pr_02"
+    },
+    {
+      "id": "a9_pr_03",
+      "visual": [{"subject": "companion", "presence": "present", "states": []}],
+      "visualReview": "auto",
+      "text": "{{child.name}} planını {{companion.name}}'e anlattı: \"Önce şuraya kadar, sonra duracağım, sonra bakacağım.\" Planı yüksek sesle söyleyince kulağına daha mantıklı geldi. {{companion.name}} tek bir soru sordu ve {{child.name}} cevabını biliyordu. Bu iyi bir işaretti.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "afterBeat": [
+        "hesitate"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_pr_03"
+    },
+    {
+      "id": "a9_pr_04",
+      "text": "Derin bir nefes, düz omuzlar, sakin bir yüz. {{child.name}} bunları sırayla yaptı, bir pilotun kalkıştan önceki listesi gibi. Kimse onu izlemiyordu belki, ama içeride bir şeyler yerli yerine oturdu. Liste bitince ayakları da hazırdı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "afterBeat": [
+        "hesitate"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_pr_04"
+    },
+    {
+      "id": "a9_pr_05",
+      "text": "{{child.name}} bir yedek plan bile kurdu: işler beklediği gibi gitmezse geri dönecek, biraz daha bakıp yeniden deneyecekti. Yedek planı olunca asıl plan daha hafif geldi. Geri dönmek bir seçenek olunca, ileri gitmek de bir zorunluluk değil, bir tercih oldu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "afterBeat": [
+        "hesitate"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_pr_05"
+    },
+    {
+      "id": "a9_pr_06",
+      "text": "Ne yapacağını değil, ilk adımda ne hissedeceğini düşündü {{child.name}}. Muhtemelen biraz heyecan, biraz da merak. İkisi de tanıdık duygulardı. Tanıdık duygularla yola çıkmak, bilinmeyen bir yolu biraz daha bilinir kılıyordu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "afterBeat": [
+        "hesitate"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_pr_06"
+    }
+  ]
+}

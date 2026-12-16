@@ -293,6 +293,111 @@
       "natureRequire": [
         "person"
       ]
+    },
+    {
+      "id": "a9_aha_01",
+      "visual": [{"subject": "companion", "presence": "present", "states": []}],
+      "visualReview": "auto",
+      "text": "{{child.name}} kendi başına bulamayacağını kabul etti. Bunu kabul etmek sandığından kolaydı, hatta biraz rahatlatıcıydı. {{companion.name}}'e döndü: \"Sen olsan nereye bakardın?\" O da bilmiyordu, ama ikisi birlikte düşününce yeni bir fikir çıktı: sormak.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "afterBeat": [
+        "first_attempt"
+      ],
+      "natureRequire": [
+        "animal",
+        "fantastic"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_aha_01"
+    },
+    {
+      "id": "a9_aha_02",
+      "text": "\"Bilmiyorum,\" dedi {{child.name}} sonunda ve bu iki kelime ona bir kapı gibi geldi. Oradan geçen birine seslendi: \"Bunu daha önce gördünüz mü?\" Adam durdu, düşündü, sonra bir yönü gösterdi. Tek bir işaret, yeni bir yol demekti.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "afterBeat": [
+        "first_attempt"
+      ],
+      "natureRequire": [
+        "animal",
+        "fantastic"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_aha_02"
+    },
+    {
+      "id": "a9_aha_03",
+      "text": "{{child.name}} sorusunu yüksek sesle sordu, cevabın nereden geleceğini bilmeden. Yakındaki bir pencere aralandı ve bir ses, sabah o yönde bir şey gördüğünü söyledi. {{child.name}} teşekkür etti. Bazen soru, cevabın kapısını kendisi çalıyordu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "afterBeat": [
+        "first_attempt"
+      ],
+      "natureRequire": [
+        "animal",
+        "fantastic"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_aha_03"
+    },
+    {
+      "id": "a9_aha_04",
+      "visual": [{"subject": "companion", "presence": "present", "states": []}],
+      "visualReview": "auto",
+      "text": "Sormaya karar verdi {{child.name}}. Önce {{companion.name}}'e, sonra ilk rastladığı kişiye, sonra bir sonrakine. Herkes küçük bir parça biliyordu; kimse bütünü bilmiyordu. Parçalar yan yana gelince, {{child.name}}'in gözünün önünde bir yön belirdi.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "afterBeat": [
+        "first_attempt"
+      ],
+      "natureRequire": [
+        "animal",
+        "fantastic"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_aha_04"
+    },
+    {
+      "id": "a9_aha_05",
+      "visual": [{"subject": "companion", "presence": "present", "states": []}],
+      "visualReview": "auto",
+      "text": "\"Sormak da aramanın bir yolu,\" dedi {{child.name}}, biraz da kendini ikna etmek için. {{companion.name}} itiraz etmedi. Birlikte sordular, dinlediler, bir daha sordular. Her cevap aramayı biraz daha küçülttü, ta ki geriye tek bir ihtimal kalana kadar.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "afterBeat": [
+        "first_attempt"
+      ],
+      "natureRequire": [
+        "animal",
+        "fantastic"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_aha_05"
+    },
+    {
+      "id": "a9_aha_06",
+      "text": "{{child.name}} bulduğu izi oradakilere gösterdi. \"Bunun nereden geldiğini bilen var mı?\" Bir süre kimse konuşmadı. Sonra biri, dün akşam buna benzer bir şey gördüğünü hatırladı. {{child.name}} bu küçük hatırlamayı bir ipin ucu gibi tuttu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "afterBeat": [
+        "first_attempt"
+      ],
+      "natureRequire": [
+        "animal",
+        "fantastic"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_aha_06"
     }
   ]
 }
