@@ -333,16 +333,23 @@ extension StoryGenerationManager {
                         // Okuma geçmişi (27 Kasım): okunanlar atlanır, göz atılanlar
                         // sonra gelir, Sürpriz çocuğun bitirdiği arkadaşlara yaslanır.
                         let usage = p56Usage.stats(for: profile.id)
-                        var story = try p56Writer.write(
-                            context: context, mode: mode, strategy: strategy,
-                            safety: service.currentSafety, package: package, seed: seed,
-                            recentBookIDs: P56RecentBooks.ids(forChild: profile.id, in: stories),
-                            glancedBookIDs: P56RecentBooks.glancedIDs(forChild: profile.id, in: stories, usage: usage),
-                            companionWeights: P56RecentBooks.companionWeights(forChild: profile.id, in: stories,
-                                                                               usage: usage),
-                            // Sevilen kitap (1 Aralık): Sürpriz'de arada bir geri gelir.
-                            favoriteBookIDs: P56RecentBooks.favoriteIDs(forChild: profile.id, in: stories,
-                                                                        usage: usage))
+                        let writer = p56Writer
+                        let safety = service.currentSafety
+                        let recent = P56RecentBooks.ids(forChild: profile.id, in: stories)
+                        let glanced = P56RecentBooks.glancedIDs(forChild: profile.id, in: stories, usage: usage)
+                        let weights = P56RecentBooks.companionWeights(forChild: profile.id, in: stories, usage: usage)
+                        // Sevilen kitap (1 Aralık): Sürpriz'de arada bir geri gelir.
+                        let favorites = P56RecentBooks.favoriteIDs(forChild: profile.id, in: stories, usage: usage)
+                        // Yazım ana iş parçacığının dışında: masal atölyesi ve sayfa
+                        // geçişi yazılırken donmasın (16 Aralık 2026). Yazar yalnızca
+                        // pakete ve bu değerlere bakar.
+                        var story = try await Task.detached(priority: .userInitiated) {
+                            try writer.write(
+                                context: context, mode: mode, strategy: strategy,
+                                safety: safety, package: package, seed: seed,
+                                recentBookIDs: recent, glancedBookIDs: glanced,
+                                companionWeights: weights, favoriteBookIDs: favorites)
+                        }.value
                         if let writtenSource = story.origin?.contentSource?.p56Reference {
                             decision = StoryRuntimeDecision(route: .p56(writtenSource), reason: nil)
                         }

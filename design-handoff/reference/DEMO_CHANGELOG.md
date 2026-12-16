@@ -1,3 +1,11 @@
+### 2026-12-16 · claude/project-thread-v8jcbn · Akıcılık: tanıtım geçişleri ve masal yazılırken donma
+
+- Batuhan: sayfa geçişlerinde ara ara takılma, masal yazılırken donma.
+- Tanıtım: sahnedeki süzülme, parıltı ve kapaktaki ad değişimi `TimelineView` ile her karede bütün sahneyi (gölgeli çıkartmalar, dokunma ve keyframe katmanları) yeniden kuruyordu; kaydırma kareleriyle üst üste binince kare kaçıyordu. Artık ekranın kendi tekrarlayan animasyonları (`IntroFloat`, `IntroPulse`), gövde yeniden kurulmuyor; kapaktaki ad yalnızca kendi görünümünü yeniler.
+- Beş arkadaşın portreleri ve orman kapağı (1024 px) orman sayfası kayarken ilk kez ana iş parçacığında çözülüyordu. Tanıtım açılırken arka planda gösterilecek ölçüde çözülüyor (`IntroImageCache`); ilk masalın paketi de o anda okunmaya başlıyor.
+- Masal yazılırken: P56 masalı ana iş parçacığında yazılıyordu, atölye animasyonu o sırada duruyordu. Yazım artık arka planda (`Task.detached`). İlk masal ekranı örtü yerine oturmadan yazmaya başlamıyor.
+- Test: Linux'ta derlenmedi. Görüntü testleri değişmemeli (önizlemede hareket kapalı).
+
 ### 2026-12-16 · claude/project-thread-wcezng · Masal yazılıyor ekranı yeni yüz: ilk açılışın dili, atlama yok
 
 - Batuhan: "daha yeni bir yazılıyor sayfası", "onboardingde yaptığımız animasyonlara, efektlere benzer", "özenle hazırlanıyor hissi; o saniyeyi bekleyecek, en sonunda kitap hazır olacak".
