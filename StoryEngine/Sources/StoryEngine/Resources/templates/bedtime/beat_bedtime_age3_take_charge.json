@@ -4,9 +4,10 @@
   "locale": "tr",
   "ageBand": "3-4",
   "arc": "bedtime",
-  "editorialNote": "Uyku arkı (arc: bedtime), 3-4 bandı. Altı sayfa, sayfa başına 10-24 kelime, cümleler en fazla 10 kelime; hiçbir sayfa yoğunluk 1'i geçmez. Masal yatakta başlar ve aynı odada biter.",
+  "editorialNote": "Uyku arkı (arc: bedtime), 3-4 bandı. Altı sayfa, sayfa başına 10-24 kelime, cümleler en fazla 10 kelime; hiçbir sayfa yoğunluk 1'i geçmez. Masal yatakta başlar ve aynı odada biter. 15 Aralık 2026: gece yürüyüşünde (3-4) take_charge sayfa 3'ü meet_companion ile paylaşır; bu kısa satırlar yalnız o sayfaya.",
   "lengthClasses": {
-    "solo": "10-24 words — uyku arkında bu beat sayfanın tamamı"
+    "solo": "10-24 words — uyku arkında bu beat sayfanın tamamı",
+    "paired": "5-12 words — sayfa 3, meet_companion'dan sonra (gece yürüyüşü)"
   },
   "variants": [
     {
@@ -101,6 +102,121 @@
       ],
       "lengthClass": "solo",
       "move": "bt3_tc_f1_04",
+      "settingTraits": [
+        "isRestingPlace"
+      ]
+    },
+    {
+      "id": "btc3_01",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} yanına çömeldi: \"Ben sana yardım ederim.\"",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "afterBeat": [
+        "meet_companion"
+      ],
+      "lengthClass": "paired",
+      "move": "btc3_01",
+      "settingTraits": [
+        "isRestingPlace"
+      ]
+    },
+    {
+      "id": "btc3_02",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "\"Gel,\" dedi {{child.name}}, \"seni uyuturum.\"",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "afterBeat": [
+        "meet_companion"
+      ],
+      "lengthClass": "paired",
+      "move": "btc3_02",
+      "settingTraits": [
+        "isRestingPlace"
+      ]
+    },
+    {
+      "id": "btc3_03",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} ona gülümsedi: \"Ben buradayım.\"",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "afterBeat": [
+        "meet_companion"
+      ],
+      "lengthClass": "paired",
+      "move": "btc3_03",
+      "settingTraits": [
+        "isRestingPlace"
+      ]
+    },
+    {
+      "id": "btc3_04",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} karar verdi: Onu bu gece o uyutacaktı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "afterBeat": [
+        "meet_companion"
+      ],
+      "lengthClass": "paired",
+      "move": "btc3_04",
+      "settingTraits": [
+        "isRestingPlace"
+      ]
+    },
+    {
+      "id": "btc3_05",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "\"Uykun mu gelmiyor?\" dedi {{child.name}}. \"Gel bakalım.\"",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "afterBeat": [
+        "meet_companion"
+      ],
+      "lengthClass": "paired",
+      "move": "btc3_05",
       "settingTraits": [
         "isRestingPlace"
       ]

@@ -4,7 +4,7 @@
   "locale": "tr",
   "ageBand": "7-8",
   "arc": "bedtime",
-  "editorialNote": "Uyku arkı (arc: bedtime). H3 (18 Kasım 2026): bu satırları yalnızca kendi mekanizmasının blueprint'i okur. Karanlık, yalnızlık, korku, gölge ve tanımsız ses yok; son sayfada soru, \"yarın\", \"acaba\", \"birden\" yok (CalmEnding). Taslak, Batuhan okuyacak.",
+  "editorialNote": "Uyku arkı (arc: bedtime). H3 (18 Kasım 2026): bu satırları yalnızca kendi mekanizmasının blueprint'i okur. Karanlık, yalnızlık, korku, gölge ve tanımsız ses yok; son sayfada soru, \"yarın\", \"acaba\", \"birden\" yok (CalmEnding). Taslak, Batuhan okuyacak. 15 Aralık 2026: üç mekanizma bu dosyayı paylaşıyor, her satır kendi öncülüne bağlı (afterBeat): aya konuşmak (moonTalk) tend'den, gece yürüyüşü notice_anomaly'den, ay şekilleri (moonShapes) take_charge'tan sonra.",
   "lengthClasses": {
     "solo": "18-38 words — sayfa 6, aya konuşmak (H3)"
   },
@@ -16,6 +16,9 @@
         "child.name",
         "companion.name"
       ],
+      "afterBeat": [
+        "tend"
+      ],
       "lengthClass": "solo",
       "move": "ba7_01"
     },
@@ -25,6 +28,9 @@
       "requiredSlots": [
         "child.name"
       ],
+      "afterBeat": [
+        "tend"
+      ],
       "lengthClass": "solo",
       "move": "ba7_02"
     },
@@ -33,6 +39,9 @@
       "text": "Pencereden bakan aya {{child.name}} bir iyi geceler borçluydu. Kalktı, cama yaklaştı ve onu içinden söyledi. Bir de teşekkür ekledi, bugünkü güzel hava için. Ay biraz daha parlak görünüyordu sanki.",
       "requiredSlots": [
         "child.name"
+      ],
+      "afterBeat": [
+        "tend"
       ],
       "lengthClass": "solo",
       "move": "ba7_03"
@@ -44,6 +53,9 @@
         "child.name",
         "companion.name"
       ],
+      "afterBeat": [
+        "tend"
+      ],
       "lengthClass": "solo",
       "move": "ba7_04"
     },
@@ -52,6 +64,9 @@
       "text": "Ay pencerenin tam ortasındaydı. {{child.name}} kalkıp ona baktı ve içinden konuştu: bugün ne yaptığını, kimi sevdiğini, neye güldüğünü. Ay hiçbir şey söylemedi. Söylemesine gerek de yoktu.",
       "requiredSlots": [
         "child.name"
+      ],
+      "afterBeat": [
+        "tend"
       ],
       "lengthClass": "solo",
       "move": "ba7_05"
@@ -62,8 +77,246 @@
       "requiredSlots": [
         "child.name"
       ],
+      "afterBeat": [
+        "tend"
+      ],
       "lengthClass": "solo",
       "move": "ba7_06"
+    },
+    {
+      "id": "ban7_01",
+      "text": "{{child.name}} yorganı usulca kenara itti ve parmak uçlarında pencereye yürüdü, çünkü ses oradan geliyordu. Camın ardında gece, ay ışığıyla yumuşacık parlıyordu. Her şey yerli yerindeydi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "afterBeat": [
+        "notice_anomaly"
+      ],
+      "lengthClass": "solo",
+      "move": "ban7_01",
+      "settingTraits": [
+        "isRestingPlace"
+      ]
+    },
+    {
+      "id": "ban7_02",
+      "text": "{{child.name}} yataktan yavaşça kalktı ve sesin peşine düştü. Halının üstünden sessizce geçip pencerenin kenarına dayandı. Dışarıda yıldızlar pırıl pırıldı; gece hiç bu kadar güzel görünmemişti.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "afterBeat": [
+        "notice_anomaly"
+      ],
+      "lengthClass": "solo",
+      "move": "ban7_02",
+      "settingTraits": [
+        "isRestingPlace"
+      ]
+    },
+    {
+      "id": "ban7_03",
+      "text": "{{child.name}} kalkıp pencerenin önüne oturdu. Ay, dışarıyı ince bir gümüşe boyamıştı. Ses yine geldi, bu kez daha yakından. {{child.name}} gülümseyerek, hiç kıpırdamadan dinledi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "afterBeat": [
+        "notice_anomaly"
+      ],
+      "lengthClass": "solo",
+      "move": "ban7_03",
+      "settingTraits": [
+        "isRestingPlace"
+      ]
+    },
+    {
+      "id": "ban7_04",
+      "text": "{{child.name}} yorganını omzuna alıp pencereye gitti. Cam serindi, gökyüzü yıldız doluydu. Arkasında {{setting.name}} sıcacık duruyordu. Ses pencerenin hemen dibinden geliyordu.",
+      "requiredSlots": [
+        "child.name",
+        "setting.name"
+      ],
+      "afterBeat": [
+        "notice_anomaly"
+      ],
+      "lengthClass": "solo",
+      "move": "ban7_04",
+      "settingTraits": [
+        "isRestingPlace"
+      ]
+    },
+    {
+      "id": "ban7_05",
+      "text": "{{child.name}} terliklerini giymeden pencereye kadar yürüdü; halı ayaklarının altında yumuşacıktı. Perdeyi biraz araladı. Ay ışığı içeri süzüldü ve ses bir kez daha duyuldu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "afterBeat": [
+        "notice_anomaly"
+      ],
+      "lengthClass": "solo",
+      "move": "ban7_05",
+      "settingTraits": [
+        "isRestingPlace"
+      ]
+    },
+    {
+      "id": "ban7_06",
+      "text": "{{child.name}} merakla doğruldu ve pencereye doğru üç küçük adım attı. Gece serin ve sakindi; ağaçların tepesinde ay asılı duruyordu. Ses, pervazın köşesinden geliyordu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "afterBeat": [
+        "notice_anomaly"
+      ],
+      "lengthClass": "solo",
+      "move": "ban7_06",
+      "settingTraits": [
+        "isRestingPlace"
+      ]
+    },
+    {
+      "id": "bms7_01",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} perdeyi biraz araladı. Ay ışığı duvara yumuşak bir daire çizdi. \"Bak,\" dedi {{companion.name}}'e, \"bu tam bir tabak.\" {{companion.name}} merakla baktı ve tabağa bir kurabiye koymayı hayal etti.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "afterBeat": [
+        "patient_wait"
+      ],
+      "lengthClass": "solo",
+      "move": "bms7_01",
+      "settingTraits": [
+        "isRestingPlace"
+      ]
+    },
+    {
+      "id": "bms7_02",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "Pencereden süzülen ay ışığı yere uzun, parlak bir çizgi bıraktı. {{child.name}} parmağıyla gösterdi: \"Bu bir köprü.\" {{companion.name}} köprünün ucuna kadar gözleriyle yürüdü.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "afterBeat": [
+        "patient_wait"
+      ],
+      "lengthClass": "solo",
+      "move": "bms7_02",
+      "settingTraits": [
+        "isRestingPlace"
+      ]
+    },
+    {
+      "id": "bms7_03",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "Ay ışığı yorganın üstüne düştü ve küçük, parlak bir göl oldu. {{child.name}} gülümsedi: \"Bu da bizim gölümüz.\" {{companion.name}} gölün kenarına sokuldu ve içine bakar gibi yaptı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "afterBeat": [
+        "patient_wait"
+      ],
+      "lengthClass": "solo",
+      "move": "bms7_03",
+      "settingTraits": [
+        "isRestingPlace"
+      ]
+    },
+    {
+      "id": "bms7_04",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} pencereye eğildi. Ay bu gece ince bir hilaldi. \"Bir dilim kavuna benziyor,\" diye fısıldadı. {{companion.name}} kavunu düşünüp küçük bir kıkırtı çıkardı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "afterBeat": [
+        "patient_wait"
+      ],
+      "lengthClass": "solo",
+      "move": "bms7_04",
+      "settingTraits": [
+        "isRestingPlace"
+      ]
+    },
+    {
+      "id": "bms7_05",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "Ayın ışığı halının yumuşak desenlerini gümüşe boyamıştı. {{child.name}} {{companion.name}}'e desenleri tek tek gösterdi: bir yıldız, bir çiçek, küçük bir ev.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "afterBeat": [
+        "patient_wait"
+      ],
+      "lengthClass": "solo",
+      "move": "bms7_05",
+      "settingTraits": [
+        "isRestingPlace"
+      ]
+    },
+    {
+      "id": "bms7_06",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} yastığını pencerenin önüne çekti. Oradan ay kocaman ve yuvarlak görünüyordu. \"Ay bize gülümsüyor,\" dedi. {{companion.name}} başını kaldırıp ona gülümsedi.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "afterBeat": [
+        "patient_wait"
+      ],
+      "lengthClass": "solo",
+      "move": "bms7_06",
+      "settingTraits": [
+        "isRestingPlace"
+      ]
     }
   ]
 }
