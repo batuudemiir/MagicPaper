@@ -77,11 +77,8 @@ enum StoryPreparationScript {
         }
     }
 
-    /// When "Masalı aç" appears, counted from the screen opening. The first
-    /// story too: a ritual nobody can leave is a wait (karar 7 Kasım 2026).
-    static func skipDelay(for facts: PreparationFacts) -> Double {
-        tier(for: facts) == .short ? 1 : 2
-    }
+    // "Masalı aç" atlaması kalktı (16 Aralık 2026, Batuhan; 7 Kasım kararının
+    // yerine): ritüel her masalda sonuna kadar oynar, çıkış yalnızca X.
 
     /// The whole run until the cover, in seconds.
     static func totalDuration(for facts: PreparationFacts) -> Double {
