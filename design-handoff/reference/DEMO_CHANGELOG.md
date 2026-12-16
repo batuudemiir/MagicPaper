@@ -43,6 +43,8 @@
 - Macera örgüsü: 3-4'te 4'ten 5'e, 7-8'de 4'ten 7'ye, 9-10'da 4'ten 6'ya. 5-6 aynı (6).
 - Mevcut meslek satırları (fırıncı, postacı, öğretmen, beden öğretmeni) artık açıkça yalnız insan yol arkadaşına bağlı; davranış değişmedi. 7-8 ve 9-10'da kendini tanıma satırlarının eskileri kapanıştan sonraya, yenileri cesaret masalının sonuna bağlandı.
 - Sakin macera: çocuk korktuğu için değil, emin olmak istediği için durur; "korku", "cesur" kelimeleri satırlarda yok.
+- Tam testte çıkan eski bir açık da kapandı: 9-10'un "iki bakış" örgüsünde (perspectiveShift) iki vuruşu taşıyan sayfalar uzun satır kullanıyordu (63 kelime). approach ve belief_fails'e beşer kısa satır eklendi. Ada ek-fiil gelen iki satır ("{{child.name}}'di") yeniden yazıldı; yeni Gümüş Kubbe mekânında temiz çıkmıyordu.
+- Deney (2400 masal): hepsi kuruldu, hepsi temiz. Bant bildirmeyen sabit seed başka şekle düştü; determinizm sabitleri yenilendi (saklanan masallar etkilenmez).
 - Test: StoryEngine CI'da (macOS). Telefonda denenmedi. Metinler taslak, Batuhan okuyacak.
 
 ### 2026-12-15 · claude/project-thread-v8jcbn · Önce masal: rastgele ilk masal, sonra hesap
