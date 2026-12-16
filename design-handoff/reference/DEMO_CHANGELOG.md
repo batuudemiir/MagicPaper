@@ -1,4 +1,4 @@
-### 2026-12-16 · claude/motor-macera-orgu · Macerada yeni örgüler: tek tek cesaret, oyuna katılmak, sora sora bulmak
+### 2026-12-16 · claude/motor-macera-orgu-1797435540 · Macerada yeni örgüler: tek tek cesaret, oyuna katılmak, sora sora bulmak
 
 - 7-8 maceraya üç örgü: "tek tek cesaret" (çocuk yeni bir yerin önünde durur, küçük bir adım atar, sonra kendi adımlarıyla geçer), "oyuna katılmak" (çoktan başlamış bir oyuna hazırlanıp kendisi sorar) ve "sora sora bulmak" (bulduğu izi tek başına çözemez, sorarak bulur). 56 yeni satır.
 - 9-10 maceraya iki örgü: tek tek cesaret (on sayfa; hazırlanmak kendi sayfasında) ve sora sora bulmak. 43 yeni satır.
