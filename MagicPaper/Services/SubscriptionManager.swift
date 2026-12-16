@@ -65,9 +65,9 @@ class SubscriptionManager: ObservableObject {
     // Hikaye Kulübü paketleri
     enum SubscriptionTier: String, Codable {
         case none = "none"
-        case basic = "basic"      // ₺89/ay - 1 görselli
-        case premium = "premium"  // ₺149/ay - 5 görselli
-        case ultimate = "ultimate" // ₺349/ay - 10 görselli
+        case basic = "basic"      // eski plan, yalnız eski satın almalar
+        case premium = "premium"  // tek plan: MagicPaper Premium
+        case ultimate = "ultimate" // eski plan, yalnız eski satın almalar
         
         var displayName: String {
             switch self {
@@ -86,76 +86,13 @@ class SubscriptionManager: ObservableObject {
             case .ultimate: return 10
             }
         }
-        
-        var price: String {
-            switch self {
-            case .none: return "₺0"
-            case .basic: return "₺89"
-            case .premium: return "₺149"
-            case .ultimate: return "₺349"
-            }
-        }
-        
-        var priceValue: Double {
-            switch self {
-            case .none: return 0
-            case .basic: return 89.0
-            case .premium: return 149.0
-            case .ultimate: return 349.0
-            }
-        }
     }
-    
-    // Hikaye Kulübü paket bilgileri
-    struct SubscriptionPackage {
-        let tier: SubscriptionTier
-        let title: String
-        let price: String
-        let priceValue: Double
-        let features: [String]
-        let isPopular: Bool
-    }
-    
-    static let subscriptionPackages: [SubscriptionPackage] = [
-        SubscriptionPackage(
-            tier: .basic,
-            title: "Yıldız Kaşifi",
-            price: "₺89",
-            priceValue: 89.0,
-            features: [
-                "Sınırsız metin hikaye",
-                "Sınırsız günlük hikaye",
-                "1 görselli hikaye/ay"
-            ],
-            isPopular: false
-        ),
-        SubscriptionPackage(
-            tier: .premium,
-            title: "Hikaye Kahramanı",
-            price: "₺149",
-            priceValue: 149.0,
-            features: [
-                "Sınırsız metin hikaye",
-                "Sınırsız günlük hikaye",
-                "5 görselli hikaye/ay"
-            ],
-            isPopular: true
-        ),
-        SubscriptionPackage(
-            tier: .ultimate,
-            title: "Sihir Ustası",
-            price: "₺349",
-            priceValue: 349.0,
-            features: [
-                "Sınırsız metin hikaye",
-                "Sınırsız günlük hikaye",
-                "10 görselli hikaye/ay",
-                "Öncelikli destek"
-            ],
-            isPopular: false
-        )
-    ]
-    
+
+    // 15 Aralık 2026: eski üç planın sabit fiyatları (₺89/₺149/₺349) ve paket
+    // listesi kaldırıldı. Paywall tek plan kullanır ve fiyatı yalnız mağazadan
+    // okur (`RevenueCatManager.localizedPrice`). `basic` ve `ultimate` eski
+    // satın almaları tanımak için duruyor.
+
     private init() {
         // UserDefaults'tan üyelik bilgilerini yükle
         if let savedTier = UserDefaults.standard.string(forKey: "subscriptionTier"),

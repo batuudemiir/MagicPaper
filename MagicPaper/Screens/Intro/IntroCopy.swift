@@ -35,6 +35,15 @@ enum IntroCopy {
         }
     }
 
+    /// Anahtarın görünüm dilindeki çevirisi (başlık kelime kelime dizildiği için
+    /// `Text`'e anahtar olarak verilemiyor). Kaynak dil Türkçe: çeviri yoksa anahtar döner.
+    static func localized(_ key: String, locale: Locale) -> String {
+        guard let code = locale.language.languageCode?.identifier,
+              let path = Bundle.main.path(forResource: code, ofType: "lproj"),
+              let bundle = Bundle(path: path) else { return key }
+        return bundle.localizedString(forKey: key, value: key, table: nil)
+    }
+
     /// Sahnedeki çıkartma çipleri: SF Symbol + kısa söz.
     static func chips(_ page: IntroPage) -> [(symbol: String, text: String)] {
         switch page {

@@ -1,0 +1,163 @@
+{
+  "schemaVersion": 3,
+  "beat": "speak_for",
+  "locale": "tr",
+  "ageBand": "9-10",
+  "editorialNote": "9-10 bandı (9 Aralık 2026, 9-10'un kendi örgüleri). AgeBand 9-10: masal 10 sayfa, sayfa 30-60 kelime, cümle en çok 20. Taslak, Batuhan okuyacak. Sayfa 8 (III-2 advocacy 9-10). Arkadaş ihtiyacını dile getiremez; çocuk gördüklerinden çıkardığını onun adına, sakin ve net söyler. Abartma yok, kimse çocuğu övmez, kimse azarlanmaz.",
+  "lengthClasses": {
+    "solo": "30-60 words — speak_for is the whole page"
+  },
+  "bannedConstructions": [
+    "hemen",
+    " anında",
+    "yapay zeka",
+    "üret",
+    "oluştur"
+  ],
+  "variants": [
+    {
+      "id": "a9_sf_01",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} bir adım öne çıktı. {{companion.name}} ne istediğini anlatamıyordu ama {{child.name}} bütün sabah onu izlemişti. \"Onun sakin bir köşeye ihtiyacı var,\" dedi. Sesi titremedi. Herkes durdu ve dinledi; demek ki söylemek gerçekten bir işe yarıyordu.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "solo",
+      "move": "age9_a9_sf_01"
+    },
+    {
+      "id": "a9_sf_02",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "Kimse {{companion.name}} adına konuşmayı düşünmemişti, çünkü kimse onun derdini bilmiyordu. {{child.name}} biliyordu. Boğazını temizledi ve gördüklerini sırayla anlattı: önce ne olduğunu, sonra neden olduğunu. Kısa konuştu, net konuştu. Anlatması bitince ortalık bir süre sessiz kaldı, sonra başlar onaylar gibi sallandı.",
+      "requiredSlots": [
+        "companion.name",
+        "child.name"
+      ],
+      "lengthClass": "solo",
+      "move": "age9_a9_sf_02"
+    },
+    {
+      "id": "a9_sf_03",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "\"Bir dakika,\" dedi {{child.name}}, kendi sesine biraz şaşırarak. \"{{companion.name}} bunu söyleyemez, ama ben söyleyebilirim.\" Sonra ne gördüyse anlattı, fazlasını değil. Abartmadı, süslemedi. Dinleyenler birbirine baktı. Belli ki hiçbiri meseleye bu taraftan bakmamıştı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "solo",
+      "move": "age9_a9_sf_03"
+    },
+    {
+      "id": "a9_sf_04",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{companion.name}} küçük ve sessizdi; böylelerinin sesi çoğu zaman duyulmaz. {{child.name}} bunu biliyordu, o yüzden kendi sesini ödünç verdi. Ne gerektiğini sakin sakin açıkladı. Bir yerde takıldı, durdu, cümleyi baştan kurdu. İkinci seferinde herkes anladı.",
+      "requiredSlots": [
+        "companion.name",
+        "child.name"
+      ],
+      "lengthClass": "solo",
+      "move": "age9_a9_sf_04"
+    },
+    {
+      "id": "a9_sf_05",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} önce kendi kendine prova etti, içinden, kimse duymadan. Sonra yüksek sesle söyledi: {{companion.name}} neye ihtiyaç duyuyordu, neden duyuyordu. Söylemek, düşündüğünden kolay çıktı. Asıl zor olan, söylemeye karar vermekmiş; gerisi kendiliğinden geldi.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "solo",
+      "move": "age9_a9_sf_05"
+    },
+    {
+      "id": "a9_sf_06",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "\"Onu duymadınız, çünkü o bağırmaz,\" dedi {{child.name}}. \"Ama ben izledim.\" Gördüklerini birer birer sıraladı, bir dedektif gibi. {{companion.name}} yanında durmuş, ona bakıyordu. Dinleyenlerden biri yavaşça başını salladı: \"Haklısın, hiç fark etmemişiz.\"",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "solo",
+      "move": "age9_a9_sf_06"
+    },
+    {
+      "id": "a9_sf_07",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} kalabalığın önünde konuşmayı sevmezdi; bunu herkes bilirdi. Yine de konuştu, çünkü {{companion.name}} konuşamıyordu. Kısa tuttu: ne olmuştu, ne gerekiyordu. Cümleleri biraz aceleyle döküldü ama hepsi doğruydu. Sonra derin bir nefes aldı ve bekledi.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "solo",
+      "move": "age9_a9_sf_07"
+    },
+    {
+      "id": "a9_sf_08",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "Herkes bir şey söylüyordu ama kimse {{companion.name}}'a sormamıştı. {{child.name}} araya girdi, yavaşça ama kararlı. \"Ben onunla bütün gün beraberdim,\" dedi. \"İhtiyacı olanı biliyorum.\" Anlattı. Kalabalık sustu, dinledi ve sonunda yer açtı.",
+      "requiredSlots": [
+        "companion.name",
+        "child.name"
+      ],
+      "lengthClass": "solo",
+      "move": "age9_a9_sf_08"
+    }
+  ]
+}

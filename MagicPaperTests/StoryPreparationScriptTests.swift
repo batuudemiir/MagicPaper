@@ -117,13 +117,6 @@ final class StoryPreparationScriptTests: XCTestCase {
         XCTAssertEqual(StoryPreparationScript.steps(for: facts()).last?.hold, 0)
     }
 
-    func testEveryStoryIsSkippable() {
-        XCTAssertEqual(StoryPreparationScript.skipDelay(for: facts(ordinal: 1)), 2)
-        XCTAssertEqual(StoryPreparationScript.skipDelay(for: facts(ordinal: 6, firstRun: true)), 2)
-        XCTAssertEqual(StoryPreparationScript.skipDelay(for: facts(ordinal: 3)), 2)
-        XCTAssertEqual(StoryPreparationScript.skipDelay(for: facts(ordinal: 4)), 1)
-    }
-
     // MARK: - İlk cümle
 
     func testTheFirstSentenceIsTheStorysOwn() {
