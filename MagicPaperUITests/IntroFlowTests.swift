@@ -36,13 +36,13 @@ final class IntroFlowTests: XCTestCase {
         start.tap()
 
         // Seçim sorulmaz: Deniz'in adıyla rastgele bir masal yazılır (15 Aralık 2026).
-        let read = app.buttons["Masalı oku"]
-        XCTAssertTrue(read.waitForExistence(timeout: 30))
-        let later = app.buttons["Şimdilik geç"]
-        XCTAssertTrue(later.exists)
-        later.tap()
+        // Yazılıyor ekranında düğme yok; masal kendiliğinden açılır (17 Aralık 2026).
+        XCTAssertFalse(app.buttons["Şimdilik geç"].exists)
+        let close = app.buttons["Kapat"]
+        XCTAssertTrue(close.waitForExistence(timeout: 30))
+        close.tap()
 
-        // Geçince hesap oluşturma gelir.
+        // Okuyucu kapanınca hesap oluşturma gelir.
         let google = app.buttons.matching(NSPredicate(format: "label CONTAINS %@", "Google")).firstMatch
         XCTAssertTrue(google.waitForExistence(timeout: 10))
     }

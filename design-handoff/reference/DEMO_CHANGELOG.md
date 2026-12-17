@@ -1,3 +1,11 @@
+### 2026-12-17 · claude/project-thread-wcezng · Masal yazılıyor: dokunulacak hiçbir şey yok
+
+- Batuhan (telefonda denedi): "sonra oku gibi şeyler çıkıyor, hiçbir şey çıkmasın, yazılınca kapak sayfasına yönlendirilsin".
+- Yazılıyor ekranından X, "Masalı oku" ve "Sonra oku" kalktı. Ritüel biter, kapak 1,6 sn görünür (VoiceOver açıkken 3,6 sn), masal kendiliğinden açılır. İlk masalda da ("önce masal" onboarding'i): "Şimdilik geç" yok; okuyucu kapanınca hesap oluşturma gelir.
+- `StoryPreparationView`'dan `onCancel`, `opensAutomatically`, `cancelTitle`, `laterTitle` kalktı; çağıranlar (`StoryCreationFlow`, `FirstRunView`) güncellendi. UI testleri okuyucunun "Kapat"ını bekliyor.
+- Bilerek değişmedi: adımlar, süreler, görünüm.
+- Test: Linux'ta derlenmedi; `Scripts/design_law_check.sh` temiz. Cihazda görülmedi.
+
 ### 2026-12-16 · main · Akıcılık 2: ses, titreşim ve katalog ana iş parçacığından (#53'ün üstüne)
 
 - Batuhan: sayfalar arası geçişte takılma, masal yazış ekranında donma. Time Profiler ile ölçüldü (iPhone 17 Pro simülatörü), bulunan her şey ana iş parçacığından alındı:

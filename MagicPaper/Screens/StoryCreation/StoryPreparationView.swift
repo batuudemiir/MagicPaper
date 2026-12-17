@@ -11,11 +11,11 @@ import SwiftUI
 /// doygun tek renk zemin (`PreparationPalette`), dev başlık, beyaz çıkartmalar
 /// her adımda eğik yaylanarak gelir, büyük Ragi sağ alttan taşar ve adımda
 /// zıplar. Atlama yok (Batuhan: "o saniyeyi bekleyecek, en sonunda kitap hazır
-/// olacak"); ritüel bitince kapak gelir. Kapak kısa görünür, sonra masal
-/// kendiliğinden açılır; "Sonra oku" kitaplıkta bırakır. İlk masalda ve
-/// VoiceOver açıkken okuyucu kullanıcının seçimini bekler. X her zaman
-/// masalı yazmadan çıkar. Reduce Motion açıkken adımlar aynı sırayla,
-/// hareket yerine çapraz geçişle gelir.
+/// olacak"). Ekranda dokunulacak hiçbir şey yok (17 Aralık 2026, Batuhan: X,
+/// "Masalı oku" ve "Sonra oku" kalktı): ritüel bitince kapak gelir, kısa
+/// görünür ve masal kendiliğinden açılır. VoiceOver açıkken kapak biraz daha
+/// uzun kalır. Reduce Motion açıkken adımlar aynı sırayla, hareket yerine
+/// çapraz geçişle gelir.
 struct StoryPreparationView: View {
 
     let childName: String
@@ -24,14 +24,10 @@ struct StoryPreparationView: View {
     let story: Story?
     /// Masal kurulunca akışın topladığı gerçekler; `nil` iken defter bekler.
     var facts: PreparationFacts? = nil
+    /// Kapak göründükten sonra kendiliğinden çağrılır: masal açılır.
     let onRead: () -> Void
-    let onCancel: () -> Void
-    /// 10 · İlk masal: "Elif'in ilk masalı yazılıyor", "Sonra oku".
+    /// 10 · İlk masal: "Elif'in ilk masalı yazılıyor".
     var title: String = "Masal yazılıyor"
-    var opensAutomatically = true
-    var cancelTitle: String = "Vazgeç"
-    /// Masal hazırken ikinci düğme ("önce masal"da "Şimdilik geç").
-    var laterTitle: String = "Sonra oku"
 
     @State private var index = 0
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -96,7 +92,6 @@ struct StoryPreparationView: View {
                             .padding(.bottom, MP.S.x10)
                     }
                     .scrollBounceBehavior(.basedOnSize)
-                    actions
                 }
             }
         }
@@ -115,27 +110,18 @@ struct StoryPreparationView: View {
         .task(id: isDone) {
             guard isDone else { return }
             MPSound.play(.ready)
-            guard opensAutomatically, !voiceOver else { return }
-            try? await Task.sleep(for: .seconds(StoryPreparationScript.coverHold))
+            // VoiceOver "Masal hazır" ve kapağı okuyabilsin diye biraz daha uzun.
+            let hold = StoryPreparationScript.coverHold + (voiceOver ? 2 : 0)
+            try? await Task.sleep(for: .seconds(hold))
             if !Task.isCancelled { onRead() }
         }
     }
 
     // MARK: - Üst çubuk
 
-    /// Solda X, yanında adım çizgileri: her adımda bir çizgi dolar.
+    /// Adım çizgileri: her adımda bir çizgi dolar. Dokunulacak bir şey yok.
     private var topBar: some View {
         HStack(spacing: MP.S.x3) {
-            if opensAutomatically || isDone {
-                Button(action: onCancel) {
-                    MPIcon("xmark", size: MP.G.sm, weight: .bold)
-                        .foregroundStyle(palette.ink)
-                        .frame(width: MP.S.tapMin, height: MP.S.tapMin)
-                        .contentShape(Rectangle())
-                }
-                .buttonStyle(MPPressStyle())
-                .accessibilityLabel(isDone ? laterTitle : cancelTitle)
-            }
             HStack(spacing: MP.S.x2) {
                 let count = max(steps.count - 1, 1)
                 ForEach(0..<count, id: \.self) { i in
@@ -285,34 +271,9 @@ struct StoryPreparationView: View {
                     SpringKeyframe(0, duration: 0.4, spring: .bouncy)
                 }
             }
-            .offset(x: width * 0.18, y: -(isDone ? MP.S.x10 * 2.6 : MP.S.x6))
-            .animation(MP.M.gated(MP.M.pop), value: isDone)
+            .offset(x: width * 0.18, y: -MP.S.x6)
             .allowsHitTesting(false)
             .accessibilityHidden(true)
-    }
-
-    // MARK: - Eylemler
-
-    @ViewBuilder
-    private var actions: some View {
-        if isDone {
-            VStack(spacing: MP.S.x1) {
-                MPButton(title: "Masalı oku", systemImage: "book", kind: .onColor, size: .hero,
-                         fullWidth: true, action: onRead)
-                Button(action: onCancel) {
-                    Text(LocalizedStringKey(laterTitle))
-                        .mpText(.button)
-                        .foregroundStyle(palette.ink)
-                        .frame(minHeight: MP.S.tapMin)
-                        .frame(maxWidth: .infinity)
-                        .contentShape(Rectangle())
-                }
-                .buttonStyle(MPPressStyle())
-            }
-            .padding(.horizontal, MP.S.screenGutter)
-            .padding(.bottom, MP.S.x4)
-            .transition(.opacity.combined(with: .offset(y: reduceMotion ? 0 : MP.S.x7)))
-        }
     }
 
     // MARK: - Oynatma
@@ -356,7 +317,7 @@ private struct CoverArrival: ViewModifier {
                                 familyName: "Mia", mode: .adventure, hasNewWord: false,
                                 firstSentence: "Ela, ağaçların arasında parlayan küçük bir yol gördü.",
                                 pageCount: 8, storyOrdinal: 1, isFirstRun: false, isBedtime: false),
-        onRead: {}, onCancel: {})
+        onRead: {})
 }
 
 #Preview("21 · Uyku masalı") {
@@ -366,5 +327,5 @@ private struct CoverArrival: ViewModifier {
                                 familyName: nil, mode: .bedtime, hasNewWord: false,
                                 firstSentence: "Ela, ay ışığının pencereden süzüldüğünü gördü.",
                                 pageCount: 8, storyOrdinal: 4, isFirstRun: false, isBedtime: true),
-        onRead: {}, onCancel: {})
+        onRead: {})
 }

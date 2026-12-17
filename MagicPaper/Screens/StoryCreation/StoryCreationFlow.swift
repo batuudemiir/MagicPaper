@@ -463,13 +463,7 @@ struct StoryCreationFlow: View {
                 modeTitle: chosenMode?.title,
                 story: preparedStory,
                 facts: preparationFacts,
-                onRead: { if let story = preparedStory { phase = .reading(story) } },
-                onCancel: {
-                    preparationTask?.cancel()
-                    if let preparedStory { storyManager.leavePreparedStoryOnShelf(preparedStory.id) }
-                    dismiss()
-                },
-                cancelTitle: preparedStory == nil ? "Vazgeç" : "Sonra oku"
+                onRead: { if let story = preparedStory { phase = .reading(story) } }
             )
 
         case .reading(let story):

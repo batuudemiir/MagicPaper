@@ -83,8 +83,8 @@ final class NavigationFlowTests: XCTestCase {
         let any = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", "Fark etmez")).firstMatch
         if any.waitForExistence(timeout: 5) { any.tap() }
         XCTAssertFalse(app.buttons["Masalı yaz"].exists, "son seçim masalı yazar, ayrı düğme yok")
-        let leave = app.buttons.matching(NSPredicate(format: "label IN %@", ["Vazgeç", "Sonra oku"])).firstMatch
-        XCTAssertTrue(leave.waitForExistence(timeout: 10), "masal yazılıyor ekranı açıldı")
+        // Yazılıyor ekranında düğme yok; masal kendiliğinden açılır (17 Aralık 2026).
+        XCTAssertTrue(app.buttons["Kapat"].waitForExistence(timeout: 30), "masal kendiliğinden açıldı")
     }
 
     /// Okul öncesinde "Sürpriz" arkadaşı seçer; mod ve (varsa) konu yine sorulur,
@@ -115,10 +115,8 @@ final class NavigationFlowTests: XCTestCase {
         surprise.tap()
         XCTAssertFalse(app.buttons["Masalı yaz"].exists)
         Self.chooseModeAndTopic(app)
-        // Atlama yok (16 Aralık 2026): ritüel biter, kapak gelir, masal kendiliğinden açılır.
-        let read = app.buttons.matching(NSPredicate(format: "label CONTAINS %@", "Masalı oku")).firstMatch
-        if read.waitForExistence(timeout: 20), read.isHittable { read.tap() }
-        XCTAssertTrue(app.buttons["Kapat"].waitForExistence(timeout: 15))
+        // Atlama ve düğme yok: ritüel biter, kapak gelir, masal kendiliğinden açılır.
+        XCTAssertTrue(app.buttons["Kapat"].waitForExistence(timeout: 30))
     }
 
     /// Kenara dokunmak sayfa çevirir; sürükleme küçük çocuğa zor (`STARTUP_PLANI.md`).
@@ -129,10 +127,8 @@ final class NavigationFlowTests: XCTestCase {
         XCTAssertTrue(surprise.exists)
         surprise.tap()
         Self.chooseModeAndTopic(app)
-        // Atlama yok (16 Aralık 2026): ritüel biter, kapak gelir, masal kendiliğinden açılır.
-        let read = app.buttons.matching(NSPredicate(format: "label CONTAINS %@", "Masalı oku")).firstMatch
-        if read.waitForExistence(timeout: 20), read.isHittable { read.tap() }
-        XCTAssertTrue(app.buttons["Kapat"].waitForExistence(timeout: 15))
+        // Atlama ve düğme yok: ritüel biter, kapak gelir, masal kendiliğinden açılır.
+        XCTAssertTrue(app.buttons["Kapat"].waitForExistence(timeout: 30))
         let folio = app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH %@", "Sayfa ")).firstMatch
         XCTAssertTrue(folio.waitForExistence(timeout: 5))
         let before = folio.label
