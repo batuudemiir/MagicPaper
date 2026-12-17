@@ -1,84 +1,62 @@
 import SwiftUI
 
-/// Açılış perdesi (17 Aralık 2026, Batuhan: "splash sadece mor bir ekran, hiçbir şey
-/// yok"). Tanıtım sayfalarının diliyle: tek doygun mor, sarı hilal, yaylanan
-/// parıltılar, dev Baloo yazı, kenardan taşan Ragi.
+/// Açılış perdesi (17 Aralık 2026, Batuhan): mor ekranda Ragi el sallar, üstünde
+/// logodaki "MagicPaper" yazısı el yazısıyla yazılır; i'nin noktası olan yıldız
+/// en son yaylanarak konar, alt yazı yükselir. Tanıtım sayfalarının dili: tek
+/// doygun mor, beyaz ve sarı, `MP.M.pop`.
 ///
 /// Sistemin lansman ekranı (`Info.plist` → `UILaunchScreen`: `Colors/actionPrimary`
-/// + `LaunchMoon`) bu görünümün ilk karesiyle aynıdır: aynı mor, ekranın tam
-/// ortasında aynı boyda ve eğiklikte hilal. Uygulama açılınca hilal yerinden
-/// kıpırdamadan canlanır; ek bir "yükleniyor" anı yok.
+/// + `LaunchRagi`) bu görünümün ilk karesiyle aynıdır: aynı mor, ekranın tam
+/// ortasında aynı boyda Ragi. Uygulama açılınca Ragi yerinden kıpırdamadan
+/// canlanır, yazı onun üstünde yazılmaya başlar.
 ///
-/// Sıra: hilalin ışığı açılır ve parıltılar sırayla yanar → hilal yukarı süzülür,
-/// "MagicPaper" ve alt yazı yükselir → Ragi sağ alttan el sallayarak çıkar.
-/// Reduce Motion: hepsi tek çapraz geçişle belirir; kayma, yaylanma yok.
+/// Yazı vektördür (`WordmarkPaths`, logodan `Tools/make_wordmark_paths.py` ile):
+/// harfler dolgu, kalem harflerin orta çizgisini izleyen kalın bir maske; ucunda
+/// küçük bir parıltı yürür.
+/// Reduce Motion: yazı ve alt yazı tek çapraz geçişle belirir; kalem yok.
 struct LaunchSplashView: View {
-    /// Hilal çapı (pt). `Tools/make_launch_moon.py` ile aynı; değişirse ikisi birlikte.
-    static let moon: CGFloat = 150
-    /// Hilalin eğikliği; lansman görselindeki ile aynı.
-    static let tilt: Double = -12
+    /// Ragi'nin genişliği (pt). `Tools/make_launch_ragi.py` ile aynı; değişirse ikisi birlikte.
+    static let ragiWidth: CGFloat = 180
+    /// `Brand/mascotWaving` yükseklik / genişlik (890 × 1024).
+    static let ragiAspect: CGFloat = 1024.0 / 890.0
+    /// Yazının yazılma süresi (sn).
+    static let writing: Double = 1.3
 
     let reduceMotion: Bool
 
-    @State private var lit = false
-    @State private var titled = false
-    @State private var ragiOut = false
-    @Environment(\.dynamicTypeSize) private var typeSize
-
-    private var compact: Bool { typeSize.isAccessibilitySize }
+    @State private var written: CGFloat = 0
+    @State private var dotted = false
+    @State private var tagged = false
 
     var body: some View {
         GeometryReader { proxy in
             let size = proxy.size
-            let d = Self.moon
-            // Yazı gelince hilal biraz yukarı çıkar ki ikisi birlikte ortada dursun.
-            let lift: CGFloat = titled && !reduceMotion ? -d * 0.42 : 0
-            let ragi = min(size.width * 0.46, 210)
+            let ragiH = Self.ragiWidth * Self.ragiAspect
+            let logoW = min(size.width - MPSpacing.screenH * 2, 320)
+            let logoH = logoW * WordmarkPaths.aspect
+            let center = CGPoint(x: size.width / 2, y: size.height / 2)
 
             ZStack {
                 MP.C.introPurple
 
-                ZStack {
-                    Circle()
-                        .fill(MP.C.introMoon.opacity(0.16))
-                        .frame(width: d * 1.6, height: d * 1.6)
-                        .scaleEffect(lit ? 1 : 0.5)
-                        .opacity(lit ? 1 : 0)
-                    IntroMoon(diameter: d)
-                        .rotationEffect(.degrees(Self.tilt + (lit && !reduceMotion ? 4 : 0)))
-                        .scaleEffect(lit && !reduceMotion ? 1.04 : 1)
-                    ForEach(0..<6) { index in
-                        sparkle(index, d: d)
-                    }
-                }
-                .position(x: size.width / 2, y: size.height / 2 + lift)
-                .animation(reduceMotion ? .easeOut(duration: 0.2) : MP.M.pop, value: lit)
-                .animation(reduceMotion ? .easeOut(duration: 0.2) : MP.M.slow, value: titled)
+                MascotImage(mascot: .waving, width: Self.ragiWidth, act: .wave)
+                    .frame(width: Self.ragiWidth, height: ragiH)
+                    .position(center)
 
-                VStack(spacing: MPSpacing.xs) {
-                    Text(verbatim: "MagicPaper")
-                        .font(MP.F.introDisplay(compact))
-                        .tracking(MP.tightTracking(54) * 2)
-                        .dynamicTypeSize(...DynamicTypeSize.accessibility1)
-                        .foregroundStyle(MP.C.introPaper)
-                        .modifier(SplashRise(shown: titled, delay: 0, reduceMotion: reduceMotion))
-                    Text("Her çocuğun kendi masal dünyası")
-                        .mpText(.cardTitle)
-                        .foregroundStyle(MP.C.introPaper.opacity(0.86))
-                        .multilineTextAlignment(.center)
-                        .modifier(SplashRise(shown: titled, delay: 0.1, reduceMotion: reduceMotion))
-                }
-                .padding(.horizontal, MPSpacing.screenH)
-                .frame(width: size.width)
-                .position(x: size.width / 2, y: size.height / 2 + d * 0.74)
+                HandwrittenWordmark(progress: written, dotted: dotted, reduceMotion: reduceMotion)
+                    .frame(width: logoW, height: logoH)
+                    .position(x: center.x, y: center.y - ragiH / 2 - MPSpacing.xl - logoH / 2)
 
-                MascotImage(mascot: .waving, width: ragi)
-                    .rotationEffect(.degrees(-8))
-                    .position(x: size.width - ragi * 0.34,
-                              y: size.height - ragi * 0.42 + (ragiOut || reduceMotion ? 0 : ragi * 1.1))
-                    .opacity(ragiOut ? 1 : 0)
-                    .animation(reduceMotion ? .easeOut(duration: 0.2) : MP.M.pop, value: ragiOut)
-                    .accessibilityHidden(true)
+                Text("Her çocuğun kendi masal dünyası")
+                    .mpText(.cardTitle)
+                    .foregroundStyle(MP.C.introPaper.opacity(0.88))
+                    .multilineTextAlignment(.center)
+                    .padding(.horizontal, MPSpacing.screenH)
+                    .frame(width: size.width)
+                    .opacity(tagged ? 1 : 0)
+                    .offset(y: tagged || reduceMotion ? 0 : 20)
+                    .animation(reduceMotion ? .easeOut(duration: 0.2) : MP.M.pop, value: tagged)
+                    .position(x: center.x, y: center.y + ragiH / 2 + MPSpacing.xl)
             }
             .frame(width: size.width, height: size.height)
         }
@@ -89,41 +67,131 @@ struct LaunchSplashView: View {
         .allowsHitTesting(false)
     }
 
-    private func sparkle(_ index: Int, d: CGFloat) -> some View {
-        // Hilalin çevresinde, üst yarıda: alttaki yazıya değmez.
-        let angles: [Double] = [-70, -25, 15, 160, 205, 245]
-        let radii: [CGFloat] = [1.0, 0.92, 1.05, 0.98, 0.9, 1.08]
-        let sizes: [CGFloat] = [28, 16, 20, 14, 18, 12]
-        let angle = angles[index] * .pi / 180
-        let r = d * radii[index]
-        return IntroSparkle()
-            .fill(index.isMultiple(of: 2) ? MP.C.introStar : MP.C.introPaper)
-            .frame(width: sizes[index], height: sizes[index])
-            .scaleEffect(lit ? 1 : 0)
-            .rotationEffect(.degrees(lit ? 0 : -60))
-            .offset(x: cos(angle) * r, y: sin(angle) * r)
-            .animation(reduceMotion ? .easeOut(duration: 0.2) : MP.M.pop.delay(0.18 + Double(index) * 0.07), value: lit)
-    }
-
     private func play() async {
-        // İlk kare lansman ekranıyla aynı kalsın: bir kare bekle, sonra canlan.
+        // İlk kare lansman ekranıyla aynı kalsın: bir kare bekle, sonra yaz.
         await Task.yield()
-        lit = true
         if reduceMotion {
-            titled = true
-            ragiOut = true
+            withAnimation(.easeOut(duration: 0.25)) {
+                written = 1
+                dotted = true
+                tagged = true
+            }
             return
         }
-        do { try await Task.sleep(for: .milliseconds(320)) } catch { return }
-        titled = true
-        do { try await Task.sleep(for: .milliseconds(220)) } catch { return }
-        ragiOut = true
+        do { try await Task.sleep(for: .milliseconds(150)) } catch { return }
+        withAnimation(.timingCurve(0.42, 0.05, 0.5, 0.97, duration: Self.writing)) { written = 1 }
+        do { try await Task.sleep(for: .milliseconds(Int(Self.writing * 1000) - 120)) } catch { return }
+        dotted = true
+        do { try await Task.sleep(for: .milliseconds(140)) } catch { return }
+        tagged = true
     }
 }
 
-/// Uygulamanın üstünde açılış perdesi: perde oynar, sonra hilal büyüyerek
+/// Logodaki "MagicPaper": "Magic" beyaz, "Paper" sarı; i'nin noktası yıldız.
+private struct HandwrittenWordmark: View {
+    let progress: CGFloat
+    let dotted: Bool
+    let reduceMotion: Bool
+
+    var body: some View {
+        GeometryReader { proxy in
+            let w = proxy.size.width
+            ZStack(alignment: .topLeading) {
+                ZStack {
+                    WordmarkFill(polygons: WordmarkPaths.magic)
+                        .fill(MP.C.introPaper, style: FillStyle(eoFill: true))
+                    WordmarkFill(polygons: WordmarkPaths.paper)
+                        .fill(MP.C.introStar, style: FillStyle(eoFill: true))
+                }
+                .mask {
+                    if reduceMotion {
+                        Rectangle().opacity(progress)
+                    } else {
+                        WordmarkStrokes()
+                            .trim(from: 0, to: progress)
+                            .stroke(style: StrokeStyle(lineWidth: WordmarkPaths.penWidth * w,
+                                                       lineCap: .round, lineJoin: .round))
+                    }
+                }
+
+                if !reduceMotion {
+                    PenTip(progress: progress, size: WordmarkPaths.penWidth * w * 0.7)
+                        .fill(MP.C.introStar)
+                        .opacity(progress > 0 && progress < 1 ? 1 : 0)
+                }
+
+                IntroSparkle()
+                    .fill(MP.C.introStar)
+                    .frame(width: WordmarkPaths.dotSize * w * 1.15, height: WordmarkPaths.dotSize * w * 1.15)
+                    .scaleEffect(dotted ? 1 : 0)
+                    .rotationEffect(.degrees(dotted ? 0 : -90))
+                    .animation(reduceMotion ? .easeOut(duration: 0.2) : MP.M.pop, value: dotted)
+                    .position(x: WordmarkPaths.dot.x * w, y: WordmarkPaths.dot.y * w)
+            }
+        }
+        .accessibilityHidden(true)
+    }
+}
+
+/// Harflerin dış ve iç çizgileri; köşeler orta noktalardan geçen eğrilerle yumuşar.
+private struct WordmarkFill: Shape {
+    let polygons: [[CGPoint]]
+
+    func path(in rect: CGRect) -> Path {
+        let s = rect.width
+        var path = Path()
+        for poly in polygons where poly.count > 2 {
+            let pts = poly.map { CGPoint(x: rect.minX + $0.x * s, y: rect.minY + $0.y * s) }
+            path.move(to: Self.mid(pts[pts.count - 1], pts[0]))
+            for i in 0..<pts.count {
+                path.addQuadCurve(to: Self.mid(pts[i], pts[(i + 1) % pts.count]), control: pts[i])
+            }
+            path.closeSubpath()
+        }
+        return path
+    }
+
+    private static func mid(_ a: CGPoint, _ b: CGPoint) -> CGPoint {
+        CGPoint(x: (a.x + b.x) / 2, y: (a.y + b.y) / 2)
+    }
+}
+
+/// Kalemin yolu: harflerin orta çizgileri, yazılış sırasıyla.
+private struct WordmarkStrokes: Shape {
+    func path(in rect: CGRect) -> Path {
+        let s = rect.width
+        var path = Path()
+        for stroke in WordmarkPaths.strokes where !stroke.isEmpty {
+            path.addLines(stroke.map { CGPoint(x: rect.minX + $0.x * s, y: rect.minY + $0.y * s) })
+        }
+        return path
+    }
+}
+
+/// Kalemin ucundaki parıltı: yazının vardığı yerde durur.
+private struct PenTip: Shape {
+    var progress: CGFloat
+    let size: CGFloat
+
+    var animatableData: CGFloat {
+        get { progress }
+        set { progress = newValue }
+    }
+
+    func path(in rect: CGRect) -> Path {
+        guard progress > 0 else { return Path() }
+        let trail = WordmarkStrokes().path(in: rect).trimmedPath(from: 0, to: min(progress, 1))
+        guard let tip = trail.currentPoint else { return Path() }
+        return IntroSparkle().path(in: CGRect(x: tip.x - size / 2, y: tip.y - size / 2, width: size, height: size))
+    }
+}
+
+/// Uygulamanın üstünde açılış perdesi: perde oynar, sonra hafifçe büyüyerek
 /// çekilir ve altında hazır bekleyen ekran görünür. Her soğuk açılışta bir kez.
 struct LaunchSplashCurtain: ViewModifier {
+    /// Yazı biter, yıldız konar, alt yazı okunur; sonra perde çekilir.
+    static let holdMilliseconds = Int(LaunchSplashView.writing * 1000) + 750
+
     let enabled: Bool
     @State private var visible: Bool
     @State private var leaving = false
@@ -138,16 +206,15 @@ struct LaunchSplashCurtain: ViewModifier {
         content.overlay {
             if visible {
                 LaunchSplashView(reduceMotion: reduceMotion)
-                    .scaleEffect(leaving && !reduceMotion ? 1.08 : 1)
+                    .scaleEffect(leaving && !reduceMotion ? 1.06 : 1)
                     .opacity(leaving ? 0 : 1)
                     .task { await hold() }
-                    .transition(.identity)
             }
         }
     }
 
     private func hold() async {
-        do { try await Task.sleep(for: .milliseconds(reduceMotion ? 700 : 1350)) } catch { return }
+        do { try await Task.sleep(for: .milliseconds(reduceMotion ? 900 : Self.holdMilliseconds)) } catch { return }
         withAnimation(reduceMotion ? .easeInOut(duration: 0.25) : MP.M.slow) { leaving = true }
         do { try await Task.sleep(for: .milliseconds(450)) } catch { return }
         visible = false
@@ -159,17 +226,5 @@ extension View {
     /// aynı perdeyle oynar; orada `enabled` false verilir.
     func launchSplash(enabled: Bool) -> some View {
         modifier(LaunchSplashCurtain(enabled: enabled))
-    }
-}
-
-private struct SplashRise: ViewModifier {
-    let shown: Bool
-    let delay: Double
-    let reduceMotion: Bool
-    func body(content: Content) -> some View {
-        content
-            .opacity(shown ? 1 : 0)
-            .offset(y: shown || reduceMotion ? 0 : 28)
-            .animation(reduceMotion ? .easeOut(duration: 0.2) : MP.M.pop.delay(delay), value: shown)
     }
 }
