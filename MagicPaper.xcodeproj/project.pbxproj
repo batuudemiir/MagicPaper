@@ -524,7 +524,7 @@
 				A10000010000000000000044 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */,
 				2DB76A642F49111400DE621B /* XCRemoteSwiftPackageReference "purchases-ios-spm" */,
 				F16000000000000000000020 /* XCRemoteSwiftPackageReference "GoogleSignIn-iOS" */,
-				EA7700000000000000000003 /* XCRemoteSwiftPackageReference "onnxruntime-swift-package-manager" */,
+				EA7700000000000000000003 /* XCLocalSwiftPackageReference "Packages/OnnxRuntime" */,
 				5A00000000000000000003 /* XCRemoteSwiftPackageReference "swift-snapshot-testing" */,
 			);
 			productRefGroup = A10000010000000000000024 /* Products */;
@@ -1042,6 +1042,10 @@
 			isa = XCLocalSwiftPackageReference;
 			relativePath = StoryEngine;
 		};
+		EA7700000000000000000003 /* XCLocalSwiftPackageReference "Packages/OnnxRuntime" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/OnnxRuntime;
+		};
 /* End XCLocalSwiftPackageReference section */
 
 /* Begin XCRemoteSwiftPackageReference section */
@@ -1075,14 +1079,6 @@
 			requirement = {
 				kind = upToNextMajorVersion;
 				minimumVersion = 8.0.0;
-			};
-		};
-		EA7700000000000000000003 /* XCRemoteSwiftPackageReference "onnxruntime-swift-package-manager" */ = {
-			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://github.com/microsoft/onnxruntime-swift-package-manager";
-			requirement = {
-				kind = upToNextMajorVersion;
-				minimumVersion = 1.20.0;
 			};
 		};
 /* End XCRemoteSwiftPackageReference section */
@@ -1142,7 +1138,6 @@
 		};
 		EA7700000000000000000002 /* onnxruntime */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = EA7700000000000000000003 /* XCRemoteSwiftPackageReference "onnxruntime-swift-package-manager" */;
 			productName = onnxruntime;
 		};
 /* End XCSwiftPackageProductDependency section */
