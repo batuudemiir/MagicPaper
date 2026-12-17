@@ -398,6 +398,14 @@ Bu dosya, MagicPaper Kids demo canvas'ının hafızası. Kaynak koddaki CLAUDE.m
 
 ## Değişiklik günlüğü
 
+### 2026-12-17 · claude/project-thread-j8yfce · Açılış perdesi: mor ekran canlandı
+
+- Sistemin lansman ekranı artık düz mor değil: ortada sarı hilal (`LaunchMoon`, `Tools/make_launch_moon.py`; `Info.plist` → `UILaunchScreen.UIImageName`).
+- Yeni `LaunchSplashView` (Screens/Intro): lansman ekranının ilk karesinden kesintisiz devam eder; hilalin ışığı açılır, parıltılar sırayla yaylanır, hilal yukarı süzülür, "MagicPaper" ve "Her çocuğun kendi masal dünyası" yükselir, Ragi sağ alttan el sallayarak çıkar. Sonra hilal büyüyerek çekilir, altında hazır ekran görünür. Toplam ~1,8 sn, her soğuk açılışta; ses yok.
+- İlk kurulumda tanıtımın açılış anı (`IntroOpening`) aynı perdeyi oynar (1,5 → 1,7 sn); kök perde o zaman oynamaz, iki kez görünmez. Ayarlar'daki "Onboarding dene" de aynı.
+- Reduce Motion: kayma ve yaylanma yok, tek çapraz geçiş, 0,7 sn. UI testleri (`-mpDemo`) perdesiz açılır.
+- Test: bu ortamda Swift yok, derleme ve testler CI'da; `design_law_check.sh` temiz. Simülatörde ve cihazda görülmedi. Not: iOS lansman ekranını önbelleğe alır, telefonda yeni hilal için uygulamayı silip yeniden kurmak gerekebilir.
+
 ### 2026-12-15 · claude/project-thread-64nie6 · Ritüel kapıları: PDF ve kitaplık yenilemesi
 
 - PDF kitapta da ithaf sayfasında açılış, künye sayfasında kapanış cümlesi (`MPStoryPDF`).

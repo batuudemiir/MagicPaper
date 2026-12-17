@@ -105,6 +105,8 @@
 	<dict>
 		<key>UIColorName</key>
 		<string>Colors/actionPrimary</string>
+		<key>UIImageName</key>
+		<string>LaunchMoon</string>
 	</dict>
 	<key>UIRequiredDeviceCapabilities</key>
 	<array>
