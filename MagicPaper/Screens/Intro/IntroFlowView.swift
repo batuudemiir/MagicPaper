@@ -420,7 +420,7 @@ struct IntroFlowView<Welcome: View>: View {
     private func pageOpened() async {
         if opening {
             if !preview { MPSound.play(.lamp) }
-            do { try await Task.sleep(for: .milliseconds(reduceMotion ? 700 : 1500)) } catch { return }
+            do { try await Task.sleep(for: .milliseconds(reduceMotion ? 900 : LaunchSplashCurtain.holdMilliseconds)) } catch { return }
             withAnimation(reduceMotion ? .easeInOut(duration: 0.3) : MP.M.slow) { opening = false }
             visited.insert(.lamp)
         }
@@ -453,44 +453,14 @@ struct IntroFlowView<Welcome: View>: View {
     }
 }
 
-/// Açılış anı: lansman ekranının morunda hilal büyüyerek belirir, etrafında
-/// parıltılar sırayla yanar. Yazı yok; ilk sayfanın başlığı ardından gelir.
+/// Açılış anı: uygulamanın her açılışındaki perdenin aynısı (`LaunchSplashView`).
+/// Logodaki "MagicPaper" el yazısıyla yazılır, yıldız konar;
+/// ardından ilk sayfa yerine oturur.
 private struct IntroOpening: View {
     let reduceMotion: Bool
-    @State private var lit = false
 
     var body: some View {
-        GeometryReader { proxy in
-            let d = min(proxy.size.width * 0.42, 180)
-            ZStack {
-                MP.C.introPurple
-                Circle()
-                    .fill(MP.C.introMoon.opacity(0.18))
-                    .frame(width: d * 1.9, height: d * 1.9)
-                    .scaleEffect(lit ? 1 : 0.4)
-                    .opacity(lit ? 1 : 0)
-                IntroMoon(diameter: d)
-                    .rotationEffect(.degrees(lit ? -12 : -40))
-                    .scaleEffect(lit ? 1 : 0.3)
-                    .opacity(lit ? 1 : 0)
-                ForEach(0..<5) { index in
-                    let angle = Double(index) * 72 - 90
-                    let r = d * 0.95
-                    IntroSparkle()
-                        .fill(index.isMultiple(of: 2) ? MP.C.introStar : MP.C.introPaper)
-                        .frame(width: index == 0 ? 26 : 16, height: index == 0 ? 26 : 16)
-                        .scaleEffect(lit ? 1 : 0)
-                        .offset(x: cos(angle * .pi / 180) * r, y: sin(angle * .pi / 180) * r)
-                        .animation(reduceMotion ? nil : MP.M.pop.delay(0.35 + Double(index) * 0.08), value: lit)
-                }
-            }
-            .frame(width: proxy.size.width, height: proxy.size.height)
-        }
-        .ignoresSafeArea()
-        .animation(reduceMotion ? .easeOut(duration: 0.2) : MP.M.pop, value: lit)
-        .task { lit = true }
-        .accessibilityHidden(true)
-        .allowsHitTesting(false)
+        LaunchSplashView(reduceMotion: reduceMotion)
     }
 }
 

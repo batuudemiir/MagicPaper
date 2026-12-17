@@ -414,6 +414,15 @@ Bu dosya, MagicPaper Kids demo canvas'ının hafızası. Kaynak koddaki CLAUDE.m
 
 ## Değişiklik günlüğü
 
+### 2026-12-17 · claude/project-thread-j8yfce · Açılış perdesi: el yazısıyla yazılan logo
+
+- Batuhan'ın iki turu: önce "sadece gece işareti olmasın" (hilal kalktı), sonra "Ragi de kalksın, sadece MagicPaper yazısı olsun", en son alt yazı da kalktı. Lansman ekranı düz mor (`Colors/actionPrimary`), görsel yok.
+- Yeni `LaunchSplashView` (Screens/Intro): morun ortasında logodaki "MagicPaper" yazısı el yazısıyla yazılır (kalem harflerin orta çizgisini izler, ucunda sarı parıltı), i'nin noktası olan yıldız en son yaylanarak konar. Sonra perde hafifçe büyüyerek çekilir. Toplam ~2,4 sn, her soğuk açılışta; ses yok. "Magic" beyaz, "Paper" sarı (mor zeminde logonun mercanı okunmuyordu).
+- Yazı vektör: `WordmarkPaths.swift`, marka kitindeki büyük logodan `Tools/make_wordmark_paths.py` ile üretildi (harf dolgusu + yazılış sırasıyla orta çizgiler).
+- İlk kurulumda tanıtımın açılış anı (`IntroOpening`) aynı perdeyi oynar; kök perde o zaman oynamaz. Ayarlar'daki "Onboarding dene" de aynı.
+- Reduce Motion: kalem yok, yazı tek çapraz geçişle; 0,9 sn. UI testleri (`-mpDemo`) perdesiz açılır.
+- Test: bu ortamda Swift yok, derleme ve testler CI'da; `design_law_check.sh` temiz. Simülatörde ve cihazda görülmedi.
+
 ### 2026-12-15 · claude/project-thread-64nie6 · Ritüel kapıları: PDF ve kitaplık yenilemesi
 
 - PDF kitapta da ithaf sayfasında açılış, künye sayfasında kapanış cümlesi (`MPStoryPDF`).
