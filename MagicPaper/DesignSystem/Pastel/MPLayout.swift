@@ -34,6 +34,8 @@ enum MPSize {
     static let buttonHeight: CGFloat = 56
     static let buttonHeightSecondary: CGFloat = 52
     static let buttonHeightAuth: CGFloat = 54
+    /// Giriş düğmesindeki sağlayıcı işareti (Google "G"si); Google kılavuzu 18–20 pt.
+    static let brandMark: CGFloat = 20
     static let buttonHeightSmall: CGFloat = 38
     static let chipHeight: CGFloat = 38
     /// Çocuk akışında seçim çipi (Faz 7, Sesame 2012: büyük ve ayrık hedef).

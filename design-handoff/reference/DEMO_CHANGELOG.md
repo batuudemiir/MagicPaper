@@ -1,3 +1,10 @@
+### 2026-12-17 · main · Giriş: Google düğmesinde gerçek "G", giriş hatalarına kod
+
+- Google ile devam et düğmesindeki `g.circle` simgesi yerine Google'ın resmi dört renkli "G"si geldi (`Brand/googleG`, vektör SVG, kendi renkleriyle). `MPButton` yeni `brandImage` alanıyla marka işaretini 20 pt'de (`MPSize.brandMark`, Google kılavuzu 18–20 pt) çizer.
+- Giriş incelemesi: uygulama tarafı sağlam; simülatörde ebeveyn kapısından sonra Google'ın oturum açma sayfası açılıyor. Firebase'e yapılan yoklamada Apple sağlayıcısı kapalı çıktı (`OPERATION_NOT_ALLOWED`), Google açık. Apple'ın Firebase konsolunda açılması gerekiyor; uygulamada değişiklik gerekmiyor.
+- Hesap silmedeki yeniden giriş hatası artık sağlayıcı, alan ve kodla günlüğe yazılıyor; Google'ın sunacağı ekran görünür değilse ayrıca yazılıyor.
+- Test: simülatörde giriş ekranı görüldü (logo doğru, hizalı); telefonda Google girişi denendi, konsolda hata yok. `design_law_check` temiz.
+- Dosyalar: `MPButtons.swift`, `MPLayout.swift`, `AccountSignInView.swift`, `FirebaseAccountAuth.swift`, `Assets.xcassets/Brand/googleG.imageset`.
 ### 2026-12-17 · claude/project-thread-wcezng · Masal yazılıyor: dokunulacak hiçbir şey yok
 
 - Batuhan (telefonda denedi): "sonra oku gibi şeyler çıkıyor, hiçbir şey çıkmasın, yazılınca kapak sayfasına yönlendirilsin".
@@ -5,6 +12,7 @@
 - `StoryPreparationView`'dan `onCancel`, `opensAutomatically`, `cancelTitle`, `laterTitle` kalktı; çağıranlar (`StoryCreationFlow`, `FirstRunView`) güncellendi. UI testleri okuyucunun "Kapat"ını bekliyor.
 - Bilerek değişmedi: adımlar, süreler, görünüm.
 - Test: Linux'ta derlenmedi; `Scripts/design_law_check.sh` temiz. Cihazda görülmedi.
+
 
 ### 2026-12-16 · main · Akıcılık 2: ses, titreşim ve katalog ana iş parçacığından (#53'ün üstüne)
 

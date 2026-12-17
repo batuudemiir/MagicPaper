@@ -104,7 +104,8 @@ final class FirebaseAccountAuth: AccountAuth {
         } catch AccountError.cancelled {
             throw AccountError.cancelled
         } catch {
-            logger.notice("Yeniden giriş yapılamadı")
+            let failure = error as NSError
+            logger.error("Yeniden giriş yapılamadı (\(account.provider.rawValue, privacy: .public)), domain \(failure.domain, privacy: .public), code \(failure.code, privacy: .public)")
             throw AccountError.reauthenticationFailed
         }
     }
@@ -136,6 +137,9 @@ final class FirebaseAccountAuth: AccountAuth {
         guard let presenter = Self.topViewController() else {
             logger.error("Google sign-in has no presenting view controller")
             throw AccountError.failed
+        }
+        if presenter.view.window == nil || presenter.isBeingDismissed {
+            logger.error("Google sign-in presenter is not on screen: \(String(describing: type(of: presenter)), privacy: .public)")
         }
         GIDSignIn.sharedInstance.configuration = GIDConfiguration(clientID: clientID)
         do {
