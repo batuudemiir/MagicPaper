@@ -55,6 +55,8 @@ final class ModeBandCoverageTests: XCTestCase {
         let youngAdventure: Set<String> = [
             "bp_adventure_lookingtogether_age3_001", "bp_adventure_lookingback_age3_001",
             "bp_adventure_together_age3_001", "bp_adventure_asking_age3_001",
+            // 16 Aralık 2026: 3-4 tek tek cesaret.
+            "bp_threshold_crossing_age3_001",
         ]
         let full = try catalog()
         let reduced = InterestFixtures.rebuilding(

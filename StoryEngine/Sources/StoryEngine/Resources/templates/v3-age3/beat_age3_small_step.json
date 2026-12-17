@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 3,
+  "beat": "small_step",
+  "locale": "tr",
+  "ageBand": "3-4",
+  "editorialNote": "3-4 bandı, macera genişlemesi (16 Aralık 2026). Kısa, ritmik cümleler (en çok 10 kelime). Çocuk korktuğu için değil, emin olmak için durur; kimse acele ettirmez. Taslak, Batuhan okuyacak. Sayfa 4, II-1: küçük bir adım, mutlaka tutar. find_own_courage ile paylaşılır.",
+  "lengthClasses": {
+    "paired": "5-12 words — sayfa 4 find_own_courage ile paylaşılır"
+  },
+  "variants": [
+    {
+      "id": "a3_ss_01",
+      "text": "{{child.name}} küçük bir adım attı. Oldu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "afterBeat": [
+        "hesitate"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_ss_01"
+    },
+    {
+      "id": "a3_ss_02",
+      "text": "Önce tek bir adım. Ayağı yere sağlam bastı.",
+      "requiredSlots": [],
+      "afterBeat": [
+        "hesitate"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_ss_02"
+    },
+    {
+      "id": "a3_ss_03",
+      "text": "{{child.name}} parmak ucuyla yokladı. Sağlamdı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "afterBeat": [
+        "hesitate"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_ss_03"
+    },
+    {
+      "id": "a3_ss_04",
+      "text": "Bir adım attı {{child.name}}. Hiçbir şey olmadı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "afterBeat": [
+        "hesitate"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_ss_04"
+    },
+    {
+      "id": "a3_ss_05",
+      "text": "{{child.name}} elini uzattı ve dokundu. Yumuşacıktı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "afterBeat": [
+        "hesitate"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_ss_05"
+    }
+  ]
+}

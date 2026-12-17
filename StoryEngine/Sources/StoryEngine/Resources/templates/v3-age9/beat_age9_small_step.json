@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 3,
+  "beat": "small_step",
+  "locale": "tr",
+  "ageBand": "9-10",
+  "editorialNote": "9-10 bandı, macera genişlemesi (16 Aralık 2026). AgeBand 9-10: masal 10 sayfa, sayfa 30-60 kelime, cümle en çok 20. Düşünce adım adım kurulur, mizah kendine yöneliktir, ses sıcak ve sakindir. Çocuk korktuğu için değil, emin olmak istediği için durur. 'Hemen', 'anında' yok; kimse çocuğu övmez. Taslak, Batuhan okuyacak. Sayfa 7, II-1. Gerçekten küçük bir parça ve mutlaka tutar; arkadaş çocuğu tutmaz.",
+  "lengthClasses": {
+    "solo": "30-60 words — the whole page"
+  },
+  "bannedConstructions": [
+    "hemen",
+    " anında",
+    "yapay zeka",
+    "üret",
+    "oluştur"
+  ],
+  "variants": [
+    {
+      "id": "a9_ss_01",
+      "text": "{{child.name}} sadece bir adım attı. Tek bir adım, fazlası değil. Ayağının altı sağlamdı ve dünya her zamanki gibi yerinde duruyordu. \"Demek ki bir adım mümkünmüş,\" dedi, bunu bir deneyin sonucu gibi ciddiyetle not ederek.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "afterBeat": [
+        "prepare"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_ss_01"
+    },
+    {
+      "id": "a9_ss_02",
+      "text": "Önce parmak ucuyla yokladı, sonra bütün ağırlığını verdi. Tuttu. {{child.name}} bir süre öylece durdu, sanki zeminle küçük bir anlaşma yapıyordu. Anlaşmanın şartları basitti: zemin sağlam duracak, çocuk ise hiç acele etmeyecekti.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "afterBeat": [
+        "prepare"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_ss_02"
+    },
+    {
+      "id": "a9_ss_03",
+      "text": "{{child.name}} kendine küçük bir hedef koydu: şu taşa kadar, daha uzağa değil. Taşa vardı ve durdu. Hiçbir şey olmamıştı; sadece bulunduğu yer değişmişti. Küçük hedeflerin güzel yanı buydu, insan onlara ulaştığını kolayca fark ediyordu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "afterBeat": [
+        "prepare"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_ss_03"
+    },
+    {
+      "id": "a9_ss_04",
+      "text": "Elini uzattı ve dokundu {{child.name}}. Sandığından daha serin, daha düzdü. Bu kez elini geri çekmedi. Az önce kafasında büyüttüğü şey, dokununca gerçek boyutuna dönmüştü. Gerçek boyutu da, doğrusu, oldukça makuldü.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "afterBeat": [
+        "prepare"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_ss_04"
+    },
+    {
+      "id": "a9_ss_05",
+      "visual": [{"subject": "companion", "presence": "present", "states": []}],
+      "visualReview": "auto",
+      "text": "{{companion.name}} bakarken {{child.name}} küçük bir adım attı, ardından bir tane daha, ama ilkinden büyük değil. İki küçük adımın bir büyük adımdan daha kolay olduğunu fark etti. Bunu bir yere yazmalıydı; işe yarar bir bilgiydi.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "afterBeat": [
+        "prepare"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_ss_05"
+    },
+    {
+      "id": "a9_ss_06",
+      "text": "\"Bir,\" dedi {{child.name}} ve bir adım attı. Durdu, etrafına baktı, her şey yerindeydi. Bu basitlik onu neredeyse hayal kırıklığına uğrattı. Kafasında bu an çok daha büyüktü. Gerçekte ise sadece bir adımdı ve bu, tam olarak yeterliydi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "afterBeat": [
+        "prepare"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_ss_06"
+    }
+  ]
+}

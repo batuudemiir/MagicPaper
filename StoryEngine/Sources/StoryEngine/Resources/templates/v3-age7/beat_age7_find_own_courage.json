@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 3,
+  "beat": "find_own_courage",
+  "locale": "tr",
+  "ageBand": "7-8",
+  "editorialNote": "7-8 bandı, macera genişlemesi (16 Aralık 2026). Uzunluk ve cümle sınırı 5-6 ile aynı (sayfa 18-38 kelime, cümle en çok 14); fark seste: çocuk kendi akıl yürütmesini söyler, küçük bir mizah taşır. Sakin macera: çocuk korktuğu için değil, emin olmak istediği için durur. Kimse acele ettirmez, kimse çocuğu övmez. Taslak, Batuhan okuyacak. Sayfa 6, II-1. Küçük adımın tuttuğunu fark eder ve gider. Fark ettiği şey kendisi hakkındadır; eşik güvenli hâle gelmemiştir. 'Cesur' kelimesi geçmez.",
+  "lengthClasses": {
+    "solo": "18-38 words — the whole page"
+  },
+  "variants": [
+    {
+      "id": "a7_fc_01",
+      "text": "O ilk adım tutmuştu. {{child.name}} düşündü: ilki tuttuysa ikincisi de tutardı. Demek ki gerisi de tutacaktı. Doğruldu ve bu kez durmadan yürüdü.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "afterBeat": [
+        "small_step"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_fc_01"
+    },
+    {
+      "id": "a7_fc_02",
+      "text": "\"Ben bunu yapabiliyorum,\" dedi {{child.name}}. Söyleyince kulağına daha da doğru geldi. Sonra hiç durmadan, kendi hızında ileri yürüdü.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "afterBeat": [
+        "small_step"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_fc_02"
+    },
+    {
+      "id": "a7_fc_03",
+      "text": "{{child.name}} şunu fark etti: en zoru başlamakmış. Başladıktan sonra adımlar birbirini çekiyordu. Biri bitince öbürü kendiliğinden geliyordu, sıra sıra, hiç aksamadan.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "afterBeat": [
+        "small_step"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_fc_03"
+    },
+    {
+      "id": "a7_fc_04",
+      "visual": [{"subject": "companion", "presence": "present", "states": []}],
+      "visualReview": "auto",
+      "text": "{{companion.name}} yanında yürüyordu ama onu çekmiyordu. Her adımı {{child.name}} kendisi atıyordu. Bunu bilmek ona iyi geldi. Yürüdükçe biraz daha dikleşti.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "afterBeat": [
+        "small_step"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_fc_04"
+    },
+    {
+      "id": "a7_fc_05",
+      "text": "{{child.name}} kendine bir yöntem buldu: bakmak, adım atmak, bir daha bakmak. Yöntem işe yarıyordu. Böyle böyle yolun yarısını geçtiğini fark etmedi bile.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "afterBeat": [
+        "small_step"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_fc_05"
+    },
+    {
+      "id": "a7_fc_06",
+      "text": "Az önce durduğu yer şimdi arkada kalmıştı. {{child.name}} dönüp oraya baktı ve gülümsedi. \"Oradan buraya ben geldim,\" dedi. Sonra önüne döndü ve devam etti.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "afterBeat": [
+        "small_step"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_fc_06"
+    },
+    {
+      "id": "a7_fc_07",
+      "text": "Beklemek, yürümekten daha zormuş. {{child.name}} bunu ancak yürümeye başlayınca anladı. Bir kez başladı mı, ayakları ne yapacağını gayet iyi biliyordu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "afterBeat": [
+        "small_step"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_fc_07"
+    },
+    {
+      "id": "a7_fc_08",
+      "visual": [{"subject": "companion", "presence": "present", "states": []}],
+      "visualReview": "auto",
+      "text": "{{child.name}} adımlarını saymayı bıraktı, çünkü gerek kalmamıştı. Ayakları yolu tanımış gibiydi. Arkadan {{companion.name}} seslendi: \"Bekle beni!\" Bu kez bekleyen {{child.name}} oldu.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "afterBeat": [
+        "small_step"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_fc_08"
+    }
+  ]
+}

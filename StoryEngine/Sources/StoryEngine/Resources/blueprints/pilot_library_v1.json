@@ -12478,6 +12478,678 @@
           "emotion": "calm"
         }
       ]
+    },
+    {
+      "id": "bp_threshold_crossing_age7_001",
+      "schemaVersion": 2,
+      "version": "1.0.0",
+      "family": "threshold",
+      "editorialName": "II-1 - incrementalCourage (7-8)",
+      "genre": "adventure",
+      "theme": "courage",
+      "ageRange": "7-8",
+      "pageCount": 8,
+      "premise": "Önce küçük bir parçası, sonra tamamı: çocuk eşiği kendi geçer.",
+      "editorialGuidance": "Arkadaş AYNI engele tabi; uçan, yüzen ya da taşıyan arkadaş yasak. Çocuk korktuğu için değil, emin olmak istediği için durur. 16 Aralık 2026: 5-6'daki örgünün 7-8 kardeşi, 7-8 korpusu (templates/v3-age7). Sakin macera, gergin sayfa yok. Taslak, Batuhan okuyacak.",
+      "requires": {
+        "setting": {
+          "allOf": [
+            "hasThreshold"
+          ]
+        },
+        "thresholdKind": [
+          "opening",
+          "span",
+          "social"
+        ],
+        "casting": [
+          "hesitant",
+          "reassuring"
+        ],
+        "discovery": {
+          "anyOf": [
+            [
+              "isBeautiful",
+              "emitsSignal",
+              "isUnexplained"
+            ]
+          ]
+        }
+      },
+      "forbids": {
+        "companion": [
+          "canCarry",
+          "canFly",
+          "canSwim"
+        ],
+        "setting": [
+          "isHazardous"
+        ],
+        "discovery": [
+          "impliesNeed"
+        ],
+        "nature": [
+          "person"
+        ]
+      },
+      "titlePatterns": [
+        "{{setting.name}}'nda İlk Adım",
+        "Önce Bir Adım",
+        "{{child.name}}'in Küçük Adımı",
+        "{{discovery.title}}'e Giden Yol",
+        "{{companion.name}} ile Eşikte"
+      ],
+      "pages": [
+        {
+          "pageNumber": 1,
+          "role": "hook",
+          "beat": "notice_anomaly",
+          "emotion": "curiosity"
+        },
+        {
+          "pageNumber": 2,
+          "role": "discovery",
+          "beat": "examine",
+          "emotion": "wonder"
+        },
+        {
+          "pageNumber": 3,
+          "role": "companion",
+          "beat": "meet_companion",
+          "emotion": "curiosity",
+          "supportingBeat": "companion_offers"
+        },
+        {
+          "pageNumber": 4,
+          "role": "problem",
+          "beat": "hesitate",
+          "emotion": "patience"
+        },
+        {
+          "pageNumber": 5,
+          "role": "attempt",
+          "beat": "small_step",
+          "emotion": "determination"
+        },
+        {
+          "pageNumber": 6,
+          "role": "challenge",
+          "beat": "find_own_courage",
+          "emotion": "effort"
+        },
+        {
+          "pageNumber": 7,
+          "role": "resolution",
+          "beat": "succeed",
+          "emotion": "relief"
+        },
+        {
+          "pageNumber": 8,
+          "role": "emotional_ending",
+          "beat": "self_recognize",
+          "emotion": "pride",
+          "supportingBeat": "warm_close"
+        }
+      ]
+    },
+    {
+      "id": "bp_threshold_joining_age7_001",
+      "schemaVersion": 2,
+      "version": "1.0.0",
+      "family": "threshold",
+      "editorialName": "II-2 - askingToJoin (7-8)",
+      "genre": "gentle_adventure",
+      "theme": "courage",
+      "ageRange": "7-8",
+      "pageCount": 8,
+      "premise": "Çocuk çoktan başlamış bir oyuna katılmak istiyor; hazırlanır ve kendisi sorar.",
+      "editorialGuidance": "Fiziksel engel yok. Çözüm SORMAK; çocuk eyleyen taraf, eylem sosyal. Arkadaş onun yerine sormaz. 16 Aralık 2026: 5-6'daki örgünün 7-8 kardeşi, 7-8 korpusu (templates/v3-age7). Sakin macera, gergin sayfa yok. Taslak, Batuhan okuyacak.",
+      "requires": {
+        "setting": {
+          "allOf": [
+            "hasThreshold"
+          ],
+          "anyOf": [
+            [
+              "isOpen",
+              "isTended"
+            ]
+          ]
+        },
+        "thresholdKind": [
+          "social"
+        ],
+        "casting": [
+          "hesitant",
+          "reassuring"
+        ],
+        "discovery": {
+          "anyOf": [
+            [
+              "isBeautiful",
+              "emitsSignal",
+              "impliesPresence"
+            ]
+          ]
+        }
+      },
+      "forbids": {
+        "setting": [
+          "isHazardous"
+        ],
+        "nature": [
+          "person"
+        ]
+      },
+      "titlePatterns": [
+        "{{setting.name}}'ndaki Oyun",
+        "Ben de Oynayabilir miyim?",
+        "{{companion.name}} ile Yeni Oyun",
+        "Bir Kişi Daha",
+        "{{child.name}} Oyuna Katıldı"
+      ],
+      "pages": [
+        {
+          "pageNumber": 1,
+          "role": "hook",
+          "beat": "notice_anomaly",
+          "emotion": "curiosity"
+        },
+        {
+          "pageNumber": 2,
+          "role": "discovery",
+          "beat": "examine",
+          "emotion": "curiosity"
+        },
+        {
+          "pageNumber": 3,
+          "role": "companion",
+          "beat": "meet_companion",
+          "emotion": "warmth",
+          "supportingBeat": "companion_offers"
+        },
+        {
+          "pageNumber": 4,
+          "role": "problem",
+          "beat": "hesitate",
+          "emotion": "determination"
+        },
+        {
+          "pageNumber": 5,
+          "role": "attempt",
+          "beat": "prepare",
+          "emotion": "doubt"
+        },
+        {
+          "pageNumber": 6,
+          "role": "challenge",
+          "beat": "ask_for_help",
+          "emotion": "effort"
+        },
+        {
+          "pageNumber": 7,
+          "role": "resolution",
+          "beat": "succeed",
+          "emotion": "relief"
+        },
+        {
+          "pageNumber": 8,
+          "role": "emotional_ending",
+          "beat": "warm_close",
+          "emotion": "pride",
+          "supportingBeat": "carry_forward"
+        }
+      ]
+    },
+    {
+      "id": "bp_absence_asking_age7_001",
+      "schemaVersion": 2,
+      "version": "1.0.0",
+      "family": "absence",
+      "editorialName": "IV-5 - askingAround (7-8)",
+      "genre": "adventure",
+      "theme": "friendship",
+      "ageRange": "7-8",
+      "pageCount": 8,
+      "premise": "Çocuk bir şeyin izini bulur; tek başına çözemez, sormayı seçer ve cevap birlikte gelir.",
+      "editorialGuidance": "Arkadaş buranın yerlisi değil (hasLocalKnowledge yasak): cevabı o bilmez, birlikte sorarlar. 16 Aralık 2026: 5-6'daki örgünün 7-8 kardeşi, 7-8 korpusu (templates/v3-age7). Sakin macera, gergin sayfa yok. Taslak, Batuhan okuyacak.",
+      "requires": {
+        "setting": {
+          "anyOf": [
+            [
+              "showsTraces",
+              "canConceal"
+            ]
+          ]
+        },
+        "casting": [
+          "guide",
+          "hesitant",
+          "reassuring"
+        ],
+        "discovery": {
+          "allOf": [
+            "impliesPresence"
+          ]
+        }
+      },
+      "forbids": {
+        "discovery": [
+          "impliesNeed"
+        ],
+        "companion": [
+          "hasLocalKnowledge"
+        ],
+        "nature": [
+          "person"
+        ],
+        "setting": [
+          "isHazardous"
+        ]
+      },
+      "titlePatterns": [
+        "Bu İz Kimin?",
+        "{{child.name}} Sordu",
+        "{{companion.name}} ile Bir İz",
+        "{{setting.name}}'nda Kayıp İz",
+        "Sora Sora Bulduk"
+      ],
+      "pages": [
+        {
+          "pageNumber": 1,
+          "role": "hook",
+          "beat": "notice_anomaly",
+          "emotion": "ease"
+        },
+        {
+          "pageNumber": 2,
+          "role": "discovery",
+          "beat": "examine",
+          "emotion": "wonder"
+        },
+        {
+          "pageNumber": 3,
+          "role": "companion",
+          "beat": "meet_companion",
+          "emotion": "curiosity",
+          "supportingBeat": "companion_offers"
+        },
+        {
+          "pageNumber": 4,
+          "role": "problem",
+          "beat": "commit",
+          "emotion": "determination",
+          "supportingBeat": "obstacle_raises"
+        },
+        {
+          "pageNumber": 5,
+          "role": "attempt",
+          "beat": "first_attempt",
+          "emotion": "doubt"
+        },
+        {
+          "pageNumber": 6,
+          "role": "challenge",
+          "beat": "ask_for_help",
+          "emotion": "determination"
+        },
+        {
+          "pageNumber": 7,
+          "role": "resolution",
+          "beat": "succeed",
+          "emotion": "relief"
+        },
+        {
+          "pageNumber": 8,
+          "role": "emotional_ending",
+          "beat": "warm_close",
+          "emotion": "warmth",
+          "supportingBeat": "carry_forward"
+        }
+      ]
+    },
+    {
+      "id": "bp_threshold_crossing_age9_001",
+      "schemaVersion": 2,
+      "version": "1.0.0",
+      "family": "threshold",
+      "editorialName": "II-1 - incrementalCourage (9-10)",
+      "genre": "adventure",
+      "theme": "courage",
+      "ageRange": "9-10",
+      "pageCount": 10,
+      "premise": "Önce bakar, sonra hazırlanır, sonra küçük bir parçasını dener: çocuk eşiği kendi geçer.",
+      "editorialGuidance": "Arkadaş AYNI engele tabi; uçan, yüzen ya da taşıyan arkadaş yasak. Çocuk korktuğu için değil, emin olmak istediği için durur. 9-10'da hazırlık (prepare) kendi sayfasını alır. 16 Aralık 2026: 5-6'daki örgünün 9-10 kardeşi, 9-10 korpusu (templates/v3-age9), 10 sayfa. Sakin macera, gergin sayfa yok. Taslak, Batuhan okuyacak.",
+      "requires": {
+        "setting": {
+          "allOf": [
+            "hasThreshold"
+          ]
+        },
+        "thresholdKind": [
+          "opening",
+          "span",
+          "social"
+        ],
+        "casting": [
+          "hesitant",
+          "reassuring"
+        ],
+        "discovery": {
+          "anyOf": [
+            [
+              "isBeautiful",
+              "emitsSignal",
+              "isUnexplained"
+            ]
+          ]
+        }
+      },
+      "forbids": {
+        "companion": [
+          "canCarry",
+          "canFly",
+          "canSwim"
+        ],
+        "setting": [
+          "isHazardous"
+        ],
+        "discovery": [
+          "impliesNeed"
+        ],
+        "nature": [
+          "person"
+        ]
+      },
+      "titlePatterns": [
+        "{{setting.name}}'nda Bir Adım",
+        "Önce Bakmak, Sonra Gitmek",
+        "{{child.name}}'in Planı",
+        "{{discovery.title}}'e Giden Yol",
+        "{{companion.name}} ile Eşiğin Önünde"
+      ],
+      "pages": [
+        {
+          "pageNumber": 1,
+          "role": "hook",
+          "beat": "notice_anomaly",
+          "emotion": "curiosity"
+        },
+        {
+          "pageNumber": 2,
+          "role": "discovery",
+          "beat": "approach",
+          "emotion": "wonder"
+        },
+        {
+          "pageNumber": 3,
+          "role": "discovery",
+          "beat": "examine",
+          "emotion": "curiosity"
+        },
+        {
+          "pageNumber": 4,
+          "role": "companion",
+          "beat": "meet_companion",
+          "emotion": "curiosity",
+          "supportingBeat": "companion_offers"
+        },
+        {
+          "pageNumber": 5,
+          "role": "problem",
+          "beat": "hesitate",
+          "emotion": "patience"
+        },
+        {
+          "pageNumber": 6,
+          "role": "problem",
+          "beat": "prepare",
+          "emotion": "doubt"
+        },
+        {
+          "pageNumber": 7,
+          "role": "attempt",
+          "beat": "small_step",
+          "emotion": "determination"
+        },
+        {
+          "pageNumber": 8,
+          "role": "challenge",
+          "beat": "find_own_courage",
+          "emotion": "effort"
+        },
+        {
+          "pageNumber": 9,
+          "role": "resolution",
+          "beat": "succeed",
+          "emotion": "relief"
+        },
+        {
+          "pageNumber": 10,
+          "role": "emotional_ending",
+          "beat": "self_recognize",
+          "emotion": "pride",
+          "supportingBeat": "warm_close"
+        }
+      ]
+    },
+    {
+      "id": "bp_absence_asking_age9_001",
+      "schemaVersion": 2,
+      "version": "1.0.0",
+      "family": "absence",
+      "editorialName": "IV-5 - askingAround (9-10)",
+      "genre": "adventure",
+      "theme": "friendship",
+      "ageRange": "9-10",
+      "pageCount": 10,
+      "premise": "Çocuk bir şeyin izini bulur; tek başına çözemez, sormayı seçer ve cevap parça parça gelir.",
+      "editorialGuidance": "Arkadaş buranın yerlisi değil (hasLocalKnowledge yasak): cevabı o bilmez, birlikte sorarlar. 16 Aralık 2026: 5-6'daki örgünün 9-10 kardeşi, 9-10 korpusu (templates/v3-age9), 10 sayfa. Sakin macera, gergin sayfa yok. Taslak, Batuhan okuyacak.",
+      "requires": {
+        "setting": {
+          "anyOf": [
+            [
+              "showsTraces",
+              "canConceal"
+            ]
+          ]
+        },
+        "casting": [
+          "guide",
+          "hesitant",
+          "reassuring"
+        ],
+        "discovery": {
+          "allOf": [
+            "impliesPresence"
+          ]
+        }
+      },
+      "forbids": {
+        "discovery": [
+          "impliesNeed"
+        ],
+        "companion": [
+          "hasLocalKnowledge"
+        ],
+        "nature": [
+          "person"
+        ],
+        "setting": [
+          "isHazardous"
+        ]
+      },
+      "titlePatterns": [
+        "Bu İz Kimin?",
+        "{{child.name}} Soruşturuyor",
+        "{{companion.name}} ile Sora Sora",
+        "{{setting.name}}'nda Kayıp Bir İz",
+        "Herkes Bir Parça Biliyordu"
+      ],
+      "pages": [
+        {
+          "pageNumber": 1,
+          "role": "hook",
+          "beat": "notice_anomaly",
+          "emotion": "ease"
+        },
+        {
+          "pageNumber": 2,
+          "role": "discovery",
+          "beat": "approach",
+          "emotion": "curiosity"
+        },
+        {
+          "pageNumber": 3,
+          "role": "discovery",
+          "beat": "examine",
+          "emotion": "wonder"
+        },
+        {
+          "pageNumber": 4,
+          "role": "companion",
+          "beat": "meet_companion",
+          "emotion": "curiosity",
+          "supportingBeat": "companion_offers"
+        },
+        {
+          "pageNumber": 5,
+          "role": "problem",
+          "beat": "commit",
+          "emotion": "determination"
+        },
+        {
+          "pageNumber": 6,
+          "role": "problem",
+          "beat": "obstacle_raises",
+          "emotion": "doubt"
+        },
+        {
+          "pageNumber": 7,
+          "role": "attempt",
+          "beat": "first_attempt",
+          "emotion": "determination"
+        },
+        {
+          "pageNumber": 8,
+          "role": "challenge",
+          "beat": "ask_for_help",
+          "emotion": "effort"
+        },
+        {
+          "pageNumber": 9,
+          "role": "resolution",
+          "beat": "succeed",
+          "emotion": "relief"
+        },
+        {
+          "pageNumber": 10,
+          "role": "emotional_ending",
+          "beat": "warm_close",
+          "emotion": "warmth",
+          "supportingBeat": "carry_forward"
+        }
+      ]
+    },
+    {
+      "id": "bp_threshold_crossing_age3_001",
+      "schemaVersion": 2,
+      "version": "1.0.0",
+      "family": "threshold",
+      "editorialName": "II-1 - incrementalCourage (3-4)",
+      "genre": "adventure",
+      "theme": "courage",
+      "ageRange": "3-4",
+      "pageCount": 6,
+      "premise": "Çocuk yeni bir yerin önünde durur, küçük bir adım atar, sonra kendi ayaklarıyla geçer.",
+      "editorialGuidance": "Arkadaş AYNI engele tabi; uçan, yüzen ya da taşıyan arkadaş yasak. Çocuk korktuğu için değil, emin olmak için durur. 16 Aralık 2026: 5-6'daki örgünün 3-4 kardeşi (templates/v3-age3), altı sayfa. Taslak, Batuhan okuyacak.",
+      "requires": {
+        "setting": {
+          "allOf": [
+            "hasThreshold"
+          ]
+        },
+        "thresholdKind": [
+          "opening",
+          "span",
+          "social"
+        ],
+        "casting": [
+          "hesitant",
+          "reassuring"
+        ],
+        "discovery": {
+          "anyOf": [
+            [
+              "isBeautiful",
+              "emitsSignal",
+              "isUnexplained"
+            ]
+          ]
+        }
+      },
+      "forbids": {
+        "companion": [
+          "canCarry",
+          "canFly",
+          "canSwim"
+        ],
+        "setting": [
+          "isHazardous"
+        ],
+        "discovery": [
+          "impliesNeed"
+        ],
+        "nature": [
+          "person"
+        ]
+      },
+      "titlePatterns": [
+        "Önce Bir Adım",
+        "Adım Adım",
+        "{{child.name}} Yürüdü",
+        "Küçük Adım, Büyük Yol",
+        "{{companion.name}} ile Öbür Yana"
+      ],
+      "pages": [
+        {
+          "pageNumber": 1,
+          "role": "hook",
+          "beat": "notice_anomaly",
+          "emotion": "curiosity"
+        },
+        {
+          "pageNumber": 2,
+          "role": "companion",
+          "beat": "meet_companion",
+          "emotion": "wonder"
+        },
+        {
+          "pageNumber": 3,
+          "role": "problem",
+          "beat": "hesitate",
+          "emotion": "patience"
+        },
+        {
+          "pageNumber": 4,
+          "role": "attempt",
+          "beat": "small_step",
+          "emotion": "determination",
+          "supportingBeat": "find_own_courage"
+        },
+        {
+          "pageNumber": 5,
+          "role": "resolution",
+          "beat": "succeed",
+          "emotion": "relief"
+        },
+        {
+          "pageNumber": 6,
+          "role": "emotional_ending",
+          "beat": "warm_close",
+          "emotion": "pride"
+        }
+      ]
     }
   ],
   "templates": [

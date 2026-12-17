@@ -35,6 +35,18 @@
 - Doğrulama: iPhone 17 Pro simülatöründe temiz kurulumla baştan sona yürütüldü (Atla → ad → Masalı yaz → Masalı oku → son sayfa "Devam et" → "Ebeveyn hesabını oluştur"); ana sayfa hiçbir adımda görünmedi. `FirstRunFlowTests` + `AccountServiceTests` 25/25 geçti, `Scripts/design_law_check.sh` temiz. Gündüz masal sonu simülatörde görülmedi (gece saatiydi).
 - Dosyalar: `MagicPaper/Screens/MPAppState.swift`, `MagicPaper/Screens/StoryReader/StoryEndingLeaf.swift`, `MagicPaper/Views/OnboardingView.swift`.
 
+### 2026-12-16 · claude/motor-macera-orgu-1797435540 · Macerada yeni örgüler: tek tek cesaret, oyuna katılmak, sora sora bulmak
+
+- 7-8 maceraya üç örgü: "tek tek cesaret" (çocuk yeni bir yerin önünde durur, küçük bir adım atar, sonra kendi adımlarıyla geçer), "oyuna katılmak" (çoktan başlamış bir oyuna hazırlanıp kendisi sorar) ve "sora sora bulmak" (bulduğu izi tek başına çözemez, sorarak bulur). 56 yeni satır.
+- 9-10 maceraya iki örgü: tek tek cesaret (on sayfa; hazırlanmak kendi sayfasında) ve sora sora bulmak. 43 yeni satır.
+- 3-4 maceraya tek tek cesaret: altı kısa sayfa, 19 yeni satır.
+- Macera örgüsü: 3-4'te 4'ten 5'e, 7-8'de 4'ten 7'ye, 9-10'da 4'ten 6'ya. 5-6 aynı (6).
+- Mevcut meslek satırları (fırıncı, postacı, öğretmen, beden öğretmeni) artık açıkça yalnız insan yol arkadaşına bağlı; davranış değişmedi. 7-8 ve 9-10'da kendini tanıma satırlarının eskileri kapanıştan sonraya, yenileri cesaret masalının sonuna bağlandı.
+- Sakin macera: çocuk korktuğu için değil, emin olmak istediği için durur; "korku", "cesur" kelimeleri satırlarda yok.
+- Tam testte çıkan eski bir açık da kapandı: 9-10'un "iki bakış" örgüsünde (perspectiveShift) iki vuruşu taşıyan sayfalar uzun satır kullanıyordu (63 kelime). approach ve belief_fails'e beşer kısa satır eklendi. Ada ek-fiil gelen iki satır ("{{child.name}}'di") yeniden yazıldı; yeni Gümüş Kubbe mekânında temiz çıkmıyordu.
+- Deney (2400 masal): hepsi kuruldu, hepsi temiz. Bant bildirmeyen sabit seed başka şekle düştü; determinizm sabitleri yenilendi (saklanan masallar etkilenmez).
+- Test: StoryEngine CI'da (macOS). Telefonda denenmedi. Metinler taslak, Batuhan okuyacak.
+
 ### 2026-12-15 · claude/project-thread-v8jcbn · Önce masal: rastgele ilk masal, sonra hesap
 
 - Batuhan: "Masalı yaz"dan sonra seçim sorulmaz; çocuğun adıyla rastgele bir masal yazılır (mevcut `FirstRunView`, "Bana sürpriz yap" yolu). Masal hazır olunca "Masalı oku" ya da "Şimdilik geç"; okuyucu nerede kapanırsa kapansın ya da geçilince hesap oluşturma gelir. Masal Kitaplık'ta kalır.

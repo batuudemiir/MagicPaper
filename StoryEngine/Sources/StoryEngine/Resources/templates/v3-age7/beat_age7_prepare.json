@@ -1,0 +1,111 @@
+{
+  "schemaVersion": 3,
+  "beat": "prepare",
+  "locale": "tr",
+  "ageBand": "7-8",
+  "editorialNote": "7-8 bandı, macera genişlemesi (16 Aralık 2026). Uzunluk ve cümle sınırı 5-6 ile aynı (sayfa 18-38 kelime, cümle en çok 14); fark seste: çocuk kendi akıl yürütmesini söyler, küçük bir mizah taşır. Sakin macera: çocuk korktuğu için değil, emin olmak istediği için durur. Kimse acele ettirmez, kimse çocuğu övmez. Taslak, Batuhan okuyacak. Sayfa 5, II-2 (oyuna katılmak). Denemez, hazırlanır: cümlesini kurar, ritmi dinler.",
+  "lengthClasses": {
+    "solo": "18-38 words — the whole page"
+  },
+  "variants": [
+    {
+      "id": "a7_pr_01",
+      "text": "{{child.name}} ne söyleyeceğini kafasında bir kez kurdu. Sonra bir kez daha. Üçüncüde cümle yerine oturdu. \"Hazırlanmak işin yarısıymış,\" diye düşündü.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "afterBeat": [
+        "hesitate"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_pr_01"
+    },
+    {
+      "id": "a7_pr_02",
+      "text": "Acele etmedi {{child.name}}. Önce oyunu uzaktan izledi, kuralını çözmeye çalıştı. Kimin nerede durduğunu, sıranın nasıl döndüğünü gördü. Bilince her şey biraz küçüldü.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "afterBeat": [
+        "hesitate"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_pr_02"
+    },
+    {
+      "id": "a7_pr_03",
+      "text": "{{child.name}} derin bir nefes aldı, omuzlarını düzeltti. İçinden ne diyeceğini bir kez söyledi. Kimse görmese de içinde bir şeyler yerine oturdu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "afterBeat": [
+        "hesitate"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_pr_03"
+    },
+    {
+      "id": "a7_pr_04",
+      "visual": [{"subject": "companion", "presence": "present", "states": []}],
+      "visualReview": "auto",
+      "text": "{{companion.name}} ile küçük bir prova yaptılar. {{companion.name}} oradakileri oynadı, {{child.name}} kendini. {{companion.name}} o kadar ciddiydi ki sonunda ikisi birden güldü.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "afterBeat": [
+        "hesitate"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_pr_04"
+    },
+    {
+      "id": "a7_pr_05",
+      "text": "{{child.name}} bir yedek plan bile yaptı: \"Olmaz\" derlerse izlemeye devam edecekti. İzlemek de güzeldi. Yedek planı olunca asıl plan daha hafif geldi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "afterBeat": [
+        "hesitate"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_pr_05"
+    },
+    {
+      "id": "a7_pr_06",
+      "text": "Önce ellerini cebinden çıkardı {{child.name}}. Sonra ayakkabısının bağını sıktı. Bunların soruyla hiçbir ilgisi yoktu. Ama hazırlık gibi geliyordu ve işe yarıyordu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "afterBeat": [
+        "hesitate"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_pr_06"
+    },
+    {
+      "id": "a7_pr_07",
+      "text": "{{child.name}} oyunun ritmini dinledi: atış, sıra, gülüşme, yine atış. Ne zaman araya girilebileceğini buldu. Doğru anı beklemek de bir hazırlıktı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "afterBeat": [
+        "hesitate"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_pr_07"
+    },
+    {
+      "id": "a7_pr_08",
+      "text": "{{child.name}} ilk cümlesini seçti: kısa ve sade. Uzun cümle unutulurdu, kısa olan akılda kalırdı. Cümleyi bir kez daha fısıldadı ve hazır olduğunu hissetti.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "afterBeat": [
+        "hesitate"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_pr_08"
+    }
+  ]
+}

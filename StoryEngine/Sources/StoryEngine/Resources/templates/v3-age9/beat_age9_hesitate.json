@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 3,
+  "beat": "hesitate",
+  "locale": "tr",
+  "ageBand": "9-10",
+  "editorialNote": "9-10 bandı, macera genişlemesi (16 Aralık 2026). AgeBand 9-10: masal 10 sayfa, sayfa 30-60 kelime, cümle en çok 20. Düşünce adım adım kurulur, mizah kendine yöneliktir, ses sıcak ve sakindir. Çocuk korktuğu için değil, emin olmak istediği için durur. 'Hemen', 'anında' yok; kimse çocuğu övmez. Taslak, Batuhan okuyacak. Sayfa 5, Aile II-1. Duraksama gösterilir, adı konmaz; 'korkuyorum' yok.",
+  "lengthClasses": {
+    "solo": "30-60 words — the whole page"
+  },
+  "bannedConstructions": [
+    "hemen",
+    " anında",
+    "yapay zeka",
+    "üret",
+    "oluştur"
+  ],
+  "variants": [
+    {
+      "id": "a9_hz_01",
+      "text": "{{child.name}} eşiğin önünde durdu. Gitmek istiyordu, bundan emindi; emin olmadığı şey, nasıl gideceğiydi. O yüzden önce bakmaya karar verdi. İleriye, ayaklarının altına, sonra yine ileriye baktı. Bakmak, yolu yürümeden önce bir kez kafada yürümek gibiydi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "afterBeat": [
+        "companion_offers"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_hz_01"
+    },
+    {
+      "id": "a9_hz_02",
+      "text": "Bir adım attı {{child.name}}, sonra durdu ve geri çekildi. Kendine biraz güldü, çünkü bu dans ona hiç yakışmıyordu. Ama yeni bir yer, yeni biriyle tanışmaya benziyordu: önce selam verilir, sonra yanına oturulur. Şu an selam faslındaydı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "afterBeat": [
+        "companion_offers"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_hz_02"
+    },
+    {
+      "id": "a9_hz_03",
+      "text": "{{child.name}} kendine bir soru sordu: neden durmuştu? Cevap ilginçti. Gitmek istemediği için değil, gitmeden önce her şeyi görmek istediği için. Bunu anlayınca durmanın bir kusur değil, bir alışkanlık olduğunu düşündü. Hatta oldukça işe yarar bir alışkanlık.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "afterBeat": [
+        "companion_offers"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_hz_03"
+    },
+    {
+      "id": "a9_hz_04",
+      "text": "Ayakları yavaşladı ama gözleri hızlandı. {{child.name}} her ayrıntıyı tek tek kaydetti: nerede sağlam, nerede eğri, nerede belirsiz. Kafasında küçük bir harita çizildi. Haritası olmayan bir yere adım atmak, doğrusu, ona pek mantıklı gelmiyordu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "afterBeat": [
+        "companion_offers"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_hz_04"
+    },
+    {
+      "id": "a9_hz_05",
+      "text": "{{child.name}} içinden üçe kadar saydı ve üçte gitmedi. Beşe kadar saydı, beşte de gitmedi. Sonunda saymayı bıraktı ve güldü. Sayılar işe yaramıyordu; ona gereken şey zaman değil, bir plandı. Plan da ancak dikkatle bakınca gelirdi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "afterBeat": [
+        "companion_offers"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_hz_05"
+    },
+    {
+      "id": "a9_hz_06",
+      "visual": [{"subject": "companion", "presence": "present", "states": []}],
+      "visualReview": "auto",
+      "text": "{{companion.name}} yanında bekliyordu, hiç acele etmeden. {{child.name}} bir ileriye, bir ona baktı. \"Biraz daha bakacağım,\" dedi. {{companion.name}} başını salladı ve oturdu, sanki bütün gün bunu bekliyormuş gibi. Bu sakinlik, {{child.name}}'e beklemenin de bir iş olduğunu hatırlattı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "afterBeat": [
+        "companion_offers"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_hz_06"
+    }
+  ]
+}

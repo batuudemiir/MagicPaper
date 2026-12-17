@@ -1,0 +1,111 @@
+{
+  "schemaVersion": 3,
+  "beat": "hesitate",
+  "locale": "tr",
+  "ageBand": "7-8",
+  "editorialNote": "7-8 bandı, macera genişlemesi (16 Aralık 2026). Uzunluk ve cümle sınırı 5-6 ile aynı (sayfa 18-38 kelime, cümle en çok 14); fark seste: çocuk kendi akıl yürütmesini söyler, küçük bir mizah taşır. Sakin macera: çocuk korktuğu için değil, emin olmak istediği için durur. Kimse acele ettirmez, kimse çocuğu övmez. Taslak, Batuhan okuyacak. Sayfa 4, Aile II (tek tek cesaret, oyuna katılmak). Duraksama gösterilir, adı konmaz; 'korkuyorum' yok.",
+  "lengthClasses": {
+    "solo": "18-38 words — the whole page"
+  },
+  "variants": [
+    {
+      "id": "a7_hz_01",
+      "text": "{{child.name}} eşikte durdu. Gitmek istiyordu, ama önce iyice bakmak istedi. \"Acele eden yolu iki kez yürür,\" diye düşündü. Bu sözü nerede duyduğunu hatırlamıyordu ama doğru geliyordu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "afterBeat": [
+        "companion_offers"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_hz_01"
+    },
+    {
+      "id": "a7_hz_02",
+      "text": "Bir adım attı {{child.name}}, sonra durdu. Burası yeni bir yerdi. Yeni yerlerle önce tanışmak gerekirdi, yeni insanlarla olduğu gibi. Tanışmak da biraz zaman isterdi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "afterBeat": [
+        "companion_offers"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_hz_02"
+    },
+    {
+      "id": "a7_hz_03",
+      "text": "{{child.name}} elini uzattı, sonra geri çekti. Emin değildi, ama emin olmak istiyordu. \"Önce bir bakayım,\" dedi kendi kendine. Bakmak, beklemekten çok daha işe yarar bir şeydi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "afterBeat": [
+        "companion_offers"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_hz_03"
+    },
+    {
+      "id": "a7_hz_04",
+      "text": "{{child.name}} durup ileriye baktı. Sonra ayaklarına, sonra yine ileriye. Kimse onu acele ettirmiyordu, kendisi de etmedi. Bakmak da yolun bir parçasıydı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "afterBeat": [
+        "companion_offers"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_hz_04"
+    },
+    {
+      "id": "a7_hz_05",
+      "text": "{{child.name}} bir an durdu ve içinden saydı: bir, iki, üç. Üçte gitmedi. Saymanın işe yaramadığını fark edip güldü. \"Belki de beşe kadar saymam gerek,\" dedi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "afterBeat": [
+        "companion_offers"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_hz_05"
+    },
+    {
+      "id": "a7_hz_06",
+      "text": "Ayakları yavaşladı {{child.name}}'in, ama gözleri hiç yavaşlamadı. Her şeye tek tek baktı. Neyin nerede olduğunu bilmek istiyordu. Bildiği yere adım atmak daha kolaydı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "afterBeat": [
+        "companion_offers"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_hz_06"
+    },
+    {
+      "id": "a7_hz_07",
+      "text": "{{child.name}} bir süre öylece durdu. Durmak vazgeçmek demek değildi, bunu iyi biliyordu. Sadece hazır olmayı bekliyordu. Hazır olunca da ayakları kendiliğinden gidecekti.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "afterBeat": [
+        "companion_offers"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_hz_07"
+    },
+    {
+      "id": "a7_hz_08",
+      "visual": [{"subject": "companion", "presence": "present", "states": []}],
+      "visualReview": "auto",
+      "text": "{{companion.name}} yanında bekliyordu, hiç sesini çıkarmadan. {{child.name}} bir ileriye, bir ona baktı. \"Biraz daha bakacağım,\" dedi. {{companion.name}} başını salladı ve oturup beklemeye başladı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "afterBeat": [
+        "companion_offers"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_hz_08"
+    }
+  ]
+}

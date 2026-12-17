@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 3,
+  "beat": "find_own_courage",
+  "locale": "tr",
+  "ageBand": "9-10",
+  "editorialNote": "9-10 bandı, macera genişlemesi (16 Aralık 2026). AgeBand 9-10: masal 10 sayfa, sayfa 30-60 kelime, cümle en çok 20. Düşünce adım adım kurulur, mizah kendine yöneliktir, ses sıcak ve sakindir. Çocuk korktuğu için değil, emin olmak istediği için durur. 'Hemen', 'anında' yok; kimse çocuğu övmez. Taslak, Batuhan okuyacak. Sayfa 8, II-1. Küçük adımın tuttuğunu fark eder ve gider; fark ettiği şey kendisi hakkındadır. 'Cesur' kelimesi geçmez.",
+  "lengthClasses": {
+    "solo": "30-60 words — the whole page"
+  },
+  "bannedConstructions": [
+    "hemen",
+    " anında",
+    "yapay zeka",
+    "üret",
+    "oluştur"
+  ],
+  "variants": [
+    {
+      "id": "a9_fc_01",
+      "text": "O ilk adım tutmuştu ve {{child.name}} bunun ne anlama geldiğini düşündü. İlki tuttuysa ikincisi de tutardı; ikincisi tuttuysa üçüncüsü. Bu düşünce zinciri onu yürütmeye yetti. Doğruldu ve bu kez durmadan, kendi hızında yürüdü.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "afterBeat": [
+        "small_step"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_fc_01"
+    },
+    {
+      "id": "a9_fc_02",
+      "text": "\"Ben bunu yapabiliyorum,\" dedi {{child.name}}, kimseye değil, kendine. Cümle havada biraz asılı kaldı, sonra doğru çıktı. Adımlar birbirini izledi. Her biri bir öncekinden biraz daha kolaydı, çünkü her biri bir öncekinin kanıtıydı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "afterBeat": [
+        "small_step"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_fc_02"
+    },
+    {
+      "id": "a9_fc_03",
+      "text": "{{child.name}} en zor kısmın yürümek değil, başlamak olduğunu fark etti. Başladıktan sonra adımlar kendi kendine çoğalıyordu. Bu bilgiyi aklının bir köşesine kaydetti. Belki bir gün başka bir eşiğin önünde yine işine yarardı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "afterBeat": [
+        "small_step"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_fc_03"
+    },
+    {
+      "id": "a9_fc_04",
+      "visual": [{"subject": "companion", "presence": "present", "states": []}],
+      "visualReview": "auto",
+      "text": "{{companion.name}} yanında yürüyordu ama onu ne çekiyor ne itiyordu. Her adımı {{child.name}} kendisi atıyordu ve bunu bilmek, yürümekten bile iyi geliyordu. Yürüdükçe biraz daha dik durdu, biraz daha uzağa baktı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "afterBeat": [
+        "small_step"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_fc_04"
+    },
+    {
+      "id": "a9_fc_05",
+      "text": "Az önce durduğu yer şimdi geride kalmıştı. {{child.name}} dönüp oraya baktı ve küçük bir şaşkınlıkla güldü. Orada ne kadar uzun durmuştu! Oysa yolun kendisi, beklemekten çok daha kısa sürüyordu. Önüne döndü ve devam etti.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "afterBeat": [
+        "small_step"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_fc_05"
+    },
+    {
+      "id": "a9_fc_06",
+      "visual": [{"subject": "companion", "presence": "present", "states": []}],
+      "visualReview": "auto",
+      "text": "{{child.name}} adımlarını saymayı bıraktı; saymaya gerek kalmamıştı. Ayakları yolu tanımış gibiydi. Arkadan {{companion.name}} seslendi: \"Bekle, ben de geliyorum!\" Bu kez bekleyen {{child.name}} oldu ve bunun tadını, doğrusu, gizlemeye hiç uğraşmadı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "afterBeat": [
+        "small_step"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_fc_06"
+    }
+  ]
+}

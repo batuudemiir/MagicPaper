@@ -3,9 +3,10 @@
   "beat": "approach",
   "locale": "tr",
   "ageBand": "9-10",
-  "editorialNote": "9-10 bandı (C turu, 13 Kasım 2026). AgeBand 9-10: masal 10 sayfa, sayfa 30-60 kelime, cümle en çok 20. Sayfa 2, IV ailesinin iki kurgusunda (notice ile examine arasında). Çocuk mesafeyi kendi ayağıyla kapatır; uzaktaki şey yakında bir ayrıntı kazanır. Bu vuruş durum üretmez, sayfasını yalnızca somut ayrıntıyla hak eder. Yol arkadaşı henüz gelmemiştir. Çocuk yaklaşırken de bir yöntem izler (sayar, yay çizer, not alır) ve kendi temkinine hafifçe güler. Kimse çocuğu övmez; 'hemen', 'anında' yok.",
+  "editorialNote": "9-10 bandı (C turu, 13 Kasım 2026). AgeBand 9-10: masal 10 sayfa, sayfa 30-60 kelime, cümle en çok 20. Sayfa 2, IV ailesinin iki kurgusunda (notice ile examine arasında). Çocuk mesafeyi kendi ayağıyla kapatır; uzaktaki şey yakında bir ayrıntı kazanır. Bu vuruş durum üretmez, sayfasını yalnızca somut ayrıntıyla hak eder. Yol arkadaşı henüz gelmemiştir. Çocuk yaklaşırken de bir yöntem izler (sayar, yay çizer, not alır) ve kendi temkinine hafifçe güler. Kimse çocuğu övmez; 'hemen', 'anında' yok. 16 Aralık 2026: V-2 perspectiveShift (9-10) bu vuruşu paylaşılan sayfada kullanıyor; kısa (paired) satırlar eklendi.",
   "lengthClasses": {
-    "solo": "30-60 words — approach is the whole page"
+    "solo": "30-60 words — approach is the whole page",
+    "paired": "15-30 words — shares its page with form_belief (V-2 perspectiveShift)"
   },
   "bannedConstructions": [
     "hemen",
@@ -70,6 +71,43 @@
       "lengthClass": "solo",
       "move": "age9_a9_ap_07",
       "words": ["w78_ayrinti"]
+    },
+    {
+      "id": "a9_app_01",
+      "text": "{{child.name}} yaklaşırken adımlarını saydı. On ikinci adımda durdu, çünkü uzaktan görünmeyen ince bir çizgi artık oradaydı.",
+      "requiredSlots": ["child.name"],
+      "lengthClass": "paired",
+      "move": "a9_app_01"
+    },
+    {
+      "id": "a9_app_02",
+      "text": "{{child.name}} dosdoğru gitmedi, yavaş bir yay çizerek sokuldu. Her adım, uzaktan kurduğu resme yeni bir ayrıntı ekliyordu.",
+      "requiredSlots": ["child.name"],
+      "lengthClass": "paired",
+      "move": "a9_app_02"
+    },
+    {
+      "id": "a9_app_03",
+      "visual": [{"subject": "discovery", "presence": "present", "states": []}],
+      "visualReview": "auto",
+      "text": "Mesafe kısaldıkça {{discovery.name}} başka bir şeye dönüştü. {{child.name}} durdu, eğildi ve ilk kez gerçekten yakından baktı.",
+      "requiredSlots": ["child.name", "discovery.name"],
+      "lengthClass": "paired",
+      "move": "a9_app_03"
+    },
+    {
+      "id": "a9_app_04",
+      "text": "{{child.name}} parmak uçlarında ilerledi ve kendi temkinine hafifçe güldü. Kimden saklandığını bilmiyordu, ama yavaş gitmek doğru geliyordu.",
+      "requiredSlots": ["child.name"],
+      "lengthClass": "paired",
+      "move": "a9_app_04"
+    },
+    {
+      "id": "a9_app_05",
+      "text": "{{child.name}} her birkaç adımda bir durup kafasındaki deftere not düştü. Yaklaştıkça defter doluyor, merakı ise hiç azalmıyordu.",
+      "requiredSlots": ["child.name"],
+      "lengthClass": "paired",
+      "move": "a9_app_05"
     }
   ]
 }

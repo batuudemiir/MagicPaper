@@ -401,6 +401,60 @@
       "afterBeat": [
         "insight"
       ]
+    },
+    {
+      "id": "a3_scc_01",
+      "text": "{{child.name}} öbür tarafa vardı! Döndü ve geldiği yola baktı. Kocaman güldü.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "afterBeat": [
+        "find_own_courage"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_scc_01"
+    },
+    {
+      "id": "a3_scc_02",
+      "visual": [{"subject": "companion", "presence": "present", "states": []}],
+      "visualReview": "auto",
+      "text": "Ve işte oradaydı. {{child.name}} kendi adımlarıyla gelmişti. {{companion.name}} koşup sarıldı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "afterBeat": [
+        "find_own_courage"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_scc_02"
+    },
+    {
+      "id": "a3_scc_03",
+      "text": "{{child.name}} sonunda vardı. Buradan her şey başka görünüyordu. Uzun uzun baktı ve gülümsedi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "afterBeat": [
+        "find_own_courage"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_scc_03"
+    },
+    {
+      "id": "a3_scc_04",
+      "visual": [{"subject": "companion", "presence": "present", "states": []}],
+      "visualReview": "auto",
+      "text": "Vardı! {{child.name}} el çırptı. {{companion.name}} zıpladı. Ne güzel bir yoldu bu.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "afterBeat": [
+        "find_own_courage"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_scc_04"
     }
   ]
 }

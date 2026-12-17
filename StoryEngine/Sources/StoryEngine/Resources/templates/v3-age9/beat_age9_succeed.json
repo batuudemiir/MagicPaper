@@ -258,6 +258,9 @@
       "lengthClass": "solo",
       "afterBeat": [
         "ask_for_help"
+      ],
+      "natureRequire": [
+        "person"
       ]
     },
     {
@@ -273,6 +276,9 @@
       "lengthClass": "solo",
       "afterBeat": [
         "ask_for_help"
+      ],
+      "natureRequire": [
+        "person"
       ]
     },
     {
@@ -391,6 +397,9 @@
       "move": "h5_a9_sc_j_ah_01",
       "afterBeat": [
         "ask_for_help"
+      ],
+      "natureRequire": [
+        "person"
       ]
     },
     {
@@ -407,6 +416,9 @@
       "move": "h5_a9_sc_j_ah_02",
       "afterBeat": [
         "ask_for_help"
+      ],
+      "natureRequire": [
+        "person"
       ]
     },
     {
@@ -453,6 +465,127 @@
       "afterBeat": [
         "persist"
       ]
+    },
+    {
+      "id": "a9_scc_01",
+      "text": "{{child.name}} öbür tarafa vardı. Kalbi hızlı atıyordu ama yüzünde kocaman bir gülümseme vardı. Dönüp geldiği yola baktı ve kendi kendine itiraf etti: o kadar da uzun değilmiş. Uzun olan, sadece orada durup düşündüğü süreydi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "afterBeat": [
+        "find_own_courage"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_scc_01"
+    },
+    {
+      "id": "a9_scc_02",
+      "visual": [{"subject": "companion", "presence": "present", "states": []}],
+      "visualReview": "auto",
+      "text": "Son adım da atıldı ve {{child.name}} yeni yerin ortasında durdu. Buradan her şey başka görünüyordu, geldiği taraf bile. Biraz sonra {{companion.name}} yanına geldi. İkisi uzun bir süre hiç konuşmadan etrafı seyretti, çünkü söylenecek her şey zaten ortadaydı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "afterBeat": [
+        "find_own_courage"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_scc_02"
+    },
+    {
+      "id": "a9_scc_03",
+      "text": "Ve işte oradaydı. {{child.name}} eşiği geçmişti, kimse onu taşımadan, kimse onu çekmeden. Bunu düşünmek ona tuhaf bir hafiflik verdi. Sanki sırtında görünmez bir çanta taşıyordu da onu, karşıya varınca, yere bırakmıştı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "afterBeat": [
+        "find_own_courage"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_scc_03"
+    },
+    {
+      "id": "a9_scc_04",
+      "text": "{{child.name}} karşıya vardığında güldü, neye güldüğünü tam bilmeden. Belki de az önce eşiğin önünde yaptığı o küçük dansa: öne bir adım, geri bir adım. Şimdi o dans çok uzakta, başka birine aitmiş gibi duruyordu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "afterBeat": [
+        "find_own_courage"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_scc_04"
+    },
+    {
+      "id": "a9_sca_01",
+      "text": "Sormak işe yaramıştı. {{child.name}} aldığı küçük ipucuyla yolunu buldu ve aradığı şeyin izini sonuna kadar sürdü. Tek başına belki bulurdu, belki bulamazdı. Ama sormak, bulmayı bir tahmin olmaktan çıkarmış, bir plana dönüştürmüştü.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "afterBeat": [
+        "ask_for_help"
+      ],
+      "natureRequire": [
+        "animal",
+        "fantastic"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_sca_01"
+    },
+    {
+      "id": "a9_sca_02",
+      "visual": [{"subject": "companion", "presence": "present", "states": []}],
+      "visualReview": "auto",
+      "text": "Cevap, kapalı duran bir kapıyı aralamıştı. {{child.name}} gerisini kendisi yaptı: baktı, eşleştirdi, sonunda buldu. {{companion.name}} yanında gülümsüyordu. Soruyu soran da cevabı kullanan da {{child.name}} olmuştu; bu ikisi birlikte bir bütündü.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "afterBeat": [
+        "ask_for_help"
+      ],
+      "natureRequire": [
+        "animal",
+        "fantastic"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_sca_02"
+    },
+    {
+      "id": "a9_sca_03",
+      "text": "Bir soru, bir cevap, ve dağınık parçalar yerine oturdu. {{child.name}} bir an durup kendine sordu: neden daha önce sormamıştı? Cevabı bulamadı ama bir karar verdi. Bundan sonra sormak, aramanın sonu değil, ilk adımlarından biri olacaktı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "afterBeat": [
+        "ask_for_help"
+      ],
+      "natureRequire": [
+        "animal",
+        "fantastic"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_sca_03"
+    },
+    {
+      "id": "a9_sca_04",
+      "visual": [{"subject": "companion", "presence": "present", "states": []}],
+      "visualReview": "auto",
+      "text": "{{child.name}} aradığını buldu. Bulduğu yer, ilk baktığı yere öyle yakındı ki güldü. Ama oraya bakmayı ona söyleyen soruydu; soru olmasa o köşe sıradan bir köşe olarak kalırdı. Yanındaki {{companion.name}} güldü, onun da aklına gelmemişti.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "afterBeat": [
+        "ask_for_help"
+      ],
+      "natureRequire": [
+        "animal",
+        "fantastic"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_sca_04"
     }
   ]
 }

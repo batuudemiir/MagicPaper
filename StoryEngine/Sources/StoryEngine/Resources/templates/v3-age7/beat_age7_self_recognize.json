@@ -18,6 +18,9 @@
       "move": "age7_a7_sr_01",
       "words": [
         "w78_ipucu"
+      ],
+      "afterBeat": [
+        "warm_close"
       ]
     },
     {
@@ -27,7 +30,10 @@
         "child.name"
       ],
       "lengthClass": "paired",
-      "move": "age7_a7_sr_02"
+      "move": "age7_a7_sr_02",
+      "afterBeat": [
+        "warm_close"
+      ]
     },
     {
       "id": "a7_sr_03",
@@ -36,7 +42,10 @@
         "child.name"
       ],
       "lengthClass": "paired",
-      "move": "age7_a7_sr_03"
+      "move": "age7_a7_sr_03",
+      "afterBeat": [
+        "warm_close"
+      ]
     },
     {
       "id": "a7_sr_04",
@@ -45,7 +54,10 @@
         "child.name"
       ],
       "lengthClass": "paired",
-      "move": "age7_a7_sr_04"
+      "move": "age7_a7_sr_04",
+      "afterBeat": [
+        "warm_close"
+      ]
     },
     {
       "id": "a7_sr_05",
@@ -54,7 +66,10 @@
         "child.name"
       ],
       "lengthClass": "paired",
-      "move": "age7_a7_sr_05"
+      "move": "age7_a7_sr_05",
+      "afterBeat": [
+        "warm_close"
+      ]
     },
     {
       "id": "a7_sr_06",
@@ -63,6 +78,9 @@
       "move": "age7_a7_sr_06_asked_and_listened",
       "requiredSlots": [
         "child.name"
+      ],
+      "afterBeat": [
+        "warm_close"
       ]
     },
     {
@@ -72,6 +90,9 @@
       "move": "age7_a7_sr_07",
       "requiredSlots": [
         "child.name"
+      ],
+      "afterBeat": [
+        "warm_close"
       ]
     },
     {
@@ -81,7 +102,10 @@
         "child.name"
       ],
       "lengthClass": "paired",
-      "move": "age7_a7_sr_08"
+      "move": "age7_a7_sr_08",
+      "afterBeat": [
+        "warm_close"
+      ]
     },
     {
       "id": "a7_sr_09",
@@ -90,7 +114,10 @@
         "child.name"
       ],
       "lengthClass": "paired",
-      "move": "age7_a7_sr_09"
+      "move": "age7_a7_sr_09",
+      "afterBeat": [
+        "warm_close"
+      ]
     },
     {
       "id": "a7_sr_10",
@@ -99,7 +126,10 @@
         "child.name"
       ],
       "lengthClass": "paired",
-      "move": "age7_a7_sr_10"
+      "move": "age7_a7_sr_10",
+      "afterBeat": [
+        "warm_close"
+      ]
     },
     {
       "id": "a7_sr_11",
@@ -108,7 +138,10 @@
         "child.name"
       ],
       "lengthClass": "paired",
-      "move": "age7_a7_sr_11"
+      "move": "age7_a7_sr_11",
+      "afterBeat": [
+        "warm_close"
+      ]
     },
     {
       "id": "a7_sr_12",
@@ -117,7 +150,70 @@
         "child.name"
       ],
       "lengthClass": "paired",
-      "move": "age7_a7_sr_12"
+      "move": "age7_a7_sr_12",
+      "afterBeat": [
+        "warm_close"
+      ]
+    },
+    {
+      "id": "a7_src_01",
+      "text": "{{child.name}} kendi kendine düşündü: demek ki ben, bakıp sonra gidebilen biriymişim.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "afterBeat": [
+        "succeed"
+      ],
+      "lengthClass": "paired",
+      "move": "a7_src_01"
+    },
+    {
+      "id": "a7_src_02",
+      "text": "Kimse söylemedi ama {{child.name}} fark etti. Bugün kendi adımlarına güvenmişti.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "afterBeat": [
+        "succeed"
+      ],
+      "lengthClass": "paired",
+      "move": "a7_src_02"
+    },
+    {
+      "id": "a7_src_03",
+      "text": "{{child.name}} içinden gülümsedi. Durmak da yürümek de ona aitti, bunu artık biliyordu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "afterBeat": [
+        "succeed"
+      ],
+      "lengthClass": "paired",
+      "move": "a7_src_03"
+    },
+    {
+      "id": "a7_src_04",
+      "text": "{{child.name}} bir şey öğrendi: küçük bir adım, büyük bir yolu başlatabiliyordu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "afterBeat": [
+        "succeed"
+      ],
+      "lengthClass": "paired",
+      "move": "a7_src_04"
+    },
+    {
+      "id": "a7_src_05",
+      "text": "Bugün {{child.name}} kendini biraz daha tanıdı. Yavaş gitmek de gitmekti.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "afterBeat": [
+        "succeed"
+      ],
+      "lengthClass": "paired",
+      "move": "a7_src_05"
     }
   ]
 }
