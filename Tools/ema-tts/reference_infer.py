@@ -215,16 +215,22 @@ def plan(cw, wstart, dur, speed):
 class EMA:
     def __init__(self, models, fp16=False):
         models = Path(models)
-        self.meta = json.loads((models / "meta.json").read_text())
+
+        def find(name):  # app bundle names carry an "ema-" prefix
+            return models / name if (models / name).exists() else models / ("ema-" + name)
+
+        self.meta = json.loads(find("meta.json").read_text())
         self.stoi = {ch: i for i, ch in enumerate(self.meta["vocab"])}
         self.alpha = {v for v in self.meta["vocab"] if len(v) == 1}
         opts = ort.SessionOptions()
         opts.graph_optimization_level = ort.GraphOptimizationLevel.ORT_ENABLE_ALL
         prov = ["CPUExecutionProvider"]
-        self.text = ort.InferenceSession(str(models / "text.onnx"), opts, providers=prov)
-        self.sound = ort.InferenceSession(str(models / ("fp16/sound.onnx" if fp16 else "sound.onnx")), opts, providers=prov)
-        self.decoder = ort.InferenceSession(str(models / "decoder.onnx"), opts, providers=prov)
+        self.text = ort.InferenceSession(str(find("text.onnx")), opts, providers=prov)
+        self.sound = ort.InferenceSession(str(models / "fp16/sound.onnx" if fp16 else find("sound.onnx")), opts, providers=prov)
+        self.decoder = ort.InferenceSession(str(find("decoder.onnx")), opts, providers=prov)
         wasm = models / "normalizer.wasm"
+        if not wasm.exists():
+            wasm = Path(__file__).with_name("normalizer.wasm")
         self.normalize = Normalizer(wasm) if wasm.exists() else (lambda t: t)
 
     def synthesize(self, text, speed=1.0, seed=0, on_piece=None):

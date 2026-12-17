@@ -316,6 +316,8 @@ struct StoryReaderView: View {
     // MARK: - Yaşam döngüsü
 
     private func open() {
+        // Anlatıcının modeli arka planda yüklensin; "Sesli oku"da ilk sayfa beklemesin.
+        if MPFeatures.deviceNarration { EMANarrator.prewarm() }
         // Burada seri İŞARETLENMEZ. Açmak okumak değildir; günü işaretleyen
         // olay anlamlı bir okuma oturumudur (`MPReadingSession`), ve o karar
         // ilk sayfa çevriminde ya da oturum kapanırken verilir.

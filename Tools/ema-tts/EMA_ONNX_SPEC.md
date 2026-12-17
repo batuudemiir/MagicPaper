@@ -6,7 +6,7 @@ Apache-2.0). The graphs contain only the network. Text handling, the frame plan,
 done by the caller, as in the upstream `web/tts.js`. `reference_infer.py` next to this file ports it line by line
 to Python and is the reference for the Swift port.
 
-## Files (`MagicPaper/Resources/TTS/EMA/`)
+## Files (`MagicPaper/Screens/Narrator/EMA/`, in the app as `ema-text.onnx`, `ema-sound.onnx`, `ema-decoder.onnx`, `ema-meta.json`; `normalizer.wasm` stays in `Tools/ema-tts/`, not in the app)
 
 | File | Bytes | Role |
 |---|---|---|
@@ -160,6 +160,6 @@ opening quote, so `"…musun?" diye fısıldadı.` stays one sentence.
 
 ```sh
 python3 -m venv /tmp/ema-venv && /tmp/ema-venv/bin/pip install onnxruntime numpy soundfile wasmtime
-/tmp/ema-venv/bin/python Tools/ema-tts/reference_infer.py --models MagicPaper/Resources/TTS/EMA \
+/tmp/ema-venv/bin/python Tools/ema-tts/reference_infer.py --models MagicPaper/Screens/Narrator/EMA \
   --speed 0.8 --text-file metin.txt --out out.wav --sentence-pause 0.5 --line-pause 0.8 --print-durations
 ```
