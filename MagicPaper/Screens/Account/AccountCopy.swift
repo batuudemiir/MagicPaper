@@ -8,7 +8,7 @@ enum AccountCopy {
     static let continueWithApple = "Apple ile devam et"
     static let continueWithGoogle = "Google ile devam et"
     static let emulatorSignIn = "Test hesabıyla gir (emülatör)"
-    static let signInFootnote = "Devam ederek [Kullanım koşulları](https://magicpaper.app/terms) ve [Gizlilik politikası](https://magicpaper.app/privacy)'nı kabul etmiş olursun."
+    static let signInFootnote = "Devam ederek [Kullanım koşulları](https://magicpaper.app/terms) ve [Gizlilik politikası](https://magicpaper-393a7-f2d31.web.app/privacy)'nı kabul etmiş olursun."
     static let offlineMessage = "İnternet bağlantısı yok. Bağlanınca tekrar dene."
     // 44 · İnternet yok
     static let offlineTitle = "İnternet yok gibi"

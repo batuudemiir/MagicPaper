@@ -308,7 +308,7 @@ struct PaywallView: View {
                     }
                     HStack(spacing: MPSpacing.lg) {
                         Link("Koşullar", destination: URL(string: "https://magicpaper.app/terms")!)
-                        Link("Gizlilik", destination: URL(string: "https://magicpaper.app/privacy")!)
+                        Link("Gizlilik", destination: URL(string: "https://magicpaper-393a7-f2d31.web.app/privacy")!)
                     }
                 }
             }
@@ -331,7 +331,7 @@ struct PaywallView: View {
         restoreButton
         Link("Aboneliği yönet", destination: URL(string: "https://apps.apple.com/account/subscriptions")!)
         Link("Koşullar", destination: URL(string: "https://magicpaper.app/terms")!)
-        Link("Gizlilik", destination: URL(string: "https://magicpaper.app/privacy")!)
+        Link("Gizlilik", destination: URL(string: "https://magicpaper-393a7-f2d31.web.app/privacy")!)
     }
 
     private func restore() {

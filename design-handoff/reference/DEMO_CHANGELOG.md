@@ -1,3 +1,11 @@
+### 2026-12-18 · main · Yasal: gizlilik politikası ve ana sayfa kendi alanımızda
+
+- `magicpaper.app` başka bir şirketin sitesi; uygulamadaki Gizlilik bağlantıları (Ayarlar, Paywall iki yer, giriş ekranı dipnotu ve İngilizce karşılığı) artık `https://magicpaper-393a7-f2d31.web.app/privacy`'ye gidiyor.
+- Firebase Hosting'e ana sayfa ve gizlilik politikası yayınlandı. Canlıdaki dosyalar (masallar, imzalı içerik akışı, yazı tipi) aynen korundu ve yayından sonra karşılaştırıldı.
+- Koşullar yayınlanmadı: metin eski ve uygulamayla çelişiyor; koşul bağlantıları değişmedi.
+- Test: canlı adresler 200 (ana sayfa, `/privacy/`, masallar, akış ve imzası; akışın özeti yayından önceki ile aynı). Telefon derlemesi başarılı, `design_law_check` temiz.
+- Dosyalar: `PaywallView.swift`, `SettingsView.swift`, `AccountCopy.swift`, `Localizable.xcstrings`, `hosting/site-home/index.html`, `hosting/public/privacy/index.html`, `docs/YAYIN.md`.
+
 ### 2026-12-17 · main · Giriş: Google düğmesinde gerçek "G", giriş hatalarına kod
 
 - Google ile devam et düğmesindeki `g.circle` simgesi yerine Google'ın resmi dört renkli "G"si geldi (`Brand/googleG`, vektör SVG, kendi renkleriyle). `MPButton` yeni `brandImage` alanıyla marka işaretini 20 pt'de (`MPSize.brandMark`, Google kılavuzu 18–20 pt) çizer.
