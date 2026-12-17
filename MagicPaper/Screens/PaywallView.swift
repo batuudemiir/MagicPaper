@@ -307,7 +307,7 @@ struct PaywallView: View {
                         Link("Aboneliği yönet", destination: URL(string: "https://apps.apple.com/account/subscriptions")!)
                     }
                     HStack(spacing: MPSpacing.lg) {
-                        Link("Koşullar", destination: URL(string: "https://magicpaper.app/terms")!)
+                        Link("Koşullar", destination: URL(string: "https://magicpaper-393a7-f2d31.web.app/terms")!)
                         Link("Gizlilik", destination: URL(string: "https://magicpaper-393a7-f2d31.web.app/privacy")!)
                     }
                 }
@@ -330,7 +330,7 @@ struct PaywallView: View {
     @ViewBuilder private var legalLinks: some View {
         restoreButton
         Link("Aboneliği yönet", destination: URL(string: "https://apps.apple.com/account/subscriptions")!)
-        Link("Koşullar", destination: URL(string: "https://magicpaper.app/terms")!)
+        Link("Koşullar", destination: URL(string: "https://magicpaper-393a7-f2d31.web.app/terms")!)
         Link("Gizlilik", destination: URL(string: "https://magicpaper-393a7-f2d31.web.app/privacy")!)
     }
 

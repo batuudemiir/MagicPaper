@@ -347,7 +347,7 @@ struct PrivacyAndDataView: View {
                     }
                     MPRowDivider(area: .parent)
                     ParentRowButton(systemImage: "book", tone: .sky, title: "Kullanım koşulları") {
-                        open("https://magicpaper.app/terms")
+                        open("https://magicpaper-393a7-f2d31.web.app/terms")
                     }
                 }
 
