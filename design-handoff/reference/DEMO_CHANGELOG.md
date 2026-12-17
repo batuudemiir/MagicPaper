@@ -1,3 +1,10 @@
+### 2026-12-18 · main · Yasal: kullanım koşulları taslağı bugünkü uygulamaya göre yeniden yazıldı
+
+- `legal/TERMS_OF_SERVICE.md` ve `legal/terms_of_service.html` Ocak 2026 metninin yerine yeni taslak (sürüm 2.0): yapay zekâ, çocuk fotoğrafı, sabit fiyat ve "7 gün iade garantisi" ifadeleri kalktı; cihazda yazılan masallar, ebeveyn hesabı, App Store aboneliği (fiyat mağazada), hesabı silme, 6502 sayılı Kanun ve Apple EULA maddesi eklendi.
+- Dört açık karar sarı `[KARAR: …]` olarak işaretli: hizmet sağlayıcının unvanı ve adresi, ilk sürümde abonelik kapsamı, yetkili mahkeme, destek e-postası.
+- Yayınlanmadı; uygulamadaki koşul bağlantıları değişmedi. Batuhan ve avukat onayından sonra `/terms` olarak yayınlanacak.
+- Dosyalar: `legal/TERMS_OF_SERVICE.md`, `legal/terms_of_service.html`.
+
 ### 2026-12-18 · main · Yasal: gizlilik politikası ve ana sayfa kendi alanımızda
 
 - `magicpaper.app` başka bir şirketin sitesi; uygulamadaki Gizlilik bağlantıları (Ayarlar, Paywall iki yer, giriş ekranı dipnotu ve İngilizce karşılığı) artık `https://magicpaper-393a7-f2d31.web.app/privacy`'ye gidiyor.
