@@ -46,10 +46,7 @@ struct FirstRunView: View {
                         story: story,
                         facts: facts,
                         onRead: { onFinish(story) },
-                        onCancel: onSaveForLater,
-                        title: "\(SeriesCopy.genitive(childName)) ilk masalı yazılıyor",
-                        opensAutomatically: false,
-                        laterTitle: beforeAccount ? FirstRunCopy.skip : "Sonra oku")
+                        title: "\(SeriesCopy.genitive(childName)) ilk masalı yazılıyor")
                     .transition(.opacity)
                 }
             }
