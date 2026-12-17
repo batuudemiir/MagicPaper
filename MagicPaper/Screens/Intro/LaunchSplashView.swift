@@ -1,24 +1,19 @@
 import SwiftUI
 
-/// Açılış perdesi (17 Aralık 2026, Batuhan): mor ekranda Ragi el sallar, üstünde
-/// logodaki "MagicPaper" yazısı el yazısıyla yazılır; i'nin noktası olan yıldız
-/// en son yaylanarak konar, alt yazı yükselir. Tanıtım sayfalarının dili: tek
-/// doygun mor, beyaz ve sarı, `MP.M.pop`.
+/// Açılış perdesi (17 Aralık 2026, Batuhan): mor ekranın ortasında logodaki
+/// "MagicPaper" yazısı el yazısıyla yazılır; i'nin noktası olan yıldız en son
+/// yaylanarak konar, alt yazı yükselir. Ragi ve hilal yok (Batuhan: "sadece
+/// MagicPaper yazısı olsun"). Tanıtım sayfalarının dili: tek doygun mor, beyaz
+/// ve sarı, `MP.M.pop`.
 ///
-/// Sistemin lansman ekranı (`Info.plist` → `UILaunchScreen`: `Colors/actionPrimary`
-/// + `LaunchRagi`) bu görünümün ilk karesiyle aynıdır: aynı mor, ekranın tam
-/// ortasında aynı boyda Ragi. Uygulama açılınca Ragi yerinden kıpırdamadan
-/// canlanır, yazı onun üstünde yazılmaya başlar.
+/// Sistemin lansman ekranı (`Info.plist` → `UILaunchScreen`: `Colors/actionPrimary`)
+/// aynı mor; uygulama açılınca kalem hemen yazmaya başlar.
 ///
 /// Yazı vektördür (`WordmarkPaths`, logodan `Tools/make_wordmark_paths.py` ile):
 /// harfler dolgu, kalem harflerin orta çizgisini izleyen kalın bir maske; ucunda
 /// küçük bir parıltı yürür.
 /// Reduce Motion: yazı ve alt yazı tek çapraz geçişle belirir; kalem yok.
 struct LaunchSplashView: View {
-    /// Ragi'nin genişliği (pt). `Tools/make_launch_ragi.py` ile aynı; değişirse ikisi birlikte.
-    static let ragiWidth: CGFloat = 180
-    /// `Brand/mascotWaving` yükseklik / genişlik (890 × 1024).
-    static let ragiAspect: CGFloat = 1024.0 / 890.0
     /// Yazının yazılma süresi (sn).
     static let writing: Double = 1.3
 
@@ -31,21 +26,16 @@ struct LaunchSplashView: View {
     var body: some View {
         GeometryReader { proxy in
             let size = proxy.size
-            let ragiH = Self.ragiWidth * Self.ragiAspect
-            let logoW = min(size.width - MPSpacing.screenH * 2, 320)
+            let logoW = min(size.width - MPSpacing.screenH * 2, 340)
             let logoH = logoW * WordmarkPaths.aspect
             let center = CGPoint(x: size.width / 2, y: size.height / 2)
 
             ZStack {
                 MP.C.introPurple
 
-                MascotImage(mascot: .waving, width: Self.ragiWidth, act: .wave)
-                    .frame(width: Self.ragiWidth, height: ragiH)
-                    .position(center)
-
                 HandwrittenWordmark(progress: written, dotted: dotted, reduceMotion: reduceMotion)
                     .frame(width: logoW, height: logoH)
-                    .position(x: center.x, y: center.y - ragiH / 2 - MPSpacing.xl - logoH / 2)
+                    .position(x: center.x, y: center.y - logoH * 0.35)
 
                 Text("Her çocuğun kendi masal dünyası")
                     .mpText(.cardTitle)
@@ -56,7 +46,7 @@ struct LaunchSplashView: View {
                     .opacity(tagged ? 1 : 0)
                     .offset(y: tagged || reduceMotion ? 0 : 20)
                     .animation(reduceMotion ? .easeOut(duration: 0.2) : MP.M.pop, value: tagged)
-                    .position(x: center.x, y: center.y + ragiH / 2 + MPSpacing.xl)
+                    .position(x: center.x, y: center.y + logoH * 0.5 + MPSpacing.xl)
             }
             .frame(width: size.width, height: size.height)
         }
@@ -68,7 +58,7 @@ struct LaunchSplashView: View {
     }
 
     private func play() async {
-        // İlk kare lansman ekranıyla aynı kalsın: bir kare bekle, sonra yaz.
+        // İlk kare lansman ekranıyla aynı (düz mor): bir kare bekle, sonra yaz.
         await Task.yield()
         if reduceMotion {
             withAnimation(.easeOut(duration: 0.25)) {

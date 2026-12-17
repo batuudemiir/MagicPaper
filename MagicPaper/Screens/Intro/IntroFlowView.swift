@@ -454,7 +454,7 @@ struct IntroFlowView<Welcome: View>: View {
 }
 
 /// Açılış anı: uygulamanın her açılışındaki perdenin aynısı (`LaunchSplashView`).
-/// Ragi el sallar, logodaki "MagicPaper" el yazısıyla yazılır;
+/// Logodaki "MagicPaper" el yazısıyla yazılır, yıldız konar;
 /// ardından ilk sayfa yerine oturur.
 private struct IntroOpening: View {
     let reduceMotion: Bool
