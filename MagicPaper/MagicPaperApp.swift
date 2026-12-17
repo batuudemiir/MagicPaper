@@ -121,6 +121,16 @@ struct MagicPaperApp: App {
     ).interfaceLocale
   }
 
+  /// Açılış perdesi her soğuk açılışta bir kez (`LaunchSplashView`). İlk kurulumda
+  /// tanıtım aynı perdeyle kendisi açılır; UI testleri (demo) beklemesin diye yok.
+  @MainActor private static let playsLaunchSplash: Bool = {
+    #if DEBUG
+    if MPDebugLaunch.isDemo { return false }
+    #endif
+    return !MPWelcome.shouldShowIntro(onboardingDone: ProfileManager.shared.hasCompletedOnboarding,
+                                      enabled: MPFeatures.animatedIntro)
+  }()
+
   var body: some Scene {
     WindowGroup {
       ZStack {
@@ -141,10 +151,12 @@ struct MagicPaperApp: App {
         } else {
           MainContentView()
             .environmentObject(profileManager)
+            .launchSplash(enabled: Self.playsLaunchSplash)
         }
         #else
         MainContentView()
           .environmentObject(profileManager)
+          .launchSplash(enabled: Self.playsLaunchSplash)
         #endif
       }
       .environment(\.locale, interfaceLocale)

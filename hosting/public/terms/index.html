@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kullanım Şartları - MagicPaper</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* MagicPaper markası (docs/MARKA.md): krem kâğıt, mürekkep, tek eylem moru #6A47B8,
+           Baloo 2 başlık, Nunito metin. Gradient ve gölge yok; derinlik sert alt kenardan. */
+        :root { --paper: #FFF8EE; --surface: #FFFFFF; --ink: #2E1E3E; --muted: #6E6478;
+                --track: #ECE5DA; --action: #6A47B8; --action-edge: #4E3390; --soft: #EFE8FA; }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: "Nunito", ui-rounded, system-ui, sans-serif; font-size: 17px; line-height: 1.65;
+               color: var(--ink); background: var(--paper); min-height: 100vh; padding: 32px 16px; }
+        .container { max-width: 760px; margin: 0 auto; background: var(--surface); border-radius: 24px;
+                     padding: 48px 32px; border-bottom: 4px solid var(--track); text-align: left; }
+        .header { margin-bottom: 32px; padding-bottom: 20px; border-bottom: 2px solid var(--track); }
+        .logo { font-family: "Baloo 2", system-ui, sans-serif; font-weight: 700; font-size: 22px;
+                color: var(--action); margin-bottom: 8px; }
+        h1 { font-family: "Baloo 2", system-ui, sans-serif; font-weight: 700; font-size: 34px; line-height: 1.2;
+             color: var(--ink); margin-bottom: 8px; }
+        h2 { font-family: "Baloo 2", system-ui, sans-serif; font-weight: 700; font-size: 24px; line-height: 1.25;
+             color: var(--ink); margin: 32px 0 12px; }
+        h3 { font-weight: 800; font-size: 17px; color: var(--ink); margin: 20px 0 8px; }
+        p { margin-bottom: 14px; }
+        ul, ol { margin: 0 0 14px 24px; }
+        li { margin-bottom: 6px; }
+        a { color: var(--action); font-weight: 700; }
+        .last-updated { color: var(--muted); font-size: 15px; }
+        .highlight { background: var(--soft); border-radius: 16px; padding: 20px; margin: 20px 0; }
+        .contact { background: var(--paper); border-radius: 16px; padding: 20px; margin-top: 32px; }
+        .allowed, .forbidden, .pricing { background: var(--paper); border-radius: 16px; padding: 16px 20px; margin: 16px 0; }
+        .forbidden { border-left: 4px solid #C0453A; }
+        .allowed { border-left: 4px solid #2F8F5B; }
+        .footer { margin-top: 40px; padding-top: 20px; border-top: 2px solid var(--track); color: var(--muted); font-size: 15px; }
+        .link { display: inline-block; margin-top: 12px; padding: 14px 24px; border-radius: 999px; background: var(--action);
+                color: #fff; text-decoration: none; border-bottom: 4px solid var(--action-edge); }
+        .spinner { width: 36px; height: 36px; margin: 20px 0; border-radius: 50%; border: 4px solid var(--track);
+                   border-top-color: var(--action); animation: spin 1s linear infinite; }
+        @keyframes spin { to { transform: rotate(360deg); } }
+        @media (prefers-reduced-motion: reduce) { .spinner { animation: none; } }
+        @media (max-width: 480px) { .container { padding: 32px 20px; } h1 { font-size: 28px; } }
+    </style>
+    <style>.decision{background:#FFF1C2;border-radius:6px;padding:0 4px;}</style>
+</head>
+<body>
+<div class="container">
+<div class="header"><div class="logo">MagicPaper</div><h1>Kullanım Koşulları</h1>
+<p class="last-updated">Son Güncelleme: 18 Aralık 2026 · Sürüm 2.0 (taslak, hukuki onay bekliyor)</p></div>
+<p>Bu koşullar MagicPaper iOS uygulamasının ("Uygulama") kullanımını düzenler. Uygulamayı kuran ve hesabı açan yetişkin ("ebeveyn", "siz") bu koşulları kabul etmiş olur. Kabul etmiyorsanız lütfen Uygulamayı kullanmayın.</p>
+<p>Uygulamanın sahibi ve hizmeti sunan: <strong>Batuhan Demir</strong>, Sakarya, Türkiye ("MagicPaper", "biz").</p>
+<h2>1. Uygulamayı kim kullanır</h2>
+<ul>
+  <li>Uygulamayı 18 yaşını doldurmuş bir ebeveyn ya da veli kurar ve yönetir. Hesap ebeveynindir.</li>
+  <li>Çocuk hesap açmaz, giriş yapmaz, e-posta ya da şifre girmez. Çocuk, ebeveynin kurduğu Uygulamada masalları okur ve dinler.</li>
+  <li>Ayarlar, hesap, satın alma ve uygulama dışına çıkan bağlantılar ebeveyn kapısının arkasındadır. Çocuğun Uygulamayı nasıl kullandığını gözetmek ebeveynin sorumluluğundadır.</li>
+</ul>
+<h2>2. Hizmet</h2>
+<ul>
+  <li>MagicPaper, ebeveynin girdiği bilgilere (çocuğun adı, yaşı, sevdiği şeyler) göre çocuğa özel masallar yazar. Masallar cihazda, internet bağlantısı olmadan, uygulamanın içindeki hikâye kataloğundan yazılır. Çocuğa ait bilgiler bir yapay zekâ servisine gönderilmez.</li>
+  <li>Uygulama ayrıca günün masalı ve klasik masallar gibi hazır içerikler sunar. Bu içerikler zaman zaman güncellenir; yenileri eklenebilir, bazıları kaldırılabilir.</li>
+  <li>Ebeveyn Apple ile Giriş Yap ya da Google ile giriş kullanarak bir hesap açar. Hesap; profilleri, masalları ve okuma ilerlemesini telefon değişse de kaybolmayacak biçimde saklar.</li>
+  <li>Verilerin nasıl işlendiği ayrı bir belgede anlatılır: <a href="https://magicpaper-393a7-f2d31.web.app/privacy">Gizlilik Politikası</a>.</li>
+</ul>
+<h2>3. Ücretli abonelik</h2>
+<p>Uygulamanın bir kısmı ücretsizdir; bazı özellikler ve daha fazla masal ücretli abonelik gerektirir. Hangi özelliklerin abonelikle açıldığı, Uygulamadaki abonelik ekranında satın almadan önce gösterilir.</p>
+<ul>
+  <li>Abonelik Apple App Store üzerinden satın alınır ve Apple hesabınızdan ücretlendirilir. Fiyat, süre ve varsa ücretsiz deneme süresi satın almadan önce App Store ekranında gösterilir; geçerli olan o ekrandaki bilgidir.</li>
+  <li>Abonelik, dönem bitmeden en az 24 saat önce iptal edilmezse aynı süre ve fiyatla kendiliğinden yenilenir. Ücret, yenilemeden önceki 24 saat içinde alınır.</li>
+  <li>Aboneliği iPhone'da Ayarlar &gt; [adınız] &gt; Abonelikler bölümünden yönetebilir ya da iptal edebilirsiniz. İptal, içinde bulunulan dönemin sonunda geçerli olur; o döneme kadar abonelik sürer.</li>
+  <li>Ücretsiz deneme sunulduysa ve deneme bitmeden iptal edilmezse, deneme sonunda ücretli abonelik başlar. Deneme süresinin kullanılmayan kısmı abonelik satın alındığında sona erer.</li>
+  <li>İade talepleri Apple'ın iade kurallarına göre Apple tarafından değerlendirilir (reportaproblem.apple.com). Ödeme bilgilerinizi biz görmeyiz.</li>
+  <li>Satın alma işlemlerini başka bir cihazda "Satın alımları geri yükle" ile geri getirebilirsiniz.</li>
+</ul>
+<h2>4. İçerik ve haklar</h2>
+<ul>
+  <li>Uygulamanın kendisi, hikâye kataloğu, metinler, çizimler, karakterler, sesler ve tasarım MagicPaper'a ya da lisans verenlerine aittir.</li>
+  <li>Uygulamanın yazdığı masalları kendi ailenizde okuyabilir, saklayabilir, yazdırabilir ve aile içinde paylaşabilirsiniz. Bu kullanım kişisel ve ticari olmayan bir lisanstır.</li>
+  <li>Masalları ya da Uygulamanın içeriğini satmak, toplu olarak kopyalamak, başka bir üründe ya da hizmette kullanmak, yayınlamak veya yapay zekâ eğitimi için kullanmak yasaktır.</li>
+  <li>Girdiğiniz bilgiler (çocuğun adı, sevdikleri, eklediğiniz karakter adları) sizindir. Bunları yalnızca masalları yazmak ve hesabınızda saklamak için kullanırız.</li>
+</ul>
+<h2>5. Kullanım kuralları</h2>
+<p>Aşağıdakiler yasaktır:</p>
+<ul>
+  <li>Uygulamayı yasalara aykırı bir amaçla kullanmak</li>
+  <li>Başkasının hesabına izinsiz girmek ya da başkası adına hesap açmak</li>
+  <li>Uygulamanın güvenliğini, ebeveyn kapısını ya da satın alma denetimlerini aşmaya çalışmak</li>
+  <li>Uygulamayı tersine mühendislikle çözmek, değiştirmek ya da otomatik araçlarla kullanmak (yasanın açıkça izin verdiği durumlar dışında)</li>
+  <li>Hizmete ya da sunuculara zarar verecek biçimde kullanmak</li>
+</ul>
+<h2>6. Hesap ve silme</h2>
+<ul>
+  <li>Hesabınızı istediğiniz zaman Ayarlar &gt; Gizlilik ve veri &gt; Hesabı sil bölümünden silebilirsiniz. Silme işlemi geri alınamaz: hesaptaki bütün veriler sunucudan, giriş hesabı Firebase'den silinir. Ayrıntılar Gizlilik Politikası'ndadır.</li>
+  <li>Hesabı silmek App Store aboneliğini kendiliğinden iptal etmez; aboneliği ayrıca iptal etmeniz gerekir.</li>
+  <li>Bu koşulları ciddi biçimde ihlal eden hesapları, önceden haber vererek ve mümkünse düzeltme fırsatı tanıyarak askıya alabilir ya da kapatabiliriz.</li>
+</ul>
+<h2>7. Sorumluluk</h2>
+<ul>
+  <li>Masallar özenle hazırlanmış bir katalogdan yazılır ve çocuklara uygun olacak biçimde denetlenir. Yine de bir masalın çocuğunuza uygun olup olmadığına en iyi siz karar verirsiniz.</li>
+  <li>Uygulama "olduğu gibi" sunulur. Kesintisiz ya da hatasız çalışacağını garanti edemeyiz. Kaybı önlemek için verileriniz hesabınızda saklanır; hesap açılmadan cihazda tutulan veriler cihazla birlikte kaybolabilir.</li>
+  <li>Apple, Google ve Firebase gibi üçüncü taraf hizmetlerindeki kesintilerden doğan sorunlarda sorumluluğumuz, yasanın izin verdiği ölçüde sınırlıdır.</li>
+  <li>Bu koşullardaki hiçbir hüküm, tüketici olarak yasadan doğan haklarınızı (6502 sayılı Tüketicinin Korunması Hakkında Kanun dahil) kısıtlamaz.</li>
+</ul>
+<h2>8. Değişiklikler</h2>
+<p>Bu koşulları güncelleyebiliriz. Önemli bir değişiklik olursa yürürlüğe girmeden önce Uygulama içinde bildiririz. Güncel metin her zaman bu sayfada durur ve en üstteki tarih değişir.</p>
+<h2>9. Uygulanacak hukuk</h2>
+<p>Bu koşullara Türkiye Cumhuriyeti hukuku uygulanır. Uyuşmazlıklarda öncelikle bizimle iletişime geçmenizi rica ederiz. Tüketici işlemlerinde tüketici hakem heyetleri ve tüketici mahkemeleri yetkilidir; diğer durumlarda İstanbul mahkemeleri ve icra daireleri yetkilidir.</p>
+<h2>10. Apple ile ilgili koşullar</h2>
+<p>Bu koşullar MagicPaper ile sizin aranızdadır, Apple ile değil. Uygulamanın bakımı, desteği ve içeriğinden Apple değil MagicPaper sorumludur. Uygulamayı Apple'ın App Store Kullanım Koşulları'na (Standart Lisanslı Uygulama Son Kullanıcı Lisans Sözleşmesi) uygun olarak kullanırsınız; o koşullar ile bu koşullar çelişirse, App Store'a ilişkin konularda Apple'ın koşulları geçerlidir.</p>
+<h2>11. İletişim</h2>
+<p>Sorularınız için: <strong>support@magicpaperkids.com</strong></p>
+<div class="footer">© 2026 MagicPaper</div>
+</div>
+</body>
+</html>

@@ -11,6 +11,19 @@
 - Sıra değişmedi: aile sesi → stüdyo kaydı → anlatıcı. Türkçe olmayan metin ya da model açılamazsa cihazın sesi.
 - Yeni: `Screens/Narrator/` (`EMAFrontend`, `EMAModel`, `EMANarrator`, modeller `EMA/ema-*.onnx`), ONNX Runtime paketi, `MPSpeech` bağlantısı, okuyucu açılırken model ısınması. Rakamlar Türkçe söze (`TurkishNumbers`); upstream normalizer.wasm uygulamaya girmedi (`Tools/ema-tts/`).
 - Testler: `EMAFrontendTests` (Python referansıyla karşılaştırma). Bu kayıt yazılırken test ve derleme henüz çalıştırılmadı.
+### 2026-12-18 · main · Yasal: kullanım koşulları yayında, uygulamadaki bütün yasal bağlantılar kendi alanımızda
+
+- Koşullar (sürüm 2.0) `https://magicpaper-393a7-f2d31.web.app/terms` adresinde yayınlandı; ana sayfaya koşullar bağlantısı eklendi. Canlı dosyalar korundu; yayından sonra ana sayfa, `/privacy/`, `/terms/`, masallar, akış, imza, kapak ve yazı tipi 200, akışın özeti değişmedi.
+- Uygulamadaki koşul bağlantıları (Ayarlar, Paywall iki yer, giriş ekranı dipnotu ve İngilizce karşılığı) yeni adrese çevrildi; uygulamada `magicpaper.app` bağlantısı kalmadı.
+- Test: telefon derlemesi başarılı, `design_law_check` temiz.
+- Dosyalar: `PaywallView.swift`, `SettingsView.swift`, `AccountCopy.swift`, `Localizable.xcstrings`, `hosting/public/terms/index.html`, `hosting/site-home/index.html`, `docs/YAYIN.md`.
+
+### 2026-12-18 · main · Yasal: kullanım koşulları taslağı bugünkü uygulamaya göre yeniden yazıldı
+
+- `legal/TERMS_OF_SERVICE.md` ve `legal/terms_of_service.html` Ocak 2026 metninin yerine yeni taslak (sürüm 2.0): yapay zekâ, çocuk fotoğrafı, sabit fiyat ve "7 gün iade garantisi" ifadeleri kalktı; cihazda yazılan masallar, ebeveyn hesabı, App Store aboneliği (fiyat mağazada), hesabı silme, 6502 sayılı Kanun ve Apple EULA maddesi eklendi.
+- Kararlar (Batuhan, 18 Aralık): hizmeti sunan Batuhan Demir, Sakarya; ilk sürümde abonelik var (kapsam abonelik ekranında gösterilir); yetkili mahkeme İstanbul; destek support@magicpaperkids.com.
+- Yayınlanmadı; uygulamadaki koşul bağlantıları değişmedi. Batuhan ve avukat onayından sonra `/terms` olarak yayınlanacak.
+- Dosyalar: `legal/TERMS_OF_SERVICE.md`, `legal/terms_of_service.html`.
 
 ### 2026-12-18 · main · Yasal: gizlilik politikası ve ana sayfa kendi alanımızda
 
@@ -427,6 +440,15 @@ Bu dosya, MagicPaper Kids demo canvas'ının hafızası. Kaynak koddaki CLAUDE.m
 - Basılı kitap fiyatı belirlenmedi (ekranda "fiyat ve teslimat bir sonraki adımda" yazıyor).
 
 ## Değişiklik günlüğü
+
+### 2026-12-17 · claude/project-thread-j8yfce · Açılış perdesi: el yazısıyla yazılan logo
+
+- Batuhan'ın iki turu: önce "sadece gece işareti olmasın" (hilal kalktı), sonra "Ragi de kalksın, sadece MagicPaper yazısı olsun", en son alt yazı da kalktı. Lansman ekranı düz mor (`Colors/actionPrimary`), görsel yok.
+- Yeni `LaunchSplashView` (Screens/Intro): morun ortasında logodaki "MagicPaper" yazısı el yazısıyla yazılır (kalem harflerin orta çizgisini izler, ucunda sarı parıltı), i'nin noktası olan yıldız en son yaylanarak konar. Sonra perde hafifçe büyüyerek çekilir. Toplam ~2,4 sn, her soğuk açılışta; ses yok. "Magic" beyaz, "Paper" sarı (mor zeminde logonun mercanı okunmuyordu).
+- Yazı vektör: `WordmarkPaths.swift`, marka kitindeki büyük logodan `Tools/make_wordmark_paths.py` ile üretildi (harf dolgusu + yazılış sırasıyla orta çizgiler).
+- İlk kurulumda tanıtımın açılış anı (`IntroOpening`) aynı perdeyi oynar; kök perde o zaman oynamaz. Ayarlar'daki "Onboarding dene" de aynı.
+- Reduce Motion: kalem yok, yazı tek çapraz geçişle; 0,9 sn. UI testleri (`-mpDemo`) perdesiz açılır.
+- Test: bu ortamda Swift yok, derleme ve testler CI'da; `design_law_check.sh` temiz. Simülatörde ve cihazda görülmedi.
 
 ### 2026-12-15 · claude/project-thread-64nie6 · Ritüel kapıları: PDF ve kitaplık yenilemesi
 
