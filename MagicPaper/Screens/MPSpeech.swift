@@ -122,6 +122,7 @@ final class MPSpeech: NSObject, ObservableObject {
         if language.hasPrefix("tr"), EMAModel.isBundled {
             stop()
             activateSession()
+            logger.info("Anlatıcı: EMA")
             let utterance = narrator.speak(trimmed, rate: MPSettingsStore.shared.speechRate)
             narrating = true
             current = ObjectIdentifier(utterance)
@@ -134,6 +135,7 @@ final class MPSpeech: NSObject, ObservableObject {
 
     /// Cihazın anlatıcısı: Türkçe olmayan metin ya da EMA açılamadığında.
     private func speakWithSystemVoice(_ trimmed: String, language: String, pitch: Float) {
+        logger.info("Anlatıcı: cihazın sesi (\(language, privacy: .public), EMA paketi: \(EMAModel.isBundled))")
         stop()
         guard let voice = voice(for: language) else {
             voiceUnavailable = true
@@ -162,6 +164,7 @@ final class MPSpeech: NSObject, ObservableObject {
 
     /// Ailenin sesiyle kaydedilmiş sayfa. Dosya açılmazsa anlatıcıya kalır.
     private func play(_ file: URL) -> Bool {
+        logger.info("Anlatıcı: kayıtlı ses")
         stop()
         activateSession()
         guard let player = try? AVAudioPlayer(contentsOf: file) else { return false }
