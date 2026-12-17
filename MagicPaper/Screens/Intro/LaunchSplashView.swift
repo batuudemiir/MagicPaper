@@ -41,15 +41,9 @@ struct LaunchSplashView: View {
                 ZStack {
                     Circle()
                         .fill(MP.C.introMoon.opacity(0.16))
-                        .frame(width: d * 1.9, height: d * 1.9)
+                        .frame(width: d * 1.6, height: d * 1.6)
                         .scaleEffect(lit ? 1 : 0.5)
                         .opacity(lit ? 1 : 0)
-                    Circle()
-                        .fill(MP.C.introMoon.opacity(0.1))
-                        .frame(width: d * 2.7, height: d * 2.7)
-                        .scaleEffect(lit ? 1 : 0.5)
-                        .opacity(lit ? 1 : 0)
-                        .animation(reduceMotion ? .easeOut(duration: 0.2) : MP.M.slow.delay(0.12), value: lit)
                     IntroMoon(diameter: d)
                         .rotationEffect(.degrees(Self.tilt + (lit && !reduceMotion ? 4 : 0)))
                         .scaleEffect(lit && !reduceMotion ? 1.04 : 1)
@@ -76,7 +70,7 @@ struct LaunchSplashView: View {
                 }
                 .padding(.horizontal, MPSpacing.screenH)
                 .frame(width: size.width)
-                .position(x: size.width / 2, y: size.height / 2 + d * 0.62)
+                .position(x: size.width / 2, y: size.height / 2 + d * 0.74)
 
                 MascotImage(mascot: .waving, width: ragi)
                     .rotationEffect(.degrees(-8))
@@ -96,8 +90,8 @@ struct LaunchSplashView: View {
     }
 
     private func sparkle(_ index: Int, d: CGFloat) -> some View {
-        // Hilalin çevresinde, ağzının açık olduğu sağ üste ağırlık veren bir yay.
-        let angles: [Double] = [-70, -25, 15, 160, 205, 115]
+        // Hilalin çevresinde, üst yarıda: alttaki yazıya değmez.
+        let angles: [Double] = [-70, -25, 15, 160, 205, 245]
         let radii: [CGFloat] = [1.0, 0.92, 1.05, 0.98, 0.9, 1.08]
         let sizes: [CGFloat] = [28, 16, 20, 14, 18, 12]
         let angle = angles[index] * .pi / 180
