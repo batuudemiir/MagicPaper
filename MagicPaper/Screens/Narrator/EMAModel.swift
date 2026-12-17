@@ -63,7 +63,9 @@ final class EMAModel: @unchecked Sendable {
 
     private init() throws {
         let start = Date()
-        env = try ORTEnv(loggingLevel: .warning)
+        // Yerel kopya: iç fonksiyon `self.env`'i yakalarsa init bitmeden self kullanılmış olur.
+        let env = try ORTEnv(loggingLevel: .warning)
+        self.env = env
         let options = try ORTSessionOptions()
         try options.setGraphOptimizationLevel(.all)
         try options.setIntraOpNumThreads(2)

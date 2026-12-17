@@ -1,3 +1,10 @@
+### 2026-12-18 · claude/project-thread-em6evx · EMA anlatıcısı: telefonda derleme düzeltmeleri
+
+- `EMAModel.init`: iç `session(_:)` fonksiyonu `self.env`'i init bitmeden yakalıyordu (derleme hatası); `env` yerel sabite alındı.
+- `Packages/OnnxRuntime`: statik onnxruntime CoreML önbelleği için `sqlite3` istiyor; `sqlite3` ve `CoreML` bağlandı (bağlama hatası giderildi).
+- Debug derlemesi iPhone 16'da başarılı; `EMAFrontendTests` telefonda 6/6 geçti. Diğer testler çalıştırılmadı. Uygulama telefona kuruldu.
+- Bilerek değişmedi: Swift anlatıcı kodunun geri kalanı, proje dosyası, Package.resolved (yerel paket, değişiklik yok).
+
 ### 2026-12-18 · claude/project-thread-em6evx · Sesli okuma: cihazda EMA Lightning anlatıcısı
 - Kayıtsız Türkçe sayfaları artık cihazın robot sesi değil, cihazda çalışan EMA Lightning (Türkçe, ~35 MB, Apache-2.0) okuyor; hız 0,8 (Batuhan, 17 Aralık 2026), "Okuma hızı" Yavaş 0,7 / Normal 0,8 / Hızlı 0,9. Metin hiçbir yere gönderilmez.
 - Sayfa cümle cümle seslendirilir: ilk cümle hazır olunca çalar, sonrakiler o çalarken yazılır; cümle arası 0,5 sn, satır arası 0,8 sn. Kelime vurgusu modelin kare planından gelir (sayı ya da işaret yüzünden kelime sayısı tutmazsa o cümlede vurgu yok).

@@ -25,7 +25,8 @@ let package = Package(
                 .define("SPM_BUILD"),
                 .unsafeFlags(["-fobjc-arc-exceptions"]),
             ],
-            linkerSettings: [.linkedLibrary("c++")]
+            // Statik onnxruntime CoreML önbelleği için sqlite3 ister.
+            linkerSettings: [.linkedLibrary("c++"), .linkedLibrary("sqlite3"), .linkedFramework("CoreML")]
         ),
         .binaryTarget(name: "onnxruntime", path: "onnxruntime.xcframework"),
     ],
