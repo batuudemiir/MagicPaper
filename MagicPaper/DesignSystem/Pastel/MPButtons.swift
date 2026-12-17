@@ -17,6 +17,8 @@ enum MPButtonSize { case regular, small, auth, hero }
 struct MPButton: View {
     let title: String
     var systemImage: String? = nil
+    /// Kendi renkleriyle çizilen marka işareti (ör. Google'ın "G"si); boyanmaz.
+    var brandImage: String? = nil
     var kind: MPButtonKind = .primary
     var size: MPButtonSize = .regular
     var fullWidth: Bool = false
@@ -31,7 +33,15 @@ struct MPButton: View {
                 if isLoading {
                     ProgressView().tint(foreground)
                 } else {
-                    if let systemImage { MPIcon(systemImage, size: 16, weight: .bold).accessibilityHidden(true) }
+                    if let brandImage {
+                        Image(brandImage)
+                            .resizable()
+                            .scaledToFit()
+                            .frame(width: MP.G.md, height: MP.G.md)
+                            .accessibilityHidden(true)
+                    } else if let systemImage {
+                        MPIcon(systemImage, size: 16, weight: .bold).accessibilityHidden(true)
+                    }
                     label
                         .multilineTextAlignment(.center)
                         .fixedSize(horizontal: false, vertical: true)

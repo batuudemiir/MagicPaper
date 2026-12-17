@@ -56,7 +56,8 @@ struct AccountSignInView: View {
                         // Ürün kararı: Apple + Google (tasarımdaki "E-posta ile
                         // devam et" yerine). Aynı dış çizgili görünüm.
                         if account.googleAvailable {
-                            MPButton(title: AccountCopy.continueWithGoogle, systemImage: "g.circle",
+                            // Google'ın marka kuralı: gerçek renkli "G" işareti, boyanmadan.
+                            MPButton(title: AccountCopy.continueWithGoogle, brandImage: "Brand/googleG",
                                      kind: .outline, size: .auth, fullWidth: true) {
                                 gateFor = .google
                             }

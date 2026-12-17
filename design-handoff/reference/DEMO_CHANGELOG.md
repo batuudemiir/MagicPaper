@@ -1,3 +1,8 @@
+### 2026-12-17 · claude/project-thread-v8jcbn · Giriş: gerçek Google logosu
+
+- Batuhan: "Google ile devam et" düğmesindeki SF Symbol "g.circle" yerine Google'ın gerçek renkli "G" işareti. Vektör varlık `Brand/googleG` (orijinal renkler, boyanmaz); `MPButton`'a `brandImage` eklendi.
+- Test: Linux'ta derlenmedi.
+
 ### 2026-12-16 · main · Akıcılık 2: ses, titreşim ve katalog ana iş parçacığından (#53'ün üstüne)
 
 - Batuhan: sayfalar arası geçişte takılma, masal yazış ekranında donma. Time Profiler ile ölçüldü (iPhone 17 Pro simülatörü), bulunan her şey ana iş parçacığından alındı:
