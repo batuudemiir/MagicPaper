@@ -4,7 +4,7 @@
 
 Bu koşullar MagicPaper iOS uygulamasının ("Uygulama") kullanımını düzenler. Uygulamayı kuran ve hesabı açan yetişkin ("ebeveyn", "siz") bu koşulları kabul etmiş olur. Kabul etmiyorsanız lütfen Uygulamayı kullanmayın.
 
-Uygulamanın sahibi ve hizmeti sunan: **[KARAR: şirket unvanı ya da ad soyad, adres]** ("MagicPaper", "biz").
+Uygulamanın sahibi ve hizmeti sunan: **Batuhan Demir**, Sakarya, Türkiye ("MagicPaper", "biz").
 
 ## 1. Uygulamayı kim kullanır
 
@@ -21,9 +21,7 @@ Uygulamanın sahibi ve hizmeti sunan: **[KARAR: şirket unvanı ya da ad soyad, 
 
 ## 3. Ücretli abonelik
 
-**[KARAR: ilk sürümde abonelik olacak mı; ücretsiz kullanımın ve aboneliğin kapsamı.]**
-
-Abonelik sunulduğunda:
+Uygulamanın bir kısmı ücretsizdir; bazı özellikler ve daha fazla masal ücretli abonelik gerektirir. Hangi özelliklerin abonelikle açıldığı, Uygulamadaki abonelik ekranında satın almadan önce gösterilir.
 
 - Abonelik Apple App Store üzerinden satın alınır ve Apple hesabınızdan ücretlendirilir. Fiyat, süre ve varsa ücretsiz deneme süresi satın almadan önce App Store ekranında gösterilir; geçerli olan o ekrandaki bilgidir.
 - Abonelik, dönem bitmeden en az 24 saat önce iptal edilmezse aynı süre ve fiyatla kendiliğinden yenilenir. Ücret, yenilemeden önceki 24 saat içinde alınır.
@@ -68,7 +66,7 @@ Bu koşulları güncelleyebiliriz. Önemli bir değişiklik olursa yürürlüğe
 
 ## 9. Uygulanacak hukuk
 
-Bu koşullara Türkiye Cumhuriyeti hukuku uygulanır. Uyuşmazlıklarda öncelikle bizimle iletişime geçmenizi rica ederiz. Tüketici işlemlerinde tüketici hakem heyetleri ve tüketici mahkemeleri yetkilidir; diğer durumlarda **[KARAR: İstanbul]** mahkemeleri ve icra daireleri yetkilidir.
+Bu koşullara Türkiye Cumhuriyeti hukuku uygulanır. Uyuşmazlıklarda öncelikle bizimle iletişime geçmenizi rica ederiz. Tüketici işlemlerinde tüketici hakem heyetleri ve tüketici mahkemeleri yetkilidir; diğer durumlarda İstanbul mahkemeleri ve icra daireleri yetkilidir.
 
 ## 10. Apple ile ilgili koşullar
 
@@ -76,4 +74,4 @@ Bu koşullar MagicPaper ile sizin aranızdadır, Apple ile değil. Uygulamanın 
 
 ## 11. İletişim
 
-Sorularınız için: **support@magicpaperkids.com** **[KARAR: adres doğru mu]**
+Sorularınız için: **support@magicpaperkids.com**

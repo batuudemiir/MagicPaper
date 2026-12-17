@@ -1,7 +1,7 @@
 ### 2026-12-18 · main · Yasal: kullanım koşulları taslağı bugünkü uygulamaya göre yeniden yazıldı
 
 - `legal/TERMS_OF_SERVICE.md` ve `legal/terms_of_service.html` Ocak 2026 metninin yerine yeni taslak (sürüm 2.0): yapay zekâ, çocuk fotoğrafı, sabit fiyat ve "7 gün iade garantisi" ifadeleri kalktı; cihazda yazılan masallar, ebeveyn hesabı, App Store aboneliği (fiyat mağazada), hesabı silme, 6502 sayılı Kanun ve Apple EULA maddesi eklendi.
-- Dört açık karar sarı `[KARAR: …]` olarak işaretli: hizmet sağlayıcının unvanı ve adresi, ilk sürümde abonelik kapsamı, yetkili mahkeme, destek e-postası.
+- Kararlar (Batuhan, 18 Aralık): hizmeti sunan Batuhan Demir, Sakarya; ilk sürümde abonelik var (kapsam abonelik ekranında gösterilir); yetkili mahkeme İstanbul; destek support@magicpaperkids.com.
 - Yayınlanmadı; uygulamadaki koşul bağlantıları değişmedi. Batuhan ve avukat onayından sonra `/terms` olarak yayınlanacak.
 - Dosyalar: `legal/TERMS_OF_SERVICE.md`, `legal/terms_of_service.html`.
 
