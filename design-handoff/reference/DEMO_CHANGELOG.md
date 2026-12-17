@@ -1,3 +1,10 @@
+### 2026-12-18 · main · Yasal: kullanım koşulları yayında, uygulamadaki bütün yasal bağlantılar kendi alanımızda
+
+- Koşullar (sürüm 2.0) `https://magicpaper-393a7-f2d31.web.app/terms` adresinde yayınlandı; ana sayfaya koşullar bağlantısı eklendi. Canlı dosyalar korundu; yayından sonra ana sayfa, `/privacy/`, `/terms/`, masallar, akış, imza, kapak ve yazı tipi 200, akışın özeti değişmedi.
+- Uygulamadaki koşul bağlantıları (Ayarlar, Paywall iki yer, giriş ekranı dipnotu ve İngilizce karşılığı) yeni adrese çevrildi; uygulamada `magicpaper.app` bağlantısı kalmadı.
+- Test: telefon derlemesi başarılı, `design_law_check` temiz.
+- Dosyalar: `PaywallView.swift`, `SettingsView.swift`, `AccountCopy.swift`, `Localizable.xcstrings`, `hosting/public/terms/index.html`, `hosting/site-home/index.html`, `docs/YAYIN.md`.
+
 ### 2026-12-18 · main · Yasal: kullanım koşulları taslağı bugünkü uygulamaya göre yeniden yazıldı
 
 - `legal/TERMS_OF_SERVICE.md` ve `legal/terms_of_service.html` Ocak 2026 metninin yerine yeni taslak (sürüm 2.0): yapay zekâ, çocuk fotoğrafı, sabit fiyat ve "7 gün iade garantisi" ifadeleri kalktı; cihazda yazılan masallar, ebeveyn hesabı, App Store aboneliği (fiyat mağazada), hesabı silme, 6502 sayılı Kanun ve Apple EULA maddesi eklendi.
