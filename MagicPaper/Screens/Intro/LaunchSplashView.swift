@@ -2,8 +2,8 @@ import SwiftUI
 
 /// Açılış perdesi (17 Aralık 2026, Batuhan): mor ekranın ortasında logodaki
 /// "MagicPaper" yazısı el yazısıyla yazılır; i'nin noktası olan yıldız en son
-/// yaylanarak konar, alt yazı yükselir. Ragi ve hilal yok (Batuhan: "sadece
-/// MagicPaper yazısı olsun"). Tanıtım sayfalarının dili: tek doygun mor, beyaz
+/// yaylanarak konar. Ragi, hilal ve alt yazı yok (Batuhan: "sadece MagicPaper
+/// yazısı kalsın"). Tanıtım sayfalarının dili: tek doygun mor, beyaz
 /// ve sarı, `MP.M.pop`.
 ///
 /// Sistemin lansman ekranı (`Info.plist` → `UILaunchScreen`: `Colors/actionPrimary`)
@@ -12,7 +12,7 @@ import SwiftUI
 /// Yazı vektördür (`WordmarkPaths`, logodan `Tools/make_wordmark_paths.py` ile):
 /// harfler dolgu, kalem harflerin orta çizgisini izleyen kalın bir maske; ucunda
 /// küçük bir parıltı yürür.
-/// Reduce Motion: yazı ve alt yazı tek çapraz geçişle belirir; kalem yok.
+/// Reduce Motion: yazı tek çapraz geçişle belirir; kalem yok.
 struct LaunchSplashView: View {
     /// Yazının yazılma süresi (sn).
     static let writing: Double = 1.3
@@ -21,7 +21,6 @@ struct LaunchSplashView: View {
 
     @State private var written: CGFloat = 0
     @State private var dotted = false
-    @State private var tagged = false
 
     var body: some View {
         GeometryReader { proxy in
@@ -35,18 +34,7 @@ struct LaunchSplashView: View {
 
                 HandwrittenWordmark(progress: written, dotted: dotted, reduceMotion: reduceMotion)
                     .frame(width: logoW, height: logoH)
-                    .position(x: center.x, y: center.y - logoH * 0.35)
-
-                Text("Her çocuğun kendi masal dünyası")
-                    .mpText(.cardTitle)
-                    .foregroundStyle(MP.C.introPaper.opacity(0.88))
-                    .multilineTextAlignment(.center)
-                    .padding(.horizontal, MPSpacing.screenH)
-                    .frame(width: size.width)
-                    .opacity(tagged ? 1 : 0)
-                    .offset(y: tagged || reduceMotion ? 0 : 20)
-                    .animation(reduceMotion ? .easeOut(duration: 0.2) : MP.M.pop, value: tagged)
-                    .position(x: center.x, y: center.y + logoH * 0.5 + MPSpacing.xl)
+                    .position(center)
             }
             .frame(width: size.width, height: size.height)
         }
@@ -64,7 +52,6 @@ struct LaunchSplashView: View {
             withAnimation(.easeOut(duration: 0.25)) {
                 written = 1
                 dotted = true
-                tagged = true
             }
             return
         }
@@ -72,8 +59,6 @@ struct LaunchSplashView: View {
         withAnimation(.timingCurve(0.42, 0.05, 0.5, 0.97, duration: Self.writing)) { written = 1 }
         do { try await Task.sleep(for: .milliseconds(Int(Self.writing * 1000) - 120)) } catch { return }
         dotted = true
-        do { try await Task.sleep(for: .milliseconds(140)) } catch { return }
-        tagged = true
     }
 }
 
@@ -179,8 +164,8 @@ private struct PenTip: Shape {
 /// Uygulamanın üstünde açılış perdesi: perde oynar, sonra hafifçe büyüyerek
 /// çekilir ve altında hazır bekleyen ekran görünür. Her soğuk açılışta bir kez.
 struct LaunchSplashCurtain: ViewModifier {
-    /// Yazı biter, yıldız konar, alt yazı okunur; sonra perde çekilir.
-    static let holdMilliseconds = Int(LaunchSplashView.writing * 1000) + 750
+    /// Yazı biter, yıldız konar, bir an durur; sonra perde çekilir.
+    static let holdMilliseconds = Int(LaunchSplashView.writing * 1000) + 600
 
     let enabled: Bool
     @State private var visible: Bool
