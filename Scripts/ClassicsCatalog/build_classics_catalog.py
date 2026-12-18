@@ -22,7 +22,11 @@ def uid(slug): return str(uuid.uuid5(NS, "classic:" + slug)).upper()
 def load(p): return json.load(open(p, encoding="utf-8"))
 
 covers = load(os.path.join(SRC, "covers.json"))
-pending = set(covers["pending"])
+# Yayından çekilenler (withheld.json): kaynak dosyası durur, kataloğa girmez.
+# Bir seri slug'ı bütün bölümlerini çeker.
+WITHHELD_PATH = os.path.join(SRC, "withheld.json")
+withheld = set(load(WITHHELD_PATH)["withheld"]) if os.path.exists(WITHHELD_PATH) else set()
+pending = set(covers["pending"]) - withheld
 credit_pending = covers["pendingCredit"]
 
 def cover_fields(slug):
@@ -36,6 +40,7 @@ def cover_fields(slug):
 series_list, series_ids = [], {}
 for p in sorted(glob.glob(os.path.join(SRC, "series", "*.json"))):
     s = load(p)
+    if s["slug"] in withheld: continue
     series_ids[s["slug"]] = uid(s["slug"])
     series_list.append({"id": series_ids[s["slug"]], "slug": s["slug"], "title": s["title"],
                         "byline": s["byline"], "ageMin": s["ageMin"], "ageMax": s["ageMax"],
@@ -50,6 +55,7 @@ tales = []
 for p in sorted(glob.glob(os.path.join(SRC, "tales", "*.json")), key=order):
     t = load(p)
     sid = t.get("series")
+    if t["slug"] in withheld or sid in withheld: continue
     if sid and sid not in series_ids: sys.exit(f"{p}: seri yok: {sid}")
     cov = cover_fields(sid or t["slug"])
     tales.append({"id": uid(t["slug"]), "slug": t["slug"], "title": t["title"], "origin": t["origin"],
@@ -57,6 +63,12 @@ for p in sorted(glob.glob(os.path.join(SRC, "tales", "*.json")), key=order):
                   "summary": t["summary"], "shelves": t.get("shelves") or [], **cov,
                   "attribution": t["attribution"], "soft": t["soft"], "classic": t.get("classic"),
                   "seriesID": series_ids.get(sid), "episode": t.get("episode")})
+
+# Bölümü çekilen serilerde numaralar 1'den ardışık kalsın (id değişmez, okuma defteri korunur).
+for sid in series_ids.values():
+    episodes = sorted((t for t in tales if t["seriesID"] == sid), key=lambda t: t["episode"] or 0)
+    for number, t in enumerate(episodes, 1):
+        t["episode"] = number
 
 # Önce tek masallar, sonra seri bölümleri (katalog sırası raflarda görünen sıradır).
 tales.sort(key=lambda t: (t["seriesID"] is not None, t["seriesID"] or "", t["episode"] or 0))
@@ -129,6 +141,9 @@ if original_count:
                   open(folder_meta, "w"), indent=2)
 
 known = {t["slug"]: t["id"] for t in tales} | series_ids
+unknown_withheld = withheld - {os.path.splitext(os.path.basename(p))[0]
+                               for p in glob.glob(os.path.join(SRC, "tales", "*.json")) + glob.glob(os.path.join(SRC, "series", "*.json"))}
+if unknown_withheld: sys.exit(f"withheld.json'da olmayan slug: {', '.join(sorted(unknown_withheld))}")
 picks = [known[s] for s in covers["weeklyPicks"]["slugs"] if s in known]
 
 originals = [{"feedID": o["feedID"], **cover_fields(o["slug"]), "shelves": o["shelves"]} for o in covers["originals"]]
@@ -137,6 +152,7 @@ catalog = {"version": 1, "tales": tales, "series": series_list,
            "weeklyPicks": {"weekOf": covers["weeklyPicks"]["weekOf"], "ids": picks},
            "originals": originals,
            "pendingCovers": sorted("classic-" + s for s in pending)}
+if covers.get("featured") in withheld: sys.exit(f"öne çıkan masal yayından çekilmiş: {covers['featured']}")
 if covers.get("featured"):
     catalog["featuredID"] = known[covers["featured"]]
 json.dump(catalog, open(OUT, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
@@ -144,5 +160,6 @@ print(f"{len(tales)} masal ({sum(1 for t in tales if not t['seriesID'])} tek), {
       f"{len(picks)} seçki, {len(originals)} orijinal kapak, {original_count} MagicPaper Original"
       f" ({narrated_count} seslendirilmiş)"
       f" -> {os.path.relpath(OUT, ROOT)}")
-missing = [s for s in covers["weeklyPicks"]["slugs"] if s not in known]
+if withheld: print(f"yayından çekilen: {', '.join(sorted(withheld))}")
+missing = [s for s in covers["weeklyPicks"]["slugs"] if s not in known and s not in withheld]
 if missing: print("UYARI: seçkide henüz yazılmamış:", ", ".join(missing))

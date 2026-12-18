@@ -285,6 +285,22 @@ final class ClassicsCatalogTests: XCTestCase {
         }
     }
 
+    /// Telif ön incelemesiyle yayından çekilenler (Content/Classics/withheld.json,
+    /// 18 Aralık 2026) pakete giren katalogda görünmemeli. Geri açılınca bu liste de güncellenir.
+    func testWithheldTalesAreNotBundled() {
+        let catalog = ClassicsCatalog.load(from: Bundle(for: ClassicProgressStore.self))
+        let withheldTales: Set<String> = ["billur-kosk", "zumruduanka", "kadife-tavsan",
+                                          "nasreddin-hoca-2", "nasreddin-hoca-5", "nasreddin-hoca-8",
+                                          "nasreddin-hoca-9", "nasreddin-hoca-11"]
+        let withheldSeries: Set<String> = ["keloglan", "dede-korkut-bamsi-beyrek"]
+        XCTAssertFalse(catalog.tales.isEmpty)
+        XCTAssertTrue(catalog.tales.filter { withheldTales.contains($0.slug) }.isEmpty)
+        XCTAssertTrue(catalog.series.filter { withheldSeries.contains($0.slug) }.isEmpty)
+        XCTAssertTrue(catalog.tales.filter { tale in
+            withheldSeries.contains { tale.slug.hasPrefix($0 + "-") }
+        }.isEmpty)
+    }
+
     /// Pakete giren gerçek katalog: her kapak asset catalog'da, her masalın
     /// kaynak bilgisi ve sayfaları var.
     func testBundledCatalogIsValid() {
