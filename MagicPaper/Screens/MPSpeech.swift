@@ -48,9 +48,33 @@ final class MPSpeech: NSObject, ObservableObject {
     /// okurken sonraki sayfaya geçer, Uyku modu sonraki sayfayı okur.
     var onFinished: (() -> Void)?
 
+    /// Kayıtsız Türkçe sayfayı EMA anlatıcısı okuyor (17 Aralık 2026).
+    private var narrating = false
+    private let narrator = EMANarrator.shared
+
     private override init() {
         super.init()
         synthesizer.delegate = self
+        narrator.onPosition = { [weak self] utterance, range in
+            guard let self, self.isCurrent(ObjectIdentifier(utterance)) else { return }
+            MPSpokenPosition.shared.value = .init(text: utterance.text, location: range.location, length: range.length)
+        }
+        narrator.onFinished = { [weak self] utterance in
+            guard let self, self.isCurrent(ObjectIdentifier(utterance)) else { return }
+            self.narrating = false
+            self.current = nil
+            MPSpokenPosition.shared.value = nil
+            self.isSpeaking = false
+            self.isPaused = false
+            self.deactivateSession()
+            self.onFinished?()
+        }
+        narrator.onFailed = { [weak self] utterance in
+            guard let self, self.isCurrent(ObjectIdentifier(utterance)) else { return }
+            self.narrating = false
+            self.current = nil
+            self.speakWithSystemVoice(utterance.text, language: "tr-TR", pitch: 1.05)
+        }
     }
 
     /// Sessize alma anahtarı açıkken de masal duyulsun diye oturum `playback`.
@@ -93,6 +117,25 @@ final class MPSpeech: NSObject, ObservableObject {
         let trimmed = text.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !trimmed.isEmpty else { return }
 
+        // Türkçe metni cihazda EMA anlatıcısı okur (17 Aralık 2026, Batuhan:
+        // cihazın sesi robot gibi). Model yoksa ya da açılamazsa cihazın sesi.
+        if language.hasPrefix("tr"), EMAModel.isBundled {
+            stop()
+            activateSession()
+            logger.info("Anlatıcı: EMA")
+            let utterance = narrator.speak(trimmed, rate: MPSettingsStore.shared.speechRate)
+            narrating = true
+            current = ObjectIdentifier(utterance)
+            isSpeaking = true
+            isPaused = false
+            return
+        }
+        speakWithSystemVoice(trimmed, language: language, pitch: pitch)
+    }
+
+    /// Cihazın anlatıcısı: Türkçe olmayan metin ya da EMA açılamadığında.
+    private func speakWithSystemVoice(_ trimmed: String, language: String, pitch: Float) {
+        logger.info("Anlatıcı: cihazın sesi (\(language, privacy: .public), EMA paketi: \(EMAModel.isBundled))")
         stop()
         guard let voice = voice(for: language) else {
             voiceUnavailable = true
@@ -121,6 +164,7 @@ final class MPSpeech: NSObject, ObservableObject {
 
     /// Ailenin sesiyle kaydedilmiş sayfa. Dosya açılmazsa anlatıcıya kalır.
     private func play(_ file: URL) -> Bool {
+        logger.info("Anlatıcı: kayıtlı ses")
         stop()
         activateSession()
         guard let player = try? AVAudioPlayer(contentsOf: file) else { return false }
@@ -134,6 +178,12 @@ final class MPSpeech: NSObject, ObservableObject {
     }
 
     func pause() {
+        if narrating {
+            guard isSpeaking, !isPaused else { return }
+            narrator.pause()
+            isPaused = true
+            return
+        }
         if let player, player.isPlaying {
             player.pause()
             isPaused = true
@@ -145,6 +195,12 @@ final class MPSpeech: NSObject, ObservableObject {
     }
 
     func resume() {
+        if narrating {
+            guard isPaused else { return }
+            narrator.resume()
+            isPaused = false
+            return
+        }
         if let player, isPaused {
             player.play()
             isPaused = false
@@ -157,6 +213,10 @@ final class MPSpeech: NSObject, ObservableObject {
 
     func stop() {
         voiceUnavailable = false
+        if narrating {
+            narrator.stop()
+            narrating = false
+        }
         player?.stop()
         player = nil
         if synthesizer.isSpeaking || synthesizer.isPaused {

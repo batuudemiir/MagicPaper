@@ -26,6 +26,10 @@ else
     WORKSPACE_ARG="-project MagicPaper.xcodeproj"
 fi
 
+# ONNX Runtime xcframework'ü (EMA anlatıcısı): git'te yok, çözümlemeden önce indirilir.
+echo "📦 ONNX Runtime indiriliyor..."
+bash "$CI_PRIMARY_REPOSITORY_PATH/Scripts/fetch_onnxruntime.sh" || bash "$(dirname "$0")/../Scripts/fetch_onnxruntime.sh"
+
 # Package dependencies'i resolve et
 echo "📦 Package dependencies resolve ediliyor (retry ile)..."
 RETRY_COUNT=0

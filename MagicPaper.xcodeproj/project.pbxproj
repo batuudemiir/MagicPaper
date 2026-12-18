@@ -51,6 +51,7 @@
 		F16000000000000000000001 /* FirebaseAuth in Frameworks */ = {isa = PBXBuildFile; productRef = F16000000000000000000011 /* FirebaseAuth */; };
 		F16000000000000000000002 /* FirebaseFirestore in Frameworks */ = {isa = PBXBuildFile; productRef = F16000000000000000000012 /* FirebaseFirestore */; };
 		F16000000000000000000003 /* GoogleSignIn in Frameworks */ = {isa = PBXBuildFile; productRef = F16000000000000000000013 /* GoogleSignIn */; };
+		EA7700000000000000000001 /* onnxruntime in Frameworks */ = {isa = PBXBuildFile; productRef = EA7700000000000000000002 /* onnxruntime */; };
 		F19000000000000000000001 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A10000010000000000000006 /* Assets.xcassets */; };
 		F19000000000000000000002 /* MagicPaperWidgets.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = F19000000000000000000010 /* MagicPaperWidgets.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 /* End PBXBuildFile section */
@@ -194,6 +195,7 @@
 				F16000000000000000000001 /* FirebaseAuth in Frameworks */,
 				F16000000000000000000002 /* FirebaseFirestore in Frameworks */,
 				F16000000000000000000003 /* GoogleSignIn in Frameworks */,
+				EA7700000000000000000001 /* onnxruntime in Frameworks */,
 				2DB76A672F4911DA00DE621B /* RevenueCat in Frameworks */,
 				2DB76A6B2F49130100DE621B /* RevenueCatUI in Frameworks */,
 			);
@@ -450,6 +452,7 @@
 				F16000000000000000000011 /* FirebaseAuth */,
 				F16000000000000000000012 /* FirebaseFirestore */,
 				F16000000000000000000013 /* GoogleSignIn */,
+				EA7700000000000000000002 /* onnxruntime */,
 				2DB76A662F4911DA00DE621B /* RevenueCat */,
 				2DB76A6A2F49130100DE621B /* RevenueCatUI */,
 			);
@@ -521,6 +524,7 @@
 				A10000010000000000000044 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */,
 				2DB76A642F49111400DE621B /* XCRemoteSwiftPackageReference "purchases-ios-spm" */,
 				F16000000000000000000020 /* XCRemoteSwiftPackageReference "GoogleSignIn-iOS" */,
+				EA7700000000000000000003 /* XCLocalSwiftPackageReference "Packages/OnnxRuntime" */,
 				5A00000000000000000003 /* XCRemoteSwiftPackageReference "swift-snapshot-testing" */,
 			);
 			productRefGroup = A10000010000000000000024 /* Products */;
@@ -1038,6 +1042,10 @@
 			isa = XCLocalSwiftPackageReference;
 			relativePath = StoryEngine;
 		};
+		EA7700000000000000000003 /* XCLocalSwiftPackageReference "Packages/OnnxRuntime" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/OnnxRuntime;
+		};
 /* End XCLocalSwiftPackageReference section */
 
 /* Begin XCRemoteSwiftPackageReference section */
@@ -1127,6 +1135,10 @@
 			isa = XCSwiftPackageProductDependency;
 			package = F16000000000000000000020 /* XCRemoteSwiftPackageReference "GoogleSignIn-iOS" */;
 			productName = GoogleSignIn;
+		};
+		EA7700000000000000000002 /* onnxruntime */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = onnxruntime;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

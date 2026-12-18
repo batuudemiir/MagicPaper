@@ -1,3 +1,16 @@
+### 2026-12-18 · claude/project-thread-em6evx · EMA anlatıcısı: telefonda derleme düzeltmeleri
+
+- `EMAModel.init`: iç `session(_:)` fonksiyonu `self.env`'i init bitmeden yakalıyordu (derleme hatası); `env` yerel sabite alındı.
+- `Packages/OnnxRuntime`: statik onnxruntime CoreML önbelleği için `sqlite3` istiyor; `sqlite3` ve `CoreML` bağlandı (bağlama hatası giderildi).
+- Debug derlemesi iPhone 16'da başarılı; `EMAFrontendTests` telefonda 6/6 geçti. Diğer testler çalıştırılmadı. Uygulama telefona kuruldu.
+- Bilerek değişmedi: Swift anlatıcı kodunun geri kalanı, proje dosyası, Package.resolved (yerel paket, değişiklik yok).
+
+### 2026-12-18 · claude/project-thread-em6evx · Sesli okuma: cihazda EMA Lightning anlatıcısı
+- Kayıtsız Türkçe sayfaları artık cihazın robot sesi değil, cihazda çalışan EMA Lightning (Türkçe, ~35 MB, Apache-2.0) okuyor; hız 0,8 (Batuhan, 17 Aralık 2026), "Okuma hızı" Yavaş 0,7 / Normal 0,8 / Hızlı 0,9. Metin hiçbir yere gönderilmez.
+- Sayfa cümle cümle seslendirilir: ilk cümle hazır olunca çalar, sonrakiler o çalarken yazılır; cümle arası 0,5 sn, satır arası 0,8 sn. Kelime vurgusu modelin kare planından gelir (sayı ya da işaret yüzünden kelime sayısı tutmazsa o cümlede vurgu yok).
+- Sıra değişmedi: aile sesi → stüdyo kaydı → anlatıcı. Türkçe olmayan metin ya da model açılamazsa cihazın sesi.
+- Yeni: `Screens/Narrator/` (`EMAFrontend`, `EMAModel`, `EMANarrator`, modeller `EMA/ema-*.onnx`), ONNX Runtime paketi, `MPSpeech` bağlantısı, okuyucu açılırken model ısınması. Rakamlar Türkçe söze (`TurkishNumbers`); upstream normalizer.wasm uygulamaya girmedi (`Tools/ema-tts/`).
+- Testler: `EMAFrontendTests` (Python referansıyla karşılaştırma). Bu kayıt yazılırken test ve derleme henüz çalıştırılmadı.
 ### 2026-12-18 · main · Yasal: kullanım koşulları yayında, uygulamadaki bütün yasal bağlantılar kendi alanımızda
 
 - Koşullar (sürüm 2.0) `https://magicpaper-393a7-f2d31.web.app/terms` adresinde yayınlandı; ana sayfaya koşullar bağlantısı eklendi. Canlı dosyalar korundu; yayından sonra ana sayfa, `/privacy/`, `/terms/`, masallar, akış, imza, kapak ve yazı tipi 200, akışın özeti değişmedi.

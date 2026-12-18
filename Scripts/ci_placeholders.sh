@@ -41,3 +41,7 @@ if [ ! -f MagicPaper/GoogleService-Info.plist ]; then
 EOF
   fi
 fi
+
+# ONNX Runtime xcframework'ü (EMA anlatıcısı, 17 Aralık 2026): git'te yok, paket
+# çözümlemesinden önce indirilmeli (Scripts/fetch_onnxruntime.sh).
+bash "$(dirname "$0")/fetch_onnxruntime.sh"

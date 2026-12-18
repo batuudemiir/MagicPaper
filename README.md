@@ -41,7 +41,8 @@ magicpaper.app/privacy ve magicpaper.app/terms adreslerinde. Kullanılmayan eski
 
 1. `Secrets.xcconfig.template`'i `MagicPaper/Secrets.xcconfig` olarak kopyalayın, anahtarları girin (git'e girmez).
 2. Firebase'in `GoogleService-Info.plist` dosyasını `MagicPaper/` altına koyun (git'e girmez).
-3. `MagicPaper.xcodeproj`'u açıp `MagicPaper` şemasını çalıştırın.
+3. `bash Scripts/fetch_onnxruntime.sh` ile ONNX Runtime'ı indirin (sesli okumanın cihazdaki anlatıcısı EMA Lightning için; ~150 MB, git'e girmez, bir kez yeter).
+4. `MagicPaper.xcodeproj`'u açıp `MagicPaper` şemasını çalıştırın.
 
 Testler:
 
