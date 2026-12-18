@@ -1257,34 +1257,6 @@
    "episode": 1
   },
   {
-   "id": "30F16ED5-DD40-56C1-998E-B6DD6CC7B24D",
-   "slug": "nasreddin-hoca-2",
-   "title": "Göle Maya Çalmak",
-   "origin": "anadolu",
-   "byline": "Fıkra",
-   "ageMin": 5,
-   "ageMax": 10,
-   "minutes": 3,
-   "summary": "Hoca koca bir göle yoğurt mayası katar. Olur mu? Ya tutarsa!",
-   "shelves": [],
-   "cover": "classic-nasreddin-hoca",
-   "coverFocus": {
-    "x": 0.5,
-    "y": 0.4
-   },
-   "coverCredit": "Kapak görseli hazırlanıyor.",
-   "attribution": "Nasreddin Hoca fıkraları, halk anlatısı.",
-   "soft": {
-    "pages": [
-     "Bir gün Nasreddin Hoca'yı göl kıyısında görmüşler. Elinde bir kâse yoğurt varmış. Kaşık kaşık yoğurdu göle katıyor, sonra suyu uzun bir dalla karıştırıyormuş.\n\nKöylüler merakla yaklaşmış. \"Hocam, ne yapıyorsun öyle?\" diye sormuşlar. Hoca hiç istifini bozmamış: \"Göle maya çalıyorum,\" demiş.",
-     "Köylüler gülmüşler. \"Hocam, hiç göl yoğurt olur mu?\" Hoca son kaşığı da göle bırakmış, gözünü sudan ayırmadan cevap vermiş: \"Biliyorum, belki olmaz. Ama ya tutarsa?\"\n\nKöylüler bir süre susmuş. Sonra içlerinden biri, \"Doğru ya,\" demiş, \"denemeyen hiçbir şeyi bilemez.\" O gün göl yoğurt olmamış ama Hoca'nın sözü dilden dile dolaşmış: Ya tutarsa!"
-    ]
-   },
-   "classic": null,
-   "seriesID": "E56BF269-3DB7-57C8-B03A-AFACBAD68483",
-   "episode": 2
-  },
-  {
    "id": "29017DBA-6B92-5C49-B58D-0EE29FA4D6B0",
    "slug": "nasreddin-hoca-3",
    "title": "Kazan Doğurdu",
@@ -1310,7 +1282,7 @@
    },
    "classic": null,
    "seriesID": "E56BF269-3DB7-57C8-B03A-AFACBAD68483",
-   "episode": 3
+   "episode": 2
   },
   {
    "id": "7D308905-3CED-50ED-93E0-BEBB694E59AB",
@@ -1338,35 +1310,7 @@
    },
    "classic": null,
    "seriesID": "E56BF269-3DB7-57C8-B03A-AFACBAD68483",
-   "episode": 4
-  },
-  {
-   "id": "85224C92-14CF-53AA-8165-75E267063892",
-   "slug": "nasreddin-hoca-5",
-   "title": "Parayı Veren Düdüğü Çalar",
-   "origin": "anadolu",
-   "byline": "Fıkra",
-   "ageMin": 5,
-   "ageMax": 10,
-   "minutes": 3,
-   "summary": "Herkes pazardan düdük ister. Akşam düdüğü kim çalar?",
-   "shelves": [],
-   "cover": "classic-nasreddin-hoca",
-   "coverFocus": {
-    "x": 0.5,
-    "y": 0.4
-   },
-   "coverCredit": "Kapak görseli hazırlanıyor.",
-   "attribution": "Nasreddin Hoca fıkraları, halk anlatısı.",
-   "soft": {
-    "pages": [
-     "Nasreddin Hoca bir gün pazara gidecekmiş. Mahallenin çocukları etrafını sarmış. \"Hocam, bana düdük getirir misin?\" \"Bana da!\" \"Bana da bir tane!\"\n\nHoca hepsini dinlemiş, başını sallamış. Yalnız bir çocuk koşa koşa evine gitmiş, birkaç kuruş getirip Hoca'nın avucuna koymuş: \"Bu da benim düdüğümün parası.\"",
-     "Akşam Hoca pazardan dönmüş. Çocuklar sevinçle koşmuş. Hoca cebinden tek bir düdük çıkarmış, parayı veren çocuğa uzatmış. Çocuk düdüğü öttürmüş, ses bütün sokağı doldurmuş.\n\nÖtekiler şaşkın şaşkın sormuş: \"Hocam, bizimkiler nerede?\" Hoca gülümsemiş: \"Parayı veren düdüğü çalar, çocuklar.\" Ertesi gün çocuklar harçlıklarını biriktirmeye başlamış. Bir hafta sonra bütün mahalle düdük sesiyle şenlenmiş."
-    ]
-   },
-   "classic": null,
-   "seriesID": "E56BF269-3DB7-57C8-B03A-AFACBAD68483",
-   "episode": 5
+   "episode": 3
   },
   {
    "id": "0D42A98B-088B-5D5D-9E78-C5295BACDE4B",
@@ -1394,7 +1338,7 @@
    },
    "classic": null,
    "seriesID": "E56BF269-3DB7-57C8-B03A-AFACBAD68483",
-   "episode": 6
+   "episode": 4
   },
   {
    "id": "F1619FB1-74E8-5B77-82F4-4F449A6972C3",
@@ -1422,63 +1366,7 @@
    },
    "classic": null,
    "seriesID": "E56BF269-3DB7-57C8-B03A-AFACBAD68483",
-   "episode": 7
-  },
-  {
-   "id": "EDE9FD6C-42C6-5F31-8228-6DE11F3D33DE",
-   "slug": "nasreddin-hoca-8",
-   "title": "Sen de Haklısın",
-   "origin": "anadolu",
-   "byline": "Fıkra",
-   "ageMin": 5,
-   "ageMax": 10,
-   "minutes": 3,
-   "summary": "İki komşu derdini anlatır, Hoca ikisine de hak verir. Hanımı ne der dersiniz?",
-   "shelves": [],
-   "cover": "classic-nasreddin-hoca",
-   "coverFocus": {
-    "x": 0.5,
-    "y": 0.4
-   },
-   "coverCredit": "Kapak görseli hazırlanıyor.",
-   "attribution": "Nasreddin Hoca fıkraları, halk anlatısı.",
-   "soft": {
-    "pages": [
-     "Nasreddin Hoca bir zaman köyün kadılığını yapıyormuş. Bir gün iki komşu kapısını çalmış. Önce birincisi anlatmış: komşusunun tavukları bahçesine girmiş, fidelerini eşelemiş. Hoca dikkatle dinlemiş, sonunda \"Haklısın,\" demiş.\n\nSonra ikincisi anlatmış: aradaki çit yıkıkmış, tavuklar bilmeden geçmiş. Hoca onu da dinlemiş: \"Sen de haklısın.\"",
-     "Hoca'nın hanımı içeriden her şeyi duymuş. \"Efendi,\" demiş, \"hiç iki kişi birden haklı olur mu?\" Hoca biraz düşünmüş, sonra gülümsemiş: \"Hanım, sen de haklısın.\"\n\nBu cevaba hepsi gülmüş. Gülünce öfkeleri de geçmiş. İki komşu o akşam birlikte çiti onarmış, tavuklar da kendi bahçelerinde kalmış."
-    ]
-   },
-   "classic": null,
-   "seriesID": "E56BF269-3DB7-57C8-B03A-AFACBAD68483",
-   "episode": 8
-  },
-  {
-   "id": "B6274BE8-A313-5C92-8388-55A00BA0AB39",
-   "slug": "nasreddin-hoca-9",
-   "title": "Çuval Kimin Sırtında?",
-   "origin": "anadolu",
-   "byline": "Fıkra",
-   "ageMin": 5,
-   "ageMax": 10,
-   "minutes": 3,
-   "summary": "Hoca eşeği yorulmasın diye çuvalı kucağına alır. Ama çuval kimin sırtında?",
-   "shelves": [],
-   "cover": "classic-nasreddin-hoca",
-   "coverFocus": {
-    "x": 0.5,
-    "y": 0.4
-   },
-   "coverCredit": "Kapak görseli hazırlanıyor.",
-   "attribution": "Nasreddin Hoca fıkraları, halk anlatısı.",
-   "soft": {
-    "pages": [
-     "Nasreddin Hoca bir gün buğday öğütmek için değirmene gidecekmiş. Yol uzun, güneş sıcakmış. Eşeğine binmiş, ağır buğday çuvalını da kucağına almış. Çuval öyle ağırmış ki Hoca'nın kolları titriyormuş.\n\nYolda bir komşusuyla karşılaşmış. \"Hocam, o çuvalı neden kucağında taşıyorsun? Eşeğin sırtına koysana,\" demiş komşu.",
-     "Hoca eşeğin başını okşamış: \"Olur mu komşu? Zavallı hayvan beni zaten taşıyor. Bir de çuvalı yüklersem ona çok ağır gelir.\" Komşu kahkahayı basmış: \"Ama Hocam, sen de çuval da yine eşeğin sırtındasınız!\"\n\nHoca bir çuvala, bir eşeğe bakmış. Sonra yere inmiş, çuvalı eşeğe yüklemiş, kendisi yanında yürümüş. \"Haklısın,\" demiş, \"en iyisi yükü paylaşmak.\""
-    ]
-   },
-   "classic": null,
-   "seriesID": "E56BF269-3DB7-57C8-B03A-AFACBAD68483",
-   "episode": 9
+   "episode": 5
   },
   {
    "id": "82C60D3C-3DD8-53DA-A1AE-757EB5BEA308",
@@ -1506,35 +1394,7 @@
    },
    "classic": null,
    "seriesID": "E56BF269-3DB7-57C8-B03A-AFACBAD68483",
-   "episode": 10
-  },
-  {
-   "id": "9F2CEED8-1879-517D-ABD9-66EC3D0D33A8",
-   "slug": "nasreddin-hoca-11",
-   "title": "İyi ki Üstünde Değilmişim",
-   "origin": "anadolu",
-   "byline": "Fıkra",
-   "ageMin": 5,
-   "ageMax": 10,
-   "minutes": 3,
-   "summary": "Eşeği kaybolan Hoca üzüleceğine sevinir. Neden mi?",
-   "shelves": [],
-   "cover": "classic-nasreddin-hoca",
-   "coverFocus": {
-    "x": 0.5,
-    "y": 0.4
-   },
-   "coverCredit": "Kapak görseli hazırlanıyor.",
-   "attribution": "Nasreddin Hoca fıkraları, halk anlatısı.",
-   "soft": {
-    "pages": [
-     "Bir sabah Nasreddin Hoca ahıra girmiş, bakmış ki eşek yok. Ahırın kapısı açık kalmış, eşek de çıkıp gitmiş. Bütün köyü dolaşmış, bağlara, bahçelere bakmış. Bir yandan da yüksek sesle, \"Şükürler olsun, şükürler olsun!\" diyormuş.\n\nKöylüler şaşırmış. \"Hocam, eşeğin kaybolmuş, sen hâlâ seviniyorsun. Neden?\"",
-     "Hoca alnındaki teri silmiş: \"İyi ki eşeğin üstünde değilmişim. Yoksa ben de onunla birlikte kaybolurdum!\"\n\nKöylüler gülmüş, sonra hep birlikte aramaya koyulmuşlar. Az sonra eşeği dere kenarında, taze otların arasında keyifle otlarken bulmuşlar. Hoca eşeğin boynuna sarılmış: \"Bak, ikimiz de bulunduk.\""
-    ]
-   },
-   "classic": null,
-   "seriesID": "E56BF269-3DB7-57C8-B03A-AFACBAD68483",
-   "episode": 11
+   "episode": 6
   },
   {
    "id": "54C67A3F-911E-59CF-953D-F1875D45E13E",
@@ -1562,7 +1422,7 @@
    },
    "classic": null,
    "seriesID": "E56BF269-3DB7-57C8-B03A-AFACBAD68483",
-   "episode": 12
+   "episode": 7
   },
   {
    "id": "CED1DE9B-2228-56A8-8538-485DE16FAF80",

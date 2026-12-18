@@ -64,6 +64,12 @@ for p in sorted(glob.glob(os.path.join(SRC, "tales", "*.json")), key=order):
                   "attribution": t["attribution"], "soft": t["soft"], "classic": t.get("classic"),
                   "seriesID": series_ids.get(sid), "episode": t.get("episode")})
 
+# Bölümü çekilen serilerde numaralar 1'den ardışık kalsın (id değişmez, okuma defteri korunur).
+for sid in series_ids.values():
+    episodes = sorted((t for t in tales if t["seriesID"] == sid), key=lambda t: t["episode"] or 0)
+    for number, t in enumerate(episodes, 1):
+        t["episode"] = number
+
 # Önce tek masallar, sonra seri bölümleri (katalog sırası raflarda görünen sıradır).
 tales.sort(key=lambda t: (t["seriesID"] is not None, t["seriesID"] or "", t["episode"] or 0))
 standalone_order = ["rapunzel", "kirmizi-baslikli-kiz", "pamuk-prenses", "kulkedisi", "hansel-ile-gretel",
