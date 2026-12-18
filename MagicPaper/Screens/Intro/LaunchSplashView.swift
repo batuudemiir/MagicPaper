@@ -13,6 +13,9 @@ import SwiftUI
 /// harfler dolgu, kalem harflerin orta çizgisini izleyen kalın bir maske; ucunda
 /// küçük bir parıltı yürür.
 /// Reduce Motion: yazı tek çapraz geçişle belirir; kalem yok.
+///
+/// Yazı ve kalem markanın ortak kalemidir (`MPPenWriting`): aynı kalem
+/// uygulamanın bekleme anlarında da yazar (`MPPenLoader`, `MPPenScribble`).
 struct LaunchSplashView: View {
     /// Yazının yazılma süresi (sn).
     static let writing: Double = 0.65
@@ -32,7 +35,7 @@ struct LaunchSplashView: View {
             ZStack {
                 MP.C.introPurple
 
-                HandwrittenWordmark(progress: written, dotted: dotted, reduceMotion: reduceMotion)
+                MPHandwrittenWordmark(progress: written, dotted: dotted, reduceMotion: reduceMotion, tone: .onColor)
                     .frame(width: logoW, height: logoH)
                     .position(center)
             }
@@ -56,108 +59,9 @@ struct LaunchSplashView: View {
             return
         }
         do { try await Task.sleep(for: .milliseconds(40)) } catch { return }
-        withAnimation(.timingCurve(0.42, 0.05, 0.5, 0.97, duration: Self.writing)) { written = 1 }
+        withAnimation(MP.M.pen(Self.writing)) { written = 1 }
         do { try await Task.sleep(for: .milliseconds(Int(Self.writing * 1000) - 80)) } catch { return }
         dotted = true
-    }
-}
-
-/// Logodaki "MagicPaper": "Magic" beyaz, "Paper" sarı; i'nin noktası yıldız.
-private struct HandwrittenWordmark: View {
-    let progress: CGFloat
-    let dotted: Bool
-    let reduceMotion: Bool
-
-    var body: some View {
-        GeometryReader { proxy in
-            let w = proxy.size.width
-            ZStack(alignment: .topLeading) {
-                ZStack {
-                    WordmarkFill(polygons: WordmarkPaths.magic)
-                        .fill(MP.C.introPaper, style: FillStyle(eoFill: true))
-                    WordmarkFill(polygons: WordmarkPaths.paper)
-                        .fill(MP.C.introStar, style: FillStyle(eoFill: true))
-                }
-                .mask {
-                    if reduceMotion {
-                        Rectangle().opacity(progress)
-                    } else {
-                        WordmarkStrokes()
-                            .trim(from: 0, to: progress)
-                            .stroke(style: StrokeStyle(lineWidth: WordmarkPaths.penWidth * w,
-                                                       lineCap: .round, lineJoin: .round))
-                    }
-                }
-
-                if !reduceMotion {
-                    PenTip(progress: progress, size: WordmarkPaths.penWidth * w * 0.7)
-                        .fill(MP.C.introStar)
-                        .opacity(progress > 0 && progress < 1 ? 1 : 0)
-                }
-
-                IntroSparkle()
-                    .fill(MP.C.introStar)
-                    .frame(width: WordmarkPaths.dotSize * w * 1.15, height: WordmarkPaths.dotSize * w * 1.15)
-                    .scaleEffect(dotted ? 1 : 0)
-                    .rotationEffect(.degrees(dotted ? 0 : -90))
-                    .animation(reduceMotion ? .easeOut(duration: 0.2) : MP.M.pop, value: dotted)
-                    .position(x: WordmarkPaths.dot.x * w, y: WordmarkPaths.dot.y * w)
-            }
-        }
-        .accessibilityHidden(true)
-    }
-}
-
-/// Harflerin dış ve iç çizgileri; köşeler orta noktalardan geçen eğrilerle yumuşar.
-private struct WordmarkFill: Shape {
-    let polygons: [[CGPoint]]
-
-    func path(in rect: CGRect) -> Path {
-        let s = rect.width
-        var path = Path()
-        for poly in polygons where poly.count > 2 {
-            let pts = poly.map { CGPoint(x: rect.minX + $0.x * s, y: rect.minY + $0.y * s) }
-            path.move(to: Self.mid(pts[pts.count - 1], pts[0]))
-            for i in 0..<pts.count {
-                path.addQuadCurve(to: Self.mid(pts[i], pts[(i + 1) % pts.count]), control: pts[i])
-            }
-            path.closeSubpath()
-        }
-        return path
-    }
-
-    private static func mid(_ a: CGPoint, _ b: CGPoint) -> CGPoint {
-        CGPoint(x: (a.x + b.x) / 2, y: (a.y + b.y) / 2)
-    }
-}
-
-/// Kalemin yolu: harflerin orta çizgileri, yazılış sırasıyla.
-private struct WordmarkStrokes: Shape {
-    func path(in rect: CGRect) -> Path {
-        let s = rect.width
-        var path = Path()
-        for stroke in WordmarkPaths.strokes where !stroke.isEmpty {
-            path.addLines(stroke.map { CGPoint(x: rect.minX + $0.x * s, y: rect.minY + $0.y * s) })
-        }
-        return path
-    }
-}
-
-/// Kalemin ucundaki parıltı: yazının vardığı yerde durur.
-private struct PenTip: Shape {
-    var progress: CGFloat
-    let size: CGFloat
-
-    var animatableData: CGFloat {
-        get { progress }
-        set { progress = newValue }
-    }
-
-    func path(in rect: CGRect) -> Path {
-        guard progress > 0 else { return Path() }
-        let trail = WordmarkStrokes().path(in: rect).trimmedPath(from: 0, to: min(progress, 1))
-        guard let tip = trail.currentPoint else { return Path() }
-        return IntroSparkle().path(in: CGRect(x: tip.x - size / 2, y: tip.y - size / 2, width: size, height: size))
     }
 }
 

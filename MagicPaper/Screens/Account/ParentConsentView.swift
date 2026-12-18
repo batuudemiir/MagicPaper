@@ -165,7 +165,7 @@ struct AccountRestoreView: View {
                        tone: .sky, size: MPSize.iconTile, filled: false)
                 .accessibilityHidden(true)
             if !failed {
-                ProgressView().controlSize(.large).tint(MPColor.actionPrimary)
+                MPPenLoader(width: 160)
                     .accessibilityHidden(true)
             }
             Text(LocalizedStringKey(failed ? AccountCopy.restoreFailedTitle : AccountCopy.restoringTitle))
@@ -203,9 +203,7 @@ struct AccountRestoreView: View {
 /// already agreed on another device.
 struct AccountWaitView: View {
     var body: some View {
-        ProgressView()
-            .controlSize(.large)
-            .tint(MPColor.actionPrimary)
+        MPPenLoader(width: 200)
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             .background(MPColor.backgroundKid.ignoresSafeArea())
             .accessibilityLabel("Yükleniyor")

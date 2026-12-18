@@ -428,6 +428,16 @@ Bu dosya, MagicPaper Kids demo canvas'ının hafızası. Kaynak koddaki CLAUDE.m
 
 ## Değişiklik günlüğü
 
+### 2026-12-18 · claude/project-thread-4sjcik · Markanın kalemi: yüklemeler ve "Masal yazılıyor"
+
+- Batuhan: açılış perdesindeki kalem yazma efekti uygulamanın ana animasyonu olsun; yüklemelerde marka kimliği, "Masal yazılıyor" bu kalemle yeniden tasarlansın.
+- Yeni `DesignSystem/Brand/MPPenWriting.swift`: `MPHandwrittenWordmark` (perdeden taşındı, renk takımı `MPWordmarkTone` .onColor/.onPaper), `MPPenLoader` ("MagicPaper" döngüde yazılır, yıldız konar, silinir), `MPPenScribble` (küçük halkalı karalama, ucunda sarı parıltı), `MPPenWrittenText` (herhangi bir metni aynı kalemle yazar; iOS 18 `TextRenderer`, iOS 17'de belirir). Yeni tokenlar: `MP.C.wordmarkPaperOnLight`, `MP.M.pen(_:)`.
+- Sistem çarkı (`ProgressView()`) kalktı: `MPButton(isLoading:)` artık karalama yazar (ödeme, giriş, davet, PDF, Kim gelsin? beklemesi); hesap eşitleme ve silme adımı satırları karalama; Yetişkinler listesi, "Arkadaşlar hazırlanıyor", hesap geri yükleme ve onay bekleme ekranları `MPPenLoader`.
+- "Masal yazılıyor": başlık kalemle yazılır (satır değişince yeniden), kâğıtta bekleyen lila satırları kalem çizer, ilk cümleyi kalem yazar (iOS 17'de eski harf harf mürekkep), kapak gelince altına "MagicPaper" imzası yazılır. Düzen, renkler, çipler, Ragi, süreler ve "dokunulacak hiçbir şey yok" kuralı aynı.
+- Açılış perdesi görünüşü ve süresi aynı (yalnızca ortak bileşeni kullanıyor).
+- Reduce Motion: kalem yürümez; yazı belirir, yükleyici yavaşça nefes alır.
+- Test: bu ortamda Xcode yok; derleme CI'da. Cihazda ve simülatörde görülmedi. Tasarım yasası betiği temiz.
+
 ### 2026-12-18 · claude/project-thread-j8yfce · Açılış perdesi hızlandı
 
 - Batuhan: "profesyonel uygulamalardaki kadar süresi olsun". Yazılış 1,3 → 0,65 sn, başlama gecikmesi 150 → 40 ms, yazı bitince bekleme 600 → 250 ms, çekiliş `MP.M.slow` → `MP.M.base`. Toplam ~2,4 → ~1,2 sn. Reduce Motion 0,9 → 0,5 sn. Tanıtımın açılış anı aynı süreyi kullanır.

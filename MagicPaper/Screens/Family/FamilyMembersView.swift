@@ -96,7 +96,8 @@ struct FamilyMembersView: View {
     private var adultsSection: some View {
         ParentSection(title: "Yetişkinler") {
             if loading && members.isEmpty {
-                ProgressView().frame(maxWidth: .infinity, minHeight: MPSize.minTouchParent).padding(MPSpacing.md)
+                MPPenLoader(width: 140, label: "Yetişkinler yükleniyor")
+                    .frame(maxWidth: .infinity, minHeight: MPSize.minTouchParent).padding(MPSpacing.md)
             }
             ForEach(Array(sortedMembers.enumerated()), id: \.element.id) { index, member in
                 if index > 0 { MPRowDivider(area: .parent) }

@@ -182,10 +182,10 @@ struct LittleCompanionStep: View {
                 .disabled(isWaiting)
                 .overlay {
                     if isWaiting {
-                        ProgressView()
-                            .controlSize(.large)
-                            .tint(MPColor.actionPrimary)
-                            .accessibilityLabel("Arkadaşlar hazırlanıyor")
+                        MPPenLoader(width: 170, label: "Arkadaşlar hazırlanıyor")
+                            .padding(MP.S.x6)
+                            .background(MP.C.introPaper, in: RoundedRectangle(cornerRadius: MP.R.card, style: .continuous))
+                            .mpShadow(MP.Sh.lifted)
                     }
                 }
             }
