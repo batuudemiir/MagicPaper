@@ -420,7 +420,7 @@ struct IntroFlowView<Welcome: View>: View {
     private func pageOpened() async {
         if opening {
             if !preview { MPSound.play(.lamp) }
-            do { try await Task.sleep(for: .milliseconds(reduceMotion ? 900 : LaunchSplashCurtain.holdMilliseconds)) } catch { return }
+            do { try await Task.sleep(for: .milliseconds(reduceMotion ? 500 : LaunchSplashCurtain.holdMilliseconds)) } catch { return }
             withAnimation(reduceMotion ? .easeInOut(duration: 0.3) : MP.M.slow) { opening = false }
             visited.insert(.lamp)
         }

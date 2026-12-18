@@ -428,6 +428,11 @@ Bu dosya, MagicPaper Kids demo canvas'ının hafızası. Kaynak koddaki CLAUDE.m
 
 ## Değişiklik günlüğü
 
+### 2026-12-18 · claude/project-thread-j8yfce · Açılış perdesi hızlandı
+
+- Batuhan: "profesyonel uygulamalardaki kadar süresi olsun". Yazılış 1,3 → 0,65 sn, başlama gecikmesi 150 → 40 ms, yazı bitince bekleme 600 → 250 ms, çekiliş `MP.M.slow` → `MP.M.base`. Toplam ~2,4 → ~1,2 sn. Reduce Motion 0,9 → 0,5 sn. Tanıtımın açılış anı aynı süreyi kullanır.
+- Test: bu ortamda Swift yok; derleme CI'da. Cihazda görülmedi.
+
 ### 2026-12-17 · claude/project-thread-j8yfce · Açılış perdesi: el yazısıyla yazılan logo
 
 - Batuhan'ın iki turu: önce "sadece gece işareti olmasın" (hilal kalktı), sonra "Ragi de kalksın, sadece MagicPaper yazısı olsun", en son alt yazı da kalktı. Lansman ekranı düz mor (`Colors/actionPrimary`), görsel yok.
