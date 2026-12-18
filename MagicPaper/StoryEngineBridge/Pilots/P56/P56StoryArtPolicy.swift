@@ -1,5 +1,6 @@
 import CryptoKit
 import Foundation
+import StoryEngine
 
 /// Separately reviewed app artwork. Immutable engine auto annotations and
 /// `artApproved` flags never authorize an asset; only these pinned rules do.
@@ -8,6 +9,10 @@ struct P56StoryArtPolicy: Decodable {
     static let payloadPin = "c06a5dfc3f586eae5d837926cab915be6b22480c20e11e02c9ea7fd5894990d6"
     // Updated with the exact resource bytes by the resource author.
     static let resourceSHA256 = "03668f145c1f32153e52cbd4aebff32fc8732ced4f1c522cab1073ccb7147115"
+
+    static let releasePackagePin = "five-friends-56-runtime-v5"
+    static let releasePayloadPin = "68152f181db04a35fe6df40104d7329391261f5629b568b2291135c3488863f0"
+    static let releaseResourceSHA256 = "27521b3139d7baf7ca65ed7378aa06aad9a936dbf7c59ecf7d03c4e90c631c19"
 
     struct Asset: Decodable {
         let assetID: String
@@ -59,11 +64,24 @@ struct P56StoryArtPolicy: Decodable {
     let books: [Book]
     let rules: [Rule]
 
-    static let bundled: Self? = {
-        guard let file = Bundle.main.url(forResource: "p56-story-art-v4", withExtension: "json"),
+    // Keep the original V4 policy for archived sources, and never fall back
+    // from a missing or invalid release policy to the older review.
+    static let bundled: Self? = bundledPolicy(resource: "p56-story-art-v4", sha256: resourceSHA256)
+    static let bundledRelease: Self? = bundledPolicy(resource: "p56-story-art-v5", sha256: releaseResourceSHA256)
+
+    static func bundled(for source: P56SourceReference) -> Self? {
+        switch (source.packageVersion, source.payloadSHA256) {
+        case (releasePackagePin, releasePayloadPin): return bundledRelease
+        case (packagePin, payloadPin): return bundled
+        default: return nil
+        }
+    }
+
+    private static func bundledPolicy(resource: String, sha256: String) -> Self? {
+        guard let file = Bundle.main.url(forResource: resource, withExtension: "json"),
               let data = try? Data(contentsOf: file) else { return nil }
-        return load(data: data, expectedSHA256: resourceSHA256)
-    }()
+        return load(data: data, expectedSHA256: sha256)
+    }
 
     static func load(data: Data, expectedSHA256: String) -> Self? {
         guard isDigest(expectedSHA256), digest(data) == expectedSHA256,
@@ -82,7 +100,8 @@ struct P56StoryArtPolicy: Decodable {
 
     var isValid: Bool {
         guard schemaVersion == 1, bindingPolicyVersion == 4,
-              packageVersion == Self.packagePin, payloadSHA256 == Self.payloadPin,
+              ((packageVersion == Self.packagePin && payloadSHA256 == Self.payloadPin)
+                || (packageVersion == Self.releasePackagePin && payloadSHA256 == Self.releasePayloadPin)),
               engineBehaviorID == "offline-p56-v1", !reviewID.isEmpty,
               !assets.isEmpty, !books.isEmpty, !rules.isEmpty,
               Set(assets.map(\.assetID)).count == assets.count,

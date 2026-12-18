@@ -441,6 +441,14 @@ Bu dosya, MagicPaper Kids demo canvas'ının hafızası. Kaynak koddaki CLAUDE.m
 
 ## Değişiklik günlüğü
 
+### 2026-12-18 · main · P56 V5 tam kapsam görsel entegrasyonu
+
+- Onaylanan kapsam hedefi: V5’e özgü SHA256 ile sabitlenmiş uygulama eşleştirme politikası, 98 görsel/321 kural; 34 ek görselden 12’si mevcut birebir dosya, 22’si eklendi. 90 kitapta her biri üç ayrı anlatı penceresi (270/270, 720 kaynak sayfası; tüm sayfalarda görsel anlamına gelmez).
+- Üretim eşleştiricisi V5 paketini doğrudan seçer; V4 ve önceki kayıtlı görseller korunur. Metin, kaynak payload, seed, motor, maksimum üç görsel kuralı ve diğer yerel işler değişmedi. V5 kayıt metadata’sı aynı politika şemasıyla açılır. 34 ek dosya yaklaşık 60 MB ham kaynak.
+- Bağımsız statik kontrol ve gerçek Swift bağlayıcı/mapper/Story modelleriyle ayrı macOS test koşucusunda 180 masal (5 ve 6 yaş), 540 eşleştirme, 98 SHA/decode/bundle çözümleme ve JSON kayıt dönüşü geçti; otomatik V4 seçimi geçti. Koşucu ilgisiz UI model tipleri için minimal stand-in kullandı. iOS XCTest’leri eklendi fakat CoreSimulator ve Xcode SourcePackages yazma izinleri nedeniyle koşulmadı; cihaz, Xcode uygulama derlemesi ve görsel okuyucu incelemesi yapılmadı.
+- Dosyalar: P56StoryArtPolicy.swift, P56StoryArtBinder.swift, Story.swift, p56-story-art-v5.json, ek .mpart dosyaları, P56StoryArtPolicyTests.swift. Güncel uzak main temel alındı; diğer yerel çalışmalar dahil edilmedi.
+
+
 ### 2026-12-18 · claude/project-thread-4sjcik · Markanın kalemi: yüklemeler ve "Masal yazılıyor"
 
 - Batuhan: açılış perdesindeki kalem yazma efekti uygulamanın ana animasyonu olsun; yüklemelerde marka kimliği, "Masal yazılıyor" bu kalemle yeniden tasarlansın.

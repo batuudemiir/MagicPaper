@@ -373,10 +373,11 @@ struct StoryPageArt: Codable, Equatable {
         }
     }
 
-    /// V4 pins have their own namespace; merely changing an old policy number
+    /// P56 policy-v4 pins retain the same asset namespace across the V4 and V5
+    /// source releases; merely changing an old policy number
     /// cannot make an unrelated saved image valid. No current policy is loaded here.
     private var hasValidV4Metadata: Bool {
-        guard catalogVersion == "five-friends-56-runtime-v4",
+        guard ["five-friends-56-runtime-v4", "five-friends-56-runtime-v5"].contains(catalogVersion ?? ""),
               styleRevision == "magicpaper-gouache-v4-1",
               sourceID?.hasPrefix("v4_") == true,
               let file = bundledFileName, file.hasPrefix("v4_"), file.hasSuffix(".mpart"),

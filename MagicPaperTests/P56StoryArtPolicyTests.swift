@@ -40,6 +40,75 @@ final class P56StoryArtPolicyTests: XCTestCase {
         return try JSONDecoder().decode(T.self, from: JSONSerialization.data(withJSONObject: json))
     }
 
+    func testReleasePolicyCoversEveryBookAndPersistsExactSource() throws {
+        let policy = try XCTUnwrap(P56StoryArtPolicy.bundledRelease)
+        XCTAssertEqual(policy.packageVersion, P56PinnedSource.packageVersion)
+        XCTAssertEqual(policy.payloadSHA256, P56PinnedSource.sha256)
+        XCTAssertEqual(policy.books.count, 90)
+        XCTAssertEqual(policy.assets.count, 98)
+        XCTAssertEqual(policy.rules.count, 321)
+        let payload = try Data(contentsOf: root.appendingPathComponent(
+            "Content/Pilots/\(P56PinnedSource.packageVersion)/payload.json"))
+        let package = try P56PackageLoader.load(payload: payload, expectedSHA256: P56PinnedSource.sha256)
+        let composer = P56StoryComposer(package: package)
+        for book in package.books {
+            for age in [5, 6] {
+                let composed = try composer.compose(.init(
+                    childID: "art-release-test", name: age == 5 ? "İrem" : "Deniz",
+                    age: age, seed: 7, mode: book.mode, companionID: book.companionID,
+                    forcedStructure: book.structureID,
+                    recentBookIDs: package.books.filter { $0.id != book.id }.map(\.id)))
+                XCTAssertEqual(composed.bookID, book.id)
+                // Exercise the production mapper and automatic policy selection.
+                let story = P56StoryMapper.story(from: composed, childProfileID: UUID(), strategy: nil)
+                XCTAssertEqual(story.pages.map(\.text), composed.pages.map(\.text), book.id)
+                XCTAssertEqual(story.origin?.contentSource?.p56Reference, composed.sourceReference)
+                let pins = story.pages.compactMap(\.art)
+                XCTAssertEqual(pins.count, 3, book.id)
+                XCTAssertEqual(Set(pins.compactMap(\.assetDigest)).count, 3, book.id)
+                XCTAssertTrue(pins.allSatisfy {
+                    $0.isBundledSpot && $0.bindingPolicyVersion == 4
+                        && $0.catalogVersion == P56PinnedSource.packageVersion
+                }, book.id)
+                for window in [0..<2, 2..<6, 6..<8] {
+                    XCTAssertEqual(story.pages[window].compactMap(\.art).count, 1, book.id)
+                }
+                let restored = try JSONDecoder().decode(MagicPaper.Story.self, from: JSONEncoder().encode(story))
+                XCTAssertEqual(restored.pages.map(\.art), story.pages.map(\.art))
+                XCTAssertTrue(restored.pages.compactMap(\.art).allSatisfy(\.isBundledSpot))
+            }
+        }
+    }
+
+    func testReleasePolicyResourcesAndExactPinRouting() throws {
+        let release = try XCTUnwrap(P56StoryArtPolicy.bundledRelease)
+        let legacy = try XCTUnwrap(P56StoryArtPolicy.bundled)
+        for asset in release.assets {
+            let file = root.appendingPathComponent("MagicPaper/StoryEngineBridge/StoryArtResources/\(asset.fileName)")
+            let bytes = try Data(contentsOf: file)
+            XCTAssertEqual(P56StoryArtPolicy.digest(bytes), asset.digest, asset.assetID)
+            XCTAssertNotNil(UIImage(data: bytes), asset.assetID)
+            XCTAssertNotNil(StorySpotAssetResolver.validatedURL(fileName: asset.fileName, digest: asset.digest))
+        }
+        let bookID = try XCTUnwrap(release.books.first?.bookID)
+        let v4 = try composed(bookID: bookID)
+        let v5 = try composed(bookID: bookID, release: true)
+        XCTAssertEqual(P56StoryArtPolicy.bundled(for: v4.sourceReference)?.packageVersion, legacy.packageVersion)
+        XCTAssertEqual(P56StoryArtPolicy.bundled(for: v5.sourceReference)?.packageVersion, release.packageVersion)
+        XCTAssertTrue(P56StoryArtBinder.bind(bare(v4), composed: v4, policy: release).pages.allSatisfy { $0.art == nil })
+        let tampered: P56ComposedStory = try changed(v5) {
+            var ref = $0["sourceReference"] as! [String: Any]
+            ref["payloadSHA256"] = String(repeating: "0", count: 64)
+            $0["sourceReference"] = ref
+        }
+        XCTAssertNil(P56StoryArtPolicy.bundled(for: tampered.sourceReference))
+        XCTAssertTrue(P56StoryArtBinder.bind(bare(tampered), composed: tampered).pages.allSatisfy { $0.art == nil })
+        var data = try Data(contentsOf: root.appendingPathComponent(
+            "MagicPaper/StoryEngineBridge/StoryArtResources/p56-story-art-v5.json"))
+        data.append(32)
+        XCTAssertNil(P56StoryArtPolicy.load(data: data, expectedSHA256: P56StoryArtPolicy.releaseResourceSHA256))
+    }
+
     func testReviewedRulesBindWithoutChangingTextOrSourceAndPersist() throws {
         let policy = try policy()
         let bookID = try XCTUnwrap(policy.rules.first?.bookID)

@@ -1,7 +1,7 @@
 import Foundation
 import StoryEngine
 
-/// Runs only while a new exact-source V4 (or its v5 release) story is mapped. Saved art is never
+/// Runs only while a new exact-source V4 or V5 story is mapped. Saved art is never
 /// selected again when reading, decoding, or using an older source archive.
 enum P56StoryArtBinder {
     private struct Candidate {
@@ -10,8 +10,12 @@ enum P56StoryArtBinder {
         let rule: P56StoryArtPolicy.Rule
     }
 
+    static func bind(_ story: Story, composed: P56ComposedStory) -> Story {
+        bind(story, composed: composed, policy: P56StoryArtPolicy.bundled(for: composed.sourceReference))
+    }
+
     static func bind(_ story: Story, composed: P56ComposedStory,
-                     policy: P56StoryArtPolicy? = .bundled) -> Story {
+                     policy: P56StoryArtPolicy?) -> Story {
         guard let policy, policy.isValid, let book = policy.books.first(where: { $0.bookID == composed.bookID }),
               validSource(composed, policy: policy, book: book),
               validStored(story, composed: composed) else { return story }
@@ -29,9 +33,11 @@ enum P56StoryArtBinder {
 
     private static func validSource(_ composed: P56ComposedStory, policy: P56StoryArtPolicy,
                                     book: P56StoryArtPolicy.Book) -> Bool {
-        // The v5 release pin carries the v4 books byte for byte, so the art
-        // reviewed for v4 binds to it; page traces are still checked below.
-        let source = P56PinnedSource.contentBase(of: composed.sourceReference)
+        // V5 uses its own exact reviewed source. Explicit V4 policies retain
+        // the historical compatibility path for unchanged release books.
+        let source = policy.packageVersion == P56StoryArtPolicy.packagePin
+            ? P56PinnedSource.contentBase(of: composed.sourceReference)
+            : composed.sourceReference
         guard source.schemaVersion == 1, source.packageVersion == policy.packageVersion,
               source.payloadSHA256 == policy.payloadSHA256, source.engineBehaviorID == policy.engineBehaviorID,
               [5, 6].contains(composed.age), composed.companion.id == book.companionID,
@@ -108,6 +114,6 @@ enum P56StoryArtBinder {
             styleRevision: asset.styleRevision, bundledFileName: asset.fileName,
             subjectID: asset.subjectID, subjectState: asset.subjectState,
             variantIDs: [trace.templateID], authoredSourceFingerprint: proof,
-            bindingPolicyVersion: 4, catalogVersion: policy.packageVersion)
+            bindingPolicyVersion: policy.bindingPolicyVersion, catalogVersion: policy.packageVersion)
     }
 }
