@@ -27,3 +27,14 @@ MagicPaper için 5 Aralık 2026'da yeniden yazıldı. Her masalın JSON künyesi
 | Ayakkabıcı ile Cüceler, Bremen Mızıkacıları | [Grimm 2591](https://www.gutenberg.org/ebooks/2591) | `1d8c52c6` ve 12 Kasım değişiklik günlüğü yeniden yazıldığını kaydediyor. |
 | Çirkin Ördek Yavrusu | [Andersen 27200](https://www.gutenberg.org/ebooks/27200) | `1d8c52c6` ve 12 Kasım değişiklik günlüğü yeniden yazıldığını kaydediyor. |
 | Zümrüdüanka | [Eski Billur Köşk külliyatı ve Menzel 1923 kaydı](https://dergipark.org.tr/tr/download/article-file/512219) | `1d8c52c6` ve 12 Kasım değişiklik günlüğü yeniden yazıldığını kaydediyor. Fiilen kullanılan varyant belgelenmemiş. |
+
+## Yayından çekilenler (18 Aralık 2026)
+
+Telif ön incelemesinden sonra Batuhan'ın isteğiyle kataloğa alınmıyor. Kaynak dosyaları duruyor, liste `withheld.json`'da. Geri açmak için kaynağı belgeleyip satırı silin ve `build_classics_catalog.py`'yi çalıştırın. Ön inceleme: [Masallar telif analizi](https://claude.ai/artifact/Xu32EZDKQc77EWZjXWKNJm) (hukuki tavsiye değildir).
+
+| Masal | Neden |
+|---|---|
+| Billur Köşk, Zümrüdüanka | Kullanılan nüsha kayıtlı değil. Korunan modern derlemelere (Eflatun Cem Güney, ö. 1981) benzeme riski. |
+| Keloğlan serisi (6 bölüm) | Nüsha kayıtlı değil. Korunan derlemeler (Güney, Boratav) ve olası marka tescili. |
+| Dede Korkut, Bamsı Beyrek serisi (4 bölüm) | Nüsha kayıtlı değil. Günümüz Türkçesi aktarımları (Gökyay, Ergin) korunuyor. |
+| Kadife Tavşan | TR, AB ve ABD'de serbest. Ölüm sonrası 100 yıl koruyan ülkeler (Meksika) için avukat görüşü bekleniyor. |

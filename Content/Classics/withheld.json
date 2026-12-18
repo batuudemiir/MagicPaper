@@ -1,0 +1,10 @@
+{
+  "_comment": "Yayından çekilen masallar ve seriler (18 Aralık 2026, Batuhan'ın isteği; telif ön incelemesi: https://claude.ai/artifact/Xu32EZDKQc77EWZjXWKNJm). Kaynak dosyaları silinmedi; derleyici (build_classics_catalog.py) bunları kataloğa almaz. Geri açmak için satırı silip derleyiciyi çalıştırın. Bir seri slug'ı bütün bölümlerini çeker.",
+  "withheld": {
+    "billur-kosk": "Hangi nüshadan yazıldığı kayıtlı değil; Eflatun Cem Güney'in korunan Billur Köşk Masalları sürümüne benzeme riski.",
+    "zumruduanka": "Kullanılan varyant kayıtlı değil; korunan modern Billur Köşk derlemelerine benzeme riski.",
+    "keloglan": "Seri: nüsha kayıtlı değil; korunan modern derlemeler (Güney, Boratav) ve olası Keloğlan marka tescili.",
+    "dede-korkut-bamsi-beyrek": "Seri: nüsha kayıtlı değil; korunan günümüz Türkçesi aktarımları (Gökyay, Ergin).",
+    "kadife-tavsan": "Margery Williams (ö. 1944): TR/AB/ABD'de serbest, ama ölüm sonrası 100 yıl koruyan ülkelerde (Meksika) hâlâ korunuyor olabilir; avukat görüşüne kadar."
+  }
+}
