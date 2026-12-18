@@ -17,21 +17,34 @@ struct PreparationPalette: Equatable {
     /// Çıkartma simgelerinin rengi.
     let accent: Color
     let sparkle: Color
+    /// Markanın kaleminin ucu (`MPPenWrittenText`): başlığı yazan parıltı.
+    let pen: Color
+    /// Kapak gelince altına yazılan "MagicPaper" imzasının renkleri.
+    let wordmark: MPWordmarkTone
 
     static func of(_ facts: PreparationFacts?) -> PreparationPalette {
         if facts?.isBedtime == true || facts?.mode == .bedtime { return night }
         switch facts?.mode {
         case .adventure: return PreparationPalette(background: MP.C.introYellow, ink: MP.C.introInk,
-                                                   accent: MP.C.introPurple, sparkle: MP.C.introPaper)
+                                                   accent: MP.C.introPurple, sparkle: MP.C.introPaper,
+                                                   pen: MP.C.introPurple, wordmark: onLight)
         case .learning: return PreparationPalette(background: MP.C.introLilac, ink: MP.C.introInk,
-                                                  accent: MP.C.introPurple, sparkle: MP.C.introPaper)
+                                                  accent: MP.C.introPurple, sparkle: MP.C.introPaper,
+                                                  pen: MP.C.introPurple, wordmark: onLight)
         default: return PreparationPalette(background: MP.C.introPurple, ink: MP.C.introPaper,
-                                           accent: MP.C.introPurple, sparkle: MP.C.introStar)
+                                           accent: MP.C.introPurple, sparkle: MP.C.introStar,
+                                           pen: MP.C.introStar, wordmark: .onColor)
         }
     }
 
     private static let night = PreparationPalette(background: MP.C.introNight, ink: MP.C.introPaper,
-                                                  accent: MP.C.introNight, sparkle: MP.C.introStar)
+                                                  accent: MP.C.introNight, sparkle: MP.C.introStar,
+                                                  pen: MP.C.introStar, wordmark: .onColor)
+
+    /// Sarı ve lila zeminde logo: "Magic" mor, "Paper" mürekkep, yıldız beyaz
+    /// (sarı yıldız sarı zeminde kaybolur).
+    private static let onLight = MPWordmarkTone(magic: MP.C.introPurple, paper: MP.C.introInk,
+                                                star: MP.C.introPaper)
 }
 
 // MARK: - Hareket
@@ -167,7 +180,7 @@ struct PreparationPaper: View {
 
             ZStack(alignment: .topLeading) {
                 if isWriting, let sentence {
-                    InkLine(text: sentence, duration: inkDuration, animated: !reduceMotion)
+                    writtenSentence(sentence)
                         .transition(.opacity)
                 } else {
                     sentenceText(sentence ?? Self.placeholder)
@@ -185,6 +198,28 @@ struct PreparationPaper: View {
         .animation(MP.M.gated(MP.M.base), value: isWriting)
     }
 
+    /// İlk cümle markanın kalemiyle yazılır: harfler soldan sağa belirir, ucunda
+    /// sarı parıltı yürür (18 Aralık 2026, Batuhan: açılış perdesinin kalemi
+    /// uygulamanın ana animasyonu). iOS 17'de eski harf harf mürekkep.
+    @ViewBuilder
+    private func writtenSentence(_ sentence: String) -> some View {
+        if #available(iOS 18.0, *) {
+            MPPenWrittenText(
+                text: Text(sentence)
+                    .font(MP.F.read(MP.ReadSize.normal.points))
+                    .tracking(ReaderText.noLigatures)
+                    .foregroundColor(MP.C.introInk),
+                duration: inkDuration,
+                tip: MP.C.introStar,
+                tipSize: MP.S.x4
+            )
+            .lineSpacing(MP.ReadSize.normal.lineSpacing)
+            .fixedSize(horizontal: false, vertical: true)
+        } else {
+            InkLine(text: sentence, duration: inkDuration, animated: !reduceMotion)
+        }
+    }
+
     private func sentenceText(_ text: String) -> some View {
         Text(text)
             .font(MP.F.read(MP.ReadSize.normal.points))
@@ -194,29 +229,70 @@ struct PreparationPaper: View {
     }
 }
 
-/// Yazılmayı bekleyen satırlar: soluk, yuvarlak çubuklar, yavaşça nefes alır.
+/// Yazılmayı bekleyen satırlar: markanın kalemi soluk lila satırları
+/// yazar, siler, yeniden yazar; masal gelene kadar. Hareketi Azalt'ta
+/// satırlar durur ve yavaşça nefes alır.
 private struct PendingLines: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    @State private var breathe = false
+    @State private var written: CGFloat = 0
+    @State private var faded = false
 
-    private static let widths: [CGFloat] = [1, 0.84, 0.56]
+    /// Satırları bir kez yazma süresi (sn).
+    private static let writing: Double = 1.8
 
     var body: some View {
-        GeometryReader { geo in
-            VStack(alignment: .leading, spacing: MP.S.x4) {
-                ForEach(Array(Self.widths.enumerated()), id: \.offset) { _, width in
-                    Capsule()
-                        .fill(MP.C.introLilac)
-                        .frame(width: geo.size.width * width, height: MP.S.x3)
-                }
+        ZStack {
+            PendingLinePath()
+                .trim(from: 0, to: written)
+                .stroke(MP.C.introLilac, style: StrokeStyle(lineWidth: MP.S.x3, lineCap: .round))
+            if !reduceMotion {
+                MPPenTip(trail: PendingLinePath(), progress: written, size: MP.S.x4)
+                    .fill(MP.C.introStar)
+                    .opacity(written > 0 && written < 1 ? 1 : 0)
             }
-            .padding(.top, MP.S.x2)
         }
-        .opacity(breathe ? 0.5 : 1)
-        .onAppear {
-            guard !reduceMotion else { return }
-            withAnimation(MP.M.idle) { breathe = true }
+        .opacity(faded ? 0.5 : 1)
+        .task(id: reduceMotion) { await loop() }
+    }
+
+    private func loop() async {
+        if reduceMotion {
+            written = 1
+            withAnimation(MP.M.idle) { faded = true }
+            return
         }
+        while !Task.isCancelled {
+            var reset = Transaction()
+            reset.disablesAnimations = true
+            withTransaction(reset) {
+                written = 0
+                faded = false
+            }
+            do {
+                try await Task.sleep(for: .milliseconds(80))
+                withAnimation(.linear(duration: Self.writing)) { written = 1 }
+                try await Task.sleep(for: .milliseconds(Int(Self.writing * 1000) + 400))
+                withAnimation(MP.M.base) { faded = true }
+                try await Task.sleep(for: .milliseconds(300))
+            } catch { return }
+        }
+    }
+}
+
+/// Üç satırın orta çizgileri, soldan sağa ve yukarıdan aşağıya.
+private struct PendingLinePath: Shape {
+    private static let widths: [CGFloat] = [1, 0.84, 0.56]
+
+    func path(in rect: CGRect) -> Path {
+        let inset = MP.S.x3 / 2
+        let gap = MP.S.x4 + MP.S.x3
+        var path = Path()
+        for (i, width) in Self.widths.enumerated() {
+            let y = rect.minY + MP.S.x2 + inset + CGFloat(i) * gap
+            path.move(to: CGPoint(x: rect.minX + inset, y: y))
+            path.addLine(to: CGPoint(x: rect.minX + max(rect.width * width - inset, inset + 1), y: y))
+        }
+        return path
     }
 }
 

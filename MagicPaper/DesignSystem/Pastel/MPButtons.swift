@@ -32,7 +32,8 @@ struct MPButton: View {
         Button(action: action) {
             HStack(spacing: MPSpacing.sm) {
                 if isLoading {
-                    ProgressView().tint(foreground)
+                    // Markanın kalemi: düğme beklerken küçük bir karalama yazar.
+                    MPPenScribble(color: foreground, width: 32)
                 } else {
                     if let brandImage {
                         Image(brandImage)

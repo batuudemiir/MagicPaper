@@ -16,6 +16,11 @@ import SwiftUI
 /// görünür ve masal kendiliğinden açılır. VoiceOver açıkken kapak biraz daha
 /// uzun kalır. Reduce Motion açıkken adımlar aynı sırayla, hareket yerine
 /// çapraz geçişle gelir.
+///
+/// Markanın kalemi (18 Aralık 2026, Batuhan): açılış perdesinde "MagicPaper"
+/// yazan kalem bu ekranda da yazar (`MPPenWriting`). Başlık kalemle yazılır,
+/// kâğıttaki bekleyen satırları kalem çizer, ilk cümleyi kalem yazar, kapak
+/// gelince altına "MagicPaper" imzası yazılır.
 struct StoryPreparationView: View {
 
     let childName: String
@@ -148,15 +153,22 @@ struct StoryPreparationView: View {
     private func content(compact: Bool, width: CGFloat) -> some View {
         VStack(alignment: .leading, spacing: compact ? MP.S.x5 : MP.S.x7) {
             VStack(alignment: .leading, spacing: MP.S.x3) {
-                Text(LocalizedStringKey(headline))
-                    .font(MP.F.introDisplay(compact))
-                    .tracking(MP.tightTracking(54) * 2)
-                    .dynamicTypeSize(...DynamicTypeSize.accessibility1)
-                    .foregroundStyle(palette.ink)
-                    .fixedSize(horizontal: false, vertical: true)
-                    .accessibilityAddTraits(.isHeader)
-                    .id(headline)
-                    .preparationRise(reduceMotion: reduceMotion)
+                // Başlığı markanın kalemi yazar: açılış perdesindeki kalem
+                // (18 Aralık 2026, Batuhan). Satır değişince yeniden yazar.
+                MPPenWrittenText(
+                    text: Text(LocalizedStringKey(headline))
+                        .font(MP.F.introDisplay(compact))
+                        .tracking(MP.tightTracking(54) * 2)
+                        .foregroundColor(palette.ink),
+                    duration: Self.headlineWriting,
+                    tip: palette.pen,
+                    tipSize: compact ? MP.S.x5 : MP.S.x6
+                )
+                .dynamicTypeSize(...DynamicTypeSize.accessibility1)
+                .fixedSize(horizontal: false, vertical: true)
+                .accessibilityAddTraits(.isHeader)
+                .id(headline)
+                .transition(.asymmetric(insertion: .identity, removal: .opacity))
 
                 Text(LocalizedStringKey(statusLine))
                     .font(MP.F.bodyLG(.semibold))
@@ -212,6 +224,8 @@ struct StoryPreparationView: View {
     }
 
     private static let tilts: [Double] = [-4, 3, -2, 5, -3]
+    /// Başlığın kalemle yazılma süresi (sn).
+    private static let headlineWriting: Double = 0.8
 
     private struct Chip {
         let symbol: String
@@ -251,6 +265,13 @@ struct StoryPreparationView: View {
             .frame(maxWidth: .infinity)
             .accessibilityElement(children: .ignore)
             .accessibilityLabel("Masalın kapağı: \(story.title)")
+            .overlay(alignment: .bottom) {
+                // Yayınevinin imzası: kapak gelince altına kalemle "MagicPaper"
+                // yazılır, yıldız konar. Açılış perdesinin aynı kalemi.
+                PreparationImprint(tone: palette.wordmark, width: min(coverWidth * 0.62, 160))
+                    .alignmentGuide(.bottom) { $0[.top] - MP.S.x5 }
+            }
+            .padding(.bottom, MP.S.x10)
     }
 
     // MARK: - Ragi
@@ -289,6 +310,39 @@ struct StoryPreparationView: View {
             if hold > 0 { try? await Task.sleep(for: .seconds(hold)) }
         }
         if !Task.isCancelled { index = max(steps.count - 1, 0) }
+    }
+}
+
+/// Kapağın altındaki "MagicPaper" imzası: kapak yerine oturunca bir kez yazılır.
+/// Hareketi Azalt'ta yalnızca belirir.
+private struct PreparationImprint: View {
+    let tone: MPWordmarkTone
+    let width: CGFloat
+
+    /// Kapak yaylanırken bekler, sonra yazar (sn); toplam kapak süresinin içinde.
+    private static let delay: Double = 0.3
+    private static let writing: Double = 0.65
+
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @State private var written: CGFloat = 0
+    @State private var dotted = false
+
+    var body: some View {
+        MPHandwrittenWordmark(progress: written, dotted: dotted, reduceMotion: reduceMotion, tone: tone)
+            .frame(width: width, height: width * WordmarkPaths.aspect)
+            .accessibilityHidden(true)
+            .task {
+                if reduceMotion {
+                    withAnimation(MP.M.base) { written = 1; dotted = true }
+                    return
+                }
+                do {
+                    try await Task.sleep(for: .seconds(Self.delay))
+                    withAnimation(MP.M.pen(Self.writing)) { written = 1 }
+                    try await Task.sleep(for: .seconds(Self.writing - 0.08))
+                    dotted = true
+                } catch { return }
+            }
     }
 }
 

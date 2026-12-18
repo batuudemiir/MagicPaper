@@ -12,7 +12,7 @@ struct AccountStatusRows: View {
                 MPListRow(systemImage: "person", tone: .lav,
                           title: AccountCopy.signedIn(with: signedIn.provider), subtitle: syncLine) {
                     if account.sync.status == .syncing {
-                        ProgressView().tint(MPColor.actionPrimary).accessibilityHidden(true)
+                        MPPenScribble(width: 28)
                     }
                 }
             }
@@ -181,7 +181,7 @@ struct AccountDeletionSheet: View {
 
                     if let step {
                         HStack(spacing: MPSpacing.sm) {
-                            ProgressView().tint(MPColor.actionPrimary).accessibilityHidden(true)
+                            MPPenScribble(width: 28)
                             Text(LocalizedStringKey(AccountCopy.deletionStep(step))).mpText(.supporting).foregroundStyle(MPColor.textPrimary)
                         }
                         .accessibilityElement(children: .combine)

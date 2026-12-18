@@ -329,6 +329,9 @@ enum MP {
         /// Ay ve yıldız çıkartmaları.
         static let introMoon   = Palette.hardal200
         static let introStar   = Palette.hardal300
+        /// Markanın kalemi kâğıt zeminde yazarken logodaki "Paper"ın rengi
+        /// (`MPWordmarkTone.onPaper`): sarı beyazda kaybolur, koyu hardal okunur.
+        static let wordmarkPaperOnLight = Palette.hardal500
 
         /// Avatar madalyonunun renk kümesi.
         ///
@@ -764,6 +767,11 @@ enum MP {
         /// Masal atölyesi: bir cümlenin mürekkeple yazılma süresi, saniye
         /// (karar 16 Ekim 2026). Harf harf ilerler; bir eğri değil, bir tempo.
         static let inkDuration: Double = 2.8
+        /// Markanın kalemi (`MPPenWriting`): yavaş başlar, harflerde hızlanır,
+        /// son harfte yumuşakça durur. Açılış perdesi ve yükleme yazısı.
+        static func pen(_ duration: Double) -> Animation {
+            .timingCurve(0.42, 0.05, 0.5, 0.97, duration: duration)
+        }
 
         /// Ragi'nin temposu, saniye (`RagiMotion`). Ağır: Ragi kıpır kıpır değil, sakin.
         enum RagiBeat {
