@@ -15,7 +15,7 @@ import SwiftUI
 /// Reduce Motion: yazı tek çapraz geçişle belirir; kalem yok.
 struct LaunchSplashView: View {
     /// Yazının yazılma süresi (sn).
-    static let writing: Double = 1.3
+    static let writing: Double = 0.65
 
     let reduceMotion: Bool
 
@@ -55,9 +55,9 @@ struct LaunchSplashView: View {
             }
             return
         }
-        do { try await Task.sleep(for: .milliseconds(150)) } catch { return }
+        do { try await Task.sleep(for: .milliseconds(40)) } catch { return }
         withAnimation(.timingCurve(0.42, 0.05, 0.5, 0.97, duration: Self.writing)) { written = 1 }
-        do { try await Task.sleep(for: .milliseconds(Int(Self.writing * 1000) - 120)) } catch { return }
+        do { try await Task.sleep(for: .milliseconds(Int(Self.writing * 1000) - 80)) } catch { return }
         dotted = true
     }
 }
@@ -164,8 +164,9 @@ private struct PenTip: Shape {
 /// Uygulamanın üstünde açılış perdesi: perde oynar, sonra hafifçe büyüyerek
 /// çekilir ve altında hazır bekleyen ekran görünür. Her soğuk açılışta bir kez.
 struct LaunchSplashCurtain: ViewModifier {
-    /// Yazı biter, yıldız konar, bir an durur; sonra perde çekilir.
-    static let holdMilliseconds = Int(LaunchSplashView.writing * 1000) + 600
+    /// Yazı biter, yıldız konar, bir an durur; sonra perde çekilir. Toplam ~1,2 sn
+    /// (18 Aralık 2026, Batuhan: "profesyonel uygulamalardaki kadar").
+    static let holdMilliseconds = Int(LaunchSplashView.writing * 1000) + 250
 
     let enabled: Bool
     @State private var visible: Bool
@@ -189,9 +190,9 @@ struct LaunchSplashCurtain: ViewModifier {
     }
 
     private func hold() async {
-        do { try await Task.sleep(for: .milliseconds(reduceMotion ? 900 : Self.holdMilliseconds)) } catch { return }
-        withAnimation(reduceMotion ? .easeInOut(duration: 0.25) : MP.M.slow) { leaving = true }
-        do { try await Task.sleep(for: .milliseconds(450)) } catch { return }
+        do { try await Task.sleep(for: .milliseconds(reduceMotion ? 500 : Self.holdMilliseconds)) } catch { return }
+        withAnimation(reduceMotion ? .easeInOut(duration: 0.2) : MP.M.base) { leaving = true }
+        do { try await Task.sleep(for: .milliseconds(280)) } catch { return }
         visible = false
     }
 }
