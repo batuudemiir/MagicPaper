@@ -1,0 +1,617 @@
+{
+  "work_id": "w_lost_laugh_preen",
+  "analysis_version": "1",
+  "edition_id": "e_bookdash_the_lost_laugh",
+  "page_boundary_source": "publisher_layout",
+  "text_stored": true,
+  "pages": [
+    {
+      "page": 1,
+      "spread": false,
+      "text": "Spotty the Hyena is very sad.\nHe has lost his laugh.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 11,
+        "sentences": 2,
+        "mean_sentence_words": 5.5,
+        "longest_sentence": 6,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "PROBLEM",
+      "emotion": "sadness",
+      "emotion_intensity": 3,
+      "characters": [
+        "spotty"
+      ],
+      "location": "in tall leafy plants",
+      "action": "Spotty stands still, glum, among the leaves",
+      "change": "Spotty is introduced as sad because he has lost his laugh",
+      "question_created": "Where has his laugh gone?",
+      "page_turn_mechanism": [
+        "question"
+      ],
+      "page_turn_strength": 4,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "cut-paper style; a grey-green hyena with a downturned mouth among stylised leaves"
+        ],
+        "only_in_image": "His droopy, worried face; the words name the sadness, the picture shows how flat he is.",
+        "functions": [
+          "expression"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 2,
+      "spread": false,
+      "text": "“Please help me find\nmy laugh, Giraffe.”\n“I can’t hear\na laugh\nup here.”",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 14,
+        "sentences": 2,
+        "mean_sentence_words": 7,
+        "longest_sentence": 7,
+        "dialogue_ratio": 1.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "FIRST_ATTEMPT",
+      "emotion": "sadness",
+      "emotion_intensity": 3,
+      "characters": [
+        "spotty",
+        "giraffe"
+      ],
+      "location": "under a tall tree",
+      "action": "Spotty asks Giraffe for help; Giraffe, out of sight above, cannot hear a laugh up there",
+      "change": "First failed try: asking high up brings nothing",
+      "question_created": "Who will he ask next?",
+      "page_turn_mechanism": [
+        "pattern_continuation",
+        "humor"
+      ],
+      "page_turn_strength": 4,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "only the giraffe's spotted neck is shown, running up off the page; the answer is printed on the neck"
+        ],
+        "only_in_image": "That Giraffe is so tall only her neck fits, and her answer is written on it.",
+        "functions": [
+          "joke",
+          "scale"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [
+        "absurdity",
+        "wordplay"
+      ],
+      "repetition": [
+        "phrase",
+        "predictable_pattern"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 3,
+      "spread": false,
+      "text": "“Please help me find\nmy laugh, Hippo.”\n“I can’t hear\na laugh\ndown here.”",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 14,
+        "sentences": 2,
+        "mean_sentence_words": 7,
+        "longest_sentence": 7,
+        "dialogue_ratio": 1.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "ESCALATION",
+      "emotion": "frustration",
+      "emotion_intensity": 3,
+      "characters": [
+        "spotty",
+        "hippo"
+      ],
+      "location": "under water in a river",
+      "action": "Spotty asks Hippo; Hippo, under water, cannot hear a laugh down there",
+      "change": "Second failed try: asking low down brings nothing",
+      "question_created": "Will anyone be able to help?",
+      "page_turn_mechanism": [
+        "pattern_continuation",
+        "humor"
+      ],
+      "page_turn_strength": 4,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "a hippo silhouette floating above, bubbles all around; the answer drifts down the page like bubbles"
+        ],
+        "only_in_image": "Hippo is under water, which is why the reply is about down here; the stepped text sinks like the hippo.",
+        "functions": [
+          "joke",
+          "environment"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [
+        "wordplay",
+        "animal_behavior"
+      ],
+      "repetition": [
+        "phrase",
+        "predictable_pattern"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 4,
+      "spread": false,
+      "text": "“Please help me find\nmy laugh, Warthog.”\n“I can’t hear a\nlaugh in here.”",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 14,
+        "sentences": 2,
+        "mean_sentence_words": 7,
+        "longest_sentence": 7,
+        "dialogue_ratio": 1.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "ESCALATION",
+      "emotion": "frustration",
+      "emotion_intensity": 3,
+      "characters": [
+        "spotty",
+        "warthog"
+      ],
+      "location": "by a warthog burrow",
+      "action": "Spotty asks Warthog, who is head-first in a burrow and cannot hear a laugh in there",
+      "change": "Third failed try: asking inside brings nothing; up, down and in have all failed",
+      "question_created": "Is the laugh anywhere at all?",
+      "page_turn_mechanism": [
+        "pattern_continuation",
+        "humor"
+      ],
+      "page_turn_strength": 4,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "only Warthog's round rump and upright tail stick out of the burrow"
+        ],
+        "only_in_image": "Warthog is head-down in his hole, so only his back end answers: a joke only the picture tells.",
+        "functions": [
+          "joke"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [
+        "animal_behavior",
+        "physical"
+      ],
+      "repetition": [
+        "phrase",
+        "predictable_pattern"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 5,
+      "spread": false,
+      "text": "“Please help me find\nmy laugh, Monkey.”\n\n“How did you lose it?”",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 12,
+        "sentences": 2,
+        "mean_sentence_words": 6,
+        "longest_sentence": 7,
+        "dialogue_ratio": 1.0,
+        "questions": 1,
+        "exclamations": 0,
+        "direct_address": 1,
+        "sound_words": 0
+      },
+      "beat": "TURN",
+      "emotion": "curiosity",
+      "emotion_intensity": 3,
+      "characters": [
+        "spotty",
+        "monkey"
+      ],
+      "location": "below a tree with a hanging monkey",
+      "action": "Spotty asks Monkey; instead of looking, Monkey asks how he lost it",
+      "change": "Fourth ask breaks the pattern: Monkey asks about the cause, not the place",
+      "question_created": "How did he lose it?",
+      "page_turn_mechanism": [
+        "question"
+      ],
+      "page_turn_strength": 5,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "Monkey hangs upside down by her tail, looking at Spotty"
+        ],
+        "only_in_image": "",
+        "functions": [
+          "expression"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [
+        "animal_behavior"
+      ],
+      "repetition": [
+        "phrase"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 6,
+      "spread": false,
+      "text": "“When I laugh, you can see my\nbig teeth. That makes everyone\nfrightened,” said Spotty.\n\n“Then I got sad and my laugh\njust disappeared.”",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 24,
+        "sentences": 3,
+        "mean_sentence_words": 8,
+        "longest_sentence": 9,
+        "dialogue_ratio": 0.917,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 1,
+        "sound_words": 0
+      },
+      "beat": "TURN",
+      "emotion": "sadness",
+      "emotion_intensity": 4,
+      "characters": [
+        "spotty",
+        "monkey"
+      ],
+      "location": "on grass under leaves",
+      "action": "Spotty explains that his big teeth frighten everyone when he laughs, so he got sad and the laugh vanished",
+      "change": "The real reason is revealed: shame about his teeth",
+      "question_created": "Can his laugh come back if he is afraid of frightening others?",
+      "page_turn_mechanism": [
+        "emotional_curiosity"
+      ],
+      "page_turn_strength": 4,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "Spotty hides his mouth behind a paw; Monkey scratches her head"
+        ],
+        "only_in_image": "He covers his mouth with his paw: the shame is shown in his body.",
+        "functions": [
+          "expression",
+          "extends_text"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 7,
+      "spread": false,
+      "text": "“I can’t find it\nanywhere!”\n“But you were looking\nin the wrong place.”",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 13,
+        "sentences": 2,
+        "mean_sentence_words": 6.5,
+        "longest_sentence": 8,
+        "dialogue_ratio": 1.0,
+        "questions": 0,
+        "exclamations": 1,
+        "direct_address": 1,
+        "sound_words": 0
+      },
+      "beat": "TURN",
+      "emotion": "frustration",
+      "emotion_intensity": 4,
+      "characters": [
+        "spotty",
+        "monkey"
+      ],
+      "location": "under the leaves",
+      "action": "Spotty cries that he cannot find it anywhere; Monkey answers that he was looking in the wrong place",
+      "change": "Insight: the search has been in the wrong kind of place",
+      "question_created": "Where is the right place?",
+      "page_turn_mechanism": [
+        "question",
+        "anticipation"
+      ],
+      "page_turn_strength": 5,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "Spotty glum at the bottom left; Monkey grins knowingly from the branches"
+        ],
+        "only_in_image": "Monkey's knowing grin promises she has an idea.",
+        "functions": [
+          "expression"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 8,
+      "spread": false,
+      "text": "Monkey\njumped\nout of the tree\nand picked up\na feather.\nThen she began to tickle\nSpotty all over.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 19,
+        "sentences": 2,
+        "mean_sentence_words": 9.5,
+        "longest_sentence": 11,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "CLIMAX",
+      "emotion": "anticipation",
+      "emotion_intensity": 3,
+      "characters": [
+        "monkey",
+        "spotty"
+      ],
+      "location": "close-up on Spotty's back",
+      "action": "Monkey jumps down, picks up a feather and tickles Spotty all over",
+      "change": "Monkey acts: she tries to make him happy instead of searching",
+      "question_created": "Will the tickle bring the laugh out?",
+      "page_turn_mechanism": [
+        "anticipation",
+        "humor"
+      ],
+      "page_turn_strength": 4,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "a huge spotted feather sweeps across Spotty's bristly back"
+        ],
+        "only_in_image": "The feather is giant next to his back, making the tickle feel big and funny.",
+        "functions": [
+          "scale",
+          "joke"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [
+        "physical"
+      ],
+      "repetition": [],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 9,
+      "spread": false,
+      "text": "Slowly Spotty started\nsmiling, and then he let out\na big, loud laugh.\n\nHe laughed and laughed\nuntil he was rolling around\non the ground.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 25,
+        "sentences": 2,
+        "mean_sentence_words": 12.5,
+        "longest_sentence": 13,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "SOLUTION",
+      "emotion": "joy",
+      "emotion_intensity": 5,
+      "characters": [
+        "spotty"
+      ],
+      "location": "no setting; HA letters fill the page",
+      "action": "Spotty smiles, then laughs loud and long, rolling on the ground",
+      "change": "The laugh is found: it comes out of Spotty himself",
+      "question_created": "Will the others be frightened by his teeth?",
+      "page_turn_mechanism": [
+        "humor",
+        "transformation"
+      ],
+      "page_turn_strength": 3,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "his mouth wide open, teeth showing; coloured cut-out HA letters fly all round"
+        ],
+        "only_in_image": "His teeth show fully as he laughs, the very thing he feared.",
+        "functions": [
+          "energetic_page",
+          "reveal",
+          "extends_text"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [
+        "exaggeration"
+      ],
+      "repetition": [],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 10,
+      "spread": false,
+      "text": "All the other animals\nstarted laughing too.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 7,
+        "sentences": 1,
+        "mean_sentence_words": 7,
+        "longest_sentence": 7,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "EMOTIONAL_PAYOFF",
+      "emotion": "joy",
+      "emotion_intensity": 5,
+      "characters": [
+        "other_animals"
+      ],
+      "location": "page filled with HA letters",
+      "action": "All the other animals start laughing too",
+      "change": "The laugh spreads: the feared outcome (everyone frightened) does not happen",
+      "question_created": "How did Monkey find it?",
+      "page_turn_mechanism": [
+        "question"
+      ],
+      "page_turn_strength": 3,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "the whole spread is covered in HA letters of many sizes and colours"
+        ],
+        "only_in_image": "The letters carry the sound; no animal is drawn, the laughter fills the page.",
+        "functions": [
+          "energetic_page",
+          "repeats_text"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [
+        "exaggeration"
+      ],
+      "repetition": [],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 11,
+      "spread": false,
+      "text": "“Where did you find his laugh?”\nthey asked.\n“His laugh was inside him all the\ntime. I just made him happy and\nout it came.”",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 25,
+        "sentences": 3,
+        "mean_sentence_words": 8.33,
+        "longest_sentence": 9,
+        "dialogue_ratio": 0.92,
+        "questions": 1,
+        "exclamations": 0,
+        "direct_address": 1,
+        "sound_words": 0
+      },
+      "beat": "EMOTIONAL_PAYOFF",
+      "emotion": "wonder",
+      "emotion_intensity": 4,
+      "characters": [
+        "other_animals",
+        "monkey",
+        "spotty"
+      ],
+      "location": "diagram-like page: a hyena silhouette",
+      "action": "The animals ask where the laugh was found; Monkey says it was inside him all along and happiness let it out",
+      "change": "The meaning is said aloud: the lost thing was inside",
+      "question_created": "Will he lose it again?",
+      "page_turn_mechanism": [
+        "new_information"
+      ],
+      "page_turn_strength": 3,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "a dark hyena silhouette with HA letters in its belly and head, arrows to its mouth, and a big speech bubble of HAs"
+        ],
+        "only_in_image": "A cut-away picture shows the laugh stored in his belly travelling to his mouth: the idea of 'inside him' made concrete.",
+        "functions": [
+          "extends_text",
+          "reveal"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [
+        "callback"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 12,
+      "spread": false,
+      "text": "They all laughed and\nlaughed so that their\nteeth showed too.\n“I’ll never lose\nmy laugh again,”\nsaid Spotty the\nhappy Hyena.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 22,
+        "sentences": 2,
+        "mean_sentence_words": 11,
+        "longest_sentence": 11,
+        "dialogue_ratio": 0.273,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "ENDING",
+      "emotion": "belonging",
+      "emotion_intensity": 4,
+      "characters": [
+        "spotty",
+        "other_animals"
+      ],
+      "location": "page with HA letters",
+      "action": "They all laugh with their teeth showing; Spotty, now happy, says he will never lose his laugh again",
+      "change": "Everyone shows teeth together; Spotty's fear is gone",
+      "question_created": "",
+      "page_turn_mechanism": [
+        "none"
+      ],
+      "page_turn_strength": 1,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "HA letters at the edges; Spotty's promise in large tilted type"
+        ],
+        "only_in_image": "",
+        "functions": [
+          "repeats_text"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [
+        "callback"
+      ],
+      "label": "OBSERVED"
+    }
+  ]
+}

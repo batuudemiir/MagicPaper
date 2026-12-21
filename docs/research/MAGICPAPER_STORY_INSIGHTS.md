@@ -5,6 +5,15 @@ Research → analysis → insight → **human review** → product rule → impl
 <!-- bookintel:generated:start -->
 Every entry names the engine field or content gate it would affect. The research agent can only write `proposed`; review, acceptance and implementation are separate, human-owned steps.
 
+## Proposed
+
+### c_search_two_failed_tries
+
+- **Finding:** In 11 of 13 analysed search stories (the hero looks for a lost or sought thing: quest, lost-and-found, 'whose is it' mysteries) the hero goes through at least two failed tries or stations (places searched, helpers asked, wrong finds) before the find; the median is 3. The two exceptions: Clever Pig (one failed page, a 3-4 hide-and-seek opener) and Searching for the Spirit of Spring, whose three stations each succeed and build up a collection instead.
+- **Evidence:** 11 of 13 works (corpus), confidence **MEDIUM**, counterexamples: w_clever_pig_koenig, w_searching_for_the_spirit_of_spring_mahlaba
+- **Target:** `beat_sequences` · current: 8-page search blueprints (pilot_library_v1.json absence/threshold, 5-6 and 7-8) give one failed try: commit p4, first_attempt p5, a turn beat (retrace / ask_for_help / insight / find_own_courage) p6, find p7; BeatSequenceValidator.swift fixes the resolution on the penultimate page. Only blueprint_absence_looking_001 and its 7-8 twin (first_attempt + persist) have two. 6-page 3-4 search blueprints have one. P56 v5 A3 (retrace) has none. · suggested: Experiment, not a rule (m006: almost every current blueprint would fail): in 8-page search blueprints let p5 and p6 both be failed tries at different places or helpers (as blueprint_absence_looking_001 already does) and fold the turn into the find page; measure with sandbox/measures/2026-12-21.py. For 3-4 (6 pages), consider one more failed try only if the page count allows; for bedtime, keep failed tries out of the last third (m004).
+- **Note:** Counted per age band (m002). Most supporting books are 3-4; 5-6 support is 2 of 3 books.
+
 ## Reviewed
 
 ### c_bedtime_closes_circle
@@ -23,8 +32,8 @@ Every entry names the engine field or content gate it would affect. The research
 
 ### c_peak_in_last_third
 
-- **Finding:** The emotional peak (first page at the book's highest intensity) falls in the last third in 35 of 52 analysed books; in the other 17 the first peak comes earlier (mid-book reveals, plateaus, bedtime books that peak mid-way and wind down, or books whose last-third high only matches an earlier one).
-- **Evidence:** 35 of 52 works (large corpus), confidence **MEDIUM**, counterexamples: w_bathtub_safari_chemaly, w_chicken_and_millipede_asara, w_come_back_cat_rijsdijk, w_good_night_monu_karthik, w_goodnight_tinku_nambiar, w_grumpy_cloud_ditlhareng, w_khumos_big_trip_sedibe, w_unexpected_adventure_jooste, w_clever_pig_koenig, w_who_ate_my_hat_shea, w_house_for_mouse_fry, w_trip_to_the_tap_mandoyi, w_i_can_do_it_mathe, w_alexs_super_medicine_rex, w_sweet_dreams_amaya, w_very_important_tree_bregin, w_very_busy_day_mukuka
+- **Finding:** The emotional peak (first page at the book's highest intensity) falls in the last third in 38 of 57 analysed books; in the other 19 the first peak comes earlier (mid-book reveals, plateaus, bedtime books that peak mid-way and wind down, or books whose last-third high only matches an earlier one).
+- **Evidence:** 38 of 57 works (large corpus), confidence **MEDIUM**, counterexamples: w_bathtub_safari_chemaly, w_chicken_and_millipede_asara, w_come_back_cat_rijsdijk, w_good_night_monu_karthik, w_goodnight_tinku_nambiar, w_grumpy_cloud_ditlhareng, w_khumos_big_trip_sedibe, w_unexpected_adventure_jooste, w_clever_pig_koenig, w_who_ate_my_hat_shea, w_house_for_mouse_fry, w_trip_to_the_tap_mandoyi, w_i_can_do_it_mathe, w_alexs_super_medicine_rex, w_sweet_dreams_amaya, w_very_important_tree_bregin, w_very_busy_day_mukuka, w_pako_the_pigeon_disappears_kasongo, w_my_inside_weather_thorpe
 - **Target:** `beat_sequences` · current: 8-beat arcs · suggested: Check where MagicPaper arcs place their most intense page; compare after the corpus grows.
 - **Note:** Emotion intensity is an analyst judgment per page.
 
@@ -60,8 +69,8 @@ Every entry names the engine field or content gate it would affect. The research
 
 ### c_repeated_line
 
-- **Finding:** A line returns on 2 or more spreads in 26 of 47 books with text (e.g. 'Come back, cat!', 'Good night, Monu.', the paired scream and 'don't be scared … it's just …' in AAAAAHHH!!!! Mmawe!, 'Sniff, sniff, sniff.' in Can We Eat a Rainbow?, 'I know, I'll …' in Alex's Super Medicine, a two-word question and its 'no' answer four times in Egg); the other 21 repeat a structure, a place or a callback but no line.
-- **Evidence:** 26 of 47 works (corpus), confidence **LOW**, counterexamples: w_ann_nem_oh_nee_finds_adventure_griffiths, w_bathtub_safari_chemaly, w_brave_bora_gicovi, w_chicken_and_millipede_asara, w_come_stay_with_me_siege, w_feathered_friends_ange, w_fifi_and_teddy_letsapa, w_foxy_joxy_plays_a_trick_esmail, w_grumpy_cloud_ditlhareng, w_kottavi_raja_and_his_sleepy_kingdom_sampathkumar, w_day_out_brain, w_lets_go_looking_ngaba, w_trip_to_the_tap_mandoyi, w_going_places_reeves, w_i_can_do_it_mathe, w_dance_khuzwayo_dance_nyirongo, w_sweet_dreams_amaya, w_very_busy_day_mukuka, w_dance_mihlali_fatman, w_nikkas_truck_comes_home_kisana, w_nana_and_i_nilekani
+- **Finding:** A line returns on 2 or more spreads in 29 of 52 books with text (e.g. 'Come back, cat!', 'Good night, Monu.', the paired scream and 'don't be scared … it's just …' in AAAAAHHH!!!! Mmawe!, 'Sniff, sniff, sniff.' in Can We Eat a Rainbow?, 'I know, I'll …' in Alex's Super Medicine, a two-word question and its 'no' answer four times in Egg); the other 21 repeat a structure, a place or a callback but no line.
+- **Evidence:** 29 of 52 works (large corpus), confidence **LOW**, counterexamples: w_ann_nem_oh_nee_finds_adventure_griffiths, w_bathtub_safari_chemaly, w_brave_bora_gicovi, w_chicken_and_millipede_asara, w_come_stay_with_me_siege, w_feathered_friends_ange, w_fifi_and_teddy_letsapa, w_foxy_joxy_plays_a_trick_esmail, w_grumpy_cloud_ditlhareng, w_kottavi_raja_and_his_sleepy_kingdom_sampathkumar, w_day_out_brain, w_lets_go_looking_ngaba, w_trip_to_the_tap_mandoyi, w_going_places_reeves, w_i_can_do_it_mathe, w_dance_khuzwayo_dance_nyirongo, w_sweet_dreams_amaya, w_very_busy_day_mukuka, w_dance_mihlali_fatman, w_nikkas_truck_comes_home_kisana, w_nana_and_i_nilekani, w_searching_for_the_spirit_of_spring_mahlaba, w_my_inside_weather_thorpe
 - **Target:** `writing_guidance` · current: repetition is measured as a defect to avoid (PROSE_PRODUCTION_GUIDE.md) · suggested: Distinguish deliberate refrains (a line the listener can join, changed once at the end) from accidental repetition before treating all repetition as a defect.
 - **Note:** —
 

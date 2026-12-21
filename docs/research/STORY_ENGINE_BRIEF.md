@@ -3,22 +3,27 @@
 Kitap araştırmasından Story Engine'e. story-engine ajanı blueprint, beat dizisi, anlatı kuralı ya da bant ayarı yazmadan önce bunu okur. Aşağıdaki blok her haftalık döngüde yeniden yazılır; bloğun dışına yazılan yorum korunur.
 
 <!-- bookintel:generated:start -->
-66 tam analizli kitaptan, her haftalık döngüde yeniden yazılır. Kanıt kitaplar hakkında: çocukların neyi sevdiğini söylemez. Güven düzeyini CLI hesaplar (HYPOTHESIS < LOW < MEDIUM < HIGH). Motora bir şey ancak onaylanmış bir öneriyle ya da ürün sahibi isteyince girer.
+71 tam analizli kitaptan, her haftalık döngüde yeniden yazılır. Kanıt kitaplar hakkında: çocukların neyi sevdiğini söylemez. Güven düzeyini CLI hesaplar (HYPOTHESIS < LOW < MEDIUM < HIGH). Motora bir şey ancak onaylanmış bir öneriyle ya da ürün sahibi isteyince girer.
 
 ## Son 7 günde okunan kitaplar
 
 - *Imagine* (2021, 5-6): Turn a disappointing gift into the key to an adventure: give the child one tool with one simple rule and let each page use it once, then bring the child home to share the tool with someone. In text-only MagicPaper the child, not the adult, should discover the rule (child resolves, m005); in bedtime mode end on the resting-in-space page's calm, not on the beam (m004).
+- *My inside weather* (2018, 5-6): Turn each feeling into one weather plus one effect a child already knows from a real morning (cannot listen, grumpy on waking), order them from bright to stormy, then add one harder idea (a feeling that does not fit the day) before the comfort. In text-only MagicPaper this transfers well because the metaphor lives in the words; end on a quiet, shared moment with the trusted person, not on the advice line.
 - *Oyisa and the Giant Tree* (2024, 5-6): Start the magic from a small thing the child does (spitting out a seed she dislikes), let the fantasy take her somewhere she must get back from, and have her come back by playing rather than by being rescued; end by turning the disliked thing into something she wants to explore. In MagicPaper bedtime mode, replace the closing open question with a settled image (m004).
+- *Pako the Pigeon Disappears* (2021, 3-4): Make the search refrain do the finding: after two failed places, the seekers switch from looking to calling, and the answering call leads to the find. In MagicPaper the child (not a pet) should make that switch (m005: the call works in text and read-aloud); for bedtime end on the quiet morning-greeting ritual, not the rescue.
+- *Searching for the Spirit of Spring* (2015, 5-6): Give a gathering quest one sense per stop (something seen, heard, tasted) and a container that fills, so a listener can count progress without a word of explanation. For MagicPaper, let the child decide what to collect and do the sharing herself; to add tension, one stop could ask something of her before it gives, instead of giving at once. For bedtime, end on the shared gifts rather than the loud party.
 - *The Memory Tree* (2022, 5-6): Turn a feeling of loss into one object the child can make and return to, and let that object grow out of something already in the story. In MagicPaper the child, not the parent, would propose the object (m005 text-only: describe the object in words); keep the subject itself for parent-chosen tales, not bedtime (m004).
 - *The Window Seat* (2025, 3-4): Let two rivals fail to settle a quarrel between themselves, let the adult's fix fail too, and then let a shared setback make them a team whose small kind act earns what they both wanted. In MagicPaper the child performs the kind act herself (m005: say the view in words); in bedtime mode keep the tunnel excitement before the last third and end on the sleepy carriage (m004).
+- *The lost laugh* (2018, 3-4): Make the failed searches a rule of three that changes one word (up, down, in), each failure funny and tied to the helper's own home, then let the fourth helper change the kind of question (why, not where). For MagicPaper the child should take the last step: the friend asks the question, but the child realises the answer and does the thing that brings the laugh (or the lost feeling) back. For bedtime, end on the quiet promise rather than the loud laughter.
+- *Tortoise finds his home* (2014, 5-6): Run the search through four stations with one fixed exchange, and let each failed station move the clock or the weather on so the repetition climbs; then let the answer be something the hero had all along, found in a moment of need. In MagicPaper the child should take the final step by choice (e.g. deciding to look closer at what they carry), and for bedtime replace the storm with dusk and a cosy settling.
 - *Why the owl never sleeps* (2024, 5-6): Let the title be a 'why' question and spend the last page answering it with one lasting habit the character chooses. In MagicPaper the habit would come from a kind choice the child makes rather than from shame (child resolves), and bedtime mode would keep the danger out of the last third (m004).
 
 ## 1. Kitaplar nasıl yazılmış: yaş bandına göre
 
 | Bant | Kitap | Sayfa | Toplam kelime (aralık) | Sayfa başına kelime | Ortalama cümle | En uzun cümle | Nakaratlı |
 |---|---|---|---|---|---|---|---|
-| 3-4 | 31 | 12 | 118 (24-286) | 9 | 4.6 | 10 | 12/31 |
-| 5-6 | 26 | 12 | 215 (93-1395) | 18.75 | 7.3 | 18 | 7/26 |
+| 3-4 | 33 | 12 | 126 (24-286) | 10 | 5.0 | 10 | 12/33 |
+| 5-6 | 29 | 12 | 219 (93-1395) | 19.5 | 7.5 | 19 | 9/29 |
 | 7-8 | 3 | 17 | 1124 (569-1341) | 40 | 8.6 | 24 | 1/3 |
 | 9-10 | 0 | — | — | — | — | — | — |
 
@@ -26,13 +31,13 @@ Ortanca değerler. Motorun sayfa sayısı bant başına ayrıdır (m002); 5'ten 
 
 ## 2. Hikâye nasıl kurulmuş: moda göre
 
-37 kitapta neden-sonuç zinciri ve final notu var.
+42 kitapta neden-sonuç zinciri ve final notu var.
 
-### Maceraya çıkalım (10 kitap)
+### Maceraya çıkalım (11 kitap)
 
-- Final: fikir/duygu değişir 3/10, sorun çözülür 2/10, istek gerçekleşir 1/10, kutlama 1/10, son sayfada ters köşe 1/10, okura açık davet 1/10, eve dönüş 1/10
-- Çözümü yürüten: kahraman 5/10, yetişkin 5/10
-- Zincir ortanca 6 halka; final açılışa döner 8/10; çözümden sonra ortanca 1 sayfa
+- Final: fikir/duygu değişir 3/11, kutlama 2/11, sorun çözülür 2/11, istek gerçekleşir 1/11, son sayfada ters köşe 1/11, okura açık davet 1/11, eve dönüş 1/11
+- Çözümü yürüten: kahraman 6/11, yetişkin 5/11
+- Zincir ortanca 6 halka; final açılışa döner 9/11; çözümden sonra ortanca 1 sayfa
 
 Yazım notları (en yeni kitaplardan):
 
@@ -58,11 +63,11 @@ Yazım notları (en yeni kitaplardan):
 - *Nana and I* (3-4; uykuya yatışma, çözüm: yetişkin): A list of mirrored limits (I can't, he can't) is a gentle bedtime engine: low stakes, predictable rhyme, and a last pair that turns into the thing they share. In text-only tales, say the sleep in words; the book leaves it to the picture.
 - *Sweet Dreams* (5-6; uykuya yatışma, çözüm: kahraman): A bedtime list can carry its own turn: break the dream once late in the book, then let the child choose to go back to sleep; the last move is the child's.
 
-### Yeni şeyler öğrenelim (20 kitap)
+### Yeni şeyler öğrenelim (22 kitap)
 
-- Final: sorun çözülür 4/20, okura açık davet 4/20, fikir/duygu değişir 3/20, eve dönüş 3/20, kutlama 2/20, uykuya yatışma 2/20, istek gerçekleşir 2/20
-- Çözümü yürüten: yetişkin 10/20, kahraman 8/20, doğa 2/20
-- Zincir ortanca 5 halka; final açılışa döner 15/20; çözümden sonra ortanca 1 sayfa
+- Final: okura açık davet 5/22, sorun çözülür 4/22, fikir/duygu değişir 3/22, eve dönüş 3/22, kutlama 2/22, uykuya yatışma 2/22, istek gerçekleşir 2/22, son sayfada ters köşe 1/22
+- Çözümü yürüten: kahraman 10/22, yetişkin 10/22, doğa 2/22
+- Zincir ortanca 5 halka; final açılışa döner 17/22; çözümden sonra ortanca 1 sayfa
 
 Yazım notları (en yeni kitaplardan):
 
@@ -73,11 +78,11 @@ Yazım notları (en yeni kitaplardan):
 - *The Window Seat* (3-4; istek gerçekleşir, çözüm: kahraman): Let two rivals fail to settle a quarrel between themselves, let the adult's fix fail too, and then let a shared setback make them a team whose small kind act earns what they both wanted. In MagicPaper the child performs the kind act herself (m005: say the view in words); in bedtime mode keep the tunnel excitement before the last third and end on the sleepy carriage (m004).
 - *Oyisa and the Giant Tree* (5-6; okura açık davet, çözüm: yetişkin): Start the magic from a small thing the child does (spitting out a seed she dislikes), let the fantasy take her somewhere she must get back from, and have her come back by playing rather than by being rescued; end by turning the disliked thing into something she wants to explore. In MagicPaper bedtime mode, replace the closing open question with a settled image (m004).
 
-### Diğer (7 kitap)
+### Diğer (9 kitap)
 
-- Final: fikir/duygu değişir 3/7, barışma 1/7, sorun çözülür 1/7, uykuya yatışma 1/7, istek gerçekleşir 1/7
-- Çözümü yürüten: yetişkin 3/7, kahraman 3/7, akran 1/7
-- Zincir ortanca 5 halka; final açılışa döner 3/7; çözümden sonra ortanca 1 sayfa
+- Final: fikir/duygu değişir 3/9, sorun çözülür 2/9, barışma 1/9, uykuya yatışma 1/9, başa dönen çember 1/9, istek gerçekleşir 1/9
+- Çözümü yürüten: yetişkin 3/9, kahraman 3/9, akran 2/9, doğa 1/9
+- Zincir ortanca 5 halka; final açılışa döner 5/9; çözümden sonra ortanca 1 sayfa
 
 Yazım notları (en yeni kitaplardan):
 
@@ -86,7 +91,7 @@ Yazım notları (en yeni kitaplardan):
 - *AAAAAHHH!!!! Mmawe!* (3-4; barışma, çözüm: yetişkin): A fear pattern that repeats four times needs its last round to change the answer (here, the scare is the person he missed). An adult explains every scare; a child explaining one would raise agency.
 - *Why the owl never sleeps* (5-6; fikir/duygu değişir, çözüm: kahraman): Let the title be a 'why' question and spend the last page answering it with one lasting habit the character chooses. In MagicPaper the habit would come from a kind choice the child makes rather than from shame (child resolves), and bedtime mode would keep the danger out of the last third (m004).
 - *The Memory Tree* (5-6; fikir/duygu değişir, çözüm: yetişkin): Turn a feeling of loss into one object the child can make and return to, and let that object grow out of something already in the story. In MagicPaper the child, not the parent, would propose the object (m005 text-only: describe the object in words); keep the subject itself for parent-chosen tales, not bedtime (m004).
-- *Dance, Mihlali!* (3-4; sorun çözülür, çözüm: yetişkin): Give a worried child a small token from someone they love who is far away; let the child decide to open it, and let the giver's own story make the child want to practise. Close with the giver's praise repeating a phrase said about the giver earlier. In MagicPaper the child must do the practising and the performing herself, and in text-only tales the token's look must be said in one line; in bedtime mode keep the quiet night-before page and end there, not on the stage.
+- *Pako the Pigeon Disappears* (3-4; başa dönen çember, çözüm: doğa): Make the search refrain do the finding: after two failed places, the seekers switch from looking to calling, and the answering call leads to the find. In MagicPaper the child (not a pet) should make that switch (m005: the call works in text and read-aloud); for bedtime end on the quiet morning-greeting ritual, not the rescue.
 
 ## 3. Bulgular ve durumları
 
@@ -98,10 +103,11 @@ Yazım notları (en yeni kitaplardan):
 | In 6 of 51 books a toy or animal companion is drawn mirroring the protagonist's feeling while saying nothing in the text (a cat in The Lost Ball, a toy rhino in Dudu's Hat, a blue frog on every spread of Play with Me); in the other 45 there is no companion or it does not mirror. | LOW | 6/51 | `writing_guidance`: Hypothesis: a companion can amplify feeling silently, through the picture; relevant to companion illustration briefs. | onaylandı: Yalnızca metin hali, yazım rehberine |
 | Fear is a subject in 6 of the analysed books with five different handlings: Brave Bora names it and a parent supports him; AAAAAHHH!!!! Mmawe! has an adult name each scare and reframe it as ordinary; Bohlale names it herself and defuses it by looking again; Dance, Khuzwayo, Dance! has the child name it and two friends support him; Dance, Mihlali! has the narrator name a stage fright, a parent's practice fail, and a token and story from an absent grandmother settle it; Good Night, Monu shows it only in pictures and the child settles it alone. | HYPOTHESIS | 3/6 | `EmotionalState.intensity`: Open question, not a recommendation: whether named fear followed by adult support could be allowed mid-story. One book cannot answer it. | reddedildi: Korku sınırı kalıyor |
 | Outside Book Dash, whose format fixes 12 spreads, 1 of 8 analysed books runs 12 pages (Chicken and Millipede, African Storybook); the others run 11 (Goodnight, Tinku!; Get Down, Rocky!), 13 (Good Night, Monu), 14 (Sweet Dreams), 15 (Bohlale's adventure), 17 (Kottavi Raja) and 18 (The Lost Ball). The 12-spread pattern is not shown beyond one publisher. | LOW | 1/8 | `validator.BANDS`: Similar total length, but these books spend it on ~12 page turns of ~10-20 words. Worth testing shorter pages and more turns once the corpus is larger. | bekletildi: Başka kaynaklardan kitap gelince yeniden bakılsın |
-| The emotional peak (first page at the book's highest intensity) falls in the last third in 35 of 52 analysed books; in the other 17 the first peak comes earlier (mid-book reveals, plateaus, bedtime books that peak mid-way and wind down, or books whose last-third high only matches an earlier one). | MEDIUM | 35/52 | `beat_sequences`: Check where MagicPaper arcs place their most intense page; compare after the corpus grows. | bekletildi: Değişiklik yok |
+| The emotional peak (first page at the book's highest intensity) falls in the last third in 38 of 57 analysed books; in the other 19 the first peak comes earlier (mid-book reveals, plateaus, bedtime books that peak mid-way and wind down, or books whose last-third high only matches an earlier one). | MEDIUM | 38/57 | `beat_sequences`: Check where MagicPaper arcs place their most intense page; compare after the corpus grows. | bekletildi: Değişiklik yok |
 | In 51 of 52 analysed books at least one spread carries story information only in the picture; 6 are wordless or have a wordless reveal spread and in several more the turning point, a rescue plan, the real cause or the closing sleep is carried by the pictures alone. The level-3 Kottavi Raja tells everything in its text. | MEDIUM | 51/52 | `writing_guidance`: Hypothesis for illustrated stories: leave one fact per story to the picture; not applicable to text-only stories. | bekletildi: Resimli masallar canlıya çıkınca |
 | In 9 of the analysed books the picture lets the listener know the answer a spread or more before the protagonist does (the hat under the zebra's flowers in Who Ate My Hat, the piglets hidden in the bushes in Clever Pig, the ball at the edge of the box in The Lost Ball, the bird at the cob in Amo and the Missing Mielies, the octopus among the rocks in Goldfish Genius, a tail in the bush in AAAAAHHH!!!! Mmawe!, sprouting seeds under the soil in Banzi's Busy Bees, monkeys throwing berries before the man finds his dirty car in A Very Important Tree, the father ostrich peeking over a bush in Egg); the page turn then confirms what the child already spotted. | MEDIUM | 9/11 | — | öneri yok |
-| A line returns on 2 or more spreads in 26 of 47 books with text (e.g. 'Come back, cat!', 'Good night, Monu.', the paired scream and 'don't be scared … it's just …' in AAAAAHHH!!!! Mmawe!, 'Sniff, sniff, sniff.' in Can We Eat a Rainbow?, 'I know, I'll …' in Alex's Super Medicine, a two-word question and its 'no' answer four times in Egg); the other 21 repeat a structure, a place or a callback but no line. | LOW | 26/47 | `writing_guidance`: Distinguish deliberate refrains (a line the listener can join, changed once at the end) from accidental repetition before treating all repetition as a defect. | onaylandı: Deney onaylandı |
+| A line returns on 2 or more spreads in 29 of 52 books with text (e.g. 'Come back, cat!', 'Good night, Monu.', the paired scream and 'don't be scared … it's just …' in AAAAAHHH!!!! Mmawe!, 'Sniff, sniff, sniff.' in Can We Eat a Rainbow?, 'I know, I'll …' in Alex's Super Medicine, a two-word question and its 'no' answer four times in Egg); the other 21 repeat a structure, a place or a callback but no line. | LOW | 29/52 | `writing_guidance`: Distinguish deliberate refrains (a line the listener can join, changed once at the end) from accidental repetition before treating all repetition as a defect. | onaylandı: Deney onaylandı |
+| In 11 of 13 analysed search stories (the hero looks for a lost or sought thing: quest, lost-and-found, 'whose is it' mysteries) the hero goes through at least two failed tries or stations (places searched, helpers asked, wrong finds) before the find; the median is 3. The two exceptions: Clever Pig (one failed page, a 3-4 hide-and-seek opener) and Searching for the Spirit of Spring, whose three stations each succeed and build up a collection instead. | MEDIUM | 11/13 | `beat_sequences`: Experiment, not a rule (m006: almost every current blueprint would fail): in 8-page search blueprints let p5 and p6 both be failed tries at different places or helpers (as blueprint_absence_looking_001 already does) and fold the turn into the find page; measure with sandbox/measures/2026-12-21.py. For 3-4 (6 pages), consider one more failed try only if the page count allows; for bedtime, keep failed tries out of the last third (m004). | tartışılıyor |
 | Mean sentence length is between 3 and 10 words in 47 of 51 analysed books with text (A Day Out, 2.4, and Egg, 2.3, fall below; Nana and I, 12.1, rhymed couplets joined by commas, and the 2024 owl pourquoi tale, 10.05, fall above); the longest sentence stays at or under 14 words in 26 of 51 (the others reach 15-27, and 38 in the level-3 Kottavi Raja). Over-14 sentences are not tied to one page role: in 5-6 books the long pages fall on setup (14), peak beats (29), solution/ending (11) and other beats (6); in the three 7-8 books on 29 of 68 text pages, across all roles. | LOW | 26/51 | `validator.MAX_SENTENCE_WORDS`: No change suggested: the pilot sits around the current cap. | bekletildi: Değişiklik yok |
 | In 37 of 47 books with text a spread ends on an unfinished line or a direct question answered on the next spread (e.g. 'And then…', 'Cat?', a sentence broken on 'BUT…' in I Can Do It!, a couplet whose rhyme arrives only after the turn in Sweet Dreams and in Nana and I, a tripled flapping line broken on 'and …' twice in Amazing Daisy!); the other 10 answer each spread within itself. | MEDIUM | 37/47 | `writing_guidance`: Hypothesis for page-based stories: end some pages on a question or an open 'says...' and answer it after the turn. | onaylandı: Yazım rehberine girsin |
 
@@ -126,11 +132,11 @@ Yazım notları (en yeni kitaplardan):
   - Cevap: 5 uyku temalı kitap. Doruk duygusu: 2'sinde hafif korku (Monu: canavarlar p7-8, Bathtub Safari: banyo-savan oyununun sonunda p10; araştırma 4/5, motor ölçeğinde yaklaşık 2), 1'inde merak/hayranlık platosu (Tinku p4-8, 3/5, motor ~2), 1'inde gurur (Zuko p10, 4/5), 1'inde komik sıkıntı (Kottavi, 3/5). Mekân: yatak odasında kalan 1 (Monu); 4'ü dışarı ya da hayal mekânına çıkıp yatağa/eve dönüyor (Bathtub: banyo→hayali savan→yatak odası; Zuko: yatak odası→avlu→yatak odası; Tinku: ahır→gece doğası→ahır; Kottavi: saray→şehir). Yani 'yatak odasından çık, sakin dön' kalıbı 4/5; korkulu doruk 2/5 ve privacy-safety'nin koşulu gereği bizde alınmamalı (merak/hayranlık doruğu: Tinku). Kanıt LOW.
 <!-- bookintel:generated:end -->
 
-## Bu hafta motor için (15 Aralık 2026)
+## Bu hafta motor için (21 Aralık 2026)
 
-- **Soru (story-engine, `q_7_8_yas_kitaplarinda_detective_jj_bohlal`):** 7-8 bandında 14 kelimelik cümle tavanı yalnız belli sayfa rollerinde (doruk, açıklama, final) açılsın mı? (`ContentPrimitives.swift` `AgeBand.maxSentenceWords`, `DeterministicValidators.swift`)
-- **Cevap: hayır, rol kapısını kitaplar desteklemiyor.** Ölçü (`sandbox/measures/2026-12-15.py`, en uzun cümlesi 14'ü aşan metin sayfası): kitaplarda **26/59** kitap (2000 sonrası) en az bir sayfada aşıyor; uzun sayfalar her bantta açılış, doruk ve final arasında dağılıyor (7-8: **29/68** sayfa, her rolde; 5-6: 60/304). Bugünkü motor: 7-8 beat varyantlarının **15/629**'u 14'ü aşıyor (en uzun 23). 7-8 kanıtı hâlâ yalnız 3 kitap (Bohlale, Detective JJ, Kottavi Raja); Book Dash'te 7-8 kitabı yok, istenen iki başka yayınevi bulutta okunamadı.
-- **Öneri açılmadı:** kitaplar rol kapısına karşı, ama 7-8 tavanını yükseltmek için kanıt 3 kitapta kalıyor (sayfaların 66/68'i ≤22 kelime). Karar için Mac'te StoryWeaver Level 3-4 kitapları okunmalı. `c_sentence_length` LOW kalıyor (+2 destek, +2 karşı örnek).
+- **Soru (`ba gaps`: 5-6'da quest 0/2, lost-and-found 1/2):** Arama masallarında kahraman bulmadan önce en az iki başarısız deneme ya da durak geçirmeli mi? 8 sayfalık arama blueprint'leri bugün tek deneme bırakıyor (`pilot_library_v1.json` absence/threshold, `BeatSequenceValidator.swift` çözüm sondan bir önceki sayfada).
+- **Cevap: kitaplarda evet, motorda çoğunlukla hayır.** Ölçü (`sandbox/measures/2026-12-21.py`, bulmadan önceki başarısız deneme ≥ 2): kitaplarda **11/13** arama kitabı (3-4: 8/9, 5-6: 2/3, 7-8: 1/1; medyan 3). Bugünkü motor: absence + threshold blueprint'lerinin **7/24**'ü (5-6: **1/6**, 7-8: 1/7, 3-4: 0/5, 9-10: 5/6); P56 v5 A3 (geri iz sürme) **0/12** kitap, hiç başarısız deneme yok.
+- **Öneri açıldı (`p_search_two_failed_tries`, deney olarak):** 8 sayfada s5 ve s6 iki ayrı yer/yardımcıda başarısız deneme olsun (`blueprint_absence_looking_001` bunu zaten yapıyor), dönüş bulma sayfasına katlansın. Kanıtın çoğu 3-4 kitabı; 5-6'da 3 kitap. Karar Batuhan'ın.
 
 ## Arşiv: 23 Ekim 2026 elle yazılmış not
 

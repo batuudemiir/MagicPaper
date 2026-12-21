@@ -1,0 +1,354 @@
+{
+  "work_id": "w_pako_the_pigeon_disappears_kasongo",
+  "analysis_version": "1",
+  "edition_id": "e_bookdash_pako_the_pigeon_disappears",
+  "status": "complete",
+  "analyst": "book-research",
+  "analyzed_at": "2026-12-21T03:00:53Z",
+  "completeness": "full",
+  "summary_paraphrase": "Two sisters love the pigeon Pako, who flies over their house every day and whose call they copy in play. One day she does not come. The girls and their cat search the garden and then scan the sky without success, and the girls grow sad. The cat then calls out loudly; Pako answers, the cat follows the sound over the fence and finds her caught in a bush. The cat gently brings her home, the girls and their mother bandage her hurt wing, and once healed she flies home but greets the girls at their window every morning.",
+  "beats": [
+    {
+      "beat": "SETUP",
+      "start_page": 1,
+      "end_page": 3,
+      "intensity": 2,
+      "function": "the pigeon, her call, her daily flight over the girls' house, and the girls' copying game"
+    },
+    {
+      "beat": "PROBLEM",
+      "start_page": 4,
+      "end_page": 4,
+      "intensity": 3,
+      "function": "the routine breaks; the goal is named as a question: where is she?"
+    },
+    {
+      "beat": "FIRST_ATTEMPT",
+      "start_page": 5,
+      "end_page": 5,
+      "intensity": 2,
+      "function": "failed station 1: searching the garden"
+    },
+    {
+      "beat": "ESCALATION",
+      "start_page": 6,
+      "end_page": 6,
+      "intensity": 4,
+      "function": "failed station 2: scanning the sky; sadness peaks"
+    },
+    {
+      "beat": "TURN",
+      "start_page": 7,
+      "end_page": 7,
+      "intensity": 3,
+      "function": "new method: the cat calls instead of looking"
+    },
+    {
+      "beat": "CLIMAX",
+      "start_page": 8,
+      "end_page": 8,
+      "intensity": 4,
+      "function": "the answer comes; the cat follows the sound over the fence"
+    },
+    {
+      "beat": "SOLUTION",
+      "start_page": 9,
+      "end_page": 11,
+      "intensity": 3,
+      "function": "the find (stuck in a thicket), the gentle rescue, then home care of the hurt wing"
+    },
+    {
+      "beat": "ENDING",
+      "start_page": 12,
+      "end_page": 12,
+      "intensity": 3,
+      "function": "healed, she returns each morning to greet the girls at their window"
+    }
+  ],
+  "beat_positions": {
+    "SETUP": 0.0,
+    "PROBLEM": 0.273,
+    "FIRST_ATTEMPT": 0.364,
+    "ESCALATION": 0.455,
+    "TURN": 0.545,
+    "CLIMAX": 0.636,
+    "SOLUTION": 0.727,
+    "ENDING": 1.0
+  },
+  "characters": [
+    {
+      "id": "namwayi",
+      "name": "Namwayi",
+      "role": "protagonist",
+      "age": "about 5-7 (picture)",
+      "desire": "to find Pako",
+      "fear": "that Pako is gone",
+      "problem": "the bird has not come",
+      "change": "from playing with Pako at a distance to caring for her up close",
+      "relation_to_protagonist": "self (one of two sisters who act together)",
+      "tension_source": "the empty sky"
+    },
+    {
+      "id": "dairine",
+      "name": "Dairine",
+      "role": "protagonist",
+      "age": "about 5-7 (picture)",
+      "desire": "to find Pako",
+      "fear": "that Pako is gone",
+      "change": "as Namwayi",
+      "relation_to_protagonist": "sister and co-protagonist (INFERRED: same house, same game)"
+    },
+    {
+      "id": "pako",
+      "name": "Pako",
+      "role": "mysterious",
+      "desire": "(not stated)",
+      "problem": "caught in a thicket with a hurt wing",
+      "change": "from distant daily visitor to a friend who greets the girls at their window",
+      "relation_to_protagonist": "the loved bird they look for"
+    },
+    {
+      "id": "cat",
+      "name": "Cat",
+      "role": "animal_companion",
+      "desire": "to help find Pako",
+      "change": "from bystander to the one who finds and carries Pako; a cat as a gentle friend of a bird",
+      "relation_to_protagonist": "the household cat",
+      "humor_source": "huge open-mouthed call",
+      "tension_source": "a cat approaching a trapped bird (defused by its own reassurance)"
+    },
+    {
+      "id": "mum",
+      "name": "Mum",
+      "role": "family_member",
+      "desire": "to help",
+      "change": null,
+      "relation_to_protagonist": "mother; helps bandage the wing"
+    }
+  ],
+  "protagonist_agency": 2,
+  "emotional_curve": [
+    2,
+    2,
+    3,
+    3,
+    2,
+    4,
+    3,
+    4,
+    3,
+    3,
+    3,
+    3
+  ],
+  "humor_notes": "Light: the girls flapping and calling like the pigeon, the cat's enormous call, and the cat's comic leap over the fence. The cat's reassurance about its soft paws plays on the expectation that cats hunt birds.",
+  "repetition": [
+    {
+      "type": "refrain",
+      "description": "The pigeon's call and the cat's call recur as sound refrains: at the introduction, in the girls' game, in the answer that leads to the find, and in the morning greeting",
+      "pages": [
+        1,
+        3,
+        7,
+        8,
+        12
+      ],
+      "functions": [
+        "participation",
+        "rhythm",
+        "memory"
+      ],
+      "effective": true,
+      "why": "a call-and-answer pair a listener can join; the answer is literally how she is found, so the refrain carries the plot"
+    },
+    {
+      "type": "structure",
+      "description": "Two parallel search attempts, each ending in failure (garden, then sky)",
+      "pages": [
+        5,
+        6
+      ],
+      "functions": [
+        "anticipation"
+      ],
+      "effective": true,
+      "why": "two failed places are enough to make the third, different method (calling) stand out; short enough for 3-4"
+    },
+    {
+      "type": "callback",
+      "description": "The opening routine of flying over the house returns at the end as a morning visit to the window",
+      "pages": [
+        2,
+        12
+      ],
+      "functions": [
+        "comfort",
+        "memory"
+      ],
+      "effective": true,
+      "why": "the ending restores and deepens the opening ritual"
+    }
+  ],
+  "visual_storytelling": {
+    "available": true,
+    "notes": [
+      "OBSERVED: the missing-bird page is an empty spread of clouds; the absence is shown, not described.",
+      "OBSERVED: page 6 uses big close-up faces looking upward with a tear, the emotional low point.",
+      "OBSERVED: the cat is present at the edge of scenes from page 3 on, before it becomes the finder.",
+      "OBSERVED: sound words are set as large display type (the cat's call curves across the page), inviting a loud read-aloud.",
+      "OBSERVED: page 10 repeats the cover image (cat walking with Pako tucked at its side)."
+    ]
+  },
+  "strengths": [
+    "a clear, very short search shape: goal as a question, two failed places, a new method, the find",
+    "the refrain (bird's call) is also the plot device that solves the search",
+    "absence shown as an empty spread",
+    "a warm, circular ending that returns to the opening routine"
+  ],
+  "weaknesses": [
+    "the girls do not find Pako themselves; the cat does, so the child protagonists are passive at the turn",
+    "the mother's help is needed for the bandage",
+    "the cat's change of nature (friend of birds) is asserted, not built"
+  ],
+  "anti_patterns": [
+    {
+      "id": "passive_protagonist",
+      "pages": [
+        7,
+        8,
+        9
+      ],
+      "note": "the decisive steps (calling, following, freeing) are the cat's; the girls wait"
+    }
+  ],
+  "child_appeal_heuristic": {
+    "label": "Research heuristic — not validated",
+    "scores": {
+      "curiosity": 3,
+      "humor": 2,
+      "participation": 5,
+      "emotional_identification": 4,
+      "surprise": 2,
+      "character_warmth": 5,
+      "agency": 2,
+      "visual_novelty": 3,
+      "predictability_balance": 3,
+      "resolution_satisfaction": 4
+    },
+    "rationale": "Scores are the analyst's reading of the pages, not observations of children."
+  },
+  "content_flags": [
+    "peril"
+  ],
+  "age_suitability": {
+    "magicpaper": "suitable",
+    "notes": "OBSERVED: mild peril only: the lost pigeon is found stuck in a bush with a hurt wing, and is bandaged at home with the mother's help; nothing frightening is shown. Peak research intensity 4 of 5 (page 6, the girls' sadness when the sky is empty), about 2 on the engine's 0-3 scale; the find (page 9) is 3 of 5, about 1-2 on 0-3. Handling an injured wild bird is done with an adult present. Very short text (205 words, mean sentence under 6 words); placed by the analyst at 3-4, also usable at 5-6 as a simple model of the search pattern."
+  },
+  "metrics": {
+    "computed_by": "cli",
+    "pages": 12,
+    "total_words": 205,
+    "words_per_page": {
+      "min": 6,
+      "median": 17.0,
+      "max": 27
+    },
+    "mean_sentence_words": 5.69,
+    "longest_sentence": 16,
+    "type_token_ratio": 0.498,
+    "dialogue_ratio": 0.024,
+    "questions": 1,
+    "questions_per_page": 0.08,
+    "direct_address": 0,
+    "sound_words": 4,
+    "lexicon_note": "direct_address and sound_words are lexicon counts: a floor, not a measure. direct_address counts second-person words anywhere, dialogue included — it is not narrator-to-reader address",
+    "repetition": {
+      "repeated_phrases": {
+        "namwayi and dairine": 3,
+        "pako meow meow": 2
+      },
+      "refrains": {},
+      "top_sentence_openers": {
+        "coo": 7,
+        "pako": 4,
+        "they": 3,
+        "cat": 3,
+        "meow": 3
+      },
+      "end_rhyme_pairs": 1,
+      "end_rhyme_note": "heuristic: consecutive lines sharing a final two letters"
+    }
+  },
+  "_template_help": {
+    "beats": "[{beat, start_page, end_page, intensity 0-5, function}] — research beats from vocab",
+    "characters": "[{id, name, role, age, personality, desire, fear, goal, problem, strengths, weakness, change, relation_to_protagonist, humor_source, tension_source}]",
+    "repetition": "[{type, description, pages, functions[], effective: true|false|null, why}]",
+    "anti_patterns": "[{id, pages, note}]",
+    "child_appeal_heuristic": "scores 1-5 per appeal dimension; label is set by the CLI"
+  },
+  "craft": {
+    "causal_chain": [
+      {
+        "cause": "Pako does not fly over the house as usual",
+        "effect": "the girls and cat set out to find her",
+        "pages": [
+          4,
+          5
+        ],
+        "driver": "chance"
+      },
+      {
+        "cause": "they search the garden and then the sky",
+        "effect": "no sign of her; the girls become sad",
+        "pages": [
+          5,
+          6
+        ],
+        "driver": "protagonist"
+      },
+      {
+        "cause": "the cat calls loudly",
+        "effect": "Pako answers",
+        "pages": [
+          7,
+          8
+        ],
+        "driver": "companion"
+      },
+      {
+        "cause": "the cat follows the answering sound",
+        "effect": "Pako is found stuck in a thicket",
+        "pages": [
+          8,
+          9
+        ],
+        "driver": "companion"
+      },
+      {
+        "cause": "the cat gently carries her home",
+        "effect": "the girls see the hurt wing and, with their mother, bandage it",
+        "pages": [
+          10,
+          11
+        ],
+        "driver": "protagonist"
+      },
+      {
+        "cause": "the wing heals",
+        "effect": "Pako returns home but visits the girls every morning",
+        "pages": [
+          12
+        ],
+        "driver": "nature"
+      }
+    ],
+    "ending": {
+      "type": "circular_return",
+      "answers": "where is Pako",
+      "last_page_move": "the opening flight-over ritual returns as a closer morning greeting at the window, with the bird's and cat's calls",
+      "returns_to_opening": true,
+      "pages_after_resolution": 3
+    },
+    "writer_note": "Make the search refrain do the finding: after two failed places, the seekers switch from looking to calling, and the answering call leads to the find. In MagicPaper the child (not a pet) should make that switch (m005: the call works in text and read-aloud); for bedtime end on the quiet morning-greeting ritual, not the rescue."
+  }
+}

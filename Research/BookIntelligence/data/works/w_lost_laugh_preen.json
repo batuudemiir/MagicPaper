@@ -1,0 +1,72 @@
+{
+  "work_id": "w_lost_laugh_preen",
+  "title": "The lost laugh",
+  "creators": [
+    {
+      "name": "Wilna Combrinck",
+      "role": "designer"
+    },
+    {
+      "name": "Michelle Preen",
+      "role": "author"
+    },
+    {
+      "name": "Karen Lilje",
+      "role": "illustrator"
+    },
+    {
+      "name": "Helen Moffett",
+      "role": "editor"
+    }
+  ],
+  "first_publication_year": 2018,
+  "original_language": "en",
+  "external_ids": {
+    "bookdash": "the-lost-laugh",
+    "isbn": "978-1-928442-09-7"
+  },
+  "classification": {
+    "age_band": "3-4",
+    "age_band_basis": "analyst",
+    "story_types": [
+      "funny",
+      "animals",
+      "emotions",
+      "friendship",
+      "helping-others"
+    ],
+    "structures": [
+      "lost-and-found",
+      "problem-attempt-failure-solution",
+      "repeated-pattern"
+    ],
+    "tones": [
+      "funny",
+      "warm"
+    ],
+    "visual_style": [
+      "illustration+short-text"
+    ],
+    "age_band_confidence": "LOW",
+    "age_band_note": "Book Dash publishes no per-book band. Placed by the analyst at 3-4 from text metrics (200 words, mean sentence 8 words, a four-fold refrain); it also reads well at 5-6."
+  },
+  "protagonist": {
+    "kind": "animal",
+    "gender": "male"
+  },
+  "evidence": {
+    "popularity": [],
+    "quality": [],
+    "adult_interpretation": []
+  },
+  "content_flags": [],
+  "age_suitability": {
+    "magicpaper": "suitable",
+    "notes": "No peril. Shame about a body trait is eased by friends; laughter pages are loud, so a bedtime version should land on the quiet final promise."
+  },
+  "editions": [
+    "e_bookdash_the_lost_laugh"
+  ],
+  "rejected": null,
+  "created_at": "2026-12-21T02:58:59Z"
+}

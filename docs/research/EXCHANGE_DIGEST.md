@@ -1,4 +1,4 @@
-# Exchange digest — 2026-12-15
+# Exchange digest — 2026-12-21
 
 One page for the product owner. Only the first section needs you.
 
@@ -6,8 +6,9 @@ One page for the product owner. Only the first section needs you.
 
 Nothing.
 
-## Still being discussed (0)
+## Still being discussed (1)
 
+- p_search_two_failed_tries — heard from: book-research
 
 ## Decided (11)
 

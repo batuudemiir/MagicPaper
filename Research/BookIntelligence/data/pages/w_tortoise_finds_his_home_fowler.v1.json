@@ -1,0 +1,643 @@
+{
+  "work_id": "w_tortoise_finds_his_home_fowler",
+  "analysis_version": "1",
+  "edition_id": "e_bookdash_tortoise_finds_his_home",
+  "page_boundary_source": "publisher_layout",
+  "text_stored": true,
+  "pages": [
+    {
+      "page": 1,
+      "spread": false,
+      "text": "One day Tortoise was walking through the veld. He was looking and looking. He gazed into the distance and squinted at the grass.\nThen he went past Snail.\n“Are you looking for something?” Snail asked.\n“Yes, Snail, I’m looking for my house. Have you seen it, by any chance?”",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 49,
+        "sentences": 8,
+        "mean_sentence_words": 6.12,
+        "longest_sentence": 10,
+        "dialogue_ratio": 0.388,
+        "questions": 2,
+        "exclamations": 0,
+        "direct_address": 2,
+        "sound_words": 0
+      },
+      "beat": "DESIRE",
+      "emotion": "curiosity",
+      "emotion_intensity": 2,
+      "characters": [
+        "tortoise",
+        "snail"
+      ],
+      "location": "the veld",
+      "action": "Tortoise searches the grassland and tells Snail he is looking for his house",
+      "change": "The goal is named: Tortoise is looking for his house",
+      "question_created": "Has Snail seen it?",
+      "page_turn_mechanism": [
+        "question"
+      ],
+      "page_turn_strength": 3,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "Tortoise faces a small snail on a grass blade across a wide empty veld"
+        ],
+        "only_in_image": "Tortoise's own shell, big and house-like, is in plain view from the first page, a joke the reader can catch before he does.",
+        "functions": [
+          "contradicts_text",
+          "environment"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [
+        "phrase"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 2,
+      "spread": false,
+      "text": "Snail said: “No, I haven’t, but I’ll help you look!”\nShe climbed onto Tortoise’s shell. Tortoise walked on with Snail on his back. They looked and looked, but there was no sign of a house. The sun was high in the sky.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 42,
+        "sentences": 5,
+        "mean_sentence_words": 8.4,
+        "longest_sentence": 12,
+        "dialogue_ratio": 0.19,
+        "questions": 0,
+        "exclamations": 1,
+        "direct_address": 1,
+        "sound_words": 0
+      },
+      "beat": "FIRST_ATTEMPT",
+      "emotion": "anticipation",
+      "emotion_intensity": 2,
+      "characters": [
+        "tortoise",
+        "snail"
+      ],
+      "location": "the veld, a mountain behind",
+      "action": "Snail has not seen it but climbs on to help; they search and find nothing; the sun is high",
+      "change": "First helper, first failed search; time marker: midday",
+      "question_created": "Who will they meet next?",
+      "page_turn_mechanism": [
+        "pattern_continuation"
+      ],
+      "page_turn_strength": 3,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "Snail rides on Tortoise's shell under a pale sky"
+        ],
+        "only_in_image": "Snail, who carries her own house, rides on the house Tortoise is looking for.",
+        "functions": [
+          "contradicts_text",
+          "motif"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [
+        "irony_between_text_and_image"
+      ],
+      "repetition": [
+        "phrase",
+        "cumulative"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 3,
+      "spread": false,
+      "text": "A little later they passed Sparrow.\n“Are you looking for something?” asked Sparrow.\n“Yes, Sparrow, I’m looking for my house. Have you seen it, by any chance?”\nSparrow said: “No, I haven’t, but I’ll help you look!”",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 37,
+        "sentences": 5,
+        "mean_sentence_words": 7.4,
+        "longest_sentence": 10,
+        "dialogue_ratio": 0.73,
+        "questions": 2,
+        "exclamations": 1,
+        "direct_address": 3,
+        "sound_words": 0
+      },
+      "beat": "ESCALATION",
+      "emotion": "curiosity",
+      "emotion_intensity": 2,
+      "characters": [
+        "tortoise",
+        "snail",
+        "sparrow"
+      ],
+      "location": "under a thorn-tree branch",
+      "action": "they meet Sparrow, who has not seen the house but offers to help",
+      "change": "Second station: another 'no', another helper",
+      "question_created": "Will Sparrow find it from the air?",
+      "page_turn_mechanism": [
+        "pattern_continuation"
+      ],
+      "page_turn_strength": 3,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "a large sparrow on a thorny branch; only Tortoise's head and Snail's eye stalks peek in from the corner"
+        ],
+        "only_in_image": "The sparrow seen from below, as Tortoise would see it.",
+        "functions": [
+          "scale"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [
+        "phrase",
+        "structure"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 4,
+      "spread": false,
+      "text": "He flapped his wings and he whizzed away.\n“But you’re going too fast for me,” complained Tortoise.\nSparrow came back. “Alright, then I’ll hop on too.”\nTortoise carried on, with Snail and Sparrow perched on his shell. They looked and looked, but there was no sign of a house. The sun had inched lower in the sky.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 57,
+        "sentences": 7,
+        "mean_sentence_words": 8.14,
+        "longest_sentence": 12,
+        "dialogue_ratio": 0.228,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "COMPLICATION",
+      "emotion": "frustration",
+      "emotion_intensity": 2,
+      "characters": [
+        "tortoise",
+        "snail",
+        "sparrow"
+      ],
+      "location": "the veld",
+      "action": "Sparrow flies off too fast, comes back and rides along; still no house; the sun is lower",
+      "change": "Second failed search; the load grows and time passes",
+      "question_created": "Who else will join?",
+      "page_turn_mechanism": [
+        "pattern_continuation"
+      ],
+      "page_turn_strength": 3,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "Sparrow in flight; Tortoise calls after him, Snail on his back; a ladybird already sits on a dandelion at the far right"
+        ],
+        "only_in_image": "The next helper (Ladybird) is already drawn on this spread before the text meets her.",
+        "functions": [
+          "extends_text",
+          "motif"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [
+        "character_behavior"
+      ],
+      "repetition": [
+        "phrase",
+        "cumulative"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 5,
+      "spread": false,
+      "text": "A little later they passed Ladybird.\n“Are you looking for something?” asked Ladybird.\n“Yes, Ladybird, I’m looking for my house. Have you seen it, by any chance?”",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 27,
+        "sentences": 4,
+        "mean_sentence_words": 6.75,
+        "longest_sentence": 7,
+        "dialogue_ratio": 0.704,
+        "questions": 2,
+        "exclamations": 0,
+        "direct_address": 2,
+        "sound_words": 0
+      },
+      "beat": "ESCALATION",
+      "emotion": "curiosity",
+      "emotion_intensity": 2,
+      "characters": [
+        "tortoise",
+        "snail",
+        "sparrow",
+        "ladybird"
+      ],
+      "location": "a slope with a dandelion",
+      "action": "they meet Ladybird and ask the same question",
+      "change": "Third station begins",
+      "question_created": "Will Ladybird have seen it?",
+      "page_turn_mechanism": [
+        "pattern_continuation"
+      ],
+      "page_turn_strength": 3,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "the riders small on the slope; Ladybird on a dandelion stem bending toward them"
+        ],
+        "only_in_image": "A seed blows off the dandelion, a first hint of wind.",
+        "functions": [
+          "environment",
+          "motif"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [
+        "phrase",
+        "structure"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 6,
+      "spread": false,
+      "text": "Ladybird said: “No, I haven’t, but I’ll help you look!”\nShe hopped onto Tortoise’s back and on he went, with Snail and Sparrow and Ladybird sitting on his back.\nThey looked and looked, but there was no sign of a house. A breeze started to blow.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 46,
+        "sentences": 4,
+        "mean_sentence_words": 11.5,
+        "longest_sentence": 19,
+        "dialogue_ratio": 0.174,
+        "questions": 0,
+        "exclamations": 1,
+        "direct_address": 1,
+        "sound_words": 0
+      },
+      "beat": "COMPLICATION",
+      "emotion": "anticipation",
+      "emotion_intensity": 2,
+      "characters": [
+        "tortoise",
+        "snail",
+        "sparrow",
+        "ladybird"
+      ],
+      "location": "the veld",
+      "action": "Ladybird joins; they search and find nothing; a breeze starts",
+      "change": "Third failed search; the weather begins to change",
+      "question_created": "What will the wind bring?",
+      "page_turn_mechanism": [
+        "pattern_continuation",
+        "anticipation"
+      ],
+      "page_turn_strength": 3,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "close-up of the riders on the shell, a tiny ladybird added"
+        ],
+        "only_in_image": "How small Ladybird is next to the others on the shell.",
+        "functions": [
+          "scale"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [
+        "phrase",
+        "cumulative"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 7,
+      "spread": false,
+      "text": "A little later they passed Mouse. He was making a garland of daisies.\n“Are you looking for something?” asked Mouse.\n“Yes, Mouse, I’m looking for my house. Have you seen it, by any chance?”",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 34,
+        "sentences": 5,
+        "mean_sentence_words": 6.8,
+        "longest_sentence": 7,
+        "dialogue_ratio": 0.559,
+        "questions": 2,
+        "exclamations": 0,
+        "direct_address": 2,
+        "sound_words": 0
+      },
+      "beat": "ESCALATION",
+      "emotion": "curiosity",
+      "emotion_intensity": 2,
+      "characters": [
+        "tortoise",
+        "mouse"
+      ],
+      "location": "daisies before a mountain",
+      "action": "they meet Mouse making a daisy chain and ask the same question",
+      "change": "Fourth station begins",
+      "question_created": "Will Mouse know where the house is?",
+      "page_turn_mechanism": [
+        "pattern_continuation"
+      ],
+      "page_turn_strength": 3,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "Mouse sits weaving daisies; Tortoise leans in"
+        ],
+        "only_in_image": "Mouse's daisy chain, which he later insists on bringing.",
+        "functions": [
+          "extends_text"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [
+        "phrase",
+        "structure"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 8,
+      "spread": false,
+      "text": "Mouse said: “No, I haven’t, but I’ll help you look!”\nHe hopped onto Tortoise’s back. “Wait, I can’t leave my flowers behind.” Tortoise waited. Mouse stretched and stretched and scooped up his daisies.\nTortoise walked on, with Snail and Sparrow and Ladybird and Mouse on his back. They looked and looked, but there was no sign of a house. The wind swept leaves off the ground and swirled them around Tortoise’s feet.\nTortoise got tired. “You lot are heavy,” he sighed.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 81,
+        "sentences": 10,
+        "mean_sentence_words": 8.1,
+        "longest_sentence": 14,
+        "dialogue_ratio": 0.235,
+        "questions": 0,
+        "exclamations": 1,
+        "direct_address": 2,
+        "sound_words": 0
+      },
+      "beat": "COMPLICATION",
+      "emotion": "frustration",
+      "emotion_intensity": 3,
+      "characters": [
+        "tortoise",
+        "snail",
+        "sparrow",
+        "ladybird",
+        "mouse"
+      ],
+      "location": "the veld in wind",
+      "action": "Mouse joins with his flowers; they search and find nothing; leaves swirl; Tortoise is tired and complains of the weight",
+      "change": "Fourth failed search; the load is now heavy and the wind rising",
+      "question_created": "How much longer can Tortoise go on?",
+      "page_turn_mechanism": [
+        "anticipation"
+      ],
+      "page_turn_strength": 4,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "four riders piled on the shell, Mouse hanging off the back with his garland; red leaves blow across the spread"
+        ],
+        "only_in_image": "The pile of riders and blowing leaves make the weight and the wind visible.",
+        "functions": [
+          "energetic_page",
+          "environment"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [
+        "exaggeration",
+        "character_behavior"
+      ],
+      "repetition": [
+        "cumulative",
+        "phrase"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 9,
+      "spread": false,
+      "text": "The wind got stronger. The sky turned dark.\n“Oh, where is my house?” asked Tortoise.\nThunder roared in the hills. Lightning flashed in the distance. Drip-drip came the rain.\n“Oh, where is Tortoise’s house?” asked Snail and Sparrow and Ladybird and Mouse.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 42,
+        "sentences": 7,
+        "mean_sentence_words": 6,
+        "longest_sentence": 13,
+        "dialogue_ratio": 0.238,
+        "questions": 2,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "CLIMAX",
+      "emotion": "fear",
+      "emotion_intensity": 3,
+      "characters": [
+        "tortoise",
+        "snail",
+        "sparrow",
+        "ladybird",
+        "mouse"
+      ],
+      "location": "open veld under a dark sky",
+      "action": "the storm builds: dark sky, thunder, lightning, rain; Tortoise and then all his friends ask where his house is",
+      "change": "Danger rises; the question is asked in despair by everyone",
+      "question_created": "Where can they shelter?",
+      "page_turn_mechanism": [
+        "danger",
+        "question"
+      ],
+      "page_turn_strength": 4,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "a tiny Tortoise and riders under a huge grey sky, the facing page almost empty"
+        ],
+        "only_in_image": "How small and exposed the group is under the vast storm sky.",
+        "functions": [
+          "scale",
+          "mood"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [
+        "phrase",
+        "cumulative"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 10,
+      "spread": false,
+      "text": "The wind whirled and whipped. It blew Snail and Sparrow and Ladybird and Mouse right off Tortoise’s back.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 18,
+        "sentences": 2,
+        "mean_sentence_words": 9,
+        "longest_sentence": 13,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "CLIMAX",
+      "emotion": "fear",
+      "emotion_intensity": 4,
+      "characters": [
+        "tortoise",
+        "snail",
+        "sparrow",
+        "ladybird",
+        "mouse"
+      ],
+      "location": "the veld in wind and rain",
+      "action": "the wind blows all four friends off Tortoise's back",
+      "change": "Tortoise is suddenly alone in the storm",
+      "question_created": "What will Tortoise do now?",
+      "page_turn_mechanism": [
+        "danger"
+      ],
+      "page_turn_strength": 5,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "Sparrow, Mouse and Ladybird tumble through the air; Mouse's garland flies away; Snail clings on"
+        ],
+        "only_in_image": "Snail still clings to the shell while the others tumble, and the garland is lost.",
+        "functions": [
+          "energetic_page",
+          "extends_text"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [
+        "physical"
+      ],
+      "repetition": [],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 11,
+      "spread": false,
+      "text": "And then came the hail, tip-tip-tip. Tortoise got such a fright he shrank into his shell. It was warm and cosy there.\n“Oh, here is my house!”",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 27,
+        "sentences": 4,
+        "mean_sentence_words": 6.75,
+        "longest_sentence": 10,
+        "dialogue_ratio": 0.185,
+        "questions": 0,
+        "exclamations": 1,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "SOLUTION",
+      "emotion": "relief",
+      "emotion_intensity": 4,
+      "characters": [
+        "tortoise",
+        "snail",
+        "ladybird"
+      ],
+      "location": "the veld in hail",
+      "action": "hail falls; frightened, Tortoise pulls into his shell, finds it warm and cosy, and realises it is his house",
+      "change": "The insight and the find in one move: his house was on his back all along",
+      "question_created": "Where will his friends shelter?",
+      "page_turn_mechanism": [
+        "reveal"
+      ],
+      "page_turn_strength": 4,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "Tortoise tucked in his shell smiling under heavy rain; Snail and Ladybird small in the grass; Sparrow's wing at the edge"
+        ],
+        "only_in_image": "Tortoise's contented face peeking out of the shell under the downpour.",
+        "functions": [
+          "reveal",
+          "expression"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [
+        "surprise"
+      ],
+      "repetition": [
+        "phrase"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 12,
+      "spread": false,
+      "text": "“Oh, here is Tortoise’s house!”",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 5,
+        "sentences": 1,
+        "mean_sentence_words": 5,
+        "longest_sentence": 5,
+        "dialogue_ratio": 1.0,
+        "questions": 0,
+        "exclamations": 1,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "ENDING",
+      "emotion": "belonging",
+      "emotion_intensity": 4,
+      "characters": [
+        "tortoise",
+        "snail",
+        "sparrow",
+        "ladybird",
+        "mouse"
+      ],
+      "location": "under Tortoise's shell",
+      "action": "the friends shelter under the shell and declare it Tortoise's house",
+      "change": "The house becomes shelter for everyone who helped",
+      "question_created": null,
+      "page_turn_mechanism": [],
+      "page_turn_strength": null,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "Mouse (still wearing daisies), Ladybird, Snail and Sparrow sit dry under the shell; Tortoise smiles; the facing page is white"
+        ],
+        "only_in_image": "Everyone who helped is sheltered under the found house; Mouse has kept a daisy.",
+        "functions": [
+          "reveal",
+          "quiet_page"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [
+        "callback",
+        "phrase"
+      ],
+      "label": "OBSERVED"
+    }
+  ]
+}

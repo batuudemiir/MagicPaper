@@ -1,0 +1,366 @@
+{
+  "work_id": "w_lost_laugh_preen",
+  "analysis_version": "1",
+  "edition_id": "e_bookdash_the_lost_laugh",
+  "status": "complete",
+  "analyst": "book-research",
+  "analyzed_at": "2026-12-21T03:02:58Z",
+  "completeness": "full",
+  "summary_paraphrase": "Spotty the hyena is sad because he has lost his laugh. He asks Giraffe, Hippo and Warthog to help him find it; each, high in the trees, under water or head-down in a burrow, says it cannot hear one where it is. The fourth animal, Monkey, asks instead how he lost it. Spotty explains that his big teeth frighten others when he laughs, so he grew sad and the laugh disappeared. Monkey says he has been looking in the wrong place, tickles him with a feather, and he bursts out laughing. All the animals laugh too, teeth showing, and Monkey explains the laugh was inside him all along.",
+  "beats": [
+    {
+      "beat": "PROBLEM",
+      "start_page": 1,
+      "end_page": 1,
+      "intensity": 3,
+      "function": "goal named: Spotty has lost his laugh (asked for in words on page 2)"
+    },
+    {
+      "beat": "FIRST_ATTEMPT",
+      "start_page": 2,
+      "end_page": 2,
+      "intensity": 3,
+      "function": "failed try 1: Giraffe cannot hear a laugh up high"
+    },
+    {
+      "beat": "ESCALATION",
+      "start_page": 3,
+      "end_page": 3,
+      "intensity": 3,
+      "function": "failed try 2: Hippo cannot hear one down in the water"
+    },
+    {
+      "beat": "ESCALATION",
+      "start_page": 4,
+      "end_page": 4,
+      "intensity": 3,
+      "function": "failed try 3: Warthog cannot hear one in his burrow"
+    },
+    {
+      "beat": "TURN",
+      "start_page": 5,
+      "end_page": 7,
+      "intensity": 4,
+      "function": "Monkey asks the cause; the real reason (shame about his teeth) comes out; insight: he searched in the wrong place"
+    },
+    {
+      "beat": "CLIMAX",
+      "start_page": 8,
+      "end_page": 8,
+      "intensity": 3,
+      "function": "Monkey tickles him with a feather"
+    },
+    {
+      "beat": "SOLUTION",
+      "start_page": 9,
+      "end_page": 9,
+      "intensity": 5,
+      "function": "the find: the laugh bursts out of Spotty"
+    },
+    {
+      "beat": "EMOTIONAL_PAYOFF",
+      "start_page": 10,
+      "end_page": 11,
+      "intensity": 5,
+      "function": "everyone laughs; the laugh was inside him all the time"
+    },
+    {
+      "beat": "ENDING",
+      "start_page": 12,
+      "end_page": 12,
+      "intensity": 4,
+      "function": "all laugh with teeth showing; he will not lose it again"
+    }
+  ],
+  "beat_positions": {
+    "PROBLEM": 0.0,
+    "FIRST_ATTEMPT": 0.091,
+    "ESCALATION": 0.182,
+    "TURN": 0.364,
+    "CLIMAX": 0.636,
+    "SOLUTION": 0.727,
+    "EMOTIONAL_PAYOFF": 0.818,
+    "ENDING": 1.0
+  },
+  "characters": [
+    {
+      "id": "spotty",
+      "name": "Spotty",
+      "role": "protagonist",
+      "age": "unspecified (animal)",
+      "personality": "gentle, self-conscious",
+      "desire": "to get his laugh back",
+      "fear": "that his big teeth frighten others",
+      "goal": "find his laugh",
+      "problem": "he is too sad to laugh because he thinks his laugh scares others",
+      "change": "from hiding his teeth to laughing openly with everyone",
+      "relation_to_protagonist": "self",
+      "tension_source": "his shame about his teeth"
+    },
+    {
+      "id": "giraffe",
+      "name": "Giraffe",
+      "role": "comic",
+      "desire": null,
+      "change": null,
+      "relation_to_protagonist": "asked first; too high up to help",
+      "humor_source": "only her neck fits on the page"
+    },
+    {
+      "id": "hippo",
+      "name": "Hippo",
+      "role": "comic",
+      "relation_to_protagonist": "asked second; under water",
+      "humor_source": "answer sinks down the page"
+    },
+    {
+      "id": "warthog",
+      "name": "Warthog",
+      "role": "comic",
+      "relation_to_protagonist": "asked third; head-down in a burrow",
+      "humor_source": "only his rump answers"
+    },
+    {
+      "id": "monkey",
+      "name": "Monkey",
+      "role": "helper",
+      "personality": "curious, playful, wise",
+      "desire": "to help",
+      "change": null,
+      "relation_to_protagonist": "the friend who asks the right question and tickles the laugh out",
+      "humor_source": "hangs upside down; the tickling"
+    },
+    {
+      "id": "other_animals",
+      "name": "(the other animals)",
+      "role": "community",
+      "change": "join the laughter, unafraid",
+      "relation_to_protagonist": "the community he feared he frightened"
+    }
+  ],
+  "protagonist_agency": 3,
+  "emotional_curve": [
+    3,
+    3,
+    3,
+    3,
+    3,
+    4,
+    4,
+    3,
+    5,
+    5,
+    4,
+    4
+  ],
+  "humor_notes": "The three failed asks are jokes about place: each animal answers from where its body is (up in a tree, down in water, in a burrow), and the text is laid out to match (up a neck, sinking like bubbles). Warthog's rump is a picture-only joke. The laughter pages turn the word HA into the picture itself.",
+  "repetition": [
+    {
+      "type": "phrase",
+      "description": "Spotty's request to each animal is the same sentence with a new name",
+      "pages": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "functions": [
+        "participation",
+        "anticipation",
+        "rhythm"
+      ],
+      "effective": true,
+      "why": "a listener can say the request by the second animal; the fourth use is where the pattern breaks"
+    },
+    {
+      "type": "predictable_pattern",
+      "description": "Three refusals of the same shape that change only the place word (up, down, in)",
+      "pages": [
+        2,
+        3,
+        4
+      ],
+      "functions": [
+        "humor",
+        "anticipation",
+        "participation"
+      ],
+      "effective": true,
+      "why": "the place word is the joke and matches the animal's body; a rule of three sets up Monkey's different answer"
+    },
+    {
+      "type": "callback",
+      "description": "The feared teeth return at the end, shown by everyone while laughing",
+      "pages": [
+        6,
+        9,
+        12
+      ],
+      "functions": [
+        "memory",
+        "comfort"
+      ],
+      "effective": true,
+      "why": "the thing he was ashamed of becomes shared and harmless"
+    }
+  ],
+  "visual_storytelling": {
+    "available": true,
+    "notes": [
+      "OBSERVED: cut-paper collage style; each asked animal is shown only partly (neck, silhouette under water, rump in a burrow), which is the visual joke of each failed try.",
+      "OBSERVED: typography acts: Giraffe's reply runs up her neck, Hippo's steps down the page, Spotty's cry is big and tilted.",
+      "OBSERVED: Spotty covers his mouth with a paw when he explains his teeth (page 6), showing shame before the words name it.",
+      "OBSERVED: from page 9 the word HA in many colours fills the spreads; laughter is shown as letters, not faces.",
+      "OBSERVED: page 11 is a cut-away silhouette with HAs stored in the belly and arrows to the mouth: the 'it was inside you' idea made visible.",
+      "OBSERVED: the closing vignette (skipped) shows Spotty grinning with his teeth out."
+    ]
+  },
+  "strengths": [
+    "a clean rule of three of failed searches before a different kind of answer",
+    "each failure is funny and tied to the animal's body and home",
+    "the turn is a question about cause, not another place: the search changes kind",
+    "the feared trait (teeth) is shown openly and accepted at the end",
+    "very short text with a sayable refrain"
+  ],
+  "weaknesses": [
+    "Spotty does not find his laugh himself: Monkey asks the question and does the tickling",
+    "the lesson is said aloud by Monkey on page 11",
+    "tickling a sad friend is the fix; the shame about teeth is eased by others laughing rather than talked through"
+  ],
+  "anti_patterns": [
+    {
+      "id": "moral_stated_not_shown",
+      "pages": [
+        11
+      ],
+      "note": "Monkey explains that the laugh was inside him and happiness let it out; the cut-away picture softens this by showing it"
+    }
+  ],
+  "child_appeal_heuristic": {
+    "label": "Research heuristic — not validated",
+    "scores": {
+      "curiosity": 3,
+      "humor": 5,
+      "participation": 5,
+      "emotional_identification": 4,
+      "surprise": 3,
+      "character_warmth": 4,
+      "agency": 2,
+      "visual_novelty": 5,
+      "predictability_balance": 4,
+      "resolution_satisfaction": 4
+    },
+    "rationale": "Scores are the analyst's reading of the pages, not observations of children."
+  },
+  "content_flags": [],
+  "age_suitability": {
+    "magicpaper": "suitable",
+    "notes": "OBSERVED: no peril; the sadness is about shame over his teeth. Peak research intensity 5 of 5 is joyful (the laugh, pages 9-10), about 2-3 on the engine's 0-3 scale; the sad pages are 3-4 of 5, about 1-2. Age band placed by the analyst at 3-4: 200 words, mean sentence 8 words, a four-fold refrain; it also suits 5-6. The rising laughter pages are energetic: for a bedtime mode, the quieter page 12 promise is the landing, not the HA spreads."
+  },
+  "metrics": {
+    "computed_by": "cli",
+    "pages": 12,
+    "total_words": 200,
+    "words_per_page": {
+      "min": 7,
+      "median": 14.0,
+      "max": 25
+    },
+    "mean_sentence_words": 8,
+    "longest_sentence": 13,
+    "type_token_ratio": 0.485,
+    "dialogue_ratio": 0.59,
+    "questions": 2,
+    "questions_per_page": 0.17,
+    "direct_address": 4,
+    "sound_words": 0,
+    "lexicon_note": "direct_address and sound_words are lexicon counts: a floor, not a measure. direct_address counts second-person words anywhere, dialogue included — it is not narrator-to-reader address",
+    "repetition": {
+      "repeated_phrases": {
+        "please help me find my laugh": 4,
+        "i can’t hear a laugh": 3,
+        "laughed and laughed": 2
+      },
+      "refrains": {},
+      "top_sentence_openers": {
+        "i": 5,
+        "please": 4,
+        "he": 2,
+        "then": 2,
+        "spotty": 1
+      },
+      "end_rhyme_pairs": 1,
+      "end_rhyme_note": "heuristic: consecutive lines sharing a final two letters"
+    }
+  },
+  "_template_help": {
+    "beats": "[{beat, start_page, end_page, intensity 0-5, function}] — research beats from vocab",
+    "characters": "[{id, name, role, age, personality, desire, fear, goal, problem, strengths, weakness, change, relation_to_protagonist, humor_source, tension_source}]",
+    "repetition": "[{type, description, pages, functions[], effective: true|false|null, why}]",
+    "anti_patterns": "[{id, pages, note}]",
+    "child_appeal_heuristic": "scores 1-5 per appeal dimension; label is set by the CLI"
+  },
+  "structure_notes": {
+    "search_tally": "Goal named page 1 (he has lost his laugh), asked for in words page 2. Failed tries before the find: 3 (page 2 Giraffe, page 3 Hippo, page 4 Warthog), each a different place (up, down, in). The fourth ask (page 5, Monkey) breaks the pattern with a question about cause; insight page 7 (wrong place); the find page 9. (OBSERVED)",
+    "structure": "plot: lost-and-found with a rule of three failed asks, then a change of kind of search (from places to feelings) (INFERRED)"
+  },
+  "craft": {
+    "causal_chain": [
+      {
+        "cause": "Spotty believes his big teeth frighten others",
+        "effect": "he grows sad and stops laughing",
+        "pages": [
+          1,
+          6
+        ],
+        "driver": "protagonist"
+      },
+      {
+        "cause": "he asks animals in three places for help",
+        "effect": "none can hear a laugh where they are",
+        "pages": [
+          2,
+          3,
+          4
+        ],
+        "driver": "protagonist"
+      },
+      {
+        "cause": "Monkey asks how he lost it instead of looking",
+        "effect": "the real reason comes out and Monkey sees he looked in the wrong place",
+        "pages": [
+          5,
+          6,
+          7
+        ],
+        "driver": "peer"
+      },
+      {
+        "cause": "Monkey tickles him with a feather",
+        "effect": "he laughs out loud",
+        "pages": [
+          8,
+          9
+        ],
+        "driver": "peer"
+      },
+      {
+        "cause": "his laugh rings out",
+        "effect": "all the animals laugh with teeth showing, and his fear is gone",
+        "pages": [
+          10,
+          12
+        ],
+        "driver": "peer"
+      }
+    ],
+    "ending": {
+      "type": "problem_solved",
+      "answers": "where is Spotty's lost laugh",
+      "last_page_move": "everyone laughs teeth-out; Spotty promises not to lose his laugh again",
+      "returns_to_opening": true,
+      "pages_after_resolution": 3
+    },
+    "writer_note": "Make the failed searches a rule of three that changes one word (up, down, in), each failure funny and tied to the helper's own home, then let the fourth helper change the kind of question (why, not where). For MagicPaper the child should take the last step: the friend asks the question, but the child realises the answer and does the thing that brings the laugh (or the lost feeling) back. For bedtime, end on the quiet promise rather than the loud laughter."
+  }
+}

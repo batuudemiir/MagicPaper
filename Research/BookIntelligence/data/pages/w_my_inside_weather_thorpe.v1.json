@@ -1,0 +1,598 @@
+{
+  "work_id": "w_my_inside_weather_thorpe",
+  "analysis_version": "1",
+  "edition_id": "e_bookdash_my_inside_weather",
+  "page_boundary_source": "publisher_layout",
+  "text_stored": true,
+  "pages": [
+    {
+      "page": 1,
+      "spread": false,
+      "text": "It’s easy to talk about the\nweather outside, even if it changes\nall the time.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 15,
+        "sentences": 1,
+        "mean_sentence_words": 15,
+        "longest_sentence": 15,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "SETUP",
+      "emotion": "calm",
+      "emotion_intensity": 1,
+      "characters": [
+        "girl"
+      ],
+      "location": "outside her house, sun and rain at once",
+      "action": "the girl leans at her window while the sky shows sun on one side and rain on the other",
+      "change": "The idea of outside weather is set up as easy to talk about, though it changes",
+      "question_created": "What other weather is there?",
+      "page_turn_mechanism": [
+        "anticipation"
+      ],
+      "page_turn_strength": 2,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "a small white house, a tree and a bush; a sun and a raincloud in the same sky"
+        ],
+        "only_in_image": "Sun and rain in the same sky: changeable weather shown at once.",
+        "functions": [
+          "environment",
+          "motif"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 2,
+      "spread": false,
+      "text": "But it’s hard to talk about the\nweather inside me. Sometimes it\nfeels like people don’t understand.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 17,
+        "sentences": 2,
+        "mean_sentence_words": 8.5,
+        "longest_sentence": 10,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "PROBLEM",
+      "emotion": "loneliness",
+      "emotion_intensity": 2,
+      "characters": [
+        "girl"
+      ],
+      "location": "no setting; thought clouds",
+      "action": "she stands thinking, surrounded by four thought bubbles of herself in different moods",
+      "change": "The problem: her inside weather is hard to talk about and people do not seem to understand",
+      "question_created": "What does inside weather feel like?",
+      "page_turn_mechanism": [
+        "question"
+      ],
+      "page_turn_strength": 3,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "four bubbles: a scowl under rain, a laugh with sun and flowers, a gloomy face in grey cloud, a smile with a bird in sunshine"
+        ],
+        "only_in_image": "The four bubbles preview the feelings to come, before the words name any.",
+        "functions": [
+          "extends_text",
+          "motif"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 3,
+      "spread": false,
+      "text": "Do you feel like that too?",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 6,
+        "sentences": 1,
+        "mean_sentence_words": 6,
+        "longest_sentence": 6,
+        "dialogue_ratio": 0.0,
+        "questions": 1,
+        "exclamations": 0,
+        "direct_address": 1,
+        "sound_words": 0
+      },
+      "beat": "PROBLEM",
+      "emotion": "curiosity",
+      "emotion_intensity": 2,
+      "characters": [
+        "girl",
+        "grandmother"
+      ],
+      "location": "an armchair at home",
+      "action": "she sits beside an older woman and shrugs; the text asks the reader if they feel this too",
+      "change": "The book turns to the reader with a question; the listening adult appears for the first time",
+      "question_created": "Does the reader feel this too?",
+      "page_turn_mechanism": [
+        "question",
+        "emotional_curiosity"
+      ],
+      "page_turn_strength": 4,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "the girl shrugs, palms up; the older woman in a headwrap and purple shawl looks at her"
+        ],
+        "only_in_image": "The adult who will listen at the end is already beside her; the shrug shows not-knowing.",
+        "functions": [
+          "expression",
+          "extends_text"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 4,
+      "spread": false,
+      "text": "Some days my mind is full of\nsunshine and rainbows. I feel like\nI can do anything.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 17,
+        "sentences": 2,
+        "mean_sentence_words": 8.5,
+        "longest_sentence": 10,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "DISCOVERY",
+      "emotion": "joy",
+      "emotion_intensity": 3,
+      "characters": [
+        "girl"
+      ],
+      "location": "no setting; sunny thought cloud",
+      "action": "eyes closed, arms out, she smiles under a sun-and-rainbow cloud",
+      "change": "Vignette 1: sunshine and rainbows = feeling she can do anything",
+      "question_created": "What are the other kinds of days like?",
+      "page_turn_mechanism": [
+        "pattern_continuation"
+      ],
+      "page_turn_strength": 3,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "yellow page; a rainbow corner"
+        ],
+        "only_in_image": "Her stance (arms out, eyes closed) is how 'can do anything' looks.",
+        "functions": [
+          "expression",
+          "mood"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [
+        "structure"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 5,
+      "spread": false,
+      "text": "On other days my head is full\nof fog and clouds. It’s hard\nto listen to what people are saying\nor to remember things.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 24,
+        "sentences": 2,
+        "mean_sentence_words": 12,
+        "longest_sentence": 13,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "DISCOVERY",
+      "emotion": "frustration",
+      "emotion_intensity": 2,
+      "characters": [
+        "girl"
+      ],
+      "location": "no setting; fog cloud",
+      "action": "she frowns, one hand up, under a grey fog cloud",
+      "change": "Vignette 2: fog and clouds = hard to listen or remember",
+      "question_created": "",
+      "page_turn_mechanism": [
+        "pattern_continuation"
+      ],
+      "page_turn_strength": 3,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "grey page; a heavy grey cloud above her"
+        ],
+        "only_in_image": "Her sideways, distracted look shows not listening.",
+        "functions": [
+          "expression",
+          "mood"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [
+        "structure"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 6,
+      "spread": false,
+      "text": "I sometimes wake up feeling like\nit’s windy and wild in my head.\nI feel tired and grumpy.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 18,
+        "sentences": 2,
+        "mean_sentence_words": 9,
+        "longest_sentence": 13,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "DISCOVERY",
+      "emotion": "frustration",
+      "emotion_intensity": 3,
+      "characters": [
+        "girl"
+      ],
+      "location": "no setting; swirling wind",
+      "action": "she holds her head as wind and leaves swirl around her",
+      "change": "Vignette 3: windy and wild on waking = tired and grumpy",
+      "question_created": "",
+      "page_turn_mechanism": [
+        "pattern_continuation"
+      ],
+      "page_turn_strength": 3,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "swirls of wind and green leaves fill the space around her"
+        ],
+        "only_in_image": "",
+        "functions": [
+          "expression",
+          "energetic_page"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [
+        "structure"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 7,
+      "spread": false,
+      "text": "And sometimes it feels like it’s\nraining inside me. It can be\na drizzle making me feel sad,\nor a storm making me feel angry.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 25,
+        "sentences": 2,
+        "mean_sentence_words": 12.5,
+        "longest_sentence": 16,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "ESCALATION",
+      "emotion": "frustration",
+      "emotion_intensity": 4,
+      "characters": [
+        "girl"
+      ],
+      "location": "no setting; rain and storm, split picture",
+      "action": "split picture: she cries in drizzle; she scowls with crossed arms under a lightning storm",
+      "change": "Vignette 4, the strongest: drizzle = sad, storm = angry",
+      "question_created": "What happens when inside and outside weather differ?",
+      "page_turn_mechanism": [
+        "new_information"
+      ],
+      "page_turn_strength": 3,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "a diagonal line splits two scenes: drizzle with a tear, a storm cloud with lightning"
+        ],
+        "only_in_image": "A tear on her cheek and crossed arms make sad and angry visible.",
+        "functions": [
+          "expression",
+          "mood"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [
+        "structure"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 8,
+      "spread": false,
+      "text": "Sometimes the weather inside\nme doesn’t match the\nweather outside.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 10,
+        "sentences": 1,
+        "mean_sentence_words": 10,
+        "longest_sentence": 10,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "COMPLICATION",
+      "emotion": "curiosity",
+      "emotion_intensity": 2,
+      "characters": [
+        "girl",
+        "dog"
+      ],
+      "location": "indoors by a window, raining outside",
+      "action": "she sits by a rainy window, looking content; a dog sleeps at her feet",
+      "change": "A new idea: inside weather need not match outside weather",
+      "question_created": "",
+      "page_turn_mechanism": [
+        "new_information"
+      ],
+      "page_turn_strength": 3,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "outside the window it pours; she looks dreamy and calm"
+        ],
+        "only_in_image": "The mismatch is only in the picture: she is calm while it rains outside.",
+        "functions": [
+          "contradicts_text",
+          "quiet_page"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [
+        "callback"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 9,
+      "spread": false,
+      "text": "Sometimes my inside weather\ndoesn’t match how I want to feel\nor how I think I should feel.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 18,
+        "sentences": 1,
+        "mean_sentence_words": 18,
+        "longest_sentence": 18,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "COMPLICATION",
+      "emotion": "sadness",
+      "emotion_intensity": 3,
+      "characters": [
+        "girl",
+        "dog"
+      ],
+      "location": "indoors by a window, sunny outside",
+      "action": "she sits by a sunny window with her chin in her hand, unhappy",
+      "change": "Harder idea: inside weather may not match how she wants or thinks she should feel",
+      "question_created": "Is that okay?",
+      "page_turn_mechanism": [
+        "question",
+        "emotional_curiosity"
+      ],
+      "page_turn_strength": 4,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "mirror of the previous page: same chair and dog, but sun and flowers outside and a glum face"
+        ],
+        "only_in_image": "The mirrored layout with the opposite weather shows the mismatch without words.",
+        "functions": [
+          "contradicts_text",
+          "quiet_page"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [
+        "structure"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 10,
+      "spread": false,
+      "text": "Is that okay?\n\nYes, of course it is.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 8,
+        "sentences": 2,
+        "mean_sentence_words": 4,
+        "longest_sentence": 5,
+        "dialogue_ratio": 0.0,
+        "questions": 1,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "TURN",
+      "emotion": "relief",
+      "emotion_intensity": 3,
+      "characters": [
+        "girl",
+        "grandmother"
+      ],
+      "location": "the armchair",
+      "action": "the question is asked and answered: yes, it is okay; the older woman talks to her",
+      "change": "Reassurance: mismatched feelings are fine",
+      "question_created": "What can she do about it?",
+      "page_turn_mechanism": [
+        "question"
+      ],
+      "page_turn_strength": 3,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "back on the armchair; the girl looks up, the older woman speaks"
+        ],
+        "only_in_image": "The answer comes from the adult's face and posture; the words do not say who speaks.",
+        "functions": [
+          "expression"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [
+        "callback"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 11,
+      "spread": false,
+      "text": "The best thing to do when we feel\nlike our inside weather is strange\nis to tell someone we love,\nand talk about it.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 24,
+        "sentences": 1,
+        "mean_sentence_words": 24,
+        "longest_sentence": 24,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "SOLUTION",
+      "emotion": "love",
+      "emotion_intensity": 3,
+      "characters": [
+        "girl",
+        "grandmother",
+        "dog"
+      ],
+      "location": "the armchair",
+      "action": "she leans into the older woman as they talk; the dog sits close",
+      "change": "Advice: tell someone you love and talk about it",
+      "question_created": "Will they understand?",
+      "page_turn_mechanism": [
+        "anticipation"
+      ],
+      "page_turn_strength": 2,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "she leans on the woman's lap, the dog looking up at them"
+        ],
+        "only_in_image": "",
+        "functions": [
+          "repeats_text"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 12,
+      "spread": false,
+      "text": "They’ve got inside weather too,\nand they’ll understand.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 8,
+        "sentences": 1,
+        "mean_sentence_words": 8,
+        "longest_sentence": 8,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "ENDING",
+      "emotion": "calm",
+      "emotion_intensity": 2,
+      "characters": [
+        "girl",
+        "grandmother",
+        "dog"
+      ],
+      "location": "the armchair",
+      "action": "she lies curled in the older woman's lap, eyes closed, with the dog; sun and rainbow clouds above",
+      "change": "The listener has inside weather too and understands; the girl is at rest",
+      "question_created": "",
+      "page_turn_mechanism": [
+        "none"
+      ],
+      "page_turn_strength": 1,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "the girl curled in the lap with closed eyes; sunny and rainbow thought clouds above them both"
+        ],
+        "only_in_image": "The shared thought clouds above both heads show the adult has inside weather too; she seems asleep, a calm close.",
+        "functions": [
+          "quiet_page",
+          "motif",
+          "mood"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [
+        "callback"
+      ],
+      "label": "OBSERVED"
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "work_id": "w_my_inside_weather_thorpe",
+  "title": "My inside weather",
+  "creators": [
+    {
+      "name": "Lara Berge",
+      "role": "illustrator"
+    },
+    {
+      "name": "Emma Beckett",
+      "role": "designer"
+    },
+    {
+      "name": "Jen Thorpe",
+      "role": "author"
+    },
+    {
+      "name": "Janita Low",
+      "role": "editor"
+    }
+  ],
+  "first_publication_year": 2018,
+  "original_language": "en",
+  "external_ids": {
+    "bookdash": "my-inside-weather",
+    "isbn": "978-1-928442-16-5"
+  },
+  "classification": {
+    "age_band": "5-6",
+    "age_band_basis": "analyst",
+    "story_types": [
+      "emotions",
+      "family",
+      "concept"
+    ],
+    "structures": [
+      "repeated-pattern",
+      "episodic"
+    ],
+    "tones": [
+      "reflective",
+      "comforting",
+      "calm"
+    ],
+    "visual_style": [
+      "illustration+short-text"
+    ],
+    "age_band_confidence": "LOW",
+    "age_band_note": "Book Dash publishes no per-book band. Placed by the analyst at 5-6: 190 words suit 3-4, but the weather metaphor and the idea of feelings not matching how one should feel need 5-6; also a talk-starter at 7-8."
+  },
+  "protagonist": {
+    "kind": "child",
+    "gender": "female"
+  },
+  "evidence": {
+    "popularity": [],
+    "quality": [],
+    "adult_interpretation": []
+  },
+  "content_flags": [],
+  "age_suitability": {
+    "magicpaper": "suitable",
+    "notes": "No peril; storm (anger) page mid-book, calm close in a loving adult's lap. A vignette list, not a plot: a model for reflective writing, not for a search or quest structure."
+  },
+  "editions": [
+    "e_bookdash_my_inside_weather"
+  ],
+  "rejected": null,
+  "created_at": "2026-12-21T02:59:23Z"
+}
