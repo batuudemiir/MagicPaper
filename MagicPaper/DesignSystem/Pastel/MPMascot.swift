@@ -38,7 +38,7 @@ enum Mascot: String, CaseIterable {
     /// Where the prototype uses it (keep this mapping when adding screens).
     var usage: String {
         switch self {
-        case .happy: "Masal sonu, rozet kazanınca, Rozetlerim"
+        case .happy: "Rozetlerim"
         case .curious: "Ana sayfa dünya sorusu, Neleri sever"
         case .calm: "Ebeveyn onayı"
         case .sleepy: "Bildirim izni, Yıldız bitti"
@@ -51,7 +51,7 @@ enum Mascot: String, CaseIterable {
         case .sleeping: "Uyku modu, Uyku kartı"
         case .walking: "Karşılama 3"
         case .front, .threeQuarter: "Yedek (rehber, pazarlama)"
-        case .cheer: "Okuma yolculuğum"
+        case .cheer: "Gündüz masal sonu, rozet anı, Okuma yolculuğum"
         }
     }
 }
@@ -64,6 +64,45 @@ struct MascotImage: View {
     var body: some View {
         RagiPuppet(mascot: mascot, width: width, act: act ?? mascot.defaultAct)
             .accessibilityHidden(true)
+    }
+}
+
+/// Dokununca tepki veren Ragi (karar: 23 Aralık 2026, Batuhan;
+/// `docs/HAREKET_SETI.md`): sırayla zıplar, takla atar, gıdıklanır. Uyuyan Ragi
+/// uyanmaz. Süs: VoiceOver'a gizli, hiçbir şey açmaz. Hareketi Azalt'ta yalnızca
+/// ses ve dokunuş kalır. Düğme ya da kart içindeki Ragi `MascotImage` kalır.
+struct MascotTouch: View {
+    let mascot: Mascot
+    var width: CGFloat
+    var act: RagiAct? = nil
+
+    @State private var reaction: RagiAct?
+    @State private var touches = 0
+
+    var body: some View {
+        MascotImage(mascot: mascot, width: width, act: reaction ?? restingAct)
+            .contentShape(Rectangle())
+            .onTapGesture(perform: react)
+    }
+
+    /// Dokunulduktan sonra bir kerelik iş (sevinç) yeniden oynamaz.
+    private var restingAct: RagiAct {
+        let own = act ?? mascot.defaultAct
+        return touches > 0 && RagiMotion.duration(own) > 0 ? .idle : own
+    }
+
+    private func react() {
+        guard reaction == nil else { return }
+        let options = mascot.touchReactions
+        let next = options[touches % options.count]
+        touches += 1
+        reaction = next
+        MPHaptics.tap()
+        MPSound.play(.ragi)
+        Task {
+            try? await Task.sleep(for: .seconds(RagiMotion.duration(next)))
+            reaction = nil
+        }
     }
 }
 
@@ -92,7 +131,7 @@ struct MascotSays: View {
     var mascotWidth: CGFloat = 64
     var body: some View {
         HStack(alignment: .bottom, spacing: 12) {
-            MascotImage(mascot: mascot, width: mascotWidth)
+            MascotTouch(mascot: mascot, width: mascotWidth)
             SpeechBubble(text: text).padding(.bottom, MPSpacing.sm)
             Spacer(minLength: 0)
         }
@@ -115,7 +154,7 @@ struct MPStateView<Actions: View, Extra: View>: View {
         VStack(spacing: 16) {
             ZStack(alignment: .bottom) {
                 Ellipse().fill(tone.soft).frame(width: 200, height: 150)
-                MascotImage(mascot: mascot, width: 190).padding(.bottom, MPSpacing.md)
+                MascotTouch(mascot: mascot, width: 190).padding(.bottom, MPSpacing.md)
             }
             .frame(height: 200)
             Text(LocalizedStringKey(title)).mpText(.page).multilineTextAlignment(.center).foregroundStyle(MPColor.textPrimary)

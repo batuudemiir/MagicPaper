@@ -759,6 +759,12 @@ enum MP {
         /// İlk açılışta çıkartmaların ve Ragi'nin sahneye yaylanarak girişi: biraz
         /// taşar, yerine oturur. Yalnızca `IntroFlowView`; Reduce Motion'da çapraz geçiş.
         static let pop     = Animation.spring(response: 0.5, dampingFraction: 0.64)
+        /// Jöle: kâğıdın ve Ragi'nin iki kez salınıp oturması (karar: 23 Aralık
+        /// 2026, Batuhan; `docs/HAREKET_SETI.md`). Bırakılan düğmede ve kazanılan
+        /// şeyin yerine konmasında. Metin satırı, sayfa ve ebeveyn listesi taşımaz.
+        static let jelly   = Animation.spring(response: jellyResponse, dampingFraction: jellyDamping)
+        static let jellyResponse: Double = 0.4
+        static let jellyDamping: Double = 0.4
         /// Ortam hareketi: ana sayfa bulutlarının birkaç noktalık gidip gelişi.
         /// Bir tepki değil, bir dekor; yalnızca Reduce Motion kapalıyken başlar.
         static let ambient = Animation.easeInOut(duration: 14).repeatForever(autoreverses: true)
@@ -796,8 +802,32 @@ enum MP {
             /// Masal sonunda kazanılanların arası ve geceye kararış.
             static let reveal: Double = 0.34
             static let nightFade: Double = 0.9
-            /// Masal sonundaki kâğıt yıldız patlamasının ömrü.
-            static let burst: Double = 1.8
+            /// Masal sonundaki kâğıt patlamasının ömrü.
+            static let burst: Double = 2.4
+            /// Kutlama ve dokunma tepkisi oynarken kare aralığı; sakin Ragi `frame`'de kalır.
+            static let fluid: Double = 1.0 / 60
+            /// Dokunma tepkileri: havada kalma ve gıdıklanma süresi.
+            static let leapAir: Double = 0.56
+            static let flipAir: Double = 0.64
+            static let tickle: Double = 0.9
+        }
+
+        /// Rozet mührünün akışı, saniye (`SealMotion`, karar: 23 Aralık 2026).
+        /// Hazırlık, vuruş, kısa donma, sonra renk ve Ragi. Günlük kutlama 2,5 sn'yi geçmez.
+        enum SealBeat {
+            static let ringEnd: Double = 0.35
+            static let rise: Double = 0.12
+            static let drop: Double = 0.42
+            static let hit: Double = 0.54
+            /// Vuruşta her şeyin durduğu an: ağırlık buradan gelir.
+            static let hold: Double = 0.07
+            static let wipe: Double = 0.44
+            static let ragi: Double = 0.74
+            static let title: Double = 0.9
+            static let letterGap: Double = 0.026
+            static let detail: Double = 1.2
+            static let button: Double = 1.4
+            static let total: Double = 2.3
         }
 
         static let sink: CGFloat = 2
@@ -946,12 +976,14 @@ struct MPPressStyle: ButtonStyle {
         let edge: Color? = if case .onEdge(let color) = feel { color } else { nil }
         // Basınca kendi alt kenarına çöker (kısa eğri), bırakınca yaylanarak
         // geri gelir (tek spring): "dokundum" hissi yalnızca küçülmeden gelmez.
+        // Bırakınca jöle eğrisi (23 Aralık 2026): kâğıt düğme bir kez salınır.
         return configuration.label
             .scaleEffect(held && feel == .sink ? MP.M.scale : 1)
+            .scaleEffect(x: held && edge != nil ? 1.012 : 1, y: held && edge != nil ? 0.97 : 1, anchor: .bottom)
             .offset(y: held ? (edge == nil ? MP.M.sink : MP.E.widthLG) : 0)
             .brightness(held ? -0.03 : 0)
             .opacity(dims ? MP.M.pressDim : 1)
-            .animation(pressed ? MP.M.press : MP.M.spring, value: pressed)
+            .animation(pressed ? MP.M.press : (moves ? MP.M.jelly : MP.M.easeOut), value: pressed)
             // Kenar kaymanın dışında: yüz iner, kenar yerinde kalır.
             .background { if let edge { Capsule().fill(edge).offset(y: MP.E.widthLG) } }
     }

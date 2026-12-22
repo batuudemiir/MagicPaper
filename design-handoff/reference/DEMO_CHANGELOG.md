@@ -1,3 +1,14 @@
+### 2026-12-23 · claude/project-thread-thrgkq · Hareket seti, 1. aşama
+
+- Batuhan hareket galerisindeki 18 sahneyi onayladı ve bu dilin diğer ekranlara da yayılmasını istedi. `docs/HAREKET_SETI.md`: dil, kurallar, ekran ekran harita ve bilerek sakin kalan yerler. AGENTS.md Hareket ve Ragi kuralları buna göre güncellendi.
+- Rozet anı mühür oldu: arma yükselir, vurur, bir an donar; renk sayfaya yayılır, Ragi sıçrar, başlık harf harf gelir. Ses ve titreşim vuruşta. Oynarken dokunmak sona atlar.
+- Ragi'nin kulakları ve iki kolu ayrı oynuyor, zıplayınca geç kalıp oturuyor (13 uyanık poz, `RagiBones.metal`). Dokununca sırayla sıçrar, takla atar, gıdıklanır (`MascotTouch`): masal sonu, ana sayfa, Kitaplık, Profil, Okuma yolculuğum, menü sayfaları, boş durumlar ve konuşan Ragi. Uyuyan Ragi uyanmaz.
+- Masal sonundaki kâğıt masalın moduna göre: macerada yaprak ve pusula, öğrenmede harf ve kalem, gündüz uyku masalında yıldız ve ay.
+- Birincil düğme bırakınca jöle eğrisiyle oturur (`MP.M.jelly`).
+- Düzeltilen eski hata: masal sonu yaprağı önceden çizilince Ragi'nin zıplaması görünmeden bitebiliyordu; sevinç artık yaprak açılınca başlar.
+- Bilerek değişmedi: gece masal sonu, uyku, okuyucu sayfası, ebeveyn alanı, paywall. Haritadaki 2. ve 3. aşama yazılmadı.
+- Test: `MotionSetTests` eklendi. Bu ortamda Xcode yok: derleme ve testler yerelde çalıştırılmadı, GitHub koşusuna bırakıldı. Cihazda ve simülatörde görülmedi. `design_law_check` temiz. Eklem tablosu gerçek çizimlerde ayrı bir betikle bakıldı, yırtılma yok.
+
 ### 2026-12-18 · claude/project-thread-em6evx · EMA anlatıcısı: telefonda derleme düzeltmeleri
 
 - `EMAModel.init`: iç `session(_:)` fonksiyonu `self.env`'i init bitmeden yakalıyordu (derleme hatası); `env` yerel sabite alındı.

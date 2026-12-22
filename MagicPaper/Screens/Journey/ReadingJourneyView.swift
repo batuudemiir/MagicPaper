@@ -41,7 +41,7 @@ struct ReadingJourneyView: View {
     private func weekCard(_ journey: ReadingJourney) -> some View {
         VStack(spacing: MPSpacing.xs) {
             if !typeSize.isAccessibilitySize {
-                MascotImage(mascot: .cheer, width: MPSize.minTouchHero * 2)
+                MascotTouch(mascot: .cheer, width: MPSize.minTouchHero * 2)
                     .padding(MPSpacing.sm)
                     .background(MPWorldTone.yellow.soft, in: Circle())
                     .accessibilityHidden(true)

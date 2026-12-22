@@ -116,36 +116,24 @@ extension HomeScenePhase {
 
 /// Sahnenin üstündeki Ragi: markanın kendi görseli, ayrı katman. Gündüz kitap
 /// okur ve yavaşça nefes alır; gece uyur. Açılışta tepeye süzülür, dokununca
-/// bir kez zıplar. Reduce Motion açıkken yerinde durur. Süs: erişilebilirlikten gizli.
+/// tepki verir (`MascotTouch`), gece uyanmaz. Reduce Motion açıkken yerinde durur. Süs: erişilebilirlikten gizli.
 struct HomeSceneMascot: View {
     let isNight: Bool
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var appeared = false
-    @State private var hop = false
 
     var body: some View {
         ZStack {
-            MascotImage(mascot: .reading, width: 92).opacity(isNight ? 0 : 1)
-            MascotImage(mascot: .sleeping, width: 104).opacity(isNight ? 1 : 0)
+            MascotTouch(mascot: .reading, width: 92).opacity(isNight ? 0 : 1).allowsHitTesting(!isNight)
+            MascotTouch(mascot: .sleeping, width: 104).opacity(isNight ? 1 : 0).allowsHitTesting(isNight)
         }
-        .offset(y: hop ? -14 : 0)
         .offset(y: appeared ? 0 : 24)
         .opacity(appeared ? 1 : 0)
         .animation(MP.M.gated(MP.M.slow), value: isNight)
-        .contentShape(Rectangle())
-        .onTapGesture {
-            guard !reduceMotion, !hop else { return }
-            MPHaptics.tap()
-            withAnimation(MP.M.spring) { hop = true }
-            Task {
-                try? await Task.sleep(for: .milliseconds(220))
-                withAnimation(MP.M.spring) { hop = false }
-            }
-        }
         .onAppear {
             if reduceMotion { appeared = true; return }
-            withAnimation(MP.M.spring.delay(0.15)) { appeared = true }
+            withAnimation(MP.M.jelly.delay(0.15)) { appeared = true }
         }
         .accessibilityHidden(true)
     }

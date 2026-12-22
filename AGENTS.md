@@ -247,7 +247,9 @@ history: `docs/MagicPaper_Design_System.md`.
 - Cam (Liquid Glass) yalnızca içeriğin üstünde yüzen gezinme kontrollerinde: alt sekme çubuğu ve okuyucunun yüzen kontrolleri: kapat, favori/ayarlar kapsülü, alt çubuk ve sayfa kaydırıcısı (karar: 21 Ekim 2026). Yalnızca sistemin `glassEffect`'i, ayarı `MP.Glass`'tan; elle yapılmış cam taklidi yok. Çocuk alanının alt çubuğu bütün sürümlerde kendi çubuğumuz (`KidTabBar`; karar: 13 Kasım 2026, Batuhan, 9 Aralık 2026'de yeniden; 22 Ekim'deki "iOS 26'da sistemin `TabView`'ı" kararının yerine): dört sekme cam kapsülde, "Masal yaz" yanında ayrı, marka renginde sert kenarlı dairede (cam değil), seçilmez, masal yazmayı açar; sürükleyerek seçme bizde, lavanta seçim yastığı parmağı izleyerek kayar. Kart, sayfa, sheet ve içerik butonu cam olmaz. iOS 26 öncesi yedek `.ultraThinMaterial` + `MP.C.edgeGlass`; Saydamlığı Azalt açıkken opak `MP.C.surfaceCard`. Üst başlıklar henüz bu kurala dahil değil.
 
 **Hareket**
-- Süre ve eğri yalnızca `MP.M` (`press`, `easeOut`, `base`, `slow`, `page`). Tek spring: `MP.M.spring`.
+- **Hareket seti** (karar: 23 Aralık 2026, Batuhan; `docs/HAREKET_SETI.md`): uygulamanın hareketi tek dilden gelir: hazırlık, vuruş, kısa donma, takip. Hangi ekrana hangi hareketin gideceği o belgenin haritasındadır; yeni ekran haritaya satır ekler. Sakin kalan yerler: okunan sayfa, gece ve uyku, ebeveyn odası, paywall, ebeveyn kapısı, silme ve hata.
+- Süre ve eğri yalnızca `MP.M` (`press`, `easeOut`, `base`, `slow`, `page`; kutlamalar `RagiBeat` ve `SealBeat`). Spring iki tane: `MP.M.spring` (yerleşim, seçim) ve `MP.M.jelly` (bırakılan düğme, yerine konan ödül, Ragi'nin gelişi). `MP.M.pop` yalnızca ilk açılışta ve Masal yazılıyor'da.
+- Günlük kutlama en çok 2,5 sn, nadir büyük an en çok 3,5 sn; dokununca sona atlar. Ekran başına aynı anda tek kahraman hareket. Aynı an iki kez kutlanmaz.
 - Her animasyon Reduce Motion'dan geçer (`MP.M.gated(...)` ya da `accessibilityReduceMotion`) ve kapalıyken anlamı koruyan bir alternatifi olur (çapraz geçiş), boşluk değil.
 - Basma davranışı yalnızca `MPPressStyle`. Sürüklerken hiçbir şey zıplamaz, parlamaz, titremez.
 
@@ -280,7 +282,7 @@ history: `docs/MagicPaper_Design_System.md`.
 - Her çocuk ekranında bir Ragi (karar: 16 Ekim 2026): karşılama, konuşma balonu (`MascotSays`) ya da sahne. Ekran başına en fazla bir Ragi, tek duygu; ebeveyn alanında Ragi yok.
 - İstisnalar (karar: 23 Ekim 2026): okuyucu sayfaları (masal sonunda var), klasik detay ve seri sahnesi (boyalı sahne ekranın kahramanı), ebeveyn kapısı, ve bir akışın Ragi'li adımından hemen sonraki seçim adımı ("Masalda kimler olsun?").
 - Ragi yalnızca `MascotImage` / `MascotSays` / `MPStateView` ile; poz `Mascot` kataloğundan, ekrana göre (`Mascot.usage`).
-- Hareket yalnızca `MascotImage`'ın kuklası (`RagiMotion`, `docs/RAGI.md`); ekran Ragi'ye kendi nefesini eklemez. Zıplama yalnızca gündüz masal sonu ve dokununca. Ses yalnızca `MPSound`; uyku vaktinde ve masal okunurken çalmaz (karar: 7 Kasım 2026).
+- Hareket yalnızca `MascotImage`'ın kuklası (`RagiMotion`, `docs/RAGI.md`); ekran Ragi'ye kendi nefesini eklemez. Zıplama yalnızca gündüz masal sonu, rozet anı ve dokununca (`MascotTouch`: sıçrama, takla, gıdıklanma; karar: 23 Aralık 2026, Batuhan). Uyuyan Ragi dokununca uyanmaz. Ses yalnızca `MPSound`; uyku vaktinde ve masal okunurken çalmaz (karar: 7 Kasım 2026).
 
 **İkon**
 - İkon yalnızca `MPIcon`, boyut `MP.G`'den.

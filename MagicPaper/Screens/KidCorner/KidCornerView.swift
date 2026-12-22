@@ -404,7 +404,7 @@ struct KidCornerView: View {
 }
 
 /// Ekranın Ragi'si: açılışta süzülerek gelir, yavaşça nefes alır, dokununca
-/// bir kez zıplar (ana sayfadaki `HomeSceneMascot` ile aynı hareket dili).
+/// tepki verir (`MascotTouch`; ana sayfadaki `HomeSceneMascot` ile aynı dil).
 /// Reduce Motion açıkken yerinde durur. Süs: erişilebilirlikten gizli.
 struct RagiGreeting: View {
     let mascot: Mascot
@@ -412,27 +412,14 @@ struct RagiGreeting: View {
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var appeared = false
-    @State private var hop = false
 
     var body: some View {
-        MascotImage(mascot: mascot, width: width)
-            .offset(y: hop ? -12 : 0)
+        MascotTouch(mascot: mascot, width: width)
             .offset(y: appeared ? 0 : MP.S.x5)
             .opacity(appeared ? 1 : 0)
-            .contentShape(Rectangle())
-            .onTapGesture {
-                guard !reduceMotion, !hop else { return }
-                MPHaptics.tap()
-                MPSound.play(.ragi)
-                withAnimation(MP.M.spring) { hop = true }
-                Task {
-                    try? await Task.sleep(for: .milliseconds(220))
-                    withAnimation(MP.M.spring) { hop = false }
-                }
-            }
             .onAppear {
                 if reduceMotion { appeared = true; return }
-                withAnimation(MP.M.spring.delay(0.1)) { appeared = true }
+                withAnimation(MP.M.jelly.delay(0.1)) { appeared = true }
             }
             .accessibilityHidden(true)
     }
