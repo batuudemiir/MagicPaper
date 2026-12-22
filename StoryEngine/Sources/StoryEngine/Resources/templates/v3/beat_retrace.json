@@ -46,7 +46,7 @@
     },
     {
       "id": "rt_s_05",
-      "text": "Bazen ileride değil geride olur. {{child.name}} bunu o gün öğrendi. Geri döndü, yavaşladı ve gördü. Geri dönmek kaybetmek değilmiş.",
+      "text": "{{child.name}} ileride bulamayınca durdu ve arkasına döndü. Geldiği yoldan yavaş yavaş yürüdü. İşte oradaydı! Demin yanından geçip gitmişti.",
       "requiredSlots": [
         "child.name"
       ],

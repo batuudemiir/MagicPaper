@@ -39,7 +39,7 @@
     },
     {
       "id": "ev_s_03",
-      "text": "Konuştular. Uzun uzun değil, sadece birkaç cümle. Ama o birkaç cümle aradaki her şeyi düzeltmeye yetti. Konuşmadan anlaşmak mümkün değilmiş.",
+      "text": "Konuştular. Uzun uzun değil, sadece birkaç cümle. Biri anlattı, öbürü \"Ben onu bilmiyordum,\" dedi. Sonra öbürü anlattı. En sonunda ikisi birden güldü.",
       "requiredSlots": [],
       "lengthClass": "solo",
       "move": "a_few_sentences_was_enough",

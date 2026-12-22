@@ -21,6 +21,14 @@
 - Bilerek değişmedi: gece masal sonu, uyku, okuyucu sayfası, ebeveyn alanı, paywall. Haritadaki 2. ve 3. aşama yazılmadı.
 - Test: `MotionSetTests` eklendi. Bu ortamda Xcode yok: derleme ve testler yerelde çalıştırılmadı, GitHub koşusuna bırakıldı. Cihazda ve simülatörde görülmedi. `design_law_check` temiz. Eklem tablosu gerçek çizimlerde ayrı bir betikle bakıldı, yırtılma yok.
 
+### 2026-12-23 · claude/project-thread-xmcs5b · Yapay ses temizliği 2: motorda 64 satır
+
+- Özdeyişle biten, dersi açıkça söyleyen ya da boş "X değil, Y" kuran 64 satır yeniden yazıldı: 9-10 yaşta 39, 7-8'de 10, 5-6 ve seride 15. Her satır artık bir hareketle, sesle ya da sözle bitiyor. İstek: Batuhan, 23 Aralık 2026.
+- Kimlikler, yuvalar, uzunluk sınıfları, hareket kimlikleri, sözlük kelimeleri ve görsel etiketler aynı.
+- `k01-legacy-book-fixtures.json`: `sr_p_07` geçen iki sayfanın metni yeni satıra göre güncellendi.
+- Metin denetimi: `validate_beat_corpus.py` main'de `check_partitioned_pools` içinde çöküyor (`visual` alanı sözlük listesi). Betik değiştirilmedi; o alan dışarıda bırakılarak önce ve sonra koşuldu: 145 bulgu 141'e indi, yeni bulgu yok. Kalan 141 bulgu bu işten önce de vardı.
+- Swift testleri yerelde koşulmadı (Linux), CI'da koşuyor.
+
 ### 2026-12-18 · claude/project-thread-em6evx · EMA anlatıcısı: telefonda derleme düzeltmeleri
 
 - `EMAModel.init`: iç `session(_:)` fonksiyonu `self.env`'i init bitmeden yakalıyordu (derleme hatası); `env` yerel sabite alındı.

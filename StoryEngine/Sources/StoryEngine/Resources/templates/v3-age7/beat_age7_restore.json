@@ -17,7 +17,7 @@
       "id": "a7_rs_01",
       "visual": [{"subject": "companion", "presence": "present", "states": []}],
       "visualReview": "auto",
-      "text": "{{companion.name}} aradığı şeye kavuştu. Sevincini saklayamadı, olduğu yerde dönüp durdu. {{child.name}} onu izlerken anladı: bu sevinç, sabırla aramanın sonucuydu.",
+      "text": "{{companion.name}} aradığı şeye kavuştu. Sevincini saklayamadı, olduğu yerde dönüp durdu. {{child.name}} kaç yere baktıklarını saymaya çalıştı ama onu izlerken sayıyı şaşırdı.",
       "requiredSlots": [
         "companion.name",
         "child.name"
@@ -155,7 +155,7 @@
       "id": "a7_rs_10",
       "visual": [{"subject": "companion", "presence": "present", "states": []}],
       "visualReview": "auto",
-      "text": "{{companion.name}} aradığını yerine koydu ve her günkü işine döndü, sanki ara vermemiş gibi. {{child.name}} buna şaşırdı, sonra anladı: rahatlamak bazen yalnızca sıradan bir güne dönmekti.",
+      "text": "{{companion.name}} aradığını yerine koydu ve her günkü işine döndü. Sanki hiç ara vermemişti. {{child.name}} önce şaşırdı, sonra yanına oturup onu izledi.",
       "requiredSlots": [
         "companion.name",
         "child.name"
@@ -276,7 +276,7 @@
       "id": "a7_rs_h2_06",
       "visual": [{"subject": "companion", "presence": "present", "states": []}],
       "visualReview": "auto",
-      "text": "Son çabayı ikisi birlikte yaptı ve oldu. {{companion.name}} olduğu yerde sevinçle döndü. {{child.name}} onu izlerken anladı: bazı işler iki kişilikti, ve bu da onlardan biriydi.",
+      "text": "Son çabayı ikisi birlikte yaptı ve oldu. {{companion.name}} olduğu yerde sevinçle döndü. {{child.name}} yorgun kollarını salladı. \"Bunu tek başıma yapamazdım,\" dedi.",
       "requiredSlots": [
         "child.name",
         "companion.name"

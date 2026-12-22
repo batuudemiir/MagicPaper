@@ -41,7 +41,7 @@
     },
     {
       "id": "a9_fc_03",
-      "text": "{{child.name}} en zor kısmın yürümek değil, başlamak olduğunu fark etti. Başladıktan sonra adımlar kendi kendine çoğalıyordu. Bu bilgiyi aklının bir köşesine kaydetti. Belki bir gün başka bir eşiğin önünde yine işine yarardı.",
+      "text": "İlk adımı atması epey sürmüştü. {{child.name}} ikincisini attığını ancak üçüncüde fark etti. Durdu, geriye baktı ve güldü. Dördüncüyü bilerek attı, biraz da gösterişle. Kimse bakmıyordu ama olsun, kendisi görmüştü. Gerisi arka arkaya geldi.",
       "requiredSlots": [
         "child.name"
       ],

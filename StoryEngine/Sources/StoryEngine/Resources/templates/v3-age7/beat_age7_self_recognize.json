@@ -193,7 +193,7 @@
     },
     {
       "id": "a7_src_04",
-      "text": "{{child.name}} bir şey öğrendi: küçük bir adım, büyük bir yolu başlatabiliyordu.",
+      "text": "{{child.name}} ilk adımını düşündü. Küçücüktü ama bütün yol onun arkasından gelmişti.",
       "requiredSlots": [
         "child.name"
       ],

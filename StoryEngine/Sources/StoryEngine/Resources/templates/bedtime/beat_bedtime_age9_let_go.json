@@ -28,7 +28,7 @@
       "id": "b9_lg_02",
       "visual": [{"subject": "companion", "presence": "remembered", "states": []}],
       "visualReview": "auto",
-      "text": "\"Sen kendi köşende daha rahat uyursun,\" dedi {{child.name}}. {{companion.name}}'i biraz daha konuşturmayı düşündü, ama pervaz ona tam göreydi ve gözleri ağırdı. Konuşturmadı. Bazen yardım, birinden hiçbir şey istememekti. Bu gece {{companion.name}}'ten istenecek tek şey, derin ve rahat bir uykuydu. O da yolda görünüyordu.",
+      "text": "\"Sen kendi köşende daha rahat uyursun,\" dedi {{child.name}}. {{companion.name}}'i biraz daha konuşturmayı düşündü, ama pervaz ona tam göreydi ve gözleri ağırdı. Aklındaki soruyu sabaha bıraktı, sadece iyi geceler diledi. {{companion.name}}'ten cevap yerine uzun bir esneme geldi.",
       "requiredSlots": [
         "child.name",
         "companion.name"
@@ -103,7 +103,7 @@
       "id": "b9_lg_07",
       "visual": [{"subject": "companion", "presence": "present", "states": []}],
       "visualReview": "auto",
-      "text": "{{child.name}} perdeyi yarıya kadar bıraktı. Böylece {{companion.name}} ay ışığını görebilecek, ama ışık gözüne girmeyecekti. \"İyi uykular,\" dedi. Sonra konuşmayı bıraktı ve başını kendi yastığına çevirdi. Bazı iyi geceler, söylendikten sonra susulunca tamamlanırdı. Bu da onlardan biriydi; kısa, alçak ve tam yerinde.",
+      "text": "{{child.name}} perdeyi yarıya kadar bıraktı. Böylece {{companion.name}} ay ışığını görebilecek, ama ışık gözüne girmeyecekti. \"İyi uykular,\" dedi. Sonra konuşmayı bıraktı ve başını kendi yastığına çevirdi. Perdenin arasından giren ince ışık yorganın üstüne düşüyordu. Ayağını biraz çekip ona yer açtı.",
       "requiredSlots": [
         "child.name",
         "companion.name"

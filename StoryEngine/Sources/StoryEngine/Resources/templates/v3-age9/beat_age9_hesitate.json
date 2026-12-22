@@ -41,7 +41,7 @@
     },
     {
       "id": "a9_hz_03",
-      "text": "{{child.name}} kendine bir soru sordu: neden durmuştu? Cevap ilginçti. Gitmek istemediği için değil, gitmeden önce her şeyi görmek istediği için. Bunu anlayınca durmanın bir kusur değil, bir alışkanlık olduğunu düşündü. Hatta oldukça işe yarar bir alışkanlık.",
+      "text": "{{child.name}} kendine bir soru sordu: neden durmuştu? Cevabı bulması uzun sürmedi. Gitmeden önce her şeyi görmek istiyordu. O yüzden işi sıraya koydu: önce sola baktı, sonra sağa, en son yukarıya. Yukarıda bakılacak bir şey yoktu ama sırayı bozmadı.",
       "requiredSlots": [
         "child.name"
       ],
@@ -65,7 +65,7 @@
     },
     {
       "id": "a9_hz_05",
-      "text": "{{child.name}} içinden üçe kadar saydı ve üçte gitmedi. Beşe kadar saydı, beşte de gitmedi. Sonunda saymayı bıraktı ve güldü. Sayılar işe yaramıyordu; ona gereken şey zaman değil, bir plandı. Plan da ancak dikkatle bakınca gelirdi.",
+      "text": "{{child.name}} içinden üçe kadar saydı ve üçte gitmedi. Beşe kadar saydı, beşte de gitmedi. Sonunda saymayı bıraktı ve güldü. Sayılar işe yaramıyordu; ona bir plan gerekiyordu. Eğilip önüne dikkatle baktı ve ilk ayağını nereye koyacağını seçti.",
       "requiredSlots": [
         "child.name"
       ],

@@ -32,7 +32,7 @@
     },
     {
       "id": "a7_pw_03",
-      "text": "Hiçbir şey bir anda olmadı. {{child.name}} bunu öğrendi: bazı işler yalnızca zamanla biter. Yanına oturdu, kitabını açtı ve acele etmeden bekledi.",
+      "text": "Hiçbir şey bir anda olmadı. {{child.name}} yanına oturdu ve kitabını açtı. Her sayfadan sonra başını kaldırıp baktı. Kitap bitince başa döndü.",
       "requiredSlots": [
         "child.name"
       ],

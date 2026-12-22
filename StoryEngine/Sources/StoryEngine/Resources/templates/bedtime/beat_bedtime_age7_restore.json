@@ -58,7 +58,7 @@
       "id": "bt7_rs_04",
       "visual": [{"subject": "companion", "presence": "present", "states": []}],
       "visualReview": "auto",
-      "text": "Bir süre sonra {{companion.name}} hiç kıpırdamadı. Uyumuştu. {{child.name}} içinden sevindi ama sesini çıkarmadı. Bazı sevinçler fısıltıyla bile fazla gürültülüydü.",
+      "text": "Bir süre sonra {{companion.name}} hiç kıpırdamadı. Uyumuştu. {{child.name}} içinden sevindi ama sesini çıkarmadı. Sadece yorganın altında ayak parmaklarını oynattı.",
       "requiredSlots": [
         "companion.name",
         "child.name"

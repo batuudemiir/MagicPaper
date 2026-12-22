@@ -29,7 +29,7 @@
     },
     {
       "id": "a9_sr_02",
-      "text": "Geriye dönüp bakınca {{child.name}} kendinde yeni bir huy fark etti. \"Bilmiyorum\" demek, ona artık kapı kapatmak değil, kapı açmak gibi geliyordu.",
+      "text": "Geriye dönüp bakınca {{child.name}} bugün kaç kez \"Bilmiyorum\" dediğini saydı: tam dört. Sabah olsa birini bile zor söylerdi.",
       "requiredSlots": [
         "child.name"
       ],
@@ -89,7 +89,7 @@
     },
     {
       "id": "a9_sr_07",
-      "text": "{{child.name}} fark etti ki cevabı bulduran şey hızı değil, dikkatiydi. Bu, aklının bir köşesinde sakladığı küçük bir bilgi oldu.",
+      "text": "{{child.name}} o gün hiç acele etmemişti. Yine de cevabı bulduran ayrıntıyı ilk gören oydu. Bunu kendine bir kez daha anlattı.",
       "requiredSlots": [
         "child.name"
       ],
@@ -101,7 +101,7 @@
     },
     {
       "id": "a9_src_01",
-      "text": "{{child.name}} kendi hakkında yeni bir şey öğrendi: durup bakmak onu yavaşlatmıyordu, tam tersine doğru yere götürüyordu.",
+      "text": "{{child.name}} bugün kaç kez durup baktığını düşündü. Her duruştan sonra doğru yere biraz daha yaklaşmıştı, üstelik geç de kalmamıştı.",
       "requiredSlots": [
         "child.name"
       ],
@@ -137,7 +137,7 @@
     },
     {
       "id": "a9_src_04",
-      "text": "{{child.name}} fark etti ki büyük bir yol, küçük bir adımla başlıyordu. Bunu okumuştu, ama bugün ilk kez kendi ayaklarıyla öğrenmişti.",
+      "text": "Büyük yolların küçük bir adımla başladığını {{child.name}} bir yerde okumuştu. Bugün kendi ilk adımını tarif edebilirdi: sağ ayakla ve biraz yamuk.",
       "requiredSlots": [
         "child.name"
       ],
