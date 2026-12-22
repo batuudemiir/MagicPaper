@@ -50,11 +50,11 @@ struct MPCatalogMotionExamples: View {
     }
 
     private var shelf: some View {
-        MPCatalogSample(title: "Sırayla geliş", note: "Rafa dizilen kitaplar ve basılan damgalar (`mpArrival`).") {
+        MPCatalogSample(title: "Sırayla geliş", note: "Yükselen karolar ve basılan damgalar (`mpArrival`).") {
             VStack(spacing: MP.S.x4) {
                 HStack(spacing: MP.S.x3) {
                     ForEach(0..<4, id: \.self) { index in
-                        MPIconTile(systemImage: "book", tone: .lav, size: MPSize.iconTile).mpArrival(index, .shelf)
+                        MPIconTile(systemImage: "book", tone: .lav, size: MPSize.iconTile).mpArrival(index)
                     }
                 }
                 HStack(spacing: MP.S.x3) {

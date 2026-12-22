@@ -36,6 +36,8 @@ struct ContentView: View {
     /// Masal yazma açılırken kitaplıktaki masal sayısı: yeni masal yazıldıysa
     /// kapanınca Kitaplık açılır (9 Aralık incelemesi: yazılan masal görünmüyordu).
     @State private var storyCountWhenCreationOpened = 0
+    /// Okuyucuda en son açılan masal; kapanınca ayracı iner.
+    @State private var lastRead: UUID?
 
     var body: some View {
         content
@@ -175,6 +177,7 @@ struct ContentView: View {
                 app.creationPreset = nil
                 app.creationFamilyID = nil
                 createFromBar = false
+                app.creationZoomID = nil
                 if app.router.tab == .gunluk, storyManager.stories.count > storyCountWhenCreationOpened {
                     app.router.kidPaths[app.router.tab] = []
                     app.router.tab = .library
@@ -182,8 +185,7 @@ struct ContentView: View {
                 app.runAfterReader()
             }) {
                 StoryCreationFlow(preset: app.creationPreset, family: app.creationFamilyID).environmentObject(app).environmentObject(settings)
-                    .mpZoomDestination(KidTabBar.createZoomID,
-                                       in: createFromBar && !reduceMotion ? createZoom : nil)
+                    .mpZoomDestination(app.creationZoomID ?? KidTabBar.createZoomID, in: creationZoom)
             }
             .sheet(item: $app.actionsStory, onDismiss: {
                 if let next = app.pendingRead {
@@ -199,10 +201,12 @@ struct ContentView: View {
             .fullScreenCover(item: $app.readerStory, onDismiss: {
                 app.readerStartPage = nil
                 app.readerZoomID = nil
+                app.bookmark = lastRead.map { MPAppState.Bookmark(storyID: $0) }
                 MPSurfaceSync.refresh()
                 app.runAfterReader()
             }) { story in
                 StoryReaderView(story: story, startingPage: app.readerStartPage).environmentObject(app).environmentObject(settings)
+                    .onAppear { lastRead = story.id }
                     .mpZoomDestination(story.id.uuidString,
                                        in: app.readerZoomID == story.id && !reduceMotion ? readerZoom : nil)
             }
@@ -285,6 +289,13 @@ struct ContentView: View {
             if isParent { app.avatarPickerProfileID = nil }
         }
         .animation(reduceMotion ? MP.M.easeOut : MP.M.base, value: app.router.isParentMode)
+    }
+
+    /// Yazma ekranı alt çubuğun dairesinden ya da ana sayfadaki mod karosundan büyür.
+    private var creationZoom: Namespace.ID? {
+        if reduceMotion { return nil }
+        if app.creationZoomID != nil { return readerZoom }
+        return createFromBar ? createZoom : nil
     }
 
     private var tabTransition: AnyTransition {

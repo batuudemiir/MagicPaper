@@ -228,6 +228,7 @@ struct MainContentView: View {
             }
         }
         .animation(MP.M.gated(MP.M.base), value: gate)
+        .overlay { ProfileFlightLayer() }
         .onChange(of: scenePhase) { _, phase in
             if phase == .active { sync.schedule(after: 0) }
         }

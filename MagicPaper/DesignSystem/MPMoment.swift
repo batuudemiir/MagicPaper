@@ -155,8 +155,6 @@ private struct MPPosePlayer<T: Equatable>: ViewModifier {
 enum MPArrivalStyle {
     /// Satır ve karo: alttan hafifçe yükselir.
     case rise
-    /// Kitap: yukarıdan eğik gelir, rafa oturur.
-    case shelf
     /// Damga, taze rozet, yapışan kart: büyükten yerine basılır.
     case stamp
 }
@@ -200,7 +198,6 @@ private struct MPArrival: ViewModifier {
     private var tilt: Double {
         switch style {
         case .rise: 0
-        case .shelf: -6
         case .stamp: -8
         }
     }
@@ -208,7 +205,6 @@ private struct MPArrival: ViewModifier {
     private var start: CGFloat {
         switch style {
         case .rise: MP.S.x4
-        case .shelf: -MP.S.x6
         case .stamp: 0
         }
     }
@@ -216,7 +212,7 @@ private struct MPArrival: ViewModifier {
     private func arrive() {
         guard !rests else { arrived = true; return }
         let delay = MP.M.ArrivalBeat.delay(index)
-        // Metin satırı jöle taşımaz; kitap, damga ve kart taşır.
+        // Metin satırı jöle taşımaz; damga ve kart taşır.
         let curve = reduceMotion ? MP.M.easeOut : (style == .rise ? MP.M.spring : MP.M.jelly)
         withAnimation(curve.delay(delay)) { arrived = true }
         guard let once else { return }
@@ -257,13 +253,14 @@ enum MPStampTap {
     /// Vuruş beklenirken ikinci karoya dokunmak yok sayılır.
     private static var busy = false
 
-    static func run(still: Bool, stamp: () -> Void, action: @escaping () -> Void) -> Task<Void, Never>? {
+    static func run(still: Bool, after hit: Double = MP.M.StampBeat.hit, stamp: () -> Void,
+                    action: @escaping () -> Void) -> Task<Void, Never>? {
         guard !still else { action(); return nil }
         guard !busy else { return nil }
         busy = true
         stamp()
         return Task { @MainActor in
-            try? await Task.sleep(for: .seconds(MP.M.StampBeat.hit))
+            try? await Task.sleep(for: .seconds(hit))
             busy = false
             guard !Task.isCancelled else { return }
             action()

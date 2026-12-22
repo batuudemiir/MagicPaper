@@ -12,6 +12,13 @@ struct SeriesView: View {
     @ObservedObject private var series = SeriesManager.shared
     @ObservedObject private var library = StoryGenerationManager.shared
 
+    /// Yeni açılan bölümün kilidi: çocuk açıldığını ilk gördüğünde bir kez.
+    @State private var unlocks = 0
+    @State private var unlockWaits = false
+    /// Son görülen okunmuş bölüm sayısı; çizgi oradan uzar.
+    @State private var readBefore: Int?
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
     private struct Row: Identifiable {
         enum State { case read, ready(UUID), tomorrow, later }
         let id: Int
@@ -51,7 +58,42 @@ struct SeriesView: View {
             HeaderWash(height: 300, color: MPWorldTone.peach.soft)
         }
         .background(MPColor.backgroundSurface.ignoresSafeArea())
-        .onAppear { series.refreshUnlocks(for: childID) }
+        .onAppear {
+            series.refreshUnlocks(for: childID)
+            playUnlock()
+        }
+    }
+
+    private static func readCount(_ rows: [Row]) -> Int {
+        rows.filter { if case .read = $0.state { return true }; return false }.count
+    }
+
+    private func playUnlock() {
+        guard let current = series.openSeries(for: childID) else { return }
+        let all = rows(current)
+        let ready = all.first { if case .ready = $0.state { return true }; return false }?.id
+        let read = Self.readCount(all)
+        let key = "mp_seriesSeen_" + current.firstStoryID.uuidString
+        let token = "\(read)-\(ready ?? 0)"
+        let seen = UserDefaults.standard.string(forKey: key)
+        guard seen != token else { return }
+        UserDefaults.standard.set(token, forKey: key)
+        // İlk ziyarette önceki hâl bilinmez; hiçbir şey açılmış gibi yapılmaz.
+        guard let seen, ready != nil, !reduceMotion else { return }
+        readBefore = seen.split(separator: "-").first.flatMap { Int($0) }
+        unlockWaits = true
+        Task { @MainActor in
+            unlocks += 1
+            try? await Task.sleep(for: .seconds(MP.M.LockBeat.open))
+            MPHaptics.tap()
+        }
+    }
+
+    /// Kilit anının saati; oynamadığında son kare.
+    private func lockClock<V: View>(@ViewBuilder _ content: @escaping (LockFrame) -> V) -> some View {
+        MPClock(run: unlocks, seconds: MP.M.LockBeat.total, waits: unlockWaits) { t in
+            content(LockMotion.frame(at: t))
+        }
     }
 
     private func close() {
@@ -105,15 +147,19 @@ struct SeriesView: View {
     }
 
     private func progressCard(_ rows: [Row]) -> some View {
-        let read = rows.filter { if case .read = $0.state { return true }; return false }.count
+        let read = Self.readCount(rows)
+        let before = Double(min(readBefore ?? read, read))
         return HStack(spacing: MPSpacing.md) {
             Text("\(read) / \(rows.count) bölüm").mpText(.cardTitle).fontWeight(.black)
                 .foregroundStyle(MPColor.textPrimary)
             GeometryReader { geo in
                 Capsule().fill(MPColor.backgroundSunken)
                     .overlay(alignment: .leading) {
-                        Capsule().fill(MPWorldTone.peach.deep)
-                            .frame(width: geo.size.width * CGFloat(read) / CGFloat(max(rows.count, 1)))
+                        lockClock { f in
+                            Capsule().fill(MPWorldTone.peach.deep)
+                                .frame(width: geo.size.width * (before + (Double(read) - before) * f.line)
+                                       / Double(max(rows.count, 1)))
+                        }
                     }
             }
             .frame(height: 10)
@@ -141,11 +187,28 @@ struct SeriesView: View {
             Spacer(minLength: MPSpacing.sm)
             switch row.state {
             case .read:
-                MPIcon("checkmark.circle", size: 26, weight: .semibold).foregroundStyle(MPColor.statusSuccess)
-                    .accessibilityLabel("Okundu")
+                // Yalnızca son gelişten beri okunan bölümün tiki yeniden basılır.
+                let isNew = row.id > (readBefore ?? row.id)
+                lockClock { f in
+                    MPIcon("checkmark.circle", size: 26, weight: .semibold).foregroundStyle(MPColor.statusSuccess)
+                        .mpHeld(isNew ? f.check : .rest)
+                        .opacity(isNew && !f.checkShown ? 0 : 1)
+                }
+                .accessibilityLabel("Okundu")
             case .ready(let id):
-                MPButton(title: SeriesCopy.readyAction, systemImage: "play.fill", size: .small) {
-                    if let story = library.getStory(id: id) { app.read(story) }
+                lockClock { f in
+                    MPButton(title: SeriesCopy.readyAction, systemImage: "play.fill", size: .small) {
+                        if let story = library.getStory(id: id) { app.read(story) }
+                    }
+                    .scaleEffect(max(0.001, f.button))
+                    .overlay {
+                        // Kilit sallanır, açılır ve düşer; yerine düğme gelir.
+                        MPIcon("lock", size: 22, weight: .semibold).foregroundStyle(MPColor.textSecondary)
+                            .rotationEffect(.radians(f.shake), anchor: .top)
+                            .offset(y: f.fall * MP.S.x10)
+                            .opacity(1 - f.fall)
+                            .accessibilityHidden(true)
+                    }
                 }
                 // Düğme kendi genişliğini korur; sıkışan başlık satırı kırılır.
                 .fixedSize()

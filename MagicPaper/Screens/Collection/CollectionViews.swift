@@ -177,6 +177,9 @@ struct DecorShopView: View {
     @ObservedObject private var storyManager = StoryGenerationManager.shared
     @State private var wallet = MPStarWallet()
     @State private var selected: MPDecor = .defaultShelf
+    /// Her yeni alınan renkte kitaplar bir kez soldan sağa boyanır.
+    @State private var paints = 0
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     private var earned: Int { MPStars.score(for: profile, stories: storyManager.stories) }
     private var balance: Int { wallet.balance(earned: earned) }
@@ -199,8 +202,10 @@ struct DecorShopView: View {
         } content: {
             VStack(alignment: .leading, spacing: MPSpacing.sm) {
                 MPSectionHeader(title: "Kitaplığının rengi")
-                ShelfPreview(tone: selected.tone)
+                ShelfPreview(tone: selected.tone, painted: wallet.owns(selected), run: paints)
             }
+            // Yıldız aşağıdaki karoların üstünden geçer.
+            .zIndex(1)
 
             LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: MPSpacing.md), count: 3),
                       spacing: MPSpacing.md) {
@@ -273,9 +278,15 @@ struct DecorShopView: View {
         guard case .bought = wallet.buy(selected, earned: earned, easyPrices: settings.easyPrices) else { return }
         wallet.equip(selected)
         MPStarWalletStore().save(wallet, for: profile.id)
-        MPHaptics.success()
-        MPSound.play(.earned)
-        app.showToast("\(selected.title) renk senin", symbol: "star.fill")
+        paints += 1
+        let title = selected.title
+        Task { @MainActor in
+            // Ses, titreşim ve söz yıldızın ilk kitaba değdiği anda.
+            if !reduceMotion { try? await Task.sleep(for: .seconds(MP.M.PaintBeat.hit)) }
+            MPHaptics.success()
+            MPSound.play(.earned)
+            app.showToast("\(title) renk senin", symbol: "star.fill")
+        }
     }
 
     private func equip() {
@@ -294,18 +305,47 @@ struct DecorShopView: View {
 /// Süs önizlemesi: üç kapak, alt kenarları seçilen renkte (Kitaplık'taki gibi).
 private struct ShelfPreview: View {
     let tone: MPWorldTone
+    /// Renk çocuğunsa kitaplar boyalı; değilse yalnızca soluk bir önizleme.
+    let painted: Bool
+    let run: Int
+
+    private static let book = CGSize(width: 64, height: 88)
 
     var body: some View {
-        HStack(alignment: .bottom, spacing: MPSpacing.md) {
-            ForEach(0..<3, id: \.self) { i in
-                Color.clear
-                    .frame(width: 64, height: 88)
-                    .mpKidSurface([MPWorldTone.lav, .sky, .mint][i].soft, edge: tone.coverEdge, radius: MPRadius.md)
+        MPClock(run: run, seconds: MP.M.PaintBeat.total) { t in
+            let f = PaintMotion.frame(at: t)
+            HStack(alignment: .bottom, spacing: MPSpacing.md) {
+                ForEach(0..<3, id: \.self) { i in
+                    cover(i, edge: tone.coverEdge.opacity(0.35))
+                        .overlay {
+                            cover(i, edge: tone.coverEdge)
+                                .mask(alignment: .leading) {
+                                    Rectangle()
+                                        .padding(.vertical, -MP.S.x4)
+                                        .scaleEffect(x: painted ? PaintMotion.paint(i, at: t) : 0, anchor: .leading)
+                                }
+                        }
+                        .mpHeld(PaintMotion.book(i, at: t), anchor: .bottom)
+                }
+                Spacer(minLength: 0)
             }
-            Spacer(minLength: 0)
+            .overlay(alignment: .topLeading) {
+                // Yıldız "Al" düğmesinin yönünden kavisle gelir.
+                MPStarMark(size: MP.S.x8)
+                    .rotationEffect(.radians(f.spin))
+                    .offset(x: MP.S.x4 + (1 - f.fly) * Self.book.width * 2,
+                            y: Self.book.height * (0.3 + 3 * (1 - f.fly) - 0.8 * f.arc))
+                    .opacity(f.star)
+            }
         }
         .padding(.horizontal, MPSpacing.sm)
         .padding(.bottom, MP.E.widthLG)
         .accessibilityHidden(true)
+    }
+
+    private func cover(_ i: Int, edge: Color) -> some View {
+        Color.clear
+            .frame(width: Self.book.width, height: Self.book.height)
+            .mpKidSurface([MPWorldTone.lav, .sky, .mint][i].soft, edge: edge, radius: MPRadius.md)
     }
 }

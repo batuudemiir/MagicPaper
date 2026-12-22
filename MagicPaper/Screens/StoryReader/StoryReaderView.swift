@@ -196,7 +196,9 @@ struct StoryReaderView: View {
                             .padding(.horizontal, MPSpacing.screenH)
                             .padding(.bottom, talkBottomInset)
                     }
-                    .transition(reduceMotion ? .opacity : .move(edge: .bottom).combined(with: .opacity))
+                    // Kart, düğmenin durduğu köşeden balon gibi büyür.
+                    .transition(reduceMotion ? .opacity
+                                : .scale(scale: 0.2, anchor: .bottomTrailing).combined(with: .opacity))
                     .zIndex(2)
                 } else {
                     ReaderTalkButton(action: openTalk)
@@ -206,7 +208,7 @@ struct StoryReaderView: View {
                 }
             }
         }
-        .animation(MP.M.gated(MP.M.base), value: talkOpen)
+        .animation(MP.M.gated(MP.M.spring), value: talkOpen)
         .overlay {
             if budgetSpent {
                 ReaderTimeUpLeaf(theme: theme, onClose: close)

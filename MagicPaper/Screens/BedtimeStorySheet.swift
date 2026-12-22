@@ -28,15 +28,13 @@ struct BedtimeStorySheet: View {
 
     @Environment(\.dismiss) private var dismiss
     @ObservedObject private var settings = MPSettingsStore.shared
+    @ObservedObject private var routine = MPBedtimeRoutine.shared
 
     var body: some View {
         ScrollView(showsIndicators: false) {
             VStack(spacing: MPSpacing.lg) {
-                MPIcon("moon", size: MP.G.xl, weight: .semibold)
-                    .foregroundStyle(MPColor.actionPrimary)
-                    .frame(width: MPSize.iconTile, height: MPSize.iconTile)
-                    .background(MPWorldTone.lav.soft, in: RoundedRectangle(cornerRadius: MPRadius.md, style: .continuous))
-                    .accessibilityHidden(true)
+                BedtimeWindow(done: settings.bedtimeRoutine
+                              ? routine.done(for: ProfileManager.shared.currentProfile?.id).count : 0)
 
                 VStack(spacing: MPSpacing.xs) {
                     Text("Bu geceki masal")
@@ -98,6 +96,41 @@ struct BedtimeStorySheet: View {
         MPHaptics.tap()
         onChoose(choice)
         dismiss()
+    }
+}
+
+/// Odanın penceresi: akşam sırasının adımları tamamlandıkça gökyüzü koyulaşır,
+/// son adımda (ışık) ay bütünüyle doğar. Yavaş ve sessiz; zıplama yok.
+private struct BedtimeWindow: View {
+    /// Tamamlanan adım, 0...4.
+    let done: Int
+
+    private var night: Double { Double(done) / Double(MPBedtimeRoutine.Step.allCases.count) }
+
+    private static let stars: [(x: CGFloat, y: CGFloat, size: CGFloat)] = [
+        (0.2, 0.28, 8), (0.8, 0.22, 10), (0.68, 0.6, 7), (0.32, 0.62, 6)
+    ]
+
+    var body: some View {
+        let width = MPSize.minTouchHero * 1.8
+        let height = MPSize.minTouchHero * 1.2
+        ZStack {
+            MPWorldTone.lav.soft
+            MP.C.introNight.opacity(0.25 + 0.75 * night)
+            ForEach(0..<Self.stars.count, id: \.self) { i in
+                IntroSparkle().fill(MP.C.introStar)
+                    .frame(width: Self.stars[i].size, height: Self.stars[i].size)
+                    .position(x: width * Self.stars[i].x, y: height * Self.stars[i].y)
+                    .opacity(done > i ? 1 : 0)
+            }
+            Circle().fill(MP.C.introMoon)
+                .frame(width: height * 0.42, height: height * 0.42)
+                .offset(y: height * 0.62 * (1 - night))
+        }
+        .frame(width: width, height: height)
+        .clipShape(RoundedRectangle(cornerRadius: MPRadius.card, style: .continuous))
+        .animation(MP.M.gated(MP.M.nightRise), value: done)
+        .accessibilityHidden(true)
     }
 }
 

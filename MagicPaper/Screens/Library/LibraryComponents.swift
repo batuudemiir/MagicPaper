@@ -100,6 +100,7 @@ struct LibraryCoverGrid<QuickActions: View>: View {
 
     @Environment(\.mpReaderZoom) private var readerZoom
     @Environment(\.dynamicTypeSize) private var gridTypeSize
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @EnvironmentObject private var app: MPAppState
 
     /// En büyük yazıda iki sütun: üç dar sütunda etiket kesiliyordu.
@@ -113,7 +114,7 @@ struct LibraryCoverGrid<QuickActions: View>: View {
     var body: some View {
         LazyVGrid(columns: Array(repeating: GridItem(.fixed(coverWidth), spacing: gap, alignment: .top), count: columns),
                   alignment: .leading, spacing: MPSpacing.xl) {
-            ForEach(Array(items.enumerated()), id: \.element.id) { index, item in
+            ForEach(items) { item in
                 Button {
                     // Faz 13: okuyucu bu kapaktan büyüyerek açılır.
                     app.readerZoomID = item.id
@@ -131,8 +132,8 @@ struct LibraryCoverGrid<QuickActions: View>: View {
                 .accessibilityLabel([item.title, item.meta, item.accessibilityStatus]
                     .compactMap { $0 }.joined(separator: ", "))
                 .accessibilityAddTraits(.isButton)
-                // Kitaplar rafa sırayla dizilir: açılış başına bir kez.
-                .mpArrival(index, .shelf, once: "library")
+                // Süzgeç değişince uymayan kitap çekilir, kalanlar yerine kayar.
+                .transition(reduceMotion ? .opacity : .scale(scale: 0.8).combined(with: .opacity))
             }
         }
     }
@@ -166,6 +167,8 @@ struct LibraryHalfReadCover: View {
     @Environment(\.mpReaderZoom) private var readerZoom
     @Environment(\.dynamicTypeSize) private var typeSize
     @EnvironmentObject private var app: MPAppState
+    /// Bu kitabın okuyucusu kapandıkça ayraç yeniden iner.
+    @State private var bookmarks = 0
 
     var body: some View {
         Button {
@@ -176,8 +179,15 @@ struct LibraryHalfReadCover: View {
             VStack(alignment: .leading, spacing: MPSpacing.sm) {
                 MPBookCover(art: item.art, width: width)
                     .mpZoomSource(item.id.uuidString, in: readerZoom)
-                ProgressLine(fraction: item.progress)
-                    .frame(height: MPSpacing.xs)
+                    .overlay(alignment: .topTrailing) {
+                        MPClock(run: bookmarks, seconds: MP.M.RibbonBeat.total) { t in
+                            ribbon(RibbonMotion.frame(at: t))
+                        }
+                    }
+                MPClock(run: bookmarks, seconds: MP.M.RibbonBeat.total) { t in
+                    ProgressLine(fraction: item.progress * RibbonMotion.frame(at: t).line)
+                }
+                .frame(height: MPSpacing.xs)
                 // Başlık kapağında ad zaten kapakta: altında ikinci kez yazılmaz
                 // (9 Aralık incelemesi, "tekrar eden" başlıklar).
                 if !item.art.showsTitle || typeSize.isAccessibilitySize {
@@ -196,6 +206,21 @@ struct LibraryHalfReadCover: View {
         .accessibilityLabel("\(item.title), \(item.pageLabel)")
         .accessibilityHint("Kaldığın yerden devam eder")
         .accessibilityAddTraits(.isButton)
+        .onChange(of: app.bookmark) { _, mark in
+            if mark?.storyID == item.id { bookmarks += 1 }
+        }
+    }
+
+    /// Kaldığın yerin ayracı: okuyucudan dönünce iner ve sallanır.
+    private func ribbon(_ f: RibbonFrame) -> some View {
+        MPRibbonShape()
+            .fill(MPColor.actionPrimary)
+            .frame(width: MP.S.x3, height: MP.S.x8)
+            .scaleEffect(y: max(0.001, f.length), anchor: .top)
+            .rotationEffect(.radians(f.swing), anchor: .top)
+            .padding(.trailing, MP.S.x3)
+            .offset(y: -MP.S.x1)
+            .accessibilityHidden(true)
     }
 
     private struct ProgressLine: View {

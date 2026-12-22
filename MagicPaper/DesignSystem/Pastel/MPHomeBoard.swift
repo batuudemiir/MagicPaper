@@ -212,12 +212,15 @@ struct HomeListRow: View {
     var emphasized: Bool = false
     var accessibilityLabel: String? = nil
     var hint: String? = nil
+    /// Menüde simge bir kez kendi hareketiyle kıpırdar.
+    var iconMove: MPIconMove? = nil
     let action: () -> Void
 
     var body: some View {
         Button(action: action) {
             HStack(spacing: MPSpacing.md) {
                 MPIconTile(systemImage: systemImage, tone: tone, size: MPSize.iconTile - MPSpacing.xxs)
+                    .mpIconMove(iconMove)
                 VStack(alignment: .leading, spacing: MPSpacing.xxs) {
                     Text(LocalizedStringKey(title)).mpText(.cardTitle).foregroundStyle(MPColor.textPrimary)
                     Text(LocalizedStringKey(subtitle))
@@ -313,10 +316,34 @@ struct HomeModeArtTile: View {
     var isNight: Bool = false
     let action: () -> Void
 
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.accessibilityVoiceOverEnabled) private var voiceOver
+    @Environment(\.mpReaderZoom) private var zoom
+    /// Dokununca resmin içi yakınlaşır ve ışığı yanar; sayfa oradan büyür.
+    @State private var entering = false
+
+    static func zoomID(_ mode: StoryMode) -> String { "mode-\(mode)" }
+
+    private func enter() {
+        withAnimation(MP.M.gated(MP.M.slow)) { entering = true }
+        _ = MPStampTap.run(still: reduceMotion || voiceOver, after: MP.M.modeOpen, stamp: {}, action: action)
+        Task { @MainActor in
+            // Sayfa açılınca arkada sessizce eski hâline döner.
+            try? await Task.sleep(for: .seconds(1))
+            withAnimation(MP.M.gated(MP.M.base)) { entering = false }
+        }
+    }
+
     var body: some View {
-        Button(action: action) {
+        Button(action: enter) {
             VStack(spacing: MPSpacing.sm) {
                 Image(asset).resizable().aspectRatio(contentMode: .fit)
+                    .scaleEffect(entering && !reduceMotion ? 1.22 : 1, anchor: .bottom)
+                    .overlay {
+                        RadialGradient(colors: [MP.C.introStar.opacity(0.55), MP.C.introStar.opacity(0)],
+                                       center: .center, startRadius: 0, endRadius: Self.artHeight * 0.8)
+                            .opacity(entering ? 1 : 0)
+                    }
                     .clipShape(RoundedRectangle(cornerRadius: MPRadius.md, style: .continuous))
                     .frame(height: Self.artHeight)
                     .accessibilityHidden(true)
@@ -335,6 +362,7 @@ struct HomeModeArtTile: View {
                         .strokeBorder(MPColor.actionPrimary, lineWidth: 2)
                 }
             }
+            .mpZoomSource(Self.zoomID(mode), in: zoom)
         }
         .buttonStyle(MPPressStyle())
         .accessibilityLabel(emphasized ? "\(mode.title), bu akşam için önerilen" : mode.title)

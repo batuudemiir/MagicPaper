@@ -878,6 +878,74 @@ enum MP {
         /// Kalemin bir kelimenin altını çizmesi.
         static let underline: Double = 0.45
 
+        // Diğer ekranların anları (`MPScenes`, 4. aşama), saniye.
+
+        /// Seçilen yüzün çömelip zıplaması; `height` punto.
+        enum FaceBeat {
+            static let crouch: Double = 0.1
+            static let land: Double = 0.46
+            static let total: Double = 1.1
+            static let height: Double = 22
+        }
+        /// "Kim okuyor?": seçilen yüz zıplar, ana sayfadaki yerine uçar, orada solar.
+        enum PickBeat {
+            static let leave: Double = 0.3
+            static let settle: Double = 0.34
+            static let fade: Double = 0.24
+        }
+        /// Madalyona yukarıdan düşen harf.
+        enum DropBeat {
+            static let hit: Double = 0.2
+            static let total: Double = 0.85
+            static let height: Double = 40
+        }
+        /// Menü simgelerinin sırayla kıpırdaması, satırlar yerleşince.
+        static func menuIcon(_ index: Int) -> Double { 0.5 + Double(index) * 0.09 }
+        /// Kitaplığın boyanması: yıldız uçar, `hit` anında boya soldan sağa yayılır.
+        enum PaintBeat {
+            static let hit: Double = 0.55
+            static let sweep: Double = 0.5
+            static let bookGap: Double = 0.13
+            static let total: Double = 1.9
+        }
+        /// Serim: onay basılır, çizgi uzar, kilit açılıp düşer, Oku düğmesi gelir.
+        enum LockBeat {
+            static let check: Double = 0.25
+            static let line: Double = 0.45
+            static let lineEnd: Double = 0.95
+            static let open: Double = 1.0
+            static let fall: Double = 1.2
+            static let button: Double = 1.4
+            static let total: Double = 2.3
+        }
+        /// Okuyucudan dönünce ayraç iner ve sallanır, çizgi okunan yere uzar.
+        enum RibbonBeat {
+            static let drop: Double = 0.15
+            static let line: Double = 0.35
+            static let lineEnd: Double = 0.85
+            static let total: Double = 1.5
+        }
+        /// İlk kitabın boş kitaplığa konması.
+        enum FirstBookBeat {
+            static let start: Double = 0.35
+            static let hit: Double = 1.0
+            static let ragi: Double = 1.1
+            static let total: Double = 1.9
+        }
+        /// İthaf sayfasının kalemi: açılış sözü, ithaf, tarih.
+        enum DedicationBeat {
+            static let start: Double = 0.3
+            static let opening: Double = 1.2
+            static let gap: Double = 0.1
+            static let line: Double = 1.4
+        }
+        /// "Kim okuyor?"da seçilen yüzün ana sayfaya varışı.
+        static let faceFlight = 0.6
+        /// Akşam sırasında gökyüzünün koyulaşması ve ayın doğuşu.
+        static let nightRise = Animation.easeInOut(duration: 1.2)
+        /// Masal türü karosu: resim derinleşir, sayfa bu anda açılır.
+        static let modeOpen: Double = 0.3
+
         static let sink: CGFloat = 2
         static let scale: CGFloat = 0.96
         /// Yerinden kıpırdamayan basmanın sönme oranı (`MPPressStyle.highlight`).

@@ -173,6 +173,7 @@ struct HomeView: View {
                     Button(action: openMenu) {
                         ProfilePhoto(avatarID: avatarID, size: MPSize.circleButton)
                             .overlay(Circle().strokeBorder(MPColor.backgroundSurface, lineWidth: 2))
+                            .mpGlobalFrame { ProfileFlight.shared.home = $0 }
                     }
                     .buttonStyle(MPPressStyle())
                     .accessibilityLabel("Menü")
@@ -325,7 +326,9 @@ struct HomeView: View {
 
     private func startCreation(_ mode: StoryMode) {
         MPHaptics.tap()
-        app.startStoryCreation(mode: mode)
+        // En büyük yazıda karo yok, satır var: olağan geçiş.
+        app.startStoryCreation(mode: mode,
+                               zoomID: typeSize.isAccessibilitySize ? nil : HomeModeArtTile.zoomID(mode))
     }
 
     // MARK: - Yarım kalanlar

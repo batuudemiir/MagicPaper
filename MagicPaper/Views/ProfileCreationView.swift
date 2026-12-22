@@ -179,7 +179,11 @@ struct ProfileCreationView: View {
             if let editing, ProfileAvatar.named(HeroLookStore().look(for: editing.id)?.avatar) != nil {
                 ProfilePhoto(avatarID: HeroLookStore().look(for: editing.id)?.avatar, size: 96)
                     .accessibilityHidden(true)
+            } else if editing == nil {
+                PaintedAvatar(name: trimmedName, color: color, size: 76).accessibilityHidden(true)
+                    .mpShadow(.card)
             } else {
+                // Ebeveyn düzenlemesi sakin kalır.
                 MPAvatar(name: trimmedName, color: color, size: 76).accessibilityHidden(true)
                     .mpShadow(.card)
             }
@@ -272,7 +276,7 @@ struct ProfileCreationView: View {
         VStack(alignment: .leading, spacing: MPSpacing.xl) {
             MascotSays(mascot: .curious,
                        text: "\(trimmedName) neleri sever? En fazla \(ChildInterests.maxSelection) tane seç.")
-            InterestChipGrid(choices: interestChoices, selection: $interests)
+            InterestChipGrid(choices: interestChoices, selection: $interests, lively: true)
         }
     }
 

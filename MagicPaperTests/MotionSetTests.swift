@@ -188,4 +188,41 @@ final class MotionSetTests: XCTestCase {
         await first?.value
         XCTAssertEqual(chosen, [1])
     }
+
+    // MARK: - 4. aşama
+
+    func testLeapAndDropStartAndEndAtRest() {
+        for (pose, total) in [(MPMoment.leap(at:), MP.M.FaceBeat.total), (MPMoment.drop(at:), MP.M.DropBeat.total)] {
+            XCTAssertEqual(pose(0), .rest)
+            XCTAssertEqual(pose(total), .rest)
+            XCTAssertLessThan(pose(0.15).lift, 0, "Havada yukarıda olmalı")
+        }
+    }
+
+    func testPaintGoesLeftToRightAfterTheStarLands() {
+        let hit = MP.M.PaintBeat.hit
+        XCTAssertEqual(PaintMotion.paint(0, at: hit), 0)
+        XCTAssertGreaterThan(PaintMotion.paint(0, at: hit + 0.3), PaintMotion.paint(2, at: hit + 0.3))
+        for book in 0..<3 {
+            XCTAssertEqual(PaintMotion.paint(book, at: MP.M.PaintBeat.total), 1)
+            XCTAssertEqual(PaintMotion.book(book, at: MP.M.PaintBeat.total), .rest)
+        }
+        XCTAssertEqual(PaintMotion.frame(at: MP.M.PaintBeat.total), PaintFrame())
+    }
+
+    func testLockFallsBeforeTheButtonComes() {
+        XCTAssertEqual(LockMotion.frame(at: 0).button, 0)
+        XCTAssertEqual(LockMotion.frame(at: 0).fall, 0)
+        XCTAssertFalse(LockMotion.frame(at: 0).checkShown)
+        XCTAssertEqual(LockMotion.frame(at: MP.M.LockBeat.fall).button, 0)
+        XCTAssertEqual(LockMotion.frame(at: MP.M.LockBeat.total), LockFrame())
+    }
+
+    func testRibbonAndFirstBookSettle() {
+        XCTAssertEqual(RibbonMotion.frame(at: 0).length, 0)
+        XCTAssertEqual(RibbonMotion.frame(at: MP.M.RibbonBeat.total), RibbonFrame())
+        XCTAssertEqual(LandingMotion.frame(at: 0).opacity, 0)
+        XCTAssertLessThan(LandingMotion.frame(at: MP.M.FirstBookBeat.start).lift, 0)
+        XCTAssertEqual(LandingMotion.frame(at: MP.M.FirstBookBeat.total), LandingFrame())
+    }
 }
