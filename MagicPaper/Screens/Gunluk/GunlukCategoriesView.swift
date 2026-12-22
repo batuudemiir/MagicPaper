@@ -50,9 +50,11 @@ struct GunlukCategoriesView: View {
                 GunlukSection(title: "Raflar") {
                     VStack(spacing: 0) {
                         row(title: "Hepsi", symbol: "book", tone: .gray, shelf: nil)
-                        ForEach(shelves) { shelf in
+                            .mpArrival(0, once: "categories")
+                        ForEach(Array(shelves.enumerated()), id: \.element) { index, shelf in
                             MPRowDivider()
                             row(title: shelf.title, symbol: shelf.symbol, tone: shelf.tone, shelf: shelf)
+                                .mpArrival(index + 1, once: "categories")
                         }
                     }
                 }

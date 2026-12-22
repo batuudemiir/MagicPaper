@@ -1,3 +1,15 @@
+### 2026-12-23 · claude/project-thread-thrgkq · Hareket seti, 2. aşama
+
+- Alt çubuk: dokununca yastık uzayarak kayar, seçilen simge zıplar; sürüklerken yalnızca kayar. Zil yeni bir şey varken bir kez sallanır (gece susar), Yenilikler'de ilk kez görülen satırlar sırayla gelir.
+- Kitaplık'ta kitaplar rafa sırayla dizilir; Kategoriler ve raf karoları sırayla gelir. Hepsi açılış başına bir kez. Masallar'ın öne çıkan kartı bırakılınca oturur (iOS 18 ve sonrası).
+- Favori: kapağın üstünden kumaş ayraç iner ve orada kalır, kalp basılır.
+- Dolap: seçilen şapka, gözlük ya da kıyafet yukarıdan iner, kahraman çöküp zıplar. Parçayı çıkarmak ve renk değiştirmek oynamaz.
+- Rozet ayrıntısında kazanılmış arma bir tur döner; Profil'de bugün kazanılan rozet yerine mühürlenir; Okuma yolculuğum'da okunan günler sırayla damgalanır; Masal ailem'de yeni kişinin kartı yapışır.
+- Yeni kelimelerim: kartın kendisi de dinletir, okunan kelimenin altı kalemle çizilir. Okuyucuda kartı açık kelimenin noktalı çizgisi dolar.
+- Masal yaz: karo basılır, sıradaki adım ve titreşim vuruş anında gelir (0,18 sn). Hareketi Azalt ve VoiceOver'da beklemez.
+- Bilerek değişmedi: çıkartma satırı (3. aşamada albümün kendisinde), "Kimler olsun?" satırlarının geri çekilmesi, okunan sayfanın kendisi, ebeveyn alanı.
+- Test: `MotionSetTests`'e küçük anlar, damga, geliş ve giyinme eklendi. Xcode yok: derleme ve testler yerelde çalıştırılmadı, cihazda ve simülatörde görülmedi.
+
 ### 2026-12-23 · claude/project-thread-thrgkq · Hareket seti, 1. aşama
 
 - Batuhan hareket galerisindeki 18 sahneyi onayladı ve bu dilin diğer ekranlara da yayılmasını istedi. `docs/HAREKET_SETI.md`: dil, kurallar, ekran ekran harita ve bilerek sakin kalan yerler. AGENTS.md Hareket ve Ragi kuralları buna göre güncellendi.

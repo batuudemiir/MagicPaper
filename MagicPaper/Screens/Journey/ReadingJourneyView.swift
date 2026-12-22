@@ -62,12 +62,14 @@ struct ReadingJourneyView: View {
 
     private func weekStrip(_ journey: ReadingJourney) -> some View {
         HStack(spacing: 0) {
-            ForEach(Array(journey.days.enumerated()), id: \.offset) { _, day in
+            ForEach(Array(journey.days.enumerated()), id: \.offset) { index, day in
                 VStack(spacing: MPSpacing.xs) {
                     Text(day.label).mpText(.footnote).fontWeight(.bold)
                         .foregroundStyle(day.isToday ? MPColor.actionPrimary : MPColor.textSecondary)
                         .lineLimit(1).fixedSize()
                     dayMark(day)
+                        // Okunan günlerin damgası sırayla basılır; boş gün kıpırdamaz.
+                        .mpArrival(index + 1, .stamp, once: "journey", active: day.read)
                 }
                 .frame(maxWidth: .infinity)
                 .accessibilityElement(children: .ignore)

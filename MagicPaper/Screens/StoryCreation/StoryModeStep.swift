@@ -53,6 +53,7 @@ struct StoryModeStep: View {
                             subtitle: MPAppLanguage.interfaceText(mode.promise, locale: interfaceLocale),
                             isSelected: mode == emphasized,
                             accessibilityLabel: MPAppLanguage.interfaceText(mode.title, locale: interfaceLocale) + ". " + MPAppLanguage.interfaceText(mode.promise, locale: interfaceLocale),
+                            advances: true,
                             action: {
                                 MPHaptics.selection()
                                 onChoose(mode)

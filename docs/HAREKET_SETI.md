@@ -23,7 +23,11 @@ Küçük an yalnızca 1 ve 4'ü kullanır.
 | Renk yayılması | `ScallopCircle` |
 | Harf harf başlık | `MPPopText` (iOS 17'de bütün olarak belirir) |
 | Moda göre kâğıt | `PaperBurst(kind:)`, `PaperKind` |
-| Kalem | `MPPenWriting` |
+| Kalem | `MPPenWriting`; kelime altı `mpPenUnderline` |
+| Küçük anlar: damga, zıplama, uzama, zil, oturma, dönüş | `MPMoment`, `mpPose(on:)`, `mpStamp`, `mpSpin` |
+| Sırayla geliş: satır, kitap, damga | `mpArrival(_:_:once:active:)`, süreler `MP.M.ArrivalBeat` |
+| Basınca geçen karo | `MPStampButton`: eylem ve titreşim vuruş anında (0,18 sn) |
+| Giyinen kahraman | `HeroDressingView`, `HeroDressMotion` |
 
 ## Kurallar
 
@@ -36,7 +40,7 @@ Küçük an yalnızca 1 ve 4'ü kullanır.
 
 ## Ekran haritası
 
-Aşama 1 bu kararla yazıldı. 2 ve 3 sıradaki iki gönderim.
+Aşama 1 ve 2 yazıldı. 3 sıradaki gönderim.
 
 | Ekran | Hareket | Aşama |
 |---|---|---|
@@ -44,26 +48,26 @@ Aşama 1 bu kararla yazıldı. 2 ve 3 sıradaki iki gönderim.
 | Ragi'nin göründüğü ekranlar | Kulak, kuyruk ve kollar gövdeye geç uyar | 1 |
 | Ana sayfa | Ragi jöle eğrisiyle gelir, dokununca tepki verir; gece uyanmaz | 1 |
 | Ana sayfa, akşam kartı | Dokununca kitabın kapağı aralanır, oradan okuyucuya geçer | 3 |
-| Ana sayfa, Yenilikler | Yeni satırlar sırayla iner, zil bir kez sallanır | 2 |
-| Alt çubuk | Seçim yastığı uzayarak kayar, seçilen simge zıplar | 2 |
+| Ana sayfa, Yenilikler | İlk kez görülen satırlar sırayla gelir, zil bir kez sallanır (gece susar) | 2 |
+| Alt çubuk | Dokununca seçim yastığı uzayarak kayar, seçilen simge zıplar; sürüklerken yalnızca kayar | 2 |
 | Kitaplık | Kitaplar rafa sırayla dizilir (açılışta bir kez); Ragi dokununca tepki verir | 2 (Ragi 1) |
 | Kitaplık, masal aksiyonları | Favori: kumaş ayraç kitabın üstünden iner | 2 |
-| Masallar | Öne çıkan kitap kartı parmak bırakılınca jöleyle oturur | 2 |
-| Kategoriler, raf, arama | Karolar sırayla gelir; boş sonuçta Ragi dokununca tepki verir | 2 (Ragi 1) |
+| Masallar | Öne çıkan kitap kartı parmak bırakılıp durunca sıkışıp oturur (iOS 18+) | 2 |
+| Kategoriler, raf, arama | Karolar açılış başına bir kez sırayla gelir; boş sonuçta Ragi dokununca tepki verir | 2 (Ragi 1) |
 | Klasik detay, masal detayı | Kapak kitap gibi açılıp okuyucuya geçer | 3 |
-| Profil | Ragi tepki verir; taze rozet ve çıkartma yerine bir kez mühürlenir | 1, 2 |
-| Rozetlerim | Kazanılmış rozete dokununca arma bir tur döner; kilitli rozet kıpırdamaz, yalnızca söner | 2 |
+| Profil | Ragi tepki verir; bugün kazanılan taze rozet yerine bir kez mühürlenir | 1, 2 |
+| Rozetlerim | Kazanılmış rozetin ayrıntısında arma açılınca ve her dokunuşta bir tur döner; kilitli rozet kıpırdamaz | 2 |
 | Yıldız katları | Yeni kata çıkınca basamak yükselir, yıldız tepeye konar | 3 |
 | Çıkartma albümü | Yeni çıkartma sayfaya yapışır, kenarı geç oturur | 3 |
 | Masal haritası | Yeni yerin iğnesi düşüp saplanır, yol noktaları kalemle çizilir | 3 |
 | Dolap (kahraman) | Giyilen parça yukarıdan iner, kahraman sevinir | 2 |
 | Okuma yolculuğum | Ragi tepki verir; okunan günlerin damgası sırayla basılır | 1, 2 |
-| Yeni kelimelerim | Karta dokununca kelimenin altı kalemle çizilir | 2 |
-| Masal ailem | Eklenen kişinin kartı aile fotoğrafına yapışır | 2 |
-| Masal yaz, seçim adımları | Seçilen karo mühür gibi basılır, diğerleri geri çekilir | 2 |
+| Yeni kelimelerim | Karta ya da hoparlöre dokununca kelime okunur, altı kalemle çizilir | 2 |
+| Masal ailem | Eklenen kişinin kartı yerine yapışır | 2 |
+| Masal yaz, seçim adımları | Seçilen karo mühür gibi basılır; arkadaş seçiminde diğerleri geri çekilir | 2 |
 | Masal yazılıyor | Hazır olunca kapak kapanır, mühür vurur, kitap okura döner | 3 |
 | Okuyucu, sayfa çevirme | Sayfanın ucu geç kalır, gölgesi parmağı izler | 3 |
-| Okuyucu, yeni kelime | Kalem kelimenin altını çizer, kart çizgiden açılır | 2 |
+| Okuyucu, yeni kelime | Sayfadaki kelimenin noktalı çizgisi dolar, kart açılır, kalem karttaki kelimenin altını çizer | 2 |
 | Masal sonu, gündüz | Moda göre kâğıt, dokunulan Ragi, kazanılanlar jöleyle oturur | 1 |
 | Rozet anı | Mühür | 1 |
 | Seri bitişi | Beş kitap tek ciltte toplanır | 3 |

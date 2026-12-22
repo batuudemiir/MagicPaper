@@ -24,6 +24,8 @@ struct KidCornerView: View {
     @State private var earned: Set<String> = []
     /// Rozet → kazanıldığı an; Profil'de son kazanılanlar önce.
     @State private var earnedDates: [String: Date] = [:]
+    /// Bugün kazanılan ve Profil'de henüz görülmemiş rozet: yerine bir kez mühürlenir.
+    @State private var freshBadgeID: String?
     @State private var familyNames: [String] = []
     @State private var stickers: [MPSticker] = []
     /// Çocuğun kahramanı (Faz 9); kurulmadıysa `nil`.
@@ -91,6 +93,11 @@ struct KidCornerView: View {
         let ledger = MPBadgeStore().ledger(for: profile, stories: storyManager.stories)
         earned = ledger.earnedIDs
         earnedDates = ledger.earned
+        // `clearDot` bundan sonra çağrılır: nokta varken en son kazanılan taze sayılır.
+        if MPBadgeNews.shared.hasDot(profile.id),
+           let newest = ledger.earned.max(by: { $0.value < $1.value }), Calendar.current.isDateInToday(newest.value) {
+            freshBadgeID = newest.key
+        }
         familyNames = FamilyCharacterStore().characters(for: profile.id).map(\.name)
     }
 
@@ -316,6 +323,8 @@ struct KidCornerView: View {
         } label: {
             VStack(spacing: MPSpacing.xs) {
                 MPBadgeArt(badge: badge, unlocked: unlocked, size: 80)
+                    .mpArrival(3, .stamp, once: "badge.\(badge.id)", active: unlocked && badge.id == freshBadgeID)
+                    .id(unlocked)
                     .padding(MPSpacing.xs)
                     .background(unlocked ? badge.tone.soft : MPColor.lockedFill, in: Circle())
                     .overlay(alignment: .bottomTrailing) {

@@ -830,6 +830,54 @@ enum MP {
             static let total: Double = 2.3
         }
 
+        // Küçük anlar (`MPMoment`, 2. aşama), saniye. Hiçbiri 1,5 sn'yi geçmez.
+
+        /// Seçilen karonun damgası; dokunuşun eylemi `hit` anında gelir.
+        enum StampBeat {
+            static let rise: Double = 0.09
+            static let hit: Double = 0.18
+            static let total: Double = 0.9
+        }
+        /// Alt çubukta seçilen simgenin zıplaması; `height` punto.
+        enum HopBeat {
+            static let crouch: Double = 0.08
+            static let land: Double = 0.36
+            static let total: Double = 0.85
+            static let height: Double = 7
+        }
+        /// Seçim yastığının uzayarak kayması.
+        enum StretchBeat {
+            static let slide: Double = 0.24
+            static let total: Double = 0.8
+        }
+        /// Kazanılmış armanın bir turu; `height` punto.
+        enum SpinBeat {
+            static let turn: Double = 0.7
+            static let total: Double = 1.3
+            static let height: Double = 10
+        }
+        /// Dolapta giyilen parçanın inişi ve kahramanın sevinci (`HeroDressMotion`).
+        enum DressBeat {
+            static let crouch: Double = 0.1
+            static let hit: Double = 0.36
+            static let jump: Double = 0.5
+            static let land: Double = 0.86
+            static let total: Double = 1.4
+        }
+        /// Öğelerin sırayla gelişi: ilk öğeler tek tek, gerisi birlikte.
+        enum ArrivalBeat {
+            static let start: Double = 0.05
+            static let gap: Double = 0.06
+            static let lastStep = 8
+            /// Bu süreden sonra beliren öğe (kaydırınca gelen) artık oynamaz.
+            static let window: Double = 1
+            static func delay(_ index: Int) -> Double { start + Double(min(max(index, 0), lastStep)) * gap }
+        }
+        static let bellRing: Double = 1.2
+        static let cardSettle: Double = 0.9
+        /// Kalemin bir kelimenin altını çizmesi.
+        static let underline: Double = 0.45
+
         static let sink: CGFloat = 2
         static let scale: CGFloat = 0.96
         /// Yerinden kıpırdamayan basmanın sönme oranı (`MPPressStyle.highlight`).

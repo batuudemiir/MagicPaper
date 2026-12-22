@@ -33,6 +33,8 @@ struct LittleFriendTile: View {
     /// `nil`: Sürpriz karosu.
     let companionID: String?
     var isChosen = false
+    /// Başka bir karo seçildi: bu karo geri çekilir.
+    var isReceding = false
     /// Bu çocuğun henüz tanışmadığı arkadaş: köşede "Yeni" (27 Kasım 2026).
     var isNew = false
     var accessibilityLabel: String? = nil
@@ -78,8 +80,11 @@ struct LittleFriendTile: View {
                         .accessibilityHidden(true)
                 }
             }
-            .scaleEffect(isChosen && !reduceMotion ? 1.08 : 1)
+            // Seçilen büyür, diğerleri geri çekilir (yalnızca tanıtım okunurken).
+            .scaleEffect(reduceMotion ? 1 : (isChosen ? 1.08 : (isReceding ? 0.94 : 1)))
+            .opacity(isReceding ? MP.M.pressDim : 1)
             .animation(MP.M.gated(MP.M.spring), value: isChosen)
+            .animation(MP.M.gated(MP.M.base), value: isReceding)
             .contentShape(Rectangle())
         }
         .buttonStyle(MPPressStyle())
@@ -124,6 +129,11 @@ struct LittleCreationPage: View {
         tapped == .some(id)
     }
 
+    /// Başka bir arkadaş seçildi, tanıtımı okunuyor.
+    private func recedes(_ id: String?) -> Bool {
+        tapped != nil && !isChosenFriend(id)
+    }
+
     var body: some View {
         ScrollView(showsIndicators: false) {
             VStack(alignment: .leading, spacing: MPSpacing.md) {
@@ -153,6 +163,7 @@ struct LittleCreationPage: View {
                 ForEach(StoryCreationSteps.orderedLittleFriends(friends)) { friend in
                     LittleFriendTile(name: friend.name, companionID: friend.id,
                                      isChosen: isChosenFriend(friend.id),
+                                     isReceding: recedes(friend.id),
                                      isNew: newFriendIDs.contains(friend.id)) {
                         chooseFriend(friend.id, line: LittleCreationCopy.intro(for: friend.id, name: friend.name))
                     }
@@ -170,6 +181,7 @@ struct LittleCreationPage: View {
                     }
                 }
                 LittleFriendTile(name: "Sürpriz", companionID: nil, isChosen: isChosenFriend(nil),
+                                 isReceding: recedes(nil),
                                  accessibilityLabel: "Sürpriz, arkadaşı biz seçelim") {
                     chooseFriend(nil, line: LittleCreationCopy.surpriseIntro)
                 }
@@ -205,7 +217,7 @@ struct LittleCreationPage: View {
     }
 
     private func modeCard(_ mode: StoryMode) -> some View {
-        Button {
+        MPStampButton {
             MPHaptics.selection()
             onChooseMode(mode)
         } label: {
@@ -234,7 +246,6 @@ struct LittleCreationPage: View {
             .mpKidSurface(mode.tone.soft, edge: mode.tone.edge)
             .contentShape(Rectangle())
         }
-        .buttonStyle(MPPressStyle())
         .accessibilityLabel([mode.title, mode == emphasized ? "bu akşam için önerilen" : nil,
                              readAllModes.contains(mode) ? LittleCreationCopy.readAllNote : nil]
             .compactMap { $0 }.joined(separator: ", "))

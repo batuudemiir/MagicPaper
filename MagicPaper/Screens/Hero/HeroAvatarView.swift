@@ -8,6 +8,8 @@ struct HeroAvatarView: View {
     let look: HeroLook
     /// Arkada yuvarlak zemin (sohbet balonu, kim okuyor dairesi).
     var backdrop: Color? = nil
+    /// Dolapta o an giyilen parça ve yerine kalan yolu (`HeroDressingView`).
+    var falling: HeroFalling? = nil
 
     var body: some View {
         // Profil avatarı seçildiyse (23 Kasım 2026, `ProfileAvatar`) büstün
@@ -32,7 +34,7 @@ struct HeroAvatarView: View {
             } else {
                 ctx.clip(to: Path(CGRect(x: 0, y: 0, width: HeroCanvas.width, height: HeroCanvas.height)))
             }
-            HeroCanvas(look: look).draw(in: &ctx)
+            HeroCanvas(look: look, falling: falling).draw(in: &ctx)
         }
         .aspectRatio(HeroCanvas.width / HeroCanvas.height, contentMode: .fit)
         .accessibilityHidden(true)
@@ -45,6 +47,14 @@ struct HeroCanvas {
     static let height: CGFloat = 220
 
     let look: HeroLook
+    var falling: HeroFalling? = nil
+
+    /// Parça düşüyorsa kendi yüksekliğinde çizilir; gövdenin gerisi yerinde.
+    private func layer(_ part: HeroPart, _ ctx: GraphicsContext) -> GraphicsContext {
+        var layer = ctx
+        if let falling, falling.part == part { layer.translateBy(x: 0, y: -falling.height) }
+        return layer
+    }
 
     private var ink: Color { MP.C.heroInk }
     private var shade: Color { MP.C.heroInk.opacity(0.13) }
@@ -67,17 +77,26 @@ struct HeroCanvas {
     // MARK: Sıra
 
     func draw(in ctx: inout GraphicsContext) {
-        if look.headwear == .hijab { ctx.fill(Self.rrect(34, 30, 132, 190, 62), with: .color(hatColor)) }
+        var hat = layer(.headwear, ctx)
+        var eyewear = layer(.glasses, ctx)
+        if look.headwear == .hijab { hat.fill(Self.rrect(34, 30, 132, 190, 62), with: .color(hatColor)) }
         if showsHair { backHair(&ctx) }
-        top(&ctx)
+        if let falling, falling.part == .top {
+            // Yeni kıyafet inene kadar eskisi üstünde: gövde boş kalmaz.
+            HeroCanvas(look: falling.previous).top(&ctx)
+            var clothes = layer(.top, ctx)
+            top(&clothes)
+        } else {
+            top(&ctx)
+        }
         neck(&ctx)
         ears(&ctx)
         ctx.fill(Self.ellipse(100, 98, 52, 58), with: .color(face))
         if look.kind.isAnimal { animalFace(&ctx) }
         features(&ctx)
         if showsHair { frontHair(&ctx) }
-        headwear(&ctx)
-        glasses(&ctx)
+        headwear(&hat)
+        glasses(&eyewear)
     }
 
     // MARK: Gövde

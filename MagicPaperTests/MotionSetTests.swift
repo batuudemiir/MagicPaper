@@ -104,4 +104,88 @@ final class MotionSetTests: XCTestCase {
         XCTAssertGreaterThan(late, 0)
         XCTAssertLessThan(late, PaperPiece.fall * 0.6)
     }
+
+    // MARK: - Küçük anlar (2. aşama)
+
+    private var moments: [(name: String, total: Double, pose: (Double) -> MPPose)] {
+        [("damga", MP.M.StampBeat.total, MPMoment.stamp(at:)),
+         ("zıplama", MP.M.HopBeat.total, MPMoment.hop(at:)),
+         ("uzama", MP.M.StretchBeat.total, MPMoment.stretch(at:)),
+         ("zil", MP.M.bellRing, MPMoment.bell(at:)),
+         ("oturma", MP.M.cardSettle, MPMoment.settle(at:)),
+         ("dönüş", MP.M.SpinBeat.total, MPMoment.spin(at:))]
+    }
+
+    /// Dinlenme duruşuyla başlar, ona döner; son karede sıçrama görünmez.
+    func testMomentsStartAndEndAtRest() {
+        for moment in moments {
+            XCTAssertLessThanOrEqual(moment.total, 1.5, moment.name)
+            XCTAssertEqual(moment.pose(0), .rest, moment.name)
+            XCTAssertEqual(moment.pose(moment.total), .rest, moment.name)
+            let last = moment.pose(moment.total - 0.001)
+            XCTAssertEqual(last.scaleX, 1, accuracy: 0.01, moment.name)
+            XCTAssertEqual(last.scaleY, 1, accuracy: 0.01, moment.name)
+            XCTAssertEqual(last.lift, 0, accuracy: 0.2, moment.name)
+            XCTAssertEqual(last.angle, 0, accuracy: 0.01, moment.name)
+            // Tam tur dinlenmeyle aynı görünür.
+            XCTAssertEqual(cos(last.spin), 1, accuracy: 0.001, moment.name)
+        }
+    }
+
+    func testMomentsStaySmall() {
+        for moment in moments {
+            for t in stride(from: 0.0, to: moment.total, by: 0.01) {
+                let p = moment.pose(t)
+                XCTAssertLessThan(abs(p.scaleX - 1), 0.25, "\(moment.name) \(t)")
+                XCTAssertLessThan(abs(p.scaleY - 1), 0.25, "\(moment.name) \(t)")
+                XCTAssertLessThanOrEqual(p.lift, 0, "\(moment.name) \(t)")
+                XCTAssertLessThan(abs(p.angle), 0.34, "\(moment.name) \(t)")
+            }
+        }
+    }
+
+    /// Eylem ve titreşim damganın en küçük olduğu anda gelir.
+    func testStampHitsWhenTheActionFires() {
+        let hit = MPMoment.stamp(at: MP.M.StampBeat.hit).scaleX
+        for t in stride(from: 0.0, to: MP.M.StampBeat.total, by: 0.01) {
+            XCTAssertGreaterThanOrEqual(MPMoment.stamp(at: t).scaleX, hit - 0.0001)
+        }
+    }
+
+    func testArrivalsNeverKeepTheChildWaiting() {
+        let b = MP.M.ArrivalBeat.self
+        XCTAssertLessThan(b.delay(0), b.delay(1))
+        XCTAssertEqual(b.delay(200), b.delay(b.lastStep))
+        XCTAssertLessThan(b.delay(200), b.window)
+    }
+
+    func testDressingLandsBeforeTheHop() {
+        let b = MP.M.DressBeat.self
+        XCTAssertEqual(HeroDressMotion.frame(at: 0).fall, 1)
+        XCTAssertGreaterThan(HeroDressMotion.frame(at: b.hit - 0.01).fall, 0)
+        XCTAssertEqual(HeroDressMotion.frame(at: b.hit).fall, 0)
+        XCTAssertEqual(HeroDressMotion.frame(at: b.hit).pose.lift, 0)
+        XCTAssertLessThan(HeroDressMotion.frame(at: (b.jump + b.land) / 2).pose.lift, -10)
+        XCTAssertEqual(HeroDressMotion.frame(at: b.total), HeroDressMotion.Frame())
+    }
+
+    @MainActor
+    func testStillScreensDoNotWaitForTheStamp() {
+        var acted = false
+        var stamped = false
+        XCTAssertNil(MPStampTap.run(still: true, stamp: { stamped = true }, action: { acted = true }))
+        XCTAssertTrue(acted)
+        XCTAssertFalse(stamped)
+    }
+
+    /// Vuruş beklenirken ikinci karo seçilemez; iki adım birden atlanmaz.
+    @MainActor
+    func testOnlyTheFirstTileCounts() async {
+        var chosen: [Int] = []
+        let first = MPStampTap.run(still: false, stamp: {}, action: { chosen.append(1) })
+        let second = MPStampTap.run(still: false, stamp: {}, action: { chosen.append(2) })
+        XCTAssertNil(second)
+        await first?.value
+        XCTAssertEqual(chosen, [1])
+    }
 }

@@ -32,6 +32,8 @@ struct HeroWardrobeView: View {
     @State private var look = HeroLook.standard
     @State private var saved = HeroLook.standard
     @State private var wallet = MPStarWallet()
+    /// Son giyilen parça; önizleme inişini bir kez oynar.
+    @State private var dressing: HeroDressing?
 
     private var earned: Int { MPStars.score(for: profile, stories: storyManager.stories) }
     private var balance: Int { wallet.balance(earned: earned) }
@@ -45,7 +47,7 @@ struct HeroWardrobeView: View {
                 .padding(.horizontal, MPSpacing.screenH)
                 .padding(.top, MPSpacing.lg)
 
-            HeroAvatarView(look: look, backdrop: MPWorldTone.lav.soft)
+            HeroDressingView(look: look, backdrop: MPWorldTone.lav.soft, dressing: dressing)
                 .frame(height: typeSize.isAccessibilitySize ? 140 : 200)
                 .padding(.vertical, MPSpacing.md)
                 .animation(MP.M.gated(MP.M.base), value: look)
@@ -115,21 +117,29 @@ struct HeroWardrobeView: View {
         case .top:
             group("Kıyafet") {
                 grid(available(HeroLook.Top.allCases, HeroShop.price), title: \.title, isOn: { look.top == $0 },
-                     price: { HeroShop.price($0) }, owned: { wallet.owns(itemID: "hero.top.\($0.rawValue)") }) { look.top = $0 } preview: { var l = look; l.top = $0; return l }
+                     price: { HeroShop.price($0) }, owned: { wallet.owns(itemID: "hero.top.\($0.rawValue)") }) { option in wear(.top) { $0.top = option } } preview: { var l = look; l.top = $0; return l }
             }
             group("Renk") { swatches(MP.C.heroCloth, selected: look.topColor) { look.topColor = $0 } }
         case .hat:
             group("Şapka") {
                 grid(available(HeroLook.Headwear.allCases, HeroShop.price), title: \.title, isOn: { look.headwear == $0 },
-                     price: { HeroShop.price($0) }, owned: { wallet.owns(itemID: "hero.headwear.\($0.rawValue)") }) { look.headwear = $0 } preview: { var l = look; l.headwear = $0; return l }
+                     price: { HeroShop.price($0) }, owned: { wallet.owns(itemID: "hero.headwear.\($0.rawValue)") }) { option in wear(.headwear, plays: option != .none) { $0.headwear = option } } preview: { var l = look; l.headwear = $0; return l }
             }
             group("Renk") { swatches(MP.C.heroCloth, selected: look.headwearColor) { look.headwearColor = $0 } }
         case .glasses:
             group("Gözlük") {
                 grid(available(HeroLook.Glasses.allCases, HeroShop.price), title: \.title, isOn: { look.glasses == $0 },
-                     price: { HeroShop.price($0) }, owned: { wallet.owns(itemID: "hero.glasses.\($0.rawValue)") }) { look.glasses = $0 } preview: { var l = look; l.glasses = $0; return l }
+                     price: { HeroShop.price($0) }, owned: { wallet.owns(itemID: "hero.glasses.\($0.rawValue)") }) { option in wear(.glasses, plays: option != .none) { $0.glasses = option } } preview: { var l = look; l.glasses = $0; return l }
             }
         }
+    }
+
+    /// Parçayı giydirir. Aynı parçaya yeniden dokunmak ya da parçayı çıkarmak oynamaz.
+    private func wear(_ part: HeroPart, plays: Bool = true, _ change: (inout HeroLook) -> Void) {
+        let previous = look
+        change(&look)
+        guard plays, look != previous else { return }
+        dressing = HeroDressing(run: (dressing?.run ?? 0) + 1, part: part, previous: previous)
     }
 
     /// Ebeveyn yıldızla süsü kapattıysa yalnızca ücretsizler görünür.

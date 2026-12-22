@@ -113,7 +113,7 @@ struct LibraryCoverGrid<QuickActions: View>: View {
     var body: some View {
         LazyVGrid(columns: Array(repeating: GridItem(.fixed(coverWidth), spacing: gap, alignment: .top), count: columns),
                   alignment: .leading, spacing: MPSpacing.xl) {
-            ForEach(items) { item in
+            ForEach(Array(items.enumerated()), id: \.element.id) { index, item in
                 Button {
                     // Faz 13: okuyucu bu kapaktan büyüyerek açılır.
                     app.readerZoomID = item.id
@@ -131,6 +131,8 @@ struct LibraryCoverGrid<QuickActions: View>: View {
                 .accessibilityLabel([item.title, item.meta, item.accessibilityStatus]
                     .compactMap { $0 }.joined(separator: ", "))
                 .accessibilityAddTraits(.isButton)
+                // Kitaplar rafa sırayla dizilir: açılış başına bir kez.
+                .mpArrival(index, .shelf, once: "library")
             }
         }
     }

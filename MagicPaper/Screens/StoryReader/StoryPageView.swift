@@ -21,6 +21,7 @@ struct StoryPageView: View {
     var openingPortrait: String? = nil
     /// Sesli okumada okunan yer (cümle takibi, yalnızca paragraf düzeninde).
     @ObservedObject private var spoken = MPSpokenPosition.shared
+    @ObservedObject private var openWord = ReaderWordSelection.shared
     let folio: String?
     /// Alt künye görünür mü. Kontroller görünürken sayfa numarası alt çubukta
     /// yazılı; künye yalnızca kontroller çekilince belirir (21 Ekim 2026).
@@ -361,7 +362,7 @@ struct StoryPageView: View {
         let factor = layout == .breath ? max(spacing.factor, MP.ReadSpacing.rahat.factor) : spacing.factor
         return Text(ReaderWords.attributed(block.text, words: page.words, size: size,
                                           ink: theme.body, highlight: wordHighlight,
-                                          childName: childName, readAlong: rhythmMark(block)))
+                                          childName: childName, readAlong: rhythmMark(block), openWordID: openWord.selected?.id))
             .lineSpacing(size * factor)
             .tracking(ReaderText.tracking(size, easyReading: easyReading))
             .tint(wordHighlight)
@@ -405,7 +406,8 @@ struct StoryPageView: View {
             Text(ReaderWords.attributed(paragraph, words: page.words, size: readSize.points,
                                         ink: theme.body, highlight: wordHighlight,
                                         childName: childName,
-                                        readAlong: readAlong(for: i, mark: mark, in: paragraph)))
+                                        readAlong: readAlong(for: i, mark: mark, in: paragraph),
+                                        openWordID: openWord.selected?.id))
                 .lineSpacing(readSize.points * spacing.factor)
                 // Kolay okuma: harf arası açılır, font Nunito kalır.
                 .tracking(ReaderText.tracking(readSize.points, easyReading: easyReading))
@@ -441,7 +443,8 @@ struct StoryPageView: View {
                                                 ink: theme.body, highlight: wordHighlight,
                                                 childName: childName,
                                                 readAlong: mark.map { .init(start: $0.start, end: $0.end,
-                                                                            fill: theme.readAlong, readInk: theme.body) }))
+                                                                            fill: theme.readAlong, readInk: theme.body) },
+                                                openWordID: openWord.selected?.id))
                         .lineSpacing(lineGap)
                         .tracking(ReaderText.tracking(size, easyReading: easyReading))
                         .tint(wordHighlight)

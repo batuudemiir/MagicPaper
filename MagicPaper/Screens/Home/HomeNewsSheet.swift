@@ -8,6 +8,8 @@ struct HomeNewsSheet: View {
     @EnvironmentObject private var app: MPAppState
     @ObservedObject private var profileManager = ProfileManager.shared
     @State private var news = HomeNews(items: [])
+    /// Bu açılışta ilk kez görülenler: yalnızca onlar sırayla iner.
+    @State private var fresh: Set<String> = []
 
     var body: some View {
         MPSheet(title: "Yenilikler", onClose: close) {
@@ -24,16 +26,19 @@ struct HomeNewsSheet: View {
                 .padding(.vertical, MPSpacing.xl)
             } else {
                 VStack(spacing: MPSpacing.sm) {
-                    ForEach(news.items) { item in
+                    ForEach(Array(news.items.enumerated()), id: \.element.id) { index, item in
                         HomeListRow(systemImage: item.systemImage, tone: item.tone, title: item.title,
                                     subtitle: item.subtitle) { open(item) }
+                            .mpArrival(index, active: fresh.contains(item.id))
                     }
                 }
             }
         }
         .onAppear {
             let child = profileManager.currentProfile?.id
-            news = HomeNews.live(childID: child)
+            let live = HomeNews.live(childID: child)
+            fresh = Set(live.items.map(\.id)).subtracting(HomeNewsSeen.ids(for: child))
+            news = live
             HomeNewsSeen.markSeen(news, for: child)
         }
     }

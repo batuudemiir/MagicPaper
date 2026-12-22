@@ -160,13 +160,14 @@ struct GunlukShelfView: View {
         } else {
             GunlukSection(title: "\(count) masal") {
                 LazyVGrid(columns: columns, alignment: .leading, spacing: MPSpacing.xl) {
-                    ForEach(items) { item in
+                    ForEach(Array(items.enumerated()), id: \.element.id) { index, item in
                         ClassicShelfCard(item: item, width: cardWidth, height: height) {
                             switch item {
                             case .tale(let tale): path.append(.tale(tale.id))
                             case .series(let series, _): path.append(.series(series.id))
                             }
                         }
+                        .mpArrival(index, once: "gunlukShelf")
                     }
                     ForEach(originals) { original in
                         ClassicShelfCard(title: original.story.title, meta: original.meta, cover: original.cover.cover,

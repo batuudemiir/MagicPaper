@@ -188,6 +188,9 @@ struct HomeView: View {
                     Spacer(minLength: 0)
                     MPCircleButton(systemImage: "bell", accessibilityLabel: hasUnseenNews ? "Yenilikler, yeni bir şey var" : "Yenilikler",
                                    action: openNews)
+                        // Yeni bir şey varsa zil bir kez sallanır; gece susar.
+                        .mpPose(on: bellRings, seconds: MP.M.bellRing, pose: MPMoment.bell(at:))
+                        .onChange(of: hasUnseenNews) { _, new in if new && !feed.isNight { bellRings += 1 } }
                         .overlay(alignment: .topTrailing) {
                             // Sessiz marka noktası: görülmemiş bir yenilik var.
                             if hasUnseenNews {
@@ -224,6 +227,7 @@ struct HomeView: View {
     /// Zilin listesi ve noktası (`HomeNews`); ana sayfa görünür olunca yenilenir.
     @State private var news = HomeNews(items: [])
     @State private var hasUnseenNews = false
+    @State private var bellRings = 0
 
     private func refreshNews() {
         let child = profileManager.currentProfile?.id
