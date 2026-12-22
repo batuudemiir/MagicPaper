@@ -94,12 +94,7 @@ struct GunlukShelfView: View {
 
                         if startsSearching {
                             // Yer baştan ayrılır; kutu içinde sağdan sola uzar.
-                            searchField.hidden().accessibilityHidden(true)
-                                .overlay {
-                                    if searchOpen {
-                                        searchField.transition(reduceMotion ? .opacity : .mpSearchGrow)
-                                    }
-                                }
+                            searchField.mpSearchReveal(searchOpen, reduceMotion: reduceMotion)
                         }
 
                         GunlukRow(spacing: MPSpacing.sm) {

@@ -175,6 +175,18 @@ private struct SearchGrow: ViewModifier, Animatable {
     }
 }
 
+extension View {
+    /// Yeri hep ayrılmış arama kutusu: `open` olunca aynı biçimde uzar.
+    @ViewBuilder
+    func mpSearchReveal(_ open: Bool, reduceMotion: Bool) -> some View {
+        if reduceMotion {
+            opacity(open ? 1 : 0)
+        } else {
+            modifier(SearchGrow(open: open ? 1 : 0))
+        }
+    }
+}
+
 extension AnyTransition {
     /// Kutu, büyütecin durduğu sağ kenardan sola uzar.
     static var mpSearchGrow: AnyTransition {
