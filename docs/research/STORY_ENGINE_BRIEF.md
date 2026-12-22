@@ -135,7 +135,7 @@ Yazım notları (en yeni kitaplardan):
 ## Bu hafta motor için (21 Aralık 2026)
 
 - **Soru (`ba gaps`: 5-6'da quest 0/2, lost-and-found 1/2):** Arama masallarında kahraman bulmadan önce en az iki başarısız deneme ya da durak geçirmeli mi? 8 sayfalık arama blueprint'leri bugün tek deneme bırakıyor (`pilot_library_v1.json` absence/threshold, `BeatSequenceValidator.swift` çözüm sondan bir önceki sayfada).
-- **Cevap: kitaplarda evet, motorda çoğunlukla hayır.** Ölçü (`sandbox/measures/2026-12-21.py`, bulmadan önceki başarısız deneme ≥ 2): kitaplarda **11/13** arama kitabı (3-4: 8/9, 5-6: 2/3, 7-8: 1/1; medyan 3). Bugünkü motor: absence + threshold blueprint'lerinin **7/24**'ü (5-6: **1/6**, 7-8: 1/7, 3-4: 0/5, 9-10: 5/6); P56 v5 A3 (geri iz sürme) **0/12** kitap, hiç başarısız deneme yok.
+- **Cevap: kitaplarda evet, motorda çoğunlukla hayır.** Ölçü (`sandbox/measures/2026-12-21.py`, bulmadan önceki başarısız deneme ≥ 2): kitaplarda **11/13** arama kitabı (3-4: 8/9, 5-6: 2/3, 7-8: 1/1; medyan 3). Bugünkü motor: absence + threshold blueprint'lerinin **7/24**'ü (5-6: **1/6**, 7-8: 1/7, 3-4: 0/5, 9-10: 5/6); P56 v5 A3 (geri iz sürme) **0/12** kitap, hiç başarısız deneme yok. Not: motorda `persist` dönüş beat'i sayılır (`solutionKnown` üretir); onu da saymazsak 5-6'da 0/6. Liveness kuralı 8 sayfada tek başarısız deneme sayfasına yer bırakıyor, yani değişiklik yeni bir beat ya da kural değişikliği ister.
 - **Öneri açıldı (`p_search_two_failed_tries`, deney olarak):** 8 sayfada s5 ve s6 iki ayrı yer/yardımcıda başarısız deneme olsun (`blueprint_absence_looking_001` bunu zaten yapıyor), dönüş bulma sayfasına katlansın. Kanıtın çoğu 3-4 kitabı; 5-6'da 3 kitap. Karar Batuhan'ın.
 
 ## Arşiv: 23 Ekim 2026 elle yazılmış not

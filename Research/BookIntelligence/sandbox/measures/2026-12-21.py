@@ -27,7 +27,12 @@ before the page where it is found. A book passes at >= 2.
       patient_wait (the engine_mapping.json targets of FIRST_ATTEMPT,
       COMPLICATION, ESCALATION). The turn beats (retrace, ask_for_help, insight,
       find_own_courage, cooperative_effort) are the way to the find, not a
-      failure.
+      failure. Caveat (checked 2026-12-22 in StoryBeat.swift): `persist` and
+      `patient_wait` produce `solutionKnown`, so the engine treats them as the
+      turn too; `persist` text sums up several unseen tries on one page. Counted
+      strictly (one concrete failed place per page), no 5-6 blueprint has two.
+      The validator's liveness rule (each page must produce state read later)
+      and the obstacle deadline leave room for exactly one failed-try page in 8.
     - P56 v5 adventure structures (Content/Pilots/five-friends-56-runtime-v5):
       only a3 (retrace, lost handkerchief) is a search; its page moves are read
       and moves named first_* or *_trial counted as failed tries.
