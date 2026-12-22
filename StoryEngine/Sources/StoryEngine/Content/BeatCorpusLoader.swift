@@ -259,7 +259,7 @@ public struct BeatCorpusLoader: Sendable {
         case .meetCompanion, .companionOffers, .receiveAppeal: return .companion
         case .commit, .formBelief, .beliefFails, .obstacleRaises, .hesitate, .takeCharge:
             return .problem
-        case .firstAttempt, .smallStep, .tend, .prepare: return .attempt
+        case .firstAttempt, .smallStep, .tend, .prepare, .searchElsewhere: return .attempt
         case .insight, .cooperativeEffort, .askForHelp, .persist, .patientWait,
              .findOwnCourage, .revealTruth, .speakFor, .giveUpSomething,
              .retrace, .exchangeViews, .letGo:

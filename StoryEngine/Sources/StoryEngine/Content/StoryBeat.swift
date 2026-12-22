@@ -91,6 +91,19 @@ public enum StoryBeat: String, Codable, Sendable, Hashable, CaseIterable {
     /// it, and only on page 1 (`BeatSequenceValidator`).
     case revisit
 
+    // MARK: Search (experiment, 22 December 2026)
+
+    /// A second place that turns out to be empty too. In 11 of 13 search books
+    /// the hero fails at least twice before the find (`p_search_two_failed_tries`),
+    /// and a second `first_attempt` page would be dead weight to the liveness
+    /// rule. It produces nothing, like `examine`, and resolves nothing.
+    ///
+    /// Shares its page with the beat that finds the way, and comes second:
+    /// `succeed` then follows it, so page 7 draws only on lines written to say
+    /// that the thing was found. Used only by the experiment arm
+    /// `Content/Experiments/x_search_two_tries.json`.
+    case searchElsewhere = "search_elsewhere"
+
     /// What must already be true for this beat to be usable.
     public var requires: BeatRequirement {
         switch self {
@@ -137,6 +150,10 @@ public enum StoryBeat: String, Codable, Sendable, Hashable, CaseIterable {
         // otherwise deletable.
         case .smallStep, .prepare:
             return .all([.hesitationNamed, .companionPresent])
+        // A second place is only a second place after a first try, and only a
+        // search once something is in the way.
+        case .searchElsewhere:
+            return .all([.attemptMade, .obstacleNamed])
         case .findOwnCourage:
             return .all([.hesitationNamed, .attemptMade, .obstacleNamed])
         case .patientWait:
@@ -154,7 +171,7 @@ public enum StoryBeat: String, Codable, Sendable, Hashable, CaseIterable {
     public var produces: [NarrativeStateKey] {
         switch self {
         case .establishOrdinary, .approach, .examine, .companionOffers,
-             .selfRecognize, .warmClose, .carryForward:
+             .selfRecognize, .warmClose, .carryForward, .searchElsewhere:
             return []
         case .noticeAnomaly: return [.anomalyKnown]
         case .meetCompanion, .revisit: return [.companionPresent]

@@ -49,3 +49,18 @@ swift run content-publisher publish --package latest --deploy
 ## Yayından önce açık işler (Batuhan)
 
 1. `ba experiment preflight x_refrain_bedtime_56 --package <paket.json>`, sonra yayın ve `experiment mark … live`.
+
+## `x_search_two_tries.json` (p_search_two_failed_tries, 22 Aralık 2026 onayı)
+
+Arama masalında bulmadan önce iki başarısız deneme (kitaplarda 13'ün 11'i böyle).
+
+| Kontrol (yayında) | Varyant (bu dosya) | Bant | Değişen sayfa |
+|---|---|---|---|
+| `bp_absence_retracing_002` | `bp_absence_retracing_002_twotries` | 5-6 | 6: `retrace` + `search_elsewhere` |
+
+- Sayfa 5 ilk başarısız deneme (değişmedi), sayfa 6 geri dönüş ve ikinci boş yer, sayfa 7 bulma.
+- `search_elsewhere` motorda yeni bir beat; yayındaki hiçbir blueprint kullanmaz. Yeni satırların tamamı bu dosyada.
+- Sayfa 7 yalnız `afterBeat: search_elsewhere` diyen satırlardan seçilir: genel `succeed` satırları bulmayı söylemiyor.
+- Testler: `SearchTwoTriesExperimentTests`.
+- Yayından önce: satırları Batuhan okur; bu beat'i tanımayan eski uygulama paketi çözemez, bu yüzden
+  `ContentPackage.currentSchemaVersion` artırılmalı.
