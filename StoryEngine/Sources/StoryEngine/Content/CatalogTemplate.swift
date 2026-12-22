@@ -372,8 +372,18 @@ public struct CatalogTemplate: Codable, Sendable, Hashable, Identifiable {
     /// (`OfflineStoryComposer.templates`), bu yüzden uyku satırı eklemek başka
     /// hiçbir masalın tohumunu kaydırmaz.
     public let arc: NarrativeArc
+    /// The blueprints this prose was written for; empty means any.
+    ///
+    /// An experiment arm shares a catalog with its control. Without this, the
+    /// arm's lines for a beat both use would be drawn into the control, and
+    /// into every other story with that beat. A blueprint that has templates
+    /// of its own for a beat uses only those (`OfflineStoryComposer.templates`).
+    /// No shipped template sets it.
+    public let onlyBlueprints: [ContentID]
 
-    private enum CodingKeys: String, CodingKey { case id, role, realizesBeat, compatibleThemes, variants, ageBand, arc }
+    private enum CodingKeys: String, CodingKey {
+        case id, role, realizesBeat, compatibleThemes, variants, ageBand, arc, onlyBlueprints
+    }
 
     public init(
         id: ContentID,
@@ -382,7 +392,8 @@ public struct CatalogTemplate: Codable, Sendable, Hashable, Identifiable {
         compatibleThemes: [String] = [],
         variants: [CatalogVariant],
         ageBand: AgeBand? = nil,
-        arc: NarrativeArc = .standard
+        arc: NarrativeArc = .standard,
+        onlyBlueprints: [ContentID] = []
     ) {
         self.id = id
         self.role = role
@@ -391,6 +402,7 @@ public struct CatalogTemplate: Codable, Sendable, Hashable, Identifiable {
         self.variants = variants
         self.ageBand = ageBand
         self.arc = arc
+        self.onlyBlueprints = onlyBlueprints
     }
 
     /// Bu şablon, bu bandın masalına yazı verebilir mi.
@@ -413,10 +425,11 @@ public struct CatalogTemplate: Codable, Sendable, Hashable, Identifiable {
         variants = try container.decodeIfPresent([CatalogVariant].self, forKey: .variants) ?? []
         ageBand = try container.decodeIfPresent(AgeBand.self, forKey: .ageBand)
         arc = try container.decodeIfPresent(NarrativeArc.self, forKey: .arc) ?? .standard
+        onlyBlueprints = try container.decodeIfPresent([ContentID].self, forKey: .onlyBlueprints) ?? []
     }
 
-    /// `arc` is written only when it says something, so a standard template
-    /// encodes exactly as it did before arcs existed.
+    /// `arc` and `onlyBlueprints` are written only when they say something, so a
+    /// standard template encodes exactly as it did before they existed.
     public func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(id, forKey: .id)
@@ -426,6 +439,7 @@ public struct CatalogTemplate: Codable, Sendable, Hashable, Identifiable {
         try container.encode(variants, forKey: .variants)
         try container.encodeIfPresent(ageBand, forKey: .ageBand)
         if arc != .standard { try container.encode(arc, forKey: .arc) }
+        if !onlyBlueprints.isEmpty { try container.encode(onlyBlueprints, forKey: .onlyBlueprints) }
     }
 
     /// Whether this template can be selected under the beat-driven model.

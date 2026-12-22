@@ -70,6 +70,9 @@
           "lengthClass": "paired",
           "move": "not_in_a_hurry"
         }
+      ],
+      "onlyBlueprints": [
+        "bp_absence_retracing_002_twotries"
       ]
     },
     {
@@ -131,6 +134,9 @@
           "lengthClass": "paired",
           "move": "looked_twice"
         }
+      ],
+      "onlyBlueprints": [
+        "bp_absence_retracing_002_twotries"
       ]
     },
     {
@@ -212,6 +218,9 @@
             "search_elsewhere"
           ]
         }
+      ],
+      "onlyBlueprints": [
+        "bp_absence_retracing_002_twotries"
       ]
     }
   ],

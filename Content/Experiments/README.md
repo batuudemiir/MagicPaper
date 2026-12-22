@@ -61,6 +61,7 @@ Arama masalında bulmadan önce iki başarısız deneme (kitaplarda 13'ün 11'i 
 - Sayfa 5 ilk başarısız deneme (değişmedi), sayfa 6 geri dönüş ve ikinci boş yer, sayfa 7 bulma.
 - `search_elsewhere` motorda yeni bir beat; yayındaki hiçbir blueprint kullanmaz. Yeni satırların tamamı bu dosyada.
 - Sayfa 7 yalnız `afterBeat: search_elsewhere` diyen satırlardan seçilir: genel `succeed` satırları bulmayı söylemiyor.
+- `onlyBlueprints`: bu satırlar yalnız bu varyanta girer; kontrolün ve öbür masalların metni değişmez (test denetler).
 - Testler: `SearchTwoTriesExperimentTests`.
 - Yayından önce: satırları Batuhan okur; bu beat'i tanımayan eski uygulama paketi çözemez, bu yüzden
   `ContentPackage.currentSchemaVersion` artırılmalı.

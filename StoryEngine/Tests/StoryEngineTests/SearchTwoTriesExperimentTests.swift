@@ -59,10 +59,26 @@ final class SearchTwoTriesExperimentTests: XCTestCase {
     func testTheMergedCatalogAddsNoIntegrityProblem() throws {
         func problems(_ catalog: ContentCatalog) -> Set<String> {
             Set(CatalogIntegrityChecker().check(catalog).issues
-                .filter { $0.severity != .warning }.map { "\($0.code): \($0.message)" })
+                .filter { $0.severity != .warning }.map { "\($0.code) \($0.recordID?.rawValue ?? "")" })
         }
         let added = try problems(merged()).subtracting(problems(shipped()))
         XCTAssertTrue(added.isEmpty, added.sorted().joined(separator: "\n"))
+    }
+
+    /// The arm's lines share a catalog with the control's; they must not reach it.
+    func testTheOtherStoriesReadTheSameWithTheArmInstalled() throws {
+        let before = try shipped(), after = try merged()
+        let others = before.blueprints.filter { $0.family == .absence && $0.arc == .standard }
+        XCTAssertFalse(others.isEmpty)
+        for blueprint in others {
+            for seed in ["a", "b", "c", "d", "e"] {
+                let intent = OfflineStoryIntent(childName: "Yeliz", seed: seed)
+                XCTAssertEqual(
+                    try OfflineStoryComposer().compose(blueprint: blueprint, catalog: after, intent: intent).pages.map(\.text),
+                    try OfflineStoryComposer().compose(blueprint: blueprint, catalog: before, intent: intent).pages.map(\.text),
+                    "\(blueprint.id) seed \(seed)")
+            }
+        }
     }
 
     /// Pages 6 and 7 are written by the arm's own lines: a borrowed page 6
