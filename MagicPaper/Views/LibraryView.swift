@@ -73,6 +73,7 @@ struct LibraryView: View {
         .onChange(of: interfaceLocale) { _, _ in refresh() }
         .onChange(of: storyManager.stories) { _, _ in refresh() }
         .onChange(of: app.showStoryCreation) { _, open in if !open { landFirstBook() } }
+        .onChange(of: app.bookmark) { _, _ in landFirstBook() }
         .onChange(of: favorites.ids) { _, _ in refresh() }
         .onChange(of: classicProgress.entries) { _, _ in refresh() }
         .onReceive(NotificationCenter.default.publisher(for: .mpStoryUsageChanged)) { _ in refresh() }
