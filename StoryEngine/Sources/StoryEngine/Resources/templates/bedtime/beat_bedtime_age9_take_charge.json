@@ -88,7 +88,7 @@
       "id": "b9_tc_06",
       "visual": [{"subject": "companion", "presence": "present", "states": []}],
       "visualReview": "auto",
-      "text": "{{companion.name}} uyuyamıyordu ve bunun için yapılacak şey belliydi. {{child.name}} bu işi bir yetişkin ciddiyetiyle üstlendi. Sonra fark etti ki yetişkin ciddiyeti, ay desenli pijamalarla biraz komik duruyordu. Olsun, dedi kendi kendine. Önemli olan ciddiyet değil, sabırdı; sabır da her pijamaya yakışırdı.",
+      "text": "{{companion.name}} uyuyamıyordu ve bunun için yapılacak şey belliydi. {{child.name}} bu işi bir yetişkin ciddiyetiyle üstlendi. Ama yetişkin ciddiyeti, ay desenli pijamalarla biraz komik duruyordu. \"Olsun,\" dedi kendi kendine. Pijamasının kollarını sıvadı ve {{companion.name}}'e biraz daha yaklaştı.",
       "requiredSlots": [
         "companion.name",
         "child.name"

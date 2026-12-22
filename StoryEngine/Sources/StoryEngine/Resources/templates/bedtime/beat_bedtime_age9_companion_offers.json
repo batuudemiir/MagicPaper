@@ -73,7 +73,7 @@
       "id": "b9_co_05",
       "visual": [{"subject": "companion", "presence": "present", "states": []}],
       "visualReview": "auto",
-      "text": "{{companion.name}} kendi gecelerinden bir şey anlatmaya başladı, ama çok yavaş. \"Benim oralarda... rüzgâr... ninni söyler,\" dedi. Her kelimenin arasına uzun bir nefes girdi. Cümlenin sonuna varmadan ne anlattığını unuttu. {{child.name}} gülümsedi ve sonunu sormadı. Bazı hikâyeler uykuda biterdi.",
+      "text": "{{companion.name}} kendi gecelerinden bir şey anlatmaya başladı, ama çok yavaş. \"Benim oralarda... rüzgâr... ninni söyler,\" dedi. Her kelimenin arasına uzun bir nefes girdi. Cümlenin sonuna varmadan ne anlattığını unuttu. {{child.name}} gerisini sormadı. Rüzgârın söylediği ninniyi içinden kendisi uydurdu, iki satır kadar.",
       "requiredSlots": [
         "companion.name",
         "child.name"
@@ -103,7 +103,7 @@
       "id": "b9_co_07",
       "visual": [{"subject": "companion", "presence": "present", "states": []}],
       "visualReview": "auto",
-      "text": "{{companion.name}} kendi pervazından {{child.name}}'e fısıldadı: \"Senin yastığın benimkinden büyük.\" Bu bir şikâyet değildi, sadece bir tespitti. Sonra ekledi: \"Ama benimki de bana yetiyor.\" {{child.name}} başını salladı. Bir yastığın büyüklüğü santimle değil, içine sığan uykuyla ölçülürdü. {{companion.name}}'in yastığına bu gece kocaman bir uyku sığmıştı.",
+      "text": "{{companion.name}} kendi pervazından {{child.name}}'e fısıldadı: \"Senin yastığın benimkinden büyük.\" Ölçmüş de söylüyor gibiydi. Sonra ekledi: \"Ama benimki de bana yetiyor.\" {{child.name}} iki yastığa da baktı. Kendininkinde üç baş yan yana yatardı. {{companion.name}} başını kendi yastığına koydu; tam sığıyordu.",
       "requiredSlots": [
         "companion.name",
         "child.name"

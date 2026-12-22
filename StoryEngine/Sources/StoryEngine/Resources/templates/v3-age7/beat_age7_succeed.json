@@ -275,7 +275,7 @@
       "id": "a7_sc_j_pw_01",
       "visual": [{"subject": "discovery", "presence": "present", "states": []}],
       "visualReview": "auto",
-      "text": "Bekleyiş karşılığını verdi. Tam zamanı gelince {{discovery.name}} kendini gösterdi, ne erken ne geç. {{child.name}} anladı ki bazı işler acele ile değil, doğru anı beklemekle yapılırdı.",
+      "text": "Bekleyiş karşılığını verdi. Tam zamanı gelince {{discovery.name}} kendini gösterdi. {{child.name}} gözünü kırpmadan baktı. Bir kez bile kurcalamamıştı, buna en çok kendisi şaştı.",
       "requiredSlots": [
         "child.name",
         "discovery.name"

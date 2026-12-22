@@ -300,7 +300,7 @@
         }
       ],
       "visualReview": "auto",
-      "text": "Sonunda herkes anladı. {{companion.name}} için bir yer açıldı, tam da ihtiyacı olan gibi. {{companion.name}} oraya yerleşti ve rahat bir nefes aldı. {{child.name}} bunu izlerken bir şey fark etti: bazen yardım etmek, doğru şeyi yüksek sesle söylemekti.",
+      "text": "Sonunda herkes anladı. {{companion.name}} için bir yer açıldı, tam da ihtiyacı olan gibi. {{companion.name}} oraya yerleşti ve rahat bir nefes aldı. {{child.name}} boğazını temizledi; o kadar yüksek sesle konuşmaya alışık değildi. Kulakları hâlâ biraz sıcaktı.",
       "requiredSlots": [
         "companion.name",
         "child.name"

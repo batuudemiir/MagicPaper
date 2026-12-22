@@ -50,7 +50,7 @@
     },
     {
       "id": "a7_in_04",
-      "text": "Bazen cevap yeni bir ipucunda değil, eski ipuçlarının yan yana gelişindedir. {{child.name}} bunu o gün öğrendi. İki bilgiyi birleştirdi ve her şey anlam kazandı.",
+      "text": "{{child.name}} yeni bir ipucu aramayı bıraktı ve elindeki ikisini yan yana koydu. \"Bu, buna uyuyor!\" dedi. Demek ki cevap başından beri elindeydi.",
       "requiredSlots": [
         "child.name"
       ],

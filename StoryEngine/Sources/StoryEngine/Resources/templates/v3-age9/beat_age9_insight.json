@@ -69,7 +69,7 @@
     },
     {
       "id": "a9_in_05",
-      "text": "{{child.name}} engelin kendisine baktı ve bir şey fark etti: engel, aslında bir ipucuydu. Onları durduran şey, aradıklarının nasıl davrandığını gösteriyordu. {{child.name}} bunu ilk gözlemiyle yan yana koydu; ikisi aynı yöne bakıyordu. Ters giden şey, doğru yolu gösteren işaret çıkmıştı.",
+      "text": "{{child.name}} engelin kendisine baktı. Onları durduran şey, aradıklarının nasıl davrandığını gösteriyordu; yani o da bir ipucuydu. {{child.name}} bir parmağını ilk gözlemi için kaldırdı, öbürünü bunun için. Sonra iki parmağını yan yana getirdi: ikisi aynı şeyi söylüyordu.",
       "requiredSlots": [
         "child.name"
       ],
@@ -81,7 +81,7 @@
     },
     {
       "id": "a9_in_06",
-      "text": "Bazen cevap yeni bir bilgide değil, eski bilgilerin yeni bir okunuşundadır. {{child.name}}'in elinde zaten iki ipucu vardı: biri en baştan, öbürü takıldıkları yerden. Onları yan yana getirdi ve sordu: ikisi birden doğruysa, geriye ne kalır? Geriye tek bir cevap kaldı.",
+      "text": "{{child.name}} yeni bir şey aramayı bıraktı ve elindekilere döndü. İki ipucu vardı: biri en baştan, öbürü takıldıkları yerden. Onları yan yana getirdi ve sordu: ikisi birden doğruysa, geriye ne kalır? Tek bir cevap kaldı. Onu da elemeye çalıştı, iki kez, ama olmadı.",
       "requiredSlots": [
         "child.name"
       ],
@@ -111,7 +111,7 @@
     },
     {
       "id": "s910_in_02",
-      "text": "Rüzgâra doğru koşunca her şey değişti. Demek ki sır ne kadar koştuğunda değil, hangi yöne koştuğundaydı.",
+      "text": "Rüzgâra doğru koşunca her şey değişti. Demin aynı hızla ters yöne koşmuş, hiçbir işe yaramamıştı. Demek sır yöndeydi.",
       "requiredSlots": [],
       "move": "spor_s910_in_02",
       "lengthClass": "paired"

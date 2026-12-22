@@ -331,7 +331,7 @@
     },
     {
       "id": "a9_aha_03",
-      "text": "{{child.name}} sorusunu yüksek sesle sordu, cevabın nereden geleceğini bilmeden. Yakındaki bir pencere aralandı ve bir ses, sabah o yönde bir şey gördüğünü söyledi. {{child.name}} teşekkür etti. Bazen soru, cevabın kapısını kendisi çalıyordu.",
+      "text": "{{child.name}} sorusunu yüksek sesle sordu, cevabın nereden geleceğini bilmeden. Yakındaki bir pencere aralandı ve bir ses, sabah o yönde bir şey gördüğünü söyledi. {{child.name}} teşekkür edip o yana döndü. Ses arkasından bir kez daha duyuldu: \"Bulursan bana da haber ver!\"",
       "requiredSlots": [
         "child.name"
       ],

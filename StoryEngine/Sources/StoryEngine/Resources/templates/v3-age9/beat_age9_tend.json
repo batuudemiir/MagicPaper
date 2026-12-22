@@ -45,7 +45,7 @@
       "id": "a9_td_tp_01",
       "visual": [{"subject": "companion", "presence": "present", "states": []}],
       "visualReview": "auto",
-      "text": "{{child.name}} her sabah aynı sırayla çalıştı: önce {{companion.name}}'e baktı, sonra suyunu tazeledi, en son yanında biraz oturdu. Bazı günler bir şeyi yanlış yaptı ve ertesi gün düzeltti. Yavaş yavaş, bakmanın bir ezber değil, dikkatle öğrenilen bir iş olduğunu anladı.",
+      "text": "{{child.name}} her sabah aynı sırayla çalıştı: önce {{companion.name}}'e baktı, sonra suyunu tazeledi, en son yanında biraz oturdu. Bir sabah sırayı şaşırdı ve suyu unuttu. Ertesi gün işe sudan başladı. Haftanın sonunda {{companion.name}} onu görünce başını suya çeviriyordu.",
       "requiredSlots": [
         "child.name",
         "companion.name"
