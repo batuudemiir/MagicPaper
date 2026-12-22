@@ -65,7 +65,7 @@
     },
     {
       "id": "fc_s_07",
-      "text": "Değişen şey karşısındaki değildi, {{child.name}}'in kendisiydi. Bunu fark etti ve hiç durmadan yürüdü. Yol aynı yoldu ama yürüyen artık başka biriydi.",
+      "text": "{{child.name}} önce yavaş yürüdü, sonra her zamanki gibi. Yol aynı yoldu ama ayakları artık onu tanıyordu. Bir kez bile durmadı.",
       "requiredSlots": [
         "child.name"
       ],

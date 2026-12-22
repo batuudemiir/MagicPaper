@@ -13,7 +13,7 @@
       "id": "s9wc_01",
       "visual": [{"subject": "setting", "presence": "present", "states": []}],
       "visualReview": "auto",
-      "text": "Akşam olunca {{child.name}} eve doğru yürüdü. Yolda {{keepsake.name}}'i ve bugünü yan yana düşündü, iki ayrı gün gibi değil, aynı hikâyenin iki sayfası gibi. {{setting.name}}'dan getirdiği şey bu kez elinde değil, aklındaydı, ve bu ona hiç de az gelmedi.",
+      "text": "Akşam olunca {{child.name}} eve doğru yürüdü. Yolda önce {{keepsake.name}}'i düşündü, sonra bugünü. {{setting.name}}'dan bu kez elinde bir şeyle dönmüyordu. Kapıya varınca yine de ceplerini yokladı ve güldü. Sonra gördüklerini, hiçbirini atlamadan, kendi kendine baştan anlattı.",
       "requiredSlots": [
         "child.name",
         "keepsake.name",

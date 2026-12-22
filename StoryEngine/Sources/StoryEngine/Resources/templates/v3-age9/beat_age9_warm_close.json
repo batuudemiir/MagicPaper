@@ -270,7 +270,7 @@
     },
     {
       "id": "a9_wc_19",
-      "text": "Akşam yemeğinde kardeşi {{family.name}} neler olduğunu sordu. {{child.name}} anlatmaya başladı, ama bu kez en baştan değil, en komik yerden. {{family.name}} kahkahayı bastı, sonra her şeyi sırayla dinlemek istedi. {{child.name}} gülümsedi. Bazı hikâyeler iki kez anlatılmayı hak ediyordu ve bu onlardan biriydi.",
+      "text": "Akşam yemeğinde kardeşi {{family.name}} neler olduğunu sordu. {{child.name}} anlatmaya başladı, ama bu kez en baştan değil, en komik yerden. {{family.name}} kahkahayı bastı, sonra her şeyi sırayla dinlemek istedi. {{child.name}} başa döndü. Komik yere gelince ikisi yine aynı anda güldü.",
       "requiredSlots": [
         "family.name",
         "child.name"
@@ -566,7 +566,7 @@
     },
     {
       "id": "a9_wc_h5_an_03",
-      "text": "{{child.name}} eve döndüğünde {{family.possessive}} {{family.name}} onu kapıda karşıladı, sanki dönüş saatini biliyormuş gibi. {{child.name}} yanına oturdu ve bugünü anlattı. {{family.name}} sakin sakin dinledi. Bazı dinleyiciler soru sormazdı; yalnızca orada olurdu, ve bu da yeterdi.",
+      "text": "{{child.name}} eve döndüğünde {{family.possessive}} {{family.name}} onu kapıda karşıladı, sanki dönüş saatini biliyormuş gibi. {{child.name}} yanına oturdu ve bugünü anlattı. {{family.name}} önce başını dikti, sonra yavaş yavaş gözlerini yumdu. {{child.name}} gerisini daha alçak sesle anlattı.",
       "requiredSlots": [
         "child.name",
         "family.possessive",
@@ -756,7 +756,7 @@
       "id": "w_cn_wc910_03",
       "visual": [{"subject": "setting", "presence": "present", "states": []}],
       "visualReview": "auto",
-      "text": "{{setting.name}}'dan ayrılırken {{child.name}} yabancı olmanın ne demek olduğunu düşündü. Sabah her şey yabancıydı: dil, yemek, sokaklar, insanlar. Akşama doğru yabancılık azalmıştı, çünkü birkaç sözcük, birkaç yüz ve bir arkadaş artık tanıdıktı. Demek ki yabancılık bir yer değil, henüz tanışılmamış bir şeydi.",
+      "text": "{{setting.name}}'dan ayrılırken {{child.name}} sabahı düşündü. Sabah her şey yabancıydı: dil, yemek, sokaklar, insanlar. Şimdi birkaç sözcük, birkaç yüz ve bir arkadaş tanıdıktı. Öğrendiği sözcüklerden birini yüksek sesle söyledi. Yoldan geçen biri dönüp aynı sözcükle karşılık verdi.",
       "requiredSlots": [
         "setting.name",
         "child.name"
@@ -781,7 +781,7 @@
     },
     {
       "id": "w_hs_wc910_01",
-      "text": "Akşam güneşi eski taşları ısıtırken {{child.name}} bir şey fark etti. Tarih bugün ona kuru bir ders gibi değil, eski bir komşu gibi gelmişti.",
+      "text": "Akşam güneşi eski taşları ısıtırken {{child.name}} elini onlardan birine koydu. Belki yüzlerce yıl önce bir çocuk da tam buraya dokunmuştu. \"Merhaba,\" dedi taşa.",
       "requiredSlots": [
         "child.name"
       ],

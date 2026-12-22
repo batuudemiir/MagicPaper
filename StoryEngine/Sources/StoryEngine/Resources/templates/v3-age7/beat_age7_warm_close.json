@@ -171,7 +171,7 @@
     },
     {
       "id": "a7_wc_12",
-      "text": "Akşam yemeğinde {{child.name}} olanları anlatmak istedi ama nereden başlayacağını bilemedi. Sonunda en sona sakladı. Bazı hikâyeler önce biraz demlenmeliydi.",
+      "text": "Akşam yemeğinde {{child.name}} olanları anlatmak istedi ama nereden başlayacağını bilemedi. Önce çorbasını bitirdi. Sonra kaşığını bıraktı ve en baştan başladı.",
       "requiredSlots": [
         "child.name"
       ],
@@ -747,7 +747,7 @@
       "id": "w_cn_wc78_04",
       "visual": [{"subject": "setting", "presence": "present", "states": []}],
       "visualReview": "auto",
-      "text": "{{setting.name}}'dan ayrılırken {{child.name}} bir şeyi fark etti: bu ülke sabah ona yabancıydı. Şimdi ise birkaç sokağını, birkaç sözcüğünü ve bir arkadaşını tanıyordu. Yabancılık, tanıştıkça küçülüyordu.",
+      "text": "{{setting.name}}'dan ayrılırken {{child.name}} dönüp el salladı. Bu ülke sabah ona yabancıydı. Şimdi birkaç sokağını, birkaç sözcüğünü ve bir arkadaşını tanıyordu.",
       "requiredSlots": [
         "setting.name",
         "child.name"

@@ -68,7 +68,7 @@
     },
     {
       "id": "a9_pr_05",
-      "text": "{{child.name}} bir yedek plan bile kurdu: işler beklediği gibi gitmezse geri dönecek, biraz daha bakıp yeniden deneyecekti. Yedek planı olunca asıl plan daha hafif geldi. Geri dönmek bir seçenek olunca, ileri gitmek de bir zorunluluk değil, bir tercih oldu.",
+      "text": "{{child.name}} bir yedek plan bile kurdu: işler beklediği gibi gitmezse geri dönecek, biraz daha bakıp yeniden deneyecekti. Yedek planı olunca asıl plan daha hafif geldi. Geri dönerse nerede oturacağını bile seçti. Rahat bir yere benziyordu.",
       "requiredSlots": [
         "child.name"
       ],

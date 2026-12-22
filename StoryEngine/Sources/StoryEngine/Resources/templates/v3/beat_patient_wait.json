@@ -10,7 +10,7 @@
   "variants": [
     {
       "id": "pw_s_01",
-      "text": "{{child.name}} oturdu ve bekledi. Acele etmedi, sıkılmadı, kalkıp gitmedi. Beklemek de bir şey yapmaktı, bunu o gün öğrendi.",
+      "text": "{{child.name}} oturdu ve bekledi. Acele etmedi, kalkıp gitmedi. Dizlerini karnına çekti, çenesini üstüne koydu ve gözünü hiç ayırmadı.",
       "requiredSlots": [
         "child.name"
       ],
@@ -84,7 +84,7 @@
     },
     {
       "id": "pw_s_06",
-      "text": "Her şeyin bir zamanı vardı. {{child.name}} bunu önceden bilmiyordu ama o gün öğrendi. Sadece bekledi ve zamanı geldi.",
+      "text": "Daha zamanı gelmemişti. {{child.name}} bir kez baktı, bekledi. Bir kez daha baktı, yine bekledi. Üçüncü bakışında zamanı gelmişti.",
       "requiredSlots": [
         "child.name"
       ],
@@ -197,7 +197,7 @@
       "id": "pw_s_pm_01",
       "visual": [{"subject": "companion", "presence": "present", "states": []}],
       "visualReview": "auto",
-      "text": "{{companion.name}} acelesini bıraktı ve eşiğe oturdu. {{child.name}} yanına ilişti, hiç konuşmadan. Bazı kapılar hemen açılmazdı; bunu {{companion.name}} çok iyi bilirdi.",
+      "text": "{{companion.name}} acelesini bıraktı ve eşiğe oturdu. {{child.name}} yanına ilişti, hiç konuşmadan. {{companion.name}} çantasını dizine koydu. İkisi de kapıya bakıp bekledi.",
       "requiredSlots": [
         "child.name",
         "companion.name"
@@ -393,7 +393,7 @@
       "id": "s56_pw_ch_04",
       "visual": [{"subject": "companion", "presence": "present", "states": []}],
       "visualReview": "auto",
-      "text": "{{companion.name}} saatine bakmadı bile. \"Bazı şeyler zorlamakla değil, beklemekle gelir,\" dedi. {{child.name}} onun yanında sessizce oturdu ve beklemenin de bir alıştırma olduğunu öğrendi.",
+      "text": "{{companion.name}} saatine bakmadı bile. \"Acelemiz yok,\" dedi. {{child.name}} yanına oturdu, ayakkabısının bağını çözüp yeniden bağladı. Öteki bağ da bitince yine beklediler.",
       "requiredSlots": [
         "child.name",
         "companion.name"
