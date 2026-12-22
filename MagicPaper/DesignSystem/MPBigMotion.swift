@@ -29,7 +29,8 @@ enum ReadyMotion {
             let pull = MPCurve.easeIn(MPCurve.part(t, from: b.shrink, to: b.burst))
             f.closed = MPCurve.easeOut(MPCurve.part(t, from: 0, to: 0.2))
             f.closedScale = (0.62 + 0.12 * u) * (1 - 0.35 * pull)
-            f.shake = 0.12 * u * sin(6 * .pi * u) * (1 - pull)
+            let tremble: Double = sin(6 * Double.pi * u)
+            f.shake = 0.12 * u * tremble * (1 - pull)
             f.gather = MPCurve.easeIn(MPCurve.part(t, from: 0.1, to: b.burst))
             f.flash = 0
             f.cover = 0
@@ -74,7 +75,8 @@ enum BigMotion {
         let b = MP.M.BigBeat.self
         let shown = MPCurve.jelly(t - Double(index) * b.stagger)
         let pull = MPCurve.easeIn(MPCurve.part(t, from: b.pull, to: b.hit))
-        let turn = -Double.pi / 2 + 2 * .pi * Double(index) / Double(max(count, 1)) + 2 * .pi * pull
+        let slot: Double = Double(index) / Double(max(count, 1))
+        let turn: Double = (slot + pull - 0.25) * 2 * Double.pi
         let reach = 1 - pull
         return (cos(turn) * reach, sin(turn) * reach, 0.5 * sin(2 * .pi * pull),
                 t < b.hit ? shown * (1 - 0.45 * pull) : 0)
@@ -129,8 +131,10 @@ enum StickMotion {
                               peel: 0.9, shine: 0)
         }
         let q = t - b.hit
-        return StickFrame(scale: 1 + 0.08 * exp(-9 * q) * cos(22 * q),
-                          peel: 0.9 * exp(-6 * q) * max(0, cos(5 * q)),
+        let wobble: Double = exp(-9 * q) * cos(22 * q)
+        let edge: Double = exp(-6 * q) * max(0, cos(5 * q))
+        return StickFrame(scale: 1 + 0.08 * wobble,
+                          peel: 0.9 * edge,
                           shine: MPCurve.part(t, from: b.shine, to: b.total))
     }
 }
@@ -152,9 +156,10 @@ enum PinMotion {
         guard t < b.total else { return PinFrame() }
         let fall = MPCurve.easeIn(MPCurve.part(t, from: b.drop, to: b.hit))
         let q = t - b.hit
+        let squash: Double = exp(-9 * q) * cos(24 * q)
         return PinFrame(path: MPCurve.easeInOut(MPCurve.part(t, from: b.start, to: b.drop)),
                         lift: -120 * (1 - fall),
-                        scaleY: q < 0 ? 1.1 : 1 - 0.3 * exp(-9 * q) * cos(24 * q),
+                        scaleY: q < 0 ? 1.1 : 1 - 0.3 * squash,
                         marks: 1 - MPCurve.part(t, from: b.fade, to: b.total),
                         color: MPCurve.easeInOut(MPCurve.part(t, from: b.hit, to: b.fade)))
     }

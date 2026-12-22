@@ -156,9 +156,9 @@ struct SeriesView: View {
                 Capsule().fill(MPColor.backgroundSunken)
                     .overlay(alignment: .leading) {
                         lockClock { f in
-                            Capsule().fill(MPWorldTone.peach.deep)
-                                .frame(width: geo.size.width * (before + (Double(read) - before) * f.line)
-                                       / Double(max(rows.count, 1)))
+                            let shown: Double = before + (Double(read) - before) * f.line
+                            let share = CGFloat(shown / Double(max(rows.count, 1)))
+                            Capsule().fill(MPWorldTone.peach.deep).frame(width: geo.size.width * share)
                         }
                     }
             }

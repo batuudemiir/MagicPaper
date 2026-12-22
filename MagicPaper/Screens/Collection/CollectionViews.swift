@@ -380,10 +380,11 @@ private struct ShelfPreview: View {
             }
             .overlay(alignment: .topLeading) {
                 // Yıldız "Al" düğmesinin yönünden kavisle gelir.
+                let left = CGFloat(1 - f.fly)
+                let height: CGFloat = 0.3 + 3 * left - 0.8 * CGFloat(f.arc)
                 MPStarMark(size: MP.S.x8)
                     .rotationEffect(.radians(f.spin))
-                    .offset(x: MP.S.x4 + (1 - f.fly) * Self.book.width * 2,
-                            y: Self.book.height * (0.3 + 3 * (1 - f.fly) - 0.8 * f.arc))
+                    .offset(x: MP.S.x4 + left * Self.book.width * 2, y: Self.book.height * height)
                     .opacity(f.star)
             }
         }

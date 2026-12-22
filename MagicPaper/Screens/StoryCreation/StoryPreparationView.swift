@@ -418,11 +418,11 @@ private struct CoverArrival: ViewModifier {
                 .opacity(f.closed)
             ForEach(0..<8, id: \.self) { i in
                 let angle = 2 * Double.pi * Double(i) / 8 + f.gather
-                let reach = Double(geo.size.width) * 0.95 * (1 - f.gather)
+                let reach = geo.size.width * CGFloat(0.95 * (1 - f.gather))
                 IntroSparkle().fill(light)
                     .frame(width: MP.S.x5, height: MP.S.x5)
-                    .position(x: geo.size.width / 2 + cos(angle) * reach,
-                              y: geo.size.height / 2 + sin(angle) * reach)
+                    .position(x: geo.size.width / 2 + CGFloat(cos(angle)) * reach,
+                              y: geo.size.height / 2 + CGFloat(sin(angle)) * reach)
                     .opacity(f.closed)
             }
         }

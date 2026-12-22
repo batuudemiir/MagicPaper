@@ -236,7 +236,8 @@ enum LockMotion {
         }
         f.line = MPCurve.easeInOut(MPCurve.part(t, from: b.line, to: b.lineEnd))
         let rattle = MPCurve.part(t, from: b.open, to: b.fall)
-        f.shake = 0.3 * sin(rattle * 4 * .pi) * (1 - rattle)
+        let swing: Double = sin(rattle * 4 * Double.pi)
+        f.shake = 0.3 * swing * (1 - rattle)
         f.fall = MPCurve.easeIn(MPCurve.part(t, from: b.fall, to: b.button + 0.1))
         f.button = t < b.button ? 0 : MPCurve.jelly(t - b.button)
         return f

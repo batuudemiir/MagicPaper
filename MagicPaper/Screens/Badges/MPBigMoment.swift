@@ -290,7 +290,8 @@ private struct StarRing: Shape {
         var p = Path()
         let r = Double(min(rect.width, rect.height)) / 2
         for i in 0..<count {
-            let a = -Double.pi / 2 + 2 * .pi * Double(i) / Double(count)
+            let slot: Double = Double(i) / Double(count)
+            let a: Double = (slot - 0.25) * 2 * Double.pi
             let point = CGPoint(x: rect.midX + cos(a) * r, y: rect.midY + sin(a) * r)
             if i == 0 { p.move(to: point) } else { p.addLine(to: point) }
         }
