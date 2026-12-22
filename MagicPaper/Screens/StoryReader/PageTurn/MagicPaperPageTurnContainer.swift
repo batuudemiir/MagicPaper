@@ -31,6 +31,7 @@ struct MagicPaperPageTurnContainer<Page: View>: View {
                 
                 MagicPaperPageTurnRenderer(
                     state: state,
+                    progress: state.progress,
                     theme: theme,
                     currentPage: {
                         page(leafIndex)
@@ -132,7 +133,7 @@ struct MagicPaperPageTurnContainer<Page: View>: View {
         let interaction = state.interactionID
         if shouldComplete {
             state.phase = .completing
-            withAnimation(.easeOut(duration: 0.20 * Double(1 - min(state.progress, 1))), completionCriteria: .logicallyComplete) {
+            withAnimation(MP.M.pageFinish(from: Double(state.progress)), completionCriteria: .logicallyComplete) {
                 state.progress = 1
             } completion: {
                 guard state.interactionID == interaction, state.phase == .completing else { return }
@@ -149,20 +150,37 @@ struct MagicPaperPageTurnContainer<Page: View>: View {
         }
     }
     
+    /// Kenara dokununca sayfa parmaksız da çevrilir: aynı kıvrım, `MP.M.page`.
+    private func turn(_ direction: MagicPaperPageTurnDirection) {
+        let target = leafIndex + (direction == .forward ? 1 : -1)
+        if state.phase == .completing {
+            // Hızlı dokunuş kaybolmaz: bu sayfa inince sıradaki geçer.
+            queuedTurn = direction
+            return
+        }
+        guard state.phase == .idle, (0..<leafCount).contains(target) else { return }
+        state.direction = direction
+        state.phase = .completing
+        let interaction = state.interactionID
+        withAnimation(MP.M.page, completionCriteria: .logicallyComplete) {
+            state.progress = 1
+        } completion: {
+            guard state.interactionID == interaction, state.phase == .completing else { return }
+            state.reset()
+            onTurnCompleted(direction)
+        }
+    }
+
     private func handleTap(location: CGPoint, width: CGFloat) {
-        guard state.phase == .idle else { return }
+        guard state.phase == .idle || state.phase == .completing else { return }
         let edgeTapWidth = width * MagicPaperPageTurnConfiguration.edgeTapWidthRatio
         
         if location.x < edgeTapWidth {
             // Left edge tap -> previous page
-            if leafIndex > 0 {
-                onTurnCompleted(.backward)
-            }
+            turn(.backward)
         } else if location.x > width - edgeTapWidth {
             // Right edge tap -> next page
-            if leafIndex < leafCount - 1 {
-                onTurnCompleted(.forward)
-            }
+            turn(.forward)
         } else {
             // Center tap
             onTap()

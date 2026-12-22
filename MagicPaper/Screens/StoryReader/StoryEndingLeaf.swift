@@ -51,6 +51,11 @@ struct StoryEndingLeaf: View {
     @State private var fadingToNight = false
     /// Gündüz rozet/kat anı geçildi mi (rozet planı R4).
     @State private var momentDone = false
+    /// Ellinci masal ya da biten seri: rozet anının yerine geçen nadir an.
+    @State private var milestone: MPMilestone?
+    @State private var milestoneChecked = false
+    /// Nadir an gösterildiyse rozetler tam ekran değil, kazanılanlar sırasında.
+    @State private var hadMilestone = false
 
     var body: some View {
         ZStack {
@@ -66,7 +71,11 @@ struct StoryEndingLeaf: View {
                 ScrollView(showsIndicators: false) { column }
             }
             // Rozet planı R4: gündüz yeni rozet ya da kat varsa önce tam ekran an.
-            if showsMoment {
+            if let milestone {
+                MPMilestoneMoment(milestone: milestone, childName: story.childName, theme: theme,
+                                  isCurrent: isCurrent, onContinue: finishMilestone)
+                    .transition(.opacity)
+            } else if showsMoment {
                 MPAwardMoment(badges: news.fresh, levels: news.freshStarLevels, theme: theme,
                               isCurrent: isCurrent, onContinue: finishMoment)
                     .transition(.opacity)
@@ -85,12 +94,21 @@ struct StoryEndingLeaf: View {
         .onTapGesture { }
         .accessibilityElement(children: .contain)
         .accessibilityLabel("Masal bitti")
-        .task(id: "\(isCurrent)-\(momentDone)") {
-            guard isCurrent, !celebrated, !showsMoment else { return }
+        .task(id: "\(isCurrent)-\(momentDone)-\(milestone == nil)") {
+            guard isCurrent, !celebrated else { return }
+            if !milestoneChecked {
+                milestoneChecked = true
+                if !isBedtime {
+                    milestone = MPMilestone.reached(by: story, stories: StoryGenerationManager.shared.stories)
+                    hadMilestone = milestone != nil
+                }
+            }
+            guard milestone == nil, !showsMoment else { return }
             celebrated = true
-            // Gece sessiz satır da bir kez gösterilmiş sayılır.
-            if isBedtime { markAwardsSeen() }
-            await celebrate(fanfare: !hadMoment)
+            // Gece sessiz satır da bir kez gösterilmiş sayılır; nadir anın
+            // ardından rozet burada, kazanılanlar sırasında gösterilir.
+            if isBedtime || hadMilestone { markAwardsSeen() }
+            await celebrate(fanfare: !hadMoment && !hadMilestone)
         }
     }
 
@@ -103,8 +121,12 @@ struct StoryEndingLeaf: View {
 
     private var hasAwards: Bool { !news.fresh.isEmpty || !news.freshStarLevels.isEmpty }
     /// Anın yalnızca gündüz ve yalnızca bir kez gösterildiği.
-    private var hadMoment: Bool { hasAwards && !isBedtime }
+    private var hadMoment: Bool { hasAwards && !isBedtime && !hadMilestone }
     private var showsMoment: Bool { hadMoment && !momentDone }
+
+    private func finishMilestone() {
+        withAnimation(MP.M.gated(MP.M.base) ?? MP.M.slow) { milestone = nil }
+    }
 
     private func finishMoment() {
         guard !momentDone else { return }
@@ -345,6 +367,9 @@ struct StoryEndingLeaf: View {
                     StickerView(sticker: MPSticker(id: story.id.uuidString, title: story.title,
                                                    art: LibraryShelfModel.coverArt(story), date: Date()),
                                 size: 56)
+                        // Çıkartma kâğıdından soyulup yerine oturur.
+                        .rotation3DEffect(.degrees(shown || reduceMotion ? 0 : -80), axis: (x: 0.3, y: 1, z: 0),
+                                          anchor: .leading, perspective: 0.5)
                 } else if item.id == "star" {
                     // Yıldız dolu ve büyük: kazanılanın en parlak anı. Yerine dönerek oturur.
                     PaperStar().fill(MPWorldTone.yellow.deep)

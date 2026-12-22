@@ -44,6 +44,27 @@ struct StoryMapView: View {
     @EnvironmentObject private var app: MPAppState
     @ObservedObject private var storyManager = StoryGenerationManager.shared
     @Environment(\.dynamicTypeSize) private var typeSize
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    /// Son gelişten beri ilk kez gidilen yer: iğnesi bir kez düşer.
+    @State private var freshID: String?
+    @State private var drops = 0
+
+    private func dropFreshPin() {
+        let visited = places.filter(\.visited).map(\.id)
+        let key = "mp_mapSeen_" + profile.id.uuidString
+        let seen = UserDefaults.standard.stringArray(forKey: key)
+        UserDefaults.standard.set(visited, forKey: key)
+        // İlk açılışta eski yerler yeni sayılmaz; tek yer varsa o ilk yolculuktur.
+        let fresh = seen.map { old in visited.first { !old.contains($0) } } ?? (visited.count == 1 ? visited.first : nil)
+        guard let fresh, !reduceMotion else { return }
+        freshID = fresh
+        Task { @MainActor in
+            drops += 1
+            try? await Task.sleep(for: .seconds(MP.M.PinBeat.hit))
+            MPHaptics.tap()
+            MPSound.play(.page)
+        }
+    }
 
     private var places: [StoryMapPlace] {
         let service = OfflineStoryService.shared
@@ -86,6 +107,7 @@ struct StoryMapView: View {
             }
             unvisitedWorlds(all.filter { !$0.visited })
         }
+        .onAppear(perform: dropFreshPin)
     }
 
     /// Gidilmemiş yerler tek tek soluk kutular değil, dünya başına tek satır
@@ -122,7 +144,13 @@ struct StoryMapView: View {
         let tone = place.world?.tone ?? .lav
         do {
             VStack(alignment: .leading, spacing: MPSpacing.xs) {
-                illustration(place)
+                if place.id == freshID {
+                    MPClock(run: drops, seconds: MP.M.PinBeat.total, waits: true) { t in
+                        arrival(place, tone: tone, PinMotion.frame(at: t))
+                    }
+                } else {
+                    illustration(place)
+                }
                 Text(place.name).mpText(.cardTitle).foregroundStyle(MPColor.textPrimary)
                     .fixedSize(horizontal: false, vertical: true)
                 Text(place.storyCount == 1 ? "1 masal" : "\(place.storyCount) masal")
@@ -138,6 +166,28 @@ struct StoryMapView: View {
             .mpKidSurface(tone.soft, edge: tone.edge)
             .accessibilityElement(children: .combine)
         }
+    }
+
+    /// Yol noktaları çizilir, iğne saplanır, yer renklenir.
+    private func arrival(_ place: StoryMapPlace, tone: MPWorldTone, _ f: PinFrame) -> some View {
+        illustration(place)
+            .saturation(f.color)
+            .overlay {
+                GeometryReader { geo in
+                    let end = CGPoint(x: geo.size.width * 0.55, y: geo.size.height * 0.55)
+                    PinTrail(end: end)
+                        .trim(from: 0, to: f.path)
+                        .stroke(tone.deep, style: StrokeStyle(lineWidth: MP.S.x1, lineCap: .round, dash: [1, MP.S.x3]))
+                    MPIcon("mappin", size: MP.S.x9, weight: .bold)
+                        .foregroundStyle(MPColor.actionPrimary)
+                        .scaleEffect(x: 1, y: f.scaleY, anchor: .bottom)
+                        .position(x: end.x, y: end.y - MP.S.x6)
+                        .offset(y: f.lift)
+                        .opacity(f.path < 1 ? 0 : 1)
+                }
+                .opacity(f.marks)
+                .accessibilityHidden(true)
+            }
     }
 
     private func illustration(_ place: StoryMapPlace) -> some View {
@@ -158,5 +208,17 @@ struct StoryMapView: View {
                 }
             }
             .accessibilityHidden(true)
+    }
+}
+
+/// Kartın sol altından yere kıvrılan yol.
+private struct PinTrail: Shape {
+    let end: CGPoint
+    func path(in rect: CGRect) -> Path {
+        var p = Path()
+        p.move(to: CGPoint(x: rect.minX, y: rect.maxY))
+        p.addCurve(to: end, control1: CGPoint(x: rect.width * 0.35, y: rect.height * 1.05),
+                   control2: CGPoint(x: rect.width * 0.1, y: rect.height * 0.5))
+        return p
     }
 }

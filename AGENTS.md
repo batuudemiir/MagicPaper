@@ -248,9 +248,10 @@ history: `docs/MagicPaper_Design_System.md`.
 
 **Hareket**
 - **Hareket seti** (karar: 23 Aralık 2026, Batuhan; `docs/HAREKET_SETI.md`): uygulamanın hareketi tek dilden gelir: hazırlık, vuruş, kısa donma, takip. Hangi ekrana hangi hareketin gideceği o belgenin haritasındadır; yeni ekran haritaya satır ekler. Sakin kalan yerler: okunan sayfa, gece ve uyku, ebeveyn odası, paywall, ebeveyn kapısı, silme ve hata.
-- Süre ve eğri yalnızca `MP.M` (`press`, `easeOut`, `base`, `slow`, `page`; kutlamalar `RagiBeat` ve `SealBeat`, küçük anlar `StampBeat`, `HopBeat`, `StretchBeat`, `SpinBeat`, `DressBeat`, `ArrivalBeat`). Spring iki tane: `MP.M.spring` (yerleşim, seçim) ve `MP.M.jelly` (bırakılan düğme, yerine konan ödül, Ragi'nin gelişi). `MP.M.pop` yalnızca ilk açılışta ve Masal yazılıyor'da.
+- Süre ve eğri yalnızca `MP.M` (`press`, `easeOut`, `base`, `slow`, `page`; kutlamalar `RagiBeat` ve `SealBeat`, küçük anlar `StampBeat`, `HopBeat`, `StretchBeat`, `SpinBeat`, `DressBeat`, `ArrivalBeat`; büyük anlar `ReadyBeat`, `BigBeat`, `StickBeat`, `PinBeat`, `CoverOpenBeat`). Spring iki tane: `MP.M.spring` (yerleşim, seçim) ve `MP.M.jelly` (bırakılan düğme, yerine konan ödül, Ragi'nin gelişi). `MP.M.pop` yalnızca ilk açılışta ve Masal yazılıyor'da.
 - Günlük kutlama en çok 2,5 sn, nadir büyük an en çok 3,5 sn; dokununca sona atlar. Ekran başına aynı anda tek kahraman hareket. Aynı an iki kez kutlanmaz.
 - Her animasyon Reduce Motion'dan geçer (`MP.M.gated(...)` ya da `accessibilityReduceMotion`) ve kapalıyken anlamı koruyan bir alternatifi olur (çapraz geçiş), boşluk değil.
+- Birden çok parçası aynı saate bağlı an `MPClock` ile, hesabı saf fonksiyonda (`MPScenes.swift`, `MPBigMotion.swift`); nadir tam ekran an `MPMomentStage` ile.
 - Küçük anlar `mpPose`/`mpStamp`/`mpArrival` ile oynar (`MPMoment.swift`): dinlenme duruşuyla başlar ve biter. Ekrana sırayla geliş açılış başına bir kezdir (`once`). Dokunuşu adımı geçen karo `MPStampButton`.
 - Basma davranışı yalnızca `MPPressStyle`. Sürüklerken hiçbir şey zıplamaz, parlamaz, titremez.
 

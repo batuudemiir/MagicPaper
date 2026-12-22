@@ -53,6 +53,24 @@ struct StickerAlbumView: View {
     @State private var opened: MPSticker?
     /// Pencerede "Masalı aç" seçildi: pencere kapanınca okunur (iki modal üst üste açılmaz).
     @State private var pendingRead: Story?
+    /// Albüm açılınca bir kez yapışan yeni çıkartma.
+    @State private var freshID: String?
+    @State private var sticks = 0
+    @State private var nudges = 0
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    /// En yeni çıkartma sayfaya konar, komşuları kıpırdar. Hareketi Azalt'ta yerindedir.
+    private func stickFresh() {
+        guard MPStickerNews.shared.isFresh(profile.id), !reduceMotion,
+              let newest = MPStickerAlbum.byMonth(stickers).first?.stickers.first else { return }
+        freshID = newest.id
+        Task { @MainActor in
+            sticks += 1
+            try? await Task.sleep(for: .seconds(MP.M.StickBeat.hit))
+            nudges += 1
+            MPHaptics.tap()
+        }
+    }
 
     private var stickers: [MPSticker] {
         MPStickerAlbum.stickers(for: profile, stories: storyManager.stories, classics: classics.entries)
@@ -82,6 +100,7 @@ struct StickerAlbumView: View {
                             ForEach(group.stickers) { sticker in
                                 Button { MPHaptics.tap(); opened = sticker } label: { cell(sticker) }
                                     .buttonStyle(MPPressStyle())
+                                    .zIndex(sticker.id == freshID ? 1 : 0)
                                     .accessibilityLabel("\(sticker.title) çıkartması")
                             }
                             if index == 0 { nextSlot }
@@ -91,7 +110,10 @@ struct StickerAlbumView: View {
             }
         }
         // Düzen 10: albüm açılınca Odam'daki taze çıkartma noktası kalkar.
-        .onAppear { MPStickerNews.shared.clear(profile.id) }
+        .onAppear {
+            stickFresh()
+            MPStickerNews.shared.clear(profile.id)
+        }
         .sheet(item: $opened, onDismiss: {
             if let story = pendingRead {
                 pendingRead = nil
@@ -113,12 +135,39 @@ struct StickerAlbumView: View {
 
     private func cell(_ sticker: MPSticker) -> some View {
         VStack(spacing: MPSpacing.xs) {
-            StickerView(sticker: sticker, size: 96)
+            if sticker.id == freshID {
+                MPClock(run: sticks, seconds: MP.M.StickBeat.total, waits: true) { t in
+                    landing(sticker, StickMotion.frame(at: t))
+                }
+            } else {
+                StickerView(sticker: sticker, size: 96)
+                    .mpPose(on: nudges, seconds: MP.M.cardSettle, pose: MPMoment.settle(at:))
+            }
             Text(sticker.title).mpText(.footnote).foregroundStyle(MPColor.textPrimary)
                 .lineLimit(2).multilineTextAlignment(.center)
                 .fixedSize(horizontal: false, vertical: true)
         }
         .frame(maxWidth: .infinity, minHeight: MPSize.minTouchHero)
+    }
+
+    /// Yukarıdan gelir, yapışır; kenarı geç oturur, üstünden ışık geçer.
+    private func landing(_ sticker: MPSticker, _ f: StickFrame) -> some View {
+        StickerView(sticker: sticker, size: 96)
+            .overlay {
+                Capsule()
+                    .fill(MP.C.textOnArt.opacity(0.6))
+                    .frame(width: MP.S.x5)
+                    .blur(radius: MP.S.x2)
+                    .rotationEffect(.degrees(20))
+                    .offset(x: -96 + 192 * f.shine)
+                    .opacity(f.shine > 0 && f.shine < 1 ? 1 : 0)
+                    .mask(Circle())
+            }
+            .rotation3DEffect(.radians(f.peel), axis: (x: 1, y: -0.6, z: 0), anchor: .topLeading, perspective: 0.5)
+            .rotationEffect(.radians(f.angle))
+            .scaleEffect(f.scale)
+            .offset(y: f.lift)
+            .opacity(f.opacity)
     }
 
     /// Sıradaki masalın yeri: sayı söylemez, yalnızca davet eder.

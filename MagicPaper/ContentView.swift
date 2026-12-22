@@ -201,11 +201,14 @@ struct ContentView: View {
             .fullScreenCover(item: $app.readerStory, onDismiss: {
                 app.readerStartPage = nil
                 app.readerZoomID = nil
+                app.readerCoverID = nil
                 app.bookmark = lastRead.map { MPAppState.Bookmark(storyID: $0) }
                 MPSurfaceSync.refresh()
                 app.runAfterReader()
             }) { story in
-                StoryReaderView(story: story, startingPage: app.readerStartPage).environmentObject(app).environmentObject(settings)
+                StoryReaderView(story: story, startingPage: app.readerStartPage,
+                                opensFromCover: app.readerZoomID == story.id || app.readerCoverID == story.id)
+                    .environmentObject(app).environmentObject(settings)
                     .onAppear { lastRead = story.id }
                     .mpZoomDestination(story.id.uuidString,
                                        in: app.readerZoomID == story.id && !reduceMotion ? readerZoom : nil)

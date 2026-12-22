@@ -9,6 +9,7 @@ struct MPCatalogMotionExamples: View {
     @State private var paper: PaperKind = .adventure
     @State private var paperRun = 0
     @State private var showsSeal = false
+    @State private var rareMoment: RareMoment?
     @State private var tab: KidTab = .home
     @State private var stamps = 0
     @State private var turns = 0
@@ -21,6 +22,7 @@ struct MPCatalogMotionExamples: View {
             touch
             papers
             seal
+            rare
             moments
             shelf
         }
@@ -111,5 +113,37 @@ struct MPCatalogMotionExamples: View {
                 }
         }
     }
+
+    private var rare: some View {
+        MPCatalogSample(title: "Nadir büyük anlar", note: "Ellinci masal, biten seri ve yıldız katı; en çok 3,5 sn.") {
+            VStack(spacing: MP.S.x3) {
+                MPButton(title: "Ellinci masal", kind: .secondary, fullWidth: true) { rareMoment = .fifty }
+                MPButton(title: "Beş kitap tek cilt", kind: .secondary, fullWidth: true) { rareMoment = .series }
+                MPButton(title: "Yıldız katı", kind: .secondary, fullWidth: true) { rareMoment = .level }
+            }
+            .fullScreenCover(item: $rareMoment) { moment in
+                switch moment {
+                case .fifty:
+                    MPMilestoneMoment(milestone: .fiftieth(covers: Self.covers), childName: "Ela", theme: .cream,
+                                      isCurrent: true) { rareMoment = nil }
+                case .series:
+                    MPMilestoneMoment(milestone: .series(title: "Kayıp Fener", covers: Self.covers), childName: "Ela",
+                                      theme: .cream, isCurrent: true) { rareMoment = nil }
+                case .level:
+                    MPAwardMoment(badges: [], levels: Array(MPStarLevel.all.prefix(1)), theme: .cream,
+                                  isCurrent: true) { rareMoment = nil }
+                }
+            }
+        }
+    }
+
+    private static let covers: [MPBookCover.Art] = [MPWorldTone.peach, .sky, .mint, .lav, .yellow].map {
+        .title("Kayıp Fener", tone: $0, modeSymbol: nil, worldSymbol: "book")
+    }
+}
+
+private enum RareMoment: String, Identifiable {
+    case fifty, series, level
+    var id: String { rawValue }
 }
 #endif

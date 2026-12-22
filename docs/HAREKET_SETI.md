@@ -2,6 +2,8 @@
 
 Karar: 23 Aralık 2026, Batuhan ("hepsini çok beğendim, bu animasyon şeklini uygulamanın diğer ekranlarına da yaymalıyız"). Oynatılabilir örnekler: https://claude.ai/artifact/8s8KnkdbHKRVKmUojBaVFh. Uygulamada: Debug kataloğu, "Hareket" (`docs/DESIGN_SYSTEM_CATALOG.md`).
 
+İkinci karar, aynı gün: Batuhan 44 hareketi galeride tek tek gördü, 40'ına "olsun" dedi. Olmayacaklar: Kitaplar rafa dizilir (koddan çıkarıldı), Kalem yazar, İyi geceler, Sayfalar parmağın altında kabarır. Bunlar yeniden önerilmez.
+
 ## Dil
 
 Her büyük an aynı cümleyi kurar:
@@ -25,13 +27,18 @@ Küçük an yalnızca 1 ve 4'ü kullanır.
 | Moda göre kâğıt | `PaperBurst(kind:)`, `PaperKind` |
 | Kalem | `MPPenWriting`; kelime altı `mpPenUnderline` |
 | Küçük anlar: damga, zıplama, uzama, zil, oturma, dönüş | `MPMoment`, `mpPose(on:)`, `mpStamp`, `mpSpin` |
-| Sırayla geliş: satır, kitap, damga | `mpArrival(_:_:once:active:)`, süreler `MP.M.ArrivalBeat` |
+| Sırayla geliş: satır, damga | `mpArrival(_:_:once:active:)`, süreler `MP.M.ArrivalBeat` |
 | Basınca geçen karo | `MPStampButton`: eylem ve titreşim vuruş anında (0,18 sn) |
+| Çok parçalı an | `MPClock(run:seconds:waits:)`: geçen süreyi verir; `mpHeld` hesaplanan duruşu uygular |
+| Diğer ekranların anları (4. aşama) | `MPScenes.swift`: `PaintMotion`, `LockMotion`, `RibbonMotion`, `LandingMotion`, `mpIconMove`, `mpSearchGrow` |
+| Büyük anlar (3. aşama) | `MPBigMotion.swift`: `ReadyMotion`, `BigMotion`, `StickMotion`, `PinMotion`, `CoverOpenMotion`; sahne `MPMomentStage` |
+| Uçan yüz | `ProfileFlight` |
 | Giyinen kahraman | `HeroDressingView`, `HeroDressMotion` |
 
 ## Kurallar
 
 - Günlük kutlama en çok 2,5 sn, nadir büyük an (ellinci masal, seri bitişi, yeni yıldız katı) en çok 3,5 sn. Dokununca sona atlar.
+- Masal sonunda en çok bir tam ekran an: biten seri, sonra ellinci masal, sonra yıldız katı ya da rozet. Kalanlar kazanılanlar sırasında durur.
 - Aynı anda tek kahraman hareket. Aynı an iki kez kutlanmaz: rozet anı oynadıysa masal sonu sesi ve titreşimi tekrar vermez.
 - Sevinç yalnızca biten bir şeye verilir. Kaybetme korkusu, geri sayım, rastgele ödül yok.
 - Hareketi Azalt: son kare kısa bir solmayla gelir. Hiçbir bilgi yalnızca harekette değildir.
@@ -40,38 +47,53 @@ Küçük an yalnızca 1 ve 4'ü kullanır.
 
 ## Ekran haritası
 
-Aşama 1 ve 2 yazıldı. 3 sıradaki gönderim.
+Dört aşama da yazıldı (3. aşama nadir büyük anlar, 4. aşama diğer ekranlar).
 
 | Ekran | Hareket | Aşama |
 |---|---|---|
 | Bütün birincil düğmeler ve kartlar | Basınca kâğıt gibi ezilir, bırakınca bir kez salınır | 1 |
 | Ragi'nin göründüğü ekranlar | Kulak, kuyruk ve kollar gövdeye geç uyar | 1 |
 | Ana sayfa | Ragi jöle eğrisiyle gelir, dokununca tepki verir; gece uyanmaz | 1 |
-| Ana sayfa, akşam kartı | Dokununca kitabın kapağı aralanır, oradan okuyucuya geçer | 3 |
+| Ana sayfa, akşam kartı | Karttaki kapak büyür ve açılır; akşam daha yavaş, sıcak ışıkla ve sessiz | 3 |
+| Ana sayfa, masal türü karoları | Dokununca resmin içi yakınlaşır, ışığı yanar; sayfa karodan büyür | 4 |
+| Kim okuyor? | Seçilen yüz zıplar, ana sayfadaki yerine uçar | 4 |
+| Menü | Satırlar sırayla gelir, her simge kendi hareketiyle bir kez kıpırdar (gece durur) | 4 |
 | Ana sayfa, Yenilikler | İlk kez görülen satırlar sırayla gelir, zil bir kez sallanır (gece susar) | 2 |
 | Alt çubuk | Dokununca seçim yastığı uzayarak kayar, seçilen simge zıplar; sürüklerken yalnızca kayar | 2 |
-| Kitaplık | Kitaplar rafa sırayla dizilir (açılışta bir kez); Ragi dokununca tepki verir | 2 (Ragi 1) |
+| Kitaplık | Ragi dokununca tepki verir | 1 |
+| Kitaplık, ilk kitap | Boş kitaplığa konan ilk kitap döner, basılır; Ragi sıçrar (çocuk başına bir kez) | 4 |
+| Kitaplık, süzgeç ve arama | Seçim yastığı çipten çipe kayar, kitaplar yer değiştirir; büyüteç arama kutusuna uzar (raf sayfasında da) | 4 |
+| Kitaplık, yarım kalanlar | Okuyucudan dönünce ayraç kapağa iner, ilerleme çizgisi uzar | 4 |
 | Kitaplık, masal aksiyonları | Favori: kumaş ayraç kitabın üstünden iner | 2 |
 | Masallar | Öne çıkan kitap kartı parmak bırakılıp durunca sıkışıp oturur (iOS 18+) | 2 |
 | Kategoriler, raf, arama | Karolar açılış başına bir kez sırayla gelir; boş sonuçta Ragi dokununca tepki verir | 2 (Ragi 1) |
-| Klasik detay, masal detayı | Kapak kitap gibi açılıp okuyucuya geçer | 3 |
+| Klasik detay | Kapak büyür, sırtından açılır, altından sayfa çıkar | 3 |
 | Profil | Ragi tepki verir; bugün kazanılan taze rozet yerine bir kez mühürlenir | 1, 2 |
 | Rozetlerim | Kazanılmış rozetin ayrıntısında arma açılınca ve her dokunuşta bir tur döner; kilitli rozet kıpırdamaz | 2 |
-| Yıldız katları | Yeni kata çıkınca basamak yükselir, yıldız tepeye konar | 3 |
-| Çıkartma albümü | Yeni çıkartma sayfaya yapışır, kenarı geç oturur | 3 |
-| Masal haritası | Yeni yerin iğnesi düşüp saplanır, yol noktaları kalemle çizilir | 3 |
+| Yıldız katları | Yıldızlar tek tek yanar, bir çizgiyle bağlanır, birleşip tek büyük yıldız olur | 3 |
+| Çıkartma albümü | Yeni çıkartma sayfaya yapışır, kenarı geç oturur, komşuları kıpırdar; masal sonunda kâğıdından soyulur | 3 |
+| Masal haritası | Yeni yere yol noktaları çizilir, iğne saplanır, yer renklenir | 3 |
+| Kitaplık renklerim | Alınan yıldız kitaba uçar, kitaplar soldan sağa boyanır | 4 |
+| Profil resmi seçimi | Yeni yüz çerçeveye zıplar, adı harf harf gelir | 4 |
+| Çocuk profili oluşturma | Boya madalyonun dibinden yayılır, baş harf düşer (ebeveyn düzenlemesi sakin) | 4 |
+| Neleri sever | Seçilen karo basılır, çerçevesini kalem çizer (ebeveyn düzenlemesi sakin) | 4 |
+| Seri | Yeni bölümün kilidi düşer, yerine düğme gelir (bölüm başına bir kez) | 4 |
 | Dolap (kahraman) | Giyilen parça yukarıdan iner, kahraman sevinir | 2 |
 | Okuma yolculuğum | Ragi tepki verir; okunan günlerin damgası sırayla basılır | 1, 2 |
 | Yeni kelimelerim | Karta ya da hoparlöre dokununca kelime okunur, altı kalemle çizilir | 2 |
 | Masal ailem | Eklenen kişinin kartı yerine yapışır | 2 |
 | Masal yaz, seçim adımları | Seçilen karo mühür gibi basılır; arkadaş seçiminde diğerleri geri çekilir | 2 |
-| Masal yazılıyor | Hazır olunca kapak kapanır, mühür vurur, kitap okura döner | 3 |
-| Okuyucu, sayfa çevirme | Sayfanın ucu geç kalır, gölgesi parmağı izler | 3 |
+| Masal yazılıyor | Kapalı kitap üç kez titrer, kâğıt patlar, kapak çıkar (uyku masalında sakin) | 3 |
+| Okuyucu, sayfa çevirme | Kenara dokununca da sayfa kıvrılır; ucu geç kalır, gölgesi sayfayla genişler | 3 |
+| Okuyucu, ithaf | Satırları markanın kalemi yazar (okuma başına bir kez) | 4 |
+| Okuyucu, Konuşalım | Kart düğmenin köşesinden balon gibi büyür | 4 |
+| Akşam sırası | Adımlar doldukça pencerede gökyüzü koyulaşır, sonunda ay doğar; ses ve zıplama yok | 4 |
+| Kısa bildirim | Kâğıt şerit alttan çıkar, simgesi bir kez zıplar | 4 |
 | Okuyucu, yeni kelime | Sayfadaki kelimenin noktalı çizgisi dolar, kart açılır, kalem karttaki kelimenin altını çizer | 2 |
 | Masal sonu, gündüz | Moda göre kâğıt, dokunulan Ragi, kazanılanlar jöleyle oturur | 1 |
 | Rozet anı | Mühür | 1 |
-| Seri bitişi | Beş kitap tek ciltte toplanır | 3 |
-| Ellinci masal | Bütün kitaplar geçit yapar | 3 |
+| Seri bitişi | Beş kitap halkada döner, tek ciltte birleşir (gündüz, ilk bitişte) | 3 |
+| Ellinci masal | 49 sayısı 50'ye yuvarlanır, son beş kitap geçit yapar (gündüz, bir kez) | 3 |
 | Boş durumlar (`MPStateView`) ve konuşan Ragi (`MascotSays`) | Ragi dokununca tepki verir | 1 |
 | İlk açılış ve açılış perdesi | Kendi dili var; Ragi'nin yeni eklemlerini kendiliğinden alır | 1 |
 

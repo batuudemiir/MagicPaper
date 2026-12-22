@@ -36,6 +36,22 @@ struct MPAwardMoment: View {
     private var tone: MPWorldTone { level == nil ? (lead?.tone ?? .lav) : .yellow }
 
     var body: some View {
+        if let level { levelMoment(level) } else { badgeMoment }
+    }
+
+    /// Yeni yıldız katı nadir bir andır: yıldızlar birleşip tek yıldız olur
+    /// (3. aşama). Aynı anda gelen rozetler altında küçük durur.
+    private func levelMoment(_ level: MPStarLevel) -> some View {
+        MPMomentStage(title: MPBadgeCopy.momentHeadline(badge: lead, level: level, locale: interfaceLocale),
+                      detail: MPBadgeCopy.momentDetail(badge: lead, level: level, locale: interfaceLocale),
+                      tone: .yellow, theme: theme, cue: .twinkle, isCurrent: isCurrent, onContinue: onContinue) { t, f in
+            StarLevelArtMoment(level: level, t: t, f: f)
+        } footer: {
+            if rest.count > 1 { others }
+        }
+    }
+
+    private var badgeMoment: some View {
         TimelineView(.animation(minimumInterval: MP.M.RagiBeat.fluid, paused: finished || start == nil)) { context in
             scene(frame(at: context.date))
         }
@@ -144,9 +160,7 @@ struct MPAwardMoment: View {
                 .scaleEffect(1 + f.shock * 1.1)
                 .opacity(f.shock > 0 ? 1 : 0)
             Group {
-                if let level {
-                    MPStarLevelArt(level: level, size: Self.sealSize)
-                } else if let lead {
+                if let lead {
                     MPBadgeArt(badge: lead, unlocked: true, size: Self.sealSize)
                 }
             }

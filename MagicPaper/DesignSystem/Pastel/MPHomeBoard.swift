@@ -261,9 +261,12 @@ struct HomeListRow: View {
 struct HomeTonightCard: View {
     let state: TonightState
     var cover: MPBookCover.Art? = nil
+    /// Kapağın masalı: okuyucu bu kapaktan büyüyerek açılır.
+    var bookID: UUID? = nil
     let onPrimary: () -> Void
 
     @Environment(\.dynamicTypeSize) private var typeSize
+    @Environment(\.mpReaderZoom) private var zoom
 
     private static let coverWidth: CGFloat = 96
 
@@ -274,6 +277,7 @@ struct HomeTonightCard: View {
                     // Kapak da kitabı açar: çocuk önce resme dokunuyor (9 Aralık incelemesi).
                     Button(action: onPrimary) {
                         MPBookCover(art: cover, badge: badge, width: Self.coverWidth)
+                            .mpZoomSource(bookID?.uuidString ?? "tonight", in: zoom)
                     }
                     .buttonStyle(MPPressStyle())
                     .accessibilityHidden(true)

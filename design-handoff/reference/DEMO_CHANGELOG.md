@@ -1,3 +1,15 @@
+### 2026-12-23 · claude/project-thread-thrgkq · Hareket seti, 3. ve 4. aşama
+
+- Batuhan 44 hareketin 40'ını onayladı. "Kitaplar rafa dizilir" koddan çıkarıldı; "Kalem yazar", "İyi geceler" ve "Sayfalar parmağın altında kabarır" yazılmadı. Liste: `docs/HAREKET_SETI.md`.
+- Büyük anlar: Masal hazır (kapalı kitap titrer, patlar; uyku masalında sakin), ellinci masal, biten serinin beş kitabı tek ciltte, yeni yıldız katı. Masal sonunda en çok bir tam ekran an; kalan ödüller kazanılanlar sırasında.
+- Çıkartma albüme yapışır, haritada yeni yerin iğnesi düşer. Klasik detayından ve ana sayfa kartından açılan kitabın kapağı büyür ve açılır; akşam daha yavaş ve sessiz.
+- Okuyucuda kenara dokununca sayfa artık kıvrılarak çevrilir (eskiden anında geçiyordu); bırakılan sayfa her karede gerçek konumuyla çizilir, ucu geç kalır.
+- Diğer ekranlar: Kim okuyor, menü, profil resmi, çocuk profili, neleri sever, kitaplık renkleri, seri kilidi, masal türü karoları, arama, süzgeç, ayraç, ilk kitap, kısa bildirim, ithaf, Konuşalım, akşam sırası.
+- Kitaplık renklerim'de henüz alınmamış renk artık soluk önizlenir; alınca boyanır.
+- "Masal hazır" kapağının ekranda kalışı 1,6 sn'den titreme dahil 3,3 sn'ye çıktı.
+- Bilerek değişmedi: ilk açılış ekranları, okunan sayfanın kendisi, gece masal sonu, ebeveyn alanı, paywall.
+- Test: `MotionSetTests`'e yeni anların hesapları eklendi. Xcode yok: derleme ve testler yerelde çalıştırılmadı, cihazda ve simülatörde görülmedi.
+
 ### 2026-12-23 · claude/project-thread-thrgkq · Hareket seti, 2. aşama
 
 - Alt çubuk: dokununca yastık uzayarak kayar, seçilen simge zıplar; sürüklerken yalnızca kayar. Zil yeni bir şey varken bir kez sallanır (gece susar), Yenilikler'de ilk kez görülen satırlar sırayla gelir.

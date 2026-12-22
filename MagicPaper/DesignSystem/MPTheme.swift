@@ -830,6 +830,58 @@ enum MP {
             static let total: Double = 2.3
         }
 
+        // Büyük anlar (`MPBigMotion`, 3. aşama), saniye.
+
+        /// Masal hazır: kapalı kitap titrer, içine çekilir, kâğıt patlar.
+        enum ReadyBeat {
+            static let shrink: Double = 1.15
+            static let burst: Double = 1.38
+            static let total: Double = 2.6
+        }
+
+        /// Ellinci masal, beş kitap tek cilt, yıldız katı: en çok 3,5 sn.
+        enum BigBeat {
+            static let stagger: Double = 0.1
+            static let lineStart: Double = 0.4
+            static let pull: Double = 0.9
+            static let hit: Double = 1.6
+            static let ragi: Double = 1.75
+            static let title: Double = 1.85
+            static let detail: Double = 2.3
+            static let button: Double = 2.5
+            static let total: Double = 3.4
+        }
+
+        /// Çıkartma albüme yapışır.
+        enum StickBeat {
+            static let start: Double = 0.35
+            static let hit: Double = 0.75
+            static let shine: Double = 1.0
+            static let total: Double = 1.7
+        }
+
+        /// Haritada yeni yer: yol çizilir, iğne saplanır, yer renklenir.
+        enum PinBeat {
+            static let start: Double = 0.3
+            static let drop: Double = 0.85
+            static let hit: Double = 1.1
+            static let fade: Double = 1.7
+            static let total: Double = 2.1
+        }
+
+        /// Kapağın açılışı; akşam daha yavaş. `hold` anın payı: büyüyen
+        /// geçiş bitene kadar kapak kapalı bekler.
+        enum CoverOpenBeat {
+            static let hold: Double = 0.3
+            static let day: Double = 1.15
+            static let evening: Double = 1.9
+        }
+
+        /// Bırakılan sayfanın kalan yolu; az kaldıysa kısa sürer.
+        static func pageFinish(from progress: Double) -> Animation {
+            .timingCurve(0.2, 0.8, 0.3, 1, duration: 0.14 + 0.3 * (1 - min(max(progress, 0), 1)))
+        }
+
         // Küçük anlar (`MPMoment`, 2. aşama), saniye. Hiçbiri 1,5 sn'yi geçmez.
 
         /// Seçilen karonun damgası; dokunuşun eylemi `hit` anında gelir.

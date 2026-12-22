@@ -11,6 +11,7 @@ struct ClassicDetailView: View {
 
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @EnvironmentObject private var app: MPAppState
+    @Environment(\.mpReaderZoom) private var zoom
     @ObservedObject private var library = ClassicsLibrary.shared
     @ObservedObject private var progress = ClassicProgressStore.shared
     @ObservedObject private var favorites = MPFavorites.shared
@@ -23,7 +24,7 @@ struct ClassicDetailView: View {
     var body: some View {
         ScrollView(showsIndicators: false) {
             VStack(spacing: MPSpacing.xxl) {
-                art
+                art.mpZoomSource(tale.id.uuidString, in: zoom)
                 if dynamicTypeSize.isAccessibilitySize {
                     VStack(alignment: .leading, spacing: MPSpacing.sm) {
                         Text(tale.title).mpText(.cover)
@@ -41,6 +42,7 @@ struct ClassicDetailView: View {
                 // tonlar yalnızca dokunulan kutularda.
                 VStack(spacing: MPSpacing.xxxl) {
                     GunlukPrimaryButton(title: startTitle, systemImage: "play") {
+                        app.readerZoomID = tale.id
                         app.readClassic(tale)
                     }
                     .padding(.top, -MPSpacing.sm)
@@ -129,6 +131,7 @@ struct ClassicDetailView: View {
         return HStack(spacing: MPSpacing.sm) {
             HomeModeTile(title: "Dinle", systemImage: "speaker.wave.2", tone: .lav) {
                 MPHaptics.tap()
+                app.readerZoomID = tale.id
                 app.readClassic(tale, listen: true)
             }
             .accessibilityHint("Masalı sesli okuyarak açar")

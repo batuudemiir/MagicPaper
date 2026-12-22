@@ -6091,6 +6091,46 @@
           }
         }
       }
+    },
+    "Ellinci masal!": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fiftieth story!"
+          }
+        }
+      }
+    },
+    "%@ tam elli masal okudu.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ has read fifty stories."
+          }
+        }
+      }
+    },
+    "Beş bölüm tek kitap oldu!": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Five episodes became one book!"
+          }
+        }
+      }
+    },
+    "%@ artık tek ciltte.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ is now one volume."
+          }
+        }
+      }
     }
   },
   "version": "1.0"

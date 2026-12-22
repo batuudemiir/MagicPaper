@@ -45,7 +45,7 @@ enum StoryPreparationScript {
     ]
     private static let standardScale = 0.9
     /// Kapak bu kadar görünür, sonra masal kendiliğinden açılır.
-    static let coverHold = 1.6
+    static let coverHold = 1.9
 
     /// Masal ana iş parçacığında kurulur; defter kapağı açılırken kurulursa
     /// açılış takılır (27 Kasım 2026, Batuhan: "donmalar"). Kurulum kapak

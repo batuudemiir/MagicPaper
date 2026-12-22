@@ -35,6 +35,9 @@ struct StoryPreparationView: View {
     var title: String = "Masal yazılıyor"
 
     @State private var index = 0
+    /// Kitap patlayıp kapağını gösterdi mi. Uyku masalında ve Hareketi
+    /// Azalt'ta kapak doğrudan gelir.
+    @State private var revealed = false
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.accessibilityVoiceOverEnabled) private var voiceOver
     @Environment(\.dynamicTypeSize) private var typeSize
@@ -63,12 +66,20 @@ struct StoryPreparationView: View {
         "Ragi, \(SeriesCopy.genitive(childName)) masal defterini açıyor."
     }
 
+    /// Uyku masalı sakin biter: titreme ve patlama yok.
+    private var isCalm: Bool {
+        guard let facts, !reduceMotion else { return true }
+        return facts.isBedtime || facts.mode == .bedtime
+    }
+
+    private var isReady: Bool { isDone && (isCalm || revealed) }
+
     private var headline: String {
-        isDone ? (steps.last?.line ?? "Masal hazır.") : title
+        isReady ? (steps.last?.line ?? "Masal hazır.") : title
     }
 
     private var statusLine: String {
-        isDone ? "Kitaplığında da yerini aldı." : (step?.line ?? waitingLine)
+        isReady ? "Kitaplığında da yerini aldı." : (step?.line ?? waitingLine)
     }
 
     private func reached(_ b: StoryPreparationScript.Beat) -> Bool {
@@ -103,18 +114,21 @@ struct StoryPreparationView: View {
         .animation(MP.M.gated(MP.M.slow), value: palette)
         .animation(MP.M.gated(MP.M.base), value: index)
         .animation(MP.M.gated(MP.M.base), value: isDone)
-        .onChange(of: isDone) { _, done in
-            guard done else { return }
-            MPHaptics.success()
-            AccessibilityNotification.Announcement("Masal hazır.").post()
-        }
+        .animation(MP.M.gated(MP.M.base), value: revealed)
         .onAppear {
             AccessibilityNotification.Announcement(title).post()
         }
         .task(id: facts) { await play() }
         .task(id: isDone) {
             guard isDone else { return }
+            if !isCalm {
+                try? await Task.sleep(for: .seconds(MP.M.ReadyBeat.burst))
+                if Task.isCancelled { return }
+            }
+            revealed = true
+            MPHaptics.success()
             MPSound.play(.ready)
+            AccessibilityNotification.Announcement("Masal hazır.").post()
             // VoiceOver "Masal hazır" ve kapağı okuyabilsin diye biraz daha uzun.
             let hold = StoryPreparationScript.coverHold + (voiceOver ? 2 : 0)
             try? await Task.sleep(for: .seconds(hold))
@@ -261,15 +275,18 @@ struct StoryPreparationView: View {
             .padding(MP.S.x2)
             .background(MP.C.introPaper, in: RoundedRectangle(cornerRadius: MP.R.card + MP.S.x2, style: .continuous))
             .mpShadow(MP.Sh.lifted)
-            .modifier(CoverArrival(tilt: -3, reduceMotion: reduceMotion))
+            .modifier(CoverArrival(tilt: -3, calm: isCalm, reduceMotion: reduceMotion,
+                                   shell: palette.accent, light: palette.sparkle))
             .frame(maxWidth: .infinity)
             .accessibilityElement(children: .ignore)
             .accessibilityLabel("Masalın kapağı: \(story.title)")
             .overlay(alignment: .bottom) {
                 // Yayınevinin imzası: kapak gelince altına kalemle "MagicPaper"
                 // yazılır, yıldız konar. Açılış perdesinin aynı kalemi.
-                PreparationImprint(tone: palette.wordmark, width: min(coverWidth * 0.62, 160))
-                    .alignmentGuide(.bottom) { $0[.top] - MP.S.x5 }
+                if isReady {
+                    PreparationImprint(tone: palette.wordmark, width: min(coverWidth * 0.62, 160))
+                        .alignmentGuide(.bottom) { $0[.top] - MP.S.x5 }
+                }
             }
             .padding(.bottom, MP.S.x10)
     }
@@ -279,7 +296,7 @@ struct StoryPreparationView: View {
     /// Tek Ragi, sağ alttan taşar: yazarken kalemiyle, okurken kitabıyla,
     /// hazır olunca kollar havada. Poz değişince kısa bir zıplamayla iner.
     private func ragi(width: CGFloat) -> some View {
-        let pose: Mascot = isDone ? .cheer : (beat == .reread ? .reading : .pencil)
+        let pose: Mascot = isReady ? .cheer : (beat == .reread ? .reading : .pencil)
         return MascotImage(mascot: pose, width: width)
             .id(pose)
             .transition(.opacity)
@@ -346,14 +363,72 @@ private struct PreparationImprint: View {
     }
 }
 
-/// Kapağın gelişi: küçükten, ters eğiklikten yerine yaylanır. Hareketi
-/// Azalt'ta yalnızca belirir.
+/// Kapağın gelişi. Gündüz: kapalı kitap üç kez titrer, ışık içine toplanır,
+/// kâğıt patlar ve kapak ortaya çıkar (`ReadyMotion`; hareket seti, 3. aşama).
+/// Uyku masalında küçükten yerine yaylanır. Hareketi Azalt'ta yalnızca belirir.
 private struct CoverArrival: ViewModifier {
     let tilt: Double
+    let calm: Bool
     let reduceMotion: Bool
+    /// Kapalı kitabın kapağı ve toplanan ışık.
+    let shell: Color
+    let light: Color
     @State private var shown = false
+    @State private var run = 0
 
     func body(content: Content) -> some View {
+        if calm {
+            quiet(content)
+        } else {
+            MPClock(run: run, seconds: MP.M.ReadyBeat.total, waits: true) { t in
+                burst(content, ReadyMotion.frame(at: t))
+            }
+            .onAppear { run = 1 }
+        }
+    }
+
+    /// Parlama arkada, kapalı kitap önde; ikisi de yerleşimi büyütmez.
+    private func burst(_ content: Content, _ f: ReadyFrame) -> some View {
+        content
+            .rotationEffect(.degrees(tilt))
+            .scaleEffect(max(0.001, f.cover))
+            .opacity(f.cover > 0 ? 1 : 0)
+            .background {
+                ScallopCircle().fill(light)
+                    .scaleEffect(0.3 + 1.9 * f.flash)
+                    .opacity(f.cover > 0 ? 0.9 * (1 - f.flash) : 0)
+            }
+            .overlay {
+                if f.closed > 0 { closedBook(f).accessibilityHidden(true) }
+            }
+    }
+
+    private func closedBook(_ f: ReadyFrame) -> some View {
+        GeometryReader { geo in
+            RoundedRectangle(cornerRadius: MP.R.card, style: .continuous)
+                .fill(shell)
+                .overlay {
+                    IntroSparkle().fill(light)
+                        .frame(width: geo.size.width * 0.34, height: geo.size.width * 0.34)
+                }
+                .overlay(RoundedRectangle(cornerRadius: MP.R.card, style: .continuous)
+                    .strokeBorder(MP.C.introPaper, lineWidth: MP.S.x2))
+                .rotationEffect(Angle(degrees: tilt) + Angle(radians: f.shake))
+                .scaleEffect(f.closedScale)
+                .opacity(f.closed)
+            ForEach(0..<8, id: \.self) { i in
+                let angle = 2 * Double.pi * Double(i) / 8 + f.gather
+                let reach = Double(geo.size.width) * 0.95 * (1 - f.gather)
+                IntroSparkle().fill(light)
+                    .frame(width: MP.S.x5, height: MP.S.x5)
+                    .position(x: geo.size.width / 2 + cos(angle) * reach,
+                              y: geo.size.height / 2 + sin(angle) * reach)
+                    .opacity(f.closed)
+            }
+        }
+    }
+
+    private func quiet(_ content: Content) -> some View {
         content
             .scaleEffect(shown || reduceMotion ? 1 : 0.5)
             .rotationEffect(.degrees(shown || reduceMotion ? tilt : tilt + 14))

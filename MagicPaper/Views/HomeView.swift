@@ -119,7 +119,8 @@ struct HomeView: View {
                             buttonTitleOverride: started ? "Kaldığın yerden oku" : "İlk masalımızı okuyalım"
                         ) { app.read(firstStory, fromStart: !started) }
                     } else {
-                        HomeTonightCard(state: feed.tonight, cover: feed.cover, onPrimary: tonightAction)
+                        HomeTonightCard(state: feed.tonight, cover: feed.cover, bookID: feed.featuredBookID,
+                                        onPrimary: tonightAction)
                     }
                 }
                 .homeEntrance(0)
@@ -272,6 +273,8 @@ struct HomeView: View {
 
     private func tonightAction() {
         MPHaptics.tap()
+        // Okuyucu karttaki kapaktan büyür; en büyük yazıda kapak yok.
+        app.readerZoomID = feed.cover == nil || typeSize.isAccessibilitySize ? nil : feed.featuredBookID
         if let book = feed.resumeBook {
             app.openTonight(matching: .resumeBook(book.storyID, book.source))
         } else {

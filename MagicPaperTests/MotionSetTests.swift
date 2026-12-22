@@ -225,4 +225,61 @@ final class MotionSetTests: XCTestCase {
         XCTAssertLessThan(LandingMotion.frame(at: MP.M.FirstBookBeat.start).lift, 0)
         XCTAssertEqual(LandingMotion.frame(at: MP.M.FirstBookBeat.total), LandingFrame())
     }
+
+    // MARK: - 3. aşama
+
+    func testRareMomentsStayUnderThreeAndAHalfSeconds() {
+        XCTAssertLessThanOrEqual(MP.M.BigBeat.total, 3.5)
+        XCTAssertLessThanOrEqual(MP.M.StickBeat.total, 2.5)
+        XCTAssertLessThanOrEqual(MP.M.PinBeat.total, 2.5)
+        XCTAssertLessThan(MP.M.CoverOpenBeat.day, MP.M.CoverOpenBeat.evening)
+    }
+
+    func testReadyBookHidesTheCoverUntilTheBurst() {
+        let b = MP.M.ReadyBeat.self
+        XCTAssertEqual(ReadyMotion.frame(at: b.burst - 0.01).cover, 0)
+        XCTAssertGreaterThan(ReadyMotion.frame(at: b.burst + 0.01).cover, 0)
+        XCTAssertEqual(ReadyMotion.frame(at: b.burst + 0.01).closed, 0)
+        XCTAssertEqual(ReadyMotion.frame(at: b.total), ReadyFrame())
+    }
+
+    func testBigMomentPiecesMeetInTheMiddleAtTheHit() {
+        let b = MP.M.BigBeat.self
+        for i in 0..<5 {
+            let p = BigMotion.gather(i, of: 5, at: b.hit)
+            XCTAssertEqual(p.x, 0, accuracy: 0.001)
+            XCTAssertEqual(p.y, 0, accuracy: 0.001)
+            XCTAssertEqual(p.scale, 0)
+        }
+        XCTAssertEqual(BigMotion.frame(at: b.hit - 0.01).hero, 0)
+        XCTAssertGreaterThan(BigMotion.frame(at: b.hit + 0.01).hero, 0)
+        XCTAssertEqual(BigMotion.roll(at: b.hit), 1)
+        XCTAssertEqual(BigMotion.parade(4, at: b.total), .rest)
+        XCTAssertEqual(BigMotion.frame(at: b.total), BigFrame())
+    }
+
+    func testStickerAndPinLandOnTheHit() {
+        XCTAssertEqual(StickMotion.frame(at: MP.M.StickBeat.hit).lift, 0)
+        XCTAssertLessThan(StickMotion.frame(at: MP.M.StickBeat.start).lift, 0)
+        XCTAssertEqual(StickMotion.frame(at: MP.M.StickBeat.total), StickFrame())
+        XCTAssertEqual(PinMotion.frame(at: MP.M.PinBeat.hit).lift, 0, accuracy: 0.001)
+        XCTAssertEqual(PinMotion.frame(at: 0).color, 0)
+        XCTAssertEqual(PinMotion.frame(at: MP.M.PinBeat.total), PinFrame())
+    }
+
+    func testOpenedCoverLeavesThePageClear() {
+        XCTAssertEqual(CoverOpenMotion.frame(at: 0).turn, 0)
+        XCTAssertEqual(CoverOpenMotion.frame(at: 0).opacity, 1)
+        XCTAssertEqual(CoverOpenMotion.frame(at: 1).opacity, 0)
+    }
+
+    /// Kıvrım çizgisi yerinde kalır; sayfa düz başlar ve düz biter.
+    func testPageTipLagsOnlyOnTheWay() {
+        typealias Page = MagicPaperPageTurnConfiguration
+        XCTAssertEqual(Page.tipLag(at: 0, foldX: 300, forward: true), .identity)
+        let mid = Page.tipLag(at: 0.5, foldX: 100, forward: true)
+        XCTAssertEqual(CGPoint(x: 100, y: 40).applying(mid).y, 40, accuracy: 0.001)
+        XCTAssertGreaterThan(CGPoint(x: 200, y: 40).applying(mid).y, 40)
+        XCTAssertGreaterThan(Page.castShadowWidth(at: 0.5), Page.castShadowWidth(at: 0))
+    }
 }

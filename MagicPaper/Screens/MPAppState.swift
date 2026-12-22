@@ -35,6 +35,8 @@ final class MPAppState: ObservableObject {
     /// Okuyucu kitaplıktaki bu kapaktan açıldı: kapaktan büyüyerek gelir
     /// (Faz 13). Başka yerden açılınca nil, olağan geçiş.
     var readerZoomID: UUID?
+    /// Akşam penceresinden açılan masal: yakınlaşma yok, yalnızca kapağı açılır.
+    var readerCoverID: UUID?
     /// Son kapanan okuyucunun masalı: yarım kaldıysa ayracı kapağına iner.
     @Published var bookmark: Bookmark?
     struct Bookmark: Equatable {
@@ -116,7 +118,9 @@ final class MPAppState: ObservableObject {
         pendingBedtimeChoice = nil
         switch choice {
         case .bedtimeStory: startStoryCreation(mode: .bedtime)
-        case .resume(let story): read(story)
+        case .resume(let story):
+            readerCoverID = story.id
+            read(story)
         case .otherStory: startStoryCreation()
         case .sleepMode: openSleepMode()
         }
