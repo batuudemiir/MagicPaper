@@ -77,9 +77,6 @@ final class SearchTwoTriesExperimentTests: XCTestCase {
                 blueprint: arm, catalog: catalog,
                 intent: OfflineStoryIntent(childName: "Yeliz", seed: "two-tries-\(index)"))
             XCTAssertEqual(story.pages.count, 8)
-            if index < 3 {
-                print("=== IKI DENEME \(index) ===\n" + story.pages.map { "\($0.pageNumber). \($0.text)" }.joined(separator: "\n"))
-            }
             for page in story.pages where page.pageNumber == 6 || page.pageNumber == 7 {
                 XCTAssertTrue(own.isSuperset(of: page.variantIDs), "seed \(index) p\(page.pageNumber): \(page.variantIDs)")
                 XCTAssertTrue(page.missingSlots.isEmpty)
