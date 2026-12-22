@@ -112,6 +112,20 @@ jobs:
         # turunda bu, GitHub bildirimi demek.
         exit $CODE
 
+  # macOS makinesi bulunamayınca `hizli` hiç başlamadan iptal oluyor. Motor yalnız
+  # Foundation kullandığı için beat ve deney kolu testleri Linux'ta da koşar.
+  linux:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+    - uses: actions/checkout@v4
+    - name: Beat ve deney kolu testleri
+      working-directory: StoryEngine
+      run: |
+        swift --version
+        swift test --filter 'BeatVocabularyTests|RefrainExperimentTests|SearchTwoTriesExperimentTests'
+
   # Hızlı tur: commit mesajında `motor-hizli` geçerse ya da main'e açılan bir
   # PR güncellenirse yalnız seçili testler koşar (PR'da varsayılan filtre;
   # PR'da kırmızı test işi kırmızı bitirir). Filtre, mesajdaki `motor-filtre: <regex>` satırından okunur
