@@ -191,7 +191,7 @@ struct ReminderPrePrompt: View {
                 ForEach(Self.times.indices, id: \.self) { index in
                     let time = Self.times[index]
                     MPChip(title: MPReminder.clockLabel(hour: time.hour, minute: time.minute),
-                           isSelected: selected == index, height: MPSize.chipHeightKid) {
+                           isSelected: selected == index, style: .night, height: MPSize.chipHeightKid) {
                         guard selected != index else { return }
                         MPHaptics.selection()
                         withAnimation(still ? MP.M.base : MP.M.Hill.settle) { selected = index }

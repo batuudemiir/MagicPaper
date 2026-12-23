@@ -135,11 +135,7 @@ struct OnboardingView: View {
         MPAppLanguage.interfaceFormat(key, locale: locale, value)
     }
 
-    /// "Elif'in"; Türkçe dışında ad olduğu gibi kalır.
-    private func owned(_ name: String) -> String {
-        guard !name.isEmpty else { return "" }
-        return locale.language.languageCode?.identifier == "en" ? name + "'s" : SeriesCopy.genitive(name)
-    }
+    private func owned(_ name: String) -> String { OnboardingCopy.owned(name, locale: locale) }
 
     /// Ragi'nin (ya da arkadaş sorusunun) o anki sözü; ekran okuyucunun başlığı.
     private var question: String {
@@ -294,7 +290,16 @@ struct OnboardingView: View {
                 VStack(spacing: MP.S.x1) {
                     if storyFirst && !replay {
                         // Dönen ebeveyn adı yeniden yazmaz: çocuklar hesaptan gelir.
-                        MPButton(title: OnboardingCopy.haveAccount, kind: .ghost, action: signInFirst)
+                        // Sarı tepede mor yazı soluk kalıyor, mürekkep okunuyor.
+                        Button(action: signInFirst) {
+                            Text(LocalizedStringKey(OnboardingCopy.haveAccount))
+                                .mpText(.cardTitle)
+                                .foregroundStyle(MP.C.introInk)
+                                .multilineTextAlignment(.center)
+                                .frame(minHeight: 44)
+                                .contentShape(Rectangle())
+                        }
+                        .buttonStyle(MPPressStyle())
                     }
                     Text(LocalizedStringKey(OnboardingCopy.trust))
                         .mpText(.footnote)

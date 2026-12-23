@@ -13,6 +13,12 @@ final class IntroCopyTests: XCTestCase {
         XCTAssertFalse(copy.contains("üç soru"))
     }
 
+    func testOwnedNameFollowsTheInterfaceLanguage() {
+        XCTAssertEqual(OnboardingCopy.owned("Elif", locale: Locale(identifier: "tr_TR")), "Elif'in")
+        XCTAssertEqual(OnboardingCopy.owned("Elif", locale: Locale(identifier: "en")), "Elif's")
+        XCTAssertEqual(OnboardingCopy.owned("", locale: Locale(identifier: "tr_TR")), "")
+    }
+
     func testIntroAudioFilesAndGate() {
         for cue in [MPSound.Cue.lamp, .twinkle, .name, .welcome, .forestAmbience] {
             XCTAssertNotNil(MPSound.fileURL(for: cue), cue.rawValue)
