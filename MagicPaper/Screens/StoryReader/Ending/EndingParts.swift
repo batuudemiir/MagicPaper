@@ -182,7 +182,8 @@ struct EndingSmallBook: View {
 
     var body: some View {
         MPBookCover(art: art, width: width)
-            .overlay(alignment: .top) {
+            // Başlık kapağın üstünde; sayı altta durur, onu örtmez.
+            .overlay(alignment: .bottom) {
                 Text(verbatim: "\(number)")
                     .font(MP.F.displayHeavy(width * 0.36))
                     .foregroundStyle(MP.C.introPurple)
@@ -190,7 +191,7 @@ struct EndingSmallBook: View {
                     .lineLimit(1)
                     .frame(width: width * 0.6, height: width * 0.6)
                     .background(MP.C.introPaper, in: Circle())
-                    .padding(.top, width * 0.3)
+                    .padding(.bottom, width * 0.08)
             }
             .dynamicTypeSize(.large)
     }
@@ -218,6 +219,8 @@ struct EndingVolume: View {
             }
             .padding(MP.S.x1)
             .background(MPWorldTone.peach.deep, in: RoundedRectangle(cornerRadius: MPRadius.xs, style: .continuous))
+            // Sırt kapağın dışına taşar: başlığın ilk harfine değmez.
+            .offset(x: -MP.S.x2)
         }
         .accessibilityHidden(true)
     }
