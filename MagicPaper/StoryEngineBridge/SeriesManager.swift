@@ -214,6 +214,14 @@ final class SeriesManager: ObservableObject {
         return .available
     }
 
+    /// Masal açılınca çağrılır: son yaprağın "Devam ettir" sorusu arka planda cevaplanır.
+    func prepareEnding(for story: Story) async {
+        guard let origin = story.origin, origin.seriesID == nil, origin.occasionID == nil,
+              origin.selectionStrategy == StorySelectionStrategy.direct.rawValue,
+              story.childProfileID != nil, series(containing: story) == nil else { return }
+        await service.warmSeriesAnswer(for: origin)
+    }
+
     // MARK: - Starting
 
     /// Plans the series, writes all four episodes and saves them. Episode 2

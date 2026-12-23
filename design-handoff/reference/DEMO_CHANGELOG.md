@@ -1,3 +1,10 @@
+### 2026-12-23 · claude/project-thread-ah7afe · Masal sonu, simülatörden sonra
+
+- "Masal bitti!" sonunda donma: "Devam ettir" sorusu kitabın kataloğunu ana iş parçacığında okuyordu (Mac'te 0,75 ve 1,03 sn). Cevap masal açılınca arka planda hazırlanır ve saklanır; serisiz masalda büyük an için hiç sorulmaz.
+- Sahnenin saati ilk kare çizilince başlar: kurulum uzasa da sayfanın çekilişi atlanmaz.
+- Gece uyuyan arkadaş hep kendi uyuyan çizimidir (beşi de havuzda vardı). Kuklanın gözünü kapatmak burnu ve kaşı da sıkıştırıyordu. Okuma vakti dolunca göz daha az kısılır.
+- Test: `EndingMotionTests`, `HistoricalSeriesTests`. Dosyalar: `EndingParts`, `EndingShow`, `EndingStage`, `StoryEndingLeaf`, `OfflineStoryService`, `SeriesManager`, `MPMilestone`.
+
 ### 2026-12-23 · claude/project-thread-rff1yz · Masal ailem tepede canlı
 
 - Masal ailem kişileri simgeli yuvarlak yerine kendi kuklalarıyla gelir: kardeş, arkadaş, hayali arkadaş ve yedi hayvan (kedi, köpek, tavşan, kuş, balık, kaplumbağa, hamster). Basit şekillerden çizilir, resim dosyası yok; dört görünümden biri kişinin kimliğinden gelir ve değişmez.

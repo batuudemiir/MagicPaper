@@ -16,7 +16,8 @@ enum MPMilestone: Equatable {
                         defaults: UserDefaults = .standard) -> MPMilestone? {
         guard !story.isFinished, let child = story.childProfileID else { return nil }
         let series = SeriesManager.shared
-        if series.endingState(for: story, atEnd: true) == .completed, let done = series.series(containing: story) {
+        // Önce seri aranır: serisiz masalda "Devam ettir" sorusunun kataloğu burada okunmaz.
+        if let done = series.series(containing: story), series.endingState(for: story, atEnd: true) == .completed {
             let ids = [done.firstStoryID] + done.episodes.compactMap(\.storyID)
             let covers = ids.compactMap { id in stories.first { $0.id == id } }.map(LibraryShelfModel.coverArt)
             return .series(title: done.firstStoryTitle, covers: covers)

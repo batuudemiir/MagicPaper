@@ -107,6 +107,8 @@ struct StoryEndingLeaf: View {
         began = true
         let night = isBedtime
         self.night = night
+        // Uyuyan çizim sahneden önce açılır; sayfa bu arada durur.
+        if night, let friend = cast.hero.friend { await EndingSleeper.load(friend) }
         // Sayfa bir an durur: okur son cümleyi görür, ödüller de bu arada yazılır.
         let hold = night ? MP.M.EndingNightBeat.hold : MP.M.EndingCloseBeat.hold
         try? await Task.sleep(for: .seconds(moves ? hold : 0.05))
@@ -116,8 +118,7 @@ struct StoryEndingLeaf: View {
 
     private func close() {
         let beat = MP.M.EndingCloseBeat.self
-        player.pull = moves ? Date() : nil
-        player.play(.closing, rolls: false, animated: moves, cues: [
+        player.play(.closing, rolls: false, pulls: true, animated: moves, cues: [
             .init(at: 0) { MPSound.play(.page) },
             .init(at: beat.shut, always: true) { MPHaptics.storyEnding(); MPSound.play(.ending) },
             .init(at: beat.title, step: 1),
@@ -154,8 +155,7 @@ struct StoryEndingLeaf: View {
     private func sleep() {
         takeAwards()
         let beat = MP.M.EndingNightBeat.self
-        player.pull = moves ? Date() : nil
-        player.play(.night, rolls: false, animated: moves, cues: [
+        player.play(.night, rolls: false, pulls: true, animated: moves, cues: [
             .init(at: beat.title, step: 1), .init(at: beat.detail, step: 2),
             .init(at: beat.extras, step: 3), .init(at: beat.button, step: 4)
         ])

@@ -360,6 +360,7 @@ struct StoryReaderView: View {
         }
         // Ailenin sesi başka cihazda kaydedildiyse sayfalar şimdi iner (FAZ 18).
         Task { await VoiceRecordingStore.shared.prefetch(story.id) }
+        Task { await SeriesManager.shared.prepareEnding(for: story) }
         scheduleAutoHide()
         startBudgetWatch()
     }

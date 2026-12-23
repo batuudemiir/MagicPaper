@@ -36,8 +36,9 @@ final class EndingPlayer: ObservableObject {
 
     deinit { task?.cancel() }
 
-    /// `rolls`: tepe döner, önceki sahneyi götürür. `still`: hareketsizken son karede kalma süresi.
-    func play(_ next: EndingScene, rolls: Bool, animated: Bool = true, base angle: Double? = nil, cues: [Cue],
+    /// `rolls`: tepe döner, önceki sahneyi götürür. `pulls`: son sayfa sahneyle birlikte çekilir.
+    /// `still`: hareketsizken son karede kalma süresi.
+    func play(_ next: EndingScene, rolls: Bool, pulls: Bool = false, animated: Bool = true, base angle: Double? = nil, cues: [Cue],
               still: Double = 0, then: @escaping () -> Void = {}) {
         task?.cancel()
         waiting = cues.sorted { $0.at < $1.at }
@@ -51,7 +52,9 @@ final class EndingPlayer: ObservableObject {
         }
         struck = false
         settled = !animated
-        start = Date()
+        pull = nil
+        // Saat ilk kare çizilince başlar: sahnenin kurulması uzarsa hareket atlanmaz.
+        start = animated ? nil : Date()
         guard animated else {
             flush()
             task = Task { [weak self] in
@@ -61,6 +64,11 @@ final class EndingPlayer: ObservableObject {
             return
         }
         task = Task { [weak self] in
+            await Self.firstFrame()
+            guard !Task.isCancelled else { return }
+            let start = Date()
+            self?.start = start
+            if pulls { self?.pull = start }
             var now = 0.0
             for cue in cues.sorted(by: { $0.at < $1.at }) {
                 try? await Task.sleep(for: .seconds(max(0, cue.at - now)))
@@ -107,8 +115,15 @@ final class EndingPlayer: ObservableObject {
         waiting = []
     }
 
+    /// Ana iş parçacığı çizerken bekleyen iki kısa uyku: ikincisi çizimden sonra döner.
+    private static func firstFrame() async {
+        for _ in 0..<2 { try? await Task.sleep(for: .milliseconds(16)) }
+    }
+
     private func finish() {
         settled = true
+        // Gece sahne bitince de nefes alır: saat başlamadan geçildiyse burada başlar.
+        if start == nil { start = Date() }
         let next = then
         then = {}
         next()

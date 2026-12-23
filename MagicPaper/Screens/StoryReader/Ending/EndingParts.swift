@@ -28,6 +28,51 @@ enum EndingHero: Equatable {
         case .ragi: 134
         }
     }
+
+    /// Uyurken boyu: arkadaşlar yatar, Ragi'nin boyu aynı.
+    var asleepHeight: Double { friend.map { EndingSleeper.of($0).height } ?? height }
+}
+
+/// Beş arkadaşın uyuyan çizimi (masal resimlerinin havuzundan). Kuklanın gözünü
+/// kapatmak burnu ve kaşı da sıkıştırıyordu; uyuyan arkadaş hep bu çizimdir.
+struct EndingSleeper {
+    /// Çizimin içindeki dolu alan, resmin genişlik ve yüksekliğine oran.
+    let box: CGRect
+    /// Resmin en-boy oranı.
+    let aspect: CGFloat
+    /// Dolu alanın boyu, prototip biriminde: hepsi açık kitabın içine sığar.
+    let height: Double
+
+    static func of(_ friend: WorldFriend) -> EndingSleeper {
+        switch friend {
+        case .tarcin: .init(box: CGRect(x: 0.176, y: 0.110, width: 0.624, height: 0.827), aspect: 1.5, height: 140)
+        case .yildiz: .init(box: CGRect(x: 0.089, y: 0.046, width: 0.765, height: 0.867), aspect: 1.0942, height: 150)
+        case .bogurtlen: .init(box: CGRect(x: 0.037, y: 0.036, width: 0.930, height: 0.912), aspect: 2, height: 94)
+        case .kestane: .init(box: CGRect(x: 0.221, y: 0.079, width: 0.553, height: 0.879), aspect: 1.5, height: 125)
+        case .simit: .init(box: CGRect(x: 0.135, y: 0.074, width: 0.707, height: 0.854), aspect: 1.5, height: 127)
+        }
+    }
+
+    static func resource(_ friend: WorldFriend) -> URL? {
+        Bundle.main.url(forResource: "v4_\(friend.rawValue)_sleeping_r1", withExtension: "mpart")
+    }
+
+    @MainActor private static var loaded: (friend: WorldFriend, image: UIImage)?
+
+    @MainActor static func image(_ friend: WorldFriend) -> UIImage? {
+        loaded?.friend == friend ? loaded?.image : nil
+    }
+
+    /// Çizimi arka planda açar; ikinci çağrı hazır bulur. Yalnızca son arkadaş saklanır.
+    @MainActor @discardableResult
+    static func load(_ friend: WorldFriend) async -> UIImage? {
+        if let image = image(friend) { return image }
+        guard let url = resource(friend), let image = UIImage(contentsOfFile: url.path) else { return nil }
+        let size = CGSize(width: 900, height: 900 * image.size.height / max(image.size.width, 1))
+        guard let ready = await image.byPreparingThumbnail(ofSize: size) else { return nil }
+        loaded = (friend, ready)
+        return ready
+    }
 }
 
 /// Sahnede kimler ve hangi masal var.
@@ -84,12 +129,11 @@ struct EndingHeroFigure: View {
         Group {
             switch hero {
             case .friend(let friend):
-                if mood == .asleep, let sleeper {
-                    // Yıldız'ın uyuyan çizimi kendi duruşunda: gözünü kapatmak yetmiyor.
-                    Image(uiImage: sleeper).resizable().scaledToFit().frame(height: height * 1.2)
+                if mood == .asleep {
+                    if let image = sleeper ?? EndingSleeper.image(friend) { sleeping(friend, image) }
                 } else {
-                    FriendFigure(friend: friend, height: height, move: move,
-                                 sleepy: mood == .asleep ? 1 : mood == .sleepy ? 0.55 : 0, lively: lively)
+                    // Uykuluyken göz yarıdan çok kapanmaz: çizim bozulmaya başlıyor.
+                    FriendFigure(friend: friend, height: height, move: move, sleepy: mood == .sleepy ? 0.3 : 0, lively: lively)
                 }
             case .ragi:
                 ragi
@@ -97,11 +141,19 @@ struct EndingHeroFigure: View {
         }
         .accessibilityHidden(true)
         .task(id: mood) {
-            guard mood == .asleep, hero == .friend(.yildiz), sleeper == nil,
-                  let url = Bundle.main.url(forResource: "v4_yildiz_sleeping_r1", withExtension: "mpart"),
-                  let image = UIImage(contentsOfFile: url.path) else { return }
-            sleeper = await image.byPreparingThumbnail(ofSize: CGSize(width: 700, height: 700 * image.size.height / max(image.size.width, 1)))
+            guard mood == .asleep, sleeper == nil, let friend = hero.friend else { return }
+            sleeper = await EndingSleeper.load(friend)
         }
+    }
+
+    /// Çerçevesi yalnızca çizimin dolu alanı: alt kenarı yattığı yerdir.
+    private func sleeping(_ friend: WorldFriend, _ image: UIImage) -> some View {
+        let art = EndingSleeper.of(friend)
+        let full = CGSize(width: height / art.box.height * art.aspect, height: height / art.box.height)
+        return Image(uiImage: image).resizable()
+            .frame(width: full.width, height: full.height)
+            .offset(x: -art.box.minX * full.width, y: -art.box.minY * full.height)
+            .frame(width: full.width * art.box.width, height: height, alignment: .topLeading)
     }
 
     /// Ragi'nin çizimlerinde kenar boşluğu var; ayağı alt kenara oturtulur.

@@ -1,4 +1,5 @@
 import XCTest
+import UIKit
 @testable import MagicPaper
 
 /// Masal sonu sahnelerinin saf hareketleri (`EndingMotion`, `docs/HAREKET_SETI.md`).
@@ -175,5 +176,40 @@ final class EndingMotionTests: XCTestCase {
                                    mouth: CGPoint(x: 195, y: 540), unit: 1.4, calm: true)
             XCTAssertLessThan(abs(art.spin), 0.06)
         }
+    }
+
+    /// Uyuyan arkadaş hep kendi çizimidir ve açık kitabın içine sığar.
+    func testEveryFriendHasASleepingDrawingThatFitsTheBook() throws {
+        for friend in WorldFriend.allCases {
+            let url = try XCTUnwrap(EndingSleeper.resource(friend), friend.name)
+            let image = try XCTUnwrap(UIImage(contentsOfFile: url.path), friend.name)
+            let art = EndingSleeper.of(friend)
+            XCTAssertEqual(image.size.width / image.size.height, art.aspect, accuracy: 0.01, friend.name)
+            let width = art.height * art.aspect * art.box.width / art.box.height
+            XCTAssertLessThan(width, 236, friend.name)
+        }
+    }
+
+    /// Kurulumu uzayan sahne baştan oynar: saat ilk kareden sonra başlar, sayfa onunla çekilir.
+    @MainActor
+    func testTheClockStartsAfterTheFirstFrame() async throws {
+        let player = EndingPlayer(.closing)
+        player.play(.night, rolls: false, pulls: true, cues: [])
+        XCTAssertNil(player.start)
+        XCTAssertNil(player.pull)
+        try await Task.sleep(for: .milliseconds(300))
+        XCTAssertNotNil(player.start)
+        XCTAssertEqual(player.start, player.pull)
+        player.stop()
+    }
+
+    @MainActor
+    func testSkippingBeforeTheFirstFrameStillEndsTheScene() {
+        let player = EndingPlayer(.closing)
+        player.play(.night, rolls: false, pulls: true, cues: [.init(at: 1, step: 2)])
+        player.skip()
+        XCTAssertTrue(player.settled)
+        XCTAssertEqual(player.step, 2)
+        XCTAssertNotNil(player.start)
     }
 }

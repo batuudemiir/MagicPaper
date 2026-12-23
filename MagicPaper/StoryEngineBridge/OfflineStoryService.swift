@@ -66,6 +66,7 @@ final class OfflineStoryService {
     private var cachedBands: [AgeBand]?
     /// Seçim ekranlarının cevapları; katalogla birlikte yenilenir.
     private(set) var choices = StoryChoiceMemo()
+    private var seriesAnswers = SeriesAnswers()
 
     private let selector = BlueprintSelector()
     private let composer = OfflineStoryComposer()
@@ -159,6 +160,12 @@ final class OfflineStoryService {
     /// Never asks the launch-current source to stand in for an old book.
     private func historicalCatalog(_ metadata: ContentSourceMetadata?, version: String)
         throws -> (catalog: ContentCatalog, reference: ContentSourceReference) {
+        try Self.historicalCatalog(metadata, version: version, in: historical)
+    }
+
+    nonisolated private static func historicalCatalog(_ metadata: ContentSourceMetadata?, version: String,
+                                                      in historical: HistoricalCatalogResolver)
+        throws -> (catalog: ContentCatalog, reference: ContentSourceReference) {
         let resolution = metadata.map { historical.resolve(metadata: $0) }
             ?? historical.resolveLegacy(catalogVersion: version)
         switch resolution {
@@ -191,6 +198,7 @@ final class OfflineStoryService {
         cachedReport = nil
         cachedInterests = nil
         choices = StoryChoiceMemo()
+        seriesAnswers = SeriesAnswers()
     }
 
     private func choiceChild(_ band: AgeBand?) -> StoryChoiceMemo.Child {
@@ -619,11 +627,43 @@ final class OfflineStoryService {
     /// continued at all: some continuation serves it. A story that opened in a
     /// bedroom (uyku arkı, 21 Ekim 2026) continues only with bedtime-arc
     /// episodes. Cheap; the plan itself is made on "Devam ettir".
+    ///
+    /// The answer needs the book's own catalog read and checked, about a second
+    /// of work, so it is remembered; `warmSeriesAnswer` asks ahead of time.
     func seriesAvailable(from origin: StoryOrigin) -> Bool {
-        guard let mode = origin.mode, let bandID = origin.ageBand, let band = AgeBand(bandID),
-              let source = try? historicalCatalog(origin.contentSource, version: origin.catalogVersion) else { return false }
-        return SeriesPlanner.isAvailable(settingID: ContentID(origin.settingID), mode: mode, band: band,
-                                         catalog: source.catalog)
+        seriesAnswers.answer(for: origin, in: historical)
+    }
+
+    /// Masal okunurken arka planda sorulur: son yaprak ana iş parçacığını tutmaz
+    /// (23 Aralık 2026, Mac'te 0,75 ve 1,03 sn ölçüldü).
+    func warmSeriesAnswer(for origin: StoryOrigin) async {
+        let answers = seriesAnswers, historical = historical
+        await Task.detached(priority: .utility) { _ = answers.answer(for: origin, in: historical) }.value
+    }
+
+    /// Kitabın kataloğu değişmez (özetiyle anılır), cevap da değişmez. Okunamayan
+    /// katalog saklanmaz: arşiv geri gelirse yeniden sorulur. Hesap kilidin
+    /// içindedir: ana iş parçacığı erken sorarsa süren işi bekler, ikinci kez yapmaz.
+    private final class SeriesAnswers: @unchecked Sendable {
+        private let lock = NSLock()
+        private var known: [String: Bool] = [:]
+
+        func answer(for origin: StoryOrigin, in historical: HistoricalCatalogResolver) -> Bool {
+            guard let mode = origin.mode, let bandID = origin.ageBand, let band = AgeBand(bandID) else { return false }
+            let source = origin.contentSource?.reference?.payloadSHA256 ?? "legacy"
+            let key = "\(source)|\(origin.catalogVersion)|\(mode)|\(bandID)|\(origin.settingID)"
+            lock.lock()
+            defer { lock.unlock() }
+            // Yalnızca tanınan kaynağın cevabı saklanır; bozuk ya da desteklenmeyen kayıt saklananı kullanamaz.
+            let isKnownSource = origin.contentSource.map { $0.status == .known } ?? true
+            if isKnownSource, let known = known[key] { return known }
+            guard let found = try? OfflineStoryService.historicalCatalog(
+                origin.contentSource, version: origin.catalogVersion, in: historical) else { return false }
+            let answer = SeriesPlanner.isAvailable(settingID: ContentID(origin.settingID), mode: mode, band: band,
+                                                   catalog: found.catalog)
+            known[key] = answer
+            return answer
+        }
     }
 
     func seriesAvailable(mode: StoryMode, band: AgeBand, settingID: String) -> Bool {

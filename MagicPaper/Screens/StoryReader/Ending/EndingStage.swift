@@ -406,7 +406,7 @@ struct EndingStage: View {
         case .earned: earnedPose(t)
         case .home:
             homePose(t)
-        case .night: Motion.nightHero(t, height: cast.hero.height)
+        case .night: Motion.nightHero(t, height: cast.hero.asleepHeight)
         case .timeUp: Motion.timeUpHeroPose(t)
         }
     }
@@ -437,7 +437,7 @@ struct EndingStage: View {
     private func hero(_ t: Double, _ clock: Double, top: CGFloat) -> some View {
         let pose = pose(t)
         let breath = scene.isNight ? 1 + 0.018 * sin(clock * 1.5) : 1
-        return EndingHeroFigure(hero: cast.hero, height: CGFloat(cast.hero.height) * unit, mood: mood, move: move, lively: lively)
+        return EndingHeroFigure(hero: cast.hero, height: CGFloat(scene.isNight ? cast.hero.asleepHeight : cast.hero.height) * unit, mood: mood, move: move, lively: lively)
             .rotationEffect(.radians(pose.spin))
             .scaleEffect(x: CGFloat(pose.size * pose.wide), y: CGFloat(pose.size * pose.stretch * breath), anchor: .bottom)
             .standing(at: geometry.point(pose.spot, top: top))
@@ -454,7 +454,7 @@ struct EndingStage: View {
     @ViewBuilder
     private func inFront(_ t: Double, _ clock: Double, top: CGFloat) -> some View {
         if case .night = scene {
-            EndingBlanket(covered: Motion.blanket(t), heroHeight: cast.hero.height, breath: 1 + 0.018 * sin(clock * 1.5))
+            EndingBlanket(covered: Motion.blanket(t), heroHeight: cast.hero.asleepHeight, breath: 1 + 0.018 * sin(clock * 1.5))
                 .frame(width: 260 * unit, height: 200 * unit)
                 .standing(at: CGPoint(x: middle, y: top + 20 * unit))
             if t >= MP.M.EndingNightBeat.title {
@@ -465,7 +465,7 @@ struct EndingStage: View {
                         .foregroundStyle(MP.C.introPaper)
                         .opacity(Motion.arc(u) * 0.8)
                         .position(x: middle + CGFloat(47 + u * 18 + 4 * sin(u * 9)) * unit,
-                                  y: top - CGFloat(cast.hero.height * 0.86 + u * 46) * unit)
+                                  y: top - CGFloat(cast.hero.asleepHeight * 0.86 + u * 46) * unit)
                 }
             }
         }
