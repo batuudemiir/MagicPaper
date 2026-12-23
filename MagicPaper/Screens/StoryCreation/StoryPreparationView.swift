@@ -163,6 +163,7 @@ struct StoryPreparationView: View {
             }
             if !isNight { MPSound.play(.lamp) }
         }
+        .task(id: story?.id) { if let story { ReaderStory.warmUp(story) } }
         .task(id: facts) { await play() }
         .task(id: isDone) { if isDone { await finish() } }
     }

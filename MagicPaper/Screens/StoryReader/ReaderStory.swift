@@ -152,6 +152,17 @@ struct ReaderPage: Equatable {
 
 extension ReaderStory {
 
+    /// Masal yazılırken arka planda çağrılır. İthafın tarihi, açılış cümlesi ve
+    /// mozaik kapak ilk kullanımda yavaş; okuyucu açılırken ana iş parçacığını
+    /// tutup araya boş kâğıt sokuyordu (23 Aralık 2026, `sample` ile ölçüldü).
+    static func warmUp(_ story: Story) {
+        Task.detached(priority: .utility) {
+            _ = StoryColophon.dedication(childName: story.childName, date: story.createdAt, language: story.language)
+            _ = StoryColophon.ritualOpening(for: story)
+            _ = story.mpMosaicCover
+        }
+    }
+
     init(from story: Story) {
         self.id = story.id
         self.childProfileID = story.childProfileID
