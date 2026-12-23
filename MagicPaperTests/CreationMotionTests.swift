@@ -29,6 +29,15 @@ final class CreationMotionTests: XCTestCase {
         XCTAssertEqual(wheel.seat, 1)
     }
 
+    /// Arkadaş seçilirken yarıda kalan kaydırma: çark seçilene oturur, başkasına kaymaz.
+    func testWheelSettlesOnTheChosenSeatWhenADragIsCutOff() {
+        var wheel = SeatWheel(count: 6, seat: 2)
+        wheel.drag = 0.9
+        wheel.go(to: 2)
+        XCTAssertEqual(wheel.seat, 2)
+        XCTAssertEqual(wheel.position, 2)
+    }
+
     func testAShortDragSpringsBackAndALongOneTurns() {
         var wheel = SeatWheel(count: 6)
         wheel.drag = 0.1

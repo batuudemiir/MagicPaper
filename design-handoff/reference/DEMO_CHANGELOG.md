@@ -1,3 +1,15 @@
+### 2026-12-23 · claude/project-thread-rff1yz · Akıcılık, donma ve hata düzeltmeleri
+
+- Masal türü seçerken donma: tür, konu, arkadaş ve aile soruları her çizimde bütün kataloğu ana iş parçacığında tarıyordu (Linux'ta tek tarama öğrenmede 284 ms, macerada 124 ms; tür seçilince birkaç kez). Cevaplar artık çocuğun yaşı için bir kez, arka planda hazırlanıyor (`StoryChoiceMemo`). Sorular ve cevaplar aynı.
+- Yarıda kesilen kaydırma (ikinci parmak, bildirim merkezi) arkadaş çarkını, kıvrılan sayfayı, alt çubuğu ve okuyucunun sayfa kaydırıcısını havada bırakmıyor (`mpGesture`).
+- Seçim hareketi oynarken geri dönülünce yarım kalan seçim sonradan uygulanmıyor.
+- İlk açılışta "Kestane gelsin"e basınca düğme griye dönmüyor.
+- Masallar'ın vitrini çizim başına bir kez hesaplanıyor; haftanın seçkisinin tarihleri her masalda yeniden kurulan bir çeviriciyle okunmuyor.
+- En büyük yazıda "masal yazılıyor" başlığı kitabın üstüne binmiyor.
+- Bilerek değişmedi: hareketler, süreler, metinler, masal motoru.
+- Test: `StoryChoiceMemoTests` (3) eklendi, `CreationMotionTests` 24 oldu; ikisi de Linux'ta geçti.
+- Dosyalar: `StoryChoiceMemo`, `OfflineStoryService`, `MPSettledGesture`, `CreationWorldView`, `MagicPaperPageTurnContainer`, `ReaderChrome`, `MPNavigationChrome`, `GunlukView`, `ContentFeed`, `OnboardingView`, `StoryPreparationView`.
+
 ### 2026-12-23 · claude/project-thread-rff1yz · İlk simülatör derlemesi ve görsel düzeltmeler
 
 - main (4eb2eb59) Mac'te derlendi, iPhone 17 Pro simülatöründe (iOS 27) ilk açılış ve masal oluşturma baştan sona gezildi.

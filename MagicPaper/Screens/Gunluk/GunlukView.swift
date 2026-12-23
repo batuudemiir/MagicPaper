@@ -23,7 +23,9 @@ struct GunlukView: View {
     @State private var scrolled = false
 
     var body: some View {
-        NavigationStack(path: $app.router.masallarPath) {
+        // Bir kez hesaplanır: vitrin de seçki de aynı slaytlara bakar.
+        let slides = library.headerSlides(isBedtime: isBedtime, includesResume: false)
+        return NavigationStack(path: $app.router.masallarPath) {
             ScrollViewReader { reader in
                 ScrollView(showsIndicators: false) {
                     VStack(alignment: .leading, spacing: MPSpacing.xxl) {
@@ -43,7 +45,7 @@ struct GunlukView: View {
                             }
                             // MagicPaper Original: boşsa hiç çizilmez.
                             shelfSection(.orijinal)
-                            weeklySection
+                            weeklySection(without: slides)
                             shelfSection(.klasikler)
                             shelfSection(.anadolu)
                             shelfSection(.fabllar)
@@ -163,12 +165,8 @@ struct GunlukView: View {
         }
     }
 
-    /// Vitrinin slaytları; seçki bunları tekrarlamaz.
-    private var slides: [ClassicHeaderSlide] {
-        library.headerSlides(isBedtime: isBedtime, includesResume: false)
-    }
-
-    private var weeklySection: some View {
+    /// Vitrindeki masalları seçki tekrarlamaz.
+    private func weeklySection(without slides: [ClassicHeaderSlide]) -> some View {
         let shown = Set(slides.map(\.tale.id))
         return TimelineView(.periodic(from: .now, by: 60)) { _ in
             let picks = library.weeklyPicks.filter { !shown.contains($0.id) }

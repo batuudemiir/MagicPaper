@@ -200,6 +200,8 @@ struct StoryCreationFlow: View {
             refreshFamilyRelations()
             enterLittleFriendFirstIfPossible()
         }
+        // Açılışta hazırlandı; başka yaştaki kardeş seçilince onunki de hazırlanır.
+        .task(id: age) { await OfflineStoryService.shared.warmChoices(forAge: age) }
         .onDisappear { preparationTask?.cancel() }
         .onChange(of: chosenMode) { _, _ in refreshFamilyRelations() }
         .onChange(of: chosenProfileID) { _, _ in

@@ -125,7 +125,9 @@ struct StoryPreparationView: View {
     private var isLarge: Bool { typeSize.isAccessibilitySize }
     /// Sahnenin devraldığı tepe: kendi akışımızda konu adımınınki, ilk açılışta soruların tepesi.
     private var firstTop: CGFloat { opening == nil ? 0.622 : CreationStage.topic.hillTop(large: isLarge) }
-    private var writingTop: CGFloat { isLarge ? 0.6 : 0.777 }
+    private var writingTop: CGFloat { isLarge ? 0.7 : 0.777 }
+    /// Kitabın havada durduğu yükseklik.
+    private func float(_ size: CGSize) -> CGFloat { writingTop * 0.743 * size.height }
     private var readyTop: CGFloat { isLarge ? 0.56 : 0.674 }
 
     private var moves: Bool { !reduceMotion && !holdsStill }
@@ -139,7 +141,7 @@ struct StoryPreparationView: View {
                     SpreadingSky(color: sky, origin: UnitPoint(x: 0.5, y: act == .ready ? 0.66 : 0.5))
                     StoryStage(
                         top: (hillTop ?? firstTop) * size.height, turn: hillSteps * HillGeometry.step,
-                        size: size, firstTop: firstTop * size.height, float: writingTop * 0.743 * size.height,
+                        size: size, firstTop: firstTop * size.height, float: float(size), large: isLarge,
                         writingActor: writingActor, storyActor: storyActor,
                         mode: mode, sticker: opening?.sticker, label: SeriesCopy.genitive(childName),
                         fromCreation: opening != nil, night: isNight, hill: hill,
@@ -182,8 +184,9 @@ struct StoryPreparationView: View {
                     .foregroundColor(MP.C.introPaper),
                 duration: 0.8, delay: 0.5, tipSize: MP.S.x5)
                 .multilineTextAlignment(.center)
-                .minimumScaleFactor(0.7)
+                .minimumScaleFactor(isLarge ? 0.5 : 0.7)
                 .dynamicTypeSize(...DynamicTypeSize.accessibility1)
+                .frame(maxHeight: isLarge ? titleRoom(size: size, safe: safe) : nil, alignment: .top)
                 .accessibilityAddTraits(.isHeader)
             Spacer(minLength: 0)
             VStack(spacing: MP.S.x1) {
@@ -198,6 +201,12 @@ struct StoryPreparationView: View {
         .frame(width: size.width, height: size.height)
         .animation(MP.M.gated(MP.M.base), value: index)
         .transition(.opacity)
+    }
+
+    /// En büyük yazı boylarında başlık, ilerleme çubuğu ile kitabın üstü arasına sığar.
+    private func titleRoom(size: CGSize, safe: EdgeInsets) -> CGFloat {
+        let book = GrowingBook<EmptyView>.height(width: StoryStage.bigBook(size: size, large: true))
+        return max(MP.S.x10, float(size) - book - safe.top - MP.S.x3 - MP.S.x6 - MP.S.x4 - MP.S.x2)
     }
 
     @ViewBuilder private func line(_ text: String?, shown: Bool) -> some View {
@@ -304,6 +313,8 @@ private struct StoryStage: View, Animatable {
     /// Sahnenin devraldığı tepe ve kitabın havada durduğu yükseklik.
     let firstTop: CGFloat
     let float: CGFloat
+    /// En büyük yazı boylarında kitap küçülür, başlığa yer kalır.
+    let large: Bool
     let writingActor: WorldActor?
     let storyActor: WorldActor?
     let mode: StoryMode?
@@ -330,7 +341,10 @@ private struct StoryStage: View, Animatable {
     /// Prototipin birimi: 282 genişlik.
     private var unit: CGFloat { size.width / 282 }
     private var smallBook: CGFloat { min(size.width * 0.234, size.height * 0.11) }
-    private var bigBook: CGFloat { min(size.width * 0.475, size.height * 0.22) }
+    private var bigBook: CGFloat { Self.bigBook(size: size, large: large) }
+    static func bigBook(size: CGSize, large: Bool) -> CGFloat {
+        min(size.width * 0.475, size.height * 0.22) * (large ? 0.66 : 1)
+    }
     private var middle: CGFloat { size.width / 2 }
 
     /// Harfler kitap yerine oturunca kopmaya başlar.

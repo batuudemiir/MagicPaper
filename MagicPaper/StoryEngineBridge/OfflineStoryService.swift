@@ -64,6 +64,8 @@ final class OfflineStoryService {
     /// only changes with the catalog, which is loaded once.
     private var cachedInterests: [InterestChoice]?
     private var cachedBands: [AgeBand]?
+    /// Seçim ekranlarının cevapları; katalogla birlikte yenilenir.
+    private(set) var choices = StoryChoiceMemo()
 
     private let selector = BlueprintSelector()
     private let composer = OfflineStoryComposer()
@@ -188,6 +190,24 @@ final class OfflineStoryService {
         cachedSource = nil
         cachedReport = nil
         cachedInterests = nil
+        choices = StoryChoiceMemo()
+    }
+
+    private func choiceChild(_ band: AgeBand?) -> StoryChoiceMemo.Child {
+        .init(band: band, safety: currentSafety)
+    }
+
+    /// Bu yaşın türlerini, konularını ve arkadaşlarını arka planda hazırlar:
+    /// masal yazma adımları sorunca cevap hazırdır, ekran beklemez. Çocuk
+    /// değişince ve masal yazma açılınca çağrılır.
+    func warmChoices(forAge age: Int) async {
+        let loader = sourceLoader
+        // Katalog önce arka planda okunur; `servedBand` aşağıda beklemesin.
+        await Task.detached(priority: .userInitiated) { _ = try? loader.get() }.value
+        guard let catalog = try? catalog() else { return }
+        let memo = choices
+        let child = choiceChild(servedBand(forAge: age))
+        await Task.detached(priority: .userInitiated) { memo.warm(child, in: catalog) }.value
     }
 
     // MARK: - Age
@@ -248,7 +268,7 @@ final class OfflineStoryService {
     /// produce a story is not offered.
     func availableModes(forAge age: Int) -> [StoryMode] {
         guard let catalog = try? catalog() else { return [] }
-        return selector.availableModes(catalog: catalog, ageBand: servedBand(forAge: age), safety: currentSafety)
+        return choices.modes(for: choiceChild(servedBand(forAge: age)), in: catalog)
     }
 
     /// Bu modun bu çocuğa gerçekten sunulabilecek alt kategorileri.
@@ -259,10 +279,7 @@ final class OfflineStoryService {
     /// değişecek bir şey yok.
     func topicChoices(forAge age: Int, mode: StoryMode) -> [StoryTopicChoice] {
         guard let catalog = try? catalog() else { return [] }
-        let intent = OfflineStoryIntent(
-            childName: "", seed: "topics", mode: mode,
-            ageBand: servedBand(forAge: age), safety: currentSafety)
-        return selector.availableTopics(catalog: catalog, intent: intent).map {
+        return choices.topics(for: choiceChild(servedBand(forAge: age)), mode: mode, in: catalog).map {
             StoryTopicChoice(id: $0.id.rawValue, name: $0.name, symbol: $0.symbol ?? "sparkles")
         }
     }
@@ -271,10 +288,7 @@ final class OfflineStoryService {
     /// kimlikleri. Çip yalnızca burada olan ve çocuğun etkin günü olan için.
     func occasionChoices(forAge age: Int, mode: StoryMode) -> [String] {
         guard let catalog = try? catalog() else { return [] }
-        let intent = OfflineStoryIntent(
-            childName: "", seed: "occasions", mode: mode,
-            ageBand: servedBand(forAge: age), safety: currentSafety)
-        return selector.availableOccasions(catalog: catalog, intent: intent).map(\.id.rawValue)
+        return choices.occasions(for: choiceChild(servedBand(forAge: age)), mode: mode, in: catalog)
     }
 
     /// The optional idea cards under a mode. Empty means the flow skips them.
@@ -326,6 +340,10 @@ final class OfflineStoryService {
     ) -> [CatalogCompanion] {
         guard let catalog = try? catalog() else { return [] }
         let idea = ideaID.flatMap { id in catalog.storyIdeas.first { $0.id.rawValue == id } }
+        if idea == nil, family == nil {
+            return choices.companions(for: choiceChild(age.map(servedBand(forAge:))), mode: mode,
+                                      topicID: topicID, in: catalog)
+        }
         return selector.companionCandidates(
             catalog: catalog,
             intent: OfflineStoryIntent(
@@ -362,8 +380,7 @@ final class OfflineStoryService {
     /// for this child. A relation missing here is shown as unavailable.
     func availableFamilyRelations(mode: StoryMode?, age: Int) -> [FamilyRelationKind] {
         guard let catalog = try? catalog() else { return [] }
-        return selector.availableFamilyRelations(
-            catalog: catalog, mode: mode, ageBand: servedBand(forAge: age), safety: currentSafety)
+        return choices.relations(for: choiceChild(servedBand(forAge: age)), mode: mode, in: catalog)
     }
 
     /// Kaçınılabilecek konular (31 · Güvenlik), katalog sırasıyla.
