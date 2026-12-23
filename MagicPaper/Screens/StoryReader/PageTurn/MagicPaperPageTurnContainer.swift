@@ -16,6 +16,9 @@ struct MagicPaperPageTurnContainer<Page: View>: View {
     
     /// Called when the user taps on the center of the page.
     let onTap: () -> Void
+
+    /// Bu yaprağa kıvrılarak geçilmez: önceki sayfayı kendisi devralır (masal sonu).
+    var takesOverPage: (Int) -> Bool = { _ in false }
     
     @Environment(\.scenePhase) private var scenePhase
     @State private var state = MagicPaperPageTurnState()
@@ -96,6 +99,10 @@ struct MagicPaperPageTurnContainer<Page: View>: View {
             let isForward = value.translation.width < 0
             if isForward && leafIndex >= leafCount - 1 { return } // Can't go forward from last
             if !isForward && leafIndex <= 0 { return } // Can't go backward from first
+            if isForward && takesOverPage(leafIndex + 1) {
+                handOver()
+                return
+            }
             
             state.direction = isForward ? .forward : .backward
             state.phase = .dragging
@@ -167,6 +174,10 @@ struct MagicPaperPageTurnContainer<Page: View>: View {
             return
         }
         guard state.phase == .idle, (0..<leafCount).contains(target) else { return }
+        if direction == .forward && takesOverPage(target) {
+            handOver()
+            return
+        }
         state.direction = direction
         state.phase = .completing
         let interaction = state.interactionID
@@ -177,6 +188,14 @@ struct MagicPaperPageTurnContainer<Page: View>: View {
             state.reset()
             onTurnCompleted(direction)
         }
+    }
+
+    /// Sıradaki yaprak bu sayfayı aynen gösterip kendisi kaldırır; kıvrım oynamaz.
+    private func handOver() {
+        // Yaprak değişene kadar ikinci çevirme başlamasın; `leafIndex` değişince sıfırlanır.
+        state.direction = nil
+        state.phase = .completing
+        onTurnCompleted(.forward)
     }
 
     private func handleTap(location: CGPoint, width: CGFloat) {

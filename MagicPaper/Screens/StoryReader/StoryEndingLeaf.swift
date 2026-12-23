@@ -1,182 +1,253 @@
 import SwiftUI
 
-/// 25 · Masal sonu (`MasalSonu`): kitabın kapanış yaprağı, tam ekran bir an (8 Kasım 2026).
+/// Masal sonu: son sayfa kitaba çekilir, kitap kapanır, kahraman üstüne çıkar.
 ///
-/// Son sayfayı çevirerek varılır; okuyucu kendini kapatmaz. Sayfa kaymaz: her şey tek
-/// ekrana sığar, yalnızca en büyük yazı boyutlarında kaydırmaya düşer.
+/// 23 Aralık 2026 (Batuhan, "tepe dünyası"; `docs/HAREKET_SETI.md`): masal yazma
+/// adımlarının dönüşü. Son sayfa çevrilmez; bu yaprak onu aynen devralır
+/// (`takesOverPage`). Sıra gündüz: kitap kapanır → en çok bir büyük an (seri,
+/// ellinci masal, yıldız katı ya da rozet) → kazanılanlar kitaptan çıkıp
+/// yerlerine konar, kahraman soruyu sorar → "Ana sayfaya dön"de kitap Kitaplık
+/// simgesine uçar. Kahraman masalın kaydından gelir, son sayfanın resminden değil.
 ///
-/// Gündüz bir başarı anı: Ragi sevinçle zıplar, arkasında kâğıt yıldızlar bir kez
-/// patlar, kısa ses ve tek titreşim; kazanılanlar (ilk kez bitiyorsa yıldız, üst üste
-/// günler, yeni kelimeler, rozet) tek tek sesle belirir. Sonra Ragi'nin balonu bir soru
-/// sorar ("Birlikte konuşalım", puansız). Tek yol: "Ana sayfaya dön". FAZ 13:
-/// seri devam ettirilebiliyorsa "Devam ettir" burada. Künye kazanılanların altında.
+/// Uyku vaktinde sessiz: sayfa kitaba süzülür, kahraman içinde uyur, sayfa
+/// yorgan olur. Ses, titreşim ve soru yok; "İyi geceler" ekranı karartıp kapatır.
 ///
-/// 23 Kasım 2026 (İrem, yeni gündüz tasarımı; prototip `design-preview/app/ending.js`):
-/// mor zemin (`MP.C.endingSky`), "Masal bitti!", ışık hüzmeleri önünde sevinçli Ragi
-/// (`Mascot.cheer`), "Bravo, <ad>!", yatay kayan kazanılanlar
-/// (çıkartma, masalın rozeti, yıldız, kelimeler), Ragi'nin sorusu tek
-/// satır, en altta "Ana sayfaya dön" ("Bitir"in yerine). Rozet anı, gece yaprağı, seri,
-/// bilgi ve künye aynen; gece yaprağı değişmedi.
-///
-/// 24 Kasım 2026 (Batuhan): "Bir masal daha" ve haftalık dakika kartı kalktı. Masal
-/// bitirmek bir olay; hemen yenisi önerilmez, çocuğa okuma süresi gösterilmez.
-///
-/// 23 Aralık 2026 (Batuhan, `docs/HAREKET_SETI.md`): patlayan kâğıt masalın moduna
-/// göre, Ragi dokununca tepki verir, kazanılanlar jöle eğrisiyle oturur.
-///
-/// Uyku vaktinde bir kitabın son sayfası kadar sade: uyuyan Ragi, "Son", "İyi geceler,
-/// <ad>." ve varsa tek satır rozet. Ses, titreşim, patlama ve soru yok; "İyi geceler"
-/// ekranı karartıp kapatır. Reduce Motion'da her şey yalnızca belirir.
+/// Dokunmak sahneyi sona atlatır. Hareketi Azalt'ta her sahnenin son karesi belirir.
+/// "Bir masal daha" ve okuma süresi burada yok (24 Kasım 2026).
 struct StoryEndingLeaf: View {
 
     let story: Story
     let theme: MP.ReadTheme
     let accent: Color
-    /// Okuyucu sonraki yaprağı önceden çizebilir; kutlama yaprak gerçekten açılınca başlar.
+    /// Okuyucu sonraki yaprağı önceden çizebilir; sahne yaprak gerçekten açılınca başlar.
     let isCurrent: Bool
+    /// Okuyucunun son sayfası, olduğu gibi; buradan çekilir.
+    var lastPage: StoryPageView?
+    var readerSafeTop: CGFloat = 0
     let onClose: () -> Void
     var onGoodNight: () -> Void = {}
 
     @EnvironmentObject private var app: MPAppState
+    @StateObject private var player = EndingPlayer(.closing)
     @StateObject private var streak = MPStreak.shared
     @StateObject private var news = MPBadgeNews.shared
     @StateObject private var settings = MPSettingsStore.shared
     @Environment(\.locale) private var interfaceLocale
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.accessibilityVoiceOverEnabled) private var voiceOver
+    @Environment(\.ragiHoldsStill) private var holdsStill
     @Environment(\.dynamicTypeSize) private var typeSize
-    /// Kaçıncı öğeye kadar göründüğü: 0 hiçbiri.
-    @State private var revealed = 0
-    @State private var celebrated = false
-    @State private var burst = false
+
+    @State private var began = false
+    /// Uyku yaprağı mı: sahne başlayınca kesinleşir, ortasında değişmez.
+    @State private var night: Bool?
+    @State private var moment: EndingBigMoment?
+    /// Bu masalın ödülleri; görüldü diye işaretlenince de yaprakta kalır.
+    @State private var badges: [MPBadge] = []
+    @State private var levels: [MPStarLevel] = []
+    @State private var tiles: [Earned] = []
+    @State private var leaving = false
     @State private var fadingToNight = false
-    /// Gündüz rozet/kat anı geçildi mi (rozet planı R4).
-    @State private var momentDone = false
-    /// Ellinci masal ya da biten seri: rozet anının yerine geçen nadir an.
-    @State private var milestone: MPMilestone?
-    @State private var milestoneChecked = false
-    /// Nadir an gösterildiyse rozetler tam ekran değil, kazanılanlar sırasında.
-    @State private var hadMilestone = false
+    /// Kahramana dokununca kendi hareketini oynar.
+    @State private var heroMove = 0
+
+    private var moves: Bool { !reduceMotion && !holdsStill }
+    private var cast: EndingCast { EndingCast(story: story) }
 
     var body: some View {
         ZStack {
-            // Gündüz mor zemin (23 Kasım 2026, İrem'in yeni masal sonu); gece kâğıt.
-            if isBedtime {
-                ReaderPaper(theme: theme)
-            } else {
-                LinearGradient(stops: MP.C.endingSky, startPoint: .top, endPoint: .bottom)
-                    .ignoresSafeArea()
-            }
-            ViewThatFits(in: .vertical) {
-                column
-                ScrollView(showsIndicators: false) { column }
-            }
-            // Rozet planı R4: gündüz yeni rozet ya da kat varsa önce tam ekran an.
-            if let milestone {
-                MPMilestoneMoment(milestone: milestone, childName: story.childName, theme: theme,
-                                  isCurrent: isCurrent, onContinue: finishMilestone)
-                    .transition(.opacity)
-            } else if showsMoment {
-                MPAwardMoment(badges: news.fresh, levels: news.freshStarLevels, theme: theme,
-                              isCurrent: isCurrent, onContinue: finishMoment)
-                    .transition(.opacity)
+            EndingShow(player: player, cast: cast, page: lastPage, theme: theme, readerSafeTop: readerSafeTop,
+                       night: isNight, crowded: isNight && hasNightExtras, move: heroMove) { geometry, safe in
+                panel(geometry, safe)
             }
             if fadingToNight {
-                MP.Palette.murekkep900.ignoresSafeArea()
+                MP.C.introNight.ignoresSafeArea()
                     .transition(.opacity)
                     .accessibilityHidden(true)
             }
         }
-        // Masal sonunda boş bir yere ya da karoya dokunmak sayfa çevirmesin:
-        // sol kenar dokunuşu çocuğu son sayfaya geri atıyordu (9 Aralık
-        // incelemesi). Düğmeler kendi dokunuşunu alır; geri dönmek için
-        // kaydırma yerinde (`ReaderTimeUpLeaf` ile aynı yol).
+        // Boş bir yere dokunmak sayfa çevirmesin; sahneyi sona atlatır.
         .contentShape(Rectangle())
-        .onTapGesture { }
+        .onTapGesture(perform: tapped)
         .accessibilityElement(children: .contain)
         .accessibilityLabel("Masal bitti")
-        .task(id: "\(isCurrent)-\(momentDone)-\(milestone == nil)") {
-            guard isCurrent, !celebrated else { return }
-            if !milestoneChecked {
-                milestoneChecked = true
-                if !isBedtime {
-                    milestone = MPMilestone.reached(by: story, stories: StoryGenerationManager.shared.stories)
-                    hadMilestone = milestone != nil
-                }
+        .task(id: isCurrent) { await begin() }
+        .onDisappear { player.stop() }
+    }
+
+    @ViewBuilder
+    private func panel(_ geometry: EndingGeometry, _ safe: EdgeInsets) -> some View {
+        switch player.scene {
+        case .closing: if isNight { EmptyView() } else { closingPanel(geometry, safe) }
+        case .badge, .series, .fiftieth, .level:
+            if let moment {
+                EndingBigPanel(title: moment.title(interfaceLocale),
+                               detail: moment.detail(interfaceLocale, childName: story.childName),
+                               others: moment.others, geometry: geometry, safe: safe, step: player.step, onContinue: earn)
             }
-            guard milestone == nil, !showsMoment else { return }
-            celebrated = true
-            // Gece sessiz satır da bir kez gösterilmiş sayılır; nadir anın
-            // ardından rozet burada, kazanılanlar sırasında gösterilir.
-            if isBedtime || hadMilestone { markAwardsSeen() }
-            await celebrate(fanfare: !hadMoment && !hadMilestone)
+        case .earned, .home: earnedPanel(geometry, safe)
+        case .night: nightPanel(geometry, safe)
+        case .timeUp: EmptyView()
         }
     }
 
-    /// Uyku saati ya da karanlık kâğıtta okunan uyku masalı: ikisinde de masal
-    /// sonu sessiz gece biçiminde. Gece kâğıdıyla biten uyku masalının ardından
-    /// parlak mor gök ve tam ekran rozet gelmesin (9 Aralık incelemesi).
+    // MARK: - Sıra
+
+    /// Uyku saati ya da karanlık kâğıtta okunan uyku masalı: ikisinde de sessiz son.
     private var isBedtime: Bool {
         MPBedtime.isBedtime(settings: settings) || (story.origin?.mode == .bedtime && theme.isDark)
     }
 
-    private var hasAwards: Bool { !news.fresh.isEmpty || !news.freshStarLevels.isEmpty }
-    /// Anın yalnızca gündüz ve yalnızca bir kez gösterildiği.
-    private var hadMoment: Bool { hasAwards && !isBedtime && !hadMilestone }
-    private var showsMoment: Bool { hadMoment && !momentDone }
+    private var isNight: Bool { night ?? isBedtime }
 
-    private func finishMilestone() {
-        withAnimation(MP.M.gated(MP.M.base) ?? MP.M.slow) { milestone = nil }
+    private func begin() async {
+        guard isCurrent else { return }
+        // Yaprağa geri dönüldü: yarıda kalan sahne beklemez, sona geçer.
+        if began { return player.skip() }
+        began = true
+        let night = isBedtime
+        self.night = night
+        // Uyuyan çizim sahneden önce açılır; sayfa bu arada durur.
+        if night, let friend = cast.hero.friend { await EndingSleeper.load(friend) }
+        // Sayfa bir an durur: okur son cümleyi görür, ödüller de bu arada yazılır.
+        let hold = night ? MP.M.EndingNightBeat.hold : MP.M.EndingCloseBeat.hold
+        try? await Task.sleep(for: .seconds(moves ? hold : 0.05))
+        if Task.isCancelled { began = false; return }
+        if night { sleep() } else { close() }
     }
 
-    private func finishMoment() {
-        guard !momentDone else { return }
-        markAwardsSeen()
-        withAnimation(MP.M.gated(MP.M.base) ?? MP.M.slow) { momentDone = true }
+    private func close() {
+        let beat = MP.M.EndingCloseBeat.self
+        player.play(.closing, rolls: false, pulls: true, animated: moves, cues: [
+            .init(at: 0) { MPSound.play(.page) },
+            .init(at: beat.shut, always: true) { MPHaptics.storyEnding(); MPSound.play(.ending) },
+            .init(at: beat.title, step: 1),
+            .init(at: beat.detail, step: 2)
+        ], still: 2, then: afterClosing)
     }
 
-    private func markAwardsSeen() {
-        guard let child = story.childProfileID, hasAwards else { return }
-        MPBadgeStore().markSeen(news.fresh.map(\.id) + news.freshStarLevels.map(\.id), for: child)
+    /// Kitap kapandı: varsa tek büyük an, yoksa doğrudan kazanılanlar.
+    private func afterClosing() {
+        takeAwards()
+        if let milestone = MPMilestone.reached(by: story, stories: StoryGenerationManager.shared.stories) {
+            moment = .milestone(milestone)
+        } else if !badges.isEmpty || !levels.isEmpty {
+            moment = .awards(badges: badges, level: levels.last)
+        }
+        guard let moment, let scene = moment.scene else { return earn() }
+        player.play(scene, rolls: true, animated: moves, cues: moment.cues)
     }
 
-    @ViewBuilder
-    private var column: some View {
-        if isBedtime { nightColumn } else { dayColumn }
+    private func earn() {
+        if case .earned = player.scene { return }
+        tiles = earned
+        let count = tiles.count, landed = EndingMotion.allLanded(count), beat = MP.M.EndingEarnedBeat.self
+        var cues: [EndingPlayer.Cue] = [.init(at: 0.05) { MPSound.play(.page) }, .init(at: beat.bravo, step: 1)]
+        for i in 0..<count {
+            cues.append(.init(at: EndingMotion.lands(i), step: 2 + i) { MPHaptics.selection(); MPSound.play(.earned) })
+        }
+        cues += [.init(at: landed + beat.question, step: count + 2),
+                 .init(at: landed + beat.fact, step: count + 3),
+                 .init(at: landed + beat.button, step: count + 4)]
+        player.play(.earned(count), rolls: true, animated: moves, cues: cues)
+    }
+
+    private func sleep() {
+        takeAwards()
+        let beat = MP.M.EndingNightBeat.self
+        player.play(.night, rolls: false, pulls: true, animated: moves, cues: [
+            .init(at: beat.title, step: 1), .init(at: beat.detail, step: 2),
+            .init(at: beat.extras, step: 3), .init(at: beat.button, step: 4)
+        ])
+    }
+
+    private func takeAwards() {
+        badges = news.fresh
+        levels = news.freshStarLevels
+        guard let child = story.childProfileID, !badges.isEmpty || !levels.isEmpty else { return }
+        MPBadgeStore().markSeen(badges.map(\.id) + levels.map(\.id), for: child)
+    }
+
+    private func tapped() {
+        guard began, !leaving else { return }
+        switch player.scene {
+        case .badge, .series, .fiftieth, .level:
+            if player.settled { earn() } else { player.skip() }
+        case .earned:
+            if player.settled { heroMove += 1 } else { player.skip() }
+        default: player.skip()
+        }
+    }
+
+    /// Kahraman kitaba atlar, okuyucu kapanır; kitabın uçuşu ana sayfanın üstünde sürer.
+    private func goHome() {
+        guard !leaving else { return }
+        guard moves, !voiceOver else {
+            app.router.tab = .home
+            onClose()
+            return
+        }
+        let turn = player.turn
+        // Ana sayfa okuyucunun altında şimdi kurulur: sahnenin saati ilk kareyi bekler,
+        // iş atlayışla uçuşun arasına düşmez.
+        app.router.tab = .home
+        withAnimation(MP.M.easeOut) { leaving = true }
+        player.play(.home, rolls: false, base: turn, cues: [.init(at: MP.M.EndingHomeBeat.inside) { MPSound.play(.page) }]) {
+            app.endingFlight = EndingFlight(cast: cast, turn: turn, large: typeSize.isAccessibilitySize)
+            var still = Transaction()
+            still.disablesAnimations = true
+            withTransaction(still) { onClose() }
+        }
+    }
+
+    /// Ekran kararır, sonra okuyucu kapanır. Hareketi Azalt'ta da aynı çapraz geçiş.
+    private func sayGoodNight() {
+        withAnimation(MP.M.page) { fadingToNight = true }
+        Task {
+            try? await Task.sleep(for: .seconds(MP.M.RagiBeat.nightFade))
+            onGoodNight()
+        }
+    }
+
+    // MARK: - Kitap kapandı
+
+    private func closingPanel(_ geometry: EndingGeometry, _ safe: EdgeInsets) -> some View {
+        EndingPanel(top: geometry.highTop, safe: safe) {
+            EndingTitle(text: MPAppLanguage.interfaceText("Masal bitti!", locale: interfaceLocale), shown: player.step >= 1)
+            Text("\(story.title) masalını bitirdin.")
+                .mpText(.body).foregroundStyle(MP.ReadTheme.cream.muted)
+                .multilineTextAlignment(.center)
+                .opacity(player.step >= 2 ? 1 : 0)
+        } action: { EmptyView() }
     }
 
     // MARK: - Kazanılanlar
 
-    private struct Earned: Identifiable {
+    fileprivate struct Earned: Identifiable {
         let id: String, icon: String, tone: MPWorldTone, value: String, label: String
     }
 
     /// Masal okuyucu açılmadan önce bitmemişse yıldız yenidir (karar 13 Ekim:
     /// her biten masal bir yıldız). Tekrar okumada yıldız sözü verilmez.
-    ///
-    /// 23 Kasım 2026 (İrem, yeni masal sonu): sıra çıkartma, masalın rozeti,
-    /// yıldız, yeni kelimeler; yatay kayar, ortadan
-    /// başlar. Rozet gündüz tam ekran anda söylendiyse de burada küçük kartıyla
-    /// durur (kazanılanların hepsi bir arada). Üst üste günler Okuma yolculuğum'da.
+    /// Rozetin büyük anı oynadıysa burada ikinci kez çıkmaz (9 Aralık incelemesi).
     private var earned: [Earned] {
         let others = StoryGenerationManager.shared.stories.filter {
             $0.id != story.id && $0.childProfileID == story.childProfileID
         }
         let words = MPVocabulary.newWordCount(in: story, comparedTo: others)
-        // Gündüz tam ekran rozet anı gösterildiyse aynı rozet burada ikinci kez
-        // çıkmaz (9 Aralık incelemesi: çocuk aynı ödülü iki kez görüyordu).
-        let badge = news.fresh.first
-        return StoryEndingEarned.ids(isFinished: story.isFinished, hasBadge: badge != nil && !hadMoment, newWords: words)
+        var hadAwardMoment = false
+        if case .awards = moment { hadAwardMoment = true }
+        let badge = hadAwardMoment ? nil : badges.first
+        return StoryEndingEarned.ids(isFinished: story.isFinished, hasBadge: badge != nil, newWords: words)
             .compactMap { id -> Earned? in
                 switch id {
                 case "sticker":
-                    // Faz 9: masalın çıkartması albüme girer (okumaya yakın ödül).
                     return .init(id: id, icon: "star", tone: .lav, value: "Çıkartma", label: "albümüne eklendi")
                 case "badge":
                     guard let badge else { return nil }
                     return .init(id: id, icon: badge.icon, tone: badge.tone, value: badge.title, label: "yeni rozet")
                 case "star":
-                    return .init(id: id, icon: "star.fill", tone: .yellow, value: "+1",
-                                 label: "yıldız")
+                    return .init(id: id, icon: "star.fill", tone: .yellow, value: "+1", label: "yıldız")
                 case "words":
                     return .init(id: id, icon: "book.closed", tone: .sky, value: "\(words)", label: "yeni kelime")
                 default:
@@ -190,268 +261,193 @@ struct StoryEndingLeaf: View {
         return StoryTalkPrompts.questions(for: story).first
     }
 
-    /// Sıra: Ragi ve başlık, sonra her kazanılan.
-    /// Rozet anı az önce titreşimi ve sesi verdiyse burada tekrar verilmez:
-    /// eylem başına bir titreşim.
-    private func celebrate(fanfare: Bool = true) async {
-        let total = earned.count + 2
-        if reduceMotion || isBedtime {
-            withAnimation(MP.M.slow) { revealed = total }
-            return
-        }
-        if fanfare {
-            MPHaptics.storyEnding()
-            MPSound.play(.ending)
-        }
-        burst = true
-        withAnimation(MP.M.jelly) { revealed = 1 }
-        try? await Task.sleep(for: .seconds(MP.M.RagiBeat.reveal * 2))
-        for step in 2...total {
-            if Task.isCancelled { return }
-            withAnimation(MP.M.jelly) { revealed = step }
-            if step <= earned.count + 1 { MPSound.play(.earned) }
-            try? await Task.sleep(for: .seconds(MP.M.RagiBeat.reveal))
-        }
-    }
-
-    /// Ekran kararır, sonra okuyucu kapanır. Reduce Motion'da da aynı çapraz geçiş.
-    private func sayGoodNight() {
-        withAnimation(MP.M.page) { fadingToNight = true }
-        Task {
-            try? await Task.sleep(for: .seconds(MP.M.RagiBeat.nightFade))
-            onGoodNight()
-        }
-    }
-
-    // MARK: - Gündüz
-
-    /// 23 Kasım 2026 (İrem; referans: oyunlardaki "Level up" ekranı, prototip
-    /// `design-preview/app/ending.js`): mor zeminde "Masal bitti!", ışık hüzmeleri
-    /// ve sıcak parıltı önünde sevinçli Ragi, "Bravo, <ad>!",
-    /// yatay kayan kazanılanlar, Ragi'nin sorusu, bilgi, künye, seri ve en altta
-    /// "Ana sayfaya dön". Yazılar `MP.C.textOnArt`; kâğıt dili bileşenler gece
-    /// temasıyla (`onSky`) okunur kalır.
-    private var dayColumn: some View {
-        VStack(spacing: MPSpacing.lg) {
-            Spacer(minLength: MP.S.navBarHeight)
-
-            Text("Masal bitti!").font(MP.F.displayXL()).foregroundStyle(MP.C.textOnArt)
-                .multilineTextAlignment(.center)
-                .opacity(revealed > 0 ? 1 : 0)
-                .accessibilityAddTraits(.isHeader)
-
-            hero
-
-            VStack(spacing: MPSpacing.xs) {
-                Text(StoryEndingCopy.bravo(story.childName, locale: interfaceLocale)).mpText(.cover).foregroundStyle(MP.C.textOnArt)
-                    .multilineTextAlignment(.center)
-                    .accessibilityAddTraits(.isHeader)
-                Text("\(story.title) masalını bitirdin.")
-                    .mpText(.supporting).foregroundStyle(MP.C.textOnArtMuted)
-                    .multilineTextAlignment(.center)
+    private func earnedPanel(_ geometry: EndingGeometry, _ safe: EdgeInsets) -> some View {
+        let after = tiles.count + 2
+        // Balon tepenin üstüne en büyük yazı boylarında sığmaz; soru o zaman altta.
+        let inBubble = !typeSize.isAccessibilitySize
+        let asks = question != nil && player.step >= after
+        return ZStack(alignment: .topLeading) {
+            EndingPanel(top: geometry.earnedTop, safe: safe) {
+                if !tiles.isEmpty { tileRow }
+                if let question, !inBubble {
+                    talkLine(question).opacity(asks ? 1 : 0)
+                }
+                VStack(spacing: MPSpacing.lg) {
+                    // Masalın tek gerçek bilgisi, yalnızca gündüz.
+                    if let fact = story.fact { factLeaf(fact) }
+                    if StoryColophon.hasDedication(story) { closingAndColophon(.cream) }
+                    SeriesEndingSection(story: story, theme: .cream, accent: MP.C.introPurple)
+                }
+                .opacity(player.step >= after + 1 ? 1 : 0)
+            } action: {
+                Group {
+                    if app.readerInOnboarding {
+                        MPButton(title: StoryEndingCopy.onboardingNext, systemImage: "arrow.right", size: .hero,
+                                 fullWidth: true, action: onClose)
+                    } else {
+                        MPButton(title: "Ana sayfaya dön", systemImage: "house", size: .hero, fullWidth: true, action: goHome)
+                    }
+                }
+                .opacity(player.step >= after + 2 ? 1 : 0)
+                .offset(y: player.step >= after + 2 ? 0 : MP.S.x5)
+                .disabled(player.step < after + 2)
             }
-            .opacity(revealed > 0 ? 1 : 0)
-
-            earnedRow
-
-            if let question, revealed >= earned.count + 2 { talkLine(question) }
-
-            // Faz 21: masalın tek gerçek bilgisi, yalnızca gündüz.
-            if let fact = story.fact { factLeaf(fact) }
-
-            if StoryColophon.hasDedication(story) { closingAndColophon }
-
-            SeriesEndingSection(story: story, theme: onSky, accent: MP.C.textOnArt)
-
-            Spacer(minLength: MPSpacing.md)
-
-            if app.readerInOnboarding {
-                MPButton(title: StoryEndingCopy.onboardingNext, systemImage: "arrow.right", kind: .onArt, action: onClose)
-            } else {
-                MPButton(title: "Ana sayfaya dön", systemImage: "house", kind: .onArt, action: goHome)
-            }
+            speech(geometry, safe, asks: asks && inBubble)
         }
-        .frame(maxWidth: 560)
-        .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .padding(.horizontal, StoryPageView.gutter)
-        .padding(.bottom, MPSpacing.xl)
-    }
-
-    /// Mor zemindeki kâğıt dili bileşenler (bilgi, künye, seri) gece temasının
-    /// açık yazısıyla okunur; gece masal sonu okuyucunun kendi teması.
-    private var onSky: MP.ReadTheme { isBedtime ? theme : .night }
-
-    /// Ragi ve arkasındaki ışık: hüzmeler ve sıcak parıltı yerleşimi büyütmez.
-    private var hero: some View {
-        ZStack {
-            if burst && !reduceMotion { PaperBurst(kind: PaperKind(mode: story.origin?.mode)).accessibilityHidden(true) }
-            MascotTouch(mascot: .cheer, width: MPSize.minTouchHero * 3, act: isCurrent ? .cheer : .still)
-                .scaleEffect(revealed > 0 || reduceMotion ? 1 : 0.7)
-                .opacity(revealed > 0 ? 1 : 0)
-        }
-        .frame(maxWidth: .infinity)
-        .frame(height: MPSize.minTouchHero * 3 + MPSpacing.xl)
-        .background {
-            ZStack {
-                EndingRays().fill(MP.C.textOnArt.opacity(0.1))
-                    .frame(width: MPSize.minTouchHero * 7, height: MPSize.minTouchHero * 7)
-                    .mask(RadialGradient(colors: [MP.C.textOnArt, MP.C.textOnArt.opacity(0)],
-                                         center: .center, startRadius: MPSize.minTouchHero,
-                                         endRadius: MPSize.minTouchHero * 3.3))
-                Circle()
-                    .fill(RadialGradient(colors: [MPWorldTone.yellow.soft.opacity(0.75), MPWorldTone.yellow.soft.opacity(0)],
-                                         center: .center, startRadius: MPSpacing.lg, endRadius: MPSize.minTouchHero * 1.8))
-                    .frame(width: MPSize.minTouchHero * 3.6, height: MPSize.minTouchHero * 3.6)
+        .overlayPreferenceValue(EarnedSpots.self) { spots in
+            GeometryReader { proxy in
+                EarnedFliers(player: player, tiles: tiles, spots: spots.mapValues { proxy[$0] }, geometry: geometry) { art($0) }
             }
-            .scaleEffect(revealed > 0 || reduceMotion ? 1 : 0.4)
-            .opacity(revealed > 0 ? 1 : 0)
             .allowsHitTesting(false)
             .accessibilityHidden(true)
         }
-        .accessibilityHidden(true)
+        // Eve dönerken yazılar çekilir, sahne kalır.
+        .opacity(leaving ? 0 : 1)
     }
 
-    /// Ragi'nin sorusu (Birlikte konuşalım, puansız): kazanılanlar bitince tek satır.
-    /// Soru bir kez, başlığıyla birlikte: eskiden aynı soru altta kâğıt
-    /// renginde ikinci kez yazılıyor, mor gökte okunmuyordu (9 Aralık
-    /// incelemesi). Dokunulacak bir şey değil, okunacak bir söz.
-    private func talkLine(_ text: String) -> some View {
-        VStack(spacing: MPSpacing.xxs) {
-            Text("Birlikte konuşalım").mpText(.footnote).foregroundStyle(MP.C.textOnArtMuted)
-            Text(text).mpText(.supporting).fontWeight(.semibold).foregroundStyle(MP.C.textOnArt)
-        }
-            .multilineTextAlignment(.center)
-            .fixedSize(horizontal: false, vertical: true)
-            .padding(.horizontal, MPSpacing.lg)
-            .padding(.vertical, MPSpacing.sm)
-            .background(MP.C.textOnArt.opacity(0.14), in: RoundedRectangle(cornerRadius: MPRadius.card, style: .continuous))
-            .transition(.opacity)
-            .accessibilityLabel("Birlikte konuşalım: \(text)")
-    }
-
-    /// Okuyucu kapanır, çocuk ana sayfada.
-    private func goHome() {
-        app.router.tab = .home
-        onClose()
-    }
-
-    /// Yatay kayar, ortadan başlar (referanstaki gibi iki yanda kartlar görünür).
-    @ViewBuilder
-    private var earnedRow: some View {
-        let items = earned
-        if !items.isEmpty {
-            ScrollView(.horizontal, showsIndicators: false) {
-                HStack(spacing: MPSpacing.sm) {
-                    ForEach(Array(items.enumerated()), id: \.element.id) { index, item in
-                        let shown = revealed >= index + 2
-                        tile(item, shown: shown)
-                            .frame(width: MPSize.minTouchHero * 1.6)
-                            .opacity(shown ? 1 : 0)
-                            .scaleEffect(shown || reduceMotion ? 1 : 0.6)
-                            .offset(y: shown || reduceMotion ? 0 : MPSpacing.md)
-                    }
-                }
-                .scrollTargetLayout()
+    /// Kahramanın üstü: önce "Bravo", sonra balonda sorusu.
+    private func speech(_ geometry: EndingGeometry, _ safe: EdgeInsets, asks: Bool) -> some View {
+        let heroX = geometry.point(EndingMotion.earnedHero, top: 0).x
+        let head = geometry.earnedTop - CGFloat(cast.hero.height * 0.86 + 8) * geometry.unit
+        return ZStack(alignment: .bottomLeading) {
+            if asks, let question {
+                WorldBubble(text: question, tail: max(MP.S.x6, heroX - StoryPageView.gutter), animated: moves)
+                    .accessibilityElement(children: .ignore)
+                    .accessibilityLabel("Birlikte konuşalım: \(question)")
+            } else {
+                EndingTitle(text: StoryEndingCopy.bravo(story.childName, locale: interfaceLocale), shown: player.step >= 1)
+                    .transition(.opacity)
             }
-            .scrollTargetBehavior(.viewAligned)
-            .defaultScrollAnchor(.center)
-            .contentMargins(.horizontal, MPSpacing.xl, for: .scrollContent)
-            .padding(.horizontal, -StoryPageView.gutter)
         }
+        .padding(.horizontal, StoryPageView.gutter)
+        .frame(width: geometry.size.width, height: max(0, head), alignment: .bottomLeading)
+    }
+
+    private var tileRow: some View {
+        let layout = typeSize.isAccessibilitySize ? AnyLayout(VStackLayout(spacing: MPSpacing.sm))
+            : AnyLayout(HStackLayout(alignment: .top, spacing: MPSpacing.sm))
+        return layout {
+            ForEach(Array(tiles.enumerated()), id: \.element.id) { index, item in
+                tile(item, shown: player.step >= index + 2)
+            }
+        }
+        // Dört karo da tek satıra sığsın.
+        .fixedSize(horizontal: false, vertical: true)
     }
 
     private func tile(_ item: Earned, shown: Bool) -> some View {
         VStack(spacing: MP.S.x1) {
-            Group {
-                if item.id == "sticker" {
-                    StickerView(sticker: MPSticker(id: story.id.uuidString, title: story.title,
-                                                   art: LibraryShelfModel.coverArt(story), date: Date()),
-                                size: 56)
-                        // Çıkartma kâğıdından soyulup yerine oturur.
-                        .rotation3DEffect(.degrees(shown || reduceMotion ? 0 : -80), axis: (x: 0.3, y: 1, z: 0),
-                                          anchor: .leading, perspective: 0.5)
-                } else if item.id == "star" {
-                    // Yıldız dolu ve büyük: kazanılanın en parlak anı. Yerine dönerek oturur.
-                    PaperStar().fill(MPWorldTone.yellow.deep)
-                        .frame(width: 44, height: 44)
-                        .rotationEffect(.degrees(shown || reduceMotion ? 0 : -120))
-                } else {
-                    MPIconTile(systemImage: item.icon, tone: item.tone, size: 44, filled: true)
-                }
+            art(item)
+                .frame(width: MPSize.minTouchHero, height: MPSize.minTouchHero)
+                .anchorPreference(key: EarnedSpots.self, value: .center) { [item.id: $0] }
+                .opacity(shown ? 1 : 0)
+                .accessibilityHidden(true)
+            VStack(spacing: 0) {
+                Text(item.value).mpText(.cardTitle).foregroundStyle(MP.C.introInk)
+                    .lineLimit(2).minimumScaleFactor(0.7)
+                Text(item.label).mpText(.footnote).foregroundStyle(MP.ReadTheme.cream.muted)
+                    .minimumScaleFactor(0.8)
             }
-            .accessibilityHidden(true)
-            Text(item.value).mpText(.cardTitle).foregroundStyle(MP.C.textOnArt)
-                .multilineTextAlignment(.center).lineLimit(2).minimumScaleFactor(0.8)
-            Text(item.label).mpText(.footnote).foregroundStyle(MP.C.textOnArtMuted)
-                .multilineTextAlignment(.center)
+            .multilineTextAlignment(.center)
+            .opacity(shown ? 1 : 0)
         }
-        .frame(maxWidth: .infinity, minHeight: MPSize.minTouchHero * 2)
-        .padding(.vertical, MPSpacing.md)
+        .padding(.vertical, MPSpacing.sm)
         .padding(.horizontal, MPSpacing.xs)
-        // Mor zeminde açık, yarı saydam kart: kâğıt değil gök (23 Kasım 2026).
-        .background(MP.C.textOnArt.opacity(0.14), in: RoundedRectangle(cornerRadius: MPRadius.card, style: .continuous))
-        .overlay(RoundedRectangle(cornerRadius: MPRadius.card, style: .continuous)
-            .strokeBorder(MP.C.textOnArt.opacity(0.22), lineWidth: 1))
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        // Konana kadar boş yuva; konunca kâğıt karo.
+        .background {
+            RoundedRectangle(cornerRadius: MPRadius.card, style: .continuous).fill(MP.C.World.ground)
+                .offset(y: shown ? MP.E.width : 0)
+            RoundedRectangle(cornerRadius: MPRadius.card, style: .continuous)
+                .fill(MP.C.introPaper).opacity(shown ? 1 : 0)
+        }
+        .scaleEffect(shown || !moves ? 1 : 0.94)
+        .animation(moves ? MP.M.Hill.jelly : MP.M.base, value: shown)
         .accessibilityElement(children: .combine)
+        .accessibilityHidden(!shown)
+    }
+
+    @ViewBuilder
+    private func art(_ item: Earned) -> some View {
+        switch item.id {
+        case "sticker":
+            StickerView(sticker: MPSticker(id: story.id.uuidString, title: story.title,
+                                           art: LibraryShelfModel.coverArt(story), date: Date()), size: 52)
+        case "star":
+            PaperStar().fill(MPWorldTone.yellow.deep).frame(width: 46, height: 46)
+        default:
+            MPIconTile(systemImage: item.icon, tone: item.tone, size: 46, filled: true)
+        }
+    }
+
+    /// Kahramanın sorusu (Birlikte konuşalım, puansız), en büyük yazı boylarında.
+    private func talkLine(_ text: String) -> some View {
+        VStack(spacing: MPSpacing.xxs) {
+            Text("Birlikte konuşalım").mpText(.footnote).foregroundStyle(MP.ReadTheme.cream.muted)
+            Text(text).mpText(.supporting).fontWeight(.semibold).foregroundStyle(MP.C.introInk)
+        }
+        .multilineTextAlignment(.center)
+        .fixedSize(horizontal: false, vertical: true)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel("Birlikte konuşalım: \(text)")
     }
 
     // MARK: - Gece
 
-    private var nightColumn: some View {
-        VStack(spacing: MPSpacing.xl) {
-            Spacer(minLength: MP.S.navBarHeight)
-            MascotImage(mascot: .sleeping, width: 150)
-                .opacity(revealed > 0 ? 1 : 0)
-                .accessibilityHidden(true)
+    private var hasNightExtras: Bool {
+        settings.bedtimeRoutine || !news.fresh.isEmpty || !news.freshStarLevels.isEmpty || !badges.isEmpty || !levels.isEmpty
+            || StoryColophon.hasDedication(story)
+    }
 
+    private func nightPanel(_ geometry: EndingGeometry, _ safe: EdgeInsets) -> some View {
+        let night = MP.ReadTheme.night
+        return EndingPanel(top: geometry.highTop, safe: safe) {
             VStack(spacing: MPSpacing.sm) {
-                Text("Son").mpText(.cover).foregroundStyle(theme.foreground)
+                Text("Son").mpText(.cover).foregroundStyle(night.foreground)
                     .accessibilityAddTraits(.isHeader)
+                    .opacity(player.step >= 1 ? 1 : 0)
                 Text(StoryEndingCopy.goodNight(story.childName, locale: interfaceLocale))
-                    .mpText(.body).foregroundStyle(theme.muted)
+                    .mpText(.body).foregroundStyle(night.muted)
                     .multilineTextAlignment(.center)
+                    .opacity(player.step >= 2 ? 1 : 0)
                 if streak.currentStreak > 1 {
                     Text("\(streak.currentStreak) gün üst üste birlikte okudunuz.")
-                        .mpText(.footnote).foregroundStyle(theme.muted)
+                        .mpText(.footnote).foregroundStyle(night.muted)
                         .multilineTextAlignment(.center)
+                        .opacity(player.step >= 2 ? 1 : 0)
                 }
             }
-
-            if let level = news.freshStarLevels.last {
-                badgeRow("star.fill", tone: .yellow, title: level.title, caption: "Yeni yıldız katın")
+            VStack(spacing: MPSpacing.lg) {
+                if let level = levels.last {
+                    badgeRow("star.fill", tone: .yellow, title: level.title, caption: "Yeni yıldız katın")
+                }
+                if let badge = badges.first {
+                    badgeRow(badge.icon, tone: badge.tone, title: badge.title,
+                             caption: badges.count > 1 ? "Yeni rozet, \(badges.count - 1) tane daha" : "Yeni rozet")
+                }
+                // Akşam sırası yankılanır; masal az önce işaretlendi.
+                if settings.bedtimeRoutine {
+                    BedtimeRoutineCard(interactive: false, foreground: night.foreground, muted: night.muted)
+                }
+                if StoryColophon.hasDedication(story) { closingAndColophon(night) }
+                SeriesEndingSection(story: story, theme: night, accent: night.foreground)
             }
-            if let badge = news.fresh.first {
-                badgeRow(badge.icon, tone: badge.tone, title: badge.title,
-                         caption: news.fresh.count > 1 ? "Yeni rozet, \(news.fresh.count - 1) tane daha" : "Yeni rozet")
-            }
-
-            // Faz 11: akşam sırası yankılanır; masal az önce işaretlendi.
-            if settings.bedtimeRoutine {
-                BedtimeRoutineCard(interactive: false, foreground: theme.foreground, muted: theme.muted)
-            }
-
-            if StoryColophon.hasDedication(story) { closingAndColophon }
-
-            SeriesEndingSection(story: story, theme: theme, accent: accent)
-
-            Spacer(minLength: MPSpacing.md)
-
+            .opacity(player.step >= 3 ? 1 : 0)
+        } action: {
             Group {
                 if app.readerInOnboarding {
                     // İlk masal onboarding'de: ekran kararmaz, "İyi geceler" denmez;
                     // okuyucu kapanır ve hesap oluşturma gelir.
-                    MPButton(title: StoryEndingCopy.onboardingNext, systemImage: "arrow.right",
+                    MPButton(title: StoryEndingCopy.onboardingNext, systemImage: "arrow.right", kind: .onColor,
                              size: .hero, fullWidth: true, action: onClose)
                 } else {
-                    MPButton(title: "İyi geceler", systemImage: "moon", size: .hero, fullWidth: true, action: sayGoodNight)
+                    MPButton(title: "İyi geceler", systemImage: "moon", kind: .onColor, size: .hero, fullWidth: true,
+                             action: sayGoodNight)
                 }
             }
-            .padding(.horizontal, MPSpacing.lg)
+            .opacity(player.step >= 4 ? 1 : 0)
+            .disabled(player.step < 4)
         }
-        .frame(maxWidth: 560)
-        .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .padding(.horizontal, StoryPageView.gutter)
-        .padding(.bottom, MPSpacing.xl)
     }
 
     /// Gece yaprağında rozet: kutucuk değil, kâğıda yakın tek satır.
@@ -460,63 +456,85 @@ struct StoryEndingLeaf: View {
             MPIconTile(systemImage: icon, tone: tone, size: 42, filled: false)
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: MP.S.x1) {
-                Text(title).mpText(.section).foregroundStyle(theme.foreground)
-                Text(caption).mpText(.footnote).foregroundStyle(theme.muted)
+                Text(title).mpText(.section).foregroundStyle(MP.ReadTheme.night.foreground)
+                Text(caption).mpText(.footnote).foregroundStyle(MP.ReadTheme.night.muted)
             }
             Spacer(minLength: 0)
         }
         .padding(MPSpacing.md)
-        .background(theme.foreground.opacity(0.06), in: RoundedRectangle(cornerRadius: MPRadius.card))
+        .background(MP.ReadTheme.night.foreground.opacity(0.06), in: RoundedRectangle(cornerRadius: MPRadius.card))
         .accessibilityElement(children: .combine)
     }
 
-    /// Masalın sonunda tek bir gerçek bilgi (30 Ekim 2026). Kutucuk değil, sessiz
-    /// bir satır. Kaynak yalnızca varsa görünür ve tıklanmaz (çocuk alanında dış
-    /// bağlantı yok). Uyku yaprağında yok.
+    // MARK: - Bilgi ve künye
+
+    /// Masalın sonunda tek bir gerçek bilgi (30 Ekim 2026), sessiz bir satır. Kaynak
+    /// yalnızca varsa görünür ve tıklanmaz (çocuk alanında dış bağlantı yok).
     private func factLeaf(_ fact: StoryFact) -> some View {
-        VStack(spacing: MP.S.x2) {
-            Text("Bunu biliyor muydun?")
-                .font(MP.F.labelSM(.semibold))
-                .foregroundStyle(onSky.muted)
-            Text(fact.statement)
-                .mpText(.supporting)
-                .foregroundStyle(onSky.foreground)
-                .multilineTextAlignment(.center)
-                .fixedSize(horizontal: false, vertical: true)
+        let paper = MP.ReadTheme.cream
+        return VStack(spacing: MP.S.x1) {
+            Text("Bunu biliyor muydun?").font(MP.F.labelSM(.semibold)).foregroundStyle(MP.C.introPurple)
+            Text(fact.statement).mpText(.supporting).foregroundStyle(paper.foreground)
             if let source = fact.sourceName {
-                Text("Kaynak: \(source)")
-                    .font(MP.F.caption())
-                    .foregroundStyle(onSky.muted)
-                    .multilineTextAlignment(.center)
+                Text("Kaynak: \(source)").font(MP.F.caption()).foregroundStyle(paper.muted)
             }
         }
-        .opacity(revealed >= earned.count + 2 ? 1 : 0)
+        .multilineTextAlignment(.center)
+        .fixedSize(horizontal: false, vertical: true)
         .accessibilityElement(children: .combine)
         .accessibilityLabel("Bunu biliyor muydun? \(fact.statement)" + (fact.sourceName.map { " Kaynak: \($0)." } ?? ""))
     }
 
     /// Ritüel kapanışı (15 Aralık 2026) ve hemen altında künye: masaldan her
-    /// akşam aynı cümleyle çıkılır. Künye ile aynı küçük yazı.
-    private var closingAndColophon: some View {
-        VStack(spacing: MPSpacing.xs) {
-            if let closing = StoryColophon.ritualClosing(for: story) {
-                Text(closing)
-                    .font(MP.F.labelSM(.semibold))
-                    .foregroundStyle(onSky.muted)
-                    .multilineTextAlignment(.center)
-                    .fixedSize(horizontal: false, vertical: true)
-            }
-            colophon
-        }
-    }
-
-    /// Kitabın son sayfasındaki künye: "MagicPaper Kitaplığı · İrem'in 12. masalı".
-    private var colophon: some View {
+    /// akşam aynı cümleyle çıkılır.
+    private func closingAndColophon(_ paper: MP.ReadTheme) -> some View {
         let ordinal = StoryColophon.ordinal(of: story, among: StoryGenerationManager.shared.stories)
-        return Text(StoryColophon.colophon(childName: story.childName, ordinal: ordinal, language: story.language))
-            .font(MP.F.labelSM(.semibold))
-            .foregroundStyle(onSky.muted)
-            .multilineTextAlignment(.center)
+        return VStack(spacing: MPSpacing.xs) {
+            if let closing = StoryColophon.ritualClosing(for: story) { Text(closing) }
+            Text(StoryColophon.colophon(childName: story.childName, ordinal: ordinal, language: story.language))
+        }
+        .font(MP.F.labelSM(.semibold))
+        .foregroundStyle(paper.muted)
+        .multilineTextAlignment(.center)
+        .fixedSize(horizontal: false, vertical: true)
+    }
+}
+
+/// Karolardaki resimlerin ortası: kitaptan fırlayan oraya uçar.
+private struct EarnedSpots: PreferenceKey {
+    static var defaultValue: [String: Anchor<CGPoint>] { [:] }
+    static func reduce(value: inout [String: Anchor<CGPoint>], nextValue: () -> [String: Anchor<CGPoint>]) {
+        value.merge(nextValue()) { $1 }
+    }
+}
+
+/// Kitaptan çıkıp karosuna uçan kazanılanlar; sahnenin saatiyle.
+private struct EarnedFliers<Art: View>: View {
+    @ObservedObject var player: EndingPlayer
+    let tiles: [StoryEndingLeaf.Earned]
+    let spots: [String: CGPoint]
+    let geometry: EndingGeometry
+    @ViewBuilder let art: (StoryEndingLeaf.Earned) -> Art
+
+    var body: some View {
+        if let start = player.start, !player.settled, case .earned = player.scene {
+            TimelineView(.animation) { timeline in
+                let t = timeline.date.timeIntervalSince(start)
+                ZStack {
+                    ForEach(Array(tiles.enumerated()), id: \.element.id) { i, item in
+                        if let f = EndingMotion.flight(i, at: t), let goal = spots[item.id] {
+                            let book = geometry.point(EndingSpot(x: EndingMotion.earnedBook.x, y: -84), top: geometry.earnedTop)
+                            let path = CGFloat(f.path)
+                            art(item)
+                                .scaleEffect(0.4 + 0.7 * path)
+                                .rotationEffect(.radians((1 - f.path) * -2.4))
+                                .position(x: book.x + (goal.x - book.x) * path,
+                                          y: book.y + (goal.y - book.y) * path - 70 * geometry.unit * CGFloat(f.arc))
+                        }
+                    }
+                }
+            }
+        }
     }
 }
 
@@ -532,27 +550,6 @@ enum StoryEndingCopy {
     static func goodNight(_ name: String, locale: Locale = Locale(identifier: "tr_TR")) -> String {
         let n = name.trimmingCharacters(in: .whitespaces)
         return n.isEmpty ? MPAppLanguage.interfaceText("İyi geceler.", locale: locale) : MPAppLanguage.interfaceFormat("İyi geceler, %@.", locale: locale, n)
-    }
-}
-
-/// Masal sonunda Ragi'nin arkasındaki ışık hüzmeleri (23 Kasım 2026): merkezden
-/// çıkan eşit dilimler. Dönmez; maskeyle kenara doğru söner. Süs.
-struct EndingRays: Shape {
-    var count = 16
-
-    func path(in rect: CGRect) -> Path {
-        let center = CGPoint(x: rect.midX, y: rect.midY)
-        let radius = max(rect.width, rect.height) / 2
-        let step = 2 * Double.pi / Double(count)
-        var p = Path()
-        for i in 0..<count {
-            let start = Double(i) * step
-            p.move(to: center)
-            p.addArc(center: center, radius: radius, startAngle: .radians(start),
-                     endAngle: .radians(start + step * 0.42), clockwise: false)
-            p.closeSubpath()
-        }
-        return p
     }
 }
 

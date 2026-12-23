@@ -24,68 +24,6 @@ enum MPCurve {
     }
 }
 
-/// Rozet mührü: yaylanarak yükselir, kâğıda vurur, bir an donar; sonra renk
-/// yayılır ve Ragi sıçrar. Bir anın bütün değerleri.
-struct SealFrame: Equatable {
-    /// Mührün oturacağı halka, 0...1 (hafif taşar).
-    var ring = 0.0
-    var sealScale = 0.0
-    /// Yükseklik, mührün boyuna oran; yukarı eksi.
-    var sealLift = 0.0
-    var sealX = 1.0, sealY = 1.0
-    /// Vuruşun halkası, 0...1; 0 ve 1'de görünmez.
-    var shock = 0.0
-    /// Vuruşta bütün sahnenin sarsılması.
-    var punch = 1.0
-    /// Rozetin renginin sayfaya yayılması, 0...1.
-    var wipe = 0.0
-    var ragiShown = false
-    var ragiRise = 0.0
-    /// Başlığın harfleri için geçen süre, sn.
-    var titleTime = 0.0
-    var detail = 0.0
-    var button = 0.0
-
-    /// Her şeyin oturduğu son kare. Hareketi Azalt ve dokunup geçme buna gider.
-    static let settled = SealFrame(ring: 1, sealScale: 1, wipe: 1, ragiShown: true, ragiRise: 1,
-                                   titleTime: 100, detail: 1, button: 1)
-}
-
-enum SealMotion {
-    static func frame(at t: Double) -> SealFrame {
-        let b = MP.M.SealBeat.self
-        guard t < b.total else { return .settled }
-        var f = SealFrame()
-        f.ring = MPCurve.jelly(t * MP.M.jellyResponse / b.ringEnd)
-
-        if t < b.hit {
-            let up = MPCurve.easeOut(MPCurve.part(t, from: b.rise, to: b.drop))
-            let down = MPCurve.easeIn(MPCurve.part(t, from: b.drop, to: b.hit))
-            f.sealScale = up * (1.32 - 0.32 * down)
-            f.sealLift = -0.34 * up * (1 - down)
-            // Yükselirken ve düşerken uzar.
-            f.sealY = 1 + 0.1 * up
-            f.sealX = 1 - 0.06 * up
-            return f
-        }
-        // Donma: vuruş karesi `hold` kadar tutulur, sonra ezilme çözülür.
-        let q = max(0, t - b.hit - b.hold)
-        let wobble = exp(-8 * q) * cos(22 * q)
-        f.sealScale = 1
-        f.sealY = 1 - 0.2 * wobble
-        f.sealX = 1 + 0.15 * wobble
-        f.punch = 1 + 0.045 * exp(-9 * q)
-        f.shock = MPCurve.easeOut(MPCurve.part(q, from: 0, to: 0.45))
-        f.wipe = MPCurve.easeInOut(MPCurve.part(q, from: 0, to: b.wipe))
-        f.ragiShown = t >= b.ragi
-        f.ragiRise = MPCurve.jelly(t - b.ragi)
-        f.titleTime = max(0, t - b.title)
-        f.detail = MPCurve.easeOut(MPCurve.part(t, from: b.detail, to: b.detail + 0.3))
-        f.button = MPCurve.easeOut(MPCurve.part(t, from: b.button, to: b.button + 0.3))
-        return f
-    }
-}
-
 /// Başlık harf harf jöle gibi yerine zıplar. Yerleşim baştan kurulur, satır
 /// kaymaz; VoiceOver düz metni okur. iOS 17'de metin bütün olarak belirir.
 struct MPPopText: View {

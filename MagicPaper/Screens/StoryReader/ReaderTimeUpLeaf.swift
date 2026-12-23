@@ -3,7 +3,7 @@ import SwiftUI
 /// Bugünün okuma vakti dolduğunda gelen yaprak.
 ///
 /// Kapanış yaprağının (`StoryEndingLeaf`) kardeşi ve kasıtlı olarak ona
-/// benziyor: aynı kâğıt, aynı sessizlik, aynı tek hareket. Ama iki şeyi
+/// benziyor: aynı tepe, aynı kitap, daha sessiz. Ama iki şeyi
 /// söylemek zorunda ve kapanış yaprağı bunları söylemez — masal **bitmedi**,
 /// ve kalınan yer kayıtlı.
 ///
@@ -11,51 +11,56 @@ import SwiftUI
 /// gibi okunabilir, bu yüzden metin kaybedilen bir şeyden değil yarın devam
 /// edecek bir şeyden bahsediyor. Suçlayan bir dil ("çok okudun") ya da bir
 /// sayaç ("30/30 dk") yok: sayı ebeveynin bilgisi, çocuğun değil.
-/// Pastel görünüm (FAZ 17): uykulu Ragi, ortalanmış metin, tek birincil buton.
+///
+/// 23 Aralık 2026 (Batuhan, tepe dünyası): okunan sayfa kitaba çekilir, araya kumaş
+/// bir ayraç iner, kitap üstüne kapanır; ayracın ucu dışarıda kalır. Kutlama yok:
+/// tek ses sayfanınki, titreşim yok.
 struct ReaderTimeUpLeaf: View {
 
     let theme: MP.ReadTheme
+    let cast: EndingCast
+    /// Okunan sayfa; kapakta ya da ithafta dolduysa yok.
+    var page: StoryPageView?
+    var readerSafeTop: CGFloat = 0
     let onClose: () -> Void
 
+    @StateObject private var player = EndingPlayer(.timeUp)
+    @Environment(\.locale) private var interfaceLocale
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.ragiHoldsStill) private var holdsStill
+
     var body: some View {
-        ZStack {
-            ReaderPaper(theme: theme)
-
-            VStack(spacing: MPSpacing.xl) {
-                Spacer(minLength: 0)
-
-                // Kapanış yaprağında Ragi el sallar; burada uykulu. Masal
-                // bitmedi, gün bitti.
-                MascotImage(mascot: .sleepy, width: 150)
-                    .accessibilityHidden(true)
-
-                VStack(spacing: MPSpacing.sm) {
-                    Text("Bugünlük bu kadar")
-                        .mpText(.cover)
-                        .foregroundStyle(theme.foreground)
-                        .multilineTextAlignment(.center)
-                        .accessibilityAddTraits(.isHeader)
-                    Text("Masal kaldığı yerde bekliyor. Yarın devam ederiz.")
-                        .mpText(.body)
-                        .foregroundStyle(theme.muted)
-                        .multilineTextAlignment(.center)
-                }
-                .fixedSize(horizontal: false, vertical: true)
-
-                Spacer(minLength: 0)
-
-                MPButton(title: "Tamam", fullWidth: true, action: onClose)
+        EndingShow(player: player, cast: cast, page: page, theme: theme, readerSafeTop: readerSafeTop) { geometry, safe in
+            EndingPanel(top: geometry.highTop, safe: safe) {
+                EndingTitle(text: MPAppLanguage.interfaceText("Bugünlük bu kadar", locale: interfaceLocale),
+                            shown: player.step >= 1)
+                Text("Masal kaldığı yerde bekliyor. Yarın devam ederiz.")
+                    .mpText(.body)
+                    .foregroundStyle(MP.ReadTheme.cream.muted)
+                    .multilineTextAlignment(.center)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .opacity(player.step >= 2 ? 1 : 0)
+            } action: {
+                MPButton(title: "Tamam", size: .hero, fullWidth: true, action: onClose)
+                    .opacity(player.step >= 3 ? 1 : 0)
+                    .disabled(player.step < 3)
             }
-            .frame(maxWidth: 560)
-            .frame(maxWidth: .infinity)
-            .padding(.horizontal, StoryPageView.gutter)
-            .padding(.vertical, MPSpacing.xxxl)
         }
         // Arkadaki sayfa hâlâ ekranda duruyor; dokunuşun oraya geçmemesi
         // gerekiyor, yoksa kapanmış bir okuma sayfa çevirmeye devam eder.
         .contentShape(Rectangle())
-        .onTapGesture { }
+        .onTapGesture { player.skip() }
         .accessibilityElement(children: .contain)
         .accessibilityLabel("Bugünün okuma vakti doldu")
+        .task { play() }
+        .onDisappear { player.stop() }
+    }
+
+    private func play() {
+        let beat = MP.M.EndingTimeUpBeat.self
+        player.play(.timeUp, rolls: false, animated: !reduceMotion && !holdsStill, cues: [
+            .init(at: beat.pull) { [player] in player.pull = Date(); MPSound.play(.page) },
+            .init(at: beat.title, step: 1), .init(at: beat.detail, step: 2), .init(at: beat.button, step: 3)
+        ])
     }
 }

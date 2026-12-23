@@ -36,6 +36,8 @@ struct StoryPageView: View {
     @Environment(\.dynamicTypeSize) private var typeSize
     @Environment(\.verticalSizeClass) private var verticalClass
     @Environment(\.horizontalSizeClass) private var sizeClass
+    /// Masal sonunda sayfa kitaba çekilirken kelimeler tek tek uçar.
+    @Environment(\.marksPageWords) private var marksWords
     @State private var unavailableImageRef: String?
 
     private var illustrationKey: String? {
@@ -115,6 +117,7 @@ struct StoryPageView: View {
     private func illustration(in geo: GeometryProxy) -> some View {
         if let scene = page.scene {
             StorySceneView(scene: scene)
+                .pagePiece(.scene(scene), bleeds: true)
                 .frame(height: sceneHeight(in: geo))
                 .frame(maxWidth: .infinity)
         } else {
@@ -234,6 +237,7 @@ struct StoryPageView: View {
         if let scene = page.scene {
             StorySceneView(scene: scene)
                 .aspectRatio(StorySceneView.aspectRatio, contentMode: .fill)
+                .pagePiece(.scene(scene), bleeds: true)
         } else if let file = page.imageRef {
             PageIllustration(fileName: file, label: page.imageLabel, theme: theme,
                              onUnavailable: { unavailableImageRef = illustrationKey })
@@ -360,7 +364,7 @@ struct StoryPageView: View {
     private func rhythmText(_ block: ReaderRhythmBlock, size: CGFloat) -> some View {
         let dialogue = layout == .paragraphs && ReaderText.isDialogue(page.paragraphs[block.sourceParagraph])
         let factor = layout == .breath ? max(spacing.factor, MP.ReadSpacing.rahat.factor) : spacing.factor
-        return Text(ReaderWords.attributed(block.text, words: page.words, size: size,
+        return readerText(ReaderWords.attributed(block.text, words: page.words, size: size,
                                           ink: theme.body, highlight: wordHighlight,
                                           childName: childName, readAlong: rhythmMark(block), openWordID: openWord.selected?.id))
             .lineSpacing(size * factor)
@@ -374,6 +378,11 @@ struct StoryPageView: View {
                         .accessibilityHidden(true)
                 }
             }
+    }
+
+    private func readerText(_ text: AttributedString) -> Text {
+        if marksWords, #available(iOS 18.0, *) { return PulledWord.marked(text) }
+        return Text(text)
     }
 
     private func rhythmMark(_ block: ReaderRhythmBlock) -> ReaderWords.ReadAlong? {
@@ -403,7 +412,7 @@ struct StoryPageView: View {
     private var paragraphs: some View {
         let mark = readAlongMark
         ForEach(Array(page.paragraphs.enumerated()), id: \.offset) { i, paragraph in
-            Text(ReaderWords.attributed(paragraph, words: page.words, size: readSize.points,
+            readerText(ReaderWords.attributed(paragraph, words: page.words, size: readSize.points,
                                         ink: theme.body, highlight: wordHighlight,
                                         childName: childName,
                                         readAlong: readAlong(for: i, mark: mark, in: paragraph),
@@ -439,7 +448,7 @@ struct StoryPageView: View {
                 ForEach(Array(lines.enumerated()), id: \.offset) { l, line in
                     // Sesli okumada okunan kelime fosforlu kalemle; satırın gerisi olduğu gibi.
                     let mark = word.flatMap { $0.paragraph == p && $0.line == l ? $0 : nil }
-                    Text(ReaderWords.attributed(line, words: page.words, size: size,
+                    readerText(ReaderWords.attributed(line, words: page.words, size: size,
                                                 ink: theme.body, highlight: wordHighlight,
                                                 childName: childName,
                                                 readAlong: mark.map { .init(start: $0.start, end: $0.end,
@@ -483,7 +492,7 @@ struct StoryPageView: View {
 
     @ViewBuilder
     private var folioLine: some View {
-        if let folio {
+        if folio != nil {
             VStack {
                 Spacer(minLength: 0)
                 // Kitaptaki gibi yalnızca sayfa numarası, ortada ve sessiz.
@@ -528,7 +537,8 @@ private struct PageIllustration: View {
     var body: some View {
         GeometryReader { geo in
             Group {
-                if let image {
+                // Bellekteki çizim ilk karede hazır: sayfa el değiştirirken yanıp sönmez.
+                if let image = image ?? remembered(width: geo.size.width * displayScale) {
                     Image(uiImage: image)
                         .resizable()
                         .aspectRatio(contentMode: bleeds ? .fill : .fit)
@@ -536,6 +546,7 @@ private struct PageIllustration: View {
                         // Çerçevesiz ve köşesiz: çizim kâğıdın bir parçası,
                         // listedeki bir küçük resim gibi kutulanmaz (§12).
                         .clipped()
+                        .pagePiece(.image(image), bleeds: bleeds)
                 } else {
                     Color.clear
                 }
@@ -560,12 +571,17 @@ private struct PageIllustration: View {
         .accessibilityLabel(label ?? "")
         .accessibilityHidden(label == nil)
     }
+
+    private func remembered(width: CGFloat) -> UIImage? {
+        if let art, art.isBundledSpot { return ReaderImageLoader.shared.remembered(art: art, targetPixelWidth: width) }
+        return fileName.isEmpty ? nil : ReaderImageLoader.shared.remembered(named: fileName, targetPixelWidth: width)
+    }
 }
 
 
 /// Kenardan kenara çizimin alt kenarı: kâğıt, çizimin üstüne hafif bir yayla
 /// biner. Çizim kutu gibi düz bir çizgiyle bitmez, sayfaya karışır.
-private struct PaperLip: View {
+struct PaperLip: View {
     let theme: MP.ReadTheme
 
     var body: some View {

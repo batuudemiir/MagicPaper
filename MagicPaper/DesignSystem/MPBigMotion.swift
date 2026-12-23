@@ -1,73 +1,8 @@
 import SwiftUI
 
 /// Hareket setinin büyük anları (3. aşama, `docs/HAREKET_SETI.md`): zamandan
-/// değere saf fonksiyonlar (`MotionSetTests`). Süreler `MP.M`'de; sahne
-/// `MPMomentStage`, okuyucu ve albüm kendi ekranlarında çizer.
-
-// MARK: - Büyük anların ortak vuruşu
-
-struct BigFrame: Equatable {
-    /// Büyük parça, vuruştan sonra jöleyle oturur.
-    var hero = 1.0
-    var punch = 1.0
-    var shock = 1.0
-    var titleTime = 100.0
-    var ragi = 1.0
-    var detail = 1.0
-    var button = 1.0
-}
-
-enum BigMotion {
-    static func frame(at t: Double) -> BigFrame {
-        let b = MP.M.BigBeat.self
-        guard t < b.total else { return BigFrame() }
-        let q = t - b.hit
-        return BigFrame(hero: q < 0 ? 0 : 0.5 + 0.5 * MPCurve.jelly(q),
-                        punch: q < 0 ? 1 : 1 + 0.045 * exp(-9 * q),
-                        shock: MPCurve.easeOut(MPCurve.part(q, from: 0, to: 0.5)),
-                        titleTime: max(0, t - b.title),
-                        ragi: MPCurve.jelly(t - b.ragi),
-                        detail: MPCurve.easeOut(MPCurve.part(t, from: b.detail, to: b.detail + 0.3)),
-                        button: MPCurve.easeOut(MPCurve.part(t, from: b.button, to: b.button + 0.3)))
-    }
-
-    /// Halkada dönüp ortada birleşen parçalar: beş kitap ya da katın yıldızları.
-    /// Konum halkanın yarıçapına oran.
-    static func gather(_ index: Int, of count: Int, at t: Double) -> (x: Double, y: Double, angle: Double, scale: Double) {
-        let b = MP.M.BigBeat.self
-        let shown = MPCurve.jelly(t - Double(index) * b.stagger)
-        let pull = MPCurve.easeIn(MPCurve.part(t, from: b.pull, to: b.hit))
-        let slot: Double = Double(index) / Double(max(count, 1))
-        let turn: Double = (slot + pull - 0.25) * 2 * Double.pi
-        let reach = 1 - pull
-        return (cos(turn) * reach, sin(turn) * reach, 0.5 * sin(2 * .pi * pull),
-                t < b.hit ? shown * (1 - 0.45 * pull) : 0)
-    }
-
-    /// Kat yıldızlarını birleştiren çizginin çizilen payı.
-    static func line(at t: Double) -> Double {
-        let b = MP.M.BigBeat.self
-        return MPCurve.easeInOut(MPCurve.part(t, from: b.lineStart, to: b.pull))
-    }
-
-    /// 49'un 50'ye yuvarlanışı, 0...1; vuruşta tam oturur.
-    static func roll(at t: Double) -> Double {
-        let b = MP.M.BigBeat.self
-        return MPCurve.easeIn(MPCurve.part(t, from: b.pull, to: b.hit))
-    }
-
-    /// Geçitteki kitap: sırayla gelir, vuruştan sonra bir dalgada zıplar.
-    static func parade(_ index: Int, at t: Double) -> MPPose {
-        let b = MP.M.BigBeat.self
-        guard t < b.total else { return .rest }
-        let start = Double(index) * b.stagger
-        if t < b.hit {
-            let up = MPCurve.jelly(t - start)
-            return MPPose(scaleX: up, scaleY: up)
-        }
-        return MPMoment.hop(at: t - b.hit - start)
-    }
-}
+/// değere saf fonksiyonlar (`MotionSetTests`). Süreler `MP.M`'de; okuyucu
+/// ve albüm kendi ekranlarında çizer. Masal sonunun büyük anları `EndingMotion`'da.
 
 // MARK: - Yapışan çıkartma
 
