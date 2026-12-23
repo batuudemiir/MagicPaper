@@ -290,7 +290,16 @@ struct OnboardingView: View {
                 VStack(spacing: MP.S.x1) {
                     if storyFirst && !replay {
                         // Dönen ebeveyn adı yeniden yazmaz: çocuklar hesaptan gelir.
-                        MPButton(title: OnboardingCopy.haveAccount, kind: .ghost, action: signInFirst)
+                        // Sarı tepede mor yazı soluk kalıyor, mürekkep okunuyor.
+                        Button(action: signInFirst) {
+                            Text(LocalizedStringKey(OnboardingCopy.haveAccount))
+                                .mpText(.cardTitle)
+                                .foregroundStyle(MP.C.introInk)
+                                .multilineTextAlignment(.center)
+                                .frame(minHeight: 44)
+                                .contentShape(Rectangle())
+                        }
+                        .buttonStyle(MPPressStyle())
                     }
                     Text(LocalizedStringKey(OnboardingCopy.trust))
                         .mpText(.footnote)

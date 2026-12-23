@@ -97,17 +97,27 @@ private struct CandleCake: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var burning = 0
 
+    private static let cakeWidth: CGFloat = 100
+    private static let candleWidth: CGFloat = 12
+
     private var moving: Bool { animated && !reduceMotion }
+
+    /// Mumlar pastanın üstünde kalır: sayı arttıkça sıklaşır.
+    private var candleSpacing: CGFloat {
+        guard candles > 1 else { return 0 }
+        let room = Self.cakeWidth - MP.S.x2 - Self.candleWidth * CGFloat(candles)
+        return min(MP.S.x1, room / CGFloat(candles - 1))
+    }
 
     var body: some View {
         VStack(spacing: 0) {
-            HStack(alignment: .bottom, spacing: MP.S.x1) {
+            HStack(alignment: .bottom, spacing: candleSpacing) {
                 ForEach(0..<candles, id: \.self) { index in
                     let on = lit && (index < burning || !moving)
                     VStack(spacing: 1) {
                         IntroSparkle()
                             .fill(lit ? MP.C.introPaper : MP.C.introYellow)
-                            .frame(width: 12, height: 12)
+                            .frame(width: Self.candleWidth, height: Self.candleWidth)
                             .scaleEffect(on ? 1 : 0, anchor: .bottom)
                         Capsule().fill(MP.C.World.candle).frame(width: 4, height: 14)
                     }
@@ -115,7 +125,7 @@ private struct CandleCake: View {
             }
             RoundedRectangle(cornerRadius: MP.R.xs, style: .continuous)
                 .fill(MP.C.World.lilac)
-                .frame(width: 100, height: 16)
+                .frame(width: Self.cakeWidth, height: 16)
                 .overlay(alignment: .top) {
                     Capsule().fill(MP.C.World.stem).frame(height: 6)
                 }
