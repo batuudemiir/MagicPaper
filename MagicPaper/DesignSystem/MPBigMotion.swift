@@ -4,44 +4,6 @@ import SwiftUI
 /// değere saf fonksiyonlar (`MotionSetTests`). Süreler `MP.M`'de; sahne
 /// `MPMomentStage`, okuyucu ve albüm kendi ekranlarında çizer.
 
-// MARK: - Masal hazır
-
-struct ReadyFrame: Equatable {
-    /// Kapalı kitap: titrer, içine çekilir.
-    var closed = 0.0
-    var closedScale = 1.0
-    var shake = 0.0
-    /// Işığın kitaba toplanması, 0 (uzakta) ... 1 (içinde).
-    var gather = 1.0
-    /// Kâğıt parlaması, 0...1.
-    var flash = 1.0
-    var cover = 1.0
-}
-
-enum ReadyMotion {
-    static func frame(at t: Double) -> ReadyFrame {
-        let b = MP.M.ReadyBeat.self
-        guard t < b.total else { return ReadyFrame() }
-        var f = ReadyFrame()
-        if t < b.burst {
-            // Üç titreme, her biri öncekinden güçlü; sonra kitap içine çekilir.
-            let u = MPCurve.part(t, from: 0, to: b.shrink)
-            let pull = MPCurve.easeIn(MPCurve.part(t, from: b.shrink, to: b.burst))
-            f.closed = MPCurve.easeOut(MPCurve.part(t, from: 0, to: 0.2))
-            f.closedScale = (0.62 + 0.12 * u) * (1 - 0.35 * pull)
-            let tremble: Double = sin(6 * Double.pi * u)
-            f.shake = 0.12 * u * tremble * (1 - pull)
-            f.gather = MPCurve.easeIn(MPCurve.part(t, from: 0.1, to: b.burst))
-            f.flash = 0
-            f.cover = 0
-            return f
-        }
-        f.flash = MPCurve.easeOut(MPCurve.part(t, from: b.burst, to: b.burst + 0.5))
-        f.cover = 0.45 + 0.55 * MPCurve.jelly(t - b.burst)
-        return f
-    }
-}
-
 // MARK: - Büyük anların ortak vuruşu
 
 struct BigFrame: Equatable {

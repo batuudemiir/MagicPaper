@@ -80,6 +80,14 @@ enum LittleCreationCopy {
         return MPVoiceLine(key: key, text: "\(friendName) ile ne yapalım?")
     }
 
+    // MARK: - 3 · Konu
+
+    /// Konu sorusu (Ragi). Stüdyo kaydı henüz yok; bu yüzden `allLines`'ta
+    /// değil ve yalnızca hoparlöre dokununca okunur.
+    static func topicQuestion(_ mode: StoryMode) -> MPVoiceLine {
+        MPVoiceLine(key: keyPrefix + "konu_" + modeKey(mode), text: StoryCreationSteps.topicQuestion(for: mode))
+    }
+
     // MARK: - Arşivdeki başlangıç sesleri
 
     /// Son ekranın başlığı ve sesi: kim geliyor ve ne yapıyoruz (Ragi). Soru değil.

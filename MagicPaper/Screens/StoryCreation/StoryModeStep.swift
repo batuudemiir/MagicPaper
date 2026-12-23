@@ -117,6 +117,15 @@ extension StoryMode {
         }
     }
 
+    /// Modun resmi: ana sayfa kartı ve masal oluştururken kitabın kapağı.
+    var sceneAsset: String {
+        switch self {
+        case .bedtime:   return "Scenes/mode-bedtime"
+        case .learning:  return "Scenes/mode-learning"
+        case .adventure: return "Scenes/mode-adventure"
+        }
+    }
+
     var accent: Color {
         switch self {
         case .learning:  return MP.C.brand

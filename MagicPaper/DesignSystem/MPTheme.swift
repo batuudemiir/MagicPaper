@@ -123,6 +123,15 @@ enum MP {
         static let tasLila       = Color(hex: 0xD9CFE8)
         static let tasLilaKoyu   = Color(hex: 0xC3BACF)
 
+        // Masal oluşturma dünyası (karar: 23 Aralık 2026, Batuhan): seçilen masal
+        // türünün göğü ve yazılırkenki tepesi. Yalnızca `C.Creation` okur.
+        static let gokFiliz     = Color(hex: 0xA9D8AE)
+        static let gokYazMacera = Color(hex: 0xCF5F36)
+        static let tepeYazMacera = Color(hex: 0x96401F)
+        static let filizSap     = Color(hex: 0x5FA35C)
+        static let filizYaprak  = Color(hex: 0x6CB868)
+        static let cadirIc      = Color(hex: 0x6B3D25)
+
         // Mürekkep — tüm metin
         static let murekkep900 = Color(hex: 0x2E1E3E)
         /// Ragi'nin göz bandı ve kirpiği (karakter sayfası).
@@ -378,6 +387,36 @@ enum MP {
             static let cloud       = Palette.kagit0.opacity(0.36)
             static let shine       = Palette.kagit0.opacity(0.25)
             static let ground      = Palette.murekkep900.opacity(0.14)
+        }
+
+        /// Masal oluşturma adımları ve Masal yazılıyor (karar: 23 Aralık 2026,
+        /// Batuhan). Gündüz göğünde yazı mürekkep, yazılırken ve gece beyaz.
+        enum Creation {
+            static let learningSky   = Palette.gokFiliz
+            static let adventureSky  = Palette.gokSimit
+            static let learningWriting      = Palette.yesim500
+            static let learningWritingHill  = Palette.yesim600
+            static let adventureWriting     = Palette.gokYazMacera
+            static let adventureWritingHill = Palette.tepeYazMacera
+            static let adventureReady       = Palette.gokYildiz
+            /// Sürpriz paketi: gövde, kapak, kurdele ve içi.
+            static let box       = Palette.mantarPembe
+            static let boxLid    = Palette.gul300
+            static let boxRibbon = Palette.hardal300
+            static let boxBow    = Palette.hardal500
+            static let boxInside = Palette.mor900
+            /// Seçime cevap: filiz ve çadır.
+            static let sproutStem = Palette.filizSap
+            static let sproutLeaf = Palette.filizYaprak
+            static let tent       = Palette.mantarSap
+            static let tentStripe = Palette.mantarTuruncu
+            static let tentInside = Palette.cadirIc
+            static let tentPole   = Palette.govde
+            /// Tepeden kopan harfler ve açık sayfanın satırları.
+            static let letters  = [Palette.kagit0, Palette.hardal200, Palette.gokBogurtlen]
+            static let pageLine = Palette.tasLila
+            static let halo     = Palette.kagit0.opacity(0.08)
+            static let ray      = Palette.kagit0.opacity(0.32)
         }
         /// Markanın kalemi kâğıt zeminde yazarken logodaki "Paper"ın rengi
         /// (`MPWordmarkTone.onPaper`): sarı beyazda kaybolur, koyu hardal okunur.
@@ -830,7 +869,7 @@ enum MP {
         }
 
         /// Tepe dünyasının yayları (karar: 23 Aralık 2026, Batuhan). Yalnızca
-        /// `DesignSystem/World` ve ilk açılış; Reduce Motion'da `base` çapraz geçiş.
+        /// `DesignSystem/World`, ilk açılış ve masal oluşturma; Reduce Motion'da `base` çapraz geçiş.
         enum Hill {
             /// Tepe tekerlek gibi döner: ağır başlar, hafif taşar, oturur.
             static let roll   = Animation.spring(response: 0.78, dampingFraction: 0.72)
@@ -892,13 +931,6 @@ enum MP {
         }
 
         // Büyük anlar (`MPBigMotion`, 3. aşama), saniye.
-
-        /// Masal hazır: kapalı kitap titrer, içine çekilir, kâğıt patlar.
-        enum ReadyBeat {
-            static let shrink: Double = 1.15
-            static let burst: Double = 1.38
-            static let total: Double = 2.6
-        }
 
         /// Ellinci masal, beş kitap tek cilt, yıldız katı: en çok 3,5 sn.
         enum BigBeat {

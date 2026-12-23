@@ -341,7 +341,7 @@ struct HomeModeArtTile: View {
     var body: some View {
         Button(action: enter) {
             VStack(spacing: MPSpacing.sm) {
-                Image(asset).resizable().aspectRatio(contentMode: .fit)
+                Image(mode.sceneAsset).resizable().aspectRatio(contentMode: .fit)
                     .scaleEffect(entering && !reduceMotion ? 1.22 : 1, anchor: .bottom)
                     .overlay {
                         RadialGradient(colors: [MP.C.introStar.opacity(0.55), MP.C.introStar.opacity(0)],
@@ -374,12 +374,4 @@ struct HomeModeArtTile: View {
     }
 
     private static let artHeight: CGFloat = 80
-
-    private var asset: String {
-        switch mode {
-        case .bedtime: return "Scenes/mode-bedtime"
-        case .learning: return "Scenes/mode-learning"
-        case .adventure: return "Scenes/mode-adventure"
-        }
-    }
 }

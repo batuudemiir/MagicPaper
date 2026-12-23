@@ -18,6 +18,7 @@ struct ContentView: View {
     @ObservedObject private var surfaceRouter = MPSurfaceRouter.shared
     @Environment(\.scenePhase) private var scenePhase
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.accessibilityVoiceOverEnabled) private var voiceOver
     /// Masal yaz dairesinden masal yazma ekranına yakınlaşma.
     @Namespace private var createZoom
     /// Kitaplıktaki kapaktan okuyucuya yakınlaşma (Faz 13).
@@ -25,6 +26,11 @@ struct ContentView: View {
     /// Masal yazma ekranı Masal yaz dairesinden mi açıldı. Başka yerden
     /// (ana sayfa kartları) açılınca daireden büyümez.
     @State private var createFromBar = false
+    /// "Masal yaz" dairesinin sıçrayışı: nereden başladığı ve oynadığı an.
+    @State private var createFrame = CGRect.zero
+    @State private var isLeaping = false
+    /// Yazma ekranı sıçrayıştan doğdu: açılışta mor perde solar.
+    @State private var createdByLeap = false
     /// 09 + 10: ilk profil oluştuktan sonra bir kez.
     @State private var firstRun: FirstRunName?
     /// İlk masal hazırsa, kapak kapandıktan sonra okunur.
@@ -177,6 +183,7 @@ struct ContentView: View {
                 app.creationPreset = nil
                 app.creationFamilyID = nil
                 createFromBar = false
+                createdByLeap = false
                 app.creationZoomID = nil
                 if app.router.tab == .gunluk, storyManager.stories.count > storyCountWhenCreationOpened {
                     app.router.kidPaths[app.router.tab] = []
@@ -185,6 +192,7 @@ struct ContentView: View {
                 app.runAfterReader()
             }) {
                 StoryCreationFlow(preset: app.creationPreset, family: app.creationFamilyID).environmentObject(app).environmentObject(settings)
+                    .overlay { if createdByLeap { CreateLeapCurtain() } }
                     .mpZoomDestination(app.creationZoomID ?? KidTabBar.createZoomID, in: creationZoom)
             }
             .sheet(item: $app.actionsStory, onDismiss: {
@@ -287,6 +295,10 @@ struct ContentView: View {
                 ProfileAvatarPicker(profile: profile) { app.avatarPickerProfileID = nil }
                     .zIndex(2)
             }
+
+            if isLeaping {
+                CreateLeapView(from: createFrame, onDone: openAfterLeap).zIndex(3)
+            }
         }
         .onChange(of: app.router.isParentMode) { _, isParent in
             if isParent { app.avatarPickerProfileID = nil }
@@ -329,13 +341,37 @@ struct ContentView: View {
         .mpFloatingBar {
             KidTabBar(
                 selection: Binding(get: { app.router.tab.kidTab }, set: selectKidTab),
-                onCreate: {
-                    createFromBar = true
-                    app.startStoryCreation()
-                },
+                onCreate: createFromTabBar,
                 zoom: createZoom,
-                showsCreateLabel: !hasOpenedStoryCreation
+                showsCreateLabel: !hasOpenedStoryCreation,
+                onCreateFrame: { createFrame = $0 },
+                hidesCreate: isLeaping
             )
+        }
+    }
+
+    /// "Masal yaz": daire sıçrar, düştüğü yerden dünyanın göğü olur (karar: 23
+    /// Aralık 2026, Batuhan). Hareketi Azalt'ta ve VoiceOver'da olağan açılış.
+    private func createFromTabBar() {
+        guard !isLeaping else { return }
+        guard !reduceMotion, !voiceOver, createFrame != .zero, app.opensStoryCreation else {
+            createFromBar = true
+            app.startStoryCreation()
+            return
+        }
+        MPHaptics.selection()
+        isLeaping = true
+    }
+
+    /// Ekran bütünüyle mor: yazma ekranı kayarak değil, yerinde açılır.
+    private func openAfterLeap() {
+        createdByLeap = true
+        var still = Transaction()
+        still.disablesAnimations = true
+        withTransaction(still) { app.startStoryCreation() }
+        Task { @MainActor in
+            try? await Task.sleep(for: .seconds(0.5))
+            isLeaping = false
         }
     }
 

@@ -235,14 +235,6 @@ final class MotionSetTests: XCTestCase {
         XCTAssertLessThan(MP.M.CoverOpenBeat.day, MP.M.CoverOpenBeat.evening)
     }
 
-    func testReadyBookHidesTheCoverUntilTheBurst() {
-        let b = MP.M.ReadyBeat.self
-        XCTAssertEqual(ReadyMotion.frame(at: b.burst - 0.01).cover, 0)
-        XCTAssertGreaterThan(ReadyMotion.frame(at: b.burst + 0.01).cover, 0)
-        XCTAssertEqual(ReadyMotion.frame(at: b.burst + 0.01).closed, 0)
-        XCTAssertEqual(ReadyMotion.frame(at: b.total), ReadyFrame())
-    }
-
     func testBigMomentPiecesMeetInTheMiddleAtTheHit() {
         let b = MP.M.BigBeat.self
         for i in 0..<5 {

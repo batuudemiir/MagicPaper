@@ -37,6 +37,10 @@ struct KidTabBar: View {
     /// Masal yazma ekranının yakınlaşma kaynağı; `nil` ise olağan geçiş.
     var zoom: Namespace.ID? = nil
     var showsCreateLabel = false
+    /// Dairenin ekrandaki yeri: "Masal yaz" sıçrayışı oradan başlar.
+    var onCreateFrame: (CGRect) -> Void = { _ in }
+    /// Daire sıçrarken çubuktaki yeri boş kalır.
+    var hidesCreate = false
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     /// Uygulama içi dil seçimi (`MPAppLanguage`): sistem dilinden bağımsız.
@@ -77,7 +81,7 @@ struct KidTabBar: View {
     private var createSize: CGFloat { barHeight - MP.E.width }
     /// Sekmelerin yerleri: tek yastık seçili olanınkine oturur.
     @Namespace private var pad
-    private static let createSymbol = "wand.and.sparkles"
+    static let createSymbol = "wand.and.sparkles"
 
     private struct Item {
         let tab: KidTab
@@ -200,6 +204,8 @@ struct KidTabBar: View {
                 .onGeometryChange(for: CGRect.self) { $0.frame(in: .named(Self.space)) } action: {
                     frames[.create] = $0
                 }
+                .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { onCreateFrame($0) }
+                .opacity(hidesCreate ? 0 : 1)
         }
         .buttonStyle(MPPressStyle(.highlight))
         .mpZoomSource(Self.createZoomID, in: reduceMotion ? nil : zoom)

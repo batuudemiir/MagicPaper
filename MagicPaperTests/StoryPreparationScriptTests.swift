@@ -75,23 +75,27 @@ final class StoryPreparationScriptTests: XCTestCase {
         XCTAssertEqual(line(.writing, facts()), "Sayfalar yazılıyor · 8 sayfa")
     }
 
-    // MARK: - Defter
+    // MARK: - Sürpriz
 
-    func testEachStepLeavesItsNote() {
-        typealias S = StoryPreparationScript
-        XCTAssertEqual(S.note(for: .ageFit, facts: facts())?.text, "Yaşına uygun kelimeler")
-        XCTAssertEqual(S.note(for: .modeTouch, facts: facts(mode: .bedtime))?.text, "Yumuşak bir son")
-        XCTAssertEqual(S.note(for: .modeTouch, facts: facts(mode: .learning, hasNewWord: true))?.text, "Yeni bir kelime")
-        XCTAssertEqual(S.note(for: .modeTouch, facts: facts(mode: .learning))?.text, "Bir keşif")
-        XCTAssertEqual(S.note(for: .modeTouch, facts: facts(mode: .adventure))?.text, "Bir macera yolu")
-        XCTAssertNil(S.note(for: .modeTouch, facts: facts(mode: nil)))
-        XCTAssertEqual(S.note(for: .reread, facts: facts())?.text, "Ragi okudu")
-        XCTAssertNil(S.note(for: .cast, facts: facts()))
+    func testASurpriseFriendIsNamedOnlyWhenTheStoryIsReady() {
+        var f = facts(family: "Mia")
+        f.hidesCompanion = true
+        XCTAssertEqual(line(.cast, f), "Masalda Ela ve Mia var.")
+        XCTAssertFalse(StoryPreparationScript.steps(for: f).contains { $0.line.contains("Tarçın") })
+        XCTAssertEqual(StoryPreparationScript.readyTitle(f), "Tarçın geldi!")
+        XCTAssertEqual(StoryPreparationScript.readyTitle(facts()), "Masal hazır!")
+        XCTAssertEqual(StoryPreparationScript.readyTitle(nil), "Masal hazır!")
     }
 
-    func testTheNotebookHasTheChildsNameAndShelfNumber() {
-        XCTAssertEqual(StoryPreparationScript.notebookTitle(facts(name: "Ömer")), "Ömer'in masal defteri")
-        XCTAssertEqual(StoryPreparationScript.shelfNumber(facts(ordinal: 12)), "No. 12")
+    func testTheWorkLineKeepsTheLastRealWork() {
+        let steps = StoryPreparationScript.steps(for: facts(ordinal: 7))
+        func work(_ beat: StoryPreparationScript.Beat) -> String? {
+            StoryPreparationScript.workLine(in: steps, at: steps.firstIndex { $0.beat == beat } ?? 0)
+        }
+        XCTAssertNil(work(.cast))
+        XCTAssertEqual(work(.modeTouch), "Uyku için yumuşak bir son yazılıyor.")
+        XCTAssertEqual(work(.reread), "Sayfalar yazılıyor · 8 sayfa")
+        XCTAssertNil(StoryPreparationScript.workLine(in: [], at: 0))
     }
 
     // MARK: - Süre

@@ -384,6 +384,12 @@ final class MPAppState: ObservableObject {
         }
     }
 
+    /// "Masal yaz"a dokununca yazma ekranı gerçekten açılacak mı: sıçrayış
+    /// yalnızca o zaman oynar, kilit penceresinin ya da notun önüne geçmez.
+    var opensStoryCreation: Bool {
+        AccountService.shared.canWriteFamily && isUnlocked(.unlimitedTextStories)
+    }
+
     func openPaywall() {
         pendingUnlock = nil
         showPaywall = true

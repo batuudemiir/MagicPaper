@@ -1,3 +1,15 @@
+### 2026-12-23 · claude/project-thread-rff1yz · Masal oluşturma tepe dünyasında
+
+- Batuhan altı ekranlık prototipi onayladı ("onaylıyorum, kodlamaya başla"). Prototip: https://claude.ai/artifact/QcAsZV6KVA1DbJpGKoaGcU.
+- "Masal yaz" dairesi sıçrar ve ekrana yayılır. "Kim gelsin?", "ne yapalım?" ve konu artık tek ekranda: tepe döner, seçilen arkadaş kalır, tür kitabın kapağı, konu çıkartması olur.
+- Arkadaş seçimi iki dokunuş oldu: önce yüz (ya da kaydırma), sonra "Kestane gelsin". Tanıtım cümlesi arkadaş öne gelince okunur.
+- Sürpriz bir paket; kimin geldiği masal hazır olunca yazılır ("Tarçın geldi!"). Yazılırken adı geçmez.
+- Masal yazılıyor ve Masal hazır yeniden yazıldı: arkadaş kitaba atlar, harfler toplanır, kitap açılır, sayfa büyüyüp ilk sayfa olur. Metin ve süreler `StoryPreparationScript`'te aynı; çipler, defter kâğıdı, kapak görüntüsü ve Ragi bu ekrandan kalktı. Kitap hazır olduktan sonraki süre 4,3 sn (gece 4,4).
+- Silinen kod: `LittleFriendSteps.swift`, `PreparationParts.swift`, `ReadyMotion`, `ReadyBeat`.
+- Bilerek değişmedi: beş arkadaşın yazamadığı yaşların ve ebeveyn alanının seçim adımları, ana sayfadan türle açılış, masal motoru, yetki kuralları.
+- Eksik: konu sorusunun stüdyo kaydı yok, yalnızca hoparlöre dokununca okunur.
+- Test: `CreationMotionTests` (23, Linux'ta geçti), `StoryPreparationScriptTests`'e sürpriz ve iş satırı eklendi, kaldırılan defter notlarının testleri çıkarıldı. Xcode derlemesi ve simülatör bu kayıt yazılırken yapılmadı.
+
 ### 2026-12-23 · claude/project-thread-thrgkq · Hareket seti, 3. ve 4. aşama
 
 - Batuhan 44 hareketin 40'ını onayladı. "Kitaplar rafa dizilir" koddan çıkarıldı; "Kalem yazar", "İyi geceler" ve "Sayfalar parmağın altında kabarır" yazılmadı. Liste: `docs/HAREKET_SETI.md`.

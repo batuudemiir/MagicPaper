@@ -10,7 +10,6 @@ import StoryEngine
 struct TopicStep: View {
     let mode: StoryMode
     let topics: [StoryTopicChoice]
-    var showsRagi = false
     /// Abonelikle açılan konular (E7): soluk, kilit simgeli, dokunulmaz.
     var lockedTopicIDs: Set<String> = []
     /// `nil`: "Fark etmez".
@@ -34,7 +33,6 @@ struct TopicStep: View {
     var body: some View {
         ScrollView(showsIndicators: false) {
             VStack(alignment: .leading, spacing: MPSpacing.xxl) {
-                if showsRagi { MascotImage(mascot: .pencil, width: MPSize.minTouchHero).accessibilityHidden(true) }
                 CreationTitle(title: StoryCreationSteps.topicQuestion(for: mode),
                               subtitle: "Seçtiğin konu masalda karşına çıkacak.")
 

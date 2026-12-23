@@ -1,441 +1,558 @@
 import SwiftUI
+import StoryEngine
 
-/// 21 · Masal yazılıyor (`Uretim`) ve bitmiş durumu (`state-Uretim-bitti`).
+/// 21 · Masal yazılıyor ve masal hazır, tepe dünyasında (karar: 23 Aralık 2026,
+/// Batuhan; `docs/HAREKET_SETI.md`).
 ///
 /// Çevrimdışı motor masalı milisaniyede kurar. Ekran bu işi saklamaz, özenle
-/// gösterir: kimlerin masala girdiği, yaşa ve moda göre ne yapıldığı, masalın
-/// gerçek ilk cümlesi, Ragi'nin son okuması. Sıra, metin ve süre
-/// `StoryPreparationScript`'ten; bu görünüm yalnızca oynatır.
+/// gösterir. Kitap ortaya gelir; masal gerçekten kurulunca masaldaki arkadaş
+/// içine atlar, tepeden kopan harfler sayfalara toplanır, alttaki satır yapılan
+/// işi söyler (`StoryPreparationScript`). Sonra kitap titrer, sıçrar, tepeye
+/// çarpar ve açılır; arkadaş içinden fırlar, açık sayfa büyür ve masalın ilk
+/// sayfası olur (`StoryReadyMotion`).
 ///
-/// Yeni yüz (16 Aralık 2026, Batuhan): ilk açılışın dili. Masalın moduna göre
-/// doygun tek renk zemin (`PreparationPalette`), dev başlık, beyaz çıkartmalar
-/// her adımda eğik yaylanarak gelir, büyük Ragi sağ alttan taşar ve adımda
-/// zıplar. Atlama yok (Batuhan: "o saniyeyi bekleyecek, en sonunda kitap hazır
-/// olacak"). Ekranda dokunulacak hiçbir şey yok (17 Aralık 2026, Batuhan: X,
-/// "Masalı oku" ve "Sonra oku" kalktı): ritüel bitince kapak gelir, kısa
-/// görünür ve masal kendiliğinden açılır. VoiceOver açıkken kapak biraz daha
-/// uzun kalır. Reduce Motion açıkken adımlar aynı sırayla, hareket yerine
-/// çapraz geçişle gelir.
-///
-/// Markanın kalemi (18 Aralık 2026, Batuhan): açılış perdesinde "MagicPaper"
-/// yazan kalem bu ekranda da yazar (`MPPenWriting`). Başlık kalemle yazılır,
-/// kâğıttaki bekleyen satırları kalem çizer, ilk cümleyi kalem yazar, kapak
-/// gelince altına "MagicPaper" imzası yazılır.
+/// Dokunulacak hiçbir şey yok (17 Aralık 2026, Batuhan): masal kendiliğinden
+/// açılır. Uyku masalında her şey yavaş ve sessizdir; harflerin yerine yıldız
+/// gelir, kâğıt saçılmaz. Hareketi Azalt'ta kareler durur, aralarında solma var.
+/// Ragi bu sahnede yok: beşliyle aynı kareye girmez.
 struct StoryPreparationView: View {
 
     let childName: String
     let modeTitle: String?
-    /// Kurulan masal; `nil` iken defter açık bekler.
+    /// Kurulan masal; `nil` iken arkadaş tepede bekler.
     let story: Story?
-    /// Masal kurulunca akışın topladığı gerçekler; `nil` iken defter bekler.
+    /// Masal kurulunca akışın topladığı gerçekler.
     var facts: PreparationFacts? = nil
-    /// Kapak göründükten sonra kendiliğinden çağrılır: masal açılır.
+    /// Açık sayfa ekranı doldurunca kendiliğinden çağrılır: masal açılır.
     let onRead: () -> Void
     /// 10 · İlk masal: "Elif'in ilk masalı yazılıyor".
     var title: String = "Masal yazılıyor"
+    /// Seçilen yol arkadaşı; masal kurulana kadar tepede o bekler.
+    var companionID: String? = nil
+    /// Masal oluşturma dünyasından gelindiyse sahnenin son hâli.
+    var opening: CreationOpening? = nil
 
+    private enum Act { case arriving, writing, ready }
+
+    @State private var act: Act = .arriving
     @State private var index = 0
-    /// Kitap patlayıp kapağını gösterdi mi. Uyku masalında ve Hareketi
-    /// Azalt'ta kapak doğrudan gelir.
-    @State private var revealed = false
+    @State private var hillTop: CGFloat?
+    @State private var hillSteps = 3.0
+    @State private var start = Date()
+    @State private var storyAt: Date?
+    @State private var readyAt: Date?
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.accessibilityVoiceOverEnabled) private var voiceOver
+    @Environment(\.ragiHoldsStill) private var holdsStill
     @Environment(\.dynamicTypeSize) private var typeSize
+    @ObservedObject private var settings = MPSettingsStore.shared
+
+    // MARK: - Masalın gerçekleri
+
+    /// Sürpriz'de kimin geldiği masal hazır olana kadar yazılmaz.
+    private var shownFacts: PreparationFacts? {
+        guard var facts else { return nil }
+        facts.hidesCompanion = opening?.isSurprise == true
+        return facts
+    }
 
     private var steps: [StoryPreparationScript.Step] {
-        facts.map(StoryPreparationScript.steps(for:)) ?? []
+        shownFacts.map(StoryPreparationScript.steps(for:)) ?? []
     }
 
-    private var step: StoryPreparationScript.Step? {
-        steps.indices.contains(index) ? steps[index] : nil
+    private var beat: StoryPreparationScript.Beat {
+        steps.indices.contains(index) ? steps[index].beat : .openBook
     }
 
-    private var beat: StoryPreparationScript.Beat { step?.beat ?? .openBook }
+    /// Masal var ve sıra bitti. Gerçekleri olmayan bir masal (olmaması gerekir) beklemez.
+    private var isDone: Bool { story != nil && (facts == nil || beat == .bind) }
 
-    private var palette: PreparationPalette { .of(facts) }
+    private var mode: StoryMode? { facts?.mode ?? opening?.mode }
 
-    /// Masal var ve kapağa gelindi. Gerçekleri olmayan bir masal (olmaması
-    /// gerekir) beklemeden kapağa geçer.
-    private var isDone: Bool {
-        guard story != nil else { return false }
-        return facts == nil || beat == .bind
+    private var isNight: Bool {
+        mode == .bedtime || (facts?.isBedtime ?? MPBedtime.isBedtime(settings: settings))
     }
 
-    /// Masal gelmeden önceki satır: yalnızca çocuğun adını bilir.
-    private var waitingLine: String {
-        "Ragi, \(SeriesCopy.genitive(childName)) masal defterini açıyor."
+    /// Masal kurulunca kitaba giren: masalda gerçekten olan arkadaş.
+    private var storyActor: WorldActor? {
+        if case .medal = opening?.actor { return opening?.actor }
+        return WorldFriend(companionID: story?.origin?.companionID).map(WorldActor.friend)
     }
 
-    /// Uyku masalı sakin biter: titreme ve patlama yok.
-    private var isCalm: Bool {
-        guard let facts, !reduceMotion else { return true }
-        return facts.isBedtime || facts.mode == .bedtime
+    private var writingActor: WorldActor? {
+        if opening?.isSurprise == true { return .surprise }
+        if story != nil { return storyActor }
+        return opening?.actor ?? WorldFriend(companionID: companionID).map(WorldActor.friend)
     }
 
-    private var isReady: Bool { isDone && (isCalm || revealed) }
+    // MARK: - Renk ve yer
 
-    private var headline: String {
-        isReady ? (steps.last?.line ?? "Masal hazır.") : title
+    private var sky: Color {
+        switch act {
+        case .arriving:
+            return opening?.mode?.worldSky ?? writingActor?.color ?? MP.C.introPurple
+        case .writing:
+            if isNight { return MP.C.introNight }
+            switch mode {
+            case .learning: return MP.C.Creation.learningWriting
+            case .adventure: return MP.C.Creation.adventureWriting
+            default: return MP.C.introPurple
+            }
+        case .ready:
+            if isNight { return MP.C.introNight }
+            switch mode {
+            case .learning: return MP.C.Creation.learningSky
+            case .adventure: return MP.C.Creation.adventureReady
+            default: return MP.C.World.lilac
+            }
+        }
     }
 
-    private var statusLine: String {
-        isReady ? "Kitaplığında da yerini aldı." : (step?.line ?? waitingLine)
+    private var hill: Color {
+        guard act != .arriving else { return MP.C.World.hillPaper }
+        if isNight { return MP.C.World.hillNight }
+        guard act == .writing else { return MP.C.World.hillPaper }
+        switch mode {
+        case .learning: return MP.C.Creation.learningWritingHill
+        case .adventure: return MP.C.Creation.adventureWritingHill
+        default: return MP.C.World.hillNight
+        }
     }
 
-    private func reached(_ b: StoryPreparationScript.Beat) -> Bool {
-        guard facts != nil else { return false }
-        let order: [StoryPreparationScript.Beat] = [.openBook, .cast, .ageFit, .modeTouch, .writing, .reread, .bind]
-        return (order.firstIndex(of: beat) ?? 0) >= (order.firstIndex(of: b) ?? 0)
-    }
+    private var isLarge: Bool { typeSize.isAccessibilitySize }
+    /// Sahnenin devraldığı tepe: kendi akışımızda konu adımınınki, ilk açılışta soruların tepesi.
+    private var firstTop: CGFloat { opening == nil ? 0.622 : CreationStage.topic.hillTop(large: isLarge) }
+    private var writingTop: CGFloat { isLarge ? 0.6 : 0.777 }
+    private var readyTop: CGFloat { isLarge ? 0.56 : 0.674 }
+
+    private var moves: Bool { !reduceMotion && !holdsStill }
 
     var body: some View {
         GeometryReader { geo in
-            let compact = typeSize.isAccessibilitySize || geo.size.height < 720
-            ZStack(alignment: .bottomTrailing) {
-                palette.background.ignoresSafeArea()
-
-                PreparationSparkles(palette: palette, reduceMotion: reduceMotion)
-                    .ignoresSafeArea()
-
-                ragi(width: min(geo.size.width * (compact ? 0.32 : 0.4), 190))
-
-                VStack(spacing: 0) {
-                    topBar
-                    ScrollView {
-                        content(compact: compact, width: geo.size.width)
-                            .padding(.horizontal, MP.S.screenGutter)
-                            .padding(.top, compact ? MP.S.x3 : MP.S.x6)
-                            .padding(.bottom, MP.S.x10)
-                    }
-                    .scrollBounceBehavior(.basedOnSize)
-                }
+            let safe = geo.safeAreaInsets
+            let size = CGSize(width: geo.size.width, height: geo.size.height + safe.top + safe.bottom)
+            ZStack(alignment: .topLeading) {
+                SpreadingSky(color: sky, origin: UnitPoint(x: 0.5, y: act == .ready ? 0.66 : 0.5))
+                StoryStage(
+                    top: (hillTop ?? firstTop) * size.height, turn: hillSteps * HillGeometry.step,
+                    size: size, firstTop: firstTop * size.height, float: writingTop * 0.743 * size.height,
+                    writingActor: writingActor, storyActor: storyActor,
+                    mode: mode, sticker: opening?.sticker, label: SeriesCopy.genitive(childName),
+                    fromCreation: opening != nil, night: isNight, hill: hill,
+                    page: settings.readingTheme(chosen: settings.readTheme).background,
+                    start: start, storyAt: storyAt, readyAt: readyAt, hold: pageHold, moves: moves)
+                if act == .ready { readyWords(size: size, safe: safe) } else { writingWords(size: size, safe: safe) }
             }
+            .frame(width: size.width, height: size.height, alignment: .topLeading)
+            .offset(y: -safe.top)
         }
-        .animation(MP.M.gated(MP.M.slow), value: palette)
-        .animation(MP.M.gated(MP.M.base), value: index)
-        .animation(MP.M.gated(MP.M.base), value: isDone)
-        .animation(MP.M.gated(MP.M.base), value: revealed)
         .onAppear {
+            start = Date()
             AccessibilityNotification.Announcement(title).post()
+            withAnimation(moves ? MP.M.Hill.roll : MP.M.base) {
+                act = .writing
+                hillTop = writingTop
+                hillSteps = 4
+            }
+            if !isNight { MPSound.play(.lamp) }
         }
         .task(id: facts) { await play() }
-        .task(id: isDone) {
-            guard isDone else { return }
-            if !isCalm {
-                try? await Task.sleep(for: .seconds(MP.M.ReadyBeat.burst))
-                if Task.isCancelled { return }
-            }
-            revealed = true
-            MPHaptics.success()
-            MPSound.play(.ready)
-            AccessibilityNotification.Announcement("Masal hazır.").post()
-            // VoiceOver "Masal hazır" ve kapağı okuyabilsin diye biraz daha uzun.
-            let hold = StoryPreparationScript.coverHold + (voiceOver ? 2 : 0)
-            try? await Task.sleep(for: .seconds(hold))
-            if !Task.isCancelled { onRead() }
-        }
+        .task(id: isDone) { if isDone { await finish() } }
     }
 
-    // MARK: - Üst çubuk
+    // MARK: - Sözler
 
-    /// Adım çizgileri: her adımda bir çizgi dolar. Dokunulacak bir şey yok.
-    private var topBar: some View {
-        HStack(spacing: MP.S.x3) {
-            HStack(spacing: MP.S.x2) {
-                let count = max(steps.count - 1, 1)
-                ForEach(0..<count, id: \.self) { i in
-                    Capsule()
-                        .fill(palette.ink.opacity(0.28))
-                        .overlay(alignment: .leading) {
-                            Capsule()
-                                .fill(palette.ink)
-                                .scaleEffect(x: isDone || (facts != nil && i <= index) ? 1 : 0.001, anchor: .leading)
-                        }
-                        .frame(height: MP.S.x1 + 1)
-                        .animation(MP.M.gated(MP.M.slow), value: index)
-                }
+    private func writingWords(size: CGSize, safe: EdgeInsets) -> some View {
+        VStack(spacing: MP.S.x4) {
+            JellyProgressBar(progress: progress, tint: MP.C.introStar, track: MP.C.World.shine)
+                .padding(.horizontal, MP.S.x4)
+                .accessibilityHidden(true)
+            // Başlığı markanın kalemi yazar (18 Aralık 2026, Batuhan).
+            MPPenWrittenText(
+                text: Text(LocalizedStringKey(title))
+                    .font(title.count > 18 ? MP.F.displayXL() : MP.F.introDisplay(true))
+                    .foregroundColor(MP.C.introPaper),
+                duration: 0.8, delay: 0.5, tipSize: MP.S.x5)
+                .multilineTextAlignment(.center)
+                .minimumScaleFactor(0.7)
+                .dynamicTypeSize(...DynamicTypeSize.accessibility1)
+                .accessibilityAddTraits(.isHeader)
+            Spacer(minLength: 0)
+            VStack(spacing: MP.S.x1) {
+                line(facts == nil ? nil : steps.first { $0.beat == .cast }?.line, shown: index > 0)
+                line(StoryPreparationScript.workLine(in: steps, at: index), shown: true)
             }
-            .frame(minHeight: MP.S.tapMin)
-            .accessibilityHidden(true)
+            .frame(minHeight: MP.S.x10, alignment: .top)
         }
         .padding(.horizontal, MP.S.screenGutter)
-        .padding(.top, MP.S.x2)
+        .padding(.top, safe.top + MP.S.x3)
+        .padding(.bottom, safe.bottom + MP.S.x5)
+        .frame(width: size.width, height: size.height)
+        .animation(MP.M.gated(MP.M.base), value: index)
+        .transition(.opacity)
     }
 
-    // MARK: - İçerik
-
-    private func content(compact: Bool, width: CGFloat) -> some View {
-        VStack(alignment: .leading, spacing: compact ? MP.S.x5 : MP.S.x7) {
-            VStack(alignment: .leading, spacing: MP.S.x3) {
-                // Başlığı markanın kalemi yazar: açılış perdesindeki kalem
-                // (18 Aralık 2026, Batuhan). Satır değişince yeniden yazar.
-                MPPenWrittenText(
-                    text: Text(LocalizedStringKey(headline))
-                        .font(MP.F.introDisplay(compact))
-                        .tracking(MP.tightTracking(54) * 2)
-                        .foregroundColor(palette.ink),
-                    duration: Self.headlineWriting,
-                    tip: palette.pen,
-                    tipSize: compact ? MP.S.x5 : MP.S.x6
-                )
-                .dynamicTypeSize(...DynamicTypeSize.accessibility1)
+    @ViewBuilder private func line(_ text: String?, shown: Bool) -> some View {
+        if let text, shown {
+            Text(LocalizedStringKey(text))
+                .font(MP.F.bodyLG(.bold))
+                .dynamicTypeSize(...DynamicTypeSize.accessibility2)
+                .foregroundStyle(MP.C.introPaper)
+                .multilineTextAlignment(.center)
                 .fixedSize(horizontal: false, vertical: true)
-                .accessibilityAddTraits(.isHeader)
-                .id(headline)
-                .transition(.asymmetric(insertion: .identity, removal: .opacity))
+                .id(text)
+                .transition(.opacity)
+                .accessibilityAddTraits(.updatesFrequently)
+        }
+    }
 
-                Text(LocalizedStringKey(statusLine))
-                    .font(MP.F.bodyLG(.semibold))
-                    .dynamicTypeSize(...DynamicTypeSize.accessibility2)
-                    .foregroundStyle(palette.ink.opacity(0.86))
+    private var progress: Double {
+        guard steps.count > 1 else { return 0 }
+        return Double(index + 1) / Double(steps.count - 1)
+    }
+
+    private func readyWords(size: CGSize, safe: EdgeInsets) -> some View {
+        let ink = isNight ? MP.C.introPaper : MP.C.introInk
+        return VStack(spacing: MP.S.x1) {
+            WorldTitle(text: StoryPreparationScript.readyTitle(shownFacts), color: ink, style: .cover,
+                       delay: moves ? MP.M.StoryReadyBeat.title : 0)
+            if let bound = steps.last?.line {
+                Text(LocalizedStringKey(bound))
+                    .mpText(.body)
+                    .foregroundStyle(ink)
+                    .multilineTextAlignment(.center)
                     .fixedSize(horizontal: false, vertical: true)
-                    .id(statusLine)
-                    .preparationRise(reduceMotion: reduceMotion)
-                    .accessibilityAddTraits(.updatesFrequently)
-            }
-            .frame(maxWidth: .infinity, alignment: .leading)
-
-            if isDone, let story {
-                cover(story, width: width)
-                    .transition(.opacity)
-            } else {
-                workbench
-                    .transition(.opacity)
+                    .dynamicTypeSize(...DynamicTypeSize.accessibility2)
             }
         }
-    }
-
-    /// Yazılırken: masala girenler ve yapılan işler çip çip, altında ilk
-    /// cümlenin yazıldığı kâğıt, köşesinde Ragi'nin okuma mührü.
-    private var workbench: some View {
-        VStack(alignment: .leading, spacing: MP.S.x6) {
-            if let facts {
-                MPFlowLayout(spacing: MP.S.x3) {
-                    ForEach(Array(chips(facts).enumerated()), id: \.offset) { i, chip in
-                        PreparationChip(symbol: chip.symbol, text: chip.text, tint: palette.accent)
-                            .preparationPop(chip.shown, tilt: Self.tilts[i % Self.tilts.count],
-                                            delay: Double(i) * 0.08, reduceMotion: reduceMotion)
-                    }
-                }
-                .accessibilityHidden(true)
-            }
-
-            PreparationPaper(
-                facts: facts,
-                isWriting: reached(.writing),
-                inkDuration: min(MP.M.inkDuration, (step?.hold ?? MP.M.inkDuration) * 0.85)
-            )
-            .rotationEffect(.degrees(-1.5))
-            .overlay(alignment: .bottomTrailing) {
-                if let facts, let seal = StoryPreparationScript.note(for: .reread, facts: facts) {
-                    PreparationChip(symbol: seal.icon, text: seal.text, tint: MP.C.calmEdge)
-                        .preparationPop(reached(.reread), tilt: 6, reduceMotion: reduceMotion)
-                        .offset(x: MP.S.x2, y: MP.S.x6)
-                        .accessibilityHidden(true)
-                }
-            }
-        }
-    }
-
-    private static let tilts: [Double] = [-4, 3, -2, 5, -3]
-    /// Başlığın kalemle yazılma süresi (sn).
-    private static let headlineWriting: Double = 0.8
-
-    private struct Chip {
-        let symbol: String
-        let text: String
-        let shown: Bool
-    }
-
-    /// Kadro (çocuk, arkadaş, Masal ailem), sonra yaşın ve modun notu. Henüz
-    /// gelmeyen çip yerini tutar, görünmez: sahne kaymaz.
-    private func chips(_ facts: PreparationFacts) -> [Chip] {
-        let turkish = Locale(identifier: "tr_TR")
-        var chips: [Chip] = []
-        for (i, name) in StoryPreparationScript.castNames(facts).enumerated() {
-            let symbol = i == 0 ? "star.fill" : (facts.companion != nil && i == 1 ? "pawprint.fill" : "heart.fill")
-            // Etiket kendi başına durur: "tilki Tarçın" değil "Tilki Tarçın".
-            let label = name.prefix(1).uppercased(with: turkish) + name.dropFirst()
-            chips.append(Chip(symbol: symbol, text: label, shown: reached(.cast)))
-        }
-        for b in [StoryPreparationScript.Beat.ageFit, .modeTouch] where steps.contains(where: { $0.beat == b }) {
-            if let note = StoryPreparationScript.note(for: b, facts: facts) {
-                chips.append(Chip(symbol: note.icon, text: note.text, shown: reached(b)))
-            }
-        }
-        return chips
-    }
-
-    /// Masal hazır: kapak beyaz çerçevede, hafif eğik yaylanarak gelir.
-    private func cover(_ story: Story, width: CGFloat) -> some View {
-        let coverWidth = min(width * 0.62, 250)
-        return StoryCover(story: story, childName: childName)
-            .frame(width: coverWidth, height: coverWidth * 1.5)
-            .clipShape(RoundedRectangle(cornerRadius: MP.R.card, style: .continuous))
-            .padding(MP.S.x2)
-            .background(MP.C.introPaper, in: RoundedRectangle(cornerRadius: MP.R.card + MP.S.x2, style: .continuous))
-            .mpShadow(MP.Sh.lifted)
-            .modifier(CoverArrival(tilt: -3, calm: isCalm, reduceMotion: reduceMotion,
-                                   shell: palette.accent, light: palette.sparkle))
-            .frame(maxWidth: .infinity)
-            .accessibilityElement(children: .ignore)
-            .accessibilityLabel("Masalın kapağı: \(story.title)")
-            .overlay(alignment: .bottom) {
-                // Yayınevinin imzası: kapak gelince altına kalemle "MagicPaper"
-                // yazılır, yıldız konar. Açılış perdesinin aynı kalemi.
-                if isReady {
-                    PreparationImprint(tone: palette.wordmark, width: min(coverWidth * 0.62, 160))
-                        .alignmentGuide(.bottom) { $0[.top] - MP.S.x5 }
-                }
-            }
-            .padding(.bottom, MP.S.x10)
-    }
-
-    // MARK: - Ragi
-
-    /// Tek Ragi, sağ alttan taşar: yazarken kalemiyle, okurken kitabıyla,
-    /// hazır olunca kollar havada. Poz değişince kısa bir zıplamayla iner.
-    private func ragi(width: CGFloat) -> some View {
-        let pose: Mascot = isReady ? .cheer : (beat == .reread ? .reading : .pencil)
-        return MascotImage(mascot: pose, width: width)
-            .id(pose)
-            .transition(.opacity)
-            .keyframeAnimator(initialValue: CGFloat.zero, trigger: pose) { content, hop in
-                content.offset(y: -hop)
-            } keyframes: { _ in
-                KeyframeTrack {
-                    LinearKeyframe(0, duration: 0.15)
-                    SpringKeyframe(reduceMotion ? 0 : width * 0.1, duration: 0.18, spring: .snappy)
-                    SpringKeyframe(0, duration: 0.4, spring: .bouncy)
-                }
-            }
-            .offset(x: width * 0.18, y: -MP.S.x6)
-            .allowsHitTesting(false)
-            .accessibilityHidden(true)
+        .padding(.horizontal, MP.S.screenGutter)
+        .padding(.top, readyTop * size.height + MP.S.x8)
+        .frame(width: size.width, height: size.height, alignment: .top)
+        .opacity(pageCovers ? 0 : 1)
+        .animation(MP.M.gated(MP.M.base), value: pageCovers)
+        .transition(.opacity)
     }
 
     // MARK: - Oynatma
 
+    /// VoiceOver "Masal hazır"ı okuyabilsin diye sayfa biraz geç büyür (sn).
+    private var pageHold: Double { voiceOver ? 2 : 0 }
+    @State private var pageCovers = false
+
     /// Adımlar sırayla, her biri kendi süresince. Atlanmaz.
     private func play() async {
         guard facts != nil else { return }
+        // Kitap yerine gelmeden arkadaş atlamaz.
+        let leap = max(Date(), start.addingTimeInterval(MP.M.WritingBeat.book))
+        storyAt = leap
         let steps = self.steps
         for i in steps.indices {
-            if Task.isCancelled { break }
+            if Task.isCancelled { return }
             index = i
             let hold = steps[i].hold
             if hold > 0 { try? await Task.sleep(for: .seconds(hold)) }
         }
-        if !Task.isCancelled { index = max(steps.count - 1, 0) }
+    }
+
+    /// Masal hazır: kitap açılır, sayfa büyür, masal başlar.
+    private func finish() async {
+        readyAt = Date()
+        withAnimation(moves ? MP.M.Hill.roll : MP.M.base) {
+            act = .ready
+            hillTop = readyTop
+        }
+        let total = StoryReadyMotion.seconds(calm: isNight)
+        let hit = moves ? MP.M.StoryReadyBeat.hit : 0
+        do {
+            try await Task.sleep(for: .seconds(hit))
+            if !isNight {
+                MPHaptics.success()
+                MPSound.play(.ready)
+            }
+            AccessibilityNotification.Announcement(StoryPreparationScript.readyTitle(shownFacts)).post()
+            try await Task.sleep(for: .seconds(MP.M.StoryReadyBeat.page + pageHold - hit))
+            pageCovers = moves
+            try await Task.sleep(for: .seconds(total - MP.M.StoryReadyBeat.page))
+        } catch { return }
+        onRead()
     }
 }
 
-/// Kapağın altındaki "MagicPaper" imzası: kapak yerine oturunca bir kez yazılır.
-/// Hareketi Azalt'ta yalnızca belirir.
-private struct PreparationImprint: View {
-    let tone: MPWordmarkTone
-    let width: CGFloat
+/// Sahnenin zamana bağlı parçaları: tepe, kitap, arkadaş, harfler, açılan
+/// sayfa. Değerler saf fonksiyonlardan (`WritingMotion`, `StoryReadyMotion`);
+/// burada yalnızca yerlerine çizilirler.
+private struct StoryStage: View, Animatable {
+    var top: CGFloat
+    var turn: Double
+    let size: CGSize
+    /// Sahnenin devraldığı tepe ve kitabın havada durduğu yükseklik.
+    let firstTop: CGFloat
+    let float: CGFloat
+    let writingActor: WorldActor?
+    let storyActor: WorldActor?
+    let mode: StoryMode?
+    let sticker: String?
+    let label: String
+    /// Kitap ve arkadaş zaten sahnedeydi.
+    let fromCreation: Bool
+    let night: Bool
+    let hill: Color
+    /// Okuyucunun kâğıdı.
+    let page: Color
+    let start: Date
+    let storyAt: Date?
+    let readyAt: Date?
+    let hold: Double
+    let moves: Bool
 
-    /// Kapak yaylanırken bekler, sonra yazar (sn); toplam kapak süresinin içinde.
-    private static let delay: Double = 0.3
-    private static let writing: Double = 0.65
+    var animatableData: AnimatablePair<CGFloat, Double> {
+        get { AnimatablePair(top, turn) }
+        set { top = newValue.first; turn = newValue.second }
+    }
 
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    @State private var written: CGFloat = 0
-    @State private var dotted = false
+    private var geometry: HillGeometry { HillGeometry(size: size) }
+    /// Prototipin birimi: 282 genişlik.
+    private var unit: CGFloat { size.width / 282 }
+    private var smallBook: CGFloat { min(size.width * 0.234, size.height * 0.11) }
+    private var bigBook: CGFloat { min(size.width * 0.475, size.height * 0.22) }
+    private var middle: CGFloat { size.width / 2 }
+
+    /// Harfler kitap yerine oturunca kopmaya başlar.
+    private static let lettersFrom = 1.2
+
+    private struct Moment {
+        /// Ekranın saati, sn.
+        var t = 0.0
+        var book = 1.0
+        var leap = WritingLeap()
+        var letters: [WritingLetter] = []
+        var ready = StoryReadyFrame()
+        var isReady = false
+    }
+
+    private func moment(_ now: Date) -> Moment {
+        var m = Moment()
+        guard moves else {
+            m.t = 60
+            m.leap = WritingMotion.leap(at: storyAt == nil ? nil : 60, calm: night)
+            m.isReady = readyAt != nil
+            if m.isReady { m.ready = StoryReadyMotion.frame(at: MP.M.StoryReadyBeat.page, calm: night); m.ready.paper = false }
+            return m
+        }
+        m.t = max(0, now.timeIntervalSince(start))
+        m.book = WritingMotion.book(at: m.t)
+        m.leap = WritingMotion.leap(at: storyAt.map { now.timeIntervalSince($0) }, calm: night)
+        m.letters = WritingMotion.letters(at: m.t - Self.lettersFrom, calm: night,
+                                          until: readyAt.map { $0.timeIntervalSince(start) - Self.lettersFrom })
+        if let readyAt {
+            let q = now.timeIntervalSince(readyAt), page = MP.M.StoryReadyBeat.page
+            m.isReady = true
+            m.ready = StoryReadyMotion.frame(at: q < page ? q : max(page, q - hold), calm: night)
+        }
+        return m
+    }
 
     var body: some View {
-        MPHandwrittenWordmark(progress: written, dotted: dotted, reduceMotion: reduceMotion, tone: tone)
-            .frame(width: width, height: width * WordmarkPaths.aspect)
-            .accessibilityHidden(true)
-            .task {
-                if reduceMotion {
-                    withAnimation(MP.M.base) { written = 1; dotted = true }
-                    return
-                }
-                do {
-                    try await Task.sleep(for: .seconds(Self.delay))
-                    withAnimation(MP.M.pen(Self.writing)) { written = 1 }
-                    try await Task.sleep(for: .seconds(Self.writing - 0.08))
-                    dotted = true
-                } catch { return }
+        TimelineView(.animation(paused: !moves)) { timeline in
+            scene(moment(timeline.date))
+        }
+        .allowsHitTesting(false)
+        .accessibilityHidden(true)
+    }
+
+    private func scene(_ m: Moment) -> some View {
+        ZStack(alignment: .topLeading) {
+            if night { moon(m) }
+            if m.isReady, !night { rays(m) }
+            HillWorld(top: top, turn: turn + max(0, m.t - 0.7) * (night ? 0.05 : 0.1) * (moves ? 1 : 0),
+                      sky: .clear, hill: hill, night: night || readyAt == nil, lively: moves)
+            if !m.isReady { halo(m) }
+            letters(m)
+            if m.isReady, let storyActor, m.ready.friend > 0 { sprung(storyActor, m) }
+            book(m)
+            if m.leap.outside, let writingActor { waiting(writingActor, m) }
+            if m.ready.paper {
+                PaperBurst(kind: PaperKind(mode: mode)).position(x: middle, y: top - size.height * 0.12)
             }
+            if m.ready.page > 0 { growingPage(CGFloat(m.ready.page)) }
+        }
+        .frame(width: size.width, height: size.height, alignment: .topLeading)
+    }
+
+    // MARK: - Gök
+
+    private func moon(_ m: Moment) -> some View {
+        let u = fromCreation ? CGFloat(m.book) : 1
+        let from = CGPoint(x: size.width * 0.518, y: geometry.rimY(x: size.width * 0.518, top: firstTop) - size.height * 0.136)
+        return WorldMoon(size: size.height * (0.128 - 0.03 * u))
+            .position(x: from.x + (size.width * 0.86 - from.x) * u, y: from.y + (size.height * 0.29 - from.y) * u)
+    }
+
+    private func rays(_ m: Moment) -> some View {
+        WorldRays()
+            .fill(MP.C.Creation.ray)
+            .frame(width: size.width * 2.3, height: size.width * 2.3)
+            .rotationEffect(.radians(m.t * 0.22))
+            .scaleEffect(max(0.001, m.ready.friend))
+            .position(x: middle, y: top - size.height * 0.15)
+    }
+
+    /// Yazan kitabın arkasındaki ışık halkaları.
+    private func halo(_ m: Moment) -> some View {
+        let shown = m.leap.outside ? 0 : max(0, m.leap.inCover)
+        return ZStack {
+            Circle().fill(MP.C.Creation.halo).frame(width: 244 * unit, height: 244 * unit)
+            Circle().fill(MP.C.Creation.halo).frame(width: 192 * unit, height: 192 * unit)
+        }
+        .scaleEffect(max(0.001, shown * (1 + 0.02 * sin(m.t * 3))))
+        .position(x: middle, y: float - bigBook * 0.66)
+    }
+
+    private func letters(_ m: Moment) -> some View {
+        Canvas { context, _ in
+            for letter in m.letters {
+                let i = letter.index, life = letter.life
+                let seed = abs(sin(Double(i + 3) * 12.9898) * 43758.5453)
+                let x0 = size.width * CGFloat(0.106 + 0.787 * (seed - seed.rounded(.down)))
+                let ground = geometry.rimY(x: x0, top: top)
+                let e = CGFloat(MPCurve.easeInOut(MPCurve.part(life, from: 0.3, to: 1)))
+                let arc = 4 * e * (1 - e), side: CGFloat = i.isMultiple(of: 2) ? -1 : 1
+                let rise = 20 * unit * CGFloat(MPCurve.easeOut(min(1, life / 0.25)))
+                var c = context
+                c.translateBy(x: x0 + (middle - x0) * e + side * 46 * unit * arc,
+                              y: (ground - rise) + (float - bigBook * 0.7 - ground + rise) * e - 30 * unit * arc)
+                let grown = CGFloat(life < 0.3 ? MPCurve.jelly(life * 0.95) : 1) * (1 - 0.65 * e)
+                c.scaleBy(x: max(0.01, grown), y: max(0.01, grown))
+                if night || i % 4 == 3 {
+                    let r = 9 * unit
+                    c.rotate(by: .radians(life * (night ? 1 : 5)))
+                    c.fill(IntroSparkle().path(in: CGRect(x: -r, y: -r, width: 2 * r, height: 2 * r)),
+                           with: .color(i.isMultiple(of: 2) ? MP.C.introPaper : MP.C.introStar))
+                } else {
+                    c.rotate(by: .radians(Double(e) * 4 * Double(side)))
+                    let glyph = Self.alphabet[(i * 11) % Self.alphabet.count]
+                    c.draw(Text(verbatim: String(glyph)).font(MP.F.displayHeavy(28 * unit))
+                        .foregroundColor(MP.C.Creation.letters[i % MP.C.Creation.letters.count]), at: .zero)
+                }
+            }
+        }
+    }
+
+    private static let alphabet = Array("abcçdefgğhıiklmnoöprsştuüvyz")
+
+    // MARK: - Kitap
+
+    @ViewBuilder private func book(_ m: Moment) -> some View {
+        let u = CGFloat(m.book), f = m.ready
+        let from = fromCreation
+            ? CGPoint(x: size.width * 0.752, y: geometry.rimY(x: size.width * 0.752, top: firstTop) + MP.S.x1)
+            : CGPoint(x: middle, y: 0)
+        let bob = moves && !m.isReady ? 3 * unit * CGFloat(sin(m.t * (night ? 1.2 : 2))) * u : 0
+        let x = from.x + (middle - from.x) * u
+        let written = from.y + (float - from.y) * u - 60 * unit * 4 * u * (1 - u) + bob
+        let y = written + (top + MP.S.x1 - written) * CGFloat(f.drop) - 90 * unit * CGFloat(f.air)
+        // Arkadaşı olmayan masalda (beşlinin dışındaki masallar) kitap kapalı kalır.
+        let open = storyActor == nil ? 0 : CGFloat(f.open)
+        let width = smallBook + (bigBook - smallBook) * u
+
+        if open > 0 {
+            OpenBookArt(color: (storyActor ?? .surprise).color)
+                .frame(width: 236 * unit, height: 70 * unit)
+                .scaleEffect(x: open, y: 1, anchor: .bottom)
+                .position(x: middle, y: top - 22 * unit)
+        }
+        if open < 1 {
+            CreationBook(label: label, actor: writingActor, mode: mode, sticker: sticker,
+                         width: width, thickness: 0.4 + 1.1 * CGFloat(min(1, m.t / 6)),
+                         inside: m.leap.outside ? 0 : CGFloat(m.leap.inCover))
+                .scaleEffect(x: CGFloat(f.scaleX) * (1 - 0.98 * open), y: CGFloat(f.scaleY), anchor: .bottom)
+                .rotationEffect(.radians(f.shake + 0.05 * Double(1 - u) * (fromCreation ? 1 : 0)), anchor: .bottom)
+                .standing(at: CGPoint(x: x, y: y))
+        }
+    }
+
+    // MARK: - Arkadaş
+
+    /// Masal kurulana kadar tepede bekler, sonra kitaba atlar.
+    private func waiting(_ actor: WorldActor, _ m: Moment) -> some View {
+        let leap = m.leap, p = CGFloat(leap.path)
+        let x0 = size.width * 0.284
+        let ground = geometry.rimY(x: x0, top: top) + MP.S.x1
+        let goal = float - bigBook * 0.25
+        let scale = 0.66 * (1 - 0.45 * p)
+        return WorldActorFigure(actor: actor, height: actor.stature * size.height,
+                                sleepy: night ? 1 - p : 0, lively: moves)
+            .scaleEffect(x: scale * CGFloat(leap.scaleX), y: scale * CGFloat(leap.scaleY), anchor: .bottom)
+            .rotationEffect(.radians(night ? 0 : Double(p * p) * 0.7))
+            .standing(at: CGPoint(x: x0 + (middle - x0) * p,
+                                  y: ground + (goal - ground) * p - size.height * 0.2 * CGFloat(leap.lift)))
+            .transition(.opacity)
+    }
+
+    /// Açılan sayfaların arasından çıkar; ayağı kitabın içinde kalır.
+    private func sprung(_ actor: WorldActor, _ m: Moment) -> some View {
+        let f = m.ready, out = CGFloat(f.friend)
+        let scale = night ? 0.7 + 0.14 * out : 0.45 + 0.5 * out
+        return WorldActorFigure(actor: actor, height: actor.stature * size.height, sleepy: night ? 1 : 0, lively: moves)
+            .scaleEffect(x: scale * CGFloat(f.friendScaleX), y: scale * CGFloat(f.friendScaleY), anchor: .bottom)
+            .standing(at: CGPoint(x: middle, y: top - 14 * unit + 60 * unit * (1 - out)
+                                  - size.height * 0.2 * CGFloat(f.friendLift)))
+            .mask(alignment: .top) {
+                // Yükselirken tepenin altından görünmez.
+                Rectangle().frame(height: max(0, top + MP.S.x1))
+            }
+    }
+
+    /// Açık sayfa büyür, okuyucunun kâğıdı olur.
+    private func growingPage(_ u: CGFloat) -> some View {
+        let width = size.width * (0.73 + 0.3 * u), height = size.height * (0.06 + 0.96 * u)
+        let y = (top - 20 * unit) * (1 - u) + size.height / 2 * u
+        return RoundedRectangle(cornerRadius: MP.R.sm * (1 - u), style: .continuous)
+            .fill(page)
+            .frame(width: width, height: height)
+            .position(x: middle, y: y)
+            .opacity(min(1, Double(u) * 8))
     }
 }
 
-/// Kapağın gelişi. Gündüz: kapalı kitap üç kez titrer, ışık içine toplanır,
-/// kâğıt patlar ve kapak ortaya çıkar (`ReadyMotion`; hareket seti, 3. aşama).
-/// Uyku masalında küçükten yerine yaylanır. Hareketi Azalt'ta yalnızca belirir.
-private struct CoverArrival: ViewModifier {
-    let tilt: Double
-    let calm: Bool
-    let reduceMotion: Bool
-    /// Kapalı kitabın kapağı ve toplanan ışık.
-    let shell: Color
-    let light: Color
-    @State private var shown = false
-    @State private var run = 0
+/// Açık kitap: iki yaprak ve soluk satırları. Alt kenarı tepededir.
+private struct OpenBookArt: View {
+    let color: Color
 
-    func body(content: Content) -> some View {
-        if calm {
-            quiet(content)
-        } else {
-            MPClock(run: run, seconds: MP.M.ReadyBeat.total, waits: true) { t in
-                burst(content, ReadyMotion.frame(at: t))
-            }
-            .onAppear { run = 1 }
-        }
-    }
-
-    /// Parlama arkada, kapalı kitap önde; ikisi de yerleşimi büyütmez.
-    private func burst(_ content: Content, _ f: ReadyFrame) -> some View {
-        content
-            .rotationEffect(.degrees(tilt))
-            .scaleEffect(max(0.001, f.cover))
-            .opacity(f.cover > 0 ? 1 : 0)
-            .background {
-                ScallopCircle().fill(light)
-                    .scaleEffect(0.3 + 1.9 * f.flash)
-                    .opacity(f.cover > 0 ? 0.9 * (1 - f.flash) : 0)
-            }
-            .overlay {
-                if f.closed > 0 { closedBook(f).accessibilityHidden(true) }
-            }
-    }
-
-    private func closedBook(_ f: ReadyFrame) -> some View {
-        GeometryReader { geo in
-            RoundedRectangle(cornerRadius: MP.R.card, style: .continuous)
-                .fill(shell)
-                .overlay {
-                    IntroSparkle().fill(light)
-                        .frame(width: geo.size.width * 0.34, height: geo.size.width * 0.34)
+    var body: some View {
+        Canvas { context, size in
+            var c = context
+            let s = size.width / 236
+            c.translateBy(x: size.width / 2, y: size.height - 18 * s)
+            c.scaleBy(x: s, y: s)
+            var shell = Path()
+            shell.move(to: CGPoint(x: -112, y: -20))
+            shell.addQuadCurve(to: CGPoint(x: 0, y: 2), control: CGPoint(x: -60, y: 8))
+            shell.addQuadCurve(to: CGPoint(x: 112, y: -20), control: CGPoint(x: 60, y: 8))
+            shell.addLine(to: CGPoint(x: 108, y: -2))
+            shell.addQuadCurve(to: CGPoint(x: 0, y: 10), control: CGPoint(x: 60, y: 18))
+            shell.addQuadCurve(to: CGPoint(x: -108, y: -2), control: CGPoint(x: -60, y: 18))
+            shell.closeSubpath()
+            c.fill(shell, with: .color(color))
+            c.fill(shell, with: .color(MP.C.World.ground))
+            for side in [-1.0, 1.0] {
+                var leaf = Path()
+                leaf.move(to: CGPoint(x: 0, y: 2))
+                leaf.addQuadCurve(to: CGPoint(x: side * 106, y: -18), control: CGPoint(x: side * 52, y: 8))
+                leaf.addLine(to: CGPoint(x: side * 92, y: -46))
+                leaf.addQuadCurve(to: CGPoint(x: 0, y: -28), control: CGPoint(x: side * 46, y: -26))
+                leaf.closeSubpath()
+                c.fill(leaf, with: .color(MP.C.introPaper))
+                for j in 0..<3 {
+                    let k = Double(j)
+                    var line = Path()
+                    line.move(to: CGPoint(x: side * 16, y: -20 + k * 7.5))
+                    line.addQuadCurve(to: CGPoint(x: side * (84 + k * 4), y: -34 + k * 8),
+                                      control: CGPoint(x: side * 50, y: -19 + k * 7.8))
+                    c.stroke(line, with: .color(MP.C.Creation.pageLine), style: StrokeStyle(lineWidth: 2.4, lineCap: .round))
                 }
-                .overlay(RoundedRectangle(cornerRadius: MP.R.card, style: .continuous)
-                    .strokeBorder(MP.C.introPaper, lineWidth: MP.S.x2))
-                .rotationEffect(Angle(degrees: tilt) + Angle(radians: f.shake))
-                .scaleEffect(f.closedScale)
-                .opacity(f.closed)
-            ForEach(0..<8, id: \.self) { i in
-                let angle = 2 * Double.pi * Double(i) / 8 + f.gather
-                let reach = geo.size.width * CGFloat(0.95 * (1 - f.gather))
-                IntroSparkle().fill(light)
-                    .frame(width: MP.S.x5, height: MP.S.x5)
-                    .position(x: geo.size.width / 2 + CGFloat(cos(angle)) * reach,
-                              y: geo.size.height / 2 + CGFloat(sin(angle)) * reach)
-                    .opacity(f.closed)
             }
         }
-    }
-
-    private func quiet(_ content: Content) -> some View {
-        content
-            .scaleEffect(shown || reduceMotion ? 1 : 0.5)
-            .rotationEffect(.degrees(shown || reduceMotion ? tilt : tilt + 14))
-            .opacity(shown ? 1 : 0)
-            .onAppear {
-                withAnimation(reduceMotion ? MP.M.base : MP.M.pop) { shown = true }
-            }
     }
 }
 
@@ -446,15 +563,15 @@ private struct CoverArrival: ViewModifier {
                                 familyName: "Mia", mode: .adventure, hasNewWord: false,
                                 firstSentence: "Ela, ağaçların arasında parlayan küçük bir yol gördü.",
                                 pageCount: 8, storyOrdinal: 1, isFirstRun: false, isBedtime: false),
-        onRead: {})
+        onRead: {}, companionID: WorldFriend.tarcin.companionID)
 }
 
 #Preview("21 · Uyku masalı") {
     StoryPreparationView(
         childName: "Ela", modeTitle: "Uyku öncesi", story: nil,
-        facts: PreparationFacts(childName: "Ela", companion: .init(name: "Kestane", kind: "ayı"),
+        facts: PreparationFacts(childName: "Ela", companion: .init(name: "Kestane", kind: "kirpi"),
                                 familyName: nil, mode: .bedtime, hasNewWord: false,
                                 firstSentence: "Ela, ay ışığının pencereden süzüldüğünü gördü.",
                                 pageCount: 8, storyOrdinal: 4, isFirstRun: false, isBedtime: true),
-        onRead: {})
+        onRead: {}, companionID: WorldFriend.kestane.companionID)
 }

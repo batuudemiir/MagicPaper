@@ -197,6 +197,8 @@ struct MPCircleButton: View {
     let systemImage: String
     let accessibilityLabel: String
     var size: CGFloat = MPSize.circleButton
+    /// Görünen daireden büyük dokunma alanı (okul öncesi: en az 2×2 cm).
+    var touch: CGFloat? = nil
     /// Yuvarlak düğme lavanta zeminde mor ikon, çerçevesiz (karar: 22 Ekim
     /// 2026, A; önceden beyaz, gri çerçeve, siyah ikon).
     var bordered: Bool = false
@@ -212,7 +214,8 @@ struct MPCircleButton: View {
                 .frame(width: size, height: size)
                 .background(fill, in: Circle())
                 .overlay(Circle().strokeBorder(bordered ? MPColor.borderKid : .clear, lineWidth: 1.5))
-                .contentShape(Circle().inset(by: -6))
+                .contentShape(Circle().inset(by: -6 - ((touch ?? size) - size) / 2))
+                .frame(width: touch, height: touch)
         }
         .buttonStyle(MPPressStyle())
         .accessibilityLabel(LocalizedStringKey(accessibilityLabel))

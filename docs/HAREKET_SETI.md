@@ -31,13 +31,15 @@ Küçük an yalnızca 1 ve 4'ü kullanır.
 | Basınca geçen karo | `MPStampButton`: eylem ve titreşim vuruş anında (0,18 sn) |
 | Çok parçalı an | `MPClock(run:seconds:waits:)`: geçen süreyi verir; `mpHeld` hesaplanan duruşu uygular |
 | Diğer ekranların anları (4. aşama) | `MPScenes.swift`: `PaintMotion`, `LockMotion`, `RibbonMotion`, `LandingMotion`, `mpIconMove`, `mpSearchGrow` |
-| Büyük anlar (3. aşama) | `MPBigMotion.swift`: `ReadyMotion`, `BigMotion`, `StickMotion`, `PinMotion`, `CoverOpenMotion`; sahne `MPMomentStage` |
+| Büyük anlar (3. aşama) | `MPBigMotion.swift`: `BigMotion`, `StickMotion`, `PinMotion`, `CoverOpenMotion`; sahne `MPMomentStage` |
+| Tepe dünyası: tepe, arkadaş kuklası, kitap, balon | `DesignSystem/World` |
+| Masal oluşturma ve Masal yazılıyor | `Screens/StoryCreation/World`: `CreationMotion.swift` (saf hesap, `CreationMotionTests`), `CreationWorldView`; süreler `MP.M.CreateLeapBeat`, `CreationBeat`, `WritingBeat`, `StoryReadyBeat` |
 | Uçan yüz | `ProfileFlight` |
 | Giyinen kahraman | `HeroDressingView`, `HeroDressMotion` |
 
 ## Kurallar
 
-- Günlük kutlama en çok 2,5 sn, nadir büyük an (ellinci masal, seri bitişi, yeni yıldız katı) en çok 3,5 sn. Dokununca sona atlar.
+- Günlük kutlama en çok 2,5 sn, nadir büyük an (ellinci masal, seri bitişi, yeni yıldız katı) en çok 3,5 sn. Dokununca sona atlar. İstisna Masal hazır (4,3 sn): masalın ilk sayfasına geçişin kendisidir, dokunulacak bir şeyi yoktur.
 - Masal sonunda en çok bir tam ekran an: biten seri, sonra ellinci masal, sonra yıldız katı ya da rozet. Kalanlar kazanılanlar sırasında durur.
 - Aynı anda tek kahraman hareket. Aynı an iki kez kutlanmaz: rozet anı oynadıysa masal sonu sesi ve titreşimi tekrar vermez.
 - Sevinç yalnızca biten bir şeye verilir. Kaybetme korkusu, geri sayım, rastgele ödül yok.
@@ -82,8 +84,13 @@ Dört aşama da yazıldı (3. aşama nadir büyük anlar, 4. aşama diğer ekran
 | Okuma yolculuğum | Ragi tepki verir; okunan günlerin damgası sırayla basılır | 1, 2 |
 | Yeni kelimelerim | Karta ya da hoparlöre dokununca kelime okunur, altı kalemle çizilir | 2 |
 | Masal ailem | Eklenen kişinin kartı yerine yapışır | 2 |
-| Masal yaz, seçim adımları | Seçilen karo mühür gibi basılır; arkadaş seçiminde diğerleri geri çekilir | 2 |
-| Masal yazılıyor | Kapalı kitap üç kez titrer, kâğıt patlar, kapak çıkar (uyku masalında sakin) | 3 |
+| Alt çubuk, Masal yaz | Daire ezilir, sıçrar, düştüğü yerden mor bütün ekrana yayılır | Tepe dünyası |
+| Kim gelsin? (beş arkadaşla yazılabilen okul öncesi) | Tepe tekerlek gibi döner, arkadaşlar sırayla öne gelip kendi hareketini yapar; "gelsin" deyince ötekiler tepenin ardına iner | Tepe dünyası |
+| Ne yapalım? | Seçilen resim kitabın kapağına uçar, gök değişir: gece ay doğar, öğrenmede filiz uzar, macerada çadır kurulur | Tepe dünyası |
+| Konu | Simge kitaba çıkartma gibi yapışır | Tepe dünyası |
+| Masal yaz, diğer yaşların ve ebeveynin seçim adımları | Seçilen karo mühür gibi basılır | 2 |
+| Masal yazılıyor | Arkadaş kitaba atlar, tepeden kopan harfler sayfalara toplanır (gece yıldızlar, yavaş) | Tepe dünyası |
+| Masal hazır | Kitap üç kez titrer, sıçrar, tepeye çarpar, açılır; arkadaş içinden fırlar, sayfa büyüyüp ilk sayfa olur (gece yavaş ve sessiz) | Tepe dünyası |
 | Okuyucu, sayfa çevirme | Kenara dokununca da sayfa kıvrılır; ucu geç kalır, gölgesi sayfayla genişler | 3 |
 | Okuyucu, ithaf | Satırları markanın kalemi yazar (okuma başına bir kez) | 4 |
 | Okuyucu, Konuşalım | Kart düğmenin köşesinden balon gibi büyür | 4 |
