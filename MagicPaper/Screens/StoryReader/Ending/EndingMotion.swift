@@ -81,6 +81,8 @@ extension MP.M {
 
     /// Kahraman kitaba atlar, kitap Kitaplık'a uçar, dünya oraya kapanır (sn).
     enum EndingHomeBeat {
+        /// Sahne başlamadan yazıların çekilmesi.
+        static let clear: Double = 0.2
         static let jump: Double = 0.05
         static let inside: Double = 0.45
         /// Okuyucu bu anda yerini uygulamanın üstündeki aynı sahneye bırakır.

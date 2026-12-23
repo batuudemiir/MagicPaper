@@ -2,6 +2,13 @@
 
 - Arkadaşın cümlesi iki satırla sınırlıydı; artık en az iki satır, gerekirse uzar. Dosya: `CreationPanels`.
 
+### 2026-12-24 · claude/project-thread-ah7afe · Masal sonunda küçük düzeltmeler
+
+- "Ana sayfaya dön"e dokununca yazılar hemen çekilir; ana sayfa ondan sonra kurulur.
+- Ellinci masalda ve seride kitabın sayısı kapağın altında, başlığı örtmez. Cildin sırtı başlığın ilk harfine değmez.
+- "Okuma vakti doldu"da ayracın ucu başlığa değmez; arkadaki okuyucu düğmelerine VoiceOver ulaşmaz.
+- Dosyalar: `StoryEndingLeaf`, `EndingParts`, `EndingStage`, `EndingMotion`, `StoryReaderView`.
+
 ### 2026-12-23 · claude/project-thread-zgwkhm · Ad sorusunda klavye
 
 - Klavye açıkken boşluğa dokunmak onu kapatır; bu alan artık ad alanının satırını kapsamıyor.
