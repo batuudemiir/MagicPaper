@@ -24,37 +24,29 @@ struct FamilyMembersView: View {
     let onClose: () -> Void
 
     var body: some View {
-        ScrollView(showsIndicators: false) {
-            VStack(alignment: .leading, spacing: MPSpacing.section) {
-                MPParentHeader(title: "Aile", subtitle: "Kim neyi yönetebilir", onBack: onClose)
-
-                if account.account == nil {
-                    MPNotice(kind: .info, text: "Aile üyeleri için önce giriş yap.", systemImage: "person.crop.circle")
-                } else {
-                    if loadFailed {
-                        MPNotice(kind: .warning, text: "Aile bilgisi alınamadı. İnternet bağlantını kontrol edip yeniden dene.",
-                                 systemImage: "wifi.slash")
-                    }
-                    adultsSection
-                    if account.isFounder && !invites.isEmpty { invitesSection }
-                    childrenSection
-                    if account.isFounder && members.filter({ $0.uid != account.account?.uid }).isEmpty {
-                        joinRow
-                    }
-                    if !account.isFounder { leaveRow }
+        ParentWorldPage("Aile", subtitle: "Kim neyi yönetebilir", prop: .family, sky: .bear, onBack: onClose) {
+            if account.account == nil {
+                MPNotice(kind: .info, text: "Aile üyeleri için önce giriş yap.", systemImage: "person.crop.circle")
+            } else {
+                if loadFailed {
+                    MPNotice(kind: .warning, text: "Aile bilgisi alınamadı. İnternet bağlantını kontrol edip yeniden dene.",
+                             systemImage: "wifi.slash")
                 }
+                adultsSection
+                if account.isFounder && !invites.isEmpty { invitesSection }
+                childrenSection
+                if account.isFounder && members.filter({ $0.uid != account.account?.uid }).isEmpty {
+                    joinRow
+                }
+                if !account.isFounder { leaveRow }
             }
-            .padding(.horizontal, MPSpacing.screenH)
-            .padding(.top, MPSpacing.lg)
-            .padding(.bottom, MPSpacing.xxxl)
         }
-        .background(MPColor.backgroundParent.ignoresSafeArea())
         .safeAreaInset(edge: .bottom, spacing: 0) {
             if account.isFounder && account.account != nil {
                 MPButton(title: "Yetişkin davet et", systemImage: "person.badge.plus", fullWidth: true) { showInvite = true }
                     .padding(.horizontal, MPSpacing.xxxl)
                     .padding(.vertical, MPSpacing.md)
-                    .background(MPColor.backgroundParent)
+                    .background(MP.C.Room.paper)
             }
         }
         .task { await load() }

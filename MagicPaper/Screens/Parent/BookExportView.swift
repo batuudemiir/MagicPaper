@@ -27,43 +27,35 @@ struct BookExportView: View {
     let onClose: () -> Void
 
     var body: some View {
-        ScrollView(showsIndicators: false) {
-            VStack(alignment: .leading, spacing: MPSpacing.section) {
-                MPParentHeader(title: "Masal kitabı", subtitle: "Masalları kitap haline getir", onBack: onClose)
+        ParentWorldPage("Masal kitabı", subtitle: "Masalları kitap haline getir", prop: .books, sky: .fox, onBack: onClose) {
+            if profileManager.profiles.count > 1 { childPicker }
 
-                if profileManager.profiles.count > 1 { childPicker }
+            if let selection {
+                BookCoverPreview(title: selection.bookTitle,
+                                 childName: selection.childName,
+                                 color: profile?.mpColor ?? MPColor.actionPrimary)
+                    .frame(maxWidth: .infinity)
 
-                if let selection {
-                    BookCoverPreview(title: selection.bookTitle,
-                                     childName: selection.childName,
-                                     color: profile?.mpColor ?? MPColor.actionPrimary)
-                        .frame(maxWidth: .infinity)
+                MPSegmented(options: [(Format.book, "Masal kitabı"), (Format.yearbook, "Yıllık")],
+                            selection: $format, track: MPColor.borderParent)
+                TipView(YearbookTip())
 
-                    MPSegmented(options: [(Format.book, "Masal kitabı"), (Format.yearbook, "Yıllık")],
-                                selection: $format, track: MPColor.borderParent)
-                    TipView(YearbookTip())
-
-                    switch format {
-                    case .book: pdfContent(selection)
-                    case .yearbook: yearbookContent
-                    }
-
-                    ParentSection(title: "Baskı") {
-                        ParentToggleRow(systemImage: "printer", tone: .sky, title: "Baskıya hazır",
-                                        subtitle: forPrint
-                                            ? "A5, 3 mm taşma payı ve kesim işaretleri. Matbaaya verilebilir."
-                                            : "Evde yazdırmak ve ekranda okumak için.",
-                                        isOn: $forPrint)
-                    }
-                } else {
-                    MPNotice(kind: .info, text: "Kitap için önce bir çocuk profili ekle.", systemImage: "person")
+                switch format {
+                case .book: pdfContent(selection)
+                case .yearbook: yearbookContent
                 }
+
+                ParentSection(title: "Baskı") {
+                    ParentToggleRow(systemImage: "printer", tone: .sky, title: "Baskıya hazır",
+                                    subtitle: forPrint
+                                        ? "A5, 3 mm taşma payı ve kesim işaretleri. Matbaaya verilebilir."
+                                        : "Evde yazdırmak ve ekranda okumak için.",
+                                    isOn: $forPrint)
+                }
+            } else {
+                MPNotice(kind: .info, text: "Kitap için önce bir çocuk profili ekle.", systemImage: "person")
             }
-            .padding(.horizontal, MPSpacing.screenH)
-            .padding(.top, MPSpacing.lg)
-            .padding(.bottom, MPSpacing.xxxl)
         }
-        .background(MPColor.backgroundParent.ignoresSafeArea())
         .safeAreaInset(edge: .bottom, spacing: 0) {
             if let selection { bottomActions(selection) }
         }
@@ -212,7 +204,7 @@ struct BookExportView: View {
         }
         .padding(.horizontal, MPSpacing.xxxl)
         .padding(.vertical, MPSpacing.md)
-        .background(MPColor.backgroundParent)
+        .background(MP.C.Room.paper)
     }
 
     private func export(_ selection: BookExportSelection) {

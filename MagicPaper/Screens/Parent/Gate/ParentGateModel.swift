@@ -106,6 +106,8 @@ struct ParentGateState: Equatable {
     /// Şifre değiştirmede kapı zaten açık odadan gelir; Face ID yeniden sorulmaz.
     private let changesCode: Bool
     private let offersBiometry: Bool
+    /// Hesap daha yokken (ilk giriş) kapı yalnızca çarpma sorusunu sorar, şifre kurmaz.
+    private let asksOnly: Bool
 
     init(hasCode: Bool, biometryOn: Bool, offersBiometry: Bool, changesCode: Bool = false,
          lockout: ParentLockout = ParentLockout(), quiz: MPGateQuiz = MPGateQuiz()) {
@@ -113,6 +115,7 @@ struct ParentGateState: Equatable {
         self.quiz = quiz
         self.changesCode = changesCode
         self.offersBiometry = offersBiometry
+        asksOnly = false
         if changesCode {
             step = .create
         } else if hasCode {
@@ -120,6 +123,15 @@ struct ParentGateState: Equatable {
         } else {
             step = .quiz
         }
+    }
+
+    init(asking quiz: MPGateQuiz) {
+        self.quiz = quiz
+        lockout = ParentLockout()
+        changesCode = false
+        offersBiometry = false
+        asksOnly = true
+        step = .quiz
     }
 
     enum Effect: Equatable { case none, opened, saveCode(String), wrong }
@@ -186,8 +198,8 @@ struct ParentGateState: Equatable {
         case .correct:
             typed = ""
             note = .none
-            step = .create
-            return .none
+            step = asksOnly ? .open : .create
+            return asksOnly ? .opened : .none
         case .wrong, .locked:
             return fail(.wrongAnswer)
         }
@@ -209,6 +221,17 @@ struct ParentGateState: Equatable {
         if missed { shakes += 1 }
         step = .code
     }
+
+    /// Tuş takımından yeniden Face ID'ye.
+    mutating func useBiometry(at now: Date) {
+        guard step == .code, !isWaiting(at: now) else { return }
+        typed = ""
+        note = .none
+        step = .face
+    }
+
+    /// "Şifreye dön": unutmadıysa yeniden dener.
+    mutating func rememberedCode() { useCode() }
 
     mutating func forgot() {
         guard step == .code else { return }

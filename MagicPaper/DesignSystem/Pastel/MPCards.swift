@@ -12,6 +12,8 @@ struct MPCard<Content: View>: View {
     var padding: CGFloat = 16
     var background: Color = MPColor.backgroundSurface
     @ViewBuilder let content: Content
+    /// Ebeveyn odasının tepe sayfasında kart kalın alt kenarlıdır (23 Aralık 2026).
+    @Environment(\.isParentRoom) private var isRoom
 
     var body: some View {
         content
@@ -20,6 +22,11 @@ struct MPCard<Content: View>: View {
             .background(background, in: RoundedRectangle(cornerRadius: area == .kid ? MPRadius.card : 20))
             .overlay {
                 if area == .parent { RoundedRectangle(cornerRadius: 20).strokeBorder(MPColor.borderParent, lineWidth: 1) }
+            }
+            .background {
+                if area == .parent && isRoom {
+                    RoundedRectangle(cornerRadius: 20).fill(MP.C.Room.edge).offset(y: MP.E.width)
+                }
             }
             .modifier(KidShadow(on: area == .kid))
     }
@@ -62,6 +69,7 @@ struct MPListRow<Trailing: View>: View {
                     .foregroundStyle(isDestructive ? MPColor.statusDanger : tone.deep)
                     .frame(width: 40, height: 40)
                     .background(isDestructive ? MPColor.statusDangerSoft : tone.soft, in: RoundedRectangle(cornerRadius: MPRadius.md))
+                    .roomIconMove(systemImage)
                     .accessibilityHidden(true)
             }
             VStack(alignment: .leading, spacing: 1) {

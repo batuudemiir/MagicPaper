@@ -87,6 +87,9 @@ final class AccountService: ObservableObject {
     /// Haftalık özetin gideceği adres: hesabın doğrulanmış e-postası (FAZ 18).
     var accountEmail: String? { auth.verifiedEmail }
 
+    /// Büyük şifresini unutan ebeveyn hesabına yeniden girer; hesap ve veriler aynı kalır.
+    func confirmOwner() async throws { try await auth.confirmOwner() }
+
     // MARK: - Family (FAZ 18)
 
     /// The family this account reads and writes: its founder's uid.

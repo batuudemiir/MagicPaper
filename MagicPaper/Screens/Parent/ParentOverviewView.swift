@@ -5,8 +5,11 @@ import StoryEngine
 /// 29 · Büyükler için (eski Özet, `EbeveynPaneli`).
 ///
 /// 14 Kasım 2026: ebeveyn odası tek sayfa. Sırası: bu hafta (cümle, sayılar,
-/// grafik, son masallar) → okuma ve uyku → abonelik → daha fazla (Masal
+/// son masallar) → okuma ve uyku → abonelik → daha fazla (Masal
 /// güvenliği ve Ayarlar, itilen alt sayfalar). Sekme çubuğu yok.
+///
+/// 23 Aralık 2026 (Batuhan): çubuk grafiğin yerine tepede haftanın sokağı
+/// (`WeekStreetScene`); okuma süresi ve uyku saati kendi sayfasında (`ParentReadingView`).
 ///
 /// Ebeveynin sorusu "işe yarıyor mu?". Onay kuyruğu yok (masal onayı 14 Kasım
 /// 2026'da kalktı). Yıldız sayacı yok (karar 7 Ekim 2026).
@@ -26,40 +29,31 @@ struct ParentOverviewView: View {
     @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
-        ScrollView(showsIndicators: false) {
-            VStack(alignment: .leading, spacing: MPSpacing.section) {
-                MPParentHeader(title: "Büyükler için", subtitle: weekLabel)
-                    // Huni: ebeveyn "Büyükler için"i buldu (Faz 6).
-                    .onAppear { MPFunnel().record(.parentRoom) }
-                    // Faz 14: değerlendirme isteği yalnızca burada, kurallar `MPReviewPolicy`'de.
-                    .task { await askForReviewIfDue() }
-
-                if profileManager.profiles.count > 1 { childPicker }
-                if readThisWeek == 0 { moreSection }
-                // Sayılardan önce tek cümle (Faz 7).
-                // 26 Kasım 2026: dakika ve "üst üste" değil, haftanın kazançları.
-                Text(ParentInsight.sentence(weekGains, childName: profileManager.currentProfile?.name ?? ""))
-                    .mpText(.body).foregroundStyle(MPColor.textPrimary)
-                    .fixedSize(horizontal: false, vertical: true)
-                // 15 Aralık 2026: tekrar görünür olur; eşiğin altında satır yok.
-                if let mostRead = mostReadStory {
-                    Text(ParentInsight.mostReadSentence(title: mostRead.title, completions: mostRead.completions))
-                        .mpText(.supporting).foregroundStyle(MPColor.textSecondary)
-                        .fixedSize(horizontal: false, vertical: true)
-                }
-                statsGrid
-                dailyChart
-                if !recentStories.isEmpty { recentSection }
-                if let story = ParentQuestion.story(in: childStories) { questionCard(for: story) }
-                ParentReadingRules()
-                subscriptionSection
-                if readThisWeek > 0 { moreSection }
-            }
-            .padding(.horizontal, MPSpacing.screenH)
-            .padding(.top, MPSpacing.lg)
-            .padding(.bottom, MPSpacing.xxxl)
+        ParentWorldPage(MPParentHeader(title: "Büyükler için", subtitle: weekLabel), sky: .night,
+                        sceneHeight: WeekStreetScene.height, apron: WeekStreetScene.apron) { stage in
+            WeekStreetScene(minutes: streak.minutesThisWeekByDay, today: todayIndex, spoken: weekSpoken, stage: stage)
+        } content: {
+            // Evlerin ne anlattığı, sokağın hemen altında.
+            Text(streetLegend)
+                .mpText(.footnote).foregroundStyle(MPColor.textSecondary)
+                .multilineTextAlignment(.center)
+                .frame(maxWidth: .infinity)
+                .fixedSize(horizontal: false, vertical: true)
+                .accessibilityHidden(true)
+            if profileManager.profiles.count > 1 { childPicker }
+            if readThisWeek == 0 { moreSection }
+            insight
+            statsGrid.roomRise()
+            if !recentStories.isEmpty { recentSection.roomRise() }
+            if let story = ParentQuestion.story(in: childStories) { questionCard(for: story).roomRise() }
+            readingSection
+            subscriptionSection.roomRise()
+            if readThisWeek > 0 { moreSection }
         }
-        .background(MPColor.backgroundParent.ignoresSafeArea())
+        // Huni: ebeveyn "Büyükler için"i buldu (Faz 6).
+        .onAppear { MPFunnel().record(.parentRoom) }
+        // Faz 14: değerlendirme isteği yalnızca burada, kurallar `MPReviewPolicy`'de.
+        .task { await askForReviewIfDue() }
         .onAppear { lockedInterest = MPLockedInterest.latest() }
         .navigationDestination(isPresented: $showsLapse) {
             SubscriptionExpiredView(onRenew: {
@@ -74,6 +68,58 @@ struct ParentOverviewView: View {
     }
 
     // MARK: - Üst bölüm
+
+    /// Sayılardan önce tek cümle (Faz 7). 26 Kasım 2026: dakika ve "üst üste"
+    /// değil, haftanın kazançları.
+    private var insight: some View {
+        VStack(alignment: .leading, spacing: MPSpacing.sm) {
+            Text(ParentInsight.sentence(weekGains, childName: profileManager.currentProfile?.name ?? ""))
+                .mpText(.body).foregroundStyle(MPColor.textPrimary)
+                .fixedSize(horizontal: false, vertical: true)
+            // 15 Aralık 2026: tekrar görünür olur; eşiğin altında satır yok.
+            if let mostRead = mostReadStory {
+                Text(ParentInsight.mostReadSentence(title: mostRead.title, completions: mostRead.completions))
+                    .mpText(.supporting).foregroundStyle(MPColor.textSecondary)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+        }
+        .roomRise()
+    }
+
+    private var todayIndex: Int { (Calendar.current.component(.weekday, from: Date()) + 5) % 7 }
+
+    private var streetLegend: String {
+        guard let average = streak.averageMinutesPerReadingDayThisWeek else { return "Okunan her gün burada bir ev olur." }
+        let step = WeekStreet(minutes: streak.minutesThisWeekByDay).minutesPerWindow
+        return "Bir pencere \(step) dakika. Okunan günlerde ortalama \(average) dakika."
+    }
+
+    /// Grafiğin VoiceOver'daki karşılığı.
+    private var weekSpoken: String {
+        guard let average = streak.averageMinutesPerReadingDayThisWeek else {
+            return "Bu hafta henüz okuma kaydı yok."
+        }
+        let days = ["Pt", "Sa", "Ça", "Pe", "Cu", "Ct", "Pz"]
+        let daily = zip(days, streak.minutesThisWeekByDay).map { "\($0) \($1) dakika" }.joined(separator: ", ")
+        return "Okunan günlerde ortalama \(average) dakika. \(daily)"
+    }
+
+    // MARK: - Okuma ve uyku
+
+    private var readingSection: some View {
+        ParentSection(title: "Okuma ve uyku") {
+            ParentRowButton(systemImage: "moon", tone: .lav, title: "Uyku saati",
+                            subtitle: settings.bedtime
+                                ? MPReminder.clockLabel(hour: settings.bedtimeHour, minute: settings.bedtimeMinute) : "Kapalı") {
+                app.router.parentRoute = .reading
+            }
+            MPRowDivider(area: .parent)
+            ParentRowButton(systemImage: "clock", tone: .peach, title: "Günlük okuma süresi",
+                            subtitle: settings.screenLimit ? "\(settings.screenLimitMinutes) dakika" : "Sınır yok") {
+                app.router.parentRoute = .reading
+            }
+        }
+    }
 
     /// "Bu hafta · 29 Eylül - 5 Ekim"
     /// Özet açıldıktan kısa süre sonra, sayfa yerleşince.
@@ -155,7 +201,7 @@ struct ParentOverviewView: View {
         // En büyük yazıda tek sütun: iki dar karoda etiket kesiliyordu. Dört karo
         // için tembel ızgara gerekmez; düz ızgara yazı boyutu değişince yeniden ölçülür.
         // 26 Kasım 2026: "Üst üste gün" (alev) kalktı. Sıfırlanan sayı yerine
-        // haftanın akşamları; dakikalar aşağıdaki grafikte duruyor.
+        // haftanın akşamları; dakikalar tepedeki evlerde duruyor.
         // Vizyon planı düzen 11: ebeveyn çocuğun bu hafta ne topladığını görür.
         let tiles = [
             MPStatTile(systemImage: "book", tone: .lav, value: "\(readThisWeek)",
@@ -175,57 +221,6 @@ struct ParentOverviewView: View {
                 }
             }
         }
-    }
-
-    private var dailyChart: some View {
-        let minutes = streak.minutesThisWeekByDay
-        let peak = max(minutes.max() ?? 0, 1)
-        let todayIndex = (Calendar.current.component(.weekday, from: Date()) + 5) % 7
-        let days = ["Pt", "Sa", "Ça", "Pe", "Cu", "Ct", "Pz"]
-        return MPCard(area: .parent, padding: MPSpacing.xl) {
-            VStack(alignment: .leading, spacing: MPSpacing.lg) {
-                HStack {
-                    Text("Günlük okuma").mpText(.cardTitle).foregroundStyle(MPColor.textPrimary)
-                    Spacer()
-                    Text("dakika").mpText(.footnote).foregroundStyle(MPColor.textSecondary)
-                }
-                if let average = streak.averageMinutesPerReadingDayThisWeek {
-                    Text("Okunan günlerde ortalama: \(average) dk")
-                        .mpText(.supporting).foregroundStyle(MPColor.textSecondary)
-                } else {
-                    Text("Bu hafta henüz okuma kaydı yok.")
-                        .mpText(.supporting).foregroundStyle(MPColor.textSecondary)
-                }
-                HStack(alignment: .bottom, spacing: MPSpacing.sm) {
-                    ForEach(0..<7, id: \.self) { i in
-                        VStack(spacing: MPSpacing.xs) {
-                            // Her çubuğun üstünde dakikası yazılı: eksen sayısız kalmasın
-                            // (9 Aralık incelemesi); sıfır günlerde yer boş kalır.
-                            Text(minutes[i] > 0 ? "\(minutes[i])" : " ")
-                                .mpText(.footnote).foregroundStyle(MPColor.textSecondary)
-                                .accessibilityHidden(true)
-                            RoundedRectangle(cornerRadius: MPRadius.sm)
-                                .fill(i == todayIndex ? MPColor.actionPrimary : MPColor.brandLilac.opacity(0.7))
-                                .frame(height: max(MPSpacing.lg, 100 * CGFloat(minutes[i]) / CGFloat(peak)))
-                            Text(days[i]).mpText(.footnote).foregroundStyle(MPColor.textSecondary)
-                        }
-                        .frame(maxWidth: .infinity)
-                    }
-                }
-                .frame(height: 150, alignment: .bottom)
-            }
-        }
-        .accessibilityElement(children: .ignore)
-        .accessibilityLabel("Bu haftanın günlük okuma süresi")
-        .accessibilityValue(chartAccessibilityValue(days: days, minutes: minutes))
-    }
-
-    private func chartAccessibilityValue(days: [String], minutes: [Int]) -> String {
-        guard let average = streak.averageMinutesPerReadingDayThisWeek else {
-            return "Bu hafta henüz okuma kaydı yok."
-        }
-        let daily = zip(days, minutes).map { "\($0) \($1) dakika" }.joined(separator: ", ")
-        return "Okunan günlerde ortalama \(average) dakika. \(daily)"
     }
 
     // MARK: - Son masallar

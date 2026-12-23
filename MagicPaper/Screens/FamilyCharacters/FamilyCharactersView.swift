@@ -63,20 +63,12 @@ struct FamilyCharactersView: View {
     private var list: some View {
         Group {
             if app.router.isParentMode {
-                ScrollView(showsIndicators: false) {
-                    VStack(alignment: .leading, spacing: MPSpacing.xxl) {
-                        MPParentHeader(title: FamilyCharacterCopy.screenTitle,
-                                       subtitle: "Masallarında tekrar görünen karakterler",
-                                       onBack: { app.router.closeKidPage() })
-                        VStack(alignment: .leading, spacing: MPSpacing.xxl) {
-                            heroCard
-                            listContent
-                        }
-                        .padding(.horizontal, MPSpacing.screenH)
-                    }
-                    .padding(.bottom, MPSpacing.xxxl)
+                ParentWorldPage(FamilyCharacterCopy.screenTitle, subtitle: "Masallarında tekrar görünen karakterler",
+                                prop: .family, sky: .fox, spacing: MPSpacing.xxl,
+                                onBack: { app.router.closeKidPage() }) {
+                    heroCard
+                    listContent
                 }
-                .background(MPColor.backgroundSurface.ignoresSafeArea())
             } else {
                 MPSkyPage(title: FamilyCharacterCopy.screenTitle, bottomPadding: MPSpacing.xxxl,
                           onBack: { app.router.closeKidPage() }) {
