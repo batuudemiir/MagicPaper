@@ -492,7 +492,7 @@ struct StoryPageView: View {
 
     @ViewBuilder
     private var folioLine: some View {
-        if let folio {
+        if folio != nil {
             VStack {
                 Spacer(minLength: 0)
                 // Kitaptaki gibi yalnızca sayfa numarası, ortada ve sessiz.
