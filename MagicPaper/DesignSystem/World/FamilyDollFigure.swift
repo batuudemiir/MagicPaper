@@ -145,6 +145,33 @@ private struct FamilyDollDrawing: View {
     }
 }
 
+/// Renkler `MPTheme`'de; eşleme burada, çünkü tema widget hedefinde de derlenir.
+extension MP.C.Doll {
+    static func color(_ ink: DollInk, doll: FamilyDoll) -> Color {
+        let i = doll.look
+        let isBright = doll.kind == .bird || doll.kind == .fish
+        switch ink {
+        case .wood: return wood
+        case .outfit: return outfit[i]
+        case .outfitShade: return outfitShade[i]
+        case .hair: return hair[i]
+        case .fur: return doll.kind == .imaginary ? dream[i] : isBright ? bright[i] : fur[i]
+        case .furShade: return doll.kind == .imaginary ? dreamShade[i] : isBright ? brightShade[i] : furShade[i]
+        case .belly: return belly
+        case .ink: return self.ink
+        case .white: return white
+        case .cheek: return cheek
+        case .beak: return beak
+        case .shell: return shell[i]
+        case .shellShade: return shellShade[i]
+        case .skin: return skin
+        case .water: return water
+        case .glass: return glass
+        case .glow: return glow
+        }
+    }
+}
+
 #Preview("Masal ailem kuklaları") {
     ScrollView {
         LazyVGrid(columns: [GridItem(.adaptive(minimum: 150))], spacing: 24) {
