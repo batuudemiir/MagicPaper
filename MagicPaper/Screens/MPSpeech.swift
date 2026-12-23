@@ -36,8 +36,13 @@ final class MPSpeech: NSObject, ObservableObject {
     @Published private(set) var isPaused = false
     @Published private(set) var voiceUnavailable = false
 
-    private let synthesizer = AVSpeechSynthesizer()
-    /// Cihazın sesi bir kez olsun kullanıldı mı. İlk erişimi pahalı: kullanılmadıysa sorulmaz.
+    /// Cihazın sesi, ilk kullanımda kurulur: kurmak pahalı ve Türkçe metni o okumuyor.
+    private lazy var synthesizer: AVSpeechSynthesizer = {
+        let synthesizer = AVSpeechSynthesizer()
+        synthesizer.delegate = self
+        return synthesizer
+    }()
+    /// Cihazın sesi bir kez olsun kullanıldı mı; kullanılmadıysa sorulmaz, kurulmaz.
     private var usedSynthesizer = false
     /// Oturumu biz açtık. Kapatmak ana iş parçacığını bekletir; açık değilse kapatılmaz.
     private var holdsSession = false
@@ -58,7 +63,6 @@ final class MPSpeech: NSObject, ObservableObject {
 
     private override init() {
         super.init()
-        synthesizer.delegate = self
         narrator.onPosition = { [weak self] utterance, range in
             guard let self, self.isCurrent(ObjectIdentifier(utterance)) else { return }
             MPSpokenPosition.shared.value = .init(text: utterance.text, location: range.location, length: range.length)
@@ -197,7 +201,7 @@ final class MPSpeech: NSObject, ObservableObject {
             isPaused = true
             return
         }
-        guard synthesizer.isSpeaking, !synthesizer.isPaused else { return }
+        guard usedSynthesizer, synthesizer.isSpeaking, !synthesizer.isPaused else { return }
         synthesizer.pauseSpeaking(at: .word)
         isPaused = true
     }
@@ -214,7 +218,7 @@ final class MPSpeech: NSObject, ObservableObject {
             isPaused = false
             return
         }
-        guard synthesizer.isPaused else { return }
+        guard usedSynthesizer, synthesizer.isPaused else { return }
         synthesizer.continueSpeaking()
         isPaused = false
     }
