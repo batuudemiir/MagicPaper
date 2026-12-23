@@ -264,7 +264,7 @@ struct CreationTopicPanel: View {
                 Text(LocalizedStringKey(topic.name)).mpText(.supporting).fontWeight(.bold)
                     .foregroundStyle(on ? MP.C.introPaper : MP.C.introInk)
                     .multilineTextAlignment(.center)
-                    .lineLimit(typeSize.isAccessibilitySize ? nil : 2, reservesSpace: !typeSize.isAccessibilitySize)
+                    .modifier(TopicNameLines(free: typeSize.isAccessibilitySize))
                     .minimumScaleFactor(0.8)
             }
             .padding(MP.S.x2)
@@ -282,6 +282,15 @@ struct CreationTopicPanel: View {
         }
         .modifier(ChosenCard(isChosen: on, recedes: chosen != nil && !on))
         .modifier(PanelPop(shown: isShown, index: index))
+    }
+}
+
+/// Konu adı iki satırlık yer tutar; en büyük yazılarda satır sınırı yok.
+private struct TopicNameLines: ViewModifier {
+    let free: Bool
+
+    @ViewBuilder func body(content: Content) -> some View {
+        if free { content.lineLimit(nil) } else { content.lineLimit(2, reservesSpace: true) }
     }
 }
 

@@ -87,7 +87,7 @@ struct CreateLeap: Equatable {
 
 /// Tepedeki arkadaşların sırası. Sıra hiç değişmez; `turn` sınırsız sayar, tepe
 /// hep aynı yöne dönebilsin diye.
-struct FriendWheel: Equatable {
+struct SeatWheel: Equatable {
     let count: Int
     private(set) var turn: Int
     /// Parmağın çektiği pay, koltuk cinsinden.

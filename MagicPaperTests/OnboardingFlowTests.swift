@@ -47,12 +47,14 @@ final class OnboardingFlowTests: XCTestCase {
     // MARK: Arkadaş
 
     func testOnlyWritableFriendsAreOffered() async throws {
-        let friends = FirstStoryFriends.offered(age: 6, source: try await source())
+        let source = try await source()
+        let disabled = try await self.source(enabled: false)
+        let friends = FirstStoryFriends.offered(age: 6, source: source)
         XCTAssertGreaterThan(friends.count, 1)
         // Beşlinin masalı olmayan yaşta ve bayrak kapalıyken soru sorulmaz.
-        XCTAssertTrue(FirstStoryFriends.offered(age: 4, source: try await source()).isEmpty)
-        XCTAssertTrue(FirstStoryFriends.offered(age: 10, source: try await source()).isEmpty)
-        XCTAssertTrue(FirstStoryFriends.offered(age: 6, source: try await source(enabled: false)).isEmpty)
+        XCTAssertTrue(FirstStoryFriends.offered(age: 4, source: source).isEmpty)
+        XCTAssertTrue(FirstStoryFriends.offered(age: 10, source: source).isEmpty)
+        XCTAssertTrue(FirstStoryFriends.offered(age: 6, source: disabled).isEmpty)
     }
 
     /// "Kestane gelsin" bir sözdür: plan o arkadaşı ve onunla yazılabilen bir modu taşır.
