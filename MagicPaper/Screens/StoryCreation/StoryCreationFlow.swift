@@ -150,6 +150,18 @@ struct StoryCreationFlow: View {
         let supported = StoryCreationSteps.supportsAge(
             age, authored: StoryChoiceSources.current.authoredBands())
 
+        // Dünya kurulabiliyorsa ilk kareden orada başlanır; eski adım bir kare
+        // çizilip arkadaş listesini boşuna hesaplamaz.
+        let worldMode = preset.flatMap { available.contains($0) ? $0 : nil }
+        let friends = supported ? StoryChoiceSources.current.worldFriends(age: age, mode: worldMode) : []
+        if StoryCreationSteps.usesWorld(friends: friends) {
+            _worldFriends = State(initialValue: friends)
+            _littlePath = State(initialValue: StoryCreationSteps.LittlePath(presetMode: worldMode))
+            _phase = State(initialValue: .little)
+            _chosenProfileID = State(initialValue: ProfileManager.shared.currentProfile?.id)
+            return
+        }
+
         switch StoryCreationSteps.openingPhase(preset: preset, available: available) {
         case .mode:
             _phase = State(initialValue: supported ? .mode : .unsupportedAge)
