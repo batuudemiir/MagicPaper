@@ -15,7 +15,8 @@ actor ReaderImageLoader {
 
     static let shared = ReaderImageLoader()
 
-    private let cache = NSCache<NSString, UIImage>()
+    /// `NSCache` kendi kilidini taşır; ilk karede eşzamanlı da okunur (`remembered`).
+    private nonisolated(unsafe) let cache = NSCache<NSString, UIImage>()
 
     private init() {
         // Bir masalda aynı anda en çok üç yaprak canlıdır; sınır cömert.
@@ -27,7 +28,7 @@ actor ReaderImageLoader {
     func image(named fileName: String, targetPixelWidth: CGFloat) -> UIImage? {
         guard targetPixelWidth.isFinite, targetPixelWidth > 0, !Task.isCancelled else { return nil }
         let targetPixelWidth = min(targetPixelWidth.rounded(.up), 4096)
-        let key = "\(fileName)@\(Int(targetPixelWidth.rounded(.up)))" as NSString
+        let key = Self.key(fileName, targetPixelWidth)
         if let hit = cache.object(forKey: key) { return hit }
 
         // Explicit namespace: bundled art never falls through to private story files.
@@ -61,12 +62,34 @@ actor ReaderImageLoader {
     func image(art: StoryPageArt, targetPixelWidth: CGFloat) -> UIImage? {
         guard art.isBundledSpot, targetPixelWidth.isFinite, targetPixelWidth > 0, !Task.isCancelled else { return nil }
         let targetPixelWidth = min(targetPixelWidth.rounded(.up), 4096)
-        let key = "bundle:\(art.bundledFileName ?? ""):\(art.assetDigest ?? "")@\(Int(targetPixelWidth.rounded(.up)))" as NSString
+        let key = Self.key(art, targetPixelWidth)
         if let hit = cache.object(forKey: key) { return hit }
         guard let url = StorySpotAssetResolver.url(for: art),
               let image = ReaderImageLoader.downsample(url, to: targetPixelWidth) else { return nil }
         store(image, key: key)
         return image
+    }
+
+    // MARK: - Bellekte olan
+
+    /// Beklemeden: yalnızca bellekteyse. Sayfa başka bir yaprakta yeniden çizilirken
+    /// (masal sonunun ilk karesi) çizim bir an kaybolmasın diye.
+    nonisolated func remembered(named fileName: String, targetPixelWidth: CGFloat) -> UIImage? {
+        guard targetPixelWidth.isFinite, targetPixelWidth > 0 else { return nil }
+        return cache.object(forKey: Self.key(fileName, min(targetPixelWidth.rounded(.up), 4096)))
+    }
+
+    nonisolated func remembered(art: StoryPageArt, targetPixelWidth: CGFloat) -> UIImage? {
+        guard targetPixelWidth.isFinite, targetPixelWidth > 0 else { return nil }
+        return cache.object(forKey: Self.key(art, min(targetPixelWidth.rounded(.up), 4096)))
+    }
+
+    private static func key(_ fileName: String, _ width: CGFloat) -> NSString {
+        "\(fileName)@\(Int(width.rounded(.up)))" as NSString
+    }
+
+    private static func key(_ art: StoryPageArt, _ width: CGFloat) -> NSString {
+        "bundle:\(art.bundledFileName ?? ""):\(art.assetDigest ?? "")@\(Int(width.rounded(.up)))" as NSString
     }
 
     private func store(_ image: UIImage, key: NSString) {

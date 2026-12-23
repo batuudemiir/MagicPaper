@@ -67,7 +67,8 @@ struct StoryReaderContainer<Page: View>: View {
                         }
                         onTurnCompleted()
                     },
-                    onTap: onTap
+                    onTap: onTap,
+                    takesOverPage: { model.story.leaves.indices.contains($0) && model.story.leaves[$0].isEnding }
                 )
             }
         } else {

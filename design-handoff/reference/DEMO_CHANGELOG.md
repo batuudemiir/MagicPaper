@@ -551,6 +551,17 @@ Bu dosya, MagicPaper Kids demo canvas'ının hafızası. Kaynak koddaki CLAUDE.m
 
 ## Değişiklik günlüğü
 
+### 2026-12-23 · claude/project-thread-ah7afe · Masal sonu tepe dünyasında
+
+- Batuhan dokuz sahneyi oynatılabilir örnekte onayladı (https://claude.ai/artifact/Qqx893fz9JefbG3qUuHzFF) ve küçülen sayfanın dikdörtgen gibi görünmemesini istedi.
+- Son sayfa artık çevrilmez: `StoryEndingLeaf` onu aynen devralır, kitap kumaş gibi içine çeker; kelimeler tek tek (iOS 18+), kâğıtsız çizim taklayla dalar. Kitap kapanır, kahraman üstüne fırlar. Kahraman masalın kaydından gelir: beşliden biri ya da Ragi.
+- Rozet, biten seri, ellinci masal ve yıldız katı aynı tepede oynar; en çok biri. Kazanılanlar kitaptan üç dört karoya konar, soru kahramanın balonunda. "Ana sayfaya dön"de kitap Kitaplık simgesine uçar.
+- Uyku vaktinde sayfa yorgan olur, ses ve titreşim yok. "Bugünlük bu kadar" ayraçlı kapanan kitapla gelir.
+- Kalkanlar: `MPAwardMoment`, `MPMomentStage`, `MPMilestoneMoment`, `SealMotion`, `BigMotion`, `EndingRays`, `MP.C.endingSky`.
+- Bilerek değişmeyenler: bütün sözler, kazanılanların sırası, seri teklifi, bilgi, künye, akşam sırası, "İyi geceler" kararması, ödüllerin kaydı. Yeni ses kaydı ve yeni çizim yok.
+- Test: hareket hesapları Linux'ta 13 testle geçti, tasarım yasası denetimi temiz. SwiftUI derlemesi ve bütün testler pull request'in CI'ında; simülatör ve telefon turu yapılmadı.
+- Dosyalar: `Screens/StoryReader/Ending/*`, `StoryEndingLeaf`, `ReaderTimeUpLeaf`, `StoryLeafView`, `StoryPageView`, `ReaderImageLoader`, `MagicPaperPageTurnContainer`, `StoryReaderContainer`, `StoryReaderView`, `ContentView`, `KidTabBar`, `MPMilestone`, `EndingMotionTests`, `MotionSetTests`, `docs/HAREKET_SETI.md`, `AGENTS.md`.
+
 ### 2026-12-18 · main · P56 V5 tam kapsam görsel entegrasyonu
 
 - Onaylanan kapsam hedefi: V5’e özgü SHA256 ile sabitlenmiş uygulama eşleştirme politikası, 98 görsel/321 kural; 34 ek görselden 12’si mevcut birebir dosya, 22’si eklendi. 90 kitapta her biri üç ayrı anlatı penceresi (270/270, 720 kaynak sayfası; tüm sayfalarda görsel anlamına gelmez).

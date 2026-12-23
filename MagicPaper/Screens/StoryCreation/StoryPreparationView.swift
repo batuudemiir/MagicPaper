@@ -549,9 +549,11 @@ private struct StoryStage: View, Animatable {
     }
 }
 
-/// Açık kitap: iki yaprak ve soluk satırları. Alt kenarı tepededir.
-private struct OpenBookArt: View {
+/// Açık kitap: iki yaprak ve soluk satırları. Alt kenarı tepededir. Masal sonunda da açık.
+struct OpenBookArt: View {
     let color: Color
+    /// Kapanırken yanların kalkması; 0 yatık.
+    var lift: CGFloat = 0
 
     var body: some View {
         Canvas { context, size in
@@ -559,21 +561,22 @@ private struct OpenBookArt: View {
             let s = size.width / 236
             c.translateBy(x: size.width / 2, y: size.height - 18 * s)
             c.scaleBy(x: s, y: s)
+            let up = lift * 70
             var shell = Path()
-            shell.move(to: CGPoint(x: -112, y: -20))
+            shell.move(to: CGPoint(x: -112, y: -20 - up))
             shell.addQuadCurve(to: CGPoint(x: 0, y: 2), control: CGPoint(x: -60, y: 8))
-            shell.addQuadCurve(to: CGPoint(x: 112, y: -20), control: CGPoint(x: 60, y: 8))
-            shell.addLine(to: CGPoint(x: 108, y: -2))
+            shell.addQuadCurve(to: CGPoint(x: 112, y: -20 - up), control: CGPoint(x: 60, y: 8))
+            shell.addLine(to: CGPoint(x: 108, y: -2 - up))
             shell.addQuadCurve(to: CGPoint(x: 0, y: 10), control: CGPoint(x: 60, y: 18))
-            shell.addQuadCurve(to: CGPoint(x: -108, y: -2), control: CGPoint(x: -60, y: 18))
+            shell.addQuadCurve(to: CGPoint(x: -108, y: -2 - up), control: CGPoint(x: -60, y: 18))
             shell.closeSubpath()
             c.fill(shell, with: .color(color))
             c.fill(shell, with: .color(MP.C.World.ground))
             for side in [-1.0, 1.0] {
                 var leaf = Path()
                 leaf.move(to: CGPoint(x: 0, y: 2))
-                leaf.addQuadCurve(to: CGPoint(x: side * 106, y: -18), control: CGPoint(x: side * 52, y: 8))
-                leaf.addLine(to: CGPoint(x: side * 92, y: -46))
+                leaf.addQuadCurve(to: CGPoint(x: side * 106, y: -18 - up), control: CGPoint(x: side * 52, y: 8))
+                leaf.addLine(to: CGPoint(x: side * 92, y: -46 - up))
                 leaf.addQuadCurve(to: CGPoint(x: 0, y: -28), control: CGPoint(x: side * 46, y: -26))
                 leaf.closeSubpath()
                 c.fill(leaf, with: .color(MP.C.introPaper))
@@ -581,7 +584,7 @@ private struct OpenBookArt: View {
                     let k = Double(j)
                     var line = Path()
                     line.move(to: CGPoint(x: side * 16, y: -20 + k * 7.5))
-                    line.addQuadCurve(to: CGPoint(x: side * (84 + k * 4), y: -34 + k * 8),
+                    line.addQuadCurve(to: CGPoint(x: side * (84 + k * 4), y: -34 + k * 8 - up),
                                       control: CGPoint(x: side * 50, y: -19 + k * 7.8))
                     c.stroke(line, with: .color(MP.C.Creation.pageLine), style: StrokeStyle(lineWidth: 2.4, lineCap: .round))
                 }

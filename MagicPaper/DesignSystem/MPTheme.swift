@@ -274,13 +274,6 @@ enum MP {
             .init(color: Palette.mor50, location: 0.82),
             .init(color: Palette.kagit0, location: 1)
         ]
-        /// Masal sonunun gündüz zemini (23 Kasım 2026, İrem): paletin morları,
-        /// üstte açık, altta koyu. Gece masal sonu okuma kâğıdında kalır.
-        static let endingSky: [Gradient.Stop] = [
-            .init(color: Palette.mor400, location: 0),
-            .init(color: Palette.mor500, location: 0.45),
-            .init(color: Palette.mor600, location: 1)
-        ]
         /// Bu akşamın kartı: koyu mor yüzey ve sert alt kenarı.
         static let homeTonight = Palette.mor600
         static let homeTonightEdge = Palette.mor900
@@ -912,38 +905,12 @@ enum MP {
             static let tickle: Double = 0.9
         }
 
-        /// Rozet mührünün akışı, saniye (`SealMotion`, karar: 23 Aralık 2026).
-        /// Hazırlık, vuruş, kısa donma, sonra renk ve Ragi. Günlük kutlama 2,5 sn'yi geçmez.
+        /// Harf harf gelen başlık (`MPPopText`), saniye.
         enum SealBeat {
-            static let ringEnd: Double = 0.35
-            static let rise: Double = 0.12
-            static let drop: Double = 0.42
-            static let hit: Double = 0.54
-            /// Vuruşta her şeyin durduğu an: ağırlık buradan gelir.
-            static let hold: Double = 0.07
-            static let wipe: Double = 0.44
-            static let ragi: Double = 0.74
-            static let title: Double = 0.9
             static let letterGap: Double = 0.026
-            static let detail: Double = 1.2
-            static let button: Double = 1.4
-            static let total: Double = 2.3
         }
 
-        // Büyük anlar (`MPBigMotion`, 3. aşama), saniye.
-
-        /// Ellinci masal, beş kitap tek cilt, yıldız katı: en çok 3,5 sn.
-        enum BigBeat {
-            static let stagger: Double = 0.1
-            static let lineStart: Double = 0.4
-            static let pull: Double = 0.9
-            static let hit: Double = 1.6
-            static let ragi: Double = 1.75
-            static let title: Double = 1.85
-            static let detail: Double = 2.3
-            static let button: Double = 2.5
-            static let total: Double = 3.4
-        }
+        // Yapışan çıkartma, iğne ve açılan kapak (`MPBigMotion`), saniye.
 
         /// Çıkartma albüme yapışır.
         enum StickBeat {

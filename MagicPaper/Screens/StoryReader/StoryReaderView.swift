@@ -221,7 +221,11 @@ struct StoryReaderView: View {
         .animation(MP.M.gated(MP.M.spring), value: talkOpen)
         .overlay {
             if budgetSpent {
-                ReaderTimeUpLeaf(theme: theme, onClose: close)
+                ReaderTimeUpLeaf(theme: theme, cast: EndingCast(story: story),
+                                 page: model.currentPage.map {
+                                     StoryPageView(page: $0, model: model, app: app, settings: settings, theme: theme)
+                                 },
+                                 readerSafeTop: model.readerSafeTop, onClose: close)
                     .transition(.opacity)
             }
         }

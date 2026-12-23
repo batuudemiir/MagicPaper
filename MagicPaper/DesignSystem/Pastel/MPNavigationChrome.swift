@@ -41,6 +41,10 @@ struct KidTabBar: View {
     var onCreateFrame: (CGRect) -> Void = { _ in }
     /// Daire sıçrarken çubuktaki yeri boş kalır.
     var hidesCreate = false
+    /// Kitaplık simgesinin ekrandaki yeri: biten masalın kitabı oraya uçar.
+    var onLibraryFrame: (CGRect) -> Void = { _ in }
+    /// Artınca Kitaplık simgesi zıplar: kitap vardı.
+    var libraryArrivals = 0
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     /// Uygulama içi dil seçimi (`MPAppLanguage`): sistem dilinden bağımsız.
@@ -114,6 +118,7 @@ struct KidTabBar: View {
             .animation(MP.M.gated(hovered == nil ? MP.M.spring : MP.M.easeOut), value: litTab)
             .onChange(of: litTab) { _, _ in if hovered == nil { slides += 1 } }
             .onChange(of: selection) { _, tab in hops[tab, default: 0] += 1 }
+            .onChange(of: libraryArrivals) { _, _ in hops[.library, default: 0] += 1 }
 
             createButton
         }
@@ -249,6 +254,9 @@ struct KidTabBar: View {
             .contentShape(Capsule(style: .continuous))
             .onGeometryChange(for: CGRect.self) { $0.frame(in: .named(Self.space)) } action: {
                 frames[.tab(item.tab)] = $0
+            }
+            .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: {
+                if item.tab == .library { onLibraryFrame($0) }
             }
         }
         .buttonStyle(MPPressStyle(.highlight))

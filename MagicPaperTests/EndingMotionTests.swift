@@ -1,0 +1,179 @@
+import XCTest
+@testable import MagicPaper
+
+/// Masal sonu sahnelerinin saf hareketleri (`EndingMotion`, `docs/HAREKET_SETI.md`).
+/// Zamandan değere; çizim yok.
+final class EndingMotionTests: XCTestCase {
+
+    private typealias M = EndingMotion
+
+    /// Bir sahnenin kareleri arasında hiçbir şey ışınlanmaz.
+    private func assertSmooth(_ name: String, to end: Double, limit: Double = 26,
+                              _ pose: (Double) -> EndingPose, file: StaticString = #filePath, line: UInt = #line) {
+        var last = pose(0)
+        for step in 1...Int(end * 120) {
+            let t = Double(step) / 120, p = pose(t)
+            if last.shown && p.shown {
+                XCTAssertLessThan(hypot(p.spot.x - last.spot.x, p.spot.y - last.spot.y), limit,
+                                  "\(name) \(t) sn", file: file, line: line)
+            }
+            XCTAssertTrue(p.stretch > 0.4 && p.stretch < 1.6, "\(name) \(t) sn", file: file, line: line)
+            last = p
+        }
+    }
+
+    // MARK: - Kitap kapanır
+
+    func testHeroComesOutOfTheBookNeverOffThePage() {
+        XCTAssertFalse(M.closingHero(0).shown, "sayfa çekilirken kahraman yok")
+        let first = M.closingHero(MP.M.EndingCloseBeat.hero + 0.02)
+        XCTAssertTrue(first.shown)
+        XCTAssertTrue(first.inBook, "kitabın içinden çıkar")
+        XCTAssertGreaterThan(first.spot.y, 0)
+    }
+
+    func testShutBookThrowsTheHeroAndTheHeroLandsOnIt() {
+        let hit = MP.M.EndingCloseBeat.shut
+        XCTAssertFalse(M.closingBook(hit - 0.01).isShut)
+        XCTAssertTrue(M.closingBook(hit).isShut)
+        XCTAssertLessThan(M.closingHero(hit + 0.3).spot.y, M.onBook.y - 60)
+        let end = M.closingHero(MP.M.EndingCloseBeat.total)
+        XCTAssertEqual(end.spot, M.onBook)
+        XCTAssertEqual(end.stretch, 1, accuracy: 0.01)
+        XCTAssertEqual(end.spin, 0)
+        assertSmooth("kapanış", to: MP.M.EndingCloseBeat.total, M.closingHero)
+    }
+
+    // MARK: - Büyük anlar
+
+    func testBadgeFallsOntoTheHillAndTheHillGivesWay() {
+        let hit = MP.M.EndingBadgeBeat.hit
+        XCTAssertFalse(M.badge(0.3).shown)
+        XCTAssertLessThan(M.badge(hit - 0.1).spot.y, -20)
+        XCTAssertGreaterThan(M.dip(hit + 0.08), 8)
+        XCTAssertEqual(M.dip(MP.M.EndingBadgeBeat.total), 0, accuracy: 0.1)
+        XCTAssertEqual(M.badgeHero(MP.M.EndingBadgeBeat.total).spot, M.besideBadge)
+        assertSmooth("rozet kahramanı", to: MP.M.EndingBadgeBeat.total, M.badgeHero)
+    }
+
+    func testSeriesGathersIntoOneVolume() {
+        for count in 1...5 {
+            let hit = MP.M.EndingSeriesBeat.hit
+            for i in 0..<count {
+                XCTAssertTrue(M.episode(i, of: count, at: 0.5).shown)
+                XCTAssertFalse(M.episode(i, of: count, at: hit).shown)
+            }
+            XCTAssertTrue(M.volume(hit).shown)
+            XCTAssertEqual(M.volume(hit).spot.y, 0, accuracy: 0.001)
+            XCTAssertEqual(M.seriesHero(MP.M.EndingSeriesBeat.total, of: count).spot, M.onVolume)
+            assertSmooth("seri \(count)", to: MP.M.EndingSeriesBeat.total) { M.seriesHero($0, of: count) }
+        }
+    }
+
+    func testCounterRollsFromFortyFiveToFifty() {
+        XCTAssertEqual(M.counter(0).number, 45)
+        var last = 45
+        for step in 0...300 {
+            let n = M.counter(Double(step) / 100).number
+            XCTAssertGreaterThanOrEqual(n, last)
+            last = n
+        }
+        XCTAssertEqual(M.counter(MP.M.EndingFiftyBeat.hit).number, 50)
+        XCTAssertEqual(M.fiftyHero(MP.M.EndingFiftyBeat.total).spot, M.onFifty)
+        assertSmooth("ellinci", to: MP.M.EndingFiftyBeat.total, M.fiftyHero)
+    }
+
+    func testHeroCatchesTheBigStar() {
+        let height = 136.0, end = MP.M.EndingStarBeat.total
+        XCTAssertFalse(M.bigStar(1, heroHeight: height).shown)
+        XCTAssertLessThan(M.bigStar(end, heroHeight: height).spot.y, M.starHero(end).spot.y - height * 0.9,
+                          "yıldız kahramanın başının üstünde")
+        assertSmooth("yıldız kahramanı", to: end, M.starHero)
+        assertSmooth("büyük yıldız", to: end, limit: 40) { M.bigStar($0, heroHeight: height) }
+    }
+
+    // MARK: - Kazanılanlar ve dönüş
+
+    func testEverythingEarnedLeavesTheBookAndLandsInOrder() {
+        XCTAssertNil(M.flight(0, at: M.leaves(0) - 0.01))
+        XCTAssertNotNil(M.flight(0, at: M.leaves(0) + 0.2))
+        XCTAssertNil(M.flight(0, at: M.lands(0)))
+        XCTAssertLessThan(M.lands(0), M.lands(1))
+        XCTAssertEqual(M.allLanded(3), M.lands(2))
+        XCTAssertGreaterThan(M.allLanded(0), 0, "yeni bir şey yoksa da akış sürer")
+        for from in [M.onBook, M.besideBadge, M.onVolume, M.onFifty, EndingSpot(x: 0, y: 4)] {
+            XCTAssertEqual(M.earnedHero(2, from: from).spot, M.earnedHero)
+            assertSmooth("kazanılanlar", to: 2) { M.earnedHero($0, from: from) }
+        }
+    }
+
+    func testHomeStartsWhereTheEarnedSceneStopped() {
+        XCTAssertEqual(M.homeHero(0).spot, M.earnedHero)
+        XCTAssertFalse(M.homeHero(MP.M.EndingHomeBeat.fly).shown, "kahraman kitabın içinde")
+        XCTAssertEqual(M.homeFlight(0).iris, 1, accuracy: 0.001)
+        XCTAssertEqual(M.homeFlight(MP.M.EndingHomeBeat.land).iris, 0, accuracy: 0.001)
+        XCTAssertEqual(M.homeFlight(MP.M.EndingHomeBeat.land).path, 1, accuracy: 0.001)
+    }
+
+    // MARK: - Sakin sonlar
+
+    func testCalmEndingsDoNotJumpOrSpin() {
+        for step in 0...600 {
+            let t = Double(step) / 100
+            XCTAssertEqual(M.nightHero(t, height: 120).stretch, 1)
+            XCTAssertLessThan(abs(M.nightHero(t, height: 120).spin), 0.06)
+            XCTAssertEqual(M.timeUpHeroPose(t).spin, 0)
+        }
+        XCTAssertEqual(M.blanket(MP.M.EndingNightBeat.total), 1)
+        XCTAssertEqual(M.timeUpClose(MP.M.EndingTimeUpBeat.total), 1)
+    }
+
+    // MARK: - Sayfanın çekilmesi
+
+    func testThePageStartsAsThePageItself() {
+        let rows = PagePull.cloth(at: 0, time: 3, size: CGSize(width: 390, height: 844), mouth: CGPoint(x: 195, y: 540), calm: false)
+        XCTAssertEqual(rows.first?.y ?? -1, 0, accuracy: 0.001)
+        XCTAssertEqual(rows.last?.y ?? -1, 844, accuracy: 0.001)
+        for row in rows {
+            XCTAssertEqual(row.left, 0, accuracy: 0.001)
+            XCTAssertEqual(row.right, 390, accuracy: 0.001)
+        }
+    }
+
+    /// Batuhan, 23 Aralık 2026: sayfa küçülürken dikdörtgen görünmesin.
+    func testThePageNeverShrinksAsARectangle() {
+        for calm in [false, true] {
+            for step in 30...95 {
+                let p = Double(step) / 100
+                let rows = PagePull.cloth(at: p, time: p, size: CGSize(width: 390, height: 844),
+                                          mouth: CGPoint(x: 195, y: 540), calm: calm)
+                let above = rows.filter { $0.source < 540 }
+                let widest = above.map { $0.right - $0.left }.max() ?? 0
+                let narrowest = above.map { $0.right - $0.left }.min() ?? 0
+                XCTAssertLessThan(narrowest, widest * 0.8, "\(p): kenarlar paralel")
+            }
+        }
+    }
+
+    func testEverythingEndsInTheMouthOfTheBook() {
+        let mouth = CGPoint(x: 195, y: 540)
+        let rows = PagePull.cloth(at: 1, time: 1, size: CGSize(width: 390, height: 844), mouth: mouth, calm: false)
+        for row in rows { XCTAssertEqual(row.y, 540, accuracy: 0.5) }
+        for i in 0..<40 {
+            let word = PagePull.word(i, of: 40, at: 1, from: CGPoint(x: 40 + i * 5, y: 300), mouth: mouth, unit: 1.4, calm: false)
+            XCTAssertEqual(word.opacity, 0, accuracy: 0.001)
+            XCTAssertEqual(word.spot.x, 195, accuracy: 0.5)
+        }
+        let art = PagePull.art(at: 1, from: CGPoint(x: 195, y: 260), mouth: mouth, unit: 1.4, calm: false)
+        XCTAssertGreaterThan(art.spot.y, 540)
+        XCTAssertLessThan(art.scale, 0.3)
+    }
+
+    func testCalmPullHasNoSomersault() {
+        for step in 0...100 {
+            let art = PagePull.art(at: Double(step) / 100, from: CGPoint(x: 195, y: 260),
+                                   mouth: CGPoint(x: 195, y: 540), unit: 1.4, calm: true)
+            XCTAssertLessThan(abs(art.spin), 0.06)
+        }
+    }
+}
