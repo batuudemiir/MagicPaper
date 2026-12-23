@@ -338,7 +338,11 @@ struct MPTopBar<Trailing: View>: View {
                 if let subtitle { Text(LocalizedStringKey(subtitle)).mpText(.footnote).foregroundStyle(MPColor.textSecondary) }
             }
             .frame(maxWidth: .infinity)
-            trailing.frame(minWidth: MPSize.circleButton)
+            // `EmptyView` çerçeve almaz; yer tutucu olmazsa başlık sağa kayar.
+            ZStack {
+                Color.clear.frame(width: MPSize.circleButton, height: 0)
+                trailing
+            }
         }
         .frame(minHeight: 46)
     }
