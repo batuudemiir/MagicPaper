@@ -104,6 +104,25 @@ enum MP {
         static let gece700 = Color(hex: 0x121D34)
         static let gece800 = Color(hex: 0x0B1322)
 
+        // Tepe dünyası (karar: 23 Aralık 2026, Batuhan: onboarding v2). Beş arkadaşın
+        // gök rengi ve tepenin üstündeki basit şekiller; yalnızca `DesignSystem/World`.
+        static let gokTarcin    = Color(hex: 0x8FD3C0)
+        static let gokYildiz    = Color(hex: 0xF2C95E)
+        static let gokBogurtlen = Color(hex: 0xF4A9C6)
+        static let gokKestane   = Color(hex: 0x9CC4F0)
+        static let gokSimit     = Color(hex: 0xF5B48A)
+        static let tepeLila     = Color(hex: 0xB9A0EE)
+        static let tepeGece     = Color(hex: 0x53358F)
+        static let yaprak100 = Color(hex: 0x94D3A8)
+        static let yaprak200 = Color(hex: 0x7CC7B4)
+        static let yaprak300 = Color(hex: 0x5FB39F)
+        static let govde     = Color(hex: 0xA9714B)
+        static let mantarTuruncu = Color(hex: 0xE8794F)
+        static let mantarPembe   = Color(hex: 0xEF8FB4)
+        static let mantarSap     = Color(hex: 0xFFF3DF)
+        static let tasLila       = Color(hex: 0xD9CFE8)
+        static let tasLilaKoyu   = Color(hex: 0xC3BACF)
+
         // Mürekkep — tüm metin
         static let murekkep900 = Color(hex: 0x2E1E3E)
         /// Ragi'nin göz bandı ve kirpiği (karakter sayfası).
@@ -329,6 +348,37 @@ enum MP {
         /// Ay ve yıldız çıkartmaları.
         static let introMoon   = Palette.hardal200
         static let introStar   = Palette.hardal300
+
+        /// Tepe dünyası (`DesignSystem/World`; karar: 23 Aralık 2026, Batuhan).
+        /// Sayfa yok: tek bir tepe döner, zemin soruyla renk değiştirir. Yazı bütün
+        /// gündüz zeminlerinde mürekkep (≥ 6:1), gece zemininde beyaz.
+        enum World {
+            static let lilac     = Palette.tepeLila
+            static let hillPaper = Palette.kagit50
+            static let hillNight = Palette.tepeGece
+            static let foxSky      = Palette.gokTarcin
+            static let owlSky      = Palette.gokYildiz
+            static let bearSky     = Palette.gokBogurtlen
+            static let hedgehogSky = Palette.gokKestane
+            static let catSky      = Palette.gokSimit
+            static let leaves      = [Palette.yaprak200, Palette.yaprak300, Palette.yaprak100]
+            static let leavesNight = [Palette.mor400, Palette.morLavanta, Palette.yesim300]
+            static let trunk       = Palette.govde
+            static let trunkNight  = Palette.mor600
+            static let caps        = [Palette.mantarTuruncu, Palette.mantarPembe]
+            static let stem        = Palette.mantarSap
+            static let stone       = Palette.tasLila
+            static let stoneNight  = Palette.mor500
+            /// Kalın alt kenarlar: lila kart, sarı seçili kart, devre dışı düğme.
+            static let edgeLilac   = Palette.mor100
+            static let edgeYellow  = Palette.hardal600
+            static let edgeOff     = Palette.tasLilaKoyu
+            static let candle      = Palette.mantarPembe
+            /// Yarı saydam bulut, yaprak ve şapka ışığı.
+            static let cloud       = Palette.kagit0.opacity(0.36)
+            static let shine       = Palette.kagit0.opacity(0.25)
+            static let ground      = Palette.murekkep900.opacity(0.14)
+        }
         /// Markanın kalemi kâğıt zeminde yazarken logodaki "Paper"ın rengi
         /// (`MPWordmarkTone.onPaper`): sarı beyazda kaybolur, koyu hardal okunur.
         static let wordmarkPaperOnLight = Palette.hardal500
@@ -777,6 +827,17 @@ enum MP {
         /// son harfte yumuşakça durur. Açılış perdesi ve yükleme yazısı.
         static func pen(_ duration: Double) -> Animation {
             .timingCurve(0.42, 0.05, 0.5, 0.97, duration: duration)
+        }
+
+        /// Tepe dünyasının yayları (karar: 23 Aralık 2026, Batuhan). Yalnızca
+        /// `DesignSystem/World` ve ilk açılış; Reduce Motion'da `base` çapraz geçiş.
+        enum Hill {
+            /// Tepe tekerlek gibi döner: ağır başlar, hafif taşar, oturur.
+            static let roll   = Animation.spring(response: 0.78, dampingFraction: 0.72)
+            /// Küçük parçaların jöle oturuşu.
+            static let jelly  = Animation.spring(response: 0.4, dampingFraction: 0.4)
+            /// Arkadaş çarkının parmaktan sonra oturuşu.
+            static let settle = Animation.spring(response: 0.62, dampingFraction: 0.66)
         }
 
         /// Ragi'nin temposu, saniye (`RagiMotion`). Ağır: Ragi kıpır kıpır değil, sakin.

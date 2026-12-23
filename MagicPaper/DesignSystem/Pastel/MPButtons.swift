@@ -24,11 +24,27 @@ struct MPButton: View {
     var size: MPButtonSize = .regular
     var fullWidth: Bool = false
     var isLoading: Bool = false
+    /// Tepe dünyasının kabarık düğmesi (23 Aralık 2026): yuvarlak köşeli, kalın alt
+    /// kenarlı; açılınca rengi alttan dolar. Yalnızca ilk açılış ve masal yazma akışı.
+    var chunky: Bool = false
     let action: () -> Void
 
     @Environment(\.isEnabled) private var isEnabled
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
+        if chunky {
+            button.buttonStyle(MPChunkyPressStyle(edge: chunkyEdge))
+        } else {
+            button.buttonStyle(MPPressStyle(pressFeel))
+        }
+    }
+
+    private var shape: AnyShape {
+        chunky ? AnyShape(RoundedRectangle(cornerRadius: MP.R.button, style: .continuous)) : AnyShape(Capsule())
+    }
+
+    private var button: some View {
         Button(action: action) {
             HStack(spacing: MPSpacing.sm) {
                 if isLoading {
@@ -58,14 +74,13 @@ struct MPButton: View {
             // Küçük düğme satır içinde durur (seri bölümü "Oku"): 220 pt'lik taban
             // onu sıkıştırıp etiketi harf harf alt alta kırıyordu.
             .frame(minWidth: (kind == .primary || kind == .onColor) && !fullWidth && size != .small ? 220 : nil)
-            .background(background)
+            .background { if chunky { chunkyFill } else { background } }
             .overlay(border)
-            .clipShape(Capsule())
+            .clipShape(shape)
             // Küçük düğme görünürde küçük, dokunma alanı yine tam.
             .padding(.vertical, size == .small ? (MP.S.tapMin - MPSize.buttonHeightSmall) / 2 : 0)
             .contentShape(Rectangle())
         }
-        .buttonStyle(MPPressStyle(pressFeel))
         .disabled(isLoading)
         .accessibilityLabel(LocalizedStringKey(title))
     }
@@ -77,6 +92,31 @@ struct MPButton: View {
         case .onColor: return .onEdge(MP.C.edgeOnColor)
         default: return .sink
         }
+    }
+
+    private var chunkyEdge: Color {
+        guard isEnabled else { return MP.C.World.edgeOff }
+        switch kind {
+        case .primary, .danger: return MPColor.brandNight
+        default: return MP.C.edgeOnColor
+        }
+    }
+
+    /// Kapalıyken düz gri; açılınca renk alttan dolar (Hareketi Azalt'ta solarak).
+    private var chunkyFill: some View {
+        ZStack {
+            MPColor.actionDisabled
+            Group {
+                switch kind {
+                case .primary: MPColor.actionPrimary
+                case .danger: MPColor.statusDanger
+                default: MP.C.introPaper
+                }
+            }
+            .scaleEffect(x: 1, y: isEnabled || reduceMotion ? 1 : 0, anchor: .bottom)
+            .opacity(isEnabled || !reduceMotion ? 1 : 0)
+        }
+        .animation(MP.M.gated(MP.M.slow), value: isEnabled)
     }
 
     @ViewBuilder private var label: some View {
@@ -130,6 +170,25 @@ struct MPButton: View {
         case .outline: Capsule().strokeBorder(MPColor.borderOutline, lineWidth: 2)
         default: EmptyView()
         }
+    }
+}
+
+/// Kabarık düğmenin basışı: yüz kendi kalın kenarına oturur, bırakınca jöle gibi kalkar.
+private struct MPChunkyPressStyle: ButtonStyle {
+    let edge: Color
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    func makeBody(configuration: Configuration) -> some View {
+        let held = configuration.isPressed && !reduceMotion
+        return configuration.label
+            .offset(y: held ? MP.E.widthLG : 0)
+            .opacity(configuration.isPressed && reduceMotion ? MP.M.pressDim : 1)
+            .background {
+                RoundedRectangle(cornerRadius: MP.R.button, style: .continuous)
+                    .fill(edge)
+                    .offset(y: MP.E.widthLG + 1)
+            }
+            .animation(configuration.isPressed ? MP.M.press : MP.M.Hill.jelly, value: configuration.isPressed)
     }
 }
 
