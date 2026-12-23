@@ -1,3 +1,7 @@
+### 2026-12-24 · claude/project-thread-rff1yz · "Kim gelsin?" cümlesi büyük yazıda kesilmiyor
+
+- Arkadaşın cümlesi iki satırla sınırlıydı; artık en az iki satır, gerekirse uzar. Dosya: `CreationPanels`.
+
 ### 2026-12-23 · claude/project-thread-zgwkhm · Ad sorusunda klavye
 
 - Klavye açıkken boşluğa dokunmak onu kapatır; bu alan artık ad alanının satırını kapsamıyor.
