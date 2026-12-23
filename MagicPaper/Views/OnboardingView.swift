@@ -187,6 +187,12 @@ struct OnboardingView: View {
         }
         .task { await begin() }
         .task(id: step) { await arrive() }
+        // Ad yazılırken her yaşın arkadaşları arka planda hazırlanır: yaşa
+        // dokununca bütün kitaplar taranıyor ve ekran bekliyordu (23 Aralık 2026).
+        .task(id: step == .name) {
+            guard step == .name else { return }
+            for band in offeredBands { await OfflineStoryService.shared.warmChoices(forAge: band.upperBound) }
+        }
         .onChange(of: name) { old, new in nameChanged(from: old, to: new) }
         .onChange(of: nameFocused) { _, focused in if focused { reopenName() } else { settleName() } }
         .onDisappear { MPSound.stopLoop() }

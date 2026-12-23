@@ -1,7 +1,9 @@
 ### 2026-12-23 · claude/project-thread-rff1yz · "… gelsin"e basınca bekleme kısaldı
 
 - İlk masal kurulurken ilgi alanları bütün kitaplardan ana iş parçacığında sayılıyordu (simülatörde 545 ms'lik takılmanın çoğu). Artık açılışta arka planda bir kez sayılıyor.
-- Dosya: `OfflineStoryService`.
+- İlk açılışta yaşa basınca da bekleme vardı: her yaşın arkadaşları ad yazılırken arka planda hazırlanıyor.
+- "Postacı Postacı Remzi" yazmıyor: adı mesleğiyle başlayanda iş tekrarlanmaz.
+- Test: `StoryPreparationScriptTests`. Dosyalar: `OfflineStoryService`, `OnboardingView`, `StoryPreparationScript`.
 
 ### 2026-12-23 · claude/project-thread-rff1yz · Masal ailem tepede canlı
 
