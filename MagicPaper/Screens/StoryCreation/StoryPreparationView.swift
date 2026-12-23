@@ -155,6 +155,9 @@ struct StoryPreparationView: View {
             .frame(width: size.width, height: size.height, alignment: .topLeading)
             .offset(y: -safe.top)
         }
+        // Uygulamaya dönülünce güvenli alan bir an sıfır gelir ve sahne ekranı
+        // tam örtmez; kenarda sahnenin kendi rengi görünür, beyaz değil.
+        .background((pageCovers || pageFills ? paper : sky).ignoresSafeArea())
         .onAppear {
             start = Date()
             AccessibilityNotification.Announcement(title).post()

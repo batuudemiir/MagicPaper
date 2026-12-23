@@ -32,6 +32,8 @@ struct MPBookCover: View {
     /// Alt kenarın rengi. Kitaplıkta çocuğun yıldızla aldığı renk (`MPDecor`);
     /// `nil` sistemin lavanta kenarı.
     var edge: Color? = nil
+    /// Sağ üstte asılı ayracın payı: başlık onun altına girmez.
+    var ribbonRoom: CGFloat = 0
 
     /// Bu genişliğin altında "Yarım" rozeti yazısız, yalnızca halka.
     static let wideBadgeWidth: CGFloat = 120
@@ -57,7 +59,8 @@ struct MPBookCover: View {
         case let .image(name, focus):
             ClassicCoverImage(asset: name, focus: focus, seed: name)
         case let .title(title, tone, _, _, companionID, world):
-            TitleCoverFace(title: title, tone: tone, companionID: companionID, world: world)
+            TitleCoverFace(title: title, tone: tone, companionID: companionID, world: world,
+                           trailingRoom: ribbonRoom)
         }
     }
 
@@ -128,6 +131,8 @@ struct TitleCoverFace: View {
     let tone: MPWorldTone
     let companionID: String?
     var world: MP.World? = nil
+    /// Başlığın sağında en az bu kadar boşluk kalır.
+    var trailingRoom: CGFloat = 0
 
     private var painted: UIImage? {
         world.flatMap { UIImage(named: "Covers/cover-world-\($0.rawValue)") }
@@ -184,7 +189,7 @@ struct TitleCoverFace: View {
                     // Kapaktaki ad kitabın resmi; okunacak ad kartın etiketinde.
                     .accessibilityHidden(true)
                     .accessibilityIdentifier("bookCover.title")
-                    .frame(width: max(0, size.width - inset * 2),
+                    .frame(width: max(0, size.width - inset - max(inset, trailingRoom)),
                            height: max(0, size.height * (painted == nil ? 0.57 : 0.40) - inset * 2),
                            alignment: painted == nil ? .leading : .topLeading)
                     .padding(inset)
