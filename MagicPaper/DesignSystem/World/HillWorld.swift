@@ -97,8 +97,10 @@ private struct HillSky: View, Animatable {
             Canvas { context, size in
                 let unit = size.width / 282
                 let base = max(top, size.height * 0.5)
+                // Hareket azaltıldığında tepe dönmez; bulut ortada, balonun arkasında kalmasın.
+                let aside = !lively && turn == 0 ? 0.175 : 0
                 for (i, height) in Self.heights.enumerated() {
-                    let q = HillGeometry.wrap(Double(i) * 2 * .pi / 9 - turn * 0.42)
+                    let q = HillGeometry.wrap(Double(i) * 2 * .pi / 9 - turn * 0.42 + aside)
                     guard abs(q) < 0.8 else { continue }
                     let r = geometry.radius + (70 + height) * unit
                     let x = size.width / 2 + r * CGFloat(sin(q)) + 5 * CGFloat(sin(t * 0.7 + Double(i)))

@@ -15,7 +15,11 @@ struct MPChip: View {
     var height: CGFloat = MPSize.chipHeight
     let action: () -> Void
 
-    enum Style { case solid, dashed }
+    /// `night`: mor gece yüzeyinde seçili çip sarı dolar, kenar çizilmez.
+    enum Style { case solid, dashed, night }
+
+    private var selectedFill: Color { style == .night ? MP.C.introYellow : MPColor.actionPrimary }
+    private var selectedText: Color { style == .night ? MPColor.textPrimary : MPColor.textOnAction }
 
     var body: some View {
         Button(action: action) {
@@ -25,16 +29,18 @@ struct MPChip: View {
                     .multilineTextAlignment(.center)
                     .fixedSize(horizontal: false, vertical: true)
             }
-            .foregroundStyle(isSelected ? MPColor.textOnAction : (style == .dashed ? MPColor.textSecondary : MPColor.textPrimary))
+            .foregroundStyle(isSelected ? selectedText : (style == .dashed ? MPColor.textSecondary : MPColor.textPrimary))
             .padding(.horizontal, MPSpacing.lg)
             .padding(.vertical, MPSpacing.xs)
             // En büyük yazı boyutunda çip uzar, metin kesilmez.
             .frame(minHeight: height)
-            .background(isSelected ? MPColor.actionPrimary : (style == .dashed ? Color.clear : MPColor.backgroundSurface),
+            .background(isSelected ? selectedFill : (style == .dashed ? Color.clear : MPColor.backgroundSurface),
                         in: RoundedRectangle(cornerRadius: height / 2, style: .continuous))
             .overlay {
-                RoundedRectangle(cornerRadius: height / 2, style: .continuous).strokeBorder(isSelected ? MPColor.actionPrimary : (style == .dashed ? MPColor.borderDashed : MPColor.borderKid),
-                                       style: StrokeStyle(lineWidth: 1.5, dash: style == .dashed ? [5, 4] : []))
+                if style != .night {
+                    RoundedRectangle(cornerRadius: height / 2, style: .continuous).strokeBorder(isSelected ? MPColor.actionPrimary : (style == .dashed ? MPColor.borderDashed : MPColor.borderKid),
+                                           style: StrokeStyle(lineWidth: 1.5, dash: style == .dashed ? [5, 4] : []))
+                }
             }
         }
         .buttonStyle(MPPressStyle())

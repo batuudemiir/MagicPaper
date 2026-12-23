@@ -12,6 +12,7 @@ struct IntroSceneBand: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.ragiHoldsStill) private var holdsStill
     @Environment(\.dynamicTypeSize) private var typeSize
+    @Environment(\.locale) private var locale
     @State private var appeared = false
 
     private var shown: Bool { appeared || reduceMotion || holdsStill }
@@ -30,7 +31,7 @@ struct IntroSceneBand: View {
                     ZStack {
                         GroundShadow(width: width * 1.05)
                             .position(x: width / 2, y: GrowingBook<EmptyView>.height(width: width))
-                        GrowingBook(label: SeriesCopy.genitive(book.childName), width: width,
+                        GrowingBook(label: OnboardingCopy.owned(book.childName, locale: locale), width: width,
                                     color: book.friend?.color ?? MP.C.introPurple, thickness: 1.2) {
                             if let friend = book.friend { BookFriend(friend: friend, bookWidth: width) }
                         }

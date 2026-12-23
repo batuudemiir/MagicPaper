@@ -98,6 +98,12 @@ enum OnboardingCopy {
     static let friendQuestion = "%@ yanına kim gelsin?"
     static let friendComes = "%@ gelsin"
 
+    /// "Elif'in"; İngilizce arayüzde "Elif's".
+    static func owned(_ name: String, locale: Locale) -> String {
+        guard !name.isEmpty else { return "" }
+        return locale.language.languageCode?.identifier == "en" ? name + "'s" : SeriesCopy.genitive(name)
+    }
+
     static let all = [trust, haveAccount, start, next, write, hello, promise, accountFirst, nameQuestion,
                       nameSettled, ageQuestion, ageSettled, friendQuestion, friendComes]
 }
