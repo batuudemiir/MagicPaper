@@ -3,6 +3,18 @@
 - Klavye açıkken boşluğa dokunmak onu kapatır; bu alan artık ad alanının satırını kapsamıyor.
 - `IntroFlowTests` klavyenin kendiliğinden açıldığını ve alana yeniden dokununca açık kaldığını ayrı ayrı denetler.
 - Dosya: `OnboardingView`. Ortalanan üst çubuk başlığının referans görüntüleri kaydedildi.
+### 2026-12-23 · claude/project-thread-rff1yz · Kitaplıktan açılan masal kapakta takılmıyor
+
+- Kapak yaprağından başlayan masalda ilk sayfa çevrilince donmuş bir kapak okuyucunun üstünü örtüyor ve gitmiyordu. "Dinle" de aynı yoldan geçiyordu.
+- Uyku masalında arkadaşın gözü lekelenmiyor: tam kapanmak yerine süzülür.
+- Test: `OpeningCoverTests`. Dosyalar: `StoryReaderView`, `ReaderOpeningCover`.
+
+### 2026-12-23 · claude/project-thread-rff1yz · "… gelsin"e basınca bekleme kısaldı
+
+- İlk masal kurulurken ilgi alanları bütün kitaplardan ana iş parçacığında sayılıyordu (simülatörde 545 ms'lik takılmanın çoğu). Artık açılışta arka planda bir kez sayılıyor.
+- İlk açılışta yaşa basınca da bekleme vardı: her yaşın arkadaşları ad yazılırken arka planda hazırlanıyor.
+- "Postacı Postacı Remzi" yazmıyor: adı mesleğiyle başlayanda iş tekrarlanmaz.
+- Test: `StoryPreparationScriptTests`. Dosyalar: `OfflineStoryService`, `OnboardingView`, `StoryPreparationScript`.
 
 ### 2026-12-23 · claude/project-thread-rff1yz · Masal ailem tepede canlı
 

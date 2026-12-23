@@ -1,5 +1,28 @@
 import SwiftUI
 
+/// Kapağın açılışı bir kez olur ve mutlaka biter.
+///
+/// Masal kapak yaprağından başlıyorsa kapak zaten sayfanın kendisidir ve açılış
+/// hiç başlamaz. O zaman da biter: bitmeyince ilk sayfa çevrilir çevrilmez donmuş
+/// bir kapak okuyucunun üstüne geliyor, bir daha gitmiyordu (23 Aralık 2026).
+enum OpeningCover: Int {
+    case waiting, running, done
+
+    func shows(wanted: Bool, onCoverLeaf: Bool) -> Bool {
+        switch self {
+        case .waiting: wanted && !onCoverLeaf
+        case .running: wanted
+        case .done: false
+        }
+    }
+
+    /// Okuyucu açılınca bir kez.
+    func opened(wanted: Bool, onCoverLeaf: Bool) -> OpeningCover {
+        guard self == .waiting else { return self }
+        return wanted && !onCoverLeaf ? .running : .done
+    }
+}
+
 /// Okuyucu bir kapaktan açılınca kapağın sırtından dönüp altındaki sayfayı
 /// göstermesi (hareket seti, 3. aşama). Akşam daha yavaş, kapağın altından
 /// sıcak bir ışık sızar. Süs: dokunuşu almaz, VoiceOver görmez.
