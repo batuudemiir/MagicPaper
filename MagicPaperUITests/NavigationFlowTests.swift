@@ -138,21 +138,30 @@ final class NavigationFlowTests: XCTestCase {
         XCTAssertTrue(app.staticTexts.matching(turned).firstMatch.waitForExistence(timeout: 5))
     }
 
-    func testReleasingParentGateEarlyAndCancellingKeepsChildMode() {
-        let app = launch(["-mpStartTab", "corner"])
+    func testWrongCodeAndCancellingKeepsChildMode() {
+        let app = launch(["-mpStartTab", "corner", "-mpParentCode", "2468"])
         let room = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", "Büyükler için")).firstMatch
         XCTAssertTrue(room.waitForExistence(timeout: 10))
         room.tap()
 
-        let hold = app.buttons["Büyükler için bölümünü aç"]
-        XCTAssertTrue(hold.waitForExistence(timeout: 5))
-        hold.press(forDuration: 0.4)
+        XCTAssertTrue(app.buttons["gateKey.1"].waitForExistence(timeout: 5))
+        for _ in 0..<4 { app.buttons["gateKey.1"].tap() }
         XCTAssertFalse(app.buttons["Çocuk modu"].waitForExistence(timeout: 2))
-        XCTAssertTrue(hold.exists)
+        XCTAssertTrue(app.buttons["gateKey.1"].exists)
 
         app.buttons["Geri"].tap()
         XCTAssertTrue(room.waitForExistence(timeout: 5))
         XCTAssertFalse(app.buttons["Çocuk modu"].exists)
+    }
+
+    func testRightCodeOpensParentRoom() {
+        let app = launch(["-mpStartTab", "corner", "-mpParentCode", "2468"])
+        let room = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", "Büyükler için")).firstMatch
+        XCTAssertTrue(room.waitForExistence(timeout: 10))
+        room.tap()
+        XCTAssertTrue(app.buttons["gateKey.2"].waitForExistence(timeout: 5))
+        for digit in ["2", "4", "6", "8"] { app.buttons["gateKey.\(digit)"].tap() }
+        XCTAssertTrue(app.buttons["Çocuk modu"].waitForExistence(timeout: 8))
     }
 
     /// "Çocuk modu" odayı kapatır, çocuk bıraktığı sekmede olur.
@@ -162,6 +171,6 @@ final class NavigationFlowTests: XCTestCase {
         XCTAssertTrue(kid.waitForExistence(timeout: 15))
         kid.tap()
         XCTAssertTrue(app.staticTexts["Kitaplık"].waitForExistence(timeout: 5))
-        XCTAssertFalse(app.buttons["Çocuk modu"].exists)
+        XCTAssertTrue(app.buttons["Çocuk modu"].waitForNonExistence(withTimeout: 5))
     }
 }

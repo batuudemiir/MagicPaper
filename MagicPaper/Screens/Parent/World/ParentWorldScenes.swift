@@ -33,7 +33,7 @@ struct WeekStreetScene: View {
         }
         .frame(width: stage.width, height: stage.height)
         .contentShape(Rectangle())
-        .onTapGesture(coordinateSpace: .local) { point in choose(at: point) }
+        .onTapGesture { point in choose(at: point) }
         .onAppear { if run == 0 { run = 1 } }
         .onChange(of: minutes) { old, _ in
             before = WeekStreet(minutes: old)
@@ -97,7 +97,7 @@ struct WeekStreetScene: View {
             .padding(.vertical, MPSpacing.xxs)
             .background(MP.C.Room.white, in: Capsule())
             .fixedSize()
-            .position(x: spot(day).x, y: spot(day).y - (top + 14) * stage.unit)
+            .position(x: spot(day).x, y: max(12 * stage.unit, spot(day).y - (top + 14) * stage.unit))
             .transition(.scale(scale: 0.4).combined(with: .opacity))
             .id(day)
     }
@@ -206,8 +206,6 @@ struct ChildHousesScene: View {
                         }
                     }
                     .buttonStyle(MPPressStyle())
-                    .accessibilityElement(children: .ignore)
-                    .accessibilityAddTraits(.isButton)
                     .accessibilityLabel(child.name)
                     .accessibilityValue(line(child))
                 }
@@ -221,8 +219,6 @@ struct ChildHousesScene: View {
                         }
                     }
                     .buttonStyle(MPPressStyle())
-                    .accessibilityElement(children: .ignore)
-                    .accessibilityAddTraits(.isButton)
                     .accessibilityLabel("Profil ekle")
                 }
             }

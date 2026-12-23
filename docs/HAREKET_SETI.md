@@ -101,6 +101,12 @@ Dört aşama da yazıldı (3. aşama nadir büyük anlar, 4. aşama diğer ekran
 | Rozet anı | Mühür | 1 |
 | Seri bitişi | Beş kitap halkada döner, tek ciltte birleşir (gündüz, ilk bitişte) | 3 |
 | Ellinci masal | 49 sayısı 50'ye yuvarlanır, son beş kitap geçit yapar (gündüz, bir kez) | 3 |
+| Profil, Büyükler için kartı | Tepedeki küçük kapı; dokununca büyüyüp tam ekran kapı olur | Tepe dünyası |
+| Büyükler için kapısı | Kilit gevşeyip düşer, kapı döner, ışığa girilir; yanlış şifrede kapı sallanır, fenerler söner. "Çocuk modu"nda kapı kapanıp karta küçülür | Tepe dünyası |
+| Büyükler için | Haftanın sokağı: okunan gün ev olup yükselir, pencereleri tek tek yanar; okunmayan gün ağaç. Dokununca o günün süresi | Tepe dünyası |
+| Okuma ve uyku | Ay sürüklenir, gök kararır, evin ışıkları söner; süre bir mumdur, uzar kısalır | Tepe dünyası |
+| Ayarlar | Her çocuk tepede bir ev, sırayla yükselir | Tepe dünyası |
+| Alt ayarlar | Tepe döner, ortadaki şekil işini bir kez yapar (dokununca yine); bölümler sırayla gelir, satır simgeleri bir kez kıpırdar | Tepe dünyası |
 | Boş durumlar (`MPStateView`) ve konuşan Ragi (`MascotSays`) | Ragi dokununca tepki verir | 1 |
 | İlk açılış ve açılış perdesi | Kendi dili var; Ragi'nin yeni eklemlerini kendiliğinden alır | 1 |
 
@@ -110,7 +116,6 @@ Dört aşama da yazıldı (3. aşama nadir büyük anlar, 4. aşama diğer ekran
 |---|---|
 | Okunan sayfa | Masalın kendisi kahraman; hareket yalnızca çocuk dokununca |
 | Gece masal sonu, Uyku modu, okuma vakti doldu | Uykuya geçiş; yalnızca yavaş nefes ve solma |
-| Büyükler için ve bütün ebeveyn sayfaları | İş yapılan yer; yalnızca düğme hissi |
 | Paywall, abonelik bitti | Satın alma kararı hareketle itilmez |
-| Ebeveyn kapısı, giriş, onay, silme | Güven anı |
+| Giriş, onay, silme | Güven anı |
 | Hata | Yalnızca Ragi ve söz; sarsma, kırmızı parlama yok |

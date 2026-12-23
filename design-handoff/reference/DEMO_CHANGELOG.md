@@ -1,3 +1,13 @@
+### 2026-12-23 · claude/project-thread-0p1ish · Büyükler için ve Ayarlar tepe dünyasında
+
+- Giriş: basılı tutma kalktı. Profildeki kart tepedeki küçük bir kapı; Face ID ya da Touch ID açar, yoksa dört rakamlı büyük şifresi. Şifre yalnızca bu cihazda, Anahtar Zinciri'nde. İlk girişte çarpma sorusundan sonra kurulur; üç yanlışta 30 saniye beklenir; unutulursa hesaba yeniden girilir.
+- Paylaşma, silme, profil ekleme gibi kapılı işler de aynı kapıdan geçer. Giriş ekranındaki soru çarpma olarak kaldı (o sırada şifre henüz yok).
+- "Büyükler için"de çubuk grafiğin yerine haftanın sokağı. Uyku saati ve günlük süre kendi sayfasında.
+- Ayarlar'da çocuklar tepede birer ev. Yeni "Giriş" bölümü. Destek pencereden sayfaya çıktı.
+- Bütün alt ayarlar aynı çatıda: `ParentWorldPage`. Satın alma, hesap silme ve onay ekranları sakin kaldı.
+- Info.plist: `NSFaceIDUsageDescription`.
+- Test: `ParentGateTests`, `RoomMotionTests`, `NavigationFlowTests` (basılı tutma testi şifreye çevrildi). Dosyalar: `Screens/Parent/Gate`, `Screens/Parent/World`.
+
 ### 2026-12-23 · claude/project-thread-rff1yz · Masal ailem tepede canlı
 
 - Masal ailem kişileri simgeli yuvarlak yerine kendi kuklalarıyla gelir: kardeş, arkadaş, hayali arkadaş ve yedi hayvan (kedi, köpek, tavşan, kuş, balık, kaplumbağa, hamster). Basit şekillerden çizilir, resim dosyası yok; dört görünümden biri kişinin kimliğinden gelir ve değişmez.

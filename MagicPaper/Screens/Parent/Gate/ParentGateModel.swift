@@ -230,9 +230,6 @@ struct ParentGateState: Equatable {
         step = .face
     }
 
-    /// "Şifreye dön": unutmadıysa yeniden dener.
-    mutating func rememberedCode() { useCode() }
-
     mutating func forgot() {
         guard step == .code else { return }
         typed = ""

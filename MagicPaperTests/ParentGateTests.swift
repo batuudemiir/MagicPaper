@@ -115,4 +115,14 @@ final class ParentGateTests: XCTestCase {
         elsewhere.recovered(signedIn: true)
         XCTAssertEqual(elsewhere.step, .code)
     }
+
+    func testFaceButtonWaitsForLockout() {
+        var state = ParentGateState(hasCode: true, biometryOn: true, offersBiometry: false)
+        state.useCode(missed: false)
+        for _ in 0..<3 { _ = typeIn("1111", &state) }
+        state.useBiometry(at: now)
+        XCTAssertEqual(state.step, .code)
+        state.useBiometry(at: now.addingTimeInterval(31))
+        XCTAssertEqual(state.step, .face)
+    }
 }
