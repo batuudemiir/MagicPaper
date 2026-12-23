@@ -13,7 +13,12 @@
 - "Masal bitti!" sonunda donma: "Devam ettir" sorusu kitabın kataloğunu ana iş parçacığında okuyordu (Mac'te 0,75 ve 1,03 sn). Cevap masal açılınca arka planda hazırlanır ve saklanır; serisiz masalda büyük an için hiç sorulmaz.
 - Sahnenin saati ilk kare çizilince başlar: kurulum uzasa da sayfanın çekilişi atlanmaz.
 - Gece uyuyan arkadaş hep kendi uyuyan çizimidir (beşi de havuzda vardı). Kuklanın gözünü kapatmak burnu ve kaşı da sıkıştırıyordu. Okuma vakti dolunca göz daha az kısılır.
+- "Ana sayfaya dön"de ana sayfa düğmeye basınca, okuyucunun altında kurulur: kahramanın atlayışı ile kitabın uçuşu arasında bekleme kalmaz.
 - Test: `EndingMotionTests`, `HistoricalSeriesTests`. Dosyalar: `EndingParts`, `EndingShow`, `EndingStage`, `StoryEndingLeaf`, `OfflineStoryService`, `SeriesManager`, `MPMilestone`.
+
+### 2026-12-24 · claude/project-thread-rff1yz · Gök renk değiştirirken beyazlamıyor
+
+- Masal sonundan yıldız kutlamasına geçerken gök yarım saniye soluyordu. Dosya: `WorldScenery` (`SpreadingSky`).
 
 ### 2026-12-23 · claude/project-thread-rff1yz · Kitaplıktan açılan masal kapakta takılmıyor
 

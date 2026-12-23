@@ -188,10 +188,12 @@ struct StoryEndingLeaf: View {
             return
         }
         let turn = player.turn
+        // Ana sayfa okuyucunun altında şimdi kurulur: sahnenin saati ilk kareyi bekler,
+        // iş atlayışla uçuşun arasına düşmez.
+        app.router.tab = .home
         withAnimation(MP.M.easeOut) { leaving = true }
         player.play(.home, rolls: false, base: turn, cues: [.init(at: MP.M.EndingHomeBeat.inside) { MPSound.play(.page) }]) {
             app.endingFlight = EndingFlight(cast: cast, turn: turn, large: typeSize.isAccessibilitySize)
-            app.router.tab = .home
             var still = Transaction()
             still.disablesAnimations = true
             withTransaction(still) { onClose() }
