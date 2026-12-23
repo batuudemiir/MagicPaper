@@ -15,7 +15,9 @@ struct SpreadingSky: View {
 
     var body: some View {
         ZStack {
-            Rectangle().fill(base ?? color)
+            // Zemin eski renge hemen geçer. Canlandırılmış bir değişimin içinde
+            // solarak geçince, eski daire giderken gök bir an beyazlıyordu.
+            Rectangle().fill(base ?? color).transaction { $0.animation = nil }
             if reduceMotion {
                 Rectangle().fill(color).id(turns).transition(.opacity)
             } else if turns > 0 {

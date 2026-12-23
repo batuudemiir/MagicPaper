@@ -1,3 +1,7 @@
+### 2026-12-24 · claude/project-thread-rff1yz · Gök renk değiştirirken beyazlamıyor
+
+- Masal sonundan yıldız kutlamasına geçerken gök yarım saniye soluyordu. Dosya: `WorldScenery` (`SpreadingSky`).
+
 ### 2026-12-23 · claude/project-thread-rff1yz · Kitaplıktan açılan masal kapakta takılmıyor
 
 - Kapak yaprağından başlayan masalda ilk sayfa çevrilince donmuş bir kapak okuyucunun üstünü örtüyor ve gitmiyordu. "Dinle" de aynı yoldan geçiyordu.
