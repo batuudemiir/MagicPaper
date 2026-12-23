@@ -54,6 +54,18 @@ enum LittleCreationCopy {
         return MPVoiceLine(key: key, text: text, pitch: pitch(for: companionID))
     }
 
+    /// Masal ailem kişisi öne gelince. Adı aileye özel, kaydı olamaz: okul
+    /// öncesinde cihazın sesi okur, `allLines`'ta yoktur.
+    static func familyIntro(name: String, relation: FamilyRelationKind) -> MPVoiceLine {
+        let text = switch relation {
+        case .sibling: "\(name) çoktan hazır, seni bekliyor."
+        case .friend: "\(name) sana el sallıyor!"
+        case .animal: "\(name) da masala girmek istiyor."
+        case .imaginary: "\(name) burada! Onu yalnızca sen görüyorsun."
+        }
+        return MPVoiceLine(key: keyPrefix + "tanitim_aile", text: text)
+    }
+
     static let surpriseIntro = MPVoiceLine(key: keyPrefix + "tanitim_surpriz",
                                            text: "Sürpriz! Kim gelecek, birlikte göreceğiz.")
 

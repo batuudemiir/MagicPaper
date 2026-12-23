@@ -57,10 +57,11 @@ enum OnboardingStep: Int, CaseIterable, Identifiable {
 /// İlk masalın arkadaşı: yalnızca gerçekten yazılabilen seçenek sorulur.
 @MainActor
 enum FirstStoryFriends {
-    /// Bu yaşa masalı yazılmış arkadaşlar, çarkın sırasıyla. İkiden azsa seçim
+    /// Bu yaşa masal yazılabilen arkadaşlar, çarkın sırasıyla; "Masal yaz"daki tepeyle
+    /// aynı liste, her yaşta (karar: 23 Aralık 2026, Batuhan). İkiden azsa seçim
     /// değildir: boş döner ve soru atlanır.
     static func offered(age: Int, source: any StoryChoiceSource) -> [WorldFriend] {
-        let ids = Set(source.pilotFriendChoices(age: age).map(\.id))
+        let ids = Set(source.worldFriends(age: age).map(\.id))
         let friends = WorldFriend.allCases.filter { ids.contains($0.companionID) }
         return friends.count > 1 ? friends : []
     }
@@ -71,7 +72,7 @@ enum FirstStoryFriends {
                      source: any StoryChoiceSource) throws -> (mode: StoryMode, companionID: String?) {
         let surprise = try source.resolveMode(strategy: .surprise, requested: nil, forAge: age, recent: recent)
         guard let companionID else { return (surprise, nil) }
-        let modes = source.pilotModes(forCompanionID: companionID, age: age)
+        let modes = source.worldModes(forCompanionID: companionID, age: age)
         guard let first = modes.first else { return (surprise, nil) }
         return (modes.contains(surprise) ? surprise : first, companionID)
     }
@@ -87,7 +88,7 @@ enum OnboardingCopy {
     static let write = "Masalı yaz"
 
     static let hello = "Merhaba, ben Ragi."
-    /// "Üç soru" değil: 5-6 yaş dışında arkadaş sorulmaz, soru sayısı yaşa bağlı.
+    /// "Üç soru" değil: yazılabilen arkadaş yoksa üçüncü soru atlanır.
     static let promise = "Birkaç soru soracağım, cevaplarından bir masal yazılacak."
     /// "Önce masal" kapalıyken soru yok; uygulamanın ne olduğu söylenir.
     static let accountFirst = "Kahramanı çocuğun olan masallar. Her akşam yeniden yazılır, kitaplığında kalır."

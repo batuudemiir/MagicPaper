@@ -1,3 +1,33 @@
+### 2026-12-23 · claude/project-thread-rff1yz · Masal ailem tepede canlı
+
+- Masal ailem kişileri simgeli yuvarlak yerine kendi kuklalarıyla gelir: kardeş, arkadaş, hayali arkadaş ve yedi hayvan (kedi, köpek, tavşan, kuş, balık, kaplumbağa, hamster). Basit şekillerden çizilir, resim dosyası yok; dört görünümden biri kişinin kimliğinden gelir ve değişmez.
+- Her biri durduğu yerde nefes alır, göz kırpar; öne gelince ve seçilince kendi hareketini yapar (arkadaş el sallar, kaplumbağa kabuğuna çekilir, balık takla atar). Uyku masalında uyur, kitabın içine girer.
+- Kendi cümlesi ve göğü var. İki kişilik sınır kalktı: abonelikte açık olan herkes durur, yüzler yediden çoksa beşerli sıralara bölünür.
+- "… gelsin"e ilk basışta ses sistemi kurulduğu için ekran donuyordu (Mac'te 2,4 sn): artık yalnızca gerçekten ses çalınacağında, arka planda hazırlanıyor. Tür kartından açılış eski adımı bir kare çizmiyor.
+- Tepe ile yüz sırası hep aynı kişiyi gösterir; kukla kendi göğünde kaybolmaz.
+- Test: `FamilyDollTests`, `CreationMotionTests`. Dosyalar: `FamilyDoll`, `FamilyDollFigure`, `WorldActor`, `CreationPanels`, `LittleCreationCopy`, `MPTheme`.
+
+### 2026-12-23 · claude/project-thread-rff1yz · Yeni masal oluşturma akışı bütün yaşlarda
+
+- "Kim gelsin?" → "ne yapalım?" → konu tepe dünyası artık 3-10 yaşın hepsinde, ebeveyn alanında, ana sayfadaki tür kartlarında ve "Bu karakterle masal yaz"da açılıyor. Eski düz adımlar yalnızca beşliden kimse o çocuğa yazılamıyorsa kalır.
+- 5-6 yaş aynı. Öbür yaşlarda arkadaşlar asıl motorun gerçekten yazabildikleri: öğrenme ve macerada beşi de, uyku öncesinde yalnızca Kestane ve Yıldız. Öbür konular Sürpriz'le seçilebilir.
+- Tür kartından gelince tür yeniden sorulmaz. Özel günler konu adımında karo. "Bana sürpriz yap" okuyan çocukta ve ebeveynde, Sürpriz seçilince tür adımının altında.
+- Okuyan çocukta ve ebeveynde soru kendiliğinden okunmaz, hoparlör çalar.
+- Kalktı: masal yazarken "Yeni karakter" (Masal ailem sayfasında duruyor) ve beşli dışındaki arkadaşı adıyla seçmek.
+- `MPFeatures.isTestFlight` beş arkadaşla aynı kanalı kullanır.
+- İlk açılıştaki "Kim gelsin?" sorusu da her yaşta sorulur (`FirstStoryFriends`), aynı listeyle.
+- Test: `LittleFriendFirstTests` (4 yeni), `NavigationFlowTests` arkadaşın iki dokunuşuna göre düzeltildi.
+
+### 2026-12-23 · claude/project-thread-rff1yz · Mac'ten kurulan hızlı sürümde beş arkadaş açık
+
+- Release derlemesi beş arkadaşı yalnızca TestFlight makbuzuyla açıyordu. Mac'ten telefona kurulan Release sürüm artık TestFlight gibi sayılır (`embedded.mobileprovision`). App Store kurulumunda değişen yok: orada kapalı.
+- Test: `StoryRuntimeRouterTests`.
+
+### 2026-12-23 · claude/project-thread-zgwkhm · Üst çubuk başlığı ortada
+
+- "Ebeveyn onayı" ve "Kim okuyor?" başlıkları yaklaşık 25 pt sağdaydı: `MPTopBar` sağ tarafı boşken yer bırakmıyordu. Artık iki yanda aynı pay var. Sağında düğme olan ekranlar değişmedi.
+- Dosya: `MPNavigationChrome`. Referans görüntüler yeniden kaydedildi.
+
 ### 2026-12-23 · claude/project-thread-rff1yz · Akıcılık, ikinci tur (ölçümden sonra)
 
 - Okuyucu kapanırken bekleme: okunan bir ses yokken de ses oturumu kapatılıyor ve cihazın sesi ilk kez kuruluyordu. `MPSpeech.stop()` artık boşken hiçbir şey yapmaz.

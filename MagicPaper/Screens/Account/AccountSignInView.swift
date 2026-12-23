@@ -45,6 +45,7 @@ struct AccountSignInView: View {
                                 .mpText(.page)
                                 .foregroundStyle(MPColor.textPrimary)
                                 .accessibilityAddTraits(.isHeader)
+                                .accessibilityIdentifier("account.heading")
                             Text(LocalizedStringKey(afterFirstStory ? AccountCopy.afterFirstStoryBody : AccountCopy.signInBody))
                                 .mpText(.body)
                                 .foregroundStyle(MPColor.textSecondary)

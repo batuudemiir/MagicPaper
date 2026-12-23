@@ -382,6 +382,33 @@ enum MP {
             static let ground      = Palette.murekkep900.opacity(0.14)
         }
 
+        /// Masal ailem kuklaları (karar: 23 Aralık 2026, Batuhan): her görünümün
+        /// kendi giysisi, saçı ve tüyü. Yüz ahşap rengidir, ten seçimi değildir.
+        enum Doll {
+            static let outfit      = [Palette.mor500, Palette.yesim400, Palette.mercan400, Palette.deniz400]
+            static let outfitShade = [Palette.mor600, Palette.yesim500, Palette.mercan500, Palette.gece400]
+            static let hair        = [Palette.gul500, Palette.sacKahve, Palette.sacSiyah, Palette.sacKizil]
+            static let fur         = [Palette.kagit500, Palette.tasLilaKoyu, Palette.mantarSap, Palette.tenBugday]
+            static let furShade    = [Palette.kahve400, Palette.murekkep300, Palette.kagit400, Palette.govde]
+            static let bright      = [Palette.yesim300, Palette.mercan300, Palette.hardal400, Palette.gece300]
+            static let brightShade = [Palette.yesim400, Palette.mercan400, Palette.hardal500, Palette.gece400]
+            static let dream       = [Palette.morLavanta, Palette.yesim200, Palette.gul200, Palette.gokKestane]
+            static let dreamShade  = [Palette.mor400, Palette.yesim300, Palette.gul300, Palette.gece300]
+            static let shell       = [Palette.yesim400, Palette.govde, Palette.mor500, Palette.deniz400]
+            static let shellShade  = [Palette.yesim300, Palette.mantarTuruncu, Palette.morLavanta, Palette.gokKestane]
+
+            static let wood  = Palette.hardal100
+            static let belly = Palette.kagit50
+            static let ink   = Palette.murekkep900
+            static let white = Palette.kagit0
+            static let cheek = Palette.mantarPembe.opacity(0.8)
+            static let beak  = Palette.mantarTuruncu
+            static let skin  = Palette.yesim200
+            static let water = Palette.gokKestane.opacity(0.75)
+            static let glass = Palette.kagit0.opacity(0.42)
+            static let glow  = Palette.hardal300
+        }
+
         /// Masal oluşturma adımları ve Masal yazılıyor (karar: 23 Aralık 2026,
         /// Batuhan). Gündüz göğünde yazı mürekkep, yazılırken ve gece beyaz.
         enum Creation {

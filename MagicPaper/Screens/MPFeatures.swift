@@ -51,9 +51,9 @@ enum MPFeatures {
         #endif
     }
 
-    /// TestFlight kurulumu: makbuz sanal alandan gelir. App Store'da `receipt`.
+    /// TestFlight kurulumu ya da Mac'ten kurulan hızlı sürüm (`StoryRuntimeFlags.currentChannel`).
     static var isTestFlight: Bool {
-        Bundle.main.appStoreReceiptURL?.lastPathComponent == "sandboxReceipt"
+        StoryRuntimeFlags.currentChannel == .testFlight
     }
 }
 

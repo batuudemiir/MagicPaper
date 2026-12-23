@@ -126,6 +126,11 @@ struct FiveFriendsChoiceSource: StoryChoiceSource {
         base.legacyWritableCompanionIDs(mode: mode, age: age, topicID: topicID)
     }
 
+    func companionChoice(id: String) -> CompanionChoice? { catalogChoice(id) }
+    func canWrite(occasionID: String, mode: StoryMode, companionID: String?, age: Int) -> Bool {
+        base.canWrite(occasionID: occasionID, mode: mode, companionID: companionID, age: age)
+    }
+
     func authoredBands() -> [AgeBand] { base.authoredBands() }
     func availableModes(forAge age: Int) -> [StoryMode] { base.availableModes(forAge: age) }
     func topicChoices(forAge age: Int, mode: StoryMode) -> [StoryTopicChoice] { base.topicChoices(forAge: age, mode: mode) }
