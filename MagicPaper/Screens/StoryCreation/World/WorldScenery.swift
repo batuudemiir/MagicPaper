@@ -242,7 +242,7 @@ struct CreationBook: View {
         switch actor {
         case .friend(let friend):
             BookFriend(friend: friend, bookWidth: width).scaleEffect(inside, anchor: .bottom)
-        case .medal, .surprise:
+        case .family, .medal, .surprise:
             VStack {
                 Spacer(minLength: 0)
                 WorldActorFigure(actor: actor, height: height * 0.42, lively: false).scaleEffect(inside, anchor: .bottom)

@@ -46,24 +46,28 @@ final class OnboardingFlowTests: XCTestCase {
 
     // MARK: Arkadaş
 
-    func testOnlyWritableFriendsAreOffered() async throws {
+    /// Her yaşta "Masal yaz"daki liste; bayrak kapalıyken de asıl motorun yazdıkları.
+    func testEveryAgeIsAskedForAWritableFriend() async throws {
         let source = try await source()
         let disabled = try await self.source(enabled: false)
-        let friends = FirstStoryFriends.offered(age: 6, source: source)
-        XCTAssertGreaterThan(friends.count, 1)
-        // Beşlinin masalı olmayan yaşta ve bayrak kapalıyken soru sorulmaz.
-        XCTAssertTrue(FirstStoryFriends.offered(age: 4, source: source).isEmpty)
-        XCTAssertTrue(FirstStoryFriends.offered(age: 10, source: source).isEmpty)
-        XCTAssertTrue(FirstStoryFriends.offered(age: 6, source: disabled).isEmpty)
+        for choices in [source, disabled] {
+            for age in [4, 6, 8, 10] {
+                let friends = FirstStoryFriends.offered(age: age, source: choices)
+                XCTAssertGreaterThan(friends.count, 1, "\(age) yaş")
+                XCTAssertEqual(Set(friends.map(\.companionID)), Set(choices.worldFriends(age: age).map(\.id)), "\(age) yaş")
+            }
+        }
     }
 
     /// "Kestane gelsin" bir sözdür: plan o arkadaşı ve onunla yazılabilen bir modu taşır.
     func testPlanKeepsTheChosenFriend() async throws {
         let source = try await source()
-        for friend in FirstStoryFriends.offered(age: 6, source: source) {
-            let plan = try FirstStoryFriends.plan(companionID: friend.companionID, age: 6, recent: [], source: source)
-            XCTAssertEqual(plan.companionID, friend.companionID)
-            XCTAssertTrue(source.pilotModes(forCompanionID: friend.companionID, age: 6).contains(plan.mode), friend.name)
+        for age in [4, 6, 8, 10] {
+            for friend in FirstStoryFriends.offered(age: age, source: source) {
+                let plan = try FirstStoryFriends.plan(companionID: friend.companionID, age: age, recent: [], source: source)
+                XCTAssertEqual(plan.companionID, friend.companionID, "\(age) \(friend.name)")
+                XCTAssertTrue(source.worldModes(forCompanionID: friend.companionID, age: age).contains(plan.mode), "\(age) \(friend.name)")
+            }
         }
         let surprise = try FirstStoryFriends.plan(companionID: nil, age: 6, recent: [], source: source)
         XCTAssertNil(surprise.companionID)

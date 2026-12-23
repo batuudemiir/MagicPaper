@@ -101,6 +101,15 @@ struct SeatWheel: Equatable {
     var seat: Int { ((turn % count) + count) % count }
     var position: Double { Double(turn) + drag }
 
+    /// Koltuklar değişince (kardeş profile geçiş, Masal ailem'e ekleme): öndeki
+    /// önde kalır; gittiyse ya da daha dönülmediyse baştaki koltuktan.
+    func reseated(from old: [String], to new: [String], startSeat: Int) -> SeatWheel {
+        guard turn != 0, old.indices.contains(seat), let front = new.firstIndex(of: old[seat]) else {
+            return SeatWheel(count: new.count, seat: startSeat)
+        }
+        return SeatWheel(count: new.count, seat: front)
+    }
+
     /// Kısa yoldan döner. Olmayan koltuk hiçbir şey yapmaz.
     mutating func go(to seat: Int) {
         guard (0..<count).contains(seat) else { return }

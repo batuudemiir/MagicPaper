@@ -7,6 +7,18 @@ final class CreationMotionTests: XCTestCase {
 
     // MARK: - Arkadaş çarkı
 
+    /// Koltuk eklenince yüz sırası ile tepe aynı kişiyi gösterir (23 Aralık 2026, simülatörde görüldü).
+    func testNewSeatsKeepTheWheelAndTheFacesTogether() {
+        let old = ["a", "b", "c", "surprise"], new = ["a", "b", "c", "family", "surprise"]
+        var wheel = SeatWheel(count: 4).reseated(from: old, to: new, startSeat: 0)
+        XCTAssertEqual(wheel.count, 5)
+        wheel.go(to: 3)
+        XCTAssertEqual(SeatWheel.offset(of: 3, at: wheel.position, count: new.count), 0)
+        XCTAssertEqual(SeatWheel(count: 4, seat: 3).reseated(from: old, to: new, startSeat: 0).seat, 4)
+        XCTAssertEqual(SeatWheel(count: 4).reseated(from: old, to: new, startSeat: 3).seat, 3)
+        XCTAssertEqual(SeatWheel(count: 5, seat: 3).reseated(from: new, to: old, startSeat: 0).seat, 0)
+    }
+
     func testTheWheelTakesTheShortWayAround() {
         var wheel = SeatWheel(count: 6)
         wheel.go(to: 5)
