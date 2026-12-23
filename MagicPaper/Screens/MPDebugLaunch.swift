@@ -29,9 +29,14 @@ enum MPDebugLaunch {
         defaults.bool(forKey: "mpIntroReduceMotion") ? true : nil
     }
 
-    static var introPage: IntroPage? {
-        defaults.string(forKey: "mpIntroPage").flatMap(Int.init).flatMap(IntroPage.init(rawValue:))
+    /// `mpOnboardingStep`: ilk açılışın bir durağı (0 karşılama ... 3 arkadaş), örnek
+    /// cevaplarla, yerine oturmuş.
+    static var onboardingStep: OnboardingStep? {
+        defaults.string(forKey: "mpOnboardingStep").flatMap(Int.init).flatMap(OnboardingStep.init(rawValue:))
     }
+
+    /// `mpOnboardingStill`: ilk açılışta süren hareketler kapalı (UI testleri).
+    static var onboardingStill: Bool { defaults.bool(forKey: "mpOnboardingStill") }
 
     static var isDemo: Bool { defaults.bool(forKey: "mpDemo") }
     static var startsInParent: Bool { defaults.bool(forKey: "mpStartParent") }

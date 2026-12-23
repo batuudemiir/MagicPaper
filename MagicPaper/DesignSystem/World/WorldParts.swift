@@ -103,12 +103,14 @@ private struct BubbleShape: Shape {
 struct DroppingWords: View {
     let text: String
     var animated = true
+    @Environment(\.locale) private var locale
     @State private var progress: Double = 0
 
     private var duration: Double { 0.4 + Double(text.count) * 0.012 }
 
     var body: some View {
-        let words = Text(LocalizedStringKey(text))
+        // Ad içeren cümle hazır gelir: anahtar değilse olduğu gibi yazılır.
+        let words = Text(verbatim: MPAppLanguage.interfaceText(text, locale: locale))
         Group {
             if animated, #available(iOS 18.0, *) {
                 words.textRenderer(DropRenderer(progress: progress))

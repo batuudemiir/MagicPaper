@@ -28,7 +28,7 @@ struct ParentConsentView: View {
     var body: some View {
         VStack(spacing: 0) {
             ScrollView(showsIndicators: false) {
-                IntroSceneBand()
+                IntroSceneBand(height: 170)
                 MPTopBar(title: "Ebeveyn onayı") { EmptyView() }
                     .padding(.horizontal, MPSpacing.screenH)
                 VStack(alignment: .leading, spacing: MPSpacing.xl) {
