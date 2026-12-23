@@ -52,6 +52,12 @@ struct ContentView: View {
             .environmentObject(app)
             .environmentObject(settings)
             .mpToast($app.toast)
+            .task(id: profileManager.currentProfile.map { "\($0.id) \($0.age)" }) {
+                // Masal yazma adımlarının cevapları, çocuk daha dokunmadan.
+                guard let profile = profileManager.currentProfile else { return }
+                OfflineStoryService.shared.currentSafety = profile.effectiveSafety
+                await OfflineStoryService.shared.warmChoices(forAge: profile.age)
+            }
             .task {
                 // İçerik akışı (FAZ 15): yeni günün masalı yeniden başlatmadan gelir.
                 await RemoteContentService.shared.refresh()

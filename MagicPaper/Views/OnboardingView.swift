@@ -284,7 +284,9 @@ struct OnboardingView: View {
     private func bottom(insets: EdgeInsets) -> some View {
         VStack(spacing: MP.S.x2) {
             MPButton(title: buttonTitle, size: .hero, fullWidth: true, chunky: true, action: advance)
-                .disabled(!answered || starting)
+                .disabled(!answered)
+                // Kapalı düğme griye döner; masal açılırken renk kalsın, dokunuş kesilsin.
+                .allowsHitTesting(!starting)
                 .accessibilityIdentifier("onboarding.start")
             if step == .greeting {
                 VStack(spacing: MP.S.x1) {
@@ -512,7 +514,9 @@ struct OnboardingView: View {
 
     private func friendPanel(size: CGSize) -> some View {
         ZStack(alignment: .top) {
-            Color.clear.contentShape(Rectangle()).gesture(wheelDrag(width: size.width))
+            Color.clear.contentShape(Rectangle())
+                // Yarıda kesilen kaydırmada çark arada kalmaz.
+                .mpGesture(wheelDrag(width: size.width)) { if wheel.pull != 0 { turnWheel(0) } }
                 .onTapGesture { playFriend(after: 0) }
                 .accessibilityHidden(true)
             Text(verbatim: question)

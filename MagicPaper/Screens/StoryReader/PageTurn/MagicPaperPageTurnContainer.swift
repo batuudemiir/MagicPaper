@@ -59,14 +59,16 @@ struct MagicPaperPageTurnContainer<Page: View>: View {
             }
             .onDisappear { queuedTurn = nil; state.reset() }
             .contentShape(Rectangle())
-            .gesture(
+            .mpGesture(
                 DragGesture(minimumDistance: 10)
                     .onChanged { value in
                         handleDragChanged(value: value, width: width)
                     }
                     .onEnded { value in
                         handleDragEnded(value: value, width: width)
-                    }
+                    },
+                // Kaydırma yarıda kesildi: sayfa kıvrık kalıp dokunuşu yutmaz.
+                settled: { if state.phase == .dragging { layBack() } }
             )
             .onTapGesture(coordinateSpace: .local) { location in
                 handleTap(location: location, width: width)
@@ -130,8 +132,8 @@ struct MagicPaperPageTurnContainer<Page: View>: View {
         let velocity = value.velocity.width
         let shouldComplete = MagicPaperPageTurnGesture.shouldComplete(progress: state.progress, velocity: velocity, direction: direction)
         
-        let interaction = state.interactionID
         if shouldComplete {
+            let interaction = state.interactionID
             state.phase = .completing
             withAnimation(MP.M.pageFinish(from: Double(state.progress)), completionCriteria: .logicallyComplete) {
                 state.progress = 1
@@ -141,12 +143,18 @@ struct MagicPaperPageTurnContainer<Page: View>: View {
                 onTurnCompleted(direction)
             }
         } else {
-            state.phase = .cancelling
-            withAnimation(MP.M.easeOut, completionCriteria: .removed) {
-                state.progress = 0
-            } completion: {
-                if state.interactionID == interaction, state.phase == .cancelling { state.reset() }
-            }
+            layBack()
+        }
+    }
+
+    /// Yarım bırakılan sayfa yerine yatar.
+    private func layBack() {
+        let interaction = state.interactionID
+        state.phase = .cancelling
+        withAnimation(MP.M.easeOut, completionCriteria: .removed) {
+            state.progress = 0
+        } completion: {
+            if state.interactionID == interaction, state.phase == .cancelling { state.reset() }
         }
     }
     

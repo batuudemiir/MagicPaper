@@ -194,7 +194,7 @@ struct CreationWorldView: View {
             .zIndex(6)
         }
         .contentShape(Rectangle())
-        .gesture(pull(width: size.width), including: stage == .friend && !busy ? .all : .subviews)
+        .mpGesture(pull(width: size.width), including: stage == .friend && !busy ? .all : .subviews, settled: settleWheel)
     }
 
     /// Arkadaşlar tepede. Seçilince ötekiler tepenin ardına iner.
@@ -335,6 +335,15 @@ struct CreationWorldView: View {
             }
     }
 
+    /// Kaydırma yarıda kesildi (ikinci parmak, düğmeye basılması): çark iki
+    /// koltuk arasında kalmaz. Arkadaş seçildiyse ona, yoksa en yakına oturur.
+    private func settleWheel() {
+        guard wheel.drag != 0 else { return }
+        withAnimation(reduceMotion ? MP.M.base : MP.M.Hill.settle) {
+            if let picked { wheel.go(to: picked) } else { wheel.release() }
+        }
+    }
+
     private func turn(to seat: Int) {
         guard !busy else { return }
         guard seat != wheel.seat else { moves[seat, default: 0] += 1; return }
@@ -368,6 +377,8 @@ struct CreationWorldView: View {
     }
 
     private func roll(from old: CreationStage, to new: CreationStage) {
+        // Hareket oynarken geri dönüldüyse yarım kalan seçim sonradan gelmesin.
+        steps?.cancel()
         busy = false
         MPSound.play(.page)
         withAnimation(reduceMotion ? MP.M.base : MP.M.Hill.roll) {

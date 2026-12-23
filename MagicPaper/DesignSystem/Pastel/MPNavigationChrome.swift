@@ -118,7 +118,7 @@ struct KidTabBar: View {
             createButton
         }
         .coordinateSpace(.named(Self.space))
-        .simultaneousGesture(dragToSelect)
+        .mpGesture(dragToSelect, simultaneous: true) { hovered = nil }
         // VoiceOver ve arayüz testleri için sistem sekme çubuğu gibi okunur.
         .accessibilityElement(children: .contain)
         .accessibilityAddTraits(.isTabBar)
