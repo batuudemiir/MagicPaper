@@ -19,8 +19,10 @@ enum WorldActor: Hashable {
             switch doll.kind {
             case .sibling: MP.C.World.hedgehogSky
             case .friend: MP.C.World.catSky
-            case .imaginary: MP.C.World.bearSky
-            case .bird, .fish, .turtle: MP.C.World.owlSky
+            // Kuklanın dört renginden hiçbiri göğünde kaybolmasın: pembe hayali
+            // arkadaş pembe gökte, sarı kuş sarı gökte görünmüyordu.
+            case .imaginary, .turtle: MP.C.World.owlSky
+            case .bird, .fish: MP.C.World.hedgehogSky
             case .cat, .dog, .rabbit, .hamster: MP.C.World.foxSky
             }
         case .medal, .surprise: MP.C.World.lilac

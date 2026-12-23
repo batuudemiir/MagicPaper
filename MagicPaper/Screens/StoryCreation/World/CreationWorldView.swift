@@ -31,6 +31,7 @@ struct CreationOpening: Equatable {
 struct CreationWorldView: View {
     let stage: CreationStage
     let seats: [CreationSeat]
+    private let startSeat: Int
     var newFriendIDs: Set<String> = []
     let childName: String
     /// Seçilen arkadaşın yazabildiği türler, ekran sırasıyla.
@@ -98,6 +99,7 @@ struct CreationWorldView: View {
          onBack: @escaping () -> Void) {
         self.stage = stage
         self.seats = seats
+        self.startSeat = startSeat
         self.newFriendIDs = newFriendIDs
         self.childName = childName
         self.modes = modes
@@ -141,6 +143,10 @@ struct CreationWorldView: View {
         .onAppear { arrive() }
         .onChange(of: stage) { old, new in roll(from: old, to: new) }
         .onChange(of: wheel.seat) { _, _ in seatChanged() }
+        .onChange(of: seats.map(\.id)) { old, new in
+            guard picked == nil else { return }
+            wheel = wheel.reseated(from: old, to: new, startSeat: startSeat)
+        }
         .onDisappear { steps?.cancel() }
         .task(id: stage) { await ask() }
     }

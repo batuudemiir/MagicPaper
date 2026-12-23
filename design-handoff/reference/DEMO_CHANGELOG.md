@@ -4,7 +4,8 @@
 - Her biri durduğu yerde nefes alır, göz kırpar; öne gelince ve seçilince kendi hareketini yapar (arkadaş el sallar, kaplumbağa kabuğuna çekilir, balık takla atar). Uyku masalında uyur, kitabın içine girer.
 - Kendi cümlesi ve göğü var. İki kişilik sınır kalktı: abonelikte açık olan herkes durur, yüzler yediden çoksa beşerli sıralara bölünür.
 - "… gelsin"e ilk basışta ses sistemi kurulduğu için ekran donuyordu (Mac'te 2,4 sn): artık yalnızca gerçekten ses çalınacağında, arka planda hazırlanıyor. Tür kartından açılış eski adımı bir kare çizmiyor.
-- Test: `FamilyDollTests`. Dosyalar: `FamilyDoll`, `FamilyDollFigure`, `WorldActor`, `CreationPanels`, `LittleCreationCopy`, `MPTheme`.
+- Tepe ile yüz sırası hep aynı kişiyi gösterir; kukla kendi göğünde kaybolmaz.
+- Test: `FamilyDollTests`, `CreationMotionTests`. Dosyalar: `FamilyDoll`, `FamilyDollFigure`, `WorldActor`, `CreationPanels`, `LittleCreationCopy`, `MPTheme`.
 
 ### 2026-12-23 · claude/project-thread-rff1yz · Yeni masal oluşturma akışı bütün yaşlarda
 

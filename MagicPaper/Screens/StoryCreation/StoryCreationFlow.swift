@@ -159,6 +159,9 @@ struct StoryCreationFlow: View {
             _littlePath = State(initialValue: StoryCreationSteps.LittlePath(presetMode: worldMode))
             _phase = State(initialValue: .little)
             _chosenProfileID = State(initialValue: ProfileManager.shared.currentProfile?.id)
+            // Tekerlek koltukları ilk karede sayar: Masal ailem de o karede hazır olmalı.
+            _familyCharacters = State(initialValue: ProfileManager.shared.currentProfile
+                .map { FamilyCharacterStore().characters(for: $0.id) } ?? [])
             return
         }
 
