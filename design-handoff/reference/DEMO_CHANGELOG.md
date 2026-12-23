@@ -5,7 +5,7 @@
 - "Masal yazılıyor" ve "Masal hazır!" başlıkları iOS 27'de sağa kayıyordu (20 ve 8 pt); harf ve kalem çizicileri artık ortada çizer.
 - "Ne yapalım?"da kitabın kapağı gökten bir ton koyu. "Kestane gelsin"e basınca düğme griye dönmez, mor kalır.
 - Masal açılırken okuyucunun arkasında eski kitap sahnesi görünmüyor: sayfa dolunca geriye yalnızca kâğıt kalır.
-- Masal yazılırken okuyucunun yavaş ilk hazırlığı (ithaf, açılış cümlesi, mozaik kapak) arka planda yapılır; sayfa büyüdükten sonraki boş bekleme kısalsın diye.
+- Masal yazılırken okuyucunun yavaş ilk hazırlığı (ithaf, açılış cümlesi, mozaik kapak) arka planda yapılır. Ana iş parçacığından kalktığı görüldü; toplam bekleme yavaş Mac'te kısalmadı (1,3-1,9 sn), telefonda ölçülecek.
 - İlk açılışta arkadaş çarkının okları kısa cümlede yukarı kaymıyor.
 - Bilerek değişmedi: hareketler ve süreler. Yaş kartında taşan mumlar onboarding dalında düzeliyor.
 - Test: birim testleri yerelde sonuç vermedi (Mac uyudu), GitHub'da koşuyor. Koyu görünüm, en büyük yazı, iPhone SE ve Pro Max'a bakılmadı.
