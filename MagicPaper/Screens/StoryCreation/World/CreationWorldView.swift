@@ -318,7 +318,8 @@ struct CreationWorldView: View {
                              geometry: geometry, reduceMotion: reduceMotion)
         }
         .frame(width: size.width, height: size.height)
-        .disabled(busy)
+        // Kapalı düğme griye döner; sahne oynarken renkler kalsın, dokunuşu `busy` keser.
+        .allowsHitTesting(!busy)
     }
 
     // MARK: - Çark
