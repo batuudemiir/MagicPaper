@@ -163,9 +163,16 @@ final class CreationMotionTests: XCTestCase {
     func testTheBookShakesThreeTimesEachStronger() {
         let b = MP.M.StoryReadyBeat.self
         let third = (b.leap - b.shake) / 3
-        let peaks = (0..<3).map { n in
-            (0...60).map { abs(StoryReadyMotion.frame(at: b.shake + third * (Double(n) + Double($0) / 61), calm: false).shake) }.max() ?? 0
+        func peak(_ n: Int) -> Double {
+            var highest = 0.0
+            for i in 0...60 {
+                let into = Double(n) + Double(i) / 61
+                let frame = StoryReadyMotion.frame(at: b.shake + third * into, calm: false)
+                highest = max(highest, abs(Double(frame.shake)))
+            }
+            return highest
         }
+        let peaks = [peak(0), peak(1), peak(2)]
         XCTAssertGreaterThan(peaks[0], 0)
         XCTAssertGreaterThan(peaks[1], peaks[0])
         XCTAssertGreaterThan(peaks[2], peaks[1])
