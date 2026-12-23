@@ -105,12 +105,18 @@ enum StoryRuntimeFlags {
     /// TestFlight installs carry a sandbox receipt; App Store installs carry
     /// a production one, and a build without a receipt counts as App Store,
     /// so the pilot stays closed whenever the channel is unclear.
+    ///
+    /// A Release build put on a phone straight from the Mac belongs with
+    /// TestFlight: it carries `embedded.mobileprovision`, which Apple strips
+    /// from every App Store install, and its receipt name is not reliable
+    /// (23 Aralık 2026: yeni ekranlar telefonda görünmedi).
     static var currentChannel: Channel {
-        channel(receiptFileName: Bundle.main.appStoreReceiptURL?.lastPathComponent)
+        channel(receiptFileName: Bundle.main.appStoreReceiptURL?.lastPathComponent,
+                hasProvisioningProfile: Bundle.main.url(forResource: "embedded", withExtension: "mobileprovision") != nil)
     }
 
-    static func channel(receiptFileName: String?) -> Channel {
-        receiptFileName == "sandboxReceipt" ? .testFlight : .appStore
+    static func channel(receiptFileName: String?, hasProvisioningProfile: Bool = false) -> Channel {
+        receiptFileName == "sandboxReceipt" || hasProvisioningProfile ? .testFlight : .appStore
     }
 }
 
@@ -133,6 +139,7 @@ final class StoryRuntimeRouter: @unchecked Sendable {
     /// in the background right away.
     static let shared: StoryRuntimeRouter = {
         let router = StoryRuntimeRouter()
+        logger.notice("Beş arkadaş: \(router.isEnabled ? "açık" : "kapalı", privacy: .public)")
         router.prewarm()
         return router
     }()

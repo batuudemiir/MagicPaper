@@ -1,3 +1,8 @@
+### 2026-12-23 · claude/project-thread-rff1yz · Mac'ten kurulan hızlı sürümde beş arkadaş açık
+
+- Release derlemesi beş arkadaşı yalnızca TestFlight makbuzuyla açıyordu. Mac'ten telefona kurulan Release sürüm artık TestFlight gibi sayılır (`embedded.mobileprovision`). App Store kurulumunda değişen yok: orada kapalı.
+- Test: `StoryRuntimeRouterTests`.
+
 ### 2026-12-23 · claude/project-thread-rff1yz · Akıcılık, ikinci tur (ölçümden sonra)
 
 - Okuyucu kapanırken bekleme: okunan bir ses yokken de ses oturumu kapatılıyor ve cihazın sesi ilk kez kuruluyordu. `MPSpeech.stop()` artık boşken hiçbir şey yapmaz.

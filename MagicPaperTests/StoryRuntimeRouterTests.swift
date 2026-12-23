@@ -302,6 +302,8 @@ final class StoryRuntimeRouterTests: XCTestCase {
         XCTAssertEqual(StoryRuntimeFlags.channel(receiptFileName: "sandboxReceipt"), .testFlight)
         XCTAssertEqual(StoryRuntimeFlags.channel(receiptFileName: "receipt"), .appStore)
         XCTAssertEqual(StoryRuntimeFlags.channel(receiptFileName: nil), .appStore, "makbuz yoksa kapalı taraf")
+        XCTAssertEqual(StoryRuntimeFlags.channel(receiptFileName: nil, hasProvisioningProfile: true), .testFlight,
+                       "Mac'ten telefona kurulan sürüm TestFlight gibi")
     }
 
     /// Release yalnız yükleyicinin yayın adıyla kabul ettiği paketi (v5)
