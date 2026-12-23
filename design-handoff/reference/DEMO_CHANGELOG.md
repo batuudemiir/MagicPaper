@@ -1,6 +1,7 @@
 ### 2026-12-23 · claude/project-thread-rff1yz · Kitaplıktan açılan masal kapakta takılmıyor
 
 - Kapak yaprağından başlayan masalda ilk sayfa çevrilince donmuş bir kapak okuyucunun üstünü örtüyor ve gitmiyordu. "Dinle" de aynı yoldan geçiyordu.
+- Uyku masalında arkadaşın gözü lekelenmiyor: tam kapanmak yerine süzülür.
 - Test: `OpeningCoverTests`. Dosyalar: `StoryReaderView`, `ReaderOpeningCover`.
 
 ### 2026-12-23 · claude/project-thread-rff1yz · "… gelsin"e basınca bekleme kısaldı
