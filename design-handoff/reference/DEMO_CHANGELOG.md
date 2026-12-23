@@ -8,6 +8,12 @@
 - Info.plist: `NSFaceIDUsageDescription`.
 - Test: `ParentGateTests`, `RoomMotionTests`, `NavigationFlowTests` (basılı tutma testi şifreye çevrildi). Dosyalar: `Screens/Parent/Gate`, `Screens/Parent/World`.
 
+### 2026-12-23 · claude/project-thread-zgwkhm · Ad sorusunda klavye
+
+- Klavye açıkken boşluğa dokunmak onu kapatır; bu alan artık ad alanının satırını kapsamıyor.
+- `IntroFlowTests` klavyenin kendiliğinden açıldığını ve alana yeniden dokununca açık kaldığını ayrı ayrı denetler.
+- Dosya: `OnboardingView`. Ortalanan üst çubuk başlığının referans görüntüleri kaydedildi.
+
 ### 2026-12-23 · claude/project-thread-ah7afe · Masal sonu, simülatörden sonra
 
 - "Masal bitti!" sonunda donma: "Devam ettir" sorusu kitabın kataloğunu ana iş parçacığında okuyordu (Mac'te 0,75 ve 1,03 sn). Cevap masal açılınca arka planda hazırlanır ve saklanır; serisiz masalda büyük an için hiç sorulmaz.
