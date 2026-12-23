@@ -345,6 +345,7 @@ private struct PenWriteRenderer: TextRenderer, Animatable {
     }
 
     func draw(layout: Text.Layout, in ctx: inout GraphicsContext) {
+        ctx.translateBy(x: -layout.drift(padding: displayPadding.leading), y: 0)
         if progress >= 1 {
             for line in layout { ctx.draw(line) }
             return

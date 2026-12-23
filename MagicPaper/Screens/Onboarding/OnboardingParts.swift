@@ -99,23 +99,28 @@ private struct CandleCake: View {
 
     private var moving: Bool { animated && !reduceMotion }
 
+    private let cakeWidth: CGFloat = 100
+    /// Bir mumun payı: kalabalık pastada daralır, mumlar pastadan taşmaz.
+    private var slot: CGFloat { min(MP.S.x4, (cakeWidth - MP.S.x2) / CGFloat(max(candles, 1))) }
+
     var body: some View {
         VStack(spacing: 0) {
-            HStack(alignment: .bottom, spacing: MP.S.x1) {
+            HStack(alignment: .bottom, spacing: 0) {
                 ForEach(0..<candles, id: \.self) { index in
                     let on = lit && (index < burning || !moving)
                     VStack(spacing: 1) {
                         IntroSparkle()
                             .fill(lit ? MP.C.introPaper : MP.C.introYellow)
-                            .frame(width: 12, height: 12)
+                            .frame(width: min(12, slot), height: 12)
                             .scaleEffect(on ? 1 : 0, anchor: .bottom)
                         Capsule().fill(MP.C.World.candle).frame(width: 4, height: 14)
                     }
+                    .frame(width: slot)
                 }
             }
             RoundedRectangle(cornerRadius: MP.R.xs, style: .continuous)
                 .fill(MP.C.World.lilac)
-                .frame(width: 100, height: 16)
+                .frame(width: cakeWidth, height: 16)
                 .overlay(alignment: .top) {
                     Capsule().fill(MP.C.World.stem).frame(height: 6)
                 }

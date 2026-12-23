@@ -1,3 +1,13 @@
+### 2026-12-23 · claude/project-thread-rff1yz · İlk simülatör derlemesi ve görsel düzeltmeler
+
+- main (4eb2eb59) Mac'te derlendi, iPhone 17 Pro simülatöründe (iOS 27) ilk açılış ve masal oluşturma baştan sona gezildi.
+- Derleme: masal oluşturma çarkının adı `SeatWheel` oldu (iki ayrı `FriendWheel` vardı), konu adının satır sınırı düzeltildi. Davranış değişmedi.
+- "Masal yazılıyor" ve "Masal hazır!" başlıkları iOS 27'de sağa kayıyordu (20 ve 8 pt); harf ve kalem çizicileri artık ortada çizer.
+- İlk açılışın yaş kartında 7-8 ve 9-10'un mumları pastadan taşmıyor. Arkadaş çarkının okları kısa cümlede yukarı kaymıyor.
+- Bilerek değişmedi: hareketler ve süreler, "Ne yapalım?"da gökle aynı renkteki kitap kapağı, seçimden sonra griye dönen "Kestane gelsin" düğmesi (Batuhan'a soruldu).
+- Test: birim testleri yerelde sonuç vermedi (Mac uyudu), GitHub'da koşuyor. Koyu görünüm, en büyük yazı, iPhone SE ve Pro Max'a bakılmadı.
+- Dosyalar: `MPSealMotion`, `MPPenWriting`, `OnboardingParts`, `OnboardingView`, `CreationMotion`, `CreationPanels`, `CreationWorldView`.
+
 ### 2026-12-23 · claude/project-thread-rff1yz · Masal oluşturma tepe dünyasında
 
 - Batuhan altı ekranlık prototipi onayladı ("onaylıyorum, kodlamaya başla"). Prototip: https://claude.ai/artifact/QcAsZV6KVA1DbJpGKoaGcU.
