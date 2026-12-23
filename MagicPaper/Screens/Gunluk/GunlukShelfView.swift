@@ -16,6 +16,10 @@ struct GunlukShelfView: View {
     @State private var query = ""
     @State private var band: MPAgeRange?
     @FocusState private var searchFocused: Bool
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Namespace private var chipPillow
+    /// Arama kutusu sayfa açılınca büyütecin yerinden uzar.
+    @State private var searchOpen = false
 
     enum Narrow: Hashable { case all, series, short, voiced }
 
@@ -88,23 +92,26 @@ struct GunlukShelfView: View {
                             Text(subtitle).mpText(.body).foregroundStyle(MPColor.textSecondary)
                         }
 
-                        if startsSearching { searchField }
+                        if startsSearching {
+                            // Yer baştan ayrılır; kutu içinde sağdan sola uzar.
+                            searchField.mpSearchReveal(searchOpen, reduceMotion: reduceMotion)
+                        }
 
                         GunlukRow(spacing: MPSpacing.sm) {
                             if let current = band {
                                 GunlukChip(title: current.title, isSelected: true, trailingIcon: "xmark") { band = nil }
                                     .accessibilityLabel("\(current.title) süzgecini kaldır")
                             }
-                            GunlukChip(title: "Hepsi", isSelected: narrow == .all) { narrow = .all }
+                            GunlukChip(title: "Hepsi", isSelected: narrow == .all, pillow: chipPillow) { select(.all) }
                             if shelf != .seriler {
-                                GunlukChip(title: "Seriler", isSelected: narrow == .series) { narrow = .series }
+                                GunlukChip(title: "Seriler", isSelected: narrow == .series, pillow: chipPillow) { select(.series) }
                             }
                             if shelf != .besDakika {
-                                GunlukChip(title: "5 dakika", isSelected: narrow == .short) { narrow = .short }
+                                GunlukChip(title: "5 dakika", isSelected: narrow == .short, pillow: chipPillow) { select(.short) }
                             }
                             // "Sesli": stüdyo seslendirmesi olan masal varsa görünür.
                             if !library.items(in: .sesli).isEmpty {
-                                GunlukChip(title: "Sesli", isSelected: narrow == .voiced) { narrow = .voiced }
+                                GunlukChip(title: "Sesli", isSelected: narrow == .voiced, pillow: chipPillow) { select(.voiced) }
                             }
                         }
                     }
@@ -117,7 +124,19 @@ struct GunlukShelfView: View {
         }
         .background(MPColor.backgroundSurface.ignoresSafeArea())
         .toolbar(.hidden, for: .navigationBar)
-        .onAppear { if startsSearching { searchFocused = true } }
+        .onAppear {
+            guard startsSearching, !searchOpen else { return }
+            withAnimation(reduceMotion ? MP.M.easeOut : MP.M.spring) { searchOpen = true }
+            // Kutu yerine gelince klavye açılır.
+            Task { @MainActor in searchFocused = true }
+        }
+    }
+
+    /// Uymayan masallar çekilir, kalanlar yerine kayar.
+    private func select(_ next: Narrow) {
+        guard next != narrow else { return }
+        MPHaptics.selection()
+        withAnimation(reduceMotion ? MP.M.easeOut : MP.M.spring) { narrow = next }
     }
 
     /// Ana sayfa dilinde arama alanı: beyaz, lavanta kenar, sert alt kenar.
@@ -160,13 +179,15 @@ struct GunlukShelfView: View {
         } else {
             GunlukSection(title: "\(count) masal") {
                 LazyVGrid(columns: columns, alignment: .leading, spacing: MPSpacing.xl) {
-                    ForEach(items) { item in
+                    ForEach(Array(items.enumerated()), id: \.element.id) { index, item in
                         ClassicShelfCard(item: item, width: cardWidth, height: height) {
                             switch item {
                             case .tale(let tale): path.append(.tale(tale.id))
                             case .series(let series, _): path.append(.series(series.id))
                             }
                         }
+                        .mpArrival(index, once: "gunlukShelf")
+                        .transition(reduceMotion ? .opacity : .scale(scale: 0.8).combined(with: .opacity))
                     }
                     ForEach(originals) { original in
                         ClassicShelfCard(title: original.story.title, meta: original.meta, cover: original.cover.cover,

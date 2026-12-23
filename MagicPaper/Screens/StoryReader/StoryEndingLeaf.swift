@@ -21,6 +21,9 @@ import SwiftUI
 /// 24 Kasım 2026 (Batuhan): "Bir masal daha" ve haftalık dakika kartı kalktı. Masal
 /// bitirmek bir olay; hemen yenisi önerilmez, çocuğa okuma süresi gösterilmez.
 ///
+/// 23 Aralık 2026 (Batuhan, `docs/HAREKET_SETI.md`): patlayan kâğıt masalın moduna
+/// göre, Ragi dokununca tepki verir, kazanılanlar jöle eğrisiyle oturur.
+///
 /// Uyku vaktinde bir kitabın son sayfası kadar sade: uyuyan Ragi, "Son", "İyi geceler,
 /// <ad>." ve varsa tek satır rozet. Ses, titreşim, patlama ve soru yok; "İyi geceler"
 /// ekranı karartıp kapatır. Reduce Motion'da her şey yalnızca belirir.
@@ -48,6 +51,11 @@ struct StoryEndingLeaf: View {
     @State private var fadingToNight = false
     /// Gündüz rozet/kat anı geçildi mi (rozet planı R4).
     @State private var momentDone = false
+    /// Ellinci masal ya da biten seri: rozet anının yerine geçen nadir an.
+    @State private var milestone: MPMilestone?
+    @State private var milestoneChecked = false
+    /// Nadir an gösterildiyse rozetler tam ekran değil, kazanılanlar sırasında.
+    @State private var hadMilestone = false
 
     var body: some View {
         ZStack {
@@ -63,7 +71,11 @@ struct StoryEndingLeaf: View {
                 ScrollView(showsIndicators: false) { column }
             }
             // Rozet planı R4: gündüz yeni rozet ya da kat varsa önce tam ekran an.
-            if showsMoment {
+            if let milestone {
+                MPMilestoneMoment(milestone: milestone, childName: story.childName, theme: theme,
+                                  isCurrent: isCurrent, onContinue: finishMilestone)
+                    .transition(.opacity)
+            } else if showsMoment {
                 MPAwardMoment(badges: news.fresh, levels: news.freshStarLevels, theme: theme,
                               isCurrent: isCurrent, onContinue: finishMoment)
                     .transition(.opacity)
@@ -82,12 +94,21 @@ struct StoryEndingLeaf: View {
         .onTapGesture { }
         .accessibilityElement(children: .contain)
         .accessibilityLabel("Masal bitti")
-        .task(id: "\(isCurrent)-\(momentDone)") {
-            guard isCurrent, !celebrated, !showsMoment else { return }
+        .task(id: "\(isCurrent)-\(momentDone)-\(milestone == nil)") {
+            guard isCurrent, !celebrated else { return }
+            if !milestoneChecked {
+                milestoneChecked = true
+                if !isBedtime {
+                    milestone = MPMilestone.reached(by: story, stories: StoryGenerationManager.shared.stories)
+                    hadMilestone = milestone != nil
+                }
+            }
+            guard milestone == nil, !showsMoment else { return }
             celebrated = true
-            // Gece sessiz satır da bir kez gösterilmiş sayılır.
-            if isBedtime { markAwardsSeen() }
-            await celebrate(fanfare: !hadMoment)
+            // Gece sessiz satır da bir kez gösterilmiş sayılır; nadir anın
+            // ardından rozet burada, kazanılanlar sırasında gösterilir.
+            if isBedtime || hadMilestone { markAwardsSeen() }
+            await celebrate(fanfare: !hadMoment && !hadMilestone)
         }
     }
 
@@ -100,8 +121,12 @@ struct StoryEndingLeaf: View {
 
     private var hasAwards: Bool { !news.fresh.isEmpty || !news.freshStarLevels.isEmpty }
     /// Anın yalnızca gündüz ve yalnızca bir kez gösterildiği.
-    private var hadMoment: Bool { hasAwards && !isBedtime }
+    private var hadMoment: Bool { hasAwards && !isBedtime && !hadMilestone }
     private var showsMoment: Bool { hadMoment && !momentDone }
+
+    private func finishMilestone() {
+        withAnimation(MP.M.gated(MP.M.base) ?? MP.M.slow) { milestone = nil }
+    }
 
     private func finishMoment() {
         guard !momentDone else { return }
@@ -179,11 +204,11 @@ struct StoryEndingLeaf: View {
             MPSound.play(.ending)
         }
         burst = true
-        withAnimation(MP.M.spring) { revealed = 1 }
+        withAnimation(MP.M.jelly) { revealed = 1 }
         try? await Task.sleep(for: .seconds(MP.M.RagiBeat.reveal * 2))
         for step in 2...total {
             if Task.isCancelled { return }
-            withAnimation(MP.M.spring) { revealed = step }
+            withAnimation(MP.M.jelly) { revealed = step }
             if step <= earned.count + 1 { MPSound.play(.earned) }
             try? await Task.sleep(for: .seconds(MP.M.RagiBeat.reveal))
         }
@@ -259,8 +284,8 @@ struct StoryEndingLeaf: View {
     /// Ragi ve arkasındaki ışık: hüzmeler ve sıcak parıltı yerleşimi büyütmez.
     private var hero: some View {
         ZStack {
-            if burst && !reduceMotion { PaperBurst().accessibilityHidden(true) }
-            MascotImage(mascot: .cheer, width: MPSize.minTouchHero * 3, act: isCurrent ? .cheer : .still)
+            if burst && !reduceMotion { PaperBurst(kind: PaperKind(mode: story.origin?.mode)).accessibilityHidden(true) }
+            MascotTouch(mascot: .cheer, width: MPSize.minTouchHero * 3, act: isCurrent ? .cheer : .still)
                 .scaleEffect(revealed > 0 || reduceMotion ? 1 : 0.7)
                 .opacity(revealed > 0 ? 1 : 0)
         }
@@ -342,6 +367,9 @@ struct StoryEndingLeaf: View {
                     StickerView(sticker: MPSticker(id: story.id.uuidString, title: story.title,
                                                    art: LibraryShelfModel.coverArt(story), date: Date()),
                                 size: 56)
+                        // Çıkartma kâğıdından soyulup yerine oturur.
+                        .rotation3DEffect(.degrees(shown || reduceMotion ? 0 : -80), axis: (x: 0.3, y: 1, z: 0),
+                                          anchor: .leading, perspective: 0.5)
                 } else if item.id == "star" {
                     // Yıldız dolu ve büyük: kazanılanın en parlak anı. Yerine dönerek oturur.
                     PaperStar().fill(MPWorldTone.yellow.deep)
@@ -489,76 +517,6 @@ struct StoryEndingLeaf: View {
             .font(MP.F.labelSM(.semibold))
             .foregroundStyle(onSky.muted)
             .multilineTextAlignment(.center)
-    }
-}
-
-/// Masal sonunda Ragi'nin arkasından bir kez fırlayan kâğıt yıldızlar ve kâğıt
-/// parçaları. Parıltı değil, kâğıt: marka tonlarında, yerçekimiyle düşer, söner.
-/// Sonsuz değil; bir kez oynar ve çizim durur.
-struct PaperBurst: View {
-    @State private var start = Date()
-
-    private struct Piece {
-        let angle: Double, speed: Double, spin: Double, size: Double, star: Bool, tone: MPWorldTone
-    }
-
-    private static let pieces: [Piece] = {
-        var rng = SystemRandomNumberGenerator()
-        let tones: [MPWorldTone] = [.yellow, .peach, .pink, .lav, .mint, .sky]
-        return (0..<30).map { i in
-            Piece(angle: -.pi / 2 + Double.random(in: -1.25...1.25, using: &rng),
-                  speed: Double.random(in: 260...480, using: &rng),
-                  spin: Double.random(in: -6...6, using: &rng),
-                  size: Double.random(in: 8...15, using: &rng),
-                  star: i % 3 == 0,
-                  tone: tones[i % tones.count])
-        }
-    }()
-
-    var body: some View {
-        TimelineView(.animation(minimumInterval: MP.M.RagiBeat.frame)) { context in
-            let t = context.date.timeIntervalSince(start)
-            Canvas { canvas, size in
-                guard t < MP.M.RagiBeat.burst else { return }
-                let origin = CGPoint(x: size.width / 2, y: size.height * 0.55)
-                let fade = max(0, 1 - max(0, t - MP.M.RagiBeat.burst * 0.55) / (MP.M.RagiBeat.burst * 0.45))
-                for piece in Self.pieces {
-                    let x = origin.x + cos(piece.angle) * piece.speed * t
-                    let y = origin.y + sin(piece.angle) * piece.speed * t + 420 * t * t
-                    var c = canvas
-                    c.translateBy(x: x, y: y)
-                    c.rotate(by: .radians(piece.spin * t))
-                    c.opacity = fade
-                    let s = piece.size
-                    let path = piece.star ? Self.star(s) : Path(roundedRect: CGRect(x: -s / 2, y: -s / 3, width: s, height: s * 0.66),
-                                                              cornerRadius: s * 0.15)
-                    c.fill(path, with: .color(piece.star ? MPWorldTone.yellow.deep : piece.tone.deep))
-                }
-            }
-        }
-        .frame(width: 360, height: 360)
-        .allowsHitTesting(false)
-    }
-
-    private static func star(_ r: Double) -> Path {
-        PaperStar().path(in: CGRect(x: -r, y: -r, width: r * 2, height: r * 2))
-    }
-}
-
-/// Beş köşeli, köşeleri hafif yuvarlak kâğıt yıldız.
-struct PaperStar: Shape {
-    func path(in rect: CGRect) -> Path {
-        let r = min(rect.width, rect.height) / 2
-        let c = CGPoint(x: rect.midX, y: rect.midY)
-        var p = Path()
-        for i in 0..<10 {
-            let a = -Double.pi / 2 + Double(i) * .pi / 5
-            let rr = i % 2 == 0 ? r : r * 0.48
-            let pt = CGPoint(x: c.x + cos(a) * rr, y: c.y + sin(a) * rr)
-            i == 0 ? p.move(to: pt) : p.addLine(to: pt)
-        }
-        p.closeSubpath()
-        return p.strokedPath(StrokeStyle(lineWidth: r * 0.12, lineJoin: .round)).union(p)
     }
 }
 

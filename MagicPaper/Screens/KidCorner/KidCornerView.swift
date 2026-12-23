@@ -24,6 +24,8 @@ struct KidCornerView: View {
     @State private var earned: Set<String> = []
     /// Rozet → kazanıldığı an; Profil'de son kazanılanlar önce.
     @State private var earnedDates: [String: Date] = [:]
+    /// Bugün kazanılan ve Profil'de henüz görülmemiş rozet: yerine bir kez mühürlenir.
+    @State private var freshBadgeID: String?
     @State private var familyNames: [String] = []
     @State private var stickers: [MPSticker] = []
     /// Çocuğun kahramanı (Faz 9); kurulmadıysa `nil`.
@@ -91,6 +93,11 @@ struct KidCornerView: View {
         let ledger = MPBadgeStore().ledger(for: profile, stories: storyManager.stories)
         earned = ledger.earnedIDs
         earnedDates = ledger.earned
+        // `clearDot` bundan sonra çağrılır: nokta varken en son kazanılan taze sayılır.
+        if MPBadgeNews.shared.hasDot(profile.id),
+           let newest = ledger.earned.max(by: { $0.value < $1.value }), Calendar.current.isDateInToday(newest.value) {
+            freshBadgeID = newest.key
+        }
         familyNames = FamilyCharacterStore().characters(for: profile.id).map(\.name)
     }
 
@@ -316,6 +323,8 @@ struct KidCornerView: View {
         } label: {
             VStack(spacing: MPSpacing.xs) {
                 MPBadgeArt(badge: badge, unlocked: unlocked, size: 80)
+                    .mpArrival(3, .stamp, once: "badge.\(badge.id)", active: unlocked && badge.id == freshBadgeID)
+                    .id(unlocked)
                     .padding(MPSpacing.xs)
                     .background(unlocked ? badge.tone.soft : MPColor.lockedFill, in: Circle())
                     .overlay(alignment: .bottomTrailing) {
@@ -404,7 +413,7 @@ struct KidCornerView: View {
 }
 
 /// Ekranın Ragi'si: açılışta süzülerek gelir, yavaşça nefes alır, dokununca
-/// bir kez zıplar (ana sayfadaki `HomeSceneMascot` ile aynı hareket dili).
+/// tepki verir (`MascotTouch`; ana sayfadaki `HomeSceneMascot` ile aynı dil).
 /// Reduce Motion açıkken yerinde durur. Süs: erişilebilirlikten gizli.
 struct RagiGreeting: View {
     let mascot: Mascot
@@ -412,27 +421,14 @@ struct RagiGreeting: View {
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var appeared = false
-    @State private var hop = false
 
     var body: some View {
-        MascotImage(mascot: mascot, width: width)
-            .offset(y: hop ? -12 : 0)
+        MascotTouch(mascot: mascot, width: width)
             .offset(y: appeared ? 0 : MP.S.x5)
             .opacity(appeared ? 1 : 0)
-            .contentShape(Rectangle())
-            .onTapGesture {
-                guard !reduceMotion, !hop else { return }
-                MPHaptics.tap()
-                MPSound.play(.ragi)
-                withAnimation(MP.M.spring) { hop = true }
-                Task {
-                    try? await Task.sleep(for: .milliseconds(220))
-                    withAnimation(MP.M.spring) { hop = false }
-                }
-            }
             .onAppear {
                 if reduceMotion { appeared = true; return }
-                withAnimation(MP.M.spring.delay(0.1)) { appeared = true }
+                withAnimation(MP.M.jelly.delay(0.1)) { appeared = true }
             }
             .accessibilityHidden(true)
     }

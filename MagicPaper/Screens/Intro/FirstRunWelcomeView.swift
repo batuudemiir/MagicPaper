@@ -2,6 +2,7 @@ import SwiftUI
 
 struct FirstRunWelcomeView: View {
     @Binding var isOnboardingComplete: Bool
+    /// İlk görünüşte karar verilir; `introSeenKey` yazılınca değişmesin diye `State`.
     @State private var showIntro: Bool
 
     init(isOnboardingComplete: Binding<Bool>) {
@@ -19,13 +20,9 @@ struct FirstRunWelcomeView: View {
     }
 
     var body: some View {
-        if showIntro {
-            IntroFlowView {
-                OnboardingView(isOnboardingComplete: $isOnboardingComplete)
-            }
-            .onAppear { UserDefaults.standard.set(true, forKey: MPWelcome.introSeenKey) }
-        } else {
-            OnboardingView(isOnboardingComplete: $isOnboardingComplete)
-        }
+        // Açılış anı (yazı, düşen yıldız) yalnız yeni kurulumda; sonra perdeyi
+        // `LaunchSplashView` çizer.
+        OnboardingView(isOnboardingComplete: $isOnboardingComplete, opening: showIntro)
+            .onAppear { if showIntro { UserDefaults.standard.set(true, forKey: MPWelcome.introSeenKey) } }
     }
 }

@@ -41,7 +41,10 @@ struct StoryLeafView: View {
             }
 
         case .dedication:
-            StoryDedicationLeaf(dedication: model.story.dedication, theme: theme, readSize: app.readSize)
+            StoryDedicationLeaf(dedication: model.story.dedication, theme: theme, readSize: app.readSize,
+                                isCurrent: model.leafIndex == index,
+                                alreadyWritten: model.dedicationWritten,
+                                onWritten: { model.dedicationWritten = true })
 
         case .page(let page):
             StoryPageView(

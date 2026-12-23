@@ -24,7 +24,7 @@ struct LittleChoiceTile: View {
     let action: () -> Void
 
     var body: some View {
-        Button(action: action) {
+        MPStampButton(action: action) {
             VStack(spacing: MPSpacing.sm) {
                 Group {
                     if let companionID {
@@ -51,7 +51,6 @@ struct LittleChoiceTile: View {
             .mpKidSurface(tone.soft, edge: tone.edge)
             .contentShape(Rectangle())
         }
-        .buttonStyle(MPPressStyle())
         .accessibilityLabel(LocalizedStringKey(accessibilityLabel ?? title))
     }
 }

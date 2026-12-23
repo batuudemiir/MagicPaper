@@ -40,7 +40,7 @@ enum ReaderWords {
     /// - sesli okumada okunan cümle fosforlu kalemle, öncesi sönük.
     static func attributed(_ text: String, words: [StoryWord], size: CGFloat, ink: Color,
                            highlight: Color, childName: String? = nil,
-                           readAlong: ReadAlong? = nil) -> AttributedString {
+                           readAlong: ReadAlong? = nil, openWordID: String? = nil) -> AttributedString {
         var out = AttributedString(text)
         out.font = MP.F.read(size)
         out.foregroundColor = ink
@@ -60,7 +60,8 @@ enum ReaderWords {
             guard let range = out.range(of: word.surface, options: [.caseInsensitive], locale: locale) else { continue }
             out[range].link = URL(string: "\(ReaderWordSelection.scheme)://\(word.id)")
             out[range].foregroundColor = highlight
-            out[range].underlineStyle = Text.LineStyle(pattern: .dot, color: highlight)
+            // Kartı açık kelimenin çizgisi dolu: hangi kelime olduğu sayfada görünür.
+            out[range].underlineStyle = Text.LineStyle(pattern: word.id == openWordID ? .solid : .dot, color: highlight)
             out[range].inlinePresentationIntent = .stronglyEmphasized
         }
         if let readAlong {

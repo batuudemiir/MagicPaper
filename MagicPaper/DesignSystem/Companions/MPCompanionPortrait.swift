@@ -5,7 +5,7 @@ import UIKit
 struct MPCompanionPortrait: View {
     let companionID: String
     let fallbackSymbol: String
-    /// Satırda küçük; okul öncesi ızgarasında büyük portre (`MPSize.littlePortrait`, `MPSize.minTouchHero`).
+    /// Satırda küçük; okul öncesi ızgarasında büyük portre (`MPSize.minTouchHero`).
     var size: CGFloat = MPSize.minTouchKid - MPSpacing.xxs
 
     var body: some View {

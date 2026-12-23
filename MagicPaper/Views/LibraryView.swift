@@ -38,6 +38,11 @@ struct LibraryView: View {
     /// Arama kutusu yalnızca büyütece dokununca açılır (Faz 7).
     @State private var searching = false
     @FocusState private var searchFocused: Bool
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Namespace private var chipPillow
+    /// İlk kitabın boş kitaplığa konması: çocuk başına bir kez.
+    @State private var firstBookRun = 0
+    @State private var firstBookWaits = false
 
     var body: some View {
         MPTabScroll(tab: .library) {
@@ -61,9 +66,14 @@ struct LibraryView: View {
         .background(MPColor.backgroundSurface.ignoresSafeArea())
         .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { width = $0 }
         // İçerik kaydırırken değil, veri değişince kurulur.
-        .onAppear(perform: refresh)
+        .onAppear {
+            refresh()
+            landFirstBook()
+        }
         .onChange(of: interfaceLocale) { _, _ in refresh() }
         .onChange(of: storyManager.stories) { _, _ in refresh() }
+        .onChange(of: app.showStoryCreation) { _, open in if !open { landFirstBook() } }
+        .onChange(of: app.bookmark) { _, _ in landFirstBook() }
         .onChange(of: favorites.ids) { _, _ in refresh() }
         .onChange(of: classicProgress.entries) { _, _ in refresh() }
         .onReceive(NotificationCenter.default.publisher(for: .mpStoryUsageChanged)) { _ in refresh() }
@@ -97,6 +107,8 @@ struct LibraryView: View {
             : AnyLayout(HStackLayout(alignment: .center, spacing: MPSpacing.md))
         return layout {
             RagiGreeting(mascot: .reading, width: 64)
+                // İlk kitap yerine konunca Ragi de sevinir.
+                .modifier(FirstBookCheer(run: firstBookRun))
             // Dokunulmayan söz kart değil, konuşma balonu (Faz 7: kart içinde kart yok).
             SpeechBubble(text: summary, style: .supporting)
                 .fixedSize(horizontal: false, vertical: true)
@@ -118,7 +130,7 @@ struct LibraryView: View {
             ScrollView(.horizontal, showsIndicators: false) {
                 HStack(spacing: MPSpacing.sm) {
                     ForEach(model.availableFilters) { option in
-                        GunlukChip(title: option.chipTitle, isSelected: filter == option) {
+                        GunlukChip(title: option.chipTitle, isSelected: filter == option, pillow: chipPillow) {
                             select(option)
                         }
                         .accessibilityLabel(option.title)
@@ -138,7 +150,7 @@ struct LibraryView: View {
     private func select(_ option: LibraryFilter) {
         guard option != filter else { return }
         MPHaptics.selection()
-        withAnimation(MP.M.gated(MP.M.easeOut)) { filter = option }
+        withAnimation(reduceMotion ? MP.M.easeOut : MP.M.spring) { filter = option }
     }
 
     // MARK: - Öne çıkanlar
@@ -174,6 +186,7 @@ struct LibraryView: View {
         VStack(alignment: .leading, spacing: MPSpacing.md) {
             if searching || !query.isEmpty {
                 LibrarySearchField(text: $query, focused: $searchFocused)
+                    .transition(reduceMotion ? .opacity : .mpSearchGrow)
             }
             MPSectionHeader(title: "Kitaplarım", note: "\(items.count)", noteSpoken: "\(items.count) kitap")
             if model.availableFilters.count > 1 { chips }
@@ -204,7 +217,23 @@ struct LibraryView: View {
         }
     }
 
+    @ViewBuilder
     private func bookGrid(_ items: [LibraryItem]) -> some View {
+        // İlk kitap yukarıdan döner gelir ve boş kitaplığa basılır.
+        MPClock(run: firstBookRun, seconds: MP.M.FirstBookBeat.total, waits: firstBookWaits) { t in
+            let f = firstBookRun > 0 || firstBookWaits ? LandingMotion.frame(at: t) : LandingFrame()
+            covers(items)
+                .scaleEffect(x: f.scaleX, y: f.scaleY, anchor: .bottom)
+                .rotationEffect(.radians(f.angle))
+                .offset(y: f.lift * Self.landingHeight)
+                .opacity(f.opacity)
+        }
+    }
+
+    /// İlk kitabın düştüğü yükseklik.
+    private static let landingHeight: Double = 220
+
+    private func covers(_ items: [LibraryItem]) -> some View {
         LibraryCoverGrid(items: items, pageWidth: width, wide: true,
                          open: { open($0) }, menu: { quickActions($0) }, tone: shelfTone)
     }
@@ -213,7 +242,7 @@ struct LibraryView: View {
     private var searchButton: some View {
         MPCircleButton(systemImage: searching ? "xmark" : "magnifyingglass",
                        accessibilityLabel: searching ? "Aramayı kapat" : "Kitap ara") {
-            withAnimation(MP.M.gated(MP.M.easeOut)) {
+            withAnimation(reduceMotion ? MP.M.easeOut : MP.M.spring) {
                 if searching { query = ""; searching = false } else { searching = true }
             }
             searchFocused = searching
@@ -315,6 +344,26 @@ struct LibraryView: View {
         }
     }
 
+    // MARK: - İlk kitap
+
+    /// Kitaplıkta ilk ve tek kitap varsa bir kez kutlanır. Okuyucu ya da yazma
+    /// ekranı üstteyken beklenir: an görünmeden harcanmaz.
+    private func landFirstBook() {
+        guard let child = profileManager.currentProfile?.id, model.items.count == 1,
+              app.readerStory == nil, !app.showStoryCreation else { return }
+        let key = "mp_firstBookLanded_" + child.uuidString
+        guard !UserDefaults.standard.bool(forKey: key) else { return }
+        UserDefaults.standard.set(true, forKey: key)
+        guard !reduceMotion else { return }
+        firstBookWaits = true
+        Task { @MainActor in
+            firstBookRun += 1
+            try? await Task.sleep(for: .seconds(MP.M.FirstBookBeat.hit))
+            MPHaptics.success()
+            MPSound.play(.ready)
+        }
+    }
+
     // MARK: - Veri
 
     /// Raf süzgeci en başta: "hangi masallar var" sorusunun cevabını o verir;
@@ -337,6 +386,17 @@ struct LibraryView: View {
             classics: classics, locale: interfaceLocale)
         if next != model { model = next }
         if !model.availableFilters.contains(filter) { filter = .all }
+    }
+}
+
+/// İlk kitap konunca Ragi bir kez sıçrar.
+private struct FirstBookCheer: ViewModifier {
+    let run: Int
+
+    func body(content: Content) -> some View {
+        content.mpPose(on: run, seconds: MP.M.FirstBookBeat.total, anchor: .bottom) { t in
+            MPMoment.leap(at: t - MP.M.FirstBookBeat.ragi)
+        }
     }
 }
 

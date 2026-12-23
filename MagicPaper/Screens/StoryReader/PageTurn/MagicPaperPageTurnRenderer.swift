@@ -1,19 +1,29 @@
 import SwiftUI
 
-struct MagicPaperPageTurnRenderer<CurrentPage: View, AdjacentPage: View>: View {
+/// `Animatable`: bırakılan ya da dokunulan sayfa her karede gerçek ara
+/// konumuyla çizilir; kâğıdın arkası ve gölgesi de yolda değişir.
+struct MagicPaperPageTurnRenderer<CurrentPage: View, AdjacentPage: View>: View, Animatable {
     let state: MagicPaperPageTurnState
+    var progress: CGFloat
     let theme: MP.ReadTheme
     
+    var animatableData: CGFloat {
+        get { progress }
+        set { progress = newValue }
+    }
+
     let currentPage: CurrentPage
     let adjacentPage: AdjacentPage
     
     init(
         state: MagicPaperPageTurnState,
+        progress: CGFloat,
         theme: MP.ReadTheme,
         @ViewBuilder currentPage: () -> CurrentPage,
         @ViewBuilder adjacentPage: () -> AdjacentPage
     ) {
         self.state = state
+        self.progress = progress
         self.theme = theme
         self.currentPage = currentPage()
         self.adjacentPage = adjacentPage()
@@ -24,7 +34,6 @@ struct MagicPaperPageTurnRenderer<CurrentPage: View, AdjacentPage: View>: View {
             let width = proxy.size.width
             let height = proxy.size.height
             
-            let progress = state.progress
             let direction = state.direction ?? .forward
 
             ZStack {
@@ -45,20 +54,23 @@ struct MagicPaperPageTurnRenderer<CurrentPage: View, AdjacentPage: View>: View {
                     // Tür açık: CGFloat × Double karışımı Xcode 26'da `.pi`'yi belirsiz bırakıyor.
                     let shadowOpacity = Double(sin(progress * CGFloat.pi)) * MagicPaperPageTurnConfiguration.shadowOpacityMaximum
                     
+                    // Gölge sayfa kalktıkça genişler, inerken toplanır.
+                    let castWidth = MagicPaperPageTurnConfiguration.castShadowWidth(at: progress)
+
                     if isForward {
                         LinearGradient(
                             colors: [Color.black.opacity(shadowOpacity), Color.clear],
                             startPoint: .leading, endPoint: .trailing
                         )
-                        .frame(width: 40)
-                        .position(x: foldX + 20, y: height / 2)
+                        .frame(width: castWidth)
+                        .position(x: foldX + castWidth / 2, y: height / 2)
                     } else {
                         LinearGradient(
                             colors: [Color.clear, Color.black.opacity(shadowOpacity)],
                             startPoint: .leading, endPoint: .trailing
                         )
-                        .frame(width: 40)
-                        .position(x: foldX - 20, y: height / 2)
+                        .frame(width: castWidth)
+                        .position(x: foldX - castWidth / 2, y: height / 2)
                     }
                     
                     // 3. FLAT PART OF CURRENT PAGE
@@ -154,6 +166,9 @@ struct MagicPaperPageTurnRenderer<CurrentPage: View, AdjacentPage: View>: View {
                     )
                     // The correct SwiftUI way to rotate around a moving axis:
                     // Shift the axis to the origin (.leading), rotate, and shift back.
+                    // Sayfanın ucu geç kalır: kıvrımdan uzaklaştıkça hafifçe sarkar.
+                    .transformEffect(MagicPaperPageTurnConfiguration.tipLag(at: progress, foldX: foldX,
+                                                                            forward: isForward))
                     .offset(x: -foldX)
                     .rotation3DEffect(
                         .degrees(rotationAngle),

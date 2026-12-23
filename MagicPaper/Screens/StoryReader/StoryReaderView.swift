@@ -54,8 +54,12 @@ struct StoryReaderView: View {
     @State private var talkPrompts: [Int: String] = [:]
     /// Bu açılışta ailenin kaydı en az bir sayfada çaldı ("Tanıdık ses" rozeti).
     @State private var heardFamilyVoice = false
+    /// Kitap kapağından açılıyor: kapak sırtından döner, altından sayfa çıkar.
+    @State private var coverRun = 0
+    private let opensFromCover: Bool
 
-    init(story: Story, startingPage: Int? = nil) {
+    init(story: Story, startingPage: Int? = nil, opensFromCover: Bool = false) {
+        self.opensFromCover = opensFromCover
         self.story = story
         self.startingPage = startingPage
         _model = StateObject(wrappedValue: StoryReaderModel(
@@ -141,6 +145,12 @@ struct StoryReaderView: View {
             // okuyucudan çıkılamıyordu. Açık z sırası bunu kapatır.
             .zIndex(1)
         }
+        .overlay {
+            if showsOpeningCover {
+                ReaderOpeningCover(art: LibraryShelfModel.coverArt(story), theme: theme,
+                                   evening: isEvening, run: coverRun)
+            }
+        }
         .background(theme.paper.ignoresSafeArea())
         // Üst güvenli alan yapraklara modelden ulaşır: sayfa denetleyicisi
         // yaprağa iletmezse metin kapat düğmesinin altına akıyordu.
@@ -196,7 +206,9 @@ struct StoryReaderView: View {
                             .padding(.horizontal, MPSpacing.screenH)
                             .padding(.bottom, talkBottomInset)
                     }
-                    .transition(reduceMotion ? .opacity : .move(edge: .bottom).combined(with: .opacity))
+                    // Kart, düğmenin durduğu köşeden balon gibi büyür.
+                    .transition(reduceMotion ? .opacity
+                                : .scale(scale: 0.2, anchor: .bottomTrailing).combined(with: .opacity))
                     .zIndex(2)
                 } else {
                     ReaderTalkButton(action: openTalk)
@@ -206,7 +218,7 @@ struct StoryReaderView: View {
                 }
             }
         }
-        .animation(MP.M.gated(MP.M.base), value: talkOpen)
+        .animation(MP.M.gated(MP.M.spring), value: talkOpen)
         .overlay {
             if budgetSpent {
                 ReaderTimeUpLeaf(theme: theme, onClose: close)
@@ -331,6 +343,7 @@ struct StoryReaderView: View {
         if scenePhase == .active { openedAt = Date() }
         talkPrompts = StoryTalkPrompts.pagePrompts(for: story)
         MPHaptics.prepare()
+        openCover()
         // "Dinle" ile açılan masal kapakta beklemesin: ilk sayfaya geçip
         // okumaya başlar. Eskiden kapakta sessiz kalıyordu, düğme hiçbir şey
         // yapmıyor sanılıyordu (9 Aralık incelemesi).
@@ -345,6 +358,30 @@ struct StoryReaderView: View {
         Task { await VoiceRecordingStore.shared.prefetch(story.id) }
         scheduleAutoHide()
         startBudgetWatch()
+    }
+
+    // MARK: - Açılan kapak
+
+    private var isEvening: Bool { MPBedtime.isBedtime(settings: settings) || theme.isDark }
+
+    /// Kapak yaprağından başlayan masalda kapak zaten sayfanın kendisi.
+    private var showsOpeningCover: Bool {
+        guard opensFromCover, !reduceMotion, coverRun < 2 else { return false }
+        if coverRun == 0, case .cover = model.currentLeaf { return false }
+        return true
+    }
+
+    private func openCover() {
+        guard showsOpeningCover, coverRun == 0 else { return }
+        coverRun = 1
+        Task { @MainActor in
+            let total = CoverOpenMotion.seconds(evening: isEvening)
+            try? await Task.sleep(for: .seconds(total * MP.M.CoverOpenBeat.hold))
+            // Akşam yalnızca hafif bir dokunuş; kâğıt sesi gündüz.
+            if isEvening { MPHaptics.tap() } else { MPHaptics.pageTurn() }
+            try? await Task.sleep(for: .seconds(total * (1 - MP.M.CoverOpenBeat.hold)))
+            coverRun = 2
+        }
     }
 
     private func closeDown() {

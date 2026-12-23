@@ -7,6 +7,8 @@ import SwiftUI
 /// Ragi'nin o anki işi. Poz değil, hareket; tek duygu kuralı poz seçiminde kalır.
 enum RagiAct: String, CaseIterable {
     case still, idle, wave, cheer, read, write, sleep, walk
+    /// Dokunma tepkileri (karar: 23 Aralık 2026, Batuhan): bir kez oynar, sakinleşir.
+    case leap, flip, tickle, nudge
 }
 
 extension Mascot {
@@ -21,6 +23,16 @@ extension Mascot {
         default: .idle
         }
     }
+
+    /// Dokununca sırayla verdiği tepkiler. Rastgele değil: çocuk sırayı öğrenir.
+    /// Uyuyan Ragi uyanmaz; büst pozların altı düz kesik olduğu için yerden kalkmaz.
+    var touchReactions: [RagiAct] {
+        switch self {
+        case .sleeping, .sleepy: [.nudge]
+        case .happy, .calm, .surprised: [.tickle]
+        default: [.leap, .flip, .tickle]
+        }
+    }
 }
 
 /// Bir anın hareket değerleri. Açılar radyan, `hop` ve `squash` Ragi'nin genişliğine oran.
@@ -28,22 +40,80 @@ struct RagiFrame: Equatable {
     var head = 0.0, tail = 0.0, arm = 0.0
     var breath = 0.0
     var hop = 0.0, squash = 0.0
+    /// Kulakların gövdeye geç uyması: artı dışa açılır.
+    var ear = 0.0
+    /// Takla (merkezden) ve gıdıklanma (ayaktan), radyan.
+    var spin = 0.0, sway = 0.0
     /// 0 açık, 1 kapalı.
     var blink = 0.0
+}
+
+/// Bir zıplama: kalkış anı, havada kalma süresi, tepe yüksekliği (genişliğe oran).
+struct RagiJump {
+    let start: Double, air: Double, height: Double
+    var landing: Double { start + air }
+}
+
+/// Takip: gövde durur, kulak, kuyruk, kol ve baş kendi ağırlığınca geç kalır.
+/// Her kalkış ve iniş bir itme; itme sönerek salınır (`docs/HAREKET_SETI.md`).
+struct RagiFollow {
+    let speed: Double, damping: Double, reach: Double
+
+    static let ear = RagiFollow(speed: 24, damping: 0.24, reach: 0.18)
+    static let tail = RagiFollow(speed: 12, damping: 0.22, reach: 0.24)
+    static let arm = RagiFollow(speed: 17, damping: 0.3, reach: 0.2)
+    static let head = RagiFollow(speed: 15, damping: 0.3, reach: 0.05)
+
+    /// İtmeden `q` saniye sonra açı.
+    func swing(_ q: Double) -> Double {
+        guard q > 0 else { return 0 }
+        return reach * exp(-damping * speed * q) * sin(speed * q)
+    }
+
+    /// Zıplamaların toplam etkisi; kalkış inişten hafif iter.
+    func angle(_ t: Double, after jumps: [RagiJump]) -> Double {
+        jumps.reduce(0) { sum, jump in
+            let force = min(1, jump.height / RagiMotion.fullHeight)
+            return sum + force * (0.5 * swing(t - jump.start) + swing(t - jump.landing))
+        }
+    }
 }
 
 /// Saf hareket modeli: zamandan değere. Çizimden ve SwiftUI'dan bağımsız, test edilir.
 enum RagiMotion {
 
-    static func frame(act: RagiAct, t: Double, seed: Double) -> RagiFrame {
-        guard act != .still else { return RagiFrame() }
-        var f = RagiFrame()
-        let beat = MP.M.RagiBeat.self
-        f.breath = wave(t, period: act == .sleep ? beat.sleepBreath : beat.breath) * (act == .sleep ? 0.022 : 0.012)
-        f.blink = act == .sleep ? 0 : blink(t: t, seed: seed)
-        f.tail = wave(t + seed * 3, period: beat.tail) * (act == .sleep ? 0.012 : 0.06)
-        f.head = wave(t + seed * 5, period: beat.head) * (act == .sleep ? 0 : 0.016)
+    /// Takibin tam güçte olduğu zıplama yüksekliği.
+    static let fullHeight = 0.26
 
+    /// İşin zıplamaları; zıplamayan işte boş.
+    static func jumps(_ act: RagiAct) -> [RagiJump] {
+        let beat = MP.M.RagiBeat.self
+        switch act {
+        case .cheer:
+            return [RagiJump(start: beat.anticipate, air: beat.hop, height: 0.15),
+                    RagiJump(start: beat.anticipate + beat.hop, air: beat.hop, height: 0.08)]
+        case .leap:
+            return [RagiJump(start: beat.anticipate, air: beat.leapAir, height: 0.26)]
+        case .flip:
+            return [RagiJump(start: beat.anticipate, air: beat.flipAir, height: 0.34)]
+        default:
+            return []
+        }
+    }
+
+    /// Bir kez oynayan işin süresi; sürekli işte sıfır.
+    static func duration(_ act: RagiAct) -> Double {
+        let beat = MP.M.RagiBeat.self
+        if let last = jumps(act).last { return last.landing + beat.settle }
+        return act == .tickle || act == .nudge ? beat.tickle : 0
+    }
+
+    /// `t` işin başından, `ambient` Ragi'nin ekrana gelişinden beri geçen süre:
+    /// iş değişince nefes ve kuyruk sıçramaz.
+    static func frame(act: RagiAct, t: Double, seed: Double, ambient: Double? = nil) -> RagiFrame {
+        guard act != .still else { return RagiFrame() }
+        var f = ambientFrame(act: act, t: ambient ?? t, seed: seed)
+        let beat = MP.M.RagiBeat.self
         switch act {
         case .wave:
             // İki kez sallar, sonra kolu yavaşça dinlenir; ara ara yeniden selam verir.
@@ -57,26 +127,27 @@ enum RagiMotion {
                 f.arm = wave(swing, period: beat.waveSwing) * 0.2 * envelope
                 f.head += 0.03 * envelope
             }
-        case .cheer:
-            // Hazırlık, iki küçük zıplama, takip; sonra sakin nefes. Sürekli zıplamaz.
-            if t < beat.anticipate {
-                // Çömelir: zıplamanın gücü buradan gelir gibi görünür.
-                f.squash = -0.045 * sin(.pi / 2 * t / beat.anticipate)
-            } else if t < cheerHopsEnd {
-                let local = t - beat.anticipate
-                let phase = (local / beat.hop).truncatingRemainder(dividingBy: 1)
-                let height = local < beat.hop ? 0.085 : 0.05
-                f.hop = sin(.pi * phase) * height
-                // Yere değerken kısa basılır, havada uzar.
-                f.squash = (phase < 0.12 || phase > 0.88) ? -0.03 : 0.02
-                f.head += wave(local, period: beat.hop) * 0.04
-            } else if t < cheerHopsEnd + beat.settle {
-                // Takip: gövde durur, kuyruk ve baş biraz daha gider, sönerek oturur.
-                let local = t - cheerHopsEnd
-                let decay = 1 - local / beat.settle
-                f.tail += wave(local, period: beat.settle / 2) * 0.09 * decay
-                f.head += wave(local, period: beat.settle / 2) * 0.015 * decay
+        case .cheer, .leap, .flip:
+            // Hazırlık, zıplama, takip; sonra sakin nefes. Sürekli zıplamaz.
+            leap(&f, t: t, jumps: jumps(act))
+            if act == .flip, let jump = jumps(act).first {
+                let u = min(max((t - jump.start) / jump.air, 0), 1)
+                f.spin = 2 * .pi * u * u * (3 - 2 * u)
             }
+        case .tickle:
+            guard t < beat.tickle else { break }
+            // Gıdıklanır: ayaktan sallanır, kulakları titrer, gözünü kısar.
+            let fade = pow(1 - t / beat.tickle, 1.4)
+            f.sway = sin(t * 30) * 0.07 * fade
+            f.ear += sin(t * 38) * 0.12 * fade
+            f.tail += sin(t * 22) * 0.12 * fade
+            f.arm = sin(t * 30) * 0.1 * fade
+            f.squash = -0.03 * abs(sin(t * 15)) * fade
+            f.blink = max(f.blink, min(1, t * 14) * min(1, (beat.tickle - t) * 5))
+        case .nudge:
+            // Uyuyan Ragi yalnızca biraz yaylanır; uyanmaz.
+            guard t < beat.tickle else { break }
+            f.squash = -0.05 * exp(-6 * t) * sin(16 * t)
         case .read:
             f.head += wave(t, period: beat.read) * 0.022
         case .write:
@@ -90,8 +161,45 @@ enum RagiMotion {
         return f
     }
 
+    /// Nefes, kırpma, hafif kuyruk ve baş: her işin altında süren hareket.
+    private static func ambientFrame(act: RagiAct, t: Double, seed: Double) -> RagiFrame {
+        var f = RagiFrame()
+        let beat = MP.M.RagiBeat.self
+        let asleep = act == .sleep || act == .nudge
+        f.breath = wave(t, period: asleep ? beat.sleepBreath : beat.breath) * (asleep ? 0.022 : 0.012)
+        f.blink = asleep ? 0 : blink(t: t, seed: seed)
+        f.tail = wave(t + seed * 3, period: beat.tail) * (asleep ? 0.012 : 0.06)
+        f.head = wave(t + seed * 5, period: beat.head) * (asleep ? 0 : 0.016)
+        return f
+    }
+
+    /// Çömel, uza, uç, bas, otur. Yükseklik parabol: yerçekimi gibi hızlanır.
+    private static func leap(_ f: inout RagiFrame, t: Double, jumps: [RagiJump]) {
+        guard let first = jumps.first else { return }
+        let deep = 0.045 + 0.35 * first.height
+        if t < first.start {
+            // Çömelir: zıplamanın gücü buradan gelir gibi görünür.
+            f.squash = -deep * sin(.pi / 2 * t / first.start)
+        } else if let jump = jumps.first(where: { t >= $0.start && t < $0.landing }) {
+            let u = (t - jump.start) / jump.air
+            let force = jump.height / fullHeight
+            let speed = abs(1 - 2 * u)
+            f.hop = 4 * jump.height * u * (1 - u)
+            // Hızlıyken uzar, tepede toparlanır; ilk karelerde çömelmeden çıkar.
+            f.squash = (0.12 * speed * speed - 0.02) * force - deep * max(0, 1 - (t - jump.start) / 0.05)
+        } else if let last = jumps.last, t < last.landing + MP.M.RagiBeat.settle {
+            let q = t - last.landing
+            let force = last.height / fullHeight
+            f.squash = force * (0.1 * exp(-60 * q) - 0.26 * exp(-9 * q) * sin(24 * q))
+        }
+        f.ear += RagiFollow.ear.angle(t, after: jumps)
+        f.tail += RagiFollow.tail.angle(t, after: jumps)
+        f.arm += RagiFollow.arm.angle(t, after: jumps)
+        f.head += RagiFollow.head.angle(t, after: jumps)
+    }
+
     /// Sevinç zıplamasının bittiği an: hazırlık + iki zıplama.
-    static var cheerHopsEnd: Double { MP.M.RagiBeat.anticipate + MP.M.RagiBeat.hop * 2 }
+    static var cheerHopsEnd: Double { jumps(.cheer).last?.landing ?? 0 }
 
     /// Her `blinkEvery` civarı bir kırpma; `seed` iki Ragi'yi aynı anda kırptırmaz.
     static func blink(t: Double, seed: Double) -> Double {
@@ -116,6 +224,10 @@ struct RagiRig {
     var head: Bone?
     var tail: Bone?
     var arm: Bone?
+    /// İki kolu havada pozun sol kolu; sağ kolun aynası gibi açılır.
+    var armLeft: Bone?
+    var earLeft: Bone?
+    var earRight: Bone?
     var eyes: [Eye] = []
 
     private static func bone(_ px: CGFloat, _ py: CGFloat, _ cx: CGFloat, _ cy: CGFloat, _ r: CGFloat) -> Bone {
@@ -125,8 +237,34 @@ struct RagiRig {
         Eye(center: CGPoint(x: x, y: y), rx: rx, ry: ry)
     }
 
-    /// Yeni çizim gelince yalnızca bu tablo değişir.
+    /// Yeni çizim gelince yalnızca bu tablolar değişir.
     static func of(_ mascot: Mascot) -> RagiRig {
+        var rig = body(mascot)
+        (rig.earLeft, rig.earRight) = ears(mascot)
+        return rig
+    }
+
+    /// Kulak kökü ve ucu, ızgaralı çizimden ölçüldü (23 Aralık 2026).
+    private static func ears(_ mascot: Mascot) -> (Bone?, Bone?) {
+        switch mascot {
+        case .front: (bone(0.31, 0.25, 0.22, 0.18, 0.16), bone(0.73, 0.21, 0.80, 0.14, 0.16))
+        case .waving: (bone(0.34, 0.26, 0.26, 0.19, 0.15), bone(0.67, 0.20, 0.72, 0.12, 0.14))
+        case .threeQuarter: (bone(0.36, 0.27, 0.28, 0.20, 0.15), bone(0.73, 0.20, 0.80, 0.13, 0.14))
+        case .reading: (bone(0.33, 0.27, 0.25, 0.20, 0.15), bone(0.67, 0.21, 0.74, 0.14, 0.14))
+        case .pencil: (bone(0.44, 0.23, 0.37, 0.14, 0.15), bone(0.80, 0.23, 0.89, 0.17, 0.14))
+        case .onBook: (bone(0.33, 0.28, 0.24, 0.20, 0.15), bone(0.70, 0.21, 0.78, 0.14, 0.14))
+        case .walking: (bone(0.38, 0.25, 0.30, 0.18, 0.15), bone(0.73, 0.21, 0.80, 0.14, 0.14))
+        case .happy: (bone(0.25, 0.28, 0.14, 0.18, 0.19), bone(0.68, 0.24, 0.78, 0.14, 0.18))
+        case .calm: (bone(0.25, 0.27, 0.14, 0.18, 0.18), bone(0.70, 0.23, 0.80, 0.14, 0.18))
+        case .surprised: (bone(0.30, 0.28, 0.17, 0.20, 0.19), bone(0.71, 0.26, 0.82, 0.17, 0.18))
+        case .curious: (bone(0.34, 0.32, 0.25, 0.25, 0.15), bone(0.73, 0.18, 0.80, 0.11, 0.14))
+        case .thinking: (bone(0.35, 0.30, 0.26, 0.23, 0.16), bone(0.71, 0.18, 0.79, 0.11, 0.14))
+        case .cheer: (bone(0.37, 0.28, 0.30, 0.22, 0.13), bone(0.69, 0.22, 0.73, 0.14, 0.13))
+        case .sleeping, .sleepy: (nil, nil)
+        }
+    }
+
+    private static func body(_ mascot: Mascot) -> RagiRig {
         switch mascot {
         case .front:
             RagiRig(head: bone(0.5, 0.52, 0.55, 0.3, 0.42), tail: bone(0.3, 0.75, 0.12, 0.72, 0.3),
@@ -167,9 +305,10 @@ struct RagiRig {
             RagiRig(head: bone(0.55, 0.58, 0.6, 0.33, 0.4), tail: bone(0.3, 0.82, 0.1, 0.78, 0.25),
                     eyes: [eye(0.56, 0.38, 0.065, 0.075), eye(0.775, 0.31, 0.05, 0.065)])
         case .cheer:
-            // Kollar havada: kol kemiği yok, baş ve kuyruk sallanır. Gözler
+            // Kollar havada: iki kol da inişte açılır (23 Aralık 2026). Gözler
             // ızgaralı kırpımdan ölçüldü (23 Kasım 2026).
             RagiRig(head: bone(0.53, 0.5, 0.525, 0.3, 0.33), tail: bone(0.32, 0.72, 0.18, 0.72, 0.2),
+                    arm: bone(0.73, 0.54, 0.82, 0.43, 0.13), armLeft: bone(0.45, 0.54, 0.35, 0.46, 0.12),
                     eyes: [eye(0.5, 0.338, 0.047, 0.05), eye(0.673, 0.298, 0.04, 0.045)])
         case .sleeping, .sleepy:
             RagiRig()
@@ -195,7 +334,10 @@ struct RagiPuppet: View {
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.ragiHoldsStill) private var holdsStill
+    @State private var born = Date()
     @State private var start = Date()
+    /// Kutlama ya da tepki oynuyor: akıcı kare hızı. Sonra sakin hıza döner.
+    @State private var lively = false
     @State private var seed = Double.random(in: 0...1)
 
     private var moves: Bool {
@@ -208,16 +350,33 @@ struct RagiPuppet: View {
     }
 
     var body: some View {
+        // Zamanlayıcılar dalın dışında: iş `still`den sevince geçince de baştan
+        // başlar (önceden yaprak önceden çizilmişse zıplama görünmeden geçiyordu).
+        puppet
+            .onChange(of: act) { _, _ in start = Date() }
+            .task(id: act) {
+                let length = RagiMotion.duration(act)
+                lively = length > 0
+                guard length > 0 else { return }
+                try? await Task.sleep(for: .seconds(length))
+                if !Task.isCancelled { lively = false }
+            }
+    }
+
+    @ViewBuilder
+    private var puppet: some View {
         if moves {
-            TimelineView(.animation(minimumInterval: MP.M.RagiBeat.frame)) { context in
-                let f = RagiMotion.frame(act: act, t: context.date.timeIntervalSince(start), seed: seed)
+            TimelineView(.animation(minimumInterval: lively ? MP.M.RagiBeat.fluid : MP.M.RagiBeat.frame)) { context in
+                let f = RagiMotion.frame(act: act, t: max(0, context.date.timeIntervalSince(start)), seed: seed,
+                                         ambient: max(0, context.date.timeIntervalSince(born)))
                 drawing(blink: f.blink)
                     .modifier(RagiBonesEffect(rig: RagiRig.of(mascot), frame: f, width: width))
                     .scaleEffect(x: 1 - f.breath * 0.5 - f.squash * 0.6,
                                  y: 1 + f.breath + f.squash, anchor: .bottom)
+                    .rotationEffect(.radians(f.sway), anchor: .bottom)
+                    .rotationEffect(.radians(f.spin))
                     .offset(y: -f.hop * width)
             }
-            .onChange(of: act) { _, _ in start = Date() }
         } else {
             drawing(blink: 0)
         }
@@ -274,8 +433,11 @@ private struct RagiBonesEffect: ViewModifier {
             let (hp, ha) = Self.args(rig.head, frame.head, size)
             let (tp, ta) = Self.args(rig.tail, frame.tail, size)
             let (ap, aa) = Self.args(rig.arm, frame.arm, size)
+            let (bp, ba) = Self.args(rig.armLeft, -frame.arm, size)
+            let (lp, la) = Self.args(rig.earLeft, -frame.ear, size)
+            let (rp, ra) = Self.args(rig.earRight, frame.ear, size)
             return effect.distortionEffect(
-                ShaderLibrary.ragiBones(hp, ha, tp, ta, ap, aa),
+                ShaderLibrary.ragiBones(hp, ha, tp, ta, ap, aa, bp, ba, lp, la, rp, ra),
                 maxSampleOffset: CGSize(width: width * 0.25, height: width * 0.25))
         }
     }

@@ -59,6 +59,7 @@ struct NewWordsView: View {
         return HStack(alignment: .center, spacing: MPSpacing.md) {
             VStack(alignment: .leading, spacing: MPSpacing.xxs) {
                 Text(item.word.term).mpText(.section).foregroundStyle(MPColor.textPrimary)
+                    .mpPenUnderline(speakingID == item.id, color: tone.deep)
                 Text(item.word.meaning).mpText(.body).foregroundStyle(MPColor.textPrimary)
                     .fixedSize(horizontal: false, vertical: true)
                 if let sentence = item.sentence {
@@ -71,18 +72,12 @@ struct NewWordsView: View {
                 Text(item.storyTitle).mpText(.footnote).foregroundStyle(MPColor.textSecondary)
             }
             .frame(maxWidth: .infinity, alignment: .leading)
+            .contentShape(Rectangle())
+            // Kartın kendisi de dinletir; VoiceOver'da eylem düğmede.
+            .onTapGesture { listen(item, isSpeaking: isSpeaking) }
             .accessibilityElement(children: .combine)
 
-            Button {
-                if isSpeaking {
-                    speech.stop()
-                    speakingID = nil
-                } else {
-                    speakingID = item.id
-                    speech.speak(["\(item.word.term).", item.word.meaning, item.sentence]
-                        .compactMap { $0 }.joined(separator: " "))
-                }
-            } label: {
+            Button { listen(item, isSpeaking: isSpeaking) } label: {
                 MPIcon("speaker.wave.2", size: 22, weight: .semibold)
                     .foregroundStyle(isSpeaking ? MPColor.textOnAction : MPColor.actionPrimary)
                     .frame(width: MPSize.minTouchKid, height: MPSize.minTouchKid)
@@ -94,6 +89,18 @@ struct NewWordsView: View {
         }
         .padding(MPSpacing.lg)
         .background(tone.soft, in: RoundedRectangle(cornerRadius: MPRadius.card, style: .continuous))
+    }
+
+    /// Kelimeyi okur ya da susturur. Okunan kelimenin altı kalemle çizilir.
+    private func listen(_ item: MPVocabulary.CollectedWord, isSpeaking: Bool) {
+        if isSpeaking {
+            speech.stop()
+            speakingID = nil
+        } else {
+            speakingID = item.id
+            speech.speak(["\(item.word.term).", item.word.meaning, item.sentence]
+                .compactMap { $0 }.joined(separator: " "))
+        }
     }
 
     /// Masal cümlesi; kelime sayfadaki yazılışıyla kalın (renk tek başına

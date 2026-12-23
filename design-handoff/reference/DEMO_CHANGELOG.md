@@ -1,8 +1,67 @@
+### 2026-12-23 · claude/project-thread-rff1yz · Masal oluşturma tepe dünyasında
+
+- Batuhan altı ekranlık prototipi onayladı ("onaylıyorum, kodlamaya başla"). Prototip: https://claude.ai/artifact/QcAsZV6KVA1DbJpGKoaGcU.
+- "Masal yaz" dairesi sıçrar ve ekrana yayılır. "Kim gelsin?", "ne yapalım?" ve konu artık tek ekranda: tepe döner, seçilen arkadaş kalır, tür kitabın kapağı, konu çıkartması olur.
+- Arkadaş seçimi iki dokunuş oldu: önce yüz (ya da kaydırma), sonra "Kestane gelsin". Tanıtım cümlesi arkadaş öne gelince okunur.
+- Sürpriz bir paket; kimin geldiği masal hazır olunca yazılır ("Tarçın geldi!"). Yazılırken adı geçmez.
+- Masal yazılıyor ve Masal hazır yeniden yazıldı: arkadaş kitaba atlar, harfler toplanır, kitap açılır, sayfa büyüyüp ilk sayfa olur. Metin ve süreler `StoryPreparationScript`'te aynı; çipler, defter kâğıdı, kapak görüntüsü ve Ragi bu ekrandan kalktı. Kitap hazır olduktan sonraki süre 4,3 sn (gece 4,4).
+- Silinen kod: `LittleFriendSteps.swift`, `PreparationParts.swift`, `ReadyMotion`, `ReadyBeat`.
+- Bilerek değişmedi: beş arkadaşın yazamadığı yaşların ve ebeveyn alanının seçim adımları, ana sayfadan türle açılış, masal motoru, yetki kuralları.
+- Eksik: konu sorusunun stüdyo kaydı yok, yalnızca hoparlöre dokununca okunur.
+- Test: `CreationMotionTests` (23, Linux'ta geçti), `StoryPreparationScriptTests`'e sürpriz ve iş satırı eklendi, kaldırılan defter notlarının testleri çıkarıldı. Xcode derlemesi ve simülatör bu kayıt yazılırken yapılmadı.
+
+### 2026-12-23 · claude/project-thread-thrgkq · Hareket seti, 3. ve 4. aşama
+
+- Batuhan 44 hareketin 40'ını onayladı. "Kitaplar rafa dizilir" koddan çıkarıldı; "Kalem yazar", "İyi geceler" ve "Sayfalar parmağın altında kabarır" yazılmadı. Liste: `docs/HAREKET_SETI.md`.
+- Büyük anlar: Masal hazır (kapalı kitap titrer, patlar; uyku masalında sakin), ellinci masal, biten serinin beş kitabı tek ciltte, yeni yıldız katı. Masal sonunda en çok bir tam ekran an; kalan ödüller kazanılanlar sırasında.
+- Çıkartma albüme yapışır, haritada yeni yerin iğnesi düşer. Klasik detayından ve ana sayfa kartından açılan kitabın kapağı büyür ve açılır; akşam daha yavaş ve sessiz.
+- Okuyucuda kenara dokununca sayfa artık kıvrılarak çevrilir (eskiden anında geçiyordu); bırakılan sayfa her karede gerçek konumuyla çizilir, ucu geç kalır.
+- Diğer ekranlar: Kim okuyor, menü, profil resmi, çocuk profili, neleri sever, kitaplık renkleri, seri kilidi, masal türü karoları, arama, süzgeç, ayraç, ilk kitap, kısa bildirim, ithaf, Konuşalım, akşam sırası.
+- Kitaplık renklerim'de henüz alınmamış renk artık soluk önizlenir; alınca boyanır.
+- "Masal hazır" kapağının ekranda kalışı 1,6 sn'den titreme dahil 3,3 sn'ye çıktı.
+- Bilerek değişmedi: ilk açılış ekranları, okunan sayfanın kendisi, gece masal sonu, ebeveyn alanı, paywall.
+- Test: `MotionSetTests`'e yeni anların hesapları eklendi. Xcode yok: derleme ve testler yerelde çalıştırılmadı, cihazda ve simülatörde görülmedi.
+
+### 2026-12-23 · claude/project-thread-thrgkq · Hareket seti, 2. aşama
+
+- Alt çubuk: dokununca yastık uzayarak kayar, seçilen simge zıplar; sürüklerken yalnızca kayar. Zil yeni bir şey varken bir kez sallanır (gece susar), Yenilikler'de ilk kez görülen satırlar sırayla gelir.
+- Kitaplık'ta kitaplar rafa sırayla dizilir; Kategoriler ve raf karoları sırayla gelir. Hepsi açılış başına bir kez. Masallar'ın öne çıkan kartı bırakılınca oturur (iOS 18 ve sonrası).
+- Favori: kapağın üstünden kumaş ayraç iner ve orada kalır, kalp basılır.
+- Dolap: seçilen şapka, gözlük ya da kıyafet yukarıdan iner, kahraman çöküp zıplar. Parçayı çıkarmak ve renk değiştirmek oynamaz.
+- Rozet ayrıntısında kazanılmış arma bir tur döner; Profil'de bugün kazanılan rozet yerine mühürlenir; Okuma yolculuğum'da okunan günler sırayla damgalanır; Masal ailem'de yeni kişinin kartı yapışır.
+- Yeni kelimelerim: kartın kendisi de dinletir, okunan kelimenin altı kalemle çizilir. Okuyucuda kartı açık kelimenin noktalı çizgisi dolar.
+- Masal yaz: karo basılır, sıradaki adım ve titreşim vuruş anında gelir (0,18 sn). Hareketi Azalt ve VoiceOver'da beklemez.
+- Bilerek değişmedi: çıkartma satırı (3. aşamada albümün kendisinde), "Kimler olsun?" satırlarının geri çekilmesi, okunan sayfanın kendisi, ebeveyn alanı.
+- Test: `MotionSetTests`'e küçük anlar, damga, geliş ve giyinme eklendi. Xcode yok: derleme ve testler yerelde çalıştırılmadı, cihazda ve simülatörde görülmedi.
+
+### 2026-12-23 · claude/project-thread-thrgkq · Hareket seti, 1. aşama
+
+- Batuhan hareket galerisindeki 18 sahneyi onayladı ve bu dilin diğer ekranlara da yayılmasını istedi. `docs/HAREKET_SETI.md`: dil, kurallar, ekran ekran harita ve bilerek sakin kalan yerler. AGENTS.md Hareket ve Ragi kuralları buna göre güncellendi.
+- Rozet anı mühür oldu: arma yükselir, vurur, bir an donar; renk sayfaya yayılır, Ragi sıçrar, başlık harf harf gelir. Ses ve titreşim vuruşta. Oynarken dokunmak sona atlar.
+- Ragi'nin kulakları ve iki kolu ayrı oynuyor, zıplayınca geç kalıp oturuyor (13 uyanık poz, `RagiBones.metal`). Dokununca sırayla sıçrar, takla atar, gıdıklanır (`MascotTouch`): masal sonu, ana sayfa, Kitaplık, Profil, Okuma yolculuğum, menü sayfaları, boş durumlar ve konuşan Ragi. Uyuyan Ragi uyanmaz.
+- Masal sonundaki kâğıt masalın moduna göre: macerada yaprak ve pusula, öğrenmede harf ve kalem, gündüz uyku masalında yıldız ve ay.
+- Birincil düğme bırakınca jöle eğrisiyle oturur (`MP.M.jelly`).
+- Düzeltilen eski hata: masal sonu yaprağı önceden çizilince Ragi'nin zıplaması görünmeden bitebiliyordu; sevinç artık yaprak açılınca başlar.
+- Bilerek değişmedi: gece masal sonu, uyku, okuyucu sayfası, ebeveyn alanı, paywall. Haritadaki 2. ve 3. aşama yazılmadı.
+- Test: `MotionSetTests` eklendi. Bu ortamda Xcode yok: derleme ve testler yerelde çalıştırılmadı, GitHub koşusuna bırakıldı. Cihazda ve simülatörde görülmedi. `design_law_check` temiz. Eklem tablosu gerçek çizimlerde ayrı bir betikle bakıldı, yırtılma yok.
+
 ### 2026-12-23 · claude/project-thread-xmcs5b · Donmuş kitap testi: `sr_p_07` parmak izi
 
 - `k01-legacy-book-fixtures.json`: `sr_p_07` satırının metni #66'da yenilenmişti, kaynak parmak izi eski kalmıştı. `FrozenLegacyBooksTests` bu yüzden kırıldı; iki sayfada parmak izi yeni metne göre yazıldı.
 - Uygulamadaki çizim kuralları taranıp doğrulandı: 64 eski satırın hiçbirinin parmak izi uygulama kaynaklarında geçmiyor, çizim bağı kopmadı.
 - Uygulama kodu ve masal satırları değişmedi.
+
+### 2026-12-23 · claude/project-thread-zgwkhm · Onboarding v2: dönen tepe, Ragi sorar, arkadaş seçilir
+
+- Karar: Batuhan, 23 Aralık 2026 ("onaylıyorum, kodlamaya başla ve uygulamaya geçir"). Prototip: https://claude.ai/artifact/Hqufon3zSGayzr7JuJMvvy
+- Dört tanıtım sayfası ve uzun form kalktı (`IntroFlowView`, `IntroPage`, `IntroCopy`, `IntroImageCache`, çıkartmalar silindi). Yerine tek dünya: yazının yıldızı düşer, tepe kabarır, Ragi tepeye atlar; ad, yaş ve arkadaş sorulur, tepe her cevapta döner.
+- Her cevap kitaba işlenir: harfler etikete uçar, yaş mühür olur ve mumlar yaş kadar yanar. "Kim gelsin?" sorusunda beş arkadaş tepenin üstünde döner; seçilen arkadaş ilk masala gerçekten gider (`FirstStoryFriends.plan`).
+- Arkadaş sorusu yalnız o yaşa birden çok arkadaşın masalı varsa çıkar (bugün 5-6 yaş ve pilot bayrağı açıkken). Bu yüzden karşılama "Üç soru" yerine "Birkaç soru" der.
+- Hesap: ilk masaldan sonra çocuğun kitabı tepede, başlık "... kitabını sakla". Onay: işaret dokunuştan sonra çizilir (`MPCheckbox`, ses kaydı rızasında da). Hatırlatma: gece tepesi, uyuyan Ragi, saate göre yükselen ay. Bu ekranlarda ses yok; onay metni, giriş yolları ve izin akışı aynı.
+- Ortak parçalar `DesignSystem/World`: `HillWorld`, `FriendFigure` (+ `FriendBones.metal`), `GrowingBook`, `JellyProgressBar`, `WorldBubble`, `Hop`; `MPButton(chunky:)`. Masal yazma akışı da bunları kullanacak.
+- Hareketi Azalt: tepe dönmez, sahneler solar. En büyük yazı boylarında soru, cevap ve düğme kaydırılan sade bir sayfada.
+- Bilerek değişmedi: "Masal yazılıyor" ve "Masal hazır" (ayrı iş), `AppGate` sırası, `storyBeforeAccount` bayrağı.
+- Testler: yeni `OnboardingFlowTests`, `testSnapshotOnboardingSteps`, `testSnapshotReminderNight`; `IntroFlowTests` yeni akışa göre yazıldı. Linux'ta yazıldı: derleme ve testler CI'da, telefonda henüz görülmedi.
 
 ### 2026-12-23 · claude/project-thread-xmcs5b · Yapay ses temizliği 2: motorda 64 satır
 

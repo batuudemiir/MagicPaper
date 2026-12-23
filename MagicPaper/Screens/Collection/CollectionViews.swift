@@ -53,6 +53,24 @@ struct StickerAlbumView: View {
     @State private var opened: MPSticker?
     /// Pencerede "Masalı aç" seçildi: pencere kapanınca okunur (iki modal üst üste açılmaz).
     @State private var pendingRead: Story?
+    /// Albüm açılınca bir kez yapışan yeni çıkartma.
+    @State private var freshID: String?
+    @State private var sticks = 0
+    @State private var nudges = 0
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    /// En yeni çıkartma sayfaya konar, komşuları kıpırdar. Hareketi Azalt'ta yerindedir.
+    private func stickFresh() {
+        guard MPStickerNews.shared.isFresh(profile.id), !reduceMotion,
+              let newest = MPStickerAlbum.byMonth(stickers).first?.stickers.first else { return }
+        freshID = newest.id
+        Task { @MainActor in
+            sticks += 1
+            try? await Task.sleep(for: .seconds(MP.M.StickBeat.hit))
+            nudges += 1
+            MPHaptics.tap()
+        }
+    }
 
     private var stickers: [MPSticker] {
         MPStickerAlbum.stickers(for: profile, stories: storyManager.stories, classics: classics.entries)
@@ -82,6 +100,7 @@ struct StickerAlbumView: View {
                             ForEach(group.stickers) { sticker in
                                 Button { MPHaptics.tap(); opened = sticker } label: { cell(sticker) }
                                     .buttonStyle(MPPressStyle())
+                                    .zIndex(sticker.id == freshID ? 1 : 0)
                                     .accessibilityLabel("\(sticker.title) çıkartması")
                             }
                             if index == 0 { nextSlot }
@@ -91,7 +110,10 @@ struct StickerAlbumView: View {
             }
         }
         // Düzen 10: albüm açılınca Odam'daki taze çıkartma noktası kalkar.
-        .onAppear { MPStickerNews.shared.clear(profile.id) }
+        .onAppear {
+            stickFresh()
+            MPStickerNews.shared.clear(profile.id)
+        }
         .sheet(item: $opened, onDismiss: {
             if let story = pendingRead {
                 pendingRead = nil
@@ -113,12 +135,39 @@ struct StickerAlbumView: View {
 
     private func cell(_ sticker: MPSticker) -> some View {
         VStack(spacing: MPSpacing.xs) {
-            StickerView(sticker: sticker, size: 96)
+            if sticker.id == freshID {
+                MPClock(run: sticks, seconds: MP.M.StickBeat.total, waits: true) { t in
+                    landing(sticker, StickMotion.frame(at: t))
+                }
+            } else {
+                StickerView(sticker: sticker, size: 96)
+                    .mpPose(on: nudges, seconds: MP.M.cardSettle, pose: MPMoment.settle(at:))
+            }
             Text(sticker.title).mpText(.footnote).foregroundStyle(MPColor.textPrimary)
                 .lineLimit(2).multilineTextAlignment(.center)
                 .fixedSize(horizontal: false, vertical: true)
         }
         .frame(maxWidth: .infinity, minHeight: MPSize.minTouchHero)
+    }
+
+    /// Yukarıdan gelir, yapışır; kenarı geç oturur, üstünden ışık geçer.
+    private func landing(_ sticker: MPSticker, _ f: StickFrame) -> some View {
+        StickerView(sticker: sticker, size: 96)
+            .overlay {
+                Capsule()
+                    .fill(MP.C.textOnArt.opacity(0.6))
+                    .frame(width: MP.S.x5)
+                    .blur(radius: MP.S.x2)
+                    .rotationEffect(.degrees(20))
+                    .offset(x: -96 + 192 * f.shine)
+                    .opacity(f.shine > 0 && f.shine < 1 ? 1 : 0)
+                    .mask(Circle())
+            }
+            .rotation3DEffect(.radians(f.peel), axis: (x: 1, y: -0.6, z: 0), anchor: .topLeading, perspective: 0.5)
+            .rotationEffect(.radians(f.angle))
+            .scaleEffect(f.scale)
+            .offset(y: f.lift)
+            .opacity(f.opacity)
     }
 
     /// Sıradaki masalın yeri: sayı söylemez, yalnızca davet eder.
@@ -177,6 +226,9 @@ struct DecorShopView: View {
     @ObservedObject private var storyManager = StoryGenerationManager.shared
     @State private var wallet = MPStarWallet()
     @State private var selected: MPDecor = .defaultShelf
+    /// Her yeni alınan renkte kitaplar bir kez soldan sağa boyanır.
+    @State private var paints = 0
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     private var earned: Int { MPStars.score(for: profile, stories: storyManager.stories) }
     private var balance: Int { wallet.balance(earned: earned) }
@@ -199,8 +251,10 @@ struct DecorShopView: View {
         } content: {
             VStack(alignment: .leading, spacing: MPSpacing.sm) {
                 MPSectionHeader(title: "Kitaplığının rengi")
-                ShelfPreview(tone: selected.tone)
+                ShelfPreview(tone: selected.tone, painted: wallet.owns(selected), run: paints)
             }
+            // Yıldız aşağıdaki karoların üstünden geçer.
+            .zIndex(1)
 
             LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: MPSpacing.md), count: 3),
                       spacing: MPSpacing.md) {
@@ -273,9 +327,15 @@ struct DecorShopView: View {
         guard case .bought = wallet.buy(selected, earned: earned, easyPrices: settings.easyPrices) else { return }
         wallet.equip(selected)
         MPStarWalletStore().save(wallet, for: profile.id)
-        MPHaptics.success()
-        MPSound.play(.earned)
-        app.showToast("\(selected.title) renk senin", symbol: "star.fill")
+        paints += 1
+        let title = selected.title
+        Task { @MainActor in
+            // Ses, titreşim ve söz yıldızın ilk kitaba değdiği anda.
+            if !reduceMotion { try? await Task.sleep(for: .seconds(MP.M.PaintBeat.hit)) }
+            MPHaptics.success()
+            MPSound.play(.earned)
+            app.showToast("\(title) renk senin", symbol: "star.fill")
+        }
     }
 
     private func equip() {
@@ -294,18 +354,48 @@ struct DecorShopView: View {
 /// Süs önizlemesi: üç kapak, alt kenarları seçilen renkte (Kitaplık'taki gibi).
 private struct ShelfPreview: View {
     let tone: MPWorldTone
+    /// Renk çocuğunsa kitaplar boyalı; değilse yalnızca soluk bir önizleme.
+    let painted: Bool
+    let run: Int
+
+    private static let book = CGSize(width: 64, height: 88)
 
     var body: some View {
-        HStack(alignment: .bottom, spacing: MPSpacing.md) {
-            ForEach(0..<3, id: \.self) { i in
-                Color.clear
-                    .frame(width: 64, height: 88)
-                    .mpKidSurface([MPWorldTone.lav, .sky, .mint][i].soft, edge: tone.coverEdge, radius: MPRadius.md)
+        MPClock(run: run, seconds: MP.M.PaintBeat.total) { t in
+            let f = PaintMotion.frame(at: t)
+            HStack(alignment: .bottom, spacing: MPSpacing.md) {
+                ForEach(0..<3, id: \.self) { i in
+                    cover(i, edge: tone.coverEdge.opacity(0.35))
+                        .overlay {
+                            cover(i, edge: tone.coverEdge)
+                                .mask(alignment: .leading) {
+                                    Rectangle()
+                                        .padding(.vertical, -MP.S.x4)
+                                        .scaleEffect(x: painted ? PaintMotion.paint(i, at: t) : 0, anchor: .leading)
+                                }
+                        }
+                        .mpHeld(PaintMotion.book(i, at: t), anchor: .bottom)
+                }
+                Spacer(minLength: 0)
             }
-            Spacer(minLength: 0)
+            .overlay(alignment: .topLeading) {
+                // Yıldız "Al" düğmesinin yönünden kavisle gelir.
+                let left = CGFloat(1 - f.fly)
+                let height: CGFloat = 0.3 + 3 * left - 0.8 * CGFloat(f.arc)
+                MPStarMark(size: MP.S.x8)
+                    .rotationEffect(.radians(f.spin))
+                    .offset(x: MP.S.x4 + left * Self.book.width * 2, y: Self.book.height * height)
+                    .opacity(f.star)
+            }
         }
         .padding(.horizontal, MPSpacing.sm)
         .padding(.bottom, MP.E.widthLG)
         .accessibilityHidden(true)
+    }
+
+    private func cover(_ i: Int, edge: Color) -> some View {
+        Color.clear
+            .frame(width: Self.book.width, height: Self.book.height)
+            .mpKidSurface([MPWorldTone.lav, .sky, .mint][i].soft, edge: edge, radius: MPRadius.md)
     }
 }

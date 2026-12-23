@@ -13,6 +13,10 @@ struct ReaderWordCard: View {
     let onSpeak: (() -> Void)?
     let onClose: () -> Void
 
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    /// Kart çizgiden açılır, sonra kalem kelimenin altını çizer.
+    @State private var opened = false
+
     var body: some View {
         VStack(alignment: .leading, spacing: MP.S.x1) {
             HStack(alignment: .center, spacing: MP.S.x3) {
@@ -20,6 +24,7 @@ struct ReaderWordCard: View {
                     .font(MP.F.displaySM())
                     .foregroundStyle(theme.foreground)
                     .fixedSize(horizontal: false, vertical: true)
+                    .mpPenUnderline(opened, color: theme.highlight)
                 Spacer(minLength: MP.S.x2)
                 if let onSpeak {
                     Button(action: onSpeak) {
@@ -46,6 +51,8 @@ struct ReaderWordCard: View {
         .mpEdge(fill: theme.isDark ? theme.paper : MP.C.surfaceCard,
                 edge: theme.isDark ? theme.muted.opacity(0.35) : MP.C.edgeCard,
                 radius: MP.R.card)
+        .scaleEffect(y: opened || reduceMotion ? 1 : 0.2, anchor: .bottom)
+        .onAppear { withAnimation(MP.M.gated(MP.M.spring)) { opened = true } }
         .accessibilityElement(children: .contain)
         .accessibilityLabel("Yeni kelime: \(word.term)")
         .accessibilityAction(.escape, onClose)

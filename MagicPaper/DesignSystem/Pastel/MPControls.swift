@@ -125,17 +125,40 @@ struct MPTextField: View {
     }
 }
 
+/// Onay işaretinin kalem yolu: 26 pt'lik kutuya göre.
+private struct CheckStroke: Shape {
+    func path(in rect: CGRect) -> Path {
+        var path = Path()
+        path.move(to: CGPoint(x: rect.minX + rect.width * 0.27, y: rect.minY + rect.height * 0.5))
+        path.addLine(to: CGPoint(x: rect.minX + rect.width * 0.44, y: rect.minY + rect.height * 0.69))
+        path.addLine(to: CGPoint(x: rect.minX + rect.width * 0.76, y: rect.minY + rect.height * 0.3))
+        return path
+    }
+}
+
 /// Square check (26 pt, radius 8). Used for consent and book story picker.
 struct MPCheckbox: View {
     @Binding var isOn: Bool
     let label: String
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
     var body: some View {
-        Button { isOn.toggle() } label: {
+        Button {
+            isOn.toggle()
+            if isOn { MPHaptics.selection() }
+        } label: {
             HStack(alignment: .top, spacing: 12) {
                 RoundedRectangle(cornerRadius: 8)
                     .fill(isOn ? MPColor.actionPrimary : MPColor.backgroundSurface)
                     .overlay(RoundedRectangle(cornerRadius: 8).strokeBorder(isOn ? MPColor.actionPrimary : MPColor.borderDashed, lineWidth: 2.5))
-                    .overlay { if isOn { MPIcon("checkmark", size: 14, weight: .heavy).foregroundStyle(.white) } }
+                    .overlay {
+                        // İşareti dokunuştan sonra kalem çizer (23 Aralık 2026).
+                        CheckStroke()
+                            .trim(from: 0, to: isOn ? 1 : 0)
+                            .stroke(MP.C.introPaper, style: StrokeStyle(lineWidth: 3.2, lineCap: .round, lineJoin: .round))
+                            .opacity(isOn ? 1 : 0)
+                            .animation(reduceMotion ? nil : MP.M.pen(0.32), value: isOn)
+                    }
                     .frame(width: 26, height: 26)
                 Text(LocalizedStringKey(label)).mpText(.footnote).foregroundStyle(MPColor.textPrimary).multilineTextAlignment(.leading)
             }

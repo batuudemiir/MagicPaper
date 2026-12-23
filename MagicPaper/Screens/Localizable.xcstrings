@@ -1,61 +1,6 @@
 {
   "sourceLanguage": "tr",
   "strings": {
-    "Kahramanımızın adı ne?": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "What’s our hero’s name?"
-          }
-        }
-      }
-    },
-    "Günaydın, hoş geldin.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Good morning. Welcome."
-          }
-        }
-      }
-    },
-    "Merhaba, hoş geldin.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Hello. Welcome."
-          }
-        }
-      }
-    },
-    "İyi akşamlar, hoş geldin.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Good evening. Welcome."
-          }
-        }
-      }
-    },
-    "İyi geceler, hoş geldin.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Good night. Welcome."
-          }
-        }
-      }
-    },
     "Hoş geldin.": {
       "extractionState": "manual",
       "localizations": {
@@ -63,50 +8,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Welcome."
-          }
-        }
-      }
-    },
-    "Adıyla, sevdikleriyle, kendi masalında.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Their name, their favorite things, their very own story."
-          }
-        }
-      }
-    },
-    "Işığı kıs, yanına uzan. Bu akşamın on beş dakikası ikinizin.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Dim the light and snuggle up. These fifteen minutes are yours together."
-          }
-        }
-      }
-    },
-    "Fısıldayan Orman sizi bekliyor.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The Whispering Forest is waiting for you."
-          }
-        }
-      }
-    },
-    "Beş küçük arkadaş, her akşam yeni bir patika.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Five little friends and a new trail every evening."
           }
         }
       }
@@ -188,17 +89,6 @@
         }
       }
     },
-    "Anlatıcısı sen.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "You’re the storyteller."
-          }
-        }
-      }
-    },
     "Bu akşamın on beş dakikası ikinizin. Reklam yok, satın alma çocuğa kapalı.": {
       "extractionState": "manual",
       "localizations": {
@@ -239,17 +129,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Enter their name and read your first story together."
-          }
-        }
-      }
-    },
-    "Atla": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Skip"
           }
         }
       }
@@ -2634,16 +2513,6 @@
         }
       }
     },
-    "Her akşam aynı saatte bir masal, uyku öncesi rutininizin parçası olsun. Seçtiğin saatte tek bir hatırlatma; başka bildirim göndermeyiz.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Make an evening story part of your bedtime routine. One reminder at your chosen time, with no other notifications."
-          }
-        }
-      }
-    },
     "Her akşam yeni bir bölüm açılır. Bölümler bir öncekinin kaldığı yerden devam eder.": {
       "localizations": {
         "en": {
@@ -3630,16 +3499,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Storytime reminder"
-          }
-        }
-      }
-    },
-    "Masal saatini hatırlatalım mı?": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Shall we remind you about storytime?"
           }
         }
       }
@@ -5684,16 +5543,6 @@
         }
       }
     },
-    "İlk masal kitaplıkta. Masallarını saklamak ve yenilerini yazmak için hesabını bağla.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The first story is in the library. Link your account to keep your stories and write new ones."
-          }
-        }
-      }
-    },
     "İlk masalını yaz": {
       "localizations": {
         "en": {
@@ -5994,83 +5843,6 @@
         }
       }
     },
-    "Hoş geldin. Burası her akşam yeni bir masalın açıldığı yer.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Welcome. This is where a new story opens every evening."
-          }
-        }
-      }
-    },
-    "Uyku öncesi masallar": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bedtime stories"
-          }
-        }
-      }
-    },
-    "Adıyla": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "By name"
-          }
-        }
-      }
-    },
-    "Sevdikleriyle": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "With the things they love"
-          }
-        }
-      }
-    },
-    "Sen oku, o dinlesin": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "You read, they listen"
-          }
-        }
-      }
-    },
-    "Bu akşam ne okuyalım?": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "What shall we read tonight?"
-          }
-        }
-      }
-    },
-    "15 dk": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "15 min"
-          }
-        }
-      }
-    },
     "Sayfa %lld / %lld": {
       "extractionState": "manual",
       "localizations": {
@@ -6088,6 +5860,256 @@
           "stringUnit": {
             "state": "translated",
             "value": "Skip for now"
+          }
+        }
+      }
+    },
+    "Ellinci masal!": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fiftieth story!"
+          }
+        }
+      }
+    },
+    "%@ tam elli masal okudu.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ has read fifty stories."
+          }
+        }
+      }
+    },
+    "Beş bölüm tek kitap oldu!": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Five episodes became one book!"
+          }
+        }
+      }
+    },
+    "%@ artık tek ciltte.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ is now one volume."
+          }
+        }
+      }
+    },
+    "Merhaba, ben Ragi.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hi, I'm Ragi."
+          }
+        }
+      }
+    },
+    "Birkaç soru soracağım, cevaplarından bir masal yazılacak.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I'll ask a few questions, and your answers will become a story."
+          }
+        }
+      }
+    },
+    "Masalın kahramanı kim? Adını yaz.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Who is the hero of the story? Type the name."
+          }
+        }
+      }
+    },
+    "%@. Kapağa sığdı.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@. It fits on the cover."
+          }
+        }
+      }
+    },
+    "%@ kaç yaşında?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "How old is %@?"
+          }
+        }
+      }
+    },
+    "Cümleler %@ yaşa göre kurulacak.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The sentences will suit ages %@."
+          }
+        }
+      }
+    },
+    "%@ yanına kim gelsin?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Who should come along on %@ story?"
+          }
+        }
+      }
+    },
+    "%@ gelsin": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ it is"
+          }
+        }
+      }
+    },
+    "Önceki arkadaş": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Previous friend"
+          }
+        }
+      }
+    },
+    "Sonraki arkadaş": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Next friend"
+          }
+        }
+      }
+    },
+    "İlerleme": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Progress"
+          }
+        }
+      }
+    },
+    "%lld-%lld yaş": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ages %lld-%lld"
+          }
+        }
+      }
+    },
+    "Ben Kestane! Korkunca top olurum, sonra yine denerim.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I'm Kestane! When I'm scared I roll into a ball, then I try again."
+          }
+        }
+      }
+    },
+    "Ben Böğürtlen! Uykun gelince sana ninni söylerim.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I'm Böğürtlen! When you get sleepy, I'll sing you a lullaby."
+          }
+        }
+      }
+    },
+    "Ben Tarçın! Burnum her kokuyu bulur.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I'm Tarçın! My nose finds every smell."
+          }
+        }
+      }
+    },
+    "Ben Yıldız! Benim hep bir sorum var.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I'm Yıldız! I always have a question."
+          }
+        }
+      }
+    },
+    "Ben Simit! Zilimi duyarsan, ben geldim!": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I'm Simit! If you hear my bell, I'm here!"
+          }
+        }
+      }
+    },
+    "%@ kitabını sakla": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keep %@ book"
+          }
+        }
+      }
+    },
+    "Hesap açınca bu masal kitaplıkta durur, yenilerini de yazabilirsin.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "With an account this story stays in the library, and you can write new ones too."
+          }
+        }
+      }
+    },
+    "Akşam masalı kaçta?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "When is the evening story?"
+          }
+        }
+      }
+    },
+    "Seçtiğin saatte tek bir hatırlatma gelir. Başka bildirim yok.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "One reminder comes at the time you pick. No other notifications."
           }
         }
       }

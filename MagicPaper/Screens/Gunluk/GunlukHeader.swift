@@ -25,6 +25,8 @@ struct GunlukHeaderCarousel: View {
     /// Döngüdeki konum (`GunlukLoop`): slayt `position % slides.count`.
     @State private var selection: Int?
     @State private var userTookOver = false
+    /// Konum başına oturma: parmak bırakılıp kart durunca bir kez.
+    @State private var settles: [Int: Int] = [:]
 
 
     private static let coverWidth: CGFloat = 120
@@ -72,6 +74,8 @@ struct GunlukHeaderCarousel: View {
             LazyHStack(alignment: .top, spacing: MPSpacing.md) {
                 ForEach(0..<GunlukLoop.length(count: slides.count), id: \.self) { position in
                     slideView(slides[position % slides.count])
+                        .mpPose(on: settles[position, default: 0], seconds: MP.M.cardSettle,
+                                pose: MPMoment.settle(at:))
                         .containerRelativeFrame(.horizontal)
                         .id(position)
                 }
@@ -82,6 +86,7 @@ struct GunlukHeaderCarousel: View {
         }
         .scrollTargetBehavior(.viewAligned)
         .scrollPosition(id: $selection)
+        .modifier(AfterRelease { if let selection { settles[selection, default: 0] += 1 } })
         .simultaneousGesture(DragGesture(minimumDistance: 8).onChanged { _ in userTookOver = true })
     }
 
@@ -135,5 +140,28 @@ struct GunlukHeaderCarousel: View {
         guard !Task.isCancelled, !reduceMotion, !voiceOver, !accessibleLayout, !userTookOver else { return }
         let next = (selection ?? GunlukLoop.start(count: slides.count)) + 1
         withAnimation(MP.M.gated(MP.M.page)) { selection = next }
+    }
+}
+
+/// Parmakla kaydırılan sıranın durduğu an. Sürüklerken ve kendiliğinden
+/// geçişte çalışmaz; iOS 17'de kaydırma evresi okunamadığı için oturma yok.
+private struct AfterRelease: ViewModifier {
+    let action: () -> Void
+    @State private var touched = false
+
+    init(_ action: @escaping () -> Void) { self.action = action }
+
+    func body(content: Content) -> some View {
+        if #available(iOS 18.0, *) {
+            content.onScrollPhaseChange { _, phase in
+                if phase == .interacting { touched = true }
+                if phase == .idle, touched {
+                    touched = false
+                    action()
+                }
+            }
+        } else {
+            content
+        }
     }
 }
