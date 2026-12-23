@@ -53,6 +53,26 @@ final class StoryRuntimeRouterTests: XCTestCase {
         }
     }
 
+    /// Seçim ekranı her çizimde sorar: aynı soru kitapları bir kez gezdirir, başka soru karışmaz.
+    func testTheSameQuestionWalksTheBooksOnce() async throws {
+        let (_, package) = try Self.fixture.get()
+        let router = router()
+        let first = await router.decide(request())
+        for _ in 0..<5 { XCTAssertEqual(router.decideIfReady(request()), first) }
+        XCTAssertEqual(router.checkCount, 1)
+
+        let ids = router.candidateBookIDs(request())
+        XCTAssertEqual(ids, P56Support.candidates(for: StoryRuntimeRouter.p56Request(for: request()),
+                                                  package: package).map(\.id))
+        XCTAssertEqual(router.candidateBookIDs(request()), ids)
+        XCTAssertEqual(router.checkCount, 1)
+
+        XCTAssertEqual(router.decideIfReady(request(topicID: "topic_jobs"))?.reason, .unsupportedRequest)
+        XCTAssertEqual(router.candidateBookIDs(request(topicID: "topic_jobs")), [])
+        XCTAssertEqual(router.decideIfReady(request(age: 9))?.reason, .unsupportedAge)
+        XCTAssertEqual(router.checkCount, 3)
+    }
+
     func testFamilyGoesLegacy() async {
         let family = FamilyCharacter(childID: UUID(), name: "Ela", relation: .sibling)
         let awaited3 = await router().decide(request(family: family))

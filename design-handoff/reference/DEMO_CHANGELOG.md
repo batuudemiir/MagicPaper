@@ -1,3 +1,13 @@
+### 2026-12-23 · claude/project-thread-rff1yz · Akıcılık, ikinci tur (ölçümden sonra)
+
+- Okuyucu kapanırken bekleme: okunan bir ses yokken de ses oturumu kapatılıyor ve cihazın sesi ilk kez kuruluyordu. `MPSpeech.stop()` artık boşken hiçbir şey yapmaz.
+- "Ne yapalım?"da beş arkadaşın yazabildiği türler her çizimde bütün kitaplardan yeniden hesaplanıyordu; `StoryRuntimeRouter` aynı sorunun cevabını saklar.
+- Kitaplık'ta "Yarım kalanlar" kapağındaki ayraç başlığın ucunu örtmüyor.
+- Masal hazırken uygulamadan çıkıp dönünce ekranın üstü ve altı açık kalmıyor.
+- Ölçüldü ve değiştirilmedi: kapak resimleri. Masallar'ın ilk açılışında resim çözme işin %4'ü; kalan, ekranın ilk kuruluşu.
+- Test: `StoryRuntimeRouterTests`'e bir test eklendi. Ölçüm simülatörde, Debug derlemede ve belleği dolu bir Mac'te yapıldı; süreler telefonu göstermez.
+- Dosyalar: `MPSpeech`, `StoryRuntimeRouter`, `FiveFriendsChoiceSource`, `MPBookCover`, `LibraryComponents`, `StoryPreparationView`.
+
 ### 2026-12-23 · claude/project-thread-rff1yz · Akıcılık, donma ve hata düzeltmeleri
 
 - Masal türü seçerken donma: tür, konu, arkadaş ve aile soruları her çizimde bütün kataloğu ana iş parçacığında tarıyordu (Linux'ta tek tarama öğrenmede 284 ms, macerada 124 ms; tür seçilince birkaç kez). Cevaplar artık çocuğun yaşı için bir kez, arka planda hazırlanıyor (`StoryChoiceMemo`). Sorular ve cevaplar aynı.
