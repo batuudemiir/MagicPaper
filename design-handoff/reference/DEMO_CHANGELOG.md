@@ -1,3 +1,13 @@
+### 2026-12-23 · claude/project-thread-rff1yz · Yeni masal oluşturma akışı bütün yaşlarda
+
+- "Kim gelsin?" → "ne yapalım?" → konu tepe dünyası artık 3-10 yaşın hepsinde, ebeveyn alanında, ana sayfadaki tür kartlarında ve "Bu karakterle masal yaz"da açılıyor. Eski düz adımlar yalnızca beşliden kimse o çocuğa yazılamıyorsa kalır.
+- 5-6 yaş aynı. Öbür yaşlarda arkadaşlar asıl motorun gerçekten yazabildikleri: öğrenme ve macerada beşi de, uyku öncesinde yalnızca Kestane ve Yıldız. Öbür konular Sürpriz'le seçilebilir.
+- Tür kartından gelince tür yeniden sorulmaz. Özel günler konu adımında karo. "Bana sürpriz yap" okuyan çocukta ve ebeveynde, Sürpriz seçilince tür adımının altında.
+- Okuyan çocukta ve ebeveynde soru kendiliğinden okunmaz, hoparlör çalar.
+- Kalktı: masal yazarken "Yeni karakter" (Masal ailem sayfasında duruyor) ve beşli dışındaki arkadaşı adıyla seçmek.
+- `MPFeatures.isTestFlight` beş arkadaşla aynı kanalı kullanır.
+- Test: `LittleFriendFirstTests` (4 yeni), `NavigationFlowTests` arkadaşın iki dokunuşuna göre düzeltildi.
+
 ### 2026-12-23 · claude/project-thread-rff1yz · Mac'ten kurulan hızlı sürümde beş arkadaş açık
 
 - Release derlemesi beş arkadaşı yalnızca TestFlight makbuzuyla açıyordu. Mac'ten telefona kurulan Release sürüm artık TestFlight gibi sayılır (`embedded.mobileprovision`). App Store kurulumunda değişen yok: orada kapalı.

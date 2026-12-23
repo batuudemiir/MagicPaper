@@ -141,6 +141,10 @@ protocol StoryChoiceSource {
     /// Konu seçilince istek eski motora gider (K4). Eski motorun bu istekte
     /// gerçekten yazabildiği arkadaşlar, ekran süzgeci (`drawable`) olmadan.
     func legacyWritableCompanionIDs(mode: StoryMode, age: Int, topicID: String?) -> [String]
+    /// Katalogdaki bir arkadaş, kimliğiyle; bilinmiyorsa `nil`.
+    func companionChoice(id: String) -> CompanionChoice?
+    /// Bu özel gün bu arkadaşla (`nil`: Sürpriz) gerçekten yazılabiliyor mu.
+    func canWrite(occasionID: String, mode: StoryMode, companionID: String?, age: Int) -> Bool
 }
 
 /// The source the creation flow uses. The one place that names a provider.
@@ -276,6 +280,13 @@ extension OfflineStoryService: StoryChoiceSource {
         companionCandidates(forIdeaID: nil, mode: mode, age: age, topicID: topicID, family: nil)
             .map(\.id.rawValue)
     }
+
+    /// Denenerek öğrenilir (1-2 ms): aday listesi özel günün kendi masalını
+    /// bilmez, Tarçın'la doğum günü masalı "yazılır" der ve yazılamaz.
+    func canWrite(occasionID: String, mode: StoryMode, companionID: String?, age: Int) -> Bool {
+        (try? compose(childName: "Elif", ideaID: nil, companionID: companionID, mode: mode, age: age, seed: "occasion",
+                      occasion: OccasionRequest(kind: ContentID(occasionID), sibling: nil))) != nil
+    }
 }
 
 extension StoryIdeaChoice {
@@ -315,5 +326,34 @@ extension StoryChoiceSource {
     func pilotBookIDs(mode: StoryMode, companionID: String?, age: Int) -> [String] { [] }
     func legacyWritableCompanionIDs(mode: StoryMode, age: Int, topicID: String?) -> [String] {
         companionChoices(forIdeaID: nil, mode: mode, age: age, topicID: topicID, family: nil).map(\.id)
+    }
+    func companionChoice(id: String) -> CompanionChoice? { nil }
+    func canWrite(occasionID: String, mode: StoryMode, companionID: String?, age: Int) -> Bool { false }
+
+    // MARK: - Tepe dünyası, her yaşta (23 Aralık 2026, Batuhan)
+
+    /// "Kim gelsin?"te tepede duran arkadaşlar, sabit sırayla.
+    ///
+    /// Beş arkadaş pilotu bu yaşa yazıyorsa onun listesi; yoksa aynı beşliden
+    /// asıl motorun en az bir türde yazabildikleri. `mode` ana sayfada
+    /// seçildiyse yalnızca o türü yazabilenler.
+    func worldFriends(age: Int, mode: StoryMode? = nil) -> [CompanionChoice] {
+        let pilot = pilotFriendChoices(age: age)
+        let friends = pilot.isEmpty
+            ? StoryCreationSteps.littleFriendOrder.compactMap { companionChoice(id: $0) }
+            : StoryCreationSteps.orderedLittleFriends(pilot)
+        return friends.filter { friend in
+            let modes = worldModes(forCompanionID: friend.id, age: age)
+            return mode.map(modes.contains) ?? !modes.isEmpty
+        }
+    }
+
+    /// Bu arkadaşla (`nil`: Sürpriz) yazılabilen türler.
+    func worldModes(forCompanionID companionID: String?, age: Int) -> [StoryMode] {
+        let pilot = pilotModes(forCompanionID: companionID, age: age)
+        guard pilot.isEmpty else { return pilot }
+        let modes = availableModes(forAge: age)
+        guard let companionID else { return modes }
+        return modes.filter { legacyWritableCompanionIDs(mode: $0, age: age, topicID: nil).contains(companionID) }
     }
 }

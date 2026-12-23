@@ -141,6 +141,7 @@ struct CreationModePanel: View {
     let isShown: Bool
     let frames: CreationFrames
     let onChoose: (StoryMode) -> Void
+    var onSurprise: (() -> Void)?
 
     var body: some View {
         PanelScroll {
@@ -149,6 +150,12 @@ struct CreationModePanel: View {
                     card(mode)
                         .modifier(ChosenCard(isChosen: chosen == mode, recedes: chosen != nil && chosen != mode))
                         .modifier(PanelPop(shown: isShown, index: i))
+                }
+                if let onSurprise {
+                    MPButton(title: "Bana sürpriz yap", systemImage: "wand.and.sparkles", kind: .secondary,
+                             fullWidth: true, action: onSurprise)
+                        .accessibilityHint("Bugünün masalını biz seçip yazalım.")
+                        .modifier(PanelPop(shown: isShown, index: modes.count))
                 }
             }
             .padding(.bottom, MP.S.x4)

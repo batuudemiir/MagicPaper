@@ -137,20 +137,74 @@ final class LittleFriendFirstTests: XCTestCase {
 
     // MARK: - Beşli kapalıyken
 
-    /// Bayrak kapalı, beşliyi bilmeyen kaynak ya da yazılamayan yaş: bugünkü sıra.
-    func testWithoutFiveFriendsTheLittleFlowIsTodays() async {
+    /// Bayrak kapalı ya da yaş 5-6 dışında: pilot liste boş, dünya asıl motordan beslenir.
+    func testWithoutThePilotTheWorldUsesTheRegularEngine() async {
         let off = await source(enabled: false).pilotFriendChoices(age: 5)
         XCTAssertTrue(off.isEmpty)
         XCTAssertTrue(base.pilotFriendChoices(age: 5).isEmpty)
         let threeYearOld = await source().pilotFriendChoices(age: 3)
         XCTAssertTrue(threeYearOld.isEmpty)
-        XCTAssertFalse(StoryCreationSteps.littleUsesFriendFirst(pilotFriends: [], hasPresetFamily: false))
-        let one = [CompanionChoice(id: kestane, name: "Kestane", kind: "", personality: "")]
-        XCTAssertTrue(StoryCreationSteps.littleUsesFriendFirst(pilotFriends: one, hasPresetFamily: false))
-        XCTAssertFalse(StoryCreationSteps.littleUsesFriendFirst(pilotFriends: one, hasPresetFamily: true),
-                       "Masal ailem'le açılan akış bugünkü sırada")
-        // Bugünkü adım etiketleri değişmedi.
+        let offFriends = await source(enabled: false).worldFriends(age: 5)
+        XCTAssertEqual(offFriends.map(\.id), StoryCreationSteps.littleFriendOrder)
+        XCTAssertTrue(StoryCreationSteps.usesWorld(friends: offFriends))
+        XCTAssertFalse(StoryCreationSteps.usesWorld(friends: []), "kimse yazılamıyorsa eski adımlar")
+        // Eski adımların etiketleri değişmedi.
         XCTAssertEqual(StoryCreationSteps.stepLabels(hasTopicStep: true), ["Masal", "Konu", "Kimler"])
+    }
+
+    // MARK: - Her yaşta (23 Aralık 2026, Batuhan)
+
+    /// 3'ten 10'a her yaşta beşli tepede, ve gösterilen her tür gerçekten yazılır.
+    func testEveryAgeOpensTheWorldWithWritableChoices() async throws {
+        let wrapped = await source(safety: .mostProtective)
+        for age in [3, 4, 7, 8, 9, 10] {
+            let friends = wrapped.worldFriends(age: age)
+            XCTAssertEqual(friends.map(\.id), StoryCreationSteps.littleFriendOrder, "\(age) yaş")
+            for friend in friends {
+                XCTAssertFalse(friend.name.isEmpty)
+                let modes = wrapped.worldModes(forCompanionID: friend.id, age: age)
+                XCTAssertFalse(modes.isEmpty, "\(age) \(friend.name)")
+                for mode in modes {
+                    XCTAssertNoThrow(try base.compose(childName: "Elif", ideaID: nil, companionID: friend.id,
+                                                      mode: mode, age: age, seed: "dunya"), "\(age) \(friend.name) \(mode)")
+                }
+            }
+            XCTAssertEqual(Set(wrapped.worldModes(forCompanionID: nil, age: age)), Set(base.availableModes(forAge: age)))
+        }
+    }
+
+    /// 5-6 yaşta dünya eskisi gibi pilotun listesiyle açılır.
+    func testPilotAgesKeepThePilotList() async {
+        let wrapped = await source()
+        XCTAssertEqual(Set(wrapped.worldFriends(age: 5).map(\.id)), Set(wrapped.pilotFriendChoices(age: 5).map(\.id)))
+        for friend in wrapped.worldFriends(age: 5) {
+            XCTAssertEqual(wrapped.worldModes(forCompanionID: friend.id, age: 5),
+                           wrapped.pilotModes(forCompanionID: friend.id, age: 5))
+        }
+    }
+
+    /// Ana sayfadaki tür kartı: yalnızca o türü yazabilen arkadaşlar, tür yeniden sorulmaz.
+    func testPresetModeLimitsFriendsAndSkipsTheModeQuestion() async {
+        let wrapped = await source(safety: .mostProtective)
+        XCTAssertEqual(wrapped.worldFriends(age: 8, mode: .bedtime).map(\.id), [kestane, yildiz])
+        var path = StoryCreationSteps.LittlePath(presetMode: .bedtime)
+        XCTAssertEqual(path.labels, ["Kim"])
+        XCTAssertEqual(path.chooseFriend(kestane), .begin)
+        XCTAssertEqual(path.mode, .bedtime)
+        XCTAssertEqual(path.back(), .close)
+    }
+
+    /// Özel gün yalnızca gerçekten yazılabildiği arkadaşla sunulur ve konulardan önce gelir.
+    func testSpecialDaysAreOfferedOnlyWithFriendsWhoCanCarryThem() {
+        let birthday = SpecialDayKind.birthday.occasionID
+        XCTAssertTrue(base.canWrite(occasionID: birthday, mode: .adventure, companionID: kestane, age: 5))
+        XCTAssertTrue(base.canWrite(occasionID: birthday, mode: .adventure, companionID: nil, age: 5))
+        XCTAssertFalse(base.canWrite(occasionID: birthday, mode: .adventure, companionID: tarcin, age: 5))
+        let topic = StoryTopicChoice(id: "topic_x", name: "Hayvanlar", symbol: "pawprint")
+        let shown = StoryCreationSteps.worldTopics(occasions: [.birthday], topics: [topic])
+        XCTAssertEqual(shown.map(\.id), [birthday, "topic_x"])
+        XCTAssertEqual(SpecialDayKind(occasionID: shown[0].id), .birthday)
+        XCTAssertNil(SpecialDayKind(occasionID: topic.id))
     }
 
     // MARK: - Ses

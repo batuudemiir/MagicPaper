@@ -152,14 +152,13 @@ enum StoryCreationSteps {
             .prefix(littleFriendLimit))
     }
 
-    /// Okul öncesi akış "önce arkadaş" sırasıyla mı açılır?
-    ///
-    /// Yalnızca beş arkadaş bu çocuğa en az bir modda yazabiliyorsa (bayrak
-    /// açık, yaş ve güvenlik uygun). Masal ailem'den biriyle açılan akış
-    /// bugünkü sırada kalır: aile isteği P56'ya gidemez, beşliyi göstermek
-    /// tutulmayacak bir söz olurdu.
-    static func littleUsesFriendFirst(pilotFriends: [CompanionChoice], hasPresetFamily: Bool) -> Bool {
-        !pilotFriends.isEmpty && !hasPresetFamily
+    /// Akış tepe dünyasında mı açılır? Her yaşta (karar: 23 Aralık 2026,
+    /// Batuhan), beşliden en az biri bu çocuğa yazılabildiği sürece.
+    static func usesWorld(friends: [CompanionChoice]) -> Bool { !friends.isEmpty }
+
+    /// Dünyada bir türün yanında özel günler: konulardan önce gelirler.
+    static func worldTopics(occasions: [SpecialDayKind], topics: [StoryTopicChoice]) -> [StoryTopicChoice] {
+        occasions.map { StoryTopicChoice(id: $0.occasionID, name: $0.title, symbol: $0.symbol) } + topics
     }
 
     /// Arkadaş ve mod seçimi. Uygun konuları akış seçilen moda göre açar.
@@ -172,11 +171,13 @@ enum StoryCreationSteps {
         /// `nil`: Sürpriz.
         private(set) var companionID: String?
         private(set) var mode: StoryMode?
+        /// Ana sayfada seçilmiş tür: "ne yapalım?" sorulmaz.
+        let presetMode: StoryMode?
 
-        init() {}
+        init(presetMode: StoryMode? = nil) { self.presetMode = presetMode }
 
         /// Adım çizgilerinin etiketleri.
-        var labels: [String] { ["Kim", "Masal"] }
+        var labels: [String] { presetMode == nil ? ["Kim", "Masal"] : ["Kim"] }
 
         var stepIndex: Int {
             switch step {
@@ -185,10 +186,11 @@ enum StoryCreationSteps {
             }
         }
 
-        /// Arkadaşa (ya da Sürpriz'e) dokunuş: sıradaki soru mod.
+        /// Arkadaşa (ya da Sürpriz'e) dokunuş: sıradaki soru mod, zaten seçilmediyse.
         mutating func chooseFriend(_ id: String?) -> Outcome {
             if id != companionID { mode = nil }
             companionID = id
+            if let presetMode { return chooseMode(presetMode) }
             step = .mode
             return .show(step)
         }

@@ -37,6 +37,8 @@ struct CreationWorldView: View {
     let modes: [StoryMode]
     var emphasized: StoryMode?
     var readAllModes: Set<StoryMode> = []
+    /// Tür ana sayfada seçildi: arkadaştan sonra konuya geçilir.
+    var presetMode: StoryMode?
     let topicMode: StoryMode?
     let topics: [StoryTopicChoice]
     var lockedTopicIDs: Set<String> = []
@@ -45,9 +47,15 @@ struct CreationWorldView: View {
     @Binding var selectedProfileID: UUID?
     let stepLabel: String
     let isBedtime: Bool
+    /// Soru ve arkadaşın cümlesi kendiliğinden okunur (okul öncesi).
+    var speaksItself = true
+    /// Ebeveyn alanında ücretsiz hak notu.
+    var note: String?
     let onFriend: (CreationSeat) -> Void
     let onMode: (StoryMode) -> Void
     let onTopic: (String?) -> Void
+    /// "Bana sürpriz yap": tür de sorulmaz. Yalnızca okuyan çocukta ve ebeveynde.
+    var onSurprise: (() -> Void)?
     let onOpening: (CreationOpening) -> Void
     let onBack: () -> Void
 
@@ -79,13 +87,14 @@ struct CreationWorldView: View {
 
     static let space = "creationWorld"
 
-    init(stage: CreationStage, seats: [CreationSeat], newFriendIDs: Set<String> = [], childName: String,
+    init(stage: CreationStage, seats: [CreationSeat], startSeat: Int = 0, newFriendIDs: Set<String> = [], childName: String,
          modes: [StoryMode], emphasized: StoryMode? = nil, readAllModes: Set<StoryMode> = [],
-         topicMode: StoryMode?, topics: [StoryTopicChoice], lockedTopicIDs: Set<String> = [],
+         presetMode: StoryMode? = nil, topicMode: StoryMode?, topics: [StoryTopicChoice], lockedTopicIDs: Set<String> = [],
          profiles: [UserProfile] = [], authoredBands: [AgeBand] = [], selectedProfileID: Binding<UUID?>,
-         stepLabel: String, isBedtime: Bool,
+         stepLabel: String, isBedtime: Bool, speaksItself: Bool = true, note: String? = nil,
          onFriend: @escaping (CreationSeat) -> Void, onMode: @escaping (StoryMode) -> Void,
-         onTopic: @escaping (String?) -> Void, onOpening: @escaping (CreationOpening) -> Void,
+         onTopic: @escaping (String?) -> Void, onSurprise: (() -> Void)? = nil,
+         onOpening: @escaping (CreationOpening) -> Void,
          onBack: @escaping () -> Void) {
         self.stage = stage
         self.seats = seats
@@ -94,6 +103,7 @@ struct CreationWorldView: View {
         self.modes = modes
         self.emphasized = emphasized
         self.readAllModes = readAllModes
+        self.presetMode = presetMode
         self.topicMode = topicMode
         self.topics = topics
         self.lockedTopicIDs = lockedTopicIDs
@@ -102,12 +112,15 @@ struct CreationWorldView: View {
         _selectedProfileID = selectedProfileID
         self.stepLabel = stepLabel
         self.isBedtime = isBedtime
+        self.speaksItself = speaksItself
+        self.note = note
         self.onFriend = onFriend
         self.onMode = onMode
         self.onTopic = onTopic
+        self.onSurprise = onSurprise
         self.onOpening = onOpening
         self.onBack = onBack
-        _wheel = State(initialValue: SeatWheel(count: seats.count))
+        _wheel = State(initialValue: SeatWheel(count: seats.count, seat: startSeat))
     }
 
     private var isLarge: Bool { typeSize.isAccessibilitySize }
@@ -270,6 +283,11 @@ struct CreationWorldView: View {
                        delay: stage == .friend ? 0.3 : 0.5)
                 .padding(.horizontal, MP.S.screenGutter)
                 .animation(MP.M.gated(MP.M.slow), value: isNight)
+            if let note, stage == .friend {
+                Text(note).mpText(.footnote).foregroundStyle(ink)
+                    .multilineTextAlignment(.center)
+                    .padding(.horizontal, MP.S.screenGutter)
+            }
         }
         .padding(.top, safe.top)
         .frame(maxWidth: .infinity)
@@ -277,7 +295,7 @@ struct CreationWorldView: View {
 
     private var progress: Double {
         switch stage {
-        case .friend: 1.0 / 3
+        case .friend: presetMode == nil ? 1.0 / 3 : 0.5
         // Uyku öncesinde konu sorulmaz: ay doğunca çubuk da dolar.
         case .mode: isNight ? 1 : 2.0 / 3
         case .topic: 1
@@ -307,7 +325,8 @@ struct CreationWorldView: View {
                 .onHillWheel(offset: CreationStage.friend.rawValue - stage.rawValue, top: top,
                              geometry: geometry, reduceMotion: reduceMotion)
             CreationModePanel(modes: modes, emphasized: emphasized, readAllModes: readAllModes,
-                              chosen: chosenMode, isShown: stage == .mode, frames: frames, onChoose: choose(mode:))
+                              chosen: chosenMode, isShown: stage == .mode, frames: frames, onChoose: choose(mode:),
+                              onSurprise: seat == .surprise && modes.count > 1 ? onSurprise : nil)
                 .padding(inset)
                 .onHillWheel(offset: CreationStage.mode.rawValue - stage.rawValue, top: top,
                              geometry: geometry, reduceMotion: reduceMotion)
@@ -359,7 +378,7 @@ struct CreationWorldView: View {
         run {
             try await Task.sleep(for: .seconds(0.4))
             moves[front, default: 0] += 1
-            if let intro = seats[front].intro { MPSpeech.shared.speak(intro) } else { MPSpeech.shared.stop() }
+            if speaksItself, let intro = seats[front].intro { MPSpeech.shared.speak(intro) } else { MPSpeech.shared.stop() }
         }
     }
 
@@ -386,7 +405,8 @@ struct CreationWorldView: View {
             hillSteps = Double(new.rawValue)
             onStage = new != .friend
             if new == .friend { bookIn = false }
-            if new != .topic { coverMode = nil }
+            // Tür ana sayfada seçildiyse resmi kitaba şimdi konur.
+            coverMode = new == .topic ? coverMode ?? topicMode : nil
             sticker = nil
             if new == .friend { picked = nil }
         }
@@ -416,6 +436,7 @@ struct CreationWorldView: View {
         if !isBedtime, !reduceMotion { paper += 1 }
         run {
             try await Task.sleep(for: .seconds(reduceMotion ? MP.M.RagiBeat.reveal : MP.M.CreationBeat.friend))
+            if let presetMode { onOpening(CreationOpening(actor: seat.actor, mode: presetMode)) }
             onFriend(seat)
         }
     }
@@ -478,7 +499,7 @@ struct CreationWorldView: View {
     /// Soru, önceki cümle bitince bir kez okunur. Konu sorusunun stüdyo kaydı
     /// yok: yalnızca hoparlöre dokununca okunur.
     private func ask() async {
-        guard stage != .topic else { return }
+        guard speaksItself, stage != .topic else { return }
         do {
             try await Task.sleep(for: .seconds(0.7))
             for _ in 0..<20 where MPSpeech.shared.isSpeaking {
