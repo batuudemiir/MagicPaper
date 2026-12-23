@@ -25,8 +25,8 @@ final class IntroFlowTests: XCTestCase {
     func testAccountFirstGoesFromTheGreetingToSignIn() {
         let app = launch(storyFirst: false)
         tapNext(app)
-        let google = app.buttons.matching(NSPredicate(format: "label CONTAINS %@", "Google")).firstMatch
-        XCTAssertTrue(google.waitForExistence(timeout: 10))
+        // Google düğmesi CI'da yok (anahtarsız derleme gizler); ekran başlığından tanınır.
+        XCTAssertTrue(app.staticTexts["account.heading"].waitForExistence(timeout: 10))
     }
 
     func testStoryFirstAsksThenWritesAStoryThenAsksForTheAccount() {
@@ -57,7 +57,7 @@ final class IntroFlowTests: XCTestCase {
         close.tap()
 
         // Okuyucu kapanınca hesap gelir.
-        let google = app.buttons.matching(NSPredicate(format: "label CONTAINS %@", "Google")).firstMatch
-        XCTAssertTrue(google.waitForExistence(timeout: 10))
+        // Google düğmesi CI'da yok (anahtarsız derleme gizler); ekran başlığından tanınır.
+        XCTAssertTrue(app.staticTexts["account.heading"].waitForExistence(timeout: 10))
     }
 }
