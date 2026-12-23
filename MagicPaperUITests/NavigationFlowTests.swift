@@ -171,6 +171,6 @@ final class NavigationFlowTests: XCTestCase {
         XCTAssertTrue(kid.waitForExistence(timeout: 15))
         kid.tap()
         XCTAssertTrue(app.staticTexts["Kitaplık"].waitForExistence(timeout: 5))
-        XCTAssertTrue(app.buttons["Çocuk modu"].waitForNonExistence(withTimeout: 5))
+        XCTAssertTrue(app.buttons["Çocuk modu"].waitForNonExistence(timeout: 5))
     }
 }
