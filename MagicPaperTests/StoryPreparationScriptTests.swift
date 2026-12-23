@@ -57,6 +57,8 @@ final class StoryPreparationScriptTests: XCTestCase {
         XCTAssertEqual(line(.cast, facts()), "Masalda Ela ve tilki Tarçın var.")
         XCTAssertEqual(line(.cast, facts(companion: nil)), "Masalın kahramanı Ela.")
         XCTAssertEqual(line(.cast, facts(companion: .init(name: "Pamuk", kind: ""))), "Masalda Ela ve Pamuk var.")
+        XCTAssertEqual(line(.cast, facts(companion: .init(name: "Postacı Remzi", kind: "postacı"))),
+                       "Masalda Ela ve Postacı Remzi var.")
     }
 
     func testOwnershipFollowsVowelHarmony() {
