@@ -29,7 +29,7 @@ struct AccountSignInView: View {
         guard afterFirstStory, let book = firstBook else {
             return MPAppLanguage.interfaceText(AccountCopy.signInTitle, locale: locale)
         }
-        return MPAppLanguage.interfaceFormat(AccountCopy.keepBookTitle, locale: locale, SeriesCopy.genitive(book.childName))
+        return MPAppLanguage.interfaceFormat(AccountCopy.keepBookTitle, locale: locale, OnboardingCopy.owned(book.childName, locale: locale))
     }
 
     var body: some View {

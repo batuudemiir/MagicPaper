@@ -135,11 +135,7 @@ struct OnboardingView: View {
         MPAppLanguage.interfaceFormat(key, locale: locale, value)
     }
 
-    /// "Elif'in"; Türkçe dışında ad olduğu gibi kalır.
-    private func owned(_ name: String) -> String {
-        guard !name.isEmpty else { return "" }
-        return locale.language.languageCode?.identifier == "en" ? name + "'s" : SeriesCopy.genitive(name)
-    }
+    private func owned(_ name: String) -> String { OnboardingCopy.owned(name, locale: locale) }
 
     /// Ragi'nin (ya da arkadaş sorusunun) o anki sözü; ekran okuyucunun başlığı.
     private var question: String {
