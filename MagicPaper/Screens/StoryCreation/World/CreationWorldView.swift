@@ -54,7 +54,7 @@ struct CreationWorldView: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.dynamicTypeSize) private var typeSize
 
-    @State private var wheel: FriendWheel
+    @State private var wheel: SeatWheel
     @State private var hillTop: CGFloat = 1.02
     @State private var hillSteps = -1.0
     /// "Kim gelsin?"te onaylanan koltuk.
@@ -107,7 +107,7 @@ struct CreationWorldView: View {
         self.onTopic = onTopic
         self.onOpening = onOpening
         self.onBack = onBack
-        _wheel = State(initialValue: FriendWheel(count: seats.count))
+        _wheel = State(initialValue: SeatWheel(count: seats.count))
     }
 
     private var isLarge: Bool { typeSize.isAccessibilitySize }
@@ -203,7 +203,7 @@ struct CreationWorldView: View {
             ForEach(Array(seats.enumerated()), id: \.element.id) { i, seat in
                 let isPicked = picked == i
                 let gone = picked != nil && !isPicked
-                let near = abs(FriendWheel.offset(of: i, at: Double(wheel.turn), count: seats.count)) <= 1
+                let near = abs(SeatWheel.offset(of: i, at: Double(wheel.turn), count: seats.count)) <= 1
                 WorldActorFigure(actor: seat.actor, height: seat.actor.stature * size.height, move: moves[i, default: 0],
                                  sleepy: isPicked && isNight ? 1 : 0, lively: (near && !gone) || isPicked)
                     .contentShape(Rectangle())
@@ -327,7 +327,7 @@ struct CreationWorldView: View {
         DragGesture(minimumDistance: MP.S.x3)
             .onChanged { value in
                 guard abs(value.translation.width) > abs(value.translation.height) || wheel.drag != 0 else { return }
-                wheel.drag = FriendWheel.seats(dragged: value.translation.width, width: width)
+                wheel.drag = SeatWheel.seats(dragged: value.translation.width, width: width)
             }
             .onEnded { _ in
                 withAnimation(reduceMotion ? MP.M.base : MP.M.Hill.settle) { wheel.release() }
@@ -562,9 +562,9 @@ struct CreationSeatPlace: ViewModifier, Animatable {
     }
 
     func body(content: Content) -> some View {
-        let offset = FriendWheel.offset(of: seat, at: position, count: count)
+        let offset = SeatWheel.offset(of: seat, at: position, count: count)
         let angle = offset * Self.gap
-        let near = CGFloat(FriendWheel.nearness(offset))
+        let near = CGFloat(SeatWheel.nearness(offset))
         let onRim = geometry.rimPoint(angle: angle, top: top)
         let leftX = geometry.size.width * 0.284
         let left = CGPoint(x: leftX, y: geometry.rimY(x: leftX, top: top))

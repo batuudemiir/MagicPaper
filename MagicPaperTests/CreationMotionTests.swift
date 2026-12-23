@@ -8,7 +8,7 @@ final class CreationMotionTests: XCTestCase {
     // MARK: - Arkadaş çarkı
 
     func testTheWheelTakesTheShortWayAround() {
-        var wheel = FriendWheel(count: 6)
+        var wheel = SeatWheel(count: 6)
         wheel.go(to: 5)
         XCTAssertEqual(wheel.turn, -1, "Kestane'den Sürpriz'e geriye tek adım")
         XCTAssertEqual(wheel.seat, 5)
@@ -18,19 +18,19 @@ final class CreationMotionTests: XCTestCase {
     }
 
     func testGoingToTheSeatInFrontDoesNotTurn() {
-        var wheel = FriendWheel(count: 6, seat: 2)
+        var wheel = SeatWheel(count: 6, seat: 2)
         wheel.go(to: 2)
         XCTAssertEqual(wheel.turn, 2)
     }
 
     func testASeatThatDoesNotExistIsIgnored() {
-        var wheel = FriendWheel(count: 3, seat: 1)
+        var wheel = SeatWheel(count: 3, seat: 1)
         wheel.go(to: 9)
         XCTAssertEqual(wheel.seat, 1)
     }
 
     func testAShortDragSpringsBackAndALongOneTurns() {
-        var wheel = FriendWheel(count: 6)
+        var wheel = SeatWheel(count: 6)
         wheel.drag = 0.1
         wheel.release()
         XCTAssertEqual(wheel.turn, 0)
@@ -47,26 +47,26 @@ final class CreationMotionTests: XCTestCase {
     }
 
     func testDraggingTurnsAgainstTheFingerAndIsBounded() {
-        XCTAssertGreaterThan(FriendWheel.seats(dragged: -120, width: 390), 0, "sola çekince sonraki gelir")
-        XCTAssertEqual(FriendWheel.seats(dragged: -5000, width: 390), 1.6)
-        XCTAssertEqual(FriendWheel.seats(dragged: 5000, width: 390), -1.6)
-        XCTAssertEqual(FriendWheel.seats(dragged: 40, width: 0), 0)
+        XCTAssertGreaterThan(SeatWheel.seats(dragged: -120, width: 390), 0, "sola çekince sonraki gelir")
+        XCTAssertEqual(SeatWheel.seats(dragged: -5000, width: 390), 1.6)
+        XCTAssertEqual(SeatWheel.seats(dragged: 5000, width: 390), -1.6)
+        XCTAssertEqual(SeatWheel.seats(dragged: 40, width: 0), 0)
     }
 
     func testOffsetsWrapSoTheWheelIsEndless() {
-        XCTAssertEqual(FriendWheel.offset(of: 5, at: 0, count: 6), -1)
-        XCTAssertEqual(FriendWheel.offset(of: 0, at: 6, count: 6), 0)
-        XCTAssertEqual(FriendWheel.offset(of: 1, at: -6.5, count: 6), 1.5, accuracy: 1e-9)
+        XCTAssertEqual(SeatWheel.offset(of: 5, at: 0, count: 6), -1)
+        XCTAssertEqual(SeatWheel.offset(of: 0, at: 6, count: 6), 0)
+        XCTAssertEqual(SeatWheel.offset(of: 1, at: -6.5, count: 6), 1.5, accuracy: 1e-9)
         // Tek arkadaş ve Sürpriz: aynı yüz iki yerde görünmez.
-        XCTAssertEqual(abs(FriendWheel.offset(of: 1, at: 0, count: 2)), 1)
-        XCTAssertEqual(FriendWheel.offset(of: 0, at: 3, count: 1), 0)
+        XCTAssertEqual(abs(SeatWheel.offset(of: 1, at: 0, count: 2)), 1)
+        XCTAssertEqual(SeatWheel.offset(of: 0, at: 3, count: 1), 0)
     }
 
     func testOnlyTheFrontSeatIsNear() {
-        XCTAssertEqual(FriendWheel.nearness(0), 1)
-        XCTAssertEqual(FriendWheel.nearness(1), 0)
-        XCTAssertEqual(FriendWheel.nearness(-3), 0)
-        XCTAssertEqual(FriendWheel.nearness(0.5), 0.5)
+        XCTAssertEqual(SeatWheel.nearness(0), 1)
+        XCTAssertEqual(SeatWheel.nearness(1), 0)
+        XCTAssertEqual(SeatWheel.nearness(-3), 0)
+        XCTAssertEqual(SeatWheel.nearness(0.5), 0.5)
     }
 
     // MARK: - Uçan resim ve çıkartma
