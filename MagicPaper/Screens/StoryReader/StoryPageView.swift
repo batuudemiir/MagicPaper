@@ -381,7 +381,7 @@ struct StoryPageView: View {
     }
 
     private func readerText(_ text: AttributedString) -> Text {
-        if marksWords, #available(iOS 18.0, *) { return PageWord.marked(text) }
+        if marksWords, #available(iOS 18.0, *) { return PulledWord.marked(text) }
         return Text(text)
     }
 

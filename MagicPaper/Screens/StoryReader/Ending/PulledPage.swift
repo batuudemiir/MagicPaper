@@ -28,7 +28,7 @@ private struct MarksPageWordsKey: EnvironmentKey {
 }
 
 extension EnvironmentValues {
-    /// Sayfanın metni kelime kelime işaretlenir (`PageWord`); dizgi değişmez.
+    /// Sayfanın metni kelime kelime işaretlenir (`PulledWord`); dizgi değişmez.
     var marksPageWords: Bool {
         get { self[MarksPageWordsKey.self] }
         set { self[MarksPageWordsKey.self] = newValue }
@@ -43,7 +43,7 @@ extension View {
 
 /// Metnin kaçıncı kelimesi: uçarken kelimenin harfleri birlikte kalsın diye.
 @available(iOS 18.0, *)
-struct PageWord: TextAttribute {
+struct PulledWord: TextAttribute {
     let index: Int
 
     static func marked(_ text: AttributedString) -> Text {
@@ -54,7 +54,7 @@ struct PageWord: TextAttribute {
             while end < text.endIndex, !text.characters[end].isWhitespace { end = text.characters.index(after: end) }
             // Boşluk kelimeyle gider: satır kırılması aynı yerde kalır.
             while end < text.endIndex, text.characters[end].isWhitespace { end = text.characters.index(after: end) }
-            out = out + Text(AttributedString(text[start..<end])).customAttribute(PageWord(index: index))
+            out = out + Text(AttributedString(text[start..<end])).customAttribute(PulledWord(index: index))
             start = end
             index += 1
         }
@@ -290,7 +290,7 @@ private struct FlyingWords: ViewModifier {
                 var last: Int?
                 for run in line {
                     let box = run.typographicBounds.rect.offsetBy(dx: origin.x, dy: origin.y)
-                    let index = run[PageWord.self]?.index
+                    let index = run[PulledWord.self]?.index
                     if let index, index == last, !words.isEmpty {
                         words[words.count - 1].runs.append((run, origin))
                         words[words.count - 1].box = words[words.count - 1].box.union(box)
