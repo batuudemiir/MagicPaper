@@ -149,12 +149,16 @@ struct StoryPreparationView: View {
                         start: start, storyAt: storyAt, readyAt: readyAt, hold: pageHold, moves: moves)
                     if act == .ready { readyWords(size: size, safe: safe) } else { writingWords(size: size, safe: safe) }
                 } else {
-                    paper
+                    // Boydan taşar: güvenli alan bir an sıfır gelse de kenar açık kalmaz.
+                    paper.scaleEffect(y: 1.4)
                 }
             }
             .frame(width: size.width, height: size.height, alignment: .topLeading)
             .offset(y: -safe.top)
         }
+        // Uygulamaya dönülünce güvenli alan bir an sıfır gelir ve sahne ekranı
+        // tam örtmez; kenarda sahnenin kendi rengi görünür, beyaz değil.
+        .background((pageCovers || pageFills ? paper : sky).ignoresSafeArea())
         .onAppear {
             start = Date()
             AccessibilityNotification.Announcement(title).post()

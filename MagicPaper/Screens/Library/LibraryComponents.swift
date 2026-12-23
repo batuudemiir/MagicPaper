@@ -177,7 +177,7 @@ struct LibraryHalfReadCover: View {
             action()
         } label: {
             VStack(alignment: .leading, spacing: MPSpacing.sm) {
-                MPBookCover(art: item.art, width: width)
+                MPBookCover(art: item.art, width: width, ribbonRoom: MP.S.x3 * 2 + MP.S.x1)
                     .mpZoomSource(item.id.uuidString, in: readerZoom)
                     .overlay(alignment: .topTrailing) {
                         MPClock(run: bookmarks, seconds: MP.M.RibbonBeat.total) { t in
