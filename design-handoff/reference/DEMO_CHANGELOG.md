@@ -5,6 +5,19 @@
 - Gece uyuyan arkadaş hep kendi uyuyan çizimidir (beşi de havuzda vardı). Kuklanın gözünü kapatmak burnu ve kaşı da sıkıştırıyordu. Okuma vakti dolunca göz daha az kısılır.
 - Test: `EndingMotionTests`, `HistoricalSeriesTests`. Dosyalar: `EndingParts`, `EndingShow`, `EndingStage`, `StoryEndingLeaf`, `OfflineStoryService`, `SeriesManager`, `MPMilestone`.
 
+### 2026-12-23 · claude/project-thread-rff1yz · Kitaplıktan açılan masal kapakta takılmıyor
+
+- Kapak yaprağından başlayan masalda ilk sayfa çevrilince donmuş bir kapak okuyucunun üstünü örtüyor ve gitmiyordu. "Dinle" de aynı yoldan geçiyordu.
+- Uyku masalında arkadaşın gözü lekelenmiyor: tam kapanmak yerine süzülür.
+- Test: `OpeningCoverTests`. Dosyalar: `StoryReaderView`, `ReaderOpeningCover`.
+
+### 2026-12-23 · claude/project-thread-rff1yz · "… gelsin"e basınca bekleme kısaldı
+
+- İlk masal kurulurken ilgi alanları bütün kitaplardan ana iş parçacığında sayılıyordu (simülatörde 545 ms'lik takılmanın çoğu). Artık açılışta arka planda bir kez sayılıyor.
+- İlk açılışta yaşa basınca da bekleme vardı: her yaşın arkadaşları ad yazılırken arka planda hazırlanıyor.
+- "Postacı Postacı Remzi" yazmıyor: adı mesleğiyle başlayanda iş tekrarlanmaz.
+- Test: `StoryPreparationScriptTests`. Dosyalar: `OfflineStoryService`, `OnboardingView`, `StoryPreparationScript`.
+
 ### 2026-12-23 · claude/project-thread-rff1yz · Masal ailem tepede canlı
 
 - Masal ailem kişileri simgeli yuvarlak yerine kendi kuklalarıyla gelir: kardeş, arkadaş, hayali arkadaş ve yedi hayvan (kedi, köpek, tavşan, kuş, balık, kaplumbağa, hamster). Basit şekillerden çizilir, resim dosyası yok; dört görünümden biri kişinin kimliğinden gelir ve değişmez.

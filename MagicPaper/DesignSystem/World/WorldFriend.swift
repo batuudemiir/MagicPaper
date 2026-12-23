@@ -174,6 +174,10 @@ enum FriendMotion {
         return 1 - 0.9 * sin(.pi * phase / 0.18)
     }
 
+    /// Uykulu gözün açıklığı. Göz tam kapatılmaz: çizimi sıkıştırmak burnu ve
+    /// kaşı da çekip lekeye çeviriyordu (23 Aralık 2026, simülatörde görüldü).
+    static func drowsyEye(_ sleepy: Double) -> Double { 1 - 0.28 * min(max(sleepy, 0), 1) }
+
     static func arc(_ u: Double) -> Double { 4 * u * (1 - u) }
     static func ease(_ u: Double) -> Double { u * u * (3 - 2 * u) }
 
@@ -214,7 +218,7 @@ struct FriendFigure: View {
     let height: CGFloat
     /// Artınca arkadaş kendi hareketini bir kez oynar.
     var move = 0
-    /// 0 uyanık, 1 uyuyor: göz kapanır, baş düşer, hareket yavaşlar.
+    /// 0 uyanık, 1 uykulu: göz süzülür, baş düşer, hareket yavaşlar.
     var sleepy: CGFloat = 0
     var lively = true
 
@@ -260,7 +264,7 @@ struct FriendFigure: View {
             .resizable()
             .frame(width: full.width, height: full.height)
             .modifier(FriendBonesEffect(rig: FriendRig.of(friend), head: pose.head + Double(sleepy) * 0.16,
-                                        tail: pose.tail, open: open * (1 - Double(sleepy) * 0.92)))
+                                        tail: pose.tail, open: open * FriendMotion.drowsyEye(Double(sleepy))))
             .offset(x: -art.box.minX * full.width, y: -art.box.minY * full.height)
             .frame(width: width, height: height, alignment: .topLeading)
             .rotationEffect(.radians(pose.spin))

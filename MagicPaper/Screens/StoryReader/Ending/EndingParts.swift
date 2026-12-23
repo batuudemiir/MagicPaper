@@ -132,8 +132,7 @@ struct EndingHeroFigure: View {
                 if mood == .asleep {
                     if let image = sleeper ?? EndingSleeper.image(friend) { sleeping(friend, image) }
                 } else {
-                    // Uykuluyken göz yarıdan çok kapanmaz: çizim bozulmaya başlıyor.
-                    FriendFigure(friend: friend, height: height, move: move, sleepy: mood == .sleepy ? 0.3 : 0, lively: lively)
+                    FriendFigure(friend: friend, height: height, move: move, sleepy: mood == .sleepy ? 1 : 0, lively: lively)
                 }
             case .ragi:
                 ragi
