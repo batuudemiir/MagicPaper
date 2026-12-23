@@ -119,6 +119,9 @@ struct StoryPreparationView: View {
         }
     }
 
+    /// Okuyucunun kâğıdı.
+    private var paper: Color { settings.readingTheme(chosen: settings.readTheme).background }
+
     private var isLarge: Bool { typeSize.isAccessibilitySize }
     /// Sahnenin devraldığı tepe: kendi akışımızda konu adımınınki, ilk açılışta soruların tepesi.
     private var firstTop: CGFloat { opening == nil ? 0.622 : CreationStage.topic.hillTop(large: isLarge) }
@@ -132,16 +135,20 @@ struct StoryPreparationView: View {
             let safe = geo.safeAreaInsets
             let size = CGSize(width: geo.size.width, height: geo.size.height + safe.top + safe.bottom)
             ZStack(alignment: .topLeading) {
-                SpreadingSky(color: sky, origin: UnitPoint(x: 0.5, y: act == .ready ? 0.66 : 0.5))
-                StoryStage(
-                    top: (hillTop ?? firstTop) * size.height, turn: hillSteps * HillGeometry.step,
-                    size: size, firstTop: firstTop * size.height, float: writingTop * 0.743 * size.height,
-                    writingActor: writingActor, storyActor: storyActor,
-                    mode: mode, sticker: opening?.sticker, label: SeriesCopy.genitive(childName),
-                    fromCreation: opening != nil, night: isNight, hill: hill,
-                    page: settings.readingTheme(chosen: settings.readTheme).background,
-                    start: start, storyAt: storyAt, readyAt: readyAt, hold: pageHold, moves: moves)
-                if act == .ready { readyWords(size: size, safe: safe) } else { writingWords(size: size, safe: safe) }
+                if !pageFills {
+                    SpreadingSky(color: sky, origin: UnitPoint(x: 0.5, y: act == .ready ? 0.66 : 0.5))
+                    StoryStage(
+                        top: (hillTop ?? firstTop) * size.height, turn: hillSteps * HillGeometry.step,
+                        size: size, firstTop: firstTop * size.height, float: writingTop * 0.743 * size.height,
+                        writingActor: writingActor, storyActor: storyActor,
+                        mode: mode, sticker: opening?.sticker, label: SeriesCopy.genitive(childName),
+                        fromCreation: opening != nil, night: isNight, hill: hill,
+                        page: paper,
+                        start: start, storyAt: storyAt, readyAt: readyAt, hold: pageHold, moves: moves)
+                    if act == .ready { readyWords(size: size, safe: safe) } else { writingWords(size: size, safe: safe) }
+                } else {
+                    paper
+                }
             }
             .frame(width: size.width, height: size.height, alignment: .topLeading)
             .offset(y: -safe.top)
@@ -238,6 +245,9 @@ struct StoryPreparationView: View {
     /// VoiceOver "Masal hazır"ı okuyabilsin diye sayfa biraz geç büyür (sn).
     private var pageHold: Double { voiceOver ? 2 : 0 }
     @State private var pageCovers = false
+    /// Sayfa ekranı doldurdu. Okuyucu solarak gelirken altından eski sahne
+    /// görünmesin diye geriye yalnızca kâğıt kalır.
+    @State private var pageFills = false
 
     /// Adımlar sırayla, her biri kendi süresince. Atlanmaz.
     private func play() async {
@@ -273,6 +283,11 @@ struct StoryPreparationView: View {
             try await Task.sleep(for: .seconds(MP.M.StoryReadyBeat.page + pageHold - hit))
             pageCovers = moves
             try await Task.sleep(for: .seconds(total - MP.M.StoryReadyBeat.page))
+            if moves {
+                pageFills = true
+                // Kâğıt bir kare çizilsin, sonra okuyucu gelsin.
+                try await Task.sleep(for: .milliseconds(50))
+            }
         } catch { return }
         onRead()
     }

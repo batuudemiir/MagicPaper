@@ -4,6 +4,7 @@
 - Derleme: masal oluşturma çarkının adı `SeatWheel` oldu (iki ayrı `FriendWheel` vardı), konu adının satır sınırı düzeltildi. Davranış değişmedi.
 - "Masal yazılıyor" ve "Masal hazır!" başlıkları iOS 27'de sağa kayıyordu (20 ve 8 pt); harf ve kalem çizicileri artık ortada çizer.
 - "Ne yapalım?"da kitabın kapağı gökten bir ton koyu. "Kestane gelsin"e basınca düğme griye dönmez, mor kalır.
+- Masal açılırken okuyucunun arkasında eski kitap sahnesi görünmüyor: sayfa dolunca geriye yalnızca kâğıt kalır.
 - İlk açılışta arkadaş çarkının okları kısa cümlede yukarı kaymıyor.
 - Bilerek değişmedi: hareketler ve süreler. Yaş kartında taşan mumlar onboarding dalında düzeliyor.
 - Test: birim testleri yerelde sonuç vermedi (Mac uyudu), GitHub'da koşuyor. Koyu görünüm, en büyük yazı, iPhone SE ve Pro Max'a bakılmadı.
