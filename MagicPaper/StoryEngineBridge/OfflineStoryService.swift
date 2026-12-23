@@ -124,10 +124,13 @@ final class OfflineStoryService {
     private func catalog() throws -> ContentCatalog { try source().result.catalog }
 
     /// Kataloğu ana iş parçacığını tutmadan okur; ilk soran hazır bulur.
+    /// Ardından ilgi alanlarını da sayar: ilk masal kurulurken bütün kitaplardan
+    /// sayılıyordu ve "… gelsin"e basınca ekran donuyordu (23 Aralık 2026).
     func prewarm() {
         let loader = sourceLoader
         DispatchQueue.global(qos: .userInitiated).async {
-            _ = try? loader.get()
+            guard (try? loader.get()) != nil else { return }
+            DispatchQueue.global(qos: .utility).async { _ = try? loader.interests() }
         }
     }
 
@@ -149,7 +152,23 @@ final class OfflineStoryService {
             return resolved
         }
 
+        /// Kendi kilidiyle: sayım sürerken kataloğu isteyen beklemez.
+        private let interestLock = NSLock()
+        private var countedInterests: [CatalogInterest]?
+
+        func interests() throws -> [CatalogInterest] {
+            interestLock.lock()
+            defer { interestLock.unlock() }
+            if let countedInterests { return countedInterests }
+            let counted = BlueprintSelector().availableInterests(catalog: try get().result.catalog)
+            countedInterests = counted
+            return counted
+        }
+
         func reset() {
+            interestLock.lock()
+            countedInterests = nil
+            interestLock.unlock()
             lock.lock()
             loaded = nil
             lock.unlock()
@@ -366,8 +385,8 @@ final class OfflineStoryService {
     /// a story in every band with content. Catalog order.
     func interestChoices() -> [InterestChoice] {
         if let cachedInterests { return cachedInterests }
-        guard let catalog = try? catalog() else { return [] }
-        let choices = selector.availableInterests(catalog: catalog).map {
+        guard (try? catalog()) != nil, let offered = try? sourceLoader.interests() else { return [] }
+        let choices = offered.map {
             InterestChoice(id: $0.id.rawValue, name: $0.name, symbol: $0.symbol)
         }
         cachedInterests = choices

@@ -132,7 +132,10 @@ enum StoryPreparationScript {
     static func castNames(_ facts: PreparationFacts) -> [String] {
         var names = [facts.childName]
         if let companion = facts.companion, !facts.hidesCompanion {
-            names.append(companion.kind.isEmpty ? companion.name : "\(companion.kind) \(companion.name)")
+            // Adı mesleğiyle başlayan yol arkadaşında iş iki kez yazılmaz: "Postacı Remzi".
+            let tr = Locale(identifier: "tr_TR")
+            let named = companion.name.lowercased(with: tr).hasPrefix(companion.kind.lowercased(with: tr) + " ")
+            names.append(companion.kind.isEmpty || named ? companion.name : "\(companion.kind) \(companion.name)")
         }
         if let family = facts.familyName, !family.isEmpty { names.append(family) }
         return names
