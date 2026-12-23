@@ -21,7 +21,6 @@ Küçük an yalnızca 1 ve 4'ü kullanır.
 |---|---|
 | Jöle eğrisi | `MP.M.jelly`; zamandan okunan hâli `MPCurve.jelly` |
 | Ragi'nin eklemleri ve tepkileri | `RagiMotion`, `RagiFollow`, `MascotTouch` (`docs/RAGI.md`) |
-| Mühür | `SealMotion`, süreler `MP.M.SealBeat` |
 | Renk yayılması | `ScallopCircle` |
 | Harf harf başlık | `MPPopText` (iOS 17'de bütün olarak belirir) |
 | Moda göre kâğıt | `PaperBurst(kind:)`, `PaperKind` |
@@ -31,7 +30,8 @@ Küçük an yalnızca 1 ve 4'ü kullanır.
 | Basınca geçen karo | `MPStampButton`: eylem ve titreşim vuruş anında (0,18 sn) |
 | Çok parçalı an | `MPClock(run:seconds:waits:)`: geçen süreyi verir; `mpHeld` hesaplanan duruşu uygular |
 | Diğer ekranların anları (4. aşama) | `MPScenes.swift`: `PaintMotion`, `LockMotion`, `RibbonMotion`, `LandingMotion`, `mpIconMove`, `mpSearchGrow` |
-| Büyük anlar (3. aşama) | `MPBigMotion.swift`: `BigMotion`, `StickMotion`, `PinMotion`, `CoverOpenMotion`; sahne `MPMomentStage` |
+| Büyük anlar (3. aşama) | `MPBigMotion.swift`: `StickMotion`, `PinMotion`, `CoverOpenMotion` |
+| Masal sonu | `Screens/StoryReader/Ending`: `EndingMotion.swift` ve `PagePull.swift` (saf hesap, `EndingMotionTests`), `EndingStage` (sahne), `EndingShow` ve `EndingPlayer` (sıra, yazılar), `PulledPage` (çekilen sayfa), `EndingFlightView` (Kitaplık'a uçuş); süreler `MP.M.Ending*Beat` |
 | Tepe dünyası: tepe, arkadaş kuklası, kitap, balon | `DesignSystem/World` |
 | Masal oluşturma ve Masal yazılıyor | `Screens/StoryCreation/World`: `CreationMotion.swift` (saf hesap, `CreationMotionTests`), `CreationWorldView`; süreler `MP.M.CreateLeapBeat`, `CreationBeat`, `WritingBeat`, `StoryReadyBeat` |
 | Uçan yüz | `ProfileFlight` |
@@ -39,13 +39,22 @@ Küçük an yalnızca 1 ve 4'ü kullanır.
 
 ## Kurallar
 
-- Günlük kutlama en çok 2,5 sn, nadir büyük an (ellinci masal, seri bitişi, yeni yıldız katı) en çok 3,5 sn. Dokununca sona atlar. İstisna Masal hazır (4,3 sn): masalın ilk sayfasına geçişin kendisidir, dokunulacak bir şeyi yoktur.
+- Günlük kutlama en çok 2,5 sn, nadir büyük an en çok 3,5 sn. Dokununca sona atlar. İstisna masal sonu (karar: 23 Aralık 2026, Batuhan, oynatılabilir örnek üzerinden): kitabın kapanışı 4,4 sn, ellinci masal, seri ve yıldız katı 4,3-4,7 sn; vuruş en geç 2,95. saniyede, dokununca hepsi sona atlar. İstisna Masal hazır (4,3 sn): masalın ilk sayfasına geçişin kendisidir, dokunulacak bir şeyi yoktur.
 - Masal sonunda en çok bir tam ekran an: biten seri, sonra ellinci masal, sonra yıldız katı ya da rozet. Kalanlar kazanılanlar sırasında durur.
-- Aynı anda tek kahraman hareket. Aynı an iki kez kutlanmaz: rozet anı oynadıysa masal sonu sesi ve titreşimi tekrar vermez.
+- Aynı anda tek kahraman hareket. Aynı an iki kez kutlanmaz: büyük anı oynayan ödül kazanılanlarda bir daha çıkmaz. Masal sonunda kitabın kapanışı ve büyük anın vuruşu iki ayrı olaydır, her biri kendi sesini bir kez verir.
 - Sevinç yalnızca biten bir şeye verilir. Kaybetme korkusu, geri sayım, rastgele ödül yok.
 - Hareketi Azalt: son kare kısa bir solmayla gelir. Hiçbir bilgi yalnızca harekette değildir.
 - Süreler `MP.M`'de, hesap saf fonksiyonda (`MotionSetTests`), çizim ekranda.
 - Metin satırı, liste kaydırması ve sürüklenen şey jöle eğrisi taşımaz.
+
+## Masal sonu kuralları
+
+Karar: 23 Aralık 2026, Batuhan (oynatılabilir örnek: https://claude.ai/artifact/Qqx893fz9JefbG3qUuHzFF).
+
+- Kahraman masalın kaydından gelir (`Story.origin.companionID`): beşliden biriyse o, değilse Ragi. Son sayfanın resminden ya da etiketinden seçilmez.
+- Hareket sayfada kimin olduğuna bağlı değildir: sayfada yalnızca yazı, bir nesne ya da bir arkadaş olabilir. Kahraman sayfadan kopmaz, kitabın içinden çıkar.
+- Sayfa hiçbir karede küçülen bir dikdörtgen gibi görünmez.
+- iOS 17'de kelimeler ayrı ayrı uçmaz, metin solar.
 
 ## Ekran haritası
 
@@ -97,10 +106,15 @@ Dört aşama da yazıldı (3. aşama nadir büyük anlar, 4. aşama diğer ekran
 | Akşam sırası | Adımlar doldukça pencerede gökyüzü koyulaşır, sonunda ay doğar; ses ve zıplama yok | 4 |
 | Kısa bildirim | Kâğıt şerit alttan çıkar, simgesi bir kez zıplar | 4 |
 | Okuyucu, yeni kelime | Sayfadaki kelimenin noktalı çizgisi dolar, kart açılır, kalem karttaki kelimenin altını çizer | 2 |
-| Masal sonu, gündüz | Moda göre kâğıt, dokunulan Ragi, kazanılanlar jöleyle oturur | 1 |
-| Rozet anı | Mühür | 1 |
-| Seri bitişi | Beş kitap halkada döner, tek ciltte birleşir (gündüz, ilk bitişte) | 3 |
-| Ellinci masal | 49 sayısı 50'ye yuvarlanır, son beş kitap geçit yapar (gündüz, bir kez) | 3 |
+| Masal sonu, gündüz | Son sayfa kumaş gibi kitaba çekilir, kelimeler tek tek, çizim kâğıttan kopup taklayla dalar; kitap kapanır, kahraman üstüne fırlar | Tepe dünyası |
+| Kazanılanlar | Tepe döner; çıkartma, yıldız ve kelimeler kitaptan çıkıp karolarına konar, kahraman soruyu balonla sorar | Tepe dünyası |
+| Rozet anı | Rozet tepeye iner, tepe çöker, gök rozetin rengine döner; kahraman yanına konar | Tepe dünyası |
+| Seri bitişi | Beş bölüm sırayla tepeye konar, tek ciltte birleşir (gündüz, ilk bitişte) | Tepe dünyası |
+| Ellinci masal | Tepe altında döner, kahraman kitapların üstünden atlar, sayı 50'ye yuvarlanır (gündüz, bir kez) | Tepe dünyası |
+| Yeni yıldız katı | Yıldızlar yanar, çizgiyle bağlanır, birleşen yıldızı kahraman yakalar | Tepe dünyası |
+| Ana sayfaya dön | Kahraman kitaba atlar, kitap Kitaplık simgesine uçar, dünya peşinden kapanır | Tepe dünyası |
+| Masal sonu, gece | Sayfa ağır ağır kitaba süzülür, kahraman içinde uyur, sayfa yorgan olur (ses ve titreşim yok) | Tepe dünyası |
+| Okuma vakti doldu | Sayfa kitaba çekilir, araya kumaş ayraç iner, kitap sakince kapanır | Tepe dünyası |
 | Profil, Büyükler için kartı | Tepedeki küçük kapı; dokununca büyüyüp tam ekran kapı olur | Tepe dünyası |
 | Büyükler için kapısı | Kilit gevşeyip düşer, kapı döner, ışığa girilir; yanlış şifrede kapı sallanır, fenerler söner. "Çocuk modu"nda kapı kapanıp karta küçülür | Tepe dünyası |
 | Büyükler için | Haftanın sokağı: okunan gün ev olup yükselir, pencereleri tek tek yanar; okunmayan gün ağaç. Dokununca o günün süresi | Tepe dünyası |
@@ -115,7 +129,7 @@ Dört aşama da yazıldı (3. aşama nadir büyük anlar, 4. aşama diğer ekran
 | Ekran | Neden |
 |---|---|
 | Okunan sayfa | Masalın kendisi kahraman; hareket yalnızca çocuk dokununca |
-| Gece masal sonu, Uyku modu, okuma vakti doldu | Uykuya geçiş; yalnızca yavaş nefes ve solma |
+| Uyku modu | Uykuya geçiş; yalnızca yavaş nefes ve solma |
 | Paywall, abonelik bitti | Satın alma kararı hareketle itilmez |
 | Giriş, onay, silme | Güven anı |
 | Hata | Yalnızca Ragi ve söz; sarsma, kırmızı parlama yok |

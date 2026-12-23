@@ -29,6 +29,9 @@ struct ContentView: View {
     /// "Masal yaz" dairesinin sıçrayışı: nereden başladığı ve oynadığı an.
     @State private var createFrame = CGRect.zero
     @State private var isLeaping = false
+    /// Kitaplık sekmesinin yeri ve oraya varan kitaplar: masal sonunun dönüşü.
+    @State private var libraryFrame = CGRect.zero
+    @State private var libraryArrivals = 0
     /// Yazma ekranı sıçrayıştan doğdu: açılışta mor perde solar.
     @State private var createdByLeap = false
     /// 09 + 10: ilk profil oluştuktan sonra bir kez.
@@ -315,6 +318,15 @@ struct ContentView: View {
             if isLeaping {
                 CreateLeapView(from: createFrame, onDone: openAfterLeap).zIndex(3)
             }
+
+            if let flight = app.endingFlight {
+                EndingFlightView(flight: flight, target: libraryFrame, onLand: {
+                    libraryArrivals += 1
+                    MPHaptics.selection()
+                    MPSound.play(.twinkle)
+                }, onDone: { app.endingFlight = nil })
+                .zIndex(3)
+            }
         }
         .onChange(of: app.router.isParentMode) { _, isParent in
             if isParent { app.avatarPickerProfileID = nil }
@@ -361,7 +373,9 @@ struct ContentView: View {
                 zoom: createZoom,
                 showsCreateLabel: !hasOpenedStoryCreation,
                 onCreateFrame: { createFrame = $0 },
-                hidesCreate: isLeaping
+                hidesCreate: isLeaping,
+                onLibraryFrame: { libraryFrame = $0 },
+                libraryArrivals: libraryArrivals
             )
         }
     }

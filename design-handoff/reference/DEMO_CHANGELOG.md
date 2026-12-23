@@ -8,6 +8,13 @@
 - Info.plist: `NSFaceIDUsageDescription`.
 - Test: `ParentGateTests`, `RoomMotionTests`, `NavigationFlowTests` (basılı tutma testi şifreye çevrildi). Dosyalar: `Screens/Parent/Gate`, `Screens/Parent/World`.
 
+### 2026-12-23 · claude/project-thread-ah7afe · Masal sonu, simülatörden sonra
+
+- "Masal bitti!" sonunda donma: "Devam ettir" sorusu kitabın kataloğunu ana iş parçacığında okuyordu (Mac'te 0,75 ve 1,03 sn). Cevap masal açılınca arka planda hazırlanır ve saklanır; serisiz masalda büyük an için hiç sorulmaz.
+- Sahnenin saati ilk kare çizilince başlar: kurulum uzasa da sayfanın çekilişi atlanmaz.
+- Gece uyuyan arkadaş hep kendi uyuyan çizimidir (beşi de havuzda vardı). Kuklanın gözünü kapatmak burnu ve kaşı da sıkıştırıyordu. Okuma vakti dolunca göz daha az kısılır.
+- Test: `EndingMotionTests`, `HistoricalSeriesTests`. Dosyalar: `EndingParts`, `EndingShow`, `EndingStage`, `StoryEndingLeaf`, `OfflineStoryService`, `SeriesManager`, `MPMilestone`.
+
 ### 2026-12-23 · claude/project-thread-rff1yz · Kitaplıktan açılan masal kapakta takılmıyor
 
 - Kapak yaprağından başlayan masalda ilk sayfa çevrilince donmuş bir kapak okuyucunun üstünü örtüyor ve gitmiyordu. "Dinle" de aynı yoldan geçiyordu.
@@ -600,6 +607,17 @@ Bu dosya, MagicPaper Kids demo canvas'ının hafızası. Kaynak koddaki CLAUDE.m
 - Basılı kitap fiyatı belirlenmedi (ekranda "fiyat ve teslimat bir sonraki adımda" yazıyor).
 
 ## Değişiklik günlüğü
+
+### 2026-12-23 · claude/project-thread-ah7afe · Masal sonu tepe dünyasında
+
+- Batuhan dokuz sahneyi oynatılabilir örnekte onayladı (https://claude.ai/artifact/Qqx893fz9JefbG3qUuHzFF) ve küçülen sayfanın dikdörtgen gibi görünmemesini istedi.
+- Son sayfa artık çevrilmez: `StoryEndingLeaf` onu aynen devralır, kitap kumaş gibi içine çeker; kelimeler tek tek (iOS 18+), kâğıtsız çizim taklayla dalar. Kitap kapanır, kahraman üstüne fırlar. Kahraman masalın kaydından gelir: beşliden biri ya da Ragi.
+- Rozet, biten seri, ellinci masal ve yıldız katı aynı tepede oynar; en çok biri. Kazanılanlar kitaptan üç dört karoya konar, soru kahramanın balonunda. "Ana sayfaya dön"de kitap Kitaplık simgesine uçar.
+- Uyku vaktinde sayfa yorgan olur, ses ve titreşim yok. "Bugünlük bu kadar" ayraçlı kapanan kitapla gelir.
+- Kalkanlar: `MPAwardMoment`, `MPMomentStage`, `MPMilestoneMoment`, `SealMotion`, `BigMotion`, `EndingRays`, `MP.C.endingSky`.
+- Bilerek değişmeyenler: bütün sözler, kazanılanların sırası, seri teklifi, bilgi, künye, akşam sırası, "İyi geceler" kararması, ödüllerin kaydı. Yeni ses kaydı ve yeni çizim yok.
+- Test: hareket hesapları Linux'ta 13 testle geçti, tasarım yasası denetimi temiz. SwiftUI derlemesi ve bütün testler pull request'in CI'ında; simülatör ve telefon turu yapılmadı.
+- Dosyalar: `Screens/StoryReader/Ending/*`, `StoryEndingLeaf`, `ReaderTimeUpLeaf`, `StoryLeafView`, `StoryPageView`, `ReaderImageLoader`, `MagicPaperPageTurnContainer`, `StoryReaderContainer`, `StoryReaderView`, `ContentView`, `KidTabBar`, `MPMilestone`, `EndingMotionTests`, `MotionSetTests`, `docs/HAREKET_SETI.md`, `AGENTS.md`.
 
 ### 2026-12-18 · main · P56 V5 tam kapsam görsel entegrasyonu
 

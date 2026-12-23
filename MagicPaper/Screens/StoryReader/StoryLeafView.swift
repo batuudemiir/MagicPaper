@@ -47,33 +47,31 @@ struct StoryLeafView: View {
                                 onWritten: { model.dedicationWritten = true })
 
         case .page(let page):
-            StoryPageView(
-                page: page,
-                theme: theme,
-                readSize: app.readSize,
-                spacing: settings.readSpacing,
-                easyReading: settings.easyReading,
-                layout: model.story.textLayout,
-                childName: model.story.childName,
-                openingPortrait: page.index == 0 ? model.story.openingPortrait : nil,
-                folio: "\(page.index + 1) / \(model.story.pageCount)",
-                // Kontroller görünürken sayfa numarası alt çubukta ("Sayfa X / Y",
-                // 23); çekilince sayfanın altında sessiz künye.
-                showsFolio: !model.controlsVisible,
-                accent: model.story.accent,
-                symbol: model.story.symbol,
-                readerSafeTop: model.readerSafeTop
-            )
+            pageView(page)
         case .ending:
             StoryEndingLeaf(
                 story: story,
                 theme: theme,
                 accent: model.story.accent,
                 isCurrent: model.leafIndex == index,
+                lastPage: lastPage.map(pageView),
+                readerSafeTop: model.readerSafeTop,
                 onClose: onClose,
                 onGoodNight: onGoodNight
             )
         }
+    }
+
+    private func pageView(_ page: ReaderPage) -> StoryPageView {
+        StoryPageView(page: page, model: model, app: app, settings: settings, theme: theme)
+    }
+
+    /// Masal sonunun kitaba çektiği sayfa.
+    private var lastPage: ReaderPage? {
+        for leaf in model.story.leaves.reversed() {
+            if case .page(let page) = leaf { return page }
+        }
+        return nil
     }
 
     private var canListen: Bool {
@@ -83,5 +81,30 @@ struct StoryLeafView: View {
     private var leaf: ReaderLeaf {
         guard model.story.leaves.indices.contains(index) else { return .ending }
         return model.story.leaves[index]
+    }
+}
+
+extension StoryPageView {
+    /// Okuyucunun o anki ayarlarıyla bir sayfa. Masal sonu ve okuma vakti sahnesi
+    /// aynı sayfayı devraldığı için tek yerde kurulur.
+    @MainActor
+    init(page: ReaderPage, model: StoryReaderModel, app: MPAppState, settings: MPSettingsStore, theme: MP.ReadTheme) {
+        self.init(
+            page: page,
+            theme: theme,
+            readSize: app.readSize,
+            spacing: settings.readSpacing,
+            easyReading: settings.easyReading,
+            layout: model.story.textLayout,
+            childName: model.story.childName,
+            openingPortrait: page.index == 0 ? model.story.openingPortrait : nil,
+            folio: "\(page.index + 1) / \(model.story.pageCount)",
+            // Kontroller görünürken sayfa numarası alt çubukta ("Sayfa X / Y",
+            // 23); çekilince sayfanın altında sessiz künye.
+            showsFolio: !model.controlsVisible,
+            accent: model.story.accent,
+            symbol: model.story.symbol,
+            readerSafeTop: model.readerSafeTop
+        )
     }
 }
