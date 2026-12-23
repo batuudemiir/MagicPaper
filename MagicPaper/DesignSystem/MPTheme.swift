@@ -682,7 +682,7 @@ enum MP {
         /// StatCard / PlanCard fiyatı gibi ağır (800) display kullanımları
         static func displayHeavy(_ size: CGFloat) -> Font { .custom(display, size: size).weight(.heavy) }
         /// İlk açılışın dev başlığı ("Kahramanı o."; karar: 12 Aralık 2026, Batuhan).
-        /// Ölçeğin dışında tek rol; yalnızca `IntroFlowView` ve karşılama bandında.
+        /// Ölçeğin dışında tek rol; bugün yalnızca "Masal yazılıyor"da (`StoryPreparationView`).
         /// Dynamic Type'la büyür, ekran onu `accessibility1`'de durdurur.
         static func introDisplay(_ compact: Bool = false) -> Font {
             .custom(display, size: compact ? 44 : 54, relativeTo: .largeTitle).weight(.heavy)
@@ -846,7 +846,7 @@ enum MP {
         static let page    = Animation.timingCurve(0.2, 0.8, 0.3, 1, duration: 0.52)
         static let spring  = Animation.spring(response: 0.32, dampingFraction: 0.62)
         /// İlk açılışta çıkartmaların ve Ragi'nin sahneye yaylanarak girişi: biraz
-        /// taşar, yerine oturur. Yalnızca `IntroFlowView`; Reduce Motion'da çapraz geçiş.
+        /// taşar, yerine oturur. Yalnızca `OnboardingView`; Reduce Motion'da çapraz geçiş.
         static let pop     = Animation.spring(response: 0.5, dampingFraction: 0.64)
         /// Jöle: kâğıdın ve Ragi'nin iki kez salınıp oturması (karar: 23 Aralık
         /// 2026, Batuhan; `docs/HAREKET_SETI.md`). Bırakılan düğmede ve kazanılan

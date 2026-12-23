@@ -174,7 +174,7 @@ struct MPButton: View {
 }
 
 /// Kabarık düğmenin basışı: yüz kendi kalın kenarına oturur, bırakınca jöle gibi kalkar.
-private struct MPChunkyPressStyle: ButtonStyle {
+struct MPChunkyPressStyle: ButtonStyle {
     let edge: Color
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 

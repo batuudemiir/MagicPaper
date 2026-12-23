@@ -72,6 +72,9 @@ struct LaunchSplashCurtain: ViewModifier {
     /// (18 Aralık 2026, Batuhan: "profesyonel uygulamalardaki kadar").
     static let holdMilliseconds = Int(LaunchSplashView.writing * 1000) + 250
 
+    /// Perde ekranda mı: altındaki ekranın giriş hareketi onu bekler.
+    @MainActor static private(set) var isUp = false
+
     let enabled: Bool
     @State private var visible: Bool
     @State private var leaving = false
@@ -88,6 +91,7 @@ struct LaunchSplashCurtain: ViewModifier {
                 LaunchSplashView(reduceMotion: reduceMotion)
                     .scaleEffect(leaving && !reduceMotion ? 1.06 : 1)
                     .opacity(leaving ? 0 : 1)
+                    .onAppear { Self.isUp = true }
                     .task { await hold() }
             }
         }
@@ -98,6 +102,7 @@ struct LaunchSplashCurtain: ViewModifier {
         withAnimation(reduceMotion ? .easeInOut(duration: 0.2) : MP.M.base) { leaving = true }
         do { try await Task.sleep(for: .milliseconds(280)) } catch { return }
         visible = false
+        Self.isUp = false
     }
 }
 

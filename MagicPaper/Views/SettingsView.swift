@@ -69,12 +69,10 @@ struct SettingsView: View {
             PrivacyAndDataView().toolbar(.hidden, for: .navigationBar)
         }
         .fullScreenCover(isPresented: $showOnboardingReplay) {
-            IntroFlowView(onClose: { showOnboardingReplay = false }) {
-                // Baştan sona dene: tanıtım sayfaları, ad ve yaş, kapakta ad. Profil açılmaz,
-                // hesap ve onay değişmez (`replay`).
-                OnboardingView(isOnboardingComplete: .constant(false), storyFirstOverride: true,
-                               replay: true, onReplayComplete: { showOnboardingReplay = false })
-            }
+            // Baştan sona dene: açılış, karşılama ve sorular. Profil açılmaz, masal
+            // yazılmaz, hesap ve onay değişmez (`replay`).
+            OnboardingView(isOnboardingComplete: .constant(false), storyFirstOverride: true, opening: true,
+                           replay: true, onReplayComplete: { showOnboardingReplay = false })
         }
         .fullScreenCover(isPresented: $confirmDelete) {
             AccountDeletionSheet(onClose: { confirmDelete = false })

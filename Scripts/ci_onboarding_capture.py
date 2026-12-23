@@ -34,10 +34,10 @@ def main():
     runtimes = json.loads(simctl("list", "runtimes", "-j"))["runtimes"]
     runtime = max((item for item in runtimes if item["isAvailable"] and item["platform"] == "iOS"),
                   key=lambda item: tuple(map(int, item["version"].split("."))))["identifier"]
-    captures = [(str(i), ["-mpIntroPage", str(i)]) for i in range(5)]
+    captures = [(str(i), ["-mpOnboardingStep", str(i)]) for i in range(4)]
     captures += [("giris", ["-mpOnboardingPreview", "signIn"]),
                  ("onay", ["-mpOnboardingPreview", "consent"]),
-                 ("hareketi-azalt", ["-mpIntroPage", "3", "-mpIntroReduceMotion", "YES"])]
+                 ("hareketi-azalt", ["-mpOnboardingStep", "3", "-mpIntroReduceMotion", "YES"])]
     for model, slug in (("iPhone-17-Pro", "17-pro"), ("iPhone-SE-3rd-generation", "se")):
         device = simctl("create", f"MagicPaper onboarding {slug}",
                        f"com.apple.CoreSimulator.SimDeviceType.{model}", runtime)
@@ -51,7 +51,7 @@ def main():
             simctl("ui", device, "content_size", "accessibility-extra-extra-extra-large")
             for style in ("light", "dark"):
                 simctl("ui", device, "appearance", style)
-                capture(device, output_dir, f"{slug}-ax5-{style}", ["-mpIntroPage", "4"])
+                capture(device, output_dir, f"{slug}-ax5-{style}", ["-mpOnboardingStep", "2"])
         finally:
             try:
                 simctl("shutdown", device)

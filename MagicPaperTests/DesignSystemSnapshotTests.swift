@@ -43,33 +43,32 @@ final class DesignSystemSnapshotTests: XCTestCase {
                        named: "buyuk", file: file, testName: testName, line: line)
     }
 
-    func testSnapshotIntroPages() {
-        let noon = Calendar.current.date(bySettingHour: 12, minute: 0, second: 0, of: .now)
-        for page in IntroPage.allCases {
+    /// İlk açılışın dört durağı, örnek cevaplarla ve yerine oturmuş (onboarding v2).
+    func testSnapshotOnboardingSteps() {
+        for step in OnboardingStep.allCases {
             for (name, motion, size) in [
                 ("normal", false, DynamicTypeSize.large),
                 ("reduce-motion", true, .large),
                 ("ax3", false, .accessibility3)
             ] {
-                let view = IntroFlowView(start: page, preview: true, reduceMotionOverride: motion) {
-                    OnboardingView(isOnboardingComplete: .constant(false), storyFirstOverride: true, greetingDate: noon)
+                let view = OnboardingView(isOnboardingComplete: .constant(false), storyFirstOverride: true,
+                                          start: step, preview: true, reduceMotionOverride: motion)
+                    .environment(\.locale, Locale(identifier: "tr"))
+                    .environment(\.dynamicTypeSize, size)
+                    .environment(\.ragiHoldsStill, true)
+                for (phone, width, height) in [("", Self.width, CGFloat(874)), ("-se", 375, 667)] {
+                    assertSnapshot(of: view,
+                                   as: .image(perceptualPrecision: 0.98,
+                                              layout: .fixed(width: width, height: height),
+                                              traits: Self.traits),
+                                   named: "\(step.rawValue)\(phone)-\(name)")
                 }
-                .environment(\.locale, Locale(identifier: "tr"))
-                .environment(\.dynamicTypeSize, size)
-                .environment(\.ragiHoldsStill, true)
-
-                assertSnapshot(of: view,
-                               as: .image(perceptualPrecision: 0.98,
-                                          layout: .fixed(width: Self.width, height: 874),
-                                          traits: Self.traits),
-                               named: "\(page.rawValue)-\(name)")
-                assertSnapshot(of: view,
-                               as: .image(perceptualPrecision: 0.98,
-                                          layout: .fixed(width: 375, height: 667),
-                                          traits: Self.traits),
-                               named: "\(page.rawValue)-se-\(name)")
             }
         }
+    }
+
+    func testSnapshotReminderNight() {
+        assertBoth(ReminderPrePrompt(asking: false, onRemind: { _, _ in }, onLater: {}), height: 800, largeHeight: 1000)
     }
 
     func testSnapshotButtons() {

@@ -51,6 +51,18 @@
 - Uygulamadaki çizim kuralları taranıp doğrulandı: 64 eski satırın hiçbirinin parmak izi uygulama kaynaklarında geçmiyor, çizim bağı kopmadı.
 - Uygulama kodu ve masal satırları değişmedi.
 
+### 2026-12-23 · claude/project-thread-zgwkhm · Onboarding v2: dönen tepe, Ragi sorar, arkadaş seçilir
+
+- Karar: Batuhan, 23 Aralık 2026 ("onaylıyorum, kodlamaya başla ve uygulamaya geçir"). Prototip: https://claude.ai/artifact/Hqufon3zSGayzr7JuJMvvy
+- Dört tanıtım sayfası ve uzun form kalktı (`IntroFlowView`, `IntroPage`, `IntroCopy`, `IntroImageCache`, çıkartmalar silindi). Yerine tek dünya: yazının yıldızı düşer, tepe kabarır, Ragi tepeye atlar; ad, yaş ve arkadaş sorulur, tepe her cevapta döner.
+- Her cevap kitaba işlenir: harfler etikete uçar, yaş mühür olur ve mumlar yaş kadar yanar. "Kim gelsin?" sorusunda beş arkadaş tepenin üstünde döner; seçilen arkadaş ilk masala gerçekten gider (`FirstStoryFriends.plan`).
+- Arkadaş sorusu yalnız o yaşa birden çok arkadaşın masalı varsa çıkar (bugün 5-6 yaş ve pilot bayrağı açıkken). Bu yüzden karşılama "Üç soru" yerine "Birkaç soru" der.
+- Hesap: ilk masaldan sonra çocuğun kitabı tepede, başlık "... kitabını sakla". Onay: işaret dokunuştan sonra çizilir (`MPCheckbox`, ses kaydı rızasında da). Hatırlatma: gece tepesi, uyuyan Ragi, saate göre yükselen ay. Bu ekranlarda ses yok; onay metni, giriş yolları ve izin akışı aynı.
+- Ortak parçalar `DesignSystem/World`: `HillWorld`, `FriendFigure` (+ `FriendBones.metal`), `GrowingBook`, `JellyProgressBar`, `WorldBubble`, `Hop`; `MPButton(chunky:)`. Masal yazma akışı da bunları kullanacak.
+- Hareketi Azalt: tepe dönmez, sahneler solar. En büyük yazı boylarında soru, cevap ve düğme kaydırılan sade bir sayfada.
+- Bilerek değişmedi: "Masal yazılıyor" ve "Masal hazır" (ayrı iş), `AppGate` sırası, `storyBeforeAccount` bayrağı.
+- Testler: yeni `OnboardingFlowTests`, `testSnapshotOnboardingSteps`, `testSnapshotReminderNight`; `IntroFlowTests` yeni akışa göre yazıldı. Linux'ta yazıldı: derleme ve testler CI'da, telefonda henüz görülmedi.
+
 ### 2026-12-23 · claude/project-thread-xmcs5b · Yapay ses temizliği 2: motorda 64 satır
 
 - Özdeyişle biten, dersi açıkça söyleyen ya da boş "X değil, Y" kuran 64 satır yeniden yazıldı: 9-10 yaşta 39, 7-8'de 10, 5-6 ve seride 15. Her satır artık bir hareketle, sesle ya da sözle bitiyor. İstek: Batuhan, 23 Aralık 2026.

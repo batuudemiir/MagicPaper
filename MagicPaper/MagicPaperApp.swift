@@ -144,10 +144,9 @@ struct MagicPaperApp: App {
           case .signIn: AccountSignInView()
           case .consent: ParentConsentView()
           }
-        } else if let page = MPDebugLaunch.introPage {
-          IntroFlowView(start: page, preview: true, reduceMotionOverride: MPDebugLaunch.introReduceMotion) {
-            OnboardingView(isOnboardingComplete: $profileManager.hasCompletedOnboarding)
-          }
+        } else if let step = MPDebugLaunch.onboardingStep {
+          OnboardingView(isOnboardingComplete: $profileManager.hasCompletedOnboarding, storyFirstOverride: true,
+                         start: step, preview: true, reduceMotionOverride: MPDebugLaunch.introReduceMotion)
         } else {
           MainContentView()
             .environmentObject(profileManager)
