@@ -1,3 +1,8 @@
+### 2026-12-23 · claude/project-thread-rff1yz · Kitaplıktan açılan masal kapakta takılmıyor
+
+- Kapak yaprağından başlayan masalda ilk sayfa çevrilince donmuş bir kapak okuyucunun üstünü örtüyor ve gitmiyordu. "Dinle" de aynı yoldan geçiyordu.
+- Test: `OpeningCoverTests`. Dosyalar: `StoryReaderView`, `ReaderOpeningCover`.
+
 ### 2026-12-23 · claude/project-thread-rff1yz · "… gelsin"e basınca bekleme kısaldı
 
 - İlk masal kurulurken ilgi alanları bütün kitaplardan ana iş parçacığında sayılıyordu (simülatörde 545 ms'lik takılmanın çoğu). Artık açılışta arka planda bir kez sayılıyor.

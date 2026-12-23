@@ -55,7 +55,7 @@ struct StoryReaderView: View {
     /// Bu açılışta ailenin kaydı en az bir sayfada çaldı ("Tanıdık ses" rozeti).
     @State private var heardFamilyVoice = false
     /// Kitap kapağından açılıyor: kapak sırtından döner, altından sayfa çıkar.
-    @State private var coverRun = 0
+    @State private var cover = OpeningCover.waiting
     private let opensFromCover: Bool
 
     init(story: Story, startingPage: Int? = nil, opensFromCover: Bool = false) {
@@ -148,7 +148,7 @@ struct StoryReaderView: View {
         .overlay {
             if showsOpeningCover {
                 ReaderOpeningCover(art: LibraryShelfModel.coverArt(story), theme: theme,
-                                   evening: isEvening, run: coverRun)
+                                   evening: isEvening, run: cover.rawValue)
             }
         }
         .background(theme.paper.ignoresSafeArea())
@@ -366,21 +366,25 @@ struct StoryReaderView: View {
 
     /// Kapak yaprağından başlayan masalda kapak zaten sayfanın kendisi.
     private var showsOpeningCover: Bool {
-        guard opensFromCover, !reduceMotion, coverRun < 2 else { return false }
-        if coverRun == 0, case .cover = model.currentLeaf { return false }
-        return true
+        cover.shows(wanted: opensFromCover && !reduceMotion, onCoverLeaf: isOnCoverLeaf)
+    }
+
+    private var isOnCoverLeaf: Bool {
+        if case .cover = model.currentLeaf { return true }
+        return false
     }
 
     private func openCover() {
-        guard showsOpeningCover, coverRun == 0 else { return }
-        coverRun = 1
+        guard cover == .waiting else { return }
+        cover = cover.opened(wanted: opensFromCover && !reduceMotion, onCoverLeaf: isOnCoverLeaf)
+        guard cover == .running else { return }
         Task { @MainActor in
             let total = CoverOpenMotion.seconds(evening: isEvening)
             try? await Task.sleep(for: .seconds(total * MP.M.CoverOpenBeat.hold))
             // Akşam yalnızca hafif bir dokunuş; kâğıt sesi gündüz.
             if isEvening { MPHaptics.tap() } else { MPHaptics.pageTurn() }
             try? await Task.sleep(for: .seconds(total * (1 - MP.M.CoverOpenBeat.hold)))
-            coverRun = 2
+            cover = .done
         }
     }
 
