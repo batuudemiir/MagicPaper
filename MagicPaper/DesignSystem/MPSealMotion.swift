@@ -103,6 +103,15 @@ struct MPPopText: View {
 }
 
 @available(iOS 18.0, *)
+extension Text.Layout {
+    /// iOS 27 ortalı metni `displayPadding` kadar genişlemiş kutuda ortalar ve satırlar
+    /// sağa kayar. En soldaki satırın payı kadar geri alınır, `padding`'den çok değil.
+    func drift(padding: CGFloat) -> CGFloat {
+        Swift.min(map { $0.typographicBounds.rect.minX }.min() ?? 0, padding)
+    }
+}
+
+@available(iOS 18.0, *)
 private struct PopRenderer: TextRenderer {
     let time: Double
 
@@ -112,6 +121,7 @@ private struct PopRenderer: TextRenderer {
     }
 
     func draw(layout: Text.Layout, in ctx: inout GraphicsContext) {
+        ctx.translateBy(x: -layout.drift(padding: displayPadding.leading), y: 0)
         var index = 0
         for line in layout {
             for run in line {

@@ -207,6 +207,8 @@ struct CreationBook: View {
     var body: some View {
         GrowingBook(label: label, width: width, color: actor?.color ?? MP.C.introPurple, thickness: thickness) {
             ZStack {
+                // Gök de arkadaşın rengi: kapak bir ton koyu durur, kenarı kaybolmaz.
+                if mode == nil { MP.C.World.ground }
                 if let actor, mode == nil {
                     WorldActorFace(actor: actor, size: width * 0.5)
                         .padding(MP.S.x1 / 2)

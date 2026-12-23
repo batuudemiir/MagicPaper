@@ -539,10 +539,15 @@ struct OnboardingView: View {
             VStack(spacing: MP.S.x1) {
                 Text(verbatim: wheel.chosen.name)
                     .mpText(.page).foregroundStyle(MP.C.introInk)
-                Text(LocalizedStringKey(LittleCreationCopy.intro(for: wheel.chosen.companionID, name: wheel.chosen.name).text))
-                    .mpText(.supporting).foregroundStyle(MPColor.textSecondary)
-                    .multilineTextAlignment(.center)
-                    .fixedSize(horizontal: false, vertical: true)
+                ZStack(alignment: .top) {
+                    // Kısa cümle de iki satır yer tutar: oklar parmağın altından kaymaz.
+                    Text(verbatim: " \n ").hidden()
+                    Text(LocalizedStringKey(LittleCreationCopy.intro(for: wheel.chosen.companionID, name: wheel.chosen.name).text))
+                        .foregroundStyle(MPColor.textSecondary)
+                        .multilineTextAlignment(.center)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                .mpText(.supporting)
                 HStack(spacing: MP.S.x2) {
                     ForEach(wheel.friends) { friend in
                         let on = friend == wheel.chosen
