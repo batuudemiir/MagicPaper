@@ -22,9 +22,16 @@ final class IntroFlowTests: XCTestCase {
         button.tap()
     }
 
-    private func waitForKeyboardFocus(_ element: XCUIElement, _ message: String,
+    private func tap(_ app: XCUIApplication, y: CGFloat) {
+        app.coordinate(withNormalizedOffset: .zero)
+            .withOffset(CGVector(dx: app.frame.width / 2, dy: y)).tap()
+        // Kapanma dokunuştan sonra gelir; hemen bakan denetim onu kaçırır.
+        RunLoop.current.run(until: Date().addingTimeInterval(1))
+    }
+
+    private func waitForKeyboardFocus(_ element: XCUIElement, is focus: Bool = true, _ message: String,
                                       file: StaticString = #filePath, line: UInt = #line) {
-        let focused = expectation(for: NSPredicate(format: "hasKeyboardFocus == true"), evaluatedWith: element)
+        let focused = expectation(for: NSPredicate(format: "hasKeyboardFocus == %@", NSNumber(value: focus)), evaluatedWith: element)
         XCTAssertEqual(XCTWaiter.wait(for: [focused], timeout: 15), .completed, message, file: file, line: line)
     }
 
@@ -43,8 +50,18 @@ final class IntroFlowTests: XCTestCase {
         XCTAssertTrue(name.waitForExistence(timeout: 10))
         // Klavye kendiliğinden açılır; alana yeniden dokunmak onu kapatmaz.
         waitForKeyboardFocus(name, "klavye kendiliğinden açılmadı")
-        name.tap()
-        waitForKeyboardFocus(name, "alana dokununca klavye kapandı")
+        XCTAssertLessThan(name.frame.height, 100, "ekran okuyucunun çerçevesi yalnız alanı sarmalı")
+        // Alan ekranın %45'inde başlar, 52 pt'dir: ortası, üst ve alt kenarı.
+        let fieldTop = app.frame.height * 0.45
+        for y in [26, 5, 47] as [CGFloat] {
+            tap(app, y: fieldTop + y)
+            waitForKeyboardFocus(name, "alanın \(y). noktasına dokununca klavye kapandı")
+        }
+        // Boşluk klavyeyi kapatır, alan yeniden açar.
+        tap(app, y: fieldTop - 40)
+        waitForKeyboardFocus(name, is: false, "boşluğa dokununca klavye kapanmadı")
+        tap(app, y: fieldTop + 26)
+        waitForKeyboardFocus(name, "alana dokununca klavye açılmadı")
         name.typeText("Deniz\n")
         tapNext(app)
 

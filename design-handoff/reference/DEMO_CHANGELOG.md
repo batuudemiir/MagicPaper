@@ -1,6 +1,6 @@
 ### 2026-12-23 · claude/project-thread-zgwkhm · Ad sorusunda klavye
 
-- Klavye açıkken boşluğa dokunmak onu kapatır; bu alan artık ad alanının satırını kapsamıyor.
+- Ad alanının üst ya da alt kenarına dokununca klavye kapanıyordu. Boşluğa dokunma artık dokunulan yere göre karar verir: alanın satırı ve 8 pt çevresi klavyeyi açık tutar.
 - `IntroFlowTests` klavyenin kendiliğinden açıldığını ve alana yeniden dokununca açık kaldığını ayrı ayrı denetler.
 - Dosya: `OnboardingView`. Ortalanan üst çubuk başlığının referans görüntüleri kaydedildi.
 
