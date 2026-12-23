@@ -1,3 +1,9 @@
+### 2026-12-23 · claude/project-thread-zgwkhm · Ad sorusunda klavye
+
+- Klavye açıkken boşluğa dokunmak onu kapatır; bu alan artık ad alanının satırını kapsamıyor.
+- `IntroFlowTests` klavyenin kendiliğinden açıldığını ve alana yeniden dokununca açık kaldığını ayrı ayrı denetler.
+- Dosya: `OnboardingView`. Ortalanan üst çubuk başlığının referans görüntüleri kaydedildi.
+
 ### 2026-12-23 · claude/project-thread-rff1yz · Masal ailem tepede canlı
 
 - Masal ailem kişileri simgeli yuvarlak yerine kendi kuklalarıyla gelir: kardeş, arkadaş, hayali arkadaş ve yedi hayvan (kedi, köpek, tavşan, kuş, balık, kaplumbağa, hamster). Basit şekillerden çizilir, resim dosyası yok; dört görünümden biri kişinin kimliğinden gelir ve değişmez.

@@ -469,15 +469,18 @@ struct OnboardingView: View {
         case .greeting:
             Color.clear.allowsHitTesting(false)
         case .name:
+            let fieldTop = size.height * 0.45
             ZStack(alignment: .top) {
-                // Klavye açıkken boşluğa dokunmak onu kapatır.
+                // Klavye açıkken boşluğa dokunmak onu kapatır; alanın kendisi boşluk değildir.
                 if nameFocused {
-                    Color.clear.contentShape(Rectangle()).onTapGesture { nameFocused = false }
+                    Color.clear
+                        .contentShape(AroundField(top: fieldTop, height: MPSize.inputHeight), eoFill: true)
+                        .onTapGesture { nameFocused = false }
                         .accessibilityHidden(true)
                 }
                 nameField
                     .padding(.horizontal, MP.S.x6)
-                    .padding(.top, size.height * 0.45)
+                    .padding(.top, fieldTop)
             }
         case .age:
             VStack(spacing: MP.S.x3) {
@@ -935,6 +938,18 @@ struct OnboardingView: View {
         UserDefaults.standard.set(true, forKey: MPWelcome.signInFirstKey)
         profileManager.completeOnboarding()
         isOnboardingComplete = true
+    }
+}
+
+/// Ad alanının satırı dışında kalan ekran (çift-tek dolgu).
+private struct AroundField: Shape {
+    let top: CGFloat
+    let height: CGFloat
+
+    func path(in rect: CGRect) -> Path {
+        var path = Path(rect)
+        path.addRect(CGRect(x: rect.minX, y: rect.minY + top, width: rect.width, height: height))
+        return path
     }
 }
 
