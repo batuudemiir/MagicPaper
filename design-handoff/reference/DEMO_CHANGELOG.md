@@ -33,6 +33,12 @@
 - Bilerek değişmedi: gece masal sonu, uyku, okuyucu sayfası, ebeveyn alanı, paywall. Haritadaki 2. ve 3. aşama yazılmadı.
 - Test: `MotionSetTests` eklendi. Bu ortamda Xcode yok: derleme ve testler yerelde çalıştırılmadı, GitHub koşusuna bırakıldı. Cihazda ve simülatörde görülmedi. `design_law_check` temiz. Eklem tablosu gerçek çizimlerde ayrı bir betikle bakıldı, yırtılma yok.
 
+### 2026-12-23 · claude/project-thread-xmcs5b · Donmuş kitap testi: `sr_p_07` parmak izi
+
+- `k01-legacy-book-fixtures.json`: `sr_p_07` satırının metni #66'da yenilenmişti, kaynak parmak izi eski kalmıştı. `FrozenLegacyBooksTests` bu yüzden kırıldı; iki sayfada parmak izi yeni metne göre yazıldı.
+- Uygulamadaki çizim kuralları taranıp doğrulandı: 64 eski satırın hiçbirinin parmak izi uygulama kaynaklarında geçmiyor, çizim bağı kopmadı.
+- Uygulama kodu ve masal satırları değişmedi.
+
 ### 2026-12-23 · claude/project-thread-xmcs5b · Yapay ses temizliği 2: motorda 64 satır
 
 - Özdeyişle biten, dersi açıkça söyleyen ya da boş "X değil, Y" kuran 64 satır yeniden yazıldı: 9-10 yaşta 39, 7-8'de 10, 5-6 ve seride 15. Her satır artık bir hareketle, sesle ya da sözle bitiyor. İstek: Batuhan, 23 Aralık 2026.
