@@ -22,6 +22,12 @@ final class IntroFlowTests: XCTestCase {
         button.tap()
     }
 
+    private func waitForKeyboardFocus(_ element: XCUIElement, _ message: String,
+                                      file: StaticString = #filePath, line: UInt = #line) {
+        let focused = expectation(for: NSPredicate(format: "hasKeyboardFocus == true"), evaluatedWith: element)
+        XCTAssertEqual(XCTWaiter.wait(for: [focused], timeout: 15), .completed, message, file: file, line: line)
+    }
+
     func testAccountFirstGoesFromTheGreetingToSignIn() {
         let app = launch(storyFirst: false)
         tapNext(app)
@@ -35,7 +41,10 @@ final class IntroFlowTests: XCTestCase {
 
         let name = app.textFields["onboarding.childName"]
         XCTAssertTrue(name.waitForExistence(timeout: 10))
+        // Klavye kendiliğinden açılır; alana yeniden dokunmak onu kapatmaz.
+        waitForKeyboardFocus(name, "klavye kendiliğinden açılmadı")
         name.tap()
+        waitForKeyboardFocus(name, "alana dokununca klavye kapandı")
         name.typeText("Deniz\n")
         tapNext(app)
 
@@ -45,7 +54,7 @@ final class IntroFlowTests: XCTestCase {
         age.tap()
         tapNext(app)
 
-        // 5-6 yaşta arkadaş sorulur; öne gelen Kestane'dir (23 Aralık 2026).
+        // Her yaşta arkadaş sorulur; öne gelen Kestane'dir (23 Aralık 2026).
         if app.staticTexts["onboarding.friendHeading"].waitForExistence(timeout: 5) {
             tapNext(app)
         }
