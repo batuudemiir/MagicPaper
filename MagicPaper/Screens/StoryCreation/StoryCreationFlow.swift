@@ -582,14 +582,14 @@ struct StoryCreationFlow: View {
     }
 
     /// "Kim gelsin?"te gösterilen Masal ailem kişileri: açık olanlardan, en az
-    /// bir modun (ana sayfada seçildiyse o modun) taşıyabildiği ilk ikisi.
+    /// bir modun (ana sayfada seçildiyse o modun) taşıyabildikleri.
     /// Masal ailem sayfasında seçilen kişi hep vardır ve öndedir.
     private var littleFamily: [FamilyCharacter] {
         let chosen = familyCharacters.filter { $0.id == presetFamilyID }
-        return Array((chosen + openFamilyCharacters.filter { $0.id != presetFamilyID }).filter { character in
+        return (chosen + openFamilyCharacters.filter { $0.id != presetFamilyID }).filter { character in
             let modes = modes(carrying: character)
             return worldPreset.map(modes.contains) ?? !modes.isEmpty
-        }.prefix(2))
+        }
     }
 
     /// Ana sayfada seçilen tür, bu çocuğa yazılabiliyorsa.

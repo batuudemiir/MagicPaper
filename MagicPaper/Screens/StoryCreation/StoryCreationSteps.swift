@@ -156,6 +156,13 @@ enum StoryCreationSteps {
     /// Batuhan), beşliden en az biri bu çocuğa yazılabildiği sürece.
     static func usesWorld(friends: [CompanionChoice]) -> Bool { !friends.isEmpty }
 
+    /// "Kim gelsin?"te yüz sıraları: yediye kadar tek sıra, fazlası beşer beşer.
+    /// Beş arkadaş hep ilk sıradadır, Masal ailem altında.
+    static func faceRows(count: Int) -> [Range<Int>] {
+        guard count > 7 else { return [0..<count] }
+        return stride(from: 0, to: count, by: littleFriendLimit).map { $0..<min($0 + littleFriendLimit, count) }
+    }
+
     /// Dünyada bir türün yanında özel günler: konulardan önce gelirler.
     static func worldTopics(occasions: [SpecialDayKind], topics: [StoryTopicChoice]) -> [StoryTopicChoice] {
         occasions.map { StoryTopicChoice(id: $0.occasionID, name: $0.title, symbol: $0.symbol) } + topics

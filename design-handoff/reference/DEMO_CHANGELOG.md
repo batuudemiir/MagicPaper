@@ -1,3 +1,10 @@
+### 2026-12-23 · claude/project-thread-rff1yz · Masal ailem tepede canlı
+
+- Masal ailem kişileri simgeli yuvarlak yerine kendi kuklalarıyla gelir: kardeş, arkadaş, hayali arkadaş ve yedi hayvan (kedi, köpek, tavşan, kuş, balık, kaplumbağa, hamster). Basit şekillerden çizilir, resim dosyası yok; dört görünümden biri kişinin kimliğinden gelir ve değişmez.
+- Her biri durduğu yerde nefes alır, göz kırpar; öne gelince ve seçilince kendi hareketini yapar (arkadaş el sallar, kaplumbağa kabuğuna çekilir, balık takla atar). Uyku masalında uyur, kitabın içine girer.
+- Kendi cümlesi ve göğü var. İki kişilik sınır kalktı: abonelikte açık olan herkes durur, yüzler yediden çoksa beşerli sıralara bölünür.
+- Test: `FamilyDollTests`. Dosyalar: `FamilyDoll`, `FamilyDollFigure`, `WorldActor`, `CreationPanels`, `LittleCreationCopy`, `MPTheme`.
+
 ### 2026-12-23 · claude/project-thread-rff1yz · Yeni masal oluşturma akışı bütün yaşlarda
 
 - "Kim gelsin?" → "ne yapalım?" → konu tepe dünyası artık 3-10 yaşın hepsinde, ebeveyn alanında, ana sayfadaki tür kartlarında ve "Bu karakterle masal yaz"da açılıyor. Eski düz adımlar yalnızca beşliden kimse o çocuğa yazılamıyorsa kalır.

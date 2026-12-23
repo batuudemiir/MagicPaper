@@ -75,7 +75,10 @@ struct StoryPreparationView: View {
 
     /// Masal kurulunca kitaba giren: masalda gerçekten olan arkadaş.
     private var storyActor: WorldActor? {
-        if case .medal = opening?.actor { return opening?.actor }
+        switch opening?.actor {
+        case .family, .medal: return opening?.actor
+        default: break
+        }
         return WorldFriend(companionID: story?.origin?.companionID).map(WorldActor.friend)
     }
 

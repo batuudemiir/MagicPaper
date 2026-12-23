@@ -6,13 +6,23 @@ import StoryEngine
 /// Tepede duran: beşliden biri, Masal ailem'den biri ya da Sürpriz paketi.
 enum WorldActor: Hashable {
     case friend(WorldFriend)
-    /// Çizimi olmayan arkadaş ve Masal ailem kişisi: simgeli yuvarlak.
+    /// Masal ailem'den biri: kendi kuklasıyla.
+    case family(FamilyDoll)
+    /// Çizimi olmayan arkadaş: simgeli yuvarlak.
     case medal(symbol: String)
     case surprise
 
     var color: Color {
         switch self {
         case .friend(let friend): friend.color
+        case .family(let doll):
+            switch doll.kind {
+            case .sibling: MP.C.World.hedgehogSky
+            case .friend: MP.C.World.catSky
+            case .imaginary: MP.C.World.bearSky
+            case .bird, .fish, .turtle: MP.C.World.owlSky
+            case .cat, .dog, .rabbit, .hamster: MP.C.World.foxSky
+            }
         case .medal, .surprise: MP.C.World.lilac
         }
     }
@@ -21,6 +31,14 @@ enum WorldActor: Hashable {
     var stature: CGFloat {
         switch self {
         case .friend(let friend): friend.stature
+        case .family(let doll):
+            switch doll.kind {
+            case .friend: 0.25
+            case .sibling, .imaginary, .rabbit: 0.22
+            case .cat, .dog: 0.19
+            case .bird, .fish, .hamster: 0.16
+            case .turtle: 0.13
+            }
         case .medal: 0.2
         case .surprise: 0.25
         }
@@ -60,7 +78,7 @@ enum CreationSeat: Identifiable, Equatable {
     var actor: WorldActor {
         switch self {
         case .friend(let friend): WorldFriend(companionID: friend.id).map(WorldActor.friend) ?? .medal(symbol: "pawprint.fill")
-        case .family(let character): .medal(symbol: FamilyCharacterCopy.relationSymbol(character.relation.kind))
+        case .family(let character): .family(FamilyDoll(character))
         case .surprise: .surprise
         }
     }
@@ -71,11 +89,11 @@ enum CreationSeat: Identifiable, Equatable {
         return "\(name) gelsin"
     }
 
-    /// Öne gelince söylediği cümle; Masal ailem kişisinin cümlesi yok.
+    /// Öne gelince söylenen cümle.
     var intro: MPVoiceLine? {
         switch self {
         case .friend(let friend): LittleCreationCopy.intro(for: friend.id, name: friend.name)
-        case .family: nil
+        case .family(let character): LittleCreationCopy.familyIntro(name: character.name, relation: character.relation.kind)
         case .surprise: LittleCreationCopy.surpriseIntro
         }
     }
@@ -105,6 +123,8 @@ struct WorldActorFigure: View {
             switch actor {
             case .friend(let friend):
                 FriendFigure(friend: friend, height: height, move: move, sleepy: sleepy, lively: lively)
+            case .family(let doll):
+                FamilyDollFigure(doll: doll, height: height, move: move, sleepy: sleepy, lively: lively)
             case .medal(let symbol):
                 WorldMedal(symbol: symbol, size: height).hops(hop)
             case .surprise:
@@ -116,7 +136,19 @@ struct WorldActorFigure: View {
     }
 }
 
-/// Masal ailem kişisinin yuvarlağı: tepede bir düğme gibi durur.
+extension FamilyDoll {
+    init(_ character: FamilyCharacter) {
+        let kind: Kind = switch character.relation.kind {
+        case .sibling: .sibling
+        case .friend: .friend
+        case .imaginary: .imaginary
+        case .animal: Self.animal(kindID: character.relation.animalKindID)
+        }
+        self.init(kind: kind, look: Self.look(of: character.id))
+    }
+}
+
+/// Çizimi olmayan arkadaşın yuvarlağı: tepede bir düğme gibi durur.
 private struct WorldMedal: View {
     let symbol: String
     let size: CGFloat
@@ -218,6 +250,8 @@ struct WorldActorFace: View {
                 switch actor {
                 case .friend(let friend):
                     Image(decorative: "profile_character_\(friend.rawValue)").resizable().scaledToFit()
+                case .family(let doll):
+                    FamilyDollFace(doll: doll, size: size)
                 case .medal(let symbol):
                     MPIcon(symbol, size: size * 0.5, weight: .semibold).foregroundStyle(MP.C.introPurple)
                 case .surprise:

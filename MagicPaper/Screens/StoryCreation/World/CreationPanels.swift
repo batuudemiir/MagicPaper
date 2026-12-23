@@ -63,7 +63,7 @@ struct CreationFriendPanel: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     private var seat: CreationSeat { seats[min(current, seats.count - 1)] }
-    private var faceSize: CGFloat { seats.count > 6 ? MP.S.x7 + MP.S.x1 : MP.S.x8 }
+    private var faceSize: CGFloat { seats.count == 7 ? MP.S.x7 + MP.S.x1 : MP.S.x8 }
 
     var body: some View {
         VStack(spacing: MP.S.x3) {
@@ -91,28 +91,35 @@ struct CreationFriendPanel: View {
     }
 
     private var faces: some View {
-        HStack(spacing: 0) {
-            ForEach(Array(seats.enumerated()), id: \.element.id) { i, seat in
-                let on = i == current
-                Button { onFace(i) } label: {
-                    WorldActorFace(actor: seat.actor, size: faceSize)
-                        .padding(MP.E.width)
-                        .background(on ? MP.C.introPurple : MP.C.introPaper, in: Circle())
-                        .background { Circle().fill(MP.C.World.ground).offset(y: MP.E.width) }
-                        .overlay(alignment: .topTrailing) {
-                            if newFriendIDs.contains(seat.id) { newBadge }
-                        }
-                        .scaleEffect(on && !reduceMotion ? 1.16 : 1)
-                        .hops(on ? hop : Hop())
-                        .animation(MP.M.gated(MP.M.spring), value: on)
-                        .frame(maxWidth: .infinity, minHeight: MPSize.minTouchKid)
-                        .contentShape(Rectangle())
-                }
-                .buttonStyle(MPPressStyle())
-                .accessibilityLabel(seat.accessibilityLabel
-                                    + (newFriendIDs.contains(seat.id) ? ", \(LittleCreationCopy.newFriendBadge)" : ""))
-                .accessibilityAddTraits(on ? .isSelected : [])
+        VStack(spacing: MP.S.x3) {
+            ForEach(StoryCreationSteps.faceRows(count: seats.count), id: \.lowerBound) { row in
+                HStack(spacing: 0) { faceRow(row) }
             }
+        }
+    }
+
+    private func faceRow(_ row: Range<Int>) -> some View {
+        ForEach(row, id: \.self) { i in
+            let seat = seats[i]
+            let on = i == current
+            Button { onFace(i) } label: {
+                WorldActorFace(actor: seat.actor, size: faceSize)
+                    .padding(MP.E.width)
+                    .background(on ? MP.C.introPurple : MP.C.introPaper, in: Circle())
+                    .background { Circle().fill(MP.C.World.ground).offset(y: MP.E.width) }
+                    .overlay(alignment: .topTrailing) {
+                        if newFriendIDs.contains(seat.id) { newBadge }
+                    }
+                    .scaleEffect(on && !reduceMotion ? 1.16 : 1)
+                    .hops(on ? hop : Hop())
+                    .animation(MP.M.gated(MP.M.spring), value: on)
+                    .frame(maxWidth: .infinity, minHeight: MPSize.minTouchKid)
+                    .contentShape(Rectangle())
+            }
+            .buttonStyle(MPPressStyle())
+            .accessibilityLabel(seat.accessibilityLabel
+                                + (newFriendIDs.contains(seat.id) ? ", \(LittleCreationCopy.newFriendBadge)" : ""))
+            .accessibilityAddTraits(on ? .isSelected : [])
         }
     }
 

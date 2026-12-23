@@ -174,18 +174,18 @@ enum FriendMotion {
         return 1 - 0.9 * sin(.pi * phase / 0.18)
     }
 
-    private static func arc(_ u: Double) -> Double { 4 * u * (1 - u) }
-    private static func ease(_ u: Double) -> Double { u * u * (3 - 2 * u) }
+    static func arc(_ u: Double) -> Double { 4 * u * (1 - u) }
+    static func ease(_ u: Double) -> Double { u * u * (3 - 2 * u) }
 
-    private static func wobble(_ q: Double, _ amount: Double, _ speed: Double, _ decay: Double) -> Double {
+    static func wobble(_ q: Double, _ amount: Double, _ speed: Double, _ decay: Double) -> Double {
         q > 0 ? amount * sin(q * speed) * exp(-q * decay) : 0
     }
 
-    private static func squash(_ q: Double, _ amount: Double) -> Double {
+    static func squash(_ q: Double, _ amount: Double) -> Double {
         q > 0 ? -amount * exp(-q * 8) * sin(q * 22 + 0.6) : 0
     }
 
-    private static func leap(_ z: Double, height: Double, crouch: Double, air: Double) -> FriendPose {
+    static func leap(_ z: Double, height: Double, crouch: Double, air: Double) -> FriendPose {
         var p = FriendPose()
         guard z > 0 else { return p }
         if z < crouch {
