@@ -66,24 +66,6 @@ final class MotionSetTests: XCTestCase {
         }
     }
 
-    // MARK: - Mühür
-
-    func testSealOrder() {
-        let b = MP.M.SealBeat.self
-        XCTAssertLessThanOrEqual(b.total, 2.5)
-        // Vuruştan önce renk yayılmaz, Ragi ve yazı görünmez.
-        let before = SealMotion.frame(at: b.hit - 0.01)
-        XCTAssertEqual(before.wipe, 0)
-        XCTAssertFalse(before.ragiShown)
-        XCTAssertEqual(before.titleTime, 0)
-        // Donma: vuruş karesi tutulur.
-        XCTAssertEqual(SealMotion.frame(at: b.hit + 0.01).sealY, SealMotion.frame(at: b.hit + b.hold).sealY)
-        XCTAssertLessThan(SealMotion.frame(at: b.hit).sealY, 0.85)
-        // Yazı, zemin bütünüyle rozetin rengi olmadan okunmaz.
-        XCTAssertGreaterThan(SealMotion.frame(at: b.detail).wipe, 0.99)
-        XCTAssertEqual(SealMotion.frame(at: b.total), .settled)
-    }
-
     // MARK: - Kâğıt
 
     func testPaperFollowsTheMode() {
@@ -228,26 +210,10 @@ final class MotionSetTests: XCTestCase {
 
     // MARK: - 3. aşama
 
-    func testRareMomentsStayUnderThreeAndAHalfSeconds() {
-        XCTAssertLessThanOrEqual(MP.M.BigBeat.total, 3.5)
+    func testStickerAndPinStayUnderTwoAndAHalfSeconds() {
         XCTAssertLessThanOrEqual(MP.M.StickBeat.total, 2.5)
         XCTAssertLessThanOrEqual(MP.M.PinBeat.total, 2.5)
         XCTAssertLessThan(MP.M.CoverOpenBeat.day, MP.M.CoverOpenBeat.evening)
-    }
-
-    func testBigMomentPiecesMeetInTheMiddleAtTheHit() {
-        let b = MP.M.BigBeat.self
-        for i in 0..<5 {
-            let p = BigMotion.gather(i, of: 5, at: b.hit)
-            XCTAssertEqual(p.x, 0, accuracy: 0.001)
-            XCTAssertEqual(p.y, 0, accuracy: 0.001)
-            XCTAssertEqual(p.scale, 0)
-        }
-        XCTAssertEqual(BigMotion.frame(at: b.hit - 0.01).hero, 0)
-        XCTAssertGreaterThan(BigMotion.frame(at: b.hit + 0.01).hero, 0)
-        XCTAssertEqual(BigMotion.roll(at: b.hit), 1)
-        XCTAssertEqual(BigMotion.parade(4, at: b.total), .rest)
-        XCTAssertEqual(BigMotion.frame(at: b.total), BigFrame())
     }
 
     func testStickerAndPinLandOnTheHit() {

@@ -77,6 +77,31 @@ final class HistoricalSeriesTests: XCTestCase {
         XCTAssertEqual(book.pages.map(\.text), first.story.pages.map(\.text))
     }
 
+    /// Son yaprak kataloğu ana iş parçacığında ikinci kez okumaz; okunamayan katalog ise saklanmaz.
+    func testSeriesAnswerIsRememberedOnceTheCatalogWasRead() async throws {
+        let (store, resolved) = try source()
+        let writer = OfflineStoryService(currentSource: { resolved }, historical: HistoricalCatalogResolver(store: store))
+        let first = try writer.compose(childName: "Deniz", ideaID: nil, companionID: nil,
+                                      mode: .adventure, age: 6, seed: "series-answer")
+        let book = OfflineStoryMapper.appStory(from: first.story, childName: "Deniz", childProfileID: UUID(),
+            storyIdeaID: nil, catalogVersion: first.catalogVersion, contentSource: first.contentSource,
+            mode: .adventure, selectionStrategy: .direct, ageBand: AgeBand(lowerBound: 5, upperBound: 6))
+        let origin = try XCTUnwrap(book.origin)
+        let expected = writer.seriesAvailable(from: origin)
+
+        let service = OfflineStoryService(currentSource: { resolved }, historical: HistoricalCatalogResolver(store: store))
+        await service.warmSeriesAnswer(for: origin)
+        try store.eraseAll()
+        XCTAssertEqual(service.seriesAvailable(from: origin), expected, "arka planda hazırlanan cevap kullanılır")
+        service.resetSourceCache()
+        XCTAssertFalse(service.seriesAvailable(from: origin), "hesap silinince saklanan cevap da gider")
+
+        let payload = try ContentPackage.build(version: resolved.result.catalog.version,
+            libraries: ContentPackage.bundledSources().libraries, beats: ContentPackage.bundledSources().beats)
+        _ = try store.saveVerified(payload: payload)
+        XCTAssertEqual(service.seriesAvailable(from: origin), expected, "arşiv geri gelince yeniden sorulur")
+    }
+
     func testCacheResetRequiresTheCurrentSourceToBeArchivedAgain() throws {
         let (store, resolved) = try source()
         let files = ContentPackage.bundledSources()

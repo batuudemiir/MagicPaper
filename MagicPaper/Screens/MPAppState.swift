@@ -32,6 +32,8 @@ final class MPAppState: ObservableObject {
     /// "Profilini düzenle" penceresi açık olan çocuk (23 Kasım 2026, `ProfileAvatarPicker`).
     @Published var avatarPickerProfileID: UUID?
     @Published var readerStory: Story?
+    /// Masal sonundan ana sayfaya dönen kitabın uçuşu; bitince `nil`.
+    @Published var endingFlight: EndingFlight?
     /// Okuyucu kitaplıktaki bu kapaktan açıldı: kapaktan büyüyerek gelir
     /// (Faz 13). Başka yerden açılınca nil, olağan geçiş.
     var readerZoomID: UUID?

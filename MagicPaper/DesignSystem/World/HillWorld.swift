@@ -247,6 +247,18 @@ extension View {
     }
 }
 
+extension AnyTransition {
+    /// Panel tepenin sağından döner gelir, solundan gider. `MP.M.Hill.roll` ile kullanılır.
+    static func hillRoll(top: CGFloat, geometry: HillGeometry, reduceMotion: Bool) -> AnyTransition {
+        guard !reduceMotion else { return .opacity }
+        func wheel(_ offset: Int) -> HillWheel {
+            HillWheel(offset: offset, top: top, geometry: geometry, reduceMotion: false)
+        }
+        return .asymmetric(insertion: .modifier(active: wheel(1), identity: wheel(0)),
+                           removal: .modifier(active: wheel(-1), identity: wheel(0)))
+    }
+}
+
 /// Bir sıçrayış isteği. `id` değişince oynar: çömelir, sıçrar, ezilerek konar.
 struct Hop: Equatable {
     var id = 0

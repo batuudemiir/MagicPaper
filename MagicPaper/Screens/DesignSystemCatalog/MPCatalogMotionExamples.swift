@@ -102,11 +102,11 @@ struct MPCatalogMotionExamples: View {
     }
 
     private var seal: some View {
-        MPCatalogSample(title: "Rozet mührü", note: "Masal sonundaki tam ekran an. Oynarken dokunmak sona atlar.") {
+        MPCatalogSample(title: "Rozet anı", note: "Masal sonunda tepeye inen rozet. Oynarken dokunmak sona atlar.") {
             MPButton(title: "Oynat", fullWidth: true) { showsSeal = true }
                 .fullScreenCover(isPresented: $showsSeal) {
-                    MPAwardMoment(badges: Array(MPBadgeCatalog.all.prefix(1)), levels: [], theme: .cream,
-                                  isCurrent: true) {
+                    EndingBigMomentSample(moment: .awards(badges: Array(MPBadgeCatalog.all.prefix(1)), level: nil),
+                                          cast: Self.cast) {
                         showsSeal = false
                         onAction("Rozet anı bitti")
                     }
@@ -115,7 +115,7 @@ struct MPCatalogMotionExamples: View {
     }
 
     private var rare: some View {
-        MPCatalogSample(title: "Nadir büyük anlar", note: "Ellinci masal, biten seri ve yıldız katı; en çok 3,5 sn.") {
+        MPCatalogSample(title: "Nadir büyük anlar", note: "Ellinci masal, biten seri ve yıldız katı; en çok 4,7 sn.") {
             VStack(spacing: MP.S.x3) {
                 MPButton(title: "Ellinci masal", kind: .secondary, fullWidth: true) { rareMoment = .fifty }
                 MPButton(title: "Beş kitap tek cilt", kind: .secondary, fullWidth: true) { rareMoment = .series }
@@ -124,18 +124,18 @@ struct MPCatalogMotionExamples: View {
             .fullScreenCover(item: $rareMoment) { moment in
                 switch moment {
                 case .fifty:
-                    MPMilestoneMoment(milestone: .fiftieth(covers: Self.covers), childName: "Ela", theme: .cream,
-                                      isCurrent: true) { rareMoment = nil }
+                    EndingBigMomentSample(moment: .milestone(.fiftieth(covers: Self.covers)), cast: Self.cast) { rareMoment = nil }
                 case .series:
-                    MPMilestoneMoment(milestone: .series(title: "Kayıp Fener", covers: Self.covers), childName: "Ela",
-                                      theme: .cream, isCurrent: true) { rareMoment = nil }
+                    EndingBigMomentSample(moment: .milestone(.series(title: "Kayıp Fener", covers: Self.covers)),
+                                          cast: Self.cast) { rareMoment = nil }
                 case .level:
-                    MPAwardMoment(badges: [], levels: Array(MPStarLevel.all.prefix(1)), theme: .cream,
-                                  isCurrent: true) { rareMoment = nil }
+                    EndingBigMomentSample(moment: .awards(badges: [], level: MPStarLevel.all.first), cast: Self.cast) { rareMoment = nil }
                 }
             }
         }
     }
+
+    private static let cast = EndingCast(hero: .friend(.kestane), mode: .adventure, childName: "Ela")
 
     private static let covers: [MPBookCover.Art] = [MPWorldTone.peach, .sky, .mint, .lav, .yellow].map {
         .title("Kayıp Fener", tone: $0, modeSymbol: nil, worldSymbol: "book")
