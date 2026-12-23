@@ -6,6 +6,7 @@
 - Okuyan çocukta ve ebeveynde soru kendiliğinden okunmaz, hoparlör çalar.
 - Kalktı: masal yazarken "Yeni karakter" (Masal ailem sayfasında duruyor) ve beşli dışındaki arkadaşı adıyla seçmek.
 - `MPFeatures.isTestFlight` beş arkadaşla aynı kanalı kullanır.
+- İlk açılıştaki "Kim gelsin?" sorusu da her yaşta sorulur (`FirstStoryFriends`), aynı listeyle.
 - Test: `LittleFriendFirstTests` (4 yeni), `NavigationFlowTests` arkadaşın iki dokunuşuna göre düzeltildi.
 
 ### 2026-12-23 · claude/project-thread-rff1yz · Mac'ten kurulan hızlı sürümde beş arkadaş açık
