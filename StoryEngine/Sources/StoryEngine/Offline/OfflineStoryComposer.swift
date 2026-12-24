@@ -708,7 +708,11 @@ public struct OfflineStoryComposer: Sendable {
         // varsa seçim onlardan yapılır. Havuz (`pool`) aynı kalır, ince sayfa
         // ölçümü değişmez; bugün hiçbir satır dünya bildirmediği için eski
         // masallar bit bit aynı.
-        let world = pool.filter { $0.isWorldLine(for: content.setting) }
+        // 24 Aralık 2026: öncelik yalnızca çocuğun son masallarında okumadığı
+        // dünya satırının. Okunmuşsa bütün havuzdan, soğuma ağırlığıyla seçilir.
+        let world = pool.filter { line in
+            line.isWorldLine(for: content.setting) && !recentVariants.contains { $0.contains(line.id) }
+        }
         var choices = world.isEmpty ? pool : world
 
         // An episode prefers a line the series has not used yet: the child

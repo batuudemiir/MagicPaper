@@ -71,6 +71,30 @@ final class WorldLineTests: XCTestCase {
         }
     }
 
+    private func chosen(_ lines: [CatalogVariant], read: Set<ContentID>) throws -> String {
+        let square = try content(settingID: "setting_clock_square_001", catalog())
+        return try OfflineStoryComposer.chooseVariant(
+            from: lines, realizing: .noticeAnomaly, wanting: .solo, after: nil,
+            onPage: 1, content: square, register: nil,
+            recentVariants: [read], seed: "a", salt: "t").id.rawValue
+    }
+
+    /// 24 Aralık 2026: dünya satırı okunmuşsa öncelik almaz. Az sayıda dünya
+    /// satırı olan bir dünyada hep aynı satır dönüyordu.
+    func testAReadWorldLineGivesWayToAnUnreadPlainLine() throws {
+        XCTAssertEqual(try chosen([line("plain_a"), line("city", world: "city")], read: ["city"]), "plain_a")
+    }
+
+    func testAnUnreadWorldLineStillComesFirst() throws {
+        XCTAssertEqual(try chosen(
+            [line("plain_a"), line("city_1", world: "city"), line("city_2", world: "city")],
+            read: ["city_1"]), "city_2")
+    }
+
+    func testAReadWorldLineIsStillUsedWhenNothingElseExists() throws {
+        XCTAssertEqual(try chosen([line("city", world: "city")], read: ["city"]), "city")
+    }
+
     /// Yeni üç dünya her bantta sayfa 1'i ve kapanışı kendi satırıyla taşıyor.
     func testEveryNewWorldHasItsOwnOpeningAndClosingInEveryBand() throws {
         let catalog = try catalog()
