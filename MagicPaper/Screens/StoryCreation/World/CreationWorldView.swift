@@ -53,6 +53,8 @@ struct CreationWorldView: View {
     /// Ebeveyn alanında ücretsiz hak notu.
     var note: String?
     let onFriend: (CreationSeat) -> Void
+    /// Bu türden sonra konu sorulacak mı.
+    let asksTopic: (StoryMode) -> Bool
     let onMode: (StoryMode) -> Void
     let onTopic: (String?) -> Void
     /// "Bana sürpriz yap": tür de sorulmaz. Yalnızca okuyan çocukta ve ebeveynde.
@@ -73,6 +75,8 @@ struct CreationWorldView: View {
     @State private var bookIn = false
     @State private var chosenMode: StoryMode?
     @State private var coverMode: StoryMode?
+    /// Seçilen tür son soruydu: ardından masal yazılır.
+    @State private var isLastAnswer = false
     @State private var chosenTopic: TopicPick?
     @State private var sticker: String?
     @State private var flight: CreationFlightCargo?
@@ -93,7 +97,7 @@ struct CreationWorldView: View {
          presetMode: StoryMode? = nil, topicMode: StoryMode?, topics: [StoryTopicChoice], lockedTopicIDs: Set<String> = [],
          profiles: [UserProfile] = [], authoredBands: [AgeBand] = [], selectedProfileID: Binding<UUID?>,
          stepLabel: String, isBedtime: Bool, speaksItself: Bool = true, note: String? = nil,
-         onFriend: @escaping (CreationSeat) -> Void, onMode: @escaping (StoryMode) -> Void,
+         onFriend: @escaping (CreationSeat) -> Void, asksTopic: @escaping (StoryMode) -> Bool, onMode: @escaping (StoryMode) -> Void,
          onTopic: @escaping (String?) -> Void, onSurprise: (() -> Void)? = nil,
          onOpening: @escaping (CreationOpening) -> Void,
          onBack: @escaping () -> Void) {
@@ -117,6 +121,7 @@ struct CreationWorldView: View {
         self.speaksItself = speaksItself
         self.note = note
         self.onFriend = onFriend
+        self.asksTopic = asksTopic
         self.onMode = onMode
         self.onTopic = onTopic
         self.onSurprise = onSurprise
@@ -270,10 +275,12 @@ struct CreationWorldView: View {
                                      track: isNight ? MP.C.World.shine : MP.C.World.ground)
                         .accessibilityElement(children: .ignore)
                         .accessibilityLabel(stepLabel)
-                        .padding(.top, MPSize.kidBackLarge / 2 - MP.S.x2)
+                        // Kıvılcım çubuğu çerçevesinden uzun çizer: ortası düğmelerin ortasına gelir.
+                        .padding(.top, MPSize.kidBackLarge / 2 - MP.S.x3)
                     if stage == .friend, StoryCreationSteps.showsChildPicker(profileCount: profiles.count) {
                         CreationChildPicker(profiles: profiles, authoredBands: authoredBands,
                                             selectedID: $selectedProfileID)
+                            .padding(.top, MP.S.x4)
                     }
                 }
                 .frame(maxWidth: .infinity)
@@ -302,8 +309,8 @@ struct CreationWorldView: View {
     private var progress: Double {
         switch stage {
         case .friend: presetMode == nil ? 1.0 / 3 : 0.5
-        // Uyku öncesinde konu sorulmaz: ay doğunca çubuk da dolar.
-        case .mode: isNight ? 1 : 2.0 / 3
+        // Konu sorulmayacaksa tür kitaba konunca çubuk da dolar.
+        case .mode: isLastAnswer ? 1 : 2.0 / 3
         case .topic: 1
         }
     }
@@ -414,6 +421,7 @@ struct CreationWorldView: View {
             // Tür ana sayfada seçildiyse resmi kitaba şimdi konur.
             coverMode = new == .topic ? coverMode ?? topicMode : nil
             sticker = nil
+            isLastAnswer = false
             if new == .friend { picked = nil }
         }
         flight = nil
@@ -454,7 +462,11 @@ struct CreationWorldView: View {
         withAnimation(MP.M.gated(MP.M.base)) { chosenMode = mode }
         send(CreationFlightCargo(kind: .picture(mode.sceneAsset), from: frames.rects[mode.rawValue]))
         run {
-            try await land { coverMode = mode }
+            try await land {
+                coverMode = mode
+                // Resim kitaba konunca sorulur: dokunuşun kendi hareketi beklemez.
+                isLastAnswer = !asksTopic(mode)
+            }
             if mode != .bedtime, let picked { moves[picked, default: 0] += 1 }
             let total = mode == .bedtime ? MP.M.CreationBeat.modeNight : MP.M.CreationBeat.mode
             try await Task.sleep(for: .seconds(total - MP.M.CreationBeat.stick))

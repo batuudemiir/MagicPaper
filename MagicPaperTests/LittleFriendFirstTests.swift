@@ -83,6 +83,38 @@ final class LittleFriendFirstTests: XCTestCase {
         }
     }
 
+    // MARK: - Konu yalnızca işe yaradığında (24 Aralık 2026, Batuhan)
+
+    /// Arkadaşın kendi kitapları olan türde konu sorulmaz: konu seçmek onları kapatırdı.
+    func testFriendsOwnBooksLeaveNoTopicQuestion() async {
+        let five = await source()
+        for friend in [kestane, bogurtlen, tarcin, yildiz, simit] {
+            for mode in five.pilotModes(forCompanionID: friend, age: 5) {
+                XCTAssertEqual(five.worldTopicChoices(mode: mode, companionID: friend, age: 5), [], "\(friend) \(mode)")
+            }
+        }
+        // Sürpriz ve Masal ailem'de konu kalır.
+        XCTAssertGreaterThan(five.worldTopicChoices(mode: .adventure, companionID: nil, age: 5).count, 1)
+    }
+
+    /// Tek konu seçim değildir; iki ve fazlası sorulur ve hepsi arkadaşla yazılabilir.
+    func testASingleTopicIsNotAsked() async {
+        let source = await source()
+        XCTAssertEqual(source.worldTopicChoices(mode: .learning, companionID: tarcin, age: 3), [])
+        XCTAssertEqual(source.worldTopicChoices(mode: .learning, companionID: tarcin, age: 8), [])
+        XCTAssertEqual(source.worldTopicChoices(mode: .learning, companionID: kestane, age: 8).count, 2)
+        for age in [3, 8, 10] {
+            for friend in [kestane, bogurtlen, tarcin, yildiz, simit] {
+                let topics = source.worldTopicChoices(mode: .adventure, companionID: friend, age: age)
+                XCTAssertEqual(topics.count, 2, "\(friend) \(age)")
+                for topic in topics {
+                    XCTAssertTrue(source.legacyWritableCompanionIDs(mode: .adventure, age: age, topicID: topic.id)
+                        .contains(friend), topic.id)
+                }
+            }
+        }
+    }
+
     // MARK: - Liste
 
     func testFixedCanonicalOrderNotLastChosen() {
