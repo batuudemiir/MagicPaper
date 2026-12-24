@@ -54,7 +54,7 @@ struct EndingGeometry: Equatable {
     init(size: CGSize, large: Bool, crowded: Bool = false) {
         self.size = size
         // Yazıya yer: en büyük yazı boyunda ve çok satırlı gecede tepe yükselir.
-        highTop = size.height * (large ? 0.46 : crowded ? 0.5 : 0.68)
+        highTop = size.height * (large || crowded ? 0.46 : 0.68)
         earnedTop = size.height * (large ? 0.34 : 0.45)
         unit = max(0.1, min(size.width / 282, size.height / 582, highTop / 396))
     }
@@ -385,7 +385,7 @@ struct EndingStage: View {
             // Ayracın ucu kitabın altından görünür: kalınan yer.
             EndingRibbon().fill(MP.C.World.candle)
                 .frame(width: 16 * unit, height: 44 * unit)
-                .standing(at: CGPoint(x: x + 16 * unit, y: top + 12 * unit))
+                .standing(at: CGPoint(x: x + 16 * unit, y: top + 17 * unit))
                 .opacity(k)
             book(width: 92, thickness: 1.2)
                 .scaleEffect(x: CGFloat(Motion.mix(0.35, 1, k)), y: CGFloat(Motion.mix(0.8, 1, k)), anchor: .bottom)
