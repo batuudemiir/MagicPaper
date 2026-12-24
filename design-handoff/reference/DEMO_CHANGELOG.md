@@ -1,3 +1,9 @@
+### 2026-12-24 · claude/project-thread-rff1yz · Konu yalnızca işe yaradığında sorulur
+
+- 5-6 yaşta beş arkadaştan biri seçilince konu sorulmaz: konu seçmek arkadaşın kendi kitaplarını kapatıyordu. Öbür durumlarda konu ancak en az iki seçenek varsa sorulur.
+- Etkin özel günler konu olmasa da üçüncü adımda karodur. Konu sorulmayacaksa üst çubuk türde dolar.
+- Dosyalar: `StoryChoiceSource`, `StoryCreationFlow`, `CreationWorldView`. Test: `LittleFriendFirstTests`.
+
 ### 2026-12-24 · claude/project-thread-0p1ish · Büyükler için, simülatörden sonra küçük düzeltmeler
 
 - Gündüz sayfalarında bulutun tepesi düz kesilmiyor, başlığın arkasına uzanıyor.
@@ -18,6 +24,11 @@
 ### 2026-12-24 · claude/project-thread-rff1yz · "Kim gelsin?" cümlesi büyük yazıda kesilmiyor
 
 - Arkadaşın cümlesi iki satırla sınırlıydı; artık en az iki satır, gerekirse uzar. Dosya: `CreationPanels`.
+
+### 2026-12-24 · claude/project-thread-ah7afe · Okuma vakti ayracı kitabın üstünde
+
+- "Okuma vakti doldu"da ayracın ucu kitabın altından yalnızca iki küçük üçgen olarak görünüyordu. Artık indiği yerde, kapalı kitabın üstünden çıkar.
+- Dosya: `EndingStage`.
 
 ### 2026-12-24 · claude/project-thread-ah7afe · Gece sonunda satır kesilmiyor, ayraç görünüyor
 

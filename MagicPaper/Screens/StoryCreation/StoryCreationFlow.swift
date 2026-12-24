@@ -567,6 +567,7 @@ struct StoryCreationFlow: View {
                 case .surprise: chooseFriend(nil)
                 }
             },
+            asksTopic: asksTopic(after:),
             onMode: { mode in
                 if familyFromFriendStep { chooseMode(mode) } else { apply(littlePath.chooseMode(mode)) }
             },
@@ -680,9 +681,7 @@ struct StoryCreationFlow: View {
             chosenCompanionID = littlePath.companionID
             chosenOccasion = nil
             refreshFamilyRelations()
-            worldOccasions = occasionChoices.filter {
-                source.canWrite(occasionID: $0.occasionID, mode: mode, companionID: chosenCompanionID, age: age)
-            }
+            worldOccasions = writableOccasions(mode: mode, companionID: chosenCompanionID)
             if littleTopics.isEmpty { begin() } else { phase = .littleTopic }
         }
     }
@@ -692,13 +691,23 @@ struct StoryCreationFlow: View {
     /// listesi geliyordu. Konular seçilen moddan şimdi alınır.
     private var littleTopics: [StoryTopicChoice] {
         guard phase == .little || phase == .littleTopic, let mode = chosenMode else { return [] }
-        var choices = source.topicChoices(forAge: age, mode: mode)
-        if let friendID = littlePath.companionID {
-            choices = choices.filter {
-                source.legacyWritableCompanionIDs(mode: mode, age: age, topicID: $0.id).contains(friendID)
-            }
-        }
-        return StoryCreationSteps.worldTopics(occasions: worldOccasions, topics: choices)
+        return StoryCreationSteps.worldTopics(
+            occasions: worldOccasions,
+            topics: source.worldTopicChoices(mode: mode, companionID: littlePath.companionID, age: age))
+    }
+
+    /// Bu türden sonra bir soru daha var mı: üst çubuk son soruda dolar.
+    private func asksTopic(after mode: StoryMode) -> Bool {
+        let friendID = familyFromFriendStep ? nil : littlePath.companionID
+        return !source.worldTopicChoices(mode: mode, companionID: friendID, age: age).isEmpty
+            || (!familyFromFriendStep && !writableOccasions(mode: mode, companionID: friendID).isEmpty)
+    }
+
+    /// Çocuğun etkin günlerinden bu tür ve arkadaşla gerçekten yazılabilenler.
+    private func writableOccasions(mode: StoryMode, companionID: String?) -> [SpecialDayKind] {
+        Self.occasionChoices(active: profile.map { SpecialDayStore().activeKinds(for: $0.id) } ?? [],
+                             writable: source.occasionChoices(forAge: age, mode: mode))
+            .filter { source.canWrite(occasionID: $0.occasionID, mode: mode, companionID: companionID, age: age) }
     }
 
     // MARK: - Choosing
@@ -742,7 +751,7 @@ struct StoryCreationFlow: View {
         if familyFromFriendStep {
             // Kişi "Kim gelsin?"te seçildi: arkadaş yeniden sorulmaz.
             refreshFamilyRelations()
-            if topicChoices.isEmpty { begin() } else { phase = .topic }
+            if source.worldTopicChoices(mode: mode, companionID: nil, age: age).isEmpty { begin() } else { phase = .topic }
             return
         }
         phase = topicChoices.isEmpty ? .companion : .topic
