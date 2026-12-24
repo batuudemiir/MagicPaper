@@ -513,11 +513,13 @@ public struct OfflineStoryComposer: Sendable {
         // bed and a standard one in a garden, and neither is a weaker version
         // of the other (`NarrativeArc`).
         func serving(_ templates: [CatalogTemplate]) -> [CatalogTemplate] {
-            templates.filter {
+            let fitting = templates.filter {
                 $0.realizesBeat == beat && !$0.variants.isEmpty
                     && $0.suits(band: blueprint.ageRange)
                     && $0.arc == blueprint.arc
             }
+            let own = fitting.filter { $0.onlyBlueprints.contains(blueprint.id) }
+            return own.isEmpty ? fitting.filter(\.onlyBlueprints.isEmpty) : own
         }
         // An episode prefers the lines written for episodes: the standalone
         // ones were written for a first meeting, and a book the child has

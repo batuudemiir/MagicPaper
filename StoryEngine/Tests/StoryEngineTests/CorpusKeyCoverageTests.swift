@@ -21,7 +21,7 @@ final class CorpusKeyCoverageTests: XCTestCase {
     private func corpusVariantKeys() throws -> [String: Set<String>] {
         let bundle = Bundle.module
         let urls = try XCTUnwrap(
-            bundle.urls(forResourcesWithExtension: "json", subdirectory: nil),
+            bundle.urls(forResourcesWithExtension: "json", subdirectory: nil)?.map { $0 as URL },
             "No resources found.")
         var byFile: [String: Set<String>] = [:]
         for url in urls where url.lastPathComponent.hasPrefix("beat_") {
