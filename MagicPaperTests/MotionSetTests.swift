@@ -66,6 +66,30 @@ final class MotionSetTests: XCTestCase {
         }
     }
 
+    /// El sallarken yalnız kol oynar: sınır patiyi içine alır, yanağı ve kulağı almaz.
+    func testWavingArmLeavesTheCheekAlone() throws {
+        let rig = RagiRig.of(.waving)
+        XCTAssertNil(rig.arm)
+        let limb = try XCTUnwrap(rig.limb)
+        let path = CGMutablePath()
+        path.addLines(between: limb.edge)
+        path.closeSubpath()
+        for paw in [CGPoint(x: 0.9, y: 0.4), CGPoint(x: 0.86, y: 0.4), CGPoint(x: 0.82, y: 0.5)] {
+            XCTAssertTrue(path.contains(paw), "\(paw)")
+        }
+        for face in [CGPoint(x: 0.84, y: 0.38), CGPoint(x: 0.87, y: 0.33), CGPoint(x: 0.78, y: 0.44), CGPoint(x: 0.72, y: 0.3)] {
+            XCTAssertFalse(path.contains(face), "\(face)")
+        }
+        XCTAssertLessThan(limb.root, limb.full)
+    }
+
+    func testCheerArmsKeepTheirOwnEdges() {
+        let rig = RagiRig.of(.cheer)
+        XCTAssertNotNil(rig.limb)
+        XCTAssertNotNil(rig.limbLeft)
+        XCTAssertGreaterThan(rig.limb?.band ?? 0, 0)
+    }
+
     // MARK: - Kâğıt
 
     func testPaperFollowsTheMode() {
