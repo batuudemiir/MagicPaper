@@ -54,6 +54,9 @@ final class AccessibilityAuditTests: XCTestCase {
             // Kapağın üstündeki ad kapak resminin parçası: boyu kapağın boyuna bağlı,
             // erişilebilirlikten gizli; okunacak ad kartın etiketinde (11 Aralık).
             if element?.identifier == "bookCover.title" { return true }
+            // Tepedeki sahnenin adları ve gün harfleri çizimin parçası; büyük yazıda aynı
+            // bilgi hemen altında tam boyda yazar (24 Aralık).
+            if element?.identifier == "roomScene.label" { return true }
             let frame = element?.frame ?? .zero
             if ["Ana sayfa", "Masallar", "Kitaplık", "Profil"].contains(element?.label ?? ""), frame.minY > 780 { return true }
             // Kaydırma kenarında, yüzen çubuğun altında kalan satır "kesik" ölçülür.

@@ -15,6 +15,10 @@ struct MPParentHeader: View {
     @EnvironmentObject private var app: MPAppState
 
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    /// Göğün üstündeki yazı rengi (`ParentWorldPage`); sakin sayfada yok.
+    @Environment(\.parentHeaderInk) private var ink
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.accessibilityVoiceOverEnabled) private var voiceOver
 
     let title: String
     var subtitle: String? = nil
@@ -67,19 +71,19 @@ struct MPParentHeader: View {
         VStack(alignment: .leading, spacing: MPSpacing.xxs) {
             Text(LocalizedStringKey(title))
                 .mpText(isRoot ? .page : .section)
-                .foregroundStyle(MPColor.textPrimary)
+                .foregroundStyle(ink ?? MPColor.textPrimary)
                 .accessibilityAddTraits(.isHeader)
             if let subtitle {
                 Text(LocalizedStringKey(subtitle))
                     .mpText(.footnote)
-                    .foregroundStyle(MPColor.textSecondary)
+                    .foregroundStyle(ink ?? MPColor.textSecondary)
                     .fixedSize(horizontal: false, vertical: true)
             }
         }
     }
 
     private var exitButton: some View {
-        Button { app.router.enterChildMode() } label: {
+        Button { app.router.leaveRoom(still: reduceMotion || voiceOver) } label: {
             Label {
                 Text("Çocuk modu")
             } icon: {
@@ -109,6 +113,7 @@ struct ParentSection<Content: View>: View {
             MPSectionHeader(title: title, subtitle: subtitle, area: .parent)
             MPGroupedList(area: .parent) { content }
         }
+        .roomRise()
     }
 }
 

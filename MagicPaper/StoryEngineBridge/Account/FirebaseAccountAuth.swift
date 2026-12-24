@@ -20,6 +20,9 @@ protocol AccountAuth: AnyObject {
     /// requires; for Apple it also revokes the app's Apple token (Apple's
     /// account-deletion rule).
     func reauthenticateForDeletion() async throws
+    /// Aynı hesaba yeniden giriş, hiçbir şeyi iptal etmeden: unutulan büyük
+    /// şifresini yalnızca hesabın sahibi yenileyebilsin.
+    func confirmOwner() async throws
     func deleteUser() async throws
     func signOut() throws
     /// The account's e-mail, only when the provider verified it (FAZ 18,
@@ -86,14 +89,18 @@ final class FirebaseAccountAuth: AccountAuth {
         }
     }
 
-    func reauthenticateForDeletion() async throws {
+    func reauthenticateForDeletion() async throws { try await reauthenticate(revokingApple: true) }
+
+    func confirmOwner() async throws { try await reauthenticate(revokingApple: false) }
+
+    private func reauthenticate(revokingApple: Bool) async throws {
         guard let user = Auth.auth().currentUser, let account = current else { throw AccountError.failed }
         do {
             switch account.provider {
             case .apple:
                 let result = try await runAppleFlow()
                 try await user.reauthenticate(with: result.credential)
-                if let code = result.authorizationCode {
+                if revokingApple, let code = result.authorizationCode {
                     try await Auth.auth().revokeToken(withAuthorizationCode: code)
                 }
             case .google:

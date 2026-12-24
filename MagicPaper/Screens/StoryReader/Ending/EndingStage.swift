@@ -385,7 +385,7 @@ struct EndingStage: View {
             // Ayracın ucu kitabın altından görünür: kalınan yer.
             EndingRibbon().fill(MP.C.World.candle)
                 .frame(width: 16 * unit, height: 44 * unit)
-                .standing(at: CGPoint(x: x + 16 * unit, y: top + 22 * unit))
+                .standing(at: CGPoint(x: x + 16 * unit, y: top + 12 * unit))
                 .opacity(k)
             book(width: 92, thickness: 1.2)
                 .scaleEffect(x: CGFloat(Motion.mix(0.35, 1, k)), y: CGFloat(Motion.mix(0.8, 1, k)), anchor: .bottom)

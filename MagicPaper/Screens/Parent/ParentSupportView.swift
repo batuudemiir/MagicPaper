@@ -1,14 +1,14 @@
 import SwiftUI
 import UIKit
 
-/// Destek penceresi (vizyon planı düzen 12): bize yaz, adresi kopyala, sık
+/// Destek (vizyon planı düzen 12; 23 Aralık 2026'da pencereden sayfaya): bize yaz, adresi kopyala, sık
 /// sorulanlar ve sürüm bilgisi. Mail kurulu değilse "Bize yaz" adresi kopyalar;
 /// hiçbir şey sessizce boşa düşmez. Ebeveyn alanı: Ragi yok.
-struct SupportSheet: View {
+struct ParentSupportView: View {
     static let email = "support@magicpaperkids.com"
 
     @EnvironmentObject private var app: MPAppState
-    let onClose: () -> Void
+    let onBack: () -> Void
 
     /// Yalnızca doğru olanlar (Faz 8 güven bloğu ile aynı dil).
     private let questions: [(String, String)] = [
@@ -17,39 +17,37 @@ struct SupportSheet: View {
         ("Yıldızlar satın alınır mı?",
          "Hayır. Yıldızlar yalnızca okuyarak kazanılır, parayla alınmaz ve kaybolmaz."),
         ("Hatırlatma ne zaman gelir?",
-         "Seçtiğiniz saatte, akşamları. Masal okunan akşam hatırlatma gelmez."),
-        ("Verilerimizi nasıl sileriz?",
+         "Seçtiğin saatte, akşamları. Masal okunan akşam hatırlatma gelmez."),
+        ("Verilerimizi nasıl silerim?",
          "Ayarlar'daki veri silme satırı çocuk profillerini, masalları ve kayıtları siler. Geri alınamaz.")
     ]
 
     var body: some View {
-        MPSheet(title: "Destek", onClose: onClose, area: .parent) {
-            VStack(alignment: .leading, spacing: MPSpacing.section) {
-                ParentSection(title: "Bize ulaşın") {
-                    ParentRowButton(systemImage: "message", tone: .lav, title: "Bize yaz",
-                                    subtitle: Self.email, action: write)
-                    MPRowDivider(area: .parent)
-                    ParentRowButton(systemImage: "doc.on.doc", tone: .sky, title: "Adresi kopyala",
-                                    action: copy)
-                }
-                ParentSection(title: "Sık sorulanlar") {
-                    ForEach(Array(questions.enumerated()), id: \.offset) { index, item in
-                        if index > 0 { MPRowDivider(area: .parent) }
-                        VStack(alignment: .leading, spacing: MPSpacing.xxs) {
-                            Text(item.0).mpText(.cardTitle).foregroundStyle(MPColor.textPrimary)
-                            Text(item.1).mpText(.footnote).foregroundStyle(MPColor.textSecondary)
-                                .fixedSize(horizontal: false, vertical: true)
-                        }
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                        .padding(MPSpacing.md)
-                        .accessibilityElement(children: .combine)
-                    }
-                }
-                Text(versionLine)
-                    .mpText(.footnote).foregroundStyle(MPColor.textSecondary)
-                    .frame(maxWidth: .infinity)
-                    .textSelection(.enabled)
+        ParentWorldPage("Destek", prop: .mailbox, sky: .bear, onBack: onBack) {
+            ParentSection(title: "Bize ulaş") {
+                ParentRowButton(systemImage: "message", tone: .lav, title: "Bize yaz",
+                                subtitle: Self.email, action: write)
+                MPRowDivider(area: .parent)
+                ParentRowButton(systemImage: "doc.on.doc", tone: .sky, title: "Adresi kopyala",
+                                action: copy)
             }
+            ParentSection(title: "Sık sorulanlar") {
+                ForEach(Array(questions.enumerated()), id: \.offset) { index, item in
+                    if index > 0 { MPRowDivider(area: .parent) }
+                    VStack(alignment: .leading, spacing: MPSpacing.xxs) {
+                        Text(item.0).mpText(.cardTitle).foregroundStyle(MPColor.textPrimary)
+                        Text(item.1).mpText(.footnote).foregroundStyle(MPColor.textSecondary)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding(MPSpacing.md)
+                    .accessibilityElement(children: .combine)
+                }
+            }
+            Text(versionLine)
+                .mpText(.footnote).foregroundStyle(MPColor.textSecondary)
+                .frame(maxWidth: .infinity)
+                .textSelection(.enabled)
         }
     }
 

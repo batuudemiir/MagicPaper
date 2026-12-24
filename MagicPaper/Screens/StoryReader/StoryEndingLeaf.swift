@@ -47,6 +47,8 @@ struct StoryEndingLeaf: View {
     @State private var levels: [MPStarLevel] = []
     @State private var tiles: [Earned] = []
     @State private var leaving = false
+    /// Okuyucu kapandı: bekleyen dönüş sahnesi artık oynamaz.
+    @State private var closed = false
     @State private var fadingToNight = false
     /// Kahramana dokununca kendi hareketini oynar.
     @State private var heroMove = 0
@@ -72,7 +74,7 @@ struct StoryEndingLeaf: View {
         .accessibilityElement(children: .contain)
         .accessibilityLabel("Masal bitti")
         .task(id: isCurrent) { await begin() }
-        .onDisappear { player.stop() }
+        .onDisappear { player.stop(); closed = true }
     }
 
     @ViewBuilder
@@ -188,10 +190,18 @@ struct StoryEndingLeaf: View {
             return
         }
         let turn = player.turn
-        // Ana sayfa okuyucunun altında şimdi kurulur: sahnenin saati ilk kareyi bekler,
-        // iş atlayışla uçuşun arasına düşmez.
-        app.router.tab = .home
+        // Dokunuş hemen görünür: yazılar çekilir. Ana sayfa ondan sonra, duran sahnenin
+        // altında kurulur; sahnenin saati ilk kareyi bekler, iş atlayışla uçuşun arasına düşmez.
         withAnimation(MP.M.easeOut) { leaving = true }
+        Task {
+            try? await Task.sleep(for: .seconds(MP.M.EndingHomeBeat.clear))
+            guard !closed else { return }
+            app.router.tab = .home
+            jumpIntoBook(turn: turn)
+        }
+    }
+
+    private func jumpIntoBook(turn: Double) {
         player.play(.home, rolls: false, base: turn, cues: [.init(at: MP.M.EndingHomeBeat.inside) { MPSound.play(.page) }]) {
             app.endingFlight = EndingFlight(cast: cast, turn: turn, large: typeSize.isAccessibilitySize)
             var still = Transaction()

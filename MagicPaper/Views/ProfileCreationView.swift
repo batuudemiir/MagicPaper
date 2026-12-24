@@ -43,16 +43,43 @@ struct ProfileCreationView: View {
     private var title: String { mode == .first ? "Çocuk profili" : "Yeni profil" }
 
     var body: some View {
-        VStack(spacing: 0) {
-            if editing != nil {
-                MPParentHeader(title: "Profili düzenle", onBack: { dismiss() })
-                    .padding(.horizontal, MPSpacing.screenH)
-                    .padding(.top, MPSpacing.lg)
-            } else {
-                MPTopBar(title: title, subtitle: stepCount > 1 ? "\(step) / \(stepCount)" : nil,
-                         onBack: backAction) { EmptyView() }
-                    .padding(.horizontal, MPSpacing.screenH)
+        Group {
+            if editing != nil { editPage } else { creation }
+        }
+        .onAppear {
+            interestChoices = StoryChoiceSources.current.interestChoices()
+            if let editing, !seeded {
+                seeded = true
+                name = editing.name
+                colorIndex = editing.mpColorIndex
+                ageRange = editing.mpAgeRange
             }
+        }
+    }
+
+    /// Ebeveyn odasında düzenleme: çocuğun evi tepede, rengi seçilince boyanır.
+    private var editPage: some View {
+        ParentWorldPage(MPParentHeader(title: "Profili düzenle", onBack: { dismiss() }), sky: .lilac) { stage in
+            ChildHouseScene(name: trimmedName, wall: palette[colorIndex],
+                            avatarID: editing.flatMap { HeroLookStore().look(for: $0.id)?.avatar },
+                            stage: stage, trigger: colorIndex)
+        } content: {
+            profileStep
+        }
+        .safeAreaInset(edge: .bottom, spacing: 0) {
+            MPButton(title: "Kaydet", fullWidth: true, action: save)
+                .disabled(trimmedName.isEmpty)
+                .padding(.horizontal, MPSpacing.xxxl)
+                .padding(.vertical, MPSpacing.md)
+                .background(MP.C.Room.paper)
+        }
+    }
+
+    private var creation: some View {
+        VStack(spacing: 0) {
+            MPTopBar(title: title, subtitle: stepCount > 1 ? "\(step) / \(stepCount)" : nil,
+                     onBack: backAction) { EmptyView() }
+                .padding(.horizontal, MPSpacing.screenH)
 
             ScrollView(showsIndicators: false) {
                 Group {
@@ -69,10 +96,8 @@ struct ProfileCreationView: View {
                         .foregroundStyle(MPColor.textSecondary)
                         .accessibilityAddTraits(.updatesFrequently)
                 }
-                MPButton(title: editing == nil ? "Devam et" : "Kaydet", fullWidth: true) {
-                    if editing != nil {
-                        save()
-                    } else if step == 1 && hasInterestStep {
+                MPButton(title: "Devam et", fullWidth: true) {
+                    if step == 1 && hasInterestStep {
                         withAnimation(MP.M.gated(MP.M.base)) { step = 2 }
                     } else {
                         create()
@@ -83,16 +108,7 @@ struct ProfileCreationView: View {
             .padding(.horizontal, MPSpacing.xxxl)
             .padding(.vertical, MPSpacing.md)
         }
-        .background((editing == nil ? MPColor.backgroundKid : MPColor.backgroundParent).ignoresSafeArea())
-        .onAppear {
-            interestChoices = StoryChoiceSources.current.interestChoices()
-            if let editing, !seeded {
-                seeded = true
-                name = editing.name
-                colorIndex = editing.mpColorIndex
-                ageRange = editing.mpAgeRange
-            }
-        }
+        .background(MPColor.backgroundKid.ignoresSafeArea())
     }
 
     private var backAction: (() -> Void)? {
@@ -104,8 +120,10 @@ struct ProfileCreationView: View {
 
     private var profileStep: some View {
         VStack(alignment: .leading, spacing: MPSpacing.xxl) {
-            avatar
-                .frame(maxWidth: .infinity)
+            if editing == nil {
+                avatar
+                    .frame(maxWidth: .infinity)
+            }
 
             MPTextField(label: "Çocuğunun adı ne?", placeholder: "Örn. Elif",
                         text: $name,
@@ -173,20 +191,8 @@ struct ProfileCreationView: View {
                 .fill(color.opacity(0.18))
                 .frame(width: 150, height: 134)
                 .rotationEffect(.degrees(-18))
-            // Düzenlerken çocuğun seçtiği profil resmi (arkadaş yüzü) görünür;
-            // yoksa adın baş harfi. Eskiden çocuk tarafında Tarçın, burada "İ"
-            // vardı: aynı çocuğun iki resmi (9 Aralık incelemesi).
-            if let editing, ProfileAvatar.named(HeroLookStore().look(for: editing.id)?.avatar) != nil {
-                ProfilePhoto(avatarID: HeroLookStore().look(for: editing.id)?.avatar, size: 96)
-                    .accessibilityHidden(true)
-            } else if editing == nil {
-                PaintedAvatar(name: trimmedName, color: color, size: 76).accessibilityHidden(true)
-                    .mpShadow(.card)
-            } else {
-                // Ebeveyn düzenlemesi sakin kalır.
-                MPAvatar(name: trimmedName, color: color, size: 76).accessibilityHidden(true)
-                    .mpShadow(.card)
-            }
+            PaintedAvatar(name: trimmedName, color: color, size: 76).accessibilityHidden(true)
+                .mpShadow(.card)
         }
         .accessibilityHidden(true)
         .animation(MP.M.gated(MP.M.easeOut), value: colorIndex)

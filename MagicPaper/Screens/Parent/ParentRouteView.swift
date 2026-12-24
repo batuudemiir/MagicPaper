@@ -30,6 +30,10 @@ struct ParentRouteView: View {
             ParentSafetyView(onBack: close)
         case .settings:
             SettingsView(onBack: close)
+        case .reading:
+            ParentReadingView(onBack: close)
+        case .support:
+            ParentSupportView(onBack: close)
         case .account:
             SettingsView(onBack: close, accountOnly: true)
         case .profileEdit(let id):

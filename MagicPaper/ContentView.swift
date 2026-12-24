@@ -149,6 +149,7 @@ struct ContentView: View {
             .onChange(of: scenePhase) { _, phase in
                 if phase == .background {
                     app.router.enterChildMode()
+                    app.router.doorClosed()
                     RemoteContentService.scheduleBackgroundRefresh()
                     MPSurfaceSync.refresh()
                 }
@@ -234,8 +235,11 @@ struct ContentView: View {
                 PaywallView().environmentObject(app)
             }
             .fullScreenCover(isPresented: $app.router.showGate, onDismiss: { app.router.gateDismissed() }) {
-                ParentalGateView(kind: app.router.gateIsRoomEntry ? .hold : .quiz,
-                                 onSuccess: { app.router.gateSucceeded() }, onCancel: { app.router.showGate = false })
+                ParentalGateView(entersRoom: app.router.gateIsRoomEntry,
+                                 card: app.router.gateFromCard ? app.router.doorCardFrame : nil,
+                                 onSuccess: passGate, onCancel: cancelGate)
+                    // Karttan büyüyen kapının arkasında Profil görünür.
+                    .presentationBackground(app.router.gateFromCard ? Color.clear : MP.C.Room.night)
             }
             .onChange(of: app.showStoryCreation) { _, isOpen in
                 if isOpen {
@@ -293,8 +297,15 @@ struct ContentView: View {
                 parentRoot
                     .accessibilityElement(children: .contain)
                     .accessibilityAddTraits(.isModal)
+                    .overlay { if app.router.enteredThroughLight { ParentLightCurtain() } }
                     .transition(reduceMotion ? .opacity : .move(edge: .bottom))
                     .zIndex(1)
+            }
+
+            if app.router.closingDoor {
+                ParentDoorClosing(card: app.router.tab == .corner ? app.router.doorCardFrame : .zero,
+                                  onCovered: leaveBehindLight, onDone: { app.router.doorClosed() })
+                    .zIndex(4)
             }
 
             // Profil avatarı: alt çubuğun da üstünde, zıplayarak açılır (23 Kasım 2026).
@@ -393,6 +404,28 @@ struct ContentView: View {
             try? await Task.sleep(for: .seconds(0.5))
             isLeaping = false
         }
+    }
+
+    /// Kapı geçildi. Ekran ışıkla doluyken oda kayarak değil, yerinde açılır.
+    private func passGate() {
+        guard app.router.gateIsRoomEntry, !reduceMotion else { return app.router.gateSucceeded() }
+        var still = Transaction()
+        still.disablesAnimations = true
+        withTransaction(still) { app.router.gateSucceeded(throughLight: true) }
+    }
+
+    /// Karttan açılan kapı karta kendisi küçüldü; ekran ayrıca kaymaz.
+    private func cancelGate() {
+        var still = Transaction()
+        still.disablesAnimations = app.router.gateFromCard
+        withTransaction(still) { app.router.showGate = false }
+    }
+
+    /// Kapanan kapının ışığı ekranı kapladı: oda arkasında, kaymadan kapanır.
+    private func leaveBehindLight() {
+        var still = Transaction()
+        still.disablesAnimations = true
+        withTransaction(still) { app.router.enterChildMode() }
     }
 
     /// Seçili sekmeye yeniden dokunmak sayfayı başa alır.

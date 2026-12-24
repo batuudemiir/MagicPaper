@@ -14,82 +14,77 @@ struct ProfileHubView: View {
     @State private var pendingDeletionStoryCount: Int?
 
     var body: some View {
-        ScrollView(showsIndicators: false) {
-            VStack(alignment: .leading, spacing: MPSpacing.section) {
-                MPParentHeader(title: profile.name, subtitle: "\(profile.mpAgeRange.shortLabel) yaş",
-                               onBack: { app.router.parentRoute = nil })
-
-                ParentSection(title: "Profil") {
-                    ParentRowButton(systemImage: "pencil", title: "Ad, renk ve yaş") {
-                        app.router.openProfileEdit(profile.id)
-                    }
-                    if IllustratedBookAccess.isEnabled() {
-                        MPRowDivider(area: .parent)
-                        ParentRowButton(systemImage: "sparkles", tone: .sky, title: "Kahraman",
-                                        subtitle: "Görselli masallarda görünecek kahraman") {
-                            app.router.parentRoute = .bookCharacter(profile.id)
-                        }
-                    }
+        ParentWorldPage(MPParentHeader(title: liveProfile.name, subtitle: "\(liveProfile.mpAgeRange.shortLabel) yaş",
+                                       onBack: { app.router.parentRoute = nil }), sky: .lilac) { stage in
+            ChildHouseScene(name: liveProfile.name, wall: liveProfile.mpColor,
+                            avatarID: HeroLookStore().look(for: profile.id)?.avatar, stage: stage)
+        } content: {
+            ParentSection(title: "Profil") {
+                ParentRowButton(systemImage: "pencil", title: "Ad, renk ve yaş") {
+                    app.router.openProfileEdit(profile.id)
+                }
+                if IllustratedBookAccess.isEnabled() {
                     MPRowDivider(area: .parent)
-                    // Arayüz kademesi (`KidLevel`): yaştan türer, ebeveyn değiştirir.
-                    ParentToggleRow(systemImage: "book", tone: .sky, title: "Kendi okuyor",
-                                    subtitle: "Açıkken ekranlar yazıyla, kapalıyken resimle seçilir.",
-                                    isOn: Binding(
-                                        get: { liveProfile.effectiveReadsAlone },
-                                        set: { profileManager.setReadsAlone($0, for: profile.id) }))
-                    MPRowDivider(area: .parent)
-                    ParentRowButton(systemImage: FamilyCharacterCopy.profileRowSymbol, tone: .pink,
-                                    title: FamilyCharacterCopy.profileRowTitle,
-                                    subtitle: FamilyCharacterCopy.profileRowDescription) {
-                        app.router.parentRoute = .familyCharacters(profile.id)
-                    }
-                    MPRowDivider(area: .parent)
-                    ParentRowButton(systemImage: "calendar", tone: .peach, title: SpecialDayCopy.rowTitle,
-                                    subtitle: SpecialDayCopy.rowSubtitle) {
-                        app.router.parentRoute = .specialDays(profile.id)
-                    }
-                    if ChildInterests.isShown(StoryChoiceSources.current.interestChoices()) {
-                        MPRowDivider(area: .parent)
-                        ParentRowButton(systemImage: InterestCopy.rowSymbol, tone: .green,
-                                        title: InterestCopy.sectionTitle) {
-                            app.router.sheet = .interests(profile.id)
-                        }
+                    ParentRowButton(systemImage: "sparkles", tone: .sky, title: "Kahraman",
+                                    subtitle: "Görselli masallarda görünecek kahraman") {
+                        app.router.parentRoute = .bookCharacter(profile.id)
                     }
                 }
-
-                ParentSection(title: "Masallar") {
-                    ParentRowButton(systemImage: "bookmark", tone: .sky, title: "Bu çocuğun masalları") {
-                        profileManager.switchProfile(to: profile)
-                        app.router.enterChildMode()
-                        app.router.tab = .library
-                    }
-                    MPRowDivider(area: .parent)
-                    ParentRowButton(systemImage: "book.closed", tone: .lav, title: "Kitap yap",
-                                    subtitle: "Masallardan basılabilir bir PDF") {
-                        app.unlock(.pdfBook) {
-                            profileManager.switchProfile(to: profile)
-                            app.router.parentRoute = .bookExport
-                        }
-                    }
+                MPRowDivider(area: .parent)
+                // Arayüz kademesi (`KidLevel`): yaştan türer, ebeveyn değiştirir.
+                ParentToggleRow(systemImage: "book", tone: .sky, title: "Kendi okuyor",
+                                subtitle: "Açıkken ekranlar yazıyla, kapalıyken resimle seçilir.",
+                                isOn: Binding(
+                                    get: { liveProfile.effectiveReadsAlone },
+                                    set: { profileManager.setReadsAlone($0, for: profile.id) }))
+                MPRowDivider(area: .parent)
+                ParentRowButton(systemImage: FamilyCharacterCopy.profileRowSymbol, tone: .pink,
+                                title: FamilyCharacterCopy.profileRowTitle,
+                                subtitle: FamilyCharacterCopy.profileRowDescription) {
+                    app.router.parentRoute = .familyCharacters(profile.id)
                 }
-
-                collectionSection
-                badgesSection
-
-                if profileManager.profiles.count > 1 {
-                    MPGroupedList(area: .parent) {
-                        // Silme masalları da götürür ve geri alınamaz: satır sorar, onay siler.
-                        ParentRowButton(systemImage: "trash", title: "Profili sil", isDestructive: true) {
-                            pendingDeletionStoryCount = profileManager.storiesDeleted(with: profile).count
-                        }
+                MPRowDivider(area: .parent)
+                ParentRowButton(systemImage: "calendar", tone: .peach, title: SpecialDayCopy.rowTitle,
+                                subtitle: SpecialDayCopy.rowSubtitle) {
+                    app.router.parentRoute = .specialDays(profile.id)
+                }
+                if ChildInterests.isShown(StoryChoiceSources.current.interestChoices()) {
+                    MPRowDivider(area: .parent)
+                    ParentRowButton(systemImage: InterestCopy.rowSymbol, tone: .green,
+                                    title: InterestCopy.sectionTitle) {
+                        app.router.sheet = .interests(profile.id)
                     }
                 }
             }
-            .padding(.horizontal, MPSpacing.screenH)
-            .padding(.top, MPSpacing.lg)
-            .padding(.bottom, MPSpacing.xxxl)
+
+            ParentSection(title: "Masallar") {
+                ParentRowButton(systemImage: "bookmark", tone: .sky, title: "Bu çocuğun masalları") {
+                    profileManager.switchProfile(to: profile)
+                    app.router.enterChildMode()
+                    app.router.tab = .library
+                }
+                MPRowDivider(area: .parent)
+                ParentRowButton(systemImage: "book.closed", tone: .lav, title: "Kitap yap",
+                                subtitle: "Masallardan basılabilir bir PDF") {
+                    app.unlock(.pdfBook) {
+                        profileManager.switchProfile(to: profile)
+                        app.router.parentRoute = .bookExport
+                    }
+                }
+            }
+
+            collectionSection
+            badgesSection
+
+            if profileManager.profiles.count > 1 {
+                MPGroupedList(area: .parent) {
+                    // Silme masalları da götürür ve geri alınamaz: satır sorar, onay siler.
+                    ParentRowButton(systemImage: "trash", title: "Profili sil", isDestructive: true) {
+                        pendingDeletionStoryCount = profileManager.storiesDeleted(with: profile).count
+                    }
+                }
+            }
         }
-        .background(MPColor.backgroundParent.ignoresSafeArea())
         .confirmationDialog(
             "Profili sil",
             isPresented: Binding(

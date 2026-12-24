@@ -9,7 +9,7 @@ import SwiftUI
 ///   Ekranın tek Ragi'si Okuma yolculuğum kartında (24 Kasım 2026).
 /// - Göğün altında ana sayfadaki üç bilgi kartı: yıldız, masal, rozet.
 /// - "Büyükler için" ilk ekranda, menü satırı dilinde (14 Kasım 2026 kararı:
-///   ebeveynin tek girişi; basılı tutmayla açılır).
+///   ebeveynin tek girişi; 23 Aralık 2026: tepenin kapısı, `ParentDoorCard`).
 /// - Rozetlerim açık vitrin (Duolingo'nun başarılar sayfası gibi): iki sıra
 ///   büyük arma, ad ve durum; "Tümü" Rozetlerim'e gider. Sayı baskısı,
 ///   ilerleme çubuğu ya da "az kaldı" yok (ilke 7).
@@ -36,6 +36,7 @@ struct KidCornerView: View {
     @State private var scrolled = false
     @ObservedObject private var streak = MPStreak.shared
     @Environment(\.dynamicTypeSize) private var typeSize
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     private var profile: UserProfile? { profileManager.currentProfile }
 
@@ -273,15 +274,15 @@ struct KidCornerView: View {
 
     // MARK: - Büyükler için
 
-    /// Ebeveyn odasının tek girişi (14 Kasım 2026): ilk ekranda, tam satır.
-    /// Giriş basılı tutmayla açılır (`ParentalGateView.Kind.hold`).
+    /// Ebeveyn odasının tek girişi (14 Kasım 2026): ilk ekranda, tepenin kapısı.
     private var grownUpsEntry: some View {
-        // Lucide kalkan (24 Kasım 2026): "lock.shield" eşlemesizdi, karo boş çiziliyordu.
-        HomeListRow(systemImage: "shield", tone: .sky, title: "Büyükler için",
-                    subtitle: "Ayarlar, abonelik ve okuma özeti",
-                    hint: "Bir büyüğün basılı tutmasıyla açılır") {
+        ParentDoorCard(onFrame: { app.router.doorCardFrame = $0 }) {
             MPHaptics.tap()
-            app.router.requestParentMode()
+            guard !reduceMotion, app.router.doorCardFrame != .zero else { return app.router.requestParentMode() }
+            // Kapı karttan kendisi büyür; sistemin kayması olmaz.
+            var still = Transaction()
+            still.disablesAnimations = true
+            withTransaction(still) { app.router.requestParentMode(fromCard: true) }
         }
     }
 

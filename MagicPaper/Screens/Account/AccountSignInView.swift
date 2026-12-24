@@ -136,7 +136,7 @@ struct AccountSignInView: View {
                 await signIn(provider)
             }
         }) { provider in
-            ParentalGateView(onSuccess: {
+            ParentalGateView(kind: .quiz, onSuccess: {
                 approvedProvider = provider
                 gateFor = nil
             }, onCancel: {

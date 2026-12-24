@@ -1000,7 +1000,7 @@ _15 Kasım 2026: masal onayı kalktı, Büyükler için Profil üstünde, oda te
 
 Batuhan (14 Kasım 2026) ebeveyn tarafının çocuğu beklettiğini ve ebeveyn alanının zor bulunduğunu söyledi. Plan onaylandı, main+origin 6f90dc1:
 - Masal onayı tamamen kalktı. Ayar anahtarı açılışta silinir.
-- Odaya giriş: 2 sn basılı tutma (`ParentalGateView(kind: .hold)`). Çarpma sorusu yalnızca dışarı çıkan ya da geri alınamayan işlerde ve Masal ailem ekle/düzenle'de.
+- Odaya giriş: 2 sn basılı tutma (`ParentalGateView(kind: .hold)`). (23 Aralık 2026'da kalktı: Face ID ya da dört rakamlı büyük şifresi.) Çarpma sorusu yalnızca dışarı çıkan ya da geri alınamayan işlerde ve Masal ailem ekle/düzenle'de.
 - Kahraman ve kitap karakteri kapısız.
 - Oda tek sayfa; Güvenlik ve Ayarlar itilen alt sayfa.
 

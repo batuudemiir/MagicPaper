@@ -327,6 +327,8 @@ final class FakeAccountAuth: AccountAuth {
         return account
     }
 
+    func confirmOwner() async throws {}
+
     func reauthenticateForDeletion() async throws {
         if let reauthenticationError { throw reauthenticationError }
         calls.append("reauthenticate")

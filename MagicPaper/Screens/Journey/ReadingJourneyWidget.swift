@@ -72,6 +72,8 @@ struct ReadingJourneyWidget: View {
                 .frame(maxWidth: .infinity)
             }
         }
+        // Yedi gün yan yana sığsın; haftanın özeti üstte tam boyda yazar.
+        .dynamicTypeSize(...DynamicTypeSize.xxLarge)
         .padding(.vertical, MPSpacing.xs)
         .background(MP.C.surfaceSunken, in: RoundedRectangle(cornerRadius: MPRadius.card, style: .continuous))
     }

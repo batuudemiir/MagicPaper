@@ -150,6 +150,24 @@ enum MP {
         static let kagit400 = Color(hex: 0xDFCBB6)
         static let kagit500 = Color(hex: 0xC3AB93)
 
+        // Tepenin içindeki oda (karar: 23 Aralık 2026, Batuhan: "Büyükler için"):
+        // kapı, kilit, fener, haftanın evleri ve akşam göğü. Yalnızca `C.Room` okur.
+        static let geceDerin     = Color(hex: 0x2A1741)
+        static let kapiCerceve   = Color(hex: 0xC79A4B)
+        static let kapiCerceveKoyu = Color(hex: 0x8A6330)
+        static let kapiTahta     = Color(hex: 0xE0703F)
+        static let kapiTahtaKoyu = Color(hex: 0xC25A2D)
+        static let kapiArka      = Color(hex: 0xA94D27)
+        static let kilitGovde    = Color(hex: 0xF3EEFB)
+        static let isikSicak     = Color(hex: 0xFFE6A3)
+        static let odaZemin      = Color(hex: 0xF6CF7C)
+        static let gunBatimi     = Color(hex: 0xF5A86C)
+        static let alacaMor      = Color(hex: 0xA2508F)
+        static let agacGece      = Color(hex: 0x7A57C9)
+        static let evBal         = Color(hex: 0xF2B45E)
+        static let evMavi        = Color(hex: 0x7FB0EA)
+        static let evMor         = Color(hex: 0x9B7BE0)
+
         // Sepya — yalnızca okuma temasının kağıdı ve mürekkebi.
         // Kağıt ailesinden ayrı durur: `kagit` arayüzün zeminidir, `sepya`
         // kitabın kendi kağıdıdır ve arayüzde kullanılmaz.
@@ -380,6 +398,55 @@ enum MP {
             static let cloud       = Palette.kagit0.opacity(0.36)
             static let shine       = Palette.kagit0.opacity(0.25)
             static let ground      = Palette.murekkep900.opacity(0.14)
+        }
+
+        /// Ebeveyn odası (`Screens/Parent/World`; karar: 23 Aralık 2026, Batuhan).
+        /// Yazı gündüz göğünde mürekkep, gece göğünde beyaz; içerik kâğıt tepede.
+        enum Room {
+            static let paper = Palette.kagit50
+            static let night = Palette.mor900
+            static let hillNight = Palette.mor500
+            /// Kartın ve tuşun kalın alt kenarı: kâğıtta lila, gecede koyu mor.
+            static let edge = Palette.tasLila
+            static let edgeNight = Palette.geceDerin
+            static let light = Palette.isikSicak
+            static let lightSoft = Palette.isikSicak.opacity(0.2)
+
+            static let frame = Palette.kapiCerceve
+            static let frameDark = Palette.kapiCerceveKoyu
+            static let door = Palette.kapiTahta
+            static let doorLine = Palette.kapiTahtaKoyu
+            static let doorBack = Palette.kapiArka
+            static let knob = Palette.hardal300
+            static let floor = Palette.odaZemin
+            static let shelf = Palette.govde
+            static let books = [Palette.mantarTuruncu, Palette.mor500, Palette.yaprak300, Palette.mantarPembe]
+            static let chair = [Palette.mor600, Palette.agacGece, Palette.morLavanta]
+            static let lock = Palette.kilitGovde
+            static let shackle = Palette.tasLila
+            static let open = Palette.yaprak300
+            static let stone = Palette.morLavanta
+            static let string = Palette.morLavanta
+            static let lanternOff = Palette.tepeGece
+            static let flame = Palette.mantarTuruncu
+
+            static let treesNight = [Palette.agacGece, Palette.morLavanta]
+            static let trunkNight = Palette.mor600
+            static let houses = [Palette.mantarPembe, Palette.yaprak300, Palette.evBal, Palette.evMavi,
+                                 Palette.mantarTuruncu, Palette.evMor, Palette.filizYaprak]
+            static let roofs = [Palette.kapiTahta, Palette.mor500, Palette.yesim400, Palette.mercan500]
+            static let window = Palette.isikSicak
+            static let windowOff = Palette.murekkep900.opacity(0.33)
+            static let wood = Palette.govde
+            static let metal = Palette.tasLilaKoyu
+            static let white = Palette.kagit0
+            static let ink = Palette.murekkep900
+            static let accent = Palette.mor500
+
+            /// Uyku saati göğü: gün batımı, alaca, gece.
+            static let sunset = Palette.gunBatimi
+            static let dusk = Palette.alacaMor
+            static let lateNight = Palette.geceDerin
         }
 
         /// Masal ailem kuklaları (karar: 23 Aralık 2026, Batuhan): her görünümün

@@ -15,45 +15,37 @@ struct SpecialDaysView: View {
     @State private var pendingRemoval: SpecialDayKind?
 
     var body: some View {
-        ScrollView(showsIndicators: false) {
-            VStack(alignment: .leading, spacing: MPSpacing.section) {
-                MPParentHeader(title: SpecialDayCopy.title, subtitle: profile.name,
-                               onBack: { app.router.parentRoute = nil })
+        ParentWorldPage(SpecialDayCopy.title, subtitle: profile.name, prop: .cake, sky: .hedgehog,
+                        onBack: { app.router.parentRoute = nil }) {
+            Text(SpecialDayCopy.intro(profile.name))
+                .mpText(.supporting).foregroundStyle(MPColor.textSecondary)
+                .fixedSize(horizontal: false, vertical: true)
 
-                Text(SpecialDayCopy.intro(profile.name))
-                    .mpText(.supporting).foregroundStyle(MPColor.textSecondary)
-                    .fixedSize(horizontal: false, vertical: true)
-
-                if days.isEmpty {
-                    MPGroupedList(area: .parent) {
-                        MPListRow(systemImage: "calendar", tone: .peach, title: SpecialDayCopy.emptyTitle,
-                                  subtitle: SpecialDayCopy.emptySubtitle) { EmptyView() }
-                    }
+            if days.isEmpty {
+                MPGroupedList(area: .parent) {
+                    MPListRow(systemImage: "calendar", tone: .peach, title: SpecialDayCopy.emptyTitle,
+                              subtitle: SpecialDayCopy.emptySubtitle) { EmptyView() }
                 }
+            }
 
-                ForEach(days) { day in
-                    ParentSection(title: day.kind.title) { rows(for: day) }
-                }
+            ForEach(days) { day in
+                ParentSection(title: day.kind.title) { rows(for: day) }
+            }
 
-                let missing = SpecialDayKind.allCases.filter { kind in !days.contains { $0.kind == kind } }
-                if !missing.isEmpty {
-                    ParentSection(title: SpecialDayCopy.addSection) {
-                        ForEach(Array(missing.enumerated()), id: \.element) { index, kind in
-                            if index > 0 { MPRowDivider(area: .parent) }
-                            ParentRowButton(systemImage: kind.symbol, tone: .peach, title: kind.title,
-                                            subtitle: SpecialDayCopy.addSubtitle) {
-                                save(SpecialDay(kind: kind))
-                            }
-                            .accessibilityLabel(SpecialDayCopy.addAccessibility(kind))
+            let missing = SpecialDayKind.allCases.filter { kind in !days.contains { $0.kind == kind } }
+            if !missing.isEmpty {
+                ParentSection(title: SpecialDayCopy.addSection) {
+                    ForEach(Array(missing.enumerated()), id: \.element) { index, kind in
+                        if index > 0 { MPRowDivider(area: .parent) }
+                        ParentRowButton(systemImage: kind.symbol, tone: .peach, title: kind.title,
+                                        subtitle: SpecialDayCopy.addSubtitle) {
+                            save(SpecialDay(kind: kind))
                         }
+                        .accessibilityLabel(SpecialDayCopy.addAccessibility(kind))
                     }
                 }
             }
-            .padding(.horizontal, MPSpacing.screenH)
-            .padding(.top, MPSpacing.lg)
-            .padding(.bottom, MPSpacing.xxxl)
         }
-        .background(MPColor.backgroundParent.ignoresSafeArea())
         .onAppear(perform: reload)
         .confirmationDialog(
             SpecialDayCopy.removeTitle,

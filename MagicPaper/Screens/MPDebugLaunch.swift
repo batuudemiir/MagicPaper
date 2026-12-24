@@ -10,6 +10,11 @@ import Foundation
 /// - `mpStartTab`: `home`, `gunluk`, `library` ya da `corner`.
 /// - `mpParentTab`: `overview`, `safety` ya da `settings`.
 /// - `mpParentRoute`: ebeveyn alt sayfası, ör. `bookExport`, `familyMembers` (FAZ 18).
+/// - `mpParentCode`: büyük şifresi bu dört rakam sayılır, Anahtar Zinciri'ne yazılmaz
+///   (UI testleri, 23 Aralık).
+/// - `mpForgetFirstStory`: kayıtlı "ilk masal okundu" bilgisi açılışta silinir (UI testleri).
+///   `-mp_firstStoryDone NO` yazılmaz: başlatma argümanı uygulamanın sonradan yazdığı
+///   değeri de örter, ilk masaldan sonra girişe geçilmez.
 /// - `mpDesignSystemCatalog`: canlı bileşen kataloğunu açar; `mpDemo` gerekmez.
 /// - `mpDemoLibrary`: kitaplığa örnek masallar ve açılmış klasikler (yalnızca
 ///   kitaplık boşsa; kitaplık ekran görüntüleri için, 20 Ekim).
@@ -42,6 +47,7 @@ enum MPDebugLaunch {
     static var startsInParent: Bool { defaults.bool(forKey: "mpStartParent") }
     static var startTab: MPTab? { defaults.string(forKey: "mpStartTab").flatMap(MPTab.init(rawValue:)) }
     static var parentTab: MPParentTab? { defaults.string(forKey: "mpParentTab").flatMap(MPParentTab.init(rawValue:)) }
+    static var parentCode: String? { defaults.string(forKey: "mpParentCode") }
     static var demoLibrary: Bool { defaults.bool(forKey: "mpDemoLibrary") }
     static var opensPaywall: Bool { defaults.bool(forKey: "mpOpenPaywall") }
     /// `mpOpenAvatarPicker`: Profil'de "Profilini düzenle" açık (CI ekran görüntüleri, 23 Kasım).
@@ -55,6 +61,12 @@ enum MPDebugLaunch {
     /// Ragi'nin hareket ve ses vitrini (`RagiStudioView`); önizleme videosu buradan kaydedilir.
     static var ragiStudio: Bool { defaults.bool(forKey: "mpRagiStudio") }
     static var parentRoute: MPParentRoute? { defaults.string(forKey: "mpParentRoute").flatMap(MPParentRoute.init(debugName:)) }
+
+    /// Kapı ilk kez okunmadan, uygulama açılırken çağrılır.
+    static func forgetFirstStoryIfAsked() {
+        guard defaults.bool(forKey: "mpForgetFirstStory") else { return }
+        defaults.removeObject(forKey: MPWelcome.firstStoryDoneKey)
+    }
 
     @MainActor
     static func applyBeforeGate() {

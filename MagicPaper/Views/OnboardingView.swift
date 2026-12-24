@@ -217,6 +217,7 @@ struct OnboardingView: View {
                     .transition(.opacity)
                 logo(size: size)
                 actors(size: size, geometry: geometry, top: top)
+                if step == .name, nameFocused { emptySpace(size: size) }
                 ForEach(shownSteps) { shown in
                     panel(shown, size: size, geometry: geometry)
                         .frame(width: size.width, height: size.height, alignment: .top)
@@ -323,6 +324,8 @@ struct OnboardingView: View {
         .padding(.bottom, max(insets.bottom, MP.S.x3) + MP.S.x1)
         .offset(y: greeted || compact ? 0 : 280)
         .opacity(greeted || compact ? 1 : 0)
+        // Ragi selam vermeden düğme ekranın altında bekler; ekran okuyucu da görmesin.
+        .accessibilityHidden(!(greeted || compact))
     }
 
     // MARK: Yazı ve yıldız
@@ -475,19 +478,9 @@ struct OnboardingView: View {
         case .greeting:
             Color.clear.allowsHitTesting(false)
         case .name:
-            let fieldTop = size.height * 0.45
-            ZStack(alignment: .top) {
-                // Klavye açıkken boşluğa dokunmak onu kapatır; alanın kendisi boşluk değildir.
-                if nameFocused {
-                    Color.clear
-                        .contentShape(AroundField(top: fieldTop, height: MPSize.inputHeight), eoFill: true)
-                        .onTapGesture { nameFocused = false }
-                        .accessibilityHidden(true)
-                }
-                nameField
-                    .padding(.horizontal, MP.S.x6)
-                    .padding(.top, fieldTop)
-            }
+            nameField
+                .padding(.horizontal, MP.S.x6)
+                .padding(.top, nameFieldTop(size))
         case .age:
             VStack(spacing: MP.S.x3) {
                 AgeCakes(bands: offeredBands, selected: band, animated: animates && !reduceMotion, onSelect: choose)
@@ -498,6 +491,22 @@ struct OnboardingView: View {
         case .friend:
             friendPanel(size: size)
         }
+    }
+
+    private func nameFieldTop(_ size: CGSize) -> CGFloat { size.height * 0.45 }
+
+    /// Klavye açıkken boşluğa dokunmak onu kapatır. Karar dokunulan yere göre verilir:
+    /// ad alanının kenarına gelen dokunuş da buraya düşebiliyor ve klavye kapanıyordu.
+    private func emptySpace(size: CGSize) -> some View {
+        let top = nameFieldTop(size)
+        let field = (top - MP.S.x2)...(top + MPSize.inputHeight + MP.S.x2)
+        return Color.clear
+            .frame(width: size.width, height: size.height)
+            .contentShape(Rectangle())
+            .onTapGesture(coordinateSpace: .local) { point in
+                if !field.contains(point.y) { nameFocused = false }
+            }
+            .accessibilityHidden(true)
     }
 
     private var nameField: some View {
@@ -944,18 +953,6 @@ struct OnboardingView: View {
         UserDefaults.standard.set(true, forKey: MPWelcome.signInFirstKey)
         profileManager.completeOnboarding()
         isOnboardingComplete = true
-    }
-}
-
-/// Ad alanının satırı dışında kalan ekran (çift-tek dolgu).
-private struct AroundField: Shape {
-    let top: CGFloat
-    let height: CGFloat
-
-    func path(in rect: CGRect) -> Path {
-        var path = Path(rect)
-        path.addRect(CGRect(x: rect.minX, y: rect.minY + top, width: rect.width, height: height))
-        return path
     }
 }
 
