@@ -114,7 +114,8 @@ final class NavigationFlowTests: XCTestCase {
             // önce yer durur ve ekranın içinde olur, sonra sorulur.
             let window = app.windows.firstMatch.frame
             let before = matches.allElementsBoundByIndex.map(\.frame)
-            RunLoop.current.run(until: Date().addingTimeInterval(0.3))
+            // Tepe 0,8 saniyede oturur; o sırada XCTest son yeri okur, düğme ise hâlâ yoldadır.
+            RunLoop.current.run(until: Date().addingTimeInterval(1))
             let buttons = matches.allElementsBoundByIndex
             let after = buttons.map(\.frame)
             if before == after,
