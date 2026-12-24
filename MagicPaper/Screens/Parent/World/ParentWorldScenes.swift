@@ -83,6 +83,8 @@ struct WeekStreetScene: View {
             .background { if day == today { Capsule().fill(MP.C.Room.accent) } }
             .dynamicTypeSize(...DynamicTypeSize.xxLarge)
             .fixedSize()
+            // Yedi harf yan yana sığsın diye sınırlı; büyük yazıda aynı bilgi altta cümleyle.
+            .accessibilityIdentifier("roomScene.label")
             .position(x: spot(day).x, y: spot(day).y + 14 * stage.unit)
     }
 
@@ -136,6 +138,7 @@ struct ChildHouse: View {
                         .mpText(.section)
                         .foregroundStyle(MP.C.Room.accent)
                         .dynamicTypeSize(...DynamicTypeSize.xLarge)
+                        .accessibilityIdentifier("roomScene.label")
                 }
             }
             .position(x: Self.width / 2 * unit, y: (Self.height - 31) * unit)
@@ -182,7 +185,7 @@ struct ChildHouseScene: View {
 /// "Ayarlar"ın tepesi: her çocuk bir ev, yanında boş arsa. Sığmayınca yana kayar.
 struct ChildHousesScene: View {
     static let height: CGFloat = 94
-    static let apron: CGFloat = 28
+    static let apron: CGFloat = 34
 
     let children: [UserProfile]
     let stage: RoomStage
@@ -244,6 +247,8 @@ struct ChildHousesScene: View {
                 .lineLimit(1)
                 .minimumScaleFactor(0.7)
                 .dynamicTypeSize(...DynamicTypeSize.xxLarge)
+                // Büyük yazıda aynı profiller altta listede de durur.
+                .accessibilityIdentifier("roomScene.label")
                 .padding(.top, MPSpacing.xs)
         }
         .frame(width: 78 * stage.unit)
@@ -251,7 +256,7 @@ struct ChildHousesScene: View {
         .contentShape(Rectangle())
         // Ev, kaydıkça tepenin eğimini izler.
         .visualEffect { content, proxy in
-            content.offset(y: stage.drop(proxy.frame(in: .scrollView(axis: .horizontal)).midX))
+            content.offset(y: stage.drop(min(max(proxy.frame(in: .scrollView(axis: .horizontal)).midX, 0), stage.width)))
         }
     }
 }

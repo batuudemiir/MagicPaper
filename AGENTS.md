@@ -234,7 +234,7 @@ history: `docs/MagicPaper_Design_System.md`.
 **Boşluk ve biçim**
 - Boşluk yalnızca `MP.S`; `.padding(12)` gibi çıplak sayı yok. Ekran kenarı `MP.S.screenGutter`, dokunma alanı ≥ `MP.S.tapMin` (48).
 - Okul öncesi ölçüleri (karar: 11 Kasım 2026, `docs/VIZYON_PLANI.md`; Sesame 2012, NN/g): çocuk ekranının tek birincil öğesi `MPSize.minTouchHero` 64 (`MPButton(size: .hero)`); çocuk akışında seçim çipi `chipHeightKid` 44, seçenek satırı `choiceRowKid` 72; alt kenarda aktif hedef yok. Sayfa düzenlerinde kıvrım ~700 pt: başlık + kahraman alan + ikinci bölümün ilk satırı görünür.
-- Ebeveyn kapısı tek yerden: `app.router.requestGate(then:)` (karar: 11 Kasım 2026); ekran kendi `ParentalGateView` kapağını tutmaz. Kapı (karar: 23 Aralık 2026, Batuhan): tepedeki yuvarlak kapı, Face ID ya da Touch ID, yoksa dört rakamlı büyük şifresi (`ParentDoorGate`, kurallar `ParentGateState`). Telefonun kendi parolası kapıyı açmaz. Üç yanlışta 30 saniye beklenir; ilk kurulum çarpma sorusuyla, unutulan şifre hesaba yeniden girişle.
+- Ebeveyn kapısı tek yerden: `app.router.requestGate(then:)` (karar: 11 Kasım 2026); ekran kendi `ParentalGateView` kapağını tutmaz. Kapı (karar: 23 Aralık 2026, Batuhan): tepedeki yuvarlak kapı, Face ID ya da Touch ID, yoksa dört rakamlı büyük şifresi (`ParentDoorGate`, kurallar `ParentGateState`). Telefonun kendi parolası kapıyı açmaz, yalnızca unutulan şifreyi yeniletir. Üç yanlışta 30 saniye beklenir; ilk kurulum çarpma sorusuyla, unutulan şifre hesaba yeniden girişle, hesap yoksa telefonun kilidiyle.
 - Köşe yarıçapı `MP.R`, önce semantik olan (`card`, `button`, `sheet`, `input`).
 
 **Derinlik**

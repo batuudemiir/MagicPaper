@@ -113,6 +113,8 @@ struct ParentWorldPage<Stage: View, Content: View>: View {
                             .padding(.trailing, MPSpacing.screenH + inset.trailing)
                             .padding(.top, inset.top + MPSpacing.lg)
                             .padding(.bottom, MPSpacing.sm)
+                            // Bulut ve ay başlığın arkasına taşabilir.
+                            .zIndex(1)
                         hillside(stage)
                     }
                     .background { skyLayers }
@@ -174,7 +176,14 @@ struct ParentWorldPage<Stage: View, Content: View>: View {
                 .rotationEffect(.radians(landed || still ? 0 : 0.42), anchor: stage.wheel)
         }
         .frame(width: stage.width, height: stage.height, alignment: .topLeading)
-        .clipped()
+        .clipShape(OpenSky())
+    }
+}
+
+/// Sahneyi yanlardan ve alttan keser; üstü açıktır, gök başlığın arkasına uzanır.
+private struct OpenSky: Shape {
+    func path(in rect: CGRect) -> Path {
+        Path(CGRect(x: rect.minX, y: rect.minY - rect.width, width: rect.width, height: rect.height + rect.width))
     }
 }
 

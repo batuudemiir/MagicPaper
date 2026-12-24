@@ -237,12 +237,12 @@ struct ParentGateState: Equatable {
         step = .forgot
     }
 
-    /// Hesabına yeniden girdi: yeni şifre belirler. Hesabı yoksa ilk kurulumun
-    /// çarpma sorusuna döner.
-    mutating func recovered(signedIn: Bool) {
+    /// Hesabına yeniden girdi ya da (hesabı yoksa) telefonun kilidini açtı: yeni şifre
+    /// belirler. İkisi de yoksa ilk kurulumun çarpma sorusuna döner.
+    mutating func recovered(verified: Bool) {
         guard step == .forgot else { return }
         note = .none
-        step = signedIn ? .create : .quiz
+        step = verified ? .create : .quiz
     }
 
     mutating func recoveryFailed() {

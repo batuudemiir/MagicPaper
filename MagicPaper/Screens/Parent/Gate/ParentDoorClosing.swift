@@ -14,20 +14,10 @@ struct ParentDoorClosing: View {
             let bounds = geo.frame(in: .global)
             MPClock(run: run, seconds: MP.M.DoorShutBeat.total, waits: true) { t in
                 let f = DoorMotion.closing(at: t)
-                let hole = window(f.shrink, in: bounds)
                 ParentDoorStage(scene: DoorScene(frame: f))
                     .opacity(run == 0 ? 0 : (t < MP.M.DoorShutBeat.cover ? f.veil : 1))
                     .frame(width: bounds.width, height: bounds.height)
-                    // Kapı kartın ortasına doğru küçülür, ekran kartın biçimine kısılır.
-                    .scaleEffect(1 - 0.72 * f.shrink * (card == .zero ? 0 : 1),
-                                 anchor: UnitPoint(x: 0.5, y: 316 / DoorStageLayout.height))
-                    .offset(slide(f.shrink, in: bounds))
-                    .mask {
-                        RoundedRectangle(cornerRadius: MP.R.button * f.shrink, style: .continuous)
-                            .frame(width: hole.width, height: hole.height)
-                            .position(x: hole.midX, y: hole.midY)
-                    }
-                    .opacity(1 - MPCurve.part(f.shrink, from: card == .zero ? 0 : 0.8, to: 1))
+                    .modifier(ParentDoorShrink(amount: f.shrink, card: card))
             }
         }
         .ignoresSafeArea()
@@ -44,6 +34,36 @@ struct ParentDoorClosing: View {
             MPHaptics.tap()
             try? await Task.sleep(for: .seconds(B.total - B.closeEnd))
             if !Task.isCancelled { onDone() }
+        }
+    }
+}
+
+/// Kapı sahnesinin Profil'deki karta küçülmesi (`amount` 1) ve karttan ekrana büyümesi
+/// (0). Kapı kartın sol ucundaki yerine gider, ekran kartın biçimine kısılır.
+struct ParentDoorShrink: ViewModifier, Animatable {
+    var amount: Double
+    let card: CGRect
+
+    var animatableData: Double {
+        get { amount }
+        set { amount = newValue }
+    }
+
+    func body(content: Content) -> some View {
+        GeometryReader { geo in
+            let bounds = geo.frame(in: .global)
+            let hole = window(amount, in: bounds)
+            content
+                .frame(width: bounds.width, height: bounds.height)
+                .scaleEffect(1 - 0.72 * amount * (card == .zero ? 0 : 1),
+                             anchor: UnitPoint(x: 0.5, y: 316 / DoorStageLayout.height))
+                .offset(slide(amount, in: bounds))
+                .mask {
+                    RoundedRectangle(cornerRadius: MP.R.button * amount, style: .continuous)
+                        .frame(width: hole.width, height: hole.height)
+                        .position(x: hole.midX, y: hole.midY)
+                }
+                .opacity(1 - MPCurve.part(amount, from: card == .zero ? 0 : 0.8, to: 1))
         }
     }
 
@@ -82,13 +102,11 @@ struct ParentLightCurtain: View {
 /// Profil'deki "Büyükler için" kartı: tepenin kapısı küçük hâliyle. Ebeveyn
 /// odasının çocuk alanındaki tek girişi (karar: 14 Kasım ve 23 Aralık 2026).
 struct ParentDoorCard: View {
-    static let zoomID = "parentDoor"
     static let doorWidth: CGFloat = 104
 
     let onFrame: (CGRect) -> Void
     let action: () -> Void
 
-    @Environment(\.mpReaderZoom) private var zoom
     @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
@@ -114,7 +132,6 @@ struct ParentDoorCard: View {
             .clipShape(RoundedRectangle(cornerRadius: MP.R.button, style: .continuous))
         }
         .buttonStyle(MPChunkyPressStyle(edge: MP.C.Room.edgeNight))
-        .mpZoomSource(Self.zoomID, in: zoom)
         .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { onFrame($0) }
         .accessibilityElement(children: .combine)
         .accessibilityAddTraits(.isButton)

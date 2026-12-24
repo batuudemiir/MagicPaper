@@ -11,13 +11,15 @@ struct ParentalGateView: View {
     var kind: Kind = .door
     /// Kapıdan sonra odaya mı girilecek, yoksa bekleyen iş mi başlayacak.
     var entersRoom = false
+    /// Profil'deki kapı kartının yeri; kapı oradan büyür.
+    var card: CGRect? = nil
     var onSuccess: () -> Void
     var onCancel: (() -> Void)? = nil
 
     @Environment(\.dismiss) private var dismiss
 
     var body: some View {
-        ParentDoorGate(entersRoom: entersRoom, asksOnly: kind == .quiz, onSuccess: onSuccess) {
+        ParentDoorGate(entersRoom: entersRoom, card: card, asksOnly: kind == .quiz, onSuccess: onSuccess) {
             if let onCancel { onCancel() } else { dismiss() }
         }
     }

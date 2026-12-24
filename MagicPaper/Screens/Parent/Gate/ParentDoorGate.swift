@@ -20,6 +20,7 @@ final class ParentGateModel: ObservableObject {
     let kind: ParentBiometryKind
     let hasBiometry: Bool
     let isSignedIn: Bool
+    let hasDeviceLock: Bool
 
     init(asksOnly: Bool, changesCode: Bool) {
         self.asksOnly = asksOnly
@@ -27,6 +28,7 @@ final class ParentGateModel: ObservableObject {
         kind = access.biometry.kind
         hasBiometry = access.usesBiometry && access.biometry.kind != .none
         isSignedIn = AccountService.shared.account != nil
+        hasDeviceLock = access.biometry.hasDeviceLock
     }
 
     var isWaiting: Bool { state.isWaiting(at: now) }
@@ -84,12 +86,20 @@ final class ParentGateModel: ObservableObject {
 
     func recover() async {
         guard state.step == .forgot, !isWorking else { return }
-        guard isSignedIn else { return change { $0.recovered(signedIn: false) } }
         isWorking = true
         defer { isWorking = false }
+        // Hesap yoksa çarpma sorusu yetmez: onu büyük bir çocuk da çözer.
+        guard isSignedIn else {
+            switch await access.biometry.confirmDeviceOwner() {
+            case .passed: change { $0.recovered(verified: true) }
+            case .unavailable: change { $0.recovered(verified: false) }
+            case .missed, .cancelled: break
+            }
+            return
+        }
         do {
             try await AccountService.shared.confirmOwner()
-            change { $0.recovered(signedIn: true) }
+            change { $0.recovered(verified: true) }
         } catch AccountError.cancelled {
         } catch {
             change { $0.recoveryFailed() }
@@ -128,19 +138,25 @@ final class ParentGateModel: ObservableObject {
 struct ParentDoorGate: View {
     /// Kapı açılınca ışığın içine girilir; öbür işlerde kapı açılır ve iş başlar.
     let entersRoom: Bool
+    /// Kapı Profil'deki karttan açıldıysa kartın yeri: ekran oradan büyür, vazgeçince
+    /// oraya döner. `nil` ise sistem nasıl açtıysa öyle.
+    let card: CGRect?
     let onSuccess: () -> Void
     let onCancel: () -> Void
 
     @StateObject private var model: ParentGateModel
+    @State private var shrink: Double
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.ragiHoldsStill) private var holdsStill
     private let asksOnly: Bool
     private let tick = Timer.publish(every: 1, on: .main, in: .common).autoconnect()
 
-    init(entersRoom: Bool = false, asksOnly: Bool = false, changesCode: Bool = false,
+    init(entersRoom: Bool = false, card: CGRect? = nil, asksOnly: Bool = false, changesCode: Bool = false,
          onSuccess: @escaping () -> Void, onCancel: @escaping () -> Void) {
         self.entersRoom = entersRoom
         self.asksOnly = asksOnly
+        self.card = card
+        _shrink = State(initialValue: card == nil ? 0 : 1)
         self.onSuccess = onSuccess
         self.onCancel = onCancel
         _model = StateObject(wrappedValue: ParentGateModel(asksOnly: asksOnly, changesCode: changesCode))
@@ -158,16 +174,18 @@ struct ParentDoorGate: View {
                 TimelineView(.animation(minimumInterval: MP.M.RagiBeat.fluid, paused: still)) { timeline in
                     ParentDoorStage(scene: scene(at: timeline.date, wide: layout.isWide))
                 }
+                .modifier(ParentDoorShrink(amount: shrink, card: card ?? .zero))
                 .ignoresSafeArea()
 
                 controls(layout, geo.size)
-                    .opacity(step == .open ? 0 : 1)
-                    .allowsHitTesting(step != .open)
+                    .opacity(step == .open ? 0 : 1 - shrink)
+                    .allowsHitTesting(step != .open && shrink == 0)
                     .animation(MP.M.easeOut, value: step == .open)
             }
         }
-        .background(MP.C.Room.night.ignoresSafeArea())
+        .background { if card == nil { MP.C.Room.night.ignoresSafeArea() } }
         .dynamicTypeSize(...DynamicTypeSize.accessibility2)
+        .onAppear { if card != nil { withAnimation(MP.M.slow) { shrink = 0 } } }
         .onReceive(tick) { if model.isWaiting { model.now = $0 } }
         .task {
             guard step == .face else { return }
@@ -181,6 +199,11 @@ struct ParentDoorGate: View {
         .onChange(of: step) { _, new in
             announce(new == .open ? "Kapı açıldı" : title)
         }
+    }
+
+    private func leave() {
+        guard card != nil else { return onCancel() }
+        withAnimation(MP.M.slow) { shrink = 1 } completion: { onCancel() }
     }
 
     // MARK: - Sahne
@@ -282,7 +305,7 @@ struct ParentDoorGate: View {
     }
 
     private var back: some View {
-        MPCircleButton(systemImage: "chevron.left", accessibilityLabel: "Geri", action: onCancel)
+        MPCircleButton(systemImage: "chevron.left", accessibilityLabel: "Geri", action: leave)
     }
 
     /// Tuş takımındayken Face ID'yi yeniden çağırır.
@@ -336,6 +359,8 @@ struct ParentDoorGate: View {
     @ViewBuilder
     private func footer(_ layout: DoorStageLayout, keyHeight: CGFloat, keyWidth: CGFloat) -> some View {
         switch step {
+        case .open where !model.openedFromKeys:
+            Color.clear.frame(height: keyHeight).accessibilityHidden(true)
         case .code, .quiz, .create, .confirm, .open:
             keypad(width: keyWidth, height: keyHeight, gap: layout.isWide ? MPSpacing.sm : 10 * layout.unit)
         case .face:
@@ -352,7 +377,7 @@ struct ParentDoorGate: View {
             }
         case .forgot:
             choices {
-                MPButton(title: model.isSignedIn ? "Hesabına gir" : "Soruya geç", kind: .onColor,
+                MPButton(title: model.isSignedIn ? "Hesabına gir" : (model.hasDeviceLock ? "Telefonun kilidini aç" : "Soruya geç"), kind: .onColor,
                          fullWidth: true, isLoading: model.isWorking, chunky: true) {
                     Task { await model.recover() }
                 }
@@ -378,20 +403,15 @@ struct ParentDoorGate: View {
                 Group {
                     switch step {
                     case .code: word("Unuttum", action: { model.forgot() })
-                    case .quiz: word("Sil", action: { model.deleteDigit() })
+                    case .quiz: word("Tamam", action: { model.submitAnswer() }).disabled(model.state.typed.isEmpty)
                     default: Color.clear.accessibilityHidden(true)
                     }
                 }
                 .frame(width: width, height: height)
                 digit(0, width, height)
-                Group {
-                    if step == .quiz {
-                        word("Tamam", action: { model.submitAnswer() }).disabled(model.state.typed.isEmpty)
-                    } else {
-                        word("Sil", action: { model.deleteDigit() })
-                    }
-                }
-                .frame(width: width, height: height)
+                // "Sil" her adımda aynı köşede.
+                word("Sil", action: { model.deleteDigit() })
+                    .frame(width: width, height: height)
             }
         }
         .opacity(model.isWaiting ? MP.M.pressDim : 1)
@@ -451,7 +471,8 @@ struct ParentDoorGate: View {
         case .faceOffer: "Şifren de açmaya devam eder."
         case .forgot:
             model.isSignedIn ? "Hesabına yeniden gir, sonra yeni bir şifre belirle."
-                : "Bir işlem çöz, sonra yeni bir şifre belirle."
+                : (model.hasDeviceLock ? "Önce telefonun kilidini aç, sonra yeni bir şifre belirle."
+                    : "Bir işlem çöz, sonra yeni bir şifre belirle.")
         case .code, .open: nil
         }
     }

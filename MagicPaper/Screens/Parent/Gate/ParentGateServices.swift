@@ -84,6 +84,10 @@ final class InMemoryParentCodeStore: ParentCodeStore {
 protocol ParentBiometry: AnyObject {
     var kind: ParentBiometryKind { get }
     func authenticate() async -> ParentBiometryResult
+    /// Telefonun kilidi (yüz, parmak ya da telefon parolası) kurulu mu.
+    var hasDeviceLock: Bool { get }
+    /// Yalnızca hesabı olmayan ebeveynin unuttuğu şifre için: telefonun kilidini açtırır.
+    func confirmDeviceOwner() async -> ParentBiometryResult
 }
 
 enum ParentBiometryKind {
@@ -107,15 +111,25 @@ final class DeviceParentBiometry: ParentBiometry {
         }
     }
 
+    var hasDeviceLock: Bool { LAContext().canEvaluatePolicy(.deviceOwnerAuthentication, error: nil) }
+
+    func confirmDeviceOwner() async -> ParentBiometryResult {
+        await evaluate(.deviceOwnerAuthentication, in: LAContext(),
+                       reason: String(localized: "Yeni bir büyük şifresi belirlemek için."))
+    }
+
     func authenticate() async -> ParentBiometryResult {
         let context = LAContext()
         context.localizedFallbackTitle = String(localized: "Şifreyle aç")
         context.localizedCancelTitle = String(localized: "Vazgeç")
-        var error: NSError?
-        guard context.canEvaluatePolicy(.deviceOwnerAuthenticationWithBiometrics, error: &error) else { return .unavailable }
+        return await evaluate(.deviceOwnerAuthenticationWithBiometrics, in: context,
+                              reason: String(localized: "Büyükler için bölümünü açmak için."))
+    }
+
+    private func evaluate(_ policy: LAPolicy, in context: LAContext, reason: String) async -> ParentBiometryResult {
+        guard context.canEvaluatePolicy(policy, error: nil) else { return .unavailable }
         do {
-            let passed = try await context.evaluatePolicy(.deviceOwnerAuthenticationWithBiometrics,
-                                                          localizedReason: String(localized: "Büyükler için bölümünü açmak için."))
+            let passed = try await context.evaluatePolicy(policy, localizedReason: reason)
             return passed ? .passed : .missed
         } catch let failure as LAError {
             switch failure.code {

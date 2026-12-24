@@ -34,7 +34,7 @@ struct ParentOverviewView: View {
             WeekStreetScene(minutes: streak.minutesThisWeekByDay, today: todayIndex, spoken: weekSpoken, stage: stage)
         } content: {
             // Evlerin ne anlattığı, sokağın hemen altında.
-            Text(streetLegend)
+            Text(typeSize.isAccessibilitySize ? weekSpoken : streetLegend)
                 .mpText(.footnote).foregroundStyle(MPColor.textSecondary)
                 .multilineTextAlignment(.center)
                 .frame(maxWidth: .infinity)

@@ -70,8 +70,14 @@ struct ParentDoorStage: View {
         typealias R = MP.C.Room
         let lift = CGFloat(scene.lift)
         let top = 212 - 26 * lift
-        RoomArt.stars(c, time: scene.time)
-        RoomArt.moon(c.placed(232, 86 - 18 * lift, scaleX: 1 - 0.35 * lift))
+        for (i, spot) in Self.stars.enumerated() {
+            let size = spot.2 * CGFloat(1 + 0.25 * sin(scene.time * 1.6 + Double(i) * 2))
+            c.star(spot.0, spot.1, size, i % 3 == 0 ? MP.C.introStar : R.white)
+        }
+        // Tuşlar gelince ay tepenin ardına batar; üst taraf yazınındır.
+        if lift < 1 {
+            RoomArt.moon(c.placed(232, 158 + 60 * lift, scaleX: 0.8, alpha: Double(1 - lift)))
+        }
         for (i, tree) in [(22.0, 1.1), (256.0, 1.25), (52.0, 0.75)].enumerated() {
             let y = Self.ground(tree.0, top: top)
             RoomArt.tree(c.placed(tree.0, y + 2, turn: 0.025 * sin(scene.time * 1.3 + Double(i)), scaleX: tree.1),
@@ -105,6 +111,11 @@ struct ParentDoorStage: View {
                             glow: light)
         }
     }
+
+    /// Başlığın ve sorunun altında, fenerlerin arasında kalan yerler.
+    private static let stars: [(CGFloat, CGFloat, CGFloat)] = [
+        (24, 132, 5), (58, 172, 4), (99, 156, 3), (183, 168, 3), (272, 96, 4), (12, 94, 4), (266, 186, 3)
+    ]
 
     private static func ground(_ x: CGFloat, top: CGFloat) -> CGFloat {
         let dx = x - 141

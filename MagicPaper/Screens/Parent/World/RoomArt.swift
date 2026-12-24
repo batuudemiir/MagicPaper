@@ -78,20 +78,6 @@ enum RoomArt {
         c.fill(full.subtracting(bite), with: .color(color))
     }
 
-    static let starSpots: [(CGFloat, CGFloat, CGFloat)] = [
-        (34, 60, 5), (88, 34, 4), (168, 20, 4), (150, 58, 5), (262, 158, 5),
-        (24, 128, 5), (196, 118, 4), (70, 104, 4), (112, 12, 3), (122, 92, 3)
-    ]
-
-    /// Yıldızlar; `time` süren kırpışma, `glow` görünürlük.
-    static func stars(_ c: GraphicsContext, time: Double, glow: Double = 1, rows: ClosedRange<CGFloat> = 0...200) {
-        guard glow > 0 else { return }
-        for (i, spot) in starSpots.enumerated() where rows.contains(spot.1) {
-            let size = spot.2 * CGFloat(glow * (1 + 0.25 * sin(time * 1.6 + Double(i) * 2)))
-            c.star(spot.0, spot.1, size, i % 3 == 0 ? MP.C.introStar : R.white)
-        }
-    }
-
     // MARK: - Kapı
 
     static let doorRadius: CGFloat = 76

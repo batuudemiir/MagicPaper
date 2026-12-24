@@ -236,9 +236,10 @@ struct ContentView: View {
             }
             .fullScreenCover(isPresented: $app.router.showGate, onDismiss: { app.router.gateDismissed() }) {
                 ParentalGateView(entersRoom: app.router.gateIsRoomEntry,
-                                 onSuccess: passGate, onCancel: { app.router.showGate = false })
-                    .mpZoomDestination(ParentDoorCard.zoomID,
-                                       in: app.router.gateFromCard && !reduceMotion ? readerZoom : nil)
+                                 card: app.router.gateFromCard ? app.router.doorCardFrame : nil,
+                                 onSuccess: passGate, onCancel: cancelGate)
+                    // Karttan büyüyen kapının arkasında Profil görünür.
+                    .presentationBackground(app.router.gateFromCard ? Color.clear : MP.C.Room.night)
             }
             .onChange(of: app.showStoryCreation) { _, isOpen in
                 if isOpen {
@@ -411,6 +412,13 @@ struct ContentView: View {
         var still = Transaction()
         still.disablesAnimations = true
         withTransaction(still) { app.router.gateSucceeded(throughLight: true) }
+    }
+
+    /// Karttan açılan kapı karta kendisi küçüldü; ekran ayrıca kaymaz.
+    private func cancelGate() {
+        var still = Transaction()
+        still.disablesAnimations = app.router.gateFromCard
+        withTransaction(still) { app.router.showGate = false }
     }
 
     /// Kapanan kapının ışığı ekranı kapladı: oda arkasında, kaymadan kapanır.

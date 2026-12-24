@@ -36,6 +36,7 @@ struct KidCornerView: View {
     @State private var scrolled = false
     @ObservedObject private var streak = MPStreak.shared
     @Environment(\.dynamicTypeSize) private var typeSize
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     private var profile: UserProfile? { profileManager.currentProfile }
 
@@ -277,7 +278,11 @@ struct KidCornerView: View {
     private var grownUpsEntry: some View {
         ParentDoorCard(onFrame: { app.router.doorCardFrame = $0 }) {
             MPHaptics.tap()
-            app.router.requestParentMode(fromCard: true)
+            guard !reduceMotion, app.router.doorCardFrame != .zero else { return app.router.requestParentMode() }
+            // Kapı karttan kendisi büyür; sistemin kayması olmaz.
+            var still = Transaction()
+            still.disablesAnimations = true
+            withTransaction(still) { app.router.requestParentMode(fromCard: true) }
         }
     }
 

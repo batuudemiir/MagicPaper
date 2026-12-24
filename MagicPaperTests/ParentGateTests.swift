@@ -104,15 +104,15 @@ final class ParentGateTests: XCTestCase {
         signedIn.forgot()
         signedIn.recoveryFailed()
         XCTAssertEqual(signedIn.note, .signInFailed)
-        signedIn.recovered(signedIn: true)
+        signedIn.recovered(verified: true)
         XCTAssertEqual(signedIn.step, .create)
         var noAccount = ParentGateState(hasCode: true, biometryOn: false, offersBiometry: false)
         noAccount.forgot()
-        noAccount.recovered(signedIn: false)
+        noAccount.recovered(verified: false)
         XCTAssertEqual(noAccount.step, .quiz)
         // Hesap yolu yalnızca "Unuttum"dan geçer.
         var elsewhere = ParentGateState(hasCode: true, biometryOn: false, offersBiometry: false)
-        elsewhere.recovered(signedIn: true)
+        elsewhere.recovered(verified: true)
         XCTAssertEqual(elsewhere.step, .code)
     }
 
