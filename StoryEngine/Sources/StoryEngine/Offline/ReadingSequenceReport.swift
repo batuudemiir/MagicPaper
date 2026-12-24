@@ -35,6 +35,8 @@ public struct ReadingSequenceReport: Sendable, Hashable {
         return slice.isEmpty ? 0 : slice.reduce(0, +) / Double(slice.count)
     }
 
+    /// `topic` verilirse çocuk her masalda o konuyu seçer ve `modes` konunun
+    /// modu olur; `companion` verilirse her masala aynı arkadaşı çağırır.
     public static func measure(
         catalog: ContentCatalog,
         band: AgeBand,
@@ -42,8 +44,12 @@ public struct ReadingSequenceReport: Sendable, Hashable {
         children: Int = 3,
         stories: Int = 100,
         historyWindow: Int = SelectionScoring.lineCooldownWindow,
+        topic: ContentID? = nil,
+        companion: ContentID? = nil,
+        safety: ContentSafety? = nil,
         composer: OfflineStoryComposer = OfflineStoryComposer()
     ) -> ReadingSequenceReport {
+        let modes = topic.flatMap { catalog.storyTopic($0) }.map { [$0.mode] } ?? modes
         let byID = Dictionary(catalog.blueprints.map { ($0.id, $0) }, uniquingKeysWith: { a, _ in a })
         var share = [Double](repeating: 0, count: stories)
         var repeats: [Int] = [], halves: [Int] = []
@@ -60,8 +66,10 @@ public struct ReadingSequenceReport: Sendable, Hashable {
                 var story: ComposedStory?
                 for attempt in 0..<3 {
                     let intent = OfflineStoryIntent(
-                        childName: "Yeliz", seed: "seq-c\(child)-s\(index)-a\(attempt)",
-                        mode: mode, ageBand: band, recent: history, recentTitles: Set(titles))
+                        childName: "Yeliz", companionID: companion,
+                        seed: "seq-c\(child)-s\(index)-a\(attempt)",
+                        mode: mode, ageBand: band, subOption: topic?.rawValue,
+                        recent: history, safety: safety, recentTitles: Set(titles))
                     if let s = try? composer.compose(catalog: catalog, intent: intent), s.isClean {
                         story = s; break
                     }
