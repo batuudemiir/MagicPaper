@@ -59,7 +59,7 @@ struct StoryEndingLeaf: View {
     var body: some View {
         ZStack {
             EndingShow(player: player, cast: cast, page: lastPage, theme: theme, readerSafeTop: readerSafeTop,
-                       night: isNight, crowded: isNight && hasNightExtras, move: heroMove) { geometry, safe in
+                       night: isNight, top: isNight && hasNightExtras ? 0.46 : EndingGeometry.usualTop, move: heroMove) { geometry, safe in
                 panel(geometry, safe)
             }
             if fadingToNight {

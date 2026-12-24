@@ -32,7 +32,8 @@ struct ReaderTimeUpLeaf: View {
     @Environment(\.ragiHoldsStill) private var holdsStill
 
     var body: some View {
-        EndingShow(player: player, cast: cast, page: page, theme: theme, readerSafeTop: readerSafeTop) { geometry, safe in
+        // İki düğme var: tepe biraz yukarıda, cümle düğmenin üstünde kesilmesin.
+        EndingShow(player: player, cast: cast, page: page, theme: theme, readerSafeTop: readerSafeTop, top: 0.56) { geometry, safe in
             EndingPanel(top: geometry.highTop, safe: safe) {
                 EndingTitle(text: MPAppLanguage.interfaceText("Bugünlük bu kadar", locale: interfaceLocale),
                             shown: player.step >= 1)
