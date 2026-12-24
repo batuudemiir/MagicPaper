@@ -112,13 +112,19 @@ final class AccessibilityAuditTests: XCTestCase {
         door.tap()
         XCTAssertTrue(app.buttons["gateKey.1"].waitForExistence(timeout: 5))
         Thread.sleep(forTimeInterval: 1)
-        try audit(app)
+        // Yazı büyümesi dışarıda: kapı kaydırılmayan tek ekrandır, yazısı bilerek
+        // `accessibility2`'de durur (`ParentDoorGate`). Kesilme ve dokunma alanı denetlenir.
+        try audit(app, types: XCUIAccessibilityAuditType.all.subtracting([.contrast, .dynamicType]))
     }
 
     /// Çocuğun sayfasına Ayarlar'daki evinden girilir.
     func testAuditParentChildPage() throws {
         let app = launch(["-mpStartParent", "YES", "-mpParentRoute", "settings"])
-        XCTAssertTrue(NavigationFlowTests.tapHittable(app, startingWith: "İrem", timeout: 15))
+        // Simülatörde başka profiller olabilir: ilk ev, adı ne olursa olsun.
+        let house = app.buttons["childHouse.0"]
+        XCTAssertTrue(house.waitForExistence(timeout: 15))
+        NavigationFlowTests.waitUntilStill(house)
+        house.tap()
         let row = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", "Ad, renk ve yaş")).firstMatch
         XCTAssertTrue(row.waitForExistence(timeout: 5))
         Thread.sleep(forTimeInterval: 1)

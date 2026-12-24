@@ -211,6 +211,7 @@ struct ChildHousesScene: View {
                     .buttonStyle(MPPressStyle())
                     .accessibilityLabel(child.name)
                     .accessibilityValue(line(child))
+                    .accessibilityIdentifier("childHouse.\(index)")
                 }
                 if let onAdd {
                     Button(action: onAdd) {
