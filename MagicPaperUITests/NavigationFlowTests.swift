@@ -75,7 +75,7 @@ final class NavigationFlowTests: XCTestCase {
         let app = launch()
         app.kidTab("Masal yaz").tap()
         Self.chooseFriend(app, face: "Tarçın", invitation: "Tarçın gelsin")
-        Self.chooseModeAndTopic(app)
+        Self.chooseModeAndTopic(app, asksTopic: false)
         XCTAssertFalse(app.buttons["Masalı yaz"].exists, "son seçim masalı yazar, ayrı düğme yok")
         // Yazılıyor ekranında düğme yok; masal kendiliğinden açılır (17 Aralık 2026).
         XCTAssertTrue(app.buttons["Kapat"].waitForExistence(timeout: 30), "masal kendiliğinden açıldı")
@@ -110,19 +110,29 @@ final class NavigationFlowTests: XCTestCase {
         let matches = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", label))
         let end = Date().addingTimeInterval(timeout)
         repeat {
-            if let button = matches.allElementsBoundByIndex.first(where: \.isHittable) {
-                waitUntilStill(button)
+            // `isHittable` kayarak gelen, ucu ekranın dışında kalan düğmede testi düşürür:
+            // önce yer durur ve ekranın içinde olur, sonra sorulur.
+            let window = app.windows.firstMatch.frame
+            let before = matches.allElementsBoundByIndex.map(\.frame)
+            // Tepe 0,8 saniyede oturur; o sırada XCTest son yeri okur, düğme ise hâlâ yoldadır.
+            RunLoop.current.run(until: Date().addingTimeInterval(1))
+            let buttons = matches.allElementsBoundByIndex
+            let after = buttons.map(\.frame)
+            if before == after,
+               let button = zip(buttons, after).first(where: { window.contains($1) && $0.isHittable })?.0 {
                 button.tap()
                 return true
             }
-            RunLoop.current.run(until: Date().addingTimeInterval(0.3))
         } while Date() < end
         return false
     }
 
-    static func chooseModeAndTopic(_ app: XCUIApplication) {
+    /// Konu yalnızca işe yaradığında sorulur (24 Aralık 2026): örnek çocuk 6 yaşında,
+    /// beş arkadaştan biriyle sorulmaz, Sürpriz'le sorulur.
+    static func chooseModeAndTopic(_ app: XCUIApplication, asksTopic: Bool = true) {
         XCTAssertTrue(tapHittable(app, startingWith: "Maceraya çıkalım", timeout: 10))
-        _ = tapHittable(app, startingWith: "Fark etmez", timeout: 5)
+        guard asksTopic else { return }
+        XCTAssertTrue(tapHittable(app, startingWith: "Fark etmez", timeout: 10), "konu sorulmadı")
     }
 
     /// "Sürpriz" arkadaşı seçer; mod ve (varsa) konu yine sorulur, son seçimle

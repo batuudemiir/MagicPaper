@@ -18,6 +18,8 @@ final class IntroFlowTests: XCTestCase {
     private func tapNext(_ app: XCUIApplication, file: StaticString = #filePath, line: UInt = #line) {
         let button = app.buttons["onboarding.start"]
         XCTAssertTrue(button.waitForExistence(timeout: 20), "düğme gelmedi", file: file, line: line)
+        // Düğme ekranın altından yükselir; yoldayken isHittable sorusu testi hatayla bitirir.
+        NavigationFlowTests.waitUntilStill(button)
         let ready = expectation(for: NSPredicate(format: "exists == true AND isEnabled == true AND isHittable == true"),
                                 evaluatedWith: button)
         XCTAssertEqual(XCTWaiter.wait(for: [ready], timeout: 10), .completed, file: file, line: line)
