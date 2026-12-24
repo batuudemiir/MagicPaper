@@ -108,15 +108,19 @@ struct ParentReadingView: View {
 
     private var textSection: some View {
         ParentSection(title: "Masal yazısı") {
+            MPListRow(systemImage: "textformat.size", tone: .lav, title: "Yazı boyutu",
+                      subtitle: "Yaşa göre seçilir, istersen kendin seç") { EmptyView() }
+                .accessibilityElement(children: .combine)
             VStack(alignment: .leading, spacing: MPSpacing.sm) {
-                Text("Yazı boyutu").mpText(.cardTitle).foregroundStyle(MPColor.textPrimary)
                 sample
                 MPFlowLayout(spacing: MPSpacing.sm) {
                     sizeChip(nil, title: "Yaşa göre")
                     ForEach(MP.ReadSize.allCases) { sizeChip($0, title: $0.rawValue) }
                 }
             }
-            .padding(MPSpacing.md)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(.horizontal, MPSpacing.md)
+            .padding(.bottom, MPSpacing.md)
             MPRowDivider(area: .parent)
             ParentToggleRow(systemImage: "book", tone: .sky, title: "Kolay okuma",
                             subtitle: "Harflerin arası açılır", isOn: $settings.easyReading)

@@ -23,13 +23,13 @@ struct ParentSoundView: View {
                     ParentToggleRow(systemImage: "speaker.wave.2", tone: .sky, title: "Kendiliğinden oku",
                                     subtitle: "Masal açılınca sayfalar sesli okunur", isOn: $settings.readAloud)
                     MPRowDivider(area: .parent)
-                    VStack(alignment: .leading, spacing: MPSpacing.sm) {
-                        Text("Okuma hızı").mpText(.cardTitle).foregroundStyle(MPColor.textPrimary)
-                        MPSegmented(options: MPSpeechRate.allCases.map { ($0, $0.label) },
-                                    selection: Binding(get: { settings.speechRate },
-                                                       set: { settings.speechRate = $0 }))
-                    }
-                    .padding(MPSpacing.md)
+                    MPListRow(systemImage: "speedometer", tone: .mint, title: "Okuma hızı") { EmptyView() }
+                        .accessibilityElement(children: .combine)
+                    MPSegmented(options: MPSpeechRate.allCases.map { ($0, $0.label) },
+                                selection: Binding(get: { settings.speechRate },
+                                                   set: { settings.speechRate = $0 }))
+                        .padding(.horizontal, MPSpacing.md)
+                        .padding(.bottom, MPSpacing.md)
                 }
             }
         }
