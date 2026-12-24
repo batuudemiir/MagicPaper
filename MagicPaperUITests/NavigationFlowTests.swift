@@ -85,10 +85,24 @@ final class NavigationFlowTests: XCTestCase {
     static func chooseFriend(_ app: XCUIApplication, face: String, invitation: String) {
         let face = app.buttons.matching(NSPredicate(format: "label == %@ OR label BEGINSWITH %@", face, face + ",")).firstMatch
         XCTAssertTrue(face.waitForExistence(timeout: 10))
+        waitUntilStill(face)
         face.tap()
         let invite = app.buttons[invitation]
         XCTAssertTrue(invite.waitForExistence(timeout: 5))
+        waitUntilStill(invite)
         invite.tap()
+    }
+
+    /// Panel tepeyle birlikte kayarak gelir; kayan öğeye dokunuş yanına düşüyordu.
+    static func waitUntilStill(_ element: XCUIElement, timeout: TimeInterval = 5) {
+        let end = Date().addingTimeInterval(timeout)
+        var last = element.frame
+        while Date() < end {
+            RunLoop.current.run(until: Date().addingTimeInterval(0.25))
+            let now = element.frame
+            if now == last { return }
+            last = now
+        }
     }
 
     /// Ana sayfanın tür kartı da örtünün altında aynı adla durur: dokunulabilen aranır.
@@ -97,6 +111,7 @@ final class NavigationFlowTests: XCTestCase {
         let end = Date().addingTimeInterval(timeout)
         repeat {
             if let button = matches.allElementsBoundByIndex.first(where: \.isHittable) {
+                waitUntilStill(button)
                 button.tap()
                 return true
             }

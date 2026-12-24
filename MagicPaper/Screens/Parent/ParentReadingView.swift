@@ -13,13 +13,17 @@ struct ParentReadingView: View {
     @Environment(\.dynamicTypeSize) private var typeSize
 
     private var moon: BedtimeSky { BedtimeSky(hour: settings.bedtimeHour, minute: settings.bedtimeMinute) }
+    private var moonSpot: CGPoint {
+        let place = BedtimeSky.position(travel: moon.travel)
+        return CGPoint(x: place.x, y: place.up)
+    }
     private var clock: String { MPReminder.clockLabel(hour: settings.bedtimeHour, minute: settings.bedtimeMinute) }
 
     var body: some View {
         ParentWorldPage(MPParentHeader(title: "Okuma ve uyku",
                                        subtitle: settings.bedtime ? "Ayı sürükle, uyku saati değişsin" : "Uyku saati kapalı",
                                        onBack: onBack),
-                        sky: .evening(settings.bedtime ? moon.darkness : 0), sceneHeight: BedtimeScene.height) { stage in
+                        sky: .evening(settings.bedtime ? moon.darkness : 0, moon: moonSpot), sceneHeight: BedtimeScene.height) { stage in
             BedtimeScene(sky: moon, isOn: settings.bedtime, spoken: clock, stage: stage) { next in
                 settings.bedtimeHour = next.clock.hour
                 settings.bedtimeMinute = next.clock.minute
