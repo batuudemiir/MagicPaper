@@ -74,7 +74,7 @@ public enum ContentPackage {
                   let data = try? Data(contentsOf: url) else { continue }
             libraries.append(File(name: url.lastPathComponent, data: data))
         }
-        let beatURLs = (Bundle.module.urls(forResourcesWithExtension: "json", subdirectory: nil) ?? [])
+        let beatURLs = (Bundle.module.urls(forResourcesWithExtension: "json", subdirectory: nil)?.map { $0 as URL } ?? [])
             .filter { $0.lastPathComponent.hasPrefix("beat_") }
             .sorted { $0.lastPathComponent < $1.lastPathComponent }
         let beats = beatURLs.compactMap { url in

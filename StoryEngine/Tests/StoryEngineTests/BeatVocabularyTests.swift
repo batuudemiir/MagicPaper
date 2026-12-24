@@ -73,8 +73,10 @@ final class BeatVocabularyTests: XCTestCase {
     /// forward is found, not in kind. The vocabulary is still closed; it grew
     /// once, on the record — and a second time for FAZ 13 (6 October 2026):
     /// `revisit`, the opening of a series episode, approved with the series.
-    func testTheVocabularyIsThirtyFiveBeats() {
-        XCTAssertEqual(StoryBeat.allCases.count, 35)
+    /// A third time on 22 December 2026: `search_elsewhere`, for the two-tries
+    /// experiment. It changes no state on purpose, so it is not in the list below.
+    func testTheVocabularyIsThirtySixBeats() {
+        XCTAssertEqual(StoryBeat.allCases.count, 36)
         for added: StoryBeat in [.speakFor, .giveUpSomething, .retrace,
                                  .exchangeViews, .letGo, .prepare, .revisit] {
             XCTAssertFalse(added.produces.isEmpty, "\(added.rawValue) changes nothing.")

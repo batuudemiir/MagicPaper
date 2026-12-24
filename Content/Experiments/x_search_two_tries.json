@@ -1,0 +1,331 @@
+{
+  "schemaVersion": 2,
+  "version": "experiment-x_search_two_tries",
+  "note": "Deney kolu (p_search_two_failed_tries, Batuhan'ın onayı 21-22 Aralık 2026). Uygulamayla GELMEZ: ContentCatalogLoader bu klasörü okumaz. Kontrol bp_absence_retracing_002'nin aynısı; yalnız sayfa 6 değişir: çocuk geri döner, bir yere daha bakar ve orada da bulamaz. Bulma, bu kol için yazılmış satırlarla sayfa 7'de. Satırları Batuhan okuyacak.",
+  "experiment": {
+    "id": "x_search_two_tries",
+    "proposal": "p_search_two_failed_tries",
+    "controls": {
+      "bp_absence_retracing_002_twotries": "bp_absence_retracing_002"
+    }
+  },
+  "templates": [
+    {
+      "id": "tpl_x_search_retrace_56",
+      "role": "challenge",
+      "realizesBeat": "retrace",
+      "ageBand": "5-6",
+      "variants": [
+        {
+          "id": "x_search_rt_01",
+          "text": "{{child.name}} durdu ve arkasını döndü. Belki de aradığı ileride değil, gerideydi.",
+          "requiredSlots": [
+            "child.name"
+          ],
+          "lengthClass": "paired",
+          "move": "maybe_behind"
+        },
+        {
+          "id": "x_search_rt_02",
+          "text": "\"Geldiğimiz yoldan geri dönelim,\" dedi {{child.name}}. \"Bu sefer yavaş yavaş bakalım.\"",
+          "requiredSlots": [
+            "child.name"
+          ],
+          "lengthClass": "paired",
+          "move": "lets_go_back"
+        },
+        {
+          "id": "x_search_rt_03",
+          "text": "{{child.name}} kendi izlerine baktı. Sonra o izleri geriye doğru takip etmeye başladı.",
+          "requiredSlots": [
+            "child.name"
+          ],
+          "lengthClass": "paired",
+          "move": "own_tracks"
+        },
+        {
+          "id": "x_search_rt_04",
+          "text": "{{child.name}} durdukları yerleri tek tek hatırladı. Sonra sırayla hepsine dönmeye karar verdi.",
+          "requiredSlots": [
+            "child.name"
+          ],
+          "lengthClass": "paired",
+          "move": "remembered_the_stops"
+        },
+        {
+          "id": "x_search_rt_05",
+          "text": "İleride bakacak yer kalmamıştı. {{child.name}} geri dönüp geçtikleri yolu yeniden yürüdü.",
+          "requiredSlots": [
+            "child.name"
+          ],
+          "lengthClass": "paired",
+          "move": "no_more_ahead"
+        },
+        {
+          "id": "x_search_rt_06",
+          "text": "Gelirken acele etmişlerdi. {{child.name}} geri döndü, bu sefer küçük adımlarla yürüdü.",
+          "requiredSlots": [
+            "child.name"
+          ],
+          "lengthClass": "paired",
+          "move": "not_in_a_hurry"
+        }
+      ],
+      "onlyBlueprints": [
+        "bp_absence_retracing_002_twotries"
+      ]
+    },
+    {
+      "id": "tpl_x_search_elsewhere_56",
+      "role": "attempt",
+      "realizesBeat": "search_elsewhere",
+      "ageBand": "5-6",
+      "variants": [
+        {
+          "id": "x_search_se_01",
+          "text": "Önce en son durdukları yere baktılar. Orada yoktu. Yola devam ettiler.",
+          "requiredSlots": [],
+          "lengthClass": "paired",
+          "move": "first_stop_empty"
+        },
+        {
+          "id": "x_search_se_02",
+          "text": "{{companion.name}} ile bir köşeye eğilip iyice baktılar. Aradıkları şey orada değildi.",
+          "requiredSlots": [
+            "companion.name"
+          ],
+          "lengthClass": "paired",
+          "move": "looked_closely_empty"
+        },
+        {
+          "id": "x_search_se_03",
+          "text": "Bir an buldum sandı {{child.name}}. Yaklaşınca anladı, bu başka bir şeydi.",
+          "requiredSlots": [
+            "child.name"
+          ],
+          "lengthClass": "paired",
+          "move": "thought_it_was_there"
+        },
+        {
+          "id": "x_search_se_04",
+          "text": "{{companion.name}} bir yana baktı, {{child.name}} öbür yana. İki tarafta da yoktu.",
+          "requiredSlots": [
+            "companion.name",
+            "child.name"
+          ],
+          "lengthClass": "paired",
+          "move": "each_took_a_side"
+        },
+        {
+          "id": "x_search_se_05",
+          "text": "İlk durakta hiçbir şey yoktu. \"Bir yer eksildi,\" dedi {{child.name}} sakince.",
+          "requiredSlots": [
+            "child.name"
+          ],
+          "lengthClass": "paired",
+          "move": "one_place_fewer"
+        },
+        {
+          "id": "x_search_se_06",
+          "text": "{{child.name}} bir yere iki kere baktı. Yoktu. Ama bakacak yerler azalıyordu.",
+          "requiredSlots": [
+            "child.name"
+          ],
+          "lengthClass": "paired",
+          "move": "looked_twice"
+        }
+      ],
+      "onlyBlueprints": [
+        "bp_absence_retracing_002_twotries"
+      ]
+    },
+    {
+      "id": "tpl_x_search_found_56",
+      "role": "resolution",
+      "realizesBeat": "succeed",
+      "ageBand": "5-6",
+      "variants": [
+        {
+          "id": "x_search_sc_01",
+          "text": "Bir sonraki durakta {{child.name}} yavaşladı. İşte oradaydı! Gelirken yanından geçip gitmişlerdi. Bu sefer sabırla baktığı için aradığını bulmuştu.",
+          "requiredSlots": [
+            "child.name"
+          ],
+          "lengthClass": "solo",
+          "move": "next_stop",
+          "afterBeat": [
+            "search_elsewhere"
+          ]
+        },
+        {
+          "id": "x_search_sc_02",
+          "text": "Geriye tek bir yer kalmıştı. {{child.name}} oraya da baktı ve aradığını buldu. Her yere sırayla baktığı için bulmuştu.",
+          "requiredSlots": [
+            "child.name"
+          ],
+          "lengthClass": "solo",
+          "move": "last_place_left",
+          "afterBeat": [
+            "search_elsewhere"
+          ]
+        },
+        {
+          "id": "x_search_sc_03",
+          "text": "Neredeyse yolun başına gelmişlerdi. {{child.name}} birden durdu ve gülümsedi. Aradığı tam önündeydi, buldu onu. Geri dönmek gerçekten iyi bir fikirmiş.",
+          "requiredSlots": [
+            "child.name"
+          ],
+          "lengthClass": "solo",
+          "move": "almost_the_start",
+          "afterBeat": [
+            "search_elsewhere"
+          ]
+        },
+        {
+          "id": "x_search_sc_04",
+          "text": "{{child.name}} hiç konuşmadan parmağıyla gösterdi. {{companion.name}} de baktı ve gördü. Aradıkları şey baştan beri oradaymış. Bu sefer gözlerinden kaçmamıştı.",
+          "requiredSlots": [
+            "child.name",
+            "companion.name"
+          ],
+          "lengthClass": "solo",
+          "move": "quiet_pointing",
+          "afterBeat": [
+            "search_elsewhere"
+          ]
+        },
+        {
+          "id": "x_search_sc_05",
+          "text": "Birkaç adım sonra {{child.name}} onu gördü. Koşarken görünmeyen şey, yavaş yürüyünce ortaya çıkmıştı. {{child.name}} aradığını kendi gözleriyle bulmuştu.",
+          "requiredSlots": [
+            "child.name"
+          ],
+          "lengthClass": "solo",
+          "move": "small_steps_paid_off",
+          "afterBeat": [
+            "search_elsewhere"
+          ]
+        },
+        {
+          "id": "x_search_sc_06",
+          "text": "{{child.name}} aynı yere bu sefer öbür taraftan baktı. Aradığı şey oradaydı! Gelirken arkalarında kalmış, o yüzden ikisi de görmemişti.",
+          "requiredSlots": [
+            "child.name"
+          ],
+          "lengthClass": "solo",
+          "move": "the_other_side",
+          "afterBeat": [
+            "search_elsewhere"
+          ]
+        }
+      ],
+      "onlyBlueprints": [
+        "bp_absence_retracing_002_twotries"
+      ]
+    }
+  ],
+  "blueprints": [
+    {
+      "id": "bp_absence_retracing_002_twotries",
+      "schemaVersion": 2,
+      "version": "2.0.0",
+      "family": "absence",
+      "editorialName": "IV-2 - retracing (iki deneme)",
+      "genre": "adventure",
+      "theme": "problem_solving",
+      "ageRange": "5-6",
+      "pageCount": 8,
+      "premise": "Cevap ileride değil, geride: çocuk geçtiği yeri yeniden okur.",
+      "editorialGuidance": "Kontrolün aynısı, tek fark sayfa 6: çocuk geri dönmeye karar verir, bir yere daha bakar ve orada da bulamaz. Bulma sayfa 7'de, sayfa 6'da değil.",
+      "requires": {
+        "setting": {
+          "allOf": [
+            "showsTraces"
+          ]
+        },
+        "casting": [
+          "guide",
+          "hesitant",
+          "reassuring"
+        ],
+        "discovery": {
+          "allOf": [
+            "impliesPresence"
+          ]
+        }
+      },
+      "forbids": {
+        "discovery": [
+          "impliesNeed"
+        ],
+        "companion": [
+          "hasLocalKnowledge"
+        ],
+        "nature": [
+          "person"
+        ]
+      },
+      "titlePatterns": [
+        "{{discovery.title}}'in Peşinde",
+        "{{setting.name}}'nda İz Sürmek",
+        "{{companion.name}} ile Geriye Doğru",
+        "{{child.name}}'in Arayışı",
+        "{{child.name}} ve {{discovery.title}}"
+      ],
+      "pages": [
+        {
+          "pageNumber": 1,
+          "role": "hook",
+          "beat": "notice_anomaly",
+          "emotion": "ease"
+        },
+        {
+          "pageNumber": 2,
+          "role": "discovery",
+          "beat": "examine",
+          "emotion": "wonder"
+        },
+        {
+          "pageNumber": 3,
+          "role": "companion",
+          "beat": "meet_companion",
+          "supportingBeat": "companion_offers",
+          "emotion": "concern"
+        },
+        {
+          "pageNumber": 4,
+          "role": "problem",
+          "beat": "commit",
+          "supportingBeat": "obstacle_raises",
+          "emotion": "determination"
+        },
+        {
+          "pageNumber": 5,
+          "role": "attempt",
+          "beat": "first_attempt",
+          "emotion": "doubt"
+        },
+        {
+          "pageNumber": 6,
+          "role": "challenge",
+          "beat": "retrace",
+          "emotion": "determination",
+          "supportingBeat": "search_elsewhere"
+        },
+        {
+          "pageNumber": 7,
+          "role": "resolution",
+          "beat": "succeed",
+          "emotion": "relief"
+        },
+        {
+          "pageNumber": 8,
+          "role": "emotional_ending",
+          "beat": "warm_close",
+          "supportingBeat": "self_recognize",
+          "emotion": "satisfaction"
+        }
+      ]
+    }
+  ]
+}
