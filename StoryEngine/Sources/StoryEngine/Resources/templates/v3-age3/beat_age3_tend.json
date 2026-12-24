@@ -88,6 +88,60 @@
       "requiredSlots": [
         "child.name"
       ]
+    },
+    {
+      "id": "a3_td_d01",
+      "text": "{{child.name}} yerdeki çakılları topladı, kenara koydu. Yer dümdüz oldu. Artık orada rahatça oturulurdu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_td_d01"
+    },
+    {
+      "id": "a3_td_d02",
+      "text": "{{child.name}} cebindeki mendili çıkardı. Dörde katladı. Başının altına yumuşacık bir yastık yaptı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_td_d02"
+    },
+    {
+      "id": "a3_td_d03",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} avuçlarının içine üfledi. Sonra {{companion.name}}'i avuçlarıyla ısıttı. İçinden ona kadar saydı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_td_d03"
+    },
+    {
+      "id": "a3_td_d04",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} bir masal anlattı. Masalda küçük bir bulut vardı. {{companion.name}} sonuna kadar dinledi.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_td_d04"
     }
   ]
 }

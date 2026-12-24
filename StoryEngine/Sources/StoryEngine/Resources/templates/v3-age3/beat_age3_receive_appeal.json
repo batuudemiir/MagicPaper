@@ -144,6 +144,219 @@
       ],
       "move": "tp_s34_ra_tp_01",
       "lengthClass": "solo"
+    },
+    {
+      "id": "a3_ra_d01",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "\"Bu gece uyuyamadım,\" dedi {{companion.name}}. Uzun uzun esnedi.",
+      "requiredSlots": [
+        "companion.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_ra_d01"
+    },
+    {
+      "id": "a3_ra_d02",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "\"Rüzgâr çok esiyor,\" dedi {{companion.name}}. Biraz titredi.",
+      "requiredSlots": [
+        "companion.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_ra_d02"
+    },
+    {
+      "id": "a3_ra_d03",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{companion.name}} {{child.name}}'in koluna dokundu. \"Biraz kalsana,\" dedi.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_ra_d03"
+    },
+    {
+      "id": "a3_ra_d04",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{companion.name}} bir şey söylemek istedi. Sesi çıkmadı, sadece baktı.",
+      "requiredSlots": [
+        "companion.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_ra_d04"
+    },
+    {
+      "id": "a3_ras_d01",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{companion.name}} yere bir çizgi çizdi. \"Sen orada dur, ben burada,\" dedi. Oyun başlamak üzereydi.",
+      "requiredSlots": [
+        "companion.name"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_ras_d01"
+    },
+    {
+      "id": "a3_ras_d02",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "\"Bir oyun biliyorum,\" dedi {{companion.name}}. \"Ama iki kişi lazım. Biri benim. Öbürü sen misin?\"",
+      "requiredSlots": [
+        "companion.name"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_ras_d02"
+    },
+    {
+      "id": "a3_ras_d03",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{companion.name}}, {{child.name}}'in etrafında bir tur döndü. \"Oynayalım mı?\" dedi. Bir tur daha döndü.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_ras_d03"
+    },
+    {
+      "id": "a3_ras_d04",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "\"Ben hep bu oyunu oynarım,\" dedi {{companion.name}}. \"Bugün seninle oynamak istiyorum. Olur mu?\"",
+      "requiredSlots": [
+        "companion.name"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_ras_d04"
+    },
+    {
+      "id": "a3_ras_d05",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{companion.name}} başını yana eğdi. \"Yoruldun mu?\" diye sordu. \"Yorulmadıysan gel, oyun oynayalım.\"",
+      "requiredSlots": [
+        "companion.name"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_ras_d05"
+    },
+    {
+      "id": "a3_ras_d06",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "\"Sana bir şey göstereyim,\" dedi {{companion.name}}. Bir kez zıpladı. \"Şimdi sen yap. Sonra birlikte.\"",
+      "requiredSlots": [
+        "companion.name"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_ras_d06"
+    },
+    {
+      "id": "a3_ras_d07",
+      "visual": [
+        {
+          "subject": "discovery",
+          "presence": "present",
+          "states": []
+        },
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{companion.name}}, {{discovery.name}}'in yanına oturdu. \"Bununla iki kişi oynanır,\" dedi. \"Ben tek kişiyim.\"",
+      "requiredSlots": [
+        "companion.name",
+        "discovery.name"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_ras_d07"
+    },
+    {
+      "id": "a3_ras_d08",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{companion.name}} gitti, geldi, yine gitti. \"Arkamdan gelsene!\" diye seslendi. {{child.name}}'i oyuna çağırıyordu.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_ras_d08"
     }
   ]
 }

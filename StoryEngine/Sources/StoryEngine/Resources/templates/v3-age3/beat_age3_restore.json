@@ -188,6 +188,234 @@
       "afterBeat": [
         "cooperative_effort"
       ]
+    },
+    {
+      "id": "a3_rs_d01",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{companion.name}} gerindi, esnedi, sonra ayağa kalktı.",
+      "requiredSlots": [
+        "companion.name"
+      ],
+      "afterBeat": [
+        "patient_wait"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_rs_d01"
+    },
+    {
+      "id": "a3_rs_d02",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "\"Artık iyiyim,\" dedi {{companion.name}}. Sesi gür çıkıyordu.",
+      "requiredSlots": [
+        "companion.name"
+      ],
+      "afterBeat": [
+        "patient_wait"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_rs_d02"
+    },
+    {
+      "id": "a3_rs_d03",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{companion.name}} uzaktan bir kez seslendi. Sesi neşeliydi.",
+      "requiredSlots": [
+        "companion.name"
+      ],
+      "afterBeat": [
+        "let_go"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_rs_d03"
+    },
+    {
+      "id": "a3_rss_d01",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "\"Oldu!\" diye bağırdı {{companion.name}}. \"Oldu!\" diye bağırdı {{child.name}}. İkisi aynı anda söylemişti.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "afterBeat": [
+        "cooperative_effort"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_rss_d01"
+    },
+    {
+      "id": "a3_rss_d02",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{companion.name}} olduğu yerde bir tur döndü. \"Birlikte yaptık!\" dedi. Sonra {{child.name}} bir tur döndü.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "afterBeat": [
+        "cooperative_effort"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_rss_d02"
+    },
+    {
+      "id": "a3_rss_d03",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} elini uzattı. {{companion.name}} o ele dokundu. \"Bunu ikimiz yaptık,\" dedi {{child.name}}.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "afterBeat": [
+        "cooperative_effort"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_rss_d03"
+    },
+    {
+      "id": "a3_rss_d04",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{companion.name}}'in yüzü güldü. \"Bir daha yapalım mı?\" diye sordu. {{child.name}} başını salladı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "afterBeat": [
+        "cooperative_effort"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_rss_d04"
+    },
+    {
+      "id": "a3_rss_d05",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} geri çekilip baktı. Olmuştu! {{companion.name}} sevinçten iki kez zıpladı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "afterBeat": [
+        "cooperative_effort"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_rss_d05"
+    },
+    {
+      "id": "a3_rss_d06",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "\"Şimdi iyi misin?\" diye sordu {{child.name}}. \"Çok iyiyim,\" dedi {{companion.name}}. Sonra birlikte güldüler.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "afterBeat": [
+        "cooperative_effort"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_rss_d06"
+    },
+    {
+      "id": "a3_rss_d07",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "İkisi yere oturup soluklandı. {{companion.name}} başını {{child.name}}'in omzuna yasladı. İş bitmişti.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "afterBeat": [
+        "cooperative_effort"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_rss_d07"
+    },
+    {
+      "id": "a3_rss_d08",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{companion.name}} bir şarkı uydurdu. İçinde {{child.name}}'in adı geçiyordu. Şarkıyı birlikte söylediler.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "afterBeat": [
+        "cooperative_effort"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_rss_d08"
     }
   ]
 }

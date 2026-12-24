@@ -119,6 +119,139 @@
       ],
       "move": "tp_s34_pw_tp_01",
       "lengthClass": "solo"
+    },
+    {
+      "id": "a3_pw_d01",
+      "text": "{{child.name}} yerdeki çizgileri parmağıyla izledi. Oradan kalkmadı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_pw_d01"
+    },
+    {
+      "id": "a3_pw_d02",
+      "text": "{{child.name}} bağdaş kurdu. Ellerini dizlerine koydu, bekledi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_pw_d02"
+    },
+    {
+      "id": "a3_pw_d03",
+      "text": "{{child.name}} alçak sesle bir şarkı söyledi, sonra bir daha.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_pw_d03"
+    },
+    {
+      "id": "a3_pw_d04",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{companion.name}} uyudu, {{child.name}} başında oturdu. Hiç ses etmedi.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_pw_d04"
+    },
+    {
+      "id": "a3_pws_d01",
+      "text": "{{child.name}} sırtüstü uzandı, gökyüzüne baktı. Bir bulut vardı. Sonra bulut yürümeye başladı!",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_pws_d01"
+    },
+    {
+      "id": "a3_pws_d02",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "\"Gelir mi?\" diye sordu {{child.name}}. \"Gelir,\" dedi {{companion.name}}. Beklediler. Sonra yanakları serinledi.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_pws_d02"
+    },
+    {
+      "id": "a3_pws_d03",
+      "text": "{{child.name}} on parmağını tek tek saydı. Onuncuda bir şey kulağını gıdıkladı. Rüzgârdı bu!",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_pws_d03"
+    },
+    {
+      "id": "a3_pws_d04",
+      "text": "İkisi sırt sırta oturdu. Hiç konuşmadılar. Önce uzaktan bir hışırtı geldi, sonra yakından.",
+      "requiredSlots": [],
+      "lengthClass": "solo",
+      "move": "a3_pws_d04"
+    },
+    {
+      "id": "a3_pws_d05",
+      "text": "{{child.name}} eline bir ot aldı, önünde tuttu. Ot uzun süre kıpırdamadı. Sonra eğildi!",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_pws_d05"
+    },
+    {
+      "id": "a3_pws_d06",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{companion.name}} esnedi, {{child.name}} esnedi. Tam o anda saçları havalandı. Rüzgâr onları bulmuştu!",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_pws_d06"
+    },
+    {
+      "id": "a3_pws_d07",
+      "text": "Beklerken bir oyun uydurdular. Gözlerini kapatıp dinlediler. \"Duydun mu?\" dedi {{child.name}}. Rüzgâr geliyordu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_pws_d07"
+    },
+    {
+      "id": "a3_pws_d08",
+      "text": "{{child.name}} gömleğinin koluna baktı. Kol önce düz durdu. Sonra içine rüzgâr doldu ve şişti.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_pws_d08"
     }
   ]
 }

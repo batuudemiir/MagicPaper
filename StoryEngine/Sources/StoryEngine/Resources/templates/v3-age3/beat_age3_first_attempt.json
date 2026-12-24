@@ -166,6 +166,103 @@
       ],
       "lengthClass": "paired",
       "move": "a3_fa_d08"
+    },
+    {
+      "id": "a3_fas_d01",
+      "text": "{{child.name}} kollarını iki yana açıp koştu. Saçı bile uçmadı. Hava uyuyor gibiydi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_fas_d01"
+    },
+    {
+      "id": "a3_fas_d02",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{companion.name}} üfledi, {{child.name}} üfledi. Biraz kıpırdadı, sonra yine durdu. Nefesleri yetmiyordu.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_fas_d02"
+    },
+    {
+      "id": "a3_fas_d03",
+      "text": "{{child.name}} parmağını ıslatıp havaya kaldırdı. Hiçbir şey hissetmedi. Rüzgâr daha gelmemişti.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_fas_d03"
+    },
+    {
+      "id": "a3_fas_d04",
+      "text": "\"Başla!\" dedi {{child.name}}. Ama hiçbir şey olmadı. Etrafta tek yaprak oynamıyordu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_fas_d04"
+    },
+    {
+      "id": "a3_fas_d05",
+      "text": "{{child.name}} havaya bir tutam ot attı. Otlar dümdüz yere düştü. Rüzgâr yoktu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_fas_d05"
+    },
+    {
+      "id": "a3_fas_d06",
+      "text": "Önce durarak denediler. Sonra zıplayarak denediler. Rüzgâr olmayınca oyun yarım kalıyordu.",
+      "requiredSlots": [],
+      "lengthClass": "solo",
+      "move": "a3_fas_d06"
+    },
+    {
+      "id": "a3_fas_d07",
+      "visual": [
+        {
+          "subject": "discovery",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} {{discovery.name}}'i başının üstüne kaldırdı. Bekledi. Rüzgâr gelmeyince yine indirdi.",
+      "requiredSlots": [
+        "child.name",
+        "discovery.name"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_fas_d07"
+    },
+    {
+      "id": "a3_fas_d08",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{companion.name}} iki tur attı, {{child.name}} iki tur attı. Yoruldular. Rüzgâr hâlâ ortada yoktu.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_fas_d08"
     }
   ]
 }

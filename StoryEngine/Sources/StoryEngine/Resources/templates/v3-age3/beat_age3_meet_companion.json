@@ -353,6 +353,126 @@
         "guide",
         "reassuring"
       ]
+    },
+    {
+      "id": "a3_mc_d01",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": [
+            "greeting"
+          ]
+        }
+      ],
+      "visualReview": "auto",
+      "text": "\"Ben {{companion.name}},\" dedi bir ses. {{child.name}} döndü. Küçük bir {{companion.type}} ona bakıyordu.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name",
+        "companion.type"
+      ],
+      "castRoles": [
+        "guide",
+        "reassuring"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_mc_d01"
+    },
+    {
+      "id": "a3_mc_d02",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": [
+            "greeting"
+          ]
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{companion.name}} az ileride oturuyordu. {{child.name}}'i görünce kalktı. \"Sen de gördün mü?\" diye sordu.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "castRoles": [
+        "guide",
+        "reassuring"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_mc_d02"
+    },
+    {
+      "id": "a3_mc_d03",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": [
+            "greeting"
+          ]
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} bir ses duydu. Döndü, baktı. Arkasında {{companion.name}} duruyordu. O da aynı şeye bakıyordu.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "castRoles": [
+        "guide",
+        "hesitant",
+        "reassuring"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_mc_d03"
+    },
+    {
+      "id": "a3_mc_d04",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": [
+            "greeting"
+          ]
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{companion.name}} önce uzaktan baktı. {{child.name}} yere oturup bekledi. Az sonra {{companion.name}} yanına oturdu.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "castRoles": [
+        "hesitant"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_mc_d04"
+    },
+    {
+      "id": "a3_mc_d05",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": [
+            "greeting"
+          ]
+        }
+      ],
+      "visualReview": "auto",
+      "text": "\"Gelsene,\" dedi {{child.name}}. {{companion.name}} bir adım attı, durdu. Sonra iki adım daha attı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "castRoles": [
+        "hesitant"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_mc_d05"
     }
   ]
 }

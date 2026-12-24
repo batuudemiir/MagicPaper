@@ -79,6 +79,51 @@
       "requiredSlots": [
         "child.name"
       ]
+    },
+    {
+      "id": "a3_lg_d01",
+      "text": "{{child.name}} bir adım geri çekildi. \"Şimdi sıra sende.\"",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_lg_d01"
+    },
+    {
+      "id": "a3_lg_d02",
+      "text": "{{child.name}} parmaklarını birer birer açtı. Sonra bekledi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_lg_d02"
+    },
+    {
+      "id": "a3_lg_d03",
+      "text": "\"Ben buradan bakarım,\" dedi {{child.name}}. Elini salladı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_lg_d03"
+    },
+    {
+      "id": "a3_lg_d04",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} {{companion.name}}'i bir kez daha okşadı. Sonra bıraktı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_lg_d04"
     }
   ]
 }

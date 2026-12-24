@@ -526,6 +526,147 @@
       "settingTags": [
         "history"
       ]
+    },
+    {
+      "id": "a3_na_d01",
+      "visual": [
+        {
+          "subject": "discovery",
+          "presence": "present",
+          "states": [
+            "found"
+          ]
+        }
+      ],
+      "visualReview": "reviewed",
+      "text": "{{child.name}} az kalsın basıyordu. Ayağının ucunda {{discovery.name}} vardı.",
+      "requiredSlots": [
+        "child.name",
+        "discovery.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_na_d01"
+    },
+    {
+      "id": "a3_na_d02",
+      "visual": [
+        {
+          "subject": "discovery",
+          "presence": "present",
+          "states": [
+            "found"
+          ]
+        }
+      ],
+      "visualReview": "reviewed",
+      "text": "Dün burada yoktu. Bugün yerde {{discovery.name}} vardı.",
+      "requiredSlots": [
+        "discovery.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_na_d02"
+    },
+    {
+      "id": "a3_na_d03",
+      "visual": [
+        {
+          "subject": "discovery",
+          "presence": "present",
+          "states": [
+            "found"
+          ]
+        }
+      ],
+      "visualReview": "reviewed",
+      "text": "{{child.name}} koşarken durdu. Tam önünde {{discovery.name}} duruyordu.",
+      "requiredSlots": [
+        "child.name",
+        "discovery.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_na_d03"
+    },
+    {
+      "id": "a3_na_d04",
+      "visual": [
+        {
+          "subject": "discovery",
+          "presence": "present",
+          "states": [
+            "found"
+          ]
+        }
+      ],
+      "visualReview": "reviewed",
+      "text": "\"Bu ne?\" dedi {{child.name}}. Yerde {{discovery.name}} vardı.",
+      "requiredSlots": [
+        "child.name",
+        "discovery.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_na_d04"
+    },
+    {
+      "id": "a3_na_d05",
+      "visual": [
+        {
+          "subject": "discovery",
+          "presence": "present",
+          "states": [
+            "found"
+          ]
+        }
+      ],
+      "visualReview": "reviewed",
+      "text": "{{child.name}} dışarı çıkar çıkmaz bir şey gördü. Yerde {{discovery.name}} duruyordu.",
+      "requiredSlots": [
+        "child.name",
+        "discovery.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_na_d05"
+    },
+    {
+      "id": "a3_na_d06",
+      "visual": [
+        {
+          "subject": "discovery",
+          "presence": "present",
+          "states": [
+            "found"
+          ]
+        }
+      ],
+      "visualReview": "reviewed",
+      "text": "{{child.name}} etrafa bakındı. Biraz ileride {{discovery.name}} vardı.",
+      "requiredSlots": [
+        "child.name",
+        "discovery.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_na_d06"
+    },
+    {
+      "id": "a3_na_d07",
+      "visual": [],
+      "visualReview": "reviewed",
+      "text": "{{child.name}} sabahtan beri oynamak istiyordu. Sonunda dışarı çıktı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_na_d07"
+    },
+    {
+      "id": "a3_na_d08",
+      "visual": [],
+      "visualReview": "reviewed",
+      "text": "Bir, iki, üç. {{child.name}} zıplayarak geldi ve durdu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_na_d08"
     }
   ]
 }
