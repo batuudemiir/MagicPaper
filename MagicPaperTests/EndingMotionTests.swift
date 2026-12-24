@@ -197,7 +197,9 @@ final class EndingMotionTests: XCTestCase {
         player.play(.night, rolls: false, pulls: true, cues: [])
         XCTAssertNil(player.start)
         XCTAssertNil(player.pull)
-        try await Task.sleep(for: .milliseconds(300))
+        // Yavaş makinede ilk kare saniyeler sürebilir: sabit süre değil, başlangıç beklenir.
+        let limit = Date().addingTimeInterval(15)
+        while player.start == nil, Date() < limit { try await Task.sleep(for: .milliseconds(20)) }
         XCTAssertNotNil(player.start)
         XCTAssertEqual(player.start, player.pull)
         player.stop()
