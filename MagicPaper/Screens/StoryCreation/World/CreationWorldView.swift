@@ -457,13 +457,13 @@ struct CreationWorldView: View {
         guard !busy, stage == .mode else { return }
         busy = true
         MPSpeech.shared.stop()
-        let isLast = !asksTopic(mode)
         withAnimation(MP.M.gated(MP.M.base)) { chosenMode = mode }
         send(CreationFlightCargo(kind: .picture(mode.sceneAsset), from: frames.rects[mode.rawValue]))
         run {
             try await land {
                 coverMode = mode
-                isLastAnswer = isLast
+                // Resim kitaba konunca sorulur: dokunuşun kendi hareketi beklemez.
+                isLastAnswer = !asksTopic(mode)
             }
             if mode != .bedtime, let picked { moves[picked, default: 0] += 1 }
             let total = mode == .bedtime ? MP.M.CreationBeat.modeNight : MP.M.CreationBeat.mode
