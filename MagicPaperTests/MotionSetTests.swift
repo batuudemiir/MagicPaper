@@ -83,11 +83,25 @@ final class MotionSetTests: XCTestCase {
         XCTAssertLessThan(limb.root, limb.full)
     }
 
-    func testCheerArmsKeepTheirOwnEdges() {
+    /// Sevinçte pati yanağın önünde: kalktığı yer yanağın kendi tüyüyle kapanır, yanak çekilmez.
+    func testCheerArmsLeaveTheCheekAlone() throws {
         let rig = RagiRig.of(.cheer)
-        XCTAssertNotNil(rig.limb)
-        XCTAssertNotNil(rig.limbLeft)
-        XCTAssertGreaterThan(rig.limb?.band ?? 0, 0)
+        let palms = [(try XCTUnwrap(rig.limb), CGPoint(x: 0.85, y: 0.41)),
+                     (try XCTUnwrap(rig.limbLeft), CGPoint(x: 0.33, y: 0.46))]
+        for (limb, palm) in palms {
+            XCTAssertGreaterThanOrEqual(limb.cover.count, 3)
+            XCTAssertLessThan(limb.share, 1)
+            let cover = CGMutablePath()
+            cover.addLines(between: limb.cover)
+            cover.closeSubpath()
+            XCTAssertTrue(cover.contains(palm), "\(palm)")
+        }
+        let right = try XCTUnwrap(rig.limb), edge = CGMutablePath()
+        edge.addLines(between: right.edge)
+        edge.closeSubpath()
+        for cheek in [CGPoint(x: 0.74, y: 0.40), CGPoint(x: 0.70, y: 0.44), CGPoint(x: 0.76, y: 0.34)] {
+            XCTAssertFalse(edge.contains(cheek), "\(cheek)")
+        }
     }
 
     // MARK: - Kâğıt

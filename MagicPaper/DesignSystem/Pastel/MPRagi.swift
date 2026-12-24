@@ -220,9 +220,10 @@ enum RagiMotion {
 struct RagiRig {
     struct Bone { let pivot: CGPoint, center: CGPoint, radius: CGFloat }
     /// Havadaki kol: daire değil, kolun kendi sınırı. Omuzda (`root`) durur, `full`
-    /// uzaklıkta tam döner. `band` sıfırsa kolun çevresi boştur ve kol yanağın
-    /// önünden geçer; değilse yanağa değen kenar o genişlikte yumuşar.
-    struct Limb { let pivot: CGPoint, root: CGFloat, full: CGFloat, band: CGFloat, edge: [CGPoint] }
+    /// uzaklıkta tam döner. `cover` boşsa kolun arkası boştur, eski yeri silinir. Doluysa pati
+    /// yanağın önündedir: eski yeri, `cover` sınırının dışındaki tüyle kapanır. O zaman kol
+    /// `share` kadar az döner ki kapanan şerit ince kalsın.
+    struct Limb { let pivot: CGPoint, root: CGFloat, full: CGFloat, share: Double, edge: [CGPoint], cover: [CGPoint] }
     struct Eye { let center: CGPoint, rx: CGFloat, ry: CGFloat }
 
     var head: Bone?
@@ -242,15 +243,15 @@ struct RagiRig {
         Eye(center: CGPoint(x: x, y: y), rx: rx, ry: ry)
     }
 
-    private static func limb(_ px: CGFloat, _ py: CGFloat, root: CGFloat, full: CGFloat, band: CGFloat,
-                             _ edge: [(CGFloat, CGFloat)]) -> Limb {
-        Limb(pivot: CGPoint(x: px, y: py), root: root, full: full, band: band,
-             edge: edge.map { CGPoint(x: $0.0, y: $0.1) })
+    private static func limb(_ px: CGFloat, _ py: CGFloat, root: CGFloat, full: CGFloat, share: Double = 1,
+                             _ edge: [(CGFloat, CGFloat)], cover: [(CGFloat, CGFloat)] = []) -> Limb {
+        Limb(pivot: CGPoint(x: px, y: py), root: root, full: full, share: share,
+             edge: edge.map { CGPoint(x: $0.0, y: $0.1) }, cover: cover.map { CGPoint(x: $0.0, y: $0.1) })
     }
 
     // Kol sınırları çizimin saydamlığından ölçüldü (24 Aralık 2026).
     /// Yanakla pati arasındaki ince boşluktan geçer.
-    private static let wavingArm = limb(0.745, 0.55, root: 0.08, full: 0.22, band: 0, [
+    private static let wavingArm = limb(0.745, 0.55, root: 0.08, full: 0.22, [
         (0.703, 0.493), (0.7256, 0.4907), (0.771, 0.469), (0.808, 0.445), (0.831, 0.4215),
         (0.8376, 0.4146), (0.8489, 0.403), (0.8489, 0.391), (0.8511, 0.3853), (0.8545, 0.3794),
         (0.8601, 0.3735), (0.8669, 0.3706), (0.8803, 0.3706), (0.884, 0.359), (0.889, 0.353),
@@ -258,7 +259,7 @@ struct RagiRig {
         (0.78, 0.7), (0.765, 0.62), (0.757, 0.6), (0.742, 0.545), (0.72, 0.512)
     ])
     /// Pati yanağın önünde: sınır parmakları izler.
-    private static let cheerArm = limb(0.725, 0.53, root: 0.06, full: 0.16, band: 0.045, [
+    private static let cheerArm = limb(0.725, 0.53, root: 0.06, full: 0.16, share: 0.5, [
         (0.699, 0.476), (0.721, 0.461), (0.742, 0.442), (0.763, 0.427), (0.779, 0.41),
         (0.783, 0.397), (0.784, 0.3745), (0.789, 0.361), (0.802, 0.356), (0.814, 0.36),
         (0.819, 0.369), (0.8205, 0.379), (0.8325, 0.363), (0.844, 0.357), (0.853, 0.3557),
@@ -266,9 +267,16 @@ struct RagiRig {
         (0.893, 0.427), (0.88, 0.447), (0.854, 0.45), (0.841, 0.461), (0.822, 0.4856),
         (0.8, 0.5175), (0.7696, 0.557), (0.745, 0.584), (0.737, 0.575), (0.732, 0.53),
         (0.715, 0.5)
+    ], cover: [
+        // Parmak aralarını atlar.
+        (0.699, 0.476), (0.721, 0.461), (0.742, 0.442), (0.763, 0.427), (0.776, 0.41),
+        (0.779, 0.392), (0.781, 0.372), (0.788, 0.359), (0.802, 0.353), (0.83, 0.352),
+        (0.853, 0.352), (0.868, 0.355), (0.885, 0.372), (0.9, 0.392), (0.897, 0.43),
+        (0.88, 0.452), (0.841, 0.468), (0.8, 0.5175), (0.7696, 0.557), (0.745, 0.584),
+        (0.737, 0.575), (0.732, 0.53), (0.715, 0.5)
     ])
     /// Sol pati, aynı kural.
-    private static let cheerArmLeft = limb(0.47, 0.55, root: 0.075, full: 0.17, band: 0.045, [
+    private static let cheerArmLeft = limb(0.47, 0.55, root: 0.075, full: 0.17, share: 0.5, [
         (0.486, 0.503), (0.464, 0.49), (0.443, 0.473), (0.422, 0.4607), (0.4, 0.45),
         (0.385, 0.439), (0.3826, 0.423), (0.378, 0.407), (0.368, 0.3995), (0.3577, 0.399),
         (0.349, 0.4055), (0.346, 0.416), (0.344, 0.4216), (0.333, 0.411), (0.32, 0.4066),
@@ -277,6 +285,13 @@ struct RagiRig {
         (0.292, 0.498), (0.336, 0.507), (0.3577, 0.525), (0.372, 0.537), (0.3897, 0.555),
         (0.411, 0.5746), (0.429, 0.5906), (0.448, 0.605), (0.461, 0.601), (0.493, 0.566),
         (0.5036, 0.544), (0.502, 0.523)
+    ], cover: [
+        (0.486, 0.503), (0.464, 0.49), (0.443, 0.473), (0.422, 0.4607), (0.4, 0.45),
+        (0.388, 0.439), (0.386, 0.423), (0.381, 0.405), (0.369, 0.396), (0.3577, 0.395),
+        (0.33, 0.399), (0.302, 0.404), (0.294, 0.414), (0.28, 0.434), (0.272, 0.452),
+        (0.278, 0.466), (0.279, 0.4767), (0.281, 0.494), (0.292, 0.502), (0.336, 0.511),
+        (0.3577, 0.525), (0.372, 0.537), (0.3897, 0.555), (0.411, 0.5746), (0.429, 0.5906),
+        (0.448, 0.605), (0.461, 0.601), (0.493, 0.566), (0.5036, 0.544), (0.502, 0.523)
     ])
 
     /// Yeni çizim gelince yalnızca bu tablolar değişir.
@@ -481,10 +496,11 @@ private struct RagiBonesEffect: ViewModifier {
                 let (ap, aa) = Self.args(rig.arm, frame.arm, area)
                 let (lp, la) = Self.args(rig.earLeft, -frame.ear, area)
                 let (rp, ra) = Self.args(rig.earRight, frame.ear, area)
-                let (kp, kr, ke) = Self.args(rig.limb, frame.arm, area)
-                let (mp, mr, me) = Self.args(rig.limbLeft, -frame.arm, area)
+                let (kp, kr, ke, kc) = Self.args(rig.limb, frame.arm, area)
+                let (mp, mr, me, mc) = Self.args(rig.limbLeft, -frame.arm, area)
                 return effect.layerEffect(
-                    ShaderLibrary.ragiBones(hp, ha, tp, ta, ap, aa, lp, la, rp, ra, kp, kr, ke, mp, mr, me),
+                    ShaderLibrary.ragiBones(hp, ha, tp, ta, ap, aa, lp, la, rp, ra,
+                                            kp, kr, ke, kc, mp, mr, me, mc),
                     maxSampleOffset: CGSize(width: width * 0.25, height: width * 0.25))
             }
             .padding(-margin)
@@ -496,17 +512,19 @@ private struct RagiBonesEffect: ViewModifier {
         return (.float3(pivot.x, pivot.y, angle), .float3(center.x, center.y, bone.radius * area.width))
     }
 
-    nonisolated private static func args(_ limb: RagiRig.Limb?, _ angle: Double, _ area: CGRect) -> (Shader.Argument, Shader.Argument, Shader.Argument) {
+    nonisolated private static func args(_ limb: RagiRig.Limb?, _ angle: Double, _ area: CGRect) -> (Shader.Argument, Shader.Argument, Shader.Argument, Shader.Argument) {
         // Boş dizi gölgelendiriciye gitmez; iki sayı "kol yok" demektir.
-        guard let limb else { return (.float3(0, 0, 0), .float3(0, 0, 0), .floatArray([0, 0])) }
+        guard let limb else { return (.float3(0, 0, 0), .float3(0, 0, 0), .floatArray([0, 0]), .floatArray([0, 0])) }
         let pivot = place(limb.pivot, area)
-        let edge = limb.edge.flatMap { point -> [Float] in
-            let p = place(point, area)
-            return [Float(p.x), Float(p.y)]
+        let flat = { (points: [CGPoint]) -> [Float] in
+            points.flatMap { point -> [Float] in
+                let p = place(point, area)
+                return [Float(p.x), Float(p.y)]
+            }
         }
-        return (.float3(pivot.x, pivot.y, angle),
-                .float3(limb.root * area.width, limb.full * area.width, limb.band * area.width),
-                .floatArray(edge))
+        return (.float3(pivot.x, pivot.y, angle * limb.share),
+                .float3(limb.root * area.width, limb.full * area.width, 0.004 * area.width),
+                .floatArray(flat(limb.edge)), .floatArray(limb.cover.isEmpty ? [0, 0] : flat(limb.cover)))
     }
 
     nonisolated private static func place(_ point: CGPoint, _ area: CGRect) -> CGPoint {
