@@ -346,7 +346,7 @@ private struct RoomIconMove: ViewModifier {
 }
 
 #Preview("Alt ayar") {
-    ParentWorldPage("Masal güvenliği", subtitle: "Masallar iki kez kontrol edilir", prop: .shield, sky: .cat, onBack: {}) {
+    ParentWorldPage("Ses ve titreşim", prop: .bell, sky: .cat, onBack: {}) {
         ParentSection(title: "Akşam") {
             ParentRowButton(systemImage: "bell", title: "Masal saati") {}
         }

@@ -17,13 +17,6 @@ struct YearbookTip: Tip {
     var image: Image? { Image(systemName: "calendar") }
 }
 
-/// Ayarlar: akıllı hatırlatma (Faz 14).
-struct SmartReminderTip: Tip {
-    var title: Text { Text("Sakin hatırlatma") }
-    var message: Text? { Text("Masal okunan akşam hatırlatma gelmez. Gelen bildirim o akşamın masalını söyler.") }
-    var image: Image? { Image(systemName: "bell") }
-}
-
 /// İpucu ebeveyn kartı gibi durur. Sistemin kendi görünümünde yazılar en büyük
 /// yazı boyutunda tam büyümüyordu (24 Aralık 2026).
 struct MPParentTipStyle: TipViewStyle {

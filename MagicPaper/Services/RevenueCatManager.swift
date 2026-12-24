@@ -253,6 +253,13 @@ class RevenueCatManager: ObservableObject {
     var isPremium: Bool {
         customerInfo?.entitlements["premium"]?.isActive == true
     }
+
+    /// Ayarlar'daki Abonelik sayfası için: dönem, tarih, yenilenip yenilenmeyeceği.
+    var planDetail: MPPlanDetail? {
+        guard let premium = customerInfo?.entitlements["premium"], premium.isActive else { return nil }
+        return MPPlanDetail(productID: premium.productIdentifier, date: premium.expirationDate,
+                            renews: premium.willRenew, isTrial: premium.periodType == .trial)
+    }
     
     var activeSubscriptionTier: SubscriptionManager.SubscriptionTier {
         guard let customerInfo = customerInfo,
@@ -410,6 +417,8 @@ class RevenueCatManager: ObservableObject {
     }
 
     var isPremium: Bool { false }
+
+    var planDetail: MPPlanDetail? { nil }
 
     func localizedPrice(for tier: SubscriptionManager.SubscriptionTier,
                         period: BillingPeriod = .monthly) -> String? { nil }

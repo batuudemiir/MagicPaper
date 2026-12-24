@@ -26,16 +26,24 @@ struct ParentRouteView: View {
             if let profile = profile(id) { SpecialDaysView(profile: profile) }
         case .profileHub(let id):
             if let profile = profile(id) { ProfileHubView(profile: profile) }
-        case .safety:
-            ParentSafetyView(onBack: close)
         case .settings:
             SettingsView(onBack: close)
+        case .evening:
+            ParentEveningView(onBack: close)
         case .reading:
             ParentReadingView(onBack: close)
         case .support:
             ParentSupportView(onBack: close)
+        case .sound:
+            ParentSoundView(onBack: close)
+        case .stars:
+            ParentStarsView(onBack: close)
+        case .subscription:
+            ParentSubscriptionView(onBack: close)
         case .account:
-            SettingsView(onBack: close, accountOnly: true)
+            ParentAccountView(onBack: close)
+        case .privacy:
+            PrivacyAndDataView(onBack: close)
         case .profileEdit(let id):
             if let profile = profile(id) {
                 ProfileCreationView(mode: .addAnother, onCreated: { _ in

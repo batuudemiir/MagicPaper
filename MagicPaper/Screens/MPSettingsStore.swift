@@ -29,6 +29,9 @@ final class MPSettingsStore: ObservableObject {
     /// Günlük okuma bütçesi, dakika. Ekrandaki "Günde 30 dakika" sabit bir
     /// metindi; artık seçilen değerin kendisi.
     @Published var screenLimitMinutes: Int { didSet { d.set(screenLimitMinutes, forKey: K.screenLimitMinutes) } }
+    /// Birden çok çocuk varsa her birinin kendi süresi, dakika (24 Aralık 2026).
+    /// Kaydı olmayan çocuk `screenLimitMinutes`'i kullanır.
+    @Published var childLimits: [String: Int] { didSet { d.set(childLimits, forKey: K.childLimits) } }
     /// Hatırlatma saati. "Her akşam 20.30" da sabit bir metindi — çocuğu
     /// 19.30'da yatan bir evde işe yaramaz bir saat.
     @Published var reminderHour: Int { didSet { d.set(reminderHour, forKey: K.reminderHour) } }
@@ -83,6 +86,7 @@ final class MPSettingsStore: ObservableObject {
         static let approve = "mp_approveBeforeShow"
         static let screenLimit = "mp_screenLimit"
         static let screenLimitMinutes = "mp_screenLimitMinutes"
+        static let childLimits = "mp_childReadingLimits"
         static let reminderHour = "mp_reminderHour"
         static let reminderMinute = "mp_reminderMinute"
         static let haptics = "mp_haptics"
@@ -98,11 +102,13 @@ final class MPSettingsStore: ObservableObject {
     }
 
     private init() {
-        // Tasarımdaki varsayılanlar: hatırlatma kapalı, ekran süresi açık.
+        // Hatırlatma ve süre sınırı kapalı başlar. Sınır 24 Aralık 2026'ya kadar açık
+        // geliyordu; ebeveyn koymadığı bir sınırla masalın yarım kaldığını görüyordu
+        // (karar: Batuhan). Eski kurulumların seçimi değişmez.
         if !d.bool(forKey: K.seeded) {
             // Faz 14: varsayılan kapalı. İlk masal bittikten sonra sorulur (Faz 8).
             d.set(false, forKey: K.reminder)
-            d.set(true, forKey: K.screenLimit)
+            d.set(false, forKey: K.screenLimit)
             d.set(false, forKey: K.readAloud)
             d.set(MP.ReadSize.normal.rawValue, forKey: K.readSize)
             d.set(true, forKey: K.seeded)
@@ -142,6 +148,7 @@ final class MPSettingsStore: ObservableObject {
         // ne ise o.
         let storedLimit = d.integer(forKey: K.screenLimitMinutes)
         screenLimitMinutes = storedLimit > 0 ? storedLimit : 30
+        childLimits = d.dictionary(forKey: K.childLimits) as? [String: Int] ?? [:]
         reminderHour = d.object(forKey: K.reminderHour) == nil ? 20 : d.integer(forKey: K.reminderHour)
         reminderMinute = d.object(forKey: K.reminderMinute) == nil ? 30 : d.integer(forKey: K.reminderMinute)
         // Uyku saati (FAZ 17): varsayılan açık, 20.30. Güvenlik ayarlarında
@@ -155,6 +162,21 @@ final class MPSettingsStore: ObservableObject {
         easyReading = d.bool(forKey: K.easyReading)
         bedtimeHour = d.object(forKey: K.bedtimeHour) == nil ? 20 : d.integer(forKey: K.bedtimeHour)
         bedtimeMinute = d.object(forKey: K.bedtimeMinute) == nil ? 30 : d.integer(forKey: K.bedtimeMinute)
+    }
+
+    /// Bu çocuğun günlük süresi, bugüne eklenen dakikalar hariç.
+    func limitMinutes(for child: UUID?) -> Int {
+        child.flatMap { childLimits[$0.uuidString] } ?? screenLimitMinutes
+    }
+
+    /// Tek çocukta genel değer değişir; sonradan eklenen kardeş onunla başlar.
+    func setLimitMinutes(_ minutes: Int, for child: UUID, among children: Int) {
+        if children > 1 {
+            childLimits[child.uuidString] = minutes
+        } else {
+            childLimits = [:]
+            screenLimitMinutes = minutes
+        }
     }
 
     var speechRate: MPSpeechRate {

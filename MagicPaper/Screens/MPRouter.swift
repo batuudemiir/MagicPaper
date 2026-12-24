@@ -39,11 +39,11 @@ enum MPTab: String, CaseIterable {
 }
 
 /// Ebeveyn alanının eski sekmeleri. 14 Kasım 2026'dan beri oda tek sayfa
-/// ("Büyükler için"); Güvenlik ve Ayarlar o sayfadan itilen alt sayfalar
-/// (`MPParentRoute.safety`, `.settings`). Değer yalnızca açılış argümanı ve
+/// ("Büyükler için"); Ayarlar oradan itilir (`MPParentRoute.settings`), konular
+/// Ayarlar'dan. "Masal güvenliği" 24 Aralık 2026'da konularına dağıldı. Değer yalnızca açılış argümanı ve
 /// yığını sıfırlamak için kalıyor.
 enum MPParentTab: String, CaseIterable {
-    case overview, safety, settings
+    case overview, settings
 }
 
 // MARK: - Ebeveyn alt sayfaları
@@ -61,11 +61,16 @@ enum MPParentRoute: Identifiable, Hashable {
     case profileEdit(UUID)       // Çocuğun adı, rengi ve yaş bandı
     case profileHub(UUID)        // Çocuk profil sayfası (Faz 7; önceden sheet)
     case specialDays(UUID)       // E6 · Özel günler, profil sayfasından
-    case safety                  // 31 · Masal güvenliği (14 Kasım 2026'ya kadar sekme)
-    case account
-    case settings                // 32 · Ayarlar (14 Kasım 2026'ya kadar sekme)
-    case reading                 // Okuma ve uyku: uyku saati, günlük süre (23 Aralık 2026)
-    case support                 // Yardım ve destek (23 Aralık 2026'ya kadar sheet)
+    case settings                // 32 · Ayarlar: konuların listesi
+    // Ayarlar'ın konuları (24 Aralık 2026)
+    case evening                 // Uyku saati, hatırlatma, akşam sırası
+    case reading                 // Günlük süre, yazı, konuşalım soruları
+    case sound                   // Sesler, titreşim, sesli okuma
+    case stars                   // Yıldız ve süsler
+    case subscription            // Plan, yönet, geri yükle
+    case account                 // Giriş, oturum, silme
+    case privacy                 // Gizlilik ve veri
+    case support                 // Yardım
 
     var id: String {
         switch self {
@@ -78,9 +83,13 @@ enum MPParentRoute: Identifiable, Hashable {
         case .shareLink: return "shareLink"
         case .familyCharacters(let i): return "familyCharacters-\(i)"
         case .bookCharacter(let i): return "bookCharacter-\(i)"
-        case .safety: return "safety"
         case .settings: return "settings"
+        case .evening: return "evening"
         case .reading: return "reading"
+        case .sound: return "sound"
+        case .stars: return "stars"
+        case .subscription: return "subscription"
+        case .privacy: return "privacy"
         case .support: return "support"
         case .account: return "account"
         }
@@ -93,9 +102,14 @@ enum MPParentRoute: Identifiable, Hashable {
         case "voiceRecording": self = .voiceRecording
         case "familyMembers": self = .familyMembers
         case "shareLink": self = .shareLink
-        case "safety": self = .safety
         case "settings": self = .settings
+        case "evening": self = .evening
         case "reading": self = .reading
+        case "sound": self = .sound
+        case "stars": self = .stars
+        case "subscription": self = .subscription
+        case "account": self = .account
+        case "privacy": self = .privacy
         case "support": self = .support
         default: return nil
         }

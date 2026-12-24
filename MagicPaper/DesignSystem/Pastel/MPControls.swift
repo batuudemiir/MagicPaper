@@ -88,20 +88,36 @@ struct MPSegmented<Value: Hashable>: View {
     }
 }
 
-/// Toggle tint = action purple; off track = actionDisabled.
+/// Anahtarın çizimi. Kapalıyken koyu kenar ve koyu düğme: açık gri dolgu kâğıdın
+/// üstünde 1,4:1 kalıyordu (24 Aralık 2026). Açıkken mor dolgu, beyaz düğme.
+struct MPSwitchTrack: View {
+    let isOn: Bool
+
+    var body: some View {
+        Capsule()
+            .fill(isOn ? MPColor.actionPrimary : MPColor.backgroundSurface)
+            .overlay { if !isOn { Capsule().strokeBorder(MPColor.textSecondary, lineWidth: 2) } }
+            .frame(width: 52, height: 30)
+            .overlay(alignment: isOn ? .trailing : .leading) {
+                Circle()
+                    .fill(isOn ? MPColor.backgroundSurface : MPColor.textSecondary)
+                    .frame(width: isOn ? 24 : 18, height: isOn ? 24 : 18)
+                    .mpShadow(.control)
+                    .padding(isOn ? MPSpacing.xxs : MPSpacing.xs)
+            }
+    }
+}
+
+/// Toggle tint = action purple; off = outlined track. Satırın tamamı çevirir.
 struct MPSwitchStyle: ToggleStyle {
     func makeBody(configuration: Configuration) -> some View {
         Button { withAnimation(MPMotion.spring) { configuration.isOn.toggle() } } label: {
             HStack {
                 configuration.label
                 Spacer(minLength: 12)
-                Capsule()
-                    .fill(configuration.isOn ? MPColor.actionPrimary : MPColor.actionDisabled)
-                    .frame(width: 52, height: 30)
-                    .overlay(alignment: configuration.isOn ? .trailing : .leading) {
-                        Circle().fill(MPColor.backgroundSurface).frame(width: 24, height: 24).mpShadow(.control).padding(MPSpacing.xxs)
-                    }
+                MPSwitchTrack(isOn: configuration.isOn)
             }
+            .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
         .accessibilityAddTraits(.isToggle)

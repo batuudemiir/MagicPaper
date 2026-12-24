@@ -63,11 +63,17 @@ değişiyor.
 └─ Masal yaz   (eylem) → tam ekran: Mod → Kimler → Hazırlanıyor → Okuyucu → Masal sonu
 
 Ebeveyn odası (14 Kasım 2026'dan beri tek sayfa, alt çubuk yok)
-Büyükler için: bu hafta · son masallar · okuma ve uyku · abonelik · daha fazla
-├─ Okuma ve uyku (itilir; 23 Aralık 2026)
+Büyükler için: bu hafta · son masallar · bu akşamın sorusu; başlıkta "Ayarlar" ve "Çocuk modu"
 ├─ Masal kitabı → Paylaş · Abonelik bitti
-├─ Masal güvenliği (itilir)
-└─ Ayarlar (itilir) → Aile · Kendi sesin · Paylaş · Gizlilik · Destek · Giriş (Face ID, büyük şifresi)
+└─ Ayarlar (itilir; 24 Aralık 2026: konuların tek listesi, her satır bugünkü değeri söyler)
+   ├─ çocukların evleri → profil sayfası
+   ├─ Akşam: uyku saati, akşam sırası, Gece kâğıdı, hatırlatma
+   ├─ Okuma: günlük süre (çocuk başına), bugün 15 dakika daha, yazı, konuşalım soruları
+   ├─ Ses ve titreşim · Yıldız ve süsler
+   ├─ Aile üyeleri · Kendi sesin (bayrakta)
+   ├─ Abonelik: plan, yönet, geri yükle
+   ├─ Giriş ve hesap: Face ID, büyük şifresi, oturum, silme → Gizlilik ve veri
+   └─ Yardım: sık sorulanlar, bize yaz
                profil sayfası → Profili düzenle · Masal ailem · Özel günler · Kahraman │ sheet: İlgi alanları
 ```
 

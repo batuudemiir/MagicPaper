@@ -180,6 +180,25 @@ final class NavigationFlowTests: XCTestCase {
     }
 
     /// "Çocuk modu" odayı kapatır, çocuk bıraktığı sekmede olur.
+    /// Ayarlar'ın düğmesi hep başlıkta; satırın tamamı anahtarı çevirir (24 Aralık).
+    func testSettingsAreOneTapAwayAndTheWholeRowToggles() {
+        let app = launch(["-mpStartParent", "YES"])
+        let settings = app.buttons["Ayarlar"]
+        XCTAssertTrue(settings.waitForExistence(timeout: 15))
+        Self.waitUntilStill(settings)
+        settings.tap()
+        XCTAssertTrue(Self.tapHittable(app, startingWith: "Ses ve titreşim", timeout: 5))
+        let row = app.descendants(matching: .any)
+            .matching(NSPredicate(format: "label BEGINSWITH %@", "Titreşim")).firstMatch
+        XCTAssertTrue(row.waitForExistence(timeout: 5))
+        Self.waitUntilStill(row)
+        let before = row.value as? String
+        row.coordinate(withNormalizedOffset: CGVector(dx: 0.3, dy: 0.5)).tap()
+        let changed = NSPredicate { _, _ in (row.value as? String) != before }
+        wait(for: [expectation(for: changed, evaluatedWith: nil)], timeout: 3)
+        row.coordinate(withNormalizedOffset: CGVector(dx: 0.3, dy: 0.5)).tap()
+    }
+
     func testLeavingParentRoomReturnsToKidTab() {
         let app = launch(["-mpStartTab", "library", "-mpStartParent", "YES"])
         let kid = app.buttons["Çocuk modu"]

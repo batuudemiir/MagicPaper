@@ -263,7 +263,7 @@ struct ChildHousesScene: View {
 
 // MARK: - Uyku saati
 
-/// "Okuma ve uyku"nun tepesi: ayı sürükleyince uyku saati değişir, gök kararır,
+/// "Akşam"ın tepesi: ayı sürükleyince uyku saati değişir, gök kararır,
 /// evin ışıkları söner. Ayarlanabilir öğe; altındaki saat satırı aynı değeri verir.
 struct BedtimeScene: View {
     static let height: CGFloat = 168
