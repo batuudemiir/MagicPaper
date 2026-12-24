@@ -95,7 +95,13 @@ final class MotionSetTests: XCTestCase {
             cover.addLines(between: limb.cover)
             cover.closeSubpath()
             XCTAssertTrue(cover.contains(palm), "\(palm)")
+            // Dışarı ne kadar savrulursa savrulsun kapanan yer patinin arkasında kalır.
+            let side: Double = limb.pivot.x > 0.5 ? 1 : -1
+            XCTAssertEqual(abs(limb.turn(side * 0.4)), RagiRig.Limb.openLimit, accuracy: 0.001)
+            XCTAssertEqual(limb.turn(-side * 0.1), -side * 0.1 * limb.share, accuracy: 1e-9)
         }
+        let waving = try XCTUnwrap(RagiRig.of(.waving).limb)
+        XCTAssertEqual(waving.turn(0.2), 0.2, accuracy: 1e-9)
         let right = try XCTUnwrap(rig.limb), edge = CGMutablePath()
         edge.addLines(between: right.edge)
         edge.closeSubpath()

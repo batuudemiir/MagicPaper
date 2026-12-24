@@ -223,7 +223,19 @@ struct RagiRig {
     /// uzaklıkta tam döner. `cover` boşsa kolun arkası boştur, eski yeri silinir. Doluysa pati
     /// yanağın önündedir: eski yeri, `cover` sınırının dışındaki tüyle kapanır. O zaman kol
     /// `share` kadar az döner ki kapanan şerit ince kalsın.
-    struct Limb { let pivot: CGPoint, root: CGFloat, full: CGFloat, share: Double, edge: [CGPoint], cover: [CGPoint] }
+    struct Limb {
+        let pivot: CGPoint, root: CGFloat, full: CGFloat, share: Double, edge: [CGPoint], cover: [CGPoint]
+
+        /// Yanaktan dışarı açılırken en çok bu kadar: daha fazlasında kapanan yer görünüyordu.
+        static let openLimit = 0.035
+
+        /// Çizilecek açı. Dışarı yumuşakça sınırlanır, yanağa doğru serbesttir.
+        func turn(_ swing: Double) -> Double {
+            let angle = swing * share, side: Double = pivot.x > 0.5 ? 1 : -1
+            guard !cover.isEmpty, angle * side > 0 else { return angle }
+            return side * Self.openLimit * tanh(abs(angle) / Self.openLimit)
+        }
+    }
     struct Eye { let center: CGPoint, rx: CGFloat, ry: CGFloat }
 
     var head: Bone?
@@ -523,7 +535,7 @@ private struct RagiBonesEffect: ViewModifier {
                 return [Float(p.x), Float(p.y)]
             }
         }
-        return (.float3(pivot.x, pivot.y, angle * limb.share),
+        return (.float3(pivot.x, pivot.y, limb.turn(angle)),
                 .float3(limb.root * area.width, limb.full * area.width, 0.004 * area.width),
                 .floatArray(flat(limb.edge)), .floatArray(limb.cover.isEmpty ? [0, 0] : flat(limb.cover)))
     }
