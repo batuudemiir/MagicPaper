@@ -1,3 +1,9 @@
+### 2026-12-24 · claude/project-thread-rff1yz · Konu yalnızca işe yaradığında sorulur
+
+- 5-6 yaşta beş arkadaştan biri seçilince konu sorulmaz: konu seçmek arkadaşın kendi kitaplarını kapatıyordu. Öbür durumlarda konu ancak en az iki seçenek varsa sorulur.
+- Etkin özel günler konu olmasa da üçüncü adımda karodur. Konu sorulmayacaksa üst çubuk türde dolar.
+- Dosyalar: `StoryChoiceSource`, `StoryCreationFlow`, `CreationWorldView`. Test: `LittleFriendFirstTests`.
+
 ### 2026-12-24 · claude/project-thread-0p1ish · Büyükler için, simülatörden sonra küçük düzeltmeler
 
 - Gündüz sayfalarında bulutun tepesi düz kesilmiyor, başlığın arkasına uzanıyor.

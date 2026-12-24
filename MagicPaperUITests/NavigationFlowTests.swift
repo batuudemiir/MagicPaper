@@ -75,7 +75,7 @@ final class NavigationFlowTests: XCTestCase {
         let app = launch()
         app.kidTab("Masal yaz").tap()
         Self.chooseFriend(app, face: "Tarçın", invitation: "Tarçın gelsin")
-        Self.chooseModeAndTopic(app)
+        Self.chooseModeAndTopic(app, asksTopic: false)
         XCTAssertFalse(app.buttons["Masalı yaz"].exists, "son seçim masalı yazar, ayrı düğme yok")
         // Yazılıyor ekranında düğme yok; masal kendiliğinden açılır (17 Aralık 2026).
         XCTAssertTrue(app.buttons["Kapat"].waitForExistence(timeout: 30), "masal kendiliğinden açıldı")
@@ -126,9 +126,12 @@ final class NavigationFlowTests: XCTestCase {
         return false
     }
 
-    static func chooseModeAndTopic(_ app: XCUIApplication) {
+    /// Konu yalnızca işe yaradığında sorulur (24 Aralık 2026): örnek çocuk 6 yaşında,
+    /// beş arkadaştan biriyle sorulmaz, Sürpriz'le sorulur.
+    static func chooseModeAndTopic(_ app: XCUIApplication, asksTopic: Bool = true) {
         XCTAssertTrue(tapHittable(app, startingWith: "Maceraya çıkalım", timeout: 10))
-        _ = tapHittable(app, startingWith: "Fark etmez", timeout: 5)
+        guard asksTopic else { return }
+        XCTAssertTrue(tapHittable(app, startingWith: "Fark etmez", timeout: 10), "konu sorulmadı")
     }
 
     /// "Sürpriz" arkadaşı seçer; mod ve (varsa) konu yine sorulur, son seçimle
