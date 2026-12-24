@@ -11,6 +11,8 @@ struct RoomSky {
     /// Alt kattaki rengin üstüne binen katmanlar (akşamın kararması).
     var layers: [(color: Color, amount: Double)] = []
     var isNight = false
+    /// Sahnenin ayı (282'lik genişlikte, tepenin üstünden yukarı); yıldızlar ondan uzak durur.
+    var moon: CGPoint?
 
     var ink: Color { isNight ? MP.C.Room.white : MPColor.textPrimary }
 
@@ -22,10 +24,10 @@ struct RoomSky {
     static let cat = RoomSky(color: MP.C.World.catSky)
 
     /// Uyku saatinin göğü: gün batımından geceye.
-    static func evening(_ darkness: Double) -> RoomSky {
+    static func evening(_ darkness: Double, moon: CGPoint? = nil) -> RoomSky {
         RoomSky(color: MP.C.Room.sunset,
                 layers: [(MP.C.Room.dusk, min(1, darkness * 2)), (MP.C.Room.lateNight, max(0, darkness * 2 - 1))],
-                isNight: darkness > 0.3)
+                isNight: darkness > 0.3, moon: moon)
     }
 }
 
@@ -164,7 +166,7 @@ struct ParentWorldPage<Stage: View, Content: View>: View {
 
     private func hillside(_ stage: RoomStage) -> some View {
         ZStack(alignment: .topLeading) {
-            RoomAir(stage: stage, isNight: sky.isNight, still: still || pastSky)
+            RoomAir(stage: stage, isNight: sky.isNight, moon: sky.moon, still: still || pastSky)
             Circle()
                 .fill(MP.C.Room.paper)
                 .frame(width: stage.radius * 2, height: stage.radius * 2)
@@ -191,17 +193,23 @@ private struct OpenSky: Shape {
 private struct RoomAir: View {
     let stage: RoomStage
     let isNight: Bool
+    let moon: CGPoint?
     let still: Bool
+
+    /// `Canvas` kendi sınırının dışına çizemez; bulutların tepesi başlığın arkasına taşar.
+    private var headroom: CGFloat { 40 * stage.unit }
 
     var body: some View {
         TimelineView(.animation(minimumInterval: MP.M.RagiBeat.frame, paused: still)) { timeline in
             let t = still ? 0 : timeline.date.timeIntervalSinceReferenceDate
-            Canvas { context, _ in
+            Canvas { canvas, _ in
                 let u = stage.unit
+                let context = canvas.placed(0, headroom)
                 if isNight {
                     for (i, spot) in Self.stars.enumerated() {
                         let r = spot.2 * u * (1 + 0.25 * CGFloat(sin(t * 1.6 + Double(i) * 2)))
-                        context.star(spot.0 * stage.width, spot.1 * u, r, i % 2 == 0 ? MP.C.introStar : MP.C.Room.white)
+                        let x = spot.0 * stage.width, y = spot.1 * u
+                        context.placed(0, 0, alpha: clearOfMoon(x, y)).star(x, y, r, i % 2 == 0 ? MP.C.introStar : MP.C.Room.white)
                     }
                 } else {
                     for (i, spot) in Self.clouds.enumerated() {
@@ -211,8 +219,17 @@ private struct RoomAir: View {
                 }
             }
         }
+        .padding(.top, -headroom)
         .allowsHitTesting(false)
         .accessibilityHidden(true)
+    }
+
+    /// Ayın ve ışığının üstüne gelen yıldız söner.
+    private func clearOfMoon(_ x: CGFloat, _ y: CGFloat) -> Double {
+        guard let moon else { return 1 }
+        let dx = x - stage.middle - (moon.x - 141) * stage.unit
+        let dy = y - stage.crest + moon.y * stage.unit
+        return MPCurve.part(hypot(dx, dy) / stage.unit, from: 42, to: 54)
     }
 
     private static let clouds: [(CGFloat, CGFloat, CGFloat)] = [(0.13, 26, 0.72), (0.87, 14, 0.86), (0.72, 58, 0.5)]

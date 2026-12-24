@@ -224,7 +224,15 @@ struct EndingPanel<Words: View, Action: View>: View {
         VStack(spacing: MPSpacing.md) {
             ViewThatFits(in: .vertical) {
                 column
-                ScrollView(showsIndicators: false) { column }
+                ScrollView(showsIndicators: false) { column.padding(.bottom, MPSpacing.xl) }
+                    // Sığmayan satır düğmenin üstünde bıçakla kesilmez, solar; kaydırınca tamamı okunur.
+                    .mask {
+                        VStack(spacing: 0) {
+                            Rectangle()
+                            LinearGradient(colors: [.black, .clear], startPoint: .top, endPoint: .bottom)
+                                .frame(height: MPSpacing.xl)
+                        }
+                    }
             }
             .frame(maxHeight: .infinity, alignment: .top)
             action
