@@ -76,7 +76,8 @@ struct CreationFriendPanel: View {
                             .mpText(.body)
                             .foregroundStyle(MPColor.textSecondary)
                             .multilineTextAlignment(.center)
-                            .lineLimit(2, reservesSpace: true)
+                            // En az iki satır; büyük yazıda cümle kesilmez, panel kayar.
+                            .lineLimit(2...)
                             .fixedSize(horizontal: false, vertical: true)
                             .id(seat.id)
                             .transition(.opacity)

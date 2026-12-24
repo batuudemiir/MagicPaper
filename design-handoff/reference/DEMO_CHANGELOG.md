@@ -8,9 +8,20 @@
 - Info.plist: `NSFaceIDUsageDescription`.
 - Test: `ParentGateTests`, `RoomMotionTests`, `NavigationFlowTests` (basılı tutma testi şifreye çevrildi). Dosyalar: `Screens/Parent/Gate`, `Screens/Parent/World`.
 
+### 2026-12-24 · claude/project-thread-rff1yz · "Kim gelsin?" cümlesi büyük yazıda kesilmiyor
+
+- Arkadaşın cümlesi iki satırla sınırlıydı; artık en az iki satır, gerekirse uzar. Dosya: `CreationPanels`.
+
+### 2026-12-24 · claude/project-thread-ah7afe · Masal sonunda küçük düzeltmeler
+
+- "Ana sayfaya dön"e dokununca yazılar hemen çekilir; ana sayfa ondan sonra kurulur.
+- Ellinci masalda ve seride kitabın sayısı kapağın altında, başlığı örtmez. Cildin sırtı başlığın ilk harfine değmez.
+- "Okuma vakti doldu"da ayracın ucu başlığa değmez; arkadaki okuyucu düğmelerine VoiceOver ulaşmaz.
+- Dosyalar: `StoryEndingLeaf`, `EndingParts`, `EndingStage`, `EndingMotion`, `StoryReaderView`.
+
 ### 2026-12-23 · claude/project-thread-zgwkhm · Ad sorusunda klavye
 
-- Klavye açıkken boşluğa dokunmak onu kapatır; bu alan artık ad alanının satırını kapsamıyor.
+- Ad alanının üst ya da alt kenarına dokununca klavye kapanıyordu. Boşluğa dokunma artık dokunulan yere göre karar verir: alanın satırı ve 8 pt çevresi klavyeyi açık tutar.
 - `IntroFlowTests` klavyenin kendiliğinden açıldığını ve alana yeniden dokununca açık kaldığını ayrı ayrı denetler.
 - Dosya: `OnboardingView`. Ortalanan üst çubuk başlığının referans görüntüleri kaydedildi.
 

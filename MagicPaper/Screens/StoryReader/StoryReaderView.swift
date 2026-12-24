@@ -219,6 +219,8 @@ struct StoryReaderView: View {
             }
         }
         .animation(MP.M.gated(MP.M.spring), value: talkOpen)
+        // Okuma vakti dolunca arkadaki sayfa ve düğmeler VoiceOver'a da kapalı.
+        .accessibilityHidden(budgetSpent)
         .overlay {
             if budgetSpent {
                 ReaderTimeUpLeaf(theme: theme, cast: EndingCast(story: story),
