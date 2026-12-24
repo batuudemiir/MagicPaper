@@ -110,12 +110,18 @@ final class NavigationFlowTests: XCTestCase {
         let matches = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", label))
         let end = Date().addingTimeInterval(timeout)
         repeat {
-            if let button = matches.allElementsBoundByIndex.first(where: \.isHittable) {
-                waitUntilStill(button)
+            // `isHittable` kayarak gelen, ucu ekranın dışında kalan düğmede testi düşürür:
+            // önce yer durur ve ekranın içinde olur, sonra sorulur.
+            let window = app.windows.firstMatch.frame
+            let before = matches.allElementsBoundByIndex.map(\.frame)
+            RunLoop.current.run(until: Date().addingTimeInterval(0.3))
+            let buttons = matches.allElementsBoundByIndex
+            let after = buttons.map(\.frame)
+            if before == after,
+               let button = zip(buttons, after).first(where: { window.contains($1) && $0.isHittable })?.0 {
                 button.tap()
                 return true
             }
-            RunLoop.current.run(until: Date().addingTimeInterval(0.3))
         } while Date() < end
         return false
     }
