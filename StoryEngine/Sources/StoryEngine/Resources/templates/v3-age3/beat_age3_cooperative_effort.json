@@ -89,6 +89,83 @@
       "castRoles": [
         "needsCare"
       ]
+    },
+    {
+      "id": "a3_ce_d01",
+      "text": "\"Bir, iki, üç!\" dedi {{child.name}}. İkisi birden başladı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_ce_d01"
+    },
+    {
+      "id": "a3_ce_d02",
+      "text": "\"Sen oradan, ben buradan,\" dedi {{child.name}}.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_ce_d02"
+    },
+    {
+      "id": "a3_ce_d03",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": [
+            "together"
+          ]
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} tuttu, {{companion.name}} itti. Sonra yer değiştirdiler.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_ce_d03"
+    },
+    {
+      "id": "a3_ce_d04",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": [
+            "together"
+          ]
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{companion.name}} eğildi, {{child.name}} yukarı uzandı. Birlikte yetiştiler.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_ce_d04"
+    },
+    {
+      "id": "a3_ce_d05",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": [
+            "together"
+          ]
+        }
+      ],
+      "visualReview": "auto",
+      "text": "Omuz omuza verdiler. \"Şimdi!\" dedi {{companion.name}}.",
+      "requiredSlots": [
+        "companion.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_ce_d05"
     }
   ]
 }

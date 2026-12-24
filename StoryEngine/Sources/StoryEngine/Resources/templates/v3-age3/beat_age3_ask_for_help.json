@@ -46,6 +46,132 @@
       ],
       "move": "h1_ah3h_04",
       "lengthClass": "paired"
+    },
+    {
+      "id": "a3_ah_d01",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} {{companion.name}}'e döndü. \"Sence nasıl olur?\"",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_ah_d01"
+    },
+    {
+      "id": "a3_ah_d02",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "\"Bir fikrin var mı?\" dedi {{child.name}}. {{companion.name}}'in vardı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_ah_d02"
+    },
+    {
+      "id": "a3_ah_d03",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} {{companion.name}}'in yanına gitti. \"Bana gösterir misin?\" dedi.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_ah_d03"
+    },
+    {
+      "id": "a3_ah_d04",
+      "text": "\"Ben bulamadım. Sen baksana,\" dedi {{child.name}}.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_ah_d04"
+    },
+    {
+      "id": "a3_ah_d05",
+      "text": "{{child.name}} elini kaldırdı. \"Yardım lazım!\" diye seslendi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_ah_d05"
+    },
+    {
+      "id": "a3_ah_d06",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "\"Olmuyor,\" dedi {{child.name}}. \"Ben varım,\" dedi {{companion.name}}.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_ah_d06"
+    },
+    {
+      "id": "a3_ah_d07",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} çömeldi ve {{companion.name}}'e fısıldadı: \"Yardım eder misin?\"",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_ah_d07"
+    },
+    {
+      "id": "a3_ah_d08",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} sordu, {{companion.name}} dinledi. Sonra bir yeri gösterdi.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_ah_d08"
     }
   ]
 }

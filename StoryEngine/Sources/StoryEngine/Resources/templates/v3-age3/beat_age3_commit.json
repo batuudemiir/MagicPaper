@@ -158,6 +158,132 @@
       "castRoles": [
         "needsCare"
       ]
+    },
+    {
+      "id": "a3_cm_d01",
+      "text": "\"Ben hazırım,\" dedi {{child.name}}. Ayakkabısını sıkıca bağladı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_cm_d01"
+    },
+    {
+      "id": "a3_cm_d02",
+      "text": "{{child.name}} ceplerini yokladı, sonra \"Başlayalım,\" dedi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_cm_d02"
+    },
+    {
+      "id": "a3_cm_d03",
+      "text": "\"Bunu birlikte çözeriz,\" dedi {{child.name}}.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_cm_d03"
+    },
+    {
+      "id": "a3_cm_d04",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} {{companion.name}}'e baktı. \"Başlıyor muyuz?\" dedi.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_cm_d04"
+    },
+    {
+      "id": "a3_cm_d05",
+      "text": "\"Önce bir bakayım,\" dedi {{child.name}} ve yaklaştı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_cm_d05"
+    },
+    {
+      "id": "a3_cm_d06",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "\"Hazır mısın?\" diye sordu {{companion.name}}. {{child.name}} hazırdı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_cm_d06"
+    },
+    {
+      "id": "a3_cms_d01",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} {{companion.name}}'in yanına çömeldi. \"Ne istersen söyle,\" dedi. \"Ben dinliyorum.\"",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_cms_d01"
+    },
+    {
+      "id": "a3_cms_d02",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} elindekini yere koydu. İki eli boş kaldı. Artık {{companion.name}}'e yardım edebilirdi.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_cms_d02"
+    },
+    {
+      "id": "a3_cms_d03",
+      "text": "\"Gitmiyorum,\" dedi {{child.name}}. Ayakkabılarını çıkardı, bağdaş kurdu. Burada epey kalacaktı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_cms_d03"
+    },
+    {
+      "id": "a3_cms_d04",
+      "text": "{{child.name}} parmaklarıyla saydı. \"Önce bakacağım, sonra yardım edeceğim,\" dedi. \"Sonra yine bakacağım.\"",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_cms_d04"
     }
   ]
 }

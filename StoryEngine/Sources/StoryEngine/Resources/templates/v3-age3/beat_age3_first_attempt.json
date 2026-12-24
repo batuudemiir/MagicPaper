@@ -85,6 +85,87 @@
       ],
       "move": "tp_s34_fa_tp_01",
       "lengthClass": "solo"
+    },
+    {
+      "id": "a3_fa_d01",
+      "text": "{{child.name}} önce sol eliyle denedi. Sonra sağ eliyle. Olmadı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_fa_d01"
+    },
+    {
+      "id": "a3_fa_d02",
+      "text": "\"Bir, iki, üç!\" dedi {{child.name}} ve denedi. Olmadı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_fa_d02"
+    },
+    {
+      "id": "a3_fa_d03",
+      "text": "{{child.name}} bir kez denedi. Sonra başını kaşıdı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_fa_d03"
+    },
+    {
+      "id": "a3_fa_d04",
+      "text": "İlk seferinde olmadı. \"Olsun,\" dedi {{child.name}}.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_fa_d04"
+    },
+    {
+      "id": "a3_fa_d05",
+      "text": "{{child.name}} uğraşırken dilinin ucu dışarı çıktı. Ama olmadı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_fa_d05"
+    },
+    {
+      "id": "a3_fa_d06",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{companion.name}} merakla izledi. {{child.name}} denedi ama olmadı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_fa_d06"
+    },
+    {
+      "id": "a3_fa_d07",
+      "text": "{{child.name}} gözlerini kısıp baktı. Hiçbir şey değişmedi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_fa_d07"
+    },
+    {
+      "id": "a3_fa_d08",
+      "text": "\"Ben yaparım,\" dedi {{child.name}}. Denedi. Olmadı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_fa_d08"
     }
   ]
 }

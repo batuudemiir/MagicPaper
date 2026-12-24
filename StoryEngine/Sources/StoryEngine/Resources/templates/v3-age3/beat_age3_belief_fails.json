@@ -50,6 +50,84 @@
       "requiredSlots": [],
       "move": "h2_bf3_05",
       "lengthClass": "paired"
+    },
+    {
+      "id": "a3_bf_d01",
+      "text": "Ama ortada ne tüy vardı ne de iz.",
+      "requiredSlots": [],
+      "lengthClass": "paired",
+      "move": "a3_bf_d01"
+    },
+    {
+      "id": "a3_bf_d02",
+      "text": "\"Dur bakayım,\" dedi {{child.name}}. \"Bu çok büyük.\"",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_bf_d02"
+    },
+    {
+      "id": "a3_bf_d03",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "Ama {{companion.name}} başını iki yana salladı. \"Bence değil.\"",
+      "requiredSlots": [
+        "companion.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_bf_d03"
+    },
+    {
+      "id": "a3_bf_d04",
+      "text": "{{child.name}} ellerini beline koydu. Burada bir gariplik vardı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_bf_d04"
+    },
+    {
+      "id": "a3_bf_d05",
+      "text": "Ama hiç öyle kokmuyordu. {{child.name}} bir daha kokladı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_bf_d05"
+    },
+    {
+      "id": "a3_bf_d06",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "\"Emin misin?\" diye sordu {{companion.name}}. {{child.name}} yeniden baktı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_bf_d06"
+    },
+    {
+      "id": "a3_bf_d07",
+      "text": "Ama {{child.name}} dokununca şaşırdı. Hiç beklediği gibi değildi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_bf_d07"
     }
   ]
 }

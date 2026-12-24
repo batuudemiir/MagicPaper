@@ -52,6 +52,78 @@
       ],
       "move": "h2_in3_05",
       "lengthClass": "paired"
+    },
+    {
+      "id": "a3_in_d01",
+      "text": "{{child.name}} sustu. Sessiz olunca başlıyor, ses gelince duruyordu!",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_in_d01"
+    },
+    {
+      "id": "a3_in_d02",
+      "text": "{{child.name}} elini uzattı. Eli yaklaşınca başlıyor, uzaklaşınca duruyordu!",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_in_d02"
+    },
+    {
+      "id": "a3_in_d03",
+      "text": "{{child.name}} el çırptı. Her çırpışta yeniden başlıyordu!",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_in_d03"
+    },
+    {
+      "id": "a3_in_d04",
+      "text": "\"Şimdi gördüm!\" dedi {{child.name}}. \"Dokununca oluyor, bırakınca duruyor.\"",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_in_d04"
+    },
+    {
+      "id": "a3_in_d05",
+      "text": "{{child.name}} yavaş yapınca oluyordu. Acele edince duruyordu!",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_in_d05"
+    },
+    {
+      "id": "a3_in_d06",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{companion.name}} üfledi, yeniden başladı. {{child.name}} nedenini bulmuştu!",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_in_d06"
+    },
+    {
+      "id": "a3_in_d07",
+      "text": "{{child.name}} bir kez zıpladı. Zıplayınca başlıyordu!",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_in_d07"
     }
   ]
 }

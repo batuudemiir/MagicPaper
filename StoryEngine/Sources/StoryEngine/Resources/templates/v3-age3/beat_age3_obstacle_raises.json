@@ -35,6 +35,72 @@
       "requiredSlots": [],
       "move": "h1_ob3h_04",
       "lengthClass": "paired"
+    },
+    {
+      "id": "a3_ob_d01",
+      "text": "Parmak uçlarında yükseldiler. Ama boyları yetmedi.",
+      "requiredSlots": [],
+      "lengthClass": "paired",
+      "move": "a3_ob_d01"
+    },
+    {
+      "id": "a3_ob_d02",
+      "text": "Ama iş sandıklarından büyüktü. İkisi birden durup baktı.",
+      "requiredSlots": [],
+      "lengthClass": "paired",
+      "move": "a3_ob_d02"
+    },
+    {
+      "id": "a3_ob_d03",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "\"Bu biraz zormuş,\" dedi {{companion.name}}.",
+      "requiredSlots": [
+        "companion.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_ob_d03"
+    },
+    {
+      "id": "a3_ob_d04",
+      "text": "Ama bunu daha önce hiç yapmamışlardı.",
+      "requiredSlots": [],
+      "lengthClass": "paired",
+      "move": "a3_ob_d04"
+    },
+    {
+      "id": "a3_ob_d05",
+      "text": "Ama iki el yetmiyordu. Daha çok el gerekiyordu.",
+      "requiredSlots": [],
+      "lengthClass": "paired",
+      "move": "a3_ob_d05"
+    },
+    {
+      "id": "a3_ob_d06",
+      "text": "Ama nasıl yapacaklardı? İkisi bir süre birbirine baktı.",
+      "requiredSlots": [],
+      "lengthClass": "paired",
+      "move": "a3_ob_d06"
+    },
+    {
+      "id": "a3_ob_d07",
+      "text": "Ama bir şey eksikti. Ne olduğunu bulamadılar.",
+      "requiredSlots": [],
+      "lengthClass": "paired",
+      "move": "a3_ob_d07"
+    },
+    {
+      "id": "a3_ob_d08",
+      "text": "Birkaç adım sonra durdular. Şimdi ne tarafa?",
+      "requiredSlots": [],
+      "lengthClass": "paired",
+      "move": "a3_ob_d08"
     }
   ]
 }
