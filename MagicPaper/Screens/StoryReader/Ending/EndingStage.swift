@@ -55,7 +55,7 @@ struct EndingGeometry: Equatable {
     static let usualTop: CGFloat = 0.68
 
     /// `top`: altına çok satır ya da iki düğme girecekse daha küçük, tepe yükselir.
-    init(size: CGSize, large: Bool, top: CGFloat = usualTop) {
+    init(size: CGSize, large: Bool, top: CGFloat = EndingGeometry.usualTop) {
         self.size = size
         // Yazıya yer: en büyük yazı boyunda tepe yükselir.
         highTop = size.height * (large ? min(top, 0.46) : top)
