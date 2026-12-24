@@ -18,10 +18,22 @@ final class IntroFlowTests: XCTestCase {
     private func tapNext(_ app: XCUIApplication, file: StaticString = #filePath, line: UInt = #line) {
         let button = app.buttons["onboarding.start"]
         XCTAssertTrue(button.waitForExistence(timeout: 20), "düğme gelmedi", file: file, line: line)
-        let ready = expectation(for: NSPredicate(format: "exists == true AND isEnabled == true AND isHittable == true"),
-                                evaluatedWith: button)
-        XCTAssertEqual(XCTWaiter.wait(for: [ready], timeout: 10), .completed, file: file, line: line)
+        // Düğme büyüyerek gelir; çerçevesi boşken ya da ekran dışındayken `isHittable` sormak
+        // beklemek yerine testi düşürür. Önce yerine oturması beklenir.
+        let deadline = Date().addingTimeInterval(10)
+        while !isReady(button, in: app), Date() < deadline {
+            RunLoop.current.run(until: Date().addingTimeInterval(0.2))
+        }
+        XCTAssertTrue(isReady(button, in: app), "düğme dokunulabilir olmadı", file: file, line: line)
         button.tap()
+    }
+
+    private func isReady(_ button: XCUIElement, in app: XCUIApplication) -> Bool {
+        guard button.exists, button.isEnabled else { return false }
+        let frame = button.frame
+        guard frame.width > 1, frame.height > 1,
+              app.frame.contains(CGPoint(x: frame.midX, y: frame.midY)) else { return false }
+        return button.isHittable
     }
 
     private func tap(_ app: XCUIApplication, y: CGFloat) {
