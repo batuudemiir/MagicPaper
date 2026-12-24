@@ -38,7 +38,7 @@ struct BookExportView: View {
 
                 MPSegmented(options: [(Format.book, "Masal kitabı"), (Format.yearbook, "Yıllık")],
                             selection: $format, track: MPColor.borderParent)
-                TipView(YearbookTip())
+                TipView(YearbookTip()).tipViewStyle(MPParentTipStyle())
 
                 switch format {
                 case .book: pdfContent(selection)

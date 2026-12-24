@@ -207,7 +207,7 @@ struct SettingsView: View {
 
     @ViewBuilder
     private var notificationsSection: some View {
-        TipView(SmartReminderTip())
+        TipView(SmartReminderTip()).tipViewStyle(MPParentTipStyle())
         ParentSection(title: "Bildirimler") {
             ParentToggleRow(systemImage: "bell", tone: .yellow, title: "Masal saati hatırlatması",
                             subtitle: reminderDescription,

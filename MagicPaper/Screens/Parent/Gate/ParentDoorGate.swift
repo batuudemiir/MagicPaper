@@ -178,7 +178,8 @@ struct ParentDoorGate: View {
                 .ignoresSafeArea()
 
                 controls(layout, geo.size)
-                    .opacity(step == .open ? 0 : 1 - shrink)
+                    .opacity(step == .open ? 0 : 1)
+                    .modifier(ParentDoorControlsFade(amount: shrink))
                     .allowsHitTesting(step != .open && shrink == 0)
                     .animation(MP.M.easeOut, value: step == .open)
             }

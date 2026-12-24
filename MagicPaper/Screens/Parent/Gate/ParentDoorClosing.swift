@@ -85,6 +85,21 @@ struct ParentDoorShrink: ViewModifier, Animatable {
     }
 }
 
+/// Başlık ve tuşlar kapı ekranı doldururken gelir, küçülmeye başlar başlamaz gider:
+/// yoksa karttan büyüyen pencerenin dışında, Profil'in üstünde asılı dururlar.
+struct ParentDoorControlsFade: ViewModifier, Animatable {
+    var amount: Double
+
+    var animatableData: Double {
+        get { amount }
+        set { amount = newValue }
+    }
+
+    func body(content: Content) -> some View {
+        content.opacity(1 - MPCurve.part(amount, from: 0, to: 0.12))
+    }
+}
+
 /// Odaya ışığın içinden girildi: ışık odanın üstünde bir kez solar.
 struct ParentLightCurtain: View {
     @State private var gone = false
