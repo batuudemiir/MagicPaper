@@ -356,4 +356,20 @@ extension StoryChoiceSource {
         guard let companionID else { return modes }
         return modes.filter { legacyWritableCompanionIDs(mode: $0, age: age, topicID: nil).contains(companionID) }
     }
+
+    /// Tepe dünyasında sorulacak konular; boşsa konu sorulmaz (karar: 24 Aralık
+    /// 2026, Batuhan: konu yalnızca işe yaradığında).
+    ///
+    /// Arkadaşın bu türde kendi kitapları varsa boş: konu seçmek o kitapları
+    /// kapatıp masalı asıl motora yazdırıyordu. Tek konu da seçim değildir.
+    func worldTopicChoices(mode: StoryMode, companionID: String?, age: Int) -> [StoryTopicChoice] {
+        var topics = topicChoices(forAge: age, mode: mode)
+        if let companionID {
+            guard !pilotModes(forCompanionID: companionID, age: age).contains(mode) else { return [] }
+            topics = topics.filter {
+                legacyWritableCompanionIDs(mode: mode, age: age, topicID: $0.id).contains(companionID)
+            }
+        }
+        return topics.count > 1 ? topics : []
+    }
 }

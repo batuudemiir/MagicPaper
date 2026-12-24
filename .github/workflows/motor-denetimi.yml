@@ -112,10 +112,24 @@ jobs:
         # turunda bu, GitHub bildirimi demek.
         exit $CODE
 
+  # macOS makinesi bulunamayınca `hizli` hiç başlamadan iptal oluyor. Motor yalnız
+  # Foundation kullandığı için beat ve deney kolu testleri Linux'ta da koşar.
+  linux:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+    - uses: actions/checkout@v4
+    - name: Beat ve deney kolu testleri
+      working-directory: StoryEngine
+      run: |
+        swift --version
+        swift test --filter 'BeatVocabularyTests|RefrainExperimentTests|SearchTwoTriesExperimentTests'
+
   # Hızlı tur: commit mesajında `motor-hizli` geçerse ya da main'e açılan bir
   # PR güncellenirse yalnız seçili testler koşar (PR'da varsayılan filtre;
   # PR'da kırmızı test işi kırmızı bitirir). Filtre, mesajdaki `motor-filtre: <regex>` satırından okunur
-  # (yoksa uyku içeriğine dokunan testler). Masal ailem fixture'ının gerçek
+  # (yoksa uyku içeriğine, beat'lere ve deney kollarına dokunan testler). Masal ailem fixture'ının gerçek
   # çıktısı da günlüğe yazılır; fixture bilerek yenilenecekse oradan alınır.
   hizli:
     if: github.event_name == 'pull_request' || contains(github.event.head_commit.message, 'motor-hizli')
@@ -135,7 +149,7 @@ jobs:
       run: |
         set +e
         FILTER=$(printf '%s\n' "$MESSAGE" | sed -n 's/^motor-filtre: *//p' | head -1)
-        FILTER=${FILTER:-'BedtimeArcTests|CatalogBundleTests|FamilyCastTests|FamilyStoryFixtureTests|MatrixCoverageTests|SeriesPlannerTests|SkyWorldTests'}
+        FILTER=${FILTER:-'BeatVocabularyTests|RefrainExperimentTests|SearchTwoTriesExperimentTests|BedtimeArcTests|CatalogBundleTests|FamilyCastTests|FamilyStoryFixtureTests|MatrixCoverageTests|SeriesPlannerTests|SkyWorldTests'}
         echo "filtre: $FILTER"
         START=$(date +%s)
         MP_FIXTURE_OUT="$RUNNER_TEMP/family_stories.json" swift test --filter "$FILTER" > "$RUNNER_TEMP/secili.log" 2>&1

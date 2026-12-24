@@ -1,6 +1,11 @@
 import XCTest
 @testable import StoryEngine
 
+#if !canImport(ObjectiveC)
+/// Linux has no autorelease pools; the work just runs.
+private func autoreleasepool<T>(invoking body: () throws -> T) rethrows -> T { try body() }
+#endif
+
 /// Masal başlıkları (21 Ekim 2026, Batuhan onayı).
 ///
 /// Başlıklar birbirine benziyordu: katalogda 13 kalıp vardı, 11'i çocuğun
