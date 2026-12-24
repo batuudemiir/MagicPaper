@@ -1,3 +1,10 @@
+### 2026-12-24 · claude/project-thread-0p1ish · Büyükler için, simülatörden sonra küçük düzeltmeler
+
+- Gündüz sayfalarında bulutun tepesi düz kesilmiyor, başlığın arkasına uzanıyor.
+- Kapı karttan büyürken ve karta dönerken tuşlar Profil'in üstünde görünmüyor; kapı yerine oturunca geliyor.
+- "Okuma ve uyku"da yıldızlar ayın üstüne gelmiyor.
+- Ayarlar'daki ve Masal kitabı'ndaki ipucu ebeveyn kartı görünümünde, yazısı büyük yazı ayarıyla büyüyor (`MPParentTipStyle`).
+
 ### 2026-12-23 · claude/project-thread-0p1ish · Büyükler için ve Ayarlar tepe dünyasında
 
 - Giriş: basılı tutma kalktı. Profildeki kart tepedeki küçük bir kapı; Face ID ya da Touch ID açar, yoksa dört rakamlı büyük şifresi. Şifre yalnızca bu cihazda, Anahtar Zinciri'nde. İlk girişte çarpma sorusundan sonra kurulur; üç yanlışta 30 saniye beklenir; unutulursa hesaba yeniden girilir, hesap yoksa telefonun kilidi açtırılır.
