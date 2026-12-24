@@ -106,7 +106,11 @@ struct GunlukChip: View {
     var isSelected: Bool = false
     /// Sağdaki küçük simge: "Kategoriler"de aşağı ok, süzgeçte çarpı.
     var trailingIcon: String? = nil
+    /// Aynı sıradaki çiplerin ortak alanı: seçim yastığı çipten çipe kayar.
+    var pillow: Namespace.ID? = nil
     let action: () -> Void
+
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
         Button(action: action) {
@@ -119,11 +123,24 @@ struct GunlukChip: View {
             .foregroundStyle(isSelected ? MPColor.textOnAction : MPColor.textPrimary)
             .padding(.horizontal, MPSpacing.md + 2)
             .frame(minHeight: 34)
-            .background(isSelected ? MPColor.textPrimary : MPColor.backgroundSunken, in: Capsule())
+            .background { ground }
             .contentShape(Capsule().inset(by: -(MP.S.tapMin - 34) / 2))
         }
         .buttonStyle(MPPressStyle())
         .accessibilityAddTraits(isSelected ? .isSelected : [])
+    }
+
+    @ViewBuilder
+    private var ground: some View {
+        if let pillow, !reduceMotion {
+            Capsule().fill(MPColor.backgroundSunken)
+            if isSelected {
+                Capsule().fill(MPColor.textPrimary)
+                    .matchedGeometryEffect(id: "pillow", in: pillow)
+            }
+        } else {
+            Capsule().fill(isSelected ? MPColor.textPrimary : MPColor.backgroundSunken)
+        }
     }
 }
 

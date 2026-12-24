@@ -58,7 +58,7 @@
     },
     {
       "id": "rv_s_06",
-      "text": "Uzaktan başka, yakından bambaşkaydı. {{child.name}} yaklaştıkça şekil değişti ve sonunda ne olduğu belli oldu. Korkulacak değil, sevinilecek bir şeymiş. {{child.name}} uzun uzun baktı.",
+      "text": "Uzaktan başka, yakından bambaşkaydı. {{child.name}} yaklaştıkça şekil değişti ve sonunda ne olduğu belli oldu. {{child.name}} güldü, çünkü böylesi çok daha sevimliydi. Eğilip uzun uzun baktı.",
       "requiredSlots": [
         "child.name"
       ],
@@ -113,7 +113,7 @@
     },
     {
       "id": "rv_s_12",
-      "text": "{{child.name}}'in ilk fikri yanlış değildi, sadece eksikti. Eksik parça gelince her şey tamamlandı. Tamamlanan resim, ilk düşündüğünden çok daha sıcaktı.",
+      "text": "{{child.name}}'in ilk fikri yarısına kadar doğruydu. Eksik parça gelince her şey tamamlandı. \"Böylesi daha güzelmiş!\" dedi ve gördüğüne gülümsedi.",
       "requiredSlots": [
         "child.name"
       ],

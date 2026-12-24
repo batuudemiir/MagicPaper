@@ -1,3 +1,206 @@
+### 2026-12-24 · claude/project-thread-0p1ish · Büyükler için, simülatörden sonra küçük düzeltmeler
+
+- Gündüz sayfalarında bulutun tepesi düz kesilmiyor, başlığın arkasına uzanıyor.
+- Kapı karttan büyürken ve karta dönerken tuşlar Profil'in üstünde görünmüyor; kapı yerine oturunca geliyor.
+- "Okuma ve uyku"da yıldızlar ayın üstüne gelmiyor.
+- Ayarlar'daki ve Masal kitabı'ndaki ipucu ebeveyn kartı görünümünde, yazısı büyük yazı ayarıyla büyüyor (`MPParentTipStyle`).
+
+### 2026-12-23 · claude/project-thread-0p1ish · Büyükler için ve Ayarlar tepe dünyasında
+
+- Giriş: basılı tutma kalktı. Profildeki kart tepedeki küçük bir kapı; Face ID ya da Touch ID açar, yoksa dört rakamlı büyük şifresi. Şifre yalnızca bu cihazda, Anahtar Zinciri'nde. İlk girişte çarpma sorusundan sonra kurulur; üç yanlışta 30 saniye beklenir; unutulursa hesaba yeniden girilir, hesap yoksa telefonun kilidi açtırılır.
+- Paylaşma, silme, profil ekleme gibi kapılı işler de aynı kapıdan geçer. Giriş ekranındaki soru çarpma olarak kaldı (o sırada şifre henüz yok).
+- "Büyükler için"de çubuk grafiğin yerine haftanın sokağı. Uyku saati ve günlük süre kendi sayfasında.
+- Ayarlar'da çocuklar tepede birer ev. Yeni "Giriş" bölümü. Destek pencereden sayfaya çıktı.
+- Bütün alt ayarlar aynı çatıda: `ParentWorldPage`. Satın alma, hesap silme ve onay ekranları sakin kaldı.
+- Info.plist: `NSFaceIDUsageDescription`.
+- Test: `ParentGateTests`, `RoomMotionTests`, `NavigationFlowTests` (basılı tutma testi şifreye çevrildi). Dosyalar: `Screens/Parent/Gate`, `Screens/Parent/World`.
+
+### 2026-12-24 · claude/project-thread-rff1yz · "Kim gelsin?" cümlesi büyük yazıda kesilmiyor
+
+- Arkadaşın cümlesi iki satırla sınırlıydı; artık en az iki satır, gerekirse uzar. Dosya: `CreationPanels`.
+
+### 2026-12-24 · claude/project-thread-ah7afe · Gece sonunda satır kesilmiyor, ayraç görünüyor
+
+- Gece yaprağında çok satır varsa tepe biraz daha yükselir. Yine sığmayan satır "İyi geceler"in üstünde kesilmez, solar; kaydırınca tamamı okunur.
+- "Okuma vakti doldu"da ayracın ucu kitabın altından görünür, başlığa değmez.
+- Dosyalar: `EndingShow`, `EndingStage`.
+
+### 2026-12-24 · claude/project-thread-ah7afe · Masal sonunda küçük düzeltmeler
+
+- "Ana sayfaya dön"e dokununca yazılar hemen çekilir; ana sayfa ondan sonra kurulur.
+- Ellinci masalda ve seride kitabın sayısı kapağın altında, başlığı örtmez. Cildin sırtı başlığın ilk harfine değmez.
+- "Okuma vakti doldu"da ayracın ucu başlığa değmez; arkadaki okuyucu düğmelerine VoiceOver ulaşmaz.
+- Dosyalar: `StoryEndingLeaf`, `EndingParts`, `EndingStage`, `EndingMotion`, `StoryReaderView`.
+
+### 2026-12-23 · claude/project-thread-zgwkhm · Ad sorusunda klavye
+
+- Ad alanının üst ya da alt kenarına dokununca klavye kapanıyordu. Boşluğa dokunma artık dokunulan yere göre karar verir: alanın satırı ve 8 pt çevresi klavyeyi açık tutar.
+- `IntroFlowTests` klavyenin kendiliğinden açıldığını ve alana yeniden dokununca açık kaldığını ayrı ayrı denetler.
+- Dosya: `OnboardingView`. Ortalanan üst çubuk başlığının referans görüntüleri kaydedildi.
+
+### 2026-12-23 · claude/project-thread-ah7afe · Masal sonu, simülatörden sonra
+
+- "Masal bitti!" sonunda donma: "Devam ettir" sorusu kitabın kataloğunu ana iş parçacığında okuyordu (Mac'te 0,75 ve 1,03 sn). Cevap masal açılınca arka planda hazırlanır ve saklanır; serisiz masalda büyük an için hiç sorulmaz.
+- Sahnenin saati ilk kare çizilince başlar: kurulum uzasa da sayfanın çekilişi atlanmaz.
+- Gece uyuyan arkadaş hep kendi uyuyan çizimidir (beşi de havuzda vardı). Kuklanın gözünü kapatmak burnu ve kaşı da sıkıştırıyordu. Okuma vakti dolunca göz daha az kısılır.
+- "Ana sayfaya dön"de ana sayfa düğmeye basınca, okuyucunun altında kurulur: kahramanın atlayışı ile kitabın uçuşu arasında bekleme kalmaz.
+- Test: `EndingMotionTests`, `HistoricalSeriesTests`. Dosyalar: `EndingParts`, `EndingShow`, `EndingStage`, `StoryEndingLeaf`, `OfflineStoryService`, `SeriesManager`, `MPMilestone`.
+
+### 2026-12-24 · claude/project-thread-rff1yz · Gök renk değiştirirken beyazlamıyor
+
+- Masal sonundan yıldız kutlamasına geçerken gök yarım saniye soluyordu. Dosya: `WorldScenery` (`SpreadingSky`).
+
+### 2026-12-23 · claude/project-thread-rff1yz · Kitaplıktan açılan masal kapakta takılmıyor
+
+- Kapak yaprağından başlayan masalda ilk sayfa çevrilince donmuş bir kapak okuyucunun üstünü örtüyor ve gitmiyordu. "Dinle" de aynı yoldan geçiyordu.
+- Uyku masalında arkadaşın gözü lekelenmiyor: tam kapanmak yerine süzülür.
+- Test: `OpeningCoverTests`. Dosyalar: `StoryReaderView`, `ReaderOpeningCover`.
+
+### 2026-12-23 · claude/project-thread-rff1yz · "… gelsin"e basınca bekleme kısaldı
+
+- İlk masal kurulurken ilgi alanları bütün kitaplardan ana iş parçacığında sayılıyordu (simülatörde 545 ms'lik takılmanın çoğu). Artık açılışta arka planda bir kez sayılıyor.
+- İlk açılışta yaşa basınca da bekleme vardı: her yaşın arkadaşları ad yazılırken arka planda hazırlanıyor.
+- "Postacı Postacı Remzi" yazmıyor: adı mesleğiyle başlayanda iş tekrarlanmaz.
+- Test: `StoryPreparationScriptTests`. Dosyalar: `OfflineStoryService`, `OnboardingView`, `StoryPreparationScript`.
+
+### 2026-12-23 · claude/project-thread-rff1yz · Masal ailem tepede canlı
+
+- Masal ailem kişileri simgeli yuvarlak yerine kendi kuklalarıyla gelir: kardeş, arkadaş, hayali arkadaş ve yedi hayvan (kedi, köpek, tavşan, kuş, balık, kaplumbağa, hamster). Basit şekillerden çizilir, resim dosyası yok; dört görünümden biri kişinin kimliğinden gelir ve değişmez.
+- Her biri durduğu yerde nefes alır, göz kırpar; öne gelince ve seçilince kendi hareketini yapar (arkadaş el sallar, kaplumbağa kabuğuna çekilir, balık takla atar). Uyku masalında uyur, kitabın içine girer.
+- Kendi cümlesi ve göğü var. İki kişilik sınır kalktı: abonelikte açık olan herkes durur, yüzler yediden çoksa beşerli sıralara bölünür.
+- "… gelsin"e ilk basışta ses sistemi kurulduğu için ekran donuyordu (Mac'te 2,4 sn): artık yalnızca gerçekten ses çalınacağında, arka planda hazırlanıyor. Tür kartından açılış eski adımı bir kare çizmiyor.
+- Tepe ile yüz sırası hep aynı kişiyi gösterir; kukla kendi göğünde kaybolmaz.
+- Test: `FamilyDollTests`, `CreationMotionTests`. Dosyalar: `FamilyDoll`, `FamilyDollFigure`, `WorldActor`, `CreationPanels`, `LittleCreationCopy`, `MPTheme`.
+
+### 2026-12-23 · claude/project-thread-rff1yz · Yeni masal oluşturma akışı bütün yaşlarda
+
+- "Kim gelsin?" → "ne yapalım?" → konu tepe dünyası artık 3-10 yaşın hepsinde, ebeveyn alanında, ana sayfadaki tür kartlarında ve "Bu karakterle masal yaz"da açılıyor. Eski düz adımlar yalnızca beşliden kimse o çocuğa yazılamıyorsa kalır.
+- 5-6 yaş aynı. Öbür yaşlarda arkadaşlar asıl motorun gerçekten yazabildikleri: öğrenme ve macerada beşi de, uyku öncesinde yalnızca Kestane ve Yıldız. Öbür konular Sürpriz'le seçilebilir.
+- Tür kartından gelince tür yeniden sorulmaz. Özel günler konu adımında karo. "Bana sürpriz yap" okuyan çocukta ve ebeveynde, Sürpriz seçilince tür adımının altında.
+- Okuyan çocukta ve ebeveynde soru kendiliğinden okunmaz, hoparlör çalar.
+- Kalktı: masal yazarken "Yeni karakter" (Masal ailem sayfasında duruyor) ve beşli dışındaki arkadaşı adıyla seçmek.
+- `MPFeatures.isTestFlight` beş arkadaşla aynı kanalı kullanır.
+- İlk açılıştaki "Kim gelsin?" sorusu da her yaşta sorulur (`FirstStoryFriends`), aynı listeyle.
+- Test: `LittleFriendFirstTests` (4 yeni), `NavigationFlowTests` arkadaşın iki dokunuşuna göre düzeltildi.
+
+### 2026-12-23 · claude/project-thread-rff1yz · Mac'ten kurulan hızlı sürümde beş arkadaş açık
+
+- Release derlemesi beş arkadaşı yalnızca TestFlight makbuzuyla açıyordu. Mac'ten telefona kurulan Release sürüm artık TestFlight gibi sayılır (`embedded.mobileprovision`). App Store kurulumunda değişen yok: orada kapalı.
+- Test: `StoryRuntimeRouterTests`.
+
+### 2026-12-23 · claude/project-thread-zgwkhm · Üst çubuk başlığı ortada
+
+- "Ebeveyn onayı" ve "Kim okuyor?" başlıkları yaklaşık 25 pt sağdaydı: `MPTopBar` sağ tarafı boşken yer bırakmıyordu. Artık iki yanda aynı pay var. Sağında düğme olan ekranlar değişmedi.
+- Dosya: `MPNavigationChrome`. Referans görüntüler yeniden kaydedildi.
+
+### 2026-12-23 · claude/project-thread-rff1yz · Akıcılık, ikinci tur (ölçümden sonra)
+
+- Okuyucu kapanırken bekleme: okunan bir ses yokken de ses oturumu kapatılıyor ve cihazın sesi ilk kez kuruluyordu. `MPSpeech.stop()` artık boşken hiçbir şey yapmaz.
+- "Ne yapalım?"da beş arkadaşın yazabildiği türler her çizimde bütün kitaplardan yeniden hesaplanıyordu; `StoryRuntimeRouter` aynı sorunun cevabını saklar.
+- Kitaplık'ta "Yarım kalanlar" kapağındaki ayraç başlığın ucunu örtmüyor.
+- Masal hazırken uygulamadan çıkıp dönünce ekranın üstü ve altı açık kalmıyor.
+- Ölçüldü ve değiştirilmedi: kapak resimleri. Masallar'ın ilk açılışında resim çözme işin %4'ü; kalan, ekranın ilk kuruluşu.
+- Test: `StoryRuntimeRouterTests`'e bir test eklendi. Ölçüm simülatörde, Debug derlemede ve belleği dolu bir Mac'te yapıldı; süreler telefonu göstermez.
+- Dosyalar: `MPSpeech`, `StoryRuntimeRouter`, `FiveFriendsChoiceSource`, `MPBookCover`, `LibraryComponents`, `StoryPreparationView`.
+
+### 2026-12-23 · claude/project-thread-rff1yz · Akıcılık, donma ve hata düzeltmeleri
+
+- Masal türü seçerken donma: tür, konu, arkadaş ve aile soruları her çizimde bütün kataloğu ana iş parçacığında tarıyordu (Linux'ta tek tarama öğrenmede 284 ms, macerada 124 ms; tür seçilince birkaç kez). Cevaplar artık çocuğun yaşı için bir kez, arka planda hazırlanıyor (`StoryChoiceMemo`). Sorular ve cevaplar aynı.
+- Yarıda kesilen kaydırma (ikinci parmak, bildirim merkezi) arkadaş çarkını, kıvrılan sayfayı, alt çubuğu ve okuyucunun sayfa kaydırıcısını havada bırakmıyor (`mpGesture`).
+- Seçim hareketi oynarken geri dönülünce yarım kalan seçim sonradan uygulanmıyor.
+- İlk açılışta "Kestane gelsin"e basınca düğme griye dönmüyor.
+- Masallar'ın vitrini çizim başına bir kez hesaplanıyor; haftanın seçkisinin tarihleri her masalda yeniden kurulan bir çeviriciyle okunmuyor.
+- En büyük yazıda "masal yazılıyor" başlığı kitabın üstüne binmiyor.
+- Bilerek değişmedi: hareketler, süreler, metinler, masal motoru.
+- Test: `StoryChoiceMemoTests` (3) eklendi, `CreationMotionTests` 24 oldu; ikisi de Linux'ta geçti.
+- Dosyalar: `StoryChoiceMemo`, `OfflineStoryService`, `MPSettledGesture`, `CreationWorldView`, `MagicPaperPageTurnContainer`, `ReaderChrome`, `MPNavigationChrome`, `GunlukView`, `ContentFeed`, `OnboardingView`, `StoryPreparationView`.
+
+### 2026-12-23 · claude/project-thread-rff1yz · İlk simülatör derlemesi ve görsel düzeltmeler
+
+- main (4eb2eb59) Mac'te derlendi, iPhone 17 Pro simülatöründe (iOS 27) ilk açılış ve masal oluşturma baştan sona gezildi.
+- Derleme: masal oluşturma çarkının adı `SeatWheel` oldu (iki ayrı `FriendWheel` vardı), konu adının satır sınırı düzeltildi. Davranış değişmedi.
+- "Masal yazılıyor" ve "Masal hazır!" başlıkları iOS 27'de sağa kayıyordu (20 ve 8 pt); harf ve kalem çizicileri artık ortada çizer.
+- "Ne yapalım?"da kitabın kapağı gökten bir ton koyu. "Kestane gelsin"e basınca düğme griye dönmez, mor kalır.
+- Masal açılırken okuyucunun arkasında eski kitap sahnesi görünmüyor: sayfa dolunca geriye yalnızca kâğıt kalır.
+- Masal yazılırken okuyucunun yavaş ilk hazırlığı (ithaf, açılış cümlesi, mozaik kapak) arka planda yapılır. Ana iş parçacığından kalktığı görüldü; toplam bekleme yavaş Mac'te kısalmadı (1,3-1,9 sn), telefonda ölçülecek.
+- İlk açılışta arkadaş çarkının okları kısa cümlede yukarı kaymıyor.
+- Bilerek değişmedi: hareketler ve süreler. Yaş kartında taşan mumlar onboarding dalında düzeliyor.
+- Test: birim testleri yerelde sonuç vermedi (Mac uyudu), GitHub'da koşuyor. Koyu görünüm, en büyük yazı, iPhone SE ve Pro Max'a bakılmadı.
+- Dosyalar: `MPSealMotion`, `MPPenWriting`, `OnboardingView`, `CreationMotion`, `CreationPanels`, `CreationWorldView`, `WorldScenery`.
+
+### 2026-12-23 · claude/project-thread-rff1yz · Masal oluşturma tepe dünyasında
+
+- Batuhan altı ekranlık prototipi onayladı ("onaylıyorum, kodlamaya başla"). Prototip: https://claude.ai/artifact/QcAsZV6KVA1DbJpGKoaGcU.
+- "Masal yaz" dairesi sıçrar ve ekrana yayılır. "Kim gelsin?", "ne yapalım?" ve konu artık tek ekranda: tepe döner, seçilen arkadaş kalır, tür kitabın kapağı, konu çıkartması olur.
+- Arkadaş seçimi iki dokunuş oldu: önce yüz (ya da kaydırma), sonra "Kestane gelsin". Tanıtım cümlesi arkadaş öne gelince okunur.
+- Sürpriz bir paket; kimin geldiği masal hazır olunca yazılır ("Tarçın geldi!"). Yazılırken adı geçmez.
+- Masal yazılıyor ve Masal hazır yeniden yazıldı: arkadaş kitaba atlar, harfler toplanır, kitap açılır, sayfa büyüyüp ilk sayfa olur. Metin ve süreler `StoryPreparationScript`'te aynı; çipler, defter kâğıdı, kapak görüntüsü ve Ragi bu ekrandan kalktı. Kitap hazır olduktan sonraki süre 4,3 sn (gece 4,4).
+- Silinen kod: `LittleFriendSteps.swift`, `PreparationParts.swift`, `ReadyMotion`, `ReadyBeat`.
+- Bilerek değişmedi: beş arkadaşın yazamadığı yaşların ve ebeveyn alanının seçim adımları, ana sayfadan türle açılış, masal motoru, yetki kuralları.
+- Eksik: konu sorusunun stüdyo kaydı yok, yalnızca hoparlöre dokununca okunur.
+- Test: `CreationMotionTests` (23, Linux'ta geçti), `StoryPreparationScriptTests`'e sürpriz ve iş satırı eklendi, kaldırılan defter notlarının testleri çıkarıldı. Xcode derlemesi ve simülatör bu kayıt yazılırken yapılmadı.
+
+### 2026-12-23 · claude/project-thread-thrgkq · Hareket seti, 3. ve 4. aşama
+
+- Batuhan 44 hareketin 40'ını onayladı. "Kitaplar rafa dizilir" koddan çıkarıldı; "Kalem yazar", "İyi geceler" ve "Sayfalar parmağın altında kabarır" yazılmadı. Liste: `docs/HAREKET_SETI.md`.
+- Büyük anlar: Masal hazır (kapalı kitap titrer, patlar; uyku masalında sakin), ellinci masal, biten serinin beş kitabı tek ciltte, yeni yıldız katı. Masal sonunda en çok bir tam ekran an; kalan ödüller kazanılanlar sırasında.
+- Çıkartma albüme yapışır, haritada yeni yerin iğnesi düşer. Klasik detayından ve ana sayfa kartından açılan kitabın kapağı büyür ve açılır; akşam daha yavaş ve sessiz.
+- Okuyucuda kenara dokununca sayfa artık kıvrılarak çevrilir (eskiden anında geçiyordu); bırakılan sayfa her karede gerçek konumuyla çizilir, ucu geç kalır.
+- Diğer ekranlar: Kim okuyor, menü, profil resmi, çocuk profili, neleri sever, kitaplık renkleri, seri kilidi, masal türü karoları, arama, süzgeç, ayraç, ilk kitap, kısa bildirim, ithaf, Konuşalım, akşam sırası.
+- Kitaplık renklerim'de henüz alınmamış renk artık soluk önizlenir; alınca boyanır.
+- "Masal hazır" kapağının ekranda kalışı 1,6 sn'den titreme dahil 3,3 sn'ye çıktı.
+- Bilerek değişmedi: ilk açılış ekranları, okunan sayfanın kendisi, gece masal sonu, ebeveyn alanı, paywall.
+- Test: `MotionSetTests`'e yeni anların hesapları eklendi. Xcode yok: derleme ve testler yerelde çalıştırılmadı, cihazda ve simülatörde görülmedi.
+
+### 2026-12-23 · claude/project-thread-thrgkq · Hareket seti, 2. aşama
+
+- Alt çubuk: dokununca yastık uzayarak kayar, seçilen simge zıplar; sürüklerken yalnızca kayar. Zil yeni bir şey varken bir kez sallanır (gece susar), Yenilikler'de ilk kez görülen satırlar sırayla gelir.
+- Kitaplık'ta kitaplar rafa sırayla dizilir; Kategoriler ve raf karoları sırayla gelir. Hepsi açılış başına bir kez. Masallar'ın öne çıkan kartı bırakılınca oturur (iOS 18 ve sonrası).
+- Favori: kapağın üstünden kumaş ayraç iner ve orada kalır, kalp basılır.
+- Dolap: seçilen şapka, gözlük ya da kıyafet yukarıdan iner, kahraman çöküp zıplar. Parçayı çıkarmak ve renk değiştirmek oynamaz.
+- Rozet ayrıntısında kazanılmış arma bir tur döner; Profil'de bugün kazanılan rozet yerine mühürlenir; Okuma yolculuğum'da okunan günler sırayla damgalanır; Masal ailem'de yeni kişinin kartı yapışır.
+- Yeni kelimelerim: kartın kendisi de dinletir, okunan kelimenin altı kalemle çizilir. Okuyucuda kartı açık kelimenin noktalı çizgisi dolar.
+- Masal yaz: karo basılır, sıradaki adım ve titreşim vuruş anında gelir (0,18 sn). Hareketi Azalt ve VoiceOver'da beklemez.
+- Bilerek değişmedi: çıkartma satırı (3. aşamada albümün kendisinde), "Kimler olsun?" satırlarının geri çekilmesi, okunan sayfanın kendisi, ebeveyn alanı.
+- Test: `MotionSetTests`'e küçük anlar, damga, geliş ve giyinme eklendi. Xcode yok: derleme ve testler yerelde çalıştırılmadı, cihazda ve simülatörde görülmedi.
+
+### 2026-12-23 · claude/project-thread-thrgkq · Hareket seti, 1. aşama
+
+- Batuhan hareket galerisindeki 18 sahneyi onayladı ve bu dilin diğer ekranlara da yayılmasını istedi. `docs/HAREKET_SETI.md`: dil, kurallar, ekran ekran harita ve bilerek sakin kalan yerler. AGENTS.md Hareket ve Ragi kuralları buna göre güncellendi.
+- Rozet anı mühür oldu: arma yükselir, vurur, bir an donar; renk sayfaya yayılır, Ragi sıçrar, başlık harf harf gelir. Ses ve titreşim vuruşta. Oynarken dokunmak sona atlar.
+- Ragi'nin kulakları ve iki kolu ayrı oynuyor, zıplayınca geç kalıp oturuyor (13 uyanık poz, `RagiBones.metal`). Dokununca sırayla sıçrar, takla atar, gıdıklanır (`MascotTouch`): masal sonu, ana sayfa, Kitaplık, Profil, Okuma yolculuğum, menü sayfaları, boş durumlar ve konuşan Ragi. Uyuyan Ragi uyanmaz.
+- Masal sonundaki kâğıt masalın moduna göre: macerada yaprak ve pusula, öğrenmede harf ve kalem, gündüz uyku masalında yıldız ve ay.
+- Birincil düğme bırakınca jöle eğrisiyle oturur (`MP.M.jelly`).
+- Düzeltilen eski hata: masal sonu yaprağı önceden çizilince Ragi'nin zıplaması görünmeden bitebiliyordu; sevinç artık yaprak açılınca başlar.
+- Bilerek değişmedi: gece masal sonu, uyku, okuyucu sayfası, ebeveyn alanı, paywall. Haritadaki 2. ve 3. aşama yazılmadı.
+- Test: `MotionSetTests` eklendi. Bu ortamda Xcode yok: derleme ve testler yerelde çalıştırılmadı, GitHub koşusuna bırakıldı. Cihazda ve simülatörde görülmedi. `design_law_check` temiz. Eklem tablosu gerçek çizimlerde ayrı bir betikle bakıldı, yırtılma yok.
+
+### 2026-12-23 · claude/project-thread-xmcs5b · Donmuş kitap testi: `sr_p_07` parmak izi
+
+- `k01-legacy-book-fixtures.json`: `sr_p_07` satırının metni #66'da yenilenmişti, kaynak parmak izi eski kalmıştı. `FrozenLegacyBooksTests` bu yüzden kırıldı; iki sayfada parmak izi yeni metne göre yazıldı.
+- Uygulamadaki çizim kuralları taranıp doğrulandı: 64 eski satırın hiçbirinin parmak izi uygulama kaynaklarında geçmiyor, çizim bağı kopmadı.
+- Uygulama kodu ve masal satırları değişmedi.
+
+### 2026-12-23 · claude/project-thread-zgwkhm · Onboarding v2: dönen tepe, Ragi sorar, arkadaş seçilir
+
+- Karar: Batuhan, 23 Aralık 2026 ("onaylıyorum, kodlamaya başla ve uygulamaya geçir"). Prototip: https://claude.ai/artifact/Hqufon3zSGayzr7JuJMvvy
+- Dört tanıtım sayfası ve uzun form kalktı (`IntroFlowView`, `IntroPage`, `IntroCopy`, `IntroImageCache`, çıkartmalar silindi). Yerine tek dünya: yazının yıldızı düşer, tepe kabarır, Ragi tepeye atlar; ad, yaş ve arkadaş sorulur, tepe her cevapta döner.
+- Her cevap kitaba işlenir: harfler etikete uçar, yaş mühür olur ve mumlar yaş kadar yanar. "Kim gelsin?" sorusunda beş arkadaş tepenin üstünde döner; seçilen arkadaş ilk masala gerçekten gider (`FirstStoryFriends.plan`).
+- Arkadaş sorusu yalnız o yaşa birden çok arkadaşın masalı varsa çıkar (bugün 5-6 yaş ve pilot bayrağı açıkken). Bu yüzden karşılama "Üç soru" yerine "Birkaç soru" der.
+- Hesap: ilk masaldan sonra çocuğun kitabı tepede, başlık "... kitabını sakla". Onay: işaret dokunuştan sonra çizilir (`MPCheckbox`, ses kaydı rızasında da). Hatırlatma: gece tepesi, uyuyan Ragi, saate göre yükselen ay. Bu ekranlarda ses yok; onay metni, giriş yolları ve izin akışı aynı.
+- Ortak parçalar `DesignSystem/World`: `HillWorld`, `FriendFigure` (+ `FriendBones.metal`), `GrowingBook`, `JellyProgressBar`, `WorldBubble`, `Hop`; `MPButton(chunky:)`. Masal yazma akışı da bunları kullanacak.
+- Hareketi Azalt: tepe dönmez, sahneler solar. En büyük yazı boylarında soru, cevap ve düğme kaydırılan sade bir sayfada.
+- Bilerek değişmedi: "Masal yazılıyor" ve "Masal hazır" (ayrı iş), `AppGate` sırası, `storyBeforeAccount` bayrağı.
+- Testler: yeni `OnboardingFlowTests`, `testSnapshotOnboardingSteps`, `testSnapshotReminderNight`; `IntroFlowTests` yeni akışa göre yazıldı. Linux'ta yazıldı: derleme ve testler CI'da, telefonda henüz görülmedi.
+
+### 2026-12-23 · claude/project-thread-xmcs5b · Yapay ses temizliği 2: motorda 64 satır
+
+- Özdeyişle biten, dersi açıkça söyleyen ya da boş "X değil, Y" kuran 64 satır yeniden yazıldı: 9-10 yaşta 39, 7-8'de 10, 5-6 ve seride 15. Her satır artık bir hareketle, sesle ya da sözle bitiyor. İstek: Batuhan, 23 Aralık 2026.
+- Kimlikler, yuvalar, uzunluk sınıfları, hareket kimlikleri, sözlük kelimeleri ve görsel etiketler aynı.
+- `k01-legacy-book-fixtures.json`: `sr_p_07` geçen iki sayfanın metni yeni satıra göre güncellendi.
+- Metin denetimi: `validate_beat_corpus.py` main'de `check_partitioned_pools` içinde çöküyor (`visual` alanı sözlük listesi). Betik değiştirilmedi; o alan dışarıda bırakılarak önce ve sonra koşuldu: 145 bulgu 141'e indi, yeni bulgu yok. Kalan 141 bulgu bu işten önce de vardı.
+- Swift testleri yerelde koşulmadı (Linux), CI'da koşuyor.
+
 ### 2026-12-18 · claude/project-thread-em6evx · EMA anlatıcısı: telefonda derleme düzeltmeleri
 
 - `EMAModel.init`: iç `session(_:)` fonksiyonu `self.env`'i init bitmeden yakalıyordu (derleme hatası); `env` yerel sabite alındı.
@@ -47,7 +250,6 @@
 - `StoryPreparationView`'dan `onCancel`, `opensAutomatically`, `cancelTitle`, `laterTitle` kalktı; çağıranlar (`StoryCreationFlow`, `FirstRunView`) güncellendi. UI testleri okuyucunun "Kapat"ını bekliyor.
 - Bilerek değişmedi: adımlar, süreler, görünüm.
 - Test: Linux'ta derlenmedi; `Scripts/design_law_check.sh` temiz. Cihazda görülmedi.
-
 
 ### 2026-12-16 · main · Akıcılık 2: ses, titreşim ve katalog ana iş parçacığından (#53'ün üstüne)
 
@@ -441,13 +643,23 @@ Bu dosya, MagicPaper Kids demo canvas'ının hafızası. Kaynak koddaki CLAUDE.m
 
 ## Değişiklik günlüğü
 
+### 2026-12-23 · claude/project-thread-ah7afe · Masal sonu tepe dünyasında
+
+- Batuhan dokuz sahneyi oynatılabilir örnekte onayladı (https://claude.ai/artifact/Qqx893fz9JefbG3qUuHzFF) ve küçülen sayfanın dikdörtgen gibi görünmemesini istedi.
+- Son sayfa artık çevrilmez: `StoryEndingLeaf` onu aynen devralır, kitap kumaş gibi içine çeker; kelimeler tek tek (iOS 18+), kâğıtsız çizim taklayla dalar. Kitap kapanır, kahraman üstüne fırlar. Kahraman masalın kaydından gelir: beşliden biri ya da Ragi.
+- Rozet, biten seri, ellinci masal ve yıldız katı aynı tepede oynar; en çok biri. Kazanılanlar kitaptan üç dört karoya konar, soru kahramanın balonunda. "Ana sayfaya dön"de kitap Kitaplık simgesine uçar.
+- Uyku vaktinde sayfa yorgan olur, ses ve titreşim yok. "Bugünlük bu kadar" ayraçlı kapanan kitapla gelir.
+- Kalkanlar: `MPAwardMoment`, `MPMomentStage`, `MPMilestoneMoment`, `SealMotion`, `BigMotion`, `EndingRays`, `MP.C.endingSky`.
+- Bilerek değişmeyenler: bütün sözler, kazanılanların sırası, seri teklifi, bilgi, künye, akşam sırası, "İyi geceler" kararması, ödüllerin kaydı. Yeni ses kaydı ve yeni çizim yok.
+- Test: hareket hesapları Linux'ta 13 testle geçti, tasarım yasası denetimi temiz. SwiftUI derlemesi ve bütün testler pull request'in CI'ında; simülatör ve telefon turu yapılmadı.
+- Dosyalar: `Screens/StoryReader/Ending/*`, `StoryEndingLeaf`, `ReaderTimeUpLeaf`, `StoryLeafView`, `StoryPageView`, `ReaderImageLoader`, `MagicPaperPageTurnContainer`, `StoryReaderContainer`, `StoryReaderView`, `ContentView`, `KidTabBar`, `MPMilestone`, `EndingMotionTests`, `MotionSetTests`, `docs/HAREKET_SETI.md`, `AGENTS.md`.
+
 ### 2026-12-18 · main · P56 V5 tam kapsam görsel entegrasyonu
 
 - Onaylanan kapsam hedefi: V5’e özgü SHA256 ile sabitlenmiş uygulama eşleştirme politikası, 98 görsel/321 kural; 34 ek görselden 12’si mevcut birebir dosya, 22’si eklendi. 90 kitapta her biri üç ayrı anlatı penceresi (270/270, 720 kaynak sayfası; tüm sayfalarda görsel anlamına gelmez).
 - Üretim eşleştiricisi V5 paketini doğrudan seçer; V4 ve önceki kayıtlı görseller korunur. Metin, kaynak payload, seed, motor, maksimum üç görsel kuralı ve diğer yerel işler değişmedi. V5 kayıt metadata’sı aynı politika şemasıyla açılır. 34 ek dosya yaklaşık 60 MB ham kaynak.
 - Bağımsız statik kontrol ve gerçek Swift bağlayıcı/mapper/Story modelleriyle ayrı macOS test koşucusunda 180 masal (5 ve 6 yaş), 540 eşleştirme, 98 SHA/decode/bundle çözümleme ve JSON kayıt dönüşü geçti; otomatik V4 seçimi geçti. Koşucu ilgisiz UI model tipleri için minimal stand-in kullandı. iOS XCTest’leri eklendi fakat CoreSimulator ve Xcode SourcePackages yazma izinleri nedeniyle koşulmadı; cihaz, Xcode uygulama derlemesi ve görsel okuyucu incelemesi yapılmadı.
 - Dosyalar: P56StoryArtPolicy.swift, P56StoryArtBinder.swift, Story.swift, p56-story-art-v5.json, ek .mpart dosyaları, P56StoryArtPolicyTests.swift. Güncel uzak main temel alındı; diğer yerel çalışmalar dahil edilmedi.
-
 
 ### 2026-12-18 · claude/project-thread-4sjcik · Markanın kalemi: yüklemeler ve "Masal yazılıyor"
 
@@ -511,7 +723,6 @@ Batuhan'ın isteği: klasörler düzenli olsun, kullanılmayanlar temizlensin.
 - Önceki koşuda 21 birim testi ve Atla UI testi geçti. İlk masal UI testi birden fazla Atla öğesi buldu. Ortak kontrol katmanı bu hatayı giderir; CI yeniden çalışır.
 - `IntroFlowView.swift` değişti. Tasarım denetimi ve Swift sözdizimi kontrolü geçti.
 
-
 ### 2026-12-11 · codex/acilis-karsilama · Görselli ve sesli ilk açılış
 
 - Onboarding kataloğuna 14 ImageGen görseli eklendi. Katmanlar hizalandı. Paket 3.873.933 bayt. İstemler görsel paket belgesinde.
@@ -521,7 +732,6 @@ Batuhan'ın isteği: klasörler düzenli olsun, kullanılmayanlar temizlensin.
 - Katalog ölçüleri, alfa, dosya sınırları ve tasarım kuralları doğrulandı. Xcode Simulator hedefi derlendi. XCTest, ekran görüntüsü ve CI snapshot doğrulaması bu dalda sürüyor.
 - Etkilenen alanlar `Screens/Intro`, `OnboardingView`, `SettingsView`, `DesignSystem/Sounds`, yerelleştirme ve ilk açılış testleri.
 
-
 ### 2026-12-11 · codex/acilis-karsilama · Açılış incelemesi düzeltmeleri
 
 - Karşılama sahnesinde Ragi sağ alta taşındı. Karşılama, giriş ve onay bantlarının kaydırma alanı üst güvenli alana uzatıldı.
@@ -530,7 +740,6 @@ Batuhan'ın isteği: klasörler düzenli olsun, kullanılmayanlar temizlensin.
 - iPhone 17 Pro simülatöründe sekiz birim testi ve iki onboarding UI testi geçti. Tasarım kuralları ve SwiftUI tip denetimi geçti. Sahne çizimlerinin durum çubuğuyla birleşimi final görselleriyle kontrol edilecek.
 - Etkilenen dosyalar `IntroFlowView.swift`, `IntroLayerStack.swift`, `IntroCopy.swift`, `OnboardingView.swift`, `AccountSignInView.swift` ve `ParentConsentView.swift`.
 
-
 ### 2026-12-11 · codex/acilis-karsilama · İlk açılış ve karşılama
 
 - Yazısız iOS açılışının ardından yeni kurulumda lamba, kahraman, anlatıcı, orman ve karşılama görünür. Daha önce splash'i görmüş veya onboarding'i tamamlamış kurulumlar tanıtımı atlar.
@@ -538,7 +747,6 @@ Batuhan'ın isteği: klasörler düzenli olsun, kullanılmayanlar temizlensin.
 - Önce masal bayrağının varsayılanı kapalı. Bayrak açıkken form mevcut kısa masal akışını açar. Neleri sever adımı, onay içeriği ve hukuk bağlantıları korundu.
 - Tasarım kuralı denetimi, plist doğrulaması ve 11 bağımsız yönlendirme kontrolü geçti. Xcode iOS Simulator uygulama ve test ürünlerini derledi. CoreSimulator kurulum servisindeki zaman aşımı nedeniyle XCTest sonuçları, cihaz ekran görüntüleri ve karşılaştırmalı açılış ölçümü doğrulanamadı. Snapshot referansları CI kaydı bekliyor.
 - Etkilenen alanlar `MagicPaper/Screens/Intro`, `MagicPaperApp`, `OnboardingView`, hesap ve onay ekranları, `MPWelcome`, yerelleştirme, açılış plist'leri ve ilk açılış testleri.
-
 
 ### 2026-12-11 · claude/p1-bitir · Paylaşım varsayılanı açık, Masal ailem "Kim gelsin?"te
 
@@ -678,7 +886,6 @@ Batuhan'ın 11 Aralık kararları.
 - Akış, adım modeli, konu görünümü, ses metinleri, LittleFriendFirstTests, tasarım yasası istisnaları ve çalışma kuralları güncellendi.
 - Swift sözdizimi, üç modun bağımsız adım testi ve tasarım yasası kontrolleri geçti. Disk alanı nedeniyle simülatör testi ve ekran görüntüleri tamamlanamadı.
 
-
 ### 2026-12-08 · main, commit yok · Kurdele Kalkınca
 
 - Öğrenme akışının Sporlar konusu, kâğıt uçurtma keşfinde iki yaşa uyarlanmış bir masal yazabiliyor. 3–4 yaşta Deniz kurdelenin kalktığını görüyor. 7–8 yaşta ipin gerileceğini tahmin edip deniyor. Sayfa kelimesi “kurdele”, kapanış bilgisi rüzgârın kurdeleye etkisi.
@@ -768,7 +975,6 @@ Batuhan'ın 11 Aralık kararları.
 - DEBUG pilotu, P56 dil kontrolü, İngilizce içerik, kayıt ve yayın adımları belgelendi.
 - Plan: `docs/superpowers/plans/2026-12-04-story-engine-ingilizce.md`. Doğrulama kaynak kodu ve belge incelemesiyle yapıldı. Uygulama testleri çalıştırılmadı.
 
-
 ### 2026-12-04 · main · Quality First Dalga 5 devamı
 
 - 187 → 207 çeviri anahtarı; masal yazma seçenekleri, hazırlama, Ragi balonları ve isim içeren arayüz kalıpları lokalizasyona bağlandı.
@@ -776,13 +982,11 @@ Batuhan'ın 11 Aralık kararları.
 - 5 lokalizasyon statik kontrolü, 5 performans regresyon kontrolü, gerçek kaynak tarih fonksiyonlarıyla 12 Foundation assertion, Swift parse, Xcode katalog derlemesi ve tasarım yasası geçti. iOS XCTest eklenmiş ancak cihazda çalıştırılmadı.
 - İngilizce genel yayın kapalı; hukuki metinler, diğer dinamik ifadeler, masal havuzu ve gerçek cihaz doğrulaması açık. Paralel P56 görsel çalışması hariç tutuldu.
 
-
 ### 2026-12-04 · main · Quality First Dalga 5 lokalizasyon altyapısı
 
 - Türkçe kaynak katalog 20 → 187 İngilizce karşılık; ortak arayüz kontrolleri, gezinme, giriş ve onboarding metinleri lokalizasyona bağlandı. Tipografi kök locale'i artık Türkçeye zorlamıyor; UIKit sekme etiketi ve konum bulucu aynı çeviriyi kullanıyor.
 - 4 statik lokalizasyon kontrolü geçti; değişen Swift dosyalarının parse kontrolü geçti. CI denetimi eklendi. İngilizce yayın kapısı kapalı: onay metninin hukuki kontrolü, tüm dinamik metinler, tarih/sayı/çoğul biçimleri, İngilizce hikâye kapsamı ve iOS cihaz testi açık.
 - Paralel P56 görsel değişiklikleri bu commit dışında bırakıldı. Kullanıcı verisi, masal dili ve yayın bayrakları değiştirilmedi.
-
 
 ### 2026-12-04 · main · Quality First Dalga 4 masal kalitesi
 
@@ -790,7 +994,6 @@ Batuhan'ın 11 Aralık kararları.
 - P56QualityMatrixTests gerçek pin ile 90 kitap × 2 yaş × 4 isim (720 üretim, 5760 sayfa) geçti; karma mod ve uç ağırlık regresyonu geçti. 37 Türkçe dilbilgisi, 9 yaş/mod matrisi, 12 tekrar seçimi ve etkin pin testi geçti.
 - CI statik kalite denetimi: 90 kitap, 720 kaynak sayfa, 15 hücre, 9 kurgu, 0 tam tekrar başlığı/sayfa metni; 64 onaylı görsel, 282 kural. Mevcut bağlayıcı simülasyonu 55 kitapta 3, 28 kitapta 2, 3 kitapta 1, dört kaynak düzeltmeli kitapta 0 görsel. Dört kitap için eski çizimi açmadan yeni kaynak incelemesi gerekli.
 - P56 pin, içerik ve yayın bayrağı değiştirilmedi; 5–6 sınırı korunuyor. Diğer yaşlar eski motor kapsam testiyle doğrulandı. Tam editoryal değerlendirme, iOS gerçek görsel bağlama/render testi ve tüm XCTest paketi çalıştırılmadı. Release kapısı geçti.
-
 
 ### 2026-12-04 · main · Quality First Dalga 3 performans
 
@@ -800,7 +1003,6 @@ Batuhan'ın 11 Aralık kararları.
 - 500 tarihli bağımsız Foundation mikro ölçümü 119.78 ms → 0.71 ms, aynı çıktı; tam uygulama benchmark'ı değil. 15 statik kontrol, shell regresyonu, tasarım yasası ve Swift parse geçti; 500 kitap ve geçersiz görsel boyutu XCTest eklendi, çalıştırılmadı. CoreSimulatorService bağlantısı reddedildi; cihaz açılış/FPS/bellek ölçümleri açık.
 - Eşzamanlı P56 görsel havuzu değişiklikleri bu commit'e dahil edilmedi. Canlı servis veya tasarım değişikliği yok.
 
-
 ### 2026-12-04 · main · Quality First Dalga 2 erişilebilirlik
 
 - Masallar vitrini büyük Dynamic Type ve VoiceOver'da sonlu dikey liste; otomatik ilerleme ve metin küçültme yok. Normal görünüm korunuyor.
@@ -808,7 +1010,6 @@ Batuhan'ın 11 Aralık kararları.
 - Okuyucunun beş temasında 15 renk eşleşmesi 4.5:1 üzerinde (en düşük 4.60). Statik kontrast testi ve XCTest eklendi, Masallar Dynamic Type denetimi yeniden açıldı, AX5 UI testi eklendi. Genel görünümün Light ayarı bilerek korunuyor.
 - 4 Dalga 2 + 6 Dalga 1 statik kontrolü, shell regresyonu, tasarım yasası, P56 kapısı ve Swift parse geçti. CoreSimulatorService bağlantısı reddedildi; Xcode UI testleri, SE/Pro Max ve gerçek ekran görüntüleri doğrulanmadı.
 - Dosyalar: ContentView, MPNavigationChrome, GunlukHeader, ClassicDetailView, ClassicSeriesView, MPParentHeader, HomeTonightCopyTests, AccessibilityAuditTests, quality_wave2_contracts.py, design-law workflow ve günlük.
-
 
 ### 2026-12-03 · main · Quality First Dalga 1 stabilizasyonu
 
@@ -818,7 +1019,6 @@ Batuhan'ın 11 Aralık kararları.
 - CI: navigasyon smoke testleri ve tasarım betiğinin macOS Bash uyumluluğu; iki yeni regresyon betiği. Statik 6 kontrol, shell temiz/ihlal örneği, tasarım yasası, P56 kapısı ve Swift parse geçti.
 - Xcode tam testleri GitHub DNS erişimi ve simülatör servisi kısıtı, Firebase emülatörü localhost port EPERM nedeniyle tamamlanamadı. Dalga 1 cihaz ve canlı servis doğrulaması açık; canlı dağıtım yapılmadı.
 - Dosyalar: AccountSignInView, PaywallView, RevenueCatManager, FirestoreFamilyRemote, ci_post_clone.sh, design_law_check.sh, iki workflow, Scripts/tests ve bu günlük.
-
 
 ### 2026-12-03 · main@61354a6d · Ürün ve teknik durum denetimi
 
@@ -1144,7 +1344,6 @@ Batuhan'ın 11 Aralık kararları.
 - Eski kitaplar/metinler ve pinler korunuyor. iOS paket indirme engeli sürüyor; gerçek iOS build/UI/telefon doğrulanmadı. Push yapılmadı.
 - Dosyalar: V4 policy/binder/mapper, arkadaş asset kataloğu; birleşim kanıtı `docs/research/v4-art-integration/main-merge-verification.log` ve `main-merge-coverage.json`.
 
-
 ### 2026-11-26 · claude/project-thread-4oo21x · Ana sayfa, Profil ve Kitaplık sadeleşti
 
 - Ne değişti (Batuhan'ın UX notları): ana sayfa, Profil ve menü sayfalarının (`MPSkyPage`) üstündeki mor gök gradienti kalktı; başlıklar düz kâğıtta, koyu yazıyla. İrem'in ana sayfa öğeleri ve dizilimi kaldı (menü, zil, arama, selam, üç bilgi kartı, bu akşamın kartı, "Yeni bir masal yaz", devam eden seri). Selam artık saate göre ("İyi akşamlar, İrem").
@@ -1192,13 +1391,11 @@ Batuhan'ın 11 Aralık kararları.
 - Yeniden derlenmiş Release: 7 test/0 hata. Uygulama paketleme/simülatör teslimi açıldı; üretim/görsel onayları kapalı.
 - Kanıt: docs/research/five-friends-p56-runtime/v4/pin-transition.md.
 
-
 ### 26 Kasım 2026 — Codex: V4 ikinci metin düzeltmesi
 
 - 17 kitaptaki 18 sayfa, dalga envanteri ve hash bağlı semantik/causal/C3/art çıktıları yenilendi.
 - V4 630/630, N1500 1500/1500, Release 15 test/0 hata. Pin v3; eski paket baytları korunur, üretim/görsel kapalı. Dalga runtime kabulü beklemede.
 - Kanıt: docs/research/five-friends-p56-runtime/v4/REPORT.md.
-
 
 ### 2026-11-26 · codex/bes-arkadas/codex-motor, commit yok · V4 aday ve270güncel metin denetimi
 
@@ -1207,7 +1404,6 @@ Batuhan'ın 11 Aralık kararları.
 - Release15testte birkabul testinin4assertion'ıred;diğer14testgeçti. V4fixture616/630,N15001475/1500,25bedtime-open-ending,0retry;0age/trace/safetybinding sorunu. Python/Swift720metrikparitesi0fark. V4kabul/pingeçişiyok.
 - Kanonik270pool/45tekil lintpass;8eskikopyalıham318poolfailayrıloglandı,orijinallersilinmedi. ÖrnekJSONeşleşmeleri6/9ve3/9olaraktazelendi;eskionaymetniyenikanıtolarakkullanılmadı. Dalga2teslimine nefes tutma hatasıatfedilmedi.
 - Art90kaynakta88runtime+2authored-only;waveart180authoredkitap. Görsel/atomic/yayınonayıyok. Dosyalar:yeniV4vewave1/2Content,loader/metadata/testler,research/v4veenvanter,plan/durum/hafıza/günlük. App/main/entegrasyon/pushyok.
-
 
 ### 2026-11-26 · codex/bes-arkadas/codex-motor@024b8a5 · Onaylı v3 motor pini ve iki dalga hazırlığı
 
@@ -1266,7 +1462,6 @@ Batuhan'ın 11 Aralık kararları.
 - Dalga1/2runtimekodu ön koşul nedeniyle başlamadı. Saltokunurenvanter iki90kitaplıkdalga/18iskelet/18birebirörneği doğruladı; typedcausal/history/scene sözleşme planı hazırlandı. EnvanterC3veya edebîkabul değildir.
 - Dosyalar: P56PinnedSource,PinTransition/V2/Safety/Metadata testleri, research/v3-pin ve wavesenvanter, ikidalga planı,Codexdurum,hafıza,günlük.
 
-
 ### 2026-11-26 · codex/bes-arkadas/codex-motor@708dfc0 · Düzeltilmiş V3 doğrulaması tamamlandı
 
 - Metin sahibinin177sayfa/1başlık düzeltmesi alındı;90başlık/720tam sayfa güvenlik/semantik/causal/art açısından yeniden okundu ve yeni hash'lere bağlandı. Eski onaylar taşınmadı, Codex metni değiştirmedi. Bütçe, nefes tutma ve baykuş katkı engelleri kapandı; tutuş pençeyle, kanatla değil.
@@ -1274,12 +1469,10 @@ Batuhan'ın 11 Aralık kararları.
 - Yeni90başarılıfixture'ın720sayfası kaynak/bağlam/poz-eylem art teslimine aktarıldı; görsel/atomic/yayın onayı yok. Dalga1 ayrıteslim. Pin Batuhan onayına kadar v2; v1/v2 veapp dosyaları değişmedi. Main/push/entegrasyon yok.
 - Dosyalar: v3korpus/payload/lint/manifest, V3diagnostic kabulassertion vefixturemetrikexportu, research/v3 güncel rapor/hamkanıt/art exporter, plan/durum/hafıza/günlük.
 
-
 ### 2026-11-26 · codex/bes-arkadas/codex-motor@ff30587 · V3 teslim referansı ve doğrulama logları
 
 - Aday motor teslim commit'i Codex durum belgesine yazıldı; 70/1 skip/0 hata ve hedefli12/0 iki Release koşusunun ham logları kanıt olarak eklendi. Bu kayıt içerik kabulü değildir; 171 kısa sayfa nedeniyle aktif pin v2 kalır.
 - Yeni test çalıştırılmadı; önceki gerçek koşular arşivlendi. Dosyalar: Codex durum, v3 final/followup test logları ve bu günlük.
-
 
 ### 2026-11-26 · codex/bes-arkadas/codex-motor, commit yok · V3 ayrı aday paket ve metin uyumluluk raporu
 
@@ -1287,7 +1480,6 @@ Batuhan'ın 11 Aralık kararları.
 - Tam metin yeniden okundu. 171 kısa sayfa/78 kitap için kimlikli düzeltme listesi çıkarıldı; metin değiştirilmedi. Nefes tutma ve A2 baykuş agency açıklığı raporlandı. A3 hakkındaki ilk yanlış zamanlama incelemesi gerçek Swift factPaths ile çürütülüp geri çekildi.
 - İlk seçili Release70 test/1 skip/0 test hatası; gerçek630 fixture84 başarı/546 ageBudget, N1500 171 başarı/1329 ageBudget/retry0. Lint90/0, ortak sayfa30%. Başarısız istekler gizlenmedi; aday etkinleştirilmedi. İnceleme düzeltmesi sonrası hedefli Release12 test/0 hata; iki koşu benzersiz toplam olarak toplanmaz.
 - Tam kaynak bağlamı/poz/eylem art-handoff.json içinde; atomic/görsel/yayın onayı yok. Dosyalar: yeni iki v3 Content klasörü, P56V3 loader/test/diagnostic, metadata+dispatch, research/v3, plan, Codex durum ve proje hafızası. Main/push/entegrasyon değişmedi.
-
 
 ### 2026-11-26 · codex/karakter-kartlari · Beş arkadaşın karakter kartları
 
@@ -1551,7 +1743,6 @@ Batuhan'ın 11 Aralık kararları.
 - 190 image set dosya referansı, 14 Ragi adı, beş arkadaş portresi ve 36 yer kimliği denetlendi. 34 Masal Haritam çizimi çalışma ağacında mevcut ve Git tarafından izlenmiyor.
 - Uygulama kodu ve çizimler korunarak statik denetim yapıldı. Xcode testleri ve simülatör çalıştırılmadı. Etkilenen dosya bu günlük.
 
-
 ### 2026-11-29 · codex/design-system-catalog · Arkadaş portreli masal kapakları
 
 - Kişiye özel metin masalları Kitaplık ve okuyucuda krem zemin, sola yaslı başlık ve renkli kâğıt katmanları kullanır. Kapağın portresi kayıtlı arkadaş kimliğine göre mevcut beş görselden seçilir. Tanınmayan kimlikte kapak portresiz kalır.
@@ -1663,7 +1854,6 @@ Batuhan'ın 11 Aralık kararları.
 - Dört yaş bandı ve üç mod için karşılaştırma tabanı `docs/STORY_ENGINE_OLCUM_TABANI.md` dosyasına yazıldı. Yaş, mod, olay dizisi ve öğrenme olgusu denetimleri ile yeni okuma ve seri regresyon testleri eklendi.
 - Doğrulama: Xcode uygulama, widget ve test hedeflerini derledi. Yerel okuma seçimi kontrolleri, seri ve hatırlama testleri ve 3.600 kitaplık karşılaştırma geçti. Kullanılabilir iOS simülatörü bulunmadığı için ekran, widget ve Siri akışları cihazda çalıştırılmadı.
 
-
 ### 2026-11-28 · codex/design-system-catalog@ff978138 · Kitaplık ve widget hata incelemesi
 
 - Masal dosyası silinemediğinde kaydın yeniden görünmesi ve widget bağlantısı güncelliğini yitirdiğinde okuyucunun açılmaması kaynak üzerinden incelendi.
@@ -1727,13 +1917,11 @@ Batuhan'ın 11 Aralık kararları.
 - 90 tam kitaplık görsel kaynak/bağlam/poz/eylem teslimi ve önce/sonra ham ölçümler yazıldı. C4 entegrasyonu d4cb8c1; yeni C2/C3 uygulama hattı karşı incelemesini bekliyor, üretim kapalı, b099d9b dışarıda.
 - Dosyalar: Engine P56 ve ContentSourceMetadata, P56 testleri, Content/Pilots/five-friends-56-runtime-v2, research/v2 ve c3-safety, Codex durum ve proje hafızası.
 
-
 ### 2026-11-25 · codex/bes-arkadas/codex-motor, commit yok · C4 v1 entegrasyon birleşmesi ve v2 eklerinin kabulü
 
 - Batuhan/Claude karşıincelemekabulüyleyalnızd41f291 C4/C1teslimi codex/bes-arkadas/entegrasyon dalına --no-ffilebirleşti: d4cb8c1. Ağacıd41f291ileaynı;C2b6deb1dvekenardakib099d9bharicinde. Ekprodcode/testdeğişimiyok,mergeiçinyenitestkoşulmadı;tamsonkapıBhatsonunda.
 - C2v2ikiortaksözleşmeeki kabul: activepackageVersion+sha256,v1SHA256tarihselpin;v1/v2refayrımıvearşivkoruması. B1provenance'inorigin'denyenidenkurulmasıyetersizliği ve renderedcontentfingerprintayrımıCodexdurumunayazıldı. V2uygulamaplanıyazıldı;Claudeappdosyalarınadokunulmadı.
 - Main/origin,push/yayınyok;C2taslaklar90runtimeolduğuiddiaedilmedi. Dosyalar: codex-durum.md,v2uygulamaplanı,bugünlük.
-
 
 ### 2026-11-25 · codex/bes-arkadas/codex-motor, commit yok · C2 ek 60 kitap taslağı ve karşı-inceleme kaydı
 
@@ -1742,14 +1930,12 @@ Batuhan'ın 11 Aralık kararları.
 - C4v1kodcommitd41f291 ve C1sonuçları codex-durum.md'ye yazıldı. C2runtimev2/path/pin/multi-corpus darortaksözleşmeönerisi Claude'un kabulünü bekler; tekbaşınaschemagevşetilmedi. Entegrasyonşimdilik951f5ce, karşıincelemeöncesimergeyok. Main/origin/push/deployyok.
 - Dosyalar: Content/Pilots/five-friends-56-expansion-v1, P56ExpansionAuthoringTests, C2tasarım/inceleme/kanıt ve Codexdurumdosyası. AppbridgeClaude'undurdokunulmadı.
 
-
 ### 2026-11-25 · codex/bes-arkadas/codex-motor, commit yok · C4 ortak sözleşme ve C1 ilk-deneme tanısı
 
 - Onaylı taban951f5ce'den codex/bes-arkadas/entegrasyon ve izolecodex-motor dalı kuruldu; mevcutbes-arkadasdalı korundu, yeniadlar Batuhan tarafından onaylandı. P56Support ortakneden/canonical5sıra, Engine.behaviorID, PinnedSource.sha256 ve metadata.init(p56:)/p56Reference uygulandı. P56 legacyresolveraçısındanunsupportedkalır; bilinmeyenlegacyekalanlar davranışı korunur. App/Story/bridgeClaude'da, değiştirilmedi.
 - SeçiliRelease43test0hata. Reviewiki bulgusu giderilip yeniden onaylandı. C1gerçekL/F/A0ilk5400istek retry0, tümfailureshamJSON'da. HerL/Fpinned1500istekte1000başarı500red; diğer300isteklikgruplar300/300. N A0textrepeat yüksek; güvenliknilfixture/scope5–6/legacyoda farkı/Nhistorydesteksiz sınırları raporda. ArtbuC1tanısındaölçülmedi. AyrıN1500yeniden1500/0/0,30kitap.
 -252legacyresource0değişim ve mevcut30kitap payloadSHAaynı. C1C2C3ayrıntılıplan görünür; C2runtimev2önerisi karşılıklıkabulbekler; C3gerçekgüvenlik/konu/aile henüzyokveaçıkunsupported. C5başlamadı. Entegrasyon/main/originmerge,push,yayınyok; Claude karşıincelemesi bekleniyor.
 - Dosyalar: engineP56support/pin/identity/metadata+testler, C1tanıtesti+ham/özet/README, C4_CONTRACT_DELIVERY/C4_VERIFICATION ve uygulamaplanı. Motorworktreeyerel, ikinciDerivedDataaçılmadı.
-
 
 ### 2026-11-25 · codex/design-system-catalog, kabul commit'i · Beş arkadaş sözleşmesi: Codex netleştirmeleri kabul edildi
 
@@ -1765,7 +1951,6 @@ Batuhan'ın 11 Aralık kararları.
 - Ortak planın3.bölümü ve Claude'un5sorusu gerçek metadata/resolver/request koduyla incelendi; docs/ortak/codex-durum.md yazıldı. APIisimleri/payloadyolu/SHA/sahiplikdevri/dal düzeni kabul; P56metadata için init(p56:)/p56Reference, legacy statusunsupported ve unsupportedistek/composehatası ayrımı karşılıklı kabul önerisi olarak belirtildi.
 - App P56InternalService/P56SnapshotStore ve appP56test sahipliği Claude'a devredildi; Codex saltokur. Entegrasyon dalını Codex karşılıklı sözleşme netleşince açacak; bu tur checkout/dal/worktree veya uygulama/motor/içerik değişmedi.
 - Yalnız belge: test/build/simülatör çalıştırılmadı. Claude-durum ve ortakplan değiştirilmedi; diğer oturumun günlük/medya değişiklikleri korunup commit dışında bırakıldı. Yayın/push/merge yok.
-
 
 ### 2026-11-25 · codex/design-system-catalog, karar commit'i · Beş arkadaş entegrasyon kararları onaylandı
 
@@ -1787,7 +1972,6 @@ Batuhan'ın 11 Aralık kararları.
 
 - Kullanıcı onayıyla5karakter tekil built-in image_gen çağrılarıyla, detay/grup/marka referanslı şeffafPNG hazırlandı. Grup görselinden kesilmedi. PNG/istem/SHA/tekdosyagaleri/ZIP single-character-pack klasöründe.5RGBA dosya decode ve görsel inceleme yapıldı; kullanıcı/runtimesayfauyumu onayı değildir. App/motor değişmedi; test/simülatör çalıştırılmadı.
 
-
 ### 2026-11-25 · codex/design-system-catalog, commit yok · Beş arkadaş internal P56 motoru ve Claude koordinasyonu
 
 - Beş arkadaş × üç mod × 5–6 yaş için ayrı offline-p56-v1 runtime:9gerçek kurgu/30izinli eşleşme/15hücrede2mekanizma. Explicit ad-slot türevleri, full-byteSHA/source/book/causalquote lineage, tipli nedensel faktlar, Türkçe kişiselleştirme ve yaş/sakinson kontrolleri; legacy composer/validator/ContentPackage/252kanonik kaynak dosyası değişmedi.
@@ -1796,11 +1980,9 @@ Batuhan'ın 11 Aralık kararları.
 -1500ilkdeneme1500başarı/0hata/0retry, ayrı30forcedpair; yalnız30sabitkitap. Herhücrede ilkbookrepeat2;12000sayfada11760source/11842globalrenderedpagerepeat. Art1500kitap0pin, approvedP56rule0; tammetin/kaynak/önce-sonra/poz/aktör/temporal handoff240sayfa. Çeşitlilik/art/soneditoryalkabulü yok. L/FveA0kolları henüz çalıştırılmadı.
 - Kullanıcıisteğiyle ClaudeCode'a koordinasyonözeti iletildi ve yanıt alındı; araçsızClaude kod incelemesi yapmış sayılmıyor. Not/yanıt/session ve güncel rapor docs/research/five-friends-p56-runtime altında. Push/deploy yok. Diğer oturum medya/UI/günlük işleri korunup commit dışında bırakıldı.
 
-
 ### 2026-11-25 · codex/design-system-catalog, commit yok · Beş karakter detay referansı
 
 - Onaylı grup+marka referanslı built-in image_gen ile5ayrı6görünümlü karakter sayfası; Kestane çiftburun hatası editv2 ile düzeltildi. PNG/tekdosyaHTML/ZIP, tam prompt ve SHA kayıtları character-details klasöründe.5seçiliPNGdecode ve görsel inceleme yapıldı; teknik ortografik model veya runtimeasset onayı değildir. App/motor değişmedi; test/simülatör çalıştırılmadı.
-
 
 ### 2026-11-25 · codex/bes-arkadas/codex-motor, commit yok · B hattı iç pilot karşı incelemesi kabul
 
@@ -1809,13 +1991,11 @@ Batuhan'ın 11 Aralık kararları.
 - Yayın öncesi portre, görsel/editoryal kabul, Release performans ve eski istemci provenance sınırları açık. App kodu, main ve yayın bayrağı değişmedi.
 - Dosyalar: B_LINE_REVIEW_ACCEPTANCE.md ve Codex durum belgesi.
 
-
 ### 2026-11-25 · codex/bes-arkadas/entegrasyon@cdc40ed · Kabul edilen v2 motoru entegrasyonda
 
 - Claude 21d4fbd karşı incelemesinin kabulüyle C2 v2/C3 teslimi 455aef9, --no-ff ile cdc40ed'ye birleşti. Birleşme ağacı teslim ağacıyla birebir eşit; çakışma yok. b099d9b, main ve üretim değişmedi.
 - B1 provenance düzeltmesi salt okunur incelendi, önceki HIGH bulgu kod düzeyinde kapandı. Claude'a v2 paket geçişinin önü açıldı; mostProtective altında 15 hücrenin hiçbirinin boş olmadığı mevcut test kanıtıyla yanıtlandı. Fallback final route düzeltmesi hatırlatıldı.
 - Yeni test/build çalıştırılmadı: motorun önceki 65/1 skip/0 hata sonucu geçerli; uygulamanın yeni v2/provenance testleri B7 son kapısında bekleniyor. Dosya: Codex durum belgesi; app dosyaları değiştirilmedi.
-
 
 ### 2026-11-25 · codex/bes-arkadas/codex-motor, commit yok · B hattı hedefli karşı incelemesi
 
@@ -1852,20 +2032,17 @@ Batuhan'ın 11 Aralık kararları.
 - Kaynaklara dayalı ilk çizim ihtiyaçları ve Tarçın taslak/onay ayrımı belgelendi. Önceki 600 masallık sanat pilotu ve sıfır pinli gerçek örnek aktarıldı; yeni kadro sonrası ölçüm yapılmış gibi sunulmadı. Statik aday hesapları runtime uygunluk sertifikası değildir.
 - Değişen dosyalar: `docs/superpowers/plans/2026-11-22-bes-arkadas-gecis-plani.md`, `docs/research/2026-11-22-five-friends-evidence.json` ve bu günlük. Motor/app kodu, masal/karakter içerikleri, asset'ler ve kayıtlı kitaplar değiştirilmedi. Test, build ve simülatör çalıştırılmadı; kaynak SHA'ları, çizim kaynak kimlik/metinleri, 60 hücre, 34 karakter ve belge bağlantıları salt okunur kontrolle doğrulandı.
 
-
 ### 2026-11-22 · codex/design-system-catalog, commit yok · Standart arkadaş seçim satırına kanonik portre
 
 -5kanonik kimlik için uygulama-yerel CompanionPortraitCatalog ve MPCompanionPortrait; standart CompanionStep yalnız leadinggörseli değişti. Eski/bilinmeyen kimlikler mevcut MPIconTile,52ptaspectfit/dekoratifAX. Katalog/kadro/prefix3/simgetekilleştirme ve LittleSteps değişmedi; her modda5seçenek açıldığı iddia edilmiyor.
 -5sourcePNG SHA eşitliği ve bağımsız reviewer geçti. Seçili3XCTest/0hata;8hosted gerçek satır renderı375×667/440×956,light/dark,large/AX5 elle incelendi. AX satır mevcut davranışıyla dekoratifresmi gizler. VoiceOver etkileşim/telefon/tampaket yok. Motor oturumunun ayrı132testlik koşusundaki eski seriuygunluğu hatası bu testlerin sonucu değildir.
 -Kanıt: five-friends-selection/UI_INTEGRATION.json ve ui-validation/. Diğer oturumun model/mapper/motor/seri dosyaları korunup commit dışı bırakıldı.
 
-
 ### 2026-11-22 · codex/design-system-catalog, commit yok · Beşli seçim portreleri ve Tarçın v2 temizliği
 
 - Onaylı grup ve marka referanslarıyla5ayrı şeffaf seçim portresi; kimlik/SHAhandoff, gömülü görselli beyaz/gece HTML ve ZIP hazır.
 - Tarçın resting/asleep/help-ready/farewell/trotting5v2 görseli image_gen ile zeminsiz yeniden düzenlendi; tam edit istemleri kaydedildi. Eski undefined istemli kayıtlar ve v1ler tarihsel olarak korunur; v2ler yeni dosyalardır. Uzanma pozu genel helping yetkisi değildir.
 -10PNG decode/alpha ve SHA kontrolleri,10gömülügaleriöğesi doğrulandı; görseller incelendi. App/motor/mapper/seri ve aktif diğer oturum değişikliklerine dokunulmadı. App test/simülatör çalıştırılmadı. Entegrasyon motor geçişini bekler.
-
 
 ### 2026-11-22 · codex/design-system-catalog, commit yok · MagicPaper bilim, doğa ve uzay marka filmi
 
@@ -1877,17 +2054,14 @@ Batuhan'ın 11 Aralık kararları.
 
 - Onaylı kimlik+marka referanslı built-in image_gen ile8yeni poz, mevcut3poz ve kimlik sayfası korunarak11pozluk başlangıçseti; HTML/ZIP/prompt/SHA kayıtları tarcin-pose-library klasöründe.8yeni PNG alpha/decode kontrolü geçti, görseller incelendi. Bazı boyalı zeminler ve yardımhazırlığı→uzanma anlamı yayın incelemesi bekler. App/motor/eşleme değişmedi; test/simülatör çalıştırılmadı.
 
-
 ### 2026-11-22 · codex/design-system-catalog, commit yok · Ragi ve beş arkadaş marka thumbnaili
 
 - Built-in image_gen ile onaylı marka, Ragi ve beşli görseli referanslı yatay thumbnail; MagicPaper yazısı ve altı karakter görsel kontrolünden geçti. PNG ve prompt kaydı karakter öneri klasöründe. Üretilmiş yazı resmi logonun yerine geçmez. Uygulama değişmedi; test çalıştırılmadı.
-
 
 ### 2026-11-22 · codex/design-system-catalog, commit yok · Beş arkadaş karakter tanışma taslağı
 
 - Kullanıcı beşli kadroyu görsel olarak denemeyi onayladı: Tarçın,Kestane,Yıldız,Simit,Böğürtlen. Onaylı marka/Tarçın referanslarıyla built-in image_gen grup çizimi; diğer dört görünüş onay bekleyen taslak. Ragi mevcut kimliğiyle Originals konuk rolü önerisinde.
 - Takıma paylaşılabilir tekdosya HTML,PNG,karakterverisi ve tam prompt kaydı `design-handoff/proposals/2026-11-22-magicpaper-characters/` içinde. HTML beşkart/gömülüresim kontrolü geçti; çizim görsel incelendi. App/motor/karakterseçimi değişmedi; app test/simülatör çalıştırılmadı.
-
 
 ### 2026-11-25 · claude/project-thread-7igvjy-tests (PR) · Kırık yedi testin ayıklanması
 
@@ -2065,19 +2239,16 @@ CI (#1) ilk kez koştu: 1131 test, 7 test kırık (görüntü testleri CI'da atl
 - Xcode archive başarılı: MagicPaper-builds/MagicPaper-2026-11-22.xcarchive; gerçek sürüm2.0(2026112201),arm64. Sistem güven deposuyla codesign --verify --deep --strict geçti. Development imzalı arşiv Organizer Distribute App akışında dağıtım için yeniden imzalanır; App Store Connect yüklemesi yapılmadı.
 - Log /private/tmp/MagicPaper-archive-20261122.log. Mevcut başka oturum dosyaları kapsam dışında korundu.
 
-
 ### 2026-11-22 · main@cd3c02a · Görsel çalışmalarının main teslimi
 
 - Bu sohbetin altı commit’i güncel origin/main ile birleştirildi ve main’e pushlandı. Günlük çakışmasında iki taraf korundu; önceki çalışma farkı /private/tmp/magicpaper-pre-main-journal.patch içinde de yedekli.
 - Son seçili doğrulama101test:100geçti/1skip/0hata. Birleştirme yalnız günlükte çakıştı. Release1.0(2026112201) arşivi hazırlanıyor; sonuç henüz doğrulanmadı.
-
 
 ### 2026-11-22 · codex/design-system-catalog, commit yok · Kitap boyunca görsel pilot entegrasyonu
 
 -6yeni guaj çizim,21tam-sayfa kaynak kuralı ve kalıcı politika3; eski pinler korunur. AX/kompakt okuyucuda çizim ve metin birlikte kayar.
 -101seçili test:100geçti/1skip/0hata. Aynı600masalda251pin;240açılış/9orta/2son. Metin ve eski pinler korundu.356kitap hâlâ görselsiz.
 -Kanıt: whole-book-art öneri klasöründe after.json/AFTER_REPORT/VALIDATION ve önizleme. Telefon,VoiceOver ve render eklerinin elle matrisi bekliyor. Başlangıç ölçümü03769ff.
-
 
 ### 2026-11-22 · irem (dal, bu kayıtla gelen commit) · Masal dolabım: tam boy kahraman (Dolap paketleri)
 
@@ -2134,7 +2305,6 @@ CI (#1) ilk kez koştu: 1131 test, 7 test kırık (görüntü testleri CI'da atl
 - Altı5–6macera kurgusu×100sabitseed:600/600temizmasal,4.800sayfa,221kitap1pin/379kitap0pin; tüm pinler açılışta. Orta/son0. Metin, sayfa başına art ve provenance kaydet/aç eşitliği doğrulandı.
 - Test: seçili `WholeBookArtCoverageTests`1/0hata, Xcode TEST SUCCEEDED. Tam paket/telefon/UI matrisi çalıştırılmadı. Mevcut üretim kodu/metin/seçim değişmedi; otomatik etiketler yalnız inceleme adayıdır.
 - Dosyalar: yeni XCTest, `Tools/summarize_whole_book_art.py`, yol haritası, proje hafızası; `design-handoff/proposals/2026-11-21-whole-book-art/` başlangıçJSON/rapor/kimliktaslağı.
-
 
 ### 2026-11-21 · codex/design-system-catalog, commit yok · Guaj nesne havuzu 20 konuya çıktı
 
@@ -2819,7 +2989,6 @@ CI (#1) ilk kez koştu: 1131 test, 7 test kırık (görüntü testleri CI'da atl
 - Uygulama, kıyafet kataloğu, mevcut karakter kitabı ve animasyon kodu değiştirilmedi. Bu bir öneri belgesi; tasarım onayı/uygulama yapılmadı. Çocuk testi, simülatör ve derleme çalıştırılmadı.
 - Dosyalar: docs/research/RAGI_KIYAFET_KULLANIM_ONERISI_2026-11-19.md; bu günlük.
 
-
 ### 2026-11-20 · belge işi, commit yok · Abonelik ve ana sayfa kararları (İrem'in irem dalına yanıt)
 
 - Ne değişti: `origin` çekildi (`irem` 47b6e23..c7d4354; yerel `main` = `origin/main`). Batuhan İrem'in README notlarına ve `docs/PAYWALL_EKONOMI_PLANI.md` önerisine karar verdi: ana sayfa başlığı (`HomeHeaderScene`) onaylandı; tek plan "MagicPaper Premium", ₺149/ay, ₺999/yıl, AB €4,99/€34,99, 7 gün deneme yalnız yıllıkta; ücretsizde Masal ailem 1 kişi, serinin ilk bölümü, klasik vitrini, 1 çocuk ve bütün dünyalar; kendi sesin açılana kadar satılmaz. Kararlar iş bölümü belgesine tablo olarak yazıldı ("Premium kararı" kutusu işaretlendi) ve dış `CLAUDE.md`'deki abonelik satırı güncellendi (19 Kasım E7 kararının yerine).
@@ -2833,7 +3002,6 @@ CI (#1) ilk kez koştu: 1131 test, 7 test kırık (görüntü testleri CI'da atl
 - Varsayılan Ragi kıyafeti ve kanonik ürün kararları değiştirilmedi; bu paket kullanıcının istediği konsept keşfidir. Uygulama, Assets.xcassets ve RagiRig değiştirilmedi. Katmanlı giydirme veya animasyon dosyası üretilmedi.
 - Doğrulama: sekiz görsel tek tek incelendi; PNG açılabilirliği, RGBA/alfa, boyut ve SHA-256 kontrolü; ZIP bütünlüğü ve 8 PNG sayımı geçti. Uyku Arkadaşı şapka çevresinde kesim kalıntısı var; yayın öncesi temizlenmeli, README/galeride belirtildi. Uygulama testi, derleme ve simülatör çalıştırılmadı.
 - Dosyalar: design-handoff/proposals/2026-11-19-ragi-costume-concepts/ (8 PNG, galeri, README, PROMPTS.json, SOURCES.json, VALIDATION.json), design-handoff/proposals/ragi-8-kiyafet-konsepti-2026-11-19.zip; bu günlük.
-
 
 ### 2026-11-19 · Okuma hevesi araştırması — fiziksel kitap ve dijital anlatı
 

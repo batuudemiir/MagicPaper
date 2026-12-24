@@ -97,10 +97,12 @@ struct FeedWeeklyPicks: Codable, Equatable {
     let endsAt: String
     let ids: [UUID]
 
+    /// Bir kez kurulur: pencere her masalın yetkisinde sorulur, kurmak pahalı.
+    private static let dates = ISO8601DateFormatter()
+
     var window: Range<Date>? {
-        let formatter = ISO8601DateFormatter()
-        guard let start = formatter.date(from: startsAt),
-              let end = formatter.date(from: endsAt),
+        guard let start = Self.dates.date(from: startsAt),
+              let end = Self.dates.date(from: endsAt),
               start < end else { return nil }
         return start..<end
     }

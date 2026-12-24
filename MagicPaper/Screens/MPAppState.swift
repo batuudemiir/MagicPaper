@@ -32,9 +32,21 @@ final class MPAppState: ObservableObject {
     /// "Profilini düzenle" penceresi açık olan çocuk (23 Kasım 2026, `ProfileAvatarPicker`).
     @Published var avatarPickerProfileID: UUID?
     @Published var readerStory: Story?
+    /// Masal sonundan ana sayfaya dönen kitabın uçuşu; bitince `nil`.
+    @Published var endingFlight: EndingFlight?
     /// Okuyucu kitaplıktaki bu kapaktan açıldı: kapaktan büyüyerek gelir
     /// (Faz 13). Başka yerden açılınca nil, olağan geçiş.
     var readerZoomID: UUID?
+    /// Akşam penceresinden açılan masal: yakınlaşma yok, yalnızca kapağı açılır.
+    var readerCoverID: UUID?
+    /// Son kapanan okuyucunun masalı: yarım kaldıysa ayracı kapağına iner.
+    @Published var bookmark: Bookmark?
+    struct Bookmark: Equatable {
+        let storyID: UUID
+        let id = UUID()
+    }
+    /// Masal yazma ekranı bu mod karosundan açıldı: karodan büyüyerek gelir.
+    var creationZoomID: String?
     /// Okuyucu hangi sayfadan açılsın; `nil` kaldığı yerden.
     @Published var readerStartPage: Int?
     /// 17 · Masal aksiyonları: kitaplıkta kapağa dokununca açılan sayfa.
@@ -108,7 +120,9 @@ final class MPAppState: ObservableObject {
         pendingBedtimeChoice = nil
         switch choice {
         case .bedtimeStory: startStoryCreation(mode: .bedtime)
-        case .resume(let story): read(story)
+        case .resume(let story):
+            readerCoverID = story.id
+            read(story)
         case .otherStory: startStoryCreation()
         case .sleepMode: openSleepMode()
         }
@@ -345,14 +359,14 @@ final class MPAppState: ObservableObject {
     // MARK: Eylemler
 
     func showToast(_ message: String, symbol: String = "checkmark", tone: MPToast.Tone = .calm) {
-        withAnimation(MP.M.gated(MP.M.easeOut)) {
+        withAnimation(MP.M.gated(MP.M.spring)) {
             toast = MPToastMessage(message: message, symbol: symbol, tone: tone)
         }
     }
 
     /// (+) butonu ve ana sayfa hero kartı yeni akışı baştan açar; ana
     /// sayfadaki bir mod kartı ise modu vererek ikinci adımdan.
-    func startStoryCreation(mode: StoryMode? = nil, family: UUID? = nil) {
+    func startStoryCreation(mode: StoryMode? = nil, family: UUID? = nil, zoomID: String? = nil) {
         // Sadece okuma rolündeki yetişkin aileye masal yazamaz (FAZ 18).
         guard AccountService.shared.canWriteFamily else {
             showToast(FamilyCopy.readOnly, symbol: "book")
@@ -362,6 +376,7 @@ final class MPAppState: ObservableObject {
         let open = { [self] in
             creationPreset = mode
             creationFamilyID = family
+            creationZoomID = zoomID
             showStoryCreation = true
         }
         unlock(.unlimitedTextStories) { [self] in
@@ -369,6 +384,12 @@ final class MPAppState: ObservableObject {
             // Ücretsiz pay: Masal ailem'in ilk kişisi (20 Kasım 2026).
             unlock(.familyCast, usage: .using(position: familyPosition(of: family)), then: open)
         }
+    }
+
+    /// "Masal yaz"a dokununca yazma ekranı gerçekten açılacak mı: sıçrayış
+    /// yalnızca o zaman oynar, kilit penceresinin ya da notun önüne geçmez.
+    var opensStoryCreation: Bool {
+        AccountService.shared.canWriteFamily && isUnlocked(.unlimitedTextStories)
     }
 
     func openPaywall() {

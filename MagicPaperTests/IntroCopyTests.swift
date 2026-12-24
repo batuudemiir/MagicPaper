@@ -4,36 +4,19 @@ import UIKit
 
 @MainActor
 final class IntroCopyTests: XCTestCase {
-    func testIntroCopyAvoidsSpeedClaimsAndCharacterNames() {
-        let titles = IntroPage.allCases.map(IntroCopy.title)
-        XCTAssertTrue(titles.allSatisfy { $0.count <= 45 })
-        let copy = (titles + IntroPage.allCases.compactMap(IntroCopy.body))
-            .joined(separator: " ").lowercased(with: Locale(identifier: "tr"))
-        for term in ["yapay zeka", "yapay zekâ", "anında", "böğürtlen", "tarçın", "kestane", "simit", "yıldız"] {
-            XCTAssertFalse(copy.contains(term))
+    func testCopyMakesNoSpeedOrAIClaims() {
+        let copy = OnboardingCopy.all.joined(separator: " ").lowercased(with: Locale(identifier: "tr"))
+        for term in ["yapay zeka", "yapay zekâ", "anında", "hızlı", "üret", "oluştur"] {
+            XCTAssertFalse(copy.contains(term), term)
         }
+        // Soru sayısı yaşa bağlı: söz sayı vermez.
+        XCTAssertFalse(copy.contains("üç soru"))
     }
 
-    func testGreetingUsesHomeHoursAndBedtime() throws {
-        var calendar = Calendar(identifier: .gregorian)
-        calendar.timeZone = try XCTUnwrap(TimeZone(secondsFromGMT: 0))
-        for (hour, greeting) in [(6, "Günaydın"), (12, "Merhaba"), (18, "İyi akşamlar"), (22, "İyi akşamlar")] {
-            let date = try XCTUnwrap(calendar.date(from: DateComponents(year: 2026, month: 12, day: 11, hour: hour)))
-            XCTAssertEqual(IntroCopy.greeting(at: date, bedtime: false, calendar: calendar), "\(greeting), hoş geldin.")
-            XCTAssertEqual(IntroCopy.greeting(at: date, bedtime: true, calendar: calendar), "İyi geceler, hoş geldin.")
-        }
-    }
-
-    func testStoryPagesHaveOneRagiAtMostAndNoneWithTheFive() {
-        XCTAssertNil(IntroPage.forest.ragi)
-        XCTAssertEqual(IntroPage.story.count, 4)
-        let chips = IntroPage.allCases.flatMap(IntroCopy.chips).map(\.text)
-        let copy = (chips + [IntroCopy.heroBubble]).joined(separator: " ").lowercased(with: Locale(identifier: "tr"))
-        for term in ["yapay zeka", "anında", "böğürtlen", "tarçın", "kestane", "simit", "yıldız"] {
-            XCTAssertFalse(copy.contains(term))
-        }
-        XCTAssertNotNil(UIImage(named: "Covers/cover-world-orman"))
-        XCTAssertFalse(IntroCopy.sampleNames.isEmpty)
+    func testOwnedNameFollowsTheInterfaceLanguage() {
+        XCTAssertEqual(OnboardingCopy.owned("Elif", locale: Locale(identifier: "tr_TR")), "Elif'in")
+        XCTAssertEqual(OnboardingCopy.owned("Elif", locale: Locale(identifier: "en")), "Elif's")
+        XCTAssertEqual(OnboardingCopy.owned("", locale: Locale(identifier: "tr_TR")), "")
     }
 
     func testIntroAudioFilesAndGate() {

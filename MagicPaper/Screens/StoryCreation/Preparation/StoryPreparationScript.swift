@@ -21,7 +21,7 @@ enum StoryPreparationScript {
         /// The calm status line under the notebook.
         let line: String
         /// How long the step stays before the next one, in seconds. The last
-        /// step (`bind`) stays: it holds the cover and "Masalı oku".
+        /// step (`bind`) stays: the book opens there (`StoryReadyMotion`).
         let hold: Double
     }
 
@@ -44,9 +44,6 @@ enum StoryPreparationScript {
         .openBook: 0.8, .cast: 1.4, .modeTouch: 1.1, .writing: 1.9, .reread: 0.9
     ]
     private static let standardScale = 0.9
-    /// Kapak bu kadar görünür, sonra masal kendiliğinden açılır.
-    static let coverHold = 1.6
-
     /// Masal ana iş parçacığında kurulur; defter kapağı açılırken kurulursa
     /// açılış takılır (27 Kasım 2026, Batuhan: "donmalar"). Kurulum kapak
     /// açıldıktan sonra başlar: `RagiBeat.reveal` + `M.page` (0,52 sn).
@@ -121,46 +118,6 @@ enum StoryPreparationScript {
         }
     }
 
-    // MARK: - Notebook
-
-    /// A mark a step leaves in the notebook, so the page fills as the story
-    /// is made instead of the screen standing still for fifteen seconds.
-    struct Note: Equatable {
-        /// `MPIcon` name.
-        let icon: String
-        let text: String
-    }
-
-    /// "Ela'nın masal defteri", the notebook's running head.
-    static func notebookTitle(_ facts: PreparationFacts) -> String {
-        "\(SeriesCopy.genitive(facts.childName)) masal defteri"
-    }
-
-    /// "No. 3": the story's place in the child's shelf.
-    static func shelfNumber(_ facts: PreparationFacts) -> String {
-        "No. \(max(facts.storyOrdinal, 1))"
-    }
-
-    /// The note a step leaves; nil for steps whose trace is the page itself
-    /// (the cast tags, the inked sentence, the cover).
-    static func note(for beat: Beat, facts: PreparationFacts) -> Note? {
-        switch beat {
-        case .ageFit:
-            return Note(icon: "textformat.size", text: "Yaşına uygun kelimeler")
-        case .modeTouch:
-            switch facts.mode {
-            case .bedtime: return Note(icon: "moon", text: "Yumuşak bir son")
-            case .learning: return Note(icon: "sparkles", text: facts.hasNewWord ? "Yeni bir kelime" : "Bir keşif")
-            case .adventure: return Note(icon: "map", text: "Bir macera yolu")
-            case nil: return nil
-            }
-        case .reread:
-            return Note(icon: "checkmark.shield", text: "Ragi okudu")
-        case .openBook, .cast, .writing, .bind:
-            return nil
-        }
-    }
-
     /// Only for modes the story actually has; older stories carry none.
     private static func modeLine(_ facts: PreparationFacts) -> String? {
         switch facts.mode {
@@ -174,11 +131,30 @@ enum StoryPreparationScript {
     /// The child first, then the companion ("tilki Tarçın"), then Masal ailem.
     static func castNames(_ facts: PreparationFacts) -> [String] {
         var names = [facts.childName]
-        if let companion = facts.companion {
-            names.append(companion.kind.isEmpty ? companion.name : "\(companion.kind) \(companion.name)")
+        if let companion = facts.companion, !facts.hidesCompanion {
+            // Adı mesleğiyle başlayan yol arkadaşında iş iki kez yazılmaz: "Postacı Remzi".
+            let tr = Locale(identifier: "tr_TR")
+            let named = companion.name.lowercased(with: tr).hasPrefix(companion.kind.lowercased(with: tr) + " ")
+            names.append(companion.kind.isEmpty || named ? companion.name : "\(companion.kind) \(companion.name)")
         }
         if let family = facts.familyName, !family.isEmpty { names.append(family) }
         return names
+    }
+
+    /// Masal hazır olunca başlık. "Kim gelsin?"te Sürpriz seçildiyse kimin
+    /// geldiği ancak burada söylenir.
+    static func readyTitle(_ facts: PreparationFacts?) -> String {
+        if let facts, facts.hidesCompanion, let companion = facts.companion {
+            return "\(companion.name) geldi!"
+        }
+        return "Masal hazır!"
+    }
+
+    /// Yazılırken alttaki ikinci satır: yalnızca masala yapılan iş. Açılış ve
+    /// kadro satırı orada tekrarlanmaz; Ragi bu sahnede olmadığı için onun
+    /// okuması da yazılmaz, bir önceki iş kalır.
+    static func workLine(in steps: [Step], at index: Int) -> String? {
+        steps.prefix(index + 1).last { [.ageFit, .modeTouch, .writing].contains($0.beat) }?.line
     }
 
     /// "Ela", "Ela ve Mia", "Ela, tilki Tarçın ve Mia".
@@ -224,6 +200,8 @@ struct PreparationFacts: Equatable {
     let storyOrdinal: Int
     let isFirstRun: Bool
     let isBedtime: Bool
+    /// Sürpriz: gelen arkadaşın adı masal hazır olana kadar yazılmaz.
+    var hidesCompanion = false
 }
 
 extension PreparationFacts {

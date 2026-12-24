@@ -37,6 +37,14 @@ struct KidTabBar: View {
     /// Masal yazma ekranının yakınlaşma kaynağı; `nil` ise olağan geçiş.
     var zoom: Namespace.ID? = nil
     var showsCreateLabel = false
+    /// Dairenin ekrandaki yeri: "Masal yaz" sıçrayışı oradan başlar.
+    var onCreateFrame: (CGRect) -> Void = { _ in }
+    /// Daire sıçrarken çubuktaki yeri boş kalır.
+    var hidesCreate = false
+    /// Kitaplık simgesinin ekrandaki yeri: biten masalın kitabı oraya uçar.
+    var onLibraryFrame: (CGRect) -> Void = { _ in }
+    /// Artınca Kitaplık simgesi zıplar: kitap vardı.
+    var libraryArrivals = 0
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     /// Uygulama içi dil seçimi (`MPAppLanguage`): sistem dilinden bağımsız.
@@ -52,6 +60,9 @@ struct KidTabBar: View {
     @State private var frames: [Target: CGRect] = [:]
     /// Sürüklerken parmağın altındaki hedef; mercek onu gösterir.
     @State private var hovered: Target?
+    /// Yastığın uzayarak kaymaları ve sekme başına simge zıplamaları.
+    @State private var slides = 0
+    @State private var hops: [KidTab: Int] = [:]
     @ObservedObject private var stickerNews = MPStickerNews.shared
     @ObservedObject private var badgeNews = MPBadgeNews.shared
 
@@ -72,9 +83,9 @@ struct KidTabBar: View {
     private let barHeight: CGFloat = MP.S.tapMin + MP.S.x4
     /// Dairenin çapı: sert kenarıyla birlikte kapsül kadar yüksek.
     private var createSize: CGFloat { barHeight - MP.E.width }
-    /// Seçim yastığının tek kimliği: sekmeden sekmeye kayar.
+    /// Sekmelerin yerleri: tek yastık seçili olanınkine oturur.
     @Namespace private var pad
-    private static let createSymbol = "wand.and.sparkles"
+    static let createSymbol = "wand.and.sparkles"
 
     private struct Item {
         let tab: KidTab
@@ -94,16 +105,25 @@ struct KidTabBar: View {
             HStack(spacing: 0) {
                 ForEach(items, id: \.tab) { tab($0) }
             }
+            // Tek yastık: sekmeden sekmeye kayar, dokununca yolda uzar.
+            .background {
+                Capsule(style: .continuous).fill(MPColor.cardSoft)
+                    .mpPose(on: slides, seconds: MP.M.StretchBeat.total, pose: MPMoment.stretch(at:))
+                    .matchedGeometryEffect(id: litTab, in: pad, isSource: false)
+            }
             .padding(MP.S.x1)
             .frame(height: barHeight)
             .mpGlassSurface(in: Capsule(style: .continuous))
-            // Yastık parmağı izler: zıplama yok, yalnızca kayma.
-            .animation(MP.M.gated(MP.M.easeOut), value: litTab)
+            // Sürüklerken yastık parmağı düz izler: uzama ve zıplama yok.
+            .animation(MP.M.gated(hovered == nil ? MP.M.spring : MP.M.easeOut), value: litTab)
+            .onChange(of: litTab) { _, _ in if hovered == nil { slides += 1 } }
+            .onChange(of: selection) { _, tab in hops[tab, default: 0] += 1 }
+            .onChange(of: libraryArrivals) { _, _ in hops[.library, default: 0] += 1 }
 
             createButton
         }
         .coordinateSpace(.named(Self.space))
-        .simultaneousGesture(dragToSelect)
+        .mpGesture(dragToSelect, simultaneous: true) { hovered = nil }
         // VoiceOver ve arayüz testleri için sistem sekme çubuğu gibi okunur.
         .accessibilityElement(children: .contain)
         .accessibilityAddTraits(.isTabBar)
@@ -189,6 +209,8 @@ struct KidTabBar: View {
                 .onGeometryChange(for: CGRect.self) { $0.frame(in: .named(Self.space)) } action: {
                     frames[.create] = $0
                 }
+                .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { onCreateFrame($0) }
+                .opacity(hidesCreate ? 0 : 1)
         }
         .buttonStyle(MPPressStyle(.highlight))
         .mpZoomSource(Self.createZoomID, in: reduceMotion ? nil : zoom)
@@ -210,6 +232,8 @@ struct KidTabBar: View {
                     // Hareketi Azalt'ta dolgu animasyonsuz değişir.
                     .contentTransition(reduceMotion ? .identity : .opacity)
                     .frame(height: MP.S.x6)
+                    .mpPose(on: hops[item.tab, default: 0], seconds: MP.M.HopBeat.total, anchor: .bottom,
+                            pose: MPMoment.hop(at:))
                     // Düzen 10: taze çıkartma, Odam'da bir kez sessiz nokta.
                     .overlay(alignment: .topTrailing) {
                         if item.tab == .corner && cornerNews != nil {
@@ -226,15 +250,13 @@ struct KidTabBar: View {
             }
             .foregroundStyle(on ? MP.C.brand : MP.C.textMuted)
             .frame(maxWidth: .infinity, maxHeight: .infinity)
-            .background {
-                if on {
-                    Capsule(style: .continuous).fill(MPColor.cardSoft)
-                        .matchedGeometryEffect(id: "pad", in: pad)
-                }
-            }
+            .matchedGeometryEffect(id: item.tab, in: pad)
             .contentShape(Capsule(style: .continuous))
             .onGeometryChange(for: CGRect.self) { $0.frame(in: .named(Self.space)) } action: {
                 frames[.tab(item.tab)] = $0
+            }
+            .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: {
+                if item.tab == .library { onLibraryFrame($0) }
             }
         }
         .buttonStyle(MPPressStyle(.highlight))
@@ -324,7 +346,11 @@ struct MPTopBar<Trailing: View>: View {
                 if let subtitle { Text(LocalizedStringKey(subtitle)).mpText(.footnote).foregroundStyle(MPColor.textSecondary) }
             }
             .frame(maxWidth: .infinity)
-            trailing.frame(minWidth: MPSize.circleButton)
+            // `EmptyView` çerçeve almaz; yer tutucu olmazsa başlık sağa kayar.
+            ZStack {
+                Color.clear.frame(width: MPSize.circleButton, height: 0)
+                trailing
+            }
         }
         .frame(minHeight: 46)
     }

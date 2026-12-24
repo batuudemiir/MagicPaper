@@ -44,6 +44,9 @@ final class StoryReaderModel: ObservableObject {
     /// olarak verilemez; buradan okunur (`StoryLeafView`'ın gerekçesi).
     @Published var readerSafeTop: CGFloat = 0
 
+    /// İthaf sayfasını kalem bu okumada yazdı mı; çizimi tetiklemez.
+    var dedicationWritten = false
+
     /// Masal bir kez sonuna kadar gidildi mi?
     @Published private(set) var hasReachedEnding: Bool = false
 

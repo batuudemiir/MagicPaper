@@ -105,12 +105,18 @@ enum StoryRuntimeFlags {
     /// TestFlight installs carry a sandbox receipt; App Store installs carry
     /// a production one, and a build without a receipt counts as App Store,
     /// so the pilot stays closed whenever the channel is unclear.
+    ///
+    /// A Release build put on a phone straight from the Mac belongs with
+    /// TestFlight: it carries `embedded.mobileprovision`, which Apple strips
+    /// from every App Store install, and its receipt name is not reliable
+    /// (23 Aralık 2026: yeni ekranlar telefonda görünmedi).
     static var currentChannel: Channel {
-        channel(receiptFileName: Bundle.main.appStoreReceiptURL?.lastPathComponent)
+        channel(receiptFileName: Bundle.main.appStoreReceiptURL?.lastPathComponent,
+                hasProvisioningProfile: Bundle.main.url(forResource: "embedded", withExtension: "mobileprovision") != nil)
     }
 
-    static func channel(receiptFileName: String?) -> Channel {
-        receiptFileName == "sandboxReceipt" ? .testFlight : .appStore
+    static func channel(receiptFileName: String?, hasProvisioningProfile: Bool = false) -> Channel {
+        receiptFileName == "sandboxReceipt" || hasProvisioningProfile ? .testFlight : .appStore
     }
 }
 
@@ -133,6 +139,7 @@ final class StoryRuntimeRouter: @unchecked Sendable {
     /// in the background right away.
     static let shared: StoryRuntimeRouter = {
         let router = StoryRuntimeRouter()
+        logger.notice("Beş arkadaş: \(router.isEnabled ? "açık" : "kapalı", privacy: .public)")
         router.prewarm()
         return router
     }()
@@ -160,6 +167,38 @@ final class StoryRuntimeRouter: @unchecked Sendable {
     private var state: LoadState = .idle
     private var waiters: [CheckedContinuation<Void, Never>] = []
     private var archiveResult: ArchiveOutcome?
+
+    /// Everything a decision depends on once the payload is read; the payload
+    /// never changes after that, so an answer stays true for the app's life.
+    private struct Question: Hashable {
+        let age: Int
+        let mode: StoryMode
+        let companionID: String?
+        let hasFamily, hasTopic, hasOccasion: Bool
+        let safety: ContentSafety?
+
+        init(_ request: StoryRuntimeRequest) {
+            age = request.age
+            mode = request.mode
+            companionID = request.companionID
+            hasFamily = request.family != nil
+            hasTopic = request.topicID != nil
+            hasOccasion = request.occasion != nil
+            safety = request.safety
+        }
+    }
+
+    /// The creation screen asks from its body; every redraw walked all the
+    /// books again (23 Aralık 2026, ölçüldü).
+    private var decisions: [Question: StoryRuntimeDecision] = [:]
+    private var bookIDs: [Question: [String]] = [:]
+    private var checks = 0
+
+    /// How often the books were really walked for a decision; tests read it.
+    var checkCount: Int {
+        lock.lock(); defer { lock.unlock() }
+        return checks
+    }
 
     init(isEnabled: Bool = StoryRuntimeFlags.fiveFriendsPilot,
          requiresProductionPackage: Bool = StoryRuntimeFlags.requiresProductionPackage,
@@ -241,6 +280,23 @@ final class StoryRuntimeRouter: @unchecked Sendable {
         return package
     }
 
+    /// The books a `.p56` request draws from, safety included; empty while the
+    /// payload is being read or when the request does not go to P56.
+    func candidateBookIDs(_ request: StoryRuntimeRequest) -> [String] {
+        guard let decision = decideIfReady(request), case .p56(let reference) = decision.route,
+              let package = self.package(for: reference) else { return [] }
+        let question = Question(request)
+        lock.lock()
+        let known = bookIDs[question]
+        lock.unlock()
+        if let known { return known }
+        let ids = P56Support.candidates(for: Self.p56Request(for: request), package: package).map(\.id)
+        lock.lock()
+        bookIDs[question] = ids
+        lock.unlock()
+        return ids
+    }
+
     /// An anonymous request for the support check: no child data, the real
     /// safety policy, and the request's contexts as P56 names them.
     static func p56Request(for request: StoryRuntimeRequest) -> P56Request {
@@ -273,7 +329,22 @@ final class StoryRuntimeRouter: @unchecked Sendable {
               package.productionEnabled || !requiresProductionPackage else {
             return StoryRuntimeDecision(route: .legacy, reason: .payloadUnavailable)
         }
-        let reasons = P56Support.unsupportedReasons(for: Self.p56Request(for: request), package: package)
+        let question = Question(request)
+        lock.lock()
+        let known = decisions[question]
+        lock.unlock()
+        if let known { return known }
+        let answer = Self.check(request, reference: reference, package: package)
+        lock.lock()
+        decisions[question] = answer
+        checks += 1
+        lock.unlock()
+        return answer
+    }
+
+    private static func check(_ request: StoryRuntimeRequest, reference: P56SourceReference,
+                              package: P56Package) -> StoryRuntimeDecision {
+        let reasons = P56Support.unsupportedReasons(for: p56Request(for: request), package: package)
         if reasons.isEmpty { return StoryRuntimeDecision(route: .p56(reference), reason: nil) }
         return StoryRuntimeDecision(route: .legacy, reason: reasons == ["age"] ? .unsupportedAge : .unsupportedRequest)
     }

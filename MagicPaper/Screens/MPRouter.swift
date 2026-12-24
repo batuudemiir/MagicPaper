@@ -64,6 +64,8 @@ enum MPParentRoute: Identifiable, Hashable {
     case safety                  // 31 · Masal güvenliği (14 Kasım 2026'ya kadar sekme)
     case account
     case settings                // 32 · Ayarlar (14 Kasım 2026'ya kadar sekme)
+    case reading                 // Okuma ve uyku: uyku saati, günlük süre (23 Aralık 2026)
+    case support                 // Yardım ve destek (23 Aralık 2026'ya kadar sheet)
 
     var id: String {
         switch self {
@@ -78,6 +80,8 @@ enum MPParentRoute: Identifiable, Hashable {
         case .bookCharacter(let i): return "bookCharacter-\(i)"
         case .safety: return "safety"
         case .settings: return "settings"
+        case .reading: return "reading"
+        case .support: return "support"
         case .account: return "account"
         }
     }
@@ -91,6 +95,8 @@ enum MPParentRoute: Identifiable, Hashable {
         case "shareLink": self = .shareLink
         case "safety": self = .safety
         case "settings": self = .settings
+        case "reading": self = .reading
+        case "support": self = .support
         default: return nil
         }
     }
@@ -283,16 +289,34 @@ final class MPRouter: ObservableObject {
         tab = .corner
     }
 
-    /// Kapı yalnızca odaya girmek için açıldıysa hafif biçimi (basılı tut)
-    /// kullanır; bir iş ya da profil ekleme bekliyorsa çarpma sorusu
-    /// (karar: 14 Kasım 2026).
+    /// Kapı yalnızca odaya girmek için açıldıysa ışığın içine girilir; bir iş ya da
+    /// profil ekleme bekliyorsa kapı açılır ve iş başlar (karar: 23 Aralık 2026).
     var gateIsRoomEntry: Bool { gateAction == nil && !profileAddAfterGate }
 
+    /// Kapı Profil'deki kapı kartından açıldı: ekran karttan büyür.
+    private(set) var gateFromCard = false
+    /// Kapı kartının ekrandaki yeri; dönüşte sahne oraya küçülür.
+    var doorCardFrame = CGRect.zero
+    /// Çocuk moduna dönüşün kapanan kapısı oynuyor.
+    @Published private(set) var closingDoor = false
+    /// Oda ışığın içinden açıldı: üstündeki ışık bir kez solar.
+    private(set) var enteredThroughLight = false
+
     /// Ebeveyn moduna geçiş her seferinde kapıdan geçer.
-    func requestParentMode() {
+    func requestParentMode(fromCard: Bool = false) {
         guard !isParentMode else { return }
+        gateFromCard = fromCard
         showGate = true
     }
+
+    /// Odadan çıkış: kapı kapanır, çocuk bıraktığı yere döner. `still` (Hareketi
+    /// Azalt, VoiceOver) doğrudan geçer.
+    func leaveRoom(still: Bool) {
+        guard isParentMode, !closingDoor else { return }
+        if still { enterChildMode() } else { closingDoor = true }
+    }
+
+    func doorClosed() { closingDoor = false }
 
     /// Bir işi ebeveyn kapısının arkasına koyar. Ebeveyn odasındayken doğrudan
     /// çalışır. Kapı tek yerden açılır (`ContentView`), ekranlar kendi kapısını tutmaz.
@@ -304,12 +328,13 @@ final class MPRouter: ObservableObject {
     }
 
     /// Kapı geçildi: iş bekliyorsa yalnızca kapı kapanır, yoksa oda açılır.
-    func gateSucceeded() {
+    func gateSucceeded(throughLight: Bool = false) {
         if gateAction != nil {
             gatePassed = true
             showGate = false
             MPHaptics.tap()
         } else {
+            enteredThroughLight = throughLight
             unlockParent()
         }
     }
@@ -336,6 +361,7 @@ final class MPRouter: ObservableObject {
             profileAddAfterGate = false
             gateAction = nil
             gatePassed = false
+            gateFromCard = false
         }
         if let action = gateAction, gatePassed { action() }
         if profileAddAfterGate && isParentMode { showProfileAdd = true }
@@ -348,6 +374,7 @@ final class MPRouter: ObservableObject {
     func enterChildMode() {
         guard isParentMode else { return }
         isParentMode = false
+        enteredThroughLight = false
         parentPath = []
         showProfileAdd = false
         sheet = nil

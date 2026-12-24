@@ -8,6 +8,7 @@ import AuthenticationServices
 struct AccountSignInView: View {
     @ObservedObject private var account = AccountService.shared
     @ObservedObject private var profiles = ProfileManager.shared
+    @Environment(\.locale) private var locale
     @State private var gateFor: SignInProvider?
     @State private var approvedProvider: SignInProvider?
     @State private var working: SignInProvider?
@@ -21,19 +22,30 @@ struct AccountSignInView: View {
         MPFeatures.storyBeforeAccount && firstStoryDone && !profiles.profiles.isEmpty
     }
 
+    private var firstBook: FirstBook? { FirstBook.current }
+
+    /// İlk masaldan sonra hesap kitabı saklamak içindir; başlık onu söyler.
+    private var title: String {
+        guard afterFirstStory, let book = firstBook else {
+            return MPAppLanguage.interfaceText(AccountCopy.signInTitle, locale: locale)
+        }
+        return MPAppLanguage.interfaceFormat(AccountCopy.keepBookTitle, locale: locale, OnboardingCopy.owned(book.childName, locale: locale))
+    }
+
     var body: some View {
         ZStack {
             // Düz beyaz zemin, karşılamayla aynı: arayüz yüzeyinde gradient yok.
             MPColor.backgroundKid.ignoresSafeArea()
             ScrollView(showsIndicators: false) {
-                IntroSceneBand()
+                IntroSceneBand(book: afterFirstStory ? firstBook : nil)
                 VStack(spacing: MPSpacing.xxl) {
                     VStack(spacing: MPSpacing.xl) {
                         VStack(spacing: MPSpacing.md) {
-                            Text(LocalizedStringKey(AccountCopy.signInTitle))
+                            Text(verbatim: title)
                                 .mpText(.page)
                                 .foregroundStyle(MPColor.textPrimary)
                                 .accessibilityAddTraits(.isHeader)
+                                .accessibilityIdentifier("account.heading")
                             Text(LocalizedStringKey(afterFirstStory ? AccountCopy.afterFirstStoryBody : AccountCopy.signInBody))
                                 .mpText(.body)
                                 .foregroundStyle(MPColor.textSecondary)
@@ -124,7 +136,7 @@ struct AccountSignInView: View {
                 await signIn(provider)
             }
         }) { provider in
-            ParentalGateView(onSuccess: {
+            ParentalGateView(kind: .quiz, onSuccess: {
                 approvedProvider = provider
                 gateFor = nil
             }, onCancel: {

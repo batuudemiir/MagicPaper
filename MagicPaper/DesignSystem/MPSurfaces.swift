@@ -8,6 +8,8 @@ struct MPAvatar: View {
     var color: Color? = nil
     var size: CGFloat = 48
     var ring: Bool = false
+    /// Profil oluştururken: yeni baş harf madalyona yukarıdan düşer.
+    var letterDrops: Bool = false
 
     /// Ad'dan renk türetmek için yedek küme.
     ///
@@ -31,7 +33,7 @@ struct MPAvatar: View {
     }
 
     var body: some View {
-        Text(letter)
+        letterFace
             .font(.custom(MP.F.display, size: round(size * 0.44)).weight(.heavy))
             // Madalyon bir görsel: harf daireden taşmasın (ad yanında yazılı).
             .dynamicTypeSize(...DynamicTypeSize.large)
@@ -57,7 +59,49 @@ struct MPAvatar: View {
             }
             .accessibilityLabel(name)
     }
+
+    @ViewBuilder
+    private var letterFace: some View {
+        if letterDrops {
+            Text(letter).mpPose(on: letter, seconds: MP.M.DropBeat.total, anchor: .bottom, pose: MPMoment.drop(at:))
+        } else {
+            Text(letter)
+        }
+    }
 }
+
+/// Rengi değişince yeni boya alttan yayılan harf madalyonu (profil oluşturma).
+struct PaintedAvatar: View {
+    let name: String
+    let color: Color
+    let size: CGFloat
+
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @State private var under: Color?
+
+    var body: some View {
+        ZStack {
+            if let under {
+                MPAvatar(name: name, color: under, size: size, letterDrops: true)
+            }
+            MPAvatar(name: name, color: color, size: size, letterDrops: true)
+                .keyframeAnimator(initialValue: 1.0, trigger: color) { view, spread in
+                    // Boya madalyonun dibinden yayılır; 2,4 kat dolunca kenar da içeride.
+                    view.mask {
+                        Circle().padding(-MP.S.x2).scaleEffect(max(0.01, spread) * 2.4, anchor: .bottom)
+                    }
+                } keyframes: { _ in
+                    KeyframeTrack {
+                        MoveKeyframe(reduceMotion ? 1.0 : 0.0)
+                        CubicKeyframe(1.0, duration: 0.42)
+                    }
+                }
+        }
+        .mpPose(on: color, seconds: MP.M.cardSettle, pose: MPMoment.settle(at:))
+        .onChange(of: color) { old, _ in under = old }
+    }
+}
+
 extension Color {
     /// CSS `color-mix(in oklab, <renk> <yüzde>%, white)` karşılığı.
     /// **Opak** sonuç üretir: yarı saydam bir zemin `mpEdge`'in düz kenar
@@ -93,6 +137,8 @@ struct MPToast: View {
     var body: some View {
         HStack(spacing: 10) {
             MPIcon(symbol, size: 18, weight: .bold)
+                // Şerit yerine otururken simge bir kez zıplar.
+                .mpPoseOnce(after: 0.2, seconds: MP.M.HopBeat.total, pose: MPMoment.hop(at:))
             Text(message)
             Spacer(minLength: 0)
         }
@@ -111,13 +157,18 @@ struct MPToast: View {
 /// Toast sunucusu — 2200ms sonra kendini kapatır, alttan 96px yukarıda durur.
 struct MPToastHost: ViewModifier {
     @Binding var toast: MPToastMessage?
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     func body(content: Content) -> some View {
         content.overlay(alignment: .bottom) {
             if let toast {
                 MPToast(message: toast.message, symbol: toast.symbol, tone: toast.tone)
                     .padding(.bottom, MP.S.tabBarHeight + MP.S.x5)
-                    .transition(.opacity.combined(with: .offset(y: 8)))
+                    // Yeni söz yeni şerit: eskisinin içinde değişmez.
+                    .id(toast.id)
+                    // Kâğıt şerit alttan çıkar, işi bitince aynı yere çekilir.
+                    .transition(reduceMotion ? .opacity
+                                : .opacity.combined(with: .offset(y: MP.S.tabBarHeight)))
                     .task(id: toast.id) {
                         try? await Task.sleep(nanoseconds: 2_200_000_000)
                         withAnimation(MP.M.gated(MP.M.easeOut)) { self.toast = nil }

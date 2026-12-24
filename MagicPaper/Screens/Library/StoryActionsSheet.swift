@@ -33,6 +33,8 @@ struct StoryActionsSheet: View {
     @State private var confirmDelete = false
     @State private var exportFile: MPExportFile?
     @State private var isExporting = false
+    /// Favoriye her eklemede kalp basılır.
+    @State private var heartStamps = 0
     /// İçeriğin ölçülen boyu: pencere bu kadar açılır.
     @State private var contentHeight: CGFloat = 0
 
@@ -104,8 +106,10 @@ struct StoryActionsSheet: View {
             circleAction(icon: isFavorite ? "heart.fill" : "heart",
                          title: isFavorite ? "Favoride" : "Favori",
                          label: isFavorite ? "Favorilerden çıkar" : "Favorilere ekle",
-                         tint: isFavorite ? MPColor.brandPink : MPColor.textPrimary) {
+                         tint: isFavorite ? MPColor.brandPink : MPColor.textPrimary,
+                         stamps: heartStamps) {
                 let now = favorites.toggle(story.id)
+                if now { heartStamps += 1 }
                 MPHaptics.selection()
                 app.showToast(now ? "Favorilere eklendi" : "Favorilerden çıkarıldı", symbol: "heart.fill")
             }
@@ -127,12 +131,13 @@ struct StoryActionsSheet: View {
     }
 
     private func circleAction(icon: String, title: String, label: String,
-                              tint: Color = MPColor.textPrimary, locked: Bool = false,
+                              tint: Color = MPColor.textPrimary, locked: Bool = false, stamps: Int = 0,
                               action: @escaping () -> Void) -> some View {
         Button(action: action) {
             VStack(spacing: MPSpacing.xs) {
                 MPIcon(icon, size: MP.G.lg, weight: .semibold)
                     .foregroundStyle(tint)
+                    .mpStamp(on: stamps)
                     .frame(width: MP.S.x10 - MP.S.x2, height: MP.S.x10 - MP.S.x2)
                     .background(MP.C.surfaceCard, in: Circle())
                     .overlay(alignment: .bottomTrailing) {
@@ -169,6 +174,7 @@ struct StoryActionsSheet: View {
         return layout {
             // Kitaplıktaki kapağın aynısı (20 Ekim): degrade karo yerine.
             MPBookCover(art: LibraryShelfModel.coverArt(story), width: 88)
+                .overlay(alignment: .topLeading) { ribbon }
             VStack(alignment: .leading, spacing: MPSpacing.sm) {
                 Text(story.title).mpText(.section).foregroundStyle(MPColor.textPrimary)
                     .fixedSize(horizontal: false, vertical: true)
@@ -185,6 +191,19 @@ struct StoryActionsSheet: View {
             Spacer(minLength: 0)
         }
         .accessibilityElement(children: .combine)
+    }
+
+    /// Favorinin kapaktaki izi: kumaş ayraç kitabın üstünden iner, favoriden
+    /// çıkınca geri çekilir. Bilgiyi yazılı "Favoride" düğmesi taşır.
+    private var ribbon: some View {
+        MPRibbonShape()
+            .fill(MPColor.brandPink)
+            .frame(width: MP.S.x4, height: MP.S.x10)
+            .scaleEffect(y: isFavorite ? 1 : 0.001, anchor: .top)
+            .animation(MP.M.gated(isFavorite ? MP.M.jelly : MP.M.easeOut), value: isFavorite)
+            .padding(.leading, MP.S.x3)
+            .offset(y: -MP.S.x1)
+            .accessibilityHidden(true)
     }
 
     private var metaLine: String {

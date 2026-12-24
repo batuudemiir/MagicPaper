@@ -119,7 +119,8 @@ struct HomeView: View {
                             buttonTitleOverride: started ? "Kaldığın yerden oku" : "İlk masalımızı okuyalım"
                         ) { app.read(firstStory, fromStart: !started) }
                     } else {
-                        HomeTonightCard(state: feed.tonight, cover: feed.cover, onPrimary: tonightAction)
+                        HomeTonightCard(state: feed.tonight, cover: feed.cover, bookID: feed.featuredBookID,
+                                        onPrimary: tonightAction)
                     }
                 }
                 .homeEntrance(0)
@@ -173,6 +174,7 @@ struct HomeView: View {
                     Button(action: openMenu) {
                         ProfilePhoto(avatarID: avatarID, size: MPSize.circleButton)
                             .overlay(Circle().strokeBorder(MPColor.backgroundSurface, lineWidth: 2))
+                            .mpGlobalFrame { ProfileFlight.shared.home = $0 }
                     }
                     .buttonStyle(MPPressStyle())
                     .accessibilityLabel("Menü")
@@ -188,6 +190,9 @@ struct HomeView: View {
                     Spacer(minLength: 0)
                     MPCircleButton(systemImage: "bell", accessibilityLabel: hasUnseenNews ? "Yenilikler, yeni bir şey var" : "Yenilikler",
                                    action: openNews)
+                        // Yeni bir şey varsa zil bir kez sallanır; gece susar.
+                        .mpPose(on: bellRings, seconds: MP.M.bellRing, pose: MPMoment.bell(at:))
+                        .onChange(of: hasUnseenNews) { _, new in if new && !feed.isNight { bellRings += 1 } }
                         .overlay(alignment: .topTrailing) {
                             // Sessiz marka noktası: görülmemiş bir yenilik var.
                             if hasUnseenNews {
@@ -224,6 +229,7 @@ struct HomeView: View {
     /// Zilin listesi ve noktası (`HomeNews`); ana sayfa görünür olunca yenilenir.
     @State private var news = HomeNews(items: [])
     @State private var hasUnseenNews = false
+    @State private var bellRings = 0
 
     private func refreshNews() {
         let child = profileManager.currentProfile?.id
@@ -267,6 +273,8 @@ struct HomeView: View {
 
     private func tonightAction() {
         MPHaptics.tap()
+        // Okuyucu karttaki kapaktan büyür; en büyük yazıda kapak yok.
+        app.readerZoomID = feed.cover == nil || typeSize.isAccessibilitySize ? nil : feed.featuredBookID
         if let book = feed.resumeBook {
             app.openTonight(matching: .resumeBook(book.storyID, book.source))
         } else {
@@ -321,7 +329,9 @@ struct HomeView: View {
 
     private func startCreation(_ mode: StoryMode) {
         MPHaptics.tap()
-        app.startStoryCreation(mode: mode)
+        // En büyük yazıda karo yok, satır var: olağan geçiş.
+        app.startStoryCreation(mode: mode,
+                               zoomID: typeSize.isAccessibilitySize ? nil : HomeModeArtTile.zoomID(mode))
     }
 
     // MARK: - Yarım kalanlar

@@ -67,6 +67,7 @@ struct MPDesignSystemCatalogView: View {
         case .surfaces: MPCatalogSurfaceExamples(onAction: record)
         case .typography: MPCatalogTypographyExamples()
         case .states: MPCatalogStateExamples(onAction: record)
+        case .motion: MPCatalogMotionExamples(onAction: record)
         }
     }
 
@@ -75,7 +76,7 @@ struct MPDesignSystemCatalogView: View {
 
 enum MPCatalogCategory: String, CaseIterable {
     case buttons = "Düğmeler", controls = "Kontroller", surfaces = "Yüzeyler"
-    case typography = "Tipografi", states = "Durumlar"
+    case typography = "Tipografi", states = "Durumlar", motion = "Hareket"
 }
 
 enum MPCatalogTheme: String, CaseIterable {

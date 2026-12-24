@@ -34,6 +34,18 @@ enum MagicPaperPageTurnConfiguration {
     /// Subtle 3D perspective multiplier.
     static let perspective: CGFloat = 0.75
 
+    /// Kalkan sayfanın alttakine düşen gölgesi: ortada en geniş.
+    static func castShadowWidth(at progress: CGFloat) -> CGFloat {
+        MP.S.x8 + MP.S.x10 * sin(min(max(progress, 0), 1) * CGFloat.pi)
+    }
+
+    /// Ucun gecikmesi: kıvrım çizgisi yerinde kalır, uç aşağıda sürüklenir.
+    /// Başta ve sonda sıfır.
+    static func tipLag(at progress: CGFloat, foldX: CGFloat, forward: Bool) -> CGAffineTransform {
+        let slope = 0.07 * sin(min(max(progress, 0), 1) * CGFloat.pi) * (forward ? 1 : -1)
+        return CGAffineTransform(a: 1, b: slope, c: 0, d: 1, tx: 0, ty: -slope * foldX)
+    }
+
     /// Tappable area at the edges.
     static let edgeTapWidthRatio: CGFloat = 0.25
 }

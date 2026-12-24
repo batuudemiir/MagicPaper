@@ -53,6 +53,7 @@ struct StoryModeStep: View {
                             subtitle: MPAppLanguage.interfaceText(mode.promise, locale: interfaceLocale),
                             isSelected: mode == emphasized,
                             accessibilityLabel: MPAppLanguage.interfaceText(mode.title, locale: interfaceLocale) + ". " + MPAppLanguage.interfaceText(mode.promise, locale: interfaceLocale),
+                            advances: true,
                             action: {
                                 MPHaptics.selection()
                                 onChoose(mode)
@@ -113,6 +114,15 @@ extension StoryMode {
         case .learning:  return "sparkles"
         case .adventure: return "tent"
         case .bedtime:   return "moon"
+        }
+    }
+
+    /// Modun resmi: ana sayfa kartı ve masal oluştururken kitabın kapağı.
+    var sceneAsset: String {
+        switch self {
+        case .bedtime:   return "Scenes/mode-bedtime"
+        case .learning:  return "Scenes/mode-learning"
+        case .adventure: return "Scenes/mode-adventure"
         }
     }
 

@@ -145,7 +145,7 @@
         }
       ],
       "visualReview": "auto",
-      "text": "Bir süre ikisi de kendi bildiğini söyledi. Sonra {{child.name}} bir oyun önerdi: yer değiştirmek. {{companion.name}}'ın durduğu yerde durdu, onun gördüğü açıdan baktı. Gerçekten de başka türlü görünüyordu. Demek ki mesele kimin haklı olduğu değil, nereden bakıldığıydı.",
+      "text": "Bir süre ikisi de kendi bildiğini söyledi. Sonra {{child.name}} bir oyun önerdi: yer değiştirmek. {{companion.name}}'ın durduğu yerde durdu, onun gördüğü açıdan baktı. \"Buradan ben de senin gibi söylerdim,\" dedi. {{companion.name}} o sırada karşı tarafa geçmiş, aynı cümleyi söylemeye hazırlanıyordu.",
       "requiredSlots": [
         "child.name",
         "companion.name"

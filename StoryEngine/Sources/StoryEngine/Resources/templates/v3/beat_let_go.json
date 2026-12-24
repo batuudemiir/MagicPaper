@@ -46,7 +46,7 @@
     },
     {
       "id": "lg_s_05",
-      "text": "Artık hazırdı, {{child.name}} bunu görebiliyordu. O yüzden bıraktı. Sevdiğin bir şeyi bırakmak da sevmekmiş. Bunu o gün, tam orada öğrendi.",
+      "text": "Artık hazırdı, {{child.name}} bunu görebiliyordu. O yüzden bıraktı. Elleri bir süre açık kaldı. Sonra ikisini birden salladı, uzun uzun.",
       "requiredSlots": [
         "child.name"
       ],
@@ -64,7 +64,7 @@
     },
     {
       "id": "lg_s_07",
-      "text": "Yanında kalsa mutlu olmazdı, {{child.name}} bunu görüyordu. Görünce de karar kolaylaştı. Ellerini açtı. Gidiş üzücü değildi, doğruydu ve öyle hissettirdi.",
+      "text": "Yanında kalsa mutlu olmazdı, {{child.name}} bunu görüyordu. Görünce de karar kolaylaştı. Ellerini açtı. O uzaklaşırken arkasından gülümsedi ve el salladı.",
       "requiredSlots": [
         "child.name"
       ],

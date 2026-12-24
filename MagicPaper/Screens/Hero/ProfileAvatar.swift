@@ -105,6 +105,8 @@ struct ProfileAvatarPicker: View {
     @State private var saved: ProfileAvatar?
     /// Son seçilen karo kısa bir zıplama yapar.
     @State private var bumped: String?
+    /// Her yeni seçimde büyük yüz çerçevesine zıplar.
+    @State private var leaps = 0
 
     var body: some View {
         ZStack {
@@ -145,15 +147,18 @@ struct ProfileAvatarPicker: View {
                 Group {
                     if let selected {
                         ProfileAvatarFace(avatar: selected)
+                            .id(selected.id)
+                            .transition(.opacity)
                     } else {
                         ProfilePhoto(avatarID: nil, size: MPSize.minTouchHero * 1.4)
                     }
                 }
                 .frame(width: MPSize.minTouchHero * 1.4, height: MPSize.minTouchHero * 1.4)
+                .mpPose(on: leaps, seconds: MP.M.FaceBeat.total, anchor: .bottom, pose: MPMoment.leap(at:))
                 VStack(alignment: .leading, spacing: MPSpacing.xxs) {
                     Text(profile.name).mpText(.page).foregroundStyle(MPColor.textPrimary)
                         .lineLimit(2).minimumScaleFactor(0.7)
-                    Text(selected?.name ?? "Bir yüz seç").mpText(.supporting).foregroundStyle(MPColor.textSecondary)
+                    MPPopOnChange(text: selected?.name ?? "Bir yüz seç").mpText(.supporting).foregroundStyle(MPColor.textSecondary)
                 }
             }
             .accessibilityElement(children: .combine)
@@ -196,7 +201,8 @@ struct ProfileAvatarPicker: View {
         return Button {
             guard !isOn else { return }
             MPHaptics.selection()
-            selected = avatar
+            withAnimation(MP.M.easeOut) { selected = avatar }
+            leaps += 1
             guard !reduceMotion else { return }
             withAnimation(MP.M.press) { bumped = avatar.id }
             Task { @MainActor in

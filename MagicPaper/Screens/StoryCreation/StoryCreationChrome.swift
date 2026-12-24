@@ -39,15 +39,26 @@ struct CreationChoiceRow<Leading: View, Detail: View>: View {
     var subtitle: String? = nil
     let isSelected: Bool
     var accessibilityLabel: String? = nil
+    /// Dokunuşu adımı geçen satır (mod seçimi): önce basılır, eylem vuruşta gelir.
+    var advances = false
     let action: () -> Void
     @ViewBuilder var leading: () -> Leading
     @ViewBuilder var detail: () -> Detail
 
     @Environment(\.dynamicTypeSize) private var typeSize
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.accessibilityVoiceOverEnabled) private var voiceOver
+    @State private var stamps = 0
+    @State private var pending: Task<Void, Never>?
+
+    private func press() {
+        guard advances else { action(); return }
+        pending = MPStampTap.run(still: reduceMotion || voiceOver, stamp: { stamps += 1 }, action: action)
+    }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
-            Button(action: action) {
+            Button(action: press) {
                 HStack(spacing: MPSpacing.md) {
                     // Süs: en büyük yazı boyutlarında metne yer açar.
                     if !typeSize.isAccessibilitySize {
@@ -85,14 +96,17 @@ struct CreationChoiceRow<Leading: View, Detail: View>: View {
                 .strokeBorder(isSelected ? MPColor.actionPrimary : MPColor.borderKid,
                               lineWidth: isSelected ? 2 : 1)
         }
+        .mpStamp(on: stamps)
+        .onChange(of: isSelected) { _, on in if on && !advances { stamps += 1 } }
+        .onDisappear { pending?.cancel() }
     }
 }
 
 extension CreationChoiceRow where Detail == EmptyView {
     init(title: String, subtitle: String? = nil, isSelected: Bool, accessibilityLabel: String? = nil,
-         action: @escaping () -> Void, @ViewBuilder leading: @escaping () -> Leading) {
+         advances: Bool = false, action: @escaping () -> Void, @ViewBuilder leading: @escaping () -> Leading) {
         self.init(title: title, subtitle: subtitle, isSelected: isSelected,
-                  accessibilityLabel: accessibilityLabel, action: action,
+                  accessibilityLabel: accessibilityLabel, advances: advances, action: action,
                   leading: leading, detail: { EmptyView() })
     }
 }

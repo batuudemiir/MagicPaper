@@ -22,13 +22,17 @@ Poz ve yeri `Mascot.usage` tablosunda; ekran başına tek Ragi, tek duygu.
 
 ## Hareket
 
-Kod: `DesignSystem/Pastel/MPRagi.swift` (saf model `RagiMotion`, poz tablosu `RagiRig`), `RagiBones.metal` (bölgesel döndürme). Çizim tek parça kalır, üstüne kukla biner: baş, kuyruk ve kol ayrı oynar, kapak göz bandının rengiyle iner. Tempo `MP.M.RagiBeat`.
+Kod: `DesignSystem/Pastel/MPRagi.swift` (saf model `RagiMotion`, poz tablosu `RagiRig`), `RagiBones.metal` (bölgesel döndürme). Çizim tek parça kalır, üstüne kukla biner: baş, kuyruk, iki kol ve kulaklar ayrı oynar, kapak göz bandının rengiyle iner. Tempo `MP.M.RagiBeat`.
 
 | İş | Ne yapar | Nerede |
 |---|---|---|
 | `idle` | Nefes, 4-6 saniyede bir kırpma, hafif kuyruk | Varsayılan |
 | `wave` | İki sallama, sonra dinlenir, 11 sn'de bir yeniden | Selam, ilk açılış |
-| `cheer` | İki küçük zıplama, sonra sakin | Yalnızca gündüz masal sonu |
+| `cheer` | İki zıplama; kulak, kuyruk ve kollar inişte geç kalır, sonra sakin | Yalnızca gündüz masal sonu |
+| `leap` | Çömelir, yüksek sıçrar, ezilerek iner | Rozet anı, dokununca (1.) |
+| `flip` | Havada bir takla | Dokununca (2.) |
+| `tickle` | Sallanır, kulakları titrer, gözünü kısar | Dokununca (3.); büst pozlarda tek tepki |
+| `nudge` | Uyanmadan hafifçe yaylanır | Uyuyan Ragi'ye dokununca |
 | `read` | Yavaş baş sallama | Okuyan Ragi |
 | `write` | Kalemli kol küçük gider gelir | Masal yazılıyor |
 | `walk` | Yürürken hafif sıçrama | Yürüyen Ragi |
@@ -39,6 +43,8 @@ Kurallar:
 - Reduce Motion ve düşük güç modunda düz çizim: anlam kaybolmaz.
 - Sürekli zıplama, dikkat çekme ve panik yok.
 - Yeni çizim gelirse yalnızca varlıklar ve `RagiRig` tablosu değişir, ekranlar değişmez.
+- Dokunulan Ragi `MascotTouch` (23 Aralık 2026): tepkiler sırayla gelir, rastgele değil. Düğme ve kart içindeki Ragi `MascotImage` kalır, dokunuş karta gider.
+- Takip (`RagiFollow`): kalkış ve iniş birer itme, her parça kendi hızında sönerek salınır.
 - `MascotImage` tek giriş; iş verilmezse pozun doğal hareketi (`Mascot.defaultAct`).
 
 ## Çizim dosyaları
@@ -77,7 +83,7 @@ Kod: `DesignSystem/MPSound.swift`. Dosyalar kodla sentezlenir: `Tools/make_ragi_
 | `mp_earned` | Tek nota | Yeni rozet |
 | `mp_ready` | İki nota | Masal ciltlendi |
 | `mp_page` | Çok kısık kâğıt hışırtısı | Sayfa çevrilince |
-| `mp_ragi` | Küçük mırıltı | İlk açılış, Profil'de Ragi'ye dokununca |
+| `mp_ragi` | Küçük mırıltı | İlk açılış, Ragi'ye dokununca |
 
 Perde-anlam haritası (Faz 13, sabit): bütün notalar Sol majör pentatonik (G5-G6). Yukarı giden nota "tamamlandı, kazanıldı" der; aşağı inen nota yok, çünkü hiçbir şey kaybedilmez. Ragi notasız bir cıvıltı, kâğıt notasız bir hışırtı. Hafif stereo: sayfa biraz solda, kazanılan öğe biraz sağda (Odam sekmesine uçar). Dokunsal desenler yalnızca iki anda: sayfa (`mp_page.ahap`) ve masal sonu (`mp_ending.ahap`, sesin üç notasıyla aynı ritim).
 

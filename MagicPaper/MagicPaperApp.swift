@@ -14,6 +14,9 @@ class AppDelegate: NSObject, UIApplicationDelegate {
                    didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey : Any]? = nil) -> Bool {
     MPLaunchTiming.delegateWillStart()
     defer { MPLaunchTiming.delegateDidFinish() }
+    #if DEBUG
+    MPDebugLaunch.forgetFirstStoryIfAsked()
+    #endif
     FirebaseApp.configure()
     // Ebeveyn hesabı ve senkron (FAZ 16): Firestore ayarı ilk kullanımdan
     // önce yapılmak zorunda; ardından önceki oturum varsa geri alınır.
@@ -144,10 +147,9 @@ struct MagicPaperApp: App {
           case .signIn: AccountSignInView()
           case .consent: ParentConsentView()
           }
-        } else if let page = MPDebugLaunch.introPage {
-          IntroFlowView(start: page, preview: true, reduceMotionOverride: MPDebugLaunch.introReduceMotion) {
-            OnboardingView(isOnboardingComplete: $profileManager.hasCompletedOnboarding)
-          }
+        } else if let step = MPDebugLaunch.onboardingStep {
+          OnboardingView(isOnboardingComplete: $profileManager.hasCompletedOnboarding, storyFirstOverride: true,
+                         start: step, preview: true, reduceMotionOverride: MPDebugLaunch.introReduceMotion)
         } else {
           MainContentView()
             .environmentObject(profileManager)
@@ -228,6 +230,7 @@ struct MainContentView: View {
             }
         }
         .animation(MP.M.gated(MP.M.base), value: gate)
+        .overlay { ProfileFlightLayer() }
         .onChange(of: scenePhase) { _, phase in
             if phase == .active { sync.schedule(after: 0) }
         }

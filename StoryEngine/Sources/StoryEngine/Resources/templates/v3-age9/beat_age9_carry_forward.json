@@ -17,7 +17,7 @@
   "variants": [
     {
       "id": "a9_cf_01",
-      "text": "{{child.name}} o günden bir şey öğrendi: acele etmeden bakan göz, başkalarının kaçırdığını görür. Bunu kolay kolay unutmayacaktı.",
+      "text": "{{child.name}} o günden sonra bir yerden ayrılmadan önce dönüp bir kez daha baktı. Çoğu zaman gözünden bir şey kaçmış oluyordu.",
       "requiredSlots": [
         "child.name"
       ],

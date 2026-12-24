@@ -18,7 +18,7 @@ Bu tablo bugünkü kodun haritasıdır; kaynakları birleştirme işlemi değild
 | Boşluk / boyut | MP.S (`MPTheme`), MPSpacing / MPSize (`Pastel/MPLayout.swift`) | Yeni kabukta MP.S; bileşen boyutları MPSize. Sayısal padding ekleme. |
 | Yarıçap | MP.R ve MPRadius | Yeni yüzeyde semantik rolü kullan; mevcut bileşeni yeniden çizme. |
 | Derinlik / gölge | MP.E, MP.Sh, mpEdge; MPShadow | Sert alt kenar mevcut imza. Ham shadow yerine mevcut mpShadow overload'u. |
-| Hareket | MP.M; MPMotion; MP.M.gated (`MPBridge.swift`) | Yeni hareket MP.M ve Reduce Motion geçidinden geçer. Kontrollerdeki eski MPMotion çağrıları açık borçtur. |
+| Hareket | MP.M; `docs/HAREKET_SETI.md`, katalogda "Hareket" sayfası; eski MPMotion; MP.M.gated (`MPBridge.swift`) | Yeni hareket MP.M ve Reduce Motion geçidinden geçer. Kontrollerdeki eski MPMotion çağrıları açık borçtur. |
 | İkon / duyusal | MP.G, MPIcon, MPHaptics, MPSound | Katalog yeni haptik/ses işi başlatmaz. |
 
 Olası birleştirme sırasında önce alias eklenir, tüketiciler bölüm bölüm taşınır, eski API ancak tüketicileri bitince kaldırılır. Bu tur değerler veya kayıtlı renk indeksleri değiştirilmez.

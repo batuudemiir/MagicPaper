@@ -104,6 +104,34 @@ enum MP {
         static let gece700 = Color(hex: 0x121D34)
         static let gece800 = Color(hex: 0x0B1322)
 
+        // Tepe dünyası (karar: 23 Aralık 2026, Batuhan: onboarding v2). Beş arkadaşın
+        // gök rengi ve tepenin üstündeki basit şekiller; yalnızca `DesignSystem/World`.
+        static let gokTarcin    = Color(hex: 0x8FD3C0)
+        static let gokYildiz    = Color(hex: 0xF2C95E)
+        static let gokBogurtlen = Color(hex: 0xF4A9C6)
+        static let gokKestane   = Color(hex: 0x9CC4F0)
+        static let gokSimit     = Color(hex: 0xF5B48A)
+        static let tepeLila     = Color(hex: 0xB9A0EE)
+        static let tepeGece     = Color(hex: 0x53358F)
+        static let yaprak100 = Color(hex: 0x94D3A8)
+        static let yaprak200 = Color(hex: 0x7CC7B4)
+        static let yaprak300 = Color(hex: 0x5FB39F)
+        static let govde     = Color(hex: 0xA9714B)
+        static let mantarTuruncu = Color(hex: 0xE8794F)
+        static let mantarPembe   = Color(hex: 0xEF8FB4)
+        static let mantarSap     = Color(hex: 0xFFF3DF)
+        static let tasLila       = Color(hex: 0xD9CFE8)
+        static let tasLilaKoyu   = Color(hex: 0xC3BACF)
+
+        // Masal oluşturma dünyası (karar: 23 Aralık 2026, Batuhan): seçilen masal
+        // türünün göğü ve yazılırkenki tepesi. Yalnızca `C.Creation` okur.
+        static let gokFiliz     = Color(hex: 0xA9D8AE)
+        static let gokYazMacera = Color(hex: 0xCF5F36)
+        static let tepeYazMacera = Color(hex: 0x96401F)
+        static let filizSap     = Color(hex: 0x5FA35C)
+        static let filizYaprak  = Color(hex: 0x6CB868)
+        static let cadirIc      = Color(hex: 0x6B3D25)
+
         // Mürekkep — tüm metin
         static let murekkep900 = Color(hex: 0x2E1E3E)
         /// Ragi'nin göz bandı ve kirpiği (karakter sayfası).
@@ -121,6 +149,24 @@ enum MP {
         static let kagit300 = Color(hex: 0xEEDFCF)
         static let kagit400 = Color(hex: 0xDFCBB6)
         static let kagit500 = Color(hex: 0xC3AB93)
+
+        // Tepenin içindeki oda (karar: 23 Aralık 2026, Batuhan: "Büyükler için"):
+        // kapı, kilit, fener, haftanın evleri ve akşam göğü. Yalnızca `C.Room` okur.
+        static let geceDerin     = Color(hex: 0x2A1741)
+        static let kapiCerceve   = Color(hex: 0xC79A4B)
+        static let kapiCerceveKoyu = Color(hex: 0x8A6330)
+        static let kapiTahta     = Color(hex: 0xE0703F)
+        static let kapiTahtaKoyu = Color(hex: 0xC25A2D)
+        static let kapiArka      = Color(hex: 0xA94D27)
+        static let kilitGovde    = Color(hex: 0xF3EEFB)
+        static let isikSicak     = Color(hex: 0xFFE6A3)
+        static let odaZemin      = Color(hex: 0xF6CF7C)
+        static let gunBatimi     = Color(hex: 0xF5A86C)
+        static let alacaMor      = Color(hex: 0xA2508F)
+        static let agacGece      = Color(hex: 0x7A57C9)
+        static let evBal         = Color(hex: 0xF2B45E)
+        static let evMavi        = Color(hex: 0x7FB0EA)
+        static let evMor         = Color(hex: 0x9B7BE0)
 
         // Sepya — yalnızca okuma temasının kağıdı ve mürekkebi.
         // Kağıt ailesinden ayrı durur: `kagit` arayüzün zeminidir, `sepya`
@@ -246,13 +292,6 @@ enum MP {
             .init(color: Palette.mor50, location: 0.82),
             .init(color: Palette.kagit0, location: 1)
         ]
-        /// Masal sonunun gündüz zemini (23 Kasım 2026, İrem): paletin morları,
-        /// üstte açık, altta koyu. Gece masal sonu okuma kâğıdında kalır.
-        static let endingSky: [Gradient.Stop] = [
-            .init(color: Palette.mor400, location: 0),
-            .init(color: Palette.mor500, location: 0.45),
-            .init(color: Palette.mor600, location: 1)
-        ]
         /// Bu akşamın kartı: koyu mor yüzey ve sert alt kenarı.
         static let homeTonight = Palette.mor600
         static let homeTonightEdge = Palette.mor900
@@ -329,6 +368,143 @@ enum MP {
         /// Ay ve yıldız çıkartmaları.
         static let introMoon   = Palette.hardal200
         static let introStar   = Palette.hardal300
+
+        /// Tepe dünyası (`DesignSystem/World`; karar: 23 Aralık 2026, Batuhan).
+        /// Sayfa yok: tek bir tepe döner, zemin soruyla renk değiştirir. Yazı bütün
+        /// gündüz zeminlerinde mürekkep (≥ 6:1), gece zemininde beyaz.
+        enum World {
+            static let lilac     = Palette.tepeLila
+            static let hillPaper = Palette.kagit50
+            static let hillNight = Palette.tepeGece
+            static let foxSky      = Palette.gokTarcin
+            static let owlSky      = Palette.gokYildiz
+            static let bearSky     = Palette.gokBogurtlen
+            static let hedgehogSky = Palette.gokKestane
+            static let catSky      = Palette.gokSimit
+            static let leaves      = [Palette.yaprak200, Palette.yaprak300, Palette.yaprak100]
+            static let leavesNight = [Palette.mor400, Palette.morLavanta, Palette.yesim300]
+            static let trunk       = Palette.govde
+            static let trunkNight  = Palette.mor600
+            static let caps        = [Palette.mantarTuruncu, Palette.mantarPembe]
+            static let stem        = Palette.mantarSap
+            static let stone       = Palette.tasLila
+            static let stoneNight  = Palette.mor500
+            /// Kalın alt kenarlar: lila kart, sarı seçili kart, devre dışı düğme.
+            static let edgeLilac   = Palette.mor100
+            static let edgeYellow  = Palette.hardal600
+            static let edgeOff     = Palette.tasLilaKoyu
+            static let candle      = Palette.mantarPembe
+            /// Yarı saydam bulut, yaprak ve şapka ışığı.
+            static let cloud       = Palette.kagit0.opacity(0.36)
+            static let shine       = Palette.kagit0.opacity(0.25)
+            static let ground      = Palette.murekkep900.opacity(0.14)
+        }
+
+        /// Ebeveyn odası (`Screens/Parent/World`; karar: 23 Aralık 2026, Batuhan).
+        /// Yazı gündüz göğünde mürekkep, gece göğünde beyaz; içerik kâğıt tepede.
+        enum Room {
+            static let paper = Palette.kagit50
+            static let night = Palette.mor900
+            static let hillNight = Palette.mor500
+            /// Kartın ve tuşun kalın alt kenarı: kâğıtta lila, gecede koyu mor.
+            static let edge = Palette.tasLila
+            static let edgeNight = Palette.geceDerin
+            static let light = Palette.isikSicak
+            static let lightSoft = Palette.isikSicak.opacity(0.2)
+
+            static let frame = Palette.kapiCerceve
+            static let frameDark = Palette.kapiCerceveKoyu
+            static let door = Palette.kapiTahta
+            static let doorLine = Palette.kapiTahtaKoyu
+            static let doorBack = Palette.kapiArka
+            static let knob = Palette.hardal300
+            static let floor = Palette.odaZemin
+            static let shelf = Palette.govde
+            static let books = [Palette.mantarTuruncu, Palette.mor500, Palette.yaprak300, Palette.mantarPembe]
+            static let chair = [Palette.mor600, Palette.agacGece, Palette.morLavanta]
+            static let lock = Palette.kilitGovde
+            static let shackle = Palette.tasLila
+            static let open = Palette.yaprak300
+            static let stone = Palette.morLavanta
+            static let string = Palette.morLavanta
+            static let lanternOff = Palette.tepeGece
+            static let flame = Palette.mantarTuruncu
+
+            static let treesNight = [Palette.agacGece, Palette.morLavanta]
+            static let trunkNight = Palette.mor600
+            static let houses = [Palette.mantarPembe, Palette.yaprak300, Palette.evBal, Palette.evMavi,
+                                 Palette.mantarTuruncu, Palette.evMor, Palette.filizYaprak]
+            static let roofs = [Palette.kapiTahta, Palette.mor500, Palette.yesim400, Palette.mercan500]
+            static let window = Palette.isikSicak
+            static let windowOff = Palette.murekkep900.opacity(0.33)
+            static let wood = Palette.govde
+            static let metal = Palette.tasLilaKoyu
+            static let white = Palette.kagit0
+            static let ink = Palette.murekkep900
+            static let accent = Palette.mor500
+
+            /// Uyku saati göğü: gün batımı, alaca, gece.
+            static let sunset = Palette.gunBatimi
+            static let dusk = Palette.alacaMor
+            static let lateNight = Palette.geceDerin
+        }
+
+        /// Masal ailem kuklaları (karar: 23 Aralık 2026, Batuhan): her görünümün
+        /// kendi giysisi, saçı ve tüyü. Yüz ahşap rengidir, ten seçimi değildir.
+        enum Doll {
+            static let outfit      = [Palette.mor500, Palette.yesim400, Palette.mercan400, Palette.deniz400]
+            static let outfitShade = [Palette.mor600, Palette.yesim500, Palette.mercan500, Palette.gece400]
+            static let hair        = [Palette.gul500, Palette.sacKahve, Palette.sacSiyah, Palette.sacKizil]
+            static let fur         = [Palette.kagit500, Palette.tasLilaKoyu, Palette.mantarSap, Palette.tenBugday]
+            static let furShade    = [Palette.kahve400, Palette.murekkep300, Palette.kagit400, Palette.govde]
+            static let bright      = [Palette.yesim300, Palette.mercan300, Palette.hardal400, Palette.gece300]
+            static let brightShade = [Palette.yesim400, Palette.mercan400, Palette.hardal500, Palette.gece400]
+            static let dream       = [Palette.morLavanta, Palette.yesim200, Palette.gul200, Palette.gokKestane]
+            static let dreamShade  = [Palette.mor400, Palette.yesim300, Palette.gul300, Palette.gece300]
+            static let shell       = [Palette.yesim400, Palette.govde, Palette.mor500, Palette.deniz400]
+            static let shellShade  = [Palette.yesim300, Palette.mantarTuruncu, Palette.morLavanta, Palette.gokKestane]
+
+            static let wood  = Palette.hardal100
+            static let belly = Palette.kagit50
+            static let ink   = Palette.murekkep900
+            static let white = Palette.kagit0
+            static let cheek = Palette.mantarPembe.opacity(0.8)
+            static let beak  = Palette.mantarTuruncu
+            static let skin  = Palette.yesim200
+            static let water = Palette.gokKestane.opacity(0.75)
+            static let glass = Palette.kagit0.opacity(0.42)
+            static let glow  = Palette.hardal300
+        }
+
+        /// Masal oluşturma adımları ve Masal yazılıyor (karar: 23 Aralık 2026,
+        /// Batuhan). Gündüz göğünde yazı mürekkep, yazılırken ve gece beyaz.
+        enum Creation {
+            static let learningSky   = Palette.gokFiliz
+            static let adventureSky  = Palette.gokSimit
+            static let learningWriting      = Palette.yesim500
+            static let learningWritingHill  = Palette.yesim600
+            static let adventureWriting     = Palette.gokYazMacera
+            static let adventureWritingHill = Palette.tepeYazMacera
+            static let adventureReady       = Palette.gokYildiz
+            /// Sürpriz paketi: gövde, kapak, kurdele ve içi.
+            static let box       = Palette.mantarPembe
+            static let boxLid    = Palette.gul300
+            static let boxRibbon = Palette.hardal300
+            static let boxBow    = Palette.hardal500
+            static let boxInside = Palette.mor900
+            /// Seçime cevap: filiz ve çadır.
+            static let sproutStem = Palette.filizSap
+            static let sproutLeaf = Palette.filizYaprak
+            static let tent       = Palette.mantarSap
+            static let tentStripe = Palette.mantarTuruncu
+            static let tentInside = Palette.cadirIc
+            static let tentPole   = Palette.govde
+            /// Tepeden kopan harfler ve açık sayfanın satırları.
+            static let letters  = [Palette.kagit0, Palette.hardal200, Palette.gokBogurtlen]
+            static let pageLine = Palette.tasLila
+            static let halo     = Palette.kagit0.opacity(0.08)
+            static let ray      = Palette.kagit0.opacity(0.32)
+        }
         /// Markanın kalemi kâğıt zeminde yazarken logodaki "Paper"ın rengi
         /// (`MPWordmarkTone.onPaper`): sarı beyazda kaybolur, koyu hardal okunur.
         static let wordmarkPaperOnLight = Palette.hardal500
@@ -593,7 +769,7 @@ enum MP {
         /// StatCard / PlanCard fiyatı gibi ağır (800) display kullanımları
         static func displayHeavy(_ size: CGFloat) -> Font { .custom(display, size: size).weight(.heavy) }
         /// İlk açılışın dev başlığı ("Kahramanı o."; karar: 12 Aralık 2026, Batuhan).
-        /// Ölçeğin dışında tek rol; yalnızca `IntroFlowView` ve karşılama bandında.
+        /// Ölçeğin dışında tek rol; bugün yalnızca "Masal yazılıyor"da (`StoryPreparationView`).
         /// Dynamic Type'la büyür, ekran onu `accessibility1`'de durdurur.
         static func introDisplay(_ compact: Bool = false) -> Font {
             .custom(display, size: compact ? 44 : 54, relativeTo: .largeTitle).weight(.heavy)
@@ -757,8 +933,14 @@ enum MP {
         static let page    = Animation.timingCurve(0.2, 0.8, 0.3, 1, duration: 0.52)
         static let spring  = Animation.spring(response: 0.32, dampingFraction: 0.62)
         /// İlk açılışta çıkartmaların ve Ragi'nin sahneye yaylanarak girişi: biraz
-        /// taşar, yerine oturur. Yalnızca `IntroFlowView`; Reduce Motion'da çapraz geçiş.
+        /// taşar, yerine oturur. Yalnızca `OnboardingView`; Reduce Motion'da çapraz geçiş.
         static let pop     = Animation.spring(response: 0.5, dampingFraction: 0.64)
+        /// Jöle: kâğıdın ve Ragi'nin iki kez salınıp oturması (karar: 23 Aralık
+        /// 2026, Batuhan; `docs/HAREKET_SETI.md`). Bırakılan düğmede ve kazanılan
+        /// şeyin yerine konmasında. Metin satırı, sayfa ve ebeveyn listesi taşımaz.
+        static let jelly   = Animation.spring(response: jellyResponse, dampingFraction: jellyDamping)
+        static let jellyResponse: Double = 0.4
+        static let jellyDamping: Double = 0.4
         /// Ortam hareketi: ana sayfa bulutlarının birkaç noktalık gidip gelişi.
         /// Bir tepki değil, bir dekor; yalnızca Reduce Motion kapalıyken başlar.
         static let ambient = Animation.easeInOut(duration: 14).repeatForever(autoreverses: true)
@@ -771,6 +953,17 @@ enum MP {
         /// son harfte yumuşakça durur. Açılış perdesi ve yükleme yazısı.
         static func pen(_ duration: Double) -> Animation {
             .timingCurve(0.42, 0.05, 0.5, 0.97, duration: duration)
+        }
+
+        /// Tepe dünyasının yayları (karar: 23 Aralık 2026, Batuhan). Yalnızca
+        /// `DesignSystem/World`, ilk açılış ve masal oluşturma; Reduce Motion'da `base` çapraz geçiş.
+        enum Hill {
+            /// Tepe tekerlek gibi döner: ağır başlar, hafif taşar, oturur.
+            static let roll   = Animation.spring(response: 0.78, dampingFraction: 0.72)
+            /// Küçük parçaların jöle oturuşu.
+            static let jelly  = Animation.spring(response: 0.4, dampingFraction: 0.4)
+            /// Arkadaş çarkının parmaktan sonra oturuşu.
+            static let settle = Animation.spring(response: 0.62, dampingFraction: 0.66)
         }
 
         /// Ragi'nin temposu, saniye (`RagiMotion`). Ağır: Ragi kıpır kıpır değil, sakin.
@@ -796,9 +989,168 @@ enum MP {
             /// Masal sonunda kazanılanların arası ve geceye kararış.
             static let reveal: Double = 0.34
             static let nightFade: Double = 0.9
-            /// Masal sonundaki kâğıt yıldız patlamasının ömrü.
-            static let burst: Double = 1.8
+            /// Masal sonundaki kâğıt patlamasının ömrü.
+            static let burst: Double = 2.4
+            /// Kutlama ve dokunma tepkisi oynarken kare aralığı; sakin Ragi `frame`'de kalır.
+            static let fluid: Double = 1.0 / 60
+            /// Dokunma tepkileri: havada kalma ve gıdıklanma süresi.
+            static let leapAir: Double = 0.56
+            static let flipAir: Double = 0.64
+            static let tickle: Double = 0.9
         }
+
+        /// Harf harf gelen başlık (`MPPopText`), saniye.
+        enum SealBeat {
+            static let letterGap: Double = 0.026
+        }
+
+        // Yapışan çıkartma, iğne ve açılan kapak (`MPBigMotion`), saniye.
+
+        /// Çıkartma albüme yapışır.
+        enum StickBeat {
+            static let start: Double = 0.35
+            static let hit: Double = 0.75
+            static let shine: Double = 1.0
+            static let total: Double = 1.7
+        }
+
+        /// Haritada yeni yer: yol çizilir, iğne saplanır, yer renklenir.
+        enum PinBeat {
+            static let start: Double = 0.3
+            static let drop: Double = 0.85
+            static let hit: Double = 1.1
+            static let fade: Double = 1.7
+            static let total: Double = 2.1
+        }
+
+        /// Kapağın açılışı; akşam daha yavaş. `hold` anın payı: büyüyen
+        /// geçiş bitene kadar kapak kapalı bekler.
+        enum CoverOpenBeat {
+            static let hold: Double = 0.3
+            static let day: Double = 1.15
+            static let evening: Double = 1.9
+        }
+
+        /// Bırakılan sayfanın kalan yolu; az kaldıysa kısa sürer.
+        static func pageFinish(from progress: Double) -> Animation {
+            .timingCurve(0.2, 0.8, 0.3, 1, duration: 0.14 + 0.3 * (1 - min(max(progress, 0), 1)))
+        }
+
+        // Küçük anlar (`MPMoment`, 2. aşama), saniye. Hiçbiri 1,5 sn'yi geçmez.
+
+        /// Seçilen karonun damgası; dokunuşun eylemi `hit` anında gelir.
+        enum StampBeat {
+            static let rise: Double = 0.09
+            static let hit: Double = 0.18
+            static let total: Double = 0.9
+        }
+        /// Alt çubukta seçilen simgenin zıplaması; `height` punto.
+        enum HopBeat {
+            static let crouch: Double = 0.08
+            static let land: Double = 0.36
+            static let total: Double = 0.85
+            static let height: Double = 7
+        }
+        /// Seçim yastığının uzayarak kayması.
+        enum StretchBeat {
+            static let slide: Double = 0.24
+            static let total: Double = 0.8
+        }
+        /// Kazanılmış armanın bir turu; `height` punto.
+        enum SpinBeat {
+            static let turn: Double = 0.7
+            static let total: Double = 1.3
+            static let height: Double = 10
+        }
+        /// Dolapta giyilen parçanın inişi ve kahramanın sevinci (`HeroDressMotion`).
+        enum DressBeat {
+            static let crouch: Double = 0.1
+            static let hit: Double = 0.36
+            static let jump: Double = 0.5
+            static let land: Double = 0.86
+            static let total: Double = 1.4
+        }
+        /// Öğelerin sırayla gelişi: ilk öğeler tek tek, gerisi birlikte.
+        enum ArrivalBeat {
+            static let start: Double = 0.05
+            static let gap: Double = 0.06
+            static let lastStep = 8
+            /// Bu süreden sonra beliren öğe (kaydırınca gelen) artık oynamaz.
+            static let window: Double = 1
+            static func delay(_ index: Int) -> Double { start + Double(min(max(index, 0), lastStep)) * gap }
+        }
+        static let bellRing: Double = 1.2
+        static let cardSettle: Double = 0.9
+        /// Kalemin bir kelimenin altını çizmesi.
+        static let underline: Double = 0.45
+
+        // Diğer ekranların anları (`MPScenes`, 4. aşama), saniye.
+
+        /// Seçilen yüzün çömelip zıplaması; `height` punto.
+        enum FaceBeat {
+            static let crouch: Double = 0.1
+            static let land: Double = 0.46
+            static let total: Double = 1.1
+            static let height: Double = 22
+        }
+        /// "Kim okuyor?": seçilen yüz zıplar, ana sayfadaki yerine uçar, orada solar.
+        enum PickBeat {
+            static let leave: Double = 0.3
+            static let settle: Double = 0.34
+            static let fade: Double = 0.24
+        }
+        /// Madalyona yukarıdan düşen harf.
+        enum DropBeat {
+            static let hit: Double = 0.2
+            static let total: Double = 0.85
+            static let height: Double = 40
+        }
+        /// Menü simgelerinin sırayla kıpırdaması, satırlar yerleşince.
+        static func menuIcon(_ index: Int) -> Double { 0.5 + Double(index) * 0.09 }
+        /// Kitaplığın boyanması: yıldız uçar, `hit` anında boya soldan sağa yayılır.
+        enum PaintBeat {
+            static let hit: Double = 0.55
+            static let sweep: Double = 0.5
+            static let bookGap: Double = 0.13
+            static let total: Double = 1.9
+        }
+        /// Serim: onay basılır, çizgi uzar, kilit açılıp düşer, Oku düğmesi gelir.
+        enum LockBeat {
+            static let check: Double = 0.25
+            static let line: Double = 0.45
+            static let lineEnd: Double = 0.95
+            static let open: Double = 1.0
+            static let fall: Double = 1.2
+            static let button: Double = 1.4
+            static let total: Double = 2.3
+        }
+        /// Okuyucudan dönünce ayraç iner ve sallanır, çizgi okunan yere uzar.
+        enum RibbonBeat {
+            static let drop: Double = 0.15
+            static let line: Double = 0.35
+            static let lineEnd: Double = 0.85
+            static let total: Double = 1.5
+        }
+        /// İlk kitabın boş kitaplığa konması.
+        enum FirstBookBeat {
+            static let start: Double = 0.35
+            static let hit: Double = 1.0
+            static let ragi: Double = 1.1
+            static let total: Double = 1.9
+        }
+        /// İthaf sayfasının kalemi: açılış sözü, ithaf, tarih.
+        enum DedicationBeat {
+            static let start: Double = 0.3
+            static let opening: Double = 1.2
+            static let gap: Double = 0.1
+            static let line: Double = 1.4
+        }
+        /// "Kim okuyor?"da seçilen yüzün ana sayfaya varışı.
+        static let faceFlight = 0.6
+        /// Akşam sırasında gökyüzünün koyulaşması ve ayın doğuşu.
+        static let nightRise = Animation.easeInOut(duration: 1.2)
+        /// Masal türü karosu: resim derinleşir, sayfa bu anda açılır.
+        static let modeOpen: Double = 0.3
 
         static let sink: CGFloat = 2
         static let scale: CGFloat = 0.96
@@ -946,12 +1298,14 @@ struct MPPressStyle: ButtonStyle {
         let edge: Color? = if case .onEdge(let color) = feel { color } else { nil }
         // Basınca kendi alt kenarına çöker (kısa eğri), bırakınca yaylanarak
         // geri gelir (tek spring): "dokundum" hissi yalnızca küçülmeden gelmez.
+        // Bırakınca jöle eğrisi (23 Aralık 2026): kâğıt düğme bir kez salınır.
         return configuration.label
             .scaleEffect(held && feel == .sink ? MP.M.scale : 1)
+            .scaleEffect(x: held && edge != nil ? 1.012 : 1, y: held && edge != nil ? 0.97 : 1, anchor: .bottom)
             .offset(y: held ? (edge == nil ? MP.M.sink : MP.E.widthLG) : 0)
             .brightness(held ? -0.03 : 0)
             .opacity(dims ? MP.M.pressDim : 1)
-            .animation(pressed ? MP.M.press : MP.M.spring, value: pressed)
+            .animation(pressed ? MP.M.press : (moves ? MP.M.jelly : MP.M.easeOut), value: pressed)
             // Kenar kaymanın dışında: yüz iner, kenar yerinde kalır.
             .background { if let edge { Capsule().fill(edge).offset(y: MP.E.widthLG) } }
     }

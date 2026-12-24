@@ -59,14 +59,15 @@ değişiyor.
 ├─ Kitaplık    → Seri                              │ sheet: Masal eylemleri
 ├─ Profil      → Masal ailem → Kahraman · Yeni kelimelerim
 │                 en üstte "Kim okuyor?" (tek dokunuşla değişir)
-│                 kimlik bloğunun altında "Büyükler için" satırı → basılı tut (2 sn)
+│                 kimlik bloğunun altında "Büyükler için" kapı kartı → Face ID ya da büyük şifresi
 └─ Masal yaz   (eylem) → tam ekran: Mod → Kimler → Hazırlanıyor → Okuyucu → Masal sonu
 
 Ebeveyn odası (14 Kasım 2026'dan beri tek sayfa, alt çubuk yok)
 Büyükler için: bu hafta · son masallar · okuma ve uyku · abonelik · daha fazla
+├─ Okuma ve uyku (itilir; 23 Aralık 2026)
 ├─ Masal kitabı → Paylaş · Abonelik bitti
 ├─ Masal güvenliği (itilir)
-└─ Ayarlar (itilir) → Aile · Kendi sesin · Paylaş · Gizlilik → Hesabı sil
+└─ Ayarlar (itilir) → Aile · Kendi sesin · Paylaş · Gizlilik · Destek · Giriş (Face ID, büyük şifresi)
                profil sayfası → Profili düzenle · Masal ailem · Özel günler · Kahraman │ sheet: İlgi alanları
 ```
 

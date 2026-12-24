@@ -164,7 +164,7 @@
       "id": "s910_ra_03",
       "visual": [{"subject": "companion", "presence": "present", "states": []}],
       "visualReview": "auto",
-      "text": "\"Benimle oynar mısın?\" diye sordu {{companion.name}}. Bütün sabah tek başına koşup zıplamış, ama bir türlü keyif alamamıştı. Bazı oyunlar, anladı ki, ancak birlikte oynanınca oyun oluyordu. {{child.name}} gülümsedi; bunu kendisi de çok iyi biliyordu.",
+      "text": "\"Benimle oynar mısın?\" diye sordu {{companion.name}}. Bütün sabah tek başına koşup zıplamış, ama bir türlü keyif alamamıştı. En iyi zıplayışını bile gören olmamıştı. {{child.name}} gülümsedi; aynı şey geçen hafta onun da başına gelmişti.",
       "requiredSlots": [
         "child.name",
         "companion.name"

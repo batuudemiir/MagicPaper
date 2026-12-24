@@ -34,8 +34,10 @@ final class EMANarrator {
     /// Hiç ses çıkmadan başarısız olursa: `MPSpeech` cihazın sesine döner.
     var onFailed: ((Utterance) -> Void)?
 
-    private let engine = AVAudioEngine()
-    private let node = AVAudioPlayerNode()
+    /// İlk cümlede kurulur: kurmak ana iş parçacığını saniyelerce bekletebiliyor ve
+    /// `stop()` bir şey okunmamışken de çağrılıyor (23 Aralık 2026, ölçüldü).
+    private lazy var engine = AVAudioEngine()
+    private lazy var node = AVAudioPlayerNode()
     private let format = AVAudioFormat(standardFormatWithSampleRate: EMAModel.sampleRate, channels: 1)!
     private var configured = false
 
@@ -48,6 +50,12 @@ final class EMANarrator {
     private var timeline: [(start: Int64, range: NSRange)] = []
     private var lastRange: NSRange?
     private var paused = false
+
+    /// Ses sisteminin ilk açılışı, arka planda bir kez: `enqueue` beklemesin.
+    nonisolated private static let warmAudio: Void = {
+        _ = AVAudioEngine()
+        _ = AVAudioPlayerNode()
+    }()
 
     private init() {}
 
@@ -69,6 +77,7 @@ final class EMANarrator {
         work = Task.detached(priority: .userInitiated) { [weak self] in
             var started = false
             do {
+                _ = Self.warmAudio
                 let model = try EMAModel.shared()
                 for (index, sentence) in sentences.enumerated() {
                     try Task.checkCancellation()
@@ -110,13 +119,15 @@ final class EMANarrator {
 
     func pause() {
         guard current != nil, !paused else { return }
-        node.pause()
+        if configured { node.pause() }
         paused = true
     }
 
     func resume() {
         guard current != nil, paused else { return }
         paused = false
+        // Henüz ses gelmediyse ilk cümle `enqueue`'da kendisi başlar.
+        guard configured else { return }
         if !engine.isRunning { try? engine.start() }
         node.play()
     }
@@ -133,8 +144,10 @@ final class EMANarrator {
         current = nil
         ticker?.invalidate()
         ticker = nil
-        node.stop()
-        if engine.isRunning { engine.stop() }
+        if configured {
+            node.stop()
+            if engine.isRunning { engine.stop() }
+        }
         scheduledEnd = 0
         timeline = []
         lastRange = nil

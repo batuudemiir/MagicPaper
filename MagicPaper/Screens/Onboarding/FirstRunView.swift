@@ -15,6 +15,8 @@ struct FirstRunView: View {
     let childName: String
     /// "Önce masal": ikinci düğme masalı geçer, ardından hesap oluşturma gelir.
     var beforeAccount = false
+    /// Karşılamada seçilen arkadaş; `nil` ise motor seçer.
+    var companionID: String?
     /// Masal hazırsa okunacak masal; `nil` ise ana sayfaya dönülür.
     let onFinish: (Story?) -> Void
     let onSaveForLater: () -> Void
@@ -46,7 +48,8 @@ struct FirstRunView: View {
                         story: story,
                         facts: facts,
                         onRead: { onFinish(story) },
-                        title: "\(SeriesCopy.genitive(childName)) ilk masalı yazılıyor")
+                        title: "\(SeriesCopy.genitive(childName)) ilk masalı yazılıyor",
+                        companionID: companionID)
                     .transition(.opacity)
                 }
             }
@@ -70,13 +73,15 @@ struct FirstRunView: View {
                 // Örtü yerine oturana kadar yazılmaz: sunum kayarken iş başlarsa takılır.
                 try await Task.sleep(for: .seconds(StoryPreparationScript.composeDelay))
                 let manager = StoryGenerationManager.shared
-                let mode = try StoryChoiceSources.current.resolveMode(
-                    strategy: .surprise, requested: nil, forAge: profile.age,
-                    recent: manager.recentModes(for: profile))
-                modeTitle = mode.shortTitle
+                let source = StoryChoiceSources.current
+                // Arkadaş seçildiyse paket okunmadan modu bilinmez.
+                if companionID != nil { await source.waitUntilReady() }
+                let plan = try FirstStoryFriends.plan(companionID: companionID, age: profile.age,
+                                                      recent: manager.recentModes(for: profile), source: source)
+                modeTitle = plan.mode.shortTitle
                 let built = try await manager.createStory(
-                    for: profile, mode: mode, strategy: .surprise,
-                    storyIdeaID: nil, companionID: nil)
+                    for: profile, mode: plan.mode, strategy: .surprise,
+                    storyIdeaID: nil, companionID: plan.companionID)
                 facts = .gather(story: built, profile: profile, family: nil, isFirstRun: true)
                 UserDefaults.standard.set(built.id.uuidString, forKey: Self.firstStoryIDKey)
                 story = built
@@ -95,60 +100,120 @@ enum FirstRunCopy {
     static let skip = "Şimdilik geç"
 }
 
-/// 09 · Bildirim izni ön ekranı.
+/// 09 · Bildirim izni ön ekranı: ilk açılışın dünyası geceyle kapanır (23 Aralık
+/// 2026). Ragi tepede uyur, ay seçilen saate göre yolunda yükselir. Gece sessiz.
 struct ReminderPrePrompt: View {
     let asking: Bool
     let onRemind: (Int, Int) -> Void
     let onLater: () -> Void
 
     private static let times: [(hour: Int, minute: Int)] = [(19, 30), (20, 0), (20, 30), (21, 0)]
+    /// Tepenin en üst noktası, sahnenin yüksekliğine oran.
+    private static let hillTop: CGFloat = 0.42
+
     @State private var selected = 2
+    @State private var risen = false
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.ragiHoldsStill) private var holdsStill
+    @Environment(\.dynamicTypeSize) private var typeSize
+
+    private var still: Bool { reduceMotion || holdsStill }
 
     var body: some View {
-        VStack(spacing: MPSpacing.xl) {
-            Spacer(minLength: MPSpacing.lg)
-            MascotImage(mascot: .sleepy, width: 170)
-                .background(Circle().fill(MPWorldTone.yellow.soft).frame(width: 190, height: 170).offset(y: 14))
-                .accessibilityHidden(true)
-            VStack(spacing: MPSpacing.md) {
-                Text("Masal saatini hatırlatalım mı?")
-                    .mpText(.page).foregroundStyle(MPColor.textPrimary)
-                    .accessibilityAddTraits(.isHeader)
-                Text("Her akşam aynı saatte bir masal, uyku öncesi rutininizin parçası olsun. Seçtiğin saatte tek bir hatırlatma; başka bildirim göndermeyiz.")
-                    .mpText(.body).foregroundStyle(MPColor.textSecondary)
+        GeometryReader { outer in
+            let insets = outer.safeAreaInsets
+            GeometryReader { full in
+                let top = full.size.height * (typeSize.isAccessibilitySize ? 0.2 : Self.hillTop)
+                ZStack(alignment: .top) {
+                    HillWorld(top: top, turn: 0, sky: MP.C.introNight, hill: MP.C.World.hillNight,
+                              night: true, lively: !still)
+                    if !typeSize.isAccessibilitySize { sky(size: full.size, top: top) }
+                    ScrollView(showsIndicators: false) {
+                        form
+                            .padding(.horizontal, MP.S.x6)
+                            .padding(.top, top + MP.S.x8)
+                            .padding(.bottom, max(insets.bottom, MP.S.x4) + MP.S.x2)
+                            .frame(maxWidth: 560)
+                            .frame(maxWidth: .infinity, minHeight: full.size.height, alignment: .top)
+                    }
+                    .scrollBounceBehavior(.basedOnSize)
+                }
             }
+            .ignoresSafeArea()
+        }
+        .onAppear {
+            guard !still else { risen = true; return }
+            withAnimation(MP.M.Hill.roll.delay(0.3)) { risen = true }
+        }
+    }
+
+    /// Ay kesik çizgili bir yayda durur; geç saat daha yukarıdadır.
+    private func sky(size: CGSize, top: CGFloat) -> some View {
+        let radius = size.width * 0.4
+        let center = CGPoint(x: size.width / 2, y: top - size.height * 0.03)
+        let moon = min(size.width * 0.17, 72)
+        let step = (Double(selected) + 0.6) / 3.8
+        // 180 solda ufuk, 270 tepe noktası.
+        let angle = 180 + 90 * step - (risen ? 0 : 60)
+        let ragi = min(size.width * 0.42, size.height * 0.2)
+        return ZStack(alignment: .topLeading) {
+            Path { $0.addArc(center: center, radius: radius, startAngle: .degrees(184), endAngle: .degrees(356), clockwise: false) }
+                .stroke(MP.C.World.cloud, style: StrokeStyle(lineWidth: 2.5, lineCap: .round, dash: [1, 9]))
+            IntroMoon(diameter: moon)
+                .rotationEffect(.degrees(-angle - 14))
+                .offset(x: radius)
+                .rotationEffect(.degrees(angle))
+                .position(center)
+            MascotImage(mascot: .sleeping, width: ragi)
+                .frame(width: ragi, height: ragi / 0.87, alignment: .bottom)
+                .position(x: size.width / 2, y: top + MP.S.x2 - ragi / 0.87 / 2)
+        }
+        .frame(width: size.width, height: size.height)
+        .clipped()
+        .accessibilityHidden(true)
+        .allowsHitTesting(false)
+    }
+
+    private var form: some View {
+        VStack(spacing: MP.S.x5) {
+            VStack(spacing: MP.S.x2) {
+                Text("Akşam masalı kaçta?")
+                    .mpText(.page)
+                    .accessibilityAddTraits(.isHeader)
+                Text("Seçtiğin saatte tek bir hatırlatma gelir. Başka bildirim yok.")
+                    .mpText(.body)
+            }
+            .foregroundStyle(MP.C.introPaper)
             .multilineTextAlignment(.center)
             .fixedSize(horizontal: false, vertical: true)
 
-            MPFlowLayout(spacing: MPSpacing.sm) {
+            MPFlowLayout(spacing: MP.S.x2) {
                 ForEach(Self.times.indices, id: \.self) { index in
                     let time = Self.times[index]
                     MPChip(title: MPReminder.clockLabel(hour: time.hour, minute: time.minute),
-                           isSelected: selected == index) {
+                           isSelected: selected == index, style: .night, height: MPSize.chipHeightKid) {
+                        guard selected != index else { return }
                         MPHaptics.selection()
-                        selected = index
+                        withAnimation(still ? MP.M.base : MP.M.Hill.settle) { selected = index }
                     }
                 }
             }
 
-            VStack(spacing: MPSpacing.sm) {
-                MPButton(title: "Hatırlat", fullWidth: true, isLoading: asking) {
+            // "Şimdi değil" aynı boyda: izin istenir, zorlanmaz.
+            VStack(spacing: MP.S.x4) {
+                MPButton(title: "Hatırlat", kind: .onColor, size: .hero, fullWidth: true, isLoading: asking, chunky: true) {
                     let time = Self.times[selected]
                     onRemind(time.hour, time.minute)
                 }
-                MPButton(title: "Şimdi değil", kind: .secondary, fullWidth: true, action: onLater)
+                MPButton(title: "Şimdi değil", kind: .secondary, size: .hero, fullWidth: true, action: onLater)
                     .disabled(asking)
             }
-            .padding(.horizontal, MPSpacing.lg)
 
-            Spacer(minLength: MPSpacing.lg)
             Text("İzni sonra Ebeveyn bölümünden değiştirebilirsin.")
                 .mpText(.footnote).fontWeight(.regular)
-                .foregroundStyle(MPColor.textSecondary)
+                .foregroundStyle(MP.C.introPaper)
                 .multilineTextAlignment(.center)
         }
-        .padding(.horizontal, MPSpacing.xl)
-        .padding(.bottom, MPSpacing.lg)
     }
 }
 
@@ -162,7 +227,7 @@ struct ReminderSheet: View {
 
     var body: some View {
         ReminderPrePrompt(asking: asking, onRemind: remind, onLater: later)
-            .background(MPColor.backgroundKid.ignoresSafeArea())
+            .background(MP.C.introNight.ignoresSafeArea())
             .mpSheet(.full)
     }
 

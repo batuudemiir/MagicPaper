@@ -36,7 +36,16 @@ final class MPSpeech: NSObject, ObservableObject {
     @Published private(set) var isPaused = false
     @Published private(set) var voiceUnavailable = false
 
-    private let synthesizer = AVSpeechSynthesizer()
+    /// Cihazın sesi, ilk kullanımda kurulur: kurmak pahalı ve Türkçe metni o okumuyor.
+    private lazy var synthesizer: AVSpeechSynthesizer = {
+        let synthesizer = AVSpeechSynthesizer()
+        synthesizer.delegate = self
+        return synthesizer
+    }()
+    /// Cihazın sesi bir kez olsun kullanıldı mı; kullanılmadıysa sorulmaz, kurulmaz.
+    private var usedSynthesizer = false
+    /// Oturumu biz açtık. Kapatmak ana iş parçacığını bekletir; açık değilse kapatılmaz.
+    private var holdsSession = false
     /// Ailenin sesi çalarken.
     private var player: AVAudioPlayer?
     /// Şu an okunan metin. Bir okuma durdurulup yenisi başladığında eskisinin
@@ -54,7 +63,6 @@ final class MPSpeech: NSObject, ObservableObject {
 
     private override init() {
         super.init()
-        synthesizer.delegate = self
         narrator.onPosition = { [weak self] utterance, range in
             guard let self, self.isCurrent(ObjectIdentifier(utterance)) else { return }
             MPSpokenPosition.shared.value = .init(text: utterance.text, location: range.location, length: range.length)
@@ -79,6 +87,7 @@ final class MPSpeech: NSObject, ObservableObject {
 
     /// Sessize alma anahtarı açıkken de masal duyulsun diye oturum `playback`.
     private func activateSession() {
+        holdsSession = true
         do {
             try AVAudioSession.sharedInstance().setCategory(.playback, mode: .spokenAudio,
                                                             options: [.duckOthers])
@@ -89,6 +98,8 @@ final class MPSpeech: NSObject, ObservableObject {
     }
 
     private func deactivateSession() {
+        guard holdsSession else { return }
+        holdsSession = false
         try? AVAudioSession.sharedInstance().setActive(false, options: .notifyOthersOnDeactivation)
     }
 
@@ -151,6 +162,7 @@ final class MPSpeech: NSObject, ObservableObject {
         utterance.postUtteranceDelay = 0.2
 
         current = ObjectIdentifier(utterance)
+        usedSynthesizer = true
         synthesizer.speak(utterance)
         isSpeaking = true
         isPaused = false
@@ -189,7 +201,7 @@ final class MPSpeech: NSObject, ObservableObject {
             isPaused = true
             return
         }
-        guard synthesizer.isSpeaking, !synthesizer.isPaused else { return }
+        guard usedSynthesizer, synthesizer.isSpeaking, !synthesizer.isPaused else { return }
         synthesizer.pauseSpeaking(at: .word)
         isPaused = true
     }
@@ -206,26 +218,28 @@ final class MPSpeech: NSObject, ObservableObject {
             isPaused = false
             return
         }
-        guard synthesizer.isPaused else { return }
+        guard usedSynthesizer, synthesizer.isPaused else { return }
         synthesizer.continueSpeaking()
         isPaused = false
     }
 
+    /// Okunan bir şey yoksa hiçbir şey yapmaz: ekranlar kapanırken de çağırır
+    /// ve boşa yayılan her değer onları yeniden çizer.
     func stop() {
-        voiceUnavailable = false
+        if voiceUnavailable { voiceUnavailable = false }
         if narrating {
             narrator.stop()
             narrating = false
         }
         player?.stop()
         player = nil
-        if synthesizer.isSpeaking || synthesizer.isPaused {
+        if usedSynthesizer, synthesizer.isSpeaking || synthesizer.isPaused {
             synthesizer.stopSpeaking(at: .immediate)
         }
         current = nil
-        isSpeaking = false
-        isPaused = false
-        MPSpokenPosition.shared.value = nil
+        if isSpeaking { isSpeaking = false }
+        if isPaused { isPaused = false }
+        if MPSpokenPosition.shared.value != nil { MPSpokenPosition.shared.value = nil }
         deactivateSession()
     }
 

@@ -51,6 +51,8 @@ struct FamilyCharactersView: View {
 
     /// 14: bir masal tek bir Masal ailem karakteri taşır, seçim tek.
     @State private var selectedID: UUID?
+    /// Az önce eklenen kişi: kartı yerine bir kez yapışır.
+    @State private var joinedID: UUID?
     private static let tones: [MPWorldTone] = [.peach, .sky, .lav, .yellow, .mint, .pink, .green]
     private let columns = Array(repeating: GridItem(.flexible(), spacing: MPSpacing.sm), count: 2)
 
@@ -61,20 +63,12 @@ struct FamilyCharactersView: View {
     private var list: some View {
         Group {
             if app.router.isParentMode {
-                ScrollView(showsIndicators: false) {
-                    VStack(alignment: .leading, spacing: MPSpacing.xxl) {
-                        MPParentHeader(title: FamilyCharacterCopy.screenTitle,
-                                       subtitle: "Masallarında tekrar görünen karakterler",
-                                       onBack: { app.router.closeKidPage() })
-                        VStack(alignment: .leading, spacing: MPSpacing.xxl) {
-                            heroCard
-                            listContent
-                        }
-                        .padding(.horizontal, MPSpacing.screenH)
-                    }
-                    .padding(.bottom, MPSpacing.xxxl)
+                ParentWorldPage(FamilyCharacterCopy.screenTitle, subtitle: "Masallarında tekrar görünen karakterler",
+                                prop: .family, sky: .fox, spacing: MPSpacing.xxl,
+                                onBack: { app.router.closeKidPage() }) {
+                    heroCard
+                    listContent
                 }
-                .background(MPColor.backgroundSurface.ignoresSafeArea())
             } else {
                 MPSkyPage(title: FamilyCharacterCopy.screenTitle, bottomPadding: MPSpacing.xxxl,
                           onBack: { app.router.closeKidPage() }) {
@@ -97,6 +91,7 @@ struct FamilyCharactersView: View {
             LazyVGrid(columns: columns, spacing: MPSpacing.sm) {
                 ForEach(Array(characters.enumerated()), id: \.element.id) { index, character in
                     card(character, kinds: kinds, tone: Self.tones[index % Self.tones.count])
+                        .mpArrival(2, .stamp, active: character.id == joinedID && !app.router.isParentMode)
                 }
                 if !full { addTile }
             }
@@ -245,7 +240,8 @@ struct FamilyCharactersView: View {
             childName: profile.name,
             editing: character,
             onClose: { mode = .list },
-            onSaved: { _ in
+            onSaved: { saved in
+                if character == nil { welcome(saved.id) }
                 app.showToast(character == nil ? FamilyCharacterCopy.saved : FamilyCharacterCopy.updated)
                 reload()
                 mode = .list
@@ -256,6 +252,15 @@ struct FamilyCharactersView: View {
                 mode = .list
             }
         )
+    }
+
+    private func welcome(_ id: UUID) {
+        joinedID = id
+        Task { @MainActor in
+            // Oynadıktan sonra düşer: listeye dönünce yeniden yapışmaz.
+            try? await Task.sleep(for: .seconds(MP.M.ArrivalBeat.window))
+            if joinedID == id { joinedID = nil }
+        }
     }
 
     private func reload() {

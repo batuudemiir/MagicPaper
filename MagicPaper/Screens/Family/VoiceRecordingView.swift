@@ -22,36 +22,29 @@ struct VoiceRecordingView: View {
     let onClose: () -> Void
 
     var body: some View {
-        ScrollView(showsIndicators: false) {
-            VStack(alignment: .leading, spacing: MPSpacing.section) {
-                MPParentHeader(title: "Kendi sesin", subtitle: "Masalı sen oku, çocuğun her akşam dinlesin", onBack: onClose)
-
-                if account.account == nil {
-                    MPNotice(kind: .info, text: "Ses kaydı için önce giriş yap. Kayıtlar yalnızca aile hesabında saklanır.",
-                             systemImage: "person.crop.circle")
-                } else if !account.canWriteFamily {
-                    MPNotice(kind: .info, text: "Bu ailede masalları dinleyebilirsin; ses kaydını ebeveynler yapar.",
-                             systemImage: "headphones")
-                } else if !consentGiven {
-                    consentCard
-                } else {
-                    storyList
-                    privacyNote
-                    withdrawRow
-                }
+        ParentWorldPage("Kendi sesin", subtitle: "Masalı sen oku, çocuğun her akşam dinlesin", prop: .microphone,
+                        sky: .lilac, onBack: onClose) {
+            if account.account == nil {
+                MPNotice(kind: .info, text: "Ses kaydı için önce giriş yap. Kayıtlar yalnızca aile hesabında saklanır.",
+                         systemImage: "person.crop.circle")
+            } else if !account.canWriteFamily {
+                MPNotice(kind: .info, text: "Bu ailede masalları dinleyebilirsin; ses kaydını ebeveynler yapar.",
+                         systemImage: "headphones")
+            } else if !consentGiven {
+                consentCard
+            } else {
+                storyList
+                privacyNote
+                withdrawRow
             }
-            .padding(.horizontal, MPSpacing.screenH)
-            .padding(.top, MPSpacing.lg)
-            .padding(.bottom, MPSpacing.xxxl)
         }
-        .background(MPColor.backgroundParent.ignoresSafeArea())
         .safeAreaInset(edge: .bottom, spacing: 0) {
             if account.account != nil && account.canWriteFamily && !consentGiven {
                 MPButton(title: "Onaylıyorum", fullWidth: true, isLoading: working) { Task { await giveConsent() } }
                     .disabled(!agreed)
                     .padding(.horizontal, MPSpacing.xxxl)
                     .padding(.vertical, MPSpacing.md)
-                    .background(MPColor.backgroundParent)
+                    .background(MP.C.Room.paper)
             }
         }
         .fullScreenCover(item: $recordingStory) { story in
@@ -242,13 +235,14 @@ struct VoicePageRecorderView: View {
             .padding(.top, MPSpacing.lg)
             .padding(.bottom, MPSpacing.xxxl)
         }
-        .background(MPColor.backgroundParent.ignoresSafeArea())
+        .environment(\.isParentRoom, true)
+        .background(MP.C.Room.paper.ignoresSafeArea())
         .safeAreaInset(edge: .bottom, spacing: 0) {
             MPButton(title: "Kaydı bitir", systemImage: "checkmark", fullWidth: true) { close() }
                 .disabled(recorder.state == .recording)
                 .padding(.horizontal, MPSpacing.xxxl)
                 .padding(.vertical, MPSpacing.md)
-                .background(MPColor.backgroundParent)
+                .background(MP.C.Room.paper)
         }
         .onAppear { page = firstUnrecordedPage }
         .onDisappear { recorder.stop(); recorder.discard() }

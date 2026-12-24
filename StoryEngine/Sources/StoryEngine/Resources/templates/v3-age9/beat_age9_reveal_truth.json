@@ -17,7 +17,7 @@
   "variants": [
     {
       "id": "a9_rt_01",
-      "text": "Ve sonra {{child.name}} anladı. Kurduğu açıklama bir romana yakışırdı; gerçek ise bir alışveriş listesine. Sade, gündelik, biraz da sevimli. Tahmini yanlış değil, fazla süslüydü. {{child.name}} süsleri tek tek söktü ve geriye kalan gerçeğe gülümsedi.",
+      "text": "Ve sonra {{child.name}} anladı. Kurduğu açıklama bir romana yakışırdı; gerçek ise bir alışveriş listesine. {{child.name}} tahminindeki süsleri tek tek söktü: önce gizemi attı, sonra büyük planı, en son heyecanlı müziği. Geriye kalan küçücük gerçeğe gülümsedi.",
       "requiredSlots": [
         "child.name"
       ],
@@ -68,7 +68,7 @@
     },
     {
       "id": "a9_rt_06",
-      "text": "Sonunda gerçek ortaya çıktı ve hiç de {{child.name}}'in sandığı gibi değildi. Ne büyüktü, ne gizemli, ne de karmaşık. Basit, sevimli ve biraz da komikti. {{child.name}} az önceki ciddiyetini hatırlayınca kendine güldü. Bazı sırlar, kaş çatarak değil, gülümseyerek çözülürdü.",
+      "text": "Sonunda gerçek ortaya çıktı ve hiç de {{child.name}}'in sandığı gibi değildi. Küçücüktü, sevimliydi, biraz da komikti. {{child.name}}'in kaşları hâlâ çatıktı; elini alnına götürünce bunu kendisi de anladı. Kaşlarını indirdi ve az önceki ciddiyetine güldü.",
       "requiredSlots": [
         "child.name"
       ],

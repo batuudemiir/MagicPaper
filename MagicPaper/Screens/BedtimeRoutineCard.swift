@@ -34,7 +34,8 @@ struct BedtimeRoutineCard: View {
                 .multilineTextAlignment(.center)
                 .fixedSize(horizontal: false, vertical: true)
         }
-        .id(routine.revision)
+        // Gece: adım yavaşça dolar, zıplamaz.
+        .animation(MP.M.gated(MP.M.slow), value: routine.revision)
     }
 
     @ViewBuilder

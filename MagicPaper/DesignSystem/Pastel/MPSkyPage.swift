@@ -107,7 +107,7 @@ struct MPSkyIntro: View {
     var body: some View {
         HStack(spacing: MPSpacing.md) {
             if !typeSize.isAccessibilitySize {
-                MascotImage(mascot: mascot, width: MPSize.minTouchHero + MPSpacing.md)
+                MascotTouch(mascot: mascot, width: MPSize.minTouchHero + MPSpacing.md)
                     .padding(MPSpacing.xs)
                     .background(tone.soft, in: Circle())
                     .accessibilityHidden(true)

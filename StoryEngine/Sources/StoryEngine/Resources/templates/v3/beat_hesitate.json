@@ -47,7 +47,7 @@
     },
     {
       "id": "hz_s_05",
-      "text": "{{child.name}} bir süre hiç konuşmadı. Sonra \"Biraz bekleyelim mi?\" diye sordu. Beklemek kötü bir fikir değildi. Bazen insan önce bakar, sonra gider.",
+      "text": "{{child.name}} bir süre hiç konuşmadı. Sonra \"Biraz bekleyelim mi?\" diye sordu. Beklemek kötü bir fikir değildi. Yan yana durup önlerine iyice baktılar.",
       "requiredSlots": [
         "child.name"
       ],

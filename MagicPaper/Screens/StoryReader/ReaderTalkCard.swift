@@ -43,10 +43,12 @@ struct ReaderTalkCard: View {
                 .font(MP.F.displaySM())
                 .foregroundStyle(theme.foreground)
                 .fixedSize(horizontal: false, vertical: true)
+                .mpArrival(2)
             Text("Cevabın doğrusu yanlışı yok. Konuşunca masala dönebilirsiniz.")
                 .font(MP.F.bodyMD())
                 .foregroundStyle(theme.body)
                 .fixedSize(horizontal: false, vertical: true)
+                .mpArrival(4)
             MPButton(title: "Masala dön", kind: .ghost, action: onClose)
                 .frame(maxWidth: .infinity, alignment: .trailing)
         }

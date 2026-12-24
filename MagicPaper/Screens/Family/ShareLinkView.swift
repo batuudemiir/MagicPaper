@@ -27,35 +27,28 @@ struct ShareLinkView: View {
     @State private var shareText: ShareText?
 
     var body: some View {
-        ScrollView(showsIndicators: false) {
-            VStack(alignment: .leading, spacing: MPSpacing.section) {
-                MPParentHeader(title: "Aileyle paylaş", subtitle: "Büyükler masalları kendi telefonundan okusun", onBack: onClose)
-
-                if account.account == nil {
-                    MPNotice(kind: .info, text: "Paylaşım bağlantısı için önce giriş yap.", systemImage: "person.crop.circle")
-                } else if !account.canWriteFamily {
-                    MPNotice(kind: .info, text: "Bu ailede bağlantıyı ebeveynler paylaşır.", systemImage: "link")
-                } else if stories.isEmpty {
-                    MPNotice(kind: .info, text: "Paylaşılacak masal yok. İlk masal yazılınca burada görünür.", systemImage: "book")
-                } else {
-                    if let created { readyCard(created) }
-                    optionsCard
-                    MPTextField(label: "Kime gönderiyorsun?", placeholder: "Örneğin Ayşe Nine (isteğe bağlı)",
-                                text: Binding(get: { recipient }, set: { recipient = String($0.prefix(40)) }),
-                                helper: "Yalnızca senin listende görünür, bağlantıda yazmaz.")
-                    if failed { MPNotice(kind: .danger, text: FamilyCopy.failed, systemImage: "wifi.slash") }
-                    if !history.isEmpty { historySection }
-                    Text("Bağlantıda çocuğunun yalnızca adı ve masal metni görünür. Hesap, yaş ya da diğer masallar görünmez.")
-                        .mpText(.footnote).fontWeight(.regular)
-                        .foregroundStyle(MPColor.textSecondary)
-                        .fixedSize(horizontal: false, vertical: true)
-                }
+        ParentWorldPage("Aileyle paylaş", subtitle: "Büyükler masalları kendi telefonundan okusun", prop: .kite,
+                        sky: .bear, onBack: onClose) {
+            if account.account == nil {
+                MPNotice(kind: .info, text: "Paylaşım bağlantısı için önce giriş yap.", systemImage: "person.crop.circle")
+            } else if !account.canWriteFamily {
+                MPNotice(kind: .info, text: "Bu ailede bağlantıyı ebeveynler paylaşır.", systemImage: "link")
+            } else if stories.isEmpty {
+                MPNotice(kind: .info, text: "Paylaşılacak masal yok. İlk masal yazılınca burada görünür.", systemImage: "book")
+            } else {
+                if let created { readyCard(created) }
+                optionsCard
+                MPTextField(label: "Kime gönderiyorsun?", placeholder: "Örneğin Ayşe Nine (isteğe bağlı)",
+                            text: Binding(get: { recipient }, set: { recipient = String($0.prefix(40)) }),
+                            helper: "Yalnızca senin listende görünür, bağlantıda yazmaz.")
+                if failed { MPNotice(kind: .danger, text: FamilyCopy.failed, systemImage: "wifi.slash") }
+                if !history.isEmpty { historySection }
+                Text("Bağlantıda çocuğunun yalnızca adı ve masal metni görünür. Hesap, yaş ya da diğer masallar görünmez.")
+                    .mpText(.footnote).fontWeight(.regular)
+                    .foregroundStyle(MPColor.textSecondary)
+                    .fixedSize(horizontal: false, vertical: true)
             }
-            .padding(.horizontal, MPSpacing.screenH)
-            .padding(.top, MPSpacing.lg)
-            .padding(.bottom, MPSpacing.xxxl)
         }
-        .background(MPColor.backgroundParent.ignoresSafeArea())
         .safeAreaInset(edge: .bottom, spacing: 0) {
             if account.account != nil && account.canWriteFamily && !stories.isEmpty {
                 MPButton(title: "Bağlantıyı paylaş", systemImage: "square.and.arrow.up", fullWidth: true, isLoading: working) {
@@ -63,7 +56,7 @@ struct ShareLinkView: View {
                 }
                 .padding(.horizontal, MPSpacing.xxxl)
                 .padding(.vertical, MPSpacing.md)
-                .background(MPColor.backgroundParent)
+                .background(MP.C.Room.paper)
             }
         }
         .sheet(item: $shareText) { ShareSheet(items: [$0.text]) }

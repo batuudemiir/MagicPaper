@@ -173,6 +173,31 @@ struct BadgesView: View {
 
 // MARK: - Ayrıntı
 
+/// Ayrıntıdaki büyük arma: kazanılmışsa sayfa açılınca ve her dokunuşta bir
+/// tur döner. Kilitli rozet kıpırdamaz. Süs: bilgi altındaki yazıda.
+private struct BadgeTurn: View {
+    let badge: MPBadge
+    let unlocked: Bool
+    @State private var turns = 0
+
+    var body: some View {
+        MPBadgeArt(badge: badge, unlocked: unlocked, size: 120)
+            .mpSpin(on: turns)
+            .contentShape(Circle())
+            .onTapGesture {
+                guard unlocked else { return }
+                MPHaptics.tap()
+                turns += 1
+            }
+            .task {
+                guard unlocked, turns == 0 else { return }
+                // Sayfa yerine otursun, dönüş görülsün.
+                try? await Task.sleep(for: .seconds(MP.M.RagiBeat.reveal))
+                if !Task.isCancelled { turns += 1 }
+            }
+    }
+}
+
 enum MPBadgeSheetItem: Identifiable, Equatable {
     case badge(MPBadge)
     case family(MPBadgeFamily)
@@ -225,7 +250,7 @@ struct MPBadgeDetailSheet: View {
     private func single(_ badge: MPBadge) -> some View {
         let date = ledger.earned[badge.id]
         return VStack(spacing: MPSpacing.md) {
-            MPBadgeArt(badge: badge, unlocked: date != nil, size: 120)
+            BadgeTurn(badge: badge, unlocked: date != nil)
             Text(LocalizedStringKey(date.map { MPBadgeCopy.earnedLine($0, locale: interfaceLocale) } ?? badge.lockedHint))
                 .mpText(.body).multilineTextAlignment(.center)
                 .foregroundStyle(MPColor.textPrimary)

@@ -4,8 +4,8 @@ import StoreKit
 
 /// 32 · Ebeveyn · Ayarlar (`Ayarlar`).
 ///
-/// Gruplanmış liste: çocuk profilleri, aile ve ses, bildirimler, okuma,
-/// hesap, destek, hesabı sil. Çocuk profilleri eski "Çocuklar" sekmesinden
+/// Tepede çocukların evleri (23 Aralık 2026), altında gruplanmış liste: aile ve
+/// ses, bildirimler, giriş, destek. `accountOnly`: hesap ve silme. Çocuk profilleri eski "Çocuklar" sekmesinden
 /// buraya geldi (FAZ 17). Henüz altyapısı olmayan satırlar (Aile üyeleri,
 /// Kendi sesin, Haftalık özet) `FamilyFeatureAccess` kapalıyken görünmez.
 struct SettingsView: View {
@@ -17,8 +17,9 @@ struct SettingsView: View {
     @ObservedObject private var account = AccountService.shared
     @State private var showPrivacy = false
     @State private var showOnboardingReplay = false
-    /// Destek penceresi (düzen 12).
-    @State private var showSupport = false
+    @State private var changesCode = false
+    @ObservedObject private var access = ParentAccess.shared
+    @Environment(\.dynamicTypeSize) private var typeSize
     @State private var confirmDelete = false
     @State private var confirmClear = false
     @State private var interestChoices: [InterestChoice] = []
@@ -39,42 +40,23 @@ struct SettingsView: View {
     }
 
     var body: some View {
-        ScrollView(showsIndicators: false) {
-            VStack(alignment: .leading, spacing: MPSpacing.section) {
-                MPParentHeader(title: accountOnly ? "Hesap" : "Ayarlar", onBack: onBack)
-                if accountOnly {
-                    accountSection
-                    deleteSection
-                } else {
-                    profilesSection
-                    if showsFamilySection { familySection }
-                    notificationsSection
-                    supportSection
-                    if MPFeatures.animatedIntro {
-                        ParentRowButton(systemImage: "sparkles", title: "Onboarding dene") {
-                            showOnboardingReplay = true
-                        }
-                    }
-                }
-            }
-            .padding(.horizontal, MPSpacing.screenH)
-            .padding(.top, MPSpacing.lg)
-            .padding(.bottom, MPSpacing.xxxl)
-        }
-        .background(MPColor.backgroundParent.ignoresSafeArea())
-        .sheet(isPresented: $showSupport) {
-            SupportSheet(onClose: { showSupport = false }).environmentObject(app)
+        Group {
+            if accountOnly { accountPage } else { settingsPage }
         }
         .navigationDestination(isPresented: $showPrivacy) {
             PrivacyAndDataView().toolbar(.hidden, for: .navigationBar)
         }
         .fullScreenCover(isPresented: $showOnboardingReplay) {
-            IntroFlowView(onClose: { showOnboardingReplay = false }) {
-                // Baştan sona dene: tanıtım sayfaları, ad ve yaş, kapakta ad. Profil açılmaz,
-                // hesap ve onay değişmez (`replay`).
-                OnboardingView(isOnboardingComplete: .constant(false), storyFirstOverride: true,
-                               replay: true, onReplayComplete: { showOnboardingReplay = false })
-            }
+            // Baştan sona dene: açılış, karşılama ve sorular. Profil açılmaz, masal
+            // yazılmaz, hesap ve onay değişmez (`replay`).
+            OnboardingView(isOnboardingComplete: .constant(false), storyFirstOverride: true, opening: true,
+                           replay: true, onReplayComplete: { showOnboardingReplay = false })
+        }
+        .fullScreenCover(isPresented: $changesCode) {
+            ParentDoorGate(changesCode: true, onSuccess: {
+                changesCode = false
+                app.showToast("Büyük şifren değişti", symbol: "checkmark")
+            }, onCancel: { changesCode = false })
         }
         .fullScreenCover(isPresented: $confirmDelete) {
             AccountDeletionSheet(onClose: { confirmDelete = false })
@@ -100,6 +82,64 @@ struct SettingsView: View {
         }
     }
 
+    // MARK: - Sayfalar
+
+    /// "Ayarlar": çocuklar tepede birer ev. Profil satırları yalnızca en büyük
+    /// yazıda listede de durur.
+    private var settingsPage: some View {
+        ParentWorldPage(MPParentHeader(title: "Ayarlar", onBack: onBack), sky: .hedgehog,
+                        sceneHeight: ChildHousesScene.height, apron: ChildHousesScene.apron) { stage in
+            ChildHousesScene(children: profileManager.profiles, stage: stage, line: profileLine,
+                             onAdd: account.canWriteFamily ? { addProfile() } : nil) { child in
+                app.router.parentRoute = .profileHub(child.id)
+            }
+        } content: {
+            if typeSize.isAccessibilitySize { profilesSection }
+            if showsFamilySection { familySection }
+            notificationsSection
+            accessSection
+            supportSection
+            if MPFeatures.animatedIntro {
+                MPGroupedList(area: .parent) {
+                    ParentRowButton(systemImage: "sparkles", title: "Onboarding dene") { showOnboardingReplay = true }
+                }
+                .roomRise()
+            }
+        }
+    }
+
+    private var accountPage: some View {
+        ParentWorldPage("Hesap", prop: .sign, sky: .bear, onBack: onBack) {
+            accountSection.roomRise()
+            deleteSection.roomRise()
+        }
+    }
+
+    // MARK: - Giriş
+
+    /// Tepenin kapısı: Face ID ve büyük şifresi (23 Aralık 2026).
+    private var accessSection: some View {
+        let kind = access.biometry.kind
+        return ParentSection(title: "Giriş") {
+            if kind != .none {
+                ParentToggleRow(systemImage: kind.symbol, tone: .mint, title: "\(kind.name) ile aç",
+                                subtitle: access.usesBiometry ? "Tanımazsa büyük şifren sorulur" : "Büyük şifrenle açılır",
+                                isOn: Binding(get: { access.usesBiometry }, set: setBiometry))
+                MPRowDivider(area: .parent)
+            }
+            ParentRowButton(systemImage: "lock", tone: .lav, title: "Büyük şifresini değiştir",
+                            subtitle: "Büyükler için kapısının dört rakamı") { changesCode = true }
+        }
+    }
+
+    /// Açmadan önce bir kez denenir; tanımayan telefonda açık kalmaz.
+    private func setBiometry(_ on: Bool) {
+        guard on else { return access.setUsesBiometry(false) }
+        Task { @MainActor in
+            if await access.biometry.authenticate() == .passed { access.setUsesBiometry(true) }
+        }
+    }
+
     // MARK: - Çocuk profilleri
 
     private static let profileTones: [MPWorldTone] = [.green, .pink, .sky, .yellow, .lav, .mint]
@@ -117,13 +157,15 @@ struct SettingsView: View {
             }
             if account.canWriteFamily {
                 MPRowDivider(area: .parent)
-                ParentRowButton(systemImage: "plus", tone: .sky, title: "Profil ekle") {
-                    // İkinci çocuk abonelikle (20 Kasım 2026); ebeveyn odasında paywall.
-                    app.unlock(.multipleChildren, usage: .adding(existing: profileManager.profiles.count)) {
-                        app.router.showProfileAdd = true
-                    }
-                }
+                ParentRowButton(systemImage: "plus", tone: .sky, title: "Profil ekle", action: addProfile)
             }
+        }
+    }
+
+    /// İkinci çocuk abonelikle (20 Kasım 2026); ebeveyn odasında paywall.
+    private func addProfile() {
+        app.unlock(.multipleChildren, usage: .adding(existing: profileManager.profiles.count)) {
+            app.router.showProfileAdd = true
         }
     }
 
@@ -165,7 +207,7 @@ struct SettingsView: View {
 
     @ViewBuilder
     private var notificationsSection: some View {
-        TipView(SmartReminderTip())
+        TipView(SmartReminderTip()).tipViewStyle(MPParentTipStyle())
         ParentSection(title: "Bildirimler") {
             ParentToggleRow(systemImage: "bell", tone: .yellow, title: "Masal saati hatırlatması",
                             subtitle: reminderDescription,
@@ -287,7 +329,7 @@ struct SettingsView: View {
     private var supportSection: some View {
         ParentSection(title: "Destek") {
             ParentRowButton(systemImage: "message", tone: .lav, title: "Yardım ve iletişim",
-                            subtitle: "Bize yaz, sık sorulanlar, sürüm") { showSupport = true }
+                            subtitle: "Bize yaz, sık sorulanlar, sürüm") { app.router.parentRoute = .support }
             MPRowDivider(area: .parent)
             ParentRowButton(systemImage: "star", tone: .yellow, title: "Uygulamayı değerlendir") {
                 requestReview()
@@ -326,56 +368,48 @@ struct PrivacyAndDataView: View {
     @State private var confirmDelete = false
 
     var body: some View {
-        ScrollView(showsIndicators: false) {
-            VStack(alignment: .leading, spacing: MPSpacing.section) {
-                MPParentHeader(title: "Gizlilik ve veri", onBack: { dismiss() })
-
-                MPCard(area: .parent, padding: MPSpacing.lg) {
-                    VStack(alignment: .leading, spacing: MPSpacing.xs) {
-                        // Güven bloğu (Faz 8): yalnızca doğru olanlar.
-                        Text("Sözümüz").mpText(.cardTitle).foregroundStyle(MPColor.textPrimary)
-                        Text("Reklam yok. Masallar cihazda yazılır. Çocuğun verisi satılmaz, çocuk fotoğrafı toplanmaz. Profiller ve masallar cihazında ve yalnızca senin erişebildiğin ebeveyn hesabında saklanır. Her şeyi bu sayfadan silebilirsin.")
-                            .mpText(.footnote).fontWeight(.regular)
-                            .foregroundStyle(MPColor.textSecondary)
-                            .fixedSize(horizontal: false, vertical: true)
-                    }
-                }
-
-                ParentSection(title: "Yasal") {
-                    ParentRowButton(systemImage: "shield", tone: .lav, title: "Gizlilik politikası") {
-                        open("https://magicpaper-393a7-f2d31.web.app/privacy")
-                    }
-                    MPRowDivider(area: .parent)
-                    ParentRowButton(systemImage: "book", tone: .sky, title: "Kullanım koşulları") {
-                        open("https://magicpaper-393a7-f2d31.web.app/terms")
-                    }
-                }
-
-                // Anonim okuma bilgisi (FAZ 14). Kapatmak bekleyenleri de
-                // siler. Çocuğun kendi okuma kaydı cihazda kalır.
-                ParentSection(title: "Okuma bilgisi") {
-                    ParentToggleRow(systemImage: "eye.slash", tone: .gray, title: "Okuma bilgisini paylaş",
-                                    subtitle: "Hangi masalların bitirildiği; ad, yaş, hesap ve cihaz bilgisi olmadan. Kapatınca bekleyen bilgiler silinir.",
-                                    isOn: $settings.shareUsageData)
-                }
-
-                ParentSection(title: "Veriler") {
-                    // Signed in, a device-only erase would come back with the
-                    // next sync: the real erase is the account's (FAZ 16).
-                    if account.account != nil {
-                        ParentRowButton(systemImage: "trash", tone: .pink, title: AccountCopy.deleteAccount,
-                                        subtitle: AccountCopy.deleteAccountRow) { confirmDelete = true }
-                    } else {
-                        ParentRowButton(systemImage: "trash", tone: .pink, title: "Tüm verileri sil",
-                                        subtitle: "Masallar ve profiller cihazdan kaldırılır") { confirmClear = true }
-                    }
+        ParentWorldPage("Gizlilik ve veri", prop: .chest, sky: .cat, onBack: { dismiss() }) {
+            MPCard(area: .parent, padding: MPSpacing.lg) {
+                VStack(alignment: .leading, spacing: MPSpacing.xs) {
+                    // Güven bloğu (Faz 8): yalnızca doğru olanlar.
+                    Text("Sözümüz").mpText(.cardTitle).foregroundStyle(MPColor.textPrimary)
+                    Text("Reklam yok. Masallar cihazda yazılır. Çocuğun verisi satılmaz, çocuk fotoğrafı toplanmaz. Profiller ve masallar cihazında ve yalnızca senin erişebildiğin ebeveyn hesabında saklanır. Her şeyi bu sayfadan silebilirsin.")
+                        .mpText(.footnote).fontWeight(.regular)
+                        .foregroundStyle(MPColor.textSecondary)
+                        .fixedSize(horizontal: false, vertical: true)
                 }
             }
-            .padding(.horizontal, MPSpacing.screenH)
-            .padding(.top, MPSpacing.lg)
-            .padding(.bottom, MPSpacing.xxxl)
+
+            ParentSection(title: "Yasal") {
+                ParentRowButton(systemImage: "shield", tone: .lav, title: "Gizlilik politikası") {
+                    open("https://magicpaper-393a7-f2d31.web.app/privacy")
+                }
+                MPRowDivider(area: .parent)
+                ParentRowButton(systemImage: "book", tone: .sky, title: "Kullanım koşulları") {
+                    open("https://magicpaper-393a7-f2d31.web.app/terms")
+                }
+            }
+
+            // Anonim okuma bilgisi (FAZ 14). Kapatmak bekleyenleri de
+            // siler. Çocuğun kendi okuma kaydı cihazda kalır.
+            ParentSection(title: "Okuma bilgisi") {
+                ParentToggleRow(systemImage: "eye.slash", tone: .gray, title: "Okuma bilgisini paylaş",
+                                subtitle: "Hangi masalların bitirildiği; ad, yaş, hesap ve cihaz bilgisi olmadan. Kapatınca bekleyen bilgiler silinir.",
+                                isOn: $settings.shareUsageData)
+            }
+
+            ParentSection(title: "Veriler") {
+                // Signed in, a device-only erase would come back with the
+                // next sync: the real erase is the account's (FAZ 16).
+                if account.account != nil {
+                    ParentRowButton(systemImage: "trash", tone: .pink, title: AccountCopy.deleteAccount,
+                                    subtitle: AccountCopy.deleteAccountRow) { confirmDelete = true }
+                } else {
+                    ParentRowButton(systemImage: "trash", tone: .pink, title: "Tüm verileri sil",
+                                    subtitle: "Masallar ve profiller cihazdan kaldırılır") { confirmClear = true }
+                }
+            }
         }
-        .background(MPColor.backgroundParent.ignoresSafeArea())
         .fullScreenCover(isPresented: $confirmDelete) {
             AccountDeletionSheet(onClose: { confirmDelete = false })
         }

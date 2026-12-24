@@ -70,49 +70,67 @@ final class NavigationFlowTests: XCTestCase {
         XCTAssertTrue(app.kidTab("Ana sayfa").waitForExistence(timeout: 5))
     }
 
-    /// Okul öncesi akış (26 Kasım): Kim gelsin?, mod, konu; son seçimle masal yazılır.
+    /// Tepe dünyası: Kim gelsin?, mod, konu; son seçimle masal yazılır.
     func testStoryIsFourTapsAway() {
         let app = launch()
         app.kidTab("Masal yaz").tap()
-        let friend = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", "Tarçın")).firstMatch
-        XCTAssertTrue(friend.waitForExistence(timeout: 10))
-        friend.tap()
-        let mode = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", "Maceraya çıkalım")).firstMatch
-        XCTAssertTrue(mode.waitForExistence(timeout: 10))
-        mode.tap()
-        let any = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", "Fark etmez")).firstMatch
-        if any.waitForExistence(timeout: 5) { any.tap() }
+        Self.chooseFriend(app, face: "Tarçın", invitation: "Tarçın gelsin")
+        Self.chooseModeAndTopic(app)
         XCTAssertFalse(app.buttons["Masalı yaz"].exists, "son seçim masalı yazar, ayrı düğme yok")
         // Yazılıyor ekranında düğme yok; masal kendiliğinden açılır (17 Aralık 2026).
         XCTAssertTrue(app.buttons["Kapat"].waitForExistence(timeout: 30), "masal kendiliğinden açıldı")
     }
 
-    /// Okul öncesinde "Sürpriz" arkadaşı seçer; mod ve (varsa) konu yine sorulur,
-    /// son seçimle masal yazılır, ayrı "Masalı yaz" düğmesi yok.
-    /// "Sürpriz" kutusu tembel ızgaranın son hücresi: ekranın altında kalınca
-    /// çizilmez, kaydırınca görünür.
-    static func revealSurprise(_ app: XCUIApplication) -> XCUIElement {
-        let surprise = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", "Sürpriz")).firstMatch
-        let friend = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", "Tarçın")).firstMatch
-        _ = friend.waitForExistence(timeout: 10)
-        for _ in 0..<3 where !surprise.exists { app.swipeUp() }
-        return surprise
+    /// Arkadaş iki dokunuştur: yüzüyle öne gelir, "… gelsin" ile seçilir (23 Aralık 2026).
+    static func chooseFriend(_ app: XCUIApplication, face: String, invitation: String) {
+        let face = app.buttons.matching(NSPredicate(format: "label == %@ OR label BEGINSWITH %@", face, face + ",")).firstMatch
+        XCTAssertTrue(face.waitForExistence(timeout: 10))
+        waitUntilStill(face)
+        face.tap()
+        let invite = app.buttons[invitation]
+        XCTAssertTrue(invite.waitForExistence(timeout: 5))
+        waitUntilStill(invite)
+        invite.tap()
+    }
+
+    /// Panel tepeyle birlikte kayarak gelir; kayan öğeye dokunuş yanına düşüyordu.
+    static func waitUntilStill(_ element: XCUIElement, timeout: TimeInterval = 5) {
+        let end = Date().addingTimeInterval(timeout)
+        var last = element.frame
+        while Date() < end {
+            RunLoop.current.run(until: Date().addingTimeInterval(0.25))
+            let now = element.frame
+            if now == last { return }
+            last = now
+        }
+    }
+
+    /// Ana sayfanın tür kartı da örtünün altında aynı adla durur: dokunulabilen aranır.
+    static func tapHittable(_ app: XCUIApplication, startingWith label: String, timeout: TimeInterval) -> Bool {
+        let matches = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", label))
+        let end = Date().addingTimeInterval(timeout)
+        repeat {
+            if let button = matches.allElementsBoundByIndex.first(where: \.isHittable) {
+                waitUntilStill(button)
+                button.tap()
+                return true
+            }
+            RunLoop.current.run(until: Date().addingTimeInterval(0.3))
+        } while Date() < end
+        return false
     }
 
     static func chooseModeAndTopic(_ app: XCUIApplication) {
-        let mode = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", "Maceraya çıkalım")).firstMatch
-        XCTAssertTrue(mode.waitForExistence(timeout: 10))
-        mode.tap()
-        let any = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", "Fark etmez")).firstMatch
-        if any.waitForExistence(timeout: 5) { any.tap() }
+        XCTAssertTrue(tapHittable(app, startingWith: "Maceraya çıkalım", timeout: 10))
+        _ = tapHittable(app, startingWith: "Fark etmez", timeout: 5)
     }
 
+    /// "Sürpriz" arkadaşı seçer; mod ve (varsa) konu yine sorulur, son seçimle
+    /// masal yazılır, ayrı "Masalı yaz" düğmesi yok.
     func testSurpriseWritesWithoutMoreQuestions() {
         let app = launch()
         app.kidTab("Masal yaz").tap()
-        let surprise = Self.revealSurprise(app)
-        XCTAssertTrue(surprise.exists)
-        surprise.tap()
+        Self.chooseFriend(app, face: "Sürpriz", invitation: "Sürpriz olsun")
         XCTAssertFalse(app.buttons["Masalı yaz"].exists)
         Self.chooseModeAndTopic(app)
         // Atlama ve düğme yok: ritüel biter, kapak gelir, masal kendiliğinden açılır.
@@ -123,9 +141,7 @@ final class NavigationFlowTests: XCTestCase {
     func testEdgeTapTurnsThePage() {
         let app = launch()
         app.kidTab("Masal yaz").tap()
-        let surprise = Self.revealSurprise(app)
-        XCTAssertTrue(surprise.exists)
-        surprise.tap()
+        Self.chooseFriend(app, face: "Sürpriz", invitation: "Sürpriz olsun")
         Self.chooseModeAndTopic(app)
         // Atlama ve düğme yok: ritüel biter, kapak gelir, masal kendiliğinden açılır.
         XCTAssertTrue(app.buttons["Kapat"].waitForExistence(timeout: 30))
@@ -137,21 +153,30 @@ final class NavigationFlowTests: XCTestCase {
         XCTAssertTrue(app.staticTexts.matching(turned).firstMatch.waitForExistence(timeout: 5))
     }
 
-    func testReleasingParentGateEarlyAndCancellingKeepsChildMode() {
-        let app = launch(["-mpStartTab", "corner"])
+    func testWrongCodeAndCancellingKeepsChildMode() {
+        let app = launch(["-mpStartTab", "corner", "-mpParentCode", "2468"])
         let room = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", "Büyükler için")).firstMatch
         XCTAssertTrue(room.waitForExistence(timeout: 10))
         room.tap()
 
-        let hold = app.buttons["Büyükler için bölümünü aç"]
-        XCTAssertTrue(hold.waitForExistence(timeout: 5))
-        hold.press(forDuration: 0.4)
+        XCTAssertTrue(app.buttons["gateKey.1"].waitForExistence(timeout: 5))
+        for _ in 0..<4 { app.buttons["gateKey.1"].tap() }
         XCTAssertFalse(app.buttons["Çocuk modu"].waitForExistence(timeout: 2))
-        XCTAssertTrue(hold.exists)
+        XCTAssertTrue(app.buttons["gateKey.1"].exists)
 
         app.buttons["Geri"].tap()
         XCTAssertTrue(room.waitForExistence(timeout: 5))
         XCTAssertFalse(app.buttons["Çocuk modu"].exists)
+    }
+
+    func testRightCodeOpensParentRoom() {
+        let app = launch(["-mpStartTab", "corner", "-mpParentCode", "2468"])
+        let room = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", "Büyükler için")).firstMatch
+        XCTAssertTrue(room.waitForExistence(timeout: 10))
+        room.tap()
+        XCTAssertTrue(app.buttons["gateKey.2"].waitForExistence(timeout: 5))
+        for digit in ["2", "4", "6", "8"] { app.buttons["gateKey.\(digit)"].tap() }
+        XCTAssertTrue(app.buttons["Çocuk modu"].waitForExistence(timeout: 8))
     }
 
     /// "Çocuk modu" odayı kapatır, çocuk bıraktığı sekmede olur.
@@ -161,6 +186,6 @@ final class NavigationFlowTests: XCTestCase {
         XCTAssertTrue(kid.waitForExistence(timeout: 15))
         kid.tap()
         XCTAssertTrue(app.staticTexts["Kitaplık"].waitForExistence(timeout: 5))
-        XCTAssertFalse(app.buttons["Çocuk modu"].exists)
+        XCTAssertTrue(app.buttons["Çocuk modu"].waitForNonExistence(timeout: 5))
     }
 }

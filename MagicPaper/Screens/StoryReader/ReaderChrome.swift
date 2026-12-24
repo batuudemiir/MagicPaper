@@ -246,7 +246,12 @@ struct ReaderChrome: View {
                 }
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
                 .contentShape(Rectangle())
-                .gesture(scrubGesture(width: geo.size.width))
+                .mpGesture(scrubGesture(width: geo.size.width)) {
+                    // Yarıda kesildi: sayfa değişmez, panel açık kalmaz.
+                    guard scrubPage != nil else { return }
+                    scrubPage = nil
+                    onScrubbing(false)
+                }
         }
         .frame(height: height)
         .accessibilityElement()

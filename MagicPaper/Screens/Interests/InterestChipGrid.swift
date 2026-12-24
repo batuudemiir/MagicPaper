@@ -7,6 +7,13 @@ import SwiftUI
 struct InterestChipGrid: View {
     let choices: [InterestChoice]
     @Binding var selection: [String]
+    /// Çocukla birlikte seçilen yerde karo basılır; ebeveyn düzenleyicisi sakin.
+    var lively = false
+
+    /// Karo başına kaç kez seçildiği: basılma yalnızca seçerken oynar.
+    @State private var stamps: [String: Int] = [:]
+
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     private let columns = Array(repeating: GridItem(.flexible(), spacing: MPSpacing.md), count: 3)
     private let tones: [MPWorldTone] = [.peach, .sky, .green, .pink, .yellow, .mint, .lav, .gray]
@@ -40,8 +47,14 @@ struct InterestChipGrid: View {
             .padding(.vertical, MPSpacing.sm)
             .background(tone.soft, in: RoundedRectangle(cornerRadius: MPRadius.tile, style: .continuous))
             .overlay {
+                // Çerçeveyi kalem çizer; bırakınca yalnızca silinir.
                 RoundedRectangle(cornerRadius: MPRadius.tile, style: .continuous)
-                    .strokeBorder(isSelected ? MPColor.actionPrimary : .clear, lineWidth: 3)
+                    .inset(by: 1.5)
+                    .trim(from: 0, to: isSelected ? 1 : 0)
+                    .stroke(MPColor.actionPrimary, style: StrokeStyle(lineWidth: 3, lineCap: .round))
+                    .opacity(isSelected ? 1 : 0)
+                    .animation(lively ? MP.M.gated(isSelected ? MP.M.pen(MP.M.underline) : MP.M.easeOut) : nil,
+                               value: isSelected)
             }
             .overlay(alignment: .topTrailing) {
                 if isSelected {
@@ -50,9 +63,13 @@ struct InterestChipGrid: View {
                         .frame(width: 22, height: 22)
                         .background(MPColor.actionPrimary, in: Circle())
                         .padding(MPSpacing.xs)
+                        .transition(reduceMotion ? .opacity : .scale.combined(with: .opacity))
                 }
             }
             .opacity(canAdd ? 1 : 0.45)
+            .animation(lively ? MP.M.gated(MP.M.jelly) : nil, value: isSelected)
+            .animation(lively ? MP.M.gated(MP.M.base) : nil, value: canAdd)
+            .mpStamp(on: stamps[choice.id] ?? 0)
         }
         .buttonStyle(MPPressStyle())
         .accessibilityLabel(choice.name)
@@ -65,6 +82,7 @@ struct InterestChipGrid: View {
             selection.remove(at: index)
         } else if ChildInterests.canAdd(id, to: selection) {
             selection.append(id)
+            if lively { stamps[id, default: 0] += 1 }
         }
     }
 }

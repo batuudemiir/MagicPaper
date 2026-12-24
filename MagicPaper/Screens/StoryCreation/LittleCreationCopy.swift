@@ -54,6 +54,18 @@ enum LittleCreationCopy {
         return MPVoiceLine(key: key, text: text, pitch: pitch(for: companionID))
     }
 
+    /// Masal ailem kişisi öne gelince. Adı aileye özel, kaydı olamaz: okul
+    /// öncesinde cihazın sesi okur, `allLines`'ta yoktur.
+    static func familyIntro(name: String, relation: FamilyRelationKind) -> MPVoiceLine {
+        let text = switch relation {
+        case .sibling: "\(name) çoktan hazır, seni bekliyor."
+        case .friend: "\(name) sana el sallıyor!"
+        case .animal: "\(name) da masala girmek istiyor."
+        case .imaginary: "\(name) burada! Onu yalnızca sen görüyorsun."
+        }
+        return MPVoiceLine(key: keyPrefix + "tanitim_aile", text: text)
+    }
+
     static let surpriseIntro = MPVoiceLine(key: keyPrefix + "tanitim_surpriz",
                                            text: "Sürpriz! Kim gelecek, birlikte göreceğiz.")
 
@@ -78,6 +90,14 @@ enum LittleCreationCopy {
         }
         let key = friendKey(companionID).map { keyPrefix + "ne_yapalim_" + $0 } ?? keyPrefix + "ne_yapalim_diger"
         return MPVoiceLine(key: key, text: "\(friendName) ile ne yapalım?")
+    }
+
+    // MARK: - 3 · Konu
+
+    /// Konu sorusu (Ragi). Stüdyo kaydı henüz yok; bu yüzden `allLines`'ta
+    /// değil ve yalnızca hoparlöre dokununca okunur.
+    static func topicQuestion(_ mode: StoryMode) -> MPVoiceLine {
+        MPVoiceLine(key: keyPrefix + "konu_" + modeKey(mode), text: StoryCreationSteps.topicQuestion(for: mode))
     }
 
     // MARK: - Arşivdeki başlangıç sesleri

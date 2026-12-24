@@ -18,6 +18,7 @@ struct ContentView: View {
     @ObservedObject private var surfaceRouter = MPSurfaceRouter.shared
     @Environment(\.scenePhase) private var scenePhase
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.accessibilityVoiceOverEnabled) private var voiceOver
     /// Masal yaz dairesinden masal yazma ekranına yakınlaşma.
     @Namespace private var createZoom
     /// Kitaplıktaki kapaktan okuyucuya yakınlaşma (Faz 13).
@@ -25,6 +26,14 @@ struct ContentView: View {
     /// Masal yazma ekranı Masal yaz dairesinden mi açıldı. Başka yerden
     /// (ana sayfa kartları) açılınca daireden büyümez.
     @State private var createFromBar = false
+    /// "Masal yaz" dairesinin sıçrayışı: nereden başladığı ve oynadığı an.
+    @State private var createFrame = CGRect.zero
+    @State private var isLeaping = false
+    /// Kitaplık sekmesinin yeri ve oraya varan kitaplar: masal sonunun dönüşü.
+    @State private var libraryFrame = CGRect.zero
+    @State private var libraryArrivals = 0
+    /// Yazma ekranı sıçrayıştan doğdu: açılışta mor perde solar.
+    @State private var createdByLeap = false
     /// 09 + 10: ilk profil oluştuktan sonra bir kez.
     @State private var firstRun: FirstRunName?
     /// İlk masal hazırsa, kapak kapandıktan sonra okunur.
@@ -36,6 +45,8 @@ struct ContentView: View {
     /// Masal yazma açılırken kitaplıktaki masal sayısı: yeni masal yazıldıysa
     /// kapanınca Kitaplık açılır (9 Aralık incelemesi: yazılan masal görünmüyordu).
     @State private var storyCountWhenCreationOpened = 0
+    /// Okuyucuda en son açılan masal; kapanınca ayracı iner.
+    @State private var lastRead: UUID?
 
     var body: some View {
         content
@@ -44,6 +55,12 @@ struct ContentView: View {
             .environmentObject(app)
             .environmentObject(settings)
             .mpToast($app.toast)
+            .task(id: profileManager.currentProfile.map { "\($0.id) \($0.age)" }) {
+                // Masal yazma adımlarının cevapları, çocuk daha dokunmadan.
+                guard let profile = profileManager.currentProfile else { return }
+                OfflineStoryService.shared.currentSafety = profile.effectiveSafety
+                await OfflineStoryService.shared.warmChoices(forAge: profile.age)
+            }
             .task {
                 // İçerik akışı (FAZ 15): yeni günün masalı yeniden başlatmadan gelir.
                 await RemoteContentService.shared.refresh()
@@ -132,6 +149,7 @@ struct ContentView: View {
             .onChange(of: scenePhase) { _, phase in
                 if phase == .background {
                     app.router.enterChildMode()
+                    app.router.doorClosed()
                     RemoteContentService.scheduleBackgroundRefresh()
                     MPSurfaceSync.refresh()
                 }
@@ -175,6 +193,8 @@ struct ContentView: View {
                 app.creationPreset = nil
                 app.creationFamilyID = nil
                 createFromBar = false
+                createdByLeap = false
+                app.creationZoomID = nil
                 if app.router.tab == .gunluk, storyManager.stories.count > storyCountWhenCreationOpened {
                     app.router.kidPaths[app.router.tab] = []
                     app.router.tab = .library
@@ -182,8 +202,8 @@ struct ContentView: View {
                 app.runAfterReader()
             }) {
                 StoryCreationFlow(preset: app.creationPreset, family: app.creationFamilyID).environmentObject(app).environmentObject(settings)
-                    .mpZoomDestination(KidTabBar.createZoomID,
-                                       in: createFromBar && !reduceMotion ? createZoom : nil)
+                    .overlay { if createdByLeap { CreateLeapCurtain() } }
+                    .mpZoomDestination(app.creationZoomID ?? KidTabBar.createZoomID, in: creationZoom)
             }
             .sheet(item: $app.actionsStory, onDismiss: {
                 if let next = app.pendingRead {
@@ -199,10 +219,15 @@ struct ContentView: View {
             .fullScreenCover(item: $app.readerStory, onDismiss: {
                 app.readerStartPage = nil
                 app.readerZoomID = nil
+                app.readerCoverID = nil
+                app.bookmark = lastRead.map { MPAppState.Bookmark(storyID: $0) }
                 MPSurfaceSync.refresh()
                 app.runAfterReader()
             }) { story in
-                StoryReaderView(story: story, startingPage: app.readerStartPage).environmentObject(app).environmentObject(settings)
+                StoryReaderView(story: story, startingPage: app.readerStartPage,
+                                opensFromCover: app.readerZoomID == story.id || app.readerCoverID == story.id)
+                    .environmentObject(app).environmentObject(settings)
+                    .onAppear { lastRead = story.id }
                     .mpZoomDestination(story.id.uuidString,
                                        in: app.readerZoomID == story.id && !reduceMotion ? readerZoom : nil)
             }
@@ -210,8 +235,11 @@ struct ContentView: View {
                 PaywallView().environmentObject(app)
             }
             .fullScreenCover(isPresented: $app.router.showGate, onDismiss: { app.router.gateDismissed() }) {
-                ParentalGateView(kind: app.router.gateIsRoomEntry ? .hold : .quiz,
-                                 onSuccess: { app.router.gateSucceeded() }, onCancel: { app.router.showGate = false })
+                ParentalGateView(entersRoom: app.router.gateIsRoomEntry,
+                                 card: app.router.gateFromCard ? app.router.doorCardFrame : nil,
+                                 onSuccess: passGate, onCancel: cancelGate)
+                    // Karttan büyüyen kapının arkasında Profil görünür.
+                    .presentationBackground(app.router.gateFromCard ? Color.clear : MP.C.Room.night)
             }
             .onChange(of: app.showStoryCreation) { _, isOpen in
                 if isOpen {
@@ -269,8 +297,15 @@ struct ContentView: View {
                 parentRoot
                     .accessibilityElement(children: .contain)
                     .accessibilityAddTraits(.isModal)
+                    .overlay { if app.router.enteredThroughLight { ParentLightCurtain() } }
                     .transition(reduceMotion ? .opacity : .move(edge: .bottom))
                     .zIndex(1)
+            }
+
+            if app.router.closingDoor {
+                ParentDoorClosing(card: app.router.tab == .corner ? app.router.doorCardFrame : .zero,
+                                  onCovered: leaveBehindLight, onDone: { app.router.doorClosed() })
+                    .zIndex(4)
             }
 
             // Profil avatarı: alt çubuğun da üstünde, zıplayarak açılır (23 Kasım 2026).
@@ -280,11 +315,31 @@ struct ContentView: View {
                 ProfileAvatarPicker(profile: profile) { app.avatarPickerProfileID = nil }
                     .zIndex(2)
             }
+
+            if isLeaping {
+                CreateLeapView(from: createFrame, onDone: openAfterLeap).zIndex(3)
+            }
+
+            if let flight = app.endingFlight {
+                EndingFlightView(flight: flight, target: libraryFrame, onLand: {
+                    libraryArrivals += 1
+                    MPHaptics.selection()
+                    MPSound.play(.twinkle)
+                }, onDone: { app.endingFlight = nil })
+                .zIndex(3)
+            }
         }
         .onChange(of: app.router.isParentMode) { _, isParent in
             if isParent { app.avatarPickerProfileID = nil }
         }
         .animation(reduceMotion ? MP.M.easeOut : MP.M.base, value: app.router.isParentMode)
+    }
+
+    /// Yazma ekranı alt çubuğun dairesinden ya da ana sayfadaki mod karosundan büyür.
+    private var creationZoom: Namespace.ID? {
+        if reduceMotion { return nil }
+        if app.creationZoomID != nil { return readerZoom }
+        return createFromBar ? createZoom : nil
     }
 
     private var tabTransition: AnyTransition {
@@ -315,14 +370,62 @@ struct ContentView: View {
         .mpFloatingBar {
             KidTabBar(
                 selection: Binding(get: { app.router.tab.kidTab }, set: selectKidTab),
-                onCreate: {
-                    createFromBar = true
-                    app.startStoryCreation()
-                },
+                onCreate: createFromTabBar,
                 zoom: createZoom,
-                showsCreateLabel: !hasOpenedStoryCreation
+                showsCreateLabel: !hasOpenedStoryCreation,
+                onCreateFrame: { createFrame = $0 },
+                hidesCreate: isLeaping,
+                onLibraryFrame: { libraryFrame = $0 },
+                libraryArrivals: libraryArrivals
             )
         }
+    }
+
+    /// "Masal yaz": daire sıçrar, düştüğü yerden dünyanın göğü olur (karar: 23
+    /// Aralık 2026, Batuhan). Hareketi Azalt'ta ve VoiceOver'da olağan açılış.
+    private func createFromTabBar() {
+        guard !isLeaping else { return }
+        guard !reduceMotion, !voiceOver, createFrame != .zero, app.opensStoryCreation else {
+            createFromBar = true
+            app.startStoryCreation()
+            return
+        }
+        MPHaptics.selection()
+        isLeaping = true
+    }
+
+    /// Ekran bütünüyle mor: yazma ekranı kayarak değil, yerinde açılır.
+    private func openAfterLeap() {
+        createdByLeap = true
+        var still = Transaction()
+        still.disablesAnimations = true
+        withTransaction(still) { app.startStoryCreation() }
+        Task { @MainActor in
+            try? await Task.sleep(for: .seconds(0.5))
+            isLeaping = false
+        }
+    }
+
+    /// Kapı geçildi. Ekran ışıkla doluyken oda kayarak değil, yerinde açılır.
+    private func passGate() {
+        guard app.router.gateIsRoomEntry, !reduceMotion else { return app.router.gateSucceeded() }
+        var still = Transaction()
+        still.disablesAnimations = true
+        withTransaction(still) { app.router.gateSucceeded(throughLight: true) }
+    }
+
+    /// Karttan açılan kapı karta kendisi küçüldü; ekran ayrıca kaymaz.
+    private func cancelGate() {
+        var still = Transaction()
+        still.disablesAnimations = app.router.gateFromCard
+        withTransaction(still) { app.router.showGate = false }
+    }
+
+    /// Kapanan kapının ışığı ekranı kapladı: oda arkasında, kaymadan kapanır.
+    private func leaveBehindLight() {
+        var still = Transaction()
+        still.disablesAnimations = true
+        withTransaction(still) { app.router.enterChildMode() }
     }
 
     /// Seçili sekmeye yeniden dokunmak sayfayı başa alır.
