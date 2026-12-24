@@ -14,6 +14,9 @@ class AppDelegate: NSObject, UIApplicationDelegate {
                    didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey : Any]? = nil) -> Bool {
     MPLaunchTiming.delegateWillStart()
     defer { MPLaunchTiming.delegateDidFinish() }
+    #if DEBUG
+    MPDebugLaunch.forgetFirstStoryIfAsked()
+    #endif
     FirebaseApp.configure()
     // Ebeveyn hesabı ve senkron (FAZ 16): Firestore ayarı ilk kullanımdan
     // önce yapılmak zorunda; ardından önceki oturum varsa geri alınır.

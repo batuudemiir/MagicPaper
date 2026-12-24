@@ -324,6 +324,8 @@ struct OnboardingView: View {
         .padding(.bottom, max(insets.bottom, MP.S.x3) + MP.S.x1)
         .offset(y: greeted || compact ? 0 : 280)
         .opacity(greeted || compact ? 1 : 0)
+        // Ragi selam vermeden düğme ekranın altında bekler; ekran okuyucu da görmesin.
+        .accessibilityHidden(!(greeted || compact))
     }
 
     // MARK: Yazı ve yıldız

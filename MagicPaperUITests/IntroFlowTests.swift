@@ -6,7 +6,7 @@ final class IntroFlowTests: XCTestCase {
         let app = XCUIApplication()
         app.launchArguments = [
             "-has_completed_onboarding", "NO", "-mp_intro_seen", "NO", "-mp_splash_seen", "NO",
-            "-mp_signInFirst", "NO", "-mp_firstStoryDone", "NO", "-mpStudyStoryFirst", storyFirst ? "YES" : "NO",
+            "-mp_signInFirst", "NO", "-mpForgetFirstStory", "YES", "-mpStudyStoryFirst", storyFirst ? "YES" : "NO",
             "-mpOnboardingStill", "YES", "-AppleLanguages", "(tr)",
             "-lastFreeTextStoryDate", "<date>2000-01-01T00:00:00Z</date>"
         ]
@@ -14,10 +14,12 @@ final class IntroFlowTests: XCTestCase {
         return app
     }
 
-    /// Düğme çocuğun cevabını bekler; etkinleşince dokunulur.
+    /// Düğme Ragi'nin selamıyla gelir, çocuğun cevabını bekler; etkinleşince dokunulur.
     private func tapNext(_ app: XCUIApplication, file: StaticString = #filePath, line: UInt = #line) {
         let button = app.buttons["onboarding.start"]
-        let ready = expectation(for: NSPredicate(format: "isEnabled == true AND isHittable == true"), evaluatedWith: button)
+        XCTAssertTrue(button.waitForExistence(timeout: 20), "düğme gelmedi", file: file, line: line)
+        let ready = expectation(for: NSPredicate(format: "exists == true AND isEnabled == true AND isHittable == true"),
+                                evaluatedWith: button)
         XCTAssertEqual(XCTWaiter.wait(for: [ready], timeout: 10), .completed, file: file, line: line)
         button.tap()
     }
@@ -81,6 +83,7 @@ final class IntroFlowTests: XCTestCase {
         let close = app.buttons["Kapat"]
         XCTAssertTrue(close.waitForExistence(timeout: 30))
         close.tap()
+        XCTAssertTrue(close.waitForNonExistence(timeout: 10), "okuyucu kapanmadı")
 
         // Okuyucu kapanınca hesap gelir.
         // Google düğmesi CI'da yok (anahtarsız derleme gizler); ekran başlığından tanınır.
