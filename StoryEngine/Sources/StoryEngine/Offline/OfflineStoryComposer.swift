@@ -475,6 +475,18 @@ public struct OfflineStoryComposer: Sendable {
             return nil
         }()
 
+        // Tek ifadede toplanınca Linux derleyicisi tip çözümünde zaman aşımına
+        // uğruyor. Sıra parmak izinin parçası; değişmez.
+        var identity: [String] = [
+            blueprint.id.rawValue, content.setting.id.rawValue,
+            content.companion.id.rawValue, content.discovery.id.rawValue,
+            intent.childName, intent.seed
+        ]
+        identity += Self.familyKey(intent.family)
+        identity += Self.episodeKey(episode)
+        identity += Self.occasionKey(intent.occasion)
+        for page in pages { identity += page.variantIDs.map(\.rawValue) }
+
         return ComposedStory(
             title: title,
             pages: pages,
@@ -483,15 +495,7 @@ public struct OfflineStoryComposer: Sendable {
             content: content,
             fact: carriedFact,
             seed: intent.seed,
-            fingerprint: StableHash.fingerprint(
-                [blueprint.id.rawValue, content.setting.id.rawValue,
-                 content.companion.id.rawValue, content.discovery.id.rawValue,
-                 intent.childName, intent.seed]
-                + Self.familyKey(intent.family)
-                + Self.episodeKey(episode)
-                + Self.occasionKey(intent.occasion)
-                + pages.flatMap { $0.variantIDs.map(\.rawValue) }
-            ),
+            fingerprint: StableHash.fingerprint(identity),
             recallLineID: recallLineID
         )
     }
