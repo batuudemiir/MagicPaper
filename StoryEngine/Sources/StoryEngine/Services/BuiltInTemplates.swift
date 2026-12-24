@@ -16,7 +16,7 @@ public enum BuiltInTemplates {
     /// bundle root, so the lookup is deliberately flat. Files that are not
     /// templates simply fail to decode and are skipped.
     public static let all: [StoryTemplate] = {
-        guard let urls = Bundle.module.urls(forResourcesWithExtension: "json", subdirectory: nil) else {
+        guard let urls = Bundle.module.urls(forResourcesWithExtension: "json", subdirectory: nil)?.map({ $0 as URL }) else {
             return []
         }
         let decoder = JSONDecoder()

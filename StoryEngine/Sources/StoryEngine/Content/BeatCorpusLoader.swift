@@ -159,7 +159,7 @@ public struct BeatCorpusLoader: Sendable {
     public func load() -> Report { load(in: .module) }
 
     public func load(in bundle: Bundle) -> Report {
-        guard let urls = bundle.urls(forResourcesWithExtension: "json", subdirectory: nil) else {
+        guard let urls = bundle.urls(forResourcesWithExtension: "json", subdirectory: nil)?.map({ $0 as URL }) else {
             return Report(templates: [], files: [], bands: [:], skipped: [], drifted: [])
         }
         return load(urls: urls.filter { $0.lastPathComponent.hasPrefix("beat_") }
@@ -259,7 +259,7 @@ public struct BeatCorpusLoader: Sendable {
         case .meetCompanion, .companionOffers, .receiveAppeal: return .companion
         case .commit, .formBelief, .beliefFails, .obstacleRaises, .hesitate, .takeCharge:
             return .problem
-        case .firstAttempt, .smallStep, .tend, .prepare: return .attempt
+        case .firstAttempt, .smallStep, .tend, .prepare, .searchElsewhere: return .attempt
         case .insight, .cooperativeEffort, .askForHelp, .persist, .patientWait,
              .findOwnCourage, .revealTruth, .speakFor, .giveUpSomething,
              .retrace, .exchangeViews, .letGo:
