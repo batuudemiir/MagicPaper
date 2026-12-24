@@ -19,6 +19,11 @@
 
 - Arkadaşın cümlesi iki satırla sınırlıydı; artık en az iki satır, gerekirse uzar. Dosya: `CreationPanels`.
 
+### 2026-12-24 · claude/project-thread-ah7afe · Okuma vakti ayracı kitabın üstünde
+
+- "Okuma vakti doldu"da ayracın ucu kitabın altından yalnızca iki küçük üçgen olarak görünüyordu. Artık indiği yerde, kapalı kitabın üstünden çıkar.
+- Dosya: `EndingStage`.
+
 ### 2026-12-24 · claude/project-thread-ah7afe · Gece sonunda satır kesilmiyor, ayraç görünüyor
 
 - Gece yaprağında çok satır varsa tepe biraz daha yükselir. Yine sığmayan satır "İyi geceler"in üstünde kesilmez, solar; kaydırınca tamamı okunur.

@@ -382,12 +382,15 @@ struct EndingStage: View {
             let k = (shut - 0.5) * 2
             let x = middle + CGFloat(Motion.mix(9, Motion.timeUpBook.x, k)) * unit
             GroundShadow(width: 120 * unit).position(x: x, y: top + 2 * unit)
-            // Ayracın ucu kitabın altından görünür: kalınan yer.
-            EndingRibbon().fill(MP.C.World.candle)
-                .frame(width: 16 * unit, height: 44 * unit)
-                .standing(at: CGPoint(x: x + 16 * unit, y: top + 17 * unit))
-                .opacity(k)
             book(width: 92, thickness: 1.2)
+                // Yukarıdan inen ayracın ucu sayfaların üstünde kalır: kalınan yer. Altta başlığa yer yok.
+                .background(alignment: .top) {
+                    EndingRibbon().fill(MP.C.World.candle)
+                        .frame(width: 16 * unit, height: 48 * unit)
+                        .rotationEffect(.degrees(180))
+                        .offset(x: 22 * unit, y: -20 * unit)
+                        .opacity(k)
+                }
                 .scaleEffect(x: CGFloat(Motion.mix(0.35, 1, k)), y: CGFloat(Motion.mix(0.8, 1, k)), anchor: .bottom)
                 .rotationEffect(.radians(0.03 * k), anchor: .bottom)
                 .standing(at: CGPoint(x: x, y: top + 2 * unit))
