@@ -275,10 +275,12 @@ struct CreationWorldView: View {
                                      track: isNight ? MP.C.World.shine : MP.C.World.ground)
                         .accessibilityElement(children: .ignore)
                         .accessibilityLabel(stepLabel)
-                        .padding(.top, MPSize.kidBackLarge / 2 - MP.S.x2)
+                        // Kıvılcım çubuğu çerçevesinden uzun çizer: ortası düğmelerin ortasına gelir.
+                        .padding(.top, MPSize.kidBackLarge / 2 - MP.S.x3)
                     if stage == .friend, StoryCreationSteps.showsChildPicker(profileCount: profiles.count) {
                         CreationChildPicker(profiles: profiles, authoredBands: authoredBands,
                                             selectedID: $selectedProfileID)
+                            .padding(.top, MP.S.x4)
                     }
                 }
                 .frame(maxWidth: .infinity)

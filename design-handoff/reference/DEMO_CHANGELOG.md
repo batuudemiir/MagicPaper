@@ -1,3 +1,7 @@
+### 2026-12-24 · claude/project-thread-rff1yz · "Ada için" satırı çubuğa değmiyor
+
+- "Kim gelsin?"de çocuk seçimi ile üst çubuk arasında 16 pt boşluk var; çubuk iki yandaki düğmelerin ortasında. Dosya: `CreationWorldView`.
+
 ### 2026-12-24 · claude/project-thread-rff1yz · Konu yalnızca işe yaradığında sorulur
 
 - 5-6 yaşta beş arkadaştan biri seçilince konu sorulmaz: konu seçmek arkadaşın kendi kitaplarını kapatıyordu. Öbür durumlarda konu ancak en az iki seçenek varsa sorulur.
