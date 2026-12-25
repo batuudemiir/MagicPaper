@@ -139,6 +139,7 @@ Calm milestone badges (rozet) are allowed (karar: 3 Ekim 2026). Rules:
 - shown at the end of a story and in Profil (eski adı Benim köşem); never announced by push notification
 - Profil shows all badges, unearned ones locked, with an "3 / 8" count (karar: 13 Ekim 2026); no progress bars or "2 masal kaldı" copy
 - Rozet planı (karar: 15 Kasım 2026, Batuhan; `docs/ROZET_PLANI.md`): 69 rozet, 12 aile, kademeli katlar ve 4 gizli rozet; Rozetlerim sonunda "Masal anıları" (rekor değil). Okuma günü rozeti toplam farklı günü sayar, ardışık günü değil. Kilitli rozete dokununca yalnızca eylem cümlesi ("Bir macera masalı okuyunca açılır"), sayı yok. Gündüz masal sonunda tam ekran rozet anı (okuyucunun içinde sahne, yeni modal değil); gece sessiz tek satır. Rozet yıldız vermez
+- Tepe dünyası (karar: 25 Aralık 2026, Batuhan; `docs/ROZET_PLANI.md` 9): 89 rozet, 15 yer, 7 gizli rozet. Her aile beş tepeden birinde büyüyen bir yerdir. Özel gün rozetleri (doğum günü, okulun ilk günü, yeni kardeş, ilk düşen diş) kazanılana kadar hiç görünmez. Rozetler kodla çizilir (`BadgeMedal`), PNG yok
 
 Stars (yıldız, karar: 13 Ekim 2026; sabah kuralı 15 Kasım 2026): one per finished story, and one morning star only on a day a story is finished (earlier passive mornings are kept, the score never drops). Spending (karar: 8 ve 11 Kasım 2026, Batuhan; `docs/VIZYON_PLANI.md` Faz 9): a calm collection, not a reward economy:
 

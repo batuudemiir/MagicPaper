@@ -99,7 +99,7 @@ enum MPBadgeCopy {
         MPAppLanguage.interfaceFormat("%@ tarihinde ulaştın.", locale: locale, dateText(date, locale: locale))
     }
 
-    private static func dateText(_ date: Date, locale: Locale) -> String {
+    static func dateText(_ date: Date, locale: Locale) -> String {
         if locale.language.languageCode?.identifier == "tr" { return formatter.string(from: date) }
         let localized = DateFormatter()
         localized.locale = locale
@@ -128,10 +128,6 @@ enum MPBadgeCopy {
         return "Yeni bir rozet buldun,"
     }
 
-    /// Sayfanın Ragi cümlesi: kazanılanı söyler, "az kaldı" demez (ilke 7).
-    static func greeting(earned: Int) -> String {
-        earned == 0
-            ? "Masal okudukça rozetlerin burada toplanır."
-            : "Her rozet bir masaldan geldi. Dokun, hangisi olduğunu anlatayım."
-    }
+    /// Henüz rozeti olmayan çocuğa Ragi'nin cümlesi: "az kaldı" demez (ilke 7).
+    static let emptyGreeting = "Masal okudukça rozetlerin burada toplanır."
 }

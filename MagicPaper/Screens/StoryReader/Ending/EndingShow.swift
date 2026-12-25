@@ -200,7 +200,8 @@ struct EndingShow<Panel: View>: View {
     private var sky: Color {
         switch player.scene {
         case .closing: night ? MP.C.introNight : cast.sky
-        case .badge(let badge): player.struck ? badge.tone.edge : cast.sky
+        case .badge(let badge): player.struck ? badge.family.tone.sky : cast.sky
+        case .placing(let badge, _, _): badge.family.tone.sky
         case .series: MP.C.World.bearSky
         case .fiftieth: player.struck ? MP.C.introStar : MP.C.World.hedgehogSky
         case .level: MP.C.introPurple
@@ -274,6 +275,7 @@ struct EndingBigPanel: View {
     let safe: EdgeInsets
     /// 1 başlık, 2 düğme.
     let step: Int
+    var button = "Devam"
     let onContinue: () -> Void
 
     var body: some View {
@@ -289,11 +291,10 @@ struct EndingBigPanel: View {
             }
             .opacity(step >= 1 ? 1 : 0)
         } action: {
-            MPButton(title: "Devam", size: .hero, fullWidth: true, action: onContinue)
+            MPButton(title: button, size: .hero, fullWidth: true, action: onContinue)
                 .opacity(step >= 2 ? 1 : 0)
                 .offset(y: step >= 2 ? 0 : MP.S.x5)
                 .disabled(step < 2)
-                .accessibilityHint("Masalın sonuna geçer")
         }
     }
 
@@ -356,8 +357,24 @@ enum EndingBigMoment {
         case .level:
             return beats(hit: MP.M.EndingStarBeat.hit, title: MP.M.EndingStarBeat.title, button: MP.M.EndingStarBeat.button)
                 + [.init(at: MP.M.EndingStarBeat.big) { MPSound.play(.twinkle) }]
-        default: return beats(hit: MP.M.EndingBadgeBeat.hit, title: MP.M.EndingBadgeBeat.title, button: MP.M.EndingBadgeBeat.button)
+        default:
+            return beats(hit: MP.M.EndingBadgeBeat.hit, title: MP.M.EndingBadgeBeat.title, button: MP.M.EndingBadgeBeat.button)
+                + [.init(at: MP.M.EndingBadgeBeat.sew) { MPSound.play(.twinkle) }]
         }
+    }
+
+    /// Rozetin yerine konması: `earned` bu rozet dahil kazanılanların hepsi.
+    static func placing(_ badge: MPBadge, earned: Set<String>) -> EndingScene {
+        let after = earned.union([badge.id])
+        return .placing(badge, before: badge.family.growth(earned: after.subtracting([badge.id])),
+                        after: badge.family.growth(earned: after))
+    }
+
+    @MainActor static var placingCues: [EndingPlayer.Cue] {
+        typealias Beat = MP.M.EndingPlacingBeat
+        return [.init(at: 0.1) { MPSound.play(.page) },
+                .init(at: Beat.hit, always: true) { MPHaptics.success(); MPSound.play(.earned) },
+                .init(at: Beat.title, step: 1), .init(at: Beat.button, step: 2)]
     }
 }
 
@@ -374,15 +391,27 @@ struct EndingBigMomentSample: View {
 
     var body: some View {
         EndingShow(player: player, cast: cast) { geometry, safe in
-            EndingBigPanel(title: moment.title(locale), detail: moment.detail(locale, childName: "Ela"), others: moment.others,
-                           geometry: geometry, safe: safe, step: player.step, onContinue: onDone)
+            if case .placing(let badge, _, _) = player.scene {
+                EndingBigPanel(title: badge.family.grownTitle, detail: nil, geometry: geometry, safe: safe, step: player.step, onContinue: next)
+            } else {
+                EndingBigPanel(title: moment.title(locale), detail: moment.detail(locale, childName: "Ela"), others: moment.others,
+                               geometry: geometry, safe: safe, step: player.step, button: badge?.family.putTitle ?? "Devam", onContinue: next)
+            }
         }
         .contentShape(Rectangle())
-        .onTapGesture { if player.settled { onDone() } else { player.skip() } }
+        .onTapGesture { if player.settled { next() } else { player.skip() } }
         .task {
             guard let scene = moment.scene else { return }
             player.play(scene, rolls: true, animated: !reduceMotion, cues: moment.cues)
         }
+    }
+
+    private var badge: MPBadge? { if case .badge(let badge) = player.scene { badge } else { nil } }
+
+    private func next() {
+        guard let badge else { return onDone() }
+        player.play(EndingBigMoment.placing(badge, earned: ["firstStory", "threeStories", "fiveStories"]), rolls: true,
+                    animated: !reduceMotion, cues: EndingBigMoment.placingCues)
     }
 }
 #endif

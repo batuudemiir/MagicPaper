@@ -1,5 +1,7 @@
 # Rozet planı: 8 rozetten 69 rozete, yıldız puanı ve Yıldız katı
 
+> 25 Aralık 2026: 89 rozet ve yeni görünüm için 9. bölüm geçerlidir; 3'teki sayıların, 4'ün ve aile adlarının yerini alır.
+
 **Tarih:** 15 Kasım 2026 · **Durum:** bütün kararlar verildi (R0 ve 8-13, Batuhan, 15 Kasım 2026); R1-R6 bitti; sıradaki iş arma çizimleri (illüstratör)
 **İstek (Batuhan, 15 Kasım):** "Bir çok rozet olsun. Duolingo tarzında rozetlerle kullanıcı sürekli desteklensin."
 **Bağlı kurallar:** `CLAUDE.md` ilke 7 (sakin kilometre taşları, karar 3 ve 13 Ekim), `docs/VIZYON_PLANI.md` (yıldız, çıkartma, masal sonu düzeni).
@@ -298,3 +300,34 @@ Ritim (bugünkü kural, haftada 4 masal ≈ haftada 11 yıldız): ilk hafta Kıv
 - **Göç hatası** rozetleri silerse güven kaybolur: R1'in ilk testi eski 8 rozetli JSON'un okunması.
 - **Kutlama yorgunluğu:** geriye dönük rozetler sessiz, aynı anda en çok bir büyük kutlama.
 - **Senkron:** eski sürüm cihaz yeni alanları silmemeli; birleşme yalnızca büyür, eski istemci bilinmeyen alanı yazmadığı için uzak defter `merge` ile korunur (R5'te kural testiyle doğrulanır).
+
+## 9. Tepe dünyası: 89 rozet, 15 yer (karar: 25 Aralık 2026, Batuhan)
+
+**İstek:** "Rozetlerim sayfasını ve rozetleri, son yaptığımız animasyon seti tarzında yeniden oluştur, rozetleri yeniden düşün ve genişlet, geliştir." Oynanan örnek görüldü, "Hepsi olsun, kodla" dendi. Eski 69 rozetin kimlikleri, eşikleri ve kuralları aynı; kazanılmış rozet kaybolmaz.
+
+### Yerler
+Her aile beş tepeden birinde bir yerdir ve rozet kazandıkça büyür. Kaydırınca gündüzden geceye inilir.
+
+| Tepe | Yerler (eski aile adı) |
+|---|---|
+| Okuma | Masal kulesi (Masal yolu) · Okuma ağacı (Okuma günleri) · Kelime bahçesi (Kelime avcısı) |
+| Macera | Gezgin balonu (Gezgin) · Macera kampı (Yol açan) · Seri treni (Seri) |
+| Arkadaş | Dostlar ipi (Dostlar) · Patikadaşlar ➕ · Aile evi (Ailemle) |
+| Merak | Merak feneri (Meraklı) · Masal sahnesi ➕ · Yol tabelası (Keşif) |
+| Gece | Ay arkadaşı · Gizli ağaç (Gizli) · Özel günler ➕ |
+
+### Yirmi yeni rozet
+- **Patikadaşlar (6):** Kestane, Tarçın, Yıldız, Böğürtlen ve Simit'le birer masal; beşiyle de okuyunca Bütün Patikadaşlar.
+- **Masal sahnesi (6):** Nasreddin Hoca, Karagöz, fabl, Grimm, Andersen; beşi de görülünce Bütün sahneler. Sahne, klasiğin kökeninden ve kaynak satırından okunur (`MPTaleStage`).
+- **Gizli ağaç (3):** Dört mevsim (dört ayrı mevsimde okuma günü; kaçmaz, sonraki yıl da olur), Haftanın yedi günü (aynı hafta gerekmez), Kaldığımız yerden (en az 30 gün aradan sonra bir masal: ara vermek suç değil, dönmek güzel).
+- **Yol tabelası (1):** 25 klasik.
+- **Özel günler (4):** doğum günü, okulun ilk günü, yeni kardeş, ilk düşen diş masalı. Kazanılana kadar hiç görünmez: çocuk olmayan kardeşini eksik saymasın. 3. bölümde doğum günü rozeti dışarıda bırakılmıştı, çünkü profilde doğum günü istemek gerekirdi; bu rozet yalnızca ailenin yazdırdığı masaldan gelir, tarih sorulmaz.
+
+### Görünüm
+- **Rozet:** dikilmiş kumaş madalyon, kodla çizilir (`BadgeMedal`, `BadgeObjects`, `BadgeIcons`). Her yerin kesimi başka: rozet renksiz de ayrılır. Kilitlinin yalnız dikişi ve soluk resmi görünür. Çizim beklenmiyor; 4.1'deki PNG yolu kalktı.
+- **Yer:** tepe parmakla döner, rozetler sırayla öne gelir, yer o günkü hâline döner. Kilitli rozet nasıl açıldığını söyler, kaç tane kaldığını söylemez.
+- **Rozet kartı:** arkasında kazanıldığı gün ve onu kazandıran masalın adı (`MPBadgeLedger.earnedWith`; eski rozetlerde o gün tek masal bittiyse o).
+- **Yıldız katları:** takımyıldız; gelecek katın eşiği yazmaz.
+- **Masal sonu:** yıldız rozeti diker, "Kuleye koy" gibi tek düğme rozeti yerine uçurur, yer büyür. Seri, ellinci masal ve yıldız katı anları aynı. Uyku vaktinde sessiz satır aynı.
+- Yer, kart ve katlar Rozetlerim'in içinde dokunulan yerden açılır; alttan liste kalktı.
+- Güncellemeden önce okunanlardan gelen yeni rozetler sessizce verilir (5. bölüm).
