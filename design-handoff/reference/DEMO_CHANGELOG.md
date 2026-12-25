@@ -1,3 +1,11 @@
+### 2026-12-25 · claude/project-thread-rtdwft · Hesap silme takılması
+
+- Neden: Firebase Storage projede hiç açılmamış (kova 404). Hesap silme önce ses klasörünü listelediği için orada duruyor, ekran da her hataya "internet bağlantını kontrol et" diyordu.
+- Storage yoksa silinecek ses yok sayılır ve silme sürer. Sunucu kurallarının tanımadığı aile koleksiyonları (üyeler, davetler, paylaşımlar, ayarlar, ses rızaları) boş sayılır; masal ve profil koleksiyonlarında gerçek ret silmeyi yine durdurur.
+- İnternet mesajı yalnızca bağlantı sorununda çıkar; öbür hatalarda yeni metin (TR, EN). Hatanın alanı ve kodu log'a yazılır.
+- Değişmedi: `firestore.rules`, `storage.rules`, silme sırası.
+- Test: Mac'te derlendi; `AccountServiceTests` 19/19, `FamilyMembershipTests` 18/18. Gerçek bir hesabı silmek denenmedi.
+
 ### 2026-12-25 · claude/project-thread-d7viyx · Konular derinleşti
 
 - Aynı konuyu üst üste seçen çocuk çok daha az tanıdık cümle okuyor: 44 yaş ve konu hücresinin hepsi hedefin altında (ölçüm: `docs/HAVUZ_RAPORU.md`).
