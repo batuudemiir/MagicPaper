@@ -76,13 +76,16 @@ struct StoryEndingLeaf: View {
 
     var body: some View {
         ZStack {
-            EndingShow(player: player, cast: cast, page: lastPage, theme: theme, readerSafeTop: readerSafeTop,
-                       night: isNight, top: isNight && hasNightExtras ? 0.46 : EndingGeometry.usualTop, move: heroMove,
-                       cover: game == .blanket ? cover : nil) { geometry, safe in
-                panel(geometry, safe)
+            // Oyun bütünüyle örtünce kurulu kalmaz: `accessibilityHidden` ve `opacity` düğmelerini
+            // VoiceOver'dan çıkarmaya yetmedi. Durumu `player`da; dönünce son karesiyle gelir.
+            if !gameCovers {
+                EndingShow(player: player, cast: cast, page: lastPage, theme: theme, readerSafeTop: readerSafeTop,
+                           night: isNight, top: isNight && hasNightExtras ? 0.46 : EndingGeometry.usualTop, move: heroMove,
+                           cover: game == .blanket ? cover : nil) { geometry, safe in
+                    panel(geometry, safe)
+                }
+                .transition(.identity)
             }
-            // Örtülünce çizilmez, VoiceOver'dan da çıkar; `accessibilityHidden` paneldeki düğmelere yetmiyordu.
-            .opacity(gameCovers ? 0 : 1)
             gameLayer
             if fadingToNight {
                 MP.C.introNight.ignoresSafeArea()
@@ -96,6 +99,11 @@ struct StoryEndingLeaf: View {
         .accessibilityElement(children: .contain)
         .accessibilityLabel("Masal bitti")
         .task(id: isCurrent) { await begin() }
+        .task(id: playing) {
+            guard playing else { return }
+            try? await Task.sleep(for: .seconds(MP.M.StoryGameBeat.cover))
+            if !Task.isCancelled, playing { gameCovers = true }
+        }
         .onChange(of: gameClosings) { _, _ in leaveGame() }
         .onChange(of: isCurrent) { _, current in if !current { leaveGame() } }
         .onDisappear { player.stop(); closed = true }
@@ -133,7 +141,7 @@ struct StoryEndingLeaf: View {
         guard !playing, !leaving, isCurrent else { return }
         onGame(.started)
         MPSound.play(.page)
-        withAnimation(moves ? MP.M.Hill.roll : MP.M.slow) { playing = true } completion: { gameCovers = playing }
+        withAnimation(moves ? MP.M.Hill.roll : MP.M.slow) { playing = true }
     }
 
     private func leaveGame() {

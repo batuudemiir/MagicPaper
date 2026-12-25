@@ -116,6 +116,8 @@ extension MP.M {
 
     /// Masal oyunları (sn).
     enum StoryGameBeat {
+        /// Oyun tepeyle dönüp yerine oturur, altındaki son kaldırılır.
+        static let cover: Double = 1.6
         /// İşaret tamamlanınca okun gösterdiği yere dönmeden önce.
         static let look: Double = 1.4
         /// Tepe döndükten sonra bitiş.
