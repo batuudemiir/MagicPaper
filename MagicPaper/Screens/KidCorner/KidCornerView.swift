@@ -292,7 +292,7 @@ struct KidCornerView: View {
     private var shownBadges: [MPBadge] {
         let recent = earnedDates.sorted { ($0.value, $1.key) > ($1.value, $0.key) }
             .compactMap { MPBadgeCatalog.badge($0.key) }
-        let locked = MPBadgeFamily.allCases.filter { $0 != .secret }.compactMap { family in
+        let locked = MPBadgeFamily.allCases.filter { $0 != .secret && $0 != .special }.compactMap { family in
             MPBadgeCatalog.badges(in: family).first { earnedDates[$0.id] == nil }
         }
         return Array((recent + locked).prefix(6))
@@ -326,7 +326,7 @@ struct KidCornerView: View {
                     .mpArrival(3, .stamp, once: "badge.\(badge.id)", active: unlocked && badge.id == freshBadgeID)
                     .id(unlocked)
                     .padding(MPSpacing.xs)
-                    .background(unlocked ? badge.tone.soft : MPColor.lockedFill, in: Circle())
+                    .background(unlocked ? Color.clear : MPColor.lockedFill, in: Circle())
                     .overlay(alignment: .bottomTrailing) {
                         if !unlocked {
                             MPIcon("lock.fill", size: MP.G.xs, weight: .bold)
@@ -348,7 +348,7 @@ struct KidCornerView: View {
         .buttonStyle(MPPressStyle())
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(badge.displayTitle(unlocked: unlocked))
-        .accessibilityValue(MPBadgeTile.spokenState(badge, unlocked: unlocked))
+        .accessibilityValue(MPBadgeArt.spokenState(badge, unlocked: unlocked))
         .accessibilityHint("Rozetlerim sayfasını açar")
         .accessibilityAddTraits(.isButton)
     }

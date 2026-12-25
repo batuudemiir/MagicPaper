@@ -1,3 +1,8 @@
+### 2026-12-25 · claude/project-thread-7udieu · Rozetlerim tepe dünyasında, 89 rozet
+- Rozetlerim beş tepe: on beş yer rozet kazandıkça büyür; kaydırınca gündüzden geceye. Yer, rozet kartı ve Yıldız katları sayfanın içinde açılır, alttan liste kalktı.
+- Yirmi yeni rozet: Patikadaşlar, Masal sahnesi, Özel günler, üç gizli, 25 klasik. Eski kimlikler aynı.
+- Rozetler kodla çizilen dikilmiş madalyon; masal sonunda yıldız diker, rozet yerine uçar.
+
 ### 2026-12-25 · claude/project-thread-vh9akz · Kitaplık renklerim tepe dünyasında, saat çubuğunun beyazı kalktı
 
 - Kaydırınca üstte çıkan düz beyaz şerit bütün sayfalarda kalktı: içerik saatin arkasında bulanıklaşır, manzara ve gök olduğu gibi geçer. Menü sayfalarında şerit saatin altına kayıp beyaz dikdörtgen gibi duruyordu.

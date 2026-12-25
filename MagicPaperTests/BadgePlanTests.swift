@@ -2,7 +2,7 @@ import XCTest
 import StoryEngine
 @testable import MagicPaper
 
-/// Rozet planı R1 (15 Kasım 2026, `docs/ROZET_PLANI.md`): 69 rozetlik katalog,
+/// Rozet planı R1 (15 Kasım 2026, `docs/ROZET_PLANI.md`; 25 Aralık'tan beri 89 rozet): katalog,
 /// defterin yeni alanları, eski defterin göçü ve sessiz geriye dönük kazanım.
 @MainActor
 final class BadgePlanTests: XCTestCase {
@@ -19,10 +19,33 @@ final class BadgePlanTests: XCTestCase {
 
     // MARK: - Katalog
 
-    func testTheCatalogHasSixtyNineUniqueBadges() {
-        XCTAssertEqual(MPBadgeCatalog.all.count, 69)
-        XCTAssertEqual(Set(MPBadgeCatalog.all.map(\.id)).count, 69)
-        XCTAssertEqual(MPBadgeCatalog.all.filter(\.isSecret).count, 4)
+    func testTheCatalogHasEightyNineUniqueBadges() {
+        XCTAssertEqual(MPBadgeCatalog.all.count, 89)
+        XCTAssertEqual(Set(MPBadgeCatalog.all.map(\.id)).count, 89)
+        XCTAssertEqual(MPBadgeCatalog.all.filter(\.isSecret).count, 7)
+    }
+
+    /// Her aile beş tepeden yalnızca birinde, üçer üçer durur.
+    func testEveryFamilyStandsOnOneHill() {
+        let places = BadgeHill.allCases.flatMap(\.places)
+        XCTAssertEqual(places.count, MPBadgeFamily.allCases.count)
+        XCTAssertEqual(Set(places), Set(MPBadgeFamily.allCases))
+        XCTAssertTrue(BadgeHill.allCases.allSatisfy { $0.places.count == 3 })
+    }
+
+    /// Kademesiz ailelerin her rozetinin kendi resmi var; yalnızca büyüyen aile ve seri katları yeri gösterir.
+    func testSingleBadgesHaveTheirOwnPicture() {
+        let drawnAsPlace: Set = ["bigFamily", "hugeFamily", "threeSeries", "fiveSeries"]
+        for badge in MPBadgeCatalog.all where !badge.family.isTiered {
+            XCTAssertEqual(BadgeIcon(badgeID: badge.id) == nil, drawnAsPlace.contains(badge.id), badge.id)
+        }
+    }
+
+    /// Çocuk düşmemiş dişini ya da olmayan kardeşini eksik saymasın.
+    func testSpecialDaysStayUnseenUntilEarned() {
+        XCTAssertEqual(MPBadgeFamily.special.shown(earned: []), [])
+        XCTAssertEqual(MPBadgeFamily.special.shown(earned: ["specialNewSibling"]).map(\.id), ["specialNewSibling"])
+        XCTAssertEqual(MPBadgeFamily.secret.shown(earned: []).count, 7)
     }
 
     func testTheEightFaz17BadgesKeepTheirIDs() {
@@ -119,6 +142,92 @@ final class BadgePlanTests: XCTestCase {
         XCTAssertTrue(ledger.earnedIDs.isSuperset(of: ["places3", "friends3", "familyInStory", "firstWord"]))
         XCTAssertFalse(ledger.earnedIDs.contains("bigFamily"), "aynı aile üyesi bir kez sayılır")
         XCTAssertTrue(ledger.recordWordCardOpened().contains { $0.id == "wordCard" })
+    }
+
+    // MARK: - Tepe dünyasının rozetleri (25 Aralık 2026)
+
+    func testFriendsAndStagesAreCountedOnce() {
+        var ledger = MPBadgeLedger()
+        for (i, friend) in WorldFriend.allCases.enumerated() {
+            XCTAssertFalse(ledger.earnedIDs.contains("allPals"))
+            var facts = MPFinishFacts(storyID: "f\(i)", mode: nil)
+            facts.companionIDs = [friend.companionID]
+            ledger.recordFinished(facts, at: at(11, 2), calendar: calendar)
+        }
+        XCTAssertTrue(ledger.earnedIDs.isSuperset(of: ["palTarcin", "palYildiz", "palBogurtlen", "palKestane", "palSimit", "allPals"]))
+        for (i, stage) in MPTaleStage.allCases.enumerated() {
+            XCTAssertFalse(ledger.earnedIDs.contains("allStages"))
+            var facts = MPFinishFacts(storyID: "t\(i)", mode: nil)
+            facts.stageID = stage.rawValue
+            ledger.recordFinished(facts, at: at(11, 3), calendar: calendar)
+        }
+        XCTAssertTrue(ledger.earnedIDs.isSuperset(of: ["stageHoca", "stageKaragoz", "stageFable", "stageGrimm", "stageAndersen", "allStages"]))
+    }
+
+    /// Masallar'da beş sahnenin de oynayacak masalı var (Hoca ve Karagöz seri bölümü).
+    func testEveryStageHasATaleInTheCatalog() {
+        let stages = Set(ClassicsCatalog.bundled.tales.compactMap { MPTaleStage(origin: $0.origin, byline: $0.byline) })
+        XCTAssertEqual(stages, Set(MPTaleStage.allCases))
+    }
+
+    func testSeasonsAndWeekdaysComeFromReadingDays() {
+        var seasons = MPBadgeLedger()
+        for (month, year) in [(1, 2027), (4, 2027), (7, 2027)] {
+            seasons.recordFinished(storyID: "m\(month)", mode: nil, at: at(month, 5, year: year), calendar: calendar)
+        }
+        XCTAssertFalse(seasons.earnedIDs.contains("fourSeasons"))
+        seasons.recordFinished(storyID: "m10", mode: nil, at: at(10, 5, year: 2027), calendar: calendar)
+        XCTAssertTrue(seasons.earnedIDs.contains("fourSeasons"))
+
+        // Yedi gün ayrı haftalardan da gelebilir.
+        var week = MPBadgeLedger()
+        for i in 0..<7 {
+            XCTAssertEqual(week.value(of: .allWeekdays, calendar: calendar), i)
+            week.recordFinished(storyID: "d\(i)", mode: nil, at: at(11, 1 + i * 4), calendar: calendar)
+        }
+        XCTAssertTrue(week.earnedIDs.contains("allWeekdays"))
+    }
+
+    func testComingBackAfterALongBreakIsWelcomed() {
+        var ledger = MPBadgeLedger()
+        ledger.recordFinished(storyID: "a", mode: nil, at: at(10, 1), calendar: calendar)
+        ledger.recordFinished(storyID: "b", mode: nil, at: at(10, 30), calendar: calendar)
+        XCTAssertFalse(ledger.earnedIDs.contains("comeback"))
+        ledger.recordFinished(storyID: "c", mode: nil, at: at(11, 29), calendar: calendar)
+        XCTAssertTrue(ledger.earnedIDs.contains("comeback"))
+    }
+
+    func testASpecialDayStoryLeavesItsBadge() {
+        var ledger = MPBadgeLedger()
+        var facts = MPFinishFacts(storyID: "a", mode: nil)
+        facts.occasionID = SpecialDayKind.firstLostTooth.occasionID
+        ledger.recordFinished(facts, at: at(11, 2), calendar: calendar)
+        XCTAssertTrue(ledger.earnedIDs.contains("specialFirstLostTooth"))
+        XCTAssertFalse(ledger.earnedIDs.contains("specialBirthday"))
+    }
+
+    /// Rozetin arkasındaki masal: kaydı varsa o, yoksa o gün biten tek masal, belirsizse boş.
+    func testABadgeRemembersItsStory() {
+        var ledger = MPBadgeLedger()
+        ledger.recordFinished(storyID: "a", mode: .bedtime, at: at(11, 2), calendar: calendar)
+        ledger.recordFinished(storyID: "b", mode: .adventure, at: at(11, 2), calendar: calendar)
+        XCTAssertEqual(ledger.storyID(for: "firstBedtime", calendar: calendar), "a")
+        XCTAssertEqual(ledger.storyID(for: "firstAdventure", calendar: calendar), "b")
+        XCTAssertNil(ledger.storyID(for: "firstLearning", calendar: calendar))
+        ledger.earnedWith = [:]
+        XCTAssertNil(ledger.storyID(for: "firstBedtime", calendar: calendar), "o gün iki masal bitti")
+        ledger.recordFinished(storyID: "c", mode: .learning, at: at(11, 3), calendar: calendar)
+        ledger.earnedWith = [:]
+        XCTAssertEqual(ledger.storyID(for: "firstLearning", calendar: calendar), "c")
+    }
+
+    func testMergingKeepsTheStoryOfTheEarlierBadge() {
+        var a = MPBadgeLedger(); a.earned = ["firstStory": at(11, 5)]; a.earnedWith = ["firstStory": "geç"]; a.stages = ["hoca"]
+        var b = MPBadgeLedger(); b.earned = ["firstStory": at(11, 3)]; b.earnedWith = ["firstStory": "erken"]; b.stages = ["grimm"]
+        for merged in [a.merged(with: b), b.merged(with: a)] {
+            XCTAssertEqual(merged.earnedWith["firstStory"], "erken")
+            XCTAssertEqual(merged.stages, ["hoca", "grimm"])
+        }
     }
 
     // MARK: - Göç ve birleşme

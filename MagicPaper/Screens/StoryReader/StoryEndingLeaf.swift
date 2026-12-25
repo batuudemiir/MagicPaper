@@ -81,11 +81,14 @@ struct StoryEndingLeaf: View {
     private func panel(_ geometry: EndingGeometry, _ safe: EdgeInsets) -> some View {
         switch player.scene {
         case .closing: if isNight { EmptyView() } else { closingPanel(geometry, safe) }
+        case .placing(let badge, _, _):
+            EndingBigPanel(title: badge.family.grownTitle, detail: nil, geometry: geometry, safe: safe, step: player.step, onContinue: earn)
         case .badge, .series, .fiftieth, .level:
             if let moment {
                 EndingBigPanel(title: moment.title(interfaceLocale),
                                detail: moment.detail(interfaceLocale, childName: story.childName),
-                               others: moment.others, geometry: geometry, safe: safe, step: player.step, onContinue: earn)
+                               others: moment.others, geometry: geometry, safe: safe, step: player.step,
+                               button: sewn?.family.putTitle ?? "Devam", onContinue: { if let sewn { put(sewn) } else { earn() } })
             }
         case .earned, .home: earnedPanel(geometry, safe)
         case .night: nightPanel(geometry, safe)
@@ -140,6 +143,19 @@ struct StoryEndingLeaf: View {
         player.play(scene, rolls: true, animated: moves, cues: moment.cues)
     }
 
+    /// Az önce dikilen rozet; öbür büyük anlarda nil.
+    private var sewn: MPBadge? {
+        if case .badge(let badge) = player.scene { return badge }
+        return nil
+    }
+
+    /// Rozet kendi yerine uçar; aynı büyük anın ikinci yarısı.
+    private func put(_ badge: MPBadge) {
+        let stored = story.childProfileID.flatMap { MPBadgeStore().storedLedger(for: $0) }
+        player.play(EndingBigMoment.placing(badge, earned: stored?.earnedIDs ?? []), rolls: true, animated: moves,
+                    cues: EndingBigMoment.placingCues)
+    }
+
     private func earn() {
         if case .earned = player.scene { return }
         tiles = earned
@@ -173,7 +189,9 @@ struct StoryEndingLeaf: View {
     private func tapped() {
         guard began, !leaving else { return }
         switch player.scene {
-        case .badge, .series, .fiftieth, .level:
+        case .badge(let badge):
+            if player.settled { put(badge) } else { player.skip() }
+        case .placing, .series, .fiftieth, .level:
             if player.settled { earn() } else { player.skip() }
         case .earned:
             if player.settled { heroMove += 1 } else { player.skip() }

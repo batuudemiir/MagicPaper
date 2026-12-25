@@ -75,6 +75,7 @@ struct RagiStudioView: View {
         StoryEndingLeaf(story: Story(title: "Ay'ın Bahçesi", childName: "İrem", theme: .fantasy, language: .turkish),
                         theme: .cream, accent: MPColor.actionPrimary, isCurrent: true, onClose: {})
             .environmentObject(app)
+            .onAppear { MPBadgeNews.shared.fresh = MPDebugLaunch.badgeEnding.map { [$0] } ?? [] }
     }
 
     private var stage: some View {
