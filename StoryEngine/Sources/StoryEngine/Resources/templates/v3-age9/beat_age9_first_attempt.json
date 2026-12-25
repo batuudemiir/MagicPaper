@@ -101,6 +101,87 @@
       ],
       "lengthClass": "solo",
       "move": "age9_a9_fa_07"
+    },
+    {
+      "id": "a9_fa_d01",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} kollarını sıvadı ve ilk düşündüğü yolu denedi. Bir süre iyi gitti. O kadar iyi gitti ki {{companion.name}} sevinmeye hazırlandı. Tam o sırada her şey başladığı yere döndü. İkisi bir süre öylece baktı. {{companion.name}} sevincini sonraya sakladı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_fa_d01"
+    },
+    {
+      "id": "a9_fa_d02",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "\"Bir, iki, üç,\" dedi {{child.name}} ve başladı. Dörtte her şey yolundaydı. Beşte bir ses geldi, altıda {{child.name}} durdu. Olmamıştı. \"Beşe kadar iyiydi,\" dedi {{companion.name}}. {{child.name}} bunu aklında tuttu, çünkü beşe kadar iyi olan bir şey vardı ellerinde.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_fa_d02"
+    },
+    {
+      "id": "a9_fa_d03",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} acele etmedi, sırasıyla yaptı ve sonunda bir adım geri çekilip sonuca baktı. Bir yanı istediği gibiydi, öbür yanı hiç değildi. Başını yana eğince de düzelmedi. {{companion.name}} başını öbür yana eğdi. Oradan da aynı görünüyordu.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_fa_d03"
+    },
+    {
+      "id": "a9_fa_d04",
+      "text": "İlk denemede {{child.name}} her şeyi tek başına yapmaya çalıştı. Bir elinde bir şey, öbür elinde başka bir şey vardı ve üçüncü bir ele ihtiyacı oldu. Üçüncü el olmadığı için hepsi birden kaydı. {{child.name}} yere oturdu ve ellerine baktı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_fa_d04"
+    },
+    {
+      "id": "a9_fa_d05",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}}'in ilk denemesi kısa sürdü. Başladı, ilerledi ve olmadı, hepsi bir dakikada. \"Ne oldu?\" diye sordu {{companion.name}}. \"Bilmiyorum, çok çabuk oldu,\" dedi {{child.name}}. Bir daha yaptı, bu kez ağır ağır, nerede bozulduğunu görmek için. Yine olmadı ama bu kez görmüştü.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_fa_d05"
     }
   ]
 }

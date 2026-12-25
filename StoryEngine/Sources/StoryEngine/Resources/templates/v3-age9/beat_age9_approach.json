@@ -108,6 +108,141 @@
       "requiredSlots": ["child.name"],
       "lengthClass": "paired",
       "move": "a9_app_05"
+    },
+    {
+      "id": "a9_ap_d01",
+      "visual": [
+        {
+          "subject": "discovery",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} cebinden bir düğme çıkarıp yere bıraktı, geri dönerken yolu şaşırmasın diye. Beş adım sonra dönüp baktı, düğme yerindeydi. On adım sonra düğmeyi göremedi ama {{discovery.name}} artık çok daha belirgindi. {{child.name}} düğmeyi unuttu ve son adımları eğilerek attı.",
+      "requiredSlots": [
+        "child.name",
+        "discovery.name"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_ap_d01"
+    },
+    {
+      "id": "a9_ap_d02",
+      "text": "\"Önce soldan,\" dedi {{child.name}} ve soldan yaklaştı. Yarı yolda durdu, geri döndü, bu kez sağdan yürüdü. Soldan bakınca kısa görünen şey sağdan uzun görünüyordu. {{child.name}} ikisinin tam ortasında bir yer seçti ve oraya çömeldi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_ap_d02"
+    },
+    {
+      "id": "a9_ap_d03",
+      "visual": [
+        {
+          "subject": "discovery",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} yürürken ayakkabısının gıcırdadığını duydu. Durunca gıcırtı da durdu. Ayakkabılarını çıkardı, eline aldı ve çoraplarıyla ilerledi. Bu kez hiç ses çıkmadı. {{discovery.name}} önünde duruyordu, çorabının ucunda da küçük bir delik vardı.",
+      "requiredSlots": [
+        "child.name",
+        "discovery.name"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_ap_d03"
+    },
+    {
+      "id": "a9_ap_d04",
+      "text": "Aralarında on iki adım vardı. {{child.name}} dört adım atıp durdu, gözlerini kapattı ve gördüğünü aklında çizdi. Gözünü açınca çizdiği resmi düzeltmesi gerekti. Dört adım sonra bir daha düzeltti. Son dört adımda ise resmi baştan çizdi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_ap_d04"
+    },
+    {
+      "id": "a9_ap_d05",
+      "text": "{{child.name}} kollarını arkasında kavuşturdu, çünkü elleri ondan önce varmak istiyordu. Ağır ağır yürüdü. Yaklaştıkça önce rengini seçti, sonra kenarlarını, en son üstündeki ince tozu. Tozun üstünde kimsenin parmak izi yoktu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_ap_d05"
+    },
+    {
+      "id": "a9_ap2_d01",
+      "text": "{{child.name}} üç adım attı, bir adım geri çekildi. Geriden bakınca bütünü, yakından bakınca kenarını görüyordu. İkisini de aklında tuttu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a9_ap2_d01"
+    },
+    {
+      "id": "a9_ap2_d02",
+      "visual": [
+        {
+          "subject": "discovery",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "Yarı yolda ayakkabısının bağı çözüldü. {{child.name}} bağlamak için eğildi ve {{discovery.name}} aşağıdan bambaşka göründü. Bir süre öyle, eğilmiş hâlde baktı.",
+      "requiredSlots": [
+        "child.name",
+        "discovery.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a9_ap2_d02"
+    },
+    {
+      "id": "a9_ap2_d03",
+      "text": "{{child.name}} elini gözlerinin üstüne siper etti ve yürüdü. Son birkaç adımı yan yan attı, çünkü gölgesi tam baktığı yere düşüyordu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a9_ap2_d03"
+    },
+    {
+      "id": "a9_ap2_d04",
+      "text": "Önce sesleri dinledi {{child.name}}, sonra yürüdü. Yaklaştıkça kendi ayak sesini duydu, durunca hiçbir şey duymadı. Son iki adımı parmak ucunda attı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a9_ap2_d04"
+    },
+    {
+      "id": "a9_ap2_d05",
+      "text": "{{child.name}} cebindeki kalemi çıkardı ve uzaktan ölçtü: kalemin yarısı kadardı. Yanına varınca kalemi yere koydu. Kalem bu kez küçücük kaldı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a9_ap2_d05"
+    },
+    {
+      "id": "a9_ap2_d06",
+      "text": "{{child.name}} düz bir çizgi üstünde yürümeye çalıştı ama gözü hep ilerideydi. Vardığında çizgiden epey uzaktaydı. Baktığı şey ise burnunun dibindeydi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a9_ap2_d06"
+    },
+    {
+      "id": "a9_ap2_d07",
+      "text": "Ağır ağır yaklaştı {{child.name}}. Bir şeyi ürkütmekten değil, bir şeyi atlamaktan çekiniyordu. Sonunda çömeldi, saçını kulağının arkasına attı ve baktı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a9_ap2_d07"
     }
   ]
 }

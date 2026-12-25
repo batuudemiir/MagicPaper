@@ -92,6 +92,105 @@
       ],
       "lengthClass": "solo",
       "move": "a9_fc_06"
+    },
+    {
+      "id": "a9_fc_d01",
+      "text": "{{child.name}} ikinci adımı atarken kollarını iki yana açtı. Üçüncüde kollarından birini indirdi, çünkü burnu kaşınmıştı. Burnunu kaşırken dördüncüyü de atmış olduğunu gördü. Öbür kolunu da indirdi ve düz yolda yürür gibi yürümeye başladı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "afterBeat": [
+        "small_step"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_fc_d01"
+    },
+    {
+      "id": "a9_fc_d02",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "\"Dizlerim titriyor,\" dedi {{child.name}}. {{companion.name}} dizlerine baktı. \"Ama yürüyorlar,\" dedi. {{child.name}} bunu düşündü. Doğruydu, dizleri hem titriyor hem yürüyordu. Bir adım daha attı, bir tane daha. Yolun yarısında titremenin ne zaman durduğunu hatırlayamadı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "afterBeat": [
+        "small_step"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_fc_d02"
+    },
+    {
+      "id": "a9_fc_d03",
+      "text": "{{child.name}} yürürken bir şarkının yalnızca ilk satırını söyledi, çünkü gerisini bilmiyordu. Aynı satırı dört kez söyledi. Beşincide bir şey uydurup ekledi. Uydurduğu satır bitince başını kaldırdı ve gelmek istediği yerin tam önünde olduğunu gördü.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "afterBeat": [
+        "small_step"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_fc_d03"
+    },
+    {
+      "id": "a9_fc_d04",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{companion.name}} elini ya da omzunu uzatmayı düşündü ama {{child.name}} başını salladı. \"Bu kısmı ben yapayım,\" dedi. Bir adım attı, durdu, soluklandı. Bir adım daha. Yavaştı ama durduğu her yer bir öncekinden ilerideydi.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "afterBeat": [
+        "small_step"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_fc_d04"
+    },
+    {
+      "id": "a9_fc_d05",
+      "text": "Ortalarda bir yerde {{child.name}} durdu. Geri dönmek de ilerlemek de aynı uzaklıktaydı. Arkasına baktı, önüne baktı, ayakkabısının ucuna baktı. Ayakkabısının ucu önü gösteriyordu. {{child.name}} ona uydu ve kalan yolu durmadan yürüdü.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "afterBeat": [
+        "small_step"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_fc_d05"
+    },
+    {
+      "id": "a9_fc_d06",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} sabah buraya geldiğinde bir adımın bile çok olduğunu düşünmüştü. Şimdi adımlarını sayıyordu: on dört, on beş, on altı. On yedide {{companion.name}} \"Sayıyı şaşırdın, on sekiz oldu,\" diye seslendi. {{child.name}} buna itiraz etmedi.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "afterBeat": [
+        "small_step"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_fc_d06"
     }
   ]
 }

@@ -10,7 +10,7 @@ final class BeatDepthTests: XCTestCase {
     /// Parti yazıldıkça "yaş beat uzunluk" buradan silinir. Boşaldığında kural
     /// bütün havuzda geçerlidir.
     private static let notYetWritten: Set<String> = []
-    private static let startedBands: Set<String> = ["3-4"]
+    private static let startedBands: Set<String> = ["3-4", "5-6", "7-8", "9-10"]
 
     private func plainLineCounts() throws -> [String: Int] {
         var counts: [String: Int] = [:]

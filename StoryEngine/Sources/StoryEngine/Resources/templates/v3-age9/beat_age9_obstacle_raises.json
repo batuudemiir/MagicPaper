@@ -128,6 +128,146 @@
       "requiredSlots": [],
       "lengthClass": "paired",
       "move": "tp_a9_ob_tp_01"
+    },
+    {
+      "id": "a9_ob_d01",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} iki adım attı ve durmak zorunda kaldı. Sabah düşündüğü her şey buraya kadar olan kısım içindi. Bundan sonrası için hiç plan yapmamıştı. {{companion.name}} \"Şimdi ne yapıyoruz?\" diye sordu. {{child.name}} cevap vermek yerine çantasını yere koydu.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_ob_d01"
+    },
+    {
+      "id": "a9_ob_d02",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "İş iki kişilik görünüyordu ama üç kişi gerektiriyordu. {{child.name}} saydı: bir kendisi, bir {{companion.name}}. Bir daha saydı, yine iki çıktı. \"Birimiz iki kişi olabilir mi?\" dedi. {{companion.name}} bunu ciddi ciddi düşündü. Şimdilik olamıyorlardı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_ob_d02"
+    },
+    {
+      "id": "a9_ob_d03",
+      "text": "Her şey hazırdı, tek bir şey hariç. O tek şey olmadan öbürlerinin hiçbiri işe yaramıyordu. {{child.name}} ceplerini boşalttı: bir düğme, yarım bir kalem, eski bir bilet. Hepsini yan yana dizdi. Aradıkları bunların arasında yoktu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_ob_d03"
+    },
+    {
+      "id": "a9_ob_d04",
+      "text": "\"Bu kısmı kolay sanmıştık,\" dedi {{child.name}}. İkisi de yaklaşıp baktı. Yakından bakınca kolay sandıkları kısım üç ayrı kısma ayrılıyordu ve üçü de birbirine bağlıydı. {{child.name}} birini oynatınca öbür ikisi de oynadı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_ob_d04"
+    },
+    {
+      "id": "a9_ob_d05",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} durdu, çünkü {{companion.name}} durmuştu. {{companion.name}} durmuştu, çünkü bundan ötesini o da bilmiyordu. Bir süre ikisi de öbürünün konuşmasını bekledi. Sonunda {{child.name}} güldü. \"İkimiz de aynı yerde kaldık,\" dedi. \"En azından yan yanayız.\"",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_ob_d05"
+    },
+    {
+      "id": "a9_ob2_d01",
+      "text": "Ama hesapta olmayan bir şey vardı. {{child.name}} onu görünce açtığı ağzını kapattı, kaldırdığı ayağını yere geri koydu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a9_ob2_d01"
+    },
+    {
+      "id": "a9_ob2_d02",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "\"Bir sorunumuz var,\" dedi {{companion.name}}. {{child.name}} sorunun hangisi olduğunu sordu, çünkü saydığı kadarıyla en az üç tane vardı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a9_ob2_d02"
+    },
+    {
+      "id": "a9_ob2_d03",
+      "text": "Üstelik ellerindeki bilgi yarımdı. Yarısını biliyorlardı, öbür yarısı için kime ya da nereye bakacaklarını bilmiyorlardı.",
+      "requiredSlots": [],
+      "lengthClass": "paired",
+      "move": "a9_ob2_d03"
+    },
+    {
+      "id": "a9_ob2_d04",
+      "text": "Derken işin ucu kaçtı. Bir yanı düzeltince öbür yanı bozuluyordu. {{child.name}} iki elini birden kullandı, yine yetmedi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a9_ob2_d04"
+    },
+    {
+      "id": "a9_ob2_d05",
+      "text": "Ama en baştaki adım bile göründüğünden uzundu. {{child.name}} bunu, daha başlamadan iki kez durmak zorunda kalınca anladı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a9_ob2_d05"
+    },
+    {
+      "id": "a9_ob2_d06",
+      "text": "{{child.name}} listesine baktı. İlk satır \"başla\" diyordu. Nasıl başlanacağını yazmayı unutmuştu ve silgisi de evde kalmıştı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a9_ob2_d06"
+    },
+    {
+      "id": "a9_ob2_d07",
+      "text": "Tam o anda ikisinin de aklına aynı soru geldi. Birbirlerine baktılar. Soruyu bilmek güzeldi ama cevabı ikisinde de yoktu.",
+      "requiredSlots": [],
+      "lengthClass": "paired",
+      "move": "a9_ob2_d07"
     }
   ]
 }

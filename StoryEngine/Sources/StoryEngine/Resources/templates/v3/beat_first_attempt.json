@@ -138,6 +138,105 @@
       ],
       "lengthClass": "paired",
       "move": "surprised_but_not_done"
+    },
+    {
+      "id": "a5_fa_d01",
+      "text": "\"Bir, iki, üç!\" dedi {{child.name}} ve denedi. Dörtte iyi gidiyordu, beşte durdu. {{child.name}} ellerini beline koydu ve baktı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "solo",
+      "move": "a5_fa_d01"
+    },
+    {
+      "id": "a5_fa_d02",
+      "text": "{{child.name}} iki eliyle tuttu ama bir el daha gerekiyordu. Çenesini kullandı, dizini kullandı. Sonunda hepsi birden kaydı. {{child.name}} buna güldü.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "solo",
+      "move": "a5_fa_d02"
+    },
+    {
+      "id": "a5_fa2_d01",
+      "text": "{{child.name}} önce sağ eliyle denedi, sonra soluyla. İkisinde de olmadı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a5_fa2_d01"
+    },
+    {
+      "id": "a5_fa2_d02",
+      "text": "\"Oldu!\" dedi {{child.name}}. Elini çekince her şey eski yerine döndü.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a5_fa2_d02"
+    },
+    {
+      "id": "a5_fa2_d03",
+      "text": "{{child.name}} üçe kadar saydı ve denedi. Dörtte durmak zorunda kaldı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a5_fa2_d03"
+    },
+    {
+      "id": "a5_fa2_d04",
+      "text": "{{child.name}} yarısına kadar getirdi. Sonra orada kaldı, daha ileri gitmedi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a5_fa2_d04"
+    },
+    {
+      "id": "a5_fa2_d05",
+      "text": "{{child.name}}'in dilinin ucu dışarı çıkmıştı. Çok uğraştı ama yine olmadı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a5_fa2_d05"
+    },
+    {
+      "id": "a5_fa2_d06",
+      "text": "{{child.name}} parmak ucunda yükseldi, uzandı. Ama bir karış daha gerekiyordu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a5_fa2_d06"
+    },
+    {
+      "id": "a5_fa2_d07",
+      "text": "{{child.name}} itti, kıpırdamadı. Çekti, yine kıpırdamadı. Sonra ellerini dizlerine sildi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a5_fa2_d07"
+    },
+    {
+      "id": "a5_fa2_d08",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{companion.name}} \"Az kaldı!\" dedi. {{child.name}} bir daha uzandı ama yetişemedi.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a5_fa2_d08"
     }
   ]
 }

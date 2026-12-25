@@ -404,6 +404,105 @@
         "guide",
         "reassuring"
       ]
+    },
+    {
+      "id": "a9_mc_d01",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": [
+            "greeting"
+          ]
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} önce bir hapşırık duydu. Çok küçük bir hapşırıktı. \"Çok yaşa,\" dedi, kime söylediğini bilmeden. \"Sen de gör,\" dedi bir ses. Ses {{companion.name}} adında ufacık bir {{companion.type}}'den geliyordu ve sesinden belliydi, bugün pek iyi değildi.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name",
+        "companion.type"
+      ],
+      "castRoles": [
+        "needsCare"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_mc_d01"
+    },
+    {
+      "id": "a9_mc_d02",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": [
+            "greeting"
+          ]
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{companion.name}} adında küçük bir {{companion.type}} bir kenarda oturmuş, hiç kıpırdamadan önüne bakıyordu. {{child.name}} geçip gidecekti, iki adım attı, sonra geri döndü. \"Merhaba,\" dedi. {{companion.name}} başını kaldırdı. Geri dönen birini görmeyi beklemiyor gibiydi.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name",
+        "companion.type"
+      ],
+      "castRoles": [
+        "needsCare"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_mc_d02"
+    },
+    {
+      "id": "a9_mc_d03",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": [
+            "greeting"
+          ]
+        }
+      ],
+      "visualReview": "auto",
+      "text": "\"Burası dolu mu?\" diye sordu {{child.name}} ve boş yeri gösterdi. {{companion.name}} adındaki küçük {{companion.type}} başını iki yana salladı. {{child.name}} oturdu. Bir süre ikisi de önüne baktı. Sonra {{companion.name}} biraz yaklaştı ve öyle kaldı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name",
+        "companion.type"
+      ],
+      "castRoles": [
+        "needsCare"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_mc_d03"
+    },
+    {
+      "id": "a9_mc_d04",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": [
+            "greeting"
+          ]
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{companion.name}} o sırada işine ara vermiş, çayını soğutuyordu. {{child.name}} selam verdi ve bulduğunu gösterdi. {{companion.name}} bardağı bıraktı, ellerini önlüğüne sildi. \"Şuna bir bakalım,\" dedi ve yanındaki tabureyi {{child.name}}'e doğru çekti.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "natureRequire": [
+        "person"
+      ],
+      "castRoles": [
+        "guide",
+        "reassuring"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_mc_d04"
     }
   ]
 }

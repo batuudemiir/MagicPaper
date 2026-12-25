@@ -83,6 +83,87 @@
       ],
       "lengthClass": "solo",
       "move": "age9_a9_rt_07"
+    },
+    {
+      "id": "a9_rt_d01",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} iki kez gözlerini kırptı. Gördüğü değişmedi. Az önce büyük bir sır sandığı şey, gündelik ve ufacık bir şeydi. {{companion.name}} \"Hayal kırıklığı mı?\" diye sordu. {{child.name}} biraz düşündü. \"Hayır,\" dedi. \"Kimsenin aklına gelmezdi. Benim de gelmedi.\"",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_rt_d01"
+    },
+    {
+      "id": "a9_rt_d02",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "\"Yani bunca zaman,\" dedi {{child.name}} ve cümleyi bitiremedi, çünkü gülmeye başlamıştı. {{companion.name}} ona katıldı, neye güldüğünü bilmeden. {{child.name}} gözlerini silip gösterdi. Şimdi {{companion.name}} biliyordu. Bu kez ikisi birden, daha uzun güldü.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_rt_d02"
+    },
+    {
+      "id": "a9_rt_d03",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} yerinden kalktı, üç adım yana gitti ve oradan baktı. Her şey yerli yerine oturuyordu. İlk durduğu yere döndü, yine karıştı. Üç adım yana, yine düzeldi. {{companion.name}}'i kolundan çeker gibi yanına çağırdı. \"Buradan bak,\" dedi.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_rt_d03"
+    },
+    {
+      "id": "a9_rt_d04",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} açıklamasını bu kez tek nefeste söyledi ve sonunda takılmadı. Kısacıktı. {{companion.name}} \"Gerisi?\" dedi. \"Gerisi yok,\" dedi {{child.name}}. Sabahki açıklaması dört dakika sürmüştü ve yanlıştı. Bu, on kelimeydi ve her şeyi içine alıyordu.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_rt_d04"
+    },
+    {
+      "id": "a9_rt_d05",
+      "text": "Küçük bir ses geldi, {{child.name}} sesin geldiği yere eğildi ve gördü. Demek buymuş. Ne bir sır vardı ne de bir plan. Yalnızca kendi işine bakan, olağan bir şey vardı. {{child.name}} \"Özür dilerim, seni başka bir şey sanmıştım,\" dedi ona.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_rt_d05"
     }
   ]
 }

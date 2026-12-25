@@ -122,6 +122,141 @@
       ],
       "lengthClass": "paired",
       "move": "age7_a7_fa_12"
+    },
+    {
+      "id": "a7_fa_d01",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "\"Bir, iki, üç!\" dedi {{child.name}} ve başladı. Dörtte her şey yolundaydı. Beşte bir ses geldi, altıda durdu. \"Beşe kadar iyiydi,\" dedi {{companion.name}}.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_fa_d01"
+    },
+    {
+      "id": "a7_fa_d02",
+      "text": "{{child.name}} her şeyi tek başına yapmaya kalktı. İki eli de doluydu ve üçüncü bir el gerekiyordu. Üçüncü el olmayınca hepsi birden kaydı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_fa_d02"
+    },
+    {
+      "id": "a7_fa_d03",
+      "text": "{{child.name}} sırasıyla yaptı, sonra geri çekilip baktı. Bir yanı istediği gibiydi, öbür yanı değildi. Başını yana eğdi. Öyle de düzelmedi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_fa_d03"
+    },
+    {
+      "id": "a7_fa_d04",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}}'in ilk denemesi çok kısa sürdü. Başladı ve bitti. \"Ne oldu?\" diye sordu {{companion.name}}. \"Bilmiyorum, göremedim,\" dedi {{child.name}}. Bir daha, bu kez yavaşça denedi. Yine olmadı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_fa_d04"
+    },
+    {
+      "id": "a7_fa_d05",
+      "text": "{{child.name}} kollarını dirseğine kadar sıvadı ve işe girişti. Biraz sonra kolları yine düştü. Bir daha sıvadı. İş ise başladığı yerde duruyordu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_fa_d05"
+    },
+    {
+      "id": "a7_fa_d06",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "Önce {{child.name}}'in dediği gibi yaptılar, olmadı. Tersinden yaptılar, yine olmadı. {{companion.name}} yere oturdu, {{child.name}} yanına oturdu. İkisi birden aynı yere baktı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_fa_d06"
+    },
+    {
+      "id": "a7_fa2_d01",
+      "text": "{{child.name}} önce sağ eliyle denedi, sonra soluyla. İkisinde de olmadı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a7_fa2_d01"
+    },
+    {
+      "id": "a7_fa2_d02",
+      "text": "\"Oldu galiba,\" dedi {{child.name}}. Elini çekince hepsi eski hâline döndü.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a7_fa2_d02"
+    },
+    {
+      "id": "a7_fa2_d03",
+      "text": "{{child.name}} üçe kadar sayıp başladı. Dörde gelmeden durmak zorunda kaldı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a7_fa2_d03"
+    },
+    {
+      "id": "a7_fa2_d04",
+      "text": "{{child.name}} yarısına kadar geldi. Öbür yarısı için bir şey eksikti.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a7_fa2_d04"
+    },
+    {
+      "id": "a7_fa2_d05",
+      "text": "{{child.name}} dilinin ucunu ısırıp uğraştı. Biraz kıpırdadı, sonra yine durdu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a7_fa2_d05"
+    },
+    {
+      "id": "a7_fa2_d06",
+      "text": "İlk deneme kısa sürdü. {{child.name}} doğruldu ve ellerini dizlerine sildi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a7_fa2_d06"
     }
   ]
 }

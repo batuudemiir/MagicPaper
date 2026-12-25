@@ -14,17 +14,17 @@ final class TopicDepthTests: XCTestCase {
 
     /// "yaş konu" → 10-20. masallarda tanıdık satır oranı en çok.
     private static let ceilings: [String: Double] = [
-        "5-6 topic_learning_jobs": 0.59, "7-8 topic_learning_jobs": 0.77, "9-10 topic_learning_jobs": 0.84,
-        "3-4 topic_learning_sports": 0.62, "5-6 topic_learning_sports": 0.71, "7-8 topic_learning_sports": 0.72, "9-10 topic_learning_sports": 0.84,
-        "3-4 topic_learning_animals": 0.40, "5-6 topic_learning_animals": 0.43, "7-8 topic_learning_animals": 0.57, "9-10 topic_learning_animals": 0.56,
-        "5-6 topic_learning_science": 0.53, "7-8 topic_learning_science": 0.69, "9-10 topic_learning_science": 0.77,
-        "3-4 topic_learning_history": 0.50, "5-6 topic_learning_history": 0.52, "7-8 topic_learning_history": 0.65, "9-10 topic_learning_history": 0.64,
-        "3-4 topic_adventure_country": 0.60, "5-6 topic_adventure_country": 0.59, "7-8 topic_adventure_country": 0.60, "9-10 topic_adventure_country": 0.72,
-        "3-4 topic_adventure_city": 0.64, "5-6 topic_adventure_city": 0.64, "7-8 topic_adventure_city": 0.66, "9-10 topic_adventure_city": 0.77,
-        "3-4 topic_adventure_sea": 0.72, "5-6 topic_adventure_sea": 0.63, "7-8 topic_adventure_sea": 0.70, "9-10 topic_adventure_sea": 0.78,
-        "3-4 topic_adventure_sky": 0.63, "5-6 topic_adventure_sky": 0.53, "7-8 topic_adventure_sky": 0.62, "9-10 topic_adventure_sky": 0.72,
-        "3-4 topic_adventure_wild": 0.61, "5-6 topic_adventure_wild": 0.51, "7-8 topic_adventure_wild": 0.59, "9-10 topic_adventure_wild": 0.71,
-        "3-4 topic_adventure_treasure": 0.50, "5-6 topic_adventure_treasure": 0.53, "7-8 topic_adventure_treasure": 0.55, "9-10 topic_adventure_treasure": 0.71
+        "5-6 topic_learning_jobs": 0.52, "7-8 topic_learning_jobs": 0.68, "9-10 topic_learning_jobs": 0.70,
+        "3-4 topic_learning_sports": 0.62, "5-6 topic_learning_sports": 0.62, "7-8 topic_learning_sports": 0.63, "9-10 topic_learning_sports": 0.66,
+        "3-4 topic_learning_animals": 0.40, "5-6 topic_learning_animals": 0.38, "7-8 topic_learning_animals": 0.48, "9-10 topic_learning_animals": 0.42,
+        "5-6 topic_learning_science": 0.44, "7-8 topic_learning_science": 0.61, "9-10 topic_learning_science": 0.60,
+        "3-4 topic_learning_history": 0.50, "5-6 topic_learning_history": 0.42, "7-8 topic_learning_history": 0.47, "9-10 topic_learning_history": 0.43,
+        "3-4 topic_adventure_country": 0.60, "5-6 topic_adventure_country": 0.49, "7-8 topic_adventure_country": 0.53, "9-10 topic_adventure_country": 0.53,
+        "3-4 topic_adventure_city": 0.64, "5-6 topic_adventure_city": 0.53, "7-8 topic_adventure_city": 0.58, "9-10 topic_adventure_city": 0.59,
+        "3-4 topic_adventure_sea": 0.72, "5-6 topic_adventure_sea": 0.60, "7-8 topic_adventure_sea": 0.65, "9-10 topic_adventure_sea": 0.64,
+        "3-4 topic_adventure_sky": 0.63, "5-6 topic_adventure_sky": 0.49, "7-8 topic_adventure_sky": 0.57, "9-10 topic_adventure_sky": 0.61,
+        "3-4 topic_adventure_wild": 0.61, "5-6 topic_adventure_wild": 0.48, "7-8 topic_adventure_wild": 0.53, "9-10 topic_adventure_wild": 0.59,
+        "3-4 topic_adventure_treasure": 0.50, "5-6 topic_adventure_treasure": 0.49, "7-8 topic_adventure_treasure": 0.51, "9-10 topic_adventure_treasure": 0.54
     ]
 
     func testTheDefaultsStillMeasureTheOldWay() throws {

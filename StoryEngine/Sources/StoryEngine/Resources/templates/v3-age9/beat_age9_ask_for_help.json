@@ -398,6 +398,156 @@
       ],
       "lengthClass": "solo",
       "move": "a9_aha_06"
+    },
+    {
+      "id": "a9_ah_d01",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} yere, {{companion.name}}'in yanına oturdu ve denediklerini baştan anlattı. Üçüncü cümlede {{companion.name}} başını kaldırdı. \"Orayı bir daha söyler misin?\" dedi. {{child.name}} bir daha söyledi. Söylerken kendisi de durdu, çünkü anlattığı yere hiç bakmamışlardı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "afterBeat": [
+        "first_attempt"
+      ],
+      "natureRequire": [
+        "animal",
+        "fantastic"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_ah_d01"
+    },
+    {
+      "id": "a9_ah_d02",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "\"Sana bir şey soracağım ama gülme,\" dedi {{child.name}}. {{companion.name}} gülmedi. {{child.name}} neyi aradığını, nereye baktığını, neden bulamadığını anlattı. {{companion.name}} bir süre düşündü, sonra {{child.name}}'in hiç adını anmadığı bir yeri sordu. İkisi aynı anda o yana döndü.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "afterBeat": [
+        "first_attempt"
+      ],
+      "natureRequire": [
+        "animal",
+        "fantastic"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_ah_d02"
+    },
+    {
+      "id": "a9_ah_d03",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} cebinden bir kâğıt çıkarıp baktığı yerleri çizdi ve {{companion.name}}'in önüne koydu. \"Bana göre her yer tamam,\" dedi. {{companion.name}} kâğıdın sol alt köşesine baktı. Orası bomboştu. {{child.name}} kalemi aldı ve o köşeye kocaman bir soru işareti koydu.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "afterBeat": [
+        "first_attempt"
+      ],
+      "natureRequire": [
+        "animal",
+        "fantastic"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_ah_d03"
+    },
+    {
+      "id": "a9_ah_d04",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} soruyu önce içinden sordu, sonra yüksek sesle: \"Burayı benden iyi kim bilir?\" {{companion.name}} hafifçe öksürdü. {{child.name}} dönüp ona baktı ve elini alnına vurdu. Sabahtan beri yan yana yürüyorlardı ve bunu ona hiç sormamıştı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "afterBeat": [
+        "first_attempt"
+      ],
+      "natureRequire": [
+        "animal",
+        "fantastic"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_ah_d04"
+    },
+    {
+      "id": "a9_ah_d05",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "\"Ben üç yere baktım,\" dedi {{child.name}} ve üç parmağını gösterdi. \"Dördüncü yer aklıma gelmiyor. Seninki geliyor mu?\" {{companion.name}} hemen cevap vermedi, önce etrafına baktı. Sonra başıyla bir yeri işaret etti. {{child.name}} dördüncü parmağını kaldırdı ve oraya yürüdü.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "afterBeat": [
+        "first_attempt"
+      ],
+      "natureRequire": [
+        "animal",
+        "fantastic"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_ah_d05"
+    },
+    {
+      "id": "a9_ah_d06",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} yardım istemek için doğru cümleyi aradı. \"Acaba\" diye başladı, beğenmedi. \"Mümkünse\" dedi, onu da beğenmedi. Sonunda \"Yardım eder misin?\" dedi, düpedüz. {{companion.name}} çoktan ayağa kalkmıştı. \"Ben de ne zaman soracaksın diye bekliyordum,\" dedi.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "afterBeat": [
+        "first_attempt"
+      ],
+      "natureRequire": [
+        "animal",
+        "fantastic"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_ah_d06"
     }
   ]
 }

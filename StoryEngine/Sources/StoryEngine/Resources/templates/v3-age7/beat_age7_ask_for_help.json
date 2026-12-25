@@ -483,6 +483,31 @@
       ],
       "lengthClass": "solo",
       "move": "a7_aha_06"
+    },
+    {
+      "id": "a7_ah_d01",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} {{companion.name}}'in yanına oturdu. \"Ben üç yere baktım,\" dedi, \"dördüncüyü bulamıyorum.\" {{companion.name}} biraz düşündü ve hiç konuşulmayan bir yeri gösterdi. {{child.name}} oraya bakmayı akıl etmemişti.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "afterBeat": [
+        "first_attempt"
+      ],
+      "natureRequire": [
+        "animal",
+        "fantastic"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_ah_d01"
     }
   ]
 }

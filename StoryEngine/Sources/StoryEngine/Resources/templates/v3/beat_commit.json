@@ -141,6 +141,132 @@
       ],
       "lengthClass": "solo",
       "move": "nobody_expected_it_least_of_all_them"
+    },
+    {
+      "id": "a5_cm_d01",
+      "text": "{{child.name}} çantasını yere bıraktı ve kollarını dirseğine kadar çekti. Başlıyordu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a5_cm_d01"
+    },
+    {
+      "id": "a5_cm_d02",
+      "text": "{{child.name}} ayakkabısının bağını iki kez düğümledi. \"Tamam, ben hazırım,\" dedi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a5_cm_d02"
+    },
+    {
+      "id": "a5_cms_d01",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} parmağına ince bir ip bağladı. \"Bu iş bitene kadar çözmeyeceğim,\" dedi. {{companion.name}} düğüme baktı. {{child.name}} bir düğüm daha attı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "solo",
+      "move": "a5_cms_d01"
+    },
+    {
+      "id": "a5_cms_d02",
+      "text": "{{child.name}} cebindeki bisküviyi ikiye böldü. Yarısını yedi, yarısını sonraya sakladı. Demek ki daha buradaydı. Kırıntıları silkeledi ve ayağa kalktı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "solo",
+      "move": "a5_cms_d02"
+    },
+    {
+      "id": "a5_cms_d03",
+      "text": "\"Akşam ne yaptığımı soracaklar,\" dedi {{child.name}}. \"Bunu anlatmak istiyorum.\" Sonra şapkasını düzeltti, önüne baktı ve ilk adımı attı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "solo",
+      "move": "a5_cms_d03"
+    },
+    {
+      "id": "a5_cms_d04",
+      "text": "{{child.name}} bir an ileriye baktı, bir an geriye. Geride bildiği her şey vardı. İleride merak ettiği şey vardı. İleriye yürüdü.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "solo",
+      "move": "a5_cms_d04"
+    },
+    {
+      "id": "a5_cms_d05",
+      "text": "{{child.name}} çantasını sırtından indirdi ve en rahat köşeye koydu. \"Uzun sürerse sürsün,\" dedi. Sonra dizlerinin üstüne çöktü ve başladı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "solo",
+      "move": "a5_cms_d05"
+    },
+    {
+      "id": "a5_cms_d06",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "\"Sen gelir misin?\" diye sordu {{child.name}}. {{companion.name}} başını salladı. {{child.name}} zaten gidecekti ama iki kişi gitmek daha güzeldi. Yan yana yürüdüler.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "solo",
+      "move": "a5_cms_d06"
+    },
+    {
+      "id": "a5_cms_d07",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} üçe kadar sayacaktı. İkide yerinden kalktı. \"Beklemek istemedim,\" dedi ve güldü. {{companion.name}} ona yetişmek için arkasından koştu.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "solo",
+      "move": "a5_cms_d07"
+    },
+    {
+      "id": "a5_cms_d08",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} başparmağını kaldırıp {{companion.name}}'e gösterdi. Bu \"başlıyoruz\" demekti. {{companion.name}} başını salladı. İkisi aynı anda bir büyük adım attı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "solo",
+      "move": "a5_cms_d08"
     }
   ]
 }

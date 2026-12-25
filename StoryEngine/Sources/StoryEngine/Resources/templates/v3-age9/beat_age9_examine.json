@@ -141,6 +141,123 @@
       ],
       "lengthClass": "paired",
       "move": "age9_a9_ex_11"
+    },
+    {
+      "id": "a9_ex_d01",
+      "text": "{{child.name}} bir kâğıt çıkardı ve gördüğünü çizdi. Çizerken daha önce fark etmediği bir girinti buldu, çünkü kalemi oraya gelince duruvermişti. Aynı yere bir daha baktı. Girinti tam bir parmak genişliğindeydi. {{child.name}} parmağını yaklaştırdı ama değdirmedi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_ex_d01"
+    },
+    {
+      "id": "a9_ex_d02",
+      "text": "{{child.name}} önce kokladı. Hafif, tanıdık bir koku vardı. Sonra dinledi, hiç ses yoktu. En son avucunu üstüne yaklaştırdı ve bir yanın öbüründen daha serin olduğunu anladı. Üçünü sırayla parmaklarında saydı. Serin olan yana bir kez daha döndü.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_ex_d02"
+    },
+    {
+      "id": "a9_ex_d03",
+      "text": "{{child.name}} çevresinde bir tur attı. Üç yandan bakınca sıradan görünüyordu. Dördüncü yanda durdu, bir adım geri geldi, yeniden baktı. Yalnızca buradan görünen ince bir çizgi vardı ve çizgi yere kadar iniyordu. {{child.name}} çizginin bittiği yere çömeldi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_ex_d03"
+    },
+    {
+      "id": "a9_ex_d04",
+      "text": "\"Ne eksik?\" diye sordu {{child.name}} kendine. Ne var diye bakınca pek bir şey görmemişti. Bu kez olması gerekip de olmayanlara baktı. Çevrede ince bir toz, küçük kırıntılar vardı. Tam ortada ise ikisi de yoktu. Orası tertemizdi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_ex_d04"
+    },
+    {
+      "id": "a9_ex_d05",
+      "text": "{{child.name}} başını yere kadar eğdi ve bir gözünü kapattı. Yandan bakınca yüzeyin dümdüz olmadığı ortaya çıktı. Ortası azıcık çukurdu, sanki üstünde uzun süre bir şey durmuştu. {{child.name}} çukurun genişliğini karışıyla ölçtü ve aklında tuttu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_ex_d05"
+    },
+    {
+      "id": "a9_ex2_d01",
+      "text": "{{child.name}} başparmağını uzatıp uzaktan ölçtü, sonra yaklaşıp karışıyla. İki ölçü tutmadı. Üçüncüde nedenini buldu: burası hafifçe eğimliydi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a9_ex2_d01"
+    },
+    {
+      "id": "a9_ex2_d02",
+      "text": "{{child.name}} aynı yere bir ayakta, bir de çömelerek baktı. Çömelince ince bir çizgi göründü. Ayağa kalkınca çizgi yine yok oldu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a9_ex2_d02"
+    },
+    {
+      "id": "a9_ex2_d03",
+      "text": "Önce soldan sağa baktı {{child.name}}, sonra sağdan sola. İkinci bakışta gözü bir noktada durdu. İlkinde orayı atlayıp geçmişti.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a9_ex2_d03"
+    },
+    {
+      "id": "a9_ex2_d04",
+      "text": "{{child.name}} avucunu yaklaştırdı ama değdirmedi. Bir yan ılıktı, öbür yan serin. Aradaki sınır neredeyse cetvelle çizilmiş gibiydi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a9_ex2_d04"
+    },
+    {
+      "id": "a9_ex2_d05",
+      "text": "{{child.name}} gözlerini kapatıp gördüklerini saydı, beş tane çıktı. Açınca altıncıyı buldu. Altıncı, hepsinin tam ortasındaydı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a9_ex2_d05"
+    },
+    {
+      "id": "a9_ex2_d06",
+      "text": "{{child.name}} eğildi ve uzun uzun kenarına baktı. Bir ucu dümdüzdü, öbür ucu biraz aşınmıştı. Aşınan uç hep aynı yandaydı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a9_ex2_d06"
+    },
+    {
+      "id": "a9_ex2_d07",
+      "text": "\"Bu dün de böyle miydi?\" dedi {{child.name}}. Dünkü hâlini gözünün önüne getirdi. Bir şeyin yeri iki parmak kadar değişmişti.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a9_ex2_d07"
+    },
+    {
+      "id": "a9_ex2_d08",
+      "text": "{{child.name}} bir adım geri çekildi ve başını yana eğdi. O zaman gördü: parçaların hepsi aynı yana bakıyordu, biri dışında.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a9_ex2_d08"
     }
   ]
 }

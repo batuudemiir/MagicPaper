@@ -126,6 +126,186 @@
       ],
       "lengthClass": "paired",
       "move": "age9_a9_cm_11"
+    },
+    {
+      "id": "a9_cms_d01",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "\"Akşam bana ne yaptığımı soracaklar,\" dedi {{child.name}}. \"Ya 'hiç' diyeceğim ya da bunu anlatacağım.\" {{companion.name}} ikincisinin daha uzun süreceğini söyledi. {{child.name}} buna sevindi. Kazağının kollarını dirseklerine kadar çekti ve işe girişti.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_cms_d01"
+    },
+    {
+      "id": "a9_cms_d02",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} parmağına ince bir ip bağladı. \"Bu iş bitene kadar çözmeyeceğim,\" dedi. {{companion.name}} düğüme baktı, biraz gevşekti. {{child.name}} bir düğüm daha attı. Şimdi ip parmağında duruyordu ve her baktığında ne söylediğini hatırlayacaktı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_cms_d02"
+    },
+    {
+      "id": "a9_cms_d03",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "Bir an ikisi de konuşmadı. {{child.name}} yerden bir şey alacakmış gibi eğildi, sonra vazgeçip doğruldu. \"Ben kalıyorum,\" dedi. \"Sen istersen git.\" {{companion.name}} gitmedi. Yalnızca biraz yana kaydı ve {{child.name}}'e yer açtı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_cms_d03"
+    },
+    {
+      "id": "a9_cms_d04",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} saate bakmak istedi ama kolunda saat yoktu. \"Demek ki geç kalmış sayılmayız,\" dedi. {{companion.name}} bu hesaba güldü. {{child.name}} çantasını sırtından indirdi, içinden defterini çıkardı ve en üste bugünün tarihini yazdı. Başlamışlardı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_cms_d04"
+    },
+    {
+      "id": "a9_cms_d05",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} önce işin zor yanlarını saydı, dört tane çıktı. Sonra kolay yanlarını saydı, o da bir taneydi: {{companion.name}} yanındaydı. \"Dörde bir,\" dedi {{child.name}}. Biraz düşündü ve ayağa kalktı. \"Olsun, başlayalım.\"",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_cms_d05"
+    },
+    {
+      "id": "a9_cm2_d01",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} kazağının kolunu çekti, bir daha çekti ve \"Tamam,\" dedi. {{companion.name}} neyin tamam olduğunu sormadı, çünkü yüzünden belliydi.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a9_cm2_d01"
+    },
+    {
+      "id": "a9_cm2_d02",
+      "text": "\"Ben bu işin sonunu merak ediyorum,\" dedi {{child.name}}. Merak ettiği işleri yarıda bıraktığı pek görülmemişti, yatma saati hariç.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a9_cm2_d02"
+    },
+    {
+      "id": "a9_cm2_d03",
+      "text": "{{child.name}} çantasını yere bıraktı. Bu, epey kalacağı anlamına geliyordu. Çantanın yanına ayakkabısının ucuyla küçük bir çizgi çekti.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a9_cm2_d03"
+    },
+    {
+      "id": "a9_cm2_d04",
+      "text": "\"Yarın olur mu?\" diye düşündü {{child.name}}. Sonra yarını gözünün önüne getirdi. Yarın da aynı soruyu soracaktı. Bugün başladı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a9_cm2_d04"
+    },
+    {
+      "id": "a9_cm2_d05",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} başparmağını kaldırıp {{companion.name}}'e gösterdi. Aralarında bundan sonra bunun anlamı \"vazgeçmek yok\" olacaktı. {{companion.name}} başıyla onayladı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a9_cm2_d05"
+    },
+    {
+      "id": "a9_cm2_d06",
+      "text": "{{child.name}} iki kez yutkundu, sonra \"Ben varım,\" dedi. Sesi biraz ince çıktı ama sözünü geri almadı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a9_cm2_d06"
+    },
+    {
+      "id": "a9_cm2_d07",
+      "text": "Yapılacak işi {{child.name}} parmağıyla havaya yazdı, altına da bir çizgi çekti. Çizginin altına kendi adını ekledi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a9_cm2_d07"
+    },
+    {
+      "id": "a9_cm2_d08",
+      "text": "{{child.name}} cebindeki bisküviyi ikiye böldü ve yarısını sonraya sakladı. Demek ki bir \"sonra\" vardı ve {{child.name}} orada olmaya karar vermişti.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a9_cm2_d08"
     }
   ]
 }

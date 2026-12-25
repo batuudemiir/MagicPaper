@@ -89,6 +89,123 @@
       ],
       "lengthClass": "solo",
       "move": "a9_hz_06"
+    },
+    {
+      "id": "a9_hz_d01",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} ayakkabısının bağını çözdü ve yeniden bağladı. Bağ zaten sıkıydı. Sonra öbürünü çözdü, onu da bağladı. {{companion.name}} bir şey demedi. {{child.name}}'in bağlayacak ayakkabısı kalmayınca başını kaldırdı ve önündeki yere ilk kez gerçekten baktı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "afterBeat": [
+        "companion_offers"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_hz_d01"
+    },
+    {
+      "id": "a9_hz_d02",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "\"Gideceğim,\" dedi {{child.name}}. Bir süre geçti. \"Birazdan gideceğim,\" diye düzeltti. {{companion.name}} yanına oturdu. {{child.name}} parmağıyla dizinin üstünde küçük daireler çizdi. Gitmek istemiyor değildi. İçinde bir yer henüz toplanmamıştı ve onu bekliyordu.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "afterBeat": [
+        "companion_offers"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_hz_d02"
+    },
+    {
+      "id": "a9_hz_d03",
+      "text": "{{child.name}} elini uzattı, geri çekti ve bu kez cebine soktu. Cebinde bir düğme buldu. Düğmeyi parmaklarının arasında çevirdi, bir yüzü pürüzlüydü, öbür yüzü kaygan. On kere çevirdi. Onuncuda gözü düğmeden ayrılıp ileriye gitti.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "afterBeat": [
+        "companion_offers"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_hz_d03"
+    },
+    {
+      "id": "a9_hz_d04",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}}'in kalbi biraz hızlı atıyordu. Elini göğsüne koydu ve saydı. {{companion.name}} kendi kalbini saymaya çalıştı ama hep şaşırdı. Buna ikisi de güldü. Gülünce {{child.name}}'in omuzları biraz indi, ayakları ise hâlâ aynı yerdeydi.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "afterBeat": [
+        "companion_offers"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_hz_d04"
+    },
+    {
+      "id": "a9_hz_d05",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} aklındaki soruları sıraladı. Kaygan mıydı? Dar mıydı? Ya ortasında durursa ne olurdu? İlk ikisinin cevabını buradan görebiliyordu, ikisi de hayırdı. Üçüncüyü {{companion.name}}'e sordu. \"Durursan dururuz,\" dedi {{companion.name}}. {{child.name}} bu cevabı bir süre düşündü.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "afterBeat": [
+        "companion_offers"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_hz_d05"
+    },
+    {
+      "id": "a9_hz_d06",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "Bir ayağı öndeydi {{child.name}}'in, öbür ayağı arkada. Uzaktan bakan biri onun yürüdüğünü sanırdı. Oysa epeydir öyle duruyordu. Arkadaki ayağı uyuşunca ağırlığını öne verdi. \"Bu adım sayılmaz,\" dedi {{companion.name}}'e. \"Daha hazırlanıyorum.\"",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "afterBeat": [
+        "companion_offers"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_hz_d06"
     }
   ]
 }

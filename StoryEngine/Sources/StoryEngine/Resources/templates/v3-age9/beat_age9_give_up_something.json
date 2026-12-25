@@ -155,6 +155,78 @@
       ],
       "lengthClass": "solo",
       "move": "age9_a9_gu_08"
+    },
+    {
+      "id": "a9_gu_d01",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}}'in cebinde son bir bisküvi vardı ve bütün öğleden sonra onu düşünmüştü. Çıkardı, baktı. {{companion.name}} ise bisküviye değil, başka yere bakıyordu, belli etmemek için. {{child.name}} bisküviyi onun önüne koydu. \"Ben evde yerim,\" dedi. Karnı o sırada guruldadı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_gu_d01"
+    },
+    {
+      "id": "a9_gu_d02",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} eldiveninin tekini çıkardı, sonra ötekini. İkisini de {{companion.name}}'e verdi. \"Bana biri yeter demeyecek misin?\" diye sordu {{companion.name}}. \"Sana bir tanesi yetmez,\" dedi {{child.name}} ve ellerini koltuk altlarına soktu. Öyle yürümek biraz komikti ama yürünüyordu.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_gu_d02"
+    },
+    {
+      "id": "a9_gu_d03",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "Defterin yalnızca bir boş yaprağı kalmıştı. {{child.name}} onu bir resim için saklıyordu. {{companion.name}}'in ihtiyacını görünce yaprağı kenarından tutup yavaşça kopardı. Resim aklında kaldı. Akşam onu eski bir zarfın arkasına çizdi, biraz küçük oldu ama sığdı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_gu_d03"
+    },
+    {
+      "id": "a9_gu_d04",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "En rahat yeri {{child.name}} bulmuştu ve oraya yeni oturmuştu. Biraz ısınmıştı bile. Sonra {{companion.name}}'in nerede durduğunu gördü. Kalktı, eliyle oturduğu yeri düzeltti ve \"Burası senin,\" dedi. Kendisi ayakta kaldı, ağırlığını bir o ayağına verdi bir bu ayağına.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_gu_d04"
     }
   ]
 }

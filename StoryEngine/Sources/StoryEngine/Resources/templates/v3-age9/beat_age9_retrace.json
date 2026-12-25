@@ -101,6 +101,90 @@
       ],
       "lengthClass": "solo",
       "move": "age9_a9_rc_07"
+    },
+    {
+      "id": "a9_rc_d01",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} sabahki ayak izlerine kendi ayağını koyarak geri yürüdü. Bir yerde iki iz yan yanaydı, demek ki orada durmuşlardı. \"Burada ne yapmıştık?\" dedi. {{companion.name}} hatırladı: {{child.name}} orada ayakkabısını bağlamıştı. Bağlarken eğilmiş ve bir yana bakmıştı. O yana yeniden baktı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "settingTraits": [
+        "showsTraces"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_rc_d01"
+    },
+    {
+      "id": "a9_rc_d02",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "\"Gelirken ne konuşuyorduk?\" diye sordu {{child.name}}. {{companion.name}} şapkalardan konuştuklarını söyledi. Şapka konusu uzundu ve ikisi de o sırada etrafa hiç bakmamıştı. {{child.name}} şapkadan önceki son yere kadar geri yürüdü. Oradan başlayıp bu kez hiç konuşmadan ilerlediler.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_rc_d02"
+    },
+    {
+      "id": "a9_rc_d03",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} geri dönerken her durakta {{companion.name}}'e bir soru sordu: \"Burada ne gördün?\" İlk durakta ikisi aynı şeyi söyledi. İkincide de. Üçüncüde {{child.name}} \"Hiçbir şey,\" dedi. \"Ben de,\" dedi {{companion.name}}. {{child.name}} durdu. İkisinin de bakmadığı yer orasıydı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_rc_d03"
+    },
+    {
+      "id": "a9_rc_d04",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "Geriye yürümek göründüğünden zordu, çünkü {{child.name}} bunu gerçekten geri geri yapıyordu. {{companion.name}} arkadan yön veriyordu: \"Sola. Dur. Biraz daha.\" Böyle gidince her şey sabah gördükleri sırayla ama tersten açıldı. Bir yerde {{child.name}} \"Dur!\" dedi, bu kez kendisi.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_rc_d04"
+    },
+    {
+      "id": "a9_rc_d05",
+      "text": "{{child.name}} cebindeki düğmenin yerinde olmadığını o zaman fark etti. Düğmeyi aramak için geri döndüler. Düğme, sabah acele geçtikleri yerdeydi. {{child.name}} onu almak için eğildi ve elini uzattığı yerde kaldı. Düğmenin yanı başında bakmadıkları bir şey vardı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_rc_d05"
     }
   ]
 }

@@ -414,6 +414,105 @@
       "castRoles": [
         "needsCare"
       ]
+    },
+    {
+      "id": "a7_mc_d01",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": [
+            "greeting"
+          ]
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} küçücük bir hapşırık duydu. \"Çok yaşa,\" dedi, kime dediğini bilmeden. \"Sen de gör,\" dedi {{companion.name}} adında ufacık bir {{companion.type}}. Sesi biraz kısıktı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name",
+        "companion.type"
+      ],
+      "castRoles": [
+        "needsCare"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_mc_d01"
+    },
+    {
+      "id": "a7_mc_d02",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": [
+            "greeting"
+          ]
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{companion.name}} adında küçük bir {{companion.type}} bir kenarda oturuyordu. {{child.name}} iki adım geçti, sonra geri döndü. \"Merhaba,\" dedi. {{companion.name}} başını kaldırdı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name",
+        "companion.type"
+      ],
+      "castRoles": [
+        "needsCare"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_mc_d02"
+    },
+    {
+      "id": "a7_mc_d03",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": [
+            "greeting"
+          ]
+        }
+      ],
+      "visualReview": "auto",
+      "text": "\"Yanın boş mu?\" diye sordu {{child.name}}. {{companion.name}} adındaki küçük {{companion.type}} başını salladı. {{child.name}} oturdu. Biraz sonra {{companion.name}} ona doğru azıcık yaklaştı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name",
+        "companion.type"
+      ],
+      "castRoles": [
+        "needsCare"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_mc_d03"
+    },
+    {
+      "id": "a7_mc_d04",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": [
+            "greeting"
+          ]
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{companion.name}} işine ara vermiş, çayını soğutuyordu. {{child.name}} selam verdi ve bulduğunu gösterdi. {{companion.name}} bardağı bıraktı. \"Şuna bir bakalım,\" dedi ve yanına yer açtı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "natureRequire": [
+        "person"
+      ],
+      "castRoles": [
+        "guide",
+        "reassuring"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_mc_d04"
     }
   ]
 }
