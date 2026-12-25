@@ -392,6 +392,8 @@ final class AccountService: ObservableObject {
             try await auth.deleteUser()
         } catch {
             // Keep sync suspended while the deletion can still be retried.
+            let failure = error as NSError
+            logger.error("Hesap silinemedi (veri silindi: \(pending.dataDeleted, privacy: .public)), domain \(failure.domain, privacy: .public), code \(failure.code, privacy: .public)")
             throw FirebaseAccountAuth.map(error)
         }
         progress(.erasingDevice)

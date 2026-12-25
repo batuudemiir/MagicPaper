@@ -90,7 +90,7 @@ struct ClassicDetailView: View {
     // MARK: - Üst görsel
 
     /// Vitrinle aynı sahne: tam genişlik boyalı görsel, altta karartma ve
-    /// masalın adı, alt köşeler yuvarlak ve sert kenarlı (`gunlukStage`).
+    /// masalın adı, altta sayfanın kâğıt kenarı (`MPArtHero`).
     private var art: some View {
         MPArtHero(height: artHeight) {
             ClassicCoverImage(asset: tale.cover, focus: tale.coverFocus, seed: tale.title, onStage: true)
@@ -120,7 +120,6 @@ struct ClassicDetailView: View {
             .padding(.horizontal, MPSpacing.screenH)
             .padding(.top, MPSize.minTouchKid)
         }
-        .gunlukStage()
         .mpMirrorAbove(height: artHeight) {
             ClassicCoverImage(asset: tale.cover, focus: tale.coverFocus, seed: tale.title, onStage: true)
         }
