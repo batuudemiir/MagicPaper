@@ -331,12 +331,6 @@ enum MP {
             .init(color: Palette.mor50, location: 0.82),
             .init(color: Palette.kagit0, location: 1)
         ]
-        /// Bu akşamın kartı: koyu mor yüzey ve sert alt kenarı.
-        static let homeTonight = Palette.mor600
-        static let homeTonightEdge = Palette.mor900
-        /// Kartın ilerleme çubuğu: okunan parçalar, şu anki parça.
-        static let homeProgressDone = Palette.mor100
-        static let homeProgressNow = MPColor.statusStarIcon
 
         static let textTitle = MPColor.textPrimary
         static let textBody  = MPColor.textPrimary
