@@ -58,7 +58,11 @@ struct StoryModeStep: View {
                                 MPHaptics.selection()
                                 onChoose(mode)
                             },
-                            leading: { MPIconTile(systemImage: mode.symbol, tone: mode.tone, size: MPSize.minTouchKid - MPSpacing.xxs) }
+                            leading: {
+                                ModeScene(mode: mode)
+                                    .frame(width: MPSize.minTouchKid, height: MPSize.minTouchKid)
+                                    .clipShape(RoundedRectangle(cornerRadius: MPRadius.md, style: .continuous))
+                            }
                         )
                     }
                 }
@@ -117,7 +121,7 @@ extension StoryMode {
         }
     }
 
-    /// Modun resmi: ana sayfa kartı ve masal oluştururken kitabın kapağı.
+    /// Modun resminin (`ModeScene`) varlık adı; sonuna katman adı gelir.
     var sceneAsset: String {
         switch self {
         case .bedtime:   return "Scenes/mode-bedtime"
