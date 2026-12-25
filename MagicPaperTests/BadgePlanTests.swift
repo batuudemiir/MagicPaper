@@ -164,9 +164,9 @@ final class BadgePlanTests: XCTestCase {
         XCTAssertTrue(ledger.earnedIDs.isSuperset(of: ["stageHoca", "stageKaragoz", "stageFable", "stageGrimm", "stageAndersen", "allStages"]))
     }
 
-    /// Masallar'da beş sahnenin de oynayacak masalı var.
+    /// Masallar'da beş sahnenin de oynayacak masalı var (Hoca ve Karagöz seri bölümü).
     func testEveryStageHasATaleInTheCatalog() {
-        let stages = Set(ClassicsCatalog.bundled.standaloneTales.compactMap { MPTaleStage(origin: $0.origin, byline: $0.byline) })
+        let stages = Set(ClassicsCatalog.bundled.tales.compactMap { MPTaleStage(origin: $0.origin, byline: $0.byline) })
         XCTAssertEqual(stages, Set(MPTaleStage.allCases))
     }
 
