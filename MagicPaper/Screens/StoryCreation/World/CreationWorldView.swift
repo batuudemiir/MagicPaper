@@ -460,7 +460,7 @@ struct CreationWorldView: View {
         busy = true
         MPSpeech.shared.stop()
         withAnimation(MP.M.gated(MP.M.base)) { chosenMode = mode }
-        send(CreationFlightCargo(kind: .picture(mode.sceneAsset), from: frames.rects[mode.rawValue]))
+        send(CreationFlightCargo(kind: .picture(mode), from: frames.rects[mode.rawValue]))
         run {
             try await land {
                 coverMode = mode
@@ -548,7 +548,7 @@ final class CreationFrames {
 
 /// Karttan kitaba uçan resim ya da çıkartma.
 struct CreationFlightCargo: Equatable {
-    enum Kind: Equatable { case picture(String), sticker(String) }
+    enum Kind: Equatable { case picture(StoryMode), sticker(String) }
     let kind: Kind
     let from: CGRect?
 
@@ -570,9 +570,9 @@ private struct CreationFlightView: View {
             let lift = CGFloat(frame.arc)
             Group {
                 switch cargo.kind {
-                case .picture(let asset):
-                    Image(decorative: asset).resizable().scaledToFill()
-                        .frame(width: MPSize.minTouchKid, height: MPSize.minTouchKid)
+                case .picture(let mode):
+                    ModeScene(mode: mode)
+                        .frame(width: MPSize.choiceRowKid, height: MPSize.choiceRowKid)
                         .clipShape(RoundedRectangle(cornerRadius: MP.R.sm, style: .continuous))
                         .overlay(RoundedRectangle(cornerRadius: MP.R.sm, style: .continuous)
                             .strokeBorder(MP.C.introPaper, lineWidth: MP.E.width))

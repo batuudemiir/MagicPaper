@@ -218,11 +218,8 @@ struct CreationBook: View {
                         .offset(x: width * 0.03, y: height * 0.14)
                 }
                 if let mode {
-                    Image(decorative: mode.sceneAsset)
-                        .resizable()
-                        .scaledToFill()
+                    ModeScene(mode: mode, away: min(max(inside, 0), 1))
                         .frame(width: width, height: height)
-                        .clipped()
                         .transition(reduceMotion ? .opacity : .coverReveal)
                 }
                 if inside > 0.01, let actor { cast(actor) }
