@@ -11,6 +11,10 @@
   "variants": [
     {
       "id": "ra3_01",
+      "natureRequire": [
+        "animal",
+        "fantastic"
+      ],
       "visual": [{"subject": "companion", "presence": "present", "states": []}],
       "visualReview": "auto",
       "text": "\"Üşüdüm,\" dedi {{companion.name}}. Sesi çok yavaştı.",
@@ -22,6 +26,10 @@
     },
     {
       "id": "ra3_02",
+      "natureRequire": [
+        "animal",
+        "fantastic"
+      ],
       "visual": [{"subject": "companion", "presence": "present", "states": []}],
       "visualReview": "auto",
       "text": "\"Yardım eder misin?\" diye sordu {{companion.name}}.",
@@ -33,6 +41,10 @@
     },
     {
       "id": "ra3_03",
+      "natureRequire": [
+        "animal",
+        "fantastic"
+      ],
       "visual": [{"subject": "companion", "presence": "present", "states": []}],
       "visualReview": "auto",
       "text": "{{companion.name}} çok yorgundu. Tek başınaydı.",
@@ -47,6 +59,10 @@
     },
     {
       "id": "ra3_04",
+      "natureRequire": [
+        "animal",
+        "fantastic"
+      ],
       "visual": [{"subject": "companion", "presence": "present", "states": []}],
       "visualReview": "auto",
       "text": "\"Bir şeyim var,\" dedi {{companion.name}}. Ağlamadı.",
@@ -58,6 +74,10 @@
     },
     {
       "id": "ra3_05",
+      "natureRequire": [
+        "animal",
+        "fantastic"
+      ],
       "visual": [{"subject": "companion", "presence": "present", "states": []}],
       "visualReview": "auto",
       "text": "{{companion.name}} yaklaştı. \"Yanımda kalır mısın?\" dedi.",
@@ -69,6 +89,10 @@
     },
     {
       "id": "ra3_06",
+      "natureRequire": [
+        "animal",
+        "fantastic"
+      ],
       "visual": [{"subject": "companion", "presence": "present", "states": []}],
       "visualReview": "auto",
       "text": "\"Çok susadım,\" dedi {{companion.name}}. Sonra yutkundu.",
@@ -80,6 +104,10 @@
     },
     {
       "id": "ra3_07",
+      "natureRequire": [
+        "animal",
+        "fantastic"
+      ],
       "visual": [{"subject": "companion", "presence": "present", "states": []}],
       "visualReview": "auto",
       "text": "{{companion.name}} hiçbir şey demedi. Sadece sokuldu.",
@@ -91,6 +119,10 @@
     },
     {
       "id": "ra3_08",
+      "natureRequire": [
+        "animal",
+        "fantastic"
+      ],
       "visual": [{"subject": "companion", "presence": "present", "states": []}],
       "visualReview": "auto",
       "text": "\"Biraz dinlenmem lazım,\" dedi {{companion.name}}. Gözleri kapanıyordu.",
@@ -102,6 +134,10 @@
     },
     {
       "id": "s34_ra_01",
+      "natureRequire": [
+        "animal",
+        "fantastic"
+      ],
       "visual": [{"subject": "discovery", "presence": "present", "states": []}, {"subject": "companion", "presence": "present", "states": []}],
       "visualReview": "auto",
       "text": "{{companion.name}} {{discovery.name}}'i burnuyla itti. \"Benimle oynar mısın?\" dedi. Gözleri parlıyordu.",
@@ -114,6 +150,10 @@
     },
     {
       "id": "s34_ra_02",
+      "natureRequire": [
+        "animal",
+        "fantastic"
+      ],
       "visual": [{"subject": "companion", "presence": "present", "states": []}],
       "visualReview": "auto",
       "text": "\"Bu oyun iki kişilik,\" dedi {{companion.name}}. \"Tek başıma olmuyor. Bana katılır mısın?\"",
@@ -125,6 +165,10 @@
     },
     {
       "id": "s34_ra_03",
+      "natureRequire": [
+        "animal",
+        "fantastic"
+      ],
       "visual": [{"subject": "companion", "presence": "present", "states": []}],
       "visualReview": "auto",
       "text": "{{companion.name}} yerinde sekti, sekti. \"Haydi, sen de gel!\" dedi. Birlikte oynamak istiyordu.",
@@ -136,6 +180,10 @@
     },
     {
       "id": "s34_ra_tp_01",
+      "natureRequire": [
+        "animal",
+        "fantastic"
+      ],
       "visual": [{"subject": "companion", "presence": "present", "states": []}],
       "visualReview": "auto",
       "text": "\"Gel, birlikte oynayalım,\" dedi {{companion.name}}. \"Tek başıma hiç tadı yok.\" Sonra bekledi.",
@@ -147,6 +195,10 @@
     },
     {
       "id": "a3_ra_d01",
+      "natureRequire": [
+        "animal",
+        "fantastic"
+      ],
       "visual": [
         {
           "subject": "companion",
@@ -164,6 +216,10 @@
     },
     {
       "id": "a3_ra_d02",
+      "natureRequire": [
+        "animal",
+        "fantastic"
+      ],
       "visual": [
         {
           "subject": "companion",
@@ -181,6 +237,10 @@
     },
     {
       "id": "a3_ra_d03",
+      "natureRequire": [
+        "animal",
+        "fantastic"
+      ],
       "visual": [
         {
           "subject": "companion",
@@ -199,6 +259,10 @@
     },
     {
       "id": "a3_ra_d04",
+      "natureRequire": [
+        "animal",
+        "fantastic"
+      ],
       "visual": [
         {
           "subject": "companion",
@@ -216,6 +280,10 @@
     },
     {
       "id": "a3_ras_d01",
+      "natureRequire": [
+        "animal",
+        "fantastic"
+      ],
       "visual": [
         {
           "subject": "companion",
@@ -233,6 +301,10 @@
     },
     {
       "id": "a3_ras_d02",
+      "natureRequire": [
+        "animal",
+        "fantastic"
+      ],
       "visual": [
         {
           "subject": "companion",
@@ -250,6 +322,10 @@
     },
     {
       "id": "a3_ras_d03",
+      "natureRequire": [
+        "animal",
+        "fantastic"
+      ],
       "visual": [
         {
           "subject": "companion",
@@ -268,6 +344,10 @@
     },
     {
       "id": "a3_ras_d04",
+      "natureRequire": [
+        "animal",
+        "fantastic"
+      ],
       "visual": [
         {
           "subject": "companion",
@@ -285,6 +365,10 @@
     },
     {
       "id": "a3_ras_d05",
+      "natureRequire": [
+        "animal",
+        "fantastic"
+      ],
       "visual": [
         {
           "subject": "companion",
@@ -302,6 +386,10 @@
     },
     {
       "id": "a3_ras_d06",
+      "natureRequire": [
+        "animal",
+        "fantastic"
+      ],
       "visual": [
         {
           "subject": "companion",
@@ -319,6 +407,10 @@
     },
     {
       "id": "a3_ras_d07",
+      "natureRequire": [
+        "animal",
+        "fantastic"
+      ],
       "visual": [
         {
           "subject": "discovery",
@@ -342,6 +434,10 @@
     },
     {
       "id": "a3_ras_d08",
+      "natureRequire": [
+        "animal",
+        "fantastic"
+      ],
       "visual": [
         {
           "subject": "companion",
@@ -357,6 +453,246 @@
       ],
       "lengthClass": "solo",
       "move": "a3_ras_d08"
+    },
+    {
+      "id": "a3_jr_d01",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "\"Bunun bir sahibi var,\" dedi {{companion.name}}. \"Bulalım mı?\"",
+      "requiredSlots": [
+        "companion.name"
+      ],
+      "natureRequire": [
+        "person"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_jr_d01"
+    },
+    {
+      "id": "a3_jr_d02",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "\"Biri bunu unutmuş,\" dedi {{companion.name}}. \"Yardım eder misin?\"",
+      "requiredSlots": [
+        "companion.name"
+      ],
+      "natureRequire": [
+        "person"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_jr_d02"
+    },
+    {
+      "id": "a3_jr_d03",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{companion.name}} düşündü. \"Bunu kim arıyor acaba?\" dedi.",
+      "requiredSlots": [
+        "companion.name"
+      ],
+      "natureRequire": [
+        "person"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_jr_d03"
+    },
+    {
+      "id": "a3_jr_d04",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "\"Sahibi üzülmüştür,\" dedi {{companion.name}}. \"Götürelim mi ona?\"",
+      "requiredSlots": [
+        "companion.name"
+      ],
+      "natureRequire": [
+        "person"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_jr_d04"
+    },
+    {
+      "id": "a3_jr_d05",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{companion.name}} baktı. \"Bu benim değil,\" dedi. \"Kimin acaba?\"",
+      "requiredSlots": [
+        "companion.name"
+      ],
+      "natureRequire": [
+        "person"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_jr_d05"
+    },
+    {
+      "id": "a3_jr_d06",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "\"İşim çok,\" dedi {{companion.name}}. \"Bana yardım eder misin?\"",
+      "requiredSlots": [
+        "companion.name"
+      ],
+      "natureRequire": [
+        "person"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_jr_d06"
+    },
+    {
+      "id": "a3_kr_d01",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "\"Bir şey düşürmüşler,\" dedi {{companion.name}}. \"Kimin acaba?\"",
+      "requiredSlots": [
+        "companion.name"
+      ],
+      "natureRequire": [
+        "person"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_kr_d01"
+    },
+    {
+      "id": "a3_kr_d02",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "\"Ben buradan ayrılamam,\" dedi {{companion.name}}. \"Sen sorar mısın?\"",
+      "requiredSlots": [
+        "companion.name"
+      ],
+      "natureRequire": [
+        "person"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_kr_d02"
+    },
+    {
+      "id": "a3_kr_d03",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{companion.name}} iki yana baktı. \"Sahibi gitmiş,\" dedi.",
+      "requiredSlots": [
+        "companion.name"
+      ],
+      "natureRequire": [
+        "person"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_kr_d03"
+    },
+    {
+      "id": "a3_kr_d04",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "\"İki göz daha lazım,\" dedi {{companion.name}}. \"Seninkiler olur mu?\"",
+      "requiredSlots": [
+        "companion.name"
+      ],
+      "natureRequire": [
+        "person"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_kr_d04"
+    },
+    {
+      "id": "a3_kr_d05",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{companion.name}} başını kaşıdı. \"Bunu geri vermeliyiz,\" dedi.",
+      "requiredSlots": [
+        "companion.name"
+      ],
+      "natureRequire": [
+        "person"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_kr_d05"
+    },
+    {
+      "id": "a3_kr_d06",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "\"Birisi bunu çok arıyordur,\" dedi {{companion.name}}.",
+      "requiredSlots": [
+        "companion.name"
+      ],
+      "natureRequire": [
+        "person"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_kr_d06"
     }
   ]
 }

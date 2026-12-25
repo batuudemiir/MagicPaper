@@ -235,7 +235,12 @@ final class CatalogBundleTests: XCTestCase {
         // belief_fails satırları (paylaşılan sayfa).
         // 2536 → 2654 (16 Aralık 2026): macera, altı örgü. 7-8: 56 satır,
         // 9-10: 43 satır, 3-4: 19 satır.
-        XCTAssertEqual(catalog.recordCounts["variants"], 3341)
+        // 2664 → 2837 → 3272 (24-25 Aralık 2026): zayıf anlar hücre başına en az
+        // 12 satıra çıktı; 3-4 173, 9-10 219, 7-8 109, 5-6 107 satır.
+        // 3272 → 3341: konuk arkadaşın söyleyebileceği tanışma satırları (69).
+        // 3341 → 3517: 3-4'ün meslek satırları (144), 7-8 ve 9-10'da meslek
+        // başına dört yeni soru satırı (32).
+        XCTAssertEqual(catalog.recordCounts["variants"], 3517)
     }
 
     /// Yay sekiz sayfa DEĞİL, bandının sayfa sayısı kadar.

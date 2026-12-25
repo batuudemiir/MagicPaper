@@ -14,10 +14,10 @@ final class TopicDepthTests: XCTestCase {
 
     /// "yaş konu" → 10-20. masallarda tanıdık satır oranı en çok.
     private static let ceilings: [String: Double] = [
-        "5-6 topic_learning_jobs": 0.52, "7-8 topic_learning_jobs": 0.68, "9-10 topic_learning_jobs": 0.70,
+        "3-4 topic_learning_jobs": 0.60, "5-6 topic_learning_jobs": 0.52, "7-8 topic_learning_jobs": 0.68, "9-10 topic_learning_jobs": 0.70,
         "3-4 topic_learning_sports": 0.62, "5-6 topic_learning_sports": 0.62, "7-8 topic_learning_sports": 0.63, "9-10 topic_learning_sports": 0.66,
         "3-4 topic_learning_animals": 0.40, "5-6 topic_learning_animals": 0.38, "7-8 topic_learning_animals": 0.48, "9-10 topic_learning_animals": 0.42,
-        "5-6 topic_learning_science": 0.44, "7-8 topic_learning_science": 0.61, "9-10 topic_learning_science": 0.60,
+        "3-4 topic_learning_science": 0.60, "5-6 topic_learning_science": 0.44, "7-8 topic_learning_science": 0.61, "9-10 topic_learning_science": 0.60,
         "3-4 topic_learning_history": 0.50, "5-6 topic_learning_history": 0.42, "7-8 topic_learning_history": 0.47, "9-10 topic_learning_history": 0.43,
         "3-4 topic_adventure_country": 0.60, "5-6 topic_adventure_country": 0.49, "7-8 topic_adventure_country": 0.53, "9-10 topic_adventure_country": 0.53,
         "3-4 topic_adventure_city": 0.64, "5-6 topic_adventure_city": 0.53, "7-8 topic_adventure_city": 0.58, "9-10 topic_adventure_city": 0.59,

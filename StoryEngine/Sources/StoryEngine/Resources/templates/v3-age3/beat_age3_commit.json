@@ -41,6 +41,10 @@
     },
     {
       "id": "cm3_04",
+      "natureRequire": [
+        "animal",
+        "fantastic"
+      ],
       "visual": [{"subject": "companion", "presence": "present", "states": []}],
       "visualReview": "auto",
       "text": "{{child.name}} bir karar verdi. Bugün başka hiçbir şey yapmayacaktı. Bugün {{companion.name}}'e bakacaktı.",
@@ -53,6 +57,10 @@
     },
     {
       "id": "cm3_05",
+      "natureRequire": [
+        "animal",
+        "fantastic"
+      ],
       "visual": [{"subject": "companion", "presence": "present", "states": []}],
       "visualReview": "auto",
       "text": "\"Sana bakabilir miyim?\" diye sordu {{child.name}}. {{companion.name}} başını salladı. Böylece başladılar.",
@@ -65,6 +73,10 @@
     },
     {
       "id": "cm3_06",
+      "natureRequire": [
+        "animal",
+        "fantastic"
+      ],
       "visual": [{"subject": "companion", "presence": "present", "states": []}],
       "visualReview": "auto",
       "text": "{{child.name}} oyununu bir kenara bıraktı. Oyun bekleyebilirdi. Şimdi {{companion.name}} vardı.",
@@ -77,6 +89,10 @@
     },
     {
       "id": "cm3_07",
+      "natureRequire": [
+        "animal",
+        "fantastic"
+      ],
       "visual": [{"subject": "companion", "presence": "present", "states": []}],
       "visualReview": "auto",
       "text": "{{child.name}} kollarını sıvadı. Sonra {{companion.name}}'e döndü. \"Şimdi sıra bende,\" dedi.",
@@ -116,6 +132,10 @@
     },
     {
       "id": "cm3h_03",
+      "natureRequire": [
+        "animal",
+        "fantastic"
+      ],
       "visual": [{"subject": "companion", "presence": "present", "states": []}],
       "visualReview": "auto",
       "text": "\"Birlikte bakalım mı?\" dedi {{child.name}}. {{companion.name}} başını salladı.",
@@ -188,6 +208,10 @@
     },
     {
       "id": "a3_cm_d04",
+      "natureRequire": [
+        "animal",
+        "fantastic"
+      ],
       "visual": [
         {
           "subject": "companion",
@@ -215,6 +239,10 @@
     },
     {
       "id": "a3_cm_d06",
+      "natureRequire": [
+        "animal",
+        "fantastic"
+      ],
       "visual": [
         {
           "subject": "companion",
@@ -233,6 +261,10 @@
     },
     {
       "id": "a3_cms_d01",
+      "natureRequire": [
+        "animal",
+        "fantastic"
+      ],
       "visual": [
         {
           "subject": "companion",
@@ -251,6 +283,10 @@
     },
     {
       "id": "a3_cms_d02",
+      "natureRequire": [
+        "animal",
+        "fantastic"
+      ],
       "visual": [
         {
           "subject": "companion",

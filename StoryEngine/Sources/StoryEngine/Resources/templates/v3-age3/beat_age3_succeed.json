@@ -64,6 +64,10 @@
     },
     {
       "id": "sc3h_05",
+      "natureRequire": [
+        "animal",
+        "fantastic"
+      ],
       "visual": [{"subject": "companion", "presence": "present", "states": []}],
       "visualReview": "auto",
       "text": "Birlikte başardılar! {{child.name}} ile {{companion.name}} öbür tarafa vardı. İkisi de gülüyordu.",
@@ -106,6 +110,10 @@
     },
     {
       "id": "sc3h_08",
+      "natureRequire": [
+        "animal",
+        "fantastic"
+      ],
       "visual": [{"subject": "companion", "presence": "present", "states": []}],
       "visualReview": "auto",
       "text": "{{companion.name}} yolu gösterdi, {{child.name}} baktı ve buldu. Aradığı şey tam oradaydı.",
@@ -136,6 +144,10 @@
     },
     {
       "id": "sc3u_02",
+      "natureRequire": [
+        "animal",
+        "fantastic"
+      ],
       "visual": [{"subject": "companion", "presence": "present", "states": []}],
       "visualReview": "auto",
       "text": "\"Ben buldum!\" dedi {{child.name}}. {{companion.name}} bakıp güldü. İkisi de çok sevindi.",
@@ -190,6 +202,10 @@
     },
     {
       "id": "sc3m_03",
+      "natureRequire": [
+        "animal",
+        "fantastic"
+      ],
       "visual": [{"subject": "companion", "presence": "present", "states": []}],
       "visualReview": "auto",
       "text": "\"Meğer öyle değilmiş!\" dedi {{child.name}}. {{companion.name}} başını salladı. İkisi de gülümsedi.",
@@ -205,6 +221,10 @@
     },
     {
       "id": "s34_sc_pw_01",
+      "natureRequire": [
+        "animal",
+        "fantastic"
+      ],
       "visual": [{"subject": "companion", "presence": "present", "states": []}],
       "visualReview": "auto",
       "text": "Rüzgâr esti ve oyun başladı! {{child.name}} koştu, {{companion.name}} zıpladı. İkisi de kahkahalarla güldü.",
@@ -220,6 +240,10 @@
     },
     {
       "id": "s34_sc_pw_02",
+      "natureRequire": [
+        "animal",
+        "fantastic"
+      ],
       "text": "Beklemeye değmişti. Rüzgârla birlikte her şey kolaylaştı. {{child.name}} bir uçtan öbür uca koştu.",
       "requiredSlots": [
         "child.name"
@@ -232,6 +256,10 @@
     },
     {
       "id": "s34_sc_pw_03",
+      "natureRequire": [
+        "animal",
+        "fantastic"
+      ],
       "visual": [{"subject": "companion", "presence": "present", "states": []}],
       "visualReview": "auto",
       "text": "İşte şimdi oldu! {{child.name}} ile {{companion.name}} rüzgârla birlikte koştu, durdu, yine koştu. Çok eğlenceliydi.",
@@ -301,6 +329,10 @@
     },
     {
       "id": "sc3h_h5_05",
+      "natureRequire": [
+        "animal",
+        "fantastic"
+      ],
       "visual": [{"subject": "companion", "presence": "present", "states": []}],
       "visualReview": "auto",
       "text": "Bir adım {{child.name}}, bir adım {{companion.name}}. Sonunda vardılar! İkisi birlikte güldü.",
@@ -316,6 +348,10 @@
     },
     {
       "id": "sc3h_h5_06",
+      "natureRequire": [
+        "animal",
+        "fantastic"
+      ],
       "visual": [{"subject": "companion", "presence": "present", "states": []}],
       "visualReview": "auto",
       "text": "Birlikte daha kolaydı. {{child.name}} ile {{companion.name}} işi bitirdi. İkisi de çok sevindi.",
@@ -331,6 +367,10 @@
     },
     {
       "id": "sc3h_h5_07",
+      "natureRequire": [
+        "animal",
+        "fantastic"
+      ],
       "visual": [{"subject": "companion", "presence": "present", "states": []}],
       "visualReview": "auto",
       "text": "{{child.name}}, {{companion.name}}'in dediği yere baktı. Ve buldu! Sormak iyi gelmişti.",
@@ -346,6 +386,10 @@
     },
     {
       "id": "sc3h_h5_08",
+      "natureRequire": [
+        "animal",
+        "fantastic"
+      ],
       "visual": [{"subject": "discovery", "presence": "present", "states": []}, {"subject": "companion", "presence": "present", "states": []}],
       "visualReview": "auto",
       "text": "{{companion.name}} biliyordu. {{child.name}} gösterilen yere gitti ve {{discovery.name}}'i buldu. Çok sevindi.",
@@ -362,6 +406,10 @@
     },
     {
       "id": "s34_sc_pw_tp_01",
+      "natureRequire": [
+        "animal",
+        "fantastic"
+      ],
       "visual": [{"subject": "companion", "presence": "present", "states": []}],
       "visualReview": "auto",
       "text": "Sonunda rüzgâr geldi! {{child.name}} koşup zıpladı, {{companion.name}} peşinden sekti. Beklemek işe yaramıştı.",
@@ -389,6 +437,10 @@
     },
     {
       "id": "sc3u_tp_01",
+      "natureRequire": [
+        "animal",
+        "fantastic"
+      ],
       "visual": [{"subject": "companion", "presence": "present", "states": []}],
       "visualReview": "auto",
       "text": "Oldu işte! {{child.name}} sırrı bulmuştu. {{companion.name}} sevinçle zıpladı, {{child.name}} kocaman gülümsedi.",
@@ -416,6 +468,10 @@
     },
     {
       "id": "a3_scc_02",
+      "natureRequire": [
+        "animal",
+        "fantastic"
+      ],
       "visual": [{"subject": "companion", "presence": "present", "states": []}],
       "visualReview": "auto",
       "text": "Ve işte oradaydı. {{child.name}} kendi adımlarıyla gelmişti. {{companion.name}} koşup sarıldı.",
@@ -443,6 +499,10 @@
     },
     {
       "id": "a3_scc_04",
+      "natureRequire": [
+        "animal",
+        "fantastic"
+      ],
       "visual": [{"subject": "companion", "presence": "present", "states": []}],
       "visualReview": "auto",
       "text": "Vardı! {{child.name}} el çırptı. {{companion.name}} zıpladı. Ne güzel bir yoldu bu.",
@@ -455,6 +515,564 @@
       ],
       "lengthClass": "solo",
       "move": "a3_scc_04"
+    },
+    {
+      "id": "a3_ja_d01",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} {{companion.name}}'in dediği gibi baktı. İşte görmüştü! \"Buldum!\" dedi. {{companion.name}} el çırptı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "natureRequire": [
+        "person"
+      ],
+      "afterBeat": [
+        "ask_for_help"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_ja_d01"
+    },
+    {
+      "id": "a3_ja_d02",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "Önce yavaşça, sonra yakından baktı {{child.name}}. Ve anladı! {{companion.name}}'e koşup anlattı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "natureRequire": [
+        "person"
+      ],
+      "afterBeat": [
+        "ask_for_help"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_ja_d02"
+    },
+    {
+      "id": "a3_ja_d03",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "\"Demek öyleymiş!\" dedi {{child.name}}. Bir daha yaptı, yine oldu. {{companion.name}} başını salladı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "natureRequire": [
+        "person"
+      ],
+      "afterBeat": [
+        "ask_for_help"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_ja_d03"
+    },
+    {
+      "id": "a3_ja_d04",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} artık biliyordu. Bunu {{companion.name}}'e anlattı. Bu kez {{child.name}} anlattı, {{companion.name}} dinledi.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "natureRequire": [
+        "person"
+      ],
+      "afterBeat": [
+        "ask_for_help"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_ja_d04"
+    },
+    {
+      "id": "a3_ja_d05",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "Oldu! {{child.name}} güldü. {{companion.name}} \"Bunu sen buldun,\" dedi. {{child.name}} bir daha güldü.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "natureRequire": [
+        "person"
+      ],
+      "afterBeat": [
+        "ask_for_help"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_ja_d05"
+    },
+    {
+      "id": "a3_ja_d06",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} parmağıyla gösterdi. \"İşte burası!\" dedi. {{companion.name}} eğilip baktı. Gerçekten de orasıydı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "natureRequire": [
+        "person"
+      ],
+      "afterBeat": [
+        "ask_for_help"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_ja_d06"
+    },
+    {
+      "id": "a3_jh_d01",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "İşte oldu! {{child.name}} ayağa fırladı. {{companion.name}} arkasından kalktı. Beklerken bacakları uyuşmuştu, ikisi de güldü.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "natureRequire": [
+        "person"
+      ],
+      "afterBeat": [
+        "patient_wait"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_jh_d01"
+    },
+    {
+      "id": "a3_jh_d02",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "\"Bak!\" diye fısıldadı {{child.name}}. {{companion.name}} baktı. Tam zamanında olmuştu. İkisi de gözünü ayırmadı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "natureRequire": [
+        "person"
+      ],
+      "afterBeat": [
+        "patient_wait"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_jh_d02"
+    },
+    {
+      "id": "a3_jh_d03",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} gördü! Kısacık sürdü ama gördü. \"Sen de gördün mü?\" dedi. {{companion.name}} başını salladı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "natureRequire": [
+        "person"
+      ],
+      "afterBeat": [
+        "patient_wait"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_jh_d03"
+    },
+    {
+      "id": "a3_jh_d04",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "Birden oldu. {{child.name}} el çırptı. \"Beklemesek göremezdik,\" dedi {{companion.name}}. {{child.name}} güldü ve yeniden oturdu.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "natureRequire": [
+        "person"
+      ],
+      "afterBeat": [
+        "patient_wait"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_jh_d04"
+    },
+    {
+      "id": "a3_jh_d05",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "Önce azıcık oldu, sonra kocaman. {{child.name}}'in ağzı açık kaldı. {{companion.name}} \"Tam vakti,\" dedi.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "natureRequire": [
+        "person"
+      ],
+      "afterBeat": [
+        "patient_wait"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_jh_d05"
+    },
+    {
+      "id": "a3_jh_d06",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} nefesini tuttu. Ve oldu! Nefesini bıraktı, güldü. {{companion.name}} onunla birlikte güldü.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "natureRequire": [
+        "person"
+      ],
+      "afterBeat": [
+        "patient_wait"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_jh_d06"
+    },
+    {
+      "id": "a3_ka_d01",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} {{companion.name}}'in gösterdiği gibi baktı. Ve gördü! \"Buradaymış!\" dedi. {{companion.name}} başını salladı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "natureRequire": [
+        "person"
+      ],
+      "afterBeat": [
+        "ask_for_help"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_ka_d01"
+    },
+    {
+      "id": "a3_ka_d02",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "\"Yaptım!\" dedi {{child.name}}. {{companion.name}} iki elini de uzattı. Çak! Çok güzel ses çıktı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "natureRequire": [
+        "person"
+      ],
+      "afterBeat": [
+        "ask_for_help"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_ka_d02"
+    },
+    {
+      "id": "a3_ka_d03",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} şimdi biliyordu. {{companion.name}}'e baştan anlattı. {{companion.name}} sonuna kadar dinledi. \"Tam öyle,\" dedi.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "natureRequire": [
+        "person"
+      ],
+      "afterBeat": [
+        "ask_for_help"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_ka_d03"
+    },
+    {
+      "id": "a3_ka_d04",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "Bu kez kendi yaptı, hem de tek başına. {{companion.name}} hiç karışmadı. {{child.name}} dönüp ona baktı ve güldü.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "natureRequire": [
+        "person"
+      ],
+      "afterBeat": [
+        "ask_for_help"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_ka_d04"
+    },
+    {
+      "id": "a3_ka_d05",
+      "text": "{{child.name}} bir daha denedi, yavaş yavaş. Oldu! \"Sorduğuma iyi ettim,\" dedi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "natureRequire": [
+        "person"
+      ],
+      "afterBeat": [
+        "ask_for_help"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_ka_d05"
+    },
+    {
+      "id": "a3_ka_d06",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "\"Demek böyleymiş!\" dedi {{child.name}}. {{companion.name}} işine döndü. {{child.name}} ise bir daha, bir daha yaptı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "natureRequire": [
+        "person"
+      ],
+      "afterBeat": [
+        "ask_for_help"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_ka_d06"
+    },
+    {
+      "id": "a3_kh_d01",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "\"Şimdi bak,\" dedi {{companion.name}}. {{child.name}} baktı. Olmuştu! Sandalyesinden fırladı, el çırptı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "natureRequire": [
+        "person"
+      ],
+      "afterBeat": [
+        "patient_wait"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_kh_d01"
+    },
+    {
+      "id": "a3_kh_d02",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} tam esniyordu. Birden oldu! Esnemesi yarım kaldı. {{companion.name}} güldü, o da güldü.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "natureRequire": [
+        "person"
+      ],
+      "afterBeat": [
+        "patient_wait"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_kh_d02"
+    },
+    {
+      "id": "a3_kh_d03",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "Oldu işte! {{child.name}} burnunu yaklaştırıp iyice baktı. \"Ne güzel,\" dedi. {{companion.name}} \"Birlikte bekledik,\" dedi.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "natureRequire": [
+        "person"
+      ],
+      "afterBeat": [
+        "patient_wait"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_kh_d03"
+    },
+    {
+      "id": "a3_kh_d04",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} gözünü hiç ayırmamıştı. Bu yüzden ilk o gördü. \"Oldu, oldu!\" dedi {{companion.name}}'e.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "natureRequire": [
+        "person"
+      ],
+      "afterBeat": [
+        "patient_wait"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_kh_d04"
+    },
+    {
+      "id": "a3_kh_d05",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{companion.name}} başını salladı. \"Tamam, vakti geldi,\" dedi. {{child.name}} yaklaştı. Gerçekten olmuştu.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "natureRequire": [
+        "person"
+      ],
+      "afterBeat": [
+        "patient_wait"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_kh_d05"
+    },
+    {
+      "id": "a3_kh_d06",
+      "text": "Yavaş yavaş oldu, sonra tamam oldu. {{child.name}} derin bir \"Oh\" dedi. Beklerken nefesini tutmuştu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "natureRequire": [
+        "person"
+      ],
+      "afterBeat": [
+        "patient_wait"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_kh_d06"
     }
   ]
 }

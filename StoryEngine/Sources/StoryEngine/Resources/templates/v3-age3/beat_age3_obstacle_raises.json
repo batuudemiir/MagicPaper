@@ -52,6 +52,10 @@
     },
     {
       "id": "a3_ob_d03",
+      "natureRequire": [
+        "animal",
+        "fantastic"
+      ],
       "visual": [
         {
           "subject": "companion",
