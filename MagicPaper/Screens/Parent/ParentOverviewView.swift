@@ -4,18 +4,15 @@ import StoryEngine
 
 /// 29 · Büyükler için (eski Özet, `EbeveynPaneli`).
 ///
-/// 14 Kasım 2026: ebeveyn odası tek sayfa. Sırası: bu hafta (cümle, sayılar,
-/// son masallar) → okuma ve uyku → abonelik → daha fazla (Masal
-/// güvenliği ve Ayarlar, itilen alt sayfalar). Sekme çubuğu yok.
-///
-/// 23 Aralık 2026 (Batuhan): çubuk grafiğin yerine tepede haftanın sokağı
-/// (`WeekStreetScene`); okuma süresi ve uyku saati kendi sayfasında (`ParentReadingView`).
+/// Yalnızca hafta: tepede haftanın sokağı (`WeekStreetScene`, 23 Aralık 2026), sayılar,
+/// son masallar, bu akşamın sorusu. 24 Aralık 2026 (Batuhan): bütün ayarlar tek
+/// yerde, başlıktaki "Ayarlar" düğmesinin arkasında. Abonelikten burada yalnızca o an
+/// bilinmesi gereken kalır: biten Premium, çocuğun dokunduğu kapalı şey, sıradaki hak.
 ///
 /// Ebeveynin sorusu "işe yarıyor mu?". Onay kuyruğu yok (masal onayı 14 Kasım
 /// 2026'da kalktı). Yıldız sayacı yok (karar 7 Ekim 2026).
 struct ParentOverviewView: View {
     @EnvironmentObject private var app: MPAppState
-    @EnvironmentObject private var settings: MPSettingsStore
 
     @ObservedObject private var profileManager = ProfileManager.shared
     @ObservedObject private var storyManager = StoryGenerationManager.shared
@@ -41,14 +38,11 @@ struct ParentOverviewView: View {
                 .fixedSize(horizontal: false, vertical: true)
                 .accessibilityHidden(true)
             if profileManager.profiles.count > 1 { childPicker }
-            if readThisWeek == 0 { moreSection }
             insight
             statsGrid.roomRise()
             if !recentStories.isEmpty { recentSection.roomRise() }
             if let story = ParentQuestion.story(in: childStories) { questionCard(for: story).roomRise() }
-            readingSection
-            subscriptionSection.roomRise()
-            if readThisWeek > 0 { moreSection }
+            subscriptionNotices
         }
         // Huni: ebeveyn "Büyükler için"i buldu (Faz 6).
         .onAppear { MPFunnel().record(.parentRoom) }
@@ -96,32 +90,10 @@ struct ParentOverviewView: View {
 
     /// Grafiğin VoiceOver'daki karşılığı.
     private var weekSpoken: String {
-        guard let average = streak.averageMinutesPerReadingDayThisWeek else {
-            return "Bu hafta henüz okuma kaydı yok."
-        }
-        let days = ["Pt", "Sa", "Ça", "Pe", "Cu", "Ct", "Pz"]
-        let daily = zip(days, streak.minutesThisWeekByDay).map { "\($0) \($1) dakika" }.joined(separator: ", ")
-        return "Okunan günlerde ortalama \(average) dakika. \(daily)"
+        ParentInsight.weekSpoken(minutes: streak.minutesThisWeekByDay,
+                                 average: streak.averageMinutesPerReadingDayThisWeek)
     }
 
-    // MARK: - Okuma ve uyku
-
-    private var readingSection: some View {
-        ParentSection(title: "Okuma ve uyku") {
-            ParentRowButton(systemImage: "moon", tone: .lav, title: "Uyku saati",
-                            subtitle: settings.bedtime
-                                ? MPReminder.clockLabel(hour: settings.bedtimeHour, minute: settings.bedtimeMinute) : "Kapalı") {
-                app.router.parentRoute = .reading
-            }
-            MPRowDivider(area: .parent)
-            ParentRowButton(systemImage: "clock", tone: .peach, title: "Günlük okuma süresi",
-                            subtitle: settings.screenLimit ? "\(settings.screenLimitMinutes) dakika" : "Sınır yok") {
-                app.router.parentRoute = .reading
-            }
-        }
-    }
-
-    /// "Bu hafta · 29 Eylül - 5 Ekim"
     /// Özet açıldıktan kısa süre sonra, sayfa yerleşince.
     private func askForReviewIfDue() async {
         let finished = storyManager.stories.filter(\.isFinished).count
@@ -132,6 +104,7 @@ struct ParentOverviewView: View {
         requestReview()
     }
 
+    /// "Bu hafta · 29 Eylül - 5 Ekim"
     private var weekLabel: String {
         var cal = Calendar(identifier: .gregorian)
         cal.firstWeekday = 2
@@ -290,82 +263,45 @@ struct ParentOverviewView: View {
         }
     }
 
-    // MARK: - Daha fazla
+    // MARK: - Abonelikten haber
 
-    private var moreSection: some View {
-        ParentSection(title: "Daha fazla") {
-            ParentRowButton(systemImage: "checkmark.shield", tone: .mint, title: "Masal güvenliği",
-                            subtitle: "Akşam sırası, konuşalım soruları, yıldızlar") {
-                app.router.parentRoute = .safety
+    /// Söylenecek bir şey yoksa hiç yer tutmaz. Plan ve yönetim: `ParentSubscriptionView`.
+    @ViewBuilder
+    private var subscriptionNotices: some View {
+        if subscriptionManager.hasUnseenLapse && !subscriptionManager.isPremium {
+            MPGroupedList(area: .parent) {
+                ParentRowButton(systemImage: "crown", tone: .yellow, title: "Premium süren doldu",
+                                subtitle: "Açık kalanlar ve yenileme") { showsLapse = true }
             }
-            MPRowDivider(area: .parent)
-            ParentRowButton(systemImage: "gearshape", tone: .lav, title: "Ayarlar",
-                            subtitle: "Profiller, aile, bildirimler, destek") {
-                app.router.parentRoute = .settings
-            }
-            MPRowDivider(area: .parent)
-            ParentRowButton(systemImage: "person.crop.circle", tone: .lav, title: "Hesap",
-                            subtitle: "Oturum, gizlilik ve hesap silme") {
-                app.router.parentRoute = .account
-            }
+            .roomRise()
         }
-    }
-
-    // MARK: - Abonelik
-
-    private var subscriptionSection: some View {
-        VStack(alignment: .leading, spacing: MPSpacing.md) {
-            MPSectionHeader(title: "Abonelik", area: .parent)
-            if case .denied(.waitingForFreeStory(let hours)) =
-                LiveEntitlementService.shared.evaluate(.unlimitedTextStories) {
-                Text("Bir sonraki ücretsiz masal hakkı yaklaşık \(hours) saat içinde açılır.")
-                    .mpText(.footnote)
-                    .foregroundStyle(MPColor.textSecondary)
-            }
+        // Çocuğun dokunduğu kapalı şey: bilgi, satış değil. "Tamam" siler.
+        if let entry = lockedInterest, !subscriptionManager.isPremium {
             MPCard(area: .parent) {
-                HStack(spacing: MPSpacing.md) {
-                    MPIconTile(systemImage: "crown", tone: .yellow, size: 48)
-                        .accessibilityHidden(true)
-                    VStack(alignment: .leading, spacing: 1) {
-                        Text(subscriptionManager.isPremium ? "MagicPaper Premium" : "Ücretsiz plan")
-                            .mpText(.cardTitle).foregroundStyle(MPColor.textPrimary)
-                        Text(subscriptionManager.isPremium ? "Abonelik açık"
-                             : (subscriptionManager.hasUnseenLapse ? "Premium süren doldu" : "Temel masallar"))
-                            .mpText(.footnote).foregroundStyle(MPColor.textSecondary)
-                    }
-                    Spacer(minLength: MPSpacing.sm)
-                    if subscriptionManager.hasUnseenLapse && !subscriptionManager.isPremium {
-                        MPButton(title: "Ayrıntı", kind: .secondary, size: .small) { showsLapse = true }
-                    } else if subscriptionManager.isPremium {
-                        Link("Aboneliği yönet", destination: URL(string: "https://apps.apple.com/account/subscriptions")!)
-                            .mpText(.supporting)
-                            .foregroundStyle(MPColor.actionPrimary)
-                            .frame(minHeight: MPSize.minTouchParent)
-                    } else {
-                        MPButton(title: "Planlar", kind: .secondary, size: .small) { app.openPaywall() }
-                    }
-                }
-            }
-            // Çocuğun dokunduğu kapalı şey: bilgi, satış değil. "Tamam" siler.
-            if let entry = lockedInterest, !subscriptionManager.isPremium {
-                MPCard(area: .parent) {
-                    VStack(alignment: .leading, spacing: MPSpacing.sm) {
-                        Text(MPLockedInterest.sentence(for: entry))
-                            .mpText(.body).foregroundStyle(MPColor.textPrimary)
-                            .fixedSize(horizontal: false, vertical: true)
-                        Text("Bu Premium'da açık. Çocuğa fiyat ya da teklif gösterilmedi; karar senin.")
-                            .mpText(.footnote).foregroundStyle(MPColor.textSecondary)
-                            .fixedSize(horizontal: false, vertical: true)
-                        HStack(spacing: MPSpacing.sm) {
-                            MPButton(title: "Planlara bak", kind: .secondary, size: .small) { app.openPaywall() }
-                            MPButton(title: "Tamam", kind: .ghost, size: .small) {
-                                MPLockedInterest.clear()
-                                lockedInterest = nil
-                            }
+                VStack(alignment: .leading, spacing: MPSpacing.sm) {
+                    Text(MPLockedInterest.sentence(for: entry))
+                        .mpText(.body).foregroundStyle(MPColor.textPrimary)
+                        .fixedSize(horizontal: false, vertical: true)
+                    Text("Bu Premium'da açık. Çocuğa fiyat ya da teklif gösterilmedi; karar senin.")
+                        .mpText(.footnote).foregroundStyle(MPColor.textSecondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                    HStack(spacing: MPSpacing.sm) {
+                        MPButton(title: "Planlara bak", kind: .secondary, size: .small) { app.openPaywall() }
+                        MPButton(title: "Tamam", kind: .ghost, size: .small) {
+                            MPLockedInterest.clear()
+                            lockedInterest = nil
                         }
                     }
                 }
             }
+            .roomRise()
+        }
+        if case .denied(.waitingForFreeStory(let hours)) =
+            LiveEntitlementService.shared.evaluate(.unlimitedTextStories) {
+            Text("Bir sonraki ücretsiz masal hakkı yaklaşık \(hours) saat içinde açılır.")
+                .mpText(.footnote).foregroundStyle(MPColor.textSecondary)
+                .fixedSize(horizontal: false, vertical: true)
+                .roomRise()
         }
     }
 }
@@ -373,5 +309,4 @@ struct ParentOverviewView: View {
 #Preview("29 · Büyükler için") {
     ParentOverviewView()
         .environmentObject(MPAppState())
-        .environmentObject(MPSettingsStore.shared)
 }

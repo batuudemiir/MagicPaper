@@ -46,6 +46,8 @@ struct StoryReaderView: View {
     @State private var budgetTask: Task<Void, Never>?
     /// Bugünün payı bitti — okuma burada durur.
     @State private var budgetSpent = false
+    /// "15 dakika daha" kapının arkasında: kapı açık mı.
+    @State private var asksMoreTime = false
     /// "Az kaldı" bir kez söylenir.
     @State private var warnedAboutBudget = false
     /// "Konuşalım" kartı açık mı (Faz 11).
@@ -227,9 +229,13 @@ struct StoryReaderView: View {
                                  page: model.currentPage.map {
                                      StoryPageView(page: $0, model: model, app: app, settings: settings, theme: theme)
                                  },
-                                 readerSafeTop: model.readerSafeTop, onClose: close)
+                                 readerSafeTop: model.readerSafeTop, onMoreTime: { asksMoreTime = true },
+                                 onClose: close)
                     .transition(.opacity)
             }
+        }
+        .fullScreenCover(isPresented: $asksMoreTime) {
+            ParentalGateView(onSuccess: giveMoreTime, onCancel: { asksMoreTime = false })
         }
         .sheet(isPresented: $showReaderSettings, onDismiss: scheduleAutoHide) {
             ReaderSettingsSheet(hasFamilyVoice: MPNarration.isAvailable(for: story.id),
@@ -466,7 +472,8 @@ struct StoryReaderView: View {
     private func budget(startedAt: Double) -> MPReadingBudget {
         MPReadingBudget(
             isEnabled: settings.screenLimit,
-            dailyLimitMinutes: settings.screenLimitMinutes,
+            dailyLimitMinutes: settings.limitMinutes(for: streak.profileID)
+                + MPExtraTime.minutes(for: streak.profileID),
             secondsBeforeSession: startedAt
         )
     }
@@ -520,6 +527,19 @@ struct StoryReaderView: View {
         // Masalı çocuk bırakmadı, gün bitti: yarıda bırakma sayılmaz.
         recordSession(interrupted: true)
         withAnimation(MP.M.gated(MP.M.easeOut)) { budgetSpent = true }
+    }
+
+    /// Kapıyı ebeveyn açtı: masal kaldığı sayfadan 15 dakika daha sürer. Önceki
+    /// oturum kapandı; devamı yeni bir oturumdur.
+    private func giveMoreTime() {
+        MPExtraTime.add(for: streak.profileID, limitMinutes: settings.limitMinutes(for: streak.profileID),
+                        secondsToday: streak.secondsToday)
+        asksMoreTime = false
+        warnedAboutBudget = false
+        recorder = ReadingSessionRecorder(story: story)
+        withAnimation(MP.M.gated(MP.M.easeOut)) { budgetSpent = false }
+        // Kapı kapanırken okuyucu "öne döndü" haberi almaz; sayaç burada başlar.
+        resumeReading()
     }
 
     /// Oturumun kaydı: çocuğun kendi okuma kaydı ve, ebeveyn izin verdiyse,

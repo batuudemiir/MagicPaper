@@ -30,7 +30,7 @@ enum LocalDataEraser {
         MPStreak.eraseAllLedgers(in: defaults)
         MPBadgeStore.eraseAll(in: defaults)
         let childKeyPrefixes = [
-            "mp_avatarColor_", MPStarWalletStore.keyPrefix, HeroLookStore.keyPrefix,
+            "mp_avatarColor_", MPStarWalletStore.keyPrefix, HeroLookStore.keyPrefix, MPExtraTime.keyPrefix,
             SpecialDayStore.keyPrefix, "read_history_", "mp_family_membership_",
             StoryGenerationManager.undecodableBackupPrefix, "mp_classicToday.", "mp_classicProgress.",
         ]
@@ -58,7 +58,10 @@ enum LocalDataEraser {
         SyncLedgerStore().erase()
         ParentConsentStore(defaults: defaults).erase()
         // Büyük şifresi ailenindir: silinince ya da çıkış yapılınca yeniden kurulur.
-        if defaults == .standard { ParentAccess.shared.erase() }
+        if defaults == .standard {
+            ParentAccess.shared.erase()
+            MPSettingsStore.shared.childLimits = [:]
+        }
         // Widget'ların kaydı (FAZ 19): masal başlıkları ve okuma günleri.
         MPSurfaceSync.erase()
         MPSleepActivity.endAll()

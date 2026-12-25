@@ -244,13 +244,7 @@ struct ReaderSettingsSheet: View {
 
     private func toggleRow(icon: String, tone: MPWorldTone, title: String, subtitle: String?,
                            isOn: Binding<Bool>) -> some View {
-        MPListRow(systemImage: icon, tone: tone, title: title, subtitle: subtitle) {
-            Toggle(isOn: isOn) { EmptyView() }
-                .toggleStyle(MPSwitchStyle()).fixedSize()
-        }
-        .accessibilityElement(children: .combine)
-        .accessibilityValue(isOn.wrappedValue ? "Açık" : "Kapalı")
-        .accessibilityAction { isOn.wrappedValue.toggle() }
+        MPSwitchRow(systemImage: icon, tone: tone, title: title, subtitle: subtitle, isOn: isOn)
     }
 
     private func group<Content: View>(_ title: String, @ViewBuilder content: () -> Content) -> some View {

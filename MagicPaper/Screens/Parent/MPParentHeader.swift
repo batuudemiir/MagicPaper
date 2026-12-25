@@ -2,15 +2,15 @@ import SwiftUI
 
 /// Ebeveyn alanındaki her sayfanın tek üst satırı (Design law, Üst başlıklar).
 ///
-/// - Kök sayfa (29 · Özet, 31 · Güvenlik, 32 · Ayarlar): `MPParentHeader(title:subtitle:)`.
-///   Solda büyük başlık ve alt satır, sağda "Çocuk modu". Çocuk moduna dönüş kapısızdır.
+/// - Kök sayfa ("Büyükler için"): `MPParentHeader(title:subtitle:)`. Büyük başlık, altında
+///   hep aynı yerde iki düğme: "Ayarlar" ve "Çocuk modu" (24 Aralık 2026; Ayarlar önceden
+///   sayfanın bazen başında, bazen sonunda bir satırdı). Çocuk moduna dönüş kapısızdır.
 /// - Alt sayfa (Masal kitabı, Aile, Kendi sesin…): `MPParentHeader(title:subtitle:onBack:)`.
 ///   Solda "Geri", yanında küçük başlık. `onBack` nil ise geri düğmesi gizlenir
 ///   (ör. hesap silinirken), "Çocuk modu" alt sayfada hiç görünmez.
 ///
 /// Yatay ve üst boşluğu sayfa verir (`MPSpacing.screenH`, `MPSpacing.lg`);
-/// başlık kendi kenar boşluğunu eklemez. Erişilebilirlik boyutlarında
-/// "Çocuk modu" başlığın üstüne çıkar, aynı satırda başlık kesiliyordu (FAZ 10).
+/// başlık kendi kenar boşluğunu eklemez.
 struct MPParentHeader: View {
     @EnvironmentObject private var app: MPAppState
 
@@ -25,7 +25,7 @@ struct MPParentHeader: View {
     private let isRoot: Bool
     private let onBack: (() -> Void)?
 
-    /// Kök sayfa: büyük başlık + "Çocuk modu".
+    /// Kök sayfa: büyük başlık, "Ayarlar" ve "Çocuk modu".
     init(title: String, subtitle: String? = nil) {
         self.title = title
         self.subtitle = subtitle
@@ -51,16 +51,19 @@ struct MPParentHeader: View {
                     }
                     titleBlock
                 }
-            } else if dynamicTypeSize.isAccessibilitySize {
-                VStack(alignment: .leading, spacing: MPSpacing.sm) {
-                    exitButton
-                    titleBlock
-                }
             } else {
-                HStack(alignment: .top, spacing: MPSpacing.md) {
+                VStack(alignment: .leading, spacing: MPSpacing.md) {
                     titleBlock
-                    Spacer(minLength: 0)
-                    exitButton
+                    // En büyük yazıda düğmeler alt alta: "Çocuk modu" yanına sığmaz.
+                    (dynamicTypeSize.isAccessibilitySize ? AnyLayout(VStackLayout(alignment: .leading, spacing: MPSpacing.sm))
+                                                         : AnyLayout(HStackLayout(spacing: MPSpacing.sm))) {
+                        capsule("Ayarlar", icon: "gearshape") { app.router.parentRoute = .settings }
+                            .accessibilityHint("Süre, uyku saati, sesler, abonelik ve hesap")
+                        capsule("Çocuk modu", icon: "rectangle.portrait.and.arrow.right") {
+                            app.router.leaveRoom(still: reduceMotion || voiceOver)
+                        }
+                        .accessibilityHint("Çocuğun kaldığı sayfaya döner")
+                    }
                 }
             }
         }
@@ -82,23 +85,22 @@ struct MPParentHeader: View {
         }
     }
 
-    private var exitButton: some View {
-        Button { app.router.leaveRoom(still: reduceMotion || voiceOver) } label: {
+    private func capsule(_ title: String, icon: String, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
             Label {
-                Text("Çocuk modu")
+                Text(LocalizedStringKey(title))
             } icon: {
-                MPIcon("rectangle.portrait.and.arrow.right", size: MP.G.sm, weight: .semibold)
+                MPIcon(icon, size: MP.G.sm, weight: .semibold)
             }
-                .mpText(.footnote)
-                .fontWeight(.heavy)
-                .foregroundStyle(MPColor.textPrimary)
-                .padding(.horizontal, MPSpacing.md)
-                .frame(minHeight: MPSize.minTouchParent)
-                .background(MPColor.backgroundSurface, in: Capsule())
-                .overlay(Capsule().strokeBorder(MPColor.borderParentControl, lineWidth: 1.5))
+            .mpText(.footnote)
+            .fontWeight(.heavy)
+            .foregroundStyle(MPColor.textPrimary)
+            .padding(.horizontal, MPSpacing.lg)
+            .frame(minHeight: MPSize.minTouchParent)
+            .background(MPColor.backgroundSurface, in: Capsule())
+            .overlay(Capsule().strokeBorder(MPColor.borderParentControl, lineWidth: 1.5))
         }
         .buttonStyle(MPPressStyle())
-        .accessibilityHint("Çocuğun kaldığı sayfaya döner")
     }
 }
 
@@ -147,11 +149,6 @@ struct ParentToggleRow: View {
     @Binding var isOn: Bool
 
     var body: some View {
-        MPListRow(systemImage: systemImage, tone: tone, title: title, subtitle: subtitle) {
-            Toggle(isOn: $isOn) { EmptyView() }.toggleStyle(MPSwitchStyle()).fixedSize()
-        }
-        .accessibilityElement(children: .combine)
-        .accessibilityValue(isOn ? "Açık" : "Kapalı")
-        .accessibilityAction { isOn.toggle() }
+        MPSwitchRow(systemImage: systemImage, tone: tone, title: title, subtitle: subtitle, isOn: $isOn)
     }
 }

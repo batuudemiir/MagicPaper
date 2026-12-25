@@ -76,9 +76,11 @@ final class AccessibilityAuditTests: XCTestCase {
         try audit(app, types: types)
     }
 
-    private func auditParentTab(_ tab: String, file: StaticString = #filePath, line: UInt = #line) throws {
-        let app = launch(["-mpStartParent", "YES", "-mpParentTab", tab])
-        // Kök sayfada "Çocuk modu", alt sayfada (Güvenlik, Ayarlar; 14 Kasım) "Geri" görünür.
+    /// `page`: `MPParentRoute` adı; yoksa kök sayfa.
+    private func auditParent(_ page: String? = nil, _ arguments: [String] = [],
+                             file: StaticString = #filePath, line: UInt = #line) throws {
+        let app = launch(["-mpStartParent", "YES"] + (page.map { ["-mpParentRoute", $0] } ?? []) + arguments)
+        // Kök sayfada "Çocuk modu", alt sayfada "Geri" görünür.
         let ready = app.buttons.matching(NSPredicate(format: "label IN %@", ["Çocuk modu", "Geri"])).firstMatch
         XCTAssertTrue(ready.waitForExistence(timeout: 15), file: file, line: line)
         // Oda kayarak açılır; hareket halindeki yazı "kesik" ölçülüyor.
@@ -91,9 +93,53 @@ final class AccessibilityAuditTests: XCTestCase {
     func testAuditLibrary() throws { try auditKidTab("library") }
     func testAuditProfile() throws { try auditKidTab("corner") }
 
-    func testAuditParentOverview() throws { try auditParentTab("overview") }
-    func testAuditParentSafety() throws { try auditParentTab("safety") }
-    func testAuditParentSettings() throws { try auditParentTab("settings") }
+    func testAuditParentOverview() throws { try auditParent() }
+    func testAuditParentSettings() throws { try auditParent("settings") }
+    func testAuditParentEvening() throws { try auditParent("evening") }
+    func testAuditParentReading() throws { try auditParent("reading", ["-mp_screenLimit", "YES"]) }
+    func testAuditParentSound() throws { try auditParent("sound") }
+    func testAuditParentStars() throws { try auditParent("stars") }
+    func testAuditParentSubscription() throws { try auditParent("subscription") }
+    func testAuditParentAccount() throws { try auditParent("account") }
+    func testAuditParentPrivacy() throws { try auditParent("privacy") }
+    func testAuditParentSupport() throws { try auditParent("support") }
+
+    func testAuditParentDoor() throws {
+        let app = launch(["-mpStartTab", "corner", "-mpParentCode", "2468"])
+        let door = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", "Büyükler için")).firstMatch
+        XCTAssertTrue(door.waitForExistence(timeout: 15))
+        NavigationFlowTests.waitUntilStill(door)
+        door.tap()
+        XCTAssertTrue(app.buttons["gateKey.1"].waitForExistence(timeout: 5))
+        Thread.sleep(forTimeInterval: 1)
+        // Yazı büyümesi dışarıda: kapı kaydırılmayan tek ekrandır, yazısı bilerek
+        // `accessibility2`'de durur (`ParentDoorGate`). Kesilme ve dokunma alanı denetlenir.
+        try audit(app, types: XCUIAccessibilityAuditType.all.subtracting([.contrast, .dynamicType]))
+    }
+
+    /// Çocuğun sayfasına Ayarlar'daki evinden girilir.
+    func testAuditParentChildPage() throws {
+        let app = launch(["-mpStartParent", "YES", "-mpParentRoute", "settings"])
+        // Simülatörde başka profiller olabilir: ilk ev, adı ne olursa olsun.
+        let house = app.buttons["childHouse.0"]
+        XCTAssertTrue(house.waitForExistence(timeout: 15))
+        NavigationFlowTests.waitUntilStill(house)
+        house.tap()
+        let row = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", "Ad, renk ve yaş")).firstMatch
+        XCTAssertTrue(row.waitForExistence(timeout: 5))
+        Thread.sleep(forTimeInterval: 1)
+        try audit(app)
+    }
+
+    func testParentPagesAtLargestTextSize() throws {
+        for page in ["settings", "evening", "reading", "support"] {
+            let app = launch(["-mpStartParent", "YES", "-mpParentRoute", page, "-mp_screenLimit", "YES",
+                              "-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"])
+            XCTAssertTrue(app.buttons["Geri"].waitForExistence(timeout: 15), page)
+            Thread.sleep(forTimeInterval: 1)
+            try audit(app, types: [.dynamicType, .textClipped])
+        }
+    }
 
     /// Ebeveyn odası açıkken arkadaki çocuk ekranı VoiceOver'a kapalı olmalı. Bugün
     /// `accessibilityHidden`, `isModal` ve `opacity` XCUITest ağacından düşürmüyor.
