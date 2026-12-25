@@ -12,6 +12,8 @@ ninnisiyle kitaba döner. Kapakta bir ad boş kalır: "O kahraman sensin." Ragi 
 - Hareketi Azalt açıkken oynamaz, sakin karşılama gelir.
 - Dosya yoksa ya da açılamazsa yazı ve düşen yıldızlı eski açılış gelir.
 - Ayarlar > "Onboarding dene" filmi de oynatır.
+- Karşılama film oynarken görünmeden kurulur, sonda yalnız yükselir (`IntroFilmStage`). Sonda
+  kurulursa film donuyor ve kısa bir beyaz ekran geliyordu.
 - Ses: sessize alma anahtarına uyar; altyazı filmin içindedir.
 
 ## Dosyalar
