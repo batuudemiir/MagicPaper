@@ -674,6 +674,8 @@ struct StoryReaderView: View {
         model.readerSafeTop = proxy.safeAreaInsets.top
         model.readerSafeHeight = proxy.size.height
         model.readerSafeBottom = proxy.safeAreaInsets.bottom
+        model.readerSides = ReaderSides(leading: proxy.safeAreaInsets.leading, trailing: proxy.safeAreaInsets.trailing,
+                                        width: proxy.size.width)
     }
 
     private func toggleFavorite() {

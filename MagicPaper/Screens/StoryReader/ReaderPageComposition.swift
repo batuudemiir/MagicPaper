@@ -4,6 +4,15 @@ enum ReaderPageComposition: Equatable {
     case scene, spot, text
 }
 
+/// Sayfanın iki yanı ve aradaki genişlik.
+struct ReaderSides: Equatable {
+    var leading: CGFloat = 0
+    var trailing: CGFloat = 0
+    /// Güvenli alanın genişliği.
+    var width: CGFloat = 0
+    var content: CGFloat { max(0, width - leading - trailing) }
+}
+
 /// Metne ayrılan alan önce gelir. Kararlar kâğıttan ve gerçek görünüm
 /// ölçülerinden çıkar; ekran veya çocuğun adı üzerinden tahmin yapılmaz.
 enum ReaderPageLayout {
@@ -51,6 +60,17 @@ enum ReaderPageLayout {
     /// sol üstteki kapat düğmesinin altına akmaz.
     static func missingTopInset(readerSafeTop: CGFloat, pageTop: CGFloat) -> CGFloat {
         max(0, readerSafeTop - max(pageTop, 0))
+    }
+
+    /// Yatay ekranda kamera kesiği: yaprak tam genişlikteyse satırların baş ve sonu
+    /// kesiğin altında kalıyordu (26 Aralık 2026). Yaprağın yeri değil genişliği
+    /// karşılaştırılır; sayfa kayarken yer değişir, boşluk oynamamalı.
+    static func sideInsets(safe: ReaderSides, pageWidth: CGFloat, gutter: CGFloat) -> ReaderSides {
+        let total = safe.leading + safe.trailing
+        guard total > 0, safe.width > 0 else { return ReaderSides(leading: gutter, trailing: gutter, width: pageWidth) }
+        let missing = min(max((pageWidth - safe.width) / total, 0), 1)
+        return ReaderSides(leading: max(gutter, safe.leading * missing + MP.S.x4),
+                           trailing: max(gutter, safe.trailing * missing + MP.S.x4), width: pageWidth)
     }
 
     static func spotSize(width: CGFloat, height: CGFloat, accessibility: Bool) -> CGSize {

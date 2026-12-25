@@ -47,6 +47,8 @@ final class StoryReaderModel: ObservableObject {
     /// Güvenli alanın yüksekliği. Yaprak tam ekransa altta eksik kalan pay bundan çıkar.
     @Published var readerSafeHeight: CGFloat = 0
     @Published var readerSafeBottom: CGFloat = 0
+    /// Yatay ekranda kamera kesiği ve güvenli alanın genişliği.
+    @Published var readerSides = ReaderSides()
 
     /// Uyku masalı ya da uyku saati: yıldızlı patika, sessiz sayfa.
     @Published var night = false

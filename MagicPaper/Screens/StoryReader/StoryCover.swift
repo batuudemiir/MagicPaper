@@ -72,6 +72,7 @@ struct StoryCover: View {
     var readingDuration: String? = nil
     /// Okuyucunun üst güvenli alanı; yaprağa ulaşmayan kısmı eklenir.
     var readerSafeTop: CGFloat = 0
+    var readerSides = ReaderSides()
     var onChooseListening: (Bool) -> Void = { _ in }
 
     @State private var fileImage: UIImage?
@@ -82,7 +83,8 @@ struct StoryCover: View {
             ReaderPaper(theme: theme)
 
             GeometryReader { geo in
-                let gutter = StoryPageView.gutter
+                let sides = ReaderPageLayout.sideInsets(safe: readerSides, pageWidth: geo.size.width, gutter: StoryPageView.gutter)
+                let gutter = max(sides.leading, sides.trailing)
                 let width = geo.size.width - gutter * 2
                 // Kapat kapakta da görünür. Kapak onun altından başlar; yoksa düğme
                 // yüzün sol üstündeki başlığın ilk harfini örtüyordu (25 Aralık 2026).
@@ -214,7 +216,7 @@ struct StoryCover: View {
 extension StoryCover {
     /// Okuyucunun kapak yaprağı.
     init(story: ReaderStory, theme: MP.ReadTheme, listens: Bool? = nil, readingDuration: String? = nil,
-         readerSafeTop: CGFloat = 0,
+         readerSafeTop: CGFloat = 0, readerSides: ReaderSides = ReaderSides(),
          onChooseListening: @escaping (Bool) -> Void = { _ in }) {
         self.init(title: story.title,
                   childName: story.childName,
@@ -232,6 +234,7 @@ extension StoryCover {
                   listens: listens,
                   readingDuration: readingDuration,
                   readerSafeTop: readerSafeTop,
+                  readerSides: readerSides,
                   onChooseListening: onChooseListening)
     }
 

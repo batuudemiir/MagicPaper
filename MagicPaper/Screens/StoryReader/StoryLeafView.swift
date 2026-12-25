@@ -34,7 +34,7 @@ struct StoryLeafView: View {
                        listens: canListen ? app.readerShouldSpeak(settings: settings) : nil,
                        // Çocuğa okuma süresi gösterilmez (24 Kasım 2026 kararı).
                        readingDuration: nil,
-                       readerSafeTop: model.readerSafeTop) { listen in
+                       readerSafeTop: model.readerSafeTop, readerSides: model.readerSides) { listen in
                 MPHaptics.selection()
                 app.readerVoiceChoice = listen
                 // Ayarın kendisi değişmez: seçim bu okumaya ait.
@@ -43,6 +43,7 @@ struct StoryLeafView: View {
 
         case .dedication:
             StoryDedicationLeaf(dedication: model.story.dedication, theme: theme, readSize: app.readSize,
+                                readerSides: model.readerSides,
                                 isCurrent: model.leafIndex == index,
                                 alreadyWritten: model.dedicationWritten,
                                 onWritten: { model.dedicationWritten = true })
@@ -108,6 +109,7 @@ extension StoryPageView {
             readerSafeTop: model.readerSafeTop,
             readerSafeHeight: model.readerSafeHeight,
             readerSafeBottom: model.readerSafeBottom,
+            readerSides: model.readerSides,
             rise: rise,
             night: model.night,
             // Gece kâğıdı uyku masalında sayfa sayfa koyulaşır.

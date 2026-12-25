@@ -89,6 +89,17 @@ final class ReaderPageCompositionTests: XCTestCase {
         XCTAssertEqual(ReaderPageLayout.missingBottomInset(readerSafeTop: 0, readerSafeHeight: 0, readerSafeBottom: 0, pageBottom: 852), 0)
     }
 
+    func testLandscapeTextClearsTheCameraCutout() {
+        let safe = ReaderSides(leading: 62, trailing: 62, width: 750)
+        // Yaprak tam ekran: kesik ve biraz nefes. Güvenli alandaysa yalnızca kenar boşluğu.
+        let full = ReaderPageLayout.sideInsets(safe: safe, pageWidth: 874, gutter: 28)
+        XCTAssertGreaterThan(full.leading, 62)
+        XCTAssertGreaterThan(full.trailing, 62)
+        XCTAssertEqual(ReaderPageLayout.sideInsets(safe: safe, pageWidth: 750, gutter: 28).leading, 28)
+        let portrait = ReaderPageLayout.sideInsets(safe: ReaderSides(width: 402), pageWidth: 402, gutter: 28)
+        XCTAssertEqual(portrait, ReaderSides(leading: 28, trailing: 28, width: 402))
+    }
+
     func testTextStartsBelowCloseButtonEvenWithoutPageSafeArea() {
         XCTAssertGreaterThan(ReaderPageLayout.topChromeClearance, MP.S.tapMin)
         // Yaprak güvenli alanı aldıysa eksik yok; almadıysa okuyucununki eklenir.

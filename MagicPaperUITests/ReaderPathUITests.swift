@@ -125,6 +125,20 @@ final class ReaderPathUITests: XCTestCase {
         snap("kapak")
     }
 
+    /// Yatayda satır başları kamera kesiğinin altına girmesin.
+    func testLandscapePagesClearTheCutout() {
+        defer { XCUIDevice.shared.orientation = .portrait }
+        for side in [UIDeviceOrientation.landscapeLeft, .landscapeRight] {
+            XCUIDevice.shared.orientation = side
+            for (kind, page) in [("day", 1), ("older", 2)] {
+                let app = open(kind, page: page)
+                sleep(2)
+                snap("yatay-\(side == .landscapeLeft ? "sol" : "sag")-\(kind)-\(page + 1)")
+                app.terminate()
+            }
+        }
+    }
+
     func testLastPageHandsOverToTheEnding() {
         let app = open("day", page: 7)
         let finish = app.buttons["Masalı bitir"]

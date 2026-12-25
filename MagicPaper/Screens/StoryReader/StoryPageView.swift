@@ -45,6 +45,8 @@ struct StoryPageView: View {
     var readerSafeTop: CGFloat = 0
     var readerSafeHeight: CGFloat = 0
     var readerSafeBottom: CGFloat = 0
+    /// Yatay ekranda kamera kesiğinin payı.
+    var readerSides = ReaderSides()
     /// Resmin duruşu; masal sonu ve okuma vakti sahnesinde hep yerinde.
     var rise: ReaderArtRise = .still
     /// Uyku masalı: resim kalkmaz, belirir.
@@ -80,6 +82,11 @@ struct StoryPageView: View {
         ReaderPageLayout.missingTopInset(readerSafeTop: readerSafeTop,
                                          pageTop: geo.frame(in: .global).minY)
             + ReaderPageLayout.topChromeClearance
+    }
+
+    /// Metnin iki yanı: kenar boşluğu, yatayda kamera kesiğinden az değil.
+    private func sides(_ geo: GeometryProxy) -> ReaderSides {
+        ReaderPageLayout.sideInsets(safe: readerSides, pageWidth: geo.size.width, gutter: StoryPageView.gutter)
     }
 
     private func bottomClearance(_ geo: GeometryProxy) -> CGFloat {
@@ -120,7 +127,8 @@ struct StoryPageView: View {
                         spotHeader(in: geo)
                     }
                     textColumn(in: geo)
-                        .padding(.horizontal, StoryPageView.gutter)
+                        .padding(.leading, sides(geo).leading)
+                        .padding(.trailing, sides(geo).trailing)
                 }
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
                 // Resimsiz sayfada metin üst denetimlerin (kapat, kalp, Aa)
@@ -225,7 +233,7 @@ struct StoryPageView: View {
     private func spotHeader(in geo: GeometryProxy) -> some View {
         let top = topInset(geo)
         let size = ReaderPageLayout.spotHeaderSize(
-            width: max(0, geo.size.width - StoryPageView.gutter * 2),
+            width: sides(geo).content,
             pageHeight: geo.size.height,
             contentHeight: max(0, geo.size.height - top - bottomClearance(geo)),
             accessibility: typeSize.isAccessibilitySize)
@@ -243,7 +251,8 @@ struct StoryPageView: View {
     /// Illustration and narrative share one scroll container when the reading viewport is constrained.
     private func scrollingSpot(in geo: GeometryProxy) -> some View {
         let top = topInset(geo)
-        let width = max(0, geo.size.width - StoryPageView.gutter * 2)
+        let sides = self.sides(geo)
+        let width = sides.content
         let viewportHeight = max(0, geo.size.height - top - bottomClearance(geo))
         let size = ReaderPageLayout.scrollingSpotSize(width: width, pageHeight: geo.size.height)
         let narrativeHeight = ReaderPageLayout.spotNarrativeMinimumHeight(
@@ -261,7 +270,8 @@ struct StoryPageView: View {
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .frame(minHeight: narrativeHeight, alignment: .center)
             }
-            .padding(.horizontal, StoryPageView.gutter)
+            .padding(.leading, sides.leading)
+            .padding(.trailing, sides.trailing)
         }
         .scrollBounceBehavior(.basedOnSize)
         .scrollIndicators(.hidden)
@@ -288,7 +298,8 @@ struct StoryPageView: View {
                 .accessibilityHidden(page.imageLabel == nil)
             GeometryReader { right in
                 textColumn(in: right)
-                    .padding(.horizontal, StoryPageView.gutter + MP.S.x4)
+                    .padding(.leading, StoryPageView.gutter + MP.S.x4)
+                    .padding(.trailing, max(StoryPageView.gutter + MP.S.x4, sides(geo).trailing))
                     .padding(.top, topInset(geo))
                     .padding(.bottom, bottomClearance(geo))
             }
