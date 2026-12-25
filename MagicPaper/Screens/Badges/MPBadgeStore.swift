@@ -51,7 +51,7 @@ struct MPBadgeStore {
             case .original: ledger.originals.insert(id)
             case .classic:
                 ledger.classics.insert(id)
-                if let stage = stage(of: uuid) { ledger.stages.insert(stage.rawValue) }
+                if let stage = Self.stage(of: uuid) { ledger.stages.insert(stage.rawValue) }
             case nil:       break
             }
         }
