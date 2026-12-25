@@ -710,8 +710,11 @@ public struct OfflineStoryComposer: Sendable {
         // masallar bit bit aynı.
         // 24 Aralık 2026: öncelik yalnızca çocuğun son masallarında okumadığı
         // dünya satırının. Okunmuşsa bütün havuzdan, soğuma ağırlığıyla seçilir.
+        // 25 Aralık 2026: seri bölümünde "okunmuş" serinin kendi satırlarıdır.
         let world = pool.filter { line in
-            line.isWorldLine(for: content.setting) && !recentVariants.contains { $0.contains(line.id) }
+            line.isWorldLine(for: content.setting)
+                && !recentVariants.contains { $0.contains(line.id) }
+                && episode?.avoiding.contains(line.id) != true
         }
         var choices = world.isEmpty ? pool : world
 

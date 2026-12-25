@@ -2152,7 +2152,8 @@
         "impliesPresence",
         "isFragmentary",
         "isBeautiful",
-        "isVisible"
+        "isVisible",
+        "isUnexplained"
       ],
       "isProperNoun": false,
       "hasPossessiveEnding": false,
@@ -2180,7 +2181,6 @@
       "traits": [
         "emitsSignal",
         "isBeautiful",
-        "isUnexplained",
         "isVisible"
       ],
       "isProperNoun": false,
@@ -2268,7 +2268,6 @@
       "traits": [
         "impliesPresence",
         "isFragmentary",
-        "isUnexplained",
         "isVisible"
       ],
       "isProperNoun": false,
