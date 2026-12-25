@@ -7,7 +7,7 @@ struct BadgeStarSkyView: View {
     let ledger: MPBadgeLedger
     let onBack: () -> Void
 
-    @Environment(\.locale) private var locale
+    @Environment(\.locale) private var interfaceLocale
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.ragiHoldsStill) private var holdsStill
     @Environment(\.dynamicTypeSize) private var typeSize
@@ -103,10 +103,10 @@ struct BadgeStarSkyView: View {
 
     private var detail: String {
         let level = levels[shown]
-        if shown >= reached { return MPAppLanguage.interfaceText(level.lockedHint, locale: locale) }
-        if shown == reached - 1 { return MPAppLanguage.interfaceFormat("Şimdi buradasın. %@ yıldızın var.", locale: locale, String(score)) }
-        return ledger.starLevels[level.id].map { MPBadgeCopy.reachedLine($0, locale: locale) }
-            ?? MPAppLanguage.interfaceText("Bu kata ulaştın.", locale: locale)
+        if shown >= reached { return MPAppLanguage.interfaceText(level.lockedHint, locale: interfaceLocale) }
+        if shown == reached - 1 { return MPAppLanguage.interfaceFormat("Şimdi buradasın. %@ yıldızın var.", locale: interfaceLocale, String(score)) }
+        return ledger.starLevels[level.id].map { MPBadgeCopy.reachedLine($0, locale: interfaceLocale) }
+            ?? MPAppLanguage.interfaceText("Bu kata ulaştın.", locale: interfaceLocale)
     }
 
     // MARK: - Gök

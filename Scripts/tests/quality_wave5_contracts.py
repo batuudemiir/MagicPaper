@@ -46,7 +46,8 @@ class Wave5(unittest.TestCase):
         for key in ('%@ tarihinde kazandın.', '%@ tarihinde ulaştın.', 'Yıldızın %@ oldu!', 'Yeni rozet: %@!', 'Bravo, %@!', 'İyi geceler, %@.'):
             self.assertIn(key,catalog)
         self.assertIn('setLocalizedDateFormatFromTemplate("MMMMd")',read('MagicPaper/Screens/Badges/MPBadgeMemories.swift'))
-        self.assertIn('earnedLine($0, locale: interfaceLocale)',read('MagicPaper/Screens/Badges/BadgesView.swift'))
+        for screen in ('BadgePlaceView', 'BadgeCardView'):
+            self.assertIn('earnedLine($0, locale: interfaceLocale)',read(f'MagicPaper/Screens/Badges/{screen}.swift'))
         self.assertIn('goodNight(story.childName, locale: interfaceLocale)',read('MagicPaper/Screens/StoryReader/StoryEndingLeaf.swift'))
     def test_story_language_checked_before_routing(self):
         manager=read('MagicPaper/Services/StoryGenerationManager.swift')

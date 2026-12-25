@@ -10,7 +10,7 @@ struct BadgePlaceView: View {
     /// Öndeki kazanılmış rozet ve ekrandaki yeri.
     let onOpen: (MPBadge, CGPoint) -> Void
 
-    @Environment(\.locale) private var locale
+    @Environment(\.locale) private var interfaceLocale
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.ragiHoldsStill) private var holdsStill
     @Environment(\.dynamicTypeSize) private var typeSize
@@ -99,7 +99,7 @@ struct BadgePlaceView: View {
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(LocalizedStringKey(badge.displayTitle(unlocked: unlocked)))
         .accessibilityValue(Text(LocalizedStringKey(MPBadgeArt.spokenState(badge, unlocked: unlocked))) + Text(verbatim: ". ")
-                            + Text(verbatim: MPAppLanguage.interfaceText(detail(badge), locale: locale)))
+                            + Text(verbatim: MPAppLanguage.interfaceText(detail(badge), locale: interfaceLocale)))
         .accessibilityHint(unlocked ? "Rozeti büyütür. Sıradaki rozet için yukarı ya da aşağı kaydır." : "Sıradaki rozet için yukarı ya da aşağı kaydır.")
         .accessibilityAddTraits(unlocked ? .isButton : [])
         .accessibilityAdjustableAction { direction in
@@ -119,7 +119,7 @@ struct BadgePlaceView: View {
     }
 
     private func detail(_ badge: MPBadge) -> String {
-        ledger.earned[badge.id].map { MPBadgeCopy.earnedLine($0, locale: locale) } ?? badge.lockedHint
+        ledger.earned[badge.id].map { MPBadgeCopy.earnedLine($0, locale: interfaceLocale) } ?? badge.lockedHint
     }
 
     private var dots: some View {

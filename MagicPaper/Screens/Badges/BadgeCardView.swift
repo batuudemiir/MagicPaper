@@ -9,7 +9,7 @@ struct BadgeCardView: View {
     let story: String
     let onClose: () -> Void
 
-    @Environment(\.locale) private var locale
+    @Environment(\.locale) private var interfaceLocale
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.ragiHoldsStill) private var holdsStill
     @Environment(\.dynamicTypeSize) private var typeSize
@@ -62,8 +62,8 @@ struct BadgeCardView: View {
         .accessibilityAddTraits(.isModal)
     }
 
-    private var earnedLine: String { date.map { MPBadgeCopy.earnedLine($0, locale: locale) } ?? "" }
-    private var day: String { date.map { MPBadgeCopy.dateText($0, locale: locale) } ?? "" }
+    private var earnedLine: String { date.map { MPBadgeCopy.earnedLine($0, locale: interfaceLocale) } ?? "" }
+    private var day: String { date.map { MPBadgeCopy.dateText($0, locale: interfaceLocale) } ?? "" }
     private var backText: String { [day, story].filter { !$0.isEmpty }.joined(separator: ", ") }
 
     private var backdrop: some View {

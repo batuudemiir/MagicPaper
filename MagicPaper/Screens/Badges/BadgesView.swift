@@ -11,7 +11,7 @@ struct BadgesView: View {
 
     @EnvironmentObject private var app: MPAppState
     @ObservedObject private var storyManager = StoryGenerationManager.shared
-    @Environment(\.locale) private var locale
+    @Environment(\.locale) private var interfaceLocale
     @Environment(\.dynamicTypeSize) private var typeSize
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.ragiHoldsStill) private var holdsStill
@@ -159,7 +159,7 @@ struct BadgesView: View {
             }
             .accessibilityElement(children: .ignore)
             .accessibilityLabel("Yıldız katların")
-            .accessibilityValue(MPAppLanguage.interfaceFormat("%@ yıldız", locale: locale, String(score)))
+            .accessibilityValue(MPAppLanguage.interfaceFormat("%@ yıldız", locale: interfaceLocale, String(score)))
             .accessibilityHint("Bütün katları açar")
             .accessibilityAddTraits(.isButton)
         }
@@ -420,7 +420,7 @@ private struct BadgeHillSection: View {
 private struct PlaceSpeech: ViewModifier {
     let family: MPBadgeFamily
     let earned: Set<String>
-    @Environment(\.locale) private var locale
+    @Environment(\.locale) private var interfaceLocale
 
     func body(content: Content) -> some View {
         content
@@ -434,9 +434,9 @@ private struct PlaceSpeech: ViewModifier {
     private var value: String {
         let count = MPBadgeCatalog.badges(in: family).filter { earned.contains($0.id) }.count
         switch count {
-        case 0: return MPAppLanguage.interfaceText("Henüz rozet yok", locale: locale)
-        case 1: return MPAppLanguage.interfaceText("1 rozet kazanıldı", locale: locale)
-        default: return MPAppLanguage.interfaceFormat("%@ rozet kazanıldı", locale: locale, String(count))
+        case 0: return MPAppLanguage.interfaceText("Henüz rozet yok", locale: interfaceLocale)
+        case 1: return MPAppLanguage.interfaceText("1 rozet kazanıldı", locale: interfaceLocale)
+        default: return MPAppLanguage.interfaceFormat("%@ rozet kazanıldı", locale: interfaceLocale, String(count))
         }
     }
 }
