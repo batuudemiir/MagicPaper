@@ -70,3 +70,32 @@ enum HomeBookDrop {
         return (0, -0.24 * exp(-v * 9) * sin(v * 24))
     }
 }
+
+/// Bu akşamın kartının metinleri (24 Kasım 2026): görünüm yalnızca çizer.
+/// "Bugün okudun" sakin: masal bitirmek bir olay, kart yeni masal önermez,
+/// kitaplığa çağırır (Batuhan). Yazmak isteyen mod karolarını kullanır.
+struct HomeTonightCopy: Equatable {
+    let eyebrow: String
+    let title: String
+    let tag: String
+    let button: String
+    let icon: String
+
+    static func make(_ state: TonightState) -> HomeTonightCopy {
+        switch state {
+        case .resume(_, let title, let meta):
+            .init(eyebrow: "Kaldığın yerden", title: title, tag: meta, button: "Kaldığın yerden oku", icon: "play.fill")
+        case .unread(let title, let meta):
+            .init(eyebrow: "Bu akşamın masalı", title: title, tag: meta, button: "Masalı oku", icon: "book")
+        case .reread(let title, let meta):
+            .init(eyebrow: "Sevdiğin masal", title: title, tag: meta, button: "Tekrar oku", icon: "book")
+        case .readToday:
+            .init(eyebrow: "Bugün okudun", title: "Yarın yeni bir masal var", tag: "Kitaplığın hazır",
+                  button: "Kitaplığına bak", icon: "books.vertical")
+        case .bedtime(let time):
+            // Lucide ay (`MPIconMap`); "moon.fill" eşlemesizdi, düğmede boş yer kalıyordu.
+            .init(eyebrow: "Saat \(time)", title: "Uyku masalı zamanı", tag: "Kısa ve sakin",
+                  button: "Uyku masalı yaz", icon: "moon")
+        }
+    }
+}
