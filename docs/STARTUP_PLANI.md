@@ -231,7 +231,8 @@ Sınır: 2025 meta-analizi ve iki derleme erişime kapalıydı (403), yalnız ö
 | Aile sesi | Var, ama bulmak zor | Farklılaştırıcı: okuyucuda öne çıkar, kayıt için davet (ebeveynde) |
 | Kelime kartı | Var | Korunur: masala ait, zarar veren türden değil |
 | Ses kelimeleri | Görsel | Dokununca tek seferlik ses (masala ait); ayardan kapanır, bedtime'da yok. Küçük pilot |
-| Hotspot, mini oyun, puan | Yok | **Eklenmez** |
+| Hotspot, puan, ayrı oyun köşesi | Yok | **Eklenmez** |
+| Masala bağlı tek oyun | Masalın sonunda, isteğe bağlı, puansız | Eklendi (karar: 25 Aralık 2026, Batuhan) |
 | Çocuğun adı | Vurgulu | Korunur |
 | Denetimler | 4,5 sn sonra kaybolur | Korunur; açıkken tek satır |
 | Resim | Çoğu sayfada yok | B2 sahne kütüphanesi ayrı yol haritası, buradan bağımsız |
@@ -298,7 +299,7 @@ Her faz ayrı commit'ler, Değişiklik günlüğü ve Design law güncellemesiyl
 
 ## Yapılmayacaklar
 
-TCA, tam modülerleşme, server-driven UI, seri baskısı ve panikleyen maskot ([Duolingo widget'ı](https://blog.duolingo.com/widget-feature/) tam bunu yapıyor), geri sayım, suçlayan bildirim, puan ekonomisi, masal sınavı, hotspot ve mini oyun, üçüncü taraf analitik, sağlık iddiası.
+TCA, tam modülerleşme, server-driven UI, seri baskısı ve panikleyen maskot ([Duolingo widget'ı](https://blog.duolingo.com/widget-feature/) tam bunu yapıyor), geri sayım, suçlayan bildirim, puan ekonomisi, masal sınavı, hotspot ve masaldan kopuk mini oyun (masalın sonundaki tek, puansız oyun ayrı: karar 25 Aralık 2026, Batuhan), üçüncü taraf analitik, sağlık iddiası.
 
 ## Bizden beklenen kararlar
 

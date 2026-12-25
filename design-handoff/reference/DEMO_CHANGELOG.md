@@ -1,3 +1,12 @@
+### 2026-12-25 · claude/project-thread-s5zbrz · Her masalın sonunda bir oyun
+
+- Gündüz: kazanılanların altında "Sıra sende" kartı. "Yol İşareti" masallarında iki tahta yerine konur, "Damla" masallarında taşta beklenir, bütün öbür masallarda Kâğıt sahne: çocuk masalı kendi anlatır.
+- Uyku vaktinde kart yok: yorganı çocuk çeker, sonra feneri söndürür. Ses yok, "İyi geceler" baştan beri basılır.
+- Puan, süre ve yıldız yok. Oyun süresi günlük sınırdan düşer, okuma sayılmaz; sınır oyunda dolarsa 2 dakika ya da oyunun sonu beklenir.
+- Büyükler için, Okuma ve uyku: "Masal oyunları" anahtarı, açık başlar.
+- Bakmak için (DEBUG): `-mpDemo YES -mpRagiStudio YES -mpRagiEnding YES -mpEndingGame sign|drop|paperStage|blanket -mpEndingFriend tarcin`.
+- Test: `StoryGamePickTests`, `StoryGameRulesTests`, `PlayTimeTests`, `EndingMotionTests`.
+
 ### 2026-12-24 · claude/project-thread-0p1ish · Büyükler için ve Ayarlar, yeni düzen
 
 - "Büyükler için" yalnızca haftayı gösterir. "Ayarlar" düğmesi hep başlıkta, "Çocuk modu"nun yanında.

@@ -32,6 +32,7 @@ Küçük an yalnızca 1 ve 4'ü kullanır.
 | Diğer ekranların anları (4. aşama) | `MPScenes.swift`: `PaintMotion`, `LockMotion`, `RibbonMotion`, `LandingMotion`, `mpIconMove`, `mpSearchGrow` |
 | Büyük anlar (3. aşama) | `MPBigMotion.swift`: `StickMotion`, `PinMotion`, `CoverOpenMotion` |
 | Masal sonu | `Screens/StoryReader/Ending`: `EndingMotion.swift` ve `PagePull.swift` (saf hesap, `EndingMotionTests`), `EndingStage` (sahne), `EndingShow` ve `EndingPlayer` (sıra, yazılar), `PulledPage` (çekilen sayfa), `EndingFlightView` (Kitaplık'a uçuş); süreler `MP.M.Ending*Beat` |
+| Masal oyunları | `Screens/StoryReader/Ending/Games`: kurallar çizimsiz (`SignGame`, `DropGame`, `PaperStageGame`, `NightGame`, `StoryGameRulesTests`), sahneler `*Stage` ve `NightGameLayer`, ortak çerçeve `StoryGameView` ve `StoryGameHost`; süreler `MP.M.StoryGameBeat` |
 | Tepe dünyası: tepe, arkadaş kuklası, kitap, balon | `DesignSystem/World` |
 | Masal oluşturma ve Masal yazılıyor | `Screens/StoryCreation/World`: `CreationMotion.swift` (saf hesap, `CreationMotionTests`), `CreationWorldView`; süreler `MP.M.CreateLeapBeat`, `CreationBeat`, `WritingBeat`, `StoryReadyBeat` |
 | Uçan yüz | `ProfileFlight` |
@@ -55,6 +56,7 @@ Karar: 23 Aralık 2026, Batuhan (oynatılabilir örnek: https://claude.ai/artifa
 - Hareket sayfada kimin olduğuna bağlı değildir: sayfada yalnızca yazı, bir nesne ya da bir arkadaş olabilir. Kahraman sayfadan kopmaz, kitabın içinden çıkar.
 - Sayfa hiçbir karede küçülen bir dikdörtgen gibi görünmez.
 - iOS 17'de kelimeler ayrı ayrı uçmaz, metin solar.
+- Oyun (25 Aralık 2026, Batuhan): bekleyen çocukta 8. saniyede sıradaki parça sallanır, 16.'da arkadaş söyler, 24.'de iş kendiliğinden olur (Damla ve Kâğıt sahnede olmaz; gecede yalnızca yorgan, fener hep çocuğun). Gece yorganın köşesi hafif kalkık durur ve çocuk çeker; oyun kapalıysa yorgan eskisi gibi kendiliğinden örtülür.
 
 ## Ekran haritası
 
@@ -113,6 +115,7 @@ Dört aşama da yazıldı (3. aşama nadir büyük anlar, 4. aşama diğer ekran
 | Ellinci masal | Tepe altında döner, kahraman kitapların üstünden atlar, sayı 50'ye yuvarlanır (gündüz, bir kez) | Tepe dünyası |
 | Yeni yıldız katı | Yıldızlar yanar, çizgiyle bağlanır, birleşen yıldızı kahraman yakalar | Tepe dünyası |
 | Ana sayfaya dön | Kahraman kitaba atlar, kitap Kitaplık simgesine uçar, dünya peşinden kapanır | Tepe dünyası |
+| Masal oyunu, gündüz | Tepe döner, oyun gelir. Yol işareti: tahtalar yuvasına oturur, ok döner, tepe dönüp arkadaş okun yanına koşar. Damla: yaprağın ucunda büyür, toprakta filiz açar. Kâğıt sahne: parçalar zıplar, tepsi iner, perde kapanır | Tepe dünyası |
 | Masal sonu, gece | Sayfa ağır ağır kitaba süzülür, kahraman içinde uyur, sayfa yorgan olur (ses ve titreşim yok) | Tepe dünyası |
 | Okuma vakti doldu | Sayfa kitaba çekilir, araya kumaş ayraç iner, kitap sakince kapanır | Tepe dünyası |
 | Profil, Büyükler için kartı | Tepedeki küçük kapı; dokununca büyüyüp tam ekran kapı olur | Tepe dünyası |
