@@ -64,30 +64,40 @@ struct DecorShopView: View {
 
     private var header: some View {
         VStack(alignment: .leading, spacing: MPSpacing.md) {
-            HStack(alignment: typeSize.isAccessibilitySize ? .top : .center, spacing: MPSpacing.md) {
+            HStack(spacing: MPSpacing.md) {
                 MPCircleButton(systemImage: "chevron.left", accessibilityLabel: "Geri") { app.router.closeKidPage() }
-                Text("Kitaplık renklerim").mpText(.section).foregroundStyle(MP.C.introInk)
-                    .fixedSize(horizontal: false, vertical: true)
-                    .accessibilityAddTraits(.isHeader)
+                if !typeSize.isAccessibilitySize { title }
                 Spacer(minLength: 0)
-                HStack(spacing: MPSpacing.xxs) {
-                    MPStarMark(size: MP.S.x5)
-                    Text(verbatim: "\(balance)").mpText(.cardTitle).monospacedDigit()
-                        .contentTransition(.numericText(value: Double(balance)))
-                        .animation(MP.M.gated(MP.M.slow), value: balance)
-                }
-                .foregroundStyle(MP.C.introInk)
-                .padding(.horizontal, MPSpacing.md)
-                .frame(minHeight: MPSize.circleButton)
-                .background(MP.C.introPaper, in: Capsule())
-                .fixedSize()
-                .accessibilityElement(children: .ignore)
-                .accessibilityLabel("\(balance) yıldızın var")
+                starCount
             }
+            // En büyük yazıda başlık kendi satırında: yanındaki dar yerde sözcük bölünüyordu.
+            if typeSize.isAccessibilitySize { title }
             WorldBubble(text: says)
                 .accessibilityElement(children: .combine)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
+    }
+
+    private var title: some View {
+        Text("Kitaplık renklerim").mpText(.section).foregroundStyle(MP.C.introInk)
+            .fixedSize(horizontal: false, vertical: true)
+            .accessibilityAddTraits(.isHeader)
+    }
+
+    private var starCount: some View {
+        HStack(spacing: MPSpacing.xxs) {
+            MPStarMark(size: MP.S.x5)
+            Text(verbatim: "\(balance)").mpText(.cardTitle).monospacedDigit()
+                .contentTransition(.numericText(value: Double(balance)))
+                .animation(MP.M.gated(MP.M.slow), value: balance)
+        }
+        .foregroundStyle(MP.C.introInk)
+        .padding(.horizontal, MPSpacing.md)
+        .frame(minHeight: MPSize.circleButton)
+        .background(MP.C.introPaper, in: Capsule())
+        .fixedSize()
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel("\(balance) yıldızın var")
     }
 
     // MARK: - Eylem
