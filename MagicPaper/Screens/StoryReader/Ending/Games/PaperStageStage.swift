@@ -195,13 +195,14 @@ struct PaperStageStage: View {
 
     @ViewBuilder private var title: some View {
         if let line = host.line {
-            let y = game.isTelling ? stage.minY - space.length(24) : stage.minY - space.length(20)
+            // Alt kenarı sahnenin üstünde sabit: ikinci satır yukarı açılır, perdeye binmez.
+            let bottom = max(stage.minY - space.length(9) - MP.S.x2, scene.safe.top + MP.S.tapMin)
             WorldTitle(text: line.text, style: game.isTelling && !isWide ? .page : .section)
                 .minimumScaleFactor(0.7)
                 // Sol üstteki kapat düğmesine değmez.
                 .padding(.horizontal, isWide ? MP.S.tapMin : MP.S.tapMin + StoryPageView.gutter)
-                .frame(width: isWide ? stage.width : space.size.width)
-                .position(x: isWide ? stage.midX : space.size.width / 2, y: max(y, scene.safe.top + MP.S.tapMin / 2))
+                .frame(width: isWide ? stage.width : space.size.width, height: bottom, alignment: .bottom)
+                .offset(x: isWide ? stage.minX : 0)
                 .allowsHitTesting(false)
         }
     }
@@ -322,15 +323,16 @@ struct PaperStageStage: View {
         .accessibilityLabel(label(piece, onStage: spot != nil))
         .accessibilityAddTraits(.isButton)
         .accessibilityAction {
-            if spot == nil { put(piece, at: nil) } else { change { $0.takeBack(piece.id) } }
+            // Anlatırken parça yerinde kalır, dokununca zıplar.
+            if spot == nil || game.isTelling { tap(piece) } else { change { $0.takeBack(piece.id) } }
         }
-        .accessibilityHidden(game.isTelling)
         .standing(at: foot)
         .zIndex(isHeld ? 1000 : spot.map { $0.y } ?? 0)
     }
 
     private func label(_ piece: PaperStageGame.Piece, onStage: Bool) -> String {
         let name = MPAppLanguage.interfaceText(piece.name, locale: locale)
+        if game.isTelling { return name }
         return MPAppLanguage.interfaceFormat(onStage ? "%@, tepsiye döndür" : "%@, sahneye çıkar", locale: locale, name)
     }
 

@@ -513,7 +513,8 @@ struct EndingStage: View {
     @ViewBuilder
     private func inFront(_ t: Double, _ clock: Double, top: CGFloat, covered: Double?) -> some View {
         if case .night = scene {
-            EndingBlanket(covered: covered ?? Motion.blanket(t), heroHeight: cast.hero.asleepHeight, breath: 1 + 0.018 * sin(clock * 1.5))
+            EndingBlanket(covered: covered ?? Motion.blanket(t), heroHeight: cast.hero.asleepHeight, breath: 1 + 0.018 * sin(clock * 1.5),
+                          tuck: cover == nil ? nil : EndingTuck.of(cast.hero))
                 .frame(width: 260 * unit, height: 200 * unit)
                 .standing(at: CGPoint(x: middle, y: top + 20 * unit))
             if t >= MP.M.EndingNightBeat.title {

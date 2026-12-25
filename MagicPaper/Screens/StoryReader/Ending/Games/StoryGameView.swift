@@ -45,6 +45,7 @@ struct StoryGameView: View {
                 cast.earnedSky
                     .contentShape(Rectangle())
                     .onTapGesture {}
+                    .accessibilityHidden(true)
                 stage(scene)
                     .frame(width: size.width, height: size.height, alignment: .topLeading)
                 if host.isDone, scene.lively {
@@ -83,6 +84,8 @@ struct StoryGameView: View {
             Task {
                 try? await Task.sleep(for: .seconds(MP.M.StoryGameBeat.home))
                 withAnimation(MP.M.gated(MP.M.spring)) { showsHome = true }
+                // Oyunun parçaları gitti: VoiceOver sayfayı yeniden okur, dönüş düğmesini bulur.
+                UIAccessibility.post(notification: .screenChanged, argument: nil)
             }
         }
         .onAppear { host.locale = locale }
@@ -115,7 +118,8 @@ struct StoryGameHero: View {
     let height: Double
     var line: MPVoiceLine?
     var hop = Hop()
-    /// Balonun alt kenarı, birimle; verilmezse kahramanın başının üstü.
+    /// Balonun alt kenarı, birimle; verilmezse kahramanın başının üstü. Verilince araya
+    /// başka bir çizim girer: balonun ucu olmaz, yanlış şeyi göstermez.
     var bubbleBottom: Double?
 
     @EnvironmentObject private var host: StoryGameHost
@@ -135,7 +139,7 @@ struct StoryGameHero: View {
             if let line {
                 // Geniş ekranda balon kahramanla birlikte ortaya gelir.
                 let lead = max(StoryPageView.gutter, foot.x - 90 * scene.space.unit)
-                WorldBubble(text: MPAppLanguage.interfaceText(line.text, locale: locale), tail: max(MP.S.x6, foot.x - lead),
+                WorldBubble(text: MPAppLanguage.interfaceText(line.text, locale: locale), tail: bubbleBottom == nil ? max(MP.S.x6, foot.x - lead) : nil,
                             animated: scene.lively)
                     .accessibilityElement(children: .ignore)
                     .accessibilityLabel(LocalizedStringKey(line.text))

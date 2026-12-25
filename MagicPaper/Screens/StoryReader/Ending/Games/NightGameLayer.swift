@@ -83,7 +83,9 @@ struct NightGameLayer: View {
 
     private var lanternPicture: some View {
         let on = !game.isLampOut
-        let foot = CGPoint(x: middle.x + 92 * unit, y: middle.y - 116 * unit), tall = 54 * unit
+        // Uyuyanın kulağına değmez, ekranın kenarından da taşmaz.
+        let side = min(128 * unit, geometry.size.width / 2 - 33 * unit)
+        let foot = CGPoint(x: middle.x + side, y: middle.y - 128 * unit), tall = 54 * unit
         return ZStack(alignment: .topLeading) {
             ForEach(1..<4, id: \.self) { i in
                 Circle().fill(MP.C.introMoon.opacity(0.08))

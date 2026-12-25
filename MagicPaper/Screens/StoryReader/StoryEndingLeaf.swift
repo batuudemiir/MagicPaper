@@ -81,8 +81,7 @@ struct StoryEndingLeaf: View {
                        cover: game == .blanket ? cover : nil) { geometry, safe in
                 panel(geometry, safe)
             }
-            .accessibilityHidden(playing)
-            // Kaydırılan panelin düğmeleri yalnız gizli işaretiyle VoiceOver'dan çıkmıyor; örtülünce çizilmez de.
+            // Örtülünce çizilmez, VoiceOver'dan da çıkar; `accessibilityHidden` paneldeki düğmelere yetmiyordu.
             .opacity(gameCovers ? 0 : 1)
             gameLayer
             if fadingToNight {
