@@ -214,7 +214,7 @@ struct ReaderChrome: View {
             VStack(alignment: .leading, spacing: MPSpacing.xxs) {
                 Text(verbatim: MPAppLanguage.interfaceFormat("Sayfa %@", locale: interfaceLocale, String(page + 1)))
                     .mpText(.cardTitle).foregroundStyle(theme.highlight)
-                Text(verbatim: pagePreviews[page])
+                Text(pagePreviews[page])
                     .mpText(.footnote).foregroundStyle(theme.foreground)
                     .lineLimit(2)
                     .frame(maxWidth: .infinity, alignment: .leading)

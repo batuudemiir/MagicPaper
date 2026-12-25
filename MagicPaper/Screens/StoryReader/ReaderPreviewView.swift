@@ -20,7 +20,7 @@ struct ReaderPreviewView: View {
     }
 
     private static let texts = [
-        "Fısıldayan Orman’da sabah oldu. Deniz patikaya çıktı. Tarçın yanından yürüdü.",
+        "Fısıldayan Orman’da sabah oldu. Deniz patikaya çıktı. Tarçın da onunla yürüdü.",
         "Tarçın durdu. Tahtaya burnunu uzattı. Tahta yağmur kokuyordu.",
         "Tahtanın üstünde bir ok vardı. Ok iki parçaydı. Parçalar birbirine bakmıyordu.",
         "Deniz bir parçayı eline aldı. Çevirdi. “Böyle olabilir mi?” dedi.",
