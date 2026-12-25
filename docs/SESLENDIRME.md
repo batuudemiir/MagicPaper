@@ -4,7 +4,7 @@
 
 Okul öncesi "önce arkadaş" akışında sesle okunan her cümle. Yeni akış tek sayfa: **Kim gelsin? → {Arkadaş} ile ne yapalım? → Kitap oluştur**; seçim yapılınca sıradaki soru altta açılır ve sayfa oraya kayar. Konu adımı ("Nereye gidelim?" / "Neyi öğrenelim?") bu yoldan kalktığı için onun cümleleri ve "Hazırsan Başla'ya dokun." artık yok.
 
-**Toplam 29 dosya.** Arkadaş tanıtımlarının metni 15 Aralık 2026'da güncellendi (kitaplardaki huylara göre); ses kayıtları henüz yok, dosya yoksa cihaz sesi okur.
+**Toplam 29 dosya.** Arkadaş tanıtımlarının metni 15 Aralık 2026'da güncellendi (kitaplardaki huylara göre); ses kayıtları 25 Aralık'ta eklendi (intro filmindeki seslerin aynısı).
 
 ## Dosyalar nasıl verilecek
 
@@ -30,11 +30,11 @@ Okul öncesi "önce arkadaş" akışında sesle okunan her cümle. Yeni akış t
 
 | # | Dosya adı | Kim söyler | Cümle | Durum |
 |---|---|---|---|---|
-| 8 | `ses_olustur_tanitim_kestane` | Kestane (kirpi) | Ben Kestane! Korkunca top olurum, sonra yine denerim. | metin onaylı (15 Aralık), kayıt bekliyor |
-| 9 | `ses_olustur_tanitim_bogurtlen` | Böğürtlen (ayı) | Ben Böğürtlen! Uykun gelince sana ninni söylerim. | metin onaylı (15 Aralık), kayıt bekliyor |
-| 10 | `ses_olustur_tanitim_tarcin` | Tarçın (tilki) | Ben Tarçın! Burnum her kokuyu bulur. | metin onaylı (15 Aralık), kayıt bekliyor |
-| 11 | `ses_olustur_tanitim_yildiz` | Yıldız (baykuş) | Ben Yıldız! Benim hep bir sorum var. | metin onaylı (15 Aralık), kayıt bekliyor |
-| 12 | `ses_olustur_tanitim_simit` | Simit (kedi) | Ben Simit! Zilimi duyarsan, ben geldim! | metin onaylı (15 Aralık), kayıt bekliyor |
+| 8 | `ses_olustur_tanitim_kestane` | Kestane (kirpi) | Ben Kestane! Korkunca top olurum, sonra yine denerim. | kayıt eklendi (25 Aralık, ElevenLabs) |
+| 9 | `ses_olustur_tanitim_bogurtlen` | Böğürtlen (ayı) | Ben Böğürtlen! Uykun gelince sana ninni söylerim. | kayıt eklendi (25 Aralık, ElevenLabs) |
+| 10 | `ses_olustur_tanitim_tarcin` | Tarçın (tilki) | Ben Tarçın! Burnum her kokuyu bulur. | kayıt eklendi (25 Aralık, ElevenLabs) |
+| 11 | `ses_olustur_tanitim_yildiz` | Yıldız (baykuş) | Ben Yıldız! Benim hep bir sorum var. | kayıt eklendi (25 Aralık, ElevenLabs) |
+| 12 | `ses_olustur_tanitim_simit` | Simit (kedi) | Ben Simit! Zilimi duyarsan, ben geldim! | kayıt eklendi (25 Aralık, ElevenLabs) |
 | 13 | `ses_olustur_tanitim_surpriz` | Ragi | Sürpriz! Kim gelecek, birlikte göreceğiz. | |
 
 ## Son bölüm (Kitap oluştur düğmesinin üstündeki cümle)

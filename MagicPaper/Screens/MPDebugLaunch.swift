@@ -43,6 +43,9 @@ enum MPDebugLaunch {
     /// `mpOnboardingStill`: ilk açılışta süren hareketler kapalı (UI testleri).
     static var onboardingStill: Bool { defaults.bool(forKey: "mpOnboardingStill") }
 
+    /// `mpIntroFilm`: `mpOnboardingStill` açıkken de intro filmi oynar (filmin UI testi).
+    static var introFilm: Bool { defaults.bool(forKey: "mpIntroFilm") }
+
     static var isDemo: Bool { defaults.bool(forKey: "mpDemo") }
     static var startsInParent: Bool { defaults.bool(forKey: "mpStartParent") }
     static var startTab: MPTab? { defaults.string(forKey: "mpStartTab").flatMap(MPTab.init(rawValue:)) }
