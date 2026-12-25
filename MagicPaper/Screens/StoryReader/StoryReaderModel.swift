@@ -50,6 +50,9 @@ final class StoryReaderModel: ObservableObject {
     /// Masalın gündüz oyunu; son yaprak açılınca kesinleşir (`StoryGame`).
     @Published var dayGame = StoryGame.paperStage
 
+    /// Artınca açık oyun kapanır, kazanılanlara dönülür.
+    @Published var gameClosings = 0
+
     /// Bugünün okuma vakti doldu: arkadaki yaprakta sahne ve oyun durur.
     @Published var dayEnded = false
 

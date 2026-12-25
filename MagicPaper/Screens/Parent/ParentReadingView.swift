@@ -25,6 +25,9 @@ struct ParentReadingView: View {
                 ParentToggleRow(systemImage: "bubble.left.and.bubble.right", tone: .mint, title: "Konuşalım soruları",
                                 subtitle: "Birkaç sayfada size bir soru önerilir. Cevabı yok, kaydedilmez.",
                                 isOn: $settings.talkPrompts)
+                ParentToggleRow(systemImage: "puzzlepiece", tone: .lav, title: "Masal oyunları",
+                                subtitle: "Masal bitince kısa bir oyun gelir. Uyku vaktinde sessizdir.",
+                                isOn: $settings.storyGames)
             }
         }
         .animation(MP.M.gated(MP.M.base), value: settings.screenLimit)

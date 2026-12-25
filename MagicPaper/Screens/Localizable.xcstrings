@@ -6133,6 +6133,506 @@
           }
         }
       }
+    },
+    "Sıra sende": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your turn"
+          }
+        }
+      }
+    },
+    "İşareti sen tamamla": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Finish the sign yourself"
+          }
+        }
+      }
+    },
+    "Damlayı sen bekle": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wait for the drop"
+          }
+        }
+      }
+    },
+    "Masalı sen anlat": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tell the story yourself"
+          }
+        }
+      }
+    },
+    "Önce çizgili tahta. Soldaki yuvaya koy.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "First the plank with the line. Put it in the left slot."
+          }
+        }
+      }
+    },
+    "Şimdi ok uçlu tahta.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Now the plank with the arrow."
+          }
+        }
+      }
+    },
+    "Ok ters bakıyor. Dokun, çevir.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The arrow points the wrong way. Tap to turn it."
+          }
+        }
+      }
+    },
+    "Ok bu yanı gösteriyor!": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The arrow points this way!"
+          }
+        }
+      }
+    },
+    "Parmağını taşın üstünde tut, damlayı bekleyelim.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keep your finger on the stone and we'll wait for the drop."
+          }
+        }
+      }
+    },
+    "Bak, uçta bir damla var.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Look, there's a drop at the tip."
+          }
+        }
+      }
+    },
+    "Damla bizi bekliyor. Taşa geri dönelim.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The drop is waiting for us. Let's go back to the stone."
+          }
+        }
+      }
+    },
+    "Pıt!": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plip!"
+          }
+        }
+      }
+    },
+    "Pıt! Topraktan bir şey çıktı.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plip! Something came out of the soil."
+          }
+        }
+      }
+    },
+    "Pıt! Çiçek açtı.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plip! A flower opened."
+          }
+        }
+      }
+    },
+    "Masal nerede geçsin?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Where does the story happen?"
+          }
+        }
+      }
+    },
+    "Masalda kim var?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Who is in the story?"
+          }
+        }
+      }
+    },
+    "Önce ne oldu?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What happened first?"
+          }
+        }
+      }
+    },
+    "Sonra ne yaptılar?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What did they do next?"
+          }
+        }
+      }
+    },
+    "Masal nasıl bitti?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "How did the story end?"
+          }
+        }
+      }
+    },
+    "Bu masalı sen kurdun.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You made this story."
+          }
+        }
+      }
+    },
+    "Yüksek sesle anlat, hazır olunca dokun.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tell it out loud, then tap when you're ready."
+          }
+        }
+      }
+    },
+    "Masalı anlat": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tell the story"
+          }
+        }
+      }
+    },
+    "Sonra": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Next"
+          }
+        }
+      }
+    },
+    "Üstünü örter misin?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Will you tuck them in?"
+          }
+        }
+      }
+    },
+    "Feneri de söndürelim.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Now let's put out the lantern."
+          }
+        }
+      }
+    },
+    "Oyunu kapat": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Close the game"
+          }
+        }
+      }
+    },
+    "Bekle": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wait"
+          }
+        }
+      }
+    },
+    "Beklemeyi bırak": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stop waiting"
+          }
+        }
+      }
+    },
+    "Yorganı ört": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pull up the blanket"
+          }
+        }
+      }
+    },
+    "Feneri söndür": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Put out the lantern"
+          }
+        }
+      }
+    },
+    "Çizgili tahtayı soldaki yuvaya koy": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Put the plank with the line in the left slot"
+          }
+        }
+      }
+    },
+    "Ok uçlu tahtayı sağdaki yuvaya koy": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Put the plank with the arrow in the right slot"
+          }
+        }
+      }
+    },
+    "Ok uçlu tahtayı çevir": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Turn the plank with the arrow"
+          }
+        }
+      }
+    },
+    "%@, sahneye çıkar": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@, put on the stage"
+          }
+        }
+      }
+    },
+    "%@, tepsiye döndür": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@, return to the tray"
+          }
+        }
+      }
+    },
+    "Yer %lld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Place %lld"
+          }
+        }
+      }
+    },
+    "Masal oyunları": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Story games"
+          }
+        }
+      }
+    },
+    "Masal bitince kısa bir oyun gelir. Uyku vaktinde sessizdir.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A short game comes after the story. It is silent at bedtime."
+          }
+        }
+      }
+    },
+    "Uçurtma": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kite"
+          }
+        }
+      }
+    },
+    "Fener": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lantern"
+          }
+        }
+      }
+    },
+    "Kırmızı top": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Red ball"
+          }
+        }
+      }
+    },
+    "Pusula": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Compass"
+          }
+        }
+      }
+    },
+    "Müzik kutusu": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Music box"
+          }
+        }
+      }
+    },
+    "Anahtar": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Key"
+          }
+        }
+      }
+    },
+    "Harita": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Map"
+          }
+        }
+      }
+    },
+    "Deniz kabuğu": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seashell"
+          }
+        }
+      }
+    },
+    "Gümüş zil": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Silver bell"
+          }
+        }
+      }
+    },
+    "Büyüteç": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Magnifying glass"
+          }
+        }
+      }
+    },
+    "Yıldız taşı": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Star stone"
+          }
+        }
+      }
+    },
+    "Flüt": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Flute"
+          }
+        }
+      }
     }
   },
   "version": "1.0"

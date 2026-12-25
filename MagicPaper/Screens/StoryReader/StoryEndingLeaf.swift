@@ -13,6 +13,10 @@ import SwiftUI
 /// yorgan olur. Ses, titreşim ve soru yok; "İyi geceler" ekranı karartıp kapatır.
 ///
 /// Dokunmak sahneyi sona atlatır. Hareketi Azalt'ta her sahnenin son karesi belirir.
+/// Her masalın sonunda o masala bağlı kısa bir oyun var (25 Aralık 2026, Batuhan):
+/// gündüz "Sıra sende" kartıyla açılır, uyku vaktinde yorganı çocuk örter. İkisi de
+/// isteğe bağlı; ana sayfaya dönüş ve "İyi geceler" oyunu beklemez.
+///
 /// "Bir masal daha" ve okuma süresi burada yok (24 Kasım 2026).
 struct StoryEndingLeaf: View {
 
@@ -21,11 +25,16 @@ struct StoryEndingLeaf: View {
     let accent: Color
     /// Okuyucu sonraki yaprağı önceden çizebilir; sahne yaprak gerçekten açılınca başlar.
     let isCurrent: Bool
+    /// Bu masalın gündüz oyunu.
+    var dayGame: StoryGame = .paperStage
+    /// Artınca açık oyun kapanır.
+    var gameClosings = 0
     /// Okuyucunun son sayfası, olduğu gibi; buradan çekilir.
     var lastPage: StoryPageView?
     var readerSafeTop: CGFloat = 0
     let onClose: () -> Void
     var onGoodNight: () -> Void = {}
+    var onGame: (GameEvent) -> Void = { _ in }
 
     @EnvironmentObject private var app: MPAppState
     @StateObject private var player = EndingPlayer(.closing)
@@ -52,6 +61,12 @@ struct StoryEndingLeaf: View {
     @State private var fadingToNight = false
     /// Kahramana dokununca kendi hareketini oynar.
     @State private var heroMove = 0
+    /// Bu masalın oyunu; sahne başlayınca kesinleşir. Anahtar kapalıysa `nil`.
+    @State private var game: StoryGame?
+    @State private var gameSeed = 0
+    @State private var playing = false
+    @State private var nightGame = NightGame()
+    @State private var cover = EndingCover()
 
     private var moves: Bool { !reduceMotion && !holdsStill }
     private var cast: EndingCast { EndingCast(story: story) }
@@ -59,9 +74,12 @@ struct StoryEndingLeaf: View {
     var body: some View {
         ZStack {
             EndingShow(player: player, cast: cast, page: lastPage, theme: theme, readerSafeTop: readerSafeTop,
-                       night: isNight, top: isNight && hasNightExtras ? 0.46 : EndingGeometry.usualTop, move: heroMove) { geometry, safe in
+                       night: isNight, top: isNight && hasNightExtras ? 0.46 : EndingGeometry.usualTop, move: heroMove,
+                       cover: game == .blanket ? cover : nil) { geometry, safe in
                 panel(geometry, safe)
             }
+            .accessibilityHidden(playing)
+            gameLayer
             if fadingToNight {
                 MP.C.introNight.ignoresSafeArea()
                     .transition(.opacity)
@@ -74,7 +92,54 @@ struct StoryEndingLeaf: View {
         .accessibilityElement(children: .contain)
         .accessibilityLabel("Masal bitti")
         .task(id: isCurrent) { await begin() }
+        .onChange(of: gameClosings) { _, _ in leaveGame() }
+        .onChange(of: isCurrent) { _, current in if !current { leaveGame() } }
         .onDisappear { player.stop(); closed = true }
+    }
+
+    // MARK: - Oyun
+
+    /// Gündüz oyunu kazanılanların üstünde açılır; alttaki sahne yerinde durur.
+    private var gameLayer: some View {
+        GeometryReader { proxy in
+            ZStack {
+                if playing, let game {
+                    StoryGameView(game: game, cast: cast, seed: gameSeed, settingID: story.origin?.settingID,
+                                  readerSafeTop: readerSafeTop,
+                                  homeTitle: app.readerInOnboarding ? StoryEndingCopy.onboardingNext : "Ana sayfaya dön",
+                                  homeIcon: app.readerInOnboarding ? "arrow.right" : "house",
+                                  onFinish: { onGame(.finished) }, onHome: leaveForHome)
+                        .transition(.hillRoll(top: proxy.size.height * 0.45, geometry: HillGeometry(size: proxy.size),
+                                              reduceMotion: !moves))
+                }
+            }
+            .frame(width: proxy.size.width, height: proxy.size.height)
+        }
+    }
+
+    private func chooseGame(night: Bool) {
+        guard settings.storyGames, MPRemoteFlags.value(.storyGames, default: true) else { return }
+        game = night ? .blanket : dayGame
+        gameSeed = story.childProfileID.flatMap { StoryUsageStore().stats(of: story.id, for: $0)?.completions } ?? 0
+    }
+
+    private func play() {
+        guard !playing, !leaving, isCurrent else { return }
+        onGame(.started)
+        MPSound.play(.page)
+        withAnimation(moves ? MP.M.Hill.roll : MP.M.slow) { playing = true }
+    }
+
+    private func leaveGame() {
+        guard playing else { return }
+        withAnimation(moves ? MP.M.easeOut : MP.M.base) { playing = false }
+        onGame(.left)
+    }
+
+    private func leaveForHome() {
+        if app.readerInOnboarding { return onClose() }
+        withAnimation(MP.M.easeOut) { playing = false }
+        goHome()
     }
 
     @ViewBuilder
@@ -109,6 +174,7 @@ struct StoryEndingLeaf: View {
         began = true
         let night = isBedtime
         self.night = night
+        chooseGame(night: night)
         // Uyuyan çizim sahneden önce açılır; sayfa bu arada durur.
         if night, let friend = cast.hero.friend { await EndingSleeper.load(friend) }
         // Sayfa bir an durur: okur son cümleyi görür, ödüller de bu arada yazılır.
@@ -171,7 +237,7 @@ struct StoryEndingLeaf: View {
     }
 
     private func tapped() {
-        guard began, !leaving else { return }
+        guard began, !leaving, !playing else { return }
         switch player.scene {
         case .badge, .series, .fiftieth, .level:
             if player.settled { earn() } else { player.skip() }
@@ -290,7 +356,8 @@ struct StoryEndingLeaf: View {
                 }
                 .opacity(player.step >= after + 1 ? 1 : 0)
             } action: {
-                Group {
+                VStack(spacing: MPSpacing.md) {
+                    if let game { StoryGameCard(game: game, action: play) }
                     if app.readerInOnboarding {
                         MPButton(title: StoryEndingCopy.onboardingNext, systemImage: "arrow.right", size: .hero,
                                  fullWidth: true, action: onClose)
@@ -411,11 +478,21 @@ struct StoryEndingLeaf: View {
 
     private func nightPanel(_ geometry: EndingGeometry, _ safe: EdgeInsets) -> some View {
         let night = MP.ReadTheme.night
+        // Oyun isteğe bağlı: "İyi geceler" onunla birlikte gelir, onu beklemez.
+        let buttonStep = game == .blanket ? 1 : 4
         return EndingPanel(top: geometry.highTop, safe: safe) {
             VStack(spacing: MPSpacing.sm) {
                 Text("Son").mpText(.cover).foregroundStyle(night.foreground)
                     .accessibilityAddTraits(.isHeader)
                     .opacity(player.step >= 1 ? 1 : 0)
+                if game == .blanket {
+                    Text(LocalizedStringKey(nightGame.isCovered ? StoryGameCopy.nightLamp : StoryGameCopy.nightBlanket))
+                        .mpText(.section).foregroundStyle(night.foreground)
+                        .multilineTextAlignment(.center)
+                        .contentTransition(.opacity)
+                        .animation(MP.M.slow, value: nightGame.isCovered)
+                        .opacity(player.step >= 1 && !nightGame.isLampOut ? 1 : 0)
+                }
                 Text(StoryEndingCopy.goodNight(story.childName, locale: interfaceLocale))
                     .mpText(.body).foregroundStyle(night.muted)
                     .multilineTextAlignment(.center)
@@ -455,8 +532,17 @@ struct StoryEndingLeaf: View {
                              action: sayGoodNight)
                 }
             }
-            .opacity(player.step >= 4 ? 1 : 0)
-            .disabled(player.step < 4)
+            .opacity(player.step >= buttonStep ? 1 : 0)
+            .disabled(player.step < buttonStep)
+        }
+        .overlay(alignment: .topLeading) {
+            if game == .blanket {
+                NightGameLayer(geometry: geometry, heroHeight: cast.hero.asleepHeight, ready: player.step >= 1, lively: moves,
+                               game: $nightGame, cover: $cover) {
+                    // İlk masalda okuyucuyu "Devam et" kapatır.
+                    if !app.readerInOnboarding, !fadingToNight { sayGoodNight() }
+                }
+            }
         }
     }
 

@@ -85,6 +85,8 @@ struct EndingStage: View {
     /// Kahraman kendi hareketini oynasın.
     var move = 0
     var lively = true
+    /// Yorganı çocuk çekiyor; `nil` ise kendiliğinden örtülür.
+    var cover: EndingCover?
 
     private typealias Motion = EndingMotion
     private var unit: CGFloat { geometry.unit }
@@ -95,7 +97,8 @@ struct EndingStage: View {
         // Gece uyuyan nefes alır: sahne bitince de saat yürür.
         TimelineView(.animation(paused: !lively || start == nil || (settled && !scene.isNight))) { timeline in
             let real = start.map { max(0, timeline.date.timeIntervalSince($0)) } ?? 0
-            drawing(at: settled || !lively ? scene.seconds : min(real, scene.seconds), clock: lively ? real : 0)
+            drawing(at: settled || !lively ? scene.seconds : min(real, scene.seconds), clock: lively ? real : 0,
+                    covered: cover.map { covered($0, at: timeline.date, clock: real) })
         }
         .frame(width: size.width, height: size.height)
         .dynamicTypeSize(.large)
@@ -138,7 +141,13 @@ struct EndingStage: View {
         return 0
     }
 
-    private func drawing(at t: Double, clock: Double) -> some View {
+    /// Çekilmeyi bekleyen yorganın ucu hafifçe kalkıp iner: çocuk nereden tutacağını görür.
+    private func covered(_ cover: EndingCover, at now: Date, clock: Double) -> Double {
+        let rest = Motion.seg(clock, MP.M.EndingNightBeat.blanket, 0.6) * (0.09 + (lively ? 0.05 * sin(clock * 2.2) : 0))
+        return max(cover.value(at: now, lively: lively), rest)
+    }
+
+    private func drawing(at t: Double, clock: Double, covered: Double?) -> some View {
         let top = hillTop(t)
         let dip: CGFloat
         if case .badge = scene { dip = CGFloat(Motion.dip(t)) * unit } else { dip = 0 }
@@ -150,8 +159,8 @@ struct EndingStage: View {
                       night: night || isLevel, lively: lively)
             leavingBook(t, top: top)
             props(t, clock, top: top)
-            hero(t, clock, top: top)
-            inFront(t, clock, top: top)
+            hero(t, clock, top: top, covered: covered)
+            inFront(t, clock, top: top, covered: covered)
             sparks(t, top: top)
         }
         .frame(width: size.width, height: size.height, alignment: .topLeading)
@@ -403,7 +412,7 @@ struct EndingStage: View {
 
     // MARK: - Kahraman
 
-    private func pose(_ t: Double) -> EndingPose {
+    private func pose(_ t: Double, covered: Double?) -> EndingPose {
         switch scene {
         case .closing: Motion.closingHero(t)
         case .badge: Motion.badgeHero(t)
@@ -413,7 +422,7 @@ struct EndingStage: View {
         case .earned: earnedPose(t)
         case .home:
             homePose(t)
-        case .night: Motion.nightHero(t, height: cast.hero.asleepHeight)
+        case .night: Motion.nightHero(t, height: cast.hero.asleepHeight, covered: covered)
         case .timeUp: Motion.timeUpHeroPose(t)
         }
     }
@@ -441,8 +450,8 @@ struct EndingStage: View {
         }
     }
 
-    private func hero(_ t: Double, _ clock: Double, top: CGFloat) -> some View {
-        let pose = pose(t)
+    private func hero(_ t: Double, _ clock: Double, top: CGFloat, covered: Double?) -> some View {
+        let pose = pose(t, covered: covered)
         let breath = scene.isNight ? 1 + 0.018 * sin(clock * 1.5) : 1
         return EndingHeroFigure(hero: cast.hero, height: CGFloat(scene.isNight ? cast.hero.asleepHeight : cast.hero.height) * unit, mood: mood, move: move, lively: lively)
             .rotationEffect(.radians(pose.spin))
@@ -459,9 +468,9 @@ struct EndingStage: View {
     // MARK: - Önde duranlar
 
     @ViewBuilder
-    private func inFront(_ t: Double, _ clock: Double, top: CGFloat) -> some View {
+    private func inFront(_ t: Double, _ clock: Double, top: CGFloat, covered: Double?) -> some View {
         if case .night = scene {
-            EndingBlanket(covered: Motion.blanket(t), heroHeight: cast.hero.asleepHeight, breath: 1 + 0.018 * sin(clock * 1.5))
+            EndingBlanket(covered: covered ?? Motion.blanket(t), heroHeight: cast.hero.asleepHeight, breath: 1 + 0.018 * sin(clock * 1.5))
                 .frame(width: 260 * unit, height: 200 * unit)
                 .standing(at: CGPoint(x: middle, y: top + 20 * unit))
             if t >= MP.M.EndingNightBeat.title {

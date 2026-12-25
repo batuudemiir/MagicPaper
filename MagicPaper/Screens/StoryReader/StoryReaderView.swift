@@ -131,7 +131,8 @@ struct StoryReaderView: View {
                 canGoPrevious: model.canGoPrevious,
                 canGoNext: model.canGoNext,
                 isLastPage: model.currentPage.map { $0.index == story.pages.count - 1 } ?? false,
-                onClose: close,
+                closeLabel: gameOpen && !gameFinished ? "Oyunu kapat" : "Kapat",
+                onClose: closeButton,
                 onToggleFavorite: toggleFavorite,
                 onToggleSpeech: toggleSpeech,
                 onOpenSettings: openSettings,
@@ -423,6 +424,11 @@ struct StoryReaderView: View {
         commitReadingTime()
         recordSession()
         speech.stop()
+    }
+
+    /// Oyun sürerken Kapat önce oyunu kapatır; ikinci dokunuş okuyucuyu.
+    private func closeButton() {
+        if gameOpen, !gameFinished, !budgetSpent { model.gameClosings += 1 } else { close() }
     }
 
     private func close() {

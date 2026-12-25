@@ -129,6 +129,15 @@ final class EndingMotionTests: XCTestCase {
         XCTAssertEqual(M.timeUpClose(MP.M.EndingTimeUpBeat.total), 1)
     }
 
+    /// Yorganı ört oyunu kapalıysa yorgan bugünkü gibi kendiliğinden örtülür.
+    func testWithoutAGameTheBlanketStillCoversItself() {
+        XCTAssertEqual(M.blanket(MP.M.EndingNightBeat.blanket), 0)
+        for t in stride(from: 0.0, through: MP.M.EndingNightBeat.total, by: 0.2) {
+            XCTAssertEqual(M.nightHero(t, height: 120).spin, 0.05 * M.blanket(t), accuracy: 0.0001)
+            XCTAssertEqual(M.nightHero(t, height: 120, covered: 0).spin, 0)
+        }
+    }
+
     // MARK: - Sayfanın çekilmesi
 
     func testThePageStartsAsThePageItself() {

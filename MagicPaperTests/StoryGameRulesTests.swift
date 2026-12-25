@@ -225,4 +225,61 @@ final class StoryGameRulesTests: XCTestCase {
         cover.settle(covered: false, at: now.addingTimeInterval(9))
         XCTAssertEqual(cover.value(at: now, lively: false), 0)
     }
+
+    // MARK: - Paket ve belgeler
+
+    /// `docs/SESLENDIRME.md` kaydı yapacak kişinin elindeki liste; koddan ayrı düşmez.
+    func testVoiceListMatchesTheDocument() throws {
+        let root = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
+        let doc = try String(contentsOf: root.appendingPathComponent("docs/SESLENDIRME.md"), encoding: .utf8)
+        for line in StoryGameCopy.allLines {
+            XCTAssertTrue(doc.contains("`\(line.key)`"), line.key)
+            XCTAssertTrue(doc.contains("| \(line.text) |"), line.text)
+        }
+    }
+
+    @MainActor
+    func testGamesAreOnByDefault() throws {
+        let name = "story-games-\(UUID().uuidString)"
+        let empty = try XCTUnwrap(UserDefaults(suiteName: name))
+        defer { empty.removePersistentDomain(forName: name) }
+        XCTAssertTrue(MPRemoteFlags.value(.storyGames, default: true, defaults: empty))
+        if UserDefaults.standard.object(forKey: "mp_storyGames") == nil {
+            XCTAssertTrue(MPSettingsStore.shared.storyGames)
+        }
+    }
+
+    func testEveryPieceHasArtInTheBundle() {
+        for name in ["game_stump_r1", "game_stump_done_r1", "game_plank_line_r1", "game_plank_arrow_r1",
+                     "v4_a2_tamamlanmis_isaret_r1", "v4_green_leaf_r1", "v4_round_stopping_stone_r1",
+                     "mp-story-spot-old-lantern-r1"] {
+            XCTAssertNotNil(StoryGameArt.url(name), name)
+        }
+        for seed in 0...11 {
+            for piece in PaperStageGame(settingID: nil, seed: seed).pieces {
+                if piece.isFriend {
+                    XCTAssertNotNil(WorldFriend(rawValue: piece.id).flatMap { UIImage(named: $0.assetName) }, piece.id)
+                } else {
+                    XCTAssertNotNil(StoryGameArt.url(piece.id), piece.id)
+                }
+            }
+        }
+        for place in PaperStageGame.drawnPlaces.union(PaperStageGame.usualPlaces) {
+            XCTAssertNotNil(UIImage(named: "story_map_\(place)"), place)
+        }
+    }
+
+    @MainActor
+    func testTrimmingKeepsOnlyTheDrawnPart() {
+        let format = UIGraphicsImageRendererFormat()
+        format.scale = 1
+        format.opaque = false
+        let image = UIGraphicsImageRenderer(size: CGSize(width: 320, height: 320), format: format).image {
+            UIColor.red.setFill()
+            $0.fill(CGRect(x: 160, y: 40, width: 80, height: 40))
+        }
+        let cut = StoryGameArt.trimmed(image, side: 400)
+        XCTAssertEqual(cut.size.width, 80, accuracy: 6)
+        XCTAssertEqual(cut.size.height, 40, accuracy: 6)
+    }
 }
