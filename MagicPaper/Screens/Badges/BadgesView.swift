@@ -66,7 +66,15 @@ struct BadgesView: View {
                     .zIndex(2)
             }
         }
-        .onAppear(perform: refresh)
+        .onAppear {
+            refresh()
+            #if DEBUG
+            guard let screen = MPDebugLaunch.badgeScreen, !covered else { return }
+            place = MPBadgeFamily(rawValue: screen)
+            card = MPBadgeCatalog.all.first { $0.id == screen }
+            showsStars = screen == "stars"
+            #endif
+        }
         .onChange(of: storyManager.stories) { _, _ in refresh() }
     }
 
@@ -76,6 +84,9 @@ struct BadgesView: View {
 
     private func refresh() {
         ledger = MPBadgeStore().ledger(for: profile, stories: storyManager.stories)
+        #if DEBUG
+        if let sample = MPDebugLaunch.badgeSample { ledger = sample }
+        #endif
         let service = OfflineStoryService.shared
         let names = Dictionary(service.allPlaces().map { ($0.id, $0.place.name) }, uniquingKeysWith: { a, _ in a })
         memories = MPBadgeMemories.build(ledger: ledger,
