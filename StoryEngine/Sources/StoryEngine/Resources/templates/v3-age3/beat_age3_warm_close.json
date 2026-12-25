@@ -10,6 +10,10 @@
   "variants": [
     {
       "id": "wc3_01",
+      "natureRequire": [
+        "animal",
+        "fantastic"
+      ],
       "visual": [{"subject": "companion", "presence": "remembered", "states": []}],
       "visualReview": "auto",
       "text": "{{child.name}} gülümsedi. Sonra yavaşça eve gitti. Yolda hep {{companion.name}}'i düşündü.",
@@ -177,6 +181,10 @@
     },
     {
       "id": "wc3h_01",
+      "natureRequire": [
+        "animal",
+        "fantastic"
+      ],
       "visual": [{"subject": "companion", "presence": "present", "states": ["glad"]}],
       "visualReview": "auto",
       "text": "Akşam olunca {{child.name}} bugünü düşündü. {{companion.name}} ile çok güzel bir gündü.",
@@ -204,6 +212,10 @@
     },
     {
       "id": "wc3h_03",
+      "natureRequire": [
+        "animal",
+        "fantastic"
+      ],
       "visual": [{"subject": "companion", "presence": "remembered", "states": []}],
       "visualReview": "auto",
       "text": "{{child.name}} akşam eve döndü. Yolda hep {{companion.name}}'i düşündü ve gülümsedi.",
@@ -219,6 +231,10 @@
     },
     {
       "id": "wc3h_04",
+      "natureRequire": [
+        "animal",
+        "fantastic"
+      ],
       "visual": [{"subject": "companion", "presence": "present", "states": ["glad"]}],
       "visualReview": "auto",
       "text": "\"Bugün çok güzeldi,\" dedi {{child.name}}. {{companion.name}} başını salladı. İkisi de gülümsedi.",
@@ -360,6 +376,10 @@
     },
     {
       "id": "w_ct_wc34_02",
+      "natureRequire": [
+        "animal",
+        "fantastic"
+      ],
       "visual": [{"subject": "companion", "presence": "present", "states": ["glad"]}],
       "visualReview": "auto",
       "text": "{{child.name}} {{companion.name}}'e el salladı. Tramvay yavaşça geldi. Eve dönüş yolu çok güzeldi.",
@@ -399,6 +419,10 @@
     },
     {
       "id": "w_cn_wc34_02",
+      "natureRequire": [
+        "animal",
+        "fantastic"
+      ],
       "visual": [{"subject": "companion", "presence": "present", "states": ["glad"]}],
       "visualReview": "auto",
       "text": "Uzak ülkede akşam oldu. {{child.name}} {{companion.name}}'e sarıldı. Burası artık o kadar uzak gelmiyordu.",
@@ -438,6 +462,10 @@
     },
     {
       "id": "w_hs_wc34_02",
+      "natureRequire": [
+        "animal",
+        "fantastic"
+      ],
       "visual": [{"subject": "companion", "presence": "present", "states": ["glad"]}],
       "visualReview": "auto",
       "text": "{{child.name}} {{companion.name}}'e el salladı. Akşam oldu. Eski hikâyeler hep orada kaldı.",
@@ -462,6 +490,399 @@
       "settingTags": [
         "history"
       ]
+    },
+    {
+      "id": "a3_jz_d01",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} eve giderken döndü. {{companion.name}} yine işinin başındaydı. Bir elini kaldırıp salladı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "natureRequire": [
+        "person"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_jz_d01"
+    },
+    {
+      "id": "a3_jz_d02",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "Akşam {{child.name}} oyun kurdu. Bu kez o {{companion.name}} oldu. Ayıcığı ona soru sordu.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "natureRequire": [
+        "person"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_jz_d02"
+    },
+    {
+      "id": "a3_jz_d03",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "\"Yine gel,\" dedi {{companion.name}}. {{child.name}} başını salladı. Yolda bugün öğrendiğini bir daha yaptı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "natureRequire": [
+        "person"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_jz_d03"
+    },
+    {
+      "id": "a3_jz_d04",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "Akşam yemeğinde {{child.name}} hep {{companion.name}}'i anlattı. Çorbası soğudu. Yine de anlattı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "natureRequire": [
+        "person"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_jz_d04"
+    },
+    {
+      "id": "a3_kz_d01",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{companion.name}} kapıyı kapattı, ışığı söndürdü. \"Yarın görüşürüz,\" dedi. {{child.name}} yol boyunca el salladı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "natureRequire": [
+        "person"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_kz_d01"
+    },
+    {
+      "id": "a3_kz_d02",
+      "text": "{{child.name}} evde bir önlük buldu. Taktı, aynaya baktı. \"Ben de çalışıyorum,\" dedi ve güldü.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "natureRequire": [
+        "person"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_kz_d02"
+    },
+    {
+      "id": "a3_kz_d03",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} akşam bir resim yaptı. Resimde {{companion.name}} vardı, yanında kendisi. İkisinin de elleri kocamandı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "natureRequire": [
+        "person"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_kz_d03"
+    },
+    {
+      "id": "a3_kz_d04",
+      "text": "Eve dönerken {{child.name}} herkese baktı. Herkesin bir işi vardı. Onun da bugün bir işi olmuştu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "natureRequire": [
+        "person"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_kz_d04"
+    },
+    {
+      "id": "a3_kz_d05",
+      "text": "{{child.name}} uyumadan önce ellerine baktı. \"Bugün çok çalıştınız,\" dedi. Sonra ellerini yastığın altına koydu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "natureRequire": [
+        "person"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_kz_d05"
+    },
+    {
+      "id": "a3_kz_d06",
+      "text": "\"Bugün kime yardım ettin?\" diye sordular evde. {{child.name}} anlattı, anlattı. En son esnedi ve sustu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "natureRequire": [
+        "person"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_kz_d06"
+    },
+    {
+      "id": "a3_sk_wcs_01",
+      "text": "{{child.name}} eve dönerken yıldızları saydı. Kapıya gelince sayı on olmuştu. Onuna da iyi geceler dedi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "space",
+        "sky"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_sk_wcs_01"
+    },
+    {
+      "id": "a3_sk_wcs_02",
+      "text": "{{child.name}} o gece perdeyi açık bıraktı. Gökyüzü oradaydı. Bir yıldıza el salladı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "space",
+        "sky"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_sk_wcs_02"
+    },
+    {
+      "id": "a3_sk_wcs_03",
+      "text": "\"Yarın yine bakarız,\" dedi {{child.name}}. Gökyüzü bir yere gitmezdi. İkisi yavaş yavaş yürüdü.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "space",
+        "sky"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_sk_wcs_03"
+    },
+    {
+      "id": "a3_se_wcs_01",
+      "text": "{{child.name}} eve gitti. Saçı hâlâ deniz kokuyordu. Yastığı bile deniz koktu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "sea",
+        "beach",
+        "island"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_se_wcs_01"
+    },
+    {
+      "id": "a3_se_wcs_02",
+      "text": "{{child.name}} banyoda küçük bir dalga yaptı. Ördeği dalgada sallandı. \"İşte böyleydi,\" dedi ona.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "sea",
+        "beach",
+        "island"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_se_wcs_02"
+    },
+    {
+      "id": "a3_se_wcs_03",
+      "text": "Akşam {{child.name}} kulağını yastığa koydu. \"Şşş\" dedi, dalga gibi. Sonra bir daha dedi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "sea",
+        "beach",
+        "island"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_se_wcs_03"
+    },
+    {
+      "id": "a3_sp_wcs_01",
+      "occupationExclude": ["baker", "postman", "teacher"],
+      "text": "{{child.name}} eve zıplayarak gitti. Kapıda durdu. Bacakları yorulmuştu ama yüzü gülüyordu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "sports"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_sp_wcs_01"
+    },
+    {
+      "id": "a3_sp_wcs_02",
+      "occupationExclude": ["baker", "postman", "teacher"],
+      "text": "{{child.name}} su içti, kocaman bir bardak. Sonra ayakkabılarını yan yana koydu. Yarın yine koşacaklardı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "sports"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_sp_wcs_02"
+    },
+    {
+      "id": "a3_sp_wcs_03",
+      "occupationExclude": ["baker", "postman", "teacher"],
+      "text": "Banyoda dizindeki toprağı yıkadı {{child.name}}. Su kahverengi oldu, sonra duruldu. \"Güzel oynadık,\" dedi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "sports"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_sp_wcs_03"
+    },
+    {
+      "id": "a3_wi_wcs_01",
+      "occupationExclude": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
+      "text": "{{child.name}} eve çamurlu çizmelerle geldi. Çizmeler kapıda kaldı. {{child.name}} içeride hâlâ kuş gibi ötüyordu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "forest",
+        "garden",
+        "mountain",
+        "meadow",
+        "nature",
+        "river",
+        "bridge",
+        "hamlet"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_wi_wcs_01"
+    },
+    {
+      "id": "a3_wi_wcs_02",
+      "occupationExclude": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
+      "text": "{{child.name}} cebinden bir taş çıkardı. Taş biraz toprak kokuyordu. Onu pencerenin önüne koydu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "forest",
+        "garden",
+        "mountain",
+        "meadow",
+        "nature",
+        "river",
+        "bridge",
+        "hamlet"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_wi_wcs_02"
+    },
+    {
+      "id": "a3_wi_wcs_03",
+      "occupationExclude": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
+      "text": "Akşam bir kuş öttü. \"Duydun mu?\" dedi {{child.name}}. \"O benim arkadaşım.\"",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "forest",
+        "garden",
+        "mountain",
+        "meadow",
+        "nature",
+        "river",
+        "bridge",
+        "hamlet"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_wi_wcs_03"
+    },
+    {
+      "id": "a3_re_wcs_01",
+      "text": "{{child.name}} havlusuna sarıldı, gözlerini kapattı. Balıklar geldi, geçti, gitti. Havlu sıcacıktı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "underwater"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_re_wcs_01"
+    },
+    {
+      "id": "a3_re_wcs_02",
+      "text": "Akşam {{child.name}} yatağında yavaşça süzüldü. Yastık bir mercandı. Yorgan ise kocaman, yumuşak bir denizdi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "underwater"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_re_wcs_02"
     }
   ]
 }

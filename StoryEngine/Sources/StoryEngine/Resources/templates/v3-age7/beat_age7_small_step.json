@@ -114,6 +114,67 @@
       ],
       "lengthClass": "solo",
       "move": "a7_ss_08"
+    },
+    {
+      "id": "a7_ss_d01",
+      "text": "{{child.name}} cebindeki düğmeyi yuvarladı. Düğme gitti ve durdu. Sonra {{child.name}} bir adım attı, düğmenin yanında durdu ve onu yerden aldı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "afterBeat": [
+        "hesitate",
+        "prepare"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_ss_d01"
+    },
+    {
+      "id": "a7_ss_d02",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}}'in adımı o kadar küçüktü ki {{companion.name}} görmedi. \"Ne zaman başlıyorsun?\" dedi. \"Başladım,\" dedi {{child.name}} ve ayağının ucunu gösterdi.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "afterBeat": [
+        "hesitate",
+        "prepare"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_ss_d02"
+    },
+    {
+      "id": "a7_ss_d03",
+      "text": "Üçte adım atacaktı {{child.name}}. İkide attı. Kendisi bile şaşırdı. Ayağı yere sağlam basıyordu. Saymayı yeni yerinde bitirdi: \"Üç.\"",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "afterBeat": [
+        "hesitate",
+        "prepare"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_ss_d03"
+    },
+    {
+      "id": "a7_ss_d04",
+      "text": "{{child.name}} ayağını kaldırdı, biraz havada tuttu, sonra bıraktı. Yumuşak bir ses çıktı. Öbür ayağını yanına getirdi. \"Bu bir,\" dedi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "afterBeat": [
+        "hesitate",
+        "prepare"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_ss_d04"
     }
   ]
 }

@@ -23,6 +23,7 @@
     },
     {
       "id": "s9co_02",
+      "localCompanionOnly": true,
       "visual": [{"subject": "companion", "presence": "present", "states": []}],
       "visualReview": "auto",
       "text": "{{companion.name}} küçük bir bilgi ekledi: bu yerin her köşesini tanıyordu ve neyin nereye ait olduğunu, nerenin daha sakin olduğunu biliyordu. {{child.name}} bu bilgiyi dikkatle aklına yazdı. Kendi gözleriyle {{companion.name}}'in bildikleri birleşince iş kolaylaşıyordu.",
@@ -35,6 +36,7 @@
     },
     {
       "id": "s9co_03",
+      "localCompanionOnly": true,
       "visual": [{"subject": "companion", "presence": "present", "states": []}],
       "visualReview": "auto",
       "text": "\"Sana bir şey göstereyim,\" dedi {{companion.name}}, ve {{child.name}}'e yakındaki sakin bir köşeyi işaret etti. Orası rüzgârdan korunuyordu ve kimse oradan geçmiyordu. {{child.name}} başını salladı; {{companion.name}} burayı kendisinden iyi tanıyordu ve bunu söylemek ona hiç zor gelmedi.",

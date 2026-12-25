@@ -43,14 +43,15 @@ final class StorySpotBindingTests: XCTestCase {
         let asset = try XCTUnwrap(spots.assets.first { $0.assetID == rule.assetID && $0.revision == rule.assetRevision })
         let blueprint = try XCTUnwrap(catalog.blueprints.first { $0.id.rawValue == rule.blueprintID })
         var bound = false
+        let recent = ReadWorldLines.recent(in: catalog)
         for seed in 0..<160 {
             let intent = OfflineStoryIntent(childName: "Yeliz",
                 settingID: rule.settingIDs?.first.map { ContentID($0) },
-                discoveryID: ContentID(asset.subjectID), seed: "spot-fixture-\(seed)")
+                discoveryID: ContentID(asset.subjectID), seed: "spot-fixture-\(seed)", recent: recent)
             guard let composed = try? OfflineStoryComposer().compose(blueprint: blueprint, catalog: catalog, intent: intent) else { continue }
             let story = OfflineStoryMapper.appStory(from: composed, childName: "Yeliz", childProfileID: UUID(),
                 storyIdeaID: nil, catalogVersion: catalog.version)
-            if story.pages.first?.art?.isBundledSpot == true {
+            if let art = story.pages.first?.art, art.isBundledSpot, art.bindingPolicyVersion == 1 {
                 bound = true
                 try assertBoundStory(story, composed: composed, catalog: catalog, blueprint: blueprint,
                     spots: spots, seed: "spot-fixture-\(seed)")
@@ -75,7 +76,7 @@ final class StorySpotBindingTests: XCTestCase {
         XCTAssertNil(story.pages[0].imageFileName)
         let recallIntent = OfflineStoryIntent(childName: "Yeliz", settingID: composed.content.setting.id,
             companionID: composed.content.companion.id, discoveryID: composed.content.discovery.id,
-            seed: seed, recall: RecallHistory(companions: [composed.content.companion.id:
+            seed: seed, recent: ReadWorldLines.recent(in: catalog), recall: RecallHistory(companions: [composed.content.companion.id:
                 .init(storyCount: 2, firstSettingID: composed.content.setting.id)]))
         let recalled = try OfflineStoryComposer().compose(blueprint: blueprint, catalog: catalog, intent: recallIntent)
         XCTAssertNotNil(recalled.recallLineID)

@@ -88,6 +88,240 @@
       ],
       "move": "tp_a7_pw_j_tp_01",
       "lengthClass": "paired"
+    },
+    {
+      "id": "a7_pws_d01",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} her gün defterine bir çizgi çekti. Dört çizgi oldu, beş çizgi oldu. Altıncı gün çizgiyi unuttu, çünkü {{companion.name}} onu ayakta karşıladı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_pws_d01"
+    },
+    {
+      "id": "a7_pws_d02",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "\"Bugün nasılsın?\" diye sordu {{child.name}}. \"Aynı,\" dedi {{companion.name}}. Ertesi gün yine sordu. {{companion.name}} düşündü. \"Dünkünden biraz daha iyi bir aynı,\" dedi.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_pws_d02"
+    },
+    {
+      "id": "a7_pws_d03",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} beklerken yüksek sesle kitap okudu. {{companion.name}}'in gözleri kapalıydı. {{child.name}} uyudu sanıp sustu. \"Sonra ne olmuş?\" dedi {{companion.name}}, gözlerini açmadan.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_pws_d03"
+    },
+    {
+      "id": "a7_pws_d04",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "Beklerken {{child.name}} ip bağlamayı öğrendi. İlk gün bir düğüm, ertesi gün iki. Üçüncü gün {{companion.name}} başını kaldırdı. \"Şunu bir daha yapsana,\" dedi.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_pws_d04"
+    },
+    {
+      "id": "a7_pws_d05",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} giderken hep \"Yarın görüşürüz,\" diyordu. İlk akşam cevap gelmedi. İkinci akşam {{companion.name}} başını kıpırdattı. Üçüncü akşam {{companion.name}} ondan önce söyledi.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_pws_d05"
+    },
+    {
+      "id": "a7_pws_d06",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "İlk gün {{child.name}} beş kez baktı, ikinci gün üç kez. Üçüncü gün bakmaya gerek kalmadı. {{companion.name}} kendisi ona seslendi.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_pws_d06"
+    },
+    {
+      "id": "a7_pws_d07",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} {{companion.name}}'in yanına oturdu ve parmaklarını saydı. Ona gelince bir ses \"On bir,\" dedi. {{child.name}} döndü. {{companion.name}} o gün ilk kez konuşmuştu.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_pws_d07"
+    },
+    {
+      "id": "a7_pws_d08",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "Bir gün geçti, bir gün daha. {{child.name}} her gelişinde suyun ne kadar azaldığına baktı. Bugün tas bomboştu. {{companion.name}} hepsini içmişti.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_pws_d08"
+    },
+    {
+      "id": "a7_pw_d01",
+      "text": "{{child.name}} içinden yüze kadar saydı. Sonra yüzden geriye saymaya başladı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a7_pw_d01"
+    },
+    {
+      "id": "a7_pw_d02",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "\"Daha var mı?\" dedi {{child.name}}. \"Var,\" dedi {{companion.name}} ve işine döndü.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a7_pw_d02"
+    },
+    {
+      "id": "a7_pw_d03",
+      "text": "{{child.name}} bir ayağının üstünde durdu, sonra öbürünün. En sonunda oturdu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a7_pw_d03"
+    },
+    {
+      "id": "a7_pw_d04",
+      "text": "{{child.name}} cebindeki ipi parmağına doladı, çözdü. Gözü hep aynı yerdeydi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a7_pw_d04"
+    },
+    {
+      "id": "a7_pw_d05",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "Üç kez soracaktı, ikisini yuttu {{child.name}}. Onun yerine {{companion.name}}'i izledi.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a7_pw_d05"
+    },
+    {
+      "id": "a7_pw_d06",
+      "text": "Işık bir karış yer değiştirdi. {{child.name}} ellerini kucağından hiç kaldırmadı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a7_pw_d06"
+    },
+    {
+      "id": "a7_pw_d07",
+      "text": "{{child.name}} kulak verdi. Uğultunun içinde düzenli, incecik bir tıkırtı duydu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a7_pw_d07"
+    },
+    {
+      "id": "a7_pw_d08",
+      "text": "{{child.name}} nereye bakacağını öğrendi: ortasına değil, ağır ağır değişen kenarına.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a7_pw_d08"
     }
   ]
 }

@@ -53,6 +53,123 @@
       ],
       "move": "h2_a7_tc_04",
       "lengthClass": "solo"
+    },
+    {
+      "id": "a7_tc_d01",
+      "text": "\"Her gün gelirim,\" dedi {{child.name}}. Sonra düşündü. \"Salı günü biraz geç gelirim, okul uzun sürüyor,\" diye ekledi. Tutamayacağı bir söz vermek istemiyordu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_tc_d01"
+    },
+    {
+      "id": "a7_tc_d02",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} bir kâğıda yedi kutu çizdi ve her kutuya bir gün yazdı. İlk kutuya \"su, gölge, oturmak\" diye not aldı. {{companion.name}} kutulara tek tek baktı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_tc_d02"
+    },
+    {
+      "id": "a7_tc_d03",
+      "text": "\"Kim bakacak ona?\" diye sordu biri. Bir süre ses çıkmadı. {{child.name}} elini kaldırdı. \"Ben bakarım,\" dedi. \"Bilmediğimi de sorarım.\"",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_tc_d03"
+    },
+    {
+      "id": "a7_tc_d04",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} evden ne getireceğini saydı: eski battaniye, mavi tas, küçük fener. \"Akşama hepsi burada,\" dedi {{companion.name}}'e. \"Ben de buradayım. Yarın da geleceğim.\"",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_tc_d04"
+    },
+    {
+      "id": "a7_tc_d05",
+      "text": "{{child.name}} gitmek için kalktı, sonra dönüp örtüyü düzeltti. Yine kalktı, bu kez suyun yerini değiştirdi. Üçüncüde çantasını yere bıraktı. \"Ben bakıyorum sana,\" dedi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_tc_d05"
+    },
+    {
+      "id": "a7_tc_d06",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "\"Ne yersin, ne zaman uyursun?\" diye sordu {{child.name}}. {{companion.name}} anlattı. {{child.name}} parmaklarıyla sıraya koydu. \"Tamam,\" dedi. \"Bunları artık ben hatırlarım.\"",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_tc_d06"
+    },
+    {
+      "id": "a7_tc_d07",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "\"Bir hafta sürer mi?\" diye sordu {{companion.name}}. \"Sürsün,\" dedi {{child.name}}. \"Ben bir dişimin düşmesini üç hafta bekledim. Seni de beklerim.\"",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_tc_d07"
+    },
+    {
+      "id": "a7_tc_d08",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} hasta olduğu günü düşündü. Ona en çok, birinin sık sık gelip bakması iyi gelmişti. \"Ben sık sık gelirim,\" dedi {{companion.name}}'e. \"Uyuyorsan uyandırmam.\"",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_tc_d08"
     }
   ]
 }

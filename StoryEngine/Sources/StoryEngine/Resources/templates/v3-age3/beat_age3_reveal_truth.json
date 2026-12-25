@@ -50,6 +50,71 @@
       ],
       "move": "h2_rt3_05",
       "lengthClass": "paired"
+    },
+    {
+      "id": "a3_rt_d01",
+      "text": "Onu eline aldı, çevirdi. Başka bir şeydi bu!",
+      "requiredSlots": [],
+      "lengthClass": "paired",
+      "move": "a3_rt_d01"
+    },
+    {
+      "id": "a3_rt_d02",
+      "text": "\"Aa!\" dedi {{child.name}}. \"Bu o değilmiş ki!\"",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_rt_d02"
+    },
+    {
+      "id": "a3_rt_d03",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{companion.name}} biraz çekildi, ışık geldi. Şimdi görünüyordu!",
+      "requiredSlots": [
+        "companion.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_rt_d03"
+    },
+    {
+      "id": "a3_rt_d04",
+      "text": "Eliyle üstünü sildi. Altından başka bir şey çıktı!",
+      "requiredSlots": [],
+      "lengthClass": "paired",
+      "move": "a3_rt_d04"
+    },
+    {
+      "id": "a3_rt_d05",
+      "text": "{{child.name}} gülmeye başladı. Bunca zaman yanlış bakmıştı!",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_rt_d05"
+    },
+    {
+      "id": "a3_rt_d06",
+      "text": "Kokladı, dinledi, baktı. Tahmini tutmamıştı.",
+      "requiredSlots": [],
+      "lengthClass": "paired",
+      "move": "a3_rt_d06"
+    },
+    {
+      "id": "a3_rt_d07",
+      "text": "\"Yanılmışım,\" dedi {{child.name}} ve güldü. Şimdi iyi görüyordu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_rt_d07"
     }
   ]
 }

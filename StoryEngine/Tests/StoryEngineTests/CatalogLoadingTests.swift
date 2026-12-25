@@ -94,7 +94,8 @@ final class CatalogBundleTests: XCTestCase {
         // 103 (16 Aralık 2026): maceraya altı örgü. 7-8: tek tek cesaret,
         // oyuna katılmak, sora sora bulmak; 9-10: tek tek cesaret, sora sora
         // bulmak; 3-4: tek tek cesaret.
-        XCTAssertEqual(catalog.blueprints.count, 103)
+        // 106 (25 Aralık 2026): 3-4 yaşa üç meslek örgüsü.
+        XCTAssertEqual(catalog.blueprints.count, 106)
         // 22 with Şenlik Çayırı, the library's only *occupied* place and so the
         // only one that can afford a threshold you join rather than cross.
         // 24 with the two bedrooms the bedtime arc opens and closes in.
@@ -107,7 +108,8 @@ final class CatalogBundleTests: XCTestCase {
         // mekânı; yol arkadaşı 34, nesne 43. Hepsi dizinin sonunda.
         // 40 ile uyku odaları (Faz 1, 8 Aralık 2026): Yıldız Tavanlı, Çatı
         // Katındaki, Ranzalı ve Sarı Lambalı Oda. Dizinin sonunda.
-        XCTAssertEqual(catalog.settings.count, 40)
+        // 42 ile iki spor alanı (25 Aralık 2026). Dizinin sonunda.
+        XCTAssertEqual(catalog.settings.count, 42)
         // 23 ile fırıncı, postacı ve öğretmen — kütüphanenin ilk insan yol
         // arkadaşları (29 Ekim 2026). `CompanionNature` ekseni bu yüzden var:
         // insan bir masala hayvanın girdiği her yerden giremez.
@@ -129,7 +131,8 @@ final class CatalogBundleTests: XCTestCase {
         // 36 ile top, atlama ipi ve uçurtma (Sporlar).
         // 49 ile altı uyku sesi (Faz 1, 8 Aralık 2026): hıçkırık, esneme, iç
         // çekiş, mırıltı, tıkırtı, mızıldanma. Dizinin sonunda.
-        XCTAssertEqual(catalog.objects.count, 49)
+        // 58 ile altı spor, üç bilim keşfi (25 Aralık 2026). Dizinin sonunda.
+        XCTAssertEqual(catalog.objects.count, 58)
         // 85 with the corpus complete at 33 beat files, each replacing the
         // library's thinner scaffolding for the beat it covers.
         //
@@ -235,7 +238,16 @@ final class CatalogBundleTests: XCTestCase {
         // belief_fails satırları (paylaşılan sayfa).
         // 2536 → 2654 (16 Aralık 2026): macera, altı örgü. 7-8: 56 satır,
         // 9-10: 43 satır, 3-4: 19 satır.
-        XCTAssertEqual(catalog.recordCounts["variants"], 2664)
+        // 2664 → 2837 → 3272 (24-25 Aralık 2026): zayıf anlar hücre başına en az
+        // 12 satıra çıktı; 3-4 173, 9-10 219, 7-8 109, 5-6 107 satır.
+        // 3272 → 3341: konuk arkadaşın söyleyebileceği tanışma satırları (69).
+        // 3341 → 3517: 3-4'ün meslek satırları (144), 7-8 ve 9-10'da meslek
+        // başına dört yeni soru satırı (32).
+        // 3517 → 4398: yedi dünyanın kendi satırları (795) ve suyun altı (86).
+        // 4398 → 4492: 7-8 ve 9-10 yaşta iş yeri satırları.
+        // 4492 → 4500: başka ülkede konuk arkadaşın da söyleyebileceği
+        // tanışmalar (5) ve tarihte üç satır.
+        XCTAssertEqual(catalog.recordCounts["variants"], 4500)
     }
 
     /// Yay sekiz sayfa DEĞİL, bandının sayfa sayısı kadar.

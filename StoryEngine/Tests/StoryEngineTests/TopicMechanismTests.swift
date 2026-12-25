@@ -71,20 +71,21 @@ final class TopicMechanismTests: XCTestCase {
     /// Ölçütü karşılamayan bir konu teklif edilmiyor, ama katalogdan da
     /// silinmiyor: üçüncü mekanizma yazıldığı gün kendiliğinden geri gelsin.
     ///
-    /// Örnek 17 Kasım 2026'ya kadar "Denizin altı"ydı (iki mekanizma). H1'in
-    /// sakin macera şekilleri onu üçün üstüne taşıdı ve konu canlı listeye
-    /// girdi (`StoryTopicTests.testWhichTopicsAreLiveToday`). Sonra "Yeni bir
-    /// ülke" oldu; 19 Kasım 2026'da yeni dünyalarla canlandı. Bugünün örneği
-    /// 3-4'te "Meslekler": o bantta meslek olay örgüsü yok, mekanizma sıfır.
+    /// Örnek sırayla "Denizin altı", "Yeni bir ülke" ve 3-4'te "Meslekler"
+    /// oldu; hepsi yazılan içerikle canlandı. 25 Aralık 2026'dan beri canlı
+    /// listede ince konu yok, bu yüzden örnek bellekte kuruluyor.
     func testAThinTopicIsDefinedButNotOffered() throws {
         let band = AgeBand(lowerBound: 3, upperBound: 4)
-        let jobs = try XCTUnwrap(
-            catalog.storyTopics.first { $0.id.rawValue == "topic_learning_jobs" },
-            "konu katalogdan silinmiş olabilir")
-        let found = mechanisms(of: jobs, .learning, band)
-        XCTAssertEqual(found.count, 0, "Meslekler 3-4'te artık \(found.sorted()) kuruyor; "
-                       + "üçe çıktıysa konu canlı listeye alınmalı")
-        XCTAssertFalse(offeredTopics(.learning, band).contains(jobs))
+        let thin = CatalogStoryTopic(id: "topic_thin", mode: .learning, name: "İnce",
+                                     requires: .init(companion: ["kesinlikle_yok"]))
+        catalog = ContentCatalog(
+            version: catalog.version, settings: catalog.settings, companions: catalog.companions,
+            objects: catalog.objects, templates: catalog.templates, blueprints: catalog.blueprints,
+            storyModes: catalog.storyModes, storyTopics: catalog.storyTopics + [thin])
+        XCTAssertEqual(mechanisms(of: thin, .learning, band).count, 0)
+        XCTAssertFalse(offeredTopics(.learning, band).contains(thin))
+        XCTAssertFalse(offeredTopics(.learning, band).isEmpty)
+        XCTAssertNotNil(catalog.storyTopic("topic_thin"))
     }
 
     // MARK: - Hazine avı

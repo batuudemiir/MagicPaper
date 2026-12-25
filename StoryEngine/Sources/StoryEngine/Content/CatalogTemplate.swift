@@ -105,6 +105,10 @@ public struct CatalogVariant: Codable, Sendable, Hashable, Identifiable {
     /// Boş küme "her meslek" demek değil, **mesleğe bakmıyor** demek: zanaatı
     /// anmayan genel satırlar böyle. Mesleği anan satır onu bildirmek zorunda.
     public let occupationRequire: Set<Occupation>
+    /// Bu satırı **almayan** meslekler (25 Aralık 2026). Dünya satırı içindir:
+    /// köy çayırı oyun yeridir, ama orada öğretmenle geçen masal işi anlatır,
+    /// oyunu değil. Aynı sertlikte, esnemiyor.
+    public let occupationExclude: Set<Occupation>
     /// Parts this line is written for.
     ///
     /// A companion cast as `needsCare` cannot stride in offering help, and one
@@ -172,6 +176,11 @@ public struct CatalogVariant: Codable, Sendable, Hashable, Identifiable {
     /// seçimde öne alınır (`OfflineStoryComposer.chooseVariant`).
     public let settingTags: Set<ContentTag>
 
+    /// Arkadaş burada **yaşıyor** ya da burayı eskiden beri biliyor diyen satır
+    /// (25 Aralık 2026). Konuk arkadaşa (`CatalogCompanion.visits`) verilmez;
+    /// esnemiyor: şehre ilk kez gelen bir ayı "her gün buradan geçerim" demez.
+    public let localCompanionOnly: Bool
+
     /// Satırın görsel anlamı (20 Kasım 2026; `VisualMention`). `nil`: henüz
     /// bakılmadı. Boş liste: bakıldı, görünen bir öğe yok.
     public let visual: [VisualMention]?
@@ -182,11 +191,12 @@ public struct CatalogVariant: Codable, Sendable, Hashable, Identifiable {
         case id, text, visualScene, requiredSlots, stateRequirements, stateChanges
         case lengthClass, move, afterBeat, settingTraits, discoveryTraits
         case capabilityRequire, capabilityForbid, natureRequire, occupationRequire
+        case occupationExclude
         case castRoles, register
         case conflictKinds, afterClosing, afterState
         case familyRelations
         case topics, words
-        case settingTags
+        case settingTags, localCompanionOnly
         case visual, visualReview
     }
 
@@ -224,6 +234,7 @@ public struct CatalogVariant: Codable, Sendable, Hashable, Identifiable {
         capabilityForbid = try container.decodeIfPresent(Set<CompanionTrait>.self, forKey: .capabilityForbid) ?? []
         natureRequire = try container.decodeIfPresent(Set<CompanionNature>.self, forKey: .natureRequire) ?? []
         occupationRequire = try container.decodeIfPresent(Set<Occupation>.self, forKey: .occupationRequire) ?? []
+        occupationExclude = try container.decodeIfPresent(Set<Occupation>.self, forKey: .occupationExclude) ?? []
         castRoles = try container.decodeIfPresent(Set<CompanionRole>.self, forKey: .castRoles) ?? []
         register = try container.decodeIfPresent(VariantRegister.self, forKey: .register)
         conflictKinds = try container.decodeIfPresent(Set<ConflictMechanism>.self, forKey: .conflictKinds) ?? []
@@ -234,6 +245,7 @@ public struct CatalogVariant: Codable, Sendable, Hashable, Identifiable {
         topics = try container.decodeIfPresent(Set<SafetyTopic>.self, forKey: .topics) ?? []
         words = try container.decodeIfPresent([ContentID].self, forKey: .words) ?? []
         settingTags = try container.decodeIfPresent(Set<ContentTag>.self, forKey: .settingTags) ?? []
+        localCompanionOnly = try container.decodeIfPresent(Bool.self, forKey: .localCompanionOnly) ?? false
         visual = try container.decodeIfPresent([VisualMention].self, forKey: .visual)
         visualReview = try container.decodeIfPresent(VisualReview.self, forKey: .visualReview)
     }
@@ -279,12 +291,19 @@ public struct CatalogVariant: Codable, Sendable, Hashable, Identifiable {
         !settingTags.isEmpty && suits(world: setting)
     }
 
+    /// Bu satır bu mekândaki bu arkadaşa söyletilebilir mi? Esnemiyor; bkz.
+    /// `localCompanionOnly`.
+    public func suits(companion: CatalogCompanion, in setting: CatalogSetting) -> Bool {
+        !localCompanionOnly || !companion.isVisiting(setting)
+    }
+
     /// Bu satır bu mesleğin satırı mı?
     ///
     /// Mesleksiz bir arkadaş (hayvan, ya da mesleği yazılmamış biri) yalnızca
     /// mesleğe bakmayan satırları alır. Yani zanaat satırı asla bir ayının
     /// ağzına düşmüyor.
     public func suits(occupation: Occupation?) -> Bool {
+        if let occupation, occupationExclude.contains(occupation) { return false }
         guard !occupationRequire.isEmpty else { return true }
         guard let occupation else { return false }
         return occupationRequire.contains(occupation)
