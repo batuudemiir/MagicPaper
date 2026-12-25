@@ -84,9 +84,8 @@ struct IntroFilmView: View {
         guard player == nil, !finished else { return }
         guard let url = IntroFilm.url else { return finish() }
         // Ses oturumu öteki seslerle aynı: anahtar sessizdeyse çalmaz, müziği kesmez.
-        MPSound.warmUp()
-        // Film oynarken masal motoru hazırlanır; karşılama beklemez.
-        StoryRuntimeRouter.shared.prewarm()
+        // Seslerin kendisi karşılama kurulurken hazırlanır, filmi bekletmez.
+        MPSound.prepareSession()
         let film = AVPlayer(url: url)
         film.actionAtItemEnd = .pause
         film.isMuted = !MPSettingsStore.shared.sounds
@@ -149,20 +148,10 @@ struct RisingHill: Shape {
     func path(in rect: CGRect) -> Path {
         // Güvenli alanın dışı da açılsın diye çerçeveden büyük; 1'de her yeri örter.
         let area = rect.insetBy(dx: -rect.width * 0.2, dy: -rect.height * 0.2)
+        guard progress < 1 else { return Path(area) }
         let radius = area.height
         let start = area.maxY, end = area.minY - radius * 0.2
         let top = start + (end - start) * progress
         return Path(ellipseIn: CGRect(x: area.midX - radius, y: top, width: radius * 2, height: radius * 2))
     }
-}
-
-extension AnyTransition {
-    static var risingHill: AnyTransition {
-        .modifier(active: RisingHillClip(progress: 0), identity: RisingHillClip(progress: 1))
-    }
-}
-
-private struct RisingHillClip: ViewModifier {
-    let progress: CGFloat
-    func body(content: Content) -> some View { content.clipShape(RisingHill(progress: progress)) }
 }

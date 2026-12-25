@@ -112,7 +112,6 @@ struct ClassicSeriesView: View {
             .padding(.horizontal, MPSpacing.screenH)
             .padding(.top, MPSize.minTouchKid)
         }
-        .gunlukStage()
         .mpMirrorAbove(height: Self.artHeight) {
             ClassicCoverImage(asset: series.cover, focus: series.coverFocus, seed: series.title, onStage: true)
         }
