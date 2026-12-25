@@ -33,6 +33,7 @@ Küçük an yalnızca 1 ve 4'ü kullanır.
 | Büyük anlar (3. aşama) | `MPBigMotion.swift`: `StickMotion`, `PinMotion`, `CoverOpenMotion` |
 | Masal sonu | `Screens/StoryReader/Ending`: `EndingMotion.swift` ve `PagePull.swift` (saf hesap, `EndingMotionTests`), `EndingStage` (sahne), `EndingShow` ve `EndingPlayer` (sıra, yazılar), `PulledPage` (çekilen sayfa), `EndingFlightView` (Kitaplık'a uçuş); süreler `MP.M.Ending*Beat` |
 | Tepe dünyası: tepe, arkadaş kuklası, kitap, balon | `DesignSystem/World` |
+| Kaydırılan tepe sayfası (gök, sahne, kâğıt) | `HillPaperPage`; ebeveynde `ParentWorldPage` |
 | Masal oluşturma ve Masal yazılıyor | `Screens/StoryCreation/World`: `CreationMotion.swift` (saf hesap, `CreationMotionTests`), `CreationWorldView`; süreler `MP.M.CreateLeapBeat`, `CreationBeat`, `WritingBeat`, `StoryReadyBeat` |
 | Uçan yüz | `ProfileFlight` |
 | Giyinen kahraman | `HeroDressingView`, `HeroDressMotion` |
@@ -84,7 +85,7 @@ Dört aşama da yazıldı (3. aşama nadir büyük anlar, 4. aşama diğer ekran
 | Yıldız katları | Yıldızlar tek tek yanar, bir çizgiyle bağlanır, birleşip tek büyük yıldız olur | 3 |
 | Çıkartma albümü | Yeni çıkartma sayfaya yapışır, kenarı geç oturur, komşuları kıpırdar; masal sonunda kâğıdından soyulur | 3 |
 | Masal haritası | Yeni yere yol noktaları çizilir, iğne saplanır, yer renklenir | 3 |
-| Kitaplık renklerim | Alınan yıldız kitaba uçar, kitaplar soldan sağa boyanır | 4 |
+| Kitaplık renklerim | Çocuğun son üç kitabı tepede, Ragi sorar. Seçilen kovanın rengi göğe yayılır; alınca yıldız kovaya düşer, kova kitapların üstünden boya dökerek geçer, Ragi sıçrar | Tepe dünyası |
 | Profil resmi seçimi | Yeni yüz çerçeveye zıplar, adı harf harf gelir | 4 |
 | Çocuk profili oluşturma | Boya madalyonun dibinden yayılır, baş harf düşer (ebeveyn düzenlemesi sakin) | 4 |
 | Neleri sever | Seçilen karo basılır, çerçevesini kalem çizer (ebeveyn düzenlemesi sakin) | 4 |

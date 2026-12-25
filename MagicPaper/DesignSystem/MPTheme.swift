@@ -1109,13 +1109,19 @@ enum MP {
         }
         /// Menü simgelerinin sırayla kıpırdaması, satırlar yerleşince.
         static func menuIcon(_ index: Int) -> Double { 0.5 + Double(index) * 0.09 }
-        /// Kitaplığın boyanması: yıldız uçar, `hit` anında boya soldan sağa yayılır.
+        /// Kitaplığın boyanması: kova tepeden fırlar, yıldız `hit` anında içine düşer,
+        /// kova eğilip kitapların üstünden soldan sağa dökerek geçer, tepenin ardına iner.
         enum PaintBeat {
             static let hit: Double = 0.55
-            static let sweep: Double = 0.5
-            static let bookGap: Double = 0.13
-            static let total: Double = 1.9
+            static let tip: Double = 0.62
+            static let pour: Double = 0.78
+            static let pourEnd: Double = 1.6
+            static let gone: Double = 2.0
+            static let total: Double = 2.4
+            /// Seçilen rengin göğe yayılması.
+            static let sky: Double = 0.45
         }
+        static let skySpread = Animation.easeInOut(duration: PaintBeat.sky)
         /// Serim: onay basılır, çizgi uzar, kilit açılıp düşer, Oku düğmesi gelir.
         enum LockBeat {
             static let check: Double = 0.25

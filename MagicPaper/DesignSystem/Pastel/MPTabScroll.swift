@@ -6,6 +6,8 @@ struct MPTabScroll<Content: View>: View {
     let tab: MPTab
     /// Kaydırma tepeden ayrıldı mı (saat çubuğu zemini için, isteğe bağlı).
     var scrolled: Binding<Bool>? = nil
+    /// Boyalı sahneyle başlayan sayfa (ana sayfa) saat çubuğunun zeminini kendisi yönetir.
+    var ownsBackdrop = false
     @ViewBuilder var content: Content
 
     @EnvironmentObject private var app: MPAppState
@@ -18,9 +20,8 @@ struct MPTabScroll<Content: View>: View {
                 content.id(top).mpTracksScroll(scrolled ?? $localScrolled)
             }
             // Kaydırınca içerik saatin arkasından geçmesin (9 Aralık incelemesi).
-            // Güvenli alanı yok sayan sayfa (ana sayfa) zemini kendisi çizer.
             .overlay(alignment: .top) {
-                if scrolled == nil { MPStatusBarBackdrop(visible: localScrolled) }
+                if scrolled == nil, !ownsBackdrop { MPStatusBarBackdrop(visible: localScrolled) }
             }
             .onChange(of: app.router.tabReselections) { _, _ in
                 guard app.router.tab == tab else { return }

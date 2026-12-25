@@ -3003,16 +3003,6 @@
         }
       }
     },
-    "Kitaplığının rengi": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Your library colour"
-          }
-        }
-      }
-    },
     "Klasik masallar okudukça açılır.": {
       "localizations": {
         "en": {
@@ -6130,6 +6120,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "One reminder comes at the time you pick. No other notifications."
+          }
+        }
+      }
+    },
+    "Kitapların hangi renk olsun?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What colour should your books be?"
+          }
+        }
+      }
+    },
+    "%@ renk senin oldu!": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ is yours now!"
+          }
+        }
+      }
+    },
+    "Kitapta": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "On books"
+          }
+        }
+      }
+    },
+    "Bu renk ★ %lld. Masal okudukça yıldızların birikir.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This colour is ★ %lld. You collect stars as you read stories."
           }
         }
       }
