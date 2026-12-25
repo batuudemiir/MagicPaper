@@ -115,6 +115,16 @@ final class ReaderPathUITests: XCTestCase {
         snap("older-3-cekilmis")
     }
 
+    /// Kapakta Kapat başlığın harfini örtmesin.
+    func testCoverStartsBelowTheCloseButton() {
+        let app = open("day")
+        shows(1, app)
+        app.coordinate(withNormalizedOffset: CGVector(dx: 0.04, dy: 0.5)).tap()
+        XCTAssertTrue(path(app).waitForNonExistence(timeout: 6))
+        sleep(1)
+        snap("kapak")
+    }
+
     func testLastPageHandsOverToTheEnding() {
         let app = open("day", page: 7)
         let finish = app.buttons["Masalı bitir"]

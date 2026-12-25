@@ -70,6 +70,8 @@ struct StoryCover: View {
     /// kapağında, ayarlarda değil. `nil` ise seçim gösterilmez (yaratma akışı).
     var listens: Bool? = nil
     var readingDuration: String? = nil
+    /// Okuyucunun üst güvenli alanı; yaprağa ulaşmayan kısmı eklenir.
+    var readerSafeTop: CGFloat = 0
     var onChooseListening: (Bool) -> Void = { _ in }
 
     @State private var fileImage: UIImage?
@@ -82,17 +84,23 @@ struct StoryCover: View {
             GeometryReader { geo in
                 let gutter = StoryPageView.gutter
                 let width = geo.size.width - gutter * 2
+                // Kapat kapakta da görünür. Kapak onun altından başlar; yoksa düğme
+                // yüzün sol üstündeki başlığın ilk harfini örtüyordu (25 Aralık 2026).
+                let top = ReaderPageLayout.missingTopInset(readerSafeTop: readerSafeTop,
+                                                           pageTop: geo.frame(in: .global).minY)
+                    + ReaderPageLayout.topChromeClearance
+                let room = max(0, geo.size.height - top)
 
                 VStack(spacing: 0) {
                     Spacer(minLength: 0)
 
                     if coverAsset == nil && usesTitleCover {
                         TitleCoverFace(title: title, tone: coverTone, companionID: companionID, world: coverWorld)
-                            .frame(width: width, height: min(width * MPBookCover.aspect, geo.size.height * 0.54))
+                            .frame(width: width, height: min(width * MPBookCover.aspect, room * 0.6))
                             .clipShape(RoundedRectangle(cornerRadius: MP.R.lg))
                             .accessibilityHidden(true)
                     } else {
-                        artwork(width: width, height: geo.size.height)
+                        artwork(width: width, height: room)
 
                         Spacer(minLength: MP.S.x5)
 
@@ -133,7 +141,8 @@ struct StoryCover: View {
                 }
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
                 .padding(.horizontal, gutter)
-                .padding(.vertical, MP.S.x6)
+                .padding(.top, top)
+                .padding(.bottom, MP.S.x6)
             }
         }
         .accessibilityElement(children: .contain)
@@ -205,6 +214,7 @@ struct StoryCover: View {
 extension StoryCover {
     /// Okuyucunun kapak yaprağı.
     init(story: ReaderStory, theme: MP.ReadTheme, listens: Bool? = nil, readingDuration: String? = nil,
+         readerSafeTop: CGFloat = 0,
          onChooseListening: @escaping (Bool) -> Void = { _ in }) {
         self.init(title: story.title,
                   childName: story.childName,
@@ -221,6 +231,7 @@ extension StoryCover {
                   theme: theme,
                   listens: listens,
                   readingDuration: readingDuration,
+                  readerSafeTop: readerSafeTop,
                   onChooseListening: onChooseListening)
     }
 

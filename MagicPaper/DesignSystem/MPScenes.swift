@@ -196,29 +196,70 @@ extension AnyTransition {
 
 // MARK: - Kitaplığın boyanması
 
+/// Boya kovasının ve yıldızın bir andaki duruşu. Ölçüler 282'lik tasarım
+/// genişliğinde: `x` tepenin ortasından sağa, `up` doruktan yukarı.
 struct PaintFrame: Equatable {
-    /// Yıldızın yolu, 0 (düğme) ... 1 (ilk kitap); `arc` yukarı kavis.
-    var fly = 1.0, arc = 0.0, spin = 0.0
+    var x = 0.0, up = 0.0
+    /// Kovanın eğimi, radyan; 0 dik.
+    var tilt = 0.0
+    var bucket = 0.0
+    /// Akan boyanın kalınlığı, 0...1.
+    var stream = 0.0
+    var starX = 0.0, starUp = 0.0, spin = 0.0
     var star = 0.0
 }
 
 enum PaintMotion {
+    /// Üç kitabın tepedeki yeri.
+    static let books: [Double] = [-24, 28, 80]
+    /// Kovanın dökmeye başladığı ve bitirdiği yer.
+    static let from = -56.0, to = 112.0
+    static let height = 96.0
+    /// Kova eğilince ağzı, ortasından bu kadar sağda.
+    static let lip = 17.0
+
     static func frame(at t: Double) -> PaintFrame {
         let b = MP.M.PaintBeat.self
-        guard t < b.hit else { return PaintFrame() }
-        let u = MPCurve.part(t, from: 0, to: b.hit)
-        return PaintFrame(fly: MPCurve.easeInOut(u), arc: 4 * u * (1 - u), spin: 2 * .pi * u,
-                          star: MPCurve.easeOut(MPCurve.part(t, from: 0, to: 0.12)))
+        guard t > 0, t < b.gone else { return PaintFrame() }
+        var f = PaintFrame()
+        f.x = from - lip + (to - from) * MPCurve.part(t, from: b.pour, to: b.pourEnd)
+        let sink = MPCurve.easeIn(MPCurve.part(t, from: b.pourEnd, to: b.gone))
+        f.up = height * MPCurve.jelly(t) * (1 - sink)
+        // Yıldız içine düşünce kova bir an çöker.
+        if t > b.hit { f.up -= 9 * exp(-9 * (t - b.hit)) * sin(20 * (t - b.hit)) }
+        f.bucket = MPCurve.part(t, from: 0, to: 0.08) * (1 - MPCurve.part(t, from: b.gone - 0.12, to: b.gone))
+        f.tilt = 1.75 * MPCurve.easeInOut(MPCurve.part(t, from: b.tip, to: b.pour))
+            * (1 - MPCurve.easeInOut(MPCurve.part(t, from: b.pourEnd, to: b.gone)))
+        f.stream = MPCurve.part(t, from: b.pour - 0.05, to: b.pour + 0.05)
+            * (1 - MPCurve.part(t, from: b.pourEnd - 0.05, to: b.pourEnd + 0.05))
+        if t < b.hit {
+            // Yıldız sayacından (sağ üst) kovaya kavisle.
+            let u = MPCurve.easeInOut(MPCurve.part(t, from: 0, to: b.hit))
+            f.starX = 112 + (from - lip - 112) * u
+            f.starUp = 210 + (height + 20 - 210) * u + 26 * 4 * u * (1 - u)
+            f.spin = 2 * .pi * u
+            f.star = MPCurve.easeOut(MPCurve.part(t, from: 0, to: 0.12))
+        }
+        return f
     }
 
-    /// `index`'inci kitabın boyanmış payı, soldan sağa.
+    /// Boyanın tepede ulaştığı yer, 0 (hiç) ... 1 (sonu).
+    static func path(at t: Double) -> Double {
+        MPCurve.part(t, from: MP.M.PaintBeat.pour, to: MP.M.PaintBeat.pourEnd)
+    }
+
+    /// `index`'inci kitabın boyanmış payı, soldan sağa: kova üstünden geçerken.
     static func paint(_ index: Int, at t: Double) -> Double {
-        let start = MP.M.PaintBeat.hit + Double(index) * MP.M.PaintBeat.bookGap
-        return MPCurve.easeInOut(MPCurve.part(t, from: start, to: start + MP.M.PaintBeat.sweep))
+        let halfBook = 23.0
+        let x = from + (to - from) * path(at: t)
+        return MPCurve.part(x, from: books[index] - halfBook, to: books[index] + halfBook)
     }
 
+    /// Boyası biten kitap zıplar.
     static func book(_ index: Int, at t: Double) -> MPPose {
-        MPMoment.hop(at: t - MP.M.PaintBeat.hit - Double(index) * MP.M.PaintBeat.bookGap)
+        let b = MP.M.PaintBeat.self
+        let reach = (books[index] - from) / (to - from)
+        return MPMoment.hop(at: t - b.pour - (b.pourEnd - b.pour) * reach)
     }
 }
 

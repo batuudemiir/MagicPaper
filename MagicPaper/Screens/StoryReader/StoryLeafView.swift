@@ -33,7 +33,8 @@ struct StoryLeafView: View {
             StoryCover(story: model.story, theme: theme,
                        listens: canListen ? app.readerShouldSpeak(settings: settings) : nil,
                        // Çocuğa okuma süresi gösterilmez (24 Kasım 2026 kararı).
-                       readingDuration: nil) { listen in
+                       readingDuration: nil,
+                       readerSafeTop: model.readerSafeTop) { listen in
                 MPHaptics.selection()
                 app.readerVoiceChoice = listen
                 // Ayarın kendisi değişmez: seçim bu okumaya ait.
