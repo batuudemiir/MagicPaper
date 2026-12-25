@@ -140,7 +140,7 @@ ikincisinde yanlış yok).
    yolda arkadaş "Burayı görmedik" der ve geri dönülür. Yaş 3-4'te bir, büyükte iki ayrım.
    Genel motorda masalın nesnesinin resmi varsa mendilin yerine o gelir.
 7. **Kâğıt sahne.** Çocuk yeri seçer, kâğıttan arkadaşları ve eşyaları dizer. Tepsi iner, üç soru
-   gelir: "Masalda kim var?", "Ne oldu?", "Masal nasıl bitti?" Çocuk anlatır. Ses kaydı yok. Kart
+   gelir: "Önce ne oldu?", "Sonra ne yaptılar?", "Masal nasıl bitti?" Çocuk anlatır. Ses kaydı yok. Kart
    masalın yerini öne koyar. Masallar'ın kendi kahramanları çizilene kadar beşli kullanılır,
    bu yüzden kart "Masalı sen anlat" der ve sahnede Külkedisi varmış gibi konuşmaz.
 8. **Yorganı ört.** Yorganı çek, feneri söndür. Ses ve kutlama yok.
