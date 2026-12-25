@@ -44,6 +44,8 @@ final class MPSettingsStore: ObservableObject {
     @Published var paperGrain: Bool { didSet { d.set(paperGrain, forKey: K.paperGrain) } }
     /// Uyku saatinden sonra okuyucu seçilen kâğıt yerine Gece'yi kullanır.
     @Published var autoNight: Bool { didSet { d.set(autoNight, forKey: K.autoNight) } }
+    /// Dinlerken sayfa kendi çevrilsin (25 Aralık 2026). Varsayılan açık.
+    @Published var autoTurn: Bool { didSet { d.set(autoTurn, forKey: K.autoTurn) } }
     @Published var readSpacingRaw: String { didSet { d.set(readSpacingRaw, forKey: K.readSpacing) } }
     /// Kolay okuma: masal metninde harf arası açılır.
     @Published var easyReading: Bool { didSet { d.set(easyReading, forKey: K.easyReading) } }
@@ -73,6 +75,7 @@ final class MPSettingsStore: ObservableObject {
         static let readAloud = "mp_readAloud"
         static let paperGrain = "mp_paperGrain"
         static let autoNight = "mp_autoNight"
+        static let autoTurn = "mp_autoTurn"
         static let readSpacing = "mp_readSpacing"
         static let easyReading = "mp_easyReading"
         static let readSize = "mp_readSize"
@@ -158,6 +161,7 @@ final class MPSettingsStore: ObservableObject {
         readThemeRaw = d.string(forKey: K.readTheme) ?? MP.ReadTheme.light.rawValue
         paperGrain = d.object(forKey: K.paperGrain) == nil ? true : d.bool(forKey: K.paperGrain)
         autoNight = d.object(forKey: K.autoNight) == nil ? true : d.bool(forKey: K.autoNight)
+        autoTurn = d.object(forKey: K.autoTurn) == nil ? true : d.bool(forKey: K.autoTurn)
         readSpacingRaw = d.string(forKey: K.readSpacing) ?? MP.ReadSpacing.normal.rawValue
         easyReading = d.bool(forKey: K.easyReading)
         bedtimeHour = d.object(forKey: K.bedtimeHour) == nil ? 20 : d.integer(forKey: K.bedtimeHour)

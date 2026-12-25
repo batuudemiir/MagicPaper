@@ -44,6 +44,22 @@ final class StoryReaderModel: ObservableObject {
     /// olarak verilemez; buradan okunur (`StoryLeafView`'ın gerekçesi).
     @Published var readerSafeTop: CGFloat = 0
 
+    /// Güvenli alanın yüksekliği. Yaprak tam ekransa altta eksik kalan pay bundan çıkar.
+    @Published var readerSafeHeight: CGFloat = 0
+    @Published var readerSafeBottom: CGFloat = 0
+
+    /// Kıvrılarak gidilecek yaprak: İleri düğmesi, taş ve bayrak. Sayfa çeviren okur.
+    @Published private(set) var turnRequest: ReaderTurnRequest?
+    /// Çevrilmekte olan sayfanın varacağı yaprak; arkadaş sayfayla birlikte yola çıkar.
+    @Published var headingLeaf: Int?
+    /// Patikadan gezilince eski taşta duran bayrak.
+    @Published private(set) var flag = ReaderReturnFlag()
+    /// Basılı tutulup dinlenen cümle.
+    @Published var heldSentence: ReaderSentence?
+    /// Sayfanın çizilen ölçüleri; tepe ve Aa paneli okur.
+    let room = ReaderPageRoom()
+    private var jumpLeaf: Int?
+
     /// İthaf sayfasını kalem bu okumada yazdı mı; çizimi tetiklemez.
     var dedicationWritten = false
 
@@ -156,6 +172,31 @@ final class StoryReaderModel: ObservableObject {
         return true
     }
 
+    /// Komşu yaprağa kıvrılarak geç.
+    func turn(by step: Int) {
+        requestTurn(to: leafIndex + step)
+    }
+
+    /// Patikadan bir sayfaya git; bulunulan taşa bayrak dikilir.
+    func jump(toPage page: Int) {
+        guard let from = currentPage?.index, (0..<story.pageCount).contains(page), page != from else { return }
+        flag.leave(from, to: page)
+        jumpLeaf = story.leafIndex(forPage: page)
+        requestTurn(to: story.leafIndex(forPage: page))
+    }
+
+    private func requestTurn(to leaf: Int) {
+        guard story.leaves.indices.contains(leaf), leaf != leafIndex else { return }
+        turnRequest = ReaderTurnRequest(id: (turnRequest?.id ?? 0) + 1, leaf: leaf)
+    }
+
+    /// Patikanın gösterdiği sayfa: çevrilmekte olan varsa o.
+    var shownPage: Int? {
+        guard let current = currentPage else { return nil }
+        guard let headingLeaf, story.leaves.indices.contains(headingLeaf) else { return current.index }
+        return story.leaves[headingLeaf].page?.index ?? current.index
+    }
+
     /// Masalı baştan aç — kapanış yaprağındaki "Tekrar oku".
     /// Masalı baştan aç — kapak varsa kapaktan.
     func restart() {
@@ -171,11 +212,17 @@ final class StoryReaderModel: ObservableObject {
 
     private func move(to index: Int) {
         leafIndex = index
+        if headingLeaf != nil { headingLeaf = nil }
+        if heldSentence != nil { heldSentence = nil }
 
         if let page = currentPage {
+            // Patikadan varılan sayfa okunmuş sayılmaz; bayrak yerinde kalır.
+            if jumpLeaf != index, flag.page != nil { flag.turned(to: page.index) }
             lastSeenPage = page.index
             furthestPageReached = max(furthestPageReached, page.index)
         }
+
+        jumpLeaf = nil
 
         if currentLeaf.isEnding, !hasReachedEnding {
             hasReachedEnding = true
