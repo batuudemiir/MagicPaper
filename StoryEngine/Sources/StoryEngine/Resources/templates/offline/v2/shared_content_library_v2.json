@@ -784,6 +784,7 @@
         "forest",
         "mountain"
       ],
+      "visits": ["town", "faraway", "oldstone", "sky"],
       "nature": "animal",
       "traits": [
         "canCarry",

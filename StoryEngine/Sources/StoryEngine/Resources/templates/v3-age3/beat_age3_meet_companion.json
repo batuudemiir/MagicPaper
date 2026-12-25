@@ -310,6 +310,7 @@
     },
     {
       "id": "mc3h_h5_01",
+      "localCompanionOnly": true,
       "visual": [{"subject": "companion", "presence": "present", "states": ["greeting"]}],
       "visualReview": "auto",
       "text": "Tam o sırada {{companion.name}} çıkageldi. {{child.name}}'in baktığı yere baktı ve \"Ben buraları bilirim,\" dedi.",
@@ -473,6 +474,132 @@
       ],
       "lengthClass": "solo",
       "move": "a3_mc_d05"
+    },
+    {
+      "id": "a3_gvp_d01",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "\"Ben de bakayım,\" dedi {{companion.name}}. {{child.name}} ona yer açtı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "natureRequire": [
+        "animal",
+        "fantastic"
+      ],
+      "castRoles": [
+        "guide",
+        "reassuring"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_gvp_d01"
+    },
+    {
+      "id": "a3_gvp_d02",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{companion.name}} uzakta durdu. {{child.name}} el salladı. O da geldi.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "natureRequire": [
+        "animal",
+        "fantastic"
+      ],
+      "castRoles": [
+        "hesitant"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_gvp_d02"
+    },
+    {
+      "id": "a3_gvp_d03",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "\"Merhaba,\" dedi {{companion.name}}. Sesi çok küçüktü. {{child.name}} duydu.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "natureRequire": [
+        "animal",
+        "fantastic"
+      ],
+      "castRoles": [
+        "hesitant"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_gvp_d03"
+    },
+    {
+      "id": "a3_gvp_d04",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{companion.name}} geldi ve oturdu. Yan yana durdular.",
+      "requiredSlots": [
+        "companion.name"
+      ],
+      "natureRequire": [
+        "animal",
+        "fantastic"
+      ],
+      "castRoles": [
+        "reassuring"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_gvp_d04"
+    },
+    {
+      "id": "a3_gvp_d05",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "Biri \"Merhaba!\" dedi. {{child.name}} döndü. Orada {{companion.name}} vardı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "natureRequire": [
+        "animal",
+        "fantastic"
+      ],
+      "castRoles": [
+        "guide",
+        "reassuring"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_gvp_d05"
     }
   ]
 }

@@ -172,6 +172,11 @@ public struct CatalogVariant: Codable, Sendable, Hashable, Identifiable {
     /// seçimde öne alınır (`OfflineStoryComposer.chooseVariant`).
     public let settingTags: Set<ContentTag>
 
+    /// Arkadaş burada **yaşıyor** ya da burayı eskiden beri biliyor diyen satır
+    /// (25 Aralık 2026). Konuk arkadaşa (`CatalogCompanion.visits`) verilmez;
+    /// esnemiyor: şehre ilk kez gelen bir ayı "her gün buradan geçerim" demez.
+    public let localCompanionOnly: Bool
+
     /// Satırın görsel anlamı (20 Kasım 2026; `VisualMention`). `nil`: henüz
     /// bakılmadı. Boş liste: bakıldı, görünen bir öğe yok.
     public let visual: [VisualMention]?
@@ -186,7 +191,7 @@ public struct CatalogVariant: Codable, Sendable, Hashable, Identifiable {
         case conflictKinds, afterClosing, afterState
         case familyRelations
         case topics, words
-        case settingTags
+        case settingTags, localCompanionOnly
         case visual, visualReview
     }
 
@@ -234,6 +239,7 @@ public struct CatalogVariant: Codable, Sendable, Hashable, Identifiable {
         topics = try container.decodeIfPresent(Set<SafetyTopic>.self, forKey: .topics) ?? []
         words = try container.decodeIfPresent([ContentID].self, forKey: .words) ?? []
         settingTags = try container.decodeIfPresent(Set<ContentTag>.self, forKey: .settingTags) ?? []
+        localCompanionOnly = try container.decodeIfPresent(Bool.self, forKey: .localCompanionOnly) ?? false
         visual = try container.decodeIfPresent([VisualMention].self, forKey: .visual)
         visualReview = try container.decodeIfPresent(VisualReview.self, forKey: .visualReview)
     }
@@ -277,6 +283,12 @@ public struct CatalogVariant: Codable, Sendable, Hashable, Identifiable {
     /// Bu mekânın dünyası için yazılmış bir satır mı (seçimde öne alınır).
     public func isWorldLine(for setting: CatalogSetting) -> Bool {
         !settingTags.isEmpty && suits(world: setting)
+    }
+
+    /// Bu satır bu mekândaki bu arkadaşa söyletilebilir mi? Esnemiyor; bkz.
+    /// `localCompanionOnly`.
+    public func suits(companion: CatalogCompanion, in setting: CatalogSetting) -> Bool {
+        !localCompanionOnly || !companion.isVisiting(setting)
     }
 
     /// Bu satır bu mesleğin satırı mı?

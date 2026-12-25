@@ -476,6 +476,7 @@
     },
     {
       "id": "a9_ah_d04",
+      "localCompanionOnly": true,
       "visual": [
         {
           "subject": "companion",

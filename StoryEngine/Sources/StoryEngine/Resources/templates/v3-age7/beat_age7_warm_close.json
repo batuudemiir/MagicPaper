@@ -718,6 +718,7 @@
     },
     {
       "id": "w_cn_wc78_02",
+      "localCompanionOnly": true,
       "visual": [{"subject": "companion", "presence": "present", "states": ["glad"]}],
       "visualReview": "auto",
       "text": "{{companion.name}} ona kendi dilinde iyi geceler diledi. {{child.name}} anlamadı, ama ne demek istediğini çok iyi biliyordu.",

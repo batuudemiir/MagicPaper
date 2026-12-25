@@ -739,6 +739,7 @@
     },
     {
       "id": "w_cn_wc910_02",
+      "localCompanionOnly": true,
       "visual": [{"subject": "companion", "presence": "present", "states": ["glad"]}],
       "visualReview": "auto",
       "text": "{{companion.name}} ona kendi dilinde bir veda sözü söyledi. {{child.name}} sözcükleri anlamadı ama sesin sıcaklığını anladı; bazı şeyler hiç çeviri istemiyordu.",

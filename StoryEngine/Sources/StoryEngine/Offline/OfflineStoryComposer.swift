@@ -866,6 +866,14 @@ public struct OfflineStoryComposer: Sendable {
                 constraint: "a line for this setting's world", beat: beat, page: page)
         }
 
+        // 0j. Konuk arkadaş yerli satırı söylemez (25 Aralık 2026).
+        //     **Esnemiyor**, 0g ile aynı sebeple.
+        let byGuest = byWorld.filter { $0.suits(companion: content.companion, in: content.setting) }
+        guard !byGuest.isEmpty else {
+            throw OfflineSelectionError.noVariantSatisfying(
+                constraint: "a line a visiting companion can say", beat: beat, page: page)
+        }
+
         // 0a. The Masal ailem character. **Does not degrade**, in either
         //     direction. On a family moment the character must be there: a
         //     story that opens with the child's sister and never mentions her
@@ -874,13 +882,13 @@ public struct OfflineStoryComposer: Sendable {
         //     which is what keeps every story written before FAZ 11 the same.
         let byFamily: [CatalogVariant]
         if familyMoment, let family {
-            byFamily = byWorld.filter { $0.isFamilyLine && $0.suits(family: family) }
+            byFamily = byGuest.filter { $0.isFamilyLine && $0.suits(family: family) }
             guard !byFamily.isEmpty else {
                 throw OfflineSelectionError.noVariantForFamily(
                     relation: family, beat: beat, page: page)
             }
         } else {
-            byFamily = byWorld.filter { !$0.isFamilyLine }
+            byFamily = byGuest.filter { !$0.isFamilyLine }
             guard !byFamily.isEmpty else {
                 throw OfflineSelectionError.noVariantForRole(
                     role: content.castRole, beat: beat, page: page)

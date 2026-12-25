@@ -760,6 +760,7 @@
     },
     {
       "id": "w_cn_wc56_02",
+      "localCompanionOnly": true,
       "visual": [{"subject": "companion", "presence": "present", "states": ["glad"]}],
       "visualReview": "auto",
       "text": "{{child.name}} {{companion.name}}'e o ülkenin dilinde teşekkür etti. Doğru söyleyip söylemediğini bilmiyordu ama {{companion.name}} gülümsedi.",

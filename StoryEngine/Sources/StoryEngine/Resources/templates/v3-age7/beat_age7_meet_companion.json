@@ -11,6 +11,7 @@
   "variants": [
     {
       "id": "a7_mc_01",
+      "localCompanionOnly": true,
       "visual": [{"subject": "companion", "presence": "present", "states": ["greeting"]}],
       "visualReview": "auto",
       "text": "{{child.name}} başını kaldırdığında {{companion.name}} adında bir {{companion.type}} onu izliyordu. \"Sen de mi fark ettin?\" dedi. \"Ben haftalardır bakıyorum.\"",
@@ -513,6 +514,239 @@
       ],
       "lengthClass": "solo",
       "move": "a7_mc_d04"
+    },
+    {
+      "id": "a7_gvp_d01",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "\"Sen de mi durdun?\" dedi {{companion.name}} adında bir {{companion.type}}. \"Ben bir şey var sandım da durdum. Demek gerçekten var.\"",
+      "requiredSlots": [
+        "companion.name",
+        "companion.type"
+      ],
+      "natureRequire": [
+        "animal",
+        "fantastic"
+      ],
+      "castRoles": [
+        "guide"
+      ],
+      "lengthClass": "paired",
+      "move": "a7_gvp_d01"
+    },
+    {
+      "id": "a7_gvp_d02",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} bir adım geri attı ve birine çarptı. \"Pardon,\" dedi {{companion.name}} adında bir {{companion.type}}. \"Ben de geri geri yürüyordum.\"",
+      "requiredSlots": [
+        "child.name",
+        "companion.name",
+        "companion.type"
+      ],
+      "natureRequire": [
+        "animal",
+        "fantastic"
+      ],
+      "castRoles": [
+        "guide"
+      ],
+      "lengthClass": "paired",
+      "move": "a7_gvp_d02"
+    },
+    {
+      "id": "a7_gvp_d03",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{companion.name}} adında bir {{companion.type}} iki kez ağzını açıp sustu. \"Merhaba,\" dedi {{child.name}}. \"Tam onu diyecektim,\" dedi {{companion.name}}.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name",
+        "companion.type"
+      ],
+      "natureRequire": [
+        "animal",
+        "fantastic"
+      ],
+      "castRoles": [
+        "hesitant"
+      ],
+      "lengthClass": "paired",
+      "move": "a7_gvp_d03"
+    },
+    {
+      "id": "a7_gvp_d04",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "\"Rahatsız ettiysem giderim,\" dedi {{companion.name}} adında bir {{companion.type}}. {{child.name}} başını iki yana salladı ve yanındaki yeri gösterdi.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name",
+        "companion.type"
+      ],
+      "natureRequire": [
+        "animal",
+        "fantastic"
+      ],
+      "castRoles": [
+        "hesitant"
+      ],
+      "lengthClass": "paired",
+      "move": "a7_gvp_d04"
+    },
+    {
+      "id": "a7_gvp_d05",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{companion.name}} adında bir {{companion.type}} bir adım attı ve {{child.name}}'e baktı. Bir adım daha attı. Yanına gelmesi epey sürdü.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name",
+        "companion.type"
+      ],
+      "natureRequire": [
+        "animal",
+        "fantastic"
+      ],
+      "castRoles": [
+        "hesitant"
+      ],
+      "lengthClass": "paired",
+      "move": "a7_gvp_d05"
+    },
+    {
+      "id": "a7_gvp_d06",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{companion.name}} adında bir {{companion.type}} yanına oturdu ve ileriye değil {{child.name}}'e baktı. \"Yoruldun mu?\" diye sordu. {{child.name}} biraz yorulmuştu.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name",
+        "companion.type"
+      ],
+      "natureRequire": [
+        "animal",
+        "fantastic"
+      ],
+      "castRoles": [
+        "reassuring"
+      ],
+      "lengthClass": "paired",
+      "move": "a7_gvp_d06"
+    },
+    {
+      "id": "a7_gvp_d07",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "\"Sen işine bak, ben şurada dururum,\" dedi {{companion.name}} adında bir {{companion.type}}. Öyle de yaptı. {{child.name}}'in içi rahatladı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name",
+        "companion.type"
+      ],
+      "natureRequire": [
+        "animal",
+        "fantastic"
+      ],
+      "castRoles": [
+        "reassuring"
+      ],
+      "lengthClass": "paired",
+      "move": "a7_gvp_d07"
+    },
+    {
+      "id": "a7_gvp_d08",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{companion.name}} adında küçük bir {{companion.type}} ayaklarını altına toplamış oturuyordu. {{child.name}} eğilip selam verdi. {{companion.name}} ona azıcık yaklaştı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name",
+        "companion.type"
+      ],
+      "natureRequire": [
+        "animal",
+        "fantastic"
+      ],
+      "castRoles": [
+        "needsCare"
+      ],
+      "lengthClass": "paired",
+      "move": "a7_gvp_d08"
+    },
+    {
+      "id": "a7_gvp_d09",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "\"Bir dakika dinlenip kalkacağım,\" dedi {{companion.name}} adında ufak bir {{companion.type}}. Kalkamadı. {{child.name}} yanına çömeldi ve bekledi.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name",
+        "companion.type"
+      ],
+      "natureRequire": [
+        "animal",
+        "fantastic"
+      ],
+      "castRoles": [
+        "needsCare"
+      ],
+      "lengthClass": "paired",
+      "move": "a7_gvp_d09"
     }
   ]
 }

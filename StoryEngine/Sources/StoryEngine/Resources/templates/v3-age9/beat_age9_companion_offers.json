@@ -18,6 +18,7 @@
   "variants": [
     {
       "id": "a9_co_01",
+      "localCompanionOnly": true,
       "visual": [{"subject": "companion", "presence": "present", "states": []}],
       "visualReview": "auto",
       "text": "{{companion.name}} bir şey hatırladı: \"Ben buraya öğle sularında uğrarım. O saatte böyle değildi, buna eminim.\" Neden değiştiğini o da bilmiyordu.",
@@ -29,6 +30,7 @@
     },
     {
       "id": "a9_co_02",
+      "localCompanionOnly": true,
       "visual": [{"subject": "companion", "presence": "present", "states": []}],
       "visualReview": "auto",
       "text": "\"Benim bildiğim tek şey şu,\" dedi {{companion.name}}, \"buranın en sessiz köşesi hep orasıdır.\" Bunun işe yarayıp yaramayacağına {{child.name}} karar verecekti.",
@@ -41,6 +43,7 @@
     },
     {
       "id": "a9_co_03",
+      "localCompanionOnly": true,
       "visual": [{"subject": "companion", "presence": "present", "states": []}],
       "visualReview": "auto",
       "text": "{{companion.name}}'ın bir huyu vardı: gördüğü her şeyi sayardı. \"Dünkü sayım tutmuyor,\" dedi. \"Bir fazlalık var, ama neyin fazlası, çıkaramadım.\"",
@@ -52,6 +55,7 @@
     },
     {
       "id": "a9_co_04",
+      "localCompanionOnly": true,
       "visual": [{"subject": "companion", "presence": "present", "states": []}],
       "visualReview": "auto",
       "text": "{{companion.name}} omuz silkti. \"Buradan pek kimse geçmez,\" dedi. \"Geçen de dikkat etmez.\" Bu bir bilgiydi, açıklama değil; ama {{child.name}} onu aklına yazdı.",
@@ -64,6 +68,7 @@
     },
     {
       "id": "a9_co_05",
+      "localCompanionOnly": true,
       "visual": [{"subject": "companion", "presence": "present", "states": []}],
       "visualReview": "auto",
       "text": "\"Son yağmurdan önce böyle bir şey yoktu,\" dedi {{companion.name}}, düşünceli düşünceli. \"Yağmur mu getirdi, yoksa yağmura mı denk geldi, orası bende değil.\"",
@@ -78,6 +83,7 @@
     },
     {
       "id": "a9_co_06",
+      "localCompanionOnly": true,
       "visual": [{"subject": "companion", "presence": "present", "states": []}],
       "visualReview": "auto",
       "text": "{{companion.name}} küçük bir bilgi ekledi: buraya hep aynı yoldan gelir, aynı yoldan dönerdi. Bugün ilk kez yolunu değiştirmek zorunda kalmıştı. Nedenini o da merak ediyordu.",
@@ -89,6 +95,7 @@
     },
     {
       "id": "a9_co_07",
+      "localCompanionOnly": true,
       "visual": [{"subject": "companion", "presence": "present", "states": []}],
       "visualReview": "auto",
       "text": "{{companion.name}} yalnızca bir şey hatırlıyordu: \"Geçen hafta da benzeri vardı, ama daha küçüktü.\" Ne olduğunu sorsalar söyleyemezdi.",
@@ -203,6 +210,7 @@
     },
     {
       "id": "a9_co_d01",
+      "localCompanionOnly": true,
       "visual": [
         {
           "subject": "companion",
@@ -403,6 +411,95 @@
       ],
       "lengthClass": "solo",
       "move": "a9_cos_d08"
+    },
+    {
+      "id": "a9_cv_d01",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "\"Benim bir yöntemim var,\" dedi {{companion.name}}. \"Önce bildiklerimi söylerim, sonra susarım. Bildiğim bir şey yok, o yüzden sustum.\" {{child.name}} güldü, ama sessizlik işe yaradı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a9_cv_d01"
+    },
+    {
+      "id": "a9_cv_d02",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{companion.name}} iki kez çevresini dolaştı. \"Bir yanı öbüründen daha serin,\" dedi. \"Bunun ne demek olduğunu bilmiyorum, ama söylemesem aklımda kalırdı.\"",
+      "requiredSlots": [
+        "companion.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a9_cv_d02"
+    },
+    {
+      "id": "a9_cv_d03",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "\"Ben kötü bir tahminciyim, ama iyi bir sayıcıyım,\" dedi {{companion.name}}. \"Yedi tane var. İstersen bir de sen say.\" {{child.name}} saydı, yediydi.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a9_cv_d03"
+    },
+    {
+      "id": "a9_cv_d04",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{companion.name}} başını iki yana eğerek dinledi. \"Ses iki kez geliyor, sonra bir durak,\" dedi. \"İki, durak, iki.\" {{child.name}} bunu defterine küçük çizgilerle yazdı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a9_cv_d04"
+    },
+    {
+      "id": "a9_cv_d05",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "\"Sana bir şey öğreteyim,\" dedi {{companion.name}}. \"Bir şeyi anlamıyorsan ona sırtını dön, sonra birden bak.\" {{child.name}} denedi. Bu kez ilk gördüğü yer başkaydı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a9_cv_d05"
     }
   ]
 }

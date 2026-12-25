@@ -676,6 +676,7 @@
         "garden",
         "mountain"
       ],
+      "visits": ["town", "faraway", "oldstone", "sky"],
       "nature": "animal",
       "castRoles": [
         "guide",
@@ -711,6 +712,7 @@
         "garden",
         "forest"
       ],
+      "visits": ["town", "faraway", "oldstone", "sky"],
       "nature": "animal",
       "castRoles": [
         "hesitant",
@@ -748,6 +750,7 @@
         "forest",
         "mountain"
       ],
+      "visits": ["town", "faraway", "oldstone", "sky"],
       "nature": "animal",
       "castRoles": [
         "guide",
@@ -1107,6 +1110,7 @@
       "habitat": [
         "town"
       ],
+      "visits": ["town", "faraway", "oldstone", "sky"],
       "nature": "animal",
       "castRoles": [
         "guide",

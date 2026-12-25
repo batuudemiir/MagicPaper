@@ -77,6 +77,7 @@
     },
     {
       "id": "a7_ra_07",
+      "localCompanionOnly": true,
       "visual": [{"subject": "companion", "presence": "present", "states": []}],
       "visualReview": "auto",
       "text": "{{companion.name}} kısaca anlattı: \"Dün buradaydı, bugün yok. Bir göz atar mısın?\"",

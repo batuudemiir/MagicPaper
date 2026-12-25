@@ -62,6 +62,7 @@
     },
     {
       "id": "a9_ra_05",
+      "localCompanionOnly": true,
       "visual": [{"subject": "companion", "presence": "present", "states": []}],
       "visualReview": "auto",
       "text": "\"Dün buradaydı, bugün yok,\" dedi {{companion.name}}. \"Nereye gitmiş olabilir, hiç bilmiyorum. Birlikte bakarsak belki buluruz.\"",
@@ -186,6 +187,7 @@
     },
     {
       "id": "a9_ra_d01",
+      "localCompanionOnly": true,
       "visual": [
         {
           "subject": "companion",
