@@ -66,6 +66,8 @@ struct StoryEndingLeaf: View {
     @State private var game: StoryGame?
     @State private var gameSeed = 0
     @State private var playing = false
+    /// Oyun yerine oturdu ve kazanılanları bütünüyle örttü.
+    @State private var gameCovers = false
     @State private var nightGame = NightGame()
     @State private var cover = EndingCover()
 
@@ -80,6 +82,8 @@ struct StoryEndingLeaf: View {
                 panel(geometry, safe)
             }
             .accessibilityHidden(playing)
+            // Kaydırılan panelin düğmeleri yalnız gizli işaretiyle VoiceOver'dan çıkmıyor; örtülünce çizilmez de.
+            .opacity(gameCovers ? 0 : 1)
             gameLayer
             if fadingToNight {
                 MP.C.introNight.ignoresSafeArea()
@@ -130,17 +134,19 @@ struct StoryEndingLeaf: View {
         guard !playing, !leaving, isCurrent else { return }
         onGame(.started)
         MPSound.play(.page)
-        withAnimation(moves ? MP.M.Hill.roll : MP.M.slow) { playing = true }
+        withAnimation(moves ? MP.M.Hill.roll : MP.M.slow) { playing = true } completion: { gameCovers = playing }
     }
 
     private func leaveGame() {
         guard playing else { return }
+        gameCovers = false
         withAnimation(moves ? MP.M.easeOut : MP.M.base) { playing = false }
         onGame(.left)
     }
 
     private func leaveForHome() {
         if app.readerInOnboarding { return onClose() }
+        gameCovers = false
         withAnimation(MP.M.easeOut) { playing = false }
         goHome()
     }

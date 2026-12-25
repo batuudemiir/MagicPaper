@@ -48,7 +48,10 @@ struct StoryGameView: View {
                 stage(scene)
                     .frame(width: size.width, height: size.height, alignment: .topLeading)
                 if host.isDone, scene.lively {
-                    PaperBurst().allowsHitTesting(false).accessibilityHidden(true)
+                    // Kendi sabit çerçevesi ekrandan geniş; `position` katmanı büyütmesini önler.
+                    PaperBurst()
+                        .position(x: size.width / 2, y: size.height * 0.4)
+                        .accessibilityHidden(true)
                 }
                 if showsHome {
                     MPButton(title: homeTitle, systemImage: homeIcon, size: .hero, fullWidth: true, action: onHome)
