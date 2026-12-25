@@ -673,7 +673,7 @@ final class OfflineStoryService {
         }.value
     }
 
-    static func family(of blueprintID: String, in catalog: ContentCatalog) -> NarrativeFamily? {
+    nonisolated static func family(of blueprintID: String, in catalog: ContentCatalog) -> NarrativeFamily? {
         catalog.blueprints.first { $0.id == ContentID(blueprintID) }?.family
     }
 
