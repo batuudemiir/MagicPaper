@@ -35,8 +35,10 @@ struct BadgeStarSkyView: View {
             let safe = outer.safeAreaInsets
             let size = CGSize(width: outer.size.width, height: outer.size.height + safe.top + safe.bottom)
             let large = typeSize.isAccessibilitySize
-            let unit = min(size.width / 282, size.height / 582) * (large ? 0.72 : 1)
-            let lift = max(0, size.height / unit - 582) * (large ? 0 : 0.6)
+            // Yazılar sekme çubuğunun üstünde yerini alır; gök kalan yere sığar.
+            let stage = max(0, size.height - safe.bottom - MPSpacing.lg - BadgeWheelGeometry.words)
+            let unit = max(0.1, large ? min(size.width / 282, size.height / 582) * 0.72 : min(size.width / 282, stage / 478))
+            let lift = large ? 0 : max(0, stage / unit - 478) * 0.6
             ZStack(alignment: .top) {
                 TimelineView(.animation(paused: still)) { timeline in
                     Canvas { context, canvas in
@@ -50,7 +52,7 @@ struct BadgeStarSkyView: View {
                     .padding(.top, (478 + lift) * unit)
                     .padding(.bottom, safe.bottom + MPSpacing.lg)
                     .frame(maxHeight: .infinity, alignment: .top)
-                    .allowsHitTesting(large)
+                    .allowsHitTesting(typeSize > .large)
                 header.padding(.top, safe.top + MPSpacing.sm)
             }
             .frame(width: size.width, height: size.height)

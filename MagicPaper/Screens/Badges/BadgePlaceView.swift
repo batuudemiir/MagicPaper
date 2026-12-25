@@ -36,7 +36,7 @@ struct BadgePlaceView: View {
         GeometryReader { outer in
             let safe = outer.safeAreaInsets
             let size = CGSize(width: outer.size.width, height: outer.size.height + safe.top + safe.bottom)
-            let geometry = BadgeWheelGeometry(size: size, large: typeSize.isAccessibilitySize)
+            let geometry = BadgeWheelGeometry(size: size, large: typeSize.isAccessibilitySize, bottom: safe.bottom + MPSpacing.lg)
             ZStack(alignment: .top) {
                 family.tone.sky
                 BadgeWheel(family: family, badges: badges, earned: earned, position: position, geometry: geometry,
@@ -45,7 +45,7 @@ struct BadgePlaceView: View {
                     .gesture(drag(geometry))
                     .simultaneousGesture(SpatialTapGesture().onEnded { tap($0.location, geometry) })
                 words(top: geometry.wordsTop, safe: safe)
-                    .allowsHitTesting(typeSize.isAccessibilitySize)
+                    .allowsHitTesting(typeSize > .large)
                 header.padding(.top, safe.top + MPSpacing.sm)
             }
             .frame(width: size.width, height: size.height)

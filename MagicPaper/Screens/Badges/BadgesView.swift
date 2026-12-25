@@ -85,7 +85,7 @@ struct BadgesView: View {
     private func refresh() {
         ledger = MPBadgeStore().ledger(for: profile, stories: storyManager.stories)
         #if DEBUG
-        if let sample = MPDebugLaunch.badgeSample { ledger = sample }
+        if let sample = MPDebugLaunch.badgeSample(stories: storyManager.stories) { ledger = sample }
         #endif
         let service = OfflineStoryService.shared
         let names = Dictionary(service.allPlaces().map { ($0.id, $0.place.name) }, uniquingKeysWith: { a, _ in a })
@@ -114,6 +114,8 @@ struct BadgesView: View {
                         header.padding(.top, safe.top + MPSpacing.sm)
                         greeting(unit)
                     }
+                    // Büyük yazıda selam ekranın yarısını aşar; tepenin yanlarında gece görünmesin.
+                    .background(B.sky)
                     .mpTracksScene($pastSky)
                     .zIndex(1)
                     ForEach(BadgeHill.allCases) { hill in
@@ -238,8 +240,8 @@ struct BadgesView: View {
                 .padding(.leading, MPSpacing.sm)
                 .padding(.trailing, MPSpacing.lg)
                 .padding(.vertical, MPSpacing.xs)
-                .background { BadgeBubble().fill(MP.C.World.ground).offset(y: MP.E.widthLG) }
                 .background { BadgeBubble().fill(MP.C.introPaper) }
+                .background { BadgeBubble().fill(MP.C.World.ground).offset(y: MP.E.widthLG) }
             }
             .accessibilityElement(children: .ignore)
             .accessibilityLabel(Text("Yeni rozetin") + Text(verbatim: ": ") + Text(LocalizedStringKey(newest.title)))

@@ -82,14 +82,14 @@ final class EndingMotionTests: XCTestCase {
 
     func testTheFrontBadgeWinsTheTap() {
         for size in [CGSize(width: 375, height: 667), CGSize(width: 393, height: 852), CGSize(width: 440, height: 956), CGSize(width: 1024, height: 1366)] {
-            let wheel = BadgeWheelGeometry(size: size, large: false)
+            let wheel = BadgeWheelGeometry(size: size, large: false, bottom: 128)
             let front = wheel.medal(at: 0)
             let point = CGPoint(x: size.width / 2, y: front.y * wheel.unit)
             XCTAssertEqual(wheel.target(at: point, position: 2, count: 5), .badge(2))
             let next = wheel.medal(at: 1)
             XCTAssertEqual(wheel.target(at: CGPoint(x: size.width / 2 + next.x * wheel.unit, y: next.y * wheel.unit), position: 2, count: 5), .badge(3))
             XCTAssertEqual(wheel.target(at: CGPoint(x: size.width / 2, y: (wheel.crest - 60) * wheel.unit), position: 2, count: 5), .place)
-            XCTAssertLessThan(wheel.wordsTop, size.height * 0.85, "yazıya yer kalır")
+            XCTAssertLessThanOrEqual(wheel.wordsTop + BadgeWheelGeometry.words, size.height - 128 + 0.5, "başlık ve iki satır sekme çubuğuna girmez")
         }
     }
 

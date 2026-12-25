@@ -63,11 +63,22 @@ enum MPDebugLaunch {
     /// `mpOpenKidPage`: menünün bir sayfası açık (badges, stickers, newWords,
     /// storyMap, family, decor; CI ekran görüntüleri, 23 Kasım).
     static var kidPage: String? { defaults.string(forKey: "mpOpenKidPage") }
+    /// `-mpRagiEnding YES -mpBadgeEnding firstStory`: örnek masal sonunda bu rozet dikilir ve yerine uçar.
+    static var badgeEnding: MPBadge? {
+        defaults.string(forKey: "mpBadgeEnding").flatMap { id in MPBadgeCatalog.all.first { $0.id == id } }
+    }
     static var badgeScreen: String? { defaults.string(forKey: "mpBadgeScreen") }
     /// Kademeli yerlerde ilk katlar, ötekilerde rozetlerin yarısı; bir özel gün.
-    static var badgeSample: MPBadgeLedger? {
+    @MainActor
+    static func badgeSample(stories: [Story]) -> MPBadgeLedger? {
         guard defaults.bool(forKey: "mpBadgeSample") else { return nil }
         var ledger = MPBadgeLedger()
+        // Masal anıların: üç masal, ilki iki ayrı gün.
+        for (i, story) in (stories.prefix(3) + stories.prefix(1)).enumerated() {
+            ledger.recordFinished(MPBadgeStore.facts(for: story), at: Date(timeIntervalSince1970: 1_793_000_000 + Double(i) * 172_800))
+        }
+        ledger.earned = [:]
+        ledger.earnedWith = [:]
         for family in MPBadgeFamily.allCases {
             let badges = MPBadgeCatalog.badges(in: family)
             for (i, badge) in badges.prefix(family == .special ? 1 : (badges.count + 1) / 2).enumerated() {

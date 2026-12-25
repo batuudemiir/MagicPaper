@@ -44,9 +44,12 @@ struct BadgeCardView: View {
                 Spacer(minLength: 0)
                 Button { flip() } label: {
                     Text(showsBack ? "Önünü çevir" : "Arkasını çevir").mpText(.button).foregroundStyle(B.ink)
+                        .dynamicTypeSize(...DynamicTypeSize.accessibility3)
+                        .multilineTextAlignment(.center)
+                        .fixedSize(horizontal: false, vertical: true)
                         .padding(.horizontal, MPSpacing.xxl)
                         .frame(minHeight: MPSize.minTouchHero)
-                        .frame(maxWidth: 280)
+                        .frame(maxWidth: typeSize.isAccessibilitySize ? .infinity : 280)
                         .background(B.white, in: RoundedRectangle(cornerRadius: MP.R.button, style: .continuous))
                 }
                 .buttonStyle(MPChunkyPressStyle(edge: B.night))

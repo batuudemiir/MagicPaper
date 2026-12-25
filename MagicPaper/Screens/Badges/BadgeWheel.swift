@@ -6,15 +6,25 @@ struct BadgeWheelGeometry: Equatable {
     let size: CGSize
     /// En büyük yazı boylarında sahne küçülür, yazıya yer açılır.
     let large: Bool
+    /// Alttaki sekme çubuğu ve boşluğu; yazılar bunun üstünde biter.
+    var bottom: CGFloat = 0
 
+    /// Başlık ve iki satırlık cümle için ayrılan yükseklik, nokta.
+    static let words: CGFloat = 132
     static let radius: CGFloat = 520
     /// Yan yana iki rozetin arası, radyan.
     static let step = 0.205
     static let depth: CGFloat = 92
     static let medal: CGFloat = 50
 
-    var unit: CGFloat { max(0.1, min(size.width / 282, size.height / 582)) * (large ? 0.66 : 1) }
-    var crest: CGFloat { 286 + max(0, size.height / unit - 582) * (large ? 0 : 0.4) }
+    /// Yazılar yerini alınca sahneye kalan yükseklik.
+    private var stage: CGFloat { max(0, size.height - bottom - Self.words) }
+    /// Sahnenin tepesinden yazılara kadar gereken en az yükseklik, birim.
+    private static let least: CGFloat = 438
+    var unit: CGFloat {
+        max(0.1, large ? min(size.width / 282, size.height / 582) * 0.66 : min(size.width / 282, stage / Self.least))
+    }
+    var crest: CGFloat { 286 + (large ? 0 : max(0, stage / unit - Self.least) * 0.4) }
     /// Yazıların başladığı yer, nokta.
     var wordsTop: CGFloat { (crest + Self.depth + 60) * unit }
 
