@@ -26,7 +26,7 @@ struct PaperStageStage: View {
     private var isWide: Bool { scene.space.size.width > scene.space.size.height }
     private var space: StoryGameSpace {
         guard isWide else { return scene.space }
-        let size = scene.space.size, side = max(scene.safe.leading, StoryPageView.gutter)
+        let size = scene.space.size, side = max(scene.safe.leading + MPSpacing.sm, StoryPageView.gutter)
         // Sağda altı eşya yan yana dokunulabilir kalır.
         let room = size.width - side * 2 - StoryPageView.gutter - 6 * MPSize.minTouchHero
         let unit = max(0.5, min(size.height / 340, room / PaperStageGame.stage.width))
