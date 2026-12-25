@@ -47,6 +47,15 @@ enum ParentInsight {
         return WeekGains(evenings: evenings, finished: finished.count, words: words, friends: friends)
     }
 
+    /// Haftanın sokağının okunan hâli: VoiceOver'da ve en büyük yazıda. Gün adları tam,
+    /// okunmayan gün sayılmaz ("Pt 12 dakika" anlaşılmıyordu, 24 Aralık 2026).
+    static func weekSpoken(minutes: [Int], average: Int?) -> String {
+        guard let average else { return "Bu hafta henüz okuma kaydı yok." }
+        let days = ["Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi", "Pazar"]
+        let read = zip(days, minutes).filter { $0.1 > 0 }.map { "\($0.0) \($0.1) dakika" }
+        return "Okunan günlerde ortalama \(average) dakika. " + read.joined(separator: ", ")
+    }
+
     /// "Bu hafta 4 akşam masal okudunuz. İrem pusula, fener ve dalga
     /// kelimeleriyle ilk kez karşılaştı. Masal arkadaşları: Kestane, Tarçın."
     static func sentence(_ gains: WeekGains, childName: String) -> String {

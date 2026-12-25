@@ -140,8 +140,8 @@ struct EndingShow<Panel: View>: View {
     var readerSafeTop: CGFloat = 0
     /// Uyku yaprağı: gök sahne başlamadan da gecedir.
     var night = false
-    /// Tepenin altına çok satır girecek.
-    var crowded = false
+    /// Tepenin yeri (`EndingGeometry.usualTop`); altına çok satır girecekse küçülür.
+    var top = EndingGeometry.usualTop
     var move = 0
     @ViewBuilder let panel: (EndingGeometry, EdgeInsets) -> Panel
 
@@ -156,7 +156,7 @@ struct EndingShow<Panel: View>: View {
             let safe = insets(outer)
             let size = CGSize(width: outer.size.width,
                               height: outer.size.height + outer.safeAreaInsets.top + outer.safeAreaInsets.bottom)
-            let geometry = EndingGeometry(size: size, large: typeSize.isAccessibilitySize, crowded: crowded)
+            let geometry = EndingGeometry(size: size, large: typeSize.isAccessibilitySize, top: top)
             ZStack(alignment: .topLeading) {
                 SpreadingSky(color: sky)
                 EndingStage(cast: cast, geometry: geometry, scene: player.scene, previous: player.previous,

@@ -119,6 +119,28 @@ struct MPRowButton<Trailing: View>: View {
     }
 }
 
+/// Anahtarlı liste satırı: dokunma alanı satırın tamamı. VoiceOver'da tek bir anahtar.
+struct MPSwitchRow: View {
+    let systemImage: String
+    var tone: MPWorldTone = .lav
+    let title: String
+    var subtitle: String? = nil
+    @Binding var isOn: Bool
+
+    var body: some View {
+        Button { withAnimation(MPMotion.spring) { isOn.toggle() } } label: {
+            MPListRow(systemImage: systemImage, tone: tone, title: title, subtitle: subtitle) {
+                MPSwitchTrack(isOn: isOn)
+            }
+            .frame(minHeight: MPSize.minTouchParent)
+        }
+        .buttonStyle(MPPressStyle(.highlight))
+        .accessibilityElement(children: .combine)
+        .accessibilityAddTraits(.isToggle)
+        .accessibilityValue(isOn ? "Açık" : "Kapalı")
+    }
+}
+
 extension MPRowButton where Trailing == EmptyView {
     init(systemImage: String, tone: MPWorldTone = .lav, title: String, subtitle: String? = nil,
          isDestructive: Bool = false, action: @escaping () -> Void) {

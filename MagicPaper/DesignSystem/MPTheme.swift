@@ -960,6 +960,8 @@ enum MP {
         enum Hill {
             /// Tepe tekerlek gibi döner: ağır başlar, hafif taşar, oturur.
             static let roll   = Animation.spring(response: 0.78, dampingFraction: 0.72)
+            /// Intro filminin üstüne karşılamanın yükselişi; taşmaz, altındaki film açılmasın.
+            static let rise   = Animation.timingCurve(0.5, 0, 0.2, 1, duration: 0.6)
             /// Küçük parçaların jöle oturuşu.
             static let jelly  = Animation.spring(response: 0.4, dampingFraction: 0.4)
             /// Arkadaş çarkının parmaktan sonra oturuşu.

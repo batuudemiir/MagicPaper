@@ -1,3 +1,4 @@
+import AVFoundation
 import XCTest
 @testable import MagicPaper
 
@@ -25,6 +26,40 @@ final class FirstRunFlowTests: XCTestCase {
         defaults.removeObject(forKey: "mp_splash_seen")
         defaults.set(true, forKey: MPWelcome.introSeenKey)
         XCTAssertFalse(MPWelcome.shouldShowIntro(onboardingDone: false, enabled: true, defaults: defaults))
+    }
+
+    func testIntroFilmPlaysOnceAndNeverUnderReduceMotion() {
+        XCTAssertTrue(IntroFilm.plays(firstLaunch: true, reduceMotion: false, available: true))
+        XCTAssertFalse(IntroFilm.plays(firstLaunch: false, reduceMotion: false, available: true))
+        XCTAssertFalse(IntroFilm.plays(firstLaunch: true, reduceMotion: true, available: true))
+        XCTAssertFalse(IntroFilm.plays(firstLaunch: true, reduceMotion: false, available: false))
+    }
+
+    func testIntroFilmIsInTheAppAndPlayable() async throws {
+        let asset = AVURLAsset(url: try XCTUnwrap(IntroFilm.url))
+        let playable = try await asset.load(.isPlayable)
+        XCTAssertTrue(playable)
+        let length = try await asset.load(.duration).seconds
+        XCTAssertEqual(length, 66, accuracy: 0.5)
+        let voices = try await asset.loadTracks(withMediaType: .audio)
+        XCTAssertFalse(voices.isEmpty)
+    }
+
+    /// iPhone 16'da ekranı doldurur, iPhone SE'de altyazı kesilmesin diye sığdırılır.
+    func testIntroFilmNeverCropsSubtitles() {
+        XCTAssertEqual(IntroFilm.gravity(for: CGSize(width: 393, height: 852)), .resizeAspectFill)
+        XCTAssertEqual(IntroFilm.gravity(for: CGSize(width: 440, height: 956)), .resizeAspectFill)
+        XCTAssertEqual(IntroFilm.gravity(for: CGSize(width: 375, height: 667)), .resizeAspect)
+    }
+
+    /// Geçişin sonunda karşılama kırpılmaz: köşeler ve güvenli alanın dışı da içeride.
+    func testRisingHillEndsCoveringTheScreen() {
+        let safe = CGRect(x: 0, y: 0, width: 393, height: 759)
+        let full = RisingHill(progress: 1).path(in: safe)
+        for corner in [CGPoint(x: 0, y: -59), CGPoint(x: 393, y: -59), CGPoint(x: 0, y: 793), CGPoint(x: 393, y: 793)] {
+            XCTAssertTrue(full.contains(corner), "\(corner)")
+        }
+        XCTAssertFalse(RisingHill(progress: 0).path(in: safe).contains(CGPoint(x: 196, y: 793)))
     }
 
     func testFlagOffKeepsSignInBeforeTheChild() {

@@ -1,92 +1,26 @@
 import SwiftUI
-import TipKit
-import StoreKit
 
-/// 32 · Ebeveyn · Ayarlar (`Ayarlar`).
+/// 32 · Ebeveyn · Ayarlar: konuların listesi (24 Aralık 2026, Batuhan).
 ///
-/// Tepede çocukların evleri (23 Aralık 2026), altında gruplanmış liste: aile ve
-/// ses, bildirimler, giriş, destek. `accountOnly`: hesap ve silme. Çocuk profilleri eski "Çocuklar" sekmesinden
-/// buraya geldi (FAZ 17). Henüz altyapısı olmayan satırlar (Aile üyeleri,
-/// Kendi sesin, Haftalık özet) `FamilyFeatureAccess` kapalıyken görünmez.
+/// Tepede çocukların evleri, altında her konu bir satır; satırın alt yazısı konunun
+/// bugünkü değerini söyler, aramadan görülür. Ayarın kendisi konunun sayfasında
+/// (`MPParentRoute`). Henüz altyapısı olmayan satırlar (Aile üyeleri, Kendi sesin)
+/// `FamilyFeatureAccess` kapalıyken görünmez.
 struct SettingsView: View {
     @EnvironmentObject private var app: MPAppState
     @EnvironmentObject private var settings: MPSettingsStore
-    @Environment(\.requestReview) private var requestReview
     @ObservedObject private var storyManager = StoryGenerationManager.shared
     @ObservedObject private var profileManager = ProfileManager.shared
+    @ObservedObject private var subscription = SubscriptionManager.shared
     @ObservedObject private var account = AccountService.shared
-    @State private var showPrivacy = false
     @State private var showOnboardingReplay = false
-    @State private var changesCode = false
-    @ObservedObject private var access = ParentAccess.shared
-    @Environment(\.dynamicTypeSize) private var typeSize
-    @State private var confirmDelete = false
-    @State private var confirmClear = false
     @State private var interestChoices: [InterestChoice] = []
-    /// iOS bildirimi reddettiyse anahtar açık kalamaz; ekran bunu söylemek
-    /// zorunda, yoksa ebeveyn açık bir anahtara bakıp hiç bildirim almaz.
-    @State private var notificationsDenied = false
-    /// Haftalık özet (FAZ 18): sunucudaki ayar; açılışta okunur.
-    @State private var weeklyEmail = false
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     /// "Büyükler için" sayfasından itilir (14 Kasım 2026); "Geri" oraya döner.
     var onBack: (() -> Void)? = nil
 
-    private let accountOnly: Bool
-
-    init(onBack: (() -> Void)? = nil, accountOnly: Bool = false) {
-        self.onBack = onBack
-        self.accountOnly = accountOnly
-    }
-
     var body: some View {
-        Group {
-            if accountOnly { accountPage } else { settingsPage }
-        }
-        .navigationDestination(isPresented: $showPrivacy) {
-            PrivacyAndDataView().toolbar(.hidden, for: .navigationBar)
-        }
-        .fullScreenCover(isPresented: $showOnboardingReplay) {
-            // Baştan sona dene: açılış, karşılama ve sorular. Profil açılmaz, masal
-            // yazılmaz, hesap ve onay değişmez (`replay`).
-            OnboardingView(isOnboardingComplete: .constant(false), storyFirstOverride: true, opening: true,
-                           replay: true, onReplayComplete: { showOnboardingReplay = false })
-        }
-        .fullScreenCover(isPresented: $changesCode) {
-            ParentDoorGate(changesCode: true, onSuccess: {
-                changesCode = false
-                app.showToast("Büyük şifren değişti", symbol: "checkmark")
-            }, onCancel: { changesCode = false })
-        }
-        .fullScreenCover(isPresented: $confirmDelete) {
-            AccountDeletionSheet(onClose: { confirmDelete = false })
-        }
-        .confirmationDialog("Tüm verileri sil", isPresented: $confirmClear, titleVisibility: .visible) {
-            Button("Sil", role: .destructive) {
-                LocalDataEraser.eraseFamilyData(keepingOnboarding: true)
-            }
-            Button("Vazgeç", role: .cancel) {}
-        } message: {
-            Text("Masallar, profiller ve okuma ilerlemen cihazdan kaldırılır. Bu işlem geri alınamaz.")
-        }
-        .onAppear { interestChoices = StoryChoiceSources.current.interestChoices() }
-        // Ekranı açtığında gerçeği göster: izin Sistem Ayarları'ndan geri
-        // alınmış olabilir ve bizim anahtarımız bunu bilmiyor.
-        .task {
-            guard FamilyFeatureAccess.isEnabled(.weeklyEmail), account.isFounder, let familyID = account.familyID else { return }
-            weeklyEmail = (try? await FirestoreWeeklyEmailRemote().isEnabled(familyID: familyID)) ?? false
-        }
-        .task {
-            guard settings.reminder else { return }
-            notificationsDenied = await !MPReminder.isAuthorised()
-        }
-    }
-
-    // MARK: - Sayfalar
-
-    /// "Ayarlar": çocuklar tepede birer ev. Profil satırları yalnızca en büyük
-    /// yazıda listede de durur.
-    private var settingsPage: some View {
         ParentWorldPage(MPParentHeader(title: "Ayarlar", onBack: onBack), sky: .hedgehog,
                         sceneHeight: ChildHousesScene.height, apron: ChildHousesScene.apron) { stage in
             ChildHousesScene(children: profileManager.profiles, stage: stage, line: profileLine,
@@ -94,50 +28,73 @@ struct SettingsView: View {
                 app.router.parentRoute = .profileHub(child.id)
             }
         } content: {
+            // Evlerin adları büyümez; en büyük yazıda çocuklar listede de durur.
             if typeSize.isAccessibilitySize { profilesSection }
+            storySection
             if showsFamilySection { familySection }
-            notificationsSection
-            accessSection
-            supportSection
-            if MPFeatures.animatedIntro {
+            appSection
+            if Self.showsOnboardingReplay {
                 MPGroupedList(area: .parent) {
                     ParentRowButton(systemImage: "sparkles", title: "Onboarding dene") { showOnboardingReplay = true }
                 }
                 .roomRise()
             }
         }
-    }
-
-    private var accountPage: some View {
-        ParentWorldPage("Hesap", prop: .sign, sky: .bear, onBack: onBack) {
-            accountSection.roomRise()
-            deleteSection.roomRise()
-        }
-    }
-
-    // MARK: - Giriş
-
-    /// Tepenin kapısı: Face ID ve büyük şifresi (23 Aralık 2026).
-    private var accessSection: some View {
-        let kind = access.biometry.kind
-        return ParentSection(title: "Giriş") {
-            if kind != .none {
-                ParentToggleRow(systemImage: kind.symbol, tone: .mint, title: "\(kind.name) ile aç",
-                                subtitle: access.usesBiometry ? "Tanımazsa büyük şifren sorulur" : "Büyük şifrenle açılır",
-                                isOn: Binding(get: { access.usesBiometry }, set: setBiometry))
-                MPRowDivider(area: .parent)
+        .fullScreenCover(isPresented: $showOnboardingReplay) {
+            // Baştan sona dene: intro filmi, karşılama ve sorular. Profil açılmaz, masal
+            // yazılmaz, hesap ve onay değişmez (`replay`).
+            let film = IntroFilm.playsNow(firstLaunch: true)
+            IntroFilmStage(plays: film) {
+                OnboardingView(isOnboardingComplete: .constant(false), storyFirstOverride: true, opening: !film,
+                               replay: true, onReplayComplete: { showOnboardingReplay = false })
             }
-            ParentRowButton(systemImage: "lock", tone: .lav, title: "Büyük şifresini değiştir",
-                            subtitle: "Büyükler için kapısının dört rakamı") { changesCode = true }
+        }
+        .onAppear { interestChoices = StoryChoiceSources.current.interestChoices() }
+    }
+
+    /// Deneme satırı yalnızca bizim kurulumlarda; App Store sürümünde yok.
+    private static var showsOnboardingReplay: Bool {
+        #if DEBUG
+        return true
+        #else
+        return MPFeatures.isTestFlight
+        #endif
+    }
+
+    // MARK: - Konular
+
+    private var storySection: some View {
+        ParentSection(title: "Masal zamanı") {
+            topic(.evening, icon: "moon", tone: .lav, title: "Akşam", value: ParentSettingsSummary.evening(
+                bedtime: settings.bedtime ? MPReminder.clockLabel(hour: settings.bedtimeHour, minute: settings.bedtimeMinute) : nil,
+                reminder: settings.reminder ? MPReminder.clockLabel(hour: settings.reminderHour, minute: settings.reminderMinute) : nil))
+            MPRowDivider(area: .parent)
+            topic(.reading, icon: "book", tone: .peach, title: "Okuma", value: ParentSettingsSummary.reading(
+                limits: settings.screenLimit ? profileManager.profiles.map { settings.limitMinutes(for: $0.id) } : [],
+                size: settings.readSizeChosen ? settings.readSize.rawValue : nil))
+            MPRowDivider(area: .parent)
+            topic(.sound, icon: "speaker.wave.2", tone: .sky, title: "Ses ve titreşim",
+                  value: ParentSettingsSummary.sound(sounds: settings.sounds, haptics: settings.haptics))
+            MPRowDivider(area: .parent)
+            topic(.stars, icon: "star", tone: .yellow, title: "Yıldız ve süsler",
+                  value: settings.collectionEnabled ? "Yıldızla süs alma açık" : "Yıldızla süs alma kapalı")
         }
     }
 
-    /// Açmadan önce bir kez denenir; tanımayan telefonda açık kalmaz.
-    private func setBiometry(_ on: Bool) {
-        guard on else { return access.setUsesBiometry(false) }
-        Task { @MainActor in
-            if await access.biometry.authenticate() == .passed { access.setUsesBiometry(true) }
+    private var appSection: some View {
+        ParentSection(title: "Hesap ve yardım") {
+            topic(.subscription, icon: "crown", tone: .yellow, title: "Abonelik",
+                  value: subscription.isPremium ? subscription.subscriptionTier.displayName : "Ücretsiz plan")
+            MPRowDivider(area: .parent)
+            topic(.account, icon: "person.crop.circle", tone: .lav, title: "Giriş ve hesap",
+                  value: "Büyük şifresi, oturum, gizlilik, veri silme")
+            MPRowDivider(area: .parent)
+            topic(.support, icon: "message", tone: .mint, title: "Yardım", value: "Bize yaz, sık sorulanlar")
         }
+    }
+
+    private func topic(_ route: MPParentRoute, icon: String, tone: MPWorldTone, title: String, value: String) -> some View {
+        ParentRowButton(systemImage: icon, tone: tone, title: title, subtitle: value) { app.router.parentRoute = route }
     }
 
     // MARK: - Çocuk profilleri
@@ -202,182 +159,61 @@ struct SettingsView: View {
             }
         }
     }
+}
 
-    // MARK: - Bildirimler
+/// Konu satırlarının alt yazısı: ayarın bugünkü değeri.
+enum ParentSettingsSummary {
+    static func evening(bedtime: String?, reminder: String?) -> String {
+        "\(bedtime.map { "Uyku saati \($0)" } ?? "Uyku saati kapalı") · \(reminder.map { "Hatırlatma \($0)" } ?? "Hatırlatma kapalı")"
+    }
 
-    @ViewBuilder
-    private var notificationsSection: some View {
-        TipView(SmartReminderTip()).tipViewStyle(MPParentTipStyle())
-        ParentSection(title: "Bildirimler") {
-            ParentToggleRow(systemImage: "bell", tone: .yellow, title: "Masal saati hatırlatması",
-                            subtitle: reminderDescription,
-                            isOn: Binding(get: { settings.reminder && !notificationsDenied },
-                                          set: setReminder))
-            if notificationsDenied {
-                MPRowDivider(area: .parent)
-                ParentRowButton(systemImage: "exclamationmark.triangle", tone: .pink,
-                                title: "Bildirimlere izin verilmedi",
-                                subtitle: "Sistem Ayarları'ndan açabilirsin", action: openSystemSettings)
-            } else if settings.reminder {
-                MPRowDivider(area: .parent)
-                MPListRow(systemImage: "clock", tone: .yellow, title: "Hatırlatma saati") {
-                    DatePicker("Hatırlatma saati", selection: reminderTime, displayedComponents: .hourAndMinute)
-                        .labelsHidden()
-                        .tint(MPColor.actionPrimary)
-                }
-            }
-            if FamilyFeatureAccess.isEnabled(.weeklyEmail) && account.account != nil {
-                MPRowDivider(area: .parent)
-                ParentToggleRow(systemImage: "envelope", tone: .sky, title: WeeklyEmailCopy.title,
-                                subtitle: WeeklyEmailCopy.subtitle(enabled: weeklyEmail, email: account.accountEmail,
-                                                                   isFounder: account.isFounder),
-                                isOn: Binding(get: { weeklyEmail }, set: setWeeklyEmail))
-                    .disabled(!account.isFounder || account.accountEmail == nil)
-            }
+    /// `limits`: çocukların günlük süreleri; sınır kapalıysa boş. `size` nil ise yaşa göre.
+    static func reading(limits: [Int], size: String?) -> String {
+        let time: String
+        if let least = limits.min(), let most = limits.max() {
+            time = least == most ? "Günde \(least) dakika" : "Günde \(least)-\(most) dakika"
+        } else {
+            time = "Süre sınırı yok"
+        }
+        return "\(time) · Yazı: \(size?.lowercased(with: Locale(identifier: "tr_TR")) ?? "yaşa göre")"
+    }
+
+    static func sound(sounds: Bool, haptics: Bool) -> String {
+        switch (sounds, haptics) {
+        case (true, true): "İkisi de açık"
+        case (false, false): "İkisi de kapalı"
+        case (true, false): "Sesler açık, titreşim kapalı"
+        case (false, true): "Sesler kapalı, titreşim açık"
         }
     }
-
-    /// Haftalık özeti açar ya da kapatır; adres hesabın e-postası.
-    private func setWeeklyEmail(_ on: Bool) {
-        guard account.isFounder, let familyID = account.familyID, let email = account.accountEmail else { return }
-        let previous = weeklyEmail
-        weeklyEmail = on
-        Task { @MainActor in
-            do {
-                try await FirestoreWeeklyEmailRemote().set(enabled: on, email: email,
-                                                           timeZone: TimeZone.current.identifier, familyID: familyID)
-                if on { app.showToast("Pazar sabahları özet gelecek", symbol: "envelope") }
-            } catch {
-                weeklyEmail = previous
-                app.showToast(FamilyCopy.failed, symbol: "xmark", tone: .danger)
-            }
-        }
-    }
-
-    private var reminderDescription: String {
-        guard settings.reminder, !notificationsDenied else { return "Kapalı" }
-        return "Akşamları \(MPReminder.clockLabel(hour: settings.reminderHour, minute: settings.reminderMinute)), masal okunan akşam gelmez"
-    }
-
-    /// DatePicker saat/dakika ile çalışır; sakladığımız şey iki sayı.
-    private var reminderTime: Binding<Date> {
-        Binding(
-            get: {
-                var c = DateComponents()
-                c.hour = settings.reminderHour
-                c.minute = settings.reminderMinute
-                return Calendar.current.date(from: c) ?? Date()
-            },
-            set: { date in
-                let c = Calendar.current.dateComponents([.hour, .minute], from: date)
-                settings.reminderHour = c.hour ?? 20
-                settings.reminderMinute = c.minute ?? 30
-                guard settings.reminder else { return }
-                let (h, m, who) = (settings.reminderHour, settings.reminderMinute, childName)
-                Task { @MainActor in
-                    _ = await MPReminder.enable(hour: h, minute: m, childName: who)
-                }
-            }
-        )
-    }
-
-    private var childName: String? { profileManager.currentProfile?.name }
-
-    /// İzin tam burada isteniyor: ebeveyn ne için olduğunu okuyup anahtara
-    /// dokunduğu anda.
-    private func setReminder(_ on: Bool) {
-        guard on else {
-            settings.reminder = false
-            MPReminder.disable()
-            return
-        }
-        Task { @MainActor in
-            let result = await MPReminder.enable(hour: settings.reminderHour,
-                                                 minute: settings.reminderMinute,
-                                                 childName: childName)
-            switch result {
-            case .scheduled:
-                settings.reminder = true
-                notificationsDenied = false
-                app.showToast("Her akşam \(MPReminder.clockLabel(hour: settings.reminderHour, minute: settings.reminderMinute)) hatırlatılacak",
-                              symbol: "bell")
-            case .denied:
-                settings.reminder = false
-                notificationsDenied = true
-            }
-        }
-    }
-
-    private func openSystemSettings() {
-        guard let url = URL(string: UIApplication.openSettingsURLString) else { return }
-        UIApplication.shared.open(url)
-    }
-
-    // MARK: - Hesap
-
-    private var accountSection: some View {
-        MPGroupedList(area: .parent) {
-            AccountStatusRows(onSignOut: { app.router.sheet = .signOut })
-            MPRowDivider(area: .parent)
-            ParentRowButton(systemImage: "lock", tone: .gray, title: "Gizlilik ve veri",
-                            subtitle: "Ne tuttuğumuz, nasıl sildiğimiz") { showPrivacy = true }
-        }
-    }
-
-    // MARK: - Destek
-
-    private var supportSection: some View {
-        ParentSection(title: "Destek") {
-            ParentRowButton(systemImage: "message", tone: .lav, title: "Yardım ve iletişim",
-                            subtitle: "Bize yaz, sık sorulanlar, sürüm") { app.router.parentRoute = .support }
-            MPRowDivider(area: .parent)
-            ParentRowButton(systemImage: "star", tone: .yellow, title: "Uygulamayı değerlendir") {
-                requestReview()
-            }
-        }
-    }
-
-    // MARK: - Hesabı sil
-
-    /// Giriş yapılmışken yalnız cihazı silmek eşitlemeyle geri gelirdi; gerçek
-    /// silme hesabınki (FAZ 16).
-    private var deleteSection: some View {
-        MPGroupedList(area: .parent) {
-            ParentRowButton(systemImage: "trash", title: account.account != nil
-                                ? "Hesabı sil" : "Tüm verileri sil",
-                            subtitle: "Geri alınamaz", isDestructive: true) {
-                if account.account != nil { confirmDelete = true } else { confirmClear = true }
-            }
-        }
-    }
-
-
 }
 
 // MARK: - Gizlilik ve veri
-//
-// Tasarımda tek satır olarak geçiyor. Eski Ayarlar ekranındaki "tüm verileri
-// sil" ve yasal bağlantılar App Store uyumluluğu için gerekli olduğundan
-// bu satırın altına taşındı.
 
+/// Ne tuttuğumuz ve masalların nasıl yazıldığı. "Masal güvenliği"nin sözü 24 Aralık
+/// 2026'da buraya geldi. Silme `ParentAccountView`'da; onay metninin gösterdiği yol
+/// (Gizlilik ve veri > Hesabı sil) kırılmasın diye son satır oraya götürür.
 struct PrivacyAndDataView: View {
-    @Environment(\.dismiss) private var dismiss
+    @EnvironmentObject private var app: MPAppState
     @ObservedObject private var settings = MPSettingsStore.shared
     @ObservedObject private var account = AccountService.shared
-    @State private var confirmClear = false
-    @State private var confirmDelete = false
+    let onBack: () -> Void
 
     var body: some View {
-        ParentWorldPage("Gizlilik ve veri", prop: .chest, sky: .cat, onBack: { dismiss() }) {
-            MPCard(area: .parent, padding: MPSpacing.lg) {
-                VStack(alignment: .leading, spacing: MPSpacing.xs) {
-                    // Güven bloğu (Faz 8): yalnızca doğru olanlar.
-                    Text("Sözümüz").mpText(.cardTitle).foregroundStyle(MPColor.textPrimary)
-                    Text("Reklam yok. Masallar cihazda yazılır. Çocuğun verisi satılmaz, çocuk fotoğrafı toplanmaz. Profiller ve masallar cihazında ve yalnızca senin erişebildiğin ebeveyn hesabında saklanır. Her şeyi bu sayfadan silebilirsin.")
-                        .mpText(.footnote).fontWeight(.regular)
-                        .foregroundStyle(MPColor.textSecondary)
-                        .fixedSize(horizontal: false, vertical: true)
-                }
+        ParentWorldPage("Gizlilik ve veri", prop: .shield, sky: .cat, onBack: onBack) {
+            // Güven bloğu (Faz 8): yalnızca doğru olanlar.
+            note("Sözümüz", "Reklam yok. Masallar cihazda yazılır. Çocuğun verisi satılmaz, çocuk fotoğrafı toplanmaz. Profiller ve masallar cihazında ve yalnızca senin erişebildiğin ebeveyn hesabında saklanır.")
+            note("Masallar nasıl yazılır", "Masallar çocuklar için yazılmış parçalardan, yaşa göre kurulur. Her masal gösterilmeden önce bir kez daha kontrol edilir.")
+            // 9 Aralık 2026 (Batuhan): Patikadaşlar'da çocuk tilkinin burnuna,
+            // baykuşun tüyüne dokunuyor; ebeveyne gerçek hayattaki kural.
+            note("Masaldaki hayvanlar", "Masallarda orman hayvanları çocuğun arkadaşıdır ve ona dokunmasına izin verir. Okuduktan sonra gerçek yabani hayvanlara dokunmadığımızı birlikte konuşabilirsiniz.")
+
+            // Anonim okuma bilgisi (FAZ 14). Kapatmak bekleyenleri de
+            // siler. Çocuğun kendi okuma kaydı cihazda kalır.
+            ParentSection(title: "Okuma bilgisi") {
+                ParentToggleRow(systemImage: "eye.slash", tone: .gray, title: "Okuma bilgisini paylaş",
+                                subtitle: "Hangi masalların bitirildiği; ad, yaş, hesap ve cihaz bilgisi olmadan. Kapatınca bekleyen bilgiler silinir.",
+                                isOn: $settings.shareUsageData)
             }
 
             ParentSection(title: "Yasal") {
@@ -390,50 +226,36 @@ struct PrivacyAndDataView: View {
                 }
             }
 
-            // Anonim okuma bilgisi (FAZ 14). Kapatmak bekleyenleri de
-            // siler. Çocuğun kendi okuma kaydı cihazda kalır.
-            ParentSection(title: "Okuma bilgisi") {
-                ParentToggleRow(systemImage: "eye.slash", tone: .gray, title: "Okuma bilgisini paylaş",
-                                subtitle: "Hangi masalların bitirildiği; ad, yaş, hesap ve cihaz bilgisi olmadan. Kapatınca bekleyen bilgiler silinir.",
-                                isOn: $settings.shareUsageData)
-            }
-
             ParentSection(title: "Veriler") {
-                // Signed in, a device-only erase would come back with the
-                // next sync: the real erase is the account's (FAZ 16).
-                if account.account != nil {
-                    ParentRowButton(systemImage: "trash", tone: .pink, title: AccountCopy.deleteAccount,
-                                    subtitle: AccountCopy.deleteAccountRow) { confirmDelete = true }
-                } else {
-                    ParentRowButton(systemImage: "trash", tone: .pink, title: "Tüm verileri sil",
-                                    subtitle: "Masallar ve profiller cihazdan kaldırılır") { confirmClear = true }
-                }
+                ParentRowButton(systemImage: "trash", tone: .pink,
+                                title: account.account != nil ? AccountCopy.deleteAccount : "Tüm verileri sil",
+                                subtitle: "Giriş ve hesap sayfasının en altında", action: showDeletion)
             }
         }
-        .fullScreenCover(isPresented: $confirmDelete) {
-            AccountDeletionSheet(onClose: { confirmDelete = false })
+    }
+
+    private func note(_ title: String, _ text: String) -> some View {
+        MPCard(area: .parent, padding: MPSpacing.lg) {
+            VStack(alignment: .leading, spacing: MPSpacing.xs) {
+                Text(LocalizedStringKey(title)).mpText(.cardTitle).foregroundStyle(MPColor.textPrimary)
+                    .accessibilityAddTraits(.isHeader)
+                Text(LocalizedStringKey(text))
+                    .mpText(.footnote).fontWeight(.regular)
+                    .foregroundStyle(MPColor.textSecondary)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
         }
-        // The account is gone: this screen and the parent area close with it.
-        .onChange(of: account.account == nil) { _, signedOut in
-            if signedOut && confirmDelete { confirmDelete = false; dismiss() }
-        }
-        .confirmationDialog("Tüm verileri sil", isPresented: $confirmClear, titleVisibility: .visible) {
-            Button("Sil", role: .destructive, action: clearAll)
-            Button("Vazgeç", role: .cancel) {}
-        } message: {
-            Text("Masallar, profiller ve okuma ilerlemen cihazdan kaldırılır. Bu işlem geri alınamaz.")
-        }
+        .roomRise()
+    }
+
+    /// Hesap sayfasından gelindiyse ona geri dönülür, üstüne ikincisi açılmaz.
+    private func showDeletion() {
+        if app.router.parentPath.dropLast().last == .account { onBack() } else { app.router.parentRoute = .account }
     }
 
     private func open(_ url: String) {
         guard let u = URL(string: url) else { return }
         UIApplication.shared.open(u)
-    }
-
-    private func clearAll() {
-        // One list of what "everything" is, shared with signing out and
-        // deleting the account (FAZ 16).
-        LocalDataEraser.eraseFamilyData(keepingOnboarding: true)
-        dismiss()
     }
 }
