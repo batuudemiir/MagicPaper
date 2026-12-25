@@ -11,6 +11,15 @@ struct ReviewedDiscoveryArtPolicy {
         let templateID: String
         let sourceTextDigest: String
         let decision: String
+        /// `["world"]` for a line written for one world. Nil: a line for any setting.
+        var contexts: [String]? = nil
+        /// `"solo"`: an age 3-4 line that fills page 1 alone. Nil: the shape its template implies.
+        var form: String? = nil
+
+        func matches(_ part: PageSourcePart) -> Bool {
+            sourceID == part.sourceID && templateID == part.templateID
+                && sourceTextDigest == part.sourceTextDigest && (contexts ?? []) == part.contexts
+        }
     }
     struct Recall: Decodable {
         let sourceID: String
@@ -68,11 +77,14 @@ struct ReviewedDiscoveryArtPolicy {
                     sourceCount: 20, supportCount: 4, blueprintCount: 3),
         "c065eb4b4a1c400c00b5225b4e6aadce77630040116713e0e5e45f70895ac897":
             Edition(reviewID: "manual-isolated-discoveries-wave3-2026-11-21", entryCount: 20,
-                    sourceCount: 20, supportCount: 4, blueprintCount: 3)
+                    sourceCount: 20, supportCount: 4, blueprintCount: 3),
+        "491179b0659fc26eca427a0953be5115c2fce9c902b63753d9a6fddc50ecd58a":
+            Edition(reviewID: "manual-isolated-discoveries-wave4-2026-12-25", entryCount: 20,
+                    sourceCount: 145, supportCount: 33, blueprintCount: 4)
     ]
 
     static let bundled: Self? = {
-        guard let url = Bundle.main.url(forResource: "reviewed-discovery-art-wave3-v2", withExtension: "json"),
+        guard let url = Bundle.main.url(forResource: "reviewed-discovery-art-wave4-v2", withExtension: "json"),
               let data = try? Data(contentsOf: url) else { return nil }
         return load(data: data, validateFile: validatesBundledImage)
     }()
@@ -109,6 +121,9 @@ struct ReviewedDiscoveryArtPolicy {
               sources.count == edition.sourceCount, recalls.count == 38,
               Set(recalls.map(\.sourceID)).count == recalls.count,
               sources.allSatisfy({ $0.decision == "discovery_present" && Self.validDigest($0.sourceTextDigest) }),
+              (sources + pairedSources).allSatisfy({ $0.contexts == nil || $0.contexts == ["world"] }),
+              sources.allSatisfy({ $0.form == nil || ($0.form == "solo" && $0.templateID == Self.youngestNotice) }),
+              pairedSources.allSatisfy({ $0.form == nil }),
               pairedSources.count == edition.supportCount,
               pairedBlueprintIDs.count == edition.blueprintCount,
               Set(pairedSources.map { $0.templateID + ":" + $0.sourceID }).count == pairedSources.count,
@@ -133,6 +148,8 @@ struct ReviewedDiscoveryArtPolicy {
         return true
     }
 
+    private static let youngestNotice = "corpus_3-4_notice_anomaly"
+
     private static func validDigest(_ value: String) -> Bool {
         value.range(of: "^[a-f0-9]{16}$", options: .regularExpression) != nil
     }
@@ -147,14 +164,12 @@ struct ReviewedDiscoveryArtPolicy {
               let entry = entries.first(where: { $0.asset.subjectID == discovery.id.rawValue }),
               AuthoredSourceFingerprint.make(sources: [], discovery: discovery) == entry.canonicalDiscoveryFingerprint,
               let first = parts.first, first.kind == .beatLine, first.beat == .noticeAnomaly,
-              first.contexts.isEmpty,
-              sources.contains(where: { $0.sourceID == first.sourceID && $0.templateID == first.templateID
-                  && $0.sourceTextDigest == first.sourceTextDigest }),
+              let source = sources.first(where: { $0.matches(first) }),
               let visual = first.visual,
               visual.filter({ $0.subject == .discovery }).count == 1,
               visual.contains(where: { $0.subject == .discovery && $0.subjectID == entry.asset.subjectID && $0.presence == .present })
         else { return nil }
-        let paired = first.templateID == "corpus_3-4_notice_anomaly"
+        let paired = first.templateID == Self.youngestNotice && source.form != "solo"
         if paired {
             guard let blueprintID, pairedBlueprintIDs.contains(blueprintID), pageNumber == 1,
                   let companionID, !companionID.isEmpty, parts.count == 2,
@@ -173,9 +188,8 @@ struct ReviewedDiscoveryArtPolicy {
         return Authorization(asset: entry.asset, proof: proof, beats: paired ? [.noticeAnomaly, .meetCompanion] : [.noticeAnomaly])
     }
     private func validCompanion(_ part: PageSourcePart, companionID: String) -> Bool {
-        guard part.kind == .beatLine, part.beat == .meetCompanion, part.contexts.isEmpty,
-              pairedSources.contains(where: { $0.sourceID == part.sourceID && $0.templateID == part.templateID
-                  && $0.sourceTextDigest == part.sourceTextDigest }),
+        guard part.kind == .beatLine, part.beat == .meetCompanion,
+              pairedSources.contains(where: { $0.matches(part) }),
               let visual = part.visual, visual.count == 1, let mention = visual.first else { return false }
         return mention.subject == .companion && mention.subjectID == companionID
             && mention.presence == .present && mention.states == ["greeting"]

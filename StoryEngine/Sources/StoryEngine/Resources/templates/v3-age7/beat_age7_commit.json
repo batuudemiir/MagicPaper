@@ -115,6 +115,450 @@
       ],
       "lengthClass": "paired",
       "move": "age7_a7_cm_12"
+    },
+    {
+      "id": "a7_sk_cmp_01",
+      "text": "\"En uzaktaki yıldız bile bir yerden görünüyor,\" dedi {{child.name}}. \"Bunun da yolu görünür.\"",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "space",
+        "sky"
+      ],
+      "lengthClass": "paired",
+      "move": "a7_sk_cmp_01"
+    },
+    {
+      "id": "a7_sk_cmp_02",
+      "text": "{{child.name}} gökyüzüne bakıp yönünü seçti. \"Sapmadan gideceğiz,\" dedi ve öne geçti.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "space",
+        "sky"
+      ],
+      "lengthClass": "paired",
+      "move": "a7_sk_cmp_02"
+    },
+    {
+      "id": "a7_sk_cmp_03",
+      "text": "{{child.name}} saymayı bıraktı. Yıldızlar yarın da burada olurdu, bu iş ise bugündü.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "space",
+        "sky"
+      ],
+      "lengthClass": "paired",
+      "move": "a7_sk_cmp_03"
+    },
+    {
+      "id": "a7_se_cmp_01",
+      "text": "{{child.name}} ayaklarını kuma iyice bastı. \"Dalga beni oynatamaz,\" dedi, \"bu iş de oynatamaz.\"",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "sea",
+        "beach",
+        "island"
+      ],
+      "lengthClass": "paired",
+      "move": "a7_se_cmp_01"
+    },
+    {
+      "id": "a7_se_cmp_02",
+      "text": "\"Suyu ben durduramam,\" dedi {{child.name}}, \"ama onunla birlikte çalışabilirim.\" Paçalarını kıvırdı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "sea",
+        "beach",
+        "island"
+      ],
+      "lengthClass": "paired",
+      "move": "a7_se_cmp_02"
+    },
+    {
+      "id": "a7_se_cmp_03",
+      "text": "{{child.name}} yüzmeyi akşama bıraktı. Havlusunu düzgünce katladı ve işin başına geçti.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "sea",
+        "beach",
+        "island"
+      ],
+      "lengthClass": "paired",
+      "move": "a7_se_cmp_03"
+    },
+    {
+      "id": "a7_sp_cmp_01",
+      "occupationExclude": ["baker", "postman", "teacher"],
+      "text": "{{child.name}} yere bir çizgi çekti ve arkasına geçti. \"Olana kadar bu çizgideyim,\" dedi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "sports"
+      ],
+      "lengthClass": "paired",
+      "move": "a7_sp_cmp_01"
+    },
+    {
+      "id": "a7_sp_cmp_02",
+      "occupationExclude": ["baker", "postman", "teacher"],
+      "text": "\"Bugün olmazsa yarın da gelirim,\" dedi {{child.name}}, \"ama önce bugünü deneyeyim.\"",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "sports"
+      ],
+      "lengthClass": "paired",
+      "move": "a7_sp_cmp_02"
+    },
+    {
+      "id": "a7_sp_cmp_03",
+      "occupationExclude": ["baker", "postman", "teacher"],
+      "text": "{{child.name}} bağcıklarını çözdü ve baştan bağladı. Bu, işi ciddiye aldığı anlamına geliyordu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "sports"
+      ],
+      "lengthClass": "paired",
+      "move": "a7_sp_cmp_03"
+    },
+    {
+      "id": "a7_wi_cmp_01",
+      "occupationExclude": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
+      "text": "{{child.name}} çantasının askılarını sıktı. \"Uzun sürebilir,\" dedi, \"ama vaktimiz var.\"",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "forest",
+        "garden",
+        "mountain",
+        "meadow",
+        "nature",
+        "river",
+        "bridge",
+        "hamlet"
+      ],
+      "lengthClass": "paired",
+      "move": "a7_wi_cmp_01"
+    },
+    {
+      "id": "a7_wi_cmp_02",
+      "occupationExclude": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
+      "text": "\"Dal kırmak yok, taş taşımak serbest,\" dedi {{child.name}}. Kurallar belliyse başlayabilirlerdi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "forest",
+        "garden",
+        "mountain",
+        "meadow",
+        "nature",
+        "river",
+        "bridge",
+        "hamlet"
+      ],
+      "lengthClass": "paired",
+      "move": "a7_wi_cmp_02"
+    },
+    {
+      "id": "a7_wi_cmp_03",
+      "occupationExclude": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
+      "text": "{{child.name}} yere bir ok çizdi ve üstünden atladı. Artık ok nereyi gösteriyorsa oraya gideceklerdi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "forest",
+        "garden",
+        "mountain",
+        "meadow",
+        "nature",
+        "river",
+        "bridge",
+        "hamlet"
+      ],
+      "lengthClass": "paired",
+      "move": "a7_wi_cmp_03"
+    },
+    {
+      "id": "a7_ct_cmp_01",
+      "text": "\"Bu şehirde bir milyon ses var,\" dedi {{child.name}}, \"ama ben tek bir sesi arıyorum.\" Yürümeye başladı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "city"
+      ],
+      "lengthClass": "paired",
+      "move": "a7_ct_cmp_01"
+    },
+    {
+      "id": "a7_ct_cmp_02",
+      "text": "{{child.name}} haritayı katlayıp cebine koydu. \"Sora sora gideriz,\" dedi ve ilk dükkâna yöneldi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "city"
+      ],
+      "lengthClass": "paired",
+      "move": "a7_ct_cmp_02"
+    },
+    {
+      "id": "a7_ct_cmp_03",
+      "text": "{{child.name}} her köşeye bir ad vermeye karar verdi. İlkine \"Başlangıç\" dedi ve onu geçti.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "city"
+      ],
+      "lengthClass": "paired",
+      "move": "a7_ct_cmp_03"
+    },
+    {
+      "id": "a7_cn_cmp_01",
+      "text": "\"Bu kadar yolu boşuna gelmedim,\" dedi {{child.name}}. Çantasını düzeltti ve öne geçti.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "country"
+      ],
+      "lengthClass": "paired",
+      "move": "a7_cn_cmp_01"
+    },
+    {
+      "id": "a7_cn_cmp_02",
+      "text": "{{child.name}} sözlüğü kapattı, gözlerini açtı. \"Bakarak da öğrenilir,\" dedi ve yürümeye başladı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "country"
+      ],
+      "lengthClass": "paired",
+      "move": "a7_cn_cmp_02"
+    },
+    {
+      "id": "a7_cn_cmp_03",
+      "text": "{{child.name}} eve yazacağı mektubun ilk satırını aklından kurdu. Şimdi gerisini yaşaması gerekiyordu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "country"
+      ],
+      "lengthClass": "paired",
+      "move": "a7_cn_cmp_03"
+    },
+    {
+      "id": "a7_hs_cmp_01",
+      "text": "\"Bunu yapan bin yıl önce bitirmiş,\" dedi {{child.name}}. \"Ben de bugün bitiririm.\"",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "history"
+      ],
+      "lengthClass": "paired",
+      "move": "a7_hs_cmp_01"
+    },
+    {
+      "id": "a7_hs_cmp_02",
+      "text": "{{child.name}} fırçası olan bir kazıcı gibi diz çöktü. \"Yavaş ama sonuna kadar,\" dedi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "history"
+      ],
+      "lengthClass": "paired",
+      "move": "a7_hs_cmp_02"
+    },
+    {
+      "id": "a7_hs_cmp_03",
+      "text": "{{child.name}} defterine \"Soru 1\" yazdı ve altını çizdi. Cevabı bulmadan gitmeyecekti.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "history"
+      ],
+      "lengthClass": "paired",
+      "move": "a7_hs_cmp_03"
+    },
+    {
+      "id": "a7_re_cmp_01",
+      "text": "\"Akıntıyla inatlaşmak yok,\" dedi {{child.name}}, \"ama vazgeçmek de yok.\" Kollarını açıp ilerledi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "underwater"
+      ],
+      "lengthClass": "paired",
+      "move": "a7_re_cmp_01"
+    },
+    {
+      "id": "a7_re_cmp_02",
+      "text": "{{child.name}} en yakındaki mercanı işaret diye seçti. \"Bundan sonra saymaya başlıyoruz,\" dedi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "underwater"
+      ],
+      "lengthClass": "paired",
+      "move": "a7_re_cmp_02"
+    },
+    {
+      "id": "a7_jw_cmp_01",
+      "text": "{{child.name}} kollarını iki kez kıvırdı. \"Bugün çırak benim,\" dedi. \"Nereden başlıyoruz?\"",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "occupationRequire": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
+      "lengthClass": "paired",
+      "move": "a7_jw_cmp_01",
+      "natureRequire": [
+        "person"
+      ]
+    },
+    {
+      "id": "a7_jw_cmp_02",
+      "text": "{{child.name}} defterinin boş sayfasına bir başlık attı: Bugünün İşi. Altını iki kez çizdi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "occupationRequire": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
+      "lengthClass": "paired",
+      "move": "a7_jw_cmp_02",
+      "natureRequire": [
+        "person"
+      ]
+    },
+    {
+      "id": "a7_jw_cmp_03",
+      "text": "\"Bitene kadar buradayım,\" dedi {{child.name}}. Çantasını kenara koydu ve düğmesini ilikledi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "occupationRequire": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
+      "lengthClass": "paired",
+      "move": "a7_jw_cmp_03",
+      "natureRequire": [
+        "person"
+      ]
+    },
+    {
+      "id": "a7_jw_cmp_04",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} önce ellerini yıkadı. {{companion.name}} böyle başlıyordu, bunu sabahtan görmüştü.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "occupationRequire": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
+      "lengthClass": "paired",
+      "move": "a7_jw_cmp_04",
+      "natureRequire": [
+        "person"
+      ]
+    },
+    {
+      "id": "a7_jw_cmp_05",
+      "text": "{{child.name}} yapılacakları parmaklarıyla saydı. Dört parmak etti. Birincisini tuttu ve başladı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "occupationRequire": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
+      "lengthClass": "paired",
+      "move": "a7_jw_cmp_05",
+      "natureRequire": [
+        "person"
+      ]
+    },
+    {
+      "id": "a7_jw_cmp_06",
+      "text": "\"Ben tutarım, sen anlatırsın,\" dedi {{child.name}}. Sonra değişeceklerdi. Anlaşma buydu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "occupationRequire": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
+      "lengthClass": "paired",
+      "move": "a7_jw_cmp_06",
+      "natureRequire": [
+        "person"
+      ]
     }
   ]
 }

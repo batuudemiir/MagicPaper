@@ -241,6 +241,75 @@
       ],
       "lengthClass": "paired",
       "move": "more_tangled_than_it_looked"
+    },
+    {
+      "id": "a5_ex_d01",
+      "text": "{{child.name}} çevresinde bir tur attı. Yalnızca bir yanında küçük bir çizgi vardı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a5_ex_d01"
+    },
+    {
+      "id": "a5_ex_d02",
+      "text": "{{child.name}} karışıyla ölçtü. Tam iki karış ve bir parmak çıktı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a5_ex_d02"
+    },
+    {
+      "id": "a5_ex_d03",
+      "text": "{{child.name}} başını yere kadar eğdi. Aşağıdan bakınca çok daha büyük görünüyordu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "paired",
+      "discoveryTraits": [
+        "isVisible"
+      ],
+      "move": "a5_ex_d03"
+    },
+    {
+      "id": "a5_ex_d04",
+      "text": "{{child.name}} avucunu yaklaştırdı. Bir yanı ılıktı, öbür yanı biraz serindi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a5_ex_d04"
+    },
+    {
+      "id": "a5_ex_d05",
+      "text": "{{child.name}} önce kokladı, sonra kulağını yaklaştırdı. İçinden hiç ses gelmiyordu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a5_ex_d05"
+    },
+    {
+      "id": "a5_ex_d06",
+      "text": "{{child.name}} tek gözünü kapatıp baktı, sonra öbürünü. İkisinde de aynıydı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "paired",
+      "discoveryTraits": [
+        "isVisible"
+      ],
+      "move": "a5_ex_d06"
+    },
+    {
+      "id": "a5_ex_d07",
+      "text": "{{child.name}} parmağıyla havada kenarını çizdi. Bir köşesi öbürlerinden daha yuvarlaktı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a5_ex_d07"
     }
   ]
 }

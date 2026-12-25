@@ -106,6 +106,72 @@
       ],
       "lengthClass": "solo",
       "move": "a7_hz_08"
+    },
+    {
+      "id": "a7_hz_d01",
+      "text": "{{child.name}} ayakkabısının bağını çözdü, yeniden bağladı. Zaten sıkıydı. Öbürünü de çözüp bağladı. Bağlayacak ayakkabı kalmayınca başını kaldırıp ileriye baktı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "afterBeat": [
+        "companion_offers"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_hz_d01"
+    },
+    {
+      "id": "a7_hz_d02",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "\"Gideceğim,\" dedi {{child.name}}. Biraz bekledi. \"Birazdan gideceğim,\" diye düzeltti. {{companion.name}} yanına oturdu ve ayaklarını sallamaya başladı. Kimse saate bakmadı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "afterBeat": [
+        "companion_offers"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_hz_d02"
+    },
+    {
+      "id": "a7_hz_d03",
+      "text": "{{child.name}} cebinde bir düğme buldu ve parmaklarının arasında çevirdi. Bir yüzü pürüzlüydü, bir yüzü kaygan. On kez çevirdi. Onuncuda gözü düğmeden ileriye kaydı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "afterBeat": [
+        "companion_offers"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_hz_d03"
+    },
+    {
+      "id": "a7_hz_d04",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}}'in kalbi güm güm atıyordu. Elini göğsüne koyup saydı. {{companion.name}} kendi kalbini saymaya çalıştı ama hep şaşırdı. Buna ikisi birden güldü.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "afterBeat": [
+        "companion_offers"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_hz_d04"
     }
   ]
 }

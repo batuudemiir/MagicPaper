@@ -81,6 +81,51 @@
       "words": [
         "w78_yontem"
       ]
+    },
+    {
+      "id": "a9_cf_d01",
+      "text": "O akşam {{child.name}} defterinin son sayfasını açtı ve tek bir soru yazdı. Yarın nereden başlayacağını artık biliyordu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a9_cf_d01"
+    },
+    {
+      "id": "a9_cf_d02",
+      "text": "{{child.name}} ertesi gün okula başka bir yoldan gitti. Yol biraz uzadı ama iki yeni kapı, bir de topal bir kedi gördü.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a9_cf_d02"
+    },
+    {
+      "id": "a9_cf_d03",
+      "text": "{{child.name}} o günden kalan düğmeyi çantasının ön gözüne koydu. Bir işin ortasında takıldığında eli hep oraya gidiyordu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a9_cf_d03"
+    },
+    {
+      "id": "a9_cf_d04",
+      "text": "Ertesi hafta bir arkadaşı bir şeyini bulamayınca {{child.name}} sormadan yanına çömeldi. \"En son nerede gördün?\" dedi ve oradan başladılar.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a9_cf_d04"
+    },
+    {
+      "id": "a9_cf_d05",
+      "text": "O günden sonra {{child.name}} \"bilmiyorum\" derken sesini alçaltmadı. Arkasından çoğu zaman \"ama bakabiliriz\" diye ekliyordu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a9_cf_d05"
     }
   ]
 }

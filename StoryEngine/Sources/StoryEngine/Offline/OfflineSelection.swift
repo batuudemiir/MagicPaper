@@ -389,9 +389,16 @@ public struct OfflineContentBinder: Sendable {
         // is bound: a companion or a discovery that could not plausibly be here
         // is not a weaker choice, it is a different story. This is the axis that
         // used to be missing entirely — nothing stopped a dolphin in a forest.
+        //
+        // Tek istisna konuk (25 Aralık 2026): çocuk hem bu arkadaşı hem bu
+        // dünyayı istediyse arkadaş oraya gider (`CatalogCompanion.visits`).
+        // Yalnız arkadaşı seçtiyse masal onun kendi yerinde geçer.
+        let askedForThisPlace = intent.settingID == setting.id
+            || topic.map { !$0.requires.setting.isEmpty } ?? false
         let companion = try choose(
             catalog.companions.filter {
                 TraitMatch.sharesHabitat($0.habitat, setting: setting.habitat)
+                    || (askedForThisPlace && $0.id == intent.companionID && $0.isVisiting(setting))
             },
             requested: intent.companionID, seed: intent.seed, axis: "companion",
             weight: weigher(intent, recent: \.companionID, learned: intent.usage.multiplier(companion:)),
@@ -405,6 +412,11 @@ public struct OfflineContentBinder: Sendable {
             also: { companion in
                 if let reason = intent.safety?.rejection(of: companion) { return reason }
                 if let reason = topic?.rejection(companion: companion) { return reason }
+                // Konuk burayı bilmez: yerli bilgisi isteyen bir şekle giremez.
+                if companion.isVisiting(setting),
+                   !requires.companion.unmet(in: companion.traits.subtracting([.hasLocalKnowledge])).isEmpty {
+                    return "is visiting and has no local knowledge here"
+                }
                 // Ne olduğu üzerinden dışlama (28 Ekim 2026): macera masalının
                 // arkadaşı köyün fırıncısı değil. Gerekçe listeye giriyor,
                 // önceden süzülmüyor — bu tipin bütün alışkanlığı o.

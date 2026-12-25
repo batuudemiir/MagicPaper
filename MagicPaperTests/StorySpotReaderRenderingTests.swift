@@ -95,16 +95,18 @@ final class StorySpotReaderRenderingTests: XCTestCase {
     private func wholeBookFixtures() throws -> [(String, ReaderPage)] {
         let catalog = try ContentCatalogLoader().load().catalog
         let fixtures = [
-            ("opening", "blueprint_absence_looking_001", "whole-book-art-v1-002", 1),
+            ("opening", "blueprint_absence_looking_001", "whole-book-art-v1-086", 1),
             ("middle", "bp_threshold_together_003", "whole-book-art-v1-069", 5),
-            ("closing", "blueprint_threshold_crossing_001", "whole-book-art-v1-055", 7)
+            ("closing", "blueprint_threshold_crossing_001", "whole-book-art-v1-010", 7)
         ]
         var result: [(String, ReaderPage)] = []
         for (name, id, seed, index) in fixtures {
             let blueprint = try XCTUnwrap(catalog.blueprints.first { $0.id.rawValue == id })
             let composed = try OfflineStoryComposer().compose(blueprint: blueprint, catalog: catalog,
-                intent: OfflineStoryIntent(childName: "Deniz", seed: seed, mode: .adventure,
-                    ageBand: AgeBand(lowerBound: 5, upperBound: 6)))
+                intent: OfflineStoryIntent(childName: "Deniz",
+                    companionID: name == "closing" ? ContentID("companion_fox_pilot_001") : nil,
+                    seed: seed, mode: .adventure, ageBand: AgeBand(lowerBound: 5, upperBound: 6),
+                    recent: name == "closing" ? ReadWorldLines.recent(in: catalog) : []))
             let story = OfflineStoryMapper.appStory(from: composed, childName: "Deniz", childProfileID: UUID(),
                 storyIdeaID: nil, catalogVersion: catalog.version, ageBand: blueprint.ageRange)
             let pages = ReaderStory(from: story).leaves.compactMap(\.page)

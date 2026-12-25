@@ -35,6 +35,359 @@
       "requiredSlots": [],
       "move": "h1_ob3h_04",
       "lengthClass": "paired"
+    },
+    {
+      "id": "a3_ob_d01",
+      "text": "Parmak uçlarında yükseldiler. Ama boyları yetmedi.",
+      "requiredSlots": [],
+      "lengthClass": "paired",
+      "move": "a3_ob_d01"
+    },
+    {
+      "id": "a3_ob_d02",
+      "text": "Ama iş sandıklarından büyüktü. İkisi birden durup baktı.",
+      "requiredSlots": [],
+      "lengthClass": "paired",
+      "move": "a3_ob_d02"
+    },
+    {
+      "id": "a3_ob_d03",
+      "natureRequire": [
+        "animal",
+        "fantastic"
+      ],
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "\"Bu biraz zormuş,\" dedi {{companion.name}}.",
+      "requiredSlots": [
+        "companion.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_ob_d03"
+    },
+    {
+      "id": "a3_ob_d04",
+      "text": "Ama bunu daha önce hiç yapmamışlardı.",
+      "requiredSlots": [],
+      "lengthClass": "paired",
+      "move": "a3_ob_d04"
+    },
+    {
+      "id": "a3_ob_d05",
+      "text": "Ama iki el yetmiyordu. Daha çok el gerekiyordu.",
+      "requiredSlots": [],
+      "lengthClass": "paired",
+      "move": "a3_ob_d05"
+    },
+    {
+      "id": "a3_ob_d06",
+      "text": "Ama nasıl yapacaklardı? İkisi bir süre birbirine baktı.",
+      "requiredSlots": [],
+      "lengthClass": "paired",
+      "move": "a3_ob_d06"
+    },
+    {
+      "id": "a3_ob_d07",
+      "text": "Ama bir şey eksikti. Ne olduğunu bulamadılar.",
+      "requiredSlots": [],
+      "lengthClass": "paired",
+      "move": "a3_ob_d07"
+    },
+    {
+      "id": "a3_ob_d08",
+      "text": "Birkaç adım sonra durdular. Şimdi ne tarafa?",
+      "requiredSlots": [],
+      "lengthClass": "paired",
+      "move": "a3_ob_d08"
+    },
+    {
+      "id": "a3_sk_obp_01",
+      "text": "Ama gökyüzü çok büyüktü. Nereden başlayacaklardı?",
+      "requiredSlots": [],
+      "settingTags": [
+        "space",
+        "sky"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_sk_obp_01"
+    },
+    {
+      "id": "a3_sk_obp_02",
+      "text": "Ama ışık azdı. İyi görmek için yaklaşmak gerekti.",
+      "requiredSlots": [],
+      "settingTags": [
+        "space",
+        "sky"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_sk_obp_02"
+    },
+    {
+      "id": "a3_sk_obp_03",
+      "text": "Ama yukarısı çok yüksekti. Kolları oraya yetmezdi.",
+      "requiredSlots": [],
+      "settingTags": [
+        "space",
+        "sky"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_sk_obp_03"
+    },
+    {
+      "id": "a3_se_obp_01",
+      "text": "Ama su kıpır kıpırdı. İyi göremiyorlardı.",
+      "requiredSlots": [],
+      "settingTags": [
+        "sea",
+        "beach",
+        "island"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_se_obp_01"
+    },
+    {
+      "id": "a3_se_obp_02",
+      "text": "Ama bir dalga geldi, ayak izlerini sildi.",
+      "requiredSlots": [],
+      "settingTags": [
+        "sea",
+        "beach",
+        "island"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_se_obp_02"
+    },
+    {
+      "id": "a3_se_obp_03",
+      "text": "Ama deniz çok genişti. Hangi yana gideceklerdi?",
+      "requiredSlots": [],
+      "settingTags": [
+        "sea",
+        "beach",
+        "island"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_se_obp_03"
+    },
+    {
+      "id": "a3_sp_obp_01",
+      "occupationExclude": ["baker", "postman", "teacher"],
+      "text": "Ama bir türlü başlayamadılar. Bir şey eksikti.",
+      "requiredSlots": [],
+      "settingTags": [
+        "sports"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_sp_obp_01"
+    },
+    {
+      "id": "a3_sp_obp_02",
+      "occupationExclude": ["baker", "postman", "teacher"],
+      "text": "Ama bu, zıplamaya benzemiyordu. Daha zordu.",
+      "requiredSlots": [],
+      "settingTags": [
+        "sports"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_sp_obp_02"
+    },
+    {
+      "id": "a3_sp_obp_03",
+      "occupationExclude": [
+        "baker",
+        "postman",
+        "teacher"
+      ],
+      "text": "Ama bir türlü olmuyordu. Oyun öylece bekliyordu.",
+      "requiredSlots": [],
+      "settingTags": [
+        "sports"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_sp_obp_03"
+    },
+    {
+      "id": "a3_wi_obp_01",
+      "occupationExclude": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
+      "text": "Ama her yer ot doluydu. Nereye bakacaklardı?",
+      "requiredSlots": [],
+      "settingTags": [
+        "forest",
+        "garden",
+        "mountain",
+        "meadow",
+        "nature",
+        "river",
+        "hamlet"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_wi_obp_01"
+    },
+    {
+      "id": "a3_wi_obp_02",
+      "occupationExclude": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
+      "text": "Ama toprak çamurluydu. Ayakları şlap şlap battı.",
+      "requiredSlots": [],
+      "settingTags": [
+        "forest",
+        "garden",
+        "mountain",
+        "meadow",
+        "nature",
+        "river",
+        "hamlet"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_wi_obp_02"
+    },
+    {
+      "id": "a3_wi_obp_03",
+      "occupationExclude": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
+      "text": "Ama rüzgâr çıktı. Her şey sallanmaya başladı.",
+      "requiredSlots": [],
+      "settingTags": [
+        "forest",
+        "garden",
+        "mountain",
+        "meadow",
+        "nature",
+        "river",
+        "bridge",
+        "hamlet"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_wi_obp_03"
+    },
+    {
+      "id": "a3_ct_obp_01",
+      "text": "Ama sokaklar birbirine benziyordu. Hangisinden gideceklerdi?",
+      "requiredSlots": [],
+      "settingTags": [
+        "city"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_ct_obp_01"
+    },
+    {
+      "id": "a3_ct_obp_02",
+      "text": "Ama şehir çok sesliydi. Birbirlerini zor duydular.",
+      "requiredSlots": [],
+      "settingTags": [
+        "city"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_ct_obp_02"
+    },
+    {
+      "id": "a3_ct_obp_03",
+      "text": "Ama önlerinde bir kalabalık vardı. Hiçbir şey görünmüyordu.",
+      "requiredSlots": [],
+      "settingTags": [
+        "city"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_ct_obp_03"
+    },
+    {
+      "id": "a3_cn_obp_01",
+      "text": "Ama tabeladaki yazı başka dildeydi. Hiç okuyamadılar.",
+      "requiredSlots": [],
+      "settingTags": [
+        "country"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_cn_obp_01"
+    },
+    {
+      "id": "a3_cn_obp_02",
+      "text": "Ama burada her şey yeniydi. Nereye bakacaklardı?",
+      "requiredSlots": [],
+      "settingTags": [
+        "country"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_cn_obp_02"
+    },
+    {
+      "id": "a3_cn_obp_03",
+      "text": "Ama yol ikiye ayrıldı. İkisi de bilinmedikti.",
+      "requiredSlots": [],
+      "settingTags": [
+        "country"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_cn_obp_03"
+    },
+    {
+      "id": "a3_hs_obp_01",
+      "text": "Ama taşlar konuşmuyordu. Kime soracaklardı?",
+      "requiredSlots": [],
+      "settingTags": [
+        "history"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_hs_obp_01"
+    },
+    {
+      "id": "a3_hs_obp_02",
+      "text": "Ama her taş birbirine benziyordu. Hangisiydi acaba?",
+      "requiredSlots": [],
+      "settingTags": [
+        "history"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_hs_obp_02"
+    },
+    {
+      "id": "a3_hs_obp_03",
+      "text": "Ama yazılar çok eskiydi. Harfler silinmişti.",
+      "requiredSlots": [],
+      "settingTags": [
+        "history"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_hs_obp_03"
+    },
+    {
+      "id": "a3_re_obp_01",
+      "text": "Ama balıklar önlerinden geçti. Hiçbir şey göremediler.",
+      "requiredSlots": [],
+      "settingTags": [
+        "underwater"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_re_obp_01"
+    },
+    {
+      "id": "a3_re_obp_02",
+      "text": "Ama su onları hafifçe geri itti.",
+      "requiredSlots": [],
+      "settingTags": [
+        "underwater"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_re_obp_02"
     }
   ]
 }

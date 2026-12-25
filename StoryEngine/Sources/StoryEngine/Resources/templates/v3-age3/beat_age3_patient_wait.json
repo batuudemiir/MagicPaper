@@ -11,6 +11,10 @@
   "variants": [
     {
       "id": "pw3_01",
+      "natureRequire": [
+        "animal",
+        "fantastic"
+      ],
       "text": "Sonra beklediler. Uzun uzun beklediler.",
       "requiredSlots": [],
       "move": "waited_long",
@@ -18,6 +22,10 @@
     },
     {
       "id": "pw3_02",
+      "natureRequire": [
+        "animal",
+        "fantastic"
+      ],
       "text": "{{child.name}} hiç kalkmadı. Öylece bekledi.",
       "requiredSlots": [
         "child.name"
@@ -27,6 +35,10 @@
     },
     {
       "id": "pw3_03",
+      "natureRequire": [
+        "animal",
+        "fantastic"
+      ],
       "text": "Güneş yavaşça döndü. Beklemek zordu.",
       "words": [
         "w34_yavasca"
@@ -37,6 +49,10 @@
     },
     {
       "id": "pw3_04",
+      "natureRequire": [
+        "animal",
+        "fantastic"
+      ],
       "text": "{{child.name}} saydı. Sonra yine saydı.",
       "requiredSlots": [
         "child.name"
@@ -46,6 +62,10 @@
     },
     {
       "id": "pw3_05",
+      "natureRequire": [
+        "animal",
+        "fantastic"
+      ],
       "text": "{{child.name}} gözünü hiç ayırmadı. Hep oraya baktı.",
       "move": "eyes_never_left",
       "lengthClass": "paired",
@@ -55,6 +75,10 @@
     },
     {
       "id": "pw3_06",
+      "natureRequire": [
+        "animal",
+        "fantastic"
+      ],
       "text": "{{child.name}} esnedi, sonra gülümsedi. Az kalmıştı.",
       "move": "yawned_and_smiled",
       "lengthClass": "paired",
@@ -64,6 +88,10 @@
     },
     {
       "id": "pw3_07",
+      "natureRequire": [
+        "animal",
+        "fantastic"
+      ],
       "text": "{{child.name}} çenesini avucuna dayadı. Hiç sıkılmadı.",
       "move": "chin_in_palm",
       "lengthClass": "paired",
@@ -73,6 +101,10 @@
     },
     {
       "id": "pw3_08",
+      "natureRequire": [
+        "animal",
+        "fantastic"
+      ],
       "text": "Etraf çok sessizdi. {{child.name}} hâlâ oradaydı.",
       "move": "quiet_still_there",
       "lengthClass": "paired",
@@ -82,6 +114,10 @@
     },
     {
       "id": "s34_pw_01",
+      "natureRequire": [
+        "animal",
+        "fantastic"
+      ],
       "text": "İkisi çimenlere oturup beklediler. Bulutlar yavaşça geçti. Sonra saçları kıpırdadı: rüzgâr geliyordu!",
       "requiredSlots": [],
       "move": "spor_s34_pw_01",
@@ -89,6 +125,10 @@
     },
     {
       "id": "s34_pw_02",
+      "natureRequire": [
+        "animal",
+        "fantastic"
+      ],
       "text": "{{child.name}} sabırla bekledi. Bir yaprak kıpırdadı, sonra bir yaprak daha. İşte geliyordu!",
       "requiredSlots": [
         "child.name"
@@ -98,6 +138,10 @@
     },
     {
       "id": "s34_pw_03",
+      "natureRequire": [
+        "animal",
+        "fantastic"
+      ],
       "visual": [{"subject": "companion", "presence": "present", "states": []}],
       "visualReview": "auto",
       "text": "Beklemek biraz zordu. {{companion.name}} çimenleri kokladı, {{child.name}} gökyüzüne baktı. Sonra hafif bir esinti geldi.",
@@ -110,6 +154,10 @@
     },
     {
       "id": "s34_pw_tp_01",
+      "natureRequire": [
+        "animal",
+        "fantastic"
+      ],
       "visual": [{"subject": "companion", "presence": "present", "states": []}],
       "visualReview": "auto",
       "text": "{{child.name}} ile {{companion.name}} çimenlere oturdu. Beklediler, beklediler. Sonra otlar usulca eğildi: rüzgâr gelmişti!",
@@ -119,6 +167,688 @@
       ],
       "move": "tp_s34_pw_tp_01",
       "lengthClass": "solo"
+    },
+    {
+      "id": "a3_pw_d01",
+      "natureRequire": [
+        "animal",
+        "fantastic"
+      ],
+      "text": "{{child.name}} yerdeki çizgileri parmağıyla izledi. Oradan kalkmadı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_pw_d01"
+    },
+    {
+      "id": "a3_pw_d02",
+      "natureRequire": [
+        "animal",
+        "fantastic"
+      ],
+      "text": "{{child.name}} bağdaş kurdu. Ellerini dizlerine koydu, bekledi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_pw_d02"
+    },
+    {
+      "id": "a3_pw_d03",
+      "natureRequire": [
+        "animal",
+        "fantastic"
+      ],
+      "text": "{{child.name}} alçak sesle bir şarkı söyledi, sonra bir daha.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_pw_d03"
+    },
+    {
+      "id": "a3_pw_d04",
+      "natureRequire": [
+        "animal",
+        "fantastic"
+      ],
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{companion.name}} uyudu, {{child.name}} başında oturdu. Hiç ses etmedi.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_pw_d04"
+    },
+    {
+      "id": "a3_pws_d01",
+      "natureRequire": [
+        "animal",
+        "fantastic"
+      ],
+      "text": "{{child.name}} sırtüstü uzandı, gökyüzüne baktı. Bir bulut vardı. Sonra bulut yürümeye başladı!",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_pws_d01"
+    },
+    {
+      "id": "a3_pws_d02",
+      "natureRequire": [
+        "animal",
+        "fantastic"
+      ],
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "\"Gelir mi?\" diye sordu {{child.name}}. \"Gelir,\" dedi {{companion.name}}. Beklediler. Sonra yanakları serinledi.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_pws_d02"
+    },
+    {
+      "id": "a3_pws_d03",
+      "natureRequire": [
+        "animal",
+        "fantastic"
+      ],
+      "text": "{{child.name}} on parmağını tek tek saydı. Onuncuda bir şey kulağını gıdıkladı. Rüzgârdı bu!",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_pws_d03"
+    },
+    {
+      "id": "a3_pws_d04",
+      "natureRequire": [
+        "animal",
+        "fantastic"
+      ],
+      "text": "İkisi sırt sırta oturdu. Hiç konuşmadılar. Önce uzaktan bir hışırtı geldi, sonra yakından.",
+      "requiredSlots": [],
+      "lengthClass": "solo",
+      "move": "a3_pws_d04"
+    },
+    {
+      "id": "a3_pws_d05",
+      "natureRequire": [
+        "animal",
+        "fantastic"
+      ],
+      "text": "{{child.name}} eline bir ot aldı, önünde tuttu. Ot uzun süre kıpırdamadı. Sonra eğildi!",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_pws_d05"
+    },
+    {
+      "id": "a3_pws_d06",
+      "natureRequire": [
+        "animal",
+        "fantastic"
+      ],
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{companion.name}} esnedi, {{child.name}} esnedi. Tam o anda saçları havalandı. Rüzgâr onları bulmuştu!",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_pws_d06"
+    },
+    {
+      "id": "a3_pws_d07",
+      "natureRequire": [
+        "animal",
+        "fantastic"
+      ],
+      "text": "Beklerken bir oyun uydurdular. Gözlerini kapatıp dinlediler. \"Duydun mu?\" dedi {{child.name}}. Rüzgâr geliyordu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_pws_d07"
+    },
+    {
+      "id": "a3_pws_d08",
+      "natureRequire": [
+        "animal",
+        "fantastic"
+      ],
+      "text": "{{child.name}} gömleğinin koluna baktı. Kol önce düz durdu. Sonra içine rüzgâr doldu ve şişti.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_pws_d08"
+    },
+    {
+      "id": "a3_wb_d01",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{companion.name}} hamurun üstünü örttü. \"Hamur şimdi uyuyor,\" dedi. {{child.name}} fısıldayarak konuştu. Sonra örtü yavaşça yükseldi!",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "natureRequire": [
+        "person"
+      ],
+      "occupationRequire": [
+        "baker"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_wb_d01"
+    },
+    {
+      "id": "a3_wb_d02",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "Fırının önüne oturdular. \"Oldu mu?\" dedi {{child.name}}. \"Daha değil,\" dedi {{companion.name}}. Sonra çok güzel bir koku geldi.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "natureRequire": [
+        "person"
+      ],
+      "occupationRequire": [
+        "baker"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_wb_d02"
+    },
+    {
+      "id": "a3_wb_d03",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{companion.name}} küçük bir kum saati çevirdi. {{child.name}} kumlara baktı. İnce ince aktılar. Son tane de düştü.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "natureRequire": [
+        "person"
+      ],
+      "occupationRequire": [
+        "baker"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_wb_d03"
+    },
+    {
+      "id": "a3_wb_d04",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} unun üstüne parmağıyla bir güneş çizdi. {{companion.name}} bir ay çizdi. Beklerken masa resimle doldu.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "natureRequire": [
+        "person"
+      ],
+      "occupationRequire": [
+        "baker"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_wb_d04"
+    },
+    {
+      "id": "a3_wt_d01",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{companion.name}} ile {{child.name}} basamağa oturdu. {{companion.name}} çantasını kucağına aldı. Mektupları saydılar. Son mektupta bir ses geldi.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "natureRequire": [
+        "person"
+      ],
+      "occupationRequire": [
+        "postman"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_wt_d01"
+    },
+    {
+      "id": "a3_wt_d02",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "\"Ben kapıda hep beklerim,\" dedi {{companion.name}}. \"Bir çalarım, sonra beklerim.\" {{child.name}} içinden saydı. Ona gelince baktı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "natureRequire": [
+        "person"
+      ],
+      "occupationRequire": [
+        "postman"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_wt_d02"
+    },
+    {
+      "id": "a3_wt_d03",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{companion.name}} ayaklarını uzattı. Çok yürümüştü. {{child.name}} kendininkileri uzattı. Yan yana dört ayakkabı oldu. Öylece beklediler.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "natureRequire": [
+        "person"
+      ],
+      "occupationRequire": [
+        "postman"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_wt_d03"
+    },
+    {
+      "id": "a3_wt_d04",
+      "text": "Pullara baktılar. Birinde kuş vardı, birinde gemi. {{child.name}} hepsine baktı. Son pula gelince vakit dolmuştu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "natureRequire": [
+        "person"
+      ],
+      "occupationRequire": [
+        "postman"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_wt_d04"
+    },
+    {
+      "id": "a3_wo_d01",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "\"Sessizlik oyunu oynayalım,\" dedi {{companion.name}}. İkisi sustu. {{child.name}} kalbini duydu. Sonra ince bir ses daha duydu.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "natureRequire": [
+        "person"
+      ],
+      "occupationRequire": [
+        "teacher"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_wo_d01"
+    },
+    {
+      "id": "a3_wo_d02",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{companion.name}} tahtaya her bakışta bir nokta koydu. Bir nokta, iki nokta. Beşinci noktada {{child.name}} yerinden kalktı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "natureRequire": [
+        "person"
+      ],
+      "occupationRequire": [
+        "teacher"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_wo_d02"
+    },
+    {
+      "id": "a3_wo_d03",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{companion.name}} bir masal anlattı. {{child.name}} dinledi. Masal kısaydı, bir tane daha anlattı. İkinci masal bitince vakit gelmişti.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "natureRequire": [
+        "person"
+      ],
+      "occupationRequire": [
+        "teacher"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_wo_d03"
+    },
+    {
+      "id": "a3_wo_d04",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} bir kâğıda resim çizdi. {{companion.name}} yanına çiçek yaptı. Kâğıt dolunca ikisi birden başını kaldırdı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "natureRequire": [
+        "person"
+      ],
+      "occupationRequire": [
+        "teacher"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_wo_d04"
+    },
+    {
+      "id": "a3_wc_d01",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "\"Şimdi dinlenme,\" dedi {{companion.name}}. Çimenlere oturdular. {{child.name}} dizlerini tuttu. Nefesi yavaşladı. Sonra bir şey oldu.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "natureRequire": [
+        "person"
+      ],
+      "occupationRequire": [
+        "coach"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_wc_d01"
+    },
+    {
+      "id": "a3_wc_d02",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{companion.name}} tek ayak üstünde durdu. {{child.name}} yanında durdu. Sallandılar, güldüler. Sonra ayaklarını değiştirip yine durdular.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "natureRequire": [
+        "person"
+      ],
+      "occupationRequire": [
+        "coach"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_wc_d02"
+    },
+    {
+      "id": "a3_wc_d03",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{companion.name}} yavaşça kollarını açtı. {{child.name}} kollarını açtı. Kollar indi, kollar kalktı. Beş kez yapınca vakit doldu.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "natureRequire": [
+        "person"
+      ],
+      "occupationRequire": [
+        "coach"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_wc_d03"
+    },
+    {
+      "id": "a3_wc_d04",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} su içti. {{companion.name}} su içti. \"Biraz daha bekle,\" dedi {{companion.name}}. {{child.name}} bardağın dibine kadar bekledi.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "natureRequire": [
+        "person"
+      ],
+      "occupationRequire": [
+        "coach"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_wc_d04"
+    },
+    {
+      "id": "a3_kq_d01",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{companion.name}} iki sandalye getirdi. Yan yana oturdular. {{child.name}} ayaklarını salladı. Bir sağa, bir sola.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "natureRequire": [
+        "person"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_kq_d01"
+    },
+    {
+      "id": "a3_kq_d02",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "\"Oldu mu?\" dedi {{child.name}}. \"Daha değil,\" dedi {{companion.name}}. Biraz sonra {{child.name}} yine sordu. \"Az kaldı.\"",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "natureRequire": [
+        "person"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_kq_d02"
+    },
+    {
+      "id": "a3_kq_d03",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{companion.name}} bir şarkı mırıldandı. {{child.name}} şarkıyı bilmiyordu. Bitene kadar öğrendi. Sonra birlikte söylediler.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "natureRequire": [
+        "person"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_kq_d03"
+    },
+    {
+      "id": "a3_kq_d04",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} ona kadar saydı. Sonra bir daha saydı. {{companion.name}} içinden sayıyordu, dudakları kıpırdıyordu.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "natureRequire": [
+        "person"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_kq_d04"
+    },
+    {
+      "id": "a3_kq_d05",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{companion.name}} işini yaptı. {{child.name}} yanında bekledi. Arada bir göz göze geldiler ve güldüler.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "natureRequire": [
+        "person"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_kq_d05"
+    },
+    {
+      "id": "a3_kq_d06",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "\"Beklerken ne yaparsın?\" diye sordu {{child.name}}. \"Elimi dinlendiririm,\" dedi {{companion.name}}. {{child.name}} elini dizine koydu.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "natureRequire": [
+        "person"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_kq_d06"
     }
   ]
 }

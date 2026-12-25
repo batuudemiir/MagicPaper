@@ -41,6 +41,87 @@
       "requiredSlots": [],
       "move": "h1_rc3h_04",
       "lengthClass": "paired"
+    },
+    {
+      "id": "a3_rc_d01",
+      "text": "\"Dur,\" dedi {{child.name}}. \"Az önce oradan geçtik.\" Döndüler.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_rc_d01"
+    },
+    {
+      "id": "a3_rc_d02",
+      "text": "Geldiği yeri parmağıyla gösterdi. Oraya döndüler.",
+      "requiredSlots": [],
+      "lengthClass": "paired",
+      "move": "a3_rc_d02"
+    },
+    {
+      "id": "a3_rc_d03",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{companion.name}} önden gitti, {{child.name}} arkasından. Başa döndüler.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_rc_d03"
+    },
+    {
+      "id": "a3_rc_d04",
+      "text": "\"İlk nerede durmuştuk?\" diye sordu {{child.name}}. Oraya gittiler.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_rc_d04"
+    },
+    {
+      "id": "a3_rc_d05",
+      "text": "Topuğunun üstünde döndü. Başladığı yere gitti.",
+      "requiredSlots": [],
+      "lengthClass": "paired",
+      "move": "a3_rc_d05"
+    },
+    {
+      "id": "a3_rc_d06",
+      "text": "Bu kez tersten gittiler. Önce son baktıkları yere.",
+      "requiredSlots": [],
+      "lengthClass": "paired",
+      "move": "a3_rc_d06"
+    },
+    {
+      "id": "a3_rc_d07",
+      "text": "Adımlarını sayarak geri geldi. Bir, iki, üç.",
+      "requiredSlots": [],
+      "lengthClass": "paired",
+      "move": "a3_rc_d07"
+    },
+    {
+      "id": "a3_rc_d08",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "\"Belki yanından geçtik,\" dedi {{companion.name}}. Geri döndüler.",
+      "requiredSlots": [
+        "companion.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_rc_d08"
     }
   ]
 }

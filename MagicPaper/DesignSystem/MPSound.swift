@@ -193,7 +193,8 @@ enum MPSound {
                           speaking: MPSpeech.shared.isSpeaking)
     }
 
-    private static func prepareSession() {
+    /// Yalnız ses oturumu; intro filmi sesleri açmadan önce bunu kurar.
+    static func prepareSession() {
         guard !sessionReady else { return }
         sessionReady = true
         audioQueue.async {

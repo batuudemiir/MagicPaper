@@ -65,6 +65,99 @@
       ],
       "lengthClass": "paired",
       "move": "a3_ss_05"
+    },
+    {
+      "id": "a3_ss_d01",
+      "text": "{{child.name}} önce bir ayağını koydu. Sonra ötekini.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "afterBeat": [
+        "hesitate"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_ss_d01"
+    },
+    {
+      "id": "a3_ss_d02",
+      "text": "\"Bir tane,\" dedi {{child.name}} ve bir adım attı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "afterBeat": [
+        "hesitate"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_ss_d02"
+    },
+    {
+      "id": "a3_ss_d03",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} bir adım attı. Dönüp {{companion.name}}'e el salladı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "afterBeat": [
+        "hesitate"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_ss_d03"
+    },
+    {
+      "id": "a3_ss_d04",
+      "text": "{{child.name}} kollarını açıp dengesini buldu. Bir adım attı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "afterBeat": [
+        "hesitate"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_ss_d04"
+    },
+    {
+      "id": "a3_ss_d05",
+      "text": "{{child.name}} ayağının ucunu uzattı. Yer tam oradaydı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "afterBeat": [
+        "hesitate"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_ss_d05"
+    },
+    {
+      "id": "a3_ss_d06",
+      "text": "Tıp! {{child.name}}'in ilk adımı ses çıkardı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "afterBeat": [
+        "hesitate"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_ss_d06"
+    },
+    {
+      "id": "a3_ss_d07",
+      "text": "\"Bak, oldu!\" dedi {{child.name}}. Bir adım ilerideydi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "afterBeat": [
+        "hesitate"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_ss_d07"
     }
   ]
 }

@@ -526,6 +526,965 @@
       "settingTags": [
         "history"
       ]
+    },
+    {
+      "id": "a3_na_d01",
+      "visual": [
+        {
+          "subject": "discovery",
+          "presence": "present",
+          "states": [
+            "found"
+          ]
+        }
+      ],
+      "visualReview": "reviewed",
+      "text": "{{child.name}} az kalsın basıyordu. Ayağının ucunda {{discovery.name}} vardı.",
+      "requiredSlots": [
+        "child.name",
+        "discovery.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_na_d01"
+    },
+    {
+      "id": "a3_na_d02",
+      "visual": [
+        {
+          "subject": "discovery",
+          "presence": "present",
+          "states": [
+            "found"
+          ]
+        }
+      ],
+      "visualReview": "reviewed",
+      "text": "Dün burada yoktu. Bugün yerde {{discovery.name}} vardı.",
+      "requiredSlots": [
+        "discovery.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_na_d02"
+    },
+    {
+      "id": "a3_na_d03",
+      "visual": [
+        {
+          "subject": "discovery",
+          "presence": "present",
+          "states": [
+            "found"
+          ]
+        }
+      ],
+      "visualReview": "reviewed",
+      "text": "{{child.name}} koşarken durdu. Tam önünde {{discovery.name}} duruyordu.",
+      "requiredSlots": [
+        "child.name",
+        "discovery.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_na_d03"
+    },
+    {
+      "id": "a3_na_d04",
+      "visual": [
+        {
+          "subject": "discovery",
+          "presence": "present",
+          "states": [
+            "found"
+          ]
+        }
+      ],
+      "visualReview": "reviewed",
+      "text": "\"Bu ne?\" dedi {{child.name}}. Yerde {{discovery.name}} vardı.",
+      "requiredSlots": [
+        "child.name",
+        "discovery.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_na_d04"
+    },
+    {
+      "id": "a3_na_d05",
+      "visual": [
+        {
+          "subject": "discovery",
+          "presence": "present",
+          "states": [
+            "found"
+          ]
+        }
+      ],
+      "visualReview": "reviewed",
+      "text": "{{child.name}} dışarı çıkar çıkmaz bir şey gördü. Yerde {{discovery.name}} duruyordu.",
+      "requiredSlots": [
+        "child.name",
+        "discovery.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_na_d05"
+    },
+    {
+      "id": "a3_na_d06",
+      "visual": [
+        {
+          "subject": "discovery",
+          "presence": "present",
+          "states": [
+            "found"
+          ]
+        }
+      ],
+      "visualReview": "reviewed",
+      "text": "{{child.name}} etrafa bakındı. Biraz ileride {{discovery.name}} vardı.",
+      "requiredSlots": [
+        "child.name",
+        "discovery.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_na_d06"
+    },
+    {
+      "id": "a3_na_d07",
+      "visual": [
+        {
+          "subject": "discovery",
+          "presence": "present",
+          "states": [
+            "found"
+          ]
+        }
+      ],
+      "visualReview": "reviewed",
+      "text": "{{child.name}} oynamaya çıktı. {{discovery.name}} dikkatini çekti.",
+      "requiredSlots": [
+        "child.name",
+        "discovery.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_na_d07"
+    },
+    {
+      "id": "a3_na_d08",
+      "visual": [
+        {
+          "subject": "discovery",
+          "presence": "present",
+          "states": [
+            "found"
+          ]
+        }
+      ],
+      "visualReview": "reviewed",
+      "text": "Bir, iki, üç. {{child.name}} zıplayarak geldi. {{discovery.name}} dikkatini çekti.",
+      "requiredSlots": [
+        "child.name",
+        "discovery.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_na_d08"
+    },
+    {
+      "id": "a3_sk_nas_01",
+      "visual": [
+        {
+          "subject": "discovery",
+          "presence": "present",
+          "states": [
+            "found"
+          ]
+        }
+      ],
+      "visualReview": "reviewed",
+      "text": "Gökyüzü bugün çok yakındı. {{child.name}} elini uzattı ama yetişemedi. Sonra {{discovery.name}} gözüne çarptı.",
+      "requiredSlots": [
+        "child.name",
+        "discovery.name"
+      ],
+      "settingTags": [
+        "space",
+        "sky"
+      ],
+      "discoveryTraits": [
+        "isVisible"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_sk_nas_01"
+    },
+    {
+      "id": "a3_sk_nas_02",
+      "visual": [
+        {
+          "subject": "discovery",
+          "presence": "present",
+          "states": [
+            "found"
+          ]
+        }
+      ],
+      "visualReview": "reviewed",
+      "text": "{{child.name}} yukarı baktı ve saymaya başladı. Bir ışık, iki ışık, üç ışık. O sırada {{discovery.name}} dikkatini çekti.",
+      "requiredSlots": [
+        "child.name",
+        "discovery.name"
+      ],
+      "settingTags": [
+        "space",
+        "sky"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_sk_nas_02"
+    },
+    {
+      "id": "a3_sk_nas_03",
+      "visual": [
+        {
+          "subject": "discovery",
+          "presence": "present",
+          "states": [
+            "found"
+          ]
+        }
+      ],
+      "visualReview": "reviewed",
+      "text": "Burada her şey hafifçe parlıyordu. {{child.name}} parmak ucunda yürüdü. Derken {{discovery.name}} dikkatini çekti.",
+      "requiredSlots": [
+        "child.name",
+        "discovery.name"
+      ],
+      "settingTags": [
+        "space",
+        "sky"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_sk_nas_03"
+    },
+    {
+      "id": "a3_sk_nap_01",
+      "visual": [
+        {
+          "subject": "discovery",
+          "presence": "present",
+          "states": [
+            "found"
+          ]
+        }
+      ],
+      "visualReview": "reviewed",
+      "text": "{{child.name}} kocaman gökyüzüne uzun uzun baktı. Yanında {{discovery.name}} vardı.",
+      "requiredSlots": [
+        "child.name",
+        "discovery.name"
+      ],
+      "settingTags": [
+        "space",
+        "sky"
+      ],
+      "discoveryTraits": [
+        "isVisible"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_sk_nap_01"
+    },
+    {
+      "id": "a3_sk_nap_02",
+      "visual": [
+        {
+          "subject": "discovery",
+          "presence": "present",
+          "states": [
+            "found"
+          ]
+        }
+      ],
+      "visualReview": "reviewed",
+      "text": "{{child.name}} yıldızlara bakıyordu. Derken {{discovery.name}} gözüne çarptı.",
+      "requiredSlots": [
+        "child.name",
+        "discovery.name"
+      ],
+      "settingTags": [
+        "space",
+        "sky"
+      ],
+      "discoveryTraits": [
+        "isVisible"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_sk_nap_02"
+    },
+    {
+      "id": "a3_sk_nap_03",
+      "visual": [
+        {
+          "subject": "discovery",
+          "presence": "present",
+          "states": [
+            "found"
+          ]
+        }
+      ],
+      "visualReview": "reviewed",
+      "text": "{{child.name}} fısıltıyla \"Merhaba,\" dedi. Karşısında {{discovery.name}} duruyordu.",
+      "requiredSlots": [
+        "child.name",
+        "discovery.name"
+      ],
+      "settingTags": [
+        "space",
+        "sky"
+      ],
+      "discoveryTraits": [
+        "isVisible"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_sk_nap_03"
+    },
+    {
+      "id": "a3_se_nas_01",
+      "visual": [
+        {
+          "subject": "discovery",
+          "presence": "present",
+          "states": [
+            "found"
+          ]
+        }
+      ],
+      "visualReview": "reviewed",
+      "text": "Su bugün pırıl pırıldı. {{child.name}} ayağını suya değdirdi, güldü. Sonra {{discovery.name}} gözüne çarptı.",
+      "requiredSlots": [
+        "child.name",
+        "discovery.name"
+      ],
+      "settingTags": [
+        "sea",
+        "beach",
+        "island"
+      ],
+      "discoveryTraits": [
+        "isVisible"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_se_nas_01"
+    },
+    {
+      "id": "a3_se_nas_02",
+      "visual": [
+        {
+          "subject": "discovery",
+          "presence": "present",
+          "states": [
+            "found"
+          ]
+        }
+      ],
+      "visualReview": "reviewed",
+      "text": "Küçük bir dalga geldi, sonra gitti. {{child.name}} bir daha bekledi. O sırada {{discovery.name}} dikkatini çekti.",
+      "requiredSlots": [
+        "child.name",
+        "discovery.name"
+      ],
+      "settingTags": [
+        "sea",
+        "beach",
+        "island"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_se_nas_02"
+    },
+    {
+      "id": "a3_se_nas_03",
+      "visual": [
+        {
+          "subject": "discovery",
+          "presence": "present",
+          "states": [
+            "found"
+          ]
+        }
+      ],
+      "visualReview": "reviewed",
+      "text": "Denizde her şey maviydi. {{child.name}} mavileri saydı. Derken {{discovery.name}} dikkatini çekti.",
+      "requiredSlots": [
+        "child.name",
+        "discovery.name"
+      ],
+      "settingTags": [
+        "sea",
+        "beach",
+        "island"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_se_nas_03"
+    },
+    {
+      "id": "a3_se_nap_01",
+      "visual": [
+        {
+          "subject": "discovery",
+          "presence": "present",
+          "states": [
+            "found"
+          ]
+        }
+      ],
+      "visualReview": "reviewed",
+      "text": "Şıp şıp! {{child.name}} suda ayaklarını oynattı. Yanında {{discovery.name}} vardı.",
+      "requiredSlots": [
+        "child.name",
+        "discovery.name"
+      ],
+      "settingTags": [
+        "sea",
+        "beach",
+        "island"
+      ],
+      "discoveryTraits": [
+        "isVisible"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_se_nap_01"
+    },
+    {
+      "id": "a3_se_nap_02",
+      "visual": [
+        {
+          "subject": "discovery",
+          "presence": "present",
+          "states": [
+            "found"
+          ]
+        }
+      ],
+      "visualReview": "reviewed",
+      "text": "Dalga geri çekildi. {{child.name}} orada {{discovery.name}} gördü.",
+      "requiredSlots": [
+        "child.name",
+        "discovery.name"
+      ],
+      "settingTags": [
+        "sea",
+        "beach",
+        "island"
+      ],
+      "discoveryTraits": [
+        "isVisible"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_se_nap_02"
+    },
+    {
+      "id": "a3_se_nap_03",
+      "visual": [
+        {
+          "subject": "discovery",
+          "presence": "present",
+          "states": [
+            "found"
+          ]
+        }
+      ],
+      "visualReview": "reviewed",
+      "text": "{{child.name}} parlayan suya baktı. Kenarda {{discovery.name}} duruyordu.",
+      "requiredSlots": [
+        "child.name",
+        "discovery.name"
+      ],
+      "settingTags": [
+        "sea",
+        "beach",
+        "island"
+      ],
+      "discoveryTraits": [
+        "isVisible"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_se_nap_03"
+    },
+    {
+      "id": "a3_sp_nas_01",
+      "occupationExclude": ["baker", "postman", "teacher"],
+      "visual": [
+        {
+          "subject": "discovery",
+          "presence": "present",
+          "states": [
+            "found"
+          ]
+        }
+      ],
+      "visualReview": "reviewed",
+      "text": "{{child.name}} koştu, zıpladı, bir daha koştu. Yanakları pembe pembe oldu. Sonra {{discovery.name}} gözüne çarptı.",
+      "requiredSlots": [
+        "child.name",
+        "discovery.name"
+      ],
+      "settingTags": [
+        "sports"
+      ],
+      "discoveryTraits": [
+        "isVisible"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_sp_nas_01"
+    },
+    {
+      "id": "a3_sp_nas_02",
+      "occupationExclude": ["baker", "postman", "teacher"],
+      "visual": [
+        {
+          "subject": "discovery",
+          "presence": "present",
+          "states": [
+            "found"
+          ]
+        }
+      ],
+      "visualReview": "reviewed",
+      "text": "Burada koşacak çok yer vardı. {{child.name}} kollarını açtı, uçak oldu. Uçak durdu, {{discovery.name}} dikkatini çekti.",
+      "requiredSlots": [
+        "child.name",
+        "discovery.name"
+      ],
+      "settingTags": [
+        "sports"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_sp_nas_02"
+    },
+    {
+      "id": "a3_sp_nas_03",
+      "occupationExclude": ["baker", "postman", "teacher"],
+      "visual": [
+        {
+          "subject": "discovery",
+          "presence": "present",
+          "states": [
+            "found"
+          ]
+        }
+      ],
+      "visualReview": "reviewed",
+      "text": "{{child.name}} tek ayak üstünde durdu. Bir, iki, üç! Tam o sırada {{discovery.name}} dikkatini çekti.",
+      "requiredSlots": [
+        "child.name",
+        "discovery.name"
+      ],
+      "settingTags": [
+        "sports"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_sp_nas_03"
+    },
+    {
+      "id": "a3_sp_nap_01",
+      "occupationExclude": ["baker", "postman", "teacher"],
+      "visual": [
+        {
+          "subject": "discovery",
+          "presence": "present",
+          "states": [
+            "found"
+          ]
+        }
+      ],
+      "visualReview": "reviewed",
+      "text": "Hop, hop, hop! {{child.name}} zıpladı. Önünde {{discovery.name}} vardı.",
+      "requiredSlots": [
+        "child.name",
+        "discovery.name"
+      ],
+      "settingTags": [
+        "sports"
+      ],
+      "discoveryTraits": [
+        "isVisible"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_sp_nap_01"
+    },
+    {
+      "id": "a3_sp_nap_02",
+      "occupationExclude": ["baker", "postman", "teacher"],
+      "visual": [
+        {
+          "subject": "discovery",
+          "presence": "present",
+          "states": [
+            "found"
+          ]
+        }
+      ],
+      "visualReview": "reviewed",
+      "text": "{{child.name}} bir tur koştu. Durunca {{discovery.name}} gözüne çarptı.",
+      "requiredSlots": [
+        "child.name",
+        "discovery.name"
+      ],
+      "settingTags": [
+        "sports"
+      ],
+      "discoveryTraits": [
+        "isVisible"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_sp_nap_02"
+    },
+    {
+      "id": "a3_sp_nap_03",
+      "occupationExclude": ["baker", "postman", "teacher"],
+      "visual": [
+        {
+          "subject": "discovery",
+          "presence": "present",
+          "states": [
+            "found"
+          ]
+        }
+      ],
+      "visualReview": "reviewed",
+      "text": "{{child.name}} oyun yerinde kollarını salladı. Az ileride {{discovery.name}} duruyordu.",
+      "requiredSlots": [
+        "child.name",
+        "discovery.name"
+      ],
+      "settingTags": [
+        "sports"
+      ],
+      "discoveryTraits": [
+        "isVisible"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_sp_nap_03"
+    },
+    {
+      "id": "a3_wi_nas_01",
+      "occupationExclude": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
+      "visual": [
+        {
+          "subject": "discovery",
+          "presence": "present",
+          "states": [
+            "found"
+          ]
+        }
+      ],
+      "visualReview": "reviewed",
+      "text": "Bir kuş öttü. {{child.name}} ona ıslık çaldı. Islık olmadı, ama {{discovery.name}} dikkatini çekti.",
+      "requiredSlots": [
+        "child.name",
+        "discovery.name"
+      ],
+      "settingTags": [
+        "forest",
+        "garden",
+        "mountain",
+        "meadow",
+        "nature",
+        "river",
+        "bridge",
+        "hamlet"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_wi_nas_01"
+    },
+    {
+      "id": "a3_wi_nas_02",
+      "occupationExclude": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
+      "visual": [
+        {
+          "subject": "discovery",
+          "presence": "present",
+          "states": [
+            "found"
+          ]
+        }
+      ],
+      "visualReview": "reviewed",
+      "text": "{{child.name}} minik bir karıncaya yol verdi. Karınca geçti, gitti. Sonra {{discovery.name}} gözüne çarptı.",
+      "requiredSlots": [
+        "child.name",
+        "discovery.name"
+      ],
+      "settingTags": [
+        "forest",
+        "garden",
+        "mountain",
+        "meadow",
+        "nature",
+        "river",
+        "bridge",
+        "hamlet"
+      ],
+      "discoveryTraits": [
+        "isVisible"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_wi_nas_02"
+    },
+    {
+      "id": "a3_wi_nas_03",
+      "occupationExclude": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
+      "visual": [
+        {
+          "subject": "discovery",
+          "presence": "present",
+          "states": [
+            "found"
+          ]
+        }
+      ],
+      "visualReview": "reviewed",
+      "text": "Yer yumuşacıktı. {{child.name}} üstünde yürüdü, pıt pıt pıt. Birden durdu. {{discovery.name}} dikkatini çekmişti.",
+      "requiredSlots": [
+        "child.name",
+        "discovery.name"
+      ],
+      "settingTags": [
+        "forest",
+        "garden",
+        "mountain",
+        "meadow",
+        "nature",
+        "river",
+        "hamlet"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_wi_nas_03"
+    },
+    {
+      "id": "a3_wi_nap_01",
+      "occupationExclude": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
+      "visual": [
+        {
+          "subject": "discovery",
+          "presence": "present",
+          "states": [
+            "found"
+          ]
+        }
+      ],
+      "visualReview": "reviewed",
+      "text": "Cik cik! {{child.name}} öten kuşu aradı. {{discovery.name}} gözüne çarptı.",
+      "requiredSlots": [
+        "child.name",
+        "discovery.name"
+      ],
+      "settingTags": [
+        "forest",
+        "garden",
+        "mountain",
+        "meadow",
+        "nature",
+        "river",
+        "bridge",
+        "hamlet"
+      ],
+      "discoveryTraits": [
+        "isVisible"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_wi_nap_01"
+    },
+    {
+      "id": "a3_wi_nap_02",
+      "occupationExclude": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
+      "visual": [
+        {
+          "subject": "discovery",
+          "presence": "present",
+          "states": [
+            "found"
+          ]
+        }
+      ],
+      "visualReview": "reviewed",
+      "text": "{{child.name}} otların arasına baktı. Orada {{discovery.name}} vardı.",
+      "requiredSlots": [
+        "child.name",
+        "discovery.name"
+      ],
+      "settingTags": [
+        "forest",
+        "garden",
+        "mountain",
+        "meadow",
+        "nature",
+        "river",
+        "hamlet"
+      ],
+      "discoveryTraits": [
+        "isVisible"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_wi_nap_02"
+    },
+    {
+      "id": "a3_wi_nap_03",
+      "occupationExclude": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
+      "visual": [
+        {
+          "subject": "discovery",
+          "presence": "present",
+          "states": [
+            "found"
+          ]
+        }
+      ],
+      "visualReview": "reviewed",
+      "text": "Hava toprak kokuyordu. {{child.name}} eğilip kokladı. Orada {{discovery.name}} vardı.",
+      "requiredSlots": [
+        "child.name",
+        "discovery.name"
+      ],
+      "settingTags": [
+        "forest",
+        "garden",
+        "mountain",
+        "meadow",
+        "nature",
+        "river",
+        "bridge",
+        "hamlet"
+      ],
+      "discoveryTraits": [
+        "isVisible"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_wi_nap_03"
+    },
+    {
+      "id": "a3_re_nas_01",
+      "visual": [
+        {
+          "subject": "discovery",
+          "presence": "present",
+          "states": [
+            "found"
+          ]
+        }
+      ],
+      "visualReview": "reviewed",
+      "text": "Balıklar bir sağa, bir sola yüzdü. {{child.name}} onlarla birlikte döndü. Sonra {{discovery.name}} dikkatini çekti.",
+      "requiredSlots": [
+        "child.name",
+        "discovery.name"
+      ],
+      "settingTags": [
+        "underwater"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_re_nas_01"
+    },
+    {
+      "id": "a3_re_nas_02",
+      "visual": [
+        {
+          "subject": "discovery",
+          "presence": "present",
+          "states": [
+            "found"
+          ]
+        }
+      ],
+      "visualReview": "reviewed",
+      "text": "Blup, blup! {{child.name}} baloncuk yaptı. Baloncuk yukarı çıktı. Aşağıda {{discovery.name}} vardı.",
+      "requiredSlots": [
+        "child.name",
+        "discovery.name"
+      ],
+      "settingTags": [
+        "underwater"
+      ],
+      "discoveryTraits": [
+        "isVisible"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_re_nas_02"
+    },
+    {
+      "id": "a3_re_nap_01",
+      "visual": [
+        {
+          "subject": "discovery",
+          "presence": "present",
+          "states": [
+            "found"
+          ]
+        }
+      ],
+      "visualReview": "reviewed",
+      "text": "Minik bir balık kuyruğunu salladı. Arkasında {{discovery.name}} vardı.",
+      "requiredSlots": [
+        "discovery.name"
+      ],
+      "settingTags": [
+        "underwater"
+      ],
+      "discoveryTraits": [
+        "isVisible"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_re_nap_01"
+    },
+    {
+      "id": "a3_re_nap_02",
+      "visual": [
+        {
+          "subject": "discovery",
+          "presence": "present",
+          "states": [
+            "found"
+          ]
+        }
+      ],
+      "visualReview": "reviewed",
+      "text": "{{child.name}} suda yavaşça süzüldü. Önünde {{discovery.name}} duruyordu.",
+      "requiredSlots": [
+        "child.name",
+        "discovery.name"
+      ],
+      "settingTags": [
+        "underwater"
+      ],
+      "discoveryTraits": [
+        "isVisible"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_re_nap_02"
     }
   ]
 }

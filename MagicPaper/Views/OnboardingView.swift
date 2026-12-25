@@ -27,6 +27,7 @@ struct OnboardingView: View {
     @ObservedObject private var settings = MPSettingsStore.shared
     @Environment(\.accessibilityReduceMotion) private var systemReduceMotion
     @Environment(\.ragiHoldsStill) private var holdsStill
+    @Environment(\.introFilmPlaying) private var filmPlaying
     @Environment(\.dynamicTypeSize) private var typeSize
     @Environment(\.scenePhase) private var scenePhase
     @Environment(\.locale) private var locale
@@ -115,7 +116,7 @@ struct OnboardingView: View {
     private var compact: Bool { typeSize.isAccessibilitySize }
     private var animates: Bool { !preview && !holdsStill }
     private var lively: Bool {
-        guard animates, !reduceMotion, scenePhase == .active, firstStoryChild == nil else { return false }
+        guard animates, !reduceMotion, !filmPlaying, scenePhase == .active, firstStoryChild == nil else { return false }
         #if DEBUG
         // UI testleri sürekli hareket eden ekranda durgunluk beklerken takılır.
         if MPDebugLaunch.onboardingStill { return false }
@@ -185,7 +186,7 @@ struct OnboardingView: View {
         .onAppear {
             offeredBands = MPAgeRange.authored(StoryChoiceSources.current.authoredBands()).map(\.band)
         }
-        .task { await begin() }
+        .task(id: filmPlaying) { await begin() }
         .task(id: step) { await arrive() }
         // Ad yazılırken her yaşın arkadaşları arka planda hazırlanır: yaşa
         // dokununca bütün kitaplar taranıyor ve ekran bekliyordu (23 Aralık 2026).
@@ -652,7 +653,7 @@ struct OnboardingView: View {
         StoryRuntimeRouter.shared.prewarm()
         MPSound.warmUp()
         MPHaptics.prepare()
-        guard step == .greeting, !greeted else { return }
+        guard !filmPlaying, step == .greeting, !greeted else { return }
         if opening { await playOpening() }
         // Açılış perdesi çekilmeden Ragi başlamaz.
         while LaunchSplashCurtain.isUp { guard await pause(80) else { return } }

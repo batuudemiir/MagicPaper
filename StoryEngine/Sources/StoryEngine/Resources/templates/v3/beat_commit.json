@@ -141,6 +141,840 @@
       ],
       "lengthClass": "solo",
       "move": "nobody_expected_it_least_of_all_them"
+    },
+    {
+      "id": "a5_cm_d01",
+      "text": "{{child.name}} çantasını yere bıraktı ve kollarını dirseğine kadar çekti. Başlıyordu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a5_cm_d01"
+    },
+    {
+      "id": "a5_cm_d02",
+      "text": "{{child.name}} ayakkabısının bağını iki kez düğümledi. \"Tamam, ben hazırım,\" dedi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a5_cm_d02"
+    },
+    {
+      "id": "a5_cms_d01",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} parmağına ince bir ip bağladı. \"Bu iş bitene kadar çözmeyeceğim,\" dedi. {{companion.name}} düğüme baktı. {{child.name}} bir düğüm daha attı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "solo",
+      "move": "a5_cms_d01"
+    },
+    {
+      "id": "a5_cms_d02",
+      "text": "{{child.name}} cebindeki bisküviyi ikiye böldü. Yarısını yedi, yarısını sonraya sakladı. Demek ki daha buradaydı. Kırıntıları silkeledi ve ayağa kalktı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "solo",
+      "move": "a5_cms_d02"
+    },
+    {
+      "id": "a5_cms_d03",
+      "text": "\"Akşam ne yaptığımı soracaklar,\" dedi {{child.name}}. \"Bunu anlatmak istiyorum.\" Sonra şapkasını düzeltti, önüne baktı ve ilk adımı attı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "solo",
+      "move": "a5_cms_d03"
+    },
+    {
+      "id": "a5_cms_d04",
+      "text": "{{child.name}} bir an ileriye baktı, bir an geriye. Geride bildiği her şey vardı. İleride merak ettiği şey vardı. İleriye yürüdü.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "solo",
+      "move": "a5_cms_d04"
+    },
+    {
+      "id": "a5_cms_d05",
+      "text": "{{child.name}} çantasını sırtından indirdi ve en rahat köşeye koydu. \"Uzun sürerse sürsün,\" dedi. Sonra dizlerinin üstüne çöktü ve başladı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "solo",
+      "move": "a5_cms_d05"
+    },
+    {
+      "id": "a5_cms_d06",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "\"Sen gelir misin?\" diye sordu {{child.name}}. {{companion.name}} başını salladı. {{child.name}} zaten gidecekti ama iki kişi gitmek daha güzeldi. Yan yana yürüdüler.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "solo",
+      "move": "a5_cms_d06"
+    },
+    {
+      "id": "a5_cms_d07",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} üçe kadar sayacaktı. İkide yerinden kalktı. \"Beklemek istemedim,\" dedi ve güldü. {{companion.name}} ona yetişmek için arkasından koştu.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "solo",
+      "move": "a5_cms_d07"
+    },
+    {
+      "id": "a5_cms_d08",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} başparmağını kaldırıp {{companion.name}}'e gösterdi. Bu \"başlıyoruz\" demekti. {{companion.name}} başını salladı. İkisi aynı anda bir büyük adım attı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "solo",
+      "move": "a5_cms_d08"
+    },
+    {
+      "id": "a5_sk_cmp_01",
+      "text": "{{child.name}} bir yıldız seçti. \"Şaşırırsam ona bakarım,\" dedi ve yola koyuldu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "space",
+        "sky"
+      ],
+      "lengthClass": "paired",
+      "move": "a5_sk_cmp_01"
+    },
+    {
+      "id": "a5_sk_cmp_02",
+      "text": "\"Gökyüzü bitmez ama bu iş biter,\" dedi {{child.name}}. Kollarını sıvadı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "space",
+        "sky"
+      ],
+      "lengthClass": "paired",
+      "move": "a5_sk_cmp_02"
+    },
+    {
+      "id": "a5_sk_cmp_03",
+      "text": "{{child.name}} yukarıya bir daha bakmadı. Gözünü önündeki işe çevirdi, sonra başladı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "space",
+        "sky"
+      ],
+      "lengthClass": "paired",
+      "move": "a5_sk_cmp_03"
+    },
+    {
+      "id": "a5_sk_cms_01",
+      "text": "{{child.name}} sırtüstü uzanıp bütün gün gökyüzüne bakabilirdi. Canı da istiyordu. Ama doğruldu, üstünü silkeledi. \"Önce bunu yapacağım,\" dedi. \"Yıldızlara dönüşte bakarım.\"",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "space",
+        "sky"
+      ],
+      "lengthClass": "solo",
+      "move": "a5_sk_cms_01"
+    },
+    {
+      "id": "a5_sk_cms_02",
+      "text": "\"Yukarıdan biri baksa bizi görür mü?\" diye sordu {{child.name}}. Sonra omuzlarını dikleştirdi. Görüyorlarsa iyi bir şey görsünlerdi. İlk adımı attı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "space",
+        "sky"
+      ],
+      "lengthClass": "solo",
+      "move": "a5_sk_cms_02"
+    },
+    {
+      "id": "a5_sk_cms_03",
+      "text": "{{child.name}} parmağını ışığa tuttu ve söz verdi. Bu işi yarım bırakmayacaktı. Sonra aynı parmakla önünü gösterdi. \"Buradan başlayalım,\" dedi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "space",
+        "sky"
+      ],
+      "lengthClass": "solo",
+      "move": "a5_sk_cms_03"
+    },
+    {
+      "id": "a5_se_cmp_01",
+      "text": "\"Dalga bin kere gelse de buradayım,\" dedi {{child.name}} ve ayaklarını kuma gömdü.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "sea",
+        "beach",
+        "island"
+      ],
+      "lengthClass": "paired",
+      "move": "a5_se_cmp_01"
+    },
+    {
+      "id": "a5_se_cmp_02",
+      "text": "{{child.name}} yanaklarını şişirdi, sanki suya dalacaktı. Ama suya değil, işe daldı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "sea",
+        "beach",
+        "island"
+      ],
+      "lengthClass": "paired",
+      "move": "a5_se_cmp_02"
+    },
+    {
+      "id": "a5_se_cmp_03",
+      "text": "{{child.name}} suya bir çizgi çizdi. Çizgi kayboldu ama kararı kaybolmadı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "sea",
+        "beach",
+        "island"
+      ],
+      "lengthClass": "paired",
+      "move": "a5_se_cmp_03"
+    },
+    {
+      "id": "a5_se_cms_01",
+      "text": "Su serindi ve {{child.name}} oynamak istiyordu. Bir kere şıpırdattı, yalnız bir kere. Sonra ellerini üstüne sildi. \"Şimdi iş,\" dedi, \"sonra bütün gün şıpırdatma.\"",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "sea",
+        "beach",
+        "island"
+      ],
+      "lengthClass": "solo",
+      "move": "a5_se_cms_01"
+    },
+    {
+      "id": "a5_se_cms_02",
+      "text": "{{child.name}} gelen dalgalara baktı. Hiçbiri \"yoruldum\" deyip geri dönmüyordu. \"Ben de dönmem,\" dedi {{child.name}} ve kollarını dirseğine kadar sıvadı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "sea",
+        "beach",
+        "island"
+      ],
+      "lengthClass": "solo",
+      "move": "a5_se_cms_02"
+    },
+    {
+      "id": "a5_se_cms_03",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "\"Söz mü?\" diye sordu {{companion.name}}. {{child.name}} ıslak elini uzattı. Tokalaştılar, avuçlarından su damladı. Bu, denizde verilmiş bir sözdü ve ikisi de tutacaktı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "settingTags": [
+        "sea",
+        "beach",
+        "island"
+      ],
+      "lengthClass": "solo",
+      "move": "a5_se_cms_03"
+    },
+    {
+      "id": "a5_sp_cmp_01",
+      "occupationExclude": ["baker", "postman", "teacher"],
+      "text": "{{child.name}} kollarını, bacaklarını, boynunu oynattı. \"Hepsi hazır,\" dedi. \"Ben de hazırım.\"",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "sports"
+      ],
+      "lengthClass": "paired",
+      "move": "a5_sp_cmp_01"
+    },
+    {
+      "id": "a5_sp_cmp_02",
+      "occupationExclude": ["baker", "postman", "teacher"],
+      "text": "\"Düşersem kalkarım,\" dedi {{child.name}} ve ayakkabısının bağını iki kere bağladı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "sports"
+      ],
+      "lengthClass": "paired",
+      "move": "a5_sp_cmp_02"
+    },
+    {
+      "id": "a5_sp_cmp_03",
+      "occupationExclude": ["baker", "postman", "teacher"],
+      "text": "{{child.name}} saçını topladı, ceketini kenara koydu. Artık onu tutan bir şey yoktu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "sports"
+      ],
+      "lengthClass": "paired",
+      "move": "a5_sp_cmp_03"
+    },
+    {
+      "id": "a5_sp_cms_01",
+      "occupationExclude": ["baker", "postman", "teacher"],
+      "text": "{{child.name}} yere iki taş koydu, birini başa, birini sona. \"Buradan oraya,\" dedi. Aradaki yer uzun görünüyordu. Yine de ilk taşın yanında durdu ve kollarını salladı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "sports"
+      ],
+      "lengthClass": "solo",
+      "move": "a5_sp_cms_01"
+    },
+    {
+      "id": "a5_sp_cms_02",
+      "occupationExclude": ["baker", "postman", "teacher"],
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "\"Yoruldun mu?\" diye sordu {{companion.name}}. {{child.name}} olduğu yerde üç kere zıpladı. \"Bak, daha zıplıyorum,\" dedi. Sonra kollarını sıvadı ve öne geçti.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "settingTags": [
+        "sports"
+      ],
+      "lengthClass": "solo",
+      "move": "a5_sp_cms_02"
+    },
+    {
+      "id": "a5_sp_cms_03",
+      "occupationExclude": ["baker", "postman", "teacher"],
+      "text": "{{child.name}} suyunu içti, şişeyi çantasına koydu. Dinlenmek güzeldi ama merakı daha güzeldi. Ayağa kalktı, üstündeki tozu silkeledi. \"Bir daha,\" dedi, \"olana kadar.\"",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "sports"
+      ],
+      "lengthClass": "solo",
+      "move": "a5_sp_cms_03"
+    },
+    {
+      "id": "a5_wi_cmp_01",
+      "occupationExclude": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
+      "text": "\"Karınca küçücük ama hiç durmuyor,\" dedi {{child.name}}. \"Ben de durmam.\"",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "forest",
+        "garden",
+        "mountain",
+        "meadow",
+        "nature",
+        "river",
+        "bridge",
+        "hamlet"
+      ],
+      "lengthClass": "paired",
+      "move": "a5_wi_cmp_01"
+    },
+    {
+      "id": "a5_wi_cmp_02",
+      "occupationExclude": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
+      "text": "{{child.name}} paçalarını çorabına soktu. Artık ot da vardı, çamur da, önemli değildi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "forest",
+        "garden",
+        "mountain",
+        "meadow",
+        "nature",
+        "river",
+        "bridge",
+        "hamlet"
+      ],
+      "lengthClass": "paired",
+      "move": "a5_wi_cmp_02"
+    },
+    {
+      "id": "a5_wi_cmp_03",
+      "occupationExclude": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
+      "text": "{{child.name}} yerden düzgün bir dal seçti, baston yaptı ve öne geçti.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "forest",
+        "garden",
+        "mountain",
+        "meadow",
+        "nature",
+        "river",
+        "bridge",
+        "hamlet"
+      ],
+      "lengthClass": "paired",
+      "move": "a5_wi_cmp_03"
+    },
+    {
+      "id": "a5_wi_cms_01",
+      "occupationExclude": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
+      "text": "{{child.name}} toprağa oturdu, bağdaş kurdu. Pantolonu kirlenecekti, bunu biliyordu. \"Kir çıkar,\" dedi. Sonra iyice yerleşti ve gözünü dört açtı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "forest",
+        "garden",
+        "mountain",
+        "meadow",
+        "nature",
+        "river",
+        "bridge",
+        "hamlet"
+      ],
+      "lengthClass": "solo",
+      "move": "a5_wi_cms_01"
+    },
+    {
+      "id": "a5_wi_cms_02",
+      "occupationExclude": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
+      "text": "Bir kuş aynı dalı üçüncü kez taşıyordu. İki kez düşürmüştü. {{child.name}} onu izledi, izledi, sonra ayağa kalktı. \"Tamam,\" dedi. \"Ben de yaparım.\"",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "forest",
+        "garden",
+        "mountain",
+        "meadow",
+        "nature",
+        "river",
+        "bridge",
+        "hamlet"
+      ],
+      "lengthClass": "solo",
+      "move": "a5_wi_cms_02"
+    },
+    {
+      "id": "a5_wi_cms_03",
+      "occupationExclude": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "\"Çamur olursun,\" dedi {{companion.name}}. {{child.name}} ellerine baktı. Zaten çamurdu. \"Oldum bile,\" dedi ve güldü. Artık durmak için bir sebep kalmamıştı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "settingTags": [
+        "forest",
+        "garden",
+        "mountain",
+        "meadow",
+        "nature",
+        "river",
+        "bridge",
+        "hamlet"
+      ],
+      "lengthClass": "solo",
+      "move": "a5_wi_cms_03"
+    },
+    {
+      "id": "a5_ct_cmp_01",
+      "text": "{{child.name}} geldikleri köşeye bir düğme bıraktı. \"Artık kaybolmayız,\" dedi. \"Haydi, yürüyelim.\"",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "city"
+      ],
+      "lengthClass": "paired",
+      "move": "a5_ct_cmp_01"
+    },
+    {
+      "id": "a5_ct_cmp_02",
+      "text": "\"Şehir kocaman ama sokaklar küçük,\" dedi {{child.name}}. \"Birinden başlayalım, yeter.\"",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "city"
+      ],
+      "lengthClass": "paired",
+      "move": "a5_ct_cmp_02"
+    },
+    {
+      "id": "a5_ct_cmp_03",
+      "text": "{{child.name}} vitrinlere sırtını döndü. En renklisine bile bakmadan yola koyuldu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "city"
+      ],
+      "lengthClass": "paired",
+      "move": "a5_ct_cmp_03"
+    },
+    {
+      "id": "a5_ct_cms_01",
+      "text": "Tatlıcının önünden güzel bir koku geldi. {{child.name}} durdu, kokladı, bir daha kokladı. Sonra başını salladı. \"Önce iş, sonra tatlı,\" dedi ve yürüdü.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "city"
+      ],
+      "lengthClass": "solo",
+      "move": "a5_ct_cms_01"
+    },
+    {
+      "id": "a5_ct_cms_02",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} kalabalığa baktı. Herkes gideceği yeri biliyor gibiydi. \"Biz de biliyoruz,\" dedi {{companion.name}}'e. Tam olarak bilmiyorlardı ama ilk adım için bu yeterdi.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "settingTags": [
+        "city"
+      ],
+      "lengthClass": "solo",
+      "move": "a5_ct_cms_02"
+    },
+    {
+      "id": "a5_ct_cms_03",
+      "text": "Çan üç kere çaldı. {{child.name}} her vuruşta bir şey söyledi: \"Bakacağım. Bulacağım. Bitireceğim.\" Sonra kollarını sıvadı, çünkü çan susmuştu ve sıra ona gelmişti.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "city"
+      ],
+      "lengthClass": "solo",
+      "move": "a5_ct_cms_03"
+    },
+    {
+      "id": "a5_cn_cmp_01",
+      "text": "{{child.name}} çantasının iki askısını da taktı. Uzun yola böyle çıkılırdı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "country"
+      ],
+      "lengthClass": "paired",
+      "move": "a5_cn_cmp_01"
+    },
+    {
+      "id": "a5_cn_cmp_02",
+      "text": "\"Bilmediğim yerde daha çok bakarım,\" dedi {{child.name}} ve gözlerini kocaman açtı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "country"
+      ],
+      "lengthClass": "paired",
+      "move": "a5_cn_cmp_02"
+    },
+    {
+      "id": "a5_cn_cmp_03",
+      "text": "\"Bir gün kaldı, bir iş kaldı,\" dedi {{child.name}}. \"Tam yetiyor.\" Yola koyuldu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "country"
+      ],
+      "lengthClass": "paired",
+      "move": "a5_cn_cmp_03"
+    },
+    {
+      "id": "a5_cn_cms_01",
+      "text": "{{child.name}} eve bir kart yazacaktı. Kalemi aldı, düşündü, geri koydu. Daha anlatacak bir şey olmamıştı. \"Önce olsun,\" dedi, \"sonra yazarım.\" Ve ayağa kalktı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "country"
+      ],
+      "lengthClass": "solo",
+      "move": "a5_cn_cms_01"
+    },
+    {
+      "id": "a5_cn_cms_02",
+      "text": "Burada kimse {{child.name}}'i tanımıyordu. Kimse \"sen yaparsın\" da demiyordu. {{child.name}} bunu kendi kendine söyledi, hem de iki dilde. İkincisi biraz komik çıktı ama işe yaradı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "country"
+      ],
+      "lengthClass": "solo",
+      "move": "a5_cn_cms_02"
+    },
+    {
+      "id": "a5_cn_cms_03",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "\"Evden çok uzaktayız,\" dedi {{child.name}}. Sonra {{companion.name}}'e baktı, sonra önündeki yola. Uzakta olmanın iyi yanı, her şeyin yeni olmasıydı. İlk adımı atıp şarkı söylemeye başladı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "settingTags": [
+        "country"
+      ],
+      "lengthClass": "solo",
+      "move": "a5_cn_cms_03"
+    },
+    {
+      "id": "a5_hs_cmp_01",
+      "text": "\"Bu taşlar vazgeçmemiş,\" dedi {{child.name}} duvara bakıp. \"Ben de vazgeçmem.\"",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "history"
+      ],
+      "lengthClass": "paired",
+      "move": "a5_hs_cmp_01"
+    },
+    {
+      "id": "a5_hs_cmp_02",
+      "text": "{{child.name}} bir kâşif gibi elini gözüne siper etti ve ilk adımı attı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "history"
+      ],
+      "lengthClass": "paired",
+      "move": "a5_hs_cmp_02"
+    },
+    {
+      "id": "a5_hs_cmp_03",
+      "text": "{{child.name}} eski basamağa ayağını koydu. Buradan çok kişi geçmişti, sıra ondaydı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "history"
+      ],
+      "lengthClass": "paired",
+      "move": "a5_hs_cmp_03"
+    },
+    {
+      "id": "a5_hs_cms_01",
+      "text": "{{child.name}} duvarı yapanları düşündü. Bir taş, bir taş daha, belki yıllarca. Onun işi o kadar uzun sürmezdi. \"Öyleyse başlayayım,\" dedi ve ilk taşa göz kırptı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "history"
+      ],
+      "lengthClass": "solo",
+      "move": "a5_hs_cms_01"
+    },
+    {
+      "id": "a5_hs_cms_02",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "Herkes mola verdi, bir kenara oturdu. {{child.name}} birkaç adım attı, sonra durdu. Burada yarım kalan bir şey vardı. {{companion.name}}'in yanına döndü ve kollarını sıvadı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "settingTags": [
+        "history"
+      ],
+      "lengthClass": "solo",
+      "move": "a5_hs_cms_02"
+    },
+    {
+      "id": "a5_hs_cms_03",
+      "text": "{{child.name}} kendine bir unvan verdi: Eski Şeylere Bakan Kişi. Bu kişi acele etmezdi, dokunmadan önce sorardı ve işini bitirirdi. {{child.name}} omuzlarını dikleştirdi, işe koyuldu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "history"
+      ],
+      "lengthClass": "solo",
+      "move": "a5_hs_cms_03"
+    },
+    {
+      "id": "a5_re_cmp_01",
+      "text": "\"Bu balıklar buraya kadar gelmiş,\" dedi {{child.name}}. \"Ben de sonuna kadar giderim.\"",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "underwater"
+      ],
+      "lengthClass": "paired",
+      "move": "a5_re_cmp_01"
+    },
+    {
+      "id": "a5_re_cmp_02",
+      "text": "{{child.name}} akıntıya sırtını verdi, kollarını açtı ve ilk kulacı attı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "underwater"
+      ],
+      "lengthClass": "paired",
+      "move": "a5_re_cmp_02"
+    },
+    {
+      "id": "a5_re_cms_01",
+      "text": "Çizgili balık {{child.name}}'i oyuna çağırdı, sarı balık saklambaca. {{child.name}} ikisine de el salladı. \"Sonra,\" dedi, \"şimdi yapacak bir işim var.\"",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "underwater"
+      ],
+      "lengthClass": "solo",
+      "move": "a5_re_cms_01"
+    },
+    {
+      "id": "a5_re_cms_02",
+      "text": "{{child.name}} bir mercanın gölgesinde durup düşündü. Bir yanda ışık vardı, öbür yanda merak ettiği şey. İkisine de baktı, sonra mercanın yanını gösterdi. \"Oraya,\" dedi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "underwater"
+      ],
+      "lengthClass": "solo",
+      "move": "a5_re_cms_02"
     }
   ]
 }

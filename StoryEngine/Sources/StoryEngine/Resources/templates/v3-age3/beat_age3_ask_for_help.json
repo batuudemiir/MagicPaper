@@ -4,7 +4,8 @@
   "locale": "tr",
   "ageBand": "3-4",
   "lengthClasses": {
-    "paired": "5-12 words — sayfa 4 first_attempt ile paylaşılır"
+    "paired": "5-12 words — sayfa 4 first_attempt ile paylaşılır",
+    "solo": "10-24 words — Meslekler masallarında sayfa 4 yalnız"
   },
   "editorialNote": "H1 (17 Kasım 2026): sakin macera. Taslak, Batuhan okuyacak.",
   "variants": [
@@ -46,6 +47,766 @@
       ],
       "move": "h1_ah3h_04",
       "lengthClass": "paired"
+    },
+    {
+      "id": "a3_ah_d01",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} {{companion.name}}'e döndü. \"Sence nasıl olur?\"",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_ah_d01"
+    },
+    {
+      "id": "a3_ah_d02",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "\"Bir fikrin var mı?\" dedi {{child.name}}. {{companion.name}}'in vardı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_ah_d02"
+    },
+    {
+      "id": "a3_ah_d03",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} {{companion.name}}'in yanına gitti. \"Bana gösterir misin?\" dedi.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_ah_d03"
+    },
+    {
+      "id": "a3_ah_d04",
+      "text": "\"Ben bulamadım. Sen baksana,\" dedi {{child.name}}.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_ah_d04"
+    },
+    {
+      "id": "a3_ah_d05",
+      "text": "{{child.name}} elini kaldırdı. \"Yardım lazım!\" diye seslendi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_ah_d05"
+    },
+    {
+      "id": "a3_ah_d06",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "\"Olmuyor,\" dedi {{child.name}}. \"Ben varım,\" dedi {{companion.name}}.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_ah_d06"
+    },
+    {
+      "id": "a3_ah_d07",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} çömeldi ve {{companion.name}}'e fısıldadı: \"Yardım eder misin?\"",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_ah_d07"
+    },
+    {
+      "id": "a3_ah_d08",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} sordu, {{companion.name}} dinledi. Sonra bir yeri gösterdi.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_ah_d08"
+    },
+    {
+      "id": "a3_jb_d01",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "\"Bu nasıl oluyor?\" diye sordu {{child.name}}. {{companion.name}} unlu ellerini sildi. \"Önce kokla,\" dedi. \"Ben ekmeği koklarım.\"",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "natureRequire": [
+        "person"
+      ],
+      "occupationRequire": [
+        "baker"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_jb_d01"
+    },
+    {
+      "id": "a3_jb_d02",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} sordu. {{companion.name}} fırına baktı, sonra ona baktı. \"Ben hep önce sıcağına bakarım,\" dedi. \"Sen de yavaşça bak.\"",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "natureRequire": [
+        "person"
+      ],
+      "occupationRequire": [
+        "baker"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_jb_d02"
+    },
+    {
+      "id": "a3_jb_d03",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{companion.name}} hamura parmağıyla bastı. Hamur yavaşça kabardı. \"Gördün mü?\" dedi. \"Bakınca anlarsın.\" {{child.name}} onun gibi baktı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "natureRequire": [
+        "person"
+      ],
+      "occupationRequire": [
+        "baker"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_jb_d03"
+    },
+    {
+      "id": "a3_jb_d04",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "\"Sen bilir misin?\" dedi {{child.name}}. {{companion.name}}'in burnunda un vardı. \"Küçük küçük bakalım,\" dedi. \"Simit gibi, halka halka.\"",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "natureRequire": [
+        "person"
+      ],
+      "occupationRequire": [
+        "baker"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_jb_d04"
+    },
+    {
+      "id": "a3_jt_d01",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "\"Bu nereden geldi?\" diye sordu {{child.name}}. {{companion.name}} çantasını yere koydu. \"Önce üstüne bakarım,\" dedi. \"Mektuba da öyle bakarım.\"",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "natureRequire": [
+        "person"
+      ],
+      "occupationRequire": [
+        "postman"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_jt_d01"
+    },
+    {
+      "id": "a3_jt_d02",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} sordu. {{companion.name}} bir zarf çıkardı. \"Bak, burada yazı var,\" dedi. \"Seninkinde ne var?\" {{child.name}} dikkatle baktı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "natureRequire": [
+        "person"
+      ],
+      "occupationRequire": [
+        "postman"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_jt_d02"
+    },
+    {
+      "id": "a3_jt_d03",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{companion.name}} şapkasını düzeltti. \"Ben her kapıyı bilirim,\" dedi. \"Sırayla gidelim. Önce bu yan, sonra öbür yan.\"",
+      "requiredSlots": [
+        "companion.name"
+      ],
+      "natureRequire": [
+        "person"
+      ],
+      "occupationRequire": [
+        "postman"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_jt_d03"
+    },
+    {
+      "id": "a3_jt_d04",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "\"Bana yardım eder misin?\" dedi {{child.name}}. {{companion.name}} mektupları ikiye ayırdı. \"Büyükler buraya, küçükler şuraya,\" dedi. \"Seninkini de ayıralım.\"",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "natureRequire": [
+        "person"
+      ],
+      "occupationRequire": [
+        "postman"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_jt_d04"
+    },
+    {
+      "id": "a3_jo_d01",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "\"Bunu bilmiyorum,\" dedi {{child.name}}. \"Ne güzel,\" dedi {{companion.name}}. Tahtaya bir çizgi çizdi. \"Önce bildiğini söyle.\"",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "natureRequire": [
+        "person"
+      ],
+      "occupationRequire": [
+        "teacher"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_jo_d01"
+    },
+    {
+      "id": "a3_jo_d02",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} sordu. {{companion.name}} cevabı söylemedi. Ona bir kalem verdi. \"Çiz bakalım,\" dedi. {{child.name}} çizdi ve gördü.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "natureRequire": [
+        "person"
+      ],
+      "occupationRequire": [
+        "teacher"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_jo_d02"
+    },
+    {
+      "id": "a3_jo_d03",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{companion.name}} parmağını kaldırdı. \"Bir: ne gördün? İki: ne duydun?\" dedi. {{child.name}} saydı. Üçüncüyü kendisi buldu.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "natureRequire": [
+        "person"
+      ],
+      "occupationRequire": [
+        "teacher"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_jo_d03"
+    },
+    {
+      "id": "a3_jo_d04",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "\"Öğretir misin?\" dedi {{child.name}}. {{companion.name}} yanına çömeldi. \"Birlikte bakarız,\" dedi. \"Sen söyle, ben yazayım.\"",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "natureRequire": [
+        "person"
+      ],
+      "occupationRequire": [
+        "teacher"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_jo_d04"
+    },
+    {
+      "id": "a3_jc_d01",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "\"Nasıl yapacağım?\" diye sordu {{child.name}}. {{companion.name}} düdüğünü cebine koydu. \"Yavaş yavaş,\" dedi. \"Önce bir ayak.\"",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "natureRequire": [
+        "person"
+      ],
+      "occupationRequire": [
+        "coach"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_jc_d01"
+    },
+    {
+      "id": "a3_jc_d02",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} sordu. {{companion.name}} bir kez zıpladı ve durdu. \"Ben önce durup bakarım,\" dedi. {{child.name}} onun gibi durdu.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "natureRequire": [
+        "person"
+      ],
+      "occupationRequire": [
+        "coach"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_jc_d02"
+    },
+    {
+      "id": "a3_jc_d03",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{companion.name}} yere bir çizgi çekti. \"Buradan başla,\" dedi. \"Olmazsa yine buraya gel.\" {{child.name}} çizgiye bastı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "natureRequire": [
+        "person"
+      ],
+      "occupationRequire": [
+        "coach"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_jc_d03"
+    },
+    {
+      "id": "a3_jc_d04",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "\"Bana gösterir misin?\" dedi {{child.name}}. {{companion.name}} çok yavaş gösterdi. Bir daha gösterdi. {{child.name}} üçüncüde birlikte yaptı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "natureRequire": [
+        "person"
+      ],
+      "occupationRequire": [
+        "coach"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_jc_d04"
+    },
+    {
+      "id": "a3_kb_d01",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "\"Sen olsan ne yapardın?\" diye sordu {{child.name}}. {{companion.name}} düşündü. \"Önce iyice bakardım,\" dedi. \"Gel, birlikte bakalım.\"",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "natureRequire": [
+        "person"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_kb_d01"
+    },
+    {
+      "id": "a3_kb_d02",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} {{companion.name}}'in kolunu hafifçe çekti. \"Bana gösterir misin?\" dedi. {{companion.name}} işini bıraktı. \"Tabii,\" dedi.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "natureRequire": [
+        "person"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_kb_d02"
+    },
+    {
+      "id": "a3_kb_d03",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "\"Bilmiyorum,\" dedi {{child.name}}. {{companion.name}} güldü. \"Ben de bilmezdim,\" dedi. \"Sorunca öğrendim. Sen de sordun işte.\"",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "natureRequire": [
+        "person"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_kb_d03"
+    },
+    {
+      "id": "a3_kb_d04",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{companion.name}} yere çömeldi. Şimdi boyları aynıydı. \"Anlat bakalım,\" dedi. {{child.name}} baştan sona anlattı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "natureRequire": [
+        "person"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_kb_d04"
+    },
+    {
+      "id": "a3_kb_d05",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} sordu, {{companion.name}} dinledi. Sonra parmağıyla bir yeri gösterdi. \"Şuraya bak,\" dedi. \"Ama acele etme.\"",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "natureRequire": [
+        "person"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_kb_d05"
+    },
+    {
+      "id": "a3_kb_d06",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "\"Yardım eder misin?\" dedi {{child.name}}. \"Ederim,\" dedi {{companion.name}}. \"Ama sen yapacaksın, ben yanında duracağım.\"",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "natureRequire": [
+        "person"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_kb_d06"
+    },
+    {
+      "id": "a3_kb_d07",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{companion.name}} ellerini birbirine sürttü. \"Güzel soru,\" dedi. \"Bunu bana daha önce kimse sormadı.\"",
+      "requiredSlots": [
+        "companion.name"
+      ],
+      "natureRequire": [
+        "person"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_kb_d07"
+    },
+    {
+      "id": "a3_kb_d08",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} üç soru sordu. {{companion.name}} üçüne de cevap verdi. Dördüncüsünde güldü. \"Onu sen bul,\" dedi.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "natureRequire": [
+        "person"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_kb_d08"
+    },
+    {
+      "id": "a3_kb_d09",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{companion.name}} bir kere yaptı, yavaş yavaş. {{child.name}} gözünü ayırmadan baktı. \"Şimdi sen,\" dedi {{companion.name}}.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "natureRequire": [
+        "person"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_kb_d09"
+    },
+    {
+      "id": "a3_kb_d10",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "\"Böyle mi?\" diye sordu {{child.name}}. {{companion.name}} başını salladı. \"Biraz daha yavaş,\" dedi. {{child.name}} yavaşladı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "natureRequire": [
+        "person"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_kb_d10"
+    },
+    {
+      "id": "a3_kb_d11",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} fısıldadı, çünkü biraz utanmıştı. {{companion.name}} eğildi, kulağını uzattı. \"Hiç utanma,\" dedi. \"Sor bakalım.\"",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "natureRequire": [
+        "person"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_kb_d11"
+    },
+    {
+      "id": "a3_kb_d12",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{companion.name}} bir tabure çekti. {{child.name}} üstüne çıktı. Şimdi o da görüyordu. \"Anlat,\" dedi {{child.name}}, \"nasıl oluyor?\"",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "natureRequire": [
+        "person"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_kb_d12"
     }
   ]
 }

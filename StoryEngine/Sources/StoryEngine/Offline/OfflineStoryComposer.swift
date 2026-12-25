@@ -361,6 +361,7 @@ public struct OfflineStoryComposer: Sendable {
                 episode: episode,
                 recentVariants: recentVariants,
                 usedInStory: usedSentences,
+                names: [intent.childName, content.companion.name],
                 render: { TurkishTextRenderer.render($0, slots: slots).text },
                 seed: storySeed,
                 salt: step.salt + ".v"
@@ -475,6 +476,18 @@ public struct OfflineStoryComposer: Sendable {
             return nil
         }()
 
+        // Tek ifadede toplanınca Linux derleyicisi tip çözümünde zaman aşımına
+        // uğruyor. Sıra parmak izinin parçası; değişmez.
+        var identity: [String] = [
+            blueprint.id.rawValue, content.setting.id.rawValue,
+            content.companion.id.rawValue, content.discovery.id.rawValue,
+            intent.childName, intent.seed
+        ]
+        identity += Self.familyKey(intent.family)
+        identity += Self.episodeKey(episode)
+        identity += Self.occasionKey(intent.occasion)
+        for page in pages { identity += page.variantIDs.map(\.rawValue) }
+
         return ComposedStory(
             title: title,
             pages: pages,
@@ -483,15 +496,7 @@ public struct OfflineStoryComposer: Sendable {
             content: content,
             fact: carriedFact,
             seed: intent.seed,
-            fingerprint: StableHash.fingerprint(
-                [blueprint.id.rawValue, content.setting.id.rawValue,
-                 content.companion.id.rawValue, content.discovery.id.rawValue,
-                 intent.childName, intent.seed]
-                + Self.familyKey(intent.family)
-                + Self.episodeKey(episode)
-                + Self.occasionKey(intent.occasion)
-                + pages.flatMap { $0.variantIDs.map(\.rawValue) }
-            ),
+            fingerprint: StableHash.fingerprint(identity),
             recallLineID: recallLineID
         )
     }
@@ -689,22 +694,36 @@ public struct OfflineStoryComposer: Sendable {
         episode: EpisodeContext? = nil,
         recentVariants: [Set<ContentID>] = [],
         usedInStory: Set<String> = [],
+        names: [String] = [],
         render: (String) -> String = { $0 },
         seed: String,
         salt: String
     ) throws -> CatalogVariant {
-        let pool = try self.pool(
+        let whole = try self.pool(
             from: variants, realizing: beat, wanting: length, after: previous,
             closing: closing, state: state, onPage: page, content: content,
             register: register, conflict: conflict,
             family: family, familyMoment: familyMoment, calmEnding: calmEnding,
             safety: safety)
 
+        // 25 Aralık 2026: çocuğun ya da arkadaşın adı satırda düz sözcük olarak
+        // geçiyorsa ("yağmur başlamıştı", çocuk Yağmur) başka satır seçilir.
+        // Tercihtir: başka satır yoksa sayfa yine kurulur.
+        let clear = whole.filter { line in !names.contains { mentions($0, asWordIn: line.text) } }
+        let pool = clear.isEmpty ? whole : clear
+
         // Dünya satırı (19 Kasım 2026): mekânın dünyası için yazılmış satır
         // varsa seçim onlardan yapılır. Havuz (`pool`) aynı kalır, ince sayfa
         // ölçümü değişmez; bugün hiçbir satır dünya bildirmediği için eski
         // masallar bit bit aynı.
-        let world = pool.filter { $0.isWorldLine(for: content.setting) }
+        // 24 Aralık 2026: öncelik yalnızca çocuğun son masallarında okumadığı
+        // dünya satırının. Okunmuşsa bütün havuzdan, soğuma ağırlığıyla seçilir.
+        // 25 Aralık 2026: seri bölümünde "okunmuş" serinin kendi satırlarıdır.
+        let world = pool.filter { line in
+            line.isWorldLine(for: content.setting)
+                && !recentVariants.contains { $0.contains(line.id) }
+                && episode?.avoiding.contains(line.id) != true
+        }
         var choices = world.isEmpty ? pool : world
 
         // An episode prefers a line the series has not used yet: the child
@@ -751,7 +770,30 @@ public struct OfflineStoryComposer: Sendable {
         let first = try pick(choices)
         guard repeats(first) else { return first }
         let unused = choices.filter { !repeats($0) }
-        return unused.isEmpty ? first : try pick(unused)
+        if !unused.isEmpty { return try pick(unused) }
+        let plain = pool.filter { !repeats($0) }
+        return plain.isEmpty ? first : try pick(plain)
+    }
+
+    /// Ad, satırın yazılmış metninde (yuvalar hariç) sözcük olarak geçiyor mu?
+    /// Ekli biçimler de sayılır: "yağmurun", "toprağı". Üç harfe kadar adlarda
+    /// yalnızca yalın hal ve birkaç ek: "Su" suyu yakalar, "sustu"yu yakalamaz.
+    static func mentions(_ name: String, asWordIn template: String) -> Bool {
+        let locale = Locale(identifier: "tr_TR")
+        let name = name.trimmingCharacters(in: .whitespaces).lowercased(with: locale)
+        guard !name.isEmpty else { return false }
+        let text = template
+            .replacingOccurrences(of: "\\{\\{[^}]*\\}\\}", with: " ", options: .regularExpression)
+            .lowercased(with: locale)
+        let words = text.split { !$0.isLetter }.map(String.init)
+        guard name.count > 3 else {
+            return words.contains { word in
+                word == name || word.hasPrefix(name + "y")
+                    || ["da", "de", "dan", "den", "lar", "ler"].contains { word == name + $0 }
+            }
+        }
+        let softened = name.hasSuffix("k") ? String(name.dropLast()) + "ğ" : name
+        return words.contains { $0.hasPrefix(name) || $0.hasPrefix(softened) }
     }
 
     /// The sentences of a rendered line that count as "the same sentence"
@@ -858,6 +900,14 @@ public struct OfflineStoryComposer: Sendable {
                 constraint: "a line for this setting's world", beat: beat, page: page)
         }
 
+        // 0j. Konuk arkadaş yerli satırı söylemez (25 Aralık 2026).
+        //     **Esnemiyor**, 0g ile aynı sebeple.
+        let byGuest = byWorld.filter { $0.suits(companion: content.companion, in: content.setting) }
+        guard !byGuest.isEmpty else {
+            throw OfflineSelectionError.noVariantSatisfying(
+                constraint: "a line a visiting companion can say", beat: beat, page: page)
+        }
+
         // 0a. The Masal ailem character. **Does not degrade**, in either
         //     direction. On a family moment the character must be there: a
         //     story that opens with the child's sister and never mentions her
@@ -866,13 +916,13 @@ public struct OfflineStoryComposer: Sendable {
         //     which is what keeps every story written before FAZ 11 the same.
         let byFamily: [CatalogVariant]
         if familyMoment, let family {
-            byFamily = byWorld.filter { $0.isFamilyLine && $0.suits(family: family) }
+            byFamily = byGuest.filter { $0.isFamilyLine && $0.suits(family: family) }
             guard !byFamily.isEmpty else {
                 throw OfflineSelectionError.noVariantForFamily(
                     relation: family, beat: beat, page: page)
             }
         } else {
-            byFamily = byWorld.filter { !$0.isFamilyLine }
+            byFamily = byGuest.filter { !$0.isFamilyLine }
             guard !byFamily.isEmpty else {
                 throw OfflineSelectionError.noVariantForRole(
                     role: content.castRole, beat: beat, page: page)
