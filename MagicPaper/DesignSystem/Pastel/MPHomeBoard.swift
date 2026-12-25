@@ -311,8 +311,8 @@ struct HomeTonightCard: View {
 
 // MARK: - Mod karosu (27 Kasım 2026)
 
-/// "Yeni bir masal yaz"ın resimli karosu: modun illüstrasyonu (`Scenes/mode-*`,
-/// yatak, filiz, çadır), altında adı. Üçü yan yana; en büyük yazıda liste
+/// "Yeni bir masal yaz"ın resimli karosu: modun sahnesi (`ModeScene`: uyuyan ay,
+/// büyüteç, balon) karonun üstünü doldurur, altında adı. Üçü yan yana; en büyük yazıda liste
 /// satırına (`HomeModeRow`) döner. Okumayan çocuk modu resminden tanır.
 struct HomeModeArtTile: View {
     let mode: StoryMode
@@ -323,7 +323,7 @@ struct HomeModeArtTile: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.accessibilityVoiceOverEnabled) private var voiceOver
     @Environment(\.mpReaderZoom) private var zoom
-    /// Dokununca resmin içi yakınlaşır ve ışığı yanar; sayfa oradan büyür.
+    /// Dokununca resmin içi yakınlaşır ve öznesi kıpırdar; sayfa oradan büyür.
     @State private var entering = false
 
     static func zoomID(_ mode: StoryMode) -> String { "mode-\(mode)" }
@@ -341,24 +341,19 @@ struct HomeModeArtTile: View {
     var body: some View {
         Button(action: enter) {
             VStack(spacing: MPSpacing.sm) {
-                Image(mode.sceneAsset).resizable().aspectRatio(contentMode: .fit)
-                    .scaleEffect(entering && !reduceMotion ? 1.22 : 1, anchor: .bottom)
-                    .overlay {
-                        RadialGradient(colors: [MP.C.introStar.opacity(0.55), MP.C.introStar.opacity(0)],
-                                       center: .center, startRadius: 0, endRadius: Self.artHeight * 0.8)
-                            .opacity(entering ? 1 : 0)
-                    }
-                    .clipShape(RoundedRectangle(cornerRadius: MPRadius.md, style: .continuous))
-                    .frame(height: Self.artHeight)
-                    .accessibilityHidden(true)
+                ModeScene(mode: mode, stirred: entering)
+                    .scaleEffect(entering && !reduceMotion ? 1.12 : 1)
+                    .aspectRatio(Self.artRatio, contentMode: .fit)
+                    .clipShape(UnevenRoundedRectangle(topLeadingRadius: MPRadius.card, topTrailingRadius: MPRadius.card,
+                                                      style: .continuous))
                 Text(mode.title).mpText(.supporting).fontWeight(.bold).foregroundStyle(MPColor.textPrimary)
                     .multilineTextAlignment(.center)
                     .lineLimit(2, reservesSpace: true)
                     .fixedSize(horizontal: false, vertical: true)
+                    .padding(.horizontal, MPSpacing.xs)
             }
-            .padding(.vertical, MPSpacing.md)
-            .padding(.horizontal, MPSpacing.xs)
-            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .padding(.bottom, MPSpacing.md)
+            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
             .mpKidSurface(mode.tone.soft, edge: mode.tone.edge)
             .overlay {
                 if emphasized {
@@ -373,5 +368,6 @@ struct HomeModeArtTile: View {
         .accessibilityHint("Masalda kimlerin olacağını seçmeye geçer")
     }
 
-    private static let artHeight: CGFloat = 80
+    /// Resmin en/boy oranı.
+    private static let artRatio: CGFloat = 1
 }

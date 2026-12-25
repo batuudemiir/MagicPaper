@@ -760,6 +760,7 @@
     },
     {
       "id": "w_cn_wc56_02",
+      "localCompanionOnly": true,
       "visual": [{"subject": "companion", "presence": "present", "states": ["glad"]}],
       "visualReview": "auto",
       "text": "{{child.name}} {{companion.name}}'e o ülkenin dilinde teşekkür etti. Doğru söyleyip söylemediğini bilmiyordu ama {{companion.name}} gülümsedi.",
@@ -853,6 +854,444 @@
       "settingTags": [
         "history"
       ]
+    },
+    {
+      "id": "a5_sk_wcs_01",
+      "text": "O gece {{child.name}} yatağından gökyüzünü görmeye çalıştı. Pencereye tek bir yıldız sığıyordu. \"Sen yetersin,\" dedi ona. Sonra perdeyi aralık bıraktı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "space",
+        "sky"
+      ],
+      "lengthClass": "solo",
+      "move": "a5_sk_wcs_01"
+    },
+    {
+      "id": "a5_sk_wcs_02",
+      "text": "Dönüş yolunda {{child.name}} arkasına üç kez baktı. Gökyüzü her seferinde oradaydı. Üçüncüde el salladı ve şarkı söyleyerek eve döndü.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "space",
+        "sky"
+      ],
+      "lengthClass": "solo",
+      "move": "a5_sk_wcs_02"
+    },
+    {
+      "id": "a5_sk_wcs_03",
+      "text": "{{child.name}} akşam bir kâğıda küçük noktalar koydu. Noktaları birleştirince bugünkü yol çıktı. Kâğıdı yatağının başucuna, yastığının hizasına astı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "space",
+        "sky"
+      ],
+      "lengthClass": "solo",
+      "move": "a5_sk_wcs_03"
+    },
+    {
+      "id": "a5_sk_wcp_01",
+      "text": "Gökyüzü arkalarında kaldı ama hiç uzaklaşmadı. {{child.name}} eve varana kadar gözünü ondan ayırmadı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "space",
+        "sky"
+      ],
+      "lengthClass": "paired",
+      "move": "a5_sk_wcp_01"
+    },
+    {
+      "id": "a5_sk_wcp_02",
+      "text": "{{child.name}} en parlak yıldıza iyi geceler dedi. Yıldız da bir kez göz kırptı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "space",
+        "sky"
+      ],
+      "lengthClass": "paired",
+      "move": "a5_sk_wcp_02"
+    },
+    {
+      "id": "a5_sk_wcp_03",
+      "text": "Eve varınca {{child.name}} ışığı söndürdü. Penceresinde hâlâ bir avuç yıldız vardı, onları saydı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "space",
+        "sky"
+      ],
+      "lengthClass": "paired",
+      "move": "a5_sk_wcp_03"
+    },
+    {
+      "id": "a5_se_wcs_01",
+      "text": "Eve varınca {{child.name}} ayakkabısını ters çevirdi. İçinden bir avuç kum döküldü. Kumu bir kavanoza koydu ve üstüne bugünün adını yazdı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "sea",
+        "beach",
+        "island"
+      ],
+      "lengthClass": "solo",
+      "move": "a5_se_wcs_01"
+    },
+    {
+      "id": "a5_se_wcs_02",
+      "text": "Yatakta {{child.name}} gözlerini kapatınca hâlâ sallanıyor gibiydi. Yorganı küçük bir dalga gibi kabarıp indi. O dalganın üstünde uyuyakaldı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "sea",
+        "beach",
+        "island"
+      ],
+      "lengthClass": "solo",
+      "move": "a5_se_wcs_02"
+    },
+    {
+      "id": "a5_se_wcs_03",
+      "text": "Dönüşte {{child.name}} dudağını yaladı. Tuzluydu. \"Denizden bir parça da bende kaldı,\" dedi ve bunu bütün yol boyunca söyledi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "sea",
+        "beach",
+        "island"
+      ],
+      "lengthClass": "solo",
+      "move": "a5_se_wcs_03"
+    },
+    {
+      "id": "a5_se_wcp_01",
+      "text": "Denizin sesi eve kadar gelmedi ama {{child.name}} onu ağzıyla yaptı: \"Fışş, fışş.\"",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "sea",
+        "beach",
+        "island"
+      ],
+      "lengthClass": "paired",
+      "move": "a5_se_wcp_01"
+    },
+    {
+      "id": "a5_se_wcp_02",
+      "text": "{{child.name}} mayosunu ipe astı. Damlalar yere düştükçe hepsine tek tek iyi geceler dedi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "sea",
+        "beach",
+        "island"
+      ],
+      "lengthClass": "paired",
+      "move": "a5_se_wcp_02"
+    },
+    {
+      "id": "a5_se_wcp_03",
+      "text": "Islak ayak izleri evin kapısına kadar gitti. Sonuncusunun yanında {{child.name}} duruyor, gülüyordu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "sea",
+        "beach",
+        "island"
+      ],
+      "lengthClass": "paired",
+      "move": "a5_se_wcp_03"
+    },
+    {
+      "id": "a5_sp_wcs_01",
+      "occupationExclude": ["baker", "postman", "teacher"],
+      "text": "{{child.name}} eve varınca ayakkabılarını çıkardı. İkisi de tozluydu ve biraz yamuk duruyordu. {{child.name}} onları düzeltti. \"Siz de iyi oynadınız,\" dedi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "sports"
+      ],
+      "lengthClass": "solo",
+      "move": "a5_sp_wcs_01"
+    },
+    {
+      "id": "a5_sp_wcs_02",
+      "occupationExclude": ["baker", "postman", "teacher"],
+      "text": "Akşam {{child.name}} herkese hareketi gösterdi, hem de pijamalarıyla. Halının üstünde bir kere, yatağın yanında bir kere. Üçüncüsünü rüyasına bıraktı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "sports"
+      ],
+      "lengthClass": "solo",
+      "move": "a5_sp_wcs_02"
+    },
+    {
+      "id": "a5_sp_wcs_03",
+      "occupationExclude": ["baker", "postman", "teacher"],
+      "text": "Dönüşte {{child.name}} çizgilere basmadan yürüdü. Bacakları yorgundu, adımları küçüldü. Kapıya gelince son kez zıpladı, zile ancak öyle yetişti.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "sports"
+      ],
+      "lengthClass": "solo",
+      "move": "a5_sp_wcs_03"
+    },
+    {
+      "id": "a5_sp_wcp_01",
+      "occupationExclude": ["baker", "postman", "teacher"],
+      "text": "{{child.name}} bütün gün koşmuştu. Yatağa uzanınca bacakları \"oh\" dedi, o da onlara güldü.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "sports"
+      ],
+      "lengthClass": "paired",
+      "move": "a5_sp_wcp_01"
+    },
+    {
+      "id": "a5_sp_wcp_02",
+      "occupationExclude": ["baker", "postman", "teacher"],
+      "text": "{{child.name}} terini sildi, suyunu içti. Eve kadar hiç koşmadı, bu akşam yürümek güzeldi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "sports"
+      ],
+      "lengthClass": "paired",
+      "move": "a5_sp_wcp_02"
+    },
+    {
+      "id": "a5_sp_wcp_03",
+      "occupationExclude": ["baker", "postman", "teacher"],
+      "text": "Dizinde kocaman bir toz lekesi kalmıştı. {{child.name}} onu banyoda en son yıkadı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "sports"
+      ],
+      "lengthClass": "paired",
+      "move": "a5_sp_wcp_03"
+    },
+    {
+      "id": "a5_wi_wcs_01",
+      "occupationExclude": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
+      "text": "{{child.name}} banyoda ellerini üç kere yıkadı. Tırnaklarının altında biraz toprak kaldı. Onu çıkarmadı. Uyurken avucunu yüzüne yaklaştırdı, toprak kokuyordu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "forest",
+        "garden",
+        "mountain",
+        "meadow",
+        "nature",
+        "river",
+        "bridge",
+        "hamlet"
+      ],
+      "lengthClass": "solo",
+      "move": "a5_wi_wcs_01"
+    },
+    {
+      "id": "a5_wi_wcs_02",
+      "occupationExclude": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
+      "text": "Dönüşte {{child.name}} her kuşa iyi akşamlar dedi. Çoğu cevap verdi. Kapıya gelince hâlâ ötüyordu, ama ötüşünü yalnız kendisi anlıyordu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "forest",
+        "garden",
+        "mountain",
+        "meadow",
+        "nature",
+        "river",
+        "bridge",
+        "hamlet"
+      ],
+      "lengthClass": "solo",
+      "move": "a5_wi_wcs_02"
+    },
+    {
+      "id": "a5_wi_wcs_03",
+      "occupationExclude": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
+      "text": "{{child.name}} çizmelerini kapının önüne koydu. Birinin üstünde minik bir salyangoz vardı. {{child.name}} onu saksıya bıraktı. \"Bu gece bizde kal,\" dedi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "forest",
+        "garden",
+        "mountain",
+        "meadow",
+        "nature",
+        "river",
+        "bridge",
+        "hamlet"
+      ],
+      "lengthClass": "solo",
+      "move": "a5_wi_wcs_03"
+    },
+    {
+      "id": "a5_wi_wcp_01",
+      "occupationExclude": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
+      "text": "{{child.name}} saçından küçük bir ot parçası çıkardı. Onu kitabının arasına koydu, yarın bakacaktı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "forest",
+        "garden",
+        "mountain",
+        "meadow",
+        "nature",
+        "river",
+        "bridge",
+        "hamlet"
+      ],
+      "lengthClass": "paired",
+      "move": "a5_wi_wcp_01"
+    },
+    {
+      "id": "a5_wi_wcp_02",
+      "occupationExclude": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
+      "text": "Akşam rüzgârı pencereye vurdu. {{child.name}} o rüzgârı tanıyordu, bütün gün birlikte dolaşmışlardı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "forest",
+        "garden",
+        "mountain",
+        "meadow",
+        "nature",
+        "river",
+        "bridge",
+        "hamlet"
+      ],
+      "lengthClass": "paired",
+      "move": "a5_wi_wcp_02"
+    },
+    {
+      "id": "a5_wi_wcp_03",
+      "occupationExclude": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
+      "text": "{{child.name}} cebindeki üç taşı yan yana dizdi. En küçüğü en uzaktan gelmişti.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "forest",
+        "garden",
+        "mountain",
+        "meadow",
+        "nature",
+        "river",
+        "bridge",
+        "hamlet"
+      ],
+      "lengthClass": "paired",
+      "move": "a5_wi_wcp_03"
+    },
+    {
+      "id": "a5_re_wcs_01",
+      "text": "Eve dönünce {{child.name}} su bardağını ışığa tuttu. İçinde ne balık vardı ne mercan. Yine de bir \"blup\" yaptı ve güldü.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "underwater"
+      ],
+      "lengthClass": "solo",
+      "move": "a5_re_wcs_01"
+    },
+    {
+      "id": "a5_re_wcs_02",
+      "text": "O gece {{child.name}} yatağında kollarını yavaşça açıp kapattı. Odanın içinde sessiz, renkli balıklar geziyordu. Sonuncusu geçerken gözleri kapandı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "underwater"
+      ],
+      "lengthClass": "solo",
+      "move": "a5_re_wcs_02"
+    },
+    {
+      "id": "a5_re_wcp_01",
+      "text": "{{child.name}} mayosunu ipe astı. Üstünde bir balık pulu parlıyordu, onu kutusuna koydu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "underwater"
+      ],
+      "lengthClass": "paired",
+      "move": "a5_re_wcp_01"
+    },
+    {
+      "id": "a5_re_wcp_02",
+      "text": "{{child.name}} banyoda eliyle köpükten bir baloncuk yaptı ve balıklara iyi geceler dedi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "underwater"
+      ],
+      "lengthClass": "paired",
+      "move": "a5_re_wcp_02"
     }
   ]
 }

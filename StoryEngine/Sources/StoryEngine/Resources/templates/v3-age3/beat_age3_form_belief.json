@@ -130,6 +130,151 @@
       ],
       "move": "tp_s34_fb_tp_01",
       "lengthClass": "solo"
+    },
+    {
+      "id": "a3_fb_d01",
+      "text": "\"Belki içinde biri vardır,\" dedi {{child.name}}. Pek emin değildi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "register": "tentative",
+      "lengthClass": "paired",
+      "move": "a3_fb_d01"
+    },
+    {
+      "id": "a3_fb_d02",
+      "text": "\"Belki bizi bekliyordur,\" dedi {{child.name}}. Başını yana eğdi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "register": "tentative",
+      "lengthClass": "paired",
+      "move": "a3_fb_d02"
+    },
+    {
+      "id": "a3_fb_d03",
+      "text": "\"Bu bir devin düğmesi!\" dedi {{child.name}}. Hiç düşünmeden söyledi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "register": "certain",
+      "lengthClass": "paired",
+      "move": "a3_fb_d03"
+    },
+    {
+      "id": "a3_fb_d04",
+      "text": "\"Bu kesin bir kralın!\" dedi {{child.name}}. Çok emindi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "register": "certain",
+      "lengthClass": "paired",
+      "move": "a3_fb_d04"
+    },
+    {
+      "id": "a3_fbs_d01",
+      "text": "{{child.name}} çömelip yere bir çizgi çizdi. \"Belki buradan başlarsam olur,\" dedi. Çizginin arkasına geçti.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_fbs_d01"
+    },
+    {
+      "id": "a3_fbs_d02",
+      "text": "\"Belki dizlerimi bükersem olur,\" dedi {{child.name}}. Dizlerini büktü, sonra düzeltti. Yine büktü.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_fbs_d02"
+    },
+    {
+      "id": "a3_fbs_d03",
+      "text": "{{child.name}} ayakkabılarını çıkardı. \"Belki çıplak ayakla daha kolaydır,\" dedi. Yer ayağını gıdıkladı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_fbs_d03"
+    },
+    {
+      "id": "a3_fbs_d04",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "\"Sence nasıl olur?\" diye sordu {{companion.name}}. {{child.name}} düşündü. \"Belki önce yavaş, sonra daha yavaş.\"",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_fbs_d04"
+    },
+    {
+      "id": "a3_fbs_d05",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} {{companion.name}}'in nasıl zıpladığına baktı. \"Belki ben de öyle yaparım,\" dedi.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_fbs_d05"
+    },
+    {
+      "id": "a3_fbs_d06",
+      "text": "{{child.name}} kollarını yana açtı. \"Belki kuş gibi durursam düşmem,\" dedi. Bir ayağını kaldırdı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_fbs_d06"
+    },
+    {
+      "id": "a3_fbs_d07",
+      "text": "\"Belki önce saymak gerekir,\" dedi {{child.name}}. Bir, iki, üç. Ayakları sayıyla birlikte oynadı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_fbs_d07"
+    },
+    {
+      "id": "a3_fbs_d08",
+      "visual": [
+        {
+          "subject": "discovery",
+          "presence": "present",
+          "states": []
+        },
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} {{discovery.name}}'e uzun uzun baktı. \"Belki ikimiz birlikte yaparsak olur,\" dedi. {{companion.name}} yaklaştı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name",
+        "discovery.name"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_fbs_d08"
     }
   ]
 }

@@ -307,7 +307,10 @@ final class RefrainAwareMeasurementTests: XCTestCase {
     /// düşük: ölçü gerçekten nakaratı ayıklıyor.
     func testARefrainIsLeftOutOfTheSecondRate() {
         let band = AgeBand(lowerBound: 3, upperBound: 4)
-        let seeds = (1...30).map { "rf-\($0)" }
+        // 90 tohum (25 Aralık 2026, önce 30): ölçü masallar arası tekrarı sayar;
+        // havuz büyüyünce nakaratlı kol 30 masalda kendini tekrar edecek kadar
+        // çıkmıyordu.
+        let seeds = (1...90).map { "rf-\($0)" }
         // Nakaratlı kol standart arklı charge: 23 Ekim'den beri öğrenelim onu
         // kabul ediyor.
         let report = VariationReport.measure(

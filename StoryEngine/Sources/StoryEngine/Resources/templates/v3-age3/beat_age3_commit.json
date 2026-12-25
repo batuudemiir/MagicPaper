@@ -41,6 +41,10 @@
     },
     {
       "id": "cm3_04",
+      "natureRequire": [
+        "animal",
+        "fantastic"
+      ],
       "visual": [{"subject": "companion", "presence": "present", "states": []}],
       "visualReview": "auto",
       "text": "{{child.name}} bir karar verdi. Bugün başka hiçbir şey yapmayacaktı. Bugün {{companion.name}}'e bakacaktı.",
@@ -53,6 +57,10 @@
     },
     {
       "id": "cm3_05",
+      "natureRequire": [
+        "animal",
+        "fantastic"
+      ],
       "visual": [{"subject": "companion", "presence": "present", "states": []}],
       "visualReview": "auto",
       "text": "\"Sana bakabilir miyim?\" diye sordu {{child.name}}. {{companion.name}} başını salladı. Böylece başladılar.",
@@ -65,6 +73,10 @@
     },
     {
       "id": "cm3_06",
+      "natureRequire": [
+        "animal",
+        "fantastic"
+      ],
       "visual": [{"subject": "companion", "presence": "present", "states": []}],
       "visualReview": "auto",
       "text": "{{child.name}} oyununu bir kenara bıraktı. Oyun bekleyebilirdi. Şimdi {{companion.name}} vardı.",
@@ -77,6 +89,10 @@
     },
     {
       "id": "cm3_07",
+      "natureRequire": [
+        "animal",
+        "fantastic"
+      ],
       "visual": [{"subject": "companion", "presence": "present", "states": []}],
       "visualReview": "auto",
       "text": "{{child.name}} kollarını sıvadı. Sonra {{companion.name}}'e döndü. \"Şimdi sıra bende,\" dedi.",
@@ -116,6 +132,10 @@
     },
     {
       "id": "cm3h_03",
+      "natureRequire": [
+        "animal",
+        "fantastic"
+      ],
       "visual": [{"subject": "companion", "presence": "present", "states": []}],
       "visualReview": "auto",
       "text": "\"Birlikte bakalım mı?\" dedi {{child.name}}. {{companion.name}} başını salladı.",
@@ -158,6 +178,802 @@
       "castRoles": [
         "needsCare"
       ]
+    },
+    {
+      "id": "a3_cm_d01",
+      "text": "\"Ben hazırım,\" dedi {{child.name}}. Ayakkabısını sıkıca bağladı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_cm_d01"
+    },
+    {
+      "id": "a3_cm_d02",
+      "text": "{{child.name}} ceplerini yokladı, sonra \"Başlayalım,\" dedi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_cm_d02"
+    },
+    {
+      "id": "a3_cm_d03",
+      "text": "\"Bunu birlikte çözeriz,\" dedi {{child.name}}.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_cm_d03"
+    },
+    {
+      "id": "a3_cm_d04",
+      "natureRequire": [
+        "animal",
+        "fantastic"
+      ],
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} {{companion.name}}'e baktı. \"Başlıyor muyuz?\" dedi.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_cm_d04"
+    },
+    {
+      "id": "a3_cm_d05",
+      "text": "\"Önce bir bakayım,\" dedi {{child.name}} ve yaklaştı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_cm_d05"
+    },
+    {
+      "id": "a3_cm_d06",
+      "natureRequire": [
+        "animal",
+        "fantastic"
+      ],
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "\"Hazır mısın?\" diye sordu {{companion.name}}. {{child.name}} hazırdı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_cm_d06"
+    },
+    {
+      "id": "a3_cms_d01",
+      "natureRequire": [
+        "animal",
+        "fantastic"
+      ],
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} {{companion.name}}'in yanına çömeldi. \"Ne istersen söyle,\" dedi. \"Ben dinliyorum.\"",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_cms_d01"
+    },
+    {
+      "id": "a3_cms_d02",
+      "natureRequire": [
+        "animal",
+        "fantastic"
+      ],
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} elindekini yere koydu. İki eli boş kaldı. Artık {{companion.name}}'e yardım edebilirdi.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_cms_d02"
+    },
+    {
+      "id": "a3_cms_d03",
+      "text": "\"Gitmiyorum,\" dedi {{child.name}}. Ayakkabılarını çıkardı, bağdaş kurdu. Burada epey kalacaktı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_cms_d03"
+    },
+    {
+      "id": "a3_cms_d04",
+      "text": "{{child.name}} parmaklarıyla saydı. \"Önce bakacağım, sonra yardım edeceğim,\" dedi. \"Sonra yine bakacağım.\"",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_cms_d04"
+    },
+    {
+      "id": "a3_sk_cms_01",
+      "text": "{{child.name}} gökyüzüne baktı, sonra önüne. \"Önce burası,\" dedi. Yıldızlar biraz bekleyebilirdi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "space",
+        "sky"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_sk_cms_01"
+    },
+    {
+      "id": "a3_sk_cms_02",
+      "text": "{{child.name}} en parlak yıldızı gösterdi. \"O yandıkça ben buradayım,\" dedi. Sonra işe başladı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "space",
+        "sky"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_sk_cms_02"
+    },
+    {
+      "id": "a3_sk_cms_03",
+      "text": "Gökyüzü kocamandı, {{child.name}} küçücüktü. Yine de öne çıktı. \"Ben yaparım,\" dedi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "space",
+        "sky"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_sk_cms_03"
+    },
+    {
+      "id": "a3_sk_cmp_01",
+      "text": "{{child.name}} bir yıldız seçti. \"O yana gidelim,\" dedi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "space",
+        "sky"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_sk_cmp_01"
+    },
+    {
+      "id": "a3_sk_cmp_02",
+      "text": "\"Yukarı da bakarız, aşağı da,\" dedi {{child.name}}.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "space",
+        "sky"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_sk_cmp_02"
+    },
+    {
+      "id": "a3_sk_cmp_03",
+      "text": "{{child.name}} gökyüzüne el salladı. \"Haydi, başlıyoruz!\" dedi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "space",
+        "sky"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_sk_cmp_03"
+    },
+    {
+      "id": "a3_se_cms_01",
+      "text": "Dalga geldi, dalga gitti. {{child.name}} ise yerinden ayrılmadı. \"Ben kalıyorum,\" dedi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "sea",
+        "beach",
+        "island"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_se_cms_01"
+    },
+    {
+      "id": "a3_se_cms_02",
+      "text": "{{child.name}} paçalarını kıvırdı. Su bileklerine geldi, serindi. \"Ben hazırım,\" dedi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "sea",
+        "beach",
+        "island"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_se_cms_02"
+    },
+    {
+      "id": "a3_se_cms_03",
+      "text": "\"Önce bu, sonra yüzmek,\" dedi {{child.name}}. Kovasını kenara koydu. Kova biraz bekleyebilirdi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "sea",
+        "beach",
+        "island"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_se_cms_03"
+    },
+    {
+      "id": "a3_se_cmp_01",
+      "text": "\"Dalga gidince başlarız,\" dedi {{child.name}}. Dalga gitti.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "sea",
+        "beach",
+        "island"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_se_cmp_01"
+    },
+    {
+      "id": "a3_se_cmp_02",
+      "text": "{{child.name}} paçalarını kıvırdı. \"Haydi,\" dedi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "sea",
+        "beach",
+        "island"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_se_cmp_02"
+    },
+    {
+      "id": "a3_se_cmp_03",
+      "text": "\"Kıyıdaki maviye bakalım,\" dedi {{child.name}}.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "sea",
+        "beach",
+        "island"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_se_cmp_03"
+    },
+    {
+      "id": "a3_sp_cms_01",
+      "occupationExclude": ["baker", "postman", "teacher"],
+      "text": "{{child.name}} ayakkabısının bağını sıktı. Çoraplarını yukarı çekti. \"Tamam,\" dedi, \"ben buradayım.\"",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "sports"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_sp_cms_01"
+    },
+    {
+      "id": "a3_sp_cms_02",
+      "occupationExclude": ["baker", "postman", "teacher"],
+      "text": "\"Koşmak sonra,\" dedi {{child.name}}. Yere oturdu, ayaklarını topladı. Şimdi burada kalacaktı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "sports"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_sp_cms_02"
+    },
+    {
+      "id": "a3_sp_cms_03",
+      "occupationExclude": ["baker", "postman", "teacher"],
+      "text": "{{child.name}} üç kere zıpladı. Bir, iki, üç! Sonra durdu. \"Isındım,\" dedi, \"şimdi başlıyorum.\"",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "sports"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_sp_cms_03"
+    },
+    {
+      "id": "a3_sp_cmp_01",
+      "occupationExclude": ["baker", "postman", "teacher"],
+      "text": "\"Dizler hazır, kollar hazır,\" dedi {{child.name}}.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "sports"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_sp_cmp_01"
+    },
+    {
+      "id": "a3_sp_cmp_02",
+      "occupationExclude": ["baker", "postman", "teacher"],
+      "text": "{{child.name}} ellerini birbirine vurdu. \"Haydi oyuna!\" dedi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "sports"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_sp_cmp_02"
+    },
+    {
+      "id": "a3_sp_cmp_03",
+      "occupationExclude": ["baker", "postman", "teacher"],
+      "text": "{{child.name}} yere bir çizgi çizdi. \"Buradan başlıyoruz.\"",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "sports"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_sp_cmp_03"
+    },
+    {
+      "id": "a3_wi_cms_01",
+      "occupationExclude": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
+      "text": "{{child.name}} yumuşak bir yer buldu, oturdu. \"Kuşlar gibi beklerim,\" dedi. Kuşlar da oradaydı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "forest",
+        "garden",
+        "mountain",
+        "meadow",
+        "nature",
+        "river",
+        "bridge",
+        "hamlet"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_wi_cms_01"
+    },
+    {
+      "id": "a3_wi_cms_02",
+      "occupationExclude": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
+      "text": "{{child.name}} cebindeki taşları yere dizdi. \"Bunlar burada dursun,\" dedi. \"Ben de buradayım.\"",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "forest",
+        "garden",
+        "mountain",
+        "meadow",
+        "nature",
+        "river",
+        "bridge",
+        "hamlet"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_wi_cms_02"
+    },
+    {
+      "id": "a3_wi_cms_03",
+      "occupationExclude": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
+      "text": "Bir kuş uçup gitti. {{child.name}} gitmedi. \"Ben kalıyorum,\" dedi ve kollarını sıvadı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "forest",
+        "garden",
+        "mountain",
+        "meadow",
+        "nature",
+        "river",
+        "bridge",
+        "hamlet"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_wi_cms_03"
+    },
+    {
+      "id": "a3_wi_cmp_01",
+      "occupationExclude": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
+      "text": "{{child.name}} çizmelerini yere vurdu. \"Haydi,\" dedi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "forest",
+        "garden",
+        "mountain",
+        "meadow",
+        "nature",
+        "river",
+        "bridge",
+        "hamlet"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_wi_cmp_01"
+    },
+    {
+      "id": "a3_wi_cmp_02",
+      "occupationExclude": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
+      "text": "\"Karınca gibi gideriz,\" dedi {{child.name}}. \"Adım adım.\"",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "forest",
+        "garden",
+        "mountain",
+        "meadow",
+        "nature",
+        "river",
+        "bridge",
+        "hamlet"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_wi_cmp_02"
+    },
+    {
+      "id": "a3_wi_cmp_03",
+      "occupationExclude": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
+      "text": "{{child.name}} yerden bir dal aldı. \"Yola çıkalım!\"",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "forest",
+        "garden",
+        "mountain",
+        "meadow",
+        "nature",
+        "river",
+        "bridge",
+        "hamlet"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_wi_cmp_03"
+    },
+    {
+      "id": "a3_ct_cms_01",
+      "text": "Herkes bir yere gidiyordu. {{child.name}} gitmedi, bir kenara oturdu. \"Ben buradayım,\" dedi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "city"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_ct_cms_01"
+    },
+    {
+      "id": "a3_ct_cms_02",
+      "text": "{{child.name}} vitrinlere bir daha baktı, sonra döndü. \"Oyuncaklar beklesin,\" dedi. \"Şimdi bu var.\"",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "city"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_ct_cms_02"
+    },
+    {
+      "id": "a3_ct_cms_03",
+      "text": "Bir çan çaldı: dan! {{child.name}} ayağa kalktı. \"Tamam,\" dedi, \"ben başlıyorum.\"",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "city"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_ct_cms_03"
+    },
+    {
+      "id": "a3_ct_cmp_01",
+      "text": "\"Elimi tut, gidelim,\" dedi {{child.name}}.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "city"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_ct_cmp_01"
+    },
+    {
+      "id": "a3_ct_cmp_02",
+      "text": "\"Önce şu köşe,\" dedi {{child.name}}. Köşeyi gösterdi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "city"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_ct_cmp_02"
+    },
+    {
+      "id": "a3_ct_cmp_03",
+      "text": "{{child.name}} şapkasını düzeltti. \"Şehir büyük, biz de hazırız.\"",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "city"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_ct_cmp_03"
+    },
+    {
+      "id": "a3_cn_cms_01",
+      "text": "Burası evden çok uzaktı. {{child.name}} yine de yere oturdu. \"Ben buradayım,\" dedi. \"Gitmiyorum.\"",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "country"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_cn_cms_01"
+    },
+    {
+      "id": "a3_cn_cms_02",
+      "text": "{{child.name}} çantasını sırtından indirdi. Uzun bir yoldan gelmişti. \"Şimdi bunu yapacağım,\" dedi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "country"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_cn_cms_02"
+    },
+    {
+      "id": "a3_cn_cms_03",
+      "text": "\"Burada nasıl yapılıyor?\" diye sordu {{child.name}}. İyice baktı. Sonra kollarını sıvadı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "country"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_cn_cms_03"
+    },
+    {
+      "id": "a3_cn_cmp_01",
+      "text": "{{child.name}} çantasını sırtına taktı. \"Keşfe çıkıyoruz!\" dedi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "country"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_cn_cmp_01"
+    },
+    {
+      "id": "a3_cn_cmp_02",
+      "text": "\"Bu yolu hiç görmedim,\" dedi {{child.name}}. \"Görelim.\"",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "country"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_cn_cmp_02"
+    },
+    {
+      "id": "a3_cn_cmp_03",
+      "text": "{{child.name}} yeni kelimeyi söyledi. \"Bu, 'haydi' demek.\"",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "country"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_cn_cmp_03"
+    },
+    {
+      "id": "a3_hs_cms_01",
+      "text": "{{child.name}} eski bir basamağa oturdu. Taş çok uzun zamandır bekliyordu. \"Ben de beklerim,\" dedi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "history"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_hs_cms_01"
+    },
+    {
+      "id": "a3_hs_cms_02",
+      "text": "{{child.name}} iki taşın arasında durdu. \"Burada kalacağım,\" dedi. Sesi taşlardan geri geldi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "history"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_hs_cms_02"
+    },
+    {
+      "id": "a3_hs_cms_03",
+      "text": "\"Gezmek sonra,\" dedi {{child.name}}. Çantasını duvarın dibine koydu. \"Şimdi buradayım.\"",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "history"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_hs_cms_03"
+    },
+    {
+      "id": "a3_hs_cmp_01",
+      "text": "\"Eski günlere gidiyoruz,\" dedi {{child.name}}. \"Haydi!\"",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "history"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_hs_cmp_01"
+    },
+    {
+      "id": "a3_hs_cmp_02",
+      "text": "{{child.name}} elini duvara koydu. \"Buradan başlayalım,\" dedi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "history"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_hs_cmp_02"
+    },
+    {
+      "id": "a3_hs_cmp_03",
+      "text": "\"Yavaş yavaş bakalım,\" dedi {{child.name}}. \"Hiçbirini atlamayalım.\"",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "history"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_hs_cmp_03"
+    },
+    {
+      "id": "a3_re_cms_01",
+      "text": "Balıklar oyuna çağırdı. {{child.name}} başını salladı. \"Önce bu,\" dedi. Balıklar biraz bekledi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "underwater"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_re_cms_01"
+    },
+    {
+      "id": "a3_re_cms_02",
+      "text": "{{child.name}} bir mercanın yanına yerleşti. \"Ben buradayım,\" dedi. Ağzından üç baloncuk çıktı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "underwater"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_re_cms_02"
+    },
+    {
+      "id": "a3_re_cmp_01",
+      "text": "\"Balıkların gittiği yana gidelim,\" dedi {{child.name}}.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "underwater"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_re_cmp_01"
+    },
+    {
+      "id": "a3_re_cmp_02",
+      "text": "{{child.name}} kollarını açtı. \"Haydi, süzülelim!\" dedi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "underwater"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_re_cmp_02"
     }
   ]
 }

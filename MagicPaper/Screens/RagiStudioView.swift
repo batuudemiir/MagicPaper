@@ -85,6 +85,7 @@ struct RagiStudioView: View {
                                theme: game == .blanket ? .night : .cream, accent: MPColor.actionPrimary, isCurrent: true,
                                dayGame: game, onClose: {})
             .environmentObject(app)
+            .onAppear { MPBadgeNews.shared.fresh = MPDebugLaunch.badgeEnding.map { [$0] } ?? [] }
     }
 
     private var stage: some View {

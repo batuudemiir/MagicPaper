@@ -198,7 +198,7 @@ final class FirebaseAccountAuth: AccountAuth {
             default: return .failed
             }
         }
-        if nsError.domain == NSURLErrorDomain { return .offline }
+        if FirebaseFailure.isOffline(error) { return .offline }
         return .failed
     }
 

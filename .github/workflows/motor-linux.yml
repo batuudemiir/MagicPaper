@@ -1,0 +1,27 @@
+name: Motor testleri (Linux)
+
+# StoryEngine paketinin bütün testleri, Linux'ta (24 Aralık 2026). macOS
+# makinesi sırada beklettiği için PR'ın motor kontrolü burada; gece macOS turu
+# (`motor-denetimi.yml`) aynen sürer. Release derlemesi: testler iyileştirilmiş
+# motorla birkaç kat hızlı koşuyor.
+
+on:
+  pull_request:
+    paths:
+    - 'StoryEngine/**'
+    - '.github/workflows/motor-linux.yml'
+
+concurrency:
+  group: motor-linux-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    container: swift:6.1-noble
+    timeout-minutes: 60
+    steps:
+    - uses: actions/checkout@v4
+    - name: Bütün motor testleri
+      working-directory: StoryEngine
+      run: swift test -c release -Xswiftc -enable-testing --parallel

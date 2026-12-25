@@ -19,6 +19,27 @@ struct MPFinishFacts: Equatable {
     /// Masal ailenin kaydettiği sesle dinlendi.
     var heardFamilyVoice = false
     var newWords: [String] = []
+    /// Klasiğin sahnesi (`MPTaleStage`).
+    var stageID: String? = nil
+    /// Masal özel bir gün için yazıldıysa o gün (`SpecialDayKind.occasionID`).
+    var occasionID: String? = nil
+}
+
+/// Masallar'ın beş sahnesi ("Masal sahnesi" rozetleri).
+enum MPTaleStage: String, CaseIterable {
+    case hoca, karagoz, fable, grimm, andersen
+
+    /// Kataloğun kökeni ve kaynak satırından; hiçbirine girmeyen klasikte nil.
+    init?(origin: ClassicOrigin, byline: String) {
+        switch (origin, byline) {
+        case (.anadolu, "Fıkra"): self = .hoca
+        case (.anadolu, "Gölge oyunu"): self = .karagoz
+        case (.dogu, _), (.aesop, _): self = .fable
+        case (.grimm, _): self = .grimm
+        case (.andersen, _): self = .andersen
+        default: return nil
+        }
+    }
 }
 
 /// Bir çocuğun rozet defteri. Yalnızca büyür; bu yüzden iki cihazın defteri
@@ -56,6 +77,11 @@ struct MPBadgeLedger: Equatable {
     var voiceStories: Set<String> = []
     var words: Set<String> = []
     var wordCardOpened = false
+    // Tepe dünyası (25 Aralık 2026)
+    var stages: Set<String> = []
+    var occasions: Set<String> = []
+    /// Rozet → onu kazandıran masalın kimliği. Eski rozetlerde yoktur.
+    var earnedWith: [String: String] = [:]
     /// Yıldız katı → ilk ulaşıldığı an.
     var starLevels: [String: Date] = [:]
     /// Kutlanmış ya da sessizce verilmiş rozet ve katlar: bir daha kutlanmaz.
@@ -70,6 +96,15 @@ struct MPBadgeLedger: Equatable {
 
     var earnedBadges: [MPBadge] { MPBadgeCatalog.all.filter { earned[$0.id] != nil } }
     var earnedIDs: Set<String> { Set(earned.keys) }
+
+    /// Rozeti kazandıran masal. Kaydı olmayan eski rozette, o gün biten tek masal.
+    func storyID(for badgeID: String, calendar: Calendar = .current) -> String? {
+        if let id = earnedWith[badgeID] { return id }
+        guard let date = earned[badgeID] else { return nil }
+        let day = MPBadgeDay.key(for: date, calendar: calendar)
+        let read = finishDays.filter { $0.value.contains(day) }
+        return read.count == 1 ? read.first?.key : nil
+    }
 
     // MARK: - Yazma
 
@@ -102,7 +137,11 @@ struct MPBadgeLedger: Equatable {
         familyMembers.formUnion(facts.familyMemberIDs)
         if facts.heardFamilyVoice { voiceStories.insert(id) }
         words.formUnion(facts.newWords)
-        return award(at: now, calendar: calendar)
+        if let stage = facts.stageID { stages.insert(stage) }
+        if let occasion = facts.occasionID { occasions.insert(occasion) }
+        let fresh = award(at: now, calendar: calendar)
+        for badge in fresh { earnedWith[badge.id] = id }
+        return fresh
     }
 
     /// FAZ 17'nin çağrısı: yalnızca masal kimliği, mod ve tamamlanan seri.
@@ -162,8 +201,31 @@ struct MPBadgeLedger: Equatable {
         case .morning:         return morningStories.count
         case .fullWeekend:     return MPBadgeDay.hasFullWeekend(readingDays, calendar: calendar) ? 1 : 0
         case .anniversary:     return hasAnniversary(calendar: calendar) ? 1 : 0
+        case .kestane:         return met(.kestane)
+        case .tarcin:          return met(.tarcin)
+        case .yildiz:          return met(.yildiz)
+        case .bogurtlen:       return met(.bogurtlen)
+        case .simit:           return met(.simit)
+        case .allPals:         return WorldFriend.allCases.map(met).reduce(0, +)
+        case .hoca:            return seen(.hoca)
+        case .karagoz:         return seen(.karagoz)
+        case .fable:           return seen(.fable)
+        case .grimm:           return seen(.grimm)
+        case .andersen:        return seen(.andersen)
+        case .allStages:       return MPTaleStage.allCases.map(seen).reduce(0, +)
+        case .fourSeasons:     return MPBadgeDay.seasons(readingDays)
+        case .allWeekdays:     return MPBadgeDay.weekdays(readingDays, calendar: calendar)
+        case .comeback:        return MPBadgeDay.hasComeback(readingDays, calendar: calendar) ? 1 : 0
+        case .birthday:        return celebrated(.birthday)
+        case .firstSchoolDay:  return celebrated(.firstSchoolDay)
+        case .newSibling:      return celebrated(.newSibling)
+        case .firstLostTooth:  return celebrated(.firstLostTooth)
         }
     }
+
+    private func met(_ friend: WorldFriend) -> Int { companions.contains(friend.companionID) ? 1 : 0 }
+    private func seen(_ stage: MPTaleStage) -> Int { stages.contains(stage.rawValue) ? 1 : 0 }
+    private func celebrated(_ day: SpecialDayKind) -> Int { occasions.contains(day.occasionID) ? 1 : 0 }
 
     /// İlk masaldan en az bir yıl sonra bir masal okundu.
     private func hasAnniversary(calendar: Calendar) -> Bool {
@@ -185,7 +247,14 @@ struct MPBadgeLedger: Equatable {
         out.finishedAdventure.formUnion(other.finishedAdventure)
         out.finishedLearning.formUnion(other.finishedLearning)
         out.completedSeries.formUnion(other.completedSeries)
+        // Rozetin masalı, rozetin kalan tarihinin geldiği defterden gelir.
+        out.earnedWith.merge(other.earnedWith) { mine, _ in mine }
+        for (id, date) in other.earned where date < earned[id] ?? .distantFuture {
+            out.earnedWith[id] = other.earnedWith[id]
+        }
         out.earned.merge(other.earned) { min($0, $1) }
+        out.stages.formUnion(other.stages)
+        out.occasions.formUnion(other.occasions)
         out.readingDays.formUnion(other.readingDays)
         out.finishDays.merge(other.finishDays) { $0.union($1) }
         out.morningStories.formUnion(other.morningStories)
@@ -213,7 +282,7 @@ extension MPBadgeLedger: Codable {
         case finished, finishedBedtime, finishedAdventure, finishedLearning, completedSeries, earned
         case readingDays, finishDays, morningStories, firstFinishedAt, seriesSecond, classics, originals
         case surpriseStories, places, companions, familyMembers, voiceStories, words, wordCardOpened
-        case starLevels, seen, morningRuleSince, catalogVersion
+        case starLevels, seen, morningRuleSince, catalogVersion, stages, occasions, earnedWith
     }
 
     init(from decoder: Decoder) throws {
@@ -239,6 +308,9 @@ extension MPBadgeLedger: Codable {
         voiceStories = try set(.voiceStories)
         words = try set(.words)
         wordCardOpened = try c.decodeIfPresent(Bool.self, forKey: .wordCardOpened) ?? false
+        stages = try set(.stages)
+        occasions = try set(.occasions)
+        earnedWith = try c.decodeIfPresent([String: String].self, forKey: .earnedWith) ?? [:]
         starLevels = try c.decodeIfPresent([String: Date].self, forKey: .starLevels) ?? [:]
         seen = try set(.seen)
         morningRuleSince = try c.decodeIfPresent(Date.self, forKey: .morningRuleSince)
@@ -267,6 +339,9 @@ extension MPBadgeLedger: Codable {
         try c.encode(voiceStories, forKey: .voiceStories)
         try c.encode(words, forKey: .words)
         try c.encode(wordCardOpened, forKey: .wordCardOpened)
+        try c.encode(stages, forKey: .stages)
+        try c.encode(occasions, forKey: .occasions)
+        try c.encode(earnedWith, forKey: .earnedWith)
         try c.encode(starLevels, forKey: .starLevels)
         try c.encode(seen, forKey: .seen)
         try c.encodeIfPresent(morningRuleSince, forKey: .morningRuleSince)
@@ -285,6 +360,29 @@ enum MPBadgeDay {
         let parts = key.split(separator: "-").compactMap { Int($0) }
         guard parts.count == 3 else { return nil }
         return calendar.date(from: DateComponents(year: parts[0], month: parts[1], day: parts[2]))
+    }
+
+    /// Kaç ayrı mevsimde okundu: kış aralıkta, ilkbahar martta başlar.
+    static func seasons(_ days: Set<String>) -> Int {
+        Set(days.compactMap { key in
+            let parts = key.split(separator: "-")
+            return parts.count == 3 ? Int(parts[1]).map { $0 % 12 / 3 } : nil
+        }).count
+    }
+
+    /// Haftanın kaç ayrı gününde okundu; aynı hafta olması gerekmez.
+    static func weekdays(_ days: Set<String>, calendar: Calendar = .current) -> Int {
+        Set(days.compactMap { date(for: $0, calendar: calendar) }.map { calendar.component(.weekday, from: $0) }).count
+    }
+
+    /// "Kaldığımız yerden": en az bu kadar gün aradan sonra yine okundu.
+    static let longBreak = 30
+
+    static func hasComeback(_ days: Set<String>, calendar: Calendar = .current) -> Bool {
+        let dates = days.sorted().compactMap { date(for: $0, calendar: calendar) }
+        return zip(dates, dates.dropFirst()).contains {
+            (calendar.dateComponents([.day], from: $0, to: $1).day ?? 0) >= longBreak
+        }
     }
 
     /// Aynı hafta sonu cumartesi ve pazar ikisinde de masal bitti.

@@ -272,8 +272,11 @@ final class StoryTopicTests: XCTestCase {
         // H2 (18 Kasım 2026): 3-4 öğrenme beş şekle çıktı (iki charge +
         // unexplained, misreading, appeal); hayvan yol arkadaşı beşinde de
         // bağlanıyor, "Hayvanlar" canlandı. Önceden bu bantta konu yoktu.
+        // 25 Aralık 2026: üç 3-4 meslek şekli "Meslekler"i, üç yeni bilim keşfi
+        // "Bilim ve uzay"ı bu bantta da açtı.
         XCTAssertEqual(live(.learning, band: b34),
-                       ["topic_learning_animals", "topic_learning_history", "topic_learning_sports"])
+                       ["topic_learning_animals", "topic_learning_history", "topic_learning_jobs",
+                        "topic_learning_science", "topic_learning_sports"])
         // H2: 7-8 ve 9-10'da da dört şekil (appeal ve charge eklendi);
         // "Hayvanlar" ikisinde de canlı. Bilim üç mekanizmaya ulaşmıyor
         // (yalnızca iki keşif `science` taşıyor), Meslekler 7-10'da ayrı faz.

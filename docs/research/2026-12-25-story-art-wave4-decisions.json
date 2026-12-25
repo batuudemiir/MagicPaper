@@ -1,0 +1,1634 @@
+{
+ "reviewID": "manual-isolated-discoveries-wave4-2026-12-25",
+ "manifestSHA256": "491179b0659fc26eca427a0953be5115c2fce9c902b63753d9a6fddc50ecd58a",
+ "previousReview": "docs/research/2026-11-21-story-art-wave3-decisions.json",
+ "limits": "Yeni resim yok; nesneler dalga 3 ile aynı. Eski listeler okunur kalır, kayıtlı kitaplar yeniden bağlanmaz.",
+ "additionalSources": [
+  {
+   "sourceID": "w_ct_na34_01",
+   "templateID": "corpus_3-4_notice_anomaly",
+   "sourceTextDigest": "3c34af8292a83eb4",
+   "decision": "discovery_present",
+   "contexts": [
+    "world"
+   ],
+   "form": "solo",
+   "text": "{{child.name}} şehirde ilk kez yürüyordu. Her yer kalabalık ve sesliydi. Sonra durdu. Yerde {{discovery.name}} vardı.",
+   "review": "Nesne metinde açıkça orada. Resim yalnız nesnedir; sahne ya da hareket göstermez."
+  },
+  {
+   "sourceID": "w_ct_na34_02",
+   "templateID": "corpus_3-4_notice_anomaly",
+   "sourceTextDigest": "a79eface5f54a747",
+   "decision": "discovery_present",
+   "contexts": [
+    "world"
+   ],
+   "form": "solo",
+   "text": "Tramvay çan çalarak geçti. {{child.name}} ona el salladı. Tam o sırada {{discovery.name}} dikkatini çekti.",
+   "review": "Nesne metinde açıkça orada. Resim yalnız nesnedir; sahne ya da hareket göstermez."
+  },
+  {
+   "sourceID": "w_ct_na34_03",
+   "templateID": "corpus_3-4_notice_anomaly",
+   "sourceTextDigest": "fee6991f63fc746f",
+   "decision": "discovery_present",
+   "contexts": [
+    "world"
+   ],
+   "form": "solo",
+   "text": "{{child.name}} {{setting.name}}'da güvercinleri sayıyordu. Bir, iki, üç. Sonra saymayı bıraktı. {{discovery.name}} oradaydı.",
+   "review": "Nesne metinde açıkça orada. Resim yalnız nesnedir; sahne ya da hareket göstermez."
+  },
+  {
+   "sourceID": "w_cn_na34_01",
+   "templateID": "corpus_3-4_notice_anomaly",
+   "sourceTextDigest": "c2d679ab9a9fa3ac",
+   "decision": "discovery_present",
+   "contexts": [
+    "world"
+   ],
+   "form": "solo",
+   "text": "{{child.name}} uzak bir ülkeye gelmişti. Burada herkes başka dilde konuşuyordu. Sonra {{discovery.name}} gözüne çarptı.",
+   "review": "Nesne metinde açıkça orada. Resim yalnız nesnedir; sahne ya da hareket göstermez."
+  },
+  {
+   "sourceID": "w_cn_na34_02",
+   "templateID": "corpus_3-4_notice_anomaly",
+   "sourceTextDigest": "fbc69760b866db4d",
+   "decision": "discovery_present",
+   "contexts": [
+    "world"
+   ],
+   "form": "solo",
+   "text": "Biri ona bilmediği bir dilde merhaba dedi. {{child.name}} gülümsedi. Tam o sırada {{discovery.name}} dikkatini çekti.",
+   "review": "Nesne metinde açıkça orada. Resim yalnız nesnedir; sahne ya da hareket göstermez."
+  },
+  {
+   "sourceID": "w_cn_na34_03",
+   "templateID": "corpus_3-4_notice_anomaly",
+   "sourceTextDigest": "13fbd4c87a8d94ee",
+   "decision": "discovery_present",
+   "contexts": [
+    "world"
+   ],
+   "form": "solo",
+   "text": "{{setting.name}}'da hava bambaşka kokuyordu. {{child.name}} derin bir nefes aldı. Sonra durdu. {{discovery.name}} oradaydı.",
+   "review": "Nesne metinde açıkça orada. Resim yalnız nesnedir; sahne ya da hareket göstermez."
+  },
+  {
+   "sourceID": "w_hs_na34_01",
+   "templateID": "corpus_3-4_notice_anomaly",
+   "sourceTextDigest": "73d5a66ebdb558f9",
+   "decision": "discovery_present",
+   "contexts": [
+    "world"
+   ],
+   "form": "solo",
+   "text": "{{child.name}} çok eski bir yere gelmişti. Taşlar yüzlerce yıllıktı. Sonra {{discovery.name}} dikkatini çekti.",
+   "review": "Nesne metinde açıkça orada. Resim yalnız nesnedir; sahne ya da hareket göstermez."
+  },
+  {
+   "sourceID": "w_hs_na34_02",
+   "templateID": "corpus_3-4_notice_anomaly",
+   "sourceTextDigest": "c0095476c8c069b6",
+   "decision": "discovery_present",
+   "contexts": [
+    "world"
+   ],
+   "form": "solo",
+   "text": "{{setting.name}}'da her şey çok eskiydi. {{child.name}} yavaşça yürüdü. Sonra durdu. Önünde {{discovery.name}} vardı.",
+   "review": "Nesne metinde açıkça orada. Resim yalnız nesnedir; sahne ya da hareket göstermez."
+  },
+  {
+   "sourceID": "w_hs_na34_03",
+   "templateID": "corpus_3-4_notice_anomaly",
+   "sourceTextDigest": "fbe1f5e3ce04853a",
+   "decision": "discovery_present",
+   "contexts": [
+    "world"
+   ],
+   "form": "solo",
+   "text": "Burada eskiden de çocuklar oynarmış. {{child.name}} bunu düşündü ve gülümsedi. Tam o sırada {{discovery.name}} dikkatini çekti.",
+   "review": "Nesne metinde açıkça orada. Resim yalnız nesnedir; sahne ya da hareket göstermez."
+  },
+  {
+   "sourceID": "a3_na_d01",
+   "templateID": "corpus_3-4_notice_anomaly",
+   "sourceTextDigest": "0ed66f2a197a758a",
+   "decision": "discovery_present",
+   "text": "{{child.name}} az kalsın basıyordu. Ayağının ucunda {{discovery.name}} vardı.",
+   "review": "Nesne metinde açıkça orada. Resim yalnız nesnedir; sahne ya da hareket göstermez."
+  },
+  {
+   "sourceID": "a3_na_d02",
+   "templateID": "corpus_3-4_notice_anomaly",
+   "sourceTextDigest": "d8521f458772a796",
+   "decision": "discovery_present",
+   "text": "Dün burada yoktu. Bugün yerde {{discovery.name}} vardı.",
+   "review": "Nesne metinde açıkça orada. Resim yalnız nesnedir; sahne ya da hareket göstermez."
+  },
+  {
+   "sourceID": "a3_na_d03",
+   "templateID": "corpus_3-4_notice_anomaly",
+   "sourceTextDigest": "3259e2988270a2ba",
+   "decision": "discovery_present",
+   "text": "{{child.name}} koşarken durdu. Tam önünde {{discovery.name}} duruyordu.",
+   "review": "Nesne metinde açıkça orada. Resim yalnız nesnedir; sahne ya da hareket göstermez."
+  },
+  {
+   "sourceID": "a3_na_d04",
+   "templateID": "corpus_3-4_notice_anomaly",
+   "sourceTextDigest": "7005e8add2986070",
+   "decision": "discovery_present",
+   "text": "\"Bu ne?\" dedi {{child.name}}. Yerde {{discovery.name}} vardı.",
+   "review": "Nesne metinde açıkça orada. Resim yalnız nesnedir; sahne ya da hareket göstermez."
+  },
+  {
+   "sourceID": "a3_na_d05",
+   "templateID": "corpus_3-4_notice_anomaly",
+   "sourceTextDigest": "abd798caa652d7c6",
+   "decision": "discovery_present",
+   "text": "{{child.name}} dışarı çıkar çıkmaz bir şey gördü. Yerde {{discovery.name}} duruyordu.",
+   "review": "Nesne metinde açıkça orada. Resim yalnız nesnedir; sahne ya da hareket göstermez."
+  },
+  {
+   "sourceID": "a3_na_d06",
+   "templateID": "corpus_3-4_notice_anomaly",
+   "sourceTextDigest": "1699d6a31a37673d",
+   "decision": "discovery_present",
+   "text": "{{child.name}} etrafa bakındı. Biraz ileride {{discovery.name}} vardı.",
+   "review": "Nesne metinde açıkça orada. Resim yalnız nesnedir; sahne ya da hareket göstermez."
+  },
+  {
+   "sourceID": "a3_na_d07",
+   "templateID": "corpus_3-4_notice_anomaly",
+   "sourceTextDigest": "91c7b4cbc53061fe",
+   "decision": "discovery_present",
+   "text": "{{child.name}} oynamaya çıktı. {{discovery.name}} dikkatini çekti.",
+   "review": "Nesne metinde açıkça orada. Resim yalnız nesnedir; sahne ya da hareket göstermez."
+  },
+  {
+   "sourceID": "a3_na_d08",
+   "templateID": "corpus_3-4_notice_anomaly",
+   "sourceTextDigest": "2804abcca6b4d281",
+   "decision": "discovery_present",
+   "text": "Bir, iki, üç. {{child.name}} zıplayarak geldi. {{discovery.name}} dikkatini çekti.",
+   "review": "Nesne metinde açıkça orada. Resim yalnız nesnedir; sahne ya da hareket göstermez."
+  },
+  {
+   "sourceID": "a3_sk_nas_01",
+   "templateID": "corpus_3-4_notice_anomaly",
+   "sourceTextDigest": "4dda9d712ad91e85",
+   "decision": "discovery_present",
+   "contexts": [
+    "world"
+   ],
+   "form": "solo",
+   "text": "Gökyüzü bugün çok yakındı. {{child.name}} elini uzattı ama yetişemedi. Sonra {{discovery.name}} gözüne çarptı.",
+   "review": "Nesne metinde açıkça orada. Resim yalnız nesnedir; sahne ya da hareket göstermez."
+  },
+  {
+   "sourceID": "a3_sk_nas_02",
+   "templateID": "corpus_3-4_notice_anomaly",
+   "sourceTextDigest": "a3ed4663107fd879",
+   "decision": "discovery_present",
+   "contexts": [
+    "world"
+   ],
+   "form": "solo",
+   "text": "{{child.name}} yukarı baktı ve saymaya başladı. Bir ışık, iki ışık, üç ışık. O sırada {{discovery.name}} dikkatini çekti.",
+   "review": "Nesne metinde açıkça orada. Resim yalnız nesnedir; sahne ya da hareket göstermez."
+  },
+  {
+   "sourceID": "a3_sk_nas_03",
+   "templateID": "corpus_3-4_notice_anomaly",
+   "sourceTextDigest": "12b458cc6d9b609c",
+   "decision": "discovery_present",
+   "contexts": [
+    "world"
+   ],
+   "form": "solo",
+   "text": "Burada her şey hafifçe parlıyordu. {{child.name}} parmak ucunda yürüdü. Derken {{discovery.name}} dikkatini çekti.",
+   "review": "Nesne metinde açıkça orada. Resim yalnız nesnedir; sahne ya da hareket göstermez."
+  },
+  {
+   "sourceID": "a3_sk_nap_01",
+   "templateID": "corpus_3-4_notice_anomaly",
+   "sourceTextDigest": "4b2f0a4ea10fd3f9",
+   "decision": "discovery_present",
+   "contexts": [
+    "world"
+   ],
+   "text": "{{child.name}} kocaman gökyüzüne uzun uzun baktı. Yanında {{discovery.name}} vardı.",
+   "review": "Nesne metinde açıkça orada. Resim yalnız nesnedir; sahne ya da hareket göstermez."
+  },
+  {
+   "sourceID": "a3_sk_nap_02",
+   "templateID": "corpus_3-4_notice_anomaly",
+   "sourceTextDigest": "819054607216eb6a",
+   "decision": "discovery_present",
+   "contexts": [
+    "world"
+   ],
+   "text": "{{child.name}} yıldızlara bakıyordu. Derken {{discovery.name}} gözüne çarptı.",
+   "review": "Nesne metinde açıkça orada. Resim yalnız nesnedir; sahne ya da hareket göstermez."
+  },
+  {
+   "sourceID": "a3_sk_nap_03",
+   "templateID": "corpus_3-4_notice_anomaly",
+   "sourceTextDigest": "3d3c522ee563835a",
+   "decision": "discovery_present",
+   "contexts": [
+    "world"
+   ],
+   "text": "{{child.name}} fısıltıyla \"Merhaba,\" dedi. Karşısında {{discovery.name}} duruyordu.",
+   "review": "Nesne metinde açıkça orada. Resim yalnız nesnedir; sahne ya da hareket göstermez."
+  },
+  {
+   "sourceID": "a3_se_nas_01",
+   "templateID": "corpus_3-4_notice_anomaly",
+   "sourceTextDigest": "32414731b3c20bf3",
+   "decision": "discovery_present",
+   "contexts": [
+    "world"
+   ],
+   "form": "solo",
+   "text": "Su bugün pırıl pırıldı. {{child.name}} ayağını suya değdirdi, güldü. Sonra {{discovery.name}} gözüne çarptı.",
+   "review": "Nesne metinde açıkça orada. Resim yalnız nesnedir; sahne ya da hareket göstermez."
+  },
+  {
+   "sourceID": "a3_se_nas_02",
+   "templateID": "corpus_3-4_notice_anomaly",
+   "sourceTextDigest": "decda4d3f4c4b856",
+   "decision": "discovery_present",
+   "contexts": [
+    "world"
+   ],
+   "form": "solo",
+   "text": "Küçük bir dalga geldi, sonra gitti. {{child.name}} bir daha bekledi. O sırada {{discovery.name}} dikkatini çekti.",
+   "review": "Nesne metinde açıkça orada. Resim yalnız nesnedir; sahne ya da hareket göstermez."
+  },
+  {
+   "sourceID": "a3_se_nas_03",
+   "templateID": "corpus_3-4_notice_anomaly",
+   "sourceTextDigest": "74d0a8020a459012",
+   "decision": "discovery_present",
+   "contexts": [
+    "world"
+   ],
+   "form": "solo",
+   "text": "Denizde her şey maviydi. {{child.name}} mavileri saydı. Derken {{discovery.name}} dikkatini çekti.",
+   "review": "Nesne metinde açıkça orada. Resim yalnız nesnedir; sahne ya da hareket göstermez."
+  },
+  {
+   "sourceID": "a3_se_nap_01",
+   "templateID": "corpus_3-4_notice_anomaly",
+   "sourceTextDigest": "5096328ee8d37af4",
+   "decision": "discovery_present",
+   "contexts": [
+    "world"
+   ],
+   "text": "Şıp şıp! {{child.name}} suda ayaklarını oynattı. Yanında {{discovery.name}} vardı.",
+   "review": "Nesne metinde açıkça orada. Resim yalnız nesnedir; sahne ya da hareket göstermez."
+  },
+  {
+   "sourceID": "a3_se_nap_02",
+   "templateID": "corpus_3-4_notice_anomaly",
+   "sourceTextDigest": "3d62f942d661c001",
+   "decision": "discovery_present",
+   "contexts": [
+    "world"
+   ],
+   "text": "Dalga geri çekildi. {{child.name}} orada {{discovery.name}} gördü.",
+   "review": "Nesne metinde açıkça orada. Resim yalnız nesnedir; sahne ya da hareket göstermez."
+  },
+  {
+   "sourceID": "a3_se_nap_03",
+   "templateID": "corpus_3-4_notice_anomaly",
+   "sourceTextDigest": "3c01a8437cb89bc7",
+   "decision": "discovery_present",
+   "contexts": [
+    "world"
+   ],
+   "text": "{{child.name}} parlayan suya baktı. Kenarda {{discovery.name}} duruyordu.",
+   "review": "Nesne metinde açıkça orada. Resim yalnız nesnedir; sahne ya da hareket göstermez."
+  },
+  {
+   "sourceID": "a3_sp_nas_01",
+   "templateID": "corpus_3-4_notice_anomaly",
+   "sourceTextDigest": "dd96b78b0d84fcf3",
+   "decision": "discovery_present",
+   "contexts": [
+    "world"
+   ],
+   "form": "solo",
+   "text": "{{child.name}} koştu, zıpladı, bir daha koştu. Yanakları pembe pembe oldu. Sonra {{discovery.name}} gözüne çarptı.",
+   "review": "Nesne metinde açıkça orada. Resim yalnız nesnedir; sahne ya da hareket göstermez."
+  },
+  {
+   "sourceID": "a3_sp_nas_02",
+   "templateID": "corpus_3-4_notice_anomaly",
+   "sourceTextDigest": "6d958de539a0c793",
+   "decision": "discovery_present",
+   "contexts": [
+    "world"
+   ],
+   "form": "solo",
+   "text": "Burada koşacak çok yer vardı. {{child.name}} kollarını açtı, uçak oldu. Uçak durdu, {{discovery.name}} dikkatini çekti.",
+   "review": "Nesne metinde açıkça orada. Resim yalnız nesnedir; sahne ya da hareket göstermez."
+  },
+  {
+   "sourceID": "a3_sp_nas_03",
+   "templateID": "corpus_3-4_notice_anomaly",
+   "sourceTextDigest": "c632846eb6395b16",
+   "decision": "discovery_present",
+   "contexts": [
+    "world"
+   ],
+   "form": "solo",
+   "text": "{{child.name}} tek ayak üstünde durdu. Bir, iki, üç! Tam o sırada {{discovery.name}} dikkatini çekti.",
+   "review": "Nesne metinde açıkça orada. Resim yalnız nesnedir; sahne ya da hareket göstermez."
+  },
+  {
+   "sourceID": "a3_sp_nap_01",
+   "templateID": "corpus_3-4_notice_anomaly",
+   "sourceTextDigest": "7359a103aa84de5f",
+   "decision": "discovery_present",
+   "contexts": [
+    "world"
+   ],
+   "text": "Hop, hop, hop! {{child.name}} zıpladı. Önünde {{discovery.name}} vardı.",
+   "review": "Nesne metinde açıkça orada. Resim yalnız nesnedir; sahne ya da hareket göstermez."
+  },
+  {
+   "sourceID": "a3_sp_nap_02",
+   "templateID": "corpus_3-4_notice_anomaly",
+   "sourceTextDigest": "f885b39d4da9a836",
+   "decision": "discovery_present",
+   "contexts": [
+    "world"
+   ],
+   "text": "{{child.name}} bir tur koştu. Durunca {{discovery.name}} gözüne çarptı.",
+   "review": "Nesne metinde açıkça orada. Resim yalnız nesnedir; sahne ya da hareket göstermez."
+  },
+  {
+   "sourceID": "a3_sp_nap_03",
+   "templateID": "corpus_3-4_notice_anomaly",
+   "sourceTextDigest": "8ee603eabf1762dd",
+   "decision": "discovery_present",
+   "contexts": [
+    "world"
+   ],
+   "text": "{{child.name}} oyun yerinde kollarını salladı. Az ileride {{discovery.name}} duruyordu.",
+   "review": "Nesne metinde açıkça orada. Resim yalnız nesnedir; sahne ya da hareket göstermez."
+  },
+  {
+   "sourceID": "a3_wi_nas_01",
+   "templateID": "corpus_3-4_notice_anomaly",
+   "sourceTextDigest": "0901e8628630975f",
+   "decision": "discovery_present",
+   "contexts": [
+    "world"
+   ],
+   "form": "solo",
+   "text": "Bir kuş öttü. {{child.name}} ona ıslık çaldı. Islık olmadı, ama {{discovery.name}} dikkatini çekti.",
+   "review": "Nesne metinde açıkça orada. Resim yalnız nesnedir; sahne ya da hareket göstermez."
+  },
+  {
+   "sourceID": "a3_wi_nas_02",
+   "templateID": "corpus_3-4_notice_anomaly",
+   "sourceTextDigest": "35c34232df2bacae",
+   "decision": "discovery_present",
+   "contexts": [
+    "world"
+   ],
+   "form": "solo",
+   "text": "{{child.name}} minik bir karıncaya yol verdi. Karınca geçti, gitti. Sonra {{discovery.name}} gözüne çarptı.",
+   "review": "Nesne metinde açıkça orada. Resim yalnız nesnedir; sahne ya da hareket göstermez."
+  },
+  {
+   "sourceID": "a3_wi_nas_03",
+   "templateID": "corpus_3-4_notice_anomaly",
+   "sourceTextDigest": "dacf7897a889ad34",
+   "decision": "discovery_present",
+   "contexts": [
+    "world"
+   ],
+   "form": "solo",
+   "text": "Yer yumuşacıktı. {{child.name}} üstünde yürüdü, pıt pıt pıt. Birden durdu. {{discovery.name}} dikkatini çekmişti.",
+   "review": "Nesne metinde açıkça orada. Resim yalnız nesnedir; sahne ya da hareket göstermez."
+  },
+  {
+   "sourceID": "a3_wi_nap_01",
+   "templateID": "corpus_3-4_notice_anomaly",
+   "sourceTextDigest": "d15894d5e5dbcb1c",
+   "decision": "discovery_present",
+   "contexts": [
+    "world"
+   ],
+   "text": "Cik cik! {{child.name}} öten kuşu aradı. {{discovery.name}} gözüne çarptı.",
+   "review": "Nesne metinde açıkça orada. Resim yalnız nesnedir; sahne ya da hareket göstermez."
+  },
+  {
+   "sourceID": "a3_wi_nap_02",
+   "templateID": "corpus_3-4_notice_anomaly",
+   "sourceTextDigest": "f6eda75bf4afd524",
+   "decision": "discovery_present",
+   "contexts": [
+    "world"
+   ],
+   "text": "{{child.name}} otların arasına baktı. Orada {{discovery.name}} vardı.",
+   "review": "Nesne metinde açıkça orada. Resim yalnız nesnedir; sahne ya da hareket göstermez."
+  },
+  {
+   "sourceID": "a3_wi_nap_03",
+   "templateID": "corpus_3-4_notice_anomaly",
+   "sourceTextDigest": "4eb2f4329a32fbb2",
+   "decision": "discovery_present",
+   "contexts": [
+    "world"
+   ],
+   "text": "Hava toprak kokuyordu. {{child.name}} eğilip kokladı. Orada {{discovery.name}} vardı.",
+   "review": "Nesne metinde açıkça orada. Resim yalnız nesnedir; sahne ya da hareket göstermez."
+  },
+  {
+   "sourceID": "a3_re_nas_01",
+   "templateID": "corpus_3-4_notice_anomaly",
+   "sourceTextDigest": "ec7b5aa270502c8e",
+   "decision": "discovery_present",
+   "contexts": [
+    "world"
+   ],
+   "form": "solo",
+   "text": "Balıklar bir sağa, bir sola yüzdü. {{child.name}} onlarla birlikte döndü. Sonra {{discovery.name}} dikkatini çekti.",
+   "review": "Nesne metinde açıkça orada. Resim yalnız nesnedir; sahne ya da hareket göstermez."
+  },
+  {
+   "sourceID": "a3_re_nas_02",
+   "templateID": "corpus_3-4_notice_anomaly",
+   "sourceTextDigest": "d199c24aecd73456",
+   "decision": "discovery_present",
+   "contexts": [
+    "world"
+   ],
+   "form": "solo",
+   "text": "Blup, blup! {{child.name}} baloncuk yaptı. Baloncuk yukarı çıktı. Aşağıda {{discovery.name}} vardı.",
+   "review": "Nesne metinde açıkça orada. Resim yalnız nesnedir; sahne ya da hareket göstermez."
+  },
+  {
+   "sourceID": "a3_re_nap_01",
+   "templateID": "corpus_3-4_notice_anomaly",
+   "sourceTextDigest": "2fd1839ce6113486",
+   "decision": "discovery_present",
+   "contexts": [
+    "world"
+   ],
+   "text": "Minik bir balık kuyruğunu salladı. Arkasında {{discovery.name}} vardı.",
+   "review": "Nesne metinde açıkça orada. Resim yalnız nesnedir; sahne ya da hareket göstermez."
+  },
+  {
+   "sourceID": "a3_re_nap_02",
+   "templateID": "corpus_3-4_notice_anomaly",
+   "sourceTextDigest": "d7022b1ab992d5b7",
+   "decision": "discovery_present",
+   "contexts": [
+    "world"
+   ],
+   "text": "{{child.name}} suda yavaşça süzüldü. Önünde {{discovery.name}} duruyordu.",
+   "review": "Nesne metinde açıkça orada. Resim yalnız nesnedir; sahne ya da hareket göstermez."
+  },
+  {
+   "sourceID": "w_ct_na78_01",
+   "templateID": "corpus_7-8_notice_anomaly",
+   "sourceTextDigest": "57382614bcf4921f",
+   "decision": "discovery_present",
+   "contexts": [
+    "world"
+   ],
+   "text": "{{child.name}} şehirde kaybolmamak için bir yöntem bulmuştu: her köşede bir şeyi aklına yazıyordu. Kırmızı kapı, simitçi, mavi tabela. Yöntem {{setting.name}}'a kadar harika işledi. Orada listeye hiç uymayan bir şey gördü: {{discovery.name}}.",
+   "review": "Nesne metinde açıkça orada. Resim yalnız nesnedir; sahne ya da hareket göstermez."
+  },
+  {
+   "sourceID": "w_ct_na78_02",
+   "templateID": "corpus_7-8_notice_anomaly",
+   "sourceTextDigest": "81ef40c3c17a14d2",
+   "decision": "discovery_present",
+   "contexts": [
+    "world"
+   ],
+   "text": "Şehirde herkes bir yere yetişiyordu: insanlar, tramvaylar, güvercinler bile. {{child.name}} ise bir bankta oturmuş, hepsini izliyordu. İzlemek de bir iştir, diye düşündü. Tam o sırada {{discovery.name}} dikkatini çekti. Demek ki izlenecek daha çok şey vardı.",
+   "review": "Nesne metinde açıkça orada. Resim yalnız nesnedir; sahne ya da hareket göstermez."
+  },
+  {
+   "sourceID": "w_ct_na78_03",
+   "templateID": "corpus_7-8_notice_anomaly",
+   "sourceTextDigest": "19b331742c2fa4ec",
+   "decision": "discovery_present",
+   "contexts": [
+    "world"
+   ],
+   "text": "{{child.name}} bu şehre geleli daha bir gün olmuştu. Yine de {{setting.name}}'ı ezberlemeye çoktan başlamıştı. Oysa o sabah ezberde olmayan bir şey vardı. {{discovery.name}}, sanki onu bekliyordu.",
+   "review": "Nesne metinde açıkça orada. Resim yalnız nesnedir; sahne ya da hareket göstermez."
+  },
+  {
+   "sourceID": "w_cn_na78_01",
+   "templateID": "corpus_7-8_notice_anomaly",
+   "sourceTextDigest": "eea62ae51a768888",
+   "decision": "discovery_present",
+   "contexts": [
+    "world"
+   ],
+   "text": "{{child.name}} bu ülkenin dilinden yalnızca üç sözcük biliyordu: merhaba, teşekkürler ve bir de ekmek. Şaşırtıcı biçimde bunlar epey işe yarıyordu. {{setting.name}}'da dolaşırken dördüncü bir sözcüğe ihtiyaç duydu, çünkü {{discovery.name}} dikkatini çekmişti.",
+   "review": "Nesne metinde açıkça orada. Resim yalnız nesnedir; sahne ya da hareket göstermez."
+  },
+  {
+   "sourceID": "w_cn_na78_02",
+   "templateID": "corpus_7-8_notice_anomaly",
+   "sourceTextDigest": "955579e1c5b225be",
+   "decision": "discovery_present",
+   "contexts": [
+    "world"
+   ],
+   "text": "Bu ülkede akşam yemeği çok geç yeniyordu, neredeyse yatma saatinde. {{child.name}} buna alışmaya çalışırken {{setting.name}}'da bir şey fark etti: {{discovery.name}}. Demek ki burada saatlerden daha ilginç şeyler de vardı.",
+   "review": "Nesne metinde açıkça orada. Resim yalnız nesnedir; sahne ya da hareket göstermez."
+  },
+  {
+   "sourceID": "w_cn_na78_03",
+   "templateID": "corpus_7-8_notice_anomaly",
+   "sourceTextDigest": "2be11e40e35dbe9d",
+   "decision": "discovery_present",
+   "contexts": [
+    "world"
+   ],
+   "text": "{{child.name}} uzak ülkeye gelmeden önce her şeyin çok farklı olacağını düşünmüştü. Oysa çocuklar burada da top oynuyor, kediler burada da güneşleniyordu. Farklı olan küçük şeylerdi. Mesela {{setting.name}}'da gözüne çarpan {{discovery.name}}.",
+   "review": "Nesne metinde açıkça orada. Resim yalnız nesnedir; sahne ya da hareket göstermez."
+  },
+  {
+   "sourceID": "w_hs_na78_01",
+   "templateID": "corpus_7-8_notice_anomaly",
+   "sourceTextDigest": "34b3217d63c7ad42",
+   "decision": "discovery_present",
+   "contexts": [
+    "world"
+   ],
+   "text": "{{child.name}} tarihi biraz sıkıcı bulurdu: tarihler, adlar, bir sürü kral. Ama {{setting.name}}'da öyle değildi. Burada tarih, dokunulabilen taşlardan ve gerçek insanların izlerinden oluşuyordu. Tam bunu düşünürken {{discovery.name}} dikkatini çekti.",
+   "review": "Nesne metinde açıkça orada. Resim yalnız nesnedir; sahne ya da hareket göstermez."
+  },
+  {
+   "sourceID": "w_hs_na78_02",
+   "templateID": "corpus_7-8_notice_anomaly",
+   "sourceTextDigest": "64aca83f3e0d9dc6",
+   "decision": "discovery_present",
+   "contexts": [
+    "world"
+   ],
+   "text": "Rehber güzel bir şey söylemişti: buradaki her şeyin bir zamanlar bir sahibi vardı. {{child.name}} bunu çok sevdi. Demek ki her eşya, aslında bir insanın hikâyesiydi. Tam o sırada {{discovery.name}} gözüne çarptı.",
+   "review": "Nesne metinde açıkça orada. Resim yalnız nesnedir; sahne ya da hareket göstermez."
+  },
+  {
+   "sourceID": "w_hs_na78_03",
+   "templateID": "corpus_7-8_notice_anomaly",
+   "sourceTextDigest": "398ef8c2175f9ea3",
+   "decision": "discovery_present",
+   "contexts": [
+    "world"
+   ],
+   "text": "{{child.name}} {{setting.name}}'da bir oyun uydurmuştu: gözlerini kapayıp yüzlerce yıl önceyi hayal ediyordu. Kalabalığı, sesleri, giysileri. Gözlerini açtığında her şey yine bugündü, bir şey dışında: {{discovery.name}}.",
+   "review": "Nesne metinde açıkça orada. Resim yalnız nesnedir; sahne ya da hareket göstermez."
+  },
+  {
+   "sourceID": "a7_sk_nas_01",
+   "templateID": "corpus_7-8_notice_anomaly",
+   "sourceTextDigest": "15233034882badda",
+   "decision": "discovery_present",
+   "contexts": [
+    "world"
+   ],
+   "text": "{{child.name}} gökyüzüne bakmak için gelmişti. Takımyıldızları bulmaca çözer gibi tek tek arıyordu. Üçüncüsünü ararken durdu, çünkü {{discovery.name}} dikkatini çekmişti. Bulmaca biraz bekleyebilirdi.",
+   "review": "Nesne metinde açıkça orada. Resim yalnız nesnedir; sahne ya da hareket göstermez."
+  },
+  {
+   "sourceID": "a7_sk_nas_02",
+   "templateID": "corpus_7-8_notice_anomaly",
+   "sourceTextDigest": "ab9f4ada50c62863",
+   "decision": "discovery_present",
+   "contexts": [
+    "world"
+   ],
+   "text": "Burada insanın sesi kendiliğinden alçalıyordu. {{child.name}} bunu denemek için bir şarkı söyledi, şarkının sonu fısıltıyla bitti. Tam o sırada az ileride {{discovery.name}} gördü.",
+   "review": "Nesne metinde açıkça orada. Resim yalnız nesnedir; sahne ya da hareket göstermez."
+  },
+  {
+   "sourceID": "a7_sk_nas_03",
+   "templateID": "corpus_7-8_notice_anomaly",
+   "sourceTextDigest": "da57fd50ab2e1930",
+   "decision": "discovery_present",
+   "contexts": [
+    "world"
+   ],
+   "text": "Gökyüzü çok genişti. {{child.name}} ona bakarken yürümeyi unuttu. Tam yeniden yürüyecekti ki bir adımda durdu. {{discovery.name}} dikkatini çekmişti.",
+   "review": "Nesne metinde açıkça orada. Resim yalnız nesnedir; sahne ya da hareket göstermez."
+  },
+  {
+   "sourceID": "a7_se_nas_01",
+   "templateID": "corpus_7-8_notice_anomaly",
+   "sourceTextDigest": "7d8af49673bed574",
+   "decision": "discovery_present",
+   "contexts": [
+    "world"
+   ],
+   "text": "Dalgalar yedide bir büyüktü, en azından {{child.name}} öyle sayıyordu. Altıncıda hazırlandı, yedinciden kaçacaktı. Ama kaçmayı unuttu, çünkü {{discovery.name}} dikkatini çekmişti. Yedinci dalga onu dizine kadar ıslattı.",
+   "review": "Nesne metinde açıkça orada. Resim yalnız nesnedir; sahne ya da hareket göstermez."
+  },
+  {
+   "sourceID": "a7_se_nas_02",
+   "templateID": "corpus_7-8_notice_anomaly",
+   "sourceTextDigest": "395d06af52f16877",
+   "decision": "discovery_present",
+   "contexts": [
+    "world"
+   ],
+   "text": "Suya düşen ışık bin parçaya ayrılıyordu. {{child.name}} parçalardan birini gözüyle kovaladı. Işık sağa kaydı, sola kaydı, sonra durdu. Tam durduğu yerde {{discovery.name}} vardı.",
+   "review": "Nesne metinde açıkça orada. Resim yalnız nesnedir; sahne ya da hareket göstermez."
+  },
+  {
+   "sourceID": "a7_se_nas_03",
+   "templateID": "corpus_7-8_notice_anomaly",
+   "sourceTextDigest": "c9b0449ec891811d",
+   "decision": "discovery_present",
+   "contexts": [
+    "world"
+   ],
+   "text": "{{child.name}} denizi kulağıyla tanımaya çalışıyordu. Gözlerini kapattı: bir fışırtı, bir şıpırtı, uzakta bir çığlık, martı olmalı. Gözlerini açınca {{discovery.name}} dikkatini çekti.",
+   "review": "Nesne metinde açıkça orada. Resim yalnız nesnedir; sahne ya da hareket göstermez."
+  },
+  {
+   "sourceID": "a7_sp_nas_01",
+   "templateID": "corpus_7-8_notice_anomaly",
+   "sourceTextDigest": "9f915650626a7fa5",
+   "decision": "discovery_present",
+   "contexts": [
+    "world"
+   ],
+   "text": "{{child.name}} kendi kendine bir kural koymuştu: oyun yerini hiç durmadan bir kez dolanacaktı. Kuralı son köşede bozdu. {{discovery.name}} dikkatini çekmişti ve ayakları ondan önce durdu.",
+   "review": "Nesne metinde açıkça orada. Resim yalnız nesnedir; sahne ya da hareket göstermez."
+  },
+  {
+   "sourceID": "a7_sp_nas_02",
+   "templateID": "corpus_7-8_notice_anomaly",
+   "sourceTextDigest": "02387714fafd1098",
+   "decision": "discovery_present",
+   "contexts": [
+    "world"
+   ],
+   "text": "{{child.name}} gözleri kapalı kaç saniye tek ayak üstünde durabileceğini sayıyordu. On ikide sallandı, on üçte gözünü açtı. Tam karşısında {{discovery.name}} vardı. On dördü saymadı.",
+   "review": "Nesne metinde açıkça orada. Resim yalnız nesnedir; sahne ya da hareket göstermez."
+  },
+  {
+   "sourceID": "a7_sp_nas_03",
+   "templateID": "corpus_7-8_notice_anomaly",
+   "sourceTextDigest": "9b9b28ef36d3b4cd",
+   "decision": "discovery_present",
+   "contexts": [
+    "world"
+   ],
+   "text": "Rüzgâr arkadan esince koşmak kolaylaşıyor, önden esince zorlaşıyordu. {{child.name}} bunu üç kez gidip gelerek denedi. Dördüncü gidişinde yavaşladı, çünkü {{discovery.name}} dikkatini çekmişti.",
+   "review": "Nesne metinde açıkça orada. Resim yalnız nesnedir; sahne ya da hareket göstermez."
+  },
+  {
+   "sourceID": "a7_wi_nas_01",
+   "templateID": "corpus_7-8_notice_anomaly",
+   "sourceTextDigest": "10a34d5eeed38cf5",
+   "decision": "discovery_present",
+   "contexts": [
+    "world"
+   ],
+   "text": "{{child.name}} bir karınca sırasını izliyordu. Her karınca bir şey taşıyor, biri hiçbir şey taşımıyordu. {{child.name}} onun nereye gittiğini merak etti. Karınca bir köşeyi döndü ve orada {{discovery.name}} vardı.",
+   "review": "Nesne metinde açıkça orada. Resim yalnız nesnedir; sahne ya da hareket göstermez."
+  },
+  {
+   "sourceID": "a7_wi_nas_02",
+   "templateID": "corpus_7-8_notice_anomaly",
+   "sourceTextDigest": "f2f9da5a50b6c4cf",
+   "decision": "discovery_present",
+   "contexts": [
+    "world"
+   ],
+   "text": "{{child.name}} yarım saattir kıpırdamadan oturuyordu. Kuşlar ona alışmış, bir tanesi ayakkabısının ucuna konmuştu. Kuş birden başını çevirdi. {{child.name}} o yana baktı ve {{discovery.name}} dikkatini çekti.",
+   "review": "Nesne metinde açıkça orada. Resim yalnız nesnedir; sahne ya da hareket göstermez."
+  },
+  {
+   "sourceID": "a7_wi_nas_03",
+   "templateID": "corpus_7-8_notice_anomaly",
+   "sourceTextDigest": "25e8eedbe7033cfb",
+   "decision": "discovery_present",
+   "contexts": [
+    "world"
+   ],
+   "text": "Toprakta küçücük üç uçlu izler vardı. {{child.name}} bir kuşun buradan geçip geçmediğini anlamaya çalışıyordu. İzler bitince başını kaldırdı, çünkü {{discovery.name}} dikkatini çekmişti.",
+   "review": "Nesne metinde açıkça orada. Resim yalnız nesnedir; sahne ya da hareket göstermez."
+  },
+  {
+   "sourceID": "a7_re_nas_01",
+   "templateID": "corpus_7-8_notice_anomaly",
+   "sourceTextDigest": "8e7f7de0c272ce4a",
+   "decision": "discovery_present",
+   "contexts": [
+    "world"
+   ],
+   "text": "{{child.name}} balıkların bir kuralı olduğunu düşünüyordu: hepsi aynı anda dönüyordu. Kuralı çözmek için onları izledi. Bu kez döndüler ama biri geride kaldı. Onun baktığı yerde {{discovery.name}} vardı.",
+   "review": "Nesne metinde açıkça orada. Resim yalnız nesnedir; sahne ya da hareket göstermez."
+  },
+  {
+   "sourceID": "a7_re_nas_02",
+   "templateID": "corpus_7-8_notice_anomaly",
+   "sourceTextDigest": "601041369747972e",
+   "decision": "discovery_present",
+   "contexts": [
+    "world"
+   ],
+   "text": "Suyun altında renkler uzaklaştıkça maviye dönüyordu. {{child.name}} en uzaktaki kırmızıyı arıyordu. Kırmızıyı bulamadı, çünkü ondan önce {{discovery.name}} dikkatini çekti.",
+   "review": "Nesne metinde açıkça orada. Resim yalnız nesnedir; sahne ya da hareket göstermez."
+  },
+  {
+   "sourceID": "a7_jw_nas_01",
+   "templateID": "corpus_7-8_notice_anomaly",
+   "sourceTextDigest": "e73910106e97daf2",
+   "decision": "discovery_present",
+   "text": "{{child.name}} o gün bir liste yapıyordu: sabah kim ilk işe başlar? Üç ad yazmıştı. Dördüncüyü yazacaktı ki kalemi havada kaldı, çünkü {{discovery.name}} dikkatini çekmişti.",
+   "review": "Nesne metinde açıkça orada. Resim yalnız nesnedir; sahne ya da hareket göstermez."
+  },
+  {
+   "sourceID": "a7_jw_nas_02",
+   "templateID": "corpus_7-8_notice_anomaly",
+   "sourceTextDigest": "628b836295982cd0",
+   "decision": "discovery_present",
+   "text": "Herkesin elinde bir iş vardı. {{child.name}} kimin ne taşıdığını tahmin etme oyunu oynuyordu. Beşinci tahminde şaşırdı. {{discovery.name}} dikkatini çekmişti ve bunu hiç tahmin edememişti.",
+   "review": "Nesne metinde açıkça orada. Resim yalnız nesnedir; sahne ya da hareket göstermez."
+  },
+  {
+   "sourceID": "a7_jw_nas_03",
+   "templateID": "corpus_7-8_notice_anomaly",
+   "sourceTextDigest": "5a6051b08d2d02ad",
+   "decision": "discovery_present",
+   "text": "{{child.name}} sabahın seslerini ayırmaya çalışıyordu. Biri süpürgeydi, biri kapı, biri de adımlar. Hepsini bildi. Sonra aşağı baktı, çünkü {{discovery.name}} dikkatini çekmişti.",
+   "review": "Nesne metinde açıkça orada. Resim yalnız nesnedir; sahne ya da hareket göstermez."
+  },
+  {
+   "sourceID": "a7_jw_nas_04",
+   "templateID": "corpus_7-8_notice_anomaly",
+   "sourceTextDigest": "0c4d1c7fe3b03d85",
+   "decision": "discovery_present",
+   "text": "Köyde herkes işe başlamıştı. {{child.name}} büyüyünce hangi işi yapacağını düşünüyordu, bugün altıncı kez değiştirmişti. Yedinciyi düşünürken {{discovery.name}} dikkatini çekti.",
+   "review": "Nesne metinde açıkça orada. Resim yalnız nesnedir; sahne ya da hareket göstermez."
+  },
+  {
+   "sourceID": "a7_jw_nas_05",
+   "templateID": "corpus_7-8_notice_anomaly",
+   "sourceTextDigest": "f1bf91e6029fcc40",
+   "decision": "discovery_present",
+   "text": "{{child.name}} verilen işi bitirmişti: iki ekmek, bir pul. Eve dönmek için acelesi yoktu. Kaldırım taşlarını saya saya yürüdü. On dördüncü taşta {{discovery.name}} dikkatini çekti.",
+   "review": "Nesne metinde açıkça orada. Resim yalnız nesnedir; sahne ya da hareket göstermez."
+  },
+  {
+   "sourceID": "a7_jw_nas_06",
+   "templateID": "corpus_7-8_notice_anomaly",
+   "sourceTextDigest": "85c7cdbf7c45ab69",
+   "decision": "discovery_present",
+   "text": "Bugün {{child.name}} saat tutuyordu. Bir işin kaç dakikada bittiğini merak ediyordu. Dakika on ikiyi gösterirken saati unuttu, çünkü {{discovery.name}} dikkatini çekmişti.",
+   "review": "Nesne metinde açıkça orada. Resim yalnız nesnedir; sahne ya da hareket göstermez."
+  },
+  {
+   "sourceID": "w_ct_na910_01",
+   "templateID": "corpus_9-10_notice_anomaly",
+   "sourceTextDigest": "5fefc1d45c98a885",
+   "decision": "discovery_present",
+   "contexts": [
+    "world"
+   ],
+   "text": "{{child.name}} yeni bir şehri tanımanın en iyi yolunun yürümek olduğuna karar vermişti. Otobüs her yere götürüyordu ama hiçbir şey göstermiyordu; yürümek yavaştı ama her şeyi gösteriyordu. Bu teoriyi {{setting.name}}'da sınarken bir şey teoriyi fazlasıyla doğruladı. {{discovery.name}}, kalabalığın arasında görünmek için sıra bekliyor gibiydi.",
+   "review": "Nesne metinde açıkça orada. Resim yalnız nesnedir; sahne ya da hareket göstermez."
+  },
+  {
+   "sourceID": "w_ct_na910_02",
+   "templateID": "corpus_9-10_notice_anomaly",
+   "sourceTextDigest": "85e0655da151b1e7",
+   "decision": "discovery_present",
+   "contexts": [
+    "world"
+   ],
+   "text": "Şehirde herkesin bir yere yetişmesi gerekiyordu; {{child.name}} hariç. O, {{setting.name}}'ın bir köşesinde durmuş, şehrin nasıl işlediğini anlamaya çalışıyordu. Kim nereden geliyor, nereye gidiyor, kim kime selam veriyor. Listesi uzarken bir madde kendiliğinden eklendi: {{discovery.name}}. Bu madde öbürlerine hiç benzemiyordu.",
+   "review": "Nesne metinde açıkça orada. Resim yalnız nesnedir; sahne ya da hareket göstermez."
+  },
+  {
+   "sourceID": "w_ct_na910_03",
+   "templateID": "corpus_9-10_notice_anomaly",
+   "sourceTextDigest": "e9c5283fcc940b10",
+   "decision": "discovery_present",
+   "contexts": [
+    "world"
+   ],
+   "text": "{{child.name}} bu şehre gelmeden önce haritasını üç kez incelemişti. Hangi sokak nereye çıkar, hangi köprü nereden geçer, hepsini biliyordu. Ya da bildiğini sanıyordu. Çünkü {{setting.name}}'da haritanın hiç söz etmediği bir şeyle karşılaştı: {{discovery.name}}. Demek ki haritalar her şeyi anlatmıyordu.",
+   "review": "Nesne metinde açıkça orada. Resim yalnız nesnedir; sahne ya da hareket göstermez."
+  },
+  {
+   "sourceID": "w_cn_na910_01",
+   "templateID": "corpus_9-10_notice_anomaly",
+   "sourceTextDigest": "91daea86bf73af60",
+   "decision": "discovery_present",
+   "contexts": [
+    "world"
+   ],
+   "text": "{{child.name}} bu ülkenin dilinde kendini tanıtmayı bir hafta boyunca çalışmıştı. Sonuç fena değildi: insanlar gülümsüyor, ardından çok hızlı bir şeyler söylüyordu. Asıl zor kısım, demek ki, karşılığı anlamaktı. {{setting.name}}'da tam bunu düşünürken bir şey dikkatini çekti, bu kez hiçbir dile gerek yoktu: {{discovery.name}}.",
+   "review": "Nesne metinde açıkça orada. Resim yalnız nesnedir; sahne ya da hareket göstermez."
+  },
+  {
+   "sourceID": "w_cn_na910_02",
+   "templateID": "corpus_9-10_notice_anomaly",
+   "sourceTextDigest": "b0f7e5b7e6a3d31b",
+   "decision": "discovery_present",
+   "contexts": [
+    "world"
+   ],
+   "text": "Uzak bir ülkeye gitmek, {{child.name}}'e göre bir bulmacanın içine girmek gibiydi. Selamlaşma başkaydı, yemekler başkaydı, dükkânların açılış saatleri bile başkaydı. {{child.name}} bu farkları tek tek not ediyordu. {{setting.name}}'da listeye yeni bir madde eklemesi gerekti: {{discovery.name}}. Bu madde ötekilerden epey ilginçti.",
+   "review": "Nesne metinde açıkça orada. Resim yalnız nesnedir; sahne ya da hareket göstermez."
+  },
+  {
+   "sourceID": "w_cn_na910_03",
+   "templateID": "corpus_9-10_notice_anomaly",
+   "sourceTextDigest": "1da8212c6f0e78b7",
+   "decision": "discovery_present",
+   "contexts": [
+    "world"
+   ],
+   "text": "{{child.name}} bir ülkeyi tanımanın en iyi yolunun onu dinlemek olduğuna inanıyordu. O yüzden {{setting.name}}'da gözlerini kapamış, sesleri ayırmaya çalışıyordu. Uzakta bir şarkı, bir kapı gıcırtısı, bilmediği bir dilde bir kahkaha. Gözlerini açınca {{discovery.name}} tam önündeydi. Bu da plana dahil değildi.",
+   "review": "Nesne metinde açıkça orada. Resim yalnız nesnedir; sahne ya da hareket göstermez."
+  },
+  {
+   "sourceID": "w_hs_na910_01",
+   "templateID": "corpus_9-10_notice_anomaly",
+   "sourceTextDigest": "40a844c276556323",
+   "decision": "discovery_present",
+   "contexts": [
+    "world"
+   ],
+   "text": "{{child.name}} tarihin kitaplarda yaşadığını düşünürdü: kalın, ağır, biraz tozlu kitaplarda. {{setting.name}}'a geldiğinde bu düşüncesini gözden geçirmesi gerekti. Burada tarih kitapta değil, taşın içindeydi; dokunulabiliyor, üstünde yürünebiliyordu. Tam bu yeni fikri tartarken bir şey dikkatini çekti: {{discovery.name}}.",
+   "review": "Nesne metinde açıkça orada. Resim yalnız nesnedir; sahne ya da hareket göstermez."
+  },
+  {
+   "sourceID": "w_hs_na910_02",
+   "templateID": "corpus_9-10_notice_anomaly",
+   "sourceTextDigest": "f708112a16ffc04d",
+   "decision": "discovery_present",
+   "contexts": [
+    "world"
+   ],
+   "text": "Rehber, burada yüzlerce yıl önce insanların yaşadığını anlatıyordu. {{child.name}} dinlerken kafasında küçük bir hesap yaptı: yüzlerce yıl, onun yaşının belki elli katıydı. Bu sayı o kadar büyüktü ki hayal etmek bile zordu. Derken {{discovery.name}} gözüne çarptı ve hesap yarım kaldı.",
+   "review": "Nesne metinde açıkça orada. Resim yalnız nesnedir; sahne ya da hareket göstermez."
+  },
+  {
+   "sourceID": "w_hs_na910_03",
+   "templateID": "corpus_9-10_notice_anomaly",
+   "sourceTextDigest": "afd963220e781247",
+   "decision": "discovery_present",
+   "contexts": [
+    "world"
+   ],
+   "text": "{{child.name}} {{setting.name}}'da kendine bir görev vermişti: burada yaşamış birini, yalnızca bıraktığı izlerden tanımak. Görev zor görünüyordu, çünkü yüzlerce yıl epey uzun bir süreydi. Sonra ilk ipucu kendiliğinden ortaya çıktı: {{discovery.name}}.",
+   "review": "Nesne metinde açıkça orada. Resim yalnız nesnedir; sahne ya da hareket göstermez."
+  },
+  {
+   "sourceID": "a9_sk_nas_01",
+   "templateID": "corpus_9-10_notice_anomaly",
+   "sourceTextDigest": "36400586c412a77a",
+   "decision": "discovery_present",
+   "contexts": [
+    "world"
+   ],
+   "text": "{{child.name}} buraya gelirken gökyüzünün sessiz olacağını düşünmüştü. Değildi. Uzaktan ince bir uğultu geliyor, ara sıra bir şey tıkırdıyor, ışık bile sanki ses çıkarıyordu. Bunları tek tek ayırmaya çalışırken {{discovery.name}} dikkatini çekti ve bütün öbür sesler geriye çekildi.",
+   "review": "Nesne metinde açıkça orada. Resim yalnız nesnedir; sahne ya da hareket göstermez."
+  },
+  {
+   "sourceID": "a9_sk_nas_02",
+   "templateID": "corpus_9-10_notice_anomaly",
+   "sourceTextDigest": "b2c647526305f3ee",
+   "decision": "discovery_present",
+   "contexts": [
+    "world"
+   ],
+   "text": "Yıldızlara bakmanın bir yöntemi vardı: önce en parlağını bul, sonra ondan sağa say. {{child.name}} bunu kendi uydurmuştu ve şimdiye kadar hiç şaşmamıştı. Bu kez dördüncüye gelmeden durdu. {{discovery.name}} dikkatini çekmişti ve sayı aklından uçup gitti.",
+   "review": "Nesne metinde açıkça orada. Resim yalnız nesnedir; sahne ya da hareket göstermez."
+  },
+  {
+   "sourceID": "a9_sk_nas_03",
+   "templateID": "corpus_9-10_notice_anomaly",
+   "sourceTextDigest": "76b3d34c4a87e838",
+   "decision": "discovery_present",
+   "contexts": [
+    "world"
+   ],
+   "text": "{{child.name}} gökyüzünün altında ne kadar yer kapladığını merak etti. Kollarını açtı, birkaç adım attı, gölgesini ölçtü. Gölge tam beş adımdı. Altıncı adımda ise gölgeye ait olmayan bir şey vardı: {{discovery.name}}.",
+   "review": "Nesne metinde açıkça orada. Resim yalnız nesnedir; sahne ya da hareket göstermez."
+  },
+  {
+   "sourceID": "a9_se_nas_01",
+   "templateID": "corpus_9-10_notice_anomaly",
+   "sourceTextDigest": "358cd137afef5d63",
+   "decision": "discovery_present",
+   "contexts": [
+    "world"
+   ],
+   "text": "{{child.name}} suya bakıp derinliği tahmin etmeyi seviyordu. Bir karış dedi, elini soktu, dirseğine kadar girdi. Su insanı kandırıyordu. İkinci tahminini yapacakken {{discovery.name}} dikkatini çekti. Bunun ne olduğunu tahmin etmek derinlikten de zordu.",
+   "review": "Nesne metinde açıkça orada. Resim yalnız nesnedir; sahne ya da hareket göstermez."
+  },
+  {
+   "sourceID": "a9_se_nas_02",
+   "templateID": "corpus_9-10_notice_anomaly",
+   "sourceTextDigest": "ea2721849c171ea8",
+   "decision": "discovery_present",
+   "contexts": [
+    "world"
+   ],
+   "text": "Deniz o gün sütliman, güneş tepedeydi. {{child.name}} suyun üstündeki ışık ağını izliyordu. Ağ esniyor, büzülüyor, hiç yırtılmıyordu. Bir süre sonra ağın bir yerinde takılıp kaldığını gördü. Işığın altında {{discovery.name}} vardı.",
+   "review": "Nesne metinde açıkça orada. Resim yalnız nesnedir; sahne ya da hareket göstermez."
+  },
+  {
+   "sourceID": "a9_se_nas_03",
+   "templateID": "corpus_9-10_notice_anomaly",
+   "sourceTextDigest": "64019154a0e1dd4f",
+   "decision": "discovery_present",
+   "contexts": [
+    "world"
+   ],
+   "text": "Her dalga bir şey getirip bir şey götürüyordu. {{child.name}} yarım saattir bunun listesini tutuyordu: bir yosun geldi, bir tahta parçası gitti, bir yosun daha geldi. Listenin altıncı satırını yazarken {{discovery.name}} dikkatini çekti ve kalemi havada kaldı.",
+   "review": "Nesne metinde açıkça orada. Resim yalnız nesnedir; sahne ya da hareket göstermez."
+  },
+  {
+   "sourceID": "a9_sp_nas_01",
+   "templateID": "corpus_9-10_notice_anomaly",
+   "sourceTextDigest": "a83bc6792f2d4d37",
+   "decision": "discovery_present",
+   "contexts": [
+    "world"
+   ],
+   "text": "{{child.name}} her gün aynı turu atardı ve her gün aynı yerde yorulurdu. Bugün o yeri geçti, birkaç adım daha attı, şaşırdı. Yeni yorulma yerinde dizlerine dayanıp soluklanırken {{discovery.name}} dikkatini çekti. Demek eskiden hep buraya varamadan dönmüştü.",
+   "review": "Nesne metinde açıkça orada. Resim yalnız nesnedir; sahne ya da hareket göstermez."
+  },
+  {
+   "sourceID": "a9_sp_nas_02",
+   "templateID": "corpus_9-10_notice_anomaly",
+   "sourceTextDigest": "a10e4be7bef074c5",
+   "decision": "discovery_present",
+   "contexts": [
+    "world"
+   ],
+   "text": "{{child.name}} rüzgârı ölçmeye çalışıyordu. Havaya küçük bir tüy bıraktı, tüy sola uçtu. Bir daha bıraktı, bu kez dümdüz düştü. Eğilip tüyün nereye indiğine bakınca yanında bambaşka bir şey gördü: {{discovery.name}}.",
+   "review": "Nesne metinde açıkça orada. Resim yalnız nesnedir; sahne ya da hareket göstermez."
+  },
+  {
+   "sourceID": "a9_sp_nas_03",
+   "templateID": "corpus_9-10_notice_anomaly",
+   "sourceTextDigest": "95539be9f7171131",
+   "decision": "discovery_present",
+   "contexts": [
+    "world"
+   ],
+   "text": "Isınmanın en sıkıcı yanı saymaktı. {{child.name}} yirmi beş kez kolunu çevirdi, yirmi beş kez bacağını salladı ve sayarken etrafına bakındı. On yedide {{discovery.name}} dikkatini çekti. Isınma yarım kaldı ama buna hiç üzülmedi.",
+   "review": "Nesne metinde açıkça orada. Resim yalnız nesnedir; sahne ya da hareket göstermez."
+  },
+  {
+   "sourceID": "a9_wi_nas_02",
+   "templateID": "corpus_9-10_notice_anomaly",
+   "sourceTextDigest": "a62a68b4d7679e0b",
+   "decision": "discovery_present",
+   "contexts": [
+    "world"
+   ],
+   "text": "Rüzgâr bir an kesilince bütün hışırtılar durdu. {{child.name}} o sessizliği kaçırmamak için soluğunu tuttu. Bir böcek vızıldadı, uzakta bir taş yuvarlandı. Rüzgâr yeniden başlamadan az önce {{discovery.name}} dikkatini çekti ve {{child.name}} soluğunu bırakmayı unuttu.",
+   "review": "Nesne metinde açıkça orada. Resim yalnız nesnedir; sahne ya da hareket göstermez."
+  },
+  {
+   "sourceID": "a9_wi_nas_03",
+   "templateID": "corpus_9-10_notice_anomaly",
+   "sourceTextDigest": "0bd1a53b70146435",
+   "decision": "discovery_present",
+   "contexts": [
+    "world"
+   ],
+   "text": "{{child.name}} yolu ezberlemek için işaretler seçiyordu: çatal bir dal, beyaz bir taş, eğri bir çalı. Dönüşte bunları tersten sayacaktı. Dördüncü işareti ararken {{discovery.name}} gördü. Bundan iyi işaret olmazdı, ama bir işaretten çok daha fazlasıydı.",
+   "review": "Nesne metinde açıkça orada. Resim yalnız nesnedir; sahne ya da hareket göstermez."
+  },
+  {
+   "sourceID": "a9_re_nas_01",
+   "templateID": "corpus_9-10_notice_anomaly",
+   "sourceTextDigest": "654c23b91903f554",
+   "decision": "discovery_present",
+   "contexts": [
+    "world"
+   ],
+   "text": "Suyun altında zaman başka türlü akıyordu, en azından {{child.name}} öyle düşünüyordu. Bir balığın dönüşü uzun bir cümle kadar sürüyor, bir baloncuk yukarı çıkana kadar insan bir şarkıyı bitiriyordu. Şarkının ortasında {{discovery.name}} dikkatini çekti ve gerisini unuttu.",
+   "review": "Nesne metinde açıkça orada. Resim yalnız nesnedir; sahne ya da hareket göstermez."
+  },
+  {
+   "sourceID": "a9_re_nas_02",
+   "templateID": "corpus_9-10_notice_anomaly",
+   "sourceTextDigest": "bd6e3cb95818f22b",
+   "decision": "discovery_present",
+   "contexts": [
+    "world"
+   ],
+   "text": "{{child.name}} mercanların haritasını çıkarmaya karar vermişti. Birincisine \"Geyik\" dedi, ikincisine \"Karnabahar\". Üçüncüsüne ad ararken yanındaki boşluğa baktı. Orada mercan değil, bambaşka bir şey vardı: {{discovery.name}}. Haritada onun için yer ayırmamıştı.",
+   "review": "Nesne metinde açıkça orada. Resim yalnız nesnedir; sahne ya da hareket göstermez."
+  },
+  {
+   "sourceID": "a9_jw_nas_01",
+   "templateID": "corpus_9-10_notice_anomaly",
+   "sourceTextDigest": "1a0bd191e62bc8ab",
+   "decision": "discovery_present",
+   "text": "{{child.name}} sabah işe çıkanları izlemeyi seviyordu, çünkü herkesin kendine göre bir sırası vardı. Biri önce kapıyı açardı, biri önce ışığı. {{child.name}} bu sıraları neredeyse ezberlemişti. Bugün sırayı bozan bir şey vardı: {{discovery.name}} dikkatini çekmişti.",
+   "review": "Nesne metinde açıkça orada. Resim yalnız nesnedir; sahne ya da hareket göstermez."
+  },
+  {
+   "sourceID": "a9_jw_nas_02",
+   "templateID": "corpus_9-10_notice_anomaly",
+   "sourceTextDigest": "522eda10d80452b9",
+   "decision": "discovery_present",
+   "text": "Ödev basitti: bir gün boyunca bir işi izle ve yaz. {{child.name}} hangi işi seçeceğine karar verememişti, defterinde yedi seçenek duruyordu. Sekizinciyi yazarken başını kaldırdı ve {{discovery.name}} dikkatini çekti. Ödev biraz bekleyecekti.",
+   "review": "Nesne metinde açıkça orada. Resim yalnız nesnedir; sahne ya da hareket göstermez."
+  },
+  {
+   "sourceID": "a9_jw_nas_03",
+   "templateID": "corpus_9-10_notice_anomaly",
+   "sourceTextDigest": "a9d3cba6ff007fdf",
+   "decision": "discovery_present",
+   "text": "Çalışan insanların sesi {{child.name}} için bir çeşit saatti. Süpürge sesi sekiz demekti, kapanan sandık sesi dokuz. Dokuzu duyduktan sonra bir süre ses çıkmadı. {{child.name}} neden diye bakınırken {{discovery.name}} dikkatini çekti.",
+   "review": "Nesne metinde açıkça orada. Resim yalnız nesnedir; sahne ya da hareket göstermez."
+  },
+  {
+   "sourceID": "a9_jw_nas_04",
+   "templateID": "corpus_9-10_notice_anomaly",
+   "sourceTextDigest": "9d07969a9a553f4d",
+   "decision": "discovery_present",
+   "text": "{{child.name}} eve götüreceklerini almış, para üstünü iki kez saymıştı. Yolu bu kadar iyi bilince insan etrafına daha çok bakıyordu. Dün boş olan yere bir daha baktı, çünkü bugün {{discovery.name}} dikkatini çekmişti.",
+   "review": "Nesne metinde açıkça orada. Resim yalnız nesnedir; sahne ya da hareket göstermez."
+  },
+  {
+   "sourceID": "a9_jw_nas_05",
+   "templateID": "corpus_9-10_notice_anomaly",
+   "sourceTextDigest": "a598b3c5d2ccc31c",
+   "decision": "discovery_present",
+   "text": "Bir işin görünmeyen kısmını bulmak {{child.name}} için bir oyundu. Ekmek görünürdü ama onu taşıyan tepsi unutulurdu, mektup görünürdü ama ipi unutulurdu. Bugünkü oyun erken bitti. {{discovery.name}} dikkatini çekmişti ve hiçbir işe ait değildi.",
+   "review": "Nesne metinde açıkça orada. Resim yalnız nesnedir; sahne ya da hareket göstermez."
+  },
+  {
+   "sourceID": "a9_jw_nas_06",
+   "templateID": "corpus_9-10_notice_anomaly",
+   "sourceTextDigest": "8fbcd8aae21fc344",
+   "decision": "discovery_present",
+   "text": "{{child.name}} yarım saattir aynı yerde oturmuş, gelip geçenlerin ayakkabılarından işlerini tahmin ediyordu. Unlu olan kolaydı, tozlu olan zordu. Ayakkabılara bakarken gözü hep yerdeydi, bu yüzden {{discovery.name}} dikkatini herkesten önce çekti.",
+   "review": "Nesne metinde açıkça orada. Resim yalnız nesnedir; sahne ya da hareket göstermez."
+  },
+  {
+   "sourceID": "w_ct_na56_01",
+   "templateID": "corpus_5-6_notice_anomaly",
+   "sourceTextDigest": "53434f1ff9fa49d0",
+   "decision": "discovery_present",
+   "contexts": [
+    "world"
+   ],
+   "text": "{{child.name}} bu şehre ilk kez geliyordu. Sokaklar kalabalık, dükkânlar rengârenkti. Bir simitçi neşeyle sesleniyor, bir tramvay çan çalarak geçiyordu. {{child.name}} her şeye bakmak istiyordu. Sonra {{discovery.name}} dikkatini çekti ve gözleri orada kaldı.",
+   "review": "Nesne metinde açıkça orada. Resim yalnız nesnedir; sahne ya da hareket göstermez."
+  },
+  {
+   "sourceID": "w_ct_na56_02",
+   "templateID": "corpus_5-6_notice_anomaly",
+   "sourceTextDigest": "2f4201ff8450cb7e",
+   "decision": "discovery_present",
+   "contexts": [
+    "world"
+   ],
+   "text": "{{setting.name}}'da insanlar birbirine selam vererek geçiyordu. {{child.name}} herkese selam verdi; bu şehirde herkes böyle yapıyordu. Derken bir şey fark etti: {{discovery.name}}. Kalabalıkta onu kimse fark etmemiş gibiydi.",
+   "review": "Nesne metinde açıkça orada. Resim yalnız nesnedir; sahne ya da hareket göstermez."
+  },
+  {
+   "sourceID": "w_ct_na56_03",
+   "templateID": "corpus_5-6_notice_anomaly",
+   "sourceTextDigest": "58254cae4de8341b",
+   "decision": "discovery_present",
+   "contexts": [
+    "world"
+   ],
+   "text": "{{child.name}} elinde bir haritayla şehri geziyordu. Haritada her sokak vardı, her köprü, her meydan. Ama {{setting.name}}'da haritada olmayan bir şey vardı. {{discovery.name}} tam karşısında duruyordu.",
+   "review": "Nesne metinde açıkça orada. Resim yalnız nesnedir; sahne ya da hareket göstermez."
+  },
+  {
+   "sourceID": "w_cn_na56_01",
+   "templateID": "corpus_5-6_notice_anomaly",
+   "sourceTextDigest": "5a0990cbb0359e46",
+   "decision": "discovery_present",
+   "contexts": [
+    "world"
+   ],
+   "text": "{{child.name}} hiç görmediği bir ülkedeydi. Burada insanlar başka bir dilde konuşuyor, başka şarkılar söylüyordu. Pencerelerden bilmediği yemeklerin kokusu geliyordu. {{child.name}} her şeyi merakla dinliyordu. Derken {{setting.name}}'da {{discovery.name}} dikkatini çekti.",
+   "review": "Nesne metinde açıkça orada. Resim yalnız nesnedir; sahne ya da hareket göstermez."
+  },
+  {
+   "sourceID": "w_cn_na56_02",
+   "templateID": "corpus_5-6_notice_anomaly",
+   "sourceTextDigest": "a9946719d76906de",
+   "decision": "discovery_present",
+   "contexts": [
+    "world"
+   ],
+   "text": "Bu ülkede herkes birbirini başka bir sözcükle selamlıyordu. {{child.name}} o sözcüğü sabahtan beri tekrar ediyordu. Tam doğru söylediğini düşünürken durdu. {{discovery.name}} tam önündeydi.",
+   "review": "Nesne metinde açıkça orada. Resim yalnız nesnedir; sahne ya da hareket göstermez."
+  },
+  {
+   "sourceID": "w_cn_na56_03",
+   "templateID": "corpus_5-6_notice_anomaly",
+   "sourceTextDigest": "7a52e82c039edd31",
+   "decision": "discovery_present",
+   "contexts": [
+    "world"
+   ],
+   "text": "{{child.name}} {{setting.name}}'da yürüyordu. Her şey yeniydi: evlerin renkleri, insanların selamı, rüzgârın kokusu. {{child.name}} hepsini aklına yazmaya çalıştı. Sonra yazmayı unuttu, çünkü {{discovery.name}} gözüne çarptı.",
+   "review": "Nesne metinde açıkça orada. Resim yalnız nesnedir; sahne ya da hareket göstermez."
+  },
+  {
+   "sourceID": "w_hs_na56_01",
+   "templateID": "corpus_5-6_notice_anomaly",
+   "sourceTextDigest": "30ad1dc95645aaa7",
+   "decision": "discovery_present",
+   "contexts": [
+    "world"
+   ],
+   "text": "{{child.name}} o gün {{setting.name}}'a ilk kez geliyordu. Burada her taş yüzlerce yıllıktı ve her taşın bir hikâyesi vardı. {{child.name}} hepsini dinlemek istedi. Ama önce bir şey dikkatini çekti: {{discovery.name}}.",
+   "review": "Nesne metinde açıkça orada. Resim yalnız nesnedir; sahne ya da hareket göstermez."
+  },
+  {
+   "sourceID": "w_hs_na56_02",
+   "templateID": "corpus_5-6_notice_anomaly",
+   "sourceTextDigest": "3d42ee06e987c999",
+   "decision": "discovery_present",
+   "contexts": [
+    "world"
+   ],
+   "text": "Rehber, burada çok eskiden insanların yaşadığını anlatıyordu. {{child.name}} dinlerken bir yandan da etrafa bakıyordu. O insanlar nasıl giyinirdi, ne yerdi, ne oynardı? Derken {{discovery.name}} gözüne çarptı.",
+   "review": "Nesne metinde açıkça orada. Resim yalnız nesnedir; sahne ya da hareket göstermez."
+  },
+  {
+   "sourceID": "w_hs_na56_03",
+   "templateID": "corpus_5-6_notice_anomaly",
+   "sourceTextDigest": "1e231ddb95dd745a",
+   "decision": "discovery_present",
+   "contexts": [
+    "world"
+   ],
+   "text": "{{setting.name}}'da sessizlik başkaydı; sanki eski zamanlar da susup dinliyordu. {{child.name}} parmak uçlarında yürüdü. Tam o sırada {{discovery.name}} dikkatini çekti.",
+   "review": "Nesne metinde açıkça orada. Resim yalnız nesnedir; sahne ya da hareket göstermez."
+  },
+  {
+   "sourceID": "a5_sk_nas_01",
+   "templateID": "corpus_5-6_notice_anomaly",
+   "sourceTextDigest": "734912324c209771",
+   "decision": "discovery_present",
+   "contexts": [
+    "world"
+   ],
+   "text": "Burada gökyüzü çok yakındı. {{child.name}} parmağıyla yıldızdan yıldıza çizgi çekti. Çizgi bir tavşana benzedi. Tam kulaklarını çizecekti ki {{discovery.name}} dikkatini çekti.",
+   "review": "Nesne metinde açıkça orada. Resim yalnız nesnedir; sahne ya da hareket göstermez."
+  },
+  {
+   "sourceID": "a5_sk_nas_02",
+   "templateID": "corpus_5-6_notice_anomaly",
+   "sourceTextDigest": "d368f2b7839cfa67",
+   "decision": "discovery_present",
+   "contexts": [
+    "world"
+   ],
+   "text": "{{child.name}} başını geriye atıp yukarı baktı. Biraz başı döndü, güldü. Başını indirince gözüne başka bir şey ilişti. Az ileride {{discovery.name}} vardı.",
+   "review": "Nesne metinde açıkça orada. Resim yalnız nesnedir; sahne ya da hareket göstermez."
+  },
+  {
+   "sourceID": "a5_sk_nas_03",
+   "templateID": "corpus_5-6_notice_anomaly",
+   "sourceTextDigest": "e28482eec41f2a96",
+   "decision": "discovery_present",
+   "contexts": [
+    "world"
+   ],
+   "text": "Işık burada başkaydı, elleri gümüş gibi gösteriyordu. {{child.name}} parmaklarını oynattı, güldü. Sonra elini indirdi, çünkü {{discovery.name}} dikkatini çekmişti.",
+   "review": "Nesne metinde açıkça orada. Resim yalnız nesnedir; sahne ya da hareket göstermez."
+  },
+  {
+   "sourceID": "a5_se_nas_01",
+   "templateID": "corpus_5-6_notice_anomaly",
+   "sourceTextDigest": "07cfce223c25f97d",
+   "decision": "discovery_present",
+   "contexts": [
+    "world"
+   ],
+   "text": "{{child.name}} suya eğilip kendine dil çıkardı. Sudaki yüz de dil çıkardı. Sonra bir dalga geldi, yüzler karıştı. Su durulduğunda {{discovery.name}} dikkatini çekti.",
+   "review": "Nesne metinde açıkça orada. Resim yalnız nesnedir; sahne ya da hareket göstermez."
+  },
+  {
+   "sourceID": "a5_se_nas_02",
+   "templateID": "corpus_5-6_notice_anomaly",
+   "sourceTextDigest": "cb2da54c0361d112",
+   "decision": "discovery_present",
+   "contexts": [
+    "world"
+   ],
+   "text": "Dalgalar gelip gidiyor, her gelişte kuma başka bir çizgi çiziyordu. {{child.name}} çizgilerin üstünden atlıyordu. Son atlayışta durdu. Az ileride {{discovery.name}} vardı.",
+   "review": "Nesne metinde açıkça orada. Resim yalnız nesnedir; sahne ya da hareket göstermez."
+  },
+  {
+   "sourceID": "a5_se_nas_03",
+   "templateID": "corpus_5-6_notice_anomaly",
+   "sourceTextDigest": "4745bf6bd877c20a",
+   "decision": "discovery_present",
+   "contexts": [
+    "world"
+   ],
+   "text": "Su öyle berraktı ki {{child.name}} dibindeki taşları sayabiliyordu. Beyaz, gri, bir tane de yeşil. Dördüncü taşa gelmeden {{discovery.name}} dikkatini çekti.",
+   "review": "Nesne metinde açıkça orada. Resim yalnız nesnedir; sahne ya da hareket göstermez."
+  },
+  {
+   "sourceID": "a5_sp_nas_01",
+   "templateID": "corpus_5-6_notice_anomaly",
+   "sourceTextDigest": "730ee3348ec0c7aa",
+   "decision": "discovery_present",
+   "contexts": [
+    "world"
+   ],
+   "text": "{{child.name}} geriye doğru yürüyebilir miyim diye deniyordu. On adım attı, düşmedi. On birincide döndü, çünkü {{discovery.name}} dikkatini çekmişti.",
+   "review": "Nesne metinde açıkça orada. Resim yalnız nesnedir; sahne ya da hareket göstermez."
+  },
+  {
+   "sourceID": "a5_sp_nas_02",
+   "templateID": "corpus_5-6_notice_anomaly",
+   "sourceTextDigest": "812a5f540748081c",
+   "decision": "discovery_present",
+   "contexts": [
+    "world"
+   ],
+   "text": "{{child.name}} oyun yerinin bir ucundan öbür ucuna sekerek gitti. Tam yarısında ayak değiştirdi. Sonuna varınca nefesini topladı ve baktı. Orada {{discovery.name}} vardı.",
+   "review": "Nesne metinde açıkça orada. Resim yalnız nesnedir; sahne ya da hareket göstermez."
+  },
+  {
+   "sourceID": "a5_sp_nas_03",
+   "templateID": "corpus_5-6_notice_anomaly",
+   "sourceTextDigest": "8bbd59f1f633d5ae",
+   "decision": "discovery_present",
+   "contexts": [
+    "world"
+   ],
+   "text": "Hava koşmak için tam kararındaydı, ne sıcak ne soğuk. {{child.name}} kollarını iki yana açıp daireler çizdi. Üçüncü dairede {{discovery.name}} dikkatini çekti ve durdu.",
+   "review": "Nesne metinde açıkça orada. Resim yalnız nesnedir; sahne ya da hareket göstermez."
+  },
+  {
+   "sourceID": "a5_wi_nas_01",
+   "templateID": "corpus_5-6_notice_anomaly",
+   "sourceTextDigest": "eb7694b522053844",
+   "decision": "discovery_present",
+   "contexts": [
+    "world"
+   ],
+   "text": "{{child.name}} bir salyangozla aynı yöne gidiyordu. Bir adım attı, bekledi. Salyangoz ona yetişti. İkinci adımı atamadan {{discovery.name}} dikkatini çekti.",
+   "review": "Nesne metinde açıkça orada. Resim yalnız nesnedir; sahne ya da hareket göstermez."
+  },
+  {
+   "sourceID": "a5_wi_nas_02",
+   "templateID": "corpus_5-6_notice_anomaly",
+   "sourceTextDigest": "be266e9ac536cbd7",
+   "decision": "discovery_present",
+   "contexts": [
+    "world"
+   ],
+   "text": "Rüzgâr otların üstünde dalga dalga dolaşıyordu. {{child.name}} dalgaların nereye gittiğini merak etti ve arkalarından yürüdü. Dalga bitti. Bittiği yerde {{discovery.name}} vardı.",
+   "review": "Nesne metinde açıkça orada. Resim yalnız nesnedir; sahne ya da hareket göstermez."
+  },
+  {
+   "sourceID": "a5_wi_nas_03",
+   "templateID": "corpus_5-6_notice_anomaly",
+   "sourceTextDigest": "cf0af794b4947541",
+   "decision": "discovery_present",
+   "contexts": [
+    "world"
+   ],
+   "text": "{{child.name}} kuşlara laf yetiştirmeye çalışıyordu. Onlar \"cik\" diyor, o da \"cik\" diyordu. Birden kuşlar sustu. O da sustu, çünkü {{discovery.name}} dikkatini çekmişti.",
+   "review": "Nesne metinde açıkça orada. Resim yalnız nesnedir; sahne ya da hareket göstermez."
+  },
+  {
+   "sourceID": "a5_re_nas_01",
+   "templateID": "corpus_5-6_notice_anomaly",
+   "sourceTextDigest": "516c3fd8460473ec",
+   "decision": "discovery_present",
+   "contexts": [
+    "world"
+   ],
+   "text": "{{child.name}} renkli balıkların peşinden süzülüyordu. Sarı, mavi, çizgili. Çizgili olan birden döndü ve kaçtı. Onun kaçtığı yerde {{discovery.name}} vardı.",
+   "review": "Nesne metinde açıkça orada. Resim yalnız nesnedir; sahne ya da hareket göstermez."
+  },
+  {
+   "sourceID": "a5_re_nas_02",
+   "templateID": "corpus_5-6_notice_anomaly",
+   "sourceTextDigest": "6487d932f7b9fb5e",
+   "decision": "discovery_present",
+   "contexts": [
+    "world"
+   ],
+   "text": "Suyun içinde sesler yuvarlaktı, her şey \"blup\" diyordu. {{child.name}} kendi \"blup\"unu denedi. Tam üçüncüsünde {{discovery.name}} dikkatini çekti ve baloncuğu yarım kaldı.",
+   "review": "Nesne metinde açıkça orada. Resim yalnız nesnedir; sahne ya da hareket göstermez."
+  }
+ ],
+ "additionalPairedSources": [
+  {
+   "sourceID": "mc3u_02",
+   "templateID": "corpus_3-4_meet_companion",
+   "sourceTextDigest": "9e84bb1d36d20e7d",
+   "decision": "no_discovery_contradiction",
+   "text": "Yanına küçük bir {{companion.type}} geldi. Adı {{companion.name}}."
+  },
+  {
+   "sourceID": "a3_jp_d01",
+   "templateID": "corpus_3-4_meet_companion",
+   "sourceTextDigest": "4b86faf0654d4cf3",
+   "decision": "no_discovery_contradiction",
+   "text": "{{child.name}} {{companion.name}}'in yanına gitti. \"Kolay gelsin,\" dedi."
+  },
+  {
+   "sourceID": "a3_jp_d02",
+   "templateID": "corpus_3-4_meet_companion",
+   "sourceTextDigest": "573057dc1d70282b",
+   "decision": "no_discovery_contradiction",
+   "text": "{{companion.name}} işinin başındaydı. {{child.name}} ona el salladı."
+  },
+  {
+   "sourceID": "a3_jp_d03",
+   "templateID": "corpus_3-4_meet_companion",
+   "sourceTextDigest": "e6c52ef80171acd2",
+   "decision": "no_discovery_contradiction",
+   "text": "\"Merhaba!\" dedi {{child.name}}. {{companion.name}} işinden başını kaldırdı."
+  },
+  {
+   "sourceID": "a3_jp_d05",
+   "templateID": "corpus_3-4_meet_companion",
+   "sourceTextDigest": "2b198c95331763c1",
+   "decision": "no_discovery_contradiction",
+   "text": "{{companion.name}} çalışıyordu. {{child.name}} selam verdi, o da güldü."
+  },
+  {
+   "sourceID": "a3_jp_d06",
+   "templateID": "corpus_3-4_meet_companion",
+   "sourceTextDigest": "0fc5203f6e2c38a0",
+   "decision": "no_discovery_contradiction",
+   "text": "{{child.name}} {{companion.name}}'i gördü. Elinde bir sürü iş vardı."
+  },
+  {
+   "sourceID": "a3_sk_mcp_01",
+   "templateID": "corpus_3-4_meet_companion",
+   "sourceTextDigest": "0404506c1addc1c9",
+   "decision": "no_discovery_contradiction",
+   "contexts": [
+    "world"
+   ],
+   "text": "{{companion.name}} orada oturmuş, gökyüzüne bakıyordu."
+  },
+  {
+   "sourceID": "a3_sk_mcp_02",
+   "templateID": "corpus_3-4_meet_companion",
+   "sourceTextDigest": "fa8907a70f3321a5",
+   "decision": "no_discovery_contradiction",
+   "contexts": [
+    "world"
+   ],
+   "text": "Biri daha yukarı bakıyordu. Adı {{companion.name}}."
+  },
+  {
+   "sourceID": "a3_sk_mcp_03",
+   "templateID": "corpus_3-4_meet_companion",
+   "sourceTextDigest": "cc49c33b7ea81447",
+   "decision": "no_discovery_contradiction",
+   "contexts": [
+    "world"
+   ],
+   "text": "\"Sen de mi yıldız sayıyorsun?\" dedi {{companion.name}}."
+  },
+  {
+   "sourceID": "a3_se_mcp_01",
+   "templateID": "corpus_3-4_meet_companion",
+   "sourceTextDigest": "30f664361ed91c95",
+   "decision": "no_discovery_contradiction",
+   "contexts": [
+    "world"
+   ],
+   "text": "Bir baloncuk çıktı. Yanında {{companion.name}} vardı."
+  },
+  {
+   "sourceID": "a3_se_mcp_02",
+   "templateID": "corpus_3-4_meet_companion",
+   "sourceTextDigest": "10f6f26824f204ec",
+   "decision": "no_discovery_contradiction",
+   "contexts": [
+    "world"
+   ],
+   "text": "{{companion.name}} suya bakıyordu. Yüzü suda sallanıyordu."
+  },
+  {
+   "sourceID": "a3_se_mcp_03",
+   "templateID": "corpus_3-4_meet_companion",
+   "sourceTextDigest": "ef12ad2049883182",
+   "decision": "no_discovery_contradiction",
+   "contexts": [
+    "world"
+   ],
+   "text": "\"Su bugün çok güzel,\" dedi {{companion.name}}."
+  },
+  {
+   "sourceID": "a3_sp_mcp_01",
+   "templateID": "corpus_3-4_meet_companion",
+   "sourceTextDigest": "4679ca58887bf6e4",
+   "decision": "no_discovery_contradiction",
+   "contexts": [
+    "world"
+   ],
+   "text": "{{companion.name}} hop diye zıpladı. {{child.name}} hop diye zıpladı."
+  },
+  {
+   "sourceID": "a3_sp_mcp_02",
+   "templateID": "corpus_3-4_meet_companion",
+   "sourceTextDigest": "a5632b194bb77761",
+   "decision": "no_discovery_contradiction",
+   "contexts": [
+    "world"
+   ],
+   "text": "Biri daha koşuyordu. Adı {{companion.name}}."
+  },
+  {
+   "sourceID": "a3_sp_mcp_03",
+   "templateID": "corpus_3-4_meet_companion",
+   "sourceTextDigest": "55db29016a1218a4",
+   "decision": "no_discovery_contradiction",
+   "contexts": [
+    "world"
+   ],
+   "text": "\"Oynayalım mı?\" dedi {{companion.name}}. Zıplayıp duruyordu."
+  },
+  {
+   "sourceID": "a3_wi_mcp_01",
+   "templateID": "corpus_3-4_meet_companion",
+   "sourceTextDigest": "9f9c3211ae917176",
+   "decision": "no_discovery_contradiction",
+   "contexts": [
+    "world"
+   ],
+   "text": "Otlar kıpırdadı. Arasından {{companion.name}} çıktı."
+  },
+  {
+   "sourceID": "a3_wi_mcp_02",
+   "templateID": "corpus_3-4_meet_companion",
+   "sourceTextDigest": "bf1ce2fcbe8fa657",
+   "decision": "no_discovery_contradiction",
+   "contexts": [
+    "world"
+   ],
+   "text": "{{companion.name}} bir böceğe bakıyordu. Böcek de ona."
+  },
+  {
+   "sourceID": "a3_wi_mcp_03",
+   "templateID": "corpus_3-4_meet_companion",
+   "sourceTextDigest": "c0927936bb1cebb7",
+   "decision": "no_discovery_contradiction",
+   "contexts": [
+    "world"
+   ],
+   "text": "\"Şşş, kuş uyanmasın,\" dedi {{companion.name}}."
+  },
+  {
+   "sourceID": "a3_ct_mcp_01",
+   "templateID": "corpus_3-4_meet_companion",
+   "sourceTextDigest": "d9107443ee71a247",
+   "decision": "no_discovery_contradiction",
+   "contexts": [
+    "world"
+   ],
+   "text": "Bir sürü ayak geçti. Aralarında {{companion.name}} vardı."
+  },
+  {
+   "sourceID": "a3_ct_mcp_02",
+   "templateID": "corpus_3-4_meet_companion",
+   "sourceTextDigest": "c693ea426fa4516a",
+   "decision": "no_discovery_contradiction",
+   "contexts": [
+    "world"
+   ],
+   "text": "{{companion.name}} bir vitrine bakıyordu. {{child.name}} yanında durdu."
+  },
+  {
+   "sourceID": "a3_ct_mcp_03",
+   "templateID": "corpus_3-4_meet_companion",
+   "sourceTextDigest": "e8c1d08d7265cf3d",
+   "decision": "no_discovery_contradiction",
+   "contexts": [
+    "world"
+   ],
+   "text": "Uzakta bir çan çaldı. \"Duydun mu?\" dedi {{companion.name}}."
+  },
+  {
+   "sourceID": "a3_cn_mcp_01",
+   "templateID": "corpus_3-4_meet_companion",
+   "sourceTextDigest": "e15356ff34377076",
+   "decision": "no_discovery_contradiction",
+   "contexts": [
+    "world"
+   ],
+   "text": "{{companion.name}} el salladı. El sallamak burada da aynıydı."
+  },
+  {
+   "sourceID": "a3_cn_mcp_02",
+   "templateID": "corpus_3-4_meet_companion",
+   "sourceTextDigest": "2037faac95273639",
+   "decision": "no_discovery_contradiction",
+   "contexts": [
+    "world"
+   ],
+   "text": "{{child.name}} \"Merhaba\" dedi. {{companion.name}} başka türlü söyledi."
+  },
+  {
+   "sourceID": "a3_cn_mcp_03",
+   "templateID": "corpus_3-4_meet_companion",
+   "sourceTextDigest": "7c5c318c9207ce4d",
+   "decision": "no_discovery_contradiction",
+   "contexts": [
+    "world"
+   ],
+   "text": "{{companion.name}} yola bakıyordu. {{child.name}} gelince gülümsedi."
+  },
+  {
+   "sourceID": "a3_hs_mcp_01",
+   "templateID": "corpus_3-4_meet_companion",
+   "sourceTextDigest": "8d17f253ed787c2c",
+   "decision": "no_discovery_contradiction",
+   "contexts": [
+    "world"
+   ],
+   "text": "{{companion.name}} eski bir taşa bakıyordu. {{child.name}} yanına geldi."
+  },
+  {
+   "sourceID": "a3_hs_mcp_02",
+   "templateID": "corpus_3-4_meet_companion",
+   "sourceTextDigest": "e9184b6d53428768",
+   "decision": "no_discovery_contradiction",
+   "contexts": [
+    "world"
+   ],
+   "text": "Eski taşlar sessizdi. {{companion.name}} \"Merhaba,\" dedi."
+  },
+  {
+   "sourceID": "a3_hs_mcp_03",
+   "templateID": "corpus_3-4_meet_companion",
+   "sourceTextDigest": "a9a3e538c400094f",
+   "decision": "no_discovery_contradiction",
+   "contexts": [
+    "world"
+   ],
+   "text": "{{child.name}} fısıldadı: \"Kim var orada?\" \"Ben, {{companion.name}}.\""
+  },
+  {
+   "sourceID": "a3_re_mcp_01",
+   "templateID": "corpus_3-4_meet_companion",
+   "sourceTextDigest": "4bae88fbebb561f4",
+   "decision": "no_discovery_contradiction",
+   "contexts": [
+    "world"
+   ],
+   "text": "Balıklar açıldı. Ortada {{companion.name}} vardı."
+  },
+  {
+   "sourceID": "a3_re_mcp_02",
+   "templateID": "corpus_3-4_meet_companion",
+   "sourceTextDigest": "54d0ee4bab4e8cdb",
+   "decision": "no_discovery_contradiction",
+   "contexts": [
+    "world"
+   ],
+   "text": "{{companion.name}} bir mercanın yanında duruyordu."
+  }
+ ],
+ "excluded": {
+  "a7_na_08": "Nesne sesle fark ediliyor.",
+  "a9_wi_nas_01": "Satır nesnenin canlı olabileceğini söylüyor."
+ },
+ "notReviewed": [
+  "a7_na_01",
+  "a7_na_02",
+  "a7_na_06",
+  "a9_na_03",
+  "a9_na_06",
+  "na_enclosed_01",
+  "na_weather_01",
+  "na_weather_02"
+ ]
+}

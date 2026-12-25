@@ -1,8 +1,8 @@
 import SwiftUI
 
 /// Menü sayfalarının ortak çatısı (23 Kasım 2026, İrem): Okuma yolculuğum,
-/// Rozetlerim, Çıkartma albümüm, Yeni kelimelerim, Masal haritam, Masal ailem,
-/// Kitaplık renklerim. Üstte geri dairesi ve başlık, altında beyaz tanıtım
+/// Rozetlerim, Çıkartma albümüm, Yeni kelimelerim, Masal haritam, Masal ailem.
+/// Üstte geri dairesi ve başlık, altında beyaz tanıtım
 /// kartı (`hero`). 26 Kasım 2026 (Batuhan): mor gök gradienti kalktı, başlık
 /// düz kâğıtta ve koyu yazıyla. İçerik beyaz zeminde,
 /// bölümler boşlukla ayrılır.
@@ -46,7 +46,7 @@ struct MPSkyPage<Trailing: View, Hero: View, Content: View>: View {
                 .mpTracksScroll($scrolled)
             }
             .ignoresSafeArea(edges: .top)
-            .overlay(alignment: .top) { MPStatusBarBackdrop(visible: scrolled, height: geo.safeAreaInsets.top) }
+            .overlay(alignment: .top) { MPStatusBarBackdrop(visible: scrolled) }
         }
         .background(MPColor.backgroundSurface.ignoresSafeArea())
     }
@@ -89,8 +89,8 @@ extension MPSkyPage where Trailing == EmptyView {
 }
 
 enum MPSkyLayout {
-    /// Başlığın altındaki kâğıda iniş: tanıtım kartının üst yarısı morda kalır.
-    static let fadeHeight: CGFloat = 160
+    /// Aşağı çekince sahnenin üstünde açılan payın en büyüğü (`mpSkyAbove`).
+    static let pull: CGFloat = 900
 }
 
 /// Göğün altındaki beyaz tanıtım kartı: Ragi yumuşak bir dairede, kısa başlık

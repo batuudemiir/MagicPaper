@@ -38,13 +38,23 @@ extension MP.M {
         static let rest: Double = 0.8
     }
 
-    /// Rozet tepeye düşer (sn).
+    /// Sarı yıldız rozetin kenarını diker; kumaş, ardından resim çıkar (sn).
     enum EndingBadgeBeat {
-        static let fall: Double = 0.8
-        static let hit: Double = 1.08
+        static let sew: Double = 0.35
+        /// Dikiş kapanır, kumaş patlar.
+        static let hit: Double = 1.3
+        static let picture: Double = 1.46
         static let title: Double = 1.5
         static let button: Double = 2.2
         static let total: Double = 3
+    }
+
+    /// Rozet yerine uçar, yer büyür (sn).
+    enum EndingPlacingBeat {
+        static let hit: Double = 0.74
+        static let title: Double = 0.84
+        static let button: Double = 1.35
+        static let total: Double = 2.1
     }
 
     /// Beş bölüm tek cilt olur (sn).
@@ -272,52 +282,71 @@ extension EndingMotion {
 
 // MARK: - Rozet
 
+/// Dikilen rozetin bir anı.
+struct EndingSewing: Equatable {
+    /// İpin kenarda aldığı yol, 0...1.
+    var thread = 0.0
+    /// Kumaş ve resim, jöle gibi çıkarken 1'i aşabilir.
+    var fabric = 0.0
+    var picture = 0.0
+    var shine = -1.0
+}
+
 extension EndingMotion {
-    static let badgeSpot = EndingSpot(x: 47, y: 0)
-    static let badgeSize = 136.0
-    static let besideBadge = EndingSpot(x: -77, y: rim(-77) + 3)
+    /// Kahraman tepede durur, rozet başının üstünde dikilir. Madalyonun yarıçapı 50 birim.
+    static let underBadge = EndingSpot(x: 0, y: 4)
+    static let badgeSky = -256.0
+    static let badgeScale = 1.36
 
-    /// Rozet çarpınca tepe çöker, sönerek toparlanır.
-    static func dip(_ t: Double) -> Double {
-        let z = t - MP.M.EndingBadgeBeat.hit
-        return z > 0 ? 26 * exp(-6.5 * z) * sin(z * 17) : 0
-    }
-
-    static func badge(_ t: Double) -> EndingPose {
+    static func sewing(_ t: Double) -> EndingSewing {
         typealias Beat = MP.M.EndingBadgeBeat
-        var p = EndingPose()
-        p.shown = t > Beat.fall
-        p.spot.x = badgeSpot.x
-        let z = t - Beat.hit, ground = 3 + rim(badgeSpot.x)
-        if z < 0 {
-            let f = seg(t, Beat.fall, Beat.hit - Beat.fall)
-            p.spot.y = mix(-420, ground, MPCurve.easeIn(f))
-            p.spin = -0.25 * (1 - f)
-        } else {
-            let up = min(1, z / 0.68)
-            p.spot.y = ground + dip(t) - (up < 1 ? 64 * arc(up) : 0)
-            p.stretch = z < 0.12 ? 1 - 0.18 * (1 - z / 0.12) : 1 - wobble(z - 0.68, 0.14, speed: 21, decay: 8)
-        }
-        return p
-    }
-
-    /// Rozet havadayken madeni para gibi bir tur döner: genişliği.
-    static func badgeTurn(_ t: Double) -> Double {
-        let z = t - MP.M.EndingBadgeBeat.hit
-        guard z > 0, z < 0.68 else { return 1 }
-        let c = cos(MPCurve.easeInOut(z / 0.68) * 2 * .pi)
-        return abs(c) < 0.03 ? 0.03 : c
+        return EndingSewing(thread: MPCurve.easeInOut(seg(t, Beat.sew, Beat.hit - Beat.sew)),
+                            fabric: MPCurve.jelly(t - Beat.hit),
+                            picture: MPCurve.jelly(t - Beat.picture),
+                            shine: (t - 2) / 0.6)
     }
 
     static func badgeHero(_ t: Double) -> EndingPose {
-        var p = leap(t, at: 0.14, land: 0.62, from: onBook, to: besideBadge, height: 60)
-        let z = t - MP.M.EndingBadgeBeat.hit, up = seg(z, 0.03, 0.66)
-        if up > 0 {
-            p.spot.y -= up < 1 ? 92 * arc(up) : 0
-            p.stretch = up < 1 ? airborne(up) : settle(z - 0.69, 0.22)
-            p.spin = up < 1 ? -0.14 * sin(up * 2 * .pi) : 0
+        typealias Beat = MP.M.EndingBadgeBeat
+        var p = leap(t, at: 0.14, land: 0.62, from: onBook, to: underBadge, height: 60)
+        // Resim çıkınca iki kez sevinçle zıplar.
+        for (at, height, air) in [(Beat.picture, 34.0, 0.44), (Beat.picture + 0.56, 16, 0.32)] where t > at {
+            let u = seg(t, at, air)
+            p.spot.y = underBadge.y - (u < 1 ? height * arc(u) : 0)
+            p.stretch = u < 1 ? airborne(u) : settle(t - at - air, 0.18)
         }
         return p
+    }
+}
+
+// MARK: - Rozet yerine konur
+
+extension EndingMotion {
+    private typealias Placing = MP.M.EndingPlacingBeat
+    static let besidePlace = EndingSpot(x: -88, y: rim(-88) + 3)
+    static let placingSize = 0.72
+
+    static func placingHero(_ t: Double) -> EndingPose {
+        var p = leap(t, at: 0.14, land: 0.6, from: underBadge, to: besidePlace, height: 40)
+        p.size = mix(1, placingSize, MPCurve.easeInOut(seg(t, 0.14, 0.46)))
+        let up = seg(t, Placing.hit + 0.06, 0.46)
+        if up > 0 {
+            p.spot.y = besidePlace.y - (up < 1 ? 34 * arc(up) : 0)
+            p.stretch = up < 1 ? airborne(up) : settle(t - Placing.hit - 0.52, 0.18)
+        }
+        return p
+    }
+
+    /// Uçan madalyonun merkezi; `target` yerin tepesi (birim, tepeden yukarı eksi).
+    static func flyingBadge(_ t: Double, target: Double) -> EndingPose {
+        let u = MPCurve.easeInOut(seg(t, 0.12, Placing.hit - 0.12))
+        return EndingPose(spot: EndingSpot(x: 0, y: mix(badgeSky, target, u) - 70 * arc(u)),
+                          size: mix(badgeScale, 0.24, u), spin: u * 2 * .pi, shown: t < Placing.hit)
+    }
+
+    /// Yeni parçanın çıkışı, 0...1, ve yerin basılıp toparlanması.
+    static func growing(_ t: Double) -> (part: Double, squash: Double) {
+        (seg(t, Placing.hit, 0.5), wobble(t - Placing.hit, 0.13, speed: 18, decay: 5))
     }
 }
 

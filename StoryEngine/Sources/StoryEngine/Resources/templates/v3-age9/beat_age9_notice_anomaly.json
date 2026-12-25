@@ -534,6 +534,571 @@
       "settingTags": [
         "history"
       ]
+    },
+    {
+      "id": "a9_sk_nas_01",
+      "visual": [
+        {
+          "subject": "discovery",
+          "presence": "present",
+          "states": [
+            "found"
+          ]
+        }
+      ],
+      "visualReview": "reviewed",
+      "text": "{{child.name}} buraya gelirken gökyüzünün sessiz olacağını düşünmüştü. Değildi. Uzaktan ince bir uğultu geliyor, ara sıra bir şey tıkırdıyor, ışık bile sanki ses çıkarıyordu. Bunları tek tek ayırmaya çalışırken {{discovery.name}} dikkatini çekti ve bütün öbür sesler geriye çekildi.",
+      "requiredSlots": [
+        "child.name",
+        "discovery.name"
+      ],
+      "settingTags": [
+        "space",
+        "sky"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_sk_nas_01"
+    },
+    {
+      "id": "a9_sk_nas_02",
+      "visual": [
+        {
+          "subject": "discovery",
+          "presence": "present",
+          "states": [
+            "found"
+          ]
+        }
+      ],
+      "visualReview": "reviewed",
+      "text": "Yıldızlara bakmanın bir yöntemi vardı: önce en parlağını bul, sonra ondan sağa say. {{child.name}} bunu kendi uydurmuştu ve şimdiye kadar hiç şaşmamıştı. Bu kez dördüncüye gelmeden durdu. {{discovery.name}} dikkatini çekmişti ve sayı aklından uçup gitti.",
+      "requiredSlots": [
+        "child.name",
+        "discovery.name"
+      ],
+      "settingTags": [
+        "space",
+        "sky"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_sk_nas_02"
+    },
+    {
+      "id": "a9_sk_nas_03",
+      "visual": [
+        {
+          "subject": "discovery",
+          "presence": "present",
+          "states": [
+            "found"
+          ]
+        }
+      ],
+      "visualReview": "reviewed",
+      "text": "{{child.name}} gökyüzünün altında ne kadar yer kapladığını merak etti. Kollarını açtı, birkaç adım attı, gölgesini ölçtü. Gölge tam beş adımdı. Altıncı adımda ise gölgeye ait olmayan bir şey vardı: {{discovery.name}}.",
+      "requiredSlots": [
+        "child.name",
+        "discovery.name"
+      ],
+      "settingTags": [
+        "space",
+        "sky"
+      ],
+      "discoveryTraits": [
+        "isVisible"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_sk_nas_03"
+    },
+    {
+      "id": "a9_se_nas_01",
+      "visual": [
+        {
+          "subject": "discovery",
+          "presence": "present",
+          "states": [
+            "found"
+          ]
+        }
+      ],
+      "visualReview": "reviewed",
+      "text": "{{child.name}} suya bakıp derinliği tahmin etmeyi seviyordu. Bir karış dedi, elini soktu, dirseğine kadar girdi. Su insanı kandırıyordu. İkinci tahminini yapacakken {{discovery.name}} dikkatini çekti. Bunun ne olduğunu tahmin etmek derinlikten de zordu.",
+      "requiredSlots": [
+        "child.name",
+        "discovery.name"
+      ],
+      "settingTags": [
+        "sea",
+        "beach",
+        "island"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_se_nas_01"
+    },
+    {
+      "id": "a9_se_nas_02",
+      "visual": [
+        {
+          "subject": "discovery",
+          "presence": "present",
+          "states": [
+            "found"
+          ]
+        }
+      ],
+      "visualReview": "reviewed",
+      "text": "Deniz o gün sütliman, güneş tepedeydi. {{child.name}} suyun üstündeki ışık ağını izliyordu. Ağ esniyor, büzülüyor, hiç yırtılmıyordu. Bir süre sonra ağın bir yerinde takılıp kaldığını gördü. Işığın altında {{discovery.name}} vardı.",
+      "requiredSlots": [
+        "child.name",
+        "discovery.name"
+      ],
+      "settingTags": [
+        "sea",
+        "beach",
+        "island"
+      ],
+      "discoveryTraits": [
+        "isVisible"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_se_nas_02"
+    },
+    {
+      "id": "a9_se_nas_03",
+      "visual": [
+        {
+          "subject": "discovery",
+          "presence": "present",
+          "states": [
+            "found"
+          ]
+        }
+      ],
+      "visualReview": "reviewed",
+      "text": "Her dalga bir şey getirip bir şey götürüyordu. {{child.name}} yarım saattir bunun listesini tutuyordu: bir yosun geldi, bir tahta parçası gitti, bir yosun daha geldi. Listenin altıncı satırını yazarken {{discovery.name}} dikkatini çekti ve kalemi havada kaldı.",
+      "requiredSlots": [
+        "child.name",
+        "discovery.name"
+      ],
+      "settingTags": [
+        "sea",
+        "beach",
+        "island"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_se_nas_03"
+    },
+    {
+      "id": "a9_sp_nas_01",
+      "occupationExclude": ["baker", "postman", "teacher"],
+      "visual": [
+        {
+          "subject": "discovery",
+          "presence": "present",
+          "states": [
+            "found"
+          ]
+        }
+      ],
+      "visualReview": "reviewed",
+      "text": "{{child.name}} her gün aynı turu atardı ve her gün aynı yerde yorulurdu. Bugün o yeri geçti, birkaç adım daha attı, şaşırdı. Yeni yorulma yerinde dizlerine dayanıp soluklanırken {{discovery.name}} dikkatini çekti. Demek eskiden hep buraya varamadan dönmüştü.",
+      "requiredSlots": [
+        "child.name",
+        "discovery.name"
+      ],
+      "settingTags": [
+        "sports"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_sp_nas_01"
+    },
+    {
+      "id": "a9_sp_nas_02",
+      "occupationExclude": ["baker", "postman", "teacher"],
+      "visual": [
+        {
+          "subject": "discovery",
+          "presence": "present",
+          "states": [
+            "found"
+          ]
+        }
+      ],
+      "visualReview": "reviewed",
+      "text": "{{child.name}} rüzgârı ölçmeye çalışıyordu. Havaya küçük bir tüy bıraktı, tüy sola uçtu. Bir daha bıraktı, bu kez dümdüz düştü. Eğilip tüyün nereye indiğine bakınca yanında bambaşka bir şey gördü: {{discovery.name}}.",
+      "requiredSlots": [
+        "child.name",
+        "discovery.name"
+      ],
+      "settingTags": [
+        "sports"
+      ],
+      "discoveryTraits": [
+        "isVisible"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_sp_nas_02"
+    },
+    {
+      "id": "a9_sp_nas_03",
+      "occupationExclude": ["baker", "postman", "teacher"],
+      "visual": [
+        {
+          "subject": "discovery",
+          "presence": "present",
+          "states": [
+            "found"
+          ]
+        }
+      ],
+      "visualReview": "reviewed",
+      "text": "Isınmanın en sıkıcı yanı saymaktı. {{child.name}} yirmi beş kez kolunu çevirdi, yirmi beş kez bacağını salladı ve sayarken etrafına bakındı. On yedide {{discovery.name}} dikkatini çekti. Isınma yarım kaldı ama buna hiç üzülmedi.",
+      "requiredSlots": [
+        "child.name",
+        "discovery.name"
+      ],
+      "settingTags": [
+        "sports"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_sp_nas_03"
+    },
+    {
+      "id": "a9_wi_nas_01",
+      "occupationExclude": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
+      "visual": [
+        {
+          "subject": "discovery",
+          "presence": "present",
+          "states": [
+            "found"
+          ]
+        }
+      ],
+      "visualReview": "reviewed",
+      "text": "{{child.name}} oturup on dakika boyunca gördüğü her canlıyı yazmaya karar vermişti. Dördüncü dakikada listede iki kuş, bir örümcek ve kendisi vardı. Beşinci dakikada {{discovery.name}} dikkatini çekti. Bunu hangi sıraya yazacağını bilemedi, çünkü canlı olup olmadığından bile emin değildi.",
+      "requiredSlots": [
+        "child.name",
+        "discovery.name"
+      ],
+      "settingTags": [
+        "forest",
+        "garden",
+        "mountain",
+        "meadow",
+        "nature",
+        "river",
+        "bridge",
+        "hamlet"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_wi_nas_01"
+    },
+    {
+      "id": "a9_wi_nas_02",
+      "occupationExclude": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
+      "visual": [
+        {
+          "subject": "discovery",
+          "presence": "present",
+          "states": [
+            "found"
+          ]
+        }
+      ],
+      "visualReview": "reviewed",
+      "text": "Rüzgâr bir an kesilince bütün hışırtılar durdu. {{child.name}} o sessizliği kaçırmamak için soluğunu tuttu. Bir böcek vızıldadı, uzakta bir taş yuvarlandı. Rüzgâr yeniden başlamadan az önce {{discovery.name}} dikkatini çekti ve {{child.name}} soluğunu bırakmayı unuttu.",
+      "requiredSlots": [
+        "child.name",
+        "discovery.name"
+      ],
+      "settingTags": [
+        "forest",
+        "garden",
+        "mountain",
+        "meadow",
+        "nature",
+        "river",
+        "bridge",
+        "hamlet"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_wi_nas_02"
+    },
+    {
+      "id": "a9_wi_nas_03",
+      "occupationExclude": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
+      "visual": [
+        {
+          "subject": "discovery",
+          "presence": "present",
+          "states": [
+            "found"
+          ]
+        }
+      ],
+      "visualReview": "reviewed",
+      "text": "{{child.name}} yolu ezberlemek için işaretler seçiyordu: çatal bir dal, beyaz bir taş, eğri bir çalı. Dönüşte bunları tersten sayacaktı. Dördüncü işareti ararken {{discovery.name}} gördü. Bundan iyi işaret olmazdı, ama bir işaretten çok daha fazlasıydı.",
+      "requiredSlots": [
+        "child.name",
+        "discovery.name"
+      ],
+      "settingTags": [
+        "forest",
+        "garden",
+        "mountain",
+        "meadow",
+        "nature",
+        "river",
+        "bridge",
+        "hamlet"
+      ],
+      "discoveryTraits": [
+        "isVisible"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_wi_nas_03"
+    },
+    {
+      "id": "a9_re_nas_01",
+      "visual": [
+        {
+          "subject": "discovery",
+          "presence": "present",
+          "states": [
+            "found"
+          ]
+        }
+      ],
+      "visualReview": "reviewed",
+      "text": "Suyun altında zaman başka türlü akıyordu, en azından {{child.name}} öyle düşünüyordu. Bir balığın dönüşü uzun bir cümle kadar sürüyor, bir baloncuk yukarı çıkana kadar insan bir şarkıyı bitiriyordu. Şarkının ortasında {{discovery.name}} dikkatini çekti ve gerisini unuttu.",
+      "requiredSlots": [
+        "child.name",
+        "discovery.name"
+      ],
+      "settingTags": [
+        "underwater"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_re_nas_01"
+    },
+    {
+      "id": "a9_re_nas_02",
+      "visual": [
+        {
+          "subject": "discovery",
+          "presence": "present",
+          "states": [
+            "found"
+          ]
+        }
+      ],
+      "visualReview": "reviewed",
+      "text": "{{child.name}} mercanların haritasını çıkarmaya karar vermişti. Birincisine \"Geyik\" dedi, ikincisine \"Karnabahar\". Üçüncüsüne ad ararken yanındaki boşluğa baktı. Orada mercan değil, bambaşka bir şey vardı: {{discovery.name}}. Haritada onun için yer ayırmamıştı.",
+      "requiredSlots": [
+        "child.name",
+        "discovery.name"
+      ],
+      "settingTags": [
+        "underwater"
+      ],
+      "discoveryTraits": [
+        "isVisible"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_re_nas_02"
+    },
+    {
+      "id": "a9_jw_nas_01",
+      "visual": [
+        {
+          "subject": "discovery",
+          "presence": "present",
+          "states": [
+            "found"
+          ]
+        }
+      ],
+      "visualReview": "reviewed",
+      "text": "{{child.name}} sabah işe çıkanları izlemeyi seviyordu, çünkü herkesin kendine göre bir sırası vardı. Biri önce kapıyı açardı, biri önce ışığı. {{child.name}} bu sıraları neredeyse ezberlemişti. Bugün sırayı bozan bir şey vardı: {{discovery.name}} dikkatini çekmişti.",
+      "requiredSlots": [
+        "child.name",
+        "discovery.name"
+      ],
+      "occupationRequire": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_jw_nas_01",
+      "natureRequire": [
+        "person"
+      ]
+    },
+    {
+      "id": "a9_jw_nas_02",
+      "visual": [
+        {
+          "subject": "discovery",
+          "presence": "present",
+          "states": [
+            "found"
+          ]
+        }
+      ],
+      "visualReview": "reviewed",
+      "text": "Ödev basitti: bir gün boyunca bir işi izle ve yaz. {{child.name}} hangi işi seçeceğine karar verememişti, defterinde yedi seçenek duruyordu. Sekizinciyi yazarken başını kaldırdı ve {{discovery.name}} dikkatini çekti. Ödev biraz bekleyecekti.",
+      "requiredSlots": [
+        "child.name",
+        "discovery.name"
+      ],
+      "occupationRequire": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_jw_nas_02",
+      "natureRequire": [
+        "person"
+      ]
+    },
+    {
+      "id": "a9_jw_nas_03",
+      "visual": [
+        {
+          "subject": "discovery",
+          "presence": "present",
+          "states": [
+            "found"
+          ]
+        }
+      ],
+      "visualReview": "reviewed",
+      "text": "Çalışan insanların sesi {{child.name}} için bir çeşit saatti. Süpürge sesi sekiz demekti, kapanan sandık sesi dokuz. Dokuzu duyduktan sonra bir süre ses çıkmadı. {{child.name}} neden diye bakınırken {{discovery.name}} dikkatini çekti.",
+      "requiredSlots": [
+        "child.name",
+        "discovery.name"
+      ],
+      "occupationRequire": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_jw_nas_03",
+      "natureRequire": [
+        "person"
+      ]
+    },
+    {
+      "id": "a9_jw_nas_04",
+      "visual": [
+        {
+          "subject": "discovery",
+          "presence": "present",
+          "states": [
+            "found"
+          ]
+        }
+      ],
+      "visualReview": "reviewed",
+      "text": "{{child.name}} eve götüreceklerini almış, para üstünü iki kez saymıştı. Yolu bu kadar iyi bilince insan etrafına daha çok bakıyordu. Dün boş olan yere bir daha baktı, çünkü bugün {{discovery.name}} dikkatini çekmişti.",
+      "requiredSlots": [
+        "child.name",
+        "discovery.name"
+      ],
+      "occupationRequire": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_jw_nas_04",
+      "natureRequire": [
+        "person"
+      ]
+    },
+    {
+      "id": "a9_jw_nas_05",
+      "visual": [
+        {
+          "subject": "discovery",
+          "presence": "present",
+          "states": [
+            "found"
+          ]
+        }
+      ],
+      "visualReview": "reviewed",
+      "text": "Bir işin görünmeyen kısmını bulmak {{child.name}} için bir oyundu. Ekmek görünürdü ama onu taşıyan tepsi unutulurdu, mektup görünürdü ama ipi unutulurdu. Bugünkü oyun erken bitti. {{discovery.name}} dikkatini çekmişti ve hiçbir işe ait değildi.",
+      "requiredSlots": [
+        "child.name",
+        "discovery.name"
+      ],
+      "occupationRequire": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_jw_nas_05",
+      "natureRequire": [
+        "person"
+      ]
+    },
+    {
+      "id": "a9_jw_nas_06",
+      "visual": [
+        {
+          "subject": "discovery",
+          "presence": "present",
+          "states": [
+            "found"
+          ]
+        }
+      ],
+      "visualReview": "reviewed",
+      "text": "{{child.name}} yarım saattir aynı yerde oturmuş, gelip geçenlerin ayakkabılarından işlerini tahmin ediyordu. Unlu olan kolaydı, tozlu olan zordu. Ayakkabılara bakarken gözü hep yerdeydi, bu yüzden {{discovery.name}} dikkatini herkesten önce çekti.",
+      "requiredSlots": [
+        "child.name",
+        "discovery.name"
+      ],
+      "occupationRequire": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
+      "discoveryTraits": [
+        "isVisible"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_jw_nas_06",
+      "natureRequire": [
+        "person"
+      ]
     }
   ]
 }

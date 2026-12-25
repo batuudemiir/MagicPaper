@@ -3,7 +3,10 @@ import SwiftUI
 /// Tepede oynayan sahne. Her biri kendi saatiyle başlar (`EndingMotion`).
 enum EndingScene {
     case closing
+    /// Yıldız rozeti diker.
     case badge(MPBadge)
+    /// Rozet kendi yerine uçar; yer önceki hâlinden büyür.
+    case placing(MPBadge, before: BadgeGrowth, after: BadgeGrowth)
     case series([MPBookCover.Art])
     case fiftieth([MPBookCover.Art])
     case level
@@ -18,6 +21,7 @@ enum EndingScene {
         switch self {
         case .closing: MP.M.EndingCloseBeat.total
         case .badge: MP.M.EndingBadgeBeat.total
+        case .placing: MP.M.EndingPlacingBeat.total
         case .series: MP.M.EndingSeriesBeat.total
         case .fiftieth: MP.M.EndingFiftyBeat.total
         case .level: MP.M.EndingStarBeat.total
@@ -31,12 +35,18 @@ enum EndingScene {
     /// Sahne bitince kahramanın durduğu yer; sonraki sahne oradan başlar.
     var end: EndingSpot {
         switch self {
-        case .badge: EndingMotion.besideBadge
+        case .badge: EndingMotion.underBadge
+        case .placing: EndingMotion.besidePlace
         case .series: EndingMotion.onVolume
         case .fiftieth: EndingMotion.onFifty
         case .level: EndingSpot(x: 0, y: 4)
         default: EndingMotion.onBook
         }
+    }
+
+    /// Kahramanın sahne sonundaki boyu; sonraki sahne o boydan başlar.
+    var endSize: Double {
+        if case .placing = self { EndingMotion.placingSize } else { 1 }
     }
 
     var isClosing: Bool { if case .closing = self { true } else { false } }
@@ -149,14 +159,12 @@ struct EndingStage: View {
 
     private func drawing(at t: Double, clock: Double, covered: Double?) -> some View {
         let top = hillTop(t)
-        let dip: CGFloat
-        if case .badge = scene { dip = CGFloat(Motion.dip(t)) * unit } else { dip = 0 }
         let night = scene.isNight
         return ZStack(alignment: .topLeading) {
             behindHill(t, clock, top: top)
-            HillWorld(top: top + dip, turn: turn(t), sky: .clear,
+            HillWorld(top: top, turn: turn(t), sky: .clear,
                       hill: night ? MP.C.World.hillNight : MP.C.World.hillPaper,
-                      night: night || isLevel, lively: lively)
+                      night: night || isLevel || isNightPlace(t), lively: lively)
             leavingBook(t, top: top)
             props(t, clock, top: top)
             hero(t, clock, top: top, covered: covered)
@@ -169,11 +177,21 @@ struct EndingStage: View {
 
     private var isLevel: Bool { if case .level = scene { true } else { false } }
 
+    /// Ay, Gizli ağaç ve Özel günler gece göğünde durur.
+    private func isNightPlace(_ t: Double) -> Bool {
+        switch scene {
+        case .badge(let badge): badge.family.isNightPlace && t > MP.M.EndingBadgeBeat.hit
+        case .placing(let badge, _, _): badge.family.isNightPlace
+        default: false
+        }
+    }
+
     /// Tek güçlü vuruşun anı.
     private var hit: Double? {
         switch scene {
         case .closing: MP.M.EndingCloseBeat.shut
         case .badge: MP.M.EndingBadgeBeat.hit
+        case .placing: MP.M.EndingPlacingBeat.hit
         case .series: MP.M.EndingSeriesBeat.hit
         case .fiftieth: MP.M.EndingFiftyBeat.hit
         case .level: MP.M.EndingStarBeat.hit
@@ -200,7 +218,7 @@ struct EndingStage: View {
                     .position(x: middle, y: top - 34 * unit)
             }
         case .closing: rays(t, from: MP.M.EndingCloseBeat.shut, at: CGPoint(x: middle, y: top - 146 * unit), reach: 330)
-        case .badge: rays(t, from: MP.M.EndingBadgeBeat.hit + 0.68, at: CGPoint(x: middle + 47 * unit, y: top - 66 * unit), reach: 170)
+        case .badge: rays(t, from: MP.M.EndingBadgeBeat.hit, at: CGPoint(x: middle, y: top + CGFloat(Motion.badgeSky) * unit), reach: 300)
         case .fiftieth: rays(t, from: MP.M.EndingFiftyBeat.hit, at: CGPoint(x: middle, y: top - 216 * unit), reach: 330)
         case .level:
             let star = Motion.bigStar(t, heroHeight: cast.hero.height)
@@ -244,8 +262,9 @@ struct EndingStage: View {
             ZStack(alignment: .topLeading) {
                 switch previous {
                 case .closing: place(book(width: 110, thickness: 1.5), EndingPose(), top: top)
-                case .badge(let badge):
-                    place(MPBadgeArt(badge: badge, unlocked: true, size: 136 * unit), EndingPose(spot: EndingSpot(x: 47, y: 3)), top: top)
+                case .placing(let badge, _, let after):
+                    BadgePlaceFigure(family: badge.family, before: after, after: after, part: 1, squash: 0, unit: unit, t: 0)
+                        .standing(at: CGPoint(x: middle, y: top))
                 case .series(let covers):
                     place(EndingVolume(art: covers.first, bands: covers.count, width: 104 * unit), EndingPose(), top: top)
                 case .fiftieth(let covers):
@@ -272,8 +291,9 @@ struct EndingStage: View {
         switch scene {
         case .closing: closingBook(t, top: top)
         case .badge(let badge):
-            let pose = Motion.badge(t)
-            place(MPBadgeArt(badge: badge, unlocked: true, size: 136 * unit), pose, top: top, turn: Motion.badgeTurn(t))
+            SewnBadge(badge: badge, sewing: Motion.sewing(t), t: t, unit: unit)
+                .position(x: middle, y: top + CGFloat(Motion.badgeSky) * unit)
+        case .placing(let badge, let before, let after): placing(badge, before, after, t, top: top)
         case .series(let covers): series(covers, t, top: top)
         case .fiftieth(let covers): fiftieth(covers, t, top: top)
         case .level: stars(t, top: top)
@@ -283,6 +303,28 @@ struct EndingStage: View {
         case .night: openBook(top: top)
         case .timeUp: timeUpBook(t, clock, top: top)
         }
+    }
+
+    /// Yer tepeyle birlikte döner gelir, rozet üstüne uçar ve parçası olur.
+    private func placing(_ badge: MPBadge, _ before: BadgeGrowth, _ after: BadgeGrowth, _ t: Double, top: CGFloat) -> some View {
+        let grow = Motion.growing(t)
+        let flying = Motion.flyingBadge(t, target: -Double(BadgePlaceFigure.top(badge.family, after)))
+        return ZStack(alignment: .topLeading) {
+            BadgePlaceFigure(family: badge.family, before: before, after: after, part: grow.part, squash: grow.squash, unit: unit, t: t)
+                .standing(at: CGPoint(x: middle, y: top))
+                .frame(width: size.width, height: size.height, alignment: .topLeading)
+                .rotationEffect(.radians(HillGeometry.step * (1 - roll(t))), anchor: HillGeometry(size: size).anchor(top: top))
+            if flying.shown {
+                Canvas { context, canvas in
+                    var medal = BadgeMedal(badge: badge)
+                    medal.turn = flying.spin
+                    medal.draw(in: context.placed(canvas.width / 2, canvas.height / 2, scaleX: CGFloat(flying.size) * unit), at: t)
+                }
+                .frame(width: 160 * unit, height: 160 * unit)
+                .position(geometry.point(flying.spot, top: top))
+            }
+        }
+        .frame(width: size.width, height: size.height, alignment: .topLeading)
     }
 
     private func openBook(top: CGFloat, scaleX: Double = 1, lift: Double = 0) -> some View {
@@ -416,6 +458,7 @@ struct EndingStage: View {
         switch scene {
         case .closing: Motion.closingHero(t)
         case .badge: Motion.badgeHero(t)
+        case .placing: Motion.placingHero(t)
         case .series(let covers): Motion.seriesHero(t, of: covers.count)
         case .fiftieth: Motion.fiftyHero(t)
         case .level: Motion.starHero(t)
@@ -432,7 +475,7 @@ struct EndingStage: View {
 
     private func earnedPose(_ t: Double) -> EndingPose {
         var pose = Motion.earnedHero(t, from: previous?.end ?? Motion.onBook)
-        pose.size = Motion.mix(1, Self.earnedSize, Motion.seg(t, 0.16, 0.5))
+        pose.size = Motion.mix(previous?.endSize ?? 1, Self.earnedSize, Motion.seg(t, 0.16, 0.5))
         return pose
     }
 
@@ -502,7 +545,10 @@ struct EndingStage: View {
     private var bursts: [Burst] {
         switch scene {
         case .closing: [Burst(at: MP.M.EndingCloseBeat.swallow, spot: EndingSpot(x: 0, y: Motion.mouth), count: 12)]
-        case .badge: [Burst(at: MP.M.EndingBadgeBeat.hit + 0.68, spot: EndingSpot(x: 47, y: -86), count: 22, speed: 520, spread: 6.3, life: 1.1)]
+        case .badge: [Burst(at: MP.M.EndingBadgeBeat.hit, spot: EndingSpot(x: 0, y: Motion.badgeSky), count: 30, speed: 620, spread: 6.3, life: 1.4)]
+        case .placing(let badge, _, let after):
+            [Burst(at: MP.M.EndingPlacingBeat.hit, spot: EndingSpot(x: 0, y: -Double(BadgePlaceFigure.top(badge.family, after))),
+                   count: 14, speed: 380, life: 0.9)]
         case .series(let covers):
             covers.indices.map { i in
                 Burst(at: MP.M.EndingSeriesBeat.first + Double(i) * MP.M.EndingSeriesBeat.gap,

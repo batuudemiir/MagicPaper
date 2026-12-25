@@ -1027,13 +1027,14 @@ public struct CatalogIntegrityChecker: Sendable {
         let occupations = Set(catalog.companions.compactMap(\.occupation))
         for template in catalog.templates {
             for variant in template.variants {
-                let unknown = variant.occupationRequire.subtracting(occupations)
+                let unknown = variant.occupationRequire
+                    .union(variant.occupationExclude).subtracting(occupations)
                 guard !unknown.isEmpty else { continue }
                 issues.append(.init(
                     severity: .error, code: "unknown_occupation", recordID: variant.id,
                     message: "Satır '\(variant.id.rawValue)' "
                         + unknown.map(\.rawValue).sorted().joined(separator: ", ")
-                        + " mesleğini istiyor, ama hiçbir yol arkadaşı o mesleği bildirmiyor."))
+                        + " mesleğini anıyor, ama hiçbir yol arkadaşı o mesleği bildirmiyor."))
             }
         }
         return issues

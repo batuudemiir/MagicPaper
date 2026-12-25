@@ -13,28 +13,32 @@ import Foundation
 enum MPBadgeFamily: String, CaseIterable, Codable {
     case stories, bedtime, adventure, learning, readingDays, words
     case series, discovery, places, friends, family, secret
+    case pals, stage, special
 
     var title: String {
         switch self {
-        case .stories:     return "Masal yolu"
+        case .stories:     return "Masal kulesi"
         case .bedtime:     return "Ay arkadaşı"
-        case .adventure:   return "Yol açan"
-        case .learning:    return "Meraklı"
-        case .readingDays: return "Okuma günleri"
-        case .words:       return "Kelime avcısı"
-        case .series:      return "Seri"
-        case .discovery:   return "Keşif"
-        case .places:      return "Gezgin"
-        case .friends:     return "Dostlar"
-        case .family:      return "Ailemle"
-        case .secret:      return "Gizli"
+        case .adventure:   return "Macera kampı"
+        case .learning:    return "Merak feneri"
+        case .readingDays: return "Okuma ağacı"
+        case .words:       return "Kelime bahçesi"
+        case .series:      return "Seri treni"
+        case .discovery:   return "Yol tabelası"
+        case .places:      return "Gezgin balonu"
+        case .friends:     return "Dostlar ipi"
+        case .family:      return "Aile evi"
+        case .secret:      return "Gizli ağaç"
+        case .pals:        return "Patikadaşlar"
+        case .stage:       return "Masal sahnesi"
+        case .special:     return "Özel günler"
         }
     }
 
-    /// Kademeli aile tek kartta en yüksek katıyla görünür (R3).
+    /// Kademeli ailede her rozet aynı sayının bir üst katıdır.
     var isTiered: Bool {
         switch self {
-        case .series, .discovery, .family, .secret: return false
+        case .series, .discovery, .family, .secret, .pals, .stage, .special: return false
         default: return true
         }
     }
@@ -48,6 +52,10 @@ enum MPBadgeMetric: String, Codable {
     case classics, originals, surprise
     case places, companions, familyMembers, voiceStories
     case rereadDays, morning, fullWeekend, anniversary
+    case kestane, tarcin, yildiz, bogurtlen, simit, allPals
+    case hoca, karagoz, fable, grimm, andersen, allStages
+    case fourSeasons, allWeekdays, comeback
+    case birthday, firstSchoolDay, newSibling, firstLostTooth
 }
 
 struct MPBadge: Identifiable, Hashable {
@@ -64,6 +72,9 @@ struct MPBadge: Identifiable, Hashable {
     let lockedHint: String
 
     var isSecret: Bool { family == .secret }
+    /// Özel gün rozeti kazanılana kadar hiç görünmez: çocuk düşmemiş dişini ya da
+    /// olmayan kardeşini eksik saymasın.
+    var isUnseenUntilEarned: Bool { family == .special }
 
     /// Gizli rozet kazanılana kadar adını ve simgesini saklar.
     func displayTitle(unlocked: Bool) -> String { isSecret && !unlocked ? "Gizli rozet" : title }
@@ -89,8 +100,9 @@ enum MPBadgeCatalog {
 
     /// Katalog sürümü. Defterin sürümü bundan küçükse rozetler sessizce
     /// yeniden hesaplanır (`MPBadgeStore.ledger`). 1: FAZ 17'nin 8 rozeti;
-    /// 2: rozet planı, 69 rozet ve Yıldız katı (15 Kasım 2026).
-    static let version = 2
+    /// 2: rozet planı, 69 rozet ve Yıldız katı (15 Kasım 2026);
+    /// 3: tepe dünyası, 89 rozet (25 Aralık 2026).
+    static let version = 3
 
     static let all: [MPBadge] = build()
 
@@ -211,13 +223,15 @@ enum MPBadgeCatalog {
                    icon: "book.closed", tone: .pink, hint: "Klasik masallar okudukça açılır."),
             single("tenClassics", .discovery, tier: 4, .classics, 10, "10 klasik",
                    icon: "book.closed", tone: .pink, hint: "Klasik masallar okudukça açılır."),
-            single("firstOriginal", .discovery, tier: 5, .originals, 1, "Bulut Durağı",
+            single("twentyFiveClassics", .discovery, tier: 5, .classics, 25, "25 klasik",
+                   icon: "books.vertical", tone: .pink, hint: "Klasik masallar okudukça açılır."),
+            single("firstOriginal", .discovery, tier: 6, .originals, 1, "Bulut Durağı",
                    icon: "cloud", tone: .sky, hint: "Bir MagicPaper Original masalı okuyunca açılır."),
-            single("fiveOriginals", .discovery, tier: 6, .originals, 5, "5 Original",
+            single("fiveOriginals", .discovery, tier: 7, .originals, 5, "5 Original",
                    icon: "cloud", tone: .sky, hint: "Original masallar okudukça açılır."),
-            single("surprise", .discovery, tier: 7, .surprise, 1, "Sürprizci",
+            single("surprise", .discovery, tier: 8, .surprise, 1, "Sürprizci",
                    icon: "gift", tone: .yellow, hint: "\"Bana sürpriz yap\" masalını okuyunca açılır."),
-            single("wordCard", .discovery, tier: 8, .wordCard, 1, "Meraklı parmak",
+            single("wordCard", .discovery, tier: 9, .wordCard, 1, "Meraklı parmak",
                    icon: "hand.point.up", tone: .green, hint: "Masal okurken bir kelimeye dokununca açılır."),
         ]
         out += tiered(.places, .places, icon: "map", tone: .mint,
@@ -258,6 +272,51 @@ enum MPBadgeCatalog {
                    icon: "sun.max", tone: .peach, hint: secretHint),
             single("anniversary", .secret, tier: 4, .anniversary, 1, "Masal yıldönümü",
                    icon: "birthday.cake", tone: .pink, hint: secretHint),
+            single("fourSeasons", .secret, tier: 5, .fourSeasons, 4, "Dört mevsim",
+                   icon: "leaf", tone: .green, hint: secretHint),
+            single("allWeekdays", .secret, tier: 6, .allWeekdays, 7, "Haftanın yedi günü",
+                   icon: "calendar", tone: .lav, hint: secretHint),
+            single("comeback", .secret, tier: 7, .comeback, 1, "Kaldığımız yerden",
+                   icon: "bookmark", tone: .yellow, hint: secretHint),
+        ]
+        out += [
+            single("palKestane", .pals, tier: 1, .kestane, 1, "Kestane ile",
+                   icon: "pawprint", tone: .pink, hint: "Kestane bir masalına gelince açılır."),
+            single("palTarcin", .pals, tier: 2, .tarcin, 1, "Tarçın ile",
+                   icon: "pawprint", tone: .pink, hint: "Tarçın bir masalına gelince açılır."),
+            single("palYildiz", .pals, tier: 3, .yildiz, 1, "Yıldız ile",
+                   icon: "pawprint", tone: .pink, hint: "Yıldız bir masalına gelince açılır."),
+            single("palBogurtlen", .pals, tier: 4, .bogurtlen, 1, "Böğürtlen ile",
+                   icon: "pawprint", tone: .pink, hint: "Böğürtlen bir masalına gelince açılır."),
+            single("palSimit", .pals, tier: 5, .simit, 1, "Simit ile",
+                   icon: "pawprint", tone: .pink, hint: "Simit bir masalına gelince açılır."),
+            single("allPals", .pals, tier: 6, .allPals, 5, "Bütün Patikadaşlar",
+                   icon: "pawprint", tone: .pink, hint: "Beş arkadaşla da masal okuyunca açılır."),
+        ]
+        out += [
+            single("stageHoca", .stage, tier: 1, .hoca, 1, "Nasreddin Hoca",
+                   icon: "theatermasks", tone: .pink, hint: "Bir Nasreddin Hoca fıkrası okuyunca açılır."),
+            single("stageKaragoz", .stage, tier: 2, .karagoz, 1, "Karagöz perdesi",
+                   icon: "theatermasks", tone: .pink, hint: "Bir Karagöz oyunu okuyunca açılır."),
+            single("stageFable", .stage, tier: 3, .fable, 1, "Konuşan hayvanlar",
+                   icon: "theatermasks", tone: .pink, hint: "Bir hayvan masalı, yani fabl okuyunca açılır."),
+            single("stageGrimm", .stage, tier: 4, .grimm, 1, "Grimm Kardeşler",
+                   icon: "theatermasks", tone: .pink, hint: "Grimm Kardeşler'den bir masal okuyunca açılır."),
+            single("stageAndersen", .stage, tier: 5, .andersen, 1, "Andersen",
+                   icon: "theatermasks", tone: .pink, hint: "Andersen'den bir masal okuyunca açılır."),
+            single("allStages", .stage, tier: 6, .allStages, 5, "Bütün sahneler",
+                   icon: "theatermasks", tone: .pink, hint: "Beş sahneyi de görünce açılır."),
+        ]
+        let specialHint = "Özel gün masalını okuyunca gelir."
+        out += [
+            single("specialBirthday", .special, tier: 1, .birthday, 1, "Doğum günü masalı",
+                   icon: "birthday.cake", tone: .pink, hint: specialHint),
+            single("specialFirstSchoolDay", .special, tier: 2, .firstSchoolDay, 1, "Okulun ilk günü",
+                   icon: "backpack", tone: .peach, hint: specialHint),
+            single("specialNewSibling", .special, tier: 3, .newSibling, 1, "Yeni kardeş",
+                   icon: "heart", tone: .sky, hint: specialHint),
+            single("specialFirstLostTooth", .special, tier: 4, .firstLostTooth, 1, "İlk düşen diş",
+                   icon: "sparkles", tone: .yellow, hint: specialHint),
         ]
         return out
     }

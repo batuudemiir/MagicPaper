@@ -228,12 +228,17 @@ final class MotionSetTests: XCTestCase {
     func testPaintGoesLeftToRightAfterTheStarLands() {
         let hit = MP.M.PaintBeat.hit
         XCTAssertEqual(PaintMotion.paint(0, at: hit), 0)
-        XCTAssertGreaterThan(PaintMotion.paint(0, at: hit + 0.3), PaintMotion.paint(2, at: hit + 0.3))
+        let middle = (MP.M.PaintBeat.pour + MP.M.PaintBeat.pourEnd) / 2
+        XCTAssertGreaterThan(PaintMotion.paint(0, at: middle), PaintMotion.paint(2, at: middle))
+        XCTAssertGreaterThan(PaintMotion.frame(at: middle).stream, 0.9)
+        XCTAssertEqual(PaintMotion.frame(at: hit + 0.01).star, 0, "Yıldız kovanın içinde")
         for book in 0..<3 {
             XCTAssertEqual(PaintMotion.paint(book, at: MP.M.PaintBeat.total), 1)
             XCTAssertEqual(PaintMotion.book(book, at: MP.M.PaintBeat.total), .rest)
         }
         XCTAssertEqual(PaintMotion.frame(at: MP.M.PaintBeat.total), PaintFrame())
+        XCTAssertEqual(PaintMotion.frame(at: 0), PaintFrame())
+        XCTAssertLessThanOrEqual(MP.M.PaintBeat.total, 2.5)
     }
 
     func testLockFallsBeforeTheButtonComes() {

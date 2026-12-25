@@ -47,6 +47,7 @@
     },
     {
       "id": "scm_04",
+      "localCompanionOnly": true,
       "visual": [{"subject": "companion", "presence": "present", "states": []}],
       "visualReview": "auto",
       "text": "Bir şeyin yerinde olmaması {{child.name}}'i rahatsız ediyordu. Onu yerine götürmeye karar verdi. {{companion.name}} yolu gösterecekti, çünkü burayı çok iyi biliyordu.",

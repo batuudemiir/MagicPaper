@@ -160,6 +160,96 @@
       ],
       "lengthClass": "paired",
       "move": "age7_a7_ex_14"
+    },
+    {
+      "id": "a7_ex_d01",
+      "text": "{{child.name}} cebinden kalemini çıkardı ve uzunluğunu ölçtü. Tam dört kalem boyuydu. Bir de öbür yanını ölçtü. Orası üç buçuk çıktı. Demek ki iki yanı aynı değildi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_ex_d01"
+    },
+    {
+      "id": "a7_ex_d02",
+      "text": "{{child.name}} çevresinde bir tur attı. Üç yandan aynı görünüyordu. Dördüncü yana gelince durdu, çünkü yalnızca orada ince bir çizgi vardı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_ex_d02"
+    },
+    {
+      "id": "a7_ex_d03",
+      "text": "{{child.name}} önce kokladı, sonra kulağını yaklaştırdı. Ne koku vardı ne ses. En son yandan baktı ve ortasının azıcık çukur olduğunu gördü.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_ex_d03"
+    },
+    {
+      "id": "a7_ex_d04",
+      "text": "{{child.name}} gördüğünü defterine çizdi. Çizerken kalemi bir yerde durdu, çünkü o kenar öbürüne benzemiyordu. Bakarken bunu görmemişti, çizerken gördü.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_ex_d04"
+    },
+    {
+      "id": "a7_ex2_d01",
+      "text": "{{child.name}} başını yana eğdi. O zaman kenarındaki ince çizgiyi gördü.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a7_ex2_d01"
+    },
+    {
+      "id": "a7_ex2_d02",
+      "text": "{{child.name}} önce ayakta baktı, sonra çömelerek. Çömelince başka bir şey göründü.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a7_ex2_d02"
+    },
+    {
+      "id": "a7_ex2_d03",
+      "text": "{{child.name}} avucunu yaklaştırdı. Bir yanı ılıktı, öbür yanı epey serindi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a7_ex2_d03"
+    },
+    {
+      "id": "a7_ex2_d04",
+      "text": "{{child.name}} soldan sağa baktı, sonra sağdan sola. İkincide bir noktada durdu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a7_ex2_d04"
+    },
+    {
+      "id": "a7_ex2_d05",
+      "text": "{{child.name}} gözlerini kapatıp gördüklerini saydı. Açınca bir tane daha buldu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a7_ex2_d05"
+    },
+    {
+      "id": "a7_ex2_d06",
+      "text": "{{child.name}} geri çekilip bütününe baktı. Parçaların hepsi aynı yana dönüktü.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a7_ex2_d06"
     }
   ]
 }

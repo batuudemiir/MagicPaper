@@ -168,6 +168,31 @@ enum MP {
         static let evMavi        = Color(hex: 0x7FB0EA)
         static let evMor         = Color(hex: 0x9B7BE0)
 
+        // Rozetlerin on beş yeri (karar: 25 Aralık 2026, Batuhan): kumaş, kenar,
+        // zemin; altında küçük resimlerin ek tonları. Yalnızca `C.Badge` okur.
+        static let rozetKule    = [Color(hex: 0xEFE3FF), mor500, mor100]
+        static let rozetAgac    = [Color(hex: 0xDFF3E4), Color(hex: 0x3F8F6C), Color(hex: 0xCDEADB)]
+        static let rozetBahce   = [Color(hex: 0xD8F0E8), Color(hex: 0x2F8F7F), Color(hex: 0xC5E8DE)]
+        static let rozetKamp    = [Color(hex: 0xFDE5D6), kapiTahtaKoyu, Color(hex: 0xF9D2B5)]
+        static let rozetBalon   = [Color(hex: 0xDCEBFB), Color(hex: 0x3F7BC4), Color(hex: 0xC3DCF7)]
+        static let rozetTren    = [Color(hex: 0xFFF0CF), Color(hex: 0xB9791B), Color(hex: 0xF6DD9B)]
+        static let rozetPatika  = [Color(hex: 0xFFE3EC), Color(hex: 0xC94F7C), Color(hex: 0xF6C6D6)]
+        static let rozetDost    = [Color(hex: 0xFFE6E0), Color(hex: 0xD0574A), Color(hex: 0xF8CFC6)]
+        static let rozetEv      = [Color(hex: 0xFFE9D2), Color(hex: 0xC9652F), Color(hex: 0xF9D2B5)]
+        static let rozetFener   = [Color(hex: 0xFFF3D3), Color(hex: 0xB8860B), Color(hex: 0xF8E3A4)]
+        static let rozetSahne   = [Color(hex: 0xFBE0EA), Color(hex: 0xB34F7A), Color(hex: 0xF3C3D5)]
+        static let rozetTabela  = [Color(hex: 0xE3E0FB), Color(hex: 0x5B55B5), Color(hex: 0xCFCAF3)]
+        static let rozetAy      = [Color(hex: 0xDCD6F7), Color(hex: 0x4B3B95), tepeGece]
+        static let rozetGizli   = [Color(hex: 0xE6DCFF), Color(hex: 0x6F58B0), tepeGece]
+        static let rozetGun     = [Color(hex: 0xFFE3EC), Color(hex: 0xC94F7C), tepeGece]
+        static let rozetTepe    = [Color(hex: 0xC4E6D4), Color(hex: 0xF9D2B5), Color(hex: 0xF3BFD2),
+                                   Color(hex: 0xB79AF0), Color(hex: 0x4B2F86)]
+        static let rozetGok     = Color(hex: 0xCFE2FB)
+        static let rozetElma    = Color(hex: 0xEF6F7F)
+        static let rozetYaprak  = Color(hex: 0x6CC08B)
+        static let rozetTen     = Color(hex: 0xF7C08A)
+        static let rozetGeceDal = Color(hex: 0x7D66C2)
+
         // Sepya — yalnızca okuma temasının kağıdı ve mürekkebi.
         // Kağıt ailesinden ayrı durur: `kagit` arayüzün zeminidir, `sepya`
         // kitabın kendi kağıdıdır ve arayüzde kullanılmaz.
@@ -447,6 +472,71 @@ enum MP {
             static let sunset = Palette.gunBatimi
             static let dusk = Palette.alacaMor
             static let lateNight = Palette.geceDerin
+        }
+
+        /// Rozetlerin dünyası (`Screens/Badges`; karar: 25 Aralık 2026, Batuhan). Resimler
+        /// süstür; adı ve durumu her zaman yanındaki yazı söyler.
+        enum Badge {
+            /// Bir yerin renkleri: madalyonun kumaşı ve kenarı, sayfasının göğü.
+            struct Tone { let face: Color, edge: Color, sky: Color }
+            private static func tone(_ c: [Color]) -> Tone { Tone(face: c[0], edge: c[1], sky: c[2]) }
+            static let tower = tone(Palette.rozetKule)
+            static let tree = tone(Palette.rozetAgac)
+            static let garden = tone(Palette.rozetBahce)
+            static let camp = tone(Palette.rozetKamp)
+            static let balloon = tone(Palette.rozetBalon)
+            static let train = tone(Palette.rozetTren)
+            static let pals = tone(Palette.rozetPatika)
+            static let hearts = tone(Palette.rozetDost)
+            static let house = tone(Palette.rozetEv)
+            static let lighthouse = tone(Palette.rozetFener)
+            static let stage = tone(Palette.rozetSahne)
+            static let signpost = tone(Palette.rozetTabela)
+            static let moon = tone(Palette.rozetAy)
+            static let secret = tone(Palette.rozetGizli)
+            static let special = tone(Palette.rozetGun)
+
+            /// Sayfadaki beş tepe, gündüzden geceye.
+            static let hills = Palette.rozetTepe
+            static let sky = Palette.rozetGok
+            static let paper = Palette.kagit50
+
+            static let ink = Palette.murekkep900
+            static let white = Palette.kagit0
+            static let cream = Palette.kagit100
+            static let gold = Palette.hardal300
+            static let goldSoft = Palette.hardal200
+            static let light = Palette.isikSicak
+            static let purple = Palette.mor500
+            static let violet = Palette.morLavanta
+            static let plum = Palette.tepeGece
+            static let night = Palette.mor900
+            static let nightDeep = Palette.geceDerin
+            static let orange = Palette.mantarTuruncu
+            static let teal = Palette.yaprak300
+            static let pink = Palette.mantarPembe
+            static let blue = Palette.evMavi
+            static let blueSoft = Palette.rozetBalon[0]
+            static let red = Palette.rozetElma
+            static let rose = Palette.gul400
+            static let berry = Palette.rozetSahne[1]
+            static let fez = Palette.mercan500
+            static let leaf = Palette.rozetYaprak
+            static let stem = Palette.yesim300
+            static let skin = Palette.rozetTen
+            static let trunk = Palette.govde
+            static let wood = Palette.kapiCerceveKoyu
+            static let brick = Palette.kapiArka
+            static let roof = Palette.kapiTahta
+            static let door = Palette.cadirIc
+            static let shut = Palette.kahve400
+            static let branch = Palette.rozetGeceDal
+            static let branchDark = Palette.rozetGizli[1]
+            static let faded = Palette.tasLila
+            static let fadedDeep = Palette.tasLilaKoyu
+            static let stitch = Palette.murekkep300
+            static let shine = Palette.kagit0.opacity(0.25)
+            static let books = [purple, orange, teal, pink, gold, blue]
         }
 
         /// Masal ailem kuklaları (karar: 23 Aralık 2026, Batuhan): her görünümün
@@ -1109,12 +1199,29 @@ enum MP {
         }
         /// Menü simgelerinin sırayla kıpırdaması, satırlar yerleşince.
         static func menuIcon(_ index: Int) -> Double { 0.5 + Double(index) * 0.09 }
-        /// Kitaplığın boyanması: yıldız uçar, `hit` anında boya soldan sağa yayılır.
+        /// Kitaplığın boyanması: kova tepeden fırlar, yıldız `hit` anında içine düşer,
+        /// kova eğilip kitapların üstünden soldan sağa dökerek geçer, tepenin ardına iner.
         enum PaintBeat {
             static let hit: Double = 0.55
-            static let sweep: Double = 0.5
-            static let bookGap: Double = 0.13
-            static let total: Double = 1.9
+            static let tip: Double = 0.62
+            static let pour: Double = 0.78
+            static let pourEnd: Double = 1.6
+            static let gone: Double = 2.0
+            static let total: Double = 2.4
+            /// Seçilen rengin göğe yayılması.
+            static let sky: Double = 0.45
+        }
+        static let skySpread = Animation.easeInOut(duration: PaintBeat.sky)
+        /// Rozet avuca gelir: öne sıçrar, iki tur dönüp durur (sn).
+        enum BadgeCardBeat {
+            static let land: Double = 0.54
+            static let spin: Double = 1.2
+        }
+        /// Yıldız katlarının birleşmesi (sn).
+        enum BadgeSkyBeat {
+            static let draw: Double = 0.45
+            static let drawFor: Double = 1.5
+            static let land: Double = 1.95
         }
         /// Serim: onay basılır, çizgi uzar, kilit açılıp düşer, Oku düğmesi gelir.
         enum LockBeat {

@@ -120,6 +120,141 @@
       ],
       "lengthClass": "paired",
       "move": "claimed_it_inside"
+    },
+    {
+      "id": "a5_tc_d01",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "\"Ben her gün gelirim,\" dedi {{child.name}}. Parmaklarıyla günleri saydı, yedi tane çıktı. \"Yedisinde de,\" dedi. {{companion.name}} kulak kesilip dinledi.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "solo",
+      "move": "a5_tc_d01"
+    },
+    {
+      "id": "a5_tc_d02",
+      "text": "{{child.name}} gitmek için kalktı, sonra geri döndü. Yine kalktı, yine döndü. Üçüncüde çantasını yere bıraktı. \"Ben kalıyorum,\" dedi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "solo",
+      "move": "a5_tc_d02"
+    },
+    {
+      "id": "a5_tc_d03",
+      "text": "\"Kim bakacak ona?\" dedi {{child.name}}. Etrafına baktı, sonra kendi ellerine. İki eli de boştu. \"Ben,\" dedi ve yanına oturdu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "solo",
+      "move": "a5_tc_d03"
+    },
+    {
+      "id": "a5_tc_d04",
+      "text": "\"Ne seversin?\" diye sordu {{child.name}}. \"Üşür müsün? Işıkta uyur musun?\" Cevapları tek tek aklında tuttu. Bundan sonra bunları o bilecekti.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "solo",
+      "move": "a5_tc_d04"
+    },
+    {
+      "id": "a5_tc_d05",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} evden getireceklerini saydı: battaniye, mavi tas, küçük fener. Bir de kendisi gelecekti. \"Akşam hepimiz buradayız,\" dedi {{companion.name}}'e.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "solo",
+      "move": "a5_tc_d05"
+    },
+    {
+      "id": "a5_tc_d06",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} yere küçük bir daire çizdi ve içine oturdu. \"Burası benim yerim,\" dedi. \"Beni ararsan buradayım.\" Daire {{companion.name}}'in tam yanındaydı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "solo",
+      "move": "a5_tc_d06"
+    },
+    {
+      "id": "a5_tc2_d01",
+      "text": "\"Ben kalıyorum,\" dedi {{child.name}} ve çantasını onun tam yanına bıraktı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a5_tc2_d01"
+    },
+    {
+      "id": "a5_tc2_d02",
+      "text": "{{child.name}} kollarını dirseğine kadar çekti. \"Sıra bende,\" dedi, \"bakalım ne lazım.\"",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a5_tc2_d02"
+    },
+    {
+      "id": "a5_tc2_d03",
+      "text": "{{child.name}} parmaklarıyla saydı: su, örtü, bir de arkadaş. Üçüncüsü kendisiydi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a5_tc2_d03"
+    },
+    {
+      "id": "a5_tc2_d04",
+      "text": "{{child.name}} yanına çömeldi. \"Bir şey istersen bana söyle, duyarım,\" dedi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a5_tc2_d04"
+    },
+    {
+      "id": "a5_tc2_d05",
+      "text": "{{child.name}} hırkasını çıkarıp yere serdi. Bu akşam bütün işi buydu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a5_tc2_d05"
+    },
+    {
+      "id": "a5_tc2_d06",
+      "text": "\"Yarın da gelirim,\" dedi {{child.name}}, \"öbür gün de.\" Parmağıyla söz verdi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a5_tc2_d06"
     }
   ]
 }

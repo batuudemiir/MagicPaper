@@ -210,6 +210,8 @@ struct AccountDeletionSheet: View {
                                 message = "Yeniden giriş iptal edildi."
                             case .reauthenticationFailed:
                                 message = "Yeniden giriş doğrulanamadı. Tekrar deneyebilirsin."
+                            case .offline:
+                                message = AccountCopy.offlineMessage
                             default:
                                 message = AccountCopy.deleteFailed
                             }

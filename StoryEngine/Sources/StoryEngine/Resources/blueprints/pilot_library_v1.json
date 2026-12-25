@@ -331,7 +331,8 @@
       "description": "Köyün kenarında, çocukların koşup zıpladığı geniş, yumuşak otlu bir çayır. Rüzgâr hep biraz eser.",
       "editorialNote": "Sporlar (19 Kasım 2026). Taslak, Batuhan okuyacak. Saklanacak yer yok (canConceal değil): insan yol arkadaşı burada da tanışılabilir.",
       "tags": [
-        "village"
+        "village",
+        "sports"
       ],
       "traits": [
         "isOpen",
@@ -643,6 +644,60 @@
         "forest",
         "bedroom"
       ]
+    },
+    {
+      "id": "setting_school_yard_001",
+      "interests": [
+        "sports"
+      ],
+      "name": "Okul Bahçesi",
+      "description": "Yere oyun çizgileri çizilmiş, ortasında bayrak direği olan geniş bir okul bahçesi. Rüzgâr direğin ipini tıkırdatır.",
+      "editorialNote": "25 Aralık 2026: mevcut konuları derinleştirme. Taslak, Batuhan okuyacak. Saklanacak yer yok (canConceal değil): insan yol arkadaşı burada da tanışılabilir.",
+      "tags": [
+        "village",
+        "sports"
+      ],
+      "traits": [
+        "isOpen",
+        "isTended",
+        "hasWeather"
+      ],
+      "compatibleThemes": [
+        "friendship",
+        "courage"
+      ],
+      "isProperNoun": true,
+      "hasPossessiveEnding": true,
+      "habitat": [
+        "village"
+      ]
+    },
+    {
+      "id": "setting_wide_threshing_001",
+      "interests": [
+        "sports"
+      ],
+      "name": "Geniş Harman",
+      "description": "Köyün kenarında, yazın buğday serilen, kalan günlerde çocukların koştuğu dümdüz bir alan. Rüzgâr hiç eksik olmaz.",
+      "editorialNote": "25 Aralık 2026: mevcut konuları derinleştirme. Taslak, Batuhan okuyacak. Saklanacak yer yok (canConceal değil): insan yol arkadaşı burada da tanışılabilir.",
+      "tags": [
+        "village",
+        "sports"
+      ],
+      "traits": [
+        "isOpen",
+        "isTended",
+        "hasWeather"
+      ],
+      "compatibleThemes": [
+        "friendship",
+        "courage"
+      ],
+      "isProperNoun": true,
+      "hasPossessiveEnding": false,
+      "habitat": [
+        "village"
+      ]
     }
   ],
   "companions": [
@@ -676,6 +731,7 @@
         "garden",
         "mountain"
       ],
+      "visits": ["town", "faraway", "oldstone", "sky"],
       "nature": "animal",
       "castRoles": [
         "guide",
@@ -711,6 +767,7 @@
         "garden",
         "forest"
       ],
+      "visits": ["town", "faraway", "oldstone", "sky"],
       "nature": "animal",
       "castRoles": [
         "hesitant",
@@ -748,6 +805,7 @@
         "forest",
         "mountain"
       ],
+      "visits": ["town", "faraway", "oldstone", "sky"],
       "nature": "animal",
       "castRoles": [
         "guide",
@@ -1107,6 +1165,7 @@
       "habitat": [
         "town"
       ],
+      "visits": ["town", "faraway", "oldstone", "sky"],
       "nature": "animal",
       "castRoles": [
         "guide",
@@ -1625,6 +1684,7 @@
       ],
       "isProperNoun": false,
       "hasPossessiveEnding": false,
+      "blocksSoftening": true,
       "titleName": "Kırmızı Top",
       "keepsakeName": "kırmızı top",
       "habitat": [
@@ -2046,6 +2106,260 @@
       "hasPossessiveEnding": false,
       "habitat": [
         "bedroom"
+      ]
+    },
+    {
+      "id": "object_ribbon_stick_001",
+      "name": "ucu açılmış renkli bir kurdele",
+      "description": "Jimnastikte savrulan, bir ucu sökülmüş uzun bir kurdele.",
+      "editorialNote": "25 Aralık 2026: mevcut konuları derinleştirme. Taslak, Batuhan okuyacak.",
+      "compatibleThemes": [
+        "friendship",
+        "courage"
+      ],
+      "tags": [
+        "sports"
+      ],
+      "traits": [
+        "impliesPresence",
+        "isFragmentary",
+        "isBeautiful",
+        "isVisible"
+      ],
+      "isProperNoun": false,
+      "hasPossessiveEnding": false,
+      "titleName": "Renkli Kurdele",
+      "keepsakeName": "renkli kurdele",
+      "habitat": [
+        "village"
+      ],
+      "interests": [
+        "sports"
+      ]
+    },
+    {
+      "id": "object_half_painted_hoop_001",
+      "name": "yarısı boyanmış bir çember",
+      "description": "Birinin sarıya boyamaya başlayıp yarıda bıraktığı bir çember.",
+      "editorialNote": "25 Aralık 2026: mevcut konuları derinleştirme. Taslak, Batuhan okuyacak.",
+      "compatibleThemes": [
+        "friendship",
+        "courage"
+      ],
+      "tags": [
+        "sports"
+      ],
+      "traits": [
+        "impliesPresence",
+        "isFragmentary",
+        "isBeautiful",
+        "isVisible",
+        "isUnexplained"
+      ],
+      "isProperNoun": false,
+      "hasPossessiveEnding": false,
+      "titleName": "Yarısı Sarı Çember",
+      "keepsakeName": "yarısı boyalı çember",
+      "habitat": [
+        "village"
+      ],
+      "interests": [
+        "sports"
+      ]
+    },
+    {
+      "id": "object_blinking_ball_001",
+      "name": "yanıp sönen bir top",
+      "description": "Yere değince ışıkları sırayla yanıp sönen küçük bir top.",
+      "editorialNote": "25 Aralık 2026: mevcut konuları derinleştirme. Taslak, Batuhan okuyacak.",
+      "compatibleThemes": [
+        "friendship",
+        "courage"
+      ],
+      "tags": [
+        "sports"
+      ],
+      "traits": [
+        "emitsSignal",
+        "isBeautiful",
+        "isVisible"
+      ],
+      "isProperNoun": false,
+      "hasPossessiveEnding": false,
+      "blocksSoftening": true,
+      "titleName": "Yanıp Sönen Top",
+      "keepsakeName": "yanıp sönen top",
+      "habitat": [
+        "village"
+      ],
+      "interests": [
+        "sports"
+      ]
+    },
+    {
+      "id": "object_whirling_spinner_001",
+      "name": "durmadan dönen bir fırıldak",
+      "description": "Kanatları dört renk, küçük bir vızıltıyla dönen bir fırıldak.",
+      "editorialNote": "25 Aralık 2026: mevcut konuları derinleştirme. Taslak, Batuhan okuyacak.",
+      "compatibleThemes": [
+        "friendship",
+        "courage"
+      ],
+      "tags": [
+        "sports"
+      ],
+      "traits": [
+        "emitsSignal",
+        "isBeautiful",
+        "isUnexplained",
+        "isVisible"
+      ],
+      "isProperNoun": false,
+      "hasPossessiveEnding": false,
+      "titleName": "Dönen Fırıldak",
+      "keepsakeName": "dönen fırıldak",
+      "habitat": [
+        "village"
+      ],
+      "interests": [
+        "sports"
+      ]
+    },
+    {
+      "id": "object_torn_game_plan_001",
+      "name": "köşesi yırtık bir oyun planı",
+      "description": "Üstünde oklar ve küçük ayak izleri çizili, bir köşesi eksik bir kâğıt.",
+      "editorialNote": "25 Aralık 2026: mevcut konuları derinleştirme. Taslak, Batuhan okuyacak.",
+      "compatibleThemes": [
+        "friendship",
+        "courage"
+      ],
+      "tags": [
+        "sports"
+      ],
+      "traits": [
+        "impliesPresence",
+        "isFragmentary",
+        "isUnexplained",
+        "isVisible"
+      ],
+      "isProperNoun": false,
+      "hasPossessiveEnding": true,
+      "titleName": "Oyun Planı",
+      "keepsakeName": "oyun planı",
+      "keepsakeHasPossessiveEnding": true,
+      "habitat": [
+        "village"
+      ],
+      "interests": [
+        "sports"
+      ]
+    },
+    {
+      "id": "object_single_sneaker_001",
+      "name": "bağcıksız bir spor ayakkabısı",
+      "description": "Teki ortada olmayan, bağcığı çıkmış küçük bir spor ayakkabısı.",
+      "editorialNote": "25 Aralık 2026: mevcut konuları derinleştirme. Taslak, Batuhan okuyacak.",
+      "compatibleThemes": [
+        "friendship",
+        "courage"
+      ],
+      "tags": [
+        "sports"
+      ],
+      "traits": [
+        "impliesPresence",
+        "isFragmentary",
+        "isVisible"
+      ],
+      "isProperNoun": false,
+      "hasPossessiveEnding": true,
+      "titleName": "Tek Ayakkabı",
+      "keepsakeName": "tek ayakkabı",
+      "habitat": [
+        "village"
+      ],
+      "interests": [
+        "sports"
+      ]
+    },
+    {
+      "id": "object_spiral_shell_001",
+      "name": "sarmal bir kabuk",
+      "description": "İçine doğru kıvrıla kıvrıla küçülen, kenarı kırık bir kabuk.",
+      "editorialNote": "25 Aralık 2026: mevcut konuları derinleştirme. Taslak, Batuhan okuyacak.",
+      "compatibleThemes": [
+        "courage",
+        "discovery"
+      ],
+      "tags": [
+        "science"
+      ],
+      "traits": [
+        "impliesPresence",
+        "isFragmentary",
+        "isBeautiful",
+        "isVisible"
+      ],
+      "isProperNoun": false,
+      "hasPossessiveEnding": false,
+      "titleName": "Sarmal Kabuk",
+      "keepsakeName": "sarmal kabuk",
+      "interests": [
+        "science"
+      ]
+    },
+    {
+      "id": "object_restless_compass_001",
+      "name": "iğnesi titreyen bir pusula",
+      "description": "İğnesi bir türlü durmayan, cebe sığan bir pusula.",
+      "editorialNote": "25 Aralık 2026: mevcut konuları derinleştirme. Taslak, Batuhan okuyacak.",
+      "compatibleThemes": [
+        "courage",
+        "discovery"
+      ],
+      "tags": [
+        "science"
+      ],
+      "traits": [
+        "emitsSignal",
+        "isBeautiful",
+        "isUnexplained",
+        "isVisible"
+      ],
+      "isProperNoun": false,
+      "hasPossessiveEnding": false,
+      "titleName": "Titreyen Pusula",
+      "keepsakeName": "titreyen pusula",
+      "interests": [
+        "science"
+      ]
+    },
+    {
+      "id": "object_half_notebook_001",
+      "name": "yarım kalmış bir gözlem defteri",
+      "description": "Birinin her gün bir şey çizip sonra yarıda bıraktığı küçük bir defter.",
+      "editorialNote": "25 Aralık 2026: mevcut konuları derinleştirme. Taslak, Batuhan okuyacak.",
+      "compatibleThemes": [
+        "courage",
+        "discovery"
+      ],
+      "tags": [
+        "science"
+      ],
+      "traits": [
+        "impliesPresence",
+        "isFragmentary",
+        "isUnexplained",
+        "isVisible"
+      ],
+      "isProperNoun": false,
+      "hasPossessiveEnding": true,
+      "titleName": "Gözlem Defteri",
+      "keepsakeName": "gözlem defteri",
+      "keepsakeHasPossessiveEnding": true,
+      "interests": [
+        "science"
       ]
     }
   ],
@@ -13150,6 +13464,288 @@
           "emotion": "pride"
         }
       ]
+    },
+    {
+      "id": "bp_jobs_askingwhoknows_age3_001",
+      "interests": [
+        "jobs"
+      ],
+      "schemaVersion": 2,
+      "version": "1.0.0",
+      "family": "unexplained",
+      "editorialName": "I-3j - seekingKnowledge (3-4)",
+      "genre": "gentle_adventure",
+      "theme": "discovery",
+      "ageRange": "3-4",
+      "pageCount": 6,
+      "premise": "Çocuk anlamadığı bir şeyi işini bilen birine sorar ve onun gösterdiği gibi bakınca görür.",
+      "editorialGuidance": "25 Aralık 2026: Meslekler 3-4. Yol arkadaşı insan; çocuk ona kendi işinin başında gider, o çocuğa yaklaşmaz. Taslak, Batuhan okuyacak.",
+      "requires": {
+        "setting": {
+          "anyOf": [
+            [
+              "isTended",
+              "isOpen",
+              "showsTraces"
+            ]
+          ]
+        },
+        "casting": [
+          "guide",
+          "reassuring"
+        ],
+        "nature": [
+          "person"
+        ],
+        "discovery": {
+          "allOf": [
+            "isUnexplained"
+          ],
+          "anyOf": [
+            [
+              "isFragmentary",
+              "emitsSignal"
+            ]
+          ]
+        }
+      },
+      "forbids": {
+        "discovery": [
+          "impliesNeed"
+        ]
+      },
+      "titlePatterns": [
+        "{{companion.name}} Bilir mi?",
+        "Kime Sorsak?",
+        "Bu Nasıl Oluyor?",
+        "{{discovery.title}} Kime Sorulur?",
+        "{{child.name}} Sormaya Gitti"
+      ],
+      "pages": [
+        {
+          "pageNumber": 1,
+          "role": "hook",
+          "beat": "notice_anomaly",
+          "emotion": "curiosity"
+        },
+        {
+          "pageNumber": 2,
+          "role": "companion",
+          "beat": "meet_companion",
+          "emotion": "wonder",
+          "supportingBeat": "commit"
+        },
+        {
+          "pageNumber": 3,
+          "role": "problem",
+          "beat": "obstacle_raises",
+          "emotion": "determination",
+          "supportingBeat": "first_attempt"
+        },
+        {
+          "pageNumber": 4,
+          "role": "attempt",
+          "beat": "ask_for_help",
+          "emotion": "effort"
+        },
+        {
+          "pageNumber": 5,
+          "role": "resolution",
+          "beat": "succeed",
+          "emotion": "joy"
+        },
+        {
+          "pageNumber": 6,
+          "role": "emotional_ending",
+          "beat": "warm_close",
+          "emotion": "warmth"
+        }
+      ]
+    },
+    {
+      "id": "bp_jobs_craftspatience_age3_001",
+      "interests": [
+        "jobs"
+      ],
+      "schemaVersion": 2,
+      "version": "1.0.0",
+      "family": "unexplained",
+      "editorialName": "I-2j - patientObservation (3-4)",
+      "genre": "gentle_adventure",
+      "theme": "discovery",
+      "ageRange": "3-4",
+      "pageCount": 6,
+      "premise": "Bir şey kendi zamanında olur; işini bilen biri çocukla birlikte bekler.",
+      "editorialGuidance": "25 Aralık 2026: Meslekler 3-4. Yol arkadaşı insan; çocuk ona kendi işinin başında gider, o çocuğa yaklaşmaz. Taslak, Batuhan okuyacak.",
+      "requires": {
+        "setting": {
+          "anyOf": [
+            [
+              "isTended",
+              "isOpen",
+              "showsTraces"
+            ]
+          ]
+        },
+        "casting": [
+          "guide",
+          "reassuring"
+        ],
+        "nature": [
+          "person"
+        ],
+        "discovery": {
+          "allOf": [
+            "isUnexplained",
+            "emitsSignal"
+          ]
+        }
+      },
+      "forbids": {
+        "discovery": [
+          "impliesNeed",
+          "isFragmentary"
+        ]
+      },
+      "titlePatterns": [
+        "Ne Zaman Olacak?",
+        "{{companion.name}} ile Beklerken",
+        "Oldu mu, Olmadı mı?",
+        "Biraz Daha Bekle",
+        "{{discovery.title}} Ne Zaman Olur?"
+      ],
+      "pages": [
+        {
+          "pageNumber": 1,
+          "role": "hook",
+          "beat": "notice_anomaly",
+          "emotion": "curiosity"
+        },
+        {
+          "pageNumber": 2,
+          "role": "companion",
+          "beat": "meet_companion",
+          "emotion": "wonder",
+          "supportingBeat": "commit"
+        },
+        {
+          "pageNumber": 3,
+          "role": "problem",
+          "beat": "obstacle_raises",
+          "emotion": "determination",
+          "supportingBeat": "first_attempt"
+        },
+        {
+          "pageNumber": 4,
+          "role": "attempt",
+          "beat": "patient_wait",
+          "emotion": "patience"
+        },
+        {
+          "pageNumber": 5,
+          "role": "resolution",
+          "beat": "succeed",
+          "emotion": "joy"
+        },
+        {
+          "pageNumber": 6,
+          "role": "emotional_ending",
+          "beat": "warm_close",
+          "emotion": "warmth"
+        }
+      ]
+    },
+    {
+      "id": "bp_jobs_helpingatwork_age3_001",
+      "interests": [
+        "jobs"
+      ],
+      "schemaVersion": 2,
+      "version": "1.0.0",
+      "family": "appeal",
+      "editorialName": "III-1j - helpingAtWork (3-4)",
+      "genre": "gentle_adventure",
+      "theme": "helping_others",
+      "ageRange": "3-4",
+      "pageCount": 6,
+      "premise": "İşini yapan biri bulunmuş bir şeyin sahibini arar; çocuk ona yardım eder.",
+      "editorialGuidance": "25 Aralık 2026: Meslekler 3-4. Yol arkadaşı insan; çocuk ona kendi işinin başında gider, o çocuğa yaklaşmaz. Taslak, Batuhan okuyacak.",
+      "requires": {
+        "setting": {
+          "anyOf": [
+            [
+              "isTended",
+              "isOpen",
+              "showsTraces"
+            ]
+          ]
+        },
+        "casting": [
+          "guide",
+          "reassuring"
+        ],
+        "nature": [
+          "person"
+        ],
+        "discovery": {
+          "allOf": [
+            "impliesPresence"
+          ]
+        }
+      },
+      "forbids": {
+        "discovery": [
+          "impliesNeed"
+        ]
+      },
+      "titlePatterns": [
+        "Bu Kimin?",
+        "Sahibi Nerede?",
+        "{{companion.name}} ile Kapı Kapı",
+        "Kim Unuttu Bunu?",
+        "{{child.name}} Yardıma Koştu"
+      ],
+      "pages": [
+        {
+          "pageNumber": 1,
+          "role": "hook",
+          "beat": "notice_anomaly",
+          "emotion": "curiosity",
+          "supportingBeat": "meet_companion"
+        },
+        {
+          "pageNumber": 2,
+          "role": "companion",
+          "beat": "receive_appeal",
+          "emotion": "sympathy",
+          "supportingBeat": "commit"
+        },
+        {
+          "pageNumber": 3,
+          "role": "problem",
+          "beat": "obstacle_raises",
+          "emotion": "determination",
+          "supportingBeat": "first_attempt"
+        },
+        {
+          "pageNumber": 4,
+          "role": "attempt",
+          "beat": "cooperative_effort",
+          "emotion": "effort"
+        },
+        {
+          "pageNumber": 5,
+          "role": "resolution",
+          "beat": "restore",
+          "emotion": "joy"
+        },
+        {
+          "pageNumber": 6,
+          "role": "emotional_ending",
+          "beat": "warm_close",
+          "emotion": "warmth"
+        }
+      ]
     }
   ],
   "templates": [
@@ -16188,6 +16784,9 @@
       "symbol": "figure.run",
       "requires": {
         "companion": [
+          "sports"
+        ],
+        "setting": [
           "sports"
         ],
         "discovery": [
