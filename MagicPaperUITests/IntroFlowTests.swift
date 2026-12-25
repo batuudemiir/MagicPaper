@@ -2,12 +2,12 @@ import XCTest
 
 @MainActor
 final class IntroFlowTests: XCTestCase {
-    private func launch(storyFirst: Bool) -> XCUIApplication {
+    private func launch(storyFirst: Bool, film: Bool = false) -> XCUIApplication {
         let app = XCUIApplication()
         app.launchArguments = [
             "-has_completed_onboarding", "NO", "-mp_intro_seen", "NO", "-mp_splash_seen", "NO",
             "-mp_signInFirst", "NO", "-mpForgetFirstStory", "YES", "-mpStudyStoryFirst", storyFirst ? "YES" : "NO",
-            "-mpOnboardingStill", "YES", "-AppleLanguages", "(tr)",
+            "-mpOnboardingStill", "YES", "-mpIntroFilm", film ? "YES" : "NO", "-AppleLanguages", "(tr)",
             "-lastFreeTextStoryDate", "<date>2000-01-01T00:00:00Z</date>"
         ]
         app.launch()
@@ -37,6 +37,16 @@ final class IntroFlowTests: XCTestCase {
                                       file: StaticString = #filePath, line: UInt = #line) {
         let focused = expectation(for: NSPredicate(format: "hasKeyboardFocus == %@", NSNumber(value: focus)), evaluatedWith: element)
         XCTAssertEqual(XCTWaiter.wait(for: [focused], timeout: 15), .completed, message, file: file, line: line)
+    }
+
+    func testIntroFilmCanBeSkippedIntoTheGreeting() {
+        let app = launch(storyFirst: false, film: true)
+        let skip = app.buttons["intro.skip"]
+        XCTAssertTrue(skip.waitForExistence(timeout: 20), "film açılmadı")
+        XCTAssertFalse(app.buttons["onboarding.start"].exists)
+        skip.tap()
+        tapNext(app)
+        XCTAssertTrue(app.staticTexts["account.heading"].waitForExistence(timeout: 10))
     }
 
     func testAccountFirstGoesFromTheGreetingToSignIn() {
