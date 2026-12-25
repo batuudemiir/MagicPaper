@@ -105,12 +105,6 @@ final class WholeBookArtPolicyTests: XCTestCase {
                     XCTAssertEqual(before.art, after.art)
                 }
                 additions += bound.pages.filter { $0.art?.bindingPolicyVersion == 3 }.count
-                let objectIDs = Set(bound.pages.compactMap { page -> String? in
-                    guard page.art?.bindingPolicyVersion == 3,
-                          let id = page.art?.subjectID, id.hasPrefix("object_") else { return nil }
-                    return id
-                })
-                for id in objectIDs { objectBooks[id, default: 0] += 1 }
                 XCTAssertEqual(try JSONDecoder().decode(MagicPaper.Story.self,
                     from: JSONEncoder().encode(bound)).pages, bound.pages)
                 var bare = mapped
@@ -118,6 +112,20 @@ final class WholeBookArtPolicyTests: XCTestCase {
                     var page = page
                     page.art = nil
                     return page
+                }
+                // Açılışta tek resim olur. İlk sayfa nesneyi gösteriyorsa ikinci sayfadaki yakın
+                // çekim girmez, bu yüzden kurallar resimsiz kitapta sayılır. Resimli kitapta ise
+                // aynı nesne ilk iki sayfadan birinde görünmelidir.
+                let bareBound = WholeBookArtBinder.bind(bare, composed: composed, policy: policy)
+                let objectIDs = Set(bareBound.pages.compactMap { page -> String? in
+                    guard page.art?.bindingPolicyVersion == 3,
+                          let id = page.art?.subjectID, id.hasPrefix("object_") else { return nil }
+                    return id
+                })
+                for id in objectIDs {
+                    objectBooks[id, default: 0] += 1
+                    XCTAssertTrue(bound.pages.prefix(2).contains { $0.art?.subjectID == id },
+                                  "\(blueprint.id.rawValue) \(index) \(id)")
                 }
                 var changed = bare
                 changed.pages[0].text += "changed"
