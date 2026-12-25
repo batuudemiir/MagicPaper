@@ -282,4 +282,17 @@ final class StoryGameRulesTests: XCTestCase {
         XCTAssertEqual(cut.size.width, 80, accuracy: 6)
         XCTAssertEqual(cut.size.height, 40, accuracy: 6)
     }
+
+    /// Oyun kapanınca bekleyen iş söz söylemez, bitiş de vermez.
+    @MainActor
+    func testAClosedGameStaysSilent() {
+        let host = StoryGameHost()
+        host.speaks = false
+        host.say(StoryGameCopy.signLine)
+        host.close()
+        host.say(StoryGameCopy.signDone)
+        host.finish()
+        XCTAssertEqual(host.line, StoryGameCopy.signLine)
+        XCTAssertFalse(host.isDone)
+    }
 }

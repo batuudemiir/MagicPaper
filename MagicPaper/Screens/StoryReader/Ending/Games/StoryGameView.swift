@@ -31,6 +31,7 @@ struct StoryGameView: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.ragiHoldsStill) private var holdsStill
     @Environment(\.scenePhase) private var scenePhase
+    @Environment(\.locale) private var locale
 
     var body: some View {
         GeometryReader { outer in
@@ -75,15 +76,14 @@ struct StoryGameView: View {
         }
         .onChange(of: host.isDone) { _, done in
             guard done else { return }
-            MPHaptics.storyEnding()
-            MPSound.play(.ending)
             onFinish()
             Task {
                 try? await Task.sleep(for: .seconds(MP.M.StoryGameBeat.home))
                 withAnimation(MP.M.gated(MP.M.spring)) { showsHome = true }
             }
         }
-        .onDisappear { host.quiet() }
+        .onAppear { host.locale = locale }
+        .onDisappear { host.close() }
     }
 
     private func insets(_ outer: GeometryProxy) -> EdgeInsets {

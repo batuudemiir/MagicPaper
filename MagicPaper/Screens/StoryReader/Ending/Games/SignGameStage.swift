@@ -74,8 +74,7 @@ struct SignGameStage: View {
             step(&game)
         }
         guard game != before else { return }
-        MPHaptics.selection()
-        MPSound.play(.page)
+        host.settle(.page)
         if game.isDone { finish() } else { host.say(line) }
     }
 
@@ -85,6 +84,7 @@ struct SignGameStage: View {
         MPSound.play(.twinkle)
         Task {
             try? await Task.sleep(for: .seconds(MP.M.StoryGameBeat.look))
+            guard !host.isClosed else { return }
             withAnimation(scene.lively ? MP.M.Hill.roll : MP.M.slow) { turned = true }
             hop.jump(space.length(18), steps: 3)
             host.say(StoryGameCopy.signDone)

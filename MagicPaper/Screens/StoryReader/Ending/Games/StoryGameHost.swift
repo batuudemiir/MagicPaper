@@ -13,16 +13,29 @@ final class StoryGameHost: ObservableObject {
     /// Sıradaki iş kendiliğinden olabilir mi: Damla ve Kâğıt sahnede olamaz.
     var helps = true
     var speaks = true
+    var locale = Locale(identifier: "tr_TR")
+    /// Oyun kapandı: bekleyen hiçbir iş ses, söz ya da titreşim vermez.
+    private(set) var isClosed = false
     private var lastTouch = Date()
 
     func say(_ next: MPVoiceLine, again: Bool = false) {
-        guard again || line != next else { return }
+        guard !isClosed, again || line != next else { return }
         line = next
         if UIAccessibility.isVoiceOverRunning {
-            UIAccessibility.post(notification: .announcement, argument: next.text)
-        } else if speaks, MPSettingsStore.shared.sounds {
+            UIAccessibility.post(notification: .announcement, argument: MPAppLanguage.interfaceText(next.text, locale: locale))
+        } else if speaks, !isBedtime, MPSettingsStore.shared.sounds {
             MPSpeech.shared.speak(next)
         }
+    }
+
+    /// Uyku saati oyunun ortasında geldi: söz ve titreşim kesilir (`MPSound` saate kendisi bakar).
+    private var isBedtime: Bool { MPBedtime.isBedtime(settings: .shared) }
+
+    /// Parça yerine oturdu.
+    func settle(_ cue: MPSound.Cue) {
+        guard !isClosed else { return }
+        if !isBedtime { MPHaptics.selection() }
+        MPSound.play(cue)
     }
 
     /// Çocuk bir şey yaptı: yardım baştan sayar.
@@ -45,13 +58,16 @@ final class StoryGameHost: ObservableObject {
     }
 
     func finish() {
-        guard !isDone else { return }
+        guard !isDone, !isClosed else { return }
         nudge = .none
         isDone = true
         cheer += 1
+        if speaks, !isBedtime { MPHaptics.storyEnding() }
+        if speaks { MPSound.play(.ending) }
     }
 
-    func quiet() {
+    func close() {
+        isClosed = true
         if speaks { MPSpeech.shared.stop() }
     }
 }
@@ -64,6 +80,12 @@ struct StoryGameSpace: Equatable {
     let size: CGSize
     let unit: CGFloat
     let origin: CGPoint
+
+    init(size: CGSize, unit: CGFloat, origin: CGPoint) {
+        self.size = size
+        self.unit = unit
+        self.origin = origin
+    }
 
     init(size: CGSize) {
         self.size = size

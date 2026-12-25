@@ -674,7 +674,9 @@ final class OfflineStoryService {
     }
 
     nonisolated static func family(of blueprintID: String, in catalog: ContentCatalog) -> NarrativeFamily? {
-        catalog.blueprints.first { $0.id == ContentID(blueprintID) }?.family
+        // Uyku masalının yayı ayrıdır; gündüz okununca Kâğıt sahne gelir.
+        guard let found = catalog.blueprints.first(where: { $0.id == ContentID(blueprintID) }), found.arc != .bedtime else { return nil }
+        return found.family
     }
 
     /// Kitabın kataloğu değişmez (özetiyle anılır), cevap da değişmez. Okunamayan

@@ -46,6 +46,7 @@ struct StoryEndingLeaf: View {
     @Environment(\.accessibilityVoiceOverEnabled) private var voiceOver
     @Environment(\.ragiHoldsStill) private var holdsStill
     @Environment(\.dynamicTypeSize) private var typeSize
+    @Environment(\.verticalSizeClass) private var verticalClass
 
     @State private var began = false
     /// Uyku yaprağı mı: sahne başlayınca kesinleşir, ortasında değişmez.
@@ -117,8 +118,10 @@ struct StoryEndingLeaf: View {
         }
     }
 
+    private var gamesOn: Bool { settings.storyGames && MPRemoteFlags.value(.storyGames, default: true) }
+
     private func chooseGame(night: Bool) {
-        guard settings.storyGames, MPRemoteFlags.value(.storyGames, default: true) else { return }
+        guard gamesOn else { return }
         game = night ? .blanket : dayGame
         gameSeed = story.childProfileID.flatMap { StoryUsageStore().stats(of: story.id, for: $0)?.completions } ?? 0
     }
@@ -281,7 +284,7 @@ struct StoryEndingLeaf: View {
         withAnimation(MP.M.page) { fadingToNight = true }
         Task {
             try? await Task.sleep(for: .seconds(MP.M.RagiBeat.nightFade))
-            onGoodNight()
+            if !closed { onGoodNight() }
         }
     }
 
@@ -356,7 +359,10 @@ struct StoryEndingLeaf: View {
                 }
                 .opacity(player.step >= after + 1 ? 1 : 0)
             } action: {
-                VStack(spacing: MPSpacing.md) {
+                // Yatayda yan yana: kazanılanlara yer kalsın.
+                let row = verticalClass == .compact ? AnyLayout(HStackLayout(spacing: MPSpacing.md))
+                    : AnyLayout(VStackLayout(spacing: MPSpacing.md))
+                row {
                     if let game { StoryGameCard(game: game, action: play) }
                     if app.readerInOnboarding {
                         MPButton(title: StoryEndingCopy.onboardingNext, systemImage: "arrow.right", size: .hero,
@@ -472,7 +478,7 @@ struct StoryEndingLeaf: View {
     // MARK: - Gece
 
     private var hasNightExtras: Bool {
-        settings.bedtimeRoutine || !news.fresh.isEmpty || !news.freshStarLevels.isEmpty || !badges.isEmpty || !levels.isEmpty
+        gamesOn || settings.bedtimeRoutine || !news.fresh.isEmpty || !news.freshStarLevels.isEmpty || !badges.isEmpty || !levels.isEmpty
             || StoryColophon.hasDedication(story)
     }
 
@@ -540,7 +546,7 @@ struct StoryEndingLeaf: View {
                 NightGameLayer(geometry: geometry, heroHeight: cast.hero.asleepHeight, ready: player.step >= 1, lively: moves,
                                game: $nightGame, cover: $cover) {
                     // İlk masalda okuyucuyu "Devam et" kapatır.
-                    if !app.readerInOnboarding, !fadingToNight { sayGoodNight() }
+                    if !app.readerInOnboarding, !fadingToNight, !closed, isCurrent { sayGoodNight() }
                 }
             }
         }

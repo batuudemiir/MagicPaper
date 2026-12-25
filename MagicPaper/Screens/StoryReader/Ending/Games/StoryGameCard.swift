@@ -46,7 +46,8 @@ struct StoryGameCard: View {
         .buttonStyle(MPChunkyPressStyle(edge: MP.C.World.edgeOff))
         .padding(.bottom, MP.S.x1)
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel("\(StoryGameCopy.cardTitle): \(StoryGameCopy.cardDetail(game))")
+        .accessibilityLabel(Text(LocalizedStringKey(StoryGameCopy.cardTitle)) + Text(verbatim: ": ")
+            + Text(LocalizedStringKey(StoryGameCopy.cardDetail(game))))
         .accessibilityAddTraits(.isButton)
         .accessibilityIdentifier("story-game-card")
         .task { art = await StoryGameArt.load([artName], side: 160)[artName] }

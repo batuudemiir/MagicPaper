@@ -22,9 +22,33 @@ struct PaperStageStage: View {
         _game = State(initialValue: PaperStageGame(settingID: scene.settingID, seed: scene.seed))
     }
 
-    private var space: StoryGameSpace { scene.space }
+    /// Yatayda sahne solda, tepsi ve düğme sağda.
+    private var isWide: Bool { scene.space.size.width > scene.space.size.height }
+    private var space: StoryGameSpace {
+        guard isWide else { return scene.space }
+        let size = scene.space.size, side = max(scene.safe.leading, StoryPageView.gutter)
+        // Sağda altı eşya yan yana dokunulabilir kalır.
+        let room = size.width - side * 2 - StoryPageView.gutter - 6 * MPSize.minTouchHero
+        let unit = max(0.5, min(size.height / 340, room / PaperStageGame.stage.width))
+        return StoryGameSpace(size: size, unit: unit,
+                              origin: CGPoint(x: side - PaperStageGame.stage.minX * unit, y: size.height - 340 * unit))
+    }
+    /// Tepsinin ve düğmenin durduğu sütun.
+    private var column: (midX: CGFloat, width: CGFloat) {
+        guard isWide else { return (space.size.width / 2, space.size.width - MPSpacing.sm) }
+        let left = stage.maxX + StoryPageView.gutter, right = space.size.width - max(scene.safe.trailing, StoryPageView.gutter)
+        return ((left + right) / 2, max(0, right - left))
+    }
+    private var bottomPadding: CGFloat { max(scene.safe.bottom, MPSpacing.md) + MPSpacing.sm }
+    /// Tepsinin satırları: 0 yerler, 1 arkadaşlar, 2 eşyalar.
+    private func rowY(_ row: Int) -> CGFloat {
+        let pitch = isWide ? MPSize.minTouchHero : max(space.length(54), MPSize.minTouchHero)
+        guard isWide else { return space.point(0, 350).y + CGFloat(row) * pitch }
+        let button = space.size.height - bottomPadding - MPSize.minTouchHero - MPSpacing.sm
+        return button - (2.5 - CGFloat(row)) * pitch
+    }
     /// Anlatırken sahne biraz iner: üstte soruya yer açılır.
-    private var sink: CGFloat { game.isTelling ? space.length(46) : 0 }
+    private var sink: CGFloat { game.isTelling && !isWide ? space.length(46) : 0 }
     private var motion: Animation { scene.lively ? MP.M.spring : MP.M.base }
 
     var body: some View {
@@ -88,16 +112,14 @@ struct PaperStageStage: View {
 
     private func choose(_ index: Int) {
         change { $0.choosePlace(index) }
-        MPHaptics.selection()
-        MPSound.play(.page)
+        host.settle(.page)
         if game.onStage.isEmpty { host.say(StoryGameCopy.stageWho) }
     }
 
     private func put(_ piece: PaperStageGame.Piece, at point: CGPoint?) {
         change { $0.put(piece.id, at: point) }
-        MPHaptics.selection()
         guard game.onStage[piece.id] != nil else { return }
-        MPSound.play(.earned)
+        host.settle(.earned)
         hop(piece)
         if host.line == StoryGameCopy.stagePlace { host.say(StoryGameCopy.stageWho) }
     }
@@ -174,12 +196,12 @@ struct PaperStageStage: View {
     @ViewBuilder private var title: some View {
         if let line = host.line {
             let y = game.isTelling ? stage.minY - space.length(24) : stage.minY - space.length(20)
-            WorldTitle(text: line.text, style: game.isTelling ? .page : .section)
+            WorldTitle(text: line.text, style: game.isTelling && !isWide ? .page : .section)
                 .minimumScaleFactor(0.7)
                 // Sol üstteki kapat düğmesine değmez.
-                .padding(.horizontal, MP.S.tapMin + StoryPageView.gutter)
-                .frame(width: space.size.width)
-                .position(x: space.size.width / 2, y: max(y, scene.safe.top + MP.S.tapMin / 2))
+                .padding(.horizontal, isWide ? MP.S.tapMin : MP.S.tapMin + StoryPageView.gutter)
+                .frame(width: isWide ? stage.width : space.size.width)
+                .position(x: isWide ? stage.midX : space.size.width / 2, y: max(y, scene.safe.top + MP.S.tapMin / 2))
                 .allowsHitTesting(false)
         }
     }
@@ -206,9 +228,10 @@ struct PaperStageStage: View {
                 }
             }
             .frame(maxWidth: 560)
-            .padding(.horizontal, StoryPageView.gutter)
-            .padding(.bottom, max(scene.safe.bottom, MPSpacing.md) + MPSpacing.sm)
-            .frame(width: space.size.width, height: space.size.height, alignment: .bottom)
+            .padding(.horizontal, isWide ? 0 : StoryPageView.gutter)
+            .padding(.bottom, bottomPadding)
+            .frame(width: isWide ? column.width : space.size.width, height: space.size.height, alignment: .bottom)
+            .position(x: column.midX, y: space.size.height / 2)
         }
     }
 
@@ -221,7 +244,7 @@ struct PaperStageStage: View {
 
     /// Tepsinin aralığı: dokunma alanı ekrana sığdığı kadar geniş kalır.
     private func gap(_ units: Double, count: Int) -> CGFloat {
-        min(max(space.length(units), MPSize.minTouchHero), (space.size.width - MPSpacing.sm) / CGFloat(count))
+        min(max(space.length(units), MPSize.minTouchHero), column.width / CGFloat(count))
     }
 
     private var places: some View {
@@ -237,14 +260,14 @@ struct PaperStageStage: View {
                     }
                 }
                 .frame(width: side, height: side)
-                .frame(width: gap(46, count: 5), height: max(space.length(48), MP.S.tapMin))
+                .frame(width: gap(46, count: 5), height: MPSize.minTouchHero)
                 .contentShape(Rectangle())
             }
             .buttonStyle(MPPressStyle())
             .gameNudge(host.nudge != .none && game.onStage.isEmpty && host.line == StoryGameCopy.stagePlace, lively: scene.lively)
             .accessibilityLabel("Yer \(i + 1)")
             .accessibilityAddTraits(isOn ? .isSelected : [])
-            .position(x: space.size.width / 2 + CGFloat(i - 2) * gap(46, count: 5), y: space.point(0, 350).y)
+            .position(x: column.midX + CGFloat(i - 2) * gap(46, count: 5), y: rowY(0))
         }
     }
 
@@ -267,8 +290,8 @@ struct PaperStageStage: View {
     private func home(_ piece: PaperStageGame.Piece) -> CGPoint {
         let row = game.pieces.filter { $0.isFriend == piece.isFriend }
         let i = CGFloat(row.firstIndex(of: piece) ?? 0) - CGFloat(row.count - 1) / 2
-        return CGPoint(x: space.size.width / 2 + i * gap(piece.isFriend ? 50 : 43, count: row.count),
-                       y: space.point(0, piece.isFriend ? 404 : 458).y + trayHeight(piece) / 2)
+        return CGPoint(x: column.midX + i * gap(piece.isFriend ? 50 : 43, count: row.count),
+                       y: rowY(piece.isFriend ? 1 : 2) + trayHeight(piece) / 2)
     }
 
     private func figure(_ piece: PaperStageGame.Piece) -> some View {
@@ -291,8 +314,8 @@ struct PaperStageStage: View {
         }
         .hops(hops[piece.id] ?? Hop())
         .gameNudge(isFirst && host.nudge != .none, lively: scene.lively)
-        .frame(minWidth: spot == nil ? gap(piece.isFriend ? 50 : 43, count: piece.isFriend ? 5 : 6) : MP.S.tapMin,
-               minHeight: max(space.length(52), MP.S.tapMin), alignment: .bottom)
+        .frame(minWidth: spot == nil ? gap(piece.isFriend ? 50 : 43, count: piece.isFriend ? 5 : 6) : MPSize.minTouchHero,
+               minHeight: MPSize.minTouchHero, alignment: .bottom)
         .contentShape(Rectangle())
         .mpGesture(drag(piece, from: rest), settled: { letGo(piece) })
         .accessibilityElement(children: .ignore)

@@ -62,7 +62,11 @@ final class StoryGamePickTests: XCTestCase {
     func testFamilyComesFromTheCatalogNotTheName() throws {
         let catalog = try ContentCatalogLoader().load().catalog
         XCTAssertEqual(OfflineStoryService.family(of: "bp_charge_tending_001", in: catalog), .charge)
-        XCTAssertEqual(OfflineStoryService.family(of: "bp_bedtime_lullaby_001", in: catalog), .charge)
+        // Uyku yayındaki masallar gündüz Kâğıt sahneye düşer.
+        for blueprint in catalog.blueprints where blueprint.arc == .bedtime {
+            XCTAssertNil(OfflineStoryService.family(of: "\(blueprint.id)", in: catalog), "\(blueprint.id)")
+        }
+        XCTAssertTrue(catalog.blueprints.contains { $0.arc == .bedtime })
         XCTAssertNil(OfflineStoryService.family(of: "bp_yeni_001", in: catalog))
     }
 }

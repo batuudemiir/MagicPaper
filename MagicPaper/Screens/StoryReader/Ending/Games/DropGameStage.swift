@@ -72,10 +72,9 @@ struct DropGameStage: View {
             try? await Task.sleep(for: .seconds(MP.M.StoryGameBeat.fall))
             landed = count
             landedAt = Date()
-            MPHaptics.selection()
-            MPSound.play(.earned)
+            host.settle(.earned)
             host.say(StoryGameCopy.dropFell[count - 1])
-            guard count == game.waits.count else { return }
+            guard !host.isClosed, count == game.waits.count else { return }
             try? await Task.sleep(for: .seconds(MP.M.StoryGameBeat.end))
             host.finish()
         }
@@ -250,6 +249,7 @@ struct DropGameStage: View {
                         guard !pressing else { return }
                         pressing = true
                         host.touched()
+                        if host.line == StoryGameCopy.dropPaused { host.say(StoryGameCopy.dropSeen) }
                         game.press(at: Date().timeIntervalSinceReferenceDate)
                     }
                     .onEnded { _ in release() },

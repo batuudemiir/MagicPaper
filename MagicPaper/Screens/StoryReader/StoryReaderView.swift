@@ -262,6 +262,8 @@ struct StoryReaderView: View {
         }
         .accessibilityAction(named: "Sonraki sayfa") { model.next() }
         .accessibilityAction(named: "Önceki sayfa") { model.previous() }
+        // Hareketi Azalt değişince yapraklar yeniden kurulur, açık oyun da kapanır.
+        .onChange(of: reduceMotion) { _, _ in if gameOpen { gameChanged(.left) } }
         .onAppear(perform: open)
         .onDisappear(perform: closeDown)
         // Masal yatayda da okunur; uygulamanın geri kalanı dikey.
@@ -631,6 +633,8 @@ struct StoryReaderView: View {
         // taşımak olurdu.
         pagesTurned += 1
         markStreakIfEarned()
+        // Sayfa oyunun altından çevrildi (VoiceOver): son yaprak haber veremeden gider.
+        if gameOpen, !model.isOnEndingLeaf { gameChanged(.left) }
 
         if model.isOnEndingLeaf {
             speech.stop()
