@@ -4,7 +4,8 @@ import XCTest
 /// Hep aynı konuyu seçen çocuk ne kadar tekrar okuyor (24 Aralık 2026,
 /// `docs/superpowers/specs/2026-12-24-masal-havuzu-design.md`).
 ///
-/// Tavanlar ölçülen değer + 0,05. İçerik turu tekrarı artırırsa kırılır;
+/// Tavanlar ölçülen değer + 0,05; en çok 0,60 (3-4) ya da 0,55 (öbür
+/// yaşlar). İçerik turu tekrarı artırırsa kırılır;
 /// azaltırsa geçer ve tavan aşağı çekilir.
 final class TopicDepthTests: XCTestCase {
 

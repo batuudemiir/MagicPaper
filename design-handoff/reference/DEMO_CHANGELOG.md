@@ -1,3 +1,11 @@
+### 2026-12-25 · claude/project-thread-d7viyx · Konular derinleşti
+
+- Aynı konuyu üst üste seçen çocuk çok daha az tanıdık cümle okuyor: 44 yaş ve konu hücresinin hepsi hedefin altında (ölçüm: `docs/HAVUZ_RAPORU.md`).
+- Meslekler ve Bilim 3-4 yaşta da açık. Sporlar'a altı oyuncak ve iki alan, Bilim'e üç keşif eklendi.
+- Kestane, Simit, Böğürtlen, Tarçın ve Yıldız; Şehir, Ülke, Tarih ve Gökyüzü konusu seçilince oraya konuk gidiyor.
+- Gökyüzü, Deniz, Sporlar, Vahşi doğa, Şehir, Ülke ve Tarih masallarının orta sayfaları da kendi dünyasını anlatıyor.
+- Yeni nesne ve mekânların resmi yok.
+
 ### 2026-12-24 · claude/project-thread-rff1yz · "Ada için" satırı çubuğa değmiyor
 
 - "Kim gelsin?"de çocuk seçimi ile üst çubuk arasında 16 pt boşluk var; çubuk iki yandaki düğmelerin ortasında. Dosya: `CreationWorldView`.

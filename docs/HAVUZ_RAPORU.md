@@ -405,3 +405,30 @@ Okurken bakılacaklar:
 - Evcil hayvan satırları yedi türe gidiyor (kedi, köpek, tavşan, kuş, balık, kaplumbağa, hamster). Yeni satırlar türden bağımsız fiiller seçmeye çalıştı ("kıpırdadı", "uyuyordu"); var olan satırlarda "ayakucuna kıvrıldı", "kulak kabarttı" gibi balığa uymayan fiiller duruyor.
 - 7-8 ve 9-10 standart `warm_close`'ta ilişki başına beş yeni satır var (iki `paired`, üç `solo`); en kalabalık ekleme burası.
 - Sabit tohumlu altın testler: genişleyen havuzlar, aile karakterli masallarda ve ilgili `afterBeat` bağlamlarında seçilen satırı değiştirebilir. Testler çalıştırılmadı; kırılan olursa neden yazılıp fikstür güncellenir (kayıtlı masallar metni saklıyor).
+
+## 25 Aralık 2026: mevcut konular derinleşti
+
+Plan: `docs/superpowers/plans/2026-12-24-mevcut-konulari-derinlestirme.md`. Ölçen: `TopicDepthReport` (konu başına 2 çocuk × 30 masal, `.mostProtective`).
+
+Hep aynı konuyu seçen çocuğun 10-20. masallarında tanıdık satır oranı, 24 Aralık → 25 Aralık. Hedef 3-4'te en çok %60, öbür yaşlarda en çok %55; 44 hücrenin hepsi hedefin altında.
+
+| Konu | 3-4 | 5-6 | 7-8 | 9-10 |
+|---|---|---|---|---|
+| Meslekler | kapalı → %41 | %51 → %30 | %75 → %47 | %80 → %54 |
+| Sporlar | %88 → %24 | %64 → %27 | %70 → %29 | %77 → %38 |
+| Hayvanlar | %58 → %9 | %38 → %9 | %47 → %20 | %46 → %16 |
+| Bilim ve uzay | kapalı → %25 | %45 → %12 | %66 → %17 | %68 → %22 |
+| Tarih | %63 → %41 | %39 → %32 | %62 → %37 | %61 → %34 |
+| Yeni bir ülke | %71 → %52 | %60 → %39 | %60 → %42 | %71 → %45 |
+| Yeni bir şehir | %76 → %52 | %58 → %39 | %59 → %43 | %71 → %44 |
+| Denizin altı | %87 → %49 | %61 → %36 | %61 → %39 | %77 → %45 |
+| Gökyüzü ve uzay | %73 → %55 | %53 → %40 | %58 → %43 | %66 → %46 |
+| Vahşi doğa | %75 → %44 | %46 → %28 | %54 → %35 | %67 → %40 |
+| Hazine avı | %71 → %11 | %46 → %22 | %52 → %20 | %62 → %26 |
+
+- Tek seferlik satır sayısı 2664'ten 4398'e çıktı: ince sayfalar 608, konuk arkadaş tanışmaları 69, meslek satırları 176, dünya satırları 881.
+- Her yaşta, her sayfanın her uzunluğunda en az 12 genel satır var (`BeatDepthTests`).
+- Meslekler ve Bilim 3-4 yaşta da açık; 11 konunun 11'i dört yaşta çalışıyor.
+- Dünyası olan konularda ilk okunan masalın ortalama en az 5 sayfası o dünyayı anlatıyor. İstisna: Vahşi doğa 5-6'da 4,8. Mağara ve Karlı Vadi'nin kendi satırları yok.
+- Beş arkadaş Şehir, Ülke, Tarih ve Gökyüzü'ne konuk olabiliyor (`CatalogCompanion.visits`), ama yalnızca hem arkadaş hem o dünya seçilmişse.
+- Motor okunmuş dünya satırını artık öne almıyor.
