@@ -62,7 +62,7 @@ enum AccountCopy {
     static let deleteAccountRow = "Hesap ve sunucudaki bütün bilgiler kalıcı olarak silinir"
     static let deleteAccountBody = "Hesabın, çocuk profilleri, masallar, seriler ve okuma ilerlemesi sunucudan ve bu cihazdan kalıcı olarak silinir. Bu işlem geri alınamaz. Devam etmek için bir kez daha giriş yapman istenecek."
     static let deleteConfirm = "Hesabı kalıcı olarak sil"
-    static let deleteFailed = "Hesap silinemedi. İnternet bağlantını kontrol edip tekrar dene."
+    static let deleteFailed = "Hesap şu an silinemedi. Biraz sonra tekrar dene; yine olmazsa bize yaz."
     static func deletionStep(_ step: AccountService.DeletionStep) -> String {
         switch step {
         case .reauthenticating: return "Giriş doğrulanıyor"
