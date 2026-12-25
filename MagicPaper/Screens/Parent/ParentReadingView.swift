@@ -95,7 +95,8 @@ struct ParentReadingView: View {
 
     private func giveMore(to child: UserProfile) {
         let limit = settings.limitMinutes(for: child.id)
-        MPExtraTime.add(for: child.id, limitMinutes: limit, secondsToday: MPStreak(profileID: child.id).secondsToday)
+        MPExtraTime.add(for: child.id, limitMinutes: limit,
+                        secondsToday: MPStreak(profileID: child.id).secondsToday + MPPlayTime.seconds(for: child.id))
         extra[child.id] = MPExtraTime.minutes(for: child.id)
         MPHaptics.selection()
         app.showToast("\(child.name) bugün \(MPExtraTime.step) dakika daha okuyabilir", symbol: "clock")

@@ -24,6 +24,7 @@ struct StoryLeafView: View {
 
     let onClose: () -> Void
     var onGoodNight: () -> Void = {}
+    var onGame: (GameEvent) -> Void = { _ in }
 
     var body: some View {
         switch leaf {
@@ -53,11 +54,13 @@ struct StoryLeafView: View {
                 story: story,
                 theme: theme,
                 accent: model.story.accent,
-                isCurrent: model.leafIndex == index,
+                isCurrent: model.leafIndex == index && !model.dayEnded,
+                dayGame: model.dayGame,
                 lastPage: lastPage.map(pageView),
                 readerSafeTop: model.readerSafeTop,
                 onClose: onClose,
-                onGoodNight: onGoodNight
+                onGoodNight: onGoodNight,
+                onGame: onGame
             )
         }
     }

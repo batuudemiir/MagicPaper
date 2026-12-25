@@ -47,6 +47,12 @@ final class StoryReaderModel: ObservableObject {
     /// İthaf sayfasını kalem bu okumada yazdı mı; çizimi tetiklemez.
     var dedicationWritten = false
 
+    /// Masalın gündüz oyunu; son yaprak açılınca kesinleşir (`StoryGame`).
+    @Published var dayGame = StoryGame.paperStage
+
+    /// Bugünün okuma vakti doldu: arkadaki yaprakta sahne ve oyun durur.
+    @Published var dayEnded = false
+
     /// Masal bir kez sonuna kadar gidildi mi?
     @Published private(set) var hasReachedEnding: Bool = false
 

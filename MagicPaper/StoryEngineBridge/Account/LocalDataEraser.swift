@@ -31,6 +31,7 @@ enum LocalDataEraser {
         MPBadgeStore.eraseAll(in: defaults)
         let childKeyPrefixes = [
             "mp_avatarColor_", MPStarWalletStore.keyPrefix, HeroLookStore.keyPrefix, MPExtraTime.keyPrefix,
+            MPPlayTime.keyPrefix,
             SpecialDayStore.keyPrefix, "read_history_", "mp_family_membership_",
             StoryGenerationManager.undecodableBackupPrefix, "mp_classicToday.", "mp_classicProgress.",
         ]
