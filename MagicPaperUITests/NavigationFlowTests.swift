@@ -109,7 +109,9 @@ final class NavigationFlowTests: XCTestCase {
     static func tapHittable(_ app: XCUIApplication, startingWith label: String, timeout: TimeInterval) -> Bool {
         let matches = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", label))
         let end = Date().addingTimeInterval(timeout)
+        var looks = 0
         repeat {
+            looks += 1
             // `isHittable` kayarak gelen, ucu ekranın dışında kalan düğmede testi düşürür:
             // önce yer durur ve ekranın içinde olur, sonra sorulur.
             let window = app.windows.firstMatch.frame
@@ -123,7 +125,9 @@ final class NavigationFlowTests: XCTestCase {
                 button.tap()
                 return true
             }
-        } while Date() < end
+            // Yavaş koşucuda tek bakış 25 saniye sürdü ve süre, kart gelmeden bitti:
+            // süre dolsa da en az üç kez bakılır.
+        } while Date() < end || looks < 3
         return false
     }
 

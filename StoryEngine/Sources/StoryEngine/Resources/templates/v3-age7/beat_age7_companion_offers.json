@@ -10,6 +10,7 @@
   "variants": [
     {
       "id": "a7_co_01",
+      "localCompanionOnly": true,
       "visual": [{"subject": "companion", "presence": "present", "states": []}],
       "visualReview": "auto",
       "text": "\"Bunu sabahları hiç görmezsin,\" dedi {{companion.name}}. \"Hep öğleden sonra olur.\"",
@@ -21,6 +22,7 @@
     },
     {
       "id": "a7_co_02",
+      "localCompanionOnly": true,
       "visual": [{"subject": "companion", "presence": "present", "states": []}],
       "visualReview": "auto",
       "text": "{{companion.name}} yalnızca tek bir şey söyledi: \"Dün akşam burası bomboştu.\"",
@@ -32,6 +34,7 @@
     },
     {
       "id": "a7_co_03",
+      "localCompanionOnly": true,
       "visual": [{"subject": "companion", "presence": "present", "states": []}],
       "visualReview": "auto",
       "text": "\"Bu taraftan rüzgâr hiç esmez,\" dedi {{companion.name}}. Bunu herkes bilirdi.",
@@ -43,6 +46,7 @@
     },
     {
       "id": "a7_co_04",
+      "localCompanionOnly": true,
       "visual": [{"subject": "companion", "presence": "present", "states": []}],
       "visualReview": "auto",
       "text": "{{companion.name}} bildiği tek şeyi söyledi: \"Buradan pek kimse geçmez.\"",
@@ -54,6 +58,7 @@
     },
     {
       "id": "a7_co_05",
+      "localCompanionOnly": true,
       "visual": [{"subject": "companion", "presence": "present", "states": []}],
       "visualReview": "auto",
       "text": "\"Ben burada her gün bir şey sayarım,\" dedi {{companion.name}}. \"Bugün sayı değişti.\"",
@@ -65,6 +70,7 @@
     },
     {
       "id": "a7_co_06",
+      "localCompanionOnly": true,
       "visual": [{"subject": "companion", "presence": "present", "states": []}],
       "visualReview": "auto",
       "text": "\"Yağmurdan beri hep böyle,\" dedi {{companion.name}}. Başka bir şey bilmiyordu.",
@@ -79,6 +85,7 @@
     },
     {
       "id": "a7_co_07",
+      "localCompanionOnly": true,
       "visual": [{"subject": "companion", "presence": "present", "states": []}],
       "visualReview": "auto",
       "text": "\"Ben buraya hep sağ taraftan gelirim,\" dedi {{companion.name}}. O kadar.",
@@ -90,6 +97,7 @@
     },
     {
       "id": "a7_co_08",
+      "localCompanionOnly": true,
       "visual": [{"subject": "companion", "presence": "present", "states": []}],
       "visualReview": "auto",
       "text": "\"Bunlar hep ikişer ikişer olur,\" dedi {{companion.name}}. Bildiği buydu.",
@@ -101,6 +109,7 @@
     },
     {
       "id": "a7_co_09",
+      "localCompanionOnly": true,
       "visual": [{"subject": "companion", "presence": "present", "states": []}],
       "visualReview": "auto",
       "text": "{{companion.name}} omuz silkti: \"Ben öğle uykusundan önce bir şey görmedim.\"",
@@ -112,6 +121,7 @@
     },
     {
       "id": "a7_co_10",
+      "localCompanionOnly": true,
       "visual": [{"subject": "companion", "presence": "present", "states": []}],
       "visualReview": "auto",
       "text": "\"Ses gelince hep sola döner,\" dedi {{companion.name}}. Nedenini o da bilmiyordu.",
@@ -123,6 +133,7 @@
     },
     {
       "id": "a7_co_11",
+      "localCompanionOnly": true,
       "visual": [{"subject": "companion", "presence": "present", "states": []}],
       "visualReview": "auto",
       "text": "{{companion.name}} ciddi ciddi söyledi: \"Önce küçükler gelir. Büyükler hep geç kalır.\"",
@@ -134,6 +145,7 @@
     },
     {
       "id": "a7_co_12",
+      "localCompanionOnly": true,
       "visual": [{"subject": "companion", "presence": "present", "states": []}],
       "visualReview": "auto",
       "text": "\"Gölgeler uzayınca saklanır,\" dedi {{companion.name}}, saati söyler gibi sakin.",
@@ -184,6 +196,108 @@
       "natureRequire": [
         "person"
       ]
+    },
+    {
+      "id": "a7_cv_d01",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "\"Ben hep önce kenarlara bakarım,\" dedi {{companion.name}}. \"Ortası beklemeyi bilir.\"",
+      "requiredSlots": [
+        "companion.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a7_cv_d01"
+    },
+    {
+      "id": "a7_cv_d02",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{companion.name}} başını yana eğdi. \"Buradan bakınca iki tane görünüyor,\" dedi.",
+      "requiredSlots": [
+        "companion.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a7_cv_d02"
+    },
+    {
+      "id": "a7_cv_d03",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "\"Ben bir şeyi unutmamak için üç kez söylerim,\" dedi {{companion.name}}.",
+      "requiredSlots": [
+        "companion.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a7_cv_d03"
+    },
+    {
+      "id": "a7_cv_d04",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "\"Sen bakarken ben dinledim,\" dedi {{companion.name}}. \"İki ses vardı, biri çok inceydi.\"",
+      "requiredSlots": [
+        "companion.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a7_cv_d04"
+    },
+    {
+      "id": "a7_cv_d05",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{companion.name}} tek bir şey ekledi: \"Ben olsam ayak ucuma da bakardım.\"",
+      "requiredSlots": [
+        "companion.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a7_cv_d05"
+    },
+    {
+      "id": "a7_cv_d06",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "\"Hiç kokusu yok,\" dedi {{companion.name}}. \"Ben önce hep kokuya bakarım.\"",
+      "requiredSlots": [
+        "companion.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a7_cv_d06"
     }
   ]
 }

@@ -106,6 +106,90 @@
       ],
       "lengthClass": "solo",
       "move": "a7_pr_08"
+    },
+    {
+      "id": "a7_pr_d01",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} ceplerini boşalttı: bir kalem, bir düğme, buruşuk bir bilet. Hepsini {{companion.name}}'e verdi. Sonra olduğu yerde iki kez zıpladı. Hafiflemişti.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "afterBeat": [
+        "hesitate"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_pr_d01"
+    },
+    {
+      "id": "a7_pr_d02",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "\"Bana üç şey söyle,\" dedi {{child.name}}. \"Yavaş ol, önüne bak, istersen dur,\" dedi {{companion.name}}. {{child.name}} üçünü üç parmağına yerleştirdi ve elini yumdu.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "afterBeat": [
+        "hesitate"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_pr_d02"
+    },
+    {
+      "id": "a7_pr_d03",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} kollarını iki kez kıvırdı, saçını kulağının arkasına attı. {{companion.name}} her birinde başını salladı, sanki bir listeye bakıyordu. Liste bitti.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "afterBeat": [
+        "hesitate"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_pr_d03"
+    },
+    {
+      "id": "a7_pr_d04",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} dilini dişlerine değdirip ona kadar saydı. Yedide omuzları indi. Dokuzda güldü, çünkü {{companion.name}} yanında aynı şeyi yapmaya çalışıyordu. Onda hazırdı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "afterBeat": [
+        "hesitate"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_pr_d04"
     }
   ]
 }

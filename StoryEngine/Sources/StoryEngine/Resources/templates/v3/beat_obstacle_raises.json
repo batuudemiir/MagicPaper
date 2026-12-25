@@ -243,6 +243,318 @@
       "conflictKinds": [
         "internal"
       ]
+    },
+    {
+      "id": "a5_sk_obp_01",
+      "text": "Ama burada her yön birbirine benziyordu. Yukarısı da gökyüzüydü, ilerisi de.",
+      "requiredSlots": [],
+      "settingTags": [
+        "space",
+        "sky"
+      ],
+      "lengthClass": "paired",
+      "move": "a5_sk_obp_01"
+    },
+    {
+      "id": "a5_sk_obp_02",
+      "text": "Ama ışık azalıp çoğalıyordu. {{child.name}} tam görecekken her şey yine soluyordu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "space",
+        "sky"
+      ],
+      "lengthClass": "paired",
+      "move": "a5_sk_obp_02"
+    },
+    {
+      "id": "a5_sk_obp_03",
+      "text": "Ama gökyüzü kocamandı ve {{child.name}} nereden başlayacağını bilmiyordu. Parmağı havada kaldı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "space",
+        "sky"
+      ],
+      "lengthClass": "paired",
+      "move": "a5_sk_obp_03"
+    },
+    {
+      "id": "a5_se_obp_01",
+      "text": "Ama su her şeyi biraz eğri gösteriyordu. Yakın duran aslında uzaktaydı.",
+      "requiredSlots": [],
+      "settingTags": [
+        "sea",
+        "beach",
+        "island"
+      ],
+      "lengthClass": "paired",
+      "move": "a5_se_obp_01"
+    },
+    {
+      "id": "a5_se_obp_02",
+      "text": "Ama her dalga işin yarısını geri götürüyordu. {{child.name}} yine başa dönüyordu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "sea",
+        "beach",
+        "island"
+      ],
+      "lengthClass": "paired",
+      "move": "a5_se_obp_02"
+    },
+    {
+      "id": "a5_se_obp_03",
+      "text": "Ama kum bulandı ve su sütlü çay gibi oldu. Hiçbir şey görünmüyordu.",
+      "requiredSlots": [],
+      "settingTags": [
+        "sea",
+        "beach",
+        "island"
+      ],
+      "lengthClass": "paired",
+      "move": "a5_se_obp_03"
+    },
+    {
+      "id": "a5_sp_obp_01",
+      "occupationExclude": ["baker", "postman", "teacher"],
+      "text": "Ama bacakları başka şey söylüyordu, kolları başka. İkisi bir türlü anlaşamıyordu.",
+      "requiredSlots": [],
+      "settingTags": [
+        "sports"
+      ],
+      "lengthClass": "paired",
+      "move": "a5_sp_obp_01"
+    },
+    {
+      "id": "a5_sp_obp_02",
+      "occupationExclude": ["baker", "postman", "teacher"],
+      "text": "Ama bu oyunun bir sırrı vardı. {{child.name}} onu daha bilmiyordu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "sports"
+      ],
+      "lengthClass": "paired",
+      "move": "a5_sp_obp_02"
+    },
+    {
+      "id": "a5_sp_obp_03",
+      "occupationExclude": ["baker", "postman", "teacher"],
+      "text": "Ama tam o sırada rüzgâr yön değiştirdi ve her şey karıştı.",
+      "requiredSlots": [],
+      "settingTags": [
+        "sports"
+      ],
+      "lengthClass": "paired",
+      "move": "a5_sp_obp_03"
+    },
+    {
+      "id": "a5_wi_obp_01",
+      "occupationExclude": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
+      "text": "Ama otlar boyuna geliyordu. {{child.name}} parmak ucunda bile öbür yanı göremiyordu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "forest",
+        "garden",
+        "mountain",
+        "meadow",
+        "nature",
+        "river",
+        "hamlet"
+      ],
+      "lengthClass": "paired",
+      "move": "a5_wi_obp_01"
+    },
+    {
+      "id": "a5_wi_obp_02",
+      "occupationExclude": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
+      "text": "Ama rüzgâr her şeyi yerinden oynatıyordu. Bir baktığını ikinci kez bulamadı.",
+      "requiredSlots": [],
+      "settingTags": [
+        "forest",
+        "garden",
+        "mountain",
+        "meadow",
+        "nature",
+        "river",
+        "bridge",
+        "hamlet"
+      ],
+      "lengthClass": "paired",
+      "move": "a5_wi_obp_02"
+    },
+    {
+      "id": "a5_wi_obp_03",
+      "occupationExclude": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
+      "text": "Ama burada yüz tane ses vardı. {{child.name}} hangisini dinleyeceğini şaşırdı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "forest",
+        "garden",
+        "mountain",
+        "meadow",
+        "nature",
+        "river",
+        "bridge",
+        "hamlet"
+      ],
+      "lengthClass": "paired",
+      "move": "a5_wi_obp_03"
+    },
+    {
+      "id": "a5_ct_obp_01",
+      "text": "Ama şehirde herkesin acelesi vardı. {{child.name}} sormak istedi, kimse durmadı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "city"
+      ],
+      "lengthClass": "paired",
+      "move": "a5_ct_obp_01"
+    },
+    {
+      "id": "a5_ct_obp_02",
+      "text": "Ama bütün sokaklar aynı renkti. {{child.name}} hangisinden geldiklerini bile unutmuştu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "city"
+      ],
+      "lengthClass": "paired",
+      "move": "a5_ct_obp_02"
+    },
+    {
+      "id": "a5_ct_obp_03",
+      "text": "Ama satıcılar, çanlar, ayak sesleri birbirine karıştı. {{child.name}} kendi aklını duyamıyordu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "city"
+      ],
+      "lengthClass": "paired",
+      "move": "a5_ct_obp_03"
+    },
+    {
+      "id": "a5_cn_obp_01",
+      "text": "Ama burada evet demek için baş iki yana sallanıyordu. {{child.name}} iyice şaşırdı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "country"
+      ],
+      "lengthClass": "paired",
+      "move": "a5_cn_obp_01"
+    },
+    {
+      "id": "a5_cn_obp_02",
+      "text": "Ama {{child.name}} soracağı şeyin adını bu ülkenin dilinde bilmiyordu. Elleriyle gösterdi, yetmedi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "country"
+      ],
+      "lengthClass": "paired",
+      "move": "a5_cn_obp_02"
+    },
+    {
+      "id": "a5_cn_obp_03",
+      "text": "Ama yolun adı uzun ve zordu. {{child.name}} okudu, bitirince başını unuttu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "country"
+      ],
+      "lengthClass": "paired",
+      "move": "a5_cn_obp_03"
+    },
+    {
+      "id": "a5_hs_obp_01",
+      "text": "Ama bu çok eskiden olmuştu. Soracak kimse de kalmamıştı, yalnız taşlar vardı.",
+      "requiredSlots": [],
+      "settingTags": [
+        "history"
+      ],
+      "lengthClass": "paired",
+      "move": "a5_hs_obp_01"
+    },
+    {
+      "id": "a5_hs_obp_02",
+      "text": "Ama parçalardan biri eksikti, belki yüz yıldır. {{child.name}} boşluğa parmağını koydu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "history"
+      ],
+      "lengthClass": "paired",
+      "move": "a5_hs_obp_02"
+    },
+    {
+      "id": "a5_hs_obp_03",
+      "text": "Ama yankı her sözü ikiye katlıyordu. {{child.name}} hangisinin gerçek olduğunu şaşırdı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "history"
+      ],
+      "lengthClass": "paired",
+      "move": "a5_hs_obp_03"
+    },
+    {
+      "id": "a5_re_obp_01",
+      "text": "Ama akıntı her seferinde onu biraz yana götürüyordu. {{child.name}} yerinde duramıyordu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "underwater"
+      ],
+      "lengthClass": "paired",
+      "move": "a5_re_obp_01"
+    },
+    {
+      "id": "a5_re_obp_02",
+      "text": "Ama bütün mercanlar birbirine benziyordu. {{child.name}} aynı yerden üç kez geçti.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "underwater"
+      ],
+      "lengthClass": "paired",
+      "move": "a5_re_obp_02"
     }
   ]
 }

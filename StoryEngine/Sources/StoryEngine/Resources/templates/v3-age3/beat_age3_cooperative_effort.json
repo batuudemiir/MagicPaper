@@ -4,12 +4,17 @@
   "locale": "tr",
   "ageBand": "3-4",
   "lengthClasses": {
-    "paired": "5-12 words — sayfa 4 first_attempt ile paylaşılır"
+    "paired": "5-12 words — sayfa 4 first_attempt ile paylaşılır",
+    "solo": "10-24 words — Meslekler masallarında sayfa 4 yalnız"
   },
   "editorialNote": "H1 (17 Kasım 2026): sakin macera. Taslak, Batuhan okuyacak.",
   "variants": [
     {
       "id": "ce3h_01",
+      "natureRequire": [
+        "animal",
+        "fantastic"
+      ],
       "visual": [{"subject": "companion", "presence": "present", "states": ["together"]}],
       "visualReview": "auto",
       "text": "{{companion.name}} bir yandan, {{child.name}} öbür yandan uğraştı.",
@@ -29,6 +34,10 @@
     },
     {
       "id": "ce3h_03",
+      "natureRequire": [
+        "animal",
+        "fantastic"
+      ],
       "visual": [{"subject": "companion", "presence": "present", "states": ["together"]}],
       "visualReview": "auto",
       "text": "{{child.name}} yolu gösterdi, {{companion.name}} yardım etti.",
@@ -48,6 +57,10 @@
     },
     {
       "id": "ce3a_01",
+      "natureRequire": [
+        "animal",
+        "fantastic"
+      ],
       "visual": [{"subject": "companion", "presence": "present", "states": ["together"]}],
       "visualReview": "auto",
       "text": "Sonra {{companion.name}} ile birlikte uğraştılar.",
@@ -62,6 +75,10 @@
     },
     {
       "id": "ce3a_02",
+      "natureRequire": [
+        "animal",
+        "fantastic"
+      ],
       "visual": [{"subject": "companion", "presence": "present", "states": ["together"]}],
       "visualReview": "auto",
       "text": "{{companion.name}} gösterdi, {{child.name}} yaptı. Birlikte daha kolaydı.",
@@ -77,6 +94,10 @@
     },
     {
       "id": "ce3a_03",
+      "natureRequire": [
+        "animal",
+        "fantastic"
+      ],
       "visual": [{"subject": "companion", "presence": "present", "states": ["together"]}],
       "visualReview": "auto",
       "text": "{{child.name}} bir yandan tuttu, {{companion.name}} öbür yandan.",
@@ -89,6 +110,359 @@
       "castRoles": [
         "needsCare"
       ]
+    },
+    {
+      "id": "a3_ce_d01",
+      "text": "\"Bir, iki, üç!\" dedi {{child.name}}. İkisi birden başladı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_ce_d01"
+    },
+    {
+      "id": "a3_ce_d02",
+      "text": "\"Sen oradan, ben buradan,\" dedi {{child.name}}.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_ce_d02"
+    },
+    {
+      "id": "a3_ce_d03",
+      "natureRequire": [
+        "animal",
+        "fantastic"
+      ],
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": [
+            "together"
+          ]
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} tuttu, {{companion.name}} itti. Sonra yer değiştirdiler.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_ce_d03"
+    },
+    {
+      "id": "a3_ce_d04",
+      "natureRequire": [
+        "animal",
+        "fantastic"
+      ],
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": [
+            "together"
+          ]
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{companion.name}} eğildi, {{child.name}} yukarı uzandı. Birlikte yetiştiler.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_ce_d04"
+    },
+    {
+      "id": "a3_ce_d05",
+      "natureRequire": [
+        "animal",
+        "fantastic"
+      ],
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": [
+            "together"
+          ]
+        }
+      ],
+      "visualReview": "auto",
+      "text": "Omuz omuza verdiler. \"Şimdi!\" dedi {{companion.name}}.",
+      "requiredSlots": [
+        "companion.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_ce_d05"
+    },
+    {
+      "id": "a3_jw_d01",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": [
+            "together"
+          ]
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{companion.name}} \"Bu kimin?\" diye sordu. Sonra {{child.name}} sordu. Biri sağdakilere, biri soldakilere. Sonunda biri el salladı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "natureRequire": [
+        "person"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_jw_d01"
+    },
+    {
+      "id": "a3_jw_d02",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": [
+            "together"
+          ]
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{companion.name}} kapıları biliyordu, {{child.name}} çalıyordu. Tak tak! Bir kapı, iki kapı. Üçüncü kapı açıldı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "natureRequire": [
+        "person"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_jw_d02"
+    },
+    {
+      "id": "a3_jw_d03",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": [
+            "together"
+          ]
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{companion.name}} taşıdı, {{child.name}} önden yürüdü. \"Yol boş!\" diye seslendi {{child.name}}. Böyle böyle ilerlediler.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "natureRequire": [
+        "person"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_jw_d03"
+    },
+    {
+      "id": "a3_jw_d04",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": [
+            "together"
+          ]
+        }
+      ],
+      "visualReview": "auto",
+      "text": "\"Sen tut, ben sorayım,\" dedi {{companion.name}}. Sonra değiştiler. {{child.name}}'in sesi daha gür çıktı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "natureRequire": [
+        "person"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_jw_d04"
+    },
+    {
+      "id": "a3_jw_d05",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": [
+            "together"
+          ]
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} bir resim çizdi, {{companion.name}} altına yazdı. Resmi herkes gördü. \"Ben biliyorum!\" dedi biri.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "natureRequire": [
+        "person"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_jw_d05"
+    },
+    {
+      "id": "a3_jw_d06",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": [
+            "together"
+          ]
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{companion.name}} isimleri saydı. {{child.name}} her isimde bir parmak açtı. Yedi parmak açılınca buldular.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "natureRequire": [
+        "person"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_jw_d06"
+    },
+    {
+      "id": "a3_kw_d01",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{companion.name}} bir ucunu tuttu, {{child.name}} öbür ucunu. \"Hazır mısın?\" \"Hazırım!\" İkisi birden kaldırdı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "natureRequire": [
+        "person"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_kw_d01"
+    },
+    {
+      "id": "a3_kw_d02",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} sordu, {{companion.name}} yazdı. Bir kapı, bir kapı daha. Liste gittikçe uzadı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "natureRequire": [
+        "person"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_kw_d02"
+    },
+    {
+      "id": "a3_kw_d03",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{companion.name}} yukarıya baktı, {{child.name}} aşağıya. \"Burada yok.\" \"Burada da yok.\" Bir adım daha attılar.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "natureRequire": [
+        "person"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_kw_d03"
+    },
+    {
+      "id": "a3_kw_d04",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} taşıdı, {{companion.name}} dizdi. Sonra yer değiştirdiler. {{child.name}} dizdi, {{companion.name}} taşıdı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "natureRequire": [
+        "person"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_kw_d04"
+    },
+    {
+      "id": "a3_kw_d05",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "\"Sen say, ben bakayım,\" dedi {{companion.name}}. {{child.name}} saydı. Bir, iki, üç, dört! Dörtte durdular.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "natureRequire": [
+        "person"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_kw_d05"
+    },
+    {
+      "id": "a3_kw_d06",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{companion.name}} geçenlere sordu. {{child.name}} onun gibi sordu, ama daha yüksek sesle. Herkes durup baktı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "natureRequire": [
+        "person"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_kw_d06"
     }
   ]
 }

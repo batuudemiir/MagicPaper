@@ -223,6 +223,65 @@
       "lengthClass": "solo",
       "move": "h5_age9_fb_certain",
       "register": "certain"
+    },
+    {
+      "id": "a9_fb_d01",
+      "text": "\"Buraya sabah erkenden biri gelmiş,\" dedi {{child.name}}. \"Uzun boylu, sol eliyle yazan biri.\" Bunu nereden çıkardığını soran olmadı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "register": "certain",
+      "lengthClass": "paired",
+      "move": "a9_fb_d01"
+    },
+    {
+      "id": "a9_fb_d02",
+      "text": "{{child.name}} ellerini beline koydu. \"Bu bir oyunun parçası,\" dedi. \"Birisi bunu buraya bizim için koymuş.\" Teşekkür etmek için etrafa el bile salladı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "register": "certain",
+      "lengthClass": "paired",
+      "move": "a9_fb_d02"
+    },
+    {
+      "id": "a9_fb_d03",
+      "text": "{{child.name}} aklına geleni söylemeden önce iki kez yuttu. \"Şey olabilir mi,\" dedi sonunda, \"biri bunu burada unutmuş olabilir mi?\"",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "register": "tentative",
+      "lengthClass": "paired",
+      "move": "a9_fb_d03"
+    },
+    {
+      "id": "a9_fb_d04",
+      "text": "{{child.name}}'in iki tahmini vardı ve ikisi de olabilirdi. Birini sağ cebine, birini sol cebine koymuş gibi yaptı. Şimdilik ikisi de dursundu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "register": "tentative",
+      "lengthClass": "paired",
+      "move": "a9_fb_d04"
+    },
+    {
+      "id": "a9_fbs_d01",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} yere oturup olanları sondan başa doğru düşündü. Sonunda takılmışlardı. Ondan önce iyi gitmişti. Ondan önce de bir yerde durmuşlardı, orada {{companion.name}} bir şey demişti. \"Belki orası,\" dedi {{child.name}}. Emin değildi. Yine de ayağa kalktı ve üstünü silkeledi.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "register": "tentative",
+      "lengthClass": "solo",
+      "move": "a9_fbs_d01"
     }
   ]
 }

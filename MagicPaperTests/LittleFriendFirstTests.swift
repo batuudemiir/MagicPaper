@@ -100,17 +100,29 @@ final class LittleFriendFirstTests: XCTestCase {
     /// Tek konu seçim değildir; iki ve fazlası sorulur ve hepsi arkadaşla yazılabilir.
     func testASingleTopicIsNotAsked() async {
         let source = await source()
-        XCTAssertEqual(source.worldTopicChoices(mode: .learning, companionID: tarcin, age: 3), [])
-        XCTAssertEqual(source.worldTopicChoices(mode: .learning, companionID: tarcin, age: 8), [])
-        XCTAssertEqual(source.worldTopicChoices(mode: .learning, companionID: kestane, age: 8).count, 2)
+        for mode in [StoryMode.learning, .adventure] {
+            for age in [3, 8, 10] {
+                for friend in [kestane, bogurtlen, tarcin, yildiz, simit] {
+                    let writable = source.topicChoices(forAge: age, mode: mode).filter {
+                        source.legacyWritableCompanionIDs(mode: mode, age: age, topicID: $0.id).contains(friend)
+                    }
+                    XCTAssertEqual(source.worldTopicChoices(mode: mode, companionID: friend, age: age),
+                                   writable.count > 1 ? writable : [], "\(friend) \(mode) \(age)")
+                }
+            }
+        }
+    }
+
+    /// 25 Aralık 2026: beşli Şehir, Ülke ve Tarih'e konuk gider; Bilim 3-4 yaşta açıktır.
+    /// Bu yüzden bu yaşlarda arkadaş seçildikten sonra da konu sorulur.
+    func testVisitingFriendsAreOfferedTheNewTopics() async {
+        let source = await source()
+        XCTAssertEqual(source.worldTopicChoices(mode: .learning, companionID: tarcin, age: 3).map(\.id),
+                       ["topic_learning_animals", "topic_learning_science", "topic_learning_history"])
         for age in [3, 8, 10] {
             for friend in [kestane, bogurtlen, tarcin, yildiz, simit] {
-                let topics = source.worldTopicChoices(mode: .adventure, companionID: friend, age: age)
-                XCTAssertEqual(topics.count, 2, "\(friend) \(age)")
-                for topic in topics {
-                    XCTAssertTrue(source.legacyWritableCompanionIDs(mode: .adventure, age: age, topicID: topic.id)
-                        .contains(friend), topic.id)
-                }
+                let ids = Set(source.worldTopicChoices(mode: .adventure, companionID: friend, age: age).map(\.id))
+                XCTAssertTrue(ids.isSuperset(of: ["topic_adventure_city", "topic_adventure_country"]), "\(friend) \(age)")
             }
         }
     }

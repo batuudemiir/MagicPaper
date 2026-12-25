@@ -401,6 +401,94 @@
       "natureRequire": [
         "person"
       ]
+    },
+    {
+      "id": "a5_ah_d01",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} {{companion.name}}'in yanına oturdu. \"Ben yapamadım,\" dedi. \"Birlikte bakar mıyız?\" {{companion.name}} çoktan kalkmıştı bile. \"Ben de sormanı bekliyordum,\" dedi.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "natureRequire": [
+        "animal",
+        "fantastic"
+      ],
+      "lengthClass": "solo",
+      "move": "a5_ah_d01"
+    },
+    {
+      "id": "a5_ah_d02",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} ne denediğini baştan anlattı. Anlatırken elleriyle gösterdi. {{companion.name}} sonuna kadar dinledi. \"Peki şurası?\" dedi. {{child.name}} oraya hiç bakmamıştı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "natureRequire": [
+        "animal",
+        "fantastic"
+      ],
+      "lengthClass": "solo",
+      "move": "a5_ah_d02"
+    },
+    {
+      "id": "a5_ah_d03",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "\"Sana bir şey soracağım ama gülme,\" dedi {{child.name}}. {{companion.name}} gülmedi. {{child.name}} sordu. {{companion.name}} biraz düşündü ve bildiği kadarını söyledi.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "natureRequire": [
+        "animal",
+        "fantastic"
+      ],
+      "lengthClass": "solo",
+      "move": "a5_ah_d03"
+    },
+    {
+      "id": "a5_ah_d04",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} soruyu önce içinden söyledi, sonra fısıldadı, sonra sesli söyledi: \"Yardım eder misin?\" {{companion.name}} üçüncüsünü duydu ve yanına geldi.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "natureRequire": [
+        "animal",
+        "fantastic"
+      ],
+      "lengthClass": "solo",
+      "move": "a5_ah_d04"
     }
   ]
 }

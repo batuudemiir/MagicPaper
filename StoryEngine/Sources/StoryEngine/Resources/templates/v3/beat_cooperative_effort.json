@@ -191,6 +191,166 @@
       ],
       "move": "tp_s56_ce_tp_01",
       "lengthClass": "paired"
+    },
+    {
+      "id": "a5_ce_d01",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": [
+            "together"
+          ]
+        }
+      ],
+      "visualReview": "auto",
+      "text": "\"Hop deyince,\" dedi {{child.name}}. {{companion.name}} \"hop\" dedi, ikisi aynı anda zıpladı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a5_ce_d01"
+    },
+    {
+      "id": "a5_ce_d02",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": [
+            "together"
+          ]
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} ile {{companion.name}} aynı çizgiye bastı ve aynı ayakla başladı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a5_ce_d02"
+    },
+    {
+      "id": "a5_ce_d03",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": [
+            "together"
+          ]
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{companion.name}} yavaşladı, {{child.name}} yavaşladı. {{companion.name}} koştu, {{child.name}} koştu. Sonunda düzen tuttu.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a5_ce_d03"
+    },
+    {
+      "id": "a5_ce_d04",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": [
+            "together"
+          ]
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} bir tekerleme söyledi, {{companion.name}} her sözcükte bir kez sekti.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a5_ce_d04"
+    },
+    {
+      "id": "a5_ce_d05",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": [
+            "together"
+          ]
+        }
+      ],
+      "visualReview": "auto",
+      "text": "Önce {{companion.name}} yaptı, sonra {{child.name}} yaptı. Üçüncüsünü ikisi birlikte yaptı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a5_ce_d05"
+    },
+    {
+      "id": "a5_ce_d06",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": [
+            "together"
+          ]
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} el çırptı, {{companion.name}} o sese uydu. Dördüncüde hiç şaşmadılar.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a5_ce_d06"
+    },
+    {
+      "id": "a5_ce_d07",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": [
+            "together"
+          ]
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} sağa eğildi, {{companion.name}} o yana eğildi. Karşılıklı ayna gibiydiler.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a5_ce_d07"
+    },
+    {
+      "id": "a5_ce_d08",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": [
+            "together"
+          ]
+        }
+      ],
+      "visualReview": "auto",
+      "text": "\"Sen say, ben zıplayayım,\" dedi {{companion.name}}. {{child.name}} ona kadar saydı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a5_ce_d08"
     }
   ]
 }

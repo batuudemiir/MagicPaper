@@ -52,6 +52,150 @@
       ],
       "move": "tp_a9_td_tp_01",
       "lengthClass": "solo"
+    },
+    {
+      "id": "a9_td_d01",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} suyu getirdi, {{companion.name}} içmedi. {{child.name}} tası biraz sola koydu, yine içmedi. Biraz daha yakına koydu. {{companion.name}} başını uzattı ve içti. {{child.name}} tasın durduğu yeri bir düğmeyle işaretledi, yarın aynı yere koyabilmek için.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_td_d01"
+    },
+    {
+      "id": "a9_td_d02",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} örtünün bir ucunu düzeltti, öbür ucu açıldı. Onu düzeltti, bu kez beriki kaydı. Sonunda dört köşesine dört küçük ağırlık koydu. Örtü yerinde durdu. {{companion.name}} altından yalnızca burnunu çıkarmıştı, o da yerinde duruyordu.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_td_d02"
+    },
+    {
+      "id": "a9_td_d03",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "Pazartesi çorba götürdü {{child.name}}, salı çorba, çarşamba yine çorba. Perşembe günü {{companion.name}} kaşığa bakıp iç çekti. {{child.name}} cuma sabahı erkenden kalktı ve başka bir şey denedi. {{companion.name}} kokuyu alınca doğruldu, çorba dışında bir şeydi.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_td_d03"
+    },
+    {
+      "id": "a9_td_d04",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} konuşmadan oturmayı denedi, zordu. Mırıldanmayı denedi, {{companion.name}} kulak kabarttı. O zaman mırıldanmaya devam etti. Aynı ezgiyi o kadar çok söyledi ki akşam yemekte de mırıldandı ve evdekiler ona hangi şarkı olduğunu sordu.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_td_d04"
+    },
+    {
+      "id": "a9_td_d05",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} ellerini yıkadı, kuruladı, bir de ısıttı. Sonra {{companion.name}}'in yanına çömeldi ve dolaşmış yerleri tek tek açtı. Sert çekmedi. Açılmayan bir düğüm kaldı, onu ertesi güne bıraktı. Ertesi gün düğüm iki dakikada açıldı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_td_d05"
+    },
+    {
+      "id": "a9_td_d06",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} günde üç kez uğradı: sabah okula giderken, öğleden sonra, bir de akşam yemeğinden önce. Sabah gelişleri kısaydı, bazen yalnızca bir el sallama. Dördüncü gün geç kaldı. Geldiğinde {{companion.name}} yola doğru dönmüş, bekliyordu.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_td_d06"
+    },
+    {
+      "id": "a9_td_d07",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{companion.name}} uyurken {{child.name}} çevreyi topladı. Ayak altındakileri kaldırdı, ışığın geldiği yana çantasını dikti. Bir şey düştü ve ses çıkardı. {{child.name}} olduğu yerde donup kaldı. {{companion.name}} uyanmadı. {{child.name}} kalan işleri çoraplarıyla yaptı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_td_d07"
+    },
+    {
+      "id": "a9_td_d08",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "İlk günler {{child.name}} her şeyi {{companion.name}}'in yerine yaptı. Sonra bir sabah {{companion.name}} \"Ben yaparım,\" dedi ve yarısını kendisi yaptı. {{child.name}} ellerini arkasında tutup izledi. Yardım etmemek o sabahın en zor işiydi. Kalan yarıyı ikisi birlikte bitirdi.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_td_d08"
     }
   ]
 }

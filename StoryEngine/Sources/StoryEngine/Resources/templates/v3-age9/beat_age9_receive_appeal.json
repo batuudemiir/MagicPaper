@@ -62,6 +62,7 @@
     },
     {
       "id": "a9_ra_05",
+      "localCompanionOnly": true,
       "visual": [{"subject": "companion", "presence": "present", "states": []}],
       "visualReview": "auto",
       "text": "\"Dün buradaydı, bugün yok,\" dedi {{companion.name}}. \"Nereye gitmiş olabilir, hiç bilmiyorum. Birlikte bakarsak belki buluruz.\"",
@@ -183,6 +184,191 @@
       ],
       "move": "tp_s910_ra_tp_01",
       "lengthClass": "solo"
+    },
+    {
+      "id": "a9_ra_d01",
+      "localCompanionOnly": true,
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "\"Sana göstermem gereken bir şey var,\" dedi {{companion.name}}, \"daha doğrusu, olmayan bir şey. Dün tam şuradaydı. Bakmama yardım eder misin?\"",
+      "requiredSlots": [
+        "companion.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a9_ra_d01"
+    },
+    {
+      "id": "a9_ra_d02",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{companion.name}} aynı yere üçüncü kez baktı. \"Çok baktım, artık göremiyorum,\" dedi. \"Senin gözlerin daha yeni. Bir de sen bakar mısın?\"",
+      "requiredSlots": [
+        "companion.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a9_ra_d02"
+    },
+    {
+      "id": "a9_ras_d01",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{companion.name}} yere iki çizgi çekti, birinin arkasına geçti ve bekledi. Öbür çizginin arkası boştu. {{child.name}} bir çizgiye baktı, bir {{companion.name}}'e. \"Orası bana mı?\" diye sordu. \"Kimse gelmezse yine bana,\" dedi {{companion.name}}. \"Ama iki çizgide birden duramıyorum.\"",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_ras_d01"
+    },
+    {
+      "id": "a9_ras_d02",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "\"Dün bu oyunu kendime karşı oynadım,\" dedi {{companion.name}}. \"Hep berabere bitti.\" {{child.name}} güldü. {{companion.name}} biraz ciddileşti. \"Karşıda biri olunca nasıl oluyor, onu merak ediyorum. Gelir misin?\" {{child.name}} çantasını çoktan yere bırakmıştı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_ras_d02"
+    },
+    {
+      "id": "a9_ras_d03",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{companion.name}} sırayla iki sesle konuşuyordu. Birinde \"Hazır mısın?\" diyor, öbüründe \"Hazırım!\" diye cevap veriyordu. {{child.name}} bir süre dinledi. Üçüncü \"Hazır mısın?\"da kendini tutamadı ve cevabı o verdi. {{companion.name}} durdu, dönüp baktı. \"Gerçekten mi?\" dedi.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_ras_d03"
+    },
+    {
+      "id": "a9_ras_d04",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "\"Şuna bir bak,\" dedi {{companion.name}} ve hareketi yaptı. Yarısında durdu. \"Buradan sonrası için biri lazım.\" {{child.name}} o yarım kalan yere geçti ve kolunu uzattı. \"Böyle mi?\" {{companion.name}}'in sesi inceldi: \"Tam böyle! Kalabilir misin? Birkaç kez daha?\"",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_ras_d04"
+    },
+    {
+      "id": "a9_ras_d05",
+      "visual": [
+        {
+          "subject": "discovery",
+          "presence": "present",
+          "states": []
+        },
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{companion.name}} {{discovery.name}}'in yanında oturuyordu. \"Bunu buldum, oyununu da buldum,\" dedi, \"ama kurallarda hep 'siz' diyor. Ben bir kişiyim.\" {{child.name}} kuralları dinledi. Üç taneydiler ve üçü de kolaydı. \"Siz olalım o zaman,\" dedi {{child.name}}.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name",
+        "discovery.name"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_ras_d05"
+    },
+    {
+      "id": "a9_ras_d06",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{companion.name}} her zıplayıştan sonra dönüp {{child.name}}'e bakıyordu. Beşincide {{child.name}} dayanamadı. \"Bana mı bakıyorsun?\" dedi. \"Saymanı bekliyorum,\" dedi {{companion.name}}. \"Ben hem zıplayıp hem sayamıyorum.\" {{child.name}} \"Altı,\" dedi ve sonra \"Benim sıram ne zaman?\" diye sordu.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_ras_d06"
+    },
+    {
+      "id": "a9_ras_d07",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "\"Yardıma ihtiyacım var,\" dedi {{companion.name}}. {{child.name}} doğruldu. \"Neyin var?\" \"Bir şeyim yok,\" dedi {{companion.name}}. \"Oynayacak kimsem yok.\" {{child.name}} biraz düşündü. Bu da gerçek bir ihtiyaçtı. Ayakkabılarını sıktı ve nereden başlayacaklarını sordu.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_ras_d07"
+    },
+    {
+      "id": "a9_ras_d08",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{companion.name}} oyunu anlatırken iki kez karıştırdı, bir kez de baştan aldı. {{child.name}} yine de anlamadı. \"Göstersen olmaz mı?\" dedi. \"Tek başıma gösteremiyorum ki,\" dedi {{companion.name}}. \"Sorun da o zaten.\" {{child.name}} kalktı ve karşısına geçti.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_ras_d08"
     }
   ]
 }

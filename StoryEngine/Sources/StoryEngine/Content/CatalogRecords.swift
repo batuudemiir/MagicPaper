@@ -121,6 +121,13 @@ public struct CatalogCompanion: Codable, Sendable, Hashable, Identifiable {
     /// the author generalised from the subset that happened to be right.
     /// Where this belongs. Empty means anywhere.
     public let habitat: Set<Habitat>
+    /// Yaşamadığı ama konuk gidebildiği yerler (25 Aralık 2026). Boşsa konuk
+    /// gitmez.
+    ///
+    /// `habitat`ı genişletmek yerine ayrı alan: çocuk arkadaşı ve dünyayı
+    /// kendisi seçmediyse ayı hâlâ şehirde bağlanmaz, seçtiyse de orada
+    /// yaşıyormuş gibi konuşmaz (`CatalogVariant.localCompanionOnly`).
+    public let visits: Set<Habitat>
     /// What this companion is, as the content declared it. `nil` means the
     /// record did not say.
     ///
@@ -177,7 +184,7 @@ public struct CatalogCompanion: Codable, Sendable, Hashable, Identifiable {
         case id, name, type, personality, description, visualDescription
         case compatibleSettings, compatibleThemes, tags
         case traits, castRoles
-    , habitat, nature, occupation, factID, isProperNoun, hasPossessiveEnding, blocksSoftening, interests, topics}
+    , habitat, visits, nature, occupation, factID, isProperNoun, hasPossessiveEnding, blocksSoftening, interests, topics}
 
     public init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
@@ -193,6 +200,7 @@ public struct CatalogCompanion: Codable, Sendable, Hashable, Identifiable {
         traits = try container.decodeIfPresent(Set<CompanionTrait>.self, forKey: .traits) ?? []
         castRoles = try container.decodeIfPresent(Set<CompanionRole>.self, forKey: .castRoles) ?? []
         habitat = try container.decodeIfPresent(Set<Habitat>.self, forKey: .habitat) ?? []
+        visits = try container.decodeIfPresent(Set<Habitat>.self, forKey: .visits) ?? []
         declaredNature = try container.decodeIfPresent(CompanionNature.self, forKey: .nature)
         occupation = try container.decodeIfPresent(Occupation.self, forKey: .occupation)
         factID = try container.decodeIfPresent(ContentID.self, forKey: .factID)
@@ -218,6 +226,7 @@ public struct CatalogCompanion: Codable, Sendable, Hashable, Identifiable {
         if !traits.isEmpty { try container.encode(traits, forKey: .traits) }
         if !castRoles.isEmpty { try container.encode(castRoles, forKey: .castRoles) }
         if !habitat.isEmpty { try container.encode(habitat, forKey: .habitat) }
+        if !visits.isEmpty { try container.encode(visits, forKey: .visits) }
         try container.encodeIfPresent(declaredNature, forKey: .nature)
         try container.encodeIfPresent(occupation, forKey: .occupation)
         try container.encodeIfPresent(factID, forKey: .factID)
@@ -227,6 +236,12 @@ public struct CatalogCompanion: Codable, Sendable, Hashable, Identifiable {
         if !interests.isEmpty { try container.encode(interests, forKey: .interests) }
         if !topics.isEmpty { try container.encode(topics, forKey: .topics) }
         try weights.encode(to: encoder)
+    }
+
+    /// Bu mekânda yaşamıyor ama konuk gelebiliyor mu?
+    public func isVisiting(_ setting: CatalogSetting) -> Bool {
+        !TraitMatch.sharesHabitat(habitat, setting: setting.habitat)
+            && !visits.isDisjoint(with: setting.habitat)
     }
 }
 
