@@ -480,7 +480,12 @@
     },
     {
       "id": "a5_wi_fas_01",
-      "occupationExclude": ["baker", "postman", "teacher", "coach"],
+      "occupationExclude": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
       "text": "{{child.name}} önce bir dalla denedi. Dal çıt diye kırıldı. Daha kalın bir dal buldu, o da çok ağırdı. Ortancasını aramak gerekiyordu.",
       "requiredSlots": [
         "child.name"
@@ -493,14 +498,19 @@
         "nature",
         "river",
         "bridge",
-        "civilization"
+        "hamlet"
       ],
       "lengthClass": "solo",
       "move": "a5_wi_fas_01"
     },
     {
       "id": "a5_wi_fas_02",
-      "occupationExclude": ["baker", "postman", "teacher", "coach"],
+      "occupationExclude": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
       "text": "{{child.name}} yere yatıp denedi, karnı ıslandı. Çömelip denedi, dizleri yoruldu. Ayakta denedi, hiçbir şey göremedi. En iyisi yine yere yatmaktı.",
       "requiredSlots": [
         "child.name"
@@ -513,14 +523,19 @@
         "nature",
         "river",
         "bridge",
-        "civilization"
+        "hamlet"
       ],
       "lengthClass": "solo",
       "move": "a5_wi_fas_02"
     },
     {
       "id": "a5_wi_fas_03",
-      "occupationExclude": ["baker", "postman", "teacher", "coach"],
+      "occupationExclude": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
       "text": "İlk denemede bir kuş uçup gitti, {{child.name}} onunla birlikte irkildi. Eli kaydı ve yaptığı dağıldı. \"Bir daha,\" dedi, \"ama daha sessiz.\"",
       "requiredSlots": [
         "child.name"
@@ -533,14 +548,19 @@
         "nature",
         "river",
         "bridge",
-        "civilization"
+        "hamlet"
       ],
       "lengthClass": "solo",
       "move": "a5_wi_fas_03"
     },
     {
       "id": "a5_wi_fap_01",
-      "occupationExclude": ["baker", "postman", "teacher", "coach"],
+      "occupationExclude": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
       "text": "{{child.name}} toprağı eliyle düzeltip denedi. Toprak yavaş yavaş yine kaydı.",
       "requiredSlots": [
         "child.name"
@@ -553,14 +573,19 @@
         "nature",
         "river",
         "bridge",
-        "civilization"
+        "hamlet"
       ],
       "lengthClass": "paired",
       "move": "a5_wi_fap_01"
     },
     {
       "id": "a5_wi_fap_02",
-      "occupationExclude": ["baker", "postman", "teacher", "coach"],
+      "occupationExclude": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
       "text": "{{child.name}} otları iki yana ayırdı. Elini çekince otlar yine kapandı.",
       "requiredSlots": [
         "child.name"
@@ -573,14 +598,19 @@
         "nature",
         "river",
         "bridge",
-        "civilization"
+        "hamlet"
       ],
       "lengthClass": "paired",
       "move": "a5_wi_fap_02"
     },
     {
       "id": "a5_wi_fap_03",
-      "occupationExclude": ["baker", "postman", "teacher", "coach"],
+      "occupationExclude": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
       "text": "\"Buradan olur,\" dedi {{child.name}}. Olmadı. Üstelik çizmesi de çamurda kaldı.",
       "requiredSlots": [
         "child.name"
@@ -593,7 +623,7 @@
         "nature",
         "river",
         "bridge",
-        "civilization"
+        "hamlet"
       ],
       "lengthClass": "paired",
       "move": "a5_wi_fap_03"

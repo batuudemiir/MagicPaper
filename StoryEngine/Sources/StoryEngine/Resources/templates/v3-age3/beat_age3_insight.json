@@ -118,7 +118,7 @@
     },
     {
       "id": "a3_in_d07",
-      "text": "{{child.name}} bir kez zıpladı. Zıplayınca başlıyordu!",
+      "text": "{{child.name}} bir kez zıpladı. \"Buldum!\" dedi.",
       "requiredSlots": [
         "child.name"
       ],

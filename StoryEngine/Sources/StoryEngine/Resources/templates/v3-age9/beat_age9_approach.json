@@ -146,7 +146,7 @@
         }
       ],
       "visualReview": "auto",
-      "text": "{{child.name}} yürürken ayakkabısının gıcırdadığını duydu. Durunca gıcırtı da durdu. Ayakkabılarını çıkardı, eline aldı ve çoraplarıyla ilerledi. Bu kez hiç ses çıkmadı. {{discovery.name}} önünde duruyordu, çorabının ucunda da küçük bir delik vardı.",
+      "text": "{{child.name}} yürürken ayakkabısının gıcırdadığını duydu. Durunca gıcırtı da durdu. Parmak ucuna kalktı, topuğunda bir leylek gibi durdu ve öyle ilerledi. Bu kez hiç ses çıkmadı. {{discovery.name}} artık tam önünde duruyordu, bacakları ise hafifçe sızlıyordu.",
       "requiredSlots": [
         "child.name",
         "discovery.name"

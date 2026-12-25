@@ -100,9 +100,10 @@
     },
     {
       "id": "a3_td_d02",
-      "text": "{{child.name}} cebindeki mendili çıkardı. Dörde katladı. Başının altına yumuşacık bir yastık yaptı.",
+      "text": "{{child.name}} cebindeki mendili çıkardı. Dörde katladı. {{companion.name}}'in başının altına yumuşacık bir yastık yaptı.",
       "requiredSlots": [
-        "child.name"
+        "child.name",
+        "companion.name"
       ],
       "lengthClass": "solo",
       "move": "a3_td_d02"

@@ -16,7 +16,7 @@ final class TopicDepthTests: XCTestCase {
     /// "yaş konu" → 10-20. masallarda tanıdık satır oranı en çok.
     private static let ceilings: [String: Double] = [
         "3-4 topic_learning_jobs": 0.59, "5-6 topic_learning_jobs": 0.47, "7-8 topic_learning_jobs": 0.52, "9-10 topic_learning_jobs": 0.55,
-        "3-4 topic_learning_sports": 0.29, "5-6 topic_learning_sports": 0.32, "7-8 topic_learning_sports": 0.34, "9-10 topic_learning_sports": 0.43,
+        "3-4 topic_learning_sports": 0.42, "5-6 topic_learning_sports": 0.41, "7-8 topic_learning_sports": 0.42, "9-10 topic_learning_sports": 0.48,
         "3-4 topic_learning_animals": 0.14, "5-6 topic_learning_animals": 0.14, "7-8 topic_learning_animals": 0.25, "9-10 topic_learning_animals": 0.21,
         "3-4 topic_learning_science": 0.30, "5-6 topic_learning_science": 0.17, "7-8 topic_learning_science": 0.22, "9-10 topic_learning_science": 0.27,
         "3-4 topic_learning_history": 0.46, "5-6 topic_learning_history": 0.37, "7-8 topic_learning_history": 0.42, "9-10 topic_learning_history": 0.39,
@@ -68,8 +68,7 @@ final class TopicDepthTests: XCTestCase {
     /// Dünyası olan bir konuda ilk okunan masalın en az beş sayfası o
     /// dünyayı anlatıyor. Vahşi doğa 4,5: mağara ve karlı vadi bu satırların
     /// (ot, karınca, toprak) dışında kalıyor, kendi satırları henüz yok.
-    /// 3-4 Sporlar da 4,5: o yaşta masal altı sayfa, antrenörün pazarda geçen
-    /// masalı oyun satırı almıyor.
+    /// 3-4 Sporlar da 4,5: o yaşta masal altı sayfa.
     func testAFinishedWorldFillsFivePages() throws {
         let worlds: Set<ContentID> = [
             "topic_adventure_sky", "topic_adventure_sea", "topic_adventure_wild", "topic_adventure_city",

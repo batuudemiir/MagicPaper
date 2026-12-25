@@ -157,4 +157,66 @@ final class WorldLineTests: XCTestCase {
         XCTAssertTrue(game.allSatisfy { $0.suits(occupation: "coach") && $0.suits(occupation: nil) })
         XCTAssertTrue(forest.allSatisfy { $0.suits(occupation: nil) })
     }
+
+    /// Orman satırı pazara gitmez: orada ot, çamur ve karınca izi yok.
+    func testNoForestLineReachesTheMarket() throws {
+        let catalog = try catalog()
+        let market = try XCTUnwrap(catalog.settings.first { $0.id.rawValue == "setting_market_001" })
+        let hamlet = try XCTUnwrap(catalog.settings.first { $0.id.rawValue == "setting_village_001" })
+        let forest = catalog.templates.flatMap(\.variants).filter { $0.settingTags.contains("nature") }
+        XCTAssertFalse(forest.isEmpty)
+        XCTAssertEqual(forest.filter { $0.suits(world: market) }.map(\.id), [])
+        XCTAssertFalse(forest.filter { $0.suits(world: hamlet) }.isEmpty)
+    }
+
+    private func text(_ id: String, _ text: String, world: String? = nil) throws -> CatalogVariant {
+        let worldKey = world.map { ",\"settingTags\":[\"\($0)\"]" } ?? ""
+        return try JSONDecoder().decode(CatalogVariant.self, from: Data("""
+        {"id":"\(id)","text":"\(text)","lengthClass":"solo"\(worldKey)}
+        """.utf8))
+    }
+
+    private func pick(
+        _ lines: [CatalogVariant], names: [String] = [], used: Set<String> = []
+    ) throws -> String {
+        let square = try content(settingID: "setting_clock_square_001", catalog())
+        return try OfflineStoryComposer.chooseVariant(
+            from: lines, realizing: .noticeAnomaly, wanting: .solo, after: nil,
+            onPage: 1, content: square, register: nil, usedInStory: used,
+            names: names, seed: "a", salt: "t").id.rawValue
+    }
+
+    /// Çocuğun adı Yağmur'sa "yağmur başlamıştı" satırı seçilmez: iki Yağmur
+    /// birbirine karışır. Başka satır yoksa yine okunur.
+    func testALineThatUsesTheChildsNameAsAWordGivesWay() throws {
+        let rain = try text("rain", "Yağmurun sesi geldi, {{child.name}} dinledi.", world: "city")
+        let plain = try text("plain", "{{child.name}} durdu ve sustu.")
+        XCTAssertEqual(try pick([rain, plain], names: ["Can"]), "rain")
+        XCTAssertEqual(try pick([rain, plain], names: ["Yağmur"]), "plain")
+        XCTAssertEqual(try pick([rain], names: ["Yağmur"]), "rain")
+        let soil = try text("soil", "{{child.name}} toprağı kokladı.", world: "city")
+        XCTAssertEqual(try pick([soil, plain], names: ["Toprak"]), "plain")
+        // Kısa ad: "Su" suyu yakalar, "sustu"yu yakalamaz.
+        let water = try text("water", "{{child.name}} suyu gördü.", world: "city")
+        XCTAssertEqual(try pick([water, plain], names: ["Su"]), "plain")
+        let light = try text("light", "Işık yandı.", world: "city")
+        XCTAssertEqual(try pick([light, plain], names: ["Işık"]), "plain")
+    }
+
+    /// Dünya satırlarının hepsi bu masalda okunmuş bir cümleyi taşıyorsa genel
+    /// havuza dönülür.
+    func testARepeatedSentenceInEveryWorldLineFallsBackToThePlainPool() throws {
+        let world = try text("city", "Tramvay çan çalarak yavaşça geçti.", world: "city")
+        let plain = try text("plain", "{{child.name}} durdu.")
+        let used = OfflineStoryComposer.sentenceKeys(world.text)
+        XCTAssertEqual(try pick([world, plain], used: used), "plain")
+    }
+
+    /// "Kırmızı Tobun" değil "Kırmızı Topun": tek heceli top yumuşamaz.
+    func testTheBallKeepsItsLastLetter() throws {
+        for id in ["object_ball_001", "object_blinking_ball_001"] {
+            let ball = try XCTUnwrap(catalog().objects.first { $0.id.rawValue == id })
+            XCTAssertTrue(ball.blocksSoftening, id)
+        }
+    }
 }

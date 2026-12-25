@@ -693,7 +693,7 @@
         }
       ],
       "visualReview": "auto",
-      "text": "{{companion.name}} ellerini önlüğüne sildi. \"Güzel soru,\" dedi. \"Bunu bana daha önce kimse sormadı.\"",
+      "text": "{{companion.name}} ellerini birbirine sürttü. \"Güzel soru,\" dedi. \"Bunu bana daha önce kimse sormadı.\"",
       "requiredSlots": [
         "companion.name"
       ],

@@ -779,7 +779,7 @@
         }
       ],
       "visualReview": "auto",
-      "text": "{{child.name}} tezgâhın önünde durdu. Boyu ancak yetti. {{companion.name}} eğildi. \"Kim gelmiş bakalım?\" dedi.",
+      "text": "{{child.name}} {{companion.name}}'in önünde durdu. Başını kaldırıp baktı. {{companion.name}} eğildi. \"Kim gelmiş bakalım?\" dedi.",
       "requiredSlots": [
         "child.name",
         "companion.name"
@@ -1847,7 +1847,12 @@
     },
     {
       "id": "a3_wi_mcp_01",
-      "occupationExclude": ["baker", "postman", "teacher", "coach"],
+      "occupationExclude": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
       "visual": [
         {
           "subject": "companion",
@@ -1870,7 +1875,7 @@
         "nature",
         "river",
         "bridge",
-        "civilization"
+        "hamlet"
       ],
       "natureRequire": [
         "animal",
@@ -1881,7 +1886,12 @@
     },
     {
       "id": "a3_wi_mcp_02",
-      "occupationExclude": ["baker", "postman", "teacher", "coach"],
+      "occupationExclude": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
       "visual": [
         {
           "subject": "companion",
@@ -1904,7 +1914,7 @@
         "nature",
         "river",
         "bridge",
-        "civilization"
+        "hamlet"
       ],
       "natureRequire": [
         "animal",
@@ -1915,7 +1925,12 @@
     },
     {
       "id": "a3_wi_mcp_03",
-      "occupationExclude": ["baker", "postman", "teacher", "coach"],
+      "occupationExclude": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
       "visual": [
         {
           "subject": "companion",
@@ -1938,7 +1953,7 @@
         "nature",
         "river",
         "bridge",
-        "civilization"
+        "hamlet"
       ],
       "natureRequire": [
         "animal",
@@ -1949,7 +1964,12 @@
     },
     {
       "id": "a3_wi_mcs_01",
-      "occupationExclude": ["baker", "postman", "teacher", "coach"],
+      "occupationExclude": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
       "visual": [
         {
           "subject": "companion",
@@ -1974,7 +1994,7 @@
         "nature",
         "river",
         "bridge",
-        "civilization"
+        "hamlet"
       ],
       "natureRequire": [
         "animal",
@@ -1985,7 +2005,12 @@
     },
     {
       "id": "a3_wi_mcs_02",
-      "occupationExclude": ["baker", "postman", "teacher", "coach"],
+      "occupationExclude": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
       "visual": [
         {
           "subject": "companion",
@@ -2010,7 +2035,7 @@
         "nature",
         "river",
         "bridge",
-        "civilization"
+        "hamlet"
       ],
       "natureRequire": [
         "animal",
@@ -2021,7 +2046,12 @@
     },
     {
       "id": "a3_wi_mcs_03",
-      "occupationExclude": ["baker", "postman", "teacher", "coach"],
+      "occupationExclude": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
       "visual": [
         {
           "subject": "companion",
@@ -2046,7 +2076,7 @@
         "nature",
         "river",
         "bridge",
-        "civilization"
+        "hamlet"
       ],
       "natureRequire": [
         "animal",
@@ -2268,7 +2298,8 @@
         "fantastic"
       ],
       "lengthClass": "paired",
-      "move": "a3_cn_mcp_02"
+      "move": "a3_cn_mcp_02",
+      "localCompanionOnly": true
     },
     {
       "id": "a3_cn_mcp_03",
@@ -2323,7 +2354,8 @@
         "fantastic"
       ],
       "lengthClass": "solo",
-      "move": "a3_cn_mcs_01"
+      "move": "a3_cn_mcs_01",
+      "localCompanionOnly": true
     },
     {
       "id": "a3_cn_mcs_02",
@@ -2351,7 +2383,8 @@
         "fantastic"
       ],
       "lengthClass": "solo",
-      "move": "a3_cn_mcs_02"
+      "move": "a3_cn_mcs_02",
+      "localCompanionOnly": true
     },
     {
       "id": "a3_cn_mcs_03",
@@ -2379,7 +2412,8 @@
         "fantastic"
       ],
       "lengthClass": "solo",
-      "move": "a3_cn_mcs_03"
+      "move": "a3_cn_mcs_03",
+      "localCompanionOnly": true
     },
     {
       "id": "a3_hs_mcp_01",
@@ -2501,7 +2535,7 @@
         }
       ],
       "visualReview": "auto",
-      "text": "{{companion.name}} adında bir {{companion.type}} eski taşa dokunuyordu. \"Bu çok yaşlı,\" dedi. {{child.name}} elini uzattı. Taş serindi.",
+      "text": "{{companion.name}} adında bir {{companion.type}} eski taşa bakıyordu. \"Bu çok yaşlı,\" dedi. {{child.name}} eğildi. \"Merhaba,\" dedi taşa.",
       "requiredSlots": [
         "child.name",
         "companion.name",
@@ -2651,6 +2685,34 @@
       ],
       "lengthClass": "solo",
       "move": "a3_re_mcs_02"
+    },
+    {
+      "id": "a3_cn_mcs_04",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": [
+            "greeting"
+          ]
+        }
+      ],
+      "visualReview": "auto",
+      "text": "\"Sen de mi geziyorsun?\" dedi {{companion.name}} adında bir {{companion.type}}. {{child.name}} başını salladı. İkisi yan yana çevreye baktı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name",
+        "companion.type"
+      ],
+      "settingTags": [
+        "country"
+      ],
+      "natureRequire": [
+        "animal",
+        "fantastic"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_cn_mcs_04"
     }
   ]
 }

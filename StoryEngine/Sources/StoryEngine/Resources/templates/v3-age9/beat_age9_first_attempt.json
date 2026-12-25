@@ -270,7 +270,7 @@
     },
     {
       "id": "a9_se_fas_03",
-      "text": "{{child.name}} suyun içinden bir şey seçmeye çalıştı, gözünün önünde her şey dalgalandı. Elini siper etti, olmadı. Yüzünü suya yaklaştırdı, burnu ıslandı, yine olmadı. \"Bana suyun altını gösterecek bir şey gerek,\" dedi burnunu silerken.",
+      "text": "{{child.name}} suyun içinden bir şey seçmeye çalıştı, gözünün önünde her şey dalgalandı. Elini siper etti, olmadı. Çömelip başını yana eğdi, yine olmadı. \"Bana suyun altını gösterecek bir şey gerek,\" dedi gözlerini kısarken.",
       "requiredSlots": [
         "child.name"
       ],
@@ -332,7 +332,12 @@
     },
     {
       "id": "a9_wi_fas_01",
-      "occupationExclude": ["baker", "postman", "teacher", "coach"],
+      "occupationExclude": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
       "text": "{{child.name}} dallardan bir köprü kurmaya kalktı. Birinci dal tuttu, ikincisi birinciye yaslandı, üçüncüsü ikisini birden devirdi. {{child.name}} üçüncü dala uzun uzun baktı. \"Suç onda değil,\" dedi sonunda. \"En kalını en alta koymam gerekiyordu.\" Dalları yeniden ayırmaya başladı.",
       "requiredSlots": [
         "child.name"
@@ -345,14 +350,19 @@
         "nature",
         "river",
         "bridge",
-        "civilization"
+        "hamlet"
       ],
       "lengthClass": "solo",
       "move": "a9_wi_fas_01"
     },
     {
       "id": "a9_wi_fas_02",
-      "occupationExclude": ["baker", "postman", "teacher", "coach"],
+      "occupationExclude": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
       "visual": [
         {
           "subject": "companion",
@@ -374,14 +384,19 @@
         "nature",
         "river",
         "bridge",
-        "civilization"
+        "hamlet"
       ],
       "lengthClass": "solo",
       "move": "a9_wi_fas_02"
     },
     {
       "id": "a9_wi_fas_03",
-      "occupationExclude": ["baker", "postman", "teacher", "coach"],
+      "occupationExclude": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
       "text": "{{child.name}} toprağın yumuşak yerini seçip başladı. Yumuşak toprak kolay kazıldı, aynı kolaylıkla geri doldu. Sert yere geçti, orası da hiç kazılmadı. İkisinin arasında bir yer olmalıydı. {{child.name}} parmağıyla toprağı yoklaya yoklaya onu aramaya koyuldu.",
       "requiredSlots": [
         "child.name"
@@ -393,8 +408,7 @@
         "meadow",
         "nature",
         "river",
-        "bridge",
-        "civilization"
+        "hamlet"
       ],
       "lengthClass": "solo",
       "move": "a9_wi_fas_03"
@@ -421,7 +435,7 @@
         }
       ],
       "visualReview": "auto",
-      "text": "{{child.name}} kestirmeden gitmek istedi. Kestirme daraldı, kıvrıldı, bir avluya açıldı ve bitti. Avluda bir çamaşır ipi, iki kedi ve hiç çıkış vardı. {{companion.name}} kedilere yolu sordu. Kediler gözlerini kapattı. Geldikleri yoldan döndüler.",
+      "text": "{{child.name}} kestirmeden gitmek istedi. Kestirme daraldı, kıvrıldı, bir avluya açıldı ve bitti. Avluda bir çamaşır ipi ve iki kedi vardı, çıkış yoktu. {{companion.name}} kedilere yolu sordu. Kediler gözlerini kapattı. Geldikleri yoldan döndüler.",
       "requiredSlots": [
         "child.name",
         "companion.name"
@@ -466,7 +480,7 @@
         }
       ],
       "visualReview": "auto",
-      "text": "{{child.name}} buradakiler nasıl yapıyorsa öyle yapmaya karar verdi. Onlar otururken oturdu, kalkarken kalktı. Bir süre sonra kendini tanımadığı bir ailenin sofrasında buldu. Yemek çok güzeldi. Ama aradığı şey sofrada değildi, bunu ona {{companion.name}} fısıldadı.",
+      "text": "{{child.name}} buradakiler nasıl yapıyorsa öyle yapmaya karar verdi. Onlar otururken oturdu, kalkarken kalktı. Bir süre sonra bütün meydanla birlikte alkışlıyordu, neyi alkışladığını bilmeden. Çok eğlenceliydi. Ama aradığı şey burada değildi, bunu ona {{companion.name}} fısıldadı.",
       "requiredSlots": [
         "child.name",
         "companion.name"
@@ -607,7 +621,10 @@
         "coach"
       ],
       "lengthClass": "solo",
-      "move": "a9_jw_fas_01"
+      "move": "a9_jw_fas_01",
+      "natureRequire": [
+        "person"
+      ]
     },
     {
       "id": "a9_jw_fas_02",
@@ -622,7 +639,10 @@
         "coach"
       ],
       "lengthClass": "solo",
-      "move": "a9_jw_fas_02"
+      "move": "a9_jw_fas_02",
+      "natureRequire": [
+        "person"
+      ]
     },
     {
       "id": "a9_jw_fas_03",
@@ -637,7 +657,10 @@
         "coach"
       ],
       "lengthClass": "solo",
-      "move": "a9_jw_fas_03"
+      "move": "a9_jw_fas_03",
+      "natureRequire": [
+        "person"
+      ]
     },
     {
       "id": "a9_jw_fas_04",
@@ -652,7 +675,10 @@
         "coach"
       ],
       "lengthClass": "solo",
-      "move": "a9_jw_fas_04"
+      "move": "a9_jw_fas_04",
+      "natureRequire": [
+        "person"
+      ]
     },
     {
       "id": "a9_jw_fas_05",
@@ -667,7 +693,10 @@
         "coach"
       ],
       "lengthClass": "solo",
-      "move": "a9_jw_fas_05"
+      "move": "a9_jw_fas_05",
+      "natureRequire": [
+        "person"
+      ]
     },
     {
       "id": "a9_jw_fas_06",
@@ -691,7 +720,10 @@
         "coach"
       ],
       "lengthClass": "solo",
-      "move": "a9_jw_fas_06"
+      "move": "a9_jw_fas_06",
+      "natureRequire": [
+        "person"
+      ]
     }
   ]
 }

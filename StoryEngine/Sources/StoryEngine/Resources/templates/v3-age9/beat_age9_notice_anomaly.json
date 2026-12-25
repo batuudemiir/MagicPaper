@@ -765,7 +765,12 @@
     },
     {
       "id": "a9_wi_nas_01",
-      "occupationExclude": ["baker", "postman", "teacher", "coach"],
+      "occupationExclude": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
       "visual": [
         {
           "subject": "discovery",
@@ -789,14 +794,19 @@
         "nature",
         "river",
         "bridge",
-        "civilization"
+        "hamlet"
       ],
       "lengthClass": "solo",
       "move": "a9_wi_nas_01"
     },
     {
       "id": "a9_wi_nas_02",
-      "occupationExclude": ["baker", "postman", "teacher", "coach"],
+      "occupationExclude": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
       "visual": [
         {
           "subject": "discovery",
@@ -820,14 +830,19 @@
         "nature",
         "river",
         "bridge",
-        "civilization"
+        "hamlet"
       ],
       "lengthClass": "solo",
       "move": "a9_wi_nas_02"
     },
     {
       "id": "a9_wi_nas_03",
-      "occupationExclude": ["baker", "postman", "teacher", "coach"],
+      "occupationExclude": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
       "visual": [
         {
           "subject": "discovery",
@@ -851,7 +866,7 @@
         "nature",
         "river",
         "bridge",
-        "civilization"
+        "hamlet"
       ],
       "discoveryTraits": [
         "isVisible"
@@ -932,7 +947,10 @@
         "coach"
       ],
       "lengthClass": "solo",
-      "move": "a9_jw_nas_01"
+      "move": "a9_jw_nas_01",
+      "natureRequire": [
+        "person"
+      ]
     },
     {
       "id": "a9_jw_nas_02",
@@ -958,7 +976,10 @@
         "coach"
       ],
       "lengthClass": "solo",
-      "move": "a9_jw_nas_02"
+      "move": "a9_jw_nas_02",
+      "natureRequire": [
+        "person"
+      ]
     },
     {
       "id": "a9_jw_nas_03",
@@ -984,7 +1005,10 @@
         "coach"
       ],
       "lengthClass": "solo",
-      "move": "a9_jw_nas_03"
+      "move": "a9_jw_nas_03",
+      "natureRequire": [
+        "person"
+      ]
     },
     {
       "id": "a9_jw_nas_04",
@@ -1010,7 +1034,10 @@
         "coach"
       ],
       "lengthClass": "solo",
-      "move": "a9_jw_nas_04"
+      "move": "a9_jw_nas_04",
+      "natureRequire": [
+        "person"
+      ]
     },
     {
       "id": "a9_jw_nas_05",
@@ -1036,7 +1063,10 @@
         "coach"
       ],
       "lengthClass": "solo",
-      "move": "a9_jw_nas_05"
+      "move": "a9_jw_nas_05",
+      "natureRequire": [
+        "person"
+      ]
     },
     {
       "id": "a9_jw_nas_06",
@@ -1065,7 +1095,10 @@
         "isVisible"
       ],
       "lengthClass": "solo",
-      "move": "a9_jw_nas_06"
+      "move": "a9_jw_nas_06",
+      "natureRequire": [
+        "person"
+      ]
     }
   ]
 }

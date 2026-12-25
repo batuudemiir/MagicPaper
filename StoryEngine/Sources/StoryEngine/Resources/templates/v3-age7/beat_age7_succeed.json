@@ -692,7 +692,12 @@
     },
     {
       "id": "a7_wi_scs_01",
-      "occupationExclude": ["baker", "postman", "teacher", "coach"],
+      "occupationExclude": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
       "visual": [
         {
           "subject": "companion",
@@ -714,14 +719,19 @@
         "nature",
         "river",
         "bridge",
-        "civilization"
+        "hamlet"
       ],
       "lengthClass": "solo",
       "move": "a7_wi_scs_01"
     },
     {
       "id": "a7_wi_scs_02",
-      "occupationExclude": ["baker", "postman", "teacher", "coach"],
+      "occupationExclude": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
       "text": "{{child.name}} doğruldu ve çamurlu ellerini beline koydu. Yaptığı şey rüzgârda sallandı ama yerinde kaldı. İkinci esinti geldi, yine kaldı. {{child.name}} üçüncüyü beklemedi, sevinmeye başladı.",
       "requiredSlots": [
         "child.name"
@@ -734,14 +744,19 @@
         "nature",
         "river",
         "bridge",
-        "civilization"
+        "hamlet"
       ],
       "lengthClass": "solo",
       "move": "a7_wi_scs_02"
     },
     {
       "id": "a7_wi_scs_03",
-      "occupationExclude": ["baker", "postman", "teacher", "coach"],
+      "occupationExclude": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
       "text": "Bu kez toprak, taş ve dal aynı fikirdeydi, hiçbiri kaymadı. {{child.name}} en alttaki taşa parmağıyla dokundu. Sapasağlamdı. \"Bütün işi sen yaptın,\" dedi taşa. Sonra güldü, çünkü kendisi de az yapmamıştı.",
       "requiredSlots": [
         "child.name"
@@ -754,7 +769,7 @@
         "nature",
         "river",
         "bridge",
-        "civilization"
+        "hamlet"
       ],
       "lengthClass": "solo",
       "move": "a7_wi_scs_03"
@@ -922,7 +937,10 @@
         "coach"
       ],
       "lengthClass": "solo",
-      "move": "a7_jw_scs_01"
+      "move": "a7_jw_scs_01",
+      "natureRequire": [
+        "person"
+      ]
     },
     {
       "id": "a7_jw_scs_02",
@@ -937,7 +955,10 @@
         "coach"
       ],
       "lengthClass": "solo",
-      "move": "a7_jw_scs_02"
+      "move": "a7_jw_scs_02",
+      "natureRequire": [
+        "person"
+      ]
     },
     {
       "id": "a7_jw_scs_03",
@@ -952,7 +973,10 @@
         "coach"
       ],
       "lengthClass": "solo",
-      "move": "a7_jw_scs_03"
+      "move": "a7_jw_scs_03",
+      "natureRequire": [
+        "person"
+      ]
     },
     {
       "id": "a7_jw_scs_04",
@@ -967,7 +991,10 @@
         "coach"
       ],
       "lengthClass": "solo",
-      "move": "a7_jw_scs_04"
+      "move": "a7_jw_scs_04",
+      "natureRequire": [
+        "person"
+      ]
     },
     {
       "id": "a7_jw_scs_05",
@@ -982,7 +1009,10 @@
         "coach"
       ],
       "lengthClass": "solo",
-      "move": "a7_jw_scs_05"
+      "move": "a7_jw_scs_05",
+      "natureRequire": [
+        "person"
+      ]
     },
     {
       "id": "a7_jw_scs_06",
@@ -997,7 +1027,10 @@
         "coach"
       ],
       "lengthClass": "solo",
-      "move": "a7_jw_scs_06"
+      "move": "a7_jw_scs_06",
+      "natureRequire": [
+        "person"
+      ]
     }
   ]
 }

@@ -528,7 +528,12 @@
     },
     {
       "id": "a5_wi_cmp_01",
-      "occupationExclude": ["baker", "postman", "teacher", "coach"],
+      "occupationExclude": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
       "text": "\"Karınca küçücük ama hiç durmuyor,\" dedi {{child.name}}. \"Ben de durmam.\"",
       "requiredSlots": [
         "child.name"
@@ -541,14 +546,19 @@
         "nature",
         "river",
         "bridge",
-        "civilization"
+        "hamlet"
       ],
       "lengthClass": "paired",
       "move": "a5_wi_cmp_01"
     },
     {
       "id": "a5_wi_cmp_02",
-      "occupationExclude": ["baker", "postman", "teacher", "coach"],
+      "occupationExclude": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
       "text": "{{child.name}} paçalarını çorabına soktu. Artık ot da vardı, çamur da, önemli değildi.",
       "requiredSlots": [
         "child.name"
@@ -561,14 +571,19 @@
         "nature",
         "river",
         "bridge",
-        "civilization"
+        "hamlet"
       ],
       "lengthClass": "paired",
       "move": "a5_wi_cmp_02"
     },
     {
       "id": "a5_wi_cmp_03",
-      "occupationExclude": ["baker", "postman", "teacher", "coach"],
+      "occupationExclude": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
       "text": "{{child.name}} yerden düzgün bir dal seçti, baston yaptı ve öne geçti.",
       "requiredSlots": [
         "child.name"
@@ -581,14 +596,19 @@
         "nature",
         "river",
         "bridge",
-        "civilization"
+        "hamlet"
       ],
       "lengthClass": "paired",
       "move": "a5_wi_cmp_03"
     },
     {
       "id": "a5_wi_cms_01",
-      "occupationExclude": ["baker", "postman", "teacher", "coach"],
+      "occupationExclude": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
       "text": "{{child.name}} toprağa oturdu, bağdaş kurdu. Pantolonu kirlenecekti, bunu biliyordu. \"Kir çıkar,\" dedi. Sonra iyice yerleşti ve gözünü dört açtı.",
       "requiredSlots": [
         "child.name"
@@ -601,14 +621,19 @@
         "nature",
         "river",
         "bridge",
-        "civilization"
+        "hamlet"
       ],
       "lengthClass": "solo",
       "move": "a5_wi_cms_01"
     },
     {
       "id": "a5_wi_cms_02",
-      "occupationExclude": ["baker", "postman", "teacher", "coach"],
+      "occupationExclude": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
       "text": "Bir kuş aynı dalı üçüncü kez taşıyordu. İki kez düşürmüştü. {{child.name}} onu izledi, izledi, sonra ayağa kalktı. \"Tamam,\" dedi. \"Ben de yaparım.\"",
       "requiredSlots": [
         "child.name"
@@ -621,14 +646,19 @@
         "nature",
         "river",
         "bridge",
-        "civilization"
+        "hamlet"
       ],
       "lengthClass": "solo",
       "move": "a5_wi_cms_02"
     },
     {
       "id": "a5_wi_cms_03",
-      "occupationExclude": ["baker", "postman", "teacher", "coach"],
+      "occupationExclude": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
       "visual": [
         {
           "subject": "companion",
@@ -650,7 +680,7 @@
         "nature",
         "river",
         "bridge",
-        "civilization"
+        "hamlet"
       ],
       "lengthClass": "solo",
       "move": "a5_wi_cms_03"
@@ -875,7 +905,7 @@
         }
       ],
       "visualReview": "auto",
-      "text": "Rehberin sesi uzaklaşıyordu, herkes öbür yana gidiyordu. {{child.name}} birkaç adım attı, sonra durdu. Burada yarım kalan bir şey vardı. {{companion.name}}'in yanına döndü ve kollarını sıvadı.",
+      "text": "Herkes mola verdi, bir kenara oturdu. {{child.name}} birkaç adım attı, sonra durdu. Burada yarım kalan bir şey vardı. {{companion.name}}'in yanına döndü ve kollarını sıvadı.",
       "requiredSlots": [
         "child.name",
         "companion.name"
@@ -936,7 +966,7 @@
     },
     {
       "id": "a5_re_cms_02",
-      "text": "{{child.name}} bir mercanın gölgesinde durup düşündü. Yukarıda ışık vardı, aşağıda merak ettiği şey. Işığa baktı, sonra aşağıyı gösterdi. \"Oraya,\" dedi.",
+      "text": "{{child.name}} bir mercanın gölgesinde durup düşündü. Bir yanda ışık vardı, öbür yanda merak ettiği şey. İkisine de baktı, sonra mercanın yanını gösterdi. \"Oraya,\" dedi.",
       "requiredSlots": [
         "child.name"
       ],

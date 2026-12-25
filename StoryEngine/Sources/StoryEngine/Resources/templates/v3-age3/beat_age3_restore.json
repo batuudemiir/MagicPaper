@@ -683,7 +683,7 @@
         }
       ],
       "visualReview": "auto",
-      "text": "{{child.name}} bunu sahibine verdi. Sahibi eğildi, ona sarıldı. {{companion.name}} işinin başına döndü, neşeli neşeli.",
+      "text": "{{child.name}} bunu sahibine verdi. Sahibi eğildi. \"Sağ ol,\" dedi. {{companion.name}} işinin başına döndü, neşeli neşeli.",
       "requiredSlots": [
         "child.name",
         "companion.name"

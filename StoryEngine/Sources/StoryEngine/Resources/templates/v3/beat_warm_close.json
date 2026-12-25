@@ -870,7 +870,7 @@
     },
     {
       "id": "a5_sk_wcs_02",
-      "text": "Dönüş yolunda {{child.name}} arkasına üç kez baktı. Gökyüzü her seferinde oradaydı. Üçüncüde el salladı ve şarkı söyleyerek eve yürüdü.",
+      "text": "Dönüş yolunda {{child.name}} arkasına üç kez baktı. Gökyüzü her seferinde oradaydı. Üçüncüde el salladı ve şarkı söyleyerek eve döndü.",
       "requiredSlots": [
         "child.name"
       ],
@@ -896,7 +896,7 @@
     },
     {
       "id": "a5_sk_wcp_01",
-      "text": "Gökyüzü arkalarında kaldı ama hiç uzaklaşmadı. {{child.name}} eve kadar ona bakarak yürüdü.",
+      "text": "Gökyüzü arkalarında kaldı ama hiç uzaklaşmadı. {{child.name}} eve varana kadar gözünü ondan ayırmadı.",
       "requiredSlots": [
         "child.name"
       ],
@@ -1097,7 +1097,12 @@
     },
     {
       "id": "a5_wi_wcs_01",
-      "occupationExclude": ["baker", "postman", "teacher", "coach"],
+      "occupationExclude": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
       "text": "{{child.name}} banyoda ellerini üç kere yıkadı. Tırnaklarının altında biraz toprak kaldı. Onu çıkarmadı. Uyurken avucunu yüzüne yaklaştırdı, toprak kokuyordu.",
       "requiredSlots": [
         "child.name"
@@ -1110,14 +1115,19 @@
         "nature",
         "river",
         "bridge",
-        "civilization"
+        "hamlet"
       ],
       "lengthClass": "solo",
       "move": "a5_wi_wcs_01"
     },
     {
       "id": "a5_wi_wcs_02",
-      "occupationExclude": ["baker", "postman", "teacher", "coach"],
+      "occupationExclude": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
       "text": "Dönüşte {{child.name}} her kuşa iyi akşamlar dedi. Çoğu cevap verdi. Kapıya gelince hâlâ ötüyordu, ama ötüşünü yalnız kendisi anlıyordu.",
       "requiredSlots": [
         "child.name"
@@ -1130,14 +1140,19 @@
         "nature",
         "river",
         "bridge",
-        "civilization"
+        "hamlet"
       ],
       "lengthClass": "solo",
       "move": "a5_wi_wcs_02"
     },
     {
       "id": "a5_wi_wcs_03",
-      "occupationExclude": ["baker", "postman", "teacher", "coach"],
+      "occupationExclude": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
       "text": "{{child.name}} çizmelerini kapının önüne koydu. Birinin üstünde minik bir salyangoz vardı. {{child.name}} onu saksıya bıraktı. \"Bu gece bizde kal,\" dedi.",
       "requiredSlots": [
         "child.name"
@@ -1150,14 +1165,19 @@
         "nature",
         "river",
         "bridge",
-        "civilization"
+        "hamlet"
       ],
       "lengthClass": "solo",
       "move": "a5_wi_wcs_03"
     },
     {
       "id": "a5_wi_wcp_01",
-      "occupationExclude": ["baker", "postman", "teacher", "coach"],
+      "occupationExclude": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
       "text": "{{child.name}} saçından küçük bir ot parçası çıkardı. Onu kitabının arasına koydu, yarın bakacaktı.",
       "requiredSlots": [
         "child.name"
@@ -1170,14 +1190,19 @@
         "nature",
         "river",
         "bridge",
-        "civilization"
+        "hamlet"
       ],
       "lengthClass": "paired",
       "move": "a5_wi_wcp_01"
     },
     {
       "id": "a5_wi_wcp_02",
-      "occupationExclude": ["baker", "postman", "teacher", "coach"],
+      "occupationExclude": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
       "text": "Akşam rüzgârı pencereye vurdu. {{child.name}} o rüzgârı tanıyordu, bütün gün birlikte dolaşmışlardı.",
       "requiredSlots": [
         "child.name"
@@ -1190,14 +1215,19 @@
         "nature",
         "river",
         "bridge",
-        "civilization"
+        "hamlet"
       ],
       "lengthClass": "paired",
       "move": "a5_wi_wcp_02"
     },
     {
       "id": "a5_wi_wcp_03",
-      "occupationExclude": ["baker", "postman", "teacher", "coach"],
+      "occupationExclude": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
       "text": "{{child.name}} cebindeki üç taşı yan yana dizdi. En küçüğü en uzaktan gelmişti.",
       "requiredSlots": [
         "child.name"
@@ -1210,7 +1240,7 @@
         "nature",
         "river",
         "bridge",
-        "civilization"
+        "hamlet"
       ],
       "lengthClass": "paired",
       "move": "a5_wi_wcp_03"
@@ -1253,7 +1283,7 @@
     },
     {
       "id": "a5_re_wcp_02",
-      "text": "{{child.name}} banyoda suya yüzünü soktu, bir baloncuk yaptı ve balıklara iyi geceler dedi.",
+      "text": "{{child.name}} banyoda eliyle köpükten bir baloncuk yaptı ve balıklara iyi geceler dedi.",
       "requiredSlots": [
         "child.name"
       ],

@@ -648,22 +648,40 @@
     },
     {
       "id": "a3_na_d07",
-      "visual": [],
+      "visual": [
+        {
+          "subject": "discovery",
+          "presence": "present",
+          "states": [
+            "found"
+          ]
+        }
+      ],
       "visualReview": "reviewed",
-      "text": "{{child.name}} sabahtan beri oynamak istiyordu. Sonunda dışarı çıktı.",
+      "text": "{{child.name}} oynamaya çıktı. {{discovery.name}} dikkatini çekti.",
       "requiredSlots": [
-        "child.name"
+        "child.name",
+        "discovery.name"
       ],
       "lengthClass": "paired",
       "move": "a3_na_d07"
     },
     {
       "id": "a3_na_d08",
-      "visual": [],
+      "visual": [
+        {
+          "subject": "discovery",
+          "presence": "present",
+          "states": [
+            "found"
+          ]
+        }
+      ],
       "visualReview": "reviewed",
-      "text": "Bir, iki, üç. {{child.name}} zıplayarak geldi ve durdu.",
+      "text": "Bir, iki, üç. {{child.name}} zıplayarak geldi. {{discovery.name}} dikkatini çekti.",
       "requiredSlots": [
-        "child.name"
+        "child.name",
+        "discovery.name"
       ],
       "lengthClass": "paired",
       "move": "a3_na_d08"
@@ -1072,7 +1090,12 @@
     },
     {
       "id": "a3_wi_nas_01",
-      "occupationExclude": ["baker", "postman", "teacher", "coach"],
+      "occupationExclude": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
       "visual": [
         {
           "subject": "discovery",
@@ -1096,14 +1119,19 @@
         "nature",
         "river",
         "bridge",
-        "civilization"
+        "hamlet"
       ],
       "lengthClass": "solo",
       "move": "a3_wi_nas_01"
     },
     {
       "id": "a3_wi_nas_02",
-      "occupationExclude": ["baker", "postman", "teacher", "coach"],
+      "occupationExclude": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
       "visual": [
         {
           "subject": "discovery",
@@ -1127,7 +1155,7 @@
         "nature",
         "river",
         "bridge",
-        "civilization"
+        "hamlet"
       ],
       "discoveryTraits": [
         "isVisible"
@@ -1137,7 +1165,12 @@
     },
     {
       "id": "a3_wi_nas_03",
-      "occupationExclude": ["baker", "postman", "teacher", "coach"],
+      "occupationExclude": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
       "visual": [
         {
           "subject": "discovery",
@@ -1148,7 +1181,7 @@
         }
       ],
       "visualReview": "reviewed",
-      "text": "Toprak yumuşacıktı. {{child.name}} üstünde yürüdü, pıt pıt pıt. Birden durdu. {{discovery.name}} dikkatini çekmişti.",
+      "text": "Yer yumuşacıktı. {{child.name}} üstünde yürüdü, pıt pıt pıt. Birden durdu. {{discovery.name}} dikkatini çekmişti.",
       "requiredSlots": [
         "child.name",
         "discovery.name"
@@ -1160,15 +1193,19 @@
         "meadow",
         "nature",
         "river",
-        "bridge",
-        "civilization"
+        "hamlet"
       ],
       "lengthClass": "solo",
       "move": "a3_wi_nas_03"
     },
     {
       "id": "a3_wi_nap_01",
-      "occupationExclude": ["baker", "postman", "teacher", "coach"],
+      "occupationExclude": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
       "visual": [],
       "visualReview": "reviewed",
       "text": "Cik cik! Bir kuş {{child.name}} için ötüyordu.",
@@ -1183,14 +1220,19 @@
         "nature",
         "river",
         "bridge",
-        "civilization"
+        "hamlet"
       ],
       "lengthClass": "paired",
       "move": "a3_wi_nap_01"
     },
     {
       "id": "a3_wi_nap_02",
-      "occupationExclude": ["baker", "postman", "teacher", "coach"],
+      "occupationExclude": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
       "visual": [
         {
           "subject": "discovery",
@@ -1213,8 +1255,7 @@
         "meadow",
         "nature",
         "river",
-        "bridge",
-        "civilization"
+        "hamlet"
       ],
       "discoveryTraits": [
         "isVisible"
@@ -1224,7 +1265,12 @@
     },
     {
       "id": "a3_wi_nap_03",
-      "occupationExclude": ["baker", "postman", "teacher", "coach"],
+      "occupationExclude": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
       "visual": [],
       "visualReview": "reviewed",
       "text": "Hava toprak kokuyordu. {{child.name}} derin derin kokladı.",
@@ -1239,7 +1285,7 @@
         "nature",
         "river",
         "bridge",
-        "civilization"
+        "hamlet"
       ],
       "lengthClass": "paired",
       "move": "a3_wi_nap_03"

@@ -356,7 +356,12 @@
     },
     {
       "id": "a5_wi_obp_01",
-      "occupationExclude": ["baker", "postman", "teacher", "coach"],
+      "occupationExclude": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
       "text": "Ama otlar boyuna geliyordu. {{child.name}} parmak ucunda bile öbür yanı göremiyordu.",
       "requiredSlots": [
         "child.name"
@@ -368,15 +373,19 @@
         "meadow",
         "nature",
         "river",
-        "bridge",
-        "civilization"
+        "hamlet"
       ],
       "lengthClass": "paired",
       "move": "a5_wi_obp_01"
     },
     {
       "id": "a5_wi_obp_02",
-      "occupationExclude": ["baker", "postman", "teacher", "coach"],
+      "occupationExclude": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
       "text": "Ama rüzgâr her şeyi yerinden oynatıyordu. Bir baktığını ikinci kez bulamadı.",
       "requiredSlots": [],
       "settingTags": [
@@ -387,14 +396,19 @@
         "nature",
         "river",
         "bridge",
-        "civilization"
+        "hamlet"
       ],
       "lengthClass": "paired",
       "move": "a5_wi_obp_02"
     },
     {
       "id": "a5_wi_obp_03",
-      "occupationExclude": ["baker", "postman", "teacher", "coach"],
+      "occupationExclude": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
       "text": "Ama burada yüz tane ses vardı. {{child.name}} hangisini dinleyeceğini şaşırdı.",
       "requiredSlots": [
         "child.name"
@@ -407,7 +421,7 @@
         "nature",
         "river",
         "bridge",
-        "civilization"
+        "hamlet"
       ],
       "lengthClass": "paired",
       "move": "a5_wi_obp_03"

@@ -493,7 +493,7 @@
         }
       ],
       "visualReview": "auto",
-      "text": "{{companion.name}} o sırada işine ara vermiş, çayını soğutuyordu. {{child.name}} selam verdi ve bulduğunu gösterdi. {{companion.name}} bardağı bıraktı, ellerini önlüğüne sildi. \"Şuna bir bakalım,\" dedi ve yanındaki tabureyi {{child.name}}'e doğru çekti.",
+      "text": "{{companion.name}} o sırada işine ara vermiş, çayını soğutuyordu. {{child.name}} selam verdi ve bulduğunu gösterdi. {{companion.name}} bardağı bıraktı, ellerini birbirine sürttü. \"Şuna bir bakalım,\" dedi ve yanındaki tabureyi {{child.name}}'e doğru çekti.",
       "requiredSlots": [
         "child.name",
         "companion.name"
@@ -1350,7 +1350,12 @@
     },
     {
       "id": "a9_wi_mcp_01",
-      "occupationExclude": ["baker", "postman", "teacher", "coach"],
+      "occupationExclude": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
       "visual": [
         {
           "subject": "companion",
@@ -1375,7 +1380,7 @@
         "nature",
         "river",
         "bridge",
-        "civilization"
+        "hamlet"
       ],
       "natureRequire": [
         "animal",
@@ -1386,7 +1391,12 @@
     },
     {
       "id": "a9_wi_mcp_02",
-      "occupationExclude": ["baker", "postman", "teacher", "coach"],
+      "occupationExclude": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
       "visual": [
         {
           "subject": "companion",
@@ -1411,7 +1421,7 @@
         "nature",
         "river",
         "bridge",
-        "civilization"
+        "hamlet"
       ],
       "natureRequire": [
         "animal",
@@ -1422,7 +1432,12 @@
     },
     {
       "id": "a9_wi_mcp_03",
-      "occupationExclude": ["baker", "postman", "teacher", "coach"],
+      "occupationExclude": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
       "visual": [
         {
           "subject": "companion",
@@ -1447,7 +1462,7 @@
         "nature",
         "river",
         "bridge",
-        "civilization"
+        "hamlet"
       ],
       "natureRequire": [
         "animal",
@@ -1458,7 +1473,12 @@
     },
     {
       "id": "a9_wi_mcs_01",
-      "occupationExclude": ["baker", "postman", "teacher", "coach"],
+      "occupationExclude": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
       "visual": [
         {
           "subject": "companion",
@@ -1483,7 +1503,7 @@
         "nature",
         "river",
         "bridge",
-        "civilization"
+        "hamlet"
       ],
       "natureRequire": [
         "animal",
@@ -1494,7 +1514,12 @@
     },
     {
       "id": "a9_wi_mcs_02",
-      "occupationExclude": ["baker", "postman", "teacher", "coach"],
+      "occupationExclude": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
       "visual": [
         {
           "subject": "companion",
@@ -1519,7 +1544,7 @@
         "nature",
         "river",
         "bridge",
-        "civilization"
+        "hamlet"
       ],
       "natureRequire": [
         "animal",
@@ -1530,7 +1555,12 @@
     },
     {
       "id": "a9_wi_mcs_03",
-      "occupationExclude": ["baker", "postman", "teacher", "coach"],
+      "occupationExclude": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
       "visual": [
         {
           "subject": "companion",
@@ -1555,7 +1585,7 @@
         "nature",
         "river",
         "bridge",
-        "civilization"
+        "hamlet"
       ],
       "natureRequire": [
         "animal",
@@ -1632,7 +1662,7 @@
         }
       ],
       "visualReview": "auto",
-      "text": "{{child.name}} yolu sormak için birini arıyordu. {{companion.name}} adında bir {{companion.type}} yolu sormak için onu seçmişti. İkisinin de bilmediği böylece ortaya çıktı.",
+      "text": "{{child.name}} yolu sormak için birini arıyordu. {{companion.name}} adında bir {{companion.type}} tam o anda karşısına çıktı. İkisi birden \"Affedersin,\" dedi, sonra güldüler.",
       "requiredSlots": [
         "child.name",
         "companion.name",
@@ -1758,7 +1788,8 @@
         "fantastic"
       ],
       "lengthClass": "paired",
-      "move": "a9_cn_mcp_01"
+      "move": "a9_cn_mcp_01",
+      "localCompanionOnly": true
     },
     {
       "id": "a9_cn_mcp_02",
@@ -1814,7 +1845,8 @@
         "fantastic"
       ],
       "lengthClass": "paired",
-      "move": "a9_cn_mcp_03"
+      "move": "a9_cn_mcp_03",
+      "localCompanionOnly": true
     },
     {
       "id": "a9_cn_mcs_01",
@@ -1898,7 +1930,8 @@
         "fantastic"
       ],
       "lengthClass": "solo",
-      "move": "a9_cn_mcs_03"
+      "move": "a9_cn_mcs_03",
+      "localCompanionOnly": true
     },
     {
       "id": "a9_hs_mcp_01",
@@ -2059,7 +2092,7 @@
         "companion.type"
       ],
       "settingTags": [
-        "history"
+        "theatre"
       ],
       "natureRequire": [
         "animal",
@@ -2204,7 +2237,10 @@
         "coach"
       ],
       "lengthClass": "solo",
-      "move": "a9_jw_mcs_01"
+      "move": "a9_jw_mcs_01",
+      "natureRequire": [
+        "person"
+      ]
     },
     {
       "id": "a9_jw_mcs_02",
@@ -2230,7 +2266,10 @@
         "coach"
       ],
       "lengthClass": "solo",
-      "move": "a9_jw_mcs_02"
+      "move": "a9_jw_mcs_02",
+      "natureRequire": [
+        "person"
+      ]
     },
     {
       "id": "a9_jw_mcs_03",
@@ -2256,7 +2295,10 @@
         "coach"
       ],
       "lengthClass": "solo",
-      "move": "a9_jw_mcs_03"
+      "move": "a9_jw_mcs_03",
+      "natureRequire": [
+        "person"
+      ]
     },
     {
       "id": "a9_jw_mcs_04",
@@ -2282,7 +2324,10 @@
         "coach"
       ],
       "lengthClass": "solo",
-      "move": "a9_jw_mcs_04"
+      "move": "a9_jw_mcs_04",
+      "natureRequire": [
+        "person"
+      ]
     },
     {
       "id": "a9_jw_mcs_05",
@@ -2308,7 +2353,10 @@
         "coach"
       ],
       "lengthClass": "solo",
-      "move": "a9_jw_mcs_05"
+      "move": "a9_jw_mcs_05",
+      "natureRequire": [
+        "person"
+      ]
     },
     {
       "id": "a9_jw_mcs_06",
@@ -2334,7 +2382,66 @@
         "coach"
       ],
       "lengthClass": "solo",
-      "move": "a9_jw_mcs_06"
+      "move": "a9_jw_mcs_06",
+      "natureRequire": [
+        "person"
+      ]
+    },
+    {
+      "id": "a9_cn_mcp_04",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": [
+            "greeting"
+          ]
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} yolun hangi yanından yürüneceğini anlamaya çalışıyordu. {{companion.name}} adında bir {{companion.type}} tam ortadan geldi. \"Ben de karar veremedim,\" dedi.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name",
+        "companion.type"
+      ],
+      "settingTags": [
+        "country"
+      ],
+      "natureRequire": [
+        "animal",
+        "fantastic"
+      ],
+      "lengthClass": "paired",
+      "move": "a9_cn_mcp_04"
+    },
+    {
+      "id": "a9_hs_mcs_04",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": [
+            "greeting"
+          ]
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} levhadaki tarihten bugünü çıkarıyordu ve sonuç her seferinde başka çıkıyordu. {{companion.name}} adında bir {{companion.type}} yanına oturdu. \"Kaç yıl etti?\" diye sordu. \"Çok,\" dedi {{child.name}} sonunda. {{companion.name}} başını salladı. \"Ben de o kadar bulmuştum,\" dedi.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name",
+        "companion.type"
+      ],
+      "settingTags": [
+        "history"
+      ],
+      "natureRequire": [
+        "animal",
+        "fantastic"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_hs_mcs_04"
     }
   ]
 }

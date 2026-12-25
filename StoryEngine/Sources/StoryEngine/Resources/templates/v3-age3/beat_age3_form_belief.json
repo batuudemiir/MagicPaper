@@ -153,7 +153,7 @@
     },
     {
       "id": "a3_fb_d03",
-      "text": "\"Bunu bir karga düşürmüş!\" dedi {{child.name}}. Hiç düşünmeden söyledi.",
+      "text": "\"Bu bir devin düğmesi!\" dedi {{child.name}}. Hiç düşünmeden söyledi.",
       "requiredSlots": [
         "child.name"
       ],
@@ -163,7 +163,7 @@
     },
     {
       "id": "a3_fb_d04",
-      "text": "\"Bu kesin bir köstebeğin!\" dedi {{child.name}}. Çok emindi.",
+      "text": "\"Bu kesin bir kralın!\" dedi {{child.name}}. Çok emindi.",
       "requiredSlots": [
         "child.name"
       ],

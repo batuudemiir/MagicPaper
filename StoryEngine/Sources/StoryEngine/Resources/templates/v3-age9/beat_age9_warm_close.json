@@ -1094,7 +1094,12 @@
     },
     {
       "id": "a9_wi_wcs_01",
-      "occupationExclude": ["baker", "postman", "teacher", "coach"],
+      "occupationExclude": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
       "text": "{{child.name}} eve dönünce pencerenin önüne bir tabak su koydu. Ertesi sabah tabağın kenarında üç uçlu minik izler vardı. {{child.name}} izleri silmedi. Tabağa yeni su doldurdu ve defterine yazdı: \"Bugün biz onlara gitmedik, onlar bize geldi.\"",
       "requiredSlots": [
         "child.name"
@@ -1107,14 +1112,19 @@
         "nature",
         "river",
         "bridge",
-        "civilization"
+        "hamlet"
       ],
       "lengthClass": "solo",
       "move": "a9_wi_wcs_01"
     },
     {
       "id": "a9_wi_wcs_02",
-      "occupationExclude": ["baker", "postman", "teacher", "coach"],
+      "occupationExclude": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
       "text": "Dönüş yolunda {{child.name}} işaretleri tersten saydı: eğri çalı, beyaz taş, çatal dal. Hepsi yerindeydi. Sonuncusunda durup arkasına baktı. Otlar geçtikleri yerde yavaş yavaş doğruluyordu. Sabaha hiç iz kalmayacaktı, ama yolu artık {{child.name}} biliyordu.",
       "requiredSlots": [
         "child.name"
@@ -1127,14 +1137,19 @@
         "nature",
         "river",
         "bridge",
-        "civilization"
+        "hamlet"
       ],
       "lengthClass": "solo",
       "move": "a9_wi_wcs_02"
     },
     {
       "id": "a9_wi_wcs_03",
-      "occupationExclude": ["baker", "postman", "teacher", "coach"],
+      "occupationExclude": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
       "text": "{{child.name}} gece lambasını yaktı ve ellerine baktı. Avucunda ince bir çizik, tırnağında biraz toprak, parmağında reçine gibi yapışkan bir leke vardı. Üçü de bugünden kalmıştı. Yıkadı, ama çok da uğraşmadı. Sonra lambayı söndürdü.",
       "requiredSlots": [
         "child.name"
@@ -1147,14 +1162,19 @@
         "nature",
         "river",
         "bridge",
-        "civilization"
+        "hamlet"
       ],
       "lengthClass": "solo",
       "move": "a9_wi_wcs_03"
     },
     {
       "id": "a9_wi_wcp_01",
-      "occupationExclude": ["baker", "postman", "teacher", "coach"],
+      "occupationExclude": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
       "text": "{{child.name}} kuru bir ot sapını defterinin arasına bantladı. Yanına tarih yazdı, saat yazdı, bir de \"rüzgârlıydı\" diye ekledi.",
       "requiredSlots": [
         "child.name"
@@ -1167,15 +1187,20 @@
         "nature",
         "river",
         "bridge",
-        "civilization"
+        "hamlet"
       ],
       "lengthClass": "paired",
       "move": "a9_wi_wcp_01"
     },
     {
       "id": "a9_wi_wcp_02",
-      "occupationExclude": ["baker", "postman", "teacher", "coach"],
-      "text": "Pencereden toprak kokusu geldi, yağmur başlamıştı. {{child.name}} kurdukları işaretin ıslandığını düşündü ve gülümseyerek yorganına sarıldı.",
+      "occupationExclude": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
+      "text": "Pencereden ıslak ot kokusu geldi, dışarıda damlalar tıkırdıyordu. {{child.name}} bugün yürüdükleri yolun ıslandığını düşündü ve yorganına sarıldı.",
       "requiredSlots": [
         "child.name"
       ],
@@ -1187,14 +1212,19 @@
         "nature",
         "river",
         "bridge",
-        "civilization"
+        "hamlet"
       ],
       "lengthClass": "paired",
       "move": "a9_wi_wcp_02"
     },
     {
       "id": "a9_wi_wcp_03",
-      "occupationExclude": ["baker", "postman", "teacher", "coach"],
+      "occupationExclude": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
       "text": "Akşam herkes uyurken {{child.name}} bir hışırtı duydu. Kalkıp bakmadı. Kimin olduğunu bilmese de sesini tanıyordu.",
       "requiredSlots": [
         "child.name"
@@ -1207,7 +1237,7 @@
         "nature",
         "river",
         "bridge",
-        "civilization"
+        "hamlet"
       ],
       "lengthClass": "paired",
       "move": "a9_wi_wcp_03"
@@ -1273,7 +1303,10 @@
         "coach"
       ],
       "lengthClass": "paired",
-      "move": "a9_jw_wcp_01"
+      "move": "a9_jw_wcp_01",
+      "natureRequire": [
+        "person"
+      ]
     },
     {
       "id": "a9_jw_wcp_02",
@@ -1288,7 +1321,10 @@
         "coach"
       ],
       "lengthClass": "paired",
-      "move": "a9_jw_wcp_02"
+      "move": "a9_jw_wcp_02",
+      "natureRequire": [
+        "person"
+      ]
     },
     {
       "id": "a9_jw_wcp_03",
@@ -1312,7 +1348,10 @@
         "coach"
       ],
       "lengthClass": "paired",
-      "move": "a9_jw_wcp_03"
+      "move": "a9_jw_wcp_03",
+      "natureRequire": [
+        "person"
+      ]
     },
     {
       "id": "a9_jw_wcp_04",
@@ -1336,7 +1375,10 @@
         "coach"
       ],
       "lengthClass": "paired",
-      "move": "a9_jw_wcp_04"
+      "move": "a9_jw_wcp_04",
+      "natureRequire": [
+        "person"
+      ]
     },
     {
       "id": "a9_jw_wcp_05",
@@ -1351,7 +1393,10 @@
         "coach"
       ],
       "lengthClass": "paired",
-      "move": "a9_jw_wcp_05"
+      "move": "a9_jw_wcp_05",
+      "natureRequire": [
+        "person"
+      ]
     },
     {
       "id": "a9_jw_wcp_06",
@@ -1375,7 +1420,10 @@
         "coach"
       ],
       "lengthClass": "paired",
-      "move": "a9_jw_wcp_06"
+      "move": "a9_jw_wcp_06",
+      "natureRequire": [
+        "person"
+      ]
     }
   ]
 }

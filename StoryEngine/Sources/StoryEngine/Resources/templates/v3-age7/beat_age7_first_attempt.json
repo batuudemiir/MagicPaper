@@ -518,7 +518,12 @@
     },
     {
       "id": "a7_wi_fas_01",
-      "occupationExclude": ["baker", "postman", "teacher", "coach"],
+      "occupationExclude": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
       "text": "{{child.name}} sessiz olmaya karar verdi ve parmak ucunda ilerledi. İlk adımda bir dal çıtırdadı. İkincide bir taş yuvarlandı. Üçüncüde kendi hapşırdı. Bütün kuşlar havalandı.",
       "requiredSlots": [
         "child.name"
@@ -531,14 +536,19 @@
         "nature",
         "river",
         "bridge",
-        "civilization"
+        "hamlet"
       ],
       "lengthClass": "solo",
       "move": "a7_wi_fas_01"
     },
     {
       "id": "a7_wi_fas_02",
-      "occupationExclude": ["baker", "postman", "teacher", "coach"],
+      "occupationExclude": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
       "visual": [
         {
           "subject": "companion",
@@ -560,14 +570,19 @@
         "nature",
         "river",
         "bridge",
-        "civilization"
+        "hamlet"
       ],
       "lengthClass": "solo",
       "move": "a7_wi_fas_02"
     },
     {
       "id": "a7_wi_fas_03",
-      "occupationExclude": ["baker", "postman", "teacher", "coach"],
+      "occupationExclude": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
       "text": "İlk denemede {{child.name}} toprağı kazdı. Bir karış indi, ıslak toprak çıktı, sonra bir taş. Taş kocamandı. {{child.name}} çukuru özenle kapattı ve başka bir yer seçti.",
       "requiredSlots": [
         "child.name"
@@ -579,15 +594,19 @@
         "meadow",
         "nature",
         "river",
-        "bridge",
-        "civilization"
+        "hamlet"
       ],
       "lengthClass": "solo",
       "move": "a7_wi_fas_03"
     },
     {
       "id": "a7_wi_fap_01",
-      "occupationExclude": ["baker", "postman", "teacher", "coach"],
+      "occupationExclude": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
       "text": "{{child.name}} uzun bir dalla uzandı. Dalın ucu eğildi, tam istediği yerin yanına düştü.",
       "requiredSlots": [
         "child.name"
@@ -600,14 +619,19 @@
         "nature",
         "river",
         "bridge",
-        "civilization"
+        "hamlet"
       ],
       "lengthClass": "paired",
       "move": "a7_wi_fap_01"
     },
     {
       "id": "a7_wi_fap_02",
-      "occupationExclude": ["baker", "postman", "teacher", "coach"],
+      "occupationExclude": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
       "text": "{{child.name}} otları yatırıp geçmeyi denedi. Üç adım sonra çorabı diken dolmuştu.",
       "requiredSlots": [
         "child.name"
@@ -620,14 +644,19 @@
         "nature",
         "river",
         "bridge",
-        "civilization"
+        "hamlet"
       ],
       "lengthClass": "paired",
       "move": "a7_wi_fap_02"
     },
     {
       "id": "a7_wi_fap_03",
-      "occupationExclude": ["baker", "postman", "teacher", "coach"],
+      "occupationExclude": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
       "text": "{{child.name}} rüzgârın durmasını kolladı ve denedi. Rüzgâr tam o anda geri geldi.",
       "requiredSlots": [
         "child.name"
@@ -640,7 +669,7 @@
         "nature",
         "river",
         "bridge",
-        "civilization"
+        "hamlet"
       ],
       "lengthClass": "paired",
       "move": "a7_wi_fap_03"
@@ -785,7 +814,7 @@
     },
     {
       "id": "a7_cn_fap_02",
-      "text": "{{child.name}} oku izledi, köprüyü geçti, durdu. Ok köprüye bakanları selamlıyormuş, o kadar.",
+      "text": "{{child.name}} oku izledi, köprüyü geçti, durdu. Ok yalnızca köprüyü gösteriyormuş, o kadar.",
       "requiredSlots": [
         "child.name"
       ],
@@ -967,7 +996,10 @@
         "coach"
       ],
       "lengthClass": "solo",
-      "move": "a7_jw_fas_01"
+      "move": "a7_jw_fas_01",
+      "natureRequire": [
+        "person"
+      ]
     },
     {
       "id": "a7_jw_fas_02",
@@ -982,7 +1014,10 @@
         "coach"
       ],
       "lengthClass": "solo",
-      "move": "a7_jw_fas_02"
+      "move": "a7_jw_fas_02",
+      "natureRequire": [
+        "person"
+      ]
     },
     {
       "id": "a7_jw_fas_03",
@@ -997,7 +1032,10 @@
         "coach"
       ],
       "lengthClass": "solo",
-      "move": "a7_jw_fas_03"
+      "move": "a7_jw_fas_03",
+      "natureRequire": [
+        "person"
+      ]
     },
     {
       "id": "a7_jw_fas_04",
@@ -1012,7 +1050,10 @@
         "coach"
       ],
       "lengthClass": "solo",
-      "move": "a7_jw_fas_04"
+      "move": "a7_jw_fas_04",
+      "natureRequire": [
+        "person"
+      ]
     },
     {
       "id": "a7_jw_fas_05",
@@ -1027,7 +1068,10 @@
         "coach"
       ],
       "lengthClass": "solo",
-      "move": "a7_jw_fas_05"
+      "move": "a7_jw_fas_05",
+      "natureRequire": [
+        "person"
+      ]
     },
     {
       "id": "a7_jw_fas_06",
@@ -1042,7 +1086,10 @@
         "coach"
       ],
       "lengthClass": "solo",
-      "move": "a7_jw_fas_06"
+      "move": "a7_jw_fas_06",
+      "natureRequire": [
+        "person"
+      ]
     },
     {
       "id": "a7_jw_fap_01",
@@ -1057,7 +1104,10 @@
         "coach"
       ],
       "lengthClass": "paired",
-      "move": "a7_jw_fap_01"
+      "move": "a7_jw_fap_01",
+      "natureRequire": [
+        "person"
+      ]
     },
     {
       "id": "a7_jw_fap_02",
@@ -1072,7 +1122,10 @@
         "coach"
       ],
       "lengthClass": "paired",
-      "move": "a7_jw_fap_02"
+      "move": "a7_jw_fap_02",
+      "natureRequire": [
+        "person"
+      ]
     },
     {
       "id": "a7_jw_fap_03",
@@ -1087,7 +1140,10 @@
         "coach"
       ],
       "lengthClass": "paired",
-      "move": "a7_jw_fap_03"
+      "move": "a7_jw_fap_03",
+      "natureRequire": [
+        "person"
+      ]
     },
     {
       "id": "a7_jw_fap_04",
@@ -1111,7 +1167,10 @@
         "coach"
       ],
       "lengthClass": "paired",
-      "move": "a7_jw_fap_04"
+      "move": "a7_jw_fap_04",
+      "natureRequire": [
+        "person"
+      ]
     },
     {
       "id": "a7_jw_fap_05",
@@ -1126,7 +1185,10 @@
         "coach"
       ],
       "lengthClass": "paired",
-      "move": "a7_jw_fap_05"
+      "move": "a7_jw_fap_05",
+      "natureRequire": [
+        "person"
+      ]
     },
     {
       "id": "a7_jw_fap_06",
@@ -1141,7 +1203,10 @@
         "coach"
       ],
       "lengthClass": "paired",
-      "move": "a7_jw_fap_06"
+      "move": "a7_jw_fap_06",
+      "natureRequire": [
+        "person"
+      ]
     }
   ]
 }

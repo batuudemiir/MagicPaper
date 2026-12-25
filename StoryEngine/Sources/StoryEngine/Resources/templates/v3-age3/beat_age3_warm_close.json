@@ -787,7 +787,12 @@
     },
     {
       "id": "a3_wi_wcs_01",
-      "occupationExclude": ["baker", "postman", "teacher", "coach"],
+      "occupationExclude": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
       "text": "{{child.name}} eve çamurlu çizmelerle geldi. Çizmeler kapıda kaldı. {{child.name}} içeride hâlâ kuş gibi ötüyordu.",
       "requiredSlots": [
         "child.name"
@@ -800,14 +805,19 @@
         "nature",
         "river",
         "bridge",
-        "civilization"
+        "hamlet"
       ],
       "lengthClass": "solo",
       "move": "a3_wi_wcs_01"
     },
     {
       "id": "a3_wi_wcs_02",
-      "occupationExclude": ["baker", "postman", "teacher", "coach"],
+      "occupationExclude": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
       "text": "{{child.name}} cebinden bir taş çıkardı. Taş biraz toprak kokuyordu. Onu pencerenin önüne koydu.",
       "requiredSlots": [
         "child.name"
@@ -820,14 +830,19 @@
         "nature",
         "river",
         "bridge",
-        "civilization"
+        "hamlet"
       ],
       "lengthClass": "solo",
       "move": "a3_wi_wcs_02"
     },
     {
       "id": "a3_wi_wcs_03",
-      "occupationExclude": ["baker", "postman", "teacher", "coach"],
+      "occupationExclude": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
       "text": "Akşam bir kuş öttü. \"Duydun mu?\" dedi {{child.name}}. \"O benim arkadaşım.\"",
       "requiredSlots": [
         "child.name"
@@ -840,14 +855,14 @@
         "nature",
         "river",
         "bridge",
-        "civilization"
+        "hamlet"
       ],
       "lengthClass": "solo",
       "move": "a3_wi_wcs_03"
     },
     {
       "id": "a3_re_wcs_01",
-      "text": "{{child.name}} küvette gözlerini kapattı. Balıklar geldi, geçti, gitti. Sonra havlu geldi, sıcacıktı.",
+      "text": "{{child.name}} havlusuna sarıldı, gözlerini kapattı. Balıklar geldi, geçti, gitti. Havlu sıcacıktı.",
       "requiredSlots": [
         "child.name"
       ],

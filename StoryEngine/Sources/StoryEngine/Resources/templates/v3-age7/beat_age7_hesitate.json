@@ -162,7 +162,7 @@
         }
       ],
       "visualReview": "auto",
-      "text": "{{child.name}}'in kalbi biraz hızlı atıyordu. Elini göğsüne koyup saydı. {{companion.name}} kendi kalbini saymaya çalıştı ama hep şaşırdı. Buna ikisi birden güldü.",
+      "text": "{{child.name}}'in kalbi güm güm atıyordu. Elini göğsüne koyup saydı. {{companion.name}} kendi kalbini saymaya çalıştı ama hep şaşırdı. Buna ikisi birden güldü.",
       "requiredSlots": [
         "child.name",
         "companion.name"

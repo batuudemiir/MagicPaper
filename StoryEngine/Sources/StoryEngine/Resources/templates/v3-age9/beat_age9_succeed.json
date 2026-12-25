@@ -736,7 +736,12 @@
     },
     {
       "id": "a9_wi_scs_01",
-      "occupationExclude": ["baker", "postman", "teacher", "coach"],
+      "occupationExclude": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
       "visual": [
         {
           "subject": "companion",
@@ -758,15 +763,20 @@
         "nature",
         "river",
         "bridge",
-        "civilization"
+        "hamlet"
       ],
       "lengthClass": "solo",
       "move": "a9_wi_scs_01"
     },
     {
       "id": "a9_wi_scs_02",
-      "occupationExclude": ["baker", "postman", "teacher", "coach"],
-      "text": "Bunca sesin içinden {{child.name}} doğru olanı seçti ve oraya yürüdü. Otlar açıldı, güneş yere vurdu, her şey bir anda yerli yerine oturdu. Kuşlar susmadı bile, onlar için sıradan bir gündü. {{child.name}} için değildi.",
+      "occupationExclude": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
+      "text": "Bunca sesin içinden {{child.name}} doğru olanı seçti ve oraya yürüdü. Otlar açıldı, yol göründü, her şey bir anda yerli yerine oturdu. Kuşlar susmadı bile, onlar için sıradan bir gündü. {{child.name}} için değildi.",
       "requiredSlots": [
         "child.name"
       ],
@@ -778,15 +788,20 @@
         "nature",
         "river",
         "bridge",
-        "civilization"
+        "hamlet"
       ],
       "lengthClass": "solo",
       "move": "a9_wi_scs_02"
     },
     {
       "id": "a9_wi_scs_03",
-      "occupationExclude": ["baker", "postman", "teacher", "coach"],
-      "text": "Yağmur başladığında iş bitmişti. İlk damla {{child.name}}'in burnuna düştü, ikincisi yaptığı şeyin üstüne. İkisi de sağlam çıktı. {{child.name}} başını kaldırıp ağzını açtı ve üçüncü damlayı yakaladı. Günün en güzel damlası oydu.",
+      "occupationExclude": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
+      "text": "Damlalar düşmeye başladığında iş bitmişti. İlk damla {{child.name}}'in burnuna düştü, ikincisi yaptığı şeyin üstüne. İkisi de sağlam çıktı. {{child.name}} başını kaldırıp ağzını açtı ve üçüncü damlayı yakaladı. Günün en güzel damlası oydu.",
       "requiredSlots": [
         "child.name"
       ],
@@ -798,14 +813,14 @@
         "nature",
         "river",
         "bridge",
-        "civilization"
+        "hamlet"
       ],
       "lengthClass": "solo",
       "move": "a9_wi_scs_03"
     },
     {
       "id": "a9_ct_scs_01",
-      "text": "{{child.name}} doğru kapıyı çaldı, doğru soruyu sordu ve bu kez cevap \"belki\" diye başlamadı. İçinden bir şey hafifledi. Defterindeki soru işaretinin altına kocaman bir nokta koydu. Sokak yine kalabalık, yine gürültülüydü. {{child.name}} için ise bir an çok sessizdi.",
+      "text": "{{child.name}} doğru dükkâna girdi, doğru soruyu sordu ve bu kez cevap \"belki\" diye başlamadı. İçinden bir şey hafifledi. Defterindeki soru işaretinin altına kocaman bir nokta koydu. Sokak yine kalabalık, yine gürültülüydü. {{child.name}} için ise bir an çok sessizdi.",
       "requiredSlots": [
         "child.name"
       ],
@@ -817,7 +832,7 @@
     },
     {
       "id": "a9_ct_scs_02",
-      "text": "Oldu. {{child.name}} bunu birine anlatmak istedi ve döndü, bütün şehir oradaydı. Kime anlatacağını seçemedi. Sonunda simit satan adama anlattı. Adam sonuna kadar dinledi, başını salladı ve ona bir simit uzattı. \"Bu kutlama simidi,\" dedi.",
+      "text": "Oldu. {{child.name}} bunu birine anlatmak istedi ve döndü, bütün şehir oradaydı. Kime anlatacağını seçemedi. Sonunda simit satan adama anlattı. Adam sonuna kadar dinledi, başını salladı ve zilini bir kez çaldı. \"Bu da kutlama zili,\" dedi.",
       "requiredSlots": [
         "child.name"
       ],
@@ -966,7 +981,10 @@
         "coach"
       ],
       "lengthClass": "solo",
-      "move": "a9_jw_scs_01"
+      "move": "a9_jw_scs_01",
+      "natureRequire": [
+        "person"
+      ]
     },
     {
       "id": "a9_jw_scs_02",
@@ -990,7 +1008,10 @@
         "coach"
       ],
       "lengthClass": "solo",
-      "move": "a9_jw_scs_02"
+      "move": "a9_jw_scs_02",
+      "natureRequire": [
+        "person"
+      ]
     },
     {
       "id": "a9_jw_scs_03",
@@ -1005,7 +1026,10 @@
         "coach"
       ],
       "lengthClass": "solo",
-      "move": "a9_jw_scs_03"
+      "move": "a9_jw_scs_03",
+      "natureRequire": [
+        "person"
+      ]
     },
     {
       "id": "a9_jw_scs_04",
@@ -1020,7 +1044,10 @@
         "coach"
       ],
       "lengthClass": "solo",
-      "move": "a9_jw_scs_04"
+      "move": "a9_jw_scs_04",
+      "natureRequire": [
+        "person"
+      ]
     },
     {
       "id": "a9_jw_scs_05",
@@ -1035,7 +1062,10 @@
         "coach"
       ],
       "lengthClass": "solo",
-      "move": "a9_jw_scs_05"
+      "move": "a9_jw_scs_05",
+      "natureRequire": [
+        "person"
+      ]
     },
     {
       "id": "a9_jw_scs_06",
@@ -1059,7 +1089,10 @@
         "coach"
       ],
       "lengthClass": "solo",
-      "move": "a9_jw_scs_06"
+      "move": "a9_jw_scs_06",
+      "natureRequire": [
+        "person"
+      ]
     }
   ]
 }

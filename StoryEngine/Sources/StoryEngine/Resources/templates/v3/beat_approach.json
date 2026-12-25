@@ -132,7 +132,7 @@
     },
     {
       "id": "a5_ap_d02",
-      "text": "{{child.name}}'in ayakkabısı gıcırdıyordu. Ayakkabısını çıkardı, eline aldı ve çoraplarıyla yürüdü. Hiç ses çıkmadı. Yanına kadar geldi ve eğildi.",
+      "text": "{{child.name}}'in ayakkabısı gıcırdıyordu. Parmak ucuna kalktı, gıcırtı kesildi. Parmak ucunda, bir uzun bir kısa adımla yürüdü. Yanına kadar geldi ve eğildi.",
       "requiredSlots": [
         "child.name"
       ],

@@ -534,7 +534,12 @@
     },
     {
       "id": "a5_wi_scs_01",
-      "occupationExclude": ["baker", "postman", "teacher", "coach"],
+      "occupationExclude": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
       "text": "Oldu! {{child.name}} sevinçten bir çığlık attı. Otların içinden üç kuş birden havalandı, bir tur attı ve geri kondu. \"Pardon,\" dedi {{child.name}} onlara.",
       "requiredSlots": [
         "child.name"
@@ -547,15 +552,20 @@
         "nature",
         "river",
         "bridge",
-        "civilization"
+        "hamlet"
       ],
       "lengthClass": "solo",
       "move": "a5_wi_scs_01"
     },
     {
       "id": "a5_wi_scs_02",
-      "occupationExclude": ["baker", "postman", "teacher", "coach"],
-      "text": "Bu kez toprak da kaymadı, rüzgâr da karışmadı. {{child.name}} ellerini çırptı, kuru çamurlar döküldü. Yaptığı şey güneşin altında duruyordu, tam istediği gibi.",
+      "occupationExclude": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
+      "text": "Bu kez toprak da kaymadı, rüzgâr da karışmadı. {{child.name}} ellerini çırptı, kuru çamurlar döküldü. Yaptığı şey önünde duruyordu, tam istediği gibi.",
       "requiredSlots": [
         "child.name"
       ],
@@ -567,14 +577,19 @@
         "nature",
         "river",
         "bridge",
-        "civilization"
+        "hamlet"
       ],
       "lengthClass": "solo",
       "move": "a5_wi_scs_02"
     },
     {
       "id": "a5_wi_scs_03",
-      "occupationExclude": ["baker", "postman", "teacher", "coach"],
+      "occupationExclude": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
       "text": "{{child.name}} bittiğini görünce toprağın üstüne oturdu, umurunda değildi. Bir karınca dizine tırmandı. {{child.name}} ona da gösterdi. \"Bak, oldu.\"",
       "requiredSlots": [
         "child.name"
@@ -587,7 +602,7 @@
         "nature",
         "river",
         "bridge",
-        "civilization"
+        "hamlet"
       ],
       "lengthClass": "solo",
       "move": "a5_wi_scs_03"

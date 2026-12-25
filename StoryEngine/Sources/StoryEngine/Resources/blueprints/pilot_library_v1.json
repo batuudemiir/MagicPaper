@@ -1684,6 +1684,7 @@
       ],
       "isProperNoun": false,
       "hasPossessiveEnding": false,
+      "blocksSoftening": true,
       "titleName": "Kırmızı Top",
       "keepsakeName": "kırmızı top",
       "habitat": [
@@ -2185,6 +2186,7 @@
       ],
       "isProperNoun": false,
       "hasPossessiveEnding": false,
+      "blocksSoftening": true,
       "titleName": "Yanıp Sönen Top",
       "keepsakeName": "yanıp sönen top",
       "habitat": [
@@ -16782,6 +16784,9 @@
       "symbol": "figure.run",
       "requires": {
         "companion": [
+          "sports"
+        ],
+        "setting": [
           "sports"
         ],
         "discovery": [

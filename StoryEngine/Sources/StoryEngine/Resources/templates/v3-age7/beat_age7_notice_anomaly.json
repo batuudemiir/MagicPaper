@@ -657,7 +657,7 @@
         }
       ],
       "visualReview": "reviewed",
-      "text": "Güneş suya girince bin parçaya ayrılıyordu. {{child.name}} parçalardan birini gözüyle kovaladı. Işık sağa kaydı, sola kaydı, sonra durdu. Tam durduğu yerde {{discovery.name}} vardı.",
+      "text": "Suya düşen ışık bin parçaya ayrılıyordu. {{child.name}} parçalardan birini gözüyle kovaladı. Işık sağa kaydı, sola kaydı, sonra durdu. Tam durduğu yerde {{discovery.name}} vardı.",
       "requiredSlots": [
         "child.name",
         "discovery.name"
@@ -775,7 +775,12 @@
     },
     {
       "id": "a7_wi_nas_01",
-      "occupationExclude": ["baker", "postman", "teacher", "coach"],
+      "occupationExclude": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
       "visual": [
         {
           "subject": "discovery",
@@ -799,7 +804,7 @@
         "nature",
         "river",
         "bridge",
-        "civilization"
+        "hamlet"
       ],
       "discoveryTraits": [
         "isVisible"
@@ -809,7 +814,12 @@
     },
     {
       "id": "a7_wi_nas_02",
-      "occupationExclude": ["baker", "postman", "teacher", "coach"],
+      "occupationExclude": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
       "visual": [
         {
           "subject": "discovery",
@@ -833,14 +843,19 @@
         "nature",
         "river",
         "bridge",
-        "civilization"
+        "hamlet"
       ],
       "lengthClass": "solo",
       "move": "a7_wi_nas_02"
     },
     {
       "id": "a7_wi_nas_03",
-      "occupationExclude": ["baker", "postman", "teacher", "coach"],
+      "occupationExclude": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
       "visual": [
         {
           "subject": "discovery",
@@ -864,7 +879,7 @@
         "nature",
         "river",
         "bridge",
-        "civilization"
+        "hamlet"
       ],
       "lengthClass": "solo",
       "move": "a7_wi_nas_03"
@@ -942,7 +957,10 @@
         "coach"
       ],
       "lengthClass": "solo",
-      "move": "a7_jw_nas_01"
+      "move": "a7_jw_nas_01",
+      "natureRequire": [
+        "person"
+      ]
     },
     {
       "id": "a7_jw_nas_02",
@@ -968,7 +986,10 @@
         "coach"
       ],
       "lengthClass": "solo",
-      "move": "a7_jw_nas_02"
+      "move": "a7_jw_nas_02",
+      "natureRequire": [
+        "person"
+      ]
     },
     {
       "id": "a7_jw_nas_03",
@@ -994,7 +1015,10 @@
         "coach"
       ],
       "lengthClass": "solo",
-      "move": "a7_jw_nas_03"
+      "move": "a7_jw_nas_03",
+      "natureRequire": [
+        "person"
+      ]
     },
     {
       "id": "a7_jw_nas_04",
@@ -1020,7 +1044,10 @@
         "coach"
       ],
       "lengthClass": "solo",
-      "move": "a7_jw_nas_04"
+      "move": "a7_jw_nas_04",
+      "natureRequire": [
+        "person"
+      ]
     },
     {
       "id": "a7_jw_nas_05",
@@ -1034,7 +1061,7 @@
         }
       ],
       "visualReview": "reviewed",
-      "text": "{{child.name}} verilen işi bitirmişti: iki ekmek, bir pul. Eve dönerken yolu uzattı. İyi ki uzatmıştı, çünkü köşede {{discovery.name}} dikkatini çekti.",
+      "text": "{{child.name}} verilen işi bitirmişti: iki ekmek, bir pul. Eve dönmek için acelesi yoktu. Kaldırım taşlarını saya saya yürüdü. On dördüncü taşta {{discovery.name}} dikkatini çekti.",
       "requiredSlots": [
         "child.name",
         "discovery.name"
@@ -1046,7 +1073,10 @@
         "coach"
       ],
       "lengthClass": "solo",
-      "move": "a7_jw_nas_05"
+      "move": "a7_jw_nas_05",
+      "natureRequire": [
+        "person"
+      ]
     },
     {
       "id": "a7_jw_nas_06",
@@ -1072,7 +1102,10 @@
         "coach"
       ],
       "lengthClass": "solo",
-      "move": "a7_jw_nas_06"
+      "move": "a7_jw_nas_06",
+      "natureRequire": [
+        "person"
+      ]
     }
   ]
 }

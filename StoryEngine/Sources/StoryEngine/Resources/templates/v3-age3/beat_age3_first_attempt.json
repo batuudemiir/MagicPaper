@@ -502,7 +502,12 @@
     },
     {
       "id": "a3_wi_fap_01",
-      "occupationExclude": ["baker", "postman", "teacher", "coach"],
+      "occupationExclude": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
       "text": "{{child.name}} otların altına baktı. Orada bir böcek vardı.",
       "requiredSlots": [
         "child.name"
@@ -515,14 +520,19 @@
         "nature",
         "river",
         "bridge",
-        "civilization"
+        "hamlet"
       ],
       "lengthClass": "paired",
       "move": "a3_wi_fap_01"
     },
     {
       "id": "a3_wi_fap_02",
-      "occupationExclude": ["baker", "postman", "teacher", "coach"],
+      "occupationExclude": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
       "text": "{{child.name}} çok uğraştı. Elleri çamur oldu ama olmadı.",
       "requiredSlots": [
         "child.name"
@@ -535,14 +545,19 @@
         "nature",
         "river",
         "bridge",
-        "civilization"
+        "hamlet"
       ],
       "lengthClass": "paired",
       "move": "a3_wi_fap_02"
     },
     {
       "id": "a3_wi_fap_03",
-      "occupationExclude": ["baker", "postman", "teacher", "coach"],
+      "occupationExclude": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
       "text": "Önce taşı kaldırdılar. Altında yalnız toprak vardı.",
       "requiredSlots": [],
       "settingTags": [
@@ -553,14 +568,19 @@
         "nature",
         "river",
         "bridge",
-        "civilization"
+        "hamlet"
       ],
       "lengthClass": "paired",
       "move": "a3_wi_fap_03"
     },
     {
       "id": "a3_wi_fas_01",
-      "occupationExclude": ["baker", "postman", "teacher", "coach"],
+      "occupationExclude": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
       "text": "{{child.name}} dalla dürttü. Olmadı. Dalı bıraktı, eliyle denedi. Eli çamur oldu, iş olmadı.",
       "requiredSlots": [
         "child.name"
@@ -573,14 +593,19 @@
         "nature",
         "river",
         "bridge",
-        "civilization"
+        "hamlet"
       ],
       "lengthClass": "solo",
       "move": "a3_wi_fas_01"
     },
     {
       "id": "a3_wi_fas_02",
-      "occupationExclude": ["baker", "postman", "teacher", "coach"],
+      "occupationExclude": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
       "text": "{{child.name}} üfledi, otlar eğildi. Sonra otlar yine kalktı. Hiçbir şey değişmemişti.",
       "requiredSlots": [
         "child.name"
@@ -593,14 +618,19 @@
         "nature",
         "river",
         "bridge",
-        "civilization"
+        "hamlet"
       ],
       "lengthClass": "solo",
       "move": "a3_wi_fas_02"
     },
     {
       "id": "a3_wi_fas_03",
-      "occupationExclude": ["baker", "postman", "teacher", "coach"],
+      "occupationExclude": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
       "text": "\"Kuş gibi yapayım,\" dedi {{child.name}}. Kollarını çırptı, çırptı. Ayakları yerden hiç kalkmadı.",
       "requiredSlots": [
         "child.name"
@@ -613,7 +643,7 @@
         "nature",
         "river",
         "bridge",
-        "civilization"
+        "hamlet"
       ],
       "lengthClass": "solo",
       "move": "a3_wi_fas_03"
@@ -644,7 +674,7 @@
     },
     {
       "id": "a3_ct_fap_03",
-      "text": "Önce bir kapıyı çaldılar. Kapı yanlış kapıydı.",
+      "text": "Önce bir köşeye baktılar. Köşe yanlış köşeydi.",
       "requiredSlots": [],
       "settingTags": [
         "city"
@@ -760,7 +790,7 @@
     },
     {
       "id": "a3_hs_fap_01",
-      "text": "{{child.name}} eski taşı itti. Taş hiç aldırmadı.",
+      "text": "{{child.name}} eski taşa seslendi. Taş hiç aldırmadı.",
       "requiredSlots": [
         "child.name"
       ],

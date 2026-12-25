@@ -471,7 +471,7 @@
     },
     {
       "id": "a3_se_cmp_03",
-      "text": "\"Mavinin en koyusuna bakalım,\" dedi {{child.name}}.",
+      "text": "\"Kıyıdaki maviye bakalım,\" dedi {{child.name}}.",
       "requiredSlots": [
         "child.name"
       ],
@@ -563,7 +563,12 @@
     },
     {
       "id": "a3_wi_cms_01",
-      "occupationExclude": ["baker", "postman", "teacher", "coach"],
+      "occupationExclude": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
       "text": "{{child.name}} yumuşak bir yer buldu, oturdu. \"Kuşlar gibi beklerim,\" dedi. Kuşlar da oradaydı.",
       "requiredSlots": [
         "child.name"
@@ -576,14 +581,19 @@
         "nature",
         "river",
         "bridge",
-        "civilization"
+        "hamlet"
       ],
       "lengthClass": "solo",
       "move": "a3_wi_cms_01"
     },
     {
       "id": "a3_wi_cms_02",
-      "occupationExclude": ["baker", "postman", "teacher", "coach"],
+      "occupationExclude": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
       "text": "{{child.name}} cebindeki taşları yere dizdi. \"Bunlar burada dursun,\" dedi. \"Ben de buradayım.\"",
       "requiredSlots": [
         "child.name"
@@ -596,14 +606,19 @@
         "nature",
         "river",
         "bridge",
-        "civilization"
+        "hamlet"
       ],
       "lengthClass": "solo",
       "move": "a3_wi_cms_02"
     },
     {
       "id": "a3_wi_cms_03",
-      "occupationExclude": ["baker", "postman", "teacher", "coach"],
+      "occupationExclude": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
       "text": "Bir kuş uçup gitti. {{child.name}} gitmedi. \"Ben kalıyorum,\" dedi ve kollarını sıvadı.",
       "requiredSlots": [
         "child.name"
@@ -616,14 +631,19 @@
         "nature",
         "river",
         "bridge",
-        "civilization"
+        "hamlet"
       ],
       "lengthClass": "solo",
       "move": "a3_wi_cms_03"
     },
     {
       "id": "a3_wi_cmp_01",
-      "occupationExclude": ["baker", "postman", "teacher", "coach"],
+      "occupationExclude": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
       "text": "{{child.name}} çizmelerini yere vurdu. \"Haydi,\" dedi.",
       "requiredSlots": [
         "child.name"
@@ -636,14 +656,19 @@
         "nature",
         "river",
         "bridge",
-        "civilization"
+        "hamlet"
       ],
       "lengthClass": "paired",
       "move": "a3_wi_cmp_01"
     },
     {
       "id": "a3_wi_cmp_02",
-      "occupationExclude": ["baker", "postman", "teacher", "coach"],
+      "occupationExclude": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
       "text": "\"Karınca gibi gideriz,\" dedi {{child.name}}. \"Adım adım.\"",
       "requiredSlots": [
         "child.name"
@@ -656,14 +681,19 @@
         "nature",
         "river",
         "bridge",
-        "civilization"
+        "hamlet"
       ],
       "lengthClass": "paired",
       "move": "a3_wi_cmp_02"
     },
     {
       "id": "a3_wi_cmp_03",
-      "occupationExclude": ["baker", "postman", "teacher", "coach"],
+      "occupationExclude": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
       "text": "{{child.name}} yerden bir dal aldı. \"Yola çıkalım!\"",
       "requiredSlots": [
         "child.name"
@@ -676,7 +706,7 @@
         "nature",
         "river",
         "bridge",
-        "civilization"
+        "hamlet"
       ],
       "lengthClass": "paired",
       "move": "a3_wi_cmp_03"

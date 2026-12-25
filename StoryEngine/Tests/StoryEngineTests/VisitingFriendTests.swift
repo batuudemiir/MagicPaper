@@ -109,4 +109,16 @@ final class VisitingFriendTests: XCTestCase {
             XCTAssertGreaterThanOrEqual(count, 6, cell)
         }
     }
+
+    /// Oralı gibi konuşan satır işaretli olmalı; işaretsizse konuk da söyler.
+    func testALineSpokenByALocalIsMarked() throws {
+        let phrases = ["burada böyle", "buranın selam", "buranın kuş", "buranın şarkı", "senin ülken", "uzaktan gelmiş"]
+        let lines = try Self.catalog.get().templates
+            .filter { $0.realizesBeat == .meetCompanion || $0.realizesBeat == .companionOffers }
+            .flatMap(\.variants).filter { !$0.settingTags.isEmpty && !$0.localCompanionOnly }
+        for line in lines {
+            let text = line.text.lowercased(with: Locale(identifier: "tr_TR"))
+            XCTAssertNil(phrases.first(where: text.contains), "\(line.id): \(line.text)")
+        }
+    }
 }

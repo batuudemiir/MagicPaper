@@ -103,7 +103,7 @@
         }
       ],
       "visualReview": "auto",
-      "text": "{{child.name}} her sabah aynı saatte geldi ve kapağının arkasına bir çizgi attığı defterini açtı. Dördüncü çizgide bir değişiklik yoktu. Beşincide de. Altıncı sabah çizgiyi çekmeyi unuttu, çünkü {{companion.name}} onu ayakta karşılamıştı.",
+      "text": "{{child.name}} her sabah aynı saatte geldi ve defterinin arka kapağına bir çizgi attı. Dördüncü çizgide bir değişiklik yoktu. Beşincide de. Altıncı sabah çizgiyi çekmeyi unuttu, çünkü {{companion.name}} onu ayakta karşılamıştı.",
       "requiredSlots": [
         "child.name",
         "companion.name"

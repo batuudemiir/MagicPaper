@@ -228,7 +228,7 @@
         }
       ],
       "visualReview": "auto",
-      "text": "\"Rüzgâr çok esiyor,\" dedi {{companion.name}}. Biraz titredi.",
+      "text": "\"Burası çok büyük,\" dedi {{companion.name}}. Biraz titredi.",
       "requiredSlots": [
         "companion.name"
       ],
@@ -604,7 +604,7 @@
         }
       ],
       "visualReview": "auto",
-      "text": "\"Ben buradan ayrılamam,\" dedi {{companion.name}}. \"Sen sorar mısın?\"",
+      "text": "\"Bunu tek başıma bulamam,\" dedi {{companion.name}}. \"Birlikte soralım mı?\"",
       "requiredSlots": [
         "companion.name"
       ],

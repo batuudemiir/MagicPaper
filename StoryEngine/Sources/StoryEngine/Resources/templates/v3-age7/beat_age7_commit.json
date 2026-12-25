@@ -238,8 +238,13 @@
     },
     {
       "id": "a7_wi_cmp_01",
-      "occupationExclude": ["baker", "postman", "teacher", "coach"],
-      "text": "{{child.name}} çantasından ipini çıkarıp beline bağladı. \"Uzun sürebilir,\" dedi, \"ama vaktimiz var.\"",
+      "occupationExclude": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
+      "text": "{{child.name}} çantasının askılarını sıktı. \"Uzun sürebilir,\" dedi, \"ama vaktimiz var.\"",
       "requiredSlots": [
         "child.name"
       ],
@@ -251,14 +256,19 @@
         "nature",
         "river",
         "bridge",
-        "civilization"
+        "hamlet"
       ],
       "lengthClass": "paired",
       "move": "a7_wi_cmp_01"
     },
     {
       "id": "a7_wi_cmp_02",
-      "occupationExclude": ["baker", "postman", "teacher", "coach"],
+      "occupationExclude": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
       "text": "\"Dal kırmak yok, taş taşımak serbest,\" dedi {{child.name}}. Kurallar belliyse başlayabilirlerdi.",
       "requiredSlots": [
         "child.name"
@@ -271,14 +281,19 @@
         "nature",
         "river",
         "bridge",
-        "civilization"
+        "hamlet"
       ],
       "lengthClass": "paired",
       "move": "a7_wi_cmp_02"
     },
     {
       "id": "a7_wi_cmp_03",
-      "occupationExclude": ["baker", "postman", "teacher", "coach"],
+      "occupationExclude": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
       "text": "{{child.name}} yere bir ok çizdi ve üstünden atladı. Artık ok nereyi gösteriyorsa oraya gideceklerdi.",
       "requiredSlots": [
         "child.name"
@@ -291,14 +306,14 @@
         "nature",
         "river",
         "bridge",
-        "civilization"
+        "hamlet"
       ],
       "lengthClass": "paired",
       "move": "a7_wi_cmp_03"
     },
     {
       "id": "a7_ct_cmp_01",
-      "text": "\"Bu şehirde bir milyon ses var,\" dedi {{child.name}}, \"ama ben birini arıyorum.\" Yürümeye başladı.",
+      "text": "\"Bu şehirde bir milyon ses var,\" dedi {{child.name}}, \"ama ben tek bir sesi arıyorum.\" Yürümeye başladı.",
       "requiredSlots": [
         "child.name"
       ],
@@ -310,7 +325,7 @@
     },
     {
       "id": "a7_ct_cmp_02",
-      "text": "{{child.name}} haritayı katlayıp cebine koydu. \"Sora sora gideriz,\" dedi ve ilk kapıya yöneldi.",
+      "text": "{{child.name}} haritayı katlayıp cebine koydu. \"Sora sora gideriz,\" dedi ve ilk dükkâna yöneldi.",
       "requiredSlots": [
         "child.name"
       ],
@@ -441,7 +456,10 @@
         "coach"
       ],
       "lengthClass": "paired",
-      "move": "a7_jw_cmp_01"
+      "move": "a7_jw_cmp_01",
+      "natureRequire": [
+        "person"
+      ]
     },
     {
       "id": "a7_jw_cmp_02",
@@ -456,7 +474,10 @@
         "coach"
       ],
       "lengthClass": "paired",
-      "move": "a7_jw_cmp_02"
+      "move": "a7_jw_cmp_02",
+      "natureRequire": [
+        "person"
+      ]
     },
     {
       "id": "a7_jw_cmp_03",
@@ -471,7 +492,10 @@
         "coach"
       ],
       "lengthClass": "paired",
-      "move": "a7_jw_cmp_03"
+      "move": "a7_jw_cmp_03",
+      "natureRequire": [
+        "person"
+      ]
     },
     {
       "id": "a7_jw_cmp_04",
@@ -495,7 +519,10 @@
         "coach"
       ],
       "lengthClass": "paired",
-      "move": "a7_jw_cmp_04"
+      "move": "a7_jw_cmp_04",
+      "natureRequire": [
+        "person"
+      ]
     },
     {
       "id": "a7_jw_cmp_05",
@@ -510,7 +537,10 @@
         "coach"
       ],
       "lengthClass": "paired",
-      "move": "a7_jw_cmp_05"
+      "move": "a7_jw_cmp_05",
+      "natureRequire": [
+        "person"
+      ]
     },
     {
       "id": "a7_jw_cmp_06",
@@ -525,7 +555,10 @@
         "coach"
       ],
       "lengthClass": "paired",
-      "move": "a7_jw_cmp_06"
+      "move": "a7_jw_cmp_06",
+      "natureRequire": [
+        "person"
+      ]
     }
   ]
 }

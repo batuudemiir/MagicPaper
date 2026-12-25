@@ -205,7 +205,12 @@
     },
     {
       "id": "a7_wi_obp_01",
-      "occupationExclude": ["baker", "postman", "teacher", "coach"],
+      "occupationExclude": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
       "text": "Ama iz sert toprakta bitiyordu. Oradan sonrası için tahmin etmek gerekiyordu.",
       "requiredSlots": [],
       "settingTags": [
@@ -216,14 +221,19 @@
         "nature",
         "river",
         "bridge",
-        "civilization"
+        "hamlet"
       ],
       "lengthClass": "paired",
       "move": "a7_wi_obp_01"
     },
     {
       "id": "a7_wi_obp_02",
-      "occupationExclude": ["baker", "postman", "teacher", "coach"],
+      "occupationExclude": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
       "text": "Ama burada her şey saklanmayı biliyordu. Dal sandıkları şey yürüyüp gitti.",
       "requiredSlots": [],
       "settingTags": [
@@ -234,14 +244,19 @@
         "nature",
         "river",
         "bridge",
-        "civilization"
+        "hamlet"
       ],
       "lengthClass": "paired",
       "move": "a7_wi_obp_02"
     },
     {
       "id": "a7_wi_obp_03",
-      "occupationExclude": ["baker", "postman", "teacher", "coach"],
+      "occupationExclude": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
       "text": "Ama rüzgâr sesi bir oraya, bir buraya taşıyordu. Kulaklarına güvenemiyorlardı.",
       "requiredSlots": [],
       "settingTags": [
@@ -252,7 +267,7 @@
         "nature",
         "river",
         "bridge",
-        "civilization"
+        "hamlet"
       ],
       "lengthClass": "paired",
       "move": "a7_wi_obp_03"
@@ -397,7 +412,10 @@
         "coach"
       ],
       "lengthClass": "paired",
-      "move": "a7_jw_obp_01"
+      "move": "a7_jw_obp_01",
+      "natureRequire": [
+        "person"
+      ]
     },
     {
       "id": "a7_jw_obp_02",
@@ -412,7 +430,10 @@
         "coach"
       ],
       "lengthClass": "paired",
-      "move": "a7_jw_obp_02"
+      "move": "a7_jw_obp_02",
+      "natureRequire": [
+        "person"
+      ]
     },
     {
       "id": "a7_jw_obp_03",
@@ -427,7 +448,10 @@
         "coach"
       ],
       "lengthClass": "paired",
-      "move": "a7_jw_obp_03"
+      "move": "a7_jw_obp_03",
+      "natureRequire": [
+        "person"
+      ]
     },
     {
       "id": "a7_jw_obp_04",
@@ -440,7 +464,10 @@
         "coach"
       ],
       "lengthClass": "paired",
-      "move": "a7_jw_obp_04"
+      "move": "a7_jw_obp_04",
+      "natureRequire": [
+        "person"
+      ]
     },
     {
       "id": "a7_jw_obp_05",
@@ -455,7 +482,10 @@
         "coach"
       ],
       "lengthClass": "paired",
-      "move": "a7_jw_obp_05"
+      "move": "a7_jw_obp_05",
+      "natureRequire": [
+        "person"
+      ]
     },
     {
       "id": "a7_jw_obp_06",
@@ -479,7 +509,10 @@
         "coach"
       ],
       "lengthClass": "paired",
-      "move": "a7_jw_obp_06"
+      "move": "a7_jw_obp_06",
+      "natureRequire": [
+        "person"
+      ]
     }
   ]
 }

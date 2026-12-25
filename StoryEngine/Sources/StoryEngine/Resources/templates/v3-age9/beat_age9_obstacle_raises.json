@@ -547,7 +547,12 @@
     },
     {
       "id": "a9_wi_obs_01",
-      "occupationExclude": ["baker", "postman", "teacher", "coach"],
+      "occupationExclude": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
       "text": "Burada hiçbir şey olduğu yerde durmuyordu. Otlar yatıp kalkıyor, gölgeler yer değiştiriyor, bir taş bile bakınca kıpırdayıp böcek oluyordu. {{child.name}} bir işaret seçti, arkasını döndü, geri döndüğünde işareti bulamadı. Ya biri taşımıştı ya da işaretin ayakları vardı.",
       "requiredSlots": [
         "child.name"
@@ -560,14 +565,19 @@
         "nature",
         "river",
         "bridge",
-        "civilization"
+        "hamlet"
       ],
       "lengthClass": "solo",
       "move": "a9_wi_obs_01"
     },
     {
       "id": "a9_wi_obs_02",
-      "occupationExclude": ["baker", "postman", "teacher", "coach"],
+      "occupationExclude": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
       "text": "Toprak bir ipucu veriyor, ikincisini saklıyordu. {{child.name}} diz çöktü, yan yatan otlara baktı. Buradan bir şey geçmişti ama ne zaman, hangi yöne? Rüzgârın yatırdığı otla ayağın yatırdığı otu ayırmaya çalıştı. İkisi de aynı görünüyordu.",
       "requiredSlots": [
         "child.name"
@@ -580,14 +590,19 @@
         "nature",
         "river",
         "bridge",
-        "civilization"
+        "hamlet"
       ],
       "lengthClass": "solo",
       "move": "a9_wi_obs_02"
     },
     {
       "id": "a9_wi_obs_03",
-      "occupationExclude": ["baker", "postman", "teacher", "coach"],
+      "occupationExclude": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
       "visual": [
         {
           "subject": "companion",
@@ -609,14 +624,19 @@
         "nature",
         "river",
         "bridge",
-        "civilization"
+        "hamlet"
       ],
       "lengthClass": "solo",
       "move": "a9_wi_obs_03"
     },
     {
       "id": "a9_wi_obp_01",
-      "occupationExclude": ["baker", "postman", "teacher", "coach"],
+      "occupationExclude": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
       "text": "Ama yağmur bulutu yaklaşıyordu. {{child.name}} parmağını ıslatıp havaya kaldırdı, rüzgâr onu tam da buraya doğru getiriyordu.",
       "requiredSlots": [
         "child.name"
@@ -629,14 +649,19 @@
         "nature",
         "river",
         "bridge",
-        "civilization"
+        "hamlet"
       ],
       "lengthClass": "paired",
       "move": "a9_wi_obp_01"
     },
     {
       "id": "a9_wi_obp_02",
-      "occupationExclude": ["baker", "postman", "teacher", "coach"],
+      "occupationExclude": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
       "text": "Ama izler ikiye ayrılıyordu. Biri taze, biri eskiydi ve {{child.name}} hangisinin hangisi olduğundan emin değildi.",
       "requiredSlots": [
         "child.name"
@@ -649,14 +674,19 @@
         "nature",
         "river",
         "bridge",
-        "civilization"
+        "hamlet"
       ],
       "lengthClass": "paired",
       "move": "a9_wi_obp_02"
     },
     {
       "id": "a9_wi_obp_03",
-      "occupationExclude": ["baker", "postman", "teacher", "coach"],
+      "occupationExclude": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
       "text": "Ama burada bağırmak olmazdı, kuşlar yuvadaydı. Ne yapacaklarsa bunu sessizce ve başka bir yoldan yapacaklardı.",
       "requiredSlots": [],
       "settingTags": [
@@ -667,7 +697,7 @@
         "nature",
         "river",
         "bridge",
-        "civilization"
+        "hamlet"
       ],
       "lengthClass": "paired",
       "move": "a9_wi_obp_03"
@@ -788,7 +818,7 @@
     },
     {
       "id": "a9_cn_obs_03",
-      "text": "Herkes yardım etmek istiyordu, asıl güçlük de buradan çıktı. Biri kolundan tutup sağa götürdü, biri eline yiyecek tutuşturdu, biri kuzenini çağırdı. {{child.name}} hepsine teşekkür etti. Beş dakika sonra çevresi doluydu, sorusu ise hâlâ ortada duruyordu.",
+      "text": "Herkes yardım etmek istiyordu, asıl güçlük de buradan çıktı. Biri sağı gösterdi, biri kâğıda bir ok çizdi, biri kuzenini çağırdı. {{child.name}} hepsine teşekkür etti. Beş dakika sonra çevresi doluydu, sorusu ise hâlâ ortada duruyordu.",
       "requiredSlots": [
         "child.name"
       ],
@@ -935,7 +965,7 @@
         }
       ],
       "visualReview": "auto",
-      "text": "Burada soracak kimse çoktu ama hepsi balıktı. {{child.name}} birine yaklaştı, bütün sürü döndü. Öbürüne yaklaştı, o da mercanın içine girdi. Kum havalanmış, ışık azalmıştı. {{companion.name}} durulmasını beklemeyi önerdi. Beklediler, bu kez de neye baktıklarını unuttular.",
+      "text": "Burada soru soracak çok kişi vardı ama hepsi balıktı. {{child.name}} birine yaklaştı, bütün sürü döndü. Öbürüne yaklaştı, o da mercanın içine girdi. Kum havalanmış, ışık azalmıştı. {{companion.name}} durulmasını beklemeyi önerdi. Beklediler, bu kez de neye baktıklarını unuttular.",
       "requiredSlots": [
         "child.name",
         "companion.name"
@@ -992,7 +1022,10 @@
         "coach"
       ],
       "lengthClass": "solo",
-      "move": "a9_jw_obs_01"
+      "move": "a9_jw_obs_01",
+      "natureRequire": [
+        "person"
+      ]
     },
     {
       "id": "a9_jw_obs_02",
@@ -1007,7 +1040,10 @@
         "coach"
       ],
       "lengthClass": "solo",
-      "move": "a9_jw_obs_02"
+      "move": "a9_jw_obs_02",
+      "natureRequire": [
+        "person"
+      ]
     },
     {
       "id": "a9_jw_obs_03",
@@ -1031,7 +1067,10 @@
         "coach"
       ],
       "lengthClass": "solo",
-      "move": "a9_jw_obs_03"
+      "move": "a9_jw_obs_03",
+      "natureRequire": [
+        "person"
+      ]
     },
     {
       "id": "a9_jw_obs_04",
@@ -1046,7 +1085,10 @@
         "coach"
       ],
       "lengthClass": "solo",
-      "move": "a9_jw_obs_04"
+      "move": "a9_jw_obs_04",
+      "natureRequire": [
+        "person"
+      ]
     },
     {
       "id": "a9_jw_obs_05",
@@ -1061,7 +1103,10 @@
         "coach"
       ],
       "lengthClass": "solo",
-      "move": "a9_jw_obs_05"
+      "move": "a9_jw_obs_05",
+      "natureRequire": [
+        "person"
+      ]
     },
     {
       "id": "a9_jw_obs_06",
@@ -1076,7 +1121,10 @@
         "coach"
       ],
       "lengthClass": "solo",
-      "move": "a9_jw_obs_06"
+      "move": "a9_jw_obs_06",
+      "natureRequire": [
+        "person"
+      ]
     }
   ]
 }

@@ -1064,7 +1064,12 @@
     },
     {
       "id": "a7_wi_wcp_01",
-      "occupationExclude": ["baker", "postman", "teacher", "coach"],
+      "occupationExclude": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
       "text": "{{child.name}} eve girmeden üstündeki dikenleri tek tek ayıkladı. On yedi taneydi, hepsinin geldiği yeri biliyordu.",
       "requiredSlots": [
         "child.name"
@@ -1077,15 +1082,20 @@
         "nature",
         "river",
         "bridge",
-        "civilization"
+        "hamlet"
       ],
       "lengthClass": "paired",
       "move": "a7_wi_wcp_01"
     },
     {
       "id": "a7_wi_wcp_02",
-      "occupationExclude": ["baker", "postman", "teacher", "coach"],
-      "text": "Yağmur çiselemeye başladı. {{child.name}} pencereden baktı ve karıncaların çoktan yuvada olduğunu düşündü.",
+      "occupationExclude": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
+      "text": "Dışarıda ince bir çisenti başladı. {{child.name}} pencereden baktı ve karıncaların çoktan yuvada olduğunu düşündü.",
       "requiredSlots": [
         "child.name"
       ],
@@ -1097,14 +1107,19 @@
         "nature",
         "river",
         "bridge",
-        "civilization"
+        "hamlet"
       ],
       "lengthClass": "paired",
       "move": "a7_wi_wcp_02"
     },
     {
       "id": "a7_wi_wcp_03",
-      "occupationExclude": ["baker", "postman", "teacher", "coach"],
+      "occupationExclude": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
       "text": "{{child.name}} sabah topladığı dalı duvara dayadı. Odada bir dal, dışarıda koca bir gün kalmıştı.",
       "requiredSlots": [
         "child.name"
@@ -1117,14 +1132,19 @@
         "nature",
         "river",
         "bridge",
-        "civilization"
+        "hamlet"
       ],
       "lengthClass": "paired",
       "move": "a7_wi_wcp_03"
     },
     {
       "id": "a7_wi_wcs_01",
-      "occupationExclude": ["baker", "postman", "teacher", "coach"],
+      "occupationExclude": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
       "text": "Akşam {{child.name}} pencereyi açtı ve ıslık çaldı. Uzaktan bir kuş cevap verdi. Aynı kuş muydu, bilmiyordu. Yine de bir kez daha çaldı, sonra pencereyi kapattı.",
       "requiredSlots": [
         "child.name"
@@ -1137,14 +1157,19 @@
         "nature",
         "river",
         "bridge",
-        "civilization"
+        "hamlet"
       ],
       "lengthClass": "solo",
       "move": "a7_wi_wcs_01"
     },
     {
       "id": "a7_wi_wcs_02",
-      "occupationExclude": ["baker", "postman", "teacher", "coach"],
+      "occupationExclude": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
       "text": "{{child.name}} çizmelerini ters çevirdi. Birinden bir çakıl, öbüründen kuru bir ot düştü. İkisini bir kutuya koydu ve kutunun kapağına bugünün tarihini yazdı.",
       "requiredSlots": [
         "child.name"
@@ -1157,14 +1182,19 @@
         "nature",
         "river",
         "bridge",
-        "civilization"
+        "hamlet"
       ],
       "lengthClass": "solo",
       "move": "a7_wi_wcs_02"
     },
     {
       "id": "a7_wi_wcs_03",
-      "occupationExclude": ["baker", "postman", "teacher", "coach"],
+      "occupationExclude": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
       "text": "{{child.name}} yatakta hâlâ hışırtıları dinliyordu. Bu kez ses yorganındandı. Bir hışırtı sağdan, bir hışırtı soldan. Üçüncüsünü duymadan uyudu.",
       "requiredSlots": [
         "child.name"
@@ -1177,7 +1207,7 @@
         "nature",
         "river",
         "bridge",
-        "civilization"
+        "hamlet"
       ],
       "lengthClass": "solo",
       "move": "a7_wi_wcs_03"
@@ -1208,7 +1238,7 @@
     },
     {
       "id": "a7_re_wcs_01",
-      "text": "Akşam {{child.name}} bir kâğıda balıkları çizdi, hepsi aynı yöne bakıyordu. Birini ters çevirdi. O geride kalandı. Yanına da kendini çizdi, böylece ikisi oldular.",
+      "text": "Akşam {{child.name}} bir kâğıda balıkları çizdi, hepsi aynı yöne bakıyordu. Birini ters çevirdi. O geride kalandı. Yanına da kendini çizdi, böylece iki kişi oldular.",
       "requiredSlots": [
         "child.name"
       ],
@@ -1243,7 +1273,10 @@
         "coach"
       ],
       "lengthClass": "solo",
-      "move": "a7_jw_wcs_01"
+      "move": "a7_jw_wcs_01",
+      "natureRequire": [
+        "person"
+      ]
     },
     {
       "id": "a7_jw_wcs_02",
@@ -1258,7 +1291,10 @@
         "coach"
       ],
       "lengthClass": "solo",
-      "move": "a7_jw_wcs_02"
+      "move": "a7_jw_wcs_02",
+      "natureRequire": [
+        "person"
+      ]
     },
     {
       "id": "a7_jw_wcs_03",
@@ -1282,7 +1318,10 @@
         "coach"
       ],
       "lengthClass": "solo",
-      "move": "a7_jw_wcs_03"
+      "move": "a7_jw_wcs_03",
+      "natureRequire": [
+        "person"
+      ]
     },
     {
       "id": "a7_jw_wcs_04",
@@ -1306,7 +1345,10 @@
         "coach"
       ],
       "lengthClass": "solo",
-      "move": "a7_jw_wcs_04"
+      "move": "a7_jw_wcs_04",
+      "natureRequire": [
+        "person"
+      ]
     },
     {
       "id": "a7_jw_wcs_05",
@@ -1321,7 +1363,10 @@
         "coach"
       ],
       "lengthClass": "solo",
-      "move": "a7_jw_wcs_05"
+      "move": "a7_jw_wcs_05",
+      "natureRequire": [
+        "person"
+      ]
     },
     {
       "id": "a7_jw_wcs_06",
@@ -1336,7 +1381,10 @@
         "coach"
       ],
       "lengthClass": "solo",
-      "move": "a7_jw_wcs_06"
+      "move": "a7_jw_wcs_06",
+      "natureRequire": [
+        "person"
+      ]
     }
   ]
 }

@@ -1278,7 +1278,12 @@
     },
     {
       "id": "a7_wi_mcp_01",
-      "occupationExclude": ["baker", "postman", "teacher", "coach"],
+      "occupationExclude": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
       "visual": [
         {
           "subject": "companion",
@@ -1303,7 +1308,7 @@
         "nature",
         "river",
         "bridge",
-        "civilization"
+        "hamlet"
       ],
       "natureRequire": [
         "animal",
@@ -1314,7 +1319,12 @@
     },
     {
       "id": "a7_wi_mcp_02",
-      "occupationExclude": ["baker", "postman", "teacher", "coach"],
+      "occupationExclude": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
       "visual": [
         {
           "subject": "companion",
@@ -1339,7 +1349,7 @@
         "nature",
         "river",
         "bridge",
-        "civilization"
+        "hamlet"
       ],
       "natureRequire": [
         "animal",
@@ -1350,7 +1360,12 @@
     },
     {
       "id": "a7_wi_mcp_03",
-      "occupationExclude": ["baker", "postman", "teacher", "coach"],
+      "occupationExclude": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
       "visual": [
         {
           "subject": "companion",
@@ -1375,7 +1390,7 @@
         "nature",
         "river",
         "bridge",
-        "civilization"
+        "hamlet"
       ],
       "natureRequire": [
         "animal",
@@ -1386,7 +1401,12 @@
     },
     {
       "id": "a7_wi_mcs_01",
-      "occupationExclude": ["baker", "postman", "teacher", "coach"],
+      "occupationExclude": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
       "visual": [
         {
           "subject": "companion",
@@ -1397,7 +1417,7 @@
         }
       ],
       "visualReview": "auto",
-      "text": "{{child.name}} taşların üstünden seke seke geliyordu. Son taş doluydu. {{companion.name}} adında bir {{companion.type}} üstünde oturmuş güneşleniyordu. \"Geçiş ücreti bir fındık,\" dedi. {{child.name}} ceplerini yokladı, bir düğme buldu. Düğme de geçerliydi.",
+      "text": "{{child.name}} taşların üstünden seke seke geliyordu. Son taş doluydu. {{companion.name}} adında bir {{companion.type}} üstünde oturmuş keyif yapıyordu. \"Geçiş ücreti bir fındık,\" dedi. {{child.name}} ceplerini yokladı, bir düğme buldu. Düğme de geçerliydi.",
       "requiredSlots": [
         "child.name",
         "companion.name",
@@ -1411,7 +1431,7 @@
         "nature",
         "river",
         "bridge",
-        "civilization"
+        "hamlet"
       ],
       "natureRequire": [
         "animal",
@@ -1422,7 +1442,12 @@
     },
     {
       "id": "a7_wi_mcs_02",
-      "occupationExclude": ["baker", "postman", "teacher", "coach"],
+      "occupationExclude": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
       "visual": [
         {
           "subject": "companion",
@@ -1447,7 +1472,7 @@
         "nature",
         "river",
         "bridge",
-        "civilization"
+        "hamlet"
       ],
       "natureRequire": [
         "animal",
@@ -1458,7 +1483,12 @@
     },
     {
       "id": "a7_wi_mcs_03",
-      "occupationExclude": ["baker", "postman", "teacher", "coach"],
+      "occupationExclude": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
       "visual": [
         {
           "subject": "companion",
@@ -1483,7 +1513,7 @@
         "nature",
         "river",
         "bridge",
-        "civilization"
+        "hamlet"
       ],
       "natureRequire": [
         "animal",
@@ -1504,7 +1534,7 @@
         }
       ],
       "visualReview": "auto",
-      "text": "\"Üç saattir aynı yerde dönüyorum,\" dedi {{companion.name}} adında bir {{companion.type}}. {{child.name}} haritasını ters çevirdi. \"Ben de, ama haritam var,\" dedi.",
+      "text": "\"Üç turdur aynı köşeden geçiyorsun,\" dedi {{companion.name}} adında bir {{companion.type}}. {{child.name}} haritasını ters çevirdi. \"Haritam öyle diyor,\" dedi.",
       "requiredSlots": [
         "child.name",
         "companion.name",
@@ -1560,7 +1590,7 @@
         }
       ],
       "visualReview": "auto",
-      "text": "{{companion.name}} adında bir {{companion.type}} dükkân tabelalarını tersinden okuyordu. \"Kıçaçiç?\" dedi. {{child.name}} biraz düşündü. \"Çiçekçi, ama harfleri kaymış,\" dedi.",
+      "text": "{{companion.name}} adında bir {{companion.type}} dükkân tabelalarını tersinden okuyordu. \"Nırıf?\" dedi. {{child.name}} biraz düşündü. \"Fırın, ama tersten okudun,\" dedi.",
       "requiredSlots": [
         "child.name",
         "companion.name",
@@ -1686,7 +1716,8 @@
         "fantastic"
       ],
       "lengthClass": "paired",
-      "move": "a7_cn_mcp_01"
+      "move": "a7_cn_mcp_01",
+      "localCompanionOnly": true
     },
     {
       "id": "a7_cn_mcp_02",
@@ -1714,7 +1745,8 @@
         "fantastic"
       ],
       "lengthClass": "paired",
-      "move": "a7_cn_mcp_02"
+      "move": "a7_cn_mcp_02",
+      "localCompanionOnly": true
     },
     {
       "id": "a7_cn_mcp_03",
@@ -1770,7 +1802,8 @@
         "fantastic"
       ],
       "lengthClass": "solo",
-      "move": "a7_cn_mcs_01"
+      "move": "a7_cn_mcs_01",
+      "localCompanionOnly": true
     },
     {
       "id": "a7_cn_mcs_02",
@@ -1798,7 +1831,8 @@
         "fantastic"
       ],
       "lengthClass": "solo",
-      "move": "a7_cn_mcs_02"
+      "move": "a7_cn_mcs_02",
+      "localCompanionOnly": true
     },
     {
       "id": "a7_cn_mcs_03",
@@ -1931,7 +1965,8 @@
         "companion.type"
       ],
       "settingTags": [
-        "history"
+        "castle",
+        "theatre"
       ],
       "natureRequire": [
         "animal",
@@ -2092,7 +2127,7 @@
         }
       ],
       "visualReview": "auto",
-      "text": "{{child.name}} baloncuk yaptı, baloncuk yukarı çıkmadan patladı. Bir daha yaptı, yine patladı. Parmağını uzatan {{companion.name}} adında bir {{companion.type}} vardı. \"Yalnız deniyorum,\" dedi mahcup mahcup, \"çok yumuşaklar.\"",
+      "text": "{{child.name}} baloncuk yaptı, baloncuk yukarı çıkmadan patladı. Bir daha yaptı, yine patladı. Parmağını uzatan {{companion.name}} adında bir {{companion.type}} vardı. \"Tutmaya çalışıyorum,\" dedi mahcup mahcup, \"çok yumuşaklar.\"",
       "requiredSlots": [
         "child.name",
         "companion.name",
@@ -2132,7 +2167,10 @@
         "coach"
       ],
       "lengthClass": "solo",
-      "move": "a7_jw_mcs_01"
+      "move": "a7_jw_mcs_01",
+      "natureRequire": [
+        "person"
+      ]
     },
     {
       "id": "a7_jw_mcs_02",
@@ -2158,7 +2196,10 @@
         "coach"
       ],
       "lengthClass": "solo",
-      "move": "a7_jw_mcs_02"
+      "move": "a7_jw_mcs_02",
+      "natureRequire": [
+        "person"
+      ]
     },
     {
       "id": "a7_jw_mcs_03",
@@ -2184,7 +2225,10 @@
         "coach"
       ],
       "lengthClass": "solo",
-      "move": "a7_jw_mcs_03"
+      "move": "a7_jw_mcs_03",
+      "natureRequire": [
+        "person"
+      ]
     },
     {
       "id": "a7_jw_mcs_04",
@@ -2210,7 +2254,10 @@
         "coach"
       ],
       "lengthClass": "solo",
-      "move": "a7_jw_mcs_04"
+      "move": "a7_jw_mcs_04",
+      "natureRequire": [
+        "person"
+      ]
     },
     {
       "id": "a7_jw_mcs_05",
@@ -2236,7 +2283,10 @@
         "coach"
       ],
       "lengthClass": "solo",
-      "move": "a7_jw_mcs_05"
+      "move": "a7_jw_mcs_05",
+      "natureRequire": [
+        "person"
+      ]
     },
     {
       "id": "a7_jw_mcs_06",
@@ -2262,7 +2312,94 @@
         "coach"
       ],
       "lengthClass": "solo",
-      "move": "a7_jw_mcs_06"
+      "move": "a7_jw_mcs_06",
+      "natureRequire": [
+        "person"
+      ]
+    },
+    {
+      "id": "a7_cn_mcp_04",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": [
+            "greeting"
+          ]
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} meydandaki saati kendi saatiyle karşılaştırıyordu. {{companion.name}} adında bir {{companion.type}} karnını gösterdi. \"Benimki öğle diyor,\" dedi.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name",
+        "companion.type"
+      ],
+      "settingTags": [
+        "country"
+      ],
+      "natureRequire": [
+        "animal",
+        "fantastic"
+      ],
+      "lengthClass": "paired",
+      "move": "a7_cn_mcp_04"
+    },
+    {
+      "id": "a7_cn_mcs_04",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": [
+            "greeting"
+          ]
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} defterine bugün gördüğü renkleri yazıyordu. {{companion.name}} adında bir {{companion.type}} omzunun üstünden baktı. \"Turuncuyu unuttun,\" dedi. {{child.name}} çevresine baktı, turuncu yoktu. {{companion.name}} güneşi gösterdi. Daha yeni batıyordu.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name",
+        "companion.type"
+      ],
+      "settingTags": [
+        "country"
+      ],
+      "natureRequire": [
+        "animal",
+        "fantastic"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_cn_mcs_04"
+    },
+    {
+      "id": "a7_hs_mcs_04",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": [
+            "greeting"
+          ]
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} bilgi levhasını okuyordu. En alttaki satır silinmişti. {{companion.name}} adında bir {{companion.type}} yanında durdu. \"Bence orada benim adım yazıyor,\" dedi. {{child.name}} güldü ve levhaya bir daha baktı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name",
+        "companion.type"
+      ],
+      "settingTags": [
+        "history"
+      ],
+      "natureRequire": [
+        "animal",
+        "fantastic"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_hs_mcs_04"
     }
   ]
 }

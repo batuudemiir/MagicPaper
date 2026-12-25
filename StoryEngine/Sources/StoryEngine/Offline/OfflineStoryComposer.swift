@@ -361,6 +361,7 @@ public struct OfflineStoryComposer: Sendable {
                 episode: episode,
                 recentVariants: recentVariants,
                 usedInStory: usedSentences,
+                names: [intent.childName, content.companion.name],
                 render: { TurkishTextRenderer.render($0, slots: slots).text },
                 seed: storySeed,
                 salt: step.salt + ".v"
@@ -693,16 +694,23 @@ public struct OfflineStoryComposer: Sendable {
         episode: EpisodeContext? = nil,
         recentVariants: [Set<ContentID>] = [],
         usedInStory: Set<String> = [],
+        names: [String] = [],
         render: (String) -> String = { $0 },
         seed: String,
         salt: String
     ) throws -> CatalogVariant {
-        let pool = try self.pool(
+        let whole = try self.pool(
             from: variants, realizing: beat, wanting: length, after: previous,
             closing: closing, state: state, onPage: page, content: content,
             register: register, conflict: conflict,
             family: family, familyMoment: familyMoment, calmEnding: calmEnding,
             safety: safety)
+
+        // 25 Aralık 2026: çocuğun ya da arkadaşın adı satırda düz sözcük olarak
+        // geçiyorsa ("yağmur başlamıştı", çocuk Yağmur) başka satır seçilir.
+        // Tercihtir: başka satır yoksa sayfa yine kurulur.
+        let clear = whole.filter { line in !names.contains { mentions($0, asWordIn: line.text) } }
+        let pool = clear.isEmpty ? whole : clear
 
         // Dünya satırı (19 Kasım 2026): mekânın dünyası için yazılmış satır
         // varsa seçim onlardan yapılır. Havuz (`pool`) aynı kalır, ince sayfa
@@ -762,7 +770,30 @@ public struct OfflineStoryComposer: Sendable {
         let first = try pick(choices)
         guard repeats(first) else { return first }
         let unused = choices.filter { !repeats($0) }
-        return unused.isEmpty ? first : try pick(unused)
+        if !unused.isEmpty { return try pick(unused) }
+        let plain = pool.filter { !repeats($0) }
+        return plain.isEmpty ? first : try pick(plain)
+    }
+
+    /// Ad, satırın yazılmış metninde (yuvalar hariç) sözcük olarak geçiyor mu?
+    /// Ekli biçimler de sayılır: "yağmurun", "toprağı". Üç harfe kadar adlarda
+    /// yalnızca yalın hal ve birkaç ek: "Su" suyu yakalar, "sustu"yu yakalamaz.
+    static func mentions(_ name: String, asWordIn template: String) -> Bool {
+        let locale = Locale(identifier: "tr_TR")
+        let name = name.trimmingCharacters(in: .whitespaces).lowercased(with: locale)
+        guard !name.isEmpty else { return false }
+        let text = template
+            .replacingOccurrences(of: "\\{\\{[^}]*\\}\\}", with: " ", options: .regularExpression)
+            .lowercased(with: locale)
+        let words = text.split { !$0.isLetter }.map(String.init)
+        guard name.count > 3 else {
+            return words.contains { word in
+                word == name || word.hasPrefix(name + "y")
+                    || ["da", "de", "dan", "den", "lar", "ler"].contains { word == name + $0 }
+            }
+        }
+        let softened = name.hasSuffix("k") ? String(name.dropLast()) + "ğ" : name
+        return words.contains { $0.hasPrefix(name) || $0.hasPrefix(softened) }
     }
 
     /// The sentences of a rendered line that count as "the same sentence"

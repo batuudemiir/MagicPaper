@@ -415,21 +415,23 @@ Hep aynı konuyu seçen çocuğun 10-20. masallarında tanıdık satır oranı, 
 | Konu | 3-4 | 5-6 | 7-8 | 9-10 |
 |---|---|---|---|---|
 | Meslekler | kapalı → %54 | %51 → %42 | %75 → %45 | %80 → %48 |
-| Sporlar | %88 → %27 | %64 → %27 | %70 → %25 | %77 → %29 |
-| Hayvanlar | %58 → %8 | %38 → %9 | %47 → %19 | %46 → %16 |
+| Sporlar | %88 → %37 | %64 → %36 | %70 → %37 | %77 → %43 |
+| Hayvanlar | %58 → %8 | %38 → %9 | %47 → %20 | %46 → %16 |
 | Bilim ve uzay | kapalı → %27 | %45 → %16 | %66 → %16 | %68 → %18 |
-| Tarih | %63 → %41 | %39 → %32 | %62 → %37 | %61 → %34 |
-| Yeni bir ülke | %71 → %52 | %60 → %39 | %60 → %42 | %71 → %45 |
-| Yeni bir şehir | %76 → %52 | %58 → %39 | %59 → %43 | %71 → %44 |
-| Denizin altı | %87 → %49 | %61 → %36 | %61 → %39 | %77 → %45 |
+| Tarih | %63 → %40 | %39 → %32 | %62 → %37 | %61 → %35 |
+| Yeni bir ülke | %71 → %52 | %60 → %39 | %60 → %42 | %71 → %44 |
+| Yeni bir şehir | %76 → %52 | %58 → %38 | %59 → %44 | %71 → %44 |
+| Denizin altı | %87 → %49 | %61 → %37 | %61 → %39 | %77 → %44 |
 | Gökyüzü ve uzay | %73 → %55 | %53 → %40 | %58 → %43 | %66 → %46 |
 | Vahşi doğa | %75 → %44 | %46 → %28 | %54 → %35 | %67 → %40 |
-| Hazine avı | %71 → %11 | %46 → %22 | %52 → %20 | %62 → %26 |
+| Hazine avı | %71 → %11 | %46 → %23 | %52 → %20 | %62 → %26 |
 
-- Tek seferlik satır sayısı 2664'ten 4492'ye çıktı: ince sayfalar 608, konuk arkadaş tanışmaları 69, meslek satırları 270, dünya satırları 881.
+- Tek seferlik satır sayısı 2664'ten 4500'e çıktı: ince sayfalar 608, konuk arkadaş tanışmaları 74, meslek satırları 270, dünya satırları 884.
 - Her yaşta, her sayfanın her uzunluğunda en az 12 genel satır var (`BeatDepthTests`).
 - Meslekler ve Bilim 3-4 yaşta da açık; 11 konunun 11'i dört yaşta çalışıyor.
-- Dünyası olan konularda ilk okunan masalın ortalama en az 5 sayfası o dünyayı anlatıyor. İki istisna var: Vahşi doğa 5-6'da 4,8 (Mağara ve Karlı Vadi'nin kendi satırları yok) ve Sporlar 3-4'te 4,5 (o yaşta masal altı sayfa).
+- Dünyası olan konularda ilk okunan masalın ortalama en az 5 sayfası o dünyayı anlatıyor. İki istisna var: Vahşi doğa 5-6'da 4,8 (Mağara ve Karlı Vadi'nin kendi satırları yok) ve Sporlar 3-4'te 4,8 (o yaşta masal altı sayfa).
 - Orman ve oyun satırları ustayla geçen masala girmez (`occupationExclude`): öğretmenle sabır masalında çocuk çamurda karınca izliyordu.
 - Beş arkadaş Şehir, Ülke, Tarih ve Gökyüzü'ne konuk olabiliyor (`CatalogCompanion.visits`), ama yalnızca hem arkadaş hem o dünya seçilmişse.
+- Sporlar artık yalnızca oyun alanlarında geçiyor; pazarda ve ormanda geçmiyor.
+- Çocuğun ya da arkadaşın adı satırda düz sözcük olarak geçiyorsa ("yağmur başlamıştı", çocuk Yağmur) motor başka satır seçiyor.
 - Motor okunmuş dünya satırını artık öne almıyor.

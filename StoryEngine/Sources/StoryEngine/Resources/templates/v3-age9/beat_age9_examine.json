@@ -144,7 +144,7 @@
     },
     {
       "id": "a9_ex_d01",
-      "text": "{{child.name}} bir kâğıt çıkardı ve gördüğünü çizdi. Çizerken daha önce fark etmediği bir girinti buldu, çünkü kalemi oraya gelince duruvermişti. Aynı yere bir daha baktı. Girinti tam bir parmak genişliğindeydi. {{child.name}} parmağını yaklaştırdı ama değdirmedi.",
+      "text": "{{child.name}} bir kâğıt çıkardı ve gördüğünü çizdi. Çizerken daha önce fark etmediği bir ayrıntı buldu, çünkü kalemi oraya gelince duruvermişti. Aynı yere bir daha baktı. İki yanı birbirinin aynı değildi. {{child.name}} parmağını yaklaştırdı ama değdirmedi.",
       "requiredSlots": [
         "child.name"
       ],
@@ -180,7 +180,7 @@
     },
     {
       "id": "a9_ex_d05",
-      "text": "{{child.name}} başını yere kadar eğdi ve bir gözünü kapattı. Yandan bakınca yüzeyin dümdüz olmadığı ortaya çıktı. Ortası azıcık çukurdu, sanki üstünde uzun süre bir şey durmuştu. {{child.name}} çukurun genişliğini karışıyla ölçtü ve aklında tuttu.",
+      "text": "{{child.name}} başını yere kadar eğdi ve bir gözünü kapattı. Yandan bakınca başka bir şey görüyordu. Önden geniş duran yer buradan incecikti. {{child.name}} iki görünüşü yan yana düşündü ve ikisini de aklında tuttu.",
       "requiredSlots": [
         "child.name"
       ],

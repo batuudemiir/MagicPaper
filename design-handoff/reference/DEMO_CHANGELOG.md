@@ -4,6 +4,8 @@
 - Meslekler ve Bilim 3-4 yaşta da açık. Sporlar'a altı oyuncak ve iki alan, Bilim'e üç keşif eklendi.
 - Kestane, Simit, Böğürtlen, Tarçın ve Yıldız; Şehir, Ülke, Tarih ve Gökyüzü konusu seçilince oraya konuk gidiyor.
 - Gökyüzü, Deniz, Sporlar, Vahşi doğa, Şehir, Ülke ve Tarih masallarının orta sayfaları da kendi dünyasını anlatıyor.
+- Adı Yağmur, Deniz ya da Toprak olan çocuğun masalında bu sözcükler düz anlamıyla kullanılmıyor (başka satır varsa).
+- Sporlar masalı yalnızca oyun alanlarında geçiyor.
 - Yeni nesne ve mekânların resmi yok.
 
 ### 2026-12-24 · claude/project-thread-rff1yz · "Ada için" satırı çubuğa değmiyor

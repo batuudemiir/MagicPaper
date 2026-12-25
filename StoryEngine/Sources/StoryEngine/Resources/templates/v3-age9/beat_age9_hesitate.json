@@ -154,7 +154,7 @@
         }
       ],
       "visualReview": "auto",
-      "text": "{{child.name}}'in kalbi biraz hızlı atıyordu. Elini göğsüne koydu ve saydı. {{companion.name}} kendi kalbini saymaya çalıştı ama hep şaşırdı. Buna ikisi de güldü. Gülünce {{child.name}}'in omuzları biraz indi, ayakları ise hâlâ aynı yerdeydi.",
+      "text": "{{child.name}}'in kalbi güm güm atıyordu. Elini göğsüne koydu ve saydı. {{companion.name}} kendi kalbini saymaya çalıştı ama hep şaşırdı. Buna ikisi de güldü. Gülünce {{child.name}}'in omuzları biraz indi, ayakları ise hâlâ aynı yerdeydi.",
       "requiredSlots": [
         "child.name",
         "companion.name"

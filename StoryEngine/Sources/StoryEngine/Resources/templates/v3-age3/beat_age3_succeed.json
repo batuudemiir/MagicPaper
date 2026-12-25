@@ -949,7 +949,7 @@
         }
       ],
       "visualReview": "auto",
-      "text": "\"Şimdi bak,\" dedi {{companion.name}}. {{child.name}} baktı. Olmuştu! Sandalyesinden fırladı, el çırptı.",
+      "text": "\"Şimdi bak,\" dedi {{companion.name}}. {{child.name}} baktı. Olmuştu! Yerinden fırladı, el çırptı.",
       "requiredSlots": [
         "child.name",
         "companion.name"
@@ -1196,7 +1196,12 @@
     },
     {
       "id": "a3_wi_scs_01",
-      "occupationExclude": ["baker", "postman", "teacher", "coach"],
+      "occupationExclude": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
       "text": "Oldu! {{child.name}} sevinçle bağırdı. Bir kuş havalandı, döndü ve yine aynı yere kondu.",
       "requiredSlots": [
         "child.name"
@@ -1209,14 +1214,19 @@
         "nature",
         "river",
         "bridge",
-        "civilization"
+        "hamlet"
       ],
       "lengthClass": "solo",
       "move": "a3_wi_scs_01"
     },
     {
       "id": "a3_wi_scs_02",
-      "occupationExclude": ["baker", "postman", "teacher", "coach"],
+      "occupationExclude": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
       "text": "{{child.name}} başardı. Elleri çamurdu, burnu çamurdu. Yüzü ise güneş gibi gülüyordu.",
       "requiredSlots": [
         "child.name"
@@ -1229,14 +1239,19 @@
         "nature",
         "river",
         "bridge",
-        "civilization"
+        "hamlet"
       ],
       "lengthClass": "solo",
       "move": "a3_wi_scs_02"
     },
     {
       "id": "a3_wi_scs_03",
-      "occupationExclude": ["baker", "postman", "teacher", "coach"],
+      "occupationExclude": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
       "text": "Ve oldu. {{child.name}} karıncaya eğildi. \"Ben yaptım,\" diye fısıldadı. Karınca bir an durdu.",
       "requiredSlots": [
         "child.name"
@@ -1249,7 +1264,7 @@
         "nature",
         "river",
         "bridge",
-        "civilization"
+        "hamlet"
       ],
       "lengthClass": "solo",
       "move": "a3_wi_scs_03"
@@ -1333,7 +1348,8 @@
         "child.name"
       ],
       "settingTags": [
-        "history"
+        "castle",
+        "theatre"
       ],
       "lengthClass": "solo",
       "move": "a3_hs_scs_01"
@@ -1385,6 +1401,18 @@
       ],
       "lengthClass": "solo",
       "move": "a3_re_scs_02"
+    },
+    {
+      "id": "a3_hs_scs_04",
+      "text": "Oldu! {{child.name}} eski taşlara döndü. \"Gördünüz mü?\" dedi. Taşlar hiç itiraz etmedi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "history"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_hs_scs_04"
     }
   ]
 }

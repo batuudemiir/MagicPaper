@@ -190,7 +190,7 @@
     },
     {
       "id": "a7_ex_d04",
-      "text": "{{child.name}} gördüğünü defterine çizdi. Çizerken kalemi bir yerde takıldı, çünkü orada küçük bir girinti vardı. Bakarken onu görmemişti, çizerken gördü.",
+      "text": "{{child.name}} gördüğünü defterine çizdi. Çizerken kalemi bir yerde durdu, çünkü o kenar öbürüne benzemiyordu. Bakarken bunu görmemişti, çizerken gördü.",
       "requiredSlots": [
         "child.name"
       ],

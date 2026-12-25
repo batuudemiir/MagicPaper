@@ -207,7 +207,7 @@
         }
       ],
       "visualReview": "auto",
-      "text": "{{child.name}} {{companion.name}}'in yanına oturdu ve bulutları saydı. On ikiye gelince bir ses \"On üç,\" dedi. {{child.name}} döndü. {{companion.name}} o gün ilk kez konuşmuştu.",
+      "text": "{{child.name}} {{companion.name}}'in yanına oturdu ve parmaklarını saydı. Ona gelince bir ses \"On bir,\" dedi. {{child.name}} döndü. {{companion.name}} o gün ilk kez konuşmuştu.",
       "requiredSlots": [
         "child.name",
         "companion.name"

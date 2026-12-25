@@ -148,7 +148,7 @@
         }
       ],
       "visualReview": "auto",
-      "text": "{{companion.name}} elini ya da omzunu uzatmayı düşündü ama {{child.name}} başını salladı. \"Bu kısmı ben yapayım,\" dedi. Bir adım attı, durdu, soluklandı. Bir adım daha. Yavaştı ama durduğu her yer bir öncekinden ilerideydi.",
+      "text": "{{companion.name}} yardım etmek için yaklaştı ama {{child.name}} başını iki yana salladı. \"Bu kısmı ben yapayım,\" dedi. Bir adım attı, durdu, soluklandı. Bir adım daha. Yavaştı ama durduğu her yer bir öncekinden ilerideydi.",
       "requiredSlots": [
         "child.name",
         "companion.name"
