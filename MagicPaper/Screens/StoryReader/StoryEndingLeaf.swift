@@ -394,6 +394,8 @@ struct StoryEndingLeaf: View {
                         MPButton(title: "Ana sayfaya dön", systemImage: "house", size: .hero, fullWidth: true, action: goHome)
                     }
                 }
+                // Kart ve düğme birlikte sığsın; daha büyüğünde sözcükler kesiliyordu.
+                .dynamicTypeSize(...DynamicTypeSize.accessibility1)
                 .opacity(player.step >= after + 2 ? 1 : 0)
                 .offset(y: player.step >= after + 2 ? 0 : MP.S.x5)
                 .disabled(player.step < after + 2)
@@ -415,9 +417,11 @@ struct StoryEndingLeaf: View {
     private func speech(_ geometry: EndingGeometry, _ safe: EdgeInsets, asks: Bool) -> some View {
         let heroX = geometry.point(EndingMotion.earnedHero, top: 0).x
         let head = geometry.earnedTop - CGFloat(cast.hero.height * 0.86 + 8) * geometry.unit
+        // Yatayda balon sol üstteki kapat düğmesinin yanından başlar.
+        let lead = StoryPageView.gutter + (verticalClass == .compact ? MP.S.tapMin + MPSpacing.md : 0)
         return ZStack(alignment: .bottomLeading) {
             if asks, let question {
-                WorldBubble(text: question, tail: max(MP.S.x6, heroX - StoryPageView.gutter), animated: moves)
+                WorldBubble(text: question, tail: max(MP.S.x6, heroX - lead), animated: moves)
                     .accessibilityElement(children: .ignore)
                     .accessibilityLabel("Birlikte konuşalım: \(question)")
             } else {
@@ -425,7 +429,8 @@ struct StoryEndingLeaf: View {
                     .transition(.opacity)
             }
         }
-        .padding(.horizontal, StoryPageView.gutter)
+        .padding(.leading, lead)
+        .padding(.trailing, StoryPageView.gutter)
         .frame(width: geometry.size.width, height: max(0, head), alignment: .bottomLeading)
     }
 
