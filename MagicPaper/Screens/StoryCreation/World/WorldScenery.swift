@@ -218,7 +218,7 @@ struct CreationBook: View {
                         .offset(x: width * 0.03, y: height * 0.14)
                 }
                 if let mode {
-                    ModeScene(mode: mode, away: min(max(inside, 0), 1))
+                    ModeScene(mode: mode, onCover: true, away: min(max(inside, 0), 1))
                         .frame(width: width, height: height)
                         .transition(reduceMotion ? .opacity : .coverReveal)
                 }

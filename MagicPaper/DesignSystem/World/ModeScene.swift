@@ -11,6 +11,8 @@ struct ModeScene: View {
     var lively = false
     /// Dokunuldu: ay yorgana gömülür, büyüteç yaklaşır, balon yükselir.
     var stirred = false
+    /// Kitap kapağında: özne biraz küçülür, tepesi ad etiketinin altında kalmaz.
+    var onCover = false
     /// 0...1: kapağa arkadaş girerken özne küçülüp göğe çekilir, arkasında kalmaz.
     var away: CGFloat = 0
 
@@ -30,8 +32,9 @@ struct ModeScene: View {
                     .scaleEffect(heroScale, anchor: heroAnchor)
                     .rotationEffect(.degrees(heroTilt), anchor: heroAnchor)
                     .offset(y: heroLift * height)
-                    .scaleEffect(1 - 0.6 * away)
-                    .offset(x: 0.29 * width * away, y: -0.12 * height * away)
+                    .scaleEffect(onCover ? 0.86 : 1, anchor: UnitPoint(x: 0.5, y: 0.72))
+                    .scaleEffect(1 - 0.58 * away)
+                    .offset(x: 0.29 * width * away, y: -0.09 * height * away)
                 layer("front")
             }
             .frame(width: width, height: height)
