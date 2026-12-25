@@ -138,24 +138,32 @@ private struct BadgeInHand: View, Animatable {
         set { turn = newValue }
     }
 
+    private typealias Motion = EndingMotion
+    private typealias Beat = MP.M.BadgeCardBeat
+
     var body: some View {
         TimelineView(.animation(paused: !lively)) { timeline in
             Canvas { context, size in
-                typealias Motion = EndingMotion
-                typealias Beat = MP.M.BadgeCardBeat
-                let t = lively ? timeline.date.timeIntervalSince(opened) : 9
-                let u = size.width / 124
-                let come = MPCurve.easeOut(Motion.seg(t, 0.04, Beat.land))
-                let bump = CGFloat(Motion.wobble(t - Beat.land, 0.12, speed: 20, decay: 6))
-                var medal = BadgeMedal(badge: badge, day: day, story: story)
-                medal.turn = turn + 4 * .pi * (1 - MPCurve.easeOut(Motion.seg(t, 0.05, Beat.spin)))
-                medal.shine = (t - Beat.spin) / 0.7
-                let scale = CGFloat(Motion.mix(0.4, 1, come)) * u
-                let y = size.height / 2 + CGFloat((1 - come) * 60 - 30 * Motion.arc(come) + 2 * sin(t * 1.8)) * u
-                medal.draw(in: context.placed(size.width / 2, y, turn: 0.03 * sin(t * 1.3),
-                                              scaleX: scale * (1 + bump), scaleY: scale * (1 - bump)), at: t)
+                draw(in: context, size: size, t: lively ? timeline.date.timeIntervalSince(opened) : 9)
             }
         }
         .dynamicTypeSize(.large)
+    }
+
+    private func draw(in context: GraphicsContext, size: CGSize, t: Double) {
+        let u = size.width / 124
+        let come: Double = MPCurve.easeOut(Motion.seg(t, 0.04, Beat.land))
+        let bump = CGFloat(Motion.wobble(t - Beat.land, 0.12, speed: 20, decay: 6))
+        let spin: Double = 1 - MPCurve.easeOut(Motion.seg(t, 0.05, Beat.spin))
+        var medal = BadgeMedal(badge: badge, day: day, story: story)
+        medal.turn = turn + 4 * Double.pi * spin
+        medal.shine = (t - Beat.spin) / 0.7
+        let scale = CGFloat(Motion.mix(0.4, 1, come)) * u
+        // Aşağıdan sıçrayıp gelir, sonra hafifçe salınır.
+        let below: Double = (1 - come) * 60 - 30 * Motion.arc(come)
+        let sway: Double = 2 * sin(t * 1.8)
+        let y = size.height / 2 + CGFloat(below + sway) * u
+        let hand = context.placed(size.width / 2, y, turn: 0.03 * sin(t * 1.3), scaleX: scale * (1 + bump), scaleY: scale * (1 - bump))
+        medal.draw(in: hand, at: t)
     }
 }
