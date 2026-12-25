@@ -263,6 +263,606 @@
       ],
       "lengthClass": "solo",
       "move": "a3_fas_d08"
+    },
+    {
+      "id": "a3_sk_fap_01",
+      "text": "{{child.name}} zıpladı, gökyüzüne doğru uzandı. Ama yetişemedi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "space",
+        "sky"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_sk_fap_01"
+    },
+    {
+      "id": "a3_sk_fap_02",
+      "text": "Önce ışığa doğru gittiler. Ama orada bir şey yoktu.",
+      "requiredSlots": [],
+      "settingTags": [
+        "space",
+        "sky"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_sk_fap_02"
+    },
+    {
+      "id": "a3_sk_fap_03",
+      "text": "{{child.name}} tek gözünü kapatıp denedi. Yıldızlar baktı. Olmadı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "space",
+        "sky"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_sk_fap_03"
+    },
+    {
+      "id": "a3_sk_fas_01",
+      "text": "{{child.name}} kollarını açtı, gökyüzüne doğru zıpladı. Olmadı. Bir daha zıpladı. Yine olmadı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "space",
+        "sky"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_sk_fas_01"
+    },
+    {
+      "id": "a3_sk_fas_02",
+      "text": "{{child.name}} ışığın altında durdu ve denedi. Elleri pırıl pırıl göründü. Ama olmadı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "space",
+        "sky"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_sk_fas_02"
+    },
+    {
+      "id": "a3_sk_fas_03",
+      "text": "\"Yıldızlar, bana bakın!\" dedi {{child.name}} ve denedi. Olmadı. Yıldızlar yine de parlıyordu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "space",
+        "sky"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_sk_fas_03"
+    },
+    {
+      "id": "a3_se_fap_01",
+      "text": "{{child.name}} elini suya soktu. Eli ıslandı ama olmadı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "sea",
+        "beach",
+        "island"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_se_fap_01"
+    },
+    {
+      "id": "a3_se_fap_02",
+      "text": "Önce bir dalga saydılar, sonra denediler. Olmadı.",
+      "requiredSlots": [],
+      "settingTags": [
+        "sea",
+        "beach",
+        "island"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_se_fap_02"
+    },
+    {
+      "id": "a3_se_fap_03",
+      "text": "{{child.name}} suya üfledi. Su kıpırdadı, başka bir şey olmadı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "sea",
+        "beach",
+        "island"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_se_fap_03"
+    },
+    {
+      "id": "a3_se_fas_01",
+      "text": "{{child.name}} avucuna su aldı. Su parmaklarının arasından aktı. Bir daha aldı. Yine aktı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "sea",
+        "beach",
+        "island"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_se_fas_01"
+    },
+    {
+      "id": "a3_se_fas_02",
+      "text": "{{child.name}} tam başladı, bir dalga geldi. Her şey ıslandı. Olmamıştı, ama {{child.name}} güldü.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "sea",
+        "beach",
+        "island"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_se_fas_02"
+    },
+    {
+      "id": "a3_se_fas_03",
+      "text": "{{child.name}} suyun üstünden denedi, olmadı. Bir de yandan denedi. Su sallandı, o yine olmadı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "sea",
+        "beach",
+        "island"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_se_fas_03"
+    },
+    {
+      "id": "a3_sp_fap_01",
+      "text": "{{child.name}} koştu, zıpladı. Ama ayağı dolaştı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "sports"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_sp_fap_01"
+    },
+    {
+      "id": "a3_sp_fap_02",
+      "text": "\"Hop!\" dedi {{child.name}} ve zıpladı. Az geldi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "sports"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_sp_fap_02"
+    },
+    {
+      "id": "a3_sp_fap_03",
+      "text": "{{child.name}} çok uğraştı. Yere oturup güldü.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "sports"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_sp_fap_03"
+    },
+    {
+      "id": "a3_sp_fas_01",
+      "text": "{{child.name}} bir baştan bir başa koştu. Saçları bile kıpırdamadı. Rüzgâr yoktu, oyun başlamadı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "sports"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_sp_fas_01"
+    },
+    {
+      "id": "a3_sp_fas_02",
+      "text": "{{child.name}} kollarını değirmen gibi çevirdi. Hava yine kıpırdamadı. Kolları yoruldu, oyun ise bekledi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "sports"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_sp_fas_02"
+    },
+    {
+      "id": "a3_sp_fas_03",
+      "text": "\"Es bakalım!\" dedi {{child.name}} havaya. Bekledi, koştu, yine bekledi. Rüzgâr daha uyanmamıştı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "sports"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_sp_fas_03"
+    },
+    {
+      "id": "a3_wi_fap_01",
+      "text": "{{child.name}} otların altına baktı. Orada bir böcek vardı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "forest",
+        "garden",
+        "mountain",
+        "meadow",
+        "nature",
+        "river",
+        "bridge",
+        "civilization"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_wi_fap_01"
+    },
+    {
+      "id": "a3_wi_fap_02",
+      "text": "{{child.name}} çok uğraştı. Elleri çamur oldu ama olmadı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "forest",
+        "garden",
+        "mountain",
+        "meadow",
+        "nature",
+        "river",
+        "bridge",
+        "civilization"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_wi_fap_02"
+    },
+    {
+      "id": "a3_wi_fap_03",
+      "text": "Önce taşı kaldırdılar. Altında yalnız toprak vardı.",
+      "requiredSlots": [],
+      "settingTags": [
+        "forest",
+        "garden",
+        "mountain",
+        "meadow",
+        "nature",
+        "river",
+        "bridge",
+        "civilization"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_wi_fap_03"
+    },
+    {
+      "id": "a3_wi_fas_01",
+      "text": "{{child.name}} dalla dürttü. Olmadı. Dalı bıraktı, eliyle denedi. Eli çamur oldu, iş olmadı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "forest",
+        "garden",
+        "mountain",
+        "meadow",
+        "nature",
+        "river",
+        "bridge",
+        "civilization"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_wi_fas_01"
+    },
+    {
+      "id": "a3_wi_fas_02",
+      "text": "{{child.name}} üfledi, otlar eğildi. Sonra otlar yine kalktı. Hiçbir şey değişmemişti.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "forest",
+        "garden",
+        "mountain",
+        "meadow",
+        "nature",
+        "river",
+        "bridge",
+        "civilization"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_wi_fas_02"
+    },
+    {
+      "id": "a3_wi_fas_03",
+      "text": "\"Kuş gibi yapayım,\" dedi {{child.name}}. Kollarını çırptı, çırptı. Ayakları yerden hiç kalkmadı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "forest",
+        "garden",
+        "mountain",
+        "meadow",
+        "nature",
+        "river",
+        "bridge",
+        "civilization"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_wi_fas_03"
+    },
+    {
+      "id": "a3_ct_fap_01",
+      "text": "{{child.name}} bir köşeyi döndü. Orada yalnız bir kedi vardı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "city"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_ct_fap_01"
+    },
+    {
+      "id": "a3_ct_fap_02",
+      "text": "{{child.name}} seslendi. Şehir daha yüksek sesliydi. Olmadı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "city"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_ct_fap_02"
+    },
+    {
+      "id": "a3_ct_fap_03",
+      "text": "Önce bir kapıyı çaldılar. Kapı yanlış kapıydı.",
+      "requiredSlots": [],
+      "settingTags": [
+        "city"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_ct_fap_03"
+    },
+    {
+      "id": "a3_ct_fas_01",
+      "text": "{{child.name}} bir sokağa girdi. Sokak döndü, dolaştı. Sonunda yine aynı yere çıktılar.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "city"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_ct_fas_01"
+    },
+    {
+      "id": "a3_ct_fas_02",
+      "text": "{{child.name}} parmak ucunda yükseldi. Önünde kocaman sırtlar vardı. Bir daha yükseldi, yine göremedi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "city"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_ct_fas_02"
+    },
+    {
+      "id": "a3_ct_fas_03",
+      "text": "{{child.name}} denedi, tam o sırada bir çan çaldı. Şaşırdı, elini çekti. Olmadı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "city"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_ct_fas_03"
+    },
+    {
+      "id": "a3_cn_fap_01",
+      "text": "{{child.name}} evdeki gibi yaptı. Burada öyle olmuyordu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "country"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_cn_fap_01"
+    },
+    {
+      "id": "a3_cn_fap_02",
+      "text": "{{child.name}} bir kelime söyledi. Yanlış kelime çıktı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "country"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_cn_fap_02"
+    },
+    {
+      "id": "a3_cn_fap_03",
+      "text": "Önce sağdaki yola gittiler. Yol bir kapıda bitti.",
+      "requiredSlots": [],
+      "settingTags": [
+        "country"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_cn_fap_03"
+    },
+    {
+      "id": "a3_cn_fas_01",
+      "text": "{{child.name}} evde hep böyle yapardı. Bir daha denedi. Burada işe yaramadı. Başka bir yolu olmalıydı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "country"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_cn_fas_01"
+    },
+    {
+      "id": "a3_cn_fas_02",
+      "text": "{{child.name}} tabelaya baktı. Harfler ona hiç benzemiyordu. Yan baktı, ters baktı. Yine okuyamadı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "country"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_cn_fas_02"
+    },
+    {
+      "id": "a3_cn_fas_03",
+      "text": "{{child.name}} elleriyle anlattı. Kollarını açtı, zıpladı. Karşısındaki alkışladı. Ama anlamamıştı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "country"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_cn_fas_03"
+    },
+    {
+      "id": "a3_hs_fap_01",
+      "text": "{{child.name}} eski taşı itti. Taş hiç aldırmadı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "history"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_hs_fap_01"
+    },
+    {
+      "id": "a3_hs_fap_02",
+      "text": "{{child.name}} yazıya baktı. Harfleri okuyamadı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "history"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_hs_fap_02"
+    },
+    {
+      "id": "a3_hs_fap_03",
+      "text": "Önce büyük taşın arkasına baktılar. Orada gölge vardı.",
+      "requiredSlots": [],
+      "settingTags": [
+        "history"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_hs_fap_03"
+    },
+    {
+      "id": "a3_hs_fas_01",
+      "text": "{{child.name}} taşa kulağını dayadı. Taş hiçbir şey demedi. Bir daha dayadı. Yine demedi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "history"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_hs_fas_01"
+    },
+    {
+      "id": "a3_hs_fas_02",
+      "text": "{{child.name}} \"Açıl!\" dedi duvara, masaldaki gibi. Duvar açılmadı. {{child.name}} bir de \"lütfen\" dedi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "history"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_hs_fas_02"
+    },
+    {
+      "id": "a3_hs_fas_03",
+      "text": "{{child.name}} taşları saydı. Dokuzda şaşırdı. Baştan saydı, yine dokuzda şaşırdı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "history"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_hs_fas_03"
+    },
+    {
+      "id": "a3_re_fap_01",
+      "text": "{{child.name}} uzandı. Bir balık geçti, eli boş kaldı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "underwater"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_re_fap_01"
+    },
+    {
+      "id": "a3_re_fap_02",
+      "text": "{{child.name}} ayaklarını çırptı. Olduğu yerde döndü durdu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "underwater"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_re_fap_02"
+    },
+    {
+      "id": "a3_re_fas_01",
+      "text": "{{child.name}} öne doğru uzandı. Su onu yana çevirdi. Bir daha uzandı. Bu kez ters döndü.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "underwater"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_re_fas_01"
+    },
+    {
+      "id": "a3_re_fas_02",
+      "text": "{{child.name}} balıklara sordu. Balıklar \"blup\" dedi. Bir daha sordu. Yine yalnız \"blup\" dediler.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "underwater"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_re_fas_02"
     }
   ]
 }

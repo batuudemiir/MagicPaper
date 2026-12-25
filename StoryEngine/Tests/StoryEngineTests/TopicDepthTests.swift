@@ -14,17 +14,17 @@ final class TopicDepthTests: XCTestCase {
 
     /// "yaş konu" → 10-20. masallarda tanıdık satır oranı en çok.
     private static let ceilings: [String: Double] = [
-        "3-4 topic_learning_jobs": 0.60, "5-6 topic_learning_jobs": 0.52, "7-8 topic_learning_jobs": 0.68, "9-10 topic_learning_jobs": 0.70,
-        "3-4 topic_learning_sports": 0.62, "5-6 topic_learning_sports": 0.62, "7-8 topic_learning_sports": 0.63, "9-10 topic_learning_sports": 0.66,
-        "3-4 topic_learning_animals": 0.40, "5-6 topic_learning_animals": 0.38, "7-8 topic_learning_animals": 0.48, "9-10 topic_learning_animals": 0.42,
-        "3-4 topic_learning_science": 0.60, "5-6 topic_learning_science": 0.44, "7-8 topic_learning_science": 0.61, "9-10 topic_learning_science": 0.60,
-        "3-4 topic_learning_history": 0.50, "5-6 topic_learning_history": 0.42, "7-8 topic_learning_history": 0.47, "9-10 topic_learning_history": 0.43,
-        "3-4 topic_adventure_country": 0.60, "5-6 topic_adventure_country": 0.49, "7-8 topic_adventure_country": 0.53, "9-10 topic_adventure_country": 0.53,
-        "3-4 topic_adventure_city": 0.64, "5-6 topic_adventure_city": 0.53, "7-8 topic_adventure_city": 0.58, "9-10 topic_adventure_city": 0.59,
-        "3-4 topic_adventure_sea": 0.72, "5-6 topic_adventure_sea": 0.60, "7-8 topic_adventure_sea": 0.65, "9-10 topic_adventure_sea": 0.64,
-        "3-4 topic_adventure_sky": 0.63, "5-6 topic_adventure_sky": 0.49, "7-8 topic_adventure_sky": 0.57, "9-10 topic_adventure_sky": 0.61,
-        "3-4 topic_adventure_wild": 0.61, "5-6 topic_adventure_wild": 0.48, "7-8 topic_adventure_wild": 0.53, "9-10 topic_adventure_wild": 0.59,
-        "3-4 topic_adventure_treasure": 0.50, "5-6 topic_adventure_treasure": 0.49, "7-8 topic_adventure_treasure": 0.51, "9-10 topic_adventure_treasure": 0.54
+        "3-4 topic_learning_jobs": 0.46, "5-6 topic_learning_jobs": 0.35, "7-8 topic_learning_jobs": 0.52, "9-10 topic_learning_jobs": 0.55,
+        "3-4 topic_learning_sports": 0.29, "5-6 topic_learning_sports": 0.32, "7-8 topic_learning_sports": 0.34, "9-10 topic_learning_sports": 0.43,
+        "3-4 topic_learning_animals": 0.14, "5-6 topic_learning_animals": 0.14, "7-8 topic_learning_animals": 0.25, "9-10 topic_learning_animals": 0.21,
+        "3-4 topic_learning_science": 0.30, "5-6 topic_learning_science": 0.17, "7-8 topic_learning_science": 0.22, "9-10 topic_learning_science": 0.27,
+        "3-4 topic_learning_history": 0.46, "5-6 topic_learning_history": 0.37, "7-8 topic_learning_history": 0.42, "9-10 topic_learning_history": 0.39,
+        "3-4 topic_adventure_country": 0.57, "5-6 topic_adventure_country": 0.44, "7-8 topic_adventure_country": 0.47, "9-10 topic_adventure_country": 0.50,
+        "3-4 topic_adventure_city": 0.57, "5-6 topic_adventure_city": 0.44, "7-8 topic_adventure_city": 0.48, "9-10 topic_adventure_city": 0.49,
+        "3-4 topic_adventure_sea": 0.54, "5-6 topic_adventure_sea": 0.41, "7-8 topic_adventure_sea": 0.44, "9-10 topic_adventure_sea": 0.50,
+        "3-4 topic_adventure_sky": 0.60, "5-6 topic_adventure_sky": 0.45, "7-8 topic_adventure_sky": 0.48, "9-10 topic_adventure_sky": 0.51,
+        "3-4 topic_adventure_wild": 0.49, "5-6 topic_adventure_wild": 0.33, "7-8 topic_adventure_wild": 0.40, "9-10 topic_adventure_wild": 0.45,
+        "3-4 topic_adventure_treasure": 0.16, "5-6 topic_adventure_treasure": 0.27, "7-8 topic_adventure_treasure": 0.25, "9-10 topic_adventure_treasure": 0.31
     ]
 
     func testTheDefaultsStillMeasureTheOldWay() throws {
@@ -61,6 +61,19 @@ final class TopicDepthTests: XCTestCase {
         for cell in try Self.shared.get().cells where cell.isOffered {
             let ceiling = try XCTUnwrap(Self.ceilings[cell.key], cell.key)
             XCTAssertLessThanOrEqual(cell.lateFamiliar, ceiling, cell.key)
+        }
+    }
+
+    /// Dünyası olan bir konuda ilk okunan masalın en az beş sayfası o
+    /// dünyayı anlatıyor. Vahşi doğa 4,5: mağara ve karlı vadi bu satırların
+    /// (ot, karınca, toprak) dışında kalıyor, kendi satırları henüz yok.
+    func testAFinishedWorldFillsFivePages() throws {
+        let worlds: Set<ContentID> = [
+            "topic_adventure_sky", "topic_adventure_sea", "topic_adventure_wild", "topic_adventure_city",
+            "topic_adventure_country", "topic_learning_sports", "topic_learning_history"]
+        for cell in try Self.shared.get().cells where worlds.contains(cell.topic) {
+            let floor = cell.topic == "topic_adventure_wild" ? 4.5 : 5.0
+            XCTAssertGreaterThanOrEqual(cell.worldPages, floor, cell.key)
         }
     }
 }

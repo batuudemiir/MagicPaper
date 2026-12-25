@@ -111,4 +111,29 @@ final class WorldLineTests: XCTestCase {
             }
         }
     }
+
+    private static let finishedWorlds = ["space", "sea", "sports", "nature", "city", "country", "history"]
+
+    /// Biten dünya orta sayfalarda da konuşuyor: her yaşta, sayfanın her
+    /// uzunluğunda en az üç satır (25 Aralık 2026).
+    func testEveryFinishedWorldSpeaksOnTheMiddlePages() throws {
+        let templates = try catalog().templates.filter { $0.id.rawValue.hasPrefix("corpus_") }
+        for band in ["3-4", "5-6", "7-8", "9-10"] {
+            for beat in [StoryBeat.meetCompanion, .obstacleRaises, .commit, .firstAttempt, .succeed] {
+                let lines = templates
+                    .filter { $0.realizesBeat == beat && $0.ageBand.map { "\($0.lowerBound)-\($0.upperBound)" } == band }
+                    .flatMap(\.variants)
+                XCTAssertFalse(lines.isEmpty, "\(band) \(beat.rawValue)")
+                for length in Set(lines.compactMap(\.lengthClass)) {
+                    for world in Self.finishedWorlds {
+                        let count = lines
+                            .filter { $0.lengthClass == length && $0.settingTags.contains(ContentTag(world)) }
+                            .count
+                        XCTAssertGreaterThanOrEqual(
+                            count, 3, "\(world) \(band) \(beat.rawValue) \(length.rawValue)")
+                    }
+                }
+            }
+        }
+    }
 }

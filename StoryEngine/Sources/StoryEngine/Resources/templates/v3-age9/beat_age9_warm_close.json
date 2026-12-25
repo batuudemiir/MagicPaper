@@ -833,6 +833,420 @@
       "settingTags": [
         "history"
       ]
+    },
+    {
+      "id": "a9_sk_wcs_01",
+      "text": "{{child.name}} eve döndüğünde penceresinden görünen gökyüzü bir kitap kapağı kadardı. Oysa bugün onun tamamının altında durmuştu. Sandalyesini pencereye çekti ve görünmeyen kısmını aklından tamamladı. İçeriden seslendiklerinde daha yarısındaydı. \"Geliyorum,\" dedi, \"iki yıldız kaldı.\"",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "space",
+        "sky"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_sk_wcs_01"
+    },
+    {
+      "id": "a9_sk_wcs_02",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "O gece {{child.name}} bir liste yaptı. Bugün gördüklerini yazdı, yanlarına küçük yıldızlar koydu. En alta {{companion.name}} için bir satır ayırdı ve oraya dört yıldız çizdi. Beşinci için yer kalmamıştı, onu da kâğıdın kenarına sığdırdı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "settingTags": [
+        "space",
+        "sky"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_sk_wcs_02"
+    },
+    {
+      "id": "a9_sk_wcs_03",
+      "text": "Dönüş yolunda gökyüzü {{child.name}} ile birlikte yürüdü. O durunca duruyor, o koşunca koşuyordu. {{child.name}} bunu eve kadar denedi. Kapıda son bir kez durdu, gökyüzü de durdu. \"İyi geceler,\" dedi ona ve içeri girdi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "space",
+        "sky"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_sk_wcs_03"
+    },
+    {
+      "id": "a9_sk_wcp_01",
+      "text": "{{child.name}} gece lambasını söndürdü ve bekledi. Pencerede önce bir ışık belirdi, sonra üç, sonra sayamayacağı kadar çok.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "space",
+        "sky"
+      ],
+      "lengthClass": "paired",
+      "move": "a9_sk_wcp_01"
+    },
+    {
+      "id": "a9_sk_wcp_02",
+      "text": "Yol boyunca {{child.name}} yukarı bakmadı, çünkü artık orada ne olduğunu biliyordu. Kapıda dayanamadı, bir kez baktı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "space",
+        "sky"
+      ],
+      "lengthClass": "paired",
+      "move": "a9_sk_wcp_02"
+    },
+    {
+      "id": "a9_sk_wcp_03",
+      "text": "Akşam yemeğinde {{child.name}} tuzluğu ay, tabağını gökyüzü yaptı ve bütün günü masanın üstünde baştan anlattı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "space",
+        "sky"
+      ],
+      "lengthClass": "paired",
+      "move": "a9_sk_wcp_03"
+    },
+    {
+      "id": "a9_se_wcs_01",
+      "text": "{{child.name}} o akşam çorbasını içerken kaşığıyla dalga yaptı. Küçük bir ekmek parçası gemi oldu, bir maydanoz yaprağı yelken. Gemi tabağın öbür kıyısına vardığında bütün olanlar anlatılmıştı. Sonra {{child.name}} gemiyi yedi, çünkü yol uzun sürmüştü.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "sea",
+        "beach",
+        "island"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_se_wcs_01"
+    },
+    {
+      "id": "a9_se_wcs_02",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "Eve dönünce {{child.name}} haritasına bugünü ekledi. Kıyıyı ince, suyu dalgalı çizdi. En derin yere \"burada durdum\" yazdı, bununla gurur duyuyordu. {{companion.name}} ile oturdukları yere ise küçük bir çarpı koydu, hazine yeri gibi.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "settingTags": [
+        "sea",
+        "beach",
+        "island"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_se_wcs_02"
+    },
+    {
+      "id": "a9_se_wcs_03",
+      "text": "Gece pencere açıktı. {{child.name}} deniz buradan duyulmaz diye düşünüyordu, yine de kulak verdi. Bir araba geçti, uzakta bir kapı kapandı, perde kabarıp indi. Perdenin sesi dalgaya çok benziyordu. {{child.name}} onu sayarak uykuya daldı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "sea",
+        "beach",
+        "island"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_se_wcs_03"
+    },
+    {
+      "id": "a9_se_wcp_01",
+      "text": "{{child.name}} ayaklarını yıkadı ama parmak aralarındaki kumun birazını bıraktı. Bütün bunların rüya olmadığını ona o kum söyleyecekti.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "sea",
+        "beach",
+        "island"
+      ],
+      "lengthClass": "paired",
+      "move": "a9_se_wcp_01"
+    },
+    {
+      "id": "a9_se_wcp_02",
+      "text": "Kapının önünde {{child.name}} arkasına baktı. Islak izler yolda kuruyup kayboluyordu, ama hangi yoldan geldiğini çok iyi biliyordu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "sea",
+        "beach",
+        "island"
+      ],
+      "lengthClass": "paired",
+      "move": "a9_se_wcp_02"
+    },
+    {
+      "id": "a9_se_wcp_03",
+      "text": "{{child.name}} cebindeki deniz kokulu mendili çekmecesine koydu. Çekmeceyi her açışında orada küçük bir kıyı bulacaktı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "sea",
+        "beach",
+        "island"
+      ],
+      "lengthClass": "paired",
+      "move": "a9_se_wcp_03"
+    },
+    {
+      "id": "a9_sp_wcs_01",
+      "text": "Eve varınca {{child.name}} merdivenleri her zamankinden yavaş çıktı. Bacakları her basamakta bugünü anlatıyordu: şurada koştun, şurada düştün, şurada oldu. Son basamakta oturdu, ayakkabılarını çözdü ve ayak parmaklarını tek tek oynattı. Hepsi yerindeydi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "sports"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_sp_wcs_01"
+    },
+    {
+      "id": "a9_sp_wcs_02",
+      "text": "{{child.name}} o gece deftere hareketi çizdi, ok ok, adım adım. Çizimdeki kişi çöpten bacaklıydı ama dizleri doğru yerden bükülüyordu. En alta bir not ekledi: \"Ortada nefes al.\" Bir gün unutursa defter ona hatırlatacaktı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "sports"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_sp_wcs_02"
+    },
+    {
+      "id": "a9_sp_wcs_03",
+      "text": "Akşam yemeğinde {{child.name}} iki tabak yedi, üçüncüyü de istedi. Bugün ne yaptığını sordular. {{child.name}} çatalını bıraktı, ayağa kalktı ve masanın yanında gösterdi. Sonra yerine oturup ekmeğini böldü. Anlatmaktan kolay olmuştu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "sports"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_sp_wcs_03"
+    },
+    {
+      "id": "a9_sp_wcp_01",
+      "text": "{{child.name}} çantasını boşalttı: boş şişe, nemli havlu, küçük bir çakıl taşı. Taşı atmadı, pencerenin önüne koydu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "sports"
+      ],
+      "lengthClass": "paired",
+      "move": "a9_sp_wcp_01"
+    },
+    {
+      "id": "a9_sp_wcp_02",
+      "text": "Yatağa uzanınca {{child.name}} hareketi aklından bir kez daha geçirdi. Sonuna varamadı, çünkü uyku ortasında yetişti.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "sports"
+      ],
+      "lengthClass": "paired",
+      "move": "a9_sp_wcp_02"
+    },
+    {
+      "id": "a9_sp_wcp_03",
+      "text": "Güneş alçalmıştı. {{child.name}} dönüş yolunda gölgesinin upuzun bacaklarına baktı ve onlarla da birkaç adım denedi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "sports"
+      ],
+      "lengthClass": "paired",
+      "move": "a9_sp_wcp_03"
+    },
+    {
+      "id": "a9_wi_wcs_01",
+      "text": "{{child.name}} eve dönünce pencerenin önüne bir tabak su koydu. Ertesi sabah tabağın kenarında üç uçlu minik izler vardı. {{child.name}} izleri silmedi. Tabağa yeni su doldurdu ve defterine yazdı: \"Bugün biz onlara gitmedik, onlar bize geldi.\"",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "forest",
+        "garden",
+        "mountain",
+        "meadow",
+        "nature",
+        "river",
+        "bridge",
+        "civilization"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_wi_wcs_01"
+    },
+    {
+      "id": "a9_wi_wcs_02",
+      "text": "Dönüş yolunda {{child.name}} işaretleri tersten saydı: eğri çalı, beyaz taş, çatal dal. Hepsi yerindeydi. Sonuncusunda durup arkasına baktı. Otlar geçtikleri yerde yavaş yavaş doğruluyordu. Sabaha hiç iz kalmayacaktı, ama yolu artık {{child.name}} biliyordu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "forest",
+        "garden",
+        "mountain",
+        "meadow",
+        "nature",
+        "river",
+        "bridge",
+        "civilization"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_wi_wcs_02"
+    },
+    {
+      "id": "a9_wi_wcs_03",
+      "text": "{{child.name}} gece lambasını yaktı ve ellerine baktı. Avucunda ince bir çizik, tırnağında biraz toprak, parmağında reçine gibi yapışkan bir leke vardı. Üçü de bugünden kalmıştı. Yıkadı, ama çok da uğraşmadı. Sonra lambayı söndürdü.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "forest",
+        "garden",
+        "mountain",
+        "meadow",
+        "nature",
+        "river",
+        "bridge",
+        "civilization"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_wi_wcs_03"
+    },
+    {
+      "id": "a9_wi_wcp_01",
+      "text": "{{child.name}} kuru bir ot sapını defterinin arasına bantladı. Yanına tarih yazdı, saat yazdı, bir de \"rüzgârlıydı\" diye ekledi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "forest",
+        "garden",
+        "mountain",
+        "meadow",
+        "nature",
+        "river",
+        "bridge",
+        "civilization"
+      ],
+      "lengthClass": "paired",
+      "move": "a9_wi_wcp_01"
+    },
+    {
+      "id": "a9_wi_wcp_02",
+      "text": "Pencereden toprak kokusu geldi, yağmur başlamıştı. {{child.name}} kurdukları işaretin ıslandığını düşündü ve gülümseyerek yorganına sarıldı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "forest",
+        "garden",
+        "mountain",
+        "meadow",
+        "nature",
+        "river",
+        "bridge",
+        "civilization"
+      ],
+      "lengthClass": "paired",
+      "move": "a9_wi_wcp_02"
+    },
+    {
+      "id": "a9_wi_wcp_03",
+      "text": "Akşam herkes uyurken {{child.name}} bir hışırtı duydu. Kalkıp bakmadı. Kimin olduğunu bilmese de sesini tanıyordu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "forest",
+        "garden",
+        "mountain",
+        "meadow",
+        "nature",
+        "river",
+        "bridge",
+        "civilization"
+      ],
+      "lengthClass": "paired",
+      "move": "a9_wi_wcp_03"
+    },
+    {
+      "id": "a9_re_wcs_01",
+      "text": "{{child.name}} akşam mercan haritasını tamamladı. Geyik, Karnabahar, Selam Verdiğim. En alta \"geç kalan çizgili\" diye bir balık ekledi, çünkü o olmadan harita eksik duruyordu. Kâğıdı pencereye yapıştırdı. Sokak lambasının ışığı vurunca harita su gibi mavi oldu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "underwater"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_re_wcs_01"
+    },
+    {
+      "id": "a9_re_wcs_02",
+      "text": "Banyodan çıkan {{child.name}} aynadaki buğuya parmağıyla bir balık çizdi. Buğu aktıkça balık uzadı, sonra kuyruğu lavaboya kadar indi. {{child.name}} onu silmedi. Işığı kapattı ve balığın karanlıkta yoluna devam ettiğini düşünerek odasına gitti.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "underwater"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_re_wcs_02"
+    },
+    {
+      "id": "a9_re_wcp_01",
+      "text": "{{child.name}} çantasını kurutmak için açtı. İçinden bir avuç kum çıktı. Kumun içinde minicik, pembe bir kabuk parlıyordu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "underwater"
+      ],
+      "lengthClass": "paired",
+      "move": "a9_re_wcp_01"
+    },
+    {
+      "id": "a9_re_wcp_02",
+      "text": "Uykuya dalarken {{child.name}} soluğunu saydı. Her soluk bir baloncuktu, yavaşça tavana çıkıyordu. Yedincisi tavana varmadan uyudu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "underwater"
+      ],
+      "lengthClass": "paired",
+      "move": "a9_re_wcp_02"
     }
   ]
 }

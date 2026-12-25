@@ -4,7 +4,7 @@ import XCTest
 final class KiteDiscoveryTests: XCTestCase {
     func testWindDiscoveryThroughLearningTopic() throws {
         let catalog = try ContentCatalogLoader().load().catalog
-        for (age, seed, surface) in [(3, "kurdele-3", "kurdele"), (7, "kurdele-0", "kurdeleye")] {
+        for (age, seed, surface) in [(3, "kurdele-51", "kurdele"), (7, "kurdele-50", "kurdeleye")] {
             let intent = OfflineStoryIntent(childName: "Deniz", seed: seed, mode: .learning,
                 ageBand: AgeBand(lowerBound: age, upperBound: age + 1),
                 subOption: "topic_learning_sports", safety: .mostProtective)

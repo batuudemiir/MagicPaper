@@ -268,6 +268,695 @@
       "requiredSlots": [],
       "lengthClass": "paired",
       "move": "a9_ob2_d07"
+    },
+    {
+      "id": "a9_sk_obs_01",
+      "text": "Sorunu çıkaran ışıktı. Bir an her şeyi açıkça gösteriyor, sonra çekiliyor, geriye kenarları bırakıyordu. {{child.name}} bir şeyden emin olur olmaz ışık değişiyor, emin olduğu şey de onunla birlikte değişiyordu. İki kez not aldı, iki not birbirini tutmadı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "space",
+        "sky"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_sk_obs_01"
+    },
+    {
+      "id": "a9_sk_obs_02",
+      "text": "{{child.name}} yukarı baktı, sonra önüne, sonra yine yukarı. Gökyüzünde her şeyin bir yeri vardı. Burada ise bir şey yerinde değildi ve {{child.name}} hangisi olduğunu söyleyemiyordu. Bildiklerini parmaklarıyla saydı. Dört parmağı havada kaldı, beşincisi bir türlü kalkmadı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "space",
+        "sky"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_sk_obs_02"
+    },
+    {
+      "id": "a9_sk_obs_03",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "Buraya kadar her şey kolay gelmişti, belki de fazla kolay. Şimdi {{child.name}} gökyüzü kadar geniş bir sorunun önünde duruyordu. Neresinden tutsa öbür ucu elinden kaçıyordu. {{companion.name}} bir öneride bulundu, o da işe yaramadı. Bir süre ikisi de konuşmadı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "settingTags": [
+        "space",
+        "sky"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_sk_obs_03"
+    },
+    {
+      "id": "a9_sk_obp_01",
+      "text": "Ama burada sesler nereden geldiğini belli etmiyordu. {{child.name}} sağa döndü, sola döndü, gökyüzüne baktı. Hiçbirinden emin olamadı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "space",
+        "sky"
+      ],
+      "lengthClass": "paired",
+      "move": "a9_sk_obp_01"
+    },
+    {
+      "id": "a9_sk_obp_02",
+      "text": "Ama baktıkları şey ışığa göre değişiyordu. Az önce doğru görünen şimdi yanlış duruyordu ve {{child.name}} ikisini de kendi gözüyle görmüştü.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "space",
+        "sky"
+      ],
+      "lengthClass": "paired",
+      "move": "a9_sk_obp_02"
+    },
+    {
+      "id": "a9_sk_obp_03",
+      "text": "Ama iş sandıklarından büyüktü. {{child.name}} başını kaldırıp gökyüzüne, sonra indirip ellerine baktı. Eller her zamanki kadar küçüktü.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "space",
+        "sky"
+      ],
+      "lengthClass": "paired",
+      "move": "a9_sk_obp_03"
+    },
+    {
+      "id": "a9_se_obs_01",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "Su, bakılan her şeyi biraz değiştiriyordu. Düz olan eğri, küçük olan büyük, yakın olan uzak görünüyordu. {{child.name}} gözüne güvenemeyince eline güvendi, ama el de suyun içinde ağırlaşıyordu. {{companion.name}} bir şey söyledi, dalga sesi sözün yarısını yuttu.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "settingTags": [
+        "sea",
+        "beach",
+        "island"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_se_obs_01"
+    },
+    {
+      "id": "a9_se_obs_02",
+      "text": "Yapılacak iş belliydi, zaman belli değildi. Su kabarıyor, her dalga bir öncekinden bir parmak öteye uzanıyordu. {{child.name}} kuma bir çubuk dikip ölçtü. Çubuk üç dalga sonra ıslandı. Acele etmeden ama oyalanmadan bir yol bulmaları gerekiyordu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "sea",
+        "beach",
+        "island"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_se_obs_02"
+    },
+    {
+      "id": "a9_se_obs_03",
+      "text": "{{child.name}} aklındakileri kuma yazdı: bir soru, iki tahmin, bir ok. Dalga geldi, okla tahminleri aldı, soruyu bıraktı. {{child.name}} yeniden yazdı. Dalga yine soruyu bıraktı. \"Tamam, anladım,\" dedi {{child.name}} denize. \"Önce soru.\" Ama cevabı hâlâ bilmiyordu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "sea",
+        "beach",
+        "island"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_se_obs_03"
+    },
+    {
+      "id": "a9_se_obp_01",
+      "text": "Ama deniz kimseyi beklemiyordu. {{child.name}} düşünürken su iki kez kabarıp çekilmiş, bıraktıkları işareti silip götürmüştü.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "sea",
+        "beach",
+        "island"
+      ],
+      "lengthClass": "paired",
+      "move": "a9_se_obp_01"
+    },
+    {
+      "id": "a9_se_obp_02",
+      "text": "Ama suyun altında görünen yer başka, dokunulan yer başkaydı. {{child.name}} üçüncü kez uzandı, üçüncü kez eli boş çıktı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "sea",
+        "beach",
+        "island"
+      ],
+      "lengthClass": "paired",
+      "move": "a9_se_obp_02"
+    },
+    {
+      "id": "a9_se_obp_03",
+      "text": "Ama ses suyun üstünde sekiyordu. {{child.name}} bir şey duyduğundan emindi, yalnız hangi yandan duyduğundan emin değildi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "sea",
+        "beach",
+        "island"
+      ],
+      "lengthClass": "paired",
+      "move": "a9_se_obp_03"
+    },
+    {
+      "id": "a9_sp_obs_01",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "Hareketin başı kolaydı, sonu da kolaydı. Zor olan ortasıydı. {{child.name}} orada her seferinde aynı yanlışı yapıyor, yanlışı görüyor ama durduramıyordu. {{companion.name}} yandan baktı, önden baktı. \"Bir şey oluyor,\" dedi, \"ama çok çabuk oluyor.\"",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "settingTags": [
+        "sports"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_sp_obs_01"
+    },
+    {
+      "id": "a9_sp_obs_02",
+      "text": "Rüzgâr çıkmıştı ve oyunu kendi istediği gibi oynuyordu. {{child.name}} ileri gitse geri itiyor, durursa dürtüyordu. İki kez ona göre ayarlandı, ikisinde de rüzgâr yönünü değiştirdi. Saçını gözünün önünden çekti ve düşündü.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "sports"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_sp_obs_02"
+    },
+    {
+      "id": "a9_sp_obs_03",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} yorulduğunu kimseye söylemedi, ama bacakları söyledi. Adımları kısaldı, zıplayışı alçaldı. Az önce geçtiği yere şimdi ancak yetişiyordu. {{companion.name}} su şişesini uzattı. {{child.name}} içti, başını salladı, ama iş hâlâ yarımdı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "settingTags": [
+        "sports"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_sp_obs_03"
+    },
+    {
+      "id": "a9_sp_obp_01",
+      "text": "Ama herkes hareketi başka türlü tarif ediyordu. {{child.name}} üç tarifi birden denedi ve kendi ayağına takıldı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "sports"
+      ],
+      "lengthClass": "paired",
+      "move": "a9_sp_obp_01"
+    },
+    {
+      "id": "a9_sp_obp_02",
+      "text": "Ama yer düz değildi. {{child.name}} bunu ancak koşarken fark etti, çünkü bir ayağı hep öbüründen önce iniyordu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "sports"
+      ],
+      "lengthClass": "paired",
+      "move": "a9_sp_obp_02"
+    },
+    {
+      "id": "a9_sp_obp_03",
+      "text": "Ama kolları yorulmuştu. {{child.name}} onları salladı, ovdu, dinlendirdi. Kollar yine de \"biraz daha bekle\" diyordu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "sports"
+      ],
+      "lengthClass": "paired",
+      "move": "a9_sp_obp_03"
+    },
+    {
+      "id": "a9_wi_obs_01",
+      "text": "Burada hiçbir şey olduğu yerde durmuyordu. Otlar yatıp kalkıyor, gölgeler yer değiştiriyor, bir taş bile bakınca kıpırdayıp böcek oluyordu. {{child.name}} bir işaret seçti, arkasını döndü, geri döndüğünde işareti bulamadı. Ya biri taşımıştı ya da işaretin ayakları vardı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "forest",
+        "garden",
+        "mountain",
+        "meadow",
+        "nature",
+        "river",
+        "bridge",
+        "civilization"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_wi_obs_01"
+    },
+    {
+      "id": "a9_wi_obs_02",
+      "text": "Toprak bir ipucu veriyor, ikincisini saklıyordu. {{child.name}} diz çöktü, yan yatan otlara baktı. Buradan bir şey geçmişti ama ne zaman, hangi yöne? Rüzgârın yatırdığı otla ayağın yatırdığı otu ayırmaya çalıştı. İkisi de aynı görünüyordu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "forest",
+        "garden",
+        "mountain",
+        "meadow",
+        "nature",
+        "river",
+        "bridge",
+        "civilization"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_wi_obs_02"
+    },
+    {
+      "id": "a9_wi_obs_03",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "Birinci engel dikenlerdi, ikincisi çamur, üçüncüsü ise {{child.name}} ile {{companion.name}} arasındaki anlaşmazlıktı. Biri sağdan gitmek istiyordu, öbürü soldan. Sonunda ikisi de durdu. Tepelerinde bir kuş dönüyor, muhtemelen iki yolu da görüyordu, ama söylemiyordu.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "settingTags": [
+        "forest",
+        "garden",
+        "mountain",
+        "meadow",
+        "nature",
+        "river",
+        "bridge",
+        "civilization"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_wi_obs_03"
+    },
+    {
+      "id": "a9_wi_obp_01",
+      "text": "Ama yağmur bulutu yaklaşıyordu. {{child.name}} parmağını ıslatıp havaya kaldırdı, rüzgâr onu tam da buraya doğru getiriyordu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "forest",
+        "garden",
+        "mountain",
+        "meadow",
+        "nature",
+        "river",
+        "bridge",
+        "civilization"
+      ],
+      "lengthClass": "paired",
+      "move": "a9_wi_obp_01"
+    },
+    {
+      "id": "a9_wi_obp_02",
+      "text": "Ama izler ikiye ayrılıyordu. Biri taze, biri eskiydi ve {{child.name}} hangisinin hangisi olduğundan emin değildi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "forest",
+        "garden",
+        "mountain",
+        "meadow",
+        "nature",
+        "river",
+        "bridge",
+        "civilization"
+      ],
+      "lengthClass": "paired",
+      "move": "a9_wi_obp_02"
+    },
+    {
+      "id": "a9_wi_obp_03",
+      "text": "Ama burada bağırmak olmazdı, kuşlar yuvadaydı. Ne yapacaklarsa bunu sessizce ve başka bir yoldan yapacaklardı.",
+      "requiredSlots": [],
+      "settingTags": [
+        "forest",
+        "garden",
+        "mountain",
+        "meadow",
+        "nature",
+        "river",
+        "bridge",
+        "civilization"
+      ],
+      "lengthClass": "paired",
+      "move": "a9_wi_obp_03"
+    },
+    {
+      "id": "a9_ct_obs_01",
+      "text": "Şehirde cevap çoktu, asıl sorun buydu. {{child.name}} kime sorsa bir şey söylüyordu ve hiçbiri ötekine uymuyordu. Beş cevabı alt alta yazdı. İkisi birbirinin tersiydi, biri soruyla ilgisizdi. Geriye kalan ikisi de \"belki\" diye başlıyordu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "city"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_ct_obs_01"
+    },
+    {
+      "id": "a9_ct_obs_02",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "Harita bir şey, sokaklar başka bir şey söylüyordu. {{child.name}} haritayı çevirdi, sonra kendini çevirdi. Haritadaki geniş yol burada daracıktı, haritada olmayan bir geçit ise önlerinde duruyordu. {{companion.name}} geçide baktı. \"Belki harita eskidir,\" dedi. \"Ya da geçit yenidir.\"",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "settingTags": [
+        "city"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_ct_obs_02"
+    },
+    {
+      "id": "a9_ct_obs_03",
+      "text": "Kalabalık büyümüştü. {{child.name}} bir an önünü gördü, bir an sonra yalnızca paltolar vardı. Düşünmek için durmak gerekiyordu, ama durunca omuzlar onu bir adım öteye taşıyordu. Bir duvar dibi bulup sırtını verdi. Soru yerindeydi, cevap hâlâ kalabalığın içindeydi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "city"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_ct_obs_03"
+    },
+    {
+      "id": "a9_ct_obp_01",
+      "text": "Ama şehrin bir saati vardı ve dükkânlar birazdan kapanacaktı. {{child.name}} çanları saydı, düşündüğünden bir tane fazlaydı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "city"
+      ],
+      "lengthClass": "paired",
+      "move": "a9_ct_obp_01"
+    },
+    {
+      "id": "a9_ct_obp_02",
+      "text": "Ama herkes gördüğünü biraz değiştirerek anlatıyordu. {{child.name}} üç kişiden aynı olayı dinledi, üçünde de başka bir sonu vardı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "city"
+      ],
+      "lengthClass": "paired",
+      "move": "a9_ct_obp_02"
+    },
+    {
+      "id": "a9_ct_obp_03",
+      "text": "Ama köşeyi dönünce karşılarına bir meydan değil, beş yeni köşe çıktı. {{child.name}} hepsine tek tek baktı ve iç çekti.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "city"
+      ],
+      "lengthClass": "paired",
+      "move": "a9_ct_obp_03"
+    },
+    {
+      "id": "a9_cn_obs_01",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "Dil bir kapıysa {{child.name}} anahtarın yarısını bulmuştu. Sorusunu sorabiliyor, cevabı anlayamıyordu. Kadın uzun uzun, tatlı tatlı anlattı. {{child.name}} başını salladı, gülümsedi ve hiçbir şey öğrenemedi. {{companion.name}} sordu: \"Ne dedi?\" \"Çok güzel şeyler,\" dedi {{child.name}} üzgün üzgün.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "settingTags": [
+        "country"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_cn_obs_01"
+    },
+    {
+      "id": "a9_cn_obs_02",
+      "text": "{{child.name}} üç şey biliyordu ve üçü de buradan önce doğruydu. Burada evet ile hayırın işareti yer değiştirmişti, yön tarifleri başka bir köşeden başlıyordu. Bildiklerini tek tek ters çevirdi. Şimdi hangisini çevirdiğini, hangisini çevirmediğini karıştırmıştı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "country"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_cn_obs_02"
+    },
+    {
+      "id": "a9_cn_obs_03",
+      "text": "Herkes yardım etmek istiyordu, asıl güçlük de buradan çıktı. Biri kolundan tutup sağa götürdü, biri eline yiyecek tutuşturdu, biri kuzenini çağırdı. {{child.name}} hepsine teşekkür etti. Beş dakika sonra çevresi doluydu, sorusu ise hâlâ ortada duruyordu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "country"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_cn_obs_03"
+    },
+    {
+      "id": "a9_cn_obp_01",
+      "text": "Ama yazılar süslü ve yabancıydı. {{child.name}} iki harfi birbirinden ayırabildi, geri kalanı ona güzel bir desen gibi göründü.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "country"
+      ],
+      "lengthClass": "paired",
+      "move": "a9_cn_obp_01"
+    },
+    {
+      "id": "a9_cn_obp_02",
+      "text": "Ama buranın kuralını kimse ona söylememişti. {{child.name}} yanlış bir şey yaptığını ancak herkes nazikçe susunca anladı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "country"
+      ],
+      "lengthClass": "paired",
+      "move": "a9_cn_obp_02"
+    },
+    {
+      "id": "a9_cn_obp_03",
+      "text": "Ama yol tarifinde \"yaşlı komşunun evinden dön\" deniyordu. {{child.name}} ne komşuyu tanıyordu ne de evini, üstelik herkes komşuydu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "country"
+      ],
+      "lengthClass": "paired",
+      "move": "a9_cn_obp_03"
+    },
+    {
+      "id": "a9_hs_obs_01",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "Eksik olan küçük bir parça değildi, işin ortasıydı. {{child.name}} başını biliyordu, sonunu görüyordu, arada ise yüzlerce yıl vardı. O yılları gören ne varsa taş olmuştu ve taşlar soruya soruyla cevap veriyordu. {{companion.name}} bile bir süre bir şey söylemedi.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "settingTags": [
+        "history"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_hs_obs_01"
+    },
+    {
+      "id": "a9_hs_obs_02",
+      "text": "{{child.name}} iki ipucu bulmuştu ve ikisi birbirini yalanlıyordu. Birine göre burası bir kapıydı, öbürüne göre bir duvar. İkisi de eskiydi, ikisi de sağlam görünüyordu. {{child.name}} ortada durdu. Bir ayağı kapıdaydı, bir ayağı duvarda.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "history"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_hs_obs_02"
+    },
+    {
+      "id": "a9_hs_obs_03",
+      "text": "Dokunmak yasaktı, bu da işi zorlaştırıyordu. {{child.name}} ellerini arkasında kavuşturdu, gözleriyle çalışmaya başladı. Yandan baktı, ışığın geldiği yönden baktı, soluğunu tutup çok yakından baktı. Her bakış yeni bir çizgi gösteriyor, hiçbiri çizgilerin ne dediğini söylemiyordu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "history"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_hs_obs_03"
+    },
+    {
+      "id": "a9_hs_obp_01",
+      "text": "Ama eskiler hiçbir açıklama bırakmamıştı. Belki herkes bildiği için yazmaya gerek görmemişlerdi. Şimdi ise bilen kimse yoktu.",
+      "requiredSlots": [],
+      "settingTags": [
+        "history"
+      ],
+      "lengthClass": "paired",
+      "move": "a9_hs_obp_01"
+    },
+    {
+      "id": "a9_hs_obp_02",
+      "text": "Ama tahminlerle bilinenler birbirine karışmıştı. {{child.name}} defterinde ikisini birbirinden ayırdı ve bilinenler sayfası bomboş kaldı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "history"
+      ],
+      "lengthClass": "paired",
+      "move": "a9_hs_obp_02"
+    },
+    {
+      "id": "a9_hs_obp_03",
+      "text": "Ama iz tam önemli yerde kesiliyordu. {{child.name}} kırık kenara baktı, gerisinin nerede olduğunu taşlar da unutmuş gibiydi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "history"
+      ],
+      "lengthClass": "paired",
+      "move": "a9_hs_obp_03"
+    },
+    {
+      "id": "a9_re_obs_01",
+      "text": "Akıntının kendi düşüncesi vardı ve onlarınkine uymuyordu. {{child.name}} sola gitmek istedikçe su onu sağa bırakıyor, durmak istedikçe hafifçe dürtüyordu. Dört kez aynı mercana vardı. Dördüncüsünde mercana selam verdi. Bu yolla olmayacağı artık belliydi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "underwater"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_re_obs_01"
+    },
+    {
+      "id": "a9_re_obs_02",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "Burada soracak kimse çoktu ama hepsi balıktı. {{child.name}} birine yaklaştı, bütün sürü döndü. Öbürüne yaklaştı, o da mercanın içine girdi. Kum havalanmış, ışık azalmıştı. {{companion.name}} durulmasını beklemeyi önerdi. Beklediler, bu kez de neye baktıklarını unuttular.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "settingTags": [
+        "underwater"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_re_obs_02"
+    },
+    {
+      "id": "a9_re_obp_01",
+      "text": "Ama ışık derine indikçe azalıyordu. {{child.name}} daha aşağı inmeyecekti, demek cevabı bulunduğu yerden araması gerekiyordu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "underwater"
+      ],
+      "lengthClass": "paired",
+      "move": "a9_re_obp_01"
+    },
+    {
+      "id": "a9_re_obp_02",
+      "text": "Ama kum bir kez havalanınca kolay inmiyordu. {{child.name}} beklerken aklındaki soru daha da büyüdü, cevap ise hiç görünmedi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "underwater"
+      ],
+      "lengthClass": "paired",
+      "move": "a9_re_obp_02"
     }
   ]
 }

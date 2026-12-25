@@ -257,6 +257,690 @@
       ],
       "lengthClass": "paired",
       "move": "a7_fa2_d06"
+    },
+    {
+      "id": "a7_sk_fas_01",
+      "text": "{{child.name}} planını parmağıyla havaya çizdi. Gökyüzünde harika duruyordu. Yere inince aynı plan üçüncü adımda tökezledi. {{child.name}} havadaki çizgiyi eliyle sildi ve baştan düşündü.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "space",
+        "sky"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_sk_fas_01"
+    },
+    {
+      "id": "a7_sk_fas_02",
+      "text": "İlk denemede her şey sona kadar yolunda gitti. Sonda ışık değişti ve {{child.name}} bir yanlışını gördü. Küçük bir yanlıştı ama işin tam ortasındaydı. Geri döndü.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "space",
+        "sky"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_sk_fas_02"
+    },
+    {
+      "id": "a7_sk_fas_03",
+      "text": "{{child.name}} başını yukarı kaldırıp üçe kadar saydı ve denedi. Olmadı. Beşe kadar sayıp yeniden denedi. Yine olmadı. Demek ki mesele saymak değildi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "space",
+        "sky"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_sk_fas_03"
+    },
+    {
+      "id": "a7_sk_fap_01",
+      "text": "{{child.name}} bir yıldıza uzanır gibi uzandı. Parmağı değdi ama tutamadı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "space",
+        "sky"
+      ],
+      "lengthClass": "paired",
+      "move": "a7_sk_fap_01"
+    },
+    {
+      "id": "a7_sk_fap_02",
+      "text": "{{child.name}} ışığın geldiği yandan denedi. Gölgesi önüne düştü, işini göremez oldu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "space",
+        "sky"
+      ],
+      "lengthClass": "paired",
+      "move": "a7_sk_fap_02"
+    },
+    {
+      "id": "a7_sk_fap_03",
+      "text": "İlk denemede {{child.name}} acele etti. Gökyüzü hiç acele etmiyordu, o da yavaşladı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "space",
+        "sky"
+      ],
+      "lengthClass": "paired",
+      "move": "a7_sk_fap_03"
+    },
+    {
+      "id": "a7_se_fas_01",
+      "text": "{{child.name}} dalgaları saydı, aradaki boşluğu buldu ve tam o anda davrandı. Hesabı doğruydu. Hesapta olmayan küçük dalgaydı. O geldi, her şeyi yan yatırdı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "sea",
+        "beach",
+        "island"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_se_fas_01"
+    },
+    {
+      "id": "a7_se_fas_02",
+      "text": "{{child.name}} suya bakıp hedefini seçti ve elini daldırdı. Tuttuğu şey bir avuç kumdu. Kumu bıraktı, suyun durulmasını bekledi. Hedefi hiç de orada değildi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "sea",
+        "beach",
+        "island"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_se_fas_02"
+    },
+    {
+      "id": "a7_se_fas_03",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "İlk denemede {{child.name}} suyla inatlaştı. Su ittikçe o da itti. Sonunda oturdu, hem de suyun tam içine. {{companion.name}} kalkması için ona yardım etti.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "settingTags": [
+        "sea",
+        "beach",
+        "island"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_se_fas_03"
+    },
+    {
+      "id": "a7_se_fap_01",
+      "text": "{{child.name}} kumdan bir set yaptı ve denedi. Set üç dalga dayandı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "sea",
+        "beach",
+        "island"
+      ],
+      "lengthClass": "paired",
+      "move": "a7_se_fap_01"
+    },
+    {
+      "id": "a7_se_fap_02",
+      "text": "{{child.name}} suyun içinden bakarak denedi. Her şey bir karış yana kaymıştı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "sea",
+        "beach",
+        "island"
+      ],
+      "lengthClass": "paired",
+      "move": "a7_se_fap_02"
+    },
+    {
+      "id": "a7_se_fap_03",
+      "text": "{{child.name}} dalgadan önce bitirmek istedi. Dalga ondan erken geldi ve başa döndüler.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "sea",
+        "beach",
+        "island"
+      ],
+      "lengthClass": "paired",
+      "move": "a7_se_fap_03"
+    },
+    {
+      "id": "a7_sp_fas_01",
+      "text": "{{child.name}} hareketi önce yavaş yaptı, oldu. Biraz çabuklaştırdı, yine oldu. Üçüncüde bacakları birbirine karıştı ve kendini otururken buldu. \"Yavaşı biliyorum,\" dedi, \"çabuğu daha bilmiyorum.\"",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "sports"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_sp_fas_01"
+    },
+    {
+      "id": "a7_sp_fas_02",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "Birinci denemede {{child.name}} yere baktı ve sendeledi. İkincide havaya baktı, yine sendeledi. {{companion.name}} \"Ortaya bak,\" dedi. Üçüncü biraz daha iyiydi, ama yine olmadı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "settingTags": [
+        "sports"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_sp_fas_02"
+    },
+    {
+      "id": "a7_sp_fas_03",
+      "text": "{{child.name}} koşarak başladı, iyi de gidiyordu. Sonra ne kadar iyi gittiğini düşündü ve o anda ritmi kaçtı. Durdu, ellerini dizlerine dayadı, kendine güldü.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "sports"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_sp_fas_03"
+    },
+    {
+      "id": "a7_sp_fap_01",
+      "text": "{{child.name}} denedi, dengesi kaçtı. Kollarını açıp düşmekten kurtuldu ama hareket yarım kaldı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "sports"
+      ],
+      "lengthClass": "paired",
+      "move": "a7_sp_fap_01"
+    },
+    {
+      "id": "a7_sp_fap_02",
+      "text": "{{child.name}} çok erken davrandı. İkincide bekledi, bu sefer de geç kaldı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "sports"
+      ],
+      "lengthClass": "paired",
+      "move": "a7_sp_fap_02"
+    },
+    {
+      "id": "a7_sp_fap_03",
+      "text": "İlk seferde {{child.name}} nefesini tuttu. Hareket daha bitmeden nefesi bitti.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "sports"
+      ],
+      "lengthClass": "paired",
+      "move": "a7_sp_fap_03"
+    },
+    {
+      "id": "a7_wi_fas_01",
+      "text": "{{child.name}} sessiz olmaya karar verdi ve parmak ucunda ilerledi. İlk adımda bir dal çıtırdadı. İkincide bir taş yuvarlandı. Üçüncüde kendi hapşırdı. Bütün kuşlar havalandı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "forest",
+        "garden",
+        "mountain",
+        "meadow",
+        "nature",
+        "river",
+        "bridge",
+        "civilization"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_wi_fas_01"
+    },
+    {
+      "id": "a7_wi_fas_02",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} dallardan küçük bir düzen kurdu. Ayakta durdu, güzel de göründü. Sonra bir kelebek kondu ve hepsi yana yattı. {{companion.name}} kelebeğe baktı. \"Ayağı ağırmış,\" dedi.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "settingTags": [
+        "forest",
+        "garden",
+        "mountain",
+        "meadow",
+        "nature",
+        "river",
+        "bridge",
+        "civilization"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_wi_fas_02"
+    },
+    {
+      "id": "a7_wi_fas_03",
+      "text": "İlk denemede {{child.name}} toprağı kazdı. Bir karış indi, ıslak toprak çıktı, sonra bir taş. Taş kocamandı. {{child.name}} çukuru özenle kapattı ve başka bir yer seçti.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "forest",
+        "garden",
+        "mountain",
+        "meadow",
+        "nature",
+        "river",
+        "bridge",
+        "civilization"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_wi_fas_03"
+    },
+    {
+      "id": "a7_wi_fap_01",
+      "text": "{{child.name}} uzun bir dalla uzandı. Dalın ucu eğildi, tam istediği yerin yanına düştü.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "forest",
+        "garden",
+        "mountain",
+        "meadow",
+        "nature",
+        "river",
+        "bridge",
+        "civilization"
+      ],
+      "lengthClass": "paired",
+      "move": "a7_wi_fap_01"
+    },
+    {
+      "id": "a7_wi_fap_02",
+      "text": "{{child.name}} otları yatırıp geçmeyi denedi. Üç adım sonra çorabı diken dolmuştu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "forest",
+        "garden",
+        "mountain",
+        "meadow",
+        "nature",
+        "river",
+        "bridge",
+        "civilization"
+      ],
+      "lengthClass": "paired",
+      "move": "a7_wi_fap_02"
+    },
+    {
+      "id": "a7_wi_fap_03",
+      "text": "{{child.name}} rüzgârın durmasını kolladı ve denedi. Rüzgâr tam o anda geri geldi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "forest",
+        "garden",
+        "mountain",
+        "meadow",
+        "nature",
+        "river",
+        "bridge",
+        "civilization"
+      ],
+      "lengthClass": "paired",
+      "move": "a7_wi_fap_03"
+    },
+    {
+      "id": "a7_ct_fas_01",
+      "text": "{{child.name}} en bilgili görünen kişiye sordu. O da başkasına sordu, başkası bir başkasına. Soru sokağın sonuna kadar gitti ve bambaşka bir şey olarak geri döndü. {{child.name}} gülmekten yürüyemedi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "city"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_ct_fas_01"
+    },
+    {
+      "id": "a7_ct_fas_02",
+      "text": "{{child.name}} yüksek bir basamağa çıkıp çevreye baktı. Çatılar, tabelalar, bir sürü baş. Aradığı şey bunların hiçbiri değildi. Basamaktan indi ve bu sefer aşağıdan bakmaya karar verdi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "city"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_ct_fas_02"
+    },
+    {
+      "id": "a7_ct_fas_03",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "Birinci sokak çıkmazdı. İkinci sokak birinciye açılıyordu. Üçüncüde {{companion.name}} durdu. \"Bu kapıyı görmüştük,\" dedi. {{child.name}} kapıya baktı, kapı da onları tanımış gibiydi.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "settingTags": [
+        "city"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_ct_fas_03"
+    },
+    {
+      "id": "a7_ct_fap_01",
+      "text": "{{child.name}} kalabalıkla birlikte yürüdü. Kalabalık onu istediği yere değil, kendi istediği yere götürdü.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "city"
+      ],
+      "lengthClass": "paired",
+      "move": "a7_ct_fap_01"
+    },
+    {
+      "id": "a7_ct_fap_02",
+      "text": "{{child.name}} tam başlayacaktı ki çan çaldı. Bütün düşündükleri çanla birlikte uçup gitti.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "city"
+      ],
+      "lengthClass": "paired",
+      "move": "a7_ct_fap_02"
+    },
+    {
+      "id": "a7_ct_fap_03",
+      "text": "{{child.name}} üç dükkâna sordu. Üçü de bilmiyordu ama üçü de merak etti.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "city"
+      ],
+      "lengthClass": "paired",
+      "move": "a7_ct_fap_03"
+    },
+    {
+      "id": "a7_cn_fas_01",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} yolu el kol hareketleriyle sordu. Adam dikkatle izledi, sonra ona harika bir dans öğretti. {{child.name}} dansı öğrendi, yolu öğrenemedi. {{companion.name}} ikisini de alkışladı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "settingTags": [
+        "country"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_cn_fas_01"
+    },
+    {
+      "id": "a7_cn_fas_02",
+      "text": "{{child.name}} evden bildiği yöntemi denedi. Evde işe yarardı, burada her şey yan yattı. Yöntem kötü değildi, yalnız çok yol gelmişti. Belki de biraz değiştirmek gerekiyordu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "country"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_cn_fas_02"
+    },
+    {
+      "id": "a7_cn_fas_03",
+      "text": "{{child.name}} buradakileri izledi ve aynısını yapmaya çalıştı. Birinci adım, ikinci adım, üçüncü adım. Dördüncüsü çok çabuktu, onu kaçırdı. \"Bir daha gösterir misiniz?\" demeyi daha öğrenmemişti.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "country"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_cn_fas_03"
+    },
+    {
+      "id": "a7_cn_fap_01",
+      "text": "{{child.name}} doğru sözcüğü yanlış yere vurarak söyledi. Karşısındaki ona nazikçe bir havuç verdi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "country"
+      ],
+      "lengthClass": "paired",
+      "move": "a7_cn_fap_01"
+    },
+    {
+      "id": "a7_cn_fap_02",
+      "text": "{{child.name}} oku izledi, köprüyü geçti, durdu. Ok köprüye bakanları selamlıyormuş, o kadar.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "country"
+      ],
+      "lengthClass": "paired",
+      "move": "a7_cn_fap_02"
+    },
+    {
+      "id": "a7_cn_fap_03",
+      "text": "{{child.name}} tarifi harfi harfine uyguladı. Tarif başka bir köy içinmiş.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "country"
+      ],
+      "lengthClass": "paired",
+      "move": "a7_cn_fap_03"
+    },
+    {
+      "id": "a7_hs_fas_01",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} olayları sıraya dizdi: önce bu, sonra şu, en son o. Güzel bir hikâye oldu. Sonra {{companion.name}} bir çiziği gösterdi. O çizik hikâyenin neresinde duruyordu? Hiçbir yerinde. {{child.name}} baştan başladı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "settingTags": [
+        "history"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_hs_fas_01"
+    },
+    {
+      "id": "a7_hs_fas_02",
+      "text": "{{child.name}} eski bir ustayı taklit etti. Dilini çıkardı, gözünü kıstı, elini oynattı. Usta görse belki gülerdi. Yaptığı şey eğri duruyordu, üstelik eğriliği her bakışta artıyordu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "history"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_hs_fas_02"
+    },
+    {
+      "id": "a7_hs_fas_03",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} parçaları renklerine göre ayırdı, olmadı. Boylarına göre ayırdı, yine olmadı. \"Belki kırıldıkları yere göre,\" dedi {{companion.name}}. {{child.name}} kenarlara baktı. O yol çok daha uzundu.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "settingTags": [
+        "history"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_hs_fas_03"
+    },
+    {
+      "id": "a7_hs_fap_01",
+      "text": "{{child.name}} yazıyı sağdan sola okudu, sonra soldan sağa. İkisi de aynı ölçüde anlaşılmazdı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "history"
+      ],
+      "lengthClass": "paired",
+      "move": "a7_hs_fap_01"
+    },
+    {
+      "id": "a7_hs_fap_02",
+      "text": "{{child.name}} tahminini yüksek sesle söyledi. Yankı da aynısını söyledi ama pek inanmış gibi değildi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "history"
+      ],
+      "lengthClass": "paired",
+      "move": "a7_hs_fap_02"
+    },
+    {
+      "id": "a7_hs_fap_03",
+      "text": "{{child.name}} eski usulle denedi. Eski usul sabır istiyordu, o ise ikinci dakikadaydı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "history"
+      ],
+      "lengthClass": "paired",
+      "move": "a7_hs_fap_03"
+    },
+    {
+      "id": "a7_re_fas_01",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} planını bir mercanın dibinde kurdu ve sessizce başladı. Üçüncü adımda bir balık sürüsü tam ortalarından geçti. Sürü gidince plandan eser kalmamıştı. {{companion.name}} mercanın öbür yanında, şaşkın bakıyordu.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "settingTags": [
+        "underwater"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_re_fas_01"
+    },
+    {
+      "id": "a7_re_fas_02",
+      "text": "{{child.name}} akıntının onu taşımasını bekledi. Akıntı taşıdı, hem de çok güzel taşıdı. Yalnız varmak istediği yerin iki mercan ötesinde bıraktı. Geri dönmek daha uzun sürdü.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "underwater"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_re_fas_02"
+    },
+    {
+      "id": "a7_re_fap_01",
+      "text": "{{child.name}} uzandı, su elini yana itti. Hesaba akıntıyı katmayı unutmuştu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "underwater"
+      ],
+      "lengthClass": "paired",
+      "move": "a7_re_fap_01"
+    },
+    {
+      "id": "a7_re_fap_02",
+      "text": "{{child.name}} ağır ağır yaklaştı, yine de kum havalandı ve ortalık bulandı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "underwater"
+      ],
+      "lengthClass": "paired",
+      "move": "a7_re_fap_02"
     }
   ]
 }

@@ -240,7 +240,8 @@ final class CatalogBundleTests: XCTestCase {
         // 3272 → 3341: konuk arkadaşın söyleyebileceği tanışma satırları (69).
         // 3341 → 3517: 3-4'ün meslek satırları (144), 7-8 ve 9-10'da meslek
         // başına dört yeni soru satırı (32).
-        XCTAssertEqual(catalog.recordCounts["variants"], 3517)
+        // 3517 → 4398: yedi dünyanın kendi satırları (795) ve suyun altı (86).
+        XCTAssertEqual(catalog.recordCounts["variants"], 4398)
     }
 
     /// Yay sekiz sayfa DEĞİL, bandının sayfa sayısı kadar.

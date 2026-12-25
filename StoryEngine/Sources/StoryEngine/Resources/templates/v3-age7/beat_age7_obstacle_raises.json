@@ -94,6 +94,280 @@
       "requiredSlots": [],
       "lengthClass": "paired",
       "move": "age7_a7_ob_12"
+    },
+    {
+      "id": "a7_sk_obp_01",
+      "text": "Ama gökyüzünde işaret çoktu. Hangisinin doğru olduğunu söyleyen bir işaret ise yoktu.",
+      "requiredSlots": [],
+      "settingTags": [
+        "space",
+        "sky"
+      ],
+      "lengthClass": "paired",
+      "move": "a7_sk_obp_01"
+    },
+    {
+      "id": "a7_sk_obp_02",
+      "text": "Ama ışık yön değiştirince gölgeler de değişti. Az önce bildikleri yer yabancılaştı.",
+      "requiredSlots": [],
+      "settingTags": [
+        "space",
+        "sky"
+      ],
+      "lengthClass": "paired",
+      "move": "a7_sk_obp_02"
+    },
+    {
+      "id": "a7_sk_obp_03",
+      "text": "Ama yukarı baktıkça iş büyüdü. {{child.name}} bir an kendini nokta kadar hissetti.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "space",
+        "sky"
+      ],
+      "lengthClass": "paired",
+      "move": "a7_sk_obp_03"
+    },
+    {
+      "id": "a7_se_obp_01",
+      "text": "Ama su, gördüklerini yerinden oynatıyordu. {{child.name}} iki kez uzandı, ikisinde de yanıldı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "sea",
+        "beach",
+        "island"
+      ],
+      "lengthClass": "paired",
+      "move": "a7_se_obp_01"
+    },
+    {
+      "id": "a7_se_obp_02",
+      "text": "Ama deniz ipucu bırakmıyordu. Her dalga kumu baştan yazıyor, öncekini siliyordu.",
+      "requiredSlots": [],
+      "settingTags": [
+        "sea",
+        "beach",
+        "island"
+      ],
+      "lengthClass": "paired",
+      "move": "a7_se_obp_02"
+    },
+    {
+      "id": "a7_se_obp_03",
+      "text": "Ama su kabarmaya başlamıştı. Az önce durdukları yer artık bileklerine kadar ıslaktı.",
+      "requiredSlots": [],
+      "settingTags": [
+        "sea",
+        "beach",
+        "island"
+      ],
+      "lengthClass": "paired",
+      "move": "a7_se_obp_03"
+    },
+    {
+      "id": "a7_sp_obp_01",
+      "text": "Ama güç yetmiyordu. Asıl mesele doğru anı bulmaktı ve o an hep kaçıyordu.",
+      "requiredSlots": [],
+      "settingTags": [
+        "sports"
+      ],
+      "lengthClass": "paired",
+      "move": "a7_sp_obp_01"
+    },
+    {
+      "id": "a7_sp_obp_02",
+      "text": "Ama rüzgâr bir esiyor, bir duruyordu. Ona göre ayarlanan her şey bozuluyordu.",
+      "requiredSlots": [],
+      "settingTags": [
+        "sports"
+      ],
+      "lengthClass": "paired",
+      "move": "a7_sp_obp_02"
+    },
+    {
+      "id": "a7_sp_obp_03",
+      "text": "Ama seyrederken kolay görünen hareket, {{child.name}} yapmaya kalkınca birden dokuz parçaya bölündü.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "sports"
+      ],
+      "lengthClass": "paired",
+      "move": "a7_sp_obp_03"
+    },
+    {
+      "id": "a7_wi_obp_01",
+      "text": "Ama iz sert toprakta bitiyordu. Oradan sonrası için tahmin etmek gerekiyordu.",
+      "requiredSlots": [],
+      "settingTags": [
+        "forest",
+        "garden",
+        "mountain",
+        "meadow",
+        "nature",
+        "river",
+        "bridge",
+        "civilization"
+      ],
+      "lengthClass": "paired",
+      "move": "a7_wi_obp_01"
+    },
+    {
+      "id": "a7_wi_obp_02",
+      "text": "Ama burada her şey saklanmayı biliyordu. Dal sandıkları şey yürüyüp gitti.",
+      "requiredSlots": [],
+      "settingTags": [
+        "forest",
+        "garden",
+        "mountain",
+        "meadow",
+        "nature",
+        "river",
+        "bridge",
+        "civilization"
+      ],
+      "lengthClass": "paired",
+      "move": "a7_wi_obp_02"
+    },
+    {
+      "id": "a7_wi_obp_03",
+      "text": "Ama rüzgâr sesi bir oraya, bir buraya taşıyordu. Kulaklarına güvenemiyorlardı.",
+      "requiredSlots": [],
+      "settingTags": [
+        "forest",
+        "garden",
+        "mountain",
+        "meadow",
+        "nature",
+        "river",
+        "bridge",
+        "civilization"
+      ],
+      "lengthClass": "paired",
+      "move": "a7_wi_obp_03"
+    },
+    {
+      "id": "a7_ct_obp_01",
+      "text": "Ama herkes başka bir yol tarif ediyordu. Dört kişi, dört ayrı yön göstermişti.",
+      "requiredSlots": [],
+      "settingTags": [
+        "city"
+      ],
+      "lengthClass": "paired",
+      "move": "a7_ct_obp_01"
+    },
+    {
+      "id": "a7_ct_obp_02",
+      "text": "Ama şehir bir an bile durmuyordu. {{child.name}} bir şeye bakarken önünden on kişi geçiyordu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "city"
+      ],
+      "lengthClass": "paired",
+      "move": "a7_ct_obp_02"
+    },
+    {
+      "id": "a7_ct_obp_03",
+      "text": "Ama harita dümdüzdü, sokaklar değildi. Kâğıtta yan yana duranlar aslında çok uzaktı.",
+      "requiredSlots": [],
+      "settingTags": [
+        "city"
+      ],
+      "lengthClass": "paired",
+      "move": "a7_ct_obp_03"
+    },
+    {
+      "id": "a7_cn_obp_01",
+      "text": "Ama burada kurallar yazılı değildi, herkes doğuştan biliyor gibiydi. {{child.name}} ise bugün gelmişti.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "country"
+      ],
+      "lengthClass": "paired",
+      "move": "a7_cn_obp_01"
+    },
+    {
+      "id": "a7_cn_obp_02",
+      "text": "Ama sözlükteki sözcük başka, sokakta söylenen başkaydı. Kimse kitaptaki gibi konuşmuyordu.",
+      "requiredSlots": [],
+      "settingTags": [
+        "country"
+      ],
+      "lengthClass": "paired",
+      "move": "a7_cn_obp_02"
+    },
+    {
+      "id": "a7_cn_obp_03",
+      "text": "Ama saatler bile değişikti. {{child.name}} öğle sandı, burada herkes kahvaltı ediyordu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "country"
+      ],
+      "lengthClass": "paired",
+      "move": "a7_cn_obp_03"
+    },
+    {
+      "id": "a7_hs_obp_01",
+      "text": "Ama hikâyenin ortası kayıptı. Başı bir taşta, sonu başka bir taşta yazıyordu.",
+      "requiredSlots": [],
+      "settingTags": [
+        "history"
+      ],
+      "lengthClass": "paired",
+      "move": "a7_hs_obp_01"
+    },
+    {
+      "id": "a7_hs_obp_02",
+      "text": "Ama iki rehber iki ayrı şey anlatmıştı. O günü gören kimse de yoktu.",
+      "requiredSlots": [],
+      "settingTags": [
+        "history"
+      ],
+      "lengthClass": "paired",
+      "move": "a7_hs_obp_02"
+    },
+    {
+      "id": "a7_hs_obp_03",
+      "text": "Ama zaman bazı izleri silmişti. {{child.name}} kalanlardan bir anlam çıkarmaya çalıştı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "history"
+      ],
+      "lengthClass": "paired",
+      "move": "a7_hs_obp_03"
+    },
+    {
+      "id": "a7_re_obp_01",
+      "text": "Ama akıntı yön değiştirmişti. Az önce kolayca geldikleri yol şimdi onları geri itiyordu.",
+      "requiredSlots": [],
+      "settingTags": [
+        "underwater"
+      ],
+      "lengthClass": "paired",
+      "move": "a7_re_obp_01"
+    },
+    {
+      "id": "a7_re_obp_02",
+      "text": "Ama burada iz kalmıyordu. Su, geçtikleri yeri arkalarından sessizce kapatıyordu.",
+      "requiredSlots": [],
+      "settingTags": [
+        "underwater"
+      ],
+      "lengthClass": "paired",
+      "move": "a7_re_obp_02"
     }
   ]
 }

@@ -586,6 +586,366 @@
       ],
       "lengthClass": "solo",
       "move": "a9_sca_04"
+    },
+    {
+      "id": "a9_sk_scs_01",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "Olduğunu ilk {{companion.name}} fark etti. \"Bak,\" dedi. {{child.name}} baktı. Işık tam üstüne geliyor, hiçbir yerde takılmıyordu. Bir şey söylemek istedi, aklına yalnızca \"evet\" geldi. Onu da gökyüzüne doğru söyledi, üç kez, her seferinde biraz daha yüksek.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "settingTags": [
+        "space",
+        "sky"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_sk_scs_01"
+    },
+    {
+      "id": "a9_sk_scs_02",
+      "text": "Bu kez {{child.name}} sevinmek için sonuna kadar bekledi. Sonuna gelince de sevinmedi, bir daha denetledi. Doğruydu. O zaman sırtüstü uzandı ve gökyüzüne baktı. Yukarıda hiçbir şey değişmemişti. Aşağıda ise bir şey değişmişti ve bunu {{child.name}} yapmıştı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "space",
+        "sky"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_sk_scs_02"
+    },
+    {
+      "id": "a9_sk_scs_03",
+      "text": "Her şey yerine oturduğunda çıkan ses çok küçüktü, bir düğmenin iliğine girmesi kadar. {{child.name}} yine de duydu. Başını kaldırıp yıldızlara baktı, belki onlar da duymuştu. Işıklar her zamanki gibiydi. {{child.name}} güldü ve o küçük sesi ağzıyla taklit etti.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "space",
+        "sky"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_sk_scs_03"
+    },
+    {
+      "id": "a9_se_scs_01",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "Oldu ve kimse alkışlamadı, çünkü ikisinin de elleri doluydu. {{child.name}} bir ayağıyla suya vurdu, bu da alkış sayılırdı. {{companion.name}} aynısını yaptı. Bir süre orada durup şapırdadılar, ta ki küçük bir balık yanlarından bakıp geçene kadar.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "settingTags": [
+        "sea",
+        "beach",
+        "island"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_se_scs_01"
+    },
+    {
+      "id": "a9_se_scs_02",
+      "text": "Son parça yerine oturunca {{child.name}} soluğunu bıraktı. Ne kadar süredir tuttuğunu bilmiyordu. Su düzdü, gökyüzü suyun içindeydi. {{child.name}} eğilip baktı, sudaki yüzü kendisinden de şaşkın görünüyordu. \"Evet, sen yaptın,\" dedi ona ve suya bir damla sıçrattı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "sea",
+        "beach",
+        "island"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_se_scs_02"
+    },
+    {
+      "id": "a9_se_scs_03",
+      "text": "Dalga bu kez geç kaldı. O gelene kadar {{child.name}} işini bitirmişti. Su kıyıya vurdu, yaptığının çevresinden dolaştı, bir parça köpük bırakıp gitti. {{child.name}} köpüğe baktı. Bir pastanın üstündeki krema gibi duruyordu, tam da sırasıydı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "sea",
+        "beach",
+        "island"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_se_scs_03"
+    },
+    {
+      "id": "a9_sp_scs_01",
+      "text": "{{child.name}} hareketi bitirdi ve bittiğini anlamadı. Bir adım daha attı, sonra durdu. \"Ortasını geçtim mi ben?\" diye sordu. Geçmişti, hem de hiç takılmadan. Geri koştu, baştan yaptı. Ortası yine oradaydı ama artık zor değildi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "sports"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_sp_scs_01"
+    },
+    {
+      "id": "a9_sp_scs_02",
+      "text": "{{child.name}} bu kez dizlerini yumuşak tuttu, gözünü ileriye dikti ve rüzgârı arkasına aldı. Üçü bir araya gelince hareket kendiliğinden oldu. Durduğunda kalbi göğsünde zıplıyordu. {{child.name}} elini üstüne koydu ve onun yavaşlamasını dinledi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "sports"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_sp_scs_02"
+    },
+    {
+      "id": "a9_sp_scs_03",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "Önce ayakları becerdi, sonra kolları, en son da yüzü anladı. {{child.name}} kocaman güldü. {{companion.name}} havaya zıpladı, {{child.name}} ona katıldı ve bir süre asıl işi unutup öylece zıpladılar. Ardından {{child.name}} yerine döndü. Bir kez daha yapacaktı, bu sefer keyif için.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "settingTags": [
+        "sports"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_sp_scs_03"
+    },
+    {
+      "id": "a9_wi_scs_01",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} son dalı koydu ve elini çekti. Hiçbir şey olmadı, yani hiçbir şey düşmedi, ki istedikleri tam buydu. Bir kuş gelip en üste kondu. Hepsi birden sallandı, durdu. \"Kuş onayladı,\" dedi {{companion.name}}. {{child.name}} ancak o zaman güldü.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "settingTags": [
+        "forest",
+        "garden",
+        "mountain",
+        "meadow",
+        "nature",
+        "river",
+        "bridge",
+        "civilization"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_wi_scs_01"
+    },
+    {
+      "id": "a9_wi_scs_02",
+      "text": "Bunca sesin içinden {{child.name}} doğru olanı seçti ve oraya yürüdü. Otlar açıldı, güneş yere vurdu, her şey bir anda yerli yerine oturdu. Kuşlar susmadı bile, onlar için sıradan bir gündü. {{child.name}} için değildi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "forest",
+        "garden",
+        "mountain",
+        "meadow",
+        "nature",
+        "river",
+        "bridge",
+        "civilization"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_wi_scs_02"
+    },
+    {
+      "id": "a9_wi_scs_03",
+      "text": "Yağmur başladığında iş bitmişti. İlk damla {{child.name}}'in burnuna düştü, ikincisi yaptığı şeyin üstüne. İkisi de sağlam çıktı. {{child.name}} başını kaldırıp ağzını açtı ve üçüncü damlayı yakaladı. Günün en güzel damlası oydu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "forest",
+        "garden",
+        "mountain",
+        "meadow",
+        "nature",
+        "river",
+        "bridge",
+        "civilization"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_wi_scs_03"
+    },
+    {
+      "id": "a9_ct_scs_01",
+      "text": "{{child.name}} doğru kapıyı çaldı, doğru soruyu sordu ve bu kez cevap \"belki\" diye başlamadı. İçinden bir şey hafifledi. Defterindeki soru işaretinin altına kocaman bir nokta koydu. Sokak yine kalabalık, yine gürültülüydü. {{child.name}} için ise bir an çok sessizdi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "city"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_ct_scs_01"
+    },
+    {
+      "id": "a9_ct_scs_02",
+      "text": "Oldu. {{child.name}} bunu birine anlatmak istedi ve döndü, bütün şehir oradaydı. Kime anlatacağını seçemedi. Sonunda simit satan adama anlattı. Adam sonuna kadar dinledi, başını salladı ve ona bir simit uzattı. \"Bu kutlama simidi,\" dedi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "city"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_ct_scs_02"
+    },
+    {
+      "id": "a9_ct_scs_03",
+      "text": "{{child.name}} işin bittiğini kalabalıktan anladı. Az önce iterek geçenler şimdi durup bakıyordu. Bir çocuk parmağıyla gösterdi, bir teyze gözlüğünü taktı. {{child.name}} kızardı, güldü ve bir adım yana çekildi. Yaptığı şeyi herkes görsün istiyordu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "city"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_ct_scs_03"
+    },
+    {
+      "id": "a9_cn_scs_01",
+      "text": "Oldu, ama asıl güzeli sonrasıydı. Bir adam {{child.name}}'e bir şey sordu ve {{child.name}} soruyu anladı. Sözcüklerin hepsini değil, ama soruyu. Cevap verdi, adam da onu anladı. {{child.name}} başardığı işe mi, bu konuşmaya mı daha çok sevineceğini bilemedi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "country"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_cn_scs_01"
+    },
+    {
+      "id": "a9_cn_scs_02",
+      "text": "{{child.name}} iki yolu birleştirdi: başını evdeki gibi, sonunu buradaki gibi yaptı. Tuttu. Seyreden kadın bunu ilk kez görüyordu, yanına çağırdığı komşusu da öyle. {{child.name}} yavaşça baştan gösterdi. Şimdi öğreten oydu ve bu çok hoşuna gitmişti.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "country"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_cn_scs_02"
+    },
+    {
+      "id": "a9_cn_scs_03",
+      "text": "Her şey yerine oturunca {{child.name}} buranın sevinme sözünü aradı ve bulamadı. Onu daha öğrenmemişti. Kendi dilinde bağırdı. Karşı pencereden biri cevap verdi, {{child.name}}'in aradığı söz oydu işte. Defterini çıkarıp yazdı ve bir kez daha, bu sefer doğrusunu bağırdı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "country"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_cn_scs_03"
+    },
+    {
+      "id": "a9_hs_scs_01",
+      "text": "{{child.name}} kapı ile duvarı aynı çizime koydu ve ikisi birden doğru çıktı. Önce kapıymış, sonra örülmüş. Bu kadar basitti ve kimse söylememişti. {{child.name}} açık renkli taşların üstünden parmağını havada gezdirdi. Yüzlerce yıl önce kapanan bir kapıyı az önce açmış gibi hissetti.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "history"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_hs_scs_01"
+    },
+    {
+      "id": "a9_hs_scs_02",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "Oldu. {{child.name}} sessizce oturdu, bir süre kıpırdamadı. Burada en son kim böyle sevinmişti acaba? Bir usta mı, bir çırak mı, yoksa oyun oynayan bir çocuk mu? {{companion.name}} \"Neye gülüyorsun?\" diye sordu. \"Kalabalığız,\" dedi {{child.name}}, etrafta kimse yoktu.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "settingTags": [
+        "history"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_hs_scs_02"
+    },
+    {
+      "id": "a9_hs_scs_03",
+      "text": "Bitirdiğinde {{child.name}} işine tarih attı, altına da küçük bir işaret koydu: bir daire, içinde bir nokta. Bir gün biri bulursa merak etsin istiyordu. Sonra eski taşlardaki işaretlere yeniden baktı. Belki onları yapanlar da tam bunu düşünmüştü.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "history"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_hs_scs_03"
+    },
+    {
+      "id": "a9_re_scs_01",
+      "text": "{{child.name}} son hareketi yaptı ve elini yavaşça çekti. Su kıpırdadı, duruldu. Yaptığı şey yerindeydi. Bir balık geldi, çevresinde bir tur attı, sonra arkadaşlarını çağırdı. Birazdan koca bir sürü oradaydı. {{child.name}} böyle kalabalık bir alkışı hiç duymamıştı, çünkü hiç ses çıkmıyordu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "underwater"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_re_scs_01"
+    },
+    {
+      "id": "a9_re_scs_02",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "Oldu, hem de akıntıyla birlikte. {{child.name}} bu kez ona karşı koymamış, ne zaman döneceğini öğrenmişti. Su onu tam doğru yere bıraktı, gerisini elleri yaptı. Gülünce ağzından çıkan baloncuklar yukarıda birleşti ve kocaman bir tane oldu. {{companion.name}} onu uzun uzun seyretti.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "settingTags": [
+        "underwater"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_re_scs_02"
     }
   ]
 }

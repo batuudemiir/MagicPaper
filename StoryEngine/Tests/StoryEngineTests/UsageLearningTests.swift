@@ -77,7 +77,7 @@ final class UsageLearningTests: XCTestCase {
         // etkisiz).
         // 16 Aralık 2026: yeni macera örgüleri referans kitabı değiştirdi.
         // 25 Aralık 2026: 5-6 havuzu büyüyünce bir satırı değişti.
-        XCTAssertEqual(story.fingerprint, "5550af25e84986e3")
+        XCTAssertEqual(story.fingerprint, "478b19d46f4d6ed9")
     }
 
     func testANeutralUsageArgumentKeepsEveryWeight() {

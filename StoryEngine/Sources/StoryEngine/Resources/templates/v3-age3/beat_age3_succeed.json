@@ -1073,6 +1073,312 @@
       ],
       "lengthClass": "solo",
       "move": "a3_kh_d06"
+    },
+    {
+      "id": "a3_sk_scs_01",
+      "text": "Oldu! {{child.name}} gökyüzüne doğru zıpladı. Bir an ayakları yere değmedi. Sonra güldü.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "space",
+        "sky"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_sk_scs_01"
+    },
+    {
+      "id": "a3_sk_scs_02",
+      "text": "Ve oldu. {{child.name}} bunu en yakın yıldıza anlattı. \"Gördün mü?\" dedi. Yıldız göz kırptı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "space",
+        "sky"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_sk_scs_02"
+    },
+    {
+      "id": "a3_sk_scs_03",
+      "text": "{{child.name}} başarmıştı. Yukarı baktı ve kollarını açtı. Bütün ışıklar onu alkışlıyor gibiydi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "space",
+        "sky"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_sk_scs_03"
+    },
+    {
+      "id": "a3_se_scs_01",
+      "text": "Oldu! {{child.name}} iki eliyle suya vurdu. Şap, şap! Damlalar güneşte parladı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "sea",
+        "beach",
+        "island"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_se_scs_01"
+    },
+    {
+      "id": "a3_se_scs_02",
+      "text": "{{child.name}} başardı. Tam o sırada bir dalga geldi, ayaklarını gıdıkladı. {{child.name}} kahkaha attı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "sea",
+        "beach",
+        "island"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_se_scs_02"
+    },
+    {
+      "id": "a3_se_scs_03",
+      "text": "Ve oldu. Suyun üstüne bir sürü baloncuk çıktı. {{child.name}} her birine \"Oldu!\" dedi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "sea",
+        "beach",
+        "island"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_se_scs_03"
+    },
+    {
+      "id": "a3_sp_scs_01",
+      "text": "{{child.name}} koştu ve oldu! Bir tur daha koştu. Bir tur daha! Duramıyordu, çok güzeldi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "sports"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_sp_scs_01"
+    },
+    {
+      "id": "a3_sp_scs_02",
+      "text": "\"Bak, yapıyorum!\" dedi {{child.name}}. Zıpladı, döndü, yine zıpladı. Ayakları sanki kanatlıydı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "sports"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_sp_scs_02"
+    },
+    {
+      "id": "a3_sp_scs_03",
+      "text": "Oldu! {{child.name}} iki elini havaya kaldırdı. Yanakları pembeydi, saçı karmakarışıktı. Kocaman gülüyordu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "sports"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_sp_scs_03"
+    },
+    {
+      "id": "a3_wi_scs_01",
+      "text": "Oldu! {{child.name}} sevinçle bağırdı. Bir kuş havalandı, döndü ve yine aynı yere kondu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "forest",
+        "garden",
+        "mountain",
+        "meadow",
+        "nature",
+        "river",
+        "bridge",
+        "civilization"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_wi_scs_01"
+    },
+    {
+      "id": "a3_wi_scs_02",
+      "text": "{{child.name}} başardı. Elleri çamurdu, burnu çamurdu. Yüzü ise güneş gibi gülüyordu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "forest",
+        "garden",
+        "mountain",
+        "meadow",
+        "nature",
+        "river",
+        "bridge",
+        "civilization"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_wi_scs_02"
+    },
+    {
+      "id": "a3_wi_scs_03",
+      "text": "Ve oldu. {{child.name}} karıncaya eğildi. \"Ben yaptım,\" diye fısıldadı. Karınca bir an durdu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "forest",
+        "garden",
+        "mountain",
+        "meadow",
+        "nature",
+        "river",
+        "bridge",
+        "civilization"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_wi_scs_03"
+    },
+    {
+      "id": "a3_ct_scs_01",
+      "text": "Oldu! {{child.name}} el çırptı. Yanından geçen bir teyze durdu, o da el çırptı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "city"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_ct_scs_01"
+    },
+    {
+      "id": "a3_ct_scs_02",
+      "text": "{{child.name}} başardı. Tam o anda çan çaldı: dan, dan! Sanki şehir de sevinmişti.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "city"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_ct_scs_02"
+    },
+    {
+      "id": "a3_ct_scs_03",
+      "text": "Ve oldu. {{child.name}} koca şehrin ortasında zıpladı. Güvercinler havalandı, sonra yine kondu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "city"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_ct_scs_03"
+    },
+    {
+      "id": "a3_cn_scs_01",
+      "text": "Oldu! {{child.name}} iki dilde birden bağırdı. Birini evden biliyordu, birini bugün öğrenmişti.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "country"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_cn_scs_01"
+    },
+    {
+      "id": "a3_cn_scs_02",
+      "text": "{{child.name}} başardı. Yoldan geçen biri bir şey söyledi. Sözü yeniydi ama sesi \"Aferin\" diyordu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "country"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_cn_scs_02"
+    },
+    {
+      "id": "a3_cn_scs_03",
+      "text": "Ve oldu. {{child.name}} çantasını kucakladı, döndü durdu. Uzak ülkede ilk büyük işiydi bu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "country"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_cn_scs_03"
+    },
+    {
+      "id": "a3_hs_scs_01",
+      "text": "Oldu! {{child.name}} bağırdı. Eski taşlar da bağırdı: \"Oldu, oldu, oldu!\"",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "history"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_hs_scs_01"
+    },
+    {
+      "id": "a3_hs_scs_02",
+      "text": "{{child.name}} başardı. Elini eski taşa koydu. \"Bunu sen de gördün,\" dedi. Taş sıcacıktı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "history"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_hs_scs_02"
+    },
+    {
+      "id": "a3_hs_scs_03",
+      "text": "Ve oldu. {{child.name}} bir kral gibi dik durdu. Sonra güldü ve yine {{child.name}} oldu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "history"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_hs_scs_03"
+    },
+    {
+      "id": "a3_re_scs_01",
+      "text": "Oldu! {{child.name}} suyun içinde takla attı. Balıklar da çevresinde bir halka yaptı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "underwater"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_re_scs_01"
+    },
+    {
+      "id": "a3_re_scs_02",
+      "text": "{{child.name}} başardı. Güldü, ağzından bir sürü baloncuk çıktı. Hepsi yukarı koştu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "underwater"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_re_scs_02"
     }
   ]
 }

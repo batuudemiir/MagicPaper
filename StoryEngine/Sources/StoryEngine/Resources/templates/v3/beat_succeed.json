@@ -411,6 +411,330 @@
       "afterBeat": [
         "cooperative_effort"
       ]
+    },
+    {
+      "id": "a5_sk_scs_01",
+      "text": "Oldu! {{child.name}} başını geriye attı, gökyüzüne kocaman bir \"Oldu!\" gönderdi. Sesi yukarı çıktı, çıktı, küçüldü. Ortalık yine sessizleşti ama {{child.name}} hâlâ gülüyordu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "space",
+        "sky"
+      ],
+      "lengthClass": "solo",
+      "move": "a5_sk_scs_01"
+    },
+    {
+      "id": "a5_sk_scs_02",
+      "text": "Bu kez hiçbir şey eksik kalmadı. {{child.name}} önce ellerine, sonra yukarıya baktı. Bütün yıldızlar yerli yerindeydi. Onun yaptığı da öyle.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "space",
+        "sky"
+      ],
+      "lengthClass": "solo",
+      "move": "a5_sk_scs_02"
+    },
+    {
+      "id": "a5_sk_scs_03",
+      "text": "{{child.name}} bitirince kimse bir şey demedi. Işık yavaşça üstlerine geldi ve her şey parladı. {{child.name}} eğilip bir daha baktı. Gerçekten olmuştu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "space",
+        "sky"
+      ],
+      "lengthClass": "solo",
+      "move": "a5_sk_scs_03"
+    },
+    {
+      "id": "a5_se_scs_01",
+      "text": "Oldu! Tam o anda koca bir dalga geldi ve {{child.name}} olduğu yerde sırılsıklam kaldı. Hiç aldırmadı. Islak ıslak zıpladı, sular dört yana saçıldı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "sea",
+        "beach",
+        "island"
+      ],
+      "lengthClass": "solo",
+      "move": "a5_se_scs_01"
+    },
+    {
+      "id": "a5_se_scs_02",
+      "text": "Bu kez dalga bile bozamadı. Geldi, etrafından dolandı ve gitti. {{child.name}} ellerini beline koyup baktı. Yaptığı yerinde duruyordu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "sea",
+        "beach",
+        "island"
+      ],
+      "lengthClass": "solo",
+      "move": "a5_se_scs_02"
+    },
+    {
+      "id": "a5_se_scs_03",
+      "text": "{{child.name}} bitirdiğinde su cam gibi düzdü. İçine baktı ve orada kocaman gülen birini gördü. O da kendisiydi. Suya el salladı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "sea",
+        "beach",
+        "island"
+      ],
+      "lengthClass": "solo",
+      "move": "a5_se_scs_03"
+    },
+    {
+      "id": "a5_sp_scs_01",
+      "text": "{{child.name}} dizlerini büktü, nefesini bıraktı ve bu kez oldu. Ayakları yere sağlam bastı. Bir an kıpırdamadı, bozulur diye. Sonra \"Oldu!\" diye bağırıp koşmaya başladı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "sports"
+      ],
+      "lengthClass": "solo",
+      "move": "a5_sp_scs_01"
+    },
+    {
+      "id": "a5_sp_scs_02",
+      "text": "Kolları ile bacakları sonunda anlaştı. {{child.name}} başından sonuna hiç durmadan yaptı. Bitince bir daha yaptı, inanmak için. Sonra bir daha, çünkü çok eğlenceliydi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "sports"
+      ],
+      "lengthClass": "solo",
+      "move": "a5_sp_scs_02"
+    },
+    {
+      "id": "a5_sp_scs_03",
+      "text": "Oldu işte! {{child.name}} öyle sevindi ki olduğu yerde bir tur döndü. Sonra başka bir tur daha. Başı döndü, yere oturdu, oradan da el salladı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "sports"
+      ],
+      "lengthClass": "solo",
+      "move": "a5_sp_scs_03"
+    },
+    {
+      "id": "a5_wi_scs_01",
+      "text": "Oldu! {{child.name}} sevinçten bir çığlık attı. Otların içinden üç kuş birden havalandı, bir tur attı ve geri kondu. \"Pardon,\" dedi {{child.name}} onlara.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "forest",
+        "garden",
+        "mountain",
+        "meadow",
+        "nature",
+        "river",
+        "bridge",
+        "civilization"
+      ],
+      "lengthClass": "solo",
+      "move": "a5_wi_scs_01"
+    },
+    {
+      "id": "a5_wi_scs_02",
+      "text": "Bu kez toprak da kaymadı, rüzgâr da karışmadı. {{child.name}} ellerini çırptı, kuru çamurlar döküldü. Yaptığı şey güneşin altında duruyordu, tam istediği gibi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "forest",
+        "garden",
+        "mountain",
+        "meadow",
+        "nature",
+        "river",
+        "bridge",
+        "civilization"
+      ],
+      "lengthClass": "solo",
+      "move": "a5_wi_scs_02"
+    },
+    {
+      "id": "a5_wi_scs_03",
+      "text": "{{child.name}} bittiğini görünce toprağın üstüne oturdu, umurunda değildi. Bir karınca dizine tırmandı. {{child.name}} ona da gösterdi. \"Bak, oldu.\"",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "forest",
+        "garden",
+        "mountain",
+        "meadow",
+        "nature",
+        "river",
+        "bridge",
+        "civilization"
+      ],
+      "lengthClass": "solo",
+      "move": "a5_wi_scs_03"
+    },
+    {
+      "id": "a5_ct_scs_01",
+      "text": "Oldu! {{child.name}} öyle bağırdı ki bütün güvercinler havalandı. Yoldan geçenler durup baktı. Bir amca şapkasını çıkarıp ona selam verdi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "city"
+      ],
+      "lengthClass": "solo",
+      "move": "a5_ct_scs_01"
+    },
+    {
+      "id": "a5_ct_scs_02",
+      "text": "{{child.name}} bitirdiğinde çevresinde küçük bir kalabalık toplanmıştı. Kimse ne olduğunu tam bilmiyordu ama hepsi gülüyordu. {{child.name}} eğilip selam verdi, tıpkı sahnedeki gibi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "city"
+      ],
+      "lengthClass": "solo",
+      "move": "a5_ct_scs_02"
+    },
+    {
+      "id": "a5_ct_scs_03",
+      "text": "Bu kez şehir sanki ona yol açtı. Kalabalık aralandı, gürültü azaldı ve her şey yerine oturdu. {{child.name}} derin bir soluk aldı. Hava simit kokuyordu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "city"
+      ],
+      "lengthClass": "solo",
+      "move": "a5_ct_scs_03"
+    },
+    {
+      "id": "a5_cn_scs_01",
+      "text": "Oldu! {{child.name}} sevincinden bildiği bütün yabancı sözcükleri arka arkaya söyledi: merhaba, teşekkürler, ekmek. Kimse ne demek istediğini sormadı, çünkü yüzünden belliydi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "country"
+      ],
+      "lengthClass": "solo",
+      "move": "a5_cn_scs_01"
+    },
+    {
+      "id": "a5_cn_scs_02",
+      "text": "{{child.name}} bu kez buranın yoluyla yaptı ve her şey kolayca yerine oturdu. \"Demek böyleymiş,\" dedi. Eve dönünce bunu herkese gösterecekti, hem de öbür eliyle.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "country"
+      ],
+      "lengthClass": "solo",
+      "move": "a5_cn_scs_02"
+    },
+    {
+      "id": "a5_cn_scs_03",
+      "text": "Bitince {{child.name}} durup çevresine baktı. Sabah hiçbir şeyi tanımıyordu. Şimdi bir yolu, bir kapıyı, bir de yaptığı şeyi tanıyordu. Kollarını iki yana açtı ve güldü.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "country"
+      ],
+      "lengthClass": "solo",
+      "move": "a5_cn_scs_03"
+    },
+    {
+      "id": "a5_hs_scs_01",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "Oldu! {{child.name}} kollarını kaldırdı ve bir an kendini yüzlerce yıl önceki bir bayramda sandı. Boru sesi yoktu ama {{child.name}} onu ağzıyla çaldı. {{companion.name}} alkışladı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "settingTags": [
+        "history"
+      ],
+      "lengthClass": "solo",
+      "move": "a5_hs_scs_01"
+    },
+    {
+      "id": "a5_hs_scs_02",
+      "text": "{{child.name}} bitirince eski duvara baktı. Orada bir sürü el çalışmıştı. Şimdi bir çift el daha işini bitirmişti. {{child.name}} ellerindeki tozu çırptı ve gururla gülümsedi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "history"
+      ],
+      "lengthClass": "solo",
+      "move": "a5_hs_scs_02"
+    },
+    {
+      "id": "a5_hs_scs_03",
+      "text": "Her şey yerine oturunca küçücük bir \"tık\" sesi geldi. {{child.name}} o sesi çok sevdi. Belki çok eskiden biri de aynı sesi duymuş, aynı böyle gülmüştü.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "history"
+      ],
+      "lengthClass": "solo",
+      "move": "a5_hs_scs_03"
+    },
+    {
+      "id": "a5_re_scs_01",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "Oldu! {{child.name}} öyle çok güldü ki baloncuklar sıra sıra yukarı çıktı. Balıklar baloncukların arasından geçti, sanki onlar da kutluyordu. {{companion.name}} iki kez döndü.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "settingTags": [
+        "underwater"
+      ],
+      "lengthClass": "solo",
+      "move": "a5_re_scs_01"
+    },
+    {
+      "id": "a5_re_scs_02",
+      "text": "Bu kez akıntı da yardım etti ve her şey yavaşça yerini buldu. {{child.name}} suyun içinde kıpırdamadan durdu. Küçük bir balık geldi, baktı, başını sallar gibi yaptı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "underwater"
+      ],
+      "lengthClass": "solo",
+      "move": "a5_re_scs_02"
     }
   ]
 }
