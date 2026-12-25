@@ -51,7 +51,7 @@ enum AccountCopy {
     static let syncing = "Eşitleniyor"
     static let syncOffline = "İnternet yok; değişiklikler cihazda bekliyor"
     static let syncFailed = "Eşitlenemedi; daha sonra yeniden denenecek"
-    static let syncIdle = "Eşitlemek için dokunun"
+    static let syncIdle = "Eşitlemek için dokun"
     static func synced(at time: String) -> String { "Son eşitleme \(time)" }
 
     static let signOut = "Çıkış yap"

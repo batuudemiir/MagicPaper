@@ -51,10 +51,14 @@ struct EndingGeometry: Equatable {
     let earnedTop: CGFloat
     let unit: CGFloat
 
-    init(size: CGSize, large: Bool, crowded: Bool = false) {
+    /// Tepenin olağan yeri, ekran boyunun oranı.
+    static let usualTop: CGFloat = 0.68
+
+    /// `top`: altına çok satır ya da iki düğme girecekse daha küçük, tepe yükselir.
+    init(size: CGSize, large: Bool, top: CGFloat = EndingGeometry.usualTop) {
         self.size = size
-        // Yazıya yer: en büyük yazı boyunda ve çok satırlı gecede tepe yükselir.
-        highTop = size.height * (large || crowded ? 0.46 : 0.68)
+        // Yazıya yer: en büyük yazı boyunda tepe yükselir.
+        highTop = size.height * (large ? min(top, 0.46) : top)
         earnedTop = size.height * (large ? 0.34 : 0.45)
         unit = max(0.1, min(size.width / 282, size.height / 582, highTop / 396))
     }

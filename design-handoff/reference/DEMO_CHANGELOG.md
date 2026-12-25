@@ -1,3 +1,15 @@
+### 2026-12-24 · claude/project-thread-0p1ish · Büyükler için ve Ayarlar, yeni düzen
+
+- "Büyükler için" yalnızca haftayı gösterir. "Ayarlar" düğmesi hep başlıkta, "Çocuk modu"nun yanında.
+- Ayarlar konulara göre tek liste: Akşam, Okuma, Ses ve titreşim, Yıldız ve süsler, Abonelik, Giriş ve hesap, Yardım. Her satır bugünkü değeri yazar. "Masal güvenliği" sayfası konularına dağıldı.
+- Ses, titreşim, yazı boyutu, kolay okuma ve sesli okuma artık Ayarlar'da da; yazı boyutunda "Yaşa göre"ye dönülebilir.
+- Günlük süre yeni kurulumda kapalı başlar, çocuk başına seçilir. "Bugün 15 dakika daha": Okuma sayfasında ve süre dolunca ekranda, kapının arkasında.
+- Abonelik sayfası: plan, yenilenme tarihi, yönetme, satın alımları geri yükleme. Yardım'da dokuz soru, cevabın yanında ilgili sayfanın düğmesi.
+- Anahtarlı satırın tamamı dokunulur; kapalı anahtarın kenarı koyu. Haftanın okunan hâli tam gün adlarıyla.
+- Kalkanlar: "Daha fazla" başlığı, ikinci silme satırı, hatırlatma ipucu, çocuk sayfasındaki rozet ve harcama listesi. "Onboarding dene" App Store sürümünde görünmez.
+- "Uygulamayı değerlendir" App Store numarası yazılınca görünür (`ParentSupportView.appStoreID`).
+- Test: `ParentControlsTests`, `NavigationFlowTests`, `AccessibilityAuditTests` (bütün ayar sayfaları, kapı, çocuk sayfası).
+
 ### 2026-12-24 · claude/project-thread-rff1yz · "Ada için" satırı çubuğa değmiyor
 
 - "Kim gelsin?"de çocuk seçimi ile üst çubuk arasında 16 pt boşluk var; çubuk iki yandaki düğmelerin ortasında. Dosya: `CreationWorldView`.

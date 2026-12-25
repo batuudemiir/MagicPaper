@@ -8,8 +8,8 @@ import Foundation
 ///   profil yoksa örnek bir çocuk ("İrem", 6) kurulur.
 /// - `mpStartParent`: uygulama ebeveyn alanında açılır.
 /// - `mpStartTab`: `home`, `gunluk`, `library` ya da `corner`.
-/// - `mpParentTab`: `overview`, `safety` ya da `settings`.
-/// - `mpParentRoute`: ebeveyn alt sayfası, ör. `bookExport`, `familyMembers` (FAZ 18).
+/// - `mpParentTab`: `overview` ya da `settings`.
+/// - `mpParentRoute`: ebeveyn alt sayfası, ör. `evening`, `account`, `bookExport` (FAZ 18).
 /// - `mpParentCode`: büyük şifresi bu dört rakam sayılır, Anahtar Zinciri'ne yazılmaz
 ///   (UI testleri, 23 Aralık).
 /// - `mpForgetFirstStory`: kayıtlı "ilk masal okundu" bilgisi açılışta silinir (UI testleri).

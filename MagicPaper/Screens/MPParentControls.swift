@@ -46,6 +46,36 @@ struct MPReadingBudget: Equatable {
     var minutesUsedToday: Int { Int((max(0, secondsBeforeSession) / 60).rounded()) }
 }
 
+// MARK: - Bugünlük ek süre
+
+/// "15 dakika daha": yalnızca bugün, yalnızca bir çocuk için (24 Aralık 2026).
+/// Günlük sınır değişmez, ertesi gün ek süre yok sayılır.
+enum MPExtraTime {
+    static let step = 15
+    static let keyPrefix = "mp_extraTime_"
+
+    static func minutes(for child: UUID?, defaults: UserDefaults = .standard, now: Date = Date(),
+                        calendar: Calendar = .current) -> Int {
+        guard let saved = defaults.dictionary(forKey: key(child)),
+              let day = saved["day"] as? Date, calendar.isDate(day, inSameDayAs: now) else { return 0 }
+        return saved["minutes"] as? Int ?? 0
+    }
+
+    /// Bugün okunan süre sınırı çoktan aştıysa bile çocuğun önünde tam 15 dakika olur.
+    static func extended(_ extra: Int, limitMinutes: Int, secondsToday: Double) -> Int {
+        max(extra, Int((secondsToday / 60).rounded(.up)) - limitMinutes) + step
+    }
+
+    static func add(for child: UUID?, limitMinutes: Int, secondsToday: Double,
+                    defaults: UserDefaults = .standard, now: Date = Date(), calendar: Calendar = .current) {
+        let extra = extended(minutes(for: child, defaults: defaults, now: now, calendar: calendar),
+                             limitMinutes: limitMinutes, secondsToday: secondsToday)
+        defaults.set(["day": now, "minutes": extra] as [String: Any], forKey: key(child))
+    }
+
+    private static func key(_ child: UUID?) -> String { keyPrefix + (child?.uuidString ?? "device") }
+}
+
 // MARK: - Raf süzgeci
 
 /// Çocuğun rafında görünen masallar: okunacak metni olanlar.

@@ -22,6 +22,8 @@ struct ReaderTimeUpLeaf: View {
     /// Okunan sayfa; kapakta ya da ithafta dolduysa yok.
     var page: StoryPageView?
     var readerSafeTop: CGFloat = 0
+    /// Ebeveyn kapısının arkasında "15 dakika daha" (24 Aralık 2026).
+    let onMoreTime: () -> Void
     let onClose: () -> Void
 
     @StateObject private var player = EndingPlayer(.timeUp)
@@ -30,7 +32,8 @@ struct ReaderTimeUpLeaf: View {
     @Environment(\.ragiHoldsStill) private var holdsStill
 
     var body: some View {
-        EndingShow(player: player, cast: cast, page: page, theme: theme, readerSafeTop: readerSafeTop) { geometry, safe in
+        // İki düğme var: tepe biraz yukarıda, cümle düğmenin üstünde kesilmesin.
+        EndingShow(player: player, cast: cast, page: page, theme: theme, readerSafeTop: readerSafeTop, top: 0.56) { geometry, safe in
             EndingPanel(top: geometry.highTop, safe: safe) {
                 EndingTitle(text: MPAppLanguage.interfaceText("Bugünlük bu kadar", locale: interfaceLocale),
                             shown: player.step >= 1)
@@ -41,9 +44,13 @@ struct ReaderTimeUpLeaf: View {
                     .fixedSize(horizontal: false, vertical: true)
                     .opacity(player.step >= 2 ? 1 : 0)
             } action: {
-                MPButton(title: "Tamam", size: .hero, fullWidth: true, action: onClose)
-                    .opacity(player.step >= 3 ? 1 : 0)
-                    .disabled(player.step < 3)
+                VStack(spacing: MPSpacing.xs) {
+                    MPButton(title: "Tamam", size: .hero, fullWidth: true, action: onClose)
+                    MPButton(title: "Büyükler için: \(MPExtraTime.step) dakika daha", kind: .ghost, fullWidth: true,
+                             action: onMoreTime)
+                }
+                .opacity(player.step >= 3 ? 1 : 0)
+                .disabled(player.step < 3)
             }
         }
         // Arkadaki sayfa hâlâ ekranda duruyor; dokunuşun oraya geçmemesi

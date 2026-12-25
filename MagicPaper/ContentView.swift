@@ -75,7 +75,6 @@ struct ContentView: View {
                 if let tab = MPDebugLaunch.startTab { app.router.tab = tab }
                 if MPDebugLaunch.startsInParent { app.router.unlockParent() }
                 switch MPDebugLaunch.parentTab {
-                case .safety: app.router.parentRoute = .safety
                 case .settings: app.router.parentRoute = .settings
                 case .overview, nil: break
                 }

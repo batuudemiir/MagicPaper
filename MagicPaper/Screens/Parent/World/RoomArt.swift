@@ -211,7 +211,7 @@ enum RoomArt {
         c.line([(0, -32), (0, -20)], R.accent, 3.6)
     }
 
-    /// "Okuma ve uyku"nun evi; gece ilerledikçe pencereleri söner.
+    /// "Akşam"ın evi; gece ilerledikçe pencereleri söner.
     static func sleepyHouse(_ c: GraphicsContext, light: Double) {
         c.box(-32, -40, 64, 44, 5, R.houses[0])
         c.box(20, -40, 12, 44, 0, R.ink.opacity(0.09))
@@ -239,7 +239,7 @@ enum RoomArt {
 
 /// Alt ayar sayfasının tepesinde duran şekil: sayfanın işini bir kez gösterir.
 enum RoomProp: CaseIterable {
-    case shield, sign, chest, family, microphone, cake, mailbox, books, kite, easel, star
+    case shield, sign, chest, family, microphone, cake, mailbox, books, kite, easel, star, bell
 
     /// `t` sayfa açıldığından beri geçen süre; `PropBeat.total`'da durur.
     func draw(_ c: GraphicsContext, at t: Double) {
@@ -433,6 +433,21 @@ enum RoomProp: CaseIterable {
             let turn = 2 * Double.pi * MPCurve.easeInOut(MPCurve.part(q, from: 0, to: 0.7))
             c.box(-2.5, -30, 5, 34, 2, R.wood)
             c.placed(0, -52, scaleX: CGFloat(cos(turn)), scaleY: 1).star(0, 0, 32, MP.C.introStar)
+
+        case .bell:
+            // Çan: askısında sallanır, tokmağı biraz geriden gelir.
+            c.box(-34, -84, 6, 88, 2, R.wood)
+            c.box(-34, -84, 58, 6, 3, R.wood)
+            let s = c.placed(4, -78, turn: ring * 0.42)
+            s.line([(0, 0), (0, 10)], R.metal, 3)
+            s.placed(0, 44, turn: ring * 0.3).dot(0, 5, 6, R.wood)
+            var bell = Path()
+            bell.move(to: CGPoint(x: -24, y: 46))
+            bell.addQuadCurve(to: CGPoint(x: 0, y: 8), control: CGPoint(x: -17, y: 8))
+            bell.addQuadCurve(to: CGPoint(x: 24, y: 46), control: CGPoint(x: 17, y: 8))
+            bell.closeSubpath()
+            s.fill(bell, with: .color(MP.C.introStar))
+            s.box(-27, 43, 54, 7, 3.5, R.accent)
         }
     }
 }
