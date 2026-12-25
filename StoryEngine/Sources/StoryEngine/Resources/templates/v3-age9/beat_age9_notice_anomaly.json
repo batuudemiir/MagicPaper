@@ -690,6 +690,7 @@
     },
     {
       "id": "a9_sp_nas_01",
+      "occupationExclude": ["baker", "postman", "teacher"],
       "visual": [
         {
           "subject": "discovery",
@@ -713,6 +714,7 @@
     },
     {
       "id": "a9_sp_nas_02",
+      "occupationExclude": ["baker", "postman", "teacher"],
       "visual": [
         {
           "subject": "discovery",
@@ -739,6 +741,7 @@
     },
     {
       "id": "a9_sp_nas_03",
+      "occupationExclude": ["baker", "postman", "teacher"],
       "visual": [
         {
           "subject": "discovery",
@@ -762,6 +765,7 @@
     },
     {
       "id": "a9_wi_nas_01",
+      "occupationExclude": ["baker", "postman", "teacher", "coach"],
       "visual": [
         {
           "subject": "discovery",
@@ -792,6 +796,7 @@
     },
     {
       "id": "a9_wi_nas_02",
+      "occupationExclude": ["baker", "postman", "teacher", "coach"],
       "visual": [
         {
           "subject": "discovery",
@@ -822,6 +827,7 @@
     },
     {
       "id": "a9_wi_nas_03",
+      "occupationExclude": ["baker", "postman", "teacher", "coach"],
       "visual": [
         {
           "subject": "discovery",
@@ -901,6 +907,165 @@
       ],
       "lengthClass": "solo",
       "move": "a9_re_nas_02"
+    },
+    {
+      "id": "a9_jw_nas_01",
+      "visual": [
+        {
+          "subject": "discovery",
+          "presence": "present",
+          "states": [
+            "found"
+          ]
+        }
+      ],
+      "visualReview": "reviewed",
+      "text": "{{child.name}} sabah işe çıkanları izlemeyi seviyordu, çünkü herkesin kendine göre bir sırası vardı. Biri önce kapıyı açardı, biri önce ışığı. {{child.name}} bu sıraları neredeyse ezberlemişti. Bugün sırayı bozan bir şey vardı: {{discovery.name}} dikkatini çekmişti.",
+      "requiredSlots": [
+        "child.name",
+        "discovery.name"
+      ],
+      "occupationRequire": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_jw_nas_01"
+    },
+    {
+      "id": "a9_jw_nas_02",
+      "visual": [
+        {
+          "subject": "discovery",
+          "presence": "present",
+          "states": [
+            "found"
+          ]
+        }
+      ],
+      "visualReview": "reviewed",
+      "text": "Ödev basitti: bir gün boyunca bir işi izle ve yaz. {{child.name}} hangi işi seçeceğine karar verememişti, defterinde yedi seçenek duruyordu. Sekizinciyi yazarken başını kaldırdı ve {{discovery.name}} dikkatini çekti. Ödev biraz bekleyecekti.",
+      "requiredSlots": [
+        "child.name",
+        "discovery.name"
+      ],
+      "occupationRequire": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_jw_nas_02"
+    },
+    {
+      "id": "a9_jw_nas_03",
+      "visual": [
+        {
+          "subject": "discovery",
+          "presence": "present",
+          "states": [
+            "found"
+          ]
+        }
+      ],
+      "visualReview": "reviewed",
+      "text": "Çalışan insanların sesi {{child.name}} için bir çeşit saatti. Süpürge sesi sekiz demekti, kapanan sandık sesi dokuz. Dokuzu duyduktan sonra bir süre ses çıkmadı. {{child.name}} neden diye bakınırken {{discovery.name}} dikkatini çekti.",
+      "requiredSlots": [
+        "child.name",
+        "discovery.name"
+      ],
+      "occupationRequire": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_jw_nas_03"
+    },
+    {
+      "id": "a9_jw_nas_04",
+      "visual": [
+        {
+          "subject": "discovery",
+          "presence": "present",
+          "states": [
+            "found"
+          ]
+        }
+      ],
+      "visualReview": "reviewed",
+      "text": "{{child.name}} eve götüreceklerini almış, para üstünü iki kez saymıştı. Yolu bu kadar iyi bilince insan etrafına daha çok bakıyordu. Dün boş olan yere bir daha baktı, çünkü bugün {{discovery.name}} dikkatini çekmişti.",
+      "requiredSlots": [
+        "child.name",
+        "discovery.name"
+      ],
+      "occupationRequire": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_jw_nas_04"
+    },
+    {
+      "id": "a9_jw_nas_05",
+      "visual": [
+        {
+          "subject": "discovery",
+          "presence": "present",
+          "states": [
+            "found"
+          ]
+        }
+      ],
+      "visualReview": "reviewed",
+      "text": "Bir işin görünmeyen kısmını bulmak {{child.name}} için bir oyundu. Ekmek görünürdü ama onu taşıyan tepsi unutulurdu, mektup görünürdü ama ipi unutulurdu. Bugünkü oyun erken bitti. {{discovery.name}} dikkatini çekmişti ve hiçbir işe ait değildi.",
+      "requiredSlots": [
+        "child.name",
+        "discovery.name"
+      ],
+      "occupationRequire": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_jw_nas_05"
+    },
+    {
+      "id": "a9_jw_nas_06",
+      "visual": [
+        {
+          "subject": "discovery",
+          "presence": "present",
+          "states": [
+            "found"
+          ]
+        }
+      ],
+      "visualReview": "reviewed",
+      "text": "{{child.name}} yarım saattir aynı yerde oturmuş, gelip geçenlerin ayakkabılarından işlerini tahmin ediyordu. Unlu olan kolaydı, tozlu olan zordu. Ayakkabılara bakarken gözü hep yerdeydi, bu yüzden {{discovery.name}} dikkatini herkesten önce çekti.",
+      "requiredSlots": [
+        "child.name",
+        "discovery.name"
+      ],
+      "occupationRequire": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
+      "discoveryTraits": [
+        "isVisible"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_jw_nas_06"
     }
   ]
 }

@@ -495,6 +495,7 @@
     },
     {
       "id": "a5_sp_scs_01",
+      "occupationExclude": ["baker", "postman", "teacher"],
       "text": "{{child.name}} dizlerini büktü, nefesini bıraktı ve bu kez oldu. Ayakları yere sağlam bastı. Bir an kıpırdamadı, bozulur diye. Sonra \"Oldu!\" diye bağırıp koşmaya başladı.",
       "requiredSlots": [
         "child.name"
@@ -507,6 +508,7 @@
     },
     {
       "id": "a5_sp_scs_02",
+      "occupationExclude": ["baker", "postman", "teacher"],
       "text": "Kolları ile bacakları sonunda anlaştı. {{child.name}} başından sonuna hiç durmadan yaptı. Bitince bir daha yaptı, inanmak için. Sonra bir daha, çünkü çok eğlenceliydi.",
       "requiredSlots": [
         "child.name"
@@ -519,6 +521,7 @@
     },
     {
       "id": "a5_sp_scs_03",
+      "occupationExclude": ["baker", "postman", "teacher"],
       "text": "Oldu işte! {{child.name}} öyle sevindi ki olduğu yerde bir tur döndü. Sonra başka bir tur daha. Başı döndü, yere oturdu, oradan da el salladı.",
       "requiredSlots": [
         "child.name"
@@ -531,6 +534,7 @@
     },
     {
       "id": "a5_wi_scs_01",
+      "occupationExclude": ["baker", "postman", "teacher", "coach"],
       "text": "Oldu! {{child.name}} sevinçten bir çığlık attı. Otların içinden üç kuş birden havalandı, bir tur attı ve geri kondu. \"Pardon,\" dedi {{child.name}} onlara.",
       "requiredSlots": [
         "child.name"
@@ -550,6 +554,7 @@
     },
     {
       "id": "a5_wi_scs_02",
+      "occupationExclude": ["baker", "postman", "teacher", "coach"],
       "text": "Bu kez toprak da kaymadı, rüzgâr da karışmadı. {{child.name}} ellerini çırptı, kuru çamurlar döküldü. Yaptığı şey güneşin altında duruyordu, tam istediği gibi.",
       "requiredSlots": [
         "child.name"
@@ -569,6 +574,7 @@
     },
     {
       "id": "a5_wi_scs_03",
+      "occupationExclude": ["baker", "postman", "teacher", "coach"],
       "text": "{{child.name}} bittiğini görünce toprağın üstüne oturdu, umurunda değildi. Bir karınca dizine tırmandı. {{child.name}} ona da gösterdi. \"Bak, oldu.\"",
       "requiredSlots": [
         "child.name"

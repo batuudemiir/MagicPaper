@@ -424,6 +424,7 @@
     },
     {
       "id": "a3_sp_fap_01",
+      "occupationExclude": ["baker", "postman", "teacher"],
       "text": "{{child.name}} koştu, zıpladı. Ama ayağı dolaştı.",
       "requiredSlots": [
         "child.name"
@@ -436,6 +437,7 @@
     },
     {
       "id": "a3_sp_fap_02",
+      "occupationExclude": ["baker", "postman", "teacher"],
       "text": "\"Hop!\" dedi {{child.name}} ve zıpladı. Az geldi.",
       "requiredSlots": [
         "child.name"
@@ -448,6 +450,7 @@
     },
     {
       "id": "a3_sp_fap_03",
+      "occupationExclude": ["baker", "postman", "teacher"],
       "text": "{{child.name}} çok uğraştı. Yere oturup güldü.",
       "requiredSlots": [
         "child.name"
@@ -460,6 +463,7 @@
     },
     {
       "id": "a3_sp_fas_01",
+      "occupationExclude": ["baker", "postman", "teacher"],
       "text": "{{child.name}} bir baştan bir başa koştu. Saçları bile kıpırdamadı. Rüzgâr yoktu, oyun başlamadı.",
       "requiredSlots": [
         "child.name"
@@ -472,6 +476,7 @@
     },
     {
       "id": "a3_sp_fas_02",
+      "occupationExclude": ["baker", "postman", "teacher"],
       "text": "{{child.name}} kollarını değirmen gibi çevirdi. Hava yine kıpırdamadı. Kolları yoruldu, oyun ise bekledi.",
       "requiredSlots": [
         "child.name"
@@ -484,6 +489,7 @@
     },
     {
       "id": "a3_sp_fas_03",
+      "occupationExclude": ["baker", "postman", "teacher"],
       "text": "\"Es bakalım!\" dedi {{child.name}} havaya. Bekledi, koştu, yine bekledi. Rüzgâr daha uyanmamıştı.",
       "requiredSlots": [
         "child.name"
@@ -496,6 +502,7 @@
     },
     {
       "id": "a3_wi_fap_01",
+      "occupationExclude": ["baker", "postman", "teacher", "coach"],
       "text": "{{child.name}} otların altına baktı. Orada bir böcek vardı.",
       "requiredSlots": [
         "child.name"
@@ -515,6 +522,7 @@
     },
     {
       "id": "a3_wi_fap_02",
+      "occupationExclude": ["baker", "postman", "teacher", "coach"],
       "text": "{{child.name}} çok uğraştı. Elleri çamur oldu ama olmadı.",
       "requiredSlots": [
         "child.name"
@@ -534,6 +542,7 @@
     },
     {
       "id": "a3_wi_fap_03",
+      "occupationExclude": ["baker", "postman", "teacher", "coach"],
       "text": "Önce taşı kaldırdılar. Altında yalnız toprak vardı.",
       "requiredSlots": [],
       "settingTags": [
@@ -551,6 +560,7 @@
     },
     {
       "id": "a3_wi_fas_01",
+      "occupationExclude": ["baker", "postman", "teacher", "coach"],
       "text": "{{child.name}} dalla dürttü. Olmadı. Dalı bıraktı, eliyle denedi. Eli çamur oldu, iş olmadı.",
       "requiredSlots": [
         "child.name"
@@ -570,6 +580,7 @@
     },
     {
       "id": "a3_wi_fas_02",
+      "occupationExclude": ["baker", "postman", "teacher", "coach"],
       "text": "{{child.name}} üfledi, otlar eğildi. Sonra otlar yine kalktı. Hiçbir şey değişmemişti.",
       "requiredSlots": [
         "child.name"
@@ -589,6 +600,7 @@
     },
     {
       "id": "a3_wi_fas_03",
+      "occupationExclude": ["baker", "postman", "teacher", "coach"],
       "text": "\"Kuş gibi yapayım,\" dedi {{child.name}}. Kollarını çırptı, çırptı. Ayakları yerden hiç kalkmadı.",
       "requiredSlots": [
         "child.name"

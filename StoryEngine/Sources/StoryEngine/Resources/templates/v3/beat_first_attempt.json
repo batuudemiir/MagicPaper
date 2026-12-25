@@ -402,6 +402,7 @@
     },
     {
       "id": "a5_sp_fas_01",
+      "occupationExclude": ["baker", "postman", "teacher"],
       "text": "{{child.name}} üç adım geri çekildi, koştu ve denedi. Ayakları erken davrandı, kolları geç kaldı. Sonunda kendini yerde oturur buldu. \"Ayaklar beklesin,\" dedi.",
       "requiredSlots": [
         "child.name"
@@ -414,6 +415,7 @@
     },
     {
       "id": "a5_sp_fas_02",
+      "occupationExclude": ["baker", "postman", "teacher"],
       "text": "{{child.name}} gözünü karşıya dikti ve zıpladı. Havada bir an her şey güzeldi. Yere inince dengesi kaçtı, iki kolu kanat gibi çırpındı. Olmamıştı.",
       "requiredSlots": [
         "child.name"
@@ -426,6 +428,7 @@
     },
     {
       "id": "a5_sp_fas_03",
+      "occupationExclude": ["baker", "postman", "teacher"],
       "text": "İlk seferinde {{child.name}} çok güç harcadı. Yüzü kızardı, dişlerini sıktı, omuzları kulağına çıktı. Hiçbiri işe yaramadı. Omuzlarını indirdi ve soluklandı.",
       "requiredSlots": [
         "child.name"
@@ -438,6 +441,7 @@
     },
     {
       "id": "a5_sp_fap_01",
+      "occupationExclude": ["baker", "postman", "teacher"],
       "text": "{{child.name}} koştu, denedi ama ayağı dolaştı. Yerden kalkıp dizini silkeledi.",
       "requiredSlots": [
         "child.name"
@@ -450,6 +454,7 @@
     },
     {
       "id": "a5_sp_fap_02",
+      "occupationExclude": ["baker", "postman", "teacher"],
       "text": "{{child.name}} denedi ama biraz erken zıpladı. İkincisinde ise biraz geç kaldı.",
       "requiredSlots": [
         "child.name"
@@ -462,6 +467,7 @@
     },
     {
       "id": "a5_sp_fap_03",
+      "occupationExclude": ["baker", "postman", "teacher"],
       "text": "\"İzle,\" dedi {{child.name}}. Döndü, döndü ve ters tarafa bakarak durdu.",
       "requiredSlots": [
         "child.name"
@@ -474,6 +480,7 @@
     },
     {
       "id": "a5_wi_fas_01",
+      "occupationExclude": ["baker", "postman", "teacher", "coach"],
       "text": "{{child.name}} önce bir dalla denedi. Dal çıt diye kırıldı. Daha kalın bir dal buldu, o da çok ağırdı. Ortancasını aramak gerekiyordu.",
       "requiredSlots": [
         "child.name"
@@ -493,6 +500,7 @@
     },
     {
       "id": "a5_wi_fas_02",
+      "occupationExclude": ["baker", "postman", "teacher", "coach"],
       "text": "{{child.name}} yere yatıp denedi, karnı ıslandı. Çömelip denedi, dizleri yoruldu. Ayakta denedi, hiçbir şey göremedi. En iyisi yine yere yatmaktı.",
       "requiredSlots": [
         "child.name"
@@ -512,6 +520,7 @@
     },
     {
       "id": "a5_wi_fas_03",
+      "occupationExclude": ["baker", "postman", "teacher", "coach"],
       "text": "İlk denemede bir kuş uçup gitti, {{child.name}} onunla birlikte irkildi. Eli kaydı ve yaptığı dağıldı. \"Bir daha,\" dedi, \"ama daha sessiz.\"",
       "requiredSlots": [
         "child.name"
@@ -531,6 +540,7 @@
     },
     {
       "id": "a5_wi_fap_01",
+      "occupationExclude": ["baker", "postman", "teacher", "coach"],
       "text": "{{child.name}} toprağı eliyle düzeltip denedi. Toprak yavaş yavaş yine kaydı.",
       "requiredSlots": [
         "child.name"
@@ -550,6 +560,7 @@
     },
     {
       "id": "a5_wi_fap_02",
+      "occupationExclude": ["baker", "postman", "teacher", "coach"],
       "text": "{{child.name}} otları iki yana ayırdı. Elini çekince otlar yine kapandı.",
       "requiredSlots": [
         "child.name"
@@ -569,6 +580,7 @@
     },
     {
       "id": "a5_wi_fap_03",
+      "occupationExclude": ["baker", "postman", "teacher", "coach"],
       "text": "\"Buradan olur,\" dedi {{child.name}}. Olmadı. Üstelik çizmesi de çamurda kaldı.",
       "requiredSlots": [
         "child.name"

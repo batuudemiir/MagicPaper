@@ -940,6 +940,7 @@
     },
     {
       "id": "a3_sp_nas_01",
+      "occupationExclude": ["baker", "postman", "teacher"],
       "visual": [
         {
           "subject": "discovery",
@@ -966,6 +967,7 @@
     },
     {
       "id": "a3_sp_nas_02",
+      "occupationExclude": ["baker", "postman", "teacher"],
       "visual": [
         {
           "subject": "discovery",
@@ -989,6 +991,7 @@
     },
     {
       "id": "a3_sp_nas_03",
+      "occupationExclude": ["baker", "postman", "teacher"],
       "visual": [
         {
           "subject": "discovery",
@@ -1012,6 +1015,7 @@
     },
     {
       "id": "a3_sp_nap_01",
+      "occupationExclude": ["baker", "postman", "teacher"],
       "visual": [],
       "visualReview": "reviewed",
       "text": "Hop, hop, hop! {{child.name}} zıplaya zıplaya geldi.",
@@ -1026,6 +1030,7 @@
     },
     {
       "id": "a3_sp_nap_02",
+      "occupationExclude": ["baker", "postman", "teacher"],
       "visual": [
         {
           "subject": "discovery",
@@ -1052,6 +1057,7 @@
     },
     {
       "id": "a3_sp_nap_03",
+      "occupationExclude": ["baker", "postman", "teacher"],
       "visual": [],
       "visualReview": "reviewed",
       "text": "Oyun yeri geniş ve güneşliydi. {{child.name}} kollarını salladı.",
@@ -1066,6 +1072,7 @@
     },
     {
       "id": "a3_wi_nas_01",
+      "occupationExclude": ["baker", "postman", "teacher", "coach"],
       "visual": [
         {
           "subject": "discovery",
@@ -1096,6 +1103,7 @@
     },
     {
       "id": "a3_wi_nas_02",
+      "occupationExclude": ["baker", "postman", "teacher", "coach"],
       "visual": [
         {
           "subject": "discovery",
@@ -1129,6 +1137,7 @@
     },
     {
       "id": "a3_wi_nas_03",
+      "occupationExclude": ["baker", "postman", "teacher", "coach"],
       "visual": [
         {
           "subject": "discovery",
@@ -1159,6 +1168,7 @@
     },
     {
       "id": "a3_wi_nap_01",
+      "occupationExclude": ["baker", "postman", "teacher", "coach"],
       "visual": [],
       "visualReview": "reviewed",
       "text": "Cik cik! Bir kuş {{child.name}} için ötüyordu.",
@@ -1180,6 +1190,7 @@
     },
     {
       "id": "a3_wi_nap_02",
+      "occupationExclude": ["baker", "postman", "teacher", "coach"],
       "visual": [
         {
           "subject": "discovery",
@@ -1213,6 +1224,7 @@
     },
     {
       "id": "a3_wi_nap_03",
+      "occupationExclude": ["baker", "postman", "teacher", "coach"],
       "visual": [],
       "visualReview": "reviewed",
       "text": "Hava toprak kokuyordu. {{child.name}} derin derin kokladı.",

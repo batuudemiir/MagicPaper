@@ -451,6 +451,7 @@
     },
     {
       "id": "a9_sp_obs_01",
+      "occupationExclude": ["baker", "postman", "teacher"],
       "visual": [
         {
           "subject": "companion",
@@ -472,6 +473,7 @@
     },
     {
       "id": "a9_sp_obs_02",
+      "occupationExclude": ["baker", "postman", "teacher"],
       "text": "Rüzgâr çıkmıştı ve oyunu kendi istediği gibi oynuyordu. {{child.name}} ileri gitse geri itiyor, durursa dürtüyordu. İki kez ona göre ayarlandı, ikisinde de rüzgâr yönünü değiştirdi. Saçını gözünün önünden çekti ve düşündü.",
       "requiredSlots": [
         "child.name"
@@ -484,6 +486,7 @@
     },
     {
       "id": "a9_sp_obs_03",
+      "occupationExclude": ["baker", "postman", "teacher"],
       "visual": [
         {
           "subject": "companion",
@@ -505,6 +508,7 @@
     },
     {
       "id": "a9_sp_obp_01",
+      "occupationExclude": ["baker", "postman", "teacher"],
       "text": "Ama herkes hareketi başka türlü tarif ediyordu. {{child.name}} üç tarifi birden denedi ve kendi ayağına takıldı.",
       "requiredSlots": [
         "child.name"
@@ -517,6 +521,7 @@
     },
     {
       "id": "a9_sp_obp_02",
+      "occupationExclude": ["baker", "postman", "teacher"],
       "text": "Ama yer düz değildi. {{child.name}} bunu ancak koşarken fark etti, çünkü bir ayağı hep öbüründen önce iniyordu.",
       "requiredSlots": [
         "child.name"
@@ -529,6 +534,7 @@
     },
     {
       "id": "a9_sp_obp_03",
+      "occupationExclude": ["baker", "postman", "teacher"],
       "text": "Ama kolları yorulmuştu. {{child.name}} onları salladı, ovdu, dinlendirdi. Kollar yine de \"biraz daha bekle\" diyordu.",
       "requiredSlots": [
         "child.name"
@@ -541,6 +547,7 @@
     },
     {
       "id": "a9_wi_obs_01",
+      "occupationExclude": ["baker", "postman", "teacher", "coach"],
       "text": "Burada hiçbir şey olduğu yerde durmuyordu. Otlar yatıp kalkıyor, gölgeler yer değiştiriyor, bir taş bile bakınca kıpırdayıp böcek oluyordu. {{child.name}} bir işaret seçti, arkasını döndü, geri döndüğünde işareti bulamadı. Ya biri taşımıştı ya da işaretin ayakları vardı.",
       "requiredSlots": [
         "child.name"
@@ -560,6 +567,7 @@
     },
     {
       "id": "a9_wi_obs_02",
+      "occupationExclude": ["baker", "postman", "teacher", "coach"],
       "text": "Toprak bir ipucu veriyor, ikincisini saklıyordu. {{child.name}} diz çöktü, yan yatan otlara baktı. Buradan bir şey geçmişti ama ne zaman, hangi yöne? Rüzgârın yatırdığı otla ayağın yatırdığı otu ayırmaya çalıştı. İkisi de aynı görünüyordu.",
       "requiredSlots": [
         "child.name"
@@ -579,6 +587,7 @@
     },
     {
       "id": "a9_wi_obs_03",
+      "occupationExclude": ["baker", "postman", "teacher", "coach"],
       "visual": [
         {
           "subject": "companion",
@@ -607,6 +616,7 @@
     },
     {
       "id": "a9_wi_obp_01",
+      "occupationExclude": ["baker", "postman", "teacher", "coach"],
       "text": "Ama yağmur bulutu yaklaşıyordu. {{child.name}} parmağını ıslatıp havaya kaldırdı, rüzgâr onu tam da buraya doğru getiriyordu.",
       "requiredSlots": [
         "child.name"
@@ -626,6 +636,7 @@
     },
     {
       "id": "a9_wi_obp_02",
+      "occupationExclude": ["baker", "postman", "teacher", "coach"],
       "text": "Ama izler ikiye ayrılıyordu. Biri taze, biri eskiydi ve {{child.name}} hangisinin hangisi olduğundan emin değildi.",
       "requiredSlots": [
         "child.name"
@@ -645,6 +656,7 @@
     },
     {
       "id": "a9_wi_obp_03",
+      "occupationExclude": ["baker", "postman", "teacher", "coach"],
       "text": "Ama burada bağırmak olmazdı, kuşlar yuvadaydı. Ne yapacaklarsa bunu sessizce ve başka bir yoldan yapacaklardı.",
       "requiredSlots": [],
       "settingTags": [
@@ -957,6 +969,114 @@
       ],
       "lengthClass": "paired",
       "move": "a9_re_obp_02"
+    },
+    {
+      "id": "a9_jw_obs_01",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "Ama iş, dışarıdan göründüğü gibi değildi. {{companion.name}} yaparken üç adımdı, {{child.name}} saymaya başlayınca on bir adım çıktı. Üstelik yedinci ile sekizincinin arasında {{companion.name}}'in eli o kadar çabuk dönüyordu ki {{child.name}} orada ne olduğunu bir türlü göremedi.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "occupationRequire": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_jw_obs_01"
+    },
+    {
+      "id": "a9_jw_obs_02",
+      "text": "Ama ortada bir eksik vardı ve {{child.name}} eksiğin ne olduğunu söyleyemiyordu. Her parça yerindeydi, sayı da tutuyordu. Yine de iş bir türlü yürümüyordu. Görünen bir eksiği aramak kolaydı. Bu ise görünmüyordu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "occupationRequire": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_jw_obs_02"
+    },
+    {
+      "id": "a9_jw_obs_03",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "Ama {{companion.name}}'in anlattığı ile {{child.name}}'nin anladığı aynı şey değildi. \"Biraz gevşek,\" demişti {{companion.name}}. Ne kadar biraz? {{child.name}} üç ayrı biraz denedi. Üçü de ya çok geldi ya az, doğrusu ikisinin arasında bir yerdeydi.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "occupationRequire": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_jw_obs_03"
+    },
+    {
+      "id": "a9_jw_obs_04",
+      "text": "Ama bu iş tek seferde bitecek gibi durmuyordu. Bir yanı düzelirken öbür yanı bozuluyordu, tıpkı kısa bir yorgan gibi. {{child.name}} iki yanı birden tutmayı denedi. Bunun için bir ele daha ihtiyacı vardı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "occupationRequire": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_jw_obs_04"
+    },
+    {
+      "id": "a9_jw_obs_05",
+      "text": "Ama {{child.name}} bildiği yoldan gidince aynı yere geri döndü. İkinci kez denedi, yine aynı yerdeydi. Yol yanlış değildi belki ama bu işin yolu bu değildi. Başka bir yol olmalıydı ve onu kimse çizmemişti.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "occupationRequire": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_jw_obs_05"
+    },
+    {
+      "id": "a9_jw_obs_06",
+      "text": "Ama öğlen olmuş, ışık değişmişti. Sabah açıkça görünen çizgiler şimdi gölgede kalıyordu. {{child.name}} başını eğdi, yana kaydı, elini gözüne siper etti. Bir çizgiyi buldu, öbürünü kaybetti. İşin yarısı daha duruyordu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "occupationRequire": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_jw_obs_06"
     }
   ]
 }

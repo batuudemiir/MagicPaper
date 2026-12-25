@@ -1019,6 +1019,7 @@
     },
     {
       "id": "a5_sp_wcs_01",
+      "occupationExclude": ["baker", "postman", "teacher"],
       "text": "{{child.name}} eve varınca ayakkabılarını çıkardı. İkisi de tozluydu ve biraz yamuk duruyordu. {{child.name}} onları düzeltti. \"Siz de iyi oynadınız,\" dedi.",
       "requiredSlots": [
         "child.name"
@@ -1031,6 +1032,7 @@
     },
     {
       "id": "a5_sp_wcs_02",
+      "occupationExclude": ["baker", "postman", "teacher"],
       "text": "Akşam {{child.name}} herkese hareketi gösterdi, hem de pijamalarıyla. Halının üstünde bir kere, yatağın yanında bir kere. Üçüncüsünü rüyasına bıraktı.",
       "requiredSlots": [
         "child.name"
@@ -1043,6 +1045,7 @@
     },
     {
       "id": "a5_sp_wcs_03",
+      "occupationExclude": ["baker", "postman", "teacher"],
       "text": "Dönüşte {{child.name}} çizgilere basmadan yürüdü. Bacakları yorgundu, adımları küçüldü. Kapıya gelince son kez zıpladı, zile ancak öyle yetişti.",
       "requiredSlots": [
         "child.name"
@@ -1055,6 +1058,7 @@
     },
     {
       "id": "a5_sp_wcp_01",
+      "occupationExclude": ["baker", "postman", "teacher"],
       "text": "{{child.name}} bütün gün koşmuştu. Yatağa uzanınca bacakları \"oh\" dedi, o da onlara güldü.",
       "requiredSlots": [
         "child.name"
@@ -1067,6 +1071,7 @@
     },
     {
       "id": "a5_sp_wcp_02",
+      "occupationExclude": ["baker", "postman", "teacher"],
       "text": "{{child.name}} terini sildi, suyunu içti. Eve kadar hiç koşmadı, bu akşam yürümek güzeldi.",
       "requiredSlots": [
         "child.name"
@@ -1079,6 +1084,7 @@
     },
     {
       "id": "a5_sp_wcp_03",
+      "occupationExclude": ["baker", "postman", "teacher"],
       "text": "Dizinde kocaman bir toz lekesi kalmıştı. {{child.name}} onu banyoda en son yıkadı.",
       "requiredSlots": [
         "child.name"
@@ -1091,6 +1097,7 @@
     },
     {
       "id": "a5_wi_wcs_01",
+      "occupationExclude": ["baker", "postman", "teacher", "coach"],
       "text": "{{child.name}} banyoda ellerini üç kere yıkadı. Tırnaklarının altında biraz toprak kaldı. Onu çıkarmadı. Uyurken avucunu yüzüne yaklaştırdı, toprak kokuyordu.",
       "requiredSlots": [
         "child.name"
@@ -1110,6 +1117,7 @@
     },
     {
       "id": "a5_wi_wcs_02",
+      "occupationExclude": ["baker", "postman", "teacher", "coach"],
       "text": "Dönüşte {{child.name}} her kuşa iyi akşamlar dedi. Çoğu cevap verdi. Kapıya gelince hâlâ ötüyordu, ama ötüşünü yalnız kendisi anlıyordu.",
       "requiredSlots": [
         "child.name"
@@ -1129,6 +1137,7 @@
     },
     {
       "id": "a5_wi_wcs_03",
+      "occupationExclude": ["baker", "postman", "teacher", "coach"],
       "text": "{{child.name}} çizmelerini kapının önüne koydu. Birinin üstünde minik bir salyangoz vardı. {{child.name}} onu saksıya bıraktı. \"Bu gece bizde kal,\" dedi.",
       "requiredSlots": [
         "child.name"
@@ -1148,6 +1157,7 @@
     },
     {
       "id": "a5_wi_wcp_01",
+      "occupationExclude": ["baker", "postman", "teacher", "coach"],
       "text": "{{child.name}} saçından küçük bir ot parçası çıkardı. Onu kitabının arasına koydu, yarın bakacaktı.",
       "requiredSlots": [
         "child.name"
@@ -1167,6 +1177,7 @@
     },
     {
       "id": "a5_wi_wcp_02",
+      "occupationExclude": ["baker", "postman", "teacher", "coach"],
       "text": "Akşam rüzgârı pencereye vurdu. {{child.name}} o rüzgârı tanıyordu, bütün gün birlikte dolaşmışlardı.",
       "requiredSlots": [
         "child.name"
@@ -1186,6 +1197,7 @@
     },
     {
       "id": "a5_wi_wcp_03",
+      "occupationExclude": ["baker", "postman", "teacher", "coach"],
       "text": "{{child.name}} cebindeki üç taşı yan yana dizdi. En küçüğü en uzaktan gelmişti.",
       "requiredSlots": [
         "child.name"

@@ -688,6 +688,7 @@
     },
     {
       "id": "a9_sp_scs_01",
+      "occupationExclude": ["baker", "postman", "teacher"],
       "text": "{{child.name}} hareketi bitirdi ve bittiğini anlamadı. Bir adım daha attı, sonra durdu. \"Ortasını geçtim mi ben?\" diye sordu. Geçmişti, hem de hiç takılmadan. Geri koştu, baştan yaptı. Ortası yine oradaydı ama artık zor değildi.",
       "requiredSlots": [
         "child.name"
@@ -700,6 +701,7 @@
     },
     {
       "id": "a9_sp_scs_02",
+      "occupationExclude": ["baker", "postman", "teacher"],
       "text": "{{child.name}} bu kez dizlerini yumuşak tuttu, gözünü ileriye dikti ve rüzgârı arkasına aldı. Üçü bir araya gelince hareket kendiliğinden oldu. Durduğunda kalbi göğsünde zıplıyordu. {{child.name}} elini üstüne koydu ve onun yavaşlamasını dinledi.",
       "requiredSlots": [
         "child.name"
@@ -712,6 +714,7 @@
     },
     {
       "id": "a9_sp_scs_03",
+      "occupationExclude": ["baker", "postman", "teacher"],
       "visual": [
         {
           "subject": "companion",
@@ -733,6 +736,7 @@
     },
     {
       "id": "a9_wi_scs_01",
+      "occupationExclude": ["baker", "postman", "teacher", "coach"],
       "visual": [
         {
           "subject": "companion",
@@ -761,6 +765,7 @@
     },
     {
       "id": "a9_wi_scs_02",
+      "occupationExclude": ["baker", "postman", "teacher", "coach"],
       "text": "Bunca sesin içinden {{child.name}} doğru olanı seçti ve oraya yürüdü. Otlar açıldı, güneş yere vurdu, her şey bir anda yerli yerine oturdu. Kuşlar susmadı bile, onlar için sıradan bir gündü. {{child.name}} için değildi.",
       "requiredSlots": [
         "child.name"
@@ -780,6 +785,7 @@
     },
     {
       "id": "a9_wi_scs_03",
+      "occupationExclude": ["baker", "postman", "teacher", "coach"],
       "text": "Yağmur başladığında iş bitmişti. İlk damla {{child.name}}'in burnuna düştü, ikincisi yaptığı şeyin üstüne. İkisi de sağlam çıktı. {{child.name}} başını kaldırıp ağzını açtı ve üçüncü damlayı yakaladı. Günün en güzel damlası oydu.",
       "requiredSlots": [
         "child.name"
@@ -946,6 +952,114 @@
       ],
       "lengthClass": "solo",
       "move": "a9_re_scs_02"
+    },
+    {
+      "id": "a9_jw_scs_01",
+      "text": "İş bitince {{child.name}} geri çekilip baktı ve ilk önce hatayı aradı. Soldan sağa baktı, sağdan sola baktı. Elini üstünden geçirdi. Hata yoktu. Defterindeki boş kutuyu buldu ve içine öyle kalın bir işaret koydu ki arka sayfaya geçti.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "occupationRequire": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_jw_scs_01"
+    },
+    {
+      "id": "a9_jw_scs_02",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{companion.name}} yapılan işi eline aldı, çevirdi, ışığa tuttu. {{child.name}} nefesini tutmuştu. {{companion.name}} hiçbir şey söylemedi, onu kendi işlerinin yanına, aynı sıraya koydu. {{child.name}} sıraya baktı. Yabancı duran bir parça göremedi.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "occupationRequire": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_jw_scs_02"
+    },
+    {
+      "id": "a9_jw_scs_03",
+      "text": "Bu kez eller kafayı beklemedi. {{child.name}} bir adımı düşünürken onlar öbürüne geçmişti bile. Sonuncu parça yerine otururken küçük bir ses çıktı. Bütün gün o sesi beklemişti ve duyunca tanıdı. \"İşte bu,\" dedi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "occupationRequire": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_jw_scs_03"
+    },
+    {
+      "id": "a9_jw_scs_04",
+      "text": "Oldu, hem de dokuzuncu denemede. {{child.name}} önceki sekizini de atmamış, yan yana dizmişti. Birincisi neredeyse komikti. Sekizincisi neredeyse olmuştu. İkisinin arasında yürüyüp her birinde neyin değiştiğini parmağıyla tek tek gösterdi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "occupationRequire": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_jw_scs_04"
+    },
+    {
+      "id": "a9_jw_scs_05",
+      "text": "Sorun küçücük bir yerdeymiş. {{child.name}} onu düzeltince gerisi kendiliğinden yerine geldi, sanki hepsi bunu bekliyormuş gibi. {{child.name}} iki elini de çekti. Beşe kadar saydı, ona kadar saydı. Yirmide saymayı bıraktı ve güldü.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "occupationRequire": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_jw_scs_05"
+    },
+    {
+      "id": "a9_jw_scs_06",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} son düğümü atmadan önce durdu, baştan sona bir daha baktı. Sonra attı. İş tamamdı. Öğle yemeğini unuttuğunu o zaman hatırladı ve karnı da tam o sırada gurulduyordu. {{companion.name}} ekmeğini ikiye böldü.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "occupationRequire": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_jw_scs_06"
     }
   ]
 }

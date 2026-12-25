@@ -105,6 +105,10 @@ public struct CatalogVariant: Codable, Sendable, Hashable, Identifiable {
     /// Boş küme "her meslek" demek değil, **mesleğe bakmıyor** demek: zanaatı
     /// anmayan genel satırlar böyle. Mesleği anan satır onu bildirmek zorunda.
     public let occupationRequire: Set<Occupation>
+    /// Bu satırı **almayan** meslekler (25 Aralık 2026). Dünya satırı içindir:
+    /// köy çayırı oyun yeridir, ama orada öğretmenle geçen masal işi anlatır,
+    /// oyunu değil. Aynı sertlikte, esnemiyor.
+    public let occupationExclude: Set<Occupation>
     /// Parts this line is written for.
     ///
     /// A companion cast as `needsCare` cannot stride in offering help, and one
@@ -187,6 +191,7 @@ public struct CatalogVariant: Codable, Sendable, Hashable, Identifiable {
         case id, text, visualScene, requiredSlots, stateRequirements, stateChanges
         case lengthClass, move, afterBeat, settingTraits, discoveryTraits
         case capabilityRequire, capabilityForbid, natureRequire, occupationRequire
+        case occupationExclude
         case castRoles, register
         case conflictKinds, afterClosing, afterState
         case familyRelations
@@ -229,6 +234,7 @@ public struct CatalogVariant: Codable, Sendable, Hashable, Identifiable {
         capabilityForbid = try container.decodeIfPresent(Set<CompanionTrait>.self, forKey: .capabilityForbid) ?? []
         natureRequire = try container.decodeIfPresent(Set<CompanionNature>.self, forKey: .natureRequire) ?? []
         occupationRequire = try container.decodeIfPresent(Set<Occupation>.self, forKey: .occupationRequire) ?? []
+        occupationExclude = try container.decodeIfPresent(Set<Occupation>.self, forKey: .occupationExclude) ?? []
         castRoles = try container.decodeIfPresent(Set<CompanionRole>.self, forKey: .castRoles) ?? []
         register = try container.decodeIfPresent(VariantRegister.self, forKey: .register)
         conflictKinds = try container.decodeIfPresent(Set<ConflictMechanism>.self, forKey: .conflictKinds) ?? []
@@ -297,6 +303,7 @@ public struct CatalogVariant: Codable, Sendable, Hashable, Identifiable {
     /// mesleğe bakmayan satırları alır. Yani zanaat satırı asla bir ayının
     /// ağzına düşmüyor.
     public func suits(occupation: Occupation?) -> Bool {
+        if let occupation, occupationExclude.contains(occupation) { return false }
         guard !occupationRequire.isEmpty else { return true }
         guard let occupation else { return false }
         return occupationRequire.contains(occupation)

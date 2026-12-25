@@ -284,6 +284,7 @@
     },
     {
       "id": "a9_sp_fas_01",
+      "occupationExclude": ["baker", "postman", "teacher"],
       "text": "{{child.name}} hareketi parçalara ayırdı ve her parçayı tek tek çalıştı. Hepsi güzeldi. Birleştirince parçalar birbirini tanımadı. Bir bacağı üçüncü parçadayken öbürü hâlâ birinci parçadaydı. {{child.name}} yere oturdu ve bacaklarına tanışmaları için biraz zaman verdi.",
       "requiredSlots": [
         "child.name"
@@ -296,6 +297,7 @@
     },
     {
       "id": "a9_sp_fas_02",
+      "occupationExclude": ["baker", "postman", "teacher"],
       "text": "İlk denemede {{child.name}} rüzgâra karşı başladı, çünkü o yan daha güzel görünüyordu. Rüzgâr onu yarı yolda yavaşlattı, sonra durdurdu. {{child.name}} ceketini şişmiş bir yelken gibi görünce sebebini anladı. Ceketi çıkardı, yönünü değiştirdi.",
       "requiredSlots": [
         "child.name"
@@ -308,6 +310,7 @@
     },
     {
       "id": "a9_sp_fas_03",
+      "occupationExclude": ["baker", "postman", "teacher"],
       "visual": [
         {
           "subject": "companion",
@@ -329,6 +332,7 @@
     },
     {
       "id": "a9_wi_fas_01",
+      "occupationExclude": ["baker", "postman", "teacher", "coach"],
       "text": "{{child.name}} dallardan bir köprü kurmaya kalktı. Birinci dal tuttu, ikincisi birinciye yaslandı, üçüncüsü ikisini birden devirdi. {{child.name}} üçüncü dala uzun uzun baktı. \"Suç onda değil,\" dedi sonunda. \"En kalını en alta koymam gerekiyordu.\" Dalları yeniden ayırmaya başladı.",
       "requiredSlots": [
         "child.name"
@@ -348,6 +352,7 @@
     },
     {
       "id": "a9_wi_fas_02",
+      "occupationExclude": ["baker", "postman", "teacher", "coach"],
       "visual": [
         {
           "subject": "companion",
@@ -376,6 +381,7 @@
     },
     {
       "id": "a9_wi_fas_03",
+      "occupationExclude": ["baker", "postman", "teacher", "coach"],
       "text": "{{child.name}} toprağın yumuşak yerini seçip başladı. Yumuşak toprak kolay kazıldı, aynı kolaylıkla geri doldu. Sert yere geçti, orası da hiç kazılmadı. İkisinin arasında bir yer olmalıydı. {{child.name}} parmağıyla toprağı yoklaya yoklaya onu aramaya koyuldu.",
       "requiredSlots": [
         "child.name"
@@ -578,6 +584,114 @@
       ],
       "lengthClass": "solo",
       "move": "a9_re_fas_02"
+    },
+    {
+      "id": "a9_jw_fas_01",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} gördüğü her hareketi sırasıyla yaptı, en azından gördüğünü sandıklarını. Sonuç {{companion.name}}'in yaptığına benziyordu, ama bir resmin aynadaki haline benzemesi gibi. Her şey vardı ve her şey ters taraftaydı. {{child.name}} başını yana eğip bakınca ikisi aynı oldu.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "occupationRequire": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_jw_fas_01"
+    },
+    {
+      "id": "a9_jw_fas_02",
+      "text": "İlk deneme on dakika sürdü ve on birinci dakikada çözüldü. {{child.name}} çözülen yere baktı, sonra oraya nasıl geldiğini geriye doğru düşündü. Yanlış sonda değildi. Ta başta, küçücük ve önemsiz görünen bir yerdeydi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "occupationRequire": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_jw_fas_02"
+    },
+    {
+      "id": "a9_jw_fas_03",
+      "text": "{{child.name}} işin zor kısmına o kadar hazırlanmıştı ki kolay kısmını atladı. Zor kısım güzel oldu. Kolay kısım olmayınca zor kısım da tutmadı, yana kaydı ve yere oturdu. {{child.name}} geldi, onun yanına oturdu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "occupationRequire": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_jw_fas_03"
+    },
+    {
+      "id": "a9_jw_fas_04",
+      "text": "{{child.name}} üç ayrı biçimde denedi ve üçünü de defterine çizdi. Birincisi fazla sıkıydı, ikincisi fazla gevşek. Üçüncüsü iyi gibiydi ama elini çekince o da gitti. Defterde üç çizgi, yerde üç küçük yığın oldu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "occupationRequire": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_jw_fas_04"
+    },
+    {
+      "id": "a9_jw_fas_05",
+      "text": "Eller bir işi kafadan daha geç öğreniyordu, {{child.name}} bunu o sabah gördü. Kafası adımları tek tek biliyordu. Elleri ise ikinci adımda duruyor, üçüncüyü sanki ilk kez duyuyordu. Sekizinci denemede bir adım ilerlediler, dokuzuncuda yine unuttular.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "occupationRequire": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_jw_fas_05"
+    },
+    {
+      "id": "a9_jw_fas_06",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "Her şey yolunda gidiyordu, ta ki {{child.name}} buna sevinip başını kaldırana kadar. Elindeki o anda kaydı. Düşerken çıkardığı ses hiç de büyük değildi, ama {{companion.name}} işini bırakıp baktı. \"Bende de hep orada kayardı,\" dedi.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "occupationRequire": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_jw_fas_06"
     }
   ]
 }

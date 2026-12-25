@@ -485,6 +485,7 @@
     },
     {
       "id": "a3_sp_cms_01",
+      "occupationExclude": ["baker", "postman", "teacher"],
       "text": "{{child.name}} ayakkabısının bağını sıktı. Çoraplarını yukarı çekti. \"Tamam,\" dedi, \"ben buradayım.\"",
       "requiredSlots": [
         "child.name"
@@ -497,6 +498,7 @@
     },
     {
       "id": "a3_sp_cms_02",
+      "occupationExclude": ["baker", "postman", "teacher"],
       "text": "\"Koşmak sonra,\" dedi {{child.name}}. Yere oturdu, ayaklarını topladı. Şimdi burada kalacaktı.",
       "requiredSlots": [
         "child.name"
@@ -509,6 +511,7 @@
     },
     {
       "id": "a3_sp_cms_03",
+      "occupationExclude": ["baker", "postman", "teacher"],
       "text": "{{child.name}} üç kere zıpladı. Bir, iki, üç! Sonra durdu. \"Isındım,\" dedi, \"şimdi başlıyorum.\"",
       "requiredSlots": [
         "child.name"
@@ -521,6 +524,7 @@
     },
     {
       "id": "a3_sp_cmp_01",
+      "occupationExclude": ["baker", "postman", "teacher"],
       "text": "\"Dizler hazır, kollar hazır,\" dedi {{child.name}}.",
       "requiredSlots": [
         "child.name"
@@ -533,6 +537,7 @@
     },
     {
       "id": "a3_sp_cmp_02",
+      "occupationExclude": ["baker", "postman", "teacher"],
       "text": "{{child.name}} ellerini birbirine vurdu. \"Haydi oyuna!\" dedi.",
       "requiredSlots": [
         "child.name"
@@ -545,6 +550,7 @@
     },
     {
       "id": "a3_sp_cmp_03",
+      "occupationExclude": ["baker", "postman", "teacher"],
       "text": "{{child.name}} yere bir çizgi çizdi. \"Buradan başlıyoruz.\"",
       "requiredSlots": [
         "child.name"
@@ -557,6 +563,7 @@
     },
     {
       "id": "a3_wi_cms_01",
+      "occupationExclude": ["baker", "postman", "teacher", "coach"],
       "text": "{{child.name}} yumuşak bir yer buldu, oturdu. \"Kuşlar gibi beklerim,\" dedi. Kuşlar da oradaydı.",
       "requiredSlots": [
         "child.name"
@@ -576,6 +583,7 @@
     },
     {
       "id": "a3_wi_cms_02",
+      "occupationExclude": ["baker", "postman", "teacher", "coach"],
       "text": "{{child.name}} cebindeki taşları yere dizdi. \"Bunlar burada dursun,\" dedi. \"Ben de buradayım.\"",
       "requiredSlots": [
         "child.name"
@@ -595,6 +603,7 @@
     },
     {
       "id": "a3_wi_cms_03",
+      "occupationExclude": ["baker", "postman", "teacher", "coach"],
       "text": "Bir kuş uçup gitti. {{child.name}} gitmedi. \"Ben kalıyorum,\" dedi ve kollarını sıvadı.",
       "requiredSlots": [
         "child.name"
@@ -614,6 +623,7 @@
     },
     {
       "id": "a3_wi_cmp_01",
+      "occupationExclude": ["baker", "postman", "teacher", "coach"],
       "text": "{{child.name}} çizmelerini yere vurdu. \"Haydi,\" dedi.",
       "requiredSlots": [
         "child.name"
@@ -633,6 +643,7 @@
     },
     {
       "id": "a3_wi_cmp_02",
+      "occupationExclude": ["baker", "postman", "teacher", "coach"],
       "text": "\"Karınca gibi gideriz,\" dedi {{child.name}}. \"Adım adım.\"",
       "requiredSlots": [
         "child.name"
@@ -652,6 +663,7 @@
     },
     {
       "id": "a3_wi_cmp_03",
+      "occupationExclude": ["baker", "postman", "teacher", "coach"],
       "text": "{{child.name}} yerden bir dal aldı. \"Yola çıkalım!\"",
       "requiredSlots": [
         "child.name"

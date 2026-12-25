@@ -748,6 +748,7 @@
     },
     {
       "id": "a3_sp_wcs_01",
+      "occupationExclude": ["baker", "postman", "teacher"],
       "text": "{{child.name}} eve zıplayarak gitti. Kapıda durdu. Bacakları yorulmuştu ama yüzü gülüyordu.",
       "requiredSlots": [
         "child.name"
@@ -760,6 +761,7 @@
     },
     {
       "id": "a3_sp_wcs_02",
+      "occupationExclude": ["baker", "postman", "teacher"],
       "text": "{{child.name}} su içti, kocaman bir bardak. Sonra ayakkabılarını yan yana koydu. Yarın yine koşacaklardı.",
       "requiredSlots": [
         "child.name"
@@ -772,6 +774,7 @@
     },
     {
       "id": "a3_sp_wcs_03",
+      "occupationExclude": ["baker", "postman", "teacher"],
       "text": "Banyoda dizindeki toprağı yıkadı {{child.name}}. Su kahverengi oldu, sonra duruldu. \"Güzel oynadık,\" dedi.",
       "requiredSlots": [
         "child.name"
@@ -784,6 +787,7 @@
     },
     {
       "id": "a3_wi_wcs_01",
+      "occupationExclude": ["baker", "postman", "teacher", "coach"],
       "text": "{{child.name}} eve çamurlu çizmelerle geldi. Çizmeler kapıda kaldı. {{child.name}} içeride hâlâ kuş gibi ötüyordu.",
       "requiredSlots": [
         "child.name"
@@ -803,6 +807,7 @@
     },
     {
       "id": "a3_wi_wcs_02",
+      "occupationExclude": ["baker", "postman", "teacher", "coach"],
       "text": "{{child.name}} cebinden bir taş çıkardı. Taş biraz toprak kokuyordu. Onu pencerenin önüne koydu.",
       "requiredSlots": [
         "child.name"
@@ -822,6 +827,7 @@
     },
     {
       "id": "a3_wi_wcs_03",
+      "occupationExclude": ["baker", "postman", "teacher", "coach"],
       "text": "Akşam bir kuş öttü. \"Duydun mu?\" dedi {{child.name}}. \"O benim arkadaşım.\"",
       "requiredSlots": [
         "child.name"

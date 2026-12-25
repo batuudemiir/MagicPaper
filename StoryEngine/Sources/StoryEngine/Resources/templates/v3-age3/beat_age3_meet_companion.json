@@ -1680,6 +1680,7 @@
     },
     {
       "id": "a3_sp_mcp_01",
+      "occupationExclude": ["baker", "postman", "teacher"],
       "visual": [
         {
           "subject": "companion",
@@ -1707,6 +1708,7 @@
     },
     {
       "id": "a3_sp_mcp_02",
+      "occupationExclude": ["baker", "postman", "teacher"],
       "visual": [
         {
           "subject": "companion",
@@ -1733,6 +1735,7 @@
     },
     {
       "id": "a3_sp_mcp_03",
+      "occupationExclude": ["baker", "postman", "teacher"],
       "visual": [
         {
           "subject": "companion",
@@ -1759,6 +1762,7 @@
     },
     {
       "id": "a3_sp_mcs_01",
+      "occupationExclude": ["baker", "postman", "teacher"],
       "visual": [
         {
           "subject": "companion",
@@ -1787,6 +1791,7 @@
     },
     {
       "id": "a3_sp_mcs_02",
+      "occupationExclude": ["baker", "postman", "teacher"],
       "visual": [
         {
           "subject": "companion",
@@ -1814,6 +1819,7 @@
     },
     {
       "id": "a3_sp_mcs_03",
+      "occupationExclude": ["baker", "postman", "teacher"],
       "visual": [
         {
           "subject": "companion",
@@ -1841,6 +1847,7 @@
     },
     {
       "id": "a3_wi_mcp_01",
+      "occupationExclude": ["baker", "postman", "teacher", "coach"],
       "visual": [
         {
           "subject": "companion",
@@ -1874,6 +1881,7 @@
     },
     {
       "id": "a3_wi_mcp_02",
+      "occupationExclude": ["baker", "postman", "teacher", "coach"],
       "visual": [
         {
           "subject": "companion",
@@ -1907,6 +1915,7 @@
     },
     {
       "id": "a3_wi_mcp_03",
+      "occupationExclude": ["baker", "postman", "teacher", "coach"],
       "visual": [
         {
           "subject": "companion",
@@ -1940,6 +1949,7 @@
     },
     {
       "id": "a3_wi_mcs_01",
+      "occupationExclude": ["baker", "postman", "teacher", "coach"],
       "visual": [
         {
           "subject": "companion",
@@ -1975,6 +1985,7 @@
     },
     {
       "id": "a3_wi_mcs_02",
+      "occupationExclude": ["baker", "postman", "teacher", "coach"],
       "visual": [
         {
           "subject": "companion",
@@ -2010,6 +2021,7 @@
     },
     {
       "id": "a3_wi_mcs_03",
+      "occupationExclude": ["baker", "postman", "teacher", "coach"],
       "visual": [
         {
           "subject": "companion",

@@ -136,4 +136,25 @@ final class WorldLineTests: XCTestCase {
             }
         }
     }
+
+    /// Meslekler masalı işi anlatır. Köyde geçse de orman satırı hiçbir ustaya,
+    /// oyun satırı antrenörden başkasına gitmez (25 Aralık 2026: öğretmenle
+    /// sabır masalında çocuk çamurda karınca izliyordu).
+    func testAStoryAboutAJobKeepsForestAndGameLinesOut() throws {
+        let catalog = try catalog()
+        let jobs = Set(catalog.companions.compactMap(\.occupation))
+        XCTAssertTrue(jobs.contains("coach"))
+        let lines = catalog.templates.flatMap(\.variants)
+        let forest = lines.filter { $0.settingTags.contains("nature") }
+        let game = lines.filter { $0.settingTags.contains("sports") }
+        XCTAssertFalse(forest.isEmpty)
+        XCTAssertFalse(game.isEmpty)
+        for job in jobs {
+            XCTAssertEqual(forest.filter { $0.suits(occupation: job) }.map(\.id), [], job.rawValue)
+            guard job != "coach" else { continue }
+            XCTAssertEqual(game.filter { $0.suits(occupation: job) }.map(\.id), [], job.rawValue)
+        }
+        XCTAssertTrue(game.allSatisfy { $0.suits(occupation: "coach") && $0.suits(occupation: nil) })
+        XCTAssertTrue(forest.allSatisfy { $0.suits(occupation: nil) })
+    }
 }

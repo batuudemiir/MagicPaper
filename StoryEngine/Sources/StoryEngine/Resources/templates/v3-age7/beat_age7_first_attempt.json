@@ -431,6 +431,7 @@
     },
     {
       "id": "a7_sp_fas_01",
+      "occupationExclude": ["baker", "postman", "teacher"],
       "text": "{{child.name}} hareketi önce yavaş yaptı, oldu. Biraz çabuklaştırdı, yine oldu. Üçüncüde bacakları birbirine karıştı ve kendini otururken buldu. \"Yavaşı biliyorum,\" dedi, \"çabuğu daha bilmiyorum.\"",
       "requiredSlots": [
         "child.name"
@@ -443,6 +444,7 @@
     },
     {
       "id": "a7_sp_fas_02",
+      "occupationExclude": ["baker", "postman", "teacher"],
       "visual": [
         {
           "subject": "companion",
@@ -464,6 +466,7 @@
     },
     {
       "id": "a7_sp_fas_03",
+      "occupationExclude": ["baker", "postman", "teacher"],
       "text": "{{child.name}} koşarak başladı, iyi de gidiyordu. Sonra ne kadar iyi gittiğini düşündü ve o anda ritmi kaçtı. Durdu, ellerini dizlerine dayadı, kendine güldü.",
       "requiredSlots": [
         "child.name"
@@ -476,6 +479,7 @@
     },
     {
       "id": "a7_sp_fap_01",
+      "occupationExclude": ["baker", "postman", "teacher"],
       "text": "{{child.name}} denedi, dengesi kaçtı. Kollarını açıp düşmekten kurtuldu ama hareket yarım kaldı.",
       "requiredSlots": [
         "child.name"
@@ -488,6 +492,7 @@
     },
     {
       "id": "a7_sp_fap_02",
+      "occupationExclude": ["baker", "postman", "teacher"],
       "text": "{{child.name}} çok erken davrandı. İkincide bekledi, bu sefer de geç kaldı.",
       "requiredSlots": [
         "child.name"
@@ -500,6 +505,7 @@
     },
     {
       "id": "a7_sp_fap_03",
+      "occupationExclude": ["baker", "postman", "teacher"],
       "text": "İlk seferde {{child.name}} nefesini tuttu. Hareket daha bitmeden nefesi bitti.",
       "requiredSlots": [
         "child.name"
@@ -512,6 +518,7 @@
     },
     {
       "id": "a7_wi_fas_01",
+      "occupationExclude": ["baker", "postman", "teacher", "coach"],
       "text": "{{child.name}} sessiz olmaya karar verdi ve parmak ucunda ilerledi. İlk adımda bir dal çıtırdadı. İkincide bir taş yuvarlandı. Üçüncüde kendi hapşırdı. Bütün kuşlar havalandı.",
       "requiredSlots": [
         "child.name"
@@ -531,6 +538,7 @@
     },
     {
       "id": "a7_wi_fas_02",
+      "occupationExclude": ["baker", "postman", "teacher", "coach"],
       "visual": [
         {
           "subject": "companion",
@@ -559,6 +567,7 @@
     },
     {
       "id": "a7_wi_fas_03",
+      "occupationExclude": ["baker", "postman", "teacher", "coach"],
       "text": "İlk denemede {{child.name}} toprağı kazdı. Bir karış indi, ıslak toprak çıktı, sonra bir taş. Taş kocamandı. {{child.name}} çukuru özenle kapattı ve başka bir yer seçti.",
       "requiredSlots": [
         "child.name"
@@ -578,6 +587,7 @@
     },
     {
       "id": "a7_wi_fap_01",
+      "occupationExclude": ["baker", "postman", "teacher", "coach"],
       "text": "{{child.name}} uzun bir dalla uzandı. Dalın ucu eğildi, tam istediği yerin yanına düştü.",
       "requiredSlots": [
         "child.name"
@@ -597,6 +607,7 @@
     },
     {
       "id": "a7_wi_fap_02",
+      "occupationExclude": ["baker", "postman", "teacher", "coach"],
       "text": "{{child.name}} otları yatırıp geçmeyi denedi. Üç adım sonra çorabı diken dolmuştu.",
       "requiredSlots": [
         "child.name"
@@ -616,6 +627,7 @@
     },
     {
       "id": "a7_wi_fap_03",
+      "occupationExclude": ["baker", "postman", "teacher", "coach"],
       "text": "{{child.name}} rüzgârın durmasını kolladı ve denedi. Rüzgâr tam o anda geri geldi.",
       "requiredSlots": [
         "child.name"
@@ -941,6 +953,195 @@
       ],
       "lengthClass": "paired",
       "move": "a7_re_fap_02"
+    },
+    {
+      "id": "a7_jw_fas_01",
+      "text": "{{child.name}} gördüğünü aynen yaptı. En azından öyle sandı. Bitince iki işi yan yana koydular. Biri dümdüzdü, öbürü kedinin kuyruğu gibi kıvrılmıştı. Kıvrık olan onunkiydi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "occupationRequire": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_jw_fas_01"
+    },
+    {
+      "id": "a7_jw_fas_02",
+      "text": "İlk denemede {{child.name}} çok bastırdı. İkincide hiç bastırmadı. Birinde ezildi, öbüründe kaydı. \"Demek ikisinin arası,\" dedi {{child.name}} ve avucunu pantolonuna sildi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "occupationRequire": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_jw_fas_02"
+    },
+    {
+      "id": "a7_jw_fas_03",
+      "text": "{{child.name}} işi üçe böldü. Birinci parça güzel oldu, ikincisi de. Üçüncüye gelince birinci dağıldı. {{child.name}} dağılan parçaya baktı. \"Seni sona bırakmalıymışım,\" dedi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "occupationRequire": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_jw_fas_03"
+    },
+    {
+      "id": "a7_jw_fas_04",
+      "text": "{{child.name}} başladı ama yarıda durdu. Sonra ne geliyordu? Hatırladığını yaptı, hatırlamadığını uydurdu. Uydurduğu yer olmadı. Neresi olduğunu bulmak da kolay oldu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "occupationRequire": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_jw_fas_04"
+    },
+    {
+      "id": "a7_jw_fas_05",
+      "text": "{{child.name}} işi bitirip bir adım geri çekildi. Uzaktan iyi duruyordu. Yaklaşınca alttaki boşluğu gördü. Parmağını soktu, parmağı öbür yandan çıktı. Olmamıştı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "occupationRequire": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_jw_fas_05"
+    },
+    {
+      "id": "a7_jw_fas_06",
+      "text": "{{child.name}} dilini dudağının kenarına sıkıştırıp çalıştı. Tam bitiyordu ki kolu kendi yaptığına çarptı. Hepsi yana yattı. {{child.name}} kolunu tuttu. \"Sen uslu dur,\" dedi ona.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "occupationRequire": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_jw_fas_06"
+    },
+    {
+      "id": "a7_jw_fap_01",
+      "text": "{{child.name}} denedi. Başı güzel oldu, sonu eğri. Eğri yerden söküp başa döndü.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "occupationRequire": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
+      "lengthClass": "paired",
+      "move": "a7_jw_fap_01"
+    },
+    {
+      "id": "a7_jw_fap_02",
+      "text": "İlk deneme elinde kaldı. {{child.name}} parçaları yan yana dizdi ve eksik olanı aradı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "occupationRequire": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
+      "lengthClass": "paired",
+      "move": "a7_jw_fap_02"
+    },
+    {
+      "id": "a7_jw_fap_03",
+      "text": "{{child.name}} acele etmedi ama yine de şaşırdı. İkinci adımı iki kez yapmıştı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "occupationRequire": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
+      "lengthClass": "paired",
+      "move": "a7_jw_fap_03"
+    },
+    {
+      "id": "a7_jw_fap_04",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} aynısını yaptı. {{companion.name}}'in elinde duran şey, onun elinde devrildi.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "occupationRequire": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
+      "lengthClass": "paired",
+      "move": "a7_jw_fap_04"
+    },
+    {
+      "id": "a7_jw_fap_05",
+      "text": "Denedi, durdu, yine denedi {{child.name}}. Aynı yerde aynı biçimde takıldı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "occupationRequire": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
+      "lengthClass": "paired",
+      "move": "a7_jw_fap_05"
+    },
+    {
+      "id": "a7_jw_fap_06",
+      "text": "{{child.name}} bir ucunu tutunca öbür ucu kalktı. İki eli bu işe yetmiyordu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "occupationRequire": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
+      "lengthClass": "paired",
+      "move": "a7_jw_fap_06"
     }
   ]
 }

@@ -170,6 +170,7 @@
     },
     {
       "id": "a7_sp_obp_01",
+      "occupationExclude": ["baker", "postman", "teacher"],
       "text": "Ama güç yetmiyordu. Asıl mesele doğru anı bulmaktı ve o an hep kaçıyordu.",
       "requiredSlots": [],
       "settingTags": [
@@ -180,6 +181,7 @@
     },
     {
       "id": "a7_sp_obp_02",
+      "occupationExclude": ["baker", "postman", "teacher"],
       "text": "Ama rüzgâr bir esiyor, bir duruyordu. Ona göre ayarlanan her şey bozuluyordu.",
       "requiredSlots": [],
       "settingTags": [
@@ -190,6 +192,7 @@
     },
     {
       "id": "a7_sp_obp_03",
+      "occupationExclude": ["baker", "postman", "teacher"],
       "text": "Ama seyrederken kolay görünen hareket, {{child.name}} yapmaya kalkınca birden dokuz parçaya bölündü.",
       "requiredSlots": [
         "child.name"
@@ -202,6 +205,7 @@
     },
     {
       "id": "a7_wi_obp_01",
+      "occupationExclude": ["baker", "postman", "teacher", "coach"],
       "text": "Ama iz sert toprakta bitiyordu. Oradan sonrası için tahmin etmek gerekiyordu.",
       "requiredSlots": [],
       "settingTags": [
@@ -219,6 +223,7 @@
     },
     {
       "id": "a7_wi_obp_02",
+      "occupationExclude": ["baker", "postman", "teacher", "coach"],
       "text": "Ama burada her şey saklanmayı biliyordu. Dal sandıkları şey yürüyüp gitti.",
       "requiredSlots": [],
       "settingTags": [
@@ -236,6 +241,7 @@
     },
     {
       "id": "a7_wi_obp_03",
+      "occupationExclude": ["baker", "postman", "teacher", "coach"],
       "text": "Ama rüzgâr sesi bir oraya, bir buraya taşıyordu. Kulaklarına güvenemiyorlardı.",
       "requiredSlots": [],
       "settingTags": [
@@ -368,6 +374,112 @@
       ],
       "lengthClass": "paired",
       "move": "a7_re_obp_02"
+    },
+    {
+      "id": "a7_jw_obp_01",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "Ama {{companion.name}} bu işi yıllardır yapıyordu. {{child.name}} ise daha ilk gündeydi, elleri bilmiyordu.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "occupationRequire": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
+      "lengthClass": "paired",
+      "move": "a7_jw_obp_01"
+    },
+    {
+      "id": "a7_jw_obp_02",
+      "text": "Ama işin bir sırası vardı. {{child.name}} üçüncü adımı birinci sanmıştı, hepsi karıştı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "occupationRequire": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
+      "lengthClass": "paired",
+      "move": "a7_jw_obp_02"
+    },
+    {
+      "id": "a7_jw_obp_03",
+      "text": "Ama kolay görünen yer en zor yermiş. {{child.name}} iki kez baktı, yine anlamadı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "occupationRequire": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
+      "lengthClass": "paired",
+      "move": "a7_jw_obp_03"
+    },
+    {
+      "id": "a7_jw_obp_04",
+      "text": "Ama iş büyüdükçe büyüdü. Bir parça bitiyor, altından iki parça daha çıkıyordu.",
+      "requiredSlots": [],
+      "occupationRequire": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
+      "lengthClass": "paired",
+      "move": "a7_jw_obp_04"
+    },
+    {
+      "id": "a7_jw_obp_05",
+      "text": "Ama elindeki parça yerine uymuyordu. {{child.name}} çevirdi, ters tuttu, yine uymadı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "occupationRequire": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
+      "lengthClass": "paired",
+      "move": "a7_jw_obp_05"
+    },
+    {
+      "id": "a7_jw_obp_06",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "Ama {{companion.name}} başka bir işe çağrıldı. {{child.name}} bir süre kendi gözüne güvenecekti.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "occupationRequire": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
+      "lengthClass": "paired",
+      "move": "a7_jw_obp_06"
     }
   ]
 }

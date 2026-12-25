@@ -1157,6 +1157,7 @@
     },
     {
       "id": "a3_sp_scs_01",
+      "occupationExclude": ["baker", "postman", "teacher"],
       "text": "{{child.name}} koştu ve oldu! Bir tur daha koştu. Bir tur daha! Duramıyordu, çok güzeldi.",
       "requiredSlots": [
         "child.name"
@@ -1169,6 +1170,7 @@
     },
     {
       "id": "a3_sp_scs_02",
+      "occupationExclude": ["baker", "postman", "teacher"],
       "text": "\"Bak, yapıyorum!\" dedi {{child.name}}. Zıpladı, döndü, yine zıpladı. Ayakları sanki kanatlıydı.",
       "requiredSlots": [
         "child.name"
@@ -1181,6 +1183,7 @@
     },
     {
       "id": "a3_sp_scs_03",
+      "occupationExclude": ["baker", "postman", "teacher"],
       "text": "Oldu! {{child.name}} iki elini havaya kaldırdı. Yanakları pembeydi, saçı karmakarışıktı. Kocaman gülüyordu.",
       "requiredSlots": [
         "child.name"
@@ -1193,6 +1196,7 @@
     },
     {
       "id": "a3_wi_scs_01",
+      "occupationExclude": ["baker", "postman", "teacher", "coach"],
       "text": "Oldu! {{child.name}} sevinçle bağırdı. Bir kuş havalandı, döndü ve yine aynı yere kondu.",
       "requiredSlots": [
         "child.name"
@@ -1212,6 +1216,7 @@
     },
     {
       "id": "a3_wi_scs_02",
+      "occupationExclude": ["baker", "postman", "teacher", "coach"],
       "text": "{{child.name}} başardı. Elleri çamurdu, burnu çamurdu. Yüzü ise güneş gibi gülüyordu.",
       "requiredSlots": [
         "child.name"
@@ -1231,6 +1236,7 @@
     },
     {
       "id": "a3_wi_scs_03",
+      "occupationExclude": ["baker", "postman", "teacher", "coach"],
       "text": "Ve oldu. {{child.name}} karıncaya eğildi. \"Ben yaptım,\" diye fısıldadı. Karınca bir an durdu.",
       "requiredSlots": [
         "child.name"

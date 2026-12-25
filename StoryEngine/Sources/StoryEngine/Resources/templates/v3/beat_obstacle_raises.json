@@ -321,6 +321,7 @@
     },
     {
       "id": "a5_sp_obp_01",
+      "occupationExclude": ["baker", "postman", "teacher"],
       "text": "Ama bacakları başka şey söylüyordu, kolları başka. İkisi bir türlü anlaşamıyordu.",
       "requiredSlots": [],
       "settingTags": [
@@ -331,6 +332,7 @@
     },
     {
       "id": "a5_sp_obp_02",
+      "occupationExclude": ["baker", "postman", "teacher"],
       "text": "Ama bu oyunun bir sırrı vardı. {{child.name}} onu daha bilmiyordu.",
       "requiredSlots": [
         "child.name"
@@ -343,6 +345,7 @@
     },
     {
       "id": "a5_sp_obp_03",
+      "occupationExclude": ["baker", "postman", "teacher"],
       "text": "Ama tam o sırada rüzgâr yön değiştirdi ve her şey karıştı.",
       "requiredSlots": [],
       "settingTags": [
@@ -353,6 +356,7 @@
     },
     {
       "id": "a5_wi_obp_01",
+      "occupationExclude": ["baker", "postman", "teacher", "coach"],
       "text": "Ama otlar boyuna geliyordu. {{child.name}} parmak ucunda bile öbür yanı göremiyordu.",
       "requiredSlots": [
         "child.name"
@@ -372,6 +376,7 @@
     },
     {
       "id": "a5_wi_obp_02",
+      "occupationExclude": ["baker", "postman", "teacher", "coach"],
       "text": "Ama rüzgâr her şeyi yerinden oynatıyordu. Bir baktığını ikinci kez bulamadı.",
       "requiredSlots": [],
       "settingTags": [
@@ -389,6 +394,7 @@
     },
     {
       "id": "a5_wi_obp_03",
+      "occupationExclude": ["baker", "postman", "teacher", "coach"],
       "text": "Ama burada yüz tane ses vardı. {{child.name}} hangisini dinleyeceğini şaşırdı.",
       "requiredSlots": [
         "child.name"

@@ -199,6 +199,7 @@
     },
     {
       "id": "a7_sp_cmp_01",
+      "occupationExclude": ["baker", "postman", "teacher"],
       "text": "{{child.name}} yere bir çizgi çekti ve arkasına geçti. \"Olana kadar bu çizgideyim,\" dedi.",
       "requiredSlots": [
         "child.name"
@@ -211,6 +212,7 @@
     },
     {
       "id": "a7_sp_cmp_02",
+      "occupationExclude": ["baker", "postman", "teacher"],
       "text": "\"Bugün olmazsa yarın da gelirim,\" dedi {{child.name}}, \"ama önce bugünü deneyeyim.\"",
       "requiredSlots": [
         "child.name"
@@ -223,6 +225,7 @@
     },
     {
       "id": "a7_sp_cmp_03",
+      "occupationExclude": ["baker", "postman", "teacher"],
       "text": "{{child.name}} bağcıklarını çözdü ve baştan bağladı. Bu, işi ciddiye aldığı anlamına geliyordu.",
       "requiredSlots": [
         "child.name"
@@ -235,6 +238,7 @@
     },
     {
       "id": "a7_wi_cmp_01",
+      "occupationExclude": ["baker", "postman", "teacher", "coach"],
       "text": "{{child.name}} çantasından ipini çıkarıp beline bağladı. \"Uzun sürebilir,\" dedi, \"ama vaktimiz var.\"",
       "requiredSlots": [
         "child.name"
@@ -254,6 +258,7 @@
     },
     {
       "id": "a7_wi_cmp_02",
+      "occupationExclude": ["baker", "postman", "teacher", "coach"],
       "text": "\"Dal kırmak yok, taş taşımak serbest,\" dedi {{child.name}}. Kurallar belliyse başlayabilirlerdi.",
       "requiredSlots": [
         "child.name"
@@ -273,6 +278,7 @@
     },
     {
       "id": "a7_wi_cmp_03",
+      "occupationExclude": ["baker", "postman", "teacher", "coach"],
       "text": "{{child.name}} yere bir ok çizdi ve üstünden atladı. Artık ok nereyi gösteriyorsa oraya gideceklerdi.",
       "requiredSlots": [
         "child.name"
@@ -421,6 +427,105 @@
       ],
       "lengthClass": "paired",
       "move": "a7_re_cmp_02"
+    },
+    {
+      "id": "a7_jw_cmp_01",
+      "text": "{{child.name}} kollarını iki kez kıvırdı. \"Bugün çırak benim,\" dedi. \"Nereden başlıyoruz?\"",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "occupationRequire": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
+      "lengthClass": "paired",
+      "move": "a7_jw_cmp_01"
+    },
+    {
+      "id": "a7_jw_cmp_02",
+      "text": "{{child.name}} defterinin boş sayfasına bir başlık attı: Bugünün İşi. Altını iki kez çizdi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "occupationRequire": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
+      "lengthClass": "paired",
+      "move": "a7_jw_cmp_02"
+    },
+    {
+      "id": "a7_jw_cmp_03",
+      "text": "\"Bitene kadar buradayım,\" dedi {{child.name}}. Çantasını kenara koydu ve düğmesini ilikledi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "occupationRequire": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
+      "lengthClass": "paired",
+      "move": "a7_jw_cmp_03"
+    },
+    {
+      "id": "a7_jw_cmp_04",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} önce ellerini yıkadı. {{companion.name}} böyle başlıyordu, bunu sabahtan görmüştü.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "occupationRequire": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
+      "lengthClass": "paired",
+      "move": "a7_jw_cmp_04"
+    },
+    {
+      "id": "a7_jw_cmp_05",
+      "text": "{{child.name}} yapılacakları parmaklarıyla saydı. Dört parmak etti. Birincisini tuttu ve başladı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "occupationRequire": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
+      "lengthClass": "paired",
+      "move": "a7_jw_cmp_05"
+    },
+    {
+      "id": "a7_jw_cmp_06",
+      "text": "\"Ben tutarım, sen anlatırsın,\" dedi {{child.name}}. Sonra değişeceklerdi. Anlaşma buydu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "occupationRequire": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
+      "lengthClass": "paired",
+      "move": "a7_jw_cmp_06"
     }
   ]
 }

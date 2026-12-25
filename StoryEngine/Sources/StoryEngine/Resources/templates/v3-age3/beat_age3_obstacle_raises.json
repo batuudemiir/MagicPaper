@@ -177,6 +177,7 @@
     },
     {
       "id": "a3_sp_obp_01",
+      "occupationExclude": ["baker", "postman", "teacher"],
       "text": "Ama bir türlü başlayamadılar. Bir şey eksikti.",
       "requiredSlots": [],
       "settingTags": [
@@ -187,6 +188,7 @@
     },
     {
       "id": "a3_sp_obp_02",
+      "occupationExclude": ["baker", "postman", "teacher"],
       "text": "Ama bu, zıplamaya benzemiyordu. Daha zordu.",
       "requiredSlots": [],
       "settingTags": [
@@ -197,6 +199,7 @@
     },
     {
       "id": "a3_sp_obp_03",
+      "occupationExclude": ["baker", "postman", "teacher"],
       "text": "Ama hava kıpırdamıyordu. Oyun öylece bekliyordu.",
       "requiredSlots": [],
       "settingTags": [
@@ -207,6 +210,7 @@
     },
     {
       "id": "a3_wi_obp_01",
+      "occupationExclude": ["baker", "postman", "teacher", "coach"],
       "text": "Ama her yer ot doluydu. Nereye bakacaklardı?",
       "requiredSlots": [],
       "settingTags": [
@@ -224,6 +228,7 @@
     },
     {
       "id": "a3_wi_obp_02",
+      "occupationExclude": ["baker", "postman", "teacher", "coach"],
       "text": "Ama toprak çamurluydu. Ayakları şlap şlap battı.",
       "requiredSlots": [],
       "settingTags": [
@@ -241,6 +246,7 @@
     },
     {
       "id": "a3_wi_obp_03",
+      "occupationExclude": ["baker", "postman", "teacher", "coach"],
       "text": "Ama rüzgâr çıktı. Her şey sallanmaya başladı.",
       "requiredSlots": [],
       "settingTags": [

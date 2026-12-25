@@ -1104,6 +1104,7 @@
     },
     {
       "id": "a7_sp_mcp_01",
+      "occupationExclude": ["baker", "postman", "teacher"],
       "visual": [
         {
           "subject": "companion",
@@ -1132,6 +1133,7 @@
     },
     {
       "id": "a7_sp_mcp_02",
+      "occupationExclude": ["baker", "postman", "teacher"],
       "visual": [
         {
           "subject": "companion",
@@ -1160,6 +1162,7 @@
     },
     {
       "id": "a7_sp_mcp_03",
+      "occupationExclude": ["baker", "postman", "teacher"],
       "visual": [
         {
           "subject": "companion",
@@ -1188,6 +1191,7 @@
     },
     {
       "id": "a7_sp_mcs_01",
+      "occupationExclude": ["baker", "postman", "teacher"],
       "visual": [
         {
           "subject": "companion",
@@ -1216,6 +1220,7 @@
     },
     {
       "id": "a7_sp_mcs_02",
+      "occupationExclude": ["baker", "postman", "teacher"],
       "visual": [
         {
           "subject": "companion",
@@ -1244,6 +1249,7 @@
     },
     {
       "id": "a7_sp_mcs_03",
+      "occupationExclude": ["baker", "postman", "teacher"],
       "visual": [
         {
           "subject": "companion",
@@ -1272,6 +1278,7 @@
     },
     {
       "id": "a7_wi_mcp_01",
+      "occupationExclude": ["baker", "postman", "teacher", "coach"],
       "visual": [
         {
           "subject": "companion",
@@ -1307,6 +1314,7 @@
     },
     {
       "id": "a7_wi_mcp_02",
+      "occupationExclude": ["baker", "postman", "teacher", "coach"],
       "visual": [
         {
           "subject": "companion",
@@ -1317,7 +1325,7 @@
         }
       ],
       "visualReview": "auto",
-      "text": "{{companion.name}} adında bir {{companion.type}} rüzgâra burnunu kaldırmış kokluyordu. {{child.name}} aynısını yaptı. \"Yağmur,\" dedi biri. \"Hayır, toprak,\" dedi öteki.",
+      "text": "{{companion.name}} adında bir {{companion.type}} rüzgâra burnunu kaldırmış kokluyordu. {{child.name}} aynısını yaptı. \"Islak taş,\" dedi biri. \"Hayır, toprak,\" dedi öteki.",
       "requiredSlots": [
         "child.name",
         "companion.name",
@@ -1342,6 +1350,7 @@
     },
     {
       "id": "a7_wi_mcp_03",
+      "occupationExclude": ["baker", "postman", "teacher", "coach"],
       "visual": [
         {
           "subject": "companion",
@@ -1377,6 +1386,7 @@
     },
     {
       "id": "a7_wi_mcs_01",
+      "occupationExclude": ["baker", "postman", "teacher", "coach"],
       "visual": [
         {
           "subject": "companion",
@@ -1412,6 +1422,7 @@
     },
     {
       "id": "a7_wi_mcs_02",
+      "occupationExclude": ["baker", "postman", "teacher", "coach"],
       "visual": [
         {
           "subject": "companion",
@@ -1447,6 +1458,7 @@
     },
     {
       "id": "a7_wi_mcs_03",
+      "occupationExclude": ["baker", "postman", "teacher", "coach"],
       "visual": [
         {
           "subject": "companion",
@@ -2095,6 +2107,162 @@
       ],
       "lengthClass": "solo",
       "move": "a7_re_mcs_02"
+    },
+    {
+      "id": "a7_jw_mcs_01",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": [
+            "greeting"
+          ]
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{companion.name}} iki işi birden yapıyordu ve üçüncüye eli kalmamıştı. {{child.name}} yerdeki kutuyu kaldırıp uzattı. {{companion.name}} başıyla teşekkür etti. \"Şimdi anlat bakalım,\" dedi.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "occupationRequire": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_jw_mcs_01"
+    },
+    {
+      "id": "a7_jw_mcs_02",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": [
+            "greeting"
+          ]
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} biraz ötede durup bekledi. {{companion.name}} işinin en ince yerindeydi, konuşulmazdı. Bitince doğruldu, belini tuttu. \"Beklediğin için sağ ol,\" dedi. \"Sorun neydi?\"",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "occupationRequire": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_jw_mcs_02"
+    },
+    {
+      "id": "a7_jw_mcs_03",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": [
+            "greeting"
+          ]
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{companion.name}} çalışırken hep aynı ezgiyi mırıldanırdı. {{child.name}} ezginin sonunu bilirdi, yaklaşınca o bitirdi. {{companion.name}} dönüp baktı. \"Demek dinliyormuşsun,\" dedi ve yer açtı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "occupationRequire": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_jw_mcs_03"
+    },
+    {
+      "id": "a7_jw_mcs_04",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": [
+            "greeting"
+          ]
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} bulduğunu anlatırken elleriyle de gösterdi. {{companion.name}} sonuna kadar dinledi, sonra bir soru sordu. Tek bir soruydu ama {{child.name}} onu hiç düşünmemişti.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "occupationRequire": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_jw_mcs_04"
+    },
+    {
+      "id": "a7_jw_mcs_05",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": [
+            "greeting"
+          ]
+        }
+      ],
+      "visualReview": "auto",
+      "text": "\"Günaydın,\" dedi {{child.name}}. \"Öğlen oldu,\" dedi {{companion.name}} ve güldü. Sabahtan beri çalışıyordu, saate bakmamıştı. {{child.name}} matarasını uzattı. İkisi gölgeye oturdu.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "occupationRequire": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_jw_mcs_05"
+    },
+    {
+      "id": "a7_jw_mcs_06",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": [
+            "greeting"
+          ]
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{companion.name}} elini cebine attı, bir düğme, bir kalem, bir de ip çıkardı. \"Aradığım bunlar değil,\" dedi. {{child.name}} güldü. Onun cepleri de böyleydi.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "occupationRequire": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_jw_mcs_06"
     }
   ]
 }

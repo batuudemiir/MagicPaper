@@ -1016,6 +1016,7 @@
     },
     {
       "id": "a9_sp_wcs_01",
+      "occupationExclude": ["baker", "postman", "teacher"],
       "text": "Eve varınca {{child.name}} merdivenleri her zamankinden yavaş çıktı. Bacakları her basamakta bugünü anlatıyordu: şurada koştun, şurada düştün, şurada oldu. Son basamakta oturdu, ayakkabılarını çözdü ve ayak parmaklarını tek tek oynattı. Hepsi yerindeydi.",
       "requiredSlots": [
         "child.name"
@@ -1028,6 +1029,7 @@
     },
     {
       "id": "a9_sp_wcs_02",
+      "occupationExclude": ["baker", "postman", "teacher"],
       "text": "{{child.name}} o gece deftere hareketi çizdi, ok ok, adım adım. Çizimdeki kişi çöpten bacaklıydı ama dizleri doğru yerden bükülüyordu. En alta bir not ekledi: \"Ortada nefes al.\" Bir gün unutursa defter ona hatırlatacaktı.",
       "requiredSlots": [
         "child.name"
@@ -1040,6 +1042,7 @@
     },
     {
       "id": "a9_sp_wcs_03",
+      "occupationExclude": ["baker", "postman", "teacher"],
       "text": "Akşam yemeğinde {{child.name}} iki tabak yedi, üçüncüyü de istedi. Bugün ne yaptığını sordular. {{child.name}} çatalını bıraktı, ayağa kalktı ve masanın yanında gösterdi. Sonra yerine oturup ekmeğini böldü. Anlatmaktan kolay olmuştu.",
       "requiredSlots": [
         "child.name"
@@ -1052,6 +1055,7 @@
     },
     {
       "id": "a9_sp_wcp_01",
+      "occupationExclude": ["baker", "postman", "teacher"],
       "text": "{{child.name}} çantasını boşalttı: boş şişe, nemli havlu, küçük bir çakıl taşı. Taşı atmadı, pencerenin önüne koydu.",
       "requiredSlots": [
         "child.name"
@@ -1064,6 +1068,7 @@
     },
     {
       "id": "a9_sp_wcp_02",
+      "occupationExclude": ["baker", "postman", "teacher"],
       "text": "Yatağa uzanınca {{child.name}} hareketi aklından bir kez daha geçirdi. Sonuna varamadı, çünkü uyku ortasında yetişti.",
       "requiredSlots": [
         "child.name"
@@ -1076,6 +1081,7 @@
     },
     {
       "id": "a9_sp_wcp_03",
+      "occupationExclude": ["baker", "postman", "teacher"],
       "text": "Güneş alçalmıştı. {{child.name}} dönüş yolunda gölgesinin upuzun bacaklarına baktı ve onlarla da birkaç adım denedi.",
       "requiredSlots": [
         "child.name"
@@ -1088,6 +1094,7 @@
     },
     {
       "id": "a9_wi_wcs_01",
+      "occupationExclude": ["baker", "postman", "teacher", "coach"],
       "text": "{{child.name}} eve dönünce pencerenin önüne bir tabak su koydu. Ertesi sabah tabağın kenarında üç uçlu minik izler vardı. {{child.name}} izleri silmedi. Tabağa yeni su doldurdu ve defterine yazdı: \"Bugün biz onlara gitmedik, onlar bize geldi.\"",
       "requiredSlots": [
         "child.name"
@@ -1107,6 +1114,7 @@
     },
     {
       "id": "a9_wi_wcs_02",
+      "occupationExclude": ["baker", "postman", "teacher", "coach"],
       "text": "Dönüş yolunda {{child.name}} işaretleri tersten saydı: eğri çalı, beyaz taş, çatal dal. Hepsi yerindeydi. Sonuncusunda durup arkasına baktı. Otlar geçtikleri yerde yavaş yavaş doğruluyordu. Sabaha hiç iz kalmayacaktı, ama yolu artık {{child.name}} biliyordu.",
       "requiredSlots": [
         "child.name"
@@ -1126,6 +1134,7 @@
     },
     {
       "id": "a9_wi_wcs_03",
+      "occupationExclude": ["baker", "postman", "teacher", "coach"],
       "text": "{{child.name}} gece lambasını yaktı ve ellerine baktı. Avucunda ince bir çizik, tırnağında biraz toprak, parmağında reçine gibi yapışkan bir leke vardı. Üçü de bugünden kalmıştı. Yıkadı, ama çok da uğraşmadı. Sonra lambayı söndürdü.",
       "requiredSlots": [
         "child.name"
@@ -1145,6 +1154,7 @@
     },
     {
       "id": "a9_wi_wcp_01",
+      "occupationExclude": ["baker", "postman", "teacher", "coach"],
       "text": "{{child.name}} kuru bir ot sapını defterinin arasına bantladı. Yanına tarih yazdı, saat yazdı, bir de \"rüzgârlıydı\" diye ekledi.",
       "requiredSlots": [
         "child.name"
@@ -1164,6 +1174,7 @@
     },
     {
       "id": "a9_wi_wcp_02",
+      "occupationExclude": ["baker", "postman", "teacher", "coach"],
       "text": "Pencereden toprak kokusu geldi, yağmur başlamıştı. {{child.name}} kurdukları işaretin ıslandığını düşündü ve gülümseyerek yorganına sarıldı.",
       "requiredSlots": [
         "child.name"
@@ -1183,6 +1194,7 @@
     },
     {
       "id": "a9_wi_wcp_03",
+      "occupationExclude": ["baker", "postman", "teacher", "coach"],
       "text": "Akşam herkes uyurken {{child.name}} bir hışırtı duydu. Kalkıp bakmadı. Kimin olduğunu bilmese de sesini tanıyordu.",
       "requiredSlots": [
         "child.name"
@@ -1247,6 +1259,123 @@
       ],
       "lengthClass": "paired",
       "move": "a9_re_wcp_02"
+    },
+    {
+      "id": "a9_jw_wcp_01",
+      "text": "Eve dönerken {{child.name}} yoldaki her şeyin birinin işi olduğunu gördü: duvarın, bankın, lambanın. Lambaya selam verdi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "occupationRequire": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
+      "lengthClass": "paired",
+      "move": "a9_jw_wcp_01"
+    },
+    {
+      "id": "a9_jw_wcp_02",
+      "text": "Akşam {{child.name}} ellerini iki kez yıkadı. Leke yine de çıkmadı. Sabah onu herkese göstermeyi düşündü.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "occupationRequire": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
+      "lengthClass": "paired",
+      "move": "a9_jw_wcp_02"
+    },
+    {
+      "id": "a9_jw_wcp_03",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{companion.name}} ertesi gün için küçük bir iş ayırmış, üstüne {{child.name}}'nin adını yazmıştı. Yazı biraz eğriydi.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "occupationRequire": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
+      "lengthClass": "paired",
+      "move": "a9_jw_wcp_03"
+    },
+    {
+      "id": "a9_jw_wcp_04",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} bozuk çıkan ilk denemeyi eve götürdü ve rafına koydu. İyi olanı ise {{companion.name}}'e bırakmıştı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "occupationRequire": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
+      "lengthClass": "paired",
+      "move": "a9_jw_wcp_04"
+    },
+    {
+      "id": "a9_jw_wcp_05",
+      "text": "Sofrada \"Bugün ne yaptın?\" diye sordular. {{child.name}} anlatmaya birinci adımdan başladı ve dördüncüde tatlı geldi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "occupationRequire": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
+      "lengthClass": "paired",
+      "move": "a9_jw_wcp_05"
+    },
+    {
+      "id": "a9_jw_wcp_06",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} defterini kapatmadan önce son satıra {{companion.name}}'in adını yazdı. Yanına da bugün öğrendiği işin adını.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "occupationRequire": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
+      "lengthClass": "paired",
+      "move": "a9_jw_wcp_06"
     }
   ]
 }

@@ -977,6 +977,7 @@
     },
     {
       "id": "a7_sp_wcp_01",
+      "occupationExclude": ["baker", "postman", "teacher"],
       "text": "{{child.name}} eve dönerken adımlarını küçülttü. Yatağa kadar bacaklarında biraz güç kalsın istiyordu.",
       "requiredSlots": [
         "child.name"
@@ -989,6 +990,7 @@
     },
     {
       "id": "a7_sp_wcp_02",
+      "occupationExclude": ["baker", "postman", "teacher"],
       "text": "Kapıda {{child.name}} ayakkabısını silkeledi. Yere bir avuç toz döküldü, bütün gün oradaydı sanki.",
       "requiredSlots": [
         "child.name"
@@ -1001,6 +1003,7 @@
     },
     {
       "id": "a7_sp_wcp_03",
+      "occupationExclude": ["baker", "postman", "teacher"],
       "text": "{{child.name}} aynanın önünde hareketi bir kez de yavaşça yaptı. Aynadaki hiç yanlış yapmadı.",
       "requiredSlots": [
         "child.name"
@@ -1013,6 +1016,7 @@
     },
     {
       "id": "a7_sp_wcs_01",
+      "occupationExclude": ["baker", "postman", "teacher"],
       "text": "Akşam {{child.name}} koltukta otururken ayakları kendi kendine kıpırdadı. Hareketi baştan yapıyorlardı. {{child.name}} onlara baktı ve güldü. \"Yeter,\" dedi, \"biraz da siz dinlenin.\"",
       "requiredSlots": [
         "child.name"
@@ -1025,6 +1029,7 @@
     },
     {
       "id": "a7_sp_wcs_02",
+      "occupationExclude": ["baker", "postman", "teacher"],
       "text": "{{child.name}} duştan çıkınca dizindeki morluğu gördü. Nerede olduğunu çok iyi hatırlıyordu: ikinci denemeydi. Üstüne parmağıyla küçük bir gülen yüz çizdi.",
       "requiredSlots": [
         "child.name"
@@ -1037,6 +1042,7 @@
     },
     {
       "id": "a7_sp_wcs_03",
+      "occupationExclude": ["baker", "postman", "teacher"],
       "visual": [
         {
           "subject": "companion",
@@ -1058,6 +1064,7 @@
     },
     {
       "id": "a7_wi_wcp_01",
+      "occupationExclude": ["baker", "postman", "teacher", "coach"],
       "text": "{{child.name}} eve girmeden üstündeki dikenleri tek tek ayıkladı. On yedi taneydi, hepsinin geldiği yeri biliyordu.",
       "requiredSlots": [
         "child.name"
@@ -1077,6 +1084,7 @@
     },
     {
       "id": "a7_wi_wcp_02",
+      "occupationExclude": ["baker", "postman", "teacher", "coach"],
       "text": "Yağmur çiselemeye başladı. {{child.name}} pencereden baktı ve karıncaların çoktan yuvada olduğunu düşündü.",
       "requiredSlots": [
         "child.name"
@@ -1096,6 +1104,7 @@
     },
     {
       "id": "a7_wi_wcp_03",
+      "occupationExclude": ["baker", "postman", "teacher", "coach"],
       "text": "{{child.name}} sabah topladığı dalı duvara dayadı. Odada bir dal, dışarıda koca bir gün kalmıştı.",
       "requiredSlots": [
         "child.name"
@@ -1115,6 +1124,7 @@
     },
     {
       "id": "a7_wi_wcs_01",
+      "occupationExclude": ["baker", "postman", "teacher", "coach"],
       "text": "Akşam {{child.name}} pencereyi açtı ve ıslık çaldı. Uzaktan bir kuş cevap verdi. Aynı kuş muydu, bilmiyordu. Yine de bir kez daha çaldı, sonra pencereyi kapattı.",
       "requiredSlots": [
         "child.name"
@@ -1134,6 +1144,7 @@
     },
     {
       "id": "a7_wi_wcs_02",
+      "occupationExclude": ["baker", "postman", "teacher", "coach"],
       "text": "{{child.name}} çizmelerini ters çevirdi. Birinden bir çakıl, öbüründen kuru bir ot düştü. İkisini bir kutuya koydu ve kutunun kapağına bugünün tarihini yazdı.",
       "requiredSlots": [
         "child.name"
@@ -1153,6 +1164,7 @@
     },
     {
       "id": "a7_wi_wcs_03",
+      "occupationExclude": ["baker", "postman", "teacher", "coach"],
       "text": "{{child.name}} yatakta hâlâ hışırtıları dinliyordu. Bu kez ses yorganındandı. Bir hışırtı sağdan, bir hışırtı soldan. Üçüncüsünü duymadan uyudu.",
       "requiredSlots": [
         "child.name"
@@ -1217,6 +1229,114 @@
       ],
       "lengthClass": "solo",
       "move": "a7_re_wcs_02"
+    },
+    {
+      "id": "a7_jw_wcs_01",
+      "text": "Akşam {{child.name}} sofrada ellerini gösterdi. Birinde kalem izi, öbüründe silinmeyen bir leke vardı. İkisini de tek tek anlattı. Çorba soğudu, kimse kalkmadı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "occupationRequire": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_jw_wcs_01"
+    },
+    {
+      "id": "a7_jw_wcs_02",
+      "text": "{{child.name}} eve gelince defterini açtı. Bugünün İşi yazan sayfa dolmuştu. Arka sayfaya geçti, tepesine \"Yarın\" yazdı ve kalemi oraya bıraktı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "occupationRequire": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_jw_wcs_02"
+    },
+    {
+      "id": "a7_jw_wcs_03",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{companion.name}} giderken el salladı. {{child.name}} ona karşılık verdi, elinde hâlâ küçük bir ip parçası vardı. Onu bileğine doladı. Banyoda bile çıkarmadı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "occupationRequire": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_jw_wcs_03"
+    },
+    {
+      "id": "a7_jw_wcs_04",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "Ertesi sabah {{child.name}} aynı yoldan geçti. {{companion.name}} uzaktan başını kaldırdı ve ona \"usta\" diye seslendi. {{child.name}} bir an arkasına baktı, kime dediğini anlamak için.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "occupationRequire": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_jw_wcs_04"
+    },
+    {
+      "id": "a7_jw_wcs_05",
+      "text": "{{child.name}} yatakta işin adımlarını baştan saydı. Birinci, ikinci, üçüncü. Dördüncü yoktu. Yine de aradı ve ararken uykuya daldı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "occupationRequire": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_jw_wcs_05"
+    },
+    {
+      "id": "a7_jw_wcs_06",
+      "text": "Evde {{child.name}} aynı işi bir kez daha yaptı, bu kez tek başına. Eski bir bez, bir de kendi ipini kullandı. Biraz eğri oldu. Rafa koydu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "occupationRequire": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_jw_wcs_06"
     }
   ]
 }

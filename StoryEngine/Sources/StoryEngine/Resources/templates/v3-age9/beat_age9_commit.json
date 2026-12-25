@@ -498,6 +498,7 @@
     },
     {
       "id": "a9_sp_cms_01",
+      "occupationExclude": ["baker", "postman", "teacher"],
       "text": "{{child.name}} çantasını yere bıraktı, içinden suyunu ve havlusunu çıkardı, sırayla dizdi. Uzun kalacağını kendine böyle anlattı. Sonra boş alana baktı. Orada düşecek çok yer vardı, kalkacak da çok yer vardı. \"İyi,\" dedi ve ortaya yürüdü.",
       "requiredSlots": [
         "child.name"
@@ -510,6 +511,7 @@
     },
     {
       "id": "a9_sp_cms_02",
+      "occupationExclude": ["baker", "postman", "teacher"],
       "visual": [
         {
           "subject": "companion",
@@ -531,6 +533,7 @@
     },
     {
       "id": "a9_sp_cms_03",
+      "occupationExclude": ["baker", "postman", "teacher"],
       "visual": [
         {
           "subject": "companion",
@@ -552,6 +555,7 @@
     },
     {
       "id": "a9_sp_cmp_01",
+      "occupationExclude": ["baker", "postman", "teacher"],
       "text": "{{child.name}} ceketini çıkarıp yere serdi, saatini onun üstüne koydu. Bundan sonra saate bakmayacaktı, olana kadar buradaydı.",
       "requiredSlots": [
         "child.name"
@@ -564,6 +568,7 @@
     },
     {
       "id": "a9_sp_cmp_02",
+      "occupationExclude": ["baker", "postman", "teacher"],
       "text": "\"Önce ben düşeyim de içim rahatlasın,\" dedi {{child.name}}. Yavaşça yere oturdu, kalktı ve asıl işe başladı.",
       "requiredSlots": [
         "child.name"
@@ -576,6 +581,7 @@
     },
     {
       "id": "a9_sp_cmp_03",
+      "occupationExclude": ["baker", "postman", "teacher"],
       "text": "{{child.name}} kollarını iki yana açtı, sağını solunu ölçtü. Yer yeterdi. Derin bir soluk alıp ilk adımın yerini seçti.",
       "requiredSlots": [
         "child.name"
@@ -588,6 +594,7 @@
     },
     {
       "id": "a9_wi_cms_01",
+      "occupationExclude": ["baker", "postman", "teacher", "coach"],
       "visual": [
         {
           "subject": "companion",
@@ -616,6 +623,7 @@
     },
     {
       "id": "a9_wi_cms_02",
+      "occupationExclude": ["baker", "postman", "teacher", "coach"],
       "visual": [
         {
           "subject": "companion",
@@ -644,6 +652,7 @@
     },
     {
       "id": "a9_wi_cms_03",
+      "occupationExclude": ["baker", "postman", "teacher", "coach"],
       "text": "Kolay yol geldikleri yoldu, otlar orada çoktan yatmıştı. {{child.name}} öbür yana döndü. Oradaki otlar dimdikti, demek kimse geçmemişti. Bir an durdu, sonra ilk ayağını otların arasına yavaşça bastı. \"Kırmadan gideceğiz,\" dedi, \"ama gideceğiz.\"",
       "requiredSlots": [
         "child.name"
@@ -663,6 +672,7 @@
     },
     {
       "id": "a9_wi_cmp_01",
+      "occupationExclude": ["baker", "postman", "teacher", "coach"],
       "text": "{{child.name}} yere bir taş koydu, üstüne bir taş daha. \"Bu bizim işaretimiz,\" dedi. \"İş bitmeden bozmayacağız.\"",
       "requiredSlots": [
         "child.name"
@@ -682,6 +692,7 @@
     },
     {
       "id": "a9_wi_cmp_02",
+      "occupationExclude": ["baker", "postman", "teacher", "coach"],
       "text": "\"Kuş yuvasını bir günde yapmıyor,\" dedi {{child.name}}. Kollarını sıvadı. \"Biz de bugün ilk dalı koyalım.\"",
       "requiredSlots": [
         "child.name"
@@ -701,6 +712,7 @@
     },
     {
       "id": "a9_wi_cmp_03",
+      "occupationExclude": ["baker", "postman", "teacher", "coach"],
       "text": "{{child.name}} pusulaya değil, güneşe baktı ve yönünü buldu. Güneş alçalana kadar vakitleri vardı, bu da yeterdi.",
       "requiredSlots": [
         "child.name"
@@ -1017,6 +1029,192 @@
       ],
       "lengthClass": "paired",
       "move": "a9_re_cmp_02"
+    },
+    {
+      "id": "a9_jw_cms_01",
+      "text": "{{child.name}} defterinde yeni bir sayfa açtı ve iki sütun çizdi. Birine \"Biliyorum\" yazdı, öbürüne \"Bakacağım\". İkinci sütun çok daha uzun oldu. {{child.name}} buna bozulmadı, kalemini kulağının arkasına taktı ve listenin en üstündekinden başladı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "occupationRequire": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_jw_cms_01"
+    },
+    {
+      "id": "a9_jw_cms_02",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "\"Bana yapma,\" dedi {{child.name}}, \"göster, ben yapayım.\" {{companion.name}} güldü ve elindekini ona uzattı. {{child.name}} önce ağırlığını tarttı, sonra iki yanına da baktı. Bir şey daha sordu, cevabını aldı, kollarını sıvadı ve işe koyuldu.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "occupationRequire": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_jw_cms_02"
+    },
+    {
+      "id": "a9_jw_cms_03",
+      "text": "{{child.name}} eve haber gönderdi: biraz gecikecekti. Sonra çantasını duvarın dibine bıraktı, kollarını kıvırdı ve saçını topladı. Bir işi yarım bırakmakla hiç başlamamak arasında ona göre pek fark yoktu. Bugün ikisini de yapmayacaktı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "occupationRequire": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_jw_cms_03"
+    },
+    {
+      "id": "a9_jw_cms_04",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} önce izleyecek, sonra soracak, en son dokunacaktı. Sırayı böyle kurdu ve parmağını kaldırıp {{companion.name}}'e de söyledi. {{companion.name}} sırayı beğendi, yalnız bir şey ekledi: arada su da içilecekti. Böylece anlaştılar.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "occupationRequire": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_jw_cms_04"
+    },
+    {
+      "id": "a9_jw_cms_05",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "\"Olmazsa ne yaparız?\" diye sordu {{child.name}}. \"Söker, baştan yaparız,\" dedi {{companion.name}}, sanki dünyanın en olağan işiymiş gibi. {{child.name}} bunu duyunca omuzlarını indirdi. Sökülebilen bir işe başlamak daha kolaydı. İlk parçayı eline aldı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "occupationRequire": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_jw_cms_05"
+    },
+    {
+      "id": "a9_jw_cms_06",
+      "text": "{{child.name}} işi küçük parçalara ayırdı ve her parçaya bir ad verdi: Kolay, Eh, Zor, Çok Zor. Kolay'dan başlamak akla yakındı. O yine de Zor'u seçti, çünkü sabah kolları dinçti. Kolay'ı akşama sakladı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "occupationRequire": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_jw_cms_06"
+    },
+    {
+      "id": "a9_jw_cmp_01",
+      "text": "\"Bugün iki elim, iki gözüm senin,\" dedi {{child.name}}. \"Ama ağzım benim, o çok soru soracak.\"",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "occupationRequire": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
+      "lengthClass": "paired",
+      "move": "a9_jw_cmp_01"
+    },
+    {
+      "id": "a9_jw_cmp_02",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} cebindeki her şeyi çıkarıp kenara dizdi. İşe boş ceple girilirdi, bunu sabah {{companion.name}}'den görmüştü.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "occupationRequire": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
+      "lengthClass": "paired",
+      "move": "a9_jw_cmp_02"
+    },
+    {
+      "id": "a9_jw_cmp_03",
+      "text": "{{child.name}} saatini çıkarıp çantasına koydu. Bu iş ne kadar sürerse sürsün, bugün sonuna kadar bakacaktı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "occupationRequire": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
+      "lengthClass": "paired",
+      "move": "a9_jw_cmp_03"
+    },
+    {
+      "id": "a9_jw_cmp_04",
+      "text": "{{child.name}} işin adını defterine yazdı, yanına da küçük, boş bir kutu çizdi. Kutuyu iş bitince işaretleyecekti.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "occupationRequire": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
+      "lengthClass": "paired",
+      "move": "a9_jw_cmp_04"
     }
   ]
 }
