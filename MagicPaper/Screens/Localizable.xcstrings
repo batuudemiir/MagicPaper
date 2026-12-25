@@ -6163,6 +6163,1139 @@
           }
         }
       }
+    },
+    "Masal kulesi": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Story tower"
+          }
+        }
+      }
+    },
+    "Macera kampı": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adventure camp"
+          }
+        }
+      }
+    },
+    "Merak feneri": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Curiosity lighthouse"
+          }
+        }
+      }
+    },
+    "Okuma ağacı": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reading tree"
+          }
+        }
+      }
+    },
+    "Kelime bahçesi": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Word garden"
+          }
+        }
+      }
+    },
+    "Seri treni": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Series train"
+          }
+        }
+      }
+    },
+    "Yol tabelası": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Signpost"
+          }
+        }
+      }
+    },
+    "Gezgin balonu": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Travel balloon"
+          }
+        }
+      }
+    },
+    "Dostlar ipi": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "String of friends"
+          }
+        }
+      }
+    },
+    "Aile evi": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Family house"
+          }
+        }
+      }
+    },
+    "Gizli ağaç": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Secret tree"
+          }
+        }
+      }
+    },
+    "Patikadaşlar": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trail friends"
+          }
+        }
+      }
+    },
+    "Masal sahnesi": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Story stage"
+          }
+        }
+      }
+    },
+    "Özel günler": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Special days"
+          }
+        }
+      }
+    },
+    "Gizli rozet": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Secret badge"
+          }
+        }
+      }
+    },
+    "25 klasik": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "25 classics"
+          }
+        }
+      }
+    },
+    "Masal ailenden biri masala girince açılır.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opens when someone from your story family joins a story."
+          }
+        }
+      }
+    },
+    "Dört mevsim": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Four seasons"
+          }
+        }
+      }
+    },
+    "Haftanın yedi günü": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seven days of the week"
+          }
+        }
+      }
+    },
+    "Kaldığımız yerden": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Where we left off"
+          }
+        }
+      }
+    },
+    "Kestane ile": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "With Kestane"
+          }
+        }
+      }
+    },
+    "Kestane bir masalına gelince açılır.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opens when Kestane visits one of your stories."
+          }
+        }
+      }
+    },
+    "Tarçın ile": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "With Tarçın"
+          }
+        }
+      }
+    },
+    "Tarçın bir masalına gelince açılır.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opens when Tarçın visits one of your stories."
+          }
+        }
+      }
+    },
+    "Yıldız ile": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "With Yıldız"
+          }
+        }
+      }
+    },
+    "Yıldız bir masalına gelince açılır.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opens when Yıldız visits one of your stories."
+          }
+        }
+      }
+    },
+    "Böğürtlen ile": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "With Böğürtlen"
+          }
+        }
+      }
+    },
+    "Böğürtlen bir masalına gelince açılır.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opens when Böğürtlen visits one of your stories."
+          }
+        }
+      }
+    },
+    "Simit ile": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "With Simit"
+          }
+        }
+      }
+    },
+    "Simit bir masalına gelince açılır.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opens when Simit visits one of your stories."
+          }
+        }
+      }
+    },
+    "Bütün Patikadaşlar": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All the trail friends"
+          }
+        }
+      }
+    },
+    "Beş arkadaşla da masal okuyunca açılır.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opens when you read a story with each of the five friends."
+          }
+        }
+      }
+    },
+    "Nasreddin Hoca": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nasreddin Hodja"
+          }
+        }
+      }
+    },
+    "Bir Nasreddin Hoca fıkrası okuyunca açılır.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opens when you read a Nasreddin Hodja tale."
+          }
+        }
+      }
+    },
+    "Karagöz perdesi": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Karagöz screen"
+          }
+        }
+      }
+    },
+    "Bir Karagöz oyunu okuyunca açılır.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opens when you read a Karagöz shadow play."
+          }
+        }
+      }
+    },
+    "Konuşan hayvanlar": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Talking animals"
+          }
+        }
+      }
+    },
+    "Bir hayvan masalı, yani fabl okuyunca açılır.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opens when you read an animal tale, a fable."
+          }
+        }
+      }
+    },
+    "Grimm Kardeşler": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Brothers Grimm"
+          }
+        }
+      }
+    },
+    "Grimm Kardeşler'den bir masal okuyunca açılır.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opens when you read a tale by the Brothers Grimm."
+          }
+        }
+      }
+    },
+    "Andersen": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Andersen"
+          }
+        }
+      }
+    },
+    "Andersen'den bir masal okuyunca açılır.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opens when you read a tale by Andersen."
+          }
+        }
+      }
+    },
+    "Bütün sahneler": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Every stage"
+          }
+        }
+      }
+    },
+    "Beş sahneyi de görünce açılır.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opens when you have seen all five stages."
+          }
+        }
+      }
+    },
+    "Özel gün masalını okuyunca gelir.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Arrives when you read a special day story."
+          }
+        }
+      }
+    },
+    "Doğum günü masalı": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Birthday story"
+          }
+        }
+      }
+    },
+    "Okulun ilk günü": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "First day of school"
+          }
+        }
+      }
+    },
+    "Yeni kardeş": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New sibling"
+          }
+        }
+      }
+    },
+    "İlk düşen diş": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "First lost tooth"
+          }
+        }
+      }
+    },
+    "Okuma tepesi": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reading hill"
+          }
+        }
+      }
+    },
+    "Macera tepesi": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adventure hill"
+          }
+        }
+      }
+    },
+    "Arkadaş tepesi": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Friends hill"
+          }
+        }
+      }
+    },
+    "Merak tepesi": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wonder hill"
+          }
+        }
+      }
+    },
+    "Gece tepesi": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Night hill"
+          }
+        }
+      }
+    },
+    "Kuleye koy": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add to the tower"
+          }
+        }
+      }
+    },
+    "Ağaca as": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hang on the tree"
+          }
+        }
+      }
+    },
+    "Bahçeye koy": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Put in the garden"
+          }
+        }
+      }
+    },
+    "Kampa götür": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Take to the camp"
+          }
+        }
+      }
+    },
+    "Balona tak": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pin to the balloon"
+          }
+        }
+      }
+    },
+    "Trene bindir": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Put on the train"
+          }
+        }
+      }
+    },
+    "Patikaya koy": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Put on the trail"
+          }
+        }
+      }
+    },
+    "İpe as": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hang on the string"
+          }
+        }
+      }
+    },
+    "Eve götür": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Take to the house"
+          }
+        }
+      }
+    },
+    "Fenere tak": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pin to the lighthouse"
+          }
+        }
+      }
+    },
+    "Sahneye koy": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Put on the stage"
+          }
+        }
+      }
+    },
+    "Tabelaya as": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hang on the signpost"
+          }
+        }
+      }
+    },
+    "Aya as": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hang on the moon"
+          }
+        }
+      }
+    },
+    "Pastaya koy": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Put on the cake"
+          }
+        }
+      }
+    },
+    "Kulen uzadı!": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your tower grew!"
+          }
+        }
+      }
+    },
+    "Ağacın büyüdü!": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your tree grew!"
+          }
+        }
+      }
+    },
+    "Bahçen kalabalıklaştı!": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your garden filled up!"
+          }
+        }
+      }
+    },
+    "Kampın büyüdü!": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your camp grew!"
+          }
+        }
+      }
+    },
+    "Balonun renklendi!": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your balloon got a new colour!"
+          }
+        }
+      }
+    },
+    "Trenin uzadı!": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your train got longer!"
+          }
+        }
+      }
+    },
+    "Patikaya biri geldi!": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Someone came to the trail!"
+          }
+        }
+      }
+    },
+    "İpe bir kalp takıldı!": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A heart is on the string!"
+          }
+        }
+      }
+    },
+    "Evde bir ışık yandı!": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A light came on in the house!"
+          }
+        }
+      }
+    },
+    "Fenerin parladı!": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your lighthouse shines!"
+          }
+        }
+      }
+    },
+    "Perde açıldı!": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The curtain is up!"
+          }
+        }
+      }
+    },
+    "Tabelana bir ok geldi!": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your signpost has a new arrow!"
+          }
+        }
+      }
+    },
+    "Aya bir yıldız asıldı!": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A star hangs on the moon!"
+          }
+        }
+      }
+    },
+    "Dalda bir ışık yandı!": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A light came on in the branches!"
+          }
+        }
+      }
+    },
+    "Pastada bir mum yandı!": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A candle is lit on the cake!"
+          }
+        }
+      }
+    },
+    "Yıldız katların": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your star levels"
+          }
+        }
+      }
+    },
+    "Yeni rozetin": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your new badge"
+          }
+        }
+      }
+    },
+    "Rozetin ayrıntısını açar": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opens the badge"
+          }
+        }
+      }
+    },
+    "Masal anıların": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your story memories"
+          }
+        }
+      }
+    },
+    "Bu yerin rozetlerini açar": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opens the badges of this place"
+          }
+        }
+      }
+    },
+    "Henüz rozet yok": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No badges yet"
+          }
+        }
+      }
+    },
+    "Rozeti büyütür. Sıradaki rozet için yukarı ya da aşağı kaydır.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enlarges the badge. Swipe up or down for the next badge."
+          }
+        }
+      }
+    },
+    "Sıradaki rozet için yukarı ya da aşağı kaydır.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Swipe up or down for the next badge."
+          }
+        }
+      }
+    },
+    "Önünü çevir": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Turn to the front"
+          }
+        }
+      }
+    },
+    "Arkasını çevir": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Turn it over"
+          }
+        }
+      }
+    },
+    "Kazanıldı": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Earned"
+          }
+        }
+      }
+    },
+    "Ulaşıldı": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reached"
+          }
+        }
+      }
+    },
+    "Öbür katlar için yukarı ya da aşağı kaydır.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Swipe up or down for the other levels."
+          }
+        }
+      }
+    },
+    "Şimdi buradasın. %@ yıldızın var.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You are here now. You have %@ stars."
+          }
+        }
+      }
+    },
+    "Bu kata ulaştın.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You reached this level."
+          }
+        }
+      }
+    },
+    "İlk masalın": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your first story"
+          }
+        }
+      }
+    },
+    "En çok okuduğun masal": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The story you read most"
+          }
+        }
+      }
+    },
+    "En sık gittiğin yer": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The place you visit most"
+          }
+        }
+      }
+    },
+    "En yakın yol arkadaşın": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your closest travel friend"
+          }
+        }
+      }
+    },
+    "Masal okudukça rozetlerin burada toplanır.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your badges gather here as you read stories."
+          }
+        }
+      }
     }
   },
   "version": "1.0"

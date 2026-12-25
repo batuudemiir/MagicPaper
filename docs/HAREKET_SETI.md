@@ -81,7 +81,7 @@ Dört aşama da yazıldı (3. aşama nadir büyük anlar, 4. aşama diğer ekran
 | Kategoriler, raf, arama | Karolar açılış başına bir kez sırayla gelir; boş sonuçta Ragi dokununca tepki verir | 2 (Ragi 1) |
 | Klasik detay | Kapak büyür, sırtından açılır, altından sayfa çıkar | 3 |
 | Profil | Ragi tepki verir; bugün kazanılan taze rozet yerine bir kez mühürlenir | 1, 2 |
-| Rozetlerim | Kazanılmış rozetin ayrıntısında arma açılınca ve her dokunuşta bir tur döner; kilitli rozet kıpırdamaz | 2 |
+| Rozetlerim | Beş tepede on beş yer, kaydırınca gündüzden geceye; yere basınca tepe parmakla döner, yer rozetle büyüyüp küçülür. Rozet avuçta döner, arkası çevrilir; kilitlide sarı yıldız dikişin çevresinde döner. Yıldız katları takımyıldız | Tepe dünyası |
 | Yıldız katları | Yıldızlar tek tek yanar, bir çizgiyle bağlanır, birleşip tek büyük yıldız olur | 3 |
 | Çıkartma albümü | Yeni çıkartma sayfaya yapışır, kenarı geç oturur, komşuları kıpırdar; masal sonunda kâğıdından soyulur | 3 |
 | Masal haritası | Yeni yere yol noktaları çizilir, iğne saplanır, yer renklenir | 3 |
@@ -109,7 +109,7 @@ Dört aşama da yazıldı (3. aşama nadir büyük anlar, 4. aşama diğer ekran
 | Okuyucu, yeni kelime | Sayfadaki kelimenin noktalı çizgisi dolar, kart açılır, kalem karttaki kelimenin altını çizer | 2 |
 | Masal sonu, gündüz | Son sayfa kumaş gibi kitaba çekilir, kelimeler tek tek, çizim kâğıttan kopup taklayla dalar; kitap kapanır, kahraman üstüne fırlar | Tepe dünyası |
 | Kazanılanlar | Tepe döner; çıkartma, yıldız ve kelimeler kitaptan çıkıp karolarına konar, kahraman soruyu balonla sorar | Tepe dünyası |
-| Rozet anı | Rozet tepeye iner, tepe çöker, gök rozetin rengine döner; kahraman yanına konar | Tepe dünyası |
+| Rozet anı | Sarı yıldız rozetin kenarını diker, kumaş ve resim çıkar, gök yerin rengine döner; "Kuleye koy"da rozet yerine uçar, yer büyür | Tepe dünyası |
 | Seri bitişi | Beş bölüm sırayla tepeye konar, tek ciltte birleşir (gündüz, ilk bitişte) | Tepe dünyası |
 | Ellinci masal | Tepe altında döner, kahraman kitapların üstünden atlar, sayı 50'ye yuvarlanır (gündüz, bir kez) | Tepe dünyası |
 | Yeni yıldız katı | Yıldızlar yanar, çizgiyle bağlanır, birleşen yıldızı kahraman yakalar | Tepe dünyası |

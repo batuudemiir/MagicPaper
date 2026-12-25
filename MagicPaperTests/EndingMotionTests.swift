@@ -47,14 +47,50 @@ final class EndingMotionTests: XCTestCase {
 
     // MARK: - Büyük anlar
 
-    func testBadgeFallsOntoTheHillAndTheHillGivesWay() {
-        let hit = MP.M.EndingBadgeBeat.hit
-        XCTAssertFalse(M.badge(0.3).shown)
-        XCTAssertLessThan(M.badge(hit - 0.1).spot.y, -20)
-        XCTAssertGreaterThan(M.dip(hit + 0.08), 8)
-        XCTAssertEqual(M.dip(MP.M.EndingBadgeBeat.total), 0, accuracy: 0.1)
-        XCTAssertEqual(M.badgeHero(MP.M.EndingBadgeBeat.total).spot, M.besideBadge)
-        assertSmooth("rozet kahramanı", to: MP.M.EndingBadgeBeat.total, M.badgeHero)
+    func testTheBadgeIsSewnBeforeItsPictureComes() {
+        typealias Beat = MP.M.EndingBadgeBeat
+        XCTAssertEqual(M.sewing(0), EndingSewing(thread: 0, fabric: 0, picture: 0, shine: M.sewing(0).shine))
+        XCTAssertEqual(M.sewing(Beat.hit).thread, 1, accuracy: 0.001)
+        XCTAssertEqual(M.sewing(Beat.hit).fabric, 0, accuracy: 0.001, "dikiş kapanmadan kumaş çıkmaz")
+        XCTAssertEqual(M.sewing(Beat.picture).picture, 0, accuracy: 0.001)
+        XCTAssertEqual(M.sewing(Beat.total).picture, 1, accuracy: 0.02)
+        XCTAssertEqual(M.badgeHero(Beat.total).spot, M.underBadge)
+        assertSmooth("rozet kahramanı", to: Beat.total, M.badgeHero)
+    }
+
+    func testTheBadgeFliesToItsPlaceAndThePlaceGrows() {
+        typealias Beat = MP.M.EndingPlacingBeat
+        XCTAssertEqual(M.flyingBadge(0, target: -90).spot.y, M.badgeSky, "dikildiği yerden kalkar")
+        XCTAssertEqual(M.flyingBadge(0, target: -90).size, M.badgeScale)
+        XCTAssertEqual(M.flyingBadge(Beat.hit - 0.001, target: -90).spot.y, -90, accuracy: 1)
+        XCTAssertFalse(M.flyingBadge(Beat.hit, target: -90).shown)
+        XCTAssertEqual(M.growing(Beat.hit).part, 0, accuracy: 0.001, "yer rozet konmadan büyümez")
+        XCTAssertEqual(M.growing(Beat.total).part, 1)
+        XCTAssertEqual(M.placingHero(Beat.total).spot, M.besidePlace)
+        assertSmooth("yerine koyan kahraman", to: Beat.total, M.placingHero)
+        assertSmooth("uçan rozet", to: Beat.hit) { M.flyingBadge($0, target: -90) }
+    }
+
+    /// Tepeyi çevirince yer o rozetin kazanıldığı hâline döner; kilitli rozet yer büyütmez.
+    func testTurningTheHillBackShrinksThePlace() {
+        let earned = [true, true, true, false, false]
+        XCTAssertEqual(BadgeWheelGeometry.growth(earned, position: 0).count, 1)
+        XCTAssertEqual(BadgeWheelGeometry.growth(earned, position: 1.5).count, 2.5)
+        XCTAssertEqual(BadgeWheelGeometry.growth(earned, position: 4).count, 3)
+        XCTAssertEqual(BadgeWheelGeometry.growth([false, true, false], position: 2).parts, [0, 1, 0])
+    }
+
+    func testTheFrontBadgeWinsTheTap() {
+        for size in [CGSize(width: 375, height: 667), CGSize(width: 393, height: 852), CGSize(width: 440, height: 956), CGSize(width: 1024, height: 1366)] {
+            let wheel = BadgeWheelGeometry(size: size, large: false)
+            let front = wheel.medal(at: 0)
+            let point = CGPoint(x: size.width / 2, y: front.y * wheel.unit)
+            XCTAssertEqual(wheel.target(at: point, position: 2, count: 5), .badge(2))
+            let next = wheel.medal(at: 1)
+            XCTAssertEqual(wheel.target(at: CGPoint(x: size.width / 2 + next.x * wheel.unit, y: next.y * wheel.unit), position: 2, count: 5), .badge(3))
+            XCTAssertEqual(wheel.target(at: CGPoint(x: size.width / 2, y: (wheel.crest - 60) * wheel.unit), position: 2, count: 5), .place)
+            XCTAssertLessThan(wheel.wordsTop, size.height * 0.85, "yazıya yer kalır")
+        }
     }
 
     func testSeriesGathersIntoOneVolume() {
@@ -102,7 +138,7 @@ final class EndingMotionTests: XCTestCase {
         XCTAssertLessThan(M.lands(0), M.lands(1))
         XCTAssertEqual(M.allLanded(3), M.lands(2))
         XCTAssertGreaterThan(M.allLanded(0), 0, "yeni bir şey yoksa da akış sürer")
-        for from in [M.onBook, M.besideBadge, M.onVolume, M.onFifty, EndingSpot(x: 0, y: 4)] {
+        for from in [M.onBook, M.underBadge, M.besidePlace, M.onVolume, M.onFifty] {
             XCTAssertEqual(M.earnedHero(2, from: from).spot, M.earnedHero)
             assertSmooth("kazanılanlar", to: 2) { M.earnedHero($0, from: from) }
         }

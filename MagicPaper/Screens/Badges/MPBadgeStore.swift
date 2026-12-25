@@ -49,7 +49,9 @@ struct MPBadgeStore {
             guard let uuid = UUID(uuidString: id) else { continue }
             switch Self.tellingKind(of: uuid) {
             case .original: ledger.originals.insert(id)
-            case .classic:  ledger.classics.insert(id)
+            case .classic:
+                ledger.classics.insert(id)
+                if let stage = stage(of: uuid) { ledger.stages.insert(stage.rawValue) }
             case nil:       break
             }
         }
@@ -57,7 +59,11 @@ struct MPBadgeStore {
         // `recordFinished` tarihleri geçmiş günlere yazdı; geriye dönük
         // rozetlerin tarihi bugün olur (FAZ 17 de böyle yapıyordu).
         let backfilled = ledger.earned.filter { stored?.earned[$0.key] == nil }.keys
-        for id in backfilled { ledger.earned[id] = now }
+        for id in backfilled {
+            ledger.earned[id] = now
+            // Bugünün tarihiyle eski bir masalın adı yan yana durmasın.
+            ledger.earnedWith[id] = nil
+        }
         let fresh = ledger.award(at: now)
         let levels = ledger.awardStarLevels(score: MPStars.score(createdAt: profile.createdAt, ledger: ledger, now: now),
                                             at: now)
@@ -98,6 +104,7 @@ struct MPBadgeStore {
     /// kaydından okunur, kimlikle; ad ya da metin deftere girmez.
     /// - yer, dost, Masal ailem: `StoryOrigin` (motor masalı)
     /// - sürpriz: "Bana sürpriz yap" ile yazıldı (`selectionStrategy`)
+    /// - özel gün: masal o gün için yazıldı (`occasionID`)
     /// - kelimeler: sayfalardaki öğretilen kelimeler; masal sonuna kadar okundu
     /// - klasik ve Original: Masallar'ın okuyucudan geçen masalları
     /// - ailenin sesi: okuyucu bu masalda ailenin kaydını gerçekten çaldı
@@ -112,7 +119,9 @@ struct MPBadgeStore {
                                   seriesSecondID: episode == 2 ? seriesID : nil)
         switch tellingKind(of: story.id) {
         case .original: facts.originalID = id
-        case .classic:  facts.classicID = id
+        case .classic:
+            facts.classicID = id
+            facts.stageID = stage(of: story.id)?.rawValue
         case nil:       break
         }
         facts.isSurprise = origin?.selectionStrategy == StorySelectionStrategy.surprise.rawValue
@@ -120,6 +129,7 @@ struct MPBadgeStore {
         facts.companionIDs = origin.map(\.companionID).flatMap(nonEmpty).map { [$0] } ?? []
         facts.familyMemberIDs = origin?.familyCharacterID.flatMap(nonEmpty).map { [$0] } ?? []
         facts.heardFamilyVoice = heardFamilyVoice
+        facts.occasionID = origin?.occasionID
         facts.newWords = Array(Set(story.pages.flatMap { $0.words ?? [] }.map(\.id)))
         return facts
     }
@@ -136,6 +146,12 @@ struct MPBadgeStore {
             return .original
         }
         return .classic
+    }
+
+    /// Klasiğin Masal sahnesi'ndeki yeri.
+    @MainActor
+    private static func stage(of id: UUID) -> MPTaleStage? {
+        ClassicsCatalog.bundled.tale(id).flatMap { MPTaleStage(origin: $0.origin, byline: $0.byline) }
     }
 
     private static func nonEmpty(_ value: String) -> String? {
