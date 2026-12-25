@@ -1,6 +1,6 @@
 # Masal oyunları: tasarım
 
-Durum: Batuhan'ın onayını bekliyor (25 Aralık 2026). Onaydan önce uygulama kodu yazılmaz.
+Durum: Batuhan onayladı (25 Aralık 2026).
 Oynatılabilir örnek: https://claude.ai/artifact/WtKGGT338mku4QSnEsC1iy (Yol işareti, Damla, Kâğıt sahne, Yorganı ört).
 
 ## Ne ve neden
@@ -17,7 +17,7 @@ kahramanın hareketini tekrarlayan işlerin ise yardım ettiğini söylüyor
 2. Her masalın sonunda her zaman bir oyun vardır.
 3. Aşağıdaki eşleşme ve uykuda "Yorganı ört" ("Evet, uyku dahil hepsi").
 
-Diğer her şey Claude'un çağrısıdır ve bu belgeyle onaya gelir.
+Diğer her şey Claude'un çağrısıydı ve bu belgeyle onaylandı.
 
 ## Hedefler
 
@@ -120,7 +120,8 @@ Ortak: tek dokunuşluk işler, dokunma alanı en az 64 pt, her sürüklemenin do
 Yanlış yere bırakılan parça sessizce yerine döner. 8 saniye dokunulmazsa sıradaki parça bir kez
 sallanır; ikinci beklemede arkadaş yapılacak işi söyler. Üçüncüde parça yerine kendisi gider,
 böylece hiçbir çocuk takılı kalmaz (Damla ve Kâğıt sahne hariç: ilkinde beklemek işin kendisi,
-ikincisinde yanlış yok).
+ikincisinde yanlış yok; Yorganı ört'te yalnızca yorgan kendiliğinden örtülür, feneri hep çocuk
+söndürür, çünkü fener okuyucuyu kapatır).
 
 1. **Yol işareti.** İki tahta tepside. Çocuk kütükteki yuvalara koyar. Ok ucu ters gelir,
    dokununca döner. Arkadaş okun gösterdiği yere koşar. Genel motorda aynı iki parça, masalın
@@ -185,7 +186,8 @@ eklenir ve Batuhan bakar.
 - `Screens/StoryReader/Ending/Games/`: oyun seçimi (`StoryGame.pick`, saf fonksiyon), ortak oyun
   sahnesi, oyun başına bir durum dosyası (saf) ve bir çizim dosyası.
 - `StoryEndingLeaf` yalnızca kartı ve oyuna geçişi bilir. Dosya 640 satır; oyun mantığı içine girmez.
-- `EndingScene`'e tek bir `game` durumu eklenir. Gece oyunu `night` sahnesinin üstünde çalışır.
+- Gündüz oyunu kazanılanların üstünde ayrı bir katmandır; alttaki sahne durur ve eve uçuş oradan
+  sürer. Gece oyunu `night` sahnesinin üstünde çalışır.
 - Yeni metinler Türkçedir; uygulamanın çeviri düzeni neyse ona girer.
 
 ## Sınama
