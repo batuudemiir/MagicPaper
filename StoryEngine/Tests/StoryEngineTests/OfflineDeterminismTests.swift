@@ -117,11 +117,12 @@ final class OfflineDeterminismTests: XCTestCase {
             // 19 Kasım 2026: 9-10'un Meslekler şekli, on bir satır.
             // 9 Aralık 2026: 5-6'nın `persistence` şekli, on bir satır.
             // 16 Aralık 2026: macera örgüleri; seed meslekler şekline düştü, dokuz satır.
-            ["na_any_01", "ex_s_light_02", "mc_person_guide_s02", "cm_p_03", "ob_think_03",
+            // 25 Aralık 2026: 5-6 havuzu büyüdü; yalnız `commit` satırı değişti.
+            ["na_any_01", "ex_s_light_02", "mc_person_guide_s02", "cm_p_04", "ob_think_03",
              "fa_s_06", "ah_s_pm_04", "sc_any_02", "wc_s_both_05"],
             "A different sentence was selected for at least one beat.")
 
-        XCTAssertEqual(story.fingerprint, "5344682d69929764")
+        XCTAssertEqual(story.fingerprint, "5550af25e84986e3")
     }
 
     /// The fingerprint is what a "has this story changed?" check would compare,
@@ -132,7 +133,7 @@ final class OfflineDeterminismTests: XCTestCase {
         let composer = OfflineStoryComposer()
 
         let again = try composer.compose(catalog: catalog, intent: pinnedIntent)
-        XCTAssertEqual(again.fingerprint, "5344682d69929764")
+        XCTAssertEqual(again.fingerprint, "5550af25e84986e3")
 
         // A different child is a different book even on the same seed, which is
         // what stops two children sharing one cached story.
