@@ -133,6 +133,16 @@
         }
       }
     },
+    "Tanıtım filmi": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Intro film"
+          }
+        }
+      }
+    },
     "Yeniden giriş doğrulanamadı. Tekrar deneyebilirsin.": {
       "localizations": {
         "en": {
@@ -2199,6 +2209,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Wide"
+          }
+        }
+      }
+    },
+    "Geç": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skip"
           }
         }
       }

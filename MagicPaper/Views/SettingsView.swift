@@ -41,10 +41,13 @@ struct SettingsView: View {
             }
         }
         .fullScreenCover(isPresented: $showOnboardingReplay) {
-            // Baştan sona dene: açılış, karşılama ve sorular. Profil açılmaz, masal
+            // Baştan sona dene: intro filmi, karşılama ve sorular. Profil açılmaz, masal
             // yazılmaz, hesap ve onay değişmez (`replay`).
-            OnboardingView(isOnboardingComplete: .constant(false), storyFirstOverride: true, opening: true,
-                           replay: true, onReplayComplete: { showOnboardingReplay = false })
+            let film = IntroFilm.playsNow(firstLaunch: true)
+            IntroFilmStage(plays: film) {
+                OnboardingView(isOnboardingComplete: .constant(false), storyFirstOverride: true, opening: !film,
+                               replay: true, onReplayComplete: { showOnboardingReplay = false })
+            }
         }
         .onAppear { interestChoices = StoryChoiceSources.current.interestChoices() }
     }
