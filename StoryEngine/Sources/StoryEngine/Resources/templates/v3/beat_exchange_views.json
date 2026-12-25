@@ -414,6 +414,94 @@
       "natureRequire": [
         "person"
       ]
+    },
+    {
+      "id": "a5_ev_d01",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} ile {{companion.name}} yer değiştirdi. {{child.name}} {{companion.name}}'in yerinden baktı, {{companion.name}} {{child.name}}'in yerinden. \"Aaa,\" dedi {{child.name}}. \"Aaa,\" dedi {{companion.name}}. İkisi de şimdi görmüştü.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "natureRequire": [
+        "animal",
+        "fantastic"
+      ],
+      "lengthClass": "solo",
+      "move": "a5_ev_d01"
+    },
+    {
+      "id": "a5_ev_d02",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} gördüğünü yere çizdi. {{companion.name}} yanına kendi gördüğünü çizdi. İki çizgi ortada birleşti. Çıkan şekle ikisi birden baktı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "natureRequire": [
+        "animal",
+        "fantastic"
+      ],
+      "lengthClass": "solo",
+      "move": "a5_ev_d02"
+    },
+    {
+      "id": "a5_ev_d03",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "\"Ben önünü gördüm,\" dedi {{child.name}}. \"Ben arkasını gördüm,\" dedi {{companion.name}}. Birbirlerine baktılar. Demek ki ikisi aynı şeyi anlatıyordu.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "natureRequire": [
+        "animal",
+        "fantastic"
+      ],
+      "lengthClass": "solo",
+      "move": "a5_ev_d03"
+    },
+    {
+      "id": "a5_ev_d04",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{companion.name}} anlatırken {{child.name}} hiç sözünü kesmedi. Sonra sıra ona geldi, {{companion.name}} sözünü kesmedi. Bitince ikisi de aynı yere yürüdü.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "natureRequire": [
+        "animal",
+        "fantastic"
+      ],
+      "lengthClass": "solo",
+      "move": "a5_ev_d04"
     }
   ]
 }

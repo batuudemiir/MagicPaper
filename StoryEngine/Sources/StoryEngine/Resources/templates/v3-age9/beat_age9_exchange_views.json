@@ -170,6 +170,24 @@
       ],
       "lengthClass": "solo",
       "move": "age9_a9_ev_11"
+    },
+    {
+      "id": "a9_ev_d01",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} gördüğünü yere parmağıyla çizdi. {{companion.name}} yanına kendi gördüğünü çizdi. İki resim birbirine hiç benzemiyordu. Sonra {{companion.name}} kendi çizdiğinin karşı yanına geçti ve ters taraftan baktı. \"Aynısıymış,\" dedi. {{child.name}} yanına geldi. Gerçekten de biri öbürünün ters duran hâliydi.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_ev_d01"
     }
   ]
 }

@@ -190,6 +190,155 @@
       ],
       "move": "tp_s56_ra_tp_01",
       "lengthClass": "solo"
+    },
+    {
+      "id": "a5_ras_d01",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{companion.name}} yere iki çizgi çekti ve birinin arkasına geçti. Öbürünün arkası boştu. \"Orası senin olsun mu?\" diye sordu {{child.name}}'e.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "solo",
+      "move": "a5_ras_d01"
+    },
+    {
+      "id": "a5_ras_d02",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "\"Dün bu oyunu kendi kendime oynadım,\" dedi {{companion.name}}. \"Kimse sıra beklemedi, tadı olmadı. Bugün sıra bekler misin benimle?\"",
+      "requiredSlots": [
+        "companion.name"
+      ],
+      "lengthClass": "solo",
+      "move": "a5_ras_d02"
+    },
+    {
+      "id": "a5_ras_d03",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{companion.name}} \"Hazır mısın?\" diye bağırdı, sonra kendi kendine \"Hazırım!\" dedi. {{child.name}} güldü. {{companion.name}} bir daha sordu. Bu kez cevabı {{child.name}} verdi.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "solo",
+      "move": "a5_ras_d03"
+    },
+    {
+      "id": "a5_ras_d04",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "\"Bana bir şey lazım,\" dedi {{companion.name}}. \"Ne lazım?\" diye sordu {{child.name}}. \"Bir arkadaş,\" dedi {{companion.name}}. \"Oyun iki kişiyle başlıyor.\"",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "solo",
+      "move": "a5_ras_d04"
+    },
+    {
+      "id": "a5_ras_d05",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{companion.name}} hareketin yarısını yaptı ve durdu. \"Gerisini biri yapmalı,\" dedi. {{child.name}} yanına geçti. \"Böyle mi?\" \"Tam böyle! Biraz daha kalır mısın?\"",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "solo",
+      "move": "a5_ras_d05"
+    },
+    {
+      "id": "a5_ras_d06",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{companion.name}} zıpladı ve {{child.name}}'e baktı. Bir daha zıpladı, yine baktı. \"Saymanı bekliyorum,\" dedi. \"Ben hem zıplayıp hem sayamıyorum.\"",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "solo",
+      "move": "a5_ras_d06"
+    },
+    {
+      "id": "a5_ras_d07",
+      "visual": [
+        {
+          "subject": "discovery",
+          "presence": "present",
+          "states": []
+        },
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{companion.name}} {{discovery.name}}'in yanında oturuyordu. \"Bunun oyununu biliyorum,\" dedi, \"ama iki kişi gerek.\" Sonra yanındaki boş yeri gösterdi. {{child.name}} oraya oturdu.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name",
+        "discovery.name"
+      ],
+      "lengthClass": "solo",
+      "move": "a5_ras_d07"
+    },
+    {
+      "id": "a5_ras_d08",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{companion.name}} oyunu anlattı, {{child.name}} anlamadı. \"Göstersen?\" dedi. \"Tek başıma gösteremiyorum ki,\" dedi {{companion.name}}. \"Karşıma geçip benimle oynar mısın?\"",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "solo",
+      "move": "a5_ras_d08"
     }
   ]
 }

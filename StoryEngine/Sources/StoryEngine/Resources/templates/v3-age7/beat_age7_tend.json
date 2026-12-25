@@ -49,6 +49,150 @@
       ],
       "move": "h2_a7_td_04",
       "lengthClass": "solo"
+    },
+    {
+      "id": "a7_td_d01",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} suyu getirdi, {{companion.name}} içmedi. Tası biraz sola koydu, yine içmedi. Biraz daha yaklaştırdı. {{companion.name}} başını uzattı ve hepsini bitirdi.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_td_d01"
+    },
+    {
+      "id": "a7_td_d02",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} örtünün bir ucunu düzeltti, öbür ucu açıldı. Onu düzeltti, beriki kaydı. Sonunda uçlarını {{companion.name}}'in altına sıkıştırdı. Dışarıda yalnızca burnu kaldı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_td_d02"
+    },
+    {
+      "id": "a7_td_d03",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} konuşmayı denedi, {{companion.name}} dinlemedi. Mırıldanmayı denedi, {{companion.name}} kulak verdi. Aynı ezgiyi o kadar çok söyledi ki akşam evde de mırıldandı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_td_d03"
+    },
+    {
+      "id": "a7_td_d04",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{companion.name}} uyurken {{child.name}} çevreyi topladı. Bir şey düştü, ses çıktı. {{child.name}} olduğu yerde kaldı. {{companion.name}} uyanmadı. {{child.name}} kalan işleri çoraplarıyla yaptı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_td_d04"
+    },
+    {
+      "id": "a7_td_d05",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} {{companion.name}}'in dolaşmış yerlerini tek tek açtı, hiç çekiştirmeden. Bir düğüm kaldı, onu ertesi güne bıraktı. Ertesi gün o da açıldı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_td_d05"
+    },
+    {
+      "id": "a7_td_d06",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} pazartesi çorba getirdi, salı yine çorba. Çarşamba günü {{companion.name}} kaşığa bakıp iç çekti. Perşembe {{child.name}} başka bir şey getirdi. {{companion.name}} kokusunu alınca doğruldu.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_td_d06"
+    },
+    {
+      "id": "a7_td_d07",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} ışığın geldiği yana geçip oturdu. Gölgesi {{companion.name}}'in üstüne düştü. Işık yer değiştirdikçe {{child.name}} biraz kaydı. Öğleye kadar dört kez yer değiştirdi.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_td_d07"
+    },
+    {
+      "id": "a7_td_d08",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "Bir sabah {{companion.name}} \"Ben yaparım,\" dedi ve suyunu kendisi aldı. {{child.name}} ellerini arkasında tuttu ve izledi. Yardım etmemek için parmaklarını birbirine geçirdi.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_td_d08"
     }
   ]
 }

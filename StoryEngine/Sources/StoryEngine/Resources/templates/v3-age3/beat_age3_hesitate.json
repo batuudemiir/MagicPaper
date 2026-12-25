@@ -70,6 +70,108 @@
       ],
       "lengthClass": "solo",
       "move": "a3_hz_05"
+    },
+    {
+      "id": "a3_hz_d01",
+      "text": "{{child.name}} olduğu yerde kaldı. Önce etrafı dinledi. Sonra kokladı. Güzel kokuyordu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "afterBeat": [
+        "meet_companion"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_hz_d01"
+    },
+    {
+      "id": "a3_hz_d02",
+      "text": "\"Burada ne var?\" dedi {{child.name}}. Daha adım atmadı. Önce bakacaktı, sonra karar verecekti.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "afterBeat": [
+        "meet_companion"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_hz_d02"
+    },
+    {
+      "id": "a3_hz_d03",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} {{companion.name}}'e baktı. \"Biraz duralım mı?\" dedi. \"Duralım,\" dedi {{companion.name}}. Durdular.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "afterBeat": [
+        "meet_companion"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_hz_d03"
+    },
+    {
+      "id": "a3_hz_d04",
+      "text": "{{child.name}} ayakkabısının ucuna baktı. Sonra ileriye baktı. Sonra yine ayakkabısına. Daha hazır değildi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "afterBeat": [
+        "meet_companion"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_hz_d04"
+    },
+    {
+      "id": "a3_hz_d05",
+      "text": "{{child.name}} ellerini cebine soktu. Burayı ilk kez görüyordu. Her yere tek tek baktı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "afterBeat": [
+        "meet_companion"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_hz_d05"
+    },
+    {
+      "id": "a3_hz_d06",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "\"Sen daha önce geçtin mi?\" diye sordu {{child.name}}. {{companion.name}} başını salladı. {{child.name}} biraz düşündü.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "afterBeat": [
+        "meet_companion"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_hz_d06"
+    },
+    {
+      "id": "a3_hz_d07",
+      "text": "{{child.name}} önce saydı. Bir, iki, üç. Sonra bir daha saydı. Ayakları hâlâ yerindeydi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "afterBeat": [
+        "meet_companion"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_hz_d07"
     }
   ]
 }

@@ -116,6 +116,141 @@
       ],
       "lengthClass": "paired",
       "move": "bit_lip_eyes_wandered"
+    },
+    {
+      "id": "a5_hz_d01",
+      "text": "{{child.name}} ayakkabısının bağını çözdü, yeniden bağladı. Sonra öbürünü. Bağlayacak bir şey kalmayınca başını kaldırdı ve uzun uzun karşıya baktı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "solo",
+      "move": "a5_hz_d01"
+    },
+    {
+      "id": "a5_hz_d02",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "\"Gideceğim,\" dedi {{child.name}}. Biraz bekledi. \"Birazdan gideceğim,\" dedi. {{companion.name}} yanına oturdu. İkisi ayaklarını sallayarak bir süre ileriye baktı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "solo",
+      "move": "a5_hz_d02"
+    },
+    {
+      "id": "a5_hz_d03",
+      "text": "{{child.name}} cebinde bir düğme buldu. Onu parmaklarının arasında çevirdi, çevirdi. Düğme avucunda ısındı. {{child.name}}'in ayakları hâlâ aynı yerdeydi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "solo",
+      "move": "a5_hz_d03"
+    },
+    {
+      "id": "a5_hz_d04",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} elini göğsüne koydu. Kalbi pıt pıt atıyordu. {{companion.name}} dinlemek için eğildi. \"Koşuyor,\" dedi. {{child.name}} güldü ama henüz yürümedi.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "solo",
+      "move": "a5_hz_d04"
+    },
+    {
+      "id": "a5_hz_d05",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "Bir ayağı öndeydi {{child.name}}'in, bir ayağı arkada. Yürüyor gibi duruyordu ama yürümüyordu. \"Bu daha adım değil,\" dedi {{companion.name}}'e.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "solo",
+      "move": "a5_hz_d05"
+    },
+    {
+      "id": "a5_hz_d06",
+      "text": "{{child.name}} yolu parmağıyla havada çizdi. Önce buradan, sonra şuradan. Parmağı çoktan karşıya vardı. Ayakları ise biraz daha bekleyecekti.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "solo",
+      "move": "a5_hz_d06"
+    },
+    {
+      "id": "a5_hz2_d01",
+      "text": "{{child.name}} ayağını kaldırdı, sonra aynı yere geri koydu. Biraz daha bakacaktı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a5_hz2_d01"
+    },
+    {
+      "id": "a5_hz2_d02",
+      "text": "{{child.name}} şapkasını düzeltti, bir daha düzeltti. Ama ayakları yerinden hiç kıpırdamadı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a5_hz2_d02"
+    },
+    {
+      "id": "a5_hz2_d03",
+      "text": "\"Birazdan,\" dedi {{child.name}}. Sonra biraz durdu ve yine \"Birazdan,\" dedi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a5_hz2_d03"
+    },
+    {
+      "id": "a5_hz2_d04",
+      "text": "{{child.name}} cebindeki düğmeyi çevirdi. Gözü çok ileride, ayakları hâlâ buradaydı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a5_hz2_d04"
+    },
+    {
+      "id": "a5_hz2_d05",
+      "text": "{{child.name}} üçe kadar saydı. Sonra dördü de saydı, beşi de.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a5_hz2_d05"
+    },
+    {
+      "id": "a5_hz2_d06",
+      "text": "{{child.name}} dudağını ısırdı ve ileriye baktı. Kalbi pıt pıt atıyordu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a5_hz2_d06"
     }
   ]
 }

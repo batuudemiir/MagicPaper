@@ -120,6 +120,114 @@
       ],
       "lengthClass": "paired",
       "move": "shadow_reached_it"
+    },
+    {
+      "id": "a5_ap_d01",
+      "text": "{{child.name}} beş adım attı ve durdu. Beş adım daha attı, yine durdu. Sonra çömeldi. Şimdi burnu neredeyse değecekti.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "solo",
+      "move": "a5_ap_d01"
+    },
+    {
+      "id": "a5_ap_d02",
+      "text": "{{child.name}}'in ayakkabısı gıcırdıyordu. Parmak ucuna kalktı, gıcırtı kesildi. Parmak ucunda, bir uzun bir kısa adımla yürüdü. Yanına kadar geldi ve eğildi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "solo",
+      "move": "a5_ap_d02"
+    },
+    {
+      "id": "a5_ap_d03",
+      "text": "Önce soldan yaklaştı {{child.name}}, sonra sağdan. Soldan küçük görünüyordu, sağdan büyük. Tam ortaya geçti ve bir de oradan baktı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "solo",
+      "move": "a5_ap_d03"
+    },
+    {
+      "id": "a5_ap_d04",
+      "text": "{{child.name}} ellerini arkasında tuttu, çünkü elleri dokunmak istiyordu. Yavaş yavaş yürüdü. Yanına gelince önce rengine baktı, sonra kenarlarına.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "solo",
+      "move": "a5_ap_d04"
+    },
+    {
+      "id": "a5_ap_d05",
+      "text": "{{child.name}} yarı yolda durup el salladı. Cevap gelmedi. Biraz daha yürüdü, bir daha salladı. Sonunda yanına vardı ve merakla eğildi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "solo",
+      "move": "a5_ap_d05"
+    },
+    {
+      "id": "a5_ap_d06",
+      "text": "Bir büyük adım, iki küçük adım. {{child.name}} kendine böyle bir oyun buldu ve oyun bitince tam yanına gelmişti. Diz çöküp baktı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "solo",
+      "move": "a5_ap_d06"
+    },
+    {
+      "id": "a5_ap2_d01",
+      "text": "{{child.name}} üç adım attı, bir adım geri geldi. Sonra çömelip baktı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a5_ap2_d01"
+    },
+    {
+      "id": "a5_ap2_d02",
+      "text": "{{child.name}} parmak ucunda yürüdü. Durunca çorabının ucu neredeyse ona değecekti.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a5_ap2_d02"
+    },
+    {
+      "id": "a5_ap2_d03",
+      "text": "{{child.name}} kollarını arkasında tutup yaklaştı. Dokunmadan, burnunu uzatıp bir süre öyle durdu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a5_ap2_d03"
+    },
+    {
+      "id": "a5_ap2_d04",
+      "text": "{{child.name}} yan yan yürüdü, çünkü kendi gölgesi hep önüne düşüyordu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a5_ap2_d04"
+    },
+    {
+      "id": "a5_ap2_d05",
+      "text": "Yarı yolda {{child.name}}'in ayakkabısı çözüldü. Bağlamadan önce eğilip oradan baktı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a5_ap2_d05"
+    },
+    {
+      "id": "a5_ap2_d06",
+      "text": "{{child.name}} saçını kulağının arkasına attı, dizlerinin üstüne çöktü ve baktı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a5_ap2_d06"
     }
   ]
 }

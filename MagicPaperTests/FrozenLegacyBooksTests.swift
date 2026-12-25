@@ -2,7 +2,8 @@ import XCTest
 import StoryEngine
 @testable import MagicPaper
 
-/// Genuine pre-K1 composer→mapper fixtures, frozen before the source changes.
+/// Five composer→mapper books pinned word for word. The pool decides which lines a seed picks,
+/// so the pages were composed again when it grew (25 December 2026); the seeds stayed.
 @MainActor
 final class FrozenLegacyBooksTests: XCTestCase {
     private struct Fixtures: Decodable { let books: [Book] }

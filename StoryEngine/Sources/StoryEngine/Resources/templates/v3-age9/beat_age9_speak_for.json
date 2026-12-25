@@ -158,6 +158,78 @@
       ],
       "lengthClass": "solo",
       "move": "age9_a9_sf_08"
+    },
+    {
+      "id": "a9_sf_d01",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} elini kaldırdı. Kimse görmeyince ayağa kalktı. \"{{companion.name}} bir şey soramıyor,\" dedi, \"ben sorabilir miyim?\" Sonra sordu. Soru kısaydı: \"Biraz yavaş konuşur musunuz? O yetişemiyor.\" Bir sessizlik oldu. Konuşanlar cümlelerine baştan başladılar, bu kez yavaş.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_sf_d01"
+    },
+    {
+      "id": "a9_sf_d02",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} {{companion.name}}'e eğildi ve kulağına bir şey fısıldadı. {{companion.name}} başını salladı. İzin çıkmıştı. {{child.name}} öbürlerine döndü ve {{companion.name}}'in söylemek istediğini onun sözleriyle söyledi, değiştirmeden. Bitince dönüp baktı. \"Doğru mu söyledim?\" {{companion.name}} bir kez daha başını salladı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_sf_d02"
+    },
+    {
+      "id": "a9_sf_d03",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "\"Biri ona yer açsın,\" dedi {{child.name}}. Sesi istediğinden yüksek çıkmıştı. Herkes dönüp baktı ve {{child.name}}'in kulakları ısındı. Yine de devam etti: \"Önünü göremiyor. Sabahtan beri göremiyor.\" İki kişi kenara çekildi. {{companion.name}} ilk kez önünü gördü.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_sf_d03"
+    },
+    {
+      "id": "a9_sf_d04",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} söyleyeceklerini avucuna yazmıştı, üç kelimeydi. Ter yüzünden birincisi silinmişti. {{child.name}} ikinciden başladı, sonra birinciyi hatırladı, onu en sona koydu. Sıra karıştı ama {{companion.name}}'in neden orada durduğunu herkes anladı. {{companion.name}} avucundaki yazıya bakmak istedi.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_sf_d04"
     }
   ]
 }

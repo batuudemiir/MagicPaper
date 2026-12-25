@@ -406,6 +406,94 @@
       "natureRequire": [
         "person"
       ]
+    },
+    {
+      "id": "a5_pw_d01",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} parmaklarını saydı, sonra {{companion.name}} ile ikisinin ayaklarını. Saymak bitince baştan başladı. Üçüncü sayışın ortasında bir şey kıpırdadı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "natureRequire": [
+        "animal",
+        "fantastic"
+      ],
+      "lengthClass": "solo",
+      "move": "a5_pw_d01"
+    },
+    {
+      "id": "a5_pw_d02",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} fısıltıyla bir şarkı söyledi. Şarkı bitti, bir daha söyledi. {{companion.name}} sözlerini öğrendi. Üçüncüde birlikte fısıldadılar ve beklemeye devam ettiler.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "natureRequire": [
+        "animal",
+        "fantastic"
+      ],
+      "lengthClass": "solo",
+      "move": "a5_pw_d02"
+    },
+    {
+      "id": "a5_pw_d03",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "\"Oldu mu?\" diye sordu {{child.name}}. \"Daha değil,\" dedi {{companion.name}}. Biraz sonra bu kez {{companion.name}} sordu. \"Daha değil,\" dedi {{child.name}} ve gülüştüler.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "natureRequire": [
+        "animal",
+        "fantastic"
+      ],
+      "lengthClass": "solo",
+      "move": "a5_pw_d03"
+    },
+    {
+      "id": "a5_pw_d04",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}}'in bir ayağı uyuştu. Parmaklarını çorabının içinde oynattı ama yerinden kalkmadı. Gözü hep aynı yerdeydi. {{companion.name}} başını onun dizine koydu.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "natureRequire": [
+        "animal",
+        "fantastic"
+      ],
+      "lengthClass": "solo",
+      "move": "a5_pw_d04"
     }
   ]
 }

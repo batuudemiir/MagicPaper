@@ -752,6 +752,394 @@
       "settingTags": [
         "history"
       ]
+    },
+    {
+      "id": "a5_sk_nas_01",
+      "visual": [
+        {
+          "subject": "discovery",
+          "presence": "present",
+          "states": [
+            "found"
+          ]
+        }
+      ],
+      "visualReview": "reviewed",
+      "text": "Burada gökyüzü çok yakındı. {{child.name}} parmağıyla yıldızdan yıldıza çizgi çekti. Çizgi bir tavşana benzedi. Tam kulaklarını çizecekti ki {{discovery.name}} dikkatini çekti.",
+      "requiredSlots": [
+        "child.name",
+        "discovery.name"
+      ],
+      "settingTags": [
+        "space",
+        "sky"
+      ],
+      "lengthClass": "solo",
+      "move": "a5_sk_nas_01"
+    },
+    {
+      "id": "a5_sk_nas_02",
+      "visual": [
+        {
+          "subject": "discovery",
+          "presence": "present",
+          "states": [
+            "found"
+          ]
+        }
+      ],
+      "visualReview": "reviewed",
+      "text": "{{child.name}} başını geriye atıp yukarı baktı. Biraz başı döndü, güldü. Başını indirince gözüne başka bir şey ilişti. Az ileride {{discovery.name}} vardı.",
+      "requiredSlots": [
+        "child.name",
+        "discovery.name"
+      ],
+      "settingTags": [
+        "space",
+        "sky"
+      ],
+      "discoveryTraits": [
+        "isVisible"
+      ],
+      "lengthClass": "solo",
+      "move": "a5_sk_nas_02"
+    },
+    {
+      "id": "a5_sk_nas_03",
+      "visual": [
+        {
+          "subject": "discovery",
+          "presence": "present",
+          "states": [
+            "found"
+          ]
+        }
+      ],
+      "visualReview": "reviewed",
+      "text": "Işık burada başkaydı, elleri gümüş gibi gösteriyordu. {{child.name}} parmaklarını oynattı, güldü. Sonra elini indirdi, çünkü {{discovery.name}} dikkatini çekmişti.",
+      "requiredSlots": [
+        "child.name",
+        "discovery.name"
+      ],
+      "settingTags": [
+        "space",
+        "sky"
+      ],
+      "lengthClass": "solo",
+      "move": "a5_sk_nas_03"
+    },
+    {
+      "id": "a5_se_nas_01",
+      "visual": [
+        {
+          "subject": "discovery",
+          "presence": "present",
+          "states": [
+            "found"
+          ]
+        }
+      ],
+      "visualReview": "reviewed",
+      "text": "{{child.name}} suya eğilip kendine dil çıkardı. Sudaki yüz de dil çıkardı. Sonra bir dalga geldi, yüzler karıştı. Su durulduğunda {{discovery.name}} dikkatini çekti.",
+      "requiredSlots": [
+        "child.name",
+        "discovery.name"
+      ],
+      "settingTags": [
+        "sea",
+        "beach",
+        "island"
+      ],
+      "lengthClass": "solo",
+      "move": "a5_se_nas_01"
+    },
+    {
+      "id": "a5_se_nas_02",
+      "visual": [
+        {
+          "subject": "discovery",
+          "presence": "present",
+          "states": [
+            "found"
+          ]
+        }
+      ],
+      "visualReview": "reviewed",
+      "text": "Dalgalar gelip gidiyor, her gelişte kuma başka bir çizgi çiziyordu. {{child.name}} çizgilerin üstünden atlıyordu. Son atlayışta durdu. Az ileride {{discovery.name}} vardı.",
+      "requiredSlots": [
+        "child.name",
+        "discovery.name"
+      ],
+      "settingTags": [
+        "sea",
+        "beach",
+        "island"
+      ],
+      "discoveryTraits": [
+        "isVisible"
+      ],
+      "lengthClass": "solo",
+      "move": "a5_se_nas_02"
+    },
+    {
+      "id": "a5_se_nas_03",
+      "visual": [
+        {
+          "subject": "discovery",
+          "presence": "present",
+          "states": [
+            "found"
+          ]
+        }
+      ],
+      "visualReview": "reviewed",
+      "text": "Su öyle berraktı ki {{child.name}} dibindeki taşları sayabiliyordu. Beyaz, gri, bir tane de yeşil. Dördüncü taşa gelmeden {{discovery.name}} dikkatini çekti.",
+      "requiredSlots": [
+        "child.name",
+        "discovery.name"
+      ],
+      "settingTags": [
+        "sea",
+        "beach",
+        "island"
+      ],
+      "lengthClass": "solo",
+      "move": "a5_se_nas_03"
+    },
+    {
+      "id": "a5_sp_nas_01",
+      "occupationExclude": ["baker", "postman", "teacher"],
+      "visual": [
+        {
+          "subject": "discovery",
+          "presence": "present",
+          "states": [
+            "found"
+          ]
+        }
+      ],
+      "visualReview": "reviewed",
+      "text": "{{child.name}} geriye doğru yürüyebilir miyim diye deniyordu. On adım attı, düşmedi. On birincide döndü, çünkü {{discovery.name}} dikkatini çekmişti.",
+      "requiredSlots": [
+        "child.name",
+        "discovery.name"
+      ],
+      "settingTags": [
+        "sports"
+      ],
+      "lengthClass": "solo",
+      "move": "a5_sp_nas_01"
+    },
+    {
+      "id": "a5_sp_nas_02",
+      "occupationExclude": ["baker", "postman", "teacher"],
+      "visual": [
+        {
+          "subject": "discovery",
+          "presence": "present",
+          "states": [
+            "found"
+          ]
+        }
+      ],
+      "visualReview": "reviewed",
+      "text": "{{child.name}} oyun yerinin bir ucundan öbür ucuna sekerek gitti. Tam yarısında ayak değiştirdi. Sonuna varınca nefesini topladı ve baktı. Orada {{discovery.name}} vardı.",
+      "requiredSlots": [
+        "child.name",
+        "discovery.name"
+      ],
+      "settingTags": [
+        "sports"
+      ],
+      "discoveryTraits": [
+        "isVisible"
+      ],
+      "lengthClass": "solo",
+      "move": "a5_sp_nas_02"
+    },
+    {
+      "id": "a5_sp_nas_03",
+      "occupationExclude": ["baker", "postman", "teacher"],
+      "visual": [
+        {
+          "subject": "discovery",
+          "presence": "present",
+          "states": [
+            "found"
+          ]
+        }
+      ],
+      "visualReview": "reviewed",
+      "text": "Hava koşmak için tam kararındaydı, ne sıcak ne soğuk. {{child.name}} kollarını iki yana açıp daireler çizdi. Üçüncü dairede {{discovery.name}} dikkatini çekti ve durdu.",
+      "requiredSlots": [
+        "child.name",
+        "discovery.name"
+      ],
+      "settingTags": [
+        "sports"
+      ],
+      "lengthClass": "solo",
+      "move": "a5_sp_nas_03"
+    },
+    {
+      "id": "a5_wi_nas_01",
+      "occupationExclude": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
+      "visual": [
+        {
+          "subject": "discovery",
+          "presence": "present",
+          "states": [
+            "found"
+          ]
+        }
+      ],
+      "visualReview": "reviewed",
+      "text": "{{child.name}} bir salyangozla aynı yöne gidiyordu. Bir adım attı, bekledi. Salyangoz ona yetişti. İkinci adımı atamadan {{discovery.name}} dikkatini çekti.",
+      "requiredSlots": [
+        "child.name",
+        "discovery.name"
+      ],
+      "settingTags": [
+        "forest",
+        "garden",
+        "mountain",
+        "meadow",
+        "nature",
+        "river",
+        "bridge",
+        "hamlet"
+      ],
+      "lengthClass": "solo",
+      "move": "a5_wi_nas_01"
+    },
+    {
+      "id": "a5_wi_nas_02",
+      "occupationExclude": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
+      "visual": [
+        {
+          "subject": "discovery",
+          "presence": "present",
+          "states": [
+            "found"
+          ]
+        }
+      ],
+      "visualReview": "reviewed",
+      "text": "Rüzgâr otların üstünde dalga dalga dolaşıyordu. {{child.name}} dalgaların nereye gittiğini merak etti ve arkalarından yürüdü. Dalga bitti. Bittiği yerde {{discovery.name}} vardı.",
+      "requiredSlots": [
+        "child.name",
+        "discovery.name"
+      ],
+      "settingTags": [
+        "forest",
+        "garden",
+        "mountain",
+        "meadow",
+        "nature",
+        "river",
+        "bridge",
+        "hamlet"
+      ],
+      "discoveryTraits": [
+        "isVisible"
+      ],
+      "lengthClass": "solo",
+      "move": "a5_wi_nas_02"
+    },
+    {
+      "id": "a5_wi_nas_03",
+      "occupationExclude": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
+      "visual": [
+        {
+          "subject": "discovery",
+          "presence": "present",
+          "states": [
+            "found"
+          ]
+        }
+      ],
+      "visualReview": "reviewed",
+      "text": "{{child.name}} kuşlara laf yetiştirmeye çalışıyordu. Onlar \"cik\" diyor, o da \"cik\" diyordu. Birden kuşlar sustu. O da sustu, çünkü {{discovery.name}} dikkatini çekmişti.",
+      "requiredSlots": [
+        "child.name",
+        "discovery.name"
+      ],
+      "settingTags": [
+        "forest",
+        "garden",
+        "mountain",
+        "meadow",
+        "nature",
+        "river",
+        "bridge",
+        "hamlet"
+      ],
+      "lengthClass": "solo",
+      "move": "a5_wi_nas_03"
+    },
+    {
+      "id": "a5_re_nas_01",
+      "visual": [
+        {
+          "subject": "discovery",
+          "presence": "present",
+          "states": [
+            "found"
+          ]
+        }
+      ],
+      "visualReview": "reviewed",
+      "text": "{{child.name}} renkli balıkların peşinden süzülüyordu. Sarı, mavi, çizgili. Çizgili olan birden döndü ve kaçtı. Onun kaçtığı yerde {{discovery.name}} vardı.",
+      "requiredSlots": [
+        "child.name",
+        "discovery.name"
+      ],
+      "settingTags": [
+        "underwater"
+      ],
+      "discoveryTraits": [
+        "isVisible"
+      ],
+      "lengthClass": "solo",
+      "move": "a5_re_nas_01"
+    },
+    {
+      "id": "a5_re_nas_02",
+      "visual": [
+        {
+          "subject": "discovery",
+          "presence": "present",
+          "states": [
+            "found"
+          ]
+        }
+      ],
+      "visualReview": "reviewed",
+      "text": "Suyun içinde sesler yuvarlaktı, her şey \"blup\" diyordu. {{child.name}} kendi \"blup\"unu denedi. Tam üçüncüsünde {{discovery.name}} dikkatini çekti ve baloncuğu yarım kaldı.",
+      "requiredSlots": [
+        "child.name",
+        "discovery.name"
+      ],
+      "settingTags": [
+        "underwater"
+      ],
+      "lengthClass": "solo",
+      "move": "a5_re_nas_02"
     }
   ],
   "lengthClasses": {

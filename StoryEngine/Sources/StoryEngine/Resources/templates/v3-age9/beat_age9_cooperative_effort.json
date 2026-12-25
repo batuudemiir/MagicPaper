@@ -169,6 +169,213 @@
       ],
       "move": "tp_s910_ce_tp_01",
       "lengthClass": "paired"
+    },
+    {
+      "id": "a9_ce_d01",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": [
+            "together"
+          ]
+        }
+      ],
+      "visualReview": "auto",
+      "text": "\"Sen dur, ben yapayım,\" dedi {{child.name}}. \"Hayır, sen dur, ben yapayım,\" dedi {{companion.name}}. İkisi de durdu ve hiçbir şey olmadı. Gülmeleri bitince işi ikiye böldüler. {{child.name}} ağır yanını aldı, {{companion.name}} dikkat isteyen yanını. Bu kez iş yürüdü.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_ce_d01"
+    },
+    {
+      "id": "a9_ce_d02",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": [
+            "together"
+          ]
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} ile {{companion.name}} bir işaret kararlaştırdılar: bir kez vurmak \"dur\", iki kez vurmak \"devam\" demekti. İlk denemede işaretleri karıştırdılar. İkincide yalnızca bir kez. Üçüncüde hiç konuşmadan sonuna kadar gittiler ve {{child.name}} en sonda sevinçten üç kez vurdu.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_ce_d02"
+    },
+    {
+      "id": "a9_ce_d03",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": [
+            "together"
+          ]
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} yorulduğunda {{companion.name}} devam etti, {{companion.name}} yorulduğunda {{child.name}}. Aralarında konuşup anlaşmamışlardı, öyle denk gelmişti. Bir ara ikisi birden yoruldu. O zaman yan yana oturup kalan kısma baktılar. Kalan kısım, sabahkinin yarısı bile değildi.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_ce_d03"
+    },
+    {
+      "id": "a9_ce2_d01",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": [
+            "together"
+          ]
+        }
+      ],
+      "visualReview": "auto",
+      "text": "\"Hop deyince,\" dedi {{child.name}}. {{companion.name}} \"hop\" dedi ama {{child.name}} güldüğü için geç kaldı. İkinci \"hop\"ta ikisi aynı anda havadaydı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a9_ce2_d01"
+    },
+    {
+      "id": "a9_ce2_d02",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": [
+            "together"
+          ]
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} ile {{companion.name}} yüz yüze durdular. Biri sağa gidince öbürü de o yana gitti, aynaya bakar gibi. Sonunda düzen tuttu.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a9_ce2_d02"
+    },
+    {
+      "id": "a9_ce2_d03",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": [
+            "together"
+          ]
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{companion.name}} yavaşladı, {{child.name}} ona uydu. Sonra {{child.name}} yavaşladı, {{companion.name}} ona uydu. Bir süre sonra kimin kime uyduğu belli olmadı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a9_ce2_d03"
+    },
+    {
+      "id": "a9_ce2_d04",
+      "text": "İkisi yan yana dizildi ve ilk adımı aynı ayakla attı. Beş adım sonra şaştılar, baştan aldılar. Bu kez on ikiye kadar geldiler.",
+      "requiredSlots": [],
+      "lengthClass": "paired",
+      "move": "a9_ce2_d04"
+    },
+    {
+      "id": "a9_ce2_d05",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": [
+            "together"
+          ]
+        }
+      ],
+      "visualReview": "auto",
+      "text": "\"Sen yap, ben bakayım,\" dedi {{child.name}}. {{companion.name}} yaptı, {{child.name}} dizlerine baktı. Sonra yer değiştirdiler ve gördüklerini birbirlerine söylediler.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a9_ce2_d05"
+    },
+    {
+      "id": "a9_ce2_d06",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": [
+            "together"
+          ]
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} bir tekerleme buldu, {{companion.name}} her hecede bir adım attı. Tekerleme bitince oyun da bitiyordu. Tekerlemeyi uzatmaya karar verdiler.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a9_ce2_d06"
+    },
+    {
+      "id": "a9_ce2_d07",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": [
+            "together"
+          ]
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} ellerini çırparak tempo verdi. {{companion.name}} tempoya girince {{child.name}} alkışı bıraktı, çünkü artık ikisinin ayak sesi aynı işi görüyordu.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a9_ce2_d07"
+    },
+    {
+      "id": "a9_ce2_d08",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": [
+            "together"
+          ]
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{companion.name}} düştüğü yerden \"Bir daha!\" diye seslendi. {{child.name}} zaten yerini almıştı. Bu kez birbirlerine bakarak başladılar ve sonuna kadar geldiler.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a9_ce2_d08"
     }
   ]
 }
