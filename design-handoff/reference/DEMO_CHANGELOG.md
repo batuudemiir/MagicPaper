@@ -6,6 +6,7 @@
 - Gökyüzü, Deniz, Sporlar, Vahşi doğa, Şehir, Ülke ve Tarih masallarının orta sayfaları da kendi dünyasını anlatıyor.
 - Adı Yağmur, Deniz ya da Toprak olan çocuğun masalında bu sözcükler düz anlamıyla kullanılmıyor (başka satır varsa).
 - Sporlar masalı yalnızca oyun alanlarında geçiyor.
+- Yeni ilk sayfa satırları da nesne resmini gösteriyor; resimli masal oranı her yaşta %39-43.
 - Yeni nesne ve mekânların resmi yok.
 
 ### 2026-12-24 · claude/project-thread-0p1ish · Büyükler için ve Ayarlar, yeni düzen

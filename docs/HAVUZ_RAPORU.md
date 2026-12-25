@@ -435,3 +435,16 @@ Hep aynı konuyu seçen çocuğun 10-20. masallarında tanıdık satır oranı, 
 - Sporlar artık yalnızca oyun alanlarında geçiyor; pazarda ve ormanda geçmiyor.
 - Çocuğun ya da arkadaşın adı satırda düz sözcük olarak geçiyorsa ("yağmur başlamıştı", çocuk Yağmur) motor başka satır seçiyor.
 - Motor okunmuş dünya satırını artık öne almıyor.
+
+### İlk sayfanın resmi
+
+İlk sayfadaki nesne resmi yalnızca tek tek onaylanmış satırlarda çıkar (`reviewed-discovery-art-wave4-v2.json`). Yeni satırlar eklenince onaylı satırlar seyrek seçildi ve resimli masal oranı düştü. 125 satır okunup listeye alındı. Resimli masal oranı (her yaşta bütün konular, konu başına 40 masal):
+
+| Yaş | Havuz büyümeden | Liste güncellenmeden | Şimdi |
+|---|---|---|---|
+| 3-4 | %8 | %0 | %43 |
+| 5-6 | %33 | %3 | %39 |
+| 7-8 | %27 | %3 | %40 |
+| 9-10 | %27 | %2 | %39 |
+
+Sporlar bu ortalamanın dışında: 3-4 yaşta %58'den %40'a, 5-6 yaşta %85'ten %30'a indi, çünkü yeni oyuncakların resmi yok. Yeni bir ilk sayfa satırı eklenince `testEveryOpeningLineThatNamesTheDiscoveryHasAnArtDecision` karar ister.
