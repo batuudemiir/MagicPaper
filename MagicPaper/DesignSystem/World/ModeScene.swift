@@ -33,8 +33,8 @@ struct ModeScene: View {
                     .rotationEffect(.degrees(heroTilt), anchor: heroAnchor)
                     .offset(y: heroLift * height)
                     .scaleEffect(onCover ? 0.86 : 1, anchor: UnitPoint(x: 0.5, y: 0.72))
-                    .scaleEffect(1 - 0.58 * away)
-                    .offset(x: 0.29 * width * away, y: -0.09 * height * away)
+                    .scaleEffect(1 - far.shrink * away)
+                    .offset(x: far.x * width * away, y: far.y * height * away)
                 layer("front")
             }
             .frame(width: width, height: height)
@@ -77,6 +77,11 @@ struct ModeScene: View {
         case .learning: (out ? 4 : 0) - (isStirred ? 6 : 0)
         case .adventure: out ? 2.5 : 0
         }
+    }
+
+    /// Göğe çekilen öznenin yeri. Büyüteç biraz daha küçük ve kenarda: böceğe kulak binmesin.
+    private var far: (shrink: CGFloat, x: CGFloat, y: CGFloat) {
+        mode == .learning ? (0.64, 0.335, -0.1) : (0.58, 0.29, -0.09)
     }
 
     /// Boyun payı; eksi yukarı.
