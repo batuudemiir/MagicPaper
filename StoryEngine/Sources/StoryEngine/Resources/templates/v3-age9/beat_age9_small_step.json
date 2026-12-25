@@ -89,6 +89,105 @@
       ],
       "lengthClass": "solo",
       "move": "a9_ss_06"
+    },
+    {
+      "id": "a9_ss_d01",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} ayağını kaldırdı ve biraz havada tuttu. Ayağı da nereye ineceğini merak ediyordu. Sonra indi. Yumuşak bir ses çıktı, hepsi o. {{child.name}} öbür ayağını onun yanına getirdi. \"Bu bir,\" dedi. {{companion.name}} biri aklında tuttu.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "afterBeat": [
+        "prepare"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_ss_d01"
+    },
+    {
+      "id": "a9_ss_d02",
+      "text": "{{child.name}} önce cebindeki düğmeyi yuvarladı. Düğme gitti, durdu, bir şey olmadı. Sonra kendisi bir adım attı ve düğmenin yanında durdu. Onu yerden aldı, cebine attı. Demek ki buraya kadar gelinebiliyordu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "afterBeat": [
+        "prepare"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_ss_d02"
+    },
+    {
+      "id": "a9_ss_d03",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "İlk adım o kadar küçüktü ki {{companion.name}} görmedi. \"Ne zaman başlıyorsun?\" diye sordu. \"Başladım,\" dedi {{child.name}} ve ayağının ucunu gösterdi. Bir karış ilerideydi. {{companion.name}} eğilip o karışa baktı. \"Evet,\" dedi, \"burası yeni.\"",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "afterBeat": [
+        "prepare"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_ss_d03"
+    },
+    {
+      "id": "a9_ss_d04",
+      "text": "{{child.name}} üçe kadar sayıp üçte adım atacaktı. İkide attı. Kendisi de şaşırdı. Ayağı beklemekten sıkılmış olmalıydı. Yere sağlam basıyordu, dizi dümdüzdü. {{child.name}} saymanın geri kalanını orada, yeni yerinde tamamladı: \"Üç.\"",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "afterBeat": [
+        "prepare"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_ss_d04"
+    },
+    {
+      "id": "a9_ss_d05",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} elini {{companion.name}}'in omzuna koydu, bir adım attı, elini çekti. El havada kaldı, sonra yavaşça indi. Adım yerinde duruyordu. \"Şimdi elsiz,\" dedi ve bir küçük adım daha attı. {{companion.name}} hiç kıpırdamadan arkasından baktı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "afterBeat": [
+        "prepare"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_ss_d05"
+    },
+    {
+      "id": "a9_ss_d06",
+      "text": "Bir adım, yarısı kadar bir adım daha. {{child.name}} orada durdu ve burnundan uzun bir soluk verdi. Buradan bakınca geldiği yer de gideceği yer de görünüyordu. Geldiği yere el salladı. Gideceği yere henüz sallamadı, onu sonraya bıraktı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "afterBeat": [
+        "prepare"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_ss_d06"
     }
   ]
 }

@@ -184,6 +184,206 @@
       ],
       "move": "tp_s78_ce_tp_01",
       "lengthClass": "paired"
+    },
+    {
+      "id": "a7_ce_d01",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": [
+            "together"
+          ]
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} ile {{companion.name}} aynı anda başladı ve birbirine çarptı. Gülüp baştan aldılar. Bu kez önce {{companion.name}} gitti, {{child.name}} üçe kadar sayıp arkasından geldi. İş yürüdü.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_ce_d01"
+    },
+    {
+      "id": "a7_ce_d02",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": [
+            "together"
+          ]
+        }
+      ],
+      "visualReview": "auto",
+      "text": "\"Ben yorulunca sen, sen yorulunca ben,\" dedi {{child.name}}. {{companion.name}} bunu beğendi. Sırayla çalıştılar. Bir ara kimin sırası olduğunu karıştırdılar ve ikisi birden yaptı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_ce_d02"
+    },
+    {
+      "id": "a7_ce2_d01",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": [
+            "together"
+          ]
+        }
+      ],
+      "visualReview": "auto",
+      "text": "\"Hop deyince,\" dedi {{child.name}}. {{companion.name}} \"hop\" dedi, ikisi aynı anda havalandı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a7_ce2_d01"
+    },
+    {
+      "id": "a7_ce2_d02",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": [
+            "together"
+          ]
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} ile {{companion.name}} yan yana durdu ve ilk adımı aynı ayakla attı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a7_ce2_d02"
+    },
+    {
+      "id": "a7_ce2_d03",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": [
+            "together"
+          ]
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{companion.name}} hızlanınca {{child.name}} hızlandı, {{companion.name}} yavaşlayınca {{child.name}} yavaşladı. Sonunda düzen tuttu.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a7_ce2_d03"
+    },
+    {
+      "id": "a7_ce2_d04",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": [
+            "together"
+          ]
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} bir tekerleme söyledi, {{companion.name}} her hecede bir kez sekti.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a7_ce2_d04"
+    },
+    {
+      "id": "a7_ce2_d05",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": [
+            "together"
+          ]
+        }
+      ],
+      "visualReview": "auto",
+      "text": "Önce {{companion.name}} yaptı, sonra {{child.name}}. Üçüncüsünü ikisi birlikte, hiç durmadan yaptı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a7_ce2_d05"
+    },
+    {
+      "id": "a7_ce2_d06",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": [
+            "together"
+          ]
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} el çırptı, {{companion.name}} o sese uydu. Beşinci çırpışta hiç şaşmadılar.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a7_ce2_d06"
+    },
+    {
+      "id": "a7_ce2_d07",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": [
+            "together"
+          ]
+        }
+      ],
+      "visualReview": "auto",
+      "text": "Yüz yüze durdular. {{child.name}} sağa eğilince {{companion.name}} o yana eğildi, ayna gibi.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a7_ce2_d07"
+    },
+    {
+      "id": "a7_ce2_d08",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": [
+            "together"
+          ]
+        }
+      ],
+      "visualReview": "auto",
+      "text": "\"Sen say, ben zıplayayım,\" dedi {{companion.name}}. {{child.name}} yirmiye kadar saydı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a7_ce2_d08"
     }
   ]
 }

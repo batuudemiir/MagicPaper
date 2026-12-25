@@ -146,6 +146,8 @@ public struct ContentCatalogLoader: Sendable {
         }
 
         let isPackageBundle = url.path.contains("StoryEngine_StoryEngine.bundle")
+            // Linux derlemesi paketin kaynak klasörünü bu adla kurar.
+            || url.path.contains("StoryEngine_StoryEngine.resources")
         let source: CatalogLoadReport.Source = isPackageBundle
             ? .packageBundle(url.lastPathComponent)
             : .otherBundle(url.path)

@@ -483,6 +483,415 @@
       ],
       "lengthClass": "solo",
       "move": "a7_aha_06"
+    },
+    {
+      "id": "a7_ah_d01",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} {{companion.name}}'in yanına oturdu. \"Ben üç yere baktım,\" dedi, \"dördüncüyü bulamıyorum.\" {{companion.name}} biraz düşündü ve hiç konuşulmayan bir yeri gösterdi. {{child.name}} oraya bakmayı akıl etmemişti.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "afterBeat": [
+        "first_attempt"
+      ],
+      "natureRequire": [
+        "animal",
+        "fantastic"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_ah_d01"
+    },
+    {
+      "id": "a7_jb_d01",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{companion.name}} tepsiyi bıraktı ve soruyu sonuna kadar dinledi. \"Ben ekmeğin altına vururum,\" dedi. \"Tok ses gelirse olmuştur.\" {{child.name}} sorusuna bir de kulağıyla bakmayı düşündü.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "natureRequire": [
+        "person"
+      ],
+      "occupationRequire": [
+        "baker"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_jb_d01"
+    },
+    {
+      "id": "a7_jb_d02",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "\"Bir şeyi anlamayınca ne yaparsın?\" diye sordu {{child.name}}. \"Bir tane daha pişiririm,\" dedi {{companion.name}}. \"Ama bu kez başından ayrılmam.\" {{child.name}} başa döndü ve bu kez gözünü ayırmadı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "natureRequire": [
+        "person"
+      ],
+      "occupationRequire": [
+        "baker"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_jb_d02"
+    },
+    {
+      "id": "a7_jb_d03",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{companion.name}} iki simit gösterdi. Biri koyu, biri açık renkti. \"Aynı hamur,\" dedi, \"peki ne farklı?\" {{child.name}} düşündü: fırındaki yerleri. Kendi sorusuna da böyle baktı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "natureRequire": [
+        "person"
+      ],
+      "occupationRequire": [
+        "baker"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_jb_d03"
+    },
+    {
+      "id": "a7_jb_d04",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} sorusunu anlatırken {{companion.name}} un eliyordu. \"İri parçalar elekte kalır,\" dedi. \"Sen de soruyu bir ele.\" {{child.name}} önce emin olmadıklarını ayırdı. Geriye üç şey kaldı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "natureRequire": [
+        "person"
+      ],
+      "occupationRequire": [
+        "baker"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_jb_d04"
+    },
+    {
+      "id": "a7_jt_d01",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{companion.name}} bir zarfı ışığa tuttu. \"Yazı silinmişse ben pula bakarım,\" dedi. \"Bir yer kapalıysa başka yerden okurum.\" {{child.name}} bulduğunu elinde çevirdi ve hiç bakmadığı yanını gördü.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "natureRequire": [
+        "person"
+      ],
+      "occupationRequire": [
+        "postman"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_jt_d01"
+    },
+    {
+      "id": "a7_jt_d02",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "\"Yanlış kapıyı çaldığın oldu mu?\" diye sordu {{child.name}}. {{companion.name}} güldü. \"Dün iki kez,\" dedi. \"O kapıları listemden sildim, liste kısaldı.\" {{child.name}} defterindeki olmayanları tek tek sildi.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "natureRequire": [
+        "person"
+      ],
+      "occupationRequire": [
+        "postman"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_jt_d02"
+    },
+    {
+      "id": "a7_jt_d03",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{companion.name}} soruyu yürürken dinledi, çünkü yürürken daha iyi düşünürdü. Üçüncü köşede durdu. \"Bunu en son kim görmüş olabilir?\" dedi. {{child.name}} bunu hiç sormamıştı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "natureRequire": [
+        "person"
+      ],
+      "occupationRequire": [
+        "postman"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_jt_d03"
+    },
+    {
+      "id": "a7_jt_d04",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{companion.name}} çantasından boş bir zarf çıkardı. \"Sorunu buraya yaz, sonra kendin aç,\" dedi. {{child.name}} yazdı, kapattı, açtı. Kendi yazısını okuyunca bir yerin eksik olduğunu gördü.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "natureRequire": [
+        "person"
+      ],
+      "occupationRequire": [
+        "postman"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_jt_d04"
+    },
+    {
+      "id": "a7_jo_d01",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "\"Bunu bana değil, beş yaşında birine anlatır gibi anlat,\" dedi {{companion.name}}. {{child.name}} anlattı. Tam ortasında takıldı, bir daha denedi. Demek bilmediği yer tam orasıydı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "natureRequire": [
+        "person"
+      ],
+      "occupationRequire": [
+        "teacher"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_jo_d01"
+    },
+    {
+      "id": "a7_jo_d02",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{companion.name}} tebeşirle bir daire çizdi. \"Bildiklerin içeri, merak ettiklerin dışarı,\" dedi. {{child.name}} yazdıkça dairenin içi doldu. Dışarıda tek bir soru kaldı ve o soru kolaydı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "natureRequire": [
+        "person"
+      ],
+      "occupationRequire": [
+        "teacher"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_jo_d02"
+    },
+    {
+      "id": "a7_jo_d03",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} sorusunu sordu. {{companion.name}} \"Bir tahminin var mı?\" dedi. Vardı, ama {{child.name}} yanlış olmasından çekiniyordu. \"Yanlış tahmin de işe yarar,\" dedi {{companion.name}}. {{child.name}} söyledi ve oradan başladılar.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "natureRequire": [
+        "person"
+      ],
+      "occupationRequire": [
+        "teacher"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_jo_d03"
+    },
+    {
+      "id": "a7_jo_d04",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{companion.name}} cevabı biliyordu ama dudağını ısırdı. \"Üç kez sor, birincisini ben sayarım,\" dedi. {{child.name}} soruyu başka sözlerle yeniden sordu. Üçüncüsünde cevap sorunun içindeydi.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "natureRequire": [
+        "person"
+      ],
+      "occupationRequire": [
+        "teacher"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_jo_d04"
+    },
+    {
+      "id": "a7_jc_d01",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{companion.name}} yere beş taş dizdi. \"Her taş bir adım,\" dedi. \"Şimdi hangisinde takıldığını göster.\" {{child.name}} dördüncüyü gösterdi. İlk üçü zaten oluyordu, geriye bir yer kalmıştı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "natureRequire": [
+        "person"
+      ],
+      "occupationRequire": [
+        "coach"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_jc_d01"
+    },
+    {
+      "id": "a7_jc_d02",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "\"Benim de yapamadığım şeyler var,\" dedi {{companion.name}} ve tek ayak üstünde sallandı. \"Bak, gözümü bir yere dikince duruyorum.\" {{child.name}} bu kez gözünü tek bir yerden ayırmadı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "natureRequire": [
+        "person"
+      ],
+      "occupationRequire": [
+        "coach"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_jc_d02"
+    },
+    {
+      "id": "a7_jc_d03",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{companion.name}} soruyu dinledi, sonra {{child.name}}'e kollarını indirmesini söyledi. \"Omuzların kulağına değiyor,\" dedi. {{child.name}} omuzlarını indirdi. Rahatlayınca soruya da daha rahat baktı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "natureRequire": [
+        "person"
+      ],
+      "occupationRequire": [
+        "coach"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_jc_d03"
+    },
+    {
+      "id": "a7_jc_d04",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "\"Tersinden yapalım,\" dedi {{companion.name}}. \"Sondan başa doğru.\" {{child.name}} önce güldü, sonra denedi. Sondan geriye gidince en başta atladığı küçük şeyi gördü.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "natureRequire": [
+        "person"
+      ],
+      "occupationRequire": [
+        "coach"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_jc_d04"
     }
   ]
 }

@@ -109,6 +109,63 @@
       ],
       "lengthClass": "solo",
       "move": "a7_fc_08"
+    },
+    {
+      "id": "a7_fc_d01",
+      "text": "{{child.name}} ikinci adımda kollarını iki yana açtı. Üçüncüde burnu kaşındı ve bir kolunu indirdi. Dördüncüde öbürünü de indirdi. Artık düz yolda yürür gibi yürüyordu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "afterBeat": [
+        "small_step"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_fc_d01"
+    },
+    {
+      "id": "a7_fc_d02",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "\"Dizlerim titriyor,\" dedi {{child.name}}. {{companion.name}} baktı. \"Ama yürüyorlar,\" dedi. {{child.name}} güldü ve bir adım daha attı. Biraz sonra titreme durmuştu.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "afterBeat": [
+        "small_step"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_fc_d02"
+    },
+    {
+      "id": "a7_fc_d03",
+      "text": "{{child.name}} bildiği tek şarkının ilk satırını söyledi, çünkü gerisini hatırlamıyordu. Aynı satırı beş kez söyledi. Beşincide başını kaldırdı ve karşıya vardığını gördü.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "afterBeat": [
+        "small_step"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_fc_d03"
+    },
+    {
+      "id": "a7_fc_d04",
+      "text": "Tam ortada {{child.name}} durdu. Geriye de aynı uzaklık vardı, ileriye de. Ayakkabısının ucuna baktı. Ucu ileriyi gösteriyordu. {{child.name}} o yana yürüdü.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "afterBeat": [
+        "small_step"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_fc_d04"
     }
   ]
 }

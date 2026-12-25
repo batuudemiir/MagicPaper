@@ -63,6 +63,82 @@
       ],
       "lengthClass": "paired",
       "move": "a3_fc_05"
+    },
+    {
+      "id": "a3_fc_d01",
+      "text": "Sonra iki adım. Sonra üç. {{child.name}} sayıyordu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "afterBeat": [
+        "small_step"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_fc_d01"
+    },
+    {
+      "id": "a3_fc_d02",
+      "text": "Başını kaldırdı ve yürümeye devam etti.",
+      "requiredSlots": [],
+      "afterBeat": [
+        "small_step"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_fc_d02"
+    },
+    {
+      "id": "a3_fc_d03",
+      "text": "\"Ben önden giderim,\" dedi {{child.name}}. Ve gitti.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "afterBeat": [
+        "small_step"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_fc_d03"
+    },
+    {
+      "id": "a3_fc_d04",
+      "text": "Bir şarkı tutturdu, söyleye söyleye yürüdü.",
+      "requiredSlots": [],
+      "afterBeat": [
+        "small_step"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_fc_d04"
+    },
+    {
+      "id": "a3_fc_d05",
+      "text": "Kollarını sallaya sallaya öbür tarafa yürüdü.",
+      "requiredSlots": [],
+      "afterBeat": [
+        "small_step"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_fc_d05"
+    },
+    {
+      "id": "a3_fc_d06",
+      "text": "Artık ayağına bakmıyordu, hep ileriye bakıyordu.",
+      "requiredSlots": [],
+      "afterBeat": [
+        "small_step"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_fc_d06"
+    },
+    {
+      "id": "a3_fc_d07",
+      "text": "\"Bir tane daha!\" dedi {{child.name}}. Bir adım daha attı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "afterBeat": [
+        "small_step"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_fc_d07"
     }
   ]
 }

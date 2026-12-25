@@ -189,6 +189,78 @@
       ],
       "move": "tp_s78_in_tp_01",
       "lengthClass": "paired"
+    },
+    {
+      "id": "a7_in_d01",
+      "text": "{{child.name}} yere değil ileriye bakınca ayakları düzeldi. Bir daha denedi, yine öyleydi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a7_in_d01"
+    },
+    {
+      "id": "a7_in_d02",
+      "text": "\"Nefesimi tutuyormuşum!\" dedi {{child.name}}. Nefesini verince omuzları indi, hareket kolaylaştı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a7_in_d02"
+    },
+    {
+      "id": "a7_in_d03",
+      "text": "{{child.name}} topuğuyla değil, parmak ucuyla itti. Bu kez daha uzağa gitti.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a7_in_d03"
+    },
+    {
+      "id": "a7_in_d04",
+      "text": "{{child.name}} küçük adımlarla dönünce devrilmedi. Büyük adımla dönünce hep devriliyordu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a7_in_d04"
+    },
+    {
+      "id": "a7_in_d05",
+      "text": "{{child.name}} kollarını gevşetti. Gevşek kolla hareket çok daha uzun sürdü.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a7_in_d05"
+    },
+    {
+      "id": "a7_in_d06",
+      "text": "İnerken dizlerini büktü {{child.name}}. Ayakları yere neredeyse hiç ses çıkarmadan değdi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a7_in_d06"
+    },
+    {
+      "id": "a7_in_d07",
+      "text": "{{child.name}} aynı şeyi yavaşça yaptı ve nerede kaydığını sonunda gördü.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a7_in_d07"
+    },
+    {
+      "id": "a7_in_d08",
+      "text": "Hep sola devriliyordu. {{child.name}} sağ kolunu kaldırdı ve bu kez devrilmedi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a7_in_d08"
     }
   ]
 }

@@ -89,6 +89,132 @@
       ],
       "lengthClass": "solo",
       "move": "a9_pr_06"
+    },
+    {
+      "id": "a9_pr_d01",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} ceplerini boşalttı ve neye ihtiyacı olmadığına karar verdi. Kalem kalsındı, düğme kalsındı. Buruşuk bilet de kalsındı. Hepsini {{companion.name}}'e verdi. Cepleri boşalınca olduğu yerde iki kez zıpladı. Hafiflemişti, hiç ses de çıkmıyordu.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "afterBeat": [
+        "hesitate"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_pr_d01"
+    },
+    {
+      "id": "a9_pr_d02",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} ayağının nereye geleceğini uzaktan işaretledi: önce şu koyu yer, sonra yanındaki açık yer, sonra bir tane daha. Üçünü sırayla parmağıyla gösterdi. {{companion.name}} sırayı tekrar etti. Bir yeri karıştırdı ve {{child.name}} düzeltti. Artık ezberindeydi.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "afterBeat": [
+        "hesitate"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_pr_d02"
+    },
+    {
+      "id": "a9_pr_d03",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} hareketi önce düz yerde denedi. Kollarını açtı, bir ayağını kaldırdı, beşe kadar bekledi. İkinci denemede ona kadar bekledi. Sonra {{companion.name}} denedi ve üçte devrildi. {{child.name}} onu kaldırdı, üstünü silkeledi. \"Tamam,\" dedi. \"Şimdi gerçeği.\"",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "afterBeat": [
+        "hesitate"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_pr_d03"
+    },
+    {
+      "id": "a9_pr_d04",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "\"Bana üç şey söyle,\" dedi {{child.name}}. {{companion.name}} düşündü. \"Yavaş git. Önüne bak. İstersen dur.\" {{child.name}} üçünü de parmaklarına yerleştirdi: baş parmak yavaş, işaret parmağı ön, orta parmak dur. Sonra elini yumruk yaptı ve üçünü de içinde tuttu.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "afterBeat": [
+        "hesitate"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_pr_d04"
+    },
+    {
+      "id": "a9_pr_d05",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} atkısını çıkarıp katladı, saçını topladı, kollarını iki kez kıvırdı. {{companion.name}} her birinde başını salladı, sanki bir listeye bakıyordu. Yapılacak bir şey kalmayınca {{child.name}} kendi ellerine baktı. Elleri ne yapacağını biliyor gibi duruyordu.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "afterBeat": [
+        "hesitate"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_pr_d05"
+    },
+    {
+      "id": "a9_pr_d06",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} nerede duracağını önceden seçti. İlk mola yakındaydı, ikincisi biraz ötede. Üçüncü molanın yanında {{companion.name}} bekleyecekti. \"Orada mısın diye bakacağım,\" dedi {{child.name}}. {{companion.name}} yerine geçti ve bir kez seslendi, sesinin geldiğini göstermek için.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "afterBeat": [
+        "hesitate"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_pr_d06"
     }
   ]
 }
