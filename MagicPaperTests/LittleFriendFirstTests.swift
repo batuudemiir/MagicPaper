@@ -46,6 +46,17 @@ final class LittleFriendFirstTests: XCTestCase {
         }
     }
 
+    /// Ana sayfadaki günün konuğu: arkadaş seçilmiş gelir, yalnız tür sorulur;
+    /// geri dönünce başka arkadaş seçilebilir (26 Aralık 2026).
+    func testTheGuestFromHomeSkipsTheFriendQuestion() {
+        var path = StoryCreationSteps.LittlePath(friendID: yildiz)
+        XCTAssertEqual(path.step, .mode)
+        XCTAssertEqual(path.companionID, yildiz)
+        XCTAssertEqual(path.chooseMode(.bedtime), .begin)
+        XCTAssertEqual(path.back(), .show(.friend))
+        XCTAssertEqual(path.companionID, yildiz)
+    }
+
     /// Geri seçimleri korur; ilk adımda akışı kapatır.
     func testBackKeepsChoices() {
         var path = StoryCreationSteps.LittlePath()

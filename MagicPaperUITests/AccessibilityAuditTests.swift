@@ -42,7 +42,6 @@ final class AccessibilityAuditTests: XCTestCase {
             // Sayfa noktaları ve adım göstergesi yalnızca bilgi verir, dokunulmaz.
             return element?.elementType == .other
         case .dynamicType, .textClipped:
-            // `HomeStatLine`, sığmazsa alt alta düşen `ViewThatFits`; denetim bunu sezemiyor.
             // Arama kutusu sistemin `TextField`'ı.
             // "Yarım" kapak rozeti bilerek `xxLarge` ile sınırlı: kapağın üstüne oturur.
             // Alt çubuğun yazısı bilerek `xLarge` ile sınırlı; büyük yazıda basılı

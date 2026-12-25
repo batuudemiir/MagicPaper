@@ -132,6 +132,20 @@ enum MP {
         static let filizYaprak  = Color(hex: 0x6CB868)
         static let cadirIc      = Color(hex: 0x6B3D25)
 
+        // Ana sayfanın çayırı (karar: 26 Aralık 2026, Batuhan): günün dört saatinde gök,
+        // çayır ve kâğıt; Buluşma Ağacı'nın üç yaprağı. Yalnızca `C.Meadow` okur.
+        static let cayirGok   = [Color(hex: 0xFBD3C4), Color(hex: 0xA9D3F5), Color(hex: 0xF5A67C), Color(hex: 0x33205A)]
+        static let cayirCimen = [Color(hex: 0xC3E5C6), Color(hex: 0xB5E0BD), Color(hex: 0xDCD08F), Color(hex: 0x4D3589)]
+        static let cayirKagitAksam = Color(hex: 0xFFF4E4)
+        static let cayirKagitGece  = Color(hex: 0x3F2672)
+        static let cayirKartGece   = Color(hex: 0x55388F)
+        static let cayirYaprak      = [yaprak300, Color(hex: 0x6CC08B), Color(hex: 0x8FD3A0)]
+        static let cayirYaprakAksam = [Color(hex: 0x8A9A4E), Color(hex: 0xA3AB55), Color(hex: 0xC0BD66)]
+        static let cayirYaprakGece  = [Color(hex: 0x46307C), Color(hex: 0x5A3F9C), Color(hex: 0x7354BA)]
+        static let cayirGunes      = Color(hex: 0xFFD970)
+        static let cayirGunesAksam = Color(hex: 0xFFE2A0)
+        static let cayirKovuk      = Color(hex: 0x6B4027)
+
         // Mürekkep — tüm metin
         static let murekkep900 = Color(hex: 0x2E1E3E)
         /// Ragi'nin göz bandı ve kirpiği (karakter sayfası).
@@ -537,6 +551,52 @@ enum MP {
             static let stitch = Palette.murekkep300
             static let shine = Palette.kagit0.opacity(0.25)
             static let books = [purple, orange, teal, pink, gold, blue]
+        }
+
+        /// Ana sayfanın çayırı (`Screens/Home/HomeMeadow`; karar: 26 Aralık 2026, Batuhan).
+        /// Diziler `HomeScenePhase` sırasıyla: sabah, gündüz, akşam, gece. Yazı gündüz
+        /// mürekkep, gece beyaz (her zeminde ≥ 4.5:1, `HomeMeadowRulesTests`).
+        enum Meadow {
+            static let sky   = Palette.cayirGok
+            static let grass = Palette.cayirCimen
+            static let paper = [Palette.kagit50, Palette.kagit50, Palette.cayirKagitAksam, Palette.cayirKagitGece]
+            static let ink = Palette.murekkep900
+            static let inkNight = Palette.kagit0
+            /// Başlığın üstündeki küçük yazı.
+            static let accent = Palette.mor600
+            static let accentNight = Palette.mor100
+            /// Kâğıttaki ikinci satır.
+            static let muted = MPColor.textSecondary
+            static let mutedNight = Palette.mor100
+            static let card = Palette.kagit0
+            static let cardNight = Palette.cayirKartGece
+            static let cardEdge = Palette.mor100
+            static let cardEdgeNight = Palette.geceDerin
+            static let track = Palette.mor50
+            static let trackNight = Palette.cayirKagitGece
+
+            static let sun = Palette.cayirGunes
+            static let sunEvening = Palette.cayirGunesAksam
+            static let halo = Palette.kagit0.opacity(0.28)
+            static let cloud = Palette.kagit0.opacity(0.85)
+            static let star = Palette.hardal300
+            static let trunk = Palette.govde
+            static let trunkNight = Palette.mor900
+            static let leaves = Palette.cayirYaprak
+            static let leavesEvening = Palette.cayirYaprakAksam
+            static let leavesNight = Palette.cayirYaprakGece
+            static let shine = Palette.kagit0.opacity(0.14)
+            static let hollow = Palette.cayirKovuk
+            static let lamp = Palette.isikSicak
+            static let books = [Palette.gul400, Palette.yaprak300, Palette.mor500]
+
+            /// Kitabın arka kapağı ve sayfaları.
+            static let bookBack = Palette.mor900
+            static let bookPages = Palette.kagit100
+            static let spine = Palette.murekkep900.opacity(0.19)
+            static let spineShine = Palette.kagit0.opacity(0.16)
+            static let ribbon = Palette.mercan400
+            static let bubble = Palette.kagit0
         }
 
         /// Masal ailem kuklaları (karar: 23 Aralık 2026, Batuhan): her görünümün
@@ -1260,6 +1320,8 @@ enum MP {
         static let nightRise = Animation.easeInOut(duration: 1.2)
         /// Masal türü karosu: resim derinleşir, sayfa bu anda açılır.
         static let modeOpen: Double = 0.3
+        /// Ana sayfada konuğun balonu bu kadar durur, sn.
+        static let guestTalk: Double = 7
 
         static let sink: CGFloat = 2
         static let scale: CGFloat = 0.96

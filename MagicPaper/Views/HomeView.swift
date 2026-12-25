@@ -4,24 +4,14 @@ import SwiftUI
 ///
 /// Tek soru: "Bu akşam ne okuyoruz?" (karar 7 Kasım 2026).
 ///
-/// 23 Kasım 2026 (İrem, yeni düzen; prototip `design-preview/app/home.js`,
-/// bileşenler `MPHomeBoard.swift`): üstte mor gökten beyaza inen başlık; solda
-/// menü, sağda bildirim ve arama (`MPCircleButton`), "Merhaba, <ad>" ve üç bilgi kartı (yıldız, okuma günü, masallar). Ortada koyu mor bu
-/// akşamın kartı (Ragi'nin ayakları kartın alt çizgisinde), altında "Yeni bir
-/// masal yaz" liste satırları ve varsa devam eden seri. Gece/gündüz sahnesi yok.
+/// 26 Aralık 2026 (Batuhan; oynanabilir taslağı "onaylıyorum"): üstte Masal Çayırı
+/// (`HomeMeadow`): Buluşma Ağacı, ortada bu akşamın kitabı, solda Ragi, sağda günün
+/// konuğu. Altı düz zemin, üç bölüm: "Yeni bir masal yaz", "Devam et", "Bir masal
+/// seç" (`HomeSections`). Yıldız, gün ve okuma yolculuğu Profil'de. Önceki
+/// düzenler için git geçmişi.
 ///
-/// 26 Kasım 2026 (Batuhan): mor gök gradienti kalktı, başlık düz kâğıtta ve
-/// koyu yazıyla; İrem'in öğeleri ve dizilimi kaldı. Bu akşamın kartı boyalı
-/// kapakla kahraman öğe oldu; altına haftanın okuma günleri ve Masallar'dan
-/// haftanın seçkisi eklendi. Zil "Yenilikler" sayfasını açar (`HomeNews`).
-///
-/// 27 Kasım 2026 (Batuhan: "bir şeyler eksik, tam profesyonel bir app gibi"):
-/// başlık yeniden boyalı manzara (gradient değil, illüstrasyon; tek Ragi orada),
-/// bu akşamın kartı kapaklı ve Ragi'siz, resimli mod karoları, yarım kalanlar,
-/// haftanın seçkisi ve Originals rafları. Önceki düzenler için git geçmişi.
-///
-/// Veri `HomeFeedStore`'dan (21 Kasım, A3/A4): selam, bu akşamın durumu, yıldız,
-/// gün, masal sayısı ve seri kartı; saat ve kaynaklar değişince yenilenir.
+/// Veri `HomeFeedStore`'dan (21 Kasım, A3/A4): selam, bu akşamın durumu ve seri;
+/// saat ve kaynaklar değişince yenilenir.
 struct HomeView: View {
     @EnvironmentObject private var app: MPAppState
     @EnvironmentObject private var settings: MPSettingsStore
@@ -31,6 +21,7 @@ struct HomeView: View {
     @ObservedObject private var badgeNews = MPBadgeNews.shared
     /// Ekranın kararları ve canlı verisi (`HomeFeed`).
     @StateObject private var feedStore = HomeFeedStore()
+    @ObservedObject private var series = SeriesManager.shared
     private var feed: HomeFeed { feedStore.feed }
     @AppStorage(FirstRunView.firstStoryIDKey) private var firstStoryID = ""
     /// Manzara saat çubuğunun altından çıktı mı.
@@ -54,7 +45,7 @@ struct HomeView: View {
         // yok sayar, düğmeler güvenli alanın altından başlar.
         GeometryReader { geo in
             MPTabScroll(tab: .home, ownsBackdrop: true) {
-                content(topInset: geo.safeAreaInsets.top)
+                content(geo)
             }
             .ignoresSafeArea(edges: .top)
             // Kaydırınca içerik saatin arkasından geçmesin (9 Aralık incelemesi).
@@ -62,7 +53,7 @@ struct HomeView: View {
                 MPStatusBarBackdrop(visible: pastScene)
             }
         }
-        .background(MPColor.backgroundSurface.ignoresSafeArea())
+        .background(paper.ignoresSafeArea())
         .onAppear {
             refreshCaches()
             refreshHalfRead()
@@ -78,155 +69,92 @@ struct HomeView: View {
         .onChange(of: feed) { _, _ in refreshNews(); refreshHalfRead() }
         .onReceive(app.router.$sheet) { sheet in if sheet == nil { refreshNews() } }
         .onChange(of: profileManager.currentProfile?.age) { _, _ in
-            availableModes = Self.modes(for: profileManager.currentProfile)
+            refreshCaches()
         }
     }
 
     private func refreshCaches() {
-        let modes = Self.modes(for: profileManager.currentProfile)
+        let profile = profileManager.currentProfile
+        let modes = Self.modes(for: profile)
         if modes != availableModes { availableModes = modes }
+        let friends = Self.friends(for: profile)
+        if friends != availableFriends { availableFriends = friends }
     }
 
-    /// Dizilim (27 Kasım 2026, Batuhan: "tam profesyonel bir ana sayfa"):
-    /// boyalı manzaralı başlık (selam, avatar, zil, arama; ekranın tek Ragi'si
-    /// manzarada) · bu akşamın kartı (kapak + tek birincil düğme) · resimli üç
-    /// mod karosu · devam eden seri · yarım kalanlar rafı · haftanın seçkisi ·
-    /// MagicPaper Originals · okuma yolculuğu. Bölümleri boşluk ayırır.
-    private func content(topInset: CGFloat) -> some View {
-        // Manzaranın altında beyaz kâğıdın yuvarlak kenarı zaten boşluk verir
-        // (2 Aralık 2026): kartı ona yaklaştır. Kısa bantta başlık kâğıtta.
-        VStack(alignment: .leading, spacing: typeSize.isAccessibilitySize ? MPSpacing.xxl : MPSpacing.sm) {
-            header(topInset: topInset)
+    private var ink: HomeInk { HomeInk(isNight: feed.isNight) }
+    private var paper: Color { MP.C.Meadow.paper[feed.scene.index] }
+
+    /// Çayır (tek birincil düğme orada), altında düz zeminde üç bölüm: yaz, devam et, seç.
+    private func content(_ geo: GeometryProxy) -> some View {
+        let width = geo.size.width
+        let hill = HillGeometry(size: CGSize(width: width, height: 1)).rimY(x: 0, top: 0)
+        return VStack(spacing: 0) {
+            HomeMeadow(phase: feed.scene, story: tonight, guest: guest, width: width,
+                       screenHeight: geo.size.height + geo.safeAreaInsets.top + geo.safeAreaInsets.bottom,
+                       topInset: geo.safeAreaInsets.top, isLittle: level == .little, isAway: pastScene,
+                       onBook: openTonightBook, onWriteWithGuest: startCreation(with:)) { header }
                 .mpTracksScene($pastScene)
-                .mpSkyAbove(feed.scene.sky)
+                .mpSkyAbove(MP.C.Meadow.sky[feed.scene.index])
 
             VStack(alignment: .leading, spacing: MPSpacing.xxxl) {
-                Group {
-                    if let recoveredStory {
-                        HomeHeroCard(
-                            state: .unread(title: recoveredStory.title, meta: "Kitaplık’ta kayıtlı"),
-                            showsScene: false, art: LibraryShelfModel.coverArt(recoveredStory),
-                            eyebrowOverride: "Masal hazır",
-                            buttonTitleOverride: "Masalı aç"
-                        ) { app.read(recoveredStory, fromStart: true) }
-                    } else if let firstStory {
-                        let started = MPContinueReading.isResumable(firstStory)
-                        HomeHeroCard(
-                            state: started
-                                ? .resume(progress: firstStory.mpProgress, title: firstStory.title,
-                                          meta: "Kitaplık’ta kayıtlı")
-                                : .unread(title: firstStory.title, meta: "Kitaplık’ta kayıtlı"),
-                            showsScene: false, art: LibraryShelfModel.coverArt(firstStory),
-                            eyebrowOverride: "İlk masalımız",
-                            buttonTitleOverride: started ? "Kaldığın yerden oku" : "İlk masalımızı okuyalım"
-                        ) { app.read(firstStory, fromStart: !started) }
-                    } else {
-                        HomeTonightCard(state: feed.tonight, cover: feed.cover, bookID: feed.featuredBookID,
-                                        onPrimary: tonightAction)
-                    }
-                }
-                .homeEntrance(0)
-
                 if !shownModes.isEmpty { modeSection.homeEntrance(1) }
-
-                if let child = profileManager.currentProfile?.id, feed.hasSeriesCard {
-                    HomeSection(title: "Devam eden seri") { SeriesCard(childID: child) }
-                        .homeEntrance(2)
-                }
-
-                if !halfRead.isEmpty { halfReadSection.homeEntrance(3) }
-
-                if !weeklyPicks.isEmpty {
-                    shelf(title: "Bu haftanın seçkisi", items: weeklyPicks) { app.router.masallarPath = [] }
-                        .homeEntrance(4)
-                }
-
-                if !originals.isEmpty {
-                    shelf(title: ClassicShelf.orijinal.title, subtitle: ClassicShelf.orijinal.subtitle,
-                          titleArt: ClassicShelf.orijinal.titleArt, items: originals) {
-                        app.router.masallarPath = [.shelf(.orijinal)]
-                    }
-                    .homeEntrance(5)
-                }
-
-                if level == .big, let journey {
-                    ReadingJourneyWidget(journey: journey, showsRagi: false) {
-                        if let id = profileManager.currentProfile?.id { app.router.openKidPage(.journey(id)) }
-                    }
-                    .homeEntrance(6)
-                }
+                if !continueRows.isEmpty { continueSection.homeEntrance(2) }
+                if !shelf.isEmpty { shelfSection.homeEntrance(3) }
             }
             .padding(.horizontal, MPSpacing.screenH)
+            .padding(.top, hill + MPSpacing.sm)
+            .padding(.bottom, GunlukLayout.bottomClearance)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background { HillTop().fill(paper) }
         }
-        .padding(.bottom, GunlukLayout.bottomClearance)
+        .animation(MP.M.gated(MP.M.slow), value: feed.scene)
     }
 
     // MARK: - Başlık
 
-    /// Boyalı manzara (27 Kasım 2026; `HomeHeaderScene`, gündüz ve uyku
-    /// saatinde gece). Gradient değil, illüstrasyon: alt kenarı sayfanın
-    /// kâğıdına boyanarak erir. Üstte avatar (menüyü açar), selam ve çocuğun
-    /// adı, sağda zil ve arama; altında yıldız ve okuma günü satırı. Ekranın
-    /// tek Ragi'si manzarada.
-    private func header(topInset: CGFloat) -> some View {
-        HomeHeaderScene(isNight: feed.isNight, topInset: topInset, compact: typeSize.isAccessibilitySize,
-                        scene: feed.scene) {
-            VStack(alignment: .leading, spacing: MPSpacing.sm) {
-                HStack(alignment: .center, spacing: MPSpacing.sm) {
-                    Button(action: openMenu) {
-                        ProfilePhoto(avatarID: avatarID, size: MPSize.circleButton)
-                            .overlay(Circle().strokeBorder(MPColor.backgroundSurface, lineWidth: 2))
-                            .mpGlobalFrame { ProfileFlight.shared.home = $0 }
-                    }
-                    .buttonStyle(MPPressStyle())
-                    .accessibilityLabel("Menü")
-                    VStack(alignment: .leading, spacing: 0) {
-                        if level == .big {
-                            Text(feed.greeting).mpText(.footnote).fontWeight(.bold).foregroundStyle(headerInk)
-                        }
-                        Text(activeName).font(MP.F.displayLG()).foregroundStyle(headerInk)
-                            .lineLimit(1).minimumScaleFactor(0.6)
-                            .accessibilityAddTraits(.isHeader)
-                    }
-                    .accessibilityElement(children: .combine)
-                    Spacer(minLength: 0)
-                    MPCircleButton(systemImage: "bell", accessibilityLabel: hasUnseenNews ? "Yenilikler, yeni bir şey var" : "Yenilikler",
-                                   action: openNews)
-                        // Yeni bir şey varsa zil bir kez sallanır; gece susar.
-                        .mpPose(on: bellRings, seconds: MP.M.bellRing, pose: MPMoment.bell(at:))
-                        .onChange(of: hasUnseenNews) { _, new in if new && !feed.isNight { bellRings += 1 } }
-                        .overlay(alignment: .topTrailing) {
-                            // Sessiz marka noktası: görülmemiş bir yenilik var.
-                            if hasUnseenNews {
-                                Circle().fill(MPWorldTone.lav.edge)
-                                    .frame(width: MP.S.x2 + MP.S.x1, height: MP.S.x2 + MP.S.x1)
-                                    .overlay(Circle().strokeBorder(MPColor.backgroundSurface, lineWidth: 2))
-                                    .offset(x: -MP.S.x1, y: MP.S.x1)
-                                    .accessibilityHidden(true)
-                            }
-                        }
-                    MPCircleButton(systemImage: "magnifyingglass", accessibilityLabel: "Masal ara", action: openSearch)
-                }
-                if showsStats {
-                    HomeStatLine(stars: feed.stars, streak: feed.streak, onArt: onNightArt)
-                }
+    /// Göğün üstünde: avatar (menüyü açar), selam ve çocuğun adı, sağda zil ve arama.
+    private var header: some View {
+        HStack(alignment: .center, spacing: MPSpacing.sm) {
+            Button(action: openMenu) {
+                ProfilePhoto(avatarID: avatarID, size: MPSize.circleButton)
+                    .overlay(Circle().strokeBorder(MPColor.backgroundSurface, lineWidth: 2))
+                    .mpGlobalFrame { ProfileFlight.shared.home = $0 }
             }
+            .buttonStyle(MPPressStyle())
+            .accessibilityLabel("Menü")
+            VStack(alignment: .leading, spacing: 0) {
+                if level == .big {
+                    Text(feed.greeting).mpText(.footnote).fontWeight(.bold).foregroundStyle(headerInk)
+                }
+                Text(activeName).font(MP.F.displayLG()).foregroundStyle(headerInk)
+                    .lineLimit(1).minimumScaleFactor(0.6)
+                    .accessibilityAddTraits(.isHeader)
+            }
+            .accessibilityElement(children: .combine)
+            Spacer(minLength: 0)
+            MPCircleButton(systemImage: "bell", accessibilityLabel: hasUnseenNews ? "Yenilikler, yeni bir şey var" : "Yenilikler",
+                           action: openNews)
+                // Yeni bir şey varsa zil bir kez sallanır; gece susar.
+                .mpPose(on: bellRings, seconds: MP.M.bellRing, pose: MPMoment.bell(at:))
+                .onChange(of: hasUnseenNews) { _, new in if new && !feed.isNight { bellRings += 1 } }
+                .overlay(alignment: .topTrailing) {
+                    // Sessiz marka noktası: görülmemiş bir yenilik var.
+                    if hasUnseenNews {
+                        Circle().fill(MPWorldTone.lav.edge)
+                            .frame(width: MP.S.x2 + MP.S.x1, height: MP.S.x2 + MP.S.x1)
+                            .overlay(Circle().strokeBorder(MPColor.backgroundSurface, lineWidth: 2))
+                            .offset(x: -MP.S.x1, y: MP.S.x1)
+                            .accessibilityHidden(true)
+                    }
+                }
+            MPCircleButton(systemImage: "magnifyingglass", accessibilityLabel: "Masal ara", action: openSearch)
         }
     }
 
-    /// Gece manzarasında açık yazı; gündüz ve kısa bantta (yazı kâğıtta) koyu.
-    private var onNightArt: Bool { feed.isNight && !typeSize.isAccessibilitySize }
-    private var headerInk: Color { onNightArt ? MP.C.textOnArt : MPColor.textPrimary }
+    private var headerInk: Color { ink.title }
 
     /// Açık çocuğun profil resmi (`HeroLookStore`); yoksa sade yer tutucu.
     @State private var avatarID: String?
-
-    /// Selamın altı: yeni rozet notu bir kez, yoksa saate göre soru.
-    private var subtitle: String {
-        if let note = badgeNews.homeNote(for: profileManager.currentProfile?.id) { return note }
-        return feed.greeting == "İyi akşamlar," || feed.greeting == "İyi geceler,"
-            ? "Bu akşam hangi masalı okuyalım?" : "Bugün hangi masalı okuyalım?"
-    }
 
     /// Zilin listesi ve noktası (`HomeNews`); ana sayfa görünür olunca yenilenir.
     @State private var news = HomeNews(items: [])
@@ -236,7 +164,6 @@ struct HomeView: View {
     private func refreshNews() {
         let child = profileManager.currentProfile?.id
         news = HomeNews.live(childID: child)
-        journey = profileManager.currentProfile.map { ReadingJourney.live(for: $0) }
         hasUnseenNews = news.hasUnseen(seen: HomeNewsSeen.ids(for: child))
     }
 
@@ -264,24 +191,84 @@ struct HomeView: View {
     /// Açık çocuğun kademesi; profil yokken okuyan çocuğun düzeni.
     private var level: KidLevel { profileManager.currentProfile?.kidLevel ?? .big }
 
-    /// Okul öncesi çocuk sayıyı okuyamaz: bilgi kartları Profil'de kalır.
-    private var showsStats: Bool { level == .big }
-
     private var activeName: String {
         profileManager.currentProfile?.name ?? "Arkadaşım"
     }
 
     // MARK: - Bu akşamın masalı
 
+    /// Çayırdaki kitap: bekleyen ya da ilk masal varsa o, yoksa bu akşamın masalı.
+    private var tonight: HomeMeadowStory {
+        if let recoveredStory {
+            return HomeMeadowStory(mood: .waiting, eyebrow: "Masal hazır", title: recoveredStory.title,
+                                   note: "Kitaplık’ta kayıtlı", button: "Masalı aç",
+                                   art: LibraryShelfModel.coverArt(recoveredStory), bookID: recoveredStory.id)
+        }
+        if let firstStory {
+            let started = MPContinueReading.isResumable(firstStory)
+            return HomeMeadowStory(mood: .waiting, eyebrow: "İlk masalımız", title: firstStory.title,
+                                   note: "Kitaplık’ta kayıtlı",
+                                   button: started ? "Kaldığın yerden oku" : "İlk masalımızı okuyalım",
+                                   art: LibraryShelfModel.coverArt(firstStory), bookID: firstStory.id,
+                                   isHalfRead: started)
+        }
+        return HomeMeadowStory(feed.tonight, cover: feed.cover, bookID: feed.featuredBookID, lastRead: lastReadArt)
+    }
+
+    private func openTonightBook() {
+        if let story = recoveredStory ?? firstStory {
+            MPHaptics.tap()
+            app.readerZoomID = story.id
+            app.read(story, fromStart: recoveredStory != nil || !MPContinueReading.isResumable(story))
+        } else {
+            tonightAction()
+        }
+    }
+
+    /// Bugün okunan son kitabın kapağı: okuduktan sonra Ragi'nin yanında durur.
+    private var lastReadArt: MPBookCover.Art? {
+        guard case .readToday = feed.tonight else { return nil }
+        let story = MPStoryGate.visible(storyManager.stories)
+            .filter { $0.belongs(to: profileManager.currentProfile) && $0.isFinished && $0.lastReadAt != nil }
+            .max { ($0.lastReadAt ?? .distantPast) < ($1.lastReadAt ?? .distantPast) }
+        let classic = ClassicProgressStore.shared.entries.filter(\.value.isFinished)
+            .max { $0.value.openedAt < $1.value.openedAt }
+        if let classic, let tale = ClassicsLibrary.shared.tale(classic.key),
+           classic.value.openedAt > (story?.lastReadAt ?? .distantPast) {
+            return .image(tale.cover, focus: tale.coverFocus)
+        }
+        return story.map(LibraryShelfModel.coverArt)
+    }
+
     private func tonightAction() {
         MPHaptics.tap()
-        // Okuyucu karttaki kapaktan büyür; en büyük yazıda kapak yok.
-        app.readerZoomID = feed.cover == nil || typeSize.isAccessibilitySize ? nil : feed.featuredBookID
+        // Okuyucu çayırdaki kitaptan büyür.
+        app.readerZoomID = feed.featuredBookID
         if let book = feed.resumeBook {
             app.openTonight(matching: .resumeBook(book.storyID, book.source))
         } else {
             app.openTonight()
         }
+    }
+
+    // MARK: - Günün konuğu
+
+    /// Bu çocuğa masal yazılabilen arkadaşlar; modlar gibi yalnızca profil ya da yaş değişince.
+    @State private var availableFriends: [WorldFriend] = []
+
+    private static func friends(for profile: UserProfile?) -> [WorldFriend] {
+        let age = profile?.age ?? AgeBandResolver.mvp.upperBound
+        return StoryChoiceSources.current.worldFriends(age: age).compactMap { WorldFriend(companionID: $0.id) }
+    }
+
+    private var guest: WorldFriend? {
+        HomeGuest.ofTheDay(availableFriends, childID: profileManager.currentProfile?.id, on: Date())
+    }
+
+    /// "Birlikte yazalım": "Kim gelsin?" sorulmaz, sıradaki soru masalın türü.
+    private func startCreation(with friend: WorldFriend) {
+        MPHaptics.tap()
+        app.startStoryCreation(friend: friend.companionID, zoomID: HomeMeadowZoom.guest)
     }
 
     // MARK: - Yeni bir masal yaz
@@ -308,8 +295,7 @@ struct HomeView: View {
 
     /// Resimli üç mod karosu yan yana (27 Kasım 2026); en büyük yazıda liste satırları.
     private var modeSection: some View {
-        VStack(alignment: .leading, spacing: MPSpacing.md) {
-            MPSectionHeader(title: "Yeni bir masal yaz")
+        HomeBlock(title: "Yeni bir masal yaz", ink: ink) {
             if typeSize.isAccessibilitySize {
                 VStack(spacing: MPSpacing.sm) {
                     ForEach(shownModes, id: \.self) { mode in
@@ -336,24 +322,90 @@ struct HomeView: View {
                                zoomID: typeSize.isAccessibilitySize ? nil : HomeModeArtTile.zoomID(mode))
     }
 
-    // MARK: - Yarım kalanlar
+    // MARK: - Devam et
 
     /// Kitaplığın yarım kitapları (`LibraryShelfModel`); bu akşamın kartındaki
     /// masal tekrar edilmez.
     @State private var halfRead: [LibraryItem] = []
 
-    private var halfReadSection: some View {
-        VStack(alignment: .leading, spacing: MPSpacing.md) {
-            MPSectionHeader(title: "Yarım kalanlar", link: ("Tümü", {
-                MPHaptics.tap()
-                app.router.tab = .library
-            }))
-            GunlukRow {
-                ForEach(halfRead) { item in
-                    LibraryHalfReadCover(item: item, width: Self.pickWidth) { openHalfRead(item) }
+    /// Çocuğun süren serisi; o bölüm zaten çayırdaysa ya da yarımsa ikinci kez yazılmaz.
+    private var seriesState: SeriesManager.CardState? {
+        guard let child = profileManager.currentProfile?.id, let state = series.cardState(for: child) else { return nil }
+        if case .ready(let storyID, _, _) = state, visibleBookIDs.contains(storyID) { return nil }
+        return state
+    }
+
+    private var continueRows: [HomeContinue.Row] {
+        let ready = seriesState.map { state in
+            if case .ready = state { return true }
+            return false
+        }
+        return HomeContinue.rows(books: halfRead.map(\.id), seriesReady: ready)
+    }
+
+    private var continueSection: some View {
+        HomeBlock(title: "Devam et", ink: ink, onAll: { app.router.tab = .library }) {
+            VStack(spacing: MPSpacing.md) {
+                ForEach(continueRows, id: \.self) { row in
+                    switch row {
+                    case .book(let id):
+                        if let item = halfRead.first(where: { $0.id == id }) { halfReadRow(item) }
+                    case .series:
+                        if let seriesState { seriesRow(seriesState) }
+                    }
                 }
             }
         }
+    }
+
+    private func halfReadRow(_ item: LibraryItem) -> some View {
+        HomeContinueRow(art: item.art, title: item.title, note: item.pageLabel, progress: item.progress,
+                        hidesNote: level == .little, ink: ink, zoomID: item.id.uuidString,
+                        label: "\(item.title), \(item.pageLabel)", hint: "Kaldığın yerden devam eder") {
+            app.readerZoomID = item.id
+            openHalfRead(item)
+        }
+    }
+
+    @ViewBuilder private func seriesRow(_ state: SeriesManager.CardState) -> some View {
+        if let child = profileManager.currentProfile?.id {
+            let art = seriesArt(child: child, state: state)
+            switch state {
+            case .ready(_, let episode, let title):
+                HomeContinueRow(art: art, title: title, note: SeriesCopy.readyTitle(episode), ink: ink,
+                                label: SeriesCopy.readyAccessibility(episode, title), hint: "") { openSeries(child) }
+            case .waiting(let episode, let title):
+                HomeContinueRow(art: art, title: title, note: SeriesCopy.waitingTitle(episode), ink: ink,
+                                label: SeriesCopy.waitingAccessibility(episode, title),
+                                hint: SeriesCopy.waitingNote) { openSeries(child) }
+            case .locked(let episode, let title):
+                HomeContinueRow(art: art, title: title, note: SeriesCopy.lockedTitle(episode), ink: ink,
+                                label: SeriesCopy.lockedAccessibility(episode, title), hint: SeriesCopy.lockedHint) {
+                    app.unlock(.seriesStories, usage: .seriesEpisode(episode)) { openSeries(child) }
+                }
+            }
+        }
+    }
+
+    /// Serinin kapağı: hazır bölümün, yoksa ilk masalın kapağı.
+    private func seriesArt(child: UUID, state: SeriesManager.CardState) -> MPBookCover.Art {
+        var title = ""
+        var ids = [series.openSeries(for: child)?.firstStoryID].compactMap { $0 }
+        switch state {
+        case .ready(let storyID, _, let name):
+            ids.insert(storyID, at: 0)
+            title = name
+        case .waiting(_, let name), .locked(_, let name):
+            title = name
+        }
+        return ids.lazy.compactMap(storyManager.getStory(id:)).first.map(LibraryShelfModel.coverArt)
+            ?? .title(title, tone: .peach, modeSymbol: nil, worldSymbol: "pawprint")
+    }
+
+    /// 18 · Seri masal; bölüm oradan okunur.
+    private func openSeries(_ child: UUID) {
+        series.refreshUnlocks(for: child)
+        app.router.openKidPage(.series(child))
     }
 
     private func openHalfRead(_ item: LibraryItem) {
@@ -393,13 +445,7 @@ struct HomeView: View {
         avatarID = profile.flatMap { HeroLookStore().look(for: $0.id)?.avatar }
     }
 
-    // MARK: - Okuma günleri
-
-    /// Profil'deki "Okuma yolculuğum" kartı, Ragi'siz (ekranda tek Ragi). Gün
-    /// okunmazsa boş daire; sayaç baskısı ya da "kaçırma" dili yok (CLAUDE.md §7).
-    @State private var journey: ReadingJourney?
-
-    // MARK: - Haftanın seçkisi
+    // MARK: - Bir masal seç
 
     private var visibleBookIDs: Set<UUID> {
         var ids = Set(halfRead.map(\.id))
@@ -407,41 +453,26 @@ struct HomeView: View {
         return ids
     }
 
-    private var weeklyPicks: [ClassicItem] {
-        let shown = visibleBookIDs
-        return Array(ClassicsLibrary.shared.weeklyPicks.filter { !shown.contains($0.id) }.prefix(6))
+    /// Haftanın seçkisi ve Originals tek rafta; "Hepsi" Masallar'ı açar.
+    private var shelf: [ClassicItem] {
+        let library = ClassicsLibrary.shared
+        return HomeShelf.mix(library.weeklyPicks, library.items(in: .orijinal), hiding: visibleBookIDs)
     }
 
-    /// MagicPaper Originals rafı: Masallar'daki raf, ana sayfada ilk sekiz kitap.
-    private var originals: [ClassicItem] {
-        let shown = visibleBookIDs.union(weeklyPicks.map(\.id))
-        return Array(ClassicsLibrary.shared.items(in: .orijinal).filter { !shown.contains($0.id) }.prefix(8))
-    }
-
-    /// Masallar'dan bir raf: kapaklar yatay kayar, "Tümü" Masallar'da açar.
-    private func shelf(title: String, subtitle: String? = nil, titleArt: Image? = nil,
-                       items: [ClassicItem], all: @escaping () -> Void) -> some View {
-        GunlukSection(title: title, subtitle: subtitle, action: {
-            MPHaptics.tap()
+    private var shelfSection: some View {
+        HomeBlock(title: "Bir masal seç", ink: ink, onAll: {
             app.router.tab = .gunluk
-            all()
-        }, titleArt: titleArt) {
-            GunlukRow {
-                ForEach(items) { item in
-                    ClassicShelfCard(item: item, width: Self.pickWidth, height: Self.pickWidth * MPBookCover.aspect) {
-                        MPHaptics.tap()
-                        app.router.tab = .gunluk
-                        switch item {
-                        case .tale(let tale): app.router.masallarPath = [.tale(tale.id)]
-                        case .series(let series, _): app.router.masallarPath = [.series(series.id)]
-                        }
-                    }
+            app.router.masallarPath = []
+        }) {
+            HomeShelfRow(items: shelf, ink: ink) { item in
+                app.router.tab = .gunluk
+                switch item {
+                case .tale(let tale): app.router.masallarPath = [.tale(tale.id)]
+                case .series(let series, _): app.router.masallarPath = [.series(series.id)]
                 }
             }
         }
     }
-
-    private static let pickWidth: CGFloat = 112
 }
 
 #Preview("11 · Ana sayfa") {

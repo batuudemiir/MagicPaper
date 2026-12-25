@@ -1,3 +1,14 @@
+### 2026-12-26 · claude/project-thread-f5ykgp · Ana sayfa tepe dünyasında, altı üç sade bölüm
+
+- Başlık kodla çizilen Masal Çayırı: Buluşma Ağacı, ortada bu akşamın kitabı, solda Ragi, sağda günün konuğu. Sabah, gündüz, akşam ve gece aynı sahnenin dört ışığı.
+- Konuğa dokununca kendini tanıtır; "Birlikte yazalım" masal yazmayı "Kim gelsin?" sorulmadan o arkadaşla açar.
+- Altında düz zeminde üç bölüm: "Yeni bir masal yaz", "Devam et" (yarım kitap ve seri, en çok iki satır), "Bir masal seç" (haftanın masalları ve Originals tek rafta).
+- Ana sayfadan kalkan yıldız, gün ve okuma yolculuğu Profil'de duruyor.
+- Değişmedi: bu akşamın kuralı (`TonightState`), okunduktan sonra yeni masal önermeme, alt çubuk, masal motoru.
+- Silindi: `HomeHeaderScene`, `HomeStatLine`, `HomeSky`, `HomeTonightCard`, `HomeTonightBoard`, sabah ve akşam manzara görselleri (~500 KB).
+- Test: `HomeMeadowRulesTests` yeni, `LittleFriendFirstTests`'e bir test eklendi. @@TEST@@
+- Dosyalar: `Screens/Home/HomeMeadow*.swift`, `HomeSections.swift`, `Views/HomeView.swift`, `StoryCreationSteps.swift`.
+
 ### 2026-12-25 · claude/project-thread-7udieu · Rozetlerim tepe dünyasında, 89 rozet
 - Rozetlerim beş tepe: on beş yer rozet kazandıkça büyür; kaydırınca gündüzden geceye. Yer, rozet kartı ve Yıldız katları sayfanın içinde açılır, alttan liste kalktı.
 - Yirmi yeni rozet: Patikadaşlar, Masal sahnesi, Özel günler, üç gizli, 25 klasik. Eski kimlikler aynı.

@@ -62,12 +62,12 @@ enum RoomArt {
         c.oval(-5, -42, 5, 7, MP.C.World.shine)
     }
 
-    static func cloud(_ c: GraphicsContext) {
+    static func cloud(_ c: GraphicsContext, color: Color = MP.C.World.cloud) {
         var path = Path(roundedRect: CGRect(x: -31, y: -2, width: 64, height: 15), cornerRadius: 7.5)
         for (x, y, r) in [(-18.0, 0.0, 13.0), (0, -8, 18), (19, -1, 14)] {
             path = path.union(Path(ellipseIn: CGRect(x: x - r, y: y - r, width: 2 * r, height: 2 * r)))
         }
-        c.fill(path, with: .color(MP.C.World.cloud))
+        c.fill(path, with: .color(color))
     }
 
     /// Hilal; merkezi (0, 0), yarıçapı 38.
