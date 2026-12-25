@@ -670,6 +670,15 @@ Bu dosya, MagicPaper Kids demo canvas'ının hafızası. Kaynak koddaki CLAUDE.m
 
 ## Değişiklik günlüğü
 
+### 2026-12-25 · claude/project-thread-u23sf0 · TestFlight yüklemesi: ONNX Runtime sürüm uyuşmazlığı
+
+- Sorun: App Store Connect son yüklemeleri 90208 hatasıyla reddediyordu (`onnxruntime.framework` en düşük iOS sürümü Info.plist'le uyuşmuyor). Microsoft'un paketi 15.1 yazıyor, Xcode'un uygulamaya koyduğu çerçeve uygulamanın hedefiyle (17.6) bağlanıyor.
+- `Scripts/fetch_onnxruntime.sh` artık çerçevenin `MinimumOSVersion` değerini projedeki hedef sürüme çeker; kütüphane önceden inmişse de her çalıştırmada bakar.
+- Uygulama ve araç takımı (widget) derleme numarası 4 → 2026122501; TestFlight'taki son sürüm 2026112203'tü.
+- Bilerek değişmeyenler: pazarlama sürümü 2.0, ONNX Runtime 1.32.0, anlatıcı kodu.
+- Test: betik iki kez çalıştırıldı, iki dilimde de 17.6 yazdı. Uygulama derlenmedi; asıl sınama App Store Connect yüklemesidir.
+- Dosyalar: `Scripts/fetch_onnxruntime.sh`, `MagicPaper.xcodeproj/project.pbxproj`.
+
 ### 2026-12-23 · claude/project-thread-ah7afe · Masal sonu tepe dünyasında
 
 - Batuhan dokuz sahneyi oynatılabilir örnekte onayladı (https://claude.ai/artifact/Qqx893fz9JefbG3qUuHzFF) ve küçülen sayfanın dikdörtgen gibi görünmemesini istedi.
