@@ -66,6 +66,50 @@ final class MotionSetTests: XCTestCase {
         }
     }
 
+    /// El sallarken yalnız kol oynar: sınır patiyi içine alır, yanağı ve kulağı almaz.
+    func testWavingArmLeavesTheCheekAlone() throws {
+        let rig = RagiRig.of(.waving)
+        XCTAssertNil(rig.arm)
+        let limb = try XCTUnwrap(rig.limb)
+        let path = CGMutablePath()
+        path.addLines(between: limb.edge)
+        path.closeSubpath()
+        for paw in [CGPoint(x: 0.9, y: 0.4), CGPoint(x: 0.86, y: 0.4), CGPoint(x: 0.82, y: 0.5)] {
+            XCTAssertTrue(path.contains(paw), "\(paw)")
+        }
+        for face in [CGPoint(x: 0.84, y: 0.38), CGPoint(x: 0.87, y: 0.33), CGPoint(x: 0.78, y: 0.44), CGPoint(x: 0.72, y: 0.3)] {
+            XCTAssertFalse(path.contains(face), "\(face)")
+        }
+        XCTAssertLessThan(limb.root, limb.full)
+    }
+
+    /// Sevinçte pati yanağın önünde: kalktığı yer yanağın kendi tüyüyle kapanır, yanak çekilmez.
+    func testCheerArmsLeaveTheCheekAlone() throws {
+        let rig = RagiRig.of(.cheer)
+        let palms = [(try XCTUnwrap(rig.limb), CGPoint(x: 0.85, y: 0.41)),
+                     (try XCTUnwrap(rig.limbLeft), CGPoint(x: 0.33, y: 0.46))]
+        for (limb, palm) in palms {
+            XCTAssertGreaterThanOrEqual(limb.cover.count, 3)
+            XCTAssertLessThan(limb.share, 1)
+            let cover = CGMutablePath()
+            cover.addLines(between: limb.cover)
+            cover.closeSubpath()
+            XCTAssertTrue(cover.contains(palm), "\(palm)")
+            // Dışarı ne kadar savrulursa savrulsun kapanan yer patinin arkasında kalır.
+            let side: Double = limb.pivot.x > 0.5 ? 1 : -1
+            XCTAssertEqual(abs(limb.turn(side * 0.4)), RagiRig.Limb.openLimit, accuracy: 0.001)
+            XCTAssertEqual(limb.turn(-side * 0.1), -side * 0.1 * limb.share, accuracy: 1e-9)
+        }
+        let waving = try XCTUnwrap(RagiRig.of(.waving).limb)
+        XCTAssertEqual(waving.turn(0.2), 0.2, accuracy: 1e-9)
+        let right = try XCTUnwrap(rig.limb), edge = CGMutablePath()
+        edge.addLines(between: right.edge)
+        edge.closeSubpath()
+        for cheek in [CGPoint(x: 0.74, y: 0.40), CGPoint(x: 0.70, y: 0.44), CGPoint(x: 0.76, y: 0.34)] {
+            XCTAssertFalse(edge.contains(cheek), "\(cheek)")
+        }
+    }
+
     // MARK: - Kâğıt
 
     func testPaperFollowsTheMode() {

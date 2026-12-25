@@ -22,7 +22,7 @@ Poz ve yeri `Mascot.usage` tablosunda; ekran başına tek Ragi, tek duygu.
 
 ## Hareket
 
-Kod: `DesignSystem/Pastel/MPRagi.swift` (saf model `RagiMotion`, poz tablosu `RagiRig`), `RagiBones.metal` (bölgesel döndürme). Çizim tek parça kalır, üstüne kukla biner: baş, kuyruk, iki kol ve kulaklar ayrı oynar, kapak göz bandının rengiyle iner. Tempo `MP.M.RagiBeat`.
+Kod: `DesignSystem/Pastel/MPRagi.swift` (saf model `RagiMotion`, poz tablosu `RagiRig`), `RagiBones.metal` (bölgesel döndürme). Çizim tek parça kalır, üstüne kukla biner: baş, kuyruk, iki kol ve kulaklar ayrı oynar, kapak göz bandının rengiyle iner. Havadaki kol daireyle değil kendi sınırıyla ayrılır (`RagiRig.Limb`), el sallarken ve kollar havadayken yanak oynamaz: yanağın önündeki patinin eski yeri çevresindeki tüyle kapanır (`cover`). Tempo `MP.M.RagiBeat`.
 
 | İş | Ne yapar | Nerede |
 |---|---|---|
