@@ -125,6 +125,150 @@
       "requiredSlots": ["child.name"],
       "lengthClass": "paired",
       "move": "a9_bfp_05"
+    },
+    {
+      "id": "a9_bf_d01",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} açıklamasını {{companion.name}}'e anlatmaya başladı ve ortasında sustu. \"Bir dakika,\" dedi, \"öyle olsaydı burası boş olurdu.\" Burası boş değildi. {{companion.name}} başını yana eğdi. {{child.name}} kurduğu cümleyi geri alır gibi elini havada salladı ve baştan başladı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_bf_d01"
+    },
+    {
+      "id": "a9_bf_d02",
+      "text": "{{child.name}} tahminini sınamak için basit bir şey yaptı: yanına gidip ölçtü. Üç karış çıktı. Tahmini doğru olsaydı bir karış çıkması gerekiyordu. Bir kez daha ölçtü, belki karışı büyümüştür diye. Yine üç karıştı. {{child.name}} eline baktı ve omuz silkti.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_bf_d02"
+    },
+    {
+      "id": "a9_bf_d03",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "\"Kesin böyle olmuştur,\" demişti {{child.name}} az önce. Şimdi o cümleyi hatırladı ve yanakları biraz ısındı. Önündeki şey, dediğinin tam tersini gösteriyordu. {{companion.name}} hiçbir şey söylemedi. {{child.name}} güldü: \"Bu 'kesin' sözünü benden kimse duymadı, tamam mı?\"",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_bf_d03"
+    },
+    {
+      "id": "a9_bf_d04",
+      "text": "{{child.name}} tahminini bir kâğıda yazmıştı. Kâğıdı açtı, bir yazdığına baktı, bir de önündekine. Birinci satır tutuyordu. İkinci satır da idare ederdi. Üçüncü satırda durdu, kalemini çıkardı ve o satırın üstünü çizdi. Altında yeni bir satırlık yer vardı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_bf_d04"
+    },
+    {
+      "id": "a9_bf_d05",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{companion.name}} masum bir soru sordu: \"Peki o zaman bu neden burada?\" {{child.name}} ağzını açtı, kapadı, yeniden açtı. Açıklamasında bunun için hiç yer yoktu. Ne kadar uğraşsa da sığdıramadı. Sonunda \"Güzel soru,\" dedi ve yere oturup baştan düşünmeye koyuldu.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_bf_d05"
+    },
+    {
+      "id": "a9_bf2_d01",
+      "text": "{{child.name}} parmağıyla bir daha saydı ve sayı yine tutmadı. \"Demek ki öyle değilmiş,\" dedi. Bunu söylerken sesi neredeyse neşeliydi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a9_bf2_d01"
+    },
+    {
+      "id": "a9_bf2_d02",
+      "text": "Tahminine göre burada bir iz olmalıydı. {{child.name}} eğildi, baktı, elini gezdirdi. İz yoktu. Doğruldu ve ellerini silkeledi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a9_bf2_d02"
+    },
+    {
+      "id": "a9_bf2_d03",
+      "text": "\"Ben böyle sanmıştım,\" dedi {{child.name}} ve durdu. Söylerken bile kulağına yanlış gelmişti. Cümlenin sonunu getirmeden başını iki yana salladı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a9_bf2_d03"
+    },
+    {
+      "id": "a9_bf2_d04",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{companion.name}} \"Emin misin?\" diye sordu. {{child.name}} az önce emindi. Şimdi bir daha baktı ve o eminliği cebine geri koydu.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a9_bf2_d04"
+    },
+    {
+      "id": "a9_bf2_d05",
+      "text": "{{child.name}} aklındaki resmi önündekiyle karşılaştırdı. Renk tutuyordu, boy tutmuyordu. Boyu tutmayan resmi buruşturup atmış gibi yaptı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a9_bf2_d05"
+    },
+    {
+      "id": "a9_bf2_d06",
+      "text": "İki şey aynı anda doğru olamazdı. {{child.name}} birini sağ eline, birini sol eline koymuş gibi tarttı ve kendi tahmininin olduğu eli açtı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a9_bf2_d06"
+    },
+    {
+      "id": "a9_bf2_d07",
+      "text": "{{child.name}}'in açıklaması güzel başlamıştı ama sonu gelmiyordu. Üç kez denedi, üçünde de aynı yerde takıldı. Dördüncüde vazgeçip güldü.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a9_bf2_d07"
     }
   ]
 }

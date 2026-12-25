@@ -39,6 +39,46 @@ enum FirebaseBackend {
     }
 }
 
+/// What a Firebase error says about the data behind it (account deletion).
+enum FirebaseFailure {
+    /// Nothing is stored there: the file is gone, or Storage was never opened
+    /// for the project (the server answers 404 for a missing bucket too).
+    static func isMissingFromStorage(_ error: Error) -> Bool {
+        let failure = error as NSError
+        return failure.domain == StorageErrorDomain
+            && [StorageErrorCode.objectNotFound.rawValue, StorageErrorCode.bucketNotFound.rawValue].contains(failure.code)
+    }
+
+    static func isPermissionDenied(_ error: Error) -> Bool {
+        let failure = error as NSError
+        return failure.domain == FirestoreErrorDomain
+            && failure.code == FirestoreErrorCode.Code.permissionDenied.rawValue
+    }
+
+    static func isOffline(_ error: Error) -> Bool {
+        let failure = error as NSError
+        switch failure.domain {
+        case NSURLErrorDomain: return true
+        case FirestoreErrorDomain: return failure.code == FirestoreErrorCode.Code.unavailable.rawValue
+        case StorageErrorDomain where failure.code == StorageErrorCode.retryLimitExceeded.rawValue: return true
+        default: return (failure.userInfo[NSUnderlyingErrorKey] as? NSError)?.domain == NSURLErrorDomain
+        }
+    }
+
+    /// The documents of a family feature's query (members, invites, shares…).
+    /// Empty when the server's rules do not know the feature yet: what they
+    /// refuse to its owner, they never let in. The family's own records are
+    /// not read through this, so a real refusal still stops the deletion.
+    static func documents(ofFeature query: Query) async throws -> [QueryDocumentSnapshot] {
+        do {
+            return try await query.getDocuments(source: .server).documents
+        } catch where isPermissionDenied(error) {
+            logger.notice("Sunucu kuralları bu aile koleksiyonunu tanımıyor; boş sayıldı")
+            return []
+        }
+    }
+}
+
 /// `families/{uid}/{collection}/{id}`: one document per record.
 ///
 /// Fields: `payload` (the record's JSON, absent for a deletion), `deleted`,
@@ -148,17 +188,14 @@ struct FirestoreFamilyRemote: FamilyRemote {
         try await Self.deleteFolder(Storage.storage().reference(withPath: "families/\(uid)/voice"))
         let db = Firestore.firestore()
         // Ailenin paylaşım bağlantıları (FAZ 18): açık belge ve ses kopyaları.
-        let shares = try await family.collection("shares").getDocuments(source: .server)
-        for share in shares.documents {
+        for share in try await FirebaseFailure.documents(ofFeature: family.collection("shares")) {
             // Ses kopyaları açık belge silinmeden: kural ona bakarak izin verir.
             for key in share.data()["audio"] as? [String] ?? [] {
                 do {
                     try await Storage.storage().reference(withPath: "shares/\(share.documentID)/\(key).m4a").delete()
                 } catch {
                     // A previous attempt may already have deleted this object.
-                    let failure = error as NSError
-                    guard failure.domain == StorageErrorDomain,
-                          failure.code == StorageErrorCode.objectNotFound.rawValue else { throw error }
+                    guard FirebaseFailure.isMissingFromStorage(error) else { throw error }
                 }
             }
             // Açık belge silinemezse liste satırı da kalır: yeniden denenince bulunur.
@@ -166,7 +203,7 @@ struct FirestoreFamilyRemote: FamilyRemote {
             try await share.reference.delete()
         }
         for name in ["settings", "voiceConsents"] {
-            for document in try await family.collection(name).getDocuments(source: .server).documents {
+            for document in try await FirebaseFailure.documents(ofFeature: family.collection(name)) {
                 try await document.reference.delete()
             }
         }
@@ -192,7 +229,14 @@ struct FirestoreFamilyRemote: FamilyRemote {
 
     /// Bir Storage klasörünü alt klasörleriyle siler. Yoksa hiçbir şey yapmaz.
     static func deleteFolder(_ folder: StorageReference) async throws {
-        let listing = try await folder.listAll()
+        let listing: StorageListResult
+        do {
+            listing = try await folder.listAll()
+        } catch where FirebaseFailure.isMissingFromStorage(error) {
+            // Boş klasör hata vermez; 404 deponun kendisi yok demek (Storage açılmamış).
+            logger.notice("Storage yok; silinecek ses dosyası da yok")
+            return
+        }
         for item in listing.items { try await deleteIfPresent(item) }
         for prefix in listing.prefixes { try await deleteFolder(prefix) }
     }
@@ -201,9 +245,7 @@ struct FirestoreFamilyRemote: FamilyRemote {
         do {
             try await object.delete()
         } catch {
-            let failure = error as NSError
-            guard failure.domain == StorageErrorDomain,
-                  failure.code == StorageErrorCode.objectNotFound.rawValue else { throw error }
+            guard FirebaseFailure.isMissingFromStorage(error) else { throw error }
         }
     }
 

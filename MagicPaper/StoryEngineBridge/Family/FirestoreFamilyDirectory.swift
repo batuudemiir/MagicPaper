@@ -95,12 +95,17 @@ struct FirestoreFamilyDirectory: FamilyDirectory {
     }
 
     func dissolve(familyID: String) async throws {
-        for member in try await members(of: familyID) where member.uid != familyID {
-            try await remove(uid: member.uid, from: familyID)
+        // Belge kimliğinden silinir: alanı bozuk bir satır da kalmaz.
+        for row in try await FirebaseFailure.documents(ofFeature: members(familyID)) {
+            if row.documentID == familyID {
+                try await row.reference.delete()
+            } else {
+                try await remove(uid: row.documentID, from: familyID)
+            }
         }
-        try await members(familyID).document(familyID).delete()
-        for invite in try await invites(of: familyID) {
-            try await deleteInvite(code: invite.code)
+        let invites = db.collection("invites").whereField("familyID", isEqualTo: familyID)
+        for invite in try await FirebaseFailure.documents(ofFeature: invites) {
+            try await invite.reference.delete()
         }
     }
 

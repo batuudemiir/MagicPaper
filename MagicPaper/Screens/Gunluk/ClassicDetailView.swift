@@ -17,7 +17,8 @@ struct ClassicDetailView: View {
     @ObservedObject private var favorites = MPFavorites.shared
     @State private var narration: ClassicNarration = .soft
     @State private var sharing = false
-    @State private var scrolled = false
+    /// Boyalı sahne saat çubuğunun altından çıktı mı.
+    @State private var pastScene = false
 
     private let artHeight: CGFloat = 470
 
@@ -68,10 +69,9 @@ struct ClassicDetailView: View {
                 .padding(.horizontal, MPSpacing.screenH)
             }
             .padding(.bottom, GunlukLayout.bottomClearance)
-            .mpTracksScroll($scrolled)
         }
         .ignoresSafeArea(edges: .top)
-        .overlay(alignment: .top) { MPStatusBarBackdrop(visible: scrolled) }
+        .overlay(alignment: .top) { MPStatusBarBackdrop(visible: pastScene) }
         .background(MPColor.backgroundSurface.ignoresSafeArea())
         .toolbar(.hidden, for: .navigationBar)
         .onAppear { narration = progress.narration(for: tale.id) }
@@ -90,7 +90,7 @@ struct ClassicDetailView: View {
     // MARK: - Üst görsel
 
     /// Vitrinle aynı sahne: tam genişlik boyalı görsel, altta karartma ve
-    /// masalın adı, alt köşeler yuvarlak ve sert kenarlı (`gunlukStage`).
+    /// masalın adı, altta sayfanın kâğıt kenarı (`MPArtHero`).
     private var art: some View {
         MPArtHero(height: artHeight) {
             ClassicCoverImage(asset: tale.cover, focus: tale.coverFocus, seed: tale.title, onStage: true)
@@ -120,7 +120,10 @@ struct ClassicDetailView: View {
             .padding(.horizontal, MPSpacing.screenH)
             .padding(.top, MPSize.minTouchKid)
         }
-        .gunlukStage()
+        .mpMirrorAbove(height: artHeight) {
+            ClassicCoverImage(asset: tale.cover, focus: tale.coverFocus, seed: tale.title, onStage: true)
+        }
+        .mpTracksScene($pastScene)
     }
 
     // MARK: - Eylemler

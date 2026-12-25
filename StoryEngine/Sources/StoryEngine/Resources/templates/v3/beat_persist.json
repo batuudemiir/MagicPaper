@@ -154,6 +154,78 @@
       ],
       "move": "tp_s56_ps_tp_01",
       "lengthClass": "paired"
+    },
+    {
+      "id": "a5_ps_d01",
+      "text": "{{child.name}} dizlerindeki tozu silkeledi, yerine döndü ve bir kez daha başladı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a5_ps_d01"
+    },
+    {
+      "id": "a5_ps_d02",
+      "text": "\"Bu beşinci,\" dedi {{child.name}}. Beşincide dördüncüden bir adım fazla gitti.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a5_ps_d02"
+    },
+    {
+      "id": "a5_ps_d03",
+      "text": "Olmayınca {{child.name}} yere uzanıp güldü. Sonra kalktı ve baştan aldı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a5_ps_d03"
+    },
+    {
+      "id": "a5_ps_d04",
+      "text": "{{child.name}} su içti, ayakkabısını sıktı. Bu kez yarısına kadar geldi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a5_ps_d04"
+    },
+    {
+      "id": "a5_ps_d05",
+      "text": "Hep aynı yerde takılıyordu. {{child.name}} oraya gelince yavaşladı ve geçti.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a5_ps_d05"
+    },
+    {
+      "id": "a5_ps_d06",
+      "text": "{{child.name}}'in yanakları kızarmıştı. \"Bir tane daha,\" dedi ve yerini aldı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a5_ps_d06"
+    },
+    {
+      "id": "a5_ps_d07",
+      "text": "{{child.name}} önce yalnızca ayaklarını çalıştı. Sonra kollarını ekledi ve yeniden denedi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a5_ps_d07"
+    },
+    {
+      "id": "a5_ps_d08",
+      "text": "{{child.name}} gözlerini kapatıp hareketi düşündü. Sonra gözlerini açtı ve denedi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a5_ps_d08"
     }
   ]
 }

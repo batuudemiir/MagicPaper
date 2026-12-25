@@ -7,18 +7,18 @@ final class ReviewedDiscoveryArtPolicyTests: XCTestCase {
         let policy = try XCTUnwrap(ReviewedDiscoveryArtPolicy.bundled)
         let catalog = try ContentCatalogLoader().load().catalog
         XCTAssertEqual(policy.entries.count, 20)
-        XCTAssertEqual(policy.sources.count, 20)
-        XCTAssertEqual(policy.pairedSources.count, 4)
-        XCTAssertEqual(policy.pairedBlueprintIDs.count, 3)
+        XCTAssertEqual(policy.sources.count, 145)
+        XCTAssertEqual(policy.pairedSources.count, 33)
+        XCTAssertEqual(policy.pairedBlueprintIDs.count, 4)
         for entry in policy.entries {
             let object = try XCTUnwrap(catalog.objects.first { $0.id.rawValue == entry.asset.subjectID })
             var json = try XCTUnwrap(JSONSerialization.jsonObject(with: JSONEncoder().encode(object)) as? [String: Any])
             json["description"] = "Changed canonical description"
             let changed = try JSONDecoder().decode(CatalogObject.self, from: JSONSerialization.data(withJSONObject: json))
-            for source in policy.sources where source.templateID != "corpus_3-4_notice_anomaly" {
+            for source in policy.sources where source.templateID != "corpus_3-4_notice_anomaly" || source.form == "solo" {
                 let beat = PageSourcePart(kind: .beatLine, sourceID: source.sourceID,
                     sourceTextDigest: source.sourceTextDigest, templateID: source.templateID, beat: .noticeAnomaly,
-                    visual: [.init(subject: .discovery, subjectID: object.id.rawValue, presence: .present, states: [])])
+                    contexts: source.contexts ?? [], visual: [.init(subject: .discovery, subjectID: object.id.rawValue, presence: .present, states: [])])
                 XCTAssertEqual(policy.authorization(parts: [beat], variantIDs: [source.sourceID], discovery: object)?.asset.assetID,
                     entry.asset.assetID)
                 XCTAssertNil(policy.authorization(parts: [beat], variantIDs: [source.sourceID], discovery: changed))
@@ -30,7 +30,7 @@ final class ReviewedDiscoveryArtPolicyTests: XCTestCase {
                 }
                 let unknown = PageSourcePart(kind: .beatLine, sourceID: "unknown",
                     sourceTextDigest: source.sourceTextDigest, templateID: source.templateID,
-                    beat: .noticeAnomaly, visual: beat.visual)
+                    beat: .noticeAnomaly, contexts: source.contexts ?? [], visual: beat.visual)
                 XCTAssertNil(policy.authorization(parts: [unknown], variantIDs: ["unknown"], discovery: object))
                 for other in policy.entries where other.asset.subjectID != object.id.rawValue {
                     let crossSubject = try XCTUnwrap(catalog.objects.first { $0.id.rawValue == other.asset.subjectID })
@@ -55,15 +55,15 @@ final class ReviewedDiscoveryArtPolicyTests: XCTestCase {
         let policy = try XCTUnwrap(ReviewedDiscoveryArtPolicy.bundled)
         let catalog = try ContentCatalogLoader().load().catalog
         let object = try XCTUnwrap(catalog.objects.first { $0.id.rawValue == "object_compass_001" })
-        for source in policy.sources where source.templateID == "corpus_3-4_notice_anomaly" {
+        for source in policy.sources where source.templateID == "corpus_3-4_notice_anomaly" && source.form != "solo" {
             let notice = PageSourcePart(kind: .beatLine, sourceID: source.sourceID,
                 sourceTextDigest: source.sourceTextDigest, templateID: source.templateID, beat: .noticeAnomaly,
-                visual: [.init(subject: .discovery, subjectID: object.id.rawValue, presence: .present, states: [])])
+                contexts: source.contexts ?? [], visual: [.init(subject: .discovery, subjectID: object.id.rawValue, presence: .present, states: [])])
             XCTAssertNil(policy.authorization(parts: [notice], variantIDs: [source.sourceID], discovery: object))
             for support in policy.pairedSources {
                 let meet = PageSourcePart(kind: .beatLine, sourceID: support.sourceID,
                     sourceTextDigest: support.sourceTextDigest, templateID: support.templateID, beat: .meetCompanion,
-                    visual: [.init(subject: .companion, subjectID: "friend", presence: .present, states: ["greeting"])])
+                    contexts: support.contexts ?? [], visual: [.init(subject: .companion, subjectID: "friend", presence: .present, states: ["greeting"])])
                 let parts = [notice, meet], ids = parts.map(\.sourceID)
                 for blueprint in policy.pairedBlueprintIDs {
                     XCTAssertEqual(policy.authorization(parts: parts, variantIDs: ids, discovery: object,
@@ -143,6 +143,56 @@ final class ReviewedDiscoveryArtPolicyTests: XCTestCase {
         XCTAssertEqual(policy.sources.count, 20)
         XCTAssertEqual(policy.pairedSources.count, 4)
         XCTAssertEqual(policy.pairedBlueprintIDs.count, 3)
+    }
+
+    func testWaveThreeManifestRemainsReadable() throws {
+        let url = try XCTUnwrap(Bundle.main.url(forResource: "reviewed-discovery-art-wave3-v2", withExtension: "json"))
+        let policy = try XCTUnwrap(ReviewedDiscoveryArtPolicy.load(data: Data(contentsOf: url)) { _, _ in true })
+        XCTAssertEqual(policy.entries.count, 20)
+        XCTAssertEqual(policy.sources.count, 20)
+    }
+
+    /// 25 Aralık 2026: havuza yeni ilk sayfa satırları eklenince resimler sessizce kaybolmuştu.
+    /// Nesneyi adıyla söyleyen her satır ya resim listesindedir ya da burada, bilerek dışarıda.
+    func testEveryOpeningLineThatNamesTheDiscoveryHasAnArtDecision() throws {
+        let policy = try XCTUnwrap(ReviewedDiscoveryArtPolicy.bundled)
+        let catalog = try ContentCatalogLoader().load().catalog
+        let known = Set(policy.sources.map { $0.templateID + ":" + $0.sourceID + ":" + $0.sourceTextDigest })
+        var undecided: Set<String> = []
+        for template in catalog.templates where ["3-4", "5-6", "7-8", "9-10"].map({ "corpus_\($0)_notice_anomaly" })
+            .contains(template.id.rawValue) {
+            for line in template.variants where line.text.contains("{{discovery.") {
+                let digest = PageSourcePart.digest(line.text)
+                if !known.contains(template.id.rawValue + ":" + line.id.rawValue + ":" + digest) {
+                    undecided.insert(line.id.rawValue)
+                }
+            }
+        }
+        XCTAssertEqual(undecided, ["a7_na_01", "a7_na_02", "a7_na_06", "a7_na_08", "a9_na_03", "a9_na_06",
+            "a9_wi_nas_01", "na_enclosed_01", "na_weather_01", "na_weather_02"])
+    }
+
+    /// Resmi olan bir nesne bulunduğunda ilk sayfa çoğunlukla onu gösterir.
+    @MainActor
+    func testOpeningPagesShowADrawnDiscoveryInEveryAgeBand() throws {
+        let policy = try XCTUnwrap(ReviewedDiscoveryArtPolicy.bundled)
+        let catalog = try ContentCatalogLoader().load().catalog
+        let drawn = Set(policy.entries.map { $0.asset.subjectID })
+        for (lower, upper) in [(3, 4), (5, 6), (7, 8), (9, 10)] {
+            var eligible = 0, illustrated = 0
+            for seed in 0..<40 {
+                let intent = OfflineStoryIntent(childName: "Deniz", seed: "art-\(seed)", mode: .adventure,
+                    ageBand: AgeBand(lowerBound: lower, upperBound: upper), safety: .mostProtective)
+                guard let composed = try? OfflineStoryComposer().compose(catalog: catalog, intent: intent),
+                      drawn.contains(composed.content.discovery.id.rawValue) else { continue }
+                let story = OfflineStoryMapper.appStory(from: composed, childName: "Deniz", childProfileID: UUID(),
+                    storyIdeaID: nil, catalogVersion: catalog.version)
+                eligible += 1
+                if story.pages.contains(where: { $0.art != nil }) { illustrated += 1 }
+            }
+            XCTAssertGreaterThanOrEqual(eligible, 10, "\(lower)-\(upper)")
+            XCTAssertGreaterThanOrEqual(Double(illustrated), Double(eligible) * 0.6, "\(lower)-\(upper): \(illustrated)/\(eligible)")
+        }
     }
 
     @MainActor
@@ -226,22 +276,24 @@ final class ReviewedDiscoveryArtPolicyTests: XCTestCase {
         let catalog = try ContentCatalogLoader().load().catalog
         let policy = try XCTUnwrap(ReviewedDiscoveryArtPolicy.bundled)
         let fixtures = [
-            ("blueprint_absence_looking_001", "setting_forest_001", "companion_rabbit_pilot_001", "object_torn_map_001", "story-art-audit-23"),
-            ("blueprint_appeal_together_001", "setting_forest_001", "companion_sparrow_001", "object_dropped_mitten_001", "story-art-audit-2"),
+            ("blueprint_absence_looking_001", "setting_forest_001", "companion_rabbit_pilot_001", "object_torn_map_001", "story-art-audit-10"),
+            ("blueprint_appeal_together_001", "setting_forest_001", "companion_sparrow_001", "object_dropped_mitten_001", "story-art-audit-20"),
             ("blueprint_threshold_crossing_001", "setting_cloud_harbor_001", "companion_robot_sky_001", "object_lantern_001", "story-art-audit-1"),
-            ("blueprint_appeal_together_001", "setting_whispering_forest_001", "companion_owl_pilot_001", "object_key_001", "story-art-audit-3"),
-            ("blueprint_threshold_crossing_001", "setting_river_001", "companion_rabbit_pilot_001", "object_crystal_001", "story-art-audit-17"),
-            ("blueprint_appeal_together_001", "setting_cave_001", "companion_owl_pilot_001", "object_feather_001", "story-art-audit-1"),
-            ("bp_appeal_speakingup_002", "setting_beach_001", "companion_penguin_001", "object_shell_001", "story-art-audit-1"),
-            ("bp_appeal_speakingup_002", "setting_meadow_001", "companion_firefly_001", "object_magnifying_glass_001", "story-art-audit-2"),
-            ("bp_appeal_speakingup_002", "setting_coral_sea_001", "companion_penguin_001", "object_rope_001", "story-art-audit-0"),
-            ("blueprint_appeal_together_001", "setting_garden_001", "companion_cat_001", "object_paper_lantern_001", "story-art-audit-5")
+            ("blueprint_appeal_together_001", "setting_whispering_forest_001", "companion_owl_pilot_001", "object_key_001", "story-art-audit-14"),
+            ("blueprint_threshold_crossing_001", "setting_river_001", "companion_rabbit_pilot_001", "object_crystal_001", "story-art-audit-7"),
+            ("blueprint_appeal_together_001", "setting_cave_001", "companion_owl_pilot_001", "object_feather_001", "story-art-audit-0"),
+            ("bp_appeal_speakingup_002", "setting_beach_001", "companion_penguin_001", "object_shell_001", "story-art-audit-3"),
+            ("bp_appeal_speakingup_002", "setting_meadow_001", "companion_firefly_001", "object_magnifying_glass_001", "story-art-audit-1"),
+            ("bp_appeal_speakingup_002", "setting_coral_sea_001", "companion_penguin_001", "object_rope_001", "story-art-audit-1"),
+            ("blueprint_appeal_together_001", "setting_garden_001", "companion_cat_001", "object_paper_lantern_001", "story-art-audit-2")
         ]
         XCTAssertEqual(fixtures.count, 10)
+        let recent = ReadWorldLines.recent(in: catalog)
         for (blueprintID, settingID, companionID, discoveryID, seed) in fixtures {
             let blueprint = try XCTUnwrap(catalog.blueprints.first { $0.id.rawValue == blueprintID })
             let plainIntent = OfflineStoryIntent(childName: "Deniz", settingID: ContentID(settingID),
-                companionID: ContentID(companionID), discoveryID: ContentID(discoveryID), seed: seed)
+                companionID: ContentID(companionID), discoveryID: ContentID(discoveryID), seed: seed,
+                recent: recent)
             let plain = try OfflineStoryComposer().compose(blueprint: blueprint, catalog: catalog, intent: plainIntent)
             let versionOne = OfflineStoryMapper.appStory(from: plain, childName: "Deniz", childProfileID: UUID(),
                 storyIdeaID: nil, catalogVersion: catalog.version)
@@ -314,12 +366,12 @@ final class ReviewedDiscoveryArtPolicyTests: XCTestCase {
         objectJSON["description"] = "Changed canonical description"
         let changedBell = try JSONDecoder().decode(CatalogObject.self,
             from: JSONSerialization.data(withJSONObject: objectJSON))
-        XCTAssertEqual(policy.sources.count, 20)
+        XCTAssertEqual(policy.sources.count, 145)
         XCTAssertEqual(policy.recalls.count, 38)
-        for source in policy.sources where source.templateID != "corpus_3-4_notice_anomaly" {
+        for source in policy.sources where source.templateID != "corpus_3-4_notice_anomaly" || source.form == "solo" {
             let part = PageSourcePart(kind: .beatLine, sourceID: source.sourceID,
                 sourceTextDigest: source.sourceTextDigest, templateID: source.templateID,
-                beat: .noticeAnomaly, visual: [.init(subject: .discovery,
+                beat: .noticeAnomaly, contexts: source.contexts ?? [], visual: [.init(subject: .discovery,
                     subjectID: bell.id.rawValue, presence: .present, states: ["examined"])], visualReview: .auto)
             XCTAssertNotNil(policy.proof(parts: [part], variantIDs: [source.sourceID], discovery: bell))
             XCTAssertNil(policy.proof(parts: [part], variantIDs: [source.sourceID], discovery: changedBell))
@@ -327,7 +379,8 @@ final class ReviewedDiscoveryArtPolicyTests: XCTestCase {
             XCTAssertNil(policy.proof(parts: [part, part], variantIDs: [source.sourceID], discovery: bell))
             XCTAssertNil(policy.proof(parts: [part], variantIDs: [], discovery: bell))
             let corrupt = PageSourcePart(kind: .beatLine, sourceID: source.sourceID,
-                sourceTextDigest: "changed", templateID: source.templateID, beat: .noticeAnomaly)
+                sourceTextDigest: "changed", templateID: source.templateID, beat: .noticeAnomaly,
+                contexts: source.contexts ?? [], visual: part.visual)
             XCTAssertNil(policy.proof(parts: [corrupt], variantIDs: [source.sourceID], discovery: bell))
             let wrongObject = try XCTUnwrap(catalog.objects.first { $0.id != bell.id })
             XCTAssertNil(policy.proof(parts: [part], variantIDs: [source.sourceID], discovery: wrongObject))

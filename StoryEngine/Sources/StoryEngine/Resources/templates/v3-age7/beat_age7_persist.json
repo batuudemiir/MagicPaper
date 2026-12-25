@@ -156,6 +156,78 @@
       ],
       "move": "tp_s78_ps_tp_01",
       "lengthClass": "paired"
+    },
+    {
+      "id": "a7_ps_d01",
+      "text": "{{child.name}} dizlerindeki tozu silkeledi, yerine döndü ve bir daha başladı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a7_ps_d01"
+    },
+    {
+      "id": "a7_ps_d02",
+      "text": "\"Bu altıncı,\" dedi {{child.name}}. Altıncıda beşinciden bir adım fazla gitti.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a7_ps_d02"
+    },
+    {
+      "id": "a7_ps_d03",
+      "text": "{{child.name}} hareketi ikiye böldü. Önce yalnızca ilk yarısını çalıştı, on kez.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a7_ps_d03"
+    },
+    {
+      "id": "a7_ps_d04",
+      "text": "Olmayınca {{child.name}} yere uzanıp güldü. Sonra kalktı ve baştan aldı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a7_ps_d04"
+    },
+    {
+      "id": "a7_ps_d05",
+      "text": "{{child.name}} su içti, ayakkabısını sıktı. Bu kez yarısına kadar geldi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a7_ps_d05"
+    },
+    {
+      "id": "a7_ps_d06",
+      "text": "Hep aynı yerde takılıyordu. {{child.name}} oraya gelince yavaşladı ve geçti.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a7_ps_d06"
+    },
+    {
+      "id": "a7_ps_d07",
+      "text": "{{child.name}}'in yanakları kızarmıştı. \"Bir tane daha,\" dedi ve yerini aldı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a7_ps_d07"
+    },
+    {
+      "id": "a7_ps_d08",
+      "text": "{{child.name}} hareketi önce gözleri kapalı düşündü, sonra gözlerini açıp denedi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a7_ps_d08"
     }
   ]
 }

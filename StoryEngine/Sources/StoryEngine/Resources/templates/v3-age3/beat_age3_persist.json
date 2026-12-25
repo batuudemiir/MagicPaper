@@ -41,6 +41,84 @@
       "requiredSlots": [],
       "move": "h1_ps3h_04",
       "lengthClass": "paired"
+    },
+    {
+      "id": "a3_ps_d01",
+      "text": "\"Bir daha,\" dedi {{child.name}}. Bir daha denedi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_ps_d01"
+    },
+    {
+      "id": "a3_ps_d02",
+      "text": "Kollarını sıvadı ve baştan başladı.",
+      "requiredSlots": [],
+      "lengthClass": "paired",
+      "move": "a3_ps_d02"
+    },
+    {
+      "id": "a3_ps_d03",
+      "text": "Ellerini dizlerine sildi. Sonra yeniden denedi.",
+      "requiredSlots": [],
+      "lengthClass": "paired",
+      "move": "a3_ps_d03"
+    },
+    {
+      "id": "a3_ps_d04",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "\"Ben de geliyorum,\" dedi {{companion.name}}. Yeniden baktılar.",
+      "requiredSlots": [
+        "companion.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_ps_d04"
+    },
+    {
+      "id": "a3_ps_d05",
+      "text": "Bu kez biraz daha eğildi, yakından baktı.",
+      "requiredSlots": [],
+      "lengthClass": "paired",
+      "move": "a3_ps_d05"
+    },
+    {
+      "id": "a3_ps_d06",
+      "text": "Bir kere, iki kere, üç kere denediler.",
+      "requiredSlots": [],
+      "lengthClass": "paired",
+      "move": "a3_ps_d06"
+    },
+    {
+      "id": "a3_ps_d07",
+      "text": "Yere oturdu, biraz dinlendi. Sonra yine kalktı.",
+      "requiredSlots": [],
+      "lengthClass": "paired",
+      "move": "a3_ps_d07"
+    },
+    {
+      "id": "a3_ps_d08",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "\"Şuraya da bakalım,\" dedi {{companion.name}}. Oraya da baktılar.",
+      "requiredSlots": [
+        "companion.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_ps_d08"
     }
   ]
 }

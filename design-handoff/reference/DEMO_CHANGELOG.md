@@ -1,3 +1,31 @@
+### 2026-12-25 · claude/project-thread-vh9akz · Kitaplık renklerim tepe dünyasında, saat çubuğunun beyazı kalktı
+
+- Kaydırınca üstte çıkan düz beyaz şerit bütün sayfalarda kalktı: içerik saatin arkasında bulanıklaşır, manzara ve gök olduğu gibi geçer. Menü sayfalarında şerit saatin altına kayıp beyaz dikdörtgen gibi duruyordu.
+- Ana sayfa, klasik detay ve seri aşağı çekilince üstte beyaz boşluk açılmaz; gök ya da resim yukarı uzar.
+- Kitaplık renklerim baştan yazıldı: çocuğun son üç kitabı ve Ragi tepede, renkler boya kovası. Seçilen renk göğe yayılır; alınca kova kitapların üstünden boya dökerek geçer. Sayfanın alt yarısını örten beyaz çubuk kalktı, düğme kitapların altında.
+- Yeni ortak çatı `HillPaperPage`; `ParentWorldPage` onun üstüne kurulu. Fiyatlar, cüzdan ve renkler değişmedi.
+- Test: `MotionSetTests` güncellendi.
+- Klasik ayrıntı ve seri sayfasında resmin altındaki koyu çizgi kalktı (`gunlukStage`): kâğıt kenarı sahneyi zaten bitiriyor.
+
+### 2026-12-25 · claude/project-thread-rtdwft · Hesap silme takılması
+
+- Neden: Firebase Storage projede hiç açılmamış (kova 404). Hesap silme önce ses klasörünü listelediği için orada duruyor, ekran da her hataya "internet bağlantını kontrol et" diyordu.
+- Storage yoksa silinecek ses yok sayılır ve silme sürer. Sunucu kurallarının tanımadığı aile koleksiyonları (üyeler, davetler, paylaşımlar, ayarlar, ses rızaları) boş sayılır; masal ve profil koleksiyonlarında gerçek ret silmeyi yine durdurur.
+- İnternet mesajı yalnızca bağlantı sorununda çıkar; öbür hatalarda yeni metin (TR, EN). Hatanın alanı ve kodu log'a yazılır.
+- Değişmedi: `firestore.rules`, `storage.rules`, silme sırası.
+- Test: Mac'te derlendi; `AccountServiceTests` 19/19, `FamilyMembershipTests` 18/18. Gerçek bir hesabı silmek denenmedi.
+
+### 2026-12-25 · claude/project-thread-d7viyx · Konular derinleşti
+
+- Aynı konuyu üst üste seçen çocuk çok daha az tanıdık cümle okuyor: 44 yaş ve konu hücresinin hepsi hedefin altında (ölçüm: `docs/HAVUZ_RAPORU.md`).
+- Meslekler ve Bilim 3-4 yaşta da açık. Sporlar'a altı oyuncak ve iki alan, Bilim'e üç keşif eklendi.
+- Kestane, Simit, Böğürtlen, Tarçın ve Yıldız; Şehir, Ülke, Tarih ve Gökyüzü konusu seçilince oraya konuk gidiyor.
+- Gökyüzü, Deniz, Sporlar, Vahşi doğa, Şehir, Ülke ve Tarih masallarının orta sayfaları da kendi dünyasını anlatıyor.
+- Adı Yağmur, Deniz ya da Toprak olan çocuğun masalında bu sözcükler düz anlamıyla kullanılmıyor (başka satır varsa).
+- Sporlar masalı yalnızca oyun alanlarında geçiyor.
+- Yeni ilk sayfa satırları da nesne resmini gösteriyor; resimli masal oranı her yaşta %39-43.
+- Yeni nesne ve mekânların resmi yok.
+
 ### 2026-12-24 · claude/project-thread-0p1ish · Büyükler için ve Ayarlar, yeni düzen
 
 - "Büyükler için" yalnızca haftayı gösterir. "Ayarlar" düğmesi hep başlıkta, "Çocuk modu"nun yanında.
@@ -669,6 +697,15 @@ Bu dosya, MagicPaper Kids demo canvas'ının hafızası. Kaynak koddaki CLAUDE.m
 - Basılı kitap fiyatı belirlenmedi (ekranda "fiyat ve teslimat bir sonraki adımda" yazıyor).
 
 ## Değişiklik günlüğü
+
+### 2026-12-25 · claude/project-thread-u23sf0 · TestFlight yüklemesi: ONNX Runtime sürüm uyuşmazlığı
+
+- Sorun: App Store Connect son yüklemeleri 90208 hatasıyla reddediyordu (`onnxruntime.framework` en düşük iOS sürümü Info.plist'le uyuşmuyor). Microsoft'un paketi 15.1 yazıyor, Xcode'un uygulamaya koyduğu çerçeve uygulamanın hedefiyle (17.6) bağlanıyor.
+- `Scripts/fetch_onnxruntime.sh` artık çerçevenin `MinimumOSVersion` değerini projedeki hedef sürüme çeker; kütüphane önceden inmişse de her çalıştırmada bakar.
+- Uygulama ve araç takımı (widget) derleme numarası 4 → 2026122501; TestFlight'taki son sürüm 2026112203'tü.
+- Bilerek değişmeyenler: pazarlama sürümü 2.0, ONNX Runtime 1.32.0, anlatıcı kodu.
+- Test: betik iki kez çalıştırıldı, iki dilimde de 17.6 yazdı. Uygulama derlenmedi; asıl sınama App Store Connect yüklemesidir.
+- Dosyalar: `Scripts/fetch_onnxruntime.sh`, `MagicPaper.xcodeproj/project.pbxproj`.
 
 ### 2026-12-23 · claude/project-thread-ah7afe · Masal sonu tepe dünyasında
 

@@ -2653,12 +2653,12 @@
         }
       }
     },
-    "Hesap silinemedi. İnternet bağlantını kontrol edip tekrar dene.": {
+    "Hesap şu an silinemedi. Biraz sonra tekrar dene; yine olmazsa bize yaz.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Couldn't delete the account. Check your internet connection and try again."
+            "value": "The account couldn't be deleted right now. Try again in a little while; if it still doesn't work, write to us."
           }
         }
       }
@@ -2999,16 +2999,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Your library is empty"
-          }
-        }
-      }
-    },
-    "Kitaplığının rengi": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Your library colour"
           }
         }
       }
@@ -6130,6 +6120,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "One reminder comes at the time you pick. No other notifications."
+          }
+        }
+      }
+    },
+    "Kitapların hangi renk olsun?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What colour should your books be?"
+          }
+        }
+      }
+    },
+    "%@ renk senin oldu!": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ is yours now!"
+          }
+        }
+      }
+    },
+    "Kitapta": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "On books"
+          }
+        }
+      }
+    },
+    "Bu renk ★ %lld. Masal okudukça yıldızların birikir.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This colour is ★ %lld. You collect stars as you read stories."
           }
         }
       }

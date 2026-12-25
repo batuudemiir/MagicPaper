@@ -266,6 +266,27 @@ final class AccountServiceTests: XCTestCase {
         XCTAssertEqual(h.erased(), [false])
     }
 
+    /// 25 Aralık 2026: Storage hiç açılmamış projede ses klasörünü listelemek 404
+    /// verir; hesap silme burada takılıyor, ekran da "internetini kontrol et" diyordu.
+    func testAMissingStorageBucketIsNothingToDelete() {
+        let missing = NSError(domain: "FIRStorageErrorDomain", code: -13010)
+        let refused = NSError(domain: "FIRStorageErrorDomain", code: -13021)
+        XCTAssertTrue(FirebaseFailure.isMissingFromStorage(missing))
+        XCTAssertFalse(FirebaseFailure.isMissingFromStorage(refused), "a refusal is not an empty folder")
+    }
+
+    func testOnlyAConnectionProblemReadsAsOffline() {
+        let unavailable = NSError(domain: "FIRFirestoreErrorDomain", code: 14)
+        let denied = NSError(domain: "FIRFirestoreErrorDomain", code: 7)
+        let wrapped = NSError(domain: "FIRStorageErrorDomain", code: -13000, userInfo: [
+            NSUnderlyingErrorKey: NSError(domain: NSURLErrorDomain, code: NSURLErrorNotConnectedToInternet)])
+        XCTAssertEqual(FirebaseAccountAuth.map(unavailable), .offline)
+        XCTAssertEqual(FirebaseAccountAuth.map(wrapped), .offline)
+        XCTAssertEqual(FirebaseAccountAuth.map(denied), .failed)
+        XCTAssertTrue(FirebaseFailure.isPermissionDenied(denied))
+        XCTAssertFalse(FirebaseFailure.isPermissionDenied(unavailable))
+    }
+
     func testCancellingTheFreshSignInDeletesNothing() async throws {
         let h = harness()
         try await h.service.signIn(with: .apple)

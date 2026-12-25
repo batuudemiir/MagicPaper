@@ -75,7 +75,7 @@ struct GunlukView: View {
                     }
                 }
             }
-            .overlay(alignment: .top) { MPStatusBarBackdrop(visible: scrolled, fill: MPColor.backgroundSurface) }
+            .overlay(alignment: .top) { MPStatusBarBackdrop(visible: scrolled) }
             .background(MPColor.backgroundSurface.ignoresSafeArea())
             .toolbar(.hidden, for: .navigationBar)
             .navigationDestination(for: GunlukRoute.self) { route in

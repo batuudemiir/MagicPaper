@@ -126,6 +126,168 @@
       ],
       "move": "tp_s910_ps_tp_01",
       "lengthClass": "paired"
+    },
+    {
+      "id": "a9_ps_d01",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} oturdu, dizindeki tozu silkeledi ve kalktı. \"Kaçıncı oldu?\" diye sordu {{companion.name}}. \"Saymadım,\" dedi {{child.name}}. Saymıştı, beşinciydi. Altıncıya başlarken bir şeyi değiştirdi: bu kez sondan başa doğru gitti. Yine olmadı ama ilk kez farklı bir yerde takıldı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_ps_d01"
+    },
+    {
+      "id": "a9_ps_d02",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} yarım kalan bisküviyi çıkardı, ikiye böldü. Bir yandan yediler, bir yandan kalan yerlere baktılar. Çok yer kalmıştı. {{companion.name}} bunu yüksek sesle söylemedi. {{child.name}} kırıntıları avucuna topladı, ayağa kalktı ve en yakındakinden yeniden başladı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_ps_d02"
+    },
+    {
+      "id": "a9_ps_d03",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "\"Bugünlük yeter mi?\" dedi {{companion.name}}. {{child.name}} düşündü. Yeterdi aslında. Ama elinde bakmadığı tek bir köşe kalmıştı ve o köşe gece uykusunu kaçırırdı. \"Bir orası,\" dedi. Oraya da baktılar. Orada da yoktu, ama {{child.name}}'in içi rahattı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_ps_d03"
+    },
+    {
+      "id": "a9_ps_d04",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} bu kez {{companion.name}} ile yer değiştirdi. O önden gitti, kendisi arkadan. Arkadan bakınca aynı yer başka görünüyordu, daha geniş. Hâlâ bir şey bulamadılar. Yine de {{child.name}}, önden yürürken hiç görmediği iki yeri aklına yazdı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_ps_d04"
+    },
+    {
+      "id": "a9_ps_d05",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "Üç kez denediler ve üçü de boşa çıktı. {{child.name}} deftere üç küçük çarpı koydu. Dördüncünün yerini boş bıraktı ve kalemi kulağının arkasına sıkıştırdı. \"O boş yeri sevmedim,\" dedi. {{companion.name}} deftere baktı. O da sevmemişti. Kalktılar.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_ps_d05"
+    },
+    {
+      "id": "a9_ps2_d01",
+      "text": "{{child.name}} dizindeki tozu silkeledi ve yerine döndü. Bu kez yalnızca ayaklarına dikkat etti, kollarını sonraya bıraktı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a9_ps2_d01"
+    },
+    {
+      "id": "a9_ps2_d02",
+      "text": "\"Bu sekizinci,\" dedi {{child.name}}. Sekizincide de olmadı ama yedinciden bir adım fazla gitti. Dokuzuncu için yerini aldı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a9_ps2_d02"
+    },
+    {
+      "id": "a9_ps2_d03",
+      "text": "{{child.name}} biraz su içti, ayakkabısını sıktı ve yeniden denedi. Bu kez yarısına kadar hiç şaşmadan geldi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a9_ps2_d03"
+    },
+    {
+      "id": "a9_ps2_d04",
+      "text": "Olmayınca {{child.name}} yere sırtüstü uzandı, biraz güldü. Sonra kalktı ve daha yavaş, daha küçük bir hareketle baştan aldı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a9_ps2_d04"
+    },
+    {
+      "id": "a9_ps2_d05",
+      "text": "{{child.name}} hareketi üçe böldü. Önce yalnızca birinci parçayı çalıştı, on kez. Sonra ikinciyi ekledi. Üçüncü biraz daha bekleyecekti.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a9_ps2_d05"
+    },
+    {
+      "id": "a9_ps2_d06",
+      "text": "Her seferinde aynı yerde takılıyordu. {{child.name}} oraya gelince bu kez yavaşladı, içinden \"şimdi\" dedi ve geçti. Az ileride durdu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a9_ps2_d06"
+    },
+    {
+      "id": "a9_ps2_d07",
+      "text": "{{child.name}}'in yanakları kızarmıştı. \"Bir tane daha,\" dedi. Sonra o bir taneden bir tane daha yaptı ve kimse buna itiraz etmedi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a9_ps2_d07"
+    },
+    {
+      "id": "a9_ps2_d08",
+      "text": "Kötü giden denemelerin ardından {{child.name}} gözlerini kapattı ve hareketi aklında yaptı. Açınca aynısını yavaşça bedeniyle yaptı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a9_ps2_d08"
     }
   ]
 }

@@ -38,18 +38,18 @@ final class CoverageReportTests: XCTestCase {
     /// learning and adventure, and all three modes in 7-8 and 9-10 (standard
     /// arc for learning and adventure, bedtime arc for bedtime).
     private static let mostProtective: [String: Floor] = [
-        "3-4 adventure": .init(blueprints: 4, mechanisms: 3, continues: true),
-        "3-4 learning": .init(blueprints: 4, mechanisms: 3, continues: true),
-        "3-4 bedtime": .init(blueprints: 4, mechanisms: 3, continues: true),
-        "5-6 adventure": .init(blueprints: 4, mechanisms: 3, continues: true),
-        "5-6 learning": .init(blueprints: 12, mechanisms: 3, continues: true),
-        "5-6 bedtime": .init(blueprints: 4, mechanisms: 3, continues: true),
-        "7-8 adventure": .init(blueprints: 4, mechanisms: 3, continues: true),
-        "7-8 learning": .init(blueprints: 4, mechanisms: 3, continues: true),
-        "7-8 bedtime": .init(blueprints: 4, mechanisms: 3, continues: true),
-        "9-10 adventure": .init(blueprints: 4, mechanisms: 3, continues: true),
-        "9-10 learning": .init(blueprints: 4, mechanisms: 3, continues: true),
-        "9-10 bedtime": .init(blueprints: 4, mechanisms: 3, continues: true),
+        "3-4 adventure": .init(blueprints: 5, mechanisms: 3, continues: true),
+        "3-4 learning": .init(blueprints: 11, mechanisms: 3, continues: true),
+        "3-4 bedtime": .init(blueprints: 8, mechanisms: 3, continues: true),
+        "5-6 adventure": .init(blueprints: 6, mechanisms: 3, continues: true),
+        "5-6 learning": .init(blueprints: 16, mechanisms: 3, continues: true),
+        "5-6 bedtime": .init(blueprints: 8, mechanisms: 3, continues: true),
+        "7-8 adventure": .init(blueprints: 7, mechanisms: 3, continues: true),
+        "7-8 learning": .init(blueprints: 10, mechanisms: 3, continues: true),
+        "7-8 bedtime": .init(blueprints: 8, mechanisms: 3, continues: true),
+        "9-10 adventure": .init(blueprints: 6, mechanisms: 3, continues: true),
+        "9-10 learning": .init(blueprints: 13, mechanisms: 3, continues: true),
+        "9-10 bedtime": .init(blueprints: 8, mechanisms: 3, continues: true),
     ]
 
     private func report() throws -> CoverageReport {
@@ -94,7 +94,8 @@ final class CoverageReportTests: XCTestCase {
     /// mode. H2b (19 Kasım 2026): Meslekler in 7-8 and 9-10. Sporlar
     /// (19 Kasım 2026): Sporlar in every band.
     private static let lockedTopics: [String: [String]] = [
-        "3-4 learning": ["topic_learning_sports"],
+        "3-4 learning": ["topic_learning_animals", "topic_learning_history", "topic_learning_jobs",
+                         "topic_learning_science", "topic_learning_sports"],
         "5-6 learning": ["topic_learning_sports"],
         "7-8 learning": ["topic_learning_jobs", "topic_learning_sports"],
         "9-10 learning": ["topic_learning_jobs", "topic_learning_sports"],

@@ -133,6 +133,159 @@
       ],
       "move": "tp_s910_in_tp_01",
       "lengthClass": "paired"
+    },
+    {
+      "id": "a9_in_d01",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} yere iki çizgi çizdi. Birine en başta gördüğünü yazdı, öbürüne az önce neyin olmadığını. Sonra aralarına bir ok çekti. Ok kısacıktı. {{companion.name}} başını uzatıp baktı. \"Bu kadar mı?\" dedi. \"Bu kadar,\" dedi {{child.name}} ve kalemini cebine koydu.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_in_d01"
+    },
+    {
+      "id": "a9_in_d02",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "\"Baştan anlatsana,\" dedi {{companion.name}}. {{child.name}} baştan anlattı. İlk gördüğü şeye gelince hızlandı, takıldıkları yere gelince yavaşladı. Sonra ikisini aynı cümlede söyledi ve sustu. O cümleyi daha önce hiç kurmamıştı. Bir kez daha söyledi, bu kez gülerek.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_in_d02"
+    },
+    {
+      "id": "a9_in_d03",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} takıldıkları yere bakmayı bıraktı, sabah ilk durdukları yere baktı. Sonra yine takıldıkları yere. İkisinde de aynı şey vardı ve ikisinde de onu önemsiz sanmıştı. Elini alnına vurdu. Ses biraz fazla çıktı, {{companion.name}} yerinden sıçradı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_in_d03"
+    },
+    {
+      "id": "a9_in_d04",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} yanlış giden denemeyi parmaklarıyla bir kez daha canlandırdı. Baş parmağı kendisi oldu, serçe parmağı {{companion.name}}. Serçe parmağı tam aynı yerde takıldı. Ama {{child.name}} bu kez neye takıldığını gördü: sabah saydığı ve aklının kenarına koyduğu ayrıntıya.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_in_d04"
+    },
+    {
+      "id": "a9_in_d05",
+      "text": "Cevap, {{child.name}} başka bir şey yaparken geldi. Ayakkabısının içine kaçan bir çakılı çıkarıyordu. Çakıla baktı, sonra takıldıkları yere, sonra yine çakıla. \"Küçük bir şeymiş,\" dedi. \"Sabah gördüğüm o küçük şey.\" Ayakkabısını giymeyi unutup ayağa kalktı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_in_d05"
+    },
+    {
+      "id": "a9_in2_d01",
+      "text": "{{child.name}} yere bakmayı bırakıp ileriye bakınca ayakları kendiliğinden düzeldi. Bunu denemek için bir yere baktı, bir ileriye. Fark belliydi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a9_in2_d01"
+    },
+    {
+      "id": "a9_in2_d02",
+      "text": "\"Nefesimi tutuyormuşum,\" dedi {{child.name}} şaşkınlıkla. Bu kez verdi, sonra başladı. Omuzları indi, hareket de kolaylaştı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a9_in2_d02"
+    },
+    {
+      "id": "a9_in2_d03",
+      "text": "{{child.name}} anladı: topuğuyla değil, parmak ucuyla itince daha uzağa gidiyordu. Çorabındaki toz da aynı şeyi söylüyordu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a9_in2_d03"
+    },
+    {
+      "id": "a9_in2_d04",
+      "text": "{{child.name}} aynı hareketi yarı hızda yaptı ve nerede kaydığını gördü. Kayan yer ayağı değildi, geç kalan koluydu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a9_in2_d04"
+    },
+    {
+      "id": "a9_in2_d05",
+      "text": "Üç denemenin üçünde de aynı yana devrilmişti. {{child.name}} öbür kolunu biraz kaldırdı. Dördüncüde hiçbir yana devrilmedi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a9_in2_d05"
+    },
+    {
+      "id": "a9_in2_d06",
+      "text": "{{child.name}} küçük adımlarla daha kolay döndüğünü buldu. Büyük adımla döndüğünde şapkası bir yana, kendisi öbür yana gidiyordu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a9_in2_d06"
+    },
+    {
+      "id": "a9_in2_d07",
+      "text": "\"Zıplarken değil, inerken oluyor,\" dedi {{child.name}}. İnerken dizlerini yumuşattı. Ayağının sesi azaldı ve dengesi bozulmadı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a9_in2_d07"
+    },
+    {
+      "id": "a9_in2_d08",
+      "text": "{{child.name}} kollarını önce sıktı, sonra gevşetti. Gevşek kolla hareket daha uzun sürüyordu. Bunu iki kez daha sınadı, ikisinde de öyle çıktı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "paired",
+      "move": "a9_in2_d08"
     }
   ]
 }

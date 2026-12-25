@@ -468,21 +468,6 @@ extension GunlukLayout {
     static let stageRadius: CGFloat = MPRadius.input
 }
 
-extension View {
-    /// Tam genişlikte boyalı sahnenin bitişi: alt köşeler yuvarlak, altta Ana
-    /// sayfanın kartları gibi sert kenar. Vitrin, detay ve seri aynı dili kullanır.
-    func gunlukStage() -> some View {
-        let shape = UnevenRoundedRectangle(bottomLeadingRadius: GunlukLayout.stageRadius,
-                                           bottomTrailingRadius: GunlukLayout.stageRadius, style: .continuous)
-        return clipShape(shape)
-            .background(alignment: .bottom) {
-                shape.fill(MPColor.brandNight)
-                    .frame(height: GunlukLayout.stageRadius * 2)
-                    .offset(y: MP.E.widthLG)
-            }
-    }
-}
-
 /// Günlük'ün tek dolgun düğmesi: düz mor, sert alt kenar (butonda gradient yok).
 struct GunlukPrimaryButton: View {
     let title: String

@@ -569,6 +569,468 @@
       ],
       "lengthClass": "solo",
       "move": "a7_sca_04"
+    },
+    {
+      "id": "a7_sk_scs_01",
+      "text": "Sonunda oldu. {{child.name}} bir an ne yapacağını bilemedi, sonra iki kolunu gökyüzüne açtı. Yukarıdan bakan biri olsa küçücük bir artı işareti görürdü.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "space",
+        "sky"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_sk_scs_01"
+    },
+    {
+      "id": "a7_sk_scs_02",
+      "text": "{{child.name}} yaptığını uzaktan görmek için birkaç adım geri gitti. Işık tam üstüne düşüyordu, eksik yer kalmamıştı. \"Bunu gökyüzünden bile görürler,\" dedi ve güldü.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "space",
+        "sky"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_sk_scs_02"
+    },
+    {
+      "id": "a7_sk_scs_03",
+      "text": "{{child.name}} önce inanmadı. Bir daha baktı, sonra bir daha. Üçünde de aynıydı, olmuştu. Gökyüzündeki en parlak noktayı seçti ve olanları ona anlattı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "space",
+        "sky"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_sk_scs_03"
+    },
+    {
+      "id": "a7_se_scs_01",
+      "text": "Oldu. {{child.name}} bir şey demeden suya baktı. Dalga geldi, yaptığına değdi ve hiçbir şeyi bozmadan geri çekildi. {{child.name}} o zaman rahatladı. \"Denizin haberi oldu,\" dedi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "sea",
+        "beach",
+        "island"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_se_scs_01"
+    },
+    {
+      "id": "a7_se_scs_02",
+      "text": "{{child.name}} son dokunuşu yaptı ve geri çekildi. Herkes gelecek dalgayı bekledi. Dalga geldi, köpürdü, gitti. Yaptığı şey yerindeydi. {{child.name}} ıslak elleriyle alkışladı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "sea",
+        "beach",
+        "island"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_se_scs_02"
+    },
+    {
+      "id": "a7_se_scs_03",
+      "text": "Bu kez suyla inatlaşmadı, onun hızına uydu ve iş kendiliğinden yürüdü. {{child.name}} bittiğine ancak ayakları üşüyünce inandı. Güldü ve güneşli yere çıktı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "sea",
+        "beach",
+        "island"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_se_scs_03"
+    },
+    {
+      "id": "a7_sp_scs_01",
+      "occupationExclude": ["baker", "postman", "teacher"],
+      "text": "Bu kez {{child.name}} saymadı, düşünmedi, yalnız yaptı. Hareket baştan sona tek bir çizgi gibi aktı. Durduğunda kolları hâlâ havadaydı. \"Bir daha!\" dedi ve bir daha yaptı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "sports"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_sp_scs_01"
+    },
+    {
+      "id": "a7_sp_scs_02",
+      "occupationExclude": ["baker", "postman", "teacher"],
+      "text": "{{child.name}} yere bastı ve kıpırdamadan durdu. Sallanmamıştı. Önce sol ayağına baktı, sonra sağ ayağına. İkisi de tam olması gereken yerdeydi. O zaman zıplayarak sevindi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "sports"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_sp_scs_02"
+    },
+    {
+      "id": "a7_sp_scs_03",
+      "occupationExclude": ["baker", "postman", "teacher"],
+      "text": "Oldu. {{child.name}} bunun nasıl bir his olduğunu unutmamak için gözlerini kapattı. Dizleri yumuşaktı, omuzları gevşekti, yüzü rüzgârdaydı. Gözlerini açıp aynısını yeniden yaptı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "sports"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_sp_scs_03"
+    },
+    {
+      "id": "a7_wi_scs_01",
+      "occupationExclude": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "Oldu. {{child.name}} bağırmak istedi ama kuşları ürkütmedi, sevincini fısıldadı. {{companion.name}} onu sessizce alkışladı. Dünyanın en sessiz kutlamasıydı. Bir kuş yine de merak edip baktı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "settingTags": [
+        "forest",
+        "garden",
+        "mountain",
+        "meadow",
+        "nature",
+        "river",
+        "bridge",
+        "hamlet"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_wi_scs_01"
+    },
+    {
+      "id": "a7_wi_scs_02",
+      "occupationExclude": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
+      "text": "{{child.name}} doğruldu ve çamurlu ellerini beline koydu. Yaptığı şey rüzgârda sallandı ama yerinde kaldı. İkinci esinti geldi, yine kaldı. {{child.name}} üçüncüyü beklemedi, sevinmeye başladı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "forest",
+        "garden",
+        "mountain",
+        "meadow",
+        "nature",
+        "river",
+        "bridge",
+        "hamlet"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_wi_scs_02"
+    },
+    {
+      "id": "a7_wi_scs_03",
+      "occupationExclude": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
+      "text": "Bu kez toprak, taş ve dal aynı fikirdeydi, hiçbiri kaymadı. {{child.name}} en alttaki taşa parmağıyla dokundu. Sapasağlamdı. \"Bütün işi sen yaptın,\" dedi taşa. Sonra güldü, çünkü kendisi de az yapmamıştı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "forest",
+        "garden",
+        "mountain",
+        "meadow",
+        "nature",
+        "river",
+        "bridge",
+        "hamlet"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_wi_scs_03"
+    },
+    {
+      "id": "a7_ct_scs_01",
+      "text": "Oldu ve şehir bunu fark etmedi bile. İnsanlar geçti, çan çaldı, bir tekerlek gıcırdadı. {{child.name}} ise olduğu yerde durdu ve sırıttı. Bunu bilen iki kişiydiler.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "city"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_ct_scs_01"
+    },
+    {
+      "id": "a7_ct_scs_02",
+      "text": "{{child.name}} son adımı attı ve bütün parçalar yerine oturdu. Karşıdaki satıcı baştan beri izliyormuş, alkışladı. Yandaki satıcı neden alkışladığını sordu. Haber bütün sokağa yayıldı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "city"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_ct_scs_02"
+    },
+    {
+      "id": "a7_ct_scs_03",
+      "text": "Sabah kocaman görünen şehir şimdi avucuna sığıyordu. {{child.name}} yaptığına bir daha baktı, sonra derin bir soluk aldı. \"Oldu,\" dedi. Arkasında bir çan tam o anda çaldı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "city"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_ct_scs_03"
+    },
+    {
+      "id": "a7_cn_scs_01",
+      "text": "{{child.name}} bu kez doğru sözü doğru yerde söyledi. Karşısındaki durdu, sonra yüzü aydınlandı. Gerisi kendiliğinden geldi ve iş oldu. {{child.name}} o sözü cebine koyar gibi elini göğsüne bastırdı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "country"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_cn_scs_01"
+    },
+    {
+      "id": "a7_cn_scs_02",
+      "text": "Oldu, hem de buranın usulüyle. {{child.name}} geri çekilip baktı. Evde yapsa başka türlü yapardı, belki daha kolay olurdu. Ama bu türlüsünü de artık biliyordu. \"İki yolum oldu,\" dedi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "country"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_cn_scs_02"
+    },
+    {
+      "id": "a7_cn_scs_03",
+      "text": "{{child.name}} başardığını önce kendi dilinde söyledi, kimse dönüp bakmadı. Sonra buranın diliyle söyledi. Üç kişi alkışladı, bir pencere açıldı, biri şarkıya başladı. Küçük bir bayram olmuştu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "country"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_cn_scs_03"
+    },
+    {
+      "id": "a7_hs_scs_01",
+      "text": "Son parça yerine oturdu ve ortadaki boşluk kapandı. {{child.name}} geri çekildi. Yüzlerce yıldır eksik duran bir şey şimdi tamamdı. \"Geciktik biraz,\" dedi eski taşlara, \"ama geldik.\"",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "history"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_hs_scs_01"
+    },
+    {
+      "id": "a7_hs_scs_02",
+      "text": "Oldu. {{child.name}} bir an fısıldadı, çünkü burada bağırmak olmazmış gibi geldi. Sonra dayanamadı ve bağırdı. Yankı dört kez kutladı. Dördüncüsü o kadar uzaktan geldi ki eskilerden biri sandı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "history"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_hs_scs_02"
+    },
+    {
+      "id": "a7_hs_scs_03",
+      "text": "{{child.name}} çizikleri, sırayı ve kırık kenarları yan yana koydu. Üçü aynı şeyi söylüyordu. Bunca zaman orada duruyormuş, yalnızca biri bakmalıymış. {{child.name}} defterine cevabı yazdı ve kalemi kapattı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "history"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_hs_scs_03"
+    },
+    {
+      "id": "a7_re_scs_01",
+      "text": "Oldu. {{child.name}} önce kendi baloncuklarının sesini duydu, sonra yüreğininkini. Balıklar bir an durdu, hep birlikte ona döndü. Sonra yine hep birlikte yollarına gittiler. {{child.name}} bunu bir selam saydı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "underwater"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_re_scs_01"
+    },
+    {
+      "id": "a7_re_scs_02",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "Akıntı durdu, ışık yukarıdan tam üstlerine indi ve {{child.name}} işini bitirdi. Hiç acele etmemişti. {{companion.name}} suyun içinde ağır bir takla attı. {{child.name}} aynısını denedi, yarısında kaldı ve güldü.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "settingTags": [
+        "underwater"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_re_scs_02"
+    },
+    {
+      "id": "a7_jw_scs_01",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "Son parça yerine tık diye oturdu. {{child.name}} elini çekti, bekledi. Hiçbir şey kıpırdamadı. {{companion.name}} işine ara verip baktı, sonra yanında ona bir yer açtı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "occupationRequire": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_jw_scs_01",
+      "natureRequire": [
+        "person"
+      ]
+    },
+    {
+      "id": "a7_jw_scs_02",
+      "text": "Bu kez {{child.name}} sırayı şaşırmadı. Birinci, ikinci, üçüncü derken iş bitti. Dördüncü adımı ararken fark etti ki dördüncü yoktu. Güldü ve ellerini silkeledi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "occupationRequire": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_jw_scs_02",
+      "natureRequire": [
+        "person"
+      ]
+    },
+    {
+      "id": "a7_jw_scs_03",
+      "text": "{{child.name}} iki işi yine yan yana koydu. Bu kez hangisinin kendisininki olduğunu bulmak için iyice bakması gerekti. Köşedeki parmak izinden tanıdı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "occupationRequire": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_jw_scs_03",
+      "natureRequire": [
+        "person"
+      ]
+    },
+    {
+      "id": "a7_jw_scs_04",
+      "text": "Oldu! {{child.name}} bunu önce fısıldadı, sonra bağırdı. Yoldan geçen biri durup baktı. \"Neyi yaptın?\" diye sordu. {{child.name}} baştan sona anlattı, adımları hiç karıştırmadan.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "occupationRequire": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_jw_scs_04",
+      "natureRequire": [
+        "person"
+      ]
+    },
+    {
+      "id": "a7_jw_scs_05",
+      "text": "{{child.name}} eğri yeri düzeltti, boş yeri doldurdu. Geriye yapacak bir şey kalmayınca biraz şaşırdı. Elleri hâlâ iş arıyordu. Sonunda onları cebine soktu ve yaptığına baktı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "occupationRequire": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_jw_scs_05",
+      "natureRequire": [
+        "person"
+      ]
+    },
+    {
+      "id": "a7_jw_scs_06",
+      "text": "İş bittiğinde öğle olmuştu. {{child.name}} sabahki yanlışını da saklamıştı, ikisini yan yana tuttu. Arada altı deneme vardı. Hepsini hatırlıyordu, dördüncüsü en komik olanıydı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "occupationRequire": [
+        "baker",
+        "postman",
+        "teacher",
+        "coach"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_jw_scs_06",
+      "natureRequire": [
+        "person"
+      ]
     }
   ]
 }
