@@ -4,7 +4,8 @@ import SwiftUI
 /// (24 Aralık 2026). Uyku saati "Akşam"a geçti.
 ///
 /// Süre çocuğundur: birden çok çocuk varsa her birinin kendi süresi ve bugünlük
-/// "15 dakika daha" satırı olur. Kâğıt ve satır aralığı okurken seçilir (`ReaderSettingsSheet`).
+/// "15 dakika daha" satırı olur. Kâğıt okurken seçilir (`ReaderAaPanel`); satır
+/// aralığı ve kâğıt dokusu 25 Aralık 2026'da okuyucudan buraya geçti.
 struct ParentReadingView: View {
     @EnvironmentObject private var app: MPAppState
     @EnvironmentObject private var settings: MPSettingsStore
@@ -124,6 +125,16 @@ struct ParentReadingView: View {
             MPRowDivider(area: .parent)
             ParentToggleRow(systemImage: "book", tone: .sky, title: "Kolay okuma",
                             subtitle: "Harflerin arası açılır", isOn: $settings.easyReading)
+            MPRowDivider(area: .parent)
+            MPListRow(systemImage: "text.alignleft", tone: .mint, title: "Satır aralığı") { EmptyView() }
+                .accessibilityElement(children: .combine)
+            MPSegmented(options: MP.ReadSpacing.allCases.map { ($0, $0.label) },
+                        selection: Binding(get: { settings.readSpacing }, set: { settings.readSpacing = $0 }))
+                .padding(.horizontal, MPSpacing.md)
+                .padding(.bottom, MPSpacing.md)
+            MPRowDivider(area: .parent)
+            ParentToggleRow(systemImage: "circle.grid.3x3", tone: .peach, title: "Kâğıt dokusu",
+                            isOn: $settings.paperGrain)
         }
     }
 

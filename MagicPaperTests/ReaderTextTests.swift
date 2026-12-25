@@ -90,4 +90,37 @@ final class ReaderTextTests: XCTestCase {
         XCTAssertEqual(styled[body].font, MP.F.read(26))
         XCTAssertEqual(styled[sound].font, MP.F.sound(26))
     }
+
+    // MARK: - Tek cümle (25 Aralık 2026)
+
+    private let page = ["Tarçın durdu. Kulağını kaldırdı. Rüzgâr esti.", "“Geliyorum!” dedi. Koştu."]
+
+    private func touched(_ x: CGFloat, _ y: CGFloat, height: CGFloat = 40) -> String? {
+        ReaderText.sentence(page: 0, paragraphs: page, paragraph: 0, block: 0..<page[0].utf16.count,
+                            at: CGPoint(x: x, y: y), size: CGSize(width: 300, height: height), pitch: 40)?.text
+    }
+
+    func testHeldPointPicksTheSentenceUnderTheFinger() {
+        XCTAssertEqual(touched(5, 20)?.trimmingCharacters(in: .whitespaces), "Tarçın durdu.")
+        XCTAssertEqual(touched(130, 20)?.trimmingCharacters(in: .whitespaces), "Kulağını kaldırdı.")
+        XCTAssertEqual(touched(295, 20)?.trimmingCharacters(in: .whitespaces), "Rüzgâr esti.")
+        XCTAssertEqual(touched(90, 60, height: 80)?.trimmingCharacters(in: .whitespaces), "Rüzgâr esti.")
+    }
+
+    func testPointOutsideTheBlockStaysInsideTheText() {
+        XCTAssertEqual(touched(-40, -10)?.trimmingCharacters(in: .whitespaces), "Tarçın durdu.")
+        XCTAssertEqual(touched(900, 900)?.trimmingCharacters(in: .whitespaces), "Rüzgâr esti.")
+        XCTAssertNil(ReaderText.sentence(page: 0, paragraphs: page, paragraph: 5, block: 0..<3, at: .zero,
+                                         size: CGSize(width: 10, height: 10), pitch: 10))
+    }
+
+    func testHeldSentenceIsHighlightedAtItsPlaceOnThePage() throws {
+        let start = try XCTUnwrap(ReaderText.sentenceRanges(in: page[1]).last)
+        let held = ReaderSentence(page: 0, paragraph: 1, start: start.lowerBound, end: start.upperBound, text: "Koştu.")
+        let location = try XCTUnwrap(ReaderText.pageLocation(of: "Koştu.", at: 0, paragraphs: page, held: held))
+        XCTAssertEqual(ReaderText.readAlongMark(paragraphs: page, spokenLocation: location)?.start, start.lowerBound)
+        XCTAssertNil(ReaderText.pageLocation(of: "Başka bir şey.", at: 0, paragraphs: page, held: held))
+        XCTAssertNil(ReaderText.pageLocation(of: "Koştu.", at: 0, paragraphs: page, held: nil))
+        XCTAssertEqual(ReaderText.pageLocation(of: page.joined(separator: "\n\n"), at: 7, paragraphs: page, held: nil), 7)
+    }
 }

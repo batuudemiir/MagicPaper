@@ -154,13 +154,13 @@ final class StorySpotReaderRenderingTests: XCTestCase {
         let scene = try windowScene()
         for paper in [MP.ReadTheme.light, .night] {
             app.readTheme = paper
-            let view = ReaderSettingsSheet(textLayout: .breath, onClose: {})
+            let view = ReaderAaPanel(theme: paper, onPaper: { _, _ in }, onClose: {})
                 .environmentObject(app).environmentObject(settings)
             try await render(view, paper: paper, size: CGSize(width: 440, height: 956),
                              type: .large, regular: false, scene: scene, name: "settings-" + paper.rawValue)
         }
         app.readTheme = .light
-        let accessible = ReaderSettingsSheet(textLayout: .breath, onClose: {})
+        let accessible = ReaderAaPanel(theme: .light, onPaper: { _, _ in }, onClose: {})
             .environmentObject(app).environmentObject(settings)
         try await render(accessible, paper: .light, size: CGSize(width: 440, height: 956),
                          type: .accessibility5, regular: false, scene: scene, name: "settings-ax5")
@@ -175,8 +175,7 @@ final class StorySpotReaderRenderingTests: XCTestCase {
                           layout: .breath, childName: "Deniz", folio: "\(pageIndex + 1) / 8", showsFolio: !controls,
                           accent: MP.C.brand, symbol: "book")
             ReaderChrome(theme: paper, isFavorite: false, isSpeaking: false, showsSecondary: controls,
-                         pageLabel: "Sayfa \(pageIndex + 1) / 8", progress: Double(pageIndex + 1) / 8,
-                         canGoPrevious: pageIndex > 0, canGoNext: pageIndex < 7,
+                         pageLabel: "Sayfa \(pageIndex + 1) / 8", canGoNext: pageIndex < 7,
                          onClose: {}, onToggleFavorite: {}, onToggleSpeech: {}, onOpenSettings: {},
                          pagePreviews: ["Birinci", "İkinci", "Üçüncü", "Dördüncü", "Beşinci", "Altıncı", "Yedinci", "Sekizinci"],
                          pageIndex: pageIndex)

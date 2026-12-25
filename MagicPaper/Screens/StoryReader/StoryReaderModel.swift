@@ -48,6 +48,9 @@ final class StoryReaderModel: ObservableObject {
     @Published var readerSafeHeight: CGFloat = 0
     @Published var readerSafeBottom: CGFloat = 0
 
+    /// Uyku masalı ya da uyku saati: yıldızlı patika, sessiz sayfa.
+    @Published var night = false
+
     /// Kıvrılarak gidilecek yaprak: İleri düğmesi, taş ve bayrak. Sayfa çeviren okur.
     @Published private(set) var turnRequest: ReaderTurnRequest?
     /// Çevrilmekte olan sayfanın varacağı yaprak; arkadaş sayfayla birlikte yola çıkar.

@@ -102,7 +102,11 @@ Dört aşama da yazıldı (3. aşama nadir büyük anlar, 4. aşama diğer ekran
 | Masal hazır | Kitap üç kez titrer, sıçrar, tepeye çarpar, açılır; arkadaş içinden fırlar, sayfa büyüyüp ilk sayfa olur (gece yavaş ve sessiz) | Tepe dünyası |
 | Okuyucu, sayfa çevirme | Kenara dokununca da sayfa kıvrılır; ucu geç kalır, gölgesi sayfayla genişler | 3 |
 | Okuyucu, ithaf | Satırları markanın kalemi yazar (okuma başına bir kez) | 4 |
-| Okuyucu, Konuşalım | Kart düğmenin köşesinden balon gibi büyür | 4 |
+| Okuyucu, patika | Sayfa çevrilince masalın arkadaşı taştan taşa seker; sürüklenince parmağı izler; ayrıldığı taşa bayrak dikilir (25 Aralık 2026) | 4 |
+| Okuyucu, resim | Sayfa inince alt kenarından kalkar; arkadaş resimdeyse taştan içine atlar. Uyku masalında ikisi de solar | 4 |
+| Okuyucu, uzak ağaçlar | Resimsiz sayfada metnin altındaki boşlukla büyür | 4 |
+| Okuyucu, yeni kâğıt | Aa panelinde dokunulan yerden sayfaya yayılır | 3 |
+| Okuyucu, Konuşalım | Arkadaşın yanında "?" balonu belirir, kart balondan büyür | 4 |
 | Akşam sırası | Adımlar doldukça pencerede gökyüzü koyulaşır, sonunda ay doğar; ses ve zıplama yok | 4 |
 | Kısa bildirim | Kâğıt şerit alttan çıkar, simgesi bir kez zıplar | 4 |
 | Okuyucu, yeni kelime | Sayfadaki kelimenin noktalı çizgisi dolar, kart açılır, kalem karttaki kelimenin altını çizer | 2 |
@@ -128,7 +132,7 @@ Dört aşama da yazıldı (3. aşama nadir büyük anlar, 4. aşama diğer ekran
 
 | Ekran | Neden |
 |---|---|
-| Okunan sayfa | Masalın kendisi kahraman; hareket yalnızca çocuk dokununca |
+| Okunan sayfa | Masalın kendisi kahraman; hareket yalnızca çocuk dokununca, bir kez. Dinlerken kendi çevrilen sayfa da aynı hareketi oynar |
 | Uyku modu | Uykuya geçiş; yalnızca yavaş nefes ve solma |
 | Paywall, abonelik bitti | Satın alma kararı hareketle itilmez |
 | Giriş, onay, silme | Güven anı |

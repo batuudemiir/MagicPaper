@@ -26,13 +26,24 @@ enum ReaderPageLayout {
     /// 26 Kasım 2026: 56 + 24 yerine kontrolün gerçek ölçüsü, metne yer kalsın.
     static let topChromeClearance: CGFloat = MPSpacing.xxs + MP.S.tapMin + MP.S.x4
 
-    /// Alt kontrol çubuğu, iç boşluğuyla; güvenli alan taşıyıcıya ait.
-    /// Olağan yazıda tek satır (geri · sayfa · ses · ileri; 26 Kasım 2026,
-    /// kompakt okuyucu). En büyük yazı boyutlarında sayfa ve ses satırı ayrı kalır.
-    static func bottomChromeClearance(accessibility: Bool, compactHeight: Bool = false) -> CGFloat {
-        guard accessibility else { return MPSize.minTouchHero + MP.S.x2 * 2 }
-        let upperRow = compactHeight ? MPSize.minTouchHero : MP.S.tapMin * 3
-        return upperRow + MPSize.minTouchHero + MP.S.x2 * 2 + MP.S.x1
+    /// Metnin altında kalan pay: tepe ve üstündeki arkadaş (25 Aralık 2026).
+    /// Yazı boyundan bağımsız: tepede yazı yok. Güvenli alan bunun dışında.
+    static func bottomChromeClearance(compactHeight: Bool = false) -> CGFloat {
+        ReaderPath.clearance(compact: compactHeight)
+    }
+
+    /// Kısa metnin üstüne düşen boşluk payı: küçük okurda metin %40 aşağıda, uzak
+    /// ağaçların önünde; 7-10 yaşta roman sayfası gibi yukarıda başlar.
+    static func liftShare(composition: ReaderPageComposition, layout: ReaderTextLayout) -> CGFloat {
+        guard composition == .text else { return 0.5 }
+        return layout == .breath ? 0.4 : 0.12
+    }
+
+    /// Yaprak tam ekransa altta eksik kalan güvenli alan.
+    static func missingBottomInset(readerSafeTop: CGFloat, readerSafeHeight: CGFloat,
+                                   readerSafeBottom: CGFloat, pageBottom: CGFloat) -> CGFloat {
+        guard readerSafeHeight > 0 else { return 0 }
+        return min(max(0, pageBottom - readerSafeTop - readerSafeHeight), readerSafeBottom)
     }
 
     /// Yaprağın güvenli alanı okuyucununkinden kısa kalırsa (sayfa
@@ -50,7 +61,7 @@ enum ReaderPageLayout {
     /// A scrollable page keeps the normal art footprint even when chrome or large text needs more room.
     static func scrollingSpotSize(width: CGFloat, pageHeight: CGFloat) -> CGSize {
         let nominalContent = pageHeight - topChromeClearance
-            - bottomChromeClearance(accessibility: false)
+            - bottomChromeClearance()
         return spotHeaderSize(width: width, pageHeight: pageHeight,
                               contentHeight: max(nominalContent, MP.S.x10 * 5), accessibility: false)
     }

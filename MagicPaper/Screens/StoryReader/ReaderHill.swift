@@ -38,7 +38,7 @@ struct ReaderHill: View {
 
     var body: some View {
         ZStack(alignment: .topLeading) {
-            ReaderGround(path: path, below: safeArea.bottom, colors: .of(theme), page: page, night: night,
+            ReaderGround(path: path, safeArea: safeArea, colors: .of(theme), page: page, night: night,
                          trees: ReaderPath.treeScale(open: room.text[page]?.open ?? 0, compact: path.compact),
                          moon: progress)
                 .animation(MP.M.gated(night ? MP.M.slow : MP.M.pop), value: page)
@@ -61,7 +61,7 @@ struct ReaderHill: View {
             }
 
             ReaderWalker(friend: friend, path: path, page: page, night: night, inArt: inArt,
-                         sleepy: night ? 0.55 * progress : 0, room: room, safeTop: safeArea.top, drag: $drag)
+                         sleepy: night ? 0.55 * progress : 0, room: room, safeArea: safeArea, drag: $drag)
                 .allowsHitTesting(false)
                 .accessibilityHidden(true)
         }
@@ -165,8 +165,8 @@ struct ReaderHill: View {
 /// Uzak ağaçlar, ay, tepe, iz ve taşlar.
 private struct ReaderGround: View, Animatable {
     let path: ReaderPath
-    /// Güvenli alanın altı: tepe ekranın dibine kadar iner.
-    let below: CGFloat
+    /// Tepe güvenli alanın dışına, ekranın dibine ve yanlarına kadar iner.
+    let safeArea: EdgeInsets
     let colors: MP.C.Trail
     let page: Int
     let night: Bool
@@ -186,9 +186,9 @@ private struct ReaderGround: View, Animatable {
 
     var body: some View {
         let top = path.crest - 150
-        let height = path.size.height - top + below
+        let height = path.size.height - top + safeArea.bottom
         Canvas { context, size in
-            let c = context.placed(0, -top)
+            let c = context.placed(safeArea.leading, -top)
             if night {
                 let at = path.moon(moon)
                 RoomArt.moon(c.placed(at.x, at.y, scaleX: path.compact ? 0.42 : 0.8, alpha: 0.9), color: MP.C.Trail.star)
@@ -210,8 +210,8 @@ private struct ReaderGround: View, Animatable {
             c.dot(path.size.width / 2, path.crest + path.radius, path.radius, colors.hill)
             trail(c)
         }
-        .frame(width: path.size.width, height: max(0, height))
-        .offset(y: top)
+        .frame(width: path.size.width + safeArea.leading + safeArea.trailing, height: max(0, height))
+        .offset(x: -safeArea.leading, y: top)
     }
 
     private func trail(_ c: GraphicsContext) {
@@ -266,7 +266,7 @@ private struct ReaderWalker: View {
     let inArt: Set<Int>
     let sleepy: Double
     @ObservedObject var room: ReaderPageRoom
-    let safeTop: CGFloat
+    let safeArea: EdgeInsets
     @Binding var drag: ReaderDrag?
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -305,7 +305,8 @@ private struct ReaderWalker: View {
     /// Sayfa tam ekran, tepe güvenli alanda çizilir.
     private func art(of walk: ReaderWalk) -> ReaderArtSpot? {
         guard let page = walk.artPage, var spot = room.art[page] else { return nil }
-        spot.base.y -= safeTop
+        spot.base.x -= safeArea.leading
+        spot.base.y -= safeArea.top
         return spot
     }
 

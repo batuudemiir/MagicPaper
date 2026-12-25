@@ -23,7 +23,7 @@ final class ReaderPageCompositionTests: XCTestCase {
 
     func testPortraitSpotUsesPageHeightWhileProtectingTextBudget() {
         let usable = 760 - ReaderPageLayout.topChromeClearance
-            - ReaderPageLayout.bottomChromeClearance(accessibility: false)
+            - ReaderPageLayout.bottomChromeClearance()
         let size = ReaderPageLayout.spotHeaderSize(width: 393, pageHeight: 760,
                                                     contentHeight: usable, accessibility: false)
         XCTAssertEqual(size.height, min(760 * 0.28, usable * 0.45), accuracy: 0.01)
@@ -49,7 +49,7 @@ final class ReaderPageCompositionTests: XCTestCase {
             XCTAssertGreaterThan(size.height, 0)
             XCTAssertLessThanOrEqual(size.width, width)
             let viewport = height - ReaderPageLayout.topChromeClearance
-                - ReaderPageLayout.bottomChromeClearance(accessibility: accessibility, compactHeight: compact)
+                - ReaderPageLayout.bottomChromeClearance(compactHeight: compact)
             let remainder = ReaderPageLayout.spotNarrativeMinimumHeight(viewportHeight: viewport,
                                                                        artHeight: size.height)
             XCTAssertGreaterThanOrEqual(remainder, 0)
@@ -66,12 +66,27 @@ final class ReaderPageCompositionTests: XCTestCase {
         XCTAssertEqual(ReaderPageLayout.spotSize(width: 393, height: -1, accessibility: false), .zero)
     }
 
-    func testCompactChromeIsOneRowAndAccessibilityKeepsTwo() {
-        let normal = ReaderPageLayout.bottomChromeClearance(accessibility: false)
-        XCTAssertGreaterThanOrEqual(normal, MPSize.minTouchHero)
-        XCTAssertLessThan(normal, MP.S.tapMin + MPSize.minTouchHero, "olağan yazıda tek satır")
-        XCTAssertGreaterThanOrEqual(ReaderPageLayout.bottomChromeClearance(accessibility: true),
-                                    MP.S.tapMin + MPSize.minTouchHero)
+    /// Tepenin payında yazı yok, bu yüzden en büyük yazıda da büyümez.
+    func testHillLeavesRoomForTheFriendAndTheNextButton() {
+        let normal = ReaderPageLayout.bottomChromeClearance()
+        XCTAssertGreaterThanOrEqual(normal, MPSize.minTouchHero + 36)
+        XCTAssertLessThanOrEqual(normal, 110)
+        XCTAssertLessThan(ReaderPageLayout.bottomChromeClearance(compactHeight: true), normal)
+    }
+
+    func testTextOnlyPagesDropTheShortTextTowardsTheHill() {
+        XCTAssertEqual(ReaderPageLayout.liftShare(composition: .text, layout: .breath), 0.4)
+        XCTAssertEqual(ReaderPageLayout.liftShare(composition: .text, layout: .paragraphs), 0.12)
+        XCTAssertEqual(ReaderPageLayout.liftShare(composition: .spot, layout: .breath), 0.5)
+    }
+
+    func testFullScreenLeafAddsTheMissingBottomInset() {
+        func missing(_ bottom: CGFloat) -> CGFloat {
+            ReaderPageLayout.missingBottomInset(readerSafeTop: 59, readerSafeHeight: 759, readerSafeBottom: 34, pageBottom: bottom)
+        }
+        XCTAssertEqual(missing(852), 34)
+        XCTAssertEqual(missing(818), 0)
+        XCTAssertEqual(ReaderPageLayout.missingBottomInset(readerSafeTop: 0, readerSafeHeight: 0, readerSafeBottom: 0, pageBottom: 852), 0)
     }
 
     func testTextStartsBelowCloseButtonEvenWithoutPageSafeArea() {
@@ -91,10 +106,8 @@ final class ReaderPageCompositionTests: XCTestCase {
         XCTAssertEqual(ReaderPageLayout.seekFraction(page: 0, count: 0), 0)
     }
 
-    func testAccessibilityChromeLeavesAReadableLineInCompactLandscape() {
-        let portrait = ReaderPageLayout.bottomChromeClearance(accessibility: true)
-        let compact = ReaderPageLayout.bottomChromeClearance(accessibility: true, compactHeight: true)
-        XCTAssertLessThan(compact, portrait)
+    func testAccessibilityTextKeepsReadableLinesInCompactLandscape() {
+        let compact = ReaderPageLayout.bottomChromeClearance(compactHeight: true)
         XCTAssertGreaterThanOrEqual(375 - 21 - 80 - compact, 96)
     }
 

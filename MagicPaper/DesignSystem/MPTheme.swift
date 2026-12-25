@@ -984,6 +984,8 @@ enum MP {
         static let slow    = Animation.timingCurve(0.2, 0.8, 0.3, 1, duration: 0.42)
         static let page    = Animation.timingCurve(0.2, 0.8, 0.3, 1, duration: 0.52)
         static let spring  = Animation.spring(response: 0.32, dampingFraction: 0.62)
+        /// Okuyucuda resmin sayfadan kalkışı (25 Aralık 2026).
+        static let artRise = Animation.spring(response: 0.44, dampingFraction: 0.46)
         /// İlk açılışta çıkartmaların ve Ragi'nin sahneye yaylanarak girişi: biraz
         /// taşar, yerine oturur. Yalnızca `OnboardingView`; Reduce Motion'da çapraz geçiş.
         static let pop     = Animation.spring(response: 0.5, dampingFraction: 0.64)

@@ -110,6 +110,7 @@ struct ReaderChrome: View {
         }
         .animation(MP.M.gated(night ? MP.M.slow : MP.M.spring), value: showsSecondary)
         .animation(MP.M.gated(MP.M.base), value: theme)
+        .animation(MP.M.gated(MP.M.base), value: pageIndex == nil)
         .environment(\.colorScheme, theme.isDark ? .dark : .light)
     }
 

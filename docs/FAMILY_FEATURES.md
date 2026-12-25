@@ -58,7 +58,7 @@ Kurallar ve testleri: `firebase/firestore.rules`, `firebase/storage.rules`,
 | 34 Aile üyeleri | `Screens/Family/FamilyMembersView.swift` (davet, katıl), `Family/FamilyMembership.swift`, `Family/FirestoreFamilyDirectory.swift`; `AccountService.familyID/role/joinFamily/leaveFamily/refreshMembership` |
 | Sadece okuma | `FamilySyncService.start(readOnly:)` çeker, göndermez; `AccountService.canWriteFamily` Yarat'ı, masal silmeyi, profil eklemeyi kapatır |
 | 33 Kendi sesin | `Screens/Family/VoiceRecordingView.swift`, `Family/MPVoiceRecorder.swift` (+ `VoiceConsent`), `Family/VoiceRecordingStore.swift`, `Family/FirebaseVoiceRemote.swift` |
-| Kim okusun? | `Screens/MPNarration.swift`, `MPSpeech.speak(_:recording:)`, `MPSettingsStore.familyVoice`, `ReaderSettingsSheet(hasFamilyVoice:)`, okuyucu ve Uyku modu |
+| Kim okusun? | `Screens/MPNarration.swift`, `MPSpeech.speak(_:recording:)`, `MPSettingsStore.familyVoice`, "Büyükler için > Ses ve titreşim", okuyucu ve Uyku modu |
 | 36 Aileyle paylaş | `Screens/Family/ShareLinkView.swift`, `Family/FamilyShareLink.swift` (`ShareDocument`), `Family/FirebaseShareRemote.swift` |
 | Web okuyucu | `hosting/public/s/index.html` (SDK yok, analitik yok, `noindex`, CSP `hosting/firebase.json`), davet sayfası `hosting/public/i/index.html` |
 | Haftalık özet | `Family/WeeklyEmailSettings.swift`, Ayarlar anahtarı; `firebase/functions` (`weeklySummary`, `unsubscribe`, `cleanupShares`) |

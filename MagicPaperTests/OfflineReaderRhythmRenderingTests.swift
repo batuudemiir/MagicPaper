@@ -97,8 +97,7 @@ final class OfflineReaderRhythmRenderingTests: XCTestCase {
                           accent: book.accent, symbol: book.symbol)
             ReaderChrome(theme: paper, isFavorite: false, isSpeaking: false,
                          pageLabel: "Sayfa \(page.index + 1) / \(book.pageCount)",
-                         progress: Double(page.index + 1) / Double(book.pageCount),
-                         canGoPrevious: page.index > 0, canGoNext: true,
+                         canGoNext: true,
                          isLastPage: page.index == book.pageCount - 1,
                          onClose: {}, onToggleFavorite: {}, onToggleSpeech: {}, onOpenSettings: {},
                          pagePreviews: book.pagePreviews, pageIndex: page.index)
