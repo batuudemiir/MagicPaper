@@ -1,3 +1,11 @@
+### 2026-12-25 · claude/project-thread-vh9akz · Kitaplık renklerim tepe dünyasında, saat çubuğunun beyazı kalktı
+
+- Kaydırınca üstte çıkan düz beyaz şerit bütün sayfalarda kalktı: içerik saatin arkasında bulanıklaşır, manzara ve gök olduğu gibi geçer. Menü sayfalarında şerit saatin altına kayıp beyaz dikdörtgen gibi duruyordu.
+- Ana sayfa, klasik detay ve seri aşağı çekilince üstte beyaz boşluk açılmaz; gök ya da resim yukarı uzar.
+- Kitaplık renklerim baştan yazıldı: çocuğun son üç kitabı ve Ragi tepede, renkler boya kovası. Seçilen renk göğe yayılır; alınca kova kitapların üstünden boya dökerek geçer. Sayfanın alt yarısını örten beyaz çubuk kalktı, düğme kitapların altında.
+- Yeni ortak çatı `HillPaperPage`; `ParentWorldPage` onun üstüne kurulu. Fiyatlar, cüzdan ve renkler değişmedi.
+- Test: `MotionSetTests` güncellendi.
+
 ### 2026-12-24 · claude/project-thread-0p1ish · Büyükler için ve Ayarlar, yeni düzen
 
 - "Büyükler için" yalnızca haftayı gösterir. "Ayarlar" düğmesi hep başlıkta, "Çocuk modu"nun yanında.

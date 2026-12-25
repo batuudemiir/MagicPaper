@@ -33,7 +33,8 @@ struct HomeView: View {
     @StateObject private var feedStore = HomeFeedStore()
     private var feed: HomeFeed { feedStore.feed }
     @AppStorage(FirstRunView.firstStoryIDKey) private var firstStoryID = ""
-    @State private var scrolled = false
+    /// Manzara saat çubuğunun altından çıktı mı.
+    @State private var pastScene = false
 
     private var firstStory: Story? {
         guard let id = UUID(uuidString: firstStoryID), let child = profileManager.currentProfile else { return nil }
@@ -52,14 +53,13 @@ struct HomeView: View {
         // Başlığın göğü saat çubuğunun altına uzanır: kaydırma üst güvenli alanı
         // yok sayar, düğmeler güvenli alanın altından başlar.
         GeometryReader { geo in
-            MPTabScroll(tab: .home, scrolled: $scrolled) {
+            MPTabScroll(tab: .home, ownsBackdrop: true) {
                 content(topInset: geo.safeAreaInsets.top)
             }
             .ignoresSafeArea(edges: .top)
             // Kaydırınca içerik saatin arkasından geçmesin (9 Aralık incelemesi).
             .overlay(alignment: .top) {
-                MPStatusBarBackdrop(visible: scrolled, height: geo.safeAreaInsets.top)
-                    .ignoresSafeArea(edges: .top)
+                MPStatusBarBackdrop(visible: pastScene)
             }
         }
         .background(MPColor.backgroundSurface.ignoresSafeArea())
@@ -97,6 +97,8 @@ struct HomeView: View {
         // (2 Aralık 2026): kartı ona yaklaştır. Kısa bantta başlık kâğıtta.
         VStack(alignment: .leading, spacing: typeSize.isAccessibilitySize ? MPSpacing.xxl : MPSpacing.sm) {
             header(topInset: topInset)
+                .mpTracksScene($pastScene)
+                .mpSkyAbove(feed.scene.sky)
 
             VStack(alignment: .leading, spacing: MPSpacing.xxxl) {
                 Group {

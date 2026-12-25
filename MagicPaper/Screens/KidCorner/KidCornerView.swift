@@ -65,8 +65,7 @@ struct KidCornerView: View {
             }
             .ignoresSafeArea(edges: .top)
             .overlay(alignment: .top) {
-                MPStatusBarBackdrop(visible: scrolled, height: geo.safeAreaInsets.top)
-                    .ignoresSafeArea(edges: .top)
+                MPStatusBarBackdrop(visible: scrolled)
             }
         }
         .background(MPColor.backgroundSurface.ignoresSafeArea())

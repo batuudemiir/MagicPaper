@@ -13,7 +13,8 @@ struct ClassicSeriesView: View {
     @EnvironmentObject private var app: MPAppState
     @ObservedObject private var library = ClassicsLibrary.shared
     @ObservedObject private var favorites = MPFavorites.shared
-    @State private var scrolled = false
+    /// Boyalı sahne saat çubuğunun altından çıktı mı.
+    @State private var pastScene = false
 
     private var episodes: [ClassicTale] { library.catalog.episodes(of: series.id) }
 
@@ -62,10 +63,9 @@ struct ClassicSeriesView: View {
                 .padding(.horizontal, MPSpacing.screenH)
             }
             .padding(.bottom, GunlukLayout.bottomClearance)
-            .mpTracksScroll($scrolled)
         }
         .ignoresSafeArea(edges: .top)
-        .overlay(alignment: .top) { MPStatusBarBackdrop(visible: scrolled) }
+        .overlay(alignment: .top) { MPStatusBarBackdrop(visible: pastScene) }
         .background(MPColor.backgroundSurface.ignoresSafeArea())
         .toolbar(.hidden, for: .navigationBar)
     }
@@ -113,6 +113,10 @@ struct ClassicSeriesView: View {
             .padding(.top, MPSize.minTouchKid)
         }
         .gunlukStage()
+        .mpMirrorAbove(height: Self.artHeight) {
+            ClassicCoverImage(asset: series.cover, focus: series.coverFocus, seed: series.title, onStage: true)
+        }
+        .mpTracksScene($pastScene)
     }
 }
 
