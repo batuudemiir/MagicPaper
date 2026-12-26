@@ -44,7 +44,13 @@ struct StoryReaderView: View {
     @State private var autoTurnTask: Task<Void, Never>?
     /// "?" balonunun yeri; soru kartı oradan büyür.
     @State private var askAnchor: UnitPoint = .bottom
-    @State private var openedAt: Date?
+    /// Ya okuma ya oyun sayar; duruyorsa okuyucu arka planda ya da gün bitti.
+    @State private var clock = ReaderClock()
+    /// Son yapraktaki oyun açık mı; bitince de okuyucu kapanana kadar açık sayılır.
+    @State private var gameOpen = false
+    @State private var gameFinished = false
+    /// Günün süresinin dolduğu an; oyun sürüyorsa kapanış bekler (`LimitDuringGame`).
+    @State private var limitReachedAt: Date?
     /// Bu oturumda ön planda geçen, diske yazılmış süre. Arka plana geçip
     /// dönmek oturumu bölmez — parçalar burada toplanır.
     @State private var sessionSeconds: Double = 0
@@ -258,6 +264,8 @@ struct StoryReaderView: View {
         }
         .accessibilityAction(named: "Sonraki sayfa") { model.turn(by: 1) }
         .accessibilityAction(named: "Önceki sayfa") { model.turn(by: -1) }
+        // Hareketi Azalt değişince yapraklar yeniden kurulur, açık oyun da kapanır.
+        .onChange(of: reduceMotion) { _, _ in if gameOpen { gameChanged(.left) } }
         .onAppear(perform: open)
         .onDisappear(perform: closeDown)
         // Masal yatayda da okunur; uygulamanın geri kalanı dikey.
@@ -335,7 +343,8 @@ struct StoryReaderView: View {
             onGoodNight: {
                 app.sayGoodNight(after: story)
                 close()
-            }
+            },
+            onGame: gameChanged
         )
         .environmentObject(app)
         // UIKit page hosts receive the reader's current accessibility environment.
@@ -359,7 +368,7 @@ struct StoryReaderView: View {
         model.night = isNight
         readingChildID = story.childProfileID ?? profileManager.currentProfile?.id
         StoryGenerationManager.shared.markOpened(storyId: story.id)
-        if scenePhase == .active { openedAt = Date() }
+        if scenePhase == .active { clock.start(.reading, at: Date()) }
         talkPrompts = StoryTalkPrompts.pagePrompts(for: story)
         MPHaptics.prepare()
         openCover()
@@ -375,7 +384,15 @@ struct StoryReaderView: View {
         }
         // Ailenin sesi başka cihazda kaydedildiyse sayfalar şimdi iner (FAZ 18).
         Task { await VoiceRecordingStore.shared.prefetch(story.id) }
-        Task { await SeriesManager.shared.prepareEnding(for: story) }
+        model.dayGame = StoryGame.pick(blueprintID: story.origin?.blueprintID, family: nil, night: false)
+        Task {
+            await SeriesManager.shared.prepareEnding(for: story)
+            // Genel motorun masalında oyunu aile seçer; katalog arka planda okunur.
+            if let origin = story.origin {
+                let family = await OfflineStoryService.shared.storyFamily(for: origin)
+                model.dayGame = StoryGame.pick(blueprintID: origin.blueprintID, family: family, night: false)
+            }
+        }
         scheduleAutoHide()
         startBudgetWatch()
     }
@@ -420,6 +437,11 @@ struct StoryReaderView: View {
         speech.onFinished = nil
     }
 
+    /// Oyun sürerken Kapat önce oyunu kapatır; ikinci dokunuş okuyucuyu.
+    private func closeButton() {
+        if gameOpen, !gameFinished, !budgetSpent { model.gameClosings += 1 } else { close() }
+    }
+
     private func close() {
         model.persistProgress()
         dismiss()
@@ -434,19 +456,19 @@ struct StoryReaderView: View {
     /// Öne dönerken: sayaç yeniden başlar, bütçe bugünün güncel toplamıyla
     /// yeniden hesaplanır (arada gün değişmiş bile olabilir).
     private func resumeReading() {
-        guard !budgetSpent, openedAt == nil, readingChildID == profileManager.currentProfile?.id else { return }
-        openedAt = Date()
+        guard !budgetSpent, clock.activity == nil, readingChildID == profileManager.currentProfile?.id else { return }
+        clock.start(gameOpen ? .playing : .reading, at: Date())
         startBudgetWatch()
     }
 
     private func commitReadingTime() {
-        guard let openedAt else { return }
-        let elapsed = max(Date().timeIntervalSince(openedAt), 0)
-        self.openedAt = nil
-        sessionSeconds += elapsed
+        guard let done = clock.stop(at: Date()) else { return }
+        if done.activity == .reading { sessionSeconds += done.seconds }
         if let readingChildID, !profileManager.profiles.contains(where: { $0.id == readingChildID }) { return }
+        // Oyun günlük sınırdan düşer, okuma defterine yazılmaz.
+        guard done.activity == .reading else { return MPPlayTime.add(done.seconds, for: readingChildID) }
         let ledger = readingChildID == streak.profileID ? streak : MPStreak(profileID: readingChildID)
-        ledger.addReadingTime(elapsed)
+        ledger.addReadingTime(done.seconds)
         markStreakIfEarned(in: ledger)
     }
 
@@ -456,9 +478,8 @@ struct StoryReaderView: View {
     /// sayılır — yoksa bir sayfa çevrilmeden okunan masal yalnızca kapanışta
     /// değerlendirilirdi.
     private var readingSession: MPReadingSession {
-        let live = openedAt.map { max(Date().timeIntervalSince($0), 0) } ?? 0
-        return MPReadingSession(secondsRead: sessionSeconds + live,
-                                pagesTurned: pagesTurned)
+        MPReadingSession(secondsRead: sessionSeconds + clock.unsavedReading(at: Date()),
+                         pagesTurned: pagesTurned)
     }
 
     /// Günü işaretlemenin tek yeri. Kural `MPReadingSession`'da; burada
@@ -494,14 +515,15 @@ struct StoryReaderView: View {
 
     private func startBudgetWatch() {
         guard settings.screenLimit else { return }
-        let before = streak.secondsToday
+        let before = secondsSpentToday
         let opened = Date()
         let plan = budget(startedAt: before)
 
         // Gün zaten dolmuşsa masal hiç açılmaz: kapanış yaprağı en baştan.
         if plan.isExhausted(sessionSeconds: 0) {
-            endForToday()
-            return
+            if limitReached() { return }
+        } else {
+            limitReachedAt = nil
         }
 
         budgetTask?.cancel()
@@ -513,14 +535,52 @@ struct StoryReaderView: View {
                 guard let remaining = plan.remainingSeconds(sessionSeconds: elapsed) else { return }
 
                 if remaining <= 0 {
-                    endForToday()
-                    return
+                    if limitReached() { return }
+                    continue
                 }
-                if remaining <= StoryReaderView.budgetWarningSeconds, !warnedAboutBudget {
+                if remaining <= StoryReaderView.budgetWarningSeconds, !warnedAboutBudget, !gameOpen {
                     warnedAboutBudget = true
                     app.showToast("Bugünkü masal vaktinden 5 dakika kaldı", symbol: "hourglass")
                 }
             }
+        }
+    }
+
+    /// Bugün sınırdan düşen süre: okuma ve masal oyunu.
+    private var secondsSpentToday: Double {
+        streak.secondsToday + MPPlayTime.seconds(for: streak.profileID)
+    }
+
+    /// Süre doldu. Oyun oynanıyorsa kısa bir süre beklenir; `true` dönerse izlemek biter.
+    private func limitReached() -> Bool {
+        let since = limitReachedAt ?? Date()
+        limitReachedAt = since
+        switch LimitDuringGame.answer(playing: gameOpen, finished: gameFinished, overBy: Date().timeIntervalSince(since)) {
+        case .wait: return false
+        case .letFinish: return true
+        case .endNow:
+            endForToday()
+            return true
+        }
+    }
+
+    /// Son yapraktaki oyunun haberi: süre okumadan oyuna, oyundan okumaya geçer.
+    private func gameChanged(_ event: GameEvent) {
+        switch event {
+        case .started:
+            guard !gameOpen, !budgetSpent else { return }
+            commitReadingTime()
+            gameOpen = true
+            clock.start(.playing, at: Date())
+        case .finished:
+            gameFinished = true
+        case .left:
+            guard gameOpen, !budgetSpent else { return }
+            commitReadingTime()
+            gameOpen = false
+            gameFinished = false
+            if limitReachedAt != nil { return endForToday() }
+            clock.start(.reading, at: Date())
         }
     }
 
@@ -539,6 +599,9 @@ struct StoryReaderView: View {
         // Süre bittiyse oturum da bitti; okuyucu kapanınca ikinci kez yazılmaz.
         // Masalı çocuk bırakmadı, gün bitti: yarıda bırakma sayılmaz.
         recordSession(interrupted: true)
+        gameOpen = false
+        gameFinished = false
+        model.dayEnded = true
         withAnimation(MP.M.gated(MP.M.easeOut)) { budgetSpent = true }
     }
 
@@ -546,9 +609,11 @@ struct StoryReaderView: View {
     /// oturum kapandı; devamı yeni bir oturumdur.
     private func giveMoreTime() {
         MPExtraTime.add(for: streak.profileID, limitMinutes: settings.limitMinutes(for: streak.profileID),
-                        secondsToday: streak.secondsToday)
+                        secondsToday: secondsSpentToday)
         asksMoreTime = false
         warnedAboutBudget = false
+        limitReachedAt = nil
+        model.dayEnded = false
         recorder = ReadingSessionRecorder(story: story)
         withAnimation(MP.M.gated(MP.M.easeOut)) { budgetSpent = false }
         // Kapı kapanırken okuyucu "öne döndü" haberi almaz; sayaç burada başlar.
@@ -585,6 +650,8 @@ struct StoryReaderView: View {
         // taşımak olurdu.
         pagesTurned += 1
         markStreakIfEarned()
+        // Sayfa oyunun altından çevrildi (VoiceOver): son yaprak haber veremeden gider.
+        if gameOpen, !model.isOnEndingLeaf { gameChanged(.left) }
 
         if model.isOnEndingLeaf {
             speech.stop()
@@ -844,7 +911,8 @@ struct StoryReaderView: View {
             flagPage: model.flag.page,
             asks: talkQuestion != nil && model.headingLeaf == nil && !talkOpen && !aaOpen && words.selected == nil,
             room: model.room,
-            onClose: close,
+            closeLabel: gameOpen && !gameFinished ? "Oyunu kapat" : "Kapat",
+            onClose: closeButton,
             onToggleFavorite: toggleFavorite,
             onToggleSpeech: toggleSpeech,
             onOpenSettings: openSettings,

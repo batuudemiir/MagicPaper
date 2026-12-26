@@ -43,6 +43,8 @@ struct ReaderChrome: View {
     /// Bu sayfada sorulacak soru var: arkadaşın yanında balon.
     var asks: Bool = false
     var room: ReaderPageRoom? = nil
+    /// Oyun sürerken aynı düğme oyunu kapatır; okunan adı da değişir.
+    var closeLabel = "Kapat"
     let onClose: () -> Void
     let onToggleFavorite: () -> Void
     let onToggleSpeech: () -> Void
@@ -84,7 +86,7 @@ struct ReaderChrome: View {
             }
 
             HStack(spacing: MPSpacing.sm) {
-                roundButton("xmark", label: "Kapat", action: onClose)
+                roundButton("xmark", label: closeLabel, action: onClose)
                 Spacer(minLength: MPSpacing.md)
                 if showsSecondary {
                     HStack(spacing: MPSpacing.xs) {

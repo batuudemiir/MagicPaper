@@ -114,6 +114,24 @@ extension MP.M {
         static let total: Double = 4.4
     }
 
+    /// Masal oyunları (sn).
+    enum StoryGameBeat {
+        /// Oyun tepeyle dönüp yerine oturur, altındaki son kaldırılır.
+        static let cover: Double = 1.6
+        /// İşaret tamamlanınca okun gösterdiği yere dönmeden önce.
+        static let look: Double = 1.4
+        /// Tepe döndükten sonra bitiş.
+        static let arrive: Double = 1.6
+        /// Son damladan ya da perdeden sonra bitiş.
+        static let end: Double = 1.2
+        static let fall: Double = 0.42
+        static let curtain: Double = 0.9
+        /// Bitişten sonra ana sayfa düğmesi.
+        static let home: Double = 0.7
+        /// Fener söndükten sonra ekranın kararması.
+        static let lamp: Double = 1.2
+    }
+
     /// Okuma vakti doldu: ayraç araya girer, kitap sakince kapanır (sn).
     enum EndingTimeUpBeat {
         static let pull: Double = 0.4
@@ -594,10 +612,11 @@ extension EndingMotion {
     private typealias Night = MP.M.EndingNightBeat
 
     /// Uykulu kahraman kitabın içinden yükselir; `size` değil `spot.y` değişir.
-    static func nightHero(_ q: Double, height: Double) -> EndingPose {
+    /// `covered`: yorganı çocuk çekiyorsa ne kadar örtüldüğü.
+    static func nightHero(_ q: Double, height: Double, covered: Double? = nil) -> EndingPose {
         let out = MPCurve.easeInOut(seg(q, Night.hero, 0.7))
         return EndingPose(spot: EndingSpot(x: 0, y: -10 + (1 - out) * height * 0.95),
-                          spin: 0.05 * blanket(q), shown: out > 0, inBook: out < 1)
+                          spin: 0.05 * (covered ?? blanket(q)), shown: out > 0, inBook: out < 1)
     }
 
     /// Sağ sayfa kalkar, yorgan gibi kahramanın üstüne iner.

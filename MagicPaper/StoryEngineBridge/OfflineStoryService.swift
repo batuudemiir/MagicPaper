@@ -660,6 +660,25 @@ final class OfflineStoryService {
         await Task.detached(priority: .utility) { _ = answers.answer(for: origin, in: historical) }.value
     }
 
+    /// Masalın anlatı ailesi, son yaprağın oyunu için (`StoryGame`). Kimliğin adından
+    /// okunmaz, masalın kendi kataloğundan gelir; bulunamazsa `nil`.
+    func storyFamily(for origin: StoryOrigin) async -> NarrativeFamily? {
+        // Patikadaşlar kitabının oyununu yapısı seçer; katalog açılmaz.
+        guard origin.p56BookID == nil else { return nil }
+        let historical = historical
+        return await Task.detached(priority: .utility) {
+            guard let found = try? OfflineStoryService.historicalCatalog(
+                origin.contentSource, version: origin.catalogVersion, in: historical) else { return nil }
+            return OfflineStoryService.family(of: origin.blueprintID, in: found.catalog)
+        }.value
+    }
+
+    nonisolated static func family(of blueprintID: String, in catalog: ContentCatalog) -> NarrativeFamily? {
+        // Uyku masalının yayı ayrıdır; gündüz okununca Kâğıt sahne gelir.
+        guard let found = catalog.blueprints.first(where: { $0.id == ContentID(blueprintID) }), found.arc != .bedtime else { return nil }
+        return found.family
+    }
+
     /// Kitabın kataloğu değişmez (özetiyle anılır), cevap da değişmez. Okunamayan
     /// katalog saklanmaz: arşiv geri gelirse yeniden sorulur. Hesap kilidin
     /// içindedir: ana iş parçacığı erken sorarsa süren işi bekler, ikinci kez yapmaz.
