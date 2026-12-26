@@ -1,0 +1,591 @@
+{
+  "work_id": "w_dancers_tale_klerk",
+  "analysis_version": "1",
+  "edition_id": "e_bookdash_a_dancers_tale",
+  "page_boundary_source": "publisher_layout",
+  "text_stored": true,
+  "pages": [
+    {
+      "page": 1,
+      "spread": false,
+      "text": "Once upon a time,\nnot so far away,\na baby called Phyllis\nwas born for ballet.\n\nTwo people in love,\nher Mom and her Dad,\ncould not have known yet\nwhat a dancer they had.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 35,
+        "sentences": 2,
+        "mean_sentence_words": 17.5,
+        "longest_sentence": 19,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "SETUP",
+      "emotion": "love",
+      "emotion_intensity": 2,
+      "characters": [
+        "Phyllis",
+        "Mom",
+        "Dad"
+      ],
+      "location": "home (unnamed, 'not far away')",
+      "action": "the parents hug their newborn",
+      "change": "A baby girl is born to loving parents, and the narrator promises she was made for ballet",
+      "question_created": "What kind of dancer will this baby become?",
+      "page_turn_mechanism": [
+        "anticipation"
+      ],
+      "page_turn_strength": 2,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "Mother and father hold the laughing baby in one round embrace, all eyes closed in contentment; no ballet is shown yet."
+        ],
+        "only_in_image": "Mother and father hold the laughing baby in one round embrace, all eyes closed in contentment; no ballet is shown yet.",
+        "functions": [
+          "mood",
+          "expression"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 2,
+      "spread": false,
+      "text": "When Phyllis was four\nshe had us transfixed:\nimpressing her teachers\nwith ducky feet flicks.\n\nBefore school and after,\nshe danced every day.\nNothing pleased Phyllis\nmore than ballet.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 29,
+        "sentences": 3,
+        "mean_sentence_words": 9.67,
+        "longest_sentence": 15,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "DESIRE",
+      "emotion": "joy",
+      "emotion_intensity": 2,
+      "characters": [
+        "Phyllis",
+        "teacher",
+        "classmates"
+      ],
+      "location": "ballet studio",
+      "action": "Phyllis dances in class before and after school",
+      "change": "At four Phyllis dances in class every day and impresses her teachers; ballet is what she loves most",
+      "question_created": "Where will her dancing take her?",
+      "page_turn_mechanism": [
+        "anticipation"
+      ],
+      "page_turn_strength": 2,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "An old teacher with a walking stick watches three little girls in pink leotards; the dark-haired one (Phyllis) laughs mid-kick."
+        ],
+        "only_in_image": "An old teacher with a walking stick watches three little girls in pink leotards; the dark-haired one (Phyllis) laughs mid-kick.",
+        "functions": [
+          "environment",
+          "expression"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [
+        "physical"
+      ],
+      "repetition": [],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 3,
+      "spread": false,
+      "text": "The world would soon see,\nwhen, only fifteen,\nshe travelled to London\nto live out her dream.\n\nFar from home and her friends,\nshe was starting afresh.\nThe Royal Ballet school\nwould soon be impressed!",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 35,
+        "sentences": 3,
+        "mean_sentence_words": 11.67,
+        "longest_sentence": 17,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 1,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "FIRST_ATTEMPT",
+      "emotion": "excitement",
+      "emotion_intensity": 3,
+      "characters": [
+        "Phyllis"
+      ],
+      "location": "London",
+      "action": "she travels to London to train",
+      "change": "At fifteen she leaves home and friends for London and the Royal Ballet school",
+      "question_created": "Will the school be impressed?",
+      "page_turn_mechanism": [
+        "question",
+        "anticipation"
+      ],
+      "page_turn_strength": 3,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "Night in London: she swings round a lamp-post with a LONDON street sign under a clock tower, in a yellow dress."
+        ],
+        "only_in_image": "Night in London: she swings round a lamp-post with a LONDON street sign under a clock tower, in a yellow dress.",
+        "functions": [
+          "environment",
+          "energetic_page"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 4,
+      "spread": false,
+      "text": "When she danced Swan Lake\nit was fit for the Queen!\nAfter years pirouetting,\nit was time to be seen!\n\nShe took to the stage,\nleaping, twirling about,\nwith everyone smiling!\nThey clap and they shout!",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 36,
+        "sentences": 4,
+        "mean_sentence_words": 9,
+        "longest_sentence": 11,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 4,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "ESCALATION",
+      "emotion": "excitement",
+      "emotion_intensity": 4,
+      "characters": [
+        "Phyllis",
+        "dance partner",
+        "audience"
+      ],
+      "location": "stage",
+      "action": "she performs and the crowd claps",
+      "change": "She dances Swan Lake on stage before the Queen and audiences cheer",
+      "question_created": "What comes after this first big success?",
+      "page_turn_mechanism": [
+        "anticipation"
+      ],
+      "page_turn_strength": 2,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "A royal crown and red ribbon frame the stage; she and a male partner dance with another dancer behind them."
+        ],
+        "only_in_image": "A royal crown and red ribbon frame the stage; she and a male partner dance with another dancer behind them.",
+        "functions": [
+          "mood",
+          "energetic_page"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 5,
+      "spread": false,
+      "text": "From Mexico to Canada,\nthe US to France,\neveryone asked her\nto visit and dance.\n\nWith the Royal Ballet,\nand all of her friends,\nshe spread love for dancing\nso it never would end.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 34,
+        "sentences": 2,
+        "mean_sentence_words": 17,
+        "longest_sentence": 19,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "ESCALATION",
+      "emotion": "joy",
+      "emotion_intensity": 3,
+      "characters": [
+        "Phyllis"
+      ],
+      "location": "the world (Mexico, Canada, USA, France)",
+      "action": "she travels and dances abroad",
+      "change": "Invitations come from many countries and she tours the world with the Royal Ballet",
+      "question_created": "Will she stay away for good?",
+      "page_turn_mechanism": [
+        "anticipation"
+      ],
+      "page_turn_strength": 2,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "She leaps over the globe with a sticker-covered suitcase; her skirt hem is a band of national flags."
+        ],
+        "only_in_image": "She leaps over the globe with a sticker-covered suitcase; her skirt hem is a band of national flags.",
+        "functions": [
+          "environment",
+          "extends_text",
+          "energetic_page"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 6,
+      "spread": false,
+      "text": "Still, Phyllis missed home,\nthey’d been too long apart.\nShe longed to return\nand to make a fresh start.\n\nSo she leaped and she bounded\nto her beautiful land,\nto walk once again\non South African sand.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 37,
+        "sentences": 3,
+        "mean_sentence_words": 12.33,
+        "longest_sentence": 18,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "TURN",
+      "emotion": "belonging",
+      "emotion_intensity": 3,
+      "characters": [
+        "Phyllis"
+      ],
+      "location": "South Africa (coast, mountain at sunset)",
+      "action": "she returns home",
+      "change": "Homesick, she decides to go back and leaps home to South Africa",
+      "question_created": "What will she do back home?",
+      "page_turn_mechanism": [
+        "new_information"
+      ],
+      "page_turn_strength": 2,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "She waves a South African flag and dances on the water in front of a flat-topped mountain at sunset."
+        ],
+        "only_in_image": "She waves a South African flag and dances on the water in front of a flat-topped mountain at sunset.",
+        "functions": [
+          "environment",
+          "mood"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 7,
+      "spread": false,
+      "text": "Dance isn’t just fun,\nas Phyllis well knew:\nshe worked day and night,\nand with hard work she grew.\n\nAlways smiling and tireless,\nthrough good times and tough,\nshe aimed for her best.\n‘Good’ was never enough.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 37,
+        "sentences": 3,
+        "mean_sentence_words": 12.33,
+        "longest_sentence": 19,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "ESCALATION",
+      "emotion": "pride",
+      "emotion_intensity": 2,
+      "characters": [
+        "Phyllis"
+      ],
+      "location": "(abstract: a clock face)",
+      "action": "she practises around the clock",
+      "change": "Back home she works day and night, aiming beyond good",
+      "question_created": "Will the hard work pay off?",
+      "page_turn_mechanism": [
+        "question"
+      ],
+      "page_turn_strength": 2,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "She balances inside a giant clock face with a moon and stars, showing work through day and night."
+        ],
+        "only_in_image": "She balances inside a giant clock face with a moon and stars, showing work through day and night.",
+        "functions": [
+          "extends_text",
+          "motif"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 8,
+      "spread": false,
+      "text": "Romeo and Juliet,\nSwan Lake and Giselle.\nShe captured each audience\nunder her spell.\n\nWith Gary Burne beside her,\nEduard Greyling too,\nher dancing was magic\nin every review.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 29,
+        "sentences": 3,
+        "mean_sentence_words": 9.67,
+        "longest_sentence": 15,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "ESCALATION",
+      "emotion": "excitement",
+      "emotion_intensity": 4,
+      "characters": [
+        "Phyllis",
+        "Gary Burne",
+        "Eduard Greyling",
+        "audience"
+      ],
+      "location": "stage",
+      "action": "she performs famous ballets to applause",
+      "change": "She dances the great roles with named partners and wins every audience",
+      "question_created": "Will her country honour her?",
+      "page_turn_mechanism": [
+        "anticipation"
+      ],
+      "page_turn_strength": 2,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "Clapping and cheering sound words fill the yellow background behind raised audience hands while a partner lifts her."
+        ],
+        "only_in_image": "Clapping and cheering sound words fill the yellow background behind raised audience hands while a partner lifts her.",
+        "functions": [
+          "energetic_page",
+          "extends_text"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 9,
+      "spread": false,
+      "text": "Reward comes eventually,\nwhen you’re put to the test.\nAnd one day South Africa\nwould call her the best:\n\n‘Prima Ballerina Assoluta’,\ngreatest dancer of all,\nher title forever.\nPhyllis wanted no more.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 33,
+        "sentences": 3,
+        "mean_sentence_words": 11,
+        "longest_sentence": 20,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "CLIMAX",
+      "emotion": "pride",
+      "emotion_intensity": 4,
+      "characters": [
+        "Phyllis"
+      ],
+      "location": "stage (stars)",
+      "action": "she receives the title",
+      "change": "South Africa names her Prima Ballerina Assoluta, the highest title",
+      "question_created": "What will she do now she has it all?",
+      "page_turn_mechanism": [
+        "new_information"
+      ],
+      "page_turn_strength": 2,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "She hugs herself on pointe, eyes closed, behind a banner bearing the title, with roses at her feet."
+        ],
+        "only_in_image": "She hugs herself on pointe, eyes closed, behind a banner bearing the title, with roses at her feet.",
+        "functions": [
+          "mood",
+          "repeats_text"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 10,
+      "spread": false,
+      "text": "Soon Phyllis found love\nwhen she met Philip Boyd,\na dancer himself!\nThey were both overjoyed.\n\nIn love, they soon married,\nand together they’d dance.\nNo match could be better\nwhen given the chance!",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 34,
+        "sentences": 4,
+        "mean_sentence_words": 8.5,
+        "longest_sentence": 12,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 2,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "EMOTIONAL_PAYOFF",
+      "emotion": "love",
+      "emotion_intensity": 3,
+      "characters": [
+        "Phyllis",
+        "Philip Boyd"
+      ],
+      "location": "(heart frame, wedding)",
+      "action": "they marry",
+      "change": "She falls in love with dancer Philip Boyd and they marry and dance together",
+      "question_created": "How will they share their dancing?",
+      "page_turn_mechanism": [
+        "anticipation"
+      ],
+      "page_turn_strength": 2,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "A wedding dip inside a heart-shaped wreath of leaves and roses; she wears pointe shoes under the wedding dress."
+        ],
+        "only_in_image": "A wedding dip inside a heart-shaped wreath of leaves and roses; she wears pointe shoes under the wedding dress.",
+        "functions": [
+          "mood",
+          "extends_text"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 11,
+      "spread": false,
+      "text": "They didn’t have children\nbut never were sad,\nfor they had a way\nto help all moms and dads.\n\nTheir school, Dance For All,\nwould give children a chance,\nfrom all walks of life,\nto learn and love dance.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 39,
+        "sentences": 2,
+        "mean_sentence_words": 19.5,
+        "longest_sentence": 20,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "SOLUTION",
+      "emotion": "belonging",
+      "emotion_intensity": 3,
+      "characters": [
+        "Phyllis",
+        "children"
+      ],
+      "location": "dance school (Dance For All)",
+      "action": "she teaches children to dance",
+      "change": "Without children of their own, they open a school where children of every background learn to dance",
+      "question_created": "Who will her school reach?",
+      "page_turn_mechanism": [
+        "anticipation"
+      ],
+      "page_turn_strength": 2,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "An older Phyllis, now with short hair and in everyday clothes, teaches three girls with different skin colours on the same wooden floor as her own first class."
+        ],
+        "only_in_image": "An older Phyllis, now with short hair and in everyday clothes, teaches three girls with different skin colours on the same wooden floor as her own first class.",
+        "functions": [
+          "extends_text",
+          "motif",
+          "expression"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 12,
+      "spread": false,
+      "text": "Her gift to the world\nand all her success\nhelp others to realise\nthey can be their best.\n\nThey dance for us now,\ninspired by her feats,\ninspiring us, too,\nas we dream in our seats.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 36,
+        "sentences": 2,
+        "mean_sentence_words": 18,
+        "longest_sentence": 18,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "ENDING",
+      "emotion": "wonder",
+      "emotion_intensity": 2,
+      "characters": [
+        "Phyllis",
+        "dancers",
+        "narrator/reader"
+      ],
+      "location": "(no place)",
+      "action": "dancers leap around a portrait of her",
+      "change": "Her legacy: other dancers perform today because of her, and the narrator invites the listener to dream too",
+      "question_created": null,
+      "page_turn_mechanism": [
+        "none"
+      ],
+      "page_turn_strength": null,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "A large, older Phyllis rests her chin on her hand and smiles while five dancers of different skin colours leap around her."
+        ],
+        "only_in_image": "A large, older Phyllis rests her chin on her hand and smiles while five dancers of different skin colours leap around her.",
+        "functions": [
+          "mood",
+          "extends_text"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [],
+      "label": "OBSERVED"
+    }
+  ]
+}

@@ -75,7 +75,7 @@ def _read(path: Path):
 
 # Documents that live one level above the git repo on the owner's Mac. A cloud checkout
 # has no parent folder, so they are accepted by name instead of failing validation.
-OUTSIDE_REPO_DOCS = {"CLAUDE.md", "../PROSE_PRODUCTION_GUIDE.md", "PROSE_PRODUCTION_GUIDE.md"}
+OUTSIDE_REPO_DOCS = {"CLAUDE.md", "../CLAUDE.md", "../PROSE_PRODUCTION_GUIDE.md", "PROSE_PRODUCTION_GUIDE.md"}
 
 
 def evidence_ok(store: Store, ref: str, claims: set[str] | None = None, works: set[str] | None = None) -> bool:

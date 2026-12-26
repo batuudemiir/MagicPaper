@@ -1,0 +1,70 @@
+{
+  "work_id": "w_baby_talk_martins",
+  "title": "Baby Talk",
+  "creators": [
+    {
+      "name": "Zanri Kritzinger",
+      "role": "editor"
+    },
+    {
+      "name": "Sope Martins",
+      "role": "author"
+    },
+    {
+      "name": "Thokozani Mkhize",
+      "role": "designer"
+    },
+    {
+      "name": "Alex Latimer",
+      "role": "illustrator"
+    }
+  ],
+  "first_publication_year": 2023,
+  "original_language": "en",
+  "external_ids": {
+    "bookdash": "baby-talk",
+    "isbn": "978-1-77623-100-3"
+  },
+  "classification": {
+    "age_band": "3-4",
+    "age_band_basis": "analyst",
+    "story_types": [
+      "family",
+      "emotions",
+      "problem-solving",
+      "everyday-life"
+    ],
+    "structures": [
+      "problem-attempt-failure-solution",
+      "repeated-pattern"
+    ],
+    "tones": [
+      "warm",
+      "funny"
+    ],
+    "visual_style": [
+      "illustration+short-text"
+    ],
+    "age_band_confidence": "LOW",
+    "age_band_note": "Book Dash publishes no per-book band; placed by the analyst from text (about 181 words, short spoken lines, sound words) and content (a new baby sibling)."
+  },
+  "protagonist": {
+    "kind": "child",
+    "gender": "male"
+  },
+  "evidence": {
+    "popularity": [],
+    "quality": [],
+    "adult_interpretation": []
+  },
+  "content_flags": [],
+  "age_suitability": {
+    "magicpaper": "suitable",
+    "notes": "A new-sibling story with mild frustration and tears; no peril. Shows breastfeeding plainly (natural, not a flag). Peak is research 4 of 5, about 2-3 on the engine's 0-3 scale. Not bedtime-framed: the night appears only as part of the crying, and the book ends on an exciting discovery (m004)."
+  },
+  "editions": [
+    "e_bookdash_baby_talk"
+  ],
+  "rejected": null,
+  "created_at": "2026-12-01T19:00:24Z"
+}

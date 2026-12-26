@@ -1,0 +1,423 @@
+{
+  "work_id": "w_fish_and_a_gift_jobson",
+  "analysis_version": "1",
+  "edition_id": "e_bookdash_a_fish_and_a_gift",
+  "status": "complete",
+  "analyst": "book-research",
+  "analyzed_at": "2026-12-01T18:58:14Z",
+  "completeness": "full",
+  "summary_paraphrase": "On a Friday before dawn a fisherman promises his son Yusuf a fish and a gift, then cycles to Muizenberg Beach and rows out with the treknet crew. While Yusuf waits and wonders, the book recalls other things Papa brings home: shells, bottles, a story of rescued turtles, his work song, and his calm words in a quarrel with surfers. Grandmother doubts there will be fish; a shark siren empties the beach; the crew nets a small shark, which Papa frees while singing, leaving one yellowtail for grandmother. At sunset Papa finds a shark tooth and gives it to Yusuf, who holds it up to the stars at home.",
+  "beats": [
+    {
+      "beat": "HOOK",
+      "start_page": 1,
+      "end_page": 1,
+      "intensity": 3,
+      "function": "the promise of a fish and a gift"
+    },
+    {
+      "beat": "SETUP",
+      "start_page": 2,
+      "end_page": 4,
+      "intensity": 3,
+      "function": "ride to the beach, gull refrain, launch, work song"
+    },
+    {
+      "beat": "DESIRE",
+      "start_page": 5,
+      "end_page": 5,
+      "intensity": 3,
+      "function": "Yusuf wonders what the gift will be"
+    },
+    {
+      "beat": "SETUP",
+      "start_page": 6,
+      "end_page": 7,
+      "intensity": 2,
+      "function": "what Papa usually brings: stories, a song"
+    },
+    {
+      "beat": "COMPLICATION",
+      "start_page": 8,
+      "end_page": 9,
+      "intensity": 3,
+      "function": "Ouma's doubt; remembered quarrel with surfers"
+    },
+    {
+      "beat": "ESCALATION",
+      "start_page": 10,
+      "end_page": 10,
+      "intensity": 4,
+      "function": "shark siren"
+    },
+    {
+      "beat": "CLIMAX",
+      "start_page": 11,
+      "end_page": 11,
+      "intensity": 4,
+      "function": "shark in the net, freed; a yellowtail left"
+    },
+    {
+      "beat": "EMOTIONAL_PAYOFF",
+      "start_page": 12,
+      "end_page": 12,
+      "intensity": 4,
+      "function": "the gift: a shark tooth"
+    },
+    {
+      "beat": "ENDING",
+      "start_page": 12,
+      "end_page": 12,
+      "intensity": 4,
+      "function": "Yusuf holds it up to the stars at home"
+    }
+  ],
+  "beat_positions": {
+    "HOOK": 0.0,
+    "SETUP": 0.091,
+    "DESIRE": 0.364,
+    "COMPLICATION": 0.636,
+    "ESCALATION": 0.818,
+    "CLIMAX": 0.909,
+    "EMOTIONAL_PAYOFF": 1.0,
+    "ENDING": 1.0
+  },
+  "characters": [
+    {
+      "id": "yusuf",
+      "name": "Yusuf",
+      "role": "protagonist",
+      "age": "about 6-8 (picture)",
+      "personality": "eager, patient, curious",
+      "desire": "to know what gift Papa will bring",
+      "fear": null,
+      "change": "none; his waiting is rewarded",
+      "relation_to_protagonist": "self",
+      "humor_source": null,
+      "tension_source": "not knowing what the gift will be"
+    },
+    {
+      "id": "papa",
+      "name": "Papa",
+      "role": "family_member",
+      "desire": "a good catch and a gift for his son",
+      "relation_to_protagonist": "father; drives every event at sea",
+      "tension_source": "the shark in the net"
+    },
+    {
+      "id": "gulls",
+      "name": null,
+      "role": "comic",
+      "relation_to_protagonist": "a chorus that keeps asking what Papa will bring",
+      "humor_source": "their 'what?' cry turned into questions"
+    },
+    {
+      "id": "ouma_safiya",
+      "name": "Ouma Safiya",
+      "role": "family_member",
+      "relation_to_protagonist": "grandmother; doubts the catch, wants a yellowtail",
+      "humor_source": "her blunt scepticism"
+    },
+    {
+      "id": "mother",
+      "name": null,
+      "role": "family_member",
+      "relation_to_protagonist": "mother; named once, wants a new dress"
+    },
+    {
+      "id": "fishermen",
+      "name": null,
+      "role": "community",
+      "relation_to_protagonist": "the treknet crew: uncle, cousins, others"
+    },
+    {
+      "id": "surfers",
+      "name": null,
+      "role": "antagonistic_force",
+      "relation_to_protagonist": "rivals for the sea in a remembered quarrel"
+    },
+    {
+      "id": "shark",
+      "name": null,
+      "role": "antagonistic_force",
+      "relation_to_protagonist": "the danger that becomes the source of the gift"
+    }
+  ],
+  "protagonist_agency": 1,
+  "emotional_curve": [
+    3,
+    3,
+    2,
+    3,
+    3,
+    3,
+    2,
+    3,
+    3,
+    4,
+    4,
+    4
+  ],
+  "humor_notes": "The gulls' cry is written as a drawn-out 'what?' and turned into the story's question each time; Ouma's blunt doubt is gently funny.",
+  "repetition": [
+    {
+      "type": "refrain",
+      "description": "The gulls' triple 'what?' cry followed by a question about what Papa will bring",
+      "pages": [
+        2,
+        6,
+        8,
+        9,
+        10,
+        12
+      ],
+      "functions": [
+        "participation",
+        "anticipation",
+        "humor"
+      ],
+      "effective": true,
+      "why": "a listener can join the cry, and each time it re-asks the opening question until the last page answers it"
+    },
+    {
+      "type": "refrain",
+      "description": "Papa's four-beat rhyming work song",
+      "pages": [
+        4,
+        7,
+        11
+      ],
+      "functions": [
+        "rhythm",
+        "participation",
+        "comfort"
+      ],
+      "effective": true,
+      "why": "short rhyming lines; on page 11 the same song calms the shark, so the refrain changes job"
+    },
+    {
+      "type": "phrase",
+      "description": "The title phrase 'a fish and a gift' as a wondering exclamation",
+      "pages": [
+        1,
+        2,
+        5
+      ],
+      "functions": [
+        "anticipation",
+        "memory"
+      ],
+      "effective": true,
+      "why": "keeps the two promised things in mind; both are delivered at the end"
+    },
+    {
+      "type": "structure",
+      "description": "'Sometimes he brings / some days / always he brings' list of what Papa brings home",
+      "pages": [
+        5,
+        6,
+        7
+      ],
+      "functions": [
+        "anticipation",
+        "rhythm"
+      ],
+      "effective": true,
+      "why": "widens 'gift' to stories and song before the real gift"
+    }
+  ],
+  "visual_storytelling": {
+    "available": true,
+    "notes": [
+      "Black-and-white line art throughout; only the cover is in colour.",
+      "Past gifts (shells, a bottle, a feather) sit on the window sill behind Yusuf, a visual memory of earlier promises kept.",
+      "On the siren page Yusuf stands relaxed, hands in pockets, while the text empties the beach.",
+      "The last story page is a round night frame with stars: the only black sky in the book, marking the end of the day."
+    ]
+  },
+  "strengths": [
+    "a promise on page 1 creates a question that the last page answers",
+    "a joinable refrain voiced by animals",
+    "the danger (shark) turns into the gift",
+    "a strong sense of real place and family tradition"
+  ],
+  "weaknesses": [
+    "the child protagonist waits; adults do everything",
+    "two flashback pages (turtles, surfers) slow the line to the payoff",
+    "longish pages for read-aloud to young children"
+  ],
+  "anti_patterns": [
+    {
+      "id": "passive_protagonist",
+      "pages": [
+        5,
+        8,
+        10
+      ],
+      "note": "Yusuf only waits and watches; the gift is delivered to him"
+    },
+    {
+      "id": "unnecessary_exposition",
+      "pages": [
+        3,
+        9
+      ],
+      "note": "family fishing lineage and the licence quarrel are adult-level background"
+    }
+  ],
+  "child_appeal_heuristic": {
+    "label": "Research heuristic — not validated",
+    "scores": {
+      "curiosity": 4,
+      "humor": 3,
+      "participation": 4,
+      "emotional_identification": 4,
+      "surprise": 3,
+      "character_warmth": 4,
+      "agency": 1,
+      "visual_novelty": 3,
+      "predictability_balance": 4,
+      "resolution_satisfaction": 4
+    },
+    "rationale": "Scores are the analyst's reading of the pages, not observations of children."
+  },
+  "content_flags": [
+    "peril"
+  ],
+  "age_suitability": {
+    "magicpaper": "suitable",
+    "notes": "Mild peril: a shark siren clears the beach and a small shark thrashes in a net before being freed unharmed. A remembered quarrel with surfers mentions angry fists and shouting but no one is hurt. Fishing for food is shown as ordinary work."
+  },
+  "metrics": {
+    "computed_by": "cli",
+    "pages": 12,
+    "total_words": 655,
+    "words_per_page": {
+      "min": 42,
+      "median": 55.5,
+      "max": 74
+    },
+    "mean_sentence_words": 6.49,
+    "longest_sentence": 22,
+    "type_token_ratio": 0.421,
+    "dialogue_ratio": 0.27,
+    "questions": 26,
+    "questions_per_page": 2.17,
+    "direct_address": 8,
+    "sound_words": 5,
+    "lexicon_note": "direct_address and sound_words are lexicon counts: a floor, not a measure. direct_address counts second-person words anywhere, dialogue included — it is not narrator-to-reader address",
+    "repetition": {
+      "repeated_phrases": {
+        "whaaat whaaat whaaat": 6,
+        "a fish and": 3,
+        "a fish pull and plop don’t": 3,
+        "and swish find a fish pull": 3,
+        "drop and swish find a fish": 3,
+        "find a fish pull and plop": 3,
+        "fish pull and plop don’t you": 3,
+        "pull and plop don’t you stop": 3,
+        "swish find a fish pull and": 3,
+        "the gulls what": 3,
+        "whaaat whaaat whaaat cry the gulls": 3,
+        "a fish and a gift": 2,
+        "back to the": 2,
+        "into the waves": 2,
+        "it will be": 2,
+        "the gulls what will": 2,
+        "whaaat whaaat cry the gulls what": 2,
+        "whaaat whaaat whaaat cried the gulls": 2,
+        "what will you": 2,
+        "you bring back for yusuf": 2
+      },
+      "refrains": {
+        "don’t you stop": 3,
+        "find a fish": 3,
+        "pull and plop": 3,
+        "a fish and a gift": 2,
+        "whaaat cried the gulls": 2,
+        "whaaat cry the gulls": 2
+      },
+      "top_sentence_openers": {
+        "whaaat": 18,
+        "he": 7,
+        "what": 6,
+        "a": 5,
+        "they": 5
+      },
+      "end_rhyme_pairs": 1,
+      "end_rhyme_note": "heuristic: consecutive lines sharing a final two letters"
+    }
+  },
+  "_template_help": {
+    "beats": "[{beat, start_page, end_page, intensity 0-5, function}] — research beats from vocab",
+    "characters": "[{id, name, role, age, personality, desire, fear, goal, problem, strengths, weakness, change, relation_to_protagonist, humor_source, tension_source}]",
+    "repetition": "[{type, description, pages, functions[], effective: true|false|null, why}]",
+    "anti_patterns": "[{id, pages, note}]",
+    "child_appeal_heuristic": "scores 1-5 per appeal dimension; label is set by the CLI"
+  },
+  "craft": {
+    "causal_chain": [
+      {
+        "cause": "Papa promises a fish and a gift",
+        "effect": "Yusuf and the gulls keep asking what it will be",
+        "pages": [
+          1,
+          2,
+          5
+        ],
+        "driver": "adult"
+      },
+      {
+        "cause": "the crew rows out and sets the net",
+        "effect": "a catch is possible",
+        "pages": [
+          3,
+          4
+        ],
+        "driver": "adult"
+      },
+      {
+        "cause": "Ouma says there are few fish left",
+        "effect": "doubt that anything will be caught",
+        "pages": [
+          8
+        ],
+        "driver": "adult"
+      },
+      {
+        "cause": "a shark is near",
+        "effect": "the siren clears the beach",
+        "pages": [
+          10
+        ],
+        "driver": "nature"
+      },
+      {
+        "cause": "the shark is caught in the net",
+        "effect": "Papa frees it, singing; one yellowtail remains",
+        "pages": [
+          11
+        ],
+        "driver": "adult"
+      },
+      {
+        "cause": "a tooth from the shark is left in the cables",
+        "effect": "Papa gives Yusuf a lucky shark tooth",
+        "pages": [
+          12
+        ],
+        "driver": "chance"
+      }
+    ],
+    "ending": {
+      "type": "wish_fulfilled",
+      "answers": "what gift Papa will bring home",
+      "last_page_move": "Papa names the gift to the gulls, and at home the boy lifts it to the stars",
+      "returns_to_opening": true,
+      "pages_after_resolution": 0,
+      "returns_to_opening_marker": "object",
+      "returns_to_opening_note": "OBSERVED. The first story page names Friday before dawn, Papa's jacket and cap, Yusuf, and Papa's promise to bring a fish and a gift home for him. The last story page names the gift (a shark tooth), home and 'my boy', at sunset and under stars. The text marker is the promised object: the 'gift' brought 'home' to the boy closes the opening promise, with an inverted time bookend (dawn light at the start, sunset and stars at the end). No place name returns (Muizenberg is named on page 2, not page 1), and the opening sentence is not repeated as a varied line, though the gulls' question on the last page echoes their page-2 question."
+    },
+    "writer_note": "Open with a promise that names an object but hides what it will be, let a small chorus re-ask the question on several pages, and close by naming the object and putting it in the child's hands at home, with the day's light inverted (dawn to stars). For MagicPaper the child should earn or find the thing rather than only receive it, and in bedtime mode the re-asked question should stop before the last third (m004)."
+  }
+}

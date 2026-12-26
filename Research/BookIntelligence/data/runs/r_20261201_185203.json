@@ -1,0 +1,64 @@
+{
+  "run_id": "r_20261201_185203",
+  "status": "closed",
+  "started_at": "2026-12-01T18:52:03Z",
+  "finished_at": "2026-12-01T19:02:22Z",
+  "goal": "Uyku masalının son sayfası açılış sayfasındaki yer ya da nesne adını METİNDE yeniden anmalı mı (evet/hayır)? Dokunduğu dosyalar: StoryEngine NarrativeArc.swift (bedtime) ve BeatSequenceValidator.swift (checkBedtimeContour). story-engine isteği q_uyku_oncesi_kitaplarda_son_sayfanin_acil.",
+  "query_strategy": [
+    "Book Dash'te okunmamış kalan son 5 kitap (a-tiny-seed, a-fish-and-a-gift, a-dancers-tale, baby-babble, baby-talk); hiçbiri açıkça uyku kitabı değil, bu yüzden metinde açılışa dönüşü uyku dışı kitaplarda karşılaştırma olarak ölçüyor, uyku kitaplarını (Sweet Dreams, Good Night Monu, Goodnight Tinku, Kottavi Raja, A Beautiful Day) korpustan ölçüyoruz."
+  ],
+  "queries": [],
+  "candidates": [],
+  "sources_added": [
+    "s_bookdash_a_tiny_seed",
+    "s_bookdash_a_fish_and_a_gift",
+    "s_bookdash_a_dancers_tale",
+    "s_bookdash_baby_babble",
+    "s_bookdash_baby_talk"
+  ],
+  "works_added": [
+    "w_tiny_seed_rijsdijk",
+    "w_fish_and_a_gift_jobson",
+    "w_dancers_tale_klerk",
+    "w_baby_babble_graham",
+    "w_baby_talk_martins"
+  ],
+  "editions_added": [
+    "e_bookdash_a_tiny_seed",
+    "e_bookdash_a_fish_and_a_gift",
+    "e_bookdash_a_dancers_tale",
+    "e_bookdash_baby_babble",
+    "e_bookdash_baby_talk"
+  ],
+  "analyses_completed": [
+    "w_tiny_seed_rijsdijk.v1",
+    "w_fish_and_a_gift_jobson.v1",
+    "w_dancers_tale_klerk.v1",
+    "w_baby_babble_graham.v1",
+    "w_baby_talk_martins.v1"
+  ],
+  "failures": [],
+  "claims_snapshot_start": {
+    "c_adult_enables_resolution": "LOW",
+    "c_bedtime_closes_circle": "MEDIUM",
+    "c_bedtime_quiet_last_page": "LOW",
+    "c_companion_mirrors_feeling": "LOW",
+    "c_fear_named_and_supported": "HYPOTHESIS",
+    "c_length_twelve_spreads": "LOW",
+    "c_peak_in_last_third": "MEDIUM",
+    "c_picture_only_information": "MEDIUM",
+    "c_picture_tells_reader_first": "MEDIUM",
+    "c_repeated_line": "LOW",
+    "c_sentence_length": "LOW",
+    "c_spread_end_hook": "MEDIUM"
+  },
+  "confidence_changes": [
+    {
+      "claim_id": "c_bedtime_quiet_last_page",
+      "from": "LOW",
+      "to": "MEDIUM"
+    }
+  ],
+  "new_claims": [],
+  "summary": "Soru: uyku masalının son sayfası açılıştaki yeri/nesneyi metinde anmalı mı; 5 yeni Book Dash kitabı (2014-2023) ve korpus ölçüldü: uyku kitaplarının 6/11'i metinde nesne ya da açılış satırıyla dönüyor, yer adıyla 0/11; bugünkü motor (P56 v4 uyku) 14/30, yer adı 1/30, öneri gerekmiyor. Onarım: 1 Aralık taslakları tamamlandı (Baby's First Family Photo, A Beautiful Day), bulutta önbellek olmadığında sayfa metriklerinin silinmesi düzeltildi; Fayu (StoryWeaver) taslağı bulutta tamamlanamadı; çocuk verisi yok; ayın ilk koşusu sabah Mac'te yapıldığı için kör okuma/takas/original-writer adımı atlandı."
+}

@@ -1,0 +1,596 @@
+{
+  "work_id": "w_baby_babble_graham",
+  "analysis_version": "1",
+  "edition_id": "e_bookdash_baby_babble",
+  "page_boundary_source": "publisher_layout",
+  "text_stored": true,
+  "pages": [
+    {
+      "page": 1,
+      "spread": false,
+      "text": "Which shoes? You choose!",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 4,
+        "sentences": 2,
+        "mean_sentence_words": 2,
+        "longest_sentence": 2,
+        "dialogue_ratio": 0.0,
+        "questions": 1,
+        "exclamations": 1,
+        "direct_address": 1,
+        "sound_words": 0
+      },
+      "beat": "SETUP",
+      "emotion": "curiosity",
+      "emotion_intensity": 1,
+      "characters": [
+        "Baby",
+        "reader"
+      ],
+      "location": "(no setting; plain background)",
+      "action": "two pairs of shoes are offered",
+      "change": "The listener is asked to pick one of two pairs of shoes",
+      "question_created": "Which pair will you pick?",
+      "page_turn_mechanism": [
+        "question"
+      ],
+      "page_turn_strength": 2,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "Only two small shoes are shown, one pink and one yellow with dots; the baby is not on the page yet."
+        ],
+        "only_in_image": "Only two small shoes are shown, one pink and one yellow with dots; the baby is not on the page yet.",
+        "functions": [
+          "extends_text"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 2,
+      "spread": false,
+      "text": "Please, please!\nMore peas!",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 4,
+        "sentences": 2,
+        "mean_sentence_words": 2,
+        "longest_sentence": 2,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 2,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "DESIRE",
+      "emotion": "excitement",
+      "emotion_intensity": 2,
+      "characters": [
+        "Baby",
+        "adult (hand only)"
+      ],
+      "location": "high chair (implied)",
+      "action": "an adult hand offers a spoon of peas",
+      "change": "At mealtime the baby begs for more peas",
+      "question_created": "Will baby get the peas?",
+      "page_turn_mechanism": [
+        "anticipation"
+      ],
+      "page_turn_strength": 2,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "An adult's hand holds the spoon while the baby, in a bib, opens wide and waves."
+        ],
+        "only_in_image": "An adult's hand holds the spoon while the baby, in a bib, opens wide and waves.",
+        "functions": [
+          "expression",
+          "extends_text"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [
+        "structure"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 3,
+      "spread": false,
+      "text": "Num-num? Yum-yum!",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 2,
+        "sentences": 2,
+        "mean_sentence_words": 1,
+        "longest_sentence": 1,
+        "dialogue_ratio": 0.0,
+        "questions": 1,
+        "exclamations": 1,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "EMOTIONAL_PAYOFF",
+      "emotion": "joy",
+      "emotion_intensity": 3,
+      "characters": [
+        "Baby"
+      ],
+      "location": "(mealtime)",
+      "action": "baby smears and scatters peas",
+      "change": "The baby eats peas by the handful and loves them",
+      "question_created": "Will baby eat it all?",
+      "page_turn_mechanism": [
+        "pattern_continuation"
+      ],
+      "page_turn_strength": 2,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "Peas cover the baby's face, bib and fists and spill from the bowl; eyes squeezed shut in pleasure."
+        ],
+        "only_in_image": "Peas cover the baby's face, bib and fists and spill from the bowl; eyes squeezed shut in pleasure.",
+        "functions": [
+          "joke",
+          "expression"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [
+        "physical"
+      ],
+      "repetition": [
+        "structure"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 4,
+      "spread": false,
+      "text": "All gone! Full tum.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 4,
+        "sentences": 2,
+        "mean_sentence_words": 2,
+        "longest_sentence": 2,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 1,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "SOLUTION",
+      "emotion": "calm",
+      "emotion_intensity": 1,
+      "characters": [
+        "Baby"
+      ],
+      "location": "(no setting)",
+      "action": "baby pats a round tummy",
+      "change": "The bowl is empty and the baby's tummy is full",
+      "question_created": "What next?",
+      "page_turn_mechanism": [
+        "pattern_continuation"
+      ],
+      "page_turn_strength": 2,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "The baby sits pulling up the top to show a round belly, with a wobbly contented smile."
+        ],
+        "only_in_image": "The baby sits pulling up the top to show a round belly, with a wobbly contented smile.",
+        "functions": [
+          "expression"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [
+        "structure"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 5,
+      "spread": false,
+      "text": "Sore, sore…\nTeeth are sore.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 5,
+        "sentences": 2,
+        "mean_sentence_words": 2.5,
+        "longest_sentence": 3,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "PROBLEM",
+      "emotion": "frustration",
+      "emotion_intensity": 3,
+      "characters": [
+        "Baby"
+      ],
+      "location": "(no setting)",
+      "action": "baby holds a sore mouth",
+      "change": "The baby's teeth hurt",
+      "question_created": "What will make it better?",
+      "page_turn_mechanism": [
+        "question"
+      ],
+      "page_turn_strength": 3,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "Hands on cheeks, mouth wide, eyes squeezed: teething pain shown on the face."
+        ],
+        "only_in_image": "Hands on cheeks, mouth wide, eyes squeezed: teething pain shown on the face.",
+        "functions": [
+          "expression"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [
+        "structure"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 6,
+      "spread": false,
+      "text": "Nice, nice! Ice is nice.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 5,
+        "sentences": 2,
+        "mean_sentence_words": 2.5,
+        "longest_sentence": 3,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 1,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "SOLUTION",
+      "emotion": "relief",
+      "emotion_intensity": 2,
+      "characters": [
+        "Baby"
+      ],
+      "location": "(no setting)",
+      "action": "baby licks an ice-cream cone",
+      "change": "Something cold soothes: the baby enjoys ice cream",
+      "question_created": "What comes next?",
+      "page_turn_mechanism": [
+        "pattern_continuation"
+      ],
+      "page_turn_strength": 2,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "The 'ice' is a soft-serve cone, dripping; the background is a pattern of cones."
+        ],
+        "only_in_image": "The 'ice' is a soft-serve cone, dripping; the background is a pattern of cones.",
+        "functions": [
+          "extends_text",
+          "environment"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [
+        "structure"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 7,
+      "spread": false,
+      "text": "Who’s there?",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 2,
+        "sentences": 1,
+        "mean_sentence_words": 2,
+        "longest_sentence": 2,
+        "dialogue_ratio": 0.0,
+        "questions": 1,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "HOOK",
+      "emotion": "curiosity",
+      "emotion_intensity": 2,
+      "characters": [
+        "Baby"
+      ],
+      "location": "(no setting)",
+      "action": "baby covers its eyes (peekaboo)",
+      "change": "The baby hides behind its hands and asks who is there",
+      "question_created": "Who is there?",
+      "page_turn_mechanism": [
+        "question",
+        "reveal"
+      ],
+      "page_turn_strength": 4,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "The baby hides its face behind both hands, smiling: a peekaboo game the text does not name."
+        ],
+        "only_in_image": "The baby hides its face behind both hands, smiling: a peekaboo game the text does not name.",
+        "functions": [
+          "extends_text",
+          "expression"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 8,
+      "spread": false,
+      "text": "Teddy bear!",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 2,
+        "sentences": 1,
+        "mean_sentence_words": 2,
+        "longest_sentence": 2,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 1,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "DISCOVERY",
+      "emotion": "joy",
+      "emotion_intensity": 3,
+      "characters": [
+        "Baby",
+        "Teddy"
+      ],
+      "location": "(no setting)",
+      "action": "baby greets the teddy",
+      "change": "The answer is the teddy bear",
+      "question_created": "What else will baby want?",
+      "page_turn_mechanism": [
+        "pattern_continuation"
+      ],
+      "page_turn_strength": 2,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "The baby holds the teddy face to face, delighted; the background is a pattern of bears and rabbits."
+        ],
+        "only_in_image": "The baby holds the teddy face to face, delighted; the background is a pattern of bears and rabbits.",
+        "functions": [
+          "reveal",
+          "expression"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [
+        "structure"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 9,
+      "spread": false,
+      "text": "Where’s dum-dum?\nBaby sad.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 4,
+        "sentences": 2,
+        "mean_sentence_words": 2,
+        "longest_sentence": 2,
+        "dialogue_ratio": 0.0,
+        "questions": 1,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "COMPLICATION",
+      "emotion": "sadness",
+      "emotion_intensity": 3,
+      "characters": [
+        "Baby"
+      ],
+      "location": "(no setting)",
+      "action": "baby cries for the dummy",
+      "change": "The dummy is missing and the baby cries",
+      "question_created": "Where is the dummy?",
+      "page_turn_mechanism": [
+        "question"
+      ],
+      "page_turn_strength": 4,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "Tears fly and arms are up in distress."
+        ],
+        "only_in_image": "Tears fly and arms are up in distress.",
+        "functions": [
+          "expression"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [
+        "structure"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 10,
+      "spread": false,
+      "text": "There’s dum-dum!\nBaby glad.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 4,
+        "sentences": 2,
+        "mean_sentence_words": 2,
+        "longest_sentence": 2,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 1,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "SOLUTION",
+      "emotion": "relief",
+      "emotion_intensity": 2,
+      "characters": [
+        "Baby",
+        "Teddy"
+      ],
+      "location": "(no setting)",
+      "action": "baby sucks the dummy and hugs the teddy",
+      "change": "The dummy is found and the baby is happy again",
+      "question_created": "What comes next?",
+      "page_turn_mechanism": [
+        "pattern_continuation"
+      ],
+      "page_turn_strength": 2,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "The baby now has the dummy in its mouth and the teddy in its arms."
+        ],
+        "only_in_image": "The baby now has the dummy in its mouth and the teddy in its arms.",
+        "functions": [
+          "expression",
+          "extends_text"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [
+        "structure"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 11,
+      "spread": false,
+      "text": "Splish, splosh!\nTime to wash.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 5,
+        "sentences": 2,
+        "mean_sentence_words": 2.5,
+        "longest_sentence": 3,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 1,
+        "direct_address": 0,
+        "sound_words": 2
+      },
+      "beat": "CLIMAX",
+      "emotion": "excitement",
+      "emotion_intensity": 3,
+      "characters": [
+        "Baby"
+      ],
+      "location": "bath",
+      "action": "baby splashes in bubbles",
+      "change": "Bath time: splashing in the water",
+      "question_created": "What comes after the bath?",
+      "page_turn_mechanism": [
+        "anticipation"
+      ],
+      "page_turn_strength": 2,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "Arms up in a heap of bubbles, rubber-duck outlines along the bottom; the same image as the cover."
+        ],
+        "only_in_image": "Arms up in a heap of bubbles, rubber-duck outlines along the bottom; the same image as the cover.",
+        "functions": [
+          "energetic_page",
+          "environment"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [
+        "structure"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 12,
+      "spread": false,
+      "text": "Night night, sleep tight!",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 4,
+        "sentences": 1,
+        "mean_sentence_words": 4,
+        "longest_sentence": 4,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 1,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "ENDING",
+      "emotion": "calm",
+      "emotion_intensity": 0,
+      "characters": [
+        "Baby",
+        "Teddy"
+      ],
+      "location": "bed",
+      "action": "baby sleeps with dummy and teddy",
+      "change": "The day ends: the baby is wished goodnight and sleeps",
+      "question_created": null,
+      "page_turn_mechanism": [
+        "none"
+      ],
+      "page_turn_strength": null,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "The baby sleeps under an orange blanket, dummy in mouth, teddy tucked under the arm."
+        ],
+        "only_in_image": "The baby sleeps under an orange blanket, dummy in mouth, teddy tucked under the arm.",
+        "functions": [
+          "quiet_page",
+          "mood",
+          "motif"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [],
+      "label": "OBSERVED"
+    }
+  ]
+}

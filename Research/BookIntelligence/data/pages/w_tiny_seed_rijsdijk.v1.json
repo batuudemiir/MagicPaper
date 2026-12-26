@@ -1,0 +1,591 @@
+{
+  "work_id": "w_tiny_seed_rijsdijk",
+  "analysis_version": "1",
+  "edition_id": "e_bookdash_a_tiny_seed",
+  "page_boundary_source": "publisher_layout",
+  "text_stored": true,
+  "pages": [
+    {
+      "page": 1,
+      "spread": false,
+      "text": "In a village on the slopes of Mount Kenya in\nEast Africa, a little girl worked in the fields with\nher mother. Her name was Wangari.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 26,
+        "sentences": 2,
+        "mean_sentence_words": 13,
+        "longest_sentence": 22,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "HOOK",
+      "emotion": "calm",
+      "emotion_intensity": 1,
+      "characters": [
+        "wangari",
+        "mother"
+      ],
+      "location": "a village on the slopes of Mount Kenya",
+      "action": "Wangari works in the fields with her mother",
+      "change": "We meet a girl, her mother and her home ground below the mountain",
+      "question_created": "Who is this girl and what will she do?",
+      "page_turn_mechanism": [
+        "new_information"
+      ],
+      "page_turn_strength": 2,
+      "page_turn_note": "Turn moves from the wide landscape to Wangari herself.",
+      "illustration": {
+        "available": true,
+        "notes": [
+          "Mount Kenya with acacias, elephants and a giraffe; mother and daughter hand in hand by a vegetable plot; a zebra with birds on its back on the facing page"
+        ],
+        "only_in_image": "The wild animals (elephants, giraffe, zebra) and trees around the village are only in the picture.",
+        "functions": [
+          "environment",
+          "extends_text"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 2,
+      "spread": false,
+      "text": "Wangari loved being outside. In her family’s\nfood garden she broke up the soil with her\nmachete. She pressed tiny seeds into the\nwarm earth.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 25,
+        "sentences": 3,
+        "mean_sentence_words": 8.33,
+        "longest_sentence": 13,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "SETUP",
+      "emotion": "joy",
+      "emotion_intensity": 2,
+      "characters": [
+        "wangari"
+      ],
+      "location": "the family food garden",
+      "action": "Wangari breaks the soil and presses seeds into the ground",
+      "change": "Seeds enter the story as something Wangari plants with her own hands",
+      "question_created": "What will grow from the seeds?",
+      "page_turn_mechanism": [
+        "anticipation"
+      ],
+      "page_turn_strength": 2,
+      "page_turn_note": "The seeds are planted; growth is left for later.",
+      "illustration": {
+        "available": true,
+        "notes": [
+          "Wangari drawn as a silhouette filled with sky, grass and vegetable rows; seeds fall from her hand towards a row of vegetables and a caterpillar"
+        ],
+        "only_in_image": "Her body is filled with the landscape she works in, a visual idea the text never states.",
+        "functions": [
+          "motif",
+          "extends_text"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 3,
+      "spread": false,
+      "text": "Her favourite time of day was just after sunset.\nWhen it got too dark to see the plants, Wangari\nknew it was time to go home.\n\nShe would follow the narrow paths through the\nfields, crossing rivers as she went.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 40,
+        "sentences": 3,
+        "mean_sentence_words": 13.33,
+        "longest_sentence": 17,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "SETUP",
+      "emotion": "calm",
+      "emotion_intensity": 1,
+      "characters": [
+        "wangari"
+      ],
+      "location": "paths through the fields at dusk",
+      "action": "Wangari walks home after sunset, crossing rivers",
+      "change": "Day closes; her bond with the land and its rivers is shown",
+      "question_created": null,
+      "page_turn_mechanism": [
+        "new_information"
+      ],
+      "page_turn_strength": 1,
+      "page_turn_note": "A quiet page; the turn simply moves to her childhood wish.",
+      "illustration": {
+        "available": true,
+        "notes": [
+          "silhouette filled with a sunset over hills and a starry sky; she holds a root vegetable; an owl on a branch under stars"
+        ],
+        "only_in_image": "The owl and the stars are only in the picture.",
+        "functions": [
+          "mood",
+          "quiet_page"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 4,
+      "spread": false,
+      "text": "Wangari was a clever child and couldn’t wait to\ngo to school. But her mother and father wanted\nher to stay and help them at home.\n\nWhen she was seven years old, her big brother\npersuaded her parents to let her go to school.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 44,
+        "sentences": 3,
+        "mean_sentence_words": 14.67,
+        "longest_sentence": 18,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "DESIRE",
+      "emotion": "anticipation",
+      "emotion_intensity": 3,
+      "characters": [
+        "wangari",
+        "mother",
+        "father",
+        "brother"
+      ],
+      "location": "home",
+      "action": "Wangari longs for school; her parents want her home; her brother persuades them",
+      "change": "Her wish is blocked, then opened by her brother",
+      "question_created": "Will she get to learn?",
+      "page_turn_mechanism": [
+        "new_information"
+      ],
+      "page_turn_strength": 2,
+      "page_turn_note": "The obstacle is resolved on the same page; the turn carries her into school.",
+      "illustration": {
+        "available": true,
+        "notes": [
+          "two landscape-filled silhouettes, brother and sister hand in hand, each carrying a bag; a hyrax on a rock"
+        ],
+        "only_in_image": "The brother walks her to school hand in hand, carrying his own bag.",
+        "functions": [
+          "extends_text",
+          "motif"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 5,
+      "spread": false,
+      "text": "She liked to learn!\n\nWangari learnt more and more\nwith every book she read.\n\nShe did so well at school that she\nwas invited to study in the United\nStates of America.\n\nWangari was excited! She wanted\nto know more about the world.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 43,
+        "sentences": 5,
+        "mean_sentence_words": 8.6,
+        "longest_sentence": 18,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 2,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "DISCOVERY",
+      "emotion": "excitement",
+      "emotion_intensity": 3,
+      "characters": [
+        "wangari"
+      ],
+      "location": "school",
+      "action": "Wangari reads, excels and is invited to study in America",
+      "change": "Learning lifts her from her village towards the wider world",
+      "question_created": "What will she find out in the world?",
+      "page_turn_mechanism": [
+        "anticipation"
+      ],
+      "page_turn_strength": 3,
+      "page_turn_note": "Ends on her wish to know more about the world.",
+      "illustration": {
+        "available": true,
+        "notes": [
+          "an open atlas showing the Americas and Africa, with a pencil"
+        ],
+        "only_in_image": "The atlas shows the two continents she will move between.",
+        "functions": [
+          "extends_text",
+          "motif"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [
+        "structure"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 6,
+      "spread": false,
+      "text": "At the American university Wangari learnt\nmany new things. She studied plants and how\nthey grow. And she remembered how she grew:\nplaying games with her brothers in the shade of\nthe trees in the beautiful Kenyan forests.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 38,
+        "sentences": 3,
+        "mean_sentence_words": 12.67,
+        "longest_sentence": 22,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "DISCOVERY",
+      "emotion": "curiosity",
+      "emotion_intensity": 2,
+      "characters": [
+        "wangari",
+        "brothers"
+      ],
+      "location": "an American university",
+      "action": "Wangari studies plants and remembers growing up in Kenyan forests",
+      "change": "Study turns her thoughts back home",
+      "question_created": null,
+      "page_turn_mechanism": [
+        "new_information"
+      ],
+      "page_turn_strength": 2,
+      "page_turn_note": "Memory of the forests prepares the return.",
+      "illustration": {
+        "available": true,
+        "notes": [
+          "a magnifying glass over a yellow flower; botanical sketches of a flower cross-section, a beetle and a seed"
+        ],
+        "only_in_image": "Scientific drawings show what her study looks like.",
+        "functions": [
+          "extends_text"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 7,
+      "spread": false,
+      "text": "The more she learnt, the more she realised that\nshe loved the people of Kenya. She wanted them\nto be happy and free.\n\nThe more she learnt, the more she remembered\nher African home.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 34,
+        "sentences": 3,
+        "mean_sentence_words": 11.33,
+        "longest_sentence": 15,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "TURN",
+      "emotion": "love",
+      "emotion_intensity": 3,
+      "characters": [
+        "wangari"
+      ],
+      "location": "America (studying)",
+      "action": "Wangari realises she loves the people of Kenya and wants them happy and free",
+      "change": "Her learning becomes a purpose aimed at home",
+      "question_created": "Will she go back?",
+      "page_turn_mechanism": [
+        "anticipation"
+      ],
+      "page_turn_strength": 3,
+      "page_turn_note": "The double 'the more she learnt' leads straight into the return.",
+      "illustration": {
+        "available": true,
+        "notes": [
+          "Wangari seated on books labelled biology, trees of Kenya, flora and fauna; birds fly; a longhorn, a doughnut, a cowboy hat, a dollar note and a car line the bottom"
+        ],
+        "only_in_image": "The row of American things (longhorn, doughnut, hat, dollar, car) shows where she is without words.",
+        "functions": [
+          "environment",
+          "extends_text",
+          "joke"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [
+        "phrase"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 8,
+      "spread": false,
+      "text": "When she had finished her studies, she returned\nto Kenya. But her country had changed. Huge\nfarms stretched across the land.\n\nWomen had no wood to make cooking fires.\nThe people were poor and the children were\nhungry.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 38,
+        "sentences": 5,
+        "mean_sentence_words": 7.6,
+        "longest_sentence": 10,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "PROBLEM",
+      "emotion": "sadness",
+      "emotion_intensity": 3,
+      "characters": [
+        "women",
+        "children"
+      ],
+      "location": "Kenya, changed",
+      "action": "Wangari returns to find huge farms, no firewood, poor people and hungry children",
+      "change": "Home is no longer the green place of the opening",
+      "question_created": "What can she do about it?",
+      "page_turn_mechanism": [
+        "question"
+      ],
+      "page_turn_strength": 4,
+      "page_turn_note": "The problem is laid out and the page ends; the answer waits behind the turn.",
+      "illustration": {
+        "available": true,
+        "notes": [
+          "a waterbuck stands among tree stumps; a line of ants at the bottom"
+        ],
+        "only_in_image": "The forest is gone: only stumps remain; the text never says the trees were cut.",
+        "functions": [
+          "environment",
+          "extends_text",
+          "mood"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 9,
+      "spread": false,
+      "text": "Wangari knew what to do. She taught the\nwomen how to plant trees from seeds.\n\nThe women sold the trees and used the money\nto look after their families.\n\nThe women were very happy. Wangari had\nhelped them to feel powerful and strong.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 43,
+        "sentences": 5,
+        "mean_sentence_words": 8.6,
+        "longest_sentence": 14,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "SOLUTION",
+      "emotion": "pride",
+      "emotion_intensity": 3,
+      "characters": [
+        "wangari",
+        "women"
+      ],
+      "location": "Kenya",
+      "action": "Wangari teaches women to grow trees from seeds; they sell them and feel strong",
+      "change": "The seed from the garden page becomes her answer to the problem",
+      "question_created": null,
+      "page_turn_mechanism": [
+        "new_information"
+      ],
+      "page_turn_strength": 3,
+      "page_turn_note": "A row of seedlings in pots leads the eye to the next spread.",
+      "illustration": {
+        "available": true,
+        "notes": [
+          "two women drawn as silhouettes filled with seedlings, one holding a sapling and spade, one planting; a row of ten potted seedlings"
+        ],
+        "only_in_image": "The women's bodies are filled with young trees, echoing Wangari's own silhouettes.",
+        "functions": [
+          "motif",
+          "extends_text"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [
+        "callback"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 10,
+      "spread": false,
+      "text": "As time passed, the new trees grew into forests,\nand the rivers started flowing again. Wangari’s\nmessage spread across Africa.\n\nToday, millions of trees have grown from\nWangari’s seeds.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 29,
+        "sentences": 3,
+        "mean_sentence_words": 9.67,
+        "longest_sentence": 15,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "EMOTIONAL_PAYOFF",
+      "emotion": "joy",
+      "emotion_intensity": 4,
+      "characters": [
+        "wangari"
+      ],
+      "location": "across Africa",
+      "action": "New forests grow, rivers flow again, the message spreads; millions of trees grow from her seeds",
+      "change": "The land changes back: the problem page is reversed",
+      "question_created": null,
+      "page_turn_mechanism": [
+        "new_information"
+      ],
+      "page_turn_strength": 2,
+      "page_turn_note": "Payoff given; the turn adds recognition.",
+      "illustration": {
+        "available": true,
+        "notes": [
+          "seeds, sprouting seeds and potted seedlings on the left; a grove of grown acacias on the right"
+        ],
+        "only_in_image": "The picture shows the life cycle from seed to sprout to pot to forest.",
+        "functions": [
+          "extends_text",
+          "motif"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [
+        "callback"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 11,
+      "spread": false,
+      "text": "Wangari had worked hard. People all over the\nworld took notice, and gave her a famous prize.\nIt is called the Nobel Peace Prize, and she was\nthe first African woman ever to receive it.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 35,
+        "sentences": 3,
+        "mean_sentence_words": 11.67,
+        "longest_sentence": 18,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "CLIMAX",
+      "emotion": "pride",
+      "emotion_intensity": 4,
+      "characters": [
+        "wangari"
+      ],
+      "location": "the world",
+      "action": "The world takes notice; she becomes the first African woman to win the Nobel Peace Prize",
+      "change": "Her local work earns world recognition",
+      "question_created": null,
+      "page_turn_mechanism": [
+        "new_information"
+      ],
+      "page_turn_strength": 2,
+      "page_turn_note": "A portrait closes the life; the turn brings her death.",
+      "illustration": {
+        "available": true,
+        "notes": [
+          "a smiling adult Wangari in a blue headwrap inside a ring of trees"
+        ],
+        "only_in_image": "We see her for the first time as a grown woman with a face; until now she was a silhouette.",
+        "functions": [
+          "expression",
+          "reveal"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 12,
+      "spread": false,
+      "text": "Wangari died in 2011, but we can think\nof her every time we see a beautiful tree.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 17,
+        "sentences": 1,
+        "mean_sentence_words": 17,
+        "longest_sentence": 17,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "ENDING",
+      "emotion": "calm",
+      "emotion_intensity": 2,
+      "characters": [
+        "wangari",
+        "reader"
+      ],
+      "location": "anywhere there is a tree",
+      "action": "The narrator says she died and invites us to think of her whenever we see a beautiful tree",
+      "change": "Her life ends and is handed to the reader as a habit of noticing trees",
+      "question_created": null,
+      "page_turn_mechanism": [
+        "none"
+      ],
+      "page_turn_strength": null,
+      "page_turn_note": "Last story page; a wordless closing vignette follows (skipped).",
+      "illustration": {
+        "available": true,
+        "notes": [
+          "a single large leafy tree with birds; a butterfly; a row of leaves and two caterpillars"
+        ],
+        "only_in_image": "The tree is full of birds and insects: the life her trees brought back is only in the picture.",
+        "functions": [
+          "mood",
+          "motif",
+          "extends_text"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [],
+      "label": "OBSERVED"
+    }
+  ]
+}
