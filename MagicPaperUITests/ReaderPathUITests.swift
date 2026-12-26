@@ -7,11 +7,11 @@ final class ReaderPathUITests: XCTestCase {
 
     override func setUp() { continueAfterFailure = false }
 
-    private func open(_ kind: String, page: Int = 0, withdraws: Bool = false) -> XCUIApplication {
+    private func open(_ kind: String, page: Int = 0, withdraws: Bool = false, extra: [String] = []) -> XCUIApplication {
         let app = XCUIApplication()
         app.launchArguments = ["-mpDemo", "YES", "-mpReaderPreview", kind, "-mpReaderPage", "\(page)",
                                "-mpReaderStays", withdraws ? "NO" : "YES",
-                               "-mp_autoNight", "NO", "-mp_bedtime", "NO", "-mp_readAloud", "NO"]
+                               "-mp_autoNight", "NO", "-mp_bedtime", "NO", "-mp_readAloud", "NO"] + extra
         app.launch()
         XCTAssertTrue(app.buttons["Kapat"].waitForExistence(timeout: 40))
         return app
@@ -138,6 +138,17 @@ final class ReaderPathUITests: XCTestCase {
                 snap("yatay-\(side == .landscapeLeft ? "sol" : "sag")-\(kind)-\(page + 1)")
                 app.terminate()
             }
+        }
+    }
+
+    /// En büyük yazıda metin kayar; tepe ve düğmeler yerinde kalır.
+    func testLargestTextPages() {
+        for page in [0, 1] {
+            let app = open("day", page: page, extra: ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"])
+            sleep(2)
+            XCTAssertTrue(app.buttons["Sonraki sayfa"].isHittable)
+            snap("buyuk-yazi-\(page + 1)")
+            app.terminate()
         }
     }
 
