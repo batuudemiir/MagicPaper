@@ -95,9 +95,9 @@ final class StorySpotReaderRenderingTests: XCTestCase {
     private func wholeBookFixtures() throws -> [(String, ReaderPage)] {
         let catalog = try ContentCatalogLoader().load().catalog
         let fixtures = [
-            ("opening", "blueprint_absence_looking_001", "whole-book-art-v1-086", 1),
+            ("opening", "bp_absence_retracing_002", "whole-book-art-v1-076", 1),
             ("middle", "bp_threshold_together_003", "whole-book-art-v1-069", 5),
-            ("closing", "blueprint_threshold_crossing_001", "whole-book-art-v1-010", 7)
+            ("closing", "blueprint_threshold_crossing_001", "whole-book-art-v1-198", 7)
         ]
         var result: [(String, ReaderPage)] = []
         for (name, id, seed, index) in fixtures {
