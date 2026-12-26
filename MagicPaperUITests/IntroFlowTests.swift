@@ -43,8 +43,11 @@ final class IntroFlowTests: XCTestCase {
         let app = launch(storyFirst: false, film: true)
         let skip = app.buttons["intro.skip"]
         XCTAssertTrue(skip.waitForExistence(timeout: 20), "film açılmadı")
+        // Filmin altında kurulan karşılamanın hiçbir düğmesi ekran okuyucuya görünmez.
         XCTAssertFalse(app.buttons["onboarding.start"].exists)
+        XCTAssertFalse(app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", "Sesler")).firstMatch.exists)
         skip.tap()
+        XCTAssertTrue(skip.waitForNonExistence(timeout: 10), "film kalkmadı")
         tapNext(app)
         XCTAssertTrue(app.staticTexts["account.heading"].waitForExistence(timeout: 10))
     }
