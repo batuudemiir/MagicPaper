@@ -169,7 +169,9 @@ struct StoryReaderView: View {
         // Aa panelinden seçilen kâğıt yayılır; öteki değişim (uyku saati) solarak gelir.
         .animation(spread == nil ? MP.M.gated(MP.M.base) : nil, value: theme)
         .animation(MP.M.gated(MP.M.base), value: aaOpen)
-        .statusBarHidden(!model.controlsVisible)
+        // Çentiksiz telefonda durum çubuğu gizlenince güvenli alan daralır, okunan metin
+        // yukarı sıçrardı (26 Aralık 2026); orada çubuk yerinde kalır.
+        .statusBarHidden(!model.controlsVisible && model.readerSafeTop > MP.S.x6)
         // Bütçe biterse okuma yerinde durur: sayfa arkada kalır, üstüne sakin
         // bir kapanış gelir. Masalı yarıda kesmek hoş değil ama bir limitin
         // "masalın sonuna kadar" beklemesi limit olmaktan çıkar — bu yüzden

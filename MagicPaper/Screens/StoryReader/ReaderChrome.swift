@@ -96,6 +96,7 @@ struct ReaderChrome: View {
                         Button(action: onOpenSettings) {
                             ReaderPuff(diameter: MP.S.tapMin, face: colors.face, edge: colors.faceEdge) {
                                 Text("Aa").font(MP.F.bodyLG(.heavy)).foregroundStyle(theme.foreground)
+                                    .dynamicTypeSize(...DynamicTypeSize.xLarge)
                                     .minimumScaleFactor(0.5).lineLimit(1).padding(MP.S.x1)
                             }
                         }
@@ -171,7 +172,7 @@ struct ReaderChrome: View {
         let full = showsSecondary
         return Button(action: onNext) {
             ReaderPuff(diameter: MPSize.minTouchHero, face: full ? MP.C.Trail.next : colors.rest,
-                       edge: full ? MP.C.Trail.nextEdge : colors.restEdge) {
+                       edge: full ? MP.C.Trail.nextEdge : colors.restEdge, rim: false) {
                 MPIcon(isLastPage ? "flag.checkered" : "chevron.right", size: MP.G.xl, weight: .heavy)
                     .foregroundStyle(isLastPage ? MP.C.Trail.flagLast : MP.C.Trail.onNext)
             }
@@ -234,12 +235,15 @@ struct ReaderPuff<Label: View>: View {
     let diameter: CGFloat
     let face: Color
     let edge: Color
+    /// Beyaz kâğıtta beyaz yüz kaybolmasın diye ince çevre çizgisi.
+    var rim = true
     @ViewBuilder let label: Label
 
     var body: some View {
         ZStack {
             Circle().fill(edge).offset(y: MP.E.widthLG)
             Circle().fill(face)
+            if rim { Circle().strokeBorder(edge, lineWidth: MP.E.line) }
             label
         }
         .frame(width: diameter, height: diameter)
@@ -267,6 +271,7 @@ private struct ReaderAskBalloon: View {
                     ZStack {
                         BalloonShape().fill(colors.faceEdge).offset(y: 3)
                         BalloonShape().fill(colors.face)
+                        BalloonShape().stroke(colors.faceEdge, lineWidth: MP.E.line)
                     }
                 }
                 .frame(width: MP.S.tapMin, height: MP.S.tapMin)

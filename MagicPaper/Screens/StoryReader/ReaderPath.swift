@@ -116,10 +116,11 @@ struct ReaderPath: Equatable {
         treeScale(open: open, compact: compact) * 90
     }
 
-    /// Ayın merkezi: ilk sayfada tepenin ardında, son sayfada tepenin üstünde.
+    /// Ayın merkezi: ilk sayfada tepenin ardında, son sayfada tepenin üstünde. Solda
+    /// doğar: arkadaş sağa yürüdükçe açılan yere yükselir, onun arkasında kalmaz.
     func moon(_ progress: Double) -> CGPoint {
         let rise: CGFloat = compact ? 34 : 78
-        let x = size.width * 0.79
+        let x = size.width * 0.24
         return CGPoint(x: x, y: rimY(x) + 26 - rise * CGFloat(min(max(progress, 0), 1)))
     }
 

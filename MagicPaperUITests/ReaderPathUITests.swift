@@ -112,6 +112,13 @@ final class ReaderPathUITests: XCTestCase {
                 app.terminate()
             }
         }
+        // Gece kâğıdı: uyku masalında akşam renginden geceye koyulaşır.
+        for page in [0, 1, 4, 7] {
+            let app = open("night", page: page, extra: ["-mp_readTheme", "night"])
+            sleep(2)
+            snap("gece-kagidi-\(page + 1)")
+            app.terminate()
+        }
         let app = open("older", page: 2, withdraws: true)
         XCTAssertTrue(app.buttons["Okuma ayarları"].waitForNonExistence(timeout: 8))
         snap("older-3-cekilmis")
@@ -123,6 +130,12 @@ final class ReaderPathUITests: XCTestCase {
         shows(1, app)
         app.coordinate(withNormalizedOffset: CGVector(dx: 0.04, dy: 0.5)).tap()
         XCTAssertTrue(path(app).waitForNonExistence(timeout: 6))
+        sleep(4)
+        snap("ithaf")
+        app.coordinate(withNormalizedOffset: CGVector(dx: 0.04, dy: 0.5)).tap()
+        // Kalp yalnızca kapakta.
+        let heart = app.buttons.matching(NSPredicate(format: "label IN %@", ["Favorilere ekle", "Favorilerden çıkar"])).firstMatch
+        XCTAssertTrue(heart.waitForExistence(timeout: 6))
         sleep(1)
         snap("kapak")
     }
@@ -131,10 +144,12 @@ final class ReaderPathUITests: XCTestCase {
     func testLandscapePagesClearTheCutout() {
         defer { XCUIDevice.shared.orientation = .portrait }
         for side in [UIDeviceOrientation.landscapeLeft, .landscapeRight] {
-            XCUIDevice.shared.orientation = side
             for (kind, page) in [("day", 1), ("older", 2)] {
+                XCUIDevice.shared.orientation = .portrait
                 let app = open(kind, page: page)
-                sleep(2)
+                XCUIDevice.shared.orientation = side
+                sleep(3)
+                XCTAssertGreaterThan(app.frame.width, app.frame.height, "uygulama yana dönmedi")
                 snap("yatay-\(side == .landscapeLeft ? "sol" : "sag")-\(kind)-\(page + 1)")
                 app.terminate()
             }

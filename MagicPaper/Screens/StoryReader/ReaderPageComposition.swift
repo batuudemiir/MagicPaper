@@ -44,7 +44,8 @@ enum ReaderPageLayout {
     /// Kısa metnin üstüne düşen boşluk payı: küçük okurda metin %40 aşağıda, uzak
     /// ağaçların önünde; 7-10 yaşta roman sayfası gibi yukarıda başlar.
     static func liftShare(composition: ReaderPageComposition, layout: ReaderTextLayout) -> CGFloat {
-        guard composition == .text else { return 0.5 }
+        // Metin resminin yakınında durur; boşluk altta, ağaçların önünde kalır.
+        guard composition == .text else { return 0.28 }
         return layout == .breath ? 0.4 : 0.12
     }
 

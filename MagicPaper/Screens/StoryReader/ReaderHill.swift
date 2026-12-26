@@ -197,7 +197,7 @@ private struct ReaderGround: View, Animatable {
                 let at = path.moon(moon)
                 RoomArt.moon(c.placed(at.x, at.y, scaleX: path.compact ? 0.42 : 0.8, alpha: 0.9), color: MP.C.Trail.star)
             }
-            for tree in Self.row where !(night && tree.x > 0.7 && tree.x < 0.88) {
+            for tree in Self.row where !(night && tree.x > 0.1 && tree.x < 0.38) {
                 let x = tree.x * path.size.width
                 let t = c.placed(x, path.rimY(x) + 5, scaleX: tree.scale * trees * 1.32)
                 if tree.pine {

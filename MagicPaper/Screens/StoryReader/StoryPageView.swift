@@ -275,6 +275,7 @@ struct StoryPageView: View {
         }
         .scrollBounceBehavior(.basedOnSize)
         .scrollIndicators(.hidden)
+        .modifier(ReadingFade(active: typeSize.isAccessibilitySize))
         .padding(.top, top)
         .padding(.bottom, bottomClearance(geo))
     }
@@ -372,6 +373,7 @@ struct StoryPageView: View {
         }
         .scrollBounceBehavior(.basedOnSize)
         .scrollIndicators(.hidden)
+        .modifier(ReadingFade(active: typeSize.isAccessibilitySize))
     }
 
     /// Metnin başı, sonu ve altındaki boşluk; ağaçlar ve Aa paneli okur.
@@ -643,6 +645,27 @@ struct StoryPageView: View {
     private var pageAccessibilityLabel: String {
         guard let folio else { return "Masalın sonu" }
         return "Sayfa \(folio.replacingOccurrences(of: " / ", with: ", toplam "))"
+    }
+}
+
+/// En büyük yazıda sığmayan satır bıçakla kesilmez, altta solar: devamı var.
+private struct ReadingFade: ViewModifier {
+    let active: Bool
+
+    func body(content: Content) -> some View {
+        if active {
+            content
+                .contentMargins(.bottom, MP.S.x7, for: .scrollContent)
+                .mask {
+                    VStack(spacing: 0) {
+                        Rectangle()
+                        LinearGradient(colors: [.black, .clear], startPoint: .top, endPoint: .bottom)
+                            .frame(height: MP.S.x7)
+                    }
+                }
+        } else {
+            content
+        }
     }
 }
 

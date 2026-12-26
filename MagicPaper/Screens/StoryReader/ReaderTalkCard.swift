@@ -36,6 +36,11 @@ struct ReaderTalkCard: View {
         .mpEdge(fill: theme.isDark ? theme.paper : MP.C.surfaceCard,
                 edge: theme.isDark ? theme.muted.opacity(0.35) : MP.C.edgeCard,
                 radius: MP.R.card)
+        .overlay {
+            RoundedRectangle(cornerRadius: MP.R.card, style: .continuous)
+                .strokeBorder(theme.isDark ? theme.muted.opacity(0.35) : MP.C.edgeCard, lineWidth: MP.E.line)
+                .allowsHitTesting(false)
+        }
         .accessibilityElement(children: .contain)
         .accessibilityAction(.escape, onClose)
     }

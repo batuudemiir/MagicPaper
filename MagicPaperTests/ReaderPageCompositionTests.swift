@@ -77,7 +77,7 @@ final class ReaderPageCompositionTests: XCTestCase {
     func testTextOnlyPagesDropTheShortTextTowardsTheHill() {
         XCTAssertEqual(ReaderPageLayout.liftShare(composition: .text, layout: .breath), 0.4)
         XCTAssertEqual(ReaderPageLayout.liftShare(composition: .text, layout: .paragraphs), 0.12)
-        XCTAssertEqual(ReaderPageLayout.liftShare(composition: .spot, layout: .breath), 0.5)
+        XCTAssertEqual(ReaderPageLayout.liftShare(composition: .spot, layout: .breath), 0.28)
     }
 
     func testFullScreenLeafAddsTheMissingBottomInset() {

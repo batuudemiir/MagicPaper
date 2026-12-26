@@ -1063,6 +1063,8 @@ enum MP {
     enum E {
         static let width: CGFloat = 3
         static let widthLG: CGFloat = 4
+        /// Beyaz kâğıdın üstündeki beyaz yüzün çevre çizgisi (26 Aralık 2026).
+        static let line: CGFloat = 1.5
     }
 
     // MARK: Hareket
