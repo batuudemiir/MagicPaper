@@ -15,6 +15,10 @@ actor ReaderImageLoader {
 
     static let shared = ReaderImageLoader()
 
+    /// Tam sayfa resim her yerde aynı boyda istenir ki komşu sayfadan hazır gelsin;
+    /// çizimin kendisi bundan küçüktür, büyütülmez.
+    static let picturePixels: CGFloat = 2048
+
     /// `NSCache` kendi kilidini taşır; ilk karede eşzamanlı da okunur (`remembered`).
     private nonisolated(unsafe) let cache = NSCache<NSString, UIImage>()
 

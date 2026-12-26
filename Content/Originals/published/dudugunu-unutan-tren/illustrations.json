@@ -1,0 +1,110 @@
+{
+  "styleReference": "published/kirmizi-atkidaki-kar-tanesi, dik 2:3 sayfa",
+  "generator": "Muse Image 2 (ElevenLabs), 27 Aralık 2026",
+  "pages": [
+    {
+      "page": 1,
+      "file": "page-01.jpg",
+      "altText": "Yıldız Treni karlı istasyona girmiş, feneri yanıyor. Düdüğünden mavi bir tüyün ucu görünüyor.",
+      "picture": {
+        "ink": "light",
+        "text": "top",
+        "textEdge": 0.45,
+        "focusX": 0.9
+      }
+    },
+    {
+      "page": 2,
+      "file": "page-02.jpg",
+      "altText": "Trenin bacasından buhar fışkırıyor, Ayşe Teyze'nin şapkası havada uçuyor.",
+      "picture": {
+        "ink": "light",
+        "text": "top",
+        "textEdge": 0.36
+      }
+    },
+    {
+      "page": 3,
+      "file": "page-03.jpg",
+      "altText": "Tozkar içi kar dolu şapkayı Ayşe Teyze'ye uzatıyor, Ayşe Teyze gülüyor.",
+      "picture": {
+        "ink": "light",
+        "text": "top",
+        "textEdge": 0.39
+      }
+    },
+    {
+      "page": 4,
+      "file": "page-04.jpg",
+      "altText": "Profesör Ayı baştan aşağı karla kaplanmış, Tozkar ona bakıp gülüyor.",
+      "picture": {
+        "ink": "light",
+        "text": "top",
+        "textEdge": 0.44
+      }
+    },
+    {
+      "page": 5,
+      "file": "page-05.jpg",
+      "altText": "Ayşe Teyze çaydanlıktan ıhlamur döküyor, Tozkar trenin bacasına atkısını sarıyor.",
+      "picture": {
+        "ink": "light",
+        "text": "top",
+        "textEdge": 0.36
+      }
+    },
+    {
+      "page": 6,
+      "file": "page-06.jpg",
+      "altText": "Atkı havada uçuyor. Ayşe Teyze, Profesör Ayı ve Tozkar ıhlamur kokan buharın içinde.",
+      "picture": {
+        "ink": "light",
+        "text": "top",
+        "textEdge": 0.38,
+        "focusX": 0.4
+      }
+    },
+    {
+      "page": 7,
+      "file": "page-07.jpg",
+      "altText": "Minik fare sarı düdüğün tepesine çıkmış, içindeki mavi tüye bakıyor.",
+      "picture": {
+        "ink": "light",
+        "text": "top",
+        "textEdge": 0.39,
+        "focusX": 0.4
+      }
+    },
+    {
+      "page": 8,
+      "file": "page-08.jpg",
+      "altText": "Minik ile Mısra mavi tüyü düdükten çekip çıkarıyor.",
+      "picture": {
+        "ink": "light",
+        "text": "top",
+        "textEdge": 0.46,
+        "focusX": 0.25
+      }
+    },
+    {
+      "page": 9,
+      "file": "page-09.jpg",
+      "altText": "Trenin düdüğünden ince bir buhar çıkıyor. Ayşe Teyze, Profesör Ayı ve Tozkar kulaklarını kapatmış.",
+      "picture": {
+        "ink": "light",
+        "text": "top",
+        "textEdge": 0.42
+      }
+    },
+    {
+      "page": 10,
+      "file": "page-10.jpg",
+      "altText": "Tren uzaklaşıyor. Bankta oturan Minik'in beresinde mavi tüy var, Mısra hapşırıyor.",
+      "picture": {
+        "ink": "light",
+        "text": "top",
+        "textEdge": 0.43
+      }
+    }
+  ]
+}

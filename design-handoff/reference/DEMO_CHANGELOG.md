@@ -1,3 +1,16 @@
+### 2026-12-27 · claude/project-thread-5nxail · Tam sayfa resimli masal, üç masallık pilot
+
+- Yeni sayfa türü (`picture`): resim bütün sayfayı kaplar, yazı resmin boş bıraktığı yerde ortalı durur. Yazı resme basılı değildir; boyu ayardan gelir, sığmazsa bir küçüğü denenir, sesle okunurken cümle işaretlenir.
+- Bu sayfalarda tepenin yerine küçük sayfa noktaları gelir (`ReaderPageDots`): dokunma, sürükleyip önizleme ve VoiceOver aynı. İleri hep görünür. Düğmeler resmin koyuluğuna uyar.
+- En büyük yazı boylarında resim üstte, yazı kâğıtta. Yatayda açık kitap: solda resim, sağda yazı.
+- Kırmızı Atkıdaki Kar Tanesi sekiz dik resim ve kısa metinle yenilendi. Yeni Original: Düdüğünü Unutan Tren (10 sayfa). Book Dash'ten O Thabi Değil, Su Aygırı! (12 sayfa, CC BY 4.0): künyesi ve logosu masalın sayfasında.
+- İçerik: `illustrations.json` sayfalarına isteğe bağlı `picture` alanı; klasiklerin resmi `Content/Classics/art/<slug>/` altında; `tale.json`'da `format: picture` sayfa başına 2-30 kelime ister.
+- Değişmedi: öbür masalların okuma sayfası, tepe, arkadaş, masal sonu, kapaklar. Uygulama hâlâ yalnızca iPhone.
+- Yayından önce: resimler ElevenLabs'te yapıldı; çocuk uygulaması için yazılı onayları henüz yok.
+- Bakmak için (DEBUG): `-mpDemo YES -mpReaderPreview picture -mpReaderTale dudugunu-unutan-tren -mpReaderPage 0`.
+- Test: TESTSONUC
+- Dosyalar: `Screens/StoryReader` (`StoryPageView`, `ReaderPageDots`, `ReaderChrome`, `ReaderPageComposition`), `Models/Story.swift`, `Screens/Gunluk/Model`, `Scripts/ClassicsCatalog`, `Scripts/ContentPublisher`, `Content`.
+
 ### 2026-12-26 · claude/project-thread-lzfe1p · Profili düzenle tepe dünyasında
 
 - Çocuk: "Profilini düzenle" penceresi tam sayfa oldu (`ProfileAvatarPage`). Beş arkadaş ve dört resim tek ekranda, seçilen resim şövalede. Kaydedince resim Profil'deki karta uçar.

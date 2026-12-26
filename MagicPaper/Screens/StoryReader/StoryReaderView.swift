@@ -324,8 +324,9 @@ struct StoryReaderView: View {
                     _ = await ReaderImageLoader.shared.image(named: file, targetPixelWidth: spotWidth)
                 }
             } else if let file = page.imageRef {
-                let width = isSpread ? size.width / 2 : size.width
-                _ = await ReaderImageLoader.shared.image(named: file, targetPixelWidth: width * displayScale)
+                let width = (isSpread ? size.width / 2 : size.width) * displayScale
+                _ = await ReaderImageLoader.shared.image(
+                    named: file, targetPixelWidth: page.composition == .picture ? ReaderImageLoader.picturePixels : width)
             }
         }
     }
@@ -876,8 +877,16 @@ struct StoryReaderView: View {
 
     // MARK: - Kontrol katmanı
 
-    /// 3-6 yaş: İleri ve patika hiç çekilmez.
-    private var keepsNext: Bool { model.story.textLayout == .breath }
+    /// 3-6 yaş ve resimli kitap: İleri hiç çekilmez.
+    private var keepsNext: Bool { model.story.textLayout == .breath || model.currentPage?.composition == .picture }
+
+    /// Ekranı kaplayan resmin yazı rengi; düğmeler de ona uyar, tepe çizilmez.
+    private var pictureInk: StoryPagePicture.Ink? {
+        guard let page = model.currentPage, page.composition == .picture,
+              ReaderPageLayout.pictureFills(width: model.readerSides.width, height: model.readerSafeHeight,
+                                            accessibility: typeSize.isAccessibilitySize) else { return nil }
+        return page.art?.picture?.ink
+    }
 
     private var isNight: Bool { story.mpMode == .bedtime || MPBedtime.isBedtime(settings: settings) }
 
@@ -893,7 +902,7 @@ struct StoryReaderView: View {
 
     private var chrome: some View {
         ReaderChrome(
-            theme: theme,
+            theme: pictureInk?.paper ?? theme,
             isFavorite: favorites.contains(story.id),
             isSpeaking: isReadingAloud,
             canSpeak: canSpeakPage,
@@ -911,6 +920,7 @@ struct StoryReaderView: View {
             flagPage: model.flag.page,
             asks: talkQuestion != nil && model.headingLeaf == nil && !talkOpen && !aaOpen && words.selected == nil,
             room: model.room,
+            overPicture: pictureInk != nil,
             closeLabel: gameOpen && !gameFinished ? "Oyunu kapat" : "Kapat",
             onClose: closeButton,
             onToggleFavorite: toggleFavorite,

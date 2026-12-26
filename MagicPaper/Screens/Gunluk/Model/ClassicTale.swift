@@ -137,6 +137,9 @@ struct ClassicTale: Codable, Identifiable, Equatable {
     /// Optional authored links to the story engine's interest vocabulary.
     var storyInterestIDs: [String]? = nil
 
+    /// Lisansı logosunun görünmesini isteyen yayıncının logosu (Book Dash).
+    var partnerLogo: String? = nil
+
     var isEpisode: Bool { seriesID != nil }
 
     func text(_ narration: ClassicNarration) -> ClassicText {

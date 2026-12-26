@@ -1,10 +1,26 @@
-"""Validate and bundle a published Original's optional interior-art sequence."""
+"""Validate and bundle a tale's optional interior-art sequence."""
 import json
 from pathlib import Path
 import shutil
 
 
-def build_page_illustrations(book, slug, page_count, assets):
+def _picture(entry, where):
+    """Tam sayfa resmin yazı ayarı: yoksa sayfa eski sahne düzeninde çizilir."""
+    picture = entry.get("picture")
+    if picture is None:
+        return None
+    if not isinstance(picture, dict) or set(picture) - {"ink", "text", "textEdge", "focusX"}:
+        raise ValueError(f"{where}: picture alanı geçersiz")
+    if picture.get("ink") not in ("light", "dark") or picture.get("text") not in ("top", "bottom"):
+        raise ValueError(f"{where}: ink light/dark, text top/bottom olmalı")
+    for key in ("textEdge", "focusX"):
+        value = picture.get(key)
+        if value is not None and (isinstance(value, bool) or not isinstance(value, (int, float)) or not 0 <= value <= 1):
+            raise ValueError(f"{where}: {key} 0 ile 1 arasında olmalı")
+    return picture
+
+
+def build_page_illustrations(book, slug, page_count, assets, prefix="original"):
     book, assets = Path(book), Path(assets)
     manifest = book / "illustrations.json"
     if not manifest.exists():
@@ -28,16 +44,19 @@ def build_page_illustrations(book, slug, page_count, assets):
         with source.open("rb") as handle:
             if handle.read(3) != b"\xff\xd8\xff":
                 raise ValueError(f"{manifest}: JPEG değil: {filename}")
-        validated.append((source, f"original-{slug}-page-{number:02d}", alt.strip()))
+        picture = _picture(entry, f"{manifest}: sayfa {number}")
+        validated.append((source, f"{prefix}-{slug}-page-{number:02d}", alt.strip(), picture))
+    if len({picture is None for *_, picture in validated}) > 1:
+        raise ValueError(f"{manifest}: kitabın bütün sayfaları aynı düzende olmalı")
 
     # No asset mutations before the entire sequence has passed validation.
     result = []
-    for source, name, alt in validated:
+    for source, name, alt, picture in validated:
         folder = assets / (name + ".imageset")
         folder.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(source, folder / (name + ".jpg"))
         contents = {"images": [{"filename": name + ".jpg", "idiom": "universal"}],
                     "info": {"author": "xcode", "version": 1}}
         (folder / "Contents.json").write_text(json.dumps(contents, indent=2) + "\n", encoding="utf-8")
-        result.append({"asset": name, "altText": alt})
+        result.append({"asset": name, "altText": alt} | ({"picture": picture} if picture else {}))
     return result

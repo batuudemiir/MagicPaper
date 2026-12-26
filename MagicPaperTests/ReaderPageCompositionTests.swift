@@ -122,4 +122,40 @@ final class ReaderPageCompositionTests: XCTestCase {
         XCTAssertGreaterThanOrEqual(375 - 21 - 80 - compact, 96)
     }
 
+    // MARK: - Tam sayfa resim (27 Aralık 2026)
+
+    func testPictureFillsOnlyAnUprightPageAtOrdinaryTextSizes() {
+        XCTAssertTrue(ReaderPageLayout.pictureFills(width: 393, height: 852, accessibility: false))
+        XCTAssertFalse(ReaderPageLayout.pictureFills(width: 852, height: 393, accessibility: false))
+        XCTAssertFalse(ReaderPageLayout.pictureFills(width: 393, height: 852, accessibility: true))
+    }
+
+    func testPictureTextStaysBetweenTheControlsAndTheArt() {
+        let phone = CGSize(width: 400, height: 800)
+        let top = ReaderPageLayout.pictureTextArea(.init(ink: .light, text: .top, textEdge: 0.4), page: phone, top: 120, bottom: 140)
+        XCTAssertEqual(top.lowerBound, 120)
+        XCTAssertEqual(top.upperBound, 320, accuracy: 0.01)
+        let bottom = ReaderPageLayout.pictureTextArea(.init(ink: .dark, text: .bottom, textEdge: 0.45), page: phone, top: 120, bottom: 140)
+        XCTAssertEqual(bottom.lowerBound, 360, accuracy: 0.01)
+        XCTAssertEqual(bottom.upperBound, 660)
+        // iPad'de resmin üstü kesilir, yazının sınırı da yukarı kayar.
+        let pad = ReaderPageLayout.pictureTextArea(.init(ink: .light, text: .top, textEdge: 0.4),
+                                                   page: CGSize(width: 800, height: 1100), top: 90, bottom: 120)
+        XCTAssertEqual(pad.upperBound, 430, accuracy: 0.01)
+        // Kısa ekranda alan ters dönmez.
+        let tiny = ReaderPageLayout.pictureTextArea(.init(ink: .light, text: .top, textEdge: 0.1), page: phone, top: 120, bottom: 140)
+        XCTAssertEqual(tiny.lowerBound, tiny.upperBound)
+    }
+
+    func testPictureTextTriesSmallerSizesNeverLarger() {
+        XCTAssertEqual(ReaderPageLayout.pictureTextSizes(chosen: 22, wide: false), [22, 19, 17])
+        XCTAssertEqual(ReaderPageLayout.pictureTextSizes(chosen: 17, wide: false), [17])
+    }
+
+    func testPictureFocusChoosesWhichSideIsCut() {
+        let image = CGSize(width: 1000, height: 1500), page = CGSize(width: 400, height: 900)
+        XCTAssertEqual(ReaderPageLayout.pictureOffset(image: image, page: page, focusX: 0), 100, accuracy: 0.01)
+        XCTAssertEqual(ReaderPageLayout.pictureOffset(image: image, page: page, focusX: 0.5), 0, accuracy: 0.01)
+        XCTAssertEqual(ReaderPageLayout.pictureOffset(image: image, page: page, focusX: 1), -100, accuracy: 0.01)
+    }
 }

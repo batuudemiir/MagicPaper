@@ -43,6 +43,8 @@ struct ReaderChrome: View {
     /// Bu sayfada sorulacak soru var: arkadaşın yanında balon.
     var asks: Bool = false
     var room: ReaderPageRoom? = nil
+    /// Resim ekranı kaplıyor: tepenin yerine küçük sayfa noktaları gelir.
+    var overPicture = false
     /// Oyun sürerken aynı düğme oyunu kapatır; okunan adı da değişir.
     var closeLabel = "Kapat"
     let onClose: () -> Void
@@ -135,9 +137,17 @@ struct ReaderChrome: View {
         // Tepe tam çekilince arkadaşı da ağaçları da ekranın altına iner.
         let sink = showsHill ? 0 : ReaderPath.clearance(compact: path.compact) + 120 + safeArea.bottom
         return ZStack(alignment: .topLeading) {
-            ReaderHill(theme: theme, path: path, safeArea: safeArea, page: page, night: night, companionID: companionID,
-                       friendPages: friendPages, flagPage: flagPage, pageLabel: label, room: room ?? ownRoom, drag: $drag,
-                       onSeek: onSeek, onTouch: onTouch, onDragging: onScrubbing)
+            if overPicture {
+                if showsSecondary {
+                    ReaderPageDots(theme: theme, path: path, page: page, flagPage: flagPage, pageLabel: label, drag: $drag,
+                                   onSeek: onSeek, onDragging: onScrubbing)
+                        .transition(.opacity)
+                }
+            } else {
+                ReaderHill(theme: theme, path: path, safeArea: safeArea, page: page, night: night, companionID: companionID,
+                           friendPages: friendPages, flagPage: flagPage, pageLabel: label, room: room ?? ownRoom, drag: $drag,
+                           onSeek: onSeek, onTouch: onTouch, onDragging: onScrubbing)
+            }
 
             if canSpeak, showsSecondary || isSpeaking {
                 speechButton

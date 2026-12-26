@@ -27,6 +27,8 @@ public struct OriginalFile: Codable, Equatable {
     public let characters: [String]
     public let pages: [String]
     public let publishDate: String
+    /// `picture`: her sayfada tam ekran resim ve kısa yazı. Boşsa eski düzen.
+    public let format: String?
     /// Kaynak dosyada yok; yayıncı akışa yazarken doldurur.
     public var cover: CoverReference?
 
@@ -39,7 +41,7 @@ public struct OriginalFile: Codable, Equatable {
     static func wordCount(_ text: String) -> Int { text.split(whereSeparator: \.isWhitespace).count }
 
     /// Sayfa başına kelime aralığı (`Content/Classics/WRITING_BRIEF.md`).
-    public var wordsPerPage: ClosedRange<Int> { ageMin <= 4 ? 25...45 : 40...80 }
+    public var wordsPerPage: ClosedRange<Int> { format == "picture" ? 2...30 : ageMin <= 4 ? 25...45 : 40...80 }
 
     /// CLAUDE.md "Dil": masal yazılır, üretilmez; hız ve yapay zeka anlatılmaz.
     static let bannedPattern = #"\b(anında|saniyeler içinde)\b|\b[Üü]ret|\b[Oo]luştur|[Yy]apay zeka"#
@@ -56,6 +58,7 @@ public struct OriginalFile: Codable, Equatable {
         where text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
             problems.append("\(name) boş")
         }
+        if let format, format != "picture" { problems.append("bilinmeyen biçim: \(format)") }
         if !Self.modes.contains(mode) { problems.append("bilinmeyen mod: \(mode)") }
         if !(3...10).contains(ageMin) || !(3...10).contains(ageMax) || ageMin > ageMax {
             problems.append("yaş aralığı 3-10 içinde ve küçükten büyüğe olmalı: \(ageMin)-\(ageMax)")

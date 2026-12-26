@@ -854,6 +854,163 @@
    "episode": null
   },
   {
+   "id": "F5D2A88D-CB6D-53A1-80DE-1B9A8CA08977",
+   "slug": "o-thabi-degil-su-aygiri",
+   "title": "O Thabi Değil, Su Aygırı!",
+   "origin": "modern",
+   "byline": "Book Dash",
+   "ageMin": 3,
+   "ageMax": 6,
+   "minutes": 3,
+   "summary": "Lucy kardeşi Thabi'yi arar. Mutfakta, havuzda ve parkta karşısına hep aynı su aygırı çıkar.",
+   "shelves": [
+    "hayvanlar"
+   ],
+   "cover": "classic-o-thabi-degil-su-aygiri",
+   "coverFocus": {
+    "x": 0.5,
+    "y": 0.55
+   },
+   "coverCredit": "Kapak: Mbongeni Fongoqa, Book Dash.",
+   "attribution": "Özgün kitap: \"That's not Thabi, that's a hippopotamus!\", Book Dash, 2017. Yazan: Jon Keevy. Çizen: Mbongeni Fongoqa. Tasarım: Roulé le Roux. Editör: Carla Lever. Lisans: CC BY 4.0. Özgün kitaplar bookdash.org adresinde ücretsiz okunur.",
+   "soft": {
+    "pages": [
+     "Lucy uyandı. Kardeşi Thabi yatağında yoktu.",
+     "\"Thabi nerede?\" diye sordu Lucy annesine.\n\n\"Mutfakta, kahvaltı ediyor,\" dedi annesi.",
+     "\"Bu Thabi değil!\" dedi Lucy. \"Bu bir su aygırı!\"",
+     "Lucy evin her yerine baktı.",
+     "\"Thabi nerede?\" diye sordu Lucy babasına.\n\n\"Havuzda yüzüyor,\" dedi babası.",
+     "\"Bu Thabi değil!\" dedi Lucy. \"Bu bir su aygırı!\"",
+     "Lucy bahçede aramaya devam etti.",
+     "\"Thabi nerede?\" diye sordu Lucy komşuya.\n\n\"Parkta oynuyor,\" dedi komşu.",
+     "\"Bu Thabi değil!\" dedi Lucy. \"Bu bir su aygırı!\"",
+     "Lucy tuhaf bir ses duydu. Hemen su aygırını gıdıklamaya başladı.",
+     "\"İşte Thabi!\"",
+     "\"Teşekkür ederim,\" dedi Thabi. \"Su aygırının içi çok sıkıcı.\""
+    ],
+    "illustrations": [
+     {
+      "asset": "classic-o-thabi-degil-su-aygiri-page-01",
+      "altText": "Lucy yatağında oturuyor. Yanındaki yatak boş.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.46,
+       "focusX": 0.35
+      }
+     },
+     {
+      "asset": "classic-o-thabi-degil-su-aygiri-page-02",
+      "altText": "Lucy yerde oturmuş, annesine bakıyor.",
+      "picture": {
+       "ink": "dark",
+       "text": "bottom",
+       "textEdge": 0.44,
+       "focusX": 0.65
+      }
+     },
+     {
+      "asset": "classic-o-thabi-degil-su-aygiri-page-03",
+      "altText": "Kahvaltı masasında pembe bir su aygırı oturuyor. Lucy şaşkın.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.48
+      }
+     },
+     {
+      "asset": "classic-o-thabi-degil-su-aygiri-page-04",
+      "altText": "Lucy mutfak dolabının içine bakıyor.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.48
+      }
+     },
+     {
+      "asset": "classic-o-thabi-degil-su-aygiri-page-05",
+      "altText": "Lucy kaşlarını çatmış, babasının yanında duruyor.",
+      "picture": {
+       "ink": "dark",
+       "text": "bottom",
+       "textEdge": 0.44,
+       "focusX": 0.55
+      }
+     },
+     {
+      "asset": "classic-o-thabi-degil-su-aygiri-page-06",
+      "altText": "Su aygırı bahçedeki havuzda oturuyor. Lucy havuzun kenarında.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.5,
+       "focusX": 0.55
+      }
+     },
+     {
+      "asset": "classic-o-thabi-degil-su-aygiri-page-07",
+      "altText": "Lucy tepede durmuş, dürbünle bakıyor.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.4
+      }
+     },
+     {
+      "asset": "classic-o-thabi-degil-su-aygiri-page-08",
+      "altText": "Lucy çitin ardından komşuya dişlerini göstererek gülümsüyor.",
+      "picture": {
+       "ink": "dark",
+       "text": "bottom",
+       "textEdge": 0.44,
+       "focusX": 0.45
+      }
+     },
+     {
+      "asset": "classic-o-thabi-degil-su-aygiri-page-09",
+      "altText": "Su aygırı tahterevallinin bir ucunda, Lucy öbür ucunda havada.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.48
+      }
+     },
+     {
+      "asset": "classic-o-thabi-degil-su-aygiri-page-10",
+      "altText": "Lucy su aygırını gıdıklıyor, su aygırı kahkahalarla gülüyor.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.41
+      }
+     },
+     {
+      "asset": "classic-o-thabi-degil-su-aygiri-page-11",
+      "altText": "Thabi su aygırının kocaman açılan ağzından dışarı fırlıyor.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.5
+      }
+     },
+     {
+      "asset": "classic-o-thabi-degil-su-aygiri-page-12",
+      "altText": "Thabi, Lucy ve su aygırı aynı masada kahvaltı ediyor.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.52,
+       "focusX": 0.45
+      }
+     }
+    ]
+   },
+   "classic": null,
+   "seriesID": null,
+   "episode": null,
+   "partnerLogo": "Brand/bookDashLogo"
+  },
+  {
    "id": "2A878A83-B4DE-5966-BFC4-7754E13E5F85",
    "slug": "parmak-kiz",
    "title": "Parmak Kız",
@@ -1715,6 +1872,138 @@
    "episode": 10
   },
   {
+   "id": "AE21FBAF-AF77-59B6-96A4-42CDD8B6A320",
+   "slug": "dudugunu-unutan-tren",
+   "title": "Düdüğünü Unutan Tren",
+   "origin": "orijinal",
+   "byline": "Original",
+   "ageMin": 3,
+   "ageMax": 6,
+   "minutes": 3,
+   "summary": "Yıldız Treni düdüğünü öttürmek ister, ama her seferinde hapşırır. Düdüğün içinde bir şey vardır.",
+   "shelves": [],
+   "cover": "original-dudugunu-unutan-tren",
+   "coverFocus": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "coverCredit": "Kapak: MagicPaper.",
+   "attribution": "MagicPaper Original.",
+   "soft": {
+    "pages": [
+     "Akşam oldu. Yıldız Treni durağa girdi. Her akşam düdüğünü öttürürdü.\n\nBu akşam başka bir ses çıktı.",
+     "\"HAPŞU!\"\n\nBacasından kocaman bir buhar çıktı. Ayşe Teyze'nin şapkası uçtu.",
+     "\"Çok yaşa!\" dedi Ayşe Teyze.\n\nTozkar şapkayı kardan çıkardı. İçi kar dolmuştu.",
+     "Tren yine denedi. \"Ha... ha... HAPŞU!\"\n\nBu kez çatıdaki bütün kar aşağı indi. Profesör Ayı kardan adama döndü.",
+     "Ayşe Teyze kazana ıhlamur döktü. Tozkar bacaya atkısını sardı. Tren biraz bekledi.",
+     "\"HAPŞU!\"\n\nAtkı uçtu, bütün durak ıhlamur koktu.",
+     "Minik lokomotife tırmandı, düdüğün içine baktı.\n\n\"Burada bir şey var!\"",
+     "Mısra da yardım etti. Çektiler, çektiler.\n\nDüdükten upuzun mavi bir tüy çıktı.",
+     "Herkes kulaklarını kapadı. Tren denedi.\n\n\"Düüüt!\"",
+     "Tren karanlığa doğru gitti. Minik tüyü beresine taktı.\n\nSonra Mısra'nın burnu kaşındı. \"Hapşu!\""
+    ],
+    "illustrations": [
+     {
+      "asset": "original-dudugunu-unutan-tren-page-01",
+      "altText": "Yıldız Treni karlı istasyona girmiş, feneri yanıyor. Düdüğünden mavi bir tüyün ucu görünüyor.",
+      "picture": {
+       "ink": "light",
+       "text": "top",
+       "textEdge": 0.45,
+       "focusX": 0.9
+      }
+     },
+     {
+      "asset": "original-dudugunu-unutan-tren-page-02",
+      "altText": "Trenin bacasından buhar fışkırıyor, Ayşe Teyze'nin şapkası havada uçuyor.",
+      "picture": {
+       "ink": "light",
+       "text": "top",
+       "textEdge": 0.36
+      }
+     },
+     {
+      "asset": "original-dudugunu-unutan-tren-page-03",
+      "altText": "Tozkar içi kar dolu şapkayı Ayşe Teyze'ye uzatıyor, Ayşe Teyze gülüyor.",
+      "picture": {
+       "ink": "light",
+       "text": "top",
+       "textEdge": 0.39
+      }
+     },
+     {
+      "asset": "original-dudugunu-unutan-tren-page-04",
+      "altText": "Profesör Ayı baştan aşağı karla kaplanmış, Tozkar ona bakıp gülüyor.",
+      "picture": {
+       "ink": "light",
+       "text": "top",
+       "textEdge": 0.44
+      }
+     },
+     {
+      "asset": "original-dudugunu-unutan-tren-page-05",
+      "altText": "Ayşe Teyze çaydanlıktan ıhlamur döküyor, Tozkar trenin bacasına atkısını sarıyor.",
+      "picture": {
+       "ink": "light",
+       "text": "top",
+       "textEdge": 0.36
+      }
+     },
+     {
+      "asset": "original-dudugunu-unutan-tren-page-06",
+      "altText": "Atkı havada uçuyor. Ayşe Teyze, Profesör Ayı ve Tozkar ıhlamur kokan buharın içinde.",
+      "picture": {
+       "ink": "light",
+       "text": "top",
+       "textEdge": 0.38,
+       "focusX": 0.4
+      }
+     },
+     {
+      "asset": "original-dudugunu-unutan-tren-page-07",
+      "altText": "Minik fare sarı düdüğün tepesine çıkmış, içindeki mavi tüye bakıyor.",
+      "picture": {
+       "ink": "light",
+       "text": "top",
+       "textEdge": 0.39,
+       "focusX": 0.4
+      }
+     },
+     {
+      "asset": "original-dudugunu-unutan-tren-page-08",
+      "altText": "Minik ile Mısra mavi tüyü düdükten çekip çıkarıyor.",
+      "picture": {
+       "ink": "light",
+       "text": "top",
+       "textEdge": 0.46,
+       "focusX": 0.25
+      }
+     },
+     {
+      "asset": "original-dudugunu-unutan-tren-page-09",
+      "altText": "Trenin düdüğünden ince bir buhar çıkıyor. Ayşe Teyze, Profesör Ayı ve Tozkar kulaklarını kapatmış.",
+      "picture": {
+       "ink": "light",
+       "text": "top",
+       "textEdge": 0.42
+      }
+     },
+     {
+      "asset": "original-dudugunu-unutan-tren-page-10",
+      "altText": "Tren uzaklaşıyor. Bankta oturan Minik'in beresinde mavi tüy var, Mısra hapşırıyor.",
+      "picture": {
+       "ink": "light",
+       "text": "top",
+       "textEdge": 0.43
+      }
+     }
+    ]
+   },
+   "classic": null,
+   "seriesID": null,
+   "episode": null
+  },
+  {
    "id": "2122B2B8-637B-400C-B3A9-13EB6E3DA4B1",
    "slug": "kar-tepesindeki-yesil-isik",
    "title": "Kar Tepesi'ndeki Yeşil Işık",
@@ -1795,8 +2084,8 @@
    "byline": "Original",
    "ageMin": 3,
    "ageMax": 4,
-   "minutes": 6,
-   "summary": "Tozkar bir kar tanesinin kollarını saymak ister, tanecikler patisinde eriyince kırmızı atkısını soğutup sayar ve her kar tanesinin altı kolu olduğunu öğrenir.",
+   "minutes": 3,
+   "summary": "Tozkar kar tanesinin kaç kolu olduğunu merak eder. Ama taneler sıcak patisinde eriyip durur.",
    "shelves": [],
    "cover": "original-kirmizi-atkidaki-kar-tanesi",
    "coverFocus": {
@@ -1807,42 +2096,88 @@
    "attribution": "MagicPaper Original.",
    "soft": {
     "pages": [
-     "Bulut Durağı'na kar yağıyordu. Tozkar karda koşuyor, kar tanelerini yakalamaya çalışıyordu.\n\nBir kar tanesi patisinin üstüne kondu. Minicik ve bembeyazdı.\n\n\"Bunun kaç kolu var?\" diye sordu Tozkar. \"Hadi bir bakalım.\"",
-     "Tozkar patisine yakından baktı. Ama kar tanesi gitmişti. Yerinde küçük bir su damlası vardı.\n\n\"Patim sıcak,\" dedi Tozkar. \"Bu yüzden eridi.\"\n\nBir tane daha yakaladı. O da eridi.",
-     "Tozkar düşündü. Soğuk bir yer lazımdı.\n\nKırmızı atkısını boynundan çözdü ve tahta çitin üstüne serdi. Atkı karın içinde bekledi, bekledi. Buz gibi soğudu.\n\nSonra bir kar tanesi atkının üstüne kondu. Bu kez erimedi.",
-     "Kırmızı atkının üstünde beyaz kar tanesi pırıl pırıl parlıyordu. Tozkar burnunu yaklaştırdı ve nefesini tuttu, çünkü nefesi de sıcaktı.\n\nYavaşça saydı: \"Bir, iki, üç, dört, beş, altı.\"\n\nAltı kol!",
-     "Atkıya bir kar tanesi daha kondu. Tozkar yine saydı: altı. Bir tane daha: yine altı.\n\nProfesör Ayı rasathaneden indi, gözlüğünü düzeltti. \"Ne sayıyorsun?\" diye fısıldadı.\n\n\"Kar tanelerinin kollarını,\" dedi Tozkar. \"Hepsinde altı tane var!\"",
-     "Profesör Ayı başını salladı ve bilgiyi küçük bir sır gibi fısıldadı: \"Doğru. Kar tanesinin altı kolu olur. Büyüğünün de, küçüğünün de.\"\n\nTozkar kırmızı atkısını yeniden boynuna sardı. Kar usul usul yağmaya devam etti.",
-     "Bir gün kar yağarsa sen de dene. Koyu renk bir kumaşı dışarıda biraz soğut.\n\nÜstüne bir kar tanesi konsun. Nefesini tut ve yavaşça say.\n\nKaç kolu var?"
+     "Bulut Durağı'na kar yağıyordu. Tozkar'ın patisine bir tane kondu.\n\n\"Kaç kolu var bunun?\"",
+     "Saymaya başladı. \"Bir, iki...\"\n\nPatisinde bir damla su kaldı.",
+     "Bir tane daha yakaladı. O da eridi.\n\n\"Patim sıcak,\" dedi Tozkar. \"Ondan eriyor.\"",
+     "Kırmızı atkısını çıkardı, çite serdi. Atkı karın altında buz gibi oldu.",
+     "Atkıya bir kar tanesi kondu. Erimedi!\n\nTozkar nefesini tuttu, çünkü nefesi de sıcaktı.",
+     "Saydı: \"Bir, iki, üç, dört, beş, altı.\"\n\nAltı kolu vardı.",
+     "Profesör Ayı gözlüğünü taktı. Üç tane daha saydılar. Hepsinin altı kolu vardı.",
+     "Tozkar soğuk atkıyı boynuna sardı. \"Brr!\"\n\nProfesör Ayı yeleğini açtı, Tozkar içine girdi."
     ],
     "illustrations": [
      {
       "asset": "original-kirmizi-atkidaki-kar-tanesi-page-01",
-      "altText": "Kırmızı atkılı Tozkar patisine konan kar tanesine bakıyor; arkada Ragi sessizce izliyor."
+      "altText": "Karda oturan Tozkar, patisine konan altı kollu kar tanesine bakıyor.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.42
+      }
      },
      {
       "asset": "original-kirmizi-atkidaki-kar-tanesi-page-02",
-      "altText": "Tozkar sıcak patisinde eriyen kar tanesinin bıraktığı küçük su damlasını inceliyor."
+      "altText": "Tozkar şaşkın. Kar tanesi erimiş, patisinde bir damla su var.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.42
+      }
      },
      {
       "asset": "original-kirmizi-atkidaki-kar-tanesi-page-03",
-      "altText": "Tozkar boynundan çıkardığı kırmızı atkıyı tahta çite sermiş; soğuyan kumaşa bir kar tanesi konmuş."
+      "altText": "Tozkar zıplamış, havadaki kar tanesini iki patisiyle yakalıyor.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.4
+      }
      },
      {
       "asset": "original-kirmizi-atkidaki-kar-tanesi-page-04",
-      "altText": "Tozkar nefesini tutarak kırmızı atkı üstündeki tek kar tanesinin altı kolunu inceliyor."
+      "altText": "Tozkar kırmızı atkısını karlı çitin üstüne sermiş, bekliyor.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.4
+      }
      },
      {
       "asset": "original-kirmizi-atkidaki-kar-tanesi-page-05",
-      "altText": "Profesör Ayı gözlüğünü düzeltirken Tozkar atkının üstündeki üç kar tanesini gösteriyor; her birinin altı kolu var."
+      "altText": "Atkının üstünde bir kar tanesi var. Tozkar patisiyle ağzını kapatmış.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.42
+      }
      },
      {
       "asset": "original-kirmizi-atkidaki-kar-tanesi-page-06",
-      "altText": "Tozkar atkısını yeniden boynuna sarmış; Profesör Ayı kar taneleri hakkında konuşurken kar usulca yağıyor."
+      "altText": "Kırmızı atkının üstünde kocaman görünen kar tanesi. Altı kolu tek tek sayılıyor.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.38,
+       "focusX": 0.35
+      }
      },
      {
       "asset": "original-kirmizi-atkidaki-kar-tanesi-page-07",
-      "altText": "Dışarıda soğutulmuş koyu renk kumaşın üstünde altı kolu açıkça görülen tek bir kar tanesi duruyor."
+      "altText": "Profesör Ayı ve Tozkar, atkıya konmuş üç kar tanesine bakıyor.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.39
+      }
+     },
+     {
+      "asset": "original-kirmizi-atkidaki-kar-tanesi-page-08",
+      "altText": "Akşam olmuş. Profesör Ayı hardal rengi yeleğinin içine aldığı Tozkar'a sarılıyor.",
+      "picture": {
+       "ink": "light",
+       "text": "top",
+       "textEdge": 0.39
+      }
      }
     ]
    },

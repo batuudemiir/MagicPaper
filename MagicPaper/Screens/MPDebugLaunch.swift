@@ -19,7 +19,7 @@ import Foundation
 /// - `mpDemoLibrary`: kitaplığa örnek masallar ve açılmış klasikler (yalnızca
 ///   kitaplık boşsa; kitaplık ekran görüntüleri için, 20 Ekim).
 /// - `mpOpenPaywall`: açılışta abonelik ekranını açar (CI ekran görüntüleri, 18 Kasım).
-/// - `mpReaderPreview`: okuyucuyu hazır bir masalla açar: `day`, `night`, `older`, `lantern`;
+/// - `mpReaderPreview`: okuyucuyu hazır bir masalla açar: `day`, `night`, `older`, `lantern`, `picture`;
 ///   `mpReaderPage` sayfayı seçer (25 Aralık). `mpReaderStays`: kontroller çekilmez.
 /// - `mpBadgeSample`: Rozetlerim'de yarısı kazanılmış örnek defter; `mpBadgeScreen`: bir yer
 ///   (`stories`, `secret`…), bir rozetin kartı (rozet kimliği) ya da `stars` açık (25 Aralık).

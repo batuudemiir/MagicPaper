@@ -58,3 +58,4 @@ Yukarıda "nüsha belgelenmemiş" yazan ve hiç kaydı olmayan seri metinleri i�
 | Kelile ve Dimne 6 (Kedi ile Fare) | Kelile ve Dimne, "Kedi ile Sıçan" bölümü ([FU Berlin edisyonu](https://kalila-and-dimna.fu-berlin.de/mceng)) |
 | Kelile ve Dimne 9 (Ördek ile Yıldız) | Envâr-ı Süheylî (Kâşifî, 15. yy), Kelile'nin Farsça sürümü; Türkçesi Ali Çelebi'nin Hümâyûnnâme'si (16. yy). Kayıtta ördeğin gördüğü ayın yansıması, bizim metinde yıldız. [Ithra](https://ithraeyat.ithra.com/editions/legends/a-duck-pecks-at-the-moon) |
 | Karagöz ile Hacivat 1-8 | Kamu malı bir oyundan aktarılmadı. Karakterler ve "yanlış anlama" kalıbı gelenekten, söz oyunları ve metin MagicPaper'ın özgün yazımı (`db050ce6`). Brief modern derlemelerden (ör. Cevdet Kudret) metin almayı yasaklıyor; cümle benzerliği taranmadı. |
+| O Thabi Değil, Su Aygırı! | Book Dash, Jon Keevy, 2017, CC BY 4.0. Türkçeye uyarlandı ([kaynak](https://bookdash.org/books/thats-not-thabi-thats-a-hippopotamus)) |
