@@ -63,6 +63,16 @@ enum ReaderPageLayout {
         return (image.width * scale - page.width) * (0.5 - min(max(focusX, 0), 1))
     }
 
+    /// Dik resim kısa şeritte dururken (en büyük yazı boyları) dikey kayma: yazıya ayrılan boş gök
+    /// değil, resmin dolu yarısı görünür.
+    static func pictureLift(image: CGSize, page: CGSize, picture: StoryPagePicture?) -> CGFloat {
+        guard let picture, image.width > 0, image.height > 0 else { return 0 }
+        let height = image.height * max(page.width / image.width, page.height / image.height)
+        let cut = max(0, height - page.height)
+        let start = picture.text == .top ? min(cut, height * CGFloat(picture.textEdge ?? 0.5)) : 0
+        return cut / 2 - start
+    }
+
     /// Üst kontrollerin (kapat, kalp, Aa) kapladığı yer ve altındaki nefes;
     /// metin bunun altından başlar. Güvenli alan bunun dışında.
     /// 26 Kasım 2026: 56 + 24 yerine kontrolün gerçek ölçüsü, metne yer kalsın.

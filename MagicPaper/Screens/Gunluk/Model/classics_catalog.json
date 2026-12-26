@@ -905,7 +905,7 @@
       "picture": {
        "ink": "dark",
        "text": "bottom",
-       "textEdge": 0.44,
+       "textEdge": 0.52,
        "focusX": 0.65
       }
      },
@@ -933,7 +933,7 @@
       "picture": {
        "ink": "dark",
        "text": "bottom",
-       "textEdge": 0.44,
+       "textEdge": 0.5,
        "focusX": 0.55
       }
      },
@@ -962,7 +962,7 @@
       "picture": {
        "ink": "dark",
        "text": "bottom",
-       "textEdge": 0.44,
+       "textEdge": 0.48,
        "focusX": 0.45
       }
      },
@@ -1976,7 +1976,7 @@
        "ink": "light",
        "text": "top",
        "textEdge": 0.46,
-       "focusX": 0.25
+       "focusX": 0.08
       }
      },
      {
@@ -2101,7 +2101,7 @@
      "Bir tane daha yakaladı. O da eridi.\n\n\"Patim sıcak,\" dedi Tozkar. \"Ondan eriyor.\"",
      "Kırmızı atkısını çıkardı, çite serdi. Atkı karın altında buz gibi oldu.",
      "Atkıya bir kar tanesi kondu. Erimedi!\n\nTozkar nefesini tuttu, çünkü nefesi de sıcaktı.",
-     "Saydı: \"Bir, iki, üç, dört, beş, altı.\"\n\nAltı kolu vardı.",
+     "\"Bir, iki, üç, dört, beş, altı!\"\n\nAltı kolu vardı.",
      "Profesör Ayı gözlüğünü taktı. Üç tane daha saydılar. Hepsinin altı kolu vardı.",
      "Tozkar soğuk atkıyı boynuna sardı. \"Brr!\"\n\nProfesör Ayı yeleğini açtı, Tozkar içine girdi."
     ],
@@ -2157,7 +2157,7 @@
       "picture": {
        "ink": "dark",
        "text": "top",
-       "textEdge": 0.38,
+       "textEdge": 0.29,
        "focusX": 0.35
       }
      },

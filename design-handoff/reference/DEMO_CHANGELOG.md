@@ -5,6 +5,7 @@
 - En büyük yazı boylarında resim üstte, yazı kâğıtta. Yatayda açık kitap: solda resim, sağda yazı.
 - Kırmızı Atkıdaki Kar Tanesi sekiz dik resim ve kısa metinle yenilendi. Yeni Original: Düdüğünü Unutan Tren (10 sayfa). Book Dash'ten O Thabi Değil, Su Aygırı! (12 sayfa, CC BY 4.0): künyesi ve logosu masalın sayfasında.
 - İçerik: `illustrations.json` sayfalarına isteğe bağlı `picture` alanı; klasiklerin resmi `Content/Classics/art/<slug>/` altında; `tale.json`'da `format: picture` sayfa başına 2-30 kelime ister.
+- Simülatör turundan sonra: kar tanesinin kolları nokta çubuğunun üstünde kalır; su aygırı masalında kesik omuz, çiçek ve iz düzeldi, Lucy üst düğmelerin altına indi; soru balonu resmin ortasında değil, ileri düğmesinin üstünde; en büyük yazıda şerit resmin dolu yarısını gösterir.
 - Değişmedi: öbür masalların okuma sayfası, tepe, arkadaş, masal sonu, kapaklar. Uygulama hâlâ yalnızca iPhone.
 - Yayından önce: resimler ElevenLabs'te yapıldı; çocuk uygulaması için yazılı onayları henüz yok.
 - Bakmak için (DEBUG): `-mpDemo YES -mpReaderPreview picture -mpReaderTale dudugunu-unutan-tren -mpReaderPage 0`.

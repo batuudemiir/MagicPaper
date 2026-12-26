@@ -235,6 +235,8 @@ struct StoryPageView: View {
             art: page.art,
             bleeds: true,
             pixels: picturePixels,
+            focusX: page.art?.picture?.focusX ?? 0.5,
+            strip: composition == .picture ? page.art?.picture : nil,
             onUnavailable: artLost
         )
         .frame(height: height)
@@ -795,6 +797,8 @@ struct PageIllustration: View {
     var pixels: CGFloat? = nil
     /// Yanlar kesilince görünür kalan yer: 0 sol, 1 sağ.
     var focusX: Double = 0.5
+    /// Dik resim kısa bir şeritteyse dolu yarısı görünsün.
+    var strip: StoryPagePicture? = nil
     var onUnavailable: () -> Void = {}
     @Environment(\.displayScale) private var displayScale
 
@@ -808,7 +812,8 @@ struct PageIllustration: View {
                     Image(uiImage: image)
                         .resizable()
                         .aspectRatio(contentMode: bleeds ? .fill : .fit)
-                        .offset(x: bleeds ? ReaderPageLayout.pictureOffset(image: image.size, page: geo.size, focusX: focusX) : 0)
+                        .offset(x: bleeds ? ReaderPageLayout.pictureOffset(image: image.size, page: geo.size, focusX: focusX) : 0,
+                                y: bleeds ? ReaderPageLayout.pictureLift(image: image.size, page: geo.size, picture: strip) : 0)
                         .frame(width: geo.size.width, height: geo.size.height)
                         // Çerçevesiz ve köşesiz: çizim kâğıdın bir parçası,
                         // listedeki bir küçük resim gibi kutulanmaz (§12).

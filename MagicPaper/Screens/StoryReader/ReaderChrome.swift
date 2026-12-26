@@ -160,10 +160,10 @@ struct ReaderChrome: View {
 
             if asks, drag == nil {
                 ReaderAskBalloon(theme: theme, page: page) {
-                    let at = path.balloon(page)
+                    let at = askSpot(path, page)
                     onAsk(UnitPoint(x: at.x / max(path.size.width, 1), y: at.y / max(path.size.height, 1)))
                 }
-                .position(path.balloon(page))
+                .position(askSpot(path, page))
                 .id(page)
             }
 
@@ -177,6 +177,11 @@ struct ReaderChrome: View {
         .offset(y: sink)
         .accessibilityHidden(!showsHill)
         .allowsHitTesting(showsHill)
+    }
+
+    /// Tam sayfa resimde arkadaş yok; balon sahnenin ortasında değil, ileri düğmesinin üstünde durur.
+    private func askSpot(_ path: ReaderPath, _ page: Int) -> CGPoint {
+        overPicture ? CGPoint(x: path.nextButton.x, y: path.nextButton.y - MPSize.minTouchHero) : path.balloon(page)
     }
 
     /// Görünen daire 64 pt, çekilmişken 52; dokunma alanı hep en az 72.

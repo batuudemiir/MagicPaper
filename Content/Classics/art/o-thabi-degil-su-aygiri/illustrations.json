@@ -21,7 +21,7 @@
       "picture": {
         "ink": "dark",
         "text": "bottom",
-        "textEdge": 0.44,
+        "textEdge": 0.52,
         "focusX": 0.65
       }
     },
@@ -52,7 +52,7 @@
       "picture": {
         "ink": "dark",
         "text": "bottom",
-        "textEdge": 0.44,
+        "textEdge": 0.5,
         "focusX": 0.55
       }
     },
@@ -84,7 +84,7 @@
       "picture": {
         "ink": "dark",
         "text": "bottom",
-        "textEdge": 0.44,
+        "textEdge": 0.48,
         "focusX": 0.45
       }
     },
