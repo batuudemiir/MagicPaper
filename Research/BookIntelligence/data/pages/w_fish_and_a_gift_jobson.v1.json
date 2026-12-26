@@ -1,0 +1,622 @@
+{
+  "work_id": "w_fish_and_a_gift_jobson",
+  "analysis_version": "1",
+  "edition_id": "e_bookdash_a_fish_and_a_gift",
+  "page_boundary_source": "publisher_layout",
+  "text_stored": true,
+  "pages": [
+    {
+      "page": 1,
+      "spread": false,
+      "text": "One special Friday Yusuf’s father gets dressed\nbefore a flicker of light brightens the sky. He\npulls on his heavy weather-proof jacket and\nthe green woollen cap that covers his ears. He\nwaves his boy goodbye. Yusuf’s eyes brighten\nwhen Papa says, “Today is the day I will catch a\nfish and bring a gift home for you.”",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 58,
+        "sentences": 4,
+        "mean_sentence_words": 14.5,
+        "longest_sentence": 22,
+        "dialogue_ratio": 0.276,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 1,
+        "sound_words": 0
+      },
+      "beat": "HOOK",
+      "emotion": "anticipation",
+      "emotion_intensity": 3,
+      "characters": [
+        "yusuf",
+        "papa"
+      ],
+      "location": "home before dawn",
+      "action": "Papa dresses for the sea and promises Yusuf a fish and a gift",
+      "change": "A promise opens the story: something will come home",
+      "question_created": "What will the gift be?",
+      "page_turn_mechanism": [
+        "question",
+        "anticipation"
+      ],
+      "page_turn_strength": 4,
+      "page_turn_note": "The promise is made and the reader must turn to find out more.",
+      "illustration": {
+        "available": true,
+        "notes": [
+          "Papa in a dark jacket and woollen cap high-fives a grinning Yusuf"
+        ],
+        "only_in_image": "Papa and Yusuf high-five; the text says only that he waves goodbye.",
+        "functions": [
+          "expression",
+          "extends_text"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 2,
+      "spread": false,
+      "text": "A fish and a gift? Oh, what will it be? Papa\ncycles down to Muizenberg Beach. Squeak\nsqueak go the wheels all the way to Surfer’s\nCorner.\n\nGulls circle the sky. “Whaaat? Whaaat?\nWhaaat?” they cry. “What will you bring back\nfor Yusuf?”\n\nPapa rings his bell. “Wait and see what it will\nbe!”",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 54,
+        "sentences": 11,
+        "mean_sentence_words": 4.91,
+        "longest_sentence": 11,
+        "dialogue_ratio": 0.315,
+        "questions": 6,
+        "exclamations": 1,
+        "direct_address": 1,
+        "sound_words": 2
+      },
+      "beat": "SETUP",
+      "emotion": "curiosity",
+      "emotion_intensity": 3,
+      "characters": [
+        "papa",
+        "gulls"
+      ],
+      "location": "the road to Muizenberg Beach, Surfer's Corner",
+      "action": "Papa cycles to the beach; the gulls ask what he will bring; he says wait and see",
+      "change": "The gulls' question is set up as a refrain",
+      "question_created": "What will it be?",
+      "page_turn_mechanism": [
+        "question",
+        "pattern_continuation"
+      ],
+      "page_turn_strength": 4,
+      "page_turn_note": "Papa refuses to answer: wait and see.",
+      "illustration": {
+        "available": true,
+        "notes": [
+          "Papa on a bicycle with a crate rolls downhill; gulls circle; one gull on the sand with its beak open"
+        ],
+        "only_in_image": "Papa carries a crate on the back of the bike for the catch.",
+        "functions": [
+          "environment",
+          "extends_text"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [
+        "wordplay",
+        "animal_behavior"
+      ],
+      "repetition": [
+        "refrain"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 3,
+      "spread": false,
+      "text": "The fishermen watch the sun rise. They check\ntheir nets. They check their oars. They listen\nto the wind. They drag their boats down to\nthe water. Yusuf’s grandfather, Oupa Salie was\na treknet fisherman. Before him his father,\nOupagrootjie Ridwaan, knew the sea too.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 45,
+        "sentences": 7,
+        "mean_sentence_words": 6.43,
+        "longest_sentence": 10,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "SETUP",
+      "emotion": "calm",
+      "emotion_intensity": 2,
+      "characters": [
+        "papa",
+        "fishermen"
+      ],
+      "location": "the beach at sunrise",
+      "action": "The fishermen check nets and oars and drag boats down; the family's fishing line goes back generations",
+      "change": "Papa joins a long family tradition",
+      "question_created": null,
+      "page_turn_mechanism": [
+        "new_information"
+      ],
+      "page_turn_strength": 2,
+      "page_turn_note": "Rhythmic checklist; the boat goes out next.",
+      "illustration": {
+        "available": true,
+        "notes": [
+          "Papa waving to three men readying a boat with nets and a crate"
+        ],
+        "only_in_image": "Papa is seen from behind, waving to the others at the boat.",
+        "functions": [
+          "environment",
+          "extends_text"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [
+        "structure"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 4,
+      "spread": false,
+      "text": "The boat rides into the waves. Papa’s arms\nstretch to the oar. His leg braces against the\nside. His neck strains, his back muscles ripple.\n\nPapa sings as he works: “Drop and swish. Find a\nfish. Pull and plop. Don’t you stop.”",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 42,
+        "sentences": 8,
+        "mean_sentence_words": 5.25,
+        "longest_sentence": 8,
+        "dialogue_ratio": 0.286,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 1,
+        "sound_words": 1
+      },
+      "beat": "SETUP",
+      "emotion": "excitement",
+      "emotion_intensity": 3,
+      "characters": [
+        "papa"
+      ],
+      "location": "at sea in the rowing boat",
+      "action": "Papa rows hard into the waves and sings his work song",
+      "change": "The work song is introduced",
+      "question_created": null,
+      "page_turn_mechanism": [
+        "pattern_continuation"
+      ],
+      "page_turn_strength": 3,
+      "page_turn_note": "The song will return.",
+      "illustration": {
+        "available": true,
+        "notes": [
+          "three men row a boat loaded with net through choppy waves"
+        ],
+        "only_in_image": "Three men share the boat; the text names only Papa.",
+        "functions": [
+          "energetic_page",
+          "extends_text"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [
+        "refrain"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 5,
+      "spread": false,
+      "text": "All day long Yusuf looks at the sky. It is bright\nand clear and windless. A fish and a gift! What\nwill Papa bring home from the sea? Sometimes\nhe brings a beautiful shell. Sometimes he brings\na jewel green bottle rinsed by the waves.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 45,
+        "sentences": 6,
+        "mean_sentence_words": 7.5,
+        "longest_sentence": 11,
+        "dialogue_ratio": 0.0,
+        "questions": 1,
+        "exclamations": 1,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "DESIRE",
+      "emotion": "curiosity",
+      "emotion_intensity": 3,
+      "characters": [
+        "yusuf"
+      ],
+      "location": "home, at the window",
+      "action": "Yusuf watches the sky all day and wonders what Papa will bring; past gifts were shells and bottles",
+      "change": "The wondering moves to the boy waiting at home",
+      "question_created": "What will Papa bring this time?",
+      "page_turn_mechanism": [
+        "question"
+      ],
+      "page_turn_strength": 3,
+      "page_turn_note": "The question is repeated from the child's side.",
+      "illustration": {
+        "available": true,
+        "notes": [
+          "Yusuf looks at a shell; on the sill a bottle, a feather, shells and a pine cone"
+        ],
+        "only_in_image": "His collection of past gifts lines the window sill.",
+        "functions": [
+          "extends_text",
+          "motif"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [
+        "phrase"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 6,
+      "spread": false,
+      "text": "Some days Yusuf’s father brings a story. Like\nthe time they found sea turtles on the sand,\nhundreds washed up in a storm.\n\n“Whaaat? Whaaat? Whaaat?” cried the gulls.\n“What will you do to help the turtles?”\n\nPapa said, “We saved those turtles, I tell you\nstraight. We sent them back to the ocean, every\nlast one.”",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 57,
+        "sentences": 8,
+        "mean_sentence_words": 7.12,
+        "longest_sentence": 16,
+        "dialogue_ratio": 0.509,
+        "questions": 4,
+        "exclamations": 0,
+        "direct_address": 2,
+        "sound_words": 0
+      },
+      "beat": "SETUP",
+      "emotion": "pride",
+      "emotion_intensity": 3,
+      "characters": [
+        "papa",
+        "gulls"
+      ],
+      "location": "the beach after a storm (remembered)",
+      "action": "A remembered story: Papa and others saved hundreds of stranded turtles",
+      "change": "Gifts can be stories; Papa is shown as someone who saves animals",
+      "question_created": null,
+      "page_turn_mechanism": [
+        "pattern_continuation"
+      ],
+      "page_turn_strength": 2,
+      "page_turn_note": "A flashback page; the refrain continues.",
+      "illustration": {
+        "available": true,
+        "notes": [
+          "Papa holds a turtle; several turtles on the sand"
+        ],
+        "only_in_image": null,
+        "functions": [
+          "extends_text",
+          "repeats_text"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [
+        "refrain"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 7,
+      "spread": false,
+      "text": "Always Papa brings a song. He sings the song\nwhile he pulls the oars. He sings the song while\nhe pulls the nets. He sings the song as he winds\nthe ropes. He sings the song as he cycles home.\n“Drop and swish. Find a fish. Pull and plop.\nDon’t you stop.”",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 52,
+        "sentences": 9,
+        "mean_sentence_words": 5.78,
+        "longest_sentence": 9,
+        "dialogue_ratio": 0.231,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 1,
+        "sound_words": 1
+      },
+      "beat": "SETUP",
+      "emotion": "calm",
+      "emotion_intensity": 2,
+      "characters": [
+        "papa"
+      ],
+      "location": "the shore with the mountain behind",
+      "action": "Papa always brings a song, sung through all his work and the ride home",
+      "change": "The song becomes a steady promise",
+      "question_created": null,
+      "page_turn_mechanism": [
+        "pattern_continuation"
+      ],
+      "page_turn_strength": 2,
+      "page_turn_note": "The song line ends the page.",
+      "illustration": {
+        "available": true,
+        "notes": [
+          "a calm sea on the left; men hauling a net on the beach under a mountain dotted with houses; gulls"
+        ],
+        "only_in_image": "A line of men hauls the net together on the beach.",
+        "functions": [
+          "environment",
+          "quiet_page"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [
+        "refrain",
+        "structure"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 8,
+      "spread": false,
+      "text": "Ouma Safiya wants a nice fat yellowtail for her\nsupper. Mother wants a new dress.\n\n“Don’t be silly,” says Ouma. “You’ll be lucky if\nthey catch even a tiny crab. More likely it will\nbe fish tail Friday. There’s not so many fish left\nin the sea.”\n\nYusuf holds Ouma’s hand. They cross the road\nat the bathing cabins.\n\n“Whaaat? Whaaat? Whaaat?” cry the gulls\nperched on the bright rooftops. “What is for\nsupper?”",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 74,
+        "sentences": 12,
+        "mean_sentence_words": 6.17,
+        "longest_sentence": 10,
+        "dialogue_ratio": 0.5,
+        "questions": 4,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "COMPLICATION",
+      "emotion": "humor",
+      "emotion_intensity": 3,
+      "characters": [
+        "ouma_safiya",
+        "yusuf",
+        "mother",
+        "gulls"
+      ],
+      "location": "the road by the bathing cabins",
+      "action": "Ouma wants a yellowtail, Mother a new dress; Ouma doubts they will catch much; Yusuf and Ouma walk to the beach",
+      "change": "Doubt enters: maybe there will be no fish",
+      "question_created": "Will there be any fish at all?",
+      "page_turn_mechanism": [
+        "question"
+      ],
+      "page_turn_strength": 3,
+      "page_turn_note": "Ouma's doubt raises the stakes before the catch.",
+      "illustration": {
+        "available": true,
+        "notes": [
+          "Yusuf holding Ouma's hand, walking past striped bathing cabins with gulls on the roofs"
+        ],
+        "only_in_image": "The cabins are brightly striped in the real place; here gulls perch on their roofs.",
+        "functions": [
+          "environment",
+          "expression"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [
+        "character_behavior"
+      ],
+      "repetition": [
+        "refrain"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 9,
+      "spread": false,
+      "text": "Last year the fishermen fought with the surfers.\nAngry fists and shouting words.\n\n“Whaaat? Whaaat? Whaaat?” cried the gulls.\n\n“There’s enough sea for everybody,” said\nYusuf’s father. He showed them the fishing\nlicence that had been Oupa Salie’s. “Waves for\nall. Water for free.”",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 44,
+        "sentences": 9,
+        "mean_sentence_words": 4.89,
+        "longest_sentence": 11,
+        "dialogue_ratio": 0.318,
+        "questions": 3,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "COMPLICATION",
+      "emotion": "frustration",
+      "emotion_intensity": 3,
+      "characters": [
+        "papa",
+        "surfers",
+        "gulls"
+      ],
+      "location": "the beach (last year)",
+      "action": "A remembered fight with surfers; Papa shows Oupa Salie's licence and says the sea is for everyone",
+      "change": "Conflict is settled by Papa's words",
+      "question_created": null,
+      "page_turn_mechanism": [
+        "pattern_continuation"
+      ],
+      "page_turn_strength": 2,
+      "page_turn_note": "A second flashback; back to the present next.",
+      "illustration": {
+        "available": true,
+        "notes": [
+          "Papa holding a licence faces a frowning surfer with a board"
+        ],
+        "only_in_image": "The surfer's scowl and Papa's set face carry the anger; the paper is the licence.",
+        "functions": [
+          "expression",
+          "extends_text"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [
+        "refrain"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 10,
+      "spread": false,
+      "text": "Ouma Safiya watches through her binoculars,\nher fingers curled in curiosity. The shark siren\nsounds. Swimmers run back to the sand and\ngrab their towels. Surfers rush to the shore,\ncarrying their boards under their arms. Under\nthe showers they strip off their wetsuits.\n\n“Whaaat? Whaaat? Whaaat?” cry the gulls.\n“What will Yusuf’s father bring from the\nocean?”",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 58,
+        "sentences": 9,
+        "mean_sentence_words": 6.44,
+        "longest_sentence": 11,
+        "dialogue_ratio": 0.19,
+        "questions": 4,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "ESCALATION",
+      "emotion": "anticipation",
+      "emotion_intensity": 4,
+      "characters": [
+        "ouma_safiya",
+        "yusuf",
+        "gulls"
+      ],
+      "location": "the beach",
+      "action": "Ouma watches through binoculars; the shark siren sounds and everyone leaves the water",
+      "change": "Danger appears: a shark is near",
+      "question_created": "What is in the water?",
+      "page_turn_mechanism": [
+        "danger",
+        "question"
+      ],
+      "page_turn_strength": 5,
+      "page_turn_note": "The siren and the gulls' question leave the reader at the edge of the reveal.",
+      "illustration": {
+        "available": true,
+        "notes": [
+          "Ouma with binoculars, Yusuf beside her, hands in pockets; a surfer leaving the water; cabins behind"
+        ],
+        "only_in_image": "Yusuf looks calm, hands in pockets, while the beach empties.",
+        "functions": [
+          "expression",
+          "contradicts_text"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [
+        "refrain"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 11,
+      "spread": false,
+      "text": "Yusuf’s father and uncle and cousins heave and\npull. A little shark has been caught. It twists and\nthrashes in the waves. Yusuf’s father untangles\nthe nets, singing to the shark: “Drop and swish.\nFind a fish. Pull and plop. Don’t you stop.”\n\nWhen the shark at last is free it streaks back\ninto the waves, leaving only one fat yellowtail\nin the net. Ouma Safiya will be pleased.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 69,
+        "sentences": 9,
+        "mean_sentence_words": 7.67,
+        "longest_sentence": 21,
+        "dialogue_ratio": 0.174,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 1,
+        "sound_words": 1
+      },
+      "beat": "CLIMAX",
+      "emotion": "relief",
+      "emotion_intensity": 4,
+      "characters": [
+        "papa",
+        "uncle",
+        "cousins",
+        "shark"
+      ],
+      "location": "the shallows, the net",
+      "action": "A small shark is caught; Papa frees it while singing his song; one fat yellowtail is left",
+      "change": "Danger becomes care; Ouma's wish is met",
+      "question_created": "What about Yusuf's gift?",
+      "page_turn_mechanism": [
+        "anticipation"
+      ],
+      "page_turn_strength": 4,
+      "page_turn_note": "Ouma's fish is settled; the gift is still unknown.",
+      "illustration": {
+        "available": true,
+        "notes": [
+          "Papa untangles a net holding a small shark and fish"
+        ],
+        "only_in_image": "Papa's face is calm and gentle as he works the shark free.",
+        "functions": [
+          "expression",
+          "extends_text"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [
+        "refrain"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 12,
+      "spread": false,
+      "text": "The men pull the boat in and coil up the cables.\nA hard white triangle catches Papa’s finger.\n\n“Whaaat? Whaaat? Whaaat?” cry the gulls.\n“What did you bring back for Yusuf?”\n\nAs the sun goes down, Papa answers the gulls.\n“A lucky shark tooth for my boy.”\n\nAt home Yusuf holds his gift up to the stars.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 57,
+        "sentences": 9,
+        "mean_sentence_words": 6.33,
+        "longest_sentence": 11,
+        "dialogue_ratio": 0.298,
+        "questions": 4,
+        "exclamations": 0,
+        "direct_address": 1,
+        "sound_words": 0
+      },
+      "beat": "ENDING",
+      "emotion": "wonder",
+      "emotion_intensity": 4,
+      "characters": [
+        "papa",
+        "yusuf",
+        "gulls"
+      ],
+      "location": "the beach at sunset, then home under the stars",
+      "action": "Papa finds a shark tooth and answers the gulls; at home Yusuf holds his gift up to the stars",
+      "change": "The opening promise is kept: the gift arrives",
+      "question_created": null,
+      "page_turn_mechanism": [
+        "none"
+      ],
+      "page_turn_strength": null,
+      "page_turn_note": "Last story page; a wordless gull vignette follows (skipped).",
+      "illustration": {
+        "available": true,
+        "notes": [
+          "a round night frame: Papa passes a small tooth into Yusuf's hands; stars above the sea"
+        ],
+        "only_in_image": "Yusuf's open mouth and wide eyes show his amazement; the stars frame the handover.",
+        "functions": [
+          "expression",
+          "mood",
+          "extends_text"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [
+        "refrain",
+        "callback"
+      ],
+      "label": "OBSERVED"
+    }
+  ]
+}

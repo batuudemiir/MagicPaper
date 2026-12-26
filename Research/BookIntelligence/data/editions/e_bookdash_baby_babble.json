@@ -1,0 +1,50 @@
+{
+  "edition_id": "e_bookdash_baby_babble",
+  "source_id": "s_bookdash_baby_babble",
+  "title": "Baby Babble",
+  "language": "en",
+  "is_translation": false,
+  "format": "web",
+  "page_boundary_source": "publisher_layout",
+  "text_origin": "analyst_transcription",
+  "skipped_pages": [
+    {
+      "file_page": 1,
+      "reason": "cover"
+    },
+    {
+      "file_page": 2,
+      "reason": "bookplate"
+    },
+    {
+      "file_page": 3,
+      "reason": "endpaper pattern"
+    },
+    {
+      "file_page": 4,
+      "reason": "title and credits"
+    },
+    {
+      "file_page": 17,
+      "reason": "endpaper pattern"
+    },
+    {
+      "file_page": 18,
+      "reason": "back cover"
+    }
+  ],
+  "publication_year": 2019,
+  "publication_year_basis": "web_upload_year",
+  "external_ids": {
+    "bookdash": "baby-babble",
+    "isbn": "978-1-928497-29-5"
+  },
+  "images": {
+    "adapter": "bookdash",
+    "directory": "images/e_bookdash_baby_babble"
+  },
+  "work_id": "w_baby_babble_graham",
+  "pages_count": 12,
+  "content_sha256": "509ad8d4011435dddb747ea9c2e325bcb61608a023561e759d7d7ad6b28d34e0",
+  "cache_file": "raw/e_bookdash_baby_babble.pages.txt"
+}

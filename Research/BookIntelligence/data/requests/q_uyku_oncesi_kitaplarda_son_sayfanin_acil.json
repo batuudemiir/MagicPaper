@@ -8,7 +8,7 @@
   "age_band": null,
   "status": "answered",
   "answer": {
-    "text": "14 analysed bedtime books (5 new Book Dash this week). In the TEXT the return is made by an object or a repeated/varied opening line, almost never by naming the opening place: object named again (My Special Blankie), opening sentence varied or repeated (Sing to Me, How Do You Sleep?, I Don't Want to Go to Sleep!), picture only (A Beautiful Day, A House for Mouse, Nana and I). Measure (sandbox/measures/2026-12-07.py: last text page shares a content word with the first text page): books 7/14; today's engine P56 v4 bedtime books 21/30, generated bedtime stories in the 3 Dec audit 800/800 (16/16 blueprints; window, quilt, curtain, bed). The engine already returns to the opening more often than the books; a hard rule is not needed. If one is added, it should accept an object or a repeated opening line, not only the place name.",
+    "text": "14 analysed bedtime books (5 new Book Dash this week). In the TEXT the return is made by an object or a repeated/varied opening line, almost never by naming the opening place: object named again (My Special Blankie), opening sentence varied or repeated (Sing to Me, How Do You Sleep?, I Don't Want to Go to Sleep!), picture only (A Beautiful Day, A House for Mouse, Nana and I). Measure (sandbox/measures/2026-12-07.py: last text page shares a content word with the first text page): books 7/14; today's engine P56 v4 bedtime books 21/30, generated bedtime stories in the 3 Dec audit 800/800 (16/16 blueprints; window, quilt, curtain, bed). The engine already returns to the opening more often than the books; a hard rule is not needed. If one is added, it should accept an object or a repeated opening line, not only the place name. Ek, 1 Aralık koşusu (ayrı elle kontrol): 11 uyku/uykuyla biten kitabın elle kontrolü (ilk ve son hikâye metni sayfası): 6/11 açılışa METİNDE dönüyor; 3'ü 1. sayfadaki bir nesneyle (Tinku: ay, Sweet Dreams: tatlılar, I Can Do It: tekerlekli sandalye), 3'ü açılış satırını aynen ya da değiştirerek tekrarlayarak (Good Night Monu, Bathtub Safari, Nana and I). 3/11 yalnızca resimde (A Beautiful Day, Clever Pig, A House for Mouse), 2/11 hiç (Kottavi Raja, Baby Babble). Açılıştaki YER ADINI son sayfada metinde anan kitap 0/11. Bugünkü motor (P56 runtime-v4, 30 uyku kitabı): 14/30 metinde nesne/yer/satırla dönüyor; 30/30 ilk sayfada 'Orman Kıyısındaki Oda'yı anıyor ama son sayfada yalnız 1/30. Sonuç: 'son sayfa yer adını anmalı' kuralı kitaplarla desteklenmiyor; dönüş isteniyorsa ölçü 'ilk sayfadaki bir nesne ya da satır son sayfada geçer' olmalı ve kitaplarda da yarı yarıya geçtiği için kural değil uyarı/rehber (m006). Ölçü: Research/BookIntelligence/sandbox/measures/2026-12-01.py.",
     "claims": [
       "c_bedtime_closes_circle"
     ],
@@ -17,7 +17,11 @@
       "w_sing_to_me_levin",
       "w_how_do_you_sleep_awerbuck",
       "w_i_dont_want_to_go_to_sleep_mcgregor",
-      "w_beautiful_day_bregin"
+      "w_beautiful_day_bregin",
+      "w_baby_babble_graham",
+      "w_good_night_monu_karthik",
+      "w_goodnight_tinku_nambiar",
+      "w_sweet_dreams_amaya"
     ],
     "evidence_strength": "MEDIUM",
     "at": "2026-12-08T02:10:38Z"

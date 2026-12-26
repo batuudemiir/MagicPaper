@@ -6,8 +6,11 @@ Every work the research knows about, with the rights of the material it was read
 | Work | Creators | Year | Lang | Age | Rights of material | Pages | Analysis |
 |---|---|---|---|---|---|---|---|
 | A Beautiful Day (w_beautiful_day_bregin) | Raeesah Vawda, Lindy Pelzl, Elana Bregin | 2016 | en | 3-4 | open_license | publisher_layout | complete / full |
+| A Dancer's Tale (w_dancers_tale_klerk) | Thea de Klerk, Samantha Cutler, Roberto Pita, Lisa Treffry-Goatley | 2014 | en | 5-6 | open_license | publisher_layout | complete / full |
 | A Day Out (w_day_out_brain) | El Marto, Margot Bertelsmann, Helen Brain, Annika Brandow | 2020 | en | 3-4 | open_license | publisher_layout | complete / full |
+| A Fish and a Gift (w_fish_and_a_gift_jobson) | Andy Thesen, Jesse Breytenbach, Liesl Jobson | 2014 | en | 5-6 | open_license | publisher_layout | complete / full |
 | A house for Mouse (w_house_for_mouse_fry) | Michele Fry, Jennifer Jacobs, Amy Richards (Uzzell) | 2014 | en | 3-4 | open_license | publisher_layout | complete / full |
+| A Tiny Seed (w_tiny_seed_rijsdijk) | Maya Marshak, Nicola Rijsdijk, Tarryn-Anne Anderson | 2015 | en | 5-6 | open_license | publisher_layout | complete / full |
 | A trip to the tap (w_trip_to_the_tap_mandoyi) | Sindeka Mandoyi, Phumle April, Angela Briggs, Nadene Kriel | 2023 | en | 3-4 | open_license | publisher_layout | complete / full |
 | A very busy day! (w_very_busy_day_mukuka) | Joey Kok, El Marto, Christian Mokuba, Chisanga Mukuka | 2019 | en | 3-4 | open_license | publisher_layout | complete / full |
 | A Very Important Tree (w_very_important_tree_bregin) | Heni Andrag, Liam Longland, Elana Bregin, Carla Lever | 2021 | en | 5-6 | open_license | publisher_layout | complete / full |
@@ -20,6 +23,8 @@ Every work the research knows about, with the rights of the material it was read
 | And Also! (w_and_also_beukes) | Anja Venter, Nkosingiphile Mazibuko, Lauren Beukes, Helen Moffett | 2018 | en | 3-4 | open_license | publisher_layout | complete / full |
 | Ann-Nem-Oh-Nee finds Adventure (w_ann_nem_oh_nee_finds_adventure_griffiths) | Matthew Griffiths, Lauren Nel, Jessica Bosworth Smith, Diane Awerbuck | 2018 | en | 5-6 | open_license | publisher_layout | complete / full |
 | Auntie Boi's Gift (w_auntie_bois_gift_tsatsi) | Ndumiso Nyoni, Margot Bertelsmann, Bianca Wiesner, Baeletsi Tsatsi | 2019 | en | 5-6 | open_license | publisher_layout | complete / full |
+| Baby Babble (w_baby_babble_graham) | Nicola Anne Smith, Sarah Slater, Nicola Rijsdijk, Katherine Graham | 2019 | en | 0-2 | open_license | publisher_layout | complete / full |
+| Baby Talk (w_baby_talk_martins) | Zanri Kritzinger, Sope Martins, Thokozani Mkhize, Alex Latimer | 2023 | en | 3-4 | open_license | publisher_layout | complete / full |
 | Baby's First Family Photo (w_babys_first_family_photo_torkornoo) | Megan Andrews, Nadene Kriel, Glynis Lloyd, Edem Torkornoo | 2019 | en | 3-4 | open_license | publisher_layout | complete / full |
 | Banzi's Busy Bees (w_banzis_busy_bees_zazela) | Danielle Shay, Siphosethu Zazela, Hannah McDonald, Tania Kliphuis | 2025 | en | 5-6 | open_license | publisher_layout | complete / full |
 | Bathtub Safari (w_bathtub_safari_chemaly) | Robert McEwan, Sarah-Jane Williams, Tracy Chemaly | 2014 | en | 3-4 | open_license | publisher_layout | complete / full |
