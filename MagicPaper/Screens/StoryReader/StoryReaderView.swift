@@ -637,6 +637,9 @@ struct StoryReaderView: View {
 
     private func scheduleAutoHide() {
         autoHideTask?.cancel()
+        #if DEBUG
+        if MPDebugLaunch.readerStays { return }
+        #endif
         autoHideTask = Task { @MainActor in
             try? await Task.sleep(nanoseconds: StoryReaderView.autoHideDelay)
             guard !Task.isCancelled, !aaOpen, !talkOpen else { return }

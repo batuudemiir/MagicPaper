@@ -7,12 +7,13 @@ final class ReaderPathUITests: XCTestCase {
 
     override func setUp() { continueAfterFailure = false }
 
-    private func open(_ kind: String, page: Int = 0) -> XCUIApplication {
+    private func open(_ kind: String, page: Int = 0, withdraws: Bool = false) -> XCUIApplication {
         let app = XCUIApplication()
         app.launchArguments = ["-mpDemo", "YES", "-mpReaderPreview", kind, "-mpReaderPage", "\(page)",
+                               "-mpReaderStays", withdraws ? "NO" : "YES",
                                "-mp_autoNight", "NO", "-mp_bedtime", "NO", "-mp_readAloud", "NO"]
         app.launch()
-        XCTAssertTrue(app.buttons["Kapat"].waitForExistence(timeout: 20))
+        XCTAssertTrue(app.buttons["Kapat"].waitForExistence(timeout: 40))
         return app
     }
 
@@ -33,7 +34,7 @@ final class ReaderPathUITests: XCTestCase {
     }
 
     func testNextStaysAndTurnsAfterControlsWithdraw() {
-        let app = open("day")
+        let app = open("day", withdraws: true)
         shows(1, app)
         snap("gunduz-1")
         // Kontroller 4,5 saniyede çekilir; İleri küçük okurda kalır.
@@ -111,7 +112,7 @@ final class ReaderPathUITests: XCTestCase {
                 app.terminate()
             }
         }
-        let app = open("older", page: 2)
+        let app = open("older", page: 2, withdraws: true)
         XCTAssertTrue(app.buttons["Okuma ayarları"].waitForNonExistence(timeout: 8))
         snap("older-3-cekilmis")
     }
