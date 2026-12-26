@@ -120,13 +120,16 @@ private struct HouseDrawing: View {
     var body: some View {
         Canvas { context, size in
             let c = context.placed(size.width / 2, size.height - 5 * size.height / 72, scaleX: size.width / 48)
-            let h = height, w: CGFloat = 26
+            let h: CGFloat = height, w: CGFloat = 26
+            let eave: CGFloat = w / 2 + 3
+            let left: (CGFloat, CGFloat) = (-eave, 1 - h), top: (CGFloat, CGFloat) = (0, -h - 13)
+            let right: (CGFloat, CGFloat) = (eave, 1 - h)
             c.box(5, -h - 15, 5, 12, 1.5, roof)
             c.box(-w / 2, -h, w, h + 5, 4, wall)
             if isNight { c.box(-w / 2, -h, w, h + 5, 4, MP.C.Pages.wallNight) }
             c.box(w / 2 - 6, -h, 6, h + 4, 0, MP.C.Room.ink.opacity(0.08))
-            c.shape([(-w / 2 - 3, -h + 1), (0, -h - 13), (w / 2 + 3, -h + 1)], roof)
-            c.line([(-w / 2 - 3, -h + 1), (0, -h - 13), (w / 2 + 3, -h + 1), (-w / 2 - 3, -h + 1)], roof, 3)
+            c.shape([left, top, right], roof)
+            c.line([left, top, right, left], roof, 3)
             for x in [-5.5, 5.5] as [CGFloat] {
                 if isNight, light > 0 { c.dot(x, -h + 11, 8.5, MP.C.Room.light.opacity(0.28 * light)) }
                 c.box(x - 3.8, -h + 7, 7.6, 9, 2.2, MP.C.Room.white)
@@ -153,13 +156,15 @@ private struct StreetSmoke: View {
         if !chimneys.isEmpty, !reduceMotion, !holdsStill {
             TimelineView(.animation(minimumInterval: MP.M.RagiBeat.frame, paused: stage.isAway)) { timeline in
                 Canvas { context, _ in
-                    let t = timeline.date.timeIntervalSinceReferenceDate, u = stage.unit
+                    let t: Double = timeline.date.timeIntervalSinceReferenceDate, u: CGFloat = stage.unit
                     for (i, top) in chimneys.enumerated() {
                         for puff in 0..<3 {
-                            let p = CGFloat((t * 0.32 + Double(puff) / 3 + Double(i) * 0.17).truncatingRemainder(dividingBy: 1))
-                            let sway = 4 * u * sin(p * 5 + CGFloat(i))
-                            context.dot(top.x + sway, top.y - p * 24 * u, (2.4 + p * 3.2) * u,
-                                        MP.C.Pages.smoke.opacity(0.6 * Double(1 - p)))
+                            let start: Double = Double(puff) / 3 + Double(i) * 0.17
+                            let p = CGFloat((t * 0.32 + start).truncatingRemainder(dividingBy: 1))
+                            let sway: CGFloat = 4 * u * sin(p * 5 + CGFloat(i))
+                            let size: CGFloat = (2.4 + p * 3.2) * u
+                            let fade: Double = 0.6 * Double(1 - p)
+                            context.dot(top.x + sway, top.y - p * 24 * u, size, MP.C.Pages.smoke.opacity(fade))
                         }
                     }
                 }
