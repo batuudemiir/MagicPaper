@@ -1,0 +1,34 @@
+{
+  "edition_id": "e_bookdash_tortoise_finds_his_home",
+  "source_id": "s_bookdash_tortoise_finds_his_home",
+  "title": "Tortoise finds his home",
+  "language": "en",
+  "is_translation": false,
+  "format": "web",
+  "page_boundary_source": "publisher_layout",
+  "text_origin": "analyst_transcription",
+  "skipped_pages": [
+    {
+      "file_page": 1,
+      "reason": "cover"
+    },
+    {
+      "file_page": 14,
+      "reason": "back matter vignette of the sparrow, no story text"
+    }
+  ],
+  "publication_year": 2014,
+  "publication_year_basis": "web_upload_year",
+  "external_ids": {
+    "bookdash": "tortoise-finds-his-home",
+    "isbn": "978-0-9922358-0-2"
+  },
+  "images": {
+    "adapter": "bookdash",
+    "directory": "images/e_bookdash_tortoise_finds_his_home"
+  },
+  "work_id": "w_tortoise_finds_his_home_fowler",
+  "pages_count": 12,
+  "content_sha256": "de67f4aa7d48af6dc5072a13cb79e8dfc05fbb0a3b65e1169848b7672bb1dce1",
+  "cache_file": "raw/e_bookdash_tortoise_finds_his_home.pages.txt"
+}

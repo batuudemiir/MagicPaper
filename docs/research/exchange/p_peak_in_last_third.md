@@ -1,8 +1,8 @@
 # p_peak_in_last_third
 
-**Status:** decided · **Target:** `beat_sequences` · claim `c_peak_in_last_third` (MEDIUM, 35/52 works)
+**Status:** decided · **Target:** `beat_sequences` · claim `c_peak_in_last_third` (MEDIUM, 38/57 works)
 
-> The emotional peak (first page at the book's highest intensity) falls in the last third in 35 of 52 analysed books; in the other 17 the first peak comes earlier (mid-book reveals, plateaus, bedtime books that peak mid-way and wind down, or books whose last-third high only matches an earlier one).
+> The emotional peak (first page at the book's highest intensity) falls in the last third in 38 of 57 analysed books; in the other 19 the first peak comes earlier (mid-book reveals, plateaus, bedtime books that peak mid-way and wind down, or books whose last-third high only matches an earlier one).
 
 - Current: 8-beat arcs
 - Suggested: Check where MagicPaper arcs place their most intense page; compare after the corpus grows.

@@ -1,0 +1,387 @@
+{
+  "work_id": "w_searching_for_the_spirit_of_spring_mahlaba",
+  "analysis_version": "1",
+  "edition_id": "e_bookdash_searching_for_the_spirit_of_spring",
+  "status": "complete",
+  "analyst": "book-research",
+  "analyzed_at": "2026-12-21T03:02:02Z",
+  "completeness": "full",
+  "summary_paraphrase": "Spring is near, but a girl overhears the elders of her village saying their people have forgotten how to celebrate. She decides to go looking for what was lost; the elders bless her and give her an empty bag. Over three days she travels alone to three villages. At each she tells her purpose and is given a gift: paint for colour, a drum for music and dance, and a spice blend for good food. Knowing the bag is full, she goes home, shares the gifts, and the village's spirit of celebration returns.",
+  "beats": [
+    {
+      "beat": "SETUP",
+      "start_page": 1,
+      "end_page": 1,
+      "intensity": 2,
+      "function": "spring is coming; the girl longs for the festival"
+    },
+    {
+      "beat": "PROBLEM",
+      "start_page": 2,
+      "end_page": 2,
+      "intensity": 3,
+      "function": "overheard: the village has lost its spirit of celebration"
+    },
+    {
+      "beat": "DESIRE",
+      "start_page": 3,
+      "end_page": 4,
+      "intensity": 3,
+      "function": "goal named (page 3): find what was lost; elders give blessing and an empty bag"
+    },
+    {
+      "beat": "FIRST_ATTEMPT",
+      "start_page": 5,
+      "end_page": 6,
+      "intensity": 3,
+      "function": "journey out and first station, the village of colours: SUCCEEDS with paint (a partial success, not a failure)"
+    },
+    {
+      "beat": "ESCALATION",
+      "start_page": 7,
+      "end_page": 9,
+      "intensity": 3,
+      "function": "second station, the Bhubezi: SUCCEEDS with a drum (music and dance)"
+    },
+    {
+      "beat": "ESCALATION",
+      "start_page": 10,
+      "end_page": 10,
+      "intensity": 3,
+      "function": "third station, the feasting village: she is fed and tells her purpose"
+    },
+    {
+      "beat": "TURN",
+      "start_page": 11,
+      "end_page": 11,
+      "intensity": 3,
+      "function": "third gift (spices) completes the set; she knows she has enough and turns for home"
+    },
+    {
+      "beat": "SOLUTION",
+      "start_page": 12,
+      "end_page": 12,
+      "intensity": 4,
+      "function": "she shares the gifts at home; the celebration returns (find and ending on one spread)"
+    }
+  ],
+  "beat_positions": {
+    "SETUP": 0.0,
+    "PROBLEM": 0.091,
+    "DESIRE": 0.182,
+    "FIRST_ATTEMPT": 0.364,
+    "ESCALATION": 0.545,
+    "TURN": 0.909,
+    "SOLUTION": 1.0
+  },
+  "characters": [
+    {
+      "id": "nkanyezi",
+      "name": "Nkanyezi",
+      "role": "protagonist",
+      "age": "child, about 7-9 (picture)",
+      "personality": "thoughtful, brave, polite",
+      "desire": "to bring the spirit of celebration back to her village",
+      "fear": "the journey (she is afraid but believes she will succeed)",
+      "goal": "gather things that restore the celebration",
+      "problem": "the village has forgotten how to celebrate",
+      "change": "from overhearing a worry to carrying the cure home; she gains courage rather than changing her mind",
+      "relation_to_protagonist": "self",
+      "tension_source": "travelling alone through dark forest and far places"
+    },
+    {
+      "id": "ndlovu_elders",
+      "name": "(elders of Ndlovu)",
+      "role": "community",
+      "desire": "a proper Spring festival",
+      "change": "from despair to blessing her journey",
+      "relation_to_protagonist": "village elders"
+    },
+    {
+      "id": "colour_mother",
+      "name": "(mother of the colour tribe)",
+      "role": "helper",
+      "desire": "to help",
+      "relation_to_protagonist": "stranger who gives the gift of colour"
+    },
+    {
+      "id": "bhubezi",
+      "name": "the Bhubezi",
+      "role": "community",
+      "relation_to_protagonist": "hosts who welcome her with music"
+    },
+    {
+      "id": "bhubezi_chief",
+      "name": "(chief of the Bhubezi)",
+      "role": "helper",
+      "relation_to_protagonist": "gives the drum"
+    },
+    {
+      "id": "feast_people",
+      "name": "(the feasting village)",
+      "role": "community",
+      "relation_to_protagonist": "hosts who feed her"
+    },
+    {
+      "id": "council_of_cooks",
+      "name": "(council of cooks)",
+      "role": "helper",
+      "relation_to_protagonist": "give the spices, call her their daughter"
+    },
+    {
+      "id": "ndlovu_villagers",
+      "name": "(villagers of Ndlovu)",
+      "role": "community",
+      "change": "from dull to celebrating",
+      "relation_to_protagonist": "her people"
+    }
+  ],
+  "protagonist_agency": 4,
+  "emotional_curve": [
+    2,
+    3,
+    3,
+    2,
+    2,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    4
+  ],
+  "humor_notes": "Almost none. One light touch: the cooks promise happy tummies. The book is warm and earnest.",
+  "repetition": [
+    {
+      "type": "structure",
+      "description": "Station pattern: arrive, tell the elders about the journey, receive a gift, thank them, put it in the bag, set off again",
+      "pages": [
+        6,
+        8,
+        9,
+        10,
+        11
+      ],
+      "functions": [
+        "anticipation",
+        "rhythm",
+        "memory"
+      ],
+      "effective": true,
+      "why": "three equal stations make the order predictable; the filling bag gives a visible count of progress"
+    },
+    {
+      "type": "phrase",
+      "description": "The same purpose sentence (telling the elders about her journey to bring the celebration back) and the same thank-and-bag sentence recur at each station",
+      "pages": [
+        6,
+        8,
+        9,
+        10,
+        11
+      ],
+      "functions": [
+        "rhythm",
+        "participation"
+      ],
+      "effective": true,
+      "why": "a listener can say it along by the third station; at about 50-90 words a page, the repeats give a long text a beat"
+    },
+    {
+      "type": "cumulative",
+      "description": "The bag gathers colour, then music, then food; the last page names them together as what the village found again",
+      "pages": [
+        6,
+        9,
+        11,
+        12
+      ],
+      "functions": [
+        "memory",
+        "anticipation"
+      ],
+      "effective": true,
+      "why": "each station adds one sense (sight, hearing, smell/taste), so the ending feels assembled from parts the child watched being collected"
+    }
+  ],
+  "visual_storytelling": {
+    "available": true,
+    "notes": [
+      "OBSERVED: the yellow bag is drawn on every journey page and is the visual thread of the search.",
+      "OBSERVED: each station gets a single bold background colour (blue, green, red, purple) behind a close-up of the giver or the girl; the travel pages are wide scenes.",
+      "OBSERVED: senses are drawn: she cups her ear at the drums and a ribbon of scent reaches her nose at the stew.",
+      "OBSERVED: the opening spread is in warm browns and yellows; the last spread is full of colour and flying coloured powder, so the gift of colour is shown working.",
+      "OBSERVED: a small closing vignette (skipped) repeats the thinking pose of page 3."
+    ]
+  },
+  "strengths": [
+    "a clear goal named by the child herself on page 3",
+    "three stations, each tied to one sense, give a simple and memorable order",
+    "the empty bag is a concrete progress counter",
+    "the child carries the cure home and shares it: she is the one who restores the village"
+  ],
+  "weaknesses": [
+    "no setback: every station succeeds at once, so the middle has little tension",
+    "the remedies are given by adults; the child's part is travelling and asking",
+    "the problem (a lost spirit of celebration) is abstract for a young listener",
+    "long pages (up to about 96 words) for read-aloud at 5-6"
+  ],
+  "anti_patterns": [
+    {
+      "id": "moral_stated_not_shown",
+      "pages": [
+        12
+      ],
+      "note": "the last page names the lesson (generosity of others and her courage) instead of leaving it to the picture"
+    }
+  ],
+  "child_appeal_heuristic": {
+    "label": "Research heuristic — not validated",
+    "scores": {
+      "curiosity": 3,
+      "humor": 1,
+      "participation": 3,
+      "emotional_identification": 3,
+      "surprise": 2,
+      "character_warmth": 4,
+      "agency": 4,
+      "visual_novelty": 4,
+      "predictability_balance": 3,
+      "resolution_satisfaction": 4
+    },
+    "rationale": "Scores are the analyst's reading of the pages, not observations of children."
+  },
+  "content_flags": [],
+  "age_suitability": {
+    "magicpaper": "suitable",
+    "notes": "OBSERVED: a child travels alone for three days, sails a boat and walks through a dark forest, but with the elders' blessing and in a folktale frame; no danger is shown and every stranger is kind. Peak research intensity 4 of 5 (the homecoming, joyful), about 2 on the engine's 0-3 scale; the dark forest page is 3 of 5, about 1-2. Age band placed by the analyst at 5-6: the story is simple, but pages are long (median 53 words, longest sentence 24 words), so it reads aloud at 5-6 and alone at 7-8."
+  },
+  "metrics": {
+    "computed_by": "cli",
+    "pages": 12,
+    "total_words": 678,
+    "words_per_page": {
+      "min": 30,
+      "median": 53.0,
+      "max": 96
+    },
+    "mean_sentence_words": 12.35,
+    "longest_sentence": 24,
+    "type_token_ratio": 0.395,
+    "dialogue_ratio": 0.176,
+    "questions": 2,
+    "questions_per_page": 0.17,
+    "direct_address": 3,
+    "sound_words": 0,
+    "lexicon_note": "direct_address and sound_words are lexicon counts: a floor, not a measure. direct_address counts second-person words anywhere, dialogue included — it is not narrator-to-reader address",
+    "repetition": {
+      "repeated_phrases": {
+        "spirit of celebration": 6,
+        "the spirit of": 6,
+        "the spirit of celebration": 5,
+        "back the spirit of celebration to": 4,
+        "bring back the spirit of celebration": 4,
+        "about her journey to bring back": 3,
+        "elders about her journey to bring": 3,
+        "her journey to bring back the": 3,
+        "in her bag": 3,
+        "journey to bring back the spirit": 3,
+        "nkanyezi thanked the elders and put": 3,
+        "she told the village elders about": 3,
+        "spirit of celebration to her people": 3,
+        "thanked the elders and put the": 3,
+        "the spirit of celebration to her": 3,
+        "the village elders about her journey": 3,
+        "the village of": 3,
+        "to bring back the spirit of": 3,
+        "told the village elders about her": 3,
+        "village elders about her journey to": 3,
+        "a village that has": 2,
+        "gave her a": 2,
+        "had never before": 2,
+        "in a village": 2,
+        "in her bag she": 2
+      },
+      "refrains": {
+        "she told the village elders about her journey to bring back the spirit of celebration to her people": 2
+      },
+      "top_sentence_openers": {
+        "she": 12,
+        "nkanyezi": 10,
+        "the": 7,
+        "how": 2,
+        "i": 2
+      },
+      "end_rhyme_pairs": 3,
+      "end_rhyme_note": "heuristic: consecutive lines sharing a final two letters"
+    }
+  },
+  "_template_help": {
+    "beats": "[{beat, start_page, end_page, intensity 0-5, function}] — research beats from vocab",
+    "characters": "[{id, name, role, age, personality, desire, fear, goal, problem, strengths, weakness, change, relation_to_protagonist, humor_source, tension_source}]",
+    "repetition": "[{type, description, pages, functions[], effective: true|false|null, why}]",
+    "anti_patterns": "[{id, pages, note}]",
+    "child_appeal_heuristic": "scores 1-5 per appeal dimension; label is set by the CLI"
+  },
+  "structure_notes": {
+    "search_tally": "Goal named page 3. Stations before the find: 3 (pages 5-6 colour village, 7-9 the Bhubezi, 10-11 the feasting village). Failed tries: 0. Every station succeeds and adds one part of the remedy; the 'find' is distributed and is completed by sharing at home on page 12. This is a cumulative gathering quest, not a try-fail-try search. (OBSERVED)",
+    "structure": "plot: home-away-home quest with three equal, successful stations (INFERRED)"
+  },
+  "craft": {
+    "causal_chain": [
+      {
+        "cause": "the elders say the village has forgotten how to celebrate",
+        "effect": "the girl, overhearing, decides to search for what was lost",
+        "pages": [
+          2,
+          3
+        ],
+        "driver": "protagonist"
+      },
+      {
+        "cause": "she tells her purpose at the village of colours",
+        "effect": "she is given paint",
+        "pages": [
+          6
+        ],
+        "driver": "adult"
+      },
+      {
+        "cause": "she follows the sound of drums and tells her purpose",
+        "effect": "she is given a drum",
+        "pages": [
+          7,
+          8,
+          9
+        ],
+        "driver": "adult"
+      },
+      {
+        "cause": "she follows the smell of stew and tells her purpose",
+        "effect": "she is given spices and knows she has enough",
+        "pages": [
+          10,
+          11
+        ],
+        "driver": "adult"
+      },
+      {
+        "cause": "she brings the bag home and shares the gifts",
+        "effect": "the village celebrates again",
+        "pages": [
+          12
+        ],
+        "driver": "protagonist"
+      }
+    ],
+    "ending": {
+      "type": "celebration",
+      "answers": "can the village get back its spirit of celebration",
+      "last_page_move": "one wide crowded spread: the gifts shared, the whole village in colour, music and dancing",
+      "returns_to_opening": true,
+      "pages_after_resolution": 0
+    },
+    "writer_note": "Give a gathering quest one sense per stop (something seen, heard, tasted) and a container that fills, so a listener can count progress without a word of explanation. For MagicPaper, let the child decide what to collect and do the sharing herself; to add tension, one stop could ask something of her before it gives, instead of giving at once. For bedtime, end on the shared gifts rather than the loud party."
+  }
+}

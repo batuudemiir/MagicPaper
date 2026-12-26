@@ -1,0 +1,59 @@
+{
+  "claim_id": "c_search_two_failed_tries",
+  "statement": "In 11 of 13 analysed search stories (the hero looks for a lost or sought thing: quest, lost-and-found, 'whose is it' mysteries) the hero goes through at least two failed tries or stations (places searched, helpers asked, wrong finds) before the find; the median is 3. The two exceptions: Clever Pig (one failed page, a 3-4 hide-and-seek opener) and Searching for the Spirit of Spring, whose three stations each succeed and build up a collection instead.",
+  "kind": "INFERRED",
+  "layers": [
+    "textual_mechanism"
+  ],
+  "scope": {
+    "age_band": null,
+    "language": "en",
+    "population": "contemporary open-licence picture books: Book Dash (11), African Storybook (1), StoryWeaver: Room to Read (1); 2014-2026. 9 of 13 are 3-4 books, 3 are 5-6, 1 is 7-8."
+  },
+  "supporting_works": [
+    "w_tortoise_finds_his_home_fowler",
+    "w_lost_laugh_preen",
+    "w_pako_the_pigeon_disappears_kasongo",
+    "w_the_lost_ball_mustafa",
+    "w_house_for_mouse_fry",
+    "w_fifi_and_teddy_letsapa",
+    "w_catch_that_cat_pirie",
+    "w_who_ate_my_hat_shea",
+    "w_egg_lawrence",
+    "w_can_we_eat_a_rainbow_drew",
+    "w_bohlales_adventure_ambrosano"
+  ],
+  "counterexample_works": [
+    "w_clever_pig_koenig",
+    "w_searching_for_the_spirit_of_spring_mahlaba"
+  ],
+  "sources": [],
+  "counterexamples_reviewed": true,
+  "status": "active",
+  "rejected_reason": null,
+  "analyst_note": "2026-12-21: Created from the weekly run (question from ba gaps: quest/lost-and-found in 5-6). Count per book is an analyst judgment from the beat functions, written with pages in sandbox/measures/2026-12-21.py, because beat labels alone mislead (Spirit of Spring labels successful stations FIRST_ATTEMPT/ESCALATION). Both counterexamples looked at: Clever Pig finds the carrot on p3 after one 'not here, not there' page, then the real story is Pig going missing; Spirit of Spring is a collecting quest with no setbacks. Failed tries are often a rule of three tied to each helper's home (Lost Laugh: up high, in water, in a burrow) or move time/weather on toward the climax (Tortoise). New works this run: Book Dash — Tortoise Finds His Home (2014), The Lost Laugh (2018), Pako the Pigeon Disappears (2021), Searching for the Spirit of Spring (2015). 5-6 evidence is thin (2 of 3); 3-4 books carry most of the weight.",
+  "magicpaper": {
+    "target": "beat_sequences",
+    "current": "8-page search blueprints (pilot_library_v1.json absence/threshold, 5-6 and 7-8) give one failed try: commit p4, first_attempt p5, a turn beat (retrace / ask_for_help / insight / find_own_courage) p6, find p7; BeatSequenceValidator.swift fixes the resolution on the penultimate page. Only blueprint_absence_looking_001 and its 7-8 twin (first_attempt + persist) have two. 6-page 3-4 search blueprints have one. P56 v5 A3 (retrace) has none.",
+    "suggested": "Experiment, not a rule (m006: almost every current blueprint would fail): in 8-page search blueprints let p5 and p6 both be failed tries at different places or helpers (as blueprint_absence_looking_001 already does) and fold the turn into the find page; measure with sandbox/measures/2026-12-21.py. For 3-4 (6 pages), consider one more failed try only if the page count allows; for bedtime, keep failed tries out of the last third (m004).",
+    "note": "Counted per age band (m002). Most supporting books are 3-4; 5-6 support is 2 of 3 books.",
+    "review_status": "proposed"
+  },
+  "computed": {
+    "n_examined": 13,
+    "support": 11,
+    "counter": 2,
+    "support_ratio": 0.846,
+    "sample_scope": "CORPUS",
+    "best_source_tier": "A",
+    "confidence": "MEDIUM",
+    "wording": "common, not universal",
+    "experiments": 0
+  },
+  "confidence_history": [
+    {
+      "from": null,
+      "to": "MEDIUM"
+    }
+  ]
+}

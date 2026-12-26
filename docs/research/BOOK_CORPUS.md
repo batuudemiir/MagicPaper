@@ -58,20 +58,25 @@ Every work the research knows about, with the rights of the material it was read
 | Let's Go Looking (w_lets_go_looking_ngaba) | Hlumela Ngaba, Aaminah Darsot, Rebecca Potterton, Ester Levinrad | 2026 | en | 5-6 | open_license | publisher_layout | complete / full |
 | Millions of Cats (w_millions_of_cats_gag) | Gág, Wanda | 1928 | en | 5-6 | public_domain | reconstructed | complete / full |
 | MUD! (w_mud_waterkeyn) | Katie Huston, Hannah McDonald, Penny Waterkeyn, Thea de Klerk | 2023 | en | 5-6 | open_license | publisher_layout | complete / full |
+| My inside weather (w_my_inside_weather_thorpe) | Lara Berge, Emma Beckett, Jen Thorpe, Janita Low | 2018 | en | 5-6 | open_license | publisher_layout | complete / full |
 | My Special Blankie (w_my_special_blankie_fagan) | Kobie Nieuwoudt, Melissa Fagan, Claire Shortt, Claire Shaban | 2019 | en | 3-4 | open_license | publisher_layout | complete / full |
 | Nana and I (w_nana_and_i_nilekani) | Rohini Nilekani, Niloufer Wadia | — | en | 3-4 | open_license | publisher_layout | complete / full |
 | Nikka's Truck Comes Home (w_nikkas_truck_comes_home_kisana) | Ravikant Kisana, Studio Babakiki | — | en | 5-6 | open_license | publisher_layout | complete / full |
 | Oyisa and the Giant Tree (w_oyisa_and_the_giant_tree_madanda) | Lisa Borman, Kaylyn Taljaard, Vuyolwethu Madanda, Kelly Norwood-Young | 2024 | en | 5-6 | open_license | publisher_layout | complete / full |
+| Pako the Pigeon Disappears (w_pako_the_pigeon_disappears_kasongo) | Mandy Collins, Tukupashya Ally Kasongo, Job Mubinya, Cristy Zinn | 2021 | en | 3-4 | open_license | publisher_layout | complete / full |
 | Play with me (w_play_with_me_seldon) | Sabina Mutangadura Seldon, Jamie Calf, Heleen Steyn van der Merwe, David Mann | 2026 | en | 3-4 | open_license | publisher_layout | complete / full |
+| Searching for the Spirit of Spring (w_searching_for_the_spirit_of_spring_mahlaba) | Sibusiso Mkhwanazi, Selina Morulane, Mosa Mahlaba | 2015 | en | 5-6 | open_license | publisher_layout | complete / full |
 | Sing to me (w_sing_to_me_levin) | Sasha-Lee Bing, Nicole Levin, Nicola Rijsdijk, Lauren Nel | 2019 | en | 3-4 | open_license | publisher_layout | complete / full |
 | Sweet Dreams (w_sweet_dreams_amaya) | Alankrita Amaya, Alankrita Amaya | — | hi | 5-6 | open_license | publisher_layout | complete / full |
 | The cock, the mouse and the little red hen; (w_cock_the_mouse_and_the_little_red_hen_sarg) | Sarg, Tony, 1882-1942, ill | 1907 | en | 5-6 | public_domain | original_scan | ingested |
 | The Little Red Hen (w_little_red_hen_hader) | Berta & Elmer Hader | 1928 | en | 5-6 | public_domain | original_scan | ingested |
 | The Lost Ball (w_the_lost_ball_mustafa) | Nasrin Mustafa, ASM Tanvir Hassan Raju | — | other | 5-6 | open_license | publisher_layout | complete / full |
+| The lost laugh (w_lost_laugh_preen) | Wilna Combrinck, Michelle Preen, Karen Lilje, Helen Moffett | 2018 | en | 3-4 | open_license | publisher_layout | complete / full |
 | The Memory Tree (w_memory_tree_goldridge) | Mariam Mahomed, Savnola Goldridge, Agrippa Hlophe, Jason Gien | 2022 | en | 5-6 | open_license | publisher_layout | complete / full |
 | The Red Umbrella (w_red_umbrella_kritzinger) | Reshoketswe Motau, Lenka Knoetze, Chrissie Kritzinger, Ester Levinrad | 2026 | en | 3-4 | open_license | publisher_layout | complete / full |
 | The Tale of Peter Rabbit (w_tale_of_peter_rabbit_potter) | Potter, Beatrix | 1901 | en | 5-6 | public_domain | reconstructed | ingested |
 | The Window Seat (w_window_seat_mandoyi) | Chloe Veldsman, Sindeka Mandoyi, Angela Briggs, Roulé le Roux | 2025 | en | 3-4 | open_license | publisher_layout | complete / full |
+| Tortoise finds his home (w_tortoise_finds_his_home_fowler) | Katrin Coetzer, Damian Gibbs, Maya Fowler | 2014 | en | 5-6 | open_license | publisher_layout | complete / full |
 | Who ate my hat? (w_who_ate_my_hat_shea) | Griffin Shea, Thembelihle Radebe, El Marto, Tiffany Mac Sherry | 2026 | en | 3-4 | open_license | publisher_layout | complete / full |
 | Why the owl never sleeps (w_why_the_owl_never_sleeps_mathe) | Wandile Mathe, Gerald Bedeker, Nabeela Kalla, Luke Mateman | 2024 | en | 5-6 | open_license | publisher_layout | complete / full |
 | Zuko and the crying tap (w_zuko_and_the_crying_tap_langeni) | Heath White, Sewela Langeni, Linta Anish, David Mann | 2026 | en | 3-4 | open_license | publisher_layout | complete / full |

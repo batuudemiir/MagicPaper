@@ -1,0 +1,329 @@
+{
+  "work_id": "w_my_inside_weather_thorpe",
+  "analysis_version": "1",
+  "edition_id": "e_bookdash_my_inside_weather",
+  "status": "complete",
+  "analyst": "book-research",
+  "analyzed_at": "2026-12-21T03:03:51Z",
+  "completeness": "full",
+  "summary_paraphrase": "A girl tells the reader that talking about the weather outside is easy, but talking about the weather inside her is hard, and people do not always understand. She describes her inside weather: sunny days when she feels she can do anything, foggy days when she cannot listen or remember, windy mornings that make her tired and grumpy, drizzle that makes her sad and storms that make her angry. Sometimes her inside weather does not match the sky outside, or how she thinks she should feel. That is fine, the book says, and the best thing to do is tell someone you love, who has inside weather too and will understand.",
+  "beats": [
+    {
+      "beat": "SETUP",
+      "start_page": 1,
+      "end_page": 1,
+      "intensity": 1,
+      "function": "outside weather is easy to talk about"
+    },
+    {
+      "beat": "PROBLEM",
+      "start_page": 2,
+      "end_page": 3,
+      "intensity": 2,
+      "function": "inside weather is hard to talk about; question to the reader"
+    },
+    {
+      "beat": "DISCOVERY",
+      "start_page": 4,
+      "end_page": 6,
+      "intensity": 3,
+      "function": "vignettes: sunshine, fog, wind"
+    },
+    {
+      "beat": "ESCALATION",
+      "start_page": 7,
+      "end_page": 7,
+      "intensity": 4,
+      "function": "strongest vignette: drizzle (sad) and storm (angry)"
+    },
+    {
+      "beat": "COMPLICATION",
+      "start_page": 8,
+      "end_page": 9,
+      "intensity": 3,
+      "function": "inside weather does not match outside, or how she should feel"
+    },
+    {
+      "beat": "TURN",
+      "start_page": 10,
+      "end_page": 10,
+      "intensity": 3,
+      "function": "is that okay? yes"
+    },
+    {
+      "beat": "SOLUTION",
+      "start_page": 11,
+      "end_page": 11,
+      "intensity": 3,
+      "function": "advice: tell someone you love"
+    },
+    {
+      "beat": "ENDING",
+      "start_page": 12,
+      "end_page": 12,
+      "intensity": 2,
+      "function": "they have inside weather too; the girl rests in the adult's lap"
+    }
+  ],
+  "beat_positions": {
+    "SETUP": 0.0,
+    "PROBLEM": 0.091,
+    "DISCOVERY": 0.273,
+    "ESCALATION": 0.545,
+    "COMPLICATION": 0.636,
+    "TURN": 0.818,
+    "SOLUTION": 0.909,
+    "ENDING": 1.0
+  },
+  "characters": [
+    {
+      "id": "girl",
+      "name": "(unnamed girl, the narrator)",
+      "role": "protagonist",
+      "age": "about 6-8 (picture)",
+      "personality": "thoughtful, open",
+      "desire": "to be understood",
+      "fear": "that people will not understand her feelings",
+      "problem": "inside feelings are hard to name and share",
+      "change": "from feeling misunderstood to resting with someone who understands",
+      "relation_to_protagonist": "self",
+      "tension_source": "the storm and mismatch pages"
+    },
+    {
+      "id": "grandmother",
+      "name": "(older woman)",
+      "role": "family_member",
+      "personality": "calm, attentive",
+      "desire": null,
+      "change": null,
+      "relation_to_protagonist": "a loving older relative, perhaps grandmother (INFERRED from picture; the text never names her)"
+    },
+    {
+      "id": "dog",
+      "name": "(dog)",
+      "role": "animal_companion",
+      "relation_to_protagonist": "sleeps beside her on the window pages and joins the closing lap"
+    }
+  ],
+  "protagonist_agency": 2,
+  "emotional_curve": [
+    1,
+    2,
+    2,
+    3,
+    2,
+    3,
+    4,
+    2,
+    3,
+    3,
+    3,
+    2
+  ],
+  "humor_notes": "None to speak of; the book is reflective and gentle.",
+  "repetition": [
+    {
+      "type": "structure",
+      "description": "Vignette pattern: one kind of weather, then the feeling or effect it brings",
+      "pages": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "functions": [
+        "rhythm",
+        "memory",
+        "participation"
+      ],
+      "effective": true,
+      "why": "a child can predict the form and add their own weather; the order rises from sunny to storm"
+    },
+    {
+      "type": "structure",
+      "description": "Mirrored window pages: same chair, dog and window, opposite weather outside and inside",
+      "pages": [
+        8,
+        9
+      ],
+      "functions": [
+        "memory",
+        "anticipation"
+      ],
+      "effective": true,
+      "why": "the pair shows the mismatch idea twice with one change, which makes an abstract idea readable from the picture"
+    },
+    {
+      "type": "callback",
+      "description": "The armchair with the older woman returns three times (question, answer, rest)",
+      "pages": [
+        3,
+        10,
+        11,
+        12
+      ],
+      "functions": [
+        "comfort",
+        "memory"
+      ],
+      "effective": true,
+      "why": "the first time the girl shrugs, the last time she sleeps: the same place marks the change"
+    }
+  ],
+  "visual_storytelling": {
+    "available": true,
+    "notes": [
+      "OBSERVED: each spread is split: a flat colour panel with the text (yellow for sun, grey for fog and storm, blue for wind, lilac for the reflective pages) and a white page with the girl.",
+      "OBSERVED: feelings are drawn as weather above her head in thought clouds (sun and rainbow, fog, storm cloud) and as weather around her (swirling wind, rain).",
+      "OBSERVED: the mismatch pages (8-9) carry the idea mainly in the picture: calm face in rain, sad face in sunshine.",
+      "OBSERVED: the older woman appears on page 3, before the advice, as a listener already present.",
+      "OBSERVED: on the last page both share the sunny and rainbow clouds above the chair, and the girl is curled up with closed eyes.",
+      "OBSERVED: endpapers (skipped) are a pattern of suns, rainbows, lightning and clouds."
+    ]
+  },
+  "strengths": [
+    "one strong metaphor (inside weather) held through the whole book",
+    "each feeling gets one weather and one concrete effect a child knows (can't listen, grumpy on waking)",
+    "the mismatch idea (feelings that do not fit the day or what you should feel) is unusual and handled simply",
+    "ends calm and warm, with a concrete action (tell someone you love)",
+    "a direct question to the reader invites talk"
+  ],
+  "weaknesses": [
+    "no story: nothing happens to the girl; the arc is in ideas",
+    "the advice is stated outright",
+    "the adult listener is never named and does not speak in the text"
+  ],
+  "anti_patterns": [
+    {
+      "id": "moral_stated_not_shown",
+      "pages": [
+        11
+      ],
+      "note": "the best-thing-to-do advice is stated as a rule; the picture of the girl leaning on the adult carries it as well"
+    }
+  ],
+  "child_appeal_heuristic": {
+    "label": "Research heuristic — not validated",
+    "scores": {
+      "curiosity": 3,
+      "humor": 1,
+      "participation": 4,
+      "emotional_identification": 5,
+      "surprise": 2,
+      "character_warmth": 4,
+      "agency": 2,
+      "visual_novelty": 3,
+      "predictability_balance": 4,
+      "resolution_satisfaction": 4
+    },
+    "rationale": "Scores are the analyst's reading of the pages, not observations of children."
+  },
+  "content_flags": [],
+  "age_suitability": {
+    "magicpaper": "suitable",
+    "notes": "OBSERVED: no peril; the strongest page is the storm (angry) at 4 of 5, about 2 on the engine's 0-3 scale, placed in the middle; the last three pages fall to 2-3 of 5 (about 1). Age band placed by the analyst at 5-6: 190 words and short pages suit 3-4, but the metaphor and especially the idea of feelings not matching how one should feel need a 5-6 listener; it is a good shared-talk book for 7-8 as well. Calm close with the girl at rest: fits a bedtime mode."
+  },
+  "metrics": {
+    "computed_by": "cli",
+    "pages": 12,
+    "total_words": 190,
+    "words_per_page": {
+      "min": 6,
+      "median": 17.0,
+      "max": 25
+    },
+    "mean_sentence_words": 10.56,
+    "longest_sentence": 24,
+    "type_token_ratio": 0.479,
+    "dialogue_ratio": 0.0,
+    "questions": 2,
+    "questions_per_page": 0.17,
+    "direct_address": 1,
+    "sound_words": 0,
+    "lexicon_note": "direct_address and sound_words are lexicon counts: a floor, not a measure. direct_address counts second-person words anywhere, dialogue included — it is not narrator-to-reader address",
+    "repetition": {
+      "repeated_phrases": {
+        "is full of": 2,
+        "it’s hard to": 2,
+        "sometimes it feels like": 2,
+        "the weather inside me": 2,
+        "the weather outside": 2,
+        "to talk about the weather": 2
+      },
+      "refrains": {},
+      "top_sentence_openers": {
+        "sometimes": 3,
+        "i": 3,
+        "it’s": 2,
+        "but": 1,
+        "do": 1
+      },
+      "end_rhyme_pairs": 0,
+      "end_rhyme_note": "heuristic: consecutive lines sharing a final two letters"
+    }
+  },
+  "_template_help": {
+    "beats": "[{beat, start_page, end_page, intensity 0-5, function}] — research beats from vocab",
+    "characters": "[{id, name, role, age, personality, desire, fear, goal, problem, strengths, weakness, change, relation_to_protagonist, humor_source, tension_source}]",
+    "repetition": "[{type, description, pages, functions[], effective: true|false|null, why}]",
+    "anti_patterns": "[{id, pages, note}]",
+    "child_appeal_heuristic": "scores 1-5 per appeal dimension; label is set by the CLI"
+  },
+  "structure_notes": {
+    "structure": "list of vignettes inside a frame, not a plot: an opening problem (pages 1-3), four weather vignettes rising from sunny to storm (pages 4-7), two mismatch pages (8-9), then reassurance, advice and rest (10-12). No event happens; the arc is a sequence of ideas. (INFERRED)",
+    "how_feelings_are_made_concrete": "Each feeling is one weather plus one everyday effect: sunshine and rainbows = feeling able to do anything; fog and clouds = hard to listen or remember; wind on waking = tired and grumpy; drizzle = sad; storm = angry. Pictures add thought clouds, a tear, crossed arms, swirling leaves and a coloured text panel per feeling. The mismatch idea is made concrete by two mirrored window pictures with opposite outside weather. (OBSERVED)",
+    "ending_answers_or_opens": "Answers its own question: is it okay that inside weather does not match? Yes; what to do? tell someone you love, who will understand. It also opens outward: the page 3 question to the reader (do you feel like that too?) is left for the child and adult to answer together, so the ending works as an invitation to talk. (INFERRED)",
+    "suited_age_band": "5-6 (analyst). Short and gentle enough to read to 3-4, but the 'should feel' idea needs 5-6; useful for 7-8 as a talk-starter."
+  },
+  "craft": {
+    "causal_chain": [
+      {
+        "cause": "outside weather is easy to talk about but inside weather is not",
+        "effect": "she feels people do not understand",
+        "pages": [
+          1,
+          2
+        ],
+        "driver": "protagonist"
+      },
+      {
+        "cause": "she names her inside weathers one by one",
+        "effect": "each feeling gets a picture and a word",
+        "pages": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "driver": "protagonist"
+      },
+      {
+        "cause": "her inside weather sometimes does not match the day or what she should feel",
+        "effect": "she asks if that is okay and is told yes",
+        "pages": [
+          8,
+          9,
+          10
+        ],
+        "driver": "adult"
+      },
+      {
+        "cause": "she tells someone she loves",
+        "effect": "she is understood and at rest",
+        "pages": [
+          11,
+          12
+        ],
+        "driver": "protagonist"
+      }
+    ],
+    "ending": {
+      "type": "open_invitation",
+      "answers": "is it okay to feel inside weather that does not match, and who will understand",
+      "last_page_move": "the girl curled asleep in a loving adult's lap, with shared sunny thought clouds above both",
+      "returns_to_opening": true,
+      "pages_after_resolution": 1
+    },
+    "writer_note": "Turn each feeling into one weather plus one effect a child already knows from a real morning (cannot listen, grumpy on waking), order them from bright to stormy, then add one harder idea (a feeling that does not fit the day) before the comfort. In text-only MagicPaper this transfers well because the metaphor lives in the words; end on a quiet, shared moment with the trusted person, not on the advice line."
+  }
+}
