@@ -174,10 +174,8 @@ struct CreationModePanel: View {
         let on = chosen == mode
         return Button { onChoose(mode) } label: {
             HStack(spacing: MP.S.x4) {
-                Image(decorative: mode.sceneAsset)
-                    .resizable()
-                    .scaledToFill()
-                    .frame(width: MPSize.minTouchKid, height: MPSize.minTouchKid)
+                ModeScene(mode: mode, lively: isShown && chosen == nil)
+                    .frame(width: MPSize.choiceRowKid, height: MPSize.choiceRowKid)
                     .clipShape(RoundedRectangle(cornerRadius: MP.R.sm, style: .continuous))
                     // Resim karttan kalktı, kitaba uçuyor: yeri boş kalır.
                     .opacity(on ? 0 : 1)
