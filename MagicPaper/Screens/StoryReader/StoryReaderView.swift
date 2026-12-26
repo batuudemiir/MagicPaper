@@ -311,7 +311,9 @@ struct StoryReaderView: View {
         let isSpread = horizontalClass == .regular && size.width > size.height * 1.15
             && !typeSize.isAccessibilitySize
         let index = model.leafIndex
-        for neighbor in [index + 1, index - 1] {
+        // Tam sayfa resim hızlı çevirmede de hazır olsun: bir sonrakinin sonrası da yüklenir.
+        let further = model.currentPage?.composition == .picture ? [index + 2] : []
+        for neighbor in [index + 1, index - 1] + further {
             guard !Task.isCancelled else { return }
             guard model.story.leaves.indices.contains(neighbor),
                   case let .page(page) = model.story.leaves[neighbor],

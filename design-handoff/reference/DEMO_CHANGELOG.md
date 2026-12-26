@@ -8,7 +8,7 @@
 - Değişmedi: öbür masalların okuma sayfası, tepe, arkadaş, masal sonu, kapaklar. Uygulama hâlâ yalnızca iPhone.
 - Yayından önce: resimler ElevenLabs'te yapıldı; çocuk uygulaması için yazılı onayları henüz yok.
 - Bakmak için (DEBUG): `-mpDemo YES -mpReaderPreview picture -mpReaderTale dudugunu-unutan-tren -mpReaderPage 0`.
-- Test: TESTSONUC
+- Test: iPhone 17 Pro simülatöründe 5 test sınıfı, 101 test geçti; `OriginalsTests` 18 test geçti. 17 Pro, SE, en büyük yazı ve yatay görüntülerle bakıldı.
 - Dosyalar: `Screens/StoryReader` (`StoryPageView`, `ReaderPageDots`, `ReaderChrome`, `ReaderPageComposition`), `Models/Story.swift`, `Screens/Gunluk/Model`, `Scripts/ClassicsCatalog`, `Scripts/ContentPublisher`, `Content`.
 
 ### 2026-12-26 · claude/project-thread-lzfe1p · Profili düzenle tepe dünyasında

@@ -705,7 +705,8 @@ struct StoryPageView: View {
                 Text("— \(page.index + 1) —")
                     .font(MP.F.caption())
                     .foregroundStyle(theme.muted)
-                    .opacity(showsFolio ? 0.75 : 0)
+                    // Tam sayfa resmin üstüne numara basılmaz.
+                    .opacity(showsFolio && composition != .picture ? 0.75 : 0)
                     .animation(MP.M.gated(MP.M.easeOut), value: showsFolio)
                     .padding(.bottom, MP.S.x2 + readerSafeBottom)
             }

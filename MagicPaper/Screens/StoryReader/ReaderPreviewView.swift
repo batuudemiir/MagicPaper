@@ -17,6 +17,7 @@ struct ReaderPreviewView: View {
         StoryReaderView(story: story, startingPage: UserDefaults.standard.integer(forKey: "mpReaderPage"))
             .environmentObject(app)
             .environmentObject(settings)
+            .mpAllowsLandscape()
     }
 
     private static func pictureBook() -> Story? {
