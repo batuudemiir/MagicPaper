@@ -64,7 +64,7 @@ Not: Bir arkadaş her modda yazamayabilir (o mod kartı ekranda çıkmaz); dosya
 
 ## Masal oyunları (masal sonundaki "Sıra sende")
 
-Kaydı olmayan satır cihazın sesiyle okunur. Uyku vaktinde ses yok. Kahraman masala göre değişir; bu yüzden satırları tek anlatıcı (Ragi'nin sesi) okur.
+Kaydı olmayan satır cihazın sesiyle okunur. Uyku vaktinde ses yok. Kahraman masala göre değişir; bu yüzden satırları tek anlatıcı (Ragi'nin sesi) okur. Yalnız Böğürtlen sofrasını Böğürtlen anlatır.
 
 | # | Dosya adı | Kim söyler | Cümle |
 |---|---|---|---|
@@ -84,3 +84,66 @@ Kaydı olmayan satır cihazın sesiyle okunur. Uyku vaktinde ses yok. Kahraman m
 | 43 | `oyun_sahne_sonra` | Ragi | Sonra ne yaptılar? |
 | 44 | `oyun_sahne_son` | Ragi | Masal nasıl bitti? |
 | 45 | `oyun_sahne_bitti` | Ragi | Bu masalı sen kurdun. |
+| 46 | `oyun_yan_basla` | Ragi | Dalın altında bir şey var. Çevir de bakalım. |
+| 47 | `oyun_yan_ince` | Ragi | Buradan ince bir uç görünüyor. |
+| 48 | `oyun_yan_kivrik` | Ragi | Buradan yuvarlak bir kıvrım görünüyor. |
+| 49 | `oyun_yan_birlestir` | Ragi | İki resmi yan yana getirsek? |
+| 50 | `oyun_yan_bitti` | Ragi | İkisi de aynı yaprakmış! |
+| 51 | `oyun_adim_basla` | Ragi | İleride bir ağaç var. Hangi taşa basayım? |
+| 52 | `oyun_adim_kucuk` | Ragi | Küçük adım. Bu da oldu. |
+| 53 | `oyun_adim_orta` | Ragi | Orta adım. Sırada ne var? |
+| 54 | `oyun_adim_uzun` | Ragi | Hoop! Uzun adım. |
+| 55 | `oyun_adim_bitti_3` | Ragi | Üç adımda geldim. |
+| 56 | `oyun_adim_bitti_4` | Ragi | Dört adımda geldim. |
+| 57 | `oyun_adim_bitti_5` | Ragi | Beş adımda geldim. |
+| 58 | `oyun_adim_bitti_6` | Ragi | Altı adımda geldim. |
+| 59 | `oyun_adim_bitti_7` | Ragi | Yedi adımda geldim. |
+| 60 | `oyun_yol_basla` | Ragi | Benimle yürür müsün? İlk işarete dokun. |
+| 61 | `oyun_yol_kok` | Ragi | Çatallı bir kök. İki koluna bak. |
+| 62 | `oyun_yol_tas` | Ragi | Yuvarlak bir taş. |
+| 63 | `oyun_yol_yuva` | Ragi | Boş bir kuş yuvası. |
+| 64 | `oyun_yol_mendil` | Ragi | Aa, mendilim yok! Yolda düşmüş olmalı. |
+| 65 | `oyun_yol_ayrim` | Ragi | İki yol var. Gelirken hangisini gördük? |
+| 66 | `oyun_yol_ayrim_2` | Ragi | Yine iki yol var. Hangisi tanıdık? |
+| 67 | `oyun_yol_evet` | Ragi | Evet, buradan geçtik. |
+| 68 | `oyun_yol_oteki` | Ragi | Burayı görmedik. Geri dönelim. |
+| 69 | `oyun_yol_bitti` | Ragi | Mendilim burada! Yolu sen buldun. |
+| 70 | `oyun_zil_dinle` | Ragi | Bu benim ezgim. Önce dinle. |
+| 71 | `oyun_zil_sira` | Ragi | Sıra sende. |
+| 72 | `oyun_zil_uc` | Ragi | Aynısı oldu! Şimdi üç ses var. |
+| 73 | `oyun_zil_dort` | Ragi | Bu da oldu! Sıradaki biraz daha uzun. |
+| 74 | `oyun_zil_tekrar` | Ragi | Bir daha çalayım, dinle. |
+| 75 | `oyun_zil_kendi` | Ragi | Dört sesi de aklında tuttun. Şimdi sen uydur, ben dinleyeyim. |
+| 76 | `oyun_zil_ben` | Ragi | Dur, bunu ben de çalayım! |
+| 77 | `oyun_zil_bitti` | Ragi | Senin ezgin bu! Dilime takıldı. |
+| 78 | `oyun_golge_buyut` | Ragi | Feneri yaklaştır, gölge çizgiyi doldursun. |
+| 79 | `oyun_golge_kucult` | Ragi | Feneri uzaklaştır, gölge çizgiye sığsın. |
+| 80 | `oyun_golge_buyudu` | Ragi | Kocaman oldu! Fener çok yakın. |
+| 81 | `oyun_golge_kuculdu` | Ragi | Minicik oldu! Fener uzakta kaldı. |
+| 82 | `oyun_golge_bitti` | Ragi | Fener yakınsa gölge kocaman, uzaksa minicik. |
+| 83 | `oyun_kelebek_basla` | Ragi | Bir kanadı boya, öbürünü kâğıt yapsın. |
+| 84 | `oyun_kelebek_ayni` | Ragi | İki kanat aynı oldu! |
+| 85 | `oyun_kelebek_ucuyor` | Ragi | Uçuyor! |
+| 86 | `oyun_kelebek_bitti` | Ragi | Başıma kondu! Hiç kıpırdamıyorum. |
+| 87 | `oyun_sofra_basla` | Böğürtlen | Altı böğürtlen topladım. Hepimize eşit olsun. |
+| 88 | `oyun_sayi_1` | Böğürtlen | Bir tane. |
+| 89 | `oyun_sayi_2` | Böğürtlen | İki tane. |
+| 90 | `oyun_sayi_3` | Böğürtlen | Üç tane. |
+| 91 | `oyun_sayi_4` | Böğürtlen | Dört tane. |
+| 92 | `oyun_sayi_5` | Böğürtlen | Beş tane. |
+| 93 | `oyun_sayi_6` | Böğürtlen | Altı tane. |
+| 94 | `oyun_sofra_esit_degil` | Böğürtlen | Eşit olmadı. En az kimde var? |
+| 95 | `oyun_sofra_ikiser` | Böğürtlen | Herkese iki tane düştü. Afiyet olsun! |
+| 96 | `oyun_sofra_misafir` | Böğürtlen | Bir arkadaş daha geldi! Dört böğürtlen kaldı. |
+| 97 | `oyun_sofra_birer` | Böğürtlen | Herkese bir tane düştü. Afiyet olsun! |
+| 98 | `oyun_sofra_bitti` | Böğürtlen | Kâsede hiç kalmadı! |
+| 99 | `oyun_sira_basla` | Ragi | Resimler karışmış. Önce hangisi oldu? |
+| 100 | `oyun_sira_sonra` | Ragi | Peki sonra? |
+| 101 | `oyun_sira_son` | Ragi | Ya en sonunda? |
+| 102 | `oyun_sira_karisti` | Ragi | Sıra karıştı. İnen resimleri yeniden as. |
+| 103 | `oyun_sira_bitti` | Ragi | Masalı baştan sona dizdin. |
+| 104 | `oyun_hece_basla` | Ragi | Heceleri sırayla suya koy, üstünden geçeyim. |
+| 105 | `oyun_hece_oteki` | Ragi | Kelimeye bak. Sırada hangi hece var? |
+| 106 | `oyun_hece_gec` | Ragi | Geçiyorum! |
+| 107 | `oyun_hece_yeni` | Ragi | Bir su daha var. Bu kelimeyle geçelim. |
+| 108 | `oyun_hece_bitti` | Ragi | Kelimenin üstünden yürüdüm! |
