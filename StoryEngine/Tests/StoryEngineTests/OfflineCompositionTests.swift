@@ -102,14 +102,17 @@ final class OfflineCompositionTests: XCTestCase {
                         // cevaptır, hata değil (`BoundPoolTests` ile aynı ilke).
                         let story: ComposedStory
                         do {
-                            story = try compose(
-                                child: "Yeliz", seed: seed,
-                                setting: setting.id.rawValue,
-                                companion: companion.id.rawValue,
-                                discovery: discovery.id.rawValue
-                            )
+                            // Katalog bir kez okunur; her masalda baştan
+                            // çözmek testi bir saatin üstüne çıkarıyordu.
+                            story = try OfflineStoryComposer().compose(
+                                blueprint: blueprint, catalog: catalog,
+                                intent: OfflineStoryIntent(
+                                    childName: "Yeliz", settingID: setting.id, companionID: companion.id,
+                                    discoveryID: discovery.id, seed: seed))
                         } catch OfflineSelectionError.requestedContentRejected {
-                            continue
+                            // Üç kayıt da istekle sabit, ret tohuma bağlı değil:
+                            // öbür tohumlar da aynı cevabı alır.
+                            break
                         }
                         rendered += 1
                         let defects = story.pages
