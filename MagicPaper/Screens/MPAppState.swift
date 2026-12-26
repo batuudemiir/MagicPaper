@@ -414,6 +414,26 @@ final class MPAppState: ObservableObject {
         pending.action()
     }
 
+    /// Kilit penceresini açtıran iş. Aile pencereden planlara geçip Premium
+    /// alırsa aynı iş çalışır; her yeni kilit bir öncekinin yerine geçer.
+    private var lockedRequest: (capability: Capability, usage: EntitlementUsage, action: () -> Void)?
+
+    /// Kilit penceresindeki "Büyükler için: planlara bak" (karar: Batuhan
+    /// 26 Aralık 2026): önce pencere, sonra ebeveyn kapısı kapanır; fiyat ancak
+    /// kapı geçilince görünür. Vazgeçilirse çocuk alanı olduğu gibi kalır.
+    func openPlansFromLock() {
+        let request = lockedRequest
+        router.closeSheet { [weak self] in
+            self?.router.requestGate {
+                guard let self else { return }
+                // Ebeveyn isteği burada gördü; Büyükler için'de ayrıca durmaz.
+                MPLockedInterest.clear()
+                self.openPaywall()
+                self.pendingUnlock = request
+            }
+        }
+    }
+
     // MARK: - Yetki kapısı (E7)
 
     /// Tek kapı: izin varsa iş çalışır. Yoksa çocuk alanında sakin kilit
@@ -425,7 +445,10 @@ final class MPAppState: ObservableObject {
         if router.isParentMode {
             openPaywall()
             pendingUnlock = (capability, usage, action)
-        } else if router.sheet == nil {
+            return
+        }
+        lockedRequest = (capability, usage, action)
+        if router.sheet == nil {
             router.sheet = .locked(capability)
         } else {
             // Açık bir sheet'in üstüne modal açılmaz: önce o kapanır.

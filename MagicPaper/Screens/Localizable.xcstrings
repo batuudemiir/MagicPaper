@@ -1876,6 +1876,16 @@
         }
       }
     },
+    "Büyükler için: planlara bak": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "For grown-ups: see plans"
+          }
+        }
+      }
+    },
     "Büyükler için": {
       "localizations": {
         "en": {
