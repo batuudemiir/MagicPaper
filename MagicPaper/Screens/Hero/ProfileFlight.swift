@@ -20,6 +20,9 @@ final class ProfileFlight: ObservableObject {
     /// Ana sayfadaki profil resminin yeri; ana sayfa bildirir. Yayımlanmaz:
     /// kaydırırken hiçbir ekran bunun için yeniden çizilmez.
     var home: CGRect = .zero
+    /// Profil sekmesindeki kimlik kartının resmi: "Profilini düzenle"de seçilen
+    /// resim buraya uçar. O da yayımlanmaz.
+    var card: CGRect = .zero
 
     func start(_ profile: UserProfile, from: CGRect) {
         home = .zero

@@ -139,7 +139,9 @@ struct MPTextField: View {
             TextField(LocalizedStringKey(placeholder), text: $text)
                 .font(MPTextStyle.button.font).fontWeight(.bold)
                 .padding(.horizontal, MPSpacing.lg)
-                .frame(height: MPSize.inputHeight)
+                .padding(.vertical, MPSpacing.xs)
+                // Büyük yazıda kutu da büyür.
+                .frame(minHeight: MPSize.inputHeight)
                 .background(MPColor.backgroundSurface, in: RoundedRectangle(cornerRadius: MPRadius.input))
                 .overlay(RoundedRectangle(cornerRadius: MPRadius.input).strokeBorder(isError ? MPColor.statusDanger : MPColor.borderKid, lineWidth: 1.5))
             if let helper { Text(LocalizedStringKey(helper)).mpText(.footnote).foregroundStyle(isError ? MPColor.statusDanger : MPColor.textSecondary) }

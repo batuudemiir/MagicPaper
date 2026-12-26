@@ -203,6 +203,38 @@ enum RoomArt {
         c.dot(0, -27, 20, R.white)
     }
 
+    /// Büyüyen evin duvarının boyu; `level` 0...3 (yaş bandı), arada da olur.
+    static func houseWall(_ level: Double) -> CGFloat { 50 + 11 * CGFloat(level) }
+
+    /// Çocuğun yaşla büyüyen evi; kapısının altı (0, 0). `paint` 0...1: `wall`
+    /// rengi çatıdan aşağı, eski rengin (`under`) üstüne akar.
+    static func growingHouse(_ c: GraphicsContext, level: Double, wall: Color, under: Color, paint: Double) {
+        let h = houseWall(level), half: CGFloat = 36
+        let body = Path(roundedRect: CGRect(x: -half, y: -h, width: 2 * half, height: h), cornerRadius: 6)
+        var inside = c
+        inside.clip(to: body)
+        inside.fill(body, with: .color(paint < 1 ? under : wall))
+        if paint > 0, paint < 1 {
+            let drip = 2 * half / 6
+            for i in 0..<6 {
+                let length = CGFloat(ProfileEditMotion.drip(i, paint: paint)) * (h + drip)
+                inside.box(-half + CGFloat(i) * drip - 0.5, -h - drip, drip + 1, length + drip, drip / 2, wall)
+            }
+        }
+        inside.box(half - 13, -h, 13, h, 0, R.ink.opacity(0.08))
+        for row in 0..<3 {
+            let k = CGFloat(min(max(level - Double(row), 0), 1))
+            guard k > 0.05 else { continue }
+            for x in [CGFloat(-24), 24] {
+                c.placed(x, -29 - CGFloat(row) * 11, scaleX: k).box(-5, -4, 10, 8, 2.5, R.window)
+            }
+        }
+        c.box(-8.5, -22, 17, 22, 8.5, R.trunkNight)
+        c.dot(4.5, -10, 1.6, R.knob)
+        c.shape([(-46, -h + 3), (0, -h - 36), (46, -h + 3)], R.roofs[0])
+        c.dot(0, -h - 5, 19, R.white)
+    }
+
     /// Boş arsa: kesik çizgili ev, ortasında artı.
     static func plot(_ c: GraphicsContext) {
         c.line([(-26, 0), (-26, -44), (0, -68), (26, -44), (26, 0)], R.white, 2.6, dash: [6, 5])

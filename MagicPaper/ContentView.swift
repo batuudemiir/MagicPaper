@@ -308,11 +308,14 @@ struct ContentView: View {
                     .zIndex(4)
             }
 
-            // Profil avatarı: alt çubuğun da üstünde, zıplayarak açılır (23 Kasım 2026).
+            // Profilini düzenle: tam sayfa, alt çubuğun da üstünde (26 Aralık 2026).
             if !app.router.isParentMode,
                let id = app.avatarPickerProfileID,
                let profile = profileManager.profiles.first(where: { $0.id == id }) {
-                ProfileAvatarPicker(profile: profile) { app.avatarPickerProfileID = nil }
+                ProfileAvatarPage(profile: profile) {
+                    app.avatarInFlight = false
+                    app.avatarPickerProfileID = nil
+                }
                     .zIndex(2)
             }
 
@@ -330,7 +333,10 @@ struct ContentView: View {
             }
         }
         .onChange(of: app.router.isParentMode) { _, isParent in
-            if isParent { app.avatarPickerProfileID = nil }
+            if isParent {
+                app.avatarPickerProfileID = nil
+                app.avatarInFlight = false
+            }
         }
         .animation(reduceMotion ? MP.M.easeOut : MP.M.base, value: app.router.isParentMode)
     }
