@@ -6,7 +6,7 @@
 - Ana sayfadan kalkan yıldız, gün ve okuma yolculuğu Profil'de duruyor.
 - Değişmedi: bu akşamın kuralı (`TonightState`), okunduktan sonra yeni masal önermeme, alt çubuk, masal motoru.
 - Silindi: `HomeHeaderScene`, `HomeStatLine`, `HomeSky`, `HomeTonightCard`, `HomeTonightBoard`, sabah ve akşam manzara görselleri (~500 KB).
-- Test: `HomeMeadowRulesTests` yeni, `LittleFriendFirstTests`'e bir test eklendi. Kapsayıcıda sözdizimi ve tasarım yasası temiz; Mac derlemesi bekliyor.
+- Test: `HomeMeadowRulesTests` yeni, `LittleFriendFirstTests`'e bir test eklendi. GitHub'da uygulama ve testler derlendi, tasarım yasası temiz. Test turu tamamlanmadı, simülatörde bakılmadı (Batuhan kendisi deneyecek).
 - Dosyalar: `Screens/Home/HomeMeadow*.swift`, `HomeSections.swift`, `Views/HomeView.swift`, `StoryCreationSteps.swift`.
 
 ### 2026-12-25 · claude/project-thread-s5zbrz · Her masalın sonunda bir oyun
