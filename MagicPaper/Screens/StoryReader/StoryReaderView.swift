@@ -93,7 +93,8 @@ struct StoryReaderView: View {
 
     private var theme: MP.ReadTheme { settings.readingTheme(chosen: app.readTheme) }
 
-    var body: some View {
+    /// Kâğıt, sayfalar ve düğmeler. Gövde üç parçadır: derleyici tek ifadede çözemiyor.
+    private var pages: some View {
         ZStack {
             // Kâğıt en altta ve kesintisiz: sayfa denetleyicisi geçiş sırasında
             // ne yaparsa yapsın arkasında hep kâğıt var.
@@ -178,6 +179,11 @@ struct StoryReaderView: View {
         // Çentiksiz telefonda durum çubuğu gizlenince güvenli alan daralır, okunan metin
         // yukarı sıçrardı (26 Aralık 2026); orada çubuk yerinde kalır.
         .statusBarHidden(!model.controlsVisible && model.readerSafeTop > MP.S.x6)
+    }
+
+    /// Sayfaların üstüne gelen kartlar: kelime, "Konuşalım", okuma vakti, Aa.
+    private var pagesWithCards: some View {
+        pages
         // Bütçe biterse okuma yerinde durur: sayfa arkada kalır, üstüne sakin
         // bir kapanış gelir. Masalı yarıda kesmek hoş değil ama bir limitin
         // "masalın sonuna kadar" beklemesi limit olmaktan çıkar — bu yüzden
@@ -254,6 +260,10 @@ struct StoryReaderView: View {
                 .transition(reduceMotion ? .opacity : .move(edge: .bottom).combined(with: .opacity))
             }
         }
+    }
+
+    var body: some View {
+        pagesWithCards
         // VoiceOver kaydırma jestini tüketir; sayfa çevirme yine de çalışmalı.
         .accessibilityScrollAction { edge in
             switch edge {
