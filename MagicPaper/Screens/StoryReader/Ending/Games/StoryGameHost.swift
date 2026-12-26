@@ -164,6 +164,22 @@ enum StoryGameArt {
         }
     }
 
+    /// Çizimin yalnız dış çizgisi: içi boş, `edge` kalınlığında.
+    static func outline(_ image: UIImage, edge: CGFloat, color: UIColor) -> UIImage {
+        let size = CGSize(width: image.size.width + edge * 2, height: image.size.height + edge * 2)
+        let format = UIGraphicsImageRendererFormat()
+        format.scale = 1
+        format.opaque = false
+        let ink = image.withTintColor(color, renderingMode: .alwaysOriginal)
+        return UIGraphicsImageRenderer(size: size, format: format).image { _ in
+            for i in 0..<28 {
+                let angle = Double(i) * .pi / 14
+                ink.draw(at: CGPoint(x: edge + edge * 0.7 * CGFloat(cos(angle)), y: edge + edge * 0.7 * CGFloat(sin(angle))))
+            }
+            image.draw(at: CGPoint(x: edge, y: edge), blendMode: .destinationOut, alpha: 1)
+        }
+    }
+
     /// Boş kenarı kesilmiş, küçültülmüş çizim.
     static func trimmed(_ image: UIImage, side: CGFloat) -> UIImage {
         guard let source = image.cgImage else { return image }
