@@ -1,0 +1,403 @@
+{
+  "reviewID": "manual-isolated-discoveries-wave6-2026-12-26",
+  "previousReview": "docs/research/2026-12-26-story-art-wave5-decisions.json",
+  "origin": "GPT Image 2.6, ElevenLabs üzerinden, 26 Aralık 2026. Komutlar: resim paketi \"masal havuzunun yeni nesneleri\".",
+  "releaseCondition": "ElevenLabs, 18 yaş altına yönelik ürünler için yazılı onay istiyor. Onay alınmadan App Store sürümüne girmez.",
+  "review": "34 resmin hepsine bakıldı: tek nesne, harf ve rakam yok, nesnede yüz yok. Satır listesi dalga 5 ile aynı.",
+  "cover": {
+    "source": "kapak-araba.png",
+    "name": "cover-world-araba"
+  },
+  "spots": [
+    {
+      "source": "yumurta-kabugu.png",
+      "slug": "eggshell-half",
+      "revision": 1,
+      "subjectID": "object_eggshell_half_001",
+      "state": [
+        "half",
+        "empty",
+        "speckled"
+      ],
+      "altText": "Kenarı kırık, içi boş, benekli yarım bir yumurta kabuğu."
+    },
+    {
+      "source": "dev-ayak-izi.png",
+      "slug": "giant-footprint",
+      "revision": 1,
+      "subjectID": "object_giant_footprint_001",
+      "state": [
+        "large",
+        "three-toed",
+        "pressed-in-earth"
+      ],
+      "altText": "Toprağa basılmış, üç parmaklı kocaman bir ayak izi. Kenarında iki küçük filiz var."
+    },
+    {
+      "source": "tikirdayan-yumurta.png",
+      "slug": "ticking-egg",
+      "revision": 1,
+      "subjectID": "object_ticking_egg_001",
+      "state": [
+        "whole",
+        "speckled",
+        "tilted"
+      ],
+      "altText": "Hafifçe yana yatmış, mercan ve mor benekli bütün bir yumurta."
+    },
+    {
+      "source": "kagitli-sise.png",
+      "slug": "note-bottle",
+      "revision": 1,
+      "subjectID": "object_note_bottle_001",
+      "state": [
+        "corked",
+        "paper-inside"
+      ],
+      "altText": "Mantarı kapalı yeşil bir şişe. İçinde rulo yapılmış bir kâğıt duruyor."
+    },
+    {
+      "source": "dugumlu-halat.png",
+      "slug": "knotted-rope",
+      "revision": 1,
+      "subjectID": "object_knotted_rope_001",
+      "state": [
+        "three-knots",
+        "one-end-loose"
+      ],
+      "altText": "Üç düğümlü kalın bir halat. Bir ucu açılmış."
+    },
+    {
+      "source": "gemi-feneri.png",
+      "slug": "ship-lantern",
+      "revision": 1,
+      "subjectID": "object_ship_lantern_001",
+      "state": [
+        "round",
+        "brass",
+        "lit"
+      ],
+      "altText": "Camının önü telli, içi ışıklı, yuvarlak pirinç bir gemi feneri."
+    },
+    {
+      "source": "tek-tekerlek.png",
+      "slug": "lone-wheel",
+      "revision": 1,
+      "subjectID": "object_lone_wheel_001",
+      "state": [
+        "single",
+        "yellow-hub",
+        "worn"
+      ],
+      "altText": "Ortası sarı, kenarı biraz aşınmış tek bir tekerlek."
+    },
+    {
+      "source": "silik-tabela.png",
+      "slug": "faded-sign",
+      "revision": 1,
+      "subjectID": "object_faded_sign_001",
+      "state": [
+        "faded",
+        "arrow",
+        "half-picture"
+      ],
+      "altText": "Yarısının boyası silinmiş tahta bir tabela. Üstünde bir ok ve yarım bir ağaç resmi var."
+    },
+    {
+      "source": "goz-kirpan-far.png",
+      "slug": "blinking-headlight",
+      "revision": 1,
+      "subjectID": "object_blinking_headlight_001",
+      "state": [
+        "round",
+        "lit",
+        "in-box"
+      ],
+      "altText": "Karton kutunun içinde duran, camı ışıklı yuvarlak bir far."
+    },
+    {
+      "source": "tasi-dusmus-tac.png",
+      "slug": "loose-crown",
+      "revision": 1,
+      "subjectID": "object_loose_crown_001",
+      "state": [
+        "golden",
+        "one-stone-missing"
+      ],
+      "altText": "İki mercan rengi taşı olan altın renkli bir taç. Ortadaki taşın yeri boş."
+    },
+    {
+      "source": "yarim-davetiye.png",
+      "slug": "half-invitation",
+      "revision": 1,
+      "subjectID": "object_half_invitation_001",
+      "state": [
+        "folded",
+        "balloon-drawing",
+        "blank-inside"
+      ],
+      "altText": "Ön yüzünde kırmızı bir balon çizili, yarı açık bir davetiye."
+    },
+    {
+      "source": "mirildanan-caydanlik.png",
+      "slug": "humming-teapot",
+      "revision": 1,
+      "subjectID": "object_humming_teapot_001",
+      "state": [
+        "blue",
+        "lavender-lid",
+        "steaming"
+      ],
+      "altText": "Çiçek desenli, mor kapaklı mavi bir çaydanlık. Ağzından ince bir buhar çıkıyor."
+    },
+    {
+      "source": "jimnastik-kurdelesi.png",
+      "slug": "ribbon-stick",
+      "revision": 1,
+      "subjectID": "object_ribbon_stick_001",
+      "state": [
+        "three-coloured",
+        "on-stick",
+        "frayed-end"
+      ],
+      "altText": "Tahta çubuğa bağlı, üç renkli uzun bir kurdele. Ucu sökülmüş."
+    },
+    {
+      "source": "yari-boyali-cember.png",
+      "slug": "half-painted-hoop",
+      "revision": 1,
+      "subjectID": "object_half_painted_hoop_001",
+      "state": [
+        "half-yellow",
+        "half-bare-wood"
+      ],
+      "altText": "Yarısı sarıya boyanmış, yarısı boyasız tahta bir çember."
+    },
+    {
+      "source": "isikli-top.png",
+      "slug": "blinking-ball",
+      "revision": 1,
+      "subjectID": "object_blinking_ball_001",
+      "state": [
+        "small",
+        "teal",
+        "lit"
+      ],
+      "altText": "Üstünde sarı ve kırmızı ışıklar yanan yeşil bir top."
+    },
+    {
+      "source": "firildak.png",
+      "slug": "whirling-spinner",
+      "revision": 1,
+      "subjectID": "object_whirling_spinner_001",
+      "state": [
+        "four-coloured",
+        "on-stick"
+      ],
+      "altText": "Kanatları dört ayrı renkte, çubuklu bir fırıldak."
+    },
+    {
+      "source": "oyun-plani.png",
+      "slug": "torn-game-plan",
+      "revision": 1,
+      "subjectID": "object_torn_game_plan_001",
+      "state": [
+        "corner-missing",
+        "arrows",
+        "shoe-prints"
+      ],
+      "altText": "Köşesi yırtık bir kâğıt. Üstünde mor oklar ve küçük ayakkabı izleri çizili."
+    },
+    {
+      "source": "tek-ayakkabi.png",
+      "slug": "single-sneaker",
+      "revision": 1,
+      "subjectID": "object_single_sneaker_001",
+      "state": [
+        "single",
+        "without-laces"
+      ],
+      "altText": "Bağcıkları olmayan, yeşil bir spor ayakkabısı teki."
+    },
+    {
+      "source": "sarmal-kabuk.png",
+      "slug": "spiral-shell",
+      "revision": 1,
+      "subjectID": "object_spiral_shell_001",
+      "state": [
+        "spiral",
+        "chipped-edge"
+      ],
+      "altText": "Krem ve mercan çizgili, sarmal bir kabuk. Kenarından küçük bir parça kopmuş."
+    },
+    {
+      "source": "titreyen-pusula.png",
+      "slug": "restless-compass",
+      "revision": 1,
+      "subjectID": "object_restless_compass_001",
+      "state": [
+        "open-lid",
+        "trembling-needle"
+      ],
+      "altText": "Kapağı açık yuvarlak bir pusula. Kırmızı iğnesi titriyor."
+    },
+    {
+      "source": "gozlem-defteri.png",
+      "slug": "half-notebook",
+      "revision": 1,
+      "subjectID": "object_half_notebook_001",
+      "state": [
+        "open",
+        "half-empty"
+      ],
+      "altText": "Açık duran mor kaplı bir defter. Bir sayfasında yaprak, salyangoz ve bulut çizili, öbür sayfası boş."
+    },
+    {
+      "source": "ayak-izleri.png",
+      "slug": "footprints",
+      "revision": 1,
+      "subjectID": "object_footprints_001",
+      "state": [
+        "small",
+        "paw-shaped",
+        "in-earth"
+      ],
+      "altText": "Toprağın üstünde sıralanmış beş küçük pati izi."
+    },
+    {
+      "source": "parlak-kabuk.png",
+      "slug": "glossy-shell",
+      "revision": 1,
+      "subjectID": "object_shell_pilot_001",
+      "state": [
+        "small",
+        "glossy"
+      ],
+      "altText": "Pembe ve mor parlayan, küçük bir deniz kabuğu."
+    },
+    {
+      "source": "solgun-fide.png",
+      "slug": "wilting-seedling",
+      "revision": 1,
+      "subjectID": "object_wilting_seedling_001",
+      "state": [
+        "green",
+        "drooping"
+      ],
+      "altText": "İki yaprağı aşağı sarkmış küçük yeşil bir fide."
+    },
+    {
+      "source": "yildiz-tozu.png",
+      "slug": "stardust-trail",
+      "revision": 1,
+      "subjectID": "object_stardust_trail_001",
+      "state": [
+        "golden",
+        "curved",
+        "broken-line"
+      ],
+      "altText": "Kıvrılarak uzanan, altın renkli bir yıldız tozu izi."
+    },
+    {
+      "source": "kuyruklu-yildiz.png",
+      "slug": "little-comet",
+      "revision": 1,
+      "subjectID": "object_little_comet_001",
+      "state": [
+        "small",
+        "glowing-tail"
+      ],
+      "altText": "Kuyruğu sarı ve mor parlayan küçük bir kuyruklu yıldız."
+    },
+    {
+      "source": "yildiz-haritasi.png",
+      "slug": "star-map",
+      "revision": 1,
+      "subjectID": "object_star_map_001",
+      "state": [
+        "half-drawn",
+        "corner-missing"
+      ],
+      "altText": "Bir köşesi eksik lacivert bir yıldız haritası. Noktaların yalnız birkaçı çizgiyle birleşmiş."
+    },
+    {
+      "source": "tramvay-bileti.png",
+      "slug": "tram-ticket",
+      "revision": 1,
+      "subjectID": "object_tram_ticket_001",
+      "state": [
+        "torn-half",
+        "tram-drawing"
+      ],
+      "altText": "Üstünde tramvay resmi olan, yarısı yırtılmış kırmızı bir bilet."
+    },
+    {
+      "source": "dukkan-zili.png",
+      "slug": "brass-bell",
+      "revision": 1,
+      "subjectID": "object_brass_bell_001",
+      "state": [
+        "small",
+        "brass",
+        "on-bracket"
+      ],
+      "altText": "Kıvrık bir demire asılı küçük, pirinç bir dükkân zili."
+    },
+    {
+      "source": "kartpostal.png",
+      "slug": "postcard",
+      "revision": 1,
+      "subjectID": "object_postcard_001",
+      "state": [
+        "curled-corner",
+        "seaside-picture"
+      ],
+      "altText": "Köşesi kıvrık bir kartpostal. Bir yanında deniz resmi, öbür yanında dalgalı çizgiler var."
+    },
+    {
+      "source": "dokuma-kurdele.png",
+      "slug": "woven-ribbon",
+      "revision": 1,
+      "subjectID": "object_woven_ribbon_001",
+      "state": [
+        "woven",
+        "diamond-pattern"
+      ],
+      "altText": "Baklava desenli, uçları püsküllü el dokuması bir kurdele."
+    },
+    {
+      "source": "mozaik.png",
+      "slug": "mosaic-piece",
+      "revision": 1,
+      "subjectID": "object_mosaic_piece_001",
+      "state": [
+        "broken",
+        "fish-tail"
+      ],
+      "altText": "Renkli küçük taşlardan yapılmış bir mozaik parçası. Üstünde bir balığın kuyruğu görünüyor."
+    },
+    {
+      "source": "bakir-para.png",
+      "slug": "old-copper-coin",
+      "revision": 1,
+      "subjectID": "object_old_coin_001",
+      "state": [
+        "copper",
+        "worn-profile"
+      ],
+      "altText": "Yer yer yeşermiş eski bir bakır para. Üstünde silik bir yüz var."
+    },
+    {
+      "source": "kale-cani.png",
+      "slug": "castle-bell",
+      "revision": 1,
+      "subjectID": "object_castle_bell_001",
+      "state": [
+        "large",
+        "bronze",
+        "on-beam"
+      ],
+      "altText": "Kalın bir kirişe asılı büyük, eski bir tunç çan."
+    }
+  ]
+}
