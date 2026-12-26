@@ -11,6 +11,11 @@ on:
   push:
     branches-ignore: [ main ]
   workflow_dispatch:
+    inputs:
+      tepe:
+        description: Tepe dünyasındaki menü sayfaları ve sekmeler
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -37,7 +42,7 @@ jobs:
 
       - name: Görüntüleri al
         env:
-          HILLS: ${{ contains(github.event.head_commit.message, '[tepe-ekranlari]') }}
+          HILLS: ${{ inputs.tepe || contains(github.event.head_commit.message, '[tepe-ekranlari]') }}
         run: |
           DEVICE=$(bash Scripts/ci_snapshot_device.sh)
           UI=MagicPaperUITests/ReaderPathUITests
