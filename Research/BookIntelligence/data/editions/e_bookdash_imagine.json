@@ -1,0 +1,34 @@
+{
+  "edition_id": "e_bookdash_imagine",
+  "source_id": "s_bookdash_imagine",
+  "title": "Imagine",
+  "language": "en",
+  "is_translation": false,
+  "format": "web",
+  "page_boundary_source": "publisher_layout",
+  "text_origin": "analyst_transcription",
+  "skipped_pages": [
+    {
+      "file_page": 1,
+      "reason": "cover"
+    },
+    {
+      "file_page": 14,
+      "reason": "closing vignette, the alien upside down"
+    }
+  ],
+  "publication_year": 2021,
+  "publication_year_basis": "book_dash_event",
+  "external_ids": {
+    "bookdash": "imagine",
+    "isbn": "978-1-77623-198-0"
+  },
+  "images": {
+    "adapter": "bookdash",
+    "directory": "images/e_bookdash_imagine"
+  },
+  "work_id": "w_imagine_martins",
+  "pages_count": 12,
+  "content_sha256": "28b0a3d9215ad4e04e62bfa65e0cea49c3f3566a7cebb46c86a93b543a1ffd21",
+  "cache_file": "raw/e_bookdash_imagine.pages.txt"
+}

@@ -1,0 +1,325 @@
+{
+  "work_id": "w_why_the_owl_never_sleeps_mathe",
+  "analysis_version": "1",
+  "edition_id": "e_bookdash_why_the_owl_never_sleeps",
+  "status": "complete",
+  "analyst": "book-research",
+  "analyzed_at": "2026-12-15T02:12:31Z",
+  "completeness": "full",
+  "summary_paraphrase": "A pourquoi tale. Long ago all the animals shared one shed and guarded each other from humans. On the owl's night of guard duty a small boy catches him; to save himself the owl begs not to be cooked and points the boy at the other animals. The boy sets fire to the shed, the animals scatter to the places they live today, and humans leave with the cats, cows and dogs. Ashamed, the owl vows never to be seen by day and comes out only at night.",
+  "beats": [
+    {
+      "beat": "SETUP",
+      "start_page": 1,
+      "end_page": 3,
+      "intensity": 2,
+      "function": "a long-ago world where all animals share and guard one home"
+    },
+    {
+      "beat": "HOOK",
+      "start_page": 4,
+      "end_page": 5,
+      "intensity": 2,
+      "function": "the owl's turn to guard; he watches for humans"
+    },
+    {
+      "beat": "PROBLEM",
+      "start_page": 6,
+      "end_page": 6,
+      "intensity": 3,
+      "function": "the bush shakes"
+    },
+    {
+      "beat": "COMPLICATION",
+      "start_page": 7,
+      "end_page": 7,
+      "intensity": 4,
+      "function": "a boy catches the guard"
+    },
+    {
+      "beat": "TURN",
+      "start_page": 8,
+      "end_page": 8,
+      "intensity": 4,
+      "function": "the owl betrays the others to save himself"
+    },
+    {
+      "beat": "CLIMAX",
+      "start_page": 9,
+      "end_page": 9,
+      "intensity": 5,
+      "function": "fire under the shed; the animals scatter"
+    },
+    {
+      "beat": "SOLUTION",
+      "start_page": 10,
+      "end_page": 10,
+      "intensity": 4,
+      "function": "each kind finds the place it lives today"
+    },
+    {
+      "beat": "EMOTIONAL_PAYOFF",
+      "start_page": 11,
+      "end_page": 11,
+      "intensity": 4,
+      "function": "domestic animals go with humans; the owl is ashamed"
+    },
+    {
+      "beat": "ENDING",
+      "start_page": 12,
+      "end_page": 12,
+      "intensity": 2,
+      "function": "the vow that explains the title"
+    }
+  ],
+  "beat_positions": {
+    "SETUP": 0.0,
+    "HOOK": 0.273,
+    "PROBLEM": 0.455,
+    "COMPLICATION": 0.545,
+    "TURN": 0.636,
+    "CLIMAX": 0.727,
+    "SOLUTION": 0.818,
+    "EMOTIONAL_PAYOFF": 0.909,
+    "ENDING": 1.0
+  },
+  "characters": [
+    {
+      "id": "owl",
+      "name": "Mr Owl",
+      "role": "protagonist",
+      "age": "adult animal",
+      "desire": "to stay alive",
+      "fear": "being roasted and eaten",
+      "goal": "guard the sleeping animals",
+      "problem": "captured by a human on his watch",
+      "change": "from trusted guard to an ashamed creature who hides by day",
+      "relation_to_protagonist": "self",
+      "humor_source": "toots in fright; boasts he is too wise to be tasty",
+      "tension_source": "his capture and his betrayal"
+    },
+    {
+      "id": "boy",
+      "name": "a small boy",
+      "role": "antagonistic_force",
+      "age": "child",
+      "desire": "food (the roast thought bubble)",
+      "change": "none",
+      "relation_to_protagonist": "captor",
+      "humor_source": "shrugs at the owl's bargain",
+      "tension_source": "he holds the owl and lights the fire"
+    },
+    {
+      "id": "animals",
+      "name": "the animals",
+      "role": "community",
+      "desire": "safety together",
+      "change": "scattered to separate homes",
+      "relation_to_protagonist": "those he was meant to guard",
+      "humor_source": null,
+      "tension_source": "they sleep while the danger comes"
+    }
+  ],
+  "protagonist_agency": 3,
+  "emotional_curve": [
+    2,
+    2,
+    2,
+    2,
+    3,
+    3,
+    4,
+    4,
+    5,
+    4,
+    4,
+    2
+  ],
+  "humor_notes": "A small comic relief in the middle of the danger: the owl toots in fright and argues he is too wise to taste good, while the picture shows the boy imagining a roast. The joke sits right at the moral low point. (OBSERVED)",
+  "repetition": [
+    {
+      "type": "callback",
+      "description": "the full moon and wide-eyed owl of the watch page return as the owl's night flight at the end",
+      "pages": [
+        5,
+        12
+      ],
+      "functions": [
+        "memory"
+      ],
+      "effective": true,
+      "why": "the same night that held his failure becomes the only time he can live in"
+    },
+    {
+      "type": "structure",
+      "description": "the scattering lists three groups and their new homes (underground, river, sky), then a fourth leaves with humans",
+      "pages": [
+        10,
+        11
+      ],
+      "functions": [
+        "rhythm"
+      ],
+      "effective": true,
+      "why": "a short list gives several small origin answers inside the main one"
+    }
+  ],
+  "visual_storytelling": {
+    "available": true,
+    "notes": [
+      "Every text page carries the same strip of teal bushes at the bottom; on the last spread it shrinks to an outline under the night sky. (OBSERVED)",
+      "The boy's intent (a roast) is shown only in a thought bubble; the text has the owl infer it. (OBSERVED)",
+      "The humans who leave with the pets are drawn as a cheerful family, which softens the threat the text set up. (OBSERVED)",
+      "The owl is pink on the guard page and orange elsewhere; probably a night palette, not a different owl. (INFERRED)"
+    ]
+  },
+  "strengths": [
+    "a clear pourquoi frame: the title asks why, the last page answers",
+    "a real moral turn by the protagonist himself, with a visible cost",
+    "shame is shown through a gesture (wing over face) and a lasting choice, not a lecture",
+    "very short dramatic pages around the capture (one line on the shaking bush)"
+  ],
+  "weaknesses": [
+    "the long, comma-chained sentences sit in the world-building opening, where a young listener has the least reason to wait",
+    "the betrayal has no repair; the ending is a self-punishment, which MagicPaper's child-resolves rule cannot copy",
+    "the factual premise (owls are nocturnal) is explained as a punishment, which may blur science for 5-6"
+  ],
+  "anti_patterns": [
+    {
+      "id": "unnecessary_exposition",
+      "pages": [
+        1,
+        3
+      ],
+      "note": "three pages of world description before the owl appears"
+    }
+  ],
+  "child_appeal_heuristic": {
+    "label": "Research heuristic — not validated",
+    "scores": {
+      "curiosity": 4,
+      "humor": 3,
+      "participation": 2,
+      "emotional_identification": 3,
+      "surprise": 4,
+      "character_warmth": 2,
+      "agency": 3,
+      "visual_novelty": 4,
+      "predictability_balance": 3,
+      "resolution_satisfaction": 3
+    },
+    "rationale": "Scores are the analyst's reading of the pages, not observations of children."
+  },
+  "content_flags": [
+    "peril"
+  ],
+  "age_suitability": {
+    "magicpaper": "adapt_with_care",
+    "notes": "A captured owl begs not to be roasted, a boy sets fire to the animals' shelter, and some animals never come back. No death is shown. Peak is research intensity 5 of 5, about 3 on the engine's 0-3 scale (m001); unsuitable as a bedtime model in its final third (m004) except for the calm last page. Study it for the pourquoi frame and for a protagonist's own wrong choice with consequences. INFERRED"
+  },
+  "metrics": {
+    "computed_by": "cli",
+    "pages": 12,
+    "total_words": 221,
+    "words_per_page": {
+      "min": 10,
+      "median": 19.5,
+      "max": 26
+    },
+    "mean_sentence_words": 10.05,
+    "longest_sentence": 21,
+    "type_token_ratio": 0.633,
+    "dialogue_ratio": 0.127,
+    "questions": 0,
+    "questions_per_page": 0.0,
+    "direct_address": 0,
+    "sound_words": 0,
+    "lexicon_note": "direct_address and sound_words are lexicon counts: a floor, not a measure. direct_address counts second-person words anywhere, dialogue included — it is not narrator-to-reader address",
+    "repetition": {
+      "repeated_phrases": {},
+      "refrains": {},
+      "top_sentence_openers": {
+        "the": 4,
+        "they": 2,
+        "he": 2,
+        "ages": 1,
+        "at": 1
+      },
+      "end_rhyme_pairs": 0,
+      "end_rhyme_note": "heuristic: consecutive lines sharing a final two letters"
+    }
+  },
+  "_template_help": {
+    "beats": "[{beat, start_page, end_page, intensity 0-5, function}] — research beats from vocab",
+    "characters": "[{id, name, role, age, personality, desire, fear, goal, problem, strengths, weakness, change, relation_to_protagonist, humor_source, tension_source}]",
+    "repetition": "[{type, description, pages, functions[], effective: true|false|null, why}]",
+    "anti_patterns": "[{id, pages, note}]",
+    "child_appeal_heuristic": "scores 1-5 per appeal dimension; label is set by the CLI"
+  },
+  "craft": {
+    "causal_chain": [
+      {
+        "cause": "it is the owl's turn to guard",
+        "effect": "he watches the night for humans",
+        "pages": [
+          4,
+          5
+        ],
+        "driver": "protagonist"
+      },
+      {
+        "cause": "a boy hides in the bush",
+        "effect": "the owl is caught",
+        "pages": [
+          6,
+          7
+        ],
+        "driver": "antagonist"
+      },
+      {
+        "cause": "the owl fears being eaten",
+        "effect": "he sends the boy to the other animals",
+        "pages": [
+          8,
+          8
+        ],
+        "driver": "protagonist"
+      },
+      {
+        "cause": "the boy lights a fire under the shed",
+        "effect": "the animals scatter to the underground, the river and the sky",
+        "pages": [
+          9,
+          10
+        ],
+        "driver": "antagonist"
+      },
+      {
+        "cause": "the humans take the cats, cows and dogs",
+        "effect": "the owl is ashamed",
+        "pages": [
+          11,
+          11
+        ],
+        "driver": "antagonist"
+      },
+      {
+        "cause": "shame",
+        "effect": "the owl vows to show himself only at night",
+        "pages": [
+          12,
+          12
+        ],
+        "driver": "protagonist"
+      }
+    ],
+    "ending": {
+      "type": "change_of_heart",
+      "answers": "why the owl is awake only at night (the title's question)",
+      "last_page_move": "a quiet full-spread night flight that states the vow as the origin of the owl's habit",
+      "returns_to_opening": false,
+      "pages_after_resolution": 1
+    },
+    "writer_note": "Let the title be a 'why' question and spend the last page answering it with one lasting habit the character chooses. In MagicPaper the habit would come from a kind choice the child makes rather than from shame (child resolves), and bedtime mode would keep the danger out of the last third (m004)."
+  }
+}
