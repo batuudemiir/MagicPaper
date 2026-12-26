@@ -1,6 +1,39 @@
 {
   "sourceLanguage": "tr",
   "strings": {
+    "Kaldığın yere dön": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Go back to where you were"
+          }
+        }
+      }
+    },
+    "Dinlerken sayfa kendi çevrilsin": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Turn the page by itself while listening"
+          }
+        }
+      }
+    },
+    "Bu sayfa için birlikte konuşacağınız bir soru açar": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opens a question to talk about together for this page"
+          }
+        }
+      }
+    },
     "Hoş geldin.": {
       "extractionState": "manual",
       "localizations": {

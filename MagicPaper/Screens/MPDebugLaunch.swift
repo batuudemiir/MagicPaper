@@ -19,6 +19,8 @@ import Foundation
 /// - `mpDemoLibrary`: kitaplığa örnek masallar ve açılmış klasikler (yalnızca
 ///   kitaplık boşsa; kitaplık ekran görüntüleri için, 20 Ekim).
 /// - `mpOpenPaywall`: açılışta abonelik ekranını açar (CI ekran görüntüleri, 18 Kasım).
+/// - `mpReaderPreview`: okuyucuyu hazır bir masalla açar: `day`, `night`, `older`, `lantern`;
+///   `mpReaderPage` sayfayı seçer (25 Aralık). `mpReaderStays`: kontroller çekilmez.
 /// - `mpBadgeSample`: Rozetlerim'de yarısı kazanılmış örnek defter; `mpBadgeScreen`: bir yer
 ///   (`stories`, `secret`…), bir rozetin kartı (rozet kimliği) ya da `stars` açık (25 Aralık).
 /// - `mpHomeScene`: ana sayfa çayırının saati: `sabah`, `gunduz`, `aksam`, `gece` (26 Aralık).
@@ -94,6 +96,11 @@ enum MPDebugLaunch {
     }
     /// Ragi'nin hareket ve ses vitrini (`RagiStudioView`); önizleme videosu buradan kaydedilir.
     static var ragiStudio: Bool { defaults.bool(forKey: "mpRagiStudio") }
+    /// Kontroller kendiliğinden çekilmez: yavaş makinede test düğmeyi bulsun.
+    static var readerStays: Bool { defaults.bool(forKey: "mpReaderStays") }
+    static var readerPreview: ReaderPreviewView.Kind? {
+        defaults.string(forKey: "mpReaderPreview").flatMap(ReaderPreviewView.Kind.init(rawValue:))
+    }
     static var parentRoute: MPParentRoute? { defaults.string(forKey: "mpParentRoute").flatMap(MPParentRoute.init(debugName:)) }
 
     /// Kapı ilk kez okunmadan, uygulama açılırken çağrılır.

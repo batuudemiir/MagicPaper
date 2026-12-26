@@ -1,34 +1,12 @@
 import SwiftUI
 
-/// Okuyucuda "Konuşalım" (Faz 11): 2-3 sayfada çıkan küçük düğme ve
-/// dokununca açılan soru kartı.
+/// Okuyucuda "Konuşalım" (Faz 11): 2-3 sayfada bir arkadaşın yanında çıkan "?"
+/// balonuna (`ReaderChrome`, 25 Aralık 2026) dokununca açılan soru kartı.
 ///
 /// Ebeveyn içindir: çocuk okurken büyüğün sorabileceği tek bir açık soru.
-/// Doğru cevabı yok, puanlanmaz, kaydedilmez (`StoryTalkPrompts`). Okuyucu
-/// sayfasında Ragi yok (CLAUDE.md, Ragi istisnaları), bu yüzden düğme bir
-/// konuşma simgesi taşır. Kart içerik olduğu için cam değil kâğıt
-/// (`ReaderWordCard` ile aynı dil); dışına dokununca kapanır.
-struct ReaderTalkButton: View {
-    let action: () -> Void
-
-    var body: some View {
-        Button(action: action) {
-            HStack(spacing: MP.S.x2) {
-                MPIcon("bubble.left.and.bubble.right", size: MP.G.sm, weight: .semibold)
-                Text("Konuşalım").font(MP.F.labelMD())
-            }
-            .foregroundStyle(MP.C.brandInk)
-            .padding(.horizontal, MP.S.x4)
-            .frame(minHeight: MP.S.tapMin)
-            .background(MP.C.brandSoft, in: Capsule())
-            .contentShape(Capsule())
-        }
-        .buttonStyle(MPPressStyle())
-        .accessibilityLabel("Konuşalım")
-        .accessibilityHint("Bu sayfa için birlikte konuşacağınız bir soru açar")
-    }
-}
-
+/// Doğru cevabı yok, puanlanmaz, kaydedilmez (`StoryTalkPrompts`). Kart içerik
+/// olduğu için cam değil kâğıt (`ReaderWordCard` ile aynı dil); dışına
+/// dokununca kapanır.
 struct ReaderTalkCard: View {
     let question: String
     let theme: MP.ReadTheme
@@ -58,6 +36,11 @@ struct ReaderTalkCard: View {
         .mpEdge(fill: theme.isDark ? theme.paper : MP.C.surfaceCard,
                 edge: theme.isDark ? theme.muted.opacity(0.35) : MP.C.edgeCard,
                 radius: MP.R.card)
+        .overlay {
+            RoundedRectangle(cornerRadius: MP.R.card, style: .continuous)
+                .strokeBorder(theme.isDark ? theme.muted.opacity(0.35) : MP.C.edgeCard, lineWidth: MP.E.line)
+                .allowsHitTesting(false)
+        }
         .accessibilityElement(children: .contain)
         .accessibilityAction(.escape, onClose)
     }

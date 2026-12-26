@@ -37,6 +37,55 @@ final class StoryReaderModelTests: XCTestCase {
         XCTAssertEqual(m.folio, "1 / 8", "künye kapaktan sonra 1'den başlar")
     }
 
+    // MARK: - Patika (25 Aralık 2026)
+
+    func testNextAsksForACurlInsteadOfMovingAtOnce() {
+        let m = model(savedPage: 0)
+        m.turn(by: 1)
+        XCTAssertEqual(m.currentPage?.index, 0, "sayfayı çeviren okur, model bekler")
+        XCTAssertEqual(m.turnRequest?.leaf, m.leafIndex + 1)
+        let first = m.turnRequest
+        m.turn(by: 1)
+        XCTAssertNotEqual(m.turnRequest, first, "aynı yaprağa ikinci istek de duyulur")
+    }
+
+    func testTurnNeverLeavesTheBook() {
+        let m = model()
+        m.turn(by: -1)
+        XCTAssertNil(m.turnRequest)
+    }
+
+    func testJumpPlantsAFlagAndComingBackLiftsIt() throws {
+        let m = model(savedPage: 1)
+        m.jump(toPage: 5)
+        XCTAssertEqual(m.flag.page, 1)
+        m.go(toLeaf: try XCTUnwrap(m.turnRequest).leaf)
+        XCTAssertEqual(m.currentPage?.index, 5)
+        XCTAssertEqual(m.flag.page, 1, "varınca bayrak durur")
+        m.jump(toPage: 1)
+        XCTAssertNil(m.flag.page)
+    }
+
+    func testFlagFallsAfterTwoPagesReadOn() throws {
+        let m = model(savedPage: 1)
+        m.jump(toPage: 4)
+        m.go(toLeaf: try XCTUnwrap(m.turnRequest).leaf)
+        m.next()
+        XCTAssertEqual(m.flag.page, 1)
+        m.next()
+        XCTAssertNil(m.flag.page)
+    }
+
+    func testFriendSetsOffBeforeThePageLands() {
+        let m = model(savedPage: 2)
+        XCTAssertEqual(m.shownPage, 2)
+        m.headingLeaf = m.leafIndex + 1
+        XCTAssertEqual(m.shownPage, 3)
+        m.next()
+        XCTAssertNil(m.headingLeaf)
+        XCTAssertEqual(m.shownPage, 3)
+    }
+
     // 2 — yaprak sayısı masalla uyuşur: kapak + ithaf + sayfalar + kapanış
     func testLeafCountMatchesStoryPlusCoverDedicationAndEnding() {
         XCTAssertEqual(model(pages: 8).leafCount, 11)

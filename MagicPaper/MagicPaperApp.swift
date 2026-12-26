@@ -142,6 +142,8 @@ struct MagicPaperApp: App {
           MPDesignSystemCatalogView()
         } else if MPDebugLaunch.ragiStudio {
           RagiStudioView()
+        } else if let kind = MPDebugLaunch.readerPreview {
+          ReaderPreviewView(kind: kind)
         } else if let preview = MPDebugLaunch.onboardingPreview {
           switch preview {
           case .signIn: AccountSignInView()

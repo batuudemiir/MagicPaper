@@ -18,15 +18,21 @@ struct StoryReaderContainer<Page: View>: View {
     let onTurnCompleted: () -> Void
     let onTap: () -> Void
     let reduceMotion: Bool
+    /// Sayfaya basılı tutuldu (cümleyi dinle); `nil` ise dinlenmez.
+    var onHold: ((CGPoint) -> Void)? = nil
+
+    @State private var touch = ReaderTouch()
 
     var body: some View {
         if MagicPaperPageTurnConfiguration.useCustomRenderer {
             if reduceMotion {
+                ZStack {
                 page(model.leafIndex)
                     .transition(.opacity)
                     .id(model.leafIndex)
                     .contentShape(Rectangle())
                     .onTapGesture(coordinateSpace: .local) { location in
+                        guard !touch.held else { return }
                         let width = UIScreen.main.bounds.width
                         let edgeTapWidth = width * MagicPaperPageTurnConfiguration.edgeTapWidthRatio
                         if location.x < edgeTapWidth {
@@ -44,6 +50,7 @@ struct StoryReaderContainer<Page: View>: View {
                     .gesture(
                         DragGesture(minimumDistance: 20)
                             .onEnded { value in
+                                guard !touch.held else { return }
                                 let isHorizontal = abs(value.translation.width) > abs(value.translation.height)
                                 guard isHorizontal else { return }
                                 if value.translation.width < -50 && model.leafIndex < model.leafCount - 1 {
@@ -53,22 +60,28 @@ struct StoryReaderContainer<Page: View>: View {
                                 }
                             }
                     )
+                }
+                .modifier(ReaderHold(touch: touch, onHold: onHold))
+                .onChange(of: model.turnRequest) { _, request in
+                    guard let request else { return }
+                    withAnimation(MP.M.easeOut) { _ = model.go(toLeaf: request.leaf) }
+                }
             } else {
                 MagicPaperPageTurnContainer(
                     theme: theme,
                     leafIndex: model.leafIndex,
                     leafCount: model.leafCount,
                     page: page,
-                    onTurnCompleted: { direction in
-                        if direction == .forward {
-                            model.next()
-                        } else {
-                            model.previous()
-                        }
+                    onArrive: { leaf in
+                        model.go(toLeaf: leaf)
                         onTurnCompleted()
                     },
                     onTap: onTap,
-                    takesOverPage: { model.story.leaves.indices.contains($0) && model.story.leaves[$0].isEnding }
+                    takesOverPage: { model.story.leaves.indices.contains($0) && model.story.leaves[$0].isEnding },
+                    request: model.turnRequest,
+                    onHeading: { model.headingLeaf = $0 },
+                    quiet: model.night,
+                    onHold: onHold
                 )
             }
         } else {
@@ -80,6 +93,9 @@ struct StoryReaderContainer<Page: View>: View {
                 onTap: onTap,
                 reduceMotion: reduceMotion
             )
+            .onChange(of: model.turnRequest) { _, request in
+                if let request { model.go(toLeaf: request.leaf) }
+            }
         }
     }
 }

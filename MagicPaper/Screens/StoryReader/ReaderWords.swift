@@ -40,7 +40,8 @@ enum ReaderWords {
     /// - sesli okumada okunan cümle fosforlu kalemle, öncesi sönük.
     static func attributed(_ text: String, words: [StoryWord], size: CGFloat, ink: Color,
                            highlight: Color, childName: String? = nil,
-                           readAlong: ReadAlong? = nil, openWordID: String? = nil) -> AttributedString {
+                           readAlong: ReadAlong? = nil, openWordID: String? = nil,
+                           underline: Range<Int>? = nil) -> AttributedString {
         var out = AttributedString(text)
         out.font = MP.F.read(size)
         out.foregroundColor = ink
@@ -55,6 +56,15 @@ enum ReaderWords {
         for r in ReaderText.soundRanges(in: text) {
             guard let ar = Range<AttributedString.Index>(r, in: out) else { continue }
             out[ar].font = MP.F.sound(size)
+        }
+        // Basılı tutulan cümlenin altı çizili (25 Aralık 2026).
+        if let underline {
+            let length = (text as NSString).length
+            let from = String.Index(utf16Offset: min(max(underline.lowerBound, 0), length), in: text)
+            let to = String.Index(utf16Offset: min(max(underline.upperBound, 0), length), in: text)
+            if from < to, let held = Range<AttributedString.Index>(from..<to, in: out) {
+                out[held].underlineStyle = Text.LineStyle(pattern: .solid, color: highlight.opacity(0.55))
+            }
         }
         for word in words {
             guard let range = out.range(of: word.surface, options: [.caseInsensitive], locale: locale) else { continue }

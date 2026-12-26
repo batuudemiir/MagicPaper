@@ -10,6 +10,7 @@ struct StoryDedicationLeaf: View {
     let dedication: StoryColophon.Dedication?
     let theme: MP.ReadTheme
     var readSize: MP.ReadSize = .normal
+    var readerSides = ReaderSides()
     /// Okuyucu sonraki yaprağı önceden çizer; kalem yaprak gerçekten açılınca yazar.
     var isCurrent = true
     /// Bu okumada yazıldıysa yazı baştan yerindedir: aynı sayfa iki kez yazılmaz.
@@ -40,7 +41,7 @@ struct StoryDedicationLeaf: View {
                 }
                 .multilineTextAlignment(.center)
                 .fixedSize(horizontal: false, vertical: true)
-                .padding(.horizontal, MP.S.screenGutter)
+                .padding(.horizontal, max(MP.S.screenGutter, max(readerSides.leading, readerSides.trailing) + MP.S.x4))
                 .accessibilityElement(children: .combine)
             }
         }

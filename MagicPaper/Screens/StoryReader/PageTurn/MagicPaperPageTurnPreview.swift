@@ -16,13 +16,7 @@ struct MagicPaperPageTurnPreview: View {
             page: { index in
                 mockPage(for: index)
             },
-            onTurnCompleted: { direction in
-                if direction == .forward && leafIndex < leafCount - 1 {
-                    leafIndex += 1
-                } else if direction == .backward && leafIndex > 0 {
-                    leafIndex -= 1
-                }
-            },
+            onArrive: { leafIndex = $0 },
             onTap: {
                 print("Center tapped: toggle controls")
             }

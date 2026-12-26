@@ -1,7 +1,7 @@
 import SwiftUI
 
-/// "Ses ve titreşim" (24 Aralık 2026). Aynı anahtarlar okurken de değişir
-/// (`ReaderSettingsSheet`); önceden yalnızca orada, "Daha fazla"nın altındaydı.
+/// "Ses ve titreşim" (24 Aralık 2026). Okuyucunun Aa panelinde ses ayarı yok
+/// (25 Aralık 2026); "Kim okusun?" da buraya geçti.
 struct ParentSoundView: View {
     @EnvironmentObject private var settings: MPSettingsStore
     let onBack: () -> Void
@@ -30,6 +30,13 @@ struct ParentSoundView: View {
                                                    set: { settings.speechRate = $0 }))
                         .padding(.horizontal, MPSpacing.md)
                         .padding(.bottom, MPSpacing.md)
+                }
+            }
+            if FamilyFeatureAccess.isEnabled(.voiceRecording) {
+                ParentSection(title: "Kim okusun?") {
+                    MPSegmented(options: [(false, "Masal anlatıcısı"), (true, "Ailenin sesi")],
+                                selection: $settings.familyVoice)
+                        .padding(MPSpacing.md)
                 }
             }
         }

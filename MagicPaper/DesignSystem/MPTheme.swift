@@ -123,6 +123,23 @@ enum MP {
         static let tasLila       = Color(hex: 0xD9CFE8)
         static let tasLilaKoyu   = Color(hex: 0xC3BACF)
 
+        // Okuma sayfasının patikası (karar: 25 Aralık 2026, Batuhan). Tepe metnin
+        // altında durur; dünyadakinden açık. Yalnızca `C.Trail` okur.
+        static let patikaTepe   = Color(hex: 0x8ED0A0)
+        static let patikaUzak   = Color(hex: 0xDCEFDD)
+        static let patikaIz     = Color(hex: 0x6FB887)
+        static let patikaTepeSepya = Color(hex: 0xA9C493)
+        static let patikaUzakSepya = Color(hex: 0xDFE0BD)
+        static let patikaIzSepya   = Color(hex: 0x8FAE78)
+        static let patikaTepeGece  = Color(hex: 0x4B4080)
+        static let patikaUzakGece  = Color(hex: 0x352E58)
+        static let patikaIzGece    = Color(hex: 0x5D5296)
+        static let patikaTasGece   = Color(hex: 0x8A7FC0)
+        static let morSoluk        = Color(hex: 0xA78FDC)
+        static let morSolukKoyu    = Color(hex: 0x7F68B8)
+        static let dugmeGece       = Color(hex: 0x4A4264)
+        static let dugmeGeceKoyu   = Color(hex: 0x2A2440)
+
         // Masal oluşturma dünyası (karar: 23 Aralık 2026, Batuhan): seçilen masal
         // türünün göğü ve yazılırkenki tepesi. Yalnızca `C.Creation` okur.
         static let gokFiliz     = Color(hex: 0xA9D8AE)
@@ -431,6 +448,41 @@ enum MP {
             static let cloud       = Palette.kagit0.opacity(0.36)
             static let shine       = Palette.kagit0.opacity(0.25)
             static let ground      = Palette.murekkep900.opacity(0.14)
+        }
+
+        /// Okuma sayfasının patikası (`ReaderHill`, `ReaderChrome`).
+        struct Trail {
+            let hill, far, trail, stone: Color
+            /// Kabarık düğmenin yüzü ve kalın alt kenarı; çekilmişken `rest`.
+            let face, faceEdge, rest, restEdge: Color
+
+            static let next = Palette.mor500
+            static let nextEdge = Palette.mor600
+            static let star = Palette.hardal200
+            static let leaf = Palette.hardal400
+            static let flag = Palette.mercan400
+            static let flagLast = Palette.hardal200
+            static let pole = Palette.govde
+            static let onNext = Palette.kagit0
+            /// Uyku masalında Gece kâğıdının ilk sayfadaki rengi.
+            static let dusk = Palette.aksam700
+
+            static func of(_ theme: ReadTheme) -> Trail {
+                switch theme {
+                case .light, .cream:
+                    Trail(hill: Palette.patikaTepe, far: Palette.patikaUzak, trail: Palette.patikaIz,
+                         stone: Palette.kagit0, face: Palette.kagit0, faceEdge: Palette.tasLila,
+                         rest: Palette.morSoluk, restEdge: Palette.morSolukKoyu)
+                case .sepia:
+                    Trail(hill: Palette.patikaTepeSepya, far: Palette.patikaUzakSepya, trail: Palette.patikaIzSepya,
+                         stone: Palette.kagit50, face: Palette.kagit50, faceEdge: Palette.kagit400,
+                         rest: Palette.morSoluk, restEdge: Palette.morSolukKoyu)
+                case .dusk, .night:
+                    Trail(hill: Palette.patikaTepeGece, far: Palette.patikaUzakGece, trail: Palette.patikaIzGece,
+                         stone: Palette.patikaTasGece, face: Palette.dugmeGece, faceEdge: Palette.dugmeGeceKoyu,
+                         rest: Palette.patikaIzGece, restEdge: Palette.dugmeGeceKoyu)
+                }
+            }
         }
 
         /// Ebeveyn odası (`Screens/Parent/World`; karar: 23 Aralık 2026, Batuhan).
@@ -1065,6 +1117,8 @@ enum MP {
     enum E {
         static let width: CGFloat = 3
         static let widthLG: CGFloat = 4
+        /// Beyaz kâğıdın üstündeki beyaz yüzün çevre çizgisi (26 Aralık 2026).
+        static let line: CGFloat = 1.5
     }
 
     // MARK: Hareket
@@ -1076,6 +1130,8 @@ enum MP {
         static let slow    = Animation.timingCurve(0.2, 0.8, 0.3, 1, duration: 0.42)
         static let page    = Animation.timingCurve(0.2, 0.8, 0.3, 1, duration: 0.52)
         static let spring  = Animation.spring(response: 0.32, dampingFraction: 0.62)
+        /// Okuyucuda resmin sayfadan kalkışı (25 Aralık 2026).
+        static let artRise = Animation.spring(response: 0.44, dampingFraction: 0.46)
         /// İlk açılışta çıkartmaların ve Ragi'nin sahneye yaylanarak girişi: biraz
         /// taşar, yerine oturur. Yalnızca `OnboardingView`; Reduce Motion'da çapraz geçiş.
         static let pop     = Animation.spring(response: 0.5, dampingFraction: 0.64)
