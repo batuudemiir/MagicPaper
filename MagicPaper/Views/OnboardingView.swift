@@ -277,19 +277,33 @@ struct OnboardingView: View {
         .opacity(opening ? 0 : 1)
     }
 
+    @ViewBuilder
     private func barButton(_ icon: String, label: String, action: @escaping () -> Void) -> some View {
-        Button(action: action) {
-            MPIcon(icon, size: MP.G.sm)
-                .frame(width: MPSize.minTouchParent, height: MPSize.minTouchParent)
-                .contentShape(Rectangle())
+        if filmPlaying {
+            // Film üstteyken düğme yok, yeri dursun: bkz. `bottom`.
+            Color.clear.frame(width: MPSize.minTouchParent, height: MPSize.minTouchParent)
+        } else {
+            Button(action: action) {
+                MPIcon(icon, size: MP.G.sm)
+                    .frame(width: MPSize.minTouchParent, height: MPSize.minTouchParent)
+                    .contentShape(Rectangle())
+            }
+            .buttonStyle(MPPressStyle())
+            .accessibilityLabel(LocalizedStringKey(label))
+            .transition(.identity)
         }
-        .buttonStyle(MPPressStyle())
-        .accessibilityLabel(LocalizedStringKey(label))
     }
 
     // MARK: Alt düğme
 
+    /// Film oynarken hiç kurulmaz: `accessibilityHidden` yetmiyordu, ekran okuyucunun
+    /// ağacında filmin altındaki düğme duruyordu (iOS 26.5, 26 Aralık 2026).
+    @ViewBuilder
     private func bottom(insets: EdgeInsets) -> some View {
+        if !filmPlaying { controls(insets: insets).transition(.identity) }
+    }
+
+    private func controls(insets: EdgeInsets) -> some View {
         VStack(spacing: MP.S.x2) {
             MPButton(title: buttonTitle, size: .hero, fullWidth: true, chunky: true, action: advance)
                 .disabled(!answered)
