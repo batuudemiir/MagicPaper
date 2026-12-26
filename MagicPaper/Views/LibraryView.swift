@@ -44,7 +44,8 @@ struct LibraryView: View {
     /// Tepedeki kitap: yarım kalan, yoksa en son okunan.
     private var hillBook: LibraryItem? { continuing.first ?? model.items(for: .all, query: "").first }
 
-    var body: some View {
+    /// Tepe, sözler ve raf. `body`'den ayrı: tek ifadede derleyici türleri çözemiyor.
+    private var page: some View {
         HillPaperPage(sky: .kid(MP.C.Pages.library, isNight: isNight, scene: Self.scene),
                       sceneHeight: Self.scene, apron: 8, spacing: MPSpacing.xxxl,
                       // Son sıra yüzen alt çubuğun arkasında kalmasın.
@@ -63,6 +64,10 @@ struct LibraryView: View {
                 shelf
             }
         }
+    }
+
+    var body: some View {
+        page
         .mpKidNight($isNight)
         // Sekmeye yeniden dokununca başa döner.
         .onChange(of: app.router.tabReselections) { _, _ in if app.router.tab == .library { scroll.go() } }

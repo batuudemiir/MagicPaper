@@ -37,7 +37,8 @@ struct KidCornerView: View {
 
     private static let scene: CGFloat = 128
 
-    var body: some View {
+    /// Tepe ve altındaki bölümler; `body`'den ayrı, derleyici tek ifadede zorlanmasın.
+    private var page: some View {
         HillPaperPage(sky: .kid(MP.C.Pages.profile, isNight: isNight, scene: Self.scene),
                       sceneHeight: Self.scene, apron: 30, spacing: MPSpacing.xxxl,
                       bottomPadding: GunlukLayout.bottomClearance, rises: true, scroll: scroll) {
@@ -68,6 +69,10 @@ struct KidCornerView: View {
             worldSection
             badgesSection
         }
+    }
+
+    var body: some View {
+        page
         .mpKidNight($isNight)
         // Sekmeye yeniden dokununca başa döner.
         .onChange(of: app.router.tabReselections) { _, _ in if app.router.tab == .corner { scroll.go() } }

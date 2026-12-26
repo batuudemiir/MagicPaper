@@ -27,36 +27,41 @@ struct GunlukView: View {
 
     private static let scene: CGFloat = 140
 
+    /// Tepe ve raflar; `body`'den ayrı, derleyici tek ifadede zorlanmasın.
+    private func page(_ slides: [ClassicHeaderSlide]) -> some View {
+        HillPaperPage(sky: .kid(MP.C.Pages.tales, isNight: isNight, scene: Self.scene),
+                      sceneHeight: Self.scene, apron: 6, spacing: MPSpacing.xxxl,
+                      bottomPadding: GunlukLayout.bottomClearance, rises: true, scroll: scroll) {
+            titleBar
+        } scene: { stage in
+            FeaturedBooksScene(slides: slides, position: $featured, stage: stage, isNight: isNight) {
+                app.readClassic($0)
+            }
+        } content: {
+            VStack(alignment: .leading, spacing: MPSpacing.xl) {
+                featuredWords(slides)
+                shelfChips
+            }
+            // MagicPaper Original: boşsa hiç çizilmez.
+            shelfSection(.orijinal)
+            weeklySection(without: slides)
+            shelfSection(.klasikler)
+            shelfSection(.anadolu)
+            shelfSection(.fabllar)
+            bedtimeSection
+            HomeListRow(systemImage: "wand.and.sparkles", tone: .lav, title: "Kendi masalını yaz",
+                        subtitle: "Adınla, sevdiklerinle yepyeni bir masal", hint: "Yeni bir masal yazar") {
+                MPHaptics.tap()
+                app.startStoryCreation()
+            }
+        }
+    }
+
     var body: some View {
         // Bir kez hesaplanır: vitrin de seçki de aynı slaytlara bakar.
         let slides = library.headerSlides(isBedtime: isBedtime, includesResume: false)
         return NavigationStack(path: $app.router.masallarPath) {
-            HillPaperPage(sky: .kid(MP.C.Pages.tales, isNight: isNight, scene: Self.scene),
-                          sceneHeight: Self.scene, apron: 6, spacing: MPSpacing.xxxl,
-                          bottomPadding: GunlukLayout.bottomClearance, rises: true, scroll: scroll) {
-                titleBar
-            } scene: { stage in
-                FeaturedBooksScene(slides: slides, position: $featured, stage: stage, isNight: isNight) {
-                    app.readClassic($0)
-                }
-            } content: {
-                VStack(alignment: .leading, spacing: MPSpacing.xl) {
-                    featuredWords(slides)
-                    shelfChips
-                }
-                // MagicPaper Original: boşsa hiç çizilmez.
-                shelfSection(.orijinal)
-                weeklySection(without: slides)
-                shelfSection(.klasikler)
-                shelfSection(.anadolu)
-                shelfSection(.fabllar)
-                bedtimeSection
-                HomeListRow(systemImage: "wand.and.sparkles", tone: .lav, title: "Kendi masalını yaz",
-                            subtitle: "Adınla, sevdiklerinle yepyeni bir masal", hint: "Yeni bir masal yazar") {
-                    MPHaptics.tap()
-                    app.startStoryCreation()
-                }
-            }
+            page(slides)
             .mpKidNight($isNight)
             .onAppear(perform: scrollToTarget)
             .onChange(of: app.router.masallarScrollTarget) { _, _ in scrollToTarget() }
