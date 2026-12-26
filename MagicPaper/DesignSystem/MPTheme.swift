@@ -940,6 +940,11 @@ enum MP {
         /// — sessizce yanlış bir kapak vermektense bilinen davranışa dönmek.
         static func from(settingTags tags: [String]) -> World? {
             let set = Set(tags)
+            // 26 Aralık 2026: dört yeni konu. Arabaların boyalı bir dünyası yok;
+            // `nil` kalır ve masal başka bir dünyanın kapağını almaz.
+            if set.contains("dinosaur")                                  { return .dinozor }
+            if set.contains("pirate")                                    { return .korsan }
+            if set.contains("palace")                                    { return .krallik }
             if !set.isDisjoint(with: ["sea", "ocean", "water", "reef"])  { return .deniz }
             if !set.isDisjoint(with: ["mountain", "snow", "peak"])       { return .kar }
             if !set.isDisjoint(with: ["meadow", "festival"])             { return .sirk }

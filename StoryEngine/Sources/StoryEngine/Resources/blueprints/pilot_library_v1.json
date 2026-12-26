@@ -698,6 +698,355 @@
       "habitat": [
         "village"
       ]
+    },
+    {
+      "id": "setting_fern_valley_001",
+      "interests": [
+        "dinosaurs"
+      ],
+      "name": "Eğreltiotu Vadisi",
+      "description": "Dev eğreltiotlarının arasından ılık bir derenin geçtiği, dinozorların otladığı geniş bir vadi.",
+      "editorialNote": "26 Aralık 2026: yeni konu, Dinozorlar. Taslak, Batuhan okuyacak. Eşik: derenin üstüne devrilmiş kalın kütük (span).",
+      "tags": [
+        "dinosaur",
+        "valley"
+      ],
+      "traits": [
+        "hasThreshold",
+        "isOpen",
+        "showsTraces"
+      ],
+      "compatibleThemes": [
+        "courage",
+        "discovery"
+      ],
+      "isProperNoun": true,
+      "hasPossessiveEnding": true,
+      "habitat": [
+        "fernland"
+      ],
+      "thresholdKinds": [
+        "span"
+      ]
+    },
+    {
+      "id": "setting_round_rocks_001",
+      "interests": [
+        "dinosaurs"
+      ],
+      "name": "Yuvarlak Kayalar",
+      "description": "Dinozorların sırtlarını kaşıdığı, aralarında dar bir geçit olan kocaman, yusyuvarlak kayalar.",
+      "editorialNote": "26 Aralık 2026: yeni konu, Dinozorlar. Taslak, Batuhan okuyacak. Eşik: iki kayanın arasındaki geçit (opening). Yüksek ya da tehlikeli değil.",
+      "tags": [
+        "dinosaur",
+        "rocks"
+      ],
+      "traits": [
+        "hasThreshold",
+        "canConceal",
+        "showsTraces"
+      ],
+      "compatibleThemes": [
+        "courage",
+        "discovery"
+      ],
+      "isProperNoun": true,
+      "hasPossessiveEnding": false,
+      "habitat": [
+        "fernland"
+      ],
+      "thresholdKinds": [
+        "opening"
+      ]
+    },
+    {
+      "id": "setting_warm_lake_001",
+      "interests": [
+        "dinosaurs"
+      ],
+      "name": "Ilık Göl",
+      "description": "Kıyısında dinozorların su içtiği, üstünden incecik buhar yükselen sakin bir göl.",
+      "editorialNote": "26 Aralık 2026: yeni konu, Dinozorlar. Taslak, Batuhan okuyacak. Eşik yok. hasWater değil: suya girilen satırlar göle taşınmasın.",
+      "tags": [
+        "dinosaur",
+        "lakeside"
+      ],
+      "traits": [
+        "isOpen",
+        "isTended"
+      ],
+      "compatibleThemes": [
+        "courage",
+        "discovery"
+      ],
+      "isProperNoun": true,
+      "hasPossessiveEnding": false,
+      "habitat": [
+        "fernland"
+      ]
+    },
+    {
+      "id": "setting_parrot_island_001",
+      "interests": [
+        "pirates"
+      ],
+      "name": "Papağan Adası",
+      "description": "Korsanların şarkı söyleyip mola verdiği, kumu sıcak, ağaçları papağan dolu küçük bir ada.",
+      "editorialNote": "26 Aralık 2026: yeni konu, Korsanlar. Taslak, Batuhan okuyacak. Eşik: kıyıdan adaya uzanan ip köprü (span).",
+      "tags": [
+        "pirate",
+        "isle"
+      ],
+      "traits": [
+        "hasThreshold",
+        "isOpen",
+        "showsTraces"
+      ],
+      "compatibleThemes": [
+        "courage",
+        "discovery"
+      ],
+      "isProperNoun": true,
+      "hasPossessiveEnding": true,
+      "habitat": [
+        "harbor"
+      ],
+      "thresholdKinds": [
+        "span"
+      ]
+    },
+    {
+      "id": "setting_yellow_sail_001",
+      "interests": [
+        "pirates"
+      ],
+      "name": "Sarı Yelkenli",
+      "description": "Yelkeni güneş gibi sarı, her köşesinde bir halat ya da fıçı duran eski bir korsan gemisi. İskeleye bağlı durur.",
+      "editorialNote": "26 Aralık 2026: yeni konu, Korsanlar. Taslak, Batuhan okuyacak. Eşik: güverteye açılan küçük tahta kapı (opening). Gemi hep iskelede bağlı: fırtına ve açık deniz yok.",
+      "tags": [
+        "pirate",
+        "ship"
+      ],
+      "traits": [
+        "hasThreshold",
+        "canConceal"
+      ],
+      "compatibleThemes": [
+        "courage",
+        "discovery"
+      ],
+      "isProperNoun": true,
+      "hasPossessiveEnding": false,
+      "habitat": [
+        "harbor"
+      ],
+      "thresholdKinds": [
+        "opening"
+      ]
+    },
+    {
+      "id": "setting_lantern_harbor_001",
+      "interests": [
+        "pirates"
+      ],
+      "name": "Fenerli Liman",
+      "description": "Korsan gemilerinin yan yana dizildiği, akşamları renkli fenerlerin yandığı neşeli bir liman.",
+      "editorialNote": "26 Aralık 2026: yeni konu, Korsanlar. Taslak, Batuhan okuyacak. Eşik: tayfanın kurduğu halkaya katılmak (social).",
+      "tags": [
+        "pirate",
+        "quay"
+      ],
+      "traits": [
+        "hasThreshold",
+        "isOpen",
+        "isTended"
+      ],
+      "compatibleThemes": [
+        "courage",
+        "discovery"
+      ],
+      "isProperNoun": true,
+      "hasPossessiveEnding": false,
+      "habitat": [
+        "harbor"
+      ],
+      "thresholdKinds": [
+        "social"
+      ]
+    },
+    {
+      "id": "setting_car_town_001",
+      "interests": [
+        "cars"
+      ],
+      "name": "Arabalar Kasabası",
+      "description": "Yalnızca konuşan küçük arabaların yaşadığı, sokakları geniş ve tertemiz bir kasaba. Burada herkes yürüyüş hızında gider.",
+      "editorialNote": "26 Aralık 2026: yeni konu, Arabalar. Taslak, Batuhan okuyacak. Eşik: arabaların meydanda kurduğu halkaya katılmak (social). Gerçek yol ve trafik yok.",
+      "tags": [
+        "car",
+        "motortown"
+      ],
+      "traits": [
+        "hasThreshold",
+        "isOpen",
+        "isTended"
+      ],
+      "compatibleThemes": [
+        "courage",
+        "discovery"
+      ],
+      "isProperNoun": true,
+      "hasPossessiveEnding": true,
+      "habitat": [
+        "motorland"
+      ],
+      "thresholdKinds": [
+        "social"
+      ]
+    },
+    {
+      "id": "setting_garage_yard_001",
+      "interests": [
+        "cars"
+      ],
+      "name": "Garaj Avlusu",
+      "description": "Kasabanın ortasında, kapısı hep açık duran eski garajın geniş avlusu. Rafları rengârenk boya kutularıyla dolu, önünden kasabanın yolu geçer.",
+      "editorialNote": "26 Aralık 2026: yeni konu, Arabalar. Taslak, Batuhan okuyacak. Eşik: garajın yukarı kalkan kapısı (opening). Kapalı kalma yok; kapı hep açık durur.",
+      "tags": [
+        "car",
+        "garage"
+      ],
+      "traits": [
+        "hasThreshold",
+        "canConceal"
+      ],
+      "compatibleThemes": [
+        "courage",
+        "discovery"
+      ],
+      "isProperNoun": true,
+      "hasPossessiveEnding": true,
+      "habitat": [
+        "motorland"
+      ],
+      "thresholdKinds": [
+        "opening"
+      ]
+    },
+    {
+      "id": "setting_winding_track_001",
+      "interests": [
+        "cars"
+      ],
+      "name": "Kıvrımlı Toprak Yol",
+      "description": "Arabalar Kasabasını tepelere bağlayan, kıvrıla kıvrıla giden yumuşak bir yol.",
+      "editorialNote": "26 Aralık 2026: yeni konu, Arabalar. Taslak, Batuhan okuyacak. Eşik: yolun ortasındaki küçük taş köprü (span). Yalnızca masal arabaları geçer, yarış yok.",
+      "tags": [
+        "car",
+        "track"
+      ],
+      "traits": [
+        "hasThreshold",
+        "isOpen",
+        "showsTraces"
+      ],
+      "compatibleThemes": [
+        "courage",
+        "discovery"
+      ],
+      "isProperNoun": true,
+      "hasPossessiveEnding": false,
+      "habitat": [
+        "motorland"
+      ],
+      "thresholdKinds": [
+        "span"
+      ]
+    },
+    {
+      "id": "setting_hundred_window_palace_001",
+      "interests": [
+        "princesses"
+      ],
+      "name": "Yüz Pencereli Saray",
+      "description": "Her penceresinden başka bir ışık giren, uzun koridorlu, aydınlık bir saray.",
+      "editorialNote": "26 Aralık 2026: yeni konu, Prensesler. Taslak, Batuhan okuyacak. Eşik: bahçeye açılan küçük mavi kapı (opening).",
+      "tags": [
+        "palace",
+        "halls"
+      ],
+      "traits": [
+        "hasThreshold",
+        "canConceal"
+      ],
+      "compatibleThemes": [
+        "courage",
+        "discovery"
+      ],
+      "isProperNoun": true,
+      "hasPossessiveEnding": false,
+      "habitat": [
+        "court"
+      ],
+      "thresholdKinds": [
+        "opening"
+      ]
+    },
+    {
+      "id": "setting_palace_garden_001",
+      "interests": [
+        "princesses"
+      ],
+      "name": "Saray Bahçesi",
+      "description": "Ortasında küçük bir havuz, kenarında kısa bir köprü olan çiçekli saray bahçesi.",
+      "editorialNote": "26 Aralık 2026: yeni konu, Prensesler. Taslak, Batuhan okuyacak. Eşik: süs havuzunun üstündeki kısa köprü (span).",
+      "tags": [
+        "palace",
+        "courtyard"
+      ],
+      "traits": [
+        "hasThreshold",
+        "isOpen",
+        "showsTraces"
+      ],
+      "compatibleThemes": [
+        "courage",
+        "discovery"
+      ],
+      "isProperNoun": true,
+      "hasPossessiveEnding": true,
+      "habitat": [
+        "court"
+      ],
+      "thresholdKinds": [
+        "span"
+      ]
+    },
+    {
+      "id": "setting_palace_library_001",
+      "interests": [
+        "princesses"
+      ],
+      "name": "Saray Kitaplığı",
+      "description": "Raflarında resimli kitapların durduğu, pencere önlerinde minderler olan sessiz bir kitaplık.",
+      "editorialNote": "26 Aralık 2026: yeni konu, Prensesler. Taslak, Batuhan okuyacak. Eşik yok.",
+      "tags": [
+        "palace",
+        "library"
+      ],
+      "traits": [
+        "canConceal",
+        "isTended"
+      ],
+      "compatibleThemes": [
+        "courage",
+        "discovery"
+      ],
+      "isProperNoun": true,
+      "hasPossessiveEnding": true,
+      "habitat": [
+        "court"
+      ]
     }
   ],
   "companions": [
@@ -1350,6 +1699,289 @@
       "castRoles": [
         "hesitant",
         "needsCare"
+      ]
+    },
+    {
+      "id": "companion_triceratops_001",
+      "interests": [
+        "dinosaurs"
+      ],
+      "name": "Paytak",
+      "type": "dinozor",
+      "personality": "Çekingen, ama meraklanınca her şeyi unutur.",
+      "description": "Üç küçük boynuzu olan, yürürken iki yana sallanan yavru bir dinozor.",
+      "visualDescription": "small round baby triceratops, soft moss green, three stubby rounded horns, shy smile",
+      "editorialNote": "26 Aralık 2026: yeni konu, Dinozorlar. Taslak, Batuhan okuyacak. Üçboynuz (Triceratops) yavrusu.",
+      "compatibleSettings": [
+        "dinosaur"
+      ],
+      "compatibleThemes": [
+        "courage",
+        "discovery"
+      ],
+      "tags": [
+        "dinosaur"
+      ],
+      "traits": [
+        "isSmall",
+        "isPatient"
+      ],
+      "isProperNoun": true,
+      "habitat": [
+        "fernland"
+      ],
+      "nature": "animal",
+      "castRoles": [
+        "hesitant",
+        "reassuring"
+      ]
+    },
+    {
+      "id": "companion_longneck_001",
+      "interests": [
+        "dinosaurs"
+      ],
+      "name": "Tonton",
+      "type": "dinozor",
+      "personality": "Neşeli, her şeye yukarıdan bakıp gülümser.",
+      "description": "Boynu daha yeni uzamaya başlamış, en taze yaprakların yerini bilen yavru bir dinozor.",
+      "visualDescription": "small baby long-necked sauropod, warm sandy orange, short neck, big calm eyes",
+      "editorialNote": "26 Aralık 2026: yeni konu, Dinozorlar. Taslak, Batuhan okuyacak. Uzun boyunlu otçul yavrusu.",
+      "compatibleSettings": [
+        "dinosaur"
+      ],
+      "compatibleThemes": [
+        "courage",
+        "discovery"
+      ],
+      "tags": [
+        "dinosaur"
+      ],
+      "traits": [
+        "isQuick",
+        "isPlayful"
+      ],
+      "isProperNoun": true,
+      "habitat": [
+        "fernland"
+      ],
+      "nature": "animal",
+      "castRoles": [
+        "guide",
+        "reassuring"
+      ]
+    },
+    {
+      "id": "companion_parrot_001",
+      "interests": [
+        "pirates",
+        "animals"
+      ],
+      "name": "Gaga",
+      "type": "papağan",
+      "personality": "Konuşkan, duyduğu her şarkıyı ezberler.",
+      "description": "Limandaki bütün korsan şarkılarını bilen, kanadı mavi kırmızı bir papağan.",
+      "visualDescription": "small red and blue parrot with a tiny striped neck scarf, bright curious eyes",
+      "editorialNote": "26 Aralık 2026: yeni konu, Korsanlar. Taslak, Batuhan okuyacak.",
+      "compatibleSettings": [
+        "pirate"
+      ],
+      "compatibleThemes": [
+        "courage",
+        "discovery"
+      ],
+      "tags": [
+        "pirate"
+      ],
+      "traits": [
+        "canFly",
+        "isPlayful"
+      ],
+      "isProperNoun": true,
+      "habitat": [
+        "harbor"
+      ],
+      "nature": "animal",
+      "castRoles": [
+        "guide",
+        "reassuring"
+      ]
+    },
+    {
+      "id": "companion_ship_mouse_001",
+      "interests": [
+        "pirates",
+        "animals"
+      ],
+      "name": "Miço",
+      "type": "fare",
+      "personality": "Dikkatli, küçük işleri çok iyi yapar.",
+      "description": "Sarı Yelkenli'de yaşayan, bütün düğümleri bilen minik bir gemi faresi.",
+      "visualDescription": "tiny grey mouse in a blue striped sailor shirt and a small red bandana",
+      "editorialNote": "26 Aralık 2026: yeni konu, Korsanlar. Taslak, Batuhan okuyacak.",
+      "compatibleSettings": [
+        "pirate"
+      ],
+      "compatibleThemes": [
+        "courage",
+        "discovery"
+      ],
+      "tags": [
+        "pirate"
+      ],
+      "traits": [
+        "isSmall",
+        "isPatient"
+      ],
+      "isProperNoun": true,
+      "habitat": [
+        "harbor"
+      ],
+      "nature": "animal",
+      "castRoles": [
+        "hesitant",
+        "reassuring"
+      ]
+    },
+    {
+      "id": "companion_little_car_001",
+      "interests": [
+        "cars"
+      ],
+      "name": "Bibip",
+      "type": "araba",
+      "personality": "Çekingen, sevinince farlarını kırpar.",
+      "description": "Tekerlekleri minicik, sarı boyalı, konuşan bir araba.",
+      "visualDescription": "tiny rounded yellow toy-like car, friendly headlight eyes, small smile in the bumper",
+      "editorialNote": "26 Aralık 2026: yeni konu, Arabalar. Taslak, Batuhan okuyacak. Konuşan masal arabası; içine binilmez.",
+      "compatibleSettings": [
+        "car"
+      ],
+      "compatibleThemes": [
+        "courage",
+        "discovery"
+      ],
+      "tags": [
+        "car"
+      ],
+      "traits": [
+        "isSmall",
+        "isPatient"
+      ],
+      "isProperNoun": true,
+      "habitat": [
+        "motorland"
+      ],
+      "nature": "fantastic",
+      "castRoles": [
+        "hesitant",
+        "reassuring"
+      ]
+    },
+    {
+      "id": "companion_pickup_001",
+      "interests": [
+        "cars"
+      ],
+      "name": "Tıngır",
+      "type": "kamyonet",
+      "personality": "Şakacı, kasasında hep bir şey taşır.",
+      "description": "Kasasındaki eşyalar her çukurda tıngırdayan, mavi boyalı küçük bir kamyonet.",
+      "visualDescription": "small rounded sky-blue pickup truck, friendly headlight eyes, a few odds and ends in the open bed",
+      "editorialNote": "26 Aralık 2026: yeni konu, Arabalar. Taslak, Batuhan okuyacak. Konuşan masal arabası; içine binilmez.",
+      "compatibleSettings": [
+        "car"
+      ],
+      "compatibleThemes": [
+        "courage",
+        "discovery"
+      ],
+      "tags": [
+        "car"
+      ],
+      "traits": [
+        "isPlayful",
+        "isQuick"
+      ],
+      "isProperNoun": true,
+      "habitat": [
+        "motorland"
+      ],
+      "nature": "fantastic",
+      "castRoles": [
+        "guide",
+        "reassuring"
+      ]
+    },
+    {
+      "id": "companion_princess_001",
+      "interests": [
+        "princesses"
+      ],
+      "name": "Prenses Lale",
+      "type": "prenses",
+      "personality": "Meraklı, sorduğu sorunun cevabını kendi arar.",
+      "description": "Tacını cebinde, çamurlu çizmelerini ayağında gezdiren küçük bir prenses.",
+      "visualDescription": "young storybook princess about the child's age, practical dress, muddy green boots, small crown peeking from her pocket",
+      "editorialNote": "26 Aralık 2026: yeni konu, Prensesler. Taslak, Batuhan okuyacak. Masal kişisi, çocuk yaşında; yetişkin değil. Kurtarılmaz, güzelliğiyle anılmaz.",
+      "compatibleSettings": [
+        "palace"
+      ],
+      "compatibleThemes": [
+        "courage",
+        "discovery"
+      ],
+      "tags": [
+        "palace"
+      ],
+      "traits": [
+        "isQuick",
+        "isPlayful"
+      ],
+      "isProperNoun": true,
+      "habitat": [
+        "court"
+      ],
+      "nature": "fantastic",
+      "castRoles": [
+        "guide",
+        "reassuring"
+      ]
+    },
+    {
+      "id": "companion_pony_001",
+      "interests": [
+        "princesses",
+        "animals"
+      ],
+      "name": "Ponpon",
+      "type": "tay",
+      "personality": "Ürkek, alışınca kimsenin yanından ayrılmaz.",
+      "description": "Yelesi hep dağınık, saray bahçesinde yaşayan küçük bir tay.",
+      "visualDescription": "small cream foal with a messy fluffy mane and tail",
+      "editorialNote": "26 Aralık 2026: yeni konu, Prensesler. Taslak, Batuhan okuyacak.",
+      "compatibleSettings": [
+        "palace"
+      ],
+      "compatibleThemes": [
+        "courage",
+        "discovery"
+      ],
+      "tags": [
+        "palace"
+      ],
+      "traits": [
+        "isSmall",
+        "isPatient"
+      ],
+      "isProperNoun": true,
+      "habitat": [
+        "court"
+      ],
+      "nature": "animal",
+      "castRoles": [
+        "hesitant",
+        "reassuring"
       ]
     }
   ],
@@ -2360,6 +2992,357 @@
       "keepsakeHasPossessiveEnding": true,
       "interests": [
         "science"
+      ]
+    },
+    {
+      "id": "object_eggshell_half_001",
+      "name": "yarım bir yumurta kabuğu",
+      "description": "İçinden biri çoktan çıkmış, benekli, avuçtan büyük bir kabuk.",
+      "editorialNote": "26 Aralık 2026: yeni konu, Dinozorlar. Taslak, Batuhan okuyacak.",
+      "compatibleThemes": [
+        "courage",
+        "discovery"
+      ],
+      "tags": [
+        "dinosaur"
+      ],
+      "traits": [
+        "impliesPresence",
+        "isFragmentary",
+        "isBeautiful",
+        "isVisible"
+      ],
+      "isProperNoun": false,
+      "hasPossessiveEnding": true,
+      "titleName": "Benekli Kabuk",
+      "keepsakeName": "benekli kabuk",
+      "habitat": [
+        "fernland"
+      ],
+      "interests": [
+        "dinosaurs"
+      ],
+      "keepsakeHasPossessiveEnding": false
+    },
+    {
+      "id": "object_giant_footprint_001",
+      "name": "kocaman bir ayak izi",
+      "description": "İçine bir çocuğun rahatça oturabileceği kadar büyük, üç parmaklı bir iz.",
+      "editorialNote": "26 Aralık 2026: yeni konu, Dinozorlar. Taslak, Batuhan okuyacak.",
+      "compatibleThemes": [
+        "courage",
+        "discovery"
+      ],
+      "tags": [
+        "dinosaur"
+      ],
+      "traits": [
+        "impliesPresence",
+        "isFragmentary",
+        "isUnexplained",
+        "isVisible"
+      ],
+      "isProperNoun": false,
+      "hasPossessiveEnding": true,
+      "titleName": "Kocaman İz",
+      "keepsakeName": "kocaman iz",
+      "habitat": [
+        "fernland"
+      ],
+      "interests": [
+        "dinosaurs"
+      ],
+      "keepsakeHasPossessiveEnding": false
+    },
+    {
+      "id": "object_ticking_egg_001",
+      "name": "tıkırdayan bir yumurta",
+      "description": "İçinden arada bir küçük bir tıkırtı gelen, ılık, benekli bir yumurta.",
+      "editorialNote": "26 Aralık 2026: yeni konu, Dinozorlar. Taslak, Batuhan okuyacak.",
+      "compatibleThemes": [
+        "courage",
+        "discovery"
+      ],
+      "tags": [
+        "dinosaur"
+      ],
+      "traits": [
+        "emitsSignal",
+        "isBeautiful",
+        "isAudible",
+        "isVisible"
+      ],
+      "isProperNoun": false,
+      "hasPossessiveEnding": false,
+      "titleName": "Tıkırdayan Yumurta",
+      "keepsakeName": "tıkırdayan yumurta",
+      "habitat": [
+        "fernland"
+      ],
+      "interests": [
+        "dinosaurs"
+      ]
+    },
+    {
+      "id": "object_note_bottle_001",
+      "name": "içinde kâğıt olan bir şişe",
+      "description": "Mantarı sıkı, kâğıdının yarısı ıslanıp silinmiş yeşil bir şişe.",
+      "editorialNote": "26 Aralık 2026: yeni konu, Korsanlar. Taslak, Batuhan okuyacak.",
+      "compatibleThemes": [
+        "courage",
+        "discovery"
+      ],
+      "tags": [
+        "pirate"
+      ],
+      "traits": [
+        "impliesPresence",
+        "isFragmentary",
+        "isUnexplained",
+        "isVisible"
+      ],
+      "isProperNoun": false,
+      "hasPossessiveEnding": false,
+      "titleName": "Yeşil Şişe",
+      "keepsakeName": "yeşil şişe",
+      "habitat": [
+        "harbor"
+      ],
+      "interests": [
+        "pirates"
+      ]
+    },
+    {
+      "id": "object_knotted_rope_001",
+      "name": "düğüm düğüm bir halat",
+      "description": "Birinin bağlamaya başlayıp yarıda bıraktığı, ucu açık bir gemi halatı.",
+      "editorialNote": "26 Aralık 2026: yeni konu, Korsanlar. Taslak, Batuhan okuyacak.",
+      "compatibleThemes": [
+        "courage",
+        "discovery"
+      ],
+      "tags": [
+        "pirate"
+      ],
+      "traits": [
+        "impliesPresence",
+        "isFragmentary",
+        "isBeautiful",
+        "isVisible"
+      ],
+      "isProperNoun": false,
+      "hasPossessiveEnding": false,
+      "titleName": "Düğümlü Halat",
+      "keepsakeName": "düğümlü halat",
+      "habitat": [
+        "harbor"
+      ],
+      "interests": [
+        "pirates"
+      ]
+    },
+    {
+      "id": "object_ship_lantern_001",
+      "name": "yanıp sönen bir gemi feneri",
+      "description": "Kimse dokunmadan bir yanıp bir sönen küçük bir gemi feneri.",
+      "editorialNote": "26 Aralık 2026: yeni konu, Korsanlar. Taslak, Batuhan okuyacak.",
+      "compatibleThemes": [
+        "courage",
+        "discovery"
+      ],
+      "tags": [
+        "pirate"
+      ],
+      "traits": [
+        "emitsSignal",
+        "isBeautiful",
+        "isUnexplained",
+        "isVisible"
+      ],
+      "isProperNoun": false,
+      "hasPossessiveEnding": true,
+      "titleName": "Gemi Feneri",
+      "keepsakeName": "gemi feneri",
+      "habitat": [
+        "harbor"
+      ],
+      "interests": [
+        "pirates"
+      ],
+      "keepsakeHasPossessiveEnding": true
+    },
+    {
+      "id": "object_lone_wheel_001",
+      "name": "tek başına bir tekerlek",
+      "description": "Ortası sarı, kenarı biraz aşınmış, eşi görünmeyen küçük bir tekerlek.",
+      "editorialNote": "26 Aralık 2026: yeni konu, Arabalar. Taslak, Batuhan okuyacak.",
+      "compatibleThemes": [
+        "courage",
+        "discovery"
+      ],
+      "tags": [
+        "car"
+      ],
+      "traits": [
+        "impliesPresence",
+        "isFragmentary",
+        "isVisible"
+      ],
+      "isProperNoun": false,
+      "hasPossessiveEnding": false,
+      "titleName": "Tek Tekerlek",
+      "keepsakeName": "tek tekerlek",
+      "habitat": [
+        "motorland"
+      ],
+      "interests": [
+        "cars"
+      ]
+    },
+    {
+      "id": "object_faded_sign_001",
+      "name": "yarısı silinmiş bir tabela",
+      "description": "Üstünde bir ok ve yarım bir resim kalmış, boyası solmuş küçük bir tabela.",
+      "editorialNote": "26 Aralık 2026: yeni konu, Arabalar. Taslak, Batuhan okuyacak.",
+      "compatibleThemes": [
+        "courage",
+        "discovery"
+      ],
+      "tags": [
+        "car"
+      ],
+      "traits": [
+        "impliesPresence",
+        "isFragmentary",
+        "isUnexplained",
+        "isVisible"
+      ],
+      "isProperNoun": false,
+      "hasPossessiveEnding": false,
+      "titleName": "Silik Tabela",
+      "keepsakeName": "silik tabela",
+      "habitat": [
+        "motorland"
+      ],
+      "interests": [
+        "cars"
+      ]
+    },
+    {
+      "id": "object_blinking_headlight_001",
+      "name": "göz kırpan bir far",
+      "description": "Bir kutunun içinde kendi kendine yanıp sönen küçük, yuvarlak bir far.",
+      "editorialNote": "26 Aralık 2026: yeni konu, Arabalar. Taslak, Batuhan okuyacak.",
+      "compatibleThemes": [
+        "courage",
+        "discovery"
+      ],
+      "tags": [
+        "car"
+      ],
+      "traits": [
+        "emitsSignal",
+        "isBeautiful",
+        "isUnexplained",
+        "isVisible"
+      ],
+      "isProperNoun": false,
+      "hasPossessiveEnding": false,
+      "titleName": "Göz Kırpan Far",
+      "keepsakeName": "göz kırpan far",
+      "habitat": [
+        "motorland"
+      ],
+      "interests": [
+        "cars"
+      ]
+    },
+    {
+      "id": "object_loose_crown_001",
+      "name": "taşı düşmüş bir taç",
+      "description": "Bir taşının yeri boş kalmış, kenarı biraz eğri küçük bir taç.",
+      "editorialNote": "26 Aralık 2026: yeni konu, Prensesler. Taslak, Batuhan okuyacak.",
+      "compatibleThemes": [
+        "courage",
+        "discovery"
+      ],
+      "tags": [
+        "palace"
+      ],
+      "traits": [
+        "impliesPresence",
+        "isFragmentary",
+        "isBeautiful",
+        "isVisible"
+      ],
+      "isProperNoun": false,
+      "hasPossessiveEnding": false,
+      "titleName": "Eğri Taç",
+      "keepsakeName": "eğri taç",
+      "habitat": [
+        "court"
+      ],
+      "interests": [
+        "princesses"
+      ]
+    },
+    {
+      "id": "object_half_invitation_001",
+      "name": "yarım kalmış bir davetiye",
+      "description": "Üstünde bir balon resmi olan, kimin yazdığı ve kimi çağırdığı belli olmayan bir davetiye.",
+      "editorialNote": "26 Aralık 2026: yeni konu, Prensesler. Taslak, Batuhan okuyacak.",
+      "compatibleThemes": [
+        "courage",
+        "discovery"
+      ],
+      "tags": [
+        "palace"
+      ],
+      "traits": [
+        "impliesPresence",
+        "isFragmentary",
+        "isUnexplained",
+        "isVisible"
+      ],
+      "isProperNoun": false,
+      "hasPossessiveEnding": false,
+      "titleName": "Yarım Davetiye",
+      "keepsakeName": "yarım davetiye",
+      "habitat": [
+        "court"
+      ],
+      "interests": [
+        "princesses"
+      ]
+    },
+    {
+      "id": "object_humming_teapot_001",
+      "name": "mırıldanan bir çaydanlık",
+      "description": "İçi boşken bile arada bir üç nota mırıldanan küçük, mavi bir çaydanlık.",
+      "editorialNote": "26 Aralık 2026: yeni konu, Prensesler. Taslak, Batuhan okuyacak.",
+      "compatibleThemes": [
+        "courage",
+        "discovery"
+      ],
+      "tags": [
+        "palace"
+      ],
+      "traits": [
+        "emitsSignal",
+        "isBeautiful",
+        "isAudible",
+        "isVisible"
+      ],
+      "isProperNoun": false,
+      "hasPossessiveEnding": false,
+      "titleName": "Mırıldanan Çaydanlık",
+      "keepsakeName": "mırıldanan çaydanlık",
+      "habitat": [
+        "court"
+      ],
+      "interests": [
+        "princesses",
+        "music"
       ]
     }
   ],
@@ -16891,6 +17874,50 @@
       "requires": {
         "discovery": [
           "treasure"
+        ]
+      }
+    },
+    {
+      "id": "topic_adventure_dinosaurs",
+      "mode": "adventure",
+      "name": "Dinozorlar",
+      "symbol": "lizard",
+      "requires": {
+        "setting": [
+          "dinosaurs"
+        ]
+      }
+    },
+    {
+      "id": "topic_adventure_pirates",
+      "mode": "adventure",
+      "name": "Korsanlar",
+      "symbol": "sailboat",
+      "requires": {
+        "setting": [
+          "pirates"
+        ]
+      }
+    },
+    {
+      "id": "topic_adventure_cars",
+      "mode": "adventure",
+      "name": "Arabalar",
+      "symbol": "car",
+      "requires": {
+        "setting": [
+          "cars"
+        ]
+      }
+    },
+    {
+      "id": "topic_adventure_princesses",
+      "mode": "adventure",
+      "name": "Prensesler",
+      "symbol": "crown",
+      "requires": {
+        "setting": [
+          "princesses"
         ]
       }
     }

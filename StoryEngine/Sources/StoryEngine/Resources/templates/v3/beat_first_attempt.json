@@ -891,6 +891,303 @@
       ],
       "lengthClass": "paired",
       "move": "a5_re_fap_02"
+    },
+    {
+      "id": "a5_di_fas_01",
+      "text": "{{child.name}} uzun bir dal buldu ve onunla uzandı. Tam değecekti ki dalın ucu eksildi. Yanındaki dinozor çiğniyordu. {{child.name}} elindeki kısacık dala baktı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "dinosaur"
+      ],
+      "lengthClass": "solo",
+      "move": "a5_di_fas_01"
+    },
+    {
+      "id": "a5_di_fas_02",
+      "text": "{{child.name}} en yakındaki dinozordan yardım istedi. Dinozor eğildi, kokladı ve {{child.name}}'in şapkasını yemeye başladı. Şapkayı geri almak epey sürdü. İş ise olduğu yerde kaldı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "dinosaur"
+      ],
+      "lengthClass": "solo",
+      "move": "a5_di_fas_02"
+    },
+    {
+      "id": "a5_di_fas_03",
+      "text": "{{child.name}} dinozorların yaptığı gibi omzuyla itti. Ayakları kaydı, kendini yerde buldu. Bir daha itti, bir daha oturdu. Pantolonunun arkası iyice tozlanmıştı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "dinosaur"
+      ],
+      "lengthClass": "solo",
+      "move": "a5_di_fas_03"
+    },
+    {
+      "id": "a5_di_fap_01",
+      "text": "{{child.name}} geniş bir yaprağı kürek gibi kullandı. İkinci kürekte yaprak yırtıldı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "dinosaur"
+      ],
+      "lengthClass": "paired",
+      "move": "a5_di_fap_01"
+    },
+    {
+      "id": "a5_di_fap_02",
+      "text": "{{child.name}} dinozorların izinden gitti. İzler dönüp dolaşıp aynı ağaca geldi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "dinosaur"
+      ],
+      "lengthClass": "paired",
+      "move": "a5_di_fap_02"
+    },
+    {
+      "id": "a5_di_fap_03",
+      "text": "{{child.name}} bütün gücüyle üfledi. Yalnızca yerdeki tüylü tohumlar uçtu, o kadar.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "dinosaur"
+      ],
+      "lengthClass": "paired",
+      "move": "a5_di_fap_03"
+    },
+    {
+      "id": "a5_pi_fas_01",
+      "text": "{{child.name}} \"Heyamola!\" diye bağırıp halata asıldı. Halat hiç direnmeden geldi, çünkü öbür ucu bağlı değildi. {{child.name}} geriye doğru üç adım attı ve bir minderin üstüne oturdu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "pirate"
+      ],
+      "lengthClass": "solo",
+      "move": "a5_pi_fas_01"
+    },
+    {
+      "id": "a5_pi_fas_02",
+      "text": "{{child.name}} haritayı önüne serip yolu izledi. On adım ileri, beş adım sağa. Vardıkları yerde yalnızca bir kova vardı. Haritayı ters tutmuşlardı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "pirate"
+      ],
+      "lengthClass": "solo",
+      "move": "a5_pi_fas_02"
+    },
+    {
+      "id": "a5_pi_fas_03",
+      "text": "{{child.name}} düğümü dişiyle değil, sabırla açmaya karar verdi. Bir ilmek çekti, iki ilmek sıkıştı. Bir daha çekti. Artık düğümün de bir düğümü vardı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "pirate"
+      ],
+      "lengthClass": "solo",
+      "move": "a5_pi_fas_03"
+    },
+    {
+      "id": "a5_pi_fap_01",
+      "text": "{{child.name}} bütün anahtarları denedi. Sonuncusu dönmedi bile, çünkü o bir çatal çıktı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "pirate"
+      ],
+      "lengthClass": "paired",
+      "move": "a5_pi_fap_01"
+    },
+    {
+      "id": "a5_pi_fap_02",
+      "text": "{{child.name}} martıya yol sordu. Martı bir yöne uçtu, sonra karşı yöne döndü.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "pirate"
+      ],
+      "lengthClass": "paired",
+      "move": "a5_pi_fap_02"
+    },
+    {
+      "id": "a5_pi_fap_03",
+      "text": "{{child.name}} fıçıyı yuvarladı. Fıçı bir tur attı ve eski yerine geldi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "pirate"
+      ],
+      "lengthClass": "paired",
+      "move": "a5_pi_fap_03"
+    },
+    {
+      "id": "a5_ca_fas_01",
+      "text": "{{child.name}} itti, araba değil ayakkabıları gitti. Dönüp öbür yandan itti. Bu kez de çorapları kaydı. Yerde iki uzun ayak izi vardı ve başka hiçbir şey değişmemişti.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "car"
+      ],
+      "lengthClass": "solo",
+      "move": "a5_ca_fas_01"
+    },
+    {
+      "id": "a5_ca_fas_02",
+      "text": "{{child.name}} parçaları yerine taktı ve geri çekildi. Silecekler korna çalıyordu, korna ise ışık yakıyordu. {{child.name}} başını kaşıdı. Bir şeyler çalışmıştı ama yanlış şeyler.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "car"
+      ],
+      "lengthClass": "solo",
+      "move": "a5_ca_fas_02"
+    },
+    {
+      "id": "a5_ca_fas_03",
+      "text": "{{child.name}} büyük bir mıknatıs aldı. Mıknatıs aradığı şeyi değil, bütün kaşıkları çekti. Kaşıklar bitince sıra bir tepsiye geldi. İşin kendisi hâlâ duruyordu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "car"
+      ],
+      "lengthClass": "solo",
+      "move": "a5_ca_fas_03"
+    },
+    {
+      "id": "a5_ca_fap_01",
+      "text": "{{child.name}} yolu ezberden gitti. Dört dönüş sonra başladıkları tabelanın önündeydiler.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "car"
+      ],
+      "lengthClass": "paired",
+      "move": "a5_ca_fap_01"
+    },
+    {
+      "id": "a5_ca_fap_02",
+      "text": "{{child.name}} vidayı iyice sıktı. Bir yanı oturdu, öbür yanı havaya kalktı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "car"
+      ],
+      "lengthClass": "paired",
+      "move": "a5_ca_fap_02"
+    },
+    {
+      "id": "a5_ca_fap_03",
+      "text": "{{child.name}} bir tahtadan yokuş yaptı. Tekerlek yokuşu çıktı, düşündü, geri indi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "car"
+      ],
+      "lengthClass": "paired",
+      "move": "a5_ca_fap_03"
+    },
+    {
+      "id": "a5_pa_fas_01",
+      "text": "{{child.name}} bütün anahtarları tek tek denedi. Biri dolabı açtı, biri piyanoyu. Biri de kurabiye kutusunu. O kapı ise kapalı kaldı. Kurabiyeler en azından tazeydi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "palace"
+      ],
+      "lengthClass": "solo",
+      "move": "a5_pa_fas_01"
+    },
+    {
+      "id": "a5_pa_fas_02",
+      "text": "{{child.name}} kitapta yazdığı gibi yaptı. Bir selam, iki adım geri, bir selam daha. Üçüncü selamda sırtı duvara değdi. Kitapta duvardan hiç söz etmiyordu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "palace"
+      ],
+      "lengthClass": "solo",
+      "move": "a5_pa_fas_02"
+    },
+    {
+      "id": "a5_pa_fas_03",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} uzun bir halının altına baktı. Halıyı kaldırdı, kaldırdı, halı bitmedi. Sonunda kendisi rulonun içinde kaldı. {{companion.name}} onu açmak için öbür uçtan çekti.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "settingTags": [
+        "palace"
+      ],
+      "lengthClass": "solo",
+      "move": "a5_pa_fas_03"
+    },
+    {
+      "id": "a5_pa_fap_01",
+      "text": "{{child.name}} şifreyi söyledi, sonra tersten söyledi. Kapı kibarca kapalı kaldı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "palace"
+      ],
+      "lengthClass": "paired",
+      "move": "a5_pa_fap_01"
+    },
+    {
+      "id": "a5_pa_fap_02",
+      "text": "{{child.name}} kuralı kitaptan okudu ve uyguladı. Meğer o sayfa çorba içmek içinmiş.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "palace"
+      ],
+      "lengthClass": "paired",
+      "move": "a5_pa_fap_02"
+    },
+    {
+      "id": "a5_pa_fap_03",
+      "text": "{{child.name}} borazanla yardım çağırdı. Mutfaktan üç aşçı geldi, hepsi de yemek getirdi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "palace"
+      ],
+      "lengthClass": "paired",
+      "move": "a5_pa_fap_03"
     }
   ]
 }

@@ -1093,6 +1093,204 @@
       "natureRequire": [
         "person"
       ]
+    },
+    {
+      "id": "a9_di_scs_01",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "İş bittiğinde {{child.name}} bir süre konuşmadı. Çevresinde ağır, sakin soluklar vardı. Dinozorlardan biri yaklaştı, yapılanı uzun uzun kokladı ve hiçbir yerini yemedi. {{companion.name}} gözlerini kocaman açtı. \"Bu,\" dedi, \"burada alabileceğin en büyük övgü.\"",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "settingTags": [
+        "dinosaur"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_di_scs_01"
+    },
+    {
+      "id": "a9_di_scs_02",
+      "text": "{{child.name}} son düğümü attı ve ipi bıraktı. İp gerildi, tuttu. O sırada sürü geçti, yer titredi, taşlar zıpladı. Toz indiğinde yaptıkları şey hâlâ ayaktaydı. {{child.name}} oturup ayakkabısındaki taşı çıkardı. Elleri titriyordu, ama bu kez sevinçten.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "dinosaur"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_di_scs_02"
+    },
+    {
+      "id": "a9_di_scs_03",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "Olmuştu. {{child.name}} defterini açtı ve \"Dinozorca büyüklükler\" sayfasının altına bir satır ekledi: \"Bugün yaptığımız iş, orta boy.\" {{companion.name}} okudu, kalemi istedi ve \"orta\"nın üstünü çizdi. Yerine koca harflerle \"kocaman\" yazdı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "settingTags": [
+        "dinosaur"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_di_scs_03"
+    },
+    {
+      "id": "a9_pi_scs_01",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "Oldu. {{child.name}} seyir defterini açıp boş bıraktığı satırı buldu. Bir an ne yazacağını bilemedi, çünkü olanlar o satıra sığmıyordu. Sonunda \"Hava güzel\" yazdı. {{companion.name}} okuyunca uzun uzun güldü. Kırk yılın bütün sayfalarında demek neler saklıydı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "settingTags": [
+        "pirate"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_pi_scs_01"
+    },
+    {
+      "id": "a9_pi_scs_02",
+      "text": "İpin son ilmeği çözülünce {{child.name}} elinde dümdüz bir halatla kaldı. Onca uğraş ve sonunda sıradan bir ip. Tayfa ise halata hazineye bakar gibi bakıyordu. Yaşlı kaptan onu aldı, özenle sardı ve duvardaki en iyi kancaya astı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "pirate"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_pi_scs_02"
+    },
+    {
+      "id": "a9_pi_scs_03",
+      "text": "Cevap doğru çıkınca kimse bağırmadı. Tayfa ayağa kalktı ve herkes şapkasını çıkardı. {{child.name}} arkasına döndü, birinin geldiğini sanmıştı. Arkasında kimse yoktu. Şapkalar onun içindi. Kulakları kızardı ama başını eğmedi, onlara selam verdi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "pirate"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_pi_scs_03"
+    },
+    {
+      "id": "a9_ca_scs_01",
+      "text": "{{child.name}} kolu çevirdi. Önce hiçbir şey olmadı, sonra her şey birden oldu: ışık yandı, kayış döndü, eski radyo tek bir şarkı çalmaya başladı. Kasabanın en yaşlı arabası şarkıyı tanıdı. \"Bunu elli yıldır duymamıştım,\" dedi ve farlarını yarıya indirdi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "car"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_ca_scs_01"
+    },
+    {
+      "id": "a9_ca_scs_02",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "Oldu ve bütün iş, bir vidayı yarım tur geri çevirmekmiş. {{child.name}} buna önce kızdı, sonra güldü. O yarım turu bulmak bütün günlerini almıştı. {{companion.name}} tamir defterine yazdı: \"Onarım, yarım tur. Düşünmek, bir gün.\"",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "settingTags": [
+        "car"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_ca_scs_02"
+    },
+    {
+      "id": "a9_ca_scs_03",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "İş tamamdı ama {{child.name}} ellerini silmeden önce bir kez daha denedi. Yine çalıştı. Üçüncüsünü yalnızca hoşuna gittiği için denedi. {{companion.name}} yanında sayıyordu. Sekizincide ikisi de artık denemediklerini, düpedüz oynadıklarını kabul etti.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "settingTags": [
+        "car"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_ca_scs_03"
+    },
+    {
+      "id": "a9_pa_scs_01",
+      "text": "Haber bütün pencerelere yayıldı ve pencereler birer birer açıldı. {{child.name}} aşağıda duruyordu, elinde bir önlük, yüzünde un gibi toz. Kral konuşma hazırlamıştı, kâğıdını kaybetti. \"Teşekkür ederiz,\" dedi yalnızca. Meğer hazırladığı üç sayfanın özeti de buymuş.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "palace"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_pa_scs_01"
+    },
+    {
+      "id": "a9_pa_scs_02",
+      "text": "{{child.name}} çözümü yüksek sesle okudu. Danışmanlar başlarını salladı, kâtip yazdı, biri hapşırdı. Sonra arka sıradan en küçük hizmetli elini kaldırdı. \"Ben anladım,\" dedi. {{child.name}} en çok buna sevindi, çünkü bu kez dilekçeye hiç gerek kalmamıştı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "palace"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_pa_scs_02"
+    },
+    {
+      "id": "a9_pa_scs_03",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "Bitti. Yüz yıllık soru, iki kişilik bir akşama sığmıştı. {{child.name}} kural kitabının boş sayfasını açtı ve oraya bir kural değil, bir soru yazdı. Bir sonraki merak eden için. {{companion.name}} altına küçük bir taç çizdi, biraz eğriydi.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "settingTags": [
+        "palace"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_pa_scs_03"
     }
   ]
 }

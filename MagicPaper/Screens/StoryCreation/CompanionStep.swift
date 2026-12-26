@@ -269,6 +269,12 @@ struct CompanionStep: View {
         case "kertenkele":      return "lizard"
         case "robot":           return "cpu"
         case "kelebek":         return "ladybug"
+        // Dört yeni konunun arkadaşları (26 Aralık 2026). Fare ve tay patide kalır.
+        case "dinozor":         return "lizard"
+        case "papağan":         return "bird"
+        case "araba":           return "car"
+        case "kamyonet":        return "truck.box"
+        case "prenses":         return "crown"
         // İnsan yol arkadaşları (28 Ekim 2026): mesleğin kendi simgesi.
         // Simgesiz bir tür ekranda teklif edilmiyor (`StoryChoiceSource.drawable`),
         // yani eşleme olmasa insan arkadaş karttan hiç seçilemezdi.

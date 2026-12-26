@@ -555,6 +555,130 @@
       ],
       "lengthClass": "paired",
       "move": "a5_re_obp_02"
+    },
+    {
+      "id": "a5_di_obp_01",
+      "text": "Ama buradaki her şey dinozorlara göreydi. {{child.name}}'in kolu yarı yola bile yetişmiyordu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "dinosaur"
+      ],
+      "lengthClass": "paired",
+      "move": "a5_di_obp_01"
+    },
+    {
+      "id": "a5_di_obp_02",
+      "text": "Ama bir dinozor tam yolun ortasında uyuyakalmıştı. Kuyruğunun ucu bile ağırdı.",
+      "requiredSlots": [],
+      "settingTags": [
+        "dinosaur"
+      ],
+      "lengthClass": "paired",
+      "move": "a5_di_obp_02"
+    },
+    {
+      "id": "a5_di_obp_03",
+      "text": "Ama her adımda yer sallanıyor, dizdikleri ne varsa yeniden dağılıyordu.",
+      "requiredSlots": [],
+      "settingTags": [
+        "dinosaur"
+      ],
+      "lengthClass": "paired",
+      "move": "a5_di_obp_03"
+    },
+    {
+      "id": "a5_pi_obp_01",
+      "text": "Ama halatların hepsi aynı renkteydi. Hangisinin nereye gittiğini kimse bilmiyordu.",
+      "requiredSlots": [],
+      "settingTags": [
+        "pirate"
+      ],
+      "lengthClass": "paired",
+      "move": "a5_pi_obp_01"
+    },
+    {
+      "id": "a5_pi_obp_02",
+      "text": "Ama korsanların sandığında tam altmış anahtar, buna karşılık tek bir kilit vardı.",
+      "requiredSlots": [],
+      "settingTags": [
+        "pirate"
+      ],
+      "lengthClass": "paired",
+      "move": "a5_pi_obp_02"
+    },
+    {
+      "id": "a5_pi_obp_03",
+      "text": "Ama kaptanın yazısı öyle kötüydü ki \"sağ\" mı \"sol\" mu, okunmuyordu.",
+      "requiredSlots": [],
+      "settingTags": [
+        "pirate"
+      ],
+      "lengthClass": "paired",
+      "move": "a5_pi_obp_03"
+    },
+    {
+      "id": "a5_ca_obp_01",
+      "text": "Ama vidaların hepsi aynı kutudaydı ve kutunun üstünde \"çeşitli\" yazıyordu.",
+      "requiredSlots": [],
+      "settingTags": [
+        "car"
+      ],
+      "lengthClass": "paired",
+      "move": "a5_ca_obp_01"
+    },
+    {
+      "id": "a5_ca_obp_02",
+      "text": "Ama kasabada herkes yardım etmek istiyor, bu yüzden herkes birbirinin önünde duruyordu.",
+      "requiredSlots": [],
+      "settingTags": [
+        "car"
+      ],
+      "lengthClass": "paired",
+      "move": "a5_ca_obp_02"
+    },
+    {
+      "id": "a5_ca_obp_03",
+      "text": "Ama tekerlekler hep yokuş aşağı gitmek istiyordu. İş ise yokuşun yukarısındaydı.",
+      "requiredSlots": [],
+      "settingTags": [
+        "car"
+      ],
+      "lengthClass": "paired",
+      "move": "a5_ca_obp_03"
+    },
+    {
+      "id": "a5_pa_obp_01",
+      "text": "Ama saray kuralları kitabı kocamandı. {{child.name}} daha kapağını kaldırırken yoruldu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "palace"
+      ],
+      "lengthClass": "paired",
+      "move": "a5_pa_obp_01"
+    },
+    {
+      "id": "a5_pa_obp_02",
+      "text": "Ama her kapının arkasından bir başka kapı çıkıyordu, o da kilitliydi.",
+      "requiredSlots": [],
+      "settingTags": [
+        "palace"
+      ],
+      "lengthClass": "paired",
+      "move": "a5_pa_obp_02"
+    },
+    {
+      "id": "a5_pa_obp_03",
+      "text": "Ama herkes kibarlıktan \"önce siz\" diyordu. Bu yüzden kimse başlamıyordu.",
+      "requiredSlots": [],
+      "settingTags": [
+        "palace"
+      ],
+      "lengthClass": "paired",
+      "move": "a5_pa_obp_03"
     }
   ]
 }

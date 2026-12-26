@@ -1031,6 +1031,186 @@
       "natureRequire": [
         "person"
       ]
+    },
+    {
+      "id": "a7_di_scs_01",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "Oldu. Çevredeki bütün ağır ayaklar bir anda durdu, sanki herkes bakıyordu. {{child.name}} ellerini çırptı, tozu havalandı. Sonra uzaktan kalın, uzun bir ses geldi. {{companion.name}} \"Seni kutluyorlar,\" dedi.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "settingTags": [
+        "dinosaur"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_di_scs_01"
+    },
+    {
+      "id": "a7_di_scs_02",
+      "text": "{{child.name}} geri çekilip yaptığına baktı. Çevredeki her şeyden küçüktü. Bir yavru dinozor geldi, başını yana eğdi ve yanına oturdu. Oradan kalkmaya da hiç niyeti yoktu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "dinosaur"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_di_scs_02"
+    },
+    {
+      "id": "a7_di_scs_03",
+      "text": "En büyük dinozor boynunu indirdi. {{child.name}} ilk kez onun gözünü yakından gördü, içinde kendisi vardı, minicik. Göz bir kez kırpıldı. {{child.name}} aynısını yaptı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "dinosaur"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_di_scs_03"
+    },
+    {
+      "id": "a7_pi_scs_01",
+      "text": "Oldu. Tayfa sevinince hep yaptığı şeyi yaptı ve şapkasını havaya attı. İnen şapkalar başka başlara kondu. {{child.name}}'in payına tüylü olan düştü. Şapka büyüktü ama kimse geri istemedi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "pirate"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_pi_scs_01"
+    },
+    {
+      "id": "a7_pi_scs_02",
+      "text": "{{child.name}} düğümün son ilmeğini çekti ve halat kendiliğinden açıldı. Bir an kimse konuşmadı. Sonra yaşlı korsan, \"Bunu masalıma ekliyorum,\" dedi. \"Ve hiç büyütmeden anlatacağım.\"",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "pirate"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_pi_scs_02"
+    },
+    {
+      "id": "a7_pi_scs_03",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} kaptan defterine tek bir satır yazdı: \"Yaptık.\" {{companion.name}} altına kendi izini bastı. Rüzgâr sayfayı çevirmek istedi. {{child.name}} elini üstüne koydu, mürekkep kuruyana kadar bekledi.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "settingTags": [
+        "pirate"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_pi_scs_03"
+    },
+    {
+      "id": "a7_ca_scs_01",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "Oldu. {{child.name}} elini geri çekti ve bekledi. Bir saniye, iki saniye, sonra o tanıdık ses: tıkır tıkır tıkır. {{companion.name}} gözlerini yumup dinledi. \"Müzik gibi,\" dedi. Hiçbir notası eksik değildi.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "settingTags": [
+        "car"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_ca_scs_01"
+    },
+    {
+      "id": "a7_ca_scs_02",
+      "text": "İş bitince yerde fazladan bir vida kalmıştı. {{child.name}} ona uzun uzun baktı. Her şeyi yeniden kontrol etti, hepsi sağlamdı. Vidayı cebine koydu. Her ustanın bir sırrı olurdu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "car"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_ca_scs_02"
+    },
+    {
+      "id": "a7_ca_scs_03",
+      "text": "{{child.name}} yolu açtığında arabalar geçmedi. Önce hepsi durdu, ona yol verdiler. {{child.name}} sağına baktı, soluna baktı, geniş adımlarla geçti. Karşıya varınca üç kısa korna duydu. Artık anlamını biliyordu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "car"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_ca_scs_03"
+    },
+    {
+      "id": "a7_pa_scs_01",
+      "text": "Oldu. Kral haberi duyunca koşarak geldi, tacı elinde, terlikleri ayağındaydı. \"Nasıl yaptınız?\" diye sordu. {{child.name}} anlattı. Kral dinledi, sonra kâtibine döndü. \"Hepsini yaz,\" dedi, \"yanıldıkları yerleri de.\"",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "palace"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_pa_scs_01"
+    },
+    {
+      "id": "a7_pa_scs_02",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} işi bitirdiğinde ona bir madalya uzattılar. {{child.name}} madalyanın ipini ölçtü, ikiye kesti. Yarısını {{companion.name}} için bağladı. Madalya biraz küçük durdu ama iki boyunda birden parladı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "settingTags": [
+        "palace"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_pa_scs_02"
+    },
+    {
+      "id": "a7_pa_scs_03",
+      "text": "Portredeki o ciddi yüzler sanki biraz gevşemişti. {{child.name}} geriye çekilip yaptığına baktı, sonra onlara. \"Artık gülebilirsiniz,\" dedi. Borazancı bir nota kaçırdı ve ilk gülen o oldu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "palace"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_pa_scs_03"
     }
   ]
 }

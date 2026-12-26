@@ -41,7 +41,9 @@ final class CompanionNatureTests: XCTestCase {
                       "ne olduğunu söylemeyen kayıt: \(silent.map(\.id.rawValue).sorted())")
         XCTAssertEqual(
             Set(catalog.companions.filter { $0.nature == .fantastic }.map(\.type)),
-            ["ejderha", "robot"],
+            // 26 Aralık 2026: iki masal arabası ve Prenses Lale. Prenses bir
+            // insan mesleği değil, masal kişisi; evdeki kimseyi temsil etmiyor.
+            ["ejderha", "robot", "araba", "kamyonet", "prenses"],
             "masal yaratıkları değişti; etiket bir vaattir, gözden geçirilmeli")
         XCTAssertTrue(catalog.companions.contains { $0.nature == .animal })
     }
@@ -212,7 +214,8 @@ final class InterestReachabilityTests: XCTestCase {
     /// tutulabiliyor; liste on beşe çıktı.
     func testTheOfferedListIsWhatEveryBandCanActuallyKeep() {
         XCTAssertEqual(selector.availableInterests(catalog: catalog).map(\.id.rawValue),
-                       ["animals", "space", "sea", "music", "magic", "nature", "robots", "sports", "jobs",
+                       ["animals", "space", "dinosaurs", "princesses", "cars", "sea", "music", "magic",
+                        "nature", "robots", "sports", "pirates", "jobs",
                         "science", "history", "country", "city", "sky", "treasure"])
     }
 

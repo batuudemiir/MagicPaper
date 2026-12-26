@@ -1274,6 +1274,393 @@
       "natureRequire": [
         "person"
       ]
+    },
+    {
+      "id": "a9_di_cms_01",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} dönüş yolunu, kalan suyunu ve gölgenin boyunu kontrol etti. Hepsi yeterliydi. Sonra bunların hiçbirinin asıl soru olmadığını fark edip güldü. Asıl soru \"yapacak mıyım?\" idi. Defterini kapattı, çantasına koydu ve {{companion.name}}'e döndü. \"Yapacağım,\" dedi.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "settingTags": [
+        "dinosaur"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_di_cms_01"
+    },
+    {
+      "id": "a9_di_cms_02",
+      "text": "Yaşlı bir dinozor aynı ağacın yapraklarını bitirmek için bütün öğleden sonrayı harcamıştı. {{child.name}} onu izledi. Hiç durmamış, hiç acele etmemişti. Ağaçta tek yaprak kalmıştı. \"Biz de öyle yaparız,\" dedi {{child.name}}. \"Bir yaprak, sonra bir yaprak.\"",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "dinosaur"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_di_cms_02"
+    },
+    {
+      "id": "a9_di_cms_03",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "\"Bunu yapacak daha büyük biri yok mu?\" diye sordu {{child.name}}. {{companion.name}} çevresine baktı. Büyük çoktu, hepsi de uyuyordu. {{child.name}} omuzlarını silkti ve çantasını bir taşın üstüne bıraktı. \"Peki,\" dedi, \"o zaman uyanık olanlar yapacak.\"",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "settingTags": [
+        "dinosaur"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_di_cms_03"
+    },
+    {
+      "id": "a9_di_cmp_01",
+      "text": "{{child.name}} geniş bir yaprağın arkasına yapılacakları yazdı. Bir dinozor listeyi yemeye kalkınca ezberledi. Artık yaprağa gerek yoktu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "dinosaur"
+      ],
+      "lengthClass": "paired",
+      "move": "a9_di_cmp_01"
+    },
+    {
+      "id": "a9_di_cmp_02",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "\"Boyum yetmezse aklım yeter,\" dedi {{child.name}}. {{companion.name}} buna güldü, ama yine de ona sırtını dayayacağı bir yer açtı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "settingTags": [
+        "dinosaur"
+      ],
+      "lengthClass": "paired",
+      "move": "a9_di_cmp_02"
+    },
+    {
+      "id": "a9_di_cmp_03",
+      "text": "{{child.name}} çantasından en sağlam ipini çıkardı, düğümünü iki kez denedi. \"Bu gün dinozorlu bir gün,\" dedi, \"hazırlıklı olalım.\"",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "dinosaur"
+      ],
+      "lengthClass": "paired",
+      "move": "a9_di_cmp_03"
+    },
+    {
+      "id": "a9_pi_cms_01",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} korsan yasasına bir madde ekledi: \"Başlanan iş, moladan sonra da olsa bitirilir.\" Altına adını yazdı, {{companion.name}} şahit oldu. Yasa artık on sekiz maddeydi ve ilk kez bir maddesini herkes anlıyordu. {{child.name}} kalemi kulağının arkasına koydu, işe döndü.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "settingTags": [
+        "pirate"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_pi_cms_01"
+    },
+    {
+      "id": "a9_pi_cms_02",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "\"Altın çıkmazsa ne olacak?\" diye sordu {{companion.name}}. {{child.name}} bunu daha önce düşünmüştü. Altın çıkarsa taşıması zor olurdu. Çıkmazsa yine de cevabı öğrenmiş olurlardı. \"O zaman daha hafif döneriz,\" dedi ve fenerini doldurup kapağını sıkıca kapattı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "settingTags": [
+        "pirate"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_pi_cms_02"
+    },
+    {
+      "id": "a9_pi_cms_03",
+      "text": "Gemi düdüğü çaldı, tayfa sofraya koştu. Balık çorbasının kokusu {{child.name}}'in burnuna kadar geldi. Bir an tereddüt etti. Sonra çantasından bir parça peksimet çıkardı ve ikiye böldü. \"Çorba beklesin,\" dedi. \"Şimdi bırakırsak nerede kaldığımızı unuturuz.\"",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "pirate"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_pi_cms_03"
+    },
+    {
+      "id": "a9_pi_cmp_01",
+      "text": "{{child.name}} haritayı katlayıp şapkasının içine koydu. Artık vazgeçmek için önce şapkasını çıkarması gerekecekti, bunu da yapmaya niyeti yoktu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "pirate"
+      ],
+      "lengthClass": "paired",
+      "move": "a9_pi_cmp_01"
+    },
+    {
+      "id": "a9_pi_cmp_02",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "\"Kaptan ne derse o olur,\" dedi {{companion.name}}. \"Kaptan kim?\" {{child.name}} çevresine baktı. Herkes ona bakıyordu.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "settingTags": [
+        "pirate"
+      ],
+      "lengthClass": "paired",
+      "move": "a9_pi_cmp_02"
+    },
+    {
+      "id": "a9_pi_cmp_03",
+      "text": "{{child.name}} seyir defterine tarihi yazdı, saati yazdı, sonra kalemi durdu. Sonuç satırını boş bıraktı. Onu akşam dolduracaktı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "pirate"
+      ],
+      "lengthClass": "paired",
+      "move": "a9_pi_cmp_03"
+    },
+    {
+      "id": "a9_ca_cms_01",
+      "text": "{{child.name}} tamir kitabını açtı. Birinci adım, \"Önce çayını iç\" diyordu. {{child.name}} çay içmiyordu, su içti. İkinci adım, \"Sonra acele etme\" idi. Bunu da yaptı. Üçüncü adıma geçtiğinde bardağını kenara koymuş, kollarını sıvamış, işin içine girmişti bile.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "car"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_ca_cms_01"
+    },
+    {
+      "id": "a9_ca_cms_02",
+      "text": "Kasabanın en yeni arabası, \"Bunu yenisiyle değiştirsek?\" diye sordu. {{child.name}} elindeki parçaya baktı. Üstünde çizikler, bir köşesinde küçük bir isim vardı. Biri ona isim yazacak kadar değer vermişti. \"Önce onarmayı deneyeceğim,\" dedi ve bezini aldı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "car"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_ca_cms_02"
+    },
+    {
+      "id": "a9_ca_cms_03",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} yapılacakları üçe ayırdı: bildikleri, sorması gerekenler, düşününce bulacakları. Üçüncü liste en uzunuydu. {{companion.name}} buna biraz üzüldü. {{child.name}} ise kalemini o listenin başına koydu. \"En güzeli bu,\" dedi. \"Buradan başlayacağız.\"",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "settingTags": [
+        "car"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_ca_cms_03"
+    },
+    {
+      "id": "a9_ca_cmp_01",
+      "text": "{{child.name}} yedek parçaları, yedek ipi ve bir de yedek planı kontrol etti. Yedek planda yalnızca \"yeniden dene\" yazıyordu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "car"
+      ],
+      "lengthClass": "paired",
+      "move": "a9_ca_cmp_01"
+    },
+    {
+      "id": "a9_ca_cmp_02",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "\"Bizde kimse yolda bırakılmaz,\" dedi {{companion.name}}. {{child.name}} bunu bir kural olarak değil, bir söz olarak duydu ve başını salladı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "settingTags": [
+        "car"
+      ],
+      "lengthClass": "paired",
+      "move": "a9_ca_cmp_02"
+    },
+    {
+      "id": "a9_ca_cmp_03",
+      "text": "{{child.name}} kolundaki saati çıkarıp cebine koydu. Bu işin ne kadar süreceğine saat değil, iş karar verecekti.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "car"
+      ],
+      "lengthClass": "paired",
+      "move": "a9_ca_cmp_03"
+    },
+    {
+      "id": "a9_pa_cms_01",
+      "text": "{{child.name}}'e resmî bir unvan önerdiler: Büyük Araştırma Nazırı. Unvan güzeldi, yanında bir de şapka vardı. {{child.name}} şapkayı denedi, aynaya baktı, geri verdi. \"Unvansız da araştırabilirim,\" dedi. \"Ama şu büyüteci alabilir miyim?\" Büyüteç onda kaldı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "palace"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_pa_cms_01"
+    },
+    {
+      "id": "a9_pa_cms_02",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "Danışmanlar bunun yüz yıldır çözülemediğini söyledi. {{child.name}} yüz yıl boyunca kaç kişinin denediğini sordu. Kimse cevap vermedi, kayıtlara bakıldı. Kimse denememişti. \"O zaman ilk biz deneriz,\" dedi {{child.name}}. {{companion.name}} kayıt defterine tarihi yazdı ve altını çizdi.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "settingTags": [
+        "palace"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_pa_cms_02"
+    },
+    {
+      "id": "a9_pa_cms_03",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "\"Yanlış yaparsam bütün saray görecek,\" dedi {{child.name}}. {{companion.name}} ona portreleri gösterdi. Hepsinin altında küçük küçük boya düzeltmeleri vardı, dikkatli bakınca görülüyordu. {{child.name}} uzun süre baktı. Sonra kollarını sıvadı. \"Görsünler,\" dedi.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "settingTags": [
+        "palace"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_pa_cms_03"
+    },
+    {
+      "id": "a9_pa_cmp_01",
+      "text": "{{child.name}} pelerini iade etti, yerine bir önlük istedi. Terziler şaşırdı ama önlüğün cebine küçük bir taç işlemeden duramadılar.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "palace"
+      ],
+      "lengthClass": "paired",
+      "move": "a9_pa_cmp_01"
+    },
+    {
+      "id": "a9_pa_cmp_02",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "\"Emir değil, rica,\" dedi {{child.name}} ve kendi adını listenin başına yazdı. Bir an sonra altında ikinci bir imza vardı, {{companion.name}}.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "settingTags": [
+        "palace"
+      ],
+      "lengthClass": "paired",
+      "move": "a9_pa_cmp_02"
+    },
+    {
+      "id": "a9_pa_cmp_03",
+      "text": "{{child.name}} kural kitabını kapattı, sonra yeniden açtı. En arkada boş bir sayfa vardı. Belki de herkes için bırakılmıştı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "palace"
+      ],
+      "lengthClass": "paired",
+      "move": "a9_pa_cmp_03"
     }
   ]
 }
