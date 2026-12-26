@@ -1,6 +1,7 @@
 # Masal oyunları: tasarım
 
-Durum: Batuhan onayladı (25 Aralık 2026).
+Durum: Batuhan onayladı (25 Aralık 2026). Eşleştirme ve 3-6. oyunlar için güncel öneri:
+`2026-12-26-yeni-masal-oyunlari-design.md` (Batuhan 26 Aralık'ta Tık sesi'ni çıkardı).
 Oynatılabilir örnek: https://claude.ai/artifact/WtKGGT338mku4QSnEsC1iy (Yol işareti, Damla, Kâğıt sahne, Yorganı ört).
 
 ## Ne ve neden
