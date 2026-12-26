@@ -25,7 +25,7 @@ flowchart TD
 
 | # | Nerede | Ne zaman kilitlenir | Çocuğun gördüğü | Kod |
 |---|---|---|---|---|
-| 1 | Masal yaz (alt çubuk daire, ana sayfa daveti ve dünya karoları, Bana sürpriz yap) | Günün ücretsiz masalı yazıldıktan sonra ikinci yeni masal | "Bugünün masalı yazıldı" · birincil **Kitaplığa bak**, ikincil "Büyükler için" | `MPAppState.startStoryCreation` → `.unlimitedTextStories` |
+| 1 | Masal yaz (alt çubuk daire, ana sayfa daveti ve dünya karoları, Bana sürpriz yap) | Günün ücretsiz masalı yazıldıktan sonra ikinci yeni masal | "Bugünün masalı yazıldı" · **Kitaplığa bak**, "Şimdi değil" ve küçük "Büyükler için: planlara bak" (ebeveyn kapısı, sonra Paywall; 26 Aralık 2026) | `MPAppState.startStoryCreation` → `.unlimitedTextStories` |
 | 2 | Masal ailem'e ikinci kişi ekleme; masal yazarken ikinci kişiyi seçme | Ücretsiz pay 1 kişi | "Masal ailem" · Büyüklere göster | `FamilyCharactersView`, `startStoryCreation` → `.familyCast` |
 | 3 | İkinci çocuk profili (Profil "Ekle", Ayarlar "Profil ekle") | Ücretsiz pay 1 çocuk | "Yeni bir çocuk" · Büyüklere göster | `KidCornerView`, `SettingsView` → `.multipleChildren` |
 | 4 | Vitrin dışı klasik ya da Original (Masallar, Kitaplık) | Vitrin ücretsiz: haftanın seçkisi, Uyku vakti rafı ve **günün masalı** (ana sayfa kartındaki Original ve Masallar'daki günün klasiği, 21 Kasım); gerisi Premium | "Büyüklerle açılan bir masal" | `MPAppState.readClassic` / `readOriginal` → `.classicLibrary` |

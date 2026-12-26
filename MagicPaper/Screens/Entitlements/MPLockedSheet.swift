@@ -8,13 +8,16 @@ import SwiftUI
 /// şeyi istetmek, çocuğa doğrudan satış çağrısı sayılabilir (AB UCPD Ek I
 /// madde 28, İngiltere DMCC Ek 20 paragraf 30). Ebeveyn bunu Büyükler için
 /// odasında kendisi görür (`MPLockedInterest`); satış orada, kapının arkasında.
+/// Tek ek yol (karar: Batuhan 26 Aralık 2026): masal hakkı bitince masalı çoğu
+/// zaman aile yazdığı için küçük bir "Büyükler için: planlara bak" satırı durur.
+/// Yetişkine seslenir, fiyat yazmaz ve ebeveyn kapısından geçer.
 /// Ücretsiz masal hakkı yenilenene kadar bekleme metni saat göstermez.
 struct MPLockedSheet: View {
     let capability: Capability
     @EnvironmentObject private var app: MPAppState
 
     var body: some View {
-        MPSheet(onClose: close) {
+        MPSheet(onClose: close, fitsContent: true) {
             VStack(alignment: .leading, spacing: MP.S.x4) {
                 MascotSays(mascot: copy.mascot, text: copy.ragi, mascotWidth: 72)
                 Text(copy.title)
@@ -39,6 +42,11 @@ struct MPLockedSheet: View {
                     MPButton(title: "Şimdi değil", kind: .ghost, fullWidth: true, action: close)
                 } else {
                     MPButton(title: "Tamam", fullWidth: true, action: close)
+                }
+                if MPLockedCopy.offersPlans(capability) {
+                    MPButton(title: MPLockedCopy.plansTitle, systemImage: "lock.fill",
+                             kind: .ghost, size: .small) { app.openPlansFromLock() }
+                        .accessibilityIdentifier("locked.plans")
                 }
             }
         }
@@ -115,6 +123,15 @@ struct MPLockedCopy: Equatable {
     let ragi: String
     let title: String
     let message: String
+
+    /// Yetişkine seslenen tek satır; çocuğa "iste" ya da "göster" demez.
+    static let plansTitle = "Büyükler için: planlara bak"
+
+    /// Yalnızca masal hakkı bitince: o anda telefonu çoğu zaman aile tutuyor.
+    /// Öbür kilitlere çocuk kendi dokunuyor; oralarda satır yok.
+    static func offersPlans(_ capability: Capability) -> Bool {
+        capability == .unlimitedTextStories
+    }
 
     init(_ capability: Capability) {
         switch capability {
