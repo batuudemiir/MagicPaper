@@ -31,8 +31,10 @@ final class MPAppState: ObservableObject {
     @Published var creationFriendID: String?
 
     @Published var showPaywall = false
-    /// "Profilini düzenle" penceresi açık olan çocuk (23 Kasım 2026, `ProfileAvatarPicker`).
+    /// "Profilini düzenle" sayfası açık olan çocuk (`ProfileAvatarPage`).
     @Published var avatarPickerProfileID: UUID?
+    /// Seçilen resim şövaleden Profil'deki yerine uçuyor; konunca kart onu gösterir.
+    @Published var avatarInFlight = false
     @Published var readerStory: Story?
     /// Masal sonundan ana sayfaya dönen kitabın uçuşu; bitince `nil`.
     @Published var endingFlight: EndingFlight?

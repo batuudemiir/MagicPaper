@@ -208,7 +208,7 @@ struct KidCornerView: View {
     }
 
     /// Çocuğun tek kimlik kartı. Kartın tamamı "Profilini düzenle"
-    /// penceresini açar; alttaki yazılı ipucu ve avatarın kalemi bunu söyler.
+    /// sayfasını açar; alttaki yazılı ipucu ve avatarın kalemi bunu söyler.
     private func identityCard(_ profile: UserProfile) -> some View {
         let layout = typeSize.isAccessibilitySize
             ? AnyLayout(VStackLayout(alignment: .leading, spacing: MPSpacing.md))
@@ -221,6 +221,8 @@ struct KidCornerView: View {
                 // Profil resmi her zaman bir yüz (seçilmediyse Tarçın), bu yüzden
                 // ipucu hep "Profilini düzenle" (9 Aralık incelemesi).
                 ProfilePhoto(avatarID: avatarID, size: 96)
+                    .opacity(app.avatarInFlight ? 0 : 1)
+                    .mpGlobalFrame { ProfileFlight.shared.card = $0 }
                     .overlay(alignment: .bottomTrailing) {
                         if let starLevel { MPStarLevelArt(level: starLevel, size: 36) }
                     }

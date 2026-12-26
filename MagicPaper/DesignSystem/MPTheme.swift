@@ -1371,6 +1371,20 @@ enum MP {
         }
         /// "Kim okuyor?"da seçilen yüzün ana sayfaya varışı.
         static let faceFlight = 0.6
+        /// Profili düzenle (`ProfileEditMotion`), saniye: tuval çevrilir, arkadaş
+        /// tepeyle gelir, resim Profil'deki yerine uçar, ev boyanır ve büyür.
+        enum ProfileBeat {
+            static let flip: Double = 0.42
+            static let flipTotal: Double = 1.1
+            static let friendMove: Double = 0.5
+            static let lift: Double = 0.1
+            static let land: Double = 0.72
+            static let flightTotal: Double = 1.3
+            static let paint: Double = 0.75
+            static let grow: Double = 1.1
+            /// Kaydedince evin sevinci; sayfa bundan sonra kapanır.
+            static let cheer: Double = 0.7
+        }
         /// Akşam sırasında gökyüzünün koyulaşması ve ayın doğuşu.
         static let nightRise = Animation.easeInOut(duration: 1.2)
         /// Masal türü karosu: resim derinleşir, sayfa bu anda açılır.

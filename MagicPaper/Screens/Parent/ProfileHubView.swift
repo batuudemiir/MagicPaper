@@ -15,8 +15,9 @@ struct ProfileHubView: View {
 
     var body: some View {
         ParentWorldPage(MPParentHeader(title: liveProfile.name, subtitle: "\(liveProfile.mpAgeRange.shortLabel) yaş",
-                                       onBack: { app.router.parentRoute = nil }), sky: .lilac) { stage in
-            ChildHouseScene(name: liveProfile.name, wall: liveProfile.mpColor,
+                                       onBack: { app.router.parentRoute = nil }), sky: .lilac,
+                        sceneHeight: ChildHouseScene.height) { stage in
+            ChildHouseScene(name: liveProfile.name, colorIndex: liveProfile.mpColorIndex, ageRange: liveProfile.mpAgeRange,
                             avatarID: HeroLookStore().look(for: profile.id)?.avatar, stage: stage)
         } content: {
             ParentSection(title: "Profil") {

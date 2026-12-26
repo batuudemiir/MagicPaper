@@ -129,6 +129,8 @@ Dört aşama da yazıldı (3. aşama nadir büyük anlar, 4. aşama diğer ekran
 | Okuma ve uyku | Ay sürüklenir, gök kararır, evin ışıkları söner; süre bir mumdur, uzar kısalır | Tepe dünyası |
 | Ayarlar | Her çocuk tepede bir ev, sırayla yükselir | Tepe dünyası |
 | Alt ayarlar | Tepe döner, ortadaki şekil işini bir kez yapar (dokununca yine); bölümler sırayla gelir, satır simgeleri bir kez kıpırdar | Tepe dünyası |
+| Profilini düzenle (çocuk) | Arkadaş seçince tepe döner, gök onun rengini alır, arkadaş kendi hareketini yapar; resim seçince şövaledeki tuval çevrilir. Kaydedince resim Profil'deki yerine uçar | Tepe dünyası |
+| Profili düzenle (ebeveyn) | Boya evin çatısından aşağı akar, yaş büyüdükçe eve pencere eklenir, ad tabelaya harf harf yazılır. Kaydedince ev zıplar | Tepe dünyası |
 | Boş durumlar (`MPStateView`) ve konuşan Ragi (`MascotSays`) | Ragi dokununca tepki verir | 1 |
 | İlk açılış ve açılış perdesi | Kendi dili var; Ragi'nin yeni eklemlerini kendiliğinden alır | 1 |
 

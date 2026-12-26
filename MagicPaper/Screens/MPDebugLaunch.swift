@@ -61,7 +61,7 @@ enum MPDebugLaunch {
         defaults.string(forKey: "mpHomeScene").flatMap(HomeScenePhase.init(rawValue:))
     }
     static var opensPaywall: Bool { defaults.bool(forKey: "mpOpenPaywall") }
-    /// `mpOpenAvatarPicker`: Profil'de "Profilini düzenle" açık (CI ekran görüntüleri, 23 Kasım).
+    /// `mpOpenAvatarPicker`: "Profilini düzenle" açık (CI ekran görüntüleri, 23 Kasım).
     static var opensAvatarPicker: Bool { defaults.bool(forKey: "mpOpenAvatarPicker") }
     /// `mpOpenMenu`: ana sayfanın menüsü açık; `mpOpenJourney`: Okuma yolculuğum (23 Kasım).
     static var opensMenu: Bool { defaults.bool(forKey: "mpOpenMenu") }

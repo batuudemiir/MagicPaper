@@ -52,7 +52,7 @@ Where an older doc disagrees with that plan, the plan wins.
 - Parent account: Google + Apple sign-in, required in onboarding.
 - Action color #6A47B8. Fonts: Baloo 2 + Nunito.
 - Mascot: raccoon "Ragi".
-- Masal sonu ve profil resmi (karar: 24 Kasım 2026, Batuhan; İrem'in 21-24 Kasım tasarımlarının aktarımı): masal sonunda tek eylem "Ana sayfaya dön"; "Bir masal daha" yok, çocuğa okuma süresi gösterilmez, ana sayfanın akşam kartı okunduktan sonra yeni masal önermez (masal bitirmek bir olay). Profil resmi masal arkadaşlarının yüzlerinden (Tarçın, Kestane); Ragi maskottur, profil resmi olmaz.
+- Masal sonu ve profil resmi (karar: 24 Kasım 2026, Batuhan; İrem'in 21-24 Kasım tasarımlarının aktarımı): masal sonunda tek eylem "Ana sayfaya dön"; "Bir masal daha" yok, çocuğa okuma süresi gösterilmez, ana sayfanın akşam kartı okunduktan sonra yeni masal önermez (masal bitirmek bir olay). Profil resmi masal arkadaşlarının yüzlerinden (Tarçın, Kestane); Ragi maskottur, profil resmi olmaz. Resim "Profilini düzenle" tam sayfasında seçilir (`ProfileAvatarPage`; karar: 26 Aralık 2026, Batuhan), ebeveyn ad, renk ve yaşı `ProfileEditView`'da değiştirir.
 
 ---
 
