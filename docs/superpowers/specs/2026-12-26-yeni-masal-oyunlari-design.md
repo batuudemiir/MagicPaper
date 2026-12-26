@@ -1,6 +1,7 @@
 # Yeni masal oyunları: tasarım
 
-Durum: Batuhan'ın onayını bekliyor (26 Aralık 2026).
+Durum: On oyunu Batuhan seçti (26 Aralık 2026). Masallara dağılımı koordinatörün geçici kararı;
+Batuhan henüz onaylamadı, isterse değişir.
 Oynanabilir örnek: https://claude.ai/artifact/DsbEBsnQDeMPpRK4gAxfga
 Önceki belge: `2026-12-25-masal-oyunlari-design.md`. Oradaki akış, ortak kurallar, süre sınırı,
 ebeveyn anahtarı ve erişilebilirlik burada da geçerli. Bu belge yalnız değişeni ve ekleneni yazar.
