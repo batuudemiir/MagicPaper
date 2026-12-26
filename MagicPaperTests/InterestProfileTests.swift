@@ -169,10 +169,13 @@ final class InterestProfileTests: XCTestCase {
     /// ve Meslekler her banda girdi", "ulaşılabilir ilgi listesi (Tarih, Ülkeler,
     /// Şehirler)") listeyi on beşe çıkardı. Beklenti o gün güncellenmişti ama
     /// main'e ulaşmadı; CI 25 Kasım'da yakaladı.
+    ///
+    /// Dört yeni konu (26 Aralık 2026) listeyi on dokuza çıkardı: Dinozorlar,
+    /// Prensesler, Arabalar ve Korsanlar artık her yaşta yazılabiliyor.
     func testTheServiceOffersWhatReachesEveryBand() {
         let offered = OfflineStoryService.shared.interestChoices()
-        XCTAssertEqual(offered.map(\.id), ["animals", "space", "sea", "music", "magic", "nature", "robots", "sports", "jobs", "science", "history", "country", "city", "sky", "treasure"])
-        XCTAssertEqual(offered.map(\.name), ["Hayvanlar", "Uzay", "Deniz", "Müzik", "Sihir", "Doğa", "Robotlar", "Spor", "Meslekler", "Bilim", "Tarih", "Ülkeler", "Şehirler", "Gökyüzü", "Hazine"])
+        XCTAssertEqual(offered.map(\.id), ["animals", "space", "dinosaurs", "princesses", "cars", "sea", "music", "magic", "nature", "robots", "sports", "pirates", "jobs", "science", "history", "country", "city", "sky", "treasure"])
+        XCTAssertEqual(offered.map(\.name), ["Hayvanlar", "Uzay", "Dinozorlar", "Prensesler", "Arabalar", "Deniz", "Müzik", "Sihir", "Doğa", "Robotlar", "Spor", "Korsanlar", "Meslekler", "Bilim", "Tarih", "Ülkeler", "Şehirler", "Gökyüzü", "Hazine"])
         XCTAssertTrue(StoryChoiceSources.current.interestChoices() == offered)
     }
 
