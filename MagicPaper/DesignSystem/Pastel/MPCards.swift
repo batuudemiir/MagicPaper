@@ -186,6 +186,8 @@ struct MPSectionHeader<Leading: View, Trailing: View>: View {
     var titleArt: Image? = nil
     @ViewBuilder var leading: Leading
     @ViewBuilder var trailing: Trailing
+    /// Gece kâğıdında yazı açılır (`pageInk`).
+    @Environment(\.pageInk) private var ink
 
     var body: some View {
         VStack(alignment: .leading, spacing: MPSpacing.xxs) {
@@ -196,13 +198,13 @@ struct MPSectionHeader<Leading: View, Trailing: View>: View {
                 } else {
                     Text(LocalizedStringKey(title))
                         .mpText(area == .kid ? .section : .section)
-                        .foregroundStyle(MPColor.textPrimary)
+                        .foregroundStyle(ink.title)
                         .fixedSize(horizontal: false, vertical: true)
                         .accessibilityAddTraits(.isHeader)
                 }
                 Spacer(minLength: MPSpacing.sm)
                 if let note {
-                    Text(note).mpText(.supporting).monospacedDigit().foregroundStyle(MPColor.textSecondary)
+                    Text(note).mpText(.supporting).monospacedDigit().foregroundStyle(ink.muted)
                         .accessibilityLabel(noteSpoken ?? note)
                 }
                 if let link {
@@ -211,7 +213,7 @@ struct MPSectionHeader<Leading: View, Trailing: View>: View {
                             Text(LocalizedStringKey(link.title)).mpText(.supporting)
                             MPIcon("chevron.right", size: MP.G.xs, weight: .bold)
                         }
-                        .foregroundStyle(MPColor.actionPrimary)
+                        .foregroundStyle(ink.action)
                         // Dokunma alanı büyük, başlık satırını uzatmaz.
                         .contentShape(Rectangle().inset(by: -MPSpacing.md))
                     }
@@ -220,7 +222,7 @@ struct MPSectionHeader<Leading: View, Trailing: View>: View {
                 trailing
             }
             if let subtitle {
-                Text(LocalizedStringKey(subtitle)).mpText(.footnote).foregroundStyle(MPColor.textSecondary)
+                Text(LocalizedStringKey(subtitle)).mpText(.footnote).foregroundStyle(ink.muted)
                     .fixedSize(horizontal: false, vertical: true)
             }
         }

@@ -65,27 +65,29 @@ struct HomeListRow: View {
     var iconMove: MPIconMove? = nil
     let action: () -> Void
 
+    @Environment(\.pageInk) private var ink
+
     var body: some View {
         Button(action: action) {
             HStack(spacing: MPSpacing.md) {
                 MPIconTile(systemImage: systemImage, tone: tone, size: MPSize.iconTile - MPSpacing.xxs)
                     .mpIconMove(iconMove)
                 VStack(alignment: .leading, spacing: MPSpacing.xxs) {
-                    Text(LocalizedStringKey(title)).mpText(.cardTitle).foregroundStyle(MPColor.textPrimary)
+                    Text(LocalizedStringKey(title)).mpText(.cardTitle).foregroundStyle(ink.title)
                     Text(LocalizedStringKey(subtitle))
-                        .mpText(.supporting).foregroundStyle(MPColor.textSecondary)
+                        .mpText(.supporting).foregroundStyle(ink.muted)
                         .fixedSize(horizontal: false, vertical: true)
                 }
                 Spacer(minLength: MPSpacing.xs)
                 MPIcon("chevron.right", size: MP.G.sm, weight: .semibold)
-                    .foregroundStyle(MPColor.textSecondary)
+                    .foregroundStyle(ink.muted)
                     .frame(width: MPSize.circleButton - MPSpacing.sm, height: MPSize.circleButton - MPSpacing.sm)
-                    .overlay(Circle().strokeBorder(MPColor.borderKid, lineWidth: 2))
+                    .overlay(Circle().strokeBorder(ink.isNight ? ink.muted : MPColor.borderKid, lineWidth: 2))
                     .accessibilityHidden(true)
             }
             .padding(MPSpacing.md)
             .frame(minHeight: MPSize.choiceRowKid)
-            .background(MP.C.surfaceSunken, in: RoundedRectangle(cornerRadius: MPRadius.card, style: .continuous))
+            .background(ink.isNight ? ink.card : MP.C.surfaceSunken, in: RoundedRectangle(cornerRadius: MPRadius.card, style: .continuous))
             .overlay {
                 if emphasized {
                     RoundedRectangle(cornerRadius: MPRadius.card, style: .continuous)

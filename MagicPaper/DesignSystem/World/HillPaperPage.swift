@@ -12,7 +12,10 @@ struct RoomSky {
     var isNight = false
     /// Sahnenin ayı (282'lik genişlikte, tepenin üstünden yukarı); yıldızlar ondan uzak durur.
     var moon: CGPoint?
+    /// Çocuk sayfası uyku vaktinde: tepenin kâğıdı da gece rengidir.
+    var hasNightPaper = false
 
+    var paper: Color { hasNightPaper ? MP.C.Meadow.paper[HomeScenePhase.gece.index] : MP.C.Room.paper }
     var ink: Color { isNight ? MP.C.Room.white : MPColor.textPrimary }
 
     static let night = RoomSky(color: MP.C.Room.night, isNight: true)
@@ -21,6 +24,13 @@ struct RoomSky {
     static let hedgehog = RoomSky(color: MP.C.World.hedgehogSky)
     static let bear = RoomSky(color: MP.C.World.bearSky)
     static let cat = RoomSky(color: MP.C.World.catSky)
+
+    /// Çocuk sayfasının göğü: gündüz kendi rengi, uyku vaktinde bütün sayfalarda aynı gece.
+    static func kid(_ color: Color, isNight: Bool, scene: CGFloat) -> RoomSky {
+        guard isNight else { return RoomSky(color: color) }
+        return RoomSky(color: MP.C.Meadow.sky[HomeScenePhase.gece.index], isNight: true,
+                       moon: CGPoint(x: 240, y: scene - 12), hasNightPaper: true)
+    }
 
     /// Uyku saatinin göğü: gün batımından geceye.
     static func evening(_ darkness: Double, moon: CGPoint? = nil) -> RoomSky {
@@ -36,6 +46,8 @@ struct RoomStage: Equatable {
     /// Tepenin üstündeki sahnenin ve altındaki payın (adlar, günler) boyu, birim.
     let scene: CGFloat
     let apron: CGFloat
+    /// Sahne saatin altından çıktı: süren hareketler durur.
+    var isAway = false
 
     /// Geniş ekranda şekiller büyür ama sahne ekranı kaplamaz.
     var unit: CGFloat { min(max(width, 1) / 282, 1.7) }
@@ -56,6 +68,14 @@ struct RoomStage: Equatable {
     var wheel: UnitPoint { UnitPoint(x: 0.5, y: (crest + radius) / max(height, 1)) }
 }
 
+/// Sayfaya dışarıdan "şuraya kaydır" isteği; `anchor` yoksa başa döner.
+struct HillScroll: Equatable {
+    var id = 0
+    var anchor: String?
+
+    mutating func go(_ anchor: String? = nil) { self = HillScroll(id: id + 1, anchor: anchor) }
+}
+
 /// Başlık ve sahne göğün üstünde, içerik tepenin kâğıdında. Kaydırınca gök saatin
 /// altından olduğu gibi geçer; aşağı çekince yine gök görünür, beyaz boşluk açılmaz.
 struct HillPaperPage<Header: View, Stage: View, Content: View>: View {
@@ -64,6 +84,8 @@ struct HillPaperPage<Header: View, Stage: View, Content: View>: View {
     private let apron: CGFloat
     private let spacing: CGFloat
     private let bottomPadding: CGFloat
+    private let rises: Bool
+    private let scroll: HillScroll
     private let header: Header
     private let scene: (RoomStage) -> Stage
     private let content: Content
@@ -73,8 +95,10 @@ struct HillPaperPage<Header: View, Stage: View, Content: View>: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.ragiHoldsStill) private var holdsStill
 
+    /// - Parameter rises: tepe dönerek değil aşağıdan yükselerek gelir (çocuk sayfaları).
     init(sky: RoomSky, sceneHeight: CGFloat = 104, apron: CGFloat = 0,
          spacing: CGFloat = MPSpacing.section, bottomPadding: CGFloat = MPSpacing.xxxl,
+         rises: Bool = false, scroll: HillScroll = HillScroll(),
          @ViewBuilder header: () -> Header,
          @ViewBuilder scene: @escaping (RoomStage) -> Stage,
          @ViewBuilder content: () -> Content) {
@@ -83,6 +107,8 @@ struct HillPaperPage<Header: View, Stage: View, Content: View>: View {
         self.apron = apron
         self.spacing = spacing
         self.bottomPadding = bottomPadding
+        self.rises = rises
+        self.scroll = scroll
         self.header = header()
         self.scene = scene
         self.content = content()
@@ -93,32 +119,42 @@ struct HillPaperPage<Header: View, Stage: View, Content: View>: View {
     var body: some View {
         GeometryReader { geo in
             let inset = geo.safeAreaInsets
-            let stage = RoomStage(width: geo.size.width + inset.leading + inset.trailing, scene: sceneHeight, apron: apron)
-            ScrollView(showsIndicators: false) {
-                VStack(spacing: 0) {
+            let stage = RoomStage(width: geo.size.width + inset.leading + inset.trailing, scene: sceneHeight, apron: apron,
+                                  isAway: pastSky)
+            ScrollViewReader { reader in
+                ScrollView(showsIndicators: false) {
                     VStack(spacing: 0) {
-                        header
+                        VStack(spacing: 0) {
+                            header
+                                .padding(.leading, MPSpacing.screenH + inset.leading)
+                                .padding(.trailing, MPSpacing.screenH + inset.trailing)
+                                .padding(.top, inset.top + MPSpacing.lg)
+                                .padding(.bottom, MPSpacing.sm)
+                                // Bulut ve ay başlığın arkasına taşabilir.
+                                .zIndex(1)
+                            hillside(stage)
+                        }
+                        .background { skyLayers }
+                        .mpTracksScene($pastSky)
+
+                        VStack(alignment: .leading, spacing: spacing) { content }
                             .padding(.leading, MPSpacing.screenH + inset.leading)
                             .padding(.trailing, MPSpacing.screenH + inset.trailing)
-                            .padding(.top, inset.top + MPSpacing.lg)
-                            .padding(.bottom, MPSpacing.sm)
-                            // Bulut ve ay başlığın arkasına taşabilir.
-                            .zIndex(1)
-                        hillside(stage)
+                            .padding(.top, MPSpacing.lg)
+                            .padding(.bottom, bottomPadding)
+                            .frame(maxWidth: .infinity, minHeight: geo.size.height / 2, alignment: .topLeading)
+                            .background(sky.paper)
                     }
-                    .background { skyLayers }
-                    .mpTracksScene($pastSky)
-
-                    VStack(alignment: .leading, spacing: spacing) { content }
-                        .padding(.leading, MPSpacing.screenH + inset.leading)
-                        .padding(.trailing, MPSpacing.screenH + inset.trailing)
-                        .padding(.top, MPSpacing.lg)
-                        .padding(.bottom, bottomPadding)
-                        .frame(maxWidth: .infinity, minHeight: geo.size.height / 2, alignment: .topLeading)
-                        .background(MP.C.Room.paper)
+                    .id(Self.top)
+                }
+                .ignoresSafeArea(edges: [.top, .horizontal])
+                .onChange(of: scroll) { _, request in
+                    // Bölüm sayfayla birlikte kuruluyor olabilir: kaydırma bir sonraki turda.
+                    DispatchQueue.main.async {
+                        withAnimation(MP.M.gated(MP.M.base)) { reader.scrollTo(request.anchor ?? Self.top, anchor: .top) }
+                    }
                 }
             }
-            .ignoresSafeArea(edges: [.top, .horizontal])
             .overlay(alignment: .top) {
                 MPStatusBarBackdrop(visible: pastSky)
             }
@@ -127,15 +163,18 @@ struct HillPaperPage<Header: View, Stage: View, Content: View>: View {
         .background {
             VStack(spacing: 0) {
                 skyLayers
-                MP.C.Room.paper
+                sky.paper
             }
             .ignoresSafeArea()
         }
+        .environment(\.pageInk, HomeInk(isNight: sky.hasNightPaper))
         .onAppear {
             guard !landed else { return }
             if still { landed = true } else { withAnimation(MP.M.Hill.roll) { landed = true } }
         }
     }
+
+    private static var top: String { "hill-page-top" }
 
     private var skyLayers: some View {
         ZStack {
@@ -146,17 +185,21 @@ struct HillPaperPage<Header: View, Stage: View, Content: View>: View {
     }
 
     private func hillside(_ stage: RoomStage) -> some View {
-        ZStack(alignment: .topLeading) {
+        let waits = !(landed || still)
+        let sunk = waits && rises ? 60 * stage.unit : 0
+        return ZStack(alignment: .topLeading) {
             RoomAir(stage: stage, isNight: sky.isNight, moon: sky.moon, still: still || pastSky)
             Circle()
-                .fill(MP.C.Room.paper)
+                .fill(sky.paper)
                 .frame(width: stage.radius * 2, height: stage.radius * 2)
                 .position(x: stage.middle, y: stage.crest + stage.radius)
+                .offset(y: sunk)
                 .accessibilityHidden(true)
             // Sahne tepeyle birlikte döner ve yerine oturur.
             scene(stage)
                 .frame(width: stage.width, height: stage.height, alignment: .topLeading)
-                .rotationEffect(.radians(landed || still ? 0 : 0.42), anchor: stage.wheel)
+                .rotationEffect(.radians(waits && !rises ? 0.42 : 0), anchor: stage.wheel)
+                .offset(y: sunk)
         }
         .frame(width: stage.width, height: stage.height, alignment: .topLeading)
         .clipShape(OpenSky())
