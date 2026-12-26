@@ -71,18 +71,18 @@ struct RagiStudioView: View {
     }
 
     /// Masal sonu örnek masalla (`-mpRagiEnding YES`). Oyunlara bakmak için:
-    /// `-mpEndingGame sign|drop|paperStage|blanket`, `-mpEndingFriend tarcin|yildiz|...`.
-    /// `blanket` uyku sonunu açar; arkadaş verilmezse kahraman Ragi'dir.
+    /// `-mpEndingGame sign|drop|bells|...` (`StoryGame`), `-mpEndingFriend tarcin|yildiz|...`.
+    /// `blanket` ve `stars` uyku sonunu açar; arkadaş verilmezse kahraman Ragi'dir.
     private var endingPreview: some View {
         let defaults = UserDefaults.standard
         let game = defaults.string(forKey: "mpEndingGame").flatMap(StoryGame.init(rawValue:)) ?? .paperStage
         let friend = defaults.string(forKey: "mpEndingFriend").flatMap(WorldFriend.init(rawValue:))
         var origin = StoryOrigin(seed: "", blueprintID: "", settingID: "setting_forest_001",
                                  companionID: friend?.companionID ?? "", discoveryID: "", fingerprint: "", catalogVersion: "")
-        origin.modeID = game == .blanket ? StoryMode.bedtime.rawValue : StoryMode.adventure.rawValue
+        origin.modeID = game.isNight ? StoryMode.bedtime.rawValue : StoryMode.adventure.rawValue
         return StoryEndingLeaf(story: Story(title: "Ay'ın Bahçesi", childName: "İrem", theme: .fantasy, language: .turkish,
                                             origin: origin),
-                               theme: game == .blanket ? .night : .cream, accent: MPColor.actionPrimary, isCurrent: true,
+                               theme: game.isNight ? .night : .cream, accent: MPColor.actionPrimary, isCurrent: true,
                                studioGame: game, onClose: {})
             .environmentObject(app)
             .onAppear { MPBadgeNews.shared.fresh = MPDebugLaunch.badgeEnding.map { [$0] } ?? [] }

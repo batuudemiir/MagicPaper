@@ -2,16 +2,25 @@ import SwiftUI
 
 /// Oyunun çiziminin bildiği her şey.
 struct StoryGameScene {
-    let cast: EndingCast
+    var cast: EndingCast
     /// Tekrar okumada başlangıç düzenini değiştirir.
     let seed: Int
     let settingID: String?
     /// Okuyan çocuğun yaşı; bilinmiyorsa `nil`.
     let age: Int?
+    /// Masalın resimleri ve yeni kelimeleri.
+    let tale: StoryGameTale
     let space: StoryGameSpace
     let safe: EdgeInsets
     /// Hareketi Azalt kapalı mı.
     let lively: Bool
+
+    /// Aynı sahne, başka bir arkadaşla.
+    func with(_ friend: WorldFriend) -> StoryGameScene {
+        var scene = self
+        scene.cast = EndingCast(hero: .friend(friend), mode: cast.mode, childName: "")
+        return scene
+    }
 }
 
 /// Gündüz oyunu: kazanılanların üstünde ayrı bir katman, aynı tepe dünyası. Biten oyun
@@ -22,6 +31,7 @@ struct StoryGameView: View {
     let seed: Int
     let settingID: String?
     var age: Int?
+    var tale = StoryGameTale()
     /// Yaprak güvenli alanı bulamazsa okuyucununki geçerli.
     var readerSafeTop: CGFloat = 0
     let homeTitle: String
@@ -41,8 +51,8 @@ struct StoryGameView: View {
             let safe = insets(outer)
             let size = CGSize(width: outer.size.width,
                               height: outer.size.height + outer.safeAreaInsets.top + outer.safeAreaInsets.bottom)
-            let scene = StoryGameScene(cast: cast, seed: seed, settingID: settingID, age: age, space: StoryGameSpace(size: size), safe: safe,
-                                       lively: !reduceMotion && !holdsStill)
+            let scene = StoryGameScene(cast: cast, seed: seed, settingID: settingID, age: age, tale: tale,
+                                       space: StoryGameSpace(size: size), safe: safe, lively: !reduceMotion && !holdsStill)
             ZStack(alignment: .topLeading) {
                 // Boş yere dokunmak ya da sürüklemek sayfayı çevirmez.
                 cast.earnedSky
@@ -77,8 +87,8 @@ struct StoryGameView: View {
         .accessibilityIdentifier("story-game")
         .environmentObject(host)
         .task(id: scenePhase) {
-            // Damlada beklemek işin kendisi, Kâğıt sahnenin yanlışı yok.
-            host.helps = ![.drop, .paperStage].contains(game)
+            // Damlada beklemek işin kendisi; kelebeğin ve Kâğıt sahnenin doğrusu yok.
+            host.helps = ![.drop, .butterfly, .paperStage].contains(game)
             if scenePhase == .active { await host.watch() }
         }
         .onChange(of: host.isDone) { _, done in
@@ -111,7 +121,12 @@ struct StoryGameView: View {
         case .retrace: RetraceGameStage(scene: scene)
         case .bells: BellsGameStage(scene: scene)
         case .shadow: ShadowGameStage(scene: scene)
-        default: PaperStageStage(scene: scene)
+        case .butterfly: ButterflyGameStage(scene: scene)
+        case .sharing: SharingGameStage(scene: scene)
+        case .order: OrderGameStage(scene: scene)
+        case .syllables: SyllableGameStage(scene: scene)
+        // Uyku oyunları gece yaprağında oynanır, buraya gelmez.
+        case .paperStage, .blanket, .stars: PaperStageStage(scene: scene)
         }
     }
 }

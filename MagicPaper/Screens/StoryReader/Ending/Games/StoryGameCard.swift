@@ -8,11 +8,19 @@ struct StoryGameCard: View {
     @State private var art: UIImage?
     @Environment(\.dynamicTypeSize) private var typeSize
 
-    private var artName: String {
+    /// Karttaki çizim; `nil`: kelebek kodda çizilir.
+    static func artName(_ game: StoryGame) -> String? {
         switch game {
         case .sign: "game_plank_arrow_r1"
         case .drop: "v4_green_leaf_r1"
-        default: "mp-story-spot-paper-kite-r1"
+        case .twoSides: "v4_l2_kivrik_yaprak_arka_r1"
+        case .steps, .syllables: "v4_round_stopping_stone_r1"
+        case .retrace: "v4_leaflike_handkerchief_r1"
+        case .bells: "mp-story-spot-silver-bell-r1"
+        case .shadow: "mp-story-spot-old-lantern-r1"
+        case .sharing: "v4_blackberry_fruit_r1"
+        case .butterfly: nil
+        case .order, .paperStage, .blanket, .stars: "mp-story-spot-paper-kite-r1"
         }
     }
 
@@ -44,13 +52,15 @@ struct StoryGameCard: View {
             + Text(LocalizedStringKey(StoryGameCopy.cardDetail(game))))
         .accessibilityAddTraits(.isButton)
         .accessibilityIdentifier("story-game-card")
-        .task { art = await StoryGameArt.load([artName], side: 160)[artName] }
+        .task { if let name = Self.artName(game) { art = await StoryGameArt.load([name], side: 160)[name] } }
     }
 
     private var picture: some View {
         ZStack {
             Circle().fill(MP.C.introPaper)
-            if let art {
+            if game == .butterfly {
+                PaperButterfly(strokes: [], unit: MP.S.tapMin * 0.8 / PaperButterfly.size.width, fold: 1, flap: 1)
+            } else if let art {
                 Image(uiImage: art).resizable().scaledToFit()
                     // Ok uçlu tahta tepside ters durur; kartta düz görünür.
                     .scaleEffect(x: game == .sign ? -1 : 1)

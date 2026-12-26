@@ -34,9 +34,6 @@ enum StoryGame: String, CaseIterable, Equatable, Codable {
     /// Yıldızları uyut: uykuda.
     case stars
 
-    /// Yazılmış oyunlar; öbürleri hiçbir masala seçilmez.
-    static let built: Set<StoryGame> = [.sign, .drop, .twoSides, .steps, .retrace, .bells, .shadow, .paperStage, .blanket]
-
     var isNight: Bool { self == .blanket || self == .stars }
 
     // MARK: - Masalın kendi oyunu
@@ -74,7 +71,7 @@ enum StoryGame: String, CaseIterable, Equatable, Codable {
             if age >= 4, pictures >= 3 { games.append(.order) }
             if age >= 5, hasWord { games.append(.syllables) }
         }
-        return games.filter(built.contains) + [.paperStage]
+        return games + [.paperStage]
     }
 
     // MARK: - Seçim
@@ -84,7 +81,6 @@ enum StoryGame: String, CaseIterable, Equatable, Codable {
 
     /// Gündüz oyunu. `keepsOwn`: Patikadaşlar kitabı, oyunu o masalın işidir.
     static func day(own: StoryGame?, keepsOwn: Bool, pool: [StoryGame], story: UUID, history: StoryGameHistory) -> StoryGame {
-        let own = own.flatMap { built.contains($0) ? $0 : nil }
         let before = history.days.last { $0.story == story }?.game
         if let own, keepsOwn {
             // Yeniden okunan kitapta kendi oyunu ile "Önce ne oldu?" sırayla gelir.
@@ -97,7 +93,7 @@ enum StoryGame: String, CaseIterable, Equatable, Codable {
 
     /// Uykuda Yorganı ört ile Yıldızları uyut sırayla gelir.
     static func night(history: StoryGameHistory) -> StoryGame {
-        history.nights.last?.game == .blanket && built.contains(.stars) ? .stars : .blanket
+        history.nights.last?.game == .blanket ? .stars : .blanket
     }
 
     /// En uzun süredir görülmeyen; hiç görülmemişler arasında masalın kimliği seçer.

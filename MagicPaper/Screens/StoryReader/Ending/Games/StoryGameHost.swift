@@ -10,7 +10,7 @@ final class StoryGameHost: ObservableObject {
     /// Artınca kahraman kendi hareketini oynar.
     @Published var cheer = 0
 
-    /// Sıradaki iş kendiliğinden olabilir mi: Damla ve Kâğıt sahnede olamaz.
+    /// Sıradaki iş kendiliğinden olabilir mi: Damla, Kelebek ve Kâğıt sahnede olamaz.
     var helps = true
     var speaks = true
     var locale = Locale(identifier: "tr_TR")
@@ -71,7 +71,7 @@ final class StoryGameHost: ObservableObject {
         Task {
             try? await Task.sleep(for: .seconds(seconds))
             var waited = 0.0
-            while speaks, MPSpeech.shared.isSpeaking, waited < 6, !isClosed {
+            while speaks, MPSpeech.shared.isSpeaking, waited < 10, !isClosed {
                 try? await Task.sleep(for: .milliseconds(100))
                 waited += 0.1
             }

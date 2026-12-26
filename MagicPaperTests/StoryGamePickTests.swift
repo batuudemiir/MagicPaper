@@ -38,7 +38,6 @@ final class StoryGamePickTests: XCTestCase {
                     let pool = StoryGame.pool(age: age, pictures: pictures, hasWord: word)
                     XCTAssertTrue(pool.contains(.paperStage))
                     XCTAssertEqual(Set(pool).count, pool.count)
-                    XCTAssertTrue(StoryGame.built.isSuperset(of: pool))
                     XCTAssertFalse(pool.contains(where: \.isNight))
                 }
             }
@@ -90,11 +89,11 @@ final class StoryGamePickTests: XCTestCase {
         _ = next(&history, own: .drop)
         for _ in 0..<3 {
             let night = StoryGame.night(history: history)
-            XCTAssertTrue(night.isNight && StoryGame.built.contains(night))
+            XCTAssertTrue(night.isNight)
             history.add(night, story: UUID())
         }
         XCTAssertNotEqual(next(&history, own: .drop), .drop, "geceler dinlenmeden sayılmaz")
-        if StoryGame.built.contains(.stars) { XCTAssertEqual(history.nights.map(\.game), [.blanket, .stars, .blanket]) }
+        XCTAssertEqual(history.nights.map(\.game), [.blanket, .stars, .blanket])
     }
 
     func testAnOldOrBrokenHistoryStillGivesAGame() throws {
@@ -120,7 +119,7 @@ final class StoryGamePickTests: XCTestCase {
         XCTAssertEqual(history.entries.count, StoryGameHistory.limit)
     }
 
-    func testEveryShippedStoryGetsABuiltGame() throws {
+    func testEveryShippedStoryGetsAGame() throws {
         let payload = try XCTUnwrap(JSONSerialization.jsonObject(with: P56BundledSource.bundledBytes()) as? [String: Any])
         let books = try XCTUnwrap(payload["books"] as? [[String: Any]])
         XCTAssertEqual(books.count, 90)
@@ -130,8 +129,7 @@ final class StoryGamePickTests: XCTestCase {
         }
         for blueprint in try ContentCatalogLoader().load().catalog.blueprints {
             let family = try XCTUnwrap(blueprint.family, "\(blueprint.id)")
-            let own = try XCTUnwrap(StoryGame.own(blueprintID: "\(blueprint.id)", family: family))
-            XCTAssertTrue(StoryGame.built.contains(own), "\(blueprint.id)")
+            XCTAssertNotNil(StoryGame.own(blueprintID: "\(blueprint.id)", family: family), "\(blueprint.id)")
         }
     }
 
@@ -144,5 +142,40 @@ final class StoryGamePickTests: XCTestCase {
         }
         XCTAssertTrue(catalog.blueprints.contains { $0.arc == .bedtime })
         XCTAssertNil(OfflineStoryService.family(of: "bp_yeni_001", in: catalog))
+    }
+
+    // MARK: - Masaldan oyuna geçenler
+
+    /// Masallar'ın her masalında, metninde geçen ve hecelenebilen tek bir kelime var.
+    func testEveryTaleHasItsOwnWord() throws {
+        let url = try XCTUnwrap(Bundle.main.url(forResource: "classics_catalog", withExtension: "json"))
+        let tales = try JSONDecoder().decode(ClassicsCatalogFile.self, from: Data(contentsOf: url)).tales
+        let words = StoryGameWords.all, turkish = Locale(identifier: "tr_TR")
+        XCTAssertEqual(Set(words.map(\.id)), Set(tales.map(\.id)))
+        XCTAssertEqual(Set(words.map(\.term)).count, words.count)
+        for word in words {
+            let tale = try XCTUnwrap(tales.first { $0.id == word.id })
+            XCTAssertEqual(tale.slug, word.tale)
+            XCTAssertTrue(TurkishSyllables.fits(word.term), word.term)
+            XCTAssertFalse(word.meaning.isEmpty, word.term)
+            for narration in [ClassicNarration.soft, .classic] {
+                let text = tale.text(narration).pages.joined(separator: " ").lowercased(with: turkish)
+                XCTAssertTrue(text.split { !$0.isLetter }.contains(Substring(word.surface)), "\(word.tale): \(word.surface)")
+            }
+            let story = ClassicReading.story(for: tale, narration: .soft, childID: nil, childName: "Elif", savedPage: nil)
+            XCTAssertEqual(StoryGameTale(story: story, spells: true).words.map(\.term), [word.term])
+            XCTAssertTrue(StoryGameTale(story: story, spells: false).words.isEmpty)
+        }
+    }
+
+    func testAStoryKeepsItsOwnWordsAndPictures() {
+        var pages = (0..<5).map { StoryPage(title: "", text: "Sayfa \($0). Devamı var.", imagePrompt: "", imageFileName: $0 == 1 ? nil : "resim\($0)") }
+        pages[2].words = [StoryWord(id: "a", term: "siper etmek", meaning: "Korumak", surface: "siper"),
+                          StoryWord(id: "b", term: "fener", meaning: "Işık", surface: "fener"),
+                          StoryWord(id: "b", term: "fener", meaning: "Işık", surface: "feneri")]
+        let story = Story(title: "Deneme", childName: "Elif", theme: .fantasy, language: .turkish, status: .completed, pages: pages)
+        let tale = StoryGameTale(story: story, spells: true)
+        XCTAssertEqual(tale.words, [.init(term: "fener", meaning: "Işık")])
+        XCTAssertEqual(tale.pictures.map(\.sentence), ["Sayfa 0.", "Sayfa 3.", "Sayfa 4."])
     }
 }

@@ -14,6 +14,10 @@ enum StoryGameCopy {
         case .retrace: "Dönüş yolunu sen bul"
         case .bells: "Zilleri sen çal"
         case .shadow: "Gölgeyi sen büyüt"
+        case .butterfly: "Kelebeği sen boya"
+        case .sharing: "Böğürtlenleri sen paylaştır"
+        case .order: "Resimleri sen sırala"
+        case .syllables: "Heceleri sen diz"
         default: "Masalı sen anlat"
         }
     }
@@ -89,7 +93,44 @@ enum StoryGameCopy {
     static let shadowIsSmall = line("golge_kuculdu", "Minicik oldu! Fener uzakta kaldı.")
     static let shadowDone = line("golge_bitti", "Fener yakınsa gölge kocaman, uzaksa minicik.")
 
-    // Yorganı ört: gecede ses yok, yalnızca yazı.
+    // Kelebeğin kanadı
+    static let wingStart = line("kelebek_basla", "Bir kanadı boya, öbürünü kâğıt yapsın.")
+    static let wingSame = line("kelebek_ayni", "İki kanat aynı oldu!")
+    static let wingFlies = line("kelebek_ucuyor", "Uçuyor!")
+    static let wingDone = line("kelebek_bitti", "Başıma kondu! Hiç kıpırdamıyorum.")
+
+    // Böğürtlen sofrası
+    static let shareStart = line("sofra_basla", "Altı böğürtlen topladım. Hepimize eşit olsun.")
+    /// Tabağa konan böğürtlenin sırası, birden altıya.
+    static let counts = [line("sayi_1", "Bir tane."), line("sayi_2", "İki tane."), line("sayi_3", "Üç tane."),
+                         line("sayi_4", "Dört tane."), line("sayi_5", "Beş tane."), line("sayi_6", "Altı tane.")]
+    static let shareUneven = line("sofra_esit_degil", "Eşit olmadı. En az kimde var?")
+    static let shareTwoEach = line("sofra_ikiser", "Herkese iki tane düştü. Afiyet olsun!")
+    static let shareGuest = line("sofra_misafir", "Bir arkadaş daha geldi! Dört böğürtlen kaldı.")
+    static let shareOneEach = line("sofra_birer", "Herkese bir tane düştü. Afiyet olsun!")
+    static let shareDone = line("sofra_bitti", "Kâsede hiç kalmadı!")
+
+    // Önce ne oldu?
+    static let orderStart = line("sira_basla", "Resimler karışmış. Önce hangisi oldu?")
+    static let orderThen = line("sira_sonra", "Peki sonra?")
+    static let orderLast = line("sira_son", "Ya en sonunda?")
+    static let orderMixed = line("sira_karisti", "Sıra karıştı. İnen resimleri yeniden as.")
+    static let orderDone = line("sira_bitti", "Masalı baştan sona dizdin.")
+
+    // Heceden köprü
+    static let bridgeStart = line("hece_basla", "Heceleri sırayla suya koy, üstünden geçeyim.")
+    static let bridgeOther = line("hece_oteki", "Kelimeye bak. Sırada hangi hece var?")
+    static let bridgeCross = line("hece_gec", "Geçiyorum!")
+    static let bridgeNext = line("hece_yeni", "Bir su daha var. Bu kelimeyle geçelim.")
+    static let bridgeDone = line("hece_bitti", "Kelimenin üstünden yürüdüm!")
+
+    /// Masalın kendi cümlesi ve kelimesi; kaydı olmaz, cihazın sesi okur.
+    static func fromStory(_ sentence: String) -> MPVoiceLine { line("masaldan", sentence) }
+    static func spoken(_ word: String) -> MPVoiceLine { line("kelime", word) }
+
+    // Uykuda ses yok, yalnızca yazı.
+    static let nightStars = "Beş yıldız uyumamış. Dokun, uyusunlar."
+    static let nightStarsDone = "Beş yıldız da uyudu."
     static let nightBlanket = "Üstünü örter misin?"
     static let nightLamp = "Feneri de söndürelim."
 
@@ -101,6 +142,10 @@ enum StoryGameCopy {
         lines += [wayStart, wayRoot, wayStone, wayNest, wayLost, wayFork, wayAgain, wayRight, wayOther, wayDone]
         lines += [bellsStart, bellsTurn] + bellsNext + [bellsAgain, bellsOwn, bellsEcho, bellsDone]
         lines += [shadowBig, shadowSmall, shadowIsBig, shadowIsSmall, shadowDone]
+        lines += [wingStart, wingSame, wingFlies, wingDone]
+        lines += [shareStart] + counts + [shareUneven, shareTwoEach, shareGuest, shareOneEach, shareDone]
+        lines += [orderStart, orderThen, orderLast, orderMixed, orderDone]
+        lines += [bridgeStart, bridgeOther, bridgeCross, bridgeNext, bridgeDone]
         return lines
     }()
 }
