@@ -74,28 +74,28 @@ Dört aşama da yazıldı (3. aşama nadir büyük anlar, 4. aşama diğer ekran
 | Menü | Satırlar sırayla gelir, her simge kendi hareketiyle bir kez kıpırdar (gece durur) | 4 |
 | Ana sayfa, Yenilikler | İlk kez görülen satırlar sırayla gelir, zil bir kez sallanır (gece susar) | 2 |
 | Alt çubuk | Dokununca seçim yastığı uzayarak kayar, seçilen simge zıplar; sürüklerken yalnızca kayar | 2 |
-| Kitaplık | Ragi dokununca tepki verir | 1 |
+| Kitaplık | Ragi tepede kitabının başında; dokununca tepki verir. Yanındaki kitap dokununca açılır; okuyucudan dönünce ayracı iner | Tepe dünyası |
 | Kitaplık, ilk kitap | Boş kitaplığa konan ilk kitap döner, basılır; Ragi sıçrar (çocuk başına bir kez) | 4 |
 | Kitaplık, süzgeç ve arama | Seçim yastığı çipten çipe kayar, kitaplar yer değiştirir; büyüteç arama kutusuna uzar (raf sayfasında da) | 4 |
 | Kitaplık, yarım kalanlar | Okuyucudan dönünce ayraç kapağa iner, ilerleme çizgisi uzar | 4 |
 | Kitaplık, masal aksiyonları | Favori: kumaş ayraç kitabın üstünden iner | 2 |
-| Masallar | Öne çıkan kitap kartı parmak bırakılıp durunca sıkışıp oturur (iOS 18+) | 2 |
+| Masallar | Öne çıkan üç kitap tepede; parmakla ya da dokununca yanındaki öne gelir, durunca sıkışıp oturur. Kendi kendine dönmez | Tepe dünyası |
 | Kategoriler, raf, arama | Karolar açılış başına bir kez sırayla gelir; boş sonuçta Ragi dokununca tepki verir | 2 (Ragi 1) |
 | Klasik detay | Kapak büyür, sırtından açılır, altından sayfa çıkar | 3 |
-| Profil | Ragi tepki verir; bugün kazanılan taze rozet yerine bir kez mühürlenir | 1, 2 |
+| Profil | Çocuk değişince şövaledeki tuval döner, resme dokununca zıplar; bugün kazanılan taze rozet yerine bir kez mühürlenir | Tepe dünyası |
 | Rozetlerim | Beş tepede on beş yer, kaydırınca gündüzden geceye; yere basınca tepe parmakla döner, yer rozetle büyüyüp küçülür. Rozet avuçta döner, arkası çevrilir; kilitlide sarı yıldız dikişin çevresinde döner. Yıldız katları takımyıldız | Tepe dünyası |
 | Yıldız katları | Yıldızlar tek tek yanar, bir çizgiyle bağlanır, birleşip tek büyük yıldız olur | 3 |
-| Çıkartma albümü | Yeni çıkartma sayfaya yapışır, kenarı geç oturur, komşuları kıpırdar; masal sonunda kâğıdından soyulur | 3 |
-| Masal haritası | Yeni yere yol noktaları çizilir, iğne saplanır, yer renklenir | 3 |
+| Çıkartma albümü | Yeni çıkartma tepedeki albüme uçar, sayfa yaylanır; çıkartmaya dokununca zıplar, adını söyler. Masal sonunda kâğıdından soyulur | Tepe dünyası |
+| Masal haritası | Yeni yerin tabelasına iğne saplanır; Tarçın yoldadır, dokunulan tabela yerini söyler | Tepe dünyası |
 | Kitaplık renklerim | Çocuğun son üç kitabı tepede, Ragi sorar. Seçilen kovanın rengi göğe yayılır; alınca yıldız kovaya düşer, kova kitapların üstünden boya dökerek geçer, Ragi sıçrar | Tepe dünyası |
 | Profil resmi seçimi | Yeni yüz çerçeveye zıplar, adı harf harf gelir | 4 |
 | Çocuk profili oluşturma | Boya madalyonun dibinden yayılır, baş harf düşer (ebeveyn düzenlemesi sakin) | 4 |
 | Neleri sever | Seçilen karo basılır, çerçevesini kalem çizer (ebeveyn düzenlemesi sakin) | 4 |
 | Seri | Yeni bölümün kilidi düşer, yerine düğme gelir (bölüm başına bir kez) | 4 |
 | Dolap (kahraman) | Giyilen parça yukarıdan iner, kahraman sevinir | 2 |
-| Okuma yolculuğum | Ragi tepki verir; okunan günlerin damgası sırayla basılır | 1, 2 |
-| Yeni kelimelerim | Karta ya da hoparlöre dokununca kelime okunur, altı kalemle çizilir | 2 |
-| Masal ailem | Eklenen kişinin kartı yerine yapışır | 2 |
+| Okuma yolculuğum | Haftanın yedi evi; masal okununca bugünün penceresi yanar. Eve dokununca o akşamın masalını söyler | Tepe dünyası |
+| Yeni kelimelerim | Ağaca dokununca yapraklar sallanır; yaprağa ya da hoparlöre dokununca kelime okunur, altı kalemle çizilir | Tepe dünyası |
+| Masal ailem | Yeni gelen tepeye atlayarak katılır; dokunulan kukla kendi hareketini yapar | Tepe dünyası |
 | Alt çubuk, Masal yaz | Daire ezilir, sıçrar, düştüğü yerden mor bütün ekrana yayılır | Tepe dünyası |
 | Kim gelsin? (beş arkadaşla yazılabilen okul öncesi) | Tepe tekerlek gibi döner, arkadaşlar sırayla öne gelip kendi hareketini yapar; "gelsin" deyince ötekiler tepenin ardına iner | Tepe dünyası |
 | Ne yapalım? | Seçilen resim kitabın kapağına uçar, gök değişir: gece ay doğar, öğrenmede filiz uzar, macerada çadır kurulur | Tepe dünyası |
@@ -123,7 +123,7 @@ Dört aşama da yazıldı (3. aşama nadir büyük anlar, 4. aşama diğer ekran
 | Masal oyunu, gündüz | Tepe döner, oyun gelir. Yol işareti: tahtalar yuvasına oturur, ok döner, tepe dönüp arkadaş okun yanına koşar. Damla: yaprağın ucunda büyür, toprakta filiz açar. Kâğıt sahne: parçalar zıplar, tepsi iner, perde kapanır | Tepe dünyası |
 | Masal sonu, gece | Sayfa ağır ağır kitaba süzülür, kahraman içinde uyur, sayfa yorgan olur (ses ve titreşim yok) | Tepe dünyası |
 | Okuma vakti doldu | Sayfa kitaba çekilir, araya kumaş ayraç iner, kitap sakince kapanır | Tepe dünyası |
-| Profil, Büyükler için kartı | Tepedeki küçük kapı; dokununca büyüyüp tam ekran kapı olur | Tepe dünyası |
+| Profil, Büyükler için kapısı | Tepedeki küçük kapı; dokununca sallanır, büyüyüp tam ekran kapı olur. Oda kapanınca yerine küçülür | Tepe dünyası |
 | Büyükler için kapısı | Kilit gevşeyip düşer, kapı döner, ışığa girilir; yanlış şifrede kapı sallanır, fenerler söner. "Çocuk modu"nda kapı kapanıp karta küçülür | Tepe dünyası |
 | Büyükler için | Haftanın sokağı: okunan gün ev olup yükselir, pencereleri tek tek yanar; okunmayan gün ağaç. Dokununca o günün süresi | Tepe dünyası |
 | Okuma ve uyku | Ay sürüklenir, gök kararır, evin ışıkları söner; süre bir mumdur, uzar kısalır | Tepe dünyası |

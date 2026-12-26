@@ -1,3 +1,16 @@
+### 2026-12-26 · claude/project-thread-e6nf1p · Menü sayfaları ve sekmeler tepe dünyasında
+
+- Sekiz sayfanın tepesinde kendi sahnesi var (Batuhan'ın onayladığı taslak): Okuma yolculuğum haftanın yedi evi, Çıkartma albümüm açık albüm, Masal haritam tabelalı yol, Yeni kelimelerim kelime ağacı, Masal ailem kuklalar, Kitaplık Ragi ile son kitap, Masallar öne çıkan üç kitap, Profil şövaledeki resim ile "Büyükler için" kapısı.
+- Uyku saatinde bu sayfaların tamamı gece kâğıdına döner, sahne susar.
+- Boş hâller sahnenin içinde: soluk evler, boş yuvalar, tomurcuklar, boş tabela; altında tek söz ve tek düğme.
+- Profil: Okuma yolculuğum artık "Masal dünyam" satırlarının ilki; "Büyükler için" kartı kapıya dönüştü (en büyük yazılarda satır olarak da durur). Masallar'da "Kendi masalını yaz" satır oldu, uyku rafı düz bölüm.
+- Masal haritam: "Buraya yeniden gidelim" o yerin en son masalını baştan açar (masal yazarken yer seçilmiyor).
+- Değişmedi: kayıtlar, sayılar, rozet vitrini, arama, raflar, ebeveyn kapısının kuralları, masal motoru.
+- Silindi: `ReadingJourneyWidget`, `ParentDoorCard`, `RagiGreeting`, `GunlukHeader` ve Masallar'ın gece bölgesi parçaları.
+- Bakmak için (DEBUG): `-mpDemo YES -mpDemoWorld full|empty`, `-mpOpenKidPage stickers|newWords|storyMap|family`, `-mpOpenJourney YES`, `-mpStartTab gunluk|library|corner`, `-mpHomeScene gece`.
+- Test: `HillPagesTests` ve `HillPagesUITests` yeni; @@TEST@@
+- Dosyalar: `DesignSystem/World/HillPageParts.swift`, `HillPaperPage.swift`, sayfa başına bir `*Scene.swift`.
+
 ### 2026-12-26 · claude/project-thread-lzfe1p · Profili düzenle tepe dünyasında
 
 - Çocuk: "Profilini düzenle" penceresi tam sayfa oldu (`ProfileAvatarPage`). Beş arkadaş ve dört resim tek ekranda, seçilen resim şövalede. Kaydedince resim Profil'deki karta uçar.
