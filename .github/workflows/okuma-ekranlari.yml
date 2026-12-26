@@ -1,11 +1,12 @@
 name: Okuma ekranları
 
-# Okuma sayfasının ekran görüntülerini alır (26 Aralık 2026). Yerel Mac kapalıyken de
+# Okuma sayfasının ya da tepe dünyasındaki sayfaların ekran görüntülerini alır (26 Aralık 2026). Yerel Mac kapalıyken de
 # sayfaya bakılabilsin diye görüntüler küçültülüp günlüğe base64 olarak yazılır
 # (motor denetimindeki yol: artifact indirmesi bulut oturumundan erişilemiyor).
 # Görüntüler örnek masaldan gelir, kişisel veri yoktur.
 #
-# Tetik: elle ya da commit mesajında [okuma-ekranlari].
+# Tetik: elle ya da commit mesajında [okuma-ekranlari] (okuyucu) veya
+# [tepe-ekranlari] (menü sayfaları ve sekmeler, birim testleriyle birlikte).
 on:
   push:
     branches-ignore: [ main ]
@@ -16,7 +17,7 @@ permissions:
 
 jobs:
   ekranlar:
-    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[okuma-ekranlari]')
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[okuma-ekranlari]') || contains(github.event.head_commit.message, '[tepe-ekranlari]')
     concurrency:
       group: okuma-ekranlari-${{ github.ref }}
       cancel-in-progress: true
@@ -35,6 +36,8 @@ jobs:
         run: bash Scripts/ci_placeholders.sh
 
       - name: Görüntüleri al
+        env:
+          HILLS: ${{ contains(github.event.head_commit.message, '[tepe-ekranlari]') }}
         run: |
           DEVICE=$(bash Scripts/ci_snapshot_device.sh)
           UI=MagicPaperUITests/ReaderPathUITests
@@ -43,13 +46,21 @@ jobs:
             xcodebuild test -project MagicPaper.xcodeproj -scheme MagicPaper \
               -derivedDataPath "$RUNNER_TEMP/dd" -destination "id=$id" \
               -resultBundlePath "$RUNNER_TEMP/$name.xcresult" "$@" \
-              CODE_SIGN_IDENTITY="" CODE_SIGNING_REQUIRED=NO 2>&1 | grep -E "error:|Test Case|\*\* " || true
+              CODE_SIGN_IDENTITY="" CODE_SIGNING_REQUIRED=NO 2>&1 | grep -E "error:|Test Case.*(failed|UITests)|Executed|\*\* " || true
           }
+          if [ "$HILLS" = true ]; then
+            UI=MagicPaperUITests/HillPagesUITests
+            run birim "$DEVICE" -only-testing:MagicPaperTests
+          fi
           run telefon "$DEVICE" -only-testing:$UI
           SMALL=$(xcrun simctl list devices available | grep "iPhone SE" | grep -oE "[0-9A-F-]{36}" | head -1)
           if [ -z "$SMALL" ]; then
             RUNTIME=$(xcrun simctl list runtimes available | grep iOS | tail -1 | grep -oE "com\.apple\.CoreSimulator\.SimRuntime\.[^ ]+")
             SMALL=$(xcrun simctl create kucuk com.apple.CoreSimulator.SimDeviceType.iPhone-SE-3rd-generation "$RUNTIME") || SMALL=""
+          fi
+          if [ "$HILLS" = true ]; then
+            [ -z "$SMALL" ] || run kucuk "$SMALL" -only-testing:$UI/testBFullPagesAndTheirLists -only-testing:$UI/testDLargestTextPages
+            exit 0
           fi
           [ -n "$SMALL" ] && run kucuk "$SMALL" \
             -only-testing:$UI/testCoverStartsBelowTheCloseButton \
