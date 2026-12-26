@@ -1,0 +1,301 @@
+{
+  "work_id": "w_how_do_you_sleep_awerbuck",
+  "analysis_version": "1",
+  "edition_id": "e_bookdash_how_do_you_sleep",
+  "status": "complete",
+  "analyst": "book-research",
+  "analyzed_at": "2026-12-08T02:08:37Z",
+  "completeness": "full",
+  "summary_paraphrase": "A child kneels at a night window watching a bird fly by. Then, one spread at a time, a voice asks a series of animals how they sleep and each answers with its own odd way: gliding, hanging upside down, sprawled, changing colour in dreams, ducks taking turns on guard, an owlet flat on its face, otters holding hands, a walrus half under water, giraffes leaning on each other, meerkats in a pile. Finally the same question is put to the child, Pula, who is already asleep in bed with a toy rabbit, and the book says goodnight.",
+  "beats": [
+    {
+      "beat": "HOOK",
+      "start_page": 1,
+      "end_page": 1,
+      "intensity": 1,
+      "function": "wordless: a wakeful child at the night window sees a bird"
+    },
+    {
+      "beat": "SETUP",
+      "start_page": 2,
+      "end_page": 4,
+      "intensity": 2,
+      "function": "the question-and-answer pattern is set with three single animals"
+    },
+    {
+      "beat": "DISCOVERY",
+      "start_page": 5,
+      "end_page": 5,
+      "intensity": 3,
+      "function": "the most surprising answer: colour-changing dreams"
+    },
+    {
+      "beat": "SETUP",
+      "start_page": 6,
+      "end_page": 7,
+      "intensity": 2,
+      "function": "group sleep and the funniest pose"
+    },
+    {
+      "beat": "EMOTIONAL_PAYOFF",
+      "start_page": 8,
+      "end_page": 11,
+      "intensity": 2,
+      "function": "sleeping together: hand-holding, leaning, a family heap"
+    },
+    {
+      "beat": "ENDING",
+      "start_page": 12,
+      "end_page": 12,
+      "intensity": 0,
+      "function": "the question is turned to the child, who is asleep; goodnight"
+    }
+  ],
+  "beat_positions": {
+    "HOOK": 0.0,
+    "SETUP": 0.091,
+    "DISCOVERY": 0.364,
+    "EMOTIONAL_PAYOFF": 0.636,
+    "ENDING": 1.0
+  },
+  "characters": [
+    {
+      "id": "pula",
+      "name": "Pula",
+      "role": "protagonist",
+      "age": "about 3-5 (picture)",
+      "desire": "to stay up watching the night (picture)",
+      "fear": null,
+      "goal": null,
+      "problem": null,
+      "change": "from awake at the window to asleep in bed (picture)",
+      "relation_to_protagonist": "self",
+      "humor_source": null,
+      "tension_source": null
+    },
+    {
+      "id": "rabbit",
+      "name": "toy rabbit",
+      "role": "animal_companion",
+      "desire": null,
+      "change": "sleeps on the pillow in the closing vignette",
+      "relation_to_protagonist": "cuddly toy",
+      "humor_source": null,
+      "tension_source": null
+    },
+    {
+      "id": "animals",
+      "name": "the sleeping animals",
+      "role": "community",
+      "desire": null,
+      "change": "none",
+      "relation_to_protagonist": "each answers the question the child is finally asked",
+      "humor_source": "odd sleeping poses (upside down, face down, in a heap)",
+      "tension_source": null
+    },
+    {
+      "id": "asker",
+      "name": "the unseen asking voice",
+      "role": "mentor",
+      "desire": "to find out how everyone sleeps",
+      "change": "none",
+      "relation_to_protagonist": "a narrator-parent figure, never shown",
+      "humor_source": null,
+      "tension_source": null
+    }
+  ],
+  "protagonist_agency": 1,
+  "emotional_curve": [
+    1,
+    2,
+    2,
+    1,
+    3,
+    2,
+    3,
+    3,
+    2,
+    2,
+    2,
+    0
+  ],
+  "humor_notes": "Gentle animal-behaviour humour in the poses: the bat and text both hanging, the owlet flat on its face, the giraffes' knotted necks, the meerkat heap. No jokes in the words beyond the surprise of each answer. (INFERRED)",
+  "repetition": [
+    {
+      "type": "structure",
+      "description": "every spread repeats the same question to a new animal, in a speech bubble on the left, with the answer on the right",
+      "pages": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "functions": [
+        "participation",
+        "anticipation",
+        "rhythm"
+      ],
+      "effective": true,
+      "why": "a child can say the question with the reader after two spreads and guess the next animal from the picture"
+    },
+    {
+      "type": "callback",
+      "description": "the wordless opening shows the child at the bedroom window; the last page asks the child the same question in the same bed",
+      "pages": [
+        1,
+        12
+      ],
+      "functions": [
+        "comfort",
+        "memory"
+      ],
+      "effective": true,
+      "why": "the catalogue folds back into the child's own bedtime"
+    }
+  ],
+  "visual_storytelling": {
+    "available": true,
+    "notes": [
+      "Page 1 is wordless and is the only place the frame (a wakeful child at the window) is set up; the text never says the child is awake. (OBSERVED)",
+      "Each question bubble changes colour with the page palette; the answer text is shaped to the animal (vertical for the bat, curved over the frog, stepping down into the water for the walrus). (OBSERVED)",
+      "The last story page turns black with white text and the curtains closed, the darkest page. (OBSERVED)",
+      "The bird on the wordless opening is the same bird as the first answering animal: the picture links the frame to the list. (OBSERVED)",
+      "The toy rabbit is on the pillow on page 1, in Pula's arms on page 12 and alone on a pillow in the back vignette. (OBSERVED)"
+    ]
+  },
+  "strengths": [
+    "a single repeated question that a pre-reader can join after two spreads",
+    "each answer is one concrete, picturable pose, often a real animal fact",
+    "the order moves from solo sleepers to sleeping together, ending on a family heap before the child",
+    "the last page turns the question to the listener's stand-in, landing at intensity 0"
+  ],
+  "weaknesses": [
+    "no plot or problem; the child's wakefulness is only in the picture",
+    "the frame (awake at the window) and much of the ending (asleep with the rabbit) are picture-only, so text-only reading loses them (m005)",
+    "the child never acts; agency is minimal"
+  ],
+  "anti_patterns": [
+    {
+      "id": "passive_protagonist",
+      "pages": [
+        1,
+        12
+      ],
+      "note": "the child appears only at the frame and does nothing in the text; acceptable for a concept book but not a model for story mode"
+    }
+  ],
+  "child_appeal_heuristic": {
+    "label": "Research heuristic — not validated",
+    "scores": {
+      "curiosity": 4,
+      "humor": 3,
+      "participation": 5,
+      "emotional_identification": 3,
+      "surprise": 3,
+      "character_warmth": 4,
+      "agency": 1,
+      "visual_novelty": 4,
+      "predictability_balance": 4,
+      "resolution_satisfaction": 4
+    },
+    "rationale": "Scores are the analyst's reading of the pages, not observations of children."
+  },
+  "content_flags": [],
+  "age_suitability": {
+    "magicpaper": "suitable",
+    "notes": "A calm list book about how animals sleep that ends on the child asleep. No flags. Peak is the octopus dream at research intensity 3 of 5 (about 2 on the engine's 0-3 scale); the last page is 0. As text only, the frame and ending lose their picture half (m005): the child's wakefulness at the window and the answer (already asleep) would need a short spoken line."
+  },
+  "metrics": {
+    "computed_by": "cli",
+    "pages": 12,
+    "total_words": 114,
+    "words_per_page": {
+      "min": 0,
+      "median": 10.0,
+      "max": 14
+    },
+    "mean_sentence_words": 4.96,
+    "longest_sentence": 9,
+    "type_token_ratio": 0.412,
+    "dialogue_ratio": 0.0,
+    "questions": 11,
+    "questions_per_page": 0.92,
+    "direct_address": 11,
+    "sound_words": 0,
+    "lexicon_note": "direct_address and sound_words are lexicon counts: a floor, not a measure. direct_address counts second-person words anywhere, dialogue included — it is not narrator-to-reader address",
+    "repetition": {
+      "repeated_phrases": {
+        "how do you sleep": 11,
+        "i sleep on": 2
+      },
+      "refrains": {},
+      "top_sentence_openers": {
+        "how": 11,
+        "i": 6,
+        "we": 4,
+        "goodnight": 1,
+        "sleep": 1
+      },
+      "end_rhyme_pairs": 2,
+      "end_rhyme_note": "heuristic: consecutive lines sharing a final two letters"
+    }
+  },
+  "_template_help": {
+    "beats": "[{beat, start_page, end_page, intensity 0-5, function}] — research beats from vocab",
+    "characters": "[{id, name, role, age, personality, desire, fear, goal, problem, strengths, weakness, change, relation_to_protagonist, humor_source, tension_source}]",
+    "repetition": "[{type, description, pages, functions[], effective: true|false|null, why}]",
+    "anti_patterns": "[{id, pages, note}]",
+    "child_appeal_heuristic": "scores 1-5 per appeal dimension; label is set by the CLI"
+  },
+  "structure_notes": {
+    "structure": "catalogue of vignettes, not a plot: ten independent animal answers inside a picture-only frame (child awake at the window, then asleep). Nothing causes anything; the order is the only arc, from solitary odd sleepers to sleeping together. (INFERRED)",
+    "how_ideas_are_made_concrete": "Each way of sleeping is one physical pose a child could act out (upside down, on your side, face down, holding hands, in a heap), and the text layout imitates the pose (hanging, curving, sinking). The one abstract idea, dreaming, is made concrete as a visible colour change. (OBSERVED)",
+    "ending_answers_or_opens": "Answers. The last spread turns the repeated question to the child, and the picture answers it: asleep with the rabbit. The words close with a goodnight; no new question is opened. (OBSERVED)"
+  },
+  "craft": {
+    "causal_chain": [
+      {
+        "cause": "a child is still awake at the window and sees a bird",
+        "effect": "the question of how others sleep is asked, animal by animal",
+        "pages": [
+          1,
+          2
+        ],
+        "driver": "nature"
+      },
+      {
+        "cause": "each animal answers with its own pose",
+        "effect": "the list builds from solo to group sleepers",
+        "pages": [
+          2,
+          11
+        ],
+        "driver": "companion"
+      },
+      {
+        "cause": "the question finally reaches the child",
+        "effect": "the child is already asleep and is wished goodnight",
+        "pages": [
+          12,
+          12
+        ],
+        "driver": "adult"
+      }
+    ],
+    "ending": {
+      "type": "settling_to_sleep",
+      "answers": "how do you sleep (asked of the child at last)",
+      "last_page_move": "the repeated question is turned to the named child, the picture shows the child asleep with the toy, and a goodnight closes",
+      "returns_to_opening": true,
+      "pages_after_resolution": 0
+    },
+    "writer_note": "In a list bedtime story, keep one short question the child can join, give each answer one actable pose, order the list from alone to together, and end by asking the listener's stand-in the same question. In MagicPaper's text-only bedtime mode say the child's answer in words (one calm line that the child is curled up and sleepy) instead of leaving it to a picture (m005), and keep the last third free of new surprises (m004)."
+  }
+}

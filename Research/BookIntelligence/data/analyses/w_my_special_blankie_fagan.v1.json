@@ -1,0 +1,334 @@
+{
+  "work_id": "w_my_special_blankie_fagan",
+  "analysis_version": "1",
+  "edition_id": "e_bookdash_my_special_blankie",
+  "status": "complete",
+  "analyst": "book-research",
+  "analyzed_at": "2026-12-08T02:07:56Z",
+  "completeness": "full",
+  "summary_paraphrase": "A small child, the narrator, shows us its day with Mama and its beloved patterned blanket. The blanket carries it on Mama's back, becomes a mat, a hiding place in the laundry basket and a flying cape. The child likes noise and play, Mama likes quiet and work. Then come two gentle limits: at meals the blanket only watches and at bath time it waits somewhere dry. At bedtime Mama reads a story with the blanket over them both, the blanket helps the child fall asleep, and the book closes on the child's love for the blanket, now said over a sleeping child.",
+  "beats": [
+    {
+      "beat": "SETUP",
+      "start_page": 1,
+      "end_page": 2,
+      "intensity": 2,
+      "function": "the narrator, Mama and the blanket; three loves stated"
+    },
+    {
+      "beat": "SETUP",
+      "start_page": 3,
+      "end_page": 5,
+      "intensity": 2,
+      "function": "contrasting pairs: child noise vs Mama quiet, Mama work vs child play"
+    },
+    {
+      "beat": "ESCALATION",
+      "start_page": 6,
+      "end_page": 6,
+      "intensity": 3,
+      "function": "the blanket as a flying cape, the liveliest page"
+    },
+    {
+      "beat": "EMOTIONAL_PAYOFF",
+      "start_page": 7,
+      "end_page": 7,
+      "intensity": 2,
+      "function": "the blanket-love line again, wrapped up as on the cover"
+    },
+    {
+      "beat": "PROBLEM",
+      "start_page": 8,
+      "end_page": 9,
+      "intensity": 2,
+      "function": "two small separations: meals and bath"
+    },
+    {
+      "beat": "ENDING",
+      "start_page": 10,
+      "end_page": 12,
+      "intensity": 1,
+      "function": "bedtime story, tucked in, asleep with the blanket"
+    }
+  ],
+  "beat_positions": {
+    "SETUP": 0.0,
+    "ESCALATION": 0.455,
+    "EMOTIONAL_PAYOFF": 0.545,
+    "PROBLEM": 0.636,
+    "ENDING": 0.818
+  },
+  "characters": [
+    {
+      "id": "child",
+      "name": "the child (unnamed narrator)",
+      "role": "protagonist",
+      "age": "about 2-3 (picture)",
+      "personality": "loud, playful, affectionate",
+      "desire": "to keep the blanket with it everywhere",
+      "fear": null,
+      "goal": null,
+      "problem": "the blanket cannot come to meals or the bath",
+      "change": "none inner; from awake and loud to asleep",
+      "relation_to_protagonist": "self",
+      "humor_source": "hides in the laundry basket, wears the blanket as a cape",
+      "tension_source": "the two separations from the blanket"
+    },
+    {
+      "id": "mama",
+      "name": "Mama",
+      "role": "family_member",
+      "desire": "quiet, and to get her work done",
+      "change": "none",
+      "relation_to_protagonist": "mother",
+      "humor_source": null,
+      "tension_source": "sets the meal and bath limits, gently"
+    },
+    {
+      "id": "blankie",
+      "name": "the special blanket",
+      "role": "companion",
+      "desire": null,
+      "change": "none",
+      "relation_to_protagonist": "comfort object; carrier, mat, cape, cover",
+      "humor_source": "is treated as if it watches and listens",
+      "tension_source": "must stay away at meals and bath"
+    },
+    {
+      "id": "chick",
+      "name": "yellow chick (never named)",
+      "role": "animal_companion",
+      "desire": null,
+      "change": "none",
+      "relation_to_protagonist": "picture-only companion on every page",
+      "humor_source": "copies the child: hides, perches, holds a bubble, sleeps",
+      "tension_source": null
+    }
+  ],
+  "protagonist_agency": 2,
+  "emotional_curve": [
+    2,
+    2,
+    3,
+    2,
+    1,
+    3,
+    2,
+    2,
+    2,
+    1,
+    1,
+    1
+  ],
+  "humor_notes": "Gentle, mostly in the pictures: the child hiding in the laundry basket while being hushed, the blanket as a giant cape, the chick perched on the heaped blanket 'watching' the meal, and the bath piled with foam. The text's fun is in sound words in threes (bangs, hushes, go-words, whoas). (INFERRED)",
+  "repetition": [
+    {
+      "type": "refrain",
+      "description": "the child declares its triple love for the blanket three times, the third over the sleeping child",
+      "pages": [
+        2,
+        7,
+        12
+      ],
+      "functions": [
+        "participation",
+        "comfort",
+        "memory"
+      ],
+      "effective": true,
+      "why": "short, joinable and emotional; its last return lands as the closing line at bedtime"
+    },
+    {
+      "type": "structure",
+      "description": "a plain statement followed by one sound word said three times (noise, hush, go, whoa)",
+      "pages": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "functions": [
+        "rhythm",
+        "participation"
+      ],
+      "effective": true,
+      "why": "a toddler can join the threes; the hushes even shrink on the page"
+    },
+    {
+      "type": "structure",
+      "description": "paired contrast: what the child likes against what Mama likes",
+      "pages": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "functions": [
+        "rhythm",
+        "anticipation"
+      ],
+      "effective": true,
+      "why": "a simple back-and-forth a very young listener can predict"
+    },
+    {
+      "type": "callback",
+      "description": "the wrapped-up pose of the cover returns mid-book, and the blanket that carries the child on the first page covers it asleep on the last",
+      "pages": [
+        1,
+        7,
+        12
+      ],
+      "functions": [
+        "comfort",
+        "memory"
+      ],
+      "effective": true,
+      "why": "the same object frames the whole day"
+    }
+  ],
+  "visual_storytelling": {
+    "available": true,
+    "notes": [
+      "The blanket changes job on almost every page in the pictures only: carrier wrap, floor mat, basket lining, cape, chick perch, stool cover, bed cover. (OBSERVED)",
+      "A yellow chick appears on every story page and the closing vignette but is never mentioned. (OBSERVED)",
+      "Night arrives only in the pictures: a starry window on the last two pages. (OBSERVED)",
+      "Mama is in frame on the tuck-in page but gone from the last page, leaving child, blanket and the two birds. (OBSERVED)",
+      "Sound words are laid out to show volume, the hushes shrinking line by line. (OBSERVED)"
+    ]
+  },
+  "strengths": [
+    "one comfort object carries the whole book and closes it",
+    "the triple-love refrain is short, emotional and joinable, and its last return lands at sleep",
+    "the bedtime section winds down page by page: story, tuck-in, asleep",
+    "limits (meal, bath) are framed as the blanket waiting, not as loss"
+  ],
+  "weaknesses": [
+    "almost no plot: a list of daily moments with a single soft tension",
+    "the meal and bath limits are set by Mama and simply accepted",
+    "the blanket's many roles and the night setting are carried by pictures (text-only today, m005)"
+  ],
+  "anti_patterns": [
+    {
+      "id": "unclear_stakes",
+      "pages": [
+        8,
+        9
+      ],
+      "note": "the separations cost nothing and are not felt; fine for toddlers but there is no arc"
+    }
+  ],
+  "child_appeal_heuristic": {
+    "label": "Research heuristic — not validated",
+    "scores": {
+      "curiosity": 2,
+      "humor": 3,
+      "participation": 4,
+      "emotional_identification": 5,
+      "surprise": 2,
+      "character_warmth": 5,
+      "agency": 2,
+      "visual_novelty": 3,
+      "predictability_balance": 4,
+      "resolution_satisfaction": 4
+    },
+    "rationale": "Scores are the analyst's reading of the pages, not observations of children."
+  },
+  "content_flags": [],
+  "age_suitability": {
+    "magicpaper": "suitable",
+    "notes": "A gentle toddler book about a comfort object that ends with the child asleep. No flags. Peak is the cape ride, research intensity 3 of 5, about 2 on the engine's 0-3 scale (m001). Text alone keeps the refrain and the bedtime close but loses the blanket's changing roles and the night pictures (m005)."
+  },
+  "metrics": {
+    "computed_by": "cli",
+    "pages": 12,
+    "total_words": 115,
+    "words_per_page": {
+      "min": 6,
+      "median": 8.5,
+      "max": 15
+    },
+    "mean_sentence_words": 4.42,
+    "longest_sentence": 13,
+    "type_token_ratio": 0.461,
+    "dialogue_ratio": 0.0,
+    "questions": 1,
+    "questions_per_page": 0.08,
+    "direct_address": 1,
+    "sound_words": 5,
+    "lexicon_note": "direct_address and sound_words are lexicon counts: a floor, not a measure. direct_address counts second-person words anywhere, dialogue included — it is not narrator-to-reader address",
+    "repetition": {
+      "repeated_phrases": {
+        "my special blankie": 7,
+        "i love love love my special": 3,
+        "love love love my special blankie": 3,
+        "i like to": 2,
+        "my special blankie must": 2
+      },
+      "refrains": {},
+      "top_sentence_openers": {
+        "and": 5,
+        "i": 4,
+        "go": 3,
+        "woah": 3,
+        "but": 2
+      },
+      "end_rhyme_pairs": 0,
+      "end_rhyme_note": "heuristic: consecutive lines sharing a final two letters"
+    }
+  },
+  "_template_help": {
+    "beats": "[{beat, start_page, end_page, intensity 0-5, function}] — research beats from vocab",
+    "characters": "[{id, name, role, age, personality, desire, fear, goal, problem, strengths, weakness, change, relation_to_protagonist, humor_source, tension_source}]",
+    "repetition": "[{type, description, pages, functions[], effective: true|false|null, why}]",
+    "anti_patterns": "[{id, pages, note}]",
+    "child_appeal_heuristic": "scores 1-5 per appeal dimension; label is set by the CLI"
+  },
+  "craft": {
+    "causal_chain": [
+      {
+        "cause": "the child loves its blanket",
+        "effect": "the blanket goes everywhere: carried, played on, hidden in, worn as a cape",
+        "pages": [
+          1,
+          7
+        ],
+        "driver": "protagonist"
+      },
+      {
+        "cause": "the child is loud and playful while Mama wants quiet and work",
+        "effect": "the day alternates between the two",
+        "pages": [
+          3,
+          6
+        ],
+        "driver": "protagonist"
+      },
+      {
+        "cause": "Mama sets limits at meals and bath",
+        "effect": "the blanket waits apart and watches",
+        "pages": [
+          8,
+          9
+        ],
+        "driver": "adult"
+      },
+      {
+        "cause": "bedtime story with Mama",
+        "effect": "the blanket comes back, listens, and helps the child fall asleep",
+        "pages": [
+          10,
+          12
+        ],
+        "driver": "adult"
+      }
+    ],
+    "ending": {
+      "type": "settling_to_sleep",
+      "answers": "what makes this blanket so special: it is there when the child goes to sleep",
+      "last_page_move": "the blanket-love refrain said a third time while the child sleeps under it, birds asleep too, stars in the window",
+      "returns_to_opening": true,
+      "pages_after_resolution": 1
+    },
+    "writer_note": "Give the child one comfort object and let it do a different job in each scene, then bring it back to cover the child at sleep, closing on the refrain the child has said all along. In MagicPaper's text-only stories name each job in words (m005), let the child, not the adult, decide where the object goes next, and keep the last third quiet (m004)."
+  }
+}

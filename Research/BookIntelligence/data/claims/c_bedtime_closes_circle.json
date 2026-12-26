@@ -18,7 +18,12 @@
     "w_house_for_mouse_fry",
     "w_clever_pig_koenig",
     "w_sweet_dreams_amaya",
-    "w_nana_and_i_nilekani"
+    "w_nana_and_i_nilekani",
+    "w_my_special_blankie_fagan",
+    "w_sing_to_me_levin",
+    "w_how_do_you_sleep_awerbuck",
+    "w_i_dont_want_to_go_to_sleep_mcgregor",
+    "w_beautiful_day_bregin"
   ],
   "counterexample_works": [
     "w_bohlales_adventure_ambrosano",
@@ -32,7 +37,7 @@
     "emotion_intensity",
     "beat"
   ],
-  "analyst_note": "2026-10-15: from three sources (Book Dash: Bathtub Safari, Zuko; StoryWeaver: Good Night, Monu; African Storybook: Bohlale as counterexample). Final-page intensity 1/5 (Monu, Bathtub Safari), 2/5 (Zuko), 4/5 (Bohlale); on the engine's 0-3 scale about 0-1 for the three, 2-3 for Bohlale. Monu and Bathtub Safari peak at or before the midpoint and then descend, so this is a shape where the peak is not in the last third (see c_peak_in_last_third). Small sample; inferred from intensity judgments. 2026-10-20 (answering q_uyku_oncesi): Goodnight, Tinku! (StoryWeaver, Pratham Books) opens and closes with the pup by his sleeping mother under the same smiling moon, final page 0/5; its excitement is a plateau p4-p8 of 11 (engine about 2), the last peak page at 0.73, so on m006's definition it would not pass a 'peak by two thirds' check. Kottavi Raja (Pratham, 7-8) is a counterexample: last peak p16 of 17.\n2026-10-28: +2 Book Dash. Clever Pig returns to the sty, the play invitation and the carrot, now full of piglets, at 1/5. A House for Mouse returns only visually (the closing picture repeats the cover's hill image; the story ends at a new place, the bookshelf) — counted as support, weakly. Both peak before the last third (m006). Sources of the new works: Book Dash — A Day Out, Who Ate My Hat, Let's Go Looking, Dudu's Hat, Clever Pig, A House for Mouse, Goldfish Genius; StoryWeaver — Get Down, Rocky! (Pratham Books), The Lost Ball (Room to Read, translated from Bangla).\n2026-11-13: +1 support: Sweet Dreams returns on its last page to the dream world of its first page at 2/5 after a peak at the warm halwa close-up (3/5, about 2 on the engine's 0-3 scale) and a waking turn. Note for the parked proposal: the return is into sleep, not back to the bedroom. Sources of the new works: Book Dash — A Trip to the Tap (2023), Going Places (2025), AAAAAHHH!!!! Mmawe! (2024), Can We Eat a Rainbow? (2026), I Can Do It! (2026), Play with Me (2026), Banzi's Busy Bees (2025), Dance, Khuzwayo, Dance! (2023), Alex's Super Medicine (2022); StoryWeaver — Sweet Dreams (Pratham Books, year not shown).\n2026-11-24: Nana and I returns to its opening pair (the two of them together) at 2 of 5 after its peak (3 of 5, the glasses swap); the sleep is shown only in the picture. New works this run (2026-11-24): Book Dash: A Very Important Tree (2021), Egg (2020), Auntie Boi's Gift (2019), A very busy day! (2019), Dance, Mihlali! (2019), Amazing Daisy! (2016); StoryWeaver/Pratham Books: Detective JJ and the Case of the Missing Necklace, Nikka's Truck Comes Home, Nana and I (years not shown on the story pages).",
+  "analyst_note": "2026-10-15: from three sources (Book Dash: Bathtub Safari, Zuko; StoryWeaver: Good Night, Monu; African Storybook: Bohlale as counterexample). Final-page intensity 1/5 (Monu, Bathtub Safari), 2/5 (Zuko), 4/5 (Bohlale); on the engine's 0-3 scale about 0-1 for the three, 2-3 for Bohlale. Monu and Bathtub Safari peak at or before the midpoint and then descend, so this is a shape where the peak is not in the last third (see c_peak_in_last_third). Small sample; inferred from intensity judgments. 2026-10-20 (answering q_uyku_oncesi): Goodnight, Tinku! (StoryWeaver, Pratham Books) opens and closes with the pup by his sleeping mother under the same smiling moon, final page 0/5; its excitement is a plateau p4-p8 of 11 (engine about 2), the last peak page at 0.73, so on m006's definition it would not pass a 'peak by two thirds' check. Kottavi Raja (Pratham, 7-8) is a counterexample: last peak p16 of 17.\n2026-10-28: +2 Book Dash. Clever Pig returns to the sty, the play invitation and the carrot, now full of piglets, at 1/5. A House for Mouse returns only visually (the closing picture repeats the cover's hill image; the story ends at a new place, the bookshelf) — counted as support, weakly. Both peak before the last third (m006). Sources of the new works: Book Dash — A Day Out, Who Ate My Hat, Let's Go Looking, Dudu's Hat, Clever Pig, A House for Mouse, Goldfish Genius; StoryWeaver — Get Down, Rocky! (Pratham Books), The Lost Ball (Room to Read, translated from Bangla).\n2026-11-13: +1 support: Sweet Dreams returns on its last page to the dream world of its first page at 2/5 after a peak at the warm halwa close-up (3/5, about 2 on the engine's 0-3 scale) and a waking turn. Note for the parked proposal: the return is into sleep, not back to the bedroom. Sources of the new works: Book Dash — A Trip to the Tap (2023), Going Places (2025), AAAAAHHH!!!! Mmawe! (2024), Can We Eat a Rainbow? (2026), I Can Do It! (2026), Play with Me (2026), Banzi's Busy Bees (2025), Dance, Khuzwayo, Dance! (2023), Alex's Super Medicine (2022); StoryWeaver — Sweet Dreams (Pratham Books, year not shown).\n2026-11-24: Nana and I returns to its opening pair (the two of them together) at 2 of 5 after its peak (3 of 5, the glasses swap); the sleep is shown only in the picture. New works this run (2026-11-24): Book Dash: A Very Important Tree (2021), Egg (2020), Auntie Boi's Gift (2019), A very busy day! (2019), Dance, Mihlali! (2019), Amazing Daisy! (2016); StoryWeaver/Pratham Books: Detective JJ and the Case of the Missing Necklace, Nikka's Truck Comes Home, Nana and I (years not shown on the story pages).\n2026-12-07 (answering q_uyku_oncesi_kitaplarda_son_sayfanin_acil): +5 Book Dash support. How the return is made IN THE TEXT: My Special Blankie names the same object (the blanket line comes back a third time over the sleeping child); Sing to Me varies the opening sentence, turned toward the child; How Do You Sleep? asks its repeated question of the child at last (the bedroom, window and toy return only in the picture); I Don't Want to Go to Sleep! repeats Mama's opening goodnight word for word on its last story page (the door and light return only in the picture); A Beautiful Day returns only in the picture (a wordless night page through the same window as the sunrise). None of the five names the opening PLACE in its last text. Text measure (sandbox/measures/2026-12-07.py: last text page shares a content word with the first): 7/14 bedtime books.",
   "magicpaper": {
     "target": "beat_sequences",
     "current": "bedtime mode shares beat sequences with the other modes; m004 already keeps hooks out of its last third",
@@ -51,10 +56,10 @@
     }
   ],
   "computed": {
-    "n_examined": 10,
-    "support": 8,
+    "n_examined": 15,
+    "support": 13,
     "counter": 2,
-    "support_ratio": 0.8,
+    "support_ratio": 0.867,
     "sample_scope": "CORPUS",
     "best_source_tier": "A",
     "confidence": "MEDIUM",

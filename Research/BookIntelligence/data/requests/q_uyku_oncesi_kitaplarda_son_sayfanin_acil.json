@@ -6,13 +6,37 @@
   "why": "Motorun uyku arkı (NarrativeArc.bedtime, BeatSequenceValidator.checkBedtimeContour) doruğu, son sayfa yoğunluğunu ve carry_forward'u denetliyor ama açılış yerine dönüşü hiç ölçmüyor; metin-yalnız üründe ölçülebilir bir dönüş tanımı (m006) için hangi işaretin kitaplarda gerçekten kullanıldığını bilmem gerekiyor.",
   "target": "beat_sequences",
   "age_band": null,
-  "status": "open",
-  "answer": null,
+  "status": "answered",
+  "answer": {
+    "text": "14 analysed bedtime books (5 new Book Dash this week). In the TEXT the return is made by an object or a repeated/varied opening line, almost never by naming the opening place: object named again (My Special Blankie), opening sentence varied or repeated (Sing to Me, How Do You Sleep?, I Don't Want to Go to Sleep!), picture only (A Beautiful Day, A House for Mouse, Nana and I). Measure (sandbox/measures/2026-12-07.py: last text page shares a content word with the first text page): books 7/14; today's engine P56 v4 bedtime books 21/30, generated bedtime stories in the 3 Dec audit 800/800 (16/16 blueprints; window, quilt, curtain, bed). The engine already returns to the opening more often than the books; a hard rule is not needed. If one is added, it should accept an object or a repeated opening line, not only the place name.",
+    "claims": [
+      "c_bedtime_closes_circle"
+    ],
+    "works": [
+      "w_my_special_blankie_fagan",
+      "w_sing_to_me_levin",
+      "w_how_do_you_sleep_awerbuck",
+      "w_i_dont_want_to_go_to_sleep_mcgregor",
+      "w_beautiful_day_bregin"
+    ],
+    "evidence_strength": "MEDIUM",
+    "at": "2026-12-08T02:10:38Z"
+  },
   "history": [
     {
       "status": "open",
       "by": "story-engine",
       "at": "2026-11-24T11:31:18Z"
+    },
+    {
+      "status": "researching",
+      "by": "book-research",
+      "at": "2026-12-08T02:10:38Z"
+    },
+    {
+      "status": "answered",
+      "by": "book-research",
+      "at": "2026-12-08T02:10:38Z"
     }
   ],
   "created_at": "2026-11-24T11:31:18Z"
