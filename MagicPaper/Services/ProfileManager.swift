@@ -365,6 +365,7 @@ class ProfileManager: ObservableObject {
         // How the child read (FAZ 14): their own record and their events
         // still waiting to be sent.
         StoryUsageStore().delete(for: profileID)
+        StoryGameHistoryStore().delete(for: profileID)
         ReadingEventQueue().delete(for: profileID)
 
         profiles.removeAll { $0.id == profile.id }

@@ -31,13 +31,19 @@ enum MPSound {
         case name = "mp_name"
         case welcome = "mp_welcome"
         case forestAmbience = "mp_forest_ambience"
+        /// Zil ezgisi oyunu: büyük, orta ve küçük zil.
+        case bellLow = "mp_bell_low"
+        case bellMid = "mp_bell_mid"
+        case bellHigh = "mp_bell_high"
 
         /// -1 sol, 1 sağ. Hafif tutulur: kulaklıkta bile yön değil, his.
         var pan: Float {
             switch self {
             case .page: -0.15
             case .earned: 0.2
-            case .ending, .ready, .ragi, .lamp, .twinkle, .name, .welcome, .forestAmbience: 0
+            case .bellLow: -0.2
+            case .bellHigh: 0.2
+            case .ending, .ready, .ragi, .lamp, .twinkle, .name, .welcome, .forestAmbience, .bellMid: 0
             }
         }
     }

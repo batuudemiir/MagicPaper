@@ -384,13 +384,13 @@ struct StoryReaderView: View {
         }
         // Ailenin sesi başka cihazda kaydedildiyse sayfalar şimdi iner (FAZ 18).
         Task { await VoiceRecordingStore.shared.prefetch(story.id) }
-        model.dayGame = StoryGame.pick(blueprintID: story.origin?.blueprintID, family: nil, night: false)
+        model.ownGame = StoryGame.own(blueprintID: story.origin?.blueprintID, family: nil)
         Task {
             await SeriesManager.shared.prepareEnding(for: story)
             // Genel motorun masalında oyunu aile seçer; katalog arka planda okunur.
             if let origin = story.origin {
                 let family = await OfflineStoryService.shared.storyFamily(for: origin)
-                model.dayGame = StoryGame.pick(blueprintID: origin.blueprintID, family: family, night: false)
+                model.ownGame = StoryGame.own(blueprintID: origin.blueprintID, family: family)
             }
         }
         scheduleAutoHide()

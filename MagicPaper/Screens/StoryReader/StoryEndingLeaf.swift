@@ -25,8 +25,10 @@ struct StoryEndingLeaf: View {
     let accent: Color
     /// Okuyucu sonraki yaprağı önceden çizebilir; sahne yaprak gerçekten açılınca başlar.
     let isCurrent: Bool
-    /// Bu masalın gündüz oyunu.
-    var dayGame: StoryGame = .paperStage
+    /// Masalın kendi oyunu; yoksa çeşit havuzundan gelir.
+    var ownGame: StoryGame?
+    /// Stüdyoda denenen oyun: seçilmez, geçmişe yazılmaz.
+    var studioGame: StoryGame?
     /// Artınca açık oyun kapanır.
     var gameClosings = 0
     /// Okuyucunun son sayfası, olduğu gibi; buradan çekilir.
@@ -65,6 +67,9 @@ struct StoryEndingLeaf: View {
     /// Bu masalın oyunu; sahne başlayınca kesinleşir. Anahtar kapalıysa `nil`.
     @State private var game: StoryGame?
     @State private var gameSeed = 0
+    /// Masalı okuyan çocuk ve yaşı: oyunun geçmişi ve zorluğu ona göre.
+    @State private var reader: UUID?
+    @State private var gameAge: Int?
     @State private var playing = false
     /// Oyun yerine oturdu ve kazanılanları bütünüyle örttü.
     @State private var gameCovers = false
@@ -116,7 +121,7 @@ struct StoryEndingLeaf: View {
         GeometryReader { proxy in
             ZStack {
                 if playing, let game {
-                    StoryGameView(game: game, cast: cast, seed: gameSeed, settingID: story.origin?.settingID,
+                    StoryGameView(game: game, cast: cast, seed: gameSeed, settingID: story.origin?.settingID, age: gameAge,
                                   readerSafeTop: readerSafeTop,
                                   homeTitle: app.readerInOnboarding ? StoryEndingCopy.onboardingNext : "Ana sayfaya dön",
                                   homeIcon: app.readerInOnboarding ? "arrow.right" : "house",
@@ -133,8 +138,22 @@ struct StoryEndingLeaf: View {
 
     private func chooseGame(night: Bool) {
         guard gamesOn else { return }
-        game = night ? .blanket : dayGame
+        let profiles = ProfileManager.shared
+        reader = story.childProfileID ?? profiles.currentProfile?.id
+        gameAge = profiles.profiles.first { $0.id == reader }?.age
+        game = studioGame ?? pickedGame(night: night)
         gameSeed = story.childProfileID.flatMap { StoryUsageStore().stats(of: story.id, for: $0)?.completions } ?? 0
+    }
+
+    private func pickedGame(night: Bool) -> StoryGame {
+        let store = StoryGameHistoryStore()
+        let history = reader.map(store.history) ?? StoryGameHistory()
+        let picked = night ? StoryGame.night(history: history)
+            : StoryGame.day(own: ownGame, keepsOwn: StoryGame.isFriendsBook(story.origin?.blueprintID),
+                            pool: StoryGame.pool(age: gameAge),
+                            story: story.id, history: history)
+        if let reader { store.record(picked, story: story.id, for: reader) }
+        return picked
     }
 
     private func play() {

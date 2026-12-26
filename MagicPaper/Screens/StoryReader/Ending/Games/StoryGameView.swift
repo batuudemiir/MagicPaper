@@ -6,6 +6,8 @@ struct StoryGameScene {
     /// Tekrar okumada başlangıç düzenini değiştirir.
     let seed: Int
     let settingID: String?
+    /// Okuyan çocuğun yaşı; bilinmiyorsa `nil`.
+    let age: Int?
     let space: StoryGameSpace
     let safe: EdgeInsets
     /// Hareketi Azalt kapalı mı.
@@ -19,6 +21,7 @@ struct StoryGameView: View {
     let cast: EndingCast
     let seed: Int
     let settingID: String?
+    var age: Int?
     /// Yaprak güvenli alanı bulamazsa okuyucununki geçerli.
     var readerSafeTop: CGFloat = 0
     let homeTitle: String
@@ -38,7 +41,7 @@ struct StoryGameView: View {
             let safe = insets(outer)
             let size = CGSize(width: outer.size.width,
                               height: outer.size.height + outer.safeAreaInsets.top + outer.safeAreaInsets.bottom)
-            let scene = StoryGameScene(cast: cast, seed: seed, settingID: settingID, space: StoryGameSpace(size: size), safe: safe,
+            let scene = StoryGameScene(cast: cast, seed: seed, settingID: settingID, age: age, space: StoryGameSpace(size: size), safe: safe,
                                        lively: !reduceMotion && !holdsStill)
             ZStack(alignment: .topLeading) {
                 // Boş yere dokunmak ya da sürüklemek sayfayı çevirmez.
@@ -75,7 +78,7 @@ struct StoryGameView: View {
         .environmentObject(host)
         .task(id: scenePhase) {
             // Damlada beklemek işin kendisi, Kâğıt sahnenin yanlışı yok.
-            host.helps = game == .sign
+            host.helps = ![.drop, .paperStage].contains(game)
             if scenePhase == .active { await host.watch() }
         }
         .onChange(of: host.isDone) { _, done in
@@ -103,6 +106,11 @@ struct StoryGameView: View {
         switch game {
         case .sign: SignGameStage(scene: scene)
         case .drop: DropGameStage(scene: scene)
+        case .twoSides: TwoSidesGameStage(scene: scene)
+        case .steps: StepsGameStage(scene: scene)
+        case .retrace: RetraceGameStage(scene: scene)
+        case .bells: BellsGameStage(scene: scene)
+        case .shadow: ShadowGameStage(scene: scene)
         default: PaperStageStage(scene: scene)
         }
     }
@@ -121,6 +129,8 @@ struct StoryGameHero: View {
     /// Balonun alt kenarı, birimle; verilmezse kahramanın başının üstü. Verilince araya
     /// başka bir çizim girer: balonun ucu olmaz, yanlış şeyi göstermez.
     var bubbleBottom: Double?
+    /// Ayağı tepede değilse, birimle: dalda ya da yolda.
+    var y: Double?
 
     @EnvironmentObject private var host: StoryGameHost
     @Environment(\.locale) private var locale
@@ -129,7 +139,7 @@ struct StoryGameHero: View {
     private var tall: CGFloat { scene.space.length(height * scene.cast.hero.height / 142) }
 
     var body: some View {
-        let foot = scene.space.rim(x, hill: hill)
+        let foot = y.map { scene.space.point(x, $0) } ?? scene.space.rim(x, hill: hill)
         ZStack(alignment: .topLeading) {
             EndingHeroFigure(hero: scene.cast.hero, height: tall, move: host.cheer, lively: scene.lively)
                 .contentShape(Rectangle())

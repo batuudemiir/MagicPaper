@@ -57,7 +57,7 @@ struct StoryLeafView: View {
                 theme: theme,
                 accent: model.story.accent,
                 isCurrent: model.leafIndex == index && !model.dayEnded,
-                dayGame: model.dayGame,
+                ownGame: model.ownGame,
                 gameClosings: model.gameClosings,
                 lastPage: lastPage.map { pageView($0, rise: .still) },
                 readerSafeTop: model.readerSafeTop,

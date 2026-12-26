@@ -66,6 +66,26 @@ final class StoryGameHost: ObservableObject {
         if speaks { MPSound.play(.ending) }
     }
 
+    /// `seconds` sonra, okunan söz bitince. Söz sözü kesmez; zil de söz sürerken duyulmaz.
+    func after(_ seconds: Double, _ work: @escaping @MainActor () -> Void) {
+        Task {
+            try? await Task.sleep(for: .seconds(seconds))
+            var waited = 0.0
+            while speaks, MPSpeech.shared.isSpeaking, waited < 6, !isClosed {
+                try? await Task.sleep(for: .milliseconds(100))
+                waited += 0.1
+            }
+            guard !isClosed else { return }
+            touched()
+            work()
+        }
+    }
+
+    /// Çocuk zile bastı: söz susar, zil duyulur.
+    func hush() {
+        if speaks { MPSpeech.shared.stop() }
+    }
+
     func close() {
         isClosed = true
         if speaks { MPSpeech.shared.stop() }
