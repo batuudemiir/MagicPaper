@@ -26,8 +26,9 @@ jobs:
     concurrency:
       group: okuma-ekranlari-${{ github.ref }}
       cancel-in-progress: true
-    runs-on: macos-latest
-    timeout-minutes: 75
+    # [intel]: Apple çipli makineler doluyken sıra beklemeden Intel makinede koşar.
+    runs-on: ${{ contains(github.event.head_commit.message, '[intel]') && 'macos-15-intel' || 'macos-latest' }}
+    timeout-minutes: 150
     steps:
       - uses: actions/checkout@v4
 
