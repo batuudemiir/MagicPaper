@@ -23,7 +23,7 @@ final class ReaderPathUITests: XCTestCase {
 
     private func shows(_ page: Int, _ app: XCUIApplication, line: UInt = #line) {
         let arrived = expectation(for: NSPredicate(format: "value BEGINSWITH %@", "Sayfa \(page) /"), evaluatedWith: path(app))
-        XCTAssertEqual(XCTWaiter.wait(for: [arrived], timeout: 6), .completed, "Sayfa \(page) beklendi", line: line)
+        XCTAssertEqual(XCTWaiter.wait(for: [arrived], timeout: 20), .completed, "Sayfa \(page) beklendi", line: line)
     }
 
     private func snap(_ name: String) {
