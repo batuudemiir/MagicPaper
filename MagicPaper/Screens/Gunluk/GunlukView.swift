@@ -13,70 +13,58 @@ enum GunlukRoute: Hashable {
 
 /// Günlük · ücretsiz masallar (FAZ 20, `Gunluk`).
 ///
-/// 13 Kasım 2026: başlık, raf çipleri, öne çıkan kitap, aynı ölçüde kapak
-/// rafları (Original, seçki, klasikler, Anadolu, fabllar), gece bölgesi (Uyku vakti, "Kendi masalını yaz").
+/// 26 Aralık 2026 (Batuhan): tepede öne çıkan kitaplar (`FeaturedBooksScene`), altında
+/// seçili masal ve "Masalı oku", raf çipleri, aynı ölçüde kapak rafları (Original, seçki,
+/// klasikler, Anadolu, fabllar, uyku vakti) ve "Kendi masalını yaz" satırı.
 struct GunlukView: View {
     @EnvironmentObject private var app: MPAppState
     @ObservedObject private var library = ClassicsLibrary.shared
     @EnvironmentObject private var settings: MPSettingsStore
     @State private var showCategories = false
-    @State private var scrolled = false
+    @State private var featured = 0
+    @State private var isNight = KidNight.isNight()
+    @State private var scroll = HillScroll()
+
+    private static let scene: CGFloat = 140
 
     var body: some View {
         // Bir kez hesaplanır: vitrin de seçki de aynı slaytlara bakar.
         let slides = library.headerSlides(isBedtime: isBedtime, includesResume: false)
         return NavigationStack(path: $app.router.masallarPath) {
-            ScrollViewReader { reader in
-                ScrollView(showsIndicators: false) {
-                    VStack(alignment: .leading, spacing: MPSpacing.xxl) {
-                        // Bölümleri kart değil boşluk ayırır; kart yalnızca
-                        // dokunulan öğelerde (karar: 7 Kasım 2026).
-                        VStack(alignment: .leading, spacing: MPSpacing.xxxl) {
-                            // 13 Kasım 2026: tam ekran vitrin yerine başlık, raf
-                            // çipleri ve öne çıkan kitap; altında hep aynı ölçüde
-                            // kapak rafları (kitap her yerde aynı kitap).
-                            VStack(alignment: .leading, spacing: MPSpacing.lg) {
-                                titleBar
-                                shelfChips
-                                GunlukHeaderCarousel(
-                                    slides: slides,
-                                    onOpen: { app.router.masallarPath.append(.tale($0.id)) },
-                                    onRead: { app.readClassic($0) })
-                            }
-                            // MagicPaper Original: boşsa hiç çizilmez.
-                            shelfSection(.orijinal)
-                            weeklySection(without: slides)
-                            shelfSection(.klasikler)
-                            shelfSection(.anadolu)
-                            shelfSection(.fabllar)
-                        }
-                        .padding(.horizontal, MPSpacing.screenH)
-
-                        // Sayfa gece gökyüzüyle biter: Uyku vakti, "Kahramanı sen ol"
-                        // ve manzara tek renkte, vitrinin karşılığı olan bir sahne.
-                        GunlukNightZone {
-                            bedtimeSection
-                            GunlukSceneFooter { heroPromo }
-                        }
-                    }
-                    .padding(.bottom, GunlukLayout.bottomClearance)
-                    .id(Self.top)
-                    .mpTracksScroll($scrolled)
+            HillPaperPage(sky: .kid(MP.C.Pages.tales, isNight: isNight, scene: Self.scene),
+                          sceneHeight: Self.scene, apron: 6, spacing: MPSpacing.xxxl,
+                          bottomPadding: GunlukLayout.bottomClearance, rises: true, scroll: scroll) {
+                titleBar
+            } scene: { stage in
+                FeaturedBooksScene(slides: slides, position: $featured, stage: stage, isNight: isNight) {
+                    app.readClassic($0)
                 }
-                // Sekmeye yeniden dokunmak: açık sayfalar kapanır, sayfa başa döner.
-                .onAppear { scrollToTarget(reader) }
-                .onChange(of: app.router.masallarScrollTarget) { _, _ in scrollToTarget(reader) }
-                .onChange(of: app.router.tabReselections) { _, _ in
-                    guard app.router.tab == .gunluk else { return }
-                    if app.router.masallarPath.isEmpty {
-                        withAnimation(MP.M.gated(MP.M.base)) { reader.scrollTo(Self.top, anchor: .top) }
-                    } else {
-                        app.router.masallarPath = []
-                    }
+            } content: {
+                VStack(alignment: .leading, spacing: MPSpacing.xl) {
+                    featuredWords(slides)
+                    shelfChips
+                }
+                // MagicPaper Original: boşsa hiç çizilmez.
+                shelfSection(.orijinal)
+                weeklySection(without: slides)
+                shelfSection(.klasikler)
+                shelfSection(.anadolu)
+                shelfSection(.fabllar)
+                bedtimeSection
+                HomeListRow(systemImage: "wand.and.sparkles", tone: .lav, title: "Kendi masalını yaz",
+                            subtitle: "Adınla, sevdiklerinle yepyeni bir masal", hint: "Yeni bir masal yazar") {
+                    MPHaptics.tap()
+                    app.startStoryCreation()
                 }
             }
-            .overlay(alignment: .top) { MPStatusBarBackdrop(visible: scrolled) }
-            .background(MPColor.backgroundSurface.ignoresSafeArea())
+            .mpKidNight($isNight)
+            .onAppear(perform: scrollToTarget)
+            .onChange(of: app.router.masallarScrollTarget) { _, _ in scrollToTarget() }
+            // Sekmeye yeniden dokunmak: açık sayfalar kapanır, sayfa başa döner.
+            .onChange(of: app.router.tabReselections) { _, _ in
+                guard app.router.tab == .gunluk else { return }
+                if app.router.masallarPath.isEmpty { scroll.go() } else { app.router.masallarPath = [] }
+            }
             .toolbar(.hidden, for: .navigationBar)
             .navigationDestination(for: GunlukRoute.self) { route in
                 destination(route)
@@ -111,18 +99,48 @@ struct GunlukView: View {
         }
     }
 
-    private static let top = "gunluk-top"
     /// "Bu haftanın seçkisi" bölümü; zilden açılınca buraya kaydırılır.
     static let weeklyAnchor = "gunluk-weekly"
 
     private var titleBar: some View {
-        MPKidTabHeader(title: "Masallar", eyebrow: "Yeni masallar keşfet") {
+        MPKidTabHeader(title: "Masallar") {
             MPCircleButton(systemImage: "magnifyingglass", accessibilityLabel: "Masal ara") {
                 app.router.searchReturnsHome = false
                 app.router.masallarPath.append(.search)
             }
         }
-        .padding(.top, MPSpacing.lg)
+    }
+
+    /// Ortadaki kitabın adı ve sayfanın tek ana düğmesi. Noktalar VoiceOver'da ayarlanır:
+    /// yukarı aşağı kaydırınca öne çıkan masal değişir.
+    @ViewBuilder
+    private func featuredWords(_ slides: [ClassicHeaderSlide]) -> some View {
+        if !slides.isEmpty {
+            let index = FeaturedOrder.slide(at: featured, count: slides.count)
+            let slide = slides[index]
+            HillWords(eyebrow: slide.eyebrow, title: slide.tale.title, note: slide.tale.fullMeta) {
+                VStack(spacing: MPSpacing.lg) {
+                    if slides.count > 1 {
+                        MPPageDots(count: slides.count, current: index, onDark: isNight)
+                            .accessibilityElement(children: .ignore)
+                            .accessibilityLabel("Öne çıkan masallar")
+                            .accessibilityValue("\(index + 1) / \(slides.count), \(slide.tale.title)")
+                            .accessibilityAdjustableAction { direction in
+                                switch direction {
+                                case .increment: featured += 1
+                                case .decrement: featured -= 1
+                                @unknown default: break
+                                }
+                            }
+                    }
+                    HillMainButton(title: "Masalı oku") {
+                        app.readerZoomID = slide.tale.id
+                        app.readClassic(slide.tale)
+                    }
+                    .accessibilityHint("\(slide.tale.title) masalını okuyucuda açar")
+                }
+            }
+        }
     }
 
     // MARK: - Raf çipleri
@@ -156,13 +174,10 @@ struct GunlukView: View {
 
 
     /// Bekleyen bölüme kaydırır ve isteği boşaltır.
-    private func scrollToTarget(_ reader: ScrollViewProxy) {
+    private func scrollToTarget() {
         guard let target = app.router.masallarScrollTarget else { return }
         app.router.masallarScrollTarget = nil
-        // Sayfa sekmeyle birlikte kuruluyor: kaydırma bir sonraki turda.
-        DispatchQueue.main.async {
-            withAnimation(MP.M.gated(MP.M.base)) { reader.scrollTo(target, anchor: .top) }
-        }
+        scroll.go(target)
     }
 
     /// Vitrindeki masalları seçki tekrarlamaz.
@@ -208,56 +223,22 @@ struct GunlukView: View {
         let items = library.items(in: .uyku)
         let originals = library.originals(in: .uyku)
         if !items.isEmpty || !originals.isEmpty {
-            GunlukSection(title: ClassicShelf.uyku.title, subtitle: ClassicShelf.uyku.subtitle, symbol: "moon",
-                          night: true, surface: false, action: { app.router.masallarPath.append(.shelf(.uyku)) }) {
+            GunlukSection(title: ClassicShelf.uyku.title, subtitle: ClassicShelf.uyku.subtitle,
+                          action: { app.router.masallarPath.append(.shelf(.uyku)) }) {
                 // Boyalı kapaklar önde; çizimi bekleyen orijinaller sonda.
-                GunlukRow(inset: MPSpacing.screenH) {
+                GunlukRow {
                     ForEach(items) { item in
-                        ClassicShelfCard(item: item, width: 160, height: 200, onDark: true) { open(item) }
+                        ClassicShelfCard(item: item, width: Self.coverWidth, height: Self.coverHeight) { open(item) }
                     }
                     ForEach(originals) { original in
                         ClassicShelfCard(title: original.story.title, meta: original.meta, cover: original.cover.cover,
-                                         focus: original.cover.coverFocus, width: 160, height: 200, onDark: true) {
+                                         focus: original.cover.coverFocus, width: Self.coverWidth, height: Self.coverHeight) {
                             app.readOriginal(original.story)
                         }
                     }
                 }
             }
         }
-    }
-
-    // MARK: - Kendi masalını yaz
-
-    /// Markanın çağrısı: Ana sayfanın hero kartı gibi dolgun mor, sert gece
-    /// kenarı. Ragi kartta değil, altındaki manzarada (ekranda tek maskot).
-    private var heroPromo: some View {
-        Button { app.startStoryCreation() } label: {
-            HStack(spacing: MPSpacing.md) {
-                MPIcon("wand.and.sparkles", size: MP.G.xl, weight: .semibold)
-                    .foregroundStyle(MPColor.actionPrimary)
-                    .frame(width: MPSize.iconTile, height: MPSize.iconTile)
-                    .background(MPWorldTone.lav.soft, in: RoundedRectangle(cornerRadius: MPRadius.md, style: .continuous))
-                    .accessibilityHidden(true)
-                VStack(alignment: .leading, spacing: 2) {
-                    Text("Kendi masalını yaz").mpText(.section).foregroundStyle(MPColor.textOnAction)
-                        .fixedSize(horizontal: false, vertical: true)
-                    Text("Adınla, sevdiklerinle yepyeni bir masal").mpText(.footnote)
-                        .foregroundStyle(MPWorldTone.lav.soft)
-                        .fixedSize(horizontal: false, vertical: true)
-                }
-                .frame(maxWidth: .infinity, alignment: .leading)
-                MPIcon("chevron.right", size: MP.G.md, weight: .bold)
-                    .foregroundStyle(MPColor.actionPrimary)
-                    .frame(width: MPSize.minTouchParent, height: MPSize.minTouchParent)
-                    .background(MPColor.backgroundSurface, in: Circle())
-                    .accessibilityHidden(true)
-            }
-            .padding(MPSpacing.lg)
-            .mpKidSurface(MPColor.actionPrimary, edge: MPColor.brandNight)
-        }
-        .buttonStyle(MPPressStyle())
-        .accessibilityElement(children: .combine)
-        .accessibilityHint("Yeni bir masal yazar")
     }
 
     // MARK: - Gezinme

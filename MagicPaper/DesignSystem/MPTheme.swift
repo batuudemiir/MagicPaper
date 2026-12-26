@@ -1451,6 +1451,9 @@ enum MP {
         static let guestTalk: Double = 7
         /// Tepe sayfasında dokunulan şeyin balonu, sn.
         static let sceneTalk: Double = 4.6
+        /// Profil'deki kapının kilidi sallanır, sonra kapı büyür; sn.
+        static let doorRattle: Double = 0.7
+        static let doorWait: Double = 0.3
         /// Masal ailem'e yeni gelenin sıraya girişi, sn.
         static let joinTotal: Double = 1.4
         /// Kelime ağacının sallanışı, sn.

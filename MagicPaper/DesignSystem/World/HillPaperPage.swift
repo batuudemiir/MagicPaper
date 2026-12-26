@@ -151,7 +151,14 @@ struct HillPaperPage<Header: View, Stage: View, Content: View>: View {
                 .onChange(of: scroll) { _, request in
                     // Bölüm sayfayla birlikte kuruluyor olabilir: kaydırma bir sonraki turda.
                     DispatchQueue.main.async {
-                        withAnimation(MP.M.gated(MP.M.base)) { reader.scrollTo(request.anchor ?? Self.top, anchor: .top) }
+                        withAnimation(MP.M.gated(MP.M.base)) {
+                            // Bölüm başlığı saatin altında kalmasın diye biraz aşağıda durur.
+                            if let anchor = request.anchor {
+                                reader.scrollTo(anchor, anchor: UnitPoint(x: 0.5, y: 0.12))
+                            } else {
+                                reader.scrollTo(Self.top, anchor: .top)
+                            }
+                        }
                     }
                 }
             }

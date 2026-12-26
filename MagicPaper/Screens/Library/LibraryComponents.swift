@@ -101,6 +101,7 @@ struct LibraryCoverGrid<QuickActions: View>: View {
     @Environment(\.mpReaderZoom) private var readerZoom
     @Environment(\.dynamicTypeSize) private var gridTypeSize
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.pageInk) private var ink
     @EnvironmentObject private var app: MPAppState
 
     /// En büyük yazıda iki sütun: üç dar sütunda etiket kesiliyordu.
@@ -144,11 +145,11 @@ struct LibraryCoverGrid<QuickActions: View>: View {
         VStack(alignment: .leading, spacing: 1) {
             // Kapaktaki ad sabit ölçüde süs; en büyük yazıda ad kapağın altında da yazar.
             if !item.art.showsTitle || gridTypeSize.isAccessibilitySize {
-                Text(item.title).mpText(.footnote).fontWeight(.bold).foregroundStyle(MPColor.textPrimary)
+                Text(item.title).mpText(.footnote).fontWeight(.bold).foregroundStyle(ink.title)
                     .multilineTextAlignment(.leading)
                     .fixedSize(horizontal: false, vertical: true)
             }
-            Text(item.meta).mpText(.footnote).foregroundStyle(MPColor.textSecondary)
+            Text(item.meta).mpText(.footnote).foregroundStyle(ink.muted)
                 .multilineTextAlignment(.leading)
                 .fixedSize(horizontal: false, vertical: true)
         }
@@ -166,6 +167,7 @@ struct LibraryHalfReadCover: View {
 
     @Environment(\.mpReaderZoom) private var readerZoom
     @Environment(\.dynamicTypeSize) private var typeSize
+    @Environment(\.pageInk) private var ink
     @EnvironmentObject private var app: MPAppState
     /// Bu kitabın okuyucusu kapandıkça ayraç yeniden iner.
     @State private var bookmarks = 0
@@ -191,11 +193,11 @@ struct LibraryHalfReadCover: View {
                 // Başlık kapağında ad zaten kapakta: altında ikinci kez yazılmaz
                 // (9 Aralık incelemesi, "tekrar eden" başlıklar).
                 if !item.art.showsTitle || typeSize.isAccessibilitySize {
-                    Text(item.title).mpText(.footnote).fontWeight(.bold).foregroundStyle(MPColor.textPrimary)
+                    Text(item.title).mpText(.footnote).fontWeight(.bold).foregroundStyle(ink.title)
                         .lineLimit(2).multilineTextAlignment(.leading)
                         .fixedSize(horizontal: false, vertical: true)
                 }
-                Text(item.pageLabel).mpText(.footnote).foregroundStyle(MPColor.textSecondary)
+                Text(item.pageLabel).mpText(.footnote).foregroundStyle(ink.muted)
                     .lineLimit(2).multilineTextAlignment(.leading)
                     .fixedSize(horizontal: false, vertical: true)
             }

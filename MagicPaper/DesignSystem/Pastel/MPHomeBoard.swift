@@ -13,22 +13,23 @@ struct HomeStatCard: View {
     let label: String
     let value: String
     let unit: String
+    @Environment(\.pageInk) private var ink
 
     var body: some View {
         VStack(spacing: MPSpacing.xxs) {
             MPIconTile(systemImage: systemImage, tone: tone, size: MPSize.iconTile - MPSpacing.sm)
                 .padding(.bottom, MPSpacing.xxs)
-            Text(label).mpText(.footnote).fontWeight(.bold).foregroundStyle(MPColor.textSecondary)
-            Text(value).mpText(.section).foregroundStyle(MPColor.textPrimary).monospacedDigit()
+            Text(label).mpText(.footnote).fontWeight(.bold).foregroundStyle(ink.muted)
+            Text(value).mpText(.section).foregroundStyle(ink.title).monospacedDigit()
             // Birim boşsa satır yok: "Yıldız / 2 / yıldız" tekrarı kalktı (9 Aralık incelemesi).
-            if !unit.isEmpty { Text(unit).mpText(.footnote).foregroundStyle(MPColor.textSecondary) }
+            if !unit.isEmpty { Text(unit).mpText(.footnote).foregroundStyle(ink.muted) }
         }
         .multilineTextAlignment(.center)
         .lineLimit(2)
         .frame(maxWidth: .infinity)
         .padding(.vertical, MPSpacing.md)
         .padding(.horizontal, MPSpacing.xs)
-        .mpKidSurface(MPColor.backgroundSurface, edge: MPWorldTone.lav.edge)
+        .mpKidSurface(ink.isNight ? ink.card : MPColor.backgroundSurface, edge: ink.isNight ? ink.cardEdge : MPWorldTone.lav.edge)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(unit.isEmpty ? "\(label): \(value)" : "\(label): \(value) \(unit)")
     }
