@@ -12,8 +12,26 @@ struct MPSheet<Content: View, Footer: View>: View {
     var area: MPArea = .kid
     /// Boy; verilmezse çocuk alanında yarım, ebeveyn alanında tam.
     var height: MPSheetHeight? = nil
+    /// Pencere başlık, içerik ve düğmelerin toplam boyu kadar açılır; `height`
+    /// yerine geçer. Ekrana sığmazsa içerik kayar.
+    var fitsContent = false
     @ViewBuilder var content: () -> Content
     @ViewBuilder var footer: () -> Footer
+
+    @State private var headerHeight: CGFloat = 0
+    @State private var contentHeight: CGFloat = 0
+    @State private var footerHeight: CGFloat = 0
+
+    /// Bir parça ölçülmeden 0 (yarım sayfa): pencere iki kez boy değiştirmesin.
+    private var fittedHeight: CGFloat {
+        guard headerHeight > 0, contentHeight > 0, footerHeight > 0 else { return 0 }
+        return headerHeight + contentHeight + footerHeight
+    }
+
+    private var resolvedHeight: MPSheetHeight {
+        if fitsContent { return .fitted(fittedHeight) }
+        return height ?? (area == .parent ? .full : .half)
+    }
 
     var body: some View {
         VStack(spacing: 0) {
@@ -30,20 +48,24 @@ struct MPSheet<Content: View, Footer: View>: View {
             .padding(.top, MP.S.x5)
             .padding(.horizontal, MP.S.screenGutter)
             .padding(.bottom, MP.S.x2)
+            .mpMeasureHeight($headerHeight)
 
             ScrollView {
                 content()
                     .padding(.horizontal, MP.S.screenGutter)
                     .padding(.bottom, MP.S.x5)
                     .padding(.top, MP.S.x1)
+                    .mpMeasureHeight($contentHeight)
             }
 
             footer()
                 .padding(.horizontal, MP.S.screenGutter)
                 .padding(.bottom, MP.S.x3)
+                .fixedSize(horizontal: false, vertical: true)
+                .mpMeasureHeight($footerHeight)
         }
         .interactiveDismissDisabled(onClose == nil)
-        .mpSheet(height ?? (area == .parent ? .full : .half), area: area)
+        .mpSheet(resolvedHeight, area: area)
     }
 }
 

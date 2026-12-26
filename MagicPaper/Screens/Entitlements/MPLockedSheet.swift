@@ -17,7 +17,7 @@ struct MPLockedSheet: View {
     @EnvironmentObject private var app: MPAppState
 
     var body: some View {
-        MPSheet(onClose: close) {
+        MPSheet(onClose: close, fitsContent: true) {
             VStack(alignment: .leading, spacing: MP.S.x4) {
                 MascotSays(mascot: copy.mascot, text: copy.ragi, mascotWidth: 72)
                 Text(copy.title)
