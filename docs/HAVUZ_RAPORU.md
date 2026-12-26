@@ -468,3 +468,12 @@ Plan: `docs/superpowers/plans/` altında 2026-12-26 tarihli. Aynı ölçüm: kon
 - Yeni mekân, arkadaş ve nesnelerin resmi yok. Dinozorlar, Korsanlar ve Prensesler var olan boyalı dünyalara (`dinozor`, `korsan`, `krallik`) bağlı; Arabalar'ın boyalı dünyası yok.
 - 52 yeni ilk sayfa satırına resim kararı verildi (`reviewed-discovery-art-wave5-v2.json`).
 - `testTheShippedCatalogRepeatsNoID`: aynı kimlik iki kütüphanede kullanılırsa test düşer.
+
+## 26 Aralık 2026: özel günler
+
+Plan: `docs/EVREN_PLANI.md`, E6 ikinci tur. Özel gün masalları bu rapordaki tekrar ölçümüne girmez; yalnızca o gün seçilince yazılırlar.
+
+- 258 satır, 23 blueprint. Her gün ve yaşta açılış, karar, başarma ve kapanış için üçer satır; yeni kardeş ve ilk dişte açılış ve kapanış.
+- Aynı gün için üçten çok masal yazılırsa günün satırları tekrar eder; geri kalan sayfalar havuzdan gelir.
+- 69 örnek masal okundu (her gün ve yaştan üç).
+- En uzun iki motor testi havuz büyüyünce Linux'ta bir saati aşmıştı. Başlık testi yalnızca kalıbın kullandığı kayıtları geziyor, birleşim testi katalogu bir kez okuyor. Denetledikleri aynı, süreleri 7 saniye.
