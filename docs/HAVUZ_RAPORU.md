@@ -448,3 +448,23 @@ Hep aynı konuyu seçen çocuğun 10-20. masallarında tanıdık satır oranı, 
 | 9-10 | %27 | %2 | %39 |
 
 Sporlar bu ortalamanın dışında: 3-4 yaşta %58'den %40'a, 5-6 yaşta %85'ten %30'a indi, çünkü yeni oyuncakların resmi yok. Yeni bir ilk sayfa satırı eklenince `testEveryOpeningLineThatNamesTheDiscoveryHasAnArtDecision` karar ister.
+
+## 26 Aralık 2026: dört yeni konu
+
+Plan: `docs/superpowers/plans/` altında 2026-12-26 tarihli. Aynı ölçüm: konu başına 2 çocuk × 30 masal, `.mostProtective`. 10-20. masallarda tanıdık satır oranı:
+
+| Konu | 3-4 | 5-6 | 7-8 | 9-10 |
+|---|---|---|---|---|
+| Dinozorlar | %51 | %39 | %43 | %44 |
+| Korsanlar | %47 | %43 | %47 | %49 |
+| Arabalar | %52 | %38 | %42 | %41 |
+| Prensesler | %51 | %38 | %45 | %43 |
+
+- Konu başına 3 mekân, 2 yol arkadaşı, 3 nesne ve 129 dünya satırı eklendi. Tek seferlik satır sayısı 4500'den 5016'ya çıktı.
+- 60 hücrenin hepsi hedefin altında (3-4'te en çok %60, öbür yaşlarda en çok %55); eski 44 hücre de öyle kaldı.
+- Her hücrede 5-7 masal kurgusu açılıyor. Yeni blueprint yazılmadı.
+- İlk okunan masalın ortalama en az 5 sayfası konunun dünyasını anlatıyor; Korsanlar 5-6'da 4,9.
+- Bulunan nesne konunun kendi nesnesi olan masal azınlıkta (yaklaşık %10-25). Çoğunda pusula, anahtar, fener gibi ortak ve resimli bir nesne bulunuyor.
+- Yeni mekân, arkadaş ve nesnelerin resmi yok. Dinozorlar, Korsanlar ve Prensesler var olan boyalı dünyalara (`dinozor`, `korsan`, `krallik`) bağlı; Arabalar'ın boyalı dünyası yok.
+- 52 yeni ilk sayfa satırına resim kararı verildi (`reviewed-discovery-art-wave5-v2.json`).
+- `testTheShippedCatalogRepeatsNoID`: aynı kimlik iki kütüphanede kullanılırsa test düşer.
