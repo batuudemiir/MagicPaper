@@ -343,6 +343,7 @@ class ProfileManager: ObservableObject {
         UserDefaults.standard.removeObject(forKey: "read_history_\(profile.id.uuidString)")
         // The reading ledger is per child too (MPStreak): it goes with the child.
         MPStreak.eraseLedger(for: profile.id)
+        MPPlayTime.erase(for: profile.id)
         UserDefaults.standard.removeObject(forKey: ClassicsLibrary.Key.today(profile.id))
         UserDefaults.standard.removeObject(forKey: "mp_classicProgress.\(profile.id.uuidString)")
         MPBadgeStore().erase(for: profile.id)

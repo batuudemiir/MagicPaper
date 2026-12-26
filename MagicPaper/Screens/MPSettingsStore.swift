@@ -23,6 +23,8 @@ final class MPSettingsStore: ObservableObject {
     @Published var easyPrices: Bool { didSet { d.set(easyPrices, forKey: K.easyPrices) } }
     /// Faz 11: okuyucuda 2-3 sayfada "Konuşalım" sorusu (ebeveyn dokunur). Varsayılan açık.
     @Published var talkPrompts: Bool { didSet { d.set(talkPrompts, forKey: K.talkPrompts) } }
+    /// Masal bitince gelen kısa oyun (25 Aralık 2026). Varsayılan açık.
+    @Published var storyGames: Bool { didSet { d.set(storyGames, forKey: K.storyGames) } }
     /// Faz 11: akşam sırası kartı (diş, pijama, masal, ışık). Varsayılan açık.
     @Published var bedtimeRoutine: Bool { didSet { d.set(bedtimeRoutine, forKey: K.bedtimeRoutine) } }
     @Published var screenLimit: Bool { didSet { d.set(screenLimit, forKey: K.screenLimit) } }
@@ -82,6 +84,7 @@ final class MPSettingsStore: ObservableObject {
         static let collectionEnabled = "mp_collectionEnabled"
         static let easyPrices = "mp_easyPrices"
         static let talkPrompts = "mp_talkPrompts"
+        static let storyGames = "mp_storyGames"
         static let bedtimeRoutine = "mp_bedtimeRoutine"
         static let approve = "mp_approveBeforeShow"
         static let screenLimit = "mp_screenLimit"
@@ -125,6 +128,7 @@ final class MPSettingsStore: ObservableObject {
         collectionEnabled = d.object(forKey: K.collectionEnabled) == nil ? true : d.bool(forKey: K.collectionEnabled)
         easyPrices = d.bool(forKey: K.easyPrices)
         talkPrompts = d.object(forKey: K.talkPrompts) == nil ? true : d.bool(forKey: K.talkPrompts)
+        storyGames = d.object(forKey: K.storyGames) == nil ? true : d.bool(forKey: K.storyGames)
         bedtimeRoutine = d.object(forKey: K.bedtimeRoutine) == nil ? true : d.bool(forKey: K.bedtimeRoutine)
         // Masal onayı kaldırıldı (14 Kasım 2026): eski anahtar açık kalmışsa
         // gizli masallar rafa döner, anahtar da silinir.

@@ -143,6 +143,8 @@ struct EndingShow<Panel: View>: View {
     /// Tepenin yeri (`EndingGeometry.usualTop`); altına çok satır girecekse küçülür.
     var top = EndingGeometry.usualTop
     var move = 0
+    /// Yorganı çocuk çekiyor; `nil` ise kendiliğinden örtülür.
+    var cover: EndingCover?
     @ViewBuilder let panel: (EndingGeometry, EdgeInsets) -> Panel
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -160,7 +162,7 @@ struct EndingShow<Panel: View>: View {
             ZStack(alignment: .topLeading) {
                 SpreadingSky(color: sky)
                 EndingStage(cast: cast, geometry: geometry, scene: player.scene, previous: player.previous,
-                            base: player.base, start: player.start, settled: player.settled, move: move, lively: lively)
+                            base: player.base, start: player.start, settled: player.settled, move: move, lively: lively, cover: cover)
                     // Sahnenin kendi saati var: yazıların animasyonu ona karışmaz.
                     .transaction { $0.animation = nil }
                 if let page, player.run <= 1, !player.settled {

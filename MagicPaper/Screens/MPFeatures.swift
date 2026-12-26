@@ -68,6 +68,8 @@ enum MPRemoteFlags {
         case funnelUpload
         /// "Önce masal" (Faz 8): ilk masal girişten önce. Hukuk onayına kadar kapalı.
         case storyBeforeAccount
+        /// Masal sonundaki oyun: sorun çıkarsa güncelleme beklemeden kapanır. Varsayılan açık.
+        case storyGames
     }
 
     private static let key = "mp_remoteFlags"
