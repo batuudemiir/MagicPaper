@@ -1,3 +1,8 @@
+### 2026-12-26 · claude/project-thread-lzfe1p · İlk açılışın ad adımı: büyük yazıda yeni referans
+
+- PR 107'de `MPTextField` büyük yazıda yazıyla birlikte büyümeye başladı. İlk açılışın ad adımı da bu kutuyu kullanıyor; `1-ax3` ve `1-se-ax3` görüntü referansları bu yüzden yeniden kaydedildi. Kod değişmedi.
+- Test: main'deki tam koşuda (fe06f54f) 1597 testten yalnızca bu iki görüntü düştü.
+
 ### 2026-12-26 · claude/project-thread-lzfe1p · Profili düzenle tepe dünyasında
 
 - Çocuk: "Profilini düzenle" penceresi tam sayfa oldu (`ProfileAvatarPage`). Beş arkadaş ve dört resim tek ekranda, seçilen resim şövalede. Kaydedince resim Profil'deki karta uçar.
