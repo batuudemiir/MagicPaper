@@ -204,7 +204,6 @@ extension MPColor {
     static let ringTrack = Color(red: 0xEF / 255, green: 0xE6 / 255, blue: 0xF7 / 255)
     static let stageTodo = Color(red: 0x8C / 255, green: 0x87 / 255, blue: 0x92 / 255)
     /// Uyku kartının gece gökyüzü.
-    static let bedtimeSkyTop = Color(red: 0x2B / 255, green: 0x31 / 255, blue: 0x60 / 255)
     static let bedtimeSkyBottom = Color(red: 0x1E / 255, green: 0x22 / 255, blue: 0x38 / 255)
     /// Ana sayfa sahnesinin gökyüzü: görselin en üst satırının rengi; görsel
     /// ekran genişliğine sığar, üstündeki boşluk bu renkle devam eder.

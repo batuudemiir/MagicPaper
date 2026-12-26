@@ -191,6 +191,7 @@ struct ContentView: View {
             .fullScreenCover(isPresented: $app.showStoryCreation, onDismiss: {
                 app.creationPreset = nil
                 app.creationFamilyID = nil
+                app.creationFriendID = nil
                 createFromBar = false
                 createdByLeap = false
                 app.creationZoomID = nil
@@ -200,7 +201,7 @@ struct ContentView: View {
                 }
                 app.runAfterReader()
             }) {
-                StoryCreationFlow(preset: app.creationPreset, family: app.creationFamilyID).environmentObject(app).environmentObject(settings)
+                StoryCreationFlow(preset: app.creationPreset, family: app.creationFamilyID, friend: app.creationFriendID).environmentObject(app).environmentObject(settings)
                     .overlay { if createdByLeap { CreateLeapCurtain() } }
                     .mpZoomDestination(app.creationZoomID ?? KidTabBar.createZoomID, in: creationZoom)
             }

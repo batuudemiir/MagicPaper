@@ -67,8 +67,8 @@ Dört aşama da yazıldı (3. aşama nadir büyük anlar, 4. aşama diğer ekran
 |---|---|---|
 | Bütün birincil düğmeler ve kartlar | Basınca kâğıt gibi ezilir, bırakınca bir kez salınır | 1 |
 | Ragi'nin göründüğü ekranlar | Kulak, kuyruk ve kollar gövdeye geç uyar | 1 |
-| Ana sayfa | Ragi jöle eğrisiyle gelir, dokununca tepki verir; gece uyanmaz | 1 |
-| Ana sayfa, akşam kartı | Karttaki kapak büyür ve açılır; akşam daha yavaş, sıcak ışıkla ve sessiz | 3 |
+| Ana sayfa, çayır | Tepe dünyası: kitap düşer, ezilir, oturur; Ragi ve günün konuğu dokununca tepki verir; bulut, güneş, yıldız ağır ağır kayar. Gece uyurlar, kaydırıp geçince ya da Hareketi Azalt açıkken her şey durur | 4 |
+| Ana sayfa, çayırdaki kitap | Kapak büyür ve açılır; akşam daha yavaş, sıcak ışıkla ve sessiz | 3 |
 | Ana sayfa, masal türü karoları | Dokununca resmin içi yakınlaşır, ışığı yanar; sayfa karodan büyür | 4 |
 | Kim okuyor? | Seçilen yüz zıplar, ana sayfadaki yerine uçar | 4 |
 | Menü | Satırlar sırayla gelir, her simge kendi hareketiyle bir kez kıpırdar (gece durur) | 4 |

@@ -27,6 +27,8 @@ final class MPAppState: ObservableObject {
     @Published var creationPreset: StoryMode?
     /// 14 · "Bu karakterle masal yaz": a Masal ailem character already chosen.
     @Published var creationFamilyID: UUID?
+    /// Ana sayfadaki günün konuğu: akış "Kim gelsin?"i sormadan türden başlar.
+    @Published var creationFriendID: String?
 
     @Published var showPaywall = false
     /// "Profilini düzenle" penceresi açık olan çocuk (23 Kasım 2026, `ProfileAvatarPicker`).
@@ -366,7 +368,7 @@ final class MPAppState: ObservableObject {
 
     /// (+) butonu ve ana sayfa hero kartı yeni akışı baştan açar; ana
     /// sayfadaki bir mod kartı ise modu vererek ikinci adımdan.
-    func startStoryCreation(mode: StoryMode? = nil, family: UUID? = nil, zoomID: String? = nil) {
+    func startStoryCreation(mode: StoryMode? = nil, family: UUID? = nil, friend: String? = nil, zoomID: String? = nil) {
         // Sadece okuma rolündeki yetişkin aileye masal yazamaz (FAZ 18).
         guard AccountService.shared.canWriteFamily else {
             showToast(FamilyCopy.readOnly, symbol: "book")
@@ -376,6 +378,7 @@ final class MPAppState: ObservableObject {
         let open = { [self] in
             creationPreset = mode
             creationFamilyID = family
+            creationFriendID = friend
             creationZoomID = zoomID
             showStoryCreation = true
         }

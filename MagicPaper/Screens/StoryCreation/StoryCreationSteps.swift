@@ -181,7 +181,13 @@ enum StoryCreationSteps {
         /// Ana sayfada seçilmiş tür: "ne yapalım?" sorulmaz.
         let presetMode: StoryMode?
 
-        init(presetMode: StoryMode? = nil) { self.presetMode = presetMode }
+        /// - Parameter friendID: ana sayfada seçilmiş arkadaş: yol türden başlar.
+        init(presetMode: StoryMode? = nil, friendID: String? = nil) {
+            self.presetMode = presetMode
+            guard let friendID, presetMode == nil else { return }
+            companionID = friendID
+            step = .mode
+        }
 
         /// Adım çizgilerinin etiketleri.
         var labels: [String] { presetMode == nil ? ["Kim", "Masal"] : ["Kim"] }

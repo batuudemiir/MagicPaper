@@ -128,6 +128,9 @@ struct CreationWorldView: View {
         self.onOpening = onOpening
         self.onBack = onBack
         _wheel = State(initialValue: SeatWheel(count: seats.count, seat: startSeat))
+        // Arkadaş ana sayfada seçildiyse "Kim gelsin?" atlanır: o çoktan sahnededir.
+        _picked = State(initialValue: stage == .friend ? nil : startSeat)
+        _onStage = State(initialValue: stage != .friend)
     }
 
     private var isLarge: Bool { typeSize.isAccessibilitySize }
@@ -403,6 +406,10 @@ struct CreationWorldView: View {
             hillSteps = Double(stage.rawValue)
         }
         run {
+            if stage != .friend {
+                try await Task.sleep(for: .seconds(0.45))
+                withAnimation(reduceMotion ? MP.M.base : MP.M.pop) { bookIn = true }
+            }
             try await Task.sleep(for: .seconds(0.9))
             moves[wheel.seat, default: 0] += 1
         }

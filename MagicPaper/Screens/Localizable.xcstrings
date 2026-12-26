@@ -7829,6 +7829,226 @@
           }
         }
       }
+    },
+    "Bir masal seç": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pick a story"
+          }
+        }
+      }
+    },
+    "Hepsi": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All"
+          }
+        }
+      }
+    },
+    "Birlikte yazalım": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Let's write together"
+          }
+        }
+      }
+    },
+    "Kendini tanıtır": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Says hello"
+          }
+        }
+      }
+    },
+    "Kaldığın yerden devam eder": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Continues where you left off"
+          }
+        }
+      }
+    },
+    "Bu akşamın masalı": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tonight's story"
+          }
+        }
+      }
+    },
+    "Kaldığın yerden": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Where you left off"
+          }
+        }
+      }
+    },
+    "Sevdiğin masal": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A story you love"
+          }
+        }
+      }
+    },
+    "Bugün okudun": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You read today"
+          }
+        }
+      }
+    },
+    "Yarın yeni bir masal var": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A new story comes tomorrow"
+          }
+        }
+      }
+    },
+    "Kitaplığın hazır": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your library is ready"
+          }
+        }
+      }
+    },
+    "Kitaplığına bak": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "See your library"
+          }
+        }
+      }
+    },
+    "Günün masalı": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Story of the day"
+          }
+        }
+      }
+    },
+    "Uyku masalı zamanı": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Time for a bedtime story"
+          }
+        }
+      }
+    },
+    "Kısa ve sakin": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Short and calm"
+          }
+        }
+      }
+    },
+    "Masal hazır": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Story is ready"
+          }
+        }
+      }
+    },
+    "İlk masalımız": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Our first story"
+          }
+        }
+      }
+    },
+    "İlk masalımızı okuyalım": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Let's read our first story"
+          }
+        }
+      }
+    },
+    "Tekrar oku": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Read again"
+          }
+        }
+      }
+    },
+    "Kitaplık’ta kayıtlı": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saved in your Library"
+          }
+        }
+      }
     }
   },
   "version": "1.0"

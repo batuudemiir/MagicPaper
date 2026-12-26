@@ -117,6 +117,8 @@ struct StoryCreationFlow: View {
     /// Ana sayfadaki tür kartı ve Masal ailem sayfasındaki kişi.
     private let preset: StoryMode?
     private let presetFamilyID: UUID?
+    /// Ana sayfadaki günün konuğu.
+    private let presetFriendID: String?
 
     /// Bu masalın çocuğu: akışta seçildiyse o, yoksa aktif profil.
     ///
@@ -139,9 +141,12 @@ struct StoryCreationFlow: View {
 
     /// - Parameter preset: a mode already chosen on the home screen.
     /// - Parameter family: a Masal ailem character chosen on 14.
-    init(preset: StoryMode? = nil, family: UUID? = nil) {
+    /// - Parameter friend: ana sayfada "Birlikte yazalım" denen arkadaş; bu çocuğa
+    ///   yazılamıyorsa yok sayılır ve akış "Kim gelsin?"den başlar.
+    init(preset: StoryMode? = nil, family: UUID? = nil, friend: String? = nil) {
         self.preset = preset
         presetFamilyID = family
+        presetFriendID = friend
         _chosenFamilyID = State(initialValue: family)
         let age = ProfileManager.shared.currentProfile?.age ?? AgeBandResolver.mvp.upperBound
         let available = StoryChoiceSources.current.availableModes(forAge: age)
@@ -156,7 +161,8 @@ struct StoryCreationFlow: View {
         let friends = supported ? StoryChoiceSources.current.worldFriends(age: age, mode: worldMode) : []
         if StoryCreationSteps.usesWorld(friends: friends) {
             _worldFriends = State(initialValue: friends)
-            _littlePath = State(initialValue: StoryCreationSteps.LittlePath(presetMode: worldMode))
+            _littlePath = State(initialValue: StoryCreationSteps.LittlePath(
+                presetMode: worldMode, friendID: friends.first { $0.id == friend }?.id))
             _phase = State(initialValue: .little)
             _chosenProfileID = State(initialValue: ProfileManager.shared.currentProfile?.id)
             // Tekerlek koltukları ilk karede sayar: Masal ailem de o karede hazır olmalı.
@@ -542,7 +548,7 @@ struct StoryCreationFlow: View {
         return CreationWorldView(
             stage: stage,
             seats: seats,
-            startSeat: seats.firstIndex { $0.id == presetFamilyID?.uuidString } ?? 0,
+            startSeat: seats.firstIndex { $0.id == presetFriendID || $0.id == presetFamilyID?.uuidString } ?? 0,
             newFriendIDs: littleNewFriendIDs,
             childName: profile?.name ?? "",
             modes: StoryCreationSteps.shownModes(modes, emphasized: emphasized),

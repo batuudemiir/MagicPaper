@@ -45,6 +45,9 @@ struct HomeFeed: Equatable {
         let tonight = state(for: inputs.tonight, canWrite: inputs.canWriteNewStory)
         var scene = HomeScenePhase.at(now, calendar: calendar)
         if case .bedtime = tonight { scene = .gece }
+        #if DEBUG
+        if let forced = MPDebugLaunch.homeScene { scene = forced }
+        #endif
         let resumeBook: MPTonight.Resume?
         let featuredBookID: UUID?
         switch inputs.tonight {
@@ -161,12 +164,13 @@ struct HomeFeed: Equatable {
 }
 
 /// Ana sayfa manzarasının zaman dilimi: Masal Çayırı'ndaki Buluşma Ağacı'nın
-/// dört ışığı (3 Aralık 2026, Batuhan). Dört görsel aynı kadraj, 6:5.
+/// dört ışığı (3 Aralık 2026, Batuhan). 26 Aralık 2026'dan beri kodla çizilir
+/// (`HomeMeadow`).
 ///
-/// - sabah 06.00–10.00: Patikadaşlar uyanıyor
-/// - gündüz 10.00–17.00: ağacın altında birlikte kitap okuyorlar
-/// - akşam 17.00–20.00: Böğürtlen masal anlatıyor
-/// - gece 20.00–06.00: uyuyorlar, Yıldız nöbette
+/// - sabah 06.00–10.00: güneş ufukta
+/// - gündüz 10.00–17.00: güneş tepede, bulutlar
+/// - akşam 17.00–20.00: büyük gün batımı güneşi
+/// - gece 20.00–06.00: ay ve yıldızlar; Ragi ve konuk uyur, kovukta ışık yanar
 ///
 /// Uyku saati geldiyse saat ne olursa olsun gece (`HomeFeed.make`).
 enum HomeScenePhase: String, CaseIterable, Equatable {
@@ -181,15 +185,6 @@ enum HomeScenePhase: String, CaseIterable, Equatable {
         case 10..<17: return .gunduz
         case 17..<20: return .aksam
         default:      return .gece
-        }
-    }
-
-    var asset: String {
-        switch self {
-        case .sabah:  return "Scenes/homeSceneMorning"
-        case .gunduz: return "Scenes/homeSceneDay"
-        case .aksam:  return "Scenes/homeSceneEvening"
-        case .gece:   return "Scenes/homeSceneNight"
         }
     }
 }

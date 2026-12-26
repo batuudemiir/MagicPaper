@@ -23,6 +23,7 @@ import Foundation
 ///   `mpReaderPage` sayfayı seçer (25 Aralık). `mpReaderStays`: kontroller çekilmez.
 /// - `mpBadgeSample`: Rozetlerim'de yarısı kazanılmış örnek defter; `mpBadgeScreen`: bir yer
 ///   (`stories`, `secret`…), bir rozetin kartı (rozet kimliği) ya da `stars` açık (25 Aralık).
+/// - `mpHomeScene`: ana sayfa çayırının saati: `sabah`, `gunduz`, `aksam`, `gece` (26 Aralık).
 /// - `mpDemoAge`: örnek çocuğun yaşı (varsayılan 6; okul öncesi yol için 5, 27 Kasım).
 enum MPDebugLaunch {
     private static var defaults: UserDefaults { .standard }
@@ -56,6 +57,9 @@ enum MPDebugLaunch {
     static var parentTab: MPParentTab? { defaults.string(forKey: "mpParentTab").flatMap(MPParentTab.init(rawValue:)) }
     static var parentCode: String? { defaults.string(forKey: "mpParentCode") }
     static var demoLibrary: Bool { defaults.bool(forKey: "mpDemoLibrary") }
+    static var homeScene: HomeScenePhase? {
+        defaults.string(forKey: "mpHomeScene").flatMap(HomeScenePhase.init(rawValue:))
+    }
     static var opensPaywall: Bool { defaults.bool(forKey: "mpOpenPaywall") }
     /// `mpOpenAvatarPicker`: Profil'de "Profilini düzenle" açık (CI ekran görüntüleri, 23 Kasım).
     static var opensAvatarPicker: Bool { defaults.bool(forKey: "mpOpenAvatarPicker") }

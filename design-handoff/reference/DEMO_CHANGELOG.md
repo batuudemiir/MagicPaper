@@ -1,3 +1,14 @@
+### 2026-12-26 · claude/project-thread-f5ykgp · Ana sayfa tepe dünyasında, altı üç sade bölüm
+
+- Başlık kodla çizilen Masal Çayırı: Buluşma Ağacı, ortada bu akşamın kitabı, solda Ragi, sağda günün konuğu. Sabah, gündüz, akşam ve gece aynı sahnenin dört ışığı.
+- Konuğa dokununca kendini tanıtır; "Birlikte yazalım" masal yazmayı "Kim gelsin?" sorulmadan o arkadaşla açar.
+- Altında düz zeminde üç bölüm: "Yeni bir masal yaz", "Devam et" (yarım kitap ve seri, en çok iki satır), "Bir masal seç" (haftanın masalları ve Originals tek rafta).
+- Ana sayfadan kalkan yıldız, gün ve okuma yolculuğu Profil'de duruyor.
+- Değişmedi: bu akşamın kuralı (`TonightState`), okunduktan sonra yeni masal önermeme, alt çubuk, masal motoru.
+- Silindi: `HomeHeaderScene`, `HomeStatLine`, `HomeSky`, `HomeTonightCard`, `HomeTonightBoard`, sabah ve akşam manzara görselleri (~500 KB).
+- Test: `HomeMeadowRulesTests` yeni, `LittleFriendFirstTests`'e bir test eklendi. GitHub'da uygulama ve testler derlendi, tasarım yasası temiz. Test turu tamamlanmadı, simülatörde bakılmadı (Batuhan kendisi deneyecek).
+- Dosyalar: `Screens/Home/HomeMeadow*.swift`, `HomeSections.swift`, `Views/HomeView.swift`, `StoryCreationSteps.swift`.
+
 ### 2026-12-25 · claude/project-thread-s5zbrz · Her masalın sonunda bir oyun
 
 - Gündüz: kazanılanların altında "Sıra sende" kartı. "Yol İşareti" masallarında iki tahta yerine konur, "Damla" masallarında taşta beklenir, bütün öbür masallarda Kâğıt sahne: çocuk masalı kendi anlatır.
