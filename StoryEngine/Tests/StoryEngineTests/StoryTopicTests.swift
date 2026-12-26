@@ -266,7 +266,9 @@ final class StoryTopicTests: XCTestCase {
         // H1 (17 Kasım 2026): iki sakin macera şekli (crossingTogether,
         // askingAround) "Denizin altı"nı da üç mekanizmaya taşıdı.
         XCTAssertEqual(live(.adventure, band: b56),
-                       ["topic_adventure_city", "topic_adventure_country", "topic_adventure_sea",
+                       ["topic_adventure_cars", "topic_adventure_city", "topic_adventure_country",
+                        "topic_adventure_dinosaurs", "topic_adventure_pirates",
+                        "topic_adventure_princesses", "topic_adventure_sea",
                         "topic_adventure_sky", "topic_adventure_treasure", "topic_adventure_wild"])
 
         // H2 (18 Kasım 2026): 3-4 öğrenme beş şekle çıktı (iki charge +
@@ -288,12 +290,16 @@ final class StoryTopicTests: XCTestCase {
                            ["topic_learning_animals", "topic_learning_history", "topic_learning_jobs",
                             "topic_learning_science", "topic_learning_sports"])
             XCTAssertEqual(live(.adventure, band: older),
-                           ["topic_adventure_city", "topic_adventure_country", "topic_adventure_sea",
+                           ["topic_adventure_cars", "topic_adventure_city", "topic_adventure_country",
+                            "topic_adventure_dinosaurs", "topic_adventure_pirates",
+                            "topic_adventure_princesses", "topic_adventure_sea",
                             "topic_adventure_sky", "topic_adventure_treasure", "topic_adventure_wild"])
         }
         // H1 (17 Kasım 2026): 3-4'ün dört macera şekli dört konuyu açtı.
         XCTAssertEqual(live(.adventure, band: b34),
-                       ["topic_adventure_city", "topic_adventure_country", "topic_adventure_sea",
+                       ["topic_adventure_cars", "topic_adventure_city", "topic_adventure_country",
+                        "topic_adventure_dinosaurs", "topic_adventure_pirates",
+                        "topic_adventure_princesses", "topic_adventure_sea",
                         "topic_adventure_sky", "topic_adventure_treasure", "topic_adventure_wild"])
 
         // Bu test kırıldıysa muhtemelen bir içerik turu bir konuyu canlandırdı.

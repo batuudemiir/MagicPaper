@@ -883,6 +883,150 @@
       ],
       "lengthClass": "solo",
       "move": "a3_re_wcs_02"
+    },
+    {
+      "id": "a3_di_wcs_01",
+      "text": "{{child.name}} eve güm güm yürüdü. Kapıda durdu. İçeri parmak ucunda girdi, çünkü evde kedi uyuyordu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "dinosaur"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_di_wcs_01"
+    },
+    {
+      "id": "a3_di_wcs_02",
+      "text": "Akşam {{child.name}} salatasından bir yaprak aldı. Onu dinozor gibi yedi. Hart, hurt!",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "dinosaur"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_di_wcs_02"
+    },
+    {
+      "id": "a3_di_wcs_03",
+      "text": "{{child.name}} yatağında kuyruğu varmış gibi kıvrıldı. \"Gır,\" dedi en küçük sesiyle. Sonra uyudu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "dinosaur"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_di_wcs_03"
+    },
+    {
+      "id": "a3_pi_wcs_01",
+      "text": "{{child.name}} evde minderden bir gemi yaptı. Terliği kürek oldu. Gemi yemeğe kadar gitti.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "pirate"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_pi_wcs_01"
+    },
+    {
+      "id": "a3_pi_wcs_02",
+      "text": "Akşam {{child.name}} yatağına çıktı. \"Gemi uyuyor,\" dedi. Battaniyesini yelken gibi üstüne çekti.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "pirate"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_pi_wcs_02"
+    },
+    {
+      "id": "a3_pi_wcs_03",
+      "text": "{{child.name}} yatmadan elini dürbün yaptı. Ay'a baktı. \"İyi geceler, kaptan Ay,\" dedi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "pirate"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_pi_wcs_03"
+    },
+    {
+      "id": "a3_ca_wcs_01",
+      "text": "{{child.name}} evde oyuncak arabasını yastığa koydu. Üstünü mendille örttü. \"Motorun soğusun,\" dedi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "car"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_ca_wcs_01"
+    },
+    {
+      "id": "a3_ca_wcs_02",
+      "text": "Akşam {{child.name}} kaşığını araba yaptı. Kaşık tabaktan çıktı, ağza girdi. Park etmişti.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "car"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_ca_wcs_02"
+    },
+    {
+      "id": "a3_ca_wcs_03",
+      "text": "{{child.name}} yatağına \"vın\" diye geldi. Frene bastı. Farlarını, yani gözlerini kapattı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "car"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_ca_wcs_03"
+    },
+    {
+      "id": "a3_pa_wcs_01",
+      "text": "{{child.name}} evde havludan pelerin yaptı. Mutfağa gitti. \"Kral çorbasını istiyor!\" dedi. Çorba sıcacıktı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "palace"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_pa_wcs_01"
+    },
+    {
+      "id": "a3_pa_wcs_02",
+      "text": "Akşam {{child.name}} ayıcığına bir taç yaptı. Taç kâğıttandı. Ayıcık çok ciddi oturdu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "palace"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_pa_wcs_02"
+    },
+    {
+      "id": "a3_pa_wcs_03",
+      "text": "{{child.name}} yatağına çıktı. \"Ta ta taaa,\" dedi alçak sesle. Bu gece borazanlar da uyuyacaktı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "palace"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_pa_wcs_03"
     }
   ]
 }

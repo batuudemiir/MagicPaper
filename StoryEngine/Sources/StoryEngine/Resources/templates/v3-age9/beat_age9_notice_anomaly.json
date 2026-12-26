@@ -1099,6 +1099,306 @@
       "natureRequire": [
         "person"
       ]
+    },
+    {
+      "id": "a9_di_nas_01",
+      "visual": [
+        {
+          "subject": "discovery",
+          "presence": "present",
+          "states": [
+            "found"
+          ]
+        }
+      ],
+      "visualReview": "reviewed",
+      "text": "{{child.name}} bir dinozorun gölgesinde yürüyordu ve gölge henüz bitmemişti. Baştan kuyruğa kırk iki adım saydı, defterine yazdı. Kuyruğun ucu yerde ağır ağır sallanıyordu. Bir sonraki sallanışta oradaki toz kalktı ve altından {{discovery.name}} göründü.",
+      "requiredSlots": [
+        "child.name",
+        "discovery.name"
+      ],
+      "settingTags": [
+        "dinosaur"
+      ],
+      "discoveryTraits": [
+        "isVisible"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_di_nas_01"
+    },
+    {
+      "id": "a9_di_nas_02",
+      "visual": [
+        {
+          "subject": "discovery",
+          "presence": "present",
+          "states": [
+            "found"
+          ]
+        }
+      ],
+      "visualReview": "reviewed",
+      "text": "Dinozorlar su içmeye sırayla gidiyordu: önce yavrular, sonra yaşlılar. {{child.name}} kimin kime yol verdiğini bir türlü çözemedi, ama kimse itişmiyordu. Kendi de sıraya geçti. Önündeki kuyruk yana çekilince {{discovery.name}} dikkatini çekti.",
+      "requiredSlots": [
+        "child.name",
+        "discovery.name"
+      ],
+      "settingTags": [
+        "dinosaur"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_di_nas_02"
+    },
+    {
+      "id": "a9_di_nas_03",
+      "visual": [
+        {
+          "subject": "discovery",
+          "presence": "present",
+          "states": [
+            "found"
+          ]
+        }
+      ],
+      "visualReview": "reviewed",
+      "text": "Kocaman bir dinozor hapşırınca bütün yapraklar ters yüz oldu. {{child.name}} kendini yerde buldu. Bir an sessizlik oldu, sonra uzaktan başka bir hapşırık geldi. {{child.name}} gülerek ayağa kalkarken {{discovery.name}} gözüne çarptı. Az önce orada değildi.",
+      "requiredSlots": [
+        "child.name",
+        "discovery.name"
+      ],
+      "settingTags": [
+        "dinosaur"
+      ],
+      "discoveryTraits": [
+        "isVisible"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_di_nas_03"
+    },
+    {
+      "id": "a9_pi_nas_01",
+      "visual": [
+        {
+          "subject": "discovery",
+          "presence": "present",
+          "states": [
+            "found"
+          ]
+        }
+      ],
+      "visualReview": "reviewed",
+      "text": "Korsanların tahtaya yazdığı günlük iş listesi şöyleydi: halat topla, bayrak dik, şarkıyı doğru söyle. {{child.name}} üçüncü maddenin üstünün hiç çizilmediğini fark etti. Belki yardım ederdi. Bir söz düşünürken {{discovery.name}} dikkatini çekti ve şarkı bekledi.",
+      "requiredSlots": [
+        "child.name",
+        "discovery.name"
+      ],
+      "settingTags": [
+        "pirate"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_pi_nas_01"
+    },
+    {
+      "id": "a9_pi_nas_02",
+      "visual": [
+        {
+          "subject": "discovery",
+          "presence": "present",
+          "states": [
+            "found"
+          ]
+        }
+      ],
+      "visualReview": "reviewed",
+      "text": "{{child.name}} pusulayı kuzeye, haritayı pusulaya, kendini de haritaya göre çevirdi. Şimdi her şey doğru yöndeydi. Yalnız haritada olmayan bir şey vardı. İki kez haritaya, iki kez önüne baktı. Orada gerçekten {{discovery.name}} duruyordu.",
+      "requiredSlots": [
+        "child.name",
+        "discovery.name"
+      ],
+      "settingTags": [
+        "pirate"
+      ],
+      "discoveryTraits": [
+        "isVisible"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_pi_nas_02"
+    },
+    {
+      "id": "a9_pi_nas_03",
+      "visual": [
+        {
+          "subject": "discovery",
+          "presence": "present",
+          "states": [
+            "found"
+          ]
+        }
+      ],
+      "visualReview": "reviewed",
+      "text": "İki yaşlı korsan, kimin sakalının daha çok deniz gördüğünü tartışıyordu. {{child.name}} ikisine de hak verdi, çünkü ikisi de tatlı tatlı uyduruyordu. Sıra ondaydı, bir masal anlatması gerekti. Tam ağzını açtı, {{discovery.name}} gözüne çarptı.",
+      "requiredSlots": [
+        "child.name",
+        "discovery.name"
+      ],
+      "settingTags": [
+        "pirate"
+      ],
+      "discoveryTraits": [
+        "isVisible"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_pi_nas_03"
+    },
+    {
+      "id": "a9_ca_nas_01",
+      "visual": [
+        {
+          "subject": "discovery",
+          "presence": "present",
+          "states": [
+            "found"
+          ]
+        }
+      ],
+      "visualReview": "reviewed",
+      "text": "Garip olan, burada kimsenin bir yere yetişmeye çalışmamasıydı. Arabalar durup birbirine günün nasıl geçtiğini soruyor, cevabı sonuna kadar dinliyordu. Sıra ona gelince {{child.name}} uzun uzun anlattı. Sözünün ortasında {{discovery.name}} dikkatini çekti ve cümlenin sonunu unuttu.",
+      "requiredSlots": [
+        "child.name",
+        "discovery.name"
+      ],
+      "settingTags": [
+        "car"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_ca_nas_01"
+    },
+    {
+      "id": "a9_ca_nas_02",
+      "visual": [
+        {
+          "subject": "discovery",
+          "presence": "present",
+          "states": [
+            "found"
+          ]
+        }
+      ],
+      "visualReview": "reviewed",
+      "text": "{{child.name}} yerdeki izleri okumayı öğreniyordu. Derin iz yüklü, ince iz boş geçmiş demekti. İki izin birbirine yaklaşıp ayrıldığı yerde demek ki iki araba sohbet etmişti. Sohbetin olduğu yere eğildi. Orada {{discovery.name}} vardı.",
+      "requiredSlots": [
+        "child.name",
+        "discovery.name"
+      ],
+      "settingTags": [
+        "car"
+      ],
+      "discoveryTraits": [
+        "isVisible"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_ca_nas_02"
+    },
+    {
+      "id": "a9_ca_nas_03",
+      "visual": [
+        {
+          "subject": "discovery",
+          "presence": "present",
+          "states": [
+            "found"
+          ]
+        }
+      ],
+      "visualReview": "reviewed",
+      "text": "Eski bir radyo iki şarkı arasında kalmış, ikisini birden çalıyordu. {{child.name}} düğmesine dokunmadan bir adım sağa gitti, şarkı düzeldi. Bir adım daha attı, bozuldu. En iyi yeri ararken {{discovery.name}} gözüne çarptı.",
+      "requiredSlots": [
+        "child.name",
+        "discovery.name"
+      ],
+      "settingTags": [
+        "car"
+      ],
+      "discoveryTraits": [
+        "isVisible"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_ca_nas_03"
+    },
+    {
+      "id": "a9_pa_nas_01",
+      "visual": [
+        {
+          "subject": "discovery",
+          "presence": "present",
+          "states": [
+            "found"
+          ]
+        }
+      ],
+      "visualReview": "reviewed",
+      "text": "Sarayın bir saat ustası vardı ve her saat bir dakika farklı gösteriyordu. Usta bunu bilerek yaptığını söyledi, geç kalan herkes doğru bir saat bulabilsin diye. {{child.name}} bu işi çok sevdi. En geri kalan saatin yanında {{discovery.name}} vardı.",
+      "requiredSlots": [
+        "child.name",
+        "discovery.name"
+      ],
+      "settingTags": [
+        "palace"
+      ],
+      "discoveryTraits": [
+        "isVisible"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_pa_nas_01"
+    },
+    {
+      "id": "a9_pa_nas_02",
+      "visual": [
+        {
+          "subject": "discovery",
+          "presence": "present",
+          "states": [
+            "found"
+          ]
+        }
+      ],
+      "visualReview": "reviewed",
+      "text": "Resmî karşılamada herkesin bir görevi vardı. {{child.name}}'e \"arkadan gelen\" yazılmıştı. Önce biraz bozuldu. Sonra fark etti ki arkadan gelen, öndekilerin kaçırdığı her şeyi görüyordu. Nitekim {{discovery.name}} yalnızca onun dikkatini çekti.",
+      "requiredSlots": [
+        "child.name",
+        "discovery.name"
+      ],
+      "settingTags": [
+        "palace"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_pa_nas_02"
+    },
+    {
+      "id": "a9_pa_nas_03",
+      "visual": [
+        {
+          "subject": "discovery",
+          "presence": "present",
+          "states": [
+            "found"
+          ]
+        }
+      ],
+      "visualReview": "reviewed",
+      "text": "Kral, \"Bu sarayda bilmediğim tek bir şey yok,\" diyordu. {{child.name}} başını kaldırıp ona baktı, sonra onun arkasına. Orada {{discovery.name}} vardı ve kralın bundan haberi olmadığı belliydi. {{child.name}} bunu nasıl kibarca söyleyeceğini düşündü.",
+      "requiredSlots": [
+        "child.name",
+        "discovery.name"
+      ],
+      "settingTags": [
+        "palace"
+      ],
+      "discoveryTraits": [
+        "isVisible"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_pa_nas_03"
     }
   ]
 }

@@ -25,7 +25,11 @@ final class TopicDepthTests: XCTestCase {
         "3-4 topic_adventure_sea": 0.54, "5-6 topic_adventure_sea": 0.41, "7-8 topic_adventure_sea": 0.44, "9-10 topic_adventure_sea": 0.50,
         "3-4 topic_adventure_sky": 0.60, "5-6 topic_adventure_sky": 0.45, "7-8 topic_adventure_sky": 0.48, "9-10 topic_adventure_sky": 0.51,
         "3-4 topic_adventure_wild": 0.49, "5-6 topic_adventure_wild": 0.33, "7-8 topic_adventure_wild": 0.40, "9-10 topic_adventure_wild": 0.45,
-        "3-4 topic_adventure_treasure": 0.16, "5-6 topic_adventure_treasure": 0.27, "7-8 topic_adventure_treasure": 0.25, "9-10 topic_adventure_treasure": 0.31
+        "3-4 topic_adventure_treasure": 0.16, "5-6 topic_adventure_treasure": 0.27, "7-8 topic_adventure_treasure": 0.25, "9-10 topic_adventure_treasure": 0.31,
+        "3-4 topic_adventure_dinosaurs": 0.56, "5-6 topic_adventure_dinosaurs": 0.44, "7-8 topic_adventure_dinosaurs": 0.48, "9-10 topic_adventure_dinosaurs": 0.49,
+        "3-4 topic_adventure_pirates": 0.52, "5-6 topic_adventure_pirates": 0.48, "7-8 topic_adventure_pirates": 0.52, "9-10 topic_adventure_pirates": 0.54,
+        "3-4 topic_adventure_cars": 0.57, "5-6 topic_adventure_cars": 0.43, "7-8 topic_adventure_cars": 0.47, "9-10 topic_adventure_cars": 0.46,
+        "3-4 topic_adventure_princesses": 0.56, "5-6 topic_adventure_princesses": 0.43, "7-8 topic_adventure_princesses": 0.50, "9-10 topic_adventure_princesses": 0.48
     ]
 
     func testTheDefaultsStillMeasureTheOldWay() throws {
@@ -51,7 +55,7 @@ final class TopicDepthTests: XCTestCase {
     func testEveryTopicAndBandHasACell() throws {
         let report = try Self.shared.get()
         print("\n" + report.table + "\n")
-        XCTAssertEqual(report.cells.count, 11 * AgeBandResolver.bands.count)
+        XCTAssertEqual(report.cells.count, 15 * AgeBandResolver.bands.count)
         for cell in report.cells where cell.isOffered {
             XCTAssertGreaterThanOrEqual(cell.mechanisms, CatalogStoryTopic.minimumMechanisms, cell.key)
             XCTAssertEqual(cell.failures, 0, cell.key)
@@ -72,10 +76,15 @@ final class TopicDepthTests: XCTestCase {
     func testAFinishedWorldFillsFivePages() throws {
         let worlds: Set<ContentID> = [
             "topic_adventure_sky", "topic_adventure_sea", "topic_adventure_wild", "topic_adventure_city",
-            "topic_adventure_country", "topic_learning_sports", "topic_learning_history"]
+            "topic_adventure_country", "topic_learning_sports", "topic_learning_history",
+            "topic_adventure_dinosaurs", "topic_adventure_pirates", "topic_adventure_cars",
+            "topic_adventure_princesses"]
         for cell in try Self.shared.get().cells where worlds.contains(cell.topic) {
             let isShort = cell.topic == "topic_learning_sports" && cell.key.hasPrefix("3-4")
-            let floor = cell.topic == "topic_adventure_wild" || isShort ? 4.5 : 5.0
+            // 5-6 Korsanlar 4,9: oyuna katılmak ve sormak örgüleri sık çıkıyor,
+            // onların orta sayfaları dünyadan bağımsız.
+            let isAsking = cell.key == "5-6 topic_adventure_pirates"
+            let floor = cell.topic == "topic_adventure_wild" || isShort || isAsking ? 4.5 : 5.0
             XCTAssertGreaterThanOrEqual(cell.worldPages, floor, cell.key)
         }
     }

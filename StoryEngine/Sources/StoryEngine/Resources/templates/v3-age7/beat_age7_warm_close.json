@@ -1385,6 +1385,294 @@
       "natureRequire": [
         "person"
       ]
+    },
+    {
+      "id": "a7_di_wcp_01",
+      "text": "{{child.name}} evde merdiveni ikişer ikişer çıktı. Bir dinozor yavrusu bu evde ancak merdivene sığardı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "dinosaur"
+      ],
+      "lengthClass": "paired",
+      "move": "a7_di_wcp_01"
+    },
+    {
+      "id": "a7_di_wcp_02",
+      "text": "{{child.name}} sokak lambasına baktı, uzun bir boyun gördü. \"İyi geceler,\" dedi, lamba da yandı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "dinosaur"
+      ],
+      "lengthClass": "paired",
+      "move": "a7_di_wcp_02"
+    },
+    {
+      "id": "a7_di_wcp_03",
+      "text": "{{child.name}} o gece defterine kendi ayağını çizdi. Kenarına not düştü: \"Gerçek boy. En küçük dinozor.\"",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "dinosaur"
+      ],
+      "lengthClass": "paired",
+      "move": "a7_di_wcp_03"
+    },
+    {
+      "id": "a7_di_wcs_01",
+      "text": "{{child.name}} balkona çıkıp vinçlere baktı. Karanlıkta boyunları uzundu, başları yavaşça dönüyordu. Birine yaprak uzatır gibi yaptı. Vinç eğildi, ya da ona öyle geldi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "dinosaur"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_di_wcs_01"
+    },
+    {
+      "id": "a7_di_wcs_02",
+      "text": "Akşam {{child.name}} kum saatinin yanına bir oyuncak dinozor koydu. Kum aktı, dinozor bekledi. Kum bitince onu çevirdi. Dinozorun acelesi yoktu, onun da.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "dinosaur"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_di_wcs_02"
+    },
+    {
+      "id": "a7_di_wcs_03",
+      "text": "{{child.name}} yatağına uzanıp yastığa kulağını dayadı. Güm, güm, güm. Bu kez gelen dinozor değildi, kendi kalbiydi. Adımları sakindi. {{child.name}} onu dinleyerek uyudu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "dinosaur"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_di_wcs_03"
+    },
+    {
+      "id": "a7_pi_wcp_01",
+      "text": "{{child.name}} apartmanın basamaklarını tek tek dinledi. Beşincisi gıcırdıyordu. Demek bu evin de bir gemi tarafı vardı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "pirate"
+      ],
+      "lengthClass": "paired",
+      "move": "a7_pi_wcp_01"
+    },
+    {
+      "id": "a7_pi_wcp_02",
+      "text": "{{child.name}} cebinden bir parça halat çıkardı. O gece perdesini kaptan düğümüyle bağladı, ay içeri baktı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "pirate"
+      ],
+      "lengthClass": "paired",
+      "move": "a7_pi_wcp_02"
+    },
+    {
+      "id": "a7_pi_wcp_03",
+      "text": "{{child.name}} buzdolabına bir harita astı. Çarpının altında \"karpuz\" yazıyordu. Gece yarısından önce karpuz bulunmuştu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "pirate"
+      ],
+      "lengthClass": "paired",
+      "move": "a7_pi_wcp_03"
+    },
+    {
+      "id": "a7_pi_wcs_01",
+      "text": "{{child.name}} banyo dolabındaki pamuk sandığını hazine sandığı ilan etti. İçine bir çakıl, bir düğme ipi ve bugünün tarihini koydu. Kapağını kapatınca kilidi olmadığını hatırladı. Üstüne \"Lütfen\" yazdı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "pirate"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_pi_wcs_01"
+    },
+    {
+      "id": "a7_pi_wcs_02",
+      "text": "Yatakta {{child.name}} bugünü anlatmaya başladı. Balık ilk anlatışta bir karıştı, ikincide iki karış. Kendi kendine güldü ve üçüncüde balığı gerçek boyuna indirdi. O da yeterince güzeldi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "pirate"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_pi_wcs_02"
+    },
+    {
+      "id": "a7_pi_wcs_03",
+      "text": "Rüzgâr çatıda bir şeyi tıkırdatıyordu. {{child.name}} bunun bir direk halatı olduğuna karar verdi. Ev biraz sallandı, ya da ona öyle geldi. Demir atılmıştı, gözlerini kapattı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "pirate"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_pi_wcs_03"
+    },
+    {
+      "id": "a7_ca_wcp_01",
+      "text": "{{child.name}} bisikletinin zilini sildi, zincirine baktı. Yarın sabah ona iyi yolculuklar demeyi unutmayacaktı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "car"
+      ],
+      "lengthClass": "paired",
+      "move": "a7_ca_wcp_01"
+    },
+    {
+      "id": "a7_ca_wcp_02",
+      "text": "Akşam bulaşık makinesi tuhaf bir ses çıkardı. {{child.name}} kulağını dayadı, dinledi. \"Kaşık,\" dedi. Gerçekten kaşıktı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "car"
+      ],
+      "lengthClass": "paired",
+      "move": "a7_ca_wcp_02"
+    },
+    {
+      "id": "a7_ca_wcp_03",
+      "text": "{{child.name}} cebinde bir vidayla dönmüştü, onu pencerenin önüne koydu. Sokak lambası yandı, vida küçük bir yıldız oldu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "car"
+      ],
+      "lengthClass": "paired",
+      "move": "a7_ca_wcp_03"
+    },
+    {
+      "id": "a7_ca_wcs_01",
+      "text": "{{child.name}} yatağında gözlerini kapattı ve kasabanın yolunu baştan yürüdü. İlk tabela, büyük çukur, köpüklü dükkân. Köpüklü dükkânda biraz oyalandı. Oradan sonrasını sabah hatırlamadı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "car"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_ca_wcs_01"
+    },
+    {
+      "id": "a7_ca_wcs_02",
+      "text": "Eve dönerken {{child.name}} yaya geçidinde durdu. Bir araba da durdu ve farını kırptı. Belki yol veriyordu, belki tanımıştı. {{child.name}} ikisine de uyan bir selam verdi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "car"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_ca_wcs_02"
+    },
+    {
+      "id": "a7_ca_wcs_03",
+      "text": "{{child.name}} oyuncak kutusunun dibinde üç tekerlekli arabasını buldu. Dördüncüyü mantardan yaptı, yerine sabırla oturttu. Araba topallıyordu. Ama yorganın üstündeki dağları aştı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "car"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_ca_wcs_03"
+    },
+    {
+      "id": "a7_pa_wcp_01",
+      "text": "{{child.name}} evde yemekten sonra teşekkür konuşması yaptı. Konuşma dört kelimeydi, sonuncusu \"tatlı\" idi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "palace"
+      ],
+      "lengthClass": "paired",
+      "move": "a7_pa_wcp_01"
+    },
+    {
+      "id": "a7_pa_wcp_02",
+      "text": "{{child.name}} odasının kapısına yeni bir kural astı: \"Vurmadan girilir, ama ayıcık önce selamlanır.\"",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "palace"
+      ],
+      "lengthClass": "paired",
+      "move": "a7_pa_wcp_02"
+    },
+    {
+      "id": "a7_pa_wcp_03",
+      "text": "Yatmadan önce {{child.name}} aynaya otuz derece eğildi. Aynadaki de eğildi, tam otuz.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "palace"
+      ],
+      "lengthClass": "paired",
+      "move": "a7_pa_wcp_03"
+    },
+    {
+      "id": "a7_pa_wcs_01",
+      "text": "{{child.name}} evin merdivenini ağır ağır indi, arkasında bir çarşaf sürünüyordu. Aşağıda çamaşır makinesi bekliyordu. Çarşafı ona teslim etti. \"Uzun yoldan geldi,\" dedi, \"biraz dinlensin.\"",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "palace"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_pa_wcs_01"
+    },
+    {
+      "id": "a7_pa_wcs_02",
+      "text": "Akşam {{child.name}} bir kutunun üstüne \"Kraliyet Arşivi\" yazdı. İçine biletini, bir kurdele parçasını ve bugünün resmini koydu. Kutunun kapağı kapanmadı. Yarın daha büyük bir arşiv gerekecekti.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "palace"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_pa_wcs_02"
+    },
+    {
+      "id": "a7_pa_wcs_03",
+      "text": "Işığı söndürmeden {{child.name}} odasındaki oyuncakları sıraya dizdi, borazansız bir geçit yaptı. En sondaki eski tavşan bir adım geride kaldı. {{child.name}} onu alıp yastığının yanına koydu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "palace"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_pa_wcs_03"
     }
   ]
 }
