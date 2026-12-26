@@ -31,7 +31,19 @@ struct StoryReaderView: View {
     @StateObject private var speech = MPSpeech.shared
     @StateObject private var words = ReaderWordSelection.shared
 
-    @State private var showReaderSettings = false
+    /// Küçük Aa paneli açık mı; sayfa arkada canlı kalır.
+    @State private var aaOpen = false
+    /// Panelin ekrandaki üst kenarı; metni örterse sayfa kalkar.
+    @State private var aaTop: CGFloat = 0
+    /// Yeni kâğıdın dokunulan yerden yayılışı.
+    @State private var spread: ReaderPaperChange?
+    @State private var spreadCount = 0
+    /// Anlatıcı sayfayı okuyor (kelime kartı ya da tek cümle değil).
+    @State private var readsPage = false
+    /// Okuma bitti, sayfa birazdan kendi çevrilecek.
+    @State private var autoTurnTask: Task<Void, Never>?
+    /// "?" balonunun yeri; soru kartı oradan büyür.
+    @State private var askAnchor: UnitPoint = .bottom
     /// Ya okuma ya oyun sayar; duruyorsa okuyucu arka planda ya da gün bitti.
     @State private var clock = ReaderClock()
     /// Son yapraktaki oyun açık mı; bitince de okuyucu kapanana kadar açık sayılır.
@@ -93,7 +105,8 @@ struct StoryReaderView: View {
                 page: leaf(at:),
                 onTurnCompleted: turnCompleted,
                 onTap: toggleControls,
-                reduceMotion: reduceMotion
+                reduceMotion: reduceMotion,
+                onHold: MPFeatures.deviceNarration ? hold(at:) : nil
             )
             // `transitionStyle` yalnızca init'te verilebilir, sonradan
             // değiştirilemez. `.id` olmadan, okuyucu açıkken "Hareketi Azalt"ı
@@ -114,40 +127,24 @@ struct StoryReaderView: View {
                 .allowsHitTesting(false)
                 .accessibilityHidden(true)
             }
+            .modifier(ReaderAaLift(room: model.room, page: aaOpen ? model.currentPage?.index : nil,
+                                   panelTop: aaTop, safeTop: model.readerSafeTop))
             .ignoresSafeArea()
+
+            if let spread, let page = model.currentPage {
+                StoryPageView(page: page, model: model, app: app, settings: settings, theme: spread.from)
+                    .modifier(ReaderPaperSpread(from: spread.origin, onDone: { self.spread = nil }))
+                    .id(spread.id)
+                    .modifier(ReaderAaLift(room: model.room, page: aaOpen ? model.currentPage?.index : nil,
+                                   panelTop: aaTop, safeTop: model.readerSafeTop))
+                    .ignoresSafeArea()
+                    .allowsHitTesting(false)
+                    .accessibilityHidden(true)
+            }
 
             // Koşulsuz. Kapat düğmesinin kendisi hep burada, geri kalanı
             // `showsSecondary` ile geliyor gidiyor.
-            ReaderChrome(
-                theme: theme,
-                isFavorite: favorites.contains(story.id),
-                isSpeaking: speech.isSpeaking && !speech.isPaused,
-                canSpeak: canSpeakPage,
-                familyVoice: familyRecording != nil,
-                // Masal sonu tam ekran bir an: yalnızca kapat kalır.
-                showsSecondary: model.controlsVisible && !isOnEnding,
-                pageLabel: model.folio.map { MPAppLanguage.interfaceFormat("Sayfa %@", locale: interfaceLocale, $0) },
-                progress: model.currentPage.map { Double($0.index + 1) / Double(max(story.pages.count, 1)) } ?? 0,
-                canGoPrevious: model.canGoPrevious,
-                canGoNext: model.canGoNext,
-                isLastPage: model.currentPage.map { $0.index == story.pages.count - 1 } ?? false,
-                closeLabel: gameOpen && !gameFinished ? "Oyunu kapat" : "Kapat",
-                onClose: closeButton,
-                onToggleFavorite: toggleFavorite,
-                onToggleSpeech: toggleSpeech,
-                onOpenSettings: openSettings,
-                onPrevious: { model.previous(); scheduleAutoHide() },
-                onNext: { model.next(); scheduleAutoHide() },
-                pagePreviews: model.story.pagePreviews,
-                pageIndex: model.currentPage?.index,
-                onSeek: { page in
-                    model.go(toLeaf: model.story.leafIndex(forPage: page))
-                    scheduleAutoHide()
-                },
-                onScrubbing: { active in
-                    if active { autoHideTask?.cancel() } else { scheduleAutoHide() }
-                }
-            )
+            chrome
             // Kontroller her zaman sayfanın üstünde dokunulur. Sıra tek başına
             // yetmiyordu: sol kenar şeridinde (genişliğin %15'i) sayfanın
             // dokunma işleyicisi Kapat'ı yutuyor ve sayfayı geri çeviriyordu;
@@ -166,16 +163,21 @@ struct StoryReaderView: View {
         .background {
             GeometryReader { proxy in
                 Color.clear
-                    .onAppear { model.readerSafeTop = proxy.safeAreaInsets.top }
-                    .onChange(of: proxy.safeAreaInsets.top) { _, top in model.readerSafeTop = top }
+                    .onAppear { measure(proxy) }
+                    .onChange(of: proxy.safeAreaInsets) { measure(proxy) }
+                    .onChange(of: proxy.size) { measure(proxy) }
             }
             // Güvenli alanı yok saymaz: yok sayan ölçüm üst boşluğu sıfır okuyordu ve
             // metnin ilk satırı Kapat düğmesinin altına giriyordu (11 Aralık).
             .accessibilityHidden(true)
         }
         .animation(MP.M.gated(MP.M.easeOut), value: model.controlsVisible)
-        .animation(MP.M.gated(MP.M.base), value: theme)
-        .statusBarHidden(!model.controlsVisible)
+        // Aa panelinden seçilen kâğıt yayılır; öteki değişim (uyku saati) solarak gelir.
+        .animation(spread == nil ? MP.M.gated(MP.M.base) : nil, value: theme)
+        .animation(MP.M.gated(MP.M.base), value: aaOpen)
+        // Çentiksiz telefonda durum çubuğu gizlenince güvenli alan daralır, okunan metin
+        // yukarı sıçrardı (26 Aralık 2026); orada çubuk yerinde kalır.
+        .statusBarHidden(!model.controlsVisible && model.readerSafeTop > MP.S.x6)
         // Bütçe biterse okuma yerinde durur: sayfa arkada kalır, üstüne sakin
         // bir kapanış gelir. Masalı yarıda kesmek hoş değil ama bir limitin
         // "masalın sonuna kadar" beklemesi limit olmaktan çıkar — bu yüzden
@@ -190,41 +192,34 @@ struct StoryReaderView: View {
                         .accessibilityHidden(true)
                     ReaderWordCard(word: word, theme: theme,
                                    onSpeak: MPFeatures.deviceNarration
-                                       ? { speech.speak("\(word.term). \(word.meaning)", language: story.language.narrationLanguage) } : nil,
+                                       ? { readsPage = false
+                                           model.heldSentence = nil
+                                           speech.speak("\(word.term). \(word.meaning)", language: story.language.narrationLanguage) } : nil,
                                    onClose: { words.selected = nil })
                         // "Meraklı parmak": rozet masal sonunda verilir.
                         .onAppear { markWordCardOpened() }
                         .padding(.horizontal, MPSpacing.screenH)
-                        .padding(.bottom, model.controlsVisible ? ReaderPageLayout.bottomChromeClearance(accessibility: typeSize.isAccessibilitySize, compactHeight: verticalClass == .compact) : MPSpacing.xxl)
+                        .padding(.bottom, hillInset)
                 }
                 .transition(reduceMotion ? .opacity : .move(edge: .bottom).combined(with: .opacity))
                 .zIndex(2)
             }
         }
         .animation(MP.M.gated(MP.M.base), value: words.selected)
-        // Faz 11: "Konuşalım". Kelime kartı açıkken görünmez; ikisi üst üste binmez.
-        .overlay(alignment: .bottomTrailing) {
-            if let question = talkQuestion, words.selected == nil {
-                if talkOpen {
-                    ZStack(alignment: .bottom) {
-                        Color.clear
-                            .contentShape(Rectangle())
-                            .onTapGesture { closeTalk() }
-                            .accessibilityHidden(true)
-                        ReaderTalkCard(question: question, theme: theme, onClose: closeTalk)
-                            .padding(.horizontal, MPSpacing.screenH)
-                            .padding(.bottom, talkBottomInset)
-                    }
-                    // Kart, düğmenin durduğu köşeden balon gibi büyür.
-                    .transition(reduceMotion ? .opacity
-                                : .scale(scale: 0.2, anchor: .bottomTrailing).combined(with: .opacity))
-                    .zIndex(2)
-                } else {
-                    ReaderTalkButton(action: openTalk)
-                        .padding(.trailing, MPSpacing.screenH)
-                        .padding(.bottom, talkBottomInset)
-                        .transition(.opacity)
+        // Faz 11: "Konuşalım". Balon arkadaşın yanında (`ReaderChrome`); kart ondan büyür.
+        .overlay {
+            if talkOpen, let question = talkQuestion, words.selected == nil {
+                ZStack(alignment: .bottom) {
+                    Color.clear
+                        .contentShape(Rectangle())
+                        .onTapGesture { closeTalk() }
+                        .accessibilityHidden(true)
+                    ReaderTalkCard(question: question, theme: theme, onClose: closeTalk)
+                        .padding(.horizontal, MPSpacing.screenH)
+                        .padding(.bottom, hillInset)
                 }
+                .transition(reduceMotion ? .opacity
+                            : .scale(scale: 0.08, anchor: askAnchor).combined(with: .opacity))
             }
         }
         .animation(MP.M.gated(MP.M.spring), value: talkOpen)
@@ -244,24 +239,31 @@ struct StoryReaderView: View {
         .fullScreenCover(isPresented: $asksMoreTime) {
             ParentalGateView(onSuccess: giveMoreTime, onCancel: { asksMoreTime = false })
         }
-        .sheet(isPresented: $showReaderSettings, onDismiss: scheduleAutoHide) {
-            ReaderSettingsSheet(hasFamilyVoice: MPNarration.isAvailable(for: story.id),
-                                textLayout: model.story.textLayout,
-                                onClose: { showReaderSettings = false })
-                .environmentObject(app)
-                .environmentObject(settings)
-                .preferredColorScheme(theme.isDark ? .dark : .light)
+        .overlay(alignment: .bottom) {
+            if aaOpen {
+                ZStack(alignment: .bottom) {
+                    // Panelin dışına dokunmak kapatır, sayfayı çevirmez.
+                    Color.clear
+                        .contentShape(Rectangle())
+                        .onTapGesture(perform: closeSettings)
+                        .accessibilityHidden(true)
+                    ReaderAaPanel(theme: theme, listens: canSpeakPage, onPaper: choosePaper, onClose: closeSettings)
+                        .onGeometryChange(for: CGFloat.self) { $0.frame(in: .global).minY } action: { aaTop = $0 }
+                        .padding(.top, MP.S.x10)
+                }
+                .transition(reduceMotion ? .opacity : .move(edge: .bottom).combined(with: .opacity))
+            }
         }
         // VoiceOver kaydırma jestini tüketir; sayfa çevirme yine de çalışmalı.
         .accessibilityScrollAction { edge in
             switch edge {
-            case .leading:  model.previous()
-            case .trailing: model.next()
+            case .leading:  model.turn(by: -1)
+            case .trailing: model.turn(by: 1)
             default: break
             }
         }
-        .accessibilityAction(named: "Sonraki sayfa") { model.next() }
-        .accessibilityAction(named: "Önceki sayfa") { model.previous() }
+        .accessibilityAction(named: "Sonraki sayfa") { model.turn(by: 1) }
+        .accessibilityAction(named: "Önceki sayfa") { model.turn(by: -1) }
         // Hareketi Azalt değişince yapraklar yeniden kurulur, açık oyun da kapanır.
         .onChange(of: reduceMotion) { _, _ in if gameOpen { gameChanged(.left) } }
         .onAppear(perform: open)
@@ -280,6 +282,7 @@ struct StoryReaderView: View {
                 // oluyordu ama kimseye bir şey yapmıyordu — günlük limit bu
                 // sayının üstüne kurulduğu anda, yanlış rakam çocuğun bugünkü
                 // okumasını yiyen bir şeye dönüşüyor.
+                cancelAutoTurn()
                 pauseReading()
             } else {
                 resumeReading()
@@ -296,6 +299,8 @@ struct StoryReaderView: View {
                               symbol: "speaker.slash")
             }
         }
+        .onChange(of: isNight) { _, night in model.night = night }
+        .onChange(of: words.selected) { _, word in if word != nil { cancelAutoTurn() } }
         .onChange(of: model.leafIndex) { _, _ in
             model.persistProgress()
             pageChanged()
@@ -360,6 +365,7 @@ struct StoryReaderView: View {
         // için açmak gerçekten bir olaydır — kaldığı yerden devam edebilmek
         // için masalın açıldığını bilmek gerekir (`markOpened`'ın gerekçesi).
         // İki defter, iki farklı soru.
+        model.night = isNight
         readingChildID = story.childProfileID ?? profileManager.currentProfile?.id
         StoryGenerationManager.shared.markOpened(storyId: story.id)
         if scenePhase == .active { clock.start(.reading, at: Date()) }
@@ -422,10 +428,13 @@ struct StoryReaderView: View {
     private func closeDown() {
         autoHideTask?.cancel()
         budgetTask?.cancel()
+        cancelAutoTurn()
         model.persistProgress()
         commitReadingTime()
         recordSession()
         speech.stop()
+        // Uyku modu aynı yeri kullanır; okuyucudan sonra bize ait bir iş kalmasın.
+        speech.onFinished = nil
     }
 
     /// Oyun sürerken Kapat önce oyunu kapatır; ikinci dokunuş okuyucuyu.
@@ -581,6 +590,9 @@ struct StoryReaderView: View {
     /// dakikalar okuma değildir, ve yazmadan beklemek yarınki bütçeden çalardı.
     private func endForToday() {
         budgetTask?.cancel()
+        cancelAutoTurn()
+        aaOpen = false
+        talkOpen = false
         speech.stop()
         model.persistProgress()
         commitReadingTime()
@@ -617,15 +629,20 @@ struct StoryReaderView: View {
 
     // MARK: - Sayfa çevirme
 
-    /// Yalnızca tamamlanmış bir çevirmede. Sürüklerken değil.
+    /// Yalnızca tamamlanmış bir çevirmede. Sürüklerken değil. Uyku masalında kâğıt sesi yok.
     private func turnCompleted() {
-        MPHaptics.pageTurn()
+        if model.night { MPHaptics.tap() } else { MPHaptics.pageTurn() }
     }
 
     private func pageChanged() {
         model.persistProgress()
         words.selected = nil
         talkOpen = false
+        aaOpen = false
+        spread = nil
+        // Kendi çevrilen sayfa okunmaya devam eder; beklerken elle çevrilen de.
+        let listening = autoTurnTask != nil
+        cancelAutoTurn()
 
         // Bir yaprağın çevrilmesi, o masalın okunduğunun kitaba ait kanıtıdır.
         // Süre eşiğini beklemeden günü işaretler: çocuk okurken serinin
@@ -660,9 +677,12 @@ struct StoryReaderView: View {
         }
 
         // Sesli okuma açıksa yeni sayfa kendiliğinden okunur.
-        let wasSpeaking = speech.isSpeaking && !speech.isPaused
-        if let text = model.currentPage?.spokenText, wasSpeaking || app.readerShouldSpeak(settings: settings) {
+        let wasReading = readsPage && speech.isSpeaking && !speech.isPaused
+        if let text = model.currentPage?.spokenText, wasReading || listening || app.readerShouldSpeak(settings: settings) {
             speakPage(text)
+        } else {
+            readsPage = false
+            speech.stop()
         }
 
         if let folio = model.folio {
@@ -686,16 +706,48 @@ struct StoryReaderView: View {
 
     private func scheduleAutoHide() {
         autoHideTask?.cancel()
+        #if DEBUG
+        if MPDebugLaunch.readerStays { return }
+        #endif
         autoHideTask = Task { @MainActor in
             try? await Task.sleep(nanoseconds: StoryReaderView.autoHideDelay)
-            guard !Task.isCancelled, !showReaderSettings else { return }
+            guard !Task.isCancelled, !aaOpen, !talkOpen else { return }
             withAnimation(MP.M.gated(MP.M.easeOut)) { model.hideControls() }
         }
     }
 
+    // MARK: - Aa paneli
+
     private func openSettings() {
         autoHideTask?.cancel()
-        showReaderSettings = true
+        talkOpen = false
+        aaOpen = true
+    }
+
+    private func closeSettings() {
+        aaOpen = false
+        scheduleAutoHide()
+    }
+
+    /// Yeni kâğıt dokunulan yerden yayılır. Uyku saatinde gösterilen kâğıt
+    /// değişmez; seçim yine saklanır.
+    private func choosePaper(_ paper: MP.ReadTheme, at point: CGPoint) {
+        guard paper != app.readTheme else { return }
+        let old = theme
+        MPHaptics.selection()
+        if settings.readingTheme(chosen: paper) != old, !reduceMotion, model.currentPage != nil {
+            spreadCount += 1
+            spread = ReaderPaperChange(id: spreadCount, from: old, origin: point)
+        }
+        app.readTheme = paper
+    }
+
+    private func measure(_ proxy: GeometryProxy) {
+        model.readerSafeTop = proxy.safeAreaInsets.top
+        model.readerSafeHeight = proxy.size.height
+        model.readerSafeBottom = proxy.safeAreaInsets.bottom
+        model.readerSides = ReaderSides(leading: proxy.safeAreaInsets.leading, trailing: proxy.safeAreaInsets.trailing,
+                                        width: proxy.size.width)
     }
 
     private func toggleFavorite() {
@@ -723,6 +775,9 @@ struct StoryReaderView: View {
         let recorded = recordedAudio
         // Cihaz anlatıcısı kapalıyken (`MPFeatures.deviceNarration`) kayıtsız sayfa sessiz kalır.
         guard recorded != nil || MPFeatures.deviceNarration else { return }
+        model.heldSentence = nil
+        readsPage = true
+        speech.onFinished = speechFinished
         speech.speak(text, language: story.language.narrationLanguage, recording: recorded)
         if family != nil { heardFamilyVoice = true }
     }
@@ -749,15 +804,18 @@ struct StoryReaderView: View {
         return talkPrompts[index]
     }
 
-    /// Kart ve düğme, kontroller görünürken alt çubuğun üstünde durur.
-    private var talkBottomInset: CGFloat {
-        model.controlsVisible ? ReaderPageLayout.bottomChromeClearance(accessibility: typeSize.isAccessibilitySize, compactHeight: verticalClass == .compact) : MPSpacing.xxl
+    /// Kartlar tepenin üstünde durur; tepe çekildiyse sayfanın altında.
+    private var hillInset: CGFloat {
+        model.controlsVisible || keepsNext
+            ? ReaderPageLayout.bottomChromeClearance(compactHeight: verticalClass == .compact) : MPSpacing.xxl
     }
 
-    private func openTalk() {
+    private func openTalk(from anchor: UnitPoint) {
         MPHaptics.tap()
+        cancelAutoTurn()
         if speech.isSpeaking && !speech.isPaused { speech.pause() }
         autoHideTask?.cancel()
+        askAnchor = anchor
         talkOpen = true
     }
 
@@ -767,10 +825,125 @@ struct StoryReaderView: View {
     }
 
     private func toggleSpeech() {
+        scheduleAutoHide()
+        // Sayfa kendi çevrilmek üzereyken dokunmak durdurur.
+        if autoTurnTask != nil { return cancelAutoTurn() }
+        // Tek cümle okunurken dokunmak yalnızca onu susturur.
+        if model.heldSentence != nil {
+            model.heldSentence = nil
+            return speech.stop()
+        }
         let recording = recordedAudio
         guard recording != nil || MPFeatures.deviceNarration || speech.isSpeaking else { return }
+        if !speech.isSpeaking { readsPage = true }
+        speech.onFinished = speechFinished
         speech.toggle(model.currentPage?.spokenText ?? "", language: story.language.narrationLanguage, recording: recording)
         if familyRecording != nil, speech.isSpeaking { heardFamilyVoice = true }
-        scheduleAutoHide()
+    }
+
+    // MARK: - Cümleyi dinlemek ve kendi çevrilen sayfa
+
+    private func hold(at point: CGPoint) {
+        guard !aaOpen, !talkOpen, words.selected == nil, let page = model.currentPage,
+              let sentence = model.room.sentence(at: point, page: page.index) else { return }
+        MPHaptics.selection()
+        cancelAutoTurn()
+        speech.stop()
+        readsPage = false
+        model.heldSentence = sentence
+        speech.onFinished = speechFinished
+        speech.speak(sentence.text, language: story.language.narrationLanguage)
+    }
+
+    private func speechFinished() {
+        if model.heldSentence != nil { model.heldSentence = nil }
+        guard readsPage else { return }
+        readsPage = false
+        guard settings.autoTurn, !aaOpen, !talkOpen, words.selected == nil, !budgetSpent,
+              let page = model.currentPage, page.index < model.story.pageCount - 1 else { return }
+        let wait = model.night ? MP.M.ReaderBeat.nightAutoTurn : MP.M.ReaderBeat.autoTurn
+        autoTurnTask = Task { @MainActor in
+            try? await Task.sleep(for: .seconds(wait))
+            guard !Task.isCancelled else { return }
+            model.turn(by: 1)
+        }
+    }
+
+    private func cancelAutoTurn() {
+        autoTurnTask?.cancel()
+        autoTurnTask = nil
+    }
+
+    // MARK: - Kontrol katmanı
+
+    /// 3-6 yaş: İleri ve patika hiç çekilmez.
+    private var keepsNext: Bool { model.story.textLayout == .breath }
+
+    private var isNight: Bool { story.mpMode == .bedtime || MPBedtime.isBedtime(settings: settings) }
+
+    /// Resminde masalın arkadaşı duran sayfalar: arkadaş oraya atlar, taşta kalmaz.
+    private var friendPages: Set<Int> {
+        guard let companion = story.origin?.companionID, WorldFriend(companionID: companion) != nil else { return [] }
+        return Set(model.story.leaves.compactMap(\.page)
+            .filter { $0.composition == .spot && $0.art?.isBundledSpot == true && $0.art?.subjectID == companion }
+            .map(\.index))
+    }
+
+    private var isReadingAloud: Bool { (speech.isSpeaking && !speech.isPaused) || autoTurnTask != nil }
+
+    private var chrome: some View {
+        ReaderChrome(
+            theme: theme,
+            isFavorite: favorites.contains(story.id),
+            isSpeaking: isReadingAloud,
+            canSpeak: canSpeakPage,
+            familyVoice: familyRecording != nil,
+            // Masal sonu tam ekran bir an: yalnızca kapat kalır.
+            showsSecondary: model.controlsVisible && !isOnEnding,
+            showsFavorite: isOnCoverLeaf,
+            pageLabel: model.folio.map { MPAppLanguage.interfaceFormat("Sayfa %@", locale: interfaceLocale, $0) },
+            canGoNext: model.canGoNext,
+            isLastPage: model.shownPage == model.story.pageCount - 1,
+            keepsNext: keepsNext,
+            night: model.night,
+            companionID: story.origin?.companionID,
+            friendPages: friendPages,
+            flagPage: model.flag.page,
+            asks: talkQuestion != nil && model.headingLeaf == nil && !talkOpen && !aaOpen && words.selected == nil,
+            room: model.room,
+            closeLabel: gameOpen && !gameFinished ? "Oyunu kapat" : "Kapat",
+            onClose: closeButton,
+            onToggleFavorite: toggleFavorite,
+            onToggleSpeech: toggleSpeech,
+            onOpenSettings: openSettings,
+            onNext: { model.turn(by: 1); scheduleAutoHide() },
+            onAsk: openTalk(from:),
+            pagePreviews: model.story.pagePreviews,
+            pageIndex: model.shownPage,
+            thumbnail: previewPage,
+            onSeek: { page in
+                model.jump(toPage: page)
+                scheduleAutoHide()
+            },
+            onTouch: {
+                if model.controlsVisible { scheduleAutoHide() } else { toggleControls() }
+            },
+            onScrubbing: { active in
+                if active {
+                    cancelAutoTurn()
+                    autoHideTask?.cancel()
+                } else {
+                    scheduleAutoHide()
+                }
+            }
+        )
+    }
+
+    /// Sürüklerken önizlemede resmi görünecek sayfa.
+    private func previewPage(_ index: Int) -> ReaderPage? {
+        let leaf = model.story.leafIndex(forPage: index)
+        guard model.story.leaves.indices.contains(leaf), let page = model.story.leaves[leaf].page,
+              page.scene == nil, page.imageRef != nil || page.art?.isBundledSpot == true else { return nil }
+        return page
     }
 }

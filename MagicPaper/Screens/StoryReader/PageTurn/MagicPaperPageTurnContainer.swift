@@ -11,18 +11,29 @@ struct MagicPaperPageTurnContainer<Page: View>: View {
     /// Returns the view for a given leaf index.
     let page: (Int) -> Page
     
-    /// Called when the user has explicitly completed a page turn gesture.
-    let onTurnCompleted: (MagicPaperPageTurnDirection) -> Void
+    /// Çevrilen sayfa indi; varılan yaprakla.
+    let onArrive: (Int) -> Void
     
     /// Called when the user taps on the center of the page.
     let onTap: () -> Void
 
     /// Bu yaprağa kıvrılarak geçilmez: önceki sayfayı kendisi devralır (masal sonu).
     var takesOverPage: (Int) -> Bool = { _ in false }
+    /// Düğmeden, taştan ya da bayraktan istenen yaprak (25 Aralık 2026).
+    var request: ReaderTurnRequest? = nil
+    /// Sayfa kesin çevriliyor; inmesi beklenmeden söylenir ki arkadaş birlikte yola çıksın.
+    var onHeading: (Int) -> Void = { _ in }
+    /// Uyku masalı: kâğıt sesi yok.
+    var quiet = false
+    /// Sayfaya basılı tutuldu; yeri sayfanın koordinatında.
+    var onHold: ((CGPoint) -> Void)? = nil
     
     @Environment(\.scenePhase) private var scenePhase
     @State private var state = MagicPaperPageTurnState()
     @State private var queuedTurn: MagicPaperPageTurnDirection?
+    /// Komşu olmayan yaprağa gidiliyorsa o.
+    @State private var jumpTarget: Int?
+    @State private var touch = ReaderTouch()
     
     var body: some View {
         GeometryReader { proxy in
@@ -51,14 +62,23 @@ struct MagicPaperPageTurnContainer<Page: View>: View {
             }
             .onChange(of: leafIndex) { _, index in
                 state.reset()
+                jumpTarget = nil
                 if let direction = queuedTurn {
                     queuedTurn = nil
                     let target = index + (direction == .forward ? 1 : -1)
-                    if (0..<leafCount).contains(target) { onTurnCompleted(direction) }
+                    if (0..<leafCount).contains(target) { onArrive(target) }
                 }
             }
+            .onChange(of: request) { _, request in
+                if let request { go(to: request.leaf) }
+            }
             .onChange(of: scenePhase) { _, phase in
-                if phase != .active { queuedTurn = nil; state.reset() }
+                guard phase != .active else { return }
+                queuedTurn = nil
+                jumpTarget = nil
+                state.reset()
+                // Yarıda kalan çevirmede arkadaş taşına döner.
+                onHeading(leafIndex)
             }
             .onDisappear { queuedTurn = nil; state.reset() }
             .contentShape(Rectangle())
@@ -74,13 +94,19 @@ struct MagicPaperPageTurnContainer<Page: View>: View {
                 settled: { if state.phase == .dragging { layBack() } }
             )
             .onTapGesture(coordinateSpace: .local) { location in
+                // Basılı tutup bırakmak dokunuş sayılmaz.
+                guard !touch.held else { return }
                 handleTap(location: location, width: width)
             }
+            .modifier(ReaderHold(touch: touch, onHold: onHold.map { hold in
+                { point in if state.phase == .idle { hold(point) } }
+            }))
         }
     }
     
     private func getAdjacentIndex() -> Int? {
         guard let direction = state.direction else { return nil }
+        if let jumpTarget { return jumpTarget }
         
         if direction == .forward {
             return leafIndex + 1 < leafCount ? leafIndex + 1 : nil
@@ -90,7 +116,7 @@ struct MagicPaperPageTurnContainer<Page: View>: View {
     }
     
     private func handleDragChanged(value: DragGesture.Value, width: CGFloat) {
-        guard state.phase == .idle || state.phase == .dragging else { return }
+        guard state.phase == .idle || state.phase == .dragging, !touch.held else { return }
         
         // Determine direction on first move if idle
         if state.phase == .idle {
@@ -118,7 +144,7 @@ struct MagicPaperPageTurnContainer<Page: View>: View {
         // Haptic threshold check
         if state.progress >= MagicPaperPageTurnConfiguration.completionThreshold && !state.hapticTriggered {
             state.hapticTriggered = true
-            MPHaptics.pageTurn()
+            if quiet { MPHaptics.tap() } else { MPHaptics.pageTurn() }
         }
     }
     
@@ -142,12 +168,14 @@ struct MagicPaperPageTurnContainer<Page: View>: View {
         if shouldComplete {
             let interaction = state.interactionID
             state.phase = .completing
+            let target = leafIndex + (direction == .forward ? 1 : -1)
+            onHeading(target)
             withAnimation(MP.M.pageFinish(from: Double(state.progress)), completionCriteria: .logicallyComplete) {
                 state.progress = 1
             } completion: {
                 guard state.interactionID == interaction, state.phase == .completing else { return }
                 state.reset()
-                onTurnCompleted(direction)
+                onArrive(target)
             }
         } else {
             layBack()
@@ -178,15 +206,36 @@ struct MagicPaperPageTurnContainer<Page: View>: View {
             handOver()
             return
         }
-        state.direction = direction
+        curl(to: target)
+    }
+
+    /// İstenen yaprağa git: komşuya da uzağa da aynı kıvrımla.
+    private func go(to target: Int) {
+        guard (0..<leafCount).contains(target), target != leafIndex else { return }
+        if abs(target - leafIndex) == 1 {
+            if state.phase == .cancelling { state.reset() }
+            turn(target > leafIndex ? .forward : .backward)
+        } else if state.phase == .idle, !takesOverPage(target) {
+            jumpTarget = target
+            curl(to: target)
+        } else {
+            // Yolda bir sayfa varken uzağa gidilirse beklemeden varılır.
+            queuedTurn = nil
+            onArrive(target)
+        }
+    }
+
+    private func curl(to target: Int) {
+        state.direction = target > leafIndex ? .forward : .backward
         state.phase = .completing
+        onHeading(target)
         let interaction = state.interactionID
         withAnimation(MP.M.page, completionCriteria: .logicallyComplete) {
             state.progress = 1
         } completion: {
             guard state.interactionID == interaction, state.phase == .completing else { return }
             state.reset()
-            onTurnCompleted(direction)
+            onArrive(target)
         }
     }
 
@@ -195,7 +244,7 @@ struct MagicPaperPageTurnContainer<Page: View>: View {
         // Yaprak değişene kadar ikinci çevirme başlamasın; `leafIndex` değişince sıfırlanır.
         state.direction = nil
         state.phase = .completing
-        onTurnCompleted(.forward)
+        onArrive(leafIndex + 1)
     }
 
     private func handleTap(location: CGPoint, width: CGFloat) {
@@ -212,5 +261,41 @@ struct MagicPaperPageTurnContainer<Page: View>: View {
             // Center tap
             onTap()
         }
+    }
+}
+
+/// Parmağın sayfaya değdiği yer ve basılı tutulup tutulmadığı. Çizimi tetiklemez.
+final class ReaderTouch {
+    var start: CGPoint?
+    var held = false
+}
+
+/// Sayfaya basılı tutma. Yeri `LongPressGesture` söylemez; ilk değen nokta
+/// yanındaki sıfır mesafeli sürüklemeden okunur.
+struct ReaderHold: ViewModifier {
+    let touch: ReaderTouch
+    let onHold: ((CGPoint) -> Void)?
+
+    func body(content: Content) -> some View {
+        content
+            .simultaneousGesture(
+                DragGesture(minimumDistance: 0, coordinateSpace: .local)
+                    .onChanged { value in
+                        guard touch.start != value.startLocation else { return }
+                        touch.start = value.startLocation
+                        touch.held = false
+                    }
+                    .onEnded { _ in touch.start = nil },
+                including: onHold == nil ? .subviews : .all
+            )
+            .simultaneousGesture(
+                LongPressGesture(minimumDuration: MP.M.ReaderBeat.hold, maximumDistance: 10)
+                    .onEnded { _ in
+                        guard let start = touch.start else { return }
+                        touch.held = true
+                        onHold?(start)
+                    },
+                including: onHold == nil ? .subviews : .all
+            )
     }
 }

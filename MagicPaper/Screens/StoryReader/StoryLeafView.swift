@@ -34,7 +34,8 @@ struct StoryLeafView: View {
             StoryCover(story: model.story, theme: theme,
                        listens: canListen ? app.readerShouldSpeak(settings: settings) : nil,
                        // Çocuğa okuma süresi gösterilmez (24 Kasım 2026 kararı).
-                       readingDuration: nil) { listen in
+                       readingDuration: nil,
+                       readerSafeTop: model.readerSafeTop, readerSides: model.readerSides) { listen in
                 MPHaptics.selection()
                 app.readerVoiceChoice = listen
                 // Ayarın kendisi değişmez: seçim bu okumaya ait.
@@ -43,12 +44,13 @@ struct StoryLeafView: View {
 
         case .dedication:
             StoryDedicationLeaf(dedication: model.story.dedication, theme: theme, readSize: app.readSize,
+                                readerSides: model.readerSides,
                                 isCurrent: model.leafIndex == index,
                                 alreadyWritten: model.dedicationWritten,
                                 onWritten: { model.dedicationWritten = true })
 
         case .page(let page):
-            pageView(page)
+            pageView(page, rise: model.leafIndex == index ? .ready : .waiting)
         case .ending:
             StoryEndingLeaf(
                 story: story,
@@ -57,7 +59,7 @@ struct StoryLeafView: View {
                 isCurrent: model.leafIndex == index && !model.dayEnded,
                 dayGame: model.dayGame,
                 gameClosings: model.gameClosings,
-                lastPage: lastPage.map(pageView),
+                lastPage: lastPage.map { pageView($0, rise: .still) },
                 readerSafeTop: model.readerSafeTop,
                 onClose: onClose,
                 onGoodNight: onGoodNight,
@@ -66,8 +68,8 @@ struct StoryLeafView: View {
         }
     }
 
-    private func pageView(_ page: ReaderPage) -> StoryPageView {
-        StoryPageView(page: page, model: model, app: app, settings: settings, theme: theme)
+    private func pageView(_ page: ReaderPage, rise: ReaderArtRise) -> StoryPageView {
+        StoryPageView(page: page, model: model, app: app, settings: settings, theme: theme, rise: rise)
     }
 
     /// Masal sonunun kitaba çektiği sayfa.
@@ -92,7 +94,8 @@ extension StoryPageView {
     /// Okuyucunun o anki ayarlarıyla bir sayfa. Masal sonu ve okuma vakti sahnesi
     /// aynı sayfayı devraldığı için tek yerde kurulur.
     @MainActor
-    init(page: ReaderPage, model: StoryReaderModel, app: MPAppState, settings: MPSettingsStore, theme: MP.ReadTheme) {
+    init(page: ReaderPage, model: StoryReaderModel, app: MPAppState, settings: MPSettingsStore, theme: MP.ReadTheme,
+         rise: ReaderArtRise = .still) {
         self.init(
             page: page,
             theme: theme,
@@ -103,12 +106,20 @@ extension StoryPageView {
             childName: model.story.childName,
             openingPortrait: page.index == 0 ? model.story.openingPortrait : nil,
             folio: "\(page.index + 1) / \(model.story.pageCount)",
-            // Kontroller görünürken sayfa numarası alt çubukta ("Sayfa X / Y",
-            // 23); çekilince sayfanın altında sessiz künye.
-            showsFolio: !model.controlsVisible,
+            // Küçük okurda tepe hiç çekilmez; büyükte çekilince sessiz künye.
+            showsFolio: model.story.textLayout == .paragraphs && !model.controlsVisible,
             accent: model.story.accent,
             symbol: model.story.symbol,
-            readerSafeTop: model.readerSafeTop
+            readerSafeTop: model.readerSafeTop,
+            readerSafeHeight: model.readerSafeHeight,
+            readerSafeBottom: model.readerSafeBottom,
+            readerSides: model.readerSides,
+            rise: rise,
+            night: model.night,
+            // Gece kâğıdı uyku masalında sayfa sayfa koyulaşır.
+            nightfall: model.night ? ReaderPath.progress(page: page.index, count: model.story.pageCount) : 1,
+            held: model.heldSentence,
+            room: rise == .still ? nil : model.room
         )
     }
 }

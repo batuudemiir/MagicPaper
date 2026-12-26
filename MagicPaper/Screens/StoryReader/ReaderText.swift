@@ -26,6 +26,16 @@ struct ReadAlongMark: Equatable {
     let end: Int
 }
 
+/// Basılı tutulan cümle (25 Aralık 2026): sayfası, paragrafı ve paragrafın
+/// içindeki UTF-16 aralığı. Yalnızca bu cümle okunur.
+struct ReaderSentence: Equatable {
+    let page: Int
+    let paragraph: Int
+    let start: Int
+    let end: Int
+    let text: String
+}
+
 /// Metnin ölçülen, test edilebilir parçaları. Görünüm burada karar vermez;
 /// yalnızca bu cevapları boyar.
 enum ReaderText {
@@ -110,6 +120,44 @@ enum ReaderText {
         let start = location - offset - sentence.start
         let end = min(start + max(length, 1), sentence.end - sentence.start)
         return BreathWordMark(paragraph: sentence.paragraph, line: line, start: max(start, 0), end: max(end, start))
+    }
+
+    // MARK: - Tek cümle
+
+    /// Metin bloğunda parmağın altındaki cümle.
+    ///
+    /// Harfin yeri ölçülmez, satırdan ve satır içi orandan bulunur: ikinci bir
+    /// dizgi (TextKit) SwiftUI'ninkinden ayrışırdı, burada ise hata cümle
+    /// sınırında birkaç harftir. Nefes satırında blok zaten tek cümle.
+    /// - Parameters:
+    ///   - block: bloğun paragraftaki UTF-16 aralığı.
+    ///   - pitch: iki satırın arası, pt.
+    static func sentence(page: Int, paragraphs: [String], paragraph: Int, block: Range<Int>,
+                         at point: CGPoint, size: CGSize, pitch: CGFloat) -> ReaderSentence? {
+        guard paragraphs.indices.contains(paragraph), size.width > 0, size.height > 0, pitch > 0, !block.isEmpty else { return nil }
+        let source = paragraphs[paragraph]
+        let sentences = sentenceRanges(in: source).filter { $0.overlaps(block) }
+        let lines = max(1, (size.height / pitch).rounded())
+        let line = min(max((point.y / (size.height / lines)).rounded(.down), 0), lines - 1)
+        // Son satır ortalama yarım dolu.
+        let written = lines > 1 ? lines - 0.5 : 1
+        let read = min(max((line + min(max(point.x / size.width, 0), 1)) / written, 0), 1)
+        let offset = block.lowerBound + min(Int(read * CGFloat(block.count)), block.count - 1)
+        guard let hit = sentences.first(where: { offset < $0.upperBound }) ?? sentences.last,
+              let text = ReaderRhythmBlock.substring(paragraphs, paragraph: paragraph, range: hit) else { return nil }
+        return ReaderSentence(page: page, paragraph: paragraph, start: hit.lowerBound, end: hit.upperBound, text: text)
+    }
+
+    /// Anlatıcının konumu, sayfa metnindeki yerine çevrilmiş. Okunan metin bu
+    /// sayfa ya da bu sayfadan tek bir cümle değilse `nil`.
+    static func pageLocation(of spoken: String, at location: Int, paragraphs: [String], held: ReaderSentence?) -> Int? {
+        if let held {
+            guard spoken == held.text.trimmingCharacters(in: .whitespacesAndNewlines) else { return nil }
+            let before = paragraphs.prefix(held.paragraph).reduce(0) { $0 + ($1 as NSString).length + 2 }
+            return before + held.start + location
+        }
+        let whole = paragraphs.joined(separator: "\n\n").trimmingCharacters(in: .whitespacesAndNewlines)
+        return spoken == whole ? location : nil
     }
 
     /// Paragraf bir konuşmayla mı başlıyor (tırnak ya da konuşma çizgisi).

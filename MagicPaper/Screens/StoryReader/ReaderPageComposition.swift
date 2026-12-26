@@ -4,6 +4,15 @@ enum ReaderPageComposition: Equatable {
     case scene, spot, text
 }
 
+/// Sayfanın iki yanı ve aradaki genişlik.
+struct ReaderSides: Equatable {
+    var leading: CGFloat = 0
+    var trailing: CGFloat = 0
+    /// Güvenli alanın genişliği.
+    var width: CGFloat = 0
+    var content: CGFloat { max(0, width - leading - trailing) }
+}
+
 /// Metne ayrılan alan önce gelir. Kararlar kâğıttan ve gerçek görünüm
 /// ölçülerinden çıkar; ekran veya çocuğun adı üzerinden tahmin yapılmaz.
 enum ReaderPageLayout {
@@ -26,13 +35,25 @@ enum ReaderPageLayout {
     /// 26 Kasım 2026: 56 + 24 yerine kontrolün gerçek ölçüsü, metne yer kalsın.
     static let topChromeClearance: CGFloat = MPSpacing.xxs + MP.S.tapMin + MP.S.x4
 
-    /// Alt kontrol çubuğu, iç boşluğuyla; güvenli alan taşıyıcıya ait.
-    /// Olağan yazıda tek satır (geri · sayfa · ses · ileri; 26 Kasım 2026,
-    /// kompakt okuyucu). En büyük yazı boyutlarında sayfa ve ses satırı ayrı kalır.
-    static func bottomChromeClearance(accessibility: Bool, compactHeight: Bool = false) -> CGFloat {
-        guard accessibility else { return MPSize.minTouchHero + MP.S.x2 * 2 }
-        let upperRow = compactHeight ? MPSize.minTouchHero : MP.S.tapMin * 3
-        return upperRow + MPSize.minTouchHero + MP.S.x2 * 2 + MP.S.x1
+    /// Metnin altında kalan pay: tepe ve üstündeki arkadaş (25 Aralık 2026).
+    /// Yazı boyundan bağımsız: tepede yazı yok. Güvenli alan bunun dışında.
+    static func bottomChromeClearance(compactHeight: Bool = false) -> CGFloat {
+        ReaderPath.clearance(compact: compactHeight)
+    }
+
+    /// Kısa metnin üstüne düşen boşluk payı: küçük okurda metin %40 aşağıda, uzak
+    /// ağaçların önünde; 7-10 yaşta roman sayfası gibi yukarıda başlar.
+    static func liftShare(composition: ReaderPageComposition, layout: ReaderTextLayout) -> CGFloat {
+        // Metin resminin yakınında durur; boşluk altta, ağaçların önünde kalır.
+        guard composition == .text else { return 0.28 }
+        return layout == .breath ? 0.4 : 0.12
+    }
+
+    /// Yaprak tam ekransa altta eksik kalan güvenli alan.
+    static func missingBottomInset(readerSafeTop: CGFloat, readerSafeHeight: CGFloat,
+                                   readerSafeBottom: CGFloat, pageBottom: CGFloat) -> CGFloat {
+        guard readerSafeHeight > 0 else { return 0 }
+        return min(max(0, pageBottom - readerSafeTop - readerSafeHeight), readerSafeBottom)
     }
 
     /// Yaprağın güvenli alanı okuyucununkinden kısa kalırsa (sayfa
@@ -40,6 +61,17 @@ enum ReaderPageLayout {
     /// sol üstteki kapat düğmesinin altına akmaz.
     static func missingTopInset(readerSafeTop: CGFloat, pageTop: CGFloat) -> CGFloat {
         max(0, readerSafeTop - max(pageTop, 0))
+    }
+
+    /// Yatay ekranda kamera kesiği: yaprak tam genişlikteyse satırların baş ve sonu
+    /// kesiğin altında kalıyordu (26 Aralık 2026). Yaprağın yeri değil genişliği
+    /// karşılaştırılır; sayfa kayarken yer değişir, boşluk oynamamalı.
+    static func sideInsets(safe: ReaderSides, pageWidth: CGFloat, gutter: CGFloat) -> ReaderSides {
+        let total = safe.leading + safe.trailing
+        guard total > 0, safe.width > 0 else { return ReaderSides(leading: gutter, trailing: gutter, width: pageWidth) }
+        let missing = min(max((pageWidth - safe.width) / total, 0), 1)
+        return ReaderSides(leading: max(gutter, safe.leading * missing + MP.S.x4),
+                           trailing: max(gutter, safe.trailing * missing + MP.S.x4), width: pageWidth)
     }
 
     static func spotSize(width: CGFloat, height: CGFloat, accessibility: Bool) -> CGSize {
@@ -50,7 +82,7 @@ enum ReaderPageLayout {
     /// A scrollable page keeps the normal art footprint even when chrome or large text needs more room.
     static func scrollingSpotSize(width: CGFloat, pageHeight: CGFloat) -> CGSize {
         let nominalContent = pageHeight - topChromeClearance
-            - bottomChromeClearance(accessibility: false)
+            - bottomChromeClearance()
         return spotHeaderSize(width: width, pageHeight: pageHeight,
                               contentHeight: max(nominalContent, MP.S.x10 * 5), accessibility: false)
     }

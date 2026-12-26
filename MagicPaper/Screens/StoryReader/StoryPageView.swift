@@ -1,5 +1,16 @@
 import SwiftUI
 
+/// Sayfanın kendi koordinatı; ölçüler buradan `ReaderPageRoom`'a yazılır.
+private let pageSpace = "reader.page"
+
+/// Ölçü, ait olduğu sayfayla birlikte: yeni sayfa aynı yere düşse de yeniden yazılır.
+private struct PlacedPart: Equatable {
+    let page: Int
+    var part = 0
+    var pitch: CGFloat = 0
+    let frame: CGRect
+}
+
 /// Bir masal sayfası, dizilmiş hâlde.
 ///
 /// Kart değil. Yuvarlak köşesi, kenar boşluğu içinde ikinci bir yüzeyi, gölgesi
@@ -23,8 +34,7 @@ struct StoryPageView: View {
     @ObservedObject private var spoken = MPSpokenPosition.shared
     @ObservedObject private var openWord = ReaderWordSelection.shared
     let folio: String?
-    /// Alt künye görünür mü. Kontroller görünürken sayfa numarası alt çubukta
-    /// yazılı; künye yalnızca kontroller çekilince belirir (21 Ekim 2026).
+    /// Alt künye görünür mü: yalnızca 7-10 yaşta, tepe çekilince (25 Aralık 2026).
     let showsFolio: Bool
     /// Masalın dünya rengi.
     let accent: Color
@@ -33,12 +43,30 @@ struct StoryPageView: View {
     /// Okuyucunun üst güvenli alanı (Dynamic Island). Yaprak bunu kendi
     /// güvenli alanında bulamazsa eksik kalanı ekler (26 Kasım 2026).
     var readerSafeTop: CGFloat = 0
+    var readerSafeHeight: CGFloat = 0
+    var readerSafeBottom: CGFloat = 0
+    /// Yatay ekranda kamera kesiğinin payı.
+    var readerSides = ReaderSides()
+    /// Resmin duruşu; masal sonu ve okuma vakti sahnesinde hep yerinde.
+    var rise: ReaderArtRise = .still
+    /// Uyku masalı: resim kalkmaz, belirir.
+    var night: Bool = false
+    /// Uyku masalında Gece kâğıdının karanlığı: 0 akşam rengi, 1 gece.
+    var nightfall: Double = 1
+    /// Basılı tutulup dinlenen cümle, bu sayfadaysa.
+    var held: ReaderSentence? = nil
+    /// Çizilen ölçüler buraya yazılır.
+    var room: ReaderPageRoom? = nil
     @Environment(\.dynamicTypeSize) private var typeSize
     @Environment(\.verticalSizeClass) private var verticalClass
     @Environment(\.horizontalSizeClass) private var sizeClass
     /// Masal sonunda sayfa kitaba çekilirken kelimeler tek tek uçar.
     @Environment(\.marksPageWords) private var marksWords
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @ScaledMetric(relativeTo: .body) private var textScale: CGFloat = 1
     @State private var unavailableImageRef: String?
+    /// Resmi kalkmış olan sayfa; kıvrım bitince aynı görünüm yeni sayfayı alır.
+    @State private var risenPage: Int?
 
     private var illustrationKey: String? {
         page.imageRef ?? (page.art?.isBundledSpot == true ? page.art?.assetDigest : nil)
@@ -56,13 +84,30 @@ struct StoryPageView: View {
             + ReaderPageLayout.topChromeClearance
     }
 
-    private var bottomClearance: CGFloat {
-        ReaderPageLayout.bottomChromeClearance(accessibility: typeSize.isAccessibilitySize, compactHeight: verticalClass == .compact)
+    /// Metnin iki yanı: kenar boşluğu, yatayda kamera kesiğinden az değil.
+    private func sides(_ geo: GeometryProxy) -> ReaderSides {
+        ReaderPageLayout.sideInsets(safe: readerSides, pageWidth: geo.size.width, gutter: StoryPageView.gutter)
+    }
+
+    private func bottomClearance(_ geo: GeometryProxy) -> CGFloat {
+        ReaderPageLayout.bottomChromeClearance(compactHeight: verticalClass == .compact)
+            + ReaderPageLayout.missingBottomInset(readerSafeTop: readerSafeTop, readerSafeHeight: readerSafeHeight,
+                                                  readerSafeBottom: readerSafeBottom,
+                                                  // Aa paneli sayfayı kaldırırken pay değişmez.
+                                                  pageBottom: max(geo.frame(in: .global).minY, 0) + geo.size.height)
+    }
+
+    private func artLost() {
+        unavailableImageRef = illustrationKey
+        room?.loseArt(page: page.index)
     }
 
     var body: some View {
         ZStack {
             ReaderPaper(theme: theme)
+            if theme == .night, nightfall < 1 {
+                MP.C.Trail.dusk.opacity(1 - nightfall).accessibilityHidden(true)
+            }
 
             GeometryReader { geo in
                 if isSpread(geo) {
@@ -82,20 +127,54 @@ struct StoryPageView: View {
                         spotHeader(in: geo)
                     }
                     textColumn(in: geo)
-                        .padding(.horizontal, StoryPageView.gutter)
+                        .padding(.leading, sides(geo).leading)
+                        .padding(.trailing, sides(geo).trailing)
                 }
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
                 // Resimsiz sayfada metin üst denetimlerin (kapat, kalp, Aa)
                 // altından başlar; uzun metin kaydırılınca da kapatın altına akmaz.
                 .padding(.top, composition == .scene ? 0 : topInset(geo))
-                .padding(.bottom, bottomClearance)
+                .padding(.bottom, bottomClearance(geo))
                 }
             }
 
             folioLine
         }
+        .coordinateSpace(.named(pageSpace))
+        .task(id: riseKey) { await raiseArt() }
         .accessibilityElement(children: .contain)
         .accessibilityLabel(pageAccessibilityLabel)
+    }
+
+    // MARK: - Resmin kalkışı
+
+    private var riseKey: String { "\(page.index):\(rise == .ready)" }
+
+    private func raiseArt() async {
+        guard rise == .ready, risenPage != page.index else { return }
+        typealias B = MP.M.ReaderBeat
+        try? await Task.sleep(for: .seconds(night ? B.nightArtDelay : B.artDelay))
+        guard !Task.isCancelled else { return }
+        withAnimation(reduceMotion ? MP.M.easeOut : night ? MP.M.slow : MP.M.artRise) { risenPage = page.index }
+    }
+
+    /// Resim sayfaya alt kenarından bağlı: yatıktır, sayfa inince kalkar.
+    private func raised<Art: View>(_ art: Art) -> some View {
+        let up = rise == .still || risenPage == page.index
+        return art
+            .rotation3DEffect(.degrees(up || night || reduceMotion ? 0 : -86), axis: (x: 1, y: 0, z: 0),
+                              anchor: .bottom, perspective: 0.45)
+            .opacity(up ? 1 : 0)
+    }
+
+    /// Resmin yeri: arkadaş buraya atlar.
+    private func reportsArt<Art: View>(_ art: Art) -> some View {
+        let number = page.index
+        return art.onGeometryChange(for: PlacedPart.self) { PlacedPart(page: number, frame: $0.frame(in: .named(pageSpace))) } action: { placed in
+            let frame = placed.frame
+            room?.place(art: frame.height > 0 ? ReaderArtSpot(base: CGPoint(x: frame.midX, y: frame.maxY), height: frame.height) : nil,
+                        page: placed.page)
+        }
     }
 
     /// Dış kenar boşluğu.
@@ -144,7 +223,7 @@ struct StoryPageView: View {
             theme: theme,
             art: page.art,
             bleeds: true,
-            onUnavailable: { unavailableImageRef = illustrationKey }
+            onUnavailable: artLost
         )
         .frame(height: height)
         .clipped()
@@ -154,15 +233,16 @@ struct StoryPageView: View {
     private func spotHeader(in geo: GeometryProxy) -> some View {
         let top = topInset(geo)
         let size = ReaderPageLayout.spotHeaderSize(
-            width: max(0, geo.size.width - StoryPageView.gutter * 2),
+            width: sides(geo).content,
             pageHeight: geo.size.height,
-            contentHeight: max(0, geo.size.height - top - bottomClearance),
+            contentHeight: max(0, geo.size.height - top - bottomClearance(geo)),
             accessibility: typeSize.isAccessibilitySize)
         if size.height > 0 {
-            PageIllustration(fileName: page.imageRef ?? "", label: page.imageLabel, theme: theme,
-                             art: page.art, bleeds: false,
-                             onUnavailable: { unavailableImageRef = illustrationKey })
-                .frame(width: size.width, height: size.height)
+            reportsArt(raised(
+                PageIllustration(fileName: page.imageRef ?? "", label: page.imageLabel, theme: theme,
+                                 art: page.art, bleeds: false,
+                                 onUnavailable: artLost)
+                    .frame(width: size.width, height: size.height)))
                 .frame(maxWidth: .infinity)
                 .padding(.bottom, MP.S.x6)
         }
@@ -171,29 +251,33 @@ struct StoryPageView: View {
     /// Illustration and narrative share one scroll container when the reading viewport is constrained.
     private func scrollingSpot(in geo: GeometryProxy) -> some View {
         let top = topInset(geo)
-        let width = max(0, geo.size.width - StoryPageView.gutter * 2)
-        let viewportHeight = max(0, geo.size.height - top - bottomClearance)
+        let sides = self.sides(geo)
+        let width = sides.content
+        let viewportHeight = max(0, geo.size.height - top - bottomClearance(geo))
         let size = ReaderPageLayout.scrollingSpotSize(width: width, pageHeight: geo.size.height)
         let narrativeHeight = ReaderPageLayout.spotNarrativeMinimumHeight(
             viewportHeight: viewportHeight, artHeight: size.height)
         return ScrollView(.vertical) {
             VStack(spacing: MP.S.x6) {
-                PageIllustration(fileName: page.imageRef ?? "", label: page.imageLabel, theme: theme,
-                                 art: page.art, bleeds: false,
-                                 onUnavailable: { unavailableImageRef = illustrationKey })
-                    .frame(width: size.width, height: size.height)
+                reportsArt(raised(
+                    PageIllustration(fileName: page.imageRef ?? "", label: page.imageLabel, theme: theme,
+                                     art: page.art, bleeds: false,
+                                     onUnavailable: artLost)
+                        .frame(width: size.width, height: size.height)))
                     .frame(maxWidth: .infinity)
                 narrative(available: CGSize(width: width, height: narrativeHeight))
                     .frame(maxWidth: measure, alignment: .leading)
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .frame(minHeight: narrativeHeight, alignment: .center)
             }
-            .padding(.horizontal, StoryPageView.gutter)
+            .padding(.leading, sides.leading)
+            .padding(.trailing, sides.trailing)
         }
         .scrollBounceBehavior(.basedOnSize)
         .scrollIndicators(.hidden)
+        .modifier(ReadingFade(active: typeSize.isAccessibilitySize))
         .padding(.top, top)
-        .padding(.bottom, bottomClearance)
+        .padding(.bottom, bottomClearance(geo))
     }
 
     // MARK: - 27 · iPad yatay açık kitap
@@ -215,9 +299,10 @@ struct StoryPageView: View {
                 .accessibilityHidden(page.imageLabel == nil)
             GeometryReader { right in
                 textColumn(in: right)
-                    .padding(.horizontal, StoryPageView.gutter + MP.S.x4)
+                    .padding(.leading, StoryPageView.gutter + MP.S.x4)
+                    .padding(.trailing, max(StoryPageView.gutter + MP.S.x4, sides(geo).trailing))
                     .padding(.top, topInset(geo))
-                    .padding(.bottom, bottomClearance)
+                    .padding(.bottom, bottomClearance(geo))
             }
             .frame(width: half, height: geo.size.height)
             // Kitabın sırtı: kâğıt gölgelemesi (malzeme taklidi).
@@ -240,7 +325,7 @@ struct StoryPageView: View {
                 .pagePiece(.scene(scene), bleeds: true)
         } else if let file = page.imageRef {
             PageIllustration(fileName: file, label: page.imageLabel, theme: theme,
-                             onUnavailable: { unavailableImageRef = illustrationKey })
+                             onUnavailable: artLost)
 
         }
     }
@@ -256,7 +341,7 @@ struct StoryPageView: View {
     /// `.basedOnSize` içerik sığdığında sekmeyi de kapatır, yani sığan sayfa
     /// sabit bir sayfa gibi davranır.
     ///
-    /// Sığan metin kullanılabilir okuma alanında dikey ortalanır;
+    /// Sığan metnin yeri `ReaderPageLayout.liftShare`'den gelir;
     /// uzun metin aynı sütunda baştan kaydırılabilir.
     /// Yeni kelimenin rengi: okuma temasının kahraman adı tonu (teslimde
     /// `reader.*.heroName`), üç temada da kâğıda karşı okunur.
@@ -280,13 +365,54 @@ struct StoryPageView: View {
                     .frame(height: min(available.height * 0.25, 120))
                     .accessibilityHidden(true)
             }
-            narrative(available: available)
-            .frame(maxWidth: measure, alignment: .leading)
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .frame(minHeight: openingPortrait == nil ? max(available.height, 0) : 0, alignment: composition == .text ? .topLeading : .center)
+            ReaderLift(height: openingPortrait == nil ? max(available.height, 0) : 0,
+                       share: ReaderPageLayout.liftShare(composition: composition, layout: layout)) {
+                reportsText(narrative(available: available).frame(maxWidth: measure, alignment: .leading), column: available.height)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+            }
         }
         .scrollBounceBehavior(.basedOnSize)
         .scrollIndicators(.hidden)
+        .modifier(ReadingFade(active: typeSize.isAccessibilitySize))
+    }
+
+    /// Metnin başı, sonu ve altındaki boşluk; ağaçlar ve Aa paneli okur.
+    private func reportsText<Content: View>(_ text: Content, column: CGFloat) -> some View {
+        let number = page.index
+        return text.onGeometryChange(for: PlacedPart.self) { PlacedPart(page: number, frame: $0.frame(in: .named(pageSpace))) } action: { placed in
+            let frame = placed.frame
+            let free = max(0, column - frame.height)
+            let share = ReaderPageLayout.liftShare(composition: composition, layout: layout)
+            room?.place(text: .init(top: frame.minY, bottom: frame.maxY, open: free * (1 - share)), page: placed.page)
+        }
+    }
+
+    /// Basılı tutulan cümle bloğun yerinden bulunur.
+    private func block<Content: View>(_ text: Content, index: Int, paragraph: Int, range: Range<Int>,
+                                      size: CGFloat, gap: CGFloat) -> some View {
+        let paragraphs = page.paragraphs, number = page.index
+        let pitch = size * 1.364 * textScale + gap
+        return text.onGeometryChange(for: PlacedPart.self) {
+            PlacedPart(page: number, part: index, pitch: pitch, frame: $0.frame(in: .named(pageSpace)))
+        } action: { placed in
+            room?.place(block: .init(frame: placed.frame, paragraphs: paragraphs, paragraph: paragraph, range: range, pitch: pitch),
+                        at: index, page: number)
+        }
+    }
+
+    /// Basılı tutulan cümlenin bu bloktaki yeri.
+    private func underline(paragraph: Int, range: Range<Int>) -> Range<Int>? {
+        guard let held, held.page == page.index, held.paragraph == paragraph else { return nil }
+        let from = max(held.start, range.lowerBound), to = min(held.end, range.upperBound)
+        return from < to ? (from - range.lowerBound)..<(to - range.lowerBound) : nil
+    }
+
+    /// Anlatıcının bu sayfadaki yeri; tek cümle okunurken de sayfanın koordinatında.
+    private var spokenLocation: (location: Int, length: Int)? {
+        guard let value = spoken.value,
+              let location = ReaderText.pageLocation(of: value.text, at: value.location, paragraphs: page.paragraphs,
+                                                     held: held?.page == page.index ? held : nil) else { return nil }
+        return (location, value.length)
     }
 
     private func narrative(available: CGSize) -> some View {
@@ -355,22 +481,24 @@ struct StoryPageView: View {
                 Text(page.title).font(MP.F.displaySM()).mpTightTracking(21)
                     .foregroundStyle(theme.foreground).padding(.bottom, MP.S.x1)
             }
-            ForEach(Array(blocks.enumerated()), id: \.offset) { _, block in
-                rhythmText(block, size: size)
+            ForEach(Array(blocks.enumerated()), id: \.offset) { index, block in
+                rhythmText(block, index: index, size: size)
             }
         }
     }
 
-    private func rhythmText(_ block: ReaderRhythmBlock, size: CGFloat) -> some View {
+    private func rhythmText(_ block: ReaderRhythmBlock, index: Int, size: CGFloat) -> some View {
         let dialogue = layout == .paragraphs && ReaderText.isDialogue(page.paragraphs[block.sourceParagraph])
         let factor = layout == .breath ? max(spacing.factor, MP.ReadSpacing.rahat.factor) : spacing.factor
-        return readerText(ReaderWords.attributed(block.text, words: page.words, size: size,
+        return self.block(readerText(ReaderWords.attributed(block.text, words: page.words, size: size,
                                           ink: theme.body, highlight: wordHighlight,
-                                          childName: childName, readAlong: rhythmMark(block), openWordID: openWord.selected?.id))
+                                          childName: childName, readAlong: rhythmMark(block), openWordID: openWord.selected?.id,
+                                          underline: underline(paragraph: block.sourceParagraph, range: block.sourceRange)))
             .lineSpacing(size * factor)
             .tracking(ReaderText.tracking(size, easyReading: easyReading))
             .tint(wordHighlight)
-            .fixedSize(horizontal: false, vertical: true)
+            .fixedSize(horizontal: false, vertical: true),
+                          index: index, paragraph: block.sourceParagraph, range: block.sourceRange, size: size, gap: size * factor)
             .padding(.leading, dialogue ? MP.S.x3 : 0)
             .overlay(alignment: .leading) {
                 if dialogue {
@@ -388,8 +516,7 @@ struct StoryPageView: View {
     private func rhythmMark(_ block: ReaderRhythmBlock) -> ReaderWords.ReadAlong? {
         let source: ReadAlongMark?
         if layout == .breath {
-            guard let value = spoken.value,
-                  value.text == page.spokenText.trimmingCharacters(in: .whitespacesAndNewlines),
+            guard let value = spokenLocation,
                   let word = ReaderText.breathWordMark(paragraphs: page.paragraphs,
                                                       location: value.location, length: value.length) else { return nil }
             let sentence = ReaderText.sentenceRanges(in: page.paragraphs[word.paragraph])[word.line]
@@ -400,7 +527,7 @@ struct StoryPageView: View {
         // Younger readers retain word highlighting without dimming earlier text.
         if layout == .breath, local.isEmpty { return nil }
         return .init(start: local.lowerBound, end: local.upperBound,
-                     fill: theme.readAlong, readInk: layout == .breath ? theme.body : theme.muted)
+                     fill: theme.readAlong, readInk: layout == .breath ? theme.body : readInk)
     }
 
     /// 7-10 yaş: paragraflar ayrı ayrı dizilir. `lineSpacing` tek başına
@@ -412,16 +539,19 @@ struct StoryPageView: View {
     private var paragraphs: some View {
         let mark = readAlongMark
         ForEach(Array(page.paragraphs.enumerated()), id: \.offset) { i, paragraph in
-            readerText(ReaderWords.attributed(paragraph, words: page.words, size: readSize.points,
+            let whole = 0..<(paragraph as NSString).length
+            block(readerText(ReaderWords.attributed(paragraph, words: page.words, size: readSize.points,
                                         ink: theme.body, highlight: wordHighlight,
                                         childName: childName,
                                         readAlong: readAlong(for: i, mark: mark, in: paragraph),
-                                        openWordID: openWord.selected?.id))
+                                        openWordID: openWord.selected?.id,
+                                        underline: underline(paragraph: i, range: whole)))
                 .lineSpacing(readSize.points * spacing.factor)
                 // Kolay okuma: harf arası açılır, font Nunito kalır.
                 .tracking(ReaderText.tracking(readSize.points, easyReading: easyReading))
                 .tint(wordHighlight)
-                .fixedSize(horizontal: false, vertical: true)
+                .fixedSize(horizontal: false, vertical: true),
+                  index: i, paragraph: i, range: whole, size: readSize.points, gap: readSize.points * spacing.factor)
                 // Konuşma paragrafı solda ince bir çizgiyle ayrılır.
                 .padding(.leading, ReaderText.isDialogue(paragraph) ? MP.S.x3 : 0)
                 .overlay(alignment: .leading) {
@@ -448,16 +578,20 @@ struct StoryPageView: View {
                 ForEach(Array(lines.enumerated()), id: \.offset) { l, line in
                     // Sesli okumada okunan kelime fosforlu kalemle; satırın gerisi olduğu gibi.
                     let mark = word.flatMap { $0.paragraph == p && $0.line == l ? $0 : nil }
-                    readerText(ReaderWords.attributed(line, words: page.words, size: size,
+                    let ranges = ReaderText.sentenceRanges(in: page.paragraphs[p])
+                    let range = ranges.indices.contains(l) ? ranges[l] : 0..<0
+                    block(readerText(ReaderWords.attributed(line, words: page.words, size: size,
                                                 ink: theme.body, highlight: wordHighlight,
                                                 childName: childName,
                                                 readAlong: mark.map { .init(start: $0.start, end: $0.end,
                                                                             fill: theme.readAlong, readInk: theme.body) },
-                                                openWordID: openWord.selected?.id))
+                                                openWordID: openWord.selected?.id,
+                                                underline: underline(paragraph: p, range: range)))
                         .lineSpacing(lineGap)
                         .tracking(ReaderText.tracking(size, easyReading: easyReading))
                         .tint(wordHighlight)
-                        .fixedSize(horizontal: false, vertical: true)
+                        .fixedSize(horizontal: false, vertical: true),
+                          index: p * 100 + l, paragraph: p, range: range, size: size, gap: lineGap)
                 }
             }
             .padding(.bottom, size * 0.5)
@@ -467,25 +601,26 @@ struct StoryPageView: View {
     /// 3-6 yaş: anlatıcı bu sayfayı okuyorsa okunan kelime (Faz 5). Küçük okur
     /// kelimeyi sesle eşler; 7-10 yaşta cümle takibi kalır.
     private var breathWordMark: BreathWordMark? {
-        guard layout == .breath, let value = spoken.value,
-              value.text == page.spokenText.trimmingCharacters(in: .whitespacesAndNewlines) else { return nil }
+        guard layout == .breath, let value = spokenLocation else { return nil }
         return ReaderText.breathWordMark(paragraphs: page.paragraphs, location: value.location, length: value.length)
     }
 
     /// Anlatıcı bu sayfayı okuyorsa okunan cümle.
     private var readAlongMark: ReadAlongMark? {
-        guard layout == .paragraphs, let value = spoken.value,
-              value.text == page.spokenText.trimmingCharacters(in: .whitespacesAndNewlines) else { return nil }
+        guard layout == .paragraphs, let value = spokenLocation else { return nil }
         return ReaderText.readAlongMark(paragraphs: page.paragraphs, spokenLocation: value.location)
     }
+
+    /// Tek cümle dinlenirken öncesi okunmuş sayılmaz, sönmez.
+    private var readInk: Color { held?.page == page.index ? theme.body : theme.muted }
 
     private func readAlong(for index: Int, mark: ReadAlongMark?, in paragraph: String) -> ReaderWords.ReadAlong? {
         guard let mark, index <= mark.paragraph else { return nil }
         let whole = (paragraph as NSString).length
         // Önceki paragraflar bütünüyle okunmuş; okunan paragrafta cümleye kadar.
         return index < mark.paragraph
-            ? .init(start: whole, end: whole, fill: .clear, readInk: theme.muted)
-            : .init(start: mark.start, end: mark.end, fill: theme.readAlong, readInk: theme.muted)
+            ? .init(start: whole, end: whole, fill: .clear, readInk: readInk)
+            : .init(start: mark.start, end: mark.end, fill: theme.readAlong, readInk: readInk)
     }
 
     // MARK: - Künye
@@ -501,7 +636,7 @@ struct StoryPageView: View {
                     .foregroundStyle(theme.muted)
                     .opacity(showsFolio ? 0.75 : 0)
                     .animation(MP.M.gated(MP.M.easeOut), value: showsFolio)
-                    .padding(.bottom, MP.S.x2)
+                    .padding(.bottom, MP.S.x2 + readerSafeBottom)
             }
             .accessibilityHidden(true)   // konum, sayfa etiketinde zaten var
         }
@@ -513,6 +648,56 @@ struct StoryPageView: View {
     }
 }
 
+/// En büyük yazıda sığmayan satır bıçakla kesilmez, altta solar: devamı var.
+private struct ReadingFade: ViewModifier {
+    let active: Bool
+
+    func body(content: Content) -> some View {
+        if active {
+            content
+                .contentMargins(.bottom, MP.S.x7, for: .scrollContent)
+                .mask {
+                    VStack(spacing: 0) {
+                        Rectangle()
+                        LinearGradient(colors: [.black, .clear], startPoint: .top, endPoint: .bottom)
+                            .frame(height: MP.S.x7)
+                    }
+                }
+        } else {
+            content
+        }
+    }
+}
+
+/// Resmin sayfadaki duruşu.
+enum ReaderArtRise {
+    /// Hep yerinde.
+    case still
+    /// Sayfa henüz çevriliyor: resim yatık, görünmez.
+    case waiting
+    /// Sayfa indi: resim bir kez kalkar.
+    case ready
+}
+
+/// Kısa içeriği sütunda `share` oranında aşağı koyar; uzun içerik baştan başlar.
+private struct ReaderLift: Layout {
+    let height: CGFloat
+    let share: CGFloat
+
+    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
+        let sizes = subviews.map { $0.sizeThatFits(ProposedViewSize(width: proposal.width, height: nil)) }
+        return CGSize(width: sizes.map(\.width).max() ?? 0, height: max(height, sizes.map(\.height).max() ?? 0))
+    }
+
+    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
+        for view in subviews {
+            let size = view.sizeThatFits(ProposedViewSize(width: bounds.width, height: nil))
+            view.place(at: CGPoint(x: bounds.minX, y: bounds.minY + max(0, bounds.height - size.height) * share),
+                       anchor: .topLeading, proposal: ProposedViewSize(width: bounds.width, height: size.height))
+        }
+    }
+}
+
 // MARK: - Çizim yükleme
 
 /// Sayfanın çizimi.
@@ -520,7 +705,7 @@ struct StoryPageView: View {
 /// Yükleme asenkron; beklerken dönen bir çark değil kâğıt gösterilir. Bir
 /// kitabın sayfası yüklenmez, oradadır — ve 200 ms'lik bir çark o izlenimi
 /// bozacak tek şeydir.
-private struct PageIllustration: View {
+struct PageIllustration: View {
 
     let fileName: String
     let label: String?

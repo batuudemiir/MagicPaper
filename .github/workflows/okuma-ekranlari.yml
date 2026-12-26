@@ -1,0 +1,87 @@
+name: Okuma ekranları
+
+# Okuma sayfasının ekran görüntülerini alır (26 Aralık 2026). Yerel Mac kapalıyken de
+# sayfaya bakılabilsin diye görüntüler küçültülüp günlüğe base64 olarak yazılır
+# (motor denetimindeki yol: artifact indirmesi bulut oturumundan erişilemiyor).
+# Görüntüler örnek masaldan gelir, kişisel veri yoktur.
+#
+# Tetik: elle ya da commit mesajında [okuma-ekranlari].
+on:
+  push:
+    branches-ignore: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ekranlar:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[okuma-ekranlari]')
+    concurrency:
+      group: okuma-ekranlari-${{ github.ref }}
+      cancel-in-progress: true
+    runs-on: macos-latest
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: maxim-lobanov/setup-xcode@v1
+        with:
+          xcode-version: latest-stable
+
+      - name: Placeholder secrets
+        env:
+          GOOGLE_SERVICE_INFO_PLIST: ${{ secrets.GOOGLE_SERVICE_INFO_PLIST }}
+        run: bash Scripts/ci_placeholders.sh
+
+      - name: Görüntüleri al
+        run: |
+          DEVICE=$(bash Scripts/ci_snapshot_device.sh)
+          UI=MagicPaperUITests/ReaderPathUITests
+          run() { # ad, cihaz, testler...
+            local name=$1 id=$2; shift 2
+            xcodebuild test -project MagicPaper.xcodeproj -scheme MagicPaper \
+              -derivedDataPath "$RUNNER_TEMP/dd" -destination "id=$id" \
+              -resultBundlePath "$RUNNER_TEMP/$name.xcresult" "$@" \
+              CODE_SIGN_IDENTITY="" CODE_SIGNING_REQUIRED=NO 2>&1 | grep -E "error:|Test Case|\*\* " || true
+          }
+          run telefon "$DEVICE" -only-testing:$UI
+          SMALL=$(xcrun simctl list devices available | grep "iPhone SE" | grep -oE "[0-9A-F-]{36}" | head -1)
+          if [ -z "$SMALL" ]; then
+            RUNTIME=$(xcrun simctl list runtimes available | grep iOS | tail -1 | grep -oE "com\.apple\.CoreSimulator\.SimRuntime\.[^ ]+")
+            SMALL=$(xcrun simctl create kucuk com.apple.CoreSimulator.SimDeviceType.iPhone-SE-3rd-generation "$RUNTIME") || SMALL=""
+          fi
+          [ -n "$SMALL" ] && run kucuk "$SMALL" \
+            -only-testing:$UI/testCoverStartsBelowTheCloseButton \
+            -only-testing:$UI/testNightOlderAndLanternPages \
+            -only-testing:$UI/testLargestTextPages \
+            -only-testing:$UI/testNextStaysAndTurnsAfterControlsWithdraw || true
+
+      - name: Günlüğe yaz
+        run: |
+          for name in telefon kucuk; do
+            [ -d "$RUNNER_TEMP/$name.xcresult" ] || continue
+            xcrun xcresulttool export attachments --path "$RUNNER_TEMP/$name.xcresult" --output-path "$RUNNER_TEMP/$name"
+          done
+          python3 - <<'PY'
+          import base64, json, os, pathlib, subprocess
+          root = pathlib.Path(os.environ["RUNNER_TEMP"])
+          for name in ("telefon", "kucuk"):
+              manifest = root / name / "manifest.json"
+              if not manifest.exists():
+                  continue
+              for test in json.loads(manifest.read_text()):
+                  for item in test["attachments"]:
+                      source = root / name / item["exportedFileName"]
+                      if source.suffix.lower() not in (".png", ".jpg", ".jpeg", ".heic"):
+                          continue
+                      small = source.with_name(source.stem + "-k.jpg")
+                      subprocess.run(["sips", "-Z", "1100", "-s", "format", "jpeg", "-s", "formatOptions", "60",
+                                      str(source), "--out", str(small)], check=True, stdout=subprocess.DEVNULL)
+                      label = item.get("suggestedHumanReadableName", source.stem).split("_")[0].replace(" ", "-")
+                      data = base64.b64encode(small.read_bytes()).decode()
+                      print(f"@@EKRAN {name}/{label}")
+                      for i in range(0, len(data), 4000):
+                          print("@@" + data[i:i + 4000])
+                      print("@@SON", flush=True)
+          PY

@@ -159,12 +159,15 @@ final class NavigationFlowTests: XCTestCase {
         Self.chooseModeAndTopic(app)
         // Atlama ve düğme yok: ritüel biter, kapak gelir, masal kendiliğinden açılır.
         XCTAssertTrue(app.buttons["Kapat"].waitForExistence(timeout: 30))
-        let folio = app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH %@", "Sayfa ")).firstMatch
-        XCTAssertTrue(folio.waitForExistence(timeout: 5))
-        let before = folio.label
+        // Sayfayı patika söyler: "Sayfa 1 / 8".
+        let path = app.descendants(matching: .any).matching(identifier: "reader.path").firstMatch
+        XCTAssertTrue(path.waitForExistence(timeout: 5))
+        let before = path.value as? String ?? ""
+        XCTAssertTrue(before.hasPrefix("Sayfa "), before)
         app.coordinate(withNormalizedOffset: CGVector(dx: 0.9, dy: 0.5)).tap()
-        let turned = NSPredicate(format: "label BEGINSWITH %@ AND label != %@", "Sayfa ", before)
-        XCTAssertTrue(app.staticTexts.matching(turned).firstMatch.waitForExistence(timeout: 5))
+        let turned = expectation(for: NSPredicate(format: "value BEGINSWITH %@ AND value != %@", "Sayfa ", before),
+                                 evaluatedWith: path)
+        wait(for: [turned], timeout: 5)
     }
 
     func testWrongCodeAndCancellingKeepsChildMode() {
