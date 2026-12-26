@@ -32,8 +32,20 @@ enum ProfileEditMotion {
         return min(1, paint * (1 + pace))
     }
 
-    /// Uzun ad tabelada küçülür (ad en çok 20 harf).
-    static func signScale(letters: Int) -> CGFloat { min(1, 8 / CGFloat(max(letters, 1))) }
+    /// Tabelanın bir satırına küçülmeden sığan harf.
+    private static let signLetters = 10
+
+    /// Uzun ad ortaya en yakın boşluktan ikiye bölünür, tek kelimeyse bölünmez.
+    static func signLines(_ name: String) -> [String] {
+        let letters = Array(name)
+        let gaps = letters.indices.filter { letters[$0] == " " }
+        guard letters.count > signLetters,
+              let gap = gaps.min(by: { abs(2 * $0 - letters.count) < abs(2 * $1 - letters.count) }) else { return [name] }
+        return [String(letters[..<gap]), String(letters[(gap + 1)...])]
+    }
+
+    /// Yine de uzun kalan satır tabelayı küçültür.
+    static func signScale(letters: Int) -> CGFloat { min(1, CGFloat(signLetters) / CGFloat(max(letters, 1))) }
 
     // MARK: Şövale
 

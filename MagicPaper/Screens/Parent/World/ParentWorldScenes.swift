@@ -244,15 +244,19 @@ struct ChildHouseScene: View {
     private var sign: some View {
         let u = stage.unit
         let foot = stage.spot(88)
-        let letters = Array(name.trimmingCharacters(in: .whitespaces))
+        let lines = ProfileEditMotion.signLines(name.trimmingCharacters(in: .whitespaces))
         return VStack(spacing: 0) {
-            HStack(spacing: 0) {
-                ForEach(Array(letters.enumerated()), id: \.offset) { _, letter in
-                    Text(verbatim: letter == " " ? "\u{00A0}" : String(letter))
-                        .transition(.scale(scale: 0.1, anchor: .bottom).combined(with: .opacity))
+            VStack(spacing: 0) {
+                ForEach(Array(lines.enumerated()), id: \.offset) { _, line in
+                    HStack(spacing: 0) {
+                        ForEach(Array(line.enumerated()), id: \.offset) { _, letter in
+                            Text(verbatim: letter == " " ? "\u{00A0}" : String(letter))
+                                .transition(.scale(scale: 0.1, anchor: .bottom).combined(with: .opacity))
+                        }
+                    }
                 }
             }
-            .animation(MP.M.gated(MP.M.Hill.jelly), value: letters.count)
+            .animation(MP.M.gated(MP.M.Hill.jelly), value: name.count)
             .mpText(.cardTitle)
             .foregroundStyle(MP.C.Room.ink)
             .lineLimit(1)
@@ -262,8 +266,9 @@ struct ChildHouseScene: View {
             .padding(.horizontal, MPSpacing.sm)
             .frame(minWidth: 40 * u, minHeight: 26 * u)
             .mpKidSurface(MP.C.Room.light, edge: MP.C.Room.wood, radius: MPRadius.sm)
-            .scaleEffect(ProfileEditMotion.signScale(letters: letters.count), anchor: .bottom)
+            // Alt kenar küçülmeden önce: tabela direğinden ayrılmasın.
             .padding(.bottom, MP.E.widthLG)
+            .scaleEffect(ProfileEditMotion.signScale(letters: lines.map(\.count).max() ?? 0), anchor: .bottom)
             Rectangle().fill(MP.C.Room.wood).frame(width: 5 * u, height: 26 * u)
         }
         .fixedSize()

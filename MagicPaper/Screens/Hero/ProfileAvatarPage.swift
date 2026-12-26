@@ -154,8 +154,9 @@ struct ProfileAvatarPage: View {
     private func show(_ avatar: ProfileAvatar) {
         MPHaptics.selection()
         previous = selected
-        // Arkadaş değişince tepe döner, eskisini götürür (`EaselScene`).
-        withAnimation(MP.M.gated(MP.M.Hill.roll)) { selected = avatar }
+        // Arkadaşın dönüşü sahnenin içinde canlanır; burada `withAnimation` olsa
+        // tuvaldeki iki resim de birbirine solarak karışırdı.
+        selected = avatar
         flips += 1
     }
 
@@ -206,7 +207,9 @@ struct ProfileAvatarPage: View {
 /// Tepede arkadaş ve şövale. Arkadaş değişince eskisi tepeyle sola gider, yenisi
 /// sağdan gelir ve yerine oturunca kendi hareketini yapar.
 private struct EaselScene: View {
-    static let height: CGFloat = 138
+    static let height: CGFloat = 144
+    /// En yükseğe zıplayan arkadaş da başlığın altında kalır.
+    private static let friendScale: CGFloat = 356
     private static let friendX: CGFloat = -60
     private static let easelX: CGFloat = 59
     private static let canvas: CGFloat = 90
@@ -227,17 +230,21 @@ private struct EaselScene: View {
     var body: some View {
         let u = stage.unit
         ZStack(alignment: .topLeading) {
-            Canvas { context, _ in ground(context) }
-            canvas
-                .frame(width: Self.canvas * u, height: Self.canvas * u)
-                .mpGlobalFrame(onFrame)
-                .position(x: easel.x, y: easel.y - (Self.ledge + Self.canvas / 2) * u)
+            Canvas { context, _ in trees(context) }
+            // Arkadaş şövalenin arkasından geçer, resmi kapatmaz.
             ZStack {
                 figure
                     .id(friend)
                     .transition(.asymmetric(insertion: turn(0.62), removal: turn(-0.62)))
             }
             .frame(width: stage.width, height: stage.height)
+            .animation(MP.M.gated(MP.M.Hill.roll), value: friend)
+            Canvas { context, _ in stand(context) }
+                .allowsHitTesting(false)
+            canvas
+                .frame(width: Self.canvas * u, height: Self.canvas * u)
+                .mpGlobalFrame(onFrame)
+                .position(x: easel.x, y: easel.y - (Self.ledge + Self.canvas / 2) * u)
         }
         .frame(width: stage.width, height: stage.height, alignment: .topLeading)
         .accessibilityHidden(true)
@@ -254,9 +261,9 @@ private struct EaselScene: View {
 
     private var easel: CGPoint { stage.spot(Self.easelX) }
 
-    /// Tam sahne boyunda: tepenin merkezi etrafında döner.
+    /// Tam sahne boyunda: gölgesiyle birlikte tepenin merkezi etrafında döner.
     private var figure: some View {
-        let height = friend.stature * 412 * stage.unit
+        let height = friend.stature * Self.friendScale * stage.unit
         let foot = stage.spot(Self.friendX)
         return FriendFigure(friend: friend, height: height, move: moves)
             .contentShape(Rectangle())
@@ -266,6 +273,12 @@ private struct EaselScene: View {
             }
             .position(x: foot.x, y: foot.y + 2 * stage.unit - height / 2)
             .frame(width: stage.width, height: stage.height)
+            .background {
+                Canvas { context, _ in
+                    context.placed(foot.x, foot.y + 2 * stage.unit, turn: Double(Self.friendX) / 520, scaleX: stage.unit)
+                        .oval(0, 0, 40, 4, MP.C.World.ground)
+                }
+            }
     }
 
     private var canvas: some View {
@@ -278,18 +291,20 @@ private struct EaselScene: View {
         .opacity(isEmpty ? 0 : 1)
     }
 
-    private func ground(_ context: GraphicsContext) {
+    private func trees(_ context: GraphicsContext) {
         typealias W = MP.C.World
         let u = stage.unit
-        for (i, item) in [(CGFloat(-130), CGFloat(0.8)), (130, 0.95)].enumerated() {
+        for (i, item) in [(CGFloat(-122), CGFloat(0.8)), (124, 0.8)].enumerated() {
             let p = stage.spot(item.0)
             RoomArt.tree(context.placed(p.x, p.y + 2 * u, turn: Double(item.0) / 520, scaleX: item.1 * u),
                          leaf: W.leaves[i], trunk: W.trunk)
         }
-        let foot = stage.spot(Self.friendX)
-        context.placed(foot.x, foot.y + 2 * u, turn: Double(Self.friendX) / 520, scaleX: u).oval(0, 0, 46, 4, W.ground)
-        // Şövale: üç ayak ve tuvalin oturduğu raf.
-        let c = context.placed(easel.x, easel.y, scaleX: u)
+    }
+
+    /// Şövale: üç ayak ve tuvalin oturduğu raf.
+    private func stand(_ context: GraphicsContext) {
+        typealias W = MP.C.World
+        let c = context.placed(easel.x, easel.y, scaleX: stage.unit)
         let top = -(Self.ledge + Self.canvas + 10)
         c.line([(0, top), (0, 2)], W.trunk, 5)
         c.line([(-7, top), (-34, 6)], W.trunk, 5)

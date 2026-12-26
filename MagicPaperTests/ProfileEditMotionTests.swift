@@ -36,7 +36,14 @@ final class ProfileEditMotionTests: XCTestCase {
     func testALongNameShrinksOnTheSign() {
         XCTAssertEqual(ProfileEditMotion.signScale(letters: 0), 1)
         XCTAssertEqual(ProfileEditMotion.signScale(letters: 4), 1)
-        XCTAssertLessThan(ProfileEditMotion.signScale(letters: 20), 0.5)
+        XCTAssertEqual(ProfileEditMotion.signScale(letters: 20), 0.5)
+    }
+
+    func testALongNameWithASpaceTakesTwoLines() {
+        XCTAssertEqual(ProfileEditMotion.signLines("Elif Nur"), ["Elif Nur"])
+        XCTAssertEqual(ProfileEditMotion.signLines("Muhammed Abdurrahman"), ["Muhammed", "Abdurrahman"])
+        XCTAssertEqual(ProfileEditMotion.signLines("Ayşe Su Karahanlıoğu"), ["Ayşe Su", "Karahanlıoğu"])
+        XCTAssertEqual(ProfileEditMotion.signLines("Abdurrahmanoğulları"), ["Abdurrahmanoğulları"])
     }
 
     func testEveryFriendHasFourPicturesToChoose() {

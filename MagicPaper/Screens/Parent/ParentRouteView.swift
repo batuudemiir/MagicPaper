@@ -6,6 +6,7 @@ struct ParentRouteView: View {
     @EnvironmentObject private var app: MPAppState
     @ObservedObject private var profileManager = ProfileManager.shared
     let route: MPParentRoute
+    @Environment(\.dismiss) private var dismiss
 
     var body: some View {
         switch route {
@@ -47,8 +48,12 @@ struct ParentRouteView: View {
         case .profileEdit(let id):
             if let profile = profile(id) {
                 ProfileEditView(profile: profile, onBack: close) {
+                    // Ev sevinirken "Geri"ye basıldıysa alttaki sayfa da kapanmasın.
+                    // `dismiss`: bildirimle aynı anda yığını elle kısaltınca sayfa
+                    // açık kalıyordu (26 Aralık 2026, simülatörde görüldü).
+                    let isOpen = app.router.parentRoute == route
                     app.showToast("Profil güncellendi", symbol: "checkmark")
-                    close()
+                    if isOpen { dismiss() }
                 }
             }
         }
