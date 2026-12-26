@@ -9,7 +9,7 @@
       "picture": {
         "ink": "light",
         "text": "top",
-        "textEdge": 0.45,
+        "textEdge": 0.42,
         "focusX": 0.9
       }
     },
@@ -103,7 +103,7 @@
       "picture": {
         "ink": "light",
         "text": "top",
-        "textEdge": 0.43
+        "textEdge": 0.4
       }
     }
   ]
