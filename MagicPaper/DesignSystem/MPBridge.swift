@@ -99,6 +99,13 @@ enum MPAgeRange: String, CaseIterable, Identifiable {
         let authored = allCases.filter { bands.contains($0.band) }
         return authored.isEmpty ? allCases : authored
     }
+
+    /// Düzenlenen profilin bandı masalı yazılmamış olsa da listede kalır:
+    /// sunulmuyor diye sessizce değişmesin.
+    static func offered(_ bands: [AgeBand], keeping current: MPAgeRange) -> [MPAgeRange] {
+        let authored = authored(bands)
+        return allCases.filter { authored.contains($0) || $0 == current }
+    }
 }
 
 // MARK: - Türkçe metin yardımcıları

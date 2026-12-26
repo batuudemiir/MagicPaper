@@ -148,37 +148,133 @@ struct ChildHouse: View {
     }
 }
 
-/// Çocuk sayfasının ve "Ad, renk ve yaş"ın tepesi: tek ev, iki ağaç. Renk
-/// değişince ev boyanır ve bir kez zıplar.
+/// Çocuk sayfasının ve "Profili düzenle"nin tepesi: çocuğun evi, yanında adının
+/// tabelası. Renk değişince boya çatıdan aşağı akar, yaş büyüdükçe eve bir sıra
+/// pencere eklenir, ad tabelaya harf harf yazılır.
 struct ChildHouseScene: View {
+    static let height: CGFloat = 126
+
     let name: String
-    let wall: Color
+    /// `MP.C.avatarAccents` sırası.
+    let colorIndex: Int
+    let ageRange: MPAgeRange
     let avatarID: String?
     let stage: RoomStage
-    var trigger = 0
+    /// Artınca ev bir kez zıplar.
+    var cheers = 0
 
     @State private var tapped = 0
-    private static let trees: [(CGFloat, CGFloat)] = [(-104, 1), (-78, 0.65), (98, 0.9)]
+    @State private var paint = ProfileEditMotion.Change(from: 0, to: 0)
+    @State private var floors = ProfileEditMotion.Change(from: 0, to: 0)
+    @State private var ready = false
+
+    private static let trees: [(CGFloat, CGFloat)] = [(-118, 1), (-90, 0.65), (126, 0.7)]
+    private static let width: CGFloat = 100
+    private var story: Int { MPAgeRange.allCases.firstIndex(of: ageRange) ?? 0 }
 
     var body: some View {
-        let p = stage.spot(0)
+        let u = stage.unit
+        let foot = stage.spot(0)
         ZStack(alignment: .topLeading) {
             Canvas { context, _ in
                 for (i, spot) in Self.trees.enumerated() {
                     let q = stage.spot(spot.0)
-                    RoomArt.tree(context.placed(q.x, q.y + 2, scaleX: spot.1 * stage.unit),
+                    RoomArt.tree(context.placed(q.x, q.y + 2, turn: Double(spot.0) / 520, scaleX: spot.1 * u),
                                  leaf: MP.C.World.leaves[i], trunk: MP.C.World.trunk)
                 }
+                context.placed(foot.x, foot.y + 1, scaleX: u).oval(0, 1, 44, 4, MP.C.World.ground)
             }
-            ChildHouse(name: name, wall: wall, avatarID: avatarID, unit: stage.unit)
-                .mpPose(on: trigger + tapped, seconds: MP.M.HopBeat.total, anchor: .bottom, pose: MPMoment.hop(at:))
-                .position(x: p.x, y: p.y - (ChildHouse.height / 2 - 4) * stage.unit)
+            house
+                .frame(width: Self.width * u, height: Self.height * u)
+                .mpPose(on: cheers + tapped, seconds: MP.M.HopBeat.total, anchor: .bottom, pose: MPMoment.hop(at:))
+                .position(x: foot.x, y: foot.y - (Self.height / 2 - 3) * u)
                 .onTapGesture {
                     MPHaptics.selection()
                     tapped += 1
                 }
+            sign
         }
         .accessibilityHidden(true)
+        .onAppear {
+            guard !ready else { return }
+            ready = true
+            paint = .init(from: colorIndex, to: colorIndex)
+            floors = .init(from: story, to: story)
+        }
+        .onChange(of: colorIndex) { old, new in paint = paint.next(from: old, to: new) }
+        .onChange(of: story) { old, new in floors = floors.next(from: old, to: new) }
+    }
+
+    /// İlk karede `onAppear` henüz çalışmamış olabilir; o zaman doğrudan değerler.
+    private var house: some View {
+        let u = stage.unit
+        let paint = ready ? paint : .init(from: colorIndex, to: colorIndex)
+        let floors = ready ? floors : .init(from: story, to: story)
+        return MPClock(run: floors.run, seconds: MP.M.ProfileBeat.grow) { g in
+            let level = ProfileEditMotion.level(floors, at: g)
+            ZStack(alignment: .topLeading) {
+                MPClock(run: paint.run, seconds: MP.M.ProfileBeat.paint) { p in
+                    Canvas { context, _ in
+                        RoomArt.growingHouse(context.placed(Self.width / 2 * u, (Self.height - 3) * u, scaleX: u),
+                                             level: level, wall: Self.color(paint.to), under: Self.color(paint.from),
+                                             paint: ProfileEditMotion.paint(at: p))
+                    }
+                }
+                face
+                    .position(x: Self.width / 2 * u,
+                              y: (Self.height - 3 - RoomArt.houseWall(level) - 5) * u)
+            }
+        }
+    }
+
+    @ViewBuilder
+    private var face: some View {
+        if ProfileAvatar.named(avatarID) != nil {
+            ProfilePhoto(avatarID: avatarID, size: 32 * stage.unit)
+        } else {
+            Text(verbatim: String(name.trimmingCharacters(in: .whitespaces).prefix(1)).uppercased(with: Locale(identifier: "tr_TR")))
+                .mpText(.section)
+                .foregroundStyle(MP.C.Room.accent)
+                .dynamicTypeSize(.large)
+                .accessibilityIdentifier("roomScene.label")
+        }
+    }
+
+    /// Adın tabelası. Yazdıkça her harf yerine zıplar; uzun ad küçülür, taşmaz.
+    private var sign: some View {
+        let u = stage.unit
+        let foot = stage.spot(88)
+        let letters = Array(name.trimmingCharacters(in: .whitespaces))
+        return VStack(spacing: 0) {
+            HStack(spacing: 0) {
+                ForEach(Array(letters.enumerated()), id: \.offset) { _, letter in
+                    Text(verbatim: letter == " " ? "\u{00A0}" : String(letter))
+                        .transition(.scale(scale: 0.1, anchor: .bottom).combined(with: .opacity))
+                }
+            }
+            .animation(MP.M.gated(MP.M.Hill.jelly), value: letters.count)
+            .mpText(.cardTitle)
+            .foregroundStyle(MP.C.Room.ink)
+            .lineLimit(1)
+            .fixedSize()
+            .dynamicTypeSize(.large)
+            .accessibilityIdentifier("roomScene.label")
+            .padding(.horizontal, MPSpacing.sm)
+            .frame(minWidth: 40 * u, minHeight: 26 * u)
+            .mpKidSurface(MP.C.Room.light, edge: MP.C.Room.wood, radius: MPRadius.sm)
+            .scaleEffect(ProfileEditMotion.signScale(letters: letters.count), anchor: .bottom)
+            .padding(.bottom, MP.E.widthLG)
+            Rectangle().fill(MP.C.Room.wood).frame(width: 5 * u, height: 26 * u)
+        }
+        .fixedSize()
+        .rotationEffect(.radians(88 / 520), anchor: .bottom)
+        .frame(width: 0, height: 0, alignment: .bottom)
+        .position(x: foot.x, y: foot.y + 2 * u)
+    }
+
+    private static func color(_ index: Int) -> Color {
+        let palette = MP.C.avatarAccents
+        return palette[min(max(index, 0), palette.count - 1)]
     }
 }
 

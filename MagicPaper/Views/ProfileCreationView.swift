@@ -4,18 +4,14 @@ import SwiftUI
 /// Tasarımın yaş aralıkları (5-7, 8-10, 11-12) yerine motorun bantları
 /// (3-4 / 5-6 / 7-8 / 9-10); ilgi seçimi isteğe bağlı, en fazla üç (FAZ 12).
 /// MagicPaper çocuk fotoğrafı istemez ve saklamaz; kimlik bir harf madalyonudur.
-///
-/// `editing` verilirse aynı form mevcut profili düzenler (ebeveyn alanı, tek adım;
-/// ilgi alanlarının kendi sayfası var).
+/// Var olan profil `ProfileEditView`'da düzenlenir.
 struct ProfileCreationView: View {
     enum Mode { case first, addAnother }
 
     var mode: Mode = .first
     var onCreated: ((String) -> Void)? = nil
-    var editing: UserProfile? = nil
 
     @Environment(\.dismiss) private var dismiss
-    @Environment(\.dynamicTypeSize) private var typeSize
     @ObservedObject private var profileManager = ProfileManager.shared
 
     @State private var name = ""
@@ -35,44 +31,14 @@ struct ProfileCreationView: View {
     /// 07 → 08. "Neleri sever" yalnızca katalog yeterince ilgi sunuyorsa
     /// (FAZ 12 eşiği) ikinci adım olur; yoksa 07'den profil oluşur.
     @State private var step = 1
-    /// Sayfa yeniden göründüğünde kaydedilmemiş düzenleme sıfırlanmasın.
-    @State private var seeded = false
 
-    private var hasInterestStep: Bool { editing == nil && ChildInterests.isShown(interestChoices) }
+    private var hasInterestStep: Bool { ChildInterests.isShown(interestChoices) }
     private var stepCount: Int { hasInterestStep ? 2 : 1 }
     private var title: String { mode == .first ? "Çocuk profili" : "Yeni profil" }
 
     var body: some View {
-        Group {
-            if editing != nil { editPage } else { creation }
-        }
-        .onAppear {
-            interestChoices = StoryChoiceSources.current.interestChoices()
-            if let editing, !seeded {
-                seeded = true
-                name = editing.name
-                colorIndex = editing.mpColorIndex
-                ageRange = editing.mpAgeRange
-            }
-        }
-    }
-
-    /// Ebeveyn odasında düzenleme: çocuğun evi tepede, rengi seçilince boyanır.
-    private var editPage: some View {
-        ParentWorldPage(MPParentHeader(title: "Profili düzenle", onBack: { dismiss() }), sky: .lilac) { stage in
-            ChildHouseScene(name: trimmedName, wall: palette[colorIndex],
-                            avatarID: editing.flatMap { HeroLookStore().look(for: $0.id)?.avatar },
-                            stage: stage, trigger: colorIndex)
-        } content: {
-            profileStep
-        }
-        .safeAreaInset(edge: .bottom, spacing: 0) {
-            MPButton(title: "Kaydet", fullWidth: true, action: save)
-                .disabled(trimmedName.isEmpty)
-                .padding(.horizontal, MPSpacing.xxxl)
-                .padding(.vertical, MPSpacing.md)
-                .background(MP.C.Room.paper)
-        }
+        creation
+            .onAppear { interestChoices = StoryChoiceSources.current.interestChoices() }
     }
 
     private var creation: some View {
@@ -120,14 +86,12 @@ struct ProfileCreationView: View {
 
     private var profileStep: some View {
         VStack(alignment: .leading, spacing: MPSpacing.xxl) {
-            if editing == nil {
-                avatar
-                    .frame(maxWidth: .infinity)
-            }
+            avatar
+                .frame(maxWidth: .infinity)
 
             MPTextField(label: "Çocuğunun adı ne?", placeholder: "Örn. Elif",
                         text: $name,
-                        helper: editing == nil ? "Masallarda bu isim geçecek" : "Yeni masallarda bu isim geçecek")
+                        helper: "Masallarda bu isim geçecek")
                 .textInputAutocapitalization(.words)
                 .onChange(of: name) { _, value in
                     if value.count > 20 { name = String(value.prefix(20)) }
@@ -135,52 +99,6 @@ struct ProfileCreationView: View {
 
             colorPicker
             agePicker
-            if editing != nil {
-                characterGallery
-            }
-        }
-    }
-
-    private static let galleryCharacters = [
-        (id: "tarcin", name: "Tarçın", animal: "Tilki"),
-        (id: "kestane", name: "Kestane", animal: "Kirpi"),
-        (id: "yildiz", name: "Yıldız", animal: "Baykuş"),
-        (id: "simit", name: "Simit", animal: "Kedi"),
-        (id: "bogurtlen", name: "Böğürtlen", animal: "Ayı")
-    ]
-
-    private var characterGallery: some View {
-        let columns = Array(
-            repeating: GridItem(.flexible(), spacing: MPSpacing.sm, alignment: .top),
-            count: typeSize.isAccessibilitySize ? 1 : 2
-        )
-        return VStack(alignment: .leading, spacing: MPSpacing.md) {
-            Text("Masal karakterleri")
-                .mpText(.cardTitle)
-                .foregroundStyle(MPColor.textPrimary)
-                .accessibilityAddTraits(.isHeader)
-
-            LazyVGrid(columns: columns, spacing: MPSpacing.sm) {
-                ForEach(Self.galleryCharacters, id: \.id) { character in
-                    VStack(spacing: MPSpacing.xxs) {
-                        Image(decorative: "profile_character_\(character.id)")
-                            .resizable()
-                            .scaledToFit()
-                            .frame(maxWidth: .infinity, maxHeight: 120)
-                            .frame(height: 120)
-                        Text(character.name)
-                            .mpText(.cardTitle)
-                            .foregroundStyle(MPColor.textPrimary)
-                        Text(character.animal)
-                            .mpText(.footnote)
-                            .foregroundStyle(MPColor.textSecondary)
-                    }
-                    .multilineTextAlignment(.center)
-                    .padding(MPSpacing.sm)
-                    .background(MPColor.backgroundSurface, in: RoundedRectangle(cornerRadius: MPRadius.card))
-                    .accessibilityElement(children: .combine)
-                }
-            }
         }
     }
 
@@ -226,13 +144,8 @@ struct ProfileCreationView: View {
         }
     }
 
-    /// Masal yazılmış bantlar; liste katalogdan gelir, buradan değil. Düzenlenen
-    /// profilin bandı listede kalır: sunulmuyor diye sessizce değişmesin.
-    private var offeredRanges: [MPAgeRange] {
-        let authored = MPAgeRange.authored(StoryChoiceSources.current.authoredBands())
-        guard let current = editing?.mpAgeRange, !authored.contains(current) else { return authored }
-        return MPAgeRange.allCases.filter { authored.contains($0) || $0 == current }
-    }
+    /// Masal yazılmış bantlar; liste katalogdan gelir, buradan değil.
+    private var offeredRanges: [MPAgeRange] { MPAgeRange.authored(StoryChoiceSources.current.authoredBands()) }
 
     /// Henüz masalı yazılmamış bantlar varsa ebeveyne söylenir.
     ///
@@ -284,16 +197,6 @@ struct ProfileCreationView: View {
                        text: "\(trimmedName) neleri sever? En fazla \(ChildInterests.maxSelection) tane seç.")
             InterestChipGrid(choices: interestChoices, selection: $interests, lively: true)
         }
-    }
-
-    private func save() {
-        guard let editing else { return }
-        let finalName = trimmedName
-        // Renk önce: `updateProfile` yayınlayınca satırlar yeni rengi okusun.
-        UserProfile.storeColorIndex(colorIndex, for: editing.id)
-        profileManager.updateProfile(editing, name: finalName, age: editing.ageAfterEdit(to: ageRange))
-        onCreated?(finalName)
-        dismiss()
     }
 
     private func create() {

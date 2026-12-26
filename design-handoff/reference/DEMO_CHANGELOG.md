@@ -1,3 +1,10 @@
+### 2026-12-26 · claude/project-thread-lzfe1p · Profili düzenle tepe dünyasında
+
+- Çocuk: "Profilini düzenle" penceresi tam sayfa oldu (`ProfileAvatarPage`). Beş arkadaş ve dört resim tek ekranda, seçilen resim şövalede. Kaydedince resim Profil'deki karta uçar.
+- Ebeveyn: "Profili düzenle" kendi dosyasında (`ProfileEditView`). Tepedeki ev ada, renge ve yaşa göre değişir; aynı ev çocuğun sayfasında da durur. Dokununca bir şey yapmayan "Masal karakterleri" listesi kalktı, "Kaydet" yalnızca bir şey değişince açılır.
+- Değişmedi: kayıtlı resim, renk ve yaş kuralları, yeni profil oluşturma akışı.
+- Test: `ProfileEditMotionTests` yeni.
+
 ### 2026-12-26 · claude/project-thread-f5ykgp · Ana sayfa tepe dünyasında, altı üç sade bölüm
 
 - Başlık kodla çizilen Masal Çayırı: Buluşma Ağacı, ortada bu akşamın kitabı, solda Ragi, sağda günün konuğu. Sabah, gündüz, akşam ve gece aynı sahnenin dört ışığı.

@@ -46,9 +46,10 @@ struct ParentRouteView: View {
             PrivacyAndDataView(onBack: close)
         case .profileEdit(let id):
             if let profile = profile(id) {
-                ProfileCreationView(mode: .addAnother, onCreated: { _ in
+                ProfileEditView(profile: profile, onBack: close) {
                     app.showToast("Profil güncellendi", symbol: "checkmark")
-                }, editing: profile)
+                    close()
+                }
             }
         }
     }
