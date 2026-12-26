@@ -47,6 +47,12 @@ Zil ezgisi, Duvardaki gölge, Kâğıt sahne.
 | Önce ne oldu? | 4 yaş ve üstü, masalda en az üç ayrı sayfa resmi |
 | Heceden köprü | 5 yaş ve üstü, masalda 2-4 heceli tek sözcüklük bir yeni kelime |
 
+**İki oyunun yeri dar.** Bugün 70 masal ve 5 seri dosyasının hiçbirinde sayfa resmi ya da yeni
+kelime kaydı yok, Patikadaşlar kitaplarında da yeni kelime yok. Kural böyle bırakılırsa bu iki oyun
+neredeyse hiç çıkmazdı. Bu yüzden Önce ne oldu? Patikadaşlar'ın yeniden okunuşuna bağlandı.
+Heceden köprü için de Masallar'daki her masala, metninde geçen bir kelime ve kısa anlamı yazılır.
+Motorun yazdığı masallar kendi yeni kelimelerini kullanır.
+
 Yaş bilinmiyorsa yalnız ilk satır gelir. Yaşlar Claude'un tahminidir, telefonda bakılır.
 
 **Dönüşüm kuralı**
@@ -54,8 +60,9 @@ Yaş bilinmiyorsa yalnız ilk satır gelir. Yaşlar Claude'un tahminidir, telefo
 1. Havuzdan, koşulu tutan oyunlar arasında çocuğun en uzun süredir görmediği seçilir.
 2. Motor masalının oyunu o çocuğun son üç masalından birinde geldiyse yerine havuzdan seçilir.
    106 motor kaydının 38'i `charge`; kural olmazsa Damla çok sık gelirdi.
-3. Patikadaşlar kitabında kitabın kendi oyunu her zaman kalır, çünkü oyun o masalın işidir.
-4. Bir masala verilen oyun saklanır. Masal yeniden okununca aynı oyun gelir.
+3. Patikadaşlar kitabı ilk okunuşta kendi oyunuyla biter, çünkü oyun o masalın işidir. İkinci
+   okunuşta Önce ne oldu? gelir, sonra ikisi sırayla. Masalı bilen çocuk sıralamayı daha kolay yapar.
+4. Öbür masallarda verilen oyun saklanır, yeniden okununca aynı oyun gelir.
 5. Uykuda Yorganı ört ile Yıldızları uyut sırayla gelir. Yeniden okunan uyku masalında da sıra işler.
 
 Kayıt çocuk başına, yalnız cihazda durur: masal kimliği, oyun adı, sıra. Gönderilmez. Kayıt yoksa
@@ -84,8 +91,8 @@ ya da bozuksa liste boş sayılır; hiçbir masal oyunsuz kalmaz.
    Böğürtlen'dir, masalın arkadaşı sofradadır, Ragi yoktur.
 5. **Önce ne oldu? (olay sırası).** Okunan masalın baştan, ortadan ve sondan üç ayrı resmi karışık
    gelir, çocuk ipe asar. Üçü de asılınca sıraya bakılır; yerinde olmayanlar tepsiye iner.
-   Doğru sırada her resim öne çıkar ve o sayfanın ilk cümlesi okunur. Patikadaşlar'da kullanılmaz
-   (kendi oyunları var), ama 90 kitabın 89'unda üç ayrı resim bulundu; resmi yetmeyen masala gelmez.
+   Doğru sırada her resim öne çıkar ve o sayfanın ilk cümlesi okunur. Patikadaşlar'ın
+   90 kitabından 89'unda en az üç ayrı resim var. Resmi yetmeyen masala gelmez.
 6. **Heceden köprü (ilk okuma).** Masalın bir ya da iki yeni kelimesi hecelerine ayrılıp taş olur.
    Çocuk taşları sırayla suya koyar, arkadaş heceleri söyleyerek geçer. Kelimenin tamamı üstte
    yazılıdır; resmi yoksa sözlükteki anlamı yazar. Heceleme Türkçenin düzenli kuralıyla yapılır.
@@ -120,7 +127,8 @@ olur. Kelebekte ve zilin serbest bölümünde iş kendiliğinden olmaz, çünkü
 - `StoryGameHistory`: çocuk başına yerel kayıt.
 - Her oyun için bugünkü düzen: saf durum dosyası ve çizim dosyası (`SignGame`, `SignGameStage` gibi).
   Gece oyunu `NightGameLayer`'ın yanına ikinci bir katman olur.
-- `TurkishSyllables`: saf heceleme.
+- `TurkishSyllables`: saf heceleme. Masallar'ın kelimeleri ayrı bir içerik dosyasında durur; test her
+  kelimenin o masalın metninde geçtiğine bakar.
 - Çizimler paketteki dosyalardan. Kelebek, kâse, tabak, su ve yıldızlar kodda çizilir. Yeni resim
   istenmez.
 - Sözler `StoryGameCopy`'ye ve `docs/SESLENDIRME.md`'ye girer; kayıt gelene kadar cihazın sesi okur.
@@ -128,7 +136,8 @@ olur. Kelebekte ve zilin serbest bölümünde iş kendiliğinden olmaz, çünkü
 ## Sınama
 
 - Seçim: 90 kitap, bütün motor kayıtları, menşesiz masal, her yaş ve gece için yazılmış bir oyun
-  çıkar. Art arda yirmi menşesiz masalda aynı oyun üst üste gelmez. Yeniden okuma aynı oyunu verir.
+  çıkar. Art arda yirmi menşesiz masalda aynı oyun üst üste gelmez. Yeniden okuma aynı oyunu
+  verir, Patikadaşlar'da kendi oyunu ile Önce ne oldu? sırayla gelir.
 - Durum: her oyun dokunarak ve sürükleyerek biter; kelebek dışında hepsi hiç dokunmadan da ilerler.
 - Görüntü: küçük ve büyük telefon, yatay, en büyük yazı, Hareketi Azalt, VoiceOver.
 - Mac'te derlenir, simülatörde bakılır. GitHub derlemesi beklenmez.
@@ -138,7 +147,8 @@ olur. Kelebekte ve zilin serbest bölümünde iş kendiliğinden olmaz, çünkü
 1. **Birinci parça:** seçim ve geçmiş, Zil ezgisi, Duvardaki gölge, İki yandan bak, Adım adım,
    Geldiğin yol. Bitince kendi oyunu olan her masal gerçek oyununu alır.
 2. **İkinci parça:** Kelebeğin kanadı, Böğürtlen sofrası, Önce ne oldu?, Heceden köprü,
-   Yıldızları uyut. Bitince havuz ve uyku dönüşümü tamamlanır.
+   Yıldızları uyut. Bitince havuz ve uyku dönüşümü tamamlanır. Masallar'ın kelime listesi bu parçada
+   yazılır ve Batuhan'a gösterilir.
 
 Her parça tek başına yayınlanabilir; yazılmamış oyun hiçbir masala seçilmez. Mağaza sürümü önceki
 belgedeki avukat cevabını bekler.
