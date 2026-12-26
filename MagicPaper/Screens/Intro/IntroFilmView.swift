@@ -136,8 +136,9 @@ private struct IntroFilmLayer: UIViewRepresentable {
     }
 }
 
-/// Filmden karşılamaya geçiş: yeni ekran alttan tepe gibi yükselir.
-struct RisingHill: Shape {
+/// Filmden karşılamaya geçiş: altta bekleyen ekran tepe gibi yükselir. Biçim, filmin
+/// tepenin dışında kalan yeridir; çift-tek kuralıyla (`eoFill`) doldurulur.
+struct FilmAboveHill: Shape {
     var progress: CGFloat
 
     var animatableData: CGFloat {
@@ -146,12 +147,14 @@ struct RisingHill: Shape {
     }
 
     func path(in rect: CGRect) -> Path {
-        // Güvenli alanın dışı da açılsın diye çerçeveden büyük; 1'de her yeri örter.
+        // Güvenli alanın dışını da örtsün diye çerçeveden büyük; 1'de film hiç kalmaz.
         let area = rect.insetBy(dx: -rect.width * 0.2, dy: -rect.height * 0.2)
-        guard progress < 1 else { return Path(area) }
+        guard progress < 1 else { return Path() }
         let radius = area.height
         let start = area.maxY, end = area.minY - radius * 0.2
         let top = start + (end - start) * progress
-        return Path(ellipseIn: CGRect(x: area.midX - radius, y: top, width: radius * 2, height: radius * 2))
+        var film = Path(area)
+        film.addEllipse(in: CGRect(x: area.midX - radius, y: top, width: radius * 2, height: radius * 2))
+        return film
     }
 }

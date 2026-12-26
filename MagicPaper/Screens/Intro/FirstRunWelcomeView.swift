@@ -35,9 +35,12 @@ struct FirstRunWelcomeView: View {
 
 /// Önce film, sonra karşılama. Ayarlar'daki "Onboarding dene" de aynı sahneyi kullanır.
 ///
-/// Karşılama film oynarken görünmeden kurulur, sonda yalnızca yükselir: sonda
+/// Karşılama film oynarken filmin altında kurulur, sonda yalnızca açılır: sonda
 /// kurulduğunda ana iş parçacığı takılıyor, film donuyor ve geçiş çizilmiyordu.
-/// Beklerken durağandır (`introFilmPlaying`), selam yükselişle birlikte başlar.
+/// Beklerken durağandır ve düğmesizdir (`introFilmPlaying`), selam yükselişle başlar.
+///
+/// Tepe biçiminde kesilen filmdir, karşılama değil: karşılama kesilince başla düğmesi
+/// "Geç"ten sonra dokunulamaz görünüyordu (UI testi, 26 Aralık 2026).
 struct IntroFilmStage<Welcome: View>: View {
     /// Film ekranda; tepe tamamen yükselince kalkar ki altında boşluk görünmesin.
     @State private var filmUp: Bool
@@ -56,13 +59,16 @@ struct IntroFilmStage<Welcome: View>: View {
 
     var body: some View {
         ZStack {
-            if filmUp { IntroFilmView(onFinish: raiseWelcome) }
             if mounted {
                 welcome()
                     .environment(\.introFilmPlaying, !risen)
-                    .clipShape(RisingHill(progress: risen ? 1 : 0))
-                    .allowsHitTesting(risen)
                     .accessibilityHidden(!risen)
+            }
+            if filmUp {
+                IntroFilmView(onFinish: raiseWelcome)
+                    .clipShape(FilmAboveHill(progress: risen ? 1 : 0), style: FillStyle(eoFill: true))
+                    .allowsHitTesting(!risen)
+                    .accessibilityHidden(risen)
                     .zIndex(1)
             }
         }
@@ -96,7 +102,7 @@ private struct IntroFilmPlayingKey: EnvironmentKey {
 }
 
 extension EnvironmentValues {
-    /// İntro filmi üstte: karşılama kurulu ama başlamadı.
+    /// İntro filmi üstte: karşılama kurulu ama başlamadı, düğmeleri de yok.
     var introFilmPlaying: Bool {
         get { self[IntroFilmPlayingKey.self] }
         set { self[IntroFilmPlayingKey.self] = newValue }
