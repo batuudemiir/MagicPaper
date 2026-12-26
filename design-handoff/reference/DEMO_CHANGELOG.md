@@ -8,7 +8,7 @@
 - Değişmedi: kayıtlar, sayılar, rozet vitrini, arama, raflar, ebeveyn kapısının kuralları, masal motoru.
 - Silindi: `ReadingJourneyWidget`, `ParentDoorCard`, `RagiGreeting`, `GunlukHeader` ve Masallar'ın gece bölgesi parçaları.
 - Bakmak için (DEBUG): `-mpDemo YES -mpDemoWorld full|empty`, `-mpOpenKidPage stickers|newWords|storyMap|family`, `-mpOpenJourney YES`, `-mpStartTab gunluk|library|corner`, `-mpHomeScene gece`.
-- Test: `HillPagesTests` ve `HillPagesUITests` yeni; @@TEST@@
+- Test: `HillPagesTests` ve `HillPagesUITests` yeni; `ClassicsCatalogTests` güncellendi.
 - Dosyalar: `DesignSystem/World/HillPageParts.swift`, `HillPaperPage.swift`, sayfa başına bir `*Scene.swift`.
 
 ### 2026-12-26 · claude/project-thread-lzfe1p · Profili düzenle tepe dünyasında
