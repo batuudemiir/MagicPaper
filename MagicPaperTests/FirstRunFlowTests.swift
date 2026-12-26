@@ -52,14 +52,24 @@ final class FirstRunFlowTests: XCTestCase {
         XCTAssertEqual(IntroFilm.gravity(for: CGSize(width: 375, height: 667)), .resizeAspect)
     }
 
-    /// Geçişin sonunda karşılama kırpılmaz: köşeler ve güvenli alanın dışı da içeride.
-    func testRisingHillEndsCoveringTheScreen() {
+    /// Film başta güvenli alanın dışıyla birlikte her yeri örter, tepe alttan açar,
+    /// sonda filmden bir şey kalmaz.
+    func testFilmCoversTheScreenUntilTheHillRises() {
         let safe = CGRect(x: 0, y: 0, width: 393, height: 759)
-        let full = RisingHill(progress: 1).path(in: safe)
-        for corner in [CGPoint(x: 0, y: -59), CGPoint(x: 393, y: -59), CGPoint(x: 0, y: 793), CGPoint(x: 393, y: 793)] {
-            XCTAssertTrue(full.contains(corner), "\(corner)")
+        func covers(_ progress: CGFloat, _ x: CGFloat, _ y: CGFloat) -> Bool {
+            FilmAboveHill(progress: progress).path(in: safe).contains(CGPoint(x: x, y: y), eoFill: true)
         }
-        XCTAssertFalse(RisingHill(progress: 0).path(in: safe).contains(CGPoint(x: 196, y: 793)))
+        for x in [0, 196, 392] as [CGFloat] {
+            for y in [-59, 380, 792] as [CGFloat] {
+                XCTAssertTrue(covers(0, x, y), "başta \(x), \(y)")
+                XCTAssertFalse(covers(1, x, y), "sonda \(x), \(y)")
+            }
+        }
+        XCTAssertFalse(covers(0.5, 196, 792))
+        XCTAssertTrue(covers(0.5, 196, -59))
+        // Son kareye kadar köşelerde film atlaması olmaz.
+        XCTAssertFalse(covers(0.999, 0, -59))
+        XCTAssertFalse(covers(0.999, 392, -59))
     }
 
     func testFlagOffKeepsSignInBeforeTheChild() {
