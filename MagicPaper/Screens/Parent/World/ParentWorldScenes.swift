@@ -168,7 +168,8 @@ struct ChildHouseScene: View {
     @State private var floors = ProfileEditMotion.Change(from: 0, to: 0)
     @State private var ready = false
 
-    private static let trees: [(CGFloat, CGFloat)] = [(-118, 1), (-90, 0.65), (126, 0.7)]
+    /// Yalnız solda: sağ taraf ad tabelasının, uzun ad oraya kadar uzanır.
+    private static let trees: [(CGFloat, CGFloat)] = [(-118, 1), (-90, 0.65)]
     private static let width: CGFloat = 100
     private var story: Int { MPAgeRange.allCases.firstIndex(of: ageRange) ?? 0 }
 
