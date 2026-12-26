@@ -50,6 +50,7 @@ final class ReaderPathUITests: XCTestCase {
         shows(1, app)
         let start = app.coordinate(withNormalizedOffset: .zero)
         let frame = path(app).frame
+        XCTAssertGreaterThan(frame.minX, 40, "patikanın çerçevesi yalnız şeridi sarmalı")
         let y = frame.minY + 20
         let from = start.withOffset(CGVector(dx: frame.minX + 24, dy: y))
         from.press(forDuration: 0.05, thenDragTo: start.withOffset(CGVector(dx: frame.midX + 40, dy: y)),

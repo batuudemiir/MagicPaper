@@ -135,7 +135,6 @@ struct ReaderChrome: View {
             ReaderHill(theme: theme, path: path, safeArea: safeArea, page: page, night: night, companionID: companionID,
                        friendPages: friendPages, flagPage: flagPage, pageLabel: label, room: room ?? ownRoom, drag: $drag,
                        onSeek: onSeek, onTouch: onTouch, onDragging: onScrubbing)
-                .accessibilitySortPriority(-1)
 
             if canSpeak, showsSecondary || isSpeaking {
                 speechButton

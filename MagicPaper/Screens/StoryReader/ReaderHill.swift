@@ -68,6 +68,10 @@ struct ReaderHill: View {
         .frame(width: path.size.width, height: path.size.height, alignment: .topLeading)
         .coordinateSpace(.named(Self.space))
         .animation(MP.M.gated(MP.M.spring), value: flagPage)
+        // Kapsayıcı tek öğeye çökerse patikanın çerçevesi ağaçları da sarar ve
+        // VoiceOver dokunuşu tepenin üstüne, sayfaya düşer.
+        .accessibilityElement(children: .contain)
+        .accessibilitySortPriority(-1)
     }
 
     // MARK: - Dokunma
