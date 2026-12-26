@@ -226,6 +226,24 @@ struct EndingVolume: View {
     }
 }
 
+/// Çocuğun çektiği yorganın son hâli: gövdeyi örter, yüzü açık bırakır. `x` prototip
+/// biriminde ve ortadan; `y` uyuyanın boyuna oran, yattığı yerden yukarı.
+struct EndingTuck: Equatable {
+    /// Yorganın ucu, sonra üst kenarın iki tutamacı (uç yanı ve sırt yanı).
+    let tip, far, near: CGPoint
+
+    static func of(_ hero: EndingHero) -> EndingTuck {
+        switch hero {
+        case .friend(.tarcin): .init(tip: CGPoint(x: -84, y: 0.40), far: CGPoint(x: -66, y: 1.12), near: CGPoint(x: 20, y: 0.10))
+        case .friend(.yildiz): .init(tip: CGPoint(x: -78, y: 0.34), far: CGPoint(x: -40, y: 0.68), near: CGPoint(x: 44, y: 0.68))
+        case .friend(.bogurtlen): .init(tip: CGPoint(x: -14, y: 0.12), far: CGPoint(x: 6, y: 1.12), near: CGPoint(x: 84, y: 1.10))
+        case .friend(.kestane): .init(tip: CGPoint(x: -74, y: 0.36), far: CGPoint(x: -44, y: 0.92), near: CGPoint(x: 50, y: 0.92))
+        case .friend(.simit): .init(tip: CGPoint(x: -84, y: 0.38), far: CGPoint(x: -62, y: 1.02), near: CGPoint(x: 16, y: 0.12))
+        case .ragi: .init(tip: CGPoint(x: -84, y: 0.22), far: CGPoint(x: -40, y: 0.28), near: CGPoint(x: 44, y: 0.28))
+        }
+    }
+}
+
 /// Uyku öncesinde sağ sayfa kalkar, yorgan gibi kahramanın üstüne iner. Alt kenarın
 /// ortası kitabın sırtıdır; ölçü prototip birimi.
 struct EndingBlanket: View {
@@ -233,6 +251,8 @@ struct EndingBlanket: View {
     let covered: Double
     let heroHeight: Double
     let breath: Double
+    /// Yorganı çocuk çekiyorsa kahramana göre örtülür; `nil` ise bilinen kıvrım.
+    var tuck: EndingTuck?
 
     var body: some View {
         Canvas { context, size in
@@ -248,6 +268,12 @@ struct EndingBlanket: View {
             let tip = tipX, high = rise
             for i in 0..<3 {
                 let k = Double(i)
+                if let tuck {
+                    var line = Path()
+                    edge(tuck, shift: 14 + k * 11, in: &line)
+                    c.stroke(line, with: .color(MP.C.Creation.pageLine), style: StrokeStyle(lineWidth: 2.2, lineCap: .round))
+                    continue
+                }
                 var line = Path()
                 line.move(to: CGPoint(x: 92, y: -14 + k * 3))
                 line.addQuadCurve(to: CGPoint(x: tip + 8, y: mix(-14, high * 0.5 + 14 + k * 11)),
@@ -258,15 +284,32 @@ struct EndingBlanket: View {
         .accessibilityHidden(true)
     }
 
-    private var tipX: Double { mix(104, -74) }
+    private var tipX: Double { mix(104, tuck.map { Double($0.tip.x) } ?? -74) }
     private var rise: Double { -46 * EndingMotion.arc(covered) - mix(24, heroHeight * 0.36) * breath }
     private func mix(_ a: Double, _ b: Double) -> Double { EndingMotion.mix(a, b, covered) }
 
+    /// Üst kenar: yatan sayfadan kahramanın üstündeki yerine, yolda havalanarak.
+    private func edge(_ tuck: EndingTuck, shift: Double, in p: inout Path) {
+        let lift = 60 * EndingMotion.arc(covered)
+        func at(_ point: CGPoint, from x: Double, y: Double, lift: Double) -> CGPoint {
+            CGPoint(x: mix(x, Double(point.x)), y: mix(y, -10 - Double(point.y) * heroHeight * breath) - lift)
+        }
+        p.move(to: CGPoint(x: 98, y: -20 + shift / 4))
+        let near = at(tuck.near, from: 100, y: -35, lift: lift), far = at(tuck.far, from: 102, y: -35, lift: lift)
+        let tip = at(tuck.tip, from: 104, y: -20, lift: lift / 2)
+        p.addCurve(to: CGPoint(x: tip.x, y: tip.y + shift / 2), control1: CGPoint(x: near.x, y: near.y + shift),
+                   control2: CGPoint(x: far.x, y: far.y + shift))
+    }
+
     private func sheet(shift: Double) -> Path {
         var p = Path()
-        p.move(to: CGPoint(x: 98, y: -20 + shift / 4))
-        p.addQuadCurve(to: CGPoint(x: tipX, y: mix(-20, rise * 0.62 + 5) + shift / 2),
-                       control: CGPoint(x: mix(100, 34), y: rise * 1.45 + shift))
+        if let tuck {
+            edge(tuck, shift: shift, in: &p)
+        } else {
+            p.move(to: CGPoint(x: 98, y: -20 + shift / 4))
+            p.addQuadCurve(to: CGPoint(x: tipX, y: mix(-20, rise * 0.62 + 5) + shift / 2),
+                           control: CGPoint(x: mix(100, 34), y: rise * 1.45 + shift))
+        }
         p.addQuadCurve(to: CGPoint(x: tipX + 8, y: mix(-16, -3)), control: CGPoint(x: tipX - 8 * covered, y: -8))
         p.addQuadCurve(to: CGPoint(x: 98, y: -14), control: CGPoint(x: 20, y: 8))
         p.closeSubpath()

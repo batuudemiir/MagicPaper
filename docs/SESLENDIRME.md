@@ -61,3 +61,26 @@ Okul öncesi "önce arkadaş" akışında sesle okunan her cümle. Yeni akış t
 Kayıt durumu (27 Kasım 2026): Ragi'nin 24 satırı (1-7, 13, 14-29) ElevenLabs "Çağlayan" sesiyle tek kayıttan kesildi ve klasörde. Beş arkadaş tanıtımı (8-12) kayıt bekliyor; o satırlar şimdilik cihaz sesiyle okunur.
 
 Not: Bir arkadaş her modda yazamayabilir (o mod kartı ekranda çıkmaz); dosyanın fazla olması sorun değil.
+
+## Masal oyunları (masal sonundaki "Sıra sende")
+
+Kaydı olmayan satır cihazın sesiyle okunur. Uyku vaktinde ses yok. Kahraman masala göre değişir; bu yüzden satırları tek anlatıcı (Ragi'nin sesi) okur.
+
+| # | Dosya adı | Kim söyler | Cümle |
+|---|---|---|---|
+| 30 | `oyun_isaret_cizgili` | Ragi | Önce çizgili tahta. Soldaki yuvaya koy. |
+| 31 | `oyun_isaret_ok` | Ragi | Şimdi ok uçlu tahta. |
+| 32 | `oyun_isaret_cevir` | Ragi | Ok ters bakıyor. Dokun, çevir. |
+| 33 | `oyun_isaret_bitti` | Ragi | Ok bu yanı gösteriyor! |
+| 34 | `oyun_damla_basla` | Ragi | Parmağını taşın üstünde tut, damlayı bekleyelim. |
+| 35 | `oyun_damla_goruldu` | Ragi | Bak, uçta bir damla var. |
+| 36 | `oyun_damla_durdu` | Ragi | Damla bizi bekliyor. Taşa geri dönelim. |
+| 37 | `oyun_damla_pit_1` | Ragi | Pıt! |
+| 38 | `oyun_damla_pit_2` | Ragi | Pıt! Topraktan bir şey çıktı. |
+| 39 | `oyun_damla_pit_3` | Ragi | Pıt! Çiçek açtı. |
+| 40 | `oyun_sahne_nerede` | Ragi | Masal nerede geçsin? |
+| 41 | `oyun_sahne_kim` | Ragi | Masalda kim var? |
+| 42 | `oyun_sahne_once` | Ragi | Önce ne oldu? |
+| 43 | `oyun_sahne_sonra` | Ragi | Sonra ne yaptılar? |
+| 44 | `oyun_sahne_son` | Ragi | Masal nasıl bitti? |
+| 45 | `oyun_sahne_bitti` | Ragi | Bu masalı sen kurdun. |

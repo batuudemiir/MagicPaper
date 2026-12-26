@@ -44,6 +44,8 @@ struct ReaderChrome: View {
     var canGoNext: Bool = false
     /// Son masal sayfasında ileri düğmesi bayrağa döner: masal sonu.
     var isLastPage: Bool = false
+    /// Oyun sürerken aynı düğme oyunu kapatır; okunan adı da değişir.
+    var closeLabel = "Kapat"
     let onClose: () -> Void
     let onToggleFavorite: () -> Void
     let onToggleSpeech: () -> Void
@@ -70,7 +72,7 @@ struct ReaderChrome: View {
     var body: some View {
         VStack(spacing: 0) {
             HStack(spacing: MPSpacing.sm) {
-                glassCircle(symbol: "xmark", label: "Kapat", action: onClose)
+                glassCircle(symbol: "xmark", label: closeLabel, action: onClose)
                     // Sönükleştirilmez: `.opacity(0.45)` varken dokunuş düğmeye
                     // değil alttaki sayfaya gidiyor, sayfa geri çevriliyordu.
                 Spacer(minLength: MPSpacing.md)

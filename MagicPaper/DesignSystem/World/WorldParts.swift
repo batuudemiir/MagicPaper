@@ -51,8 +51,8 @@ struct JellyProgressBar: View {
 /// boyu yaylanır. Kuyruk sol altta, konuşana doğru.
 struct WorldBubble: View {
     let text: String
-    /// Kuyruğun balonun solundan uzaklığı.
-    var tail: CGFloat = 28
+    /// Kuyruğun balonun solundan uzaklığı; `nil` ise kuyruk yok.
+    var tail: CGFloat? = 28
     var animated = true
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -83,10 +83,11 @@ struct WorldBubble: View {
 
 private struct BubbleShape: Shape {
     static let tailHeight: CGFloat = 14
-    let tail: CGFloat
+    let tail: CGFloat?
 
     func path(in rect: CGRect) -> Path {
         var path = Path(roundedRect: rect, cornerRadius: MP.R.button, style: .continuous)
+        guard let tail else { return path }
         let x = min(rect.minX + tail, rect.maxX - MP.R.button)
         path.move(to: CGPoint(x: x - 11, y: rect.maxY - 3))
         path.addLine(to: CGPoint(x: x + 13, y: rect.maxY - 3))
