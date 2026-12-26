@@ -1,7 +1,9 @@
 name: iOS Build and Test
 
-# main'e her gönderimde ve main'e açılan her PR'da uygulamayı derler ve
-# testleri koşar (MagicPaperTests + StoryEngine paketinin testleri, TestPlan).
+# Uygulamayı derler ve testleri koşar (MagicPaperTests + StoryEngine paketinin
+# testleri, TestPlan). Yalnız elle başlatılır (26 Aralık 2026): özel depoda
+# macOS dakikası ücretsiz haktan düşer ve bir iki koşuda biter. Actions >
+# iOS Build and Test > Run workflow, dal seçilir.
 #
 # 25 Kasım 2026: upload/download-artifact@v3'ü GitHub otomatik reddediyordu;
 # iş 5 saniyede düşüyor, testler hiç koşmuyordu. İmzasız Release arşivi ve
@@ -9,10 +11,6 @@ name: iOS Build and Test
 # burada yalnızca macOS dakikası harcıyorlardı.
 
 on:
-  push:
-    branches: [ main ]
-  pull_request:
-    branches: [ main ]
   workflow_dispatch:
 
 # Aynı dalda yeni gönderim gelince eski koşu iptal edilir (macOS dakikası pahalı).

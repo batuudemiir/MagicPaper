@@ -1,8 +1,9 @@
 name: Motor testleri (Linux)
 
 # StoryEngine paketinin bütün testleri, Linux'ta (24 Aralık 2026). macOS
-# makinesi sırada beklettiği için PR'ın motor kontrolü burada; gece macOS turu
-# (`motor-denetimi.yml`) aynen sürer. Release derlemesi: testler iyileştirilmiş
+# makinesi sırada beklettiği için PR'ın motor kontrolü burada; gece turu da
+# 26 Aralık 2026'dan beri burada koşar (03:23 İstanbul, main; son 25 saatte commit
+# yoksa atlanır). Hata varsa iş kırmızı biter, GitHub e-postası gider. Release derlemesi: testler iyileştirilmiş
 # motorla birkaç kat hızlı koşuyor.
 
 on:
@@ -11,12 +12,32 @@ on:
     - 'StoryEngine/**'
     - '.github/workflows/motor-linux.yml'
 
+  schedule:
+  - cron: '23 0 * * *'
+  workflow_dispatch:
+
 concurrency:
   group: motor-linux-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
+  gece-kontrol:
+    runs-on: ubuntu-latest
+    if: github.event_name == 'schedule'
+    outputs:
+      kos: ${{ steps.k.outputs.kos }}
+    steps:
+    - uses: actions/checkout@v4
+      with:
+        fetch-depth: 50
+    - id: k
+      run: |
+        SON=$(git log -1 --since='25 hours ago' --format=%h)
+        if [ -n "$SON" ]; then echo "kos=evet" >> "$GITHUB_OUTPUT"; else echo "kos=hayir" >> "$GITHUB_OUTPUT"; fi
+
   test:
+    needs: gece-kontrol
+    if: ${{ !cancelled() && (github.event_name != 'schedule' || needs.gece-kontrol.outputs.kos == 'evet') }}
     runs-on: ubuntu-latest
     container: swift:6.1-noble
     timeout-minutes: 60
