@@ -1,3 +1,8 @@
+### 2026-12-29 · claude/project-thread-5nxail · TestFlight'ta bütün masallar açık
+
+- TestFlight kurulumunda Masallar'ın plan kilidi kalkar (Batuhan, 29 Aralık): o pakette satın alma çalışmıyor. App Store kurulumunda kilit aynı.
+- Kanal `StoryRuntimeFlags.currentChannel` ile çalışırken okunur. Apple'ın inceleme kurulumu da TestFlight gibi göründüğü için orada da masallar açık olur; App Store'a göndermeden önce bu yeniden konuşulmalı.
+
 ### 2026-12-29 · claude/project-thread-5nxail · 13-18. resimli masallar (deneme derlemesi)
 
 - Yeni Original'ler, tam sayfa resimli: Kestane'nin Sırtında Ne Var?, Kaç Ay Var? (8'er sayfa), Tarçın'ın Burnu Tıkalı, Simit'in Zili, Kapıyı Kim Çalıyor? (10'ar sayfa), Yanlış Adres (12 sayfa). Uygulamada on sekiz resimli masal oldu.
