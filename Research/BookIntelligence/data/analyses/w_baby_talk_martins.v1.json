@@ -1,0 +1,354 @@
+{
+  "work_id": "w_baby_talk_martins",
+  "analysis_version": "1",
+  "edition_id": "e_bookdash_baby_talk",
+  "status": "complete",
+  "analyst": "book-research",
+  "analyzed_at": "2026-12-01T19:01:12Z",
+  "completeness": "full",
+  "summary_paraphrase": "Tayo longs for his baby sister, but when Tinu arrives she looks strange, smells and above all cries. Mama tells him the crying is Tinu's way of saying something and asks what he thinks she wants. They work through hunger and a needed burp; a crowd of visitors also makes her howl. Over time Tayo learns her cries and they play with his toy plane, but one day she cries all day and night and nobody knows why, until Tayo looks into the cot and finds her first tooth.",
+  "beats": [
+    {
+      "beat": "DESIRE",
+      "start_page": 1,
+      "end_page": 1,
+      "intensity": 2,
+      "function": "Tayo can't wait for the baby"
+    },
+    {
+      "beat": "PROBLEM",
+      "start_page": 2,
+      "end_page": 3,
+      "intensity": 4,
+      "function": "the baby is disappointing and cries"
+    },
+    {
+      "beat": "TURN",
+      "start_page": 4,
+      "end_page": 4,
+      "intensity": 2,
+      "function": "Mama: crying is talking; what does she say?"
+    },
+    {
+      "beat": "FIRST_ATTEMPT",
+      "start_page": 5,
+      "end_page": 7,
+      "intensity": 3,
+      "function": "feeding, then the burp"
+    },
+    {
+      "beat": "COMPLICATION",
+      "start_page": 8,
+      "end_page": 8,
+      "intensity": 3,
+      "function": "too many visitors"
+    },
+    {
+      "beat": "EMOTIONAL_PAYOFF",
+      "start_page": 9,
+      "end_page": 10,
+      "intensity": 3,
+      "function": "Tayo learns her cries and they play"
+    },
+    {
+      "beat": "CLIMAX",
+      "start_page": 11,
+      "end_page": 11,
+      "intensity": 4,
+      "function": "crying day and night, cause unknown"
+    },
+    {
+      "beat": "ENDING",
+      "start_page": 12,
+      "end_page": 12,
+      "intensity": 4,
+      "function": "Tayo finds the first tooth"
+    }
+  ],
+  "beat_positions": {
+    "DESIRE": 0.0,
+    "PROBLEM": 0.091,
+    "TURN": 0.273,
+    "FIRST_ATTEMPT": 0.364,
+    "COMPLICATION": 0.636,
+    "EMOTIONAL_PAYOFF": 0.727,
+    "CLIMAX": 0.909,
+    "ENDING": 1.0
+  },
+  "characters": [
+    {
+      "id": "tayo",
+      "name": "Tayo",
+      "role": "protagonist",
+      "age": "about 4-5 (picture)",
+      "desire": "a sister he can enjoy",
+      "fear": null,
+      "goal": "understand why Tinu cries",
+      "problem": "the baby cries and he can't tell why",
+      "change": "from disappointed and annoyed to understanding and playing with her",
+      "relation_to_protagonist": "self",
+      "humor_source": "his disgust at the nappy",
+      "tension_source": "the endless crying"
+    },
+    {
+      "id": "tinu",
+      "name": "Tinu",
+      "role": "family_member",
+      "desire": "food, burping, quiet, relief from teething",
+      "change": "grows from newborn to teething baby",
+      "relation_to_protagonist": "baby sister",
+      "humor_source": "the burp; chewing the plane",
+      "tension_source": "her crying"
+    },
+    {
+      "id": "mama",
+      "name": "Mama",
+      "role": "mentor",
+      "desire": null,
+      "change": "none",
+      "relation_to_protagonist": "mother",
+      "humor_source": null,
+      "tension_source": null
+    },
+    {
+      "id": "visitors",
+      "name": "friends and family",
+      "role": "community",
+      "desire": "to meet the baby",
+      "change": "none",
+      "relation_to_protagonist": "relatives",
+      "humor_source": null,
+      "tension_source": "overwhelm the baby"
+    }
+  ],
+  "protagonist_agency": 3,
+  "emotional_curve": [
+    2,
+    3,
+    4,
+    2,
+    2,
+    3,
+    3,
+    3,
+    3,
+    3,
+    4,
+    4
+  ],
+  "humor_notes": "Bodily, gentle comedy: the stinking nappy, the giant burp, the baby chewing the plane. (OBSERVED)",
+  "repetition": [
+    {
+      "type": "structure",
+      "description": "crying, a question why, an answer: the cycle repeats with hunger, burp, crowds and finally the tooth",
+      "pages": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        11,
+        12
+      ],
+      "functions": [
+        "anticipation",
+        "participation"
+      ],
+      "effective": true,
+      "why": "each round invites the listener to guess the cause before the answer"
+    },
+    {
+      "type": "phrase",
+      "description": "loud cry sounds in big type recur",
+      "pages": [
+        3,
+        6,
+        8
+      ],
+      "functions": [
+        "humor",
+        "participation"
+      ],
+      "effective": true,
+      "why": "sounds a child can perform aloud"
+    },
+    {
+      "type": "callback",
+      "description": "Tayo's toy plane runs through the book, from the first table to the last cot",
+      "pages": [
+        1,
+        4,
+        5,
+        9,
+        10,
+        12
+      ],
+      "functions": [
+        "memory"
+      ],
+      "effective": true,
+      "why": "a quiet picture thread that becomes the shared toy (mostly picture-only)"
+    }
+  ],
+  "visual_storytelling": {
+    "available": true,
+    "notes": [
+      "The toy plane appears on 6 of 12 story pages, often hidden in the background, and is named in text only once. (OBSERVED)",
+      "Two page turns land on a broken-off sentence (pages 5-6 and 6-7): the next page completes it. (OBSERVED)",
+      "Page 11 uses comic panels shifting from day to night to show time passing. (OBSERVED)",
+      "The last spread's left half repeats the cover image; the closing vignette shows the family calm together. (OBSERVED)"
+    ]
+  },
+  "strengths": [
+    "a clear question (why is she crying?) asked and answered several times, then answered by the child",
+    "the older sibling's mixed feelings are allowed: disgust, annoyance, tears",
+    "Mama hands the puzzle to Tayo instead of solving it for him",
+    "page turns built on unfinished sentences"
+  ],
+  "weaknesses": [
+    "Mama solves the middle rounds; Tayo only finds the final cause",
+    "the final answer (a tooth) needs adult knowledge to connect to crying",
+    "the ending is a sudden discovery, with no calm-down page"
+  ],
+  "anti_patterns": [
+    {
+      "id": "adult_rescues_child",
+      "pages": [
+        5,
+        6,
+        8
+      ],
+      "note": "Mama diagnoses hunger, burp and overwhelm; Tayo watches"
+    }
+  ],
+  "child_appeal_heuristic": {
+    "label": "Research heuristic — not validated",
+    "scores": {
+      "curiosity": 4,
+      "humor": 4,
+      "participation": 4,
+      "emotional_identification": 5,
+      "surprise": 4,
+      "character_warmth": 4,
+      "agency": 3,
+      "visual_novelty": 4,
+      "predictability_balance": 4,
+      "resolution_satisfaction": 3
+    },
+    "rationale": "Scores are the analyst's reading of the pages, not observations of children."
+  },
+  "content_flags": [],
+  "age_suitability": {
+    "magicpaper": "suitable",
+    "notes": "A new-sibling story with mild frustration and tears; no peril. Shows breastfeeding plainly (natural, not a flag). Peak is research 4 of 5, about 2-3 on the engine's 0-3 scale. Not bedtime-framed: the night appears only as part of the crying, and the book ends on an exciting discovery (m004)."
+  },
+  "metrics": {
+    "computed_by": "cli",
+    "pages": 12,
+    "total_words": 181,
+    "words_per_page": {
+      "min": 1,
+      "median": 16.0,
+      "max": 27
+    },
+    "mean_sentence_words": 5.32,
+    "longest_sentence": 16,
+    "type_token_ratio": 0.635,
+    "dialogue_ratio": 0.0,
+    "questions": 4,
+    "questions_per_page": 0.33,
+    "direct_address": 3,
+    "sound_words": 0,
+    "lexicon_note": "direct_address and sound_words are lexicon counts: a floor, not a measure. direct_address counts second-person words anywhere, dialogue included — it is not narrator-to-reader address",
+    "repetition": {
+      "repeated_phrases": {},
+      "refrains": {},
+      "top_sentence_openers": {
+        "but": 3,
+        "tinu": 3,
+        "she": 2,
+        "and": 2,
+        "neh": 2
+      },
+      "end_rhyme_pairs": 0,
+      "end_rhyme_note": "heuristic: consecutive lines sharing a final two letters"
+    }
+  },
+  "_template_help": {
+    "beats": "[{beat, start_page, end_page, intensity 0-5, function}] — research beats from vocab",
+    "characters": "[{id, name, role, age, personality, desire, fear, goal, problem, strengths, weakness, change, relation_to_protagonist, humor_source, tension_source}]",
+    "repetition": "[{type, description, pages, functions[], effective: true|false|null, why}]",
+    "anti_patterns": "[{id, pages, note}]",
+    "child_appeal_heuristic": "scores 1-5 per appeal dimension; label is set by the CLI"
+  },
+  "craft": {
+    "causal_chain": [
+      {
+        "cause": "Tayo longs for his sister",
+        "effect": "she arrives but disappoints and cries",
+        "pages": [
+          1,
+          3
+        ],
+        "driver": "chance"
+      },
+      {
+        "cause": "Mama asks Tayo what the crying means",
+        "effect": "the family looks for causes",
+        "pages": [
+          4,
+          4
+        ],
+        "driver": "adult"
+      },
+      {
+        "cause": "Mama feeds and burps Tinu",
+        "effect": "the crying stops for a while",
+        "pages": [
+          5,
+          7
+        ],
+        "driver": "adult"
+      },
+      {
+        "cause": "too many visitors",
+        "effect": "Mama takes Tinu somewhere quiet",
+        "pages": [
+          8,
+          8
+        ],
+        "driver": "adult"
+      },
+      {
+        "cause": "time and attention",
+        "effect": "Tayo learns her cries and they play",
+        "pages": [
+          9,
+          10
+        ],
+        "driver": "protagonist"
+      },
+      {
+        "cause": "crying day and night with no known cause",
+        "effect": "Tayo looks closely and finds the first tooth",
+        "pages": [
+          11,
+          12
+        ],
+        "driver": "protagonist"
+      }
+    ],
+    "ending": {
+      "type": "problem_solved",
+      "answers": "what Tinu is trying to say when she cries (Mama's question on page 4), and whether Tayo can understand his sister",
+      "last_page_move": "Tayo spots the reason himself and calls Mama to look: the first tooth",
+      "returns_to_opening": true,
+      "return_marker": "picture_only",
+      "return_marker_note": "Page 1 names Tayo, his baby sister, Mama and Mama's tummy; the picture shows a toy plane on the table. Page 12's text names Mama (again as someone Tayo calls to), Tinu and her tooth: only the addressee and the call-to-Mama form recur, no place, object or reworded line. The return is in the picture: Tayo peeking over the cot repeats the cover image, and the toy plane from the first page sits in the cot corner.",
+      "bedtime_framed": "no",
+      "pages_after_resolution": 0
+    },
+    "writer_note": "Pose one question early through a helping adult (what is the little one trying to say?), answer it with the adult two or three times, then let the child answer the last and hardest round himself. In MagicPaper, keep this discovery shape for learning mode; in bedtime, add a short calm page after the discovery (m004), and name any carried object in the text (m005)."
+  }
+}

@@ -1,0 +1,604 @@
+{
+  "work_id": "w_oyisa_and_the_giant_tree_madanda",
+  "analysis_version": "1",
+  "edition_id": "e_bookdash_oyisa_and_the_giant_tree",
+  "page_boundary_source": "publisher_layout",
+  "text_stored": true,
+  "pages": [
+    {
+      "page": 1,
+      "spread": false,
+      "text": "Oyisa loves to eat all kinds\nof fruit. She eats pears, grapes,\noranges, and watermelon.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 15,
+        "sentences": 2,
+        "mean_sentence_words": 7.5,
+        "longest_sentence": 8,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "SETUP",
+      "emotion": "joy",
+      "emotion_intensity": 2,
+      "characters": [
+        "Oyisa"
+      ],
+      "location": "plain page, Oyisa with an armful of fruit",
+      "action": "Oyisa holds many fruits",
+      "change": "We meet Oyisa and her love of every kind of fruit",
+      "question_created": "What will happen with all this fruit?",
+      "page_turn_mechanism": [
+        "pattern_continuation"
+      ],
+      "page_turn_strength": 2,
+      "page_turn_note": "Gentle opening. Real publisher layout.",
+      "illustration": {
+        "available": true,
+        "notes": [
+          "A little green worm sits on her hair; it follows her on most pages without being named."
+        ],
+        "only_in_image": "A little green worm sits on her hair; it follows her on most pages without being named.",
+        "functions": [
+          "extends_text",
+          "motif"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 2,
+      "spread": false,
+      "text": "She can eat a whole\nlot of fruit in no time at all.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 13,
+        "sentences": 1,
+        "mean_sentence_words": 13,
+        "longest_sentence": 13,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "SETUP",
+      "emotion": "joy",
+      "emotion_intensity": 2,
+      "characters": [
+        "Oyisa",
+        "the worm (picture only)"
+      ],
+      "location": "sitting on a giant watermelon among leaves",
+      "action": "Oyisa eats watermelon fast",
+      "change": "She eats huge amounts of fruit quickly",
+      "question_created": null,
+      "page_turn_mechanism": [
+        "pattern_continuation"
+      ],
+      "page_turn_strength": 2,
+      "page_turn_note": "Builds the trait. Real publisher layout.",
+      "illustration": {
+        "available": true,
+        "notes": [
+          "She sits on top of a watermelon as big as a hill, gap-toothed and happy."
+        ],
+        "only_in_image": "She sits on top of a watermelon as big as a hill, gap-toothed and happy.",
+        "functions": [
+          "scale",
+          "joke"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [
+        "exaggeration"
+      ],
+      "repetition": [],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 3,
+      "spread": false,
+      "text": "But she doesn’t like the seeds.\nThey get stuck in her teeth\nand taste bitter. Yuck!",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 16,
+        "sentences": 3,
+        "mean_sentence_words": 5.33,
+        "longest_sentence": 9,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 1,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "PROBLEM",
+      "emotion": "frustration",
+      "emotion_intensity": 2,
+      "characters": [
+        "Oyisa",
+        "the worm (picture only)"
+      ],
+      "location": "white page with falling seeds",
+      "action": "Oyisa grimaces at seeds",
+      "change": "The one thing she dislikes is introduced: seeds",
+      "question_created": "What will she do with the seeds?",
+      "page_turn_mechanism": [
+        "question"
+      ],
+      "page_turn_strength": 3,
+      "page_turn_note": "Sets up the seeds as the trigger. Real publisher layout.",
+      "illustration": {
+        "available": true,
+        "notes": [
+          "A storm of seeds around her screwed-up face."
+        ],
+        "only_in_image": "A storm of seeds around her screwed-up face.",
+        "functions": [
+          "expression",
+          "joke"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [
+        "exaggeration"
+      ],
+      "repetition": [],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 4,
+      "spread": false,
+      "text": "Today, she’s eating a delicious,\njuicy pear. She spits the seeds\nout on the ground.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 15,
+        "sentences": 2,
+        "mean_sentence_words": 7.5,
+        "longest_sentence": 8,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "TURN",
+      "emotion": "calm",
+      "emotion_intensity": 2,
+      "characters": [
+        "Oyisa"
+      ],
+      "location": "plain page, a pear in two hands",
+      "action": "Oyisa eats a pear and spits the seeds out",
+      "change": "Today she spits pear seeds onto the ground, the act that starts everything",
+      "question_created": "What happens to the seeds?",
+      "page_turn_mechanism": [
+        "anticipation"
+      ],
+      "page_turn_strength": 3,
+      "page_turn_note": "The seeds lie at the right edge; the turn shows what they do. Real publisher layout.",
+      "illustration": {
+        "available": true,
+        "notes": [
+          "Seeds drawn at the right-hand edge, leading the eye to the turn."
+        ],
+        "only_in_image": "Seeds drawn at the right-hand edge, leading the eye to the turn.",
+        "functions": [
+          "motif"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 5,
+      "spread": false,
+      "text": "A plant begins to grow\nbetween her feet.\nThat’s strange, thinks Oyisa.\nWhat’s going on here?",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 16,
+        "sentences": 3,
+        "mean_sentence_words": 5.33,
+        "longest_sentence": 8,
+        "dialogue_ratio": 0.0,
+        "questions": 1,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "DISCOVERY",
+      "emotion": "curiosity",
+      "emotion_intensity": 3,
+      "characters": [
+        "Oyisa",
+        "the worm (picture only)"
+      ],
+      "location": "the ground between her feet",
+      "action": "a seedling sprouts",
+      "change": "A plant sprouts at once between her feet",
+      "question_created": "What is going on?",
+      "page_turn_mechanism": [
+        "question",
+        "anticipation"
+      ],
+      "page_turn_strength": 4,
+      "page_turn_note": "Her own question closes the spread. Real publisher layout.",
+      "illustration": {
+        "available": true,
+        "notes": [
+          "A seedling and the worm between her sneakers among daisies."
+        ],
+        "only_in_image": "A seedling and the worm between her sneakers among daisies.",
+        "functions": [
+          "scale",
+          "extends_text"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 6,
+      "spread": false,
+      "text": "Suddenly, a tree shoots up high –\nwith Oyisa perched on top!\nOyisa needs to\nfind a way\ndown.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 18,
+        "sentences": 2,
+        "mean_sentence_words": 9,
+        "longest_sentence": 11,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 1,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "PROBLEM",
+      "emotion": "excitement",
+      "emotion_intensity": 4,
+      "characters": [
+        "Oyisa",
+        "the worm (picture only)"
+      ],
+      "location": "top of a giant tree",
+      "action": "a tree shoots up and lifts her high",
+      "change": "A tree shoots up with her on top; she must find a way down",
+      "question_created": "How will she get down?",
+      "page_turn_mechanism": [
+        "question"
+      ],
+      "page_turn_strength": 4,
+      "page_turn_note": "The goal is stated at the end of the spread. Real publisher layout.",
+      "illustration": {
+        "available": true,
+        "notes": [
+          "She looks calm and smiling, not scared, sitting on a high branch."
+        ],
+        "only_in_image": "She looks calm and smiling, not scared, sitting on a high branch.",
+        "functions": [
+          "scale",
+          "reveal",
+          "contradicts_text"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [
+        "unexpected_transformation"
+      ],
+      "repetition": [],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 7,
+      "spread": false,
+      "text": "The branches\nlook like a\nswing.\n“Jingi jingi umnand’ujingi wam!”\nshe sings.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 12,
+        "sentences": 2,
+        "mean_sentence_words": 6,
+        "longest_sentence": 6,
+        "dialogue_ratio": 0.333,
+        "questions": 0,
+        "exclamations": 1,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "FIRST_ATTEMPT",
+      "emotion": "joy",
+      "emotion_intensity": 3,
+      "characters": [
+        "Oyisa",
+        "the worm (picture only)"
+      ],
+      "location": "swinging branches",
+      "action": "she swings and sings",
+      "change": "She treats the branches as a swing and sings, turning the problem into play",
+      "question_created": "Where will the swing take her?",
+      "page_turn_mechanism": [
+        "anticipation"
+      ],
+      "page_turn_strength": 3,
+      "page_turn_note": "Motion lines lead to the next page. Real publisher layout.",
+      "illustration": {
+        "available": true,
+        "notes": [
+          "Motion lines; the song words curve like the swing."
+        ],
+        "only_in_image": "Motion lines; the song words curve like the swing.",
+        "functions": [
+          "energetic_page",
+          "extends_text"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [
+        "action"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 8,
+      "spread": false,
+      "text": "She swiiiinggs to the next branch\nand meets a bird.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 10,
+        "sentences": 1,
+        "mean_sentence_words": 10,
+        "longest_sentence": 10,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "ESCALATION",
+      "emotion": "curiosity",
+      "emotion_intensity": 3,
+      "characters": [
+        "Oyisa",
+        "Mr Bird",
+        "the worm (picture only)"
+      ],
+      "location": "a lower branch",
+      "action": "she swings across and meets a bird",
+      "change": "She moves one branch further down and meets a bird",
+      "question_created": "What does the bird want?",
+      "page_turn_mechanism": [
+        "new_information"
+      ],
+      "page_turn_strength": 3,
+      "page_turn_note": "The new character waits for the turn. Real publisher layout.",
+      "illustration": {
+        "available": true,
+        "notes": [
+          "A small pink-and-yellow bird beside her."
+        ],
+        "only_in_image": "A small pink-and-yellow bird beside her.",
+        "functions": [
+          "extends_text"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [
+        "action"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 9,
+      "spread": false,
+      "text": "The bird wants to build\na cosy nest in her hair.\n“No way, Mr Bird!”",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 15,
+        "sentences": 2,
+        "mean_sentence_words": 7.5,
+        "longest_sentence": 11,
+        "dialogue_ratio": 0.267,
+        "questions": 0,
+        "exclamations": 1,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "COMPLICATION",
+      "emotion": "humor",
+      "emotion_intensity": 3,
+      "characters": [
+        "Oyisa",
+        "Mr Bird",
+        "the worm (picture only)"
+      ],
+      "location": "among branches",
+      "action": "the bird starts a nest in her hair; she refuses",
+      "change": "The bird tries to nest in her hair and she firmly says no",
+      "question_created": null,
+      "page_turn_mechanism": [
+        "humor"
+      ],
+      "page_turn_strength": 3,
+      "page_turn_note": "A joke beat before the climax. Real publisher layout.",
+      "illustration": {
+        "available": true,
+        "notes": [
+          "The nest already sits on her curls while she scrunches her face."
+        ],
+        "only_in_image": "The nest already sits on her curls while she scrunches her face.",
+        "functions": [
+          "joke",
+          "expression"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [
+        "absurdity",
+        "animal_behavior"
+      ],
+      "repetition": [],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 10,
+      "spread": false,
+      "text": "On her way down,\nshe spies a giant pear\nand climbs onto it.\nIt sways in different\ndirections, and this is the\nbest feeling in the world!",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 27,
+        "sentences": 2,
+        "mean_sentence_words": 13.5,
+        "longest_sentence": 14,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 1,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "CLIMAX",
+      "emotion": "excitement",
+      "emotion_intensity": 4,
+      "characters": [
+        "Oyisa",
+        "the worm (picture only)"
+      ],
+      "location": "a giant pear hanging from a branch",
+      "action": "she rides a swaying giant pear",
+      "change": "On her way down she rides a giant pear, the best feeling of all",
+      "question_created": "Will she ever get down?",
+      "page_turn_mechanism": [
+        "anticipation"
+      ],
+      "page_turn_strength": 3,
+      "page_turn_note": "Peak of the ride. Real publisher layout.",
+      "illustration": {
+        "available": true,
+        "notes": [
+          "She sits astride a huge yellow pear with motion lines, legs out."
+        ],
+        "only_in_image": "She sits astride a huge yellow pear with motion lines, legs out.",
+        "functions": [
+          "energetic_page",
+          "scale"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [
+        "exaggeration"
+      ],
+      "repetition": [
+        "callback"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 11,
+      "spread": false,
+      "text": "“Oyisaaa! It’s time for\nyour bath,” Mama calls.\n“I’m coming!”\nshouts Oyisa\nfrom the tree.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 15,
+        "sentences": 3,
+        "mean_sentence_words": 5,
+        "longest_sentence": 7,
+        "dialogue_ratio": 0.533,
+        "questions": 0,
+        "exclamations": 2,
+        "direct_address": 1,
+        "sound_words": 0
+      },
+      "beat": "SOLUTION",
+      "emotion": "joy",
+      "emotion_intensity": 3,
+      "characters": [
+        "Oyisa",
+        "Mama (voice only)",
+        "the worm (picture only)"
+      ],
+      "location": "the tree, Mama calling from off-page",
+      "action": "Mama calls her for her bath; Oyisa answers",
+      "change": "An everyday call ends the adventure; she answers cheerfully from the tree",
+      "question_created": null,
+      "page_turn_mechanism": [
+        "new_information"
+      ],
+      "page_turn_strength": 2,
+      "page_turn_note": "Real-world call pulls the story toward closure. Real publisher layout.",
+      "illustration": {
+        "available": true,
+        "notes": [
+          "Mama is not shown; Oyisa stands on a branch, arms out, happy."
+        ],
+        "only_in_image": "Mama is not shown; Oyisa stands on a branch, arms out, happy.",
+        "functions": [
+          "extends_text"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 12,
+      "spread": false,
+      "text": "What an adventure!\nOyisa decides to start\ncollecting seeds. Who knows\nwhat magic lies inside them?",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 16,
+        "sentences": 3,
+        "mean_sentence_words": 5.33,
+        "longest_sentence": 7,
+        "dialogue_ratio": 0.0,
+        "questions": 1,
+        "exclamations": 1,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "ENDING",
+      "emotion": "wonder",
+      "emotion_intensity": 2,
+      "characters": [
+        "Oyisa",
+        "the worm (picture only)"
+      ],
+      "location": "among leaves with her armful of fruit",
+      "action": "Oyisa decides to collect seeds",
+      "change": "Her dislike of seeds becomes curiosity: she will collect them",
+      "question_created": "What magic is inside seeds?",
+      "page_turn_mechanism": [
+        "question"
+      ],
+      "page_turn_strength": 1,
+      "page_turn_note": "Last story page, ends on an open question. Real publisher layout.",
+      "illustration": {
+        "available": true,
+        "notes": [
+          "The opening picture of her holding all the fruit returns, now against green leaves."
+        ],
+        "only_in_image": "The opening picture of her holding all the fruit returns, now against green leaves.",
+        "functions": [
+          "motif",
+          "repeats_text"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [
+        "callback"
+      ],
+      "label": "OBSERVED"
+    }
+  ]
+}

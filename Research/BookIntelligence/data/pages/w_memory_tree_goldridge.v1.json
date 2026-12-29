@@ -1,0 +1,613 @@
+{
+  "work_id": "w_memory_tree_goldridge",
+  "analysis_version": "1",
+  "edition_id": "e_bookdash_the_memory_tree",
+  "page_boundary_source": "publisher_layout",
+  "text_stored": true,
+  "pages": [
+    {
+      "page": 1,
+      "spread": false,
+      "text": "Thembi and Thulani like to visit the park with Grandpa Nathi.\nThey love their Grandpa Nathi.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 16,
+        "sentences": 2,
+        "mean_sentence_words": 8,
+        "longest_sentence": 11,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "SETUP",
+      "emotion": "love",
+      "emotion_intensity": 2,
+      "characters": [
+        "Thembi",
+        "Thulani",
+        "Grandpa Nathi"
+      ],
+      "location": "a park with trees",
+      "action": "the children walk hand in hand with their grandfather",
+      "change": "Opens on the ordinary: two children and the grandfather they love on a park walk",
+      "question_created": "Why are we meeting Grandpa Nathi like this?",
+      "page_turn_mechanism": [
+        "anticipation"
+      ],
+      "page_turn_strength": 2,
+      "page_turn_note": "Warm ordinary page; the next page's opening word 'But' is the turn the reader cannot see yet. Real publisher layout.",
+      "illustration": {
+        "available": true,
+        "notes": [
+          "Autumn leaves blow across the text page; Grandpa wears glasses and a striped cardigan the later pictures repeat."
+        ],
+        "only_in_image": "Autumn leaves blow across the text page; Grandpa wears glasses and a striped cardigan the later pictures repeat.",
+        "functions": [
+          "environment",
+          "motif"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 2,
+      "spread": false,
+      "text": "But Grandpa Nathi is very sick in the hospital. His eyes are closed.\nThe machine next to Grandpa Nathi goes beep, beep, beep.\n“Mommy, why won’t Grandpa Nathi sing with me?” asks Thembi.\nMommy says, “Grandpa Nathi can still hear you. His heart is singing with you.”",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 47,
+        "sentences": 6,
+        "mean_sentence_words": 7.83,
+        "longest_sentence": 10,
+        "dialogue_ratio": 0.426,
+        "questions": 1,
+        "exclamations": 0,
+        "direct_address": 2,
+        "sound_words": 3
+      },
+      "beat": "PROBLEM",
+      "emotion": "sadness",
+      "emotion_intensity": 3,
+      "characters": [
+        "Thembi",
+        "Thulani",
+        "Grandpa Nathi",
+        "Mommy",
+        "Daddy"
+      ],
+      "location": "a hospital room on a rainy day",
+      "action": "the family stands at the sick grandfather's bed; Thembi asks why he won't sing with her",
+      "change": "The grandfather is very ill in hospital and cannot respond; Mommy says his heart still sings with them",
+      "question_created": "Will Grandpa Nathi get better?",
+      "page_turn_mechanism": [
+        "emotional_curiosity",
+        "question"
+      ],
+      "page_turn_strength": 3,
+      "page_turn_note": "The page leaves the child's question only half answered. Real publisher layout.",
+      "illustration": {
+        "available": true,
+        "notes": [
+          "Rain at the window, a monitor drawn with the beeping sound word, Thembi holding Grandpa's hand, Thulani hunched on a chair with a card, Daddy with his back turned at the window."
+        ],
+        "only_in_image": "Rain at the window, a monitor drawn with the beeping sound word, Thembi holding Grandpa's hand, Thulani hunched on a chair with a card, Daddy with his back turned at the window.",
+        "functions": [
+          "mood",
+          "extends_text"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 3,
+      "spread": false,
+      "text": "At home, Thembi and Thulani are waiting at the window.\nMommy and Daddy are taking so long at the hospital.\nThen Thembi sees Mommy and Daddy walk up the driveway.\n“They are back!”",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 33,
+        "sentences": 4,
+        "mean_sentence_words": 8.25,
+        "longest_sentence": 10,
+        "dialogue_ratio": 0.091,
+        "questions": 0,
+        "exclamations": 1,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "ESCALATION",
+      "emotion": "anticipation",
+      "emotion_intensity": 3,
+      "characters": [
+        "Thembi",
+        "Thulani"
+      ],
+      "location": "the living room window at home",
+      "action": "the children wait at the window until their parents come up the driveway",
+      "change": "The children wait alone at home; the parents return",
+      "question_created": "What news are Mommy and Daddy bringing?",
+      "page_turn_mechanism": [
+        "anticipation",
+        "question"
+      ],
+      "page_turn_strength": 4,
+      "page_turn_note": "The page ends on the exclamation that the parents are back; the news is behind the turn. Real publisher layout.",
+      "illustration": {
+        "available": true,
+        "notes": [
+          "Through the rain, the parents are small dark figures under one umbrella; Thulani already looks worried while Thembi kneels on the couch facing away."
+        ],
+        "only_in_image": "Through the rain, the parents are small dark figures under one umbrella; Thulani already looks worried while Thembi kneels on the couch facing away.",
+        "functions": [
+          "mood",
+          "extends_text"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 4,
+      "spread": false,
+      "text": "Mommy and Daddy are very sad.\n“What’s wrong?” asks Thembi.\nHer tummy feels sore.\nMommy’s voice is very quiet. “Grandpa Nathi was old and sick. The doctors couldn’t make him better.”\nHer eyes fill with tears, “we won’t be seeing Grandpa Nathi again.”",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 43,
+        "sentences": 7,
+        "mean_sentence_words": 6.14,
+        "longest_sentence": 12,
+        "dialogue_ratio": 0.488,
+        "questions": 1,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "COMPLICATION",
+      "emotion": "sadness",
+      "emotion_intensity": 5,
+      "characters": [
+        "Thembi",
+        "Thulani",
+        "Mommy",
+        "Daddy"
+      ],
+      "location": "the living room",
+      "action": "Mommy tells the children quietly that Grandpa has died",
+      "change": "The news: the grandfather was old and sick, the doctors could not help, and they will not see him again; Thembi's tummy hurts",
+      "question_created": "How will they live with this?",
+      "page_turn_mechanism": [
+        "emotional_curiosity"
+      ],
+      "page_turn_strength": 3,
+      "page_turn_note": "No hook; the turn moves into the aftermath. Real publisher layout.",
+      "illustration": {
+        "available": true,
+        "notes": [
+          "Mommy holds Thembi's hand; Thulani stands apart in a dark doorway. The word 'die' is not used here; the picture's distance between the siblings carries the shock."
+        ],
+        "only_in_image": "Mommy holds Thembi's hand; Thulani stands apart in a dark doorway. The word 'die' is not used here; the picture's distance between the siblings carries the shock.",
+        "functions": [
+          "mood",
+          "expression"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 5,
+      "spread": false,
+      "text": "Thulani is sitting outside under Grandpa Nathi’s favourite tree.\nHe doesn’t feel like playing with Thembi. He wishes Grandpa Nathi could read him a story.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 25,
+        "sentences": 3,
+        "mean_sentence_words": 8.33,
+        "longest_sentence": 9,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "ESCALATION",
+      "emotion": "loneliness",
+      "emotion_intensity": 4,
+      "characters": [
+        "Thulani"
+      ],
+      "location": "outside under Grandpa Nathi's favourite tree",
+      "action": "Thulani sits alone under the tree and does not want to play",
+      "change": "The brother withdraws; he wishes his grandfather could read to him",
+      "question_created": null,
+      "page_turn_mechanism": [
+        "none"
+      ],
+      "page_turn_strength": 1,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "Thulani hugs his knees at the foot of a large tree with falling leaves; the same leaf border as the opening park page."
+        ],
+        "only_in_image": "Thulani hugs his knees at the foot of a large tree with falling leaves; the same leaf border as the opening park page.",
+        "functions": [
+          "mood",
+          "motif",
+          "quiet_page"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [
+        "callback"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 6,
+      "spread": false,
+      "text": "Thembi is angry and throws her doll. “Why did Grandpa Nathi have to die!”\nMommy pulls Thembi close on her lap.\n“It’s okay to be angry,” says Mommy. “I miss Grandpa Nathi, too.”",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 33,
+        "sentences": 5,
+        "mean_sentence_words": 6.6,
+        "longest_sentence": 7,
+        "dialogue_ratio": 0.515,
+        "questions": 0,
+        "exclamations": 1,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "ESCALATION",
+      "emotion": "frustration",
+      "emotion_intensity": 4,
+      "characters": [
+        "Thembi",
+        "Mommy"
+      ],
+      "location": "the living room sofa",
+      "action": "Thembi throws her doll and shouts why Grandpa had to die; Mommy holds her and says anger is all right",
+      "change": "The sister's grief comes out as anger; the mother names it as okay and says she misses him too",
+      "question_created": null,
+      "page_turn_mechanism": [
+        "none"
+      ],
+      "page_turn_strength": 1,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "The thrown doll lies on the floor, dressed and haired like Thembi herself."
+        ],
+        "only_in_image": "The thrown doll lies on the floor, dressed and haired like Thembi herself.",
+        "functions": [
+          "expression",
+          "extends_text"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 7,
+      "spread": false,
+      "text": "Today Mommy, Daddy, Thulani and Thembi are wearing their best clothes to go to church for Grandpa Nathi’s funeral.\nEveryone is coming to remember Grandpa.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 25,
+        "sentences": 2,
+        "mean_sentence_words": 12.5,
+        "longest_sentence": 19,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "TURN",
+      "emotion": "sadness",
+      "emotion_intensity": 3,
+      "characters": [
+        "Thembi",
+        "Thulani",
+        "Mommy",
+        "Daddy"
+      ],
+      "location": "outside a church with a red door",
+      "action": "the family arrives in their best clothes for the funeral",
+      "change": "The family goes together to the funeral; everyone comes to remember the grandfather",
+      "question_created": "What happens at a funeral?",
+      "page_turn_mechanism": [
+        "new_information"
+      ],
+      "page_turn_strength": 2,
+      "page_turn_note": "Real publisher layout.",
+      "illustration": {
+        "available": true,
+        "notes": [
+          "Mommy smiles gently while both children look frowning and uneasy; the parents each hold one child."
+        ],
+        "only_in_image": "Mommy smiles gently while both children look frowning and uneasy; the parents each hold one child.",
+        "functions": [
+          "expression",
+          "environment"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 8,
+      "spread": false,
+      "text": "Mommy holds Thembi’s hand as they sing Grandpa Nathi’s favourite songs.\nEverybody sings and dances too.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 16,
+        "sentences": 2,
+        "mean_sentence_words": 8,
+        "longest_sentence": 11,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "TURN",
+      "emotion": "belonging",
+      "emotion_intensity": 3,
+      "characters": [
+        "Thembi",
+        "Mommy"
+      ],
+      "location": "inside the church",
+      "action": "the family and congregation sing and dance to Grandpa's favourite songs",
+      "change": "Grief shared in song: Thembi sings, holding Mommy's hand, and everyone sings and dances",
+      "question_created": null,
+      "page_turn_mechanism": [
+        "none"
+      ],
+      "page_turn_strength": 1,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "A close-up of Thembi singing with eyes closed among music notes, Mommy's hand holding hers; it echoes the hospital page, where Grandpa would not sing with her."
+        ],
+        "only_in_image": "A close-up of Thembi singing with eyes closed among music notes, Mommy's hand holding hers; it echoes the hospital page, where Grandpa would not sing with her.",
+        "functions": [
+          "mood",
+          "motif"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [
+        "callback"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 9,
+      "spread": false,
+      "text": "Thembi can’t sleep. She calls out to Mommy.\n“Mommy, I miss Grandpa. My heart is so sore!”",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 17,
+        "sentences": 4,
+        "mean_sentence_words": 4.25,
+        "longest_sentence": 5,
+        "dialogue_ratio": 0.529,
+        "questions": 0,
+        "exclamations": 1,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "CLIMAX",
+      "emotion": "sadness",
+      "emotion_intensity": 4,
+      "characters": [
+        "Thembi",
+        "Mommy"
+      ],
+      "location": "Thembi's bed at night",
+      "action": "Thembi cannot sleep and calls Mommy, saying her heart is sore",
+      "change": "The lowest private moment: at night Thembi names her own feeling of missing him and calls for help",
+      "question_created": "What will help Thembi's sore heart?",
+      "page_turn_mechanism": [
+        "emotional_curiosity",
+        "question"
+      ],
+      "page_turn_strength": 4,
+      "page_turn_note": "The need is stated at the page end; the answer arrives after the turn. Real publisher layout.",
+      "illustration": {
+        "available": true,
+        "notes": [
+          "A thought bubble shows the opening park walk; Mommy tucks Thembi in."
+        ],
+        "only_in_image": "A thought bubble shows the opening park walk; Mommy tucks Thembi in.",
+        "functions": [
+          "motif",
+          "extends_text",
+          "quiet_page"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [
+        "callback"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 10,
+      "spread": false,
+      "text": "Thembi and Thulani are eating breakfast when Daddy walks in with a big, big, big cardboard tree.\n“This is a memory tree,” says Daddy. He sticks the cardboard tree on the wall.\nMommy has a box of photos. “Take your favourite pictures of Grandpa Nathi and stick them on the tree.”",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 51,
+        "sentences": 5,
+        "mean_sentence_words": 10.2,
+        "longest_sentence": 17,
+        "dialogue_ratio": 0.353,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 1,
+        "sound_words": 0
+      },
+      "beat": "SOLUTION",
+      "emotion": "curiosity",
+      "emotion_intensity": 3,
+      "characters": [
+        "Thembi",
+        "Thulani",
+        "Mommy",
+        "Daddy"
+      ],
+      "location": "the house at breakfast",
+      "action": "Daddy brings a big cardboard tree and sticks it on the wall; Mommy brings a box of photos",
+      "change": "The parents offer a remedy: a memory tree to fill with favourite photos",
+      "question_created": "What will the tree look like?",
+      "page_turn_mechanism": [
+        "anticipation"
+      ],
+      "page_turn_strength": 3,
+      "page_turn_note": "Real publisher layout.",
+      "illustration": {
+        "available": true,
+        "notes": [
+          "The children run and cheer behind Daddy, who carries a purple cardboard tree bigger than they are; first happy faces since page 1."
+        ],
+        "only_in_image": "The children run and cheer behind Daddy, who carries a purple cardboard tree bigger than they are; first happy faces since page 1.",
+        "functions": [
+          "expression",
+          "reveal"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 11,
+      "spread": false,
+      "text": "Together they all stick pictures of Grandpa Nathi onto the tree. They remember the fun times they had.\nThembi claps excitedly. “This is my new favourite tree!”",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 27,
+        "sentences": 4,
+        "mean_sentence_words": 6.75,
+        "longest_sentence": 11,
+        "dialogue_ratio": 0.222,
+        "questions": 0,
+        "exclamations": 1,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "EMOTIONAL_PAYOFF",
+      "emotion": "joy",
+      "emotion_intensity": 4,
+      "characters": [
+        "Thembi",
+        "Thulani",
+        "Mommy",
+        "Daddy"
+      ],
+      "location": "beside the memory tree",
+      "action": "the family sticks photos on the tree and remembers fun times; Thembi calls it her new favourite tree",
+      "change": "Remembering together turns sorrow into happiness; the cardboard tree replaces Grandpa's favourite tree as Thembi's favourite",
+      "question_created": null,
+      "page_turn_mechanism": [
+        "none"
+      ],
+      "page_turn_strength": 1,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "The photos on the tree repeat scenes from the book's first page and new ones (the grandfather with each child); the picture is the cover image."
+        ],
+        "only_in_image": "The photos on the tree repeat scenes from the book's first page and new ones (the grandfather with each child); the picture is the cover image.",
+        "functions": [
+          "motif",
+          "repeats_text"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [
+        "callback"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 12,
+      "spread": false,
+      "text": "Daddy smiles. “Now anytime we want to remember Grandpa Nathi, we can come to our memory tree.”\n“We will never forget Grandpa Nathi. He will always be in our hearts.”",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 30,
+        "sentences": 4,
+        "mean_sentence_words": 7.5,
+        "longest_sentence": 15,
+        "dialogue_ratio": 0.933,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "ENDING",
+      "emotion": "love",
+      "emotion_intensity": 2,
+      "characters": [
+        "Thembi",
+        "Thulani",
+        "Mommy",
+        "Daddy"
+      ],
+      "location": "beside the memory tree",
+      "action": "Daddy says they can come to the tree whenever they want to remember, and that Grandpa stays in their hearts",
+      "change": "A ritual for the future: the tree is a place to return to; the 'heart' image from the hospital page closes the book",
+      "question_created": null,
+      "page_turn_mechanism": [
+        "none"
+      ],
+      "page_turn_strength": null,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "The whole family gathered in front of the finished tree, parents smiling."
+        ],
+        "only_in_image": "The whole family gathered in front of the finished tree, parents smiling.",
+        "functions": [
+          "mood",
+          "repeats_text"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [
+        "callback"
+      ],
+      "label": "OBSERVED"
+    }
+  ]
+}

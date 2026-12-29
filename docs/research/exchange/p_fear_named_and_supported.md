@@ -1,8 +1,8 @@
 # p_fear_named_and_supported
 
-**Status:** decided · **Target:** `EmotionalState.intensity` · claim `c_fear_named_and_supported` (HYPOTHESIS, 2/5 works)
+**Status:** decided · **Target:** `EmotionalState.intensity` · claim `c_fear_named_and_supported` (HYPOTHESIS, 3/6 works)
 
-> Fear is a subject in 5 of the analysed books with four different handlings: Brave Bora names it and a parent supports him; AAAAAHHH!!!! Mmawe! has an adult name each scare and reframe it as ordinary; Bohlale names it herself and defuses it by looking again; Dance, Khuzwayo, Dance! has the child name it and two friends support him; Good Night, Monu shows it only in pictures and the child settles it alone.
+> Fear is a subject in 6 of the analysed books with five different handlings: Brave Bora names it and a parent supports him; AAAAAHHH!!!! Mmawe! has an adult name each scare and reframe it as ordinary; Bohlale names it herself and defuses it by looking again; Dance, Khuzwayo, Dance! has the child name it and two friends support him; Dance, Mihlali! has the narrator name a stage fright, a parent's practice fail, and a token and story from an absent grandmother settle it; Good Night, Monu shows it only in pictures and the child settles it alone.
 
 - Current: fear, panic, grief, despair (intensity 3) never permitted at age 5-6
 - Suggested: Open question, not a recommendation: whether named fear followed by adult support could be allowed mid-story. One book cannot answer it.

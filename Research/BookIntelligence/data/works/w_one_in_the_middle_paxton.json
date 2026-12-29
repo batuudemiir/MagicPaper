@@ -1,0 +1,70 @@
+{
+  "work_id": "w_one_in_the_middle_paxton",
+  "title": "The one in the middle",
+  "creators": [
+    {
+      "name": "Neeske Alexander",
+      "role": "illustrator"
+    },
+    {
+      "name": "Melissa Visser",
+      "role": "designer"
+    },
+    {
+      "name": "Kirsty Paxton",
+      "role": "author"
+    },
+    {
+      "name": "Diane Awerbuck",
+      "role": "editor"
+    }
+  ],
+  "first_publication_year": 2023,
+  "original_language": "en",
+  "external_ids": {
+    "bookdash": "the-one-in-the-middle",
+    "isbn": "978-1-77623-126-3"
+  },
+  "classification": {
+    "age_band": "5-6",
+    "age_band_basis": "analyst",
+    "story_types": [
+      "family",
+      "imagination",
+      "belonging",
+      "emotions"
+    ],
+    "structures": [
+      "circular",
+      "episodic"
+    ],
+    "tones": [
+      "warm",
+      "whimsical"
+    ],
+    "visual_style": [
+      "illustration+short-text"
+    ],
+    "age_band_confidence": "LOW",
+    "age_band_note": "Book Dash publishes no per-book band. Placed by the analyst at 5-6: 129 words suit 3-4, but sibling place and being left out need a little more experience."
+  },
+  "protagonist": {
+    "kind": "child",
+    "gender": "unspecified"
+  },
+  "evidence": {
+    "popularity": [],
+    "quality": [],
+    "adult_interpretation": []
+  },
+  "content_flags": [],
+  "age_suitability": {
+    "magicpaper": "suitable",
+    "notes": "OBSERVED: no peril; the hardest feeling is 3 of 5 (about 2 on the engine 0-3 scale), early. INFERRED: band 5-6, because the point rests on understanding a place among siblings; 129 words also suit 3-4. Not a bedtime book: the last spread is the most energetic."
+  },
+  "editions": [
+    "e_bookdash_the_one_in_the_middle"
+  ],
+  "rejected": null,
+  "created_at": "2026-12-29T02:11:55Z"
+}

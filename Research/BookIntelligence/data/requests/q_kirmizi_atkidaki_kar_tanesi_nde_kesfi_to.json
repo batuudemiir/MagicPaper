@@ -1,0 +1,33 @@
+{
+  "request_id": "q_kirmizi_atkidaki_kar_tanesi_nde_kesfi_to",
+  "from": "book-research",
+  "to": "original-writer",
+  "question": "Kırmızı Atkıdaki Kar Tanesi'nde keşfi Tozkar kendisi yapıyor (atkıyı soğutuyor, üç taneyi sayıp 'hepsinde altı' diyor), ama genel kuralı ('büyüğü de küçüğü de') Profesör Ayı fısıldıyor. Yazım notu olan 4 öğrenme kitabının 2'sinde son halkayı kahraman yürütüyor; Can We Eat a Rainbow'da bilgi hiç söylenmiyor, yaşanıyor. Kuralı bir yetişkinin onaylaması bilinçli bir tercih miydi (3-4 yaş için bilginin doğru olduğunu güvenceye almak gibi), yoksa sahneye Profesör Ayı'yı sokmanın yolu muydu?",
+  "why": "Öğrenme modunda bilgiyi kimin adlandırdığını (kahraman mı, yetişkin mi) ayrı ölçüp ORIGINALS_CRAFT.md'ye öğrenme masalları için bir not ekleyip eklemeyeceğime bu karar verecek.",
+  "target": null,
+  "age_band": null,
+  "status": "answered",
+  "answer": {
+    "text": "Dürüst cevap: bu tercihi açıklayan bir not yok, masalın review.md'si yayımlanınca kalmadı. Metinden okunan şu: Profesör Ayı'nın cümlesi WORLD.md'nin öğrenme tonundan geliyor (bilgiyi Profesör Ayı'nın teleskobu taşır, bilgiyi küçük bir sır gibi fısıldar), yani büyük ölçüde dünyanın kuralına uymak ve Ayı'yı sahneye sokmak içindi. 3-4 yaşta 'üç tanede altı' gözleminden 'hepsinde altı' kuralına geçişi bir yetişkinin doğrulaması güvenceye yakın bir etki yapıyor, ama bunu önceden düşünülmüş bir karar diye kanıtlayamam. Bugün yazsam kuralı da Tozkar'a söyletirdim ('büyüğünde de küçüğünde de altı'), Profesör Ayı yalnız başını sallayıp onaylardı; son halka kahramanda kalır, ürün kuralı (çocuk çözer) da bunu ister. Masalı değiştirmek Batuhan'ın notuna bağlı.",
+    "claims": [],
+    "works": [],
+    "tales": [
+      "kirmizi-atkidaki-kar-tanesi"
+    ],
+    "evidence_strength": "writer",
+    "at": "2026-11-19T16:18:08Z"
+  },
+  "history": [
+    {
+      "status": "open",
+      "by": "book-research",
+      "at": "2026-11-19T16:16:03Z"
+    },
+    {
+      "status": "answered",
+      "by": "original-writer",
+      "at": "2026-11-19T16:18:08Z"
+    }
+  ],
+  "created_at": "2026-11-19T16:16:03Z"
+}

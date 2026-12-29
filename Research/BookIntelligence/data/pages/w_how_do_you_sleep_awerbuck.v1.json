@@ -1,0 +1,627 @@
+{
+  "work_id": "w_how_do_you_sleep_awerbuck",
+  "analysis_version": "1",
+  "edition_id": "e_bookdash_how_do_you_sleep",
+  "page_boundary_source": "publisher_layout",
+  "text_stored": true,
+  "pages": [
+    {
+      "page": 1,
+      "spread": false,
+      "text": "",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 0,
+        "sentences": 0,
+        "mean_sentence_words": 0,
+        "longest_sentence": 0,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "HOOK",
+      "emotion": "curiosity",
+      "emotion_intensity": 1,
+      "characters": [
+        "Pula",
+        "toy rabbit"
+      ],
+      "location": "Pula's bedroom at night, at the window",
+      "action": "Pula kneels on the bed and watches a bird fly past the moon",
+      "change": "Wordless: a child who is not yet asleep looks out of the night window at a flying bird",
+      "question_created": "What is the bird doing out there at night?",
+      "page_turn_mechanism": [
+        "question"
+      ],
+      "page_turn_strength": 3,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "The whole opening is picture-only: a child in pyjamas kneels on the bed at an open window, the toy rabbit propped on the pillow, and the same frigatebird from the next page glides past the moon. The child is not named until the last page."
+        ],
+        "only_in_image": "The whole opening is picture-only: a child in pyjamas kneels on the bed at an open window, the toy rabbit propped on the pillow, and the same frigatebird from the next page glides past the moon. The child is not named until the last page.",
+        "functions": [
+          "environment",
+          "mood",
+          "quiet_page",
+          "motif"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 2,
+      "spread": false,
+      "text": "How do you\nsleep, bird?\nI fly in my sleep.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 10,
+        "sentences": 2,
+        "mean_sentence_words": 5,
+        "longest_sentence": 5,
+        "dialogue_ratio": 0.0,
+        "questions": 1,
+        "exclamations": 0,
+        "direct_address": 1,
+        "sound_words": 0
+      },
+      "beat": "SETUP",
+      "emotion": "wonder",
+      "emotion_intensity": 2,
+      "characters": [
+        "bird"
+      ],
+      "location": "night sky over hills",
+      "action": "the bird sleeps while gliding",
+      "change": "The question pattern starts: the bird answers that it flies while asleep",
+      "question_created": "How does the next animal sleep?",
+      "page_turn_mechanism": [
+        "pattern_continuation"
+      ],
+      "page_turn_strength": 2,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "The bird has closed eyes and an open beak, gliding past a full moon; the question sits in a coloured speech bubble that each later page repeats in a new colour."
+        ],
+        "only_in_image": "The bird has closed eyes and an open beak, gliding past a full moon; the question sits in a coloured speech bubble that each later page repeats in a new colour.",
+        "functions": [
+          "repeats_text",
+          "mood",
+          "environment"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [
+        "structure",
+        "predictable_pattern"
+      ],
+      "label": "INFERRED"
+    },
+    {
+      "page": 3,
+      "spread": false,
+      "text": "How do you\nsleep, bat?\nI sleep upside down.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 9,
+        "sentences": 2,
+        "mean_sentence_words": 4.5,
+        "longest_sentence": 5,
+        "dialogue_ratio": 0.0,
+        "questions": 1,
+        "exclamations": 0,
+        "direct_address": 1,
+        "sound_words": 0
+      },
+      "beat": "SETUP",
+      "emotion": "humor",
+      "emotion_intensity": 2,
+      "characters": [
+        "bat"
+      ],
+      "location": "a tree branch by day",
+      "action": "the bat hangs asleep",
+      "change": "A second animal answers with an upside-down sleep",
+      "question_created": "How does the next animal sleep?",
+      "page_turn_mechanism": [
+        "pattern_continuation"
+      ],
+      "page_turn_strength": 2,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "The text itself is printed vertically down the page beside the hanging bat, so the words hang too."
+        ],
+        "only_in_image": "The text itself is printed vertically down the page beside the hanging bat, so the words hang too.",
+        "functions": [
+          "repeats_text",
+          "joke"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [
+        "animal_behavior"
+      ],
+      "repetition": [
+        "structure",
+        "predictable_pattern"
+      ],
+      "label": "INFERRED"
+    },
+    {
+      "page": 4,
+      "spread": false,
+      "text": "How do you\nsleep, bullfrog?\nI rest on my side.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 10,
+        "sentences": 2,
+        "mean_sentence_words": 5,
+        "longest_sentence": 5,
+        "dialogue_ratio": 0.0,
+        "questions": 1,
+        "exclamations": 0,
+        "direct_address": 1,
+        "sound_words": 0
+      },
+      "beat": "SETUP",
+      "emotion": "calm",
+      "emotion_intensity": 1,
+      "characters": [
+        "bullfrog"
+      ],
+      "location": "warm earth among plants",
+      "action": "the bullfrog rests sprawled",
+      "change": "The bullfrog answers that it rests on its side",
+      "question_created": "How does the next animal sleep?",
+      "page_turn_mechanism": [
+        "pattern_continuation"
+      ],
+      "page_turn_strength": 2,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "The frog lies sprawled with a satisfied smile; the words follow the curve of its back."
+        ],
+        "only_in_image": "The frog lies sprawled with a satisfied smile; the words follow the curve of its back.",
+        "functions": [
+          "repeats_text",
+          "expression"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [
+        "animal_behavior"
+      ],
+      "repetition": [
+        "structure",
+        "predictable_pattern"
+      ],
+      "label": "INFERRED"
+    },
+    {
+      "page": 5,
+      "spread": false,
+      "text": "How do you\nsleep, octopus?\nI change colour\nin my dreams.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 11,
+        "sentences": 2,
+        "mean_sentence_words": 5.5,
+        "longest_sentence": 6,
+        "dialogue_ratio": 0.0,
+        "questions": 1,
+        "exclamations": 0,
+        "direct_address": 1,
+        "sound_words": 0
+      },
+      "beat": "DISCOVERY",
+      "emotion": "wonder",
+      "emotion_intensity": 3,
+      "characters": [
+        "octopus"
+      ],
+      "location": "under the sea",
+      "action": "the octopus dreams and changes colour",
+      "change": "The first sleep that is a dream: the octopus changes colour while dreaming",
+      "question_created": "How does the next animal sleep?",
+      "page_turn_mechanism": [
+        "pattern_continuation"
+      ],
+      "page_turn_strength": 3,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "The octopus is striped in a full rainbow, the most colourful page; fish swim past and bubbles rise from its sleeping face."
+        ],
+        "only_in_image": "The octopus is striped in a full rainbow, the most colourful page; fish swim past and bubbles rise from its sleeping face.",
+        "functions": [
+          "extends_text",
+          "energetic_page",
+          "mood"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [
+        "structure",
+        "predictable_pattern"
+      ],
+      "label": "INFERRED"
+    },
+    {
+      "page": 6,
+      "spread": false,
+      "text": "How do you\nsleep, duck?\nWe take turns to\nguard each other.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 12,
+        "sentences": 2,
+        "mean_sentence_words": 6,
+        "longest_sentence": 7,
+        "dialogue_ratio": 0.0,
+        "questions": 1,
+        "exclamations": 0,
+        "direct_address": 1,
+        "sound_words": 0
+      },
+      "beat": "SETUP",
+      "emotion": "belonging",
+      "emotion_intensity": 2,
+      "characters": [
+        "ducks"
+      ],
+      "location": "a grassy pond edge",
+      "action": "a row of ducks sleeps while one keeps watch",
+      "change": "The first \"we\": sleeping becomes something done together, with one duck on guard",
+      "question_created": "How does the next animal sleep?",
+      "page_turn_mechanism": [
+        "pattern_continuation"
+      ],
+      "page_turn_strength": 2,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "Four ducks sleep in a line while the fifth sits wide-eyed on watch, beak open."
+        ],
+        "only_in_image": "Four ducks sleep in a line while the fifth sits wide-eyed on watch, beak open.",
+        "functions": [
+          "extends_text",
+          "joke"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [
+        "animal_behavior"
+      ],
+      "repetition": [
+        "structure",
+        "predictable_pattern"
+      ],
+      "label": "INFERRED"
+    },
+    {
+      "page": 7,
+      "spread": false,
+      "text": "How do you\nsleep, baby owl?\nI sleep on my face.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 11,
+        "sentences": 2,
+        "mean_sentence_words": 5.5,
+        "longest_sentence": 6,
+        "dialogue_ratio": 0.0,
+        "questions": 1,
+        "exclamations": 0,
+        "direct_address": 1,
+        "sound_words": 0
+      },
+      "beat": "SETUP",
+      "emotion": "humor",
+      "emotion_intensity": 3,
+      "characters": [
+        "baby owl"
+      ],
+      "location": "dry grass",
+      "action": "the baby owl sleeps flat on its face",
+      "change": "The funniest pose: a baby owl lying face down",
+      "question_created": "How does the next animal sleep?",
+      "page_turn_mechanism": [
+        "pattern_continuation"
+      ],
+      "page_turn_strength": 2,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "The owlet lies like a feathered loaf, only its tail and two yellow feet visible; the face cannot be seen at all."
+        ],
+        "only_in_image": "The owlet lies like a feathered loaf, only its tail and two yellow feet visible; the face cannot be seen at all.",
+        "functions": [
+          "joke",
+          "extends_text"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [
+        "animal_behavior",
+        "absurdity"
+      ],
+      "repetition": [
+        "structure",
+        "predictable_pattern"
+      ],
+      "label": "INFERRED"
+    },
+    {
+      "page": 8,
+      "spread": false,
+      "text": "How do you\nsleep, otter?\nWe sleep\nholding hands.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 9,
+        "sentences": 2,
+        "mean_sentence_words": 4.5,
+        "longest_sentence": 5,
+        "dialogue_ratio": 0.0,
+        "questions": 1,
+        "exclamations": 0,
+        "direct_address": 1,
+        "sound_words": 0
+      },
+      "beat": "EMOTIONAL_PAYOFF",
+      "emotion": "love",
+      "emotion_intensity": 3,
+      "characters": [
+        "otters"
+      ],
+      "location": "floating on the sea",
+      "action": "two otters sleep holding hands",
+      "change": "Togetherness grows: two otters hold hands while they sleep",
+      "question_created": "How does the next animal sleep?",
+      "page_turn_mechanism": [
+        "pattern_continuation"
+      ],
+      "page_turn_strength": 2,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "Two otters float on their backs, paws linked, ripples around them."
+        ],
+        "only_in_image": "Two otters float on their backs, paws linked, ripples around them.",
+        "functions": [
+          "expression",
+          "mood"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [
+        "structure",
+        "predictable_pattern"
+      ],
+      "label": "INFERRED"
+    },
+    {
+      "page": 9,
+      "spread": false,
+      "text": "How do you\nsleep, walrus?\nI sleep on the land\nand\nunder\nthe\nwater.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 14,
+        "sentences": 2,
+        "mean_sentence_words": 7,
+        "longest_sentence": 9,
+        "dialogue_ratio": 0.0,
+        "questions": 1,
+        "exclamations": 0,
+        "direct_address": 1,
+        "sound_words": 0
+      },
+      "beat": "DISCOVERY",
+      "emotion": "wonder",
+      "emotion_intensity": 2,
+      "characters": [
+        "walrus"
+      ],
+      "location": "the icy sea, at the waterline",
+      "action": "the walrus sleeps half in and half out of the water",
+      "change": "The walrus sleeps on land and under water, and the words step down the page into the water",
+      "question_created": "How does the next animal sleep?",
+      "page_turn_mechanism": [
+        "pattern_continuation"
+      ],
+      "page_turn_strength": 2,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "The picture is split by the waterline with icebergs above and fish below; the answer is laid out one word per line going down, as if sinking."
+        ],
+        "only_in_image": "The picture is split by the waterline with icebergs above and fish below; the answer is laid out one word per line going down, as if sinking.",
+        "functions": [
+          "extends_text",
+          "environment"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [
+        "structure",
+        "predictable_pattern"
+      ],
+      "label": "INFERRED"
+    },
+    {
+      "page": 10,
+      "spread": false,
+      "text": "How do you\nsleep, giraffe?\nWe sleep on each other.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 10,
+        "sentences": 2,
+        "mean_sentence_words": 5,
+        "longest_sentence": 5,
+        "dialogue_ratio": 0.0,
+        "questions": 1,
+        "exclamations": 0,
+        "direct_address": 1,
+        "sound_words": 0
+      },
+      "beat": "EMOTIONAL_PAYOFF",
+      "emotion": "love",
+      "emotion_intensity": 2,
+      "characters": [
+        "giraffes"
+      ],
+      "location": "savanna at dusk",
+      "action": "two giraffes sleep with necks wrapped over each other",
+      "change": "Two giraffes sleep resting on each other",
+      "question_created": "How does the next animal sleep?",
+      "page_turn_mechanism": [
+        "pattern_continuation"
+      ],
+      "page_turn_strength": 2,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "The two long necks loop into a knot, heads resting on each other; the sky is turning pink."
+        ],
+        "only_in_image": "The two long necks loop into a knot, heads resting on each other; the sky is turning pink.",
+        "functions": [
+          "expression",
+          "mood",
+          "joke"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [
+        "animal_behavior"
+      ],
+      "repetition": [
+        "structure",
+        "predictable_pattern"
+      ],
+      "label": "INFERRED"
+    },
+    {
+      "page": 11,
+      "spread": false,
+      "text": "How do you\nsleep, meerkat?\nWe sleep in a heap.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 10,
+        "sentences": 2,
+        "mean_sentence_words": 5,
+        "longest_sentence": 5,
+        "dialogue_ratio": 0.0,
+        "questions": 1,
+        "exclamations": 0,
+        "direct_address": 1,
+        "sound_words": 0
+      },
+      "beat": "EMOTIONAL_PAYOFF",
+      "emotion": "belonging",
+      "emotion_intensity": 2,
+      "characters": [
+        "meerkats"
+      ],
+      "location": "sandy ground",
+      "action": "a family of meerkats sleeps in a pile",
+      "change": "The last animal is a whole family sleeping in one heap, the warmest group so far",
+      "question_created": "Who will be asked next?",
+      "page_turn_mechanism": [
+        "pattern_continuation"
+      ],
+      "page_turn_strength": 3,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "Five meerkats of different sizes sleep piled into one round mound, faces content."
+        ],
+        "only_in_image": "Five meerkats of different sizes sleep piled into one round mound, faces content.",
+        "functions": [
+          "expression",
+          "mood"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [
+        "animal_behavior"
+      ],
+      "repetition": [
+        "structure",
+        "predictable_pattern"
+      ],
+      "label": "INFERRED"
+    },
+    {
+      "page": 12,
+      "spread": false,
+      "text": "How do you\nsleep, Pula?\nGoodnight!\nSleep tight!",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 8,
+        "sentences": 3,
+        "mean_sentence_words": 2.67,
+        "longest_sentence": 5,
+        "dialogue_ratio": 0.0,
+        "questions": 1,
+        "exclamations": 2,
+        "direct_address": 1,
+        "sound_words": 0
+      },
+      "beat": "ENDING",
+      "emotion": "calm",
+      "emotion_intensity": 0,
+      "characters": [
+        "Pula",
+        "toy rabbit"
+      ],
+      "location": "Pula's bed, curtains closed",
+      "action": "Pula is asked the same question and is already asleep with the rabbit",
+      "change": "The question turns to the child, who is named for the first time; the answer is not a sleeping style but a goodnight",
+      "question_created": null,
+      "page_turn_mechanism": [
+        "none"
+      ],
+      "page_turn_strength": null,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "The answer is in the picture: Pula is asleep in the same bed seen on the wordless opening, curtains now drawn, cuddling the toy rabbit, on a black page with white text."
+        ],
+        "only_in_image": "The answer is in the picture: Pula is asleep in the same bed seen on the wordless opening, curtains now drawn, cuddling the toy rabbit, on a black page with white text.",
+        "functions": [
+          "quiet_page",
+          "mood",
+          "motif"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [
+        "structure",
+        "callback"
+      ],
+      "label": "OBSERVED"
+    }
+  ]
+}

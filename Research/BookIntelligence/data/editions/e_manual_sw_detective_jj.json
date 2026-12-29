@@ -1,0 +1,15 @@
+{
+  "edition_id": "e_manual_sw_detective_jj",
+  "source_id": "s_manual_sw_detective_jj",
+  "title": "Detective JJ and the Case of the Missing Necklace",
+  "language": "en",
+  "is_translation": false,
+  "format": "web",
+  "page_boundary_source": "publisher_layout",
+  "text_origin": "analyst_transcription",
+  "external_ids": {},
+  "work_id": "w_detective_jj_and_the_case_of_the_missing_necklace_minwalla",
+  "pages_count": 37,
+  "content_sha256": "7f9289e51f298df2f171720269797a92118ce291d42f62c74987cdc7bdc00c4d",
+  "cache_file": "raw/e_manual_sw_detective_jj.txt"
+}

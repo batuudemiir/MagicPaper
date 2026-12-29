@@ -1,0 +1,34 @@
+{
+  "edition_id": "e_bookdash_oyisa_and_the_giant_tree",
+  "source_id": "s_bookdash_oyisa_and_the_giant_tree",
+  "title": "Oyisa and the Giant Tree",
+  "language": "en",
+  "is_translation": false,
+  "format": "web",
+  "page_boundary_source": "publisher_layout",
+  "text_origin": "analyst_transcription",
+  "skipped_pages": [
+    {
+      "file_page": 1,
+      "reason": "cover"
+    },
+    {
+      "file_page": 14,
+      "reason": "final vignette, the worm alone on a patch of ground, no text"
+    }
+  ],
+  "publication_year": 2024,
+  "publication_year_basis": "book_dash_event",
+  "external_ids": {
+    "bookdash": "oyisa-and-the-giant-tree",
+    "isbn": "978-1-77632-584-9"
+  },
+  "images": {
+    "adapter": "bookdash",
+    "directory": "images/e_bookdash_oyisa_and_the_giant_tree"
+  },
+  "work_id": "w_oyisa_and_the_giant_tree_madanda",
+  "pages_count": 12,
+  "content_sha256": "c0b7b0f9581262f31cf9acc5cff9703a81e477b42e51186066b75e3ef90ea590",
+  "cache_file": "raw/e_bookdash_oyisa_and_the_giant_tree.pages.txt"
+}
