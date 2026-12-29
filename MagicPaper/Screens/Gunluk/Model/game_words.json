@@ -70,5 +70,7 @@
   {"id": "3D581EE0-0AFA-5F5F-A751-AC85B7785E0B", "tale": "simitin-zili", "term": "yosun", "surface": "yosun", "meaning": "Taşın, ağacın üstünde biten yumuşak yeşil bitki"},
   {"id": "5D32CE77-0372-5584-B1E6-049FC1EE278F", "tale": "tarcinin-burnu", "term": "sırılsıklam", "surface": "sırılsıklam", "meaning": "Baştan aşağı ıslanmış"},
   {"id": "5BDDD914-4F5B-538A-8E82-C796FAA219E2", "tale": "ust-kattaki-gurultu", "term": "şenlik", "surface": "şenliğinde", "meaning": "Herkesin birlikte eğlendiği gün"},
-  {"id": "E457817D-6D35-5D13-AF1F-CB8C6F1A443D", "tale": "yanlis-adres", "term": "iskele", "surface": "iskelede", "meaning": "Kayıkların yanaştığı yer"}
+  {"id": "E457817D-6D35-5D13-AF1F-CB8C6F1A443D", "tale": "yanlis-adres", "term": "iskele", "surface": "iskelede", "meaning": "Kayıkların yanaştığı yer"},
+  {"id": "661128C7-1A2E-5AB4-9253-3E7F773ADC1E", "tale": "bogurtlenin-cadiri", "term": "çadır", "surface": "çadır", "meaning": "Bezden kurulan, taşınabilen küçük ev"},
+  {"id": "3AD3FFC2-8011-503E-8F0E-71C7C7D9C32B", "tale": "golge-uyumuyor", "term": "gölge", "surface": "gölgesi", "meaning": "Işığın önünde duranın arkasına düşen karanlık şekil"}
 ]

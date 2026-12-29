@@ -1,0 +1,26 @@
+{
+  "id": "3AD3FFC2-8011-503E-8F0E-71C7C7D9C32B",
+  "slug": "golge-uyumuyor",
+  "title": "Gölgem Uyumuyor",
+  "mode": "bedtime",
+  "format": "picture",
+  "ageMin": 3,
+  "ageMax": 4,
+  "minutes": 3,
+  "summary": "Poyraz uyumak ister ama duvardaki gölgesi onunla birlikte oturur, esner ve bekler. Önce hangisi yatacak?",
+  "characters": [
+    "Poyraz",
+    "Poyraz'ın annesi"
+  ],
+  "pages": [
+    "Poyraz yatağına oturdu.\n\nDuvardaki gölgesi de oturdu.",
+    "\"Uyku vakti,\" dedi Poyraz. Kollarını açıp esnedi.\n\nGölgesi daha da büyük esnedi.",
+    "\"Önce sen yat,\" dedi Poyraz ve bekledi.\n\nGölgesi de bekledi.",
+    "Poyraz ellerini birleştirdi. Duvarda bir tavşan oldu.\n\nTavşan kulaklarını oynattı.",
+    "Sonra tavşan gitti, yerine bir kuş geldi.\n\nKuş dolabın üstünden uçtu, perdeye kondu.",
+    "Annesi içeri girdi. Duvarda iki gölge oldu.\n\nBüyük gölge küçük gölgeyi öptü.",
+    "Annesi lambayı söndürdü. Duvar bomboş kaldı.\n\n\"Gölgem nereye gitti?\" diye sordu Poyraz.",
+    "\"Şimdi bütün oda gölge,\" dedi annesi. \"Seninki de yanına yattı.\"\n\nPoyraz kenara kaydı, yastığında ona yer açtı."
+  ],
+  "publishDate": "2026-12-30"
+}

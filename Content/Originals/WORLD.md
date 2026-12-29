@@ -162,6 +162,12 @@ Tek masallık kişiler (29 Aralık 2026). Yalnız tam sayfa resimli masallarda, 
 ### Nohut
 - Yanlış Adres. Fokun beyaz, tüylü yavrusu.
 
+### Poyraz
+- Gölgem Uyumuyor. Kısa siyah saçlı, 3-4 yaşında. Nane yeşili pijama giyer. Başucunda yuvarlak, sarı bir lamba var.
+
+### Poyraz'ın annesi
+- Uzun siyah saçı tek örgü. Kırmızı kazak giyer.
+
 ## Ton
 
 - Uyku (`bedtime`): Her uyku masalı Yıldız Treni'nin akşam gelişiyle ya da gidişiyle biter. Ayşe

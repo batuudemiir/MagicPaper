@@ -2117,6 +2117,122 @@
    "episode": null
   },
   {
+   "id": "661128C7-1A2E-5AB4-9253-3E7F773ADC1E",
+   "slug": "bogurtlenin-cadiri",
+   "title": "Böğürtlen Çadıra Sığmıyor",
+   "origin": "orijinal",
+   "byline": "Original",
+   "ageMin": 3,
+   "ageMax": 4,
+   "minutes": 3,
+   "summary": "Beş arkadaş küçük bir çadır kurar ama Böğürtlen içine sığmaz. Tam o sırada yağmur başlar.",
+   "shelves": [],
+   "cover": "original-bogurtlenin-cadiri",
+   "coverFocus": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "coverCredit": "Kapak: MagicPaper.",
+   "attribution": "MagicPaper Original.",
+   "soft": {
+    "pages": [
+     "Beş arkadaş bir çadır kurdu.\n\nÇadır küçüktü, Böğürtlen büyüktü.",
+     "Önce Simit girdi. Sonra Kestane, Yıldız ve Tarçın girdi.\n\nBöğürtlen'in yalnız burnu girdi.",
+     "Böğürtlen döndü, geri geri girdi. Bu kez poposu sığdı.\n\nÖbürleri çadırın arkasından dışarı çıktı.",
+     "\"Sıkıştım,\" dedi Böğürtlen. Ayağa kalktı.\n\nÇadır da kalktı.",
+     "Çadır başında kocaman bir şapka oldu. Herkes güldü.\n\nO sırada yağmur başladı.",
+     "Simit çadıra baktı. Çadır çok yukarıdaydı.\n\n\"Altıma gelin,\" dedi Böğürtlen.",
+     "Dördü Böğürtlen'in kollarının altına girdi. Orası sıcaktı, biraz da bal kokuyordu.\n\nKimse ıslanmadı.",
+     "Sabah güneş çıktı. Dördü hâlâ Böğürtlen'in kucağında uyuyordu.\n\nÇadır da hâlâ başındaydı."
+    ],
+    "illustrations": [
+     {
+      "asset": "original-bogurtlenin-cadiri-page-01",
+      "altText": "Beş arkadaş küçük, çizgili bir çadırın yanında. Böğürtlen başını kaşıyarak çadıra bakıyor.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.41,
+       "focusX": 0.38
+      }
+     },
+     {
+      "asset": "original-bogurtlenin-cadiri-page-02",
+      "altText": "Tarçın, Yıldız, Kestane ve Simit çadırın içinde. Böğürtlen'in yalnız burnu çadırın ağzında.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.48,
+       "focusX": 0.45
+      }
+     },
+     {
+      "asset": "original-bogurtlenin-cadiri-page-03",
+      "altText": "Böğürtlen geri geri girip çadırı doldurmuş, başı dışarıda. Tarçın, Yıldız, Kestane ve Simit arkadan dışarı yuvarlanıyor.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.45,
+       "focusX": 0.55
+      }
+     },
+     {
+      "asset": "original-bogurtlenin-cadiri-page-04",
+      "altText": "Böğürtlen ayağa kalkmış, çadır başına ve sırtına takılı kalmış. Arkadaşları gülerek bakıyor.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.34,
+       "focusX": 0.3
+      }
+     },
+     {
+      "asset": "original-bogurtlenin-cadiri-page-05",
+      "altText": "Böğürtlen oturuyor, çadır başında sivri bir şapka gibi. Arkadaşları gülüyor, ilk damlalar düşüyor.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.36,
+       "focusX": 0.45
+      }
+     },
+     {
+      "asset": "original-bogurtlenin-cadiri-page-06",
+      "altText": "Yağmur yağıyor. Böğürtlen başında çadırla ayakta, kollarını iki yana açmış. Simit yukarıya, çadıra bakıyor.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.41,
+       "focusX": 0.5
+      }
+     },
+     {
+      "asset": "original-bogurtlenin-cadiri-page-07",
+      "altText": "Böğürtlen yağmurda oturmuş, dört arkadaşını kollarının altına almış. Çadırın kenarından sular akıyor.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.38,
+       "focusX": 0.4
+      }
+     },
+     {
+      "asset": "original-bogurtlenin-cadiri-page-08",
+      "altText": "Sabah olmuş. Dört arkadaş Böğürtlen'in kucağında uyuyor, çadır hâlâ onun başında.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.35,
+       "focusX": 0.5
+      }
+     }
+    ]
+   },
+   "classic": null,
+   "seriesID": null,
+   "episode": null
+  },
+  {
    "id": "8BFCF45A-EEDE-5157-B0F7-B70678446188",
    "slug": "corabin-teki",
    "title": "Çorabın Teki",
@@ -2494,6 +2610,124 @@
        "ink": "light",
        "text": "top",
        "textEdge": 0.4
+      }
+     }
+    ]
+   },
+   "classic": null,
+   "seriesID": null,
+   "episode": null
+  },
+  {
+   "id": "3AD3FFC2-8011-503E-8F0E-71C7C7D9C32B",
+   "slug": "golge-uyumuyor",
+   "title": "Gölgem Uyumuyor",
+   "origin": "orijinal",
+   "byline": "Original",
+   "ageMin": 3,
+   "ageMax": 4,
+   "minutes": 3,
+   "summary": "Poyraz uyumak ister ama duvardaki gölgesi onunla birlikte oturur, esner ve bekler. Önce hangisi yatacak?",
+   "shelves": [
+    "uyku"
+   ],
+   "cover": "original-golge-uyumuyor",
+   "coverFocus": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "coverCredit": "Kapak: MagicPaper.",
+   "attribution": "MagicPaper Original.",
+   "soft": {
+    "pages": [
+     "Poyraz yatağına oturdu.\n\nDuvardaki gölgesi de oturdu.",
+     "\"Uyku vakti,\" dedi Poyraz. Kollarını açıp esnedi.\n\nGölgesi daha da büyük esnedi.",
+     "\"Önce sen yat,\" dedi Poyraz ve bekledi.\n\nGölgesi de bekledi.",
+     "Poyraz ellerini birleştirdi. Duvarda bir tavşan oldu.\n\nTavşan kulaklarını oynattı.",
+     "Sonra tavşan gitti, yerine bir kuş geldi.\n\nKuş dolabın üstünden uçtu, perdeye kondu.",
+     "Annesi içeri girdi. Duvarda iki gölge oldu.\n\nBüyük gölge küçük gölgeyi öptü.",
+     "Annesi lambayı söndürdü. Duvar bomboş kaldı.\n\n\"Gölgem nereye gitti?\" diye sordu Poyraz.",
+     "\"Şimdi bütün oda gölge,\" dedi annesi. \"Seninki de yanına yattı.\"\n\nPoyraz kenara kaydı, yastığında ona yer açtı."
+    ],
+    "illustrations": [
+     {
+      "asset": "original-golge-uyumuyor-page-01",
+      "altText": "Poyraz yatağının kenarında oturuyor. Duvarda gölgesi de oturuyor.",
+      "picture": {
+       "ink": "light",
+       "text": "top",
+       "textEdge": 0.48,
+       "focusX": 0.5
+      }
+     },
+     {
+      "asset": "original-golge-uyumuyor-page-02",
+      "altText": "Poyraz kollarını açmış esniyor. Duvardaki gölgesi ondan çok daha büyük.",
+      "picture": {
+       "ink": "light",
+       "text": "top",
+       "textEdge": 0.37,
+       "focusX": 0.6
+      }
+     },
+     {
+      "asset": "original-golge-uyumuyor-page-03",
+      "altText": "Poyraz yatağında kollarını kavuşturmuş, duvardaki gölgesine bakıyor.",
+      "picture": {
+       "ink": "light",
+       "text": "top",
+       "textEdge": 0.49,
+       "focusX": 0.65
+      }
+     },
+     {
+      "asset": "original-golge-uyumuyor-page-04",
+      "altText": "Poyraz elleriyle duvarda uzun kulaklı bir tavşan gölgesi yapıyor.",
+      "picture": {
+       "ink": "light",
+       "text": "top",
+       "textEdge": 0.42,
+       "focusX": 0.5
+      }
+     },
+     {
+      "asset": "original-golge-uyumuyor-page-05",
+      "altText": "Poyraz ellerini uzatmış. Duvarda kanatlarını açmış bir kuş gölgesi uçuyor.",
+      "picture": {
+       "ink": "light",
+       "text": "top",
+       "textEdge": 0.37,
+       "focusX": 0.95
+      }
+     },
+     {
+      "asset": "original-golge-uyumuyor-page-06",
+      "altText": "Annesi yatağın kenarında Poyraz'ı alnından öpüyor. Duvarda büyük gölge küçük gölgeyi öpüyor.",
+      "picture": {
+       "ink": "light",
+       "text": "top",
+       "textEdge": 0.37,
+       "focusX": 0.5
+      }
+     },
+     {
+      "asset": "original-golge-uyumuyor-page-07",
+      "altText": "Lamba sönmüş, oda mavi. Poyraz boş duvarı gösteriyor, annesi yanında oturuyor.",
+      "picture": {
+       "ink": "light",
+       "text": "top",
+       "textEdge": 0.48,
+       "focusX": 0.4
+      }
+     },
+     {
+      "asset": "original-golge-uyumuyor-page-08",
+      "altText": "Poyraz yatağının kenarında uyuyor. Yastığının yanında boş bir yer var.",
+      "picture": {
+       "ink": "light",
+       "text": "top",
+       "textEdge": 0.6,
+       "focusX": 0.3
       }
      }
     ]

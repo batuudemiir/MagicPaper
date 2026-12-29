@@ -1,3 +1,9 @@
+### 2026-12-30 · claude/project-thread-5nxail · 19. ve 20. resimli masal
+
+- Yeni Original'ler, tam sayfa resimli: Böğürtlen Çadıra Sığmıyor ve Gölgem Uyumuyor (uyku), 8'er sayfa. Uygulamada yirmi resimli masal oldu; uygulamanın boyu yaklaşık 7 MB arttı.
+- Oyun kelimeleri: çadır, gölge. `WORLD.md`: Poyraz ve annesi eklendi.
+- Resimler ElevenLabs'ten; App Store kuralı öbür resimli masallarla aynı, onaysız yayımlanmaz.
+
 ### 2026-12-29 · claude/project-thread-e6nf1p · Masallar'ın içi tepe dünyasında
 
 - Masallar'da her raf kendi küçük tepesinde: işareti, üç kitabı, kaç masal olduğu (Batuhan'ın onayladığı taslak). Raf çipleri, "Kategoriler" penceresi ve birbirine benzeyen kapak sıraları kalktı. Original ve "Bu haftanın seçkisi" sıraları yerinde.
