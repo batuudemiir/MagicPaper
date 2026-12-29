@@ -1,0 +1,34 @@
+{
+  "slug": "o-thabi-degil-su-aygiri",
+  "title": "O Thabi Değil, Su Aygırı!",
+  "origin": "modern",
+  "byline": "Book Dash",
+  "ageMin": 3,
+  "ageMax": 6,
+  "minutes": 3,
+  "summary": "Lucy kardeşi Thabi'yi arar. Mutfakta, havuzda ve parkta karşısına hep aynı su aygırı çıkar.",
+  "shelves": [
+    "hayvanlar"
+  ],
+  "attribution": "Özgün kitap: \"That's not Thabi, that's a hippopotamus!\", Book Dash, 2017. Yazan: Jon Keevy. Çizen: Mbongeni Fongoqa. Tasarım: Roulé le Roux. Editör: Carla Lever. Lisans: CC BY 4.0. Özgün kitaplar bookdash.org adresinde ücretsiz okunur.",
+  "series": null,
+  "episode": null,
+  "soft": {
+    "pages": [
+      "Lucy uyandı. Kardeşi Thabi yatağında yoktu.",
+      "Lucy annesine sordu: \"Thabi nerede?\"\n\n\"Mutfakta, kahvaltı ediyor,\" dedi annesi.",
+      "\"O Thabi değil!\" dedi Lucy. \"O bir su aygırı!\"",
+      "Lucy evin her yerine baktı.",
+      "Lucy babasına sordu: \"Thabi nerede?\"\n\n\"Havuzda yüzüyor,\" dedi babası.",
+      "\"O Thabi değil!\" dedi Lucy. \"O bir su aygırı!\"",
+      "Lucy bahçede aramaya devam etti.",
+      "Lucy komşuya sordu: \"Thabi nerede?\"\n\n\"Parkta oynuyor,\" dedi komşu.",
+      "\"O Thabi değil!\" dedi Lucy. \"O bir su aygırı!\"",
+      "Su aygırının karnından tuhaf bir ses geldi. Lucy onu gıdıklamaya başladı.",
+      "\"İşte Thabi!\"",
+      "\"Teşekkür ederim,\" dedi Thabi. \"Su aygırının içi çok sıkıcı.\""
+    ]
+  },
+  "classic": null,
+  "partnerLogo": "Brand/bookDashLogo"
+}

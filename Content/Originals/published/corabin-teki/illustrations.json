@@ -1,0 +1,94 @@
+{
+  "styleReference": "published/dudugunu-unutan-tren, dik 2:3 sayfa",
+  "generator": "Muse Image 2 (ElevenLabs), 29 Aralık 2026",
+  "pages": [
+    {
+      "page": 1,
+      "file": "page-01.jpg",
+      "altText": "Ada yerde çorapları sayıyor, elinde tek bir kırmızı çorap var. Babası çamaşır asıyor.",
+      "picture": {
+        "ink": "dark",
+        "text": "top",
+        "textEdge": 0.4,
+        "focusX": 0.25
+      }
+    },
+    {
+      "page": 2,
+      "file": "page-02.jpg",
+      "altText": "İpte üç tek çorap asılı: kırmızı, çizgili ve benekli. Ada düşünüyor, kapının arkasında siyah bir kuyruk var.",
+      "picture": {
+        "ink": "dark",
+        "text": "top",
+        "textEdge": 0.44,
+        "focusX": 0.2
+      }
+    },
+    {
+      "page": 3,
+      "file": "page-03.jpg",
+      "altText": "Ada diz çökmüş, açık çamaşır makinesinin içine sesleniyor.",
+      "picture": {
+        "ink": "dark",
+        "text": "top",
+        "textEdge": 0.48,
+        "focusX": 0.5
+      }
+    },
+    {
+      "page": 4,
+      "file": "page-04.jpg",
+      "altText": "Ada'nın bir ayağında kırmızı, öbüründe çizgili çorap var. Babası küçücük bir çorabı ayağına geçirmeye çalışıyor.",
+      "picture": {
+        "ink": "dark",
+        "text": "top",
+        "textEdge": 0.4,
+        "focusX": 0.5
+      }
+    },
+    {
+      "page": 5,
+      "file": "page-05.jpg",
+      "altText": "Siyah kedi Zeytin, iyice kabarmış yatağının tepesinde uyuyor. Örtünün altından benekli bir uç sarkıyor.",
+      "picture": {
+        "ink": "dark",
+        "text": "top",
+        "textEdge": 0.4,
+        "focusX": 0.7
+      }
+    },
+    {
+      "page": 6,
+      "file": "page-06.jpg",
+      "altText": "Ada yatağın içinden bir çorap çekiyor, arkasından başka çoraplar geliyor. Zeytin bir gözünü açmış.",
+      "picture": {
+        "ink": "dark",
+        "text": "top",
+        "textEdge": 0.42,
+        "focusX": 0.12
+      }
+    },
+    {
+      "page": 7,
+      "file": "page-07.jpg",
+      "altText": "Ada elini soğuk taş yere koymuş. Zeytin yanında oturuyor, çoraplar yerde duruyor.",
+      "picture": {
+        "ink": "dark",
+        "text": "top",
+        "textEdge": 0.47,
+        "focusX": 0.6
+      }
+    },
+    {
+      "page": 8,
+      "file": "page-08.jpg",
+      "altText": "Zeytin mor bir kazağın üstünde uyuyor, kazağın altından sarı bir atkı sarkıyor. Ada ağzını kapatmış gülüyor, babası dolapta atkısını arıyor.",
+      "picture": {
+        "ink": "dark",
+        "text": "top",
+        "textEdge": 0.42,
+        "focusX": 0.5
+      }
+    }
+  ]
+}

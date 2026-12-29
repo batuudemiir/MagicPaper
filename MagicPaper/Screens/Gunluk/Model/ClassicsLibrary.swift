@@ -29,6 +29,8 @@ final class ClassicsLibrary: ObservableObject {
         static func today(_ childID: UUID) -> String { "mp_classicToday.\(childID.uuidString)" }
     }
 
+    private let opensEveryTale: Bool
+
     init(
         catalog: ClassicsCatalog = .bundled,
         progress: ClassicProgressStore? = nil,
@@ -39,8 +41,10 @@ final class ClassicsLibrary: ObservableObject {
         dailyStories: (() -> [DailyStory])? = nil,
         remoteOriginals: (() -> [FeedOriginal])? = nil,
         todaysOriginal: (() -> UUID?)? = nil,
-        remoteWeeklyPicks: (() -> FeedWeeklyPicks?)? = nil
+        remoteWeeklyPicks: (() -> FeedWeeklyPicks?)? = nil,
+        opensEveryTale: Bool? = nil
     ) {
+        self.opensEveryTale = opensEveryTale ?? Self.opensEveryTaleInThisBuild
         self.catalog = catalog
         self.progress = progress ?? .shared
         self.defaults = defaults
@@ -231,6 +235,18 @@ final class ClassicsLibrary: ObservableObject {
 
     // MARK: - Ücretsiz vitrin
 
+    /// Aynı ikili hem TestFlight'a hem App Store'a gider; kanal çalışırken okunur.
+    static func opensEveryTale(channel: StoryRuntimeFlags.Channel) -> Bool { channel == .testFlight }
+
+    /// DEBUG'da yalnız `mpOpenAllTales` açar, kanal sayılmaz.
+    static var opensEveryTaleInThisBuild: Bool {
+        #if DEBUG
+        MPDebugLaunch.opensAllTales
+        #else
+        opensEveryTale(channel: StoryRuntimeFlags.currentChannel)
+        #endif
+    }
+
     /// Abonelik olmadan açılan masallar (karar: Batuhan 20 Kasım 2026):
     /// haftanın seçkisi ve Uyku vakti rafı. Vitrindeki bir serinin bütün
     /// bölümleri vitrindedir. Karar burada değil, `EntitlementPolicy`'de;
@@ -240,7 +256,12 @@ final class ClassicsLibrary: ObservableObject {
     /// `docs/ANA_SAYFA_HAZIRLIK.md` A1): ana sayfa kartındaki Original ve
     /// Masallar'daki "Günün masalı" klasiği. Ritüel ücretsiz kalır; yoksa ana
     /// sayfanın tek birincil düğmesi çoğu gün kilit penceresi açıyordu.
+    ///
+    /// TestFlight kurulumunda bütün masallar açık (Batuhan, 29 Aralık 2026):
+    /// o pakette satın alma çalışmıyor, kilit açılamazdı. App Store
+    /// kurulumunda ve kanal anlaşılmadığında kilit aynen kalır.
     func isInFreeShowcase(_ id: UUID) -> Bool {
+        if opensEveryTale { return true }
         if id == todaysOriginal() || id == todaysTale?.id { return true }
         let shelfItems = weeklyPicks + items(in: .uyku)
         if shelfItems.contains(where: { item in

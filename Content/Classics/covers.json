@@ -1,6 +1,13 @@
 {
   "_comment": "Günlük kapakları: slug -> asset, odak, görsel kaynağı. Kaynaklar COVER_SOURCES.md'de. pending: çizimi henüz yok, düz renkli yedek kapak.",
   "covers": {
+    "o-thabi-degil-su-aygiri": {
+      "focus": [
+        0.5,
+        0.55
+      ],
+      "credit": "Kapak: Mbongeni Fongoqa, Book Dash."
+    },
     "uc-turunclar": {"focus": [0.5, 0.55], "credit": "Kapak: MagicPaper."},
     "billur-kosk": {"focus": [0.5, 0.55], "credit": "Kapak: MagicPaper."},
     "kelile-ve-dimne": {"focus": [0.5, 0.65], "credit": "Kapak: MagicPaper."},

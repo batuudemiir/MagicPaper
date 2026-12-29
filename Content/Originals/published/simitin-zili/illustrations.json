@@ -1,0 +1,116 @@
+{
+  "styleReference": "published/dudugunu-unutan-tren, dik 2:3 sayfa",
+  "generator": "Muse Image 2 (ElevenLabs), 29 Aralık 2026",
+  "pages": [
+    {
+      "page": 1,
+      "file": "page-01.jpg",
+      "altText": "Simit derenin üstünden zıplıyor, boynunda küçük bir zil var. Kuşlar ona bakıyor.",
+      "picture": {
+        "ink": "dark",
+        "text": "top",
+        "textEdge": 0.44,
+        "focusX": 0.4
+      }
+    },
+    {
+      "page": 2,
+      "file": "page-02.jpg",
+      "altText": "Simit bir çalının içine saklanmış. Tarçın çalının üstünden eğilmiş, onu bulmuş.",
+      "picture": {
+        "ink": "dark",
+        "text": "top",
+        "textEdge": 0.41,
+        "focusX": 0.5
+      }
+    },
+    {
+      "page": 3,
+      "file": "page-03.jpg",
+      "altText": "Simit kütüğün içinde zilini iki patisiyle tutuyor, burnunu kırıştırmış.",
+      "picture": {
+        "ink": "dark",
+        "text": "top",
+        "textEdge": 0.48,
+        "focusX": 0.5
+      }
+    },
+    {
+      "page": 4,
+      "file": "page-04.jpg",
+      "altText": "Simit çimende sırtüstü gülüyor. Kulağında bir uğur böceği, zilinde yosun var.",
+      "picture": {
+        "ink": "dark",
+        "text": "top",
+        "textEdge": 0.52,
+        "focusX": 0.3
+      }
+    },
+    {
+      "page": 5,
+      "file": "page-05.jpg",
+      "altText": "Simit zilini tutmuş, yoldan geçen yaşlı kaplumbağaya göz ucuyla bakıyor.",
+      "picture": {
+        "ink": "dark",
+        "text": "top",
+        "textEdge": 0.52,
+        "focusX": 0.5
+      }
+    },
+    {
+      "page": 6,
+      "file": "page-06.jpg",
+      "altText": "Yıldız bir kütüğün üstünde kanadıyla ileriyi gösteriyor. Tarçın, Kestane ve Böğürtlen o yöne bakıyor.",
+      "picture": {
+        "ink": "dark",
+        "text": "top",
+        "textEdge": 0.54,
+        "focusX": 0.45
+      }
+    },
+    {
+      "page": 7,
+      "file": "page-07.jpg",
+      "altText": "Dört arkadaş taş köprüden geçiyor. Kestane köprünün altına bakıyor.",
+      "picture": {
+        "ink": "dark",
+        "text": "top",
+        "textEdge": 0.42,
+        "focusX": 0.55
+      }
+    },
+    {
+      "page": 8,
+      "file": "page-08.jpg",
+      "altText": "Marulların arasında yaşlı kaplumbağa duruyor, boynunda Simit'in zili var. Dört arkadaş şaşkın.",
+      "picture": {
+        "ink": "dark",
+        "text": "top",
+        "textEdge": 0.47,
+        "focusX": 0.5
+      }
+    },
+    {
+      "page": 9,
+      "file": "page-09.jpg",
+      "altText": "Akşam olmuş. Simit bir kütüğün tepesinde kollarını kaldırmış seviniyor.",
+      "picture": {
+        "ink": "dark",
+        "text": "top",
+        "textEdge": 0.4,
+        "focusX": 0.65
+      }
+    },
+    {
+      "page": 10,
+      "file": "page-10.jpg",
+      "altText": "Yıldız ortada şaşkın. Solunda Simit, sağında kaplumbağa çalıların arkasında, ikisinin de zili var.",
+      "picture": {
+        "ink": "dark",
+        "text": "top",
+        "textEdge": 0.53,
+        "focusX": 0.5
+      }
+    }
+  ]
+}

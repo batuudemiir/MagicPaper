@@ -1,0 +1,27 @@
+{
+  "id": "8BFCF45A-EEDE-5157-B0F7-B70678446188",
+  "slug": "corabin-teki",
+  "title": "Çorabın Teki",
+  "mode": "learning",
+  "format": "picture",
+  "ageMin": 3,
+  "ageMax": 4,
+  "minutes": 3,
+  "summary": "Ada'nın çoraplarının teki her gün kayboluyor. Kedisi Zeytin'in yatağı ise her gün biraz daha kabarıyor.",
+  "characters": [
+    "Ada",
+    "Ada'nın babası",
+    "Zeytin"
+  ],
+  "pages": [
+    "Babası çamaşırları astı, Ada çorapları saydı.\n\nKırmızı çorabın teki yoktu.",
+    "Ertesi gün çizgili çorabın teki kayboldu.\n\nSonraki gün benekli çorabın teki.",
+    "Ada çamaşır makinesinin içine seslendi. \"Çorap mı yiyorsun?\"\n\nMakineden kendi sesi geldi.",
+    "Ada bir ayağına kırmızı, öbürüne çizgili çorap giydi.\n\nBabası da Ada'nın çorabını denedi. Çorap ancak parmaklarına oldu.",
+    "Kedileri Zeytin'in yatağı ise her gün biraz kabarıyordu.\n\nZeytin artık koltuk kadar yüksekte uyuyordu.",
+    "Yatağın kenarından benekli bir uç sarkıyordu. Ada çekti. Bir çorap çıktı.\n\nArkasından bir çorap daha, sonra bir çorap daha!",
+    "Ada elini yatağın altına koydu.\n\nYer taştı, buz gibiydi.",
+    "Çorapları geri koydu, üstüne eski kazağını serdi.\n\nErtesi sabah babası atkısını aradı. Zeytin yatağında biraz daha yüksekteydi."
+  ],
+  "publishDate": "2026-12-29"
+}

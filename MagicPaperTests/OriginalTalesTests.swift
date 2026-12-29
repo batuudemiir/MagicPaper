@@ -7,7 +7,7 @@ import XCTest
 final class OriginalTalesTests: XCTestCase {
 
     private func library(_ originals: [FeedOriginal], today: String = "2026-11-20",
-                         todaysOriginal: UUID? = nil) -> ClassicsLibrary {
+                         todaysOriginal: UUID? = nil, opensEveryTale: Bool = false) -> ClassicsLibrary {
         let formatter = DateFormatter()
         formatter.dateFormat = "yyyy-MM-dd"
         let date = formatter.date(from: today)!
@@ -15,7 +15,16 @@ final class OriginalTalesTests: XCTestCase {
         return ClassicsLibrary(catalog: ClassicsCatalog(file: ClassicsCatalogTests.file),
                                defaults: UserDefaults(suiteName: suite)!, now: { date },
                                currentAge: { nil }, dailyStories: { [] }, remoteOriginals: { originals },
-                               todaysOriginal: { todaysOriginal })
+                               todaysOriginal: { todaysOriginal }, opensEveryTale: opensEveryTale)
+    }
+
+    // MARK: - TestFlight'ta bütün masallar açık (29 Aralık 2026)
+
+    func testOnlyTestFlightOpensEveryTale() {
+        XCTAssertTrue(ClassicsLibrary.opensEveryTale(channel: .testFlight))
+        XCTAssertFalse(ClassicsLibrary.opensEveryTale(channel: .appStore))
+        XCTAssertTrue(library([], opensEveryTale: true).isInFreeShowcase(UUID()))
+        XCTAssertFalse(library([], opensEveryTale: false).isInFreeShowcase(UUID()))
     }
 
     // MARK: - Günün masalı ücretsiz (21 Kasım 2026, ANA_SAYFA_HAZIRLIK A1)

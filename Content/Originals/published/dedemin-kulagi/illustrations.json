@@ -1,0 +1,116 @@
+{
+  "styleReference": "published/dudugunu-unutan-tren, dik 2:3 sayfa",
+  "generator": "Muse Image 2 (ElevenLabs), 29 Aralık 2026",
+  "pages": [
+    {
+      "page": 1,
+      "file": "page-01.jpg",
+      "altText": "Çocuk koltukta diz çökmüş, elindeki telefona şaşkın bakıyor. Bütün ekranı kocaman bir kulak kaplıyor.",
+      "picture": {
+        "ink": "dark",
+        "text": "top",
+        "textEdge": 0.4,
+        "focusX": 0.5
+      }
+    },
+    {
+      "page": 2,
+      "file": "page-02.jpg",
+      "altText": "Çocuk telefondaki kulağa sesleniyor, iki parmağıyla kendi yüzünü gösteriyor.",
+      "picture": {
+        "ink": "dark",
+        "text": "top",
+        "textEdge": 0.41,
+        "focusX": 0.55
+      }
+    },
+    {
+      "page": 3,
+      "file": "page-03.jpg",
+      "altText": "Telefondaki kulağın arkasında sarı bir kalem var. Çocuk gülerek kalemi gösteriyor.",
+      "picture": {
+        "ink": "dark",
+        "text": "top",
+        "textEdge": 0.4,
+        "focusX": 0.55
+      }
+    },
+    {
+      "page": 4,
+      "file": "page-04.jpg",
+      "altText": "Çocuk koltukta yüzüstü yatmış, telefona şarkı söylüyor. Ekranda tavandan sarkan küçük bir örümcek var.",
+      "picture": {
+        "ink": "dark",
+        "text": "top",
+        "textEdge": 0.41,
+        "focusX": 0.75
+      }
+    },
+    {
+      "page": 5,
+      "file": "page-05.jpg",
+      "altText": "Dede pazarda pırasa dolu filesiyle yürüyor. Cebindeki telefondan çocuk dışarı bakıyor, yanında anahtarlar sallanıyor.",
+      "picture": {
+        "ink": "dark",
+        "text": "top",
+        "textEdge": 0.39,
+        "focusX": 0.55
+      }
+    },
+    {
+      "page": 6,
+      "file": "page-06.jpg",
+      "altText": "Çocuk düşen dişini telefondaki kulağa doğru tutuyor, ağzında bir boşluk var.",
+      "picture": {
+        "ink": "dark",
+        "text": "top",
+        "textEdge": 0.41,
+        "focusX": 0.6
+      }
+    },
+    {
+      "page": 7,
+      "file": "page-07.jpg",
+      "altText": "Çocuk yerde kocaman bir kâğıda kırmızı boyayla bir telefon ve bir ok çiziyor.",
+      "picture": {
+        "ink": "dark",
+        "text": "top",
+        "textEdge": 0.41,
+        "focusX": 0.5
+      }
+    },
+    {
+      "page": 8,
+      "file": "page-08.jpg",
+      "altText": "Dede koltuğunda bir elinde ters tuttuğu mektup, öbür elinde yan çevirdiği telefonla şaşkın oturuyor.",
+      "picture": {
+        "ink": "dark",
+        "text": "top",
+        "textEdge": 0.41,
+        "focusX": 0.5
+      }
+    },
+    {
+      "page": 9,
+      "file": "page-09.jpg",
+      "altText": "Telefon ekranında dedenin bütün yüzü görünüyor: gözlüğü, bıyığı ve iki kulağı. Çocuk sevinçle gülüyor.",
+      "picture": {
+        "ink": "dark",
+        "text": "top",
+        "textEdge": 0.4,
+        "focusX": 0.55
+      }
+    },
+    {
+      "page": 10,
+      "file": "page-10.jpg",
+      "altText": "Dedenin tuttuğu telefonun bütün ekranında çocuğun kulağı var. Dede kahkaha atıyor.",
+      "picture": {
+        "ink": "dark",
+        "text": "top",
+        "textEdge": 0.41,
+        "focusX": 0.5
+      }
+    }
+  ]
+}

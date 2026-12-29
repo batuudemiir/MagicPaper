@@ -63,3 +63,20 @@ kaynak derlemeyi durdurur. Manifesti olmayan eski masallar görselsiz çalışı
 `soft.illustrations` alanına asset adı ile açıklamayı yazar. Okuyucu mevcut sahne düzenini kullanır;
 varlık yüklenemezse metin görünür kalır. Çizim dili `WORLD.md` son bölümündedir; mor zorunlu ana renk değildir.
 Kapak promptları `cover-prompt.json` içinde, kullanılan araç built-in `image_gen`’dir.
+
+## Tam sayfa resimli masal (27 Aralık 2026)
+
+`tale.json`'da `"format": "picture"`: sayfa başına 2-30 kelime. `illustrations.json`'da her sayfa `picture` alanı taşır:
+
+```json
+{"page": 1, "file": "page-01.jpg", "altText": "...",
+ "picture": {"ink": "light", "text": "top", "textEdge": 0.45, "focusX": 0.9}}
+```
+
+- `ink`: yazı rengi. Koyu resimde `light`, açık resimde `dark`; yazının arkasında en az 4.5:1 kontrast.
+- `text`: yazının yeri, `top` ya da `bottom`. `textEdge`: boş alanın resimle buluştuğu yükseklik (0 üst, 1 alt).
+- `focusX`: telefonda yanlar kesilince görünür kalan yer (0 sol, 1 sağ; boşsa orta).
+
+Resim 2:3 dik, en az 1264×1904 JPEG. Telefon ortadaki yaklaşık %69 genişliği gösterir, iPad üstten ve alttan
+azıcık keser; önemli hiçbir şey kenarda durmaz, yazının geleceği yer sade kalır. Kitabın bütün sayfaları aynı düzendedir.
+Başka yayıncının resimli kitabı `Content/Classics/art/<slug>/` altında aynı dosya düzenini kullanır.

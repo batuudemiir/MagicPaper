@@ -1,0 +1,32 @@
+{
+  "id": "D917CA5C-D9DD-5578-9916-544330C3BC6A",
+  "slug": "kapiyi-kim-caliyor",
+  "title": "Kapıyı Kim Çalıyor?",
+  "mode": "adventure",
+  "format": "picture",
+  "ageMin": 5,
+  "ageMax": 6,
+  "minutes": 4,
+  "summary": "Apartmanda her gün bir zil sesi duyulur ama kapıda kimse yoktur. Efe merdivene oturup sesin nereden geldiğini dinler.",
+  "characters": [
+    "Efe",
+    "Dümen",
+    "Kaptan Rıza",
+    "Nermin Hanım",
+    "İkizler",
+    "Muzaffer Bey"
+  ],
+  "pages": [
+    "Kaptan Rıza'nın evine yeşil bir papağan geldi. Adı Dümen'di.\n\nGeldiği gün hiç konuşmadı, yalnız dinledi.",
+    "Pazartesi Nermin Hanım bir ses duydu. Ding dong!\n\nKapıyı açtı. Kimse yoktu.",
+    "Salı günü Efe de duydu. Ding dong! Kapıya koştu.\n\nKapıda yalnız paspas vardı.",
+    "İkizler çarşamba günü kapının önüne bir ip gerdi, ipe kaşıklar astı.\n\nDing dong! Kaşıklar hiç kıpırdamadı.",
+    "Muzaffer Bey perşembe günü kapının arkasında bekledi. Ding dong! Hemen açtı.\n\nBoş merdivene \"Buyurun,\" dedi.",
+    "Cuma günü Efe merdivene oturdu, gözlerini kapattı.\n\nDing dong! Ses kapılardan gelmiyordu. Kaptanın evinden geliyordu.",
+    "Kaptan Rıza kapıyı açtı. Omzunda Dümen vardı.\n\nDümen gagasını açtı. \"Ding dong!\"",
+    "\"Gündüzleri yalnız kalıyor,\" dedi kaptan. \"Zil çalınca biri gelir sanıyor.\"",
+    "Cumartesi bütün komşular kaptana gitti. Nermin Hanım börek yaptı, ikizler kaşıklarını getirdi.\n\nDümen omuzdan omuza gezdi.",
+    "Pazar günü zil sesi hiç duyulmadı.\n\nPazartesi sabahı bütün apartman yeni bir ses duydu. \"Börek var mı?\""
+  ],
+  "publishDate": "2026-12-29"
+}

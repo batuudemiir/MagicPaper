@@ -43,6 +43,8 @@ struct ReaderChrome: View {
     /// Bu sayfada sorulacak soru var: arkadaşın yanında balon.
     var asks: Bool = false
     var room: ReaderPageRoom? = nil
+    /// Resim ekranı kaplıyor: tepenin yerine küçük sayfa noktaları gelir.
+    var overPicture = false
     /// Oyun sürerken aynı düğme oyunu kapatır; okunan adı da değişir.
     var closeLabel = "Kapat"
     let onClose: () -> Void
@@ -135,9 +137,17 @@ struct ReaderChrome: View {
         // Tepe tam çekilince arkadaşı da ağaçları da ekranın altına iner.
         let sink = showsHill ? 0 : ReaderPath.clearance(compact: path.compact) + 120 + safeArea.bottom
         return ZStack(alignment: .topLeading) {
-            ReaderHill(theme: theme, path: path, safeArea: safeArea, page: page, night: night, companionID: companionID,
-                       friendPages: friendPages, flagPage: flagPage, pageLabel: label, room: room ?? ownRoom, drag: $drag,
-                       onSeek: onSeek, onTouch: onTouch, onDragging: onScrubbing)
+            if overPicture {
+                if showsSecondary {
+                    ReaderPageDots(theme: theme, path: path, page: page, flagPage: flagPage, pageLabel: label, drag: $drag,
+                                   onSeek: onSeek, onDragging: onScrubbing)
+                        .transition(.opacity)
+                }
+            } else {
+                ReaderHill(theme: theme, path: path, safeArea: safeArea, page: page, night: night, companionID: companionID,
+                           friendPages: friendPages, flagPage: flagPage, pageLabel: label, room: room ?? ownRoom, drag: $drag,
+                           onSeek: onSeek, onTouch: onTouch, onDragging: onScrubbing)
+            }
 
             if canSpeak, showsSecondary || isSpeaking {
                 speechButton
@@ -150,10 +160,10 @@ struct ReaderChrome: View {
 
             if asks, drag == nil {
                 ReaderAskBalloon(theme: theme, page: page) {
-                    let at = path.balloon(page)
+                    let at = askSpot(path, page)
                     onAsk(UnitPoint(x: at.x / max(path.size.width, 1), y: at.y / max(path.size.height, 1)))
                 }
-                .position(path.balloon(page))
+                .position(askSpot(path, page))
                 .id(page)
             }
 
@@ -167,6 +177,11 @@ struct ReaderChrome: View {
         .offset(y: sink)
         .accessibilityHidden(!showsHill)
         .allowsHitTesting(showsHill)
+    }
+
+    /// Tam sayfa resimde arkadaş yok; balon sahnenin ortasında değil, ileri düğmesinin üstünde durur.
+    private func askSpot(_ path: ReaderPath, _ page: Int) -> CGPoint {
+        overPicture ? CGPoint(x: path.nextButton.x, y: path.nextButton.y - MPSize.minTouchHero) : path.balloon(page)
     }
 
     /// Görünen daire 64 pt, çekilmişken 52; dokunma alanı hep en az 72.

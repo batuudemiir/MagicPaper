@@ -15,13 +15,18 @@ actor ReaderImageLoader {
 
     static let shared = ReaderImageLoader()
 
+    /// Tam sayfa resim her yerde aynı boyda istenir ki komşu sayfadan hazır gelsin;
+    /// çizimin kendisi bundan küçüktür, büyütülmez.
+    static let picturePixels: CGFloat = 2048
+
     /// `NSCache` kendi kilidini taşır; ilk karede eşzamanlı da okunur (`remembered`).
     private nonisolated(unsafe) let cache = NSCache<NSString, UIImage>()
 
     private init() {
-        // Bir masalda aynı anda en çok üç yaprak canlıdır; sınır cömert.
+        // Bir masalda aynı anda en çok üç yaprak canlıdır; sınır cömert. Tam sayfa resim
+        // yaklaşık 10 MB: 32 MB'ta okunan sayfanın resmi atılıyor, çevrilirken sayfa bir an boşalıyordu.
         cache.countLimit = 12
-        cache.totalCostLimit = 32 * 1024 * 1024
+        cache.totalCostLimit = 64 * 1024 * 1024
     }
 
     /// `fileName` için görüntü. Bulunamazsa `nil` — çağıran yer kâğıdı gösterir.

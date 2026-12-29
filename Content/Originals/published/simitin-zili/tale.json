@@ -1,0 +1,32 @@
+{
+  "id": "3D581EE0-0AFA-5F5F-A751-AC85B7785E0B",
+  "slug": "simitin-zili",
+  "title": "Simit'in Zili",
+  "mode": "adventure",
+  "format": "picture",
+  "ageMin": 5,
+  "ageMax": 6,
+  "minutes": 4,
+  "summary": "Simit'in boynundaki zil yüzünden saklambaçta hep ilk o bulunur. Bir gün yoldan yaşlı bir kaplumbağa geçer.",
+  "characters": [
+    "Simit",
+    "Tarçın",
+    "Kestane",
+    "Yıldız",
+    "Böğürtlen",
+    "Yaşlı kaplumbağa"
+  ],
+  "pages": [
+    "Simit'in boynunda küçük bir zil vardı. Yürüse çın, zıplasa çın çın.",
+    "Saklambaçta hep ilk Simit bulunurdu.\n\nÇalıda çın. Ağaçta çın. Kütüğün içinde çın.",
+    "Simit zili iki patisiyle sıkıca tuttu. O zaman da burnu kaşındı.\n\nÇın!",
+    "Zilin içine yosun doldurdu. Yosundan bir uğur böceği çıktı, Simit'in kulağına tırmandı.\n\nSimit güldü. Çın çın çın!",
+    "O sırada yoldan yaşlı bir kaplumbağa geçiyordu.\n\nSimit zile baktı. Sonra kaplumbağaya baktı.",
+    "Ebe Yıldız'dı. Tarçın'ı, Kestane'yi ve Böğürtlen'i buldu. Sonra bir çın duydu.\n\n\"Simit orada!\"",
+    "Dördü sesin peşinden gitti. Çın, çalının arkasından geldi. Sonra köprünün altından. Sonra marulların arasından.",
+    "Marulların arasında kaplumbağa vardı. Simit'in zili boynunda sallanıyordu.\n\n\"Bana çok yakıştı,\" dedi kaplumbağa.",
+    "Simit kütüğün içinde bekledi, bekledi. Kimse gelmedi.\n\nSonunda kendi çıktı. \"Ben kazandım!\" diye bağırdı.",
+    "Akşam kaplumbağa zili geri verdi. Kendine de bir tane bulmuştu.\n\nErtesi gün Yıldız soldan bir çın duydu, sağdan bir çın."
+  ],
+  "publishDate": "2026-12-29"
+}

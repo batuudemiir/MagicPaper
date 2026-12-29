@@ -178,7 +178,9 @@ struct StoryReaderView: View {
         .animation(MP.M.gated(MP.M.base), value: aaOpen)
         // Çentiksiz telefonda durum çubuğu gizlenince güvenli alan daralır, okunan metin
         // yukarı sıçrardı (26 Aralık 2026); orada çubuk yerinde kalır.
-        .statusBarHidden(!model.controlsVisible && model.readerSafeTop > MP.S.x6)
+        // Tam sayfa resimde saat hiç görünmez: gündüz siyah kalıyor, koyu gökte okunmuyordu.
+        .statusBarHidden((!model.controlsVisible || model.currentPage?.composition == .picture)
+                         && model.readerSafeTop > MP.S.x6)
     }
 
     /// Sayfaların üstüne gelen kartlar: kelime, "Konuşalım", okuma vakti, Aa.
@@ -321,7 +323,9 @@ struct StoryReaderView: View {
         let isSpread = horizontalClass == .regular && size.width > size.height * 1.15
             && !typeSize.isAccessibilitySize
         let index = model.leafIndex
-        for neighbor in [index + 1, index - 1] {
+        // Tam sayfa resim hızlı çevirmede de hazır olsun: bir sonrakinin sonrası da yüklenir.
+        let further = model.currentPage?.composition == .picture ? [index + 2] : []
+        for neighbor in [index + 1, index - 1] + further {
             guard !Task.isCancelled else { return }
             guard model.story.leaves.indices.contains(neighbor),
                   case let .page(page) = model.story.leaves[neighbor],
@@ -334,8 +338,9 @@ struct StoryReaderView: View {
                     _ = await ReaderImageLoader.shared.image(named: file, targetPixelWidth: spotWidth)
                 }
             } else if let file = page.imageRef {
-                let width = isSpread ? size.width / 2 : size.width
-                _ = await ReaderImageLoader.shared.image(named: file, targetPixelWidth: width * displayScale)
+                let width = (isSpread ? size.width / 2 : size.width) * displayScale
+                _ = await ReaderImageLoader.shared.image(
+                    named: file, targetPixelWidth: page.composition == .picture ? ReaderImageLoader.picturePixels : width)
             }
         }
     }
@@ -886,8 +891,16 @@ struct StoryReaderView: View {
 
     // MARK: - Kontrol katmanı
 
-    /// 3-6 yaş: İleri ve patika hiç çekilmez.
-    private var keepsNext: Bool { model.story.textLayout == .breath }
+    /// 3-6 yaş ve resimli kitap: İleri hiç çekilmez.
+    private var keepsNext: Bool { model.story.textLayout == .breath || model.currentPage?.composition == .picture }
+
+    /// Ekranı kaplayan resmin yazı rengi; düğmeler de ona uyar, tepe çizilmez.
+    private var pictureInk: StoryPagePicture.Ink? {
+        guard let page = model.currentPage, page.composition == .picture,
+              ReaderPageLayout.pictureFills(width: model.readerSides.width, height: model.readerSafeHeight,
+                                            accessibility: typeSize.isAccessibilitySize) else { return nil }
+        return page.art?.picture?.ink
+    }
 
     private var isNight: Bool { story.mpMode == .bedtime || MPBedtime.isBedtime(settings: settings) }
 
@@ -903,7 +916,7 @@ struct StoryReaderView: View {
 
     private var chrome: some View {
         ReaderChrome(
-            theme: theme,
+            theme: pictureInk?.paper ?? theme,
             isFavorite: favorites.contains(story.id),
             isSpeaking: isReadingAloud,
             canSpeak: canSpeakPage,
@@ -921,6 +934,7 @@ struct StoryReaderView: View {
             flagPage: model.flag.page,
             asks: talkQuestion != nil && model.headingLeaf == nil && !talkOpen && !aaOpen && words.selected == nil,
             room: model.room,
+            overPicture: pictureInk != nil,
             closeLabel: gameOpen && !gameFinished ? "Oyunu kapat" : "Kapat",
             onClose: closeButton,
             onToggleFavorite: toggleFavorite,

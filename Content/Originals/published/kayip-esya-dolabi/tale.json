@@ -1,0 +1,32 @@
+{
+  "id": "3715C9D5-7F26-534B-868F-BE5A61CCA58D",
+  "slug": "kayip-esya-dolabi",
+  "title": "Kayıp Eşya Dolabı",
+  "mode": "adventure",
+  "format": "picture",
+  "ageMin": 5,
+  "ageMax": 6,
+  "minutes": 4,
+  "summary": "Tozkar kayıp eşya dolabında uzun parmaklı, turuncu bir eldiven bulur. Eldiven kimin eline uyacak?",
+  "characters": [
+    "Tozkar",
+    "Ayşe Teyze",
+    "Profesör Ayı",
+    "Minik",
+    "Mısra",
+    "Yıldız Treni"
+  ],
+  "pages": [
+    "Tozkar kayıp eşya dolabını topladı. İçinden bir şemsiye, bir kaşık ve turuncu bir eldiven çıktı.\n\nEldivenin teki yoktu.",
+    "\"Birinin eli üşüyor,\" dedi Tozkar.\n\nEldivenin sahibini aramaya başladı.",
+    "Ayşe Teyze denedi. Eldivenin parmakları çok uzundu.\n\nUçları iki yana sallandı.",
+    "Profesör Ayı denedi.\n\nEldiven yalnız başparmağına oldu.",
+    "Minik ile Mısra içine girdi. \"Bu bir çadır,\" dedi Minik.\n\nOnları çıkarmak uzun sürdü.",
+    "Akşam tren geldi. Tozkar yolcuların ellerine tek tek baktı.\n\nHerkesin iki eldiveni vardı.",
+    "En son bir maymun indi. İki elinde iki turuncu eldiven!\n\n\"Onunki de tamam,\" dedi Tozkar ve arkasını döndü.",
+    "Arkasından bir ses geldi. Hop, hop, hop.\n\nMaymun tek ayağının üstünde zıplıyordu. O ayağında da turuncu bir eldiven vardı.",
+    "Öbür ayağını karnına bastırmıştı. \"Ben ayaklarımla da tutarım,\" dedi. \"Dört eldiven takarım. Biri kayboldu.\"\n\nTozkar dördüncüyü giydirdi.",
+    "Maymun dört eliyle birden el salladı ve karın içine oturdu."
+  ],
+  "publishDate": "2026-12-29"
+}

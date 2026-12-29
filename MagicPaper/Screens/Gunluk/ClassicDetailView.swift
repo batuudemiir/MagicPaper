@@ -59,6 +59,11 @@ struct ClassicDetailView: View {
             Text((try? AttributedString(markdown: tale.creditLine)) ?? AttributedString(tale.creditLine))
                 .mpText(.footnote).foregroundStyle(ink.muted).tint(ink.action)
                 .fixedSize(horizontal: false, vertical: true)
+            if let logo = tale.partnerLogo {
+                Image(logo).resizable().scaledToFit()
+                    .frame(height: MP.S.tapMin)
+                    .accessibilityLabel(tale.byline)
+            }
         }
         .mpKidNight($isNight)
         .toolbar(.hidden, for: .navigationBar)

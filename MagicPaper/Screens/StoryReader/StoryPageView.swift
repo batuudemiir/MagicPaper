@@ -102,6 +102,15 @@ struct StoryPageView: View {
         room?.loseArt(page: page.index)
     }
 
+    /// Resim bütün sayfayı kaplıyor mu; değilse aynı resim üstte, metin kâğıtta.
+    private func fillsPage(_ geo: GeometryProxy) -> Bool {
+        composition == .picture && ReaderPageLayout.pictureFills(width: geo.size.width, height: geo.size.height,
+                                                                 accessibility: typeSize.isAccessibilitySize)
+    }
+
+    /// Resim metnin üstünde, kenardan kenara.
+    private var hasScene: Bool { composition == .scene || composition == .picture }
+
     var body: some View {
         ZStack {
             ReaderPaper(theme: theme)
@@ -110,7 +119,9 @@ struct StoryPageView: View {
             }
 
             GeometryReader { geo in
-                if isSpread(geo) {
+                if fillsPage(geo) {
+                    picturePage(in: geo)
+                } else if isSpread(geo) {
                     spread(in: geo)
                 } else if composition == .spot && (typeSize.isAccessibilitySize || verticalClass == .compact) {
                     scrollingSpot(in: geo)
@@ -118,7 +129,7 @@ struct StoryPageView: View {
                 // Çizim kenardan kenara ve sayfanın en üstünden başlar; cam
                 // kontroller onun üstünde yüzer. Metin kenar boşluğunda kalır.
                 VStack(spacing: 0) {
-                    if composition == .scene {
+                    if hasScene {
                         illustration(in: geo)
                             .overlay(alignment: .bottom) { PaperLip(theme: theme) }
                         Spacer(minLength: MP.S.x6)
@@ -133,7 +144,7 @@ struct StoryPageView: View {
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
                 // Resimsiz sayfada metin üst denetimlerin (kapat, kalp, Aa)
                 // altından başlar; uzun metin kaydırılınca da kapatın altına akmaz.
-                .padding(.top, composition == .scene ? 0 : topInset(geo))
+                .padding(.top, hasScene ? 0 : topInset(geo))
                 .padding(.bottom, bottomClearance(geo))
                 }
             }
@@ -209,7 +220,8 @@ struct StoryPageView: View {
     /// doldurmaz; metne yer bırakır (docs/B2_SCENE_LIBRARY_PLAN.md §5.2).
     private func sceneHeight(in geo: GeometryProxy) -> CGFloat {
         ReaderPageLayout.sceneHeight(width: geo.size.width, height: geo.size.height,
-                                     readPoints: readSize.points, accessibility: typeSize.isAccessibilitySize)
+                                     readPoints: readSize.points, accessibility: typeSize.isAccessibilitySize,
+                                     upright: composition == .picture)
     }
 
 
@@ -223,6 +235,9 @@ struct StoryPageView: View {
             theme: theme,
             art: page.art,
             bleeds: true,
+            pixels: picturePixels,
+            focusX: page.art?.picture?.focusX ?? 0.5,
+            strip: composition == .picture ? page.art?.picture : nil,
             onUnavailable: artLost
         )
         .frame(height: height)
@@ -280,14 +295,69 @@ struct StoryPageView: View {
         .padding(.bottom, bottomClearance(geo))
     }
 
+    // MARK: - Tam sayfa resim
+
+    private var picturePixels: CGFloat? { composition == .picture ? ReaderImageLoader.picturePixels : nil }
+
+    /// Resim baştan başa, yazı onun boş bıraktığı yerde ve ortalı (karar: 27 Aralık 2026,
+    /// Batuhan). Yazı resme basılı değildir: büyür, okunur, sesle izlenir.
+    @ViewBuilder
+    private func picturePage(in geo: GeometryProxy) -> some View {
+        if let picture = page.art?.picture {
+            let area = ReaderPageLayout.pictureTextArea(picture, page: geo.size, top: topInset(geo), bottom: bottomClearance(geo))
+            let wide = sizeClass == .regular
+            ZStack(alignment: .top) {
+                PageIllustration(fileName: page.imageRef ?? "", label: page.imageLabel, theme: theme, art: page.art,
+                                 pixels: picturePixels, focusX: picture.focusX ?? 0.5, onUnavailable: artLost)
+                asOneText(ViewThatFits(in: .vertical) {
+                    ForEach(ReaderPageLayout.pictureTextSizes(chosen: readSize.points, wide: wide), id: \.self) { size in
+                        pictureText(size: size, ink: picture.ink.paper)
+                    }
+                })
+                .frame(maxWidth: measure * (wide ? 1.2 : 1))
+                .padding(.leading, sides(geo).leading)
+                .padding(.trailing, sides(geo).trailing)
+                .frame(maxWidth: .infinity)
+                .frame(height: area.upperBound - area.lowerBound)
+                .offset(y: area.lowerBound)
+            }
+            .frame(width: geo.size.width, height: geo.size.height)
+        }
+    }
+
+    private func pictureText(size: CGFloat, ink: MP.ReadTheme) -> some View {
+        let mark = readAlongMark
+        let gap = size * spacing.factor * 0.5
+        return VStack(spacing: gap + size * 0.4) {
+            ForEach(Array(page.paragraphs.enumerated()), id: \.offset) { i, paragraph in
+                let whole = 0..<(paragraph as NSString).length
+                let read = mark.flatMap { $0.paragraph == i ? $0 : nil }
+                block(readerText(ReaderWords.attributed(paragraph, words: page.words, size: size,
+                                            ink: ink.body, highlight: ink.highlight, childName: childName,
+                                            readAlong: read.map { .init(start: $0.start, end: $0.end,
+                                                                        fill: ink.readAlong, readInk: ink.body) },
+                                            openWordID: openWord.selected?.id,
+                                            underline: underline(paragraph: i, range: whole)))
+                    .lineSpacing(gap)
+                    .tracking(ReaderText.tracking(size, easyReading: easyReading))
+                    .tint(ink.highlight)
+                    .multilineTextAlignment(.center)
+                    .fixedSize(horizontal: false, vertical: true),
+                      index: i, paragraph: i, range: whole, size: size, gap: gap)
+            }
+        }
+    }
+
     // MARK: - 27 · iPad yatay açık kitap
 
     /// iPad yatayda (geniş boyut sınıfı, yatay sayfa) sayfa açık kitap olur:
     /// solda resim, sağda metin, ortada sırt gölgesi. En büyük yazı
     /// boyutlarında metin tüm genişliği alır.
     private func isSpread(_ geo: GeometryProxy) -> Bool {
-        composition == .scene && sizeClass == .regular
-            && geo.size.width > geo.size.height * 1.15 && !typeSize.isAccessibilitySize
+        guard !typeSize.isAccessibilitySize else { return false }
+        // Dik resim yatay telefonda da yarım sayfaya sığar.
+        if composition == .picture { return geo.size.width > geo.size.height }
+        return composition == .scene && sizeClass == .regular && geo.size.width > geo.size.height * 1.15
     }
 
     private func spread(in geo: GeometryProxy) -> some View {
@@ -325,8 +395,7 @@ struct StoryPageView: View {
                 .pagePiece(.scene(scene), bleeds: true)
         } else if let file = page.imageRef {
             PageIllustration(fileName: file, label: page.imageLabel, theme: theme,
-                             onUnavailable: artLost)
-
+                             pixels: picturePixels, onUnavailable: artLost)
         }
     }
 
@@ -417,13 +486,18 @@ struct StoryPageView: View {
 
     private func narrative(available: CGSize) -> some View {
         let blocks = rhythmBlocks(available: available)
-        return Group {
+        return asOneText(Group {
             if let blocks {
                 rhythmNarrative(blocks, available: available)
             } else {
                 legacyNarrative
             }
-        }
+        })
+    }
+
+    /// VoiceOver sayfayı tek parça okur; kelimeler dokununca kartını açar.
+    private func asOneText<Content: View>(_ text: Content) -> some View {
+        text
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(page.spokenText)
         .accessibilityAddTraits(.isStaticText)
@@ -634,7 +708,8 @@ struct StoryPageView: View {
                 Text("— \(page.index + 1) —")
                     .font(MP.F.caption())
                     .foregroundStyle(theme.muted)
-                    .opacity(showsFolio ? 0.75 : 0)
+                    // Tam sayfa resmin üstüne numara basılmaz.
+                    .opacity(showsFolio && composition != .picture ? 0.75 : 0)
                     .animation(MP.M.gated(MP.M.easeOut), value: showsFolio)
                     .padding(.bottom, MP.S.x2 + readerSafeBottom)
             }
@@ -698,6 +773,11 @@ private struct ReaderLift: Layout {
     }
 }
 
+extension StoryPagePicture.Ink {
+    /// Resmin üstündeki yazı ve düğmeler, aynı koyuluktaki kâğıdın renklerini alır.
+    var paper: MP.ReadTheme { self == .light ? .night : .light }
+}
+
 // MARK: - Çizim yükleme
 
 /// Sayfanın çizimi.
@@ -714,6 +794,12 @@ struct PageIllustration: View {
     /// Kenardan kenara: kutuyu doldurur, köşesiz. iPad açık kitabın sol
     /// sayfası da böyle; telefonda dikey sayfa da artık böyle (21 Ekim 2026).
     var bleeds: Bool = true
+    /// Yüklenecek uzun kenar; boşsa kutunun genişliği.
+    var pixels: CGFloat? = nil
+    /// Yanlar kesilince görünür kalan yer: 0 sol, 1 sağ.
+    var focusX: Double = 0.5
+    /// Dik resim kısa bir şeritteyse dolu yarısı görünsün.
+    var strip: StoryPagePicture? = nil
     var onUnavailable: () -> Void = {}
     @Environment(\.displayScale) private var displayScale
 
@@ -723,10 +809,12 @@ struct PageIllustration: View {
         GeometryReader { geo in
             Group {
                 // Bellekteki çizim ilk karede hazır: sayfa el değiştirirken yanıp sönmez.
-                if let image = image ?? remembered(width: geo.size.width * displayScale) {
+                if let image = image ?? remembered(width: target(geo)) {
                     Image(uiImage: image)
                         .resizable()
                         .aspectRatio(contentMode: bleeds ? .fill : .fit)
+                        .offset(x: bleeds ? ReaderPageLayout.pictureOffset(image: image.size, page: geo.size, focusX: focusX) : 0,
+                                y: bleeds ? ReaderPageLayout.pictureLift(image: image.size, page: geo.size, picture: strip) : 0)
                         .frame(width: geo.size.width, height: geo.size.height)
                         // Çerçevesiz ve köşesiz: çizim kâğıdın bir parçası,
                         // listedeki bir küçük resim gibi kutulanmaz (§12).
@@ -737,10 +825,10 @@ struct PageIllustration: View {
                 }
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
-            .task(id: "\(fileName):\(art?.assetDigest ?? "")@\(Int(geo.size.width * displayScale))") {
+            .task(id: "\(fileName):\(art?.assetDigest ?? "")@\(Int(target(geo)))") {
                 image = nil
                 guard !fileName.isEmpty || art?.isBundledSpot == true else { return }
-                let width = geo.size.width * displayScale
+                let width = target(geo)
                 let loaded: UIImage?
                 if let art, art.isBundledSpot {
                     loaded = await ReaderImageLoader.shared.image(art: art, targetPixelWidth: width)
@@ -756,6 +844,8 @@ struct PageIllustration: View {
         .accessibilityLabel(label ?? "")
         .accessibilityHidden(label == nil)
     }
+
+    private func target(_ geo: GeometryProxy) -> CGFloat { pixels ?? geo.size.width * displayScale }
 
     private func remembered(width: CGFloat) -> UIImage? {
         if let art, art.isBundledSpot { return ReaderImageLoader.shared.remembered(art: art, targetPixelWidth: width) }
