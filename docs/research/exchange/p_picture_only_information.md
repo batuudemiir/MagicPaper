@@ -1,8 +1,8 @@
 # p_picture_only_information
 
-**Status:** decided · **Target:** `writing_guidance` · claim `c_picture_only_information` (MEDIUM, 51/52 works)
+**Status:** decided · **Target:** `writing_guidance` · claim `c_picture_only_information` (MEDIUM, 56/57 works)
 
-> In 51 of 52 analysed books at least one spread carries story information only in the picture; 6 are wordless or have a wordless reveal spread and in several more the turning point, a rescue plan, the real cause or the closing sleep is carried by the pictures alone. The level-3 Kottavi Raja tells everything in its text.
+> In 56 of 57 analysed books at least one spread carries story information only in the picture; 6 are wordless or have a wordless reveal spread and in several more the turning point, a rescue plan, the real cause or the closing sleep is carried by the pictures alone. The level-3 Kottavi Raja tells everything in its text.
 
 - Current: text carries the whole story
 - Suggested: Hypothesis for illustrated stories: leave one fact per story to the picture; not applicable to text-only stories.

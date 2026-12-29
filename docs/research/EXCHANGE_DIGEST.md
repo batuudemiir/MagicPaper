@@ -1,4 +1,4 @@
-# Exchange digest — 2026-12-21
+# Exchange digest — 2026-12-29
 
 One page for the product owner. Only the first section needs you.
 

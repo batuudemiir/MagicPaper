@@ -1,0 +1,580 @@
+{
+  "work_id": "w_look_up_thorpe",
+  "analysis_version": "1",
+  "edition_id": "e_bookdash_look_up",
+  "page_boundary_source": "publisher_layout",
+  "text_stored": true,
+  "pages": [
+    {
+      "page": 1,
+      "spread": false,
+      "text": "Wow, look up!\nWhat do you see?",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 7,
+        "sentences": 2,
+        "mean_sentence_words": 3.5,
+        "longest_sentence": 4,
+        "dialogue_ratio": 0.0,
+        "questions": 1,
+        "exclamations": 1,
+        "direct_address": 1,
+        "sound_words": 0
+      },
+      "beat": "HOOK",
+      "emotion": "excitement",
+      "emotion_intensity": 3,
+      "characters": [
+        "girl",
+        "boy"
+      ],
+      "location": "a grassy hill at sunrise",
+      "action": "both children point up at something partly out of the picture",
+      "change": "An unseen speaker calls for looking up and asks what can be seen",
+      "question_created": "What is up there?",
+      "page_turn_mechanism": [
+        "question",
+        "anticipation"
+      ],
+      "page_turn_strength": 5,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "a grey wing and feet at the top edge"
+        ],
+        "only_in_image": "A large bird, cut off by the page edge, already hints at the answer.",
+        "functions": [
+          "extends_text",
+          "reveal"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 2,
+      "spread": false,
+      "text": "In the morning…\n\nSmall sparrows and big hadedas.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 8,
+        "sentences": 2,
+        "mean_sentence_words": 4,
+        "longest_sentence": 5,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "DISCOVERY",
+      "emotion": "wonder",
+      "emotion_intensity": 2,
+      "characters": [],
+      "location": "the hill, morning sky",
+      "action": "a sparrow and a much larger grey ibis fly past",
+      "change": "The first answers: a small and a big bird",
+      "question_created": "",
+      "page_turn_mechanism": [
+        "pattern_continuation"
+      ],
+      "page_turn_strength": 2,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "sun low behind clouds"
+        ],
+        "only_in_image": "The bird from the page before is now shown whole.",
+        "functions": [
+          "repeats_text",
+          "scale"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [
+        "structure"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 3,
+      "spread": false,
+      "text": "In the daytime…\n\nA flutter of butterflies over flowers.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 9,
+        "sentences": 2,
+        "mean_sentence_words": 4.5,
+        "longest_sentence": 6,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "DISCOVERY",
+      "emotion": "joy",
+      "emotion_intensity": 2,
+      "characters": [],
+      "location": "the hill in full daylight",
+      "action": "three butterflies over a row of flowers",
+      "change": "Morning becomes day; birds become butterflies",
+      "question_created": "",
+      "page_turn_mechanism": [
+        "pattern_continuation"
+      ],
+      "page_turn_strength": 2,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "pink and purple flowers across the spread"
+        ],
+        "only_in_image": "",
+        "functions": [
+          "repeats_text"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [
+        "structure"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 4,
+      "spread": false,
+      "text": "A sugarbird with its long tail.\n\nA sunbird with its bright red collar.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 13,
+        "sentences": 2,
+        "mean_sentence_words": 6.5,
+        "longest_sentence": 7,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "DISCOVERY",
+      "emotion": "wonder",
+      "emotion_intensity": 2,
+      "characters": [],
+      "location": "the day sky",
+      "action": "two birds face each other in flight",
+      "change": "Two birds told apart by one feature each",
+      "question_created": "",
+      "page_turn_mechanism": [
+        "pattern_continuation"
+      ],
+      "page_turn_strength": 2,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "long brown tail; teal head and red breast"
+        ],
+        "only_in_image": "",
+        "functions": [
+          "repeats_text"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [
+        "structure"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 5,
+      "spread": false,
+      "text": "A yellow-billed kite\nsoaring high in the sky.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 8,
+        "sentences": 1,
+        "mean_sentence_words": 8,
+        "longest_sentence": 8,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "DISCOVERY",
+      "emotion": "wonder",
+      "emotion_intensity": 3,
+      "characters": [
+        "girl",
+        "boy"
+      ],
+      "location": "the day sky",
+      "action": "a bird of prey glides in front of the sun; the children point",
+      "change": "The highest flier so far; the watchers return",
+      "question_created": "",
+      "page_turn_mechanism": [
+        "pattern_continuation"
+      ],
+      "page_turn_strength": 2,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "the children small at the bottom edge"
+        ],
+        "only_in_image": "How high it is: the children are at the bottom corner, the bird at the top.",
+        "functions": [
+          "scale"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [
+        "structure"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 6,
+      "spread": false,
+      "text": "In the late afternoon…\nBees buzzing to their hive.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 9,
+        "sentences": 2,
+        "mean_sentence_words": 4.5,
+        "longest_sentence": 5,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "DISCOVERY",
+      "emotion": "calm",
+      "emotion_intensity": 2,
+      "characters": [],
+      "location": "a big tree in late sun",
+      "action": "three bees fly toward a hanging hive",
+      "change": "The day begins to turn homeward",
+      "question_created": "",
+      "page_turn_mechanism": [
+        "pattern_continuation"
+      ],
+      "page_turn_strength": 2,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "dotted flight lines"
+        ],
+        "only_in_image": "",
+        "functions": [
+          "repeats_text"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [
+        "structure"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 7,
+      "spread": false,
+      "text": "As the sun sets…\n\nGeese flying home.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 7,
+        "sentences": 2,
+        "mean_sentence_words": 3.5,
+        "longest_sentence": 4,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "DISCOVERY",
+      "emotion": "calm",
+      "emotion_intensity": 2,
+      "characters": [],
+      "location": "a golden sunset sky",
+      "action": "a line of geese crosses the spread",
+      "change": "Evening: more creatures go home",
+      "question_created": "",
+      "page_turn_mechanism": [
+        "pattern_continuation"
+      ],
+      "page_turn_strength": 2,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "the sun sinks out of the corner"
+        ],
+        "only_in_image": "",
+        "functions": [
+          "repeats_text",
+          "mood"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [
+        "structure"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 8,
+      "spread": false,
+      "text": "The twinkling lights\nof an aeroplane full of people.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 9,
+        "sentences": 1,
+        "mean_sentence_words": 9,
+        "longest_sentence": 9,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "DISCOVERY",
+      "emotion": "wonder",
+      "emotion_intensity": 3,
+      "characters": [
+        "girl",
+        "boy"
+      ],
+      "location": "the hill at dusk",
+      "action": "a huge lit aeroplane passes over the pointing children",
+      "change": "The first thing that is not an animal, and it carries people",
+      "question_created": "Where are they going?",
+      "page_turn_mechanism": [
+        "pattern_continuation"
+      ],
+      "page_turn_strength": 2,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "first stars appear"
+        ],
+        "only_in_image": "The size of the plane over the children.",
+        "functions": [
+          "scale",
+          "extends_text"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [
+        "structure"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 9,
+      "spread": false,
+      "text": "Bats eating insects for their dinner.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 6,
+        "sentences": 1,
+        "mean_sentence_words": 6,
+        "longest_sentence": 6,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "DISCOVERY",
+      "emotion": "curiosity",
+      "emotion_intensity": 2,
+      "characters": [],
+      "location": "the night sky",
+      "action": "a bat flies toward three insects",
+      "change": "Some creatures begin their day at night",
+      "question_created": "",
+      "page_turn_mechanism": [
+        "pattern_continuation"
+      ],
+      "page_turn_strength": 2,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "the bat looks friendly"
+        ],
+        "only_in_image": "",
+        "functions": [
+          "repeats_text"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [
+        "structure"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 10,
+      "spread": false,
+      "text": "When it’s nice and dark…\nAn owl swooping over a field.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 11,
+        "sentences": 2,
+        "mean_sentence_words": 5.5,
+        "longest_sentence": 6,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "DISCOVERY",
+      "emotion": "calm",
+      "emotion_intensity": 2,
+      "characters": [],
+      "location": "a dark field",
+      "action": "an owl glides low with wide yellow eyes",
+      "change": "The dark is called pleasant, not frightening",
+      "question_created": "",
+      "page_turn_mechanism": [
+        "pattern_continuation"
+      ],
+      "page_turn_strength": 2,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "more stars"
+        ],
+        "only_in_image": "",
+        "functions": [
+          "repeats_text",
+          "mood"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [
+        "structure"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 11,
+      "spread": false,
+      "text": "A shooting star.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 3,
+        "sentences": 1,
+        "mean_sentence_words": 3,
+        "longest_sentence": 3,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "DISCOVERY",
+      "emotion": "wonder",
+      "emotion_intensity": 3,
+      "characters": [],
+      "location": "above the clouds at night",
+      "action": "one big star with a trail of small ones",
+      "change": "The rarest sight, in the fewest words",
+      "question_created": "",
+      "page_turn_mechanism": [
+        "pattern_continuation"
+      ],
+      "page_turn_strength": 3,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "the ground is gone; only clouds and sky"
+        ],
+        "only_in_image": "",
+        "functions": [
+          "mood",
+          "quiet_page"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [
+        "structure"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 12,
+      "spread": false,
+      "text": "Even when we’re dreaming\nthere is so much to see!",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 10,
+        "sentences": 1,
+        "mean_sentence_words": 10,
+        "longest_sentence": 10,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 1,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "ENDING",
+      "emotion": "wonder",
+      "emotion_intensity": 2,
+      "characters": [
+        "girl",
+        "boy"
+      ],
+      "location": "a bedroom at night, by an open window",
+      "action": "both children sleep; small dream versions of them float among stars, still pointing",
+      "change": "Looking goes on in dreams; the day closes",
+      "question_created": "",
+      "page_turn_mechanism": [
+        "none"
+      ],
+      "page_turn_strength": null,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "the shooting star crosses the dream sky"
+        ],
+        "only_in_image": "That the children are asleep in bed and dream of the day's pointing.",
+        "functions": [
+          "reveal",
+          "mood",
+          "extends_text"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [
+        "callback"
+      ],
+      "label": "OBSERVED"
+    }
+  ]
+}
