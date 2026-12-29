@@ -873,6 +873,7 @@ enum MP {
     enum World: String, CaseIterable, Identifiable {
         case krallik, uzay, orman, kahraman, deniz, dinozor
         case peri, korsan, kar, ciftlik, robot, sirk
+        case araba
 
         public var id: String { rawValue }
 
@@ -890,6 +891,7 @@ enum MP {
             case .ciftlik:  return "Çiftlik"
             case .robot:    return "Robotlar"
             case .sirk:     return "Sirk"
+            case .araba:    return "Arabalar"
             }
         }
         /// SF Symbol karşılıkları — 05-SWIFTUI-MAPPING.md ile aynı liste.
@@ -907,6 +909,7 @@ enum MP {
             case .ciftlik:  return "leaf"
             case .robot:    return "cpu"
             case .sirk:     return "tent"
+            case .araba:    return "car"
             }
         }
         var accent: Color {
@@ -923,6 +926,7 @@ enum MP {
             case .ciftlik:  return Palette.cimen400
             case .robot:    return Palette.metal400
             case .sirk:     return Palette.mercan400
+            case .araba:    return Palette.mercan400
             }
         }
         var isPremium: Bool {
@@ -940,10 +944,10 @@ enum MP {
         /// — sessizce yanlış bir kapak vermektense bilinen davranışa dönmek.
         static func from(settingTags tags: [String]) -> World? {
             let set = Set(tags)
-            // 26 Aralık 2026: dört yeni konu. Arabaların boyalı bir dünyası yok;
-            // `nil` kalır ve masal başka bir dünyanın kapağını almaz.
+            // 26 Aralık 2026: dört yeni konu.
             if set.contains("dinosaur")                                  { return .dinozor }
             if set.contains("pirate")                                    { return .korsan }
+            if set.contains("car")                                       { return .araba }
             if set.contains("palace")                                    { return .krallik }
             if !set.isDisjoint(with: ["sea", "ocean", "water", "reef"])  { return .deniz }
             if !set.isDisjoint(with: ["mountain", "snow", "peak"])       { return .kar }
