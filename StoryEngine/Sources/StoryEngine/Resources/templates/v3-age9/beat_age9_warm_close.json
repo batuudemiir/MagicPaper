@@ -1424,6 +1424,303 @@
       "natureRequire": [
         "person"
       ]
+    },
+    {
+      "id": "a9_di_wcs_01",
+      "text": "Eve dönüşte {{child.name}} bir inşaatın önünden geçti. Kazma makinesi boynunu eğmiş, uyuyordu. {{child.name}} tel örgüye yaklaşıp ona bugünü anlattı, büyüklerin öğle uykusunu da. Makine cevap vermedi. Zaten iyi bir dinleyici olduğu her halinden belliydi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "dinosaur"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_di_wcs_01"
+    },
+    {
+      "id": "a9_di_wcs_02",
+      "text": "{{child.name}} akşam sofrasında ayağını yere hafifçe vurdu ve bardaktaki suya baktı. Halkalar oluştu, küçücüktüler. Bir daha vurdu. \"Ne yapıyorsun?\" diye sordular. {{child.name}} \"Uzaktan geçiyorlar,\" dedi. O gece bardağını başucuna koydu, su hiç kıpırdamadı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "dinosaur"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_di_wcs_02"
+    },
+    {
+      "id": "a9_di_wcs_03",
+      "text": "{{child.name}} ölçtüğü ayak izini koridora kâğıtlarla dizdi. Kapıdan mutfağa kadar geldi, iki kâğıt da artmadı. Evdekiler akşam boyunca üstünden atlayarak geçti. Yatma vakti {{child.name}} izin tam ortasına yorganını serdi. Bir geceliğine orada uyumasına izin çıkmıştı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "dinosaur"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_di_wcs_03"
+    },
+    {
+      "id": "a9_di_wcp_01",
+      "text": "{{child.name}} otobüs beklerken uzun bir boyun aradı, bulamadı. Yine de gelen otobüse yol verirken kuyruğu varmış gibi yana çekildi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "dinosaur"
+      ],
+      "lengthClass": "paired",
+      "move": "a9_di_wcp_01"
+    },
+    {
+      "id": "a9_di_wcp_02",
+      "text": "Penceresindeki saksıda küçük bir eğrelti otu vardı. {{child.name}} toprağına parmağıyla üç parmaklı bir iz bastı ve ışığı kapattı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "dinosaur"
+      ],
+      "lengthClass": "paired",
+      "move": "a9_di_wcp_02"
+    },
+    {
+      "id": "a9_di_wcp_03",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} defterini kapatmadan önce sayfanın kenarına baktı. Orada {{companion.name}}'in ayak izi vardı, çamuru kurumuş, yarısı da başlığın üstüne taşmıştı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "settingTags": [
+        "dinosaur"
+      ],
+      "lengthClass": "paired",
+      "move": "a9_di_wcp_03"
+    },
+    {
+      "id": "a9_pi_wcs_01",
+      "text": "{{child.name}} evde bir şişe buldu, yıkadı, kuruttu. Küçük bir kâğıda bugünü yazdı, ama sonunu yazmadı. Kâğıdı içine koyup kitaplığın en üst rafına bıraktı. Bir gün onu bulan kişi merak edecekti. Büyük ihtimalle bulan yine kendisi olacaktı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "pirate"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_pi_wcs_01"
+    },
+    {
+      "id": "a9_pi_wcs_02",
+      "text": "Akşam yemeğinde {{child.name}} çorbayı \"tayfa payı\" ile dağıttı: herkese eşit, en küçüğe bir kaşık fazla. Kimse itiraz etmedi. Sofra toplanırken ayağa kalktı ve kaptan gibi teşekkür etti. Bulaşık makinesinin düdüğü tam zamanında çaldı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "pirate"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_pi_wcs_02"
+    },
+    {
+      "id": "a9_pi_wcs_03",
+      "text": "Yatağa girince {{child.name}} seyir defterini açtı. \"Rüzgâr: pencereden, hafif. Tayfa: uyudu. Rota: yarın belli olacak.\" Kapağını kapattı. Sokakta bir fener yanıp sönüyordu. {{child.name}} ona bir kez el lambasıyla cevap verdi, sonra lambayı kapatıp komodinine koydu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "pirate"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_pi_wcs_03"
+    },
+    {
+      "id": "a9_pi_wcp_01",
+      "text": "{{child.name}} okul çantasının iç cebine küçük bir çarpı çizdi. İçinde yalnızca bir silgi vardı. Ama artık nerede olduğunu herkesten iyi biliyordu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "pirate"
+      ],
+      "lengthClass": "paired",
+      "move": "a9_pi_wcp_01"
+    },
+    {
+      "id": "a9_pi_wcp_02",
+      "text": "Merdivenin tırabzanına sekiz biçiminde bir ip dolandı. {{child.name}} sabah kalktığında ip hâlâ yerindeydi ve gerçekten sekize benziyordu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "pirate"
+      ],
+      "lengthClass": "paired",
+      "move": "a9_pi_wcp_02"
+    },
+    {
+      "id": "a9_pi_wcp_03",
+      "text": "{{child.name}} pencereden bakıp havayı yazdı, tarihi yazdı, defteri kapattı. O sayfada iki kelime vardı, gerisini kendisi hatırlayacaktı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "pirate"
+      ],
+      "lengthClass": "paired",
+      "move": "a9_pi_wcp_03"
+    },
+    {
+      "id": "a9_ca_wcs_01",
+      "text": "{{child.name}} akşam mutfaktaki bozuk çekmeceyi çıkardı, rayına baktı, bir kırıntı buldu. Çekmece artık kendiliğinden kayıyordu. Evdekiler teşekkür etti, ne yaptığını sordular. {{child.name}} cevabı biliyordu: yarım tur düşünmek, bir de kırıntı. Defterine tarihini attı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "car"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_ca_wcs_01"
+    },
+    {
+      "id": "a9_ca_wcs_02",
+      "text": "Işıklar sönünce sokaktan geçen arabaların sesi kaldı. {{child.name}} birinin yüklü, birinin boş olduğunu dinleyerek ayırt edebiliyordu artık. Üçüncüsü yavaşladı, sokağın köşesinde bir an durdu. Kısacık bir korna sesi geldi. {{child.name}} yorganın altından \"Önden buyur,\" dedi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "car"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_ca_wcs_02"
+    },
+    {
+      "id": "a9_ca_wcs_03",
+      "text": "{{child.name}} rafına yeni bir kutu koydu ve üstüne \"Neye yaradığı sonra anlaşılacaklar\" yazdı. İçinde bir vida, bir yay, bir de renkli cam vardı. Yatarken kutuya bir kez daha baktı. Doluyordu, ama daha çok yer vardı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "car"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_ca_wcs_03"
+    },
+    {
+      "id": "a9_ca_wcp_01",
+      "text": "{{child.name}} servis penceresinden yanlarından geçen arabalara baktı. Birinin çamurluğu gülümsüyordu. Belki ezikti, ama {{child.name}} gülümseme olduğunda ısrar etti.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "car"
+      ],
+      "lengthClass": "paired",
+      "move": "a9_ca_wcp_01"
+    },
+    {
+      "id": "a9_ca_wcp_02",
+      "text": "Elini ne kadar yıkasa parmak ucunda ince bir yağ çizgisi kalıyordu. {{child.name}} onu saklamadı, imzası gibi taşıdı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "car"
+      ],
+      "lengthClass": "paired",
+      "move": "a9_ca_wcp_02"
+    },
+    {
+      "id": "a9_ca_wcp_03",
+      "text": "{{child.name}} o gece saatini takmadan uyudu. Sabah ne zaman uyandığını bilmiyordu, ama bütün işler yerli yerindeydi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "car"
+      ],
+      "lengthClass": "paired",
+      "move": "a9_ca_wcp_03"
+    },
+    {
+      "id": "a9_pa_wcs_01",
+      "text": "{{child.name}} evdeki yemek masasına küçük yer kartları koydu. Her kartta bir unvan vardı: Çorba Ustası, Işık Söndüren, En Güzel Hapşıran. Kimse kendi kartını yanlış bulmadı. Kendi kartına ise yalnızca adını yazmıştı ve en çok onu beğenmişti.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "palace"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_pa_wcs_01"
+    },
+    {
+      "id": "a9_pa_wcs_02",
+      "text": "Yatmadan önce {{child.name}} o gün kızdığı birine kısa bir mektup yazdı. \"Üzgünüm\" ile başladı, gerisi kendiliğinden geldi. Zarfın kapağına balmumu yerine küçük bir çıkartma yapıştırdı, üstünde bir kedi vardı. Sabah ilk iş onu verecekti.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "palace"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_pa_wcs_02"
+    },
+    {
+      "id": "a9_pa_wcs_03",
+      "text": "Gece {{child.name}} odasındaki saatin bir dakika geri kaldığını gördü. Eli düzeltmeye gitti, sonra durdu. Belki birinin o bir dakikaya ihtiyacı olurdu. Saati olduğu gibi bıraktı, yatağa girdi ve o fazladan dakikayı tavana bakarak geçirdi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "palace"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_pa_wcs_03"
+    },
+    {
+      "id": "a9_pa_wcp_01",
+      "text": "{{child.name}} kitaplığında \"Devlet İşleri\" gibi duran en kalın kitabı buldu. İçine çizgi romanını yerleştirdi ve kapağını ciddi bir yüzle kapattı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "palace"
+      ],
+      "lengthClass": "paired",
+      "move": "a9_pa_wcp_01"
+    },
+    {
+      "id": "a9_pa_wcp_02",
+      "text": "Kapıdan girerken {{child.name}} ayakkabılarını sildi, eve selam verdi. Ev cevap vermedi ama mutfaktan limonlu bir koku geldi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "palace"
+      ],
+      "lengthClass": "paired",
+      "move": "a9_pa_wcp_02"
+    },
+    {
+      "id": "a9_pa_wcp_03",
+      "text": "{{child.name}} defterinin en son sayfasını boş bıraktı. Üstüne yalnızca küçük, biraz eğri bir taç çizdi ve ışığı söndürdü.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "palace"
+      ],
+      "lengthClass": "paired",
+      "move": "a9_pa_wcp_03"
     }
   ]
 }

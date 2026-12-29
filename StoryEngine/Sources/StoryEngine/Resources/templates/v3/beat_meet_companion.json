@@ -3204,6 +3204,678 @@
       ],
       "lengthClass": "paired",
       "move": "a5_cn_mcp_04"
+    },
+    {
+      "id": "a5_di_mcs_01",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": [
+            "greeting"
+          ]
+        }
+      ],
+      "visualReview": "auto",
+      "text": "Bir dal kendi kendine yürüyor gibiydi. {{child.name}} arkasına dolandı. Dalı {{companion.name}} adında bir {{companion.type}} taşıyordu. \"Yardım eder misin?\" dedi dalın öbür ucundan. {{child.name}} ucundan tuttu.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name",
+        "companion.type"
+      ],
+      "settingTags": [
+        "dinosaur"
+      ],
+      "natureRequire": [
+        "animal",
+        "fantastic"
+      ],
+      "lengthClass": "solo",
+      "move": "a5_di_mcs_01"
+    },
+    {
+      "id": "a5_di_mcs_02",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": [
+            "greeting"
+          ]
+        }
+      ],
+      "visualReview": "auto",
+      "text": "\"Üstüme basma, buradayım,\" dedi bir ses. {{child.name}} yere değil, havaya bakıyordu. {{companion.name}} adında bir {{companion.type}} ayaklarının dibindeydi. \"Dinozor deyince herkes yukarı bakıyor,\" dedi.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name",
+        "companion.type"
+      ],
+      "settingTags": [
+        "dinosaur"
+      ],
+      "natureRequire": [
+        "animal",
+        "fantastic"
+      ],
+      "lengthClass": "solo",
+      "move": "a5_di_mcs_02"
+    },
+    {
+      "id": "a5_di_mcs_03",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": [
+            "greeting"
+          ]
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} yerdeki izlere kendi ayağını koyarak ilerledi. Son izin içinde hâlâ bir ayak vardı. {{companion.name}} adında bir {{companion.type}} ayağını kaldırıp ona baktı. İkisi birden gülmeye başladı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name",
+        "companion.type"
+      ],
+      "settingTags": [
+        "dinosaur"
+      ],
+      "natureRequire": [
+        "animal",
+        "fantastic"
+      ],
+      "lengthClass": "solo",
+      "move": "a5_di_mcs_03"
+    },
+    {
+      "id": "a5_di_mcp_01",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": [
+            "greeting"
+          ]
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{companion.name}} adında bir {{companion.type}} yaprak çiğniyordu. {{child.name}} selam verince ağzı dolu olduğu için yalnızca kuyruğunu salladı. Kuyruk çok şey anlatıyordu.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name",
+        "companion.type"
+      ],
+      "settingTags": [
+        "dinosaur"
+      ],
+      "natureRequire": [
+        "animal",
+        "fantastic"
+      ],
+      "lengthClass": "paired",
+      "move": "a5_di_mcp_01"
+    },
+    {
+      "id": "a5_di_mcp_02",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": [
+            "greeting"
+          ]
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} bir kayaya oturdu, kaya kıpırdadı. Kaya sandığı {{companion.name}} adında bir {{companion.type}} çıktı. \"Otur otur,\" dedi, \"sıcacıksın.\"",
+      "requiredSlots": [
+        "child.name",
+        "companion.name",
+        "companion.type"
+      ],
+      "settingTags": [
+        "dinosaur"
+      ],
+      "natureRequire": [
+        "animal",
+        "fantastic"
+      ],
+      "lengthClass": "paired",
+      "move": "a5_di_mcp_02"
+    },
+    {
+      "id": "a5_di_mcp_03",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": [
+            "greeting"
+          ]
+        }
+      ],
+      "visualReview": "auto",
+      "text": "\"Kuyruğun nerede?\" diye sordu {{companion.name}} adında bir {{companion.type}}. {{child.name}} dönüp arkasına baktı. \"Evde bırakmışım,\" dedi ona.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name",
+        "companion.type"
+      ],
+      "settingTags": [
+        "dinosaur"
+      ],
+      "natureRequire": [
+        "animal",
+        "fantastic"
+      ],
+      "lengthClass": "paired",
+      "move": "a5_di_mcp_03"
+    },
+    {
+      "id": "a5_pi_mcs_01",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": [
+            "greeting"
+          ]
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} bir halata asılıp çekti. Öbür uçtan da biri çekti. Halat bir oraya bir buraya gitti. Sonunda iki uç buluştu ve {{companion.name}} adında bir {{companion.type}} \"Berabere!\" dedi.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name",
+        "companion.type"
+      ],
+      "settingTags": [
+        "pirate"
+      ],
+      "natureRequire": [
+        "animal",
+        "fantastic"
+      ],
+      "lengthClass": "solo",
+      "move": "a5_pi_mcs_01"
+    },
+    {
+      "id": "a5_pi_mcs_02",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": [
+            "greeting"
+          ]
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{companion.name}} adında bir {{companion.type}} korsan kitabından selam çalışıyordu. Şapkasını çıkardı, eğildi, şapkası yuvarlandı. {{child.name}} şapkayı yakalayıp geri verdi. \"Bir daha deneyelim,\" dedi o da.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name",
+        "companion.type"
+      ],
+      "settingTags": [
+        "pirate"
+      ],
+      "natureRequire": [
+        "animal",
+        "fantastic"
+      ],
+      "lengthClass": "solo",
+      "move": "a5_pi_mcs_02"
+    },
+    {
+      "id": "a5_pi_mcs_03",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": [
+            "greeting"
+          ]
+        }
+      ],
+      "visualReview": "auto",
+      "text": "\"Gemiye hoş geldin demek için düdük lazım,\" dedi {{companion.name}} adında bir {{companion.type}}. Ama düdüğü yoktu. {{child.name}} dudaklarını büzüp bir ıslık çaldı. İkisi de bunu kabul etti.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name",
+        "companion.type"
+      ],
+      "settingTags": [
+        "pirate"
+      ],
+      "natureRequire": [
+        "animal",
+        "fantastic"
+      ],
+      "lengthClass": "solo",
+      "move": "a5_pi_mcs_03"
+    },
+    {
+      "id": "a5_pi_mcp_01",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": [
+            "greeting"
+          ]
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{companion.name}} adında bir {{companion.type}} bir fıçının üstünde oturuyordu. \"Burası kaptan köşkü,\" dedi. {{child.name}} yandaki fıçıya çıktı, o da kaptan oldu.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name",
+        "companion.type"
+      ],
+      "settingTags": [
+        "pirate"
+      ],
+      "natureRequire": [
+        "animal",
+        "fantastic"
+      ],
+      "lengthClass": "paired",
+      "move": "a5_pi_mcp_01"
+    },
+    {
+      "id": "a5_pi_mcp_02",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": [
+            "greeting"
+          ]
+        }
+      ],
+      "visualReview": "auto",
+      "text": "\"Gözünde ne saklıyorsun?\" diye sordu {{companion.name}} adında bir {{companion.type}}. {{child.name}} göz bandını kaldırdı. İki gözü de oradaydı, ikisi de gülüyordu.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name",
+        "companion.type"
+      ],
+      "settingTags": [
+        "pirate"
+      ],
+      "natureRequire": [
+        "animal",
+        "fantastic"
+      ],
+      "lengthClass": "paired",
+      "move": "a5_pi_mcp_02"
+    },
+    {
+      "id": "a5_pi_mcp_03",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": [
+            "greeting"
+          ]
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} yere tebeşirle bir çarpı çizmişti. {{companion.name}} adında bir {{companion.type}} gelip çarpının tam üstüne oturdu. \"Beni buldun,\" dedi ona.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name",
+        "companion.type"
+      ],
+      "settingTags": [
+        "pirate"
+      ],
+      "natureRequire": [
+        "animal",
+        "fantastic"
+      ],
+      "lengthClass": "paired",
+      "move": "a5_pi_mcp_03"
+    },
+    {
+      "id": "a5_ca_mcs_01",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": [
+            "greeting"
+          ]
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{companion.name}} adında bir {{companion.type}} bir çukurun önünde durmuş, içindeki suya bakıyordu. \"Derin mi?\" diye sordu. {{child.name}} bir çubuk soktu, çubuğun ucu ıslandı. \"Yarım tekerlek,\" dedi.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name",
+        "companion.type"
+      ],
+      "settingTags": [
+        "car"
+      ],
+      "natureRequire": [
+        "animal",
+        "fantastic"
+      ],
+      "lengthClass": "solo",
+      "move": "a5_ca_mcs_01"
+    },
+    {
+      "id": "a5_ca_mcs_02",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": [
+            "greeting"
+          ]
+        }
+      ],
+      "visualReview": "auto",
+      "text": "\"Beni tanıdın mı? Boyam yeni,\" dedi bir ses. {{child.name}} onu ilk kez görüyordu. Yine de çevresinde bir tur attı. {{companion.name}} adındaki {{companion.type}} övülmeyi sabırla bekledi.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name",
+        "companion.type"
+      ],
+      "settingTags": [
+        "car"
+      ],
+      "natureRequire": [
+        "animal",
+        "fantastic"
+      ],
+      "lengthClass": "solo",
+      "move": "a5_ca_mcs_02"
+    },
+    {
+      "id": "a5_ca_mcs_03",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": [
+            "greeting"
+          ]
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} bir korna sesi duydu, incecikti. {{companion.name}} adında bir {{companion.type}} kalın ses çıkarmaya çalışıyor, her seferinde \"piip\" diyordu. \"Bence en güzeli bu,\" dedi {{child.name}}.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name",
+        "companion.type"
+      ],
+      "settingTags": [
+        "car"
+      ],
+      "natureRequire": [
+        "animal",
+        "fantastic"
+      ],
+      "lengthClass": "solo",
+      "move": "a5_ca_mcs_03"
+    },
+    {
+      "id": "a5_ca_mcp_01",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": [
+            "greeting"
+          ]
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{companion.name}} adında bir {{companion.type}} farlarını kırpıp duruyordu. \"Gözüme toz kaçtı,\" dedi. {{child.name}} eğilip üfledi, far bir kez parladı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name",
+        "companion.type"
+      ],
+      "settingTags": [
+        "car"
+      ],
+      "natureRequire": [
+        "animal",
+        "fantastic"
+      ],
+      "lengthClass": "paired",
+      "move": "a5_ca_mcp_01"
+    },
+    {
+      "id": "a5_ca_mcp_02",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": [
+            "greeting"
+          ]
+        }
+      ],
+      "visualReview": "auto",
+      "text": "\"Burada yayalar önce geçer,\" dedi {{companion.name}} adında bir {{companion.type}} ve kenara çekildi. {{child.name}} başını dik tutarak önünden geçti.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name",
+        "companion.type"
+      ],
+      "settingTags": [
+        "car"
+      ],
+      "natureRequire": [
+        "animal",
+        "fantastic"
+      ],
+      "lengthClass": "paired",
+      "move": "a5_ca_mcp_02"
+    },
+    {
+      "id": "a5_ca_mcp_03",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": [
+            "greeting"
+          ]
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} ile {{companion.name}} adında bir {{companion.type}} aynı gölgede dinleniyordu. Biri ayaklarını uzatmıştı, öbürü tekerleklerini. Birbirlerine sessizce selam verdiler.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name",
+        "companion.type"
+      ],
+      "settingTags": [
+        "car"
+      ],
+      "natureRequire": [
+        "animal",
+        "fantastic"
+      ],
+      "lengthClass": "paired",
+      "move": "a5_ca_mcp_03"
+    },
+    {
+      "id": "a5_pa_mcs_01",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": [
+            "greeting"
+          ]
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} selam için eğildi. Karşısındaki {{companion.name}} adında bir {{companion.type}} daha çok eğildi. {{child.name}} daha da eğildi. Sonunda ikisi de yerdeydi ve orada tanıştılar.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name",
+        "companion.type"
+      ],
+      "settingTags": [
+        "palace"
+      ],
+      "natureRequire": [
+        "animal",
+        "fantastic"
+      ],
+      "lengthClass": "solo",
+      "move": "a5_pa_mcs_01"
+    },
+    {
+      "id": "a5_pa_mcs_02",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": [
+            "greeting"
+          ]
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{companion.name}} adında bir {{companion.type}} büyük bir masanın altında oturuyordu. \"Yukarıda çatallar çok karışık,\" dedi. {{child.name}} yanına girdi. Orada tek kural vardı, ayakkabı yoktu.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name",
+        "companion.type"
+      ],
+      "settingTags": [
+        "palace"
+      ],
+      "natureRequire": [
+        "animal",
+        "fantastic"
+      ],
+      "lengthClass": "solo",
+      "move": "a5_pa_mcs_02"
+    },
+    {
+      "id": "a5_pa_mcs_03",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": [
+            "greeting"
+          ]
+        }
+      ],
+      "visualReview": "auto",
+      "text": "\"Saraylılar çamura basmaz,\" diyordu biri kendi kendine. {{companion.name}} adında bir {{companion.type}} çamurun tam ortasındaydı. {{child.name}} ayakkabılarına baktı ve yanına atladı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name",
+        "companion.type"
+      ],
+      "settingTags": [
+        "palace"
+      ],
+      "natureRequire": [
+        "animal",
+        "fantastic"
+      ],
+      "lengthClass": "solo",
+      "move": "a5_pa_mcs_03"
+    },
+    {
+      "id": "a5_pa_mcp_01",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": [
+            "greeting"
+          ]
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{companion.name}} adında bir {{companion.type}} yüksek sesle esnedi, sonra çevresine baktı. \"Duydun mu?\" dedi. {{child.name}} esneyerek cevap verdi.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name",
+        "companion.type"
+      ],
+      "settingTags": [
+        "palace"
+      ],
+      "natureRequire": [
+        "animal",
+        "fantastic"
+      ],
+      "lengthClass": "paired",
+      "move": "a5_pa_mcp_01"
+    },
+    {
+      "id": "a5_pa_mcp_02",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": [
+            "greeting"
+          ]
+        }
+      ],
+      "visualReview": "auto",
+      "text": "\"Bana 'majesteleri' deme,\" dedi {{companion.name}} adında bir {{companion.type}}. {{child.name}} hiç dememişti ama deneyince ikisi de çok güldü.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name",
+        "companion.type"
+      ],
+      "settingTags": [
+        "palace"
+      ],
+      "natureRequire": [
+        "animal",
+        "fantastic"
+      ],
+      "lengthClass": "paired",
+      "move": "a5_pa_mcp_02"
+    },
+    {
+      "id": "a5_pa_mcp_03",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": [
+            "greeting"
+          ]
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} tacını düşürdü, taç yuvarlandı. {{companion.name}} adında bir {{companion.type}} onu bir çelenk gibi yakalayıp geri getirdi.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name",
+        "companion.type"
+      ],
+      "settingTags": [
+        "palace"
+      ],
+      "natureRequire": [
+        "animal",
+        "fantastic"
+      ],
+      "lengthClass": "paired",
+      "move": "a5_pa_mcp_03"
     }
   ],
   "lengthClasses": {

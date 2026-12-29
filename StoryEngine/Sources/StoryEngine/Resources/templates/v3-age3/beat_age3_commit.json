@@ -974,6 +974,294 @@
       ],
       "lengthClass": "paired",
       "move": "a3_re_cmp_02"
+    },
+    {
+      "id": "a3_di_cms_01",
+      "text": "{{child.name}} ayaklarını yere vurdu. Güm, güm! \"Ben dinozor kadar güçlüyüm,\" dedi. İşe başladı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "dinosaur"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_di_cms_01"
+    },
+    {
+      "id": "a3_di_cms_02",
+      "text": "Büyük dinozorlar başka yere bakıyordu. {{child.name}} ise buraya baktı. \"Bunu ben yaparım,\" dedi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "dinosaur"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_di_cms_02"
+    },
+    {
+      "id": "a3_di_cms_03",
+      "text": "{{child.name}} bir yaprağı pelerin yaptı. Omzuna attı. \"Şimdi hazırım,\" dedi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "dinosaur"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_di_cms_03"
+    },
+    {
+      "id": "a3_di_cmp_01",
+      "text": "{{child.name}} dinozor gibi \"Gır!\" dedi. \"Haydi!\"",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "dinosaur"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_di_cmp_01"
+    },
+    {
+      "id": "a3_di_cmp_02",
+      "text": "\"Dinozor adımıyla gidelim,\" dedi {{child.name}}. Güm, güm!",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "dinosaur"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_di_cmp_02"
+    },
+    {
+      "id": "a3_di_cmp_03",
+      "text": "{{child.name}} yaprağı elinden bıraktı. \"Önce bu iş.\"",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "dinosaur"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_di_cmp_03"
+    },
+    {
+      "id": "a3_pi_cms_01",
+      "text": "{{child.name}} başına bir korsan mendili bağladı. Biraz eğri oldu. \"Hazırım kaptan!\" dedi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "pirate"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_pi_cms_01"
+    },
+    {
+      "id": "a3_pi_cms_02",
+      "text": "Herkes şarkı söylüyordu. {{child.name}} bir nakarat söyledi, sonra durdu. \"Önce işim var,\" dedi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "pirate"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_pi_cms_02"
+    },
+    {
+      "id": "a3_pi_cms_03",
+      "text": "\"Kaptan kim?\" diye sordular. {{child.name}} parmağını kaldırdı. \"Bugün ben,\" dedi ve başladı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "pirate"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_pi_cms_03"
+    },
+    {
+      "id": "a3_pi_cmp_01",
+      "text": "\"Yo ho ho, başlıyoruz!\" dedi {{child.name}}.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "pirate"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_pi_cmp_01"
+    },
+    {
+      "id": "a3_pi_cmp_02",
+      "text": "{{child.name}} mendilini başına bağladı. Artık bir korsandı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "pirate"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_pi_cmp_02"
+    },
+    {
+      "id": "a3_pi_cmp_03",
+      "text": "\"Korsanlar bitirmeden gitmez,\" dedi {{child.name}}.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "pirate"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_pi_cmp_03"
+    },
+    {
+      "id": "a3_ca_cms_01",
+      "text": "{{child.name}} kollarını direksiyon gibi tuttu. \"Vın!\" dedi. Motoru çalışmıştı. Artık başlayabilirdi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "car"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_ca_cms_01"
+    },
+    {
+      "id": "a3_ca_cms_02",
+      "text": "Arabalar yıkanmaya gidiyordu. Köpükler çok güzeldi. {{child.name}} \"Sonra gelirim,\" dedi ve kaldı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "car"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_ca_cms_02"
+    },
+    {
+      "id": "a3_ca_cms_03",
+      "text": "{{child.name}} bir bez aldı, bir kova aldı. \"Tamirci geldi!\" dedi. Sonra kollarını sıvadı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "car"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_ca_cms_03"
+    },
+    {
+      "id": "a3_ca_cmp_01",
+      "text": "\"Kemerler takılsın!\" dedi {{child.name}}. \"Haydi, başlıyoruz!\"",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "car"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_ca_cmp_01"
+    },
+    {
+      "id": "a3_ca_cmp_02",
+      "text": "{{child.name}} korna çaldı. \"Düt düt, ben geliyorum!\"",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "car"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_ca_cmp_02"
+    },
+    {
+      "id": "a3_ca_cmp_03",
+      "text": "\"Yeşil yandı,\" dedi {{child.name}}. Demek başlama zamanıydı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "car"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_ca_cmp_03"
+    },
+    {
+      "id": "a3_pa_cms_01",
+      "text": "{{child.name}} omzuna bir pelerin attı. Pelerin yere kadar indi. \"Bu işi ben yapacağım,\" dedi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "palace"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_pa_cms_01"
+    },
+    {
+      "id": "a3_pa_cms_02",
+      "text": "Kocaman bir pasta geliyordu. {{child.name}} pastaya baktı, kokladı. \"Beni bekle, pasta,\" dedi ve kaldı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "palace"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_pa_cms_02"
+    },
+    {
+      "id": "a3_pa_cms_03",
+      "text": "\"Bunu kim yapacak?\" dediler. Herkes birbirine baktı. {{child.name}} bir adım öne çıktı. \"Ben,\" dedi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "palace"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_pa_cms_03"
+    },
+    {
+      "id": "a3_pa_cmp_01",
+      "text": "\"Ta ta taaa!\" dedi {{child.name}}. \"Başlıyoruz!\"",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "palace"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_pa_cmp_01"
+    },
+    {
+      "id": "a3_pa_cmp_02",
+      "text": "{{child.name}} kollarını sıvadı. Taçlılar da iş yapardı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "palace"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_pa_cmp_02"
+    },
+    {
+      "id": "a3_pa_cmp_03",
+      "text": "{{child.name}} pelerinini çıkardı. Şimdi daha rahattı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "palace"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_pa_cmp_03"
     }
   ]
 }

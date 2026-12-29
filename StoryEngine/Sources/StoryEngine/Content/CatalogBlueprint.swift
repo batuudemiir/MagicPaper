@@ -196,11 +196,16 @@ public struct CatalogBlueprint: Codable, Sendable, Hashable, Identifiable {
     /// for every blueprint that does not say, which is every one written
     /// before 21 October 2026. A mode admits a blueprint by family **and** arc.
     public let arc: NarrativeArc
+    /// Where this blueprint's story may be set: a setting carrying one of these
+    /// tags. Empty (anywhere its traits allow) for every ordinary blueprint. A
+    /// summer-holiday story says sun and crickets, so it stays off the moon.
+    public let settingTags: Set<ContentTag>
 
     private enum CodingKeys: String, CodingKey {
         case id, genre, theme, ageRange, pageCount, pageRoles, pages, titlePatterns, family
         case premise, editorialName, editorialGuidance, requires, forbids, interests, topics
         case continuation, aggregateWeight, refrain, arc, preferAfterHistory, discoveryStory
+        case settingTags
     }
 
     public init(from decoder: Decoder) throws {
@@ -231,6 +236,7 @@ public struct CatalogBlueprint: Codable, Sendable, Hashable, Identifiable {
         preferAfterHistory = try container.decodeIfPresent(Bool.self, forKey: .preferAfterHistory) ?? false
         refrain = try container.decodeIfPresent(RefrainSpec.self, forKey: .refrain)
         arc = try container.decodeIfPresent(NarrativeArc.self, forKey: .arc) ?? .standard
+        settingTags = try container.decodeIfPresent(Set<ContentTag>.self, forKey: .settingTags) ?? []
     }
 
     public func encode(to encoder: Encoder) throws {
@@ -256,6 +262,7 @@ public struct CatalogBlueprint: Codable, Sendable, Hashable, Identifiable {
         if preferAfterHistory { try container.encode(true, forKey: .preferAfterHistory) }
         try container.encodeIfPresent(refrain, forKey: .refrain)
         if arc != .standard { try container.encode(arc, forKey: .arc) }
+        if !settingTags.isEmpty { try container.encode(settingTags.sorted { $0.rawValue < $1.rawValue }, forKey: .settingTags) }
     }
 
     /// Bu blueprint'in olay örgüsü mekanizması: `editorialName`'in sağ yarısı.

@@ -100,7 +100,9 @@ final class InterestCatalogTests: XCTestCase {
         // Yeni dünyalar (19 Kasım 2026): `history`, `country`, `city` her banda girdi.
         XCTAssertEqual(coverage[b34], ["animals", "magic", "music", "nature", "robots", "science",
                                        "sea", "sky", "space", "treasure", "jobs", "sports",
-                                       "history", "country", "city"])
+                                       "history", "country", "city",
+                                       // 26 Aralık 2026: dört yeni konu her banda girdi.
+                                       "dinosaurs", "pirates", "cars", "princesses"])
         // 23 Ekim 2026: `science` eklendi — titrek ışık ve yıldız taşı küratörlü
         // olgulara bağlandı ve "Bilim ve uzay" konusu açıldı.
         // 29 Ekim 2026: `jobs` eklendi — üç insan yol arkadaşı ve Pazar Yeri
@@ -110,12 +112,13 @@ final class InterestCatalogTests: XCTestCase {
         XCTAssertEqual(coverage[b56],
                        ["animals", "magic", "music", "nature", "robots", "sea",
                         "science", "treasure", "jobs", "space", "sky", "sports",
-                        "history", "country", "city"])
+                        "history", "country", "city",
+                        "dinosaurs", "pirates", "cars", "princesses"])
         // H1 (17 Kasım 2026): her bantta ulaşılan kelimeler beşten ona çıktı;
         // sınırlayan 3-4 bandıydı.
         XCTAssertEqual(BlueprintSelector().availableInterests(catalog: catalog).map(\.name),
-                       ["Hayvanlar", "Uzay", "Deniz", "Müzik", "Sihir", "Doğa", "Robotlar", "Spor",
-                        "Meslekler", "Bilim", "Tarih", "Ülkeler", "Şehirler", "Gökyüzü", "Hazine"])
+                       ["Hayvanlar", "Uzay", "Dinozorlar", "Prensesler", "Arabalar", "Deniz", "Müzik",
+                        "Sihir", "Doğa", "Robotlar", "Spor", "Korsanlar", "Meslekler", "Bilim", "Tarih", "Ülkeler", "Şehirler", "Gökyüzü", "Hazine"])
     }
 
     /// Deniz iki bantta da ulaşılabilir (22 Ekim 2026, ikinci ölçüm).
@@ -187,7 +190,15 @@ final class InterestCatalogTests: XCTestCase {
     /// Bir bantta masala ulaşmayan kelime uyarıdır, hata değil: ekranda
     /// gösterilmez, içerik hattına gider.
     func testAnUnreachableInterestIsAWarning() throws {
-        let report = try XCTUnwrap(ContentCatalogLoader().load().report.integrity)
+        // 26 Aralık 2026: dört yeni konuyla sözlükteki her sözcük her banda
+        // ulaşıyor, yani yayındaki katalog artık bu uyarıyı hiç vermiyor.
+        // Kuralın kendisi içeriksiz bir sözcükle sınanıyor.
+        let shipped = try XCTUnwrap(ContentCatalogLoader().load().report.integrity)
+        XCTAssertTrue(shipped.issues(withCode: "interest_unreachable_in_band").isEmpty)
+
+        let catalog = try catalog()
+        let report = CatalogIntegrityChecker().check(InterestFixtures.rebuilding(
+            catalog, interests: catalog.interests + [CatalogInterest(id: "volcanoes", name: "Yanardağlar")]))
         let unreachable = report.issues(withCode: "interest_unreachable_in_band")
         XCTAssertFalse(unreachable.isEmpty)
         XCTAssertTrue(unreachable.allSatisfy { $0.severity == .warning })

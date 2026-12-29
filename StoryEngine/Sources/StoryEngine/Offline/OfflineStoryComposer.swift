@@ -297,7 +297,7 @@ public struct OfflineStoryComposer: Sendable {
                 flush()
                 currentPage = step.pageNumber
             }
-            // E6: a special day's own lines take its opening and closing beats.
+            // E6: a special day's own lines take the beats it has lines for.
             let occasionLines = intent.occasion.map {
                 Self.occasionTemplates(for: step.beat, in: catalog, blueprint: blueprint, occasion: $0.kind)
             } ?? []
