@@ -1,0 +1,613 @@
+{
+  "work_id": "w_pako_the_pigeon_disappears_kasongo",
+  "analysis_version": "1",
+  "edition_id": "e_bookdash_pako_the_pigeon_disappears",
+  "page_boundary_source": "publisher_layout",
+  "text_stored": true,
+  "pages": [
+    {
+      "page": 1,
+      "spread": false,
+      "text": "This is Pako the Pigeon.\nPako goes,\n“Coo! Coo!”",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 9,
+        "sentences": 3,
+        "mean_sentence_words": 3,
+        "longest_sentence": 5,
+        "dialogue_ratio": 0.222,
+        "questions": 0,
+        "exclamations": 2,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "SETUP",
+      "emotion": "joy",
+      "emotion_intensity": 2,
+      "characters": [
+        "pako"
+      ],
+      "location": "open sky",
+      "action": "Pako is introduced and makes her pigeon call",
+      "change": "The pigeon and her call are introduced",
+      "question_created": "Who is Pako and what does she do?",
+      "page_turn_mechanism": [
+        "new_information"
+      ],
+      "page_turn_strength": 2,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "one large pigeon waving a wing against a pink sky"
+        ],
+        "only_in_image": "Pako seems to greet the reader with a raised wing.",
+        "functions": [
+          "expression"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [
+        "refrain"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 2,
+      "spread": false,
+      "text": "She flies and spreads out her wings.\nShe loves to fly over Namwayi and Dairine’s house as they play crisscross every day.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 22,
+        "sentences": 2,
+        "mean_sentence_words": 11,
+        "longest_sentence": 15,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "SETUP",
+      "emotion": "joy",
+      "emotion_intensity": 2,
+      "characters": [
+        "pako",
+        "namwayi",
+        "dairine"
+      ],
+      "location": "above the girls' house",
+      "action": "Pako flies over the house where two girls play a string game",
+      "change": "Her daily flight over the girls' house is set up as a routine",
+      "question_created": "Who are the girls she flies over?",
+      "page_turn_mechanism": [
+        "new_information"
+      ],
+      "page_turn_strength": 2,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "the house on the left, the girls holding a string on the right"
+        ],
+        "only_in_image": "The string game the text names is shown as two girls holding a long string.",
+        "functions": [
+          "environment",
+          "extends_text"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 3,
+      "spread": false,
+      "text": "Coo! Coo!\nPako! Pako!\nNamwayi and Dairine love to imitate Pako.\nThey spread their little hands and run around the house.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 21,
+        "sentences": 6,
+        "mean_sentence_words": 3.5,
+        "longest_sentence": 10,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 4,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "SETUP",
+      "emotion": "joy",
+      "emotion_intensity": 3,
+      "characters": [
+        "namwayi",
+        "dairine",
+        "pako",
+        "cat"
+      ],
+      "location": "around the house",
+      "action": "the girls run with arms out, copying Pako's call and calling her name",
+      "change": "The bond between the girls and the bird is shown through play",
+      "question_created": "Will this happen every day?",
+      "page_turn_mechanism": [
+        "pattern_continuation"
+      ],
+      "page_turn_strength": 2,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "the girls run with arms spread like wings; the cat stretches at the corner"
+        ],
+        "only_in_image": "The cat appears for the first time, quietly, at the edge of the play.",
+        "functions": [
+          "energetic_page",
+          "motif"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [
+        "character_behavior"
+      ],
+      "repetition": [
+        "refrain"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 4,
+      "spread": false,
+      "text": "One day, Pako did not fly over the house as usual.\nWhere could she be?",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 15,
+        "sentences": 2,
+        "mean_sentence_words": 7.5,
+        "longest_sentence": 11,
+        "dialogue_ratio": 0.0,
+        "questions": 1,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "PROBLEM",
+      "emotion": "anticipation",
+      "emotion_intensity": 3,
+      "characters": [
+        "pako"
+      ],
+      "location": "empty sky",
+      "action": "one day the bird does not come; the narrator asks where she could be",
+      "change": "The routine breaks: Pako is missing and the goal (find her) is named",
+      "question_created": "Where could Pako be?",
+      "page_turn_mechanism": [
+        "question"
+      ],
+      "page_turn_strength": 4,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "a spread of empty sky and clouds, no bird and no people"
+        ],
+        "only_in_image": "The emptiness itself: no bird anywhere in a sky full of clouds.",
+        "functions": [
+          "mood",
+          "quiet_page"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 5,
+      "spread": false,
+      "text": "Dairine, Namwayi and the cat looked for Pako in the garden,\nbut she was not there.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 16,
+        "sentences": 1,
+        "mean_sentence_words": 16,
+        "longest_sentence": 16,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "FIRST_ATTEMPT",
+      "emotion": "sadness",
+      "emotion_intensity": 2,
+      "characters": [
+        "namwayi",
+        "dairine",
+        "cat"
+      ],
+      "location": "the garden",
+      "action": "the girls and the cat search the bushes; she is not there",
+      "change": "First place searched fails",
+      "question_created": "Where else could she be?",
+      "page_turn_mechanism": [
+        "question"
+      ],
+      "page_turn_strength": 3,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "the girls peer into bushes, one with a hand to her chin; the cat pokes from the bushes"
+        ],
+        "only_in_image": "The searchers' puzzled faces; the cat is already part of the search.",
+        "functions": [
+          "expression"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [
+        "structure"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 6,
+      "spread": false,
+      "text": "They looked in the sky and they could not see Pako anywhere.\nThis made them very sad.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 17,
+        "sentences": 2,
+        "mean_sentence_words": 8.5,
+        "longest_sentence": 12,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "ESCALATION",
+      "emotion": "sadness",
+      "emotion_intensity": 4,
+      "characters": [
+        "namwayi",
+        "dairine",
+        "cat"
+      ],
+      "location": "looking up at the sky",
+      "action": "they scan the sky and cannot see her; they become very sad",
+      "change": "Second place searched fails and the sadness peaks",
+      "question_created": "Will they ever find her?",
+      "page_turn_mechanism": [
+        "emotional_curiosity"
+      ],
+      "page_turn_strength": 4,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "large close-up faces looking up; a tear in one girl's eye; the cat looks up too"
+        ],
+        "only_in_image": "A tear in one girl's eye.",
+        "functions": [
+          "expression",
+          "mood"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [
+        "structure"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 7,
+      "spread": false,
+      "text": "Cat called to Pako:\nMeow! Meow!",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 6,
+        "sentences": 2,
+        "mean_sentence_words": 3,
+        "longest_sentence": 5,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 2,
+        "direct_address": 0,
+        "sound_words": 2
+      },
+      "beat": "TURN",
+      "emotion": "anticipation",
+      "emotion_intensity": 3,
+      "characters": [
+        "cat"
+      ],
+      "location": "the yard",
+      "action": "the cat calls out loudly to Pako",
+      "change": "A new way to search: instead of looking, the cat calls",
+      "question_created": "Will Pako answer?",
+      "page_turn_mechanism": [
+        "question",
+        "anticipation"
+      ],
+      "page_turn_strength": 4,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "a big cat with mouth wide open; the call is set in large curved letters"
+        ],
+        "only_in_image": "The size of the call: the cat's whole face is an open mouth.",
+        "functions": [
+          "energetic_page"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [
+        "animal_behavior",
+        "exaggeration"
+      ],
+      "repetition": [
+        "refrain"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 8,
+      "spread": false,
+      "text": "Cat heard Pako reply, and followed the sound.\nCoo! Coo!",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 10,
+        "sentences": 3,
+        "mean_sentence_words": 3.33,
+        "longest_sentence": 8,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 2,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "CLIMAX",
+      "emotion": "excitement",
+      "emotion_intensity": 4,
+      "characters": [
+        "cat",
+        "pako"
+      ],
+      "location": "over the fence",
+      "action": "the cat hears Pako's answering call and leaps the fence to follow it",
+      "change": "The call is answered; the search has a direction",
+      "question_created": "What will the cat find over the fence?",
+      "page_turn_mechanism": [
+        "anticipation"
+      ],
+      "page_turn_strength": 4,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "a dotted arc shows the cat's jump; Pako's call comes from beyond the fence in a speech bubble"
+        ],
+        "only_in_image": "The cat's path over the fence, drawn as a dotted jump line.",
+        "functions": [
+          "energetic_page",
+          "extends_text"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [
+        "physical"
+      ],
+      "repetition": [
+        "refrain"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 9,
+      "spread": false,
+      "text": "Oh no! Pako was caught in a thicket.\nNot to worry, I have soft and tender paws. See!",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 18,
+        "sentences": 4,
+        "mean_sentence_words": 4.5,
+        "longest_sentence": 9,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 2,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "SOLUTION",
+      "emotion": "fear",
+      "emotion_intensity": 3,
+      "characters": [
+        "pako",
+        "cat"
+      ],
+      "location": "a thicket",
+      "action": "Pako is found stuck in a thicket; the cat reassures her that its paws are soft",
+      "change": "The find: Pako is located, but trapped",
+      "question_created": "Can the cat help without hurting her?",
+      "page_turn_mechanism": [
+        "danger"
+      ],
+      "page_turn_strength": 3,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "Pako sits among bare branches in a bush; the cat holds up a paw"
+        ],
+        "only_in_image": "The cat shows its paw while speaking, so the reassurance is also a gesture.",
+        "functions": [
+          "expression",
+          "extends_text"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 10,
+      "spread": false,
+      "text": "Cat gently took Pako to Namwayi and Dairine.\nThey could see that Pako had hurt her wing.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 17,
+        "sentences": 2,
+        "mean_sentence_words": 8.5,
+        "longest_sentence": 9,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "SOLUTION",
+      "emotion": "sadness",
+      "emotion_intensity": 3,
+      "characters": [
+        "cat",
+        "pako",
+        "namwayi",
+        "dairine"
+      ],
+      "location": "back at the house",
+      "action": "the cat gently brings Pako to the girls; they see her wing is hurt",
+      "change": "Pako is home, but injured",
+      "question_created": "Will her wing heal?",
+      "page_turn_mechanism": [
+        "emotional_curiosity"
+      ],
+      "page_turn_strength": 3,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "the cat walks with Pako tucked against it, the image echoing the cover"
+        ],
+        "only_in_image": "Pako's droopy eyes show she is hurt; the cat walks protectively beside her.",
+        "functions": [
+          "expression",
+          "repeats_text"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 11,
+      "spread": false,
+      "text": "Pako’s wing was very sore, but the girls took good care of her.\nWith Mum’s help, Namwayi and Dairine bandaged Pako’s wing to help her heal quickly.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 27,
+        "sentences": 2,
+        "mean_sentence_words": 13.5,
+        "longest_sentence": 14,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "SOLUTION",
+      "emotion": "love",
+      "emotion_intensity": 3,
+      "characters": [
+        "namwayi",
+        "dairine",
+        "mum",
+        "pako",
+        "cat"
+      ],
+      "location": "inside the home",
+      "action": "the girls care for Pako and, with their mother, bandage her wing",
+      "change": "The injury is tended; the girls act",
+      "question_created": "Will Pako fly again?",
+      "page_turn_mechanism": [
+        "anticipation"
+      ],
+      "page_turn_strength": 2,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "the girls hug each other while watching; Mum holds Pako on a little table, wing bandaged"
+        ],
+        "only_in_image": "The bandaged wing is shown, not described.",
+        "functions": [
+          "expression"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 12,
+      "spread": false,
+      "text": "Coo! Coo!\nWhen Pako healed, she flew home. But she would fly to the girls’ window each morning.\nThe girls would shout, “Good morning Pako!”\nMeow! Meow!",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 27,
+        "sentences": 7,
+        "mean_sentence_words": 3.86,
+        "longest_sentence": 10,
+        "dialogue_ratio": 0.111,
+        "questions": 0,
+        "exclamations": 5,
+        "direct_address": 0,
+        "sound_words": 2
+      },
+      "beat": "ENDING",
+      "emotion": "joy",
+      "emotion_intensity": 3,
+      "characters": [
+        "pako",
+        "namwayi",
+        "dairine",
+        "cat"
+      ],
+      "location": "the girls' bedroom window",
+      "action": "Pako heals, flies home, and now visits the girls' window every morning; everyone greets each other",
+      "change": "The routine returns, now as a closer, daily greeting",
+      "question_created": null,
+      "page_turn_mechanism": [],
+      "page_turn_strength": null,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "Pako at a window with yellow curtains; girls on a bed; the cat answers with its own call"
+        ],
+        "only_in_image": "The cat joins the morning greeting with its own call, a quiet callback to how it found her.",
+        "functions": [
+          "motif",
+          "repeats_text"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [
+        "animal_behavior"
+      ],
+      "repetition": [
+        "callback",
+        "refrain"
+      ],
+      "label": "OBSERVED"
+    }
+  ]
+}

@@ -281,12 +281,28 @@ enum StoryStatus: String, Codable {
     }
 }
 
+/// Tam sayfa resmin üstündeki yazının rengi ve yeri. Resim yazıya boş yer
+/// bırakarak çizilir; o yer burada söylenir.
+struct StoryPagePicture: Codable, Equatable {
+    enum Ink: String, Codable { case light, dark }
+    enum Side: String, Codable { case top, bottom }
+
+    let ink: Ink
+    let text: Side
+    /// Yazıya ayrılan boş yerin resimle buluştuğu yükseklik, resmin oranında: 0 üst, 1 alt.
+    var textEdge: Double? = nil
+    /// Telefonda yanlar kesilince görünür kalan yer: 0 sol, 1 sağ. Boşsa ortası.
+    var focusX: Double? = nil
+}
+
 /// İsteğe bağlı, kitapla saklanan resim yönergesi. Rol ham metin tutulur:
 /// gelecekte eklenen bir rol eski uygulamada bütün kitaplığı bozamaz.
 struct StoryPageArt: Codable, Equatable {
     let role: String
     let altText: String?
     let sourceID: String?
+    /// Tam sayfa resim: yazı resmin üstündedir (27 Aralık 2026).
+    let picture: StoryPagePicture?
 
     let hasBundledMetadata: Bool
     let schemaVersion: Int?
@@ -302,6 +318,7 @@ struct StoryPageArt: Codable, Equatable {
     let catalogVersion: String?
 
     init(role: String, altText: String?, sourceID: String?,
+         picture: StoryPagePicture? = nil,
          schemaVersion: Int? = nil,
          assetRevision: Int? = nil,
          assetDigest: String? = nil,
@@ -316,6 +333,7 @@ struct StoryPageArt: Codable, Equatable {
         self.role = role
         self.altText = altText
         self.sourceID = sourceID
+        self.picture = picture
         self.schemaVersion = schemaVersion
         self.assetRevision = assetRevision
         self.assetDigest = assetDigest
@@ -334,7 +352,7 @@ struct StoryPageArt: Codable, Equatable {
 
     private enum CodingKeys: String, CodingKey {
         case hasBundledMetadata
-        case role, altText, sourceID, schemaVersion, assetRevision, assetDigest, styleRevision, bundledFileName, subjectID, subjectState, variantIDs, authoredSourceFingerprint, bindingPolicyVersion, catalogVersion
+        case role, altText, sourceID, picture, schemaVersion, assetRevision, assetDigest, styleRevision, bundledFileName, subjectID, subjectState, variantIDs, authoredSourceFingerprint, bindingPolicyVersion, catalogVersion
     }
 
     init(from decoder: Decoder) throws {
@@ -342,6 +360,7 @@ struct StoryPageArt: Codable, Equatable {
         role = (try? values?.decode(String.self, forKey: .role)) ?? ""
         altText = try? values?.decode(String.self, forKey: .altText)
         sourceID = try? values?.decode(String.self, forKey: .sourceID)
+        picture = try? values?.decode(StoryPagePicture.self, forKey: .picture)
         let bundleKeys: [CodingKeys] = [.schemaVersion, .assetRevision, .assetDigest, .styleRevision,
             .bundledFileName, .subjectID, .subjectState, .variantIDs, .authoredSourceFingerprint,
             .bindingPolicyVersion, .catalogVersion]

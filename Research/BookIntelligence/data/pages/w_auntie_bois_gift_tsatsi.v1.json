@@ -1,0 +1,620 @@
+{
+  "work_id": "w_auntie_bois_gift_tsatsi",
+  "analysis_version": "1",
+  "edition_id": "e_bookdash_auntie_bois_gift",
+  "page_boundary_source": "publisher_layout",
+  "text_stored": true,
+  "pages": [
+    {
+      "page": 1,
+      "spread": false,
+      "text": "Kopano and Rea are going to town for the first time ever!",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 12,
+        "sentences": 1,
+        "mean_sentence_words": 12,
+        "longest_sentence": 12,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 1,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "SETUP",
+      "emotion": "excitement",
+      "emotion_intensity": 2,
+      "characters": [
+        "Kopano",
+        "Rea",
+        "Mama"
+      ],
+      "location": "family living room",
+      "action": "Mama announces the trip",
+      "change": "Two sisters learn they are going to town for the first time",
+      "question_created": "What will they find in town?",
+      "page_turn_mechanism": [
+        "anticipation"
+      ],
+      "page_turn_strength": 2,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "Mama in a living room gestures towards the two sisters"
+        ],
+        "only_in_image": "Mama is the speaker of the announcement only in the picture; the older sister wears round glasses and a crown shirt, the younger one has bunches, which lets the listener tell the two apart later (the text never describes them).",
+        "functions": [
+          "expression",
+          "environment"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 2,
+      "spread": false,
+      "text": "“Remember to fasten your seatbelts,” Mama says.\n“Auntie Boi has sent you girls a gift and we’re going to collect it at the big post office in town.”\n“We can’t wait to see the gift Mama,” the girls say and off they go.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 43,
+        "sentences": 3,
+        "mean_sentence_words": 14.33,
+        "longest_sentence": 21,
+        "dialogue_ratio": 0.791,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 2,
+        "sound_words": 0
+      },
+      "beat": "HOOK",
+      "emotion": "anticipation",
+      "emotion_intensity": 3,
+      "characters": [
+        "Kopano",
+        "Rea",
+        "Mama"
+      ],
+      "location": "outside the house, in the car",
+      "action": "seatbelts fastened, car leaves",
+      "change": "The reason for the trip is given: an aunt has sent a gift to collect at the post office, and they set off",
+      "question_created": "What is the gift?",
+      "page_turn_mechanism": [
+        "question",
+        "anticipation"
+      ],
+      "page_turn_strength": 3,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "yellow car outside the house; vignette of hands clicking a seatbelt"
+        ],
+        "only_in_image": "A round inset shows two hands clicking a seatbelt; the car is drawn with three silhouettes, so the family is seen only as shapes during the whole drive.",
+        "functions": [
+          "motif",
+          "repeats_text",
+          "environment"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 3,
+      "spread": false,
+      "text": "“The Nelson Mandela Bridge leads us into town,” Mama says.\n“Mhhmm, Nelson Mandela Bridge,” Kopano says.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 16,
+        "sentences": 2,
+        "mean_sentence_words": 8,
+        "longest_sentence": 10,
+        "dialogue_ratio": 0.75,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "SETUP",
+      "emotion": "wonder",
+      "emotion_intensity": 2,
+      "characters": [
+        "Kopano",
+        "Mama"
+      ],
+      "location": "bridge into town",
+      "action": "driving over the bridge",
+      "change": "The car crosses a named bridge into the city; the elder sister repeats the name back",
+      "question_created": null,
+      "page_turn_mechanism": [
+        "pattern_continuation"
+      ],
+      "page_turn_strength": 2,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "the car on a bridge, city skyline behind"
+        ],
+        "only_in_image": "The city skyline with a telecom tower and sun glare appears; the car is still shown only in silhouette.",
+        "functions": [
+          "environment",
+          "scale"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [
+        "phrase"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 4,
+      "spread": false,
+      "text": "“Look,” Rea says to Kopano, “so many tall buildings.”\n“Mhhmm, do you think our gift is tall too Rea?” Kopano asks.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 21,
+        "sentences": 3,
+        "mean_sentence_words": 7,
+        "longest_sentence": 10,
+        "dialogue_ratio": 0.714,
+        "questions": 1,
+        "exclamations": 0,
+        "direct_address": 1,
+        "sound_words": 0
+      },
+      "beat": "DISCOVERY",
+      "emotion": "curiosity",
+      "emotion_intensity": 2,
+      "characters": [
+        "Kopano",
+        "Rea"
+      ],
+      "location": "city street with office blocks",
+      "action": "pointing out the window, guessing",
+      "change": "First sight on the way (tall buildings) becomes the first guess: is the gift tall?",
+      "question_created": "Is the gift tall?",
+      "page_turn_mechanism": [
+        "question",
+        "pattern_continuation"
+      ],
+      "page_turn_strength": 3,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "the car passes tall office blocks"
+        ],
+        "only_in_image": "People are drawn at the windows of the office block, small figures watching the street.",
+        "functions": [
+          "environment",
+          "scale"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [
+        "structure",
+        "predictable_pattern"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 5,
+      "spread": false,
+      "text": "“Look,” Kopano says to Rea, “so many fruits and vegetables.”\n“Mhhmm, do you think our gift tastes yummy?” Rea asks Kopano.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 21,
+        "sentences": 3,
+        "mean_sentence_words": 7,
+        "longest_sentence": 10,
+        "dialogue_ratio": 0.667,
+        "questions": 1,
+        "exclamations": 0,
+        "direct_address": 1,
+        "sound_words": 0
+      },
+      "beat": "DISCOVERY",
+      "emotion": "curiosity",
+      "emotion_intensity": 2,
+      "characters": [
+        "Kopano",
+        "Rea"
+      ],
+      "location": "street market",
+      "action": "passing a fruit stall, guessing",
+      "change": "Second sight (a fruit stall) becomes the second guess: does the gift taste good?",
+      "question_created": "Is the gift something to eat?",
+      "page_turn_mechanism": [
+        "question",
+        "pattern_continuation"
+      ],
+      "page_turn_strength": 3,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "a fruit stall, a hand paying with a banknote; small car vignette"
+        ],
+        "only_in_image": "A close-up of a hand paying a banknote at the stall: a small trade scene the text does not mention; a round car inset keeps the journey visible.",
+        "functions": [
+          "extends_text",
+          "environment",
+          "motif"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [
+        "structure",
+        "predictable_pattern"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 6,
+      "spread": false,
+      "text": "“Look,” Rea says to Kopano, “traditional clothes!”\n“Mhhmm, do you think Auntie Boi bought us traditional clothes?” Kopano asks.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 19,
+        "sentences": 3,
+        "mean_sentence_words": 6.33,
+        "longest_sentence": 10,
+        "dialogue_ratio": 0.684,
+        "questions": 1,
+        "exclamations": 1,
+        "direct_address": 1,
+        "sound_words": 0
+      },
+      "beat": "DISCOVERY",
+      "emotion": "curiosity",
+      "emotion_intensity": 2,
+      "characters": [
+        "Kopano",
+        "Rea"
+      ],
+      "location": "shop window",
+      "action": "passing a dress shop, guessing",
+      "change": "Third sight (a dress shop) becomes the third guess: traditional clothes?",
+      "question_created": "Is the gift clothes?",
+      "page_turn_mechanism": [
+        "question",
+        "pattern_continuation"
+      ],
+      "page_turn_strength": 3,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "the car passes a shop window of patterned dresses"
+        ],
+        "only_in_image": "Patterned dresses on mannequins behind glass with an OPEN sign.",
+        "functions": [
+          "environment",
+          "repeats_text"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [
+        "structure",
+        "predictable_pattern"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 7,
+      "spread": false,
+      "text": "“Wow, it’s like one big party,” Kopano and Rea say.\n“Maybe your gift sings a loud song,” Mama says smiling.\n“Mhhmm, we love loud songs,” the girls say.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 28,
+        "sentences": 3,
+        "mean_sentence_words": 9.33,
+        "longest_sentence": 10,
+        "dialogue_ratio": 0.643,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 1,
+        "sound_words": 0
+      },
+      "beat": "ESCALATION",
+      "emotion": "joy",
+      "emotion_intensity": 3,
+      "characters": [
+        "Kopano",
+        "Rea",
+        "Mama"
+      ],
+      "location": "electronics shop with loudspeakers",
+      "action": "hearing loud music, Mama guessing",
+      "change": "Loud music outside a shop; this time Mama joins the game with a playful guess and the girls agree",
+      "question_created": "Could the gift make music?",
+      "page_turn_mechanism": [
+        "pattern_continuation",
+        "humor"
+      ],
+      "page_turn_strength": 3,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "loud speakers outside an electronics shop"
+        ],
+        "only_in_image": "Zig-zag sound lines burst out of a big speaker; the noise is drawn, not written as a sound word.",
+        "functions": [
+          "energetic_page",
+          "extends_text"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [
+        "exaggeration"
+      ],
+      "repetition": [
+        "structure"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 8,
+      "spread": false,
+      "text": "“We are here!” Mama says.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 5,
+        "sentences": 2,
+        "mean_sentence_words": 2.5,
+        "longest_sentence": 3,
+        "dialogue_ratio": 0.6,
+        "questions": 0,
+        "exclamations": 1,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "TURN",
+      "emotion": "anticipation",
+      "emotion_intensity": 3,
+      "characters": [
+        "Mama"
+      ],
+      "location": "outside the post office",
+      "action": "car stops at the post office",
+      "change": "They arrive at the post office",
+      "question_created": "Now they will get the box: what is in it?",
+      "page_turn_mechanism": [
+        "anticipation"
+      ],
+      "page_turn_strength": 4,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "the car stops at the post office"
+        ],
+        "only_in_image": "The post office front with its envelope sign and OPEN door; a nearly empty page with a single short line slows the pace before the box scene.",
+        "functions": [
+          "environment",
+          "quiet_page"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 9,
+      "spread": false,
+      "text": "“Do you think it’s tall like the buildings we saw?” Rea asks.\n“No,” Kopano says. Rea takes the box and smells it.\n“Do you think it tastes yummy like the fruit and veg we saw?”\n“No,” Rea says.\nKopano shakes the box again. “It doesn’t make a loud noise like the speakers we passed.”\n“And I don’t think it’s traditional clothes either,” Rea says.\nSHAKE! SHAKE! SHAKE! RATTLE!",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 68,
+        "sentences": 13,
+        "mean_sentence_words": 5.23,
+        "longest_sentence": 13,
+        "dialogue_ratio": 0.647,
+        "questions": 2,
+        "exclamations": 4,
+        "direct_address": 2,
+        "sound_words": 0
+      },
+      "beat": "ESCALATION",
+      "emotion": "curiosity",
+      "emotion_intensity": 3,
+      "characters": [
+        "Kopano",
+        "Rea"
+      ],
+      "location": "inside the post office",
+      "action": "shaking and smelling the box",
+      "change": "Holding the box, the sisters test each earlier guess with their senses (size, smell, shake) and rule all four out",
+      "question_created": "If it is none of these, what is it?",
+      "page_turn_mechanism": [
+        "question",
+        "anticipation"
+      ],
+      "page_turn_strength": 4,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "Kopano shakes the box with a Kenyan flag sticker"
+        ],
+        "only_in_image": "The box carries a Kenyan flag sticker (also on the cover): an attentive listener can see where the gift comes from before anyone says so; the shaker grins with eyes closed and tongue out.",
+        "functions": [
+          "expression",
+          "motif",
+          "extends_text"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [
+        "physical"
+      ],
+      "repetition": [
+        "callback"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 10,
+      "spread": false,
+      "text": "Kopano and Rea sit down right there on the floor of the post office and open the box.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 18,
+        "sentences": 1,
+        "mean_sentence_words": 18,
+        "longest_sentence": 18,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "CLIMAX",
+      "emotion": "anticipation",
+      "emotion_intensity": 4,
+      "characters": [
+        "Kopano",
+        "Rea"
+      ],
+      "location": "post office floor",
+      "action": "kneeling to open the box",
+      "change": "They sit down on the post office floor and open the box",
+      "question_created": "What is inside?",
+      "page_turn_mechanism": [
+        "reveal",
+        "anticipation"
+      ],
+      "page_turn_strength": 5,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "the girls kneel beside the box inside the post office"
+        ],
+        "only_in_image": "The picture repeats the cover composition almost exactly (elder sister kneeling, box between, younger sister with hand at mouth), so the book has caught up with its cover at the moment before the reveal; the box is still closed.",
+        "functions": [
+          "expression",
+          "motif"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [
+        "callback"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 11,
+      "spread": false,
+      "text": "“Those are Maasai dolls,” Mama says to the girls.\n“Maasai dolls from Kenya,” Kopano says.\n“We love these dolls!” Rea says.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 21,
+        "sentences": 4,
+        "mean_sentence_words": 5.25,
+        "longest_sentence": 9,
+        "dialogue_ratio": 0.571,
+        "questions": 0,
+        "exclamations": 1,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "SOLUTION",
+      "emotion": "joy",
+      "emotion_intensity": 4,
+      "characters": [
+        "Kopano",
+        "Rea",
+        "Mama"
+      ],
+      "location": "post office floor",
+      "action": "taking the dolls out",
+      "change": "The gift is revealed: two dolls; Mama names what they are, the elder sister adds the country, the younger says they love them",
+      "question_created": null,
+      "page_turn_mechanism": [
+        "reveal"
+      ],
+      "page_turn_strength": 4,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "two dolls in the open box"
+        ],
+        "only_in_image": "Only the picture shows what the dolls look like (checked cloaks, beaded collars, smiling faces) and that there are exactly two, one for each sister.",
+        "functions": [
+          "reveal",
+          "extends_text"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 12,
+      "spread": false,
+      "text": "Mama takes a picture of the girls and sends it to Auntie Boi.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 13,
+        "sentences": 1,
+        "mean_sentence_words": 13,
+        "longest_sentence": 13,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "ENDING",
+      "emotion": "joy",
+      "emotion_intensity": 4,
+      "characters": [
+        "Kopano",
+        "Rea",
+        "Mama"
+      ],
+      "location": "post office",
+      "action": "jumping with the dolls, photo taken",
+      "change": "Mama photographs the delighted girls and sends the picture to the aunt",
+      "question_created": null,
+      "page_turn_mechanism": [
+        "none"
+      ],
+      "page_turn_strength": null,
+      "page_turn_note": "Last story page; the book closes on a single-doll vignette.",
+      "illustration": {
+        "available": true,
+        "notes": [
+          "the girls jump with the dolls while Mama photographs them"
+        ],
+        "only_in_image": "The girls leap in the air holding the dolls, eyes shut with delight; packing chips are scattered from the open box; a passer-by watches through the window. The joy is drawn, the text only reports the photo.",
+        "functions": [
+          "expression",
+          "energetic_page"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [],
+      "label": "OBSERVED"
+    }
+  ]
+}

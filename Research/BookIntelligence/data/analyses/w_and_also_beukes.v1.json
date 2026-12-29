@@ -1,0 +1,338 @@
+{
+  "work_id": "w_and_also_beukes",
+  "analysis_version": "1",
+  "edition_id": "e_bookdash_and_also",
+  "status": "complete",
+  "analyst": "book-research",
+  "analyzed_at": "2026-12-01T08:08:21Z",
+  "completeness": "full",
+  "summary_paraphrase": "Thabo turns his bed, the school taxi and the playground into adventures, and each time his little sister Keitu adds something with a cheerful 'yes, and also'; each time he says no. When she becomes a lion he suddenly sees the idea, joins her, and from then on they build their games together, until he is using her phrase himself. At night in the bedroom he thanks her for the day and she proposes they play again tomorrow.",
+  "beats": [
+    {
+      "beat": "SETUP",
+      "start_page": 1,
+      "end_page": 1,
+      "intensity": 3,
+      "function": "the boy who pretends"
+    },
+    {
+      "beat": "PROBLEM",
+      "start_page": 2,
+      "end_page": 6,
+      "intensity": 3,
+      "function": "three rounds of her addition and his refusal"
+    },
+    {
+      "beat": "TURN",
+      "start_page": 7,
+      "end_page": 7,
+      "intensity": 4,
+      "function": "he sees the idea and says yes"
+    },
+    {
+      "beat": "SOLUTION",
+      "start_page": 8,
+      "end_page": 10,
+      "intensity": 4,
+      "function": "playing together, he adopts her phrase"
+    },
+    {
+      "beat": "CLIMAX",
+      "start_page": 11,
+      "end_page": 11,
+      "intensity": 5,
+      "function": "wordless shared fantasy"
+    },
+    {
+      "beat": "ENDING",
+      "start_page": 12,
+      "end_page": 12,
+      "intensity": 2,
+      "function": "night in the bedroom, invitation for tomorrow"
+    }
+  ],
+  "beat_positions": {
+    "SETUP": 0.0,
+    "PROBLEM": 0.091,
+    "TURN": 0.545,
+    "SOLUTION": 0.636,
+    "CLIMAX": 0.909,
+    "ENDING": 1.0
+  },
+  "characters": [
+    {
+      "id": "thabo",
+      "name": "Thabo",
+      "role": "protagonist",
+      "age": "school age, about 7 (picture: school uniform)",
+      "personality": "imaginative, possessive of his games",
+      "desire": "(inferred) to play his own pretend games his own way",
+      "fear": "(inferred) having his game taken over by his little sister",
+      "change": "from refusing his sister to building games with her",
+      "relation_to_protagonist": "self",
+      "humor_source": "his flat no against her enthusiasm",
+      "tension_source": "his refusals"
+    },
+    {
+      "id": "keitu",
+      "name": "Keitu",
+      "role": "companion",
+      "age": "younger sister",
+      "personality": "enthusiastic, persistent, generous",
+      "desire": "to play with her brother",
+      "change": "none; she keeps offering",
+      "relation_to_protagonist": "little sister",
+      "humor_source": "her ever bigger additions and her 'I know!'",
+      "tension_source": null
+    },
+    {
+      "id": "schoolchildren",
+      "name": "other children",
+      "role": "community",
+      "relation_to_protagonist": "turned into crocodiles in his game"
+    }
+  ],
+  "protagonist_agency": 4,
+  "emotional_curve": [
+    3,
+    2,
+    3,
+    2,
+    3,
+    3,
+    4,
+    4,
+    4,
+    4,
+    5,
+    2
+  ],
+  "humor_notes": "Humour comes from the split pictures (an ordinary taxi and a spaceship in one vehicle), from Keitu's escalating additions against Thabo's flat refusals, and from her confident 'I know!' when he finally agrees.",
+  "repetition": [
+    {
+      "type": "refrain",
+      "description": "the sister's 'yes, and also' answer, later taken up by Thabo",
+      "pages": [
+        2,
+        4,
+        6,
+        9,
+        10,
+        12
+      ],
+      "functions": [
+        "participation",
+        "anticipation",
+        "memory"
+      ],
+      "effective": true,
+      "why": "a listener can join in by the second round, and the change is shown by who says it"
+    },
+    {
+      "type": "phrase",
+      "description": "Thabo's short refusal line",
+      "pages": [
+        2,
+        4,
+        6
+      ],
+      "functions": [
+        "anticipation",
+        "humor"
+      ],
+      "effective": true,
+      "why": "three identical refusals set up the surprise of the fourth answer"
+    },
+    {
+      "type": "structure",
+      "description": "he pretends, she adds, he refuses, across three settings of a school day",
+      "pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "functions": [
+        "rhythm",
+        "anticipation"
+      ],
+      "effective": true,
+      "why": "a rule-of-three pattern broken on the fourth beat"
+    },
+    {
+      "type": "callback",
+      "description": "the bedroom of the opening returns at night",
+      "pages": [
+        1,
+        12
+      ],
+      "functions": [
+        "comfort"
+      ],
+      "effective": true,
+      "why": "frames the day and quiets the ending"
+    }
+  ],
+  "visual_storytelling": {
+    "available": true,
+    "notes": [
+      "Split spreads carry the conflict: the pretend world and the real world share one picture, and whoever refuses the game is drawn on the real side.",
+      "The turn (page 7) is the first unsplit spread; the agreement is shown by the layout before any words say it.",
+      "Page 11 is wordless and the most crowded spread: the climax of their shared imagination is left entirely to the picture.",
+      "The day runs from sunrise in the bedroom to moonlight in the same bedroom."
+    ]
+  },
+  "strengths": [
+    "a participatory refrain whose speaker changes, so the character change is heard, not explained",
+    "the conflict and its resolution are between two children, no adult steps in",
+    "very short sentences and a clear rule of three suit early listeners"
+  ],
+  "weaknesses": [
+    "why Thabo changes his mind is not said; the reader must infer it from the lion picture",
+    "Keitu does not change at all; her persistence is simply rewarded"
+  ],
+  "anti_patterns": [
+    {
+      "id": "resolves_too_quickly",
+      "pages": [
+        7
+      ],
+      "note": "the change of heart happens in one spread with no stated reason; acceptable at this length, but it carries no cause in the text"
+    }
+  ],
+  "child_appeal_heuristic": {
+    "label": "Research heuristic — not validated",
+    "scores": {
+      "curiosity": 3,
+      "humor": 4,
+      "participation": 5,
+      "emotional_identification": 4,
+      "surprise": 4,
+      "character_warmth": 4,
+      "agency": 4,
+      "visual_novelty": 5,
+      "predictability_balance": 4,
+      "resolution_satisfaction": 4
+    },
+    "rationale": "Scores are the analyst's reading of the pages, not observations of children. Participation scored for the join-in refrain; identification for sibling play."
+  },
+  "content_flags": [],
+  "age_suitability": {
+    "magicpaper": "suitable",
+    "notes": "Pretend sharks, crocodiles and dinosaurs are drawn as friendly and stay inside the game; nothing frightening or imitable beyond climbing playground bars."
+  },
+  "metrics": {
+    "computed_by": "cli",
+    "pages": 12,
+    "total_words": 163,
+    "words_per_page": {
+      "min": 0,
+      "median": 14.0,
+      "max": 24
+    },
+    "mean_sentence_words": 4.41,
+    "longest_sentence": 11,
+    "type_token_ratio": 0.448,
+    "dialogue_ratio": 0.479,
+    "questions": 0,
+    "questions_per_page": 0.0,
+    "direct_address": 1,
+    "sound_words": 0,
+    "lexicon_note": "direct_address and sound_words are lexicon counts: a floor, not a measure. direct_address counts second-person words anywhere, dialogue included — it is not narrator-to-reader address",
+    "repetition": {
+      "repeated_phrases": {
+        "keitu says yes and also": 5,
+        "and also we": 3,
+        "his little sister keitu says yes": 3,
+        "little sister keitu says yes and": 3,
+        "no says thabo": 3,
+        "sister keitu says yes and also": 3,
+        "keitu says yes and also watch": 2,
+        "keitu says yes and also we": 2,
+        "says yes and also watch out": 2,
+        "thabo pretends that": 2,
+        "thabo pretends the": 2,
+        "yes and also watch out for": 2
+      },
+      "refrains": {
+        "his little sister keitu says yes": 3,
+        "no says thabo": 3,
+        "keitu says yes": 2
+      },
+      "top_sentence_openers": {
+        "thabo": 7,
+        "and": 6,
+        "keitu": 4,
+        "his": 3,
+        "no": 3
+      },
+      "end_rhyme_pairs": 0,
+      "end_rhyme_note": "heuristic: consecutive lines sharing a final two letters"
+    }
+  },
+  "_template_help": {
+    "beats": "[{beat, start_page, end_page, intensity 0-5, function}] — research beats from vocab",
+    "characters": "[{id, name, role, age, personality, desire, fear, goal, problem, strengths, weakness, change, relation_to_protagonist, humor_source, tension_source}]",
+    "repetition": "[{type, description, pages, functions[], effective: true|false|null, why}]",
+    "anti_patterns": "[{id, pages, note}]",
+    "child_appeal_heuristic": "scores 1-5 per appeal dimension; label is set by the CLI"
+  },
+  "craft": {
+    "causal_chain": [
+      {
+        "cause": "Thabo turns everyday places into pretend adventures",
+        "effect": "his little sister joins each one with an addition",
+        "pages": [
+          1,
+          5
+        ],
+        "driver": "peer"
+      },
+      {
+        "cause": "Thabo wants the game his way",
+        "effect": "he refuses three times and drops out of each pretend world",
+        "pages": [
+          2,
+          6
+        ],
+        "driver": "protagonist"
+      },
+      {
+        "cause": "Keitu keeps playing alone as a lion",
+        "effect": "Thabo sees the idea and says yes",
+        "pages": [
+          6,
+          7
+        ],
+        "driver": "protagonist"
+      },
+      {
+        "cause": "they now play the same game",
+        "effect": "her additions help him and he starts adding in her way",
+        "pages": [
+          8,
+          11
+        ],
+        "driver": "protagonist"
+      },
+      {
+        "cause": "the day of shared play ends",
+        "effect": "he thanks her and she invites him to play again tomorrow",
+        "pages": [
+          12
+        ],
+        "driver": "peer"
+      }
+    ],
+    "ending": {
+      "type": "change_of_heart",
+      "answers": "will Thabo let his sister into his pretend games",
+      "last_page_move": "back in the opening bedroom at night, the sister turns the refrain into an invitation for tomorrow",
+      "returns_to_opening": true,
+      "pages_after_resolution": 5
+    },
+    "writer_note": "Show a change of heart by who speaks the refrain: a line the companion says while the child refuses becomes the child's own line after the turn. For MagicPaper the child makes the choice to say yes (no adult), the refrain is a positive joinable line declared in the blueprint (m003), and in text-only tales the split world is said in one short line ('but the bed was just a bed again'); in bedtime mode close on the quiet bedroom, not on the wild climax."
+  }
+}

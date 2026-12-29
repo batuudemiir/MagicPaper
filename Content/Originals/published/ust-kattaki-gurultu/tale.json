@@ -1,0 +1,31 @@
+{
+  "id": "5BDDD914-4F5B-538A-8E82-C796FAA219E2",
+  "slug": "ust-kattaki-gurultu",
+  "title": "Üst Kattaki Gürültü",
+  "mode": "adventure",
+  "format": "picture",
+  "ageMin": 7,
+  "ageMax": 8,
+  "minutes": 6,
+  "summary": "Her akşam saat sekizde tavandan \"güm\" diye bir ses gelir. Defne sesleri sayar, Can yukarıda bir dev olduğunu düşünür.",
+  "characters": [
+    "Defne",
+    "Can",
+    "Melahat Hanım"
+  ],
+  "pages": [
+    "Her akşam saat sekizde tavandan bir ses gelirdi. Güm. Güm. Güm güm güm.\n\nMasanın üstündeki lamba sallanırdı.",
+    "\"Yukarıda bir dev yaşıyor,\" dedi Can.\n\nAblası Defne bir defter açtı. O akşamdan sonra bütün gümleri saydı.",
+    "Pazartesi on iki güm. Salı on iki güm. Çarşamba on üç güm.\n\n\"Birini şaşırmış,\" dedi Defne.",
+    "Perşembe akşamı merdiveni çıktılar. Can fenerini almıştı, Defne defterini.\n\nCan her basamakta \"önce sen\" dedi.",
+    "Kapının önünde bir çift ayakkabı duruyordu. Topuklarında demir vardı ve çok küçüktüler.\n\n\"Ayağı küçük bir dev,\" diye fısıldadı Can.",
+    "Kapı aralıktı. İçeride yaşlı bir kadın halıyı kenara yuvarlamış, dans ediyordu.\n\nGüm. Güm. Güm güm güm.",
+    "Kadın onları gördü, durdu. \"Eyvah, çok mu ses yaptım?\"\n\nDefne defteri uzattı. \"Çarşamba günü birini fazla vurmuşsunuz.\"",
+    "Kadın deftere baktı. \"Doğru,\" dedi. \"On ikide duracağıma bir daha vuruyorum. Yirmi yaşımdan beri!\"\n\nAdı Melahat Hanım'dı.",
+    "Cumartesi mahalle şenliğinde dans edecekti.\n\n\"Ben sayarım,\" dedi Defne.\n\n\"Ben de on ikide dur derim,\" dedi Can.",
+    "Cuma akşamı üçü birlikte çalıştı. Güm. Güm. Güm güm güm.\n\nBu kez aşağıdan ses geldi. Babaları süpürgeyle tavana vuruyordu.",
+    "Şenlikte Melahat Hanım tam on ikide durdu. Meydan sessizdi. Can heyecandan ayağını yere vurdu. Güm! On üç.\n\nMelahat Hanım ona döndü ve bir daha vurdu. Güm! On dört.",
+    "Pazar akşamı saat sekizde tavandan ses gelmedi. Kapı çaldı.\n\nMelahat Hanım iki çift küçük ayakkabı getirmişti. Topuklarında demir vardı."
+  ],
+  "publishDate": "2026-12-29"
+}

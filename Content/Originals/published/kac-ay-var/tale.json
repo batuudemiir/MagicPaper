@@ -1,0 +1,28 @@
+{
+  "id": "F95CAA4A-0CB3-5982-A5DD-BA58F3049334",
+  "slug": "kac-ay-var",
+  "title": "Kaç Ay Var?",
+  "mode": "bedtime",
+  "format": "picture",
+  "ageMin": 3,
+  "ageMax": 4,
+  "minutes": 3,
+  "summary": "Minik gökte bir ay sayar. Sonra gölde, fincanda ve gözlükte de birer ay bulur. Derken bir bulut gelir.",
+  "characters": [
+    "Minik",
+    "Ayşe Teyze",
+    "Profesör Ayı",
+    "Yıldız Treni"
+  ],
+  "pages": [
+    "Minik pencereden baktı. Gökte bir ay vardı.\n\n\"Bir,\" dedi.",
+    "Ayna Göl'ün buzunda bir ay daha parlıyordu.\n\n\"İki,\" dedi.",
+    "Ayşe Teyze ıhlamurunu masaya koydu. Fincanda küçücük bir ay yüzüyordu.\n\n\"Üç,\" dedi Minik.",
+    "Profesör Ayı kubbeden indi. Gözlüğünün iki camında iki ay vardı.\n\n\"Dört, beş!\"",
+    "Sonra bir bulut geldi, gökteki ayı kapattı.\n\nGöldeki, fincandaki, gözlükteki aylar da gitti.",
+    "Minik karanlığa baktı. Rayların ucunda sarı, yuvarlak bir ışık belirdi.\n\n\"Bir tane buldum!\"",
+    "Yıldız Treni geldi. Minik ön lambaya yaklaştı, burnu ısındı.\n\n\"Bu ay sıcakmış,\" dedi.",
+    "Tren uzun bir düdük çalıp gitti. Ayşe Teyze feneri söndürdü.\n\nBulut açıldı, beş ay geri geldi. Minik uyuyordu."
+  ],
+  "publishDate": "2026-12-29"
+}

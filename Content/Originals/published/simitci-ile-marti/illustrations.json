@@ -1,0 +1,116 @@
+{
+  "styleReference": "published/dudugunu-unutan-tren, dik 2:3 sayfa",
+  "generator": "Muse Image 2 (ElevenLabs), 29 Aralık 2026",
+  "pages": [
+    {
+      "page": 1,
+      "file": "page-01.jpg",
+      "altText": "Simitçi Salih rüzgârda bir eliyle ceketini kapalı tutuyor, öbür eliyle simit uzatıyor.",
+      "picture": {
+        "ink": "dark",
+        "text": "top",
+        "textEdge": 0.4,
+        "focusX": 0.5
+      }
+    },
+    {
+      "page": 2,
+      "file": "page-02.jpg",
+      "altText": "Martı ağzında simitle uçuyor. Tezgâhta mavi bir düğme var, Salih başını kaşıyıp ona bakıyor.",
+      "picture": {
+        "ink": "dark",
+        "text": "top",
+        "textEdge": 0.4,
+        "focusX": 0.4
+      }
+    },
+    {
+      "page": 3,
+      "file": "page-03.jpg",
+      "altText": "Salih kırmızı düğmeyi parmaklarının arasında tutuyor. Martının boynunda bir simit var.",
+      "picture": {
+        "ink": "dark",
+        "text": "top",
+        "textEdge": 0.41,
+        "focusX": 0.4
+      }
+    },
+    {
+      "page": 4,
+      "file": "page-04.jpg",
+      "altText": "Salih tezgâhtaki gazoz kapağını parmağıyla martıya geri itiyor. Martı kapağa bakıyor.",
+      "picture": {
+        "ink": "dark",
+        "text": "top",
+        "textEdge": 0.41,
+        "focusX": 0.4
+      }
+    },
+    {
+      "page": 5,
+      "file": "page-05.jpg",
+      "altText": "Salih lambanın yanında ceketine düğme dikiyor. Mavi, kırmızı ve beyaz düğme var, en alttaki ilik boş.",
+      "picture": {
+        "ink": "dark",
+        "text": "top",
+        "textEdge": 0.41,
+        "focusX": 0.4
+      }
+    },
+    {
+      "page": 6,
+      "file": "page-06.jpg",
+      "altText": "Fırtınalı denizde vapurlar iskeleye bağlı. Salih kasketini tutmuş, boş gökyüzüne bakıyor.",
+      "picture": {
+        "ink": "dark",
+        "text": "top",
+        "textEdge": 0.41,
+        "focusX": 0.5
+      }
+    },
+    {
+      "page": 7,
+      "file": "page-07.jpg",
+      "altText": "Tezgâhta tek bir simit var. Bir amca onu istiyor, Salih elini simidin üstüne koymuş.",
+      "picture": {
+        "ink": "dark",
+        "text": "top",
+        "textEdge": 0.41,
+        "focusX": 0.5
+      }
+    },
+    {
+      "page": 8,
+      "file": "page-08.jpg",
+      "altText": "Islak martı tezgâhta duruyor, tek kalan simide uzaktan bakıyor. Salih ona bakıyor.",
+      "picture": {
+        "ink": "dark",
+        "text": "top",
+        "textEdge": 0.41,
+        "focusX": 0.5
+      }
+    },
+    {
+      "page": 9,
+      "file": "page-09.jpg",
+      "altText": "Martı boş tezgâhtaki susamları gagalıyor. Salih çenesini eline dayamış, onu izliyor.",
+      "picture": {
+        "ink": "dark",
+        "text": "top",
+        "textEdge": 0.42,
+        "focusX": 0.5
+      }
+    },
+    {
+      "page": 10,
+      "file": "page-10.jpg",
+      "altText": "Salih'in ceketi dört düğmeyle ilikli, en alttaki kocaman ve sarı. İki elinde birer simit var. Arkadaki vapurda kaptan yağmurluğuna bakıyor.",
+      "picture": {
+        "ink": "dark",
+        "text": "top",
+        "textEdge": 0.42,
+        "focusX": 0.5
+      }
+    }
+  ]
+}

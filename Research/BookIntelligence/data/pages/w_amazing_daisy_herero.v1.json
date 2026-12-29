@@ -1,0 +1,611 @@
+{
+  "work_id": "w_amazing_daisy_herero",
+  "analysis_version": "1",
+  "edition_id": "e_bookdash_amazing_daisy",
+  "page_boundary_source": "publisher_layout",
+  "text_stored": true,
+  "pages": [
+    {
+      "page": 1,
+      "spread": false,
+      "text": "Once upon a time\non a little farm\nnear a little village\nthere lived a little chicken\ncalled Daisy.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 19,
+        "sentences": 1,
+        "mean_sentence_words": 19,
+        "longest_sentence": 19,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "SETUP",
+      "emotion": "joy",
+      "emotion_intensity": 1,
+      "characters": [
+        "daisy"
+      ],
+      "location": "a small farm by a village",
+      "action": "the story opens on the farm and introduces Daisy",
+      "change": "We meet Daisy, a small cheerful chicken.",
+      "question_created": "What will Daisy do?",
+      "page_turn_mechanism": [
+        "none"
+      ],
+      "page_turn_strength": 1,
+      "page_turn_note": "A fairy-tale opening sentence runs across both halves of the spread and finishes within it.",
+      "illustration": {
+        "available": true,
+        "notes": [
+          "Left: a plank chicken coop with tools hung on it and small chicks pecking; right: Daisy waves a wing, heart-shaped eyes, on a hill"
+        ],
+        "only_in_image": "The coop that will be her first launch point is drawn on the opening spread.",
+        "functions": [
+          "environment",
+          "expression"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 2,
+      "spread": false,
+      "text": "“When I grow up, I want to fly high,\nhigh into the sky,” Daisy said.\nBut all the other chickens\nlaughed at her.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 23,
+        "sentences": 2,
+        "mean_sentence_words": 11.5,
+        "longest_sentence": 15,
+        "dialogue_ratio": 0.565,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "DESIRE",
+      "emotion": "embarrassment",
+      "emotion_intensity": 2,
+      "characters": [
+        "daisy",
+        "chickens"
+      ],
+      "location": "farmyard",
+      "action": "Daisy says she wants to fly high; the others laugh",
+      "change": "Her wish is spoken and mocked at once.",
+      "question_created": "Can a chicken fly?",
+      "page_turn_mechanism": [
+        "emotional_curiosity"
+      ],
+      "page_turn_strength": 2,
+      "page_turn_note": "The laughter invites a reaction on the next spread.",
+      "illustration": {
+        "available": true,
+        "notes": [
+          "Daisy talks excitedly to two frowning chickens; on the right two chickens throw their heads back laughing"
+        ],
+        "only_in_image": "The other chickens' frowns before they laugh are only in the picture.",
+        "functions": [
+          "expression",
+          "repeats_text"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 3,
+      "spread": false,
+      "text": "“You are so weird,” they said.\n“We won’t play with you anymore.”\n“Daisy, we can all flap our wings but\nit’s very difficult for chickens to fly,”\nMama told her.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 30,
+        "sentences": 3,
+        "mean_sentence_words": 10,
+        "longest_sentence": 18,
+        "dialogue_ratio": 0.833,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 2,
+        "sound_words": 0
+      },
+      "beat": "PROBLEM",
+      "emotion": "loneliness",
+      "emotion_intensity": 3,
+      "characters": [
+        "daisy",
+        "chickens",
+        "mama"
+      ],
+      "location": "farmyard",
+      "action": "the others call her weird and refuse to play; Mama says chickens find flying very hard",
+      "change": "Peers exclude her and even Mama doubts the wish.",
+      "question_created": "Will Daisy give up?",
+      "page_turn_mechanism": [
+        "emotional_curiosity"
+      ],
+      "page_turn_strength": 3,
+      "page_turn_note": "Two discouragements in a row set up her response.",
+      "illustration": {
+        "available": true,
+        "notes": [
+          "Left: two chickens jeer, one sticks out its tongue; right: Daisy, scowling with folded wings, faces Mama who gestures"
+        ],
+        "only_in_image": "Daisy's cross, defiant face while Mama speaks shows she is not convinced.",
+        "functions": [
+          "expression",
+          "extends_text"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [
+        "character_behavior"
+      ],
+      "repetition": [],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 4,
+      "spread": false,
+      "text": "Daisy wouldn’t give up.\nEvery day she practised by\nherself, flapping her wings.\nFlap, flap, flap, she would flap\nher wings but she couldn’t\nlift off the ground.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 28,
+        "sentences": 3,
+        "mean_sentence_words": 9.33,
+        "longest_sentence": 15,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "FIRST_ATTEMPT",
+      "emotion": "frustration",
+      "emotion_intensity": 2,
+      "characters": [
+        "daisy"
+      ],
+      "location": "beside the coop",
+      "action": "she practises flapping alone every day but cannot lift off",
+      "change": "She chooses to keep trying, alone; the first tries fail.",
+      "question_created": "Will practice work?",
+      "page_turn_mechanism": [
+        "pattern_continuation"
+      ],
+      "page_turn_strength": 2,
+      "page_turn_note": "'Flap, flap, flap' begins a pattern the book repeats.",
+      "illustration": {
+        "available": true,
+        "notes": [
+          "The big coop again; Daisy tiny at the bottom flapping hard, the other chicks pecking at a distance"
+        ],
+        "only_in_image": "She practises at a distance from the others, who ignore her.",
+        "functions": [
+          "scale",
+          "environment",
+          "extends_text"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [
+        "phrase"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 5,
+      "spread": false,
+      "text": "While she practised, she\nimagined herself flying high\ninto the sky and looking at\nthe chickens below.\nShe imagined herself flying\npast the sparrows and\npast the swallows.\n“Wow!” the birds would say.\n“A chicken that can fly!”",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 38,
+        "sentences": 4,
+        "mean_sentence_words": 9.5,
+        "longest_sentence": 17,
+        "dialogue_ratio": 0.158,
+        "questions": 0,
+        "exclamations": 2,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "DESIRE",
+      "emotion": "wonder",
+      "emotion_intensity": 3,
+      "characters": [
+        "daisy",
+        "birds"
+      ],
+      "location": "farmyard and an imagined sky",
+      "action": "while practising she imagines flying past sparrows and swallows who admire her",
+      "change": "Her goal becomes a picture she can see: flying, admired.",
+      "question_created": "Will the dream come true?",
+      "page_turn_mechanism": [
+        "anticipation"
+      ],
+      "page_turn_strength": 2,
+      "page_turn_note": "The imagined praise sets up its real return later.",
+      "illustration": {
+        "available": true,
+        "notes": [
+          "A large thought cloud: Daisy flying with two black swallows, tiny chickens far below; the real Daisy stands under it looking up"
+        ],
+        "only_in_image": "The tiny chickens far below in the dream show her wish to be seen from above by those who laughed.",
+        "functions": [
+          "extends_text",
+          "scale",
+          "motif"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [],
+      "label": "INFERRED"
+    },
+    {
+      "page": 6,
+      "spread": false,
+      "text": "So ... Flap, flap, flap, every day\nDaisy would flap her wings.\nShe would lift off the ground\nbut fall down again.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 21,
+        "sentences": 3,
+        "mean_sentence_words": 7,
+        "longest_sentence": 10,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "FIRST_ATTEMPT",
+      "emotion": "frustration",
+      "emotion_intensity": 3,
+      "characters": [
+        "daisy"
+      ],
+      "location": "farmyard",
+      "action": "she flaps every day, lifts a little and falls",
+      "change": "Progress: she now lifts off, but cannot stay up.",
+      "question_created": "How long can she keep falling?",
+      "page_turn_mechanism": [
+        "pattern_continuation"
+      ],
+      "page_turn_strength": 2,
+      "page_turn_note": "The flap-and-fall pattern continues.",
+      "illustration": {
+        "available": true,
+        "notes": [
+          "Left: Daisy hovering wide-eyed above her shadow; right: she lands hard on her bottom with sweat drops and impact lines"
+        ],
+        "only_in_image": "The bump of the landing (impact lines, sweat drops, a pained face) is only drawn.",
+        "functions": [
+          "joke",
+          "expression",
+          "energetic_page"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [
+        "physical"
+      ],
+      "repetition": [
+        "phrase"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 7,
+      "spread": false,
+      "text": "“I’m never going to fly!” Daisy cried\nto Mama. “The others are right.”\n“Daisy, you are different from the\nother chickens. They don’t want to\nfly but you do! You can do it,”\nMama said.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 35,
+        "sentences": 6,
+        "mean_sentence_words": 5.83,
+        "longest_sentence": 8,
+        "dialogue_ratio": 0.829,
+        "questions": 0,
+        "exclamations": 2,
+        "direct_address": 3,
+        "sound_words": 0
+      },
+      "beat": "COMPLICATION",
+      "emotion": "sadness",
+      "emotion_intensity": 3,
+      "characters": [
+        "daisy",
+        "mama"
+      ],
+      "location": "a hilltop",
+      "action": "Daisy despairs that she will never fly; Mama says wanting to fly is what makes her different and she can do it",
+      "change": "The low point; Mama turns from doubt to encouragement.",
+      "question_created": "Will she try again?",
+      "page_turn_mechanism": [
+        "anticipation"
+      ],
+      "page_turn_strength": 3,
+      "page_turn_note": "Mama's encouragement points to a new attempt.",
+      "illustration": {
+        "available": true,
+        "notes": [
+          "Two chickens face each other on a hill: a larger one with a wattle shouting with wing out, a smaller one with arms crossed and heavy eyelids"
+        ],
+        "only_in_image": "The figures' placement suggests the larger shouting hen is under Daisy's line and the sulking one under Mama's; read with the text, the picture is ambiguous about who is who.",
+        "functions": [
+          "expression"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [],
+      "label": "INFERRED"
+    },
+    {
+      "page": 8,
+      "spread": false,
+      "text": "The following day Daisy climbed to\nthe top of the chicken coop and\nflap, flap, flap, she flapped her wings.\nShe flew into the air\nand flapped her wings ...\nand flapped her wings ...\nand flapped her wings\nand ...",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 38,
+        "sentences": 2,
+        "mean_sentence_words": 19,
+        "longest_sentence": 20,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "CLIMAX",
+      "emotion": "excitement",
+      "emotion_intensity": 4,
+      "characters": [
+        "daisy"
+      ],
+      "location": "top of the chicken coop",
+      "action": "she climbs the coop, jumps and flaps, and flaps",
+      "change": "She tries from a height for the first time.",
+      "question_created": "Will she fly or fall?",
+      "page_turn_mechanism": [
+        "anticipation",
+        "pattern_continuation"
+      ],
+      "page_turn_strength": 5,
+      "page_turn_note": "The flapping line repeats three times and breaks on an unfinished 'and ...' at the edge of the page.",
+      "illustration": {
+        "available": true,
+        "notes": [
+          "Daisy launches off the coop's edge, wings up, eyes wide, sweat drops flying; shelves of the coop drawn in heavy black"
+        ],
+        "only_in_image": "Her alarmed face as she leaps hints that this attempt may not go well.",
+        "functions": [
+          "energetic_page",
+          "expression"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [
+        "structure",
+        "phrase"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 9,
+      "spread": false,
+      "text": "BAM!\nThe other chickens laughed\nout loud.\n“Ha ha ha! We told you!\nChickens can’t fly!”",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 16,
+        "sentences": 5,
+        "mean_sentence_words": 3.2,
+        "longest_sentence": 6,
+        "dialogue_ratio": 0.562,
+        "questions": 0,
+        "exclamations": 4,
+        "direct_address": 1,
+        "sound_words": 0
+      },
+      "beat": "COMPLICATION",
+      "emotion": "embarrassment",
+      "emotion_intensity": 4,
+      "characters": [
+        "daisy",
+        "chickens"
+      ],
+      "location": "ground below the coop",
+      "action": "she crashes; the others laugh that chickens cannot fly",
+      "change": "The suspense lands on failure and public mockery.",
+      "question_created": "Will she try again after this?",
+      "page_turn_mechanism": [
+        "emotional_curiosity"
+      ],
+      "page_turn_strength": 3,
+      "page_turn_note": "The crash answers the previous turn; her reaction is left for the next spread.",
+      "illustration": {
+        "available": true,
+        "notes": [
+          "A big 'BAM!' sound word; Daisy flat on her face between two posts; two chickens run off laughing"
+        ],
+        "only_in_image": "She lands face down flat between the posts, legs splayed: the comic image softens the failure.",
+        "functions": [
+          "reveal",
+          "joke"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [
+        "physical"
+      ],
+      "repetition": [],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 10,
+      "spread": false,
+      "text": "But the next day Daisy climbed\neven higher, right up to the\ntop of the rondavel.\nFlap, flap, flap, Daisy\nflapped her wings.\nShe flew into the air and flapped\nher wings ... and flapped her wings ...\nand flapped her wings and ...",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 41,
+        "sentences": 3,
+        "mean_sentence_words": 13.67,
+        "longest_sentence": 18,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "ESCALATION",
+      "emotion": "anticipation",
+      "emotion_intensity": 4,
+      "characters": [
+        "daisy"
+      ],
+      "location": "top of the rondavel",
+      "action": "next day she climbs even higher, to the roof of the rondavel, and flaps, and flaps",
+      "change": "She raises the stakes after failing.",
+      "question_created": "Will she fly this time?",
+      "page_turn_mechanism": [
+        "anticipation",
+        "pattern_continuation"
+      ],
+      "page_turn_strength": 5,
+      "page_turn_note": "The same broken 'and ...' as page 8, so the listener knows a reveal is coming but not which way it falls.",
+      "illustration": {
+        "available": true,
+        "notes": [
+          "The whole spread is sky: three Daisys rise in sequence from lower left to upper right, tiny chickens far below"
+        ],
+        "only_in_image": "The sequence of three Daisys rising higher across the spread already shows her gaining height before the text says so.",
+        "functions": [
+          "energetic_page",
+          "scale",
+          "extends_text"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [
+        "structure",
+        "phrase"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 11,
+      "spread": false,
+      "text": "She kept flying!\nThe wind beneath her wings\ngrew stronger and she flew\nhigher and higher!\nThe sparrows and the swallows said,\n“Amazing! A flying chicken!”",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 26,
+        "sentences": 4,
+        "mean_sentence_words": 6.5,
+        "longest_sentence": 13,
+        "dialogue_ratio": 0.154,
+        "questions": 0,
+        "exclamations": 4,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "SOLUTION",
+      "emotion": "joy",
+      "emotion_intensity": 5,
+      "characters": [
+        "daisy",
+        "birds"
+      ],
+      "location": "the sky",
+      "action": "she keeps flying, higher and higher; sparrows and swallows call her amazing",
+      "change": "Her wish comes true; the imagined praise is now real.",
+      "question_created": "What will the other chickens say?",
+      "page_turn_mechanism": [
+        "emotional_curiosity"
+      ],
+      "page_turn_strength": 2,
+      "page_turn_note": "The birds' praise leaves the farmyard's answer for the last spread.",
+      "illustration": {
+        "available": true,
+        "notes": [
+          "Daisy in full flight among two swallows, as in the thought cloud on page 5"
+        ],
+        "only_in_image": "The flight picture copies the dream picture from page 5: the daydream has become real.",
+        "functions": [
+          "reveal",
+          "motif",
+          "energetic_page"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [
+        "callback"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 12,
+      "spread": false,
+      "text": "And the other chickens\nwanted to be just like her.\nThey said,\n“Oh Daisy, you’re amazing!”",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 16,
+        "sentences": 2,
+        "mean_sentence_words": 8,
+        "longest_sentence": 10,
+        "dialogue_ratio": 0.25,
+        "questions": 0,
+        "exclamations": 1,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "EMOTIONAL_PAYOFF",
+      "emotion": "pride",
+      "emotion_intensity": 4,
+      "characters": [
+        "daisy",
+        "chickens"
+      ],
+      "location": "farmyard and sky",
+      "action": "the other chickens want to be like her and call her amazing",
+      "change": "The ones who laughed now admire her.",
+      "question_created": null,
+      "page_turn_mechanism": [
+        "none"
+      ],
+      "page_turn_strength": null,
+      "page_turn_note": "Final story spread; a closing vignette of Daisy flying follows.",
+      "illustration": {
+        "available": true,
+        "notes": [
+          "Left: chickens leap off the rondavel roof and tumble to the ground; right: Daisy flies small in the sky"
+        ],
+        "only_in_image": "The other chickens are already trying to copy her and falling flat, just as she did: the joke of the ending is only in the picture.",
+        "functions": [
+          "joke",
+          "contradicts_text",
+          "extends_text"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [
+        "irony_between_text_and_image",
+        "physical"
+      ],
+      "repetition": [
+        "callback"
+      ],
+      "label": "OBSERVED"
+    }
+  ]
+}

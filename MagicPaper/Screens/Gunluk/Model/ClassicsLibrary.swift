@@ -241,6 +241,9 @@ final class ClassicsLibrary: ObservableObject {
     /// Masallar'daki "Günün masalı" klasiği. Ritüel ücretsiz kalır; yoksa ana
     /// sayfanın tek birincil düğmesi çoğu gün kilit penceresi açıyordu.
     func isInFreeShowcase(_ id: UUID) -> Bool {
+        #if DEBUG
+        if MPDebugLaunch.opensAllTales { return true }
+        #endif
         if id == todaysOriginal() || id == todaysTale?.id { return true }
         let shelfItems = weeklyPicks + items(in: .uyku)
         if shelfItems.contains(where: { item in

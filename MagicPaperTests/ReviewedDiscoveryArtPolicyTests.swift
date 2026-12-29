@@ -8,7 +8,7 @@ final class ReviewedDiscoveryArtPolicyTests: XCTestCase {
         let settings = try ContentCatalogLoader().load().catalog.settings.filter { $0.tags.contains("car") }
         XCTAssertEqual(settings.count, 3)
         for setting in settings {
-            XCTAssertEqual(MP.World.from(settingTags: setting.tags), .araba, setting.id.rawValue)
+            XCTAssertEqual(MP.World.from(settingTags: setting.tags.map(\.rawValue)), .araba, setting.id.rawValue)
         }
     }
 

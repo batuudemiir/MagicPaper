@@ -1,0 +1,116 @@
+{
+  "styleReference": "published/dudugunu-unutan-tren, dik 2:3 sayfa",
+  "generator": "Muse Image 2 (ElevenLabs), 29 Aralık 2026",
+  "pages": [
+    {
+      "page": 1,
+      "file": "page-01.jpg",
+      "altText": "Mısra masada portakal sepetine kolunu uzatmış, ağzı açık kalmış. Önünde boş bir kâğıt var.",
+      "picture": {
+        "ink": "light",
+        "text": "top",
+        "textEdge": 0.47,
+        "focusX": 0.4
+      }
+    },
+    {
+      "page": 2,
+      "file": "page-02.jpg",
+      "altText": "Minik portakal sepetinin içinden bir mandalinayı havaya kaldırmış. Mısra gözlerini kısmış ona bakıyor.",
+      "picture": {
+        "ink": "light",
+        "text": "top",
+        "textEdge": 0.4,
+        "focusX": 0.45
+      }
+    },
+    {
+      "page": 3,
+      "file": "page-03.jpg",
+      "altText": "Ayşe Teyze portakal soyuyor, yukarı bakıp düşünüyor. Mısra küçük bir fincandan ıhlamur içiyor.",
+      "picture": {
+        "ink": "light",
+        "text": "top",
+        "textEdge": 0.4,
+        "focusX": 0.55
+      }
+    },
+    {
+      "page": 4,
+      "file": "page-04.jpg",
+      "altText": "Profesör Ayı kitapların arasında portakal yiyor, önünde üç kabuk var. Mısra kitapların üstünde başını tutuyor.",
+      "picture": {
+        "ink": "light",
+        "text": "top",
+        "textEdge": 0.42,
+        "focusX": 0.2
+      }
+    },
+    {
+      "page": 5,
+      "file": "page-05.jpg",
+      "altText": "Mısra vagonda bir bavulun üstünde duruyor. Porsuk ile kirpi düşünüyor, tavşan uyuyor.",
+      "picture": {
+        "ink": "light",
+        "text": "top",
+        "textEdge": 0.45,
+        "focusX": 0.45
+      }
+    },
+    {
+      "page": 6,
+      "file": "page-06.jpg",
+      "altText": "Trenin aydınlık penceresinde yolcular el sallıyor. Aralarında Mısra şaşkın şaşkın dışarı bakıyor.",
+      "picture": {
+        "ink": "light",
+        "text": "top",
+        "textEdge": 0.42,
+        "focusX": 0.5
+      }
+    },
+    {
+      "page": 7,
+      "file": "page-07.jpg",
+      "altText": "Minik karlı peronda trenin yanında koşuyor, kollarını uzatmış bağırıyor.",
+      "picture": {
+        "ink": "light",
+        "text": "top",
+        "textEdge": 0.4,
+        "focusX": 0.5
+      }
+    },
+    {
+      "page": 8,
+      "file": "page-08.jpg",
+      "altText": "Ayşe Teyze fenerini kaldırmış. Mısra kollarını açıp trenden iniyor, Minik onu bekliyor.",
+      "picture": {
+        "ink": "light",
+        "text": "top",
+        "textEdge": 0.42,
+        "focusX": 0.5
+      }
+    },
+    {
+      "page": 9,
+      "file": "page-09.jpg",
+      "altText": "Mısra ters duran bir fincanın üstünde şiirini okuyor. Minik önünde oturmuş dinliyor, sepet boş.",
+      "picture": {
+        "ink": "light",
+        "text": "top",
+        "textEdge": 0.45,
+        "focusX": 0.55
+      }
+    },
+    {
+      "page": 10,
+      "file": "page-10.jpg",
+      "altText": "Mısra taburenin üstünde yeni şiirini okuyor. Ayşe Teyze, Profesör Ayı, Tozkar ve Minik odunlarla sobaya koşuyor.",
+      "picture": {
+        "ink": "light",
+        "text": "top",
+        "textEdge": 0.46,
+        "focusX": 0.6
+      }
+    }
+  ]
+}

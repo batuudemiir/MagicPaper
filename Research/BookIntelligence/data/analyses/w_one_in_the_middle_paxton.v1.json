@@ -1,0 +1,364 @@
+{
+  "work_id": "w_one_in_the_middle_paxton",
+  "analysis_version": "1",
+  "edition_id": "e_bookdash_the_one_in_the_middle",
+  "status": "complete",
+  "analyst": "book-research",
+  "analyzed_at": "2026-12-29T02:14:32Z",
+  "completeness": "full",
+  "summary_paraphrase": "The middle of three siblings says the middle one is easily forgotten and left out, then declares they are also the one who has ideas. From a cardboard box they build a house with doors, a bed and a slide. It is a shop on some days and a puppet show on others, sometimes a place to be alone and sometimes a house for all three. The opening lines come back, and the middle is now the best place to be; a wordless spread shows the box as a real house full of animals.",
+  "beats": [
+    {
+      "beat": "SETUP",
+      "start_page": 1,
+      "end_page": 1,
+      "intensity": 2,
+      "function": "who I am, by what I am not"
+    },
+    {
+      "beat": "PROBLEM",
+      "start_page": 2,
+      "end_page": 3,
+      "intensity": 3,
+      "function": "forgotten, then left out"
+    },
+    {
+      "beat": "TURN",
+      "start_page": 4,
+      "end_page": 4,
+      "intensity": 3,
+      "function": "also the one with ideas"
+    },
+    {
+      "beat": "FIRST_ATTEMPT",
+      "start_page": 5,
+      "end_page": 5,
+      "intensity": 2,
+      "function": "box becomes house"
+    },
+    {
+      "beat": "DISCOVERY",
+      "start_page": 6,
+      "end_page": 6,
+      "intensity": 3,
+      "function": "wordless: animals drawn on the wall"
+    },
+    {
+      "beat": "ESCALATION",
+      "start_page": 7,
+      "end_page": 7,
+      "intensity": 3,
+      "function": "bed and slide"
+    },
+    {
+      "beat": "COMPLICATION",
+      "start_page": 8,
+      "end_page": 10,
+      "intensity": 3,
+      "function": "vignettes of use: shop, show, alone (episodes rather than obstacles)"
+    },
+    {
+      "beat": "EMOTIONAL_PAYOFF",
+      "start_page": 11,
+      "end_page": 11,
+      "intensity": 4,
+      "function": "house for three; opening lines return, revalued"
+    },
+    {
+      "beat": "ENDING",
+      "start_page": 12,
+      "end_page": 12,
+      "intensity": 4,
+      "function": "wordless imagined world"
+    }
+  ],
+  "beat_positions": {
+    "SETUP": 0.0,
+    "PROBLEM": 0.091,
+    "TURN": 0.273,
+    "FIRST_ATTEMPT": 0.364,
+    "DISCOVERY": 0.455,
+    "ESCALATION": 0.545,
+    "COMPLICATION": 0.636,
+    "EMOTIONAL_PAYOFF": 0.909,
+    "ENDING": 1.0
+  },
+  "characters": [
+    {
+      "id": "middle_child",
+      "name": "(unnamed middle child, the narrator)",
+      "role": "protagonist",
+      "age": "about 5-7 (picture)",
+      "personality": "inventive, direct",
+      "desire": "to be noticed and included",
+      "fear": "being forgotten",
+      "problem": "overlooked between an older and a younger sibling",
+      "change": "from left out to host of the game, content with the middle place",
+      "relation_to_protagonist": "self"
+    },
+    {
+      "id": "older_sibling",
+      "name": "(older sibling)",
+      "role": "family_member",
+      "relation_to_protagonist": "older sibling, in school uniform",
+      "change": "joins the game"
+    },
+    {
+      "id": "younger_sibling",
+      "name": "(younger sibling)",
+      "role": "family_member",
+      "relation_to_protagonist": "youngest sibling, with a toy frog",
+      "change": "joins the game"
+    },
+    {
+      "id": "carer",
+      "name": "(adult carrying the youngest)",
+      "role": "family_member",
+      "relation_to_protagonist": "parent or carer (INFERRED; face not shown, never mentioned)"
+    },
+    {
+      "id": "dog",
+      "name": "(yellow dog)",
+      "role": "animal_companion",
+      "relation_to_protagonist": "appears in the slide and in the last pictures; never in the words",
+      "humor_source": "comes out of the slide, sunbathes"
+    }
+  ],
+  "protagonist_agency": 5,
+  "emotional_curve": [
+    2,
+    3,
+    3,
+    3,
+    2,
+    3,
+    3,
+    3,
+    3,
+    2,
+    4,
+    4
+  ],
+  "humor_notes": "Light and mostly in the pictures: dog in the slide, a puppet with a cup hat, the animal house at the end.",
+  "repetition": [
+    {
+      "type": "refrain",
+      "description": "The four opening lines about the middle place return almost whole near the end",
+      "pages": [
+        1,
+        11
+      ],
+      "functions": [
+        "memory",
+        "comfort"
+      ],
+      "effective": true,
+      "why": "the words stay the same while their meaning turns from a plain fact to pride"
+    },
+    {
+      "type": "structure",
+      "description": "What the house is on different days (some days, other days, sometimes)",
+      "pages": [
+        8,
+        9,
+        10,
+        11
+      ],
+      "functions": [
+        "rhythm",
+        "anticipation"
+      ],
+      "effective": true,
+      "why": "an easy frame a child can extend with their own idea"
+    },
+    {
+      "type": "callback",
+      "description": "Animals drawn on the wall return alive in the last spread",
+      "pages": [
+        6,
+        12
+      ],
+      "functions": [
+        "memory",
+        "humor"
+      ],
+      "effective": true,
+      "why": "rewards looking back"
+    }
+  ],
+  "visual_storytelling": {
+    "available": true,
+    "notes": [
+      "OBSERVED: two wordless story spreads (6 and 12).",
+      "OBSERVED: pages 2-3 put distance between the siblings; pages 8-11 bring them step by step into one frame.",
+      "OBSERVED: background moves from pale cream to cardboard brown as the child's world takes over.",
+      "OBSERVED: the last spread redraws the same house with real walls and living animals; the file after it is a small vignette of the dog (skipped)."
+    ]
+  },
+  "strengths": [
+    "the child solves an emotional problem with their own making, without advice from anyone",
+    "circular text with a changed meaning",
+    "time alone is shown as good, beside time together",
+    "pictures and words share the work"
+  ],
+  "weaknesses": [
+    "the siblings' change of heart is not motivated; they simply arrive",
+    "the final contentment is stated outright",
+    "low tension after the turn"
+  ],
+  "anti_patterns": [],
+  "child_appeal_heuristic": {
+    "label": "Research heuristic — not validated",
+    "scores": {
+      "curiosity": 3,
+      "humor": 3,
+      "participation": 4,
+      "emotional_identification": 5,
+      "surprise": 3,
+      "character_warmth": 4,
+      "agency": 5,
+      "visual_novelty": 4,
+      "predictability_balance": 4,
+      "resolution_satisfaction": 4
+    },
+    "rationale": "Scores are the analyst's reading of the pages, not observations of children."
+  },
+  "content_flags": [],
+  "age_suitability": {
+    "magicpaper": "suitable",
+    "notes": "OBSERVED: no peril; the hardest feeling is 3 of 5 (about 2 on the engine 0-3 scale), early. INFERRED: band 5-6, because the point rests on understanding a place among siblings; 129 words also suit 3-4. Not a bedtime book: the last spread is the most energetic."
+  },
+  "metrics": {
+    "computed_by": "cli",
+    "pages": 12,
+    "total_words": 129,
+    "words_per_page": {
+      "min": 0,
+      "median": 9.5,
+      "max": 32
+    },
+    "mean_sentence_words": 6.79,
+    "longest_sentence": 11,
+    "type_token_ratio": 0.488,
+    "dialogue_ratio": 0.0,
+    "questions": 0,
+    "questions_per_page": 0.0,
+    "direct_address": 0,
+    "sound_words": 0,
+    "lexicon_note": "direct_address and sound_words are lexicon counts: a floor, not a measure. direct_address counts second-person words anywhere, dialogue included — it is not narrator-to-reader address",
+    "repetition": {
+      "repeated_phrases": {
+        "the one in the middle": 3,
+        "am the middle one not the": 2,
+        "born not the last born the": 2,
+        "born the one in the middle": 2,
+        "first born not the last born": 2,
+        "i am the middle one not": 2,
+        "last born the one in the": 2,
+        "middle one not the first born": 2,
+        "my house is": 2,
+        "not the first born not the": 2,
+        "not the last born the one": 2,
+        "one not the first born not": 2,
+        "the first born not the last": 2,
+        "the last born the one in": 2,
+        "the middle one not the first": 2
+      },
+      "refrains": {
+        "i am the middle one": 2,
+        "not the first born": 2,
+        "not the last born": 2,
+        "the one in the middle": 2
+      },
+      "top_sentence_openers": {
+        "not": 4,
+        "and": 4,
+        "the": 3,
+        "i": 2,
+        "but": 1
+      },
+      "end_rhyme_pairs": 0,
+      "end_rhyme_note": "heuristic: consecutive lines sharing a final two letters"
+    }
+  },
+  "_template_help": {
+    "beats": "[{beat, start_page, end_page, intensity 0-5, function}] — research beats from vocab",
+    "characters": "[{id, name, role, age, personality, desire, fear, goal, problem, strengths, weakness, change, relation_to_protagonist, humor_source, tension_source}]",
+    "repetition": "[{type, description, pages, functions[], effective: true|false|null, why}]",
+    "anti_patterns": "[{id, pages, note}]",
+    "child_appeal_heuristic": "scores 1-5 per appeal dimension; label is set by the CLI"
+  },
+  "structure_notes": {
+    "structure": "a light plot around a vignette list: problem (1-3), decision (4), making (5-7), four vignettes of use (8-11: shop, show, alone, three together), wordless coda (12). (INFERRED)",
+    "how_feelings_are_made_concrete": "Forgotten = one sibling waves off to school, the other is carried, the middle one looks down. Left out = watching a piggyback with a frown. Having ideas = a roll of tape and a pile of boxes. Belonging = reading aloud in one window frame, literally in the middle. (OBSERVED)",
+    "ending_answers_or_opens": "Answers: the middle is the best place. Nothing is left open in words; the wordless coda lets the imagination run on. (INFERRED)",
+    "suited_age_band": "5-6 (analyst); also 3-4 as a short read.",
+    "last_page_with_words": {
+      "page": 11,
+      "paraphrase": "the house is sometimes for three; the narrator repeats that they are the middle one and calls it the best place",
+      "open_question": "no (OBSERVED)",
+      "narrator_addresses_listener": "no: first-person child narrator, no you or us (OBSERVED)",
+      "invitation": "no (OBSERVED)",
+      "note": "a wordless spread follows on page 12. Mid-book, page 5, the child narrator does tell the listener to look at what they can make."
+    }
+  },
+  "craft": {
+    "causal_chain": [
+      {
+        "cause": "older and younger siblings get the attention",
+        "effect": "the middle child feels forgotten and left out",
+        "pages": [
+          1,
+          2,
+          3
+        ],
+        "driver": "peer"
+      },
+      {
+        "cause": "they decide they are also the one with ideas",
+        "effect": "they take tape and boxes and start building",
+        "pages": [
+          4,
+          5
+        ],
+        "driver": "protagonist"
+      },
+      {
+        "cause": "they decorate and extend the box",
+        "effect": "it becomes a house worth visiting",
+        "pages": [
+          6,
+          7
+        ],
+        "driver": "protagonist"
+      },
+      {
+        "cause": "the house becomes a shop and a show",
+        "effect": "the siblings come and join",
+        "pages": [
+          8,
+          9
+        ],
+        "driver": "protagonist"
+      },
+      {
+        "cause": "they can be alone or together there",
+        "effect": "the middle feels like the best place",
+        "pages": [
+          10,
+          11,
+          12
+        ],
+        "driver": "protagonist"
+      }
+    ],
+    "ending": {
+      "type": "circular_return",
+      "answers": "is the middle a bad place to be",
+      "last_page_move": "after the opening lines return with pride, a wordless spread shows the box house alive with drawn animals and all three siblings",
+      "returns_to_opening": true,
+      "pages_after_resolution": 1
+    },
+    "writer_note": "Open with a plain self-description that sounds like a complaint, let the child make something with their own hands, then repeat the same words at the end so that only their meaning has changed. In a text-only tale, say in words that the siblings came to join (here only the picture tells it), and name one good moment alone as well as one together."
+  }
+}

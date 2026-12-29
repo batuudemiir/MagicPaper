@@ -3,20 +3,28 @@ import SwiftUI
 #if DEBUG
 /// Okuyucu hazır bir masalla (yalnızca DEBUG): `-mpDemo YES -mpReaderPreview day`.
 /// `night` uyku masalı, `older` 7-10 yaşın paragraf düzeni, `lantern` beş arkadaştan
-/// biri olmayan masal; `-mpReaderPage 3` sayfayı seçer (0'dan). UI testleri de bunu açar.
+/// biri olmayan masal; `picture` katalogdaki resimli kitap (`-mpReaderTale <slug>`); `-mpReaderPage 3` sayfayı seçer (0'dan). UI testleri de bunu açar.
 struct ReaderPreviewView: View {
-    enum Kind: String { case day, night, older, lantern }
+    enum Kind: String { case day, night, older, lantern, picture }
 
     @StateObject private var app = MPAppState()
     @ObservedObject private var settings = MPSettingsStore.shared
     private let story: Story
 
-    init(kind: Kind) { story = Self.sample(kind) }
+    init(kind: Kind) { story = kind == .picture ? Self.pictureBook() ?? Self.sample(.day) : Self.sample(kind) }
 
     var body: some View {
         StoryReaderView(story: story, startingPage: UserDefaults.standard.integer(forKey: "mpReaderPage"))
             .environmentObject(app)
             .environmentObject(settings)
+            .mpAllowsLandscape()
+    }
+
+    private static func pictureBook() -> Story? {
+        let slug = UserDefaults.standard.string(forKey: "mpReaderTale") ?? "dudugunu-unutan-tren"
+        return ClassicsCatalog.bundled.file.tales.first { $0.slug == slug }.map {
+            ClassicReading.story(for: $0, narration: .soft, childID: nil, childName: "Deniz", savedPage: nil)
+        }
     }
 
     private static let texts = [

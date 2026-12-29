@@ -29,6 +29,38 @@ final class OriginalPageIllustrationTests: XCTestCase {
         XCTAssertNil(story.origin)
     }
 
+    func testFullPagePictureCarriesItsTextSettingsToTheReader() throws {
+        let text = try JSONDecoder().decode(ClassicText.self, from: Data(#"{"pages":["Bir."],"illustrations":[{"asset":"first","altText":"Tren.","picture":{"ink":"light","text":"top","textEdge":0.4,"focusX":0.2}}]}"#.utf8))
+        let tale = replacingText(in: ClassicsCatalogTests.tale(93, "Resimli"), with: text)
+        let story = ClassicReading.story(for: tale, narration: .soft, childID: nil, childName: "", savedPage: nil)
+        let page = try XCTUnwrap(ReaderStory(from: story).leaves.compactMap(\.page).first)
+        XCTAssertEqual(page.composition, .picture)
+        XCTAssertEqual(page.art?.picture, .init(ink: .light, text: .top, textEdge: 0.4, focusX: 0.2))
+        XCTAssertEqual(page.imageRef, "asset:first")
+        // Kayıtlı masalda da kalır.
+        let saved = try JSONDecoder().decode(Story.self, from: JSONEncoder().encode(story))
+        XCTAssertEqual(saved.pages.first?.art?.picture, page.art?.picture)
+    }
+
+    func testPictureBooksInTheCatalogAreCompleteAndLoadable() async throws {
+        let books = ClassicsCatalog.bundled.file.tales.filter { $0.soft.illustrations?.first?.picture != nil }
+        XCTAssertEqual(Set(books.map(\.slug)),
+                       ["kirmizi-atkidaki-kar-tanesi", "dudugunu-unutan-tren", "o-thabi-degil-su-aygiri",
+                        "ayse-teyzenin-sapkasi", "profesor-ayi-uyuyamiyor", "asansordeki-balkabagi",
+                        "corabin-teki", "kafiye-bulunamadi", "kayip-esya-dolabi",
+                        "dedemin-kulagi", "simitci-ile-marti", "ust-kattaki-gurultu",
+                        "kestanenin-sirti", "kac-ay-var", "tarcinin-burnu",
+                        "simitin-zili", "kapiyi-kim-caliyor", "yanlis-adres"])
+        for book in books {
+            for index in book.soft.pages.indices {
+                let art = try XCTUnwrap(book.soft.illustration(at: index), book.slug)
+                XCTAssertNotNil(art.picture, "\(book.slug) \(index + 1)")
+                let image = await ReaderImageLoader.shared.image(named: "asset:" + art.asset, targetPixelWidth: 240)
+                XCTAssertNotNil(image, art.asset)
+            }
+        }
+    }
+
     func testIncompleteImageSequenceDoesNotAttachWrongSceneToText() {
         let text = ClassicText(pages: ["Bir.", "İki."], illustrations: [
             .init(asset: "wrong-page", altText: "Eksik sıra.")
@@ -56,7 +88,13 @@ final class OriginalPageIllustrationTests: XCTestCase {
         // Yayımlanan Original'ler: yeni bir masal yayımlanınca bu liste bilerek
         // güncellenir (21 Kasım 2026: Kar Tepesi'ndeki Yeşil Işık, 9 sayfa).
         XCTAssertEqual(Set(originals.map(\.slug)),
-                       ["saatin-icindeki-ninni", "kirmizi-atkidaki-kar-tanesi", "kar-tepesindeki-yesil-isik"])
+                       ["saatin-icindeki-ninni", "kirmizi-atkidaki-kar-tanesi", "kar-tepesindeki-yesil-isik",
+                        "dudugunu-unutan-tren", "ayse-teyzenin-sapkasi", "profesor-ayi-uyuyamiyor",
+                        "asansordeki-balkabagi",
+                        "corabin-teki", "kafiye-bulunamadi", "kayip-esya-dolabi",
+                        "dedemin-kulagi", "simitci-ile-marti", "ust-kattaki-gurultu",
+                        "kestanenin-sirti", "kac-ay-var", "tarcinin-burnu",
+                        "simitin-zili", "kapiyi-kim-caliyor", "yanlis-adres"])
         var assets = Set<String>()
         var pageTotal = 0
         for tale in originals {
@@ -112,7 +150,7 @@ final class OriginalPageIllustrationTests: XCTestCase {
     private func render(_ page: ReaderPage, in scene: UIWindowScene, size: CGSize,
                         paper: MP.ReadTheme, type: DynamicTypeSize, name: String) async throws {
         let view = StoryPageView(page: page, theme: paper, readSize: .normal, layout: .paragraphs,
-                                 folio: "\(page.index + 1) / 7", showsFolio: true,
+                                 folio: "\(page.index + 1) / 10", showsFolio: true,
                                  accent: MP.C.brand, symbol: "book")
             .environment(\.dynamicTypeSize, type)
             .environment(\.horizontalSizeClass, .compact)

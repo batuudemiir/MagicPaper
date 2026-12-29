@@ -1,0 +1,50 @@
+{
+  "edition_id": "e_bookdash_my_dream_in_the_drawer",
+  "source_id": "s_bookdash_my_dream_in_the_drawer",
+  "title": "My Dream in the Drawer",
+  "language": "en",
+  "is_translation": false,
+  "format": "web",
+  "page_boundary_source": "publisher_layout",
+  "text_origin": "analyst_transcription",
+  "skipped_pages": [
+    {
+      "file_page": 1,
+      "reason": "cover"
+    },
+    {
+      "file_page": 2,
+      "reason": "belongs-to page"
+    },
+    {
+      "file_page": 3,
+      "reason": "endpaper pattern, no story text"
+    },
+    {
+      "file_page": 4,
+      "reason": "imprint and title page"
+    },
+    {
+      "file_page": 17,
+      "reason": "activity page after the story (paper rocket template with a make-your-own instruction)"
+    },
+    {
+      "file_page": 18,
+      "reason": "final vignette, no text"
+    }
+  ],
+  "publication_year": 2017,
+  "publication_year_basis": "web_upload_year",
+  "external_ids": {
+    "bookdash": "my-dream-in-the-drawer",
+    "isbn": "978-1-928377-08-5"
+  },
+  "images": {
+    "adapter": "bookdash",
+    "directory": "images/e_bookdash_my_dream_in_the_drawer"
+  },
+  "work_id": "w_my_dream_in_the_drawer_strydom",
+  "pages_count": 12,
+  "content_sha256": "9c2b1041df34ab9c3daef0217acac82c3000c137ece5d68e6e4f93b7aa54edfc",
+  "cache_file": "raw/e_bookdash_my_dream_in_the_drawer.pages.txt"
+}

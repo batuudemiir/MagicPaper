@@ -272,5 +272,52 @@
     "repetition": "[{type, description, pages, functions[], effective: true|false|null, why}]",
     "anti_patterns": "[{id, pages, note}]",
     "child_appeal_heuristic": "scores 1-5 per appeal dimension; label is set by the CLI"
+  },
+  "craft": {
+    "causal_chain": [
+      {
+        "cause": "she loves the mielies and the birds",
+        "effect": "a daily count of six becomes her ritual",
+        "pages": [
+          1,
+          4
+        ],
+        "driver": "protagonist"
+      },
+      {
+        "cause": "the count stops at five, then four",
+        "effect": "she reports the loss and asks again",
+        "pages": [
+          6,
+          9
+        ],
+        "driver": "nature"
+      },
+      {
+        "cause": "the grandmother names the birds as the eaters",
+        "effect": "the girl's two loves are set against each other",
+        "pages": [
+          10
+        ],
+        "driver": "adult"
+      },
+      {
+        "cause": "the grandmother covers the cobs with cut bottles",
+        "effect": "the mielies are safe and the birds stay",
+        "pages": [
+          11,
+          12
+        ],
+        "driver": "adult"
+      }
+    ],
+    "ending": {
+      "type": "problem_solved",
+      "answers": "who is taking the mielies, and can she keep both loves",
+      "last_page_move": "grandmother and girl watch the covered cobs and the birds together",
+      "returns_to_opening": true,
+      "pages_after_resolution": 0
+    },
+    "writer_note": "A counting ritual that breaks a little earlier each day makes a gentle mystery for the youngest; the fix keeps both things the child loves. Here the adult makes the fix; let the child spot or try the idea, and in a text-only tale say once how the cover works."
   }
 }

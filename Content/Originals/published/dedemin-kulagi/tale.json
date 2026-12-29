@@ -1,0 +1,28 @@
+{
+  "id": "D3CD1CD3-9A6E-5AC8-A195-FBF2082CCE34",
+  "slug": "dedemin-kulagi",
+  "title": "Dedemin Kulağı",
+  "mode": "adventure",
+  "format": "picture",
+  "ageMin": 5,
+  "ageMax": 6,
+  "minutes": 4,
+  "summary": "Dede yeni telefonuyla görüntülü arar ama ekranda hep kulağı görünür. Torunu ona bir mektup yazar.",
+  "characters": [
+    "Torun",
+    "Dede"
+  ],
+  "pages": [
+    "Dedem yeni bir telefon aldı. Beni görüntülü aradı.\n\nEkranda kocaman bir kulak vardı.",
+    "\"Dede, telefonu yüzüne tut!\" dedim.\n\n\"Tutuyorum ya,\" dedi kulak.",
+    "Salı günü kulağın arkasında bir kalem gördüm.\n\n\"Kapatmam lazım,\" dedi dedem. \"Kalemimi arıyorum.\"",
+    "Çarşamba günü tavanı gördüm. Köşede bir örümcek vardı.\n\nDedem çayını koyana kadar örümceğe bir şarkı söyledim.",
+    "Perşembe günü her yer karanlıktı. Anahtarlar şıngırdıyordu.\n\nDedem beni cebinde pazara götürmüştü.",
+    "Cuma günü kulağa düşen dişimi gösterdim.\n\nKulak hiçbir şey demedi.",
+    "Ben de bir mektup yazdım. Üstüne kocaman bir ok çizdim.\n\n\"Dede, telefonu böyle çevir. Ben oradayım.\"",
+    "Mektup dedeme gitti. Dedem telefonu çevirdi. Mektubu çevirdi.\n\nSonra telefonu bir daha çevirdi.",
+    "Telefonum çaldı. Ekranda gözlüğü, bıyığı ve iki kulağıyla dedem vardı.\n\n\"Aa!\" dedi. \"Dişin nerede?\"",
+    "Ona uzun uzun anlattım. Sonra telefonu kulağıma dayadım.\n\n\"Ne güzel kulağın var,\" dedi dedem."
+  ],
+  "publishDate": "2026-12-29"
+}

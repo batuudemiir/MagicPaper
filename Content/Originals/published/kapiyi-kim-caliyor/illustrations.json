@@ -1,0 +1,116 @@
+{
+  "styleReference": "published/dudugunu-unutan-tren, dik 2:3 sayfa",
+  "generator": "Muse Image 2 (ElevenLabs), 29 Aralık 2026",
+  "pages": [
+    {
+      "page": 1,
+      "file": "page-01.jpg",
+      "altText": "Kaptan Rıza kafesin kapısını açmış. İçeride yeşil papağan Dümen onu dinliyor.",
+      "picture": {
+        "ink": "dark",
+        "text": "top",
+        "textEdge": 0.44,
+        "focusX": 0.65
+      }
+    },
+    {
+      "page": 2,
+      "file": "page-02.jpg",
+      "altText": "Nermin Hanım elinde oklavayla kapıyı açmış, boş koridora bakıyor.",
+      "picture": {
+        "ink": "dark",
+        "text": "top",
+        "textEdge": 0.35,
+        "focusX": 1
+      }
+    },
+    {
+      "page": 3,
+      "file": "page-03.jpg",
+      "altText": "Efe çoraplarıyla kapıda duruyor, boş paspasa bakıyor.",
+      "picture": {
+        "ink": "dark",
+        "text": "top",
+        "textEdge": 0.36,
+        "focusX": 0.9
+      }
+    },
+    {
+      "page": 4,
+      "file": "page-04.jpg",
+      "altText": "Kapının önüne gerilmiş ipte kaşıklar asılı. İkizler saksının arkasından gözetliyor.",
+      "picture": {
+        "ink": "dark",
+        "text": "top",
+        "textEdge": 0.37,
+        "focusX": 0.5
+      }
+    },
+    {
+      "page": 5,
+      "file": "page-05.jpg",
+      "altText": "Muzaffer Bey açık kapının önünde eliyle içeriyi gösteriyor. Merdiven boş.",
+      "picture": {
+        "ink": "dark",
+        "text": "top",
+        "textEdge": 0.34,
+        "focusX": 0.5
+      }
+    },
+    {
+      "page": 6,
+      "file": "page-06.jpg",
+      "altText": "Efe merdivende oturmuş, gözlerini kapatmış, ellerini kulaklarına götürmüş dinliyor.",
+      "picture": {
+        "ink": "dark",
+        "text": "top",
+        "textEdge": 0.52,
+        "focusX": 0.3
+      }
+    },
+    {
+      "page": 7,
+      "file": "page-07.jpg",
+      "altText": "Kaptan Rıza kapıda, omzunda Dümen gagasını açmış. Efe papağanı gösteriyor.",
+      "picture": {
+        "ink": "dark",
+        "text": "top",
+        "textEdge": 0.36,
+        "focusX": 0.9
+      }
+    },
+    {
+      "page": 8,
+      "file": "page-08.jpg",
+      "altText": "Dümen boş bir koltuğun tepesinde tek başına oturuyor, kapıya bakıyor.",
+      "picture": {
+        "ink": "dark",
+        "text": "top",
+        "textEdge": 0.4,
+        "focusX": 0.7
+      }
+    },
+    {
+      "page": 9,
+      "file": "page-09.jpg",
+      "altText": "Bütün komşular masanın çevresinde börek yiyor, çay içiyor. Dümen Muzaffer Bey'in başında.",
+      "picture": {
+        "ink": "dark",
+        "text": "top",
+        "textEdge": 0.42,
+        "focusX": 0.5
+      }
+    },
+    {
+      "page": 10,
+      "file": "page-10.jpg",
+      "altText": "Dümen merdiven korkuluğunda kanatlarını açmış sesleniyor. Nermin Hanım boş tepsiyle gülüyor.",
+      "picture": {
+        "ink": "dark",
+        "text": "top",
+        "textEdge": 0.4,
+        "focusX": 0.5
+      }
+    }
+  ]
+}

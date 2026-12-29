@@ -98,6 +98,7 @@ Claude Code'da: *"book-research ajanıyla bu haftanın kitabını incele"* ya da
 | `evaluate` | Canlı deneyleri içe aktarılmış kullanıma göre değerlendirir | yok |
 | `calibration` | Ajanın tahmin isabeti ve Brier puanı | yok |
 | `cycle` | Haftalık döngü: gelen kutusu → metrikler → deneyler → güven → kalibrasyon → boşluklar → özet → haftalık sayfa + ORIGINALS_CRAFT.md | yok |
+| `engine brief [--write]` | Story Engine'e haftalık not: son 7 günün kitapları, bant başına dil ölçüleri, moda göre kurgu ve yazım notları, iddialar + karar durumu, yöntem kuralları → `STORY_ENGINE_BRIEF.md` (`cycle` da yazar) | yok |
 | `craft brief [--write]` / `craft todo` | MagicPaper Original için yazım dersleri (neden-sonuç zinciri, final) → `ORIGINALS_CRAFT.md`; `todo` craft bloğu eksik kitaplar | yok |
 | `request ask … --to original-writer` / `request answer <id> --by original-writer --tale <slug>` | book-research ↔ original-writer soru-cevap | yok |
 

@@ -20,7 +20,8 @@ enum ClassicReading {
             var page = StoryPage(title: "", text: content, imagePrompt: "")
             if let illustration = text.illustration(at: index) {
                 page.imageFileName = "asset:" + illustration.asset
-                page.art = StoryPageArt(role: "scene", altText: illustration.altText, sourceID: tale.slug)
+                page.art = StoryPageArt(role: "scene", altText: illustration.altText, sourceID: tale.slug,
+                                        picture: illustration.picture)
             }
             return page
         }

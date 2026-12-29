@@ -1,0 +1,32 @@
+{
+  "id": "AE21FBAF-AF77-59B6-96A4-42CDD8B6A320",
+  "slug": "dudugunu-unutan-tren",
+  "title": "Düdüğünü Unutan Tren",
+  "mode": "adventure",
+  "format": "picture",
+  "ageMin": 3,
+  "ageMax": 6,
+  "minutes": 3,
+  "summary": "Yıldız Treni düdüğünü öttürmek ister, ama her seferinde hapşırır. Düdüğün içinde bir şey vardır.",
+  "characters": [
+    "Ayşe Teyze",
+    "Tozkar",
+    "Profesör Ayı",
+    "Minik",
+    "Mısra",
+    "Yıldız Treni"
+  ],
+  "pages": [
+    "Yıldız Treni her akşam durağa düdük çalarak girerdi.\n\nBu akşam başka bir ses çıktı.",
+    "\"HAPŞU!\"\n\nBacasından koca bir buhar bulutu çıktı. Ayşe Teyze'nin şapkası uçtu.",
+    "\"Çok yaşa!\" dedi Ayşe Teyze.\n\nTozkar şapkayı kardan çıkardı. İçi kar dolmuştu.",
+    "Tren yine denedi. \"Ha... ha... HAPŞU!\"\n\nBu kez çatıdaki bütün kar aşağı indi. Profesör Ayı kardan adama döndü.",
+    "Ayşe Teyze trenin kazanına ıhlamur döktü. Tozkar bacaya atkısını sardı. Tren biraz bekledi.",
+    "\"HAPŞU!\"\n\nAtkı uçtu, bütün durak ıhlamur koktu.",
+    "Minik lokomotife tırmandı, düdüğün içine baktı.\n\n\"Burada bir şey var!\"",
+    "Mısra da yardım etti. Çektiler, çektiler.\n\nDüdükten upuzun mavi bir tüy çıktı.",
+    "Herkes kulaklarını kapadı. Tren denedi.\n\n\"Düüüt!\"",
+    "Tren karanlığa doğru gitti. Minik tüyü beresine taktı.\n\nSonra Mısra'nın burnu kaşındı. \"Hapşu!\""
+  ],
+  "publishDate": "2026-12-27"
+}

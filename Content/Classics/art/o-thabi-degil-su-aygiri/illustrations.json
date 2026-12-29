@@ -1,0 +1,133 @@
+{
+  "source": "https://bookdash.org/books/thats-not-thabi-thats-a-hippopotamus",
+  "license": "CC BY 4.0",
+  "changes": "Yatay çift sayfalar dik sayfaya uyarlandı, İngilizce yazı çıkarıldı, zemin ve gök uzatıldı.",
+  "pages": [
+    {
+      "page": 1,
+      "file": "page-01.jpg",
+      "altText": "Lucy yatağında oturuyor. Yanındaki yatak boş.",
+      "picture": {
+        "ink": "dark",
+        "text": "top",
+        "textEdge": 0.46,
+        "focusX": 0.35
+      }
+    },
+    {
+      "page": 2,
+      "file": "page-02.jpg",
+      "altText": "Lucy yerde oturmuş, annesine bakıyor.",
+      "picture": {
+        "ink": "dark",
+        "text": "bottom",
+        "textEdge": 0.52,
+        "focusX": 0.65
+      }
+    },
+    {
+      "page": 3,
+      "file": "page-03.jpg",
+      "altText": "Kahvaltı masasında pembe bir su aygırı oturuyor. Lucy şaşkın.",
+      "picture": {
+        "ink": "dark",
+        "text": "top",
+        "textEdge": 0.48
+      }
+    },
+    {
+      "page": 4,
+      "file": "page-04.jpg",
+      "altText": "Lucy mutfak dolabının içine bakıyor.",
+      "picture": {
+        "ink": "dark",
+        "text": "top",
+        "textEdge": 0.48
+      }
+    },
+    {
+      "page": 5,
+      "file": "page-05.jpg",
+      "altText": "Lucy kaşlarını çatmış, babasının yanında duruyor.",
+      "picture": {
+        "ink": "dark",
+        "text": "bottom",
+        "textEdge": 0.46,
+        "focusX": 0.52
+      }
+    },
+    {
+      "page": 6,
+      "file": "page-06.jpg",
+      "altText": "Su aygırı bahçedeki havuzda oturuyor. Lucy havuzun kenarında.",
+      "picture": {
+        "ink": "dark",
+        "text": "top",
+        "textEdge": 0.5,
+        "focusX": 0.55
+      }
+    },
+    {
+      "page": 7,
+      "file": "page-07.jpg",
+      "altText": "Lucy tepede durmuş, dürbünle bakıyor.",
+      "picture": {
+        "ink": "dark",
+        "text": "top",
+        "textEdge": 0.4
+      }
+    },
+    {
+      "page": 8,
+      "file": "page-08.jpg",
+      "altText": "Lucy çitin ardından komşuya dişlerini göstererek gülümsüyor.",
+      "picture": {
+        "ink": "dark",
+        "text": "bottom",
+        "textEdge": 0.48,
+        "focusX": 0.45
+      }
+    },
+    {
+      "page": 9,
+      "file": "page-09.jpg",
+      "altText": "Su aygırı tahterevallinin bir ucunda, Lucy öbür ucunda havada.",
+      "picture": {
+        "ink": "dark",
+        "text": "top",
+        "textEdge": 0.48
+      }
+    },
+    {
+      "page": 10,
+      "file": "page-10.jpg",
+      "altText": "Lucy su aygırını gıdıklıyor, su aygırı kahkahalarla gülüyor.",
+      "picture": {
+        "ink": "dark",
+        "text": "top",
+        "textEdge": 0.41
+      }
+    },
+    {
+      "page": 11,
+      "file": "page-11.jpg",
+      "altText": "Thabi su aygırının kocaman açılan ağzından dışarı fırlıyor.",
+      "picture": {
+        "ink": "dark",
+        "text": "top",
+        "textEdge": 0.5
+      }
+    },
+    {
+      "page": 12,
+      "file": "page-12.jpg",
+      "altText": "Thabi, Lucy ve su aygırı aynı masada kahvaltı ediyor.",
+      "picture": {
+        "ink": "dark",
+        "text": "top",
+        "textEdge": 0.52,
+        "focusX": 0.45
+      }
+    }
+  ]
+}

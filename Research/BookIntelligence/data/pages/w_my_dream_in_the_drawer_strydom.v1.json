@@ -1,0 +1,588 @@
+{
+  "work_id": "w_my_dream_in_the_drawer_strydom",
+  "analysis_version": "1",
+  "edition_id": "e_bookdash_my_dream_in_the_drawer",
+  "page_boundary_source": "publisher_layout",
+  "text_stored": true,
+  "pages": [
+    {
+      "page": 1,
+      "spread": false,
+      "text": "I once had a dream, so small and light,\nI kept it in a box.\nI kept it hidden, safe and sound,\nIn my drawer of socks.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 27,
+        "sentences": 2,
+        "mean_sentence_words": 13.5,
+        "longest_sentence": 15,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "SETUP",
+      "emotion": "calm",
+      "emotion_intensity": 1,
+      "characters": [
+        "child"
+      ],
+      "location": "the child's room",
+      "action": "the child holds a small starry box; a sock drawer stands open",
+      "change": "A small dream is put in a box and hidden among socks",
+      "question_created": "What is the dream?",
+      "page_turn_mechanism": [
+        "anticipation"
+      ],
+      "page_turn_strength": 2,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "a red box with stars and a rolled blue paper inside; a fishbowl on the chest of drawers"
+        ],
+        "only_in_image": "The rolled paper in the box suggests the dream is a plan; the words do not say what it is.",
+        "functions": [
+          "extends_text",
+          "environment"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [],
+      "label": "INFERRED"
+    },
+    {
+      "page": 2,
+      "spread": false,
+      "text": "This tiny dream, I had, you see,\nWas mostly about me …",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 11,
+        "sentences": 1,
+        "mean_sentence_words": 11,
+        "longest_sentence": 11,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 1,
+        "sound_words": 0
+      },
+      "beat": "DESIRE",
+      "emotion": "anticipation",
+      "emotion_intensity": 2,
+      "characters": [
+        "child"
+      ],
+      "location": "no setting; close-up of the face",
+      "action": "the child smiles, eyes lowered, as a thought cloud starts",
+      "change": "The dream is said to be mostly about the child; the sentence is left unfinished",
+      "question_created": "What does the child dream of?",
+      "page_turn_mechanism": [
+        "anticipation",
+        "reveal"
+      ],
+      "page_turn_strength": 4,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "a large face and hair, with the thought cloud cut off by the page edge"
+        ],
+        "only_in_image": "The thought cloud runs off the page, so its content waits for the turn.",
+        "functions": [
+          "expression",
+          "reveal"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [],
+      "label": "INFERRED"
+    },
+    {
+      "page": 3,
+      "spread": false,
+      "text": "… who I’d be, and where I’d go,\nAnd what I’d one day see.\nSpace Selfie!",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 15,
+        "sentences": 2,
+        "mean_sentence_words": 7.5,
+        "longest_sentence": 13,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 1,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "DISCOVERY",
+      "emotion": "wonder",
+      "emotion_intensity": 3,
+      "characters": [
+        "child"
+      ],
+      "location": "a sheet of lined paper seen from above",
+      "action": "the child studies a rocket plan",
+      "change": "The dream is about who the child will be, where they will go and what they will see",
+      "question_created": "Can a plan become real?",
+      "page_turn_mechanism": [
+        "anticipation"
+      ],
+      "page_turn_strength": 2,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "a pencil drawing of a rocket, a flight path, formulas and the moon; a snapshot of the child in a space helmet"
+        ],
+        "only_in_image": "That the dream is about space travel is shown only by the picture; the sentence never names a rocket or space.",
+        "functions": [
+          "reveal",
+          "extends_text"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 4,
+      "spread": false,
+      "text": "At first, it was a little dream,\nUntil one day it grew,\nAnd so I took it out for air,\nTo show my dream to you.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 26,
+        "sentences": 1,
+        "mean_sentence_words": 26,
+        "longest_sentence": 26,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 1,
+        "sound_words": 0
+      },
+      "beat": "DISCOVERY",
+      "emotion": "excitement",
+      "emotion_intensity": 3,
+      "characters": [
+        "child",
+        "dog"
+      ],
+      "location": "a room with a blackboard",
+      "action": "the child reads from a book and points to a half-built rocket while a dog watches",
+      "change": "The dream grows and is taken out to be shown",
+      "question_created": "How big will it get?",
+      "page_turn_mechanism": [
+        "transformation",
+        "anticipation"
+      ],
+      "page_turn_strength": 3,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "tools, a ladder and a rocket with an open wire nose"
+        ],
+        "only_in_image": "The dream is now an object under construction: work with tools and study, which the words do not mention.",
+        "functions": [
+          "extends_text",
+          "scale"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [],
+      "label": "INFERRED"
+    },
+    {
+      "page": 5,
+      "spread": false,
+      "text": "And then my dream, it got so big,\nI had to let it out …",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 14,
+        "sentences": 1,
+        "mean_sentence_words": 14,
+        "longest_sentence": 14,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "ESCALATION",
+      "emotion": "excitement",
+      "emotion_intensity": 3,
+      "characters": [],
+      "location": "outside the house",
+      "action": "the rocket stands through a hole in the roof",
+      "change": "The dream becomes too big for the house and has to be let out",
+      "question_created": "Where will it go?",
+      "page_turn_mechanism": [
+        "anticipation",
+        "visual_surprise"
+      ],
+      "page_turn_strength": 4,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "a torn hole in a red roof with the rocket sticking out"
+        ],
+        "only_in_image": "The rocket has broken through the roof.",
+        "functions": [
+          "scale",
+          "joke"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [
+        "exaggeration"
+      ],
+      "repetition": [],
+      "label": "INFERRED"
+    },
+    {
+      "page": 6,
+      "spread": false,
+      "text": "I took it to the playground,\nAnd watched it bounce about.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 11,
+        "sentences": 1,
+        "mean_sentence_words": 11,
+        "longest_sentence": 11,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "ESCALATION",
+      "emotion": "joy",
+      "emotion_intensity": 3,
+      "characters": [
+        "child"
+      ],
+      "location": "a playground",
+      "action": "the child pulls a cart while the rocket hops",
+      "change": "The dream is outdoors and in play",
+      "question_created": "Who will see it?",
+      "page_turn_mechanism": [
+        "new_information"
+      ],
+      "page_turn_strength": 2,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "a dotted trail of bounces behind the cart"
+        ],
+        "only_in_image": "The dream travels on a small red pull cart.",
+        "functions": [
+          "energetic_page",
+          "joke"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [
+        "absurdity"
+      ],
+      "repetition": [],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 7,
+      "spread": false,
+      "text": "Then all the kids, they saw my dream,\nAnd said, “We want one too!”\nI said to them, “Ok, no probs.”\nAnd told them what to do.\n“Wow!!!”\n“Awesome!”\n“What??”",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 30,
+        "sentences": 6,
+        "mean_sentence_words": 5,
+        "longest_sentence": 14,
+        "dialogue_ratio": 0.333,
+        "questions": 1,
+        "exclamations": 3,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "TURN",
+      "emotion": "pride",
+      "emotion_intensity": 3,
+      "characters": [
+        "child",
+        "playground_children"
+      ],
+      "location": "the playground",
+      "action": "four children admire the rocket and ask for one; the child agrees to explain",
+      "change": "Others want a dream too, and the child becomes the one who explains",
+      "question_created": "How do you get a dream like that?",
+      "page_turn_mechanism": [
+        "question",
+        "anticipation"
+      ],
+      "page_turn_strength": 3,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "one child throws up both arms, another frowns with a hand behind the back; the dreamer stands hands on hips"
+        ],
+        "only_in_image": "The four children react differently: amazed, thrilled, puzzled, reserved.",
+        "functions": [
+          "expression",
+          "extends_text"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 8,
+      "spread": false,
+      "text": "“Well, first you think of what you want.\nBelieve it with your heart.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 13,
+        "sentences": 2,
+        "mean_sentence_words": 6.5,
+        "longest_sentence": 8,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 3,
+        "sound_words": 0
+      },
+      "beat": "TURN",
+      "emotion": "calm",
+      "emotion_intensity": 2,
+      "characters": [
+        "child"
+      ],
+      "location": "no setting; a yellow patch",
+      "action": "the child talks with closed eyes",
+      "change": "First advice: think what you want and believe it",
+      "question_created": "What will each of them want?",
+      "page_turn_mechanism": [
+        "anticipation"
+      ],
+      "page_turn_strength": 3,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "the child alone on yellow, hands behind the back"
+        ],
+        "only_in_image": "",
+        "functions": [
+          "repeats_text",
+          "expression"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [],
+      "label": "INFERRED"
+    },
+    {
+      "page": 9,
+      "spread": false,
+      "text": "To get a dream as big as mine,\nThis is the place to start.”",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 14,
+        "sentences": 1,
+        "mean_sentence_words": 14,
+        "longest_sentence": 14,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "DISCOVERY",
+      "emotion": "curiosity",
+      "emotion_intensity": 2,
+      "characters": [
+        "playground_children"
+      ],
+      "location": "no setting; colour clouds",
+      "action": "three of the children think; each has a colour cloud",
+      "change": "The advice ends: thinking and believing is where a big dream begins",
+      "question_created": "What do they do when the dream is big?",
+      "page_turn_mechanism": [
+        "pattern_continuation"
+      ],
+      "page_turn_strength": 2,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "clouds in the colour of each jersey: a drawing or writing figure at a desk, a peaked cap with a badge, a stethoscope"
+        ],
+        "only_in_image": "The other children's own dreams appear only here: a desk job with pen and paper, a uniform cap and a stethoscope.",
+        "functions": [
+          "extends_text",
+          "reveal"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [
+        "structure"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 10,
+      "spread": false,
+      "text": "“And once it’s big enough,” I said.\n“You’ve got to let it free\nTo fly up high across the world,\nFor all the world to see.”",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 26,
+        "sentences": 2,
+        "mean_sentence_words": 13,
+        "longest_sentence": 19,
+        "dialogue_ratio": 0.923,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "TURN",
+      "emotion": "anticipation",
+      "emotion_intensity": 3,
+      "characters": [
+        "child"
+      ],
+      "location": "a patch of night sky",
+      "action": "the child calls out with a space helmet under one arm",
+      "change": "Last advice: a dream that is big enough has to be set free",
+      "question_created": "Will the child let theirs go?",
+      "page_turn_mechanism": [
+        "anticipation"
+      ],
+      "page_turn_strength": 3,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "stars around the child; a clear helmet"
+        ],
+        "only_in_image": "The helmet shows that the child is about to go along with the dream.",
+        "functions": [
+          "extends_text",
+          "mood"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [],
+      "label": "INFERRED"
+    },
+    {
+      "page": 11,
+      "spread": false,
+      "text": "And at that point, my big old dream,\nWhich once was in a drawer …\nShook and climbed,\nTook to the sky …",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 21,
+        "sentences": 2,
+        "mean_sentence_words": 10.5,
+        "longest_sentence": 14,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "CLIMAX",
+      "emotion": "excitement",
+      "emotion_intensity": 4,
+      "characters": [
+        "playground_children"
+      ],
+      "location": "the playground at night",
+      "action": "the rocket lifts off while the four children watch open-mouthed",
+      "change": "The dream that was once in a drawer leaves the ground",
+      "question_created": "How far will it go?",
+      "page_turn_mechanism": [
+        "anticipation",
+        "transformation"
+      ],
+      "page_turn_strength": 4,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "flames and white smoke; the scene has turned from day to night"
+        ],
+        "only_in_image": "The rocket launch itself: the words speak only of a dream that shakes and climbs.",
+        "functions": [
+          "energetic_page",
+          "extends_text"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [
+        "callback"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 12,
+      "spread": false,
+      "text": "And soared …\nand soared …\n… and soared.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 6,
+        "sentences": 2,
+        "mean_sentence_words": 3,
+        "longest_sentence": 4,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "ENDING",
+      "emotion": "joy",
+      "emotion_intensity": 4,
+      "characters": [
+        "child"
+      ],
+      "location": "above the clouds at night",
+      "action": "the rocket flies toward the moon",
+      "change": "The dream keeps rising; the book ends in flight",
+      "question_created": "",
+      "page_turn_mechanism": [
+        "none"
+      ],
+      "page_turn_strength": 1,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "three lines of text that rise in size"
+        ],
+        "only_in_image": "The child is inside, seen in the round window: they fly with the dream.",
+        "functions": [
+          "reveal",
+          "energetic_page"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [
+        "phrase"
+      ],
+      "label": "INFERRED"
+    }
+  ]
+}

@@ -44,7 +44,7 @@ enum ReaderReadingRhythm {
 
     static func isEligible(composition: ReaderPageComposition, accessibility: Bool,
                            compactHeight: Bool, viewport: CGSize) -> Bool {
-        composition != .scene && !accessibility && !compactHeight
+        composition != .scene && composition != .picture && !accessibility && !compactHeight
             && viewport.width.isFinite && viewport.height.isFinite
             && viewport.width > 0 && viewport.height > 0
     }

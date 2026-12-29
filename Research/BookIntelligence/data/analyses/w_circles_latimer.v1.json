@@ -1,0 +1,348 @@
+{
+  "work_id": "w_circles_latimer",
+  "analysis_version": "1",
+  "edition_id": "e_bookdash_circles",
+  "status": "complete",
+  "analyst": "book-research",
+  "analyzed_at": "2026-12-01T08:08:21Z",
+  "completeness": "full",
+  "summary_paraphrase": "A mother vulture takes her young son flying to show him something beautiful: an old gemsbok that then dies in front of them. He finds it horrible; she asks him to wait. Over four weekly visits the bones grow plants that feed and shelter insects, birds, a spider and finally a young gemsbok. He smiles, and back at the nest she tells him that what we leave behind lives on in our children, and that he is hers.",
+  "beats": [
+    {
+      "beat": "SETUP",
+      "start_page": 1,
+      "end_page": 1,
+      "intensity": 1,
+      "function": "home on the cliff"
+    },
+    {
+      "beat": "HOOK",
+      "start_page": 2,
+      "end_page": 2,
+      "intensity": 2,
+      "function": "a promise of something beautiful"
+    },
+    {
+      "beat": "PROBLEM",
+      "start_page": 3,
+      "end_page": 4,
+      "intensity": 4,
+      "function": "a death the child rejects"
+    },
+    {
+      "beat": "DISCOVERY",
+      "start_page": 5,
+      "end_page": 7,
+      "intensity": 3,
+      "function": "weekly visits, life accumulating on the bones"
+    },
+    {
+      "beat": "CLIMAX",
+      "start_page": 8,
+      "end_page": 8,
+      "intensity": 4,
+      "function": "a young buck eats where the old one died"
+    },
+    {
+      "beat": "SOLUTION",
+      "start_page": 9,
+      "end_page": 9,
+      "intensity": 3,
+      "function": "the child smiles, view changed"
+    },
+    {
+      "beat": "EMOTIONAL_PAYOFF",
+      "start_page": 10,
+      "end_page": 12,
+      "intensity": 3,
+      "function": "return to the nest; the lesson turned onto the child"
+    }
+  ],
+  "beat_positions": {
+    "SETUP": 0.0,
+    "HOOK": 0.091,
+    "PROBLEM": 0.182,
+    "DISCOVERY": 0.364,
+    "CLIMAX": 0.636,
+    "SOLUTION": 0.727,
+    "EMOTIONAL_PAYOFF": 0.818
+  },
+  "characters": [
+    {
+      "id": "young_vulture",
+      "name": "Little Vulture",
+      "role": "protagonist",
+      "age": "young, just able to fly",
+      "personality": "frank, squeamish",
+      "desire": "(inferred) to see the beautiful thing he was promised",
+      "fear": "(inferred) death and decay",
+      "change": "from disgust at a death to seeing what it gives",
+      "relation_to_protagonist": "self",
+      "humor_source": "his blunt 'yuck'",
+      "tension_source": "his refusal of his mother's view"
+    },
+    {
+      "id": "mother",
+      "name": "mother vulture",
+      "role": "mentor",
+      "personality": "patient, calm",
+      "desire": "to show her son the cycle of life",
+      "change": "none",
+      "relation_to_protagonist": "mother and teacher",
+      "tension_source": null,
+      "humor_source": null
+    },
+    {
+      "id": "gemsbok",
+      "name": "old gemsbok",
+      "role": "community",
+      "relation_to_protagonist": "the death they watch",
+      "change": "dies; becomes a garden"
+    },
+    {
+      "id": "young_gemsbok",
+      "name": "young gemsbok",
+      "role": "community",
+      "relation_to_protagonist": "the next generation, shown at the climax"
+    }
+  ],
+  "protagonist_agency": 2,
+  "emotional_curve": [
+    1,
+    2,
+    4,
+    3,
+    2,
+    3,
+    3,
+    4,
+    3,
+    2,
+    3,
+    3
+  ],
+  "humor_notes": "Almost none; the son's 'yuck' and stuck-out tongue are the one light beat in a serious book.",
+  "repetition": [
+    {
+      "type": "structure",
+      "description": "four weekly visits, each opened by a time-skip phrase and adding new life to the bones",
+      "pages": [
+        5,
+        6,
+        7,
+        8
+      ],
+      "functions": [
+        "anticipation",
+        "rhythm"
+      ],
+      "effective": true,
+      "why": "each turn shows one more stage, so the listener can predict that something new will be there"
+    },
+    {
+      "type": "cumulative",
+      "description": "the list of creatures grows visit by visit and is recapped in one list and in vignettes",
+      "pages": [
+        6,
+        7,
+        8,
+        9
+      ],
+      "functions": [
+        "memory",
+        "participation"
+      ],
+      "effective": true,
+      "why": "the recap lets a child name each creature back"
+    },
+    {
+      "type": "callback",
+      "description": "the cliff nest and the facing pair of birds return at the end",
+      "pages": [
+        1,
+        10,
+        11,
+        12
+      ],
+      "functions": [
+        "comfort"
+      ],
+      "effective": true,
+      "why": "a heavy subject closes in the safe opening place"
+    }
+  ],
+  "visual_storytelling": {
+    "available": true,
+    "notes": [
+      "The same desert view is drawn on four consecutive spreads with only the green patch growing: time passes in the picture, the text only marks the weeks.",
+      "The last spread widens to a desert dotted with many green patches, which the text never mentions: the picture generalises the lesson.",
+      "The son's disgust and later wonder are carried by his face, the text names only his words.",
+      "Front and back endpapers repeat a dense pattern of the same plants and creatures."
+    ]
+  },
+  "strengths": [
+    "a hard subject (death) is handled through a natural cycle the child can watch, not only through explanation",
+    "the time-skip visits give the middle a clear, countable rhythm",
+    "the closing is warm and personal and returns to the opening place"
+  ],
+  "weaknesses": [
+    "the mother states the lesson twice (on the recap spread and at the nest); the child's change is only a smile",
+    "long sentences in dialogue (up to 27 words) for a picture book",
+    "the protagonist only watches; he makes no choice"
+  ],
+  "anti_patterns": [
+    {
+      "id": "moral_stated_not_shown",
+      "pages": [
+        9,
+        11,
+        12
+      ],
+      "note": "the cycle is shown well on pages 5-8, then explained in full by the adult"
+    },
+    {
+      "id": "passive_protagonist",
+      "pages": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "note": "the young vulture watches and is taught; his only act is the closing question"
+    }
+  ],
+  "child_appeal_heuristic": {
+    "label": "Research heuristic — not validated",
+    "scores": {
+      "curiosity": 4,
+      "humor": 1,
+      "participation": 3,
+      "emotional_identification": 3,
+      "surprise": 3,
+      "character_warmth": 4,
+      "agency": 1,
+      "visual_novelty": 4,
+      "predictability_balance": 4,
+      "resolution_satisfaction": 4
+    },
+    "rationale": "Scores are the analyst's reading of the pages, not observations of children. Agency low: the child character watches and learns; curiosity and predictability come from the weekly visits."
+  },
+  "content_flags": [
+    "death"
+  ],
+  "age_suitability": {
+    "magicpaper": "adapt_with_care",
+    "notes": "An animal dies on the page and the body is shown, then its skeleton; the frame is gentle and natural, but the subject (and the closing line about parents leaving things in children when they die) needs a parent to choose it. Not a model for a bedtime tale; possible model for a learning tale on nature cycles if the death is offstage."
+  },
+  "metrics": {
+    "computed_by": "cli",
+    "pages": 12,
+    "total_words": 344,
+    "words_per_page": {
+      "min": 11,
+      "median": 27.0,
+      "max": 50
+    },
+    "mean_sentence_words": 9.56,
+    "longest_sentence": 27,
+    "type_token_ratio": 0.515,
+    "dialogue_ratio": 0.413,
+    "questions": 2,
+    "questions_per_page": 0.17,
+    "direct_address": 4,
+    "sound_words": 0,
+    "lexicon_note": "direct_address and sound_words are lexicon counts: a floor, not a measure. direct_address counts second-person words anywhere, dialogue included — it is not narrator-to-reader address",
+    "repetition": {
+      "repeated_phrases": {
+        "the young vulture": 3,
+        "and you will": 2,
+        "said the young vulture": 2,
+        "the week after that": 2
+      },
+      "refrains": {},
+      "top_sentence_openers": {
+        "the": 5,
+        "we": 3,
+        "and": 3,
+        "i": 2,
+        "look": 2
+      },
+      "end_rhyme_pairs": 3,
+      "end_rhyme_note": "heuristic: consecutive lines sharing a final two letters"
+    }
+  },
+  "_template_help": {
+    "beats": "[{beat, start_page, end_page, intensity 0-5, function}] — research beats from vocab",
+    "characters": "[{id, name, role, age, personality, desire, fear, goal, problem, strengths, weakness, change, relation_to_protagonist, humor_source, tension_source}]",
+    "repetition": "[{type, description, pages, functions[], effective: true|false|null, why}]",
+    "anti_patterns": "[{id, pages, note}]",
+    "child_appeal_heuristic": "scores 1-5 per appeal dimension; label is set by the CLI"
+  },
+  "craft": {
+    "causal_chain": [
+      {
+        "cause": "the mother wants to show her son something beautiful",
+        "effect": "they circle and spot an old, failing gemsbok",
+        "pages": [
+          1,
+          2
+        ],
+        "driver": "adult"
+      },
+      {
+        "cause": "the old buck is too weak",
+        "effect": "it collapses and dies; the son calls it horrible",
+        "pages": [
+          3
+        ],
+        "driver": "nature"
+      },
+      {
+        "cause": "the son refuses her view",
+        "effect": "she promises they will come back and he will see",
+        "pages": [
+          4
+        ],
+        "driver": "adult"
+      },
+      {
+        "cause": "weeks pass at the bones",
+        "effect": "plants grow and feed or shelter insects, birds, a spider and a young buck",
+        "pages": [
+          5,
+          8
+        ],
+        "driver": "nature"
+      },
+      {
+        "cause": "the mother names everything the buck gave",
+        "effect": "the son smiles: his view has changed",
+        "pages": [
+          9
+        ],
+        "driver": "adult"
+      },
+      {
+        "cause": "at the nest the son asks where lessons and love are left",
+        "effect": "she answers that he is what she leaves",
+        "pages": [
+          10,
+          12
+        ],
+        "driver": "protagonist"
+      }
+    ],
+    "ending": {
+      "type": "change_of_heart",
+      "answers": "can a death be beautiful, as the mother promised",
+      "last_page_move": "a wide view of the desert full of small green patches while the mother names her son as her own",
+      "returns_to_opening": true,
+      "pages_after_resolution": 3
+    },
+    "writer_note": "Use a return-visit rhythm: the same place is visited several times, each visit adds one new thing, and the child sees the change before anyone explains it. For MagicPaper, let the child name the last addition and draw the conclusion herself (the adult only proposes the visits), say each change in one line of text since there is no picture yet, and in a bedtime tale end on the walk home, not on the lesson."
+  }
+}

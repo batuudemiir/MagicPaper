@@ -18,11 +18,12 @@ import Foundation
 /// - `mpDesignSystemCatalog`: canlı bileşen kataloğunu açar; `mpDemo` gerekmez.
 /// - `mpDemoLibrary`: kitaplığa örnek masallar ve açılmış klasikler (yalnızca
 ///   kitaplık boşsa; kitaplık ekran görüntüleri için, 20 Ekim).
+/// - `mpOpenAllTales`: Masallar'daki plan kilidi kalkar; argümanla bir kez verilince kalıcı olur, `NO` ile geri alınır (29 Aralık).
 /// - `mpDemoWorld`: tepe dünyasındaki sayfaların örnek çocuğu (26 Aralık): `full` ise "Defne",
 ///   okunmuş masallar, çıkartmalar, yerler, kelimeler, aile ve bu haftanın akşamlarıyla;
 ///   `empty` ise hiçbir şeyi olmayan "Ada". Var olan çocuğa dokunmaz.
 /// - `mpOpenPaywall`: açılışta abonelik ekranını açar (CI ekran görüntüleri, 18 Kasım).
-/// - `mpReaderPreview`: okuyucuyu hazır bir masalla açar: `day`, `night`, `older`, `lantern`;
+/// - `mpReaderPreview`: okuyucuyu hazır bir masalla açar: `day`, `night`, `older`, `lantern`, `picture`;
 ///   `mpReaderPage` sayfayı seçer (25 Aralık). `mpReaderStays`: kontroller çekilmez.
 /// - `mpBadgeSample`: Rozetlerim'de yarısı kazanılmış örnek defter; `mpBadgeScreen`: bir yer
 ///   (`stories`, `secret`…), bir rozetin kartı (rozet kimliği) ya da `stars` açık (25 Aralık).
@@ -63,6 +64,13 @@ enum MPDebugLaunch {
     static var homeScene: HomeScenePhase? {
         defaults.string(forKey: "mpHomeScene").flatMap(HomeScenePhase.init(rawValue:))
     }
+    static var opensAllTales: Bool { openAllTalesStored }
+    /// Argümanla bir kez açılınca değer kalıcı yazılır: telefonda uygulama sonra simgeden açılır, argüman gelmez.
+    private static let openAllTalesStored: Bool = {
+        let on = defaults.bool(forKey: "mpOpenAllTales")
+        if ProcessInfo.processInfo.arguments.contains("-mpOpenAllTales") { defaults.set(on, forKey: "mpOpenAllTales") }
+        return on
+    }()
     static var opensPaywall: Bool { defaults.bool(forKey: "mpOpenPaywall") }
     /// `mpOpenAvatarPicker`: "Profilini düzenle" açık (CI ekran görüntüleri, 23 Kasım).
     static var opensAvatarPicker: Bool { defaults.bool(forKey: "mpOpenAvatarPicker") }

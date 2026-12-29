@@ -135,7 +135,8 @@ struct ReaderPage: Equatable {
     var composition: ReaderPageComposition {
         if scene != nil { return .scene }
         guard imageRef != nil || art?.isBundledSpot == true else { return .text }
-        return art?.isSpot == true ? .spot : .scene
+        if art?.isSpot == true { return .spot }
+        return art?.picture == nil ? .scene : .picture
     }
 
     /// Sayfada çizim var mı — dosyadan ya da hazır sahneden.

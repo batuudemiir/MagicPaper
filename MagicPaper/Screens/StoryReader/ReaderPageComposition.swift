@@ -2,6 +2,8 @@ import Foundation
 
 enum ReaderPageComposition: Equatable {
     case scene, spot, text
+    /// Resim bütün sayfa, yazı üstünde (27 Aralık 2026).
+    case picture
 }
 
 /// Sayfanın iki yanı ve aradaki genişlik.
@@ -21,13 +23,57 @@ enum ReaderPageLayout {
         return Double(min(max(page, 0), count - 1)) / Double(count - 1)
     }
 
-    static func sceneHeight(width: CGFloat, height: CGFloat, readPoints: CGFloat, accessibility: Bool) -> CGFloat {
+    static func sceneHeight(width: CGFloat, height: CGFloat, readPoints: CGFloat, accessibility: Bool, upright: Bool = false) -> CGFloat {
         let fraction: CGFloat
-        if accessibility { fraction = 0.20 }
+        // Dik resmin yüzleri kısa şeritte kesilir; ona biraz daha yer.
+        if accessibility { fraction = upright ? 0.32 : 0.20 }
         else if width > height { fraction = 0.26 }
         else if readPoints >= 26 { fraction = 0.34 }
         else { fraction = 0.40 }
         return max(0, min(width * 0.75, height * fraction))
+    }
+
+    /// Resim sayfayı dik ekranda kaplar. Yatayda açık kitap olur; en büyük yazı
+    /// boylarında yazı kâğıda iner, resim üstte kalır.
+    static func pictureFills(width: CGFloat, height: CGFloat, accessibility: Bool) -> Bool {
+        !accessibility && height > width
+    }
+
+    /// Resimde yazıya ayrılan yer, sayfanın koordinatında. Resim 2:3 dikey çizilir; geniş
+    /// sayfada üstü ve altı kesilince kenar da onunla kayar.
+    static func pictureTextArea(_ picture: StoryPagePicture, page: CGSize, top: CGFloat, bottom: CGFloat) -> ClosedRange<CGFloat> {
+        let art = max(page.height, page.width * 1.5)
+        let edge = page.height / 2 + art * (CGFloat(picture.textEdge ?? 0.45) - 0.5)
+        switch picture.text {
+        case .top: return top...max(top, edge)
+        case .bottom: return min(edge, page.height - bottom)...(page.height - bottom)
+        }
+    }
+
+    /// Resmin üstündeki yazının boyları, büyükten küçüğe: ailenin seçtiği boy sığmazsa bir
+    /// küçüğü denenir.
+    /// iPad'de aynı oranı korumak için büyür.
+    static func pictureTextSizes(chosen: CGFloat, wide: Bool) -> [CGFloat] {
+        ([chosen] + MP.ReadSize.allCases.map(\.points).filter { $0 < chosen }.sorted(by: >)).map { $0 * (wide ? 1.6 : 1) }
+    }
+
+    /// Resim sayfadan genişse kesilen payın hangi yandan alınacağı.
+    static func pictureOffset(image: CGSize, page: CGSize, focusX: Double) -> CGFloat {
+        guard image.width > 0, image.height > 0 else { return 0 }
+        let scale = max(page.width / image.width, page.height / image.height)
+        return (image.width * scale - page.width) * (0.5 - min(max(focusX, 0), 1))
+    }
+
+    /// Dik resim kısa şeritte dururken (en büyük yazı boyları) dikey kayma: yazıya ayrılan boş gök
+    /// değil, resmin dolu yarısı görünür.
+    static func pictureLift(image: CGSize, page: CGSize, picture: StoryPagePicture?) -> CGFloat {
+        guard let picture, image.width > 0, image.height > 0 else { return 0 }
+        let height = image.height * max(page.width / image.width, page.height / image.height)
+        let cut = max(0, height - page.height)
+        // Şeridin ortası, resmin dolu yarısının ortasına gelir.
+        let edge = CGFloat(picture.textEdge ?? 0.5)
+        let middle = height * (picture.text == .top ? (1 + edge) / 2 : edge / 2)
+        return cut / 2 - min(cut, max(0, middle - page.height / 2))
     }
 
     /// Üst kontrollerin (kapat, kalp, Aa) kapladığı yer ve altındaki nefes;

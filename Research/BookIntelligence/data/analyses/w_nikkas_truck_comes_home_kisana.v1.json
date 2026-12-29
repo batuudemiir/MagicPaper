@@ -1,0 +1,311 @@
+{
+  "work_id": "w_nikkas_truck_comes_home_kisana",
+  "analysis_version": "1",
+  "edition_id": "e_manual_sw_nikkas_truck",
+  "status": "complete",
+  "analyst": "book-research",
+  "analyzed_at": "2026-11-24T05:14:20Z",
+  "completeness": "full",
+  "summary_paraphrase": "A girl whose father drives a long-distance truck counts down to its return. Each day she tells her friends where 'her' truck is and what her father says about each place, until they tell her to stop; then what she learnt answers a question in class. She imagines the last stretch, runs to meet the truck, and promises to look after the tired truck and father that night.",
+  "beats": [
+    {
+      "beat": "SETUP",
+      "start_page": 1,
+      "end_page": 1,
+      "intensity": 2,
+      "function": "a promise: sleep in the truck when it returns"
+    },
+    {
+      "beat": "DISCOVERY",
+      "start_page": 2,
+      "end_page": 5,
+      "intensity": 2,
+      "function": "the journey told place by place"
+    },
+    {
+      "beat": "COMPLICATION",
+      "start_page": 6,
+      "end_page": 8,
+      "intensity": 3,
+      "function": "dinner sulk; friends refuse to listen"
+    },
+    {
+      "beat": "TURN",
+      "start_page": 9,
+      "end_page": 9,
+      "intensity": 3,
+      "function": "her stories answer a class question"
+    },
+    {
+      "beat": "ESCALATION",
+      "start_page": 10,
+      "end_page": 15,
+      "intensity": 4,
+      "function": "counting down the last stretch"
+    },
+    {
+      "beat": "CLIMAX",
+      "start_page": 16,
+      "end_page": 16,
+      "intensity": 5,
+      "function": "it is here"
+    },
+    {
+      "beat": "ENDING",
+      "start_page": 17,
+      "end_page": 17,
+      "intensity": 4,
+      "function": "hug; she will look after them"
+    }
+  ],
+  "beat_positions": {
+    "SETUP": 0.0,
+    "DISCOVERY": 0.062,
+    "COMPLICATION": 0.312,
+    "TURN": 0.5,
+    "ESCALATION": 0.562,
+    "CLIMAX": 0.938,
+    "ENDING": 1.0
+  },
+  "characters": [
+    {
+      "id": "nikka",
+      "name": "Nikka",
+      "role": "protagonist",
+      "age": "about 6-7",
+      "personality": "proud, talkative, imaginative",
+      "desire": "her truck and father home; to sleep in the truck",
+      "fear": "not stated",
+      "goal": "follow the journey",
+      "problem": "waiting; friends tired of her stories",
+      "strengths": "remembers and imagines places",
+      "weakness": "sulks",
+      "change": "from telling to waiting quietly, then caring for the tired",
+      "relation_to_protagonist": "self",
+      "humor_source": "her ownership of the truck",
+      "tension_source": "countdown"
+    },
+    {
+      "id": "pappa",
+      "name": "Pappa ji",
+      "role": "family_member",
+      "age": "adult",
+      "personality": "warm storyteller",
+      "desire": "to come home",
+      "fear": null,
+      "goal": "deliver and return",
+      "problem": null,
+      "strengths": "tells her about each place",
+      "weakness": null,
+      "change": "tired at the end",
+      "relation_to_protagonist": "father",
+      "humor_source": "mosquitoes",
+      "tension_source": "absence"
+    },
+    {
+      "id": "friends",
+      "name": "Balli, Chindo, Rammi and Lovely",
+      "role": "community",
+      "age": "children",
+      "personality": "impatient",
+      "desire": "to stop hearing about the truck",
+      "fear": null,
+      "goal": null,
+      "problem": null,
+      "strengths": null,
+      "weakness": null,
+      "change": null,
+      "relation_to_protagonist": "friends",
+      "humor_source": "faces",
+      "tension_source": "they silence her"
+    }
+  ],
+  "protagonist_agency": 3,
+  "emotional_curve": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    3,
+    3,
+    2,
+    2,
+    3,
+    4,
+    3,
+    2,
+    5,
+    4
+  ],
+  "humor_notes": "Gentle: the truck that is \"hers\", the sulk over vegetables, the giant girl running round a roundabout.",
+  "repetition": [
+    {
+      "type": "structure",
+      "description": "Each journey page names a place and one thing her father noticed there",
+      "pages": [
+        2,
+        3,
+        4,
+        11,
+        12,
+        14
+      ],
+      "functions": [
+        "rhythm",
+        "memory"
+      ],
+      "effective": true,
+      "why": "gives a travelogue a predictable spine and a growing map"
+    }
+  ],
+  "visual_storytelling": {
+    "available": true,
+    "notes": [
+      "Real and imagined places share one painted style, so her imagination looks as solid as home.",
+      "Scale play: on p13 she is drawn giant on the city map, running the truck's route.",
+      "The TV page shows the text's point as a contrast: a shouting screen in front of relaxed drivers."
+    ]
+  },
+  "strengths": [
+    "a waiting story with a countdown that stays calm",
+    "the child's knowledge pays off in public (p9)",
+    "the ending turns the child into the caregiver for the tired father"
+  ],
+  "weaknesses": [
+    "the promise to sleep in the truck is not paid off on the page",
+    "place facts are dense for young listeners"
+  ],
+  "anti_patterns": [
+    {
+      "id": "page_without_change",
+      "pages": [
+        11
+      ],
+      "note": "A remembered fact adds little to the countdown."
+    }
+  ],
+  "child_appeal_heuristic": {
+    "label": "Research heuristic — not validated",
+    "rationale": "Scores are the analyst's reading of the pages, not observations of children.",
+    "scores": {
+      "curiosity": 3,
+      "humor": 3,
+      "participation": 2,
+      "emotional_identification": 4,
+      "surprise": 2,
+      "character_warmth": 5,
+      "agency": 3,
+      "visual_novelty": 4,
+      "predictability_balance": 4,
+      "resolution_satisfaction": 4
+    }
+  },
+  "content_flags": [],
+  "age_suitability": {
+    "magicpaper": "suitable",
+    "notes": "Waiting for a travelling parent; peak 5 of 5 (the arrival, p16) is joy, about 3 on the engine's 0-3 scale. Mentions a place called unsafe on TV, answered by friendliness. Mean sentence short; Level 2."
+  },
+  "metrics": {
+    "computed_by": "cli",
+    "pages": 17,
+    "total_words": 531,
+    "words_per_page": {
+      "min": 3,
+      "median": 32,
+      "max": 75
+    },
+    "mean_sentence_words": 8.3,
+    "longest_sentence": 21,
+    "type_token_ratio": 0.444,
+    "dialogue_ratio": 0.493,
+    "questions": 4,
+    "questions_per_page": 0.24,
+    "direct_address": 12,
+    "sound_words": 0,
+    "lexicon_note": "direct_address and sound_words are lexicon counts: a floor, not a measure. direct_address counts second-person words anywhere, dialogue included — it is not narrator-to-reader address",
+    "repetition": {
+      "repeated_phrases": {
+        "balli chindo rammi and lovely": 3,
+        "my truck is": 2,
+        "nikka does not": 2,
+        "says pappa ji": 2,
+        "the best chai": 2
+      },
+      "refrains": {},
+      "top_sentence_openers": {
+        "nikka": 5,
+        "i": 5,
+        "it": 5,
+        "she": 4,
+        "the": 4
+      },
+      "end_rhyme_pairs": 0,
+      "end_rhyme_note": "heuristic: consecutive lines sharing a final two letters"
+    }
+  },
+  "_template_help": {
+    "beats": "[{beat, start_page, end_page, intensity 0-5, function}] — research beats from vocab",
+    "characters": "[{id, name, role, age, personality, desire, fear, goal, problem, strengths, weakness, change, relation_to_protagonist, humor_source, tension_source}]",
+    "repetition": "[{type, description, pages, functions[], effective: true|false|null, why}]",
+    "anti_patterns": "[{id, pages, note}]",
+    "child_appeal_heuristic": "scores 1-5 per appeal dimension; label is set by the CLI"
+  },
+  "craft": {
+    "causal_chain": [
+      {
+        "cause": "her father leaves with the truck and a promise",
+        "effect": "she follows the journey through his calls",
+        "pages": [
+          1,
+          4
+        ],
+        "driver": "adult"
+      },
+      {
+        "cause": "she tells her friends every day",
+        "effect": "they tell her to stop and she goes quiet",
+        "pages": [
+          2,
+          8
+        ],
+        "driver": "peer"
+      },
+      {
+        "cause": "what she learnt from the journey",
+        "effect": "she alone answers the teacher and gently tells the friends what they missed",
+        "pages": [
+          9
+        ],
+        "driver": "protagonist"
+      },
+      {
+        "cause": "the last nights pass",
+        "effect": "she imagines each stretch and runs to meet the truck",
+        "pages": [
+          10,
+          16
+        ],
+        "driver": "protagonist"
+      },
+      {
+        "cause": "father and truck come home tired",
+        "effect": "she promises to look after both tonight",
+        "pages": [
+          17
+        ],
+        "driver": "protagonist"
+      }
+    ],
+    "ending": {
+      "type": "return_home",
+      "answers": "when will the truck come home",
+      "last_page_move": "a hug, and the child takes the carer role for the night",
+      "returns_to_opening": true,
+      "pages_after_resolution": 1
+    },
+    "writer_note": "A waiting story can be a map: each page one place, one remembered detail. Let the child's carried knowledge pay off once mid-book, and end by reversing roles (the child looks after the tired grown-up). For bedtime, the last page is already a wind-down: rest for the truck and the father."
+  }
+}

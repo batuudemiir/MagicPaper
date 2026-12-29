@@ -1,0 +1,60 @@
+{
+  "run_id": "r_20261221_025509",
+  "status": "closed",
+  "started_at": "2026-12-21T02:55:09Z",
+  "finished_at": "2026-12-21T03:06:16Z",
+  "goal": "5-6 arama masallarında (kayıp-bulunan / arayış) kahraman aradığını bulmadan önce en az iki başarısız deneme ya da durak geçiyor mu? Geçiyorsa 8 sayfalık arama blueprint'leri (pilot_library_v1.json absence/threshold, BeatSequenceValidator.swift obstacleDeadline) tek denemeden ikiye çıkmalı mı?",
+  "query_strategy": [
+    "ba gaps: 5-6'da quest 0/2, lost-and-found 1/2. Book Dash'te başlığı arama/kayıp/yolculuk olan, statüde olmayan 4 kitap + okuma odağı için 1 düşündüren kitap (my-inside-weather). Motorun 5-6 arama blueprint'leri tek başarısız deneme bırakıyor; kitaplar karşılaştırma için."
+  ],
+  "queries": [],
+  "candidates": [],
+  "sources_added": [
+    "s_bookdash_pako_the_pigeon_disappears",
+    "s_bookdash_tortoise_finds_his_home",
+    "s_bookdash_searching_for_the_spirit_of_spring",
+    "s_bookdash_the_lost_laugh",
+    "s_bookdash_my_inside_weather"
+  ],
+  "works_added": [
+    "w_pako_the_pigeon_disappears_kasongo",
+    "w_tortoise_finds_his_home_fowler",
+    "w_searching_for_the_spirit_of_spring_mahlaba",
+    "w_lost_laugh_preen",
+    "w_my_inside_weather_thorpe"
+  ],
+  "editions_added": [
+    "e_bookdash_pako_the_pigeon_disappears",
+    "e_bookdash_tortoise_finds_his_home",
+    "e_bookdash_searching_for_the_spirit_of_spring",
+    "e_bookdash_the_lost_laugh",
+    "e_bookdash_my_inside_weather"
+  ],
+  "analyses_completed": [
+    "w_pako_the_pigeon_disappears_kasongo.v1",
+    "w_tortoise_finds_his_home_fowler.v1",
+    "w_searching_for_the_spirit_of_spring_mahlaba.v1",
+    "w_lost_laugh_preen.v1",
+    "w_my_inside_weather_thorpe.v1"
+  ],
+  "failures": [],
+  "claims_snapshot_start": {
+    "c_adult_enables_resolution": "LOW",
+    "c_bedtime_closes_circle": "MEDIUM",
+    "c_bedtime_quiet_last_page": "MEDIUM",
+    "c_companion_mirrors_feeling": "LOW",
+    "c_fear_named_and_supported": "HYPOTHESIS",
+    "c_length_twelve_spreads": "LOW",
+    "c_peak_in_last_third": "MEDIUM",
+    "c_picture_only_information": "MEDIUM",
+    "c_picture_tells_reader_first": "MEDIUM",
+    "c_repeated_line": "LOW",
+    "c_sentence_length": "LOW",
+    "c_spread_end_hook": "MEDIUM"
+  },
+  "confidence_changes": [],
+  "new_claims": [
+    "c_search_two_failed_tries"
+  ],
+  "summary": "Soru: 5-6 arama masallarında bulmadan önce en az iki başarısız deneme var mı; 5 Book Dash kitabı okundu (Tortoise 2014, Spirit of Spring 2015, Lost Laugh 2018, My Inside Weather 2018, Pako 2021). Kitaplarda 11/13 arama kitabı en az iki başarısız deneme geçiriyor, motorun absence/threshold blueprint'lerinde 7/24 (5-6: 1/6), P56 A3 0/12; c_search_two_failed_tries oluşturuldu, p_search_two_failed_tries önerisi açıldı; çocuk verisi yok."
+}

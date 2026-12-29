@@ -1,0 +1,358 @@
+{
+  "work_id": "w_imagine_martins",
+  "analysis_version": "1",
+  "edition_id": "e_bookdash_imagine",
+  "status": "complete",
+  "analyst": "book-research",
+  "analyzed_at": "2026-12-15T02:15:16Z",
+  "completeness": "full",
+  "summary_paraphrase": "A wordless book. A boy hoping for a bike or a pet gets a box of coloured pencils and sulks, while his little brother plays with a one-eyed alien toy. Their father draws a door on paper, and the boy steps through it into a drawn world: he draws stairs, sails a paper boat, puts a smile on the moon, crosses a red land on a line he draws, faces a giant outline of the alien with a beam from his pencil, then flies with a cape and plays with the alien among the planets. Back home he draws with his brother, the adventure's pictures around them.",
+  "beats": [
+    {
+      "beat": "SETUP",
+      "start_page": 1,
+      "end_page": 1,
+      "intensity": 2,
+      "function": "a present and the wishes it carries"
+    },
+    {
+      "beat": "PROBLEM",
+      "start_page": 2,
+      "end_page": 2,
+      "intensity": 3,
+      "function": "disappointment: only pencils"
+    },
+    {
+      "beat": "TURN",
+      "start_page": 3,
+      "end_page": 3,
+      "intensity": 2,
+      "function": "the father draws a door"
+    },
+    {
+      "beat": "DISCOVERY",
+      "start_page": 4,
+      "end_page": 5,
+      "intensity": 3,
+      "function": "through the door into a world the pencil makes"
+    },
+    {
+      "beat": "COMPLICATION",
+      "start_page": 6,
+      "end_page": 6,
+      "intensity": 3,
+      "function": "a drawing goes wrong; the alien shape"
+    },
+    {
+      "beat": "ESCALATION",
+      "start_page": 7,
+      "end_page": 7,
+      "intensity": 3,
+      "function": "a new, hot land crossed on a drawn line"
+    },
+    {
+      "beat": "CLIMAX",
+      "start_page": 8,
+      "end_page": 8,
+      "intensity": 4,
+      "function": "face to face with the giant alien, pencil beam"
+    },
+    {
+      "beat": "SOLUTION",
+      "start_page": 9,
+      "end_page": 9,
+      "intensity": 4,
+      "function": "cape and friendship; the alien smiles"
+    },
+    {
+      "beat": "EMOTIONAL_PAYOFF",
+      "start_page": 10,
+      "end_page": 11,
+      "intensity": 4,
+      "function": "play, then rest among everything he drew"
+    },
+    {
+      "beat": "ENDING",
+      "start_page": 12,
+      "end_page": 12,
+      "intensity": 3,
+      "function": "home, drawing with his brother; the adventure was drawings"
+    }
+  ],
+  "beat_positions": {
+    "SETUP": 0.0,
+    "PROBLEM": 0.091,
+    "TURN": 0.182,
+    "DISCOVERY": 0.273,
+    "COMPLICATION": 0.455,
+    "ESCALATION": 0.545,
+    "CLIMAX": 0.636,
+    "SOLUTION": 0.727,
+    "EMOTIONAL_PAYOFF": 0.818,
+    "ENDING": 1.0
+  },
+  "characters": [
+    {
+      "id": "boy",
+      "name": "unnamed older boy",
+      "role": "protagonist",
+      "age": "about 6-8 (picture)",
+      "desire": "a bike, a pet or a game",
+      "fear": null,
+      "goal": "make something of the pencils",
+      "problem": "a disappointing gift",
+      "change": "from sulking at the pencils to drawing happily with his brother",
+      "relation_to_protagonist": "self",
+      "humor_source": "his outsize sulk; superhero poses",
+      "tension_source": "the alien outline"
+    },
+    {
+      "id": "brother",
+      "name": "unnamed younger brother",
+      "role": "family_member",
+      "age": "about 3-5 (picture)",
+      "desire": "to play with his alien",
+      "change": "joins in drawing",
+      "relation_to_protagonist": "younger brother",
+      "humor_source": "tongue out, delight with his toy",
+      "tension_source": null
+    },
+    {
+      "id": "father",
+      "name": "father",
+      "role": "mentor",
+      "desire": "to show what pencils can do",
+      "change": "none",
+      "relation_to_protagonist": "father",
+      "humor_source": null,
+      "tension_source": null
+    },
+    {
+      "id": "alien",
+      "name": "the one-eyed alien (toy, then drawn outline)",
+      "role": "mysterious",
+      "desire": null,
+      "change": "from strange outline to playmate",
+      "relation_to_protagonist": "brother's toy turned imaginary companion",
+      "humor_source": "tongue out; tumbles upside down",
+      "tension_source": "its size and unknown intent"
+    }
+  ],
+  "protagonist_agency": 4,
+  "emotional_curve": [
+    2,
+    3,
+    2,
+    3,
+    3,
+    3,
+    3,
+    4,
+    4,
+    4,
+    3,
+    3
+  ],
+  "humor_notes": "Gentle visual humour: the boy's exaggerated sulk, the alien's tongue and tumbling, comic-style motion panels. (OBSERVED)",
+  "repetition": [
+    {
+      "type": "callback",
+      "description": "the brother's alien toy reappears as a drawn outline throughout the adventure and is back as a toy at the end",
+      "pages": [
+        1,
+        5,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "functions": [
+        "memory",
+        "comfort"
+      ],
+      "effective": true,
+      "why": "the familiar toy gives the imaginary world a known face and links the brothers"
+    },
+    {
+      "type": "callback",
+      "description": "the last page shows the adventure's spreads as sheets of paper",
+      "pages": [
+        4,
+        5,
+        7,
+        11,
+        12
+      ],
+      "functions": [
+        "memory"
+      ],
+      "effective": true,
+      "why": "reveals the frame: the adventure was the drawings, so the gift has proved itself"
+    },
+    {
+      "type": "structure",
+      "description": "each adventure spread adds one thing the pencil makes (stairs, boat, smile, line, beam, cape)",
+      "pages": [
+        4,
+        5,
+        7,
+        8,
+        9
+      ],
+      "functions": [
+        "anticipation"
+      ],
+      "effective": true,
+      "why": "the reader learns the rule (draw it and it is real) and expects the next drawing"
+    }
+  ],
+  "visual_storytelling": {
+    "available": true,
+    "notes": [
+      "The whole book is wordless; every event, feeling and cause is in the pictures. (OBSERVED)",
+      "Home is grey and flat; the imagined world is saturated blue, then red, then blue again. (OBSERVED)",
+      "Once through the door the boy is drawn half in pencil-yellow shading, as if he were a drawing himself. (OBSERVED)",
+      "The alien in the drawn world is only an outline, matching the brother's toy. (OBSERVED)",
+      "The cover is the moon-boat spread. (OBSERVED)"
+    ]
+  },
+  "strengths": [
+    "a complete emotional arc (disappointment to delight) carried without one word",
+    "the imagination rule is taught by showing (father draws a door) and then used by the child",
+    "the child drives every adventure step with his own tool",
+    "the last page reframes the adventure as the child's own drawings and shares them with a sibling"
+  ],
+  "weaknesses": [
+    "the reason for the boy's frown on the alien-shape page is ambiguous",
+    "an adult opens the door; the turn is given, not found",
+    "nothing transfers to text-only MagicPaper unchanged (m005)"
+  ],
+  "anti_patterns": [],
+  "child_appeal_heuristic": {
+    "label": "Research heuristic — not validated",
+    "scores": {
+      "curiosity": 4,
+      "humor": 3,
+      "participation": 5,
+      "emotional_identification": 4,
+      "surprise": 4,
+      "character_warmth": 4,
+      "agency": 5,
+      "visual_novelty": 5,
+      "predictability_balance": 4,
+      "resolution_satisfaction": 4
+    },
+    "rationale": "Scores are the analyst's reading of the pages, not observations of children. Participation is high because the reader must supply all the words."
+  },
+  "content_flags": [],
+  "age_suitability": {
+    "magicpaper": "suitable",
+    "notes": "Nothing frightening; the alien confrontation is research intensity 4 of 5, about 2-3 on the engine's 0-3 scale (m001), and turns to play at once. It is wordless, so MagicPaper's text-only stories can reuse its arc (gift disappointment, a tool that makes a world, return home to share) but not its telling (m005). INFERRED"
+  },
+  "metrics": {
+    "computed_by": "cli",
+    "pages": 12,
+    "total_words": 0,
+    "words_per_page": {
+      "min": 0,
+      "median": 0.0,
+      "max": 0
+    },
+    "mean_sentence_words": 0,
+    "longest_sentence": 0,
+    "type_token_ratio": 0.0,
+    "dialogue_ratio": 0.0,
+    "questions": 0,
+    "questions_per_page": 0.0,
+    "direct_address": 0,
+    "sound_words": 0,
+    "lexicon_note": "direct_address and sound_words are lexicon counts: a floor, not a measure. direct_address counts second-person words anywhere, dialogue included — it is not narrator-to-reader address",
+    "repetition": {
+      "repeated_phrases": {},
+      "refrains": {},
+      "top_sentence_openers": {},
+      "end_rhyme_pairs": 0,
+      "end_rhyme_note": "heuristic: consecutive lines sharing a final two letters"
+    }
+  },
+  "_template_help": {
+    "beats": "[{beat, start_page, end_page, intensity 0-5, function}] — research beats from vocab",
+    "characters": "[{id, name, role, age, personality, desire, fear, goal, problem, strengths, weakness, change, relation_to_protagonist, humor_source, tension_source}]",
+    "repetition": "[{type, description, pages, functions[], effective: true|false|null, why}]",
+    "anti_patterns": "[{id, pages, note}]",
+    "child_appeal_heuristic": "scores 1-5 per appeal dimension; label is set by the CLI"
+  },
+  "structure_notes": {
+    "structure": "plot, not a vignette list: a home-away-home fantasy with a cause (disappointing gift), an adult nudge, a sequence of adventures each driven by the pencil, a climax and a return. The adventure spreads are loosely episodic inside that frame. (INFERRED)",
+    "how_ideas_are_made_concrete": "The abstract idea, imagination, is made concrete as one physical tool (a pencil) and one rule: what is drawn becomes real. A drawn door is the threshold; stairs, a boat, a line to walk on and a cape are each one imagined power as an object. The brother's toy becomes the imaginary companion. (OBSERVED)",
+    "ending_answers_or_opens": "Answers. The boy's problem (a gift he did not want) is resolved: he draws with his brother and the adventure hangs on the wall as pictures. A soft invitation remains (the reader can draw too), but no question is left open; the wordless closing vignette (skipped) is the alien tumbling. (INFERRED)",
+    "suited_age_band": "5-6 as the analyst's band; an adult can narrate it to 3-4. Not stretched to 7-8: no words to measure, and the arc is simple."
+  },
+  "craft": {
+    "causal_chain": [
+      {
+        "cause": "the boy wished for a bike or a pet",
+        "effect": "he sulks at a box of pencils",
+        "pages": [
+          1,
+          2
+        ],
+        "driver": "adult"
+      },
+      {
+        "cause": "the father draws a door",
+        "effect": "the boy steps through it into a drawn world",
+        "pages": [
+          3,
+          4
+        ],
+        "driver": "adult"
+      },
+      {
+        "cause": "the boy draws",
+        "effect": "stairs, a boat, a smiling moon and a line over the red land appear",
+        "pages": [
+          4,
+          7
+        ],
+        "driver": "protagonist"
+      },
+      {
+        "cause": "a giant outline of the alien appears",
+        "effect": "the boy faces it with a beam from his pencil",
+        "pages": [
+          6,
+          8
+        ],
+        "driver": "protagonist"
+      },
+      {
+        "cause": "he draws himself a cape",
+        "effect": "he flies and plays with the now friendly alien",
+        "pages": [
+          9,
+          11
+        ],
+        "driver": "protagonist"
+      },
+      {
+        "cause": "the adventure is over",
+        "effect": "the boy draws at home with his brother, the pictures around them",
+        "pages": [
+          12,
+          12
+        ],
+        "driver": "protagonist"
+      }
+    ],
+    "ending": {
+      "type": "change_of_heart",
+      "answers": "whether the unwanted pencils were worth having",
+      "last_page_move": "back in the opening room, the boy draws with his brother while the adventure's spreads float around them as drawings",
+      "returns_to_opening": true,
+      "pages_after_resolution": 1
+    },
+    "writer_note": "Turn a disappointing gift into the key to an adventure: give the child one tool with one simple rule and let each page use it once, then bring the child home to share the tool with someone. In text-only MagicPaper the child, not the adult, should discover the rule (child resolves, m005); in bedtime mode end on the resting-in-space page's calm, not on the beam (m004)."
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "work_id": "w_amazing_daisy_herero",
+  "title": "Amazing Daisy!",
+  "creators": [
+    {
+      "name": "Nozizwe Herero",
+      "role": "author"
+    },
+    {
+      "name": "Siya Masuku",
+      "role": "illustrator"
+    },
+    {
+      "name": "Leona Ingram",
+      "role": "designer"
+    },
+    {
+      "name": "Ester Levinrad",
+      "role": "editor"
+    }
+  ],
+  "first_publication_year": 2016,
+  "original_language": "en",
+  "external_ids": {
+    "bookdash": "amazing-daisy",
+    "isbn": "978-1-928318-32-3"
+  },
+  "classification": {
+    "age_band": "5-6",
+    "age_band_basis": "analyst",
+    "story_types": [
+      "courage",
+      "animals",
+      "growing-up",
+      "belonging",
+      "funny"
+    ],
+    "structures": [
+      "problem-attempt-failure-solution",
+      "repeated-pattern",
+      "character-driven"
+    ],
+    "tones": [
+      "energetic",
+      "funny",
+      "warm"
+    ],
+    "visual_style": [
+      "illustration+short-text"
+    ],
+    "age_band_confidence": "LOW",
+    "age_band_note": "Book Dash publishes no per-book band; placed by the analyst at 5-6: 331 words, mean sentence 8.7 words, longest 20, peer mockery as a theme. The flap refrain also reads aloud at 3-4."
+  },
+  "protagonist": {
+    "kind": "animal",
+    "gender": "female"
+  },
+  "evidence": {
+    "popularity": [],
+    "quality": [],
+    "adult_interpretation": []
+  },
+  "content_flags": [
+    "unsafe_behavior_imitable"
+  ],
+  "age_suitability": {
+    "magicpaper": "adapt_with_care",
+    "notes": "Success comes from jumping off a roof to fly, which a child could copy; peers mock and exclude without consequence. Adapt: a safe practice place and an explicit kindness beat."
+  },
+  "editions": [
+    "e_bookdash_amazing_daisy"
+  ],
+  "rejected": null,
+  "created_at": "2026-11-24T05:04:21Z"
+}

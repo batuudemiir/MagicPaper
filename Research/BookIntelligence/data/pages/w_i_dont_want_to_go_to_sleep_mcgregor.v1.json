@@ -1,0 +1,634 @@
+{
+  "work_id": "w_i_dont_want_to_go_to_sleep_mcgregor",
+  "analysis_version": "1",
+  "edition_id": "e_bookdash_i_dont_want_to_go_to_sleep",
+  "page_boundary_source": "publisher_layout",
+  "text_stored": true,
+  "pages": [
+    {
+      "page": 1,
+      "spread": false,
+      "text": "“Goodnight, Nandi.”\n“I don’t want to go to sleep!”",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 9,
+        "sentences": 2,
+        "mean_sentence_words": 4.5,
+        "longest_sentence": 7,
+        "dialogue_ratio": 1.0,
+        "questions": 0,
+        "exclamations": 1,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "PROBLEM",
+      "emotion": "frustration",
+      "emotion_intensity": 2,
+      "characters": [
+        "Nandi",
+        "Mama"
+      ],
+      "location": "Nandi's bedroom at night",
+      "action": "Mama says goodnight from the doorway; Nandi refuses to sleep",
+      "change": "Bedtime is called and Nandi announces she will not sleep: the problem is set on the first page",
+      "question_created": "Will Nandi go to sleep?",
+      "page_turn_mechanism": [
+        "question"
+      ],
+      "page_turn_strength": 3,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "Mama is only a face peeking round a door with yellow light behind it; the bedroom is all one deep violet. Nandi lies in bed, eyes open and wary."
+        ],
+        "only_in_image": "Mama is only a face peeking round a door with yellow light behind it; the bedroom is all one deep violet. Nandi lies in bed, eyes open and wary.",
+        "functions": [
+          "environment",
+          "mood",
+          "motif"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [
+        "phrase"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 2,
+      "spread": false,
+      "text": "“That’s enough now.\nGoodnight, Nandi.”\n“I … don’t … want … to … go … to … sleep.”",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 12,
+        "sentences": 3,
+        "mean_sentence_words": 4,
+        "longest_sentence": 7,
+        "dialogue_ratio": 1.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "ESCALATION",
+      "emotion": "humor",
+      "emotion_intensity": 2,
+      "characters": [
+        "Nandi",
+        "Mama"
+      ],
+      "location": "Nandi's bedroom at night",
+      "action": "Mama asks for an end to it; Nandi repeats her refusal word by word",
+      "change": "Mama is firmer and Nandi says the same refusal again, slowly, one word at a time",
+      "question_created": "How far will Nandi push it?",
+      "page_turn_mechanism": [
+        "pattern_continuation"
+      ],
+      "page_turn_strength": 2,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "Nandi grins with clenched teeth while saying it slowly, which makes the refusal cheeky rather than upset."
+        ],
+        "only_in_image": "Nandi grins with clenched teeth while saying it slowly, which makes the refusal cheeky rather than upset.",
+        "functions": [
+          "expression",
+          "joke"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [
+        "repetition",
+        "character_behavior"
+      ],
+      "repetition": [
+        "phrase",
+        "refrain"
+      ],
+      "label": "INFERRED"
+    },
+    {
+      "page": 3,
+      "spread": false,
+      "text": "“I want more supper.\nAnother book!\nJust one more song?”\n“Goodnight, Nandi.”\n“Idon’twanttogotosleep!”",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 13,
+        "sentences": 5,
+        "mean_sentence_words": 2.6,
+        "longest_sentence": 4,
+        "dialogue_ratio": 1.0,
+        "questions": 1,
+        "exclamations": 2,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "ESCALATION",
+      "emotion": "frustration",
+      "emotion_intensity": 3,
+      "characters": [
+        "Nandi",
+        "Mama"
+      ],
+      "location": "Nandi's bedroom at night",
+      "action": "Nandi asks for more supper, another book, one more song, then shouts the refusal run together",
+      "change": "Nandi tries stalling requests and the refusal speeds up into one breathless word",
+      "question_created": "Will Mama give in?",
+      "page_turn_mechanism": [
+        "pattern_continuation",
+        "anticipation"
+      ],
+      "page_turn_strength": 3,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "The run-together refusal is printed as a single word in an arc over her open shouting mouth; Mama is pushed half out of the frame."
+        ],
+        "only_in_image": "The run-together refusal is printed as a single word in an arc over her open shouting mouth; Mama is pushed half out of the frame.",
+        "functions": [
+          "expression",
+          "energetic_page"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [
+        "wordplay",
+        "repetition",
+        "character_behavior"
+      ],
+      "repetition": [
+        "phrase",
+        "refrain"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 4,
+      "spread": false,
+      "text": "“MAMA!\n… I need a glass of water.\nPlease?\nPlease.”\n“I DON’T WANT\nTO GO\nTO SLEEP!”\n“It’s time to go to sleep now.\nGoodnight, Nandi.”",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 25,
+        "sentences": 8,
+        "mean_sentence_words": 3.12,
+        "longest_sentence": 7,
+        "dialogue_ratio": 1.0,
+        "questions": 1,
+        "exclamations": 2,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "CLIMAX",
+      "emotion": "frustration",
+      "emotion_intensity": 4,
+      "characters": [
+        "Nandi",
+        "Mama"
+      ],
+      "location": "Nandi's bedroom at night",
+      "action": "Nandi calls Mama in, asks for water, pleads, and shouts the refusal in capitals; Mama stays calm",
+      "change": "The refusal peaks at full volume while Mama, now inside the room, calmly repeats that it is time to sleep",
+      "question_created": "What will Mama do now?",
+      "page_turn_mechanism": [
+        "anticipation"
+      ],
+      "page_turn_strength": 3,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "Mama is now inside the room in a green gown, hand on her chest with a tired, soft smile; Nandi bounces gleefully under the blanket. The shouting is in big capitals."
+        ],
+        "only_in_image": "Mama is now inside the room in a green gown, hand on her chest with a tired, soft smile; Nandi bounces gleefully under the blanket. The shouting is in big capitals.",
+        "functions": [
+          "expression",
+          "energetic_page",
+          "extends_text"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [
+        "exaggeration",
+        "character_behavior"
+      ],
+      "repetition": [
+        "refrain"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 5,
+      "spread": false,
+      "text": "Mama sighs: “What about an adventure?\nDo you want an adventure?”\n“… yes …”",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 12,
+        "sentences": 3,
+        "mean_sentence_words": 4,
+        "longest_sentence": 6,
+        "dialogue_ratio": 0.833,
+        "questions": 2,
+        "exclamations": 0,
+        "direct_address": 1,
+        "sound_words": 0
+      },
+      "beat": "TURN",
+      "emotion": "curiosity",
+      "emotion_intensity": 2,
+      "characters": [
+        "Nandi",
+        "Mama"
+      ],
+      "location": "Nandi's bed",
+      "action": "Mama sits on the bed, sighs and offers an adventure; Nandi quietly agrees",
+      "change": "Mama changes tactic from insisting to offering an adventure, and the shouting stops with a small yes",
+      "question_created": "What adventure?",
+      "page_turn_mechanism": [
+        "question",
+        "anticipation"
+      ],
+      "page_turn_strength": 4,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "The first quiet spread: Mama sits on the edge of the bed, Nandi sits up looking sideways, suspicious but interested."
+        ],
+        "only_in_image": "The first quiet spread: Mama sits on the edge of the bed, Nandi sits up looking sideways, suspicious but interested.",
+        "functions": [
+          "quiet_page",
+          "expression"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 6,
+      "spread": false,
+      "text": "“Do you want to creep\nthrough the jungle on\nthe trail of the fearsome\nhippocrocoturtleduck?”\n“Yes! Yes! Yes!”",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 18,
+        "sentences": 4,
+        "mean_sentence_words": 4.5,
+        "longest_sentence": 15,
+        "dialogue_ratio": 1.0,
+        "questions": 1,
+        "exclamations": 3,
+        "direct_address": 1,
+        "sound_words": 0
+      },
+      "beat": "DISCOVERY",
+      "emotion": "excitement",
+      "emotion_intensity": 4,
+      "characters": [
+        "Nandi",
+        "Mama",
+        "hippocrocoturtleduck"
+      ],
+      "location": "the bedroom turning into a jungle",
+      "action": "Mama invites Nandi to creep through the jungle after a made-up creature; Nandi says yes three times",
+      "change": "Imagination takes over the bedroom: Mama proposes a jungle hunt and Nandi agrees louder and louder",
+      "question_created": "Where will the adventure go next?",
+      "page_turn_mechanism": [
+        "anticipation",
+        "transformation"
+      ],
+      "page_turn_strength": 4,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "Jungle leaves sprout round the bed and lamp; the made-up creature peeks in with a duck bill and crocodile teeth. Mama sits on the bed with Nandi."
+        ],
+        "only_in_image": "Jungle leaves sprout round the bed and lamp; the made-up creature peeks in with a duck bill and crocodile teeth. Mama sits on the bed with Nandi.",
+        "functions": [
+          "extends_text",
+          "energetic_page",
+          "joke"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [
+        "absurdity",
+        "wordplay"
+      ],
+      "repetition": [
+        "phrase"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 7,
+      "spread": false,
+      "text": "“I want to fly across the sky!\nLeap from star to star!\nFill my pockets with stardust!”",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 17,
+        "sentences": 3,
+        "mean_sentence_words": 5.67,
+        "longest_sentence": 7,
+        "dialogue_ratio": 1.0,
+        "questions": 0,
+        "exclamations": 3,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "ESCALATION",
+      "emotion": "wonder",
+      "emotion_intensity": 4,
+      "characters": [
+        "Nandi",
+        "Mama"
+      ],
+      "location": "the bedroom opening into space",
+      "action": "Nandi wishes to fly across the sky from star to star",
+      "change": "Nandi now leads the imagining with her own wish to fly through the stars",
+      "question_created": "What else will she wish?",
+      "page_turn_mechanism": [
+        "anticipation",
+        "pattern_continuation"
+      ],
+      "page_turn_strength": 3,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "Planets drift through the room and a beam of starlight pours in at the window; mother and daughter sit up in bed together."
+        ],
+        "only_in_image": "Planets drift through the room and a beam of starlight pours in at the window; mother and daughter sit up in bed together.",
+        "functions": [
+          "environment",
+          "mood",
+          "extends_text"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [
+        "structure"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 8,
+      "spread": false,
+      "text": "“I want a Nandi-sized glass submarine\nto see the creatures at the bottom\nof the ocean!\nAnd a pet giant squid to do water ballet\nthere with me!”",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 28,
+        "sentences": 2,
+        "mean_sentence_words": 14,
+        "longest_sentence": 16,
+        "dialogue_ratio": 1.0,
+        "questions": 0,
+        "exclamations": 2,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "CLIMAX",
+      "emotion": "joy",
+      "emotion_intensity": 4,
+      "characters": [
+        "Nandi",
+        "Mama",
+        "octopus",
+        "whale"
+      ],
+      "location": "the bed afloat on the sea",
+      "action": "Nandi wishes for a glass submarine and a pet squid to dance with",
+      "change": "The wishes grow bigger: an undersea trip with a dancing pet",
+      "question_created": "What else will she wish?",
+      "page_turn_mechanism": [
+        "pattern_continuation"
+      ],
+      "page_turn_strength": 3,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "The bed floats on open sea with Nandi and Mama lying on it; a smiling octopus (the squid of the words) and a whale tail splash beside them."
+        ],
+        "only_in_image": "The bed floats on open sea with Nandi and Mama lying on it; a smiling octopus (the squid of the words) and a whale tail splash beside them.",
+        "functions": [
+          "extends_text",
+          "energetic_page",
+          "joke"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [
+        "absurdity"
+      ],
+      "repetition": [
+        "structure"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 9,
+      "spread": false,
+      "text": "“I want to build myself a pair of butterfly wings\nand zoom to the roof of the sky\nwhere I’ll see all the world\nand everything in it!”",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 28,
+        "sentences": 1,
+        "mean_sentence_words": 28,
+        "longest_sentence": 28,
+        "dialogue_ratio": 1.0,
+        "questions": 0,
+        "exclamations": 1,
+        "direct_address": 0,
+        "sound_words": 1
+      },
+      "beat": "CLIMAX",
+      "emotion": "excitement",
+      "emotion_intensity": 4,
+      "characters": [
+        "Nandi",
+        "Mama"
+      ],
+      "location": "the sky above the clouds",
+      "action": "Nandi wishes for butterfly wings to zoom to the top of the sky",
+      "change": "The last and highest wish: wings to see the whole world from the top of the sky",
+      "question_created": "How will all this end?",
+      "page_turn_mechanism": [
+        "anticipation"
+      ],
+      "page_turn_strength": 3,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "Mama is lifting Nandi in her arms like a plane; the butterfly wings and the sky exist only on the right half, while Mama stands in the violet room on the left."
+        ],
+        "only_in_image": "Mama is lifting Nandi in her arms like a plane; the butterfly wings and the sky exist only on the right half, while Mama stands in the violet room on the left.",
+        "functions": [
+          "extends_text",
+          "energetic_page",
+          "reveal"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [
+        "structure"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 10,
+      "spread": false,
+      "text": "“Look here, Nandi.\nHere is your very own adventure boat.\nIt’s waiting to take you wherever you want\nto go.\nSee, put your head here … that’s right …\nand I’ll just tuck you in … there we go …\nnow, off you go!\nAdventure awaits …”",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 42,
+        "sentences": 5,
+        "mean_sentence_words": 8.4,
+        "longest_sentence": 20,
+        "dialogue_ratio": 1.0,
+        "questions": 0,
+        "exclamations": 1,
+        "direct_address": 6,
+        "sound_words": 0
+      },
+      "beat": "SOLUTION",
+      "emotion": "calm",
+      "emotion_intensity": 2,
+      "characters": [
+        "Nandi",
+        "Mama"
+      ],
+      "location": "Nandi's bed",
+      "action": "Mama calls the bed an adventure boat, lays Nandi down and tucks her in",
+      "change": "Mama turns the bed itself into the vehicle for every adventure, and Nandi lets herself be tucked in",
+      "question_created": null,
+      "page_turn_mechanism": [
+        "anticipation"
+      ],
+      "page_turn_strength": 2,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "Mama lowers Nandi onto the bed; Nandi rubs her eyes, the first sign of sleepiness. The bedroom is plain violet again."
+        ],
+        "only_in_image": "Mama lowers Nandi onto the bed; Nandi rubs her eyes, the first sign of sleepiness. The bedroom is plain violet again.",
+        "functions": [
+          "expression",
+          "quiet_page"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 11,
+      "spread": false,
+      "text": "“Goodnight, Nandi.”",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 2,
+        "sentences": 1,
+        "mean_sentence_words": 2,
+        "longest_sentence": 2,
+        "dialogue_ratio": 1.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "ENDING",
+      "emotion": "calm",
+      "emotion_intensity": 1,
+      "characters": [
+        "Nandi",
+        "Mama"
+      ],
+      "location": "Nandi's bedroom doorway",
+      "action": "Mama says goodnight from the door",
+      "change": "The opening goodnight returns word for word and this time there is no refusal",
+      "question_created": null,
+      "page_turn_mechanism": [
+        "anticipation"
+      ],
+      "page_turn_strength": 2,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "The same door and yellow light as page 1, closer up; Mama smiles. Nandi is not shown and does not answer: the silence is the change."
+        ],
+        "only_in_image": "The same door and yellow light as page 1, closer up; Mama smiles. Nandi is not shown and does not answer: the silence is the change.",
+        "functions": [
+          "motif",
+          "quiet_page",
+          "repeats_text"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [
+        "callback",
+        "phrase"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 12,
+      "spread": false,
+      "text": "Draw your dreams here.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 4,
+        "sentences": 1,
+        "mean_sentence_words": 4,
+        "longest_sentence": 4,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 1,
+        "sound_words": 0
+      },
+      "beat": "ENDING",
+      "emotion": "calm",
+      "emotion_intensity": 0,
+      "characters": [
+        "Nandi"
+      ],
+      "location": "Nandi's bed",
+      "action": "Nandi sleeps with a big empty dream bubble beside her; the reader is invited to draw her dreams",
+      "change": "Nandi is asleep, and the dream is handed to the reader as a blank space to draw in",
+      "question_created": null,
+      "page_turn_mechanism": [
+        "none"
+      ],
+      "page_turn_strength": null,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "Nandi lies asleep close up, smiling, hand on her head; a thought bubble fills the right half, empty except for the drawing prompt."
+        ],
+        "only_in_image": "Nandi lies asleep close up, smiling, hand on her head; a thought bubble fills the right half, empty except for the drawing prompt.",
+        "functions": [
+          "quiet_page",
+          "mood"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [],
+      "label": "OBSERVED"
+    }
+  ]
+}
