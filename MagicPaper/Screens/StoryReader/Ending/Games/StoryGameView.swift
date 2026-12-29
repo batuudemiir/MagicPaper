@@ -144,6 +144,8 @@ struct StoryGameHero: View {
     /// Balonun alt kenarı, birimle; verilmezse kahramanın başının üstü. Verilince araya
     /// başka bir çizim girer: balonun ucu olmaz, yanlış şeyi göstermez.
     var bubbleBottom: Double?
+    /// Balonun solu ayağın bu kadar solunda başlar, birimle.
+    var bubbleLead = 90.0
     /// Ayağı tepede değilse, birimle: dalda ya da yolda.
     var y: Double?
 
@@ -163,7 +165,7 @@ struct StoryGameHero: View {
                 .standing(at: CGPoint(x: foot.x, y: foot.y + 3 * scene.space.unit))
             if let line {
                 // Geniş ekranda balon kahramanla birlikte ortaya gelir.
-                let lead = max(StoryPageView.gutter, foot.x - 90 * scene.space.unit)
+                let lead = max(StoryPageView.gutter, foot.x - bubbleLead * scene.space.unit)
                 WorldBubble(text: MPAppLanguage.interfaceText(line.text, locale: locale), tail: bubbleBottom == nil ? max(MP.S.x6, foot.x - lead) : nil,
                             animated: scene.lively)
                     .accessibilityElement(children: .ignore)

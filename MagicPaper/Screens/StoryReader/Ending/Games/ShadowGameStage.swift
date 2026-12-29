@@ -38,7 +38,7 @@ struct ShadowGameStage: View {
             wall.allowsHitTesting(false).accessibilityHidden(true)
             table.allowsHitTesting(false).accessibilityHidden(true)
             StoryGameHero(scene: scene, x: 240, hill: Self.hill, height: 74, line: host.line, hop: heroHop, bubbleBottom: 172,
-                          y: Self.ground + 62)
+                          bubbleLead: 150, y: Self.ground + 62)
             if !host.isDone { lantern }
         }
         .task {
@@ -62,7 +62,7 @@ struct ShadowGameStage: View {
         return await Task.detached(priority: .userInitiated) {
             let art = StoryGameArt.trimmed(source, side: 500)
             let ink = UIColor(MP.C.introNight)
-            return Puppet(cut: StoryGameArt.cutOut(art, edge: edge), shade: art.withTintColor(ink, renderingMode: .alwaysOriginal),
+            return Puppet(cut: StoryGameArt.cutOut(art, edge: edge), shade: StoryGameArt.silhouette(art, color: ink),
                           line: StoryGameArt.outline(art, edge: edge, color: ink))
         }.value
     }

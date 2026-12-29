@@ -1,3 +1,4 @@
+import UIKit
 import XCTest
 @testable import MagicPaper
 
@@ -52,6 +53,26 @@ final class StoryGameNewRulesTests: XCTestCase {
     }
 
     // MARK: - Duvardaki gölge
+
+    /// Duvardaki gölge renkli çizim değil, tek renk: boya resmin kendisine işler.
+    func testTheShadowIsPaintedInOneColor() throws {
+        let format = UIGraphicsImageRendererFormat()
+        format.scale = 1
+        let art = UIGraphicsImageRenderer(size: CGSize(width: 4, height: 4), format: format).image { context in
+            UIColor.red.setFill()
+            context.fill(CGRect(x: 0, y: 0, width: 4, height: 4))
+        }
+        let shade = StoryGameArt.silhouette(art, color: .blue)
+        let pixel = try XCTUnwrap(shade.cgImage)
+        var rgba = [UInt8](repeating: 0, count: 4)
+        rgba.withUnsafeMutableBytes { bytes in
+            let context = CGContext(data: bytes.baseAddress, width: 1, height: 1, bitsPerComponent: 8, bytesPerRow: 4,
+                                    space: CGColorSpaceCreateDeviceRGB(), bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)
+            context?.draw(pixel, in: CGRect(x: 0, y: 0, width: 1, height: 1))
+        }
+        XCTAssertLessThan(rgba[0], 60)
+        XCTAssertGreaterThan(rgba[2], 200)
+    }
 
     func testACloserLampMakesABiggerShadow() {
         let sizes = stride(from: 0, through: 1, by: 0.1).map(ShadowGame.size(lamp:))

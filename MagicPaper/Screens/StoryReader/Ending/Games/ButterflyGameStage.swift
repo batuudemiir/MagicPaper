@@ -26,7 +26,8 @@ struct ButterflyGameStage: View {
         ZStack(alignment: .topLeading) {
             HillWorld(top: space.point(0, Self.hill).y, turn: 0, sky: .clear, hill: MP.C.World.hillPaper, plants: false, lively: scene.lively)
             StoryGameHero(scene: scene, x: Self.hero, hill: Self.hill, height: Self.heroHeight, line: host.line,
-                          bubbleBottom: flownAt == nil ? 116 : nil)
+                          // Uçunca balon, kelebeğin konacağı yerin üstünde durur.
+                          bubbleBottom: flownAt == nil ? 116 : perch.y - 42)
             TimelineView(.animation(paused: flownAt == nil || host.isDone || !scene.lively)) { timeline in
                 butterfly(at: timeline.date)
             }

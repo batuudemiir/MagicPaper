@@ -17,6 +17,8 @@ final class StoryGamesUITests: XCTestCase {
             guard self.waitForText("Sen çal", in: app) else { return }
             tune.forEach { app.buttons[$0].tap() }
             self.snap("bells-ezgi\(tune.count)")
+            // Eski "Sıra sende." gitmeden sıradaki ezgi beklenmez.
+            _ = self.wait(20) { !app.descendants(matching: .any)["Sıra sende."].exists }
         }
         guard self.waitForText("Senin ezgin", in: app) else { return }
         for name in [low, mid, high, high, mid, low] { app.buttons[name].tap() }
