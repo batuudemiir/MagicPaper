@@ -1,0 +1,832 @@
+{
+  "work_id": "w_nikkas_truck_comes_home_kisana",
+  "analysis_version": "1",
+  "edition_id": "e_manual_sw_nikkas_truck",
+  "page_boundary_source": "publisher_layout",
+  "text_stored": true,
+  "pages": [
+    {
+      "page": 1,
+      "spread": false,
+      "text": "Nikka does not want to sleep in her bed.\nShe wants to sleep inside her truck. Bibi would never allow that.\nAnyway, the truck was away with Pappa ji. But he promised that, once he brought it back, Nikka could sleep inside it.\n\"Really? I can do that?\" she had asked.\n\"Of course you can. It is your truck. I am the driver.\nI will bring it back soon,\" he had said, before he left.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 75,
+        "sentences": 11,
+        "mean_sentence_words": 6.82,
+        "longest_sentence": 14,
+        "dialogue_ratio": 0.307,
+        "questions": 2,
+        "exclamations": 0,
+        "direct_address": 2,
+        "sound_words": 0
+      },
+      "beat": "SETUP",
+      "emotion": "anticipation",
+      "emotion_intensity": 2,
+      "characters": [
+        "nikka",
+        "pappa"
+      ],
+      "location": "village road",
+      "action": "father leaves",
+      "change": "Her father drives off in \"her\" truck promising she may sleep in it when he is back",
+      "question_created": "When will it come back?",
+      "page_turn_mechanism": [
+        "anticipation"
+      ],
+      "page_turn_strength": 3,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "a small girl waves as her father drives off in a brightly painted, loaded truck"
+        ],
+        "only_in_image": "The truck is brightly painted and loaded",
+        "functions": [
+          "environment"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 2,
+      "spread": false,
+      "text": "Every day, Nikka tells Balli, Chindo, Rammi and Lovely where her truck is. \"My truck is exactly 1,893 km away today.\n\"Today, it is driving through rice fields in Bengal. The lime-green fields are so bright that they look like they have been painted.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 44,
+        "sentences": 4,
+        "mean_sentence_words": 11,
+        "longest_sentence": 14,
+        "dialogue_ratio": 0.182,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "DESIRE",
+      "emotion": "pride",
+      "emotion_intensity": 2,
+      "characters": [
+        "nikka",
+        "friends"
+      ],
+      "location": "village / fields",
+      "action": "tells friends",
+      "change": "Each day she tells her four friends exactly where the truck is: today the rice fields",
+      "question_created": "Where next?",
+      "page_turn_mechanism": [
+        "pattern_continuation"
+      ],
+      "page_turn_strength": 3,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "four friends crowd around her as she talks; the truck drives through green paddy fields"
+        ],
+        "only_in_image": "The friends crowd round, half interested",
+        "functions": [
+          "expression"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [
+        "structure"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 3,
+      "spread": false,
+      "text": "\"Now, it is going past the old rocks of the Chota Nagpur Plateau. Pappa ji said they are quiet and patient. The rocks, not my truck. But so many mosquitoes attacked him!\"",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 32,
+        "sentences": 4,
+        "mean_sentence_words": 8,
+        "longest_sentence": 13,
+        "dialogue_ratio": 1.0,
+        "questions": 0,
+        "exclamations": 1,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "DISCOVERY",
+      "emotion": "wonder",
+      "emotion_intensity": 2,
+      "characters": [
+        "nikka",
+        "pappa"
+      ],
+      "location": "plateau",
+      "action": "travels",
+      "change": "Next the truck passes ancient rocks; mosquitoes bite her father",
+      "question_created": "Where next?",
+      "page_turn_mechanism": [
+        "pattern_continuation"
+      ],
+      "page_turn_strength": 3,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "the truck tilts over big boulders; the father swats at insects"
+        ],
+        "only_in_image": "He swats insects as the truck tilts",
+        "functions": [
+          "joke"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [
+        "physical"
+      ],
+      "repetition": [
+        "structure"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 4,
+      "spread": false,
+      "text": "\"What are you doing today, Pappa ji?\"\n\"I am in Azamgarh today, Nikka,\" says Pappa ji. \"On the TV they say this area is not safe. But everyone I have met is very friendly, and they make the best chai here.\"",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 41,
+        "sentences": 4,
+        "mean_sentence_words": 10.25,
+        "longest_sentence": 15,
+        "dialogue_ratio": 0.927,
+        "questions": 1,
+        "exclamations": 0,
+        "direct_address": 1,
+        "sound_words": 0
+      },
+      "beat": "DISCOVERY",
+      "emotion": "curiosity",
+      "emotion_intensity": 2,
+      "characters": [
+        "nikka",
+        "pappa"
+      ],
+      "location": "village / phone",
+      "action": "phone call",
+      "change": "On the phone he says a place called unsafe on TV is friendly and has the best tea",
+      "question_created": "Who is right, the TV or Pappa?",
+      "page_turn_mechanism": [
+        "question"
+      ],
+      "page_turn_strength": 3,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "the girl on the phone, sitting on a rock among hens and a goat"
+        ],
+        "only_in_image": null,
+        "functions": [
+          "environment"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [
+        "structure"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 5,
+      "spread": false,
+      "text": "\"We should not believe everything we see on TV,\" says Nikka.\n\"Or else you will miss out on the best chai.\"",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 21,
+        "sentences": 2,
+        "mean_sentence_words": 10.5,
+        "longest_sentence": 11,
+        "dialogue_ratio": 0.905,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 1,
+        "sound_words": 0
+      },
+      "beat": "DISCOVERY",
+      "emotion": "joy",
+      "emotion_intensity": 2,
+      "characters": [
+        "nikka",
+        "drivers"
+      ],
+      "location": "roadside stop",
+      "action": "reflects",
+      "change": "She concludes you should not believe everything on TV",
+      "question_created": null,
+      "page_turn_mechanism": [
+        "pattern_continuation"
+      ],
+      "page_turn_strength": 2,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "a TV shouting breaking news in the foreground; behind it truck drivers sit on cots drinking tea and laughing, a dog asleep"
+        ],
+        "only_in_image": "A shouting TV in front of relaxed tea drinkers",
+        "functions": [
+          "contradicts_text",
+          "joke"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [
+        "irony_between_text_and_image"
+      ],
+      "repetition": [],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 6,
+      "spread": false,
+      "text": "Tonight, Bibi has made bhindi for dinner. Chhee.\n\"I want to eat tunde kebab instead,\" demands Nikka.\n\"Where will I get you those from!\" says Bibi.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 26,
+        "sentences": 4,
+        "mean_sentence_words": 6.5,
+        "longest_sentence": 9,
+        "dialogue_ratio": 0.538,
+        "questions": 0,
+        "exclamations": 1,
+        "direct_address": 1,
+        "sound_words": 0
+      },
+      "beat": "COMPLICATION",
+      "emotion": "frustration",
+      "emotion_intensity": 2,
+      "characters": [
+        "nikka",
+        "bibi"
+      ],
+      "location": "home",
+      "action": "refuses dinner",
+      "change": "At dinner she refuses the vegetable and demands a kebab from a far city",
+      "question_created": "Will she get it?",
+      "page_turn_mechanism": [
+        "question"
+      ],
+      "page_turn_strength": 3,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "the girl scowls with folded arms over her plate"
+        ],
+        "only_in_image": "Her scowl and folded arms",
+        "functions": [
+          "expression"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [
+        "character_behavior"
+      ],
+      "repetition": [],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 7,
+      "spread": false,
+      "text": "\"From Lucknow. Pappa ji told me they melt in your mouth.\"\nBibi does not look pleased, so Nikka hurriedly eats her bhindi.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 22,
+        "sentences": 3,
+        "mean_sentence_words": 7.33,
+        "longest_sentence": 11,
+        "dialogue_ratio": 0.5,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 1,
+        "sound_words": 0
+      },
+      "beat": "COMPLICATION",
+      "emotion": "embarrassment",
+      "emotion_intensity": 2,
+      "characters": [
+        "nikka",
+        "bibi"
+      ],
+      "location": "home",
+      "action": "eats",
+      "change": "She explains where the kebabs are from, then, seeing her mother's face, quickly eats",
+      "question_created": null,
+      "page_turn_mechanism": [
+        "pattern_continuation"
+      ],
+      "page_turn_strength": 2,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "in a dream cloud, a busy kebab stall where her father and others eat happily"
+        ],
+        "only_in_image": "The kebab stall exists only in a dream picture",
+        "functions": [
+          "extends_text"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [
+        "character_behavior"
+      ],
+      "repetition": [],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 8,
+      "spread": false,
+      "text": "\"Three more nights,\" she cartwheels to school.\n\"Don't start with the truck again! We are tired of hearing you talk about it every day!\" say Balli, Chindo, Rammi and Lovely together.\nSo Nikka does not tell them any more stories about her truck.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 43,
+        "sentences": 4,
+        "mean_sentence_words": 10.75,
+        "longest_sentence": 18,
+        "dialogue_ratio": 0.465,
+        "questions": 0,
+        "exclamations": 2,
+        "direct_address": 1,
+        "sound_words": 0
+      },
+      "beat": "PROBLEM",
+      "emotion": "loneliness",
+      "emotion_intensity": 3,
+      "characters": [
+        "nikka",
+        "friends"
+      ],
+      "location": "school",
+      "action": "silenced",
+      "change": "Three nights to go, but her friends say they are tired of truck stories, so she stops telling them",
+      "question_created": "Will they listen again?",
+      "page_turn_mechanism": [
+        "question"
+      ],
+      "page_turn_strength": 4,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "the four friends pull faces and cover their ears; she sits with arms folded"
+        ],
+        "only_in_image": "Friends pull faces and cover ears",
+        "functions": [
+          "expression"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 9,
+      "spread": false,
+      "text": "In class, the teacher asks where the Taj Mahal is.\nBalli, Chindo, Rammi and Lovely do not know the answer.\nNikka raises her hand, \"It is in Agra with my truck.\"\nShe turns to them, \"If you had let me tell you my story, you would have known the answer.\"",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 50,
+        "sentences": 4,
+        "mean_sentence_words": 12.5,
+        "longest_sentence": 19,
+        "dialogue_ratio": 0.44,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 3,
+        "sound_words": 0
+      },
+      "beat": "TURN",
+      "emotion": "pride",
+      "emotion_intensity": 3,
+      "characters": [
+        "nikka",
+        "friends",
+        "teacher"
+      ],
+      "location": "school",
+      "action": "answers",
+      "change": "In class she alone knows where the Taj Mahal is, because her truck is there, and tells the friends what they missed",
+      "question_created": null,
+      "page_turn_mechanism": [
+        "new_information"
+      ],
+      "page_turn_strength": 3,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "the class stumped; a thought bubble shows the father driving past the Taj Mahal with her photo on the dashboard"
+        ],
+        "only_in_image": "Her photo is on the dashboard as the truck passes the monument",
+        "functions": [
+          "extends_text"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [
+        "irony_between_text_and_image"
+      ],
+      "repetition": [],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 10,
+      "spread": false,
+      "text": "At night, Nikka looks up at the stars. They look so bright. Dots in the sky.\nIs that what Delhi looks like at night, from the highway as her truck passes the city?\nShe hugs the night air. It is crisp and clean.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 43,
+        "sentences": 6,
+        "mean_sentence_words": 7.17,
+        "longest_sentence": 17,
+        "dialogue_ratio": 0.0,
+        "questions": 1,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "ESCALATION",
+      "emotion": "calm",
+      "emotion_intensity": 2,
+      "characters": [
+        "nikka"
+      ],
+      "location": "home at night",
+      "action": "imagines",
+      "change": "At night she looks at the stars and imagines the city lights her truck is passing",
+      "question_created": "Where is it now?",
+      "page_turn_mechanism": [
+        "anticipation"
+      ],
+      "page_turn_strength": 3,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "the girl lying back smiling under a moon; a night city with a fort and the truck on a flyover"
+        ],
+        "only_in_image": null,
+        "functions": [
+          "mood",
+          "quiet_page"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 11,
+      "spread": false,
+      "text": "The air in Delhi is so dirty and full of smoke, Pappa ji had told her, that he could taste it. Yuck.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 22,
+        "sentences": 2,
+        "mean_sentence_words": 11,
+        "longest_sentence": 21,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "ESCALATION",
+      "emotion": "curiosity",
+      "emotion_intensity": 2,
+      "characters": [
+        "nikka",
+        "pappa"
+      ],
+      "location": "imagined city",
+      "action": "remembers",
+      "change": "She remembers her father saying the big city's air is so smoky he could taste it",
+      "question_created": null,
+      "page_turn_mechanism": [
+        "pattern_continuation"
+      ],
+      "page_turn_strength": 2,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "the truck crosses a crowded, smoggy night city of monuments and flyovers"
+        ],
+        "only_in_image": "A dense night city of monuments",
+        "functions": [
+          "environment"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [
+        "structure"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 12,
+      "spread": false,
+      "text": "\"My truck is almost home!\" Nikka wakes up excited. \"It must be around Chandigarh right now. There are so many roundabouts in the city that the truck must be going round and round.\"",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 33,
+        "sentences": 4,
+        "mean_sentence_words": 8.25,
+        "longest_sentence": 17,
+        "dialogue_ratio": 0.879,
+        "questions": 0,
+        "exclamations": 1,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "ESCALATION",
+      "emotion": "excitement",
+      "emotion_intensity": 3,
+      "characters": [
+        "nikka"
+      ],
+      "location": "imagined city",
+      "action": "wakes",
+      "change": "She wakes excited: the truck must be circling the roundabouts of the next city",
+      "question_created": null,
+      "page_turn_mechanism": [
+        "anticipation"
+      ],
+      "page_turn_strength": 4,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "a bird's-eye view of the truck on a roundabout among houses and trees"
+        ],
+        "only_in_image": null,
+        "functions": [
+          "environment"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 13,
+      "spread": false,
+      "text": "She starts running round in circles.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 6,
+        "sentences": 1,
+        "mean_sentence_words": 6,
+        "longest_sentence": 6,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "ESCALATION",
+      "emotion": "joy",
+      "emotion_intensity": 4,
+      "characters": [
+        "nikka"
+      ],
+      "location": "imagined city",
+      "action": "runs",
+      "change": "She runs round in circles like the truck",
+      "question_created": null,
+      "page_turn_mechanism": [
+        "anticipation"
+      ],
+      "page_turn_strength": 4,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "the girl, drawn giant-sized, runs round a roundabout in the same city view, eyes shut with joy"
+        ],
+        "only_in_image": "She is drawn giant-sized running round the roundabout of the map",
+        "functions": [
+          "joke",
+          "scale"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [
+        "physical",
+        "exaggeration"
+      ],
+      "repetition": [],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 14,
+      "spread": false,
+      "text": "\"From Ropar, it will drive past the mighty Sutlej. And then finally here!\" Nikka is sure.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 16,
+        "sentences": 3,
+        "mean_sentence_words": 5.33,
+        "longest_sentence": 9,
+        "dialogue_ratio": 0.812,
+        "questions": 0,
+        "exclamations": 1,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "ESCALATION",
+      "emotion": "anticipation",
+      "emotion_intensity": 3,
+      "characters": [
+        "nikka",
+        "bibi"
+      ],
+      "location": "hillside",
+      "action": "predicts",
+      "change": "She is sure it will cross the big river and then be home",
+      "question_created": null,
+      "page_turn_mechanism": [
+        "anticipation"
+      ],
+      "page_turn_strength": 3,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "the girl and her mother look down on a river bridge where truck drivers cook by their trucks"
+        ],
+        "only_in_image": "She and her mother look down at the river and trucks",
+        "functions": [
+          "extends_text"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 15,
+      "spread": false,
+      "text": "\"Calm down, not for another few hours at least,\" Bibi says.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 11,
+        "sentences": 1,
+        "mean_sentence_words": 11,
+        "longest_sentence": 11,
+        "dialogue_ratio": 0.818,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "COMPLICATION",
+      "emotion": "anticipation",
+      "emotion_intensity": 2,
+      "characters": [
+        "bibi"
+      ],
+      "location": "road",
+      "action": "waits",
+      "change": "Her mother says not for a few hours yet",
+      "question_created": null,
+      "page_turn_mechanism": [
+        "anticipation"
+      ],
+      "page_turn_strength": 4,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "the truck on an empty road past a Ropar signpost"
+        ],
+        "only_in_image": "An empty road and a signpost",
+        "functions": [
+          "quiet_page"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 16,
+      "spread": false,
+      "text": "\"IT IS HERE!\"",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 3,
+        "sentences": 1,
+        "mean_sentence_words": 3,
+        "longest_sentence": 3,
+        "dialogue_ratio": 1.0,
+        "questions": 0,
+        "exclamations": 1,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "CLIMAX",
+      "emotion": "excitement",
+      "emotion_intensity": 5,
+      "characters": [
+        "nikka",
+        "bibi"
+      ],
+      "location": "village",
+      "action": "runs to truck",
+      "change": "She shouts that it is here",
+      "question_created": null,
+      "page_turn_mechanism": [
+        "anticipation"
+      ],
+      "page_turn_strength": 4,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "the girl runs down a dirt track toward the truck arriving at the village; her mother watches from a bench"
+        ],
+        "only_in_image": "She runs down the track toward the arriving truck",
+        "functions": [
+          "energetic_page"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 17,
+      "spread": false,
+      "text": "Nikka runs out and hugs Pappa ji.\nThe truck looks dusty and tired.\n\"Your truck has been on a long journey. It needs rest,\" says Pappa ji.\nSo does Pappa ji.\n\"Don't worry, I will look after both of you tonight,\" says Nikka.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 43,
+        "sentences": 6,
+        "mean_sentence_words": 7.17,
+        "longest_sentence": 12,
+        "dialogue_ratio": 0.488,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 2,
+        "sound_words": 0
+      },
+      "beat": "ENDING",
+      "emotion": "love",
+      "emotion_intensity": 4,
+      "characters": [
+        "nikka",
+        "pappa"
+      ],
+      "location": "village",
+      "action": "hug",
+      "change": "She hugs her father; he says the truck and he need rest, and she promises to look after both tonight",
+      "question_created": null,
+      "page_turn_mechanism": [
+        "none"
+      ],
+      "page_turn_strength": null,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "father and daughter hug, eyes closed, in front of the dusty painted truck"
+        ],
+        "only_in_image": "Both have eyes closed; the truck is dusty",
+        "functions": [
+          "mood",
+          "expression"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [
+        "callback"
+      ],
+      "label": "OBSERVED"
+    }
+  ]
+}

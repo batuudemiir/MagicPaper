@@ -328,5 +328,71 @@
     "repetition": "[{type, description, pages, functions[], effective: true|false|null, why}]",
     "anti_patterns": "[{id, pages, note}]",
     "child_appeal_heuristic": "scores 1-5 per appeal dimension; label is set by the CLI"
+  },
+  "craft": {
+    "causal_chain": [
+      {
+        "cause": "everyone says she is too small to go where her siblings go",
+        "effect": "she goes to bed wanting to prove otherwise",
+        "pages": [
+          3,
+          4
+        ],
+        "driver": "adult"
+      },
+      {
+        "cause": "a dream message promises a bravery drink on the highest mountain",
+        "effect": "she sets out on the quest",
+        "pages": [
+          5,
+          6
+        ],
+        "driver": "chance"
+      },
+      {
+        "cause": "a river blocks her and a floating leaf catches her eye",
+        "effect": "she builds a raft and crosses",
+        "pages": [
+          7,
+          8
+        ],
+        "driver": "protagonist"
+      },
+      {
+        "cause": "she is lost and copies the giraffe",
+        "effect": "from the tree she sees the way to the mountain",
+        "pages": [
+          9,
+          10
+        ],
+        "driver": "protagonist"
+      },
+      {
+        "cause": "she looks again at the scary eyes in the cave",
+        "effect": "they are fireflies that light her way up",
+        "pages": [
+          11,
+          13
+        ],
+        "driver": "protagonist"
+      },
+      {
+        "cause": "she wakes before drinking and still feels too small",
+        "effect": "her grandmother names the river and the cave as proof she is already brave",
+        "pages": [
+          14,
+          15
+        ],
+        "driver": "adult"
+      }
+    ],
+    "ending": {
+      "type": "change_of_heart",
+      "answers": "is she brave enough",
+      "last_page_move": "the grandmother turns the dream deeds into proof, back in the bedroom of the opening",
+      "returns_to_opening": true,
+      "pages_after_resolution": 0
+    },
+    "writer_note": "A quest can stop one step short of the prize and still pay off: the proof is what the child already did on the way. Two pages after the find carry the confirmation (wake, then the reframing). Let the child name her own deeds in the last line, with the adult only agreeing."
   }
 }

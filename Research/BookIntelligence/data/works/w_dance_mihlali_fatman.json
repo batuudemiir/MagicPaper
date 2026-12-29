@@ -1,0 +1,71 @@
+{
+  "work_id": "w_dance_mihlali_fatman",
+  "title": "Dance, Mihlali!",
+  "creators": [
+    {
+      "name": "Alison Ziki",
+      "role": "editor"
+    },
+    {
+      "name": "Matona Fatman",
+      "role": "author"
+    },
+    {
+      "name": "Khuty Ngqayimbana",
+      "role": "designer"
+    },
+    {
+      "name": "Aimee Ayres",
+      "role": "illustrator"
+    }
+  ],
+  "first_publication_year": 2019,
+  "original_language": "en",
+  "external_ids": {
+    "bookdash": "dance-mihlali",
+    "isbn": "978-1-928442-82-0"
+  },
+  "classification": {
+    "age_band": "3-4",
+    "age_band_basis": "analyst",
+    "story_types": [
+      "emotions",
+      "family",
+      "school",
+      "fear",
+      "growing-up"
+    ],
+    "structures": [
+      "problem-attempt-failure-solution",
+      "character-driven"
+    ],
+    "tones": [
+      "warm",
+      "comforting"
+    ],
+    "visual_style": [
+      "illustration+short-text"
+    ],
+    "age_band_confidence": "LOW",
+    "age_band_note": "Book Dash publishes no per-book band; placed by the analyst at 3-4: 150 words, mean sentence 5.8 words, longest 10. The school-concert setting also reads at 5-6."
+  },
+  "protagonist": {
+    "kind": "child",
+    "gender": "female"
+  },
+  "evidence": {
+    "popularity": [],
+    "quality": [],
+    "adult_interpretation": []
+  },
+  "content_flags": [],
+  "age_suitability": {
+    "magicpaper": "suitable",
+    "notes": "Performance worry handled gently; a fall at home with no injury; no peril."
+  },
+  "editions": [
+    "e_bookdash_dance_mihlali"
+  ],
+  "rejected": null,
+  "created_at": "2026-11-24T05:03:50Z"
+}

@@ -1,0 +1,34 @@
+{
+  "edition_id": "e_bookdash_the_window_seat",
+  "source_id": "s_bookdash_the_window_seat",
+  "title": "The Window Seat",
+  "language": "en",
+  "is_translation": false,
+  "format": "web",
+  "page_boundary_source": "publisher_layout",
+  "text_origin": "analyst_transcription",
+  "skipped_pages": [
+    {
+      "file_page": 1,
+      "reason": "cover"
+    },
+    {
+      "file_page": 14,
+      "reason": "final vignette, the two sisters standing together, no text"
+    }
+  ],
+  "publication_year": 2025,
+  "publication_year_basis": "web_upload_year",
+  "external_ids": {
+    "bookdash": "the-window-seat",
+    "isbn": "978-0-948602-62-7"
+  },
+  "images": {
+    "adapter": "bookdash",
+    "directory": "images/e_bookdash_the_window_seat"
+  },
+  "work_id": "w_window_seat_mandoyi",
+  "pages_count": 12,
+  "content_sha256": "93a6fa749b7b8fb17c92ba1a5c5db381d3717a81ac556590d8aa61dd694e2c0f",
+  "cache_file": "raw/e_bookdash_the_window_seat.pages.txt"
+}

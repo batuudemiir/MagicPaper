@@ -1,0 +1,286 @@
+{
+  "work_id": "w_what_if_zinn",
+  "analysis_version": "1",
+  "edition_id": "e_bookdash_what_if",
+  "status": "complete",
+  "analyst": "book-research",
+  "analyzed_at": "2026-12-29T02:13:45Z",
+  "completeness": "full",
+  "summary_paraphrase": "Nandi sits on the steps of her house and wonders. One after another she imagines a changed world: sweets that make you leap, animals that talk, houses that fly, meals that appear, ice that does not melt, book pictures that come alive and boots that make her faster than her brother. She is starting one more idea when her brother asks what she is doing. She smiles and says that she is only wondering.",
+  "beats": [
+    {
+      "beat": "SETUP",
+      "start_page": 1,
+      "end_page": 1,
+      "intensity": 1,
+      "function": "a still girl on the steps"
+    },
+    {
+      "beat": "HOOK",
+      "start_page": 2,
+      "end_page": 2,
+      "intensity": 2,
+      "function": "we enter her thoughts"
+    },
+    {
+      "beat": "DISCOVERY",
+      "start_page": 3,
+      "end_page": 9,
+      "intensity": 3,
+      "function": "seven what-if ideas, one per spread"
+    },
+    {
+      "beat": "COMPLICATION",
+      "start_page": 10,
+      "end_page": 10,
+      "intensity": 3,
+      "function": "an eighth idea breaks off"
+    },
+    {
+      "beat": "TURN",
+      "start_page": 11,
+      "end_page": 11,
+      "intensity": 2,
+      "function": "her brother interrupts"
+    },
+    {
+      "beat": "ENDING",
+      "start_page": 12,
+      "end_page": 12,
+      "intensity": 2,
+      "function": "a short, happy answer"
+    }
+  ],
+  "beat_positions": {
+    "SETUP": 0.0,
+    "HOOK": 0.091,
+    "DISCOVERY": 0.182,
+    "COMPLICATION": 0.818,
+    "TURN": 0.909,
+    "ENDING": 1.0
+  },
+  "characters": [
+    {
+      "id": "nandi",
+      "name": "Nandi",
+      "role": "protagonist",
+      "personality": "dreamy, playful, content",
+      "desire": "no stated goal; she enjoys wondering",
+      "fear": null,
+      "problem": null,
+      "change": "none in the plot; her pose goes from chin in hands to leaning back with a smile",
+      "relation_to_protagonist": "self"
+    },
+    {
+      "id": "big_brother",
+      "name": "(big brother)",
+      "role": "family_member",
+      "desire": "to know what she is doing",
+      "change": null,
+      "relation_to_protagonist": "older brother; the one she would like to outrun"
+    },
+    {
+      "id": "animals",
+      "name": "(chickens and a goat)",
+      "role": "community",
+      "relation_to_protagonist": "part of one imagined scene"
+    }
+  ],
+  "protagonist_agency": 3,
+  "emotional_curve": [
+    1,
+    2,
+    3,
+    2,
+    3,
+    2,
+    2,
+    3,
+    3,
+    3,
+    2,
+    2
+  ],
+  "humor_notes": "Light absurdity: animals telling jokes, a house with fins and a flowerpot, a burger the size of her face. The last answer is a small understatement after so many large ideas (INFERRED).",
+  "repetition": [
+    {
+      "type": "predictable_pattern",
+      "description": "The same two opening words start every idea; on most spreads a short consequence or second question follows",
+      "pages": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "functions": [
+        "anticipation",
+        "participation",
+        "rhythm"
+      ],
+      "effective": true,
+      "why": "the form is easy to predict, and a listener can add an idea of their own"
+    },
+    {
+      "type": "callback",
+      "description": "The steps scene and the word for wondering come back at the end",
+      "pages": [
+        1,
+        2,
+        11,
+        12
+      ],
+      "functions": [
+        "memory",
+        "comfort"
+      ],
+      "effective": true,
+      "why": "it closes the daydream in the place where it began"
+    }
+  ],
+  "visual_storytelling": {
+    "available": true,
+    "notes": [
+      "OBSERVED: thought bubbles open and close the daydream: around the first sentence, as a cloud, empty at the interruption, and rising again on the last spread.",
+      "OBSERVED: the brother appears only as laced boots and long legs.",
+      "OBSERVED: her pink boots are in the first picture and become the magic boots of the seventh idea.",
+      "OBSERVED: page 11 text gives her a smile that the picture shows only on page 12.",
+      "OBSERVED: the skipped final vignette shows her running with closed eyes and no words; whether this finishes the broken-off idea is left open (INFERRED).",
+      "OBSERVED: a small palette (pink, orange, green, cream) and large flat circles hold all scenes together."
+    ]
+  },
+  "strengths": [
+    "one repeated opening gives a child a game to carry on alone",
+    "every wish is concrete and near a child: school, supper, ice, a book, boots, a brother",
+    "the interruption gives a list book a turn and an end",
+    "wondering is treated as worth doing; no lesson is stated"
+  ],
+  "weaknesses": [
+    "no problem and little build-up; most ideas could change places",
+    "the most intriguing idea is cut off and never picked up",
+    "the voice moves between you and I without a signal, which can confuse when read aloud"
+  ],
+  "anti_patterns": [],
+  "child_appeal_heuristic": {
+    "label": "Research heuristic — not validated",
+    "scores": {
+      "curiosity": 4,
+      "humor": 3,
+      "participation": 5,
+      "emotional_identification": 4,
+      "surprise": 2,
+      "character_warmth": 3,
+      "agency": 3,
+      "visual_novelty": 4,
+      "predictability_balance": 4,
+      "resolution_satisfaction": 3
+    },
+    "rationale": "Scores are the analyst's reading of the pages, not observations of children."
+  },
+  "content_flags": [],
+  "age_suitability": {
+    "magicpaper": "suitable",
+    "notes": "OBSERVED: no peril; flying and running scenes are plainly imagined. Highest pages reach 3 of 5, about 2 on the engine 0-3 scale. INFERRED: 3-4 band; calm close, but the broken-off idea on page 10 is a hook that a bedtime version should not keep."
+  },
+  "metrics": {
+    "computed_by": "cli",
+    "pages": 12,
+    "total_words": 152,
+    "words_per_page": {
+      "min": 3,
+      "median": 13.5,
+      "max": 22
+    },
+    "mean_sentence_words": 7.6,
+    "longest_sentence": 15,
+    "type_token_ratio": 0.618,
+    "dialogue_ratio": 0.046,
+    "questions": 10,
+    "questions_per_page": 0.83,
+    "direct_address": 9,
+    "sound_words": 0,
+    "lexicon_note": "direct_address and sound_words are lexicon counts: a floor, not a measure. direct_address counts second-person words anywhere, dialogue included — it is not narrator-to-reader address",
+    "repetition": {
+      "repeated_phrases": {},
+      "refrains": {},
+      "top_sentence_openers": {
+        "what": 9,
+        "nandi": 3,
+        "she": 1,
+        "you": 1,
+        "would": 1
+      },
+      "end_rhyme_pairs": 0,
+      "end_rhyme_note": "heuristic: consecutive lines sharing a final two letters"
+    }
+  },
+  "_template_help": {
+    "beats": "[{beat, start_page, end_page, intensity 0-5, function}] — research beats from vocab",
+    "characters": "[{id, name, role, age, personality, desire, fear, goal, problem, strengths, weakness, change, relation_to_protagonist, humor_source, tension_source}]",
+    "repetition": "[{type, description, pages, functions[], effective: true|false|null, why}]",
+    "anti_patterns": "[{id, pages, note}]",
+    "child_appeal_heuristic": "scores 1-5 per appeal dimension; label is set by the CLI"
+  },
+  "structure_notes": {
+    "structure": "Vignettes in a frame, not a plot. Frame: the steps (pages 1-2 and 11-12). Vignettes: 3 jumping sweets, 4 talking animals, 5 rocket houses, 6 supper by itself, 7 lasting ice lollies, 8 flying book pictures, 9 magic boots, 10 eyes shut (broken off). (OBSERVED)",
+    "how_feelings_are_made_concrete": "Wondering is made concrete as a string of changes to everyday things, most with one result a child would enjoy (OBSERVED). Feeling is never named except for a smile; joy and wonder are read from her face in the pictures (OBSERVED on 3, 6, 7, 12).",
+    "ending_answers_or_opens": "The last page answers the brother's question and closes the frame. The page itself opens nothing. The open question sits earlier: the idea on page 10 is broken off and the words never finish it (OBSERVED). A listener may go on with the game, but the text does not ask for it (INFERRED).",
+    "last_page_with_words": {
+      "story_page": 12,
+      "file_page": 16,
+      "open_question": false,
+      "narrator_addresses_listener": false,
+      "invitation": false,
+      "note": "The words are a character's answer to her brother. Questions in the you-form fill pages 3-10; they read as Nandi's own thoughts (INFERRED) and end before the frame closes."
+    },
+    "suited_age_band": "3-4 (analyst, INFERRED): short, concrete ideas, one per spread; as a game of inventing more it also works at 5-6."
+  },
+  "craft": {
+    "causal_chain": [
+      {
+        "cause": "Nandi sits on the steps with nothing to do",
+        "effect": "she begins to wonder",
+        "pages": [
+          1,
+          2
+        ],
+        "driver": "protagonist"
+      },
+      {
+        "cause": "one changed thing makes a wish possible",
+        "effect": "the next idea follows; the ideas do not cause each other",
+        "pages": [
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "driver": "protagonist"
+      },
+      {
+        "cause": "her brother asks what she is doing",
+        "effect": "the daydream stops and she answers with a smile",
+        "pages": [
+          11,
+          12
+        ],
+        "driver": "peer"
+      }
+    ],
+    "ending": {
+      "type": "circular_return",
+      "answers": "what is the girl on the steps doing",
+      "last_page_move": "a two-word answer to her brother while a new thought bubble rises",
+      "returns_to_opening": true,
+      "pages_after_resolution": 0
+    },
+    "writer_note": "Give a list of ideas a frame: one place, one pose, and a voice from outside that ends it. Cut the last idea off in the middle, so the listener still holds it while the story closes calmly. In text-only MagicPaper say in words who interrupts and how the pose has changed; for bedtime, finish the last idea, so that no hook is left open."
+  }
+}

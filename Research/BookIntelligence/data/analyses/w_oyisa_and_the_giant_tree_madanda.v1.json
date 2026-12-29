@@ -1,0 +1,348 @@
+{
+  "work_id": "w_oyisa_and_the_giant_tree_madanda",
+  "analysis_version": "1",
+  "edition_id": "e_bookdash_oyisa_and_the_giant_tree",
+  "status": "complete",
+  "analyst": "book-research",
+  "analyzed_at": "2026-12-15T02:12:27Z",
+  "completeness": "full",
+  "summary_paraphrase": "Oyisa loves fruit and eats it fast, but she hates the seeds. One day she spits pear seeds onto the ground, a plant sprouts between her feet, and a huge tree shoots up with her at the top. She has to get down, so she makes a game of it: she swings on branches singing, meets a bird who tries to nest in her hair and turns it away, and rides a giant swaying pear. When her mother calls her for her bath she answers that she is coming, and she decides to start collecting seeds, wondering what magic they hold.",
+  "beats": [
+    {
+      "beat": "SETUP",
+      "start_page": 1,
+      "end_page": 2,
+      "intensity": 2,
+      "function": "Oyisa loves fruit and eats lots of it"
+    },
+    {
+      "beat": "PROBLEM",
+      "start_page": 3,
+      "end_page": 3,
+      "intensity": 2,
+      "function": "she dislikes seeds"
+    },
+    {
+      "beat": "TURN",
+      "start_page": 4,
+      "end_page": 4,
+      "intensity": 2,
+      "function": "she spits pear seeds on the ground"
+    },
+    {
+      "beat": "DISCOVERY",
+      "start_page": 5,
+      "end_page": 5,
+      "intensity": 3,
+      "function": "a seedling sprouts at once"
+    },
+    {
+      "beat": "PROBLEM",
+      "start_page": 6,
+      "end_page": 6,
+      "intensity": 4,
+      "function": "a tree lifts her high; she must get down"
+    },
+    {
+      "beat": "FIRST_ATTEMPT",
+      "start_page": 7,
+      "end_page": 8,
+      "intensity": 3,
+      "function": "she swings and sings her way down a branch"
+    },
+    {
+      "beat": "COMPLICATION",
+      "start_page": 9,
+      "end_page": 9,
+      "intensity": 3,
+      "function": "a bird tries to nest in her hair"
+    },
+    {
+      "beat": "CLIMAX",
+      "start_page": 10,
+      "end_page": 10,
+      "intensity": 4,
+      "function": "she rides a giant swaying pear"
+    },
+    {
+      "beat": "SOLUTION",
+      "start_page": 11,
+      "end_page": 11,
+      "intensity": 3,
+      "function": "Mama calls her to the bath and she answers"
+    },
+    {
+      "beat": "ENDING",
+      "start_page": 12,
+      "end_page": 12,
+      "intensity": 2,
+      "function": "she decides to collect seeds, wondering at them"
+    }
+  ],
+  "beat_positions": {
+    "SETUP": 0.0,
+    "PROBLEM": 0.182,
+    "TURN": 0.273,
+    "DISCOVERY": 0.364,
+    "FIRST_ATTEMPT": 0.545,
+    "COMPLICATION": 0.727,
+    "CLIMAX": 0.818,
+    "SOLUTION": 0.909,
+    "ENDING": 1.0
+  },
+  "characters": [
+    {
+      "id": "oyisa",
+      "name": "Oyisa",
+      "role": "protagonist",
+      "age": "about 5-6 (picture)",
+      "personality": "cheerful, unflappable, playful",
+      "desire": "to eat fruit without seeds",
+      "fear": null,
+      "goal": "find a way down from the tree",
+      "problem": "stuck high in a magic tree",
+      "strengths": "turns a problem into play; says no clearly",
+      "weakness": "dislikes seeds",
+      "change": "from disliking seeds to wanting to collect them",
+      "relation_to_protagonist": "self",
+      "humor_source": "scrunched faces; the bird nest in her hair",
+      "tension_source": "being high up"
+    },
+    {
+      "id": "bird",
+      "name": "Mr Bird",
+      "role": "comic",
+      "desire": "a cosy nest in her hair",
+      "change": "none",
+      "relation_to_protagonist": "a creature she meets",
+      "humor_source": "nesting in hair",
+      "tension_source": null
+    },
+    {
+      "id": "worm",
+      "name": "the worm (unnamed, picture only)",
+      "role": "animal_companion",
+      "desire": null,
+      "change": "none",
+      "relation_to_protagonist": "silent companion on nearly every page",
+      "humor_source": "peeks from her hair and branches",
+      "tension_source": null
+    },
+    {
+      "id": "mama",
+      "name": "Mama",
+      "role": "family_member",
+      "desire": "Oyisa home for her bath",
+      "change": "none",
+      "relation_to_protagonist": "mother",
+      "humor_source": null,
+      "tension_source": null
+    }
+  ],
+  "protagonist_agency": 3,
+  "emotional_curve": [
+    2,
+    2,
+    2,
+    2,
+    3,
+    4,
+    3,
+    3,
+    3,
+    4,
+    3,
+    2
+  ],
+  "humor_notes": "Exaggeration (a watermelon as big as a hill, a seed storm, a giant pear to ride) and a bird nesting in her hair. The worm hiding on almost every page is a picture-only seek-and-find joke. (INFERRED)",
+  "repetition": [
+    {
+      "type": "callback",
+      "description": "the opening picture of Oyisa hugging a pile of fruit returns on the last page; the pear eaten on page 4 returns as the giant pear she rides",
+      "pages": [
+        1,
+        4,
+        10,
+        12
+      ],
+      "functions": [
+        "memory",
+        "comfort"
+      ],
+      "effective": true,
+      "why": "the ending closes on the opening image while the seeds-to-magic idea links cause and payoff"
+    },
+    {
+      "type": "action",
+      "description": "swinging movement over two spreads (swing, swings)",
+      "pages": [
+        7,
+        8
+      ],
+      "functions": [
+        "rhythm",
+        "participation"
+      ],
+      "effective": true,
+      "why": "the stretched word invites a sing-song read-aloud and the isiXhosa song line invites joining in"
+    }
+  ],
+  "visual_storytelling": {
+    "available": true,
+    "notes": [
+      "A small green worm appears on nearly every page, never mentioned in the text. (OBSERVED)",
+      "Oyisa's face stays calm and smiling high in the tree, so the picture tells the reader there is no danger. (OBSERVED)",
+      "Scale play carries the fantasy: a hill-sized watermelon, a seed storm, a pear she can ride. (OBSERVED)",
+      "Mama is never shown; her call comes from off the page. (OBSERVED)",
+      "The closing vignette (skipped as non-story) is the worm alone on a patch of earth. (OBSERVED)"
+    ]
+  },
+  "strengths": [
+    "a clear cause the child herself sets off (spitting seeds) that leads to the magic",
+    "the problem (getting down) is solved by play, not rescue",
+    "an ending that turns her dislike into curiosity and ends on a wondering question",
+    "short sentences; the longest (14 words) is on the climax page",
+    "a bilingual sung line invites participation"
+  ],
+  "weaknesses": [
+    "the way down is never completed on the page; the bath call ends the adventure rather than her own solution",
+    "stakes are low on purpose; the 'needs to find a way down' goal fades into play",
+    "the worm companion is invisible to a text-only reader (m005)"
+  ],
+  "anti_patterns": [
+    {
+      "id": "unclear_stakes",
+      "pages": [
+        6,
+        11
+      ],
+      "note": "the stated goal (get down) is not resolved in the text; the adventure is closed by an everyday call"
+    }
+  ],
+  "child_appeal_heuristic": {
+    "label": "Research heuristic — not validated",
+    "scores": {
+      "curiosity": 4,
+      "humor": 4,
+      "participation": 3,
+      "emotional_identification": 4,
+      "surprise": 4,
+      "character_warmth": 4,
+      "agency": 3,
+      "visual_novelty": 4,
+      "predictability_balance": 3,
+      "resolution_satisfaction": 3
+    },
+    "rationale": "Scores are the analyst's reading of the pages, not observations of children."
+  },
+  "content_flags": [],
+  "age_suitability": {
+    "magicpaper": "suitable",
+    "notes": "A girl spits out seeds, a tree magically lifts her high, and she plays her way down; no fear is shown, she enjoys it. Being high in a tree is fantasy, not presented as a stunt to copy. Peak research intensity 4 of 5 (about 2 on the engine's 0-3 scale, m001). The worm companion and her calm face are picture-only (m005)."
+  },
+  "metrics": {
+    "computed_by": "cli",
+    "pages": 12,
+    "total_words": 188,
+    "words_per_page": {
+      "min": 10,
+      "median": 15.0,
+      "max": 27
+    },
+    "mean_sentence_words": 7.23,
+    "longest_sentence": 14,
+    "type_token_ratio": 0.654,
+    "dialogue_ratio": 0.085,
+    "questions": 2,
+    "questions_per_page": 0.17,
+    "direct_address": 1,
+    "sound_words": 0,
+    "lexicon_note": "direct_address and sound_words are lexicon counts: a floor, not a measure. direct_address counts second-person words anywhere, dialogue included — it is not narrator-to-reader address",
+    "repetition": {
+      "repeated_phrases": {},
+      "refrains": {},
+      "top_sentence_openers": {
+        "she": 4,
+        "oyisa": 3,
+        "the": 2,
+        "but": 1,
+        "they": 1
+      },
+      "end_rhyme_pairs": 0,
+      "end_rhyme_note": "heuristic: consecutive lines sharing a final two letters"
+    }
+  },
+  "_template_help": {
+    "beats": "[{beat, start_page, end_page, intensity 0-5, function}] — research beats from vocab",
+    "characters": "[{id, name, role, age, personality, desire, fear, goal, problem, strengths, weakness, change, relation_to_protagonist, humor_source, tension_source}]",
+    "repetition": "[{type, description, pages, functions[], effective: true|false|null, why}]",
+    "anti_patterns": "[{id, pages, note}]",
+    "child_appeal_heuristic": "scores 1-5 per appeal dimension; label is set by the CLI"
+  },
+  "craft": {
+    "causal_chain": [
+      {
+        "cause": "Oyisa dislikes fruit seeds",
+        "effect": "she spits pear seeds on the ground",
+        "pages": [
+          3,
+          4
+        ],
+        "driver": "protagonist"
+      },
+      {
+        "cause": "the seeds land on the ground",
+        "effect": "a plant sprouts and a giant tree lifts her high",
+        "pages": [
+          5,
+          6
+        ],
+        "driver": "nature"
+      },
+      {
+        "cause": "she needs to get down",
+        "effect": "she swings branch to branch, singing, and meets a bird",
+        "pages": [
+          7,
+          8
+        ],
+        "driver": "protagonist"
+      },
+      {
+        "cause": "the bird tries to nest in her hair",
+        "effect": "she refuses and moves on",
+        "pages": [
+          9,
+          9
+        ],
+        "driver": "peer"
+      },
+      {
+        "cause": "on her way down she finds a giant pear",
+        "effect": "she rides it, the best feeling of all",
+        "pages": [
+          10,
+          10
+        ],
+        "driver": "protagonist"
+      },
+      {
+        "cause": "Mama calls her for her bath",
+        "effect": "she answers that she is coming and decides to collect seeds",
+        "pages": [
+          11,
+          12
+        ],
+        "driver": "adult"
+      }
+    ],
+    "ending": {
+      "type": "open_invitation",
+      "answers": "what the seeds she dislikes can do",
+      "last_page_move": "she resolves to collect seeds and the last line wonders what magic is inside them, over the opening fruit image",
+      "returns_to_opening": true,
+      "pages_after_resolution": 1
+    },
+    "writer_note": "Start the magic from a small thing the child does (spitting out a seed she dislikes), let the fantasy take her somewhere she must get back from, and have her come back by playing rather than by being rescued; end by turning the disliked thing into something she wants to explore. In MagicPaper bedtime mode, replace the closing open question with a settled image (m004)."
+  }
+}

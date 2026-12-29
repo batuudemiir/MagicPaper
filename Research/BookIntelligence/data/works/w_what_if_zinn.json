@@ -1,0 +1,65 @@
+{
+  "work_id": "w_what_if_zinn",
+  "title": "What if...?",
+  "creators": [
+    {
+      "name": "Mary-Anne Hampton",
+      "role": "illustrator"
+    },
+    {
+      "name": "Julie Smith-Belton",
+      "role": "designer"
+    },
+    {
+      "name": "Cristy Zinn",
+      "role": "author"
+    }
+  ],
+  "first_publication_year": 2016,
+  "original_language": "en",
+  "external_ids": {
+    "bookdash": "what-if",
+    "isbn": "978-1-928318-35-4"
+  },
+  "classification": {
+    "age_band": "3-4",
+    "age_band_basis": "analyst",
+    "story_types": [
+      "imagination",
+      "everyday-life"
+    ],
+    "structures": [
+      "repeated-pattern",
+      "circular",
+      "episodic"
+    ],
+    "tones": [
+      "whimsical",
+      "warm"
+    ],
+    "visual_style": [
+      "illustration+short-text"
+    ],
+    "age_band_confidence": "LOW",
+    "age_band_note": "Book Dash publishes no per-book band. Placed by the analyst at 3-4 (INFERRED): 152 words, one concrete idea per spread; 5-6 can use it as a game."
+  },
+  "protagonist": {
+    "kind": "child",
+    "gender": "female"
+  },
+  "evidence": {
+    "popularity": [],
+    "quality": [],
+    "adult_interpretation": []
+  },
+  "content_flags": [],
+  "age_suitability": {
+    "magicpaper": "suitable",
+    "notes": "No peril; a calm list of daydreams. Useful for an invent-your-own pattern; not a model for a problem story."
+  },
+  "editions": [
+    "e_bookdash_what_if"
+  ],
+  "rejected": null,
+  "created_at": "2026-12-29T02:13:08Z"
+}

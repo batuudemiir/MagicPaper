@@ -1,0 +1,15 @@
+{
+  "edition_id": "e_manual_sw_nana_and_i",
+  "source_id": "s_manual_sw_nana_and_i",
+  "title": "Nana and I",
+  "language": "en",
+  "is_translation": false,
+  "format": "web",
+  "page_boundary_source": "publisher_layout",
+  "text_origin": "analyst_transcription",
+  "external_ids": {},
+  "work_id": "w_nana_and_i_nilekani",
+  "pages_count": 14,
+  "content_sha256": "ef15c531466f7c566959fe011cd00c593296ae46beaee69b1345cb254693aae7",
+  "cache_file": "raw/e_manual_sw_nana_and_i.txt"
+}

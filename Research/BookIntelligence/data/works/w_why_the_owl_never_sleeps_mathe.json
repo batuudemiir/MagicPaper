@@ -1,0 +1,70 @@
+{
+  "work_id": "w_why_the_owl_never_sleeps_mathe",
+  "title": "Why the owl never sleeps",
+  "creators": [
+    {
+      "name": "Wandile Mathe",
+      "role": "author"
+    },
+    {
+      "name": "Gerald Bedeker",
+      "role": "illustrator"
+    },
+    {
+      "name": "Nabeela Kalla",
+      "role": "editor"
+    },
+    {
+      "name": "Luke Mateman",
+      "role": "designer"
+    }
+  ],
+  "first_publication_year": 2024,
+  "original_language": "en",
+  "external_ids": {
+    "bookdash": "why-the-owl-never-sleeps",
+    "isbn": "978-1-77632-593-1"
+  },
+  "classification": {
+    "age_band": "5-6",
+    "age_band_basis": "analyst",
+    "story_types": [
+      "folklore",
+      "animals"
+    ],
+    "structures": [
+      "event-driven"
+    ],
+    "tones": [
+      "suspenseful",
+      "whimsical",
+      "melancholic"
+    ],
+    "visual_style": [
+      "illustration+short-text"
+    ],
+    "age_band_confidence": "LOW",
+    "age_band_note": "Book Dash publishes no per-book band; placed by the analyst from text (about 190 words, mean about 8.7 words a sentence, four narration sentences of 16-21 words) and content (pourquoi tale with peril and betrayal). Not 3-4 for the fire and roasting threat; nothing in it needs 7-8."
+  },
+  "protagonist": {
+    "kind": "animal",
+    "gender": "male"
+  },
+  "evidence": {
+    "popularity": [],
+    "quality": [],
+    "adult_interpretation": []
+  },
+  "content_flags": [
+    "peril"
+  ],
+  "age_suitability": {
+    "magicpaper": "adapt_with_care",
+    "notes": "A captured owl begs not to be roasted, a boy sets fire to the animals' shelter, and some animals never come back. No death is shown. Peak is research intensity 5 of 5, about 3 on the engine's 0-3 scale (m001); unsuitable as a bedtime model in its final third (m004) except for the calm last page. Study it for the pourquoi frame and for a protagonist's own wrong choice with consequences. INFERRED"
+  },
+  "editions": [
+    "e_bookdash_why_the_owl_never_sleeps"
+  ],
+  "rejected": null,
+  "created_at": "2026-12-15T02:11:27Z"
+}

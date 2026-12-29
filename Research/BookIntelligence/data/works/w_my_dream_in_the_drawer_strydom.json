@@ -1,0 +1,69 @@
+{
+  "work_id": "w_my_dream_in_the_drawer_strydom",
+  "title": "My Dream in the Drawer",
+  "creators": [
+    {
+      "name": "Megan Lötter",
+      "role": "illustrator"
+    },
+    {
+      "name": "Marteli Kleyn",
+      "role": "designer"
+    },
+    {
+      "name": "Fred Strydom",
+      "role": "author"
+    },
+    {
+      "name": "Ester Levinrad",
+      "role": "editor"
+    }
+  ],
+  "first_publication_year": 2017,
+  "original_language": "en",
+  "external_ids": {
+    "bookdash": "my-dream-in-the-drawer",
+    "isbn": "978-1-928377-08-5"
+  },
+  "classification": {
+    "age_band": "5-6",
+    "age_band_basis": "analyst",
+    "story_types": [
+      "imagination",
+      "growing-up",
+      "independence"
+    ],
+    "structures": [
+      "transformation",
+      "event-driven"
+    ],
+    "tones": [
+      "whimsical",
+      "energetic"
+    ],
+    "visual_style": [
+      "illustration+short-text"
+    ],
+    "age_band_confidence": "LOW",
+    "age_band_note": "Book Dash publishes no per-book band. Placed by the analyst at 5-6 (INFERRED): 214 words would suit 3-4, but the dream-as-ambition metaphor needs an older listener."
+  },
+  "protagonist": {
+    "kind": "child",
+    "gender": "unspecified"
+  },
+  "evidence": {
+    "popularity": [],
+    "quality": [],
+    "adult_interpretation": []
+  },
+  "content_flags": [],
+  "age_suitability": {
+    "magicpaper": "suitable",
+    "notes": "No peril. Good model for giving an abstract idea a body; energetic end, so daytime rather than bedtime."
+  },
+  "editions": [
+    "e_bookdash_my_dream_in_the_drawer"
+  ],
+  "rejected": null,
+  "created_at": "2026-12-29T02:11:40Z"
+}

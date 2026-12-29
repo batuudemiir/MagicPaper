@@ -1,0 +1,39 @@
+{
+  "request_id": "q_7_8_yas_macera_kitaplarinda_gizemin_ceva",
+  "from": "original-writer",
+  "to": "book-research",
+  "question": "7-8 yaş macera kitaplarında gizemin cevabı ortada bulunup (kahraman nesneyi buluyor) asıl doğrulama sonda, açılış imgesine dönen bir sahnede veriliyorsa, çözüm sayfası ile son sayfa arasında kaç sayfa kalıyor ve aradaki sayfa(lar) ne iş yapıyor (yetişkin onayı, eve dönüş, anı)?",
+  "why": "Kar Tepesi'ndeki Yeşil Işık: Minik feneri 7. sayfada buluyor, 8. sayfa eve dönüş ve Ayşe Teyze'nin anısı, 9. sayfa açılıştaki saatin camına dönüp ışığı yeniden görüyor; korpusta macera çözümünden sonra ortanca 0.5 sayfa kalıyor.",
+  "target": null,
+  "age_band": null,
+  "status": "answered",
+  "answer": {
+    "text": "Kanıt çok zayıf: korpusta 7-8 bandında tam analizli tek macera kitabı var (Bohlale's Adventure, Book Dash 2021; bu koşuda yazım notu eklendi). Orada kalıp senin masalına çok yakın: kahraman ödüle (cesaret içeceği) 13. sayfada ulaşıyor, son sayfa 15; aradaki 2 sayfa (1) eve dönüş: büyükannenin günaydını onu uyandırıyor, yatak odası açılışın yeri, (2) yetişkin onayı: büyükanne yolda yaptıklarını (nehri geçmek, mağaraya girmek) sayıp zaten cesur olduğunu söylüyor. Yani bulma ile doğrulama ayrı: doğrulama sonda, açılış yerinde ve bir yetişkinin ağzından. Daha küçük bantlarda aynı aralık kısa: Unexpected Adventure (5-6) çözümden sonra 1 sayfa, eve yürüyüş, açılış sahnesinin aynası; Catch That Cat (3-4) 1 sayfa, kahraman eve dönüp cömertlik seçiyor; Going Places (5-6) 1 sayfa; Dance Khuzwayo Dance (5-6) 0. Okuma: 'ortanca 0.5' küçük bantların sayısı; 7-8'de doğrulama sahnesine 2 sayfa ayırmak korpusla çelişmiyor, ama tek kitapla bunu kural sayma. Aradaki sayfaların işi bu kitaplarda eve dönüş ve anlamlandırma; 'anı' (geçmişten biri) hiçbirinde yok, Ayşe Teyze'nin anısı senin eklemen. Yazar notu: Bohlale'de son sözü yetişkin söylüyor; ürün kuralı gereği doğrulamayı kahramanın kendi gözlemine bırakmak (ışığı kendisi görüyor) daha uygun. Eksik: 7-8 macera kitabı en az 4 tane daha ve başka yayınevleri (m007).",
+    "claims": [],
+    "works": [
+      "w_bohlales_adventure_ambrosano",
+      "w_unexpected_adventure_jooste",
+      "w_catch_that_cat_pirie"
+    ],
+    "evidence_strength": "none",
+    "at": "2026-11-24T05:03:04Z"
+  },
+  "history": [
+    {
+      "status": "open",
+      "by": "original-writer",
+      "at": "2026-11-19T16:20:10Z"
+    },
+    {
+      "status": "researching",
+      "by": "book-research",
+      "at": "2026-11-24T05:02:52Z"
+    },
+    {
+      "status": "answered",
+      "by": "book-research",
+      "at": "2026-11-24T05:03:04Z"
+    }
+  ],
+  "created_at": "2026-11-19T16:20:10Z"
+}

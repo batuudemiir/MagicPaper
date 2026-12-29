@@ -1,0 +1,374 @@
+{
+  "work_id": "w_how_to_tame_a_monster_beckbessinger",
+  "analysis_version": "1",
+  "edition_id": "e_bookdash_how_to_tame_a_monster",
+  "status": "complete",
+  "analyst": "book-research",
+  "analyzed_at": "2026-12-29T02:14:32Z",
+  "completeness": "full",
+  "summary_paraphrase": "Lwando's little sister Oyiso is sometimes cute and sometimes a monster, but Lwando is a monster tamer. From Monday to Thursday the monster looks angrier each day, and each time Lwando knows the real need: she is hungry, tired, sad, or wants quiet. On Friday nothing helps; Lwando loses patience and becomes a monster too, and the two grow until they tower over a burning city. Dad, the best tamer, knows that being bigger or angrier does not work and that monsters are tamed by helping them feel safe.",
+  "beats": [
+    {
+      "beat": "HOOK",
+      "start_page": 1,
+      "end_page": 1,
+      "intensity": 3,
+      "function": "sister becomes a monster"
+    },
+    {
+      "beat": "SETUP",
+      "start_page": 2,
+      "end_page": 2,
+      "intensity": 3,
+      "function": "Lwando is the tamer"
+    },
+    {
+      "beat": "FIRST_ATTEMPT",
+      "start_page": 3,
+      "end_page": 4,
+      "intensity": 3,
+      "function": "Monday and Tuesday: hungry, tired"
+    },
+    {
+      "beat": "COMPLICATION",
+      "start_page": 5,
+      "end_page": 7,
+      "intensity": 4,
+      "function": "sad, needs quiet, then nothing works"
+    },
+    {
+      "beat": "ESCALATION",
+      "start_page": 8,
+      "end_page": 8,
+      "intensity": 4,
+      "function": "the tamer becomes a monster"
+    },
+    {
+      "beat": "CLIMAX",
+      "start_page": 9,
+      "end_page": 10,
+      "intensity": 5,
+      "function": "both grow"
+    },
+    {
+      "beat": "TURN",
+      "start_page": 11,
+      "end_page": 11,
+      "intensity": 3,
+      "function": "Dad knows what does not work"
+    },
+    {
+      "beat": "SOLUTION",
+      "start_page": 12,
+      "end_page": 12,
+      "intensity": 2,
+      "function": "feeling safe"
+    }
+  ],
+  "beat_positions": {
+    "HOOK": 0.0,
+    "SETUP": 0.091,
+    "FIRST_ATTEMPT": 0.182,
+    "COMPLICATION": 0.364,
+    "ESCALATION": 0.636,
+    "CLIMAX": 0.727,
+    "TURN": 0.909,
+    "SOLUTION": 1.0
+  },
+  "characters": [
+    {
+      "id": "lwando",
+      "name": "Lwando",
+      "role": "protagonist",
+      "age": "about 8-10 (picture)",
+      "personality": "patient, observant, then exhausted",
+      "desire": "to calm the little sister",
+      "problem": "known remedies stop working",
+      "weakness": "patience runs out",
+      "change": "from confident tamer to monster to child again",
+      "relation_to_protagonist": "self"
+    },
+    {
+      "id": "oyiso",
+      "name": "Oyiso",
+      "role": "family_member",
+      "age": "about 4-6 (picture)",
+      "problem": "big feelings that look like anger",
+      "change": "monster to girl, many times",
+      "relation_to_protagonist": "little sister",
+      "tension_source": "her outbursts"
+    },
+    {
+      "id": "dad",
+      "name": "Dad",
+      "role": "mentor",
+      "personality": "calm",
+      "relation_to_protagonist": "parent; resolves the quarrel"
+    },
+    {
+      "id": "dog",
+      "name": "(dog)",
+      "role": "animal_companion",
+      "relation_to_protagonist": "on every spread in the picture, never in the words"
+    }
+  ],
+  "protagonist_agency": 3,
+  "emotional_curve": [
+    3,
+    3,
+    2,
+    3,
+    3,
+    4,
+    4,
+    4,
+    5,
+    5,
+    3,
+    2
+  ],
+  "humor_notes": "Exaggeration carries it: cardboard armour, the sister as a lizard, a sibling quarrel as a giant-monster film with Dad standing small and unimpressed.",
+  "repetition": [
+    {
+      "type": "structure",
+      "description": "Weekday pattern: the monster looks angrier, but Lwando knows the real need",
+      "pages": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "functions": [
+        "participation",
+        "anticipation",
+        "rhythm"
+      ],
+      "effective": true,
+      "why": "the frame repeats while the anger word climbs and the need changes, so a child can guess"
+    },
+    {
+      "type": "phrase",
+      "description": "The line saying what Lwando knew returns on four spreads with a new last word",
+      "pages": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "functions": [
+        "participation",
+        "memory"
+      ],
+      "effective": true,
+      "why": "a new key word in large type at the end of each"
+    },
+    {
+      "type": "callback",
+      "description": "The step-by-step change from page 1 is repeated for the older child",
+      "pages": [
+        1,
+        8
+      ],
+      "functions": [
+        "humor",
+        "anticipation"
+      ],
+      "effective": true,
+      "why": "shows that anyone can become a monster"
+    },
+    {
+      "type": "phrase",
+      "description": "Getting bigger is said twice, then named as the wrong method",
+      "pages": [
+        9,
+        10,
+        11
+      ],
+      "functions": [
+        "rhythm",
+        "memory"
+      ],
+      "effective": true,
+      "why": "links the climax to Dad's insight"
+    }
+  ],
+  "visual_storytelling": {
+    "available": true,
+    "notes": [
+      "OBSERVED: colour ties child and monster (yellow dress and yellow monster, blue shirt and blue monster).",
+      "OBSERVED: weekday spreads are before on the left, after on the right.",
+      "OBSERVED: remedies are only drawn, the words name the need.",
+      "OBSERVED: Dad is visible on pages 2, 4 and 10 before the text mentions him on page 11.",
+      "OBSERVED: the dog is on every spread and a pink butterfly on most."
+    ]
+  },
+  "strengths": [
+    "anger is read as a sign of another need, in terms a child knows",
+    "the helper is allowed to fail and lose their temper",
+    "a clear pattern that then breaks",
+    "the comic scale makes a strong feeling safe to look at"
+  ],
+  "weaknesses": [
+    "Dad supplies the answer; the child tamer does not find it",
+    "the lesson is stated as a rule on the last two spreads",
+    "the sister is seen only from outside, as a problem to calm"
+  ],
+  "anti_patterns": [
+    {
+      "id": "adult_rescues_child",
+      "pages": [
+        11,
+        12
+      ],
+      "note": "Dad ends the quarrel and holds the key insight"
+    },
+    {
+      "id": "moral_stated_not_shown",
+      "pages": [
+        11,
+        12
+      ],
+      "note": "the rule is spoken, although the picture of the den shows it as well"
+    }
+  ],
+  "child_appeal_heuristic": {
+    "label": "Research heuristic — not validated",
+    "scores": {
+      "curiosity": 4,
+      "humor": 5,
+      "participation": 4,
+      "emotional_identification": 5,
+      "surprise": 4,
+      "character_warmth": 4,
+      "agency": 3,
+      "visual_novelty": 4,
+      "predictability_balance": 5,
+      "resolution_satisfaction": 4
+    },
+    "rationale": "Scores are the analyst's reading of the pages, not observations of children."
+  },
+  "content_flags": [
+    "frightening_imagery"
+  ],
+  "age_suitability": {
+    "magicpaper": "adapt_with_care",
+    "notes": "OBSERVED: comic giant monsters, flames and a ruined city on pages 9-10 (5 of 5, about 3 on the engine 0-3 scale); nobody is hurt, the last page is calm (2). An adult resolves it, against our child-resolves rule. INFERRED: band 5-6, since the listener must see that the monster stands for a feeling; also good talk for 7-8."
+  },
+  "metrics": {
+    "computed_by": "cli",
+    "pages": 12,
+    "total_words": 132,
+    "words_per_page": {
+      "min": 4,
+      "median": 11.5,
+      "max": 20
+    },
+    "mean_sentence_words": 5.74,
+    "longest_sentence": 11,
+    "type_token_ratio": 0.545,
+    "dialogue_ratio": 0.0,
+    "questions": 0,
+    "questions_per_page": 0.0,
+    "direct_address": 2,
+    "sound_words": 0,
+    "lexicon_note": "direct_address and sound_words are lexicon counts: a floor, not a measure. direct_address counts second-person words anywhere, dialogue included — it is not narrator-to-reader address",
+    "repetition": {
+      "repeated_phrases": {
+        "but lwando knew she": 4,
+        "the monster looked": 4,
+        "but lwando knew she was just": 3,
+        "angry but lwando knew she was": 2,
+        "tame monsters by": 2
+      },
+      "refrains": {},
+      "top_sentence_openers": {
+        "but": 6,
+        "on": 4,
+        "rawwwwwr": 2,
+        "grrrawwwr": 2,
+        "lwando": 1
+      },
+      "end_rhyme_pairs": 3,
+      "end_rhyme_note": "heuristic: consecutive lines sharing a final two letters"
+    }
+  },
+  "_template_help": {
+    "beats": "[{beat, start_page, end_page, intensity 0-5, function}] — research beats from vocab",
+    "characters": "[{id, name, role, age, personality, desire, fear, goal, problem, strengths, weakness, change, relation_to_protagonist, humor_source, tension_source}]",
+    "repetition": "[{type, description, pages, functions[], effective: true|false|null, why}]",
+    "anti_patterns": "[{id, pages, note}]",
+    "child_appeal_heuristic": "scores 1-5 per appeal dimension; label is set by the CLI"
+  },
+  "structure_notes": {
+    "structure": "plot built on a vignette pattern: four weekday vignettes that succeed (3-6), a fifth that fails (7), escalation (8-10), adult resolution (11-12). Cause and effect are real from page 7 on. (INFERRED)",
+    "how_feelings_are_made_concrete": "Anger = a child turning into a monster in the colour of their clothes; its size = its strength. Hidden needs = snack, bed, hug, quiet bench. Losing patience = the helper turning too. Safety = a blanket den with biscuits, warm drinks and a parent near. (OBSERVED)",
+    "ending_answers_or_opens": "Answers the title question directly with a rule: monsters are tamed by helping them feel safe. Opens nothing. (OBSERVED)",
+    "suited_age_band": "5-6 (analyst); talk-starter at 7-8.",
+    "last_page_with_words": {
+      "page": 12,
+      "paraphrase": "the only way to tame monsters is to help them feel safe",
+      "open_question": "no; it answers the title question (OBSERVED)",
+      "narrator_addresses_listener": "weak: the narrator uses 'you', but in the general sense of 'anyone', continuing what Dad knows from page 11; not a turn to the listener (INFERRED)",
+      "invitation": "no explicit one; it is a statement of a rule. As the answer to a how-to title it can be taken as advice (INFERRED)"
+    }
+  },
+  "craft": {
+    "causal_chain": [
+      {
+        "cause": "the little sister gets monstrously angry",
+        "effect": "the older child takes on the role of tamer",
+        "pages": [
+          1,
+          2
+        ],
+        "driver": "peer"
+      },
+      {
+        "cause": "Lwando sees the need behind each outburst",
+        "effect": "food, sleep, a hug and quiet each calm her",
+        "pages": [
+          3,
+          4,
+          5,
+          6
+        ],
+        "driver": "protagonist"
+      },
+      {
+        "cause": "on Friday every remedy is refused",
+        "effect": "Lwando loses patience and becomes a monster",
+        "pages": [
+          7,
+          8
+        ],
+        "driver": "protagonist"
+      },
+      {
+        "cause": "two angry monsters face each other",
+        "effect": "both keep growing",
+        "pages": [
+          9,
+          10
+        ],
+        "driver": "peer"
+      },
+      {
+        "cause": "Dad makes a safe place instead of getting angrier",
+        "effect": "both become children again",
+        "pages": [
+          11,
+          12
+        ],
+        "driver": "adult"
+      }
+    ],
+    "ending": {
+      "type": "problem_solved",
+      "answers": "how do you tame a monster",
+      "last_page_move": "a warm den scene under a one-sentence rule",
+      "returns_to_opening": false,
+      "pages_after_resolution": 0
+    },
+    "writer_note": "Use a frame where a feeling looks like one thing and turns out to be another need, repeat it three or four times with a stronger word each time, then let it fail and let the helper lose their temper too. For MagicPaper the child, not the parent, should think of the safe place, and the remedy must be said in words because here only the pictures show it."
+  }
+}

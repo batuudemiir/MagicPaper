@@ -1,6 +1,6 @@
 {
   "claim_id": "c_fear_named_and_supported",
-  "statement": "Fear is a subject in 5 of the analysed books with four different handlings: Brave Bora names it and a parent supports him; AAAAAHHH!!!! Mmawe! has an adult name each scare and reframe it as ordinary; Bohlale names it herself and defuses it by looking again; Dance, Khuzwayo, Dance! has the child name it and two friends support him; Good Night, Monu shows it only in pictures and the child settles it alone.",
+  "statement": "Fear is a subject in 6 of the analysed books with five different handlings: Brave Bora names it and a parent supports him; AAAAAHHH!!!! Mmawe! has an adult name each scare and reframe it as ordinary; Bohlale names it herself and defuses it by looking again; Dance, Khuzwayo, Dance! has the child name it and two friends support him; Dance, Mihlali! has the narrator name a stage fright, a parent's practice fail, and a token and story from an absent grandmother settle it; Good Night, Monu shows it only in pictures and the child settles it alone.",
   "kind": "HYPOTHESIS",
   "layers": [
     "textual_mechanism"
@@ -8,11 +8,12 @@
   "scope": {
     "age_band": null,
     "language": "en",
-    "population": "contemporary open-licence picture books: Book Dash (35), African Storybook (2), StoryWeaver: Pratham Books (5), Room to Read (1); 2014-2026"
+    "population": "contemporary open-licence picture books: Book Dash (41), African Storybook (2), StoryWeaver: Pratham Books (8), Room to Read (1); 2014-2026"
   },
   "supporting_works": [
     "w_brave_bora_gicovi",
-    "w_aaaaahhh_mmawe_mcgregor"
+    "w_aaaaahhh_mmawe_mcgregor",
+    "w_dance_mihlali_fatman"
   ],
   "counterexample_works": [
     "w_bohlales_adventure_ambrosano",
@@ -23,7 +24,7 @@
   "counterexamples_reviewed": true,
   "status": "active",
   "rejected_reason": null,
-  "analyst_note": "\n2026-10-15: Bohlale (African Storybook): scary eyes 4/5, about 2 on the engine's 0-3 scale, defused on the next page. Monu (StoryWeaver): 4/5 over three pages, about 2 on 0-3. In neither does an adult support the child at the fear peak.\n2026-11-13: +1 support (Mmawe: adult names and reframes, 4/5 at the fourth scream, about 3 on the engine's 0-3 scale, which the engine forbids at 5-6; the book is 3-4), +1 counter (Khuzwayo: peers, not a parent, support him; fear 4/5, about 2 on 0-3, reduced not removed). Sources of the new works: Book Dash — A Trip to the Tap (2023), Going Places (2025), AAAAAHHH!!!! Mmawe! (2024), Can We Eat a Rainbow? (2026), I Can Do It! (2026), Play with Me (2026), Banzi's Busy Bees (2025), Dance, Khuzwayo, Dance! (2023), Alex's Super Medicine (2022); StoryWeaver — Sweet Dreams (Pratham Books, year not shown).",
+  "analyst_note": "2026-10-15: Bohlale (African Storybook): scary eyes 4/5, about 2 on the engine's 0-3 scale, defused on the next page. Monu (StoryWeaver): 4/5 over three pages, about 2 on 0-3. In neither does an adult support the child at the fear peak.\n2026-11-13: +1 support (Mmawe: adult names and reframes, 4/5 at the fourth scream, about 3 on the engine's 0-3 scale, which the engine forbids at 5-6; the book is 3-4), +1 counter (Khuzwayo: peers, not a parent, support him; fear 4/5, about 2 on 0-3, reduced not removed). Sources of the new works: Book Dash — A Trip to the Tap (2023), Going Places (2025), AAAAAHHH!!!! Mmawe! (2024), Can We Eat a Rainbow? (2026), I Can Do It! (2026), Play with Me (2026), Banzi's Busy Bees (2025), Dance, Khuzwayo, Dance! (2023), Alex's Super Medicine (2022); StoryWeaver — Sweet Dreams (Pratham Books, year not shown).\n2026-11-24: Dance, Mihlali! (Book Dash 2019, 3-4): stage fright named by the narrator, settled by a grandmother's gift plus the child's own practice. The proposal is decided (declined) and stays frozen. New works this run (2026-11-24): Book Dash: A Very Important Tree (2021), Egg (2020), Auntie Boi's Gift (2019), A very busy day! (2019), Dance, Mihlali! (2019), Amazing Daisy! (2016); StoryWeaver/Pratham Books: Detective JJ and the Case of the Missing Necklace, Nikka's Truck Comes Home, Nana and I (years not shown on the story pages).",
   "magicpaper": {
     "target": "EmotionalState.intensity",
     "current": "fear, panic, grief, despair (intensity 3) never permitted at age 5-6",
@@ -32,10 +33,10 @@
     "review_status": "declined"
   },
   "computed": {
-    "n_examined": 5,
-    "support": 2,
+    "n_examined": 6,
+    "support": 3,
     "counter": 3,
-    "support_ratio": 0.4,
+    "support_ratio": 0.5,
     "sample_scope": "SMALL_SAMPLE",
     "best_source_tier": "A",
     "confidence": "HYPOTHESIS",

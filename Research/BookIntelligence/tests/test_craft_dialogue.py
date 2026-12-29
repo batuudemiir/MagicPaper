@@ -80,3 +80,25 @@ class Dialogue(TestCase):
             learning.ask(self.store, "original-writer", "Anything?", "because", to="original-writer")
         with self.assertRaises(learning.LearningError):
             learning.ask(self.store, "book-research", "Anything?", "because", to="reader")
+
+
+class EngineBrief(TestCase):
+    """STORY_ENGINE_BRIEF.md: what the story engine reads, rebuilt from research records."""
+
+    def test_brief_carries_metrics_craft_and_rules_and_keeps_hand_notes(self):
+        from bookintel import engine_brief
+        wid = analysed(self.store, "fox_and_lantern.pages.txt", "Little Fox and the Lantern", "Ada Test")
+        a = self.store.latest("analysis", wid)
+        a["craft"] = CRAFT
+        self.store.put("analysis", a)
+        path = engine_brief.write(self.store)
+        with open(path, encoding="utf-8") as handle:
+            text = handle.read()
+        self.assertIn("Kitaplar nasıl yazılmış", text)
+        self.assertIn("the child's own memory of an earlier page solves the problem", text)
+        self.assertIn("Kanıtı okurken", text)
+        with open(path, "a", encoding="utf-8") as handle:
+            handle.write("\nHand note kept.\n")
+        engine_brief.write(self.store)
+        with open(path, encoding="utf-8") as handle:
+            self.assertIn("Hand note kept.", handle.read())

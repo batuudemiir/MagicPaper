@@ -1,0 +1,601 @@
+{
+  "work_id": "w_baby_talk_martins",
+  "analysis_version": "1",
+  "edition_id": "e_bookdash_baby_talk",
+  "page_boundary_source": "publisher_layout",
+  "text_stored": true,
+  "pages": [
+    {
+      "page": 1,
+      "spread": false,
+      "text": "Tayo can’t wait to meet his\nbaby sister.\nHurry up Mama!\nLet her out of your tummy.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 17,
+        "sentences": 3,
+        "mean_sentence_words": 5.67,
+        "longest_sentence": 8,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 1,
+        "direct_address": 1,
+        "sound_words": 0
+      },
+      "beat": "DESIRE",
+      "emotion": "anticipation",
+      "emotion_intensity": 2,
+      "characters": [
+        "Tayo",
+        "Mama"
+      ],
+      "location": "home (living room)",
+      "action": "Tayo hugs Mama's pregnant belly and urges the baby out",
+      "change": "Tayo is impatient to meet the baby sister still in Mama's tummy",
+      "question_created": "What will his sister be like?",
+      "page_turn_mechanism": [
+        "anticipation"
+      ],
+      "page_turn_strength": 3,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "Tayo presses his hands to Mama's round belly; a toy plane sits on the table beside a mug and a vase."
+        ],
+        "only_in_image": "Tayo presses his hands to Mama's round belly; a toy plane sits on the table beside a mug and a vase.",
+        "functions": [
+          "environment",
+          "motif"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 2,
+      "spread": false,
+      "text": "But Tinu isn’t what Tayo\nexpects.\nShe looks funny.\nShe smells\nhorrible!\nAnd even\nworse…",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 15,
+        "sentences": 4,
+        "mean_sentence_words": 3.75,
+        "longest_sentence": 6,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 1,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "PROBLEM",
+      "emotion": "frustration",
+      "emotion_intensity": 3,
+      "characters": [
+        "Tayo",
+        "Tinu",
+        "Mama"
+      ],
+      "location": "home",
+      "action": "Tayo recoils from a dirty nappy",
+      "change": "The real baby disappoints him: odd-looking, smelly, and something worse is coming",
+      "question_created": "What is even worse?",
+      "page_turn_mechanism": [
+        "anticipation",
+        "question"
+      ],
+      "page_turn_strength": 4,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "Mama's hand dangles a stinking nappy with green fumes while Tayo holds his nose and sticks out his tongue."
+        ],
+        "only_in_image": "Mama's hand dangles a stinking nappy with green fumes while Tayo holds his nose and sticks out his tongue.",
+        "functions": [
+          "joke",
+          "expression"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [
+        "physical",
+        "exaggeration"
+      ],
+      "repetition": [],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 3,
+      "spread": false,
+      "text": "Neh! Neh!\nShe’s too noisy, Mama!\nTinu won’t stop crying.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 10,
+        "sentences": 4,
+        "mean_sentence_words": 2.5,
+        "longest_sentence": 4,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 3,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "COMPLICATION",
+      "emotion": "frustration",
+      "emotion_intensity": 4,
+      "characters": [
+        "Tayo",
+        "Tinu"
+      ],
+      "location": "home",
+      "action": "Tinu wails",
+      "change": "The worst thing: Tinu cries and cries and Tayo complains",
+      "question_created": "Can anyone stop the crying?",
+      "page_turn_mechanism": [
+        "question"
+      ],
+      "page_turn_strength": 3,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "A huge close-up of the crying baby with a jagged speech bubble."
+        ],
+        "only_in_image": "A huge close-up of the crying baby with a jagged speech bubble.",
+        "functions": [
+          "energetic_page",
+          "expression"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [
+        "exaggeration"
+      ],
+      "repetition": [],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 4,
+      "spread": false,
+      "text": "She’s trying to tell you\nsomething, Tayo. What do\nyou think she’s saying?\nI don’t know,\nsays Tayo.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 18,
+        "sentences": 3,
+        "mean_sentence_words": 6,
+        "longest_sentence": 7,
+        "dialogue_ratio": 0.0,
+        "questions": 1,
+        "exclamations": 0,
+        "direct_address": 2,
+        "sound_words": 0
+      },
+      "beat": "TURN",
+      "emotion": "curiosity",
+      "emotion_intensity": 2,
+      "characters": [
+        "Tayo",
+        "Tinu",
+        "Mama"
+      ],
+      "location": "home",
+      "action": "Mama holds Tinu and asks Tayo a question",
+      "change": "Mama reframes the crying as a message and asks Tayo what Tinu means; he doesn't know",
+      "question_created": "What is Tinu saying?",
+      "page_turn_mechanism": [
+        "question"
+      ],
+      "page_turn_strength": 4,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "The toy plane lies half-hidden in the plants behind Tayo."
+        ],
+        "only_in_image": "The toy plane lies half-hidden in the plants behind Tayo.",
+        "functions": [
+          "motif",
+          "expression"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 5,
+      "spread": false,
+      "text": "Well, I think she’s\njust hungry.\nMama feeds Tinu. But…",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 10,
+        "sentences": 3,
+        "mean_sentence_words": 3.33,
+        "longest_sentence": 6,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "FIRST_ATTEMPT",
+      "emotion": "calm",
+      "emotion_intensity": 2,
+      "characters": [
+        "Tayo",
+        "Tinu",
+        "Mama"
+      ],
+      "location": "home (chair)",
+      "action": "Mama breastfeeds Tinu",
+      "change": "Mama guesses hunger and feeds Tinu, but there is a 'but'",
+      "question_created": "What goes wrong?",
+      "page_turn_mechanism": [
+        "anticipation"
+      ],
+      "page_turn_strength": 4,
+      "page_turn_note": "sentence breaks off across the turn",
+      "illustration": {
+        "available": true,
+        "notes": [
+          "Mama breastfeeds Tinu in a chair while Tayo watches, smiling; the toy plane pokes out of a plant pot."
+        ],
+        "only_in_image": "Mama breastfeeds Tinu in a chair while Tayo watches, smiling; the toy plane pokes out of a plant pot.",
+        "functions": [
+          "extends_text",
+          "motif"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 6,
+      "spread": false,
+      "text": "Eh! Tinu cries again.\nYou’ve fed her, why is\nshe still crying?\nBecause sometimes, babies\nneed a good…",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 18,
+        "sentences": 4,
+        "mean_sentence_words": 4.5,
+        "longest_sentence": 8,
+        "dialogue_ratio": 0.0,
+        "questions": 1,
+        "exclamations": 1,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "COMPLICATION",
+      "emotion": "frustration",
+      "emotion_intensity": 3,
+      "characters": [
+        "Tayo",
+        "Tinu",
+        "Mama"
+      ],
+      "location": "home (living room)",
+      "action": "Mama holds Tinu on her shoulder",
+      "change": "Tinu cries again; Tayo asks why after feeding; Mama starts an answer that breaks off",
+      "question_created": "Babies need a good what?",
+      "page_turn_mechanism": [
+        "anticipation"
+      ],
+      "page_turn_strength": 5,
+      "page_turn_note": "the sentence is completed by the next page",
+      "illustration": {
+        "available": true,
+        "notes": [
+          "Mama holds Tinu upright on her shoulder (a burping hold) before the text names it; the room is drawn as silhouettes."
+        ],
+        "only_in_image": "Mama holds Tinu upright on her shoulder (a burping hold) before the text names it; the room is drawn as silhouettes.",
+        "functions": [
+          "reveal",
+          "environment"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 7,
+      "spread": false,
+      "text": "BUUURP!",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 1,
+        "sentences": 1,
+        "mean_sentence_words": 1,
+        "longest_sentence": 1,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 1,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "SOLUTION",
+      "emotion": "relief",
+      "emotion_intensity": 3,
+      "characters": [
+        "Tinu"
+      ],
+      "location": "(close-up)",
+      "action": "Tinu burps",
+      "change": "The answer: a big burp",
+      "question_created": "What else makes Tinu cry?",
+      "page_turn_mechanism": [
+        "new_information"
+      ],
+      "page_turn_strength": 2,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "A wide-eyed, surprised baby face beside a bubble cloud."
+        ],
+        "only_in_image": "A wide-eyed, surprised baby face beside a bubble cloud.",
+        "functions": [
+          "joke",
+          "energetic_page"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [
+        "surprise",
+        "physical"
+      ],
+      "repetition": [],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 8,
+      "spread": false,
+      "text": "Friends and family want to meet\nher, but Tinu has never been\naround so many people.\nWAAAAHH!\nMama takes Tinu to her room\nfor some quiet time.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 27,
+        "sentences": 3,
+        "mean_sentence_words": 9,
+        "longest_sentence": 16,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 1,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "COMPLICATION",
+      "emotion": "frustration",
+      "emotion_intensity": 3,
+      "characters": [
+        "Tinu",
+        "Mama",
+        "friends and family"
+      ],
+      "location": "home (cot)",
+      "action": "relatives peer into the cot",
+      "change": "Visitors crowd the cot and Tinu howls, so Mama takes her away for quiet",
+      "question_created": "Will Tayo learn to understand her?",
+      "page_turn_mechanism": [
+        "anticipation"
+      ],
+      "page_turn_strength": 2,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "A crowd of relatives, some only shadowy outlines, lean over the cot; Tayo is a small silhouette by a door."
+        ],
+        "only_in_image": "A crowd of relatives, some only shadowy outlines, lean over the cot; Tayo is a small silhouette by a door.",
+        "functions": [
+          "environment",
+          "extends_text"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 9,
+      "spread": false,
+      "text": "As time goes by, Tayo\nlearns what Tinu’s\ncries mean.\n\nAnd she doesn’t seem\nso bad after all, they\neven play together.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 22,
+        "sentences": 2,
+        "mean_sentence_words": 11,
+        "longest_sentence": 12,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "EMOTIONAL_PAYOFF",
+      "emotion": "joy",
+      "emotion_intensity": 3,
+      "characters": [
+        "Tayo",
+        "Tinu"
+      ],
+      "location": "home (floor)",
+      "action": "Tayo flies his toy plane over Tinu",
+      "change": "Over time Tayo learns her cries and they play together",
+      "question_created": "Does he understand everything now?",
+      "page_turn_mechanism": [
+        "anticipation"
+      ],
+      "page_turn_strength": 2,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "Tayo lies on the floor flying the toy plane above Tinu, who kicks and reaches up."
+        ],
+        "only_in_image": "Tayo lies on the floor flying the toy plane above Tinu, who kicks and reaches up.",
+        "functions": [
+          "motif",
+          "expression"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 10,
+      "spread": false,
+      "text": "No, Tinu. Planes are\nfor flying, not chewing.\nBut sometimes, Tinu cries and\nTayo doesn’t know what\nshe wants.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 19,
+        "sentences": 3,
+        "mean_sentence_words": 6.33,
+        "longest_sentence": 11,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "COMPLICATION",
+      "emotion": "curiosity",
+      "emotion_intensity": 3,
+      "characters": [
+        "Tayo",
+        "Tinu"
+      ],
+      "location": "home",
+      "action": "Tinu chews the plane; Tayo reaches",
+      "change": "Tinu chews the plane and Tayo stops her; some cries still puzzle him",
+      "question_created": "What does she want this time?",
+      "page_turn_mechanism": [
+        "question"
+      ],
+      "page_turn_strength": 3,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "Tinu drools on the toy plane while Tayo's hand reaches in."
+        ],
+        "only_in_image": "Tinu drools on the toy plane while Tayo's hand reaches in.",
+        "functions": [
+          "joke",
+          "motif"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [
+        "character_behavior"
+      ],
+      "repetition": [],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 11,
+      "spread": false,
+      "text": "Tinu cries through the day…\nand through the night.\nWhy won’t she\nstop crying?",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 14,
+        "sentences": 2,
+        "mean_sentence_words": 7,
+        "longest_sentence": 9,
+        "dialogue_ratio": 0.0,
+        "questions": 1,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "CLIMAX",
+      "emotion": "sadness",
+      "emotion_intensity": 4,
+      "characters": [
+        "Tayo",
+        "Tinu"
+      ],
+      "location": "home (day to night)",
+      "action": "Tinu cries in a grid of panels; Tayo cries too",
+      "change": "Tinu cries all day and all night and Tayo, crying too, asks why she won't stop",
+      "question_created": "Why won't she stop crying?",
+      "page_turn_mechanism": [
+        "question"
+      ],
+      "page_turn_strength": 5,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "Four panels move from pale morning to dark night with the same crying face; Tayo has tears too."
+        ],
+        "only_in_image": "Four panels move from pale morning to dark night with the same crying face; Tayo has tears too.",
+        "functions": [
+          "extends_text",
+          "mood"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 12,
+      "spread": false,
+      "text": "Wait, what’s that?\nLook Mama,\nTinu’s got her first tooth!",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 10,
+        "sentences": 2,
+        "mean_sentence_words": 5,
+        "longest_sentence": 7,
+        "dialogue_ratio": 0.0,
+        "questions": 1,
+        "exclamations": 1,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "ENDING",
+      "emotion": "joy",
+      "emotion_intensity": 4,
+      "characters": [
+        "Tayo",
+        "Tinu",
+        "Mama"
+      ],
+      "location": "home (cot)",
+      "action": "Tayo looks into the cot and sees the tooth",
+      "change": "Tayo spots the cause and calls Mama: Tinu's first tooth has come through",
+      "question_created": null,
+      "page_turn_mechanism": [
+        "none"
+      ],
+      "page_turn_strength": null,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "Tayo peeks over the cot rail at swaddled Tinu (the cover image again), a toy plane tucked in the cot corner; a close-up open mouth shows one small tooth."
+        ],
+        "only_in_image": "Tayo peeks over the cot rail at swaddled Tinu (the cover image again), a toy plane tucked in the cot corner; a close-up open mouth shows one small tooth.",
+        "functions": [
+          "reveal",
+          "motif"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [],
+      "label": "OBSERVED"
+    }
+  ]
+}

@@ -1,0 +1,605 @@
+{
+  "work_id": "w_what_if_zinn",
+  "analysis_version": "1",
+  "edition_id": "e_bookdash_what_if",
+  "page_boundary_source": "publisher_layout",
+  "text_stored": true,
+  "pages": [
+    {
+      "page": 1,
+      "spread": false,
+      "text": "Nandi sat on\nthe blue steps of her house.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 9,
+        "sentences": 1,
+        "mean_sentence_words": 9,
+        "longest_sentence": 9,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "SETUP",
+      "emotion": "calm",
+      "emotion_intensity": 1,
+      "characters": [
+        "nandi"
+      ],
+      "location": "the steps of her house",
+      "action": "Nandi sits with her chin in her hands",
+      "change": "A girl sits still on the steps",
+      "question_created": "What is she thinking about?",
+      "page_turn_mechanism": [
+        "anticipation"
+      ],
+      "page_turn_strength": 2,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "the sentence stands inside a thought bubble rising from her head"
+        ],
+        "only_in_image": "The thought bubble shows that she is thinking before the words say so.",
+        "functions": [
+          "environment",
+          "motif"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [],
+      "label": "INFERRED"
+    },
+    {
+      "page": 2,
+      "spread": false,
+      "text": "She was wondering…",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 3,
+        "sentences": 1,
+        "mean_sentence_words": 3,
+        "longest_sentence": 3,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "HOOK",
+      "emotion": "curiosity",
+      "emotion_intensity": 2,
+      "characters": [],
+      "location": "the sky",
+      "action": "no one is seen; two birds fly past large clouds",
+      "change": "She is said to be wondering; the sentence stops there",
+      "question_created": "What is she wondering?",
+      "page_turn_mechanism": [
+        "question",
+        "anticipation"
+      ],
+      "page_turn_strength": 4,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "a cloud shaped like a thought bubble; two small birds"
+        ],
+        "only_in_image": "The view has moved from the steps up into the clouds: we enter her thoughts.",
+        "functions": [
+          "mood",
+          "extends_text"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 3,
+      "spread": false,
+      "text": "What if jelly beans made you jump\nreally high?\nYou could get to school\nin one big leap!",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 18,
+        "sentences": 2,
+        "mean_sentence_words": 9,
+        "longest_sentence": 9,
+        "dialogue_ratio": 0.0,
+        "questions": 1,
+        "exclamations": 1,
+        "direct_address": 2,
+        "sound_words": 0
+      },
+      "beat": "DISCOVERY",
+      "emotion": "joy",
+      "emotion_intensity": 3,
+      "characters": [
+        "nandi"
+      ],
+      "location": "imagined scene",
+      "action": "Nandi flies through the air among sweets and birds",
+      "change": "First idea: sweets that let you leap all the way to school",
+      "question_created": "What else could be different?",
+      "page_turn_mechanism": [
+        "pattern_continuation"
+      ],
+      "page_turn_strength": 2,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "she sails over a green hill toward a small school with a clock"
+        ],
+        "only_in_image": "",
+        "functions": [
+          "energetic_page",
+          "repeats_text"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [
+        "absurdity"
+      ],
+      "repetition": [
+        "structure"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 4,
+      "spread": false,
+      "text": "What if goats and chickens could talk?\nWould they tell good jokes?",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 12,
+        "sentences": 2,
+        "mean_sentence_words": 6,
+        "longest_sentence": 7,
+        "dialogue_ratio": 0.0,
+        "questions": 2,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "DISCOVERY",
+      "emotion": "curiosity",
+      "emotion_intensity": 2,
+      "characters": [
+        "nandi",
+        "animals"
+      ],
+      "location": "imagined scene",
+      "action": "she bends down to two chickens while a goat chews",
+      "change": "Second idea: talking farm animals, and whether they would be funny",
+      "question_created": "Would they be funny?",
+      "page_turn_mechanism": [
+        "pattern_continuation",
+        "question"
+      ],
+      "page_turn_strength": 2,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "one chicken calls out; the goat has a sprig in its mouth"
+        ],
+        "only_in_image": "",
+        "functions": [
+          "repeats_text"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [
+        "absurdity"
+      ],
+      "repetition": [
+        "structure"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 5,
+      "spread": false,
+      "text": "What if houses were rocket ships?\nYour family could go on holidays\nto the moon!",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 15,
+        "sentences": 2,
+        "mean_sentence_words": 7.5,
+        "longest_sentence": 9,
+        "dialogue_ratio": 0.0,
+        "questions": 1,
+        "exclamations": 1,
+        "direct_address": 1,
+        "sound_words": 0
+      },
+      "beat": "DISCOVERY",
+      "emotion": "excitement",
+      "emotion_intensity": 3,
+      "characters": [
+        "nandi"
+      ],
+      "location": "imagined scene",
+      "action": "she waves from the window of a flying house",
+      "change": "Third idea: a house as a spaceship for a family trip",
+      "question_created": "What will the next idea be?",
+      "page_turn_mechanism": [
+        "pattern_continuation"
+      ],
+      "page_turn_strength": 2,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "a tall house with fins, a flowerpot on the sill, stars and the moon"
+        ],
+        "only_in_image": "She waves from a window, with flowers on the sill above: the rocket is still a home.",
+        "functions": [
+          "extends_text",
+          "joke"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [
+        "absurdity"
+      ],
+      "repetition": [
+        "structure"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 6,
+      "spread": false,
+      "text": "What if no one had to cook?\nWhat if supper just arrived on the table?\n(And it was always your favourite.)",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 21,
+        "sentences": 3,
+        "mean_sentence_words": 7,
+        "longest_sentence": 8,
+        "dialogue_ratio": 0.0,
+        "questions": 2,
+        "exclamations": 0,
+        "direct_address": 1,
+        "sound_words": 0
+      },
+      "beat": "DISCOVERY",
+      "emotion": "joy",
+      "emotion_intensity": 2,
+      "characters": [
+        "nandi"
+      ],
+      "location": "imagined scene",
+      "action": "she sits with knife and fork behind a huge burger",
+      "change": "Fourth idea: meals that turn up by themselves",
+      "question_created": "What will the next idea be?",
+      "page_turn_mechanism": [
+        "pattern_continuation"
+      ],
+      "page_turn_strength": 2,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "a wide grin, a bib and a burger as large as her face"
+        ],
+        "only_in_image": "Her favourite is a burger; the words leave the dish open.",
+        "functions": [
+          "extends_text",
+          "joke"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [
+        "exaggeration"
+      ],
+      "repetition": [
+        "structure"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 7,
+      "spread": false,
+      "text": "What if ice-lollies never melted?\nThey could last all summer.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 10,
+        "sentences": 2,
+        "mean_sentence_words": 5,
+        "longest_sentence": 5,
+        "dialogue_ratio": 0.0,
+        "questions": 1,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "DISCOVERY",
+      "emotion": "joy",
+      "emotion_intensity": 2,
+      "characters": [
+        "nandi"
+      ],
+      "location": "imagined scene",
+      "action": "she licks a large ice lolly with closed eyes",
+      "change": "Fifth idea: a frozen treat that lasts the whole season",
+      "question_created": "What will the next idea be?",
+      "page_turn_mechanism": [
+        "pattern_continuation"
+      ],
+      "page_turn_strength": 2,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "close-up; the lolly is held in both arms"
+        ],
+        "only_in_image": "",
+        "functions": [
+          "repeats_text",
+          "expression"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [
+        "structure"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 8,
+      "spread": false,
+      "text": "What if the\npictures in\nbooks flew\naround your\nhead when\nDad read to\nyou?",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 15,
+        "sentences": 1,
+        "mean_sentence_words": 15,
+        "longest_sentence": 15,
+        "dialogue_ratio": 0.0,
+        "questions": 1,
+        "exclamations": 0,
+        "direct_address": 2,
+        "sound_words": 0
+      },
+      "beat": "DISCOVERY",
+      "emotion": "wonder",
+      "emotion_intensity": 3,
+      "characters": [
+        "nandi"
+      ],
+      "location": "imagined scene",
+      "action": "she looks up at figures from a book circling her head",
+      "change": "Sixth idea: book pictures that come alive while Dad reads",
+      "question_created": "What will the next idea be?",
+      "page_turn_mechanism": [
+        "pattern_continuation"
+      ],
+      "page_turn_strength": 2,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "a tiger, an elephant, a ship, stars and small acrobats swirl out of an open book"
+        ],
+        "only_in_image": "What the pictures are (tiger, elephant, ship, acrobats) is only drawn; Dad is named but not seen.",
+        "functions": [
+          "extends_text",
+          "energetic_page"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [
+        "structure"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 9,
+      "spread": false,
+      "text": "What if my pink gumboots were magical?\nI could run faster than my big brother!",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 15,
+        "sentences": 2,
+        "mean_sentence_words": 7.5,
+        "longest_sentence": 8,
+        "dialogue_ratio": 0.0,
+        "questions": 1,
+        "exclamations": 1,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "DISCOVERY",
+      "emotion": "excitement",
+      "emotion_intensity": 3,
+      "characters": [
+        "nandi"
+      ],
+      "location": "imagined scene",
+      "action": "her boots race across the spread",
+      "change": "Seventh idea: magic boots that beat her brother; the wording turns from you to I",
+      "question_created": "What will the next idea be?",
+      "page_turn_mechanism": [
+        "pattern_continuation"
+      ],
+      "page_turn_strength": 2,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "only skirt, legs and boots are in view, with speed lines"
+        ],
+        "only_in_image": "",
+        "functions": [
+          "energetic_page",
+          "motif"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [
+        "structure"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 10,
+      "spread": false,
+      "text": "What if you squeezed\nyour eyes shut and…",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 8,
+        "sentences": 1,
+        "mean_sentence_words": 8,
+        "longest_sentence": 8,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 2,
+        "sound_words": 0
+      },
+      "beat": "COMPLICATION",
+      "emotion": "anticipation",
+      "emotion_intensity": 3,
+      "characters": [
+        "nandi"
+      ],
+      "location": "imagined scene",
+      "action": "she screws up her eyes",
+      "change": "An eighth idea begins and breaks off",
+      "question_created": "What happens when the eyes are shut?",
+      "page_turn_mechanism": [
+        "question",
+        "anticipation"
+      ],
+      "page_turn_strength": 4,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "her face at the bottom edge with lines bursting from her head"
+        ],
+        "only_in_image": "",
+        "functions": [
+          "expression"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [
+        "structure"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 11,
+      "spread": false,
+      "text": "“Nandi, what are you doing?”\nasked Nandi’s big brother.\nNandi sat back on the step with a\nbig smile on her face.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 22,
+        "sentences": 2,
+        "mean_sentence_words": 11,
+        "longest_sentence": 13,
+        "dialogue_ratio": 0.227,
+        "questions": 1,
+        "exclamations": 0,
+        "direct_address": 1,
+        "sound_words": 0
+      },
+      "beat": "TURN",
+      "emotion": "calm",
+      "emotion_intensity": 2,
+      "characters": [
+        "nandi",
+        "big_brother"
+      ],
+      "location": "the steps of her house",
+      "action": "an older brother stands behind her and speaks",
+      "change": "A voice from outside stops the daydream; the unfinished idea is left unfinished",
+      "question_created": "What will she answer?",
+      "page_turn_mechanism": [
+        "question"
+      ],
+      "page_turn_strength": 3,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "the first scene again, with laced boots at the top of the steps"
+        ],
+        "only_in_image": "The brother is only a pair of boots and long legs; an empty thought bubble still hangs above her. Her mouth is not smiling yet, although the text says so.",
+        "functions": [
+          "motif",
+          "contradicts_text"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [
+        "callback"
+      ],
+      "label": "INFERRED"
+    },
+    {
+      "page": 12,
+      "spread": false,
+      "text": "“Just wondering,” she said.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 4,
+        "sentences": 1,
+        "mean_sentence_words": 4,
+        "longest_sentence": 4,
+        "dialogue_ratio": 0.5,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "ENDING",
+      "emotion": "joy",
+      "emotion_intensity": 2,
+      "characters": [
+        "nandi",
+        "big_brother"
+      ],
+      "location": "the steps of her house",
+      "action": "she leans back, legs crossed, smiling",
+      "change": "She sums up her daydream in two words",
+      "question_created": "",
+      "page_turn_mechanism": [
+        "none"
+      ],
+      "page_turn_strength": 1,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "smile, crossed legs, a thought bubble at the top corner"
+        ],
+        "only_in_image": "A new thought bubble is rising: she has not stopped.",
+        "functions": [
+          "expression",
+          "quiet_page"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [
+        "irony_between_text_and_image"
+      ],
+      "repetition": [
+        "callback"
+      ],
+      "label": "OBSERVED"
+    }
+  ]
+}

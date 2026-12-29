@@ -33,7 +33,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from bookintel import (aggregate, analyze, confidence, craft, cycle, exchange, experiments, gaps, ingest,  # noqa: E402
+from bookintel import (aggregate, analyze, confidence, craft, cycle, engine_brief, exchange, experiments, gaps, ingest,  # noqa: E402
                       learning, report, runs)
 from bookintel.adapters.base import AccessRefused  # noqa: E402
 from bookintel.adapters.bookdash import BookDashAdapter  # noqa: E402
@@ -358,6 +358,13 @@ def cmd_cycle(store, args):
     print(f"→ {result['path']}")
 
 
+def cmd_engine(store, args):
+    if args.write:
+        print(f"→ {engine_brief.write(store)}")
+    else:
+        print(engine_brief.markdown(engine_brief.brief(store)))
+
+
 def cmd_craft(store, args):
     if args.action == "todo":
         for wid in craft.todo(store):
@@ -562,6 +569,9 @@ def build_parser() -> argparse.ArgumentParser:
     s = sub.add_parser("craft", help="cause-effect and ending lessons for MagicPaper Original (ORIGINALS_CRAFT.md)")
     s.add_argument("action", choices=["brief", "todo"]); s.add_argument("--write", action="store_true")
     s.set_defaults(fn=cmd_craft)
+    s = sub.add_parser("engine", help="what the story engine should know from the books (STORY_ENGINE_BRIEF.md)")
+    s.add_argument("action", choices=["brief"]); s.add_argument("--write", action="store_true")
+    s.set_defaults(fn=cmd_engine)
     s = sub.add_parser("recheck", help="blind re-read of a complete book: the agent's reliability")
     s.add_argument("action", choices=["pick", "start", "score", "reliability"]); s.add_argument("work_id", nargs="?")
     s.set_defaults(fn=cmd_recheck)

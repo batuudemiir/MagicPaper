@@ -1,0 +1,60 @@
+{
+  "work_id": "w_nana_and_i_nilekani",
+  "title": "Nana and I",
+  "creators": [
+    {
+      "name": "Rohini Nilekani",
+      "role": "author"
+    },
+    {
+      "name": "Niloufer Wadia",
+      "role": "illustrator"
+    }
+  ],
+  "first_publication_year": null,
+  "original_language": "en",
+  "external_ids": {},
+  "classification": {
+    "age_band": "3-4",
+    "age_band_basis": "analyst",
+    "story_types": [
+      "family",
+      "bedtime",
+      "funny",
+      "belonging"
+    ],
+    "structures": [
+      "repeated-pattern",
+      "slice-of-life"
+    ],
+    "tones": [
+      "warm",
+      "funny",
+      "comforting"
+    ],
+    "visual_style": [
+      "illustration+short-text"
+    ],
+    "age_band_confidence": "LOW",
+    "age_band_note": "StoryWeaver English Level 2; placed by the analyst at 3-4: rhyming couplets, one pattern, 14 pages. Fits 5-6 too."
+  },
+  "protagonist": {
+    "kind": "child",
+    "gender": "male"
+  },
+  "evidence": {
+    "popularity": [],
+    "quality": [],
+    "adult_interpretation": []
+  },
+  "content_flags": [],
+  "age_suitability": {
+    "magicpaper": "suitable",
+    "notes": "A grandparent book with no peril; peak 3 of 5 (p12-13), about 2 on the engine's 0-3 scale. Medicines go missing as a joke; harmless. Ends in sleep in the picture only."
+  },
+  "editions": [
+    "e_manual_sw_nana_and_i"
+  ],
+  "rejected": null,
+  "created_at": "2026-11-24T05:13:02Z"
+}
