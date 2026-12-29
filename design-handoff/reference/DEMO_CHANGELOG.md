@@ -4,6 +4,13 @@
 - Oyun kelimeleri: çadır, gölge, yankı, tencere, manav, kepenk, tutamak. `WORLD.md`: Poyraz ve annesi, Sarı Şemsiye'nin, Dondurmacı'nın ve Adı Olmayan Rota'nın kişileri eklendi.
 - Resimler ElevenLabs'ten; App Store kuralı öbür resimli masallarla aynı, onaysız yayımlanmaz.
 
+### 2026-12-30 · claude/project-thread-5nxail · 19-25. masallar: oyun kelimesi ve üç cümle
+
+- Mac denemesinde (bdf7c554) 68 testin 67'si geçti; kalan test beş yeni masalın hece oyunu kelimesinin katalogdakinden farklı bir kimlikle yazıldığını buldu. Kimlikler ve Sarı Şemsiye'nin kelimesi ("manavın") düzeltildi (84743869).
+- `Scripts/ClassicsCatalog/test_game_words.py` aynı denetimi derleme beklemeden yapar.
+- Metin: Karşı Dağdaki Şair 9, Sarı Şemsiye 7 ve Adı Olmayan Rota 10. sayfalarda birer cümle değişti; resimler aynı.
+- Katalog betiği testleri geçti. Üç cümle uygulamada görülmedi, yalnız sayfa düzeni taklidiyle denendi.
+
 ### 2026-12-29 · claude/project-thread-e6nf1p · Masallar'ın içi tepe dünyasında
 
 - Masallar'da her raf kendi küçük tepesinde: işareti, üç kitabı, kaç masal olduğu (Batuhan'ın onayladığı taslak). Raf çipleri, "Kategoriler" penceresi ve birbirine benzeyen kapak sıraları kalktı. Original ve "Bu haftanın seçkisi" sıraları yerinde.
