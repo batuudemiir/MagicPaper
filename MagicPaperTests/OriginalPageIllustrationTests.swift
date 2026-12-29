@@ -46,7 +46,9 @@ final class OriginalPageIllustrationTests: XCTestCase {
         let books = ClassicsCatalog.bundled.file.tales.filter { $0.soft.illustrations?.first?.picture != nil }
         XCTAssertEqual(Set(books.map(\.slug)),
                        ["kirmizi-atkidaki-kar-tanesi", "dudugunu-unutan-tren", "o-thabi-degil-su-aygiri",
-                        "ayse-teyzenin-sapkasi", "profesor-ayi-uyuyamiyor", "asansordeki-balkabagi"])
+                        "ayse-teyzenin-sapkasi", "profesor-ayi-uyuyamiyor", "asansordeki-balkabagi",
+                        "corabin-teki", "kafiye-bulunamadi", "kayip-esya-dolabi",
+                        "dedemin-kulagi", "simitci-ile-marti", "ust-kattaki-gurultu"])
         for book in books {
             for index in book.soft.pages.indices {
                 let art = try XCTUnwrap(book.soft.illustration(at: index), book.slug)
@@ -86,7 +88,9 @@ final class OriginalPageIllustrationTests: XCTestCase {
         XCTAssertEqual(Set(originals.map(\.slug)),
                        ["saatin-icindeki-ninni", "kirmizi-atkidaki-kar-tanesi", "kar-tepesindeki-yesil-isik",
                         "dudugunu-unutan-tren", "ayse-teyzenin-sapkasi", "profesor-ayi-uyuyamiyor",
-                        "asansordeki-balkabagi"])
+                        "asansordeki-balkabagi",
+                        "corabin-teki", "kafiye-bulunamadi", "kayip-esya-dolabi",
+                        "dedemin-kulagi", "simitci-ile-marti", "ust-kattaki-gurultu"])
         var assets = Set<String>()
         var pageTotal = 0
         for tale in originals {

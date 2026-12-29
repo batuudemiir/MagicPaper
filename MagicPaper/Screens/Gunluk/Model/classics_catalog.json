@@ -2117,6 +2117,260 @@
    "episode": null
   },
   {
+   "id": "8BFCF45A-EEDE-5157-B0F7-B70678446188",
+   "slug": "corabin-teki",
+   "title": "Çorabın Teki",
+   "origin": "orijinal",
+   "byline": "Original",
+   "ageMin": 3,
+   "ageMax": 4,
+   "minutes": 3,
+   "summary": "Ada'nın çoraplarının teki her gün kayboluyor. Kedisi Zeytin'in yatağı ise her gün biraz daha kabarıyor.",
+   "shelves": [],
+   "cover": "original-corabin-teki",
+   "coverFocus": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "coverCredit": "Kapak: MagicPaper.",
+   "attribution": "MagicPaper Original.",
+   "soft": {
+    "pages": [
+     "Babası çamaşırları astı, Ada çorapları saydı.\n\nKırmızı çorabın teki yoktu.",
+     "Ertesi gün çizgili çorabın teki kayboldu.\n\nSonraki gün benekli çorabın teki.",
+     "Ada çamaşır makinesinin içine seslendi. \"Çorap mı yiyorsun?\"\n\nMakineden kendi sesi geldi.",
+     "Ada bir ayağına kırmızı, öbürüne çizgili çorap giydi.\n\nBabası da Ada'nın çorabını denedi. Çorap ancak parmaklarına oldu.",
+     "Kedileri Zeytin'in yatağı ise her gün biraz kabarıyordu.\n\nZeytin artık koltuk kadar yüksekte uyuyordu.",
+     "Yatağın kenarından benekli bir uç sarkıyordu. Ada çekti. Bir çorap çıktı.\n\nArkasından bir çorap daha, sonra bir çorap daha!",
+     "Ada elini yatağın altına koydu.\n\nYer taştı, buz gibiydi.",
+     "Çorapları geri koydu, üstüne eski kazağını serdi.\n\nErtesi sabah babası atkısını aradı. Zeytin yatağında biraz daha yüksekteydi."
+    ],
+    "illustrations": [
+     {
+      "asset": "original-corabin-teki-page-01",
+      "altText": "Ada yerde çorapları sayıyor, elinde tek bir kırmızı çorap var. Babası çamaşır asıyor.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.4,
+       "focusX": 0.25
+      }
+     },
+     {
+      "asset": "original-corabin-teki-page-02",
+      "altText": "İpte üç tek çorap asılı: kırmızı, çizgili ve benekli. Ada düşünüyor, kapının arkasında siyah bir kuyruk var.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.44,
+       "focusX": 0.2
+      }
+     },
+     {
+      "asset": "original-corabin-teki-page-03",
+      "altText": "Ada diz çökmüş, açık çamaşır makinesinin içine sesleniyor.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.48,
+       "focusX": 0.5
+      }
+     },
+     {
+      "asset": "original-corabin-teki-page-04",
+      "altText": "Ada'nın bir ayağında kırmızı, öbüründe çizgili çorap var. Babası küçücük bir çorabı ayağına geçirmeye çalışıyor.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.4,
+       "focusX": 0.5
+      }
+     },
+     {
+      "asset": "original-corabin-teki-page-05",
+      "altText": "Siyah kedi Zeytin, iyice kabarmış yatağının tepesinde uyuyor. Örtünün altından benekli bir uç sarkıyor.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.4,
+       "focusX": 0.7
+      }
+     },
+     {
+      "asset": "original-corabin-teki-page-06",
+      "altText": "Ada yatağın içinden bir çorap çekiyor, arkasından başka çoraplar geliyor. Zeytin bir gözünü açmış.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.42,
+       "focusX": 0.12
+      }
+     },
+     {
+      "asset": "original-corabin-teki-page-07",
+      "altText": "Ada elini soğuk taş yere koymuş. Zeytin yanında oturuyor, çoraplar yerde duruyor.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.47,
+       "focusX": 0.6
+      }
+     },
+     {
+      "asset": "original-corabin-teki-page-08",
+      "altText": "Zeytin mor bir kazağın üstünde uyuyor, kazağın altından sarı bir atkı sarkıyor. Ada ağzını kapatmış gülüyor, babası dolapta atkısını arıyor.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.42,
+       "focusX": 0.5
+      }
+     }
+    ]
+   },
+   "classic": null,
+   "seriesID": null,
+   "episode": null
+  },
+  {
+   "id": "D3CD1CD3-9A6E-5AC8-A195-FBF2082CCE34",
+   "slug": "dedemin-kulagi",
+   "title": "Dedemin Kulağı",
+   "origin": "orijinal",
+   "byline": "Original",
+   "ageMin": 5,
+   "ageMax": 6,
+   "minutes": 4,
+   "summary": "Dede yeni telefonuyla görüntülü arar ama ekranda hep kulağı görünür. Torunu ona bir mektup yazar.",
+   "shelves": [],
+   "cover": "original-dedemin-kulagi",
+   "coverFocus": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "coverCredit": "Kapak: MagicPaper.",
+   "attribution": "MagicPaper Original.",
+   "soft": {
+    "pages": [
+     "Dedem yeni bir telefon aldı. Beni görüntülü aradı.\n\nEkranda kocaman bir kulak vardı.",
+     "\"Dede, telefonu yüzüne tut!\" dedim.\n\n\"Tutuyorum ya,\" dedi kulak.",
+     "Salı günü kulağın arkasında bir kalem gördüm.\n\n\"Kapatmam lazım,\" dedi dedem. \"Kalemimi arıyorum.\"",
+     "Çarşamba günü tavanı gördüm. Köşede bir örümcek vardı.\n\nDedem çayını koyana kadar örümceğe bir şarkı söyledim.",
+     "Perşembe günü her yer karanlıktı. Anahtarlar şıngırdıyordu.\n\nDedem beni cebinde pazara götürmüştü.",
+     "Cuma günü kulağa düşen dişimi gösterdim.\n\nKulak hiçbir şey demedi.",
+     "Ben de bir mektup yazdım. Üstüne kocaman bir ok çizdim.\n\n\"Dede, telefonu böyle çevir. Ben oradayım.\"",
+     "Mektup dedeme gitti. Dedem telefonu çevirdi. Mektubu çevirdi.\n\nSonra telefonu bir daha çevirdi.",
+     "Telefonum çaldı. Ekranda gözlüğü, bıyığı ve iki kulağıyla dedem vardı.\n\n\"Aa!\" dedi. \"Dişin nerede?\"",
+     "Ona uzun uzun anlattım. Sonra telefonu kulağıma dayadım.\n\n\"Ne güzel kulağın var,\" dedi dedem."
+    ],
+    "illustrations": [
+     {
+      "asset": "original-dedemin-kulagi-page-01",
+      "altText": "Çocuk koltukta diz çökmüş, elindeki telefona şaşkın bakıyor. Bütün ekranı kocaman bir kulak kaplıyor.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.4,
+       "focusX": 0.5
+      }
+     },
+     {
+      "asset": "original-dedemin-kulagi-page-02",
+      "altText": "Çocuk telefondaki kulağa sesleniyor, iki parmağıyla kendi yüzünü gösteriyor.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.41,
+       "focusX": 0.55
+      }
+     },
+     {
+      "asset": "original-dedemin-kulagi-page-03",
+      "altText": "Telefondaki kulağın arkasında sarı bir kalem var. Çocuk gülerek kalemi gösteriyor.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.4,
+       "focusX": 0.55
+      }
+     },
+     {
+      "asset": "original-dedemin-kulagi-page-04",
+      "altText": "Çocuk koltukta yüzüstü yatmış, telefona şarkı söylüyor. Ekranda tavandan sarkan küçük bir örümcek var.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.41,
+       "focusX": 0.75
+      }
+     },
+     {
+      "asset": "original-dedemin-kulagi-page-05",
+      "altText": "Dede pazarda pırasa dolu filesiyle yürüyor. Cebindeki telefondan çocuk dışarı bakıyor, yanında anahtarlar sallanıyor.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.39,
+       "focusX": 0.55
+      }
+     },
+     {
+      "asset": "original-dedemin-kulagi-page-06",
+      "altText": "Çocuk düşen dişini telefondaki kulağa doğru tutuyor, ağzında bir boşluk var.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.41,
+       "focusX": 0.6
+      }
+     },
+     {
+      "asset": "original-dedemin-kulagi-page-07",
+      "altText": "Çocuk yerde kocaman bir kâğıda kırmızı boyayla bir telefon ve bir ok çiziyor.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.41,
+       "focusX": 0.5
+      }
+     },
+     {
+      "asset": "original-dedemin-kulagi-page-08",
+      "altText": "Dede koltuğunda bir elinde ters tuttuğu mektup, öbür elinde yan çevirdiği telefonla şaşkın oturuyor.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.41,
+       "focusX": 0.5
+      }
+     },
+     {
+      "asset": "original-dedemin-kulagi-page-09",
+      "altText": "Telefon ekranında dedenin bütün yüzü görünüyor: gözlüğü, bıyığı ve iki kulağı. Çocuk sevinçle gülüyor.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.4,
+       "focusX": 0.55
+      }
+     },
+     {
+      "asset": "original-dedemin-kulagi-page-10",
+      "altText": "Dedenin tuttuğu telefonun bütün ekranında çocuğun kulağı var. Dede kahkaha atıyor.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.41,
+       "focusX": 0.5
+      }
+     }
+    ]
+   },
+   "classic": null,
+   "seriesID": null,
+   "episode": null
+  },
+  {
    "id": "AE21FBAF-AF77-59B6-96A4-42CDD8B6A320",
    "slug": "dudugunu-unutan-tren",
    "title": "Düdüğünü Unutan Tren",
@@ -2249,6 +2503,144 @@
    "episode": null
   },
   {
+   "id": "DEB51380-444B-5CBD-8198-0FBB5DFA444D",
+   "slug": "kafiye-bulunamadi",
+   "title": "Kafiye Bulunamadı",
+   "origin": "orijinal",
+   "byline": "Original",
+   "ageMin": 5,
+   "ageMax": 6,
+   "minutes": 4,
+   "summary": "Mısra şiirine başlar ama portakala kafiye bulamaz. Bütün istasyona, sonra trendeki yolculara sorar.",
+   "shelves": [],
+   "cover": "original-kafiye-bulunamadi",
+   "coverFocus": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "coverCredit": "Kapak: MagicPaper.",
+   "attribution": "MagicPaper Original.",
+   "soft": {
+    "pages": [
+     "Mısra şiir yazıyordu. \"Bir sepet dolusu portakal...\" dedi ve durdu.\n\nKafiyesi yoktu.",
+     "\"Buldum!\" dedi Minik. \"Portakal, mandalina!\"\n\n\"O kafiye değil, manav,\" dedi Mısra. \"Sonları aynı ses olacak.\"",
+     "Ayşe Teyze düşünürken bir portakal soydu. \"Portakal, ıhlamur?\"\n\nMısra ıhlamuru içti ama kafiyeyi yazmadı.",
+     "Profesör Ayı kitaplarını karıştırdı. Düşünürken üç portakal yedi.\n\n\"Kafiye yok,\" dedi. \"Ama portakallar çok güzel.\"",
+     "Akşam tren geldi. Mısra vagona atladı, bütün yolculara sordu.\n\nBiri \"patates\" dedi. Biri \"pantolon\" dedi. Biri uyuyordu.",
+     "Düdük çaldı, yolcular el salladı.\n\nMısra hâlâ içerideydi.",
+     "Minik peronda koştu.\n\n\"Mısra, gitme! Burada kal!\"",
+     "\"KAL!\" diye bağırdı Mısra. \"Portakal, kal!\"\n\nAyşe Teyze fenerini kaldırdı. Tren bekledi, Mısra koşarak indi.",
+     "Mısra şiirini bitirdi:\n\n\"Bir sepet dolusu portakal,\n\nHepsi bitti, sen burada kal.\"",
+     "Herkes alkışladı. Mısra yeni bir şiire başladı. \"Tozkar'ın atkısı ekose...\"\n\nDurdu, arkadaşlarına baktı. Hepsi birden sobaya odun atmaya gitti."
+    ],
+    "illustrations": [
+     {
+      "asset": "original-kafiye-bulunamadi-page-01",
+      "altText": "Mısra masada portakal sepetine kolunu uzatmış, ağzı açık kalmış. Önünde boş bir kâğıt var.",
+      "picture": {
+       "ink": "light",
+       "text": "top",
+       "textEdge": 0.47,
+       "focusX": 0.4
+      }
+     },
+     {
+      "asset": "original-kafiye-bulunamadi-page-02",
+      "altText": "Minik portakal sepetinin içinden bir mandalinayı havaya kaldırmış. Mısra gözlerini kısmış ona bakıyor.",
+      "picture": {
+       "ink": "light",
+       "text": "top",
+       "textEdge": 0.4,
+       "focusX": 0.45
+      }
+     },
+     {
+      "asset": "original-kafiye-bulunamadi-page-03",
+      "altText": "Ayşe Teyze portakal soyuyor, yukarı bakıp düşünüyor. Mısra küçük bir fincandan ıhlamur içiyor.",
+      "picture": {
+       "ink": "light",
+       "text": "top",
+       "textEdge": 0.4,
+       "focusX": 0.55
+      }
+     },
+     {
+      "asset": "original-kafiye-bulunamadi-page-04",
+      "altText": "Profesör Ayı kitapların arasında portakal yiyor, önünde üç kabuk var. Mısra kitapların üstünde başını tutuyor.",
+      "picture": {
+       "ink": "light",
+       "text": "top",
+       "textEdge": 0.42,
+       "focusX": 0.2
+      }
+     },
+     {
+      "asset": "original-kafiye-bulunamadi-page-05",
+      "altText": "Mısra vagonda bir bavulun üstünde duruyor. Porsuk ile kirpi düşünüyor, tavşan uyuyor.",
+      "picture": {
+       "ink": "light",
+       "text": "top",
+       "textEdge": 0.45,
+       "focusX": 0.45
+      }
+     },
+     {
+      "asset": "original-kafiye-bulunamadi-page-06",
+      "altText": "Trenin aydınlık penceresinde yolcular el sallıyor. Aralarında Mısra şaşkın şaşkın dışarı bakıyor.",
+      "picture": {
+       "ink": "light",
+       "text": "top",
+       "textEdge": 0.42,
+       "focusX": 0.5
+      }
+     },
+     {
+      "asset": "original-kafiye-bulunamadi-page-07",
+      "altText": "Minik karlı peronda trenin yanında koşuyor, kollarını uzatmış bağırıyor.",
+      "picture": {
+       "ink": "light",
+       "text": "top",
+       "textEdge": 0.4,
+       "focusX": 0.5
+      }
+     },
+     {
+      "asset": "original-kafiye-bulunamadi-page-08",
+      "altText": "Ayşe Teyze fenerini kaldırmış. Mısra kollarını açıp trenden iniyor, Minik onu bekliyor.",
+      "picture": {
+       "ink": "light",
+       "text": "top",
+       "textEdge": 0.42,
+       "focusX": 0.5
+      }
+     },
+     {
+      "asset": "original-kafiye-bulunamadi-page-09",
+      "altText": "Mısra ters duran bir fincanın üstünde şiirini okuyor. Minik önünde oturmuş dinliyor, sepet boş.",
+      "picture": {
+       "ink": "light",
+       "text": "top",
+       "textEdge": 0.45,
+       "focusX": 0.55
+      }
+     },
+     {
+      "asset": "original-kafiye-bulunamadi-page-10",
+      "altText": "Mısra taburenin üstünde yeni şiirini okuyor. Ayşe Teyze, Profesör Ayı, Tozkar ve Minik odunlarla sobaya koşuyor.",
+      "picture": {
+       "ink": "light",
+       "text": "top",
+       "textEdge": 0.46,
+       "focusX": 0.6
+      }
+     }
+    ]
+   },
+   "classic": null,
+   "seriesID": null,
+   "episode": null
+  },
+  {
    "id": "2122B2B8-637B-400C-B3A9-13EB6E3DA4B1",
    "slug": "kar-tepesindeki-yesil-isik",
    "title": "Kar Tepesi'ndeki Yeşil Işık",
@@ -2314,6 +2706,144 @@
      {
       "asset": "original-kar-tepesindeki-yesil-isik-page-09",
       "altText": "Yıldız Treni dönemeçten geçerken Kar Tepesi’ndeki eski fenerin yuvarlak yeşil camı parlıyor."
+     }
+    ]
+   },
+   "classic": null,
+   "seriesID": null,
+   "episode": null
+  },
+  {
+   "id": "3715C9D5-7F26-534B-868F-BE5A61CCA58D",
+   "slug": "kayip-esya-dolabi",
+   "title": "Kayıp Eşya Dolabı",
+   "origin": "orijinal",
+   "byline": "Original",
+   "ageMin": 5,
+   "ageMax": 6,
+   "minutes": 4,
+   "summary": "Tozkar kayıp eşya dolabında uzun parmaklı, turuncu bir eldiven bulur. Eldiven kimin eline uyacak?",
+   "shelves": [],
+   "cover": "original-kayip-esya-dolabi",
+   "coverFocus": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "coverCredit": "Kapak: MagicPaper.",
+   "attribution": "MagicPaper Original.",
+   "soft": {
+    "pages": [
+     "Tozkar kayıp eşya dolabını topladı. İçinden bir şemsiye, bir kaşık ve turuncu bir eldiven çıktı.\n\nEldivenin teki yoktu.",
+     "\"Birinin eli üşüyor,\" dedi Tozkar.\n\nEldivenin sahibini aramaya başladı.",
+     "Ayşe Teyze denedi. Eldivenin parmakları çok uzundu.\n\nUçları iki yana sallandı.",
+     "Profesör Ayı denedi.\n\nEldiven yalnız başparmağına oldu.",
+     "Minik ile Mısra içine girdi. \"Bu bir çadır,\" dedi Minik.\n\nOnları çıkarmak uzun sürdü.",
+     "Akşam tren geldi. Tozkar yolcuların ellerine tek tek baktı.\n\nHerkesin iki eldiveni vardı.",
+     "En son bir maymun indi. İki elinde iki turuncu eldiven!\n\n\"Onunki de tamam,\" dedi Tozkar ve arkasını döndü.",
+     "Arkasından bir ses geldi. Hop, hop, hop.\n\nMaymun tek ayağının üstünde zıplıyordu. O ayağında da turuncu bir eldiven vardı.",
+     "Öbür ayağını karnına bastırmıştı. \"Ben ayaklarımla da tutarım,\" dedi. \"Dört eldiven takarım. Biri kayboldu.\"\n\nTozkar dördüncüyü giydirdi.",
+     "Maymun dört eliyle birden el salladı ve karın içine oturdu."
+    ],
+    "illustrations": [
+     {
+      "asset": "original-kayip-esya-dolabi-page-01",
+      "altText": "Tozkar açık dolabın önünde oturuyor. Yerde bir şemsiye, bir tahta kaşık ve uzun parmaklı turuncu bir eldiven var.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.47,
+       "focusX": 0.5
+      }
+     },
+     {
+      "asset": "original-kayip-esya-dolabi-page-02",
+      "altText": "Tozkar karda yürüyor. Turuncu eldiveni bir sopanın ucunda bayrak gibi taşıyor.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.46,
+       "focusX": 0.5
+      }
+     },
+     {
+      "asset": "original-kayip-esya-dolabi-page-03",
+      "altText": "Ayşe Teyze'nin elindeki turuncu eldivenin upuzun parmakları sallanıyor. Tozkar ona bakıyor.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.41,
+       "focusX": 0.4
+      }
+     },
+     {
+      "asset": "original-kayip-esya-dolabi-page-04",
+      "altText": "Profesör Ayı başparmağını kaldırmış, turuncu eldiven yalnız başparmağının üstünde duruyor.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.45,
+       "focusX": 0.7
+      }
+     },
+     {
+      "asset": "original-kayip-esya-dolabi-page-05",
+      "altText": "Minik ile Mısra çadır gibi duran eldivenin içinden bakıyor. Tozkar karda yatmış onları bekliyor.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.4,
+       "focusX": 0.5
+      }
+     },
+     {
+      "asset": "original-kayip-esya-dolabi-page-06",
+      "altText": "Porsuk, kirpi ve tavşan eldivenli ellerini gösteriyor. Tozkar turuncu eldiveni kolunun altına almış, bakıyor.",
+      "picture": {
+       "ink": "light",
+       "text": "top",
+       "textEdge": 0.41,
+       "focusX": 0.4
+      }
+     },
+     {
+      "asset": "original-kayip-esya-dolabi-page-07",
+      "altText": "Trenden iki elinde turuncu eldiven olan bir maymun iniyor. Tozkar başını eğmiş, uzaklaşıyor.",
+      "picture": {
+       "ink": "light",
+       "text": "top",
+       "textEdge": 0.4,
+       "focusX": 0.3
+      }
+     },
+     {
+      "asset": "original-kayip-esya-dolabi-page-08",
+      "altText": "Maymun tek ayağının üstünde zıplıyor, o ayağında da turuncu eldiven var. Tozkar dönüp bakıyor.",
+      "picture": {
+       "ink": "light",
+       "text": "top",
+       "textEdge": 0.43,
+       "focusX": 0.35
+      }
+     },
+     {
+      "asset": "original-kayip-esya-dolabi-page-09",
+      "altText": "Maymun bavulun üstünde oturuyor. Tozkar kayıp eldiveni onun ayağına giydiriyor.",
+      "picture": {
+       "ink": "light",
+       "text": "top",
+       "textEdge": 0.44,
+       "focusX": 0.5
+      }
+     },
+     {
+      "asset": "original-kayip-esya-dolabi-page-10",
+      "altText": "Maymun karın içine oturmuş, dört turuncu eldiveniyle birden el sallıyor. Tozkar gülüyor.",
+      "picture": {
+       "ink": "light",
+       "text": "top",
+       "textEdge": 0.42,
+       "focusX": 0.65
+      }
      }
     ]
    },
@@ -2604,6 +3134,304 @@
      {
       "asset": "original-saatin-icindeki-ninni-page-07",
       "altText": "Mısra ve Minik saatin içinde birlikte uyuyor; dışarıda kar yağarken rasathanenin kubbesi kapanmış."
+     }
+    ]
+   },
+   "classic": null,
+   "seriesID": null,
+   "episode": null
+  },
+  {
+   "id": "D5D04D3E-F279-5524-BE82-94E3FBF9A8EA",
+   "slug": "simitci-ile-marti",
+   "title": "Simitçi ile Martı",
+   "origin": "orijinal",
+   "byline": "Original",
+   "ageMin": 5,
+   "ageMax": 6,
+   "minutes": 4,
+   "summary": "Simitçi Salih'in ceketinde hiç düğme yoktur. Bir sabah bir martı simit alır, yerine mavi bir düğme bırakır.",
+   "shelves": [],
+   "cover": "original-simitci-ile-marti",
+   "coverFocus": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "coverCredit": "Kapak: MagicPaper.",
+   "attribution": "MagicPaper Original.",
+   "soft": {
+    "pages": [
+     "Simitçi Salih'in ceketinde hiç düğme yoktu.\n\nRüzgâr esince bir eliyle ceketini tutar, öbür eliyle simit satardı.",
+     "Bir sabah tezgâha bir martı kondu. Bir simit kaptı ve uçtu.\n\nYerinde mavi bir düğme kaldı.",
+     "Ertesi sabah yine geldi. Simidi aldı, kırmızı bir düğme bıraktı.\n\nSalih düğmeyi cebine attı.",
+     "Üçüncü sabah bir gazoz kapağı bıraktı. Salih kapağı geri itti.\n\nMartı onu aldı, beyaz bir düğmeyle döndü.",
+     "O akşam Salih düğmeleri ceketine dikti. Mavi, kırmızı, beyaz.\n\nEn alttaki ilik boş kaldı.",
+     "Dördüncü sabah lodos çıktı. Vapurlar durdu.\n\nMartı gelmedi.",
+     "Tezgâhta tek simit kalmıştı. Bir amca onu istedi.\n\n\"O satıldı,\" dedi Salih.",
+     "Öğleden sonra martı geldi. Tüyleri ıslaktı, gagası boştu.\n\nSimide baktı ama almadı.",
+     "Salih simidi önüne itti. \"Bugünkü benden.\"\n\nMartı simidi bitirdi, tezgâhtaki susamları da tek tek topladı.",
+     "Sabah tezgâhta kocaman sarı bir düğme vardı. Salih ceketini ilikledi, iki eliyle simit sattı.\n\nKarşıdaki vapurun kaptanı ise yağmurluğunun düğmesini arıyordu."
+    ],
+    "illustrations": [
+     {
+      "asset": "original-simitci-ile-marti-page-01",
+      "altText": "Simitçi Salih rüzgârda bir eliyle ceketini kapalı tutuyor, öbür eliyle simit uzatıyor.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.4,
+       "focusX": 0.5
+      }
+     },
+     {
+      "asset": "original-simitci-ile-marti-page-02",
+      "altText": "Martı ağzında simitle uçuyor. Tezgâhta mavi bir düğme var, Salih başını kaşıyıp ona bakıyor.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.4,
+       "focusX": 0.4
+      }
+     },
+     {
+      "asset": "original-simitci-ile-marti-page-03",
+      "altText": "Salih kırmızı düğmeyi parmaklarının arasında tutuyor. Martının boynunda bir simit var.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.41,
+       "focusX": 0.4
+      }
+     },
+     {
+      "asset": "original-simitci-ile-marti-page-04",
+      "altText": "Salih tezgâhtaki gazoz kapağını parmağıyla martıya geri itiyor. Martı kapağa bakıyor.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.41,
+       "focusX": 0.4
+      }
+     },
+     {
+      "asset": "original-simitci-ile-marti-page-05",
+      "altText": "Salih lambanın yanında ceketine düğme dikiyor. Mavi, kırmızı ve beyaz düğme var, en alttaki ilik boş.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.41,
+       "focusX": 0.4
+      }
+     },
+     {
+      "asset": "original-simitci-ile-marti-page-06",
+      "altText": "Fırtınalı denizde vapurlar iskeleye bağlı. Salih kasketini tutmuş, boş gökyüzüne bakıyor.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.41,
+       "focusX": 0.5
+      }
+     },
+     {
+      "asset": "original-simitci-ile-marti-page-07",
+      "altText": "Tezgâhta tek bir simit var. Bir amca onu istiyor, Salih elini simidin üstüne koymuş.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.41,
+       "focusX": 0.5
+      }
+     },
+     {
+      "asset": "original-simitci-ile-marti-page-08",
+      "altText": "Islak martı tezgâhta duruyor, tek kalan simide uzaktan bakıyor. Salih ona bakıyor.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.41,
+       "focusX": 0.5
+      }
+     },
+     {
+      "asset": "original-simitci-ile-marti-page-09",
+      "altText": "Martı boş tezgâhtaki susamları gagalıyor. Salih çenesini eline dayamış, onu izliyor.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.42,
+       "focusX": 0.5
+      }
+     },
+     {
+      "asset": "original-simitci-ile-marti-page-10",
+      "altText": "Salih'in ceketi dört düğmeyle ilikli, en alttaki kocaman ve sarı. İki elinde birer simit var. Arkadaki vapurda kaptan yağmurluğuna bakıyor.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.42,
+       "focusX": 0.5
+      }
+     }
+    ]
+   },
+   "classic": null,
+   "seriesID": null,
+   "episode": null
+  },
+  {
+   "id": "5BDDD914-4F5B-538A-8E82-C796FAA219E2",
+   "slug": "ust-kattaki-gurultu",
+   "title": "Üst Kattaki Gürültü",
+   "origin": "orijinal",
+   "byline": "Original",
+   "ageMin": 7,
+   "ageMax": 8,
+   "minutes": 6,
+   "summary": "Her akşam saat sekizde tavandan \"güm\" diye bir ses gelir. Defne sesleri sayar, Can yukarıda bir dev olduğunu düşünür.",
+   "shelves": [],
+   "cover": "original-ust-kattaki-gurultu",
+   "coverFocus": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "coverCredit": "Kapak: MagicPaper.",
+   "attribution": "MagicPaper Original.",
+   "soft": {
+    "pages": [
+     "Her akşam saat sekizde tavandan bir ses gelirdi. Güm. Güm. Güm güm güm.\n\nMasanın üstündeki lamba sallanırdı.",
+     "\"Yukarıda bir dev yaşıyor,\" dedi Can.\n\nAblası Defne bir defter açtı. O akşamdan sonra bütün gümleri saydı.",
+     "Pazartesi on iki güm. Salı on iki güm. Çarşamba on üç güm.\n\n\"Birini şaşırmış,\" dedi Defne.",
+     "Perşembe akşamı merdiveni çıktılar. Can fenerini almıştı, Defne defterini.\n\nCan her basamakta \"önce sen\" dedi.",
+     "Kapının önünde bir çift ayakkabı duruyordu. Topuklarında demir vardı ve çok küçüktüler.\n\n\"Ayağı küçük bir dev,\" diye fısıldadı Can.",
+     "Kapı aralıktı. İçeride yaşlı bir kadın halıyı kenara yuvarlamış, dans ediyordu.\n\nGüm. Güm. Güm güm güm.",
+     "Kadın onları gördü, durdu. \"Eyvah, çok mu ses yaptım?\"\n\nDefne defteri uzattı. \"Çarşamba günü birini fazla vurmuşsunuz.\"",
+     "Kadın deftere baktı. \"Doğru,\" dedi. \"On ikide duracağıma bir daha vuruyorum. Yirmi yaşımdan beri!\"\n\nAdı Melahat Hanım'dı.",
+     "Cumartesi mahalle şenliğinde dans edecekti.\n\n\"Ben sayarım,\" dedi Defne.\n\n\"Ben de on ikide dur derim,\" dedi Can.",
+     "Cuma akşamı üçü birlikte çalıştı. Güm. Güm. Güm güm güm.\n\nBu kez aşağıdan ses geldi. Babaları süpürgeyle tavana vuruyordu.",
+     "Şenlikte Melahat Hanım tam on ikide durdu. Meydan sessizdi. Can heyecandan ayağını yere vurdu. Güm! On üç.\n\nMelahat Hanım ona döndü ve bir daha vurdu. Güm! On dört.",
+     "Pazar akşamı saat sekizde tavandan ses gelmedi. Kapı çaldı.\n\nMelahat Hanım iki çift küçük ayakkabı getirmişti. Topuklarında demir vardı."
+    ],
+    "illustrations": [
+     {
+      "asset": "original-ust-kattaki-gurultu-page-01",
+      "altText": "Defne ile Can masada oturmuş tavana bakıyor. Masanın üstündeki lamba sallanıyor.",
+      "picture": {
+       "ink": "light",
+       "text": "top",
+       "textEdge": 0.39,
+       "focusX": 0.5
+      }
+     },
+     {
+      "asset": "original-ust-kattaki-gurultu-page-02",
+      "altText": "Can kollarını kaldırmış dev taklidi yapıyor, gölgesi duvara düşüyor. Defne yerde defteriyle oturuyor.",
+      "picture": {
+       "ink": "light",
+       "text": "top",
+       "textEdge": 0.42,
+       "focusX": 0.4
+      }
+     },
+     {
+      "asset": "original-ust-kattaki-gurultu-page-03",
+      "altText": "Defne ile Can halıda yüzüstü yatmış, deftere çizilmiş çizgileri sayıyor.",
+      "picture": {
+       "ink": "light",
+       "text": "top",
+       "textEdge": 0.47,
+       "focusX": 0.5
+      }
+     },
+     {
+      "asset": "original-ust-kattaki-gurultu-page-04",
+      "altText": "Defne karanlık merdiveni önden çıkıyor. Can arkasında, bir eliyle hırkasını tutuyor, öbürüyle fener.",
+      "picture": {
+       "ink": "light",
+       "text": "top",
+       "textEdge": 0.4,
+       "focusX": 0.4
+      }
+     },
+     {
+      "asset": "original-ust-kattaki-gurultu-page-05",
+      "altText": "Aralık bir kapının önünde küçücük siyah ayakkabılar duruyor. Defne ile Can eğilmiş onlara bakıyor.",
+      "picture": {
+       "ink": "light",
+       "text": "top",
+       "textEdge": 0.46,
+       "focusX": 0.5
+      }
+     },
+     {
+      "asset": "original-ust-kattaki-gurultu-page-06",
+      "altText": "Gümüş saçlı, bordo elbiseli yaşlı bir kadın dans ediyor. Defne ile Can kapıdan bakıyor.",
+      "picture": {
+       "ink": "light",
+       "text": "top",
+       "textEdge": 0.41,
+       "focusX": 0.4
+      }
+     },
+     {
+      "asset": "original-ust-kattaki-gurultu-page-07",
+      "altText": "Kadın elini ağzına götürmüş. Defne ona defterini uzatıyor, Can ablasının arkasına saklanmış.",
+      "picture": {
+       "ink": "light",
+       "text": "top",
+       "textEdge": 0.41,
+       "focusX": 0.5
+      }
+     },
+     {
+      "asset": "original-ust-kattaki-gurultu-page-08",
+      "altText": "Melahat Hanım iki çocuğun arasında oturmuş, defterdeki çizgileri sayıp gülüyor.",
+      "picture": {
+       "ink": "light",
+       "text": "top",
+       "textEdge": 0.46,
+       "focusX": 0.5
+      }
+     },
+     {
+      "asset": "original-ust-kattaki-gurultu-page-09",
+      "altText": "Defne kalemini kaldırmış, Can eliyle dur işareti yapıyor. Melahat Hanım aralarında sevinçle duruyor.",
+      "picture": {
+       "ink": "light",
+       "text": "top",
+       "textEdge": 0.41,
+       "focusX": 0.5
+      }
+     },
+     {
+      "asset": "original-ust-kattaki-gurultu-page-10",
+      "altText": "Üst katta Melahat Hanım, Defne ve Can ayaklarını yere vuruyor. Alt katta babaları süpürgenin sapıyla tavana vuruyor.",
+      "picture": {
+       "ink": "light",
+       "text": "top",
+       "textEdge": 0.41,
+       "focusX": 0.5
+      }
+     },
+     {
+      "asset": "original-ust-kattaki-gurultu-page-11",
+      "altText": "Fenerlerin altındaki sahnede Melahat Hanım ile Can karşılıklı ayaklarını yere vuruyor. Defne defteriyle onları izliyor.",
+      "picture": {
+       "ink": "light",
+       "text": "top",
+       "textEdge": 0.42,
+       "focusX": 0.5
+      }
+     },
+     {
+      "asset": "original-ust-kattaki-gurultu-page-12",
+      "altText": "Melahat Hanım kapıda iki çift küçük ayakkabı tutuyor. Can ile Defne sevinçle ona uzanıyor.",
+      "picture": {
+       "ink": "light",
+       "text": "top",
+       "textEdge": 0.41,
+       "focusX": 0.4
+      }
      }
     ]
    },

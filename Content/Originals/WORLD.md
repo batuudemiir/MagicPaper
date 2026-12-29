@@ -84,6 +84,40 @@ Giriş katı: krem duvar, kiremit ve krem karo zemin, açık yeşil asansör kap
 ### Muzaffer Bey
 - Dördüncü katta oturur; uzun boylu, ince siyah bıyık, gri takım elbise, bordo kravat.
 
+### Defne
+- Can'ın ablası, dokuz yaşında; uzun koyu renk atkuyruğu, yuvarlak gözlük, yeşil hırka, gri etek. Defteriyle dolaşır, her şeyi sayar.
+
+### Can
+- Defne'nin kardeşi, altı yaşında; dağınık açık kahve saç, beyaz yakalı kırmızı pijama, elinde el feneri.
+
+### Melahat Hanım
+- Üst katta oturan eski bir dansçı; kısa boylu, kısa gümüş saç, büyük altın küpeler, bordo uzun elbise, demir topuklu küçük ayakkabılar.
+
+## Karakterler: Mahalle
+
+Tek masallık kişiler (29 Aralık 2026). Yalnız tam sayfa resimli masallarda, kendi masallarında görünürler.
+
+### Ada
+- Çorabın Teki. Küt, kâküllü kahverengi saç, kırmızı askılı elbise, krem kazak, bir kırmızı bir çizgili çorap.
+
+### Ada'nın babası
+- Çorabın Teki. Kısa kahverengi sakal, mavi kareli gömlek, bej pantolon.
+
+### Zeytin
+- Çorabın Teki. Tombul siyah kedi, yeşil gözlü, göğsünde beyaz leke.
+
+### Torun
+- Dedemin Kulağı'nı anlatan çocuk. Kısa düz siyah saç, büyük kulaklar, beyaz çizgili turkuaz kazak; bir ön dişi eksik.
+
+### Dede
+- Dedemin Kulağı. Yuvarlak siyah gözlük, gür beyaz bıyık, büyük kulaklar, zeytin yeşili hırka.
+
+### Simitçi Salih
+- Simitçi ile Martı. Kahverengi kasket, kısa koyu sakal, hardal kahvesi yün ceket, kırmızı simit tezgâhı.
+
+### Martı
+- Simitçi ile Martı. Gri kanatlı beyaz martı; konuşmaz.
+
 ## Ton
 
 - Uyku (`bedtime`): Her uyku masalı Yıldız Treni'nin akşam gelişiyle ya da gidişiyle biter. Ayşe

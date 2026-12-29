@@ -1,0 +1,138 @@
+{
+  "styleReference": "published/dudugunu-unutan-tren, dik 2:3 sayfa",
+  "generator": "Muse Image 2 (ElevenLabs), 29 Aralık 2026",
+  "pages": [
+    {
+      "page": 1,
+      "file": "page-01.jpg",
+      "altText": "Defne ile Can masada oturmuş tavana bakıyor. Masanın üstündeki lamba sallanıyor.",
+      "picture": {
+        "ink": "light",
+        "text": "top",
+        "textEdge": 0.39,
+        "focusX": 0.5
+      }
+    },
+    {
+      "page": 2,
+      "file": "page-02.jpg",
+      "altText": "Can kollarını kaldırmış dev taklidi yapıyor, gölgesi duvara düşüyor. Defne yerde defteriyle oturuyor.",
+      "picture": {
+        "ink": "light",
+        "text": "top",
+        "textEdge": 0.42,
+        "focusX": 0.4
+      }
+    },
+    {
+      "page": 3,
+      "file": "page-03.jpg",
+      "altText": "Defne ile Can halıda yüzüstü yatmış, deftere çizilmiş çizgileri sayıyor.",
+      "picture": {
+        "ink": "light",
+        "text": "top",
+        "textEdge": 0.47,
+        "focusX": 0.5
+      }
+    },
+    {
+      "page": 4,
+      "file": "page-04.jpg",
+      "altText": "Defne karanlık merdiveni önden çıkıyor. Can arkasında, bir eliyle hırkasını tutuyor, öbürüyle fener.",
+      "picture": {
+        "ink": "light",
+        "text": "top",
+        "textEdge": 0.4,
+        "focusX": 0.4
+      }
+    },
+    {
+      "page": 5,
+      "file": "page-05.jpg",
+      "altText": "Aralık bir kapının önünde küçücük siyah ayakkabılar duruyor. Defne ile Can eğilmiş onlara bakıyor.",
+      "picture": {
+        "ink": "light",
+        "text": "top",
+        "textEdge": 0.46,
+        "focusX": 0.5
+      }
+    },
+    {
+      "page": 6,
+      "file": "page-06.jpg",
+      "altText": "Gümüş saçlı, bordo elbiseli yaşlı bir kadın dans ediyor. Defne ile Can kapıdan bakıyor.",
+      "picture": {
+        "ink": "light",
+        "text": "top",
+        "textEdge": 0.41,
+        "focusX": 0.4
+      }
+    },
+    {
+      "page": 7,
+      "file": "page-07.jpg",
+      "altText": "Kadın elini ağzına götürmüş. Defne ona defterini uzatıyor, Can ablasının arkasına saklanmış.",
+      "picture": {
+        "ink": "light",
+        "text": "top",
+        "textEdge": 0.41,
+        "focusX": 0.5
+      }
+    },
+    {
+      "page": 8,
+      "file": "page-08.jpg",
+      "altText": "Melahat Hanım iki çocuğun arasında oturmuş, defterdeki çizgileri sayıp gülüyor.",
+      "picture": {
+        "ink": "light",
+        "text": "top",
+        "textEdge": 0.46,
+        "focusX": 0.5
+      }
+    },
+    {
+      "page": 9,
+      "file": "page-09.jpg",
+      "altText": "Defne kalemini kaldırmış, Can eliyle dur işareti yapıyor. Melahat Hanım aralarında sevinçle duruyor.",
+      "picture": {
+        "ink": "light",
+        "text": "top",
+        "textEdge": 0.41,
+        "focusX": 0.5
+      }
+    },
+    {
+      "page": 10,
+      "file": "page-10.jpg",
+      "altText": "Üst katta Melahat Hanım, Defne ve Can ayaklarını yere vuruyor. Alt katta babaları süpürgenin sapıyla tavana vuruyor.",
+      "picture": {
+        "ink": "light",
+        "text": "top",
+        "textEdge": 0.41,
+        "focusX": 0.5
+      }
+    },
+    {
+      "page": 11,
+      "file": "page-11.jpg",
+      "altText": "Fenerlerin altındaki sahnede Melahat Hanım ile Can karşılıklı ayaklarını yere vuruyor. Defne defteriyle onları izliyor.",
+      "picture": {
+        "ink": "light",
+        "text": "top",
+        "textEdge": 0.42,
+        "focusX": 0.5
+      }
+    },
+    {
+      "page": 12,
+      "file": "page-12.jpg",
+      "altText": "Melahat Hanım kapıda iki çift küçük ayakkabı tutuyor. Can ile Defne sevinçle ona uzanıyor.",
+      "picture": {
+        "ink": "light",
+        "text": "top",
+        "textEdge": 0.41,
+        "focusX": 0.4
+      }
+    }
+  ]
+}

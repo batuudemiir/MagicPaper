@@ -1,3 +1,12 @@
+### 2026-12-29 · claude/project-thread-5nxail · Altı resimli masal daha
+
+- Yeni Original'ler, tam sayfa resimli: Çorabın Teki (8 sayfa), Kafiye Bulunamadı, Kayıp Eşya Dolabı, Dedemin Kulağı, Simitçi ile Martı (10'ar sayfa), Üst Kattaki Gürültü (12 sayfa). Uygulamada on iki resimli masal oldu.
+- `WORLD.md`: Apartman kadrosuna Defne, Can ve Melahat Hanım eklendi. Tek masallık kişiler "Karakterler: Mahalle" altında.
+- Beş arkadaş bu masallarda yok; kendi dizilerini alacaklar (Batuhan, 29 Aralık).
+- Uygulamanın boyu yaklaşık 27 MB daha arttı. Bundan sonraki masallar indirilerek gelmeli.
+- Yayından önce: ElevenLabs'in çocuk uygulaması onayı hâlâ bekleniyor.
+- Bakmak için (DEBUG): `-mpDemo YES -mpReaderPreview picture -mpReaderTale simitci-ile-marti -mpReaderPage 0`.
+
 ### 2026-12-29 · claude/project-thread-5nxail · Üç yeni resimli masal
 
 - Yeni Original'ler, tam sayfa resimli: Ayşe Teyze'nin Şapkası (8 sayfa), Profesör Ayı Uyuyamıyor (8 sayfa, uyku), Asansördeki Balkabağı (10 sayfa). Uygulamada altı resimli masal oldu.
