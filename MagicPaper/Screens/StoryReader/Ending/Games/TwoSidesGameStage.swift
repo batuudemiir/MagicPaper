@@ -90,7 +90,7 @@ struct TwoSidesGameStage: View {
                 // Dalın altında kalan kısmı görünmez.
                 .mask(alignment: .top) { Rectangle().frame(height: space.point(0, Self.ground + 4).y) }
             StoryGameHero(scene: scene, x: log.x - 18 - turn * 4, hill: Self.hill, height: 90, line: host.line, hop: hop,
-                          y: Self.ground - 42)
+                          y: Self.ground - 24)
             GamePicture(image: art[Self.log], width: 196, space: space)
                 .standing(at: space.point(log.x, log.y + 8))
                 .allowsHitTesting(false)

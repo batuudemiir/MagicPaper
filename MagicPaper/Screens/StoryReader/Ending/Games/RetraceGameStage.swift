@@ -134,7 +134,7 @@ struct RetraceGameStage: View {
                           bubbleBottom: isBack ? 292 : nil, y: y)
             GamePicture(image: art[Self.scarf], width: found ? 44 : 26, space: space)
                 .opacity(hasScarf ? 1 : 0)
-                .position(x: foot.x + space.length(found ? 40 : 34), y: foot.y - space.length(found ? 60 : 46))
+                .position(x: foot.x + space.length(found ? 50 : 34), y: foot.y - space.length(found ? 60 : 46))
                 .allowsHitTesting(false).accessibilityHidden(true)
         }
     }

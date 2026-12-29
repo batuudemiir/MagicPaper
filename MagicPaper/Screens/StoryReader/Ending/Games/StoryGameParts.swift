@@ -47,12 +47,13 @@ extension View {
         }
     }
 
-    /// Oyunun tek parçası, ekran okuyucuda düğme.
+    /// Oyunun tek parçası, ekran okuyucuda düğme. Sırası gelmeyen ya da işi biten parça gizli
+    /// kalmakla yetinmez, adını ve düğmeliğini de bırakır: aynı adla iki düğme durmaz.
     func gameButton(_ label: String, hidden: Bool = false, action: @escaping () -> Void) -> some View {
         accessibilityElement(children: .ignore)
-            .accessibilityLabel(LocalizedStringKey(label))
-            .accessibilityAddTraits(.isButton)
-            .accessibilityAction { action() }
+            .accessibilityLabel(hidden ? Text(verbatim: "") : Text(LocalizedStringKey(label)))
+            .accessibilityAddTraits(hidden ? [] : .isButton)
+            .accessibilityAction { if !hidden { action() } }
             .accessibilityHidden(hidden)
     }
 }

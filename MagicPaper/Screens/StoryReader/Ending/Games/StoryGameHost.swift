@@ -164,6 +164,16 @@ enum StoryGameArt {
         }
     }
 
+    /// Çizimin tek renk gölgesi. Boyanarak çizilir: SwiftUI `withTintColor`ın rengini kendisi göstermez.
+    static func silhouette(_ image: UIImage, color: UIColor) -> UIImage {
+        let format = UIGraphicsImageRendererFormat()
+        format.scale = image.scale
+        format.opaque = false
+        return UIGraphicsImageRenderer(size: image.size, format: format).image { _ in
+            image.withTintColor(color, renderingMode: .alwaysOriginal).draw(at: .zero)
+        }
+    }
+
     /// Çizimin yalnız dış çizgisi: içi boş, `edge` kalınlığında.
     static func outline(_ image: UIImage, edge: CGFloat, color: UIColor) -> UIImage {
         let size = CGSize(width: image.size.width + edge * 2, height: image.size.height + edge * 2)
