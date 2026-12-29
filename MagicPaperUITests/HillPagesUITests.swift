@@ -117,15 +117,13 @@ final class HillPagesUITests: XCTestCase {
         sleep(4)
         snap("album-acik")
         let back = app.buttons["Önceki sayfa"]
-        XCTAssertTrue(back.exists)
-        if back.isEnabled {
-            back.tap()
-            snap("album-donuyor")
-            sleep(2)
-            snap("album-onceki")
-            app.buttons["Sonraki sayfa"].tap()
-            sleep(2)
-        }
+        XCTAssertTrue(back.isEnabled)
+        back.tap()
+        sleep(2)
+        snap("album-onceki")
+        XCTAssertFalse(back.isEnabled)
+        app.buttons["Sonraki sayfa"].tap()
+        sleep(2)
         let sticker = app.buttons.matching(NSPredicate(format: "label ENDSWITH %@", "çıkartması")).firstMatch
         XCTAssertTrue(sticker.waitForExistence(timeout: 5))
         sticker.tap()
@@ -197,7 +195,14 @@ final class HillPagesUITests: XCTestCase {
 
     func testKTheSeriesListsItsEpisodes() {
         let app = openMasallar()
-        scrollAndTap(app, "Seriler rafı")
+        // Raf işaretleri yana kayar; son raf ekranın dışındadır.
+        let first = button(app, startsWith: "Klasikler rafı")
+        XCTAssertTrue(first.waitForExistence(timeout: 5))
+        app.swipeUp(velocity: .slow)
+        for _ in 0..<4 where !button(app, startsWith: "Seriler rafı").isHittable {
+            button(app, startsWith: "Hayvanlar rafı").swipeLeft()
+        }
+        button(app, startsWith: "Seriler rafı").tap()
         XCTAssertTrue(button(app, startsWith: "Nasreddin Hoca").waitForExistence(timeout: 10))
         scrollAndTap(app, "Nasreddin Hoca")
         XCTAssertTrue(button(app, startsWith: "1. fıkra").waitForExistence(timeout: 10))

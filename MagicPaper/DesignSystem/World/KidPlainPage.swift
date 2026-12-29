@@ -17,7 +17,7 @@ struct KidPlainPage<Content: View>: View {
                 HillPageHeader(title: title, onBack: onBack)
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .padding(.top, MPSpacing.lg)
-                    .mpTracksScene($pastHeader)
+                    .mpTracksScroll($pastHeader)
                 content
             }
             .padding(.horizontal, MPSpacing.screenH)

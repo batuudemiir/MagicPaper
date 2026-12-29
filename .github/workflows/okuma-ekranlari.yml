@@ -78,14 +78,24 @@ jobs:
           if [ "$GAMES" = true ]; then
             UI=MagicPaperUITests/StoryGamesUITests
           fi
-          # [masallar]: kısa tur. Telefonda dolu sayfalar ve dokunuşlar, küçük telefonda dolu sayfalar.
+          # [masallar]: kısa tur. Boş ve büyük yazılı sayfalar, seri ve albüm (filmiyle).
           PHONE=(-only-testing:$UI)
           SE=(-only-testing:$UI/testBFullPagesAndTheirLists -only-testing:$UI/testDLargestTextPages)
           if [ "$TALES" = true ]; then
-            PHONE=(-only-testing:$UI -skip-testing:$UI/testAFirstDayPages -skip-testing:$UI/testDLargestTextPages -skip-testing:$UI/testNTalesAtLargestText)
-            SE=(-only-testing:$UI/testBFullPagesAndTheirLists)
+            PHONE=()
+            for t in testAFirstDayPages testDLargestTextPages testGTheAlbumTurnsAndLiftsASticker testKTheSeriesListsItsEpisodes testNTalesAtLargestText; do PHONE+=(-only-testing:$UI/$t); done
+            SE=(-only-testing:$UI/testDLargestTextPages)
           fi
           run telefon "$DEVICE" "${PHONE[@]}"
+          # Hareket fotoğrafta görünmez: albümün açılışı ve çevrilişi filme alınır.
+          if [ "$TALES" = true ]; then
+            xcrun simctl boot "$DEVICE" 2>/dev/null || true
+            xcrun simctl bootstatus "$DEVICE" >/dev/null || true
+            xcrun simctl io "$DEVICE" recordVideo --codec h264 --force "$RUNNER_TEMP/album.mov" & FILM=$!
+            run film "$DEVICE" -only-testing:$UI/testGTheAlbumTurnsAndLiftsASticker -parallel-testing-enabled NO
+            kill -INT $FILM; wait $FILM || true
+            avconvert -p Preset640x480 -s "$RUNNER_TEMP/album.mov" -o "$RUNNER_TEMP/album-k.mov" --replace || true
+          fi
           SMALL=$(xcrun simctl list devices available | grep "iPhone SE" | grep -oE "[0-9A-F-]{36}" | head -1)
           if [ -z "$SMALL" ]; then
             RUNTIME=$(xcrun simctl list runtimes available | grep iOS | tail -1 | grep -oE "com\.apple\.CoreSimulator\.SimRuntime\.[^ ]+")
@@ -146,4 +156,11 @@ jobs:
                       for i in range(0, len(data), 4000):
                           print("@@" + data[i:i + 4000])
                       print("@@SON", flush=True)
+          film = root / "album-k.mov"
+          if film.exists():
+              data = base64.b64encode(film.read_bytes()).decode()
+              print("@@EKRAN film/album")
+              for i in range(0, len(data), 4000):
+                  print("@@" + data[i:i + 4000])
+              print("@@SON", flush=True)
           PY
