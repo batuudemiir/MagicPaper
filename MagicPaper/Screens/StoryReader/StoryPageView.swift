@@ -348,27 +348,28 @@ struct StoryPageView: View {
         }
     }
 
-    // MARK: - 27 · iPad yatay açık kitap
+    // MARK: - 27 · Açık kitap
 
-    /// iPad yatayda (geniş boyut sınıfı, yatay sayfa) sayfa açık kitap olur:
-    /// solda resim, sağda metin, ortada sırt gölgesi. En büyük yazı
-    /// boyutlarında metin tüm genişliği alır.
+    /// Geniş yatay ekranda sayfa açık kitap olur: solda resim, sağda metin,
+    /// ortada sırt gölgesi. Resimsiz sayfanın solunda masalın dünya işareti
+    /// durur; metin iPhone Duo'nun kat yerine binmez (30 Aralık 2026). En büyük
+    /// yazı boyutlarında metin tüm genişliği alır.
     private func isSpread(_ geo: GeometryProxy) -> Bool {
-        guard !typeSize.isAccessibilitySize else { return false }
-        // Dik resim yatay telefonda da yarım sayfaya sığar.
-        if composition == .picture { return geo.size.width > geo.size.height }
-        return composition == .scene && sizeClass == .regular && geo.size.width > geo.size.height * 1.15
+        ReaderPageLayout.opensAsBook(composition, width: geo.size.width, height: geo.size.height,
+                                     regular: sizeClass == .regular, accessibility: typeSize.isAccessibilitySize)
     }
 
     private func spread(in geo: GeometryProxy) -> some View {
         let half = geo.size.width / 2
         return HStack(spacing: 0) {
-            spreadArt
+            Group {
+                if hasScene { spreadArt } else { leftPage(in: geo, half: half) }
+            }
                 .frame(width: half, height: geo.size.height)
                 .clipped()
-                .accessibilityHidden(page.imageLabel == nil)
+                .accessibilityHidden(!hasScene || page.imageLabel == nil)
             GeometryReader { right in
-                textColumn(in: right)
+                textColumn(in: right, portrait: nil)
                     .padding(.leading, StoryPageView.gutter + MP.S.x4)
                     .padding(.trailing, max(StoryPageView.gutter + MP.S.x4, sides(geo).trailing))
                     .padding(.top, topInset(geo))
@@ -386,7 +387,28 @@ struct StoryPageView: View {
         }
     }
 
-    /// Açık kitabın sol sayfası yalnızca gerçek bir sahne taşır.
+    /// Sahnesiz sayfanın solu: küçük resim, açılışın portresi ya da dünya işareti.
+    private func leftPage(in geo: GeometryProxy, half: CGFloat) -> some View {
+        let top = topInset(geo), bottom = bottomClearance(geo)
+        let side = ReaderPageLayout.leftPageArtSide(half: half, room: geo.size.height - top - bottom)
+        return Group {
+            if composition == .spot {
+                reportsArt(raised(
+                    PageIllustration(fileName: page.imageRef ?? "", label: page.imageLabel, theme: theme,
+                                     art: page.art, bleeds: false, onUnavailable: artLost)
+                        .frame(width: side, height: side)))
+            } else if let openingPortrait {
+                Image(openingPortrait).resizable().scaledToFit().frame(height: side * 0.7)
+            } else {
+                MPIcon(symbol, size: side * 0.28, weight: .semibold).foregroundStyle(accent.opacity(0.35))
+            }
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .padding(.top, top)
+        .padding(.bottom, bottom)
+    }
+
+    /// Resimli açık kitabın sol sayfası kenardan kenara.
     @ViewBuilder
     private var spreadArt: some View {
         if let scene = page.scene {
@@ -421,23 +443,27 @@ struct StoryPageView: View {
     /// kadar kısaydı, bu yüzden kısa metin bile her zaman biraz taşıyor ve
     /// parmakla yukarı aşağı oynuyordu (21 Ekim 2026). Sığan metin artık
     /// kıpırdamaz; kaydırma yalnızca gerçekten sığmayan eski uzun sayfalarda.
-    private func textColumn(in geo: GeometryProxy) -> some View {
+    private func textColumn(in geo: GeometryProxy) -> some View { textColumn(in: geo, portrait: openingPortrait) }
+
+    /// `portrait`: metnin üstündeki açılış portresi; açık kitapta sol sayfadadır.
+    private func textColumn(in geo: GeometryProxy, portrait: String?) -> some View {
         GeometryReader { viewport in
-            textScroll(available: viewport.size)
+            textScroll(available: viewport.size, portrait: portrait)
         }
     }
 
-    private func textScroll(available: CGSize) -> some View {
+    private func textScroll(available: CGSize, portrait: String?) -> some View {
         ScrollView(.vertical) {
-            if let openingPortrait {
-                Image(openingPortrait).resizable().scaledToFit()
+            if let portrait {
+                Image(portrait).resizable().scaledToFit()
                     .frame(height: min(available.height * 0.25, 120))
                     .accessibilityHidden(true)
             }
-            ReaderLift(height: openingPortrait == nil ? max(available.height, 0) : 0,
+            ReaderLift(height: portrait == nil ? max(available.height, 0) : 0,
                        share: ReaderPageLayout.liftShare(composition: composition, layout: layout)) {
                 reportsText(narrative(available: available).frame(maxWidth: measure, alignment: .leading), column: available.height)
-                    .frame(maxWidth: .infinity, alignment: .leading)
+                    // Sütun ekrandan darsa (dik iPad) ortada durur.
+                    .frame(maxWidth: .infinity)
             }
         }
         .scrollBounceBehavior(.basedOnSize)

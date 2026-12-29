@@ -66,6 +66,49 @@ final class ReaderPageCompositionTests: XCTestCase {
         XCTAssertEqual(ReaderPageLayout.spotSize(width: 393, height: -1, accessibility: false), .zero)
     }
 
+    // MARK: Açık kitap (30 Aralık 2026)
+
+    private func opens(_ composition: ReaderPageComposition, _ width: CGFloat, _ height: CGFloat,
+                       regular: Bool = true, accessibility: Bool = false) -> Bool {
+        ReaderPageLayout.opensAsBook(composition, width: width, height: height, regular: regular, accessibility: accessibility)
+    }
+
+    func testEveryPageOpensAsABookOnAWideScreen() {
+        // Açık iPhone Duo yatay, iPad mini yatay, iPad Pro yatay.
+        for (width, height) in [(951, 669), (1133, 744), (1376, 1032)] as [(CGFloat, CGFloat)] {
+            for composition in [ReaderPageComposition.scene, .spot, .text, .picture] {
+                XCTAssertTrue(opens(composition, width, height), "\(composition) \(width)")
+                XCTAssertTrue(opens(composition, width, height, regular: false), "\(composition) \(width)")
+            }
+        }
+    }
+
+    func testUprightPagesAndLargestTextNeverOpenAsABook() {
+        for composition in [ReaderPageComposition.scene, .spot, .text, .picture] {
+            XCTAssertFalse(opens(composition, 669, 951))
+            XCTAssertFalse(opens(composition, 402, 874, regular: false))
+            XCTAssertFalse(opens(composition, 1376, 1032, accessibility: true))
+        }
+    }
+
+    func testAPhoneOnItsSideKeepsItsPages() {
+        XCTAssertTrue(opens(.picture, 874, 402, regular: false))
+        XCTAssertFalse(opens(.scene, 874, 402, regular: false))
+        XCTAssertTrue(opens(.scene, 956, 440))
+        XCTAssertFalse(opens(.spot, 956, 440))
+        XCTAssertFalse(opens(.text, 956, 440))
+    }
+
+    func testLeftPageArtStaysInsideItsPage() {
+        for (half, room) in [(475.5, 480), (688, 840), (300, 200)] as [(CGFloat, CGFloat)] {
+            let side = ReaderPageLayout.leftPageArtSide(half: half, room: room)
+            XCTAssertLessThanOrEqual(side, half - 2 * MP.S.x7)
+            XCTAssertLessThanOrEqual(side, room)
+            XCTAssertGreaterThanOrEqual(side, 200)
+        }
+        XCTAssertEqual(ReaderPageLayout.leftPageArtSide(half: 40, room: 300), 0)
+    }
+
     /// Tepenin payında yazı yok, bu yüzden en büyük yazıda da büyümez.
     func testHillLeavesRoomForTheFriendAndTheNextButton() {
         let normal = ReaderPageLayout.bottomChromeClearance()
