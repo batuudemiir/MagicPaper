@@ -42,9 +42,9 @@ final class ClassicsLibrary: ObservableObject {
         remoteOriginals: (() -> [FeedOriginal])? = nil,
         todaysOriginal: (() -> UUID?)? = nil,
         remoteWeeklyPicks: (() -> FeedWeeklyPicks?)? = nil,
-        opensEveryTale: Bool = ClassicsLibrary.opensEveryTaleInThisBuild
+        opensEveryTale: Bool? = nil
     ) {
-        self.opensEveryTale = opensEveryTale
+        self.opensEveryTale = opensEveryTale ?? Self.opensEveryTaleInThisBuild
         self.catalog = catalog
         self.progress = progress ?? .shared
         self.defaults = defaults
