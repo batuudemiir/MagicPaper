@@ -220,7 +220,8 @@ struct StoryPageView: View {
     /// doldurmaz; metne yer bırakır (docs/B2_SCENE_LIBRARY_PLAN.md §5.2).
     private func sceneHeight(in geo: GeometryProxy) -> CGFloat {
         ReaderPageLayout.sceneHeight(width: geo.size.width, height: geo.size.height,
-                                     readPoints: readSize.points, accessibility: typeSize.isAccessibilitySize)
+                                     readPoints: readSize.points, accessibility: typeSize.isAccessibilitySize,
+                                     upright: composition == .picture)
     }
 
 

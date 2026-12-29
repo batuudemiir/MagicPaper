@@ -159,9 +159,14 @@ final class ReaderPageCompositionTests: XCTestCase {
         XCTAssertEqual(ReaderPageLayout.pictureOffset(image: image, page: page, focusX: 1), -100, accuracy: 0.01)
     }
 
+    func testUprightPictureGetsATallerStripAtTheLargestText() {
+        XCTAssertEqual(ReaderPageLayout.sceneHeight(width: 400, height: 800, readPoints: 22, accessibility: true, upright: true), 256, accuracy: 0.01)
+        XCTAssertEqual(ReaderPageLayout.sceneHeight(width: 400, height: 800, readPoints: 22, accessibility: true), 160, accuracy: 0.01)
+    }
+
     func testStripOfAnUprightPictureShowsTheArtNotTheEmptySky() {
         let image = CGSize(width: 1000, height: 1500), strip = CGSize(width: 400, height: 300)
-        XCTAssertEqual(ReaderPageLayout.pictureLift(image: image, page: strip, picture: .init(ink: .light, text: .top, textEdge: 0.4)), -90, accuracy: 0.01)
+        XCTAssertEqual(ReaderPageLayout.pictureLift(image: image, page: strip, picture: .init(ink: .light, text: .top, textEdge: 0.4)), -120, accuracy: 0.01)
         XCTAssertEqual(ReaderPageLayout.pictureLift(image: image, page: strip, picture: .init(ink: .dark, text: .bottom, textEdge: 0.4)), 150, accuracy: 0.01)
         XCTAssertEqual(ReaderPageLayout.pictureLift(image: image, page: strip, picture: nil), 0)
     }

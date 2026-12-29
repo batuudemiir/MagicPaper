@@ -933,8 +933,8 @@
       "picture": {
        "ink": "dark",
        "text": "bottom",
-       "textEdge": 0.5,
-       "focusX": 0.55
+       "textEdge": 0.46,
+       "focusX": 0.52
       }
      },
      {

@@ -23,9 +23,10 @@ enum ReaderPageLayout {
         return Double(min(max(page, 0), count - 1)) / Double(count - 1)
     }
 
-    static func sceneHeight(width: CGFloat, height: CGFloat, readPoints: CGFloat, accessibility: Bool) -> CGFloat {
+    static func sceneHeight(width: CGFloat, height: CGFloat, readPoints: CGFloat, accessibility: Bool, upright: Bool = false) -> CGFloat {
         let fraction: CGFloat
-        if accessibility { fraction = 0.20 }
+        // Dik resmin yüzleri kısa şeritte kesilir; ona biraz daha yer.
+        if accessibility { fraction = upright ? 0.32 : 0.20 }
         else if width > height { fraction = 0.26 }
         else if readPoints >= 26 { fraction = 0.34 }
         else { fraction = 0.40 }
@@ -69,8 +70,10 @@ enum ReaderPageLayout {
         guard let picture, image.width > 0, image.height > 0 else { return 0 }
         let height = image.height * max(page.width / image.width, page.height / image.height)
         let cut = max(0, height - page.height)
-        let start = picture.text == .top ? min(cut, height * CGFloat(picture.textEdge ?? 0.5)) : 0
-        return cut / 2 - start
+        // Şeridin ortası, resmin dolu yarısının ortasına gelir.
+        let edge = CGFloat(picture.textEdge ?? 0.5)
+        let middle = height * (picture.text == .top ? (1 + edge) / 2 : edge / 2)
+        return cut / 2 - min(cut, max(0, middle - page.height / 2))
     }
 
     /// Üst kontrollerin (kapat, kalp, Aa) kapladığı yer ve altındaki nefes;
