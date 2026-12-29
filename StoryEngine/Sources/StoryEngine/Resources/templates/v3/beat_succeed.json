@@ -756,6 +756,186 @@
       ],
       "lengthClass": "solo",
       "move": "a5_re_scs_02"
+    },
+    {
+      "id": "a5_di_scs_01",
+      "text": "Oldu! {{child.name}} göğsünü şişirip bir kükredi. Çıkan ses kükremeden çok hıçkırığa benziyordu. Yine de en büyük dinozor durdu ve başını eğip onu dinledi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "dinosaur"
+      ],
+      "lengthClass": "solo",
+      "move": "a5_di_scs_01"
+    },
+    {
+      "id": "a5_di_scs_02",
+      "text": "Büyüklerin iterek yapamadığını {{child.name}} iki parmağıyla yaptı. Dinozorlar tek tek gelip kokladı. En uzunu {{child.name}}'in başına koca bir yaprak bıraktı. Bu, taç sayılırdı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "dinosaur"
+      ],
+      "lengthClass": "solo",
+      "move": "a5_di_scs_02"
+    },
+    {
+      "id": "a5_di_scs_03",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "Son parça yerine oturduğunda yer yine titredi. Bu kez kimse geçmiyordu. {{child.name}} ile {{companion.name}} yan yana zıplıyordu, güm güm güm.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "settingTags": [
+        "dinosaur"
+      ],
+      "lengthClass": "solo",
+      "move": "a5_di_scs_03"
+    },
+    {
+      "id": "a5_pi_scs_01",
+      "text": "Oldu! Biri düdük çaldı, biri tencereye vurdu. {{child.name}} bir fıçının üstüne çıkıp selam verdi. Şapkası yine gözüne indi, bu yüzden kimin alkışladığını göremedi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "pirate"
+      ],
+      "lengthClass": "solo",
+      "move": "a5_pi_scs_01"
+    },
+    {
+      "id": "a5_pi_scs_02",
+      "text": "{{child.name}} bitirince tayfa ona bir unvan aradı. \"Düğüm Kaptanı\" dediler, \"Büyük Bulucu\" dediler. {{child.name}} sonunda kendi seçti: \"Uykusu Hiç Gelmeyen Kaptan.\"",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "pirate"
+      ],
+      "lengthClass": "solo",
+      "move": "a5_pi_scs_02"
+    },
+    {
+      "id": "a5_pi_scs_03",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "İşte olmuştu. {{child.name}} kocaman bir \"Yo ho ho!\" çekti. Uzaktan bir gemi düdüğüyle cevap verdi. {{companion.name}} ile birbirlerine bakıp bir daha bağırdılar.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "settingTags": [
+        "pirate"
+      ],
+      "lengthClass": "solo",
+      "move": "a5_pi_scs_03"
+    },
+    {
+      "id": "a5_ca_scs_01",
+      "text": "Oldu! Kasabada kornalar çalmaya başladı. Kalın, ince, uzun, kısa. {{child.name}} elindeki anahtarla onları yönetti, bir şarkı bile çıktı. Son notayı en küçük araba çaldı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "car"
+      ],
+      "lengthClass": "solo",
+      "move": "a5_ca_scs_01"
+    },
+    {
+      "id": "a5_ca_scs_02",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} son vidayı sıktı ve kulağını dayadı. Hiçbir şey tıngırdamıyordu. \"Duyuyor musun?\" diye sordu. {{companion.name}} dinledi. \"Hiçbir şey duymuyorum,\" dedi. \"İşte,\" dedi {{child.name}}, \"oldu!\"",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "settingTags": [
+        "car"
+      ],
+      "lengthClass": "solo",
+      "move": "a5_ca_scs_02"
+    },
+    {
+      "id": "a5_ca_scs_03",
+      "text": "{{child.name}} ellerini beze sildi, bez ellerinden daha kirliydi. Hiç önemi yoktu. Yaptığı şey tıkır tıkır çalışıyordu. Arabalar önünden geçerken birer birer farlarını kırptı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "car"
+      ],
+      "lengthClass": "solo",
+      "move": "a5_ca_scs_03"
+    },
+    {
+      "id": "a5_pa_scs_01",
+      "text": "Oldu! Borazancı sevinçten borazanı ters üfledi, içinden küçük bir top çıktı. Kaç yıldır orada duruyormuş. {{child.name}} topu aldı ve ona iki kere havada takla attırdı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "palace"
+      ],
+      "lengthClass": "solo",
+      "move": "a5_pa_scs_01"
+    },
+    {
+      "id": "a5_pa_scs_02",
+      "text": "{{child.name}} bitirince kraliçe ayağa kalktı. Bütün salon eğilecek sandı. Kraliçe eğildi, hem de {{child.name}} için. {{child.name}} ne yapacağını bilemedi, ona sıkıca sarıldı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "palace"
+      ],
+      "lengthClass": "solo",
+      "move": "a5_pa_scs_02"
+    },
+    {
+      "id": "a5_pa_scs_03",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "İş bitti ve ortalık bir an sessiz kaldı. Sonra biri alkışladı, biri tencereye vurdu. {{child.name}} ile {{companion.name}} kol kola girip en yakın masanın çevresinde bir tur attı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "settingTags": [
+        "palace"
+      ],
+      "lengthClass": "solo",
+      "move": "a5_pa_scs_03"
     }
   ]
 }

@@ -559,6 +559,150 @@
       "natureRequire": [
         "person"
       ]
+    },
+    {
+      "id": "a7_di_cmp_01",
+      "text": "{{child.name}} çoraplarını çekti, çantasının kayışını sıktı. Dinozorlar kadar büyük değildi ama onlardan daha meraklıydı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "dinosaur"
+      ],
+      "lengthClass": "paired",
+      "move": "a7_di_cmp_01"
+    },
+    {
+      "id": "a7_di_cmp_02",
+      "text": "\"Bir dinozor yumurtadan bir günde çıkmıyor,\" dedi {{child.name}}. \"Bu iş de bir denemede çıkmayabilir.\"",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "dinosaur"
+      ],
+      "lengthClass": "paired",
+      "move": "a7_di_cmp_02"
+    },
+    {
+      "id": "a7_di_cmp_03",
+      "text": "{{child.name}} en büyük dinozora izin ister gibi baktı. Dinozor gözünü kırptı. Bu, evet sayılırdı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "dinosaur"
+      ],
+      "lengthClass": "paired",
+      "move": "a7_di_cmp_03"
+    },
+    {
+      "id": "a7_pi_cmp_01",
+      "text": "{{child.name}} korsan yeminini fısıltıyla okudu. İçinde \"yorulunca mola verilir\" maddesi de vardı, buna çok sevindi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "pirate"
+      ],
+      "lengthClass": "paired",
+      "move": "a7_pi_cmp_01"
+    },
+    {
+      "id": "a7_pi_cmp_02",
+      "text": "\"Dümen bende,\" dedi {{child.name}}. Ortada dümen yoktu, ama nereye gideceklerini biliyordu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "pirate"
+      ],
+      "lengthClass": "paired",
+      "move": "a7_pi_cmp_02"
+    },
+    {
+      "id": "a7_pi_cmp_03",
+      "text": "{{child.name}} hazinenin altın olmasını beklemiyordu. Onu burada tutan, sorunun kendisiydi. Mendilini sıktı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "pirate"
+      ],
+      "lengthClass": "paired",
+      "move": "a7_pi_cmp_03"
+    },
+    {
+      "id": "a7_ca_cmp_01",
+      "text": "{{child.name}} tamir defterini açtı. \"Usta\" yazan yere bir an baktı, sonra adını yazdı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "car"
+      ],
+      "lengthClass": "paired",
+      "move": "a7_ca_cmp_01"
+    },
+    {
+      "id": "a7_ca_cmp_02",
+      "text": "\"Yavaş gideriz,\" dedi {{child.name}}, \"ama her durakta dururuz.\" İlk durak tam önlerindeydi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "car"
+      ],
+      "lengthClass": "paired",
+      "move": "a7_ca_cmp_02"
+    },
+    {
+      "id": "a7_ca_cmp_03",
+      "text": "{{child.name}} aletlerini büyükten küçüğe dizdi. En küçüğünü cebine attı, çünkü işe hep o yarardı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "car"
+      ],
+      "lengthClass": "paired",
+      "move": "a7_ca_cmp_03"
+    },
+    {
+      "id": "a7_pa_cmp_01",
+      "text": "{{child.name}} pelerinini askıya astı. Altında kendi kazağı vardı, işe onunla başladı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "palace"
+      ],
+      "lengthClass": "paired",
+      "move": "a7_pa_cmp_01"
+    },
+    {
+      "id": "a7_pa_cmp_02",
+      "text": "\"Kural kitabında bunun cevabı yok,\" dedi {{child.name}}. \"O zaman bir sayfa da biz ekleriz.\"",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "palace"
+      ],
+      "lengthClass": "paired",
+      "move": "a7_pa_cmp_02"
+    },
+    {
+      "id": "a7_pa_cmp_03",
+      "text": "{{child.name}} mührü balmumuna bastı. Söz artık resmîydi, üstünde parmak izi bile vardı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "palace"
+      ],
+      "lengthClass": "paired",
+      "move": "a7_pa_cmp_03"
     }
   ]
 }

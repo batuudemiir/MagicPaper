@@ -339,6 +339,7 @@ public struct OfflineContentBinder: Sendable {
         let wantsRest = blueprint.arc == .bedtime
         let arcSettings = catalog.settings.filter {
             $0.traits.contains(.isRestingPlace) == wantsRest
+                && (blueprint.settingTags.isEmpty || !blueprint.settingTags.isDisjoint(with: $0.tags))
         }
         var settingFailure: Error?
         for candidate in try orderedCandidates(

@@ -1413,6 +1413,150 @@
       ],
       "lengthClass": "solo",
       "move": "a3_hs_scs_04"
+    },
+    {
+      "id": "a3_di_scs_01",
+      "text": "Oldu! {{child.name}} \"Gıııır!\" diye bağırdı. Bütün dinozorlar başını kaldırdı. Sonra onlar da bağırdı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "dinosaur"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_di_scs_01"
+    },
+    {
+      "id": "a3_di_scs_02",
+      "text": "{{child.name}} başardı. Güm, güm, güm! Yer titriyordu, çünkü bu kez zıplayan oydu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "dinosaur"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_di_scs_02"
+    },
+    {
+      "id": "a3_di_scs_03",
+      "text": "Ve oldu. Uzun boyunlu dinozor eğildi, baktı. Sonra {{child.name}}'in saçını burnuyla karıştırdı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "dinosaur"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_di_scs_03"
+    },
+    {
+      "id": "a3_pi_scs_01",
+      "text": "Oldu! \"Yo ho ho!\" dedi {{child.name}}. Martılar bile havada dans etti.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "pirate"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_pi_scs_01"
+    },
+    {
+      "id": "a3_pi_scs_02",
+      "text": "{{child.name}} başardı. Şapkasını havaya attı. Şapka dönüp yine onun başına kondu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "pirate"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_pi_scs_02"
+    },
+    {
+      "id": "a3_pi_scs_03",
+      "text": "Ve oldu. Bütün korsanlar ayaklarını yere vurdu. Tap, tap, tap! En çok ses {{child.name}} yüzünden çıktı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "pirate"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_pi_scs_03"
+    },
+    {
+      "id": "a3_ca_scs_01",
+      "text": "Oldu! Bütün arabalar farlarını yaktı. Yandı, söndü, yandı, söndü. {{child.name}} ortada dans etti.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "car"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_ca_scs_01"
+    },
+    {
+      "id": "a3_ca_scs_02",
+      "text": "{{child.name}} başardı. \"Düüüt!\" diye uzun bir korna çaldı. Uzaktan biri \"Düt!\" dedi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "car"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_ca_scs_02"
+    },
+    {
+      "id": "a3_ca_scs_03",
+      "text": "Ve oldu. {{child.name}} tekerlek gibi döndü. Bir tur, iki tur, üç tur. Sonra yere oturdu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "car"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_ca_scs_03"
+    },
+    {
+      "id": "a3_pa_scs_01",
+      "text": "Oldu! Ta ta taaa! Borazanlar çaldı. {{child.name}} selam verdi, tacı yere düştü, herkes güldü.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "palace"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_pa_scs_01"
+    },
+    {
+      "id": "a3_pa_scs_02",
+      "text": "{{child.name}} başardı. Kral uyandı, \"Bravo!\" dedi. Sonra esnedi ve yeniden uyudu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "palace"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_pa_scs_02"
+    },
+    {
+      "id": "a3_pa_scs_03",
+      "text": "Ve oldu. {{child.name}} pelerinini tutup döndü. Pelerin uçtu, uçtu. Sonra {{child.name}} yere oturuverdi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "palace"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_pa_scs_03"
     }
   ]
 }

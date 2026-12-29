@@ -84,11 +84,13 @@ final class InterestScoringTests: XCTestCase {
     /// Three fixed seed sets, so the claim is not one lucky sequence.
     private let seedSets = ["faz12-0", "faz12-1", "faz12-2"]
 
+    /// 26 Aralık 2026: yirmi masalda payın adımı 0,05; havuz büyüyünce ilgi ile
+    /// ilgisizlik aynı adıma düşebiliyordu. Altmış masal aynı kuralı daha ince ölçer.
     func testAnInterestRaisesItsShareWithoutCollapsingOntoIt() throws {
         let catalog = try catalog()
         for seeds in seedSets {
-            let baseline = try run(catalog, interests: [], seeds: seeds)
-            let liked = try run(catalog, interests: ["music"], seeds: seeds)
+            let baseline = try run(catalog, interests: [], seeds: seeds, count: 60)
+            let liked = try run(catalog, interests: ["music"], seeds: seeds, count: 60)
             let baselineShare = Run(stories: baseline.stories, wanted: ["music"]).share
 
             XCTAssertGreaterThan(liked.share, baselineShare,

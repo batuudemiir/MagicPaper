@@ -975,6 +975,321 @@
       ],
       "lengthClass": "solo",
       "move": "a5_re_cms_02"
+    },
+    {
+      "id": "a5_di_cmp_01",
+      "text": "{{child.name}} kocaman bir yaprağı katlayıp şapka yaptı. Şapka tamamdı, artık başlayabilirdi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "dinosaur"
+      ],
+      "lengthClass": "paired",
+      "move": "a5_di_cmp_01"
+    },
+    {
+      "id": "a5_di_cmp_02",
+      "text": "\"Dinozorlar yavaş yavaş büyümüş,\" dedi {{child.name}}. \"Biz de yavaş yavaş yaparız.\"",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "dinosaur"
+      ],
+      "lengthClass": "paired",
+      "move": "a5_di_cmp_02"
+    },
+    {
+      "id": "a5_di_cmp_03",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} en kalın sesiyle \"Ben buradayım!\" dedi. Büyükler duymadı ama {{companion.name}} duydu.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "settingTags": [
+        "dinosaur"
+      ],
+      "lengthClass": "paired",
+      "move": "a5_di_cmp_03"
+    },
+    {
+      "id": "a5_di_cms_01",
+      "text": "Bir dinozor {{child.name}}'in önüne taze bir dal bıraktı. Belki de \"gel, oturalım\" demekti. {{child.name}} dalı kenara koydu. \"Birazdan,\" dedi ona. \"Önce şu iş bitsin.\"",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "dinosaur"
+      ],
+      "lengthClass": "solo",
+      "move": "a5_di_cms_01"
+    },
+    {
+      "id": "a5_di_cms_02",
+      "text": "{{child.name}} kendini buradakilerle ölçtü. Dinozorun dizine geliyordu, o da parmak ucunda. \"Olsun,\" dedi, \"küçük olan aralara girebilir.\" Kollarını sıvadı ve ilk aralığa baktı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "dinosaur"
+      ],
+      "lengthClass": "solo",
+      "move": "a5_di_cms_02"
+    },
+    {
+      "id": "a5_di_cms_03",
+      "text": "Büyükler her şeyi iterek yapıyordu. {{child.name}} iterek yapamazdı, bunu biliyordu. Yere oturdu, çenesini avucuna koydu ve başka bir yol düşünmeye başladı. Vazgeçmek aklında yoktu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "dinosaur"
+      ],
+      "lengthClass": "solo",
+      "move": "a5_di_cms_03"
+    },
+    {
+      "id": "a5_pi_cmp_01",
+      "text": "{{child.name}} şapkasını ters çevirip taktı. \"Ciddi korsanlar böyle takar,\" dedi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "pirate"
+      ],
+      "lengthClass": "paired",
+      "move": "a5_pi_cmp_01"
+    },
+    {
+      "id": "a5_pi_cmp_02",
+      "text": "\"Kaptan yoruldu, dümen artık bende,\" dedi {{child.name}} ve iki elini ovuşturdu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "pirate"
+      ],
+      "lengthClass": "paired",
+      "move": "a5_pi_cmp_02"
+    },
+    {
+      "id": "a5_pi_cmp_03",
+      "text": "{{child.name}} parmağını ıslatıp havaya kaldırdı. Rüzgâr iyiydi. Artık bir bahane kalmamıştı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "pirate"
+      ],
+      "lengthClass": "paired",
+      "move": "a5_pi_cmp_03"
+    },
+    {
+      "id": "a5_pi_cms_01",
+      "text": "Tayfa mola vermişti, herkes limonata içiyordu. {{child.name}} bardağına baktı, sonra yarım kalan işe. Bardağın üstüne şapkasını kapattı. \"Kimse içmesin,\" dedi, \"ben birazdan geleceğim.\"",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "pirate"
+      ],
+      "lengthClass": "solo",
+      "move": "a5_pi_cms_01"
+    },
+    {
+      "id": "a5_pi_cms_02",
+      "text": "{{child.name}} bir korsan yemini uydurdu. \"Çorabım düşse de, martılar gülse de bitireceğim,\" dedi. Tam o sırada çorabı düştü. Çorabını çekti ve yemini bozmadı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "pirate"
+      ],
+      "lengthClass": "solo",
+      "move": "a5_pi_cms_02"
+    },
+    {
+      "id": "a5_pi_cms_03",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "\"Korsanlar en çok neyi sever?\" diye sordu {{child.name}}. \"Hazineyi,\" dedi {{companion.name}}. \"Hayır,\" dedi {{child.name}}, \"aramayı.\" Sonra eğildi ve ilk nereye bakacağına karar verdi.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "settingTags": [
+        "pirate"
+      ],
+      "lengthClass": "solo",
+      "move": "a5_pi_cms_03"
+    },
+    {
+      "id": "a5_ca_cmp_01",
+      "text": "{{child.name}} baretini taktı, çenesinin altından bağladı. Ustalar işe böyle başlardı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "car"
+      ],
+      "lengthClass": "paired",
+      "move": "a5_ca_cmp_01"
+    },
+    {
+      "id": "a5_ca_cmp_02",
+      "text": "\"Sağa baktım, sola baktım,\" dedi {{child.name}}. \"Yol açık. Artık başlayabiliriz.\"",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "car"
+      ],
+      "lengthClass": "paired",
+      "move": "a5_ca_cmp_02"
+    },
+    {
+      "id": "a5_ca_cmp_03",
+      "text": "{{child.name}} cebinden bir bez çıkardı ve omzuna attı. Bugün usta oydu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "car"
+      ],
+      "lengthClass": "paired",
+      "move": "a5_ca_cmp_03"
+    },
+    {
+      "id": "a5_ca_cms_01",
+      "text": "Arabalar köpüklü yıkamaya gidiyordu, biri {{child.name}}'e yer bile ayırmıştı. Köpükler burnuna kadar geldi. {{child.name}} bir tanesini patlattı. \"Ben sonra köpüklenirim,\" dedi, \"önce burası.\"",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "car"
+      ],
+      "lengthClass": "solo",
+      "move": "a5_ca_cms_01"
+    },
+    {
+      "id": "a5_ca_cms_02",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} bir motoru dinler gibi kendi göğsünü dinledi. Küt, küt, küt. \"Benimki çalışıyor,\" dedi. Sonra {{companion.name}}'in önüne çömeldi. \"Seninki de. O zaman tamamız.\"",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "settingTags": [
+        "car"
+      ],
+      "lengthClass": "solo",
+      "move": "a5_ca_cms_02"
+    },
+    {
+      "id": "a5_ca_cms_03",
+      "text": "\"Bu iş bana büyük mü?\" diye sordu {{child.name}}. Yanındaki kamyonun tekerleği boyu kadardı. Ama vidası parmağı kadardı. {{child.name}} vidaya baktı, \"Oradan başlarım,\" dedi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "car"
+      ],
+      "lengthClass": "solo",
+      "move": "a5_ca_cms_03"
+    },
+    {
+      "id": "a5_pa_cmp_01",
+      "text": "{{child.name}} tacını bir tabağın içine koydu. Çalışırken gözüne inmesini istemiyordu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "palace"
+      ],
+      "lengthClass": "paired",
+      "move": "a5_pa_cmp_01"
+    },
+    {
+      "id": "a5_pa_cmp_02",
+      "text": "\"Kral olsam da kendim yapardım,\" dedi {{child.name}} ve pelerinini beline bağladı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "palace"
+      ],
+      "lengthClass": "paired",
+      "move": "a5_pa_cmp_02"
+    },
+    {
+      "id": "a5_pa_cmp_03",
+      "text": "Borazancı hazır mısın diye baktı. {{child.name}} başını salladı. Tüü, tüü, başlamışlardı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "palace"
+      ],
+      "lengthClass": "paired",
+      "move": "a5_pa_cmp_03"
+    },
+    {
+      "id": "a5_pa_cms_01",
+      "text": "Herkes baloya hazırlanıyordu, müzik bile başlamıştı. {{child.name}} olduğu yerde iki adım dans etti, bir kere döndü. \"Bu kadarı şimdilik yeter,\" dedi. Sonra işinin başına geçti.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "palace"
+      ],
+      "lengthClass": "solo",
+      "move": "a5_pa_cms_01"
+    },
+    {
+      "id": "a5_pa_cms_02",
+      "text": "\"Bunu saray işçilerine soralım mı?\" dedi biri. {{child.name}} çevresine baktı. İşçiler merdiveni parlatıyordu, epey yorulmuşlardı. \"Onlar dinlensin,\" dedi. \"Bu işi biz yaparız.\"",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "palace"
+      ],
+      "lengthClass": "solo",
+      "move": "a5_pa_cms_02"
+    },
+    {
+      "id": "a5_pa_cms_03",
+      "text": "{{child.name}} bir kâğıda resmî bir emir yazdı. \"Bu iş bugün bitecek,\" diyordu. Altına patates baskısı bir mühür bastı. Emri ilk okuyan ve uyan yine kendisi oldu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "palace"
+      ],
+      "lengthClass": "solo",
+      "move": "a5_pa_cms_03"
     }
   ]
 }

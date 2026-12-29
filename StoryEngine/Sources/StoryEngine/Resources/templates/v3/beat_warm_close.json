@@ -1292,6 +1292,292 @@
       ],
       "lengthClass": "paired",
       "move": "a5_re_wcp_02"
+    },
+    {
+      "id": "a5_di_wcs_01",
+      "text": "Eve gelince {{child.name}} boyunu kapıya işaretledi. Yanına bir çizgi daha çekmek istedi, dinozorunkini. Ama tavan o çizgiden çok önce bitiyordu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "dinosaur"
+      ],
+      "lengthClass": "solo",
+      "move": "a5_di_wcs_01"
+    },
+    {
+      "id": "a5_di_wcs_02",
+      "text": "{{child.name}} akşam yemeğinde brokoliyi tabağında ayağa kaldırdı. Küçük bir ormandı bu. Sonra uzun boyunlu bir dinozor gibi eğildi ve ormanı yedi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "dinosaur"
+      ],
+      "lengthClass": "solo",
+      "move": "a5_di_wcs_02"
+    },
+    {
+      "id": "a5_di_wcs_03",
+      "text": "{{child.name}} yorganın altında dizlerini dikti, iki tepe oldu. Tepelerin arasından bir oyuncak dinozor geçti. Üçüncü geçişte tepeler devrildi, uyku gelmişti.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "dinosaur"
+      ],
+      "lengthClass": "solo",
+      "move": "a5_di_wcs_03"
+    },
+    {
+      "id": "a5_di_wcp_01",
+      "text": "{{child.name}} pijamasının arkasına uzun, çizgili bir çorap sıkıştırdı. O gece kuyruğuyla birlikte uyudu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "dinosaur"
+      ],
+      "lengthClass": "paired",
+      "move": "a5_di_wcp_01"
+    },
+    {
+      "id": "a5_di_wcp_02",
+      "text": "Bahçedeki eğrelti otu dizine geliyordu. {{child.name}} \"Sen daha küçüksün,\" deyip yaprağını okşadı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "dinosaur"
+      ],
+      "lengthClass": "paired",
+      "move": "a5_di_wcp_02"
+    },
+    {
+      "id": "a5_di_wcp_03",
+      "text": "{{child.name}} banyodan çıkınca yerde ıslak izler kaldı. Yanlarına bir de büyüğünü çizdi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "dinosaur"
+      ],
+      "lengthClass": "paired",
+      "move": "a5_di_wcp_03"
+    },
+    {
+      "id": "a5_pi_wcs_01",
+      "text": "{{child.name}} evde çamaşır sepetine oturdu. Süpürge direk oldu, havlu yelken. Kedi limana yanaşmak istemedi, sepetin kenarından bakıp geri gitti.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "pirate"
+      ],
+      "lengthClass": "solo",
+      "move": "a5_pi_wcs_01"
+    },
+    {
+      "id": "a5_pi_wcs_02",
+      "text": "Akşam {{child.name}} peçetesine evin haritasını çizdi. Mutfağa bir çarpı koydu. Çarpının olduğu yerde gerçekten bir dilim kek vardı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "pirate"
+      ],
+      "lengthClass": "solo",
+      "move": "a5_pi_wcs_02"
+    },
+    {
+      "id": "a5_pi_wcs_03",
+      "text": "{{child.name}} yatağının ucuna mendilini bayrak yaptı. \"Bu gemi sabaha kadar demirli,\" dedi. Sonra ışığı söndürdü ve hiçbir yere gitmeden yolculuğa çıktı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "pirate"
+      ],
+      "lengthClass": "solo",
+      "move": "a5_pi_wcs_03"
+    },
+    {
+      "id": "a5_pi_wcp_01",
+      "text": "{{child.name}} diş fırçasını dürbün gibi tuttu. Aynada, ağzı köpüklü bir korsan ona bakıyordu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "pirate"
+      ],
+      "lengthClass": "paired",
+      "move": "a5_pi_wcp_01"
+    },
+    {
+      "id": "a5_pi_wcp_02",
+      "text": "Yorganın altından ince bir \"yo ho\" geldi. Sonra bir tane daha, sonra yalnızca soluk sesi.",
+      "requiredSlots": [],
+      "settingTags": [
+        "pirate"
+      ],
+      "lengthClass": "paired",
+      "move": "a5_pi_wcp_02"
+    },
+    {
+      "id": "a5_pi_wcp_03",
+      "text": "{{child.name}} göz bandını oyuncak ayısına taktı. Bu gece nöbet sırası ayıya gelmişti, korsan uyuyacaktı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "pirate"
+      ],
+      "lengthClass": "paired",
+      "move": "a5_pi_wcp_03"
+    },
+    {
+      "id": "a5_ca_wcs_01",
+      "text": "{{child.name}} evde bir kutunun içine oturdu, kapağına dört tekerlek çizdi. Kedi yolcu olarak bindi. İlk durakta indi, çünkü durak mama kabıydı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "car"
+      ],
+      "lengthClass": "solo",
+      "move": "a5_ca_wcs_01"
+    },
+    {
+      "id": "a5_ca_wcs_02",
+      "text": "Banyoda köpükler {{child.name}}'in dirseğine kadar geldi. \"Sağ kapı, sol kapı, tavan,\" dedi ve saçını yıkadı. Havluyla iyice parlatıldı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "car"
+      ],
+      "lengthClass": "solo",
+      "move": "a5_ca_wcs_02"
+    },
+    {
+      "id": "a5_ca_wcs_03",
+      "text": "{{child.name}} oyuncak arabalarını halının kenarına dizdi. Hepsine birer yer verdi, geniş geniş. Sonuncunun önüne küçük bir kâğıt koydu: \"Sabaha kadar park.\"",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "car"
+      ],
+      "lengthClass": "solo",
+      "move": "a5_ca_wcs_03"
+    },
+    {
+      "id": "a5_ca_wcp_01",
+      "text": "{{child.name}} terliklerini yan yana park etti. Biraz yamuktu, geri çıktı, yeniden park etti.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "car"
+      ],
+      "lengthClass": "paired",
+      "move": "a5_ca_wcp_01"
+    },
+    {
+      "id": "a5_ca_wcp_02",
+      "text": "Gece sokaktan bir araba geçti. Işığı tavanda gezindi, {{child.name}} ona el salladı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "car"
+      ],
+      "lengthClass": "paired",
+      "move": "a5_ca_wcp_02"
+    },
+    {
+      "id": "a5_ca_wcp_03",
+      "text": "{{child.name}} yatmadan ellerine baktı. Tırnağının kenarında küçük bir boya izi kalmıştı, masmaviydi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "car"
+      ],
+      "lengthClass": "paired",
+      "move": "a5_ca_wcp_03"
+    },
+    {
+      "id": "a5_pa_wcs_01",
+      "text": "{{child.name}} evde tabakları dizdi ve herkese resmî bir davet yaptı. \"Akşam yemeği hazır, lütfen terlikle geliniz.\" Herkes geldi, terlikler de uygundu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "palace"
+      ],
+      "lengthClass": "solo",
+      "move": "a5_pa_wcs_01"
+    },
+    {
+      "id": "a5_pa_wcs_02",
+      "text": "Banyodan çıkınca {{child.name}} havluyu pelerin gibi sürükledi. Yerde uzun, ıslak bir iz kaldı. \"Saray yolu,\" dedi, sonra yolu kendi eliyle sildi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "palace"
+      ],
+      "lengthClass": "solo",
+      "move": "a5_pa_wcs_02"
+    },
+    {
+      "id": "a5_pa_wcs_03",
+      "text": "{{child.name}} yatağının başucuna küçük bir levha astı: \"Burası taht odası.\" Altına bir satır daha yazdı: \"Uykuda rahatsız etmeyiniz.\" Sonra ilk uyuyan kendisi oldu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "palace"
+      ],
+      "lengthClass": "solo",
+      "move": "a5_pa_wcs_03"
+    },
+    {
+      "id": "a5_pa_wcp_01",
+      "text": "{{child.name}} kâğıt tacını lambanın yanına koydu. Taç gece de orada oturdu, dimdik.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "palace"
+      ],
+      "lengthClass": "paired",
+      "move": "a5_pa_wcp_01"
+    },
+    {
+      "id": "a5_pa_wcp_02",
+      "text": "Kedi kapıda duruyordu. {{child.name}} eğilip \"Önce siz,\" dedi. Kedi bunu çok doğal buldu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "palace"
+      ],
+      "lengthClass": "paired",
+      "move": "a5_pa_wcp_02"
+    },
+    {
+      "id": "a5_pa_wcp_03",
+      "text": "{{child.name}} o akşam diş fırçasını borazan yaptı. Üç kez çaldı ve köpükler uçtu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "palace"
+      ],
+      "lengthClass": "paired",
+      "move": "a5_pa_wcp_03"
     }
   ]
 }
