@@ -1575,6 +1575,11 @@ enum MP {
         @available(iOS 26.0, *)
         static var bar: SwiftUI.Glass { .regular.tint(C.surfaceCard.opacity(0.25)) }
 
+        /// Gece kâğıdının üstünde: cam koyu zeminde kendi koyu tonuna döner, sekme adları
+        /// okunmaz olurdu (29 Aralık 2026). Tonu iOS 26 öncesi yüzeyinki kadar.
+        @available(iOS 26.0, *)
+        static var barAtNight: SwiftUI.Glass { .regular.tint(fallbackFill) }
+
         /// Yüzen eylem dairesi (Masal yaz): marka renginde tonlu ve
         /// etkileşimli; dokununca sistem camı gibi esner (karar: 21 Ekim 2026,
         /// yalnızca bu daire; çubuk esnemez).

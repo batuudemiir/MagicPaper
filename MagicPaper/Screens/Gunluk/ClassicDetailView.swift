@@ -222,7 +222,7 @@ private struct TaleHillScene: View {
         let flying = flights.isFlying(tale.id)
         ZStack(alignment: .topLeading) {
             HillScenery(stage: stage, isNight: isNight, trees: [.init(x: 266, scale: 0.95, leaf: 1)], moonY: 40)
-            SceneShelfMark(shelf: shelf, stage: stage, x: 42, scale: 0.74, isNight: isNight)
+            SceneShelfMark(shelf: shelf, stage: stage, x: 46, scale: 0.64, isNight: isNight)
             BookLanding(book: tale.id, width: Self.width * u)
                 .standing(at: CGPoint(x: foot.x, y: foot.y + 6 * u))
             GroundShadow(width: 116 * u).position(x: foot.x + 4 * u, y: foot.y + 5 * u)

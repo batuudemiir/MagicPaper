@@ -51,6 +51,7 @@ jobs:
           HILLS: ${{ inputs.tepe || contains(github.event.head_commit.message, '[tepe-ekranlari]') }}
           WRITE: ${{ contains(github.event.head_commit.message, '[masal-yaz]') }}
           GAMES: ${{ contains(github.event.head_commit.message, '[oyun-ekranlari]') }}
+          TALES: ${{ contains(github.event.head_commit.message, '[masallar]') }}
           SHORT: ${{ contains(github.event.head_commit.message, '[kisa]') }}
         run: |
           DEVICE=$(bash Scripts/ci_snapshot_device.sh)
@@ -77,7 +78,15 @@ jobs:
           if [ "$GAMES" = true ]; then
             UI=MagicPaperUITests/StoryGamesUITests
           fi
-          run telefon "$DEVICE" -only-testing:$UI
+          # [masallar]: Masallar'ın sayfaları; telefonda gece, küçük telefonda hepsi, önceki turda takılanlar.
+          PHONE=(-only-testing:$UI)
+          SE=(-only-testing:$UI/testBFullPagesAndTheirLists -only-testing:$UI/testDLargestTextPages)
+          if [ "$TALES" = true ]; then
+            PHONE=(-only-testing:$UI/testCNightPages -only-testing:$UI/testJTheBookFliesToItsPage -only-testing:$UI/testMTalesAtNight)
+            SE=(-only-testing:$UI/testDLargestTextPages)
+            for t in testHEveryShelfStandsOnItsHill testITheShelfPicksATale testJTheBookFliesToItsPage testKTheSeriesStandsInARow testLRagiSearches; do SE+=(-only-testing:$UI/$t); done
+          fi
+          run telefon "$DEVICE" "${PHONE[@]}"
           SMALL=$(xcrun simctl list devices available | grep "iPhone SE" | grep -oE "[0-9A-F-]{36}" | head -1)
           if [ -z "$SMALL" ]; then
             RUNTIME=$(xcrun simctl list runtimes available | grep iOS | tail -1 | grep -oE "com\.apple\.CoreSimulator\.SimRuntime\.[^ ]+")
@@ -90,12 +99,15 @@ jobs:
             exit 0
           fi
           if [ "$HILLS" = true ]; then
-            [ -z "$SMALL" ] || run kucuk "$SMALL" -only-testing:$UI/testBFullPagesAndTheirLists -only-testing:$UI/testDLargestTextPages
+            [ -z "$SMALL" ] || run kucuk "$SMALL" "${SE[@]}"
             # Sekmeler ve sayfalar değişince uygulamada gezinme ve erişilebilirlik denetimi de koşar.
-            run gezinme "$DEVICE" -only-testing:MagicPaperUITests/NavigationFlowTests -only-testing:MagicPaperUITests/AccessibilityAuditTests
+            NAV=(-only-testing:MagicPaperUITests/NavigationFlowTests -only-testing:MagicPaperUITests/AccessibilityAuditTests)
+            [ "$TALES" = true ] && NAV=(-only-testing:MagicPaperUITests/NavigationFlowTests)
+            run gezinme "$DEVICE" "${NAV[@]}"
             # [kisa]: birim testlerinin tamamı daha önce geçtiyse yalnızca görünüm testleri.
             UNITS=(-only-testing:MagicPaperTests)
             [ "$SHORT" = true ] && UNITS=(-only-testing:MagicPaperTests/HillPagesTests -only-testing:MagicPaperTests/DesignSystemSnapshotTests)
+            [ "$TALES" = true ] && UNITS=(-only-testing:MagicPaperTests/ReviewedDiscoveryArtPolicyTests -only-testing:MagicPaperTests/MasallarHillTests -only-testing:MagicPaperTests/DesignSystemSnapshotTests)
             # En sonda: takılırsa ekran görüntüleri yine de yazılsın.
             run birim "$DEVICE" "${UNITS[@]}" -test-timeouts-enabled YES -maximum-test-execution-time-allowance 120 &
             BIRIM=$!; for i in $(seq 100); do kill -0 $BIRIM 2>/dev/null || break; sleep 30; done

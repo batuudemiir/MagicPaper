@@ -6,6 +6,7 @@
 - Seri: bölümler tepede dizilir. Listeden dokunulan bölüm artık doğrudan açılmaz, tepede ortaya gelir; düğmesiyle okunur.
 - Arama ayrı sayfa (`ClassicSearchView`): Ragi tepede, bulunan ilk iki kitap yanında.
 - Dokunulan kitap açılan sayfanın tepesine uçar (`BookFlights`).
+- Alt sekme çubuğu gece kâğıdının üstünde daha açık tonda (`MP.Glass.barAtNight`): koyu zeminde sekme adları okunmuyordu.
 - Değişmedi: katalog, vitrin ve abonelik kuralları, ilerleme, liste, paylaşmadan önceki ebeveyn kapısı, okuyucu.
 - Silindi: `GunlukCategoriesView`, raf çipi, sahne düğmeleri, bölüm satırı.
 - Test: `MasallarHillTests` yeni, `HillPagesUITests`'e yedi yolculuk eklendi.

@@ -245,9 +245,15 @@ struct ShelfMarkArt {
         smile(face, -17, -4, 4.6, C.moonLine, width: 2.2)
         smile(face, -14, 9, 3.6, C.moonLine, width: 2.2)
         face.dot(-24, 6, 4, C.cheek.opacity(0.7))
-        body.shape([(-22, -74), (14, -79), (27, -42)], C.roof)
-        body.box(-26, -78, 44, 8, 4, C.paper)
-        body.dot(27, -41, 5.5, C.paper)
+        // Uyku başlığı: tepesi kalkar, ucu ponponuyla yana düşer.
+        body.fill(Path { p in
+            p.move(to: CGPoint(x: -23, y: -74))
+            p.addCurve(to: CGPoint(x: 33, y: -68), control1: CGPoint(x: -16, y: -106), control2: CGPoint(x: 28, y: -112))
+            p.addQuadCurve(to: CGPoint(x: 15, y: -74), control: CGPoint(x: 24, y: -84))
+            p.closeSubpath()
+        }, with: .color(C.roof))
+        body.box(-27, -78, 46, 8, 4, C.paper)
+        body.dot(33, -66, 5.5, C.paper)
         c.line([(42, 2), (42, -40), (33, -40)], C.wood, 2.6)
         c.dot(33, -27, 15, C.glow)
         c.box(27, -37, 12, 18, 4, C.light)

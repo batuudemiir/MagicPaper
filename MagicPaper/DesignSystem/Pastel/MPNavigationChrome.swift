@@ -62,6 +62,8 @@ struct KidTabBar: View {
     @State private var hovered: Target?
     /// Yastığın uzayarak kaymaları ve sekme başına simge zıplamaları.
     @State private var slides = 0
+    /// Gece kâğıdının üstünde cam daha açık tonda durur.
+    @State private var isNight = KidNight.isNight()
     @State private var hops: [KidTab: Int] = [:]
     @ObservedObject private var stickerNews = MPStickerNews.shared
     @ObservedObject private var badgeNews = MPBadgeNews.shared
@@ -113,7 +115,7 @@ struct KidTabBar: View {
             }
             .padding(MP.S.x1)
             .frame(height: barHeight)
-            .mpGlassSurface(in: Capsule(style: .continuous))
+            .mpGlassSurface(in: Capsule(style: .continuous), isNight: isNight)
             // Sürüklerken yastık parmağı düz izler: uzama ve zıplama yok.
             .animation(MP.M.gated(hovered == nil ? MP.M.spring : MP.M.easeOut), value: litTab)
             .onChange(of: litTab) { _, _ in if hovered == nil { slides += 1 } }
@@ -122,6 +124,7 @@ struct KidTabBar: View {
 
             createButton
         }
+        .mpKidNight($isNight)
         .coordinateSpace(.named(Self.space))
         .mpGesture(dragToSelect, simultaneous: true) { hovered = nil }
         // VoiceOver ve arayüz testleri için sistem sekme çubuğu gibi okunur.
