@@ -1,0 +1,34 @@
+{
+  "id": "E457817D-6D35-5D13-AF1F-CB8C6F1A443D",
+  "slug": "yanlis-adres",
+  "title": "Yanlış Adres",
+  "mode": "adventure",
+  "format": "picture",
+  "ageMin": 7,
+  "ageMax": 8,
+  "minutes": 6,
+  "summary": "İnci'nin yeni evine, eski kiracı Nuri Bey için kartlar gelir. Kartlarda iskelede uyuyan bir fok anlatılır.",
+  "characters": [
+    "İnci",
+    "İnci'nin annesi",
+    "Kapıcı",
+    "Selma Hanım",
+    "Fok",
+    "Nohut"
+  ],
+  "pages": [
+    "İnci yeni evine taşındığı gün posta kutusunda bir kart buldu. Kartta bir deniz feneri vardı.\n\nÜstünde \"Nuri Bey'e\" yazıyordu.",
+    "\"Fok yine geldi,\" diyordu kart. \"Bu kez iskelede uyudu. Balıkçılar uyanmasın diye parmak ucunda yürüdü. Selma.\"",
+    "Kapıcı, Nuri Bey'in ilkbaharda taşındığını söyledi. Nereye gittiğini bilmiyordu.\n\nİnci kartı odasındaki rafa koydu.",
+    "Ertesi hafta bir kart daha geldi. \"Fok, Hasan Kaptan'ın kasketini kaptı. İki gündür kasketle yüzüyor.\"",
+    "Üçüncü kart kısaydı. \"Fok üç gündür yok. Deniz çok dalgalı.\"\n\nİnci o gece kartı üç kez okudu.",
+    "Sabah annesiyle bir mektup yazdılar. \"Selma Hanım, Nuri Bey taşındı. Kartlarını ben okudum, özür dilerim. Fok döndü mü?\"",
+    "İnci her gün okuldan gelince posta kutusuna baktı. Fatura vardı. Pizza ilanı vardı. Bir gün de örümcek vardı.",
+    "On ikinci gün bir kart geldi. Üstünde İnci'nin adı yazıyordu.\n\n\"Döndü,\" diyordu kart. \"Yanında bir de yavru var.\"",
+    "İnci yavruya Nohut adını önerdi. Selma Hanım iskeleden \"Nohut!\" diye seslendi.\n\nYavru bakmadı. Annesi baktı.",
+    "Bir gün kalın bir zarf geldi. Selma Hanım, Nuri Bey'in yeni adresini bulmuştu.\n\nZarfın içinde ondan da bir not vardı.",
+    "\"Mutfakta, pencerenin altındaki üçüncü çini oynar,\" yazıyordu. \"Kaldır, bak.\"\n\nÇininin altında mavi bir cam bilye duruyordu.",
+    "İnci bilyeyi cebine koydu. Bir kâğıda Nohut'u çizdi, altına \"Burada önce İnci oturuyordu\" yazdı.\n\nKâğıdı çininin altına bıraktı."
+  ],
+  "publishDate": "2026-12-29"
+}

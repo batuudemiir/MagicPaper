@@ -2,6 +2,7 @@
 """Günlük kataloğunu (FAZ 20) kaynak dosyalardan kurar.
 
 Girdi:  Content/Classics/tales/*.json, Content/Classics/series/*.json,
+        Content/Classics/art/<slug>/ (isteğe bağlı sayfa resimleri),
         Content/Classics/covers.json
 Çıktı:  MagicPaper/Models/Classics/classics_catalog.json (pakete girer)
 
@@ -16,6 +17,7 @@ from original_illustrations import build_page_illustrations
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 SRC = os.path.join(ROOT, "Content", "Classics")
 OUT = os.path.join(ROOT, "MagicPaper", "Screens", "Gunluk", "Model", "classics_catalog.json")
+CLASSIC_ASSETS = os.path.join(ROOT, "MagicPaper", "Assets.xcassets", "Classics")
 NS = uuid.UUID("6d1f0c5e-6a47-4b8a-9f2e-0d4a6a47b820")
 
 def uid(slug): return str(uuid.uuid5(NS, "classic:" + slug)).upper()
@@ -58,11 +60,19 @@ for p in sorted(glob.glob(os.path.join(SRC, "tales", "*.json")), key=order):
     if t["slug"] in withheld or sid in withheld: continue
     if sid and sid not in series_ids: sys.exit(f"{p}: seri yok: {sid}")
     cov = cover_fields(sid or t["slug"])
+    art = os.path.join(SRC, "art", t["slug"])
+    if os.path.isdir(art):
+        try:
+            t["soft"]["illustrations"] = build_page_illustrations(art, t["slug"], len(t["soft"]["pages"]),
+                                                                  CLASSIC_ASSETS, prefix="classic")
+        except (ValueError, OSError) as error:
+            sys.exit(str(error))
     tales.append({"id": uid(t["slug"]), "slug": t["slug"], "title": t["title"], "origin": t["origin"],
                   "byline": t["byline"], "ageMin": t["ageMin"], "ageMax": t["ageMax"], "minutes": t["minutes"],
                   "summary": t["summary"], "shelves": t.get("shelves") or [], **cov,
                   "attribution": t["attribution"], "soft": t["soft"], "classic": t.get("classic"),
-                  "seriesID": series_ids.get(sid), "episode": t.get("episode")})
+                  "seriesID": series_ids.get(sid), "episode": t.get("episode")}
+                 | ({"partnerLogo": t["partnerLogo"]} if t.get("partnerLogo") else {}))
 
 # Bölümü çekilen serilerde numaralar 1'den ardışık kalsın (id değişmez, okuma defteri korunur).
 for sid in series_ids.values():

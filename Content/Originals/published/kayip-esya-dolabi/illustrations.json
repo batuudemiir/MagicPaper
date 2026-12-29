@@ -1,0 +1,116 @@
+{
+  "styleReference": "published/dudugunu-unutan-tren, dik 2:3 sayfa",
+  "generator": "Muse Image 2 (ElevenLabs), 29 Aralık 2026",
+  "pages": [
+    {
+      "page": 1,
+      "file": "page-01.jpg",
+      "altText": "Tozkar açık dolabın önünde oturuyor. Yerde bir şemsiye, bir tahta kaşık ve uzun parmaklı turuncu bir eldiven var.",
+      "picture": {
+        "ink": "dark",
+        "text": "top",
+        "textEdge": 0.47,
+        "focusX": 0.5
+      }
+    },
+    {
+      "page": 2,
+      "file": "page-02.jpg",
+      "altText": "Tozkar karda yürüyor. Turuncu eldiveni bir sopanın ucunda bayrak gibi taşıyor.",
+      "picture": {
+        "ink": "dark",
+        "text": "top",
+        "textEdge": 0.46,
+        "focusX": 0.5
+      }
+    },
+    {
+      "page": 3,
+      "file": "page-03.jpg",
+      "altText": "Ayşe Teyze'nin elindeki turuncu eldivenin upuzun parmakları sallanıyor. Tozkar ona bakıyor.",
+      "picture": {
+        "ink": "dark",
+        "text": "top",
+        "textEdge": 0.41,
+        "focusX": 0.4
+      }
+    },
+    {
+      "page": 4,
+      "file": "page-04.jpg",
+      "altText": "Profesör Ayı başparmağını kaldırmış, turuncu eldiven yalnız başparmağının üstünde duruyor.",
+      "picture": {
+        "ink": "dark",
+        "text": "top",
+        "textEdge": 0.45,
+        "focusX": 0.7
+      }
+    },
+    {
+      "page": 5,
+      "file": "page-05.jpg",
+      "altText": "Minik ile Mısra çadır gibi duran eldivenin içinden bakıyor. Tozkar karda yatmış onları bekliyor.",
+      "picture": {
+        "ink": "dark",
+        "text": "top",
+        "textEdge": 0.4,
+        "focusX": 0.5
+      }
+    },
+    {
+      "page": 6,
+      "file": "page-06.jpg",
+      "altText": "Porsuk, kirpi ve tavşan eldivenli ellerini gösteriyor. Tozkar turuncu eldiveni kolunun altına almış, bakıyor.",
+      "picture": {
+        "ink": "light",
+        "text": "top",
+        "textEdge": 0.41,
+        "focusX": 0.4
+      }
+    },
+    {
+      "page": 7,
+      "file": "page-07.jpg",
+      "altText": "Trenden iki elinde turuncu eldiven olan bir maymun iniyor. Tozkar başını eğmiş, uzaklaşıyor.",
+      "picture": {
+        "ink": "light",
+        "text": "top",
+        "textEdge": 0.4,
+        "focusX": 0.3
+      }
+    },
+    {
+      "page": 8,
+      "file": "page-08.jpg",
+      "altText": "Maymun tek ayağının üstünde zıplıyor, o ayağında da turuncu eldiven var. Tozkar dönüp bakıyor.",
+      "picture": {
+        "ink": "light",
+        "text": "top",
+        "textEdge": 0.43,
+        "focusX": 0.35
+      }
+    },
+    {
+      "page": 9,
+      "file": "page-09.jpg",
+      "altText": "Maymun bavulun üstünde oturuyor. Tozkar kayıp eldiveni onun ayağına giydiriyor.",
+      "picture": {
+        "ink": "light",
+        "text": "top",
+        "textEdge": 0.44,
+        "focusX": 0.5
+      }
+    },
+    {
+      "page": 10,
+      "file": "page-10.jpg",
+      "altText": "Maymun karın içine oturmuş, dört turuncu eldiveniyle birden el sallıyor. Tozkar gülüyor.",
+      "picture": {
+        "ink": "light",
+        "text": "top",
+        "textEdge": 0.42,
+        "focusX": 0.65
+      }
+    }
+  ]
+}

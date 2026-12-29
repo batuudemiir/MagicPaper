@@ -4,4 +4,6 @@ import Foundation
 struct ClassicPageIllustration: Codable, Equatable {
     let asset: String
     let altText: String
+    /// Varsa resim bütün sayfayı kaplar.
+    var picture: StoryPagePicture? = nil
 }

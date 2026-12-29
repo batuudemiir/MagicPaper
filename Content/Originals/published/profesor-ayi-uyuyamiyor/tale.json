@@ -1,0 +1,30 @@
+{
+  "id": "5BC0E400-28ED-5353-9CF6-A52E9CC0C523",
+  "slug": "profesor-ayi-uyuyamiyor",
+  "title": "Profesör Ayı Uyuyamıyor",
+  "mode": "bedtime",
+  "format": "picture",
+  "ageMin": 3,
+  "ageMax": 4,
+  "minutes": 3,
+  "summary": "Profesör Ayı'nın yastığı kaybolmuş. Arkadaşları ona bir çanta, bir ekmek ve ceviz kadar bir yastık getirir.",
+  "characters": [
+    "Profesör Ayı",
+    "Tozkar",
+    "Ayşe Teyze",
+    "Minik",
+    "Mısra",
+    "Yıldız Treni"
+  ],
+  "pages": [
+    "Kar başladı. Profesör Ayı'nın kış uykusu geldi.\n\nYatağa yattı ama yastığı yoktu.",
+    "Tozkar çantasını verdi. Ayı başını koydu.\n\nÇantanın tokası burnuna battı.",
+    "Ayşe Teyze bir somun ekmek getirdi. Ekmek yumuşacıktı.\n\nAyının karnı guruldadı.",
+    "Ayı ekmeği yedi.\n\nYine yastıksız kaldı.",
+    "Minik ile Mısra kendi yastıklarını getirdi. Yastık ceviz kadardı.\n\nAyı onu kulağının içinde kaybetti.",
+    "Akşam Yıldız Treni geldi. Her akşam \"güm\" diye dururdu.\n\nBu akşam \"puf\" diye durdu.",
+    "Trenin burnunda ayının yastığı duruyordu.\n\nTren artık burnunu çarpmıyordu.",
+    "Ayşe Teyze trene kendi minderini bağladı, Ayı da yastığını geri aldı.\n\nTren giderken düdüğünü kısık çaldı, çünkü Ayı horluyordu."
+  ],
+  "publishDate": "2026-12-29"
+}

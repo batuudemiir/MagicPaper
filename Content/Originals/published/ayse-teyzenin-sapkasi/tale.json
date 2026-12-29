@@ -1,0 +1,30 @@
+{
+  "id": "7621CD2B-6499-589C-A2DC-18C6FFAF8AE1",
+  "slug": "ayse-teyzenin-sapkasi",
+  "title": "Ayşe Teyze'nin Şapkası",
+  "mode": "adventure",
+  "format": "picture",
+  "ageMin": 3,
+  "ageMax": 4,
+  "minutes": 3,
+  "summary": "Ayşe Teyze'nin şapkasına bir kuş yuva yapmış. Yumurtalar düşmesin diye bütün gün hiç eğilmemesi gerekir.",
+  "characters": [
+    "Ayşe Teyze",
+    "Tozkar",
+    "Profesör Ayı",
+    "Minik",
+    "Mısra",
+    "Yıldız Treni"
+  ],
+  "pages": [
+    "Ayşe Teyze sabah şapkasını taktı.\n\nŞapka \"cik\" dedi.",
+    "Tozkar şapkanın içine baktı. \"Sakın eğilme!\" dedi. \"Burada bir kuş yuva yapmış. Eğilirsen yumurtaları düşer.\"",
+    "Ayşe Teyze merdiveni dimdik çıktı. Çorbasını dimdik içti. Çorbanın yarısı kaşıktan döküldü.",
+    "Ayakkabısının bağı çözüldü ama eğilemedi. Bağı Minik ile Mısra bağladı.\n\nFiyonk ikisinden de büyük oldu.",
+    "Akşam tren geldi. Yolcular eğilip selam verdi.\n\nAyşe Teyze dizlerini büktü. Yolcular da dizlerini büktü.",
+    "Gece şapka \"çıt\" dedi. Sonra \"cik, cik, cik\" dedi.\n\nProfesör Ayı parmaklarıyla saydı. Üç yavru!",
+    "Ayşe Teyze çömeldi. Profesör Ayı şapkayı iki eliyle aldı, askıya astı.\n\nAnne kuş yavrularının üstüne oturdu.",
+    "Sabah Ayşe Teyze işe çaydanlığın örgü kılıfıyla geldi. Kılıf başına tam oldu.\n\nEğildi, ayakkabısını kendi bağladı."
+  ],
+  "publishDate": "2026-12-29"
+}

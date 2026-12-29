@@ -1,0 +1,138 @@
+{
+  "styleReference": "published/dudugunu-unutan-tren, dik 2:3 sayfa",
+  "generator": "Muse Image 2 (ElevenLabs), 29 Aralık 2026",
+  "pages": [
+    {
+      "page": 1,
+      "file": "page-01.jpg",
+      "altText": "İnci parmak ucunda yükselmiş, yeşil posta kutusundan deniz fenerli bir kart alıyor. Yanında taşınma kolileri var.",
+      "picture": {
+        "ink": "dark",
+        "text": "top",
+        "textEdge": 0.42,
+        "focusX": 0.3
+      }
+    },
+    {
+      "page": 2,
+      "file": "page-02.jpg",
+      "altText": "Fok iskelede uyuyor. İki balıkçı balık kasasını taşırken parmak ucunda yürüyor.",
+      "picture": {
+        "ink": "dark",
+        "text": "top",
+        "textEdge": 0.41,
+        "focusX": 0.5
+      }
+    },
+    {
+      "page": 3,
+      "file": "page-03.jpg",
+      "altText": "İnci kapıcıya kartı gösteriyor. Kapıcı ellerini iki yana açmış, bilmiyor.",
+      "picture": {
+        "ink": "dark",
+        "text": "top",
+        "textEdge": 0.42,
+        "focusX": 0.8
+      }
+    },
+    {
+      "page": 4,
+      "file": "page-04.jpg",
+      "altText": "Fok başında kaptan kasketiyle yüzüyor. Hasan Kaptan kayıktan kasketine uzanıyor.",
+      "picture": {
+        "ink": "dark",
+        "text": "top",
+        "textEdge": 0.45,
+        "focusX": 0.8
+      }
+    },
+    {
+      "page": 5,
+      "file": "page-05.jpg",
+      "altText": "İnci gece yatağında oturmuş, dalgalı deniz resimli kartı üzgün okuyor.",
+      "picture": {
+        "ink": "light",
+        "text": "top",
+        "textEdge": 0.43,
+        "focusX": 0.6
+      }
+    },
+    {
+      "page": 6,
+      "file": "page-06.jpg",
+      "altText": "İnci masada mektup yazıyor, annesi çayıyla yanında oturuyor. Masada kartlar var.",
+      "picture": {
+        "ink": "dark",
+        "text": "top",
+        "textEdge": 0.41,
+        "focusX": 0.5
+      }
+    },
+    {
+      "page": 7,
+      "file": "page-07.jpg",
+      "altText": "İnci okul çantasıyla posta kutusunun içine bakıyor. Kapağında küçük bir örümcek var.",
+      "picture": {
+        "ink": "dark",
+        "text": "top",
+        "textEdge": 0.43,
+        "focusX": 0.3
+      }
+    },
+    {
+      "page": 8,
+      "file": "page-08.jpg",
+      "altText": "İnci sevinçle zıplıyor, elinde fok ve yavrusunun resmi olan bir kart var.",
+      "picture": {
+        "ink": "dark",
+        "text": "top",
+        "textEdge": 0.43,
+        "focusX": 0.5
+      }
+    },
+    {
+      "page": 9,
+      "file": "page-09.jpg",
+      "altText": "Selma Hanım iskeleden sesleniyor. Büyük fok ona bakıyor, beyaz yavru başka yöne bakıyor.",
+      "picture": {
+        "ink": "dark",
+        "text": "top",
+        "textEdge": 0.4,
+        "focusX": 0.75
+      }
+    },
+    {
+      "page": 10,
+      "file": "page-10.jpg",
+      "altText": "İnci halıda, kartların ortasında oturuyor. Kalın zarfın içinden çıkan notu okuyor.",
+      "picture": {
+        "ink": "dark",
+        "text": "top",
+        "textEdge": 0.41,
+        "focusX": 0.5
+      }
+    },
+    {
+      "page": 11,
+      "file": "page-11.jpg",
+      "altText": "İnci duvardaki mavi çiçekli çiniyi çıkarmış. Çininin yerinde mavi bir cam bilye var.",
+      "picture": {
+        "ink": "dark",
+        "text": "top",
+        "textEdge": 0.43,
+        "focusX": 0.4
+      }
+    },
+    {
+      "page": 12,
+      "file": "page-12.jpg",
+      "altText": "İnci fok yavrusu çizdiği kâğıdı duvardaki boşluğa koyuyor. Cebinde mavi bilye var.",
+      "picture": {
+        "ink": "dark",
+        "text": "top",
+        "textEdge": 0.42,
+        "focusX": 0.5
+      }
+    }
+  ]
+}

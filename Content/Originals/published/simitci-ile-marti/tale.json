@@ -1,0 +1,28 @@
+{
+  "id": "D5D04D3E-F279-5524-BE82-94E3FBF9A8EA",
+  "slug": "simitci-ile-marti",
+  "title": "Simitçi ile Martı",
+  "mode": "adventure",
+  "format": "picture",
+  "ageMin": 5,
+  "ageMax": 6,
+  "minutes": 4,
+  "summary": "Simitçi Salih'in ceketinde hiç düğme yoktur. Bir sabah bir martı simit alır, yerine mavi bir düğme bırakır.",
+  "characters": [
+    "Simitçi Salih",
+    "Martı"
+  ],
+  "pages": [
+    "Simitçi Salih'in ceketinde hiç düğme yoktu.\n\nRüzgâr esince bir eliyle ceketini tutar, öbür eliyle simit satardı.",
+    "Bir sabah tezgâha bir martı kondu. Bir simit kaptı ve uçtu.\n\nYerinde mavi bir düğme kaldı.",
+    "Ertesi sabah yine geldi. Simidi aldı, kırmızı bir düğme bıraktı.\n\nSalih düğmeyi cebine attı.",
+    "Üçüncü sabah bir gazoz kapağı bıraktı. Salih kapağı geri itti.\n\nMartı onu aldı, beyaz bir düğmeyle döndü.",
+    "O akşam Salih düğmeleri ceketine dikti. Mavi, kırmızı, beyaz.\n\nEn alttaki ilik boş kaldı.",
+    "Dördüncü sabah lodos çıktı. Vapurlar durdu.\n\nMartı gelmedi.",
+    "Tezgâhta tek simit kalmıştı. Bir amca onu istedi.\n\n\"O satıldı,\" dedi Salih.",
+    "Öğleden sonra martı geldi. Tüyleri ıslaktı, gagası boştu.\n\nSimide baktı ama almadı.",
+    "Salih simidi önüne itti. \"Bugünkü benden.\"\n\nMartı simidi bitirdi, tezgâhtaki susamları da tek tek topladı.",
+    "Sabah tezgâhta kocaman sarı bir düğme vardı. Salih ceketini ilikledi, iki eliyle simit sattı.\n\nKarşıdaki vapurun kaptanı ise yağmurluğunun düğmesini arıyordu."
+  ],
+  "publishDate": "2026-12-29"
+}

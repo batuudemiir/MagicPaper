@@ -1,3 +1,44 @@
+### 2026-12-29 · claude/project-thread-5nxail · 13-18. resimli masallar (deneme derlemesi)
+
+- Yeni Original'ler, tam sayfa resimli: Kestane'nin Sırtında Ne Var?, Kaç Ay Var? (8'er sayfa), Tarçın'ın Burnu Tıkalı, Simit'in Zili, Kapıyı Kim Çalıyor? (10'ar sayfa), Yanlış Adres (12 sayfa). Uygulamada on sekiz resimli masal oldu.
+- `WORLD.md`: beş arkadaş, yaşlı kaplumbağa, papağan Dümen ve Yanlış Adres'in kişileri eklendi.
+- Batuhan telefonunda görsün diye pakete kondu; uygulamanın boyu yaklaşık 29 MB arttı.
+- YAYIMLANMAZ: ElevenLabs 29 Aralık'ta çocuk uygulaması için onayın yalnız Enterprise anlaşmasıyla verilebileceğini yazdı. Bu masalların resimleri onay gelmeden ya da yeniden çizilmeden App Store'a çıkmamalı.
+- Bakmak için (DEBUG): `-mpDemo YES -mpReaderPreview picture -mpReaderTale simitin-zili -mpReaderPage 0`.
+
+### 2026-12-29 · claude/project-thread-5nxail · Altı resimli masal daha
+
+- Yeni Original'ler, tam sayfa resimli: Çorabın Teki (8 sayfa), Kafiye Bulunamadı, Kayıp Eşya Dolabı, Dedemin Kulağı, Simitçi ile Martı (10'ar sayfa), Üst Kattaki Gürültü (12 sayfa). Uygulamada on iki resimli masal oldu.
+- `WORLD.md`: Apartman kadrosuna Defne, Can ve Melahat Hanım eklendi. Tek masallık kişiler "Karakterler: Mahalle" altında.
+- Beş arkadaş bu masallarda yok; kendi dizilerini alacaklar (Batuhan, 29 Aralık).
+- Uygulamanın boyu yaklaşık 27 MB daha arttı. Bundan sonraki masallar indirilerek gelmeli.
+- Yayından önce: ElevenLabs'in çocuk uygulaması onayı hâlâ bekleniyor.
+- Bakmak için (DEBUG): `-mpDemo YES -mpReaderPreview picture -mpReaderTale simitci-ile-marti -mpReaderPage 0`.
+
+### 2026-12-29 · claude/project-thread-5nxail · Üç yeni resimli masal
+
+- Yeni Original'ler, tam sayfa resimli: Ayşe Teyze'nin Şapkası (8 sayfa), Profesör Ayı Uyuyamıyor (8 sayfa, uyku), Asansördeki Balkabağı (10 sayfa). Uygulamada altı resimli masal oldu.
+- Asansördeki Balkabağı ikinci bir mekânda geçer; kadrosu `WORLD.md`'de "Karakterler: Apartman" altında. Yayıncı bu başlığı da okur.
+- İlk üç resimli masalın metninde Türkçe ve anlam düzeltmeleri; su aygırı masalında nakarat başlıkla aynı oldu ("O Thabi değil!").
+- Uygulamanın boyu yaklaşık 12 MB arttı. Sonraki masallar indirilerek gelmeli.
+- Yayından önce: ElevenLabs'in çocuk uygulaması onayı hâlâ bekleniyor.
+- Bakmak için (DEBUG): `-mpDemo YES -mpReaderPreview picture -mpReaderTale asansordeki-balkabagi -mpReaderPage 0`; bütün masalları açmak için `-mpOpenAllTales YES`.
+- Dosyalar: `Content/Originals`, `Assets.xcassets/Originals`, `classics_catalog.json`, `Scripts/ContentPublisher`.
+
+### 2026-12-27 · claude/project-thread-5nxail · Tam sayfa resimli masal, üç masallık pilot
+
+- Yeni sayfa türü (`picture`): resim bütün sayfayı kaplar, yazı resmin boş bıraktığı yerde ortalı durur. Yazı resme basılı değildir; boyu ayardan gelir, sığmazsa bir küçüğü denenir, sesle okunurken cümle işaretlenir.
+- Bu sayfalarda tepenin yerine küçük sayfa noktaları gelir (`ReaderPageDots`): dokunma, sürükleyip önizleme ve VoiceOver aynı. İleri hep görünür. Düğmeler resmin koyuluğuna uyar.
+- En büyük yazı boylarında resim üstte, yazı kâğıtta. Yatayda açık kitap: solda resim, sağda yazı.
+- Kırmızı Atkıdaki Kar Tanesi sekiz dik resim ve kısa metinle yenilendi. Yeni Original: Düdüğünü Unutan Tren (10 sayfa). Book Dash'ten O Thabi Değil, Su Aygırı! (12 sayfa, CC BY 4.0): künyesi ve logosu masalın sayfasında.
+- İçerik: `illustrations.json` sayfalarına isteğe bağlı `picture` alanı; klasiklerin resmi `Content/Classics/art/<slug>/` altında; `tale.json`'da `format: picture` sayfa başına 2-30 kelime ister.
+- Simülatör turundan sonra: kar tanesinin kolları nokta çubuğunun üstünde kalır; su aygırı masalında kesik omuz, çiçek ve iz düzeldi, Lucy üst düğmelerin altına indi; soru balonu resmin ortasında değil, ileri düğmesinin üstünde; en büyük yazıda şerit resmin dolu yarısını gösterir.
+- Değişmedi: öbür masalların okuma sayfası, tepe, arkadaş, masal sonu, kapaklar. Uygulama hâlâ yalnızca iPhone.
+- Yayından önce: resimler ElevenLabs'te yapıldı; çocuk uygulaması için yazılı onayları henüz yok.
+- Bakmak için (DEBUG): `-mpDemo YES -mpReaderPreview picture -mpReaderTale dudugunu-unutan-tren -mpReaderPage 0`.
+- Test: Mac'te derlendi; `ReaderPageCompositionTests`, `OriginalPageIllustrationTests`, `ClassicsCatalogTests`, `OriginalTalesTests`, `ReaderStoryMappingTests` ve `OriginalsTests` geçti. Simülatörde iPhone 17 Pro ve SE, yatay ve en büyük yazı görüldü. Denenmedi: gerçek telefon, iPad, VoiceOver.
+- Dosyalar: `Screens/StoryReader` (`StoryPageView`, `ReaderPageDots`, `ReaderChrome`, `ReaderPageComposition`), `Models/Story.swift`, `Screens/Gunluk/Model`, `Scripts/ClassicsCatalog`, `Scripts/ContentPublisher`, `Content`.
+
 ### 2026-12-26 · claude/project-thread-e6nf1p · Menü sayfaları ve sekmeler tepe dünyasında
 
 - Sekiz sayfanın tepesinde kendi sahnesi var (Batuhan'ın onayladığı taslak): Okuma yolculuğum haftanın yedi evi, Çıkartma albümüm açık albüm, Masal haritam tabelalı yol, Yeni kelimelerim kelime ağacı, Masal ailem kuklalar, Kitaplık Ragi ile son kitap, Masallar öne çıkan üç kitap, Profil şövaledeki resim ile "Büyükler için" kapısı.

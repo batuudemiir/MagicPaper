@@ -59,3 +59,5 @@ Notlar:
 - Zümrüdüanka için Pogány'nin 1913 çizimleri Commons'ta tek tek yok (yalnızca kitabın PDF'i); onun yerine Simurg minyatürü seçildi. Minyatürde küçük Zal çıplak çizilmiş.
 
 Walter Crane çizimleri 5 Aralık 2026’da eklendi. Bölüm başı çizimlerinden odak kırpıldı, kapak oranına uyması için kâğıt tonunda boşluk eklendi. [1882 baskı kaydı](https://collections.monash.edu/nodes/view/132895).
+
+Book Dash (27 Aralık 2026): `o-thabi-degil-su-aygiri` kapağı ve 12 sayfası Mbongeni Fongoqa, "That's not Thabi, that's a hippopotamus!", 2017, [CC BY 4.0](https://bookdash.org/books/thats-not-thabi-thats-a-hippopotamus). Yatay çift sayfalar dik sayfaya uyarlandı, İngilizce yazı çıkarıldı. Logo ve künye masalın sayfasında görünür ([kullanım koşulları](https://bookdash.org/re-using-the-book-dash-content/)).

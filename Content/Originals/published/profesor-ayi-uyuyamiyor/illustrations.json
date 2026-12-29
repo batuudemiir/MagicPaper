@@ -1,0 +1,92 @@
+{
+  "styleReference": "published/dudugunu-unutan-tren, dik 2:3 sayfa",
+  "generator": "Muse Image 2 (ElevenLabs), 29 Aralık 2026",
+  "pages": [
+    {
+      "page": 1,
+      "file": "page-01.jpg",
+      "altText": "Profesör Ayı yatağında uyanık yatıyor. Başının altında yastık yok, pencerede kar yağıyor.",
+      "picture": {
+        "ink": "light",
+        "text": "top",
+        "textEdge": 0.45,
+        "focusX": 0.2
+      }
+    },
+    {
+      "page": 2,
+      "file": "page-02.jpg",
+      "altText": "Ayı başını Tozkar'ın çantasına koymuş, toka burnuna batıyor. Tozkar yatağın yanında bakıyor.",
+      "picture": {
+        "ink": "light",
+        "text": "top",
+        "textEdge": 0.45,
+        "focusX": 0.7
+      }
+    },
+    {
+      "page": 3,
+      "file": "page-03.jpg",
+      "altText": "Ayı yanağını kocaman bir ekmeğe yaslamış, ekmeği kokluyor. Ayşe Teyze yanında duruyor.",
+      "picture": {
+        "ink": "light",
+        "text": "top",
+        "textEdge": 0.39
+      }
+    },
+    {
+      "page": 4,
+      "file": "page-04.jpg",
+      "altText": "Ayı yatakta oturuyor. Her yeri kırıntı, elinde ekmeğin son parçası var.",
+      "picture": {
+        "ink": "light",
+        "text": "top",
+        "textEdge": 0.39
+      }
+    },
+    {
+      "page": 5,
+      "file": "page-05.jpg",
+      "altText": "Minik ayının başına çıkmış, kulağındaki minicik yastığa bakıyor. Mısra yatakta bekliyor.",
+      "picture": {
+        "ink": "light",
+        "text": "top",
+        "textEdge": 0.4,
+        "focusX": 0.55
+      }
+    },
+    {
+      "page": 6,
+      "file": "page-06.jpg",
+      "altText": "Yıldız Treni karlı istasyonda durmuş, önünden beyaz bir bulut çıkıyor. Ayşe Teyze ile Tozkar bakıyor.",
+      "picture": {
+        "ink": "light",
+        "text": "top",
+        "textEdge": 0.42,
+        "focusX": 0.55
+      }
+    },
+    {
+      "page": 7,
+      "file": "page-07.jpg",
+      "altText": "Trenin önüne kocaman çizgili bir yastık bağlı. Ayı yastığı gösteriyor, Tozkar gülüyor.",
+      "picture": {
+        "ink": "light",
+        "text": "top",
+        "textEdge": 0.41,
+        "focusX": 0.6
+      }
+    },
+    {
+      "page": 8,
+      "file": "page-08.jpg",
+      "altText": "Ayı çizgili yastığına sarılmış uyuyor. Yuvarlak pencereden uzaklaşan tren görünüyor.",
+      "picture": {
+        "ink": "light",
+        "text": "top",
+        "textEdge": 0.4,
+        "focusX": 0.6
+      }
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "id": "749EA2E1-9B3F-5F81-988D-6CD37D4093E1",
+  "slug": "asansordeki-balkabagi",
+  "title": "Asansördeki Balkabağı",
+  "mode": "adventure",
+  "format": "picture",
+  "ageMin": 5,
+  "ageMax": 6,
+  "minutes": 4,
+  "summary": "Nermin Hanım'ın balkabağı asansörün kapısına sıkışır. Komşular çeker, çeker, ama kabak kıpırdamaz.",
+  "characters": [
+    "Nermin Hanım",
+    "Efe",
+    "Kaptan Rıza",
+    "İkizler",
+    "Muzaffer Bey"
+  ],
+  "pages": [
+    "Nermin Hanım pazardan kocaman bir balkabağı getirdi. Kabağı asansöre doğru yuvarladı.",
+    "Kabak kapıya sıkıştı. Ne içeri girdi ne dışarı çıktı.\n\nAsansör \"kapıyı kapatın\" deyip durdu.",
+    "Birinci kattan Efe geldi. Nermin Hanım'ın belinden tuttu.\n\nÇektiler. Olmadı.",
+    "İkinci kattan Kaptan Rıza geldi. Kabağı denizci düğümüyle bağladı. Çektiler.\n\nDüğüm çok güzel oldu, kabak kıpırdamadı.",
+    "Üçüncü kattan ikizler geldi. Kapının kenarına zeytinyağı sürdüler. Biraz da yere döküldü.\n\nÇektiler. Hepsi kaydı.",
+    "Dördüncü kattan Muzaffer Bey indi. \"Asansörü yarım saattir bekliyorum!\" dedi.\n\nKabağı görünce o da ipe geçti.",
+    "Akşam yemeği saati geldi. Efe kabağın etrafında bir tur attı.\n\n\"Çekmeyelim,\" dedi. \"Yiyelim.\"",
+    "Nermin Hanım kabağı orada kesti. Komşular tencerelerini getirdi.\n\nBir dilim ikizlere, iki dilim kaptana, en büyüğü Muzaffer Bey'e.",
+    "Son dilim de çıkınca kapı kapandı. Asansör yukarı çıktı.\n\nİçinde yalnız kabağın sapı vardı.",
+    "O akşam bütün katlar tarçın koktu.\n\nErtesi gün Nermin Hanım pazara yine gitti. Dönüşte yanında iki balkabağı vardı."
+  ],
+  "publishDate": "2026-12-29"
+}

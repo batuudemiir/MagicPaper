@@ -47,6 +47,27 @@ class OriginalIllustrationsTests(unittest.TestCase):
             meta = json.loads((folder / "Contents.json").read_text())
             self.assertEqual(meta["images"][0]["filename"], name + ".jpg")
 
+    def test_full_page_pictures_carry_their_text_settings(self):
+        picture = {"ink": "light", "text": "top", "textEdge": 0.4, "focusX": 0.2}
+        self.manifest([self.entry(1, picture=picture)])
+        self.image(1)
+        result = build_page_illustrations(self.book, "book", 1, self.assets, prefix="classic")
+        self.assertEqual(result, [{"asset": "classic-book-page-01", "altText": "Karlı istasyon.", "picture": picture}])
+
+    def test_rejects_unknown_picture_settings_and_mixed_books(self):
+        good = {"ink": "dark", "text": "top"}
+        for bad in ({"ink": "red", "text": "top"}, {**good, "focusX": 2}, {**good, "extra": 1}):
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                self.manifest([self.entry(1, picture=bad)])
+                self.image(1)
+                build_page_illustrations(self.book, "book", 1, self.assets)
+        self.manifest([self.entry(1, picture=good), self.entry(2)])
+        self.image(1)
+        self.image(2)
+        with self.assertRaises(ValueError):
+            build_page_illustrations(self.book, "book", 2, self.assets)
+        self.assertFalse(self.assets.exists())
+
     def test_rejects_partial_or_wrong_order_before_writing_assets(self):
         for entries in ([self.entry(1)], [self.entry(2), self.entry(1)]):
             with self.subTest(entries=entries):

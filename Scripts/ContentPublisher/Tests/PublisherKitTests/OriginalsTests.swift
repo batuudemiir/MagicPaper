@@ -43,6 +43,11 @@ final class OriginalsTests: XCTestCase {
         try? FileManager.default.removeItem(at: temp)
     }
 
+    func testSecondPlaceCastCountsAsKnownCharacters() {
+        let text = Self.world + "\n\n## Karakterler: Apartman\n\n### Efe\nBirinci katta.\n\n## Ton\n\n### Uyku\n"
+        XCTAssertEqual(WorldBook.characters(in: text), ["Lale", "Pırpır", "Efe"])
+    }
+
     // MARK: - Helpers
 
     static func page(_ words: Int) -> String { Array(repeating: "Lale", count: words).joined(separator: " ") }
@@ -73,6 +78,13 @@ final class OriginalsTests: XCTestCase {
     private let known: Set<String> = ["Lale", "Pırpır"]
 
     // MARK: - Rules
+
+    func testAPictureBookKeepsItsPagesShort() throws {
+        let short = try Self.tale { $0["format"] = "picture"; $0["pages"] = [Self.page(8), Self.page(20), Self.page(12)]; $0["minutes"] = 1 }
+        XCTAssertEqual(short.problems(folder: "fener-masali", characters: known, cover: Self.jpeg), [])
+        let long = try Self.tale { $0["format"] = "picture" }
+        XCTAssertFalse(long.problems(folder: "fener-masali", characters: known, cover: Self.jpeg).isEmpty)
+    }
 
     func testAValidTaleHasNoProblems() throws {
         XCTAssertEqual(try Self.tale().problems(folder: "fener-masali", characters: known, cover: Self.jpeg), [])
