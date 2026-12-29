@@ -22,6 +22,21 @@
 - Test: Mac'te derlendi; `ReaderPageCompositionTests`, `OriginalPageIllustrationTests`, `ClassicsCatalogTests`, `OriginalTalesTests`, `ReaderStoryMappingTests` ve `OriginalsTests` geçti. Simülatörde iPhone 17 Pro ve SE, yatay ve en büyük yazı görüldü. Denenmedi: gerçek telefon, iPad, VoiceOver.
 - Dosyalar: `Screens/StoryReader` (`StoryPageView`, `ReaderPageDots`, `ReaderChrome`, `ReaderPageComposition`), `Models/Story.swift`, `Screens/Gunluk/Model`, `Scripts/ClassicsCatalog`, `Scripts/ContentPublisher`, `Content`.
 
+### 2026-12-26 · claude/project-thread-d7viyx · Özel gün masalları
+
+- Masal Günü, 23 Nisan, yaz tatili ve okula dönüş zamanı gelince masal yazarken kendiliğinden bir seçenek olur. Ebeveyn bir şey eklemez.
+- Doğum günü, okulun ilk günü ve yeni kardeş masalları artık 10 yaşa, ilk düşen diş 8 yaşa kadar yazılıyor.
+- Çocuğun kendi günü listede önce gelir. Geri sayım, bildirim ve güne bağlı rozet yok.
+- "Özel günler" sayfasının altına bir satır eklendi.
+- Test: motor testleri Linux'ta. `SpecialDayTests`'e üç test eklendi; uygulama testleri ve simülatör denenmedi.
+
+### 2026-12-26 · claude/project-thread-d7viyx · Dört yeni masal konusu
+
+- Dinozorlar, Korsanlar, Arabalar ve Prensesler dört yaşta da açık. Her konunun üç mekânı, iki yol arkadaşı ve üç nesnesi var.
+- Dinozorlar kimseyi kovalamaz, korsanlar silah taşımaz, arabalar yarışmaz, prensesler kurtarılmayı beklemez.
+- Dinozorlar, Korsanlar ve Prensesler var olan boyalı dünyaları kullanıyor. Arabalar'ın dünyası, yeni arkadaşlar ve nesneler henüz resimsiz.
+- Test: motor testleri Linux'ta. Uygulama testleri ve simülatör denenmedi.
+
 ### 2026-12-26 · claude/project-thread-lzfe1p · Profili düzenle tepe dünyasında
 
 - Çocuk: "Profilini düzenle" penceresi tam sayfa oldu (`ProfileAvatarPage`). Beş arkadaş ve dört resim tek ekranda, seçilen resim şövalede. Kaydedince resim Profil'deki karta uçar.

@@ -293,251 +293,9 @@
     },
     {
       "blueprintID": "blueprint_threshold_crossing_001",
-      "companionID": "companion_hedgehog_pilot_001",
-      "discoveryID": "object_bell_001",
-      "fingerprint": "44fb3ff82f0cb5f7",
-      "isClean": true,
-      "pages": [
-        {
-          "art": {
-            "altText": "Küçük, gümüş renkli bir çan.",
-            "assetDigest": "135019d641cd0c30077dba84b89485c0ccc247d17369f2699250a17eabff4a4d",
-            "assetRevision": 1,
-            "authoredSourceFingerprint": "692307031b106cee",
-            "bindingPolicyVersion": 2,
-            "bundledFileName": "mp-story-spot-silver-bell-r1.mpart",
-            "catalogVersion": "2.1.0",
-            "hasBundledMetadata": true,
-            "role": "spot",
-            "schemaVersion": 1,
-            "sourceID": "spot.silver-bell",
-            "styleRevision": "gouache-social-v1",
-            "subjectID": "object_bell_001",
-            "subjectState": [
-              "small",
-              "silver",
-              "intact"
-            ],
-            "variantIDs": [
-              "a5_wi_nas_01"
-            ]
-          },
-          "beats": [
-            "notice_anomaly"
-          ],
-          "pageNumber": 1,
-          "provenance": [
-            {
-              "beat": "notice_anomaly",
-              "contexts": [
-                "world"
-              ],
-              "kind": "beat_line",
-              "sourceID": "a5_wi_nas_01",
-              "sourceTextDigest": "eb7694b522053844",
-              "templateID": "corpus_5-6_notice_anomaly",
-              "visual": [
-                {
-                  "presence": "present",
-                  "states": [
-                    "found"
-                  ],
-                  "subject": "discovery",
-                  "subjectID": "object_bell_001"
-                }
-              ],
-              "visualReview": "reviewed"
-            }
-          ],
-          "role": "hook",
-          "text": "Deniz bir salyangozla aynı yöne gidiyordu. Bir adım attı, bekledi. Salyangoz ona yetişti. İkinci adımı atamadan gümüş çan dikkatini çekti.",
-          "variantIDs": [
-            "a5_wi_nas_01"
-          ]
-        },
-        {
-          "beats": [
-            "approach"
-          ],
-          "pageNumber": 2,
-          "provenance": [
-            {
-              "beat": "approach",
-              "contexts": [],
-              "kind": "beat_line",
-              "sourceID": "a5_ap_d03",
-              "sourceTextDigest": "9c85bc3301bb3ace",
-              "templateID": "corpus_5-6_approach"
-            }
-          ],
-          "role": "discovery",
-          "text": "Önce soldan yaklaştı Deniz, sonra sağdan. Soldan küçük görünüyordu, sağdan büyük. Tam ortaya geçti ve bir de oradan baktı.",
-          "variantIDs": [
-            "a5_ap_d03"
-          ]
-        },
-        {
-          "beats": [
-            "meet_companion"
-          ],
-          "pageNumber": 3,
-          "provenance": [
-            {
-              "beat": "meet_companion",
-              "contexts": [
-                "world"
-              ],
-              "kind": "beat_line",
-              "sourceID": "a5_wi_mcs_01",
-              "sourceTextDigest": "889be157bf881ec3",
-              "templateID": "corpus_5-6_meet_companion",
-              "visual": [
-                {
-                  "presence": "present",
-                  "states": [
-                    "greeting"
-                  ],
-                  "subject": "companion",
-                  "subjectID": "companion_hedgehog_pilot_001"
-                }
-              ],
-              "visualReview": "auto"
-            }
-          ],
-          "role": "companion",
-          "text": "Deniz yerde bir delik gördü. \"Orada mısın?\" dedi deliğe. \"Orada yok, burada var,\" dedi bir ses. Kestane adında bir kirpi arkasında duruyordu.",
-          "variantIDs": [
-            "a5_wi_mcs_01"
-          ]
-        },
-        {
-          "beats": [
-            "hesitate"
-          ],
-          "pageNumber": 4,
-          "provenance": [
-            {
-              "beat": "hesitate",
-              "contexts": [],
-              "kind": "beat_line",
-              "sourceID": "hz_s_04",
-              "sourceTextDigest": "1e029fc7f1975258",
-              "templateID": "corpus_5-6_hesitate"
-            }
-          ],
-          "role": "problem",
-          "text": "Orada durdu Deniz. Uzun uzun durdu. Kimse acele ettirmedi, kendisi de etmedi. İçinden \"birazdan\" dedi. Önce biraz daha bakacak, sonra gidecekti.",
-          "variantIDs": [
-            "hz_s_04"
-          ]
-        },
-        {
-          "beats": [
-            "small_step"
-          ],
-          "pageNumber": 5,
-          "provenance": [
-            {
-              "beat": "small_step",
-              "contexts": [],
-              "kind": "beat_line",
-              "sourceID": "ss_s_12",
-              "sourceTextDigest": "589ddce12870e3f5",
-              "templateID": "corpus_5-6_small_step"
-            }
-          ],
-          "role": "attempt",
-          "text": "Deniz bir adım attı ve bir şarkının ilk satırını mırıldandı. Satır bitti, adım da yerindeydi. Bir şey değişmemişti, sadece biraz daha yakındı.",
-          "variantIDs": [
-            "ss_s_12"
-          ]
-        },
-        {
-          "beats": [
-            "find_own_courage"
-          ],
-          "pageNumber": 6,
-          "provenance": [
-            {
-              "beat": "find_own_courage",
-              "contexts": [],
-              "kind": "beat_line",
-              "sourceID": "fc_s_10",
-              "sourceTextDigest": "4528622a21a20790",
-              "templateID": "corpus_5-6_find_own_courage"
-            }
-          ],
-          "role": "challenge",
-          "text": "Kimse onu itmedi, kimse elinden tutmadı. Adımları Deniz kendisi atıyordu ve bunu biliyordu. Yarı yolda fark etti ki artık hiç düşünmüyordu, sadece yürüyordu.",
-          "variantIDs": [
-            "fc_s_10"
-          ]
-        },
-        {
-          "beats": [
-            "succeed"
-          ],
-          "pageNumber": 7,
-          "provenance": [
-            {
-              "beat": "succeed",
-              "contexts": [
-                "world"
-              ],
-              "kind": "beat_line",
-              "sourceID": "a5_wi_scs_03",
-              "sourceTextDigest": "f5c701f2429f0a96",
-              "templateID": "corpus_5-6_succeed"
-            }
-          ],
-          "role": "resolution",
-          "text": "Deniz bittiğini görünce toprağın üstüne oturdu, umurunda değildi. Bir karınca dizine tırmandı. Deniz ona da gösterdi. \"Bak, oldu.\"",
-          "variantIDs": [
-            "a5_wi_scs_03"
-          ]
-        },
-        {
-          "beats": [
-            "self_recognize",
-            "warm_close"
-          ],
-          "pageNumber": 8,
-          "provenance": [
-            {
-              "beat": "self_recognize",
-              "contexts": [],
-              "kind": "beat_line",
-              "sourceID": "sr_p_06",
-              "sourceTextDigest": "f51a23cb6d3f78bb",
-              "templateID": "corpus_5-6_self_recognize"
-            },
-            {
-              "beat": "warm_close",
-              "contexts": [
-                "world"
-              ],
-              "kind": "beat_line",
-              "sourceID": "a5_wi_wcp_03",
-              "sourceTextDigest": "cac14dae3c7062b6",
-              "templateID": "corpus_5-6_warm_close"
-            }
-          ],
-          "role": "emotional_ending",
-          "text": "Dönerken Deniz bir kez daha düşündü. Zor geleni yapmıştı işte. Deniz cebindeki üç taşı yan yana dizdi. En küçüğü en uzaktan gelmişti.",
-          "variantIDs": [
-            "sr_p_06",
-            "a5_wi_wcp_03"
-          ]
-        }
-      ],
-      "seed": "whole-book-art-v1-018",
-      "settingID": "setting_whispering_forest_001"
-    },
-    {
-      "blueprintID": "bp_threshold_joining_002",
-      "companionID": "companion_owl_pilot_001",
+      "companionID": "companion_llama_001",
       "discoveryID": "object_lantern_001",
-      "fingerprint": "bc941951d716ada3",
+      "fingerprint": "461c1a501433047e",
       "isClean": true,
       "pages": [
         {
@@ -545,7 +303,7 @@
             "altText": "Taşıma saplı, camı içinde ışık olan eski mor fener.",
             "assetDigest": "df31cf84b673b91894b8b40584d5cba4731eca2f71b1774e60e4828e0437f574",
             "assetRevision": 1,
-            "authoredSourceFingerprint": "49222596d87060cb",
+            "authoredSourceFingerprint": "822ba61bd49a20a8",
             "bindingPolicyVersion": 2,
             "bundledFileName": "mp-story-spot-old-lantern-r1.mpart",
             "catalogVersion": "2.1.0",
@@ -561,7 +319,7 @@
               "internally-lit"
             ],
             "variantIDs": [
-              "a5_wi_nas_01"
+              "w_cn_na56_01"
             ]
           },
           "beats": [
@@ -575,8 +333,8 @@
                 "world"
               ],
               "kind": "beat_line",
-              "sourceID": "a5_wi_nas_01",
-              "sourceTextDigest": "eb7694b522053844",
+              "sourceID": "w_cn_na56_01",
+              "sourceTextDigest": "5a0990cbb0359e46",
               "templateID": "corpus_5-6_notice_anomaly",
               "visual": [
                 {
@@ -586,301 +344,21 @@
                   ],
                   "subject": "discovery",
                   "subjectID": "object_lantern_001"
-                }
-              ],
-              "visualReview": "reviewed"
-            }
-          ],
-          "role": "hook",
-          "text": "Deniz bir salyangozla aynı yöne gidiyordu. Bir adım attı, bekledi. Salyangoz ona yetişti. İkinci adımı atamadan eski fener dikkatini çekti.",
-          "variantIDs": [
-            "a5_wi_nas_01"
-          ]
-        },
-        {
-          "beats": [
-            "examine"
-          ],
-          "pageNumber": 2,
-          "provenance": [
-            {
-              "beat": "examine",
-              "contexts": [],
-              "kind": "beat_line",
-              "sourceID": "ex_s_light_02",
-              "sourceTextDigest": "f1bcf3cfd74f3824",
-              "templateID": "corpus_5-6_examine",
-              "visual": [
-                {
-                  "presence": "present",
-                  "states": [
-                    "examined"
-                  ],
-                  "subject": "discovery",
-                  "subjectID": "object_lantern_001"
-                }
-              ],
-              "visualReview": "auto"
-            }
-          ],
-          "role": "discovery",
-          "text": "Deniz çömelip eski fener inceledi. Dokunmadı, sadece uzun uzun baktı. Bir tarafı diğerinden çok daha parlaktı. Neden böyle olduğunu çıkaramadı.",
-          "variantIDs": [
-            "ex_s_light_02"
-          ]
-        },
-        {
-          "beats": [
-            "meet_companion",
-            "companion_offers"
-          ],
-          "pageNumber": 3,
-          "provenance": [
-            {
-              "beat": "meet_companion",
-              "contexts": [
-                "world"
-              ],
-              "kind": "beat_line",
-              "sourceID": "a5_wi_mcp_02",
-              "sourceTextDigest": "23ebef3e499b3ffa",
-              "templateID": "corpus_5-6_meet_companion",
-              "visual": [
-                {
-                  "presence": "present",
-                  "states": [
-                    "greeting"
-                  ],
-                  "subject": "companion",
-                  "subjectID": "companion_owl_pilot_001"
-                }
-              ],
-              "visualReview": "auto"
-            },
-            {
-              "beat": "companion_offers",
-              "contexts": [],
-              "kind": "beat_line",
-              "sourceID": "co_p_10",
-              "sourceTextDigest": "8abef49adca3b158",
-              "templateID": "corpus_5-6_companion_offers",
-              "visual": [
-                {
-                  "presence": "present",
-                  "states": [],
-                  "subject": "companion",
-                  "subjectID": "companion_owl_pilot_001"
-                }
-              ],
-              "visualReview": "auto"
-            }
-          ],
-          "role": "companion",
-          "text": "Deniz bir böceği izliyordu. Böceğin öbür yanında Yıldız adında bir baykuş vardı, o da böceği izliyordu. Yıldız yalnızca yönü söyledi. \"Şu taraf daha kısa,\" dedi.",
-          "variantIDs": [
-            "a5_wi_mcp_02",
-            "co_p_10"
-          ]
-        },
-        {
-          "beats": [
-            "hesitate"
-          ],
-          "pageNumber": 4,
-          "provenance": [
-            {
-              "beat": "hesitate",
-              "contexts": [],
-              "kind": "beat_line",
-              "sourceID": "a5_hz_d02",
-              "sourceTextDigest": "591a6112cc12c88c",
-              "templateID": "corpus_5-6_hesitate",
-              "visual": [
-                {
-                  "presence": "present",
-                  "states": [],
-                  "subject": "companion",
-                  "subjectID": "companion_owl_pilot_001"
-                }
-              ],
-              "visualReview": "auto"
-            }
-          ],
-          "role": "problem",
-          "text": "\"Gideceğim,\" dedi Deniz. Biraz bekledi. \"Birazdan gideceğim,\" dedi. Yıldız yanına oturdu. İkisi ayaklarını sallayarak bir süre ileriye baktı.",
-          "variantIDs": [
-            "a5_hz_d02"
-          ]
-        },
-        {
-          "beats": [
-            "prepare"
-          ],
-          "pageNumber": 5,
-          "provenance": [
-            {
-              "beat": "prepare",
-              "contexts": [],
-              "kind": "beat_line",
-              "sourceID": "pr_s_05",
-              "sourceTextDigest": "13b6314a56d971b7",
-              "templateID": "corpus_5-6_prepare"
-            }
-          ],
-          "role": "attempt",
-          "text": "Deniz bir süre sessizce bekledi ve hazırlandı. Aceleye hiç getirmedi. Hazır olmadan başlamanın bir anlamı yoktu, bunu biliyordu.",
-          "variantIDs": [
-            "pr_s_05"
-          ]
-        },
-        {
-          "beats": [
-            "ask_for_help"
-          ],
-          "pageNumber": 6,
-          "provenance": [
-            {
-              "beat": "ask_for_help",
-              "contexts": [],
-              "kind": "beat_line",
-              "sourceID": "ah_s_04",
-              "sourceTextDigest": "228a01c0ad9a6c7f",
-              "templateID": "corpus_5-6_ask_for_help"
-            }
-          ],
-          "role": "challenge",
-          "text": "Sormaya karar vermek, sormaktan daha zordu. Deniz önce karar verdi, sonra sordu. İkisi de ayrı ayrı cesaret istedi.",
-          "variantIDs": [
-            "ah_s_04"
-          ]
-        },
-        {
-          "beats": [
-            "succeed"
-          ],
-          "pageNumber": 7,
-          "provenance": [
-            {
-              "beat": "succeed",
-              "contexts": [
-                "world"
-              ],
-              "kind": "beat_line",
-              "sourceID": "a5_wi_scs_03",
-              "sourceTextDigest": "f5c701f2429f0a96",
-              "templateID": "corpus_5-6_succeed"
-            }
-          ],
-          "role": "resolution",
-          "text": "Deniz bittiğini görünce toprağın üstüne oturdu, umurunda değildi. Bir karınca dizine tırmandı. Deniz ona da gösterdi. \"Bak, oldu.\"",
-          "variantIDs": [
-            "a5_wi_scs_03"
-          ]
-        },
-        {
-          "beats": [
-            "warm_close",
-            "carry_forward"
-          ],
-          "pageNumber": 8,
-          "provenance": [
-            {
-              "beat": "warm_close",
-              "contexts": [
-                "world"
-              ],
-              "kind": "beat_line",
-              "sourceID": "a5_wi_wcp_02",
-              "sourceTextDigest": "8d62951068cfd0d0",
-              "templateID": "corpus_5-6_warm_close"
-            },
-            {
-              "beat": "carry_forward",
-              "contexts": [],
-              "kind": "beat_line",
-              "sourceID": "cf_p_11",
-              "sourceTextDigest": "df9ea32abaec04a0",
-              "templateID": "corpus_5-6_carry_forward"
-            }
-          ],
-          "role": "emotional_ending",
-          "text": "Akşam rüzgârı pencereye vurdu. Deniz o rüzgârı tanıyordu, bütün gün birlikte dolaşmışlardı. Deniz o günden sonra biraz daha yavaş yürüdü. Acele etmeyince daha çok şey görünüyordu.",
-          "variantIDs": [
-            "a5_wi_wcp_02",
-            "cf_p_11"
-          ]
-        }
-      ],
-      "seed": "whole-book-art-v1-009",
-      "settingID": "setting_festival_meadow_001"
-    },
-    {
-      "blueprintID": "blueprint_threshold_crossing_001",
-      "companionID": "companion_city_cat_001",
-      "discoveryID": "object_feather_001",
-      "fingerprint": "c93698c7dd918957",
-      "isClean": true,
-      "pages": [
-        {
-          "art": {
-            "altText": "Turkuaz, lila ve mercan renkli tek kuş tüyü.",
-            "assetDigest": "6d22c1d283463a0605af4800d9a32693a9d6e9f931c0a1824a7bfbd4232935f9",
-            "assetRevision": 1,
-            "authoredSourceFingerprint": "3e736fbdf2feaf99",
-            "bindingPolicyVersion": 2,
-            "bundledFileName": "mp-story-spot-colorful-feather-r1.mpart",
-            "catalogVersion": "2.1.0",
-            "hasBundledMetadata": true,
-            "role": "spot",
-            "schemaVersion": 1,
-            "sourceID": "spot.colorful-feather",
-            "styleRevision": "gouache-social-v1",
-            "subjectID": "object_feather_001",
-            "subjectState": [
-              "single",
-              "turquoise-lilac-coral"
-            ],
-            "variantIDs": [
-              "w_ct_na56_03"
-            ]
-          },
-          "beats": [
-            "notice_anomaly"
-          ],
-          "pageNumber": 1,
-          "provenance": [
-            {
-              "beat": "notice_anomaly",
-              "contexts": [
-                "world"
-              ],
-              "kind": "beat_line",
-              "sourceID": "w_ct_na56_03",
-              "sourceTextDigest": "58254cae4de8341b",
-              "templateID": "corpus_5-6_notice_anomaly",
-              "visual": [
-                {
-                  "presence": "present",
-                  "states": [
-                    "found"
-                  ],
-                  "subject": "discovery",
-                  "subjectID": "object_feather_001"
                 },
                 {
                   "presence": "present",
                   "states": [],
                   "subject": "setting",
-                  "subjectID": "setting_arched_bazaar_001"
+                  "subjectID": "setting_red_roof_town_001"
                 }
               ],
               "visualReview": "reviewed"
             }
           ],
           "role": "hook",
-          "text": "Deniz elinde bir haritayla şehri geziyordu. Haritada her sokak vardı, her köprü, her meydan. Ama Kemerli Çarşı'da haritada olmayan bir şey vardı. Renkli tüy tam karşısında duruyordu.",
+          "text": "Deniz hiç görmediği bir ülkedeydi. Burada insanlar başka bir dilde konuşuyor, başka şarkılar söylüyordu. Pencerelerden bilmediği yemeklerin kokusu geliyordu. Deniz her şeyi merakla dinliyordu. Derken Kırmızı Kiremitli Kasaba'da eski fener dikkatini çekti.",
           "variantIDs": [
-            "w_ct_na56_03"
+            "w_cn_na56_01"
           ]
         },
         {
@@ -893,24 +371,15 @@
               "beat": "approach",
               "contexts": [],
               "kind": "beat_line",
-              "sourceID": "ap_s_03",
-              "sourceTextDigest": "5ca7216875f5c944",
-              "templateID": "corpus_5-6_approach",
-              "visual": [
-                {
-                  "presence": "present",
-                  "states": [],
-                  "subject": "setting",
-                  "subjectID": "setting_arched_bazaar_001"
-                }
-              ],
-              "visualReview": "auto"
+              "sourceID": "a5_ap_d01",
+              "sourceTextDigest": "fc7fde7299b67188",
+              "templateID": "corpus_5-6_approach"
             }
           ],
           "role": "discovery",
-          "text": "Deniz soluğunu tuttu ve ilerledi. Kemerli Çarşı bir anda sessizleşti sanki. Yaklaştıkça kalbi daha hızlı atıyordu, kendisi de duyuyordu.",
+          "text": "Deniz beş adım attı ve durdu. Beş adım daha attı, yine durdu. Sonra çömeldi. Şimdi burnu neredeyse değecekti.",
           "variantIDs": [
-            "ap_s_03"
+            "a5_ap_d01"
           ]
         },
         {
@@ -925,8 +394,8 @@
                 "world"
               ],
               "kind": "beat_line",
-              "sourceID": "a5_ct_mcs_02",
-              "sourceTextDigest": "577c8dc1f1efb57a",
+              "sourceID": "a5_cn_mcs_02",
+              "sourceTextDigest": "006a7c547d431cd7",
               "templateID": "corpus_5-6_meet_companion",
               "visual": [
                 {
@@ -935,16 +404,16 @@
                     "greeting"
                   ],
                   "subject": "companion",
-                  "subjectID": "companion_city_cat_001"
+                  "subjectID": "companion_llama_001"
                 }
               ],
               "visualReview": "auto"
             }
           ],
           "role": "companion",
-          "text": "Deniz bir vitrinin önünde burnunu cama dayamıştı. Yanındaki cama bir burun daha dayandı. Simit adında bir kedi onun gibi keklere bakıyordu. İkisi birden iç çekti.",
+          "text": "Lolo adında bir lama Deniz'in çantasındaki yapıştırmalara bakıyordu. \"Bunların hepsine gittin mi?\" diye sordu. Deniz ilk yapıştırmayı gösterdi ve anlatmaya başladı. Uzun sürecekti.",
           "variantIDs": [
-            "a5_ct_mcs_02"
+            "a5_cn_mcs_02"
           ]
         },
         {
@@ -957,15 +426,15 @@
               "beat": "hesitate",
               "contexts": [],
               "kind": "beat_line",
-              "sourceID": "hz_s_02",
-              "sourceTextDigest": "b24fdad4cb682cc7",
+              "sourceID": "hz_s_06",
+              "sourceTextDigest": "db4584bd9721d160",
               "templateID": "corpus_5-6_hesitate"
             }
           ],
           "role": "problem",
-          "text": "Bir adım attı Deniz, sonra durup düşündü. Burası yeni bir yerdi ve yeni yerlerle önce tanışmak gerekirdi. Tanışmak için de biraz zaman lazımdı.",
+          "text": "Deniz karşıya baktı ve düşündü. Gitmek istiyordu ama nasıl gideceğini henüz bilmiyordu. Bilmediği bir işe acele etmezdi. Biraz daha düşünmeye karar verdi.",
           "variantIDs": [
-            "hz_s_02"
+            "hz_s_06"
           ]
         },
         {
@@ -978,15 +447,15 @@
               "beat": "small_step",
               "contexts": [],
               "kind": "beat_line",
-              "sourceID": "ss_s_02",
-              "sourceTextDigest": "e556e856d675234e",
+              "sourceID": "ss_s_10",
+              "sourceTextDigest": "52d5182ec08834f2",
               "templateID": "corpus_5-6_small_step"
             }
           ],
           "role": "attempt",
-          "text": "Önce parmak ucuyla yokladı Deniz. Sonra bütün ayağını koydu. Tuttu. Hiçbir şey sallanmadı, hiçbir şey kırılmadı. Bir süre öylece durup bekledi.",
+          "text": "Deniz önce bir elini koydu. Sağlamdı. Sonra ağırlığını yavaşça o ele verdi. Yine sağlamdı. Bunu görmek, adımdan bile daha önemliydi.",
           "variantIDs": [
-            "ss_s_02"
+            "ss_s_10"
           ]
         },
         {
@@ -1022,15 +491,15 @@
                 "world"
               ],
               "kind": "beat_line",
-              "sourceID": "a5_ct_scs_02",
-              "sourceTextDigest": "d341013402d077b1",
+              "sourceID": "a5_cn_scs_03",
+              "sourceTextDigest": "51f18080d693ee2c",
               "templateID": "corpus_5-6_succeed"
             }
           ],
           "role": "resolution",
-          "text": "Deniz bitirdiğinde çevresinde küçük bir kalabalık toplanmıştı. Kimse ne olduğunu tam bilmiyordu ama hepsi gülüyordu. Deniz eğilip selam verdi, tıpkı sahnedeki gibi.",
+          "text": "Bitince Deniz durup çevresine baktı. Sabah hiçbir şeyi tanımıyordu. Şimdi bir yolu, bir kapıyı, bir de yaptığı şeyi tanıyordu. Kollarını iki yana açtı ve güldü.",
           "variantIDs": [
-            "a5_ct_scs_02"
+            "a5_cn_scs_03"
           ]
         },
         {
@@ -1044,8 +513,8 @@
               "beat": "self_recognize",
               "contexts": [],
               "kind": "beat_line",
-              "sourceID": "sr_p_04",
-              "sourceTextDigest": "d00904c0539ed80c",
+              "sourceID": "sr_p_08",
+              "sourceTextDigest": "a7131e53d826fe0f",
               "templateID": "corpus_5-6_self_recognize"
             },
             {
@@ -1054,36 +523,38 @@
                 "world"
               ],
               "kind": "beat_line",
-              "sourceID": "w_ct_wc56_02",
-              "sourceTextDigest": "b7989ff9987698c6",
+              "sourceID": "w_cn_wc56_02",
+              "sourceTextDigest": "70b619bd6cd1573e",
               "templateID": "corpus_5-6_warm_close",
               "visual": [
                 {
                   "presence": "present",
-                  "states": [],
-                  "subject": "setting",
-                  "subjectID": "setting_arched_bazaar_001"
+                  "states": [
+                    "glad"
+                  ],
+                  "subject": "companion",
+                  "subjectID": "companion_llama_001"
                 }
               ],
               "visualReview": "auto"
             }
           ],
           "role": "emotional_ending",
-          "text": "İçinden \"ben yaptım\" dedi Deniz. Kimseye söylemedi ama içinde kaldı. Tramvay çan çalarak geldi. Deniz pencereden Kemerli Çarşı'ya son bir kez el salladı.",
+          "text": "Bundan sonrası daha kolay olacaktı. Deniz bunu içinde bir yerde hissetti. Deniz Lolo'ya o ülkenin dilinde teşekkür etti. Doğru söyleyip söylemediğini bilmiyordu ama Lolo gülümsedi.",
           "variantIDs": [
-            "sr_p_04",
-            "w_ct_wc56_02"
+            "sr_p_08",
+            "w_cn_wc56_02"
           ]
         }
       ],
-      "seed": "whole-book-art-v1-003",
-      "settingID": "setting_arched_bazaar_001"
+      "seed": "whole-book-art-v1-018",
+      "settingID": "setting_red_roof_town_001"
     },
     {
-      "blueprintID": "bp_threshold_together_003",
-      "companionID": "companion_bear_001",
-      "discoveryID": "object_flickering_light_001",
-      "fingerprint": "b407756bddafe797",
+      "blueprintID": "bp_threshold_joining_002",
+      "companionID": "companion_parrot_001",
+      "discoveryID": "object_half_notebook_001",
+      "fingerprint": "5e9610df979280e9",
       "isClean": true,
       "pages": [
         {
@@ -1098,8 +569,8 @@
                 "world"
               ],
               "kind": "beat_line",
-              "sourceID": "a5_wi_nas_02",
-              "sourceTextDigest": "be266e9ac536cbd7",
+              "sourceID": "a5_pi_nas_02",
+              "sourceTextDigest": "285a76e44a974e62",
               "templateID": "corpus_5-6_notice_anomaly",
               "visual": [
                 {
@@ -1108,37 +579,37 @@
                     "found"
                   ],
                   "subject": "discovery",
-                  "subjectID": "object_flickering_light_001"
+                  "subjectID": "object_half_notebook_001"
                 }
               ],
               "visualReview": "reviewed"
             }
           ],
           "role": "hook",
-          "text": "Rüzgâr otların üstünde dalga dalga dolaşıyordu. Deniz dalgaların nereye gittiğini merak etti ve arkalarından yürüdü. Dalga bitti. Bittiği yerde titrek bir ışık vardı.",
+          "text": "Korsanlar bir şarkıyı baştan söylüyordu, çünkü herkes başka bir sözü biliyordu. Deniz her sözü \"yo ho\" ile değiştirdi. İkinci \"yo ho\"da yarım kalmış bir gözlem defteri dikkatini çekti.",
           "variantIDs": [
-            "a5_wi_nas_02"
+            "a5_pi_nas_02"
           ]
         },
         {
           "beats": [
-            "approach"
+            "examine"
           ],
           "pageNumber": 2,
           "provenance": [
             {
-              "beat": "approach",
+              "beat": "examine",
               "contexts": [],
               "kind": "beat_line",
-              "sourceID": "a5_ap_d04",
-              "sourceTextDigest": "4077196c5e91d9ba",
-              "templateID": "corpus_5-6_approach"
+              "sourceID": "ex_s_light_04",
+              "sourceTextDigest": "86aa611258826400",
+              "templateID": "corpus_5-6_examine"
             }
           ],
           "role": "discovery",
-          "text": "Deniz ellerini arkasında tuttu, çünkü elleri dokunmak istiyordu. Yavaş yavaş yürüdü. Yanına gelince önce rengine baktı, sonra kenarlarına.",
+          "text": "Deniz etrafında bir tur attı. Her yerden aynı görünmüyordu. Bir yerden bakınca kayboluyor, başka yerden bakınca geri geliyordu.",
           "variantIDs": [
-            "a5_ap_d04"
+            "ex_s_light_04"
           ]
         },
         {
@@ -1154,8 +625,8 @@
                 "world"
               ],
               "kind": "beat_line",
-              "sourceID": "a5_wi_mcp_01",
-              "sourceTextDigest": "aee89cf6f6cead90",
+              "sourceID": "a5_pi_mcp_01",
+              "sourceTextDigest": "2c71613fe9600674",
               "templateID": "corpus_5-6_meet_companion",
               "visual": [
                 {
@@ -1164,7 +635,7 @@
                     "greeting"
                   ],
                   "subject": "companion",
-                  "subjectID": "companion_bear_001"
+                  "subjectID": "companion_parrot_001"
                 }
               ],
               "visualReview": "auto"
@@ -1173,115 +644,316 @@
               "beat": "companion_offers",
               "contexts": [],
               "kind": "beat_line",
-              "sourceID": "co_p_11",
-              "sourceTextDigest": "4501a2a4afdee637",
+              "sourceID": "co_p_08",
+              "sourceTextDigest": "2a38c6f7d128d1ee",
               "templateID": "corpus_5-6_companion_offers",
               "visual": [
                 {
                   "presence": "present",
                   "states": [],
                   "subject": "companion",
-                  "subjectID": "companion_bear_001"
+                  "subjectID": "companion_parrot_001"
                 }
               ],
               "visualReview": "auto"
             }
           ],
           "role": "companion",
-          "text": "Böğürtlen adında bir ayı iki taşın arasından geçmeye çalışıyordu. Deniz taşın birini kenara aldı. \"Çok naziksin,\" dedi Böğürtlen. \"Burada hiçbir şey kolay kolay değişmez,\" dedi Böğürtlen. Sonra sustu.",
+          "text": "Gaga adında bir papağan bir fıçının üstünde oturuyordu. \"Burası kaptan köşkü,\" dedi. Deniz yandaki fıçıya çıktı, o da kaptan oldu. \"Burası akşamları başka olur,\" dedi Gaga. Sesi çok sakindi.",
           "variantIDs": [
-            "a5_wi_mcp_01",
-            "co_p_11"
+            "a5_pi_mcp_01",
+            "co_p_08"
           ]
         },
         {
           "beats": [
-            "commit",
-            "obstacle_raises"
+            "hesitate"
           ],
           "pageNumber": 4,
           "provenance": [
             {
-              "beat": "commit",
-              "contexts": [
-                "world"
-              ],
+              "beat": "hesitate",
+              "contexts": [],
               "kind": "beat_line",
-              "sourceID": "a5_wi_cmp_02",
-              "sourceTextDigest": "68ee9e1fa86c1320",
-              "templateID": "corpus_5-6_commit"
-            },
-            {
-              "beat": "obstacle_raises",
-              "contexts": [
-                "world"
-              ],
-              "kind": "beat_line",
-              "sourceID": "a5_wi_obp_01",
-              "sourceTextDigest": "5cfae3c543d53b47",
-              "templateID": "corpus_5-6_obstacle_raises"
+              "sourceID": "hz_s_02",
+              "sourceTextDigest": "b24fdad4cb682cc7",
+              "templateID": "corpus_5-6_hesitate"
             }
           ],
           "role": "problem",
-          "text": "Deniz paçalarını çorabına soktu. Artık ot da vardı, çamur da, önemli değildi. Ama otlar boyuna geliyordu. Deniz parmak ucunda bile öbür yanı göremiyordu.",
+          "text": "Bir adım attı Deniz, sonra durup düşündü. Burası yeni bir yerdi ve yeni yerlerle önce tanışmak gerekirdi. Tanışmak için de biraz zaman lazımdı.",
           "variantIDs": [
-            "a5_wi_cmp_02",
-            "a5_wi_obp_01"
+            "hz_s_02"
           ]
         },
         {
           "beats": [
-            "first_attempt"
+            "prepare"
           ],
           "pageNumber": 5,
           "provenance": [
             {
-              "beat": "first_attempt",
-              "contexts": [
-                "world"
-              ],
+              "beat": "prepare",
+              "contexts": [],
               "kind": "beat_line",
-              "sourceID": "a5_wi_fas_02",
-              "sourceTextDigest": "bade7c94a669abcb",
-              "templateID": "corpus_5-6_first_attempt"
+              "sourceID": "pr_s_03",
+              "sourceTextDigest": "dd4bd654d740b265",
+              "templateID": "corpus_5-6_prepare"
             }
           ],
           "role": "attempt",
-          "text": "Deniz yere yatıp denedi, karnı ıslandı. Çömelip denedi, dizleri yoruldu. Ayakta denedi, hiçbir şey göremedi. En iyisi yine yere yatmaktı.",
+          "text": "Deniz kendini hazırladı. Derin nefes, düz omuz, sakin yüz. Kimse görmese de içeride bir şeyler yerine oturdu. Artık başlayabilirdi, hazırdı.",
           "variantIDs": [
-            "a5_wi_fas_02"
+            "pr_s_03"
           ]
         },
         {
           "beats": [
-            "cooperative_effort"
+            "ask_for_help"
           ],
           "pageNumber": 6,
           "provenance": [
             {
-              "beat": "cooperative_effort",
+              "beat": "ask_for_help",
               "contexts": [],
               "kind": "beat_line",
-              "sourceID": "ce_s_04",
-              "sourceTextDigest": "0f50563e3abb543b",
-              "templateID": "corpus_5-6_cooperative_effort",
+              "sourceID": "ah_s_06",
+              "sourceTextDigest": "cf37937cd0c0e362",
+              "templateID": "corpus_5-6_ask_for_help"
+            }
+          ],
+          "role": "challenge",
+          "text": "Yardım istemek Deniz'e hiç kolay gelmedi. Yine de istedi, açıkça istedi. O gün öğrendiği en önemli şey buydu.",
+          "variantIDs": [
+            "ah_s_06"
+          ]
+        },
+        {
+          "beats": [
+            "succeed"
+          ],
+          "pageNumber": 7,
+          "provenance": [
+            {
+              "beat": "succeed",
+              "contexts": [
+                "world"
+              ],
+              "kind": "beat_line",
+              "sourceID": "a5_pi_scs_02",
+              "sourceTextDigest": "4e5a444e66cd76f1",
+              "templateID": "corpus_5-6_succeed"
+            }
+          ],
+          "role": "resolution",
+          "text": "Deniz bitirince tayfa ona bir unvan aradı. \"Düğüm Kaptanı\" dediler, \"Büyük Bulucu\" dediler. Deniz sonunda kendi seçti: \"Uykusu Hiç Gelmeyen Kaptan.\"",
+          "variantIDs": [
+            "a5_pi_scs_02"
+          ]
+        },
+        {
+          "beats": [
+            "warm_close",
+            "carry_forward"
+          ],
+          "pageNumber": 8,
+          "provenance": [
+            {
+              "beat": "warm_close",
+              "contexts": [
+                "world"
+              ],
+              "kind": "beat_line",
+              "sourceID": "a5_pi_wcp_01",
+              "sourceTextDigest": "dc55c7a74ca10703",
+              "templateID": "corpus_5-6_warm_close"
+            },
+            {
+              "beat": "carry_forward",
+              "contexts": [],
+              "kind": "beat_line",
+              "sourceID": "cf_p_09",
+              "sourceTextDigest": "f9c46b3c34cf7c83",
+              "templateID": "corpus_5-6_carry_forward"
+            }
+          ],
+          "role": "emotional_ending",
+          "text": "Deniz diş fırçasını dürbün gibi tuttu. Aynada, ağzı köpüklü bir korsan ona bakıyordu. Ertesi sabah Deniz pencereden dışarı baktı. Bu kez acele etmeden, uzun uzun.",
+          "variantIDs": [
+            "a5_pi_wcp_01",
+            "cf_p_09"
+          ]
+        }
+      ],
+      "seed": "whole-book-art-v1-009",
+      "settingID": "setting_lantern_harbor_001"
+    },
+    {
+      "blueprintID": "blueprint_threshold_crossing_001",
+      "companionID": "companion_squirrel_001",
+      "discoveryID": "object_restless_compass_001",
+      "fingerprint": "727c4499fea03fd4",
+      "isClean": true,
+      "pages": [
+        {
+          "beats": [
+            "notice_anomaly"
+          ],
+          "pageNumber": 1,
+          "provenance": [
+            {
+              "beat": "notice_anomaly",
+              "contexts": [
+                "world"
+              ],
+              "kind": "beat_line",
+              "sourceID": "a5_wi_nas_03",
+              "sourceTextDigest": "cf0af794b4947541",
+              "templateID": "corpus_5-6_notice_anomaly",
               "visual": [
                 {
                   "presence": "present",
                   "states": [
-                    "together"
+                    "found"
+                  ],
+                  "subject": "discovery",
+                  "subjectID": "object_restless_compass_001"
+                }
+              ],
+              "visualReview": "reviewed"
+            }
+          ],
+          "role": "hook",
+          "text": "Deniz kuşlara laf yetiştirmeye çalışıyordu. Onlar \"cik\" diyor, o da \"cik\" diyordu. Birden kuşlar sustu. O da sustu, çünkü iğnesi titreyen bir pusula dikkatini çekmişti.",
+          "variantIDs": [
+            "a5_wi_nas_03"
+          ]
+        },
+        {
+          "beats": [
+            "approach"
+          ],
+          "pageNumber": 2,
+          "provenance": [
+            {
+              "beat": "approach",
+              "contexts": [],
+              "kind": "beat_line",
+              "sourceID": "a5_ap_d01",
+              "sourceTextDigest": "fc7fde7299b67188",
+              "templateID": "corpus_5-6_approach"
+            }
+          ],
+          "role": "discovery",
+          "text": "Deniz beş adım attı ve durdu. Beş adım daha attı, yine durdu. Sonra çömeldi. Şimdi burnu neredeyse değecekti.",
+          "variantIDs": [
+            "a5_ap_d01"
+          ]
+        },
+        {
+          "beats": [
+            "meet_companion"
+          ],
+          "pageNumber": 3,
+          "provenance": [
+            {
+              "beat": "meet_companion",
+              "contexts": [
+                "world"
+              ],
+              "kind": "beat_line",
+              "sourceID": "a5_wi_mcs_02",
+              "sourceTextDigest": "f098902d0a983275",
+              "templateID": "corpus_5-6_meet_companion",
+              "visual": [
+                {
+                  "presence": "present",
+                  "states": [
+                    "greeting"
                   ],
                   "subject": "companion",
-                  "subjectID": "companion_bear_001"
+                  "subjectID": "companion_squirrel_001"
                 }
               ],
               "visualReview": "auto"
             }
           ],
-          "role": "challenge",
-          "text": "Tek başına olmuyordu, Deniz bunu görmüştü. Yerini değiştirdi, Böğürtlen'i çağırdı ve ikisi birden denedi. Bu kez oldu. İkisi birden olunca oldu işte.",
+          "role": "companion",
+          "text": "Fındık adında bir sincap yumuşak otların üstüne oturmuştu. Biraz sağa kaydı, sonra biraz daha. Deniz yanına oturdu. İkisi birlikte kaydılar, sonra birbirlerine güldüler.",
           "variantIDs": [
-            "ce_s_04"
+            "a5_wi_mcs_02"
+          ]
+        },
+        {
+          "beats": [
+            "hesitate"
+          ],
+          "pageNumber": 4,
+          "provenance": [
+            {
+              "beat": "hesitate",
+              "contexts": [],
+              "kind": "beat_line",
+              "sourceID": "a5_hz_d04",
+              "sourceTextDigest": "5e3fb930ced04848",
+              "templateID": "corpus_5-6_hesitate",
+              "visual": [
+                {
+                  "presence": "present",
+                  "states": [],
+                  "subject": "companion",
+                  "subjectID": "companion_squirrel_001"
+                }
+              ],
+              "visualReview": "auto"
+            }
+          ],
+          "role": "problem",
+          "text": "Deniz elini göğsüne koydu. Kalbi pıt pıt atıyordu. Fındık dinlemek için eğildi. \"Koşuyor,\" dedi. Deniz güldü ama henüz yürümedi.",
+          "variantIDs": [
+            "a5_hz_d04"
+          ]
+        },
+        {
+          "beats": [
+            "small_step"
+          ],
+          "pageNumber": 5,
+          "provenance": [
+            {
+              "beat": "small_step",
+              "contexts": [],
+              "kind": "beat_line",
+              "sourceID": "ss_s_10",
+              "sourceTextDigest": "52d5182ec08834f2",
+              "templateID": "corpus_5-6_small_step"
+            }
+          ],
+          "role": "attempt",
+          "text": "Deniz önce bir elini koydu. Sağlamdı. Sonra ağırlığını yavaşça o ele verdi. Yine sağlamdı. Bunu görmek, adımdan bile daha önemliydi.",
+          "variantIDs": [
+            "ss_s_10"
+          ]
+        },
+        {
+          "beats": [
+            "find_own_courage"
+          ],
+          "pageNumber": 6,
+          "provenance": [
+            {
+              "beat": "find_own_courage",
+              "contexts": [],
+              "kind": "beat_line",
+              "sourceID": "fc_s_12",
+              "sourceTextDigest": "62149bb98e3fb640",
+              "templateID": "corpus_5-6_find_own_courage"
+            }
+          ],
+          "role": "challenge",
+          "text": "Deniz karşıya baktı. Karşısı hâlâ aynıydı, hiçbir şey kolaylaşmamıştı. Ama Deniz'in içinde bir şey sağlamlaşmıştı. O sağlam şeye yaslanıp yürüdü.",
+          "variantIDs": [
+            "fc_s_12"
           ]
         },
         {
@@ -1309,6 +981,280 @@
         },
         {
           "beats": [
+            "self_recognize",
+            "warm_close"
+          ],
+          "pageNumber": 8,
+          "provenance": [
+            {
+              "beat": "self_recognize",
+              "contexts": [],
+              "kind": "beat_line",
+              "sourceID": "sr_p_04",
+              "sourceTextDigest": "d00904c0539ed80c",
+              "templateID": "corpus_5-6_self_recognize"
+            },
+            {
+              "beat": "warm_close",
+              "contexts": [
+                "world"
+              ],
+              "kind": "beat_line",
+              "sourceID": "a5_wi_wcp_03",
+              "sourceTextDigest": "cac14dae3c7062b6",
+              "templateID": "corpus_5-6_warm_close"
+            }
+          ],
+          "role": "emotional_ending",
+          "text": "İçinden \"ben yaptım\" dedi Deniz. Kimseye söylemedi ama içinde kaldı. Deniz cebindeki üç taşı yan yana dizdi. En küçüğü en uzaktan gelmişti.",
+          "variantIDs": [
+            "sr_p_04",
+            "a5_wi_wcp_03"
+          ]
+        }
+      ],
+      "seed": "whole-book-art-v1-003",
+      "settingID": "setting_bridge_001"
+    },
+    {
+      "blueprintID": "bp_threshold_together_003",
+      "companionID": "companion_princess_001",
+      "discoveryID": "object_half_invitation_001",
+      "fingerprint": "3e33c90219876f71",
+      "isClean": true,
+      "pages": [
+        {
+          "beats": [
+            "notice_anomaly"
+          ],
+          "pageNumber": 1,
+          "provenance": [
+            {
+              "beat": "notice_anomaly",
+              "contexts": [
+                "world"
+              ],
+              "kind": "beat_line",
+              "sourceID": "a5_pa_nas_01",
+              "sourceTextDigest": "1a5046860e99da91",
+              "templateID": "corpus_5-6_notice_anomaly",
+              "visual": [
+                {
+                  "presence": "present",
+                  "states": [
+                    "found"
+                  ],
+                  "subject": "discovery",
+                  "subjectID": "object_half_invitation_001"
+                }
+              ],
+              "visualReview": "reviewed"
+            }
+          ],
+          "role": "hook",
+          "text": "Sarayda herkes birbirine eğilerek selam veriyordu. Deniz bir şövalye heykeline bile eğildi. Heykel selam vermedi. Deniz doğrulurken heykelin ayağının dibinde yarım kalmış bir davetiye göründü.",
+          "variantIDs": [
+            "a5_pa_nas_01"
+          ]
+        },
+        {
+          "beats": [
+            "approach"
+          ],
+          "pageNumber": 2,
+          "provenance": [
+            {
+              "beat": "approach",
+              "contexts": [],
+              "kind": "beat_line",
+              "sourceID": "ap_s_04",
+              "sourceTextDigest": "8a7932a01f62a192",
+              "templateID": "corpus_5-6_approach"
+            }
+          ],
+          "role": "discovery",
+          "text": "Yaklaşmak kolay değildi ama Deniz yine de yaklaştı. Durdu, baktı, bir adım daha attı. Şimdi elini uzatsa rahatça dokunabilirdi ona.",
+          "variantIDs": [
+            "ap_s_04"
+          ]
+        },
+        {
+          "beats": [
+            "meet_companion",
+            "companion_offers"
+          ],
+          "pageNumber": 3,
+          "provenance": [
+            {
+              "beat": "meet_companion",
+              "contexts": [
+                "world"
+              ],
+              "kind": "beat_line",
+              "sourceID": "a5_pa_mcp_01",
+              "sourceTextDigest": "80faa38980bd456e",
+              "templateID": "corpus_5-6_meet_companion",
+              "visual": [
+                {
+                  "presence": "present",
+                  "states": [
+                    "greeting"
+                  ],
+                  "subject": "companion",
+                  "subjectID": "companion_princess_001"
+                }
+              ],
+              "visualReview": "auto"
+            },
+            {
+              "beat": "companion_offers",
+              "contexts": [],
+              "kind": "beat_line",
+              "sourceID": "a5_cv_d01",
+              "sourceTextDigest": "512aa6aec7005182",
+              "templateID": "corpus_5-6_companion_offers",
+              "visual": [
+                {
+                  "presence": "present",
+                  "states": [],
+                  "subject": "companion",
+                  "subjectID": "companion_princess_001"
+                }
+              ],
+              "visualReview": "auto"
+            }
+          ],
+          "role": "companion",
+          "text": "Prenses Lale adında bir prenses yüksek sesle esnedi, sonra çevresine baktı. \"Duydun mu?\" dedi. Deniz esneyerek cevap verdi. \"Ben alttan bakarım, sen üstten bak,\" dedi Prenses Lale.",
+          "variantIDs": [
+            "a5_pa_mcp_01",
+            "a5_cv_d01"
+          ]
+        },
+        {
+          "beats": [
+            "commit",
+            "obstacle_raises"
+          ],
+          "pageNumber": 4,
+          "provenance": [
+            {
+              "beat": "commit",
+              "contexts": [
+                "world"
+              ],
+              "kind": "beat_line",
+              "sourceID": "a5_pa_cmp_03",
+              "sourceTextDigest": "27a122f17ac996fe",
+              "templateID": "corpus_5-6_commit"
+            },
+            {
+              "beat": "obstacle_raises",
+              "contexts": [
+                "world"
+              ],
+              "kind": "beat_line",
+              "sourceID": "a5_pa_obp_01",
+              "sourceTextDigest": "442417ed0332d73a",
+              "templateID": "corpus_5-6_obstacle_raises"
+            }
+          ],
+          "role": "problem",
+          "text": "Borazancı hazır mısın diye baktı. Deniz başını salladı. Tüü, tüü, başlamışlardı. Ama saray kuralları kitabı kocamandı. Deniz daha kapağını kaldırırken yoruldu.",
+          "variantIDs": [
+            "a5_pa_cmp_03",
+            "a5_pa_obp_01"
+          ]
+        },
+        {
+          "beats": [
+            "first_attempt"
+          ],
+          "pageNumber": 5,
+          "provenance": [
+            {
+              "beat": "first_attempt",
+              "contexts": [
+                "world"
+              ],
+              "kind": "beat_line",
+              "sourceID": "a5_pa_fas_03",
+              "sourceTextDigest": "deef4c88213bced6",
+              "templateID": "corpus_5-6_first_attempt",
+              "visual": [
+                {
+                  "presence": "present",
+                  "states": [],
+                  "subject": "companion",
+                  "subjectID": "companion_princess_001"
+                }
+              ],
+              "visualReview": "auto"
+            }
+          ],
+          "role": "attempt",
+          "text": "Deniz uzun bir halının altına baktı. Halıyı kaldırdı, kaldırdı, halı bitmedi. Sonunda kendisi rulonun içinde kaldı. Prenses Lale onu açmak için öbür uçtan çekti.",
+          "variantIDs": [
+            "a5_pa_fas_03"
+          ]
+        },
+        {
+          "beats": [
+            "cooperative_effort"
+          ],
+          "pageNumber": 6,
+          "provenance": [
+            {
+              "beat": "cooperative_effort",
+              "contexts": [],
+              "kind": "beat_line",
+              "sourceID": "ce_s_06",
+              "sourceTextDigest": "da5b9e096157de55",
+              "templateID": "corpus_5-6_cooperative_effort",
+              "visual": [
+                {
+                  "presence": "present",
+                  "states": [
+                    "together"
+                  ],
+                  "subject": "companion",
+                  "subjectID": "companion_princess_001"
+                }
+              ],
+              "visualReview": "auto"
+            }
+          ],
+          "role": "challenge",
+          "text": "Deniz hangi taraftan tutulacağını söyledi, Prenses Lale hemen oradan tuttu. İkisi aynı anda asıldı. Tek bir kişi olsa hiç kıpırdamazdı, ikisi olunca kıpırdadı.",
+          "variantIDs": [
+            "ce_s_06"
+          ]
+        },
+        {
+          "beats": [
+            "succeed"
+          ],
+          "pageNumber": 7,
+          "provenance": [
+            {
+              "beat": "succeed",
+              "contexts": [
+                "world"
+              ],
+              "kind": "beat_line",
+              "sourceID": "a5_pa_scs_01",
+              "sourceTextDigest": "7425b5b865051039",
+              "templateID": "corpus_5-6_succeed"
+            }
+          ],
+          "role": "resolution",
+          "text": "Oldu! Borazancı sevinçten borazanı ters üfledi, içinden küçük bir top çıktı. Kaç yıldır orada duruyormuş. Deniz topu aldı ve ona iki kere havada takla attırdı.",
+          "variantIDs": [
+            "a5_pa_scs_01"
+          ]
+        },
+        {
+          "beats": [
             "warm_close",
             "self_recognize"
           ],
@@ -1320,31 +1266,31 @@
                 "world"
               ],
               "kind": "beat_line",
-              "sourceID": "a5_wi_wcp_03",
-              "sourceTextDigest": "cac14dae3c7062b6",
+              "sourceID": "a5_pa_wcp_03",
+              "sourceTextDigest": "e79709a1f0722d42",
               "templateID": "corpus_5-6_warm_close"
             },
             {
               "beat": "self_recognize",
               "contexts": [],
               "kind": "beat_line",
-              "sourceID": "sr_p_08",
-              "sourceTextDigest": "a7131e53d826fe0f",
+              "sourceID": "sr_p_06",
+              "sourceTextDigest": "f51a23cb6d3f78bb",
               "templateID": "corpus_5-6_self_recognize"
             }
           ],
           "role": "emotional_ending",
-          "text": "Deniz cebindeki üç taşı yan yana dizdi. En küçüğü en uzaktan gelmişti. Bundan sonrası daha kolay olacaktı. Deniz bunu içinde bir yerde hissetti.",
+          "text": "Deniz o akşam diş fırçasını borazan yaptı. Üç kez çaldı ve köpükler uçtu. Dönerken Deniz bir kez daha düşündü. Zor geleni yapmıştı işte.",
           "variantIDs": [
-            "a5_wi_wcp_03",
-            "sr_p_08"
+            "a5_pa_wcp_03",
+            "sr_p_06"
           ]
         }
       ],
       "seed": "whole-book-art-v1-076",
-      "settingID": "setting_whispering_forest_001"
+      "settingID": "setting_hundred_window_palace_001"
     }
   ],
   "schemaVersion": 1,
-  "scope": "synthetic_composer_mapper_fixture_recomposed_2026_12_25"
+  "scope": "synthetic_composer_mapper_fixture_recomposed_2026_12_26"
 }

@@ -80,11 +80,14 @@ struct ReviewedDiscoveryArtPolicy {
                     sourceCount: 20, supportCount: 4, blueprintCount: 3),
         "491179b0659fc26eca427a0953be5115c2fce9c902b63753d9a6fddc50ecd58a":
             Edition(reviewID: "manual-isolated-discoveries-wave4-2026-12-25", entryCount: 20,
-                    sourceCount: 145, supportCount: 33, blueprintCount: 4)
+                    sourceCount: 145, supportCount: 33, blueprintCount: 4),
+        "1e1d02950cf33d7e87081051b96aeae9de8aa1f5d1ebbac7c20a1cb5e483a75d":
+            Edition(reviewID: "manual-isolated-discoveries-wave5-2026-12-26", entryCount: 20,
+                    sourceCount: 197, supportCount: 45, blueprintCount: 4)
     ]
 
     static let bundled: Self? = {
-        guard let url = Bundle.main.url(forResource: "reviewed-discovery-art-wave4-v2", withExtension: "json"),
+        guard let url = Bundle.main.url(forResource: "reviewed-discovery-art-wave5-v2", withExtension: "json"),
               let data = try? Data(contentsOf: url) else { return nil }
         return load(data: data, validateFile: validatesBundledImage)
     }()

@@ -1207,6 +1207,292 @@
       "natureRequire": [
         "person"
       ]
+    },
+    {
+      "id": "a7_di_fas_01",
+      "text": "{{child.name}} uzun bir dalı kaldıraç yaptı. Bir ucunu taşa dayadı, öbür ucuna asıldı. Dal esnedi, esnedi ve {{child.name}}'i olduğu gibi yaprak yığınına bıraktı. Taş hiç oralı olmadı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "dinosaur"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_di_fas_01"
+    },
+    {
+      "id": "a7_di_fas_02",
+      "text": "Yardımı büyüklerden istemek akıllıca görünüyordu. {{child.name}} yaprak gösterdi, el salladı, ıslık çaldı. Dinozorlar yaprağı yedi, ıslığı dinledi ve uyumaya geri döndü.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "dinosaur"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_di_fas_02"
+    },
+    {
+      "id": "a7_di_fas_03",
+      "text": "{{child.name}} izleri okuyup sırayı buldu, sandı. Buldukları iki ayrı dinozorun iziydi, birbirine karışmıştı. Yarım saat sonra başladıkları yerdeydiler. Üstelik artık kendi izleri de işin içindeydi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "dinosaur"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_di_fas_03"
+    },
+    {
+      "id": "a7_di_fap_01",
+      "text": "{{child.name}} yaprak saplarından bir ip ördü. İp güzeldi, sağlam değildi. İlk çekişte koptu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "dinosaur"
+      ],
+      "lengthClass": "paired",
+      "move": "a7_di_fap_01"
+    },
+    {
+      "id": "a7_di_fap_02",
+      "text": "{{child.name}} boyunu uzatmak için iki taş üst üste koydu. Taşlardan biri kaplumbağa çıktı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "dinosaur"
+      ],
+      "lengthClass": "paired",
+      "move": "a7_di_fap_02"
+    },
+    {
+      "id": "a7_di_fap_03",
+      "text": "{{child.name}} yeri dinleyip yönünü seçti. Ayak sesleri doğruydu, ama başkasınındı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "dinosaur"
+      ],
+      "lengthClass": "paired",
+      "move": "a7_di_fap_03"
+    },
+    {
+      "id": "a7_pi_fas_01",
+      "text": "{{child.name}} bir makara düzeni kurdu. Halat yukarı çıktı, aşağı indi, bir kancadan geçti. Çekince kalkan şey kendi çantası oldu. Çanta tepede sallandı, {{child.name}} aşağıdan ona baktı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "pirate"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_pi_fas_01"
+    },
+    {
+      "id": "a7_pi_fas_02",
+      "text": "{{child.name}} şifredeki her harfi bir sonrakiyle değiştirdi. Ortaya \"paspas\" çıktı. İkisi de paspasın altına baktı. Yalnızca toz vardı, bir de geçen yazdan kalma bir çekirdek.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "pirate"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_pi_fas_02"
+    },
+    {
+      "id": "a7_pi_fas_03",
+      "text": "{{child.name}} tayfayı sıraya dizdi ve herkese bir iş verdi. Herkes işini çok iyi yaptı, ama hepsi aynı işi yaptı. Ortada altı fıçı, sıfır halat vardı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "pirate"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_pi_fas_03"
+    },
+    {
+      "id": "a7_pi_fap_01",
+      "text": "{{child.name}} haritadaki palmiyeyi aradı. Çizilen palmiye değil, kaptanın saç modeliymiş.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "pirate"
+      ],
+      "lengthClass": "paired",
+      "move": "a7_pi_fap_01"
+    },
+    {
+      "id": "a7_pi_fap_02",
+      "text": "{{child.name}} düğümü bir çivi ucuyla gevşetti. Düğüm açıldı, yanındaki üç düğüm sıkıştı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "pirate"
+      ],
+      "lengthClass": "paired",
+      "move": "a7_pi_fap_02"
+    },
+    {
+      "id": "a7_pi_fap_03",
+      "text": "{{child.name}} fenerle işaret yolladı. Karşıdan cevap geldi: \"Anlamadık, bir daha.\"",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "pirate"
+      ],
+      "lengthClass": "paired",
+      "move": "a7_pi_fap_03"
+    },
+    {
+      "id": "a7_ca_fas_01",
+      "text": "{{child.name}} parçaları söktüğü sırayla yan yana dizdi. Akıllıcaydı. Sonra rüzgâr esti ve bir gazete kâğıdı hepsinin üstünden geçti. Sıra artık rüzgârın sırasıydı. {{child.name}} derin bir iç çekti.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "car"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_ca_fas_01"
+    },
+    {
+      "id": "a7_ca_fas_02",
+      "text": "{{child.name}} bir ip, bir çengel ve iki tekerlekle küçük bir çekici kurdu. Çekici çok iyi çekti, ama kendini. Üç tur attı ve gelip {{child.name}}'in ayağının dibinde durdu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "car"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_ca_fas_02"
+    },
+    {
+      "id": "a7_ca_fas_03",
+      "text": "Haritaya göre iki sokak vardı, birini seçtiler. Sokağın sonunda bir araba uyuyordu, horlaması motor sesi gibiydi. Geri döndüler, hem de parmak ucunda ve tekerlek ucunda.",
+      "requiredSlots": [],
+      "settingTags": [
+        "car"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_ca_fas_03"
+    },
+    {
+      "id": "a7_ca_fap_01",
+      "text": "{{child.name}} vidayı çevirdi, vida çevirmeyi de çevirdi. Sonunda ikisi birlikte dönüyordu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "car"
+      ],
+      "lengthClass": "paired",
+      "move": "a7_ca_fap_01"
+    },
+    {
+      "id": "a7_ca_fap_02",
+      "text": "{{child.name}} lekeyi sildi, altından başka bir renk çıktı. Onu da sildi, bir renk daha.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "car"
+      ],
+      "lengthClass": "paired",
+      "move": "a7_ca_fap_02"
+    },
+    {
+      "id": "a7_ca_fap_03",
+      "text": "{{child.name}} en uzun tahtayı seçti. Tahta köşeden dönmedi, onlar da dönemedi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "car"
+      ],
+      "lengthClass": "paired",
+      "move": "a7_ca_fap_03"
+    },
+    {
+      "id": "a7_pa_fas_01",
+      "text": "{{child.name}} yardım için sarayın en bilge kişisini buldu. Bilge uzun uzun düşündü, sakalını okşadı ve \"Gözlüğümü gördünüz mü?\" dedi. Gözlüğü bulmaları bütün öğleni aldı. Soruyu sormaya vakit kalmadı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "palace"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_pa_fas_01"
+    },
+    {
+      "id": "a7_pa_fas_02",
+      "text": "{{child.name}} yolu geçerken yere kurdele bağladı ki geri dönebilsinler. Dönüşte kurdele yoktu. Arkalarından gelen saray kedisi hepsini toplamış, boynuna dolamıştı. Kedi halinden çok memnundu, onlar ise kaybolmuştu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "palace"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_pa_fas_02"
+    },
+    {
+      "id": "a7_pa_fas_03",
+      "text": "Kitaptaki tarife göre üç kez çevirmek gerekiyordu. {{child.name}} üç kez çevirdi. Fıskiye coştu, bir çan çaldı, bir perde açıldı. Hiçbiri aradıkları şey değildi ama perde güzeldi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "palace"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_pa_fas_03"
+    },
+    {
+      "id": "a7_pa_fap_01",
+      "text": "{{child.name}} mektubu en kibar sözlerle yazdı. Cevap geldi: \"Ne demek istediğiniz anlaşılmadı.\"",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "palace"
+      ],
+      "lengthClass": "paired",
+      "move": "a7_pa_fap_01"
+    },
+    {
+      "id": "a7_pa_fap_02",
+      "text": "{{child.name}} kocaman anahtarla uğraştı. Anahtar açmak için değil, duvara asmak içinmiş.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "palace"
+      ],
+      "lengthClass": "paired",
+      "move": "a7_pa_fap_02"
+    },
+    {
+      "id": "a7_pa_fap_03",
+      "text": "{{child.name}} üç kapıdan ortadakini seçti. Arkasında aynı üç kapı bir daha duruyordu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "palace"
+      ],
+      "lengthClass": "paired",
+      "move": "a7_pa_fap_03"
     }
   ]
 }

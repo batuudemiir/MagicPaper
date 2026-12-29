@@ -905,6 +905,286 @@
       ],
       "lengthClass": "solo",
       "move": "a3_re_fas_02"
+    },
+    {
+      "id": "a3_di_fap_01",
+      "text": "{{child.name}} dinozor gibi itti. \"Gıııır!\" Ama olmadı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "dinosaur"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_di_fap_01"
+    },
+    {
+      "id": "a3_di_fap_02",
+      "text": "Önce taşın arkasına baktılar. Orada bir dinozor kuyruğu vardı.",
+      "requiredSlots": [],
+      "settingTags": [
+        "dinosaur"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_di_fap_02"
+    },
+    {
+      "id": "a3_di_fap_03",
+      "text": "{{child.name}} koca bir yaprakla denedi. Yaprak ikiye katlandı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "dinosaur"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_di_fap_03"
+    },
+    {
+      "id": "a3_di_fas_01",
+      "text": "{{child.name}} iki eliyle çekti. Bir, iki, üç! Olmadı. Uzun boyunlu dinozor da başını iki yana salladı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "dinosaur"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_di_fas_01"
+    },
+    {
+      "id": "a3_di_fas_02",
+      "text": "{{child.name}} yaprakla üstünü silmek istedi. Yaprak toz doluydu. Şimdi her yer daha tozluydu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "dinosaur"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_di_fas_02"
+    },
+    {
+      "id": "a3_di_fas_03",
+      "text": "{{child.name}} dinozora sordu. Dinozor \"Mööö\" dedi. {{child.name}} bir daha sordu. Dinozor yine \"Mööö\" dedi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "dinosaur"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_di_fas_03"
+    },
+    {
+      "id": "a3_pi_fap_01",
+      "text": "{{child.name}} halatı çekti. Halat uzadı, uzadı, bitmedi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "pirate"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_pi_fap_01"
+    },
+    {
+      "id": "a3_pi_fap_02",
+      "text": "Önce fıçıya baktılar. Fıçıda bir martı vardı.",
+      "requiredSlots": [],
+      "settingTags": [
+        "pirate"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_pi_fap_02"
+    },
+    {
+      "id": "a3_pi_fap_03",
+      "text": "{{child.name}} dürbünle baktı. Dürbünü ters tutmuştu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "pirate"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_pi_fap_03"
+    },
+    {
+      "id": "a3_pi_fas_01",
+      "text": "\"Heyamola!\" dedi {{child.name}} ve çekti. \"Heyamola!\" dedi, bir daha çekti. Düğüm daha da sıkı oldu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "pirate"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_pi_fas_01"
+    },
+    {
+      "id": "a3_pi_fas_02",
+      "text": "{{child.name}} bir düğüm attı. Düğüm çözüldü. Bir tane daha attı. O da çözüldü.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "pirate"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_pi_fas_02"
+    },
+    {
+      "id": "a3_pi_fas_03",
+      "text": "{{child.name}} şifreyi söyledi. \"Açıl!\" Olmadı. \"Lütfen açıl!\" dedi. Bu daha kibardı ama yine olmadı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "pirate"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_pi_fas_03"
+    },
+    {
+      "id": "a3_ca_fap_01",
+      "text": "{{child.name}} itti. Tekerlek döndü ama yer değişmedi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "car"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_ca_fap_01"
+    },
+    {
+      "id": "a3_ca_fap_02",
+      "text": "{{child.name}} korna çaldı. Hiçbir şey olmadı. Düüüt!",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "car"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_ca_fap_02"
+    },
+    {
+      "id": "a3_ca_fap_03",
+      "text": "Önce büyük kutuya baktılar. İçinden küçük kutu çıktı.",
+      "requiredSlots": [],
+      "settingTags": [
+        "car"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_ca_fap_03"
+    },
+    {
+      "id": "a3_ca_fas_01",
+      "text": "{{child.name}} tekerleği yuvarladı. Tekerlek gitti, gitti, pat diye yan yattı. Bir daha yuvarladı. Yine yattı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "car"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_ca_fas_01"
+    },
+    {
+      "id": "a3_ca_fas_02",
+      "text": "{{child.name}} bezle sildi. Leke büyüdü. Bir daha sildi. Şimdi burnunda da leke vardı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "car"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_ca_fas_02"
+    },
+    {
+      "id": "a3_ca_fas_03",
+      "text": "{{child.name}} bir vida buldu. Onu çevirdi, çevirdi. Yanlış yana çeviriyordu. Vida elinde kaldı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "car"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_ca_fas_03"
+    },
+    {
+      "id": "a3_pa_fap_01",
+      "text": "{{child.name}} \"Açıl!\" dedi. Hiçbir şey açılmadı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "palace"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_pa_fap_01"
+    },
+    {
+      "id": "a3_pa_fap_02",
+      "text": "Önce tahtın altına baktılar. Kralın terliği oradaydı.",
+      "requiredSlots": [],
+      "settingTags": [
+        "palace"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_pa_fap_02"
+    },
+    {
+      "id": "a3_pa_fap_03",
+      "text": "{{child.name}} çok kibar istedi. Kibardı ama olmadı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "palace"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_pa_fap_03"
+    },
+    {
+      "id": "a3_pa_fas_01",
+      "text": "{{child.name}} parmak ucunda yürüdü. Tıp, tıp, tıp. Sonra pelerinine bastı. Pat! Baştan başladı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "palace"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_pa_fas_01"
+    },
+    {
+      "id": "a3_pa_fas_02",
+      "text": "{{child.name}} bir anahtar buldu. Kapıya soktu, dönmedi. Ters soktu, dönmedi. Anahtar bir dolabınmış.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "palace"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_pa_fas_02"
+    },
+    {
+      "id": "a3_pa_fas_03",
+      "text": "{{child.name}} kuleyi küplerden yaptı. Bir küp, iki küp, üç küp. Kule eğildi, eğildi. Pat!",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "palace"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_pa_fas_03"
     }
   ]
 }

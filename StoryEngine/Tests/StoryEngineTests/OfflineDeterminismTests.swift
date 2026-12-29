@@ -65,6 +65,8 @@ final class OfflineDeterminismTests: XCTestCase {
         // şekline düştü. Çocuğu etkilemez (K1).
         // Yeniden sabitlendi 25 Aralık 2026: 3-4'e üç meslek şekli girdi; bant
         // bildirmeyen bu niyet 5-6'nın `advocacy` şekline düştü. Çocuğu etkilemez (K1).
+        // 26 Aralık 2026: dört yeni konu havuza girdi; şekil aynı, ona bağlanan
+        // yer, arkadaş, nesne, başlık ve satırlar değişti. Çocuğu etkilemez (K1).
         XCTAssertEqual(story.blueprintID.rawValue, "bp_appeal_speakingup_002",
                        "The shape this seed resolves to moved.")
         // Re-pinned 2026-09-18 after D3 made Schema 2 canonical. The seed itself
@@ -86,9 +88,9 @@ final class OfflineDeterminismTests: XCTestCase {
         // ona bağlanan içerik kaydı. İnsanların kendisi bu masala GİRMİYOR —
         // 3-4 havuzunda sıraları değiştirmeleri yeterli oldu.
         // 13 Kasım 2026: şekille birlikte bağlanan mekân ve arkadaş da değişti.
-        XCTAssertEqual(story.content.setting.id.rawValue, "setting_festival_meadow_001")
-        XCTAssertEqual(story.content.companion.id.rawValue, "companion_sparrow_001")
-        XCTAssertEqual(story.content.discovery.id.rawValue, "object_goggles_001")
+        XCTAssertEqual(story.content.setting.id.rawValue, "setting_island_001")
+        XCTAssertEqual(story.content.companion.id.rawValue, "companion_penguin_001")
+        XCTAssertEqual(story.content.discovery.id.rawValue, "object_flute_001")
         // Yeniden sabitlendi 21 Ekim 2026 (ikinci kez, havuz diriltmesi): v2
         // kütüphanesindeki 44 kayıt etiketlenip havuza katılınca bu seed
         // orman + tavşan yerine mağara + robot bağladı. Determinizm bozulmadı
@@ -105,7 +107,7 @@ final class OfflineDeterminismTests: XCTestCase {
         // Yeniden sabitlendi 30 Ekim 2026: şekil değiştiği için kalıp kümesi de
         // değişti; başlık artık `appeal` ailesinin kalıplarından.
         // 13 Kasım 2026: başlık artık `absence` ailesinin kalıplarından.
-        XCTAssertEqual(story.title, "Cıvıl Ne Söylemek İstiyor?")
+        XCTAssertEqual(story.title, "Pofuduk'un Küçük Sesi")
 
         // The lines themselves, which is what a child would notice changing.
         // On satır: 5-6 masalı sekiz sayfa ve iki sayfası destek beat'i
@@ -120,11 +122,12 @@ final class OfflineDeterminismTests: XCTestCase {
             // 9 Aralık 2026: 5-6'nın `persistence` şekli, on bir satır.
             // 16 Aralık 2026: macera örgüleri; seed meslekler şekline düştü, dokuz satır.
             // 25 Aralık 2026: yeni şekil, on satır; beşi vahşi doğanın kendi satırı.
-            ["a5_wi_nas_01", "ex_s_trace_01", "a5_wi_mcs_01", "a5_tc2_d05", "a5_wi_obp_01",
-             "a5_wi_fas_02", "sf_s_11", "rs_any_02", "a5_wi_wcp_02", "cf_p_01"],
+            // 26 Aralık 2026: aynı şekil bu kez deniz kıyısında.
+            ["a5_se_nas_02", "ex_s_any_02", "a5_se_mcs_03", "tc_p_01", "a5_se_obp_02",
+             "a5_se_fas_01", "sf_s_05", "rs_speak_02", "a5_se_wcp_01", "cf_p_07"],
             "A different sentence was selected for at least one beat.")
 
-        XCTAssertEqual(story.fingerprint, "478b19d46f4d6ed9")
+        XCTAssertEqual(story.fingerprint, "4c7b4b0d73b161a7")
     }
 
     /// The fingerprint is what a "has this story changed?" check would compare,
@@ -135,7 +138,7 @@ final class OfflineDeterminismTests: XCTestCase {
         let composer = OfflineStoryComposer()
 
         let again = try composer.compose(catalog: catalog, intent: pinnedIntent)
-        XCTAssertEqual(again.fingerprint, "478b19d46f4d6ed9")
+        XCTAssertEqual(again.fingerprint, "4c7b4b0d73b161a7")
 
         // A different child is a different book even on the same seed, which is
         // what stops two children sharing one cached story.
