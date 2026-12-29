@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 3,
+  "beat": "obstacle_raises",
+  "locale": "tr",
+  "ageBand": "7-8",
+  "onlyBlueprints": [
+    "bp_appeal_speakingup_age7_001"
+  ],
+  "editorialNote": "Onun adına: çocuk gördüğünü söyler, kimse azarlanmaz. Yalnızca bu örgünün satırları (30 Aralık 2026). Taslak, Batuhan okuyacak.",
+  "lengthClasses": {
+    "paired": "10-16 words"
+  },
+  "variants": [
+    {
+      "id": "pl7_voice_obstacle_raises_01",
+      "text": "Çünkü {{companion.name}} anlatamıyordu, ötekiler ise sormuyordu. Arada bir tek {{child.name}} kalmıştı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl7_voice_obstacle_raises_01",
+      "lengthClass": "paired",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl7_voice_obstacle_raises_02",
+      "text": "Sonunda buldu {{child.name}}. Ama bunu çözmek ona değil, oradaki herkese düşüyordu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl7_voice_obstacle_raises_02",
+      "lengthClass": "paired"
+    },
+    {
+      "id": "pl7_voice_obstacle_raises_03",
+      "text": "Asıl güçlük şuydu: Ötekilerin hiçbiri ortada bir sorun olduğunu bilmiyordu.",
+      "requiredSlots": [],
+      "move": "pl7_voice_obstacle_raises_03",
+      "lengthClass": "paired"
+    },
+    {
+      "id": "pl7_voice_obstacle_raises_04",
+      "text": "Sonra {{child.name}} baktığı yeri gördü ve ne istediğini çıkardı. Şimdi bunu ötekilere söylemek gerekiyordu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl7_voice_obstacle_raises_04",
+      "lengthClass": "paired"
+    },
+    {
+      "id": "pl7_voice_obstacle_raises_05",
+      "text": "{{child.name}} sebebini sonunda gördü. Yalnız, bunu kalabalığın önünde birinin söylemesi gerekiyordu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl7_voice_obstacle_raises_05",
+      "lengthClass": "paired"
+    },
+    {
+      "id": "pl7_voice_obstacle_raises_06",
+      "text": "{{companion.name}}'in neden sıkıldığı ortaya çıkmıştı. Ama söylenmedikçe hiçbir şey değişmeyecekti.",
+      "requiredSlots": [
+        "companion.name"
+      ],
+      "move": "pl7_voice_obstacle_raises_06",
+      "lengthClass": "paired",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    }
+  ]
+}

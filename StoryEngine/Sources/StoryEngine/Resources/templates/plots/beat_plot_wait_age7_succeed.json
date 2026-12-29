@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 3,
+  "beat": "succeed",
+  "locale": "tr",
+  "ageBand": "7-8",
+  "onlyBlueprints": [
+    "bp_absence_waitingforowner_age7_001"
+  ],
+  "editorialNote": "Sahibini beklemek: aranan kişi de arıyordur, biri yerinde durmalı. Yalnızca bu örgünün satırları (30 Aralık 2026). Taslak, Batuhan okuyacak.",
+  "lengthClasses": {
+    "solo": "18-38 words"
+  },
+  "variants": [
+    {
+      "id": "pl7_wait_succeed_01",
+      "text": "Gelen kişi yere bakarak yürüyordu ve az kalsın {{child.name}}'e çarpacaktı. \"Özür dilerim, bir şey arı...\" dedi, sonra sustu. Aradığını görmüştü. Cümlesini bitirmeyi unuttu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl7_wait_succeed_01",
+      "lengthClass": "solo"
+    },
+    {
+      "id": "pl7_wait_succeed_02",
+      "text": "\"Üç gündür arıyorum,\" dedi sahibi. \"Buraya da baktım, hem de iki kez!\" Meğer her gelişinde yolun öbür kenarından geçmiş. {{child.name}} ona nerede durduğunu gösterdi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl7_wait_succeed_02",
+      "lengthClass": "solo"
+    },
+    {
+      "id": "pl7_wait_succeed_03",
+      "text": "Sahibi, onların kafasında kurduğu kişiye hiç benzemiyordu. {{child.name}} uzun boylu birini beklemişti, gelen ise omzuna bile gelmiyordu. Yalnız bir şeyi doğru bilmişlerdi: Çok dalgındı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl7_wait_succeed_03",
+      "lengthClass": "solo"
+    },
+    {
+      "id": "pl7_wait_succeed_04",
+      "text": "{{child.name}} onu göstermeden önce sordu: \"Neye benziyordu?\" Gelen anlattı, kenarındaki minik çiziğe kadar. Hepsi tutuyordu. {{child.name}} yana çekildi, arkasında duran şey göründü.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl7_wait_succeed_04",
+      "lengthClass": "solo"
+    },
+    {
+      "id": "pl7_wait_succeed_05",
+      "text": "\"Biri onu alıp gitmiştir sanıyordum,\" dedi sahibi. Oturdu, bir süre kalkmadı. Sonra onlara nereden geldiğini, neden önemli olduğunu anlattı. Hikâye, {{child.name}}'in tahminlerinden daha tuhaftı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl7_wait_succeed_05",
+      "lengthClass": "solo"
+    },
+    {
+      "id": "pl7_wait_succeed_06",
+      "text": "İki kişi aynı anda geldi, iki ayrı yandan. İkisi de \"Buldum!\" dedi, sonra birbirine baktı. Meğer aynı evde oturuyorlarmış. {{child.name}} hangisinin unuttuğunu sorunca ikisi öbürünü gösterdi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl7_wait_succeed_06",
+      "lengthClass": "solo"
+    },
+    {
+      "id": "pl7_wait_succeed_07",
+      "text": "Uzaktaki şey yaklaştı ve ıslık çalan birine dönüştü. Islık, onların yanına gelince kesildi. \"Bu benim,\" dedi gelen, inanamadan. {{child.name}} saatlerdir hazırladığı soruları sırayla sormaya başladı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl7_wait_succeed_07",
+      "lengthClass": "solo"
+    },
+    {
+      "id": "pl7_wait_succeed_08",
+      "text": "Sahibi teşekkür etti, gitti, sonra geri döndü. \"Az kalsın yine unutuyordum!\" dedi. {{child.name}} kahkahayı tutamadı. Bu kez onu yolun sonuna kadar gözleriyle izledi, bir daha düşürmesin diye.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl7_wait_succeed_08",
+      "lengthClass": "solo"
+    }
+  ]
+}

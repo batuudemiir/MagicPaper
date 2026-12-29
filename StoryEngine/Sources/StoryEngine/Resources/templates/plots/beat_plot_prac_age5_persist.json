@@ -1,0 +1,345 @@
+{
+  "schemaVersion": 3,
+  "beat": "persist",
+  "locale": "tr",
+  "ageBand": "5-6",
+  "onlyBlueprints": [
+    "bp_threshold_practisefirst_age5_001"
+  ],
+  "editorialNote": "Önce alıştırma: eşik, düz yerde küçüğü çalışıldıktan sonra geçilir. Yalnızca bu örgünün satırları (30 Aralık 2026). Taslak, Batuhan okuyacak.",
+  "lengthClasses": {
+    "solo": "18-38 words"
+  },
+  "variants": [
+    {
+      "id": "pl5_prac_persist_01",
+      "text": "İlk geçişte {{child.name}} yana kaydı. İkincide kollarını açtı, daha iyi oldu. Beşincide {{companion.name}} saymayı bıraktı, çünkü artık bakılacak bir yanlış kalmamıştı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl5_prac_persist_01",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl5_prac_persist_02",
+      "text": "\"Bir daha,\" dedi {{child.name}}. Bir daha geçtiler. Sonra şarkı söyleyerek, sonra hiç konuşmadan, sonra geri geri. Geri geri olanında ikisi de yere oturup güldü.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl5_prac_persist_02",
+      "lengthClass": "solo"
+    },
+    {
+      "id": "pl5_prac_persist_03",
+      "text": "{{child.name}} her seferinde bir şeyi değiştirdi. Önce adımını küçülttü, sonra ileriye bakmayı denedi. İleriye bakınca ayakları daha düz gitti. Bunu üç kere daha yaptı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl5_prac_persist_03",
+      "lengthClass": "solo"
+    },
+    {
+      "id": "pl5_prac_persist_04",
+      "text": "Dördüncü turda {{child.name}} şaşırdı ve durdu. {{companion.name}} bekledi. {{child.name}} kaldığı yerden değil, en baştan başladı. Altıncı turda hiç durmadan sonuna vardı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl5_prac_persist_04",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl5_prac_persist_05",
+      "text": "Önce yan yana denediler. Sonra {{child.name}} tek başına denedi, {{companion.name}} yandan yürüdü. Sonra yer değiştirdiler. Çizgi, üstünden geçe geçe silindi.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl5_prac_persist_05",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl5_prac_persist_06",
+      "text": "{{child.name}} ayaklarına bakmadan yapabilene kadar sürdürdü. Bir tur, bir tur daha. Yedinci turda bir yandan konuşuyordu ve geçtiğini ancak bitince gördü.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl5_prac_persist_06",
+      "lengthClass": "solo"
+    },
+    {
+      "id": "pl5_prac_persist_07",
+      "text": "\"Oldu mu?\" diye sordu {{companion.name}}. \"Az kaldı,\" dedi {{child.name}}. Bir kez daha geçti, bu sefer dönüşte zıpladı. \"Şimdi oldu,\" dedi.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl5_prac_persist_07",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl5_prac_persist_08",
+      "text": "İkinci denemede çakıla bastı, üçüncüde hırkaya takıldı. {{child.name}} çakılı biraz öteye koydu. Ondan sonraki dört denemede hiçbirine değmedi. Dördünü de parmağıyla saydı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl5_prac_persist_08",
+      "lengthClass": "solo"
+    },
+    {
+      "id": "pl5_prac_persist_09",
+      "text": "Her turda {{child.name}} başka bir yıldıza bakarak yürüdü. Göz kırpan yıldızda sendeledi, sakin olanda düz gitti. Son üç turda hep sakin olanı seçti.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl5_prac_persist_09",
+      "lengthClass": "solo",
+      "settingTags": [
+        "space",
+        "sky"
+      ]
+    },
+    {
+      "id": "pl5_prac_persist_10",
+      "text": "{{child.name}} gölgesiyle yarıştı. Işık arkadayken gölgesi önden gitti, dönüşte geride kaldı. Beşinci turda ikisi de çizgiden hiç çıkmadı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl5_prac_persist_10",
+      "lengthClass": "solo",
+      "settingTags": [
+        "space",
+        "sky"
+      ]
+    },
+    {
+      "id": "pl5_prac_persist_11",
+      "text": "{{child.name}} ıslak kumda çalıştı. İlk turun izleri sağa sola kaçıyordu, dalga onları sildi. Dördüncü turun izleri dümdüzdü. Dalga onları da sildi ama {{child.name}} görmüştü.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl5_prac_persist_11",
+      "lengthClass": "solo",
+      "settingTags": [
+        "sea",
+        "beach",
+        "island"
+      ]
+    },
+    {
+      "id": "pl5_prac_persist_12",
+      "text": "Bir martı her turda yanlarında yürüdü. {{child.name}} durunca durdu, dönünce döndü. Altıncı turda {{child.name}} hiç durmadı ve martı arkada kaldı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl5_prac_persist_12",
+      "lengthClass": "solo",
+      "settingTags": [
+        "sea",
+        "beach",
+        "island"
+      ]
+    },
+    {
+      "id": "pl5_prac_persist_13",
+      "text": "{{child.name}} kaldırım taşlarını kullandı. İlk turda çizgilere hep bastı, ikincide yalnız birine. Sonraki üç turda hiç basmadı, hem de önünden bir güvercin geçtiği hâlde.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl5_prac_persist_13",
+      "lengthClass": "solo",
+      "settingTags": [
+        "city"
+      ]
+    },
+    {
+      "id": "pl5_prac_persist_14",
+      "text": "{{child.name}} boş meydanda denedi, sonra bir daha. Köşedeki çalgıcı her geçişte bir nota çaldı. Sekizinci geçişte ortaya kısacık bir ezgi çıkmıştı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl5_prac_persist_14",
+      "lengthClass": "solo",
+      "settingTags": [
+        "city"
+      ]
+    },
+    {
+      "id": "pl5_prac_persist_15",
+      "text": "{{child.name}} adımlarını yeni dilde saydı. Dörtten sonrasını bilmiyordu, o yüzden dört adımda bir baştan aldı. Sonunda ne sayılar karıştı ne adımlar.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl5_prac_persist_15",
+      "lengthClass": "solo",
+      "settingTags": [
+        "country"
+      ]
+    },
+    {
+      "id": "pl5_prac_persist_16",
+      "text": "Buralı bir nine oturup onları izledi. {{child.name}} her geçişte ona baktı. Nine önce başını az salladı, sonra çok. Beşinci turda ayağa kalkıp el çırptı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl5_prac_persist_16",
+      "lengthClass": "solo",
+      "settingTags": [
+        "country"
+      ]
+    },
+    {
+      "id": "pl5_prac_persist_17",
+      "text": "{{child.name}} eski bir yer resminin yanında çalıştı, üstüne hiç basmadan. Önce yavaş geçti, sonra daha rahat. Resimdeki balık her turda onu izliyor gibiydi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl5_prac_persist_17",
+      "lengthClass": "solo",
+      "settingTags": [
+        "history"
+      ]
+    },
+    {
+      "id": "pl5_prac_persist_18",
+      "text": "{{child.name}} her turda başka biri oldu: bir taşçı, bir kâtip, bir nöbetçi. Taşçı ağır yürüdü, kâtip sendeledi. Nöbetçi hiç şaşırmadan sonuna vardı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl5_prac_persist_18",
+      "lengthClass": "solo",
+      "settingTags": [
+        "history"
+      ]
+    },
+    {
+      "id": "pl5_prac_persist_19",
+      "text": "{{child.name}} turları yaprakla saydı, her turda yere bir yaprak koydu. Yandaki dinozor yaprakları yedi. Saymaya baştan başladılar, bu da beş tur daha demekti.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl5_prac_persist_19",
+      "lengthClass": "solo",
+      "settingTags": [
+        "dinosaur"
+      ]
+    },
+    {
+      "id": "pl5_prac_persist_20",
+      "text": "{{child.name}} önce yavru bir dinozor gibi geçti, kısa adımlarla. Sonra uzun boyunlu gibi geçti, başı dik. Başı dikken hiç sendelemedi, hep öyle yürüdü.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl5_prac_persist_20",
+      "lengthClass": "solo",
+      "settingTags": [
+        "dinosaur"
+      ]
+    },
+    {
+      "id": "pl5_prac_persist_21",
+      "text": "{{child.name}} her turda \"Heyamola!\" dedi. Birincide sesi titredi, adımı da. Dördüncüde sesi gür çıktı. Yedincide söylemeyi unuttu ve yine de geçti.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl5_prac_persist_21",
+      "lengthClass": "solo",
+      "settingTags": [
+        "pirate"
+      ]
+    },
+    {
+      "id": "pl5_prac_persist_22",
+      "text": "Yere uzun bir halat serdiler. {{child.name}} onun üstünde ayak ayak yürüdü. İki kere yana bastı, papağan iki kere güldü. Üçüncüde papağana gülecek bir şey kalmadı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl5_prac_persist_22",
+      "lengthClass": "solo",
+      "settingTags": [
+        "pirate"
+      ]
+    },
+    {
+      "id": "pl5_prac_persist_23",
+      "text": "{{child.name}} önce birinci viteste denedi, çok ağır oldu. Üçüncü viteste köşeyi kaçırdı ve geri geri geldi. İkinci vites tam ayarındaydı. Beş turu onunla yaptı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl5_prac_persist_23",
+      "lengthClass": "solo",
+      "settingTags": [
+        "car"
+      ]
+    },
+    {
+      "id": "pl5_prac_persist_24",
+      "text": "{{child.name}} çizgiden şaşınca ağzıyla fren sesi çıkardı. İlk turda dört fren oldu, sonra iki. Son turda hiç fren duyulmadı, yalnızca kısa bir düt.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl5_prac_persist_24",
+      "lengthClass": "solo",
+      "settingTags": [
+        "car"
+      ]
+    },
+    {
+      "id": "pl5_prac_persist_25",
+      "text": "{{child.name}} başına bir yastık koyup yürüdü. Yastık iki kere düştü. Üçüncüde düşmedi, çünkü {{child.name}} yere değil karşıya bakmıştı. Yastıksız geçmek artık çok kolaydı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl5_prac_persist_25",
+      "lengthClass": "solo",
+      "settingTags": [
+        "palace"
+      ]
+    },
+    {
+      "id": "pl5_prac_persist_26",
+      "text": "Müzik üç vuruşluktu, adımlar da öyle. {{child.name}} ilk turlarda müziğin gerisinde kaldı. Altıncı turda birlikte bitirdiler ve kemancı ona eğilip selam verdi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl5_prac_persist_26",
+      "lengthClass": "solo",
+      "settingTags": [
+        "palace"
+      ]
+    }
+  ]
+}

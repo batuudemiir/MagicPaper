@@ -103,7 +103,8 @@ final class TopicMechanismTests: XCTestCase {
         XCTAssertTrue(offeredTopics(.adventure, band).contains(treasure))
         // H1 (17 Kasım 2026): sakin iki şekil (crossingTogether, askingAround)
         // eklendi; yırtık harita ikisinde de bağlanıyor.
-        XCTAssertEqual(mechanisms(of: treasure, .adventure, band).count, 6)
+        // 30 Aralık 2026: 6 → 8, sahibini beklemek ve önce alıştırma.
+        XCTAssertEqual(mechanisms(of: treasure, .adventure, band).count, 8)
     }
 
     /// Söz tutuluyor: konu seçildiğinde kurulan her masalın keşfi `treasure`

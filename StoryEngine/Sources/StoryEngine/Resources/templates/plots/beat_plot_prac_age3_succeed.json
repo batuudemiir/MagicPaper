@@ -1,0 +1,123 @@
+{
+  "schemaVersion": 3,
+  "beat": "succeed",
+  "locale": "tr",
+  "ageBand": "3-4",
+  "onlyBlueprints": [
+    "bp_threshold_practisefirst_age3_001"
+  ],
+  "editorialNote": "Önce alıştırma: eşik, düz yerde küçüğü çalışıldıktan sonra geçilir. Yalnızca bu örgünün satırları (30 Aralık 2026). Taslak, Batuhan okuyacak.",
+  "lengthClasses": {
+    "solo": "10-24 words"
+  },
+  "variants": [
+    {
+      "id": "pl3_prac_succeed_01",
+      "text": "Sıra gerçeğine geldi. {{child.name}} oyundaki gibi yürüdü. Bir, iki, üç. Öbür taraftaydı!",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl3_prac_succeed_01",
+      "lengthClass": "solo"
+    },
+    {
+      "id": "pl3_prac_succeed_02",
+      "text": "{{child.name}} hiç durmadı, oyundaki gibi geçti. \"Aynısıymış!\" dedi. {{companion.name}} arkasından geldi.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl3_prac_succeed_02",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl3_prac_succeed_03",
+      "text": "Hop! {{child.name}} karşıya geçti. Dönüp baktı. Geçtiği yer şimdi küçücük görünüyordu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl3_prac_succeed_03",
+      "lengthClass": "solo"
+    },
+    {
+      "id": "pl3_prac_succeed_04",
+      "text": "{{child.name}} ile {{companion.name}} sayarak geçtiler. Üç dediklerinde öbür taraftaydılar. \"Bir daha!\" dedi {{child.name}}.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl3_prac_succeed_04",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl3_prac_succeed_05",
+      "text": "Küçük adım, büyük adım, küçük adım. {{child.name}} bunu biliyordu. Son adımda öbür taraf başladı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl3_prac_succeed_05",
+      "lengthClass": "solo"
+    },
+    {
+      "id": "pl3_prac_succeed_06",
+      "text": "\"Hazır mısın?\" dedi {{companion.name}}. {{child.name}} çoktan karşıdaydı. \"Hadi gel!\" diye seslendi oradan.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl3_prac_succeed_06",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl3_prac_succeed_07",
+      "text": "Bu sefer çizgi yoktu, çakıl yoktu. {{child.name}} yine geçti. Ayakları yolu biliyordu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl3_prac_succeed_07",
+      "lengthClass": "solo"
+    },
+    {
+      "id": "pl3_prac_succeed_08",
+      "text": "{{child.name}} karşıya varınca iki kere zıpladı. Biri kendisi içindi. Biri {{companion.name}} için.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl3_prac_succeed_08",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    }
+  ]
+}

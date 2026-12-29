@@ -1,0 +1,126 @@
+{
+  "schemaVersion": 3,
+  "beat": "commit",
+  "locale": "tr",
+  "ageBand": "9-10",
+  "onlyBlueprints": [
+    "bp_absence_waitingforowner_age9_001"
+  ],
+  "editorialNote": "Sahibini beklemek: aranan kişi de arıyordur, biri yerinde durmalı. Yalnızca bu örgünün satırları (30 Aralık 2026). Taslak, Batuhan okuyacak.",
+  "lengthClasses": {
+    "solo": "30-60 words"
+  },
+  "variants": [
+    {
+      "id": "pl9_wait_commit_01",
+      "text": "{{child.name}}'in aklına önce onu eve götürmek geldi, sonra başka bir şey: Şu anda biri ceplerini karıştırıyor, \"Nereye koydum?\" diyordu. O kişiyi hiç görmemişti ama hâlini çok iyi biliyordu. \"Sahibini bulacağız,\" dedi {{companion.name}} için duyulur bir sesle. \"Bugün.\"",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl9_wait_commit_01",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl9_wait_commit_02",
+      "text": "\"Kim bulduysa onun olur derler,\" dedi {{companion.name}}. {{child.name}} bunu bir an düşündü ve beğenmedi. \"O zaman kaybeden ne olacak?\" diye sordu. {{companion.name}} buna bir cevap bulamadı. Böylece karar çıktı: {{discovery.name}} nereden geldiyse oraya, daha doğrusu kiminse ona dönecekti.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name",
+        "discovery.name"
+      ],
+      "move": "pl9_wait_commit_02",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        },
+        {
+          "subject": "discovery",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl9_wait_commit_03",
+      "text": "{{child.name}} geçen kış en sevdiği atkısını bir yerde unutmuştu. Üç gün aramış, sonunda vazgeçmişti. Belki onu da biri bulmuş, sahibini merak etmişti. Bu düşünce işi kolaylaştırdı. \"Bunun sahibini arayacağım,\" dedi {{child.name}}. \"Sen de gelir misin?\" {{companion.name}} çoktan ayağa kalkmıştı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl9_wait_commit_03",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl9_wait_commit_04",
+      "text": "{{child.name}} defterine iki sütun açtı. Birine \"Bildiklerimiz\" yazdı, öbürüne \"Bulacağımız kişi\". İkinci sütun şimdilik bomboştu. \"{{discovery.name}} elimizde,\" dedi, \"geriye yalnızca sahibi kaldı.\" {{companion.name}} bunun sütunların en uzunu olacağını söyledi. Yine de başladılar, çünkü boş sütun {{child.name}}'i rahatsız ediyordu.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name",
+        "discovery.name"
+      ],
+      "move": "pl9_wait_commit_04",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        },
+        {
+          "subject": "discovery",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl9_wait_commit_05",
+      "text": "\"Ne yapacağız onu?\" diye sordu {{companion.name}}. {{child.name}} üç seçenek saydı: bırakmak, almak, sahibini bulmak. Birincisi kolaydı, ikincisi doğru değildi. Üçüncüsü ise uzun süreceğe benziyordu. {{child.name}} uzun süreni seçti ve seçerken saate bakmadı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl9_wait_commit_05",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl9_wait_commit_06",
+      "text": "{{child.name}} onu yerinden oynatmadan çevresini inceledi. Sahibi hakkında hiçbir şey bilmiyordu: ne adını, ne boyunu, ne de ne zaman döneceğini. Bildiği tek şey, böyle bir şeyin yokluğunun fark edileceğiydi. \"Onu arayan biri var,\" dedi. \"Biz de o kişiyi arayacağız.\"",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl9_wait_commit_06",
+      "lengthClass": "solo"
+    }
+  ]
+}

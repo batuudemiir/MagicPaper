@@ -1,0 +1,111 @@
+{
+  "schemaVersion": 3,
+  "beat": "succeed",
+  "locale": "tr",
+  "ageBand": "5-6",
+  "onlyBlueprints": [
+    "bp_jobs_helpingatwork_age5_001"
+  ],
+  "editorialNote": "Sahibini iki kişi bulur: yetişkin insanları tanır, çocuk sorar. Yalnızca bu örgünün satırları (30 Aralık 2026). Taslak, Batuhan okuyacak.",
+  "lengthClasses": {
+    "solo": "18-38 words"
+  },
+  "variants": [
+    {
+      "id": "pl5_help_succeed_01",
+      "text": "Sahibi kapıyı açtı ve ne olduğunu anlamadı. Sonra {{child.name}} elini uzattı. \"Onu evin her yerinde aradım!\" dedi sahibi. Meğer evde değilmiş, buradaymış.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl5_help_succeed_01",
+      "lengthClass": "solo"
+    },
+    {
+      "id": "pl5_help_succeed_02",
+      "text": "\"Benim o!\" diye bir ses geldi. Sahibi koşa koşa geldi, önce {{companion.name}} ile sonra {{child.name}} ile tokalaştı. Sonra ikinci bir tur daha tokalaştı, çünkü çok sevinmişti.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl5_help_succeed_02",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl5_help_succeed_03",
+      "text": "{{discovery.name}} sonunda sahibine kavuştu. Sahibi onu göğsüne bastırdı. \"Nereden buldunuz beni?\" dedi. {{child.name}} çizgilerini gösterdi, {{companion.name}} isimleri baştan saydı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name",
+        "discovery.name"
+      ],
+      "move": "pl5_help_succeed_03",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        },
+        {
+          "subject": "discovery",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl5_help_succeed_04",
+      "text": "Sahibi, sordukları ilk kişinin kardeşi çıktı. Ona en başta tarif edememişlerdi. Şimdi onu görünce kahkaha attı. {{child.name}} soruyu nasıl soracağını bir dahaki sefere biliyordu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl5_help_succeed_04",
+      "lengthClass": "solo"
+    },
+    {
+      "id": "pl5_help_succeed_05",
+      "text": "{{child.name}} onu sahibine verdi ve geriye bir şey kalmadı. Elleri boştu, ama bu boşluk iyiydi. Sahibi giderken üç kez dönüp el salladı. {{companion.name}} üçünde de karşılık verdi.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl5_help_succeed_05",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl5_help_succeed_06",
+      "text": "\"Aramayı bırakmıştım,\" dedi sahibi. Onu eline aldı, tersini çevirdi, evet, onundu. {{child.name}} ile {{companion.name}} birbirine baktı. Sabahki listeden geriye tek bir isim kalmıştı, o da buydu.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl5_help_succeed_06",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    }
+  ]
+}

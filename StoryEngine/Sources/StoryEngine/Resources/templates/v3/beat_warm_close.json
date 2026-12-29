@@ -1578,6 +1578,32 @@
       ],
       "lengthClass": "paired",
       "move": "a5_pa_wcp_03"
+    },
+    {
+      "id": "wc_s_both_06",
+      "text": "{{child.name}} kapının önünde ayakkabılarını çıkardı. Birinin içinden küçük bir taş düştü. Onu atmadı. Yastığının yanına koydu, iyi geceler dedi ve ışığı kapattı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "solo",
+      "move": "wc_s_both_06",
+      "afterClosing": [
+        "succeed",
+        "restore"
+      ]
+    },
+    {
+      "id": "wc_s_both_07",
+      "text": "Akşam yemeğinde {{child.name}} kaşığını havada unuttu. Bir şey sordular, duymadı. Bir daha sordular. O zaman güldü ve bütün günü en baştan anlattı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "solo",
+      "move": "wc_s_both_07",
+      "afterClosing": [
+        "succeed",
+        "restore"
+      ]
     }
   ]
 }

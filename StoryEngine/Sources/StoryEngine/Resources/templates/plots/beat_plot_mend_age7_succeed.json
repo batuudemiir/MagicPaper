@@ -1,0 +1,150 @@
+{
+  "schemaVersion": 3,
+  "beat": "succeed",
+  "locale": "tr",
+  "ageBand": "7-8",
+  "onlyBlueprints": [
+    "bp_jobs_finishingit_age7_001"
+  ],
+  "editorialNote": "Yarım kalanı tamamlamak: usta bir kez gösterir, çocuk bozar ve yeniden yapar. Mekân açık hava da olabilir; masa, pencere, kapı yok. Yalnızca bu örgünün satırları (30 Aralık 2026). Taslak, Batuhan okuyacak.",
+  "lengthClasses": {
+    "solo": "18-38 words"
+  },
+  "variants": [
+    {
+      "id": "pl7_mend_succeed_01",
+      "text": "{{child.name}} son yerini yaptı ve ellerini havaya kaldırdı, değerse bozulur diye. Bozulmadı. Bir dakika bekledi, yine bozulmadı. {{companion.name}} geldi, hafifçe salladı. \"Bu iş tutar,\" dedi.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl7_mend_succeed_01",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl7_mend_succeed_02",
+      "text": "Eski yerle yeni yer arasında ince bir çizgi kalmıştı. {{child.name}} onu gizlemeye uğraştı, sonra vazgeçti. O çizgi, işin nereden başladığını gösteriyordu. {{companion.name}} kendi eski bir işini çıkardı. Onda da aynı çizgi vardı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl7_mend_succeed_02",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl7_mend_succeed_03",
+      "text": "Yarım olan artık bütündü. {{child.name}} onu ortaya koydu ve çevresinde bir tur attı. Her yandan bakılınca başka bir şey görülüyordu. Beşinci denemenin izini yalnızca kendisi bulabildi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl7_mend_succeed_03",
+      "lengthClass": "solo"
+    },
+    {
+      "id": "pl7_mend_succeed_04",
+      "text": "\"Buna ne kadar istersin?\" diye şaka yaptı {{companion.name}}. {{child.name}} ciddi ciddi düşündü. \"Satılık değil,\" dedi. Onu iki yanından tuttular ve daha aydınlık bir yere taşıdılar.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl7_mend_succeed_04",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl7_mend_succeed_05",
+      "text": "{{child.name}} bozduğu denemeleri atmadı, bitenin yanına sıraladı. Altı taneydiler, en sonda bütün olanı duruyordu. {{companion.name}} sıraya uzun uzun baktı. \"En çok üçüncüyü sevdim,\" dedi. {{child.name}} hiç beklemiyordu.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl7_mend_succeed_05",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl7_mend_succeed_06",
+      "text": "İş bitince {{child.name}}'in eli boş kaldı ve ne yapacağını bilemedi. {{companion.name}} ona temiz bir bez uzattı. Birlikte çalıştıkları yeri sildiler, her şeyi yerine koydular. Bütün olan, temiz yerde daha da bütün göründü.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl7_mend_succeed_06",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl7_mend_succeed_07",
+      "text": "{{child.name}} tamamladığı yere bastırdı, çekti, çevirdi. Kopmadı. O zaman inandı. {{companion.name}}'i çağırmaya giderken yolda durdu, geri döndü, bir daha bastırdı. Yine kopmadı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl7_mend_succeed_07",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl7_mend_succeed_08",
+      "text": "{{companion.name}} yoldan geçen biri gibi geldi, ellerini arkasında kavuşturup işe baktı. \"Ustası kim bunun?\" diye sordu. \"Benim,\" dedi {{child.name}}. Sonra ekledi: \"Göstereni de sensin.\" {{companion.name}} eğilip selam verdi.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl7_mend_succeed_08",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    }
+  ]
+}

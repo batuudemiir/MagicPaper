@@ -1,0 +1,159 @@
+{
+  "schemaVersion": 3,
+  "beat": "exchange_views",
+  "locale": "tr",
+  "ageBand": "7-8",
+  "onlyBlueprints": [
+    "bp_jobs_twoviews_age7_001"
+  ],
+  "editorialNote": "İki bakış: yetişkinin her günü, çocuğun o anı kadar yarımdır; kimse düzeltilmez. Yalnızca bu örgünün satırları (30 Aralık 2026). Taslak, Batuhan okuyacak.",
+  "lengthClasses": {
+    "solo": "18-38 words"
+  },
+  "variants": [
+    {
+      "id": "pl7_view_exchange_views_01",
+      "text": "\"Sen nereden bakıyorsun?\" diye sordu {{companion.name}}. {{child.name}} gösterdi. {{companion.name}} oraya geçti, {{child.name}} onun durduğu yere geçti. İkisi aynı anda \"Aa!\" dedi. Görünen şey aynı değildi.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl7_view_exchange_views_01",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl7_view_exchange_views_02",
+      "text": "{{companion.name}} bu işi yıllardır bildiği için bazı şeylere hiç bakmıyordu. {{child.name}} ise ilk kez gördüğü için hepsine bakmıştı. \"Şu köşeyi hiç fark etmemişim,\" dedi {{companion.name}} ve gözlerini kıstı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl7_view_exchange_views_02",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl7_view_exchange_views_03",
+      "text": "{{child.name}} gördüklerini sırayla anlattı. {{companion.name}} hiç sözünü kesmedi, yalnızca bir yerde \"Dur,\" dedi. \"Orasını bir daha söyle.\" Orası, {{companion.name}}'in bildikleriyle birleşen yerdi.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl7_view_exchange_views_03",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl7_view_exchange_views_04",
+      "text": "\"Bence biri bunu bilerek bırakmış,\" dedi {{child.name}}. \"Bence unutmuş,\" dedi {{companion.name}}. İkisi de nedenini söyledi. Nedenler yan yana gelince ikisinin de biraz haklı olduğu ortaya çıktı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl7_view_exchange_views_04",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl7_view_exchange_views_05",
+      "text": "{{companion.name}} bildiğini bir kâğıda çizdi, {{child.name}} gördüğünü. Kâğıtları üst üste koyup ışığa tuttular. İki çizimin de boş bıraktığı yer, öbüründe doluydu.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl7_view_exchange_views_05",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl7_view_exchange_views_06",
+      "text": "\"Benim işimde hep şu yandan bakılır,\" dedi {{companion.name}}. {{child.name}} öbür yanı gösterdi. \"Buradan niye bakılmıyor?\" {{companion.name}} cevap verecekken durdu. Bunu ona daha önce kimse sormamıştı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl7_view_exchange_views_06",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl7_view_exchange_views_07",
+      "text": "{{child.name}} sabah gördüğünü anlattı, {{companion.name}} dün akşam gördüğünü. Arada bir gece vardı. Demek ki ne olduysa gece olmuştu. Bunu tek başına ikisi de çıkaramazdı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl7_view_exchange_views_07",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl7_view_exchange_views_08",
+      "text": "Anlaşamadılar, ama kızmadılar. {{companion.name}} kendi gördüğünü bir kez daha anlattı, bu sefer {{child.name}}'in sorularına cevap vererek. Dördüncü soruda ikisi sustu ve aynı yere baktı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl7_view_exchange_views_08",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    }
+  ]
+}

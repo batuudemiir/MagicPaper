@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 3,
+  "beat": "first_attempt",
+  "locale": "tr",
+  "ageBand": "5-6",
+  "onlyBlueprints": [
+    "bp_jobs_helpingatwork_age5_001"
+  ],
+  "editorialNote": "Sahibini iki kişi bulur: yetişkin insanları tanır, çocuk sorar. Yalnızca bu örgünün satırları (30 Aralık 2026). Taslak, Batuhan okuyacak.",
+  "lengthClasses": {
+    "solo": "18-38 words"
+  },
+  "variants": [
+    {
+      "id": "pl5_help_first_attempt_01",
+      "text": "{{child.name}} yoldan geçenlere sordu. İlki başını salladı, benim değil dedi. İkincisi de öyle. Üçüncüsü bir adres verdi ama orada bir kediden başka kimse yoktu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl5_help_first_attempt_01",
+      "lengthClass": "solo"
+    },
+    {
+      "id": "pl5_help_first_attempt_02",
+      "text": "{{child.name}} onu havaya kaldırıp seslendi: \"Bu kimin?\" İki kişi dönüp baktı, sonra yoluna devam etti. {{child.name}} kolunu indirdi. Böyle olmayacaktı, yer çok genişti.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl5_help_first_attempt_02",
+      "lengthClass": "solo"
+    },
+    {
+      "id": "pl5_help_first_attempt_03",
+      "text": "{{child.name}} sahibini tek başına aramaya çıktı. Sağa gitti, sola gitti, başladığı yere geri geldi. Sahibi yoktu. {{companion.name}} hâlâ oradaydı ve onu bekliyordu.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl5_help_first_attempt_03",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl5_help_first_attempt_04",
+      "text": "\"Kaybeden var mı?\" diye bağırdı {{child.name}}. Bir çocuk koşarak geldi. Meğer o topunu kaybetmişti. {{child.name}}'in elindeki top değildi. Birlikte biraz güldüler.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl5_help_first_attempt_04",
+      "lengthClass": "solo"
+    },
+    {
+      "id": "pl5_help_first_attempt_05",
+      "text": "{{child.name}} üç kişiye sordu, üçü de başka bir isim söyledi. Bir süre sonra isimler birbirine karıştı. {{child.name}} durdu ve kimin ne dediğini hatırlamaya çalıştı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl5_help_first_attempt_05",
+      "lengthClass": "solo"
+    },
+    {
+      "id": "pl5_help_first_attempt_06",
+      "text": "{{child.name}} yere bakan birini aradı, çünkü bir şey kaybeden yere bakar. Bir kişi buldu. O yalnızca ayakkabısını bağlıyordu. {{child.name}} teşekkür edip geri döndü.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl5_help_first_attempt_06",
+      "lengthClass": "solo"
+    }
+  ]
+}

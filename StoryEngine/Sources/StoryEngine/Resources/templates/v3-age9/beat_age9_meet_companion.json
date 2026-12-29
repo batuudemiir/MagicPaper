@@ -3114,6 +3114,258 @@
       ],
       "lengthClass": "solo",
       "move": "a9_pa_mcs_03"
+    },
+    {
+      "id": "a9_mcs_g01",
+      "text": "{{companion.name}} adında bir {{companion.type}} yolun ortasında durmuş, sağına soluna bakıyordu. \"Bir şey mi kaybettin?\" diye sordu {{child.name}}. \"Hayır,\" dedi {{companion.name}}, \"buraya ilk kez bakıyorum. En çok şey ilk bakışta görünür.\" {{child.name}} bunu denemek için gözlerini kapattı, sonra yeniden açtı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name",
+        "companion.type"
+      ],
+      "move": "a9_mcs_g01",
+      "lengthClass": "solo",
+      "castRoles": [
+        "guide"
+      ],
+      "natureRequire": [
+        "animal",
+        "fantastic"
+      ],
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": [
+            "greeting"
+          ]
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "a9_mcs_g02",
+      "text": "{{child.name}} arkasında bir tıkırtı duydu, döndü, kimse yoktu. Önüne döndü, tıkırtı yine geldi. Üçüncüsünde yakaladı: {{companion.name}} adında bir {{companion.type}} onunla aynı anda duruyor, aynı anda yürüyordu. \"Oyun bozuldu,\" dedi {{companion.name}}, hiç üzülmeden. \"Şimdi sen beni izle, sana bir şey göstereceğim.\"",
+      "requiredSlots": [
+        "child.name",
+        "companion.name",
+        "companion.type"
+      ],
+      "move": "a9_mcs_g02",
+      "lengthClass": "solo",
+      "castRoles": [
+        "guide"
+      ],
+      "natureRequire": [
+        "animal",
+        "fantastic"
+      ],
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": [
+            "greeting"
+          ]
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "a9_mcs_g03",
+      "text": "\"Sekiz adım sonra küçük bir çukur var,\" dedi bir ses. {{child.name}} saydı. Sekizinci adımda gerçekten bir çukur vardı, içinde de bir yaprak. Sesin sahibi {{companion.name}} adında bir {{companion.type}} çıktı. \"Geldiğimden beri adım sayıyorum,\" dedi. \"Başka neyi saydığımı sormak ister misin?\"",
+      "requiredSlots": [
+        "child.name",
+        "companion.name",
+        "companion.type"
+      ],
+      "move": "a9_mcs_g03",
+      "lengthClass": "solo",
+      "castRoles": [
+        "guide"
+      ],
+      "natureRequire": [
+        "animal",
+        "fantastic"
+      ],
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": [
+            "greeting"
+          ]
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "a9_mcs_g04",
+      "text": "{{companion.name}} adında bir {{companion.type}} bir kenara yerleşmiş, hiçbir şey yapmıyordu ve bunu çok iyi yapıyordu. {{child.name}} yanında durdu, bir süre o da hiçbir şey yapmadı. \"Acelen varsa geç,\" dedi {{companion.name}}. \"Yoksa yer çok.\" {{child.name}} yere oturdu ve ayakkabısındaki taşı çıkardı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name",
+        "companion.type"
+      ],
+      "move": "a9_mcs_g04",
+      "lengthClass": "solo",
+      "castRoles": [
+        "reassuring"
+      ],
+      "natureRequire": [
+        "animal",
+        "fantastic"
+      ],
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": [
+            "greeting"
+          ]
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "a9_mcs_g05",
+      "text": "{{child.name}} ne yapacağını bilemeden iki kez döndü, iki kez durdu. {{companion.name}} adında bir {{companion.type}} onu izliyordu. Gülmedi, yalnızca yanına geldi ve aynı yerde durdu. \"Ben de bazen dönüp dururum,\" dedi. \"Genelde üçüncüde geçer.\" {{child.name}} üçüncü kez döndü. Gerçekten geçmişti.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name",
+        "companion.type"
+      ],
+      "move": "a9_mcs_g05",
+      "lengthClass": "solo",
+      "castRoles": [
+        "reassuring"
+      ],
+      "natureRequire": [
+        "animal",
+        "fantastic"
+      ],
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": [
+            "greeting"
+          ]
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "a9_mcs_g06",
+      "text": "Önce bir mırıltı geldi, sonra mırıltının sahibi: {{companion.name}} adında bir {{companion.type}}, aynı ezgiyi hep aynı yerinde unutuyordu. {{child.name}} o yeri ıslıkla tamamladı. {{companion.name}} ezgiye baştan başladı ve bu kez hiç durmadan sonuna vardı. Sonra \"Bir daha mı?\" diye sordu.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name",
+        "companion.type"
+      ],
+      "move": "a9_mcs_g06",
+      "lengthClass": "solo",
+      "castRoles": [
+        "reassuring"
+      ],
+      "natureRequire": [
+        "animal",
+        "fantastic"
+      ],
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": [
+            "greeting"
+          ]
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "a9_mcs_g07",
+      "text": "{{companion.name}} adında bir {{companion.type}} köşenin arkasından yalnızca bir gözüyle bakıyordu. {{child.name}} el sallamadı, yalnızca bulduğu şeyden söz etti, havaya anlatır gibi. Cümlenin yarısında öbür göz de göründü. Sonuna geldiğinde {{companion.name}} yanında duruyor, devamını bekliyordu.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name",
+        "companion.type"
+      ],
+      "move": "a9_mcs_g07",
+      "lengthClass": "solo",
+      "castRoles": [
+        "hesitant"
+      ],
+      "natureRequire": [
+        "animal",
+        "fantastic"
+      ],
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": [
+            "greeting"
+          ]
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "a9_mcs_g08",
+      "text": "\"Geliyorum,\" dedi bir ses, ama kimse gelmedi. \"Az sonra geliyorum,\" dedi yine. {{child.name}} acele ettirmemek için sırtını döndü ve beklerken bir tekerleme mırıldandı. Tekerleme bitince {{companion.name}} adında bir {{companion.type}} yanındaydı. \"Geldim,\" dedi, buna kendisi de şaşırarak.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name",
+        "companion.type"
+      ],
+      "move": "a9_mcs_g08",
+      "lengthClass": "solo",
+      "castRoles": [
+        "hesitant"
+      ],
+      "natureRequire": [
+        "animal",
+        "fantastic"
+      ],
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": [
+            "greeting"
+          ]
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "a9_mcs_g09",
+      "text": "{{companion.name}} adında bir {{companion.type}} bir adım yaklaşıyor, iki adım geri çekiliyordu. Böyle giderse hiç varamayacaktı. {{child.name}} bunu görünce kendisi bir adım attı, sonra durdu. Bir adım da öbür taraftan geldi. Ortada buluştular ve aynı anda \"Merhaba,\" dediler.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name",
+        "companion.type"
+      ],
+      "move": "a9_mcs_g09",
+      "lengthClass": "solo",
+      "castRoles": [
+        "hesitant"
+      ],
+      "natureRequire": [
+        "animal",
+        "fantastic"
+      ],
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": [
+            "greeting"
+          ]
+        }
+      ],
+      "visualReview": "auto"
     }
   ]
 }

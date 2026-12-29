@@ -310,6 +310,41 @@
       ],
       "lengthClass": "paired",
       "move": "a5_ex_d07"
+    },
+    {
+      "id": "ex_s_any_03",
+      "text": "{{child.name}} önce ayakta baktı, sonra çömeldi, sonra yere uzandı. Üç yerden üç ayrı şey gördü. \"Hangisi doğru?\" diye mırıldandı ve bir daha ayağa kalktı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "solo",
+      "move": "ex_s_any_03",
+      "discoveryTraits": [
+        "isVisible"
+      ],
+      "settingTraits": []
+    },
+    {
+      "id": "ex_s_any_04",
+      "text": "{{child.name}} bir gözünü kapatıp baktı, sonra öbürünü. Arkasına geçti, yine önüne döndü. Kenarında küçücük bir leke vardı. Onu ancak dördüncü bakışta gördü.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "solo",
+      "move": "ex_s_any_04",
+      "discoveryTraits": [
+        "isVisible"
+      ],
+      "settingTraits": []
+    },
+    {
+      "id": "ex_s_any_05",
+      "text": "\"Sen nereden geldin?\" diye sordu {{child.name}}. Cevap gelmedi. Çevresine bakındı, kimse yoktu. Eğilip bir daha sordu, bu sefer fısıldayarak. Yine cevap gelmedi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "lengthClass": "solo",
+      "move": "ex_s_any_05"
     }
   ]
 }

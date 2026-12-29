@@ -1,0 +1,105 @@
+{
+  "schemaVersion": 3,
+  "beat": "succeed",
+  "locale": "tr",
+  "ageBand": "3-4",
+  "onlyBlueprints": [
+    "bp_absence_waitingforowner_age3_001"
+  ],
+  "editorialNote": "Sahibini beklemek: aranan kişi de arıyordur, biri yerinde durmalı. Yalnızca bu örgünün satırları (30 Aralık 2026). Taslak, Batuhan okuyacak.",
+  "lengthClasses": {
+    "solo": "10-24 words"
+  },
+  "variants": [
+    {
+      "id": "pl3_wait_succeed_01",
+      "text": "Ufacık biri çıkageldi. \"Aa, bu benim!\" dedi. Olduğu yerde zıpladı. {{child.name}} onunla birlikte zıpladı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl3_wait_succeed_01",
+      "lengthClass": "solo"
+    },
+    {
+      "id": "pl3_wait_succeed_02",
+      "text": "\"Ben de onu arıyordum!\" dedi bir ses. Sahibi gelmişti. {{child.name}} ona yerini gösterdi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl3_wait_succeed_02",
+      "lengthClass": "solo"
+    },
+    {
+      "id": "pl3_wait_succeed_03",
+      "text": "Karşıdan biri geldi, yere baka baka. \"Bunu mu arıyorsun?\" dedi {{child.name}}. Evet, onu arıyordu!",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl3_wait_succeed_03",
+      "lengthClass": "solo"
+    },
+    {
+      "id": "pl3_wait_succeed_04",
+      "text": "Bir tıkırtı oldu. Gelen, sahibiydi! {{child.name}}'e teşekkür etti, hem de üç kere.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl3_wait_succeed_04",
+      "lengthClass": "solo"
+    },
+    {
+      "id": "pl3_wait_succeed_05",
+      "text": "Sahibi geldi, baktı, güldü. \"Burada bırakmışım!\" dedi. Sonra {{child.name}} güldü, {{companion.name}} güldü.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl3_wait_succeed_05",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl3_wait_succeed_06",
+      "text": "{{companion.name}} başını kaldırdı. Biri geliyordu. \"Benimki!\" dedi gelen. {{child.name}} yana çekilip ona yer açtı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl3_wait_succeed_06",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl3_wait_succeed_07",
+      "text": "\"Bu kimin?\" dedi {{child.name}} bir daha. \"Benim!\" dedi incecik bir ses. Sahibi bulunmuştu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl3_wait_succeed_07",
+      "lengthClass": "solo"
+    },
+    {
+      "id": "pl3_wait_succeed_08",
+      "text": "Sahibi geldiğinde {{child.name}} on ikiye kadar saymıştı. \"İyi ki beklemişsin,\" dedi sahibi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl3_wait_succeed_08",
+      "lengthClass": "solo"
+    }
+  ]
+}

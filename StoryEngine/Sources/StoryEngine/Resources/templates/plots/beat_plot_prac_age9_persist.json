@@ -1,0 +1,132 @@
+{
+  "schemaVersion": 3,
+  "beat": "persist",
+  "locale": "tr",
+  "ageBand": "9-10",
+  "onlyBlueprints": [
+    "bp_threshold_practisefirst_age9_001"
+  ],
+  "editorialNote": "Önce alıştırma: eşik, düz yerde küçüğü çalışıldıktan sonra geçilir. Yalnızca bu örgünün satırları (30 Aralık 2026). Taslak, Batuhan okuyacak.",
+  "lengthClasses": {
+    "solo": "30-60 words"
+  },
+  "variants": [
+    {
+      "id": "pl9_prac_persist_01",
+      "text": "Sayaç üçe geldi, sıfırlandı. İkiye geldi, sıfırlandı. {{child.name}} kuralı koyduğuna pişman olmaya başlamıştı. Bir ara dörde çıktı ve beşincinin ortasında ayağı çizgiye değdi. \"Değmedi say,\" demek geldi içinden. Demedi. Baştan başladı ve bu kez beşi, hatta altısı oldu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl9_prac_persist_01",
+      "lengthClass": "solo"
+    },
+    {
+      "id": "pl9_prac_persist_02",
+      "text": "İlk on turda {{child.name}} yalnızca ayaklarını düşündü. Sonraki onda kollarını. Bir noktadan sonra düşünecek bir şey kalmadı ve aklı başka yerlere gitti. Döndüğünde dönemeci çoktan geçmişti. {{companion.name}} hiçbir şey söylemedi, yalnızca bir çakıl daha koydu. Çakıllar uzun bir sıra olmuştu.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl9_prac_persist_02",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl9_prac_persist_03",
+      "text": "Hep aynı yerde yavaşlıyordu. {{child.name}} oraya çömelip baktı: düz, kuru, sıradan bir yerdi. Demek mesele yerde değildi. Bir sonraki turda oraya gelirken bir tekerleme söylemeye başladı ve tekerleme onu öbür yana taşıdı. Sonraki turlarda tekerlemeye gerek kalmadı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl9_prac_persist_03",
+      "lengthClass": "solo"
+    },
+    {
+      "id": "pl9_prac_persist_04",
+      "text": "{{companion.name}} her turdan sonra tek bir şey söyledi, fazlasını değil. \"Daha uzağa bak.\" Bir tur. \"Omuzların.\" Bir tur daha. {{child.name}} önce bunu az buldu. Sonra fark etti: Tek şeyi düzeltmek kolaydı, düzelttiği yerde kalıyordu. Dokuzuncu turda {{companion.name}} omuz silkti. Söyleyecek bir şey bulamamıştı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl9_prac_persist_04",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl9_prac_persist_05",
+      "text": "Çalışmanın ortasında her şey bozuldu. Az önce yapabildiği şeyi yapamaz oldu {{child.name}}. Oturdu, biraz soluklandı, cebindeki ipe birkaç düğüm attı. {{companion.name}} acele ettirmedi. Kalktığında bacakları dinlenmişti ve ilk tur tertemizdi. Demek bozulan geçiş değil, bacaklarıymış.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl9_prac_persist_05",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl9_prac_persist_06",
+      "text": "{{child.name}} zorluğu yavaş yavaş artırdı. Önce çizginin üstünde, sonra çizgiyi daraltarak, sonra {{companion.name}} yanında konuşurken. Konuşurken yapmak en zoruydu. Üç kez şaşırdı, dördüncüde hem soruya cevap verdi hem dönemeci döndü. Cevap yanlıştı ama geçiş doğruydu.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl9_prac_persist_06",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl9_prac_persist_07",
+      "text": "\"Bir daha,\" dedi {{child.name}}. Bunu kaçıncı kez söylediğini ikisi de bilmiyordu. Çizgiler silinmişti, geriye ayak izlerinden bir yol kalmıştı. {{child.name}} o yoldan bir kez daha geçti, bu kez gözlerini karşıya dikerek. Varınca arkasına baktı. İzlerin hepsi üst üste binmişti.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl9_prac_persist_07",
+      "lengthClass": "solo"
+    },
+    {
+      "id": "pl9_prac_persist_08",
+      "text": "Yer değiştirdiler: {{child.name}} izledi, {{companion.name}} geçti. {{child.name}} onda görünce kendi yanlışını tanıdı. Dönüşe erken başlıyordu. Sırası gelince yarım adım bekledi ve dönüş kendiliğinden düzeldi. Bunu unutmamak için dört kez daha yaptı, her seferinde o yarım adımı içinden saydı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl9_prac_persist_08",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    }
+  ]
+}

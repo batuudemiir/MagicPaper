@@ -1,0 +1,150 @@
+{
+  "schemaVersion": 3,
+  "beat": "succeed",
+  "locale": "tr",
+  "ageBand": "5-6",
+  "onlyBlueprints": [
+    "bp_jobs_finishingit_age5_001"
+  ],
+  "editorialNote": "Yarım kalanı tamamlamak: usta bir kez gösterir, çocuk bozar ve yeniden yapar. Mekân açık hava da olabilir; masa, pencere, kapı yok. Yalnızca bu örgünün satırları (30 Aralık 2026). Taslak, Batuhan okuyacak.",
+  "lengthClasses": {
+    "solo": "18-38 words"
+  },
+  "variants": [
+    {
+      "id": "pl5_mend_succeed_01",
+      "text": "Son parça da tamam olunca {{child.name}} ellerini çekti. Duruyordu, düşmüyordu. {{companion.name}} önünden baktı, arkasından baktı. \"Bunu herkese gösteririm,\" dedi. {{child.name}} kulaklarına kadar kızardı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl5_mend_succeed_01",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl5_mend_succeed_02",
+      "text": "Eksik yer artık yoktu. {{child.name}} parmağını üstünde gezdirdi, eski yerle yeni yerin buluştuğu çizgiyi buldu. Çizgi incecikti. Yalnızca kendisi biliyordu ve çok hoşuna gitti.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl5_mend_succeed_02",
+      "lengthClass": "solo"
+    },
+    {
+      "id": "pl5_mend_succeed_03",
+      "text": "\"Bitti mi?\" dedi {{companion.name}}. {{child.name}} bir daha baktı, küçücük bir yeri düzeltti. \"Şimdi bitti,\" dedi. İkisi geri çekilip karşıdan baktılar. Uzaktan daha güzeldi.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl5_mend_succeed_03",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl5_mend_succeed_04",
+      "text": "{{child.name}} bitirdiği işi iki eliyle tuttu. Sabah yarımdı, şimdi bütündü. Yarım hâlini bir daha gözünde canlandırmaya çalıştı, tam canlandıramadı. {{companion.name}} ona bir bardak su verdi.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl5_mend_succeed_04",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl5_mend_succeed_05",
+      "text": "Biraz eğri olmuştu, evet. {{child.name}} düzeltmek istedi. {{companion.name}} başını yana eğip baktı. \"Eğri yeri kalsın,\" dedi, \"senin yaptığın oradan belli.\" {{child.name}} bıraktı, eğri yeri kaldı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl5_mend_succeed_05",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl5_mend_succeed_06",
+      "text": "Yoldan geçen biri durdu. \"Bunu kim yaptı?\" diye sordu. {{companion.name}} hiç konuşmadı, {{child.name}}'i gösterdi. {{child.name}} nasıl yaptığını anlattı, bozduklarını da saydı. Tam beş taneydi.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl5_mend_succeed_06",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl5_mend_succeed_07",
+      "text": "{{child.name}} son yerini de yaptı ve bir süre kıpırdamadan baktı. Bozulmadı. Sonra kahkaha attı. {{companion.name}} işini bırakıp geldi, onun yanında o da güldü.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl5_mend_succeed_07",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl5_mend_succeed_08",
+      "text": "Eksik olan yer dolmuştu. {{child.name}} onu ışığa tuttu, çevirdi, bir de tersinden baktı. Tersinden de fena değildi. {{companion.name}} başını salladı: \"İşin tersi düzgünse iş düzgündür.\"",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl5_mend_succeed_08",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    }
+  ]
+}

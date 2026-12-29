@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 3,
+  "beat": "hesitate",
+  "locale": "tr",
+  "ageBand": "9-10",
+  "onlyBlueprints": [
+    "bp_threshold_practisefirst_age9_001"
+  ],
+  "editorialNote": "Önce alıştırma: eşik, düz yerde küçüğü çalışıldıktan sonra geçilir. Yalnızca bu örgünün satırları (30 Aralık 2026). Taslak, Batuhan okuyacak.",
+  "lengthClasses": {
+    "solo": "30-60 words"
+  },
+  "variants": [
+    {
+      "id": "pl9_prac_hesitate_01",
+      "text": "{{child.name}} geçilecek yerin başına geldi ve orada durdu. Öbür taraf görünüyordu; merak ettiği her şey oradaydı. Bir adım attı, ikincisini atmadı. Korkunç bir şey yoktu ortada. Yalnızca bunu daha önce hiç yapmamıştı ve ayakları bunu ondan iyi biliyordu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl9_prac_hesitate_01",
+      "lengthClass": "solo"
+    },
+    {
+      "id": "pl9_prac_hesitate_02",
+      "text": "\"Geçiyorum,\" dedi {{child.name}}. Geçmedi. \"Şimdi geçiyorum,\" dedi, yine geçmedi. Üçüncüsünü söylemeye utandı ve kenara oturdu. Uzaktan bakınca kısacık görünen yer, başında durunca uzamıştı. Yanlış olan yer değildi, hesabıydı. O hesabı baştan yapması gerekiyordu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl9_prac_hesitate_02",
+      "lengthClass": "solo"
+    },
+    {
+      "id": "pl9_prac_hesitate_03",
+      "text": "{{child.name}} karşıya bakarken kendini öbür tarafta gördü, dolaşırken, etrafı incelerken. Orası kolaydı. Bir türlü gözünün önüne gelmeyen, aradaki kısımdı. Orayı her düşündüğünde resim bulanıyordu. {{companion.name}} sessizce bekledi, {{child.name}} ayağıyla yere küçük bir çizgi çekti ve çizginin bu yanında kaldı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl9_prac_hesitate_03",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl9_prac_hesitate_04",
+      "text": "Aklından beş soru geçti {{child.name}}'in. Ya ortasında durursam? Ya geri dönmek istersem? Ya ayağım yana kayarsa? Sorular akıllıcaydı, zaten bu yüzden durmuştu. Cevapları bulmadan geçmek olmazdı, geçmeden gitmek ise hiç olmazdı. {{child.name}} ikisinin arasında bir yere oturdu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl9_prac_hesitate_04",
+      "lengthClass": "solo"
+    },
+    {
+      "id": "pl9_prac_hesitate_05",
+      "text": "Başkası olsa belki koşup geçerdi. {{child.name}} koşup geçenlerden değildi, bunu kendisi de biliyordu. Önce bakar, sonra bir daha bakardı. Bu kez üçüncü kez baktı ve hâlâ kıpırdamadı. \"Acelemiz var mı?\" diye sordu. \"Yok,\" dedi {{companion.name}}. İyi bir cevaptı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl9_prac_hesitate_05",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl9_prac_hesitate_06",
+      "text": "Karşıya geçmenin tek yolu buydu. {{child.name}} başında durdu ve ölçtü: şu kadar adım, bir dönemeç, sonra öbür taraf. Kâğıt üstünde kolay bir işti. Ama kalbi kâğıda bakmıyordu, küt küt atıyordu. {{child.name}} elini göğsüne koydu ve bir süre öyle bekledi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl9_prac_hesitate_06",
+      "lengthClass": "solo"
+    }
+  ]
+}

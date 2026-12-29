@@ -1,0 +1,119 @@
+{
+  "schemaVersion": 3,
+  "beat": "persist",
+  "locale": "tr",
+  "ageBand": "3-4",
+  "onlyBlueprints": [
+    "bp_jobs_finishingit_age3_001"
+  ],
+  "editorialNote": "Yarım kalanı tamamlamak: usta bir kez gösterir, çocuk bozar ve yeniden yapar. Mekân açık hava da olabilir; masa, pencere, kapı yok. Yalnızca bu örgünün satırları (30 Aralık 2026). Taslak, Batuhan okuyacak.",
+  "lengthClasses": {
+    "paired": "5-12 words"
+  },
+  "variants": [
+    {
+      "id": "pl3_mend_persist_01",
+      "text": "\"Bir daha,\" dedi {{companion.name}}. {{child.name}} bir daha denedi.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl3_mend_persist_01",
+      "lengthClass": "paired",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl3_mend_persist_02",
+      "text": "{{companion.name}} nasıl yapıldığını gösterdi. {{child.name}} aynısını yaptı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl3_mend_persist_02",
+      "lengthClass": "paired",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl3_mend_persist_03",
+      "text": "Bir daha denedi. Bu sefer daha düz oldu.",
+      "requiredSlots": [],
+      "move": "pl3_mend_persist_03",
+      "lengthClass": "paired"
+    },
+    {
+      "id": "pl3_mend_persist_04",
+      "text": "\"Yavaş yavaş,\" dedi {{companion.name}}. {{child.name}} yavaşladı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl3_mend_persist_04",
+      "lengthClass": "paired",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl3_mend_persist_05",
+      "text": "İkinci deneme biraz iyiydi. Üçüncüsü daha iyi.",
+      "requiredSlots": [],
+      "move": "pl3_mend_persist_05",
+      "lengthClass": "paired"
+    },
+    {
+      "id": "pl3_mend_persist_06",
+      "text": "{{child.name}} dilini çıkardı, uğraştı. Bir daha, bir daha.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl3_mend_persist_06",
+      "lengthClass": "paired"
+    },
+    {
+      "id": "pl3_mend_persist_07",
+      "text": "{{companion.name}} baktı. \"Az kaldı,\" dedi. {{child.name}} sürdürdü.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl3_mend_persist_07",
+      "lengthClass": "paired",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl3_mend_persist_08",
+      "text": "Söktüler, baştan yaptılar. {{child.name}} hiç kızmadı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl3_mend_persist_08",
+      "lengthClass": "paired"
+    }
+  ]
+}

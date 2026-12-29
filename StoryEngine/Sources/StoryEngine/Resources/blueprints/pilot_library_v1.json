@@ -2050,7 +2050,8 @@
       "traits": [
         "impliesPresence",
         "isFragmentary",
-        "isVisible"
+        "isVisible",
+        "isTrace"
       ],
       "interests": [
         "treasure"
@@ -2110,7 +2111,8 @@
         "impliesPresence",
         "isFragmentary",
         "isUnexplained",
-        "isVisible"
+        "isVisible",
+        "isMendable"
       ],
       "interests": [
         "treasure"
@@ -2226,7 +2228,8 @@
         "impliesPresence",
         "isFragmentary",
         "isBeautiful",
-        "isVisible"
+        "isVisible",
+        "isTrace"
       ],
       "isProperNoun": false,
       "titleName": "Yıldız Tozu",
@@ -2285,7 +2288,8 @@
         "impliesPresence",
         "isFragmentary",
         "isUnexplained",
-        "isVisible"
+        "isVisible",
+        "isMendable"
       ],
       "isProperNoun": false,
       "hasPossessiveEnding": true,
@@ -2398,7 +2402,8 @@
         "impliesPresence",
         "isFragmentary",
         "isUnexplained",
-        "isVisible"
+        "isVisible",
+        "isMendable"
       ],
       "isProperNoun": false,
       "hasPossessiveEnding": true,
@@ -2786,7 +2791,8 @@
         "isFragmentary",
         "isBeautiful",
         "isVisible",
-        "isUnexplained"
+        "isUnexplained",
+        "isMendable"
       ],
       "isProperNoun": false,
       "hasPossessiveEnding": false,
@@ -2873,7 +2879,8 @@
         "impliesPresence",
         "isFragmentary",
         "isUnexplained",
-        "isVisible"
+        "isVisible",
+        "isMendable"
       ],
       "isProperNoun": false,
       "hasPossessiveEnding": true,
@@ -2902,7 +2909,8 @@
       "traits": [
         "impliesPresence",
         "isFragmentary",
-        "isVisible"
+        "isVisible",
+        "isMendable"
       ],
       "isProperNoun": false,
       "hasPossessiveEnding": true,
@@ -2983,7 +2991,8 @@
         "impliesPresence",
         "isFragmentary",
         "isUnexplained",
-        "isVisible"
+        "isVisible",
+        "isMendable"
       ],
       "isProperNoun": false,
       "hasPossessiveEnding": true,
@@ -3040,7 +3049,8 @@
         "impliesPresence",
         "isFragmentary",
         "isUnexplained",
-        "isVisible"
+        "isVisible",
+        "isTrace"
       ],
       "isProperNoun": false,
       "hasPossessiveEnding": true,
@@ -3215,7 +3225,8 @@
         "impliesPresence",
         "isFragmentary",
         "isUnexplained",
-        "isVisible"
+        "isVisible",
+        "isMendable"
       ],
       "isProperNoun": false,
       "hasPossessiveEnding": false,
@@ -3273,7 +3284,8 @@
         "impliesPresence",
         "isFragmentary",
         "isBeautiful",
-        "isVisible"
+        "isVisible",
+        "isMendable"
       ],
       "isProperNoun": false,
       "hasPossessiveEnding": false,
@@ -3302,7 +3314,8 @@
         "impliesPresence",
         "isFragmentary",
         "isUnexplained",
-        "isVisible"
+        "isVisible",
+        "isMendable"
       ],
       "isProperNoun": false,
       "hasPossessiveEnding": false,
@@ -14727,6 +14740,1883 @@
           "role": "emotional_ending",
           "beat": "warm_close",
           "emotion": "warmth"
+        }
+      ]
+    },
+    {
+      "id": "bp_absence_waitingforowner_age3_001",
+      "schemaVersion": 2,
+      "version": "1.0.0",
+      "family": "absence",
+      "editorialName": "IV-7 - waitingForTheOwner (3-4)",
+      "genre": "adventure",
+      "theme": "patience",
+      "ageRange": "3-4",
+      "pageCount": 6,
+      "premise": "Çocuk bir eşyanın sahibini arar, bulamaz; sahibi de arıyordur diye bulduğu yerde kalıp bekler ve sahibi gelir.",
+      "editorialGuidance": "30 Aralık 2026, yeni örgü. Beklemek burada bir karar: iki taraf da dolaşırsa buluşamaz. Gelen kişi yalnızca kendi eşyasını alır; çocuk onunla bir yere gitmez. Taslak, Batuhan okuyacak.",
+      "requires": {
+        "setting": {
+          "anyOf": [
+            [
+              "showsTraces",
+              "canConceal",
+              "isOpen"
+            ]
+          ]
+        },
+        "casting": [
+          "guide",
+          "hesitant",
+          "reassuring"
+        ],
+        "discovery": {
+          "allOf": [
+            "impliesPresence"
+          ]
+        }
+      },
+      "forbids": {
+        "discovery": [
+          "impliesNeed",
+          "isTrace"
+        ],
+        "companion": [
+          "hasLocalKnowledge"
+        ],
+        "nature": [
+          "person"
+        ],
+        "setting": [
+          "isHazardous"
+        ]
+      },
+      "titlePatterns": [
+        "Bu Kimin?",
+        "{{child.name}} Bekliyor",
+        "Sahibi Gelecek",
+        "{{setting.name}}'nda Beklerken",
+        "{{companion.name}} ile Nöbette"
+      ],
+      "pages": [
+        {
+          "pageNumber": 1,
+          "role": "hook",
+          "beat": "notice_anomaly",
+          "emotion": "curiosity"
+        },
+        {
+          "pageNumber": 2,
+          "role": "companion",
+          "beat": "meet_companion",
+          "emotion": "wonder"
+        },
+        {
+          "pageNumber": 3,
+          "role": "problem",
+          "beat": "commit",
+          "emotion": "determination",
+          "supportingBeat": "obstacle_raises"
+        },
+        {
+          "pageNumber": 4,
+          "role": "attempt",
+          "beat": "first_attempt",
+          "emotion": "patience",
+          "supportingBeat": "patient_wait"
+        },
+        {
+          "pageNumber": 5,
+          "role": "resolution",
+          "beat": "succeed",
+          "emotion": "delight"
+        },
+        {
+          "pageNumber": 6,
+          "role": "emotional_ending",
+          "beat": "warm_close",
+          "emotion": "warmth"
+        }
+      ]
+    },
+    {
+      "id": "bp_absence_waitingforowner_age5_001",
+      "schemaVersion": 2,
+      "version": "1.0.0",
+      "family": "absence",
+      "editorialName": "IV-7 - waitingForTheOwner",
+      "genre": "adventure",
+      "theme": "patience",
+      "ageRange": "5-6",
+      "pageCount": 8,
+      "premise": "Çocuk bir eşyanın sahibini arar, bulamaz; sahibi de arıyordur diye bulduğu yerde kalıp bekler ve sahibi gelir.",
+      "editorialGuidance": "30 Aralık 2026, yeni örgü. Beklemek burada bir karar: iki taraf da dolaşırsa buluşamaz. Gelen kişi yalnızca kendi eşyasını alır; çocuk onunla bir yere gitmez. Taslak, Batuhan okuyacak.",
+      "requires": {
+        "setting": {
+          "anyOf": [
+            [
+              "showsTraces",
+              "canConceal",
+              "isOpen"
+            ]
+          ]
+        },
+        "casting": [
+          "guide",
+          "hesitant",
+          "reassuring"
+        ],
+        "discovery": {
+          "allOf": [
+            "impliesPresence"
+          ]
+        }
+      },
+      "forbids": {
+        "discovery": [
+          "impliesNeed",
+          "isTrace"
+        ],
+        "companion": [
+          "hasLocalKnowledge"
+        ],
+        "nature": [
+          "person"
+        ],
+        "setting": [
+          "isHazardous"
+        ]
+      },
+      "titlePatterns": [
+        "{{discovery.title}} Kimin?",
+        "Sahibi Gelene Kadar",
+        "{{setting.name}}'nda Nöbet",
+        "{{child.name}} Yerinden Kalkmıyor",
+        "Bunu Kim Unuttu?"
+      ],
+      "pages": [
+        {
+          "pageNumber": 1,
+          "role": "hook",
+          "beat": "notice_anomaly",
+          "emotion": "curiosity"
+        },
+        {
+          "pageNumber": 2,
+          "role": "discovery",
+          "beat": "examine",
+          "emotion": "wonder"
+        },
+        {
+          "pageNumber": 3,
+          "role": "companion",
+          "beat": "meet_companion",
+          "emotion": "warmth",
+          "supportingBeat": "companion_offers"
+        },
+        {
+          "pageNumber": 4,
+          "role": "problem",
+          "beat": "commit",
+          "emotion": "determination",
+          "supportingBeat": "obstacle_raises"
+        },
+        {
+          "pageNumber": 5,
+          "role": "attempt",
+          "beat": "first_attempt",
+          "emotion": "doubt"
+        },
+        {
+          "pageNumber": 6,
+          "role": "challenge",
+          "beat": "patient_wait",
+          "emotion": "patience"
+        },
+        {
+          "pageNumber": 7,
+          "role": "resolution",
+          "beat": "succeed",
+          "emotion": "delight"
+        },
+        {
+          "pageNumber": 8,
+          "role": "emotional_ending",
+          "beat": "warm_close",
+          "emotion": "warmth",
+          "supportingBeat": "carry_forward"
+        }
+      ]
+    },
+    {
+      "id": "bp_absence_waitingforowner_age9_001",
+      "schemaVersion": 2,
+      "version": "1.0.0",
+      "family": "absence",
+      "editorialName": "IV-7 - waitingForTheOwner (9-10)",
+      "genre": "adventure",
+      "theme": "patience",
+      "ageRange": "9-10",
+      "pageCount": 10,
+      "premise": "Çocuk bir eşyanın sahibini arar, bulamaz; sahibi de arıyordur diye bulduğu yerde kalıp bekler ve sahibi gelir.",
+      "editorialGuidance": "30 Aralık 2026, yeni örgü. Beklemek burada bir karar: iki taraf da dolaşırsa buluşamaz. Gelen kişi yalnızca kendi eşyasını alır; çocuk onunla bir yere gitmez. Taslak, Batuhan okuyacak.",
+      "requires": {
+        "setting": {
+          "anyOf": [
+            [
+              "showsTraces",
+              "canConceal",
+              "isOpen"
+            ]
+          ]
+        },
+        "casting": [
+          "guide",
+          "hesitant",
+          "reassuring"
+        ],
+        "discovery": {
+          "allOf": [
+            "impliesPresence"
+          ]
+        }
+      },
+      "forbids": {
+        "discovery": [
+          "impliesNeed",
+          "isTrace"
+        ],
+        "companion": [
+          "hasLocalKnowledge"
+        ],
+        "nature": [
+          "person"
+        ],
+        "setting": [
+          "isHazardous"
+        ]
+      },
+      "titlePatterns": [
+        "Hiç Görmediğimiz Biri",
+        "{{discovery.title}} Kimi Bekliyor?",
+        "Okun Ucunda",
+        "{{setting.name}}'nda Bir Unutkan",
+        "Son Görüldüğü Yer"
+      ],
+      "pages": [
+        {
+          "pageNumber": 1,
+          "role": "hook",
+          "beat": "notice_anomaly",
+          "emotion": "curiosity"
+        },
+        {
+          "pageNumber": 2,
+          "role": "discovery",
+          "beat": "approach",
+          "emotion": "curiosity"
+        },
+        {
+          "pageNumber": 3,
+          "role": "discovery",
+          "beat": "examine",
+          "emotion": "wonder"
+        },
+        {
+          "pageNumber": 4,
+          "role": "companion",
+          "beat": "meet_companion",
+          "emotion": "warmth",
+          "supportingBeat": "companion_offers"
+        },
+        {
+          "pageNumber": 5,
+          "role": "problem",
+          "beat": "commit",
+          "emotion": "determination"
+        },
+        {
+          "pageNumber": 6,
+          "role": "problem",
+          "beat": "obstacle_raises",
+          "emotion": "doubt"
+        },
+        {
+          "pageNumber": 7,
+          "role": "attempt",
+          "beat": "first_attempt",
+          "emotion": "determination"
+        },
+        {
+          "pageNumber": 8,
+          "role": "challenge",
+          "beat": "patient_wait",
+          "emotion": "patience"
+        },
+        {
+          "pageNumber": 9,
+          "role": "resolution",
+          "beat": "succeed",
+          "emotion": "delight"
+        },
+        {
+          "pageNumber": 10,
+          "role": "emotional_ending",
+          "beat": "warm_close",
+          "emotion": "warmth",
+          "supportingBeat": "carry_forward"
+        }
+      ]
+    },
+    {
+      "id": "bp_absence_waitingforowner_age7_001",
+      "schemaVersion": 2,
+      "version": "1.0.0",
+      "family": "absence",
+      "editorialName": "IV-7 - waitingForTheOwner (7-8)",
+      "genre": "adventure",
+      "theme": "patience",
+      "ageRange": "7-8",
+      "pageCount": 8,
+      "premise": "Çocuk bir eşyanın sahibini arar, bulamaz; sahibi de arıyordur diye bulduğu yerde kalıp bekler ve sahibi gelir.",
+      "editorialGuidance": "30 Aralık 2026, yeni örgü. Beklemek burada bir karar: iki taraf da dolaşırsa buluşamaz. Gelen kişi yalnızca kendi eşyasını alır; çocuk onunla bir yere gitmez. Taslak, Batuhan okuyacak.",
+      "requires": {
+        "setting": {
+          "anyOf": [
+            [
+              "showsTraces",
+              "canConceal",
+              "isOpen"
+            ]
+          ]
+        },
+        "casting": [
+          "guide",
+          "hesitant",
+          "reassuring"
+        ],
+        "discovery": {
+          "allOf": [
+            "impliesPresence"
+          ]
+        }
+      },
+      "forbids": {
+        "discovery": [
+          "impliesNeed",
+          "isTrace"
+        ],
+        "companion": [
+          "hasLocalKnowledge"
+        ],
+        "nature": [
+          "person"
+        ],
+        "setting": [
+          "isHazardous"
+        ]
+      },
+      "titlePatterns": [
+        "Kaybeden de Arıyordur",
+        "{{discovery.title}} ve Sahibi",
+        "Birimiz Durmalı",
+        "{{setting.name}}'nda Uzun Nöbet",
+        "{{child.name}} Bir Ok Çizdi"
+      ],
+      "pages": [
+        {
+          "pageNumber": 1,
+          "role": "hook",
+          "beat": "notice_anomaly",
+          "emotion": "curiosity"
+        },
+        {
+          "pageNumber": 2,
+          "role": "discovery",
+          "beat": "examine",
+          "emotion": "wonder"
+        },
+        {
+          "pageNumber": 3,
+          "role": "companion",
+          "beat": "meet_companion",
+          "emotion": "warmth",
+          "supportingBeat": "companion_offers"
+        },
+        {
+          "pageNumber": 4,
+          "role": "problem",
+          "beat": "commit",
+          "emotion": "determination",
+          "supportingBeat": "obstacle_raises"
+        },
+        {
+          "pageNumber": 5,
+          "role": "attempt",
+          "beat": "first_attempt",
+          "emotion": "doubt"
+        },
+        {
+          "pageNumber": 6,
+          "role": "challenge",
+          "beat": "patient_wait",
+          "emotion": "patience"
+        },
+        {
+          "pageNumber": 7,
+          "role": "resolution",
+          "beat": "succeed",
+          "emotion": "delight"
+        },
+        {
+          "pageNumber": 8,
+          "role": "emotional_ending",
+          "beat": "warm_close",
+          "emotion": "warmth",
+          "supportingBeat": "carry_forward"
+        }
+      ]
+    },
+    {
+      "id": "bp_threshold_practisefirst_age3_001",
+      "schemaVersion": 2,
+      "version": "1.0.0",
+      "family": "threshold",
+      "editorialName": "II-4 - practisingFirst (3-4)",
+      "genre": "adventure",
+      "theme": "trying_again",
+      "ageRange": "3-4",
+      "pageCount": 6,
+      "premise": "Çocuk bir eşiğin başında durur; geçmeden önce küçüğünü düz bir yerde çalışır, sonra gerçeğinden geçer.",
+      "editorialGuidance": "30 Aralık 2026, yeni örgü. Cesaret değil hazırlık çözer. Çalışılan yerde yanlış yapmanın zararı yoktur; tehlikeli mekân yasak. Taslak, Batuhan okuyacak.",
+      "requires": {
+        "setting": {
+          "allOf": [
+            "hasThreshold"
+          ]
+        },
+        "casting": [
+          "guide",
+          "hesitant",
+          "reassuring"
+        ],
+        "discovery": {
+          "anyOf": [
+            [
+              "isBeautiful",
+              "emitsSignal",
+              "isUnexplained",
+              "impliesPresence"
+            ]
+          ]
+        }
+      },
+      "forbids": {
+        "setting": [
+          "isHazardous"
+        ],
+        "discovery": [
+          "impliesNeed"
+        ],
+        "nature": [
+          "person"
+        ]
+      },
+      "titlePatterns": [
+        "Önce Küçüğü",
+        "Bir Daha, Bir Daha!",
+        "{{child.name}} Çizgiden Geçiyor",
+        "{{setting.name}}'nda Bir Oyun",
+        "{{companion.name}} ile Bir, İki, Üç"
+      ],
+      "pages": [
+        {
+          "pageNumber": 1,
+          "role": "hook",
+          "beat": "notice_anomaly",
+          "emotion": "curiosity"
+        },
+        {
+          "pageNumber": 2,
+          "role": "companion",
+          "beat": "meet_companion",
+          "emotion": "wonder"
+        },
+        {
+          "pageNumber": 3,
+          "role": "problem",
+          "beat": "hesitate",
+          "emotion": "doubt"
+        },
+        {
+          "pageNumber": 4,
+          "role": "attempt",
+          "beat": "prepare",
+          "emotion": "effort",
+          "supportingBeat": "persist"
+        },
+        {
+          "pageNumber": 5,
+          "role": "resolution",
+          "beat": "succeed",
+          "emotion": "pride"
+        },
+        {
+          "pageNumber": 6,
+          "role": "emotional_ending",
+          "beat": "warm_close",
+          "emotion": "warmth"
+        }
+      ]
+    },
+    {
+      "id": "bp_threshold_practisefirst_age5_001",
+      "schemaVersion": 2,
+      "version": "1.0.0",
+      "family": "threshold",
+      "editorialName": "II-4 - practisingFirst",
+      "genre": "adventure",
+      "theme": "trying_again",
+      "ageRange": "5-6",
+      "pageCount": 8,
+      "premise": "Çocuk bir eşiğin başında durur; geçmeden önce küçüğünü düz bir yerde çalışır, sonra gerçeğinden geçer.",
+      "editorialGuidance": "30 Aralık 2026, yeni örgü. Cesaret değil hazırlık çözer. Çalışılan yerde yanlış yapmanın zararı yoktur; tehlikeli mekân yasak. Taslak, Batuhan okuyacak.",
+      "requires": {
+        "setting": {
+          "allOf": [
+            "hasThreshold"
+          ]
+        },
+        "casting": [
+          "guide",
+          "hesitant",
+          "reassuring"
+        ],
+        "discovery": {
+          "anyOf": [
+            [
+              "isBeautiful",
+              "emitsSignal",
+              "isUnexplained",
+              "impliesPresence"
+            ]
+          ]
+        }
+      },
+      "forbids": {
+        "setting": [
+          "isHazardous"
+        ],
+        "discovery": [
+          "impliesNeed"
+        ],
+        "nature": [
+          "person"
+        ]
+      },
+      "titlePatterns": [
+        "Önce Yalancıktan",
+        "{{child.name}} Çalışıyor",
+        "{{setting.name}}'nda Altı Adım",
+        "{{companion.name}} Sayıyor",
+        "Bir Kez Daha"
+      ],
+      "pages": [
+        {
+          "pageNumber": 1,
+          "role": "hook",
+          "beat": "notice_anomaly",
+          "emotion": "curiosity"
+        },
+        {
+          "pageNumber": 2,
+          "role": "discovery",
+          "beat": "approach",
+          "emotion": "wonder"
+        },
+        {
+          "pageNumber": 3,
+          "role": "companion",
+          "beat": "meet_companion",
+          "emotion": "warmth",
+          "supportingBeat": "companion_offers"
+        },
+        {
+          "pageNumber": 4,
+          "role": "problem",
+          "beat": "hesitate",
+          "emotion": "doubt"
+        },
+        {
+          "pageNumber": 5,
+          "role": "attempt",
+          "beat": "prepare",
+          "emotion": "determination"
+        },
+        {
+          "pageNumber": 6,
+          "role": "challenge",
+          "beat": "persist",
+          "emotion": "effort"
+        },
+        {
+          "pageNumber": 7,
+          "role": "resolution",
+          "beat": "succeed",
+          "emotion": "pride"
+        },
+        {
+          "pageNumber": 8,
+          "role": "emotional_ending",
+          "beat": "self_recognize",
+          "emotion": "warmth",
+          "supportingBeat": "warm_close"
+        }
+      ]
+    },
+    {
+      "id": "bp_threshold_practisefirst_age7_001",
+      "schemaVersion": 2,
+      "version": "1.0.0",
+      "family": "threshold",
+      "editorialName": "II-4 - practisingFirst (7-8)",
+      "genre": "adventure",
+      "theme": "trying_again",
+      "ageRange": "7-8",
+      "pageCount": 8,
+      "premise": "Çocuk bir eşiğin başında durur; geçmeden önce küçüğünü düz bir yerde çalışır, sonra gerçeğinden geçer.",
+      "editorialGuidance": "30 Aralık 2026, yeni örgü. Cesaret değil hazırlık çözer. Çalışılan yerde yanlış yapmanın zararı yoktur; tehlikeli mekân yasak. Taslak, Batuhan okuyacak.",
+      "requires": {
+        "setting": {
+          "allOf": [
+            "hasThreshold"
+          ]
+        },
+        "casting": [
+          "guide",
+          "hesitant",
+          "reassuring"
+        ],
+        "discovery": {
+          "anyOf": [
+            [
+              "isBeautiful",
+              "emitsSignal",
+              "isUnexplained",
+              "impliesPresence"
+            ]
+          ]
+        }
+      },
+      "forbids": {
+        "setting": [
+          "isHazardous"
+        ],
+        "discovery": [
+          "impliesNeed"
+        ],
+        "nature": [
+          "person"
+        ]
+      },
+      "titlePatterns": [
+        "Beş Kez Yanlışsız",
+        "Yarısı Kadar Bir Yer",
+        "{{child.name}} ve Dokuz Adım",
+        "{{setting.name}}'nın Küçüğü",
+        "{{companion.name}} Sayacı Tuttu"
+      ],
+      "pages": [
+        {
+          "pageNumber": 1,
+          "role": "hook",
+          "beat": "notice_anomaly",
+          "emotion": "curiosity"
+        },
+        {
+          "pageNumber": 2,
+          "role": "discovery",
+          "beat": "examine",
+          "emotion": "wonder"
+        },
+        {
+          "pageNumber": 3,
+          "role": "companion",
+          "beat": "meet_companion",
+          "emotion": "warmth",
+          "supportingBeat": "companion_offers"
+        },
+        {
+          "pageNumber": 4,
+          "role": "problem",
+          "beat": "hesitate",
+          "emotion": "doubt"
+        },
+        {
+          "pageNumber": 5,
+          "role": "attempt",
+          "beat": "prepare",
+          "emotion": "determination"
+        },
+        {
+          "pageNumber": 6,
+          "role": "challenge",
+          "beat": "persist",
+          "emotion": "effort"
+        },
+        {
+          "pageNumber": 7,
+          "role": "resolution",
+          "beat": "succeed",
+          "emotion": "pride"
+        },
+        {
+          "pageNumber": 8,
+          "role": "emotional_ending",
+          "beat": "self_recognize",
+          "emotion": "warmth",
+          "supportingBeat": "warm_close"
+        }
+      ]
+    },
+    {
+      "id": "bp_threshold_practisefirst_age9_001",
+      "schemaVersion": 2,
+      "version": "1.0.0",
+      "family": "threshold",
+      "editorialName": "II-4 - practisingFirst (9-10)",
+      "genre": "adventure",
+      "theme": "trying_again",
+      "ageRange": "9-10",
+      "pageCount": 10,
+      "premise": "Çocuk bir eşiğin başında durur; geçmeden önce küçüğünü düz bir yerde çalışır, sonra gerçeğinden geçer.",
+      "editorialGuidance": "30 Aralık 2026, yeni örgü. Cesaret değil hazırlık çözer. Çalışılan yerde yanlış yapmanın zararı yoktur; tehlikeli mekân yasak. Taslak, Batuhan okuyacak.",
+      "requires": {
+        "setting": {
+          "allOf": [
+            "hasThreshold"
+          ]
+        },
+        "casting": [
+          "guide",
+          "hesitant",
+          "reassuring"
+        ],
+        "discovery": {
+          "anyOf": [
+            [
+              "isBeautiful",
+              "emitsSignal",
+              "isUnexplained",
+              "impliesPresence"
+            ]
+          ]
+        }
+      },
+      "forbids": {
+        "setting": [
+          "isHazardous"
+        ],
+        "discovery": [
+          "impliesNeed"
+        ],
+        "nature": [
+          "person"
+        ]
+      },
+      "titlePatterns": [
+        "Yedinci Çizgi",
+        "Düz Alanda Bir Geçit",
+        "{{child.name}} Baştan Başladı",
+        "{{setting.name}}'ndan Önce",
+        "Sayaç Sıfırlandı"
+      ],
+      "pages": [
+        {
+          "pageNumber": 1,
+          "role": "hook",
+          "beat": "notice_anomaly",
+          "emotion": "curiosity"
+        },
+        {
+          "pageNumber": 2,
+          "role": "discovery",
+          "beat": "approach",
+          "emotion": "curiosity"
+        },
+        {
+          "pageNumber": 3,
+          "role": "discovery",
+          "beat": "examine",
+          "emotion": "wonder"
+        },
+        {
+          "pageNumber": 4,
+          "role": "companion",
+          "beat": "meet_companion",
+          "emotion": "warmth"
+        },
+        {
+          "pageNumber": 5,
+          "role": "companion",
+          "beat": "companion_offers",
+          "emotion": "curiosity"
+        },
+        {
+          "pageNumber": 6,
+          "role": "problem",
+          "beat": "hesitate",
+          "emotion": "doubt"
+        },
+        {
+          "pageNumber": 7,
+          "role": "attempt",
+          "beat": "prepare",
+          "emotion": "determination"
+        },
+        {
+          "pageNumber": 8,
+          "role": "challenge",
+          "beat": "persist",
+          "emotion": "effort"
+        },
+        {
+          "pageNumber": 9,
+          "role": "resolution",
+          "beat": "succeed",
+          "emotion": "pride"
+        },
+        {
+          "pageNumber": 10,
+          "role": "emotional_ending",
+          "beat": "self_recognize",
+          "emotion": "warmth",
+          "supportingBeat": "warm_close"
+        }
+      ]
+    },
+    {
+      "id": "bp_jobs_finishingit_age3_001",
+      "interests": [
+        "jobs"
+      ],
+      "schemaVersion": 2,
+      "version": "1.0.0",
+      "family": "unexplained",
+      "editorialName": "I-5j - finishingTheUnfinished (3-4)",
+      "genre": "gentle_adventure",
+      "theme": "trying_again",
+      "ageRange": "3-4",
+      "pageCount": 6,
+      "premise": "Çocuk yarım kalmış bir şey bulur; işini bilen biri nasıl tamamlanacağını bir kez gösterir, çocuk bozar, söker ve sonunda kendisi tamamlar.",
+      "editorialGuidance": "30 Aralık 2026, yeni örgü. Usta çocuğun yerine yapmaz; bir kez gösterir. Mekân açık hava olabilir. Yalnızca `isMendable` nesneler. Taslak, Batuhan okuyacak.",
+      "requires": {
+        "setting": {
+          "anyOf": [
+            [
+              "isTended",
+              "isOpen",
+              "showsTraces"
+            ]
+          ]
+        },
+        "casting": [
+          "guide",
+          "reassuring"
+        ],
+        "nature": [
+          "person"
+        ],
+        "discovery": {
+          "allOf": [
+            "isMendable"
+          ]
+        }
+      },
+      "forbids": {
+        "discovery": [
+          "impliesNeed"
+        ]
+      },
+      "titlePatterns": [
+        "Eksik Yeri Nerede?",
+        "{{child.name}} Tamamladı",
+        "{{companion.name}} Gösterdi",
+        "Bir Daha Deneyelim",
+        "Yarımdı, Bütün Oldu"
+      ],
+      "pages": [
+        {
+          "pageNumber": 1,
+          "role": "hook",
+          "beat": "notice_anomaly",
+          "emotion": "curiosity"
+        },
+        {
+          "pageNumber": 2,
+          "role": "companion",
+          "beat": "meet_companion",
+          "emotion": "warmth"
+        },
+        {
+          "pageNumber": 3,
+          "role": "problem",
+          "beat": "commit",
+          "emotion": "determination",
+          "supportingBeat": "obstacle_raises"
+        },
+        {
+          "pageNumber": 4,
+          "role": "attempt",
+          "beat": "first_attempt",
+          "emotion": "effort",
+          "supportingBeat": "persist"
+        },
+        {
+          "pageNumber": 5,
+          "role": "resolution",
+          "beat": "succeed",
+          "emotion": "pride"
+        },
+        {
+          "pageNumber": 6,
+          "role": "emotional_ending",
+          "beat": "warm_close",
+          "emotion": "warmth"
+        }
+      ]
+    },
+    {
+      "id": "bp_jobs_finishingit_age5_001",
+      "schemaVersion": 2,
+      "version": "1.0.0",
+      "family": "unexplained",
+      "editorialName": "I-5j - finishingTheUnfinished",
+      "genre": "adventure",
+      "theme": "trying_again",
+      "ageRange": "5-6",
+      "pageCount": 8,
+      "premise": "Çocuk yarım kalmış bir şey bulur; işini bilen biri nasıl tamamlanacağını bir kez gösterir, çocuk bozar, söker ve sonunda kendisi tamamlar.",
+      "editorialGuidance": "30 Aralık 2026, yeni örgü. Usta çocuğun yerine yapmaz; bir kez gösterir. Mekân açık hava olabilir. Yalnızca `isMendable` nesneler. Taslak, Batuhan okuyacak.",
+      "interests": [
+        "jobs"
+      ],
+      "requires": {
+        "setting": {
+          "anyOf": [
+            [
+              "isTended",
+              "isOpen",
+              "showsTraces"
+            ]
+          ]
+        },
+        "casting": [
+          "guide",
+          "reassuring"
+        ],
+        "nature": [
+          "person"
+        ],
+        "discovery": {
+          "allOf": [
+            "isMendable"
+          ]
+        }
+      },
+      "forbids": {
+        "discovery": [
+          "impliesNeed"
+        ]
+      },
+      "titlePatterns": [
+        "{{discovery.title}} Bütün Oldu",
+        "Beşinci Deneme",
+        "{{companion.name}} Bir Kez Gösterdi",
+        "{{child.name}} ve Eğri Yer",
+        "Eksik Parça Nerede?"
+      ],
+      "pages": [
+        {
+          "pageNumber": 1,
+          "role": "hook",
+          "beat": "notice_anomaly",
+          "emotion": "curiosity"
+        },
+        {
+          "pageNumber": 2,
+          "role": "discovery",
+          "beat": "examine",
+          "emotion": "wonder"
+        },
+        {
+          "pageNumber": 3,
+          "role": "companion",
+          "beat": "meet_companion",
+          "emotion": "warmth"
+        },
+        {
+          "pageNumber": 4,
+          "role": "problem",
+          "beat": "commit",
+          "emotion": "determination",
+          "supportingBeat": "obstacle_raises"
+        },
+        {
+          "pageNumber": 5,
+          "role": "attempt",
+          "beat": "first_attempt",
+          "emotion": "doubt"
+        },
+        {
+          "pageNumber": 6,
+          "role": "challenge",
+          "beat": "persist",
+          "emotion": "effort"
+        },
+        {
+          "pageNumber": 7,
+          "role": "resolution",
+          "beat": "succeed",
+          "emotion": "pride"
+        },
+        {
+          "pageNumber": 8,
+          "role": "emotional_ending",
+          "beat": "warm_close",
+          "emotion": "warmth"
+        }
+      ]
+    },
+    {
+      "id": "bp_jobs_finishingit_age9_001",
+      "interests": [
+        "jobs"
+      ],
+      "schemaVersion": 2,
+      "version": "1.0.0",
+      "family": "unexplained",
+      "editorialName": "I-5j - finishingTheUnfinished (9-10)",
+      "genre": "gentle_adventure",
+      "theme": "trying_again",
+      "ageRange": "9-10",
+      "pageCount": 10,
+      "premise": "Çocuk yarım kalmış bir şey bulur; işini bilen biri nasıl tamamlanacağını bir kez gösterir, çocuk bozar, söker ve sonunda kendisi tamamlar.",
+      "editorialGuidance": "30 Aralık 2026, yeni örgü. Usta çocuğun yerine yapmaz; bir kez gösterir. Mekân açık hava olabilir. Yalnızca `isMendable` nesneler. Taslak, Batuhan okuyacak.",
+      "requires": {
+        "setting": {
+          "anyOf": [
+            [
+              "isTended",
+              "isOpen",
+              "showsTraces"
+            ]
+          ]
+        },
+        "casting": [
+          "guide",
+          "reassuring"
+        ],
+        "nature": [
+          "person"
+        ],
+        "discovery": {
+          "allOf": [
+            "isMendable"
+          ]
+        }
+      },
+      "forbids": {
+        "discovery": [
+          "impliesNeed"
+        ]
+      },
+      "titlePatterns": [
+        "Yedinciye Adını Yazdı",
+        "{{companion.name}} Hiç Açıklamadı",
+        "Neden Yarım Kalmış?",
+        "{{child.name}} Sökmeyi Öğrendi",
+        "Bir İşin Bırakıldığı Yer"
+      ],
+      "pages": [
+        {
+          "pageNumber": 1,
+          "role": "hook",
+          "beat": "notice_anomaly",
+          "emotion": "curiosity"
+        },
+        {
+          "pageNumber": 2,
+          "role": "discovery",
+          "beat": "approach",
+          "emotion": "curiosity"
+        },
+        {
+          "pageNumber": 3,
+          "role": "discovery",
+          "beat": "examine",
+          "emotion": "wonder"
+        },
+        {
+          "pageNumber": 4,
+          "role": "companion",
+          "beat": "meet_companion",
+          "emotion": "warmth"
+        },
+        {
+          "pageNumber": 5,
+          "role": "problem",
+          "beat": "commit",
+          "emotion": "determination"
+        },
+        {
+          "pageNumber": 6,
+          "role": "problem",
+          "beat": "obstacle_raises",
+          "emotion": "doubt"
+        },
+        {
+          "pageNumber": 7,
+          "role": "attempt",
+          "beat": "first_attempt",
+          "emotion": "determination"
+        },
+        {
+          "pageNumber": 8,
+          "role": "challenge",
+          "beat": "persist",
+          "emotion": "effort"
+        },
+        {
+          "pageNumber": 9,
+          "role": "resolution",
+          "beat": "succeed",
+          "emotion": "pride"
+        },
+        {
+          "pageNumber": 10,
+          "role": "emotional_ending",
+          "beat": "warm_close",
+          "emotion": "warmth",
+          "supportingBeat": "self_recognize"
+        }
+      ]
+    },
+    {
+      "id": "bp_jobs_finishingit_age7_001",
+      "interests": [
+        "jobs"
+      ],
+      "schemaVersion": 2,
+      "version": "1.0.0",
+      "family": "unexplained",
+      "editorialName": "I-5j - finishingTheUnfinished (7-8)",
+      "genre": "gentle_adventure",
+      "theme": "trying_again",
+      "ageRange": "7-8",
+      "pageCount": 8,
+      "premise": "Çocuk yarım kalmış bir şey bulur; işini bilen biri nasıl tamamlanacağını bir kez gösterir, çocuk bozar, söker ve sonunda kendisi tamamlar.",
+      "editorialGuidance": "30 Aralık 2026, yeni örgü. Usta çocuğun yerine yapmaz; bir kez gösterir. Mekân açık hava olabilir. Yalnızca `isMendable` nesneler. Taslak, Batuhan okuyacak.",
+      "requires": {
+        "setting": {
+          "anyOf": [
+            [
+              "isTended",
+              "isOpen",
+              "showsTraces"
+            ]
+          ]
+        },
+        "casting": [
+          "guide",
+          "reassuring"
+        ],
+        "nature": [
+          "person"
+        ],
+        "discovery": {
+          "allOf": [
+            "isMendable"
+          ]
+        }
+      },
+      "forbids": {
+        "discovery": [
+          "impliesNeed"
+        ]
+      },
+      "titlePatterns": [
+        "Söküp Baştan",
+        "{{companion.name}} ile Eksik Yer",
+        "İnce Bir Çizgi",
+        "{{child.name}} Altı Kez Yaptı",
+        "Bu İş Tutar mı?"
+      ],
+      "pages": [
+        {
+          "pageNumber": 1,
+          "role": "hook",
+          "beat": "notice_anomaly",
+          "emotion": "curiosity"
+        },
+        {
+          "pageNumber": 2,
+          "role": "discovery",
+          "beat": "examine",
+          "emotion": "wonder"
+        },
+        {
+          "pageNumber": 3,
+          "role": "companion",
+          "beat": "meet_companion",
+          "emotion": "warmth"
+        },
+        {
+          "pageNumber": 4,
+          "role": "problem",
+          "beat": "commit",
+          "emotion": "determination",
+          "supportingBeat": "obstacle_raises"
+        },
+        {
+          "pageNumber": 5,
+          "role": "attempt",
+          "beat": "first_attempt",
+          "emotion": "doubt"
+        },
+        {
+          "pageNumber": 6,
+          "role": "challenge",
+          "beat": "persist",
+          "emotion": "effort"
+        },
+        {
+          "pageNumber": 7,
+          "role": "resolution",
+          "beat": "succeed",
+          "emotion": "pride"
+        },
+        {
+          "pageNumber": 8,
+          "role": "emotional_ending",
+          "beat": "warm_close",
+          "emotion": "warmth"
+        }
+      ]
+    },
+    {
+      "id": "bp_jobs_twoviews_age3_001",
+      "schemaVersion": 2,
+      "version": "1.0.0",
+      "family": "misreading",
+      "editorialName": "V-2j - perspectiveShift (3-4)",
+      "genre": "adventure",
+      "theme": "discovery",
+      "ageRange": "3-4",
+      "pageCount": 6,
+      "premise": "Çocuk bir şeyi yanlış anlar; işini bilen biri aynı şeye başka yerden bakar, iki bakış birleşince cevap çıkar.",
+      "editorialGuidance": "30 Aralık 2026, yeni örgü. İkisi de haklı, ikisi de eksik; kimse düzeltilmiyor. 5-6 V-2j örgüsünün kardeşi. Taslak, Batuhan okuyacak.",
+      "interests": [
+        "jobs"
+      ],
+      "requires": {
+        "setting": {
+          "anyOf": [
+            [
+              "isOpen",
+              "isTended"
+            ]
+          ]
+        },
+        "casting": [
+          "guide",
+          "reassuring"
+        ],
+        "nature": [
+          "person"
+        ],
+        "discovery": {
+          "allOf": [
+            "impliesPresence"
+          ]
+        }
+      },
+      "forbids": {
+        "companion": [
+          "isLiteralMinded"
+        ]
+      },
+      "titlePatterns": [
+        "Önü Başka, Arkası Başka",
+        "{{companion.name}} Ne Gördü?",
+        "İkimiz de Baktık",
+        "{{child.name}} Anlatıyor",
+        "Demek Buymuş!"
+      ],
+      "pages": [
+        {
+          "pageNumber": 1,
+          "role": "hook",
+          "beat": "notice_anomaly",
+          "emotion": "curiosity"
+        },
+        {
+          "pageNumber": 2,
+          "role": "companion",
+          "beat": "meet_companion",
+          "emotion": "certainty",
+          "supportingBeat": "form_belief"
+        },
+        {
+          "pageNumber": 3,
+          "role": "problem",
+          "beat": "belief_fails",
+          "emotion": "puzzlement",
+          "supportingBeat": "commit"
+        },
+        {
+          "pageNumber": 4,
+          "role": "attempt",
+          "beat": "first_attempt",
+          "emotion": "insight",
+          "supportingBeat": "exchange_views"
+        },
+        {
+          "pageNumber": 5,
+          "role": "resolution",
+          "beat": "succeed",
+          "emotion": "delight"
+        },
+        {
+          "pageNumber": 6,
+          "role": "emotional_ending",
+          "beat": "warm_close",
+          "emotion": "warmth"
+        }
+      ]
+    },
+    {
+      "id": "bp_jobs_twoviews_age7_001",
+      "schemaVersion": 2,
+      "version": "1.0.0",
+      "family": "misreading",
+      "editorialName": "V-2j - perspectiveShift (7-8)",
+      "genre": "adventure",
+      "theme": "discovery",
+      "ageRange": "7-8",
+      "pageCount": 8,
+      "premise": "Çocuk bir şeyi yanlış anlar; işini bilen biri aynı şeye başka yerden bakar, iki bakış birleşince cevap çıkar.",
+      "editorialGuidance": "30 Aralık 2026, yeni örgü. İkisi de haklı, ikisi de eksik; kimse düzeltilmiyor. 5-6 V-2j örgüsünün kardeşi. Taslak, Batuhan okuyacak.",
+      "interests": [
+        "jobs"
+      ],
+      "requires": {
+        "setting": {
+          "anyOf": [
+            [
+              "isOpen",
+              "isTended"
+            ]
+          ]
+        },
+        "casting": [
+          "guide",
+          "reassuring"
+        ],
+        "nature": [
+          "person"
+        ],
+        "discovery": {
+          "allOf": [
+            "impliesPresence"
+          ]
+        }
+      },
+      "forbids": {
+        "companion": [
+          "isLiteralMinded"
+        ]
+      },
+      "titlePatterns": [
+        "{{discovery.title}} ve İki Yarım Cevap",
+        "{{companion.name}} Bunu Bilmiyordu",
+        "Buradan Nasıl Görünüyor?",
+        "{{setting.name}}'nda İki Çizim",
+        "{{child.name}} Köşeyi Gösterdi"
+      ],
+      "pages": [
+        {
+          "pageNumber": 1,
+          "role": "hook",
+          "beat": "notice_anomaly",
+          "emotion": "curiosity"
+        },
+        {
+          "pageNumber": 2,
+          "role": "discovery",
+          "beat": "examine",
+          "emotion": "certainty",
+          "supportingBeat": "form_belief"
+        },
+        {
+          "pageNumber": 3,
+          "role": "companion",
+          "beat": "meet_companion",
+          "emotion": "surprise"
+        },
+        {
+          "pageNumber": 4,
+          "role": "problem",
+          "beat": "belief_fails",
+          "emotion": "concern",
+          "supportingBeat": "commit"
+        },
+        {
+          "pageNumber": 5,
+          "role": "attempt",
+          "beat": "first_attempt",
+          "emotion": "doubt"
+        },
+        {
+          "pageNumber": 6,
+          "role": "challenge",
+          "beat": "exchange_views",
+          "emotion": "insight"
+        },
+        {
+          "pageNumber": 7,
+          "role": "resolution",
+          "beat": "succeed",
+          "emotion": "relief"
+        },
+        {
+          "pageNumber": 8,
+          "role": "emotional_ending",
+          "beat": "warm_close",
+          "emotion": "warmth",
+          "supportingBeat": "self_recognize"
+        }
+      ]
+    },
+    {
+      "id": "bp_jobs_twoviews_age9_001",
+      "schemaVersion": 2,
+      "version": "1.0.0",
+      "family": "misreading",
+      "editorialName": "V-2j - perspectiveShift (9-10)",
+      "genre": "adventure",
+      "theme": "discovery",
+      "ageRange": "9-10",
+      "pageCount": 10,
+      "premise": "Çocuk bir şeyi yanlış anlar; işini bilen biri aynı şeye başka yerden bakar, iki bakış birleşince cevap çıkar.",
+      "editorialGuidance": "30 Aralık 2026, yeni örgü. İkisi de haklı, ikisi de eksik; kimse düzeltilmiyor. 5-6 V-2j örgüsünün kardeşi. Taslak, Batuhan okuyacak.",
+      "interests": [
+        "jobs"
+      ],
+      "requires": {
+        "setting": {
+          "anyOf": [
+            [
+              "isOpen",
+              "isTended"
+            ]
+          ]
+        },
+        "casting": [
+          "guide",
+          "reassuring"
+        ],
+        "nature": [
+          "person"
+        ],
+        "discovery": {
+          "allOf": [
+            "impliesPresence"
+          ]
+        }
+      },
+      "forbids": {
+        "companion": [
+          "isLiteralMinded"
+        ]
+      },
+      "titlePatterns": [
+        "Kimsenin Bakmadığı Yer",
+        "{{companion.name}} Yanılıyor mu?",
+        "Üst Üste İki Kâğıt",
+        "{{discovery.title}} Üzerine Bir Tartışma",
+        "Ortak Malımız"
+      ],
+      "pages": [
+        {
+          "pageNumber": 1,
+          "role": "hook",
+          "beat": "notice_anomaly",
+          "emotion": "curiosity"
+        },
+        {
+          "pageNumber": 2,
+          "role": "discovery",
+          "beat": "approach",
+          "emotion": "curiosity"
+        },
+        {
+          "pageNumber": 3,
+          "role": "discovery",
+          "beat": "examine",
+          "emotion": "wonder"
+        },
+        {
+          "pageNumber": 4,
+          "role": "problem",
+          "beat": "form_belief",
+          "emotion": "certainty"
+        },
+        {
+          "pageNumber": 5,
+          "role": "companion",
+          "beat": "meet_companion",
+          "emotion": "surprise"
+        },
+        {
+          "pageNumber": 6,
+          "role": "problem",
+          "beat": "belief_fails",
+          "emotion": "concern",
+          "supportingBeat": "commit"
+        },
+        {
+          "pageNumber": 7,
+          "role": "attempt",
+          "beat": "first_attempt",
+          "emotion": "doubt"
+        },
+        {
+          "pageNumber": 8,
+          "role": "challenge",
+          "beat": "exchange_views",
+          "emotion": "insight"
+        },
+        {
+          "pageNumber": 9,
+          "role": "resolution",
+          "beat": "succeed",
+          "emotion": "relief"
+        },
+        {
+          "pageNumber": 10,
+          "role": "emotional_ending",
+          "beat": "warm_close",
+          "emotion": "warmth",
+          "supportingBeat": "self_recognize"
+        }
+      ]
+    },
+    {
+      "id": "bp_jobs_helpingatwork_age5_001",
+      "interests": [
+        "jobs"
+      ],
+      "schemaVersion": 2,
+      "version": "1.0.0",
+      "family": "appeal",
+      "editorialName": "III-1j - helpingAtWork",
+      "genre": "gentle_adventure",
+      "theme": "helping_others",
+      "ageRange": "5-6",
+      "pageCount": 8,
+      "premise": "Çocuk birine ait bir şey bulur; işini bilen biriyle işi bölüşüp sahibine ulaştırır.",
+      "editorialGuidance": "30 Aralık 2026, yeni örgü. 7-8 örgüsünün küçük kardeşi. Taslak, Batuhan okuyacak.",
+      "requires": {
+        "setting": {
+          "anyOf": [
+            [
+              "isTended",
+              "isOpen",
+              "showsTraces"
+            ]
+          ]
+        },
+        "casting": [
+          "guide",
+          "reassuring"
+        ],
+        "nature": [
+          "person"
+        ],
+        "discovery": {
+          "allOf": [
+            "impliesPresence"
+          ]
+        }
+      },
+      "forbids": {
+        "discovery": [
+          "impliesNeed"
+        ]
+      },
+      "titlePatterns": [
+        "Bunu Kime Vereceğiz?",
+        "{{companion.name}} ile İki Kişi",
+        "{{child.name}} Kapıyı Çaldı",
+        "{{setting.name}}'nda Bulunan",
+        "Sahibine Giden Yol"
+      ],
+      "pages": [
+        {
+          "pageNumber": 1,
+          "role": "hook",
+          "beat": "notice_anomaly",
+          "emotion": "ease"
+        },
+        {
+          "pageNumber": 2,
+          "role": "discovery",
+          "beat": "approach",
+          "emotion": "curiosity"
+        },
+        {
+          "pageNumber": 3,
+          "role": "companion",
+          "beat": "meet_companion",
+          "emotion": "sympathy"
+        },
+        {
+          "pageNumber": 4,
+          "role": "problem",
+          "beat": "commit",
+          "emotion": "determination",
+          "supportingBeat": "obstacle_raises"
+        },
+        {
+          "pageNumber": 5,
+          "role": "attempt",
+          "beat": "first_attempt",
+          "emotion": "effort"
+        },
+        {
+          "pageNumber": 6,
+          "role": "challenge",
+          "beat": "cooperative_effort",
+          "emotion": "determination"
+        },
+        {
+          "pageNumber": 7,
+          "role": "resolution",
+          "beat": "succeed",
+          "emotion": "relief"
+        },
+        {
+          "pageNumber": 8,
+          "role": "emotional_ending",
+          "beat": "warm_close",
+          "emotion": "warmth"
+        }
+      ]
+    },
+    {
+      "id": "bp_misreading_twosides_age7_001",
+      "schemaVersion": 2,
+      "version": "1.0.0",
+      "family": "misreading",
+      "editorialName": "V-2 - perspectiveShift (7-8)",
+      "genre": "gentle_adventure",
+      "theme": "friendship",
+      "ageRange": "7-8",
+      "pageCount": 8,
+      "premise": "Çocuk arkadaşının neye ihtiyacı olduğunu yanlış anlar; onun gördüğünü dinleyince ikisi birlikte doğrusunu bulur.",
+      "editorialGuidance": "30 Aralık 2026, yeni örgü. 5-6 ve 9-10 örgülerinin kardeşi. Kimse suçlu değil. Taslak, Batuhan okuyacak.",
+      "requires": {
+        "setting": {
+          "anyOf": [
+            [
+              "isOpen",
+              "isTended"
+            ]
+          ]
+        },
+        "casting": [
+          "needsCare",
+          "hesitant"
+        ],
+        "discovery": {
+          "allOf": [
+            "impliesPresence",
+            "impliesNeed"
+          ]
+        }
+      },
+      "forbids": {
+        "companion": [
+          "isLiteralMinded"
+        ],
+        "nature": [
+          "person"
+        ],
+        "setting": [
+          "isHazardous"
+        ]
+      },
+      "titlePatterns": [
+        "{{companion.name}} Nereden Bakıyor?",
+        "İki Tuhaf Düşünce",
+        "{{child.name}} Sustu ve Dinledi",
+        "{{setting.name}}'nda Yer Değiştirmek",
+        "Senin Dediğin Gibi"
+      ],
+      "pages": [
+        {
+          "pageNumber": 1,
+          "role": "hook",
+          "beat": "notice_anomaly",
+          "emotion": "curiosity"
+        },
+        {
+          "pageNumber": 2,
+          "role": "discovery",
+          "beat": "examine",
+          "emotion": "certainty",
+          "supportingBeat": "form_belief"
+        },
+        {
+          "pageNumber": 3,
+          "role": "companion",
+          "beat": "meet_companion",
+          "emotion": "surprise",
+          "supportingBeat": "receive_appeal"
+        },
+        {
+          "pageNumber": 4,
+          "role": "problem",
+          "beat": "belief_fails",
+          "emotion": "concern",
+          "supportingBeat": "commit"
+        },
+        {
+          "pageNumber": 5,
+          "role": "attempt",
+          "beat": "first_attempt",
+          "emotion": "doubt"
+        },
+        {
+          "pageNumber": 6,
+          "role": "challenge",
+          "beat": "exchange_views",
+          "emotion": "insight"
+        },
+        {
+          "pageNumber": 7,
+          "role": "resolution",
+          "beat": "succeed",
+          "emotion": "relief"
+        },
+        {
+          "pageNumber": 8,
+          "role": "emotional_ending",
+          "beat": "warm_close",
+          "emotion": "warmth",
+          "supportingBeat": "self_recognize"
+        }
+      ]
+    },
+    {
+      "id": "bp_appeal_speakingup_age7_001",
+      "schemaVersion": 2,
+      "version": "1.0.0",
+      "family": "appeal",
+      "editorialName": "III-2 - advocacy (7-8)",
+      "genre": "gentle_adventure",
+      "theme": "helping_others",
+      "ageRange": "7-8",
+      "pageCount": 8,
+      "premise": "Arkadaş derdini anlatamaz; çocuk izleyerek anlar ve onun adına konuşur.",
+      "editorialGuidance": "30 Aralık 2026, yeni örgü. 5-6 ve 9-10 örgülerinin kardeşi. Dinleyenler azarlanmaz. Taslak, Batuhan okuyacak.",
+      "requires": {
+        "setting": {
+          "anyOf": [
+            [
+              "isTended",
+              "isOpen"
+            ]
+          ]
+        },
+        "casting": [
+          "needsCare"
+        ],
+        "companion": {
+          "allOf": [
+            "isSmall"
+          ]
+        }
+      },
+      "forbids": {
+        "companion": [
+          "canCarry"
+        ],
+        "nature": [
+          "person"
+        ],
+        "setting": [
+          "isHazardous"
+        ]
+      },
+      "titlePatterns": [
+        "{{companion.name}} İçin Bir Cümle",
+        "Sırası Çoktan Geldi",
+        "{{child.name}} Elini Kaldırdı",
+        "{{setting.name}}'nda Küçük Bir Ses",
+        "Bir Şey Diyebilir miyim?"
+      ],
+      "pages": [
+        {
+          "pageNumber": 1,
+          "role": "hook",
+          "beat": "notice_anomaly",
+          "emotion": "ease"
+        },
+        {
+          "pageNumber": 2,
+          "role": "discovery",
+          "beat": "examine",
+          "emotion": "curiosity"
+        },
+        {
+          "pageNumber": 3,
+          "role": "companion",
+          "beat": "meet_companion",
+          "emotion": "sympathy"
+        },
+        {
+          "pageNumber": 4,
+          "role": "problem",
+          "beat": "take_charge",
+          "emotion": "determination"
+        },
+        {
+          "pageNumber": 5,
+          "role": "attempt",
+          "beat": "first_attempt",
+          "emotion": "doubt",
+          "supportingBeat": "obstacle_raises"
+        },
+        {
+          "pageNumber": 6,
+          "role": "challenge",
+          "beat": "speak_for",
+          "emotion": "effort"
+        },
+        {
+          "pageNumber": 7,
+          "role": "resolution",
+          "beat": "restore",
+          "emotion": "relief"
+        },
+        {
+          "pageNumber": 8,
+          "role": "emotional_ending",
+          "beat": "warm_close",
+          "emotion": "pride",
+          "supportingBeat": "carry_forward"
         }
       ]
     }

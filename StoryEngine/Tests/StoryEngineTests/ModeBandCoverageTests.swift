@@ -57,6 +57,8 @@ final class ModeBandCoverageTests: XCTestCase {
             "bp_adventure_together_age3_001", "bp_adventure_asking_age3_001",
             // 16 Aralık 2026: 3-4 tek tek cesaret.
             "bp_threshold_crossing_age3_001",
+            // 30 Aralık 2026: 3-4 sahibini beklemek ve önce alıştırma.
+            "bp_absence_waitingforowner_age3_001", "bp_threshold_practisefirst_age3_001",
         ]
         let full = try catalog()
         let reduced = InterestFixtures.rebuilding(

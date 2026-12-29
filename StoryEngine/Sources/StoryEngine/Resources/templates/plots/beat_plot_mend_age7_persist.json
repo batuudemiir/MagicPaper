@@ -1,0 +1,150 @@
+{
+  "schemaVersion": 3,
+  "beat": "persist",
+  "locale": "tr",
+  "ageBand": "7-8",
+  "onlyBlueprints": [
+    "bp_jobs_finishingit_age7_001"
+  ],
+  "editorialNote": "Yarım kalanı tamamlamak: usta bir kez gösterir, çocuk bozar ve yeniden yapar. Mekân açık hava da olabilir; masa, pencere, kapı yok. Yalnızca bu örgünün satırları (30 Aralık 2026). Taslak, Batuhan okuyacak.",
+  "lengthClasses": {
+    "solo": "18-38 words"
+  },
+  "variants": [
+    {
+      "id": "pl7_mend_persist_01",
+      "text": "{{companion.name}} eksik yerin nasıl tamamlanacağını bir kez gösterdi, sonra kendi işine döndü. {{child.name}}'in ilki dağıldı. İkincisi tuttu ama yamuk durdu. Üçüncüye başlamadan önce ilk ikisine yan yana baktı ve elinin nerede kaydığını gördü.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl7_mend_persist_01",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl7_mend_persist_02",
+      "text": "\"Söküp baştan yapmak ayıp değil,\" dedi {{companion.name}}. \"Ben günde üç kez sökerim.\" {{child.name}} söktü. Sökmenin de bir yolu vardı, onu da öğrendi. Yeniden yaptığında kenarları daha düz çıktı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl7_mend_persist_02",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl7_mend_persist_03",
+      "text": "{{child.name}} bir ara her şeyi önüne bıraktı ve uzağa baktı. {{companion.name}} bir şey demedi. Biraz sonra {{child.name}} döndü, aynı yerden değil, öbür kenardan başladı. O kenar daha uysaldı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl7_mend_persist_03",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl7_mend_persist_04",
+      "text": "Dördüncü deneme üçüncüden kötüydü ve {{child.name}} buna çok içerledi. {{companion.name}} iki denemeyi eline aldı. \"Bunda acele etmişsin,\" dedi, \"bak, burası konuşuyor.\" Beşincide {{child.name}} orayı susturmayı başardı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl7_mend_persist_04",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl7_mend_persist_05",
+      "text": "{{child.name}}'in parmakları işi yavaş yavaş öğrendi. Önce kendine yüksek sesle anlatıyordu: tut, çevir, bastır. Sonra fısıldadı. Sonra yalnızca yaptı. {{companion.name}} sessizliği duyunca başını kaldırdı ve yine indirdi.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl7_mend_persist_05",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl7_mend_persist_06",
+      "text": "Eksik yer inatçıydı. {{child.name}} oraya küçük bir parça ekledi, olmadı; daha küçüğünü denedi, o da büyük geldi. Üçüncü parçayı kendi ölçüp hazırladı. Tırnağı kadar bir şeydi ve oturmasına az kalmıştı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl7_mend_persist_06",
+      "lengthClass": "solo"
+    },
+    {
+      "id": "pl7_mend_persist_07",
+      "text": "{{companion.name}} arada bir gelip bakıyor, tek bir yeri gösterip gidiyordu. {{child.name}} o yeri düzeltiyor, sonra bir sonraki gelişini bekliyordu. Beşinci gelişinde {{companion.name}} bir yer gösterecek oldu, vazgeçti.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl7_mend_persist_07",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl7_mend_persist_08",
+      "text": "\"Kaç kez yapınca öğrendin sen?\" diye sordu {{child.name}}. {{companion.name}} güldü. \"Bugün de biraz öğrendim,\" dedi. {{child.name}} altıncı denemesine döndü. Bu kez elini nereye koyacağını aramadı, eli kendisi buldu.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl7_mend_persist_08",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    }
+  ]
+}

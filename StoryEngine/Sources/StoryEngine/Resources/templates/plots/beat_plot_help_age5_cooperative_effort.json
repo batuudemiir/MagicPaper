@@ -1,0 +1,123 @@
+{
+  "schemaVersion": 3,
+  "beat": "cooperative_effort",
+  "locale": "tr",
+  "ageBand": "5-6",
+  "onlyBlueprints": [
+    "bp_jobs_helpingatwork_age5_001"
+  ],
+  "editorialNote": "Sahibini iki kişi bulur: yetişkin insanları tanır, çocuk sorar. Yalnızca bu örgünün satırları (30 Aralık 2026). Taslak, Batuhan okuyacak.",
+  "lengthClasses": {
+    "solo": "18-38 words"
+  },
+  "variants": [
+    {
+      "id": "pl5_help_cooperative_effort_01",
+      "text": "İşi ikiye böldüler. {{companion.name}} o sabah gördüğü herkesi tek tek saydı, {{child.name}} her isimde bir çizgi çekti. Beşinci çizgide {{companion.name}} durdu. \"Dur bakayım,\" dedi, \"beşincisi olabilir.\"",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl5_help_cooperative_effort_01",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl5_help_cooperative_effort_02",
+      "text": "\"Sen kapıları bilirsin, ben sorarım,\" dedi {{child.name}}. {{companion.name}} yolu gösterdi, {{child.name}} her durakta aynı soruyu sordu. Üçüncü durakta biri \"Ben onu tanıyorum,\" dedi.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl5_help_cooperative_effort_02",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl5_help_cooperative_effort_03",
+      "text": "{{companion.name}} sahibinin nasıl biri olabileceğini anlattı, {{child.name}} ona bakıp ipuçlarını söyledi. Küçük biriydi, dalgındı, sık sık buradan geçiyordu. İkisi aynı anda aynı ismi söyledi.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl5_help_cooperative_effort_03",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl5_help_cooperative_effort_04",
+      "text": "{{child.name}} onu havaya kaldırdı, {{companion.name}} sesini yükseltti. Biri göstermeseydi kimse bakmazdı, biri seslenmeseydi kimse duymazdı. Uzakta bir baş onlara doğru döndü.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl5_help_cooperative_effort_04",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl5_help_cooperative_effort_05",
+      "text": "Bir liste yaptılar. İsimleri {{companion.name}} söyledi, {{child.name}} yazdı, bazı harfler ters oldu. Sonra listeyi yukarıdan aşağı sordular. Listenin sonuna yaklaşınca yüzler daha tanıdık oldu.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl5_help_cooperative_effort_05",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl5_help_cooperative_effort_06",
+      "text": "{{companion.name}} sağ yandan yürüdü, {{child.name}} sol yandan. Sordukları kişileri ortada birbirlerine anlattılar. {{companion.name}} bir isim getirdi, {{child.name}} bir adres. İkisi yan yana konunca aynı kişi çıktı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl5_help_cooperative_effort_06",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    }
+  ]
+}

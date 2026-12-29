@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 3,
+  "beat": "commit",
+  "locale": "tr",
+  "ageBand": "9-10",
+  "onlyBlueprints": [
+    "bp_jobs_finishingit_age9_001"
+  ],
+  "editorialNote": "Yarım kalanı tamamlamak: usta bir kez gösterir, çocuk bozar ve yeniden yapar. Mekân açık hava da olabilir; masa, pencere, kapı yok. Yalnızca bu örgünün satırları (30 Aralık 2026). Taslak, Batuhan okuyacak.",
+  "lengthClasses": {
+    "solo": "30-60 words"
+  },
+  "variants": [
+    {
+      "id": "pl9_mend_commit_01",
+      "text": "\"Yarım duruyor,\" dedi {{child.name}}, eksik yeri göstererek. \"Bunu senin gibi biri iki dakikada tamamlar.\" \"Tamamlarım,\" dedi {{companion.name}}. \"Sen kaç dakikada tamamlarsın?\" {{child.name}} böyle bir soru beklemiyordu. Eksik yere bir daha baktı, sonra kollarını sıvadı. \"Bilmiyorum,\" dedi. \"Ölçelim.\"",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl9_mend_commit_01",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl9_mend_commit_02",
+      "text": "{{discovery.name}} bütün olsa nasıl görünürdü? {{child.name}} bunu gözünün önüne getirmeye çalıştı ve eksik yeri kafasında doldurdu. Güzel olmuştu, kafasında. Şimdi aynısını elleriyle yapması gerekiyordu. \"Bana nasıl yapıldığını gösterir misin?\" diye sordu. \"Bir kez,\" dedi {{companion.name}}. \"Gerisi senin.\"",
+      "requiredSlots": [
+        "child.name",
+        "companion.name",
+        "discovery.name"
+      ],
+      "move": "pl9_mend_commit_02",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        },
+        {
+          "subject": "discovery",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl9_mend_commit_03",
+      "text": "{{child.name}} eksik yeri uzun uzun inceledi. Biri buraya kadar gelmiş, sonra bırakmıştı. Belki sıkılmıştı, belki çağırmışlardı. {{child.name}} yarım kalan yerden başlamaya karar verdi, tam o çizgiden. \"Bitirince iki kişinin işi olacak,\" dedi. {{companion.name}} bunu doğru bulduğunu söyledi ve yanında yer açtı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl9_mend_commit_03",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl9_mend_commit_04",
+      "text": "\"Bunu tamamlamak zor mu?\" diye sordu {{child.name}}. \"Kolay değil,\" dedi {{companion.name}}, \"ama küçük.\" Eksik yer gerçekten de üç parmak kadardı. {{child.name}} küçük bir şeyin ne kadar zor olabileceğini merak etti. Yarım kalanı bugün kendisi bitirecekti. Çantasını kenara koydu ve başına oturdu.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl9_mend_commit_04",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl9_mend_commit_05",
+      "text": "Yoldan geçen biri baktı ve \"Bundan hayır gelmez, yarısı yok,\" dedi. {{child.name}} ondan sonra karar verdi, ondan önce kararsızdı. \"Yarısı var,\" dedi arkasından, biraz geç olarak. {{companion.name}} güldü. Sonra ciddileşti ve eksik yeri tamamlamak için neler gerektiğini birlikte saydılar.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl9_mend_commit_05",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl9_mend_commit_06",
+      "text": "{{companion.name}}'in önünde bitmiş işler duruyordu, {{child.name}}'in elinde bitmemiş bir tane. Yan yana koyunca eksik yer daha çok göze çarptı. \"Ben de bunu onların yanına koymak istiyorum,\" dedi {{child.name}}. \"Bütün olarak.\" {{companion.name}} nereden başlayacağını söylemedi, \"Neresi eksik, önce onu anlat,\" dedi.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl9_mend_commit_06",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    }
+  ]
+}

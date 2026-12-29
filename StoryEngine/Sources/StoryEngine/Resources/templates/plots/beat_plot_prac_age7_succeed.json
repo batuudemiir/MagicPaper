@@ -1,0 +1,132 @@
+{
+  "schemaVersion": 3,
+  "beat": "succeed",
+  "locale": "tr",
+  "ageBand": "7-8",
+  "onlyBlueprints": [
+    "bp_threshold_practisefirst_age7_001"
+  ],
+  "editorialNote": "Önce alıştırma: eşik, düz yerde küçüğü çalışıldıktan sonra geçilir. Yalnızca bu örgünün satırları (30 Aralık 2026). Taslak, Batuhan okuyacak.",
+  "lengthClasses": {
+    "solo": "18-38 words"
+  },
+  "variants": [
+    {
+      "id": "pl7_prac_succeed_01",
+      "text": "Gerçeğinde {{child.name}} ilk iki adımı fazla dikkatli attı. Üçüncüde ayakları işi devraldı. Dokuza geldiğinde öbür taraftaydı ve dokuzu yüksek sesle söylediğini o zaman fark etti.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl7_prac_succeed_01",
+      "lengthClass": "solo"
+    },
+    {
+      "id": "pl7_prac_succeed_02",
+      "text": "Tam ortada, sabahki zor yerde, {{child.name}} hiçbir şey hissetmedi. Bir baktı ki geçmiş. Geri dönüp \"Orası mıydı?\" diye sordu. \"Orasıydı,\" dedi {{companion.name}} öbür yandan.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl7_prac_succeed_02",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl7_prac_succeed_03",
+      "text": "{{child.name}} üç işareti kafasında gördü: Bak, yavaşla, geç. Yerde hiçbiri yoktu. Üçüncüden sonra öbür taraf başladı ve etraf bambaşka bir yer oldu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl7_prac_succeed_03",
+      "lengthClass": "solo"
+    },
+    {
+      "id": "pl7_prac_succeed_04",
+      "text": "\"Sıfıra dönmek yok,\" dedi {{companion.name}}. {{child.name}} güldü ve gülerken geçti. Çalışırken hiç gülerek geçmemişti. Demek onu da çalışmış sayılırdı, bir kerede.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl7_prac_succeed_04",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl7_prac_succeed_05",
+      "text": "{{child.name}} karşıya vardığında etrafına baktı, kimse görmüş mü diye. {{companion.name}} görmüştü. Bu yetti. Sonra döndü, sıradakine yer açtı ve geçişini baştan sona izledi.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl7_prac_succeed_05",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl7_prac_succeed_06",
+      "text": "Gerçeği daha uzundu, {{child.name}} dokuz adım sanmıştı, on bir çıktı. Son iki adımı hiç çalışmamıştı. Onları önceki dokuza bakarak uydurdu. İkisi de tuttu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl7_prac_succeed_06",
+      "lengthClass": "solo"
+    },
+    {
+      "id": "pl7_prac_succeed_07",
+      "text": "Önce {{companion.name}} geçti, sonra {{child.name}}. Yarısında biraz yana kaydı, kollarını açıp düzeldi. Düzelmeyi de çalışmışlardı, hem de en çok onu. Karşı tarafta duracağı yeri bile biliyordu.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl7_prac_succeed_07",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl7_prac_succeed_08",
+      "text": "{{child.name}} öbür tarafa geçince cebinden sondaki çakılı çıkardı. Yanında getirmişti. Onu yere koydu. \"Son burası,\" dedi. {{companion.name}} çakılın yanına oturdu, önlerinde yepyeni bir yer vardı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl7_prac_succeed_08",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    }
+  ]
+}

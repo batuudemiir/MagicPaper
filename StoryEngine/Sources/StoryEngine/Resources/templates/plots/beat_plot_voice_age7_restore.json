@@ -1,0 +1,159 @@
+{
+  "schemaVersion": 3,
+  "beat": "restore",
+  "locale": "tr",
+  "ageBand": "7-8",
+  "onlyBlueprints": [
+    "bp_appeal_speakingup_age7_001"
+  ],
+  "editorialNote": "Onun adına: çocuk gördüğünü söyler, kimse azarlanmaz. Yalnızca bu örgünün satırları (30 Aralık 2026). Taslak, Batuhan okuyacak.",
+  "lengthClasses": {
+    "solo": "18-38 words"
+  },
+  "variants": [
+    {
+      "id": "pl7_voice_restore_01",
+      "text": "Yer açıldı ve {{companion.name}} istediği yere geçti. Bir tur döndü, oturdu, rahatladı. {{child.name}} yanına çömeldi. Dinleyenlerden biri \"Bir daha olursa bana söyle,\" dedi {{child.name}}'e.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl7_voice_restore_01",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl7_voice_restore_02",
+      "text": "İstenen şey zor değildi, yalnızca bilinmiyordu. Biri getirdi, biri düzeltti. {{companion.name}} sonunda sabahtan beri tuttuğu nefesi bıraktı. {{child.name}} bunu duydu, çünkü en yakındaki oydu.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl7_voice_restore_02",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl7_voice_restore_03",
+      "text": "Bir iki dakika içinde her şey değişti. {{companion.name}}'in önü açıktı, çevresi sessizdi. Ötekiler parmak ucunda yürüyordu. {{child.name}} birine teşekkür etti, o da fısıldayarak karşılık verdi.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl7_voice_restore_03",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl7_voice_restore_04",
+      "text": "{{companion.name}} istediğine kavuşunca başını kaldırdı ve tek tek herkese baktı. En son {{child.name}}'e baktı, ona biraz daha uzun. {{child.name}}'in kulakları ısındı. Söylediği için memnundu.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl7_voice_restore_04",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl7_voice_restore_05",
+      "text": "Sorun üç kişiyle çözüldü, dördüncüye iş kalmadı. {{companion.name}} yerine yerleşti. \"Bunu niye önce söylemedin?\" diye sordu biri ona. {{child.name}} \"Söyledi,\" dedi, \"yalnız çok yavaş.\"",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl7_voice_restore_05",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl7_voice_restore_06",
+      "text": "Artık {{companion.name}}'in bir yeri vardı ve herkes orayı biliyordu. Biri oradan geçerken adımını küçülttü. {{child.name}} bunu gördü ve hiçbir şey söylemedi. Bu sefer söylemesine gerek yoktu.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl7_voice_restore_06",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl7_voice_restore_07",
+      "text": "{{companion.name}} keyiflendi, bunu görmek için yakından bakmak gerekmiyordu. İlk o güldü. {{child.name}} sonra güldü, derken bütün dinleyenler. Kimse neye güldüklerini sormadı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl7_voice_restore_07",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl7_voice_restore_08",
+      "text": "İşler yoluna girdi. {{companion.name}} uzandı ve gözlerini kapattı. {{child.name}} bir süre başında durdu, yeni gelenlere parmağını dudağına götürüp gösterdi. Yeni gelenler başını sallayıp öbür yandan dolaştı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl7_voice_restore_08",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    }
+  ]
+}

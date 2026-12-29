@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 3,
+  "beat": "commit",
+  "locale": "tr",
+  "ageBand": "5-6",
+  "onlyBlueprints": [
+    "bp_jobs_finishingit_age5_001"
+  ],
+  "editorialNote": "Yarım kalanı tamamlamak: usta bir kez gösterir, çocuk bozar ve yeniden yapar. Mekân açık hava da olabilir; masa, pencere, kapı yok. Yalnızca bu örgünün satırları (30 Aralık 2026). Taslak, Batuhan okuyacak.",
+  "lengthClasses": {
+    "paired": "10-16 words"
+  },
+  "variants": [
+    {
+      "id": "pl5_mend_commit_01",
+      "text": "{{child.name}} eksik yeri parmağıyla gösterdi. \"Bunu tamamlamak istiyorum,\" dedi. \"Kendim.\"",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl5_mend_commit_01",
+      "lengthClass": "paired"
+    },
+    {
+      "id": "pl5_mend_commit_02",
+      "text": "\"Bir yeri eksik kalmış,\" dedi {{companion.name}}. \"O zaman tamamlayalım,\" dedi {{child.name}}.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl5_mend_commit_02",
+      "lengthClass": "paired",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl5_mend_commit_03",
+      "text": "{{discovery.name}} böyle yarım kalamazdı. {{child.name}} eksik yerini tamamlamaya karar verdi.",
+      "requiredSlots": [
+        "child.name",
+        "discovery.name"
+      ],
+      "move": "pl5_mend_commit_03",
+      "lengthClass": "paired",
+      "visual": [
+        {
+          "subject": "discovery",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl5_mend_commit_04",
+      "text": "\"Bana bir kez göster, gerisini ben yaparım,\" dedi {{child.name}}. Eksik yer küçüktü.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl5_mend_commit_04",
+      "lengthClass": "paired"
+    },
+    {
+      "id": "pl5_mend_commit_05",
+      "text": "{{child.name}} yarım bırakılmış şeyleri sevmezdi. Kollarını sıvadı. Eksik yeri bugün tamamlanacaktı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl5_mend_commit_05",
+      "lengthClass": "paired"
+    },
+    {
+      "id": "pl5_mend_commit_06",
+      "text": "\"Bunu kim yarım bırakmış?\" dedi {{child.name}}. Kimse bilmiyordu. Bitirmek ona kalmıştı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl5_mend_commit_06",
+      "lengthClass": "paired"
+    }
+  ]
+}

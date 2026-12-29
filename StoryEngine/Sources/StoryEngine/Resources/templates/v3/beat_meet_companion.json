@@ -3876,6 +3876,136 @@
       ],
       "lengthClass": "paired",
       "move": "a5_pa_mcp_03"
+    },
+    {
+      "id": "mc_person_calm_s05",
+      "text": "{{companion.name}} elindeki işin bir ucunu uzattı, {{child.name}} tuttu. Bir süre öyle çalıştılar. Sonra {{child.name}} bulduğunu anlatmaya başladı. Elleri doluyken anlatmak daha kolaydı.",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": [
+            "greeting"
+          ]
+        }
+      ],
+      "visualReview": "auto",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "solo",
+      "move": "mc_person_calm_s05",
+      "castRoles": [
+        "reassuring"
+      ],
+      "natureRequire": [
+        "person"
+      ]
+    },
+    {
+      "id": "mc_person_calm_s06",
+      "text": "{{child.name}} koşarak gelmişti, nefes nefeseydi. {{companion.name}} yanını gösterdi. \"Önce otur,\" dedi, \"sonra anlatırsın.\" {{child.name}} ondan geriye saydı. Sıfırda anlatmaya başladı.",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": [
+            "greeting"
+          ]
+        }
+      ],
+      "visualReview": "auto",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "solo",
+      "move": "mc_person_calm_s06",
+      "castRoles": [
+        "reassuring"
+      ],
+      "natureRequire": [
+        "person"
+      ]
+    },
+    {
+      "id": "mc_person_calm_s07",
+      "text": "{{companion.name}} bir şarkı mırıldanıyordu. {{child.name}} yanına gelince şarkıyı kesmedi, yalnızca biraz alçalttı. Şarkı bitince ona döndü. \"Dinliyorum,\" dedi.",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": [
+            "greeting"
+          ]
+        }
+      ],
+      "visualReview": "auto",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "solo",
+      "move": "mc_person_calm_s07",
+      "castRoles": [
+        "reassuring"
+      ],
+      "natureRequire": [
+        "person"
+      ]
+    },
+    {
+      "id": "mc_person_guide_s05",
+      "text": "\"Sana bir soru getirdim,\" dedi {{child.name}}. {{companion.name}} ellerini sildi. \"Zor mu?\" diye sordu. \"Zor,\" dedi {{child.name}}. \"İyi,\" dedi {{companion.name}}, \"kolayları herkes biliyor.\"",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": [
+            "greeting"
+          ]
+        }
+      ],
+      "visualReview": "auto",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "solo",
+      "move": "mc_person_guide_s05",
+      "castRoles": [
+        "guide"
+      ],
+      "natureRequire": [
+        "person"
+      ]
+    },
+    {
+      "id": "mc_person_guide_s06",
+      "text": "{{companion.name}} uzaktan el salladı. {{child.name}} adımlarını uzattı ve yanına vardı. \"Yüzünden belli,\" dedi {{companion.name}}, \"bir şey bulmuşsun.\" {{child.name}} başını salladı.",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": [
+            "greeting"
+          ]
+        }
+      ],
+      "visualReview": "auto",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "solo",
+      "move": "mc_person_guide_s06",
+      "castRoles": [
+        "guide"
+      ],
+      "natureRequire": [
+        "person"
+      ]
     }
   ],
   "lengthClasses": {

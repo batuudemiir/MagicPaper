@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 3,
+  "beat": "commit",
+  "locale": "tr",
+  "ageBand": "5-6",
+  "onlyBlueprints": [
+    "bp_jobs_helpingatwork_age5_001"
+  ],
+  "editorialNote": "Sahibini iki kişi bulur: yetişkin insanları tanır, çocuk sorar. Yalnızca bu örgünün satırları (30 Aralık 2026). Taslak, Batuhan okuyacak.",
+  "lengthClasses": {
+    "paired": "10-16 words"
+  },
+  "variants": [
+    {
+      "id": "pl5_help_commit_01",
+      "text": "\"Bunu sahibine götürelim,\" dedi {{child.name}}. {{companion.name}} kimin olabileceğini düşünmeye başladı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl5_help_commit_01",
+      "lengthClass": "paired",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl5_help_commit_02",
+      "text": "{{child.name}} kararını verdi: {{discovery.name}} sahibine dönecekti. {{companion.name}} yardım edeceğini söyledi.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name",
+        "discovery.name"
+      ],
+      "move": "pl5_help_commit_02",
+      "lengthClass": "paired",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        },
+        {
+          "subject": "discovery",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl5_help_commit_03",
+      "text": "\"Biri bunu arıyordur,\" dedi {{child.name}}. \"Onu birlikte bulalım mı?\" {{companion.name}} başını salladı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl5_help_commit_03",
+      "lengthClass": "paired",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl5_help_commit_04",
+      "text": "\"Bende kalamaz,\" dedi {{child.name}}. \"Sahibi vardır.\" {{companion.name}} işini bitirip yanına geldi.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl5_help_commit_04",
+      "lengthClass": "paired",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl5_help_commit_05",
+      "text": "{{child.name}} sahibini bulmak istiyordu. {{companion.name}} herkesi tanıyordu. İyi bir ekip olacaklardı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl5_help_commit_05",
+      "lengthClass": "paired",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl5_help_commit_06",
+      "text": "\"Kaybeden üzülmüştür,\" dedi {{child.name}}. {{companion.name}} hak verdi. Sahibini birlikte arayacaklardı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl5_help_commit_06",
+      "lengthClass": "paired",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 3,
+  "beat": "commit",
+  "locale": "tr",
+  "ageBand": "3-4",
+  "onlyBlueprints": [
+    "bp_jobs_finishingit_age3_001"
+  ],
+  "editorialNote": "Yarım kalanı tamamlamak: usta bir kez gösterir, çocuk bozar ve yeniden yapar. Mekân açık hava da olabilir; masa, pencere, kapı yok. Yalnızca bu örgünün satırları (30 Aralık 2026). Taslak, Batuhan okuyacak.",
+  "lengthClasses": {
+    "paired": "5-12 words"
+  },
+  "variants": [
+    {
+      "id": "pl3_mend_commit_01",
+      "text": "\"Bir yeri eksik,\" dedi {{child.name}}. \"Onu tamamlayalım mı?\"",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl3_mend_commit_01",
+      "lengthClass": "paired"
+    },
+    {
+      "id": "pl3_mend_commit_02",
+      "text": "{{child.name}} eksik yeri gösterdi. \"Bunu yapabilir miyiz?\" dedi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl3_mend_commit_02",
+      "lengthClass": "paired"
+    },
+    {
+      "id": "pl3_mend_commit_03",
+      "text": "\"Yarım kalmış,\" dedi {{child.name}}. \"Ben bitireceğim.\"",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl3_mend_commit_03",
+      "lengthClass": "paired"
+    },
+    {
+      "id": "pl3_mend_commit_04",
+      "text": "\"Bana göster,\" dedi {{child.name}}. Eksik yeri kendisi yapacaktı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl3_mend_commit_04",
+      "lengthClass": "paired"
+    },
+    {
+      "id": "pl3_mend_commit_05",
+      "text": "{{child.name}} eksik yeri buldu. \"Buradan başlayalım,\" dedi {{companion.name}}.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl3_mend_commit_05",
+      "lengthClass": "paired",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl3_mend_commit_06",
+      "text": "\"Tamamı nasıldı?\" diye sordu {{child.name}}. Onu bütün yapacaktı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl3_mend_commit_06",
+      "lengthClass": "paired"
+    }
+  ]
+}

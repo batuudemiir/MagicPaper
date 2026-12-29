@@ -1,0 +1,123 @@
+{
+  "schemaVersion": 3,
+  "beat": "companion_offers",
+  "locale": "tr",
+  "ageBand": "9-10",
+  "onlyBlueprints": [
+    "bp_threshold_practisefirst_age9_001"
+  ],
+  "editorialNote": "Önce alıştırma: eşik, düz yerde küçüğü çalışıldıktan sonra geçilir. Yalnızca bu örgünün satırları (30 Aralık 2026). Taslak, Batuhan okuyacak.",
+  "lengthClasses": {
+    "solo": "30-60 words"
+  },
+  "variants": [
+    {
+      "id": "pl9_prac_companion_offers_01",
+      "text": "\"Bir şey diyeceğim, ama gülme,\" dedi {{companion.name}}. \"Ben zor bulduğum bir işi önce yalancıktan yaparım. Küçüğünü bulurum, ona alışırım, sonra büyüğüne giderim.\" {{child.name}} gülmedi. Yalancıktan yapılan bir geçit fikri ona epey akıllıca geldi.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl9_prac_companion_offers_01",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl9_prac_companion_offers_02",
+      "text": "{{companion.name}} geçilecek yere bir süre baktı, sonra başını düz alana çevirdi. \"Orada denesek?\" dedi. \"Aynı genişlikte. Yanlış yaparsak hiçbir şey olmaz.\" {{child.name}} iki yeri gözüyle karşılaştırdı. Gerçekten de genişlikleri neredeyse aynıydı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl9_prac_companion_offers_02",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl9_prac_companion_offers_03",
+      "text": "\"Ben burayı ilk seferde geçmedim,\" dedi {{companion.name}}. {{child.name}} çok şaşırdı. \"Kaçıncıda geçtin?\" \"Saymadım, ama ondan önce şurada çok dolaştım.\" Gösterdiği yerde, yerin rengi biraz açılmıştı. Biri orayı gerçekten çok yürümüştü.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl9_prac_companion_offers_03",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl9_prac_companion_offers_04",
+      "text": "\"İstersen seninle çalışırım,\" dedi {{companion.name}}. \"Ben bakarım, sen yaparsın. Sonra değişiriz.\" {{child.name}} bu işin çalışılacak bir şey olduğunu hiç düşünmemişti. Şarkı çalışılırdı, çarpım tablosu çalışılırdı. Demek ki bir yerden geçmek de çalışılabiliyordu.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl9_prac_companion_offers_04",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl9_prac_companion_offers_05",
+      "text": "{{companion.name}} konuşmadan önce karşıya baktı. \"Bugün geçmek zorunda değiliz,\" dedi. \"Bugün yalnızca durup nasıl geçileceğine bakabiliriz.\" {{child.name}}'in omuzları biraz gevşedi. Bakmak kolaydı. Bakmaya şimdi, oldukları yerden, hiç kıpırdamadan bile başlayabilirlerdi.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl9_prac_companion_offers_05",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl9_prac_companion_offers_06",
+      "text": "\"Bir oyun biliyorum,\" dedi {{companion.name}}. \"Yere çizersin, üstünde yaparsın. Beş kez yanlışsız olunca gerçeğine gidersin.\" \"Ya hiç beş olmazsa?\" diye sordu {{child.name}}. \"O zaman bütün gün oynamış oluruz,\" dedi {{companion.name}}. İki türlüsü de fena sayılmazdı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl9_prac_companion_offers_06",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    }
+  ]
+}

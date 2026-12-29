@@ -1,0 +1,159 @@
+{
+  "schemaVersion": 3,
+  "beat": "succeed",
+  "locale": "tr",
+  "ageBand": "7-8",
+  "onlyBlueprints": [
+    "bp_jobs_twoviews_age7_001"
+  ],
+  "editorialNote": "İki bakış: yetişkinin her günü, çocuğun o anı kadar yarımdır; kimse düzeltilmez. Yalnızca bu örgünün satırları (30 Aralık 2026). Taslak, Batuhan okuyacak.",
+  "lengthClasses": {
+    "solo": "18-38 words"
+  },
+  "variants": [
+    {
+      "id": "pl7_view_succeed_01",
+      "text": "İki yarım cevap bir araya gelince geriye soru kalmadı. {{child.name}} hepsini baştan sona anlattı, {{companion.name}} başıyla onayladı. Sonra {{companion.name}} aynı şeyi kendi ağzından anlattı. Biraz farklıydı, ama sonu aynıydı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl7_view_succeed_01",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl7_view_succeed_02",
+      "text": "\"Demek ikisi birdenmiş!\" dedi {{child.name}}. Ne tam sandığı gibiydi, ne de {{companion.name}}'in dediği gibi. {{companion.name}} defterini çıkardı ve bunu yazdı. Altına ikisinin adını koydu.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl7_view_succeed_02",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl7_view_succeed_03",
+      "text": "{{child.name}} bulduklarını yeni bilgiyle sınadı. Köşesi tuttu, izi tuttu, yeri tuttu. Uymayan tek bir parça kalmamıştı. {{companion.name}} kollarını kavuşturdu: \"Bunu herkese anlatacağım.\"",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl7_view_succeed_03",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl7_view_succeed_04",
+      "text": "Cevap ortaya çıkınca ikisi de ona aynı anda parmağını uzattı. Parmakları çarpıştı. {{child.name}} güldü, {{companion.name}} elini salladı. \"Bundan sonra garip bir şey görürsem sana soracağım,\" dedi.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl7_view_succeed_04",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl7_view_succeed_05",
+      "text": "{{child.name}} ilk düşündüğünü hatırladı ve biraz güldü. Yarısı doğruydu aslında, öbür yarısını {{companion.name}} tamamlamıştı. Şimdi ona bakınca hem kendi gördüğünü hem onunkini görüyordu.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl7_view_succeed_05",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl7_view_succeed_06",
+      "text": "Her şey yerine oturdu. \"Ben bunu yirmi yıldır yanlış biliyormuşum,\" dedi {{companion.name}}, hiç de üzgün değildi. {{child.name}} onu teselli etmeye hazırlanmıştı, gerek kalmadı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl7_view_succeed_06",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl7_view_succeed_07",
+      "text": "Bilmecenin çözüldüğü yer, ikisinin çizgilerinin kesiştiği yerdi. {{child.name}} oraya parmağını koydu. \"Tam burası,\" dedi. {{companion.name}} eğildi ve baktı. \"Tam orası,\" dedi.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl7_view_succeed_07",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl7_view_succeed_08",
+      "text": "{{child.name}} artık ne olduğunu biliyordu. Daha güzeli, nasıl bulduklarını da biliyordu: Biri anlatmış, öbürü dinlemiş, sonra değişmişlerdi. {{companion.name}} \"Bir dahakine sen anlat, ben dinleyeyim,\" dedi.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl7_view_succeed_08",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    }
+  ]
+}
