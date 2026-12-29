@@ -1,5 +1,4 @@
 import XCTest
-import StoryEngine
 import UIKit
 @testable import MagicPaper
 
