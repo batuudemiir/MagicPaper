@@ -3366,6 +3366,90 @@
         }
       ],
       "visualReview": "auto"
+    },
+    {
+      "id": "a9_mcs_g10",
+      "text": "{{companion.name}} adında bir {{companion.type}} bir şeyi yüksek sesle sayıyordu: \"On bir, on iki...\" {{child.name}} gelince sustu. \"Kaçta kaldım?\" diye sordu. \"On ikide,\" dedi {{child.name}}. \"İyi ki geldin,\" dedi {{companion.name}}, \"tek başıma hep baştan başlıyorum. Karşılığında ben de sana bir şey göstereyim.\"",
+      "requiredSlots": [
+        "child.name",
+        "companion.name",
+        "companion.type"
+      ],
+      "move": "a9_mcs_g10",
+      "lengthClass": "solo",
+      "castRoles": [
+        "guide"
+      ],
+      "natureRequire": [
+        "animal",
+        "fantastic"
+      ],
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": [
+            "greeting"
+          ]
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "a9_mcs_g11",
+      "text": "{{child.name}} konuşacak birini aramıyordu, {{companion.name}} adında bir {{companion.type}} zaten konuşmuyordu. Yan yana durdular. Bir tüy uçtu, ikisi de arkasından baktı. \"Güzel uçtu,\" dedi {{companion.name}} sonunda. \"Güzel uçtu,\" dedi {{child.name}}. Böylece tanışmış oldular.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name",
+        "companion.type"
+      ],
+      "move": "a9_mcs_g11",
+      "lengthClass": "solo",
+      "castRoles": [
+        "reassuring"
+      ],
+      "natureRequire": [
+        "animal",
+        "fantastic"
+      ],
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": [
+            "greeting"
+          ]
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "a9_mcs_g12",
+      "text": "\"Sana bir şey sorabilir miyim?\" dedi bir ses, sonra \"Yok, boş ver,\" diye ekledi. {{child.name}} dönüp baktı. {{companion.name}} adında bir {{companion.type}} gözlerini başka yere çevirmişti. \"Sor,\" dedi {{child.name}}. Soru küçücüktü: \"Adın ne?\" {{child.name}} söyledi, {{companion.name}} iki kez tekrarladı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name",
+        "companion.type"
+      ],
+      "move": "a9_mcs_g12",
+      "lengthClass": "solo",
+      "castRoles": [
+        "hesitant"
+      ],
+      "natureRequire": [
+        "animal",
+        "fantastic"
+      ],
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": [
+            "greeting"
+          ]
+        }
+      ],
+      "visualReview": "auto"
     }
   ]
 }

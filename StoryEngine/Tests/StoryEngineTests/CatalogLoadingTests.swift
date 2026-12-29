@@ -253,8 +253,8 @@ final class CatalogBundleTests: XCTestCase {
         // 4492 → 4500: başka ülkede konuk arkadaşın da söyleyebileceği
         // tanışmalar (5) ve tarihte üç satır.
         // 4500 → 5016 (26 Aralık 2026): dört yeni dünyanın kendi satırları.
-        // 5016 → 5495 (30 Aralık 2026): yeni örgülerin 460, ortak dosyaların 19 satırı.
-        XCTAssertEqual(catalog.recordCounts["variants"], 5495)
+        // 5016 → 5498 (30 Aralık 2026): yeni örgülerin 460, ortak dosyaların 22 satırı.
+        XCTAssertEqual(catalog.recordCounts["variants"], 5498)
     }
 
     /// Aynı kimliği iki kez yazmak sessiz geçmesin: pilot kütüphanesine

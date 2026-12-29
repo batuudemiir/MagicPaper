@@ -507,7 +507,7 @@ Hücrede önce seçilebilen örgü sayısı, sonra 10-20. masallarda tanıdık s
 
 - 18 blueprint eklendi (106 → 124). Dördü dört yaşta da var: sahibini beklemek, önce alıştırma, yarım kalanı tamamlamak ve (5-6'da zaten olan) iki bakış.
 - Örgülerin kendi satırları var: 58 dosyada 460 satır (`templates/plots`). `onlyBlueprints` sayesinde başka bir masala karışmıyorlar (`PlotLinesTests`).
-- 5-6 yaşta dokuz dünya için bekleme ve alıştırma sayfalarına ikişer satır yazıldı. Ortak 5-6 dosyalarına 10, 9-10 tanışma dosyasına 9 satır eklendi. Satır sayısı 5016'dan 5495'e çıktı. 5-6 yaş serilerinin son sayfasına ayrıca 3 satır yazıldı: orada tek seçenek vardı, bölümler aynı bitiyordu.
+- 5-6 yaşta dokuz dünya için bekleme ve alıştırma sayfalarına ikişer satır yazıldı. Ortak 5-6 dosyalarına 10, 9-10 tanışma dosyasına 12 satır eklendi. Satır sayısı 5016'dan 5498'e çıktı. 5-6 yaş serilerinin son sayfasına ayrıca 3 satır yazıldı: orada tek seçenek vardı, bölümler aynı bitiyordu.
 - 5-6 Korsanlar için verilmiş 4,5 sayfa istisnası kalktı; o da artık en az 5 sayfa kendi dünyasını anlatıyor.
 - Yeni ilk sayfa satırı ve yeni resim yok.
 - Her örgüden üç masal, toplam 54 masal kuruldu; okurken amacı belli olmayan sayfalar yeniden yazıldı.
