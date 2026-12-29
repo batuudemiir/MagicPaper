@@ -193,7 +193,7 @@ struct StoryMapView: View {
                 ForEach(order, id: \.self) { world in
                     let count = groups[world]?.count ?? 0
                     HStack(spacing: MPSpacing.md) {
-                        MPIconTile(systemImage: world?.icon ?? "mappin", tone: world?.tone ?? .lav, size: 44, filled: false)
+                        MPIconTile(systemImage: world?.icon ?? "mappin", tone: world?.tone ?? .lav, size: 44)
                             .accessibilityHidden(true)
                         VStack(alignment: .leading, spacing: MPSpacing.xxs) {
                             Text(world?.name ?? "Başka yerler").mpText(.cardTitle).foregroundStyle(ink.title)

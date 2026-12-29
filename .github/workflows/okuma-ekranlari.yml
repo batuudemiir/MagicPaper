@@ -48,6 +48,7 @@ jobs:
       - name: Görüntüleri al
         env:
           HILLS: ${{ inputs.tepe || contains(github.event.head_commit.message, '[tepe-ekranlari]') }}
+          SHORT: ${{ contains(github.event.head_commit.message, '[kisa]') }}
         run: |
           DEVICE=$(bash Scripts/ci_snapshot_device.sh)
           UI=MagicPaperUITests/ReaderPathUITests
@@ -70,8 +71,13 @@ jobs:
           fi
           if [ "$HILLS" = true ]; then
             [ -z "$SMALL" ] || run kucuk "$SMALL" -only-testing:$UI/testBFullPagesAndTheirLists -only-testing:$UI/testDLargestTextPages
+            # Sekmeler ve sayfalar değişince uygulamada gezinme ve erişilebilirlik denetimi de koşar.
+            run gezinme "$DEVICE" -only-testing:MagicPaperUITests/NavigationFlowTests -only-testing:MagicPaperUITests/AccessibilityAuditTests
+            # [kisa]: birim testlerinin tamamı daha önce geçtiyse yalnızca görünüm testleri.
+            UNITS=(-only-testing:MagicPaperTests)
+            [ "$SHORT" = true ] && UNITS=(-only-testing:MagicPaperTests/HillPagesTests -only-testing:MagicPaperTests/DesignSystemSnapshotTests)
             # En sonda: takılırsa ekran görüntüleri yine de yazılsın.
-            run birim "$DEVICE" -only-testing:MagicPaperTests -test-timeouts-enabled YES -maximum-test-execution-time-allowance 120 &
+            run birim "$DEVICE" "${UNITS[@]}" -test-timeouts-enabled YES -maximum-test-execution-time-allowance 120 &
             BIRIM=$!; for i in $(seq 100); do kill -0 $BIRIM 2>/dev/null || break; sleep 30; done
             kill -0 $BIRIM 2>/dev/null && { echo "error: birim testleri 50 dakikada bitmedi"; pkill xcodebuild; } || true
             exit 0

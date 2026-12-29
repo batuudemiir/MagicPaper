@@ -181,8 +181,8 @@ struct MPSectionHeader<Leading: View, Trailing: View>: View {
     var note: String? = nil
     var noteSpoken: String? = nil
     var link: (title: String, action: () -> Void)? = nil
-    /// Başlık yazısının yerine çizilen tek renkli logo (şablon görsel, `textPrimary` ile
-    /// boyanır; açık ve koyu temada aynı). VoiceOver `title`'ı okur.
+    /// Başlık yazısının yerine çizilen tek renkli logo (şablon görsel, başlığın
+    /// rengiyle boyanır; gece kâğıdında açılır). VoiceOver `title`'ı okur.
     var titleArt: Image? = nil
     @ViewBuilder var leading: Leading
     @ViewBuilder var trailing: Trailing
@@ -234,6 +234,7 @@ private struct MPSectionTitleArt: View {
     let image: Image
     let label: String
     @ScaledMetric(relativeTo: .title2) private var height = MPSize.titleArt
+    @Environment(\.pageInk) private var ink
 
     var body: some View {
         image
@@ -241,7 +242,7 @@ private struct MPSectionTitleArt: View {
             .resizable()
             .scaledToFit()
             .frame(height: min(height, MPSize.titleArtMax))
-            .foregroundStyle(MPColor.textPrimary)
+            .foregroundStyle(ink.title)
             // "Tümü ›" logonun üst satırının ("MagicPaper") tabanına hizalanır.
             .alignmentGuide(.firstTextBaseline) { $0.height * 0.47 }
             .accessibilityLabel(label)

@@ -24,7 +24,7 @@ struct LibraryHillScene: View {
         let ragi = stage.at(88), side = stage.at(192)
         ZStack(alignment: .topLeading) {
             HillScenery(stage: stage, isNight: isNight,
-                        trees: [.init(x: 10, scale: 0.72, leaf: 1), .init(x: 273, scale: 0.8)])
+                        trees: [.init(x: 10, scale: 0.72, leaf: 1), .init(x: 273, scale: 0.8)], moonY: 26)
             GroundShadow(width: 72 * u).position(x: ragi.x, y: ragi.y + 4 * u)
             HillRagi(isNight: isNight, height: 92 * u)
                 .mpPose(on: cheers, seconds: MP.M.FirstBookBeat.total, anchor: .bottom) { t in
@@ -41,6 +41,8 @@ struct LibraryHillScene: View {
                     onOpen(book)
                 } label: {
                     HomeBook(art: book.art, width: 70 * u, ribbon: book.isPartlyRead)
+                        // Kapaktaki ad çizimin parçası; tam boyu sahnenin altında yazar.
+                        .dynamicTypeSize(...DynamicTypeSize.xLarge)
                         .mpZoomSource(book.id.uuidString, in: isZoomSource ? zoom : nil)
                         .mpPose(on: returns, seconds: MP.M.HopBeat.total, anchor: .bottom, pose: MPMoment.hop(at:))
                         .contentShape(Rectangle())

@@ -21,7 +21,7 @@ struct FeaturedBooksScene: View {
 
     var body: some View {
         ZStack(alignment: .topLeading) {
-            HillScenery(stage: stage, isNight: isNight)
+            HillScenery(stage: stage, isNight: isNight, moonY: 26)
             if !slides.isEmpty {
                 ForEach(FeaturedOrder.window(around: position, count: slides.count), id: \.self) { spot in
                     book(spot)

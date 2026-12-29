@@ -102,12 +102,19 @@ struct HillScenery: View {
     let stage: RoomStage
     let isNight: Bool
     var trees: [Tree] = []
+    /// Hilalin sahnenin tepesinden uzaklığı. Sağında arama düğmesi olan sayfada aşağı iner.
+    var moonY: CGFloat = 12
+
+    /// Hilalin ışığı sahnenin üstüne taşar; tuval o kadar yukarıdan başlar.
+    private static let headroom: CGFloat = 16
 
     var body: some View {
-        Canvas { context, _ in
-            let u = stage.unit
+        let u = stage.unit, room = Self.headroom * u
+        Canvas { canvas, _ in
+            var context = canvas
+            context.translateBy(x: 0, y: room)
             if isNight {
-                RoomArt.moon(context.placed(stage.middle + 99 * u, 12 * u, scaleX: 0.42 * u))
+                RoomArt.moon(context.placed(stage.middle + 99 * u, moonY * u, scaleX: 0.42 * u))
             }
             for tree in trees {
                 let p = stage.spot(tree.x - 141)
@@ -116,7 +123,9 @@ struct HillScenery: View {
                              trunk: isNight ? MP.C.World.trunkNight : MP.C.World.trunk)
             }
         }
-        .frame(width: stage.width, height: stage.height)
+        .frame(width: stage.width, height: stage.height + room)
+        .offset(y: -room)
+        .frame(width: stage.width, height: stage.height, alignment: .topLeading)
         .allowsHitTesting(false)
         .accessibilityHidden(true)
     }

@@ -33,7 +33,7 @@ struct WordTreeScene: View {
         ZStack(alignment: .topLeading) {
             HillScenery(stage: stage, isNight: isNight)
             TreeDrawing(isNight: isNight)
-                .frame(width: 220 * u, height: 184 * u)
+                .frame(width: 220 * u, height: 192 * u)
                 .mpPose(on: shakes, seconds: MP.M.treeShake, anchor: .bottom, pose: Self.sway(at:))
                 .sceneArrival(0.08)
                 .standing(at: CGPoint(x: foot.x, y: foot.y + 8 * u))
@@ -113,7 +113,7 @@ private struct LeafShape: Shape {
     }
 }
 
-/// Ağaç; dibi tuvalin 4 birim üstünde.
+/// Ağaç; dibi tuvalin 8 birim üstünde, tepesine 180 birim yer var.
 private struct TreeDrawing: View {
     let isNight: Bool
 
@@ -125,7 +125,7 @@ private struct TreeDrawing: View {
 
     var body: some View {
         Canvas { context, size in
-            let c = context.placed(size.width / 2, size.height * 176 / 184, scaleX: size.width / 220)
+            let c = context.placed(size.width / 2, size.height * 184 / 192, scaleX: size.width / 220)
             let trunk = isNight ? MP.C.Pages.woodNight : MP.C.Pages.wood
             c.oval(0, 0, 60, 7, MP.C.World.ground)
             var branches = Path()
