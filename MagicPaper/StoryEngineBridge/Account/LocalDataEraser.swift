@@ -47,6 +47,7 @@ enum LocalDataEraser {
         OfflineStoryService.shared.resetSourceCache()
         defaults.removeObject(forKey: SeriesClock.highWaterKey)
         StoryUsageStore.eraseAll()
+        StoryGameHistoryStore().eraseAll()
         ReadingEventQueue.eraseAll()
         DailyStoryManager.shared.eraseReadingState()
         LibraryPersistence.eraseAll()

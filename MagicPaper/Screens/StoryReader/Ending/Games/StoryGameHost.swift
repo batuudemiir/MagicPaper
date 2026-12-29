@@ -10,7 +10,7 @@ final class StoryGameHost: ObservableObject {
     /// Artınca kahraman kendi hareketini oynar.
     @Published var cheer = 0
 
-    /// Sıradaki iş kendiliğinden olabilir mi: Damla ve Kâğıt sahnede olamaz.
+    /// Sıradaki iş kendiliğinden olabilir mi: Damla, Kelebek ve Kâğıt sahnede olamaz.
     var helps = true
     var speaks = true
     var locale = Locale(identifier: "tr_TR")
@@ -64,6 +64,26 @@ final class StoryGameHost: ObservableObject {
         cheer += 1
         if speaks, !isBedtime { MPHaptics.storyEnding() }
         if speaks { MPSound.play(.ending) }
+    }
+
+    /// `seconds` sonra, okunan söz bitince. Söz sözü kesmez; zil de söz sürerken duyulmaz.
+    func after(_ seconds: Double, _ work: @escaping @MainActor () -> Void) {
+        Task {
+            try? await Task.sleep(for: .seconds(seconds))
+            var waited = 0.0
+            while speaks, MPSpeech.shared.isSpeaking, waited < 10, !isClosed {
+                try? await Task.sleep(for: .milliseconds(100))
+                waited += 0.1
+            }
+            guard !isClosed else { return }
+            touched()
+            work()
+        }
+    }
+
+    /// Çocuk zile bastı: söz susar, zil duyulur.
+    func hush() {
+        if speaks { MPSpeech.shared.stop() }
     }
 
     func close() {
@@ -141,6 +161,22 @@ enum StoryGameArt {
                 paper.draw(at: CGPoint(x: edge + edge * 0.85 * CGFloat(cos(angle)), y: edge + edge * 0.85 * CGFloat(sin(angle))))
             }
             image.draw(at: CGPoint(x: edge, y: edge))
+        }
+    }
+
+    /// Çizimin yalnız dış çizgisi: içi boş, `edge` kalınlığında.
+    static func outline(_ image: UIImage, edge: CGFloat, color: UIColor) -> UIImage {
+        let size = CGSize(width: image.size.width + edge * 2, height: image.size.height + edge * 2)
+        let format = UIGraphicsImageRendererFormat()
+        format.scale = 1
+        format.opaque = false
+        let ink = image.withTintColor(color, renderingMode: .alwaysOriginal)
+        return UIGraphicsImageRenderer(size: size, format: format).image { _ in
+            for i in 0..<28 {
+                let angle = Double(i) * .pi / 14
+                ink.draw(at: CGPoint(x: edge + edge * 0.7 * CGFloat(cos(angle)), y: edge + edge * 0.7 * CGFloat(sin(angle))))
+            }
+            image.draw(at: CGPoint(x: edge, y: edge), blendMode: .destinationOut, alpha: 1)
         }
     }
 
