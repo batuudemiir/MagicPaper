@@ -2,19 +2,11 @@ import SwiftUI
 
 /// 12 · Profil sekmesi (eski adları Odam ve Benim köşem, kodda `corner`).
 ///
-/// 23 Kasım 2026 (İrem): ana sayfa ve menü sayfalarıyla aynı dil.
-/// - Üstte ana sayfanın mor göğü saat çubuğunun altına uzanır: "Profil",
-///   "Kim okuyor?" çipleri (tek dokunuş, 7 Kasım 2026), beyaz kimlik kartı
-///   (avatar, ad, yıldız katı; kartın tamamı "Profilini düzenle"yi açar).
-///   Ekranın tek Ragi'si Okuma yolculuğum kartında (24 Kasım 2026).
-/// - Göğün altında ana sayfadaki üç bilgi kartı: yıldız, masal, rozet.
-/// - "Büyükler için" ilk ekranda, menü satırı dilinde (14 Kasım 2026 kararı:
-///   ebeveynin tek girişi; 23 Aralık 2026: tepenin kapısı, `ParentDoorCard`).
-/// - Rozetlerim açık vitrin (Duolingo'nun başarılar sayfası gibi): iki sıra
-///   büyük arma, ad ve durum; "Tümü" Rozetlerim'e gider. Sayı baskısı,
-///   ilerleme çubuğu ya da "az kaldı" yok (ilke 7).
-/// - Masal dünyam: menüdeki satırların aynısı (Okuma yolculuğum, çıkartma
-///   albümü, harita, Masal ailem, kelimeler, kitaplık renkleri).
+/// 26 Aralık 2026 (Batuhan): tepede çocuğun resmi ve "Büyükler için" kapısı
+/// (`ProfileHillScene`). Altında "Kim okuyor?" çipleri (tek dokunuş, 7 Kasım 2026), ad ve
+/// yıldız katı, üç bilgi kartı (yıldız, masal, rozet), Masal dünyam satırları (menüdekilerin
+/// aynısı) ve Rozetlerim'in açık vitrini: iki sıra büyük arma, ad ve durum. Sayı baskısı,
+/// ilerleme çubuğu ya da "az kaldı" yok (ilke 7). Sayfada Ragi yok.
 struct KidCornerView: View {
     @EnvironmentObject private var app: MPAppState
     @ObservedObject private var settings = MPSettingsStore.shared
@@ -31,44 +23,59 @@ struct KidCornerView: View {
     /// Çocuğun kahramanı (Faz 9); kurulmadıysa `nil`.
     @State private var heroLook: HeroLook?
     @State private var heroLooks: [UUID: HeroLook] = [:]
-    /// Okuma yolculuğum kartının verisi (24 Kasım 2026).
     @State private var journey: ReadingJourney?
-    @State private var scrolled = false
+    /// Haritada açılan yerler; harita sayfasıyla aynı sayı.
+    @State private var visitedPlaces = 0
+    @State private var isNight = KidNight.isNight()
+    @State private var scroll = HillScroll()
     @ObservedObject private var streak = MPStreak.shared
     @Environment(\.dynamicTypeSize) private var typeSize
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     private var profile: UserProfile? { profileManager.currentProfile }
+    private var ink: HomeInk { HomeInk(isNight: isNight) }
 
+    private static let scene: CGFloat = 128
+
+    /// Tepe ve altındaki bölümler; `body`'den ayrı, derleyici tek ifadede zorlanmasın.
+    private var page: some View {
+        HillPaperPage(sky: .kid(MP.C.Pages.profile, isNight: isNight, scene: Self.scene),
+                      sceneHeight: Self.scene, apron: 30, spacing: MPSpacing.xxxl,
+                      bottomPadding: GunlukLayout.bottomClearance, rises: true, scroll: scroll) {
+            MPKidTabHeader(title: "Profil")
+        } scene: { stage in
+            if let profile {
+                ProfileHillScene(name: profile.name, level: levelLine,
+                                 avatar: ProfileAvatar.named(heroLook?.avatar) ?? .defaultAvatar,
+                                 stage: stage, isNight: isNight,
+                                 onPicture: {
+                                     MPHaptics.tap()
+                                     app.avatarPickerProfileID = profile.id
+                                 },
+                                 onDoor: openDoor)
+            }
+        } content: {
+            VStack(spacing: MPSpacing.lg) {
+                whoRow
+                if let profile { HillWords(title: profile.name, note: levelLine) }
+                stats
+            }
+            // Büyük yazıda kapının adı sahnede küçük kalır; aynı kapı burada tam boyda yazar.
+            if typeSize.isAccessibilitySize {
+                HomeListRow(systemImage: "lock.fill", tone: .lav, title: "Büyükler için",
+                            subtitle: "Okuma özeti, ayarlar ve abonelik",
+                            hint: "Face ID ya da büyük şifresiyle açılır", action: openDoor)
+            }
+            worldSection
+            badgesSection
+        }
+    }
 
     var body: some View {
-        // Gök saat çubuğunun altına uzanır (ana sayfa ile aynı kurgu).
-        GeometryReader { geo in
-            MPTabScroll(tab: .corner, scrolled: $scrolled) {
-                VStack(alignment: .leading, spacing: 0) {
-                    header(topInset: geo.safeAreaInsets.top)
-                    VStack(alignment: .leading, spacing: MPSpacing.xxxl) {
-                        // Okuma yolculuğum'un önizlemesi, Büyükler için'in üstünde (24 Kasım 2026, İrem).
-                        if let journey, let profile {
-                            ReadingJourneyWidget(journey: journey) {
-                                app.router.openKidPage(.journey(profile.id))
-                            }
-                        }
-                        grownUpsEntry
-                        badgesSection
-                        worldSection
-                    }
-                    .padding(.horizontal, MPSpacing.screenH)
-                    .padding(.top, MPSpacing.xl)
-                }
-                .padding(.bottom, GunlukLayout.bottomClearance)
-            }
-            .ignoresSafeArea(edges: .top)
-            .overlay(alignment: .top) {
-                MPStatusBarBackdrop(visible: scrolled)
-            }
-        }
-        .background(MPColor.backgroundSurface.ignoresSafeArea())
+        page
+        .mpKidNight($isNight)
+        // Sekmeye yeniden dokununca başa döner.
+        .onChange(of: app.router.tabReselections) { _, _ in if app.router.tab == .corner { scroll.go() } }
         .onAppear {
             refresh()
             // Profil açıldı: yeni rozetler burada görünüyor, sekmedeki nokta kalkar.
@@ -87,7 +94,7 @@ struct KidCornerView: View {
         })
         heroLook = profile.flatMap { heroLooks[$0.id] }
         journey = profile.map { ReadingJourney.live(for: $0) }
-        guard let profile else { earned = []; earnedDates = [:]; familyNames = []; stickers = []; return }
+        guard let profile else { earned = []; earnedDates = [:]; familyNames = []; stickers = []; visitedPlaces = 0; return }
         stickers = MPStickerAlbum.stickers(for: profile, stories: storyManager.stories)
             .sorted { $0.date > $1.date }
         let ledger = MPBadgeStore().ledger(for: profile, stories: storyManager.stories)
@@ -98,24 +105,13 @@ struct KidCornerView: View {
            let newest = ledger.earned.max(by: { $0.value < $1.value }), Calendar.current.isDateInToday(newest.value) {
             freshBadgeID = newest.key
         }
+        visitedPlaces = StoryMapModel.places(stories: storyManager.stories.filter { $0.belongs(to: profile) },
+                                             catalog: OfflineStoryService.shared.allPlaces(),
+                                             companionName: { _ in nil }).filter(\.visited).count
         familyNames = FamilyCharacterStore().characters(for: profile.id).map(\.name)
     }
 
-    // MARK: - Gök: başlık, kim okuyor, kimlik, bilgi kartları
-
-    private func header(topInset: CGFloat) -> some View {
-        VStack(alignment: .leading, spacing: MPSpacing.md) {
-            Text("Profil").font(MP.F.displayLG()).foregroundStyle(MPColor.textPrimary)
-                .accessibilityAddTraits(.isHeader)
-            whoRow
-            if let profile { identityBlock(profile) }
-            stats
-        }
-        .padding(.horizontal, MPSpacing.screenH)
-        .padding(.top, topInset + MPSpacing.lg)
-        .padding(.bottom, MPSpacing.xs)
-        // Düz kâğıt (26 Kasım 2026, Batuhan): mor gök gradienti kalktı.
-    }
+    // MARK: - Kim okuyor, ad, bilgi kartları
 
     /// Profil değiştirme: tek sıra çip, tek dokunuş (7 Kasım 2026). Seçili
     /// çocuk beyaz, çerçeveli ve onay işaretli; renk tek başına bilgi taşımaz.
@@ -136,12 +132,12 @@ struct KidCornerView: View {
                                 MPIcon("checkmark", size: MP.G.sm, weight: .bold).accessibilityHidden(true)
                             }
                         }
-                        .foregroundStyle(selected ? MPColor.actionPrimary : MPColor.textPrimary)
+                        .foregroundStyle(selected ? ink.action : ink.title)
                         .padding(.leading, MPSpacing.xxs)
                         .padding(.trailing, MPSpacing.md)
                         .frame(minHeight: MP.S.tapMin)
-                        .background(selected ? MPColor.backgroundSurface : MPWorldTone.lav.soft, in: Capsule())
-                        .overlay(Capsule().strokeBorder(selected ? MPColor.actionPrimary : .clear, lineWidth: 2))
+                        .background(isNight || selected ? ink.card : MPWorldTone.lav.soft, in: Capsule())
+                        .overlay(Capsule().strokeBorder(selected ? ink.action : .clear, lineWidth: 2))
                     }
                     .buttonStyle(MPPressStyle())
                     .accessibilityLabel(child.name)
@@ -168,10 +164,10 @@ struct KidCornerView: View {
                         MPIcon("plus", size: MP.G.sm, weight: .bold).accessibilityHidden(true)
                         Text("Ekle").mpText(.supporting).fontWeight(.bold)
                     }
-                    .foregroundStyle(MPColor.actionPrimary)
+                    .foregroundStyle(ink.action)
                     .padding(.horizontal, MPSpacing.md)
                     .frame(minHeight: MP.S.tapMin)
-                    .overlay(Capsule().strokeBorder(MPColor.actionPrimary, style: StrokeStyle(lineWidth: 2, dash: [5, 4])))
+                    .overlay(Capsule().strokeBorder(ink.action, style: StrokeStyle(lineWidth: 2, dash: [5, 4])))
                     .contentShape(Capsule())
                 }
                 .buttonStyle(MPPressStyle())
@@ -193,71 +189,11 @@ struct KidCornerView: View {
 
     private var starLevel: MPStarLevel? { MPStarLevel.current(score: stars) }
 
-    /// Seçilen profil resmi; seçilmediyse varsayılan Tarçın (`ProfilePhoto`).
-    private var avatarID: String? { heroLook?.avatar }
+    private var levelLine: String { starLevel.map { "\($0.title) katı" } ?? "İlk yıldız katı yolda" }
 
     private var storyCount: Int {
         guard let profile else { return 0 }
         return storyManager.stories.filter { $0.belongs(to: profile) }.count
-    }
-
-    /// Kimlik kartı. Ekranın tek Ragi'si Okuma yolculuğum kartında
-    /// (24 Kasım 2026, İrem; önceden kartın arkasından el sallıyordu).
-    private func identityBlock(_ profile: UserProfile) -> some View {
-        identityCard(profile)
-    }
-
-    /// Çocuğun tek kimlik kartı. Kartın tamamı "Profilini düzenle"
-    /// sayfasını açar; alttaki yazılı ipucu ve avatarın kalemi bunu söyler.
-    private func identityCard(_ profile: UserProfile) -> some View {
-        let layout = typeSize.isAccessibilitySize
-            ? AnyLayout(VStackLayout(alignment: .leading, spacing: MPSpacing.md))
-            : AnyLayout(HStackLayout(alignment: .center, spacing: MPSpacing.lg))
-        return Button {
-            MPHaptics.tap()
-            app.avatarPickerProfileID = profile.id
-        } label: {
-            layout {
-                // Profil resmi her zaman bir yüz (seçilmediyse Tarçın), bu yüzden
-                // ipucu hep "Profilini düzenle" (9 Aralık incelemesi).
-                ProfilePhoto(avatarID: avatarID, size: 96)
-                    .opacity(app.avatarInFlight ? 0 : 1)
-                    .mpGlobalFrame { ProfileFlight.shared.card = $0 }
-                    .overlay(alignment: .bottomTrailing) {
-                        if let starLevel { MPStarLevelArt(level: starLevel, size: 36) }
-                    }
-                    .overlay(alignment: .topTrailing) {
-                        MPIcon("pencil", size: MP.G.xs, weight: .bold)
-                            .foregroundStyle(MPColor.textOnAction)
-                            .frame(width: MP.G.lg, height: MP.G.lg)
-                            .background(MPColor.actionPrimary, in: Circle())
-                            .overlay(Circle().strokeBorder(MPColor.backgroundSurface, lineWidth: 2))
-                    }
-                    .accessibilityHidden(true)
-                VStack(alignment: .leading, spacing: MPSpacing.xxs) {
-                    Text(profile.name).mpText(.page).foregroundStyle(MPColor.textPrimary)
-                        .lineLimit(2).minimumScaleFactor(0.7)
-                    Text(starLevel.map { "\($0.title) katı" } ?? "İlk yıldız katı yolda")
-                        .mpText(.supporting).fontWeight(.bold).foregroundStyle(MPColor.textSecondary)
-                    HStack(spacing: MPSpacing.xxs) {
-                        MPIcon("pencil", size: MP.G.xs, weight: .bold).accessibilityHidden(true)
-                        Text("Profilini düzenle").mpText(.footnote).fontWeight(.bold)
-                    }
-                    .foregroundStyle(MPColor.actionPrimary)
-                    .padding(.top, MPSpacing.xxs)
-                }
-                .fixedSize(horizontal: false, vertical: true)
-                Spacer(minLength: 0)
-            }
-            .padding(MPSpacing.lg)
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .mpKidSurface(MPColor.backgroundSurface, edge: MPWorldTone.lav.edge)
-        }
-        .buttonStyle(MPPressStyle())
-        .accessibilityElement(children: .ignore)
-        .accessibilityLabel("\(profile.name), \(starLevel.map { "\($0.title) katı" } ?? "ilk yıldız katı yolda")")
-        .accessibilityHint("Profil resmini seçmeyi açar")
-        .accessibilityAddTraits(.isButton)
     }
 
     /// Ana sayfadaki bilgi kartlarının aynısı; yalnızca toplananı söyler.
@@ -275,12 +211,13 @@ struct KidCornerView: View {
 
     // MARK: - Büyükler için
 
-    /// Ebeveyn odasının tek girişi (14 Kasım 2026): ilk ekranda, tepenin kapısı.
-    private var grownUpsEntry: some View {
-        ParentDoorCard(onFrame: { app.router.doorCardFrame = $0 }) {
-            MPHaptics.tap()
-            guard !reduceMotion, app.router.doorCardFrame != .zero else { return app.router.requestParentMode() }
-            // Kapı karttan kendisi büyür; sistemin kayması olmaz.
+    /// Ebeveyn odasının tek girişi (14 Kasım 2026): tepenin kapısı. Kilit sallanır, sonra
+    /// sahne kapıdan kendisi büyür; sistemin kayması olmaz.
+    private func openDoor() {
+        MPHaptics.tap()
+        guard !reduceMotion, app.router.doorCardFrame != .zero else { return app.router.requestParentMode() }
+        Task { @MainActor in
+            try? await Task.sleep(for: .seconds(MP.M.doorWait))
             var still = Transaction()
             still.disablesAnimations = true
             withTransaction(still) { app.router.requestParentMode(fromCard: true) }
@@ -341,8 +278,8 @@ struct KidCornerView: View {
                 Text(badge.displayTitle(unlocked: unlocked))
                     .mpText(.supporting).fontWeight(.bold).multilineTextAlignment(.center)
                     .lineLimit(2, reservesSpace: true)
-                    .foregroundStyle(unlocked ? MPColor.textPrimary : MPColor.textSecondary)
-                Text(state).mpText(.footnote).foregroundStyle(MPColor.textSecondary)
+                    .foregroundStyle(unlocked ? ink.title : ink.muted)
+                Text(state).mpText(.footnote).foregroundStyle(ink.muted)
             }
             .frame(maxWidth: .infinity)
             .contentShape(Rectangle())
@@ -363,8 +300,11 @@ struct KidCornerView: View {
         if let profile {
             let freshSticker = stickerNews.isFresh(profile.id)
             VStack(alignment: .leading, spacing: MPSpacing.md) {
-                // Okuma yolculuğum yukarıda kendi kartında (24 Kasım 2026).
                 MPSectionHeader(title: "Masal dünyam")
+                HomeListRow(systemImage: "point.topleft.down.to.point.bottomright.curvepath", tone: .lav,
+                            title: "Okuma yolculuğum", subtitle: journeySubtitle) {
+                    open(.journey(profile.id))
+                }
                 HomeListRow(systemImage: "seal", tone: .pink, title: "Çıkartma albümüm",
                             subtitle: freshSticker ? "Yeni çıkartma geldi" : stickerSubtitle,
                             emphasized: freshSticker) {
@@ -373,7 +313,7 @@ struct KidCornerView: View {
                 HomeListRow(systemImage: "textformat", tone: .mint, title: "Yeni kelimelerim", subtitle: wordsSubtitle) {
                     open(.newWords(profile.id))
                 }
-                HomeListRow(systemImage: "map", tone: .sky, title: "Masal haritam", subtitle: "Gezdiğin masal dünyaları") {
+                HomeListRow(systemImage: "map", tone: .sky, title: "Masal haritam", subtitle: mapSubtitle) {
                     open(.storyMap(profile.id))
                 }
                 HomeListRow(systemImage: "person.2", tone: .peach, title: "Masal ailem", subtitle: familySubtitle) {
@@ -399,6 +339,15 @@ struct KidCornerView: View {
         return count == 0 ? "Her masal bir çıkartma bırakır" : "\(count) çıkartma"
     }
 
+    private var journeySubtitle: String {
+        guard let nights = journey?.readDaysThisWeek, nights > 0 else { return "Evlerin hazır" }
+        return "Bu hafta \(nights) akşam"
+    }
+
+    private var mapSubtitle: String {
+        visitedPlaces == 0 ? "Gezdiğin masal dünyaları" : "\(visitedPlaces) yere gittin"
+    }
+
     private var wordsSubtitle: String {
         guard let profile else { return "" }
         let count = MPVocabulary.collectedWords(in: storyManager.stories.filter { $0.belongs(to: profile) }).count
@@ -411,28 +360,6 @@ struct KidCornerView: View {
         case 1...3: return familyNames.joined(separator: ", ")
         default: return familyNames.prefix(3).joined(separator: ", ") + " ve diğerleri"
         }
-    }
-}
-
-/// Ekranın Ragi'si: açılışta süzülerek gelir, yavaşça nefes alır, dokununca
-/// tepki verir (`MascotTouch`; ana sayfadaki `HomeSceneMascot` ile aynı dil).
-/// Reduce Motion açıkken yerinde durur. Süs: erişilebilirlikten gizli.
-struct RagiGreeting: View {
-    let mascot: Mascot
-    var width: CGFloat
-
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    @State private var appeared = false
-
-    var body: some View {
-        MascotTouch(mascot: mascot, width: width)
-            .offset(y: appeared ? 0 : MP.S.x5)
-            .opacity(appeared ? 1 : 0)
-            .onAppear {
-                if reduceMotion { appeared = true; return }
-                withAnimation(MP.M.jelly.delay(0.1)) { appeared = true }
-            }
-            .accessibilityHidden(true)
     }
 }
 

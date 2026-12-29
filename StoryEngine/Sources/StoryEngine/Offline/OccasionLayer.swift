@@ -140,13 +140,16 @@ extension OfflineStoryComposer {
         catalog: ContentCatalog, intent: OfflineStoryIntent, occasion: OccasionRequest
     ) -> [CatalogBlueprint] {
         let profile = intent.mode.flatMap { catalog.modeProfile($0) }
-        let pool = catalog.occasions.blueprints
+        // Two typed steps: one long chain is too slow to type-check on some machines.
+        let ofTheDay: [CatalogBlueprint] = catalog.occasions.blueprints
             .filter { $0.occasion == occasion.kind }
             .map(\.blueprint)
-            .filter { blueprint in intent.ageBand.map { blueprint.ageRange == $0 } ?? true }
-            .filter { blueprint in intent.mode == nil || (profile?.admits(blueprint) ?? false) }
-            .filter { intent.safety?.admits(blueprint: $0) ?? true }
-            .sorted { $0.id.rawValue < $1.id.rawValue }
+        let pool: [CatalogBlueprint] = ofTheDay.filter { (blueprint: CatalogBlueprint) -> Bool in
+            if let band = intent.ageBand, blueprint.ageRange != band { return false }
+            if intent.mode != nil, !(profile?.admits(blueprint) ?? false) { return false }
+            return intent.safety?.admits(blueprint: blueprint) ?? true
+        }
+        .sorted { $0.id.rawValue < $1.id.rawValue }
         guard pool.count > 1 else { return pool }
         let start = DeterministicPicker.index(count: pool.count, seed: intent.seed, salt: "occasion")
         return Array(pool[start...] + pool[..<start])

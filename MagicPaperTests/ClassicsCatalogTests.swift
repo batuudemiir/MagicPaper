@@ -225,19 +225,13 @@ final class ClassicsCatalogTests: XCTestCase {
         XCTAssertFalse(slides.contains { $0.tale.cover == base.tales[2].cover })
     }
 
-    func testCarouselLoopStartsInTheMiddleAndWraps() {
-        let count = 5
-        let start = GunlukLoop.start(count: count)
-        XCTAssertEqual(start % count, 0, "ilk slayttan başlar")
-        XCTAssertNil(GunlukLoop.recentered(start + 7, count: count), "ortada yerinde kalır")
-        // Sona yaklaşınca aynı slaydın ortadaki eşine.
-        let nearEnd = GunlukLoop.length(count: count) - 2
-        XCTAssertEqual(GunlukLoop.recentered(nearEnd, count: count), start + nearEnd % count)
-        // Başa yaklaşınca da.
-        XCTAssertEqual(GunlukLoop.recentered(3, count: count), start + 3)
-        // Tek slayt döngü kurmaz.
-        XCTAssertEqual(GunlukLoop.length(count: 1), 1)
-        XCTAssertNil(GunlukLoop.recentered(0, count: 1))
+    func testFeaturedBooksWrapInBothDirections() {
+        XCTAssertEqual((-1...5).map { FeaturedOrder.slide(at: $0, count: 5) }, [4, 0, 1, 2, 3, 4, 0])
+        XCTAssertEqual(FeaturedOrder.window(around: 7, count: 5), [5, 6, 7, 8, 9])
+        XCTAssertEqual(FeaturedOrder.window(around: 0, count: 1), [0])
+        // İki slaytta aynı kitap iki yanda birden görünmez.
+        XCTAssertEqual((-2...2).filter { FeaturedOrder.isShown($0, count: 2) }, [0, 1])
+        XCTAssertEqual((-2...2).filter { FeaturedOrder.isShown($0, count: 5) }, [-1, 0, 1])
     }
 
     func testDayOrdinalCountsDays() {

@@ -4,11 +4,19 @@ ROOT=pathlib.Path(__file__).resolve().parents[2]
 def source(p): return (ROOT/p).read_text()
 class Wave2(unittest.TestCase):
     def test_accessible_carousel(self):
-        s=source('MagicPaper/Screens/Gunluk/GunlukHeader.swift')
-        self.assertIn('accessibilityVoiceOverEnabled',s)
-        self.assertIn('dynamicTypeSize.isAccessibilitySize',s)
-        self.assertNotIn('.dynamicTypeSize(...DynamicTypeSize.accessibility1)',s)
-        self.assertIn('!voiceOver',s)
+        # Öne çıkanlar 26 Aralık 2026'da tepe sahnesine geçti: kitaplar kendiliğinden hiç geçmez,
+        # VoiceOver sahneyi atlar ve masalı altındaki noktalardan değiştirir.
+        scene=source('MagicPaper/Screens/Gunluk/FeaturedBooksScene.swift')
+        page=source('MagicPaper/Screens/Gunluk/GunlukView.swift')
+        for auto in ('Timer','Task.sleep','TimelineView','repeatForever'):
+            self.assertNotIn(auto,scene)
+        self.assertIn('.accessibilityHidden(true)',scene)
+        words=page.split('func featuredWords')[1].split('// MARK:')[0]
+        self.assertIn('.accessibilityAdjustableAction',words)
+        self.assertIn('.accessibilityValue(',words)
+        self.assertIn('title: slide.tale.title',words)
+        for text in (scene,words):
+            self.assertNotIn('.dynamicTypeSize(',text)
     def test_parent_overlay_excludes_avatar_picker(self):
         s=source('MagicPaper/ContentView.swift')
         self.assertIn('if !app.router.isParentMode,',s)

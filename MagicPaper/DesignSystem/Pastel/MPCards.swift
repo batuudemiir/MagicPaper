@@ -181,11 +181,13 @@ struct MPSectionHeader<Leading: View, Trailing: View>: View {
     var note: String? = nil
     var noteSpoken: String? = nil
     var link: (title: String, action: () -> Void)? = nil
-    /// Başlık yazısının yerine çizilen tek renkli logo (şablon görsel, `textPrimary` ile
-    /// boyanır; açık ve koyu temada aynı). VoiceOver `title`'ı okur.
+    /// Başlık yazısının yerine çizilen tek renkli logo (şablon görsel, başlığın
+    /// rengiyle boyanır; gece kâğıdında açılır). VoiceOver `title`'ı okur.
     var titleArt: Image? = nil
     @ViewBuilder var leading: Leading
     @ViewBuilder var trailing: Trailing
+    /// Gece kâğıdında yazı açılır (`pageInk`).
+    @Environment(\.pageInk) private var ink
 
     var body: some View {
         VStack(alignment: .leading, spacing: MPSpacing.xxs) {
@@ -196,13 +198,13 @@ struct MPSectionHeader<Leading: View, Trailing: View>: View {
                 } else {
                     Text(LocalizedStringKey(title))
                         .mpText(area == .kid ? .section : .section)
-                        .foregroundStyle(MPColor.textPrimary)
+                        .foregroundStyle(ink.title)
                         .fixedSize(horizontal: false, vertical: true)
                         .accessibilityAddTraits(.isHeader)
                 }
                 Spacer(minLength: MPSpacing.sm)
                 if let note {
-                    Text(note).mpText(.supporting).monospacedDigit().foregroundStyle(MPColor.textSecondary)
+                    Text(note).mpText(.supporting).monospacedDigit().foregroundStyle(ink.muted)
                         .accessibilityLabel(noteSpoken ?? note)
                 }
                 if let link {
@@ -211,7 +213,7 @@ struct MPSectionHeader<Leading: View, Trailing: View>: View {
                             Text(LocalizedStringKey(link.title)).mpText(.supporting)
                             MPIcon("chevron.right", size: MP.G.xs, weight: .bold)
                         }
-                        .foregroundStyle(MPColor.actionPrimary)
+                        .foregroundStyle(ink.action)
                         // Dokunma alanı büyük, başlık satırını uzatmaz.
                         .contentShape(Rectangle().inset(by: -MPSpacing.md))
                     }
@@ -220,7 +222,7 @@ struct MPSectionHeader<Leading: View, Trailing: View>: View {
                 trailing
             }
             if let subtitle {
-                Text(LocalizedStringKey(subtitle)).mpText(.footnote).foregroundStyle(MPColor.textSecondary)
+                Text(LocalizedStringKey(subtitle)).mpText(.footnote).foregroundStyle(ink.muted)
                     .fixedSize(horizontal: false, vertical: true)
             }
         }
@@ -232,6 +234,7 @@ private struct MPSectionTitleArt: View {
     let image: Image
     let label: String
     @ScaledMetric(relativeTo: .title2) private var height = MPSize.titleArt
+    @Environment(\.pageInk) private var ink
 
     var body: some View {
         image
@@ -239,7 +242,7 @@ private struct MPSectionTitleArt: View {
             .resizable()
             .scaledToFit()
             .frame(height: min(height, MPSize.titleArtMax))
-            .foregroundStyle(MPColor.textPrimary)
+            .foregroundStyle(ink.title)
             // "Tümü ›" logonun üst satırının ("MagicPaper") tabanına hizalanır.
             .alignmentGuide(.firstTextBaseline) { $0.height * 0.47 }
             .accessibilityLabel(label)

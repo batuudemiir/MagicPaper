@@ -283,6 +283,7 @@ struct MPKidTabHeader<Accessory: View>: View {
     var onArt: Bool = false
     /// Sağdaki denetim (Masallar'ın araması).
     @ViewBuilder var accessory: Accessory
+    @Environment(\.pageInk) private var ink
 
     var body: some View {
         // Üste hizalı ve sabit satır yüksekliği: selamlı başlık daha uzun olsa
@@ -294,9 +295,9 @@ struct MPKidTabHeader<Accessory: View>: View {
             VStack(alignment: .leading, spacing: 0) {
                 if let eyebrow {
                     Text(LocalizedStringKey(eyebrow)).mpText(.supporting)
-                        .foregroundStyle(onArt ? MP.C.textOnArtMuted : MPColor.textSecondary)
+                        .foregroundStyle(onArt ? MP.C.textOnArtMuted : ink.muted)
                 }
-                Text(LocalizedStringKey(title)).mpText(.cover).foregroundStyle(onArt ? MP.C.textOnArt : MPColor.textPrimary)
+                Text(LocalizedStringKey(title)).mpText(.cover).foregroundStyle(onArt ? MP.C.textOnArt : ink.title)
                     .lineLimit(dynamicTypeSize.isAccessibilitySize ? nil : 2)
                     .minimumScaleFactor(dynamicTypeSize.isAccessibilitySize ? 1 : 0.7)
                     .accessibilityAddTraits(.isHeader)

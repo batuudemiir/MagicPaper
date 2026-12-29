@@ -320,7 +320,7 @@ private struct HillTurn: ViewModifier {
 }
 
 /// Beyaz kenarlı tuval; çerçevesini doldurur.
-private struct PortraitCanvas: View {
+struct PortraitCanvas: View {
     let avatar: ProfileAvatar
     let radius: CGFloat
 
@@ -337,7 +337,7 @@ private struct PortraitCanvas: View {
 
 // MARK: - Uçuş
 
-/// Tuval şövaleden kalkar, yolda yuvarlaklaşır, Profil'deki yerine konar.
+/// Tuval şövaleden kalkar, Profil'deki şövaleye konar.
 private struct FlyingPortrait: View {
     let avatar: ProfileAvatar
     let from: CGRect
@@ -351,7 +351,7 @@ private struct FlyingPortrait: View {
                 let f = ProfileEditMotion.flight(at: t)
                 let way = CGFloat(f.way)
                 let side = from.width + (to.width - from.width) * way
-                PortraitCanvas(avatar: avatar, radius: MPRadius.sm + (side / 2 - MPRadius.sm) * way)
+                PortraitCanvas(avatar: avatar, radius: MPRadius.sm + (side / 5 - MPRadius.sm) * way)
                     .frame(width: side, height: side)
                     .scaleEffect(x: 1 + f.squash, y: 1 - f.squash)
                     .rotationEffect(.radians(-0.35 * f.arc))

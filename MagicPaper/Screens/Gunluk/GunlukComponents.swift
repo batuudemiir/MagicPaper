@@ -111,6 +111,9 @@ struct GunlukChip: View {
     let action: () -> Void
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.pageInk) private var ink
+    private var rest: Color { ink.isNight ? ink.card : MPColor.backgroundSunken }
+    private var chosen: Color { ink.isNight ? ink.action : MPColor.textPrimary }
 
     var body: some View {
         Button(action: action) {
@@ -120,7 +123,7 @@ struct GunlukChip: View {
                     MPIcon(trailingIcon, size: MP.G.xs, weight: .bold).accessibilityHidden(true)
                 }
             }
-            .foregroundStyle(isSelected ? MPColor.textOnAction : MPColor.textPrimary)
+            .foregroundStyle(isSelected ? (ink.isNight ? MP.C.Meadow.ink : MPColor.textOnAction) : ink.title)
             .padding(.horizontal, MPSpacing.md + 2)
             .frame(minHeight: 34)
             .background { ground }
@@ -133,13 +136,13 @@ struct GunlukChip: View {
     @ViewBuilder
     private var ground: some View {
         if let pillow, !reduceMotion {
-            Capsule().fill(MPColor.backgroundSunken)
+            Capsule().fill(rest)
             if isSelected {
-                Capsule().fill(MPColor.textPrimary)
+                Capsule().fill(chosen)
                     .matchedGeometryEffect(id: "pillow", in: pillow)
             }
         } else {
-            Capsule().fill(isSelected ? MPColor.textPrimary : MPColor.backgroundSunken)
+            Capsule().fill(isSelected ? chosen : rest)
         }
     }
 }
@@ -154,21 +157,21 @@ struct ClassicShelfCard: View {
     var focus: ClassicFocus = .center
     let width: CGFloat
     let height: CGFloat
-    /// Gece kartında (Uyku vakti): yazılar açık renk.
-    var onDark: Bool = false
     let action: () -> Void
+
+    @Environment(\.pageInk) private var ink
 
     var body: some View {
         Button(action: action) {
             VStack(alignment: .leading, spacing: MPSpacing.sm) {
                 ClassicCoverTile(asset: cover, focus: focus, seed: title, width: width, height: height)
                 VStack(alignment: .leading, spacing: 1) {
-                    Text(title).mpText(.supporting).foregroundStyle(onDark ? MPColor.textOnAction : MPColor.textPrimary)
+                    Text(title).mpText(.supporting).foregroundStyle(ink.title)
                         // İki satır, iki satırlık yer ayrılı: rafta kart boyları eşit,
                         // "Kırmızı Başlıklı Kız" da kesilmez (9 Aralık incelemesi).
                         .lineLimit(2, reservesSpace: true).multilineTextAlignment(.leading)
                         .fixedSize(horizontal: false, vertical: true)
-                    Text(meta).mpText(.footnote).foregroundStyle(onDark ? MPWorldTone.lav.soft : MPColor.textSecondary)
+                    Text(meta).mpText(.footnote).foregroundStyle(ink.muted)
                         .lineLimit(1)
                 }
                 .padding(.horizontal, MPSpacing.xxs / 2)
@@ -182,9 +185,9 @@ struct ClassicShelfCard: View {
 }
 
 extension ClassicShelfCard {
-    init(item: ClassicItem, width: CGFloat, height: CGFloat, onDark: Bool = false, action: @escaping () -> Void) {
+    init(item: ClassicItem, width: CGFloat, height: CGFloat, action: @escaping () -> Void) {
         self.init(title: item.title, meta: item.meta, cover: item.cover, focus: item.coverFocus,
-                  width: width, height: height, onDark: onDark, action: action)
+                  width: width, height: height, action: action)
     }
 }
 
@@ -262,98 +265,25 @@ struct GunlukRow<Content: View>: View {
 /// Günlük'ün bölümü: `MPSectionHeader` başlığı, altında isteğe bağlı kısa bir
 /// cümle ve sağda "Tümü"; raf ekran kenarına kadar kayar (karar: 7 Kasım 2026,
 /// önceden kart içinde kart).
-///
-/// `night`: Uyku vakti kartı. Ana sayfanın uyku saatindeki kartıyla aynı gece
-/// laciverti; yazılar açık renk.
 struct GunlukSection<Content: View>: View {
     let title: String
     var subtitle: String? = nil
-    var symbol: String? = nil
-    var tone: MPWorldTone = .lav
-    var night: Bool = false
-    /// `false`: gece bölgesinin bölümü: simgeli başlık, ekran kenarı boşluğuyla
-    /// hizalanır. `true`: sayfanın sütununda sıradan bölüm.
-    var surface: Bool = true
     var action: (() -> Void)? = nil
-    /// Başlığın yerine logo (yalnız `surface` bölümünde; MagicPaper Originals rafı).
+    /// Başlığın yerine logo (MagicPaper Originals rafı).
     var titleArt: Image? = nil
     @ViewBuilder var content: Content
 
     var body: some View {
-        if surface {
-            // Kart yok (kart içinde kart olurdu): bölümü boşluk ayırır, başlık
-            // bütün çocuk bölümleriyle aynı (`MPSectionHeader`).
-            VStack(alignment: .leading, spacing: MPSpacing.md) {
-                MPSectionHeader(title: title, subtitle: subtitle, area: .kid,
-                                link: action.map { (title: "Tümü", action: $0) }, titleArt: titleArt,
-                                leading: { EmptyView() }, trailing: { EmptyView() })
-                content
-            }
-            .frame(maxWidth: .infinity, alignment: .leading)
-        } else {
-            section
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .background(alignment: .topTrailing) { if night { GunlukNightSky() } }
-        }
-    }
-
-    private var section: some View {
+        // Kart yok (kart içinde kart olurdu): bölümü boşluk ayırır, başlık
+        // bütün çocuk bölümleriyle aynı (`MPSectionHeader`).
         VStack(alignment: .leading, spacing: MPSpacing.md) {
-            HStack(alignment: .center, spacing: MPSpacing.md) {
-                if let symbol {
-                    MPIcon(symbol, size: MP.G.md, weight: .semibold)
-                        .foregroundStyle(night ? MPWorldTone.lav.soft : tone.deep)
-                        .frame(width: 40, height: 40)
-                        .background(night ? MPColor.textOnAction.opacity(0.12) : tone.soft,
-                                    in: RoundedRectangle(cornerRadius: MPRadius.sm, style: .continuous))
-                        .accessibilityHidden(true)
-                }
-                VStack(alignment: .leading, spacing: 1) {
-                    Text(title).mpText(.section)
-                        .foregroundStyle(night ? MPColor.textOnAction : MPColor.textPrimary)
-                        .fixedSize(horizontal: false, vertical: true)
-                        .accessibilityAddTraits(.isHeader)
-                    if let subtitle {
-                        Text(subtitle).mpText(.footnote)
-                            .foregroundStyle(night ? MPWorldTone.lav.soft : MPColor.textSecondary)
-                            .fixedSize(horizontal: false, vertical: true)
-                    }
-                }
-                .frame(maxWidth: .infinity, alignment: .leading)
-                if let action {
-                    Button(action: action) {
-                        MPIcon("chevron.right", size: MP.G.md, weight: .bold)
-                            .foregroundStyle(MPColor.actionPrimary)
-                            .frame(width: MPSize.minTouchParent, height: MPSize.minTouchParent)
-                            .background(MPWorldTone.lav.soft, in: Circle())
-                    }
-                    .buttonStyle(MPPressStyle())
-                    .accessibilityLabel("\(title): tümü")
-                }
-            }
-            .padding(.horizontal, MPSpacing.screenH)
+            MPSectionHeader(title: title, subtitle: subtitle, area: .kid,
+                            link: action.map { (title: "Tümü", action: $0) }, titleArt: titleArt,
+                            leading: { EmptyView() }, trailing: { EmptyView() })
             content
         }
+        .frame(maxWidth: .infinity, alignment: .leading)
     }
-}
-
-/// Uyku kartının başlığının yanındaki birkaç yıldız: süs, hareketsiz.
-struct GunlukNightSky: View {
-    var body: some View {
-        ZStack(alignment: .topTrailing) {
-            ForEach(Self.stars.indices, id: \.self) { i in
-                let star = Self.stars[i]
-                MPIcon("sparkle", size: star.size, weight: .regular)
-                    .foregroundStyle(MPColor.textOnAction.opacity(star.opacity))
-                    .offset(x: star.x, y: star.y)
-            }
-        }
-        .accessibilityHidden(true)
-    }
-
-    private static let stars: [(x: CGFloat, y: CGFloat, size: CGFloat, opacity: Double)] = [
-        (-130, 22, MP.G.sm, 0.7), (-170, 64, MP.G.xs, 0.45), (-108, 8, MP.G.xs, 0.55)
-    ]
 }
 
 // MARK: - Raf kapıları
@@ -384,69 +314,7 @@ struct GunlukShelfChip: View {
     }
 }
 
-// MARK: - Sayfa sonu
-
-/// Günlük'ün sonu: Ana sayfanın masal manzarasının gece hâli, tam genişlikte.
-/// Gökyüzü gece bölgesinin rengiyle aynı, kenarları ona erir (dikiş yok);
-/// kalemli Ragi çimenin üstünde (ekrandaki tek maskot), "Kahramanı sen ol"
-/// kartı göğe biner.
-struct GunlukSceneFooter<Card: View>: View {
-    @ViewBuilder var card: Card
-
-    var body: some View {
-        VStack(spacing: 0) {
-            card
-                .padding(.horizontal, MPSpacing.screenH)
-                .zIndex(1)
-            ZStack(alignment: .bottomTrailing) {
-                Image("Scenes/homeSceneNight").resizable().aspectRatio(contentMode: .fit)
-                    .frame(maxWidth: .infinity)
-                    // Manzara bir illüstrasyon: üst kenarı aynı renkteki göğe,
-                    // çimenin alt kenarı gece bölgesine erir; dikiş görünmez.
-                    .mask {
-                        VStack(spacing: 0) {
-                            LinearGradient(colors: [MPColor.backgroundSurface.opacity(0), MPColor.backgroundSurface],
-                                           startPoint: .top, endPoint: .bottom)
-                                .frame(height: 90)
-                            Rectangle()
-                            LinearGradient(colors: [MPColor.backgroundSurface, MPColor.backgroundSurface.opacity(0)],
-                                           startPoint: .top, endPoint: .bottom)
-                                .frame(height: 64)
-                        }
-                    }
-                    .accessibilityHidden(true)
-                MascotImage(mascot: .pencil, width: 88)
-                    .padding(.trailing, MPSpacing.screenH + MPSpacing.sm)
-                    .padding(.bottom, MPSpacing.xl)
-                    .accessibilityHidden(true)
-            }
-            .padding(.top, -MPSpacing.xxxl)
-        }
-    }
-}
-
-/// Sayfanın gece bölgesi: vitrinin aynası. Üst köşeleri yuvarlak, rengi
-/// manzaranın gece göğü; aşağıya, alt barın arkasına ve sayfa sonundaki
-/// esnemeye kadar uzanır ki beyaz bir şerit görünmesin.
-struct GunlukNightZone<Content: View>: View {
-    @ViewBuilder var content: Content
-
-    var body: some View {
-        let shape = UnevenRoundedRectangle(topLeadingRadius: GunlukLayout.stageRadius,
-                                           topTrailingRadius: GunlukLayout.stageRadius, style: .continuous)
-        VStack(alignment: .leading, spacing: MPSpacing.xxl) { content }
-            .padding(.top, MPSpacing.xxl)
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .background(alignment: .top) {
-                shape.fill(MPColor.sceneSkyNight)
-                    .padding(.bottom, -Self.overscroll)
-            }
-            .padding(.top, MPSpacing.sm)
-    }
-
-    /// Sayfa sonundaki boşluk, alt bar ve aşağı esneme payı.
-    private static var overscroll: CGFloat { 1000 }
-}
+// MARK: - Yerleşim
 
 /// Alt barın (Ana sayfa · Günlük · Yarat · Kitaplık · Köşem) kapladığı yükseklik.
 /// Günlük `NavigationStack` içinde durduğu için kök görünümdeki alt bar
@@ -460,13 +328,6 @@ enum GunlukLayout {
     }
 }
 
-
-// MARK: - Sahne
-
-extension GunlukLayout {
-    /// Sahnenin (vitrin, detay ve seri üst görseli) alt köşe yarıçapı.
-    static let stageRadius: CGFloat = MPRadius.input
-}
 
 /// Günlük'ün tek dolgun düğmesi: düz mor, sert alt kenar (butonda gradient yok).
 struct GunlukPrimaryButton: View {
@@ -496,31 +357,6 @@ struct GunlukStageButton: View {
         }
         .buttonStyle(MPPressStyle())
         .accessibilityLabel(label)
-    }
-}
-
-// MARK: - Sonsuz vitrin
-
-/// Vitrinin sonsuz döngüsü: slaytlar `cycles` tur tekrarlanır, ortadan
-/// başlanır; kullanıcı kenara iki tur kalana dek yaklaşınca ortadaki aynı
-/// slayta görünmeden dönülür. Tek slayt döngü kurmaz.
-enum GunlukLoop {
-    static let cycles = 41
-
-    static func length(count: Int) -> Int {
-        count > 1 ? count * cycles : count
-    }
-
-    static func start(count: Int) -> Int {
-        count > 1 ? count * (cycles / 2) : 0
-    }
-
-    /// Kenara yakınsa ortadaki eşi; değilse `nil` (yerinde kalır).
-    static func recentered(_ position: Int, count: Int) -> Int? {
-        guard count > 1 else { return nil }
-        let cycle = position / count
-        guard cycle < 2 || cycle > cycles - 3 else { return nil }
-        return start(count: count) + position % count
     }
 }
 
