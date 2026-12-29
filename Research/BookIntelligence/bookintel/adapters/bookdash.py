@@ -99,8 +99,22 @@ class BookDashAdapter:
     def __init__(self, fetcher: Fetcher | None = None):
         self.http = HttpClient(HOSTS, fetcher)
 
-    def list_books(self) -> list[str]:
-        return parse_list(self.http.get(f"{BASE}/books/").decode("utf-8", "replace"))
+    def list_books(self, max_pages: int = 30) -> list[str]:
+        """Every book on the paginated /books/ listing (/books/page/N/), first page first."""
+        slugs: list[str] = []
+        for n in range(1, max_pages + 1):
+            url = f"{BASE}/books/" if n == 1 else f"{BASE}/books/page/{n}/"
+            try:
+                found = parse_list(self.http.get(url).decode("utf-8", "replace"))
+            except Exception:
+                if n == 1:
+                    raise
+                break
+            new = [s for s in found if s not in slugs]
+            if not new:
+                break
+            slugs.extend(new)
+        return slugs
 
     def book(self, slug: str) -> dict:
         if not re.fullmatch(r"[a-z0-9-]+", slug):

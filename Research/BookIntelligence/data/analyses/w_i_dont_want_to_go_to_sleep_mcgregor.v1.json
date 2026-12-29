@@ -1,0 +1,343 @@
+{
+  "work_id": "w_i_dont_want_to_go_to_sleep_mcgregor",
+  "analysis_version": "1",
+  "edition_id": "e_bookdash_i_dont_want_to_go_to_sleep",
+  "status": "complete",
+  "analyst": "book-research",
+  "analyzed_at": "2026-12-08T02:08:38Z",
+  "completeness": "full",
+  "summary_paraphrase": "Mama says goodnight and Nandi declares she will not go to sleep. Each time Mama repeats goodnight, Nandi repeats her refusal, slower, then faster, then at full volume, with stalling requests for food, books, songs and water. Mama sighs and offers an adventure instead; Nandi perks up and, after Mama's jungle hunt for an invented creature, piles up her own wishes: flying between stars, a glass submarine with a dancing squid, butterfly wings to the top of the sky. Mama then names the bed as Nandi's own adventure boat and tucks her in, says goodnight once more from the door, and the last page shows Nandi asleep with an empty dream bubble the reader is invited to fill.",
+  "beats": [
+    {
+      "beat": "PROBLEM",
+      "start_page": 1,
+      "end_page": 1,
+      "intensity": 2,
+      "function": "goodnight is said and refused"
+    },
+    {
+      "beat": "ESCALATION",
+      "start_page": 2,
+      "end_page": 3,
+      "intensity": 3,
+      "function": "the refusal repeats, slowed and sped up, with stalling requests"
+    },
+    {
+      "beat": "CLIMAX",
+      "start_page": 4,
+      "end_page": 4,
+      "intensity": 4,
+      "function": "the refusal at full volume; Mama stays calm"
+    },
+    {
+      "beat": "TURN",
+      "start_page": 5,
+      "end_page": 5,
+      "intensity": 2,
+      "function": "Mama offers an adventure; a quiet yes"
+    },
+    {
+      "beat": "DISCOVERY",
+      "start_page": 6,
+      "end_page": 6,
+      "intensity": 4,
+      "function": "the jungle hunt; the room transforms"
+    },
+    {
+      "beat": "ESCALATION",
+      "start_page": 7,
+      "end_page": 9,
+      "intensity": 4,
+      "function": "Nandi's own wishes grow: stars, sea, sky"
+    },
+    {
+      "beat": "SOLUTION",
+      "start_page": 10,
+      "end_page": 10,
+      "intensity": 2,
+      "function": "the bed becomes the adventure boat; tucked in"
+    },
+    {
+      "beat": "ENDING",
+      "start_page": 11,
+      "end_page": 12,
+      "intensity": 0,
+      "function": "the opening goodnight returns unanswered; asleep, dream left to the reader"
+    }
+  ],
+  "beat_positions": {
+    "PROBLEM": 0.0,
+    "ESCALATION": 0.091,
+    "CLIMAX": 0.273,
+    "TURN": 0.364,
+    "DISCOVERY": 0.455,
+    "SOLUTION": 0.818,
+    "ENDING": 0.909
+  },
+  "characters": [
+    {
+      "id": "nandi",
+      "name": "Nandi",
+      "role": "protagonist",
+      "age": "about 4-6 (picture)",
+      "personality": "stubborn, cheeky, imaginative",
+      "desire": "to stay awake and have more of the day",
+      "fear": null,
+      "goal": "avoid going to sleep",
+      "problem": "it is bedtime",
+      "change": "from refusing sleep to welcoming it as an adventure",
+      "relation_to_protagonist": "self",
+      "humor_source": "the escalating ways she says the same refusal",
+      "tension_source": "the bedtime standoff"
+    },
+    {
+      "id": "mama",
+      "name": "Mama",
+      "role": "family_member",
+      "desire": "for Nandi to go to sleep",
+      "change": "from repeating goodnight to joining the game",
+      "relation_to_protagonist": "mother",
+      "humor_source": "her patient, tired face (picture)",
+      "tension_source": "the repeated goodnight"
+    },
+    {
+      "id": "creature",
+      "name": "hippocrocoturtleduck",
+      "role": "comic",
+      "desire": null,
+      "change": "none",
+      "relation_to_protagonist": "imagined quarry",
+      "humor_source": "an invented compound animal",
+      "tension_source": "described as fearsome, drawn as silly"
+    }
+  ],
+  "protagonist_agency": 3,
+  "emotional_curve": [
+    2,
+    2,
+    3,
+    4,
+    2,
+    4,
+    4,
+    4,
+    4,
+    2,
+    1,
+    0
+  ],
+  "humor_notes": "Humour of repetition and voice: the same refusal said slowly, run together into one word, then shouted in capitals; the escalating stalling requests; the invented compound creature. The pictures add Nandi's cheeky grin and Mama's tired patience. (INFERRED)",
+  "repetition": [
+    {
+      "type": "refrain",
+      "description": "Nandi's refusal (the title) is repeated four times, each time performed differently: plain, slowed, run together, shouted",
+      "pages": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "functions": [
+        "participation",
+        "humor",
+        "rhythm"
+      ],
+      "effective": true,
+      "why": "a child knows the line from the title and can perform each variation; the change of delivery keeps it from going flat"
+    },
+    {
+      "type": "phrase",
+      "description": "Mama's goodnight line closes each standoff page and returns alone at the end",
+      "pages": [
+        1,
+        2,
+        3,
+        4,
+        11
+      ],
+      "functions": [
+        "comfort",
+        "anticipation",
+        "memory"
+      ],
+      "effective": true,
+      "why": "the last time it is said nobody answers, which tells the reader she is asleep without saying so"
+    },
+    {
+      "type": "structure",
+      "description": "Nandi's wishes each start the same way and grow bigger: sky, sea, top of the sky",
+      "pages": [
+        7,
+        8,
+        9
+      ],
+      "functions": [
+        "anticipation",
+        "rhythm"
+      ],
+      "effective": true,
+      "why": "a predictable frame lets the content get wilder"
+    }
+  ],
+  "visual_storytelling": {
+    "available": true,
+    "notes": [
+      "Pages 1-4 use the same composition: the door with yellow light on the left, Nandi in bed on the right; page 11 brings the door back alone. (OBSERVED)",
+      "The adventure pages transform the same violet bedroom (jungle leaves, planets, sea) with the bed always visible: the bed is literally the vehicle before the text says so on page 10. (OBSERVED)",
+      "Text size and layout act out the voice: slowed words with ellipses, a run-together word, capitals for shouting, growing 'yes'. (OBSERVED)",
+      "Page 11 does not show Nandi at all; her silence is carried by her absence. (OBSERVED)",
+      "The last page leaves the dream bubble blank as a drawing space for the reader. (OBSERVED)"
+    ]
+  },
+  "strengths": [
+    "the title is the refrain, so a child can join from the first page",
+    "the standoff escalates in delivery, not only in volume",
+    "the turn is a change of frame (refusal into adventure), not punishment",
+    "the child supplies the biggest wishes herself after the adult opens the door",
+    "the ending repeats the opening goodnight and lets the missing reply show sleep"
+  ],
+  "weaknesses": [
+    "the adult finds the solution; the child only accepts it",
+    "the imagination peak (pages 6-9, intensity 4) sits in the second half, close to the end, before a quick wind-down",
+    "the closing activity prompt steps outside the story"
+  ],
+  "anti_patterns": [
+    {
+      "id": "adult_rescues_child",
+      "pages": [
+        5,
+        10
+      ],
+      "note": "Mama's reframe and the adventure-boat idea end the standoff; Nandi's wishes are hers but the resolution is not"
+    }
+  ],
+  "child_appeal_heuristic": {
+    "label": "Research heuristic — not validated",
+    "scores": {
+      "curiosity": 3,
+      "humor": 4,
+      "participation": 5,
+      "emotional_identification": 5,
+      "surprise": 3,
+      "character_warmth": 4,
+      "agency": 3,
+      "visual_novelty": 4,
+      "predictability_balance": 4,
+      "resolution_satisfaction": 4
+    },
+    "rationale": "Scores are the analyst's reading of the pages, not observations of children."
+  },
+  "content_flags": [],
+  "age_suitability": {
+    "magicpaper": "suitable",
+    "notes": "A bedtime-refusal story that ends in sleep, no flags. The shouting peak is research intensity 4 of 5 (about 2-3 on the engine's 0-3 scale) but playful; the imagination run (6-9) is also 4, then pages 10-12 drop to 2, 1 and 0. For MagicPaper bedtime mode the energetic wishes would sit too late (m004): move them earlier or soften them. Text only loses the door motif and the missing reply on page 11, which need a word (m005). The last page is a drawing prompt, not story."
+  },
+  "metrics": {
+    "computed_by": "cli",
+    "pages": 12,
+    "total_words": 210,
+    "words_per_page": {
+      "min": 2,
+      "median": 15.0,
+      "max": 42
+    },
+    "mean_sentence_words": 5.53,
+    "longest_sentence": 28,
+    "type_token_ratio": 0.486,
+    "dialogue_ratio": 0.971,
+    "questions": 5,
+    "questions_per_page": 0.42,
+    "direct_address": 9,
+    "sound_words": 1,
+    "lexicon_note": "direct_address and sound_words are lexicon counts: a floor, not a measure. direct_address counts second-person words anywhere, dialogue included — it is not narrator-to-reader address",
+    "repetition": {
+      "repeated_phrases": {
+        "want to go": 4,
+        "don’t want to go to sleep": 3,
+        "i don’t want to go to": 3,
+        "do you want": 2,
+        "goodnight nandi i don’t want to": 2,
+        "i want to": 2,
+        "nandi i don’t want to go": 2,
+        "now goodnight nandi": 2,
+        "you want to": 2
+      },
+      "refrains": {
+        "i don’t want to go to sleep": 3
+      },
+      "top_sentence_openers": {
+        "i": 8,
+        "goodnight": 5,
+        "yes": 4,
+        "mama": 2,
+        "please": 2
+      },
+      "end_rhyme_pairs": 0,
+      "end_rhyme_note": "heuristic: consecutive lines sharing a final two letters"
+    }
+  },
+  "_template_help": {
+    "beats": "[{beat, start_page, end_page, intensity 0-5, function}] — research beats from vocab",
+    "characters": "[{id, name, role, age, personality, desire, fear, goal, problem, strengths, weakness, change, relation_to_protagonist, humor_source, tension_source}]",
+    "repetition": "[{type, description, pages, functions[], effective: true|false|null, why}]",
+    "anti_patterns": "[{id, pages, note}]",
+    "child_appeal_heuristic": "scores 1-5 per appeal dimension; label is set by the CLI"
+  },
+  "craft": {
+    "causal_chain": [
+      {
+        "cause": "Mama says goodnight",
+        "effect": "Nandi refuses",
+        "pages": [
+          1,
+          1
+        ],
+        "driver": "adult"
+      },
+      {
+        "cause": "Mama keeps repeating goodnight",
+        "effect": "Nandi escalates her refusal and stalls with requests",
+        "pages": [
+          2,
+          4
+        ],
+        "driver": "protagonist"
+      },
+      {
+        "cause": "Mama offers an adventure instead",
+        "effect": "Nandi quietly accepts",
+        "pages": [
+          5,
+          5
+        ],
+        "driver": "adult"
+      },
+      {
+        "cause": "Mama starts a jungle hunt",
+        "effect": "Nandi invents bigger and bigger wishes",
+        "pages": [
+          6,
+          9
+        ],
+        "driver": "protagonist"
+      },
+      {
+        "cause": "Mama names the bed the adventure boat",
+        "effect": "Nandi lies down, is tucked in and falls asleep",
+        "pages": [
+          10,
+          12
+        ],
+        "driver": "adult"
+      }
+    ],
+    "ending": {
+      "type": "settling_to_sleep",
+      "answers": "will Nandi go to sleep",
+      "last_page_move": "the opening goodnight is said once more and nobody replies; then a picture of the child asleep with an empty dream bubble for the reader to draw in",
+      "returns_to_opening": true,
+      "pages_after_resolution": 2
+    },
+    "writer_note": "Let the opening bedtime line return word for word at the end with no reply: the silence says the child is asleep. Turn the bed into the vehicle for the adventure so going to sleep is the next step of the game rather than its end. In MagicPaper's text-only bedtime mode, give the child the idea of the bed-boat (child resolves), place the wildest wishes in the first half and let the last third wind down (m004), and state the missing reply in one quiet line, since there is no picture to show it (m005)."
+  }
+}

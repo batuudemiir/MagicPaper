@@ -1,0 +1,611 @@
+{
+  "work_id": "w_window_seat_mandoyi",
+  "analysis_version": "1",
+  "edition_id": "e_bookdash_the_window_seat",
+  "page_boundary_source": "publisher_layout",
+  "text_stored": true,
+  "pages": [
+    {
+      "page": 1,
+      "spread": false,
+      "text": "Every December Gugu and Cici\ntravel with Mom to Joburg.\nTheir best bit? Riding the\nlong-distance train together.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 18,
+        "sentences": 3,
+        "mean_sentence_words": 6,
+        "longest_sentence": 10,
+        "dialogue_ratio": 0.0,
+        "questions": 1,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "SETUP",
+      "emotion": "anticipation",
+      "emotion_intensity": 2,
+      "characters": [
+        "Gugu (older sister, glasses)",
+        "Cici (younger sister, bows)",
+        "Mom"
+      ],
+      "location": "a brick railway station platform beside a long blue train",
+      "action": "the family walks to the train",
+      "change": "We learn the yearly ritual: the December train trip to Joburg, and that the train ride is the sisters' favourite part",
+      "question_created": "What happens on this year's trip?",
+      "page_turn_mechanism": [
+        "anticipation"
+      ],
+      "page_turn_strength": 2,
+      "page_turn_note": "Calm opening; the turn moves into the trip itself. Real publisher layout.",
+      "illustration": {
+        "available": true,
+        "notes": [
+          "The sisters' looks (Gugu with glasses and overalls, Cici small with bows) and Mom holding both hands; a station clock."
+        ],
+        "only_in_image": "The sisters' looks (Gugu with glasses and overalls, Cici small with bows) and Mom holding both hands; a station clock.",
+        "functions": [
+          "environment",
+          "extends_text"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 2,
+      "spread": false,
+      "text": "“This year I’m taking the\nwindow seat!” says Cici.\n“Not fair! You had it last year,”\nGugu shouts.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 18,
+        "sentences": 3,
+        "mean_sentence_words": 6,
+        "longest_sentence": 9,
+        "dialogue_ratio": 0.778,
+        "questions": 0,
+        "exclamations": 2,
+        "direct_address": 1,
+        "sound_words": 0
+      },
+      "beat": "PROBLEM",
+      "emotion": "frustration",
+      "emotion_intensity": 3,
+      "characters": [
+        "Gugu (older sister, glasses)",
+        "Cici (younger sister, bows)",
+        "Mom"
+      ],
+      "location": "station bench",
+      "action": "Cici claims the window seat; Gugu protests",
+      "change": "The conflict opens: both sisters want the window seat, and Gugu says it is her turn",
+      "question_created": "Who will get the window seat?",
+      "page_turn_mechanism": [
+        "question"
+      ],
+      "page_turn_strength": 3,
+      "page_turn_note": "Open conflict at the end of the spread. Real publisher layout.",
+      "illustration": {
+        "available": true,
+        "notes": [
+          "Mom stands apart with arms crossed, watching."
+        ],
+        "only_in_image": "Mom stands apart with arms crossed, watching.",
+        "functions": [
+          "expression",
+          "extends_text"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 3,
+      "spread": false,
+      "text": "“Race!” says Gugu.\nOff they go, running\ndown the platform.\nCici reaches it first.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 14,
+        "sentences": 3,
+        "mean_sentence_words": 4.67,
+        "longest_sentence": 7,
+        "dialogue_ratio": 0.071,
+        "questions": 0,
+        "exclamations": 1,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "FIRST_ATTEMPT",
+      "emotion": "excitement",
+      "emotion_intensity": 3,
+      "characters": [
+        "Gugu (older sister, glasses)",
+        "Cici (younger sister, bows)"
+      ],
+      "location": "the platform",
+      "action": "the sisters race to the train",
+      "change": "Gugu proposes a race to settle it; Cici gets there first",
+      "question_created": "Will Gugu accept losing?",
+      "page_turn_mechanism": [
+        "anticipation"
+      ],
+      "page_turn_strength": 3,
+      "page_turn_note": "The race result invites the next move. Real publisher layout.",
+      "illustration": {
+        "available": true,
+        "notes": [
+          "Both girls mid-sprint along the brick wall toward the train nose."
+        ],
+        "only_in_image": "Both girls mid-sprint along the brick wall toward the train nose.",
+        "functions": [
+          "energetic_page"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [
+        "physical"
+      ],
+      "repetition": [
+        "structure"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 4,
+      "spread": false,
+      "text": "“Rock, paper, scissors!”\nsays Cici.\nThis time, Gugu wins.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 9,
+        "sentences": 2,
+        "mean_sentence_words": 4.5,
+        "longest_sentence": 5,
+        "dialogue_ratio": 0.333,
+        "questions": 0,
+        "exclamations": 1,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "COMPLICATION",
+      "emotion": "frustration",
+      "emotion_intensity": 3,
+      "characters": [
+        "Gugu (older sister, glasses)",
+        "Cici (younger sister, bows)"
+      ],
+      "location": "the platform by the train doors",
+      "action": "a game of rock, paper, scissors",
+      "change": "Cici calls a second contest and this time Gugu wins, so the score is level and nothing is settled",
+      "question_created": "How will they ever decide?",
+      "page_turn_mechanism": [
+        "question",
+        "pattern_continuation"
+      ],
+      "page_turn_strength": 3,
+      "page_turn_note": "Tie leaves the problem open. Real publisher layout.",
+      "illustration": {
+        "available": true,
+        "notes": [
+          "Cici frowns crossly; Gugu looks unsure."
+        ],
+        "only_in_image": "Cici frowns crossly; Gugu looks unsure.",
+        "functions": [
+          "expression"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [
+        "irony_between_text_and_image"
+      ],
+      "repetition": [
+        "structure"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 5,
+      "spread": false,
+      "text": "Mom decides, “You’ll share the\nwindow. Half the trip is for Gugu,\nhalf for Cici.”",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 15,
+        "sentences": 2,
+        "mean_sentence_words": 7.5,
+        "longest_sentence": 9,
+        "dialogue_ratio": 0.867,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "TURN",
+      "emotion": "frustration",
+      "emotion_intensity": 2,
+      "characters": [
+        "Gugu (older sister, glasses)",
+        "Cici (younger sister, bows)",
+        "Mom"
+      ],
+      "location": "the platform",
+      "action": "Mom kneels and rules on sharing",
+      "change": "Mom ends the contest: they will split the trip at the window, half each",
+      "question_created": "Will the sharing plan work?",
+      "page_turn_mechanism": [
+        "anticipation"
+      ],
+      "page_turn_strength": 3,
+      "page_turn_note": "A plan is set; the turn tests it. Real publisher layout.",
+      "illustration": {
+        "available": true,
+        "notes": [
+          "Gugu sticks out her tongue while Cici smirks; neither looks fully happy."
+        ],
+        "only_in_image": "Gugu sticks out her tongue while Cici smirks; neither looks fully happy.",
+        "functions": [
+          "expression",
+          "extends_text",
+          "joke"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [
+        "character_behavior"
+      ],
+      "repetition": [],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 6,
+      "spread": false,
+      "text": "They get on the train.\nNo! Every window seat\nis taken.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 11,
+        "sentences": 3,
+        "mean_sentence_words": 3.67,
+        "longest_sentence": 5,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 1,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "COMPLICATION",
+      "emotion": "sadness",
+      "emotion_intensity": 3,
+      "characters": [
+        "Gugu (older sister, glasses)",
+        "Cici (younger sister, bows)",
+        "Mom"
+      ],
+      "location": "inside the train carriage",
+      "action": "they board and see all window seats are taken",
+      "change": "The plan collapses: every window seat already has a passenger",
+      "question_created": "Will they get to see out at all?",
+      "page_turn_mechanism": [
+        "reveal",
+        "question"
+      ],
+      "page_turn_strength": 4,
+      "page_turn_note": "The reversal lands on this spread after the plan was set on the previous one. Real publisher layout.",
+      "illustration": {
+        "available": true,
+        "notes": [
+          "Shadowy passengers fill every window; Gugu's shocked face."
+        ],
+        "only_in_image": "Shadowy passengers fill every window; Gugu's shocked face.",
+        "functions": [
+          "reveal",
+          "mood",
+          "expression"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 7,
+      "spread": false,
+      "text": "The sisters sit in the aisle seats.\nThey peek at the window. They\nwish they could see the view.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 19,
+        "sentences": 3,
+        "mean_sentence_words": 6.33,
+        "longest_sentence": 7,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "COMPLICATION",
+      "emotion": "sadness",
+      "emotion_intensity": 2,
+      "characters": [
+        "Gugu (older sister, glasses)",
+        "Cici (younger sister, bows)",
+        "the lady in the window seat"
+      ],
+      "location": "aisle seats inside the train",
+      "action": "the sisters sit in the aisle and peek at the window",
+      "change": "Now the sisters want the same thing together instead of against each other",
+      "question_created": "Will someone give up a window seat?",
+      "page_turn_mechanism": [
+        "emotional_curiosity"
+      ],
+      "page_turn_strength": 3,
+      "page_turn_note": "Quiet low point before the turn. Real publisher layout.",
+      "illustration": {
+        "available": true,
+        "notes": [
+          "The grey-haired lady sits between the two glum sisters in the window frame (the cover image)."
+        ],
+        "only_in_image": "The grey-haired lady sits between the two glum sisters in the window frame (the cover image).",
+        "functions": [
+          "quiet_page",
+          "mood",
+          "repeats_text"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 8,
+      "spread": false,
+      "text": "The lady sitting in the window seat\ndrops her handbag.\nThe sisters pick it up and\nhand it back.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 19,
+        "sentences": 2,
+        "mean_sentence_words": 9.5,
+        "longest_sentence": 10,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "CLIMAX",
+      "emotion": "curiosity",
+      "emotion_intensity": 3,
+      "characters": [
+        "Gugu (older sister, glasses)",
+        "Cici (younger sister, bows)",
+        "the lady in the window seat"
+      ],
+      "location": "the train floor",
+      "action": "the lady drops her handbag and the sisters pick it up",
+      "change": "The sisters act together for the first time, helping a stranger without being asked",
+      "question_created": "How will the lady respond?",
+      "page_turn_mechanism": [
+        "anticipation"
+      ],
+      "page_turn_strength": 3,
+      "page_turn_note": "A small kind act whose reward comes on the turn. Real publisher layout.",
+      "illustration": {
+        "available": true,
+        "notes": [
+          "Close-up from above: spilled glasses, coins, a banknote and sweets; two children's hands reaching."
+        ],
+        "only_in_image": "Close-up from above: spilled glasses, coins, a banknote and sweets; two children's hands reaching.",
+        "functions": [
+          "scale",
+          "extends_text"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 9,
+      "spread": false,
+      "text": "“Thank you, girls. Would you\nlike to sit here by\nthe window?”\n“Yes!”",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 13,
+        "sentences": 3,
+        "mean_sentence_words": 4.33,
+        "longest_sentence": 9,
+        "dialogue_ratio": 1.0,
+        "questions": 1,
+        "exclamations": 1,
+        "direct_address": 2,
+        "sound_words": 0
+      },
+      "beat": "SOLUTION",
+      "emotion": "joy",
+      "emotion_intensity": 4,
+      "characters": [
+        "Gugu (older sister, glasses)",
+        "Cici (younger sister, bows)",
+        "the lady in the window seat"
+      ],
+      "location": "inside the train",
+      "action": "the lady offers the window seat; the girls accept",
+      "change": "Their kindness is returned: the lady offers them her window seat",
+      "question_created": null,
+      "page_turn_mechanism": [
+        "new_information"
+      ],
+      "page_turn_strength": 3,
+      "page_turn_note": "The wish is granted; the turn shows them using the window. Real publisher layout.",
+      "illustration": {
+        "available": true,
+        "notes": [
+          "The sisters fist-bump; the lady smiles."
+        ],
+        "only_in_image": "The sisters fist-bump; the lady smiles.",
+        "functions": [
+          "expression"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 10,
+      "spread": false,
+      "text": "Gugu leans\nclose to the\nwindow.\n“Into the\ntunnel!” she\nyells.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 11,
+        "sentences": 2,
+        "mean_sentence_words": 5.5,
+        "longest_sentence": 6,
+        "dialogue_ratio": 0.273,
+        "questions": 0,
+        "exclamations": 1,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "EMOTIONAL_PAYOFF",
+      "emotion": "excitement",
+      "emotion_intensity": 4,
+      "characters": [
+        "Gugu (older sister, glasses)"
+      ],
+      "location": "window seat, entering a tunnel",
+      "action": "Gugu takes the first half at the window as the train enters a tunnel",
+      "change": "Gugu gets her half of the window, and the train plunges into a dark tunnel",
+      "question_created": "What will be there when they come out?",
+      "page_turn_mechanism": [
+        "anticipation",
+        "visual_surprise"
+      ],
+      "page_turn_strength": 4,
+      "page_turn_note": "The black tunnel fills the right edge; the turn brings the light. Real publisher layout.",
+      "illustration": {
+        "available": true,
+        "notes": [
+          "Gugu pulls a face at the glass; blackness swallows the right of the spread."
+        ],
+        "only_in_image": "Gugu pulls a face at the glass; blackness swallows the right of the spread.",
+        "functions": [
+          "energetic_page",
+          "mood",
+          "joke"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [
+        "character_behavior"
+      ],
+      "repetition": [],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 11,
+      "spread": false,
+      "text": "Out comes the sun again.\nCici jumps into the\nwindow seat.\n“Look!”",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 12,
+        "sentences": 3,
+        "mean_sentence_words": 4,
+        "longest_sentence": 6,
+        "dialogue_ratio": 0.083,
+        "questions": 0,
+        "exclamations": 1,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "EMOTIONAL_PAYOFF",
+      "emotion": "wonder",
+      "emotion_intensity": 4,
+      "characters": [
+        "Gugu (older sister, glasses)",
+        "Cici (younger sister, bows)"
+      ],
+      "location": "window seat, open country",
+      "action": "Cici takes her turn at the window",
+      "change": "Out of the tunnel, Cici takes her half and they share the view together",
+      "question_created": null,
+      "page_turn_mechanism": [
+        "reveal"
+      ],
+      "page_turn_strength": 3,
+      "page_turn_note": "Shows the view after the tunnel. Real publisher layout.",
+      "illustration": {
+        "available": true,
+        "notes": [
+          "The view itself: hills, water, zebras, sun; both sisters smile together, Gugu pointing."
+        ],
+        "only_in_image": "The view itself: hills, water, zebras, sun; both sisters smile together, Gugu pointing.",
+        "functions": [
+          "reveal",
+          "environment",
+          "extends_text"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 12,
+      "spread": false,
+      "text": "Finally they fall asleep.\nThey will wake up\nin Joburg.\nThey can’t wait to tell\nTata what they saw.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 19,
+        "sentences": 3,
+        "mean_sentence_words": 6.33,
+        "longest_sentence": 9,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "ENDING",
+      "emotion": "calm",
+      "emotion_intensity": 1,
+      "characters": [
+        "Gugu (older sister, glasses)",
+        "Cici (younger sister, bows)"
+      ],
+      "location": "dark train carriage at night",
+      "action": "the sisters sleep side by side",
+      "change": "The day winds down: they sleep, heading for Joburg and a story to tell Tata",
+      "question_created": null,
+      "page_turn_mechanism": [
+        "none"
+      ],
+      "page_turn_strength": 1,
+      "page_turn_note": "Last story page. Real publisher layout.",
+      "illustration": {
+        "available": true,
+        "notes": [
+          "Cici's head on Gugu's shoulder, a dribble of drool; they are close now."
+        ],
+        "only_in_image": "Cici's head on Gugu's shoulder, a dribble of drool; they are close now.",
+        "functions": [
+          "quiet_page",
+          "mood",
+          "joke"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [
+        "physical"
+      ],
+      "repetition": [],
+      "label": "OBSERVED"
+    }
+  ]
+}

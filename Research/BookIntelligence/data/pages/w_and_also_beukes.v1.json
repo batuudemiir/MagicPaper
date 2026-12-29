@@ -1,0 +1,633 @@
+{
+  "work_id": "w_and_also_beukes",
+  "analysis_version": "1",
+  "edition_id": "e_bookdash_and_also",
+  "page_boundary_source": "publisher_layout",
+  "text_stored": true,
+  "pages": [
+    {
+      "page": 1,
+      "spread": false,
+      "text": "Thabo pretends that\nhis bed is a raft on\nthe sea!",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 11,
+        "sentences": 1,
+        "mean_sentence_words": 11,
+        "longest_sentence": 11,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 1,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "SETUP",
+      "emotion": "excitement",
+      "emotion_intensity": 3,
+      "characters": [
+        "thabo"
+      ],
+      "location": "bedroom / pretend sea",
+      "action": "Thabo steers his bed as a raft",
+      "change": "Thabo is introduced as a boy who turns ordinary things into adventures.",
+      "question_created": null,
+      "page_turn_mechanism": [
+        "pattern_continuation"
+      ],
+      "page_turn_strength": 2,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "split spread; left, Thabo's bedroom at sunrise with a crumpled bedspread; right, Thabo at a ship's wheel on a wooden deck in rain and big waves"
+        ],
+        "only_in_image": "The spread is split down the middle: the left half is his real bedroom at sunrise, the right half the stormy sea he imagines.",
+        "functions": [
+          "extends_text",
+          "energetic_page"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [
+        "structure"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 2,
+      "spread": false,
+      "text": "His little sister Keitu says, “Yes!\nAnd also! There are sharks.”\n“No!” says Thabo.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 14,
+        "sentences": 4,
+        "mean_sentence_words": 3.5,
+        "longest_sentence": 6,
+        "dialogue_ratio": 0.5,
+        "questions": 0,
+        "exclamations": 3,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "PROBLEM",
+      "emotion": "frustration",
+      "emotion_intensity": 2,
+      "characters": [
+        "thabo",
+        "keitu"
+      ],
+      "location": "bedroom / pretend sea",
+      "action": "Keitu adds sharks; Thabo refuses",
+      "change": "His little sister joins his game with an addition and he says no.",
+      "question_created": "Will Thabo ever let her play?",
+      "page_turn_mechanism": [
+        "emotional_curiosity"
+      ],
+      "page_turn_strength": 3,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "split spread; left, Keitu cheering on the raft as a shark rises from the waves; right, the plain bedroom, Thabo in school uniform pulling on his shoes and frowning"
+        ],
+        "only_in_image": "Keitu is drawn inside the pretend sea with a shark, while Thabo is drawn in the plain bedroom tying his school shoes: his refusal drops him out of the game.",
+        "functions": [
+          "contradicts_text",
+          "expression"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [
+        "irony_between_text_and_image"
+      ],
+      "repetition": [
+        "refrain",
+        "structure"
+      ],
+      "label": "INFERRED"
+    },
+    {
+      "page": 3,
+      "spread": false,
+      "text": "Thabo pretends that their taxi is\na spaceship!",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 8,
+        "sentences": 1,
+        "mean_sentence_words": 8,
+        "longest_sentence": 8,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 1,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "ESCALATION",
+      "emotion": "excitement",
+      "emotion_intensity": 3,
+      "characters": [
+        "thabo"
+      ],
+      "location": "school taxi / pretend space",
+      "action": "Thabo imagines the taxi as a spaceship",
+      "change": "The game moves to the ride to school.",
+      "question_created": null,
+      "page_turn_mechanism": [
+        "pattern_continuation"
+      ],
+      "page_turn_strength": 2,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "split spread; left, a minibus taxi passes a SCHOOL sign; right, the taxi has wings and a nose cone in starry space, Thabo in a space helmet at the window"
+        ],
+        "only_in_image": "The same taxi crosses the gutter from a street with a SCHOOL sign into starry space; the sleeping driver and other passengers stay ordinary.",
+        "functions": [
+          "extends_text",
+          "joke"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [
+        "unexpected_transformation"
+      ],
+      "repetition": [
+        "structure"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 4,
+      "spread": false,
+      "text": "His little sister Keitu says, “Yes!\nAnd also! Watch out for shooting stars!”\n“No,” says Thabo.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 16,
+        "sentences": 4,
+        "mean_sentence_words": 4,
+        "longest_sentence": 6,
+        "dialogue_ratio": 0.562,
+        "questions": 0,
+        "exclamations": 3,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "COMPLICATION",
+      "emotion": "frustration",
+      "emotion_intensity": 2,
+      "characters": [
+        "thabo",
+        "keitu"
+      ],
+      "location": "inside the taxi",
+      "action": "Keitu adds shooting stars; Thabo refuses",
+      "change": "The pattern repeats: her addition, his no.",
+      "question_created": "Will he say no again?",
+      "page_turn_mechanism": [
+        "pattern_continuation",
+        "emotional_curiosity"
+      ],
+      "page_turn_strength": 3,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "split spread inside the taxi; left, Keitu in a space helmet points at comets; right, ordinary street through the window, Thabo scowling beside his backpack"
+        ],
+        "only_in_image": "The taxi window is split: comets on her side, an ordinary street on his, Thabo scowling beside his backpack.",
+        "functions": [
+          "contradicts_text",
+          "expression"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [
+        "irony_between_text_and_image"
+      ],
+      "repetition": [
+        "refrain",
+        "structure"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 5,
+      "spread": false,
+      "text": "Thabo pretends the playground is a jungle!",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 7,
+        "sentences": 1,
+        "mean_sentence_words": 7,
+        "longest_sentence": 7,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 1,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "ESCALATION",
+      "emotion": "excitement",
+      "emotion_intensity": 3,
+      "characters": [
+        "thabo",
+        "keitu"
+      ],
+      "location": "school playground / pretend jungle",
+      "action": "Thabo hangs from the bar as a jungle branch",
+      "change": "The game moves to the playground.",
+      "question_created": null,
+      "page_turn_mechanism": [
+        "pattern_continuation"
+      ],
+      "page_turn_strength": 2,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "split spread; left, plain playground frame with swings, Keitu peeking from behind a post; right, the bar becomes a tree branch, Thabo hanging from it beside a tarsier-like animal and a smiling orange dinosaur in the leaves"
+        ],
+        "only_in_image": "Keitu peeks from behind a post on the real side, already watching his game; a friendly dinosaur and a small wide-eyed animal wait in his jungle.",
+        "functions": [
+          "extends_text",
+          "reveal"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [
+        "structure"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 6,
+      "spread": false,
+      "text": "His little sister Keitu says, “Yes!\nAnd also! We are lions.”\n“No,” says Thabo.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 14,
+        "sentences": 4,
+        "mean_sentence_words": 3.5,
+        "longest_sentence": 6,
+        "dialogue_ratio": 0.5,
+        "questions": 0,
+        "exclamations": 2,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "COMPLICATION",
+      "emotion": "frustration",
+      "emotion_intensity": 3,
+      "characters": [
+        "thabo",
+        "keitu"
+      ],
+      "location": "playground / pretend jungle",
+      "action": "Keitu roars as a lion; Thabo refuses a third time",
+      "change": "The third refusal; Keitu is now fully playing on her own.",
+      "question_created": "Will he say no a fourth time?",
+      "page_turn_mechanism": [
+        "pattern_continuation",
+        "anticipation"
+      ],
+      "page_turn_strength": 4,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "split spread; left, Keitu in a lion mane and tail roaring in the jungle; right, the plain playground, Thabo sliding down the slide frowning"
+        ],
+        "only_in_image": "Keitu, in a lion mane and tail, is having fun alone in the jungle while Thabo slides down a plain slide, frowning.",
+        "functions": [
+          "contradicts_text",
+          "expression"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [
+        "irony_between_text_and_image"
+      ],
+      "repetition": [
+        "refrain",
+        "structure"
+      ],
+      "label": "INFERRED"
+    },
+    {
+      "page": 7,
+      "spread": false,
+      "text": "“Oh!” says Thabo, “Wait! Wow! Yes!\nThat’s a great idea!”\n“I know!” says Keitu.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 14,
+        "sentences": 5,
+        "mean_sentence_words": 2.8,
+        "longest_sentence": 4,
+        "dialogue_ratio": 0.714,
+        "questions": 0,
+        "exclamations": 6,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "TURN",
+      "emotion": "joy",
+      "emotion_intensity": 4,
+      "characters": [
+        "thabo",
+        "keitu"
+      ],
+      "location": "a green hill (one world)",
+      "action": "Thabo suddenly says yes and calls it a great idea; Keitu agrees",
+      "change": "Thabo changes his mind and accepts his sister into the game.",
+      "question_created": "What will they play together?",
+      "page_turn_mechanism": [
+        "question",
+        "reveal"
+      ],
+      "page_turn_strength": 4,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "one shared world; Thabo with finger to his chin looking up, Keitu jumping with arms raised in a burst of yellow lines on a green hill"
+        ],
+        "only_in_image": "For the first time the spread is not split: both children share one hill. Thabo strikes the same thinking pose as on the cover.",
+        "functions": [
+          "reveal",
+          "motif"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [
+        "surprise"
+      ],
+      "repetition": [],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 8,
+      "spread": false,
+      "text": "Thabo pretends to be a lion!\nROARR!\nKeitu also pretends to be a lion!\nROARR!",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 15,
+        "sentences": 4,
+        "mean_sentence_words": 3.75,
+        "longest_sentence": 7,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 4,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "CLIMAX",
+      "emotion": "joy",
+      "emotion_intensity": 4,
+      "characters": [
+        "thabo",
+        "keitu"
+      ],
+      "location": "pretend jungle",
+      "action": "both roar as lions",
+      "change": "They play the same game side by side.",
+      "question_created": null,
+      "page_turn_mechanism": [
+        "humor",
+        "pattern_continuation"
+      ],
+      "page_turn_strength": 3,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "both children in lion manes and tails roaring in big red letters among leaves"
+        ],
+        "only_in_image": "The two spread halves now mirror each other: same mane, same giant roar letters, one child on each side.",
+        "functions": [
+          "repeats_text",
+          "energetic_page"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [
+        "exaggeration"
+      ],
+      "repetition": [
+        "phrase"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 9,
+      "spread": false,
+      "text": "Thabo pretends the other kids are a\nriver of crocodiles!\nKeitu says, “Yes! And also!\nWe can jump on this log\nto float away.”",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 24,
+        "sentences": 4,
+        "mean_sentence_words": 6,
+        "longest_sentence": 10,
+        "dialogue_ratio": 0.5,
+        "questions": 0,
+        "exclamations": 3,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "SOLUTION",
+      "emotion": "joy",
+      "emotion_intensity": 4,
+      "characters": [
+        "thabo",
+        "keitu",
+        "schoolchildren"
+      ],
+      "location": "school / pretend river",
+      "action": "Thabo turns the crowd into crocodiles; Keitu adds a log and he takes it",
+      "change": "Her addition now helps his game instead of being refused.",
+      "question_created": null,
+      "page_turn_mechanism": [
+        "pattern_continuation"
+      ],
+      "page_turn_strength": 3,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "split spread; left, a crowd of schoolchildren; right, Thabo with a pole and Keitu step on a log in a river of open-mouthed crocodiles, both smiling"
+        ],
+        "only_in_image": "Both children stand on the log together on the pretend side, smiling, Thabo with a pole.",
+        "functions": [
+          "extends_text",
+          "joke"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [
+        "irony_between_text_and_image"
+      ],
+      "repetition": [
+        "refrain",
+        "structure"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 10,
+      "spread": false,
+      "text": "“Yes! And also!”\nThabo says, “We can\nslide down the rainbow!”\nKeitu says, “Yes!\nAnd also! Watch out\nfor the dinosaurs!”",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 21,
+        "sentences": 6,
+        "mean_sentence_words": 3.5,
+        "longest_sentence": 8,
+        "dialogue_ratio": 0.81,
+        "questions": 0,
+        "exclamations": 6,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "EMOTIONAL_PAYOFF",
+      "emotion": "belonging",
+      "emotion_intensity": 4,
+      "characters": [
+        "thabo",
+        "keitu"
+      ],
+      "location": "pretend rainbow land",
+      "action": "Thabo uses her 'yes, and also' to add a rainbow; she adds dinosaurs",
+      "change": "Thabo now speaks his sister's refrain himself: the game is shared.",
+      "question_created": null,
+      "page_turn_mechanism": [
+        "pattern_continuation",
+        "visual_surprise"
+      ],
+      "page_turn_strength": 4,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "both children wearing crowns slide down a rainbow past a red dinosaur, pink clouds, a flying shark in sunglasses and a castle"
+        ],
+        "only_in_image": "Both wear crowns; the scene is entirely pretend, with no real-world half left.",
+        "functions": [
+          "extends_text",
+          "energetic_page"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [
+        "absurdity"
+      ],
+      "repetition": [
+        "refrain"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 11,
+      "spread": false,
+      "text": "",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 0,
+        "sentences": 0,
+        "mean_sentence_words": 0,
+        "longest_sentence": 0,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "CLIMAX",
+      "emotion": "excitement",
+      "emotion_intensity": 5,
+      "characters": [
+        "thabo",
+        "keitu"
+      ],
+      "location": "pretend outer space",
+      "action": "the two play in a band among flying things",
+      "change": "Their joint imagination reaches its wildest point.",
+      "question_created": null,
+      "page_turn_mechanism": [
+        "visual_surprise"
+      ],
+      "page_turn_strength": 5,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "wordless spread; Thabo on drums marked K & T on a planet, Keitu with a guitar in sunglasses, a winged red car, a floating cat, sweets and a long orange dog in purple space"
+        ],
+        "only_in_image": "Wordless: Thabo drums on a planet, the drum marked with both initials; Keitu plays guitar in sunglasses; a winged car, a floating cat, sweets and a long dog fill space.",
+        "functions": [
+          "energetic_page",
+          "reveal",
+          "extends_text"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [
+        "absurdity"
+      ],
+      "repetition": [],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 12,
+      "spread": false,
+      "text": "Thabo says,“I had the\nbest day playing\npretend with you.”\nKeitu says, “And also!\nWe should play again tomorrow!”",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 19,
+        "sentences": 3,
+        "mean_sentence_words": 6.33,
+        "longest_sentence": 10,
+        "dialogue_ratio": 0.842,
+        "questions": 0,
+        "exclamations": 2,
+        "direct_address": 1,
+        "sound_words": 0
+      },
+      "beat": "ENDING",
+      "emotion": "love",
+      "emotion_intensity": 2,
+      "characters": [
+        "thabo",
+        "keitu"
+      ],
+      "location": "bedroom at night",
+      "action": "Thabo thanks her for the day; she proposes playing again tomorrow",
+      "change": "The day closes back in the bedroom, the siblings now friends; her refrain becomes an invitation.",
+      "question_created": null,
+      "page_turn_mechanism": [
+        "none"
+      ],
+      "page_turn_strength": 1,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "night bedroom with moon and stars in the window; Thabo and Keitu in home clothes sit on the bed smiling at each other"
+        ],
+        "only_in_image": "The bedroom of page 1 returns at night with the moon in the window; both sit together on the same bed in home clothes.",
+        "functions": [
+          "quiet_page",
+          "motif"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [
+        "refrain",
+        "callback"
+      ],
+      "label": "OBSERVED"
+    }
+  ]
+}

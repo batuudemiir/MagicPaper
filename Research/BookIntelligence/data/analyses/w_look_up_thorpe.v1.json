@@ -1,0 +1,273 @@
+{
+  "work_id": "w_look_up_thorpe",
+  "analysis_version": "1",
+  "edition_id": "e_bookdash_look_up",
+  "status": "complete",
+  "analyst": "book-research",
+  "analyzed_at": "2026-12-29T02:14:33Z",
+  "completeness": "full",
+  "summary_paraphrase": "A voice calls for looking up and asks what can be seen. The answers follow the day: birds in the morning, butterflies and more birds by day, bees and geese going home, an aeroplane at dusk, then a bat, an owl and a shooting star. Two children point upwards along the way; at the end they are asleep, and there is a lot to see even in dreams.",
+  "beats": [
+    {
+      "beat": "HOOK",
+      "start_page": 1,
+      "end_page": 1,
+      "intensity": 3,
+      "function": "call and question"
+    },
+    {
+      "beat": "DISCOVERY",
+      "start_page": 2,
+      "end_page": 11,
+      "intensity": 3,
+      "function": "ten sightings from morning to night"
+    },
+    {
+      "beat": "ENDING",
+      "start_page": 12,
+      "end_page": 12,
+      "intensity": 2,
+      "function": "asleep, still looking in dreams"
+    }
+  ],
+  "beat_positions": {
+    "HOOK": 0.0,
+    "DISCOVERY": 0.091,
+    "ENDING": 1.0
+  },
+  "characters": [
+    {
+      "id": "girl",
+      "name": "(girl in a red star jumper)",
+      "role": "protagonist",
+      "age": "about 5-7 (picture)",
+      "personality": "keen observer",
+      "desire": "to see what is in the sky",
+      "change": null,
+      "relation_to_protagonist": "self (one of a pair)"
+    },
+    {
+      "id": "boy",
+      "name": "(boy in a rocket T-shirt)",
+      "role": "protagonist",
+      "age": "about 4-6 (picture)",
+      "personality": "keen observer",
+      "desire": "to see what is in the sky",
+      "change": null,
+      "relation_to_protagonist": "the other of the pair; perhaps her brother (INFERRED from the shared bedroom)"
+    }
+  ],
+  "protagonist_agency": 2,
+  "emotional_curve": [
+    3,
+    2,
+    2,
+    2,
+    3,
+    2,
+    2,
+    3,
+    2,
+    2,
+    3,
+    2
+  ],
+  "humor_notes": "None to speak of; the mood is wonder.",
+  "repetition": [
+    {
+      "type": "structure",
+      "description": "A time of day trails off, then a sighting completes it",
+      "pages": [
+        2,
+        3,
+        6,
+        7,
+        10
+      ],
+      "functions": [
+        "rhythm",
+        "anticipation"
+      ],
+      "effective": true,
+      "why": "the pause invites a guess, and the times order the list"
+    },
+    {
+      "type": "predictable_pattern",
+      "description": "One sighting (or a pair) per spread, each a short phrase",
+      "pages": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "functions": [
+        "participation",
+        "rhythm"
+      ],
+      "effective": true,
+      "why": "a child can point and name"
+    },
+    {
+      "type": "callback",
+      "description": "The two pointing children return, last as dream figures",
+      "pages": [
+        1,
+        5,
+        8,
+        12
+      ],
+      "functions": [
+        "memory",
+        "comfort"
+      ],
+      "effective": true,
+      "why": "the same gesture ties the list together"
+    }
+  ],
+  "visual_storytelling": {
+    "available": true,
+    "notes": [
+      "OBSERVED: the sky colour carries time: pale morning, blue day, gold sunset, grey dusk, deep night.",
+      "OBSERVED: the same hill recurs on most spreads as a fixed viewing place.",
+      "OBSERVED: the last spread alone shows sleep and beds; the words mention only dreaming.",
+      "OBSERVED: the file after it is a small vignette of the sunbird (skipped)."
+    ]
+  },
+  "strengths": [
+    "one simple act (look up) holds the whole book",
+    "the opening question is a true invitation to take part",
+    "precise names for real creatures",
+    "day-to-night order gives a gentle close without a plot"
+  ],
+  "weaknesses": [
+    "no problem and no change in the children",
+    "sightings are not linked beyond the time of day",
+    "some names (sugarbird, hadeda) need an adult outside southern Africa"
+  ],
+  "anti_patterns": [],
+  "child_appeal_heuristic": {
+    "label": "Research heuristic — not validated",
+    "scores": {
+      "curiosity": 4,
+      "humor": 1,
+      "participation": 5,
+      "emotional_identification": 2,
+      "surprise": 2,
+      "character_warmth": 3,
+      "agency": 2,
+      "visual_novelty": 3,
+      "predictability_balance": 4,
+      "resolution_satisfaction": 3
+    },
+    "rationale": "Scores are the analyst's reading of the pages, not observations of children."
+  },
+  "content_flags": [],
+  "age_suitability": {
+    "magicpaper": "suitable",
+    "notes": "OBSERVED: no peril, curve flat at 2-3 of 5 (about 1-2 on the engine 0-3 scale), ends asleep; 100 words. INFERRED: band 3-4, a point-and-name book. Not framed as a bedtime story at the start, but its close would fit one."
+  },
+  "metrics": {
+    "computed_by": "cli",
+    "pages": 12,
+    "total_words": 100,
+    "words_per_page": {
+      "min": 3,
+      "median": 8.5,
+      "max": 13
+    },
+    "mean_sentence_words": 5.26,
+    "longest_sentence": 10,
+    "type_token_ratio": 0.76,
+    "dialogue_ratio": 0.0,
+    "questions": 1,
+    "questions_per_page": 0.08,
+    "direct_address": 1,
+    "sound_words": 0,
+    "lexicon_note": "direct_address and sound_words are lexicon counts: a floor, not a measure. direct_address counts second-person words anywhere, dialogue included — it is not narrator-to-reader address",
+    "repetition": {
+      "repeated_phrases": {},
+      "refrains": {},
+      "top_sentence_openers": {
+        "a": 5,
+        "in": 3,
+        "wow": 1,
+        "what": 1,
+        "small": 1
+      },
+      "end_rhyme_pairs": 0,
+      "end_rhyme_note": "heuristic: consecutive lines sharing a final two letters"
+    }
+  },
+  "_template_help": {
+    "beats": "[{beat, start_page, end_page, intensity 0-5, function}] — research beats from vocab",
+    "characters": "[{id, name, role, age, personality, desire, fear, goal, problem, strengths, weakness, change, relation_to_protagonist, humor_source, tension_source}]",
+    "repetition": "[{type, description, pages, functions[], effective: true|false|null, why}]",
+    "anti_patterns": "[{id, pages, note}]",
+    "child_appeal_heuristic": "scores 1-5 per appeal dimension; label is set by the CLI"
+  },
+  "structure_notes": {
+    "structure": "vignette list, no plot: an opening question (1), ten spreads of sightings ordered by time of day (2-11), sleep (12). (OBSERVED)",
+    "how_feelings_are_made_concrete": "The idea is attention and wonder, not a feeling with a name: made concrete by a pointing finger, real named creatures with one visible detail each, and a sky that changes colour. (INFERRED)",
+    "ending_answers_or_opens": "The opening question is answered by the list. The last page adds a thought (dreams too are full of things to see) and closes softly; it asks nothing. The openness is in the first page, not the last. (INFERRED)",
+    "suited_age_band": "3-4 (analyst); 5-6 for the names.",
+    "last_page_with_words": {
+      "page": 12,
+      "paraphrase": "there is plenty to see even while we dream",
+      "open_question": "no; an exclamation (OBSERVED)",
+      "narrator_addresses_listener": "partly: the narrator says 'we', outside dialogue; it can include the listener or mean only the two children. No 'you' (INFERRED)",
+      "invitation": "no explicit one; at most an implied encouragement to keep looking (INFERRED)",
+      "note": "the direct question and call to the listener are on page 1: 'you' outside quotation marks, though it may also be one child speaking to the other (INFERRED)."
+    }
+  },
+  "craft": {
+    "causal_chain": [
+      {
+        "cause": "someone calls for looking up",
+        "effect": "the children watch the sky",
+        "pages": [
+          1
+        ],
+        "driver": "protagonist"
+      },
+      {
+        "cause": "the day moves on",
+        "effect": "different creatures and lights appear one after another",
+        "pages": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "driver": "nature"
+      },
+      {
+        "cause": "night comes",
+        "effect": "the children sleep and go on looking in their dreams",
+        "pages": [
+          12
+        ],
+        "driver": "nature"
+      }
+    ],
+    "ending": {
+      "type": "settling_to_sleep",
+      "answers": "what can you see when you look up",
+      "last_page_move": "the watchers are asleep while their dream selves still point at the stars",
+      "returns_to_opening": true,
+      "pages_after_resolution": 0
+    },
+    "writer_note": "Put the invitation to the listener on the first page, not the last: one call to look and one question, then let short sightings answer it in the order of the day. For a text-only tale give each sighting one exact detail (a long tail, a red collar), and let the close carry the same act into sleep instead of asking anything new."
+  }
+}

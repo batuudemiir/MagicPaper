@@ -1,0 +1,647 @@
+{
+  "work_id": "w_how_to_tame_a_monster_beckbessinger",
+  "analysis_version": "1",
+  "edition_id": "e_bookdash_how_to_tame_a_monster",
+  "page_boundary_source": "publisher_layout",
+  "text_stored": true,
+  "pages": [
+    {
+      "page": 1,
+      "spread": false,
+      "text": "Lwando has a little sister named Oyiso.\nSometimes she is very cute.\n\nBut sometimes she turns into\na monster.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 19,
+        "sentences": 3,
+        "mean_sentence_words": 6.33,
+        "longest_sentence": 7,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "HOOK",
+      "emotion": "humor",
+      "emotion_intensity": 3,
+      "characters": [
+        "lwando",
+        "oyiso",
+        "dog"
+      ],
+      "location": "outdoors, on the way with schoolbags",
+      "action": "holding hands, the sister changes step by step into a roaring lizard-like monster",
+      "change": "A cute little sister turns into a monster",
+      "question_created": "What do you do with a sister who is a monster?",
+      "page_turn_mechanism": [
+        "transformation",
+        "question"
+      ],
+      "page_turn_strength": 4,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "girl, cross girl, small monster, big monster in one row"
+        ],
+        "only_in_image": "The change is drawn in stages, in the yellow of her dress, so the monster is clearly still her; it is her temper.",
+        "functions": [
+          "reveal",
+          "joke"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [
+        "exaggeration",
+        "unexpected_transformation"
+      ],
+      "repetition": [],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 2,
+      "spread": false,
+      "text": "That’s okay, because Lwando is a\nmonster tamer.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 8,
+        "sentences": 1,
+        "mean_sentence_words": 8,
+        "longest_sentence": 8,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "SETUP",
+      "emotion": "excitement",
+      "emotion_intensity": 3,
+      "characters": [
+        "lwando",
+        "oyiso",
+        "dad",
+        "dog"
+      ],
+      "location": "outside the family house",
+      "action": "in cardboard armour and hat, Lwando runs toward the howling monster",
+      "change": "The older sibling is given a role: tamer",
+      "question_created": "How does one tame her?",
+      "page_turn_mechanism": [
+        "anticipation"
+      ],
+      "page_turn_strength": 4,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "the armour is boxes held with tape"
+        ],
+        "only_in_image": "The tamer costume is home-made; Lwando brings a packet of snacks; a worried Dad waits by the house.",
+        "functions": [
+          "extends_text",
+          "joke"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [
+        "absurdity"
+      ],
+      "repetition": [],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 3,
+      "spread": false,
+      "text": "On Monday, the\nmonster looked\nangry.\n\nBut Lwando knew she was just\nhungry.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 13,
+        "sentences": 2,
+        "mean_sentence_words": 6.5,
+        "longest_sentence": 7,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "FIRST_ATTEMPT",
+      "emotion": "relief",
+      "emotion_intensity": 2,
+      "characters": [
+        "lwando",
+        "oyiso",
+        "dog"
+      ],
+      "location": "a green hill",
+      "action": "offers a packet of snacks; on the right the sister is a girl again, eating",
+      "change": "Monday: what looks like anger is hunger",
+      "question_created": "What about the next day?",
+      "page_turn_mechanism": [
+        "pattern_continuation"
+      ],
+      "page_turn_strength": 3,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "before on the left, after on the right"
+        ],
+        "only_in_image": "The remedy (food) and the change back into a girl; the words name only the need.",
+        "functions": [
+          "extends_text",
+          "reveal"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [
+        "misunderstanding"
+      ],
+      "repetition": [
+        "structure",
+        "phrase"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 4,
+      "spread": false,
+      "text": "On Tuesday, the monster looked\nvery angry.\n\nBut Lwando knew she was just\ntired.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 14,
+        "sentences": 2,
+        "mean_sentence_words": 7,
+        "longest_sentence": 7,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "FIRST_ATTEMPT",
+      "emotion": "relief",
+      "emotion_intensity": 3,
+      "characters": [
+        "lwando",
+        "oyiso",
+        "dad",
+        "dog"
+      ],
+      "location": "a bedroom",
+      "action": "the monster roars on a bed; on the right she sleeps while Lwando watches",
+      "change": "Tuesday: stronger anger is tiredness",
+      "question_created": "",
+      "page_turn_mechanism": [
+        "pattern_continuation"
+      ],
+      "page_turn_strength": 3,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "Dad looks on from the doorway"
+        ],
+        "only_in_image": "The remedy (being put to bed) and Dad quietly watching the tamer work.",
+        "functions": [
+          "extends_text",
+          "reveal"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [
+        "structure",
+        "phrase"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 5,
+      "spread": false,
+      "text": "On Wednesday,\nthe monster looked\neven angrier.\n\nBut Lwando knew\nshe was just\nsad.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 14,
+        "sentences": 2,
+        "mean_sentence_words": 7,
+        "longest_sentence": 7,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "COMPLICATION",
+      "emotion": "sadness",
+      "emotion_intensity": 3,
+      "characters": [
+        "lwando",
+        "oyiso",
+        "dog",
+        "children"
+      ],
+      "location": "the school yard",
+      "action": "the monster howls while others stare; on the right Lwando hugs her from behind",
+      "change": "Wednesday: even stronger anger is sadness",
+      "question_created": "",
+      "page_turn_mechanism": [
+        "pattern_continuation"
+      ],
+      "page_turn_strength": 3,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "one classmate frowns, others look on"
+        ],
+        "only_in_image": "The remedy (a hug) and the onlookers at school; the reason for her sadness is not given.",
+        "functions": [
+          "extends_text",
+          "expression"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [
+        "structure",
+        "phrase"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 6,
+      "spread": false,
+      "text": "On Thursday,\nthe monster looked\nfurious.\n\nBut Lwando\nknew she just\nneeded some\nquiet.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 14,
+        "sentences": 2,
+        "mean_sentence_words": 7,
+        "longest_sentence": 8,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "COMPLICATION",
+      "emotion": "calm",
+      "emotion_intensity": 4,
+      "characters": [
+        "lwando",
+        "oyiso",
+        "dog",
+        "crowd"
+      ],
+      "location": "a crowded taxi rank, then a park bench",
+      "action": "the tiny monster screams amid vans and people; at the edge the two sit quietly",
+      "change": "Thursday: fury is a need for quiet",
+      "question_created": "Will the tamer always know?",
+      "page_turn_mechanism": [
+        "pattern_continuation"
+      ],
+      "page_turn_strength": 3,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "a red burst marks the monster in the crowd"
+        ],
+        "only_in_image": "The cause (noise and crowd) and the remedy (a bench among trees).",
+        "functions": [
+          "environment",
+          "extends_text"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [
+        "structure",
+        "phrase"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 7,
+      "spread": false,
+      "text": "But on Friday,\nnothing worked.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 5,
+        "sentences": 1,
+        "mean_sentence_words": 5,
+        "longest_sentence": 5,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "COMPLICATION",
+      "emotion": "frustration",
+      "emotion_intensity": 4,
+      "characters": [
+        "lwando",
+        "oyiso",
+        "dog"
+      ],
+      "location": "a garden",
+      "action": "snacks, blanket and hug are each refused",
+      "change": "Friday: every known remedy fails",
+      "question_created": "What now?",
+      "page_turn_mechanism": [
+        "question",
+        "emotional_curiosity"
+      ],
+      "page_turn_strength": 4,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "Lwando's armour is gone, then the face hardens under the hat"
+        ],
+        "only_in_image": "Which remedies are tried again (food, blanket, hug), and that Lwando is losing patience.",
+        "functions": [
+          "extends_text",
+          "expression"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [
+        "repetition"
+      ],
+      "repetition": [
+        "callback"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 8,
+      "spread": false,
+      "text": "Then there were two monsters.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 5,
+        "sentences": 1,
+        "mean_sentence_words": 5,
+        "longest_sentence": 5,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "ESCALATION",
+      "emotion": "frustration",
+      "emotion_intensity": 4,
+      "characters": [
+        "lwando",
+        "oyiso",
+        "dog"
+      ],
+      "location": "a sofa, or a similar orange shape",
+      "action": "the tamer turns, step by step, into a bigger blue monster; the yellow one shrinks back",
+      "change": "The helper loses their temper too",
+      "question_created": "How big will this get?",
+      "page_turn_mechanism": [
+        "transformation"
+      ],
+      "page_turn_strength": 5,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "the first transformation is repeated in blue"
+        ],
+        "only_in_image": "That the second monster is Lwando, and that the little one is frightened by it.",
+        "functions": [
+          "reveal",
+          "scale"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [
+        "unexpected_transformation",
+        "repetition"
+      ],
+      "repetition": [
+        "callback"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 9,
+      "spread": false,
+      "text": "The monsters got bigger.\n\nRAWWWWWR!\nGRRRAWWWR!",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 6,
+        "sentences": 3,
+        "mean_sentence_words": 2,
+        "longest_sentence": 4,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 2,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "CLIMAX",
+      "emotion": "frustration",
+      "emotion_intensity": 5,
+      "characters": [
+        "lwando",
+        "oyiso",
+        "dog"
+      ],
+      "location": "a burning landscape beside a toppled house",
+      "action": "the two monsters roar at each other and grow",
+      "change": "The quarrel feeds itself",
+      "question_created": "",
+      "page_turn_mechanism": [
+        "danger"
+      ],
+      "page_turn_strength": 4,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "smoke, flames, flying scraps"
+        ],
+        "only_in_image": "The damage: fire, a tipped house; the words say only that they grow.",
+        "functions": [
+          "scale",
+          "energetic_page"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [
+        "exaggeration"
+      ],
+      "repetition": [
+        "phrase"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 10,
+      "spread": false,
+      "text": "RAWWWWWR!\nGRRRAWWWR!\n\nAnd bigger.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 4,
+        "sentences": 3,
+        "mean_sentence_words": 1.33,
+        "longest_sentence": 2,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 2,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "CLIMAX",
+      "emotion": "fear",
+      "emotion_intensity": 5,
+      "characters": [
+        "lwando",
+        "oyiso",
+        "dad",
+        "dog"
+      ],
+      "location": "a ruined city",
+      "action": "the monsters tower over buildings; Dad arrives, hands on hips",
+      "change": "The quarrel reaches its largest size and an adult steps in",
+      "question_created": "Who can stop two monsters?",
+      "page_turn_mechanism": [
+        "danger",
+        "anticipation"
+      ],
+      "page_turn_strength": 4,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "grey rubble; Dad very small beside them"
+        ],
+        "only_in_image": "Dad has arrived, calm and unimpressed, before the words mention him.",
+        "functions": [
+          "scale",
+          "joke",
+          "energetic_page"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [
+        "exaggeration"
+      ],
+      "repetition": [
+        "phrase"
+      ],
+      "label": "INFERRED"
+    },
+    {
+      "page": 11,
+      "spread": false,
+      "text": "Luckily, Dad is the best monster tamer of all.\nHe knows you can’t tame monsters by being\nbigger or angrier.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 20,
+        "sentences": 2,
+        "mean_sentence_words": 10,
+        "longest_sentence": 11,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 1,
+        "sound_words": 0
+      },
+      "beat": "TURN",
+      "emotion": "relief",
+      "emotion_intensity": 3,
+      "characters": [
+        "lwando",
+        "oyiso",
+        "dad",
+        "dog"
+      ],
+      "location": "green hills with a blanket tent",
+      "action": "Dad calls to them, then points to a tent made of cloth and garden tools",
+      "change": "The better way is named by what it is not: not size, not anger",
+      "question_created": "Then how?",
+      "page_turn_mechanism": [
+        "question",
+        "new_information"
+      ],
+      "page_turn_strength": 4,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "the monsters are smaller and calm, then smiling"
+        ],
+        "only_in_image": "What Dad did: he built a den. He also raises his voice, or calls out, which sits oddly with the words.",
+        "functions": [
+          "extends_text"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [
+        "callback"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 12,
+      "spread": false,
+      "text": "You can only tame\nmonsters by\nhelping them feel\nsafe.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 10,
+        "sentences": 1,
+        "mean_sentence_words": 10,
+        "longest_sentence": 10,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 1,
+        "sound_words": 0
+      },
+      "beat": "SOLUTION",
+      "emotion": "love",
+      "emotion_intensity": 2,
+      "characters": [
+        "lwando",
+        "oyiso",
+        "dad",
+        "dog"
+      ],
+      "location": "the blanket tent beside the house",
+      "action": "children again, the two sit arm in arm with biscuits; Dad looks on with a hot drink",
+      "change": "Feeling safe turns both monsters back into children",
+      "question_created": "",
+      "page_turn_mechanism": [
+        "none"
+      ],
+      "page_turn_strength": null,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "starry orange cloth, a pillow, a string of lights"
+        ],
+        "only_in_image": "What safe looks like: a den, biscuits, warm drinks, an arm round a shoulder, a parent near.",
+        "functions": [
+          "mood",
+          "extends_text",
+          "quiet_page"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [],
+      "label": "OBSERVED"
+    }
+  ]
+}

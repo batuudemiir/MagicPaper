@@ -1,0 +1,599 @@
+{
+  "work_id": "w_searching_for_the_spirit_of_spring_mahlaba",
+  "analysis_version": "1",
+  "edition_id": "e_bookdash_searching_for_the_spirit_of_spring",
+  "page_boundary_source": "publisher_layout",
+  "text_stored": true,
+  "pages": [
+    {
+      "page": 1,
+      "spread": false,
+      "text": "The Winter cold had passed.\n\nSpring was coming to Nkanyezi’s village.\nSoon the villagers would gather to celebrate\nthe new season. Nkanyezi looked forward to\nthe Spring festival more than any other day\nin the year.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 36,
+        "sentences": 4,
+        "mean_sentence_words": 9,
+        "longest_sentence": 15,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "SETUP",
+      "emotion": "anticipation",
+      "emotion_intensity": 2,
+      "characters": [
+        "nkanyezi"
+      ],
+      "location": "edge of her village of Ndlovu, at sunrise",
+      "action": "Nkanyezi stands with a butterfly on her hand looking toward the village",
+      "change": "Winter is over and Nkanyezi longs for the coming Spring festival",
+      "question_created": "Will the festival be as good as she hopes?",
+      "page_turn_mechanism": [
+        "anticipation"
+      ],
+      "page_turn_strength": 2,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "warm sunrise over mountains and thatched huts",
+          "a butterfly rests on her palm, a sign of spring"
+        ],
+        "only_in_image": "The butterfly on her hand, a small spring sign the words do not mention.",
+        "functions": [
+          "mood",
+          "environment"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 2,
+      "spread": false,
+      "text": "One warm morning, Nkanyezi overheard two\nvillage elders talking about the festival.\n\n“The people of Ndlovu have lost their spirit\nof celebration,” one sighed.\n\n“How can we have a Spring festival in a village\nthat has forgotten how to celebrate?” asked\nanother.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 42,
+        "sentences": 3,
+        "mean_sentence_words": 14,
+        "longest_sentence": 18,
+        "dialogue_ratio": 0.619,
+        "questions": 1,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "PROBLEM",
+      "emotion": "sadness",
+      "emotion_intensity": 3,
+      "characters": [
+        "nkanyezi",
+        "ndlovu_elders"
+      ],
+      "location": "beside a hut in the village",
+      "action": "she listens, unseen, below a window where two elders talk",
+      "change": "She learns the elders fear the village has lost its spirit of celebration and cannot hold the festival",
+      "question_created": "How can a village get back a spirit it has lost?",
+      "page_turn_mechanism": [
+        "question"
+      ],
+      "page_turn_strength": 4,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "the girl presses against the hut wall below the window, the elders' shocked faces framed in it"
+        ],
+        "only_in_image": "That she is eavesdropping and the news reaches her by chance; her uneasy face.",
+        "functions": [
+          "expression",
+          "extends_text"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 3,
+      "spread": false,
+      "text": "Nkanyezi was worried.\n\n“How will the sun shine again unless we sing\nto wake it from its winter slumber?” she asked\nherself.\n\nNkanyezi thought for a long time.\n\n“I must find what we have lost,” she decided.\n\n“I must go in search of things that will bring back\nthe spirit of celebration to my village.”",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 55,
+        "sentences": 5,
+        "mean_sentence_words": 11,
+        "longest_sentence": 19,
+        "dialogue_ratio": 0.745,
+        "questions": 1,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "DESIRE",
+      "emotion": "anticipation",
+      "emotion_intensity": 3,
+      "characters": [
+        "nkanyezi"
+      ],
+      "location": "plain yellow ground (close-up)",
+      "action": "she thinks hard and decides to go and look for what was lost",
+      "change": "Worry becomes a goal: she will search for things that bring the celebration back",
+      "question_created": "What will she find, and where?",
+      "page_turn_mechanism": [
+        "anticipation",
+        "question"
+      ],
+      "page_turn_strength": 4,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "close portrait, finger at her lips, a thinking pose with a small smile"
+        ],
+        "only_in_image": "The small smile shows she already has a plan while the words still say she is worried.",
+        "functions": [
+          "expression"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 4,
+      "spread": false,
+      "text": "The elders gave Nkanyezi their blessing for the\njourney. They gave her a bag to carry the things\nshe would find.\n\nNkanyezi was afraid, but she believed she\nwould succeed.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 30,
+        "sentences": 3,
+        "mean_sentence_words": 10,
+        "longest_sentence": 12,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "DESIRE",
+      "emotion": "fear",
+      "emotion_intensity": 2,
+      "characters": [
+        "nkanyezi",
+        "ndlovu_elders"
+      ],
+      "location": "open ground outside the huts",
+      "action": "the elders give her their blessing and an empty bag",
+      "change": "The search is sanctioned and equipped: an empty bag waiting to be filled",
+      "question_created": "What will go into the bag?",
+      "page_turn_mechanism": [
+        "anticipation"
+      ],
+      "page_turn_strength": 3,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "three elders bend over her and hand her a yellow bag; red mountains behind"
+        ],
+        "only_in_image": "The bag is yellow and empty; it becomes the visual thread of the journey.",
+        "functions": [
+          "motif",
+          "extends_text"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 5,
+      "spread": false,
+      "text": "Nkanyezi walked all day. She hiked up a hill, and\ndown into a valley. She sailed across the great\nriver, and climbed between sharp rocks. She\nmarched across the plains until she reached the\nshadow of the red mountains.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 39,
+        "sentences": 4,
+        "mean_sentence_words": 9.75,
+        "longest_sentence": 14,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "FIRST_ATTEMPT",
+      "emotion": "excitement",
+      "emotion_intensity": 2,
+      "characters": [
+        "nkanyezi"
+      ],
+      "location": "a great river, then mountains",
+      "action": "she walks, climbs and sails alone across a long landscape",
+      "change": "She leaves home; the journey covers hill, valley, river, rocks and plains in one page",
+      "question_created": "Where will the road take her?",
+      "page_turn_mechanism": [
+        "new_information"
+      ],
+      "page_turn_strength": 3,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "she sails a small wooden boat with an orange sail across blue water, smiling"
+        ],
+        "only_in_image": "She sails the boat herself and looks calm and cheerful, not afraid.",
+        "functions": [
+          "environment",
+          "energetic_page"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 6,
+      "spread": false,
+      "text": "As night was closing in, Nkanyezi arrived at\na village of patterns and colours as she had never\nseen before. She told the village elders about her\njourney to bring back the spirit of celebration to\nher people.\n\nThe mother of this tribe gave Nkanyezi a gift.\n\nShe told the girl, “With love we give to you this\npaint to restore colour to a village that has gone\ndull.”\n\nNkanyezi thanked the elders and put the paint in\nher bag.\n\nEarly the next morning she went on her way\nagain, excited with this gift of colour.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 96,
+        "sentences": 6,
+        "mean_sentence_words": 16,
+        "longest_sentence": 22,
+        "dialogue_ratio": 0.188,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 1,
+        "sound_words": 0
+      },
+      "beat": "FIRST_ATTEMPT",
+      "emotion": "wonder",
+      "emotion_intensity": 3,
+      "characters": [
+        "nkanyezi",
+        "colour_mother"
+      ],
+      "location": "a village of patterns and colours, at nightfall",
+      "action": "she tells the elders her purpose; the tribe's mother gives her paint",
+      "change": "First station SUCCEEDS: she receives the gift of colour and moves on next morning (not a failed try)",
+      "question_created": "What will the next village give?",
+      "page_turn_mechanism": [
+        "pattern_continuation"
+      ],
+      "page_turn_strength": 3,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "a serene woman in a red and orange wrap with beaded collar holds a glowing bottle of paint"
+        ],
+        "only_in_image": "The bottle glows yellow-red: the gift is shown as light and colour.",
+        "functions": [
+          "extends_text",
+          "mood"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [
+        "structure",
+        "phrase"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 7,
+      "spread": false,
+      "text": "Nkanyezi walked all day, through a vast forest of\ngiant trees. As the sky became too dark for her to\nsee, she heard the sound of beating drums. She\nhurried towards the drumming, feeling the spirit\nof dance coming to her tired feet.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 43,
+        "sentences": 3,
+        "mean_sentence_words": 14.33,
+        "longest_sentence": 17,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "ESCALATION",
+      "emotion": "anticipation",
+      "emotion_intensity": 3,
+      "characters": [
+        "nkanyezi"
+      ],
+      "location": "a forest of giant trees, after dark",
+      "action": "walking tired through the dark forest, she hears drums and hurries toward them",
+      "change": "Night falls on the road; a sound pulls her on to the next station",
+      "question_created": "Who is drumming in the forest?",
+      "page_turn_mechanism": [
+        "anticipation",
+        "question"
+      ],
+      "page_turn_strength": 4,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "tall trunks, a starry sky; she cups her ear, the yellow bag on her shoulder"
+        ],
+        "only_in_image": "The ear-cupping gesture makes the sound visible.",
+        "functions": [
+          "environment",
+          "expression"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 8,
+      "spread": false,
+      "text": "Nkanyezi found herself in the village of the\nBhubezi. People were sitting around a fire,\ndrumming and singing. She had never before\nheard such wonderful music.\n\nShe told the village elders about her journey to\nbring back the spirit of celebration to her people.\nThe Bhubezi invited her to rest and stay the night.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 54,
+        "sentences": 5,
+        "mean_sentence_words": 10.8,
+        "longest_sentence": 18,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "ESCALATION",
+      "emotion": "wonder",
+      "emotion_intensity": 3,
+      "characters": [
+        "nkanyezi",
+        "bhubezi"
+      ],
+      "location": "the Bhubezi village, around a fire",
+      "action": "people drum, sing and dance; she tells the elders her purpose and is invited to stay",
+      "change": "Second station: she is welcomed by music, the second sense after sight",
+      "question_created": "Will they have something for her bag?",
+      "page_turn_mechanism": [
+        "pattern_continuation"
+      ],
+      "page_turn_strength": 3,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "dancers with drums around a big yellow fire; Nkanyezi peeks from behind a tree"
+        ],
+        "only_in_image": "She watches shyly from behind a tree before joining, a feeling the words leave out.",
+        "functions": [
+          "energetic_page",
+          "expression"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [
+        "structure",
+        "phrase"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 9,
+      "spread": false,
+      "text": "In the morning the chief called on Nkanyezi.\n\n“My child,” he said, “here is a special drum.\nIt plays a new song every time you beat it.”\n\nNkanyezi thanked the elders and put the drum\nin her bag. She went on her way again, delighted\nwith this gift of music and dance.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 52,
+        "sentences": 5,
+        "mean_sentence_words": 10.4,
+        "longest_sentence": 14,
+        "dialogue_ratio": 0.327,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 1,
+        "sound_words": 0
+      },
+      "beat": "ESCALATION",
+      "emotion": "joy",
+      "emotion_intensity": 3,
+      "characters": [
+        "nkanyezi",
+        "bhubezi_chief"
+      ],
+      "location": "plain green ground (close-up)",
+      "action": "the chief gives her a drum that plays a new song each time",
+      "change": "Second station SUCCEEDS: the gift of music and dance goes in the bag",
+      "question_created": "What will the third gift be?",
+      "page_turn_mechanism": [
+        "pattern_continuation"
+      ],
+      "page_turn_strength": 3,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "a chief in a red and gold cape hands her a drum"
+        ],
+        "only_in_image": "",
+        "functions": [
+          "repeats_text"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [
+        "structure",
+        "phrase"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 10,
+      "spread": false,
+      "text": "On the third day of her journey, as she passed\na field of fat cows, her nose started to tingle.\nAn aroma tickled her taste buds and her mouth\nstarted to water. She followed the scent, and\narrived in a village to find people standing over\nsteaming pots of stew.\n\nThis tribe was famous for its feasts and Nkanyezi\nhad never before tasted such flavours. After she\nhad eaten her fill, she told the village elders about\nher journey to bring back the spirit of celebration\nto her people.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 89,
+        "sentences": 5,
+        "mean_sentence_words": 17.8,
+        "longest_sentence": 24,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "ESCALATION",
+      "emotion": "excitement",
+      "emotion_intensity": 3,
+      "characters": [
+        "nkanyezi",
+        "feast_people"
+      ],
+      "location": "past a field of cattle, to a village cooking stew",
+      "action": "she follows a delicious smell to a feasting village, eats and tells the elders her purpose",
+      "change": "Third station: smell and taste lead her on, the third sense",
+      "question_created": "Will the cooks help too?",
+      "page_turn_mechanism": [
+        "pattern_continuation"
+      ],
+      "page_turn_strength": 3,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "close-up: eyes shut, nose lifted, a ribbon of scent drifting in"
+        ],
+        "only_in_image": "The visible scent ribbon carries the smell.",
+        "functions": [
+          "expression",
+          "mood"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [
+        "structure",
+        "phrase"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 11,
+      "spread": false,
+      "text": "The next day, the council of cooks gave her a\nsecret spice blend.\n\n“Our daughter,” they said, “with these spices,\nhappy tummies are guaranteed! We give you the\ngift of good food.”\n\nNkanyezi thanked the elders and put the spices in\nher bag.\n\nShe knew she had everything she needed.With\nnew energy she started the long journey back to\nthe village of Ndlovu.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 63,
+        "sentences": 6,
+        "mean_sentence_words": 10.67,
+        "longest_sentence": 14,
+        "dialogue_ratio": 0.27,
+        "questions": 0,
+        "exclamations": 1,
+        "direct_address": 1,
+        "sound_words": 0
+      },
+      "beat": "TURN",
+      "emotion": "pride",
+      "emotion_intensity": 3,
+      "characters": [
+        "nkanyezi",
+        "council_of_cooks"
+      ],
+      "location": "plain purple ground (close-up)",
+      "action": "the cooks give her a spice blend; she knows she has all she needs and heads home",
+      "change": "Third station SUCCEEDS; the bag is complete and the journey turns homeward",
+      "question_created": "Will the gifts work at home?",
+      "page_turn_mechanism": [
+        "anticipation"
+      ],
+      "page_turn_strength": 4,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "three cooks in wraps hand her a steaming blue pot; she leans in with eyes closed"
+        ],
+        "only_in_image": "",
+        "functions": [
+          "repeats_text"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [
+        "structure",
+        "phrase"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 12,
+      "spread": false,
+      "text": "When she arrived home the villagers\ngathered around her to hear of her\nadventures. She told them the tales\nof what she had seen, heard, and\neaten. Then she opened her bag to\nshare the gifts given. The people\nrejoiced to receive these treasures.\n\nThrough the generosity of others\nand the courage of Nkanyezi, the\nvillagers again found the colour,\nsong and dance in their lives. And so\nthe spirit of celebration was restored\nto the village of Ndlovu.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 79,
+        "sentences": 6,
+        "mean_sentence_words": 13.17,
+        "longest_sentence": 22,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "SOLUTION",
+      "emotion": "belonging",
+      "emotion_intensity": 4,
+      "characters": [
+        "nkanyezi",
+        "ndlovu_villagers"
+      ],
+      "location": "home in Ndlovu, open green field",
+      "action": "she tells her tale, opens the bag and shares the gifts; the village celebrates again",
+      "change": "The goal is reached: colour, music and food are shared and the spirit of celebration returns",
+      "question_created": "",
+      "page_turn_mechanism": [
+        "none"
+      ],
+      "page_turn_strength": 1,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "a long line of villagers in colours, with instruments; coloured powder flies over a dancing crowd"
+        ],
+        "only_in_image": "The village is now drawn in many colours, while page 1 was in browns and yellows: the colour gift is shown working.",
+        "functions": [
+          "energetic_page",
+          "reveal",
+          "motif"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [
+        "callback"
+      ],
+      "label": "OBSERVED"
+    }
+  ]
+}

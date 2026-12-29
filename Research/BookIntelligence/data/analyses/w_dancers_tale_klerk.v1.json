@@ -1,0 +1,416 @@
+{
+  "work_id": "w_dancers_tale_klerk",
+  "analysis_version": "1",
+  "edition_id": "e_bookdash_a_dancers_tale",
+  "status": "complete",
+  "analyst": "book-research",
+  "analyzed_at": "2026-12-01T18:58:34Z",
+  "completeness": "full",
+  "summary_paraphrase": "A rhymed life story of a South African ballerina. Born to loving parents, she dances every day as a small child, leaves home at fifteen to train at a London ballet school, dances for royalty and tours many countries. Homesick, she returns to South Africa, works tirelessly, dances the great roles with named partners, and is given her country's highest ballet title. She marries a fellow dancer, and since they have no children of their own they open a dance school for children of every background. The last page turns to the dancers she inspired and to the listener, who dreams in the audience.",
+  "beats": [
+    {
+      "beat": "SETUP",
+      "start_page": 1,
+      "end_page": 1,
+      "intensity": 2,
+      "function": "birth; the narrator promises a dancer"
+    },
+    {
+      "beat": "DESIRE",
+      "start_page": 2,
+      "end_page": 2,
+      "intensity": 2,
+      "function": "the small child loves ballet above all"
+    },
+    {
+      "beat": "FIRST_ATTEMPT",
+      "start_page": 3,
+      "end_page": 3,
+      "intensity": 3,
+      "function": "leaves home to train in London"
+    },
+    {
+      "beat": "ESCALATION",
+      "start_page": 4,
+      "end_page": 5,
+      "intensity": 4,
+      "function": "stage success and world tours"
+    },
+    {
+      "beat": "TURN",
+      "start_page": 6,
+      "end_page": 6,
+      "intensity": 3,
+      "function": "homesick, she returns to South Africa"
+    },
+    {
+      "beat": "ESCALATION",
+      "start_page": 7,
+      "end_page": 8,
+      "intensity": 4,
+      "function": "hard work and great roles at home"
+    },
+    {
+      "beat": "CLIMAX",
+      "start_page": 9,
+      "end_page": 9,
+      "intensity": 4,
+      "function": "named her country's highest ballerina"
+    },
+    {
+      "beat": "EMOTIONAL_PAYOFF",
+      "start_page": 10,
+      "end_page": 10,
+      "intensity": 3,
+      "function": "marriage to a fellow dancer"
+    },
+    {
+      "beat": "SOLUTION",
+      "start_page": 11,
+      "end_page": 11,
+      "intensity": 3,
+      "function": "founds a school so all children can dance"
+    },
+    {
+      "beat": "ENDING",
+      "start_page": 12,
+      "end_page": 12,
+      "intensity": 2,
+      "function": "legacy handed to today's dancers and the listener"
+    }
+  ],
+  "beat_positions": {
+    "SETUP": 0.0,
+    "DESIRE": 0.091,
+    "FIRST_ATTEMPT": 0.182,
+    "ESCALATION": 0.273,
+    "TURN": 0.455,
+    "CLIMAX": 0.727,
+    "EMOTIONAL_PAYOFF": 0.818,
+    "SOLUTION": 0.909,
+    "ENDING": 1.0
+  },
+  "characters": [
+    {
+      "id": "phyllis",
+      "name": "Phyllis",
+      "role": "protagonist",
+      "age": "baby to older adult",
+      "desire": "to dance ballet",
+      "fear": null,
+      "goal": "to dance at the highest level and share dance",
+      "problem": "being far from home (briefly)",
+      "change": "from gifted child to star to teacher who passes dance on",
+      "relation_to_protagonist": "self",
+      "humor_source": null,
+      "tension_source": "homesickness on one page"
+    },
+    {
+      "id": "parents",
+      "name": "Mom and Dad",
+      "role": "family_member",
+      "desire": null,
+      "change": "none",
+      "relation_to_protagonist": "parents",
+      "humor_source": null,
+      "tension_source": null
+    },
+    {
+      "id": "teacher",
+      "name": "ballet teacher",
+      "role": "mentor",
+      "desire": null,
+      "change": "none",
+      "relation_to_protagonist": "first teacher (picture)",
+      "humor_source": null,
+      "tension_source": null
+    },
+    {
+      "id": "philip",
+      "name": "Philip Boyd",
+      "role": "companion",
+      "desire": null,
+      "change": "none",
+      "relation_to_protagonist": "husband and fellow dancer",
+      "humor_source": null,
+      "tension_source": null
+    },
+    {
+      "id": "partners",
+      "name": "Gary Burne, Eduard Greyling",
+      "role": "companion",
+      "desire": null,
+      "change": "none",
+      "relation_to_protagonist": "stage partners",
+      "humor_source": null,
+      "tension_source": null
+    },
+    {
+      "id": "children",
+      "name": "Dance For All children",
+      "role": "community",
+      "desire": "to learn to dance",
+      "change": "get a chance to dance",
+      "relation_to_protagonist": "pupils",
+      "humor_source": null,
+      "tension_source": null
+    }
+  ],
+  "protagonist_agency": 4,
+  "emotional_curve": [
+    2,
+    2,
+    3,
+    4,
+    3,
+    3,
+    2,
+    4,
+    4,
+    3,
+    3,
+    2
+  ],
+  "humor_notes": "Almost none. One light image of a four-year-old's 'duck-like' foot flicks in class. (OBSERVED)",
+  "repetition": [
+    {
+      "type": "structure",
+      "description": "every page is two rhymed four-line verses",
+      "pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "functions": [
+        "rhythm"
+      ],
+      "effective": true,
+      "why": "a steady read-aloud beat carries a fact-heavy life story"
+    },
+    {
+      "type": "phrase",
+      "description": "a 'fresh start' idea comes back when she leaves home and when she returns",
+      "pages": [
+        3,
+        6
+      ],
+      "functions": [
+        "memory"
+      ],
+      "effective": null,
+      "why": "links the two moves, but too far apart to be noticed when read aloud"
+    },
+    {
+      "type": "callback",
+      "description": "the same wooden studio floor appears in her first class and in her own school",
+      "pages": [
+        2,
+        11
+      ],
+      "functions": [
+        "memory"
+      ],
+      "effective": true,
+      "why": "picture-only rhyme between her start and what she gives back"
+    }
+  ],
+  "visual_storytelling": {
+    "available": true,
+    "notes": [
+      "Every story page sets a single vignette on a soft round colour field beside the verse; text and picture never overlap. (OBSERVED)",
+      "Place is carried mostly by the picture: clock tower and street sign for London, flag and flat-topped mountain for home. (OBSERVED)",
+      "Her ageing is picture-only: by page 11 she has short hair and everyday clothes. (OBSERVED)",
+      "The closing vignette after the story shows her as a small girl feeding ducklings, a picture echo of the early duck-feet image; it is outside the story pages. (OBSERVED)"
+    ]
+  },
+  "strengths": [
+    "one clear life arc from birth to legacy in twelve pages",
+    "strong rhymed read-aloud rhythm",
+    "ends by giving the dream to the listener rather than closing it",
+    "shows a South African woman at the top of an international art form"
+  ],
+  "weaknesses": [
+    "no real obstacle: homesickness is raised and solved on the same page",
+    "adult vocabulary and names (ballet titles, an Italian honorific, dancers' names) for a young listener",
+    "morals are stated in the verse rather than shown",
+    "fairy-tale opener on a biography blurs fact and story"
+  ],
+  "anti_patterns": [
+    {
+      "id": "unclear_stakes",
+      "pages": [
+        6,
+        7
+      ],
+      "note": "nothing is at risk; success follows effort automatically"
+    },
+    {
+      "id": "moral_stated_not_shown",
+      "pages": [
+        7,
+        9,
+        12
+      ],
+      "note": "effort and reward are told as maxims"
+    },
+    {
+      "id": "vocabulary_above_age",
+      "pages": [
+        2,
+        9,
+        10
+      ],
+      "note": "transfixed, afresh, the Italian title, named adult dancers"
+    }
+  ],
+  "child_appeal_heuristic": {
+    "label": "Research heuristic — not validated",
+    "scores": {
+      "curiosity": 2,
+      "humor": 1,
+      "participation": 1,
+      "emotional_identification": 3,
+      "surprise": 2,
+      "character_warmth": 3,
+      "agency": 4,
+      "visual_novelty": 4,
+      "predictability_balance": 3,
+      "resolution_satisfaction": 3
+    },
+    "rationale": "Scores are the analyst's reading of the pages, not observations of children."
+  },
+  "content_flags": [],
+  "age_suitability": {
+    "magicpaper": "suitable",
+    "notes": "Gentle biography with no peril. One page notes the couple had no children, handled positively. Peak (the title) is research intensity 4 of 5, about 2-3 on the engine's 0-3 scale. Not bedtime-framed; the ending is an outward invitation, not a wind-down (m004)."
+  },
+  "metrics": {
+    "computed_by": "cli",
+    "pages": 12,
+    "total_words": 414,
+    "words_per_page": {
+      "min": 29,
+      "median": 35.0,
+      "max": 39
+    },
+    "mean_sentence_words": 12.18,
+    "longest_sentence": 20,
+    "type_token_ratio": 0.522,
+    "dialogue_ratio": 0.0,
+    "questions": 0,
+    "questions_per_page": 0.0,
+    "direct_address": 0,
+    "sound_words": 0,
+    "lexicon_note": "direct_address and sound_words are lexicon counts: a floor, not a measure. direct_address counts second-person words anywhere, dialogue included — it is not narrator-to-reader address",
+    "repetition": {
+      "repeated_phrases": {
+        "her friends she": 2,
+        "the royal ballet": 2
+      },
+      "refrains": {},
+      "top_sentence_openers": {
+        "they": 4,
+        "she": 3,
+        "when": 2,
+        "the": 2,
+        "with": 2
+      },
+      "end_rhyme_pairs": 1,
+      "end_rhyme_note": "heuristic: consecutive lines sharing a final two letters"
+    }
+  },
+  "_template_help": {
+    "beats": "[{beat, start_page, end_page, intensity 0-5, function}] — research beats from vocab",
+    "characters": "[{id, name, role, age, personality, desire, fear, goal, problem, strengths, weakness, change, relation_to_protagonist, humor_source, tension_source}]",
+    "repetition": "[{type, description, pages, functions[], effective: true|false|null, why}]",
+    "anti_patterns": "[{id, pages, note}]",
+    "child_appeal_heuristic": "scores 1-5 per appeal dimension; label is set by the CLI"
+  },
+  "craft": {
+    "causal_chain": [
+      {
+        "cause": "a child born for ballet dances every day",
+        "effect": "her teachers are impressed",
+        "pages": [
+          1,
+          2
+        ],
+        "driver": "protagonist"
+      },
+      {
+        "cause": "her talent at fifteen",
+        "effect": "she leaves home for the London ballet school",
+        "pages": [
+          3,
+          3
+        ],
+        "driver": "protagonist"
+      },
+      {
+        "cause": "her stage success",
+        "effect": "audiences and countries invite her to dance",
+        "pages": [
+          4,
+          5
+        ],
+        "driver": "adult"
+      },
+      {
+        "cause": "she misses home",
+        "effect": "she returns to South Africa",
+        "pages": [
+          6,
+          6
+        ],
+        "driver": "protagonist"
+      },
+      {
+        "cause": "hard work and great roles",
+        "effect": "her country names her its highest ballerina",
+        "pages": [
+          7,
+          9
+        ],
+        "driver": "protagonist"
+      },
+      {
+        "cause": "she marries a dancer and they have no children of their own",
+        "effect": "they open a dance school for all children",
+        "pages": [
+          10,
+          11
+        ],
+        "driver": "protagonist"
+      },
+      {
+        "cause": "her success and her school",
+        "effect": "others dance today and the listener is invited to dream",
+        "pages": [
+          12,
+          12
+        ],
+        "driver": "protagonist"
+      }
+    ],
+    "ending": {
+      "type": "open_invitation",
+      "answers": "what kind of dancer the baby would turn out to be (page 1 says her parents could not yet know)",
+      "last_page_move": "the focus leaves the heroine for the dancers she inspired and then for 'us', the listeners dreaming in our seats",
+      "returns_to_opening": false,
+      "return_marker": "none",
+      "return_marker_note": "Page 1 names a baby, her parents and ballet, with no place; page 12 names her gift to the world, today's dancers and the listener. No place name, object or reworded opening line comes back in the text, and the last story picture (older Phyllis among dancers) does not echo the newborn scene. Only the closing vignette, outside the story, shows her as a small girl again (picture echo of page 2, not of page 1).",
+      "bedtime_framed": "no",
+      "pages_after_resolution": 3
+    },
+    "writer_note": "End a life or achievement story by handing the dream outward: the last page moves from the hero to others now doing the same thing, then to the listener. Name one concrete obstacle earlier so the success is earned. In MagicPaper this fits learning or adventure mode; in bedtime mode keep it out of the last third (m004), and say it in text, not picture (m005)."
+  }
+}

@@ -1,0 +1,611 @@
+{
+  "work_id": "w_one_in_the_middle_paxton",
+  "analysis_version": "1",
+  "edition_id": "e_bookdash_the_one_in_the_middle",
+  "page_boundary_source": "publisher_layout",
+  "text_stored": true,
+  "pages": [
+    {
+      "page": 1,
+      "spread": false,
+      "text": "I am the middle one.\nNot the first born.\nNot the last born.\n\nThe one in the middle!",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 18,
+        "sentences": 4,
+        "mean_sentence_words": 4.5,
+        "longest_sentence": 5,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 1,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "SETUP",
+      "emotion": "pride",
+      "emotion_intensity": 2,
+      "characters": [
+        "middle_child",
+        "older_sibling",
+        "younger_sibling"
+      ],
+      "location": "no setting",
+      "action": "three siblings stand in order of height; the middle one waves",
+      "change": "The narrator names their place in the family by saying what they are not",
+      "question_created": "What is it like to be in the middle?",
+      "page_turn_mechanism": [
+        "question"
+      ],
+      "page_turn_strength": 2,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "schoolbag on the tallest, toy frog held by the smallest"
+        ],
+        "only_in_image": "What marks out the other two: the older one's school uniform and bag, the younger one's toy.",
+        "functions": [
+          "expression",
+          "extends_text"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [
+        "refrain"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 2,
+      "spread": false,
+      "text": "The one in the middle\ncan be easy to forget.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 10,
+        "sentences": 1,
+        "mean_sentence_words": 10,
+        "longest_sentence": 10,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "PROBLEM",
+      "emotion": "loneliness",
+      "emotion_intensity": 3,
+      "characters": [
+        "middle_child",
+        "older_sibling",
+        "younger_sibling",
+        "carer"
+      ],
+      "location": "no setting",
+      "action": "the older one waves goodbye, the little one sleeps against an adult, the middle one looks down alone",
+      "change": "The middle place turns into a problem: being overlooked",
+      "question_created": "",
+      "page_turn_mechanism": [
+        "pattern_continuation"
+      ],
+      "page_turn_strength": 2,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "the middle child stands with closed eyes and hanging arms; the adult is cut off by the page edge"
+        ],
+        "only_in_image": "Why they feel forgotten: school takes one sibling and a carrying adult holds the other. The adult faces away.",
+        "functions": [
+          "expression",
+          "extends_text"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [
+        "phrase"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 3,
+      "spread": false,
+      "text": "And easy to leave out.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 5,
+        "sentences": 1,
+        "mean_sentence_words": 5,
+        "longest_sentence": 5,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "PROBLEM",
+      "emotion": "frustration",
+      "emotion_intensity": 3,
+      "characters": [
+        "middle_child",
+        "older_sibling",
+        "younger_sibling"
+      ],
+      "location": "no setting",
+      "action": "the older one gives the little one a piggyback while the middle one glares",
+      "change": "Being overlooked becomes being left out of play",
+      "question_created": "What will the middle one do?",
+      "page_turn_mechanism": [
+        "emotional_curiosity"
+      ],
+      "page_turn_strength": 3,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "close-up of a frown and a sideways look"
+        ],
+        "only_in_image": "What they are left out of (the piggyback), and that they are cross rather than only sad.",
+        "functions": [
+          "expression",
+          "extends_text"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 4,
+      "spread": false,
+      "text": "But that’s okay\nbecause I am also\nthe one with IDEAS!",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 11,
+        "sentences": 1,
+        "mean_sentence_words": 11,
+        "longest_sentence": 11,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 1,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "TURN",
+      "emotion": "excitement",
+      "emotion_intensity": 3,
+      "characters": [
+        "middle_child"
+      ],
+      "location": "no setting; cardboard at the far edge",
+      "action": "holding a roll of tape, they lean toward a pile of boxes and a long tube",
+      "change": "They answer the problem themselves: they are also the one who has ideas",
+      "question_created": "What idea?",
+      "page_turn_mechanism": [
+        "anticipation"
+      ],
+      "page_turn_strength": 4,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "the child enters at one edge, the big box waits at the other"
+        ],
+        "only_in_image": "What the idea will be made of: tape, boxes, a tube.",
+        "functions": [
+          "extends_text"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 5,
+      "spread": false,
+      "text": "Look what I can\nmake from just this\ncardboard box!\n\nA BEAUTIFUL house…\nwith real doors and\nwindows.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 18,
+        "sentences": 2,
+        "mean_sentence_words": 9,
+        "longest_sentence": 10,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 1,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "FIRST_ATTEMPT",
+      "emotion": "pride",
+      "emotion_intensity": 2,
+      "characters": [
+        "middle_child"
+      ],
+      "location": "inside or against the cardboard box",
+      "action": "they push open cut window flaps",
+      "change": "A plain box becomes a house with doors and windows",
+      "question_created": "What else will it have?",
+      "page_turn_mechanism": [
+        "anticipation"
+      ],
+      "page_turn_strength": 3,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "the text sits on the drawn door"
+        ],
+        "only_in_image": "",
+        "functions": [
+          "repeats_text"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 6,
+      "spread": false,
+      "text": "",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 0,
+        "sentences": 0,
+        "mean_sentence_words": 0,
+        "longest_sentence": 0,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "DISCOVERY",
+      "emotion": "wonder",
+      "emotion_intensity": 3,
+      "characters": [
+        "middle_child"
+      ],
+      "location": "the wall of the box",
+      "action": "a hand draws plants and animals over the cardboard",
+      "change": "Decorating brings a whole garden of animals onto the wall; the colour grows from left to right",
+      "question_created": "What will come of these animals?",
+      "page_turn_mechanism": [
+        "visual_surprise"
+      ],
+      "page_turn_strength": 3,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "outline sketches at the left, coloured flamingo, giraffe, crocodile and frog at the right"
+        ],
+        "only_in_image": "The whole page: the drawing of the animals is never mentioned in words.",
+        "functions": [
+          "extends_text",
+          "motif",
+          "quiet_page"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 7,
+      "spread": false,
+      "text": "My house has an\nextra special bed,\nand a MAGIC SLIDE.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 11,
+        "sentences": 1,
+        "mean_sentence_words": 11,
+        "longest_sentence": 11,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "ESCALATION",
+      "emotion": "excitement",
+      "emotion_intensity": 3,
+      "characters": [
+        "middle_child",
+        "dog"
+      ],
+      "location": "beside the box house",
+      "action": "they tape a long winding tube to the house",
+      "change": "The house gains a bed and a slide",
+      "question_created": "Who will use it?",
+      "page_turn_mechanism": [
+        "new_information"
+      ],
+      "page_turn_strength": 3,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "toy frog lies on the bunk; tape everywhere"
+        ],
+        "only_in_image": "The dog bursts out of the slide's end; the little sibling's frog is already in the bed.",
+        "functions": [
+          "joke",
+          "extends_text"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [
+        "animal_behavior"
+      ],
+      "repetition": [],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 8,
+      "spread": false,
+      "text": "Some days my house\nis also a shop.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 8,
+        "sentences": 1,
+        "mean_sentence_words": 8,
+        "longest_sentence": 8,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "COMPLICATION",
+      "emotion": "joy",
+      "emotion_intensity": 3,
+      "characters": [
+        "middle_child",
+        "older_sibling",
+        "younger_sibling"
+      ],
+      "location": "the house's window as a shop counter",
+      "action": "the narrator holds up a mug; both siblings lean in as customers",
+      "change": "The siblings who left them out now come to them",
+      "question_created": "",
+      "page_turn_mechanism": [
+        "pattern_continuation"
+      ],
+      "page_turn_strength": 2,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "drawn banknotes, a sock, mugs on the counter"
+        ],
+        "only_in_image": "The siblings have joined the game; the words speak only of a shop.",
+        "functions": [
+          "extends_text",
+          "expression"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [
+        "structure"
+      ],
+      "label": "INFERRED"
+    },
+    {
+      "page": 9,
+      "spread": false,
+      "text": "And on other days it’s a\nVERY FANTASTIC show.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 9,
+        "sentences": 1,
+        "mean_sentence_words": 9,
+        "longest_sentence": 9,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "COMPLICATION",
+      "emotion": "joy",
+      "emotion_intensity": 3,
+      "characters": [
+        "middle_child",
+        "older_sibling",
+        "younger_sibling"
+      ],
+      "location": "the house's window as a stage",
+      "action": "two sock puppets perform for the siblings, seen from behind",
+      "change": "The game changes again; now the siblings are the audience",
+      "question_created": "",
+      "page_turn_mechanism": [
+        "pattern_continuation"
+      ],
+      "page_turn_strength": 2,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "one puppet wears a cup as a hat; taped cardboard trees"
+        ],
+        "only_in_image": "The siblings are the audience, and the middle one is hidden behind the stage, running the show.",
+        "functions": [
+          "extends_text"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [
+        "absurdity"
+      ],
+      "repetition": [
+        "structure"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 10,
+      "spread": false,
+      "text": "Sometimes my house\nis just for me!",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 7,
+        "sentences": 1,
+        "mean_sentence_words": 7,
+        "longest_sentence": 7,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 1,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "COMPLICATION",
+      "emotion": "calm",
+      "emotion_intensity": 2,
+      "characters": [
+        "middle_child"
+      ],
+      "location": "inside the house, on a big cushion",
+      "action": "lying with feet up the wall, reading",
+      "change": "Being alone returns, but now by choice and with pleasure",
+      "question_created": "",
+      "page_turn_mechanism": [
+        "pattern_continuation"
+      ],
+      "page_turn_strength": 3,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "blue flowered cushion, green book"
+        ],
+        "only_in_image": "What time alone looks like: a book, feet up, at ease.",
+        "functions": [
+          "mood",
+          "quiet_page"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [
+        "structure"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 11,
+      "spread": false,
+      "text": "And sometimes it’s a house for three!\n\nI am the middle one.\nNot the first born.\nNot the last born.\n\nThe one in the middle!\n\nAnd that’s the best place for me.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 32,
+        "sentences": 6,
+        "mean_sentence_words": 5.33,
+        "longest_sentence": 7,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 2,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "EMOTIONAL_PAYOFF",
+      "emotion": "belonging",
+      "emotion_intensity": 4,
+      "characters": [
+        "middle_child",
+        "older_sibling",
+        "younger_sibling"
+      ],
+      "location": "the window of the house",
+      "action": "the narrator reads aloud between the two siblings",
+      "change": "The opening lines return with a new meaning: the middle is the best place",
+      "question_created": "",
+      "page_turn_mechanism": [
+        "visual_surprise"
+      ],
+      "page_turn_strength": 3,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "the same green book as on the page before"
+        ],
+        "only_in_image": "They sit physically in the middle, reading to both; the little one's frog is there too.",
+        "functions": [
+          "extends_text",
+          "expression"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [
+        "refrain",
+        "callback"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 12,
+      "spread": false,
+      "text": "",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 0,
+        "sentences": 0,
+        "mean_sentence_words": 0,
+        "longest_sentence": 0,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "ENDING",
+      "emotion": "joy",
+      "emotion_intensity": 4,
+      "characters": [
+        "middle_child",
+        "older_sibling",
+        "younger_sibling",
+        "dog"
+      ],
+      "location": "the house as imagined: a real building full of animals",
+      "action": "the narrator feeds a giraffe ice cream from the window, one sibling fishes from the roof, the other tumbles out of the slide",
+      "change": "The cardboard house and its drawn animals come alive as a shared imagined world",
+      "question_created": "",
+      "page_turn_mechanism": [
+        "none"
+      ],
+      "page_turn_strength": null,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "flamingo, crocodile, elephant and sock puppets reappear; dog sunbathes in sunglasses"
+        ],
+        "only_in_image": "The whole page: the wall drawings and the tube slide are now real, and all three share the game.",
+        "functions": [
+          "reveal",
+          "joke",
+          "energetic_page"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [
+        "absurdity",
+        "animal_behavior"
+      ],
+      "repetition": [
+        "callback"
+      ],
+      "label": "OBSERVED"
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "run_id": "r_20261229_020740",
+  "status": "closed",
+  "started_at": "2026-12-29T02:07:40Z",
+  "finished_at": "2026-12-29T02:16:15Z",
+  "goal": "Uyku dışı bir öğrenme masalı son sayfada sözü dinleyene çevirip açık bir soru ya da davetle kapanabilsin mi? (beat_warm_close.json / beat_carry_forward.json, OfflineStoryComposer.swift)",
+  "query_strategy": [
+    "Düşündüren kitaplar odağı (Batuhan, 1 Aralık), aralıkta ilk kez; ba gaps'in kalan boşlukları (Türkçe, 7-8, 9-10, diller) Book Dash ile dolmuyor. Duygu/merak/kimlik kitapları, finaline bakılmadan tanıtım yazısından seçildi: the-one-in-the-middle, how-to-tame-a-monster, look-up, my-dream-in-the-drawer, what-if."
+  ],
+  "queries": [],
+  "candidates": [],
+  "sources_added": [
+    "s_bookdash_my_dream_in_the_drawer",
+    "s_bookdash_the_one_in_the_middle",
+    "s_bookdash_how_to_tame_a_monster",
+    "s_bookdash_look_up",
+    "s_bookdash_what_if"
+  ],
+  "works_added": [
+    "w_my_dream_in_the_drawer_strydom",
+    "w_one_in_the_middle_paxton",
+    "w_how_to_tame_a_monster_beckbessinger",
+    "w_look_up_thorpe",
+    "w_what_if_zinn"
+  ],
+  "editions_added": [
+    "e_bookdash_my_dream_in_the_drawer",
+    "e_bookdash_the_one_in_the_middle",
+    "e_bookdash_how_to_tame_a_monster",
+    "e_bookdash_look_up",
+    "e_bookdash_what_if"
+  ],
+  "analyses_completed": [
+    "w_my_dream_in_the_drawer_strydom.v1",
+    "w_what_if_zinn.v1",
+    "w_one_in_the_middle_paxton.v1",
+    "w_how_to_tame_a_monster_beckbessinger.v1",
+    "w_look_up_thorpe.v1"
+  ],
+  "failures": [],
+  "claims_snapshot_start": {
+    "c_adult_enables_resolution": "LOW",
+    "c_bedtime_closes_circle": "MEDIUM",
+    "c_bedtime_quiet_last_page": "MEDIUM",
+    "c_companion_mirrors_feeling": "LOW",
+    "c_fear_named_and_supported": "HYPOTHESIS",
+    "c_length_twelve_spreads": "LOW",
+    "c_peak_in_last_third": "MEDIUM",
+    "c_picture_only_information": "MEDIUM",
+    "c_picture_tells_reader_first": "MEDIUM",
+    "c_repeated_line": "LOW",
+    "c_search_two_failed_tries": "MEDIUM",
+    "c_sentence_length": "LOW",
+    "c_spread_end_hook": "MEDIUM"
+  },
+  "confidence_changes": [],
+  "new_claims": [
+    "c_close_stays_in_story"
+  ],
+  "summary": "Uyku dışı kitapların son metinli sayfası açıkça dinleyene 3/61 kitapta dönüyor; motorun kapanış satırlarında 0/407, yani kitaplar ve motor aynı yönde ve değişiklik gerekmiyor. Beş Book Dash kitabı (2016-2023) tam okundu; çocuk verisi yok."
+}

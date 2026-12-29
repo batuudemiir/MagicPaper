@@ -1,0 +1,353 @@
+{
+  "recheck_id": "w_aaaaahhh_mmawe_mcgregor.1",
+  "work_id": "w_aaaaahhh_mmawe_mcgregor",
+  "against_version": "1",
+  "status": "scored",
+  "started_at": "2026-11-24T05:01:18Z",
+  "instructions": "Read the book again from the page images and this text only. Do not open data/pages/ or data/analyses/ for this work until `recheck score`.",
+  "pages": [
+    {
+      "page": 1,
+      "spread": false,
+      "text": "Where did Tshedza’s ball go?\nIs it in this big, leafy bush?",
+      "source_leaves": null,
+      "beat": "HOOK",
+      "emotion": "curiosity",
+      "emotion_intensity": 1,
+      "label": "OBSERVED",
+      "change": "Tshedza looks for his lost ball by a bush",
+      "page_turn_mechanism": [
+        "question"
+      ],
+      "humor": [],
+      "repetition": [],
+      "illustration": {
+        "available": true,
+        "only_in_image": "A tail sticks out of the bush, hinting at an animal; the ball lies on the far side"
+      }
+    },
+    {
+      "page": 2,
+      "spread": false,
+      "text": "AAAAAHHH!!!!\nMmawe!",
+      "source_leaves": null,
+      "beat": "PROBLEM",
+      "emotion": "fear",
+      "emotion_intensity": 3,
+      "label": "OBSERVED",
+      "change": "Something in the bush frightens him and he shouts for his grandmother",
+      "page_turn_mechanism": [
+        "reveal"
+      ],
+      "humor": [
+        "exaggeration"
+      ],
+      "repetition": [
+        "refrain"
+      ],
+      "illustration": {
+        "available": true,
+        "only_in_image": "The boy's raised hands and wide eyes; the cause is not shown"
+      }
+    },
+    {
+      "page": 3,
+      "spread": false,
+      "text": "“Don’t be scared,\nTshedza! It’s just\nMakhulu’s new\ndog, Banda.”\nBanda wags his tail\nand smiles. It’s fun\nto play with Banda.",
+      "source_leaves": null,
+      "beat": "SOLUTION",
+      "emotion": "relief",
+      "emotion_intensity": 1,
+      "label": "OBSERVED",
+      "change": "Grandmother names the scary thing as the new dog and he plays with it",
+      "page_turn_mechanism": [
+        "pattern_continuation"
+      ],
+      "humor": [
+        "animal_behavior"
+      ],
+      "repetition": [
+        "refrain"
+      ],
+      "illustration": {
+        "available": true,
+        "only_in_image": "Only the grandmother's legs are shown; the dog is drawn friendly and smiling"
+      }
+    },
+    {
+      "page": 4,
+      "spread": false,
+      "text": "Tshedza is warm in his bed\nand falling asleep when…\nWHOOSH! BANG! CRASH!\ntingalingaling…",
+      "source_leaves": null,
+      "beat": "COMPLICATION",
+      "emotion": "calm",
+      "emotion_intensity": 1,
+      "label": "OBSERVED",
+      "change": "As he falls asleep a crash rings out",
+      "page_turn_mechanism": [
+        "anticipation"
+      ],
+      "humor": [
+        "surprise"
+      ],
+      "repetition": [
+        "structure"
+      ],
+      "illustration": {
+        "available": true,
+        "only_in_image": "The burst shape of the noise; he is sound asleep"
+      }
+    },
+    {
+      "page": 5,
+      "spread": false,
+      "text": "AAAAAHHH!!!!\nMmawe!",
+      "source_leaves": null,
+      "beat": "PROBLEM",
+      "emotion": "fear",
+      "emotion_intensity": 3,
+      "label": "OBSERVED",
+      "change": "He shouts for his grandmother again",
+      "page_turn_mechanism": [
+        "reveal"
+      ],
+      "humor": [],
+      "repetition": [
+        "refrain"
+      ],
+      "illustration": {
+        "available": true,
+        "only_in_image": null
+      }
+    },
+    {
+      "page": 6,
+      "spread": false,
+      "text": "“Don’t be scared,\nTshedza! It’s just the\nbig pot falling.”\nMmawe tucks Tshedza back\nin bed and kisses his forehead.\n“Good night, Tshedza.”",
+      "source_leaves": null,
+      "beat": "SOLUTION",
+      "emotion": "calm",
+      "emotion_intensity": 1,
+      "label": "OBSERVED",
+      "change": "Grandmother explains the falling pot, tucks him in and says goodnight",
+      "page_turn_mechanism": [
+        "pattern_continuation"
+      ],
+      "humor": [],
+      "repetition": [
+        "refrain"
+      ],
+      "illustration": {
+        "available": true,
+        "only_in_image": "Grandmother's closed eyes and hug show tenderness"
+      }
+    },
+    {
+      "page": 7,
+      "spread": false,
+      "text": "What’s in this box\nnear the door?",
+      "source_leaves": null,
+      "beat": "ESCALATION",
+      "emotion": "curiosity",
+      "emotion_intensity": 1,
+      "label": "OBSERVED",
+      "change": "He notices a box by the door",
+      "page_turn_mechanism": [
+        "question"
+      ],
+      "humor": [],
+      "repetition": [
+        "structure"
+      ],
+      "illustration": {
+        "available": true,
+        "only_in_image": "A red lace curls out of the box like a snake"
+      }
+    },
+    {
+      "page": 8,
+      "spread": false,
+      "text": "AAAAAHHH!!!!\nMmawe!",
+      "source_leaves": null,
+      "beat": "PROBLEM",
+      "emotion": "fear",
+      "emotion_intensity": 3,
+      "label": "OBSERVED",
+      "change": "He screams again",
+      "page_turn_mechanism": [
+        "reveal"
+      ],
+      "humor": [
+        "repetition"
+      ],
+      "repetition": [
+        "refrain"
+      ],
+      "illustration": {
+        "available": true,
+        "only_in_image": null
+      }
+    },
+    {
+      "page": 9,
+      "spread": false,
+      "text": "“Don’t be scared,\nTshedza! It’s just\nyour new shoes.”\nTshedza likes his\nnew shoes with\ntheir red laces.",
+      "source_leaves": null,
+      "beat": "SOLUTION",
+      "emotion": "joy",
+      "emotion_intensity": 1,
+      "label": "OBSERVED",
+      "change": "The snake was the laces of his new shoes, which he likes",
+      "page_turn_mechanism": [
+        "pattern_continuation"
+      ],
+      "humor": [
+        "misunderstanding"
+      ],
+      "repetition": [
+        "refrain"
+      ],
+      "illustration": {
+        "available": true,
+        "only_in_image": "Seen from behind: he is wearing the shoes"
+      }
+    },
+    {
+      "page": 10,
+      "spread": false,
+      "text": "The sun has gone down\nand the house is dark…\nempty… quiet…\n\nWhere is everyone?",
+      "source_leaves": null,
+      "beat": "CLIMAX",
+      "emotion": "fear",
+      "emotion_intensity": 2,
+      "label": "OBSERVED",
+      "change": "Night falls and the house is dark and empty",
+      "page_turn_mechanism": [
+        "question"
+      ],
+      "humor": [],
+      "repetition": [],
+      "illustration": {
+        "available": true,
+        "only_in_image": "Muted colours; only half his worried face at the edge"
+      }
+    },
+    {
+      "page": 11,
+      "spread": false,
+      "text": "AAAAAHHH!!!!\nMmawe!",
+      "source_leaves": null,
+      "beat": "CLIMAX",
+      "emotion": "fear",
+      "emotion_intensity": 3,
+      "label": "OBSERVED",
+      "change": "He screams a fourth time in the dark",
+      "page_turn_mechanism": [
+        "reveal"
+      ],
+      "humor": [],
+      "repetition": [
+        "refrain"
+      ],
+      "illustration": {
+        "available": true,
+        "only_in_image": "Same pose as page 2, now in dark colours"
+      }
+    },
+    {
+      "page": 12,
+      "spread": false,
+      "text": "“Don’t be\nscared, Tshedza!\nIt’s just Baba.”\n“I missed you, Baba!”",
+      "source_leaves": null,
+      "beat": "EMOTIONAL_PAYOFF",
+      "emotion": "love",
+      "emotion_intensity": 2,
+      "label": "OBSERVED",
+      "change": "His father is home and holds him; he says he missed him",
+      "page_turn_mechanism": [
+        "none"
+      ],
+      "humor": [],
+      "repetition": [
+        "refrain",
+        "callback"
+      ],
+      "illustration": {
+        "available": true,
+        "only_in_image": "A light from a door; the father carries him; a long shadow"
+      }
+    }
+  ],
+  "score": {
+    "beat": {
+      "agree": 9,
+      "total": 12,
+      "differ": [
+        4,
+        7,
+        10
+      ],
+      "rate": 0.75
+    },
+    "emotion": {
+      "agree": 9,
+      "total": 12,
+      "differ": [
+        4,
+        6,
+        10
+      ],
+      "rate": 0.75
+    },
+    "emotion_intensity": {
+      "agree": 9,
+      "total": 12,
+      "differ": [
+        4,
+        10,
+        12
+      ],
+      "rate": 0.75
+    },
+    "page_turn_mechanism": {
+      "agree": 6,
+      "total": 12,
+      "differ": [
+        2,
+        5,
+        6,
+        8,
+        9,
+        11
+      ],
+      "rate": 0.5
+    },
+    "humor": {
+      "agree": 8,
+      "total": 12,
+      "differ": [
+        3,
+        4,
+        5,
+        9
+      ],
+      "rate": 0.667
+    },
+    "repetition": {
+      "agree": 10,
+      "total": 12,
+      "differ": [
+        4,
+        7
+      ],
+      "rate": 0.833
+    },
+    "only_in_image": {
+      "agree": 12,
+      "total": 12,
+      "differ": [],
+      "rate": 1.0
+    }
+  },
+  "scored_at": "2026-11-24T05:01:56Z"
+}

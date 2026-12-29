@@ -1,0 +1,78 @@
+{
+  "work_id": "w_fayu_and_the_dariya_ka_jinn_mohsin",
+  "analysis_version": "1",
+  "edition_id": "e_manual_sw_fayu_jinn",
+  "status": "draft",
+  "analyst": null,
+  "analyzed_at": null,
+  "completeness": "partial",
+  "summary_paraphrase": null,
+  "beats": [],
+  "beat_positions": {},
+  "characters": [],
+  "protagonist_agency": null,
+  "emotional_curve": null,
+  "humor_notes": null,
+  "repetition": [],
+  "visual_storytelling": {
+    "available": false,
+    "notes": []
+  },
+  "strengths": [],
+  "weaknesses": [],
+  "anti_patterns": [],
+  "child_appeal_heuristic": {
+    "label": null,
+    "scores": {},
+    "rationale": null
+  },
+  "content_flags": [],
+  "age_suitability": {
+    "magicpaper": null,
+    "notes": null
+  },
+  "metrics": {
+    "computed_by": "cli",
+    "pages": 33,
+    "total_words": 456,
+    "words_per_page": {
+      "min": 0,
+      "median": 10,
+      "max": 45
+    },
+    "mean_sentence_words": 4.7,
+    "longest_sentence": 25,
+    "type_token_ratio": 0.531,
+    "dialogue_ratio": 0.0,
+    "questions": 11,
+    "questions_per_page": 0.33,
+    "direct_address": 28,
+    "sound_words": 1,
+    "lexicon_note": "direct_address and sound_words are lexicon counts: a floor, not a measure. direct_address counts second-person words anywhere, dialogue included — it is not narrator-to-reader address",
+    "repetition": {
+      "repeated_phrases": {
+        "machchhi ka saalan": 3,
+        "good night my": 2,
+        "in the whole": 2,
+        "the best machchhi ka saalan": 2
+      },
+      "refrains": {},
+      "top_sentence_openers": {
+        "you": 6,
+        "i": 4,
+        "daadi": 3,
+        "i'm": 3,
+        "it's": 3
+      },
+      "end_rhyme_pairs": 1,
+      "end_rhyme_note": "heuristic: consecutive lines sharing a final two letters"
+    }
+  },
+  "_template_help": {
+    "beats": "[{beat, start_page, end_page, intensity 0-5, function}] — research beats from vocab",
+    "characters": "[{id, name, role, age, personality, desire, fear, goal, problem, strengths, weakness, change, relation_to_protagonist, humor_source, tension_source}]",
+    "repetition": "[{type, description, pages, functions[], effective: true|false|null, why}]",
+    "anti_patterns": "[{id, pages, note}]",
+    "child_appeal_heuristic": "scores 1-5 per appeal dimension; label is set by the CLI"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "proposal_id": "p_search_two_failed_tries",
+  "claim_id": "c_search_two_failed_tries",
+  "status": "open",
+  "opened_at": "2026-12-21T03:06:10Z",
+  "target": "beat_sequences",
+  "current": "8-page search blueprints (pilot_library_v1.json absence/threshold, 5-6 and 7-8) give one failed try: commit p4, first_attempt p5, a turn beat (retrace / ask_for_help / insight / find_own_courage) p6, find p7; BeatSequenceValidator.swift fixes the resolution on the penultimate page. Only blueprint_absence_looking_001 and its 7-8 twin (first_attempt + persist) have two. 6-page 3-4 search blueprints have one. P56 v5 A3 (retrace) has none.",
+  "suggested": "Experiment, not a rule (m006: almost every current blueprint would fail): in 8-page search blueprints let p5 and p6 both be failed tries at different places or helpers (as blueprint_absence_looking_001 already does) and fold the turn into the find page; measure with sandbox/measures/2026-12-21.py. For 3-4 (6 pages), consider one more failed try only if the page count allows; for bedtime, keep failed tries out of the last third (m004).",
+  "recommendation": null
+}

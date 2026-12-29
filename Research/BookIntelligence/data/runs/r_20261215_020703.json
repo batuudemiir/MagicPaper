@@ -1,0 +1,58 @@
+{
+  "run_id": "r_20261215_020703",
+  "status": "closed",
+  "started_at": "2026-12-15T02:07:03Z",
+  "finished_at": "2026-12-15T02:17:07Z",
+  "goal": "7-8 yaş bandında cümle tavanı 14'ü yalnız belli sayfa rollerinde (doruk, açıklama, final) açmalı mı? (ContentPrimitives.swift AgeBand.maxSentenceWords, DeterministicValidators.swift)",
+  "query_strategy": [
+    "Story-engine'in açık isteği. Book Dash'te 7-8'e yakın en yoğun metinli yeni kitaplar (2021-2025) + düşündüren kitap Imagine; uzun cümlelerin hangi beat'te toplandığına bakılacak. Book Dash tek yayınevi: istek 2 başka yayınevi istiyor, korpustaki diğer kaynaklarla birlikte ölçülecek."
+  ],
+  "queries": [],
+  "candidates": [],
+  "sources_added": [
+    "s_bookdash_the_window_seat",
+    "s_bookdash_the_memory_tree",
+    "s_bookdash_oyisa_and_the_giant_tree",
+    "s_bookdash_why_the_owl_never_sleeps",
+    "s_bookdash_imagine"
+  ],
+  "works_added": [
+    "w_window_seat_mandoyi",
+    "w_memory_tree_goldridge",
+    "w_oyisa_and_the_giant_tree_madanda",
+    "w_why_the_owl_never_sleeps_mathe",
+    "w_imagine_martins"
+  ],
+  "editions_added": [
+    "e_bookdash_the_window_seat",
+    "e_bookdash_the_memory_tree",
+    "e_bookdash_oyisa_and_the_giant_tree",
+    "e_bookdash_why_the_owl_never_sleeps",
+    "e_bookdash_imagine"
+  ],
+  "analyses_completed": [
+    "w_window_seat_mandoyi.v1",
+    "w_memory_tree_goldridge.v1",
+    "w_oyisa_and_the_giant_tree_madanda.v1",
+    "w_why_the_owl_never_sleeps_mathe.v1",
+    "w_imagine_martins.v1"
+  ],
+  "failures": [],
+  "claims_snapshot_start": {
+    "c_adult_enables_resolution": "LOW",
+    "c_bedtime_closes_circle": "MEDIUM",
+    "c_bedtime_quiet_last_page": "MEDIUM",
+    "c_companion_mirrors_feeling": "LOW",
+    "c_fear_named_and_supported": "HYPOTHESIS",
+    "c_length_twelve_spreads": "LOW",
+    "c_peak_in_last_third": "MEDIUM",
+    "c_picture_only_information": "MEDIUM",
+    "c_picture_tells_reader_first": "MEDIUM",
+    "c_repeated_line": "LOW",
+    "c_sentence_length": "LOW",
+    "c_spread_end_hook": "MEDIUM"
+  },
+  "confidence_changes": [],
+  "new_claims": [],
+  "summary": "Story-engine'in 7-8 cümle tavanı sorusu için 5 Book Dash kitabı okundu (hiçbiri 7-8 değil); 14'ü aşan cümleler kitaplarda hiçbir bantta tek bir sayfa rolünde toplanmıyor, rol kapısı desteklenmiyor. 7-8 tavanının yükseltilmesi için kanıt 3 kitapta kalıyor; Mac'te StoryWeaver Level 3-4 okunmalı. Çocuk verisi yok."
+}

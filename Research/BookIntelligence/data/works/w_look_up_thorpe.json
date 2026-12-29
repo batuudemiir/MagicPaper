@@ -1,0 +1,65 @@
+{
+  "work_id": "w_look_up_thorpe",
+  "title": "Look up!",
+  "creators": [
+    {
+      "name": "Sarah McGregor",
+      "role": "editor"
+    },
+    {
+      "name": "Lauren Nel",
+      "role": "designer"
+    },
+    {
+      "name": "Jen Thorpe",
+      "role": "author"
+    }
+  ],
+  "first_publication_year": 2021,
+  "original_language": "en",
+  "external_ids": {
+    "bookdash": "look-up",
+    "isbn": "978-1-77632-414-9"
+  },
+  "classification": {
+    "age_band": "3-4",
+    "age_band_basis": "analyst",
+    "story_types": [
+      "nature",
+      "discovery",
+      "concept"
+    ],
+    "structures": [
+      "repeated-pattern",
+      "episodic"
+    ],
+    "tones": [
+      "calm",
+      "reflective"
+    ],
+    "visual_style": [
+      "picture-book-heavy"
+    ],
+    "age_band_confidence": "LOW",
+    "age_band_note": "Book Dash publishes no per-book band. Placed by the analyst at 3-4: 100 words, a point-and-name list without a problem."
+  },
+  "protagonist": {
+    "kind": "group",
+    "gender": "multiple"
+  },
+  "evidence": {
+    "popularity": [],
+    "quality": [],
+    "adult_interpretation": []
+  },
+  "content_flags": [],
+  "age_suitability": {
+    "magicpaper": "suitable",
+    "notes": "OBSERVED: no peril, curve flat at 2-3 of 5 (about 1-2 on the engine 0-3 scale), ends asleep; 100 words. INFERRED: band 3-4, a point-and-name book. Not framed as a bedtime story at the start, but its close would fit one."
+  },
+  "editions": [
+    "e_bookdash_look_up"
+  ],
+  "rejected": null,
+  "created_at": "2026-12-29T02:12:03Z"
+}

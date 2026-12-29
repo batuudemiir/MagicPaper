@@ -1,0 +1,71 @@
+{
+  "work_id": "w_oyisa_and_the_giant_tree_madanda",
+  "title": "Oyisa and the Giant Tree",
+  "creators": [
+    {
+      "name": "Lisa Borman",
+      "role": "designer"
+    },
+    {
+      "name": "Kaylyn Taljaard",
+      "role": "illustrator"
+    },
+    {
+      "name": "Vuyolwethu Madanda",
+      "role": "author"
+    },
+    {
+      "name": "Kelly Norwood-Young",
+      "role": "editor"
+    }
+  ],
+  "first_publication_year": 2024,
+  "original_language": "en",
+  "external_ids": {
+    "bookdash": "oyisa-and-the-giant-tree",
+    "isbn": "978-1-77632-584-9"
+  },
+  "classification": {
+    "age_band": "5-6",
+    "age_band_basis": "analyst",
+    "story_types": [
+      "imagination",
+      "nature",
+      "adventure",
+      "discovery"
+    ],
+    "structures": [
+      "home-away-home",
+      "event-driven"
+    ],
+    "tones": [
+      "whimsical",
+      "energetic",
+      "warm"
+    ],
+    "visual_style": [
+      "illustration+short-text"
+    ],
+    "age_band_confidence": "LOW",
+    "age_band_note": "Book Dash publishes no per-book band; placed by the analyst from text metrics (188 words, mean sentence 7.2 words, longest 14) and content (magic tree fantasy, seed-to-plant cause). Also readable aloud to 3-4; not a 7-8 book."
+  },
+  "protagonist": {
+    "kind": "child",
+    "gender": "female"
+  },
+  "evidence": {
+    "popularity": [],
+    "quality": [],
+    "adult_interpretation": []
+  },
+  "content_flags": [],
+  "age_suitability": {
+    "magicpaper": "suitable",
+    "notes": "A girl spits out seeds, a tree magically lifts her high, and she plays her way down; no fear is shown, she enjoys it. Being high in a tree is fantasy, not presented as a stunt to copy. Peak research intensity 4 of 5 (about 2 on the engine's 0-3 scale, m001). The worm companion and her calm face are picture-only (m005)."
+  },
+  "editions": [
+    "e_bookdash_oyisa_and_the_giant_tree"
+  ],
+  "rejected": null,
+  "created_at": "2026-12-15T02:11:23Z"
+}

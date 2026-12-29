@@ -1,0 +1,401 @@
+{
+  "work_id": "w_tortoise_finds_his_home_fowler",
+  "analysis_version": "1",
+  "edition_id": "e_bookdash_tortoise_finds_his_home",
+  "status": "complete",
+  "analyst": "book-research",
+  "analyzed_at": "2026-12-21T03:00:53Z",
+  "completeness": "full",
+  "summary_paraphrase": "Tortoise wanders the veld looking for his house. He asks Snail, Sparrow, Ladybird and Mouse in turn whether they have seen it; each says no, offers to help and climbs onto his back, and each time they search and find nothing while the sun sinks and the wind rises. A storm breaks, the wind blows the helpers off his back, and when hail starts Tortoise pulls into his shell in fright, finds it warm and cosy, and realises that his house was with him all along. The friends shelter under it too.",
+  "beats": [
+    {
+      "beat": "DESIRE",
+      "start_page": 1,
+      "end_page": 1,
+      "intensity": 2,
+      "function": "the goal is named: Tortoise is looking for his house"
+    },
+    {
+      "beat": "FIRST_ATTEMPT",
+      "start_page": 2,
+      "end_page": 2,
+      "intensity": 2,
+      "function": "failed station 1: Snail has not seen it, joins; search finds nothing (sun high)"
+    },
+    {
+      "beat": "ESCALATION",
+      "start_page": 3,
+      "end_page": 4,
+      "intensity": 2,
+      "function": "failed station 2: Sparrow has not seen it, joins after flying too fast; nothing (sun lower)"
+    },
+    {
+      "beat": "ESCALATION",
+      "start_page": 5,
+      "end_page": 6,
+      "intensity": 2,
+      "function": "failed station 3: Ladybird has not seen it, joins; nothing (breeze)"
+    },
+    {
+      "beat": "COMPLICATION",
+      "start_page": 7,
+      "end_page": 8,
+      "intensity": 3,
+      "function": "failed station 4: Mouse has not seen it, joins with his flowers; nothing; wind and Tortoise's tiredness"
+    },
+    {
+      "beat": "CLIMAX",
+      "start_page": 9,
+      "end_page": 10,
+      "intensity": 4,
+      "function": "the storm: everyone asks where the house is; the wind blows the helpers off"
+    },
+    {
+      "beat": "TURN",
+      "start_page": 11,
+      "end_page": 11,
+      "intensity": 4,
+      "function": "hail frightens Tortoise into his shell, where it is warm and cosy: the insight"
+    },
+    {
+      "beat": "SOLUTION",
+      "start_page": 11,
+      "end_page": 11,
+      "intensity": 4,
+      "function": "the find: his shell is his house"
+    },
+    {
+      "beat": "ENDING",
+      "start_page": 12,
+      "end_page": 12,
+      "intensity": 4,
+      "function": "the helpers shelter under the shell and name it his house"
+    }
+  ],
+  "beat_positions": {
+    "DESIRE": 0.0,
+    "FIRST_ATTEMPT": 0.091,
+    "ESCALATION": 0.182,
+    "COMPLICATION": 0.545,
+    "CLIMAX": 0.727,
+    "TURN": 0.909,
+    "SOLUTION": 0.909,
+    "ENDING": 1.0
+  },
+  "characters": [
+    {
+      "id": "tortoise",
+      "name": "Tortoise",
+      "role": "protagonist",
+      "age": null,
+      "desire": "to find his house",
+      "fear": "being caught out in the storm without a home",
+      "problem": "he cannot find his house",
+      "change": "from searching outward to discovering the home he carries; from tired carrier to shelter for his friends",
+      "relation_to_protagonist": "self",
+      "humor_source": "looks everywhere for what is on his back",
+      "tension_source": "the storm and the growing load"
+    },
+    {
+      "id": "snail",
+      "name": "Snail",
+      "role": "helper",
+      "desire": "to help",
+      "change": null,
+      "relation_to_protagonist": "first helper; an animal that also carries its house (INFERRED irony)",
+      "humor_source": "a house-carrier helping to look for a house"
+    },
+    {
+      "id": "sparrow",
+      "name": "Sparrow",
+      "role": "helper",
+      "desire": "to help",
+      "change": "from flying off too fast to riding along",
+      "relation_to_protagonist": "second helper",
+      "humor_source": "too fast for the search party"
+    },
+    {
+      "id": "ladybird",
+      "name": "Ladybird",
+      "role": "helper",
+      "desire": "to help",
+      "change": null,
+      "relation_to_protagonist": "third helper"
+    },
+    {
+      "id": "mouse",
+      "name": "Mouse",
+      "role": "helper",
+      "desire": "to help, without leaving his daisies",
+      "change": null,
+      "relation_to_protagonist": "fourth helper",
+      "humor_source": "insists on bringing his daisy chain"
+    }
+  ],
+  "protagonist_agency": 3,
+  "emotional_curve": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    3,
+    3,
+    4,
+    4,
+    4
+  ],
+  "humor_notes": "Dramatic irony: the listener sees Tortoise's shell on every page while he searches for his house; Snail, who carries her own shell, helps look. Small character jokes (Sparrow too fast, Mouse and his daisies, 'you lot are heavy').",
+  "repetition": [
+    {
+      "type": "phrase",
+      "description": "The same exchange at every station: are you looking for something / yes, my house, have you seen it / no, but I'll help you look",
+      "pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "functions": [
+        "participation",
+        "anticipation",
+        "rhythm"
+      ],
+      "effective": true,
+      "why": "a listener can say the answer before it is read; the reliable 'no' keeps the search open"
+    },
+    {
+      "type": "cumulative",
+      "description": "The list of riders grows by one at each station and is recited in full",
+      "pages": [
+        2,
+        4,
+        6,
+        8,
+        9,
+        10
+      ],
+      "functions": [
+        "participation",
+        "memory",
+        "humor"
+      ],
+      "effective": true,
+      "why": "the growing pile makes the failed searches feel like progress (more friends) and sets up the wind blowing them all off"
+    },
+    {
+      "type": "structure",
+      "description": "Each failed search ends on a weather or time marker (sun high, sun lower, breeze, swirling wind), building toward the storm",
+      "pages": [
+        2,
+        4,
+        6,
+        8,
+        9
+      ],
+      "functions": [
+        "anticipation"
+      ],
+      "effective": true,
+      "why": "the failures are not flat: each one moves the clock and the weather on, so the repetition escalates"
+    },
+    {
+      "type": "callback",
+      "description": "The despairing 'where is my house' becomes 'here is my house', first from Tortoise then from the friends",
+      "pages": [
+        9,
+        11,
+        12
+      ],
+      "functions": [
+        "memory",
+        "comfort"
+      ],
+      "effective": true,
+      "why": "the question and its answer mirror each other in the same form, a tidy close"
+    }
+  ],
+  "visual_storytelling": {
+    "available": true,
+    "notes": [
+      "OBSERVED: the shell, Tortoise's house, is visible on every page; the picture tells the listener the answer the text withholds.",
+      "OBSERVED: the next helper is sometimes drawn before the text meets them (Ladybird on page 4).",
+      "OBSERVED: the riders pile up visibly; on page 8 the mouse hangs off the back with his garland.",
+      "OBSERVED: page 9 shrinks the group to a speck under a huge sky; page 11 fills the spread with rain around the closed shell.",
+      "OBSERVED: the last image puts all four helpers dry under the shell; the facing page is white with one line."
+    ]
+  },
+  "strengths": [
+    "four failed stations with one repeated exchange, easy to join in",
+    "each failure moves time and weather on, so the repetition escalates",
+    "the answer is in plain sight in every picture",
+    "the find comes from the protagonist's own body and reflex, not from a helper",
+    "the helpers end sheltered by the thing they were helping to find"
+  ],
+  "weaknesses": [
+    "the find is caused by fright, not a choice; Tortoise realises rather than acts",
+    "the helpers never contribute anything to the search beyond company and weight",
+    "the storm in the last third makes it a poor fit for bedtime without softening"
+  ],
+  "anti_patterns": [],
+  "child_appeal_heuristic": {
+    "label": "Research heuristic — not validated",
+    "scores": {
+      "curiosity": 3,
+      "humor": 4,
+      "participation": 5,
+      "emotional_identification": 3,
+      "surprise": 4,
+      "character_warmth": 4,
+      "agency": 3,
+      "visual_novelty": 3,
+      "predictability_balance": 5,
+      "resolution_satisfaction": 5
+    },
+    "rationale": "Scores are the analyst's reading of the pages, not observations of children."
+  },
+  "content_flags": [
+    "peril"
+  ],
+  "age_suitability": {
+    "magicpaper": "suitable",
+    "notes": "OBSERVED: mild peril: a thunderstorm with hail, and the wind blows the small friends off Tortoise's back; no one is shown hurt and all end sheltered and smiling. Peak research intensity 4 of 5 (pages 10-11), about 2 on the engine's 0-3 scale; the long search middle is 2 of 5, about 1 on 0-3. The storm sits in the last third, so for bedtime (m004) the storm would need softening; the final sheltered image is calm. Placed by the analyst at 5-6: 465 words, a cumulative pattern, and the punchline (a tortoise's shell is its house) needs the listener to see the joke; it also reads aloud well with 3-4."
+  },
+  "metrics": {
+    "computed_by": "cli",
+    "pages": 12,
+    "total_words": 465,
+    "words_per_page": {
+      "min": 5,
+      "median": 39.5,
+      "max": 81
+    },
+    "mean_sentence_words": 7.5,
+    "longest_sentence": 19,
+    "type_token_ratio": 0.312,
+    "dialogue_ratio": 0.327,
+    "questions": 10,
+    "questions_per_page": 0.83,
+    "direct_address": 13,
+    "sound_words": 0,
+    "lexicon_note": "direct_address and sound_words are lexicon counts: a floor, not a measure. direct_address counts second-person words anywhere, dialogue included — it is not narrator-to-reader address",
+    "repetition": {
+      "repeated_phrases": {
+        "snail and sparrow": 5,
+        "and looked but there was no": 4,
+        "are you looking for something": 4,
+        "but there was no sign of": 4,
+        "for my house have you seen": 4,
+        "have you seen it by any": 4,
+        "haven’t but i’ll help you look": 4,
+        "house have you seen it by": 4,
+        "i haven’t but i’ll help you": 4,
+        "i’m looking for my house have": 4,
+        "looked and looked but there was": 4,
+        "looked but there was no sign": 4,
+        "looking for my house have you": 4,
+        "my house have you seen it": 4,
+        "no i haven’t but i’ll help": 4,
+        "said no i haven’t but i’ll": 4,
+        "snail and sparrow and ladybird": 4,
+        "there was no sign of a": 4,
+        "they looked and looked but there": 4,
+        "was no sign of a house": 4,
+        "you seen it by any chance": 4,
+        "a little later they passed": 3,
+        "and sparrow and ladybird and mouse": 3,
+        "are you looking for something asked": 3,
+        "back they looked and looked but": 3
+      },
+      "refrains": {
+        "have you seen it by any chance": 4,
+        "they looked and looked but there was no sign of a house": 4
+      },
+      "top_sentence_openers": {
+        "tortoise": 6,
+        "the": 6,
+        "he": 5,
+        "are": 4,
+        "yes": 4
+      },
+      "end_rhyme_pairs": 0,
+      "end_rhyme_note": "heuristic: consecutive lines sharing a final two letters"
+    }
+  },
+  "_template_help": {
+    "beats": "[{beat, start_page, end_page, intensity 0-5, function}] — research beats from vocab",
+    "characters": "[{id, name, role, age, personality, desire, fear, goal, problem, strengths, weakness, change, relation_to_protagonist, humor_source, tension_source}]",
+    "repetition": "[{type, description, pages, functions[], effective: true|false|null, why}]",
+    "anti_patterns": "[{id, pages, note}]",
+    "child_appeal_heuristic": "scores 1-5 per appeal dimension; label is set by the CLI"
+  },
+  "craft": {
+    "causal_chain": [
+      {
+        "cause": "Tortoise cannot find his house",
+        "effect": "he searches the veld and asks passers-by",
+        "pages": [
+          1
+        ],
+        "driver": "protagonist"
+      },
+      {
+        "cause": "each animal has not seen it but wants to help",
+        "effect": "each climbs on and they search again, still finding nothing",
+        "pages": [
+          2,
+          8
+        ],
+        "driver": "peer"
+      },
+      {
+        "cause": "time passes and the weather turns",
+        "effect": "a storm breaks and the wind blows the helpers off",
+        "pages": [
+          9,
+          10
+        ],
+        "driver": "nature"
+      },
+      {
+        "cause": "hail frightens Tortoise",
+        "effect": "he pulls into his shell and finds it warm and cosy",
+        "pages": [
+          11
+        ],
+        "driver": "nature"
+      },
+      {
+        "cause": "inside his shell he feels at home",
+        "effect": "he realises the shell is his house",
+        "pages": [
+          11
+        ],
+        "driver": "protagonist"
+      },
+      {
+        "cause": "Tortoise stands over his friends",
+        "effect": "they shelter under his house too",
+        "pages": [
+          12
+        ],
+        "driver": "protagonist"
+      }
+    ],
+    "ending": {
+      "type": "twist",
+      "answers": "where is Tortoise's house",
+      "last_page_move": "the friends under his shell repeat the find in their own words; one quiet line on a white page",
+      "returns_to_opening": true,
+      "pages_after_resolution": 1
+    },
+    "writer_note": "Run the search through four stations with one fixed exchange, and let each failed station move the clock or the weather on so the repetition climbs; then let the answer be something the hero had all along, found in a moment of need. In MagicPaper the child should take the final step by choice (e.g. deciding to look closer at what they carry), and for bedtime replace the storm with dusk and a cosy settling."
+  }
+}

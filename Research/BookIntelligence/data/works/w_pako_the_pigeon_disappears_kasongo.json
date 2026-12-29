@@ -1,0 +1,74 @@
+{
+  "work_id": "w_pako_the_pigeon_disappears_kasongo",
+  "title": "Pako the Pigeon Disappears",
+  "creators": [
+    {
+      "name": "Mandy Collins",
+      "role": "editor"
+    },
+    {
+      "name": "Tukupashya Ally Kasongo",
+      "role": "author"
+    },
+    {
+      "name": "Job Mubinya",
+      "role": "designer"
+    },
+    {
+      "name": "Cristy Zinn",
+      "role": "illustrator"
+    }
+  ],
+  "first_publication_year": 2021,
+  "original_language": "en",
+  "external_ids": {
+    "bookdash": "pako-the-pigeon-disappears",
+    "isbn": "978-1-77623-161-4"
+  },
+  "classification": {
+    "age_band": "3-4",
+    "age_band_basis": "analyst",
+    "story_types": [
+      "animals",
+      "friendship",
+      "helping-others",
+      "family",
+      "emotions"
+    ],
+    "structures": [
+      "lost-and-found",
+      "problem-attempt-failure-solution",
+      "circular"
+    ],
+    "tones": [
+      "warm",
+      "comforting"
+    ],
+    "visual_style": [
+      "illustration+short-text"
+    ],
+    "age_band_confidence": "LOW",
+    "age_band_note": "Book Dash publishes no per-book band. 205 words, mean sentence 5.7 words, one plain search loop: placed by the analyst at 3-4; usable at 5-6 as a simple model."
+  },
+  "protagonist": {
+    "kind": "child",
+    "gender": "female"
+  },
+  "evidence": {
+    "popularity": [],
+    "quality": [],
+    "adult_interpretation": []
+  },
+  "content_flags": [
+    "peril"
+  ],
+  "age_suitability": {
+    "magicpaper": "suitable",
+    "notes": "Mild peril (bird stuck in a bush, hurt wing, bandaged with the mother's help). Two sisters act together; the cat makes the find."
+  },
+  "editions": [
+    "e_bookdash_pako_the_pigeon_disappears"
+  ],
+  "rejected": null,
+  "created_at": "2026-12-21T02:58:07Z"
+}

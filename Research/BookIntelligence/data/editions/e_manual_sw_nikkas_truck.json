@@ -1,0 +1,15 @@
+{
+  "edition_id": "e_manual_sw_nikkas_truck",
+  "source_id": "s_manual_sw_nikkas_truck",
+  "title": "Nikka's Truck Comes Home",
+  "language": "en",
+  "is_translation": false,
+  "format": "web",
+  "page_boundary_source": "publisher_layout",
+  "text_origin": "analyst_transcription",
+  "external_ids": {},
+  "work_id": "w_nikkas_truck_comes_home_kisana",
+  "pages_count": 17,
+  "content_sha256": "9fd567059a13bb72001c214714a70a96ff07be3d1debcb3ff7e12d57a2963f86",
+  "cache_file": "raw/e_manual_sw_nikkas_truck.txt"
+}

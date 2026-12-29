@@ -1,0 +1,608 @@
+{
+  "work_id": "w_very_busy_day_mukuka",
+  "analysis_version": "1",
+  "edition_id": "e_bookdash_a_very_busy_day",
+  "page_boundary_source": "publisher_layout",
+  "text_stored": true,
+  "pages": [
+    {
+      "page": 1,
+      "spread": false,
+      "text": "Today is a very busy day! Mama and I have lots of things to do and see.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 17,
+        "sentences": 2,
+        "mean_sentence_words": 8.5,
+        "longest_sentence": 11,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 1,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "SETUP",
+      "emotion": "excitement",
+      "emotion_intensity": 2,
+      "characters": [
+        "girl (narrator)",
+        "Mama"
+      ],
+      "location": "home, at the front door",
+      "action": "leaving the house hand in hand",
+      "change": "The narrator announces a busy day out with Mama",
+      "question_created": "What will they do and see?",
+      "page_turn_mechanism": [
+        "anticipation"
+      ],
+      "page_turn_strength": 2,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "girl with a teddy bear and Mama step out of the front door"
+        ],
+        "only_in_image": "The narrator is a small girl with round glasses carrying a teddy bear on her back; a family photo hangs on the wall. Who \"I\" is exists only in the picture.",
+        "functions": [
+          "expression",
+          "environment"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 2,
+      "spread": false,
+      "text": "We walk to the station and find people in a queue. Old people and young people, loud people and quiet people, all going to town.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 25,
+        "sentences": 2,
+        "mean_sentence_words": 12.5,
+        "longest_sentence": 14,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "DISCOVERY",
+      "emotion": "curiosity",
+      "emotion_intensity": 2,
+      "characters": [
+        "girl (narrator)",
+        "Mama"
+      ],
+      "location": "minibus station",
+      "action": "queueing for the minibus",
+      "change": "At the station they join a long queue of many kinds of people heading to town",
+      "question_created": null,
+      "page_turn_mechanism": [
+        "pattern_continuation"
+      ],
+      "page_turn_strength": 2,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "a long crowd beside a minibus, drawn in grey; only the girl and Mama in colour"
+        ],
+        "only_in_image": "The whole crowd is drawn in grey while only the girl and Mama are in colour, so the child can always find them; the crowd includes people in wheelchairs, an old man and a dog the text does not list.",
+        "functions": [
+          "environment",
+          "extends_text",
+          "motif"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [
+        "structure"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 3,
+      "spread": false,
+      "text": "Through the minibus window,\nI see cars driving by.\nFast cars and slow cars,\nbig cars and small cars.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 19,
+        "sentences": 2,
+        "mean_sentence_words": 9.5,
+        "longest_sentence": 10,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "DISCOVERY",
+      "emotion": "curiosity",
+      "emotion_intensity": 2,
+      "characters": [
+        "girl (narrator)",
+        "Mama"
+      ],
+      "location": "inside the minibus",
+      "action": "looking out of the window",
+      "change": "From the minibus window she watches cars of every kind go by",
+      "question_created": null,
+      "page_turn_mechanism": [
+        "pattern_continuation"
+      ],
+      "page_turn_strength": 2,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "inside the minibus, yellow taxis seen through the windows"
+        ],
+        "only_in_image": "The view is from behind the passengers' heads; the passing cars are yellow taxis.",
+        "functions": [
+          "environment",
+          "repeats_text"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [
+        "structure"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 4,
+      "spread": false,
+      "text": "There are so many buildings in town! Tall ones and short ones, glass ones and brick ones, everywhere I look.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 20,
+        "sentences": 2,
+        "mean_sentence_words": 10,
+        "longest_sentence": 13,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 1,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "DISCOVERY",
+      "emotion": "wonder",
+      "emotion_intensity": 3,
+      "characters": [
+        "girl (narrator)"
+      ],
+      "location": "city centre",
+      "action": "looking up",
+      "change": "In town she is surrounded by buildings of every kind",
+      "question_created": null,
+      "page_turn_mechanism": [
+        "visual_surprise"
+      ],
+      "page_turn_strength": 3,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "buildings drawn from below, looking straight up at the sky"
+        ],
+        "only_in_image": "The buildings are drawn from the ground looking straight up at the sky, the child's own point of view; no person is in the picture.",
+        "functions": [
+          "scale",
+          "environment",
+          "energetic_page"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [
+        "structure"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 5,
+      "spread": false,
+      "text": "Mama and I walk in and out of shops.\nShops for clothes and shops for books,\nshops for bags and all sorts of things.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 24,
+        "sentences": 2,
+        "mean_sentence_words": 12,
+        "longest_sentence": 15,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "DISCOVERY",
+      "emotion": "curiosity",
+      "emotion_intensity": 2,
+      "characters": [
+        "girl (narrator)",
+        "Mama"
+      ],
+      "location": "shopping street",
+      "action": "visiting shops",
+      "change": "They go in and out of many kinds of shops",
+      "question_created": null,
+      "page_turn_mechanism": [
+        "pattern_continuation"
+      ],
+      "page_turn_strength": 2,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "four shop fronts"
+        ],
+        "only_in_image": "Four shop fronts, each with a picture sign (book, T-shirt, bag, elephant toy) that a non-reader can name.",
+        "functions": [
+          "environment",
+          "repeats_text"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [
+        "structure"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 6,
+      "spread": false,
+      "text": "Mama tries on some shoes.\nRed shoes and green shoes,\nhigh shoes and low shoes.\nSHOP",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 16,
+        "sentences": 3,
+        "mean_sentence_words": 5.33,
+        "longest_sentence": 10,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "DISCOVERY",
+      "emotion": "humor",
+      "emotion_intensity": 2,
+      "characters": [
+        "Mama"
+      ],
+      "location": "shoe shop",
+      "action": "Mama tries on boots",
+      "change": "Mama tries on shoes of every kind",
+      "question_created": null,
+      "page_turn_mechanism": [
+        "pattern_continuation"
+      ],
+      "page_turn_strength": 2,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "Mama on a bench trying boots; a wall of many shoes"
+        ],
+        "only_in_image": "A wall of shoes includes ice skates and cleats; Mama looks pleased with herself in tall boots.",
+        "functions": [
+          "joke",
+          "extends_text"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [
+        "character_behavior"
+      ],
+      "repetition": [
+        "structure"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 7,
+      "spread": false,
+      "text": "Hello!\nBonjour!\nOla!\nJambo!",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 4,
+        "sentences": 4,
+        "mean_sentence_words": 1,
+        "longest_sentence": 1,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 4,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "DISCOVERY",
+      "emotion": "belonging",
+      "emotion_intensity": 3,
+      "characters": [
+        "girl (narrator)",
+        "Mama"
+      ],
+      "location": "busy street",
+      "action": "exchanging greetings",
+      "change": "On a busy street people greet them in four languages",
+      "question_created": null,
+      "page_turn_mechanism": [
+        "new_information"
+      ],
+      "page_turn_strength": 2,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "a busy street; greetings in several languages in speech bubbles"
+        ],
+        "only_in_image": "The only spread whose words are all speech bubbles; who says which greeting (an artist, a guitarist, a man in a cap) is shown only in the picture. The girl and Mama are again the only coloured figures among grey passers-by.",
+        "functions": [
+          "extends_text",
+          "expression",
+          "environment"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 8,
+      "spread": false,
+      "text": "",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 0,
+        "sentences": 0,
+        "mean_sentence_words": 0,
+        "longest_sentence": 0,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "DISCOVERY",
+      "emotion": "calm",
+      "emotion_intensity": 1,
+      "characters": [
+        "girl (narrator)",
+        "Mama"
+      ],
+      "location": "city park",
+      "action": "resting and eating",
+      "change": "Wordless: a picnic in a crowded park; she eats an ice cream beside Mama and her teddy",
+      "question_created": null,
+      "page_turn_mechanism": [
+        "none"
+      ],
+      "page_turn_strength": null,
+      "page_turn_note": "Wordless spread; no text to carry a turn.",
+      "illustration": {
+        "available": true,
+        "notes": [
+          "picnic in a park; girl eats ice cream beside Mama and her teddy among many people"
+        ],
+        "only_in_image": "The whole spread is picture only: swings, a reader on a bench, a guitar player, a snail; the teddy has its own juice box. The quietest moment of the day sits in the middle of the book.",
+        "functions": [
+          "quiet_page",
+          "mood",
+          "joke",
+          "environment"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [
+        "character_behavior"
+      ],
+      "repetition": [],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 9,
+      "spread": false,
+      "text": "In a big store, we fill a trolley with food.\nBoxes of cereal, and sacks of fruit.\nBags of flour and bottles of juice.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 24,
+        "sentences": 3,
+        "mean_sentence_words": 8,
+        "longest_sentence": 10,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 0,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "DISCOVERY",
+      "emotion": "joy",
+      "emotion_intensity": 2,
+      "characters": [
+        "girl (narrator)",
+        "Mama"
+      ],
+      "location": "supermarket",
+      "action": "riding on the trolley",
+      "change": "In a big store they fill a trolley with food",
+      "question_created": null,
+      "page_turn_mechanism": [
+        "pattern_continuation"
+      ],
+      "page_turn_strength": 2,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "girl rides on a full trolley, Mama's hands on the handle"
+        ],
+        "only_in_image": "The girl rides perched on the trolley, held by Mama's hands; her teddy sits among the groceries.",
+        "functions": [
+          "expression",
+          "extends_text"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [
+        "structure"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 10,
+      "spread": false,
+      "text": "Mama shows me the toys and asks me to choose! There are soft toys and round toys, loud toys and fast toys.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 22,
+        "sentences": 2,
+        "mean_sentence_words": 11,
+        "longest_sentence": 12,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 1,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "DESIRE",
+      "emotion": "anticipation",
+      "emotion_intensity": 3,
+      "characters": [
+        "girl (narrator)",
+        "Mama"
+      ],
+      "location": "toy shop",
+      "action": "choosing a toy",
+      "change": "Mama lets her choose a toy from many kinds",
+      "question_created": "Which toy will she choose?",
+      "page_turn_mechanism": [
+        "question"
+      ],
+      "page_turn_strength": 3,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "a grid of many toys"
+        ],
+        "only_in_image": "A grid of toys (kite, rocket, trumpet, keyboard, teddies, skateboard); her choice is never shown.",
+        "functions": [
+          "environment",
+          "repeats_text"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [
+        "structure"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 11,
+      "spread": false,
+      "text": "Today we’ve bought lots of things!\nBags of food and bags of clothes.\nA pair of shoes and even some treats.",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 21,
+        "sentences": 3,
+        "mean_sentence_words": 7,
+        "longest_sentence": 8,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 1,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "ENDING",
+      "emotion": "joy",
+      "emotion_intensity": 2,
+      "characters": [
+        "girl (narrator)",
+        "Mama"
+      ],
+      "location": "taxi home",
+      "action": "riding home with bags",
+      "change": "Riding home in a taxi, she lists what they bought, mentioning treats but not her toy",
+      "question_created": null,
+      "page_turn_mechanism": [
+        "anticipation"
+      ],
+      "page_turn_strength": 2,
+      "page_turn_note": null,
+      "illustration": {
+        "available": true,
+        "notes": [
+          "girl and Mama ride home in a taxi with bags in the boot"
+        ],
+        "only_in_image": "The taxi boot is stuffed with bags; the city skyline from the cover is behind them.",
+        "functions": [
+          "expression",
+          "motif"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [
+        "callback"
+      ],
+      "label": "OBSERVED"
+    },
+    {
+      "page": 12,
+      "spread": false,
+      "text": "Back at home, in our quiet house, I take out the special gift that Mama bought just for me!",
+      "metrics": {
+        "computed_by": "cli",
+        "words": 19,
+        "sentences": 1,
+        "mean_sentence_words": 19,
+        "longest_sentence": 19,
+        "dialogue_ratio": 0.0,
+        "questions": 0,
+        "exclamations": 1,
+        "direct_address": 0,
+        "sound_words": 0
+      },
+      "beat": "EMOTIONAL_PAYOFF",
+      "emotion": "anticipation",
+      "emotion_intensity": 3,
+      "characters": [
+        "girl (narrator)"
+      ],
+      "location": "home",
+      "action": "opening a box on the floor",
+      "change": "Home in the quiet house, she takes out the special gift Mama bought just for her",
+      "question_created": "What is the gift?",
+      "page_turn_mechanism": [
+        "none"
+      ],
+      "page_turn_strength": null,
+      "page_turn_note": "Last story page; followed by a pattern endpaper and a trolley vignette (both skipped).",
+      "illustration": {
+        "available": true,
+        "notes": [
+          "girl kneels and opens a white box; the gift itself is not shown"
+        ],
+        "only_in_image": "She bends over an opened white box but the picture does not show what is in it; the teddy peeks over her shoulder. The endpaper that follows is a pattern of the toys and shoes seen earlier.",
+        "functions": [
+          "mood",
+          "expression",
+          "quiet_page"
+        ]
+      },
+      "source_leaves": null,
+      "humor": [],
+      "repetition": [],
+      "label": "OBSERVED"
+    }
+  ]
+}

@@ -3,6 +3,15 @@ import StoryEngine
 @testable import MagicPaper
 
 final class ReviewedDiscoveryArtPolicyTests: XCTestCase {
+    /// Arabalar'ın üç mekânı da araba kapağını alır (26 Aralık 2026).
+    func testCarSettingsUseTheCarCover() throws {
+        let settings = try ContentCatalogLoader().load().catalog.settings.filter { $0.tags.contains("car") }
+        XCTAssertEqual(settings.count, 3)
+        for setting in settings {
+            XCTAssertEqual(MP.World.from(settingTags: setting.tags), .araba, setting.id.rawValue)
+        }
+    }
+
     func testExpansionAuthorizesEverySubjectSourceAndRecallWithCoupledAsset() throws {
         let policy = try XCTUnwrap(ReviewedDiscoveryArtPolicy.bundled)
         let catalog = try ContentCatalogLoader().load().catalog
