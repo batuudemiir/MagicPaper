@@ -1,0 +1,65 @@
+import XCTest
+@testable import MagicPaper
+
+/// Düzen cihaz adına değil, eldeki genişliğe göre seçilir (30 Aralık 2026).
+final class PageWidthTests: XCTestCase {
+
+    /// SE, 18 Pro, 18 Pro Max, kapalı iPhone Duo; açık Duo'nun dikeyi, iPad mini;
+    /// açık Duo'nun yatayı, iPad Pro'nun dikeyi ve yatayı.
+    private let phones: [CGFloat] = [375, 402, 440, 466]
+    private let middles: [CGFloat] = [669, 744]
+    private let wides: [CGFloat] = [951, 1032, 1376]
+
+    private func shelf(_ page: CGFloat, large: Bool = false) -> Int {
+        PageWidth.coverColumns(content: page - 2 * PageWidth.gutter(page, column: PageWidth.shelfColumn), largeText: large)
+    }
+
+    func testShelfTakesMoreCoversAsThePageWidens() {
+        XCTAssertEqual(phones.map { shelf($0) }, [3, 3, 3, 3])
+        XCTAssertEqual(middles.map { shelf($0) }, [4, 4])
+        XCTAssertEqual(wides.map { shelf($0) }, [6, 6, 6])
+    }
+
+    func testLargestTextHalvesTheColumns() {
+        XCTAssertEqual(shelf(402, large: true), 2)
+        XCTAssertEqual(shelf(669, large: true), 2)
+        XCTAssertEqual(shelf(1032, large: true), 3)
+    }
+
+    func testPhonesKeepTheirGutter() {
+        for width in phones {
+            XCTAssertEqual(PageWidth.gutter(width), MPSpacing.screenH, "\(width)")
+        }
+    }
+
+    func testTextStaysInACentredColumnOnWideScreens() {
+        for width in middles + wides {
+            XCTAssertEqual(width - 2 * PageWidth.gutter(width), PageWidth.textColumn, accuracy: 0.001, "\(width)")
+        }
+    }
+
+    func testBookCoversKeepAHandySizeOnEveryScreen() {
+        for column in [PageWidth.textColumn, PageWidth.shelfColumn] {
+            for width in phones + middles + wides {
+                let cover = PageWidth.coverWidth(page: width, column: column, gap: MPSpacing.md, largeText: false)
+                XCTAssertGreaterThanOrEqual(cover, 100, "\(width)")
+                XCTAssertLessThanOrEqual(cover, 170, "\(width)")
+            }
+        }
+    }
+
+    func testTodaysPhonesDrawTheSkyAsBefore() {
+        for size in [CGSize(width: 375, height: 667), CGSize(width: 402, height: 874),
+                     CGSize(width: 440, height: 956), CGSize(width: 402, height: 300)] {
+            XCTAssertEqual(PageWidth.worldUnit(size), size.width / 282, accuracy: 0.001, "\(size)")
+        }
+    }
+
+    func testLowCloudsStayOnScreenWhenTheScreenIsWide() {
+        for size in [CGSize(width: 466, height: 678), CGSize(width: 669, height: 951), CGSize(width: 951, height: 669),
+                     CGSize(width: 1032, height: 1376), CGSize(width: 1376, height: 1032)] {
+            // En alttaki bulut tepenin 165 birim üstünde; gök en az ekranın yarısı.
+            XCTAssertLessThan(165 * PageWidth.worldUnit(size), size.height / 2, "\(size)")
+        }
+    }
+}

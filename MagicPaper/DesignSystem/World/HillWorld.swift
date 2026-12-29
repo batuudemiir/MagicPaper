@@ -95,7 +95,7 @@ private struct HillSky: View, Animatable {
         TimelineView(.animation(minimumInterval: MP.M.RagiBeat.frame, paused: !lively)) { timeline in
             let t = lively ? timeline.date.timeIntervalSinceReferenceDate : 0
             Canvas { context, size in
-                let unit = size.width / 282
+                let unit = PageWidth.worldUnit(size)
                 let base = max(top, size.height * 0.5)
                 // Hareket azaltıldığında tepe dönmez; bulut ortada, balonun arkasında kalmasın.
                 let aside = !lively && turn == 0 ? 0.175 : 0
@@ -173,7 +173,7 @@ private struct HillPlants: View, Animatable {
         TimelineView(.animation(minimumInterval: MP.M.RagiBeat.frame, paused: !lively)) { timeline in
             let t = lively ? timeline.date.timeIntervalSinceReferenceDate : 0
             Canvas { context, size in
-                let unit = size.width / 282
+                let unit = PageWidth.worldUnit(size)
                 for item in Self.items {
                     let q = HillGeometry.wrap(item.angle - turn)
                     guard abs(q) < 0.42 else { continue }

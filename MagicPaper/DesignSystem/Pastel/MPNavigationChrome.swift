@@ -134,6 +134,7 @@ struct KidTabBar: View {
         // Sistem sekme çubuğu gibi: yazı en fazla xLarge büyür, daha büyük
         // boyutta basılı tutunca büyük içerik görüntüleyici adı gösterir.
         .dynamicTypeSize(...DynamicTypeSize.xLarge)
+        .frame(maxWidth: PageWidth.bar)
         .padding(.horizontal, MP.S.x5)
     }
 

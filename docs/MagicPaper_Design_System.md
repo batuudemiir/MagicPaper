@@ -241,7 +241,8 @@ sisteminin alanı değil.
 **Not:** doğrulama sırasında `DeviceHelper`'ın **tamamının** ölü olduğu görüldü —
 `adaptivePadding` ve `minTouchSize` de dahil olmak üzere dosyadaki her referans
 dosyanın kendi içinde. Yalnızca istenen `adaptiveFont` kaldırıldı; dosyanın tümüyle
-silinmesi ayrı bir karar (§7).
+silinmesi ayrı bir karar (§7). 30 Aralık 2026'da silindi: yerleşim cihaz adına değil
+genişliğe bakar (`PageWidth`).
 
 ### 6.3 `Views/SimpleSubscriptionView.swift` sistem dışı ama canlı
 
@@ -274,7 +275,7 @@ araya renk eklemek kayıtlı profillerin rengini kaydırır. Yeni renk yalnızca
 
 1. ~~**Karar:** `PremiumComponents.swift` + 2 ölü ekran silinsin mi?~~ ✅ **yapıldı**
    (§6.1, §6.2) — 1.399 satır silindi, build doğrulandı.
-2. **Yeni:** `DeviceHelper` tamamen ölü — dosya büsbütün silinsin mi? (§6.2.1)
+2. ~~**Yeni:** `DeviceHelper` tamamen ölü — dosya büsbütün silinsin mi?~~ ✅ **silindi** (§6.2.1)
    Beraberinde öksüz kalan `TextStoryManager` + `TextStory` de değerlendirilmeli.
 3. `MPLoadingState` ve `MPErrorState` bileşenleri — şu an ikisi de yok.
 4. 54 `MPIcon` çağrısını `MP.G` ölçeğine oturt (görsel onay gerekir).

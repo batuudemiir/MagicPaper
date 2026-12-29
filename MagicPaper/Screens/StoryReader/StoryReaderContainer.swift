@@ -22,6 +22,8 @@ struct StoryReaderContainer<Page: View>: View {
     var onHold: ((CGPoint) -> Void)? = nil
 
     @State private var touch = ReaderTouch()
+    /// Sayfanın genişliği: kenara dokunma ekrana değil sayfaya göre.
+    @State private var width: CGFloat = 0
 
     var body: some View {
         if MagicPaperPageTurnConfiguration.useCustomRenderer {
@@ -33,7 +35,6 @@ struct StoryReaderContainer<Page: View>: View {
                     .contentShape(Rectangle())
                     .onTapGesture(coordinateSpace: .local) { location in
                         guard !touch.held else { return }
-                        let width = UIScreen.main.bounds.width
                         let edgeTapWidth = width * MagicPaperPageTurnConfiguration.edgeTapWidthRatio
                         if location.x < edgeTapWidth {
                             if model.leafIndex > 0 { 
@@ -62,6 +63,7 @@ struct StoryReaderContainer<Page: View>: View {
                     )
                 }
                 .modifier(ReaderHold(touch: touch, onHold: onHold))
+                .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { width = $0 }
                 .onChange(of: model.turnRequest) { _, request in
                     guard let request else { return }
                     withAnimation(MP.M.easeOut) { _ = model.go(toLeaf: request.leaf) }

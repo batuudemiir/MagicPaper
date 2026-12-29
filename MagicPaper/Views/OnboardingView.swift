@@ -62,6 +62,8 @@ struct OnboardingView: View {
     @State private var bookShown: Bool
     @State private var nameSettled: Bool
     @State private var letters: [FlyingLetter] = []
+    /// Sahnenin boyu: harfler oradan uçar.
+    @State private var sceneSize = CGSize.zero
     @State private var friendsHere: Bool
     /// Her arkadaşın kaç kez oynadığı, çarktaki sırasıyla.
     @State private var friendMoves: [Int: Int] = [:]
@@ -179,6 +181,7 @@ struct OnboardingView: View {
                     scene(size: full.size, insets: insets)
                 }
             }
+            .onGeometryChange(for: CGSize.self) { $0.size } action: { sceneSize = $0 }
             .ignoresSafeArea()
         }
         .ignoresSafeArea(.keyboard)
@@ -825,7 +828,7 @@ struct OnboardingView: View {
             bookLabel = trimmedName
             return
         }
-        let size = UIScreen.main.bounds.size
+        let size = sceneSize
         let geometry = HillGeometry(size: size)
         let x = size.width * 212 / 282
         let letter = FlyingLetter(
