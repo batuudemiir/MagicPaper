@@ -1,6 +1,1116 @@
 {
   "sourceLanguage": "tr",
   "strings": {
+    "Dalın altında bir şey var. Çevir de bakalım.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "There is something under the branch. Turn it and let's look."
+          }
+        }
+      }
+    },
+    "Buradan ince bir uç görünüyor.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "From here I see a thin tip."
+          }
+        }
+      }
+    },
+    "Buradan yuvarlak bir kıvrım görünüyor.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "From here I see a round curl."
+          }
+        }
+      }
+    },
+    "İki resmi yan yana getirsek?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What if we put the two pictures side by side?"
+          }
+        }
+      }
+    },
+    "İkisi de aynı yaprakmış!": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "They were both the same leaf!"
+          }
+        }
+      }
+    },
+    "İleride bir ağaç var. Hangi taşa basayım?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "There is a tree ahead. Which stone should I step on?"
+          }
+        }
+      }
+    },
+    "Küçük adım. Bu da oldu.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A small step. That works too."
+          }
+        }
+      }
+    },
+    "Orta adım. Sırada ne var?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A middle step. What's next?"
+          }
+        }
+      }
+    },
+    "Hoop! Uzun adım.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hop! A long step."
+          }
+        }
+      }
+    },
+    "Üç adımda geldim.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I got here in three steps."
+          }
+        }
+      }
+    },
+    "Dört adımda geldim.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I got here in four steps."
+          }
+        }
+      }
+    },
+    "Beş adımda geldim.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I got here in five steps."
+          }
+        }
+      }
+    },
+    "Altı adımda geldim.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I got here in six steps."
+          }
+        }
+      }
+    },
+    "Yedi adımda geldim.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I got here in seven steps."
+          }
+        }
+      }
+    },
+    "Benimle yürür müsün? İlk işarete dokun.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Will you walk with me? Tap the first sign."
+          }
+        }
+      }
+    },
+    "Çatallı bir kök. İki koluna bak.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A forked root. Look at its two arms."
+          }
+        }
+      }
+    },
+    "Yuvarlak bir taş.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A round stone."
+          }
+        }
+      }
+    },
+    "Boş bir kuş yuvası.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "An empty bird's nest."
+          }
+        }
+      }
+    },
+    "Aa, mendilim yok! Yolda düşmüş olmalı.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oh, my handkerchief is gone! It must have dropped on the way."
+          }
+        }
+      }
+    },
+    "İki yol var. Gelirken hangisini gördük?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "There are two paths. Which one did we see on the way here?"
+          }
+        }
+      }
+    },
+    "Yine iki yol var. Hangisi tanıdık?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Two paths again. Which one looks familiar?"
+          }
+        }
+      }
+    },
+    "Evet, buradan geçtik.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yes, we came this way."
+          }
+        }
+      }
+    },
+    "Burayı görmedik. Geri dönelim.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "We haven't seen this place. Let's go back."
+          }
+        }
+      }
+    },
+    "Mendilim burada! Yolu sen buldun.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Here is my handkerchief! You found the way."
+          }
+        }
+      }
+    },
+    "Bu benim ezgim. Önce dinle.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This is my tune. Listen first."
+          }
+        }
+      }
+    },
+    "Sıra sende.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your turn."
+          }
+        }
+      }
+    },
+    "Aynısı oldu! Şimdi üç ses var.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Just the same! Now there are three notes."
+          }
+        }
+      }
+    },
+    "Bu da oldu! Sıradaki biraz daha uzun.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You did that one too! The next is a little longer."
+          }
+        }
+      }
+    },
+    "Bir daha çalayım, dinle.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I'll play it again, listen."
+          }
+        }
+      }
+    },
+    "Dört sesi de aklında tuttun. Şimdi sen uydur, ben dinleyeyim.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You remembered all four notes. Now you make one up and I'll listen."
+          }
+        }
+      }
+    },
+    "Dur, bunu ben de çalayım!": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wait, let me play that too!"
+          }
+        }
+      }
+    },
+    "Senin ezgin bu! Dilime takıldı.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This is your tune! It's stuck in my head."
+          }
+        }
+      }
+    },
+    "Feneri yaklaştır, gölge çizgiyi doldursun.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bring the lantern closer so the shadow fills the outline."
+          }
+        }
+      }
+    },
+    "Feneri uzaklaştır, gölge çizgiye sığsın.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Move the lantern away so the shadow fits the outline."
+          }
+        }
+      }
+    },
+    "Kocaman oldu! Fener çok yakın.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It got huge! The lantern is very close."
+          }
+        }
+      }
+    },
+    "Minicik oldu! Fener uzakta kaldı.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It got tiny! The lantern is far away."
+          }
+        }
+      }
+    },
+    "Fener yakınsa gölge kocaman, uzaksa minicik.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "When the lantern is close the shadow is huge, when it is far the shadow is tiny."
+          }
+        }
+      }
+    },
+    "Bir kanadı boya, öbürünü kâğıt yapsın.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paint one wing and let the paper do the other."
+          }
+        }
+      }
+    },
+    "İki kanat aynı oldu!": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The two wings are the same!"
+          }
+        }
+      }
+    },
+    "Uçuyor!": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It's flying!"
+          }
+        }
+      }
+    },
+    "Başıma kondu! Hiç kıpırdamıyorum.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It landed on my head! I'm not moving at all."
+          }
+        }
+      }
+    },
+    "Altı böğürtlen topladım. Hepimize eşit olsun.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I picked six blackberries. Let's share them equally."
+          }
+        }
+      }
+    },
+    "Bir tane.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "One."
+          }
+        }
+      }
+    },
+    "İki tane.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Two."
+          }
+        }
+      }
+    },
+    "Üç tane.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Three."
+          }
+        }
+      }
+    },
+    "Dört tane.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Four."
+          }
+        }
+      }
+    },
+    "Beş tane.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Five."
+          }
+        }
+      }
+    },
+    "Altı tane.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Six."
+          }
+        }
+      }
+    },
+    "Eşit olmadı. En az kimde var?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It isn't equal. Who has the fewest?"
+          }
+        }
+      }
+    },
+    "Herkese iki tane düştü. Afiyet olsun!": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Everyone got two. Enjoy!"
+          }
+        }
+      }
+    },
+    "Bir arkadaş daha geldi! Dört böğürtlen kaldı.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Another friend is here! Four blackberries are left."
+          }
+        }
+      }
+    },
+    "Herkese bir tane düştü. Afiyet olsun!": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Everyone got one. Enjoy!"
+          }
+        }
+      }
+    },
+    "Kâsede hiç kalmadı!": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The bowl is empty!"
+          }
+        }
+      }
+    },
+    "Resimler karışmış. Önce hangisi oldu?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The pictures are mixed up. Which one happened first?"
+          }
+        }
+      }
+    },
+    "Peki sonra?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "And then?"
+          }
+        }
+      }
+    },
+    "Ya en sonunda?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "And at the very end?"
+          }
+        }
+      }
+    },
+    "Sıra karıştı. İnen resimleri yeniden as.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The order got mixed up. Hang the pictures that came down again."
+          }
+        }
+      }
+    },
+    "Masalı baştan sona dizdin.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You put the whole story in order."
+          }
+        }
+      }
+    },
+    "Heceleri sırayla suya koy, üstünden geçeyim.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Put the syllables on the water in order and I'll walk across."
+          }
+        }
+      }
+    },
+    "Kelimeye bak. Sırada hangi hece var?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Look at the word. Which syllable comes next?"
+          }
+        }
+      }
+    },
+    "Geçiyorum!": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I'm crossing!"
+          }
+        }
+      }
+    },
+    "Bir su daha var. Bu kelimeyle geçelim.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "There is one more stream. Let's cross it with this word."
+          }
+        }
+      }
+    },
+    "Kelimenin üstünden yürüdüm!": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I walked across the word!"
+          }
+        }
+      }
+    },
+    "Bir de öbür yana geç": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Look from the other side too"
+          }
+        }
+      }
+    },
+    "Taşlara sen bas": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You step on the stones"
+          }
+        }
+      }
+    },
+    "Dönüş yolunu sen bul": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You find the way back"
+          }
+        }
+      }
+    },
+    "Zilleri sen çal": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You ring the bells"
+          }
+        }
+      }
+    },
+    "Gölgeyi sen büyüt": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You make the shadow grow"
+          }
+        }
+      }
+    },
+    "Kelebeği sen boya": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You paint the butterfly"
+          }
+        }
+      }
+    },
+    "Böğürtlenleri sen paylaştır": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You share the blackberries"
+          }
+        }
+      }
+    },
+    "Resimleri sen sırala": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You put the pictures in order"
+          }
+        }
+      }
+    },
+    "Heceleri sen diz": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You line up the syllables"
+          }
+        }
+      }
+    },
+    "Beş yıldız uyumamış. Dokun, uyusunlar.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Five stars are still awake. Tap them to sleep."
+          }
+        }
+      }
+    },
+    "Beş yıldız da uyudu.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All five stars are asleep."
+          }
+        }
+      }
+    },
+    "Büyük zil, kalın sesli": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Big bell, low sound"
+          }
+        }
+      }
+    },
+    "Orta zil": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Middle bell"
+          }
+        }
+      }
+    },
+    "Küçük zil, ince sesli": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Small bell, high sound"
+          }
+        }
+      }
+    },
+    "Senin ezgin": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your tune"
+          }
+        }
+      }
+    },
+    "Sen çal": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You play"
+          }
+        }
+      }
+    },
+    "Yakın, gölge büyük": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Close, the shadow is big"
+          }
+        }
+      }
+    },
+    "Uzak, gölge küçük": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Far, the shadow is small"
+          }
+        }
+      }
+    },
+    "Ortada": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In the middle"
+          }
+        }
+      }
+    },
+    "Soldan bak": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Look from the left"
+          }
+        }
+      }
+    },
+    "Sağdan bak": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Look from the right"
+          }
+        }
+      }
+    },
+    "Çevir": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Turn"
+          }
+        }
+      }
+    },
+    "İki resmi birleştir": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Join the two pictures"
+          }
+        }
+      }
+    },
+    "Yakın taşa bas": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Step on the near stone"
+          }
+        }
+      }
+    },
+    "Orta taşa bas": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Step on the middle stone"
+          }
+        }
+      }
+    },
+    "Uzak taşa bas": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Step on the far stone"
+          }
+        }
+      }
+    },
+    "Bir taş seç": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pick a stone"
+          }
+        }
+      }
+    },
+    "%@ adım": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Steps: %@"
+          }
+        }
+      }
+    },
+    "Sıradaki işarete yürü": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Walk to the next sign"
+          }
+        }
+      }
+    },
+    "Çatallı kökün yolu": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The path with the forked root"
+          }
+        }
+      }
+    },
+    "Yuvarlak taşın yolu": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The path with the round stone"
+          }
+        }
+      }
+    },
+    "Kuş yuvasının yolu": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The path with the bird's nest"
+          }
+        }
+      }
+    },
+    "Tabelanın yolu": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The path with the signpost"
+          }
+        }
+      }
+    },
+    "Mantarın yolu": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The path with the mushroom"
+          }
+        }
+      }
+    },
+    "Mor benek koy": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add a purple dot"
+          }
+        }
+      }
+    },
+    "Turuncu benek koy": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add an orange dot"
+          }
+        }
+      }
+    },
+    "Sarı benek koy": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add a yellow dot"
+          }
+        }
+      }
+    },
+    "Yeşil benek koy": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add a green dot"
+          }
+        }
+      }
+    },
+    "Katla": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fold"
+          }
+        }
+      }
+    },
+    "Uçur": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Let it fly"
+          }
+        }
+      }
+    },
+    "%@, %@ böğürtlen": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@, blackberries: %@"
+          }
+        }
+      }
+    },
+    "Bir tane ver": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Give one"
+          }
+        }
+      }
+    },
+    "Bir tane geri al": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Take one back"
+          }
+        }
+      }
+    },
+    "1. sırada": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In first place"
+          }
+        }
+      }
+    },
+    "2. sırada": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In second place"
+          }
+        }
+      }
+    },
+    "3. sırada": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In third place"
+          }
+        }
+      }
+    },
+    "Henüz asılmadı": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not hung yet"
+          }
+        }
+      }
+    },
+    "Uyanık yıldız. Uyut": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Awake star. Put it to sleep"
+          }
+        }
+      }
+    },
     "Kaldığın yere dön": {
       "extractionState": "manual",
       "localizations": {

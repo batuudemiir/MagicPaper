@@ -6,7 +6,8 @@ name: Okuma ekranları
 # Görüntüler örnek masaldan gelir, kişisel veri yoktur.
 #
 # Tetik: elle ya da commit mesajında [okuma-ekranlari] (okuyucu) veya
-# [tepe-ekranlari] (menü sayfaları ve sekmeler, birim testleriyle birlikte).
+# [tepe-ekranlari] (menü sayfaları ve sekmeler, birim testleriyle birlikte) veya
+# [oyun-ekranlari] (masal sonu oyunları, sonuna kadar oynanarak).
 on:
   push:
     branches-ignore: [ main ]
@@ -22,7 +23,7 @@ permissions:
 
 jobs:
   ekranlar:
-    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[okuma-ekranlari]') || contains(github.event.head_commit.message, '[tepe-ekranlari]')
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[okuma-ekranlari]') || contains(github.event.head_commit.message, '[tepe-ekranlari]') || contains(github.event.head_commit.message, '[oyun-ekranlari]')
     concurrency:
       group: okuma-ekranlari-${{ github.ref }}-${{ matrix.makine }}
       cancel-in-progress: true
@@ -49,6 +50,7 @@ jobs:
         env:
           HILLS: ${{ inputs.tepe || contains(github.event.head_commit.message, '[tepe-ekranlari]') }}
           WRITE: ${{ contains(github.event.head_commit.message, '[masal-yaz]') }}
+          GAMES: ${{ contains(github.event.head_commit.message, '[oyun-ekranlari]') }}
           SHORT: ${{ contains(github.event.head_commit.message, '[kisa]') }}
         run: |
           DEVICE=$(bash Scripts/ci_snapshot_device.sh)
@@ -72,11 +74,20 @@ jobs:
           if [ "$HILLS" = true ]; then
             UI=MagicPaperUITests/HillPagesUITests
           fi
+          if [ "$GAMES" = true ]; then
+            UI=MagicPaperUITests/StoryGamesUITests
+          fi
           run telefon "$DEVICE" -only-testing:$UI
           SMALL=$(xcrun simctl list devices available | grep "iPhone SE" | grep -oE "[0-9A-F-]{36}" | head -1)
           if [ -z "$SMALL" ]; then
             RUNTIME=$(xcrun simctl list runtimes available | grep iOS | tail -1 | grep -oE "com\.apple\.CoreSimulator\.SimRuntime\.[^ ]+")
             SMALL=$(xcrun simctl create kucuk com.apple.CoreSimulator.SimDeviceType.iPhone-SE-3rd-generation "$RUNTIME") || SMALL=""
+          fi
+          if [ "$GAMES" = true ]; then
+            run birim "$DEVICE" -only-testing:MagicPaperTests/StoryGameRulesTests -only-testing:MagicPaperTests/StoryGamePickTests \
+              -only-testing:MagicPaperTests/StoryGameNewRulesTests -only-testing:MagicPaperTests/MPAppLanguageTests
+            [ -z "$SMALL" ] || run kucuk "$SMALL" -only-testing:$UI -skip-testing:$UI/testLandscapeOpenings
+            exit 0
           fi
           if [ "$HILLS" = true ]; then
             [ -z "$SMALL" ] || run kucuk "$SMALL" -only-testing:$UI/testBFullPagesAndTheirLists -only-testing:$UI/testDLargestTextPages

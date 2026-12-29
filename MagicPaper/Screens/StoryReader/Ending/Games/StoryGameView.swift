@@ -2,14 +2,25 @@ import SwiftUI
 
 /// Oyunun çiziminin bildiği her şey.
 struct StoryGameScene {
-    let cast: EndingCast
+    var cast: EndingCast
     /// Tekrar okumada başlangıç düzenini değiştirir.
     let seed: Int
     let settingID: String?
+    /// Okuyan çocuğun yaşı; bilinmiyorsa `nil`.
+    let age: Int?
+    /// Masalın resimleri ve yeni kelimeleri.
+    let tale: StoryGameTale
     let space: StoryGameSpace
     let safe: EdgeInsets
     /// Hareketi Azalt kapalı mı.
     let lively: Bool
+
+    /// Aynı sahne, başka bir arkadaşla.
+    func with(_ friend: WorldFriend) -> StoryGameScene {
+        var scene = self
+        scene.cast = EndingCast(hero: .friend(friend), mode: cast.mode, childName: "")
+        return scene
+    }
 }
 
 /// Gündüz oyunu: kazanılanların üstünde ayrı bir katman, aynı tepe dünyası. Biten oyun
@@ -19,6 +30,8 @@ struct StoryGameView: View {
     let cast: EndingCast
     let seed: Int
     let settingID: String?
+    var age: Int?
+    var tale = StoryGameTale()
     /// Yaprak güvenli alanı bulamazsa okuyucununki geçerli.
     var readerSafeTop: CGFloat = 0
     let homeTitle: String
@@ -38,8 +51,8 @@ struct StoryGameView: View {
             let safe = insets(outer)
             let size = CGSize(width: outer.size.width,
                               height: outer.size.height + outer.safeAreaInsets.top + outer.safeAreaInsets.bottom)
-            let scene = StoryGameScene(cast: cast, seed: seed, settingID: settingID, space: StoryGameSpace(size: size), safe: safe,
-                                       lively: !reduceMotion && !holdsStill)
+            let scene = StoryGameScene(cast: cast, seed: seed, settingID: settingID, age: age, tale: tale,
+                                       space: StoryGameSpace(size: size), safe: safe, lively: !reduceMotion && !holdsStill)
             ZStack(alignment: .topLeading) {
                 // Boş yere dokunmak ya da sürüklemek sayfayı çevirmez.
                 cast.earnedSky
@@ -74,8 +87,8 @@ struct StoryGameView: View {
         .accessibilityIdentifier("story-game")
         .environmentObject(host)
         .task(id: scenePhase) {
-            // Damlada beklemek işin kendisi, Kâğıt sahnenin yanlışı yok.
-            host.helps = game == .sign
+            // Damlada beklemek işin kendisi; kelebeğin ve Kâğıt sahnenin doğrusu yok.
+            host.helps = ![.drop, .butterfly, .paperStage].contains(game)
             if scenePhase == .active { await host.watch() }
         }
         .onChange(of: host.isDone) { _, done in
@@ -103,7 +116,17 @@ struct StoryGameView: View {
         switch game {
         case .sign: SignGameStage(scene: scene)
         case .drop: DropGameStage(scene: scene)
-        default: PaperStageStage(scene: scene)
+        case .twoSides: TwoSidesGameStage(scene: scene)
+        case .steps: StepsGameStage(scene: scene)
+        case .retrace: RetraceGameStage(scene: scene)
+        case .bells: BellsGameStage(scene: scene)
+        case .shadow: ShadowGameStage(scene: scene)
+        case .butterfly: ButterflyGameStage(scene: scene)
+        case .sharing: SharingGameStage(scene: scene)
+        case .order: OrderGameStage(scene: scene)
+        case .syllables: SyllableGameStage(scene: scene)
+        // Uyku oyunları gece yaprağında oynanır, buraya gelmez.
+        case .paperStage, .blanket, .stars: PaperStageStage(scene: scene)
         }
     }
 }
@@ -121,6 +144,10 @@ struct StoryGameHero: View {
     /// Balonun alt kenarı, birimle; verilmezse kahramanın başının üstü. Verilince araya
     /// başka bir çizim girer: balonun ucu olmaz, yanlış şeyi göstermez.
     var bubbleBottom: Double?
+    /// Balonun solu ayağın bu kadar solunda başlar, birimle.
+    var bubbleLead = 90.0
+    /// Ayağı tepede değilse, birimle: dalda ya da yolda.
+    var y: Double?
 
     @EnvironmentObject private var host: StoryGameHost
     @Environment(\.locale) private var locale
@@ -129,7 +156,7 @@ struct StoryGameHero: View {
     private var tall: CGFloat { scene.space.length(height * scene.cast.hero.height / 142) }
 
     var body: some View {
-        let foot = scene.space.rim(x, hill: hill)
+        let foot = y.map { scene.space.point(x, $0) } ?? scene.space.rim(x, hill: hill)
         ZStack(alignment: .topLeading) {
             EndingHeroFigure(hero: scene.cast.hero, height: tall, move: host.cheer, lively: scene.lively)
                 .contentShape(Rectangle())
@@ -138,7 +165,7 @@ struct StoryGameHero: View {
                 .standing(at: CGPoint(x: foot.x, y: foot.y + 3 * scene.space.unit))
             if let line {
                 // Geniş ekranda balon kahramanla birlikte ortaya gelir.
-                let lead = max(StoryPageView.gutter, foot.x - 90 * scene.space.unit)
+                let lead = max(StoryPageView.gutter, foot.x - bubbleLead * scene.space.unit)
                 WorldBubble(text: MPAppLanguage.interfaceText(line.text, locale: locale), tail: bubbleBottom == nil ? max(MP.S.x6, foot.x - lead) : nil,
                             animated: scene.lively)
                     .accessibilityElement(children: .ignore)

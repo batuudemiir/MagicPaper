@@ -252,7 +252,13 @@ final class StoryGameRulesTests: XCTestCase {
     func testEveryPieceHasArtInTheBundle() {
         for name in ["game_stump_r1", "game_stump_done_r1", "game_plank_line_r1", "game_plank_arrow_r1",
                      "v4_a2_tamamlanmis_isaret_r1", "v4_green_leaf_r1", "v4_round_stopping_stone_r1",
-                     "mp-story-spot-old-lantern-r1"] {
+                     "mp-story-spot-old-lantern-r1", "mp-story-spot-paper-kite-r1", "mp-story-spot-silver-bell-r1",
+                     "mp-story-spot-fallen-nest-r1", "v4_l2_dal_yaprak_ucu_r1", "v4_l2_kivrik_yaprak_arka_r1",
+                     "v4_a1_toprak_siniri_r1", "v4_forked_root_r1", "v4_leaflike_handkerchief_r1",
+                     "v4_bare_low_branch_r1", "v4_blackberry_fruit_r1"] {
+            XCTAssertNotNil(StoryGameArt.url(name), name)
+        }
+        for name in StoryGame.allCases.compactMap(StoryGameCard.artName) {
             XCTAssertNotNil(StoryGameArt.url(name), name)
         }
         for seed in 0...11 {

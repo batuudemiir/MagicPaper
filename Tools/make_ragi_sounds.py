@@ -6,10 +6,11 @@ Kurallar: docs/RAGI.md (Ses bölümü).
 
     python3 Tools/make_ragi_sounds.py
 
-Çıktı: MagicPaper/DesignSystem/Sounds/*.m4a (macOS `afconvert` ile AAC).
+Çıktı: MagicPaper/DesignSystem/Sounds/*.m4a (AAC; macOS `afconvert`, yoksa `ffmpeg`).
 """
 import argparse
 import os
+import shutil
 import subprocess
 import tempfile
 import wave
@@ -143,6 +144,32 @@ INTRO_SOUNDS = {
 }
 
 
+def bell(freq):
+    """Küçük metal zil: uzun sönüm, hafif uyumsuz üst sesler."""
+    t = times(1.5)
+    body = np.sin(2 * np.pi * freq * t) * np.exp(-t * 3.6)
+    body += 0.32 * np.sin(2 * np.pi * freq * 2.01 * t) * np.exp(-t * 5.5)
+    body += 0.16 * np.sin(2 * np.pi * freq * 3.02 * t) * np.exp(-t * 9)
+    return body * np.minimum(t / 0.003, 1.0)
+
+
+# Zil ezgisi oyunu: Do, Mi, Sol. Büyük zil kalın, küçük zil ince.
+BELLS = {
+    "mp_bell_low": (room(bell(523.25)), -11),
+    "mp_bell_mid": (room(bell(659.25)), -12),
+    "mp_bell_high": (room(bell(783.99)), -13),
+}
+
+
+def encode(wav, target):
+    """macOS'ta afconvert, başka yerde ffmpeg."""
+    if shutil.which("afconvert"):
+        command = ["afconvert", wav, target, "-f", "m4af", "-d", "aac", "-b", "96000"]
+    else:
+        command = ["ffmpeg", "-y", "-loglevel", "error", "-i", wav, "-c:a", "aac", "-b:a", "96k", target]
+    subprocess.run(command, check=True)
+
+
 def write_wav(path, samples):
     with wave.open(path, "wb") as f:
         f.setnchannels(1)
@@ -154,8 +181,10 @@ def write_wav(path, samples):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--intro-only", action="store_true", help="Yalnızca açılış seslerini yaz.")
+    parser.add_argument("--bells-only", action="store_true", help="Yalnızca Zil ezgisi oyununun zillerini yaz.")
     args = parser.parse_args()
-    selected = INTRO_SOUNDS if args.intro_only else {**SOUNDS, **INTRO_SOUNDS}
+    selected = (BELLS if args.bells_only else INTRO_SOUNDS if args.intro_only
+                else {**SOUNDS, **INTRO_SOUNDS, **BELLS})
     os.makedirs(OUT, exist_ok=True)
     with tempfile.TemporaryDirectory() as scratch:
         for name, (signal, peak) in selected.items():
@@ -169,7 +198,7 @@ def main():
                 write_wav(target, signal)
             else:
                 target = os.path.join(OUT, name + ".m4a")
-                subprocess.run(["afconvert", wav, target, "-f", "m4af", "-d", "aac", "-b", "96000"], check=True)
+                encode(wav, target)
             rms = 20 * np.log10(np.sqrt(np.mean(signal ** 2)))
             print(f"{name}: {len(signal) / RATE:.2f} sn, tepe {peak} dB, RMS {rms:.1f} dB, {os.path.getsize(target)} bayt")
 
