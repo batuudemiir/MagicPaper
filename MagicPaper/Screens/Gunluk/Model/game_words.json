@@ -53,5 +53,22 @@
   {"id": "56062F8C-6E1A-5255-B3AB-73F2791740B6", "tale": "tilki-ile-karga", "term": "gövde", "surface": "gövde", "meaning": "Ağacın dalları taşıyan kalın bölümü"},
   {"id": "A1E73F92-4A4D-5455-B26E-144669CC2DC6", "tale": "uc-kucuk-domuz", "term": "tuğla", "surface": "tuğla", "meaning": "Duvar örülen, pişmiş toprak parça"},
   {"id": "024ABE85-B038-585F-87D2-BFABD4EE65C9", "tale": "uc-turunclar", "term": "şehzade", "surface": "şehzade", "meaning": "Padişahın oğlu"},
-  {"id": "03D7D812-B33F-50CD-859D-A3B7EA7F3C97", "tale": "uyuyan-guzel", "term": "şölen", "surface": "şölen", "meaning": "Çok kişinin çağrıldığı büyük yemek"}
+  {"id": "03D7D812-B33F-50CD-859D-A3B7EA7F3C97", "tale": "uyuyan-guzel", "term": "şölen", "surface": "şölen", "meaning": "Çok kişinin çağrıldığı büyük yemek"},
+  {"id": "F5D2A88D-CB6D-53A1-80DE-1B9A8CA08977", "tale": "o-thabi-degil-su-aygiri", "term": "tuhaf", "surface": "tuhaf", "meaning": "Alışılmadık, garip"},
+  {"id": "749EA2E1-9B3F-5F81-988D-6CD37D4093E1", "tale": "asansordeki-balkabagi", "term": "denizci", "surface": "denizci", "meaning": "Denizde, gemide çalışan kişi"},
+  {"id": "7621CD2B-6499-589C-A2DC-18C6FFAF8AE1", "tale": "ayse-teyzenin-sapkasi", "term": "kılıf", "surface": "kılıfıyla", "meaning": "Bir eşyanın üstüne geçirilen örtü"},
+  {"id": "8BFCF45A-EEDE-5157-B0F7-B70678446188", "tale": "corabin-teki", "term": "benekli", "surface": "benekli", "meaning": "Üstünde küçük yuvarlaklar olan"},
+  {"id": "D3CD1CD3-9A6E-5AC8-A195-FBF2082CCE34", "tale": "dedemin-kulagi", "term": "örümcek", "surface": "örümcek", "meaning": "Ağ ören sekiz bacaklı hayvan"},
+  {"id": "AE21FBAF-AF77-59B6-96A4-42CDD8B6A320", "tale": "dudugunu-unutan-tren", "term": "lokomotif", "surface": "lokomotife", "meaning": "Treni çeken, önde giden makine"},
+  {"id": "F95CAA4A-0CB3-5982-A5DD-BA58F3049334", "tale": "kac-ay-var", "term": "kubbe", "surface": "kubbeden", "meaning": "Yarım top gibi yuvarlak çatı"},
+  {"id": "DEB51380-444B-5CBD-8198-0FBB5DFA444D", "tale": "kafiye-bulunamadi", "term": "kafiye", "surface": "kafiye", "meaning": "Kelimelerin aynı sesle bitmesi"},
+  {"id": "D917CA5C-D9DD-5578-9916-544330C3BC6A", "tale": "kapiyi-kim-caliyor", "term": "papağan", "surface": "papağan", "meaning": "Duyduğu sesi söyleyebilen renkli kuş"},
+  {"id": "3715C9D5-7F26-534B-868F-BE5A61CCA58D", "tale": "kayip-esya-dolabi", "term": "eldiven", "surface": "eldiven", "meaning": "Üşümesin diye ele giyilen"},
+  {"id": "5D5434F2-D061-5F69-999B-4DE07775E4F2", "tale": "kestanenin-sirti", "term": "yumak", "surface": "yumağını", "meaning": "Top gibi sarılmış ip"},
+  {"id": "5BC0E400-28ED-5353-9CF6-A52E9CC0C523", "tale": "profesor-ayi-uyuyamiyor", "term": "minder", "surface": "minderini", "meaning": "Üstüne oturulan yassı yastık"},
+  {"id": "D5D04D3E-F279-5524-BE82-94E3FBF9A8EA", "tale": "simitci-ile-marti", "term": "lodos", "surface": "lodos", "meaning": "Güneyden esen güçlü rüzgâr"},
+  {"id": "3D581EE0-0AFA-5F5F-A751-AC85B7785E0B", "tale": "simitin-zili", "term": "yosun", "surface": "yosun", "meaning": "Taşın, ağacın üstünde biten yumuşak yeşil bitki"},
+  {"id": "5D32CE77-0372-5584-B1E6-049FC1EE278F", "tale": "tarcinin-burnu", "term": "sırılsıklam", "surface": "sırılsıklam", "meaning": "Baştan aşağı ıslanmış"},
+  {"id": "5BDDD914-4F5B-538A-8E82-C796FAA219E2", "tale": "ust-kattaki-gurultu", "term": "şenlik", "surface": "şenliğinde", "meaning": "Herkesin birlikte eğlendiği gün"},
+  {"id": "E457817D-6D35-5D13-AF1F-CB8C6F1A443D", "tale": "yanlis-adres", "term": "iskele", "surface": "iskelede", "meaning": "Kayıkların yanaştığı yer"}
 ]
