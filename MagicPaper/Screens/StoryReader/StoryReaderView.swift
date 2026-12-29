@@ -177,7 +177,9 @@ struct StoryReaderView: View {
         .animation(MP.M.gated(MP.M.base), value: aaOpen)
         // Çentiksiz telefonda durum çubuğu gizlenince güvenli alan daralır, okunan metin
         // yukarı sıçrardı (26 Aralık 2026); orada çubuk yerinde kalır.
-        .statusBarHidden(!model.controlsVisible && model.readerSafeTop > MP.S.x6)
+        // Tam sayfa resimde saat hiç görünmez: gündüz siyah kalıyor, koyu gökte okunmuyordu.
+        .statusBarHidden((!model.controlsVisible || model.currentPage?.composition == .picture)
+                         && model.readerSafeTop > MP.S.x6)
         // Bütçe biterse okuma yerinde durur: sayfa arkada kalır, üstüne sakin
         // bir kapanış gelir. Masalı yarıda kesmek hoş değil ama bir limitin
         // "masalın sonuna kadar" beklemesi limit olmaktan çıkar — bu yüzden
