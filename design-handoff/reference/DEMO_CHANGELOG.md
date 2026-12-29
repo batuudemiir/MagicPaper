@@ -1,7 +1,7 @@
-### 2026-12-30 · claude/project-thread-5nxail · 19-24. resimli masallar
+### 2026-12-30 · claude/project-thread-5nxail · 19-25. resimli masallar
 
-- Yeni Original'ler, tam sayfa resimli: Böğürtlen Çadıra Sığmıyor, Gölgem Uyumuyor (uyku; 8'er sayfa), Karşı Dağdaki Şair, İlk Gülen Yıkar, Sarı Şemsiye (10'ar sayfa), Dondurmacı Kışın Ne Yapar? (12 sayfa). Uygulamada yirmi dört resimli masal oldu; uygulamanın boyu yaklaşık 28 MB arttı.
-- Oyun kelimeleri: çadır, gölge, yankı, tencere, manav, kepenk. `WORLD.md`: Poyraz ve annesi, Sarı Şemsiye'nin ve Dondurmacı'nın kişileri eklendi.
+- Yeni Original'ler, tam sayfa resimli: Böğürtlen Çadıra Sığmıyor, Gölgem Uyumuyor (uyku; 8'er sayfa), Karşı Dağdaki Şair, İlk Gülen Yıkar, Sarı Şemsiye (10'ar sayfa), Dondurmacı Kışın Ne Yapar? (12 sayfa), Adı Olmayan Rota (bouldering; 11 sayfa). Uygulamada yirmi beş resimli masal oldu; uygulamanın boyu yaklaşık 32 MB arttı.
+- Oyun kelimeleri: çadır, gölge, yankı, tencere, manav, kepenk, tutamak. `WORLD.md`: Poyraz ve annesi, Sarı Şemsiye'nin, Dondurmacı'nın ve Adı Olmayan Rota'nın kişileri eklendi.
 - Resimler ElevenLabs'ten; App Store kuralı öbür resimli masallarla aynı, onaysız yayımlanmaz.
 
 ### 2026-12-29 · claude/project-thread-e6nf1p · Masallar'ın içi tepe dünyasında

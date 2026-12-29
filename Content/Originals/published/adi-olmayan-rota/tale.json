@@ -1,0 +1,31 @@
+{
+  "id": "DF1F8B20-085C-5DA3-99D2-21894337BA13",
+  "slug": "adi-olmayan-rota",
+  "title": "Adı Olmayan Rota",
+  "mode": "adventure",
+  "format": "picture",
+  "ageMin": 5,
+  "ageMax": 6,
+  "minutes": 5,
+  "summary": "Tırmanış salonundaki yeni sarı rotanın daha adı yok. Tepeye ilk çıkan koyacak ama herkes aynı yerde düşüyor.",
+  "characters": [
+    "Ekin",
+    "Barış",
+    "Hamdi Amca",
+    "Aslı Hoca"
+  ],
+  "pages": [
+    "Tırmanış salonunda yeni bir rota vardı. Bütün tutamakları sarıydı.\n\n\"Daha adı yok,\" dedi Aslı Hoca. \"Tepeye ilk çıkan koyacak.\"",
+    "Eller kaymasın diye herkes avucuna beyaz toz sürdü.\n\nHamdi Amca'nın elleri zaten beyazdı. Fırından geliyordu.",
+    "Önce Barış denedi. Boyu uzundu, kolları da uzundu. Büyük tutamağa uzandı, uzandı...\n\nPof! Kalın mindere düştü.",
+    "Sonra Hamdi Amca denedi. Her sabah un çuvalı taşırdı, çok kuvvetliydi. O da büyük tutamağa uzandı.\n\nPof! Minder ekmek koktu.",
+    "Sıra Ekin'e geldi. Onun eli büyük tutamağın yakınına bile varmadı.\n\nPof!",
+    "Ekin minderden duvara baktı. Büyük tutamak beyaz el izleriyle dolmuştu.\n\nAşağıda küçük bir tutamak hâlâ tertemizdi. Ona kimse dokunmamıştı.",
+    "Ekin küçük tutamağa ayağıyla bastı, dizini doğrulttu.\n\nBüyük tutamak burnunun dibine geldi.",
+    "Bir sarı daha, bir sarı daha. Ekin en üstteki tutamağı iki eliyle tuttu.\n\n\"Adı ne olsun?\" diye seslendi Aslı Hoca.",
+    "Ekin aşağı baktı. \"İnemiyorum!\" dedi.\n\n\"Güzel ad,\" dedi Aslı Hoca, duvardaki kâğıda yazdı.",
+    "Sonra Ekin'e basacağı yerleri tek tek söyledi. \"Sol ayak küçüğe. Sağ ayak yanına.\"\n\nEkin indi, adı görünce minderde gülmekten iki büklüm oldu.",
+    "Ertesi gün Barış da tepeye çıktı. İner inmez annesini aradı. \"Anne, İnemiyorum'a çıktım!\"\n\n\"Kıpırdama,\" dedi annesi. \"Geliyorum!\""
+  ],
+  "publishDate": "2026-12-30"
+}

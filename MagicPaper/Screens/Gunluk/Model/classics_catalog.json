@@ -1872,6 +1872,155 @@
    "episode": 10
   },
   {
+   "id": "DF1F8B20-085C-5DA3-99D2-21894337BA13",
+   "slug": "adi-olmayan-rota",
+   "title": "Adı Olmayan Rota",
+   "origin": "orijinal",
+   "byline": "Original",
+   "ageMin": 5,
+   "ageMax": 6,
+   "minutes": 5,
+   "summary": "Tırmanış salonundaki yeni sarı rotanın daha adı yok. Tepeye ilk çıkan koyacak ama herkes aynı yerde düşüyor.",
+   "shelves": [],
+   "cover": "original-adi-olmayan-rota",
+   "coverFocus": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "coverCredit": "Kapak: MagicPaper.",
+   "attribution": "MagicPaper Original.",
+   "soft": {
+    "pages": [
+     "Tırmanış salonunda yeni bir rota vardı. Bütün tutamakları sarıydı.\n\n\"Daha adı yok,\" dedi Aslı Hoca. \"Tepeye ilk çıkan koyacak.\"",
+     "Eller kaymasın diye herkes avucuna beyaz toz sürdü.\n\nHamdi Amca'nın elleri zaten beyazdı. Fırından geliyordu.",
+     "Önce Barış denedi. Boyu uzundu, kolları da uzundu. Büyük tutamağa uzandı, uzandı...\n\nPof! Kalın mindere düştü.",
+     "Sonra Hamdi Amca denedi. Her sabah un çuvalı taşırdı, çok kuvvetliydi. O da büyük tutamağa uzandı.\n\nPof! Minder ekmek koktu.",
+     "Sıra Ekin'e geldi. Onun eli büyük tutamağın yakınına bile varmadı.\n\nPof!",
+     "Ekin minderden duvara baktı. Büyük tutamak beyaz el izleriyle dolmuştu.\n\nAşağıda küçük bir tutamak hâlâ tertemizdi. Ona kimse dokunmamıştı.",
+     "Ekin küçük tutamağa ayağıyla bastı, dizini doğrulttu.\n\nBüyük tutamak burnunun dibine geldi.",
+     "Bir sarı daha, bir sarı daha. Ekin en üstteki tutamağı iki eliyle tuttu.\n\n\"Adı ne olsun?\" diye seslendi Aslı Hoca.",
+     "Ekin aşağı baktı. \"İnemiyorum!\" dedi.\n\n\"Güzel ad,\" dedi Aslı Hoca, duvardaki kâğıda yazdı.",
+     "Sonra Ekin'e basacağı yerleri tek tek söyledi. \"Sol ayak küçüğe. Sağ ayak yanına.\"\n\nEkin indi, adı görünce minderde gülmekten iki büklüm oldu.",
+     "Ertesi gün Barış da tepeye çıktı. İner inmez annesini aradı. \"Anne, İnemiyorum'a çıktım!\"\n\n\"Kıpırdama,\" dedi annesi. \"Geliyorum!\""
+    ],
+    "illustrations": [
+     {
+      "asset": "original-adi-olmayan-rota-page-01",
+      "altText": "Aslı Hoca duvardaki boş kâğıdı gösteriyor. Ekin, Barış ve Hamdi Amca sarı tutamaklı duvara bakıyor.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.4,
+       "focusX": 0.5
+      }
+     },
+     {
+      "asset": "original-adi-olmayan-rota-page-02",
+      "altText": "Ekin ellerine beyaz toz sürüyor. Hamdi Amca undan bembeyaz olmuş ellerini gösteriyor.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.39,
+       "focusX": 0.5
+      }
+     },
+     {
+      "asset": "original-adi-olmayan-rota-page-03",
+      "altText": "Barış duvarda uzun kolunu uzatmış, büyük sarı tutamağa parmak uçlarıyla dokunuyor.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.37,
+       "focusX": 0.35
+      }
+     },
+     {
+      "asset": "original-adi-olmayan-rota-page-04",
+      "altText": "Hamdi Amca kalın minderin üstüne düşmüş gülüyor, çevresinde un bulutu var. Barış havayı kokluyor.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.42,
+       "focusX": 0.75
+      }
+     },
+     {
+      "asset": "original-adi-olmayan-rota-page-05",
+      "altText": "Ekin duvarda kolunu uzatmış ama eli büyük sarı tutamağa yetişmiyor.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.38,
+       "focusX": 0.4
+      }
+     },
+     {
+      "asset": "original-adi-olmayan-rota-page-06",
+      "altText": "Ekin minderde oturmuş duvara bakıyor. Büyük tutamakta beyaz el izleri var, aşağıdaki küçük tutamak tertemiz.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.41,
+       "focusX": 0.4
+      }
+     },
+     {
+      "asset": "original-adi-olmayan-rota-page-07",
+      "altText": "Ekin bir ayağını küçük sarı tutamağa basmış, büyük tutamağı iki eliyle tutuyor.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.46,
+       "focusX": 0.45
+      }
+     },
+     {
+      "asset": "original-adi-olmayan-rota-page-08",
+      "altText": "Ekin duvarın tepesinde, en üstteki tutamağı iki eliyle tutuyor. Aşağıda Aslı Hoca, Barış ve Hamdi Amca seviniyor.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.4,
+       "focusX": 0.5
+      }
+     },
+     {
+      "asset": "original-adi-olmayan-rota-page-09",
+      "altText": "Ekin en üstteki tutamağa sarılmış, gözleri kocaman. Aslı Hoca duvardaki kâğıda yazıyor.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.42,
+       "focusX": 0.45
+      }
+     },
+     {
+      "asset": "original-adi-olmayan-rota-page-10",
+      "altText": "Ekin minderde karnını tutarak gülüyor. Aslı Hoca duvardaki kâğıdı gösteriyor.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.45,
+       "focusX": 0.55
+      }
+     },
+     {
+      "asset": "original-adi-olmayan-rota-page-11",
+      "altText": "Barış minderde telefonla konuşuyor, Ekin yanında kıkırdıyor. Baloncukta kapıdan fırlayan bir çift ayakkabı ve kırmızı bir çanta var.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.43,
+       "focusX": 0.75
+      }
+     }
+    ]
+   },
+   "classic": null,
+   "seriesID": null,
+   "episode": null
+  },
+  {
    "id": "749EA2E1-9B3F-5F81-988D-6CD37D4093E1",
    "slug": "asansordeki-balkabagi",
    "title": "Asansördeki Balkabağı",

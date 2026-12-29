@@ -189,6 +189,18 @@ Tek masallık kişiler (29 Aralık 2026). Yalnız tam sayfa resimli masallarda, 
 ### Zeynep
 - Dondurmacı Kışın Ne Yapar? Sekiz yaşında; küt siyah saç, mor palto. Gördüğünü yeşil defterine yazar.
 
+### Ekin
+- Adı Olmayan Rota. Altı yaşında; kısa, dağınık kahverengi saç, ahududu rengi tişört, yeşil tırmanış ayakkabısı.
+
+### Barış
+- Adı Olmayan Rota. Çok uzun boylu, uzun kollu genç; kıvırcık kızıl saç, mavi atlet.
+
+### Hamdi Amca
+- Adı Olmayan Rota. Kuvvetli, sakallı fırıncı; önlüğü ve elleri hep unlu.
+
+### Aslı Hoca
+- Adı Olmayan Rota. Tırmanış hocası; uzun siyah atkuyruğu, turuncu kapüşonlu.
+
 ## Ton
 
 - Uyku (`bedtime`): Her uyku masalı Yıldız Treni'nin akşam gelişiyle ya da gidişiyle biter. Ayşe
