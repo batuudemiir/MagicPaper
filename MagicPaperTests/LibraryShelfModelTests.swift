@@ -1,6 +1,5 @@
 import XCTest
 import UIKit
-import StoryEngine
 @testable import MagicPaper
 
 /// Kitaplığın içeriği (20 Ekim 2026): raflar, süzgeçler, sıralama, arama,
