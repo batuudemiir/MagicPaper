@@ -21,21 +21,6 @@ final class HillPagesTests: XCTestCase {
         XCTAssertEqual(StoryMapModel.signs([]).count, 3)
     }
 
-    private func word(_ term: String, at time: TimeInterval) -> MPVocabulary.CollectedWord {
-        MPVocabulary.CollectedWord(word: StoryWord(id: term, term: term, meaning: "", surface: term),
-                                   storyTitle: "", storyID: UUID(), date: Date(timeIntervalSince1970: time))
-    }
-
-    func testTheTreeCarriesTheLastSixWordsOnSeparateLeaves() {
-        let words = ["fener", "yankı", "sepet", "ırmak", "midye", "kelebek", "eskiden"].enumerated()
-            .map { word($1, at: TimeInterval(100 - $0)) }
-        let leaves = WordTreeScene.arrange(words)
-        XCTAssertEqual(leaves.count, 6)
-        XCTAssertEqual(Set(leaves.map(\.spot)).count, 6)
-        XCTAssertFalse(leaves.contains { $0.word.id == "eskiden" })
-        XCTAssertTrue(WordTreeScene.arrange([]).isEmpty)
-    }
-
     func testTheFamilyStandsCentredOnTheHill() {
         XCTAssertEqual(FamilyHillScene.offset(0, of: 1), 0)
         for count in 2...FamilyCharacter.maxPerChild {
@@ -53,12 +38,23 @@ final class HillPagesTests: XCTestCase {
         XCTAssertEqual(FamilyCharacterCopy.yours(.animal(kindID: "family_animal_cat")), "kedin")
     }
 
-    func testTheAlbumPageKeepsTheNewestStickersInOrder() {
-        let stickers = (0..<10).map {
-            MPSticker(id: "\($0)", title: "", art: .image("", focus: .center), date: Date(timeIntervalSince1970: Double(100 - $0)))
+    func testTheAlbumRunsFromTheOldestMonthToTheNewest() {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = TimeZone(identifier: "Europe/Istanbul")!
+        func date(_ month: Int, _ day: Int) -> Date {
+            calendar.date(from: DateComponents(year: 2026, month: month, day: day, hour: 12))!
         }
-        let page = StickerAlbumScene.page(stickers)
-        XCTAssertEqual(page.map(\.id), ["7", "6", "5", "4", "3", "2", "1", "0"])
+        func sticker(_ id: String, _ date: Date) -> MPSticker {
+            MPSticker(id: id, title: "", art: .image("", focus: .center), date: date)
+        }
+        // Yeniden eskiye gelir: Aralık'ta 14, Kasım'da 1.
+        let stickers = (1...14).reversed().map { sticker("a\($0)", date(12, $0)) } + [sticker("k", date(11, 3))]
+        let spreads = MPStickerAlbum.spreads(stickers, calendar: calendar)
+        XCTAssertEqual(spreads.map(\.title), ["Kasım 2026", "Aralık 2026", "Aralık 2026"])
+        XCTAssertEqual(spreads.map(\.stickers.count), [1, 12, 2])
+        XCTAssertEqual(spreads[1].stickers.first?.id, "a1")
+        XCTAssertEqual(spreads.last?.stickers.last?.id, "a14")
+        XCTAssertTrue(MPStickerAlbum.spreads([]).isEmpty)
     }
 
     func testTheStreetSpeaksCalmly() {

@@ -26,20 +26,19 @@ struct KidCornerView: View {
     @State private var journey: ReadingJourney?
     /// Haritada açılan yerler; harita sayfasıyla aynı sayı.
     @State private var visitedPlaces = 0
-    @State private var isNight = KidNight.isNight()
     @State private var scroll = HillScroll()
     @ObservedObject private var streak = MPStreak.shared
     @Environment(\.dynamicTypeSize) private var typeSize
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     private var profile: UserProfile? { profileManager.currentProfile }
-    private var ink: HomeInk { HomeInk(isNight: isNight) }
+    private var ink: HomeInk { .day }
 
     private static let scene: CGFloat = 128
 
     /// Tepe ve altındaki bölümler; `body`'den ayrı, derleyici tek ifadede zorlanmasın.
     private var page: some View {
-        HillPaperPage(sky: .kid(MP.C.Pages.profile, isNight: isNight, scene: Self.scene),
+        HillPaperPage(sky: RoomSky(color: MP.C.Pages.profile),
                       sceneHeight: Self.scene, apron: 30, spacing: MPSpacing.xxxl,
                       bottomPadding: GunlukLayout.bottomClearance, rises: true, scroll: scroll) {
             MPKidTabHeader(title: "Profil")
@@ -47,7 +46,7 @@ struct KidCornerView: View {
             if let profile {
                 ProfileHillScene(name: profile.name, level: levelLine,
                                  avatar: ProfileAvatar.named(heroLook?.avatar) ?? .defaultAvatar,
-                                 stage: stage, isNight: isNight,
+                                 stage: stage,
                                  onPicture: {
                                      MPHaptics.tap()
                                      app.avatarPickerProfileID = profile.id
@@ -73,7 +72,6 @@ struct KidCornerView: View {
 
     var body: some View {
         page
-        .mpKidNight($isNight)
         // Sekmeye yeniden dokununca başa döner.
         .onChange(of: app.router.tabReselections) { _, _ in if app.router.tab == .corner { scroll.go() } }
         .onAppear {
@@ -136,7 +134,7 @@ struct KidCornerView: View {
                         .padding(.leading, MPSpacing.xxs)
                         .padding(.trailing, MPSpacing.md)
                         .frame(minHeight: MP.S.tapMin)
-                        .background(isNight || selected ? ink.card : MPWorldTone.lav.soft, in: Capsule())
+                        .background(selected ? ink.card : MPWorldTone.lav.soft, in: Capsule())
                         .overlay(Capsule().strokeBorder(selected ? ink.action : .clear, lineWidth: 2))
                     }
                     .buttonStyle(MPPressStyle())
@@ -302,7 +300,7 @@ struct KidCornerView: View {
             VStack(alignment: .leading, spacing: MPSpacing.md) {
                 MPSectionHeader(title: "Masal dünyam")
                 HomeListRow(systemImage: "point.topleft.down.to.point.bottomright.curvepath", tone: .lav,
-                            title: "Okuma yolculuğum", subtitle: journeySubtitle) {
+                            title: "Haftam", subtitle: journeySubtitle) {
                     open(.journey(profile.id))
                 }
                 HomeListRow(systemImage: "seal", tone: .pink, title: "Çıkartma albümüm",
@@ -310,7 +308,7 @@ struct KidCornerView: View {
                             emphasized: freshSticker) {
                     open(.stickers(profile.id))
                 }
-                HomeListRow(systemImage: "textformat", tone: .mint, title: "Yeni kelimelerim", subtitle: wordsSubtitle) {
+                HomeListRow(systemImage: "textformat", tone: .mint, title: "Kelimeler", subtitle: wordsSubtitle) {
                     open(.newWords(profile.id))
                 }
                 HomeListRow(systemImage: "map", tone: .sky, title: "Masal haritam", subtitle: mapSubtitle) {

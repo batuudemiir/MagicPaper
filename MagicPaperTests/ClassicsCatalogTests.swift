@@ -154,16 +154,6 @@ final class ClassicsCatalogTests: XCTestCase {
         }
     }
 
-    func testFinishedFavoriteOffersRereadOnceEveryBookWasFinished() {
-        let all = catalog.standaloneTales.map(\.id)
-        guard let favorite = all.last else { return XCTFail("Expected a favorite book") }
-        let slides = catalog.headerSlides(today: nil, inProgress: [], isBedtime: false,
-                                          finished: Set(all), favorites: [favorite])
-        XCTAssertEqual(slides.first?.tale.id, favorite)
-        XCTAssertEqual(slides.first?.actionTitle, "Tekrar oku")
-        XCTAssertEqual(Set(slides.map(\.tale.id)).count, slides.count)
-    }
-
     func testPinnedTaleStaysForTheDay() {
         let pinned = catalog.standaloneTales[2]
         let tale = catalog.todaysTale(day: "2026-10-13", age: 6, read: [pinned.id], pinned: pinned.id)
@@ -193,45 +183,6 @@ final class ClassicsCatalogTests: XCTestCase {
                                        weeklyPicks: base.weeklyPicks, originals: [], featuredID: rapunzel.id)
         let tale = ClassicsCatalog(file: file).todaysTale(day: "2026-10-13", age: 9, read: [rapunzel.id], pinned: nil)
         XCTAssertEqual(tale, rapunzel)
-    }
-
-    func testHeaderSlidesOrderAndUniqueness() {
-        let tales = catalog.standaloneTales
-        let rapunzel = tales[0], kirmizi = tales[1]
-        let slides = catalog.headerSlides(today: rapunzel, inProgress: [kirmizi.id, rapunzel.id], isBedtime: false)
-        // Seçki (Kırmızı Başlıklı Kız, Keloğlan serisi, Rapunzel) yeni bir şey getirmez:
-        // ikisi zaten slaytta, seri vitrine girmez.
-        XCTAssertEqual(slides.map(\.kind), [.resume, .resume])
-        XCTAssertEqual(slides.map(\.tale.title), ["Kırmızı Başlıklı Kız", "Rapunzel"])
-    }
-
-    func testBedtimeSlideAppearsOnlyAtBedtime() {
-        let base = Self.file
-        var tales = base.tales
-        tales[3] = Self.tale(4, "Tavşan ile Kaplumbağa", origin: .aesop, shelves: [.uyku], ages: 3...6, minutes: 4)
-        let catalog = ClassicsCatalog(file: ClassicsCatalogFile(version: 1, tales: tales, series: base.series,
-                                                                weeklyPicks: base.weeklyPicks, originals: []))
-        XCTAssertFalse(catalog.headerSlides(today: nil, inProgress: [], isBedtime: false).contains { $0.kind == .bedtime })
-        XCTAssertEqual(catalog.headerSlides(today: nil, inProgress: [], isBedtime: true).first?.kind, .bedtime)
-    }
-
-    func testHeaderSlidesSkipPendingCoversAndRespectLimit() {
-        let base = Self.file
-        let file = ClassicsCatalogFile(version: 1, tales: base.tales, series: base.series,
-                                       weeklyPicks: ClassicWeeklyPicks(weekOf: "2026-10-12", ids: base.tales.map(\.id)),
-                                       originals: [], pendingCovers: [base.tales[2].cover])
-        let slides = ClassicsCatalog(file: file).headerSlides(today: nil, inProgress: [], isBedtime: false, limit: 3)
-        XCTAssertEqual(slides.count, 3)
-        XCTAssertFalse(slides.contains { $0.tale.cover == base.tales[2].cover })
-    }
-
-    func testFeaturedBooksWrapInBothDirections() {
-        XCTAssertEqual((-1...5).map { FeaturedOrder.slide(at: $0, count: 5) }, [4, 0, 1, 2, 3, 4, 0])
-        XCTAssertEqual(FeaturedOrder.window(around: 7, count: 5), [5, 6, 7, 8, 9])
-        XCTAssertEqual(FeaturedOrder.window(around: 0, count: 1), [0])
-        // İki slaytta aynı kitap iki yanda birden görünmez.
-        XCTAssertEqual((-2...2).filter { FeaturedOrder.isShown($0, count: 2) }, [0, 1])
-        XCTAssertEqual((-2...2).filter { FeaturedOrder.isShown($0, count: 5) }, [-1, 0, 1])
     }
 
     func testDayOrdinalCountsDays() {

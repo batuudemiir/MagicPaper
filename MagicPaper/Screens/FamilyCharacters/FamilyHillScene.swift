@@ -2,7 +2,7 @@ import SwiftUI
 
 /// "Masal ailem"in tepesi (karar: 26 Aralık 2026, Batuhan): çocuğun kişileri kendi
 /// kuklalarıyla tepede bekler. Seçilen büyür ve kendi hareketini yapar; yeni eklenen sağdan
-/// zıplayarak sıraya girer, ötekiler yer açar. Gece uyurlar. Aynı kişiler altta düğme
+/// zıplayarak sıraya girer, ötekiler yer açar. Aynı kişiler altta düğme
 /// olarak durur; sahne VoiceOver'a gizlidir.
 struct FamilyHillScene: View {
     let characters: [FamilyCharacter]
@@ -10,7 +10,6 @@ struct FamilyHillScene: View {
     /// Az önce eklenen kişi.
     let joinedID: UUID?
     let stage: RoomStage
-    let isNight: Bool
     let onSelect: (UUID) -> Void
 
     @State private var joins = 0
@@ -31,10 +30,9 @@ struct FamilyHillScene: View {
 
     var body: some View {
         ZStack(alignment: .topLeading) {
-            HillScenery(stage: stage, isNight: isNight,
-                        trees: [.init(x: 12, scale: 0.9), .init(x: 271, scale: 0.8, leaf: 1)])
+            HillScenery(stage: stage, trees: [.init(x: 12, scale: 0.9), .init(x: 271, scale: 0.8, leaf: 1)])
             if characters.isEmpty {
-                SignDrawing(isNight: isNight)
+                SignDrawing()
                     .frame(width: 124 * stage.unit, height: 104 * stage.unit)
                     .overlay(alignment: .top) {
                         SignQuestion().padding(.horizontal, MPSpacing.lg)
@@ -77,11 +75,11 @@ struct FamilyHillScene: View {
             GroundShadow(width: height * 0.6 * (1 - lift / (300 * u))).position(x: foot.x, y: foot.y + 4 * u)
             Button {
                 MPHaptics.tap()
-                if !isNight { MPSound.play(.twinkle) }
+                MPSound.play(.twinkle)
                 if isOn { moves[character.id, default: 0] += 1 } else { onSelect(character.id) }
             } label: {
-                FamilyDollFigure(doll: doll, height: height, move: isNight ? 0 : moves[character.id, default: 0],
-                                 sleepy: isNight ? 1 : 0, lively: !stage.isAway)
+                FamilyDollFigure(doll: doll, height: height, move: moves[character.id, default: 0],
+                                 lively: !stage.isAway)
                     .scaleEffect(isOn ? 1.12 : 1, anchor: .bottom)
                     .animation(MP.M.gated(MP.M.Hill.jelly), value: isOn)
                     .contentShape(Rectangle())
@@ -110,12 +108,10 @@ private struct SignQuestion: View {
 
 /// Boş tepedeki tahta tabela; dibi tuvalin 6 birim üstünde.
 private struct SignDrawing: View {
-    let isNight: Bool
-
     var body: some View {
         Canvas { context, size in
             let c = context.placed(size.width / 2, size.height * 98 / 104, scaleX: size.width / 124)
-            let wood = isNight ? MP.C.Pages.woodNight : MP.C.Pages.wood
+            let wood = MP.C.Pages.wood
             c.oval(0, 0, 34, 5, MP.C.World.ground)
             c.box(-3.5, -64, 7, 66, 3, wood)
             c.box(-56, -95, 112, 42, 10, wood)

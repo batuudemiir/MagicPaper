@@ -78,13 +78,12 @@ jobs:
           if [ "$GAMES" = true ]; then
             UI=MagicPaperUITests/StoryGamesUITests
           fi
-          # [masallar]: Masallar'ın sayfaları; telefonda gece, küçük telefonda hepsi, önceki turda takılanlar.
+          # [masallar]: kısa tur. Telefonda dolu sayfalar ve dokunuşlar, küçük telefonda dolu sayfalar.
           PHONE=(-only-testing:$UI)
           SE=(-only-testing:$UI/testBFullPagesAndTheirLists -only-testing:$UI/testDLargestTextPages)
           if [ "$TALES" = true ]; then
-            PHONE=(-only-testing:$UI/testCNightPages -only-testing:$UI/testJTheBookFliesToItsPage -only-testing:$UI/testMTalesAtNight)
-            SE=(-only-testing:$UI/testDLargestTextPages)
-            for t in testHEveryShelfStandsOnItsHill testITheShelfPicksATale testJTheBookFliesToItsPage testKTheSeriesStandsInARow testLRagiSearches; do SE+=(-only-testing:$UI/$t); done
+            PHONE=(-only-testing:$UI -skip-testing:$UI/testAFirstDayPages -skip-testing:$UI/testDLargestTextPages -skip-testing:$UI/testNTalesAtLargestText)
+            SE=(-only-testing:$UI/testBFullPagesAndTheirLists)
           fi
           run telefon "$DEVICE" "${PHONE[@]}"
           SMALL=$(xcrun simctl list devices available | grep "iPhone SE" | grep -oE "[0-9A-F-]{36}" | head -1)
@@ -107,7 +106,7 @@ jobs:
             # [kisa]: birim testlerinin tamamı daha önce geçtiyse yalnızca görünüm testleri.
             UNITS=(-only-testing:MagicPaperTests)
             [ "$SHORT" = true ] && UNITS=(-only-testing:MagicPaperTests/HillPagesTests -only-testing:MagicPaperTests/DesignSystemSnapshotTests)
-            [ "$TALES" = true ] && UNITS=(-only-testing:MagicPaperTests/ReviewedDiscoveryArtPolicyTests -only-testing:MagicPaperTests/MasallarHillTests -only-testing:MagicPaperTests/DesignSystemSnapshotTests)
+            [ "$TALES" = true ] && UNITS=(-only-testing:MagicPaperTests/ReviewedDiscoveryArtPolicyTests -only-testing:MagicPaperTests/MasallarHillTests -only-testing:MagicPaperTests/HillPagesTests -only-testing:MagicPaperTests/ClassicsCatalogTests -only-testing:MagicPaperTests/MotionSetTests -only-testing:MagicPaperTests/DesignSystemSnapshotTests)
             # En sonda: takılırsa ekran görüntüleri yine de yazılsın.
             run birim "$DEVICE" "${UNITS[@]}" -test-timeouts-enabled YES -maximum-test-execution-time-allowance 120 &
             BIRIM=$!; for i in $(seq 100); do kill -0 $BIRIM 2>/dev/null || break; sleep 30; done

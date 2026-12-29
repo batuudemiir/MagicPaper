@@ -17,6 +17,14 @@ struct MPSticker: Identifiable, Equatable {
     let title: String
     let art: MPBookCover.Art
     let date: Date
+    /// Masalın geçtiği yer (`story_map_<yer>`); resmi varsa çıkartmanın yüzü odur.
+    var place: String?
+}
+
+/// Albümün açık iki sayfası: bir ay, en çok on iki çıkartma, eskiden yeniye.
+struct AlbumSpread: Equatable {
+    let title: String
+    let stickers: [MPSticker]
 }
 
 enum MPStickerAlbum {
@@ -36,13 +44,27 @@ enum MPStickerAlbum {
         var out: [MPSticker] = stories
             .filter { ($0.isFinished || everFinished.contains($0.id.uuidString)) && $0.belongs(to: profile) }
             .map { MPSticker(id: $0.id.uuidString, title: $0.title,
-                             art: LibraryShelfModel.coverArt($0), date: $0.lastReadAt ?? $0.createdAt) }
+                             art: LibraryShelfModel.coverArt($0), date: $0.lastReadAt ?? $0.createdAt,
+                             place: $0.origin?.settingID) }
         for (id, entry) in classics {
             guard let finished = entry.finishedAt, let tale = catalog.tale(id) else { continue }
             out.append(MPSticker(id: id.uuidString, title: tale.title,
                                  art: .image(tale.cover, focus: tale.coverFocus), date: finished))
         }
         return out.sorted { $0.date > $1.date }
+    }
+
+    /// Bir açılıştaki yer sayısı: iki sayfada altışar.
+    static let slots = 12
+
+    /// Albümün sayfaları, en eski aydan bugüne. On ikiyi aşan ay sonraki sayfada sürer.
+    static func spreads(_ stickers: [MPSticker], calendar: Calendar = .current) -> [AlbumSpread] {
+        byMonth(stickers, calendar: calendar).reversed().flatMap { group -> [AlbumSpread] in
+            let month = Array(group.stickers.reversed())
+            return stride(from: 0, to: month.count, by: slots).map {
+                AlbumSpread(title: group.title, stickers: Array(month[$0..<min($0 + slots, month.count)]))
+            }
+        }
     }
 
     /// Ay ay gruplar: "Kasım 2026".

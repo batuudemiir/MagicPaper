@@ -1,11 +1,10 @@
 import SwiftUI
 
-/// Kitaplık sekmesi (tepe: 26 Aralık 2026, Batuhan).
+/// Kitaplık sekmesi (tepe: 26 Aralık 2026; sade hâli: 30 Aralık 2026, Batuhan).
 ///
 /// Çocuğun kendi masalları ve açtığı klasikler, tek yerde. Tepede Ragi ve yarım kalan
-/// kitap (`LibraryHillScene`), altında kaldığın yer ve tek ana düğme; sonra arama, süzgeç
-/// çipleri ve bölümler: yazdığımız, yarım kalan, bitirdiğimiz, okumayı bekleyen kitaplar.
-/// Sıra hep son okunan önde; iki sütun, adlar kapağın altında (26 Kasım 2026).
+/// kitap (`LibraryHillScene`), altında "Okumaya devam et"; sonra kalan kitaplar tek duvarda,
+/// son okunan önde, iki sütun. Süzgeç ve bölüm yok; kitap çoksa büyüteç arama açar.
 ///
 /// Kendi masalına dokununca Masal aksiyonları (17), klasiğe dokununca okuyucu.
 /// İçerik `LibraryShelfModel`'den gelir ve yalnızca veri değişince kurulur.
@@ -22,39 +21,38 @@ struct LibraryView: View {
 
     @State private var model = LibraryShelfModel.empty
     @State private var query = ""
-    @State private var filter: LibraryFilter = .all
     @State private var width: CGFloat = 390
     /// Arama kutusu yalnızca büyütece dokununca açılır (Faz 7).
     @State private var searching = false
     @FocusState private var searchFocused: Bool
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    @Namespace private var chipPillow
     /// İlk kitabın boş kitaplığa konması: çocuk başına bir kez.
     @State private var firstBookRun = 0
     @State private var firstBookWaits = false
-    @State private var isNight = KidNight.isNight()
     @State private var scroll = HillScroll()
 
     private static let scene: CGFloat = 112
     private static let searchAnchor = "library-search"
-    private var ink: HomeInk { HomeInk(isNight: isNight) }
+    private var ink: HomeInk { .day }
 
-    /// Yarım kalanlar; ilki tepede durur, ötekiler rafta.
-    private var continuing: [LibraryItem] { model.continueItems(limit: model.items.count) }
+    /// Yarım kalan son kitap: yalnız tepede durur, duvarda yinelenmez.
+    private var halfRead: LibraryItem? { model.continueItems().first }
     /// Tepedeki kitap: yarım kalan, yoksa en son okunan.
-    private var hillBook: LibraryItem? { continuing.first ?? model.items(for: .all, query: "").first }
+    private var hillBook: LibraryItem? { halfRead ?? model.items.first }
 
     /// Tepe, sözler ve raf. `body`'den ayrı: tek ifadede derleyici türleri çözemiyor.
     private var page: some View {
-        HillPaperPage(sky: .kid(MP.C.Pages.library, isNight: isNight, scene: Self.scene),
+        HillPaperPage(sky: RoomSky(color: MP.C.Pages.library),
                       sceneHeight: Self.scene, apron: 8, spacing: MPSpacing.xxxl,
                       // Son sıra yüzen alt çubuğun arkasında kalmasın.
                       bottomPadding: GunlukLayout.bottomClearance, rises: true, scroll: scroll) {
             titleBar
         } scene: { stage in
-            LibraryHillScene(book: hillBook, stage: stage, isNight: isNight,
-                             isZoomSource: isBrowsing && !continuing.isEmpty, cheers: firstBookRun) {
+            LibraryHillScene(book: hillBook, stage: stage, isZoomSource: !isSearching && halfRead != nil,
+                             cheers: firstBookRun) {
                 open($0, continuing: true)
+            } menu: {
+                quickActions($0)
             }
         } content: {
             if model.isEmpty {
@@ -68,7 +66,6 @@ struct LibraryView: View {
 
     var body: some View {
         page
-        .mpKidNight($isNight)
         // Sekmeye yeniden dokununca başa döner.
         .onChange(of: app.router.tabReselections) { _, _ in if app.router.tab == .library { scroll.go() } }
         .scrollDismissesKeyboard(.immediately)
@@ -89,15 +86,11 @@ struct LibraryView: View {
             query = ""
             searching = false
             searchFocused = false
-            filter = .all
             refresh()
         }
     }
 
-    /// Süzgeç ve arama yokken öne çıkanlar ("Kaldığın yerden", Serim) görünür.
-    private var isBrowsing: Bool {
-        filter == .all && query.trimmingCharacters(in: .whitespaces).isEmpty
-    }
+    private var isSearching: Bool { !query.trimmingCharacters(in: .whitespaces).isEmpty }
 
     // MARK: - Üst bölüm
 
@@ -110,7 +103,7 @@ struct LibraryView: View {
     /// Yarım kitap varsa kaldığın yer ve sayfanın tek ana düğmesi; yoksa sakin özet.
     @ViewBuilder
     private var words: some View {
-        if let book = continuing.first {
+        if let book = halfRead {
             HillWords(eyebrow: "Kaldığın yerden", title: book.title, note: book.pageLabel) {
                 HillMainButton(title: "Okumaya devam et") {
                     app.readerZoomID = book.id
@@ -131,93 +124,24 @@ struct LibraryView: View {
         return parts.joined(separator: ", ") + " burada"
     }
 
-    private var chips: some View {
-        ScrollViewReader { proxy in
-            ScrollView(.horizontal, showsIndicators: false) {
-                HStack(spacing: MPSpacing.sm) {
-                    ForEach(model.availableFilters) { option in
-                        GunlukChip(title: option.chipTitle, isSelected: filter == option, pillow: chipPillow) {
-                            select(option)
-                        }
-                        .accessibilityLabel(option.title)
-                        .id(option)
-                    }
-                }
-                .padding(.horizontal, MPSpacing.screenH)
-            }
-            .padding(.horizontal, -MPSpacing.screenH)
-            // Rafın "Tümü" bağlantısıyla seçilen çip kenarda yarım kalmasın.
-            .onChange(of: filter) { _, selected in
-                withAnimation(MP.M.gated(MP.M.easeOut)) { proxy.scrollTo(selected, anchor: .center) }
-            }
-        }
-    }
-
-    private func select(_ option: LibraryFilter) {
-        guard option != filter else { return }
-        MPHaptics.selection()
-        withAnimation(reduceMotion ? MP.M.easeOut : MP.M.spring) { filter = option }
-    }
-
-    // MARK: - Öne çıkanlar
-
-    /// Yalnızca süzgeçsiz, aramasız görünümde: yarım kalan kitap ve açık seri.
-    @ViewBuilder
-    private var highlights: some View {
-        // İlk yarım kitap tepede; ötekiler doğrudan kaldıkları sayfayı açar.
-        let waiting = continuing.dropFirst()
-        if !waiting.isEmpty {
-            VStack(alignment: .leading, spacing: MPSpacing.md) {
-                MPSectionHeader(title: "Yarım kalanlar")
-                GunlukRow {
-                    ForEach(waiting) { item in
-                        LibraryHalfReadCover(item: item, width: Self.halfReadWidth) { open(item, continuing: true) }
-                    }
-                }
-            }
-        }
-
-        if let child = profileManager.currentProfile?.id, series.openSeries(for: child) != nil {
-            HomeSection(title: "Serim") { SeriesCard(childID: child) }
-        }
-    }
-
     // MARK: - Kitaplarım
 
     @ViewBuilder
     private var shelf: some View {
-        let items = model.items(for: filter, query: query)
+        // Arama her kitaba bakar; aramazken tepedeki yarım kitap duvarda yinelenmez.
+        let items = model.items(for: .all, query: query).filter { isSearching || $0.id != halfRead?.id }
         VStack(alignment: .leading, spacing: MPSpacing.md) {
             if searching || !query.isEmpty {
                 LibrarySearchField(text: $query, focused: $searchFocused)
                     .id(Self.searchAnchor)
                     .transition(reduceMotion ? .opacity : .mpSearchGrow)
             }
-            MPSectionHeader(title: "Kitaplarım", note: "\(items.count)", noteSpoken: "\(items.count) kitap")
-            if model.availableFilters.count > 1 { chips }
-            if items.isEmpty {
+            if !items.isEmpty {
+                MPSectionHeader(title: "Kitaplarım")
+                bookGrid(items)
+            } else if isSearching {
                 noMatch
-            } else {
-                if isBrowsing {
-                    bookSection("Yazdığımız masallar", items: items.filter {
-                        $0.kind == .story && $0.progress == 0 && !$0.isPartlyRead
-                    })
-                    highlights
-                    bookSection("Bitirdiğimiz kitaplar", items: items.filter { $0.progress >= 1 })
-                    bookSection("Okumayı bekleyen kitaplar", items: items.filter {
-                        $0.kind == .classic && $0.progress == 0
-                    })
-                } else {
-                    bookGrid(items)
-                }
             }
-        }
-    }
-
-    @ViewBuilder
-    private func bookSection(_ title: String, items: [LibraryItem]) -> some View {
-        if !items.isEmpty {
-            HomeSection(title: title) { bookGrid(items) }
         }
     }
 
@@ -263,22 +187,13 @@ struct LibraryView: View {
         return item == .defaultShelf ? nil : item.tone
     }
 
-    /// "Yarım kalanlar" rafının kapak genişliği.
-    private static let halfReadWidth: CGFloat = 112
-
-    /// Süzgeç ya da arama boş döndü. Ragi zaten yukarıda; burada yalnızca söz.
+    /// Arama boş döndü. Ragi zaten yukarıda; burada yalnızca söz.
     private var noMatch: some View {
-        let searching = !query.trimmingCharacters(in: .whitespaces).isEmpty
-        return VStack(spacing: MPSpacing.md) {
-            Text(searching ? "Eşleşen kitap yok" : "Burada henüz kitap yok")
-                .mpText(.section).foregroundStyle(ink.title)
-            Text(searching ? "\u{201C}\(query)\u{201D} için bir şey bulamadık. Başka bir sözcük dene."
-                           : "Okudukça kitapların burada toplanır.")
+        VStack(spacing: MPSpacing.md) {
+            Text("Eşleşen kitap yok").mpText(.section).foregroundStyle(ink.title)
+            Text("\u{201C}\(query)\u{201D} için bir şey bulamadık. Başka bir sözcük dene.")
                 .mpText(.body).foregroundStyle(ink.muted).multilineTextAlignment(.center)
-            MPButton(title: searching ? "Aramayı temizle" : "Bütün kitaplar", kind: .secondary, size: .small) {
-                query = ""
-                select(.all)
-            }
+            MPButton(title: "Aramayı temizle", kind: .secondary, size: .small) { query = "" }
         }
         .frame(maxWidth: .infinity)
         .padding(.vertical, MPSpacing.xxl)
@@ -382,7 +297,7 @@ struct LibraryView: View {
             firstBookRun += 1
             try? await Task.sleep(for: .seconds(MP.M.FirstBookBeat.hit))
             MPHaptics.success()
-            if !isNight { MPSound.play(.ready) }
+            MPSound.play(.ready)
         }
     }
 
@@ -407,7 +322,6 @@ struct LibraryView: View {
             mostRead: profile.flatMap { StoryUsageStore().mostRead(among: stories, for: $0.id)?.storyID },
             classics: classics, locale: interfaceLocale)
         if next != model { model = next }
-        if !model.availableFilters.contains(filter) { filter = .all }
     }
 }
 
