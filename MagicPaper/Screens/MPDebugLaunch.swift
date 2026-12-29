@@ -18,6 +18,7 @@ import Foundation
 /// - `mpDesignSystemCatalog`: canlı bileşen kataloğunu açar; `mpDemo` gerekmez.
 /// - `mpDemoLibrary`: kitaplığa örnek masallar ve açılmış klasikler (yalnızca
 ///   kitaplık boşsa; kitaplık ekran görüntüleri için, 20 Ekim).
+/// - `mpOpenAllTales`: Masallar'daki plan kilidi kalkar; simülatörde `defaults write` ile kalıcı yazılabilir (29 Aralık).
 /// - `mpOpenPaywall`: açılışta abonelik ekranını açar (CI ekran görüntüleri, 18 Kasım).
 /// - `mpReaderPreview`: okuyucuyu hazır bir masalla açar: `day`, `night`, `older`, `lantern`, `picture`;
 ///   `mpReaderPage` sayfayı seçer (25 Aralık). `mpReaderStays`: kontroller çekilmez.
@@ -60,6 +61,7 @@ enum MPDebugLaunch {
     static var homeScene: HomeScenePhase? {
         defaults.string(forKey: "mpHomeScene").flatMap(HomeScenePhase.init(rawValue:))
     }
+    static var opensAllTales: Bool { defaults.bool(forKey: "mpOpenAllTales") }
     static var opensPaywall: Bool { defaults.bool(forKey: "mpOpenPaywall") }
     /// `mpOpenAvatarPicker`: "Profilini düzenle" açık (CI ekran görüntüleri, 23 Kasım).
     static var opensAvatarPicker: Bool { defaults.bool(forKey: "mpOpenAvatarPicker") }
