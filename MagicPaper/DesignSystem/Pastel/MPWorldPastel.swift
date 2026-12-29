@@ -18,6 +18,7 @@ extension MP.World {
         case .ciftlik:  return .green
         case .robot:    return .gray
         case .sirk:     return .pink
+        case .araba:    return .peach
         }
     }
 
@@ -36,6 +37,7 @@ extension MP.World {
         case .ciftlik:  return "tractor"
         case .robot:    return "bot"
         case .sirk:     return "tent"
+        case .araba:    return "car"
         }
     }
 }

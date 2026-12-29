@@ -222,6 +222,8 @@ enum CoverTheme: String, Codable, CaseIterable {
         case .ciftlik:  return .farm
         case .robot:    return .robot
         case .sirk:     return .circus
+        // Tepeler arasında toprak yol: çiftlik kapağının manzarası.
+        case .araba:    return .farm
         }
     }
 }

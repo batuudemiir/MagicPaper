@@ -303,7 +303,7 @@
             "altText": "Taşıma saplı, camı içinde ışık olan eski mor fener.",
             "assetDigest": "df31cf84b673b91894b8b40584d5cba4731eca2f71b1774e60e4828e0437f574",
             "assetRevision": 1,
-            "authoredSourceFingerprint": "822ba61bd49a20a8",
+            "authoredSourceFingerprint": "5c91c23ee1f64693",
             "bindingPolicyVersion": 2,
             "bundledFileName": "mp-story-spot-old-lantern-r1.mpart",
             "catalogVersion": "2.1.0",
@@ -558,6 +558,28 @@
       "isClean": true,
       "pages": [
         {
+          "art": {
+            "altText": "Açık duran mor kaplı bir defter. Bir sayfasında yaprak, salyangoz ve bulut çizili, öbür sayfası boş.",
+            "assetDigest": "52d71972c54bbced031d4d22e27fed4036749a8b332fcde98b6dd6665f113483",
+            "assetRevision": 1,
+            "authoredSourceFingerprint": "aa2f819712b8511a",
+            "bindingPolicyVersion": 2,
+            "bundledFileName": "mp-story-spot-half-notebook-r1.mpart",
+            "catalogVersion": "2.1.0",
+            "hasBundledMetadata": true,
+            "role": "spot",
+            "schemaVersion": 1,
+            "sourceID": "spot.half-notebook",
+            "styleRevision": "gouache-social-v1",
+            "subjectID": "object_half_notebook_001",
+            "subjectState": [
+              "open",
+              "half-empty"
+            ],
+            "variantIDs": [
+              "a5_pi_nas_02"
+            ]
+          },
           "beats": [
             "notice_anomaly"
           ],
@@ -796,6 +818,28 @@
       "isClean": true,
       "pages": [
         {
+          "art": {
+            "altText": "Kapağı açık yuvarlak bir pusula. Kırmızı iğnesi titriyor.",
+            "assetDigest": "1695f1c666e8d3c95eee885eed3eb5f2fb2f2709cfa95054f9eca3dfcd35697c",
+            "assetRevision": 1,
+            "authoredSourceFingerprint": "455bb68ed8e70891",
+            "bindingPolicyVersion": 2,
+            "bundledFileName": "mp-story-spot-restless-compass-r1.mpart",
+            "catalogVersion": "2.1.0",
+            "hasBundledMetadata": true,
+            "role": "spot",
+            "schemaVersion": 1,
+            "sourceID": "spot.restless-compass",
+            "styleRevision": "gouache-social-v1",
+            "subjectID": "object_restless_compass_001",
+            "subjectState": [
+              "open-lid",
+              "trembling-needle"
+            ],
+            "variantIDs": [
+              "a5_wi_nas_03"
+            ]
+          },
           "beats": [
             "notice_anomaly"
           ],
@@ -1024,6 +1068,29 @@
       "isClean": true,
       "pages": [
         {
+          "art": {
+            "altText": "Ön yüzünde kırmızı bir balon çizili, yarı açık bir davetiye.",
+            "assetDigest": "98563e5a606c9d446538c7d856d7e0e41d09a6a5a708680a26bb5da468c264b8",
+            "assetRevision": 1,
+            "authoredSourceFingerprint": "abe1469857afec0a",
+            "bindingPolicyVersion": 2,
+            "bundledFileName": "mp-story-spot-half-invitation-r1.mpart",
+            "catalogVersion": "2.1.0",
+            "hasBundledMetadata": true,
+            "role": "spot",
+            "schemaVersion": 1,
+            "sourceID": "spot.half-invitation",
+            "styleRevision": "gouache-social-v1",
+            "subjectID": "object_half_invitation_001",
+            "subjectState": [
+              "folded",
+              "balloon-drawing",
+              "blank-inside"
+            ],
+            "variantIDs": [
+              "a5_pa_nas_01"
+            ]
+          },
           "beats": [
             "notice_anomaly"
           ],
