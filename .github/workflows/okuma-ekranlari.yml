@@ -53,11 +53,10 @@ jobs:
               -derivedDataPath "$RUNNER_TEMP/dd" -destination "id=$id" \
               -resultBundlePath "$RUNNER_TEMP/$name.xcresult" "$@" \
               CODE_SIGN_IDENTITY="" CODE_SIGNING_REQUIRED=NO \
-              OTHER_SWIFT_FLAGS='$(inherited) -Xfrontend -solver-expression-time-threshold=3000' 2>&1 | grep -E "error:|Test Case.*(failed|UITests)|Executed|\*\* " || true
+              OTHER_SWIFT_FLAGS='$(inherited) -Xfrontend -solver-expression-time-threshold=3000' 2>&1 | grep --line-buffered -E "error:|Test Case.*(failed|UITests)|Executed|\*\* " || true
           }
           if [ "$HILLS" = true ]; then
             UI=MagicPaperUITests/HillPagesUITests
-            run birim "$DEVICE" -only-testing:MagicPaperTests
           fi
           run telefon "$DEVICE" -only-testing:$UI
           SMALL=$(xcrun simctl list devices available | grep "iPhone SE" | grep -oE "[0-9A-F-]{36}" | head -1)
@@ -67,6 +66,10 @@ jobs:
           fi
           if [ "$HILLS" = true ]; then
             [ -z "$SMALL" ] || run kucuk "$SMALL" -only-testing:$UI/testBFullPagesAndTheirLists -only-testing:$UI/testDLargestTextPages
+            # En sonda: takılırsa ekran görüntüleri yine de yazılsın.
+            run birim "$DEVICE" -only-testing:MagicPaperTests -test-timeouts-enabled YES -maximum-test-execution-time-allowance 120 &
+            BIRIM=$!; for i in $(seq 100); do kill -0 $BIRIM 2>/dev/null || break; sleep 30; done
+            kill -0 $BIRIM 2>/dev/null && { echo "error: birim testleri 50 dakikada bitmedi"; pkill xcodebuild; } || true
             exit 0
           fi
           [ -n "$SMALL" ] && run kucuk "$SMALL" \
