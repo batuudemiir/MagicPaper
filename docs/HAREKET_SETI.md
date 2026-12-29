@@ -76,12 +76,16 @@ Dört aşama da yazıldı (3. aşama nadir büyük anlar, 4. aşama diğer ekran
 | Alt çubuk | Dokununca seçim yastığı uzayarak kayar, seçilen simge zıplar; sürüklerken yalnızca kayar | 2 |
 | Kitaplık | Ragi tepede kitabının başında; dokununca tepki verir. Yanındaki kitap dokununca açılır; okuyucudan dönünce ayracı iner | Tepe dünyası |
 | Kitaplık, ilk kitap | Boş kitaplığa konan ilk kitap döner, basılır; Ragi sıçrar (çocuk başına bir kez) | 4 |
-| Kitaplık, süzgeç ve arama | Seçim yastığı çipten çipe kayar, kitaplar yer değiştirir; büyüteç arama kutusuna uzar (raf sayfasında da) | 4 |
+| Kitaplık, süzgeç ve arama | Seçim yastığı çipten çipe kayar, kitaplar yer değiştirir; büyüteç arama kutusuna uzar | 4 |
 | Kitaplık, yarım kalanlar | Okuyucudan dönünce ayraç kapağa iner, ilerleme çizgisi uzar | 4 |
 | Kitaplık, masal aksiyonları | Favori: kumaş ayraç kitabın üstünden iner | 2 |
 | Masallar | Öne çıkan üç kitap tepede; parmakla ya da dokununca yanındaki öne gelir, durunca sıkışıp oturur. Kendi kendine dönmez | Tepe dünyası |
-| Kategoriler, raf, arama | Karolar açılış başına bir kez sırayla gelir; boş sonuçta Ragi dokununca tepki verir | 2 (Ragi 1) |
-| Klasik detay | Kapak büyür, sırtından açılır, altından sayfa çıkar | 3 |
+| Masallar, raf kartları | Karta dokununca rafın işareti kendi hareketini yapar (kapı aydınlanır, yelken döner, saat çalar), raf ardından açılır | Tepe dünyası |
+| Raf | "Bana bir masal seç": işaret yana çekilir, içinden bir kitap çıkıp yanına konar. Çipte seçim yastığı kayar | Tepe dünyası |
+| Raftan masala, seriye | Dokunulan kitap yerinden kalkar, yay çizip açılan sayfanın tepesine konar; gece daha ağır ve sessiz | Tepe dünyası |
+| Masal sayfası | Listeye eklenince kitaba yeşil onay konar, kitap zıplar. Okuyucu bu kitaptan büyür | Tepe dünyası |
+| Masal serisi | Bölümler tepede dizilir; dokunulan ya da kaydırılan ortaya gelip büyür | Tepe dünyası |
+| Arama | Ragi yana çekilir, bulunan ilk iki kitap yanına gelir; masal yoksa Ragi şaşırır ve söyler | Tepe dünyası |
 | Profil | Çocuk değişince şövaledeki tuval döner, resme dokununca zıplar; bugün kazanılan taze rozet yerine bir kez mühürlenir | Tepe dünyası |
 | Rozetlerim | Beş tepede on beş yer, kaydırınca gündüzden geceye; yere basınca tepe parmakla döner, yer rozetle büyüyüp küçülür. Rozet avuçta döner, arkası çevrilir; kilitlide sarı yıldız dikişin çevresinde döner. Yıldız katları takımyıldız | Tepe dünyası |
 | Yıldız katları | Yıldızlar tek tek yanar, bir çizgiyle bağlanır, birleşip tek büyük yıldız olur | 3 |

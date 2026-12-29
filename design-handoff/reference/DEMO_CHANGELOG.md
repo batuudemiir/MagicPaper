@@ -1,3 +1,17 @@
+### 2026-12-29 · claude/project-thread-e6nf1p · Masallar'ın içi tepe dünyasında
+
+- Masallar'da her raf kendi küçük tepesinde: işareti, üç kitabı, kaç masal olduğu (Batuhan'ın onayladığı taslak). Raf çipleri, "Kategoriler" penceresi ve birbirine benzeyen kapak sıraları kalktı. Original ve "Bu haftanın seçkisi" sıraları yerinde.
+- Raf: tepede rafın işareti, "Bana bir masal seç", yaş ve süre çipleri. Çip yalnızca rafı daraltıyorsa görünür.
+- Masal sayfası: kitap tepede, arkasında rafın işareti. "Benzerleri" yerine aynı rafın masalları.
+- Seri: bölümler tepede dizilir. Listeden dokunulan bölüm artık doğrudan açılmaz, tepede ortaya gelir; düğmesiyle okunur.
+- Arama ayrı sayfa (`ClassicSearchView`): Ragi tepede, bulunan ilk iki kitap yanında.
+- Dokunulan kitap açılan sayfanın tepesine uçar (`BookFlights`).
+- Alt sekme çubuğu gece kâğıdının üstünde daha açık tonda (`MP.Glass.barAtNight`): koyu zeminde sekme adları okunmuyordu.
+- Değişmedi: katalog, vitrin ve abonelik kuralları, ilerleme, liste, paylaşmadan önceki ebeveyn kapısı, okuyucu.
+- Silindi: `GunlukCategoriesView`, raf çipi, sahne düğmeleri, bölüm satırı.
+- Test: `MasallarHillTests` yeni, `HillPagesUITests`'e yedi yolculuk eklendi.
+- Dosyalar: `Screens/Gunluk/Hill/`, `GunlukView`, `GunlukShelfView`, `ClassicDetailView`, `ClassicSeriesView`, `ClassicSearchView`.
+
 ### 2026-12-29 · claude/project-thread-5nxail · TestFlight'ta bütün masallar açık
 
 - TestFlight kurulumunda Masallar'ın plan kilidi kalkar (Batuhan, 29 Aralık): o pakette satın alma çalışmıyor. App Store kurulumunda kilit aynı.

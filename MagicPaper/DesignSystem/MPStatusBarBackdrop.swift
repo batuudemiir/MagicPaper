@@ -68,20 +68,6 @@ extension View {
                 .accessibilityHidden(true)
         }
     }
-
-    /// Aynısı boyalı resimde: resmin aynadaki yansıması üstüne eklenir, dikişi görünmez.
-    func mpMirrorAbove<Art: View>(height: CGFloat, @ViewBuilder _ art: () -> Art) -> some View {
-        background(alignment: .top) {
-            art()
-                .frame(height: height)
-                .frame(maxWidth: .infinity)
-                .clipped()
-                .scaleEffect(x: 1, y: -1)
-                .offset(y: -height)
-                .allowsHitTesting(false)
-                .accessibilityHidden(true)
-        }
-    }
 }
 
 enum MPSkyLayout {

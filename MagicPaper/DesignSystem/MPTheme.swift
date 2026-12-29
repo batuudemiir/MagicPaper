@@ -171,6 +171,13 @@ enum MP {
         static let sayfaSeftali = Color(hex: 0xF7C9A2)
         static let sayfaYesil   = Color(hex: 0xB8DFC4)
         static let sayfaLila    = Color(hex: 0xBCA6EE)
+        // Masallar'ın rafları (29 Aralık 2026): her rafın göğü. Kalanı yukarıdaki sayfa renkleri.
+        static let rafGul       = Color(hex: 0xF3C3B0)
+        static let rafMavi      = Color(hex: 0xB9D7F4)
+        static let rafHardal    = Color(hex: 0xF6D79A)
+        static let rafLeylak    = Color(hex: 0xC3B4EE)
+        static let rafKayisi    = Color(hex: 0xF7CFA6)
+        static let rafEflatun   = Color(hex: 0xD3C6F0)
         static let evSoluk      = Color(hex: 0xE6DCF2)
         static let evSolukCati  = Color(hex: 0xCBBFE0)
         static let yolKum       = Color(hex: 0xF0DFC4)
@@ -655,6 +662,50 @@ enum MP {
             static let spineShine = Palette.kagit0.opacity(0.16)
             static let ribbon = Palette.mercan400
             static let bubble = Palette.kagit0
+        }
+
+        /// Masallar'ın raf işaretleri (`ShelfMark`; karar: 29 Aralık 2026, Batuhan).
+        enum Shelves {
+            static let original  = Palette.rafGul
+            static let classics  = Palette.rafMavi
+            static let anatolia  = Palette.rafHardal
+            static let fables    = Palette.sayfaYesil
+            static let bedtime   = Palette.rafLeylak
+            static let series    = Palette.sayfaPembe
+            static let short     = Palette.sayfaNane
+            static let animals   = Palette.rafKayisi
+            static let voiced    = Palette.gokKestane
+            static let all       = Palette.rafEflatun
+            static let search    = Palette.rafGul
+
+            static let wall      = Palette.kilitGovde
+            static let wallEdge  = Palette.tasLila
+            static let roof      = Palette.morLavanta
+            static let gate      = Palette.mor600
+            static let pane      = Palette.aksam200
+            static let plaster   = Palette.kagit100
+            static let tile      = Palette.mercan500
+            static let wood      = Palette.govde
+            static let sail      = Palette.kagit50
+            static let flag      = Palette.mercan400
+            static let gold      = Palette.hardal300
+            static let shell     = Palette.filizSap
+            static let shellSpot = Palette.filizYaprak
+            static let skin      = Palette.yaprak100
+            static let belly     = Palette.sacSari
+            static let moon      = Palette.hardal200
+            static let moonLine  = Palette.hardal600
+            static let cheek     = Palette.mercan200
+            static let paper     = Palette.kagit0
+            static let ink       = Palette.murekkep900
+            static let light     = Palette.isikSicak
+            static let glow      = Palette.isikSicak.opacity(0.33)
+            static let bird      = Palette.evMavi
+            static let birdWing  = Palette.gokKestane
+            static let spines    = [Palette.evMavi, Palette.mantarPembe, Palette.yaprak300, Palette.evBal]
+            static let done      = Palette.yaprak300
+            /// Gece işaretin üstüne binen renk; ışıklar üstünde kalır.
+            static let veil      = Palette.mor600.opacity(0.5)
         }
 
         /// Menü sayfalarının ve sekmelerin tepesi (`Screens/Hills`; karar: 26 Aralık 2026,
@@ -1460,6 +1511,18 @@ enum MP {
         static let guestTalk: Double = 7
         /// Tepe sayfasında dokunulan şeyin balonu, sn.
         static let sceneTalk: Double = 4.6
+        /// Masallar'ın rafları (29 Aralık 2026): işarete dokunuş, işaretten çıkan kitap,
+        /// raftan masalın tepesine uçan kitap. Saniye; `arc` 282'lik tasarımda.
+        enum ShelfBeat {
+            static let mark: Double = 2.7
+            static let wait: Double = 0.25
+            static let pickFlight = Animation.easeInOut(duration: 0.55).delay(0.25)
+            static let flight: Double = 0.6
+            static let flightNight: Double = 0.82
+            /// Hedefini bulamayan kitap bu kadar bekler, sonra yerinde belirir.
+            static let lost: Double = 1.6
+            static let arc: Double = 60
+        }
         /// Profil'deki kapının kilidi sallanır, sonra kapı büyür; sn.
         static let doorRattle: Double = 0.7
         static let doorWait: Double = 0.3
@@ -1511,6 +1574,11 @@ enum MP {
         /// (`mpFloatingBar`), cam kâğıda dönüşmez.
         @available(iOS 26.0, *)
         static var bar: SwiftUI.Glass { .regular.tint(C.surfaceCard.opacity(0.25)) }
+
+        /// Gece kâğıdının üstünde: cam koyu zeminde kendi koyu tonuna döner, sekme adları
+        /// okunmaz olurdu (29 Aralık 2026). Tonu iOS 26 öncesi yüzeyinki kadar.
+        @available(iOS 26.0, *)
+        static var barAtNight: SwiftUI.Glass { .regular.tint(fallbackFill) }
 
         /// Yüzen eylem dairesi (Masal yaz): marka renginde tonlu ve
         /// etkileşimli; dokununca sistem camı gibi esner (karar: 21 Ekim 2026,

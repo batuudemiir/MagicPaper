@@ -96,9 +96,10 @@ struct HillPaperPage<Header: View, Stage: View, Content: View>: View {
     @Environment(\.ragiHoldsStill) private var holdsStill
 
     /// - Parameter rises: tepe dönerek değil aşağıdan yükselerek gelir (çocuk sayfaları).
+    /// - Parameter settled: tepe baştan yerindedir; uçan bir kitap üstüne konacak.
     init(sky: RoomSky, sceneHeight: CGFloat = 104, apron: CGFloat = 0,
          spacing: CGFloat = MPSpacing.section, bottomPadding: CGFloat = MPSpacing.xxxl,
-         rises: Bool = false, scroll: HillScroll = HillScroll(),
+         rises: Bool = false, scroll: HillScroll = HillScroll(), settled: Bool = false,
          @ViewBuilder header: () -> Header,
          @ViewBuilder scene: @escaping (RoomStage) -> Stage,
          @ViewBuilder content: () -> Content) {
@@ -109,6 +110,7 @@ struct HillPaperPage<Header: View, Stage: View, Content: View>: View {
         self.bottomPadding = bottomPadding
         self.rises = rises
         self.scroll = scroll
+        _landed = State(initialValue: settled)
         self.header = header()
         self.scene = scene
         self.content = content()

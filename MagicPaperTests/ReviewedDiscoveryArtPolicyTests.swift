@@ -562,7 +562,7 @@ final class ReviewedDiscoveryArtPolicyTests: XCTestCase {
     @MainActor
     func testEveryReviewedBundledRevisionDecodesInReader() async throws {
         let policy = try XCTUnwrap(ReviewedDiscoveryArtPolicy.bundled)
-        XCTAssertEqual(policy.entries.count, 20)
+        XCTAssertEqual(policy.entries.count, 54)
         for entry in policy.entries {
             let asset = entry.asset
             let art = StoryPageArt(role: "spot", altText: asset.altText, sourceID: asset.assetID,

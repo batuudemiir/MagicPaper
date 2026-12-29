@@ -1,6 +1,6 @@
 // GunlukComponents.swift
 // Günlük (FAZ 20) yapı taşları: odak noktalı boyalı kapak, koyu seçimli çip,
-// raf başlığı, raf kartı, raf çipi, "Kaldığın yerden" kartı.
+// raf başlığı, raf kartı, "Kaldığın yerden" kartı.
 // Ekranlar: Gunluk, GunlukRaf, KlasikDetay, SeriKlasik (İrem'in demo canvas'ı).
 
 import SwiftUI
@@ -28,9 +28,6 @@ struct ClassicCoverImage: View {
     var focus: ClassicFocus = .center
     /// Yedek kapağın rengini seçmek için.
     var seed: String = ""
-    /// Büyük sahnede (vitrin, detay, seri): yedek kapak koyu tonda çizilir ki
-    /// üstündeki karartma çamurlu bir griye dönmesin.
-    var onStage: Bool = false
 
     var body: some View {
         GeometryReader { geo in
@@ -55,11 +52,10 @@ struct ClassicCoverImage: View {
                 let tone = Self.fallbackTone(seed)
                 // Ana sayfanın dili: pastel ton yalnızca zeminde, simge koyu tonda.
                 ZStack {
-                    onStage ? tone.deep : tone.soft
-                    MPIcon("book.closed", size: min(geo.size.width, geo.size.height) * (onStage ? 0.22 : 0.28),
+                    tone.soft
+                    MPIcon("book.closed", size: min(geo.size.width, geo.size.height) * 0.28,
                            weight: .regular)
-                        .foregroundStyle(onStage ? tone.soft : tone.deep)
-                        .offset(y: onStage ? -geo.size.height * 0.12 : 0)
+                        .foregroundStyle(tone.deep)
                 }
             }
         }
@@ -286,34 +282,6 @@ struct GunlukSection<Content: View>: View {
     }
 }
 
-// MARK: - Raf kapıları
-
-/// Raf çipi: başlığın hemen altında, rafın simgesi ve adı. Bütün raflar tek
-/// satırda, sayfanın en üstünde bulunur (13 Kasım 2026: bulunabilirlik).
-struct GunlukShelfChip: View {
-    let title: String
-    let symbol: String
-    let tone: MPWorldTone
-    let action: () -> Void
-
-    var body: some View {
-        Button(action: action) {
-            HStack(spacing: MPSpacing.xs) {
-                MPIcon(symbol, size: MP.G.sm, weight: .semibold)
-                    .foregroundStyle(tone.deep)
-                    .accessibilityHidden(true)
-                Text(title).mpText(.supporting).foregroundStyle(MPColor.textPrimary)
-                    .lineLimit(1)
-            }
-            .padding(.horizontal, MPSpacing.lg)
-            .frame(minHeight: MPSize.chipHeightKid)
-            .background(tone.soft, in: Capsule())
-            .contentShape(Capsule().inset(by: -(MP.S.tapMin - MPSize.chipHeightKid) / 2))
-        }
-        .buttonStyle(MPPressStyle())
-    }
-}
-
 // MARK: - Yerleşim
 
 /// Alt barın (Ana sayfa · Günlük · Yarat · Kitaplık · Köşem) kapladığı yükseklik.
@@ -325,71 +293,6 @@ struct GunlukShelfChip: View {
 enum GunlukLayout {
     static var bottomClearance: CGFloat {
         return MPSize.kidTabBarHeight + MPSize.minTouchKid
-    }
-}
-
-
-/// Günlük'ün tek dolgun düğmesi: düz mor, sert alt kenar (butonda gradient yok).
-struct GunlukPrimaryButton: View {
-    let title: String
-    var systemImage: String = "play"
-    let action: () -> Void
-
-    var body: some View {
-        MPButton(title: title, systemImage: systemImage, fullWidth: true, action: action)
-    }
-}
-
-/// Sahnenin tepesindeki geri ve paylaş düğmeleri: beyaz daire, sert kenar.
-struct GunlukStageButton: View {
-    let systemImage: String
-    let label: String
-    let action: () -> Void
-
-    var body: some View {
-        Button(action: action) {
-            MPIcon(systemImage, size: MP.G.md, weight: .semibold)
-                .foregroundStyle(MPColor.textPrimary)
-                .frame(width: MPSize.circleButton, height: MPSize.circleButton)
-                .mpKidSurface(MPColor.backgroundSurface, edge: MPWorldTone.lav.edge,
-                              radius: MPSize.circleButton / 2)
-                .contentShape(Circle().inset(by: -4))
-        }
-        .buttonStyle(MPPressStyle())
-        .accessibilityLabel(label)
-    }
-}
-
-// MARK: - Raf simgesi
-
-/// Rafın Ana sayfa dilindeki simge kutusu: pastel zemin, koyu simge.
-extension ClassicShelf {
-    var symbol: String {
-        switch self {
-        case .orijinal:  return "sparkle"
-        case .klasikler: return "crown"
-        case .anadolu:   return "building.columns"
-        case .fabllar:   return "sparkles"
-        case .seriler:   return "bookmark"
-        case .uyku:      return "moon"
-        case .besDakika: return "clock"
-        case .hayvanlar: return "tree"
-        case .sesli:     return "speaker.wave.2"
-        }
-    }
-
-    var tone: MPWorldTone {
-        switch self {
-        case .orijinal:  return .yellow
-        case .klasikler: return .lav
-        case .anadolu:   return .peach
-        case .fabllar:   return .mint
-        case .seriler:   return .yellow
-        case .uyku:      return .sky
-        case .besDakika: return .pink
-        case .hayvanlar: return .green
-        case .sesli:     return .lav
-        }
     }
 }
 

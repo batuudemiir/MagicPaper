@@ -8,11 +8,12 @@ import SwiftUI
 /// Kural: CLAUDE.md, Derinlik. Ayar: `MP.Glass`.
 struct MPGlassSurface<S: Shape>: ViewModifier {
     let shape: S
+    var isNight = false
     @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
 
     func body(content: Content) -> some View {
         if #available(iOS 26.0, *) {
-            content.glassEffect(MP.Glass.bar, in: shape)
+            content.glassEffect(isNight ? MP.Glass.barAtNight : MP.Glass.bar, in: shape)
         } else {
             content
                 .background {
@@ -60,8 +61,8 @@ struct MPGlassGroup<Content: View>: View {
 }
 
 extension View {
-    func mpGlassSurface<S: Shape>(in shape: S) -> some View {
-        modifier(MPGlassSurface(shape: shape))
+    func mpGlassSurface<S: Shape>(in shape: S, isNight: Bool = false) -> some View {
+        modifier(MPGlassSurface(shape: shape, isNight: isNight))
     }
 
     func mpGlassAction<S: Shape>(in shape: S) -> some View {
