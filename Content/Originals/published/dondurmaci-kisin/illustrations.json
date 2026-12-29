@@ -1,0 +1,138 @@
+{
+  "styleReference": "published/dudugunu-unutan-tren, dik 2:3 sayfa",
+  "generator": "Muse Image 2 (ElevenLabs), 29 Aralık 2026",
+  "pages": [
+    {
+      "page": 1,
+      "file": "page-01.jpg",
+      "altText": "Karlı sokakta Cemal Usta dükkânının camına boş bir kâğıt yapıştırıyor.",
+      "picture": {
+        "ink": "dark",
+        "text": "top",
+        "textEdge": 0.43,
+        "focusX": 0.45
+      }
+    },
+    {
+      "page": 2,
+      "file": "page-02.jpg",
+      "altText": "Kapalı dükkânın önünde Ozan kollarını açmış anlatıyor. Zeynep yeşil defterine yazıyor.",
+      "picture": {
+        "ink": "dark",
+        "text": "top",
+        "textEdge": 0.45,
+        "focusX": 0.6
+      }
+    },
+    {
+      "page": 3,
+      "file": "page-03.jpg",
+      "altText": "Cemal Usta pazarda bir file portakal taşıyor. Ozan ile Zeynep kasaların arkasından bakıyor.",
+      "picture": {
+        "ink": "dark",
+        "text": "top",
+        "textEdge": 0.4,
+        "focusX": 0.75
+      }
+    },
+    {
+      "page": 4,
+      "file": "page-04.jpg",
+      "altText": "Kepenk yarıya kadar inmiş, altından ustanın ayakları görünüyor. Ozan ile Zeynep şaşkın bakıyor.",
+      "picture": {
+        "ink": "dark",
+        "text": "top",
+        "textEdge": 0.44,
+        "focusX": 0.45
+      }
+    },
+    {
+      "page": 5,
+      "file": "page-05.jpg",
+      "altText": "Kepengin altından bir portakal yuvarlanmış. Ozan onu gösteriyor, Zeynep yazıyor.",
+      "picture": {
+        "ink": "dark",
+        "text": "top",
+        "textEdge": 0.43,
+        "focusX": 0.6
+      }
+    },
+    {
+      "page": 6,
+      "file": "page-06.jpg",
+      "altText": "Cemal Usta uzun kaşığının ucunda portakal döndürüyor. Üç kedi sandalyelerde onu izliyor.",
+      "picture": {
+        "ink": "dark",
+        "text": "top",
+        "textEdge": 0.45,
+        "focusX": 0.5
+      }
+    },
+    {
+      "page": 7,
+      "file": "page-07.jpg",
+      "altText": "Portakal Cemal Usta'nın başına düşmüş. Üç kedi sandalyelerinde sakin sakin oturuyor.",
+      "picture": {
+        "ink": "dark",
+        "text": "top",
+        "textEdge": 0.38,
+        "focusX": 0.85
+      }
+    },
+    {
+      "page": 8,
+      "file": "page-08.jpg",
+      "altText": "Cemal Usta elinde portakalla çocuklara bir şey anlatıyor. Ozan ile Zeynep dinliyor.",
+      "picture": {
+        "ink": "dark",
+        "text": "top",
+        "textEdge": 0.44,
+        "focusX": 0.8
+      }
+    },
+    {
+      "page": 9,
+      "file": "page-09.jpg",
+      "altText": "Usta kaşığın ucundaki portakalı Ozan'ın boş külahına uzatıyor. Zeynep taburede düşenleri sayıyor.",
+      "picture": {
+        "ink": "dark",
+        "text": "top",
+        "textEdge": 0.44,
+        "focusX": 0.7
+      }
+    },
+    {
+      "page": 10,
+      "file": "page-10.jpg",
+      "altText": "Cemal Usta portakal sıkıyor. Tezgâhta üç bardak dolu, kediler sırtını dönmüş.",
+      "picture": {
+        "ink": "dark",
+        "text": "top",
+        "textEdge": 0.44,
+        "focusX": 0.55
+      }
+    },
+    {
+      "page": 11,
+      "file": "page-11.jpg",
+      "altText": "Bahar gelmiş. Cemal Usta uzun kaşığıyla pembe dondurmayı Ozan'ın külahına indirmiş.",
+      "picture": {
+        "ink": "dark",
+        "text": "top",
+        "textEdge": 0.39,
+        "focusX": 0.75
+      }
+    },
+    {
+      "page": 12,
+      "file": "page-12.jpg",
+      "altText": "Cemal Usta şapkasını çıkarmış selam veriyor, şapkadan bir portakal düşüyor. Ozan alkışlıyor, Zeynep yazıyor.",
+      "picture": {
+        "ink": "dark",
+        "text": "top",
+        "textEdge": 0.39,
+        "focusX": 0.65
+      }
+    }
+  ]
+}

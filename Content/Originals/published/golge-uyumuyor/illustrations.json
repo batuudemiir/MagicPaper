@@ -1,0 +1,94 @@
+{
+  "styleReference": "published/dudugunu-unutan-tren, dik 2:3 sayfa",
+  "generator": "Muse Image 2 (ElevenLabs), 29 Aralık 2026",
+  "pages": [
+    {
+      "page": 1,
+      "file": "page-01.jpg",
+      "altText": "Poyraz yatağının kenarında oturuyor. Duvarda gölgesi de oturuyor.",
+      "picture": {
+        "ink": "light",
+        "text": "top",
+        "textEdge": 0.48,
+        "focusX": 0.5
+      }
+    },
+    {
+      "page": 2,
+      "file": "page-02.jpg",
+      "altText": "Poyraz kollarını açmış esniyor. Duvardaki gölgesi ondan çok daha büyük.",
+      "picture": {
+        "ink": "light",
+        "text": "top",
+        "textEdge": 0.37,
+        "focusX": 0.6
+      }
+    },
+    {
+      "page": 3,
+      "file": "page-03.jpg",
+      "altText": "Poyraz yatağında kollarını kavuşturmuş, duvardaki gölgesine bakıyor.",
+      "picture": {
+        "ink": "light",
+        "text": "top",
+        "textEdge": 0.49,
+        "focusX": 0.65
+      }
+    },
+    {
+      "page": 4,
+      "file": "page-04.jpg",
+      "altText": "Poyraz elleriyle duvarda uzun kulaklı bir tavşan gölgesi yapıyor.",
+      "picture": {
+        "ink": "light",
+        "text": "top",
+        "textEdge": 0.42,
+        "focusX": 0.5
+      }
+    },
+    {
+      "page": 5,
+      "file": "page-05.jpg",
+      "altText": "Poyraz ellerini uzatmış. Duvarda kanatlarını açmış bir kuş gölgesi uçuyor.",
+      "picture": {
+        "ink": "light",
+        "text": "top",
+        "textEdge": 0.37,
+        "focusX": 0.95
+      }
+    },
+    {
+      "page": 6,
+      "file": "page-06.jpg",
+      "altText": "Annesi yatağın kenarında Poyraz'ı alnından öpüyor. Duvarda büyük gölge küçük gölgeyi öpüyor.",
+      "picture": {
+        "ink": "light",
+        "text": "top",
+        "textEdge": 0.37,
+        "focusX": 0.5
+      }
+    },
+    {
+      "page": 7,
+      "file": "page-07.jpg",
+      "altText": "Lamba sönmüş, oda mavi. Poyraz boş duvarı gösteriyor, annesi yanında oturuyor.",
+      "picture": {
+        "ink": "light",
+        "text": "top",
+        "textEdge": 0.48,
+        "focusX": 0.4
+      }
+    },
+    {
+      "page": 8,
+      "file": "page-08.jpg",
+      "altText": "Poyraz yatağının kenarında uyuyor. Yastığının yanında boş bir yer var.",
+      "picture": {
+        "ink": "light",
+        "text": "top",
+        "textEdge": 0.6,
+        "focusX": 0.3
+      }
+    }
+  ]
+}

@@ -1,0 +1,116 @@
+{
+  "styleReference": "published/dudugunu-unutan-tren, dik 2:3 sayfa",
+  "generator": "Muse Image 2 (ElevenLabs), 29 Aralık 2026",
+  "pages": [
+    {
+      "page": 1,
+      "file": "page-01.jpg",
+      "altText": "Mavi bereli fare Mısra karlı tepede kolunu açmış şiir okuyor. Karşıda büyük, karlı bir kaya var.",
+      "picture": {
+        "ink": "dark",
+        "text": "top",
+        "textEdge": 0.48,
+        "focusX": 0.3
+      }
+    },
+    {
+      "page": 2,
+      "file": "page-02.jpg",
+      "altText": "Mısra elini kulağına götürmüş, karşı dağdan gelen sesi dinliyor.",
+      "picture": {
+        "ink": "dark",
+        "text": "top",
+        "textEdge": 0.51,
+        "focusX": 0.4
+      }
+    },
+    {
+      "page": 3,
+      "file": "page-03.jpg",
+      "altText": "Mısra istasyonun önünde uzağı gösteriyor. Minik ile beyaz tilki Tozkar onu dinliyor.",
+      "picture": {
+        "ink": "dark",
+        "text": "top",
+        "textEdge": 0.4,
+        "focusX": 0.45
+      }
+    },
+    {
+      "page": 4,
+      "file": "page-04.jpg",
+      "altText": "Mısra, elinde peynir taşıyan Minik ve Tozkar karda yürüyor.",
+      "picture": {
+        "ink": "dark",
+        "text": "top",
+        "textEdge": 0.47,
+        "focusX": 0.5
+      }
+    },
+    {
+      "page": 5,
+      "file": "page-05.jpg",
+      "altText": "Tepede Mısra ellerini ağzına götürmüş bağırıyor. Minik peyniri havaya kaldırmış.",
+      "picture": {
+        "ink": "dark",
+        "text": "top",
+        "textEdge": 0.45,
+        "focusX": 0.2
+      }
+    },
+    {
+      "page": 6,
+      "file": "page-06.jpg",
+      "altText": "Üç arkadaş kocaman, dümdüz bir kayanın önünde. Tozkar yeri kokluyor.",
+      "picture": {
+        "ink": "dark",
+        "text": "top",
+        "textEdge": 0.39,
+        "focusX": 0.45
+      }
+    },
+    {
+      "page": 7,
+      "file": "page-07.jpg",
+      "altText": "Mısra uzaktaki karlı tepeyi gösteriyor. Tepeye giden ayak izleri görünüyor.",
+      "picture": {
+        "ink": "dark",
+        "text": "top",
+        "textEdge": 0.42,
+        "focusX": 0.1
+      }
+    },
+    {
+      "page": 8,
+      "file": "page-08.jpg",
+      "altText": "Gözlüklü Profesör Ayı duvara kırmızı bir top atmış. Mısra, Minik ve Tozkar izliyor.",
+      "picture": {
+        "ink": "dark",
+        "text": "top",
+        "textEdge": 0.5,
+        "focusX": 0.95
+      }
+    },
+    {
+      "page": 9,
+      "file": "page-09.jpg",
+      "altText": "Mısra yuvarlak pencerenin önünde oturmuş, dışarıdaki karşı dağa bakıyor.",
+      "picture": {
+        "ink": "dark",
+        "text": "top",
+        "textEdge": 0.36,
+        "focusX": 0.5
+      }
+    },
+    {
+      "page": 10,
+      "file": "page-10.jpg",
+      "altText": "Mısra tepede kollarını açmış bağırıyor. Minik, Tozkar ve Profesör Ayı alkışlıyor.",
+      "picture": {
+        "ink": "dark",
+        "text": "top",
+        "textEdge": 0.46,
+        "focusX": 0.1
+      }
+    }
+  ]
+}

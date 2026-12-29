@@ -1,0 +1,31 @@
+{
+  "id": "BD8E3DCA-1D91-56C0-A404-4658FC1FEF82",
+  "slug": "ilk-gulen-yikar",
+  "title": "İlk Gülen Yıkar",
+  "mode": "adventure",
+  "format": "picture",
+  "ageMin": 5,
+  "ageMax": 6,
+  "minutes": 4,
+  "summary": "Yemekten sonra ilk gülen bulaşığı yıkayacak. Dört arkadaş Böğürtlen'i güldürmek için her şeyi dener.",
+  "characters": [
+    "Tarçın",
+    "Yıldız",
+    "Kestane",
+    "Simit",
+    "Böğürtlen"
+  ],
+  "pages": [
+    "Yemek bitti, geriye beş kirli tabak kaldı.\n\n\"İlk gülen yıkasın,\" dedi Tarçın. Beşi de ağzını sıkıca kapattı.",
+    "Simit kuyruğunu burnunun altına koydu, bıyık yaptı.\n\nKestane'nin yanakları titredi ama gülmedi.",
+    "Tarçın tencereyi başına geçirdi, ağaca çarptı. Tın!\n\nYıldız gülmemek için arkasını döndü.",
+    "Kestane geri geri yürürken çamaşır ipine takıldı.\n\nSırtında üç çorapla döndü. Yine kimse gülmedi.",
+    "Böğürtlen'in şapkası gözlerine inmişti. Hiç kıpırdamıyordu.\n\n\"Nasıl yapıyor?\" diye fısıldadı Simit.",
+    "Dördü karşısına geçti. Dil çıkardılar, takla attılar, kurbağa gibi zıpladılar.\n\nBöğürtlen'den ses çıkmadı.",
+    "Yıldız yaklaşıp şapkayı kaldırdı.\n\nHorrr... fışş. Böğürtlen uyuyordu!",
+    "Önce Yıldız güldü. Sonra Simit, Kestane ve Tarçın.\n\nGülmekten çimenlere yuvarlandılar.",
+    "Böğürtlen uyandı. \"Kim kazandı?\" diye sordu.\n\n\"Sen!\" dediler ve yine güldüler.",
+    "Dördü tabakları yıkadı. Simit'in burnuna bir köpük kondu. Böğürtlen onu görünce güldü.\n\nTencereyi de ona yıkattılar."
+  ],
+  "publishDate": "2026-12-30"
+}
