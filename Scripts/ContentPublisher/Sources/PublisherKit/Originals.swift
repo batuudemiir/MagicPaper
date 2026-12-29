@@ -103,13 +103,15 @@ public struct OriginalFile: Codable, Equatable {
 
 /// `Content/Originals/WORLD.md`: markanın kanonu. Karakterler "## Karakterler"
 /// altında birer "### Ad" başlığıdır; doğrulama adları buradan okur.
+/// Başka bir mekânın kadrosu "## Karakterler: <mekân>" altında durur.
 public enum WorldBook {
     public static func characters(in text: String) -> Set<String> {
         var inside = false
         var names: Set<String> = []
         for line in text.components(separatedBy: "\n") {
             if line.hasPrefix("## ") {
-                inside = line.trimmingCharacters(in: .whitespacesAndNewlines) == "## Karakterler"
+                let heading = line.trimmingCharacters(in: .whitespacesAndNewlines)
+                inside = heading == "## Karakterler" || heading.hasPrefix("## Karakterler:")
                 continue
             }
             if inside, line.hasPrefix("### ") {

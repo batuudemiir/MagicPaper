@@ -43,6 +43,11 @@ final class OriginalsTests: XCTestCase {
         try? FileManager.default.removeItem(at: temp)
     }
 
+    func testSecondPlaceCastCountsAsKnownCharacters() {
+        let text = Self.world + "\n\n## Karakterler: Apartman\n\n### Efe\nBirinci katta.\n\n## Ton\n\n### Uyku\n"
+        XCTAssertEqual(WorldBook.characters(in: text), ["Lale", "Pırpır", "Efe"])
+    }
+
     // MARK: - Helpers
 
     static func page(_ words: Int) -> String { Array(repeating: "Lale", count: words).joined(separator: " ") }

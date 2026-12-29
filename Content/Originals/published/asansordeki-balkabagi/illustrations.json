@@ -1,0 +1,114 @@
+{
+  "styleReference": "published/dudugunu-unutan-tren, dik 2:3 sayfa",
+  "generator": "Muse Image 2 (ElevenLabs), 29 Aralık 2026",
+  "pages": [
+    {
+      "page": 1,
+      "file": "page-01.jpg",
+      "altText": "Nermin Hanım kendi boyundaki balkabağını açık asansöre doğru itiyor.",
+      "picture": {
+        "ink": "dark",
+        "text": "top",
+        "textEdge": 0.38
+      }
+    },
+    {
+      "page": 2,
+      "file": "page-02.jpg",
+      "altText": "Balkabağı asansörün kapısına sıkışmış. Nermin Hanım ellerini yanaklarına koymuş.",
+      "picture": {
+        "ink": "dark",
+        "text": "top",
+        "textEdge": 0.41,
+        "focusX": 0.6
+      }
+    },
+    {
+      "page": 3,
+      "file": "page-03.jpg",
+      "altText": "Nermin Hanım kabağa sarılmış, Efe onun belinden tutmuş, birlikte çekiyorlar.",
+      "picture": {
+        "ink": "dark",
+        "text": "top",
+        "textEdge": 0.39,
+        "focusX": 0.4
+      }
+    },
+    {
+      "page": 4,
+      "file": "page-04.jpg",
+      "altText": "Kaptan Rıza kabağa bağladığı kocaman düğümü gösteriyor. Nermin Hanım ile Efe ipi tutuyor.",
+      "picture": {
+        "ink": "dark",
+        "text": "top",
+        "textEdge": 0.39,
+        "focusX": 0.4
+      }
+    },
+    {
+      "page": 5,
+      "file": "page-05.jpg",
+      "altText": "Yere zeytinyağı dökülmüş. Nermin Hanım, Efe, Kaptan Rıza ve ikizler yere düşmüş, gülüyorlar.",
+      "picture": {
+        "ink": "dark",
+        "text": "top",
+        "textEdge": 0.37,
+        "focusX": 0.35
+      }
+    },
+    {
+      "page": 6,
+      "file": "page-06.jpg",
+      "altText": "Muzaffer Bey ipin başına geçmiş. Arkasında bütün komşular ipi tutuyor.",
+      "picture": {
+        "ink": "dark",
+        "text": "top",
+        "textEdge": 0.38,
+        "focusX": 0.1
+      }
+    },
+    {
+      "page": 7,
+      "file": "page-07.jpg",
+      "altText": "Efe bir elini kabağa koymuş, öbür elinde tahta kaşık tutuyor.",
+      "picture": {
+        "ink": "dark",
+        "text": "top",
+        "textEdge": 0.37,
+        "focusX": 0.7
+      }
+    },
+    {
+      "page": 8,
+      "file": "page-08.jpg",
+      "altText": "Komşular tencereleriyle sıraya girmiş. Nermin Hanım kocaman bir dilimi Muzaffer Bey'e veriyor.",
+      "picture": {
+        "ink": "dark",
+        "text": "top",
+        "textEdge": 0.42,
+        "focusX": 0.15
+      }
+    },
+    {
+      "page": 9,
+      "file": "page-09.jpg",
+      "altText": "Asansör boş. Yerde yalnız balkabağının kıvrık sapı duruyor.",
+      "picture": {
+        "ink": "dark",
+        "text": "top",
+        "textEdge": 0.42
+      }
+    },
+    {
+      "page": 10,
+      "file": "page-10.jpg",
+      "altText": "Nermin Hanım iki kocaman balkabağıyla eve dönüyor. Efe kapıda elinde kaşıkla şaşırmış.",
+      "picture": {
+        "ink": "dark",
+        "text": "top",
+        "textEdge": 0.4,
+        "focusX": 0.2
+      }
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "styleReference": "published/dudugunu-unutan-tren, dik 2:3 sayfa",
+  "generator": "Muse Image 2 (ElevenLabs), 29 Aralık 2026",
+  "pages": [
+    {
+      "page": 1,
+      "file": "page-01.jpg",
+      "altText": "Ayşe Teyze iki eliyle şapkasını tutuyor. Şapkadaki samanların arasından küçük bir kuş bakıyor.",
+      "picture": {
+        "ink": "dark",
+        "text": "top",
+        "textEdge": 0.41
+      }
+    },
+    {
+      "page": 2,
+      "file": "page-02.jpg",
+      "altText": "Tozkar bir sandığın üstüne çıkmış, şapkadaki yuvaya bakıyor. Yuvada bir kuş ve üç mavi yumurta var.",
+      "picture": {
+        "ink": "dark",
+        "text": "top",
+        "textEdge": 0.41
+      }
+    },
+    {
+      "page": 3,
+      "file": "page-03.jpg",
+      "altText": "Ayşe Teyze masada dimdik oturuyor. Kaşığından çorba damlıyor, kuş şapkadan bakıyor.",
+      "picture": {
+        "ink": "dark",
+        "text": "top",
+        "textEdge": 0.42
+      }
+    },
+    {
+      "page": 4,
+      "file": "page-04.jpg",
+      "altText": "İki minik fare, Ayşe Teyze'nin botunun üstünde kocaman bir fiyonk bağlamış.",
+      "picture": {
+        "ink": "light",
+        "text": "top",
+        "textEdge": 0.53
+      }
+    },
+    {
+      "page": 5,
+      "file": "page-05.jpg",
+      "altText": "Akşam istasyonda Ayşe Teyze dizlerini bükerek selam veriyor. Porsuk, kirpi ve tavşan da aynısını yapıyor.",
+      "picture": {
+        "ink": "light",
+        "text": "top",
+        "textEdge": 0.45
+      }
+    },
+    {
+      "page": 6,
+      "file": "page-06.jpg",
+      "altText": "Şapkadaki yuvada üç yavru kuş ağzını açmış. Profesör Ayı üç parmağını kaldırmış, gülüyor.",
+      "picture": {
+        "ink": "light",
+        "text": "top",
+        "textEdge": 0.4,
+        "focusX": 0.45
+      }
+    },
+    {
+      "page": 7,
+      "file": "page-07.jpg",
+      "altText": "Şapka askıda duruyor. Anne kuş üç yavrusunun üstünde. Ayşe Teyze ile Profesör Ayı onlara bakıyor.",
+      "picture": {
+        "ink": "light",
+        "text": "top",
+        "textEdge": 0.38
+      }
+    },
+    {
+      "page": 8,
+      "file": "page-08.jpg",
+      "altText": "Ayşe Teyze'nin başında çizgili bir çaydanlık kılıfı var. Karda eğilmiş, botunu bağlıyor.",
+      "picture": {
+        "ink": "dark",
+        "text": "top",
+        "textEdge": 0.45
+      }
+    }
+  ]
+}

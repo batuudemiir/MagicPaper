@@ -1872,6 +1872,251 @@
    "episode": 10
   },
   {
+   "id": "749EA2E1-9B3F-5F81-988D-6CD37D4093E1",
+   "slug": "asansordeki-balkabagi",
+   "title": "Asansördeki Balkabağı",
+   "origin": "orijinal",
+   "byline": "Original",
+   "ageMin": 5,
+   "ageMax": 6,
+   "minutes": 4,
+   "summary": "Nermin Hanım'ın balkabağı asansörün kapısına sıkışır. Komşular çeker, çeker, ama kabak kıpırdamaz.",
+   "shelves": [],
+   "cover": "original-asansordeki-balkabagi",
+   "coverFocus": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "coverCredit": "Kapak: MagicPaper.",
+   "attribution": "MagicPaper Original.",
+   "soft": {
+    "pages": [
+     "Nermin Hanım pazardan kocaman bir balkabağı getirdi. Kabağı asansöre doğru yuvarladı.",
+     "Kabak kapıya sıkıştı. Ne içeri girdi ne dışarı çıktı.\n\nAsansör \"kapıyı kapatın\" deyip durdu.",
+     "Birinci kattan Efe geldi. Nermin Hanım'ın belinden tuttu.\n\nÇektiler. Olmadı.",
+     "İkinci kattan Kaptan Rıza geldi. Kabağı denizci düğümüyle bağladı. Çektiler.\n\nDüğüm çok güzel oldu, kabak kıpırdamadı.",
+     "Üçüncü kattan ikizler geldi. Kapının kenarına zeytinyağı sürdüler. Biraz da yere döküldü.\n\nÇektiler. Hepsi kaydı.",
+     "Dördüncü kattan Muzaffer Bey indi. \"Asansörü yarım saattir bekliyorum!\" dedi.\n\nKabağı görünce o da ipe geçti.",
+     "Akşam yemeği saati geldi. Efe kabağın etrafında bir tur attı.\n\n\"Çekmeyelim,\" dedi. \"Yiyelim.\"",
+     "Nermin Hanım kabağı orada kesti. Komşular tencerelerini getirdi.\n\nBir dilim ikizlere, iki dilim kaptana, en büyüğü Muzaffer Bey'e.",
+     "Son dilim de çıkınca kapı kapandı. Asansör yukarı çıktı.\n\nİçinde yalnız kabağın sapı vardı.",
+     "O akşam bütün katlar tarçın koktu.\n\nErtesi gün Nermin Hanım pazara yine gitti. Dönüşte yanında iki balkabağı vardı."
+    ],
+    "illustrations": [
+     {
+      "asset": "original-asansordeki-balkabagi-page-01",
+      "altText": "Nermin Hanım kendi boyundaki balkabağını açık asansöre doğru itiyor.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.38
+      }
+     },
+     {
+      "asset": "original-asansordeki-balkabagi-page-02",
+      "altText": "Balkabağı asansörün kapısına sıkışmış. Nermin Hanım ellerini yanaklarına koymuş.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.41,
+       "focusX": 0.6
+      }
+     },
+     {
+      "asset": "original-asansordeki-balkabagi-page-03",
+      "altText": "Nermin Hanım kabağa sarılmış, Efe onun belinden tutmuş, birlikte çekiyorlar.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.39,
+       "focusX": 0.4
+      }
+     },
+     {
+      "asset": "original-asansordeki-balkabagi-page-04",
+      "altText": "Kaptan Rıza kabağa bağladığı kocaman düğümü gösteriyor. Nermin Hanım ile Efe ipi tutuyor.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.39,
+       "focusX": 0.4
+      }
+     },
+     {
+      "asset": "original-asansordeki-balkabagi-page-05",
+      "altText": "Yere zeytinyağı dökülmüş. Nermin Hanım, Efe, Kaptan Rıza ve ikizler yere düşmüş, gülüyorlar.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.37,
+       "focusX": 0.35
+      }
+     },
+     {
+      "asset": "original-asansordeki-balkabagi-page-06",
+      "altText": "Muzaffer Bey ipin başına geçmiş. Arkasında bütün komşular ipi tutuyor.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.38,
+       "focusX": 0.1
+      }
+     },
+     {
+      "asset": "original-asansordeki-balkabagi-page-07",
+      "altText": "Efe bir elini kabağa koymuş, öbür elinde tahta kaşık tutuyor.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.37,
+       "focusX": 0.7
+      }
+     },
+     {
+      "asset": "original-asansordeki-balkabagi-page-08",
+      "altText": "Komşular tencereleriyle sıraya girmiş. Nermin Hanım kocaman bir dilimi Muzaffer Bey'e veriyor.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.42,
+       "focusX": 0.15
+      }
+     },
+     {
+      "asset": "original-asansordeki-balkabagi-page-09",
+      "altText": "Asansör boş. Yerde yalnız balkabağının kıvrık sapı duruyor.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.42
+      }
+     },
+     {
+      "asset": "original-asansordeki-balkabagi-page-10",
+      "altText": "Nermin Hanım iki kocaman balkabağıyla eve dönüyor. Efe kapıda elinde kaşıkla şaşırmış.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.4,
+       "focusX": 0.2
+      }
+     }
+    ]
+   },
+   "classic": null,
+   "seriesID": null,
+   "episode": null
+  },
+  {
+   "id": "7621CD2B-6499-589C-A2DC-18C6FFAF8AE1",
+   "slug": "ayse-teyzenin-sapkasi",
+   "title": "Ayşe Teyze'nin Şapkası",
+   "origin": "orijinal",
+   "byline": "Original",
+   "ageMin": 3,
+   "ageMax": 4,
+   "minutes": 3,
+   "summary": "Ayşe Teyze'nin şapkasına bir kuş yuva yapmış. Yumurtalar düşmesin diye bütün gün hiç eğilmemesi gerekir.",
+   "shelves": [],
+   "cover": "original-ayse-teyzenin-sapkasi",
+   "coverFocus": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "coverCredit": "Kapak: MagicPaper.",
+   "attribution": "MagicPaper Original.",
+   "soft": {
+    "pages": [
+     "Ayşe Teyze sabah şapkasını taktı.\n\nŞapka \"cik\" dedi.",
+     "Tozkar şapkanın içine baktı. \"Sakın eğilme!\" dedi. \"Burada bir kuş yuva yapmış. Eğilirsen yumurtaları düşer.\"",
+     "Ayşe Teyze merdiveni dimdik çıktı. Çorbasını dimdik içti. Çorbanın yarısı kaşıktan döküldü.",
+     "Ayakkabısının bağı çözüldü ama eğilemedi. Bağı Minik ile Mısra bağladı.\n\nFiyonk ikisinden de büyük oldu.",
+     "Akşam tren geldi. Yolcular eğilip selam verdi.\n\nAyşe Teyze dizlerini büktü. Yolcular da dizlerini büktü.",
+     "Gece şapka \"çıt\" dedi. Sonra \"cik, cik, cik\" dedi.\n\nProfesör Ayı parmaklarıyla saydı. Üç yavru!",
+     "Ayşe Teyze çömeldi. Profesör Ayı şapkayı iki eliyle aldı, askıya astı.\n\nAnne kuş yavrularının üstüne oturdu.",
+     "Sabah Ayşe Teyze işe çaydanlığın örgü kılıfıyla geldi. Kılıf başına tam oldu.\n\nEğildi, ayakkabısını kendi bağladı."
+    ],
+    "illustrations": [
+     {
+      "asset": "original-ayse-teyzenin-sapkasi-page-01",
+      "altText": "Ayşe Teyze iki eliyle şapkasını tutuyor. Şapkadaki samanların arasından küçük bir kuş bakıyor.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.41
+      }
+     },
+     {
+      "asset": "original-ayse-teyzenin-sapkasi-page-02",
+      "altText": "Tozkar bir sandığın üstüne çıkmış, şapkadaki yuvaya bakıyor. Yuvada bir kuş ve üç mavi yumurta var.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.41
+      }
+     },
+     {
+      "asset": "original-ayse-teyzenin-sapkasi-page-03",
+      "altText": "Ayşe Teyze masada dimdik oturuyor. Kaşığından çorba damlıyor, kuş şapkadan bakıyor.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.42
+      }
+     },
+     {
+      "asset": "original-ayse-teyzenin-sapkasi-page-04",
+      "altText": "İki minik fare, Ayşe Teyze'nin botunun üstünde kocaman bir fiyonk bağlamış.",
+      "picture": {
+       "ink": "light",
+       "text": "top",
+       "textEdge": 0.53
+      }
+     },
+     {
+      "asset": "original-ayse-teyzenin-sapkasi-page-05",
+      "altText": "Akşam istasyonda Ayşe Teyze dizlerini bükerek selam veriyor. Porsuk, kirpi ve tavşan da aynısını yapıyor.",
+      "picture": {
+       "ink": "light",
+       "text": "top",
+       "textEdge": 0.45
+      }
+     },
+     {
+      "asset": "original-ayse-teyzenin-sapkasi-page-06",
+      "altText": "Şapkadaki yuvada üç yavru kuş ağzını açmış. Profesör Ayı üç parmağını kaldırmış, gülüyor.",
+      "picture": {
+       "ink": "light",
+       "text": "top",
+       "textEdge": 0.4,
+       "focusX": 0.45
+      }
+     },
+     {
+      "asset": "original-ayse-teyzenin-sapkasi-page-07",
+      "altText": "Şapka askıda duruyor. Anne kuş üç yavrusunun üstünde. Ayşe Teyze ile Profesör Ayı onlara bakıyor.",
+      "picture": {
+       "ink": "light",
+       "text": "top",
+       "textEdge": 0.38
+      }
+     },
+     {
+      "asset": "original-ayse-teyzenin-sapkasi-page-08",
+      "altText": "Ayşe Teyze'nin başında çizgili bir çaydanlık kılıfı var. Karda eğilmiş, botunu bağlıyor.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.45
+      }
+     }
+    ]
+   },
+   "classic": null,
+   "seriesID": null,
+   "episode": null
+  },
+  {
    "id": "AE21FBAF-AF77-59B6-96A4-42CDD8B6A320",
    "slug": "dudugunu-unutan-tren",
    "title": "Düdüğünü Unutan Tren",
@@ -2177,6 +2422,122 @@
        "ink": "light",
        "text": "top",
        "textEdge": 0.39
+      }
+     }
+    ]
+   },
+   "classic": null,
+   "seriesID": null,
+   "episode": null
+  },
+  {
+   "id": "5BC0E400-28ED-5353-9CF6-A52E9CC0C523",
+   "slug": "profesor-ayi-uyuyamiyor",
+   "title": "Profesör Ayı Uyuyamıyor",
+   "origin": "orijinal",
+   "byline": "Original",
+   "ageMin": 3,
+   "ageMax": 4,
+   "minutes": 3,
+   "summary": "Profesör Ayı'nın yastığı kaybolmuş. Arkadaşları ona bir çanta, bir ekmek ve ceviz kadar bir yastık getirir.",
+   "shelves": [
+    "uyku"
+   ],
+   "cover": "original-profesor-ayi-uyuyamiyor",
+   "coverFocus": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "coverCredit": "Kapak: MagicPaper.",
+   "attribution": "MagicPaper Original.",
+   "soft": {
+    "pages": [
+     "Kar başladı. Profesör Ayı'nın kış uykusu geldi.\n\nYatağa yattı ama yastığı yoktu.",
+     "Tozkar çantasını verdi. Ayı başını koydu.\n\nÇantanın tokası burnuna battı.",
+     "Ayşe Teyze bir somun ekmek getirdi. Ekmek yumuşacıktı.\n\nAyının karnı guruldadı.",
+     "Ayı ekmeği yedi.\n\nYine yastıksız kaldı.",
+     "Minik ile Mısra kendi yastıklarını getirdi. Yastık ceviz kadardı.\n\nAyı onu kulağının içinde kaybetti.",
+     "Akşam Yıldız Treni geldi. Her akşam \"güm\" diye dururdu.\n\nBu akşam \"puf\" diye durdu.",
+     "Trenin burnunda ayının yastığı duruyordu.\n\nTren artık burnunu çarpmıyordu.",
+     "Ayşe Teyze trene kendi minderini bağladı, Ayı da yastığını geri aldı.\n\nTren giderken düdüğünü kısık çaldı, çünkü Ayı horluyordu."
+    ],
+    "illustrations": [
+     {
+      "asset": "original-profesor-ayi-uyuyamiyor-page-01",
+      "altText": "Profesör Ayı yatağında uyanık yatıyor. Başının altında yastık yok, pencerede kar yağıyor.",
+      "picture": {
+       "ink": "light",
+       "text": "top",
+       "textEdge": 0.45,
+       "focusX": 0.2
+      }
+     },
+     {
+      "asset": "original-profesor-ayi-uyuyamiyor-page-02",
+      "altText": "Ayı başını Tozkar'ın çantasına koymuş, toka burnuna batıyor. Tozkar yatağın yanında bakıyor.",
+      "picture": {
+       "ink": "light",
+       "text": "top",
+       "textEdge": 0.45,
+       "focusX": 0.7
+      }
+     },
+     {
+      "asset": "original-profesor-ayi-uyuyamiyor-page-03",
+      "altText": "Ayı yanağını kocaman bir ekmeğe yaslamış, ekmeği kokluyor. Ayşe Teyze yanında duruyor.",
+      "picture": {
+       "ink": "light",
+       "text": "top",
+       "textEdge": 0.39
+      }
+     },
+     {
+      "asset": "original-profesor-ayi-uyuyamiyor-page-04",
+      "altText": "Ayı yatakta oturuyor. Her yeri kırıntı, elinde ekmeğin son parçası var.",
+      "picture": {
+       "ink": "light",
+       "text": "top",
+       "textEdge": 0.39
+      }
+     },
+     {
+      "asset": "original-profesor-ayi-uyuyamiyor-page-05",
+      "altText": "Minik ayının başına çıkmış, kulağındaki minicik yastığa bakıyor. Mısra yatakta bekliyor.",
+      "picture": {
+       "ink": "light",
+       "text": "top",
+       "textEdge": 0.4,
+       "focusX": 0.55
+      }
+     },
+     {
+      "asset": "original-profesor-ayi-uyuyamiyor-page-06",
+      "altText": "Yıldız Treni karlı istasyonda durmuş, önünden beyaz bir bulut çıkıyor. Ayşe Teyze ile Tozkar bakıyor.",
+      "picture": {
+       "ink": "light",
+       "text": "top",
+       "textEdge": 0.42,
+       "focusX": 0.55
+      }
+     },
+     {
+      "asset": "original-profesor-ayi-uyuyamiyor-page-07",
+      "altText": "Trenin önüne kocaman çizgili bir yastık bağlı. Ayı yastığı gösteriyor, Tozkar gülüyor.",
+      "picture": {
+       "ink": "light",
+       "text": "top",
+       "textEdge": 0.41,
+       "focusX": 0.6
+      }
+     },
+     {
+      "asset": "original-profesor-ayi-uyuyamiyor-page-08",
+      "altText": "Ayı çizgili yastığına sarılmış uyuyor. Yuvarlak pencereden uzaklaşan tren görünüyor.",
+      "picture": {
+       "ink": "light",
+       "text": "top",
+       "textEdge": 0.4,
+       "focusX": 0.6
       }
      }
     ]

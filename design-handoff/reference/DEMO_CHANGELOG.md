@@ -1,3 +1,13 @@
+### 2026-12-29 · claude/project-thread-5nxail · Üç yeni resimli masal
+
+- Yeni Original'ler, tam sayfa resimli: Ayşe Teyze'nin Şapkası (8 sayfa), Profesör Ayı Uyuyamıyor (8 sayfa, uyku), Asansördeki Balkabağı (10 sayfa). Uygulamada altı resimli masal oldu.
+- Asansördeki Balkabağı ikinci bir mekânda geçer; kadrosu `WORLD.md`'de "Karakterler: Apartman" altında. Yayıncı bu başlığı da okur.
+- İlk üç resimli masalın metninde Türkçe ve anlam düzeltmeleri; su aygırı masalında nakarat başlıkla aynı oldu ("O Thabi değil!").
+- Uygulamanın boyu yaklaşık 12 MB arttı. Sonraki masallar indirilerek gelmeli.
+- Yayından önce: ElevenLabs'in çocuk uygulaması onayı hâlâ bekleniyor.
+- Bakmak için (DEBUG): `-mpDemo YES -mpReaderPreview picture -mpReaderTale asansordeki-balkabagi -mpReaderPage 0`; bütün masalları açmak için `-mpOpenAllTales YES`.
+- Dosyalar: `Content/Originals`, `Assets.xcassets/Originals`, `classics_catalog.json`, `Scripts/ContentPublisher`.
+
 ### 2026-12-27 · claude/project-thread-5nxail · Tam sayfa resimli masal, üç masallık pilot
 
 - Yeni sayfa türü (`picture`): resim bütün sayfayı kaplar, yazı resmin boş bıraktığı yerde ortalı durur. Yazı resme basılı değildir; boyu ayardan gelir, sığmazsa bir küçüğü denenir, sesle okunurken cümle işaretlenir.

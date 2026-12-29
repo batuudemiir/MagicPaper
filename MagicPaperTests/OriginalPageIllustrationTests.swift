@@ -45,7 +45,8 @@ final class OriginalPageIllustrationTests: XCTestCase {
     func testPictureBooksInTheCatalogAreCompleteAndLoadable() async throws {
         let books = ClassicsCatalog.bundled.file.tales.filter { $0.soft.illustrations?.first?.picture != nil }
         XCTAssertEqual(Set(books.map(\.slug)),
-                       ["kirmizi-atkidaki-kar-tanesi", "dudugunu-unutan-tren", "o-thabi-degil-su-aygiri"])
+                       ["kirmizi-atkidaki-kar-tanesi", "dudugunu-unutan-tren", "o-thabi-degil-su-aygiri",
+                        "ayse-teyzenin-sapkasi", "profesor-ayi-uyuyamiyor", "asansordeki-balkabagi"])
         for book in books {
             for index in book.soft.pages.indices {
                 let art = try XCTUnwrap(book.soft.illustration(at: index), book.slug)
@@ -84,7 +85,8 @@ final class OriginalPageIllustrationTests: XCTestCase {
         // güncellenir (21 Kasım 2026: Kar Tepesi'ndeki Yeşil Işık, 9 sayfa).
         XCTAssertEqual(Set(originals.map(\.slug)),
                        ["saatin-icindeki-ninni", "kirmizi-atkidaki-kar-tanesi", "kar-tepesindeki-yesil-isik",
-                        "dudugunu-unutan-tren"])
+                        "dudugunu-unutan-tren", "ayse-teyzenin-sapkasi", "profesor-ayi-uyuyamiyor",
+                        "asansordeki-balkabagi"])
         var assets = Set<String>()
         var pageTotal = 0
         for tale in originals {

@@ -62,6 +62,28 @@ sonraki tren her zaman yarın akşamdır.
 - Sever: dağ yolu, düzgün raylar.
 - Korkar: hiçbir şeyden; ama karda yavaş gider.
 
+## Karakterler: Apartman
+
+İkinci mekân (29 Aralık 2026, resimli kütüphane planı): İstanbul'da asansörlü, eski bir apartman. Yalnız tam sayfa
+resimli masallarda kullanılır; Bulut Durağı kadrosuyla aynı masalda görünmez. Zamanlanmış yazar Bulut Durağı'nda kalır.
+Giriş katı: krem duvar, kiremit ve krem karo zemin, açık yeşil asansör kapısı. Görünüş referansı:
+`published/asansordeki-balkabagi/cover.jpg`.
+
+### Nermin Hanım
+- Kısa boylu, yuvarlak bir anneanne; beyaz topuz, yuvarlak kırmızı gözlük, yeşil hırka, uzun hardal etek.
+
+### Efe
+- Birinci katta oturur, altı yaşında; kıvırcık koyu saç, sarı kazak, mavi pantolon.
+
+### Kaptan Rıza
+- İkinci katta oturur, emekli kaptan; uzun ince, kısa beyaz sakal, lacivert çizgili denizci kazağı, beyaz kaptan şapkası.
+
+### İkizler
+- Üçüncü katta oturan iki kız kardeş; iki siyah örgü, çam yeşili tulum, beyaz gömlek.
+
+### Muzaffer Bey
+- Dördüncü katta oturur; uzun boylu, ince siyah bıyık, gri takım elbise, bordo kravat.
+
 ## Ton
 
 - Uyku (`bedtime`): Her uyku masalı Yıldız Treni'nin akşam gelişiyle ya da gidişiyle biter. Ayşe
