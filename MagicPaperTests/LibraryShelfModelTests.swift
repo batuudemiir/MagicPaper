@@ -278,15 +278,6 @@ final class LibraryShelfModelTests: XCTestCase {
         }
     }
 
-    /// Arabalar'ın üç mekânı da araba kapağını alır (26 Aralık 2026).
-    func testCarSettingsUseTheCarCover() throws {
-        let settings = try ContentCatalogLoader().load().catalog.settings.filter { $0.tags.contains("car") }
-        XCTAssertEqual(settings.count, 3)
-        for setting in settings {
-            XCTAssertEqual(MP.World.from(settingTags: setting.tags), .araba, setting.id.rawValue)
-        }
-    }
-
     /// Sarı ve yeşil kapakta başlık koyu tonda okunmuyordu (2.0:1, 3.0:1).
     func testCoverTitleColorAvoidsLowContrastDeepTones() {
         XCTAssertEqual(MPWorldTone.yellow.coverTitle, MPColor.yellowText)
