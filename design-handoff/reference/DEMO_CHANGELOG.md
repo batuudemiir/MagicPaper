@@ -1,3 +1,11 @@
+### 2026-12-29 · claude/project-thread-5nxail · 13-18. resimli masallar (deneme derlemesi)
+
+- Yeni Original'ler, tam sayfa resimli: Kestane'nin Sırtında Ne Var?, Kaç Ay Var? (8'er sayfa), Tarçın'ın Burnu Tıkalı, Simit'in Zili, Kapıyı Kim Çalıyor? (10'ar sayfa), Yanlış Adres (12 sayfa). Uygulamada on sekiz resimli masal oldu.
+- `WORLD.md`: beş arkadaş, yaşlı kaplumbağa, papağan Dümen ve Yanlış Adres'in kişileri eklendi.
+- Batuhan telefonunda görsün diye pakete kondu; uygulamanın boyu yaklaşık 29 MB arttı.
+- YAYIMLANMAZ: ElevenLabs 29 Aralık'ta çocuk uygulaması için onayın yalnız Enterprise anlaşmasıyla verilebileceğini yazdı. Bu masalların resimleri onay gelmeden ya da yeniden çizilmeden App Store'a çıkmamalı.
+- Bakmak için (DEBUG): `-mpDemo YES -mpReaderPreview picture -mpReaderTale simitin-zili -mpReaderPage 0`.
+
 ### 2026-12-29 · claude/project-thread-5nxail · Altı resimli masal daha
 
 - Yeni Original'ler, tam sayfa resimli: Çorabın Teki (8 sayfa), Kafiye Bulunamadı, Kayıp Eşya Dolabı, Dedemin Kulağı, Simitçi ile Martı (10'ar sayfa), Üst Kattaki Gürültü (12 sayfa). Uygulamada on iki resimli masal oldu.

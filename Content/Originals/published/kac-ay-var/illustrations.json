@@ -1,0 +1,94 @@
+{
+  "styleReference": "published/dudugunu-unutan-tren, dik 2:3 sayfa",
+  "generator": "Muse Image 2 (ElevenLabs), 29 Aralık 2026",
+  "pages": [
+    {
+      "page": 1,
+      "file": "page-01.jpg",
+      "altText": "Minik pencerenin önünde duruyor, gökteki yuvarlak ayı gösteriyor.",
+      "picture": {
+        "ink": "light",
+        "text": "top",
+        "textEdge": 0.42,
+        "focusX": 0.5
+      }
+    },
+    {
+      "page": 2,
+      "file": "page-02.jpg",
+      "altText": "Minik buz tutmuş gölde parlayan ayın yansımasına dokunuyor. Asıl ay gökte.",
+      "picture": {
+        "ink": "light",
+        "text": "top",
+        "textEdge": 0.48,
+        "focusX": 0.4
+      }
+    },
+    {
+      "page": 3,
+      "file": "page-03.jpg",
+      "altText": "Ayşe Teyze'nin fincanında küçük bir ay parlıyor. Minik fincana tutunmuş sevinçle bakıyor.",
+      "picture": {
+        "ink": "light",
+        "text": "top",
+        "textEdge": 0.42,
+        "focusX": 0.5
+      }
+    },
+    {
+      "page": 4,
+      "file": "page-04.jpg",
+      "altText": "Profesör Ayı'nın yuvarlak gözlüğünün iki camında iki ay var. Minik onun avucunda gözlüğü gösteriyor.",
+      "picture": {
+        "ink": "light",
+        "text": "top",
+        "textEdge": 0.42,
+        "focusX": 0.45
+      }
+    },
+    {
+      "page": 5,
+      "file": "page-05.jpg",
+      "altText": "Gökteki ayı koyu bir bulut kapatmış, göl kararmış. Minik kollarını açmış göğe bakıyor.",
+      "picture": {
+        "ink": "light",
+        "text": "top",
+        "textEdge": 0.41,
+        "focusX": 0.3
+      }
+    },
+    {
+      "page": 6,
+      "file": "page-06.jpg",
+      "altText": "Minik karlı peronda, rayların ucunda beliren küçük sarı ışığı gösteriyor.",
+      "picture": {
+        "ink": "light",
+        "text": "top",
+        "textEdge": 0.43,
+        "focusX": 0.3
+      }
+    },
+    {
+      "page": 7,
+      "file": "page-07.jpg",
+      "altText": "Yıldız Treni'nin kocaman sarı lambası parlıyor. Minik lambaya yaslanmış, gözlerini kapatmış.",
+      "picture": {
+        "ink": "light",
+        "text": "top",
+        "textEdge": 0.42,
+        "focusX": 0.5
+      }
+    },
+    {
+      "page": 8,
+      "file": "page-08.jpg",
+      "altText": "Minik küçük yatağında uyuyor. Yuvarlak pencereden ay görünüyor, beresi duvarda asılı.",
+      "picture": {
+        "ink": "light",
+        "text": "top",
+        "textEdge": 0.42,
+        "focusX": 0.5
+      }
+    }
+  ]
+}

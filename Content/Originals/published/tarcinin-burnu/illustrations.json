@@ -1,0 +1,116 @@
+{
+  "styleReference": "published/dudugunu-unutan-tren, dik 2:3 sayfa",
+  "generator": "Muse Image 2 (ElevenLabs), 29 Aralık 2026",
+  "pages": [
+    {
+      "page": 1,
+      "file": "page-01.jpg",
+      "altText": "Tarçın bir taşın üstünde burnunu havaya kaldırmış kokluyor. Simit arkasında bir dilim peynir saklıyor.",
+      "picture": {
+        "ink": "dark",
+        "text": "top",
+        "textEdge": 0.41,
+        "focusX": 0.7
+      }
+    },
+    {
+      "page": 2,
+      "file": "page-02.jpg",
+      "altText": "Tarçın kırmızı burnunu bir çileğe dayamış, kaşlarını çatmış.",
+      "picture": {
+        "ink": "dark",
+        "text": "top",
+        "textEdge": 0.46,
+        "focusX": 0.5
+      }
+    },
+    {
+      "page": 3,
+      "file": "page-03.jpg",
+      "altText": "Böğürtlen elinde sepetle bekliyor. Burnu kızarmış Tarçın eliyle bir yeri gösteriyor.",
+      "picture": {
+        "ink": "dark",
+        "text": "top",
+        "textEdge": 0.41,
+        "focusX": 0.5
+      }
+    },
+    {
+      "page": 4,
+      "file": "page-04.jpg",
+      "altText": "Böğürtlen ağacın dibinde bulduğu eski çizmeyi havaya kaldırmış. Tarçın yanında elini beline koymuş.",
+      "picture": {
+        "ink": "dark",
+        "text": "top",
+        "textEdge": 0.42,
+        "focusX": 0.6
+      }
+    },
+    {
+      "page": 5,
+      "file": "page-05.jpg",
+      "altText": "Beş arkadaş yağmurun altında sırılsıklam oturuyor. Böğürtlen başına büyük bir yaprak tutmuş.",
+      "picture": {
+        "ink": "dark",
+        "text": "top",
+        "textEdge": 0.42,
+        "focusX": 0.5
+      }
+    },
+    {
+      "page": 6,
+      "file": "page-06.jpg",
+      "altText": "Tarçın kocaman hapşırıyor, yapraklar uçuşuyor. Çizmeden yeşil bir kurbağa fırlıyor.",
+      "picture": {
+        "ink": "dark",
+        "text": "top",
+        "textEdge": 0.41,
+        "focusX": 1
+      }
+    },
+    {
+      "page": 7,
+      "file": "page-07.jpg",
+      "altText": "Tarçın yatakta, burnu kırmızı. Böğürtlen battaniyeyi örtüyor, Simit nane çayı getiriyor, Kestane bekliyor.",
+      "picture": {
+        "ink": "dark",
+        "text": "top",
+        "textEdge": 0.4,
+        "focusX": 0.5
+      }
+    },
+    {
+      "page": 8,
+      "file": "page-08.jpg",
+      "altText": "Kestane mor bir çiçeği kokluyor, Yıldız havayı kokluyor, Simit burnu yerde peynir arıyor.",
+      "picture": {
+        "ink": "dark",
+        "text": "top",
+        "textEdge": 0.48,
+        "focusX": 0.5
+      }
+    },
+    {
+      "page": 9,
+      "file": "page-09.jpg",
+      "altText": "Tarçın yatağında doğrulmuş, burnu eski rengine dönmüş, havayı kokluyor.",
+      "picture": {
+        "ink": "dark",
+        "text": "top",
+        "textEdge": 0.42,
+        "focusX": 0.5
+      }
+    },
+    {
+      "page": 10,
+      "file": "page-10.jpg",
+      "altText": "Tarçın yatağından sarkmış gülüyor. Yatağın altında kurdeleli bir sepet dolusu ceviz var.",
+      "picture": {
+        "ink": "dark",
+        "text": "top",
+        "textEdge": 0.43,
+        "focusX": 0.5
+      }
+    }
+  ]
+}

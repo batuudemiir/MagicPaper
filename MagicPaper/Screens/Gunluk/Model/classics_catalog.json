@@ -2503,6 +2503,124 @@
    "episode": null
   },
   {
+   "id": "F95CAA4A-0CB3-5982-A5DD-BA58F3049334",
+   "slug": "kac-ay-var",
+   "title": "Kaç Ay Var?",
+   "origin": "orijinal",
+   "byline": "Original",
+   "ageMin": 3,
+   "ageMax": 4,
+   "minutes": 3,
+   "summary": "Minik gökte bir ay sayar. Sonra gölde, fincanda ve gözlükte de birer ay bulur. Derken bir bulut gelir.",
+   "shelves": [
+    "uyku"
+   ],
+   "cover": "original-kac-ay-var",
+   "coverFocus": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "coverCredit": "Kapak: MagicPaper.",
+   "attribution": "MagicPaper Original.",
+   "soft": {
+    "pages": [
+     "Minik pencereden baktı. Gökte bir ay vardı.\n\n\"Bir,\" dedi.",
+     "Ayna Göl'ün buzunda bir ay daha parlıyordu.\n\n\"İki,\" dedi.",
+     "Ayşe Teyze ıhlamurunu masaya koydu. Fincanda küçücük bir ay yüzüyordu.\n\n\"Üç,\" dedi Minik.",
+     "Profesör Ayı kubbeden indi. Gözlüğünün iki camında iki ay vardı.\n\n\"Dört, beş!\"",
+     "Sonra bir bulut geldi, gökteki ayı kapattı.\n\nGöldeki, fincandaki, gözlükteki aylar da gitti.",
+     "Minik karanlığa baktı. Rayların ucunda sarı, yuvarlak bir ışık belirdi.\n\n\"Bir tane buldum!\"",
+     "Yıldız Treni geldi. Minik ön lambaya yaklaştı, burnu ısındı.\n\n\"Bu ay sıcakmış,\" dedi.",
+     "Tren uzun bir düdük çalıp gitti. Ayşe Teyze feneri söndürdü.\n\nBulut açıldı, beş ay geri geldi. Minik uyuyordu."
+    ],
+    "illustrations": [
+     {
+      "asset": "original-kac-ay-var-page-01",
+      "altText": "Minik pencerenin önünde duruyor, gökteki yuvarlak ayı gösteriyor.",
+      "picture": {
+       "ink": "light",
+       "text": "top",
+       "textEdge": 0.42,
+       "focusX": 0.5
+      }
+     },
+     {
+      "asset": "original-kac-ay-var-page-02",
+      "altText": "Minik buz tutmuş gölde parlayan ayın yansımasına dokunuyor. Asıl ay gökte.",
+      "picture": {
+       "ink": "light",
+       "text": "top",
+       "textEdge": 0.48,
+       "focusX": 0.4
+      }
+     },
+     {
+      "asset": "original-kac-ay-var-page-03",
+      "altText": "Ayşe Teyze'nin fincanında küçük bir ay parlıyor. Minik fincana tutunmuş sevinçle bakıyor.",
+      "picture": {
+       "ink": "light",
+       "text": "top",
+       "textEdge": 0.42,
+       "focusX": 0.5
+      }
+     },
+     {
+      "asset": "original-kac-ay-var-page-04",
+      "altText": "Profesör Ayı'nın yuvarlak gözlüğünün iki camında iki ay var. Minik onun avucunda gözlüğü gösteriyor.",
+      "picture": {
+       "ink": "light",
+       "text": "top",
+       "textEdge": 0.42,
+       "focusX": 0.45
+      }
+     },
+     {
+      "asset": "original-kac-ay-var-page-05",
+      "altText": "Gökteki ayı koyu bir bulut kapatmış, göl kararmış. Minik kollarını açmış göğe bakıyor.",
+      "picture": {
+       "ink": "light",
+       "text": "top",
+       "textEdge": 0.41,
+       "focusX": 0.3
+      }
+     },
+     {
+      "asset": "original-kac-ay-var-page-06",
+      "altText": "Minik karlı peronda, rayların ucunda beliren küçük sarı ışığı gösteriyor.",
+      "picture": {
+       "ink": "light",
+       "text": "top",
+       "textEdge": 0.43,
+       "focusX": 0.3
+      }
+     },
+     {
+      "asset": "original-kac-ay-var-page-07",
+      "altText": "Yıldız Treni'nin kocaman sarı lambası parlıyor. Minik lambaya yaslanmış, gözlerini kapatmış.",
+      "picture": {
+       "ink": "light",
+       "text": "top",
+       "textEdge": 0.42,
+       "focusX": 0.5
+      }
+     },
+     {
+      "asset": "original-kac-ay-var-page-08",
+      "altText": "Minik küçük yatağında uyuyor. Yuvarlak pencereden ay görünüyor, beresi duvarda asılı.",
+      "picture": {
+       "ink": "light",
+       "text": "top",
+       "textEdge": 0.42,
+       "focusX": 0.5
+      }
+     }
+    ]
+   },
+   "classic": null,
+   "seriesID": null,
+   "episode": null
+  },
+  {
    "id": "DEB51380-444B-5CBD-8198-0FBB5DFA444D",
    "slug": "kafiye-bulunamadi",
    "title": "Kafiye Bulunamadı",
@@ -2632,6 +2750,144 @@
        "text": "top",
        "textEdge": 0.46,
        "focusX": 0.6
+      }
+     }
+    ]
+   },
+   "classic": null,
+   "seriesID": null,
+   "episode": null
+  },
+  {
+   "id": "D917CA5C-D9DD-5578-9916-544330C3BC6A",
+   "slug": "kapiyi-kim-caliyor",
+   "title": "Kapıyı Kim Çalıyor?",
+   "origin": "orijinal",
+   "byline": "Original",
+   "ageMin": 5,
+   "ageMax": 6,
+   "minutes": 4,
+   "summary": "Apartmanda her gün bir zil sesi duyulur ama kapıda kimse yoktur. Efe merdivene oturup sesin nereden geldiğini dinler.",
+   "shelves": [],
+   "cover": "original-kapiyi-kim-caliyor",
+   "coverFocus": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "coverCredit": "Kapak: MagicPaper.",
+   "attribution": "MagicPaper Original.",
+   "soft": {
+    "pages": [
+     "Kaptan Rıza'nın evine yeşil bir papağan geldi. Adı Dümen'di.\n\nGeldiği gün hiç konuşmadı, yalnız dinledi.",
+     "Pazartesi Nermin Hanım bir ses duydu. Ding dong!\n\nKapıyı açtı. Kimse yoktu.",
+     "Salı günü Efe de duydu. Ding dong! Kapıya koştu.\n\nKapıda yalnız paspas vardı.",
+     "İkizler çarşamba günü kapının önüne bir ip gerdi, ipe kaşıklar astı.\n\nDing dong! Kaşıklar hiç kıpırdamadı.",
+     "Muzaffer Bey perşembe günü kapının arkasında bekledi. Ding dong! Hemen açtı.\n\nBoş merdivene \"Buyurun,\" dedi.",
+     "Cuma günü Efe merdivene oturdu, gözlerini kapattı.\n\nDing dong! Ses kapılardan gelmiyordu. Kaptanın evinden geliyordu.",
+     "Kaptan Rıza kapıyı açtı. Omzunda Dümen vardı.\n\nDümen gagasını açtı. \"Ding dong!\"",
+     "\"Gündüzleri yalnız kalıyor,\" dedi kaptan. \"Zil çalınca biri gelir sanıyor.\"",
+     "Cumartesi bütün komşular kaptana gitti. Nermin Hanım börek yaptı, ikizler kaşıklarını getirdi.\n\nDümen omuzdan omuza gezdi.",
+     "Pazar günü zil sesi hiç duyulmadı.\n\nPazartesi sabahı bütün apartman yeni bir ses duydu. \"Börek var mı?\""
+    ],
+    "illustrations": [
+     {
+      "asset": "original-kapiyi-kim-caliyor-page-01",
+      "altText": "Kaptan Rıza kafesin kapısını açmış. İçeride yeşil papağan Dümen onu dinliyor.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.44,
+       "focusX": 0.65
+      }
+     },
+     {
+      "asset": "original-kapiyi-kim-caliyor-page-02",
+      "altText": "Nermin Hanım elinde oklavayla kapıyı açmış, boş koridora bakıyor.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.35,
+       "focusX": 1
+      }
+     },
+     {
+      "asset": "original-kapiyi-kim-caliyor-page-03",
+      "altText": "Efe çoraplarıyla kapıda duruyor, boş paspasa bakıyor.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.36,
+       "focusX": 0.9
+      }
+     },
+     {
+      "asset": "original-kapiyi-kim-caliyor-page-04",
+      "altText": "Kapının önüne gerilmiş ipte kaşıklar asılı. İkizler saksının arkasından gözetliyor.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.37,
+       "focusX": 0.5
+      }
+     },
+     {
+      "asset": "original-kapiyi-kim-caliyor-page-05",
+      "altText": "Muzaffer Bey açık kapının önünde eliyle içeriyi gösteriyor. Merdiven boş.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.34,
+       "focusX": 0.5
+      }
+     },
+     {
+      "asset": "original-kapiyi-kim-caliyor-page-06",
+      "altText": "Efe merdivende oturmuş, gözlerini kapatmış, ellerini kulaklarına götürmüş dinliyor.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.52,
+       "focusX": 0.3
+      }
+     },
+     {
+      "asset": "original-kapiyi-kim-caliyor-page-07",
+      "altText": "Kaptan Rıza kapıda, omzunda Dümen gagasını açmış. Efe papağanı gösteriyor.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.36,
+       "focusX": 0.9
+      }
+     },
+     {
+      "asset": "original-kapiyi-kim-caliyor-page-08",
+      "altText": "Dümen boş bir koltuğun tepesinde tek başına oturuyor, kapıya bakıyor.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.4,
+       "focusX": 0.7
+      }
+     },
+     {
+      "asset": "original-kapiyi-kim-caliyor-page-09",
+      "altText": "Bütün komşular masanın çevresinde börek yiyor, çay içiyor. Dümen Muzaffer Bey'in başında.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.42,
+       "focusX": 0.5
+      }
+     },
+     {
+      "asset": "original-kapiyi-kim-caliyor-page-10",
+      "altText": "Dümen merdiven korkuluğunda kanatlarını açmış sesleniyor. Nermin Hanım boş tepsiyle gülüyor.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.4,
+       "focusX": 0.5
       }
      }
     ]
@@ -2843,6 +3099,122 @@
        "text": "top",
        "textEdge": 0.42,
        "focusX": 0.65
+      }
+     }
+    ]
+   },
+   "classic": null,
+   "seriesID": null,
+   "episode": null
+  },
+  {
+   "id": "5D5434F2-D061-5F69-999B-4DE07775E4F2",
+   "slug": "kestanenin-sirti",
+   "title": "Kestane'nin Sırtında Ne Var?",
+   "origin": "orijinal",
+   "byline": "Original",
+   "ageMin": 3,
+   "ageMax": 4,
+   "minutes": 3,
+   "summary": "Kestane arkadaşlarının kaybettiği yumağı, ayracı ve kaşığı arıyor. Hepsi sırtına takılmış, ama bunu bir tek o bilmiyor.",
+   "shelves": [],
+   "cover": "original-kestanenin-sirti",
+   "coverFocus": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "coverCredit": "Kapak: MagicPaper.",
+   "attribution": "MagicPaper Original.",
+   "soft": {
+    "pages": [
+     "Kestane tepeden aşağı yuvarlandı. Piknik örtüsünün üstünden de geçti.\n\nKalkınca sırtı gıdıklandı.",
+     "\"Kırmızı yumağım yok!\" dedi Simit.\n\nKestane hemen yardıma geldi. Taşın altına baktı.",
+     "Yıldız kitabının ayracını arıyordu.\n\nKestane çalının içine baktı. \"Burada da yok,\" dedi.",
+     "\"Kaşığım yok, çorba soğuyor!\" dedi Böğürtlen.\n\nKestane tencerenin kapağını kaldırdı. Kaşık orada da değildi.",
+     "Herkes Kestane'nin sırtına bakıyordu.\n\n\"Orada ne var?\" dedi Kestane. Döndü. Sırtı da döndü.",
+     "Tarçın onu gölün kıyısına götürdü. Kestane suya baktı.\n\nSuda yumaklı, ayraçlı, kaşıklı bir kirpi vardı.",
+     "\"Hepsini ben buldum!\" diye bağırdı Kestane.\n\nSimit yumağını aldı, Yıldız ayracını aldı. Böğürtlen kaşığı iki kere yıkadı.",
+     "Ertesi gün pikniğe kaşıkları Kestane taşıdı. Sırtında beş kaşık vardı.\n\nBu kez tepeden yürüyerek indi."
+    ],
+    "illustrations": [
+     {
+      "asset": "original-kestanenin-sirti-page-01",
+      "altText": "Kestane piknik örtüsünün üstünde sırtüstü yuvarlanıyor. Kırmızı yumak, sarı ayraç ve tahta kaşık havaya savruluyor.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.43,
+       "focusX": 0.4
+      }
+     },
+     {
+      "asset": "original-kestanenin-sirti-page-02",
+      "altText": "Kestane bir taşı kaldırmış, altına bakıyor. Sırtında yumak, ayraç ve kaşık takılı. Simit ona bakıyor.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.49,
+       "focusX": 0.6
+      }
+     },
+     {
+      "asset": "original-kestanenin-sirti-page-03",
+      "altText": "Kestane kafasını çalıya sokmuş. Yıldız kitabını tutuyor, Kestane'nin sırtındaki ayraca bakıyor.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.45,
+       "focusX": 0.7
+      }
+     },
+     {
+      "asset": "original-kestanenin-sirti-page-04",
+      "altText": "Böğürtlen elinde kâseyle Kestane'nin sırtını gösteriyor. Kestane tencerenin kapağını kaldırmış, içine bakıyor.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.41,
+       "focusX": 0.5
+      }
+     },
+     {
+      "asset": "original-kestanenin-sirti-page-05",
+      "altText": "Kestane kendi sırtını görmek için dönüyor. Tarçın, Yıldız, Simit ve Böğürtlen gülmemeye çalışıyor.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.42,
+       "focusX": 0.5
+      }
+     },
+     {
+      "asset": "original-kestanenin-sirti-page-06",
+      "altText": "Kestane göldeki yansımasına şaşkınlıkla bakıyor. Sırtında yumak, ayraç ve kaşık var. Tarçın yanında.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.42,
+       "focusX": 0
+      }
+     },
+     {
+      "asset": "original-kestanenin-sirti-page-07",
+      "altText": "Kestane bir kütüğün üstünde kollarını kaldırmış. Simit yumağını, Yıldız ayracını almış, Böğürtlen kaşığı yıkıyor.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.42,
+       "focusX": 0.6
+      }
+     },
+     {
+      "asset": "original-kestanenin-sirti-page-08",
+      "altText": "Kestane sırtında beş tahta kaşıkla tepeden yürüyerek iniyor. Tarçın örtüyü, Böğürtlen tencereyi taşıyor.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.42,
+       "focusX": 0.4
       }
      }
     ]
@@ -3280,6 +3652,282 @@
    "episode": null
   },
   {
+   "id": "3D581EE0-0AFA-5F5F-A751-AC85B7785E0B",
+   "slug": "simitin-zili",
+   "title": "Simit'in Zili",
+   "origin": "orijinal",
+   "byline": "Original",
+   "ageMin": 5,
+   "ageMax": 6,
+   "minutes": 4,
+   "summary": "Simit'in boynundaki zil yüzünden saklambaçta hep ilk o bulunur. Bir gün yoldan yaşlı bir kaplumbağa geçer.",
+   "shelves": [],
+   "cover": "original-simitin-zili",
+   "coverFocus": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "coverCredit": "Kapak: MagicPaper.",
+   "attribution": "MagicPaper Original.",
+   "soft": {
+    "pages": [
+     "Simit'in boynunda küçük bir zil vardı. Yürüse çın, zıplasa çın çın.",
+     "Saklambaçta hep ilk Simit bulunurdu.\n\nÇalıda çın. Ağaçta çın. Kütüğün içinde çın.",
+     "Simit zili iki patisiyle sıkıca tuttu. O zaman da burnu kaşındı.\n\nÇın!",
+     "Zilin içine yosun doldurdu. Yosundan bir uğur böceği çıktı, Simit'in kulağına tırmandı.\n\nSimit güldü. Çın çın çın!",
+     "O sırada yoldan yaşlı bir kaplumbağa geçiyordu.\n\nSimit zile baktı. Sonra kaplumbağaya baktı.",
+     "Ebe Yıldız'dı. Tarçın'ı, Kestane'yi ve Böğürtlen'i buldu. Sonra bir çın duydu.\n\n\"Simit orada!\"",
+     "Dördü sesin peşinden gitti. Çın, çalının arkasından geldi. Sonra köprünün altından. Sonra marulların arasından.",
+     "Marulların arasında kaplumbağa vardı. Simit'in zili boynunda sallanıyordu.\n\n\"Bana çok yakıştı,\" dedi kaplumbağa.",
+     "Simit kütüğün içinde bekledi, bekledi. Kimse gelmedi.\n\nSonunda kendi çıktı. \"Ben kazandım!\" diye bağırdı.",
+     "Akşam kaplumbağa zili geri verdi. Kendine de bir tane bulmuştu.\n\nErtesi gün Yıldız soldan bir çın duydu, sağdan bir çın."
+    ],
+    "illustrations": [
+     {
+      "asset": "original-simitin-zili-page-01",
+      "altText": "Simit derenin üstünden zıplıyor, boynunda küçük bir zil var. Kuşlar ona bakıyor.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.44,
+       "focusX": 0.4
+      }
+     },
+     {
+      "asset": "original-simitin-zili-page-02",
+      "altText": "Simit bir çalının içine saklanmış. Tarçın çalının üstünden eğilmiş, onu bulmuş.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.41,
+       "focusX": 0.5
+      }
+     },
+     {
+      "asset": "original-simitin-zili-page-03",
+      "altText": "Simit kütüğün içinde zilini iki patisiyle tutuyor, burnunu kırıştırmış.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.48,
+       "focusX": 0.5
+      }
+     },
+     {
+      "asset": "original-simitin-zili-page-04",
+      "altText": "Simit çimende sırtüstü gülüyor. Kulağında bir uğur böceği, zilinde yosun var.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.52,
+       "focusX": 0.3
+      }
+     },
+     {
+      "asset": "original-simitin-zili-page-05",
+      "altText": "Simit zilini tutmuş, yoldan geçen yaşlı kaplumbağaya göz ucuyla bakıyor.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.52,
+       "focusX": 0.5
+      }
+     },
+     {
+      "asset": "original-simitin-zili-page-06",
+      "altText": "Yıldız bir kütüğün üstünde kanadıyla ileriyi gösteriyor. Tarçın, Kestane ve Böğürtlen o yöne bakıyor.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.54,
+       "focusX": 0.45
+      }
+     },
+     {
+      "asset": "original-simitin-zili-page-07",
+      "altText": "Dört arkadaş taş köprüden geçiyor. Kestane köprünün altına bakıyor.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.42,
+       "focusX": 0.55
+      }
+     },
+     {
+      "asset": "original-simitin-zili-page-08",
+      "altText": "Marulların arasında yaşlı kaplumbağa duruyor, boynunda Simit'in zili var. Dört arkadaş şaşkın.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.47,
+       "focusX": 0.5
+      }
+     },
+     {
+      "asset": "original-simitin-zili-page-09",
+      "altText": "Akşam olmuş. Simit bir kütüğün tepesinde kollarını kaldırmış seviniyor.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.4,
+       "focusX": 0.65
+      }
+     },
+     {
+      "asset": "original-simitin-zili-page-10",
+      "altText": "Yıldız ortada şaşkın. Solunda Simit, sağında kaplumbağa çalıların arkasında, ikisinin de zili var.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.53,
+       "focusX": 0.5
+      }
+     }
+    ]
+   },
+   "classic": null,
+   "seriesID": null,
+   "episode": null
+  },
+  {
+   "id": "5D32CE77-0372-5584-B1E6-049FC1EE278F",
+   "slug": "tarcinin-burnu",
+   "title": "Tarçın'ın Burnu Tıkalı",
+   "origin": "orijinal",
+   "byline": "Original",
+   "ageMin": 5,
+   "ageMax": 6,
+   "minutes": 4,
+   "summary": "Tarçın'ın burnu tıkanır ama kimseye söylemez. Ceviz ararken arkadaşlarını bir çift eski çizmeye götürür.",
+   "shelves": [],
+   "cover": "original-tarcinin-burnu",
+   "coverFocus": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "coverCredit": "Kapak: MagicPaper.",
+   "attribution": "MagicPaper Original.",
+   "soft": {
+    "pages": [
+     "Tarçın'ın burnu her kokuyu bulurdu. Tepenin ardındaki çileği, gelecek yağmuru, Simit'in sakladığı peyniri.",
+     "Bir sabah çileği kokladı. Çilek hiç kokmadı.\n\nBurnunu çileğe iyice yaklaştırdı. Burnu kırmızı oldu, çilek yine kokmadı.",
+     "\"Bugün ceviz nerede?\" diye sordu Böğürtlen.\n\nTarçın burnunun tıkalı olduğunu söylemedi. Patisiyle bir yeri gösterdi. \"Şurada.\"",
+     "Şurada ceviz yoktu. Bir çift eski çizme vardı.\n\n\"Ceviz kokulu çizme,\" dedi Tarçın.",
+     "\"Yağmur yağacak mı?\" diye sordu Kestane.\n\nTarçın göğü kokladı. \"Yağmaz.\"\n\nÖğleye kadar beşi de sırılsıklam oldu.",
+     "Tarçın öyle bir hapşırdı ki çizmenin içinden bir kurbağa fırladı.\n\n\"Burnum tıkalı,\" dedi sonunda. \"Sabahtan beri.\"",
+     "Böğürtlen battaniye getirdi, Simit nane çayı.\n\n\"Bugün sen yat,\" dedi Kestane. \"Biz koklarız.\"",
+     "Kestane çiçeği kokladı, hapşırdı. Yıldız havayı kokladı. \"Hava,\" dedi.\n\nSimit ise her yerde peynir kokusu aldı.",
+     "Üçüncü sabah Tarçın uyandı. Nane kokuyordu. Islak battaniye kokuyordu.\n\nBir de ceviz!",
+     "Yatağının altına eğildi. Orada bir sepet ceviz duruyordu.\n\nOnu Böğürtlen'e sürpriz olsun diye geçen hafta kendisi saklamıştı."
+    ],
+    "illustrations": [
+     {
+      "asset": "original-tarcinin-burnu-page-01",
+      "altText": "Tarçın bir taşın üstünde burnunu havaya kaldırmış kokluyor. Simit arkasında bir dilim peynir saklıyor.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.41,
+       "focusX": 0.7
+      }
+     },
+     {
+      "asset": "original-tarcinin-burnu-page-02",
+      "altText": "Tarçın kırmızı burnunu bir çileğe dayamış, kaşlarını çatmış.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.46,
+       "focusX": 0.5
+      }
+     },
+     {
+      "asset": "original-tarcinin-burnu-page-03",
+      "altText": "Böğürtlen elinde sepetle bekliyor. Burnu kızarmış Tarçın eliyle bir yeri gösteriyor.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.41,
+       "focusX": 0.5
+      }
+     },
+     {
+      "asset": "original-tarcinin-burnu-page-04",
+      "altText": "Böğürtlen ağacın dibinde bulduğu eski çizmeyi havaya kaldırmış. Tarçın yanında elini beline koymuş.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.42,
+       "focusX": 0.6
+      }
+     },
+     {
+      "asset": "original-tarcinin-burnu-page-05",
+      "altText": "Beş arkadaş yağmurun altında sırılsıklam oturuyor. Böğürtlen başına büyük bir yaprak tutmuş.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.42,
+       "focusX": 0.5
+      }
+     },
+     {
+      "asset": "original-tarcinin-burnu-page-06",
+      "altText": "Tarçın kocaman hapşırıyor, yapraklar uçuşuyor. Çizmeden yeşil bir kurbağa fırlıyor.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.41,
+       "focusX": 1
+      }
+     },
+     {
+      "asset": "original-tarcinin-burnu-page-07",
+      "altText": "Tarçın yatakta, burnu kırmızı. Böğürtlen battaniyeyi örtüyor, Simit nane çayı getiriyor, Kestane bekliyor.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.4,
+       "focusX": 0.5
+      }
+     },
+     {
+      "asset": "original-tarcinin-burnu-page-08",
+      "altText": "Kestane mor bir çiçeği kokluyor, Yıldız havayı kokluyor, Simit burnu yerde peynir arıyor.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.48,
+       "focusX": 0.5
+      }
+     },
+     {
+      "asset": "original-tarcinin-burnu-page-09",
+      "altText": "Tarçın yatağında doğrulmuş, burnu eski rengine dönmüş, havayı kokluyor.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.42,
+       "focusX": 0.5
+      }
+     },
+     {
+      "asset": "original-tarcinin-burnu-page-10",
+      "altText": "Tarçın yatağından sarkmış gülüyor. Yatağın altında kurdeleli bir sepet dolusu ceviz var.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.43,
+       "focusX": 0.5
+      }
+     }
+    ]
+   },
+   "classic": null,
+   "seriesID": null,
+   "episode": null
+  },
+  {
    "id": "5BDDD914-4F5B-538A-8E82-C796FAA219E2",
    "slug": "ust-kattaki-gurultu",
    "title": "Üst Kattaki Gürültü",
@@ -3431,6 +4079,166 @@
        "text": "top",
        "textEdge": 0.41,
        "focusX": 0.4
+      }
+     }
+    ]
+   },
+   "classic": null,
+   "seriesID": null,
+   "episode": null
+  },
+  {
+   "id": "E457817D-6D35-5D13-AF1F-CB8C6F1A443D",
+   "slug": "yanlis-adres",
+   "title": "Yanlış Adres",
+   "origin": "orijinal",
+   "byline": "Original",
+   "ageMin": 7,
+   "ageMax": 8,
+   "minutes": 6,
+   "summary": "İnci'nin yeni evine, eski kiracı Nuri Bey için kartlar gelir. Kartlarda iskelede uyuyan bir fok anlatılır.",
+   "shelves": [],
+   "cover": "original-yanlis-adres",
+   "coverFocus": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "coverCredit": "Kapak: MagicPaper.",
+   "attribution": "MagicPaper Original.",
+   "soft": {
+    "pages": [
+     "İnci yeni evine taşındığı gün posta kutusunda bir kart buldu. Kartta bir deniz feneri vardı.\n\nÜstünde \"Nuri Bey'e\" yazıyordu.",
+     "\"Fok yine geldi,\" diyordu kart. \"Bu kez iskelede uyudu. Balıkçılar uyanmasın diye parmak ucunda yürüdü. Selma.\"",
+     "Kapıcı, Nuri Bey'in ilkbaharda taşındığını söyledi. Nereye gittiğini bilmiyordu.\n\nİnci kartı odasındaki rafa koydu.",
+     "Ertesi hafta bir kart daha geldi. \"Fok, Hasan Kaptan'ın kasketini kaptı. İki gündür kasketle yüzüyor.\"",
+     "Üçüncü kart kısaydı. \"Fok üç gündür yok. Deniz çok dalgalı.\"\n\nİnci o gece kartı üç kez okudu.",
+     "Sabah annesiyle bir mektup yazdılar. \"Selma Hanım, Nuri Bey taşındı. Kartlarını ben okudum, özür dilerim. Fok döndü mü?\"",
+     "İnci her gün okuldan gelince posta kutusuna baktı. Fatura vardı. Pizza ilanı vardı. Bir gün de örümcek vardı.",
+     "On ikinci gün bir kart geldi. Üstünde İnci'nin adı yazıyordu.\n\n\"Döndü,\" diyordu kart. \"Yanında bir de yavru var.\"",
+     "İnci yavruya Nohut adını önerdi. Selma Hanım iskeleden \"Nohut!\" diye seslendi.\n\nYavru bakmadı. Annesi baktı.",
+     "Bir gün kalın bir zarf geldi. Selma Hanım, Nuri Bey'in yeni adresini bulmuştu.\n\nZarfın içinde ondan da bir not vardı.",
+     "\"Mutfakta, pencerenin altındaki üçüncü çini oynar,\" yazıyordu. \"Kaldır, bak.\"\n\nÇininin altında mavi bir cam bilye duruyordu.",
+     "İnci bilyeyi cebine koydu. Bir kâğıda Nohut'u çizdi, altına \"Burada önce İnci oturuyordu\" yazdı.\n\nKâğıdı çininin altına bıraktı."
+    ],
+    "illustrations": [
+     {
+      "asset": "original-yanlis-adres-page-01",
+      "altText": "İnci parmak ucunda yükselmiş, yeşil posta kutusundan deniz fenerli bir kart alıyor. Yanında taşınma kolileri var.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.42,
+       "focusX": 0.3
+      }
+     },
+     {
+      "asset": "original-yanlis-adres-page-02",
+      "altText": "Fok iskelede uyuyor. İki balıkçı balık kasasını taşırken parmak ucunda yürüyor.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.41,
+       "focusX": 0.5
+      }
+     },
+     {
+      "asset": "original-yanlis-adres-page-03",
+      "altText": "İnci kapıcıya kartı gösteriyor. Kapıcı ellerini iki yana açmış, bilmiyor.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.42,
+       "focusX": 0.8
+      }
+     },
+     {
+      "asset": "original-yanlis-adres-page-04",
+      "altText": "Fok başında kaptan kasketiyle yüzüyor. Hasan Kaptan kayıktan kasketine uzanıyor.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.45,
+       "focusX": 0.8
+      }
+     },
+     {
+      "asset": "original-yanlis-adres-page-05",
+      "altText": "İnci gece yatağında oturmuş, dalgalı deniz resimli kartı üzgün okuyor.",
+      "picture": {
+       "ink": "light",
+       "text": "top",
+       "textEdge": 0.43,
+       "focusX": 0.6
+      }
+     },
+     {
+      "asset": "original-yanlis-adres-page-06",
+      "altText": "İnci masada mektup yazıyor, annesi çayıyla yanında oturuyor. Masada kartlar var.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.41,
+       "focusX": 0.5
+      }
+     },
+     {
+      "asset": "original-yanlis-adres-page-07",
+      "altText": "İnci okul çantasıyla posta kutusunun içine bakıyor. Kapağında küçük bir örümcek var.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.43,
+       "focusX": 0.3
+      }
+     },
+     {
+      "asset": "original-yanlis-adres-page-08",
+      "altText": "İnci sevinçle zıplıyor, elinde fok ve yavrusunun resmi olan bir kart var.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.43,
+       "focusX": 0.5
+      }
+     },
+     {
+      "asset": "original-yanlis-adres-page-09",
+      "altText": "Selma Hanım iskeleden sesleniyor. Büyük fok ona bakıyor, beyaz yavru başka yöne bakıyor.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.4,
+       "focusX": 0.75
+      }
+     },
+     {
+      "asset": "original-yanlis-adres-page-10",
+      "altText": "İnci halıda, kartların ortasında oturuyor. Kalın zarfın içinden çıkan notu okuyor.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.41,
+       "focusX": 0.5
+      }
+     },
+     {
+      "asset": "original-yanlis-adres-page-11",
+      "altText": "İnci duvardaki mavi çiçekli çiniyi çıkarmış. Çininin yerinde mavi bir cam bilye var.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.43,
+       "focusX": 0.4
+      }
+     },
+     {
+      "asset": "original-yanlis-adres-page-12",
+      "altText": "İnci fok yavrusu çizdiği kâğıdı duvardaki boşluğa koyuyor. Cebinde mavi bilye var.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.42,
+       "focusX": 0.5
       }
      }
     ]

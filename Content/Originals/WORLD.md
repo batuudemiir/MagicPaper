@@ -90,8 +90,34 @@ Giriş katı: krem duvar, kiremit ve krem karo zemin, açık yeşil asansör kap
 ### Can
 - Defne'nin kardeşi, altı yaşında; dağınık açık kahve saç, beyaz yakalı kırmızı pijama, elinde el feneri.
 
+### Dümen
+- Kaptan Rıza'nın yeşil papağanı (Kapıyı Kim Çalıyor?). Sarı gagalı; duyduğu sesleri taklit eder.
+
 ### Melahat Hanım
 - Üst katta oturan eski bir dansçı; kısa boylu, kısa gümüş saç, büyük altın küpeler, bordo uzun elbise, demir topuklu küçük ayakkabılar.
+
+## Karakterler: Beş arkadaş
+
+Uygulamadaki beş arkadaşın resimli masal hâli (29 Aralık 2026): çayır ve orman kenarı. Yalnız tam sayfa resimli
+masallarda görünürler; Bulut Durağı kadrosuyla aynı masalda olmazlar.
+
+### Tarçın
+- Tilki. Turuncu kürk, koyu kahve patiler, beyaz kuyruk ucu; burnu her kokuyu bulur.
+
+### Yıldız
+- Lila rengi baykuş, kocaman gözlü. Kitap okur, saklambaçta ebe olur.
+
+### Kestane
+- Yuvarlak kahverengi kirpi. Dikenlerine her şey takılır.
+
+### Böğürtlen
+- Kocaman kahverengi ayı; beşlinin en büyüğü.
+
+### Simit
+- Mavi gri çizgili yavru kedi, kırmızı tasması ve altın zili var.
+
+### Yaşlı kaplumbağa
+- Simit'in Zili. Küçük yuvarlak gözlüklü, ağır ağır yürür, marul sever.
 
 ## Karakterler: Mahalle
 
@@ -117,6 +143,24 @@ Tek masallık kişiler (29 Aralık 2026). Yalnız tam sayfa resimli masallarda, 
 
 ### Martı
 - Simitçi ile Martı. Gri kanatlı beyaz martı; konuşmaz.
+
+### İnci
+- Yanlış Adres. Omuz hizasında kızıl saç, yeşil saç bandı, hardal kadife askılı elbise, beyaz gömlek, lacivert çorap.
+
+### İnci'nin annesi
+- Yanlış Adres. Toplanmış kızıl saç, açık yeşil kazak.
+
+### Kapıcı
+- Yanlış Adres. Dalgalı kır saç, bıyık, kırmızı kareli gömlek, gri önlük, süpürge.
+
+### Selma Hanım
+- Yanlış Adres. Deniz kıyısında yaşar; kırmızı başörtüsü, lacivert yağmurluk, lastik çizme.
+
+### Fok
+- Yanlış Adres. Benekli gri fok; konuşmaz.
+
+### Nohut
+- Yanlış Adres. Fokun beyaz, tüylü yavrusu.
 
 ## Ton
 
