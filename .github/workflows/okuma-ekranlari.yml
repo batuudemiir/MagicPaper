@@ -24,10 +24,14 @@ jobs:
   ekranlar:
     if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[okuma-ekranlari]') || contains(github.event.head_commit.message, '[tepe-ekranlari]')
     concurrency:
-      group: okuma-ekranlari-${{ github.ref }}
+      group: okuma-ekranlari-${{ github.ref }}-${{ matrix.makine }}
       cancel-in-progress: true
-    # [intel]: Apple çipli makineler doluyken sıra beklemeden Intel makinede koşar.
-    runs-on: ${{ contains(github.event.head_commit.message, '[intel]') && 'macos-15-intel' || 'macos-latest' }}
+    # Apple çipli makineler doluyken Intel'de de koşar: [intel] iki makineye birden verir.
+    strategy:
+      fail-fast: false
+      matrix:
+        makine: ${{ fromJSON(contains(github.event.head_commit.message, '[intel]') && '["macos-latest","macos-15-intel"]' || '["macos-latest"]') }}
+    runs-on: ${{ matrix.makine }}
     timeout-minutes: 150
     steps:
       - uses: actions/checkout@v4
