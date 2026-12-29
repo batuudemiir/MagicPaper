@@ -9,8 +9,13 @@
 - Silindi: `ReadingJourneyWidget`, `ParentDoorCard`, `RagiGreeting`, `GunlukHeader` ve Masallar'ın gece bölgesi parçaları.
 - Bakmak için (DEBUG): `-mpDemo YES -mpDemoWorld full|empty`, `-mpOpenKidPage stickers|newWords|storyMap|family`, `-mpOpenJourney YES`, `-mpStartTab gunluk|library|corner`, `-mpHomeScene gece`.
 - Uyuyan arkadaş çizimi önceden yüklenmediyse hiç görünmüyordu (`EndingHeroFigure`); düzeldi, ana sayfanın gece konuğunu da ilgilendirir.
-- Test: `HillPagesTests` ve `HillPagesUITests` yeni; `ClassicsCatalogTests` güncellendi. 29 Aralık'ta GitHub'da derlendi, sekiz sayfa iPhone 17 Pro ve iPhone SE simülatöründe gündüz, gece, ilk gün ve en büyük yazıyla görüldü. Gerçek telefonda ve hareket hâlinde bakılmadı. Bilinen kırmızı: `testSnapshotOnboardingSteps` (PR #107'den, main'de de kırmızı). Ebeveyn sayfalarının erişilebilirlik denetimi (`AccessibilityAuditTests`) bulgu veriyor; o sayfalar bu işte değişmedi, çocuk sekmeleri temiz.
+- Test: `HillPagesTests` ve `HillPagesUITests` yeni; `ClassicsCatalogTests` güncellendi. 29 Aralık'ta GitHub'da derlendi, sekiz sayfa iPhone 17 Pro ve iPhone SE simülatöründe gündüz, gece, ilk gün ve en büyük yazıyla görüldü. Gerçek telefonda ve hareket hâlinde bakılmadı. Ebeveyn sayfalarının erişilebilirlik denetimi (`AccessibilityAuditTests`) bulgu veriyor; o sayfalar bu işte değişmedi, çocuk sekmeleri temiz.
 - Dosyalar: `DesignSystem/World/HillPageParts.swift`, `HillPaperPage.swift`, sayfa başına bir `*Scene.swift`.
+
+### 2026-12-26 · claude/project-thread-lzfe1p · İlk açılışın ad adımı: büyük yazıda yeni referans
+
+- PR 107'de `MPTextField` büyük yazıda yazıyla birlikte büyümeye başladı. İlk açılışın ad adımı da bu kutuyu kullanıyor; `1-ax3` ve `1-se-ax3` görüntü referansları bu yüzden yeniden kaydedildi. Kod değişmedi.
+- Test: main'deki tam koşuda (fe06f54f) 1597 testten yalnızca bu iki görüntü düştü.
 
 ### 2026-12-26 · claude/project-thread-d7viyx · Özel gün masalları
 
