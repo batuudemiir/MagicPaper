@@ -1,0 +1,72 @@
+{
+  "work_id": "w_how_to_tame_a_monster_beckbessinger",
+  "title": "How to Tame a Monster",
+  "creators": [
+    {
+      "name": "Anja Venter",
+      "role": "illustrator"
+    },
+    {
+      "name": "Wilna Combrinck",
+      "role": "designer"
+    },
+    {
+      "name": "Sam Beckbessinger",
+      "role": "author"
+    },
+    {
+      "name": "Carla Lever",
+      "role": "editor"
+    }
+  ],
+  "first_publication_year": 2021,
+  "original_language": "en",
+  "external_ids": {
+    "bookdash": "how-to-tame-a-monster",
+    "isbn": "978-1-77623-157-7"
+  },
+  "classification": {
+    "age_band": "5-6",
+    "age_band_basis": "analyst",
+    "story_types": [
+      "emotions",
+      "family",
+      "helping-others"
+    ],
+    "structures": [
+      "repeated-pattern",
+      "problem-attempt-failure-solution"
+    ],
+    "tones": [
+      "funny",
+      "chaotic",
+      "warm"
+    ],
+    "visual_style": [
+      "picture-book-heavy"
+    ],
+    "age_band_confidence": "LOW",
+    "age_band_note": "Book Dash publishes no per-book band. Placed by the analyst at 5-6: 132 words, but the monster has to be read as a feeling and the hidden need inferred."
+  },
+  "protagonist": {
+    "kind": "child",
+    "gender": "unspecified"
+  },
+  "evidence": {
+    "popularity": [],
+    "quality": [],
+    "adult_interpretation": []
+  },
+  "content_flags": [
+    "frightening_imagery"
+  ],
+  "age_suitability": {
+    "magicpaper": "adapt_with_care",
+    "notes": "OBSERVED: comic giant monsters, flames and a ruined city on pages 9-10 (5 of 5, about 3 on the engine 0-3 scale); nobody is hurt, the last page is calm (2). An adult resolves it, against our child-resolves rule. INFERRED: band 5-6, since the listener must see that the monster stands for a feeling; also good talk for 7-8."
+  },
+  "editions": [
+    "e_bookdash_how_to_tame_a_monster"
+  ],
+  "rejected": null,
+  "created_at": "2026-12-29T02:11:59Z"
+}

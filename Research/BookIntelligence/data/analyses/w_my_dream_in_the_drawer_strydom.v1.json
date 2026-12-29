@@ -1,0 +1,313 @@
+{
+  "work_id": "w_my_dream_in_the_drawer_strydom",
+  "analysis_version": "1",
+  "edition_id": "e_bookdash_my_dream_in_the_drawer",
+  "status": "complete",
+  "analyst": "book-research",
+  "analyzed_at": "2026-12-29T02:12:34Z",
+  "completeness": "full",
+  "summary_paraphrase": "A child keeps a small dream in a box in the sock drawer. The pictures show that it is a dream of flying to space. The dream grows until it has to be taken out, breaks through the roof and goes along to the playground, where other children want one as well. The child tells them how: think what you want, believe it, and let it go free when it is big enough. Then the dream takes off as a rocket, with the child on board.",
+  "beats": [
+    {
+      "beat": "SETUP",
+      "start_page": 1,
+      "end_page": 1,
+      "intensity": 1,
+      "function": "a small dream is hidden"
+    },
+    {
+      "beat": "DESIRE",
+      "start_page": 2,
+      "end_page": 2,
+      "intensity": 2,
+      "function": "whose dream it is; sentence left open"
+    },
+    {
+      "beat": "DISCOVERY",
+      "start_page": 3,
+      "end_page": 4,
+      "intensity": 3,
+      "function": "the picture shows a space dream; it is built and shown"
+    },
+    {
+      "beat": "ESCALATION",
+      "start_page": 5,
+      "end_page": 6,
+      "intensity": 3,
+      "function": "too big for the house; out to the playground"
+    },
+    {
+      "beat": "TURN",
+      "start_page": 7,
+      "end_page": 10,
+      "intensity": 3,
+      "function": "others want one; the child explains how"
+    },
+    {
+      "beat": "CLIMAX",
+      "start_page": 11,
+      "end_page": 11,
+      "intensity": 4,
+      "function": "lift-off"
+    },
+    {
+      "beat": "ENDING",
+      "start_page": 12,
+      "end_page": 12,
+      "intensity": 4,
+      "function": "still rising, with the child inside"
+    }
+  ],
+  "beat_positions": {
+    "SETUP": 0.0,
+    "DESIRE": 0.091,
+    "DISCOVERY": 0.182,
+    "ESCALATION": 0.364,
+    "TURN": 0.545,
+    "CLIMAX": 0.909,
+    "ENDING": 1.0
+  },
+  "characters": [
+    {
+      "id": "child",
+      "name": "(unnamed child, the narrator)",
+      "role": "protagonist",
+      "personality": "imaginative, confident, generous (INFERRED)",
+      "desire": "to go to space and see what is there (from the pictures)",
+      "fear": null,
+      "problem": "the dream outgrows every place it is kept",
+      "change": "from hiding the dream to sharing it and flying with it",
+      "relation_to_protagonist": "self"
+    },
+    {
+      "id": "playground_children",
+      "name": "(four children)",
+      "role": "community",
+      "desire": "a dream of their own",
+      "change": "from admiring to imagining their own (picture)",
+      "relation_to_protagonist": "playmates or strangers; not stated"
+    },
+    {
+      "id": "dog",
+      "name": "(dog)",
+      "role": "animal_companion",
+      "relation_to_protagonist": "listens on one spread; never mentioned in the text"
+    }
+  ],
+  "protagonist_agency": 5,
+  "emotional_curve": [
+    1,
+    2,
+    3,
+    3,
+    3,
+    3,
+    3,
+    2,
+    2,
+    3,
+    4,
+    4
+  ],
+  "humor_notes": "Mild and visual: the rocket through the roof (5) and hopping behind a pull cart (6).",
+  "repetition": [
+    {
+      "type": "phrase",
+      "description": "The same two-word phrase three times within the last spread, printed larger each time",
+      "pages": [
+        12
+      ],
+      "functions": [
+        "rhythm",
+        "participation"
+      ],
+      "effective": true,
+      "why": "it lengthens the flight and lets a listener join in; it stays inside one spread, so it is not a returning line"
+    },
+    {
+      "type": "callback",
+      "description": "The lift-off page names the drawer of the first page",
+      "pages": [
+        1,
+        11
+      ],
+      "functions": [
+        "memory"
+      ],
+      "effective": true,
+      "why": "one word measures how far the small dream has come"
+    }
+  ],
+  "visual_storytelling": {
+    "available": true,
+    "notes": [
+      "OBSERVED: the words speak only of a dream; the rocket, the plan and the moon are only in the pictures.",
+      "OBSERVED: the dream changes size: rolled paper in a box, half-built rocket, rocket through the roof, rocket in flight.",
+      "OBSERVED: spread 9 gives three listeners a cloud each, in the colour of their clothes, with a different calling.",
+      "OBSERVED: the background turns from day to night between the playground scene and the launch.",
+      "OBSERVED: outside the story pages the book has a paper-rocket template with an instruction to trace, colour and make your own, then a vignette of the child in a helmet standing on the moon (both skipped as non-story pages).",
+      "INFERRED: the round fishbowl in the first room looks forward to the round helmet."
+    ]
+  },
+  "strengths": [
+    "an abstract idea (a dream) becomes an object with size, weight and a place to be kept",
+    "three broken-off sentences carry the listener over the turn",
+    "the child acts alone and passes the idea on to peers",
+    "the end stays in motion instead of explaining itself"
+  ],
+  "weaknesses": [
+    "no obstacle: the dream grows and flies without a setback",
+    "the advice spreads (8-10) tell instead of showing",
+    "read aloud without pictures, the listener never learns what the dream is",
+    "metre and word order are forced in places"
+  ],
+  "anti_patterns": [
+    {
+      "id": "moral_stated_not_shown",
+      "pages": [
+        8,
+        9,
+        10
+      ],
+      "note": "the recipe for a dream is given as instruction, though in the child's own voice"
+    },
+    {
+      "id": "unclear_stakes",
+      "pages": [
+        4,
+        5,
+        6
+      ],
+      "note": "nothing stands in the way of the dream"
+    }
+  ],
+  "child_appeal_heuristic": {
+    "label": "Research heuristic — not validated",
+    "scores": {
+      "curiosity": 4,
+      "humor": 2,
+      "participation": 3,
+      "emotional_identification": 3,
+      "surprise": 3,
+      "character_warmth": 3,
+      "agency": 5,
+      "visual_novelty": 4,
+      "predictability_balance": 3,
+      "resolution_satisfaction": 4
+    },
+    "rationale": "Scores are the analyst's reading of the pages, not observations of children."
+  },
+  "content_flags": [],
+  "age_suitability": {
+    "magicpaper": "suitable",
+    "notes": "OBSERVED: no peril; a rocket launch with a child aboard is plainly fantasy. Highest pages are the last two, 4 of 5, about 2 on the engine 0-3 scale. INFERRED: 5-6 band; the energetic close does not fit a bedtime mode."
+  },
+  "metrics": {
+    "computed_by": "cli",
+    "pages": 12,
+    "total_words": 214,
+    "words_per_page": {
+      "min": 6,
+      "median": 14.5,
+      "max": 30
+    },
+    "mean_sentence_words": 9.3,
+    "longest_sentence": 26,
+    "type_token_ratio": 0.477,
+    "dialogue_ratio": 0.159,
+    "questions": 1,
+    "questions_per_page": 0.08,
+    "direct_address": 5,
+    "sound_words": 0,
+    "lexicon_note": "direct_address and sound_words are lexicon counts: a floor, not a measure. direct_address counts second-person words anywhere, dialogue included — it is not narrator-to-reader address",
+    "repetition": {
+      "repeated_phrases": {
+        "i took it": 2,
+        "to let it": 2
+      },
+      "refrains": {},
+      "top_sentence_openers": {
+        "and": 6,
+        "i": 4,
+        "this": 1,
+        "who": 1,
+        "space": 1
+      },
+      "end_rhyme_pairs": 0,
+      "end_rhyme_note": "heuristic: consecutive lines sharing a final two letters"
+    }
+  },
+  "_template_help": {
+    "beats": "[{beat, start_page, end_page, intensity 0-5, function}] — research beats from vocab",
+    "characters": "[{id, name, role, age, personality, desire, fear, goal, problem, strengths, weakness, change, relation_to_protagonist, humor_source, tension_source}]",
+    "repetition": "[{type, description, pages, functions[], effective: true|false|null, why}]",
+    "anti_patterns": "[{id, pages, note}]",
+    "child_appeal_heuristic": "scores 1-5 per appeal dimension; label is set by the CLI"
+  },
+  "structure_notes": {
+    "structure": "Plot, not vignettes: one line of growth (hidden, shown, too big, shared, launched), with a three-spread advice section in the middle. No obstacle or failed attempt. (INFERRED)",
+    "how_feelings_are_made_concrete": "The dream is treated as a thing: it is small and light, fits a box, needs air, gets too big, bounces and flies (OBSERVED in the words). The pictures give it one body, a rocket, that is larger each time (OBSERVED). No feeling is named; pride and joy are read from faces (INFERRED).",
+    "ending_answers_or_opens": "The story closes on its own arc: the hidden dream is free and flying. It asks nothing and does not turn to the listener; where the rocket lands stays unsaid, but the text does not raise it as a question (INFERRED). The invitation is outside the story, on an activity page after it that tells the reader to make their own rocket (OBSERVED).",
+    "last_page_with_words": {
+      "story_page": 12,
+      "file_page": 16,
+      "open_question": false,
+      "narrator_addresses_listener": false,
+      "invitation": false,
+      "note": "Activity page after the story (file page 17): open question no; imperative to the reader yes; invitation to make something yes. Inside the story the narrator says 'you' on pages 2 and 4, and the advice on pages 8-10 is dialogue to other children. (OBSERVED)"
+    },
+    "suited_age_band": "5-6 (analyst, INFERRED): the plot is simple enough for 3-4, but a dream as an ambition, not a sleeping dream, needs 5-6."
+  },
+  "craft": {
+    "causal_chain": [
+      {
+        "cause": "the child has a small dream and hides it",
+        "effect": "the dream grows until it must be taken out and shown",
+        "pages": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "driver": "protagonist"
+      },
+      {
+        "cause": "the dream gets too big for the house",
+        "effect": "the child takes it to the playground",
+        "pages": [
+          5,
+          6
+        ],
+        "driver": "protagonist"
+      },
+      {
+        "cause": "other children see it and want one",
+        "effect": "the child explains how a dream begins and that it must be set free",
+        "pages": [
+          7,
+          8,
+          9,
+          10
+        ],
+        "driver": "peer"
+      },
+      {
+        "cause": "the dream is big enough and is let go",
+        "effect": "it takes off with the child inside",
+        "pages": [
+          11,
+          12
+        ],
+        "driver": "protagonist"
+      }
+    ],
+    "ending": {
+      "type": "wish_fulfilled",
+      "answers": "what becomes of a small hidden dream",
+      "last_page_move": "the rocket climbs past the clouds with the child at the window, and one phrase grows with it",
+      "returns_to_opening": false,
+      "pages_after_resolution": 0
+    },
+    "writer_note": "Treat an idea as a thing with a size: say where it is kept, when it stops fitting and who first sees it. Each step then has a cause without a lesson. In text-only MagicPaper name the thing in words early, because here only the pictures tell that the dream is a rocket. The rising last page suits a daytime tale; a bedtime version would let the rocket glide and grow quiet."
+  }
+}

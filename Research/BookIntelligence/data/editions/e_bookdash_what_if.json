@@ -1,0 +1,50 @@
+{
+  "edition_id": "e_bookdash_what_if",
+  "source_id": "s_bookdash_what_if",
+  "title": "What if...?",
+  "language": "en",
+  "is_translation": false,
+  "format": "web",
+  "page_boundary_source": "publisher_layout",
+  "text_origin": "analyst_transcription",
+  "skipped_pages": [
+    {
+      "file_page": 1,
+      "reason": "cover"
+    },
+    {
+      "file_page": 2,
+      "reason": "belongs-to page"
+    },
+    {
+      "file_page": 3,
+      "reason": "endpaper pattern, no text"
+    },
+    {
+      "file_page": 4,
+      "reason": "imprint and title page"
+    },
+    {
+      "file_page": 17,
+      "reason": "endpaper pattern, no text"
+    },
+    {
+      "file_page": 18,
+      "reason": "final vignette, no text"
+    }
+  ],
+  "publication_year": 2016,
+  "publication_year_basis": "web_upload_year",
+  "external_ids": {
+    "bookdash": "what-if",
+    "isbn": "978-1-928318-35-4"
+  },
+  "images": {
+    "adapter": "bookdash",
+    "directory": "images/e_bookdash_what_if"
+  },
+  "work_id": "w_what_if_zinn",
+  "pages_count": 12,
+  "content_sha256": "7c6efdd10af76aac86b4e10c1376ada3bd66a75fe05a8c892800c0492f04c5e1",
+  "cache_file": "raw/e_bookdash_what_if.pages.txt"
+}
