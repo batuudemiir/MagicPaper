@@ -288,17 +288,22 @@ final class TitleVarietyTests: XCTestCase {
     /// Every pattern against every place, companion and discovery the catalog
     /// has: the suffix machinery is reused, never bypassed, so nothing renders
     /// with a raw token, an unknown suffix or an indefinite article.
+    ///
+    /// A title depends only on the slots its pattern names, so only those axes
+    /// are walked (26 December 2026). Walking all three for every pattern
+    /// rendered the same titles tens of millions of times and outgrew CI's
+    /// hour once the pool grew; the distinct titles checked are the same.
     func testEveryPatternRendersCleanlyForEveryContentRecord() throws {
         let catalog = try catalog()
+        func walked<Record>(_ records: [Record], _ slot: String, in pattern: String) -> [Record] {
+            pattern.contains("{{\(slot).") ? records : Array(records.prefix(1))
+        }
         for blueprint in allBlueprints(catalog) {
             for pattern in blueprint.titlePatterns {
-                for setting in catalog.settings {
-                    // Yeni dünyalarla (19 Kasım 2026) döngü ~21 milyon başlığa
-                    // çıktı; geçici metinler havuzsuz birikip süreci belleksiz
-                    // bırakıyordu. Kapsam aynı, yalnızca bellek her mekânda boşalıyor.
+                for setting in walked(catalog.settings, "setting", in: pattern) {
                     autoreleasepool {
-                        for companion in catalog.companions {
-                            for object in catalog.objects {
+                        for companion in walked(catalog.companions, "companion", in: pattern) {
+                            for object in walked(catalog.objects, "discovery", in: pattern) {
                                 let content = BoundContent(setting: setting, companion: companion, discovery: object)
                                 let rendered = TurkishTextRenderer.render(
                                     pattern,

@@ -109,7 +109,9 @@ final class CatalogBundleTests: XCTestCase {
         // 40 ile uyku odaları (Faz 1, 8 Aralık 2026): Yıldız Tavanlı, Çatı
         // Katındaki, Ranzalı ve Sarı Lambalı Oda. Dizinin sonunda.
         // 42 ile iki spor alanı (25 Aralık 2026). Dizinin sonunda.
-        XCTAssertEqual(catalog.settings.count, 42)
+        // 54 ile dört yeni konu (26 Aralık 2026): dinozor, korsan, araba ve
+        // saray dünyalarına üçer mekân; yol arkadaşı 42, nesne 70.
+        XCTAssertEqual(catalog.settings.count, 54)
         // 23 ile fırıncı, postacı ve öğretmen — kütüphanenin ilk insan yol
         // arkadaşları (29 Ekim 2026). `CompanionNature` ekseni bu yüzden var:
         // insan bir masala hayvanın girdiği her yerden giremez.
@@ -118,7 +120,7 @@ final class CatalogBundleTests: XCTestCase {
         // seçilemiyordu.
         // 26 ile Vida (robot) ve Ayçörek (kedi), yalnızca gökyüzü yerlerinde (E5).
         // 28 ile Beden Öğretmeni Defne ve keçi Zıpzıp (Sporlar).
-        XCTAssertEqual(catalog.companions.count, 34)
+        XCTAssertEqual(catalog.companions.count, 42)
         // 28 with the nest, the seedling and the mitten — the three records
         // that made Family VI selectable at all. Two of them are deliberately
         // not animals: Family VI's companion is already the small creature
@@ -132,7 +134,7 @@ final class CatalogBundleTests: XCTestCase {
         // 49 ile altı uyku sesi (Faz 1, 8 Aralık 2026): hıçkırık, esneme, iç
         // çekiş, mırıltı, tıkırtı, mızıldanma. Dizinin sonunda.
         // 58 ile altı spor, üç bilim keşfi (25 Aralık 2026). Dizinin sonunda.
-        XCTAssertEqual(catalog.objects.count, 58)
+        XCTAssertEqual(catalog.objects.count, 70)
         // 85 with the corpus complete at 33 beat files, each replacing the
         // library's thinner scaffolding for the beat it covers.
         //
@@ -247,7 +249,17 @@ final class CatalogBundleTests: XCTestCase {
         // 4398 → 4492: 7-8 ve 9-10 yaşta iş yeri satırları.
         // 4492 → 4500: başka ülkede konuk arkadaşın da söyleyebileceği
         // tanışmalar (5) ve tarihte üç satır.
-        XCTAssertEqual(catalog.recordCounts["variants"], 4500)
+        // 4500 → 5016 (26 Aralık 2026): dört yeni dünyanın kendi satırları.
+        XCTAssertEqual(catalog.recordCounts["variants"], 5016)
+    }
+
+    /// Aynı kimliği iki kez yazmak sessiz geçmesin: pilot kütüphanesine
+    /// eklenen bir nesne v2 kütüphanesindekiyle aynı adı aldığında yalnız
+    /// ikisinden biri seçiliyor, öbürü hiçbir masala giremiyordu.
+    func testTheShippedCatalogRepeatsNoID() throws {
+        let report = try XCTUnwrap(ContentCatalogLoader().load().report.integrity)
+        let repeated = report.issues(withCode: "duplicate_id").compactMap(\.recordID)
+        XCTAssertTrue(repeated.isEmpty, "\(repeated)")
     }
 
     /// Yay sekiz sayfa DEĞİL, bandının sayfa sayısı kadar.

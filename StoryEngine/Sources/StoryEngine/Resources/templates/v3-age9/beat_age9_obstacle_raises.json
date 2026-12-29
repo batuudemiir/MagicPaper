@@ -1125,6 +1125,332 @@
       "natureRequire": [
         "person"
       ]
+    },
+    {
+      "id": "a9_di_obs_01",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "Burada {{child.name}}'in alıştığı ölçülerin hiçbiri işe yaramıyordu. \"Yakın\" dedikleri yer yarım gün sürüyor, \"küçük\" dedikleri taş boyunu geçiyordu. {{companion.name}} gülerek özür diledi. {{child.name}} defterine yeni bir sayfa açtı ve başlığını yazdı: \"Dinozorca büyüklükler.\" İlk satırı boştu.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "settingTags": [
+        "dinosaur"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_di_obs_01"
+    },
+    {
+      "id": "a9_di_obs_02",
+      "text": "Yolu gösterecek bir şey aradılar, ama iz çoktu. Yüzlerce ayak aynı yerden geçmiş, birbirinin üstüne basmıştı. {{child.name}} çömeldi, birini seçip izledi. Beş adım sonra o iz de bir başkasının altında kaldı. Soru aynı yerde duruyordu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "dinosaur"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_di_obs_02"
+    },
+    {
+      "id": "a9_di_obs_03",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "Büyük dinozorlardan biri tam işin üstüne uzanıp uyumuştu. {{child.name}} seslendi, el çırptı, sonunda burnunun önünde yaprak salladı. Dinozor uykusunda yaprağı yedi. {{companion.name}} \"Uyandırmak olmaz,\" dedi. \"Demek çevresinden dolaşacağız.\" Çevresi epey uzundu.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "settingTags": [
+        "dinosaur"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_di_obs_03"
+    },
+    {
+      "id": "a9_di_obp_01",
+      "text": "Ama her şey dinozorlara göre yapılmıştı. {{child.name}}'in uzandığı yere bir yavru bile eğilerek bakıyordu, o ise parmak ucunda bile yetişemiyordu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "dinosaur"
+      ],
+      "lengthClass": "paired",
+      "move": "a9_di_obp_01"
+    },
+    {
+      "id": "a9_di_obp_02",
+      "text": "Ama yer her birkaç dakikada bir titriyordu. {{child.name}} ne yerleştirse, sürü geçerken hepsi birer karış yana kayıyordu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "dinosaur"
+      ],
+      "lengthClass": "paired",
+      "move": "a9_di_obp_02"
+    },
+    {
+      "id": "a9_di_obp_03",
+      "text": "Ama kimse ona doğru dürüst cevap vermiyordu. Dinozorlar bir soruyu uzun uzun çiğniyor, sonra yutup yollarına gidiyordu.",
+      "requiredSlots": [],
+      "settingTags": [
+        "dinosaur"
+      ],
+      "lengthClass": "paired",
+      "move": "a9_di_obp_03"
+    },
+    {
+      "id": "a9_pi_obs_01",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "Korsanların yasası on yedi maddeydi ve on altıncı madde on yedinciyi iptal ediyordu. {{child.name}} yasayı iki kez okudu. Aradıkları cevap on yedincideydi. {{companion.name}} omuz silkti. \"Bunu yazan öğle uykusundan önce yazmış,\" dedi. Kaptan da uyuyordu, soracak kimse yoktu.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "settingTags": [
+        "pirate"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_pi_obs_01"
+    },
+    {
+      "id": "a9_pi_obs_02",
+      "text": "Harita dört parçaya katlanmış, katlandığı yerler silinmişti. Tam da gitmek istedikleri yer katın üstüne denk geliyordu. {{child.name}} haritayı ışığa tuttu, burnunun ucuna getirdi, uzaklaştırdı. Orada bir yol olmalıydı. Kâğıt ise yalnızca bir çizgi kadar boşluk gösteriyordu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "pirate"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_pi_obs_02"
+    },
+    {
+      "id": "a9_pi_obs_03",
+      "text": "Bir halatı çekince üç bayrak iniyor, bir başkasını çekince bir kova kalkıyordu. {{child.name}} hangi halatın neye bağlı olduğunu yazmaya başladı. Dokuzuncu satırda oklar birbirine dolandı. Kâğıttaki resim artık karşısındaki yığına çok benziyordu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "pirate"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_pi_obs_03"
+    },
+    {
+      "id": "a9_pi_obp_01",
+      "text": "Ama herkes hazineyi başka türlü hatırlıyordu. Biri sandık diyordu, biri kavanoz, en yaşlısı ise bunun bir şarkı olduğuna yemin ediyordu.",
+      "requiredSlots": [],
+      "settingTags": [
+        "pirate"
+      ],
+      "lengthClass": "paired",
+      "move": "a9_pi_obp_01"
+    },
+    {
+      "id": "a9_pi_obp_02",
+      "text": "Ama düğümü atan kişi işini çok iyi yapmıştı. {{child.name}} bakıyor, hayran kalıyor, ama ucunu bir türlü bulamıyordu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "pirate"
+      ],
+      "lengthClass": "paired",
+      "move": "a9_pi_obp_02"
+    },
+    {
+      "id": "a9_pi_obp_03",
+      "text": "Ama kaptanın tarifi \"eskiden büyük ağacın olduğu yerden sola\" diye başlıyordu. Ağacın nerede olduğunu bilen kimse kalmamıştı.",
+      "requiredSlots": [],
+      "settingTags": [
+        "pirate"
+      ],
+      "lengthClass": "paired",
+      "move": "a9_pi_obp_03"
+    },
+    {
+      "id": "a9_ca_obs_01",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "Sorun, herkesin haklı olmasıydı. Bir araba parçanın motordan geldiğini söylüyor, öbürü kapıdan geldiğine söz veriyordu. İkisinin de kanıtı vardı. {{child.name}} parçayı evirdi çevirdi. Hem motora hem kapıya hem de {{companion.name}}'in gösterdiği başka bir yere uyuyordu.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "settingTags": [
+        "car"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_ca_obs_01"
+    },
+    {
+      "id": "a9_ca_obs_02",
+      "text": "Yol tam ortasından onarımdaydı ve onaranlar öğle tatiline çıkmıştı. Bıraktıkları notta \"Birazdan\" yazıyordu, saat yazmıyordu. {{child.name}} notun mürekkebine dokundu, kupkuruydu. Tozlu bir örümcek ağı da köşesine tutunmuştu. Birazdan, epeydir sürüyordu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "car"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_ca_obs_02"
+    },
+    {
+      "id": "a9_ca_obs_03",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} bir düğmeye bastı, bir ışık yandı. İkincisine bastı, ilki söndü. Dört düğmenin on altı hâli olduğunu hesapladı ve hepsini deneyecek kâğıdı olmadığını gördü. {{companion.name}} beşinci bir düğme buldu. {{child.name}} oturdu ve hesabı baştan yaptı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "settingTags": [
+        "car"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_ca_obs_03"
+    },
+    {
+      "id": "a9_ca_obp_01",
+      "text": "Ama aradıkları parça artık yapılmıyordu. Son kataloğun sayfasında, onun resminin yanında yalnızca kurutulmuş bir çiçek duruyordu.",
+      "requiredSlots": [],
+      "settingTags": [
+        "car"
+      ],
+      "lengthClass": "paired",
+      "move": "a9_ca_obp_01"
+    },
+    {
+      "id": "a9_ca_obp_02",
+      "text": "Ama buradaki yollar arabaların anılarına göre adlandırılmıştı. \"Islandığımız Sokak\"ı bulmak için önce kimin ıslandığını bilmek gerekiyordu.",
+      "requiredSlots": [],
+      "settingTags": [
+        "car"
+      ],
+      "lengthClass": "paired",
+      "move": "a9_ca_obp_02"
+    },
+    {
+      "id": "a9_ca_obp_03",
+      "text": "Ama ses yalnızca kimse dinlemezken geliyordu. {{child.name}} kulağını yaklaştırdığı anda her şey uslu uslu susuyordu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "car"
+      ],
+      "lengthClass": "paired",
+      "move": "a9_ca_obp_03"
+    },
+    {
+      "id": "a9_pa_obs_01",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "Kural şuydu: Soru sormak isteyen önce bir dilekçe yazacak, dilekçenin nasıl yazılacağını da dilekçeyle soracaktı. {{child.name}} bunu üç kez okudu. Bir yerinden tutulsa çözülecek bir yumak gibiydi, yalnız ucu içerideydi. {{companion.name}} iç çekti ve temiz bir kâğıt buldu.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "settingTags": [
+        "palace"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_pa_obs_01"
+    },
+    {
+      "id": "a9_pa_obs_02",
+      "text": "Bütün ipuçları eski kraliçenin günlüğündeydi, günlük ise ayna yazısıyla yazılmıştı. {{child.name}} bir ayna getirdi. Bu kez harfler düzeldi, ama kelimeler bir oyuna benziyordu. Kraliçe besbelli eğlenmişti. Cümlelerin yarısı bilmece, öbür yarısı pasta tarifiydi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "palace"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_pa_obs_02"
+    },
+    {
+      "id": "a9_pa_obs_03",
+      "text": "Herkes yardım etmeye hazırdı ve sorun da buydu. Biri merdiven getirdi, biri fener, biri de yirmi kişilik bir orkestra. {{child.name}} aradıkları sesi duyamaz oldu. Kimseyi kırmadan ortalığı nasıl sakinleştireceğini düşünürken davulcu ikinci bölüme başladı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "palace"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_pa_obs_03"
+    },
+    {
+      "id": "a9_pa_obp_01",
+      "text": "Ama sarayda iki doğru birden vardı. Kitap başka, duvardaki yazı başka söylüyordu ve ikisinin altında aynı kralın mührü duruyordu.",
+      "requiredSlots": [],
+      "settingTags": [
+        "palace"
+      ],
+      "lengthClass": "paired",
+      "move": "a9_pa_obp_01"
+    },
+    {
+      "id": "a9_pa_obp_02",
+      "text": "Ama iş ağır bir şeyi kaldırmak değildi. Kırılmış bir kalbi incitmeden bir soru sormaları gerekiyordu, bu da çok daha zordu.",
+      "requiredSlots": [],
+      "settingTags": [
+        "palace"
+      ],
+      "lengthClass": "paired",
+      "move": "a9_pa_obp_02"
+    },
+    {
+      "id": "a9_pa_obp_03",
+      "text": "Ama aradıkları şeyin yerini bilen tek kişi, sır tutmasıyla ünlü bir bahçıvandı. Ne sorsalar gülümsüyor, sonra gülleri anlatıyordu.",
+      "requiredSlots": [],
+      "settingTags": [
+        "palace"
+      ],
+      "lengthClass": "paired",
+      "move": "a9_pa_obp_03"
     }
   ]
 }

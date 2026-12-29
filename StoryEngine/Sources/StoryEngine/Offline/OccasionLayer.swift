@@ -3,8 +3,10 @@ import EngineFoundation
 
 // MARK: - The request
 
-/// A special day a story is written for (E6): a birthday, the first school
-/// day, a new sibling, the first lost tooth.
+/// A special day a story is written for (E6): the child's own (a birthday, the
+/// first school day, a new sibling, the first lost tooth) or one in the
+/// calendar (World Storytelling Day, 23 Nisan, the summer holiday, going back
+/// to school). The engine knows no dates; the app says which day it is.
 ///
 /// Ids only, and at most one name: the sibling's, when the parent chose one of
 /// the child's Masal ailem siblings. Without it the story says "küçük kardeşi".
@@ -51,8 +53,8 @@ public struct OccasionBlueprint: Decodable, Sendable {
     }
 }
 
-/// Lines written for one special day, for the opening or the closing beat of
-/// its blueprints. Same JSON shape as a library template, plus `occasion`.
+/// Lines written for one special day, for any beat of its blueprints. The
+/// opening and the closing beat must have them. Same JSON shape as a library template, plus `occasion`.
 public struct OccasionTemplate: Decodable, Sendable, Hashable {
     public let occasion: ContentID
     public let template: CatalogTemplate

@@ -15,6 +15,12 @@ final class OccasionTests: XCTestCase {
     private static let school: ContentID = "occasion_first_school_day"
     private static let sibling: ContentID = "occasion_new_sibling"
     private static let tooth: ContentID = "occasion_first_lost_tooth"
+    private static let storyDay: ContentID = "occasion_story_day"
+    private static let childrensDay: ContentID = "occasion_childrens_day"
+    private static let summer: ContentID = "occasion_summer_holiday"
+    private static let backToSchool: ContentID = "occasion_back_to_school"
+    private static let calendar: Set<ContentID> = [storyDay, childrensDay, summer, backToSchool]
+    private static let bands = [b34, b56, b78, b910]
 
     private func catalog() throws -> ContentCatalog {
         try ContentCatalogLoader().load().catalog
@@ -44,7 +50,7 @@ final class OccasionTests: XCTestCase {
         let occasionBlueprints = Set(catalog.occasions.blueprints.map(\.blueprint.id))
         let occasionLines = Set(catalog.occasions.templates.flatMap(\.template.variants).map(\.id))
         XCTAssertFalse(occasionBlueprints.isEmpty)
-        for band in [Self.b34, Self.b56, Self.b78, Self.b910] {
+        for band in Self.bands {
             for mode in StoryMode.allCases {
                 for seed in (1...30).map({ "ordinary-\($0)" }) {
                     guard let story = try? OfflineStoryComposer().compose(
@@ -58,9 +64,9 @@ final class OccasionTests: XCTestCase {
         }
     }
 
-    // MARK: - Every day, both bands
+    // MARK: - Every day, every band
 
-    func testEveryOccasionWritesACleanStoryInBothBands() throws {
+    func testEveryOccasionWritesACleanStoryInItsBands() throws {
         let catalog = try catalog()
         var failures: [String] = []
         for entry in catalog.occasions.blueprints {
@@ -89,9 +95,10 @@ final class OccasionTests: XCTestCase {
         XCTAssertTrue(failures.isEmpty, failures.joined(separator: "\n"))
     }
 
-    /// Where each day is offered: birthday and the first school day in
-    /// adventure at 5-6, at bedtime at 3-4; a new sibling and the first tooth
-    /// at bedtime in both. Nothing at 7-8 and 9-10 yet.
+    /// Where each day is offered. The calendar days are adventures at every
+    /// age. A birthday and the first school day are adventures from 5, bedtime
+    /// at 3-4. A new sibling is bedtime at every age, and so is the first tooth,
+    /// which nobody loses at 9.
     func testWhereEachDayIsOffered() throws {
         let catalog = try catalog()
         func offered(_ mode: StoryMode, _ band: AgeBand) -> Set<ContentID> {
@@ -99,13 +106,42 @@ final class OccasionTests: XCTestCase {
                 catalog: catalog,
                 intent: OfflineStoryIntent(childName: "İrem", seed: "offer", mode: mode, ageBand: band)).map(\.id))
         }
-        XCTAssertEqual(offered(.adventure, Self.b56), [Self.birthday, Self.school])
-        XCTAssertEqual(offered(.bedtime, Self.b56), [Self.sibling, Self.tooth])
+        XCTAssertEqual(offered(.adventure, Self.b34), Self.calendar)
         XCTAssertEqual(offered(.bedtime, Self.b34), [Self.birthday, Self.school, Self.sibling, Self.tooth])
-        XCTAssertEqual(offered(.learning, Self.b56), [])
-        for band in [Self.b78, Self.b910] {
-            for mode in StoryMode.allCases { XCTAssertEqual(offered(mode, band), [], "\(band) \(mode)") }
+        for band in [Self.b56, Self.b78, Self.b910] {
+            XCTAssertEqual(offered(.adventure, band), Self.calendar.union([Self.birthday, Self.school]), "\(band)")
         }
+        XCTAssertEqual(offered(.bedtime, Self.b56), [Self.sibling, Self.tooth])
+        XCTAssertEqual(offered(.bedtime, Self.b78), [Self.sibling, Self.tooth])
+        XCTAssertEqual(offered(.bedtime, Self.b910), [Self.sibling])
+        for band in Self.bands { XCTAssertEqual(offered(.learning, band), [], "\(band)") }
+    }
+
+    /// A calendar day is told in the middle of the book too: its own lines open
+    /// the story, decide, succeed and close it.
+    func testACalendarDayIsPresentThroughTheStory() throws {
+        let catalog = try catalog()
+        for kind in Self.calendar.sorted(by: { $0.rawValue < $1.rawValue }) {
+            for band in Self.bands {
+                let story = try compose(kind, band: band, mode: .adventure, seed: "through", catalog: catalog)
+                let pages = story.pages.filter { $0.variantIDs.contains { $0.rawValue.hasPrefix("occ_") } }
+                XCTAssertEqual(pages.count, 4, "\(kind) \(band)")
+            }
+        }
+    }
+
+    /// Lines that say sun, crickets or a school bag are not set on the moon.
+    func testADayWithPlacesOfItsOwnStaysInThem() throws {
+        let catalog = try catalog()
+        for entry in catalog.occasions.blueprints where !entry.blueprint.settingTags.isEmpty {
+            for seed in 1...20 {
+                let story = try compose(entry.occasion, band: entry.blueprint.ageRange, mode: .adventure,
+                                        seed: "place-\(seed)", catalog: catalog)
+                XCTAssertFalse(entry.blueprint.settingTags.isDisjoint(with: story.content.setting.tags),
+                               "\(entry.blueprint.id): \(story.content.setting.id)")
+            }
+        }
+        XCTAssertTrue(catalog.blueprints.allSatisfy(\.settingTags.isEmpty), "ordinary stories are set as before")
     }
 
     /// The default parent setting (calm, every topic avoided) still offers the
@@ -116,14 +152,14 @@ final class OccasionTests: XCTestCase {
             catalog: catalog,
             intent: OfflineStoryIntent(childName: "İrem", seed: "offer", mode: .adventure,
                                        ageBand: Self.b56, safety: .mostProtective)).map(\.id)
-        XCTAssertEqual(Set(offered), [Self.birthday, Self.school])
+        XCTAssertEqual(Set(offered), Self.calendar.union([Self.birthday, Self.school]))
     }
 
     // MARK: - When it cannot be written
 
     func testAnOccasionThatCannotBeWrittenIsATypedError() throws {
         let catalog = try catalog()
-        for (kind, band, mode) in [(Self.birthday, Self.b78, StoryMode.adventure),
+        for (kind, band, mode) in [(Self.tooth, Self.b910, StoryMode.bedtime),
                                    (Self.tooth, Self.b56, .adventure),
                                    (ContentID("occasion_unknown"), Self.b56, .bedtime)] {
             XCTAssertThrowsError(try compose(kind, band: band, mode: mode, seed: "x", catalog: catalog)) { error in
@@ -138,7 +174,7 @@ final class OccasionTests: XCTestCase {
 
     func testTheNewSiblingStoryNamesTheSiblingOrSaysLittleSibling() throws {
         let catalog = try catalog()
-        for band in [Self.b34, Self.b56] {
+        for band in Self.bands {
             for seed in ["k1", "k2", "k3"] {
                 let named = try compose(Self.sibling, band: band, mode: .bedtime, seed: seed,
                                         sibling: FamilyCast(name: "Ela", relation: .sibling), catalog: catalog)
@@ -172,8 +208,8 @@ final class OccasionTests: XCTestCase {
 
     func testTheShippedLayerPassesItsChecks() throws {
         let catalog = try catalog()
-        XCTAssertEqual(catalog.occasions.kinds.count, 4)
-        XCTAssertEqual(catalog.occasions.blueprints.count, 8)
+        XCTAssertEqual(catalog.occasions.kinds.count, 8)
+        XCTAssertEqual(catalog.occasions.blueprints.count, 31)
         let issues = CatalogIntegrityChecker().checkOccasions(catalog)
         XCTAssertTrue(issues.isEmpty, issues.map(\.message).joined(separator: "\n"))
     }

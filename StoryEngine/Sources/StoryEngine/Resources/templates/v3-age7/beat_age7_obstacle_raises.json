@@ -513,6 +513,134 @@
       "natureRequire": [
         "person"
       ]
+    },
+    {
+      "id": "a7_di_obp_01",
+      "text": "Ama burada küçük şey diye bir şey yoktu. Çakıl taşı bile {{child.name}}'in başı kadardı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "dinosaur"
+      ],
+      "lengthClass": "paired",
+      "move": "a7_di_obp_01"
+    },
+    {
+      "id": "a7_di_obp_02",
+      "text": "Ama büyükler yerlerinden kalkacağa benzemiyordu. Öğle uykusu akşama kadar sürüyordu.",
+      "requiredSlots": [],
+      "settingTags": [
+        "dinosaur"
+      ],
+      "lengthClass": "paired",
+      "move": "a7_di_obp_02"
+    },
+    {
+      "id": "a7_di_obp_03",
+      "text": "Ama yer durmadan titriyordu. {{child.name}} ne zaman üst üste bir şey koysa, bir adım onu deviriyordu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "dinosaur"
+      ],
+      "lengthClass": "paired",
+      "move": "a7_di_obp_03"
+    },
+    {
+      "id": "a7_pi_obp_01",
+      "text": "Ama korsanların beş ayrı planı vardı ve beşi de aynı anda yüksek sesle anlatılıyordu.",
+      "requiredSlots": [],
+      "settingTags": [
+        "pirate"
+      ],
+      "lengthClass": "paired",
+      "move": "a7_pi_obp_01"
+    },
+    {
+      "id": "a7_pi_obp_02",
+      "text": "Ama halatın bir ucu {{child.name}}'in elindeydi, öbür ucu ise bir halat yığınının altında kayboluyordu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "pirate"
+      ],
+      "lengthClass": "paired",
+      "move": "a7_pi_obp_02"
+    },
+    {
+      "id": "a7_pi_obp_03",
+      "text": "Ama eski korsanlar her şeyi şifreyle yazmış, şifrenin anahtarını da şifreyle saklamıştı.",
+      "requiredSlots": [],
+      "settingTags": [
+        "pirate"
+      ],
+      "lengthClass": "paired",
+      "move": "a7_pi_obp_03"
+    },
+    {
+      "id": "a7_ca_obp_01",
+      "text": "Ama tabelaların hepsi birbirini gösteriyordu. \"Oraya\" diyen ok, \"buraya\" diyen okun tam karşısındaydı.",
+      "requiredSlots": [],
+      "settingTags": [
+        "car"
+      ],
+      "lengthClass": "paired",
+      "move": "a7_ca_obp_01"
+    },
+    {
+      "id": "a7_ca_obp_02",
+      "text": "Ama elindeki parça hem sağa hem sola uyuyor gibiydi. Hangisi olduğunu tarif eden kâğıt yağdan okunmuyordu.",
+      "requiredSlots": [],
+      "settingTags": [
+        "car"
+      ],
+      "lengthClass": "paired",
+      "move": "a7_ca_obp_02"
+    },
+    {
+      "id": "a7_ca_obp_03",
+      "text": "Ama arabalar bu işi hep ağırlıklarıyla yaparmış. {{child.name}} ise bir çuval patates kadar bile değildi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "car"
+      ],
+      "lengthClass": "paired",
+      "move": "a7_ca_obp_03"
+    },
+    {
+      "id": "a7_pa_obp_01",
+      "text": "Ama sarayda bir şeyi değiştirmek için üç imza gerekiyordu. İmzacılardan biri de tatildeydi.",
+      "requiredSlots": [],
+      "settingTags": [
+        "palace"
+      ],
+      "lengthClass": "paired",
+      "move": "a7_pa_obp_01"
+    },
+    {
+      "id": "a7_pa_obp_02",
+      "text": "Ama yüz pencerenin yüzü de birbirine benziyordu. Hangisinden baktıklarını kimse yazmamıştı.",
+      "requiredSlots": [],
+      "settingTags": [
+        "palace"
+      ],
+      "lengthClass": "paired",
+      "move": "a7_pa_obp_02"
+    },
+    {
+      "id": "a7_pa_obp_03",
+      "text": "Ama kraliyet terazisi yalnızca altın tartıyordu. Ellerindeki şey altın değildi, daha önemliydi.",
+      "requiredSlots": [],
+      "settingTags": [
+        "palace"
+      ],
+      "lengthClass": "paired",
+      "move": "a7_pa_obp_03"
     }
   ]
 }

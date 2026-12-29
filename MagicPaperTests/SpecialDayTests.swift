@@ -134,8 +134,50 @@ final class SpecialDayTests: XCTestCase {
         let writable5Learning = OfflineStoryService.shared.occasionChoices(forAge: 5, mode: .learning)
         XCTAssertEqual(StoryCreationFlow.occasionChoices(active: active, writable: writable5Learning), [])
         let writable8Adventure = OfflineStoryService.shared.occasionChoices(forAge: 8, mode: .adventure)
-        XCTAssertEqual(StoryCreationFlow.occasionChoices(active: active, writable: writable8Adventure), [],
-                       "7-8 has no special days yet")
+        XCTAssertEqual(StoryCreationFlow.occasionChoices(active: active, writable: writable8Adventure),
+                       [.birthday, .firstSchoolDay])
+    }
+
+    // MARK: - The calendar's days
+
+    func testTheCalendarDaysComeOnTheirDates() {
+        func active(_ month: Int, _ dayOfMonth: Int, year: Int = 2027) -> [SpecialDayKind] {
+            CalendarDays.active(today: day(year, month, dayOfMonth), timeZone: istanbul)
+        }
+        XCTAssertEqual(active(3, 20), [.storyDay])
+        XCTAssertEqual(active(4, 18), [])
+        XCTAssertEqual(active(4, 19), [.childrensDay])
+        XCTAssertEqual(active(4, 23, year: 2030), [.childrensDay], "every year")
+        XCTAssertEqual(active(4, 25), [.childrensDay])
+        XCTAssertEqual(active(4, 26), [])
+        XCTAssertEqual(active(6, 25), [], "the report day is still school")
+        XCTAssertEqual(active(8, 31), [.summerHoliday])
+        XCTAssertEqual(active(9, 1), [.backToSchool])
+        XCTAssertEqual(active(9, 21), [])
+        XCTAssertEqual(active(7, 14), [.summerHoliday])
+        XCTAssertEqual(active(7, 15), [], "a quiet day")
+    }
+
+    /// The child's own day comes first, and a child starting school is not
+    /// also offered going back to it.
+    func testTheChildsOwnDayComesBeforeTheCalendars() {
+        let child = UUID()
+        store.save(SpecialDay(kind: .birthday, day: "2020-04-23"), for: child)
+        XCTAssertEqual(store.activeKinds(for: child, today: day(2027, 4, 23), timeZone: istanbul),
+                       [.birthday, .childrensDay])
+        store.save(SpecialDay(kind: .firstSchoolDay, day: "2027-09-13"), for: child)
+        XCTAssertEqual(store.activeKinds(for: child, today: day(2027, 9, 10), timeZone: istanbul), [.firstSchoolDay])
+        XCTAssertEqual(store.activeKinds(for: UUID(), today: day(2027, 9, 10), timeZone: istanbul), [.backToSchool],
+                       "no record needed")
+    }
+
+    func testEveryCalendarDayHasAStoryAtEveryAge() {
+        let calendar = Set(SpecialDayKind.allCases).subtracting(SpecialDayKind.personal)
+        XCTAssertEqual(calendar.count, 4)
+        for age in [4, 5, 8, 10] {
+            let writable = OfflineStoryService.shared.occasionChoices(forAge: age, mode: .adventure)
+            XCTAssertTrue(calendar.allSatisfy { writable.contains($0.occasionID) }, "\(age)")
+        }
     }
 
     func testTheSiblingTravelsOnlyForANewSibling() {

@@ -32,7 +32,7 @@ struct SpecialDaysView: View {
                 ParentSection(title: day.kind.title) { rows(for: day) }
             }
 
-            let missing = SpecialDayKind.allCases.filter { kind in !days.contains { $0.kind == kind } }
+            let missing = SpecialDayKind.personal.filter { kind in !days.contains { $0.kind == kind } }
             if !missing.isEmpty {
                 ParentSection(title: SpecialDayCopy.addSection) {
                     ForEach(Array(missing.enumerated()), id: \.element) { index, kind in
@@ -45,6 +45,10 @@ struct SpecialDaysView: View {
                     }
                 }
             }
+
+            Text(SpecialDayCopy.calendarNote)
+                .mpText(.supporting).foregroundStyle(MPColor.textSecondary)
+                .fixedSize(horizontal: false, vertical: true)
         }
         .onAppear(perform: reload)
         .confirmationDialog(
@@ -162,6 +166,7 @@ enum SpecialDayCopy {
     static func intro(_ name: String) -> String {
         "\(name) için yaklaşan ya da yeni geçen bir özel gün ekleyin. O günün çevresinde masal yazarken bir çip olarak görünür."
     }
+    static let calendarNote = "Masal Günü, 23 Nisan, yaz tatili ve okula dönüş zamanı gelince kendiliğinden görünür."
     static let emptyTitle = "Henüz özel gün yok"
     static let emptySubtitle = "Aşağıdan bir gün ekleyebilirsiniz."
     static let addSection = "Ekle"
