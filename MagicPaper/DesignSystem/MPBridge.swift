@@ -2,8 +2,8 @@ import SwiftUI
 
 // MARK: - Masal dünyası ↔ üretim teması köprüsü
 //
-// Tasarım 12 masal dünyası tanımlar (04-STATE-INTERACTIONS.md), uygulamanın
-// üretim hattı ise 6 `StoryTheme` üzerinden çalışır. Arayüz 12 dünyayı gösterir,
+// Tasarım 12 masal dünyası tanımlar (04-STATE-INTERACTIONS.md; 26 Aralık 2026: Arabalar on üçüncü), uygulamanın
+// üretim hattı ise 6 `StoryTheme` üzerinden çalışır. Arayüz bu dünyaları gösterir,
 // üretim çağrısı karşılık gelen temaya düşer. Metin masalı cihazdaki offline
 // motorla yazılır (`OfflineStoryService`); dünya seçimi akıştan kalktı (FAZ 10),
 // dünya artık yalnızca kapak sanatı ve tema eşlemesi için okunur.
@@ -18,7 +18,7 @@ extension MP.World {
         case .orman, .ciftlik:   return .jungle
         case .kahraman:          return .hero
         case .deniz:             return .underwater
-        case .dinozor, .korsan, .kar, .sirk: return .custom
+        case .dinozor, .korsan, .kar, .sirk, .araba: return .custom
         }
     }
 
@@ -34,10 +34,10 @@ extension MP.World {
         }
     }
 
-    /// Tasarımdaki tile sırası: ilk 6 ücretsiz, son 6 premium.
+    /// Tasarımdaki tile sırası: ilk 6 ücretsiz, sonrakiler premium; Arabalar ücretsiz.
     static let ordered: [MP.World] = [
         .krallik, .uzay, .orman, .kahraman, .deniz, .dinozor,
-        .peri, .korsan, .kar, .ciftlik, .robot, .sirk
+        .peri, .korsan, .kar, .ciftlik, .robot, .sirk, .araba
     ]
 }
 

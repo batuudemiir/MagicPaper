@@ -465,7 +465,9 @@ Plan: `docs/superpowers/plans/` altında 2026-12-26 tarihli. Aynı ölçüm: kon
 - Her hücrede 5-7 masal kurgusu açılıyor. Yeni blueprint yazılmadı.
 - İlk okunan masalın ortalama en az 5 sayfası konunun dünyasını anlatıyor; Korsanlar 5-6'da 4,9.
 - Bulunan nesne konunun kendi nesnesi olan masal azınlıkta (yaklaşık %10-25). Çoğunda pusula, anahtar, fener gibi ortak ve resimli bir nesne bulunuyor.
-- Yeni mekân, arkadaş ve nesnelerin resmi yok. Dinozorlar, Korsanlar ve Prensesler var olan boyalı dünyalara (`dinozor`, `korsan`, `krallik`) bağlı; Arabalar'ın boyalı dünyası yok.
+- Yeni mekân ve arkadaşların resmi yok. Dört konunun da boyalı dünyası var (`dinozor`, `korsan`, `krallik`, `araba`).
+- 34 nesnenin resmi geldi (`reviewed-discovery-art-wave6-v2.json`). İlk sayfası resimli masal oranı: 3-4 yaşta %43'ten %72'ye, 5-6'da %42'den %75'e, 7-8'de %43'ten %78'e, 9-10'da %40'tan %73'e (yaş başına 1700 masal). Resmi olmayan nesneler `testDiscoveriesWithoutArtAreTheOnesListedHere` içinde.
+- Resimler ElevenLabs ile üretildi. Çocuk uygulaması için yazılı onay alınmadan App Store sürümüne girmez (`docs/research/2026-12-26-story-art-wave6-assets.json`).
 - 52 yeni ilk sayfa satırına resim kararı verildi (`reviewed-discovery-art-wave5-v2.json`).
 - `testTheShippedCatalogRepeatsNoID`: aynı kimlik iki kütüphanede kullanılırsa test düşer.
 

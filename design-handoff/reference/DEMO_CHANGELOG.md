@@ -1,3 +1,11 @@
+### 2026-12-26 · claude/project-thread-d7viyx · Bulunan nesnelerin resimleri
+
+- 34 yeni nesne resmi: masalın ilk sayfasında çocuğun bulduğu nesne görünür. Dört yeni konunun, Sporlar, Bilim ve Meslekler'in nesneleri ile eskiden resimsiz kalan 13 nesne.
+- Arabalar'ın kendi kapağı var: tepeler arasında toprak yol ve park etmiş kırmızı bir araba (`cover-world-araba`, `MP.World.araba`).
+- Yeniden çizilen resim için: dosyayı aynı adla koyup `Tools/make_story_spots.py` çalıştırmak yeter.
+- Koşul: ElevenLabs onayı alınmadan App Store sürümüne girmez.
+- Test: üç yeni uygulama testi yazıldı, Mac'te henüz çalışmadı.
+
 ### 2026-12-26 · claude/project-thread-lzfe1p · İlk açılışın ad adımı: büyük yazıda yeni referans
 
 - PR 107'de `MPTextField` büyük yazıda yazıyla birlikte büyümeye başladı. İlk açılışın ad adımı da bu kutuyu kullanıyor; `1-ax3` ve `1-se-ax3` görüntü referansları bu yüzden yeniden kaydedildi. Kod değişmedi.
