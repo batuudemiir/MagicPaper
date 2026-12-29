@@ -1,11 +1,9 @@
 import SwiftUI
 
-/// Menü → Okuma yolculuğum (23 Kasım 2026, İrem; prototip `yolculuk.js`).
+/// Menü → Okuma yolculuğum (karar: 26 Aralık 2026, Batuhan; taslağı onayladı).
 ///
-/// Üstte ana sayfanın mor göğü, geri ve başlık; beyaz kartta sevinçli Ragi,
-/// "N gün üst üste", sakin cümle ve Pazartesi–Pazar şeridi (okunan gün mor tik,
-/// bugün halkalı, okunmayan gün boş daire, gelecek gün tarih). Altında yıldız
-/// katı, yeni kelimeler ve son rozet (okuma zamanı 24 Kasım 2026'da kalktı).
+/// Tepede haftanın yedi evi (`JourneyStreet`), altında söz, tek ana düğme, yıldızlar,
+/// yeni kelimeler ve rozetler. Dakika, sayaç ve sonraki kata ilerleme yok.
 /// Kurallar `ReadingJourney`.
 struct ReadingJourneyView: View {
     let profile: UserProfile
@@ -15,189 +13,110 @@ struct ReadingJourneyView: View {
     @ObservedObject private var storyManager = StoryGenerationManager.shared
     @Environment(\.dynamicTypeSize) private var typeSize
     @State private var journey: ReadingJourney?
+    @State private var isNight = KidNight.isNight()
+    /// Bugünün evi kaç kez yandı.
+    @State private var lit = 0
+
+    private static let scene: CGFloat = 116
 
     var body: some View {
-        // Menü sayfalarının ortak çatısı (`MPSkyPage`, 23 Kasım 2026).
-        MPSkyPage(title: "Okuma yolculuğum", onBack: { app.router.closeKidPage() }) {
-            if let journey { weekCard(journey) }
+        HillPaperPage(sky: .kid(MP.C.Pages.journey, isNight: isNight, scene: Self.scene),
+                      sceneHeight: Self.scene, apron: 34, rises: true) {
+            HillPageHeader(title: "Okuma yolculuğum", isNight: isNight) { app.router.closeKidPage() }
+        } scene: { stage in
+            if let journey {
+                JourneyStreet(days: journey.days, isFirst: journey.isBeforeFirstStory, stage: stage,
+                              isNight: isNight, lit: lit)
+            }
         } content: {
             if let journey {
-                VStack(alignment: .leading, spacing: MPSpacing.md) {
-                    tiles(journey)
+                HillWords(title: journey.streetTitle, note: journey.streetNote) { mainButton(journey) }
+                // Büyük yazıda günler okunur bir liste olarak da durur; sahnedeki harfler küçük kalır.
+                if typeSize.isAccessibilitySize { weekList(journey) }
+                VStack(spacing: MPSpacing.md) {
+                    if !journey.isBeforeFirstStory { stars(journey) }
                     wordsRow(journey)
-                    badgeRow(journey)
+                    if !journey.isBeforeFirstStory { badgeRow(journey) }
                 }
             }
         }
+        .mpKidNight($isNight)
         .task(id: profile.id) { refresh() }
         .onChange(of: streak.readDays) { _, _ in refresh() }
         .onChange(of: storyManager.stories) { _, _ in refresh() }
+        .onChange(of: app.readerStory == nil) { _, _ in refresh() }
     }
 
-    private func refresh() { journey = ReadingJourney.live(for: profile) }
-
-    // MARK: - Başlık ve hafta kartı
-
-    private func weekCard(_ journey: ReadingJourney) -> some View {
-        VStack(spacing: MPSpacing.xs) {
-            if !typeSize.isAccessibilitySize {
-                MascotTouch(mascot: .cheer, width: MPSize.minTouchHero * 2)
-                    .padding(MPSpacing.sm)
-                    .background(MPWorldTone.yellow.soft, in: Circle())
-                    .accessibilityHidden(true)
-            }
-            Text(journey.headline).mpText(.page).foregroundStyle(MPColor.textPrimary)
-                .accessibilityAddTraits(.isHeader)
-            Text(journey.message).mpText(.supporting).foregroundStyle(MPColor.textSecondary)
-                .multilineTextAlignment(.center)
-                .fixedSize(horizontal: false, vertical: true)
-            weekStrip(journey).padding(.vertical, MPSpacing.sm)
-            Text(journey.weekSummary).mpText(.footnote).foregroundStyle(MPColor.textSecondary)
-        }
-        .frame(maxWidth: .infinity)
-        .padding(MPSpacing.lg)
-        // Dokunulmayan kart sert alt kenar taşımaz (tasarım yasası, 9 Aralık incelemesi).
-        .background(MPColor.backgroundSurface, in: RoundedRectangle(cornerRadius: MPRadius.card, style: .continuous))
-    }
-
-    private func weekStrip(_ journey: ReadingJourney) -> some View {
-        HStack(spacing: 0) {
-            ForEach(Array(journey.days.enumerated()), id: \.offset) { index, day in
-                VStack(spacing: MPSpacing.xs) {
-                    Text(day.label).mpText(.footnote).fontWeight(.bold)
-                        .foregroundStyle(day.isToday ? MPColor.actionPrimary : MPColor.textSecondary)
-                        .lineLimit(1).fixedSize()
-                    dayMark(day)
-                        // Okunan günlerin damgası sırayla basılır; boş gün kıpırdamaz.
-                        .mpArrival(index + 1, .stamp, once: "journey", active: day.read)
-                }
-                .frame(maxWidth: .infinity)
-                .accessibilityElement(children: .ignore)
-                .accessibilityLabel(dayLabel(day))
-            }
-        }
-        .padding(.vertical, MPSpacing.xs)
-        .background(MP.C.surfaceSunken, in: RoundedRectangle(cornerRadius: MPRadius.card, style: .continuous))
+    /// Okuyucu açıkken beklenir: ışık, çocuk sayfaya dönünce yanar.
+    private func refresh() {
+        guard app.readerStory == nil else { return }
+        let new = ReadingJourney.live(for: profile)
+        let lights = journey.map { !$0.hasReadToday && new.hasReadToday } ?? false
+        journey = new
+        guard lights else { return }
+        lit += 1
+        MPHaptics.success()
+        if !isNight { MPSound.play(.earned) }
     }
 
     @ViewBuilder
-    private func dayMark(_ day: ReadingJourney.Day) -> some View {
-        let size = MPSize.circleButton - MPSpacing.sm
-        if day.read {
-            MPIcon("checkmark", size: MP.G.sm, weight: .bold)
-                .foregroundStyle(MPColor.textOnAction)
-                .frame(width: size, height: size)
-                .background(MPColor.actionPrimary, in: Circle())
-                .overlay { if day.isToday { todayRing(size) } }
-        } else if day.isFuture {
-            // Gelecek gün: kesik çizgili soluk daire. Üç hâl aynı dilde, hep daire.
-            Circle().strokeBorder(MPColor.borderKid.opacity(0.6), style: StrokeStyle(lineWidth: 1.5, dash: [3, 3]))
-                .frame(width: size, height: size)
+    private func mainButton(_ journey: ReadingJourney) -> some View {
+        if journey.isBeforeFirstStory {
+            HillMainButton(title: "Masal yaz") { app.startStoryCreation() }
+        } else if journey.hasReadToday {
+            HillMainButton(title: "Yeni masal yaz") { app.startStoryCreation() }
         } else {
-            // Okunmamış gün: boş daire, başarısızlık işareti değil.
-            Circle().strokeBorder(MPColor.borderKid, lineWidth: 2)
-                .background(MPColor.backgroundSurface, in: Circle())
-                .frame(width: size, height: size)
-                .overlay { if day.isToday { todayRing(size) } }
+            HillMainButton(title: "Bugünün masalını oku") { app.openTonight() }
         }
     }
 
-    private func todayRing(_ size: CGFloat) -> some View {
-        Circle().strokeBorder(MPColor.actionPrimary, lineWidth: 2)
-            .frame(width: size + MPSpacing.sm, height: size + MPSpacing.sm)
-    }
-
-    private func dayLabel(_ day: ReadingJourney.Day) -> String {
-        let name = ["Pzt": "Pazartesi", "Sal": "Salı", "Çar": "Çarşamba", "Per": "Perşembe",
-                    "Cum": "Cuma", "Cmt": "Cumartesi", "Paz": "Pazar"][day.label] ?? day.label
-        let today = day.isToday ? ", bugün" : ""
-        if day.isFuture { return "\(name)\(today)" }
-        return "\(name)\(today), \(day.read ? "okundu" : "okunmadı")"
-    }
-
-    // MARK: - Yıldız katı
-
-    /// Okuma zamanı kartı kalktı (24 Kasım 2026, Batuhan): çocuğa dakika
-    /// gösterilmez; yıldız katı tek başına, tam genişlikte.
-    private func tiles(_ journey: ReadingJourney) -> some View {
-        starTile(journey)
-            .fixedSize(horizontal: false, vertical: true)
-    }
-
-    /// Yıldız katı: yalnızca bugünkü kat, bir sonrakine ilerleme yok.
-    private func starTile(_ journey: ReadingJourney) -> some View {
-        VStack(spacing: MPSpacing.xs) {
-            if let level = journey.level {
-                MPStarLevelArt(level: level, size: MPSize.minTouchHero)
-            } else {
-                MPStarMark(size: MPSize.iconTile)
-                    .frame(width: MPSize.minTouchHero, height: MPSize.minTouchHero)
-                    .background(MPWorldTone.yellow.soft, in: Circle())
+    private func weekList(_ journey: ReadingJourney) -> some View {
+        VStack(alignment: .leading, spacing: MPSpacing.sm) {
+            ForEach(Array(journey.days.enumerated()), id: \.offset) { _, day in
+                Text("\(day.fullName): \(day.read ? "okundu" : day.isFuture ? "sırada" : day.isToday ? "bugün" : "uyudu")")
+                    .mpText(.body).foregroundStyle(HomeInk(isNight: isNight).title)
+                    .fixedSize(horizontal: false, vertical: true)
             }
-            Text(journey.level?.title ?? "Yıldızların").mpText(.cardTitle).foregroundStyle(MPColor.textPrimary)
-                .multilineTextAlignment(.center)
-            Text("\(journey.stars) yıldız").mpText(.footnote).foregroundStyle(MPColor.textSecondary)
         }
-        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        // Aynısı evlerin etiketinde.
+        .accessibilityHidden(true)
+    }
+
+    /// Yalnızca bugünkü kat; bir sonrakine ilerleme yok.
+    private func stars(_ journey: ReadingJourney) -> some View {
+        let ink = HomeInk(isNight: isNight)
+        return HStack(spacing: MPSpacing.md) {
+            MPStarLevelArt(level: journey.level, size: MPSize.iconTile)
+            VStack(alignment: .leading, spacing: MPSpacing.xxs) {
+                Text("\(journey.stars) yıldız").mpText(.cardTitle).foregroundStyle(ink.title)
+                if let level = journey.level {
+                    Text(level.title).mpText(.supporting).foregroundStyle(ink.muted)
+                }
+            }
+            .fixedSize(horizontal: false, vertical: true)
+            Spacer(minLength: 0)
+        }
         .padding(MPSpacing.md)
-        .background(MPColor.backgroundSurface, in: RoundedRectangle(cornerRadius: MPRadius.card, style: .continuous))
+        .frame(minHeight: MPSize.choiceRowKid)
+        .background(isNight ? ink.card : MP.C.surfaceSunken, in: RoundedRectangle(cornerRadius: MPRadius.card, style: .continuous))
         .accessibilityElement(children: .combine)
     }
-
-    // MARK: - Kelimeler ve rozet
 
     private func wordsRow(_ journey: ReadingJourney) -> some View {
-        Button {
+        HomeListRow(systemImage: "textformat", tone: .mint, title: "Yeni kelimelerim",
+                    subtitle: journey.wordCount == 0 ? "Okudukça burada toplanır"
+                        : "Bu hafta \(journey.wordCount) kelime: \(journey.words.joined(separator: ", "))",
+                    hint: "Yeni kelimelerimi açar") {
             MPHaptics.tap()
-            // Boşken gidilecek sayfa da boş: kelimeler masaldan gelir.
-            if journey.words.isEmpty { app.startStoryCreation() } else { app.router.openKidPage(.newWords(profile.id)) }
-        } label: {
-            HStack(spacing: MPSpacing.md) {
-                MPIconTile(systemImage: "textformat", tone: .mint, size: MPSize.iconTile - MPSpacing.xxs)
-                VStack(alignment: .leading, spacing: MPSpacing.xs) {
-                    Text("Yeni kelimelerim").mpText(.cardTitle).foregroundStyle(MPColor.textPrimary)
-                    if journey.words.isEmpty {
-                        Text("Bir masal oku, yeni kelimeler burada toplansın.").mpText(.supporting)
-                            .foregroundStyle(MPColor.textSecondary)
-                            .fixedSize(horizontal: false, vertical: true)
-                    } else {
-                        MPFlowLayout(spacing: MPSpacing.xs) {
-                            ForEach(journey.words, id: \.self) { word in
-                                Text(word).mpText(.footnote).fontWeight(.bold)
-                                    .foregroundStyle(MPWorldTone.mint.deep)
-                                    .padding(.horizontal, MPSpacing.sm)
-                                    .padding(.vertical, MPSpacing.xxs)
-                                    .background(MPColor.backgroundSurface, in: Capsule())
-                            }
-                        }
-                    }
-                }
-                Spacer(minLength: 0)
-                if journey.wordCount > 0 {
-                    Text("\(journey.wordCount) kelime").mpText(.footnote).fontWeight(.bold)
-                        .foregroundStyle(MPWorldTone.mint.deep)
-                        .padding(.horizontal, MPSpacing.sm)
-                        .padding(.vertical, MPSpacing.xs)
-                        .background(MPWorldTone.mint.soft, in: Capsule())
-                }
-                MPIcon("chevron.right", size: MP.G.sm, weight: .bold)
-                    .foregroundStyle(MPColor.textSecondary)
-                    .accessibilityHidden(true)
-            }
-            .padding(MPSpacing.md)
-            .frame(minHeight: MPSize.choiceRowKid)
-            .background(MP.C.surfaceSunken, in: RoundedRectangle(cornerRadius: MPRadius.card, style: .continuous))
+            app.router.openKidPage(.newWords(profile.id))
         }
-        .buttonStyle(MPPressStyle())
-        .accessibilityElement(children: .combine)
-        .accessibilityHint(journey.words.isEmpty ? "Masal yazmayı açar" : "Yeni kelimelerimi açar")
     }
 
     private func badgeRow(_ journey: ReadingJourney) -> some View {
-        HomeListRow(systemImage: journey.lastBadge?.icon ?? "rosette",
-                    tone: journey.lastBadge?.tone ?? .yellow,
-                    title: journey.lastBadge.map { "Son rozetim: \($0.title)" } ?? "Rozetlerim",
-                    subtitle: journey.lastBadge == nil ? "Bir masal okuyunca ilk rozetin açılır." : "Okudukça yenileri açılır.",
+        HomeListRow(systemImage: journey.lastBadge?.icon ?? "rosette", tone: journey.lastBadge?.tone ?? .yellow,
+                    title: "Rozetlerim",
+                    subtitle: journey.lastBadge.map { "Son rozetim: \($0.title)" } ?? "Bir masal okuyunca ilk rozetin açılır.",
                     hint: "Rozetlerimi açar") {
             MPHaptics.tap()
             app.router.openKidPage(.badges(profile.id))

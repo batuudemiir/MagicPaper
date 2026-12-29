@@ -163,6 +163,18 @@ enum MP {
         static let cayirGunesAksam = Color(hex: 0xFFE2A0)
         static let cayirKovuk      = Color(hex: 0x6B4027)
 
+        /// Çocuk sayfalarının gökleri (26 Aralık 2026): her sayfa kendi rengiyle açılır.
+        static let sayfaPembe   = Color(hex: 0xF6BFD2)
+        static let sayfaNane    = Color(hex: 0xA5DCCB)
+        static let sayfaSari    = Color(hex: 0xF8DD97)
+        static let sayfaMor     = Color(hex: 0xCDBDF0)
+        static let sayfaSeftali = Color(hex: 0xF7C9A2)
+        static let sayfaYesil   = Color(hex: 0xB8DFC4)
+        static let sayfaLila    = Color(hex: 0xBCA6EE)
+        static let evSoluk      = Color(hex: 0xE6DCF2)
+        static let evSolukCati  = Color(hex: 0xCBBFE0)
+        static let yolKum       = Color(hex: 0xF0DFC4)
+
         // Mürekkep — tüm metin
         static let murekkep900 = Color(hex: 0x2E1E3E)
         /// Ragi'nin göz bandı ve kirpiği (karakter sayfası).
@@ -645,6 +657,57 @@ enum MP {
             static let bubble = Palette.kagit0
         }
 
+        /// Menü sayfalarının ve sekmelerin tepesi (`Screens/Hills`; karar: 26 Aralık 2026,
+        /// Batuhan). Uyku vaktinde hepsi aynı gece: gök, kâğıt ve yazı `Meadow`'dan.
+        enum Pages {
+            static let journey  = Palette.cayirGok[1]
+            static let stickers = Palette.sayfaPembe
+            static let map      = Palette.sayfaNane
+            static let words    = Palette.sayfaSari
+            static let family   = Palette.sayfaMor
+            static let library  = Palette.sayfaSeftali
+            static let tales    = Palette.sayfaYesil
+            static let profile  = Palette.sayfaLila
+            static let skies    = [journey, stickers, map, words, family, library, tales, profile]
+
+            static let roof = Palette.mor600
+            static let roofNight = Palette.geceDerin
+            /// Akşam evin duvarına binen renk.
+            static let wallNight = Palette.mor500.opacity(0.55)
+            /// Sırası gelmemiş günün evi: duvar, çatı.
+            static let restHouse = [Palette.evSoluk, Palette.evSolukCati]
+            static let restHouseNight = [Palette.cayirYaprakGece[1], Palette.cayirYaprakGece[0]]
+            static let door = Palette.cayirKovuk
+            static let smoke = Palette.kagit0
+
+            static let album = Palette.gul300
+            static let albumEdge = Palette.gul500
+            static let albumPage = Palette.kagit50
+            static let slot = Palette.tasLila
+
+            static let road = Palette.yolKum
+            static let roadNight = Palette.cayirYaprakGece[1]
+            static let dash = Palette.kagit0
+            static let dashNight = Palette.morLavanta
+            static let wood = Palette.govde
+            static let woodNight = Palette.mor600
+            static let board = Palette.hardal100
+            static let signEmpty = Palette.yesim100
+            static let signMark = Palette.yesim400
+            static let signMarkNight = Palette.mor100
+            static let pin = Palette.mercan400
+            /// Gece boyalı resmin üstüne binen renk.
+            static let veil = Palette.geceDerin.opacity(0.35)
+
+            static let leaf = Palette.kagit50
+            static let leafNight = Palette.mor100
+            static let leafOn = Palette.hardal300
+            static let bud = Palette.kagit50
+            /// Kelime ağacının tacı.
+            static let crown = [Palette.yaprak300, Palette.cayirYaprak[1], Palette.yaprak200]
+            static let white = Palette.kagit0
+        }
+
         /// Masal ailem kuklaları (karar: 23 Aralık 2026, Batuhan): her görünümün
         /// kendi giysisi, saçı ve tüyü. Yüz ahşap rengidir, ten seçimi değildir.
         enum Doll {
@@ -873,6 +936,7 @@ enum MP {
     enum World: String, CaseIterable, Identifiable {
         case krallik, uzay, orman, kahraman, deniz, dinozor
         case peri, korsan, kar, ciftlik, robot, sirk
+        case araba
 
         public var id: String { rawValue }
 
@@ -890,6 +954,7 @@ enum MP {
             case .ciftlik:  return "Çiftlik"
             case .robot:    return "Robotlar"
             case .sirk:     return "Sirk"
+            case .araba:    return "Arabalar"
             }
         }
         /// SF Symbol karşılıkları — 05-SWIFTUI-MAPPING.md ile aynı liste.
@@ -907,6 +972,7 @@ enum MP {
             case .ciftlik:  return "leaf"
             case .robot:    return "cpu"
             case .sirk:     return "tent"
+            case .araba:    return "car"
             }
         }
         var accent: Color {
@@ -923,6 +989,7 @@ enum MP {
             case .ciftlik:  return Palette.cimen400
             case .robot:    return Palette.metal400
             case .sirk:     return Palette.mercan400
+            case .araba:    return Palette.mercan400
             }
         }
         var isPremium: Bool {
@@ -940,10 +1007,10 @@ enum MP {
         /// — sessizce yanlış bir kapak vermektense bilinen davranışa dönmek.
         static func from(settingTags tags: [String]) -> World? {
             let set = Set(tags)
-            // 26 Aralık 2026: dört yeni konu. Arabaların boyalı bir dünyası yok;
-            // `nil` kalır ve masal başka bir dünyanın kapağını almaz.
+            // 26 Aralık 2026: dört yeni konu.
             if set.contains("dinosaur")                                  { return .dinozor }
             if set.contains("pirate")                                    { return .korsan }
+            if set.contains("car")                                       { return .araba }
             if set.contains("palace")                                    { return .krallik }
             if !set.isDisjoint(with: ["sea", "ocean", "water", "reef"])  { return .deniz }
             if !set.isDisjoint(with: ["mountain", "snow", "peak"])       { return .kar }
@@ -1391,6 +1458,17 @@ enum MP {
         static let modeOpen: Double = 0.3
         /// Ana sayfada konuğun balonu bu kadar durur, sn.
         static let guestTalk: Double = 7
+        /// Tepe sayfasında dokunulan şeyin balonu, sn.
+        static let sceneTalk: Double = 4.6
+        /// Profil'deki kapının kilidi sallanır, sonra kapı büyür; sn.
+        static let doorRattle: Double = 0.7
+        static let doorWait: Double = 0.3
+        /// Masal ailem'e yeni gelenin sıraya girişi, sn.
+        static let joinTotal: Double = 1.4
+        /// Kelime ağacının sallanışı, sn.
+        static let treeShake: Double = 1.6
+        /// Açık sayfa uyku vaktini bu aralıkla yoklar, sn.
+        static let nightCheck: Double = 30
 
         static let sink: CGFloat = 2
         static let scale: CGFloat = 0.96

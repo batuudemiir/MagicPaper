@@ -6,7 +6,7 @@ final class ReviewedDiscoveryArtPolicyTests: XCTestCase {
     func testExpansionAuthorizesEverySubjectSourceAndRecallWithCoupledAsset() throws {
         let policy = try XCTUnwrap(ReviewedDiscoveryArtPolicy.bundled)
         let catalog = try ContentCatalogLoader().load().catalog
-        XCTAssertEqual(policy.entries.count, 20)
+        XCTAssertEqual(policy.entries.count, 54)
         XCTAssertEqual(policy.sources.count, 197)
         XCTAssertEqual(policy.pairedSources.count, 45)
         XCTAssertEqual(policy.pairedBlueprintIDs.count, 4)
@@ -157,6 +157,57 @@ final class ReviewedDiscoveryArtPolicyTests: XCTestCase {
         let policy = try XCTUnwrap(ReviewedDiscoveryArtPolicy.load(data: Data(contentsOf: url)) { _, _ in true })
         XCTAssertEqual(policy.entries.count, 20)
         XCTAssertEqual(policy.sources.count, 145)
+    }
+
+    func testWaveFiveManifestRemainsReadable() throws {
+        let url = try XCTUnwrap(Bundle.main.url(forResource: "reviewed-discovery-art-wave5-v2", withExtension: "json"))
+        let policy = try XCTUnwrap(ReviewedDiscoveryArtPolicy.load(data: Data(contentsOf: url)) { _, _ in true })
+        XCTAssertEqual(policy.entries.count, 20)
+        XCTAssertEqual(policy.sources.count, 197)
+    }
+
+    /// Havuza yeni bir nesne eklenince ya resmi gelir ya da adı buraya yazılır.
+    func testDiscoveriesWithoutArtAreTheOnesListedHere() throws {
+        let policy = try XCTUnwrap(ReviewedDiscoveryArtPolicy.bundled)
+        let catalog = try ContentCatalogLoader().load().catalog
+        let drawn = Set(policy.entries.map { $0.asset.subjectID })
+        let undrawn = Set(catalog.objects.map(\.id.rawValue)).subtracting(drawn)
+        XCTAssertEqual(undrawn, [
+            // Görünmeyen şeyler: ses ve ışık. Resimleri olmayacak.
+            "object_bedtime_hiccup_001", "object_bedtime_murmur_001", "object_bedtime_sigh_001",
+            "object_bedtime_tap_001", "object_bedtime_whimper_001", "object_bedtime_yawn_001",
+            "object_faint_sound_001", "object_flickering_light_001",
+            // Çizilebilir, henüz bağlı resmi yok.
+            "object_bag_001", "object_fallen_nest_001", "object_goggles_001", "object_map_001",
+            "object_music_box_001", "object_seed_001", "object_stick_001", "object_tiny_book_001"
+        ])
+    }
+
+    /// Dört yeni konunun masalları konunun kendi nesnesini bulduğunda ilk sayfada onu gösterir.
+    @MainActor
+    func testNewTopicObjectsAppearOnTheOpeningPage() throws {
+        let catalog = try ContentCatalogLoader().load().catalog
+        for (topic, objects) in [
+            ("topic_adventure_dinosaurs", ["object_eggshell_half_001", "object_giant_footprint_001", "object_ticking_egg_001"]),
+            ("topic_adventure_pirates", ["object_note_bottle_001", "object_knotted_rope_001", "object_ship_lantern_001"]),
+            ("topic_adventure_cars", ["object_lone_wheel_001", "object_faded_sign_001", "object_blinking_headlight_001"]),
+            ("topic_adventure_princesses", ["object_loose_crown_001", "object_half_invitation_001", "object_humming_teapot_001"])
+        ] {
+            var shown: Set<String> = []
+            for seed in 0..<100 {
+                let intent = OfflineStoryIntent(childName: "Deniz", seed: "art-\(seed)", mode: .adventure,
+                    ageBand: AgeBand(lowerBound: 5, upperBound: 6), subOption: topic, safety: .mostProtective)
+                guard let composed = try? OfflineStoryComposer().compose(catalog: catalog, intent: intent),
+                      objects.contains(composed.content.discovery.id.rawValue) else { continue }
+                let story = OfflineStoryMapper.appStory(from: composed, childName: "Deniz", childProfileID: UUID(),
+                    storyIdeaID: nil, catalogVersion: catalog.version)
+                let art = try XCTUnwrap(story.pages.compactMap(\.art).first, "\(topic) art-\(seed)")
+                XCTAssertEqual(art.subjectID, composed.content.discovery.id.rawValue)
+                XCTAssertNotNil(StorySpotAssetResolver.url(for: art))
+                shown.insert(composed.content.discovery.id.rawValue)
+            }
+            XCTAssertFalse(shown.isEmpty, topic)
+        }
     }
 
     /// 25 Aralık 2026: havuza yeni ilk sayfa satırları eklenince resimler sessizce kaybolmuştu.

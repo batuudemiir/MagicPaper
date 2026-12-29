@@ -13,22 +13,23 @@ struct HomeStatCard: View {
     let label: String
     let value: String
     let unit: String
+    @Environment(\.pageInk) private var ink
 
     var body: some View {
         VStack(spacing: MPSpacing.xxs) {
             MPIconTile(systemImage: systemImage, tone: tone, size: MPSize.iconTile - MPSpacing.sm)
                 .padding(.bottom, MPSpacing.xxs)
-            Text(label).mpText(.footnote).fontWeight(.bold).foregroundStyle(MPColor.textSecondary)
-            Text(value).mpText(.section).foregroundStyle(MPColor.textPrimary).monospacedDigit()
+            Text(label).mpText(.footnote).fontWeight(.bold).foregroundStyle(ink.muted)
+            Text(value).mpText(.section).foregroundStyle(ink.title).monospacedDigit()
             // Birim boşsa satır yok: "Yıldız / 2 / yıldız" tekrarı kalktı (9 Aralık incelemesi).
-            if !unit.isEmpty { Text(unit).mpText(.footnote).foregroundStyle(MPColor.textSecondary) }
+            if !unit.isEmpty { Text(unit).mpText(.footnote).foregroundStyle(ink.muted) }
         }
         .multilineTextAlignment(.center)
         .lineLimit(2)
         .frame(maxWidth: .infinity)
         .padding(.vertical, MPSpacing.md)
         .padding(.horizontal, MPSpacing.xs)
-        .mpKidSurface(MPColor.backgroundSurface, edge: MPWorldTone.lav.edge)
+        .mpKidSurface(ink.isNight ? ink.card : MPColor.backgroundSurface, edge: ink.isNight ? ink.cardEdge : MPWorldTone.lav.edge)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(unit.isEmpty ? "\(label): \(value)" : "\(label): \(value) \(unit)")
     }
@@ -65,27 +66,29 @@ struct HomeListRow: View {
     var iconMove: MPIconMove? = nil
     let action: () -> Void
 
+    @Environment(\.pageInk) private var ink
+
     var body: some View {
         Button(action: action) {
             HStack(spacing: MPSpacing.md) {
                 MPIconTile(systemImage: systemImage, tone: tone, size: MPSize.iconTile - MPSpacing.xxs)
                     .mpIconMove(iconMove)
                 VStack(alignment: .leading, spacing: MPSpacing.xxs) {
-                    Text(LocalizedStringKey(title)).mpText(.cardTitle).foregroundStyle(MPColor.textPrimary)
+                    Text(LocalizedStringKey(title)).mpText(.cardTitle).foregroundStyle(ink.title)
                     Text(LocalizedStringKey(subtitle))
-                        .mpText(.supporting).foregroundStyle(MPColor.textSecondary)
+                        .mpText(.supporting).foregroundStyle(ink.muted)
                         .fixedSize(horizontal: false, vertical: true)
                 }
                 Spacer(minLength: MPSpacing.xs)
                 MPIcon("chevron.right", size: MP.G.sm, weight: .semibold)
-                    .foregroundStyle(MPColor.textSecondary)
+                    .foregroundStyle(ink.muted)
                     .frame(width: MPSize.circleButton - MPSpacing.sm, height: MPSize.circleButton - MPSpacing.sm)
-                    .overlay(Circle().strokeBorder(MPColor.borderKid, lineWidth: 2))
+                    .overlay(Circle().strokeBorder(ink.isNight ? ink.muted : MPColor.borderKid, lineWidth: 2))
                     .accessibilityHidden(true)
             }
             .padding(MPSpacing.md)
             .frame(minHeight: MPSize.choiceRowKid)
-            .background(MP.C.surfaceSunken, in: RoundedRectangle(cornerRadius: MPRadius.card, style: .continuous))
+            .background(ink.isNight ? ink.card : MP.C.surfaceSunken, in: RoundedRectangle(cornerRadius: MPRadius.card, style: .continuous))
             .overlay {
                 if emphasized {
                     RoundedRectangle(cornerRadius: MPRadius.card, style: .continuous)

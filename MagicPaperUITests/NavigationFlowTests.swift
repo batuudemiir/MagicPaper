@@ -136,7 +136,18 @@ final class NavigationFlowTests: XCTestCase {
     static func chooseModeAndTopic(_ app: XCUIApplication, asksTopic: Bool = true) {
         XCTAssertTrue(tapHittable(app, startingWith: "Maceraya çıkalım", timeout: 10))
         guard asksTopic else { return }
-        XCTAssertTrue(tapHittable(app, startingWith: "Fark etmez", timeout: 10), "konu sorulmadı")
+        let any = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", "Fark etmez")).firstMatch
+        XCTAssertTrue(any.waitForExistence(timeout: 20), "konu sorulmadı")
+        waitUntilStill(any)
+        // On beş konu beş sıra eder (26 Aralık 2026); "Fark etmez" ekranın altında kalırsa kaydırılır.
+        for _ in 0..<3 where !app.windows.firstMatch.frame.contains(any.frame) || !any.isHittable {
+            app.swipeUp()
+            waitUntilStill(any)
+        }
+        let shot = XCTAttachment(screenshot: app.screenshot())
+        shot.name = "konu-adimi"; shot.lifetime = .keepAlways
+        XCTContext.runActivity(named: "Konu adımı") { $0.add(shot) }
+        XCTAssertTrue(tapHittable(app, startingWith: "Fark etmez", timeout: 10), "Fark etmez'e ulaşılamadı")
     }
 
     /// "Sürpriz" arkadaşı seçer; mod ve (varsa) konu yine sorulur, son seçimle

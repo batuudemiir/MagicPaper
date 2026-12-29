@@ -1,22 +1,11 @@
 import SwiftUI
 
-/// Kitaplık sekmesi (yenileme: 20 Ekim 2026; zaman çizgisi: 21 Ekim 2026).
+/// Kitaplık sekmesi (tepe: 26 Aralık 2026, Batuhan).
 ///
-/// Çocuğun kendi masalları ve Günlük'ten açtığı klasikler, tek yerde. Dil
-/// Ana sayfa ve Benim köşem'le aynı: beyaz sayfa, sert alt kenarlı yüzeyler,
-/// ekranın tek Ragi'si. Kapaklar `MPBookCover`, hepsi aynı ölçüde.
-///
-/// Düzen (13 Kasım 2026, Batuhan: raf sistemi kalktı): başlık ve arama ·
-/// Ragi'nin özeti · "Kaldığın yerden" · Serim · süzgeç çipleri · sayaç ve
-/// sıra menüsü · üç sütunlu kapak duvarı. Varsayılan sıra son okunan; küçük
-/// menüden yeni yazılan ya da ada göre. Ne zaman okunduğu kapağın altında
-/// ("Dün · 4 dk"). Çip ve arama aynı diziyi daraltır.
-///
-/// Sadeleşme (26 Kasım 2026, Batuhan: "karışık görünüyor, daha basit ve
-/// erişilebilir olsun"): "Kaldığın yerden" kartları yerine tek "Yarım kalanlar"
-/// rafı (kapağın altında ilerleme çizgisi); çipler üçe indi (Tümü · Masallarım
-/// · Klasikler), sıra menüsü kalktı (hep son okunan önde); kapak duvarı iki
-/// sütun, adlar kapağın altında okunur boyda.
+/// Çocuğun kendi masalları ve açtığı klasikler, tek yerde. Tepede Ragi ve yarım kalan
+/// kitap (`LibraryHillScene`), altında kaldığın yer ve tek ana düğme; sonra arama, süzgeç
+/// çipleri ve bölümler: yazdığımız, yarım kalan, bitirdiğimiz, okumayı bekleyen kitaplar.
+/// Sıra hep son okunan önde; iki sütun, adlar kapağın altında (26 Kasım 2026).
 ///
 /// Kendi masalına dokununca Masal aksiyonları (17), klasiğe dokununca okuyucu.
 /// İçerik `LibraryShelfModel`'den gelir ve yalnızca veri değişince kurulur.
@@ -43,27 +32,46 @@ struct LibraryView: View {
     /// İlk kitabın boş kitaplığa konması: çocuk başına bir kez.
     @State private var firstBookRun = 0
     @State private var firstBookWaits = false
+    @State private var isNight = KidNight.isNight()
+    @State private var scroll = HillScroll()
+
+    private static let scene: CGFloat = 112
+    private static let searchAnchor = "library-search"
+    private var ink: HomeInk { HomeInk(isNight: isNight) }
+
+    /// Yarım kalanlar; ilki tepede durur, ötekiler rafta.
+    private var continuing: [LibraryItem] { model.continueItems(limit: model.items.count) }
+    /// Tepedeki kitap: yarım kalan, yoksa en son okunan.
+    private var hillBook: LibraryItem? { continuing.first ?? model.items(for: .all, query: "").first }
+
+    /// Tepe, sözler ve raf. `body`'den ayrı: tek ifadede derleyici türleri çözemiyor.
+    private var page: some View {
+        HillPaperPage(sky: .kid(MP.C.Pages.library, isNight: isNight, scene: Self.scene),
+                      sceneHeight: Self.scene, apron: 8, spacing: MPSpacing.xxxl,
+                      // Son sıra yüzen alt çubuğun arkasında kalmasın.
+                      bottomPadding: GunlukLayout.bottomClearance, rises: true, scroll: scroll) {
+            titleBar
+        } scene: { stage in
+            LibraryHillScene(book: hillBook, stage: stage, isNight: isNight,
+                             isZoomSource: isBrowsing && !continuing.isEmpty, cheers: firstBookRun) {
+                open($0, continuing: true)
+            }
+        } content: {
+            if model.isEmpty {
+                emptyLibrary
+            } else {
+                words
+                shelf
+            }
+        }
+    }
 
     var body: some View {
-        MPTabScroll(tab: .library) {
-            VStack(alignment: .leading, spacing: MPSpacing.xxxl) {
-                titleBar.homeEntrance(0)
-                if model.isEmpty {
-                    emptyLibrary.homeEntrance(1)
-                } else {
-                    // Faz 7: Ragi ve kısa özet, sonra "Kaldığın yerden"in tek evi;
-                    // arama ve süzgeç Kitaplarım'ın başlığında.
-                    greeting
-                        .homeEntrance(1)
-                    shelf
-                }
-            }
-            .padding(.horizontal, MPSpacing.screenH)
-            // Son sıra yüzen alt çubuğun arkasında kalmasın.
-            .padding(.bottom, GunlukLayout.bottomClearance)
-        }
+        page
+        .mpKidNight($isNight)
+        // Sekmeye yeniden dokununca başa döner.
+        .onChange(of: app.router.tabReselections) { _, _ in if app.router.tab == .library { scroll.go() } }
         .scrollDismissesKeyboard(.immediately)
-        .background(MPColor.backgroundSurface.ignoresSafeArea())
         .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { width = $0 }
         // İçerik kaydırırken değil, veri değişince kurulur.
         .onAppear {
@@ -94,27 +102,25 @@ struct LibraryView: View {
     // MARK: - Üst bölüm
 
     private var titleBar: some View {
-        MPKidTabHeader(title: "Kitaplık", eyebrow: "Sizin masallarınız ve okuduklarınız") {
+        MPKidTabHeader(title: "Kitaplık") {
             if !model.isEmpty, LibraryShelfModel.showsFinding(itemCount: model.items.count) { searchButton }
         }
-        .padding(.top, MPSpacing.lg)
     }
 
-    /// Ekranın tek Ragi'si: kitap okur, yanında kitaplığın sakin özeti.
-    private var greeting: some View {
-        let layout = typeSize.isAccessibilitySize
-            ? AnyLayout(VStackLayout(alignment: .leading, spacing: MPSpacing.sm))
-            : AnyLayout(HStackLayout(alignment: .center, spacing: MPSpacing.md))
-        return layout {
-            RagiGreeting(mascot: .reading, width: 64)
-                // İlk kitap yerine konunca Ragi de sevinir.
-                .modifier(FirstBookCheer(run: firstBookRun))
-            // Dokunulmayan söz kart değil, konuşma balonu (Faz 7: kart içinde kart yok).
-            SpeechBubble(text: summary, style: .supporting)
-                .fixedSize(horizontal: false, vertical: true)
-            Spacer(minLength: 0)
+    /// Yarım kitap varsa kaldığın yer ve sayfanın tek ana düğmesi; yoksa sakin özet.
+    @ViewBuilder
+    private var words: some View {
+        if let book = continuing.first {
+            HillWords(eyebrow: "Kaldığın yerden", title: book.title, note: book.pageLabel) {
+                HillMainButton(title: "Okumaya devam et") {
+                    app.readerZoomID = book.id
+                    open(book, continuing: true)
+                }
+                .accessibilityHint("\(book.title), \(book.pageLabel)")
+            }
+        } else {
+            HillWords(title: summary)
         }
-        .accessibilityElement(children: .combine)
     }
 
     /// "5 masalın, 2 klasik": sayar, baskı yapmaz (CLAUDE.md §7).
@@ -122,7 +128,7 @@ struct LibraryView: View {
         var parts: [String] = []
         if model.storyCount > 0 { parts.append("\(model.storyCount) masalın") }
         if model.classicCount > 0 { parts.append("\(model.classicCount) klasik") }
-        return parts.joined(separator: ", ") + " burada."
+        return parts.joined(separator: ", ") + " burada"
     }
 
     private var chips: some View {
@@ -158,23 +164,21 @@ struct LibraryView: View {
     /// Yalnızca süzgeçsiz, aramasız görünümde: yarım kalan kitap ve açık seri.
     @ViewBuilder
     private var highlights: some View {
-        // Yarım kitaplar doğrudan kaldıkları sayfayı açar.
-        let continuing = model.continueItems(limit: model.items.count)
-        if !continuing.isEmpty {
+        // İlk yarım kitap tepede; ötekiler doğrudan kaldıkları sayfayı açar.
+        let waiting = continuing.dropFirst()
+        if !waiting.isEmpty {
             VStack(alignment: .leading, spacing: MPSpacing.md) {
                 MPSectionHeader(title: "Yarım kalanlar")
                 GunlukRow {
-                    ForEach(continuing) { item in
+                    ForEach(waiting) { item in
                         LibraryHalfReadCover(item: item, width: Self.halfReadWidth) { open(item, continuing: true) }
                     }
                 }
             }
-            .homeEntrance(3)
         }
 
         if let child = profileManager.currentProfile?.id, series.openSeries(for: child) != nil {
             HomeSection(title: "Serim") { SeriesCard(childID: child) }
-                .homeEntrance(4)
         }
     }
 
@@ -186,6 +190,7 @@ struct LibraryView: View {
         VStack(alignment: .leading, spacing: MPSpacing.md) {
             if searching || !query.isEmpty {
                 LibrarySearchField(text: $query, focused: $searchFocused)
+                    .id(Self.searchAnchor)
                     .transition(reduceMotion ? .opacity : .mpSearchGrow)
             }
             MPSectionHeader(title: "Kitaplarım", note: "\(items.count)", noteSpoken: "\(items.count) kitap")
@@ -207,7 +212,6 @@ struct LibraryView: View {
                 }
             }
         }
-        .homeEntrance(5)
     }
 
     @ViewBuilder
@@ -246,6 +250,8 @@ struct LibraryView: View {
                 if searching { query = ""; searching = false } else { searching = true }
             }
             searchFocused = searching
+            // Kutu tepenin altında: açılınca görünür yere gelir.
+            if searching { scroll.go(Self.searchAnchor) }
         }
     }
 
@@ -265,10 +271,10 @@ struct LibraryView: View {
         let searching = !query.trimmingCharacters(in: .whitespaces).isEmpty
         return VStack(spacing: MPSpacing.md) {
             Text(searching ? "Eşleşen kitap yok" : "Burada henüz kitap yok")
-                .mpText(.section).foregroundStyle(MPColor.textPrimary)
+                .mpText(.section).foregroundStyle(ink.title)
             Text(searching ? "\u{201C}\(query)\u{201D} için bir şey bulamadık. Başka bir sözcük dene."
                            : "Okudukça kitapların burada toplanır.")
-                .mpText(.body).foregroundStyle(MPColor.textSecondary).multilineTextAlignment(.center)
+                .mpText(.body).foregroundStyle(ink.muted).multilineTextAlignment(.center)
             MPButton(title: searching ? "Aramayı temizle" : "Bütün kitaplar", kind: .secondary, size: .small) {
                 query = ""
                 select(.all)
@@ -280,14 +286,30 @@ struct LibraryView: View {
 
     // MARK: - Boş kitaplık
 
+    @ViewBuilder
     private var emptyLibrary: some View {
-        VStack(spacing: MPSpacing.lg) {
-            MPStateView(mascot: .reading, tone: .lav, title: "Kitaplığın henüz boş",
-                        message: "İlk masalını yaz. Okuduğun masallar burada birikir; klasikler Masallar sekmesinde.") {
-                MPButton(title: "İlk masalını yaz", systemImage: "wand.and.sparkles") {
-                    app.startStoryCreation()
+        HillWords(title: "Rafın hazır", note: "Yazdığın ve okuduğun masallar burada durur.") {
+            HillMainButton(title: "İlk masalını yaz") { app.startStoryCreation() }
+        }
+        let waiting = Array(ClassicsLibrary.shared.items(in: .klasikler).prefix(6))
+        if !waiting.isEmpty {
+            GunlukSection(title: "Okumayı bekleyen kitaplar", action: { app.router.tab = .gunluk }) {
+                GunlukRow {
+                    ForEach(waiting) { item in
+                        ClassicShelfCard(item: item, width: 128, height: 176) { openWaiting(item) }
+                    }
                 }
             }
+        }
+    }
+
+    private func openWaiting(_ item: ClassicItem) {
+        MPHaptics.tap()
+        switch item {
+        case .tale(let tale): app.readClassic(tale)
+        case .series(let series, _):
+            app.router.masallarPath = [.series(series.id)]
+            app.router.tab = .gunluk
         }
     }
 
@@ -360,7 +382,7 @@ struct LibraryView: View {
             firstBookRun += 1
             try? await Task.sleep(for: .seconds(MP.M.FirstBookBeat.hit))
             MPHaptics.success()
-            MPSound.play(.ready)
+            if !isNight { MPSound.play(.ready) }
         }
     }
 
@@ -386,17 +408,6 @@ struct LibraryView: View {
             classics: classics, locale: interfaceLocale)
         if next != model { model = next }
         if !model.availableFilters.contains(filter) { filter = .all }
-    }
-}
-
-/// İlk kitap konunca Ragi bir kez sıçrar.
-private struct FirstBookCheer: ViewModifier {
-    let run: Int
-
-    func body(content: Content) -> some View {
-        content.mpPose(on: run, seconds: MP.M.FirstBookBeat.total, anchor: .bottom) { t in
-            MPMoment.leap(at: t - MP.M.FirstBookBeat.ragi)
-        }
     }
 }
 

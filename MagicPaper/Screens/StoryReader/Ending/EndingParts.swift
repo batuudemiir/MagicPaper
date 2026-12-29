@@ -130,7 +130,12 @@ struct EndingHeroFigure: View {
             switch hero {
             case .friend(let friend):
                 if mood == .asleep {
-                    if let image = sleeper ?? EndingSleeper.image(friend) { sleeping(friend, image) }
+                    if let image = sleeper ?? EndingSleeper.image(friend) {
+                        sleeping(friend, image)
+                    } else {
+                        // Boş görünümde `.task` hiç başlamaz; çizim açılana kadar yer tutar.
+                        Color.clear.frame(width: height, height: height)
+                    }
                 } else {
                     FriendFigure(friend: friend, height: height, move: move, sleepy: mood == .sleepy ? 1 : 0, lively: lively)
                 }
