@@ -162,6 +162,45 @@ Tek masallık kişiler (29 Aralık 2026). Yalnız tam sayfa resimli masallarda, 
 ### Nohut
 - Yanlış Adres. Fokun beyaz, tüylü yavrusu.
 
+### Poyraz
+- Gölgem Uyumuyor. Kısa siyah saçlı, 3-4 yaşında. Nane yeşili pijama giyer. Başucunda yuvarlak, sarı bir lamba var.
+
+### Poyraz'ın annesi
+- Uzun siyah saçı tek örgü. Kırmızı kazak giyer.
+
+### Duru
+- Sarı Şemsiye. Altı yaşında; iki kısa kahverengi atkuyruğu, camgöbeği yağmurluk, mercan rengi etek, kahverengi çizme. Eğri ahşap saplı sarı şemsiyesi var.
+
+### Manav
+- Sarı Şemsiye. Kısa siyah sakallı, yeşil önlüklü; dükkânının kırmızı beyaz tentesi var.
+
+### Postacı
+- Sarı Şemsiye. Uzun boylu, kahverengi bıyıklı; lacivert ceket ve kasket, deri çanta.
+
+### Şemsiyeci Köpek
+- Sarı Şemsiye. Beyaz, dağınık tüylü; bir kulağı ve kuyruğunun ucu kahverengi. Konuşmaz.
+
+### Cemal Usta
+- Dondurmacı Kışın Ne Yapar? Altmış yaşlarında, kalın kır bıyıklı dondurmacı. Bordo yelek ve şapka giyer, uzun metal kaşığıyla numara yapar.
+
+### Ozan
+- Dondurmacı Kışın Ne Yapar? Sekiz yaşında; kıvırcık açık kahverengi saç, turuncu atkı. Hep bir tahmini vardır.
+
+### Zeynep
+- Dondurmacı Kışın Ne Yapar? Sekiz yaşında; küt siyah saç, mor palto. Gördüğünü yeşil defterine yazar.
+
+### Ekin
+- Adı Olmayan Rota. Altı yaşında; kısa, dağınık kahverengi saç, ahududu rengi tişört, yeşil tırmanış ayakkabısı.
+
+### Barış
+- Adı Olmayan Rota. Çok uzun boylu, uzun kollu genç; kıvırcık kızıl saç, mavi atlet.
+
+### Hamdi Amca
+- Adı Olmayan Rota. Kuvvetli, sakallı fırıncı; önlüğü ve elleri hep unlu.
+
+### Aslı Hoca
+- Adı Olmayan Rota. Tırmanış hocası; uzun siyah atkuyruğu, turuncu kapüşonlu.
+
 ## Ton
 
 - Uyku (`bedtime`): Her uyku masalı Yıldız Treni'nin akşam gelişiyle ya da gidişiyle biter. Ayşe

@@ -1,0 +1,127 @@
+{
+  "styleReference": "published/dudugunu-unutan-tren, dik 2:3 sayfa",
+  "generator": "Muse Image 2 (ElevenLabs), 29 Aralık 2026",
+  "pages": [
+    {
+      "page": 1,
+      "file": "page-01.jpg",
+      "altText": "Aslı Hoca duvardaki boş kâğıdı gösteriyor. Ekin, Barış ve Hamdi Amca sarı tutamaklı duvara bakıyor.",
+      "picture": {
+        "ink": "dark",
+        "text": "top",
+        "textEdge": 0.4,
+        "focusX": 0.5
+      }
+    },
+    {
+      "page": 2,
+      "file": "page-02.jpg",
+      "altText": "Ekin ellerine beyaz toz sürüyor. Hamdi Amca undan bembeyaz olmuş ellerini gösteriyor.",
+      "picture": {
+        "ink": "dark",
+        "text": "top",
+        "textEdge": 0.39,
+        "focusX": 0.5
+      }
+    },
+    {
+      "page": 3,
+      "file": "page-03.jpg",
+      "altText": "Barış duvarda uzun kolunu uzatmış, büyük sarı tutamağa parmak uçlarıyla dokunuyor.",
+      "picture": {
+        "ink": "dark",
+        "text": "top",
+        "textEdge": 0.37,
+        "focusX": 0.35
+      }
+    },
+    {
+      "page": 4,
+      "file": "page-04.jpg",
+      "altText": "Hamdi Amca kalın minderin üstüne düşmüş gülüyor, çevresinde un bulutu var. Barış havayı kokluyor.",
+      "picture": {
+        "ink": "dark",
+        "text": "top",
+        "textEdge": 0.42,
+        "focusX": 0.75
+      }
+    },
+    {
+      "page": 5,
+      "file": "page-05.jpg",
+      "altText": "Ekin duvarda kolunu uzatmış ama eli büyük sarı tutamağa yetişmiyor.",
+      "picture": {
+        "ink": "dark",
+        "text": "top",
+        "textEdge": 0.38,
+        "focusX": 0.4
+      }
+    },
+    {
+      "page": 6,
+      "file": "page-06.jpg",
+      "altText": "Ekin minderde oturmuş duvara bakıyor. Büyük tutamakta beyaz el izleri var, aşağıdaki küçük tutamak tertemiz.",
+      "picture": {
+        "ink": "dark",
+        "text": "top",
+        "textEdge": 0.41,
+        "focusX": 0.4
+      }
+    },
+    {
+      "page": 7,
+      "file": "page-07.jpg",
+      "altText": "Ekin bir ayağını küçük sarı tutamağa basmış, büyük tutamağı iki eliyle tutuyor.",
+      "picture": {
+        "ink": "dark",
+        "text": "top",
+        "textEdge": 0.46,
+        "focusX": 0.45
+      }
+    },
+    {
+      "page": 8,
+      "file": "page-08.jpg",
+      "altText": "Ekin duvarın tepesinde, en üstteki tutamağı iki eliyle tutuyor. Aşağıda Aslı Hoca, Barış ve Hamdi Amca seviniyor.",
+      "picture": {
+        "ink": "dark",
+        "text": "top",
+        "textEdge": 0.4,
+        "focusX": 0.5
+      }
+    },
+    {
+      "page": 9,
+      "file": "page-09.jpg",
+      "altText": "Ekin en üstteki tutamağa sarılmış, gözleri kocaman. Aslı Hoca duvardaki kâğıda yazıyor.",
+      "picture": {
+        "ink": "dark",
+        "text": "top",
+        "textEdge": 0.42,
+        "focusX": 0.45
+      }
+    },
+    {
+      "page": 10,
+      "file": "page-10.jpg",
+      "altText": "Ekin minderde karnını tutarak gülüyor. Aslı Hoca duvardaki kâğıdı gösteriyor.",
+      "picture": {
+        "ink": "dark",
+        "text": "top",
+        "textEdge": 0.45,
+        "focusX": 0.55
+      }
+    },
+    {
+      "page": 11,
+      "file": "page-11.jpg",
+      "altText": "Barış minderde telefonla konuşuyor, Ekin yanında kıkırdıyor. Baloncukta kapıdan fırlayan bir çift ayakkabı ve kırmızı bir çanta var.",
+      "picture": {
+        "ink": "dark",
+        "text": "top",
+        "textEdge": 0.43,
+        "focusX": 0.75
+      }
+    }
+  ]
+}
