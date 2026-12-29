@@ -1,3 +1,16 @@
+### 2026-12-29 · claude/project-thread-e6nf1p · Masallar'ın içi tepe dünyasında
+
+- Masallar'da her raf kendi küçük tepesinde: işareti, üç kitabı, kaç masal olduğu (Batuhan'ın onayladığı taslak). Raf çipleri, "Kategoriler" penceresi ve birbirine benzeyen kapak sıraları kalktı. Original ve "Bu haftanın seçkisi" sıraları yerinde.
+- Raf: tepede rafın işareti, "Bana bir masal seç", yaş ve süre çipleri. Çip yalnızca rafı daraltıyorsa görünür.
+- Masal sayfası: kitap tepede, arkasında rafın işareti. "Benzerleri" yerine aynı rafın masalları.
+- Seri: bölümler tepede dizilir. Listeden dokunulan bölüm artık doğrudan açılmaz, tepede ortaya gelir; düğmesiyle okunur.
+- Arama ayrı sayfa (`ClassicSearchView`): Ragi tepede, bulunan ilk iki kitap yanında.
+- Dokunulan kitap açılan sayfanın tepesine uçar (`BookFlights`).
+- Değişmedi: katalog, vitrin ve abonelik kuralları, ilerleme, liste, paylaşmadan önceki ebeveyn kapısı, okuyucu.
+- Silindi: `GunlukCategoriesView`, raf çipi, sahne düğmeleri, bölüm satırı.
+- Test: `MasallarHillTests` yeni, `HillPagesUITests`'e yedi yolculuk eklendi.
+- Dosyalar: `Screens/Gunluk/Hill/`, `GunlukView`, `GunlukShelfView`, `ClassicDetailView`, `ClassicSeriesView`, `ClassicSearchView`.
+
 ### 2026-12-26 · claude/project-thread-e6nf1p · Menü sayfaları ve sekmeler tepe dünyasında
 
 - Sekiz sayfanın tepesinde kendi sahnesi var (Batuhan'ın onayladığı taslak): Okuma yolculuğum haftanın yedi evi, Çıkartma albümüm açık albüm, Masal haritam tabelalı yol, Yeni kelimelerim kelime ağacı, Masal ailem kuklalar, Kitaplık Ragi ile son kitap, Masallar öne çıkan üç kitap, Profil şövaledeki resim ile "Büyükler için" kapısı.

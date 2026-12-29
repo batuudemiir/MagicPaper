@@ -2,8 +2,8 @@ import SwiftUI
 
 /// Günlük içindeki sayfalar.
 enum GunlukRoute: Hashable {
-    /// `nil`: hepsi. Yaş bandı Kategoriler'den gelir.
-    case shelf(ClassicShelf?, MPAgeRange? = nil)
+    /// `nil`: bütün masallar.
+    case shelf(ClassicShelf?)
     case search
     case tale(UUID)
     case series(UUID)
@@ -14,13 +14,14 @@ enum GunlukRoute: Hashable {
 /// Günlük · ücretsiz masallar (FAZ 20, `Gunluk`).
 ///
 /// 26 Aralık 2026 (Batuhan): tepede öne çıkan kitaplar (`FeaturedBooksScene`), altında
-/// seçili masal ve "Masalı oku", raf çipleri, aynı ölçüde kapak rafları (Original, seçki,
-/// klasikler, Anadolu, fabllar, uyku vakti) ve "Kendi masalını yaz" satırı.
+/// seçili masal ve "Masalı oku". 29 Aralık 2026 (Batuhan): Original ve seçki sıralarının
+/// altında her raf kendi küçük tepesinde durur (`ShelfHillCards`); en altta "Kendi masalını yaz".
+/// Dokunulan kitap açılan sayfanın tepesine uçar (`BookFlights`).
 struct GunlukView: View {
     @EnvironmentObject private var app: MPAppState
     @ObservedObject private var library = ClassicsLibrary.shared
     @EnvironmentObject private var settings: MPSettingsStore
-    @State private var showCategories = false
+    @StateObject private var flights = BookFlights()
     @State private var featured = 0
     @State private var isNight = KidNight.isNight()
     @State private var scroll = HillScroll()
@@ -38,17 +39,11 @@ struct GunlukView: View {
                 app.readClassic($0)
             }
         } content: {
-            VStack(alignment: .leading, spacing: MPSpacing.xl) {
-                featuredWords(slides)
-                shelfChips
-            }
+            featuredWords(slides)
             // MagicPaper Original: boşsa hiç çizilmez.
-            shelfSection(.orijinal)
+            originalSection
             weeklySection(without: slides)
-            shelfSection(.klasikler)
-            shelfSection(.anadolu)
-            shelfSection(.fabllar)
-            bedtimeSection
+            GunlukSection(title: "Raflar") { ShelfHillCards(doors: library.doors) }
             HomeListRow(systemImage: "wand.and.sparkles", tone: .lav, title: "Kendi masalını yaz",
                         subtitle: "Adınla, sevdiklerinle yepyeni bir masal", hint: "Yeni bir masal yazar") {
                 MPHaptics.tap()
@@ -75,29 +70,24 @@ struct GunlukView: View {
                 destination(route)
             }
         }
-        .sheet(isPresented: $showCategories) {
-            GunlukCategoriesView { shelf, band in
-                showCategories = false
-                app.router.masallarPath = [.shelf(shelf, band)]
-            }
-            .mpSheet(.full)
-        }
+        .overlay { BookFlightLayer(flights: flights) }
+        .environmentObject(flights)
     }
 
     @ViewBuilder
     private func destination(_ route: GunlukRoute) -> some View {
         switch route {
-        case .shelf(let shelf, let band):
-            GunlukShelfView(shelf: shelf, ageBand: band, path: $app.router.masallarPath)
+        case .shelf(let shelf):
+            GunlukShelfView(shelf: shelf, path: $app.router.masallarPath)
         case .search:
-            GunlukShelfView(shelf: nil, startsSearching: true, path: $app.router.masallarPath)
+            ClassicSearchView(path: $app.router.masallarPath)
         case .tale(let id):
             if let tale = library.tale(id) {
-                ClassicDetailView(tale: tale, path: $app.router.masallarPath)
+                ClassicDetailView(tale: tale, path: $app.router.masallarPath, arrivesFlying: flights.isFlying(id))
             }
         case .series(let id):
             if let series = library.catalog.series(id) {
-                ClassicSeriesView(series: series, path: $app.router.masallarPath)
+                ClassicSeriesView(series: series, path: $app.router.masallarPath, arrivesFlying: flights.isFlying(id))
             }
         case .kid(let page):
             KidPageView(route: page)
@@ -148,35 +138,9 @@ struct GunlukView: View {
         }
     }
 
-    // MARK: - Raf çipleri
-
-    /// Bütün raflar başlığın altında tek satırda; "Tüm raflar" kategorileri
-    /// ve yaş seçimini açar.
-    private var shelfChips: some View {
-        GunlukRow(spacing: MPSpacing.sm) {
-            GunlukShelfChip(title: "Tüm raflar", symbol: "square.grid.2x2", tone: .gray) {
-                showCategories = true
-            }
-            .accessibilityHint("Kategorileri ve yaş seçimini açar")
-            ForEach(Self.doorShelves) { shelf in
-                GunlukShelfChip(title: shelf.chipTitle, symbol: shelf.symbol, tone: shelf.tone) {
-                    app.router.masallarPath.append(.shelf(shelf))
-                }
-                .accessibilityLabel("\(shelf.chipTitle), \(count(shelf)) masal")
-            }
-        }
-    }
-
-    private static let doorShelves: [ClassicShelf] = [.klasikler, .anadolu, .fabllar, .uyku, .seriler]
-
-    private func count(_ shelf: ClassicShelf) -> Int {
-        library.items(in: shelf).count + (shelf == .uyku ? library.originals(in: .uyku).count : 0)
-    }
-
     private var isBedtime: Bool { MPBedtime.isBedtime(settings: settings) }
 
-    // MARK: - Raflar
-
+    // MARK: - Sıralar
 
     /// Bekleyen bölüme kaydırır ve isteği boşaltır.
     private func scrollToTarget() {
@@ -194,7 +158,7 @@ struct GunlukView: View {
                 GunlukSection(title: "Bu haftanın seçkisi", subtitle: "Editörün bu hafta için seçtikleri") {
                     GunlukRow {
                         ForEach(picks) { item in
-                            ClassicShelfCard(item: item, width: Self.coverWidth, height: Self.coverHeight) { open(item) }
+                            ShelfBookCard(item: item, width: Self.coverWidth, height: Self.coverHeight)
                         }
                     }
                 }
@@ -203,12 +167,12 @@ struct GunlukView: View {
         }
     }
 
-    /// Bütün rafların kapak ölçüsü: kitap her rafta aynı boyda durur.
     private static let coverWidth: CGFloat = 128
     private static let coverHeight: CGFloat = 176
 
     @ViewBuilder
-    private func shelfSection(_ shelf: ClassicShelf) -> some View {
+    private var originalSection: some View {
+        let shelf = ClassicShelf.orijinal
         let items = library.items(in: shelf)
         if !items.isEmpty {
             GunlukSection(title: shelf.title, subtitle: shelf.subtitle,
@@ -216,42 +180,10 @@ struct GunlukView: View {
                           titleArt: shelf.titleArt) {
                 GunlukRow {
                     ForEach(items) { item in
-                        ClassicShelfCard(item: item, width: Self.coverWidth, height: Self.coverHeight) { open(item) }
+                        ShelfBookCard(item: item, width: Self.coverWidth, height: Self.coverHeight)
                     }
                 }
             }
-        }
-    }
-
-    @ViewBuilder
-    private var bedtimeSection: some View {
-        let items = library.items(in: .uyku)
-        let originals = library.originals(in: .uyku)
-        if !items.isEmpty || !originals.isEmpty {
-            GunlukSection(title: ClassicShelf.uyku.title, subtitle: ClassicShelf.uyku.subtitle,
-                          action: { app.router.masallarPath.append(.shelf(.uyku)) }) {
-                // Boyalı kapaklar önde; çizimi bekleyen orijinaller sonda.
-                GunlukRow {
-                    ForEach(items) { item in
-                        ClassicShelfCard(item: item, width: Self.coverWidth, height: Self.coverHeight) { open(item) }
-                    }
-                    ForEach(originals) { original in
-                        ClassicShelfCard(title: original.story.title, meta: original.meta, cover: original.cover.cover,
-                                         focus: original.cover.coverFocus, width: Self.coverWidth, height: Self.coverHeight) {
-                            app.readOriginal(original.story)
-                        }
-                    }
-                }
-            }
-        }
-    }
-
-    // MARK: - Gezinme
-
-    private func open(_ item: ClassicItem) {
-        switch item {
-        case .tale(let tale): app.router.masallarPath.append(.tale(tale.id))
-        case .series(let series, _): app.router.masallarPath.append(.series(series.id))
         }
     }
 }

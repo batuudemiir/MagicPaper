@@ -1,217 +1,151 @@
 import SwiftUI
 
-/// Günlük · Kategori rafı (`GunlukRaf`) ve arama.
-///
-/// Başlık, alt başlık, çipler (Hepsi · Seriler · 5 dakika · Sesli) ve iki
-/// sütunlu kapak ızgarası. Kategoriler'den gelindiyse yaş bandı çipi de var.
+/// Raf sayfası (karar: 29 Aralık 2026, Batuhan): tepede rafın işareti, "Bana bir masal seç",
+/// rafı daraltan çipler ve iki sütunlu kapaklar.
 struct GunlukShelfView: View {
+    /// `nil`: bütün masallar.
     let shelf: ClassicShelf?
-    var ageBand: MPAgeRange? = nil
-    var startsSearching = false
     @Binding var path: [GunlukRoute]
 
     @EnvironmentObject private var app: MPAppState
     @ObservedObject private var library = ClassicsLibrary.shared
-    @State private var narrow: Narrow = .all
-    @State private var query = ""
-    @State private var band: MPAgeRange?
-    @FocusState private var searchFocused: Bool
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @State private var filter = ShelfFilter.all
+    @State private var pick: ClassicItem?
+    @State private var seen: [UUID] = []
+    @State private var isNight = KidNight.isNight()
+    @State private var scroll = HillScroll()
     @Namespace private var chipPillow
-    /// Arama kutusu sayfa açılınca büyütecin yerinden uzar.
-    @State private var searchOpen = false
 
-    enum Narrow: Hashable { case all, series, short, voiced }
-
-    init(shelf: ClassicShelf?, ageBand: MPAgeRange? = nil, startsSearching: Bool = false,
-         path: Binding<[GunlukRoute]>) {
-        self.shelf = shelf
-        self.ageBand = ageBand
-        self.startsSearching = startsSearching
-        _path = path
-        _band = State(initialValue: ageBand)
-    }
-
-    private var title: String {
-        if startsSearching { return "Masal ara" }
-        return shelf?.title ?? "Bütün masallar"
-    }
-
-    private var subtitle: String {
-        if startsSearching { return "Adını hatırladığın masalı bul" }
-        return shelf?.subtitle ?? "Bütün masallar"
-    }
-
-    private var items: [ClassicItem] {
-        var items = startsSearching ? library.catalog.search(query) : library.items(in: shelf, ageBand: band)
-        if startsSearching, let band {
-            items = items.filter { $0.ageMin <= band.band.upperBound && $0.ageMax >= band.band.lowerBound }
-        }
-        switch narrow {
-        case .all: return items
-        case .series: return items.filter { if case .series = $0 { return true } else { return false } }
-        case .short: return items.filter { if case .tale(let t) = $0 { return t.minutes <= 5 } else { return false } }
-        case .voiced: return items.filter { if case .tale(let t) = $0 { return MPStudioNarration.exists(t.id) } else { return false } }
-        }
-    }
-
-    private var originals: [ClassicsLibrary.Original] {
-        guard shelf == .uyku, narrow == .all, !startsSearching else { return [] }
-        return library.originals(in: .uyku)
-    }
+    private static let scene: CGFloat = 144
 
     var body: some View {
-        GeometryReader { geo in
-            // Izgara rafın kartının içinde: iki sütun, kart iç boşluğu kadar içeride.
-            let cardWidth = max((geo.size.width - MPSpacing.screenH * 2 - 14) / 2, 96)
-            ScrollView(showsIndicators: false) {
-                VStack(alignment: .leading, spacing: MPSpacing.xxl) {
-                    VStack(alignment: .leading, spacing: MPSpacing.lg) {
-                        HStack(spacing: MPSpacing.md) {
-                            GunlukStageButton(systemImage: "chevron.left", label: "Geri") {
-                                if startsSearching && app.router.searchReturnsHome {
-                                    app.router.searchReturnsHome = false
-                                    path.removeAll()
-                                    app.router.tab = .home
-                                } else if !path.isEmpty { path.removeLast() }
-                            }
-                            if let shelf {
-                                MPIcon(shelf.symbol, size: MP.G.md, weight: .semibold)
-                                    .foregroundStyle(shelf.tone.deep)
-                                    .frame(width: MPSize.circleButton, height: MPSize.circleButton)
-                                    .background(shelf.tone.soft, in: RoundedRectangle(cornerRadius: MPRadius.md,
-                                                                                       style: .continuous))
-                                    .accessibilityHidden(true)
-                            }
-                        }
-                        .padding(.top, MPSpacing.sm)
+        let all = library.items(in: shelf)
+        let items = all.filter { filter.matches($0, isVoiced: { MPStudioNarration.exists($0) }) }
+        HillPaperPage(sky: .kid(ShelfMark(shelf).sky, isNight: isNight, scene: Self.scene),
+                      sceneHeight: Self.scene, apron: 8, spacing: MPSpacing.xxl,
+                      bottomPadding: GunlukLayout.bottomClearance, rises: true, scroll: scroll) {
+            HillPageHeader(title: shelf?.title ?? "Bütün masallar", isNight: isNight) {
+                if !path.isEmpty { path.removeLast() }
+            }
+        } scene: { stage in
+            ShelfHillScene(shelf: shelf, pick: pick, picks: seen.count, stage: stage, isNight: isNight)
+        } content: {
+            words(all)
+            shelfList(all, items: items)
+        }
+        .mpKidNight($isNight)
+        .toolbar(.hidden, for: .navigationBar)
+    }
 
-                        VStack(alignment: .leading, spacing: MPSpacing.xxs) {
-                            Text(title).mpText(.cover).foregroundStyle(MPColor.textPrimary)
-                                .accessibilityAddTraits(.isHeader)
-                            Text(subtitle).mpText(.body).foregroundStyle(MPColor.textSecondary)
-                        }
+    // MARK: - Sahnenin altı
 
-                        if startsSearching {
-                            // Yer baştan ayrılır; kutu içinde sağdan sola uzar.
-                            searchField.mpSearchReveal(searchOpen, reduceMotion: reduceMotion)
+    @ViewBuilder
+    private func words(_ all: [ClassicItem]) -> some View {
+        if let pick {
+            HillWords(eyebrow: "Senin için bu çıktı", title: pick.title, note: pick.meta) {
+                VStack(spacing: MPSpacing.xs) {
+                    switch pick {
+                    case .tale(let tale):
+                        HillMainButton(title: "Masalı oku") {
+                            app.readerZoomID = tale.id
+                            app.readClassic(tale)
                         }
-
-                        GunlukRow(spacing: MPSpacing.sm) {
-                            if let current = band {
-                                GunlukChip(title: current.title, isSelected: true, trailingIcon: "xmark") { band = nil }
-                                    .accessibilityLabel("\(current.title) süzgecini kaldır")
-                            }
-                            GunlukChip(title: "Hepsi", isSelected: narrow == .all, pillow: chipPillow) { select(.all) }
-                            if shelf != .seriler {
-                                GunlukChip(title: "Seriler", isSelected: narrow == .series, pillow: chipPillow) { select(.series) }
-                            }
-                            if shelf != .besDakika {
-                                GunlukChip(title: "5 dakika", isSelected: narrow == .short, pillow: chipPillow) { select(.short) }
-                            }
-                            // "Sesli": stüdyo seslendirmesi olan masal varsa görünür.
-                            if !library.items(in: .sesli).isEmpty {
-                                GunlukChip(title: "Sesli", isSelected: narrow == .voiced, pillow: chipPillow) { select(.voiced) }
-                            }
-                        }
+                    case .series(let series, _):
+                        HillMainButton(title: "Seriyi aç") { path.append(.series(series.id)) }
                     }
-
-                    results(cardWidth: cardWidth)
+                    HillTextButton(title: "Başka bir tane seç") { choose(from: all) }
                 }
-                .padding(.horizontal, MPSpacing.screenH)
-                .padding(.bottom, GunlukLayout.bottomClearance)
+            }
+        } else if all.isEmpty {
+            HillWords(title: "Bu rafta henüz masal yok", note: "Yeni masallar yolda.")
+        } else {
+            HillWords(title: shelf?.subtitle ?? "Hepsi bir arada") {
+                if all.count > 1 {
+                    HillMainButton(title: "Bana bir masal seç") { choose(from: all) }
+                }
             }
         }
-        .background(MPColor.backgroundSurface.ignoresSafeArea())
-        .toolbar(.hidden, for: .navigationBar)
-        .onAppear {
-            guard startsSearching, !searchOpen else { return }
-            withAnimation(reduceMotion ? MP.M.easeOut : MP.M.spring) { searchOpen = true }
-            // Kutu yerine gelince klavye açılır.
-            Task { @MainActor in searchFocused = true }
+    }
+
+    /// Seçili süzgecin içinden seçer.
+    private func choose(from all: [ClassicItem]) {
+        let pool = all.filter { filter.matches($0, isVoiced: { MPStudioNarration.exists($0) }) }
+        guard let next = ShelfPicker.pick(from: pool, seen: seen, age: library.age,
+                                          read: ClassicProgressStore.shared.finishedIDs,
+                                          pending: Set(library.catalog.file.pendingCovers)) else { return }
+        if !isNight { MPSound.play(.twinkle) }
+        withAnimation(MP.M.gated(MP.M.Hill.settle)) {
+            pick = next
+            seen.append(next.id)
+        }
+        scroll.go()
+        AccessibilityNotification.Announcement("Senin için bu çıktı: \(next.title)").post()
+    }
+
+    // MARK: - Liste
+
+    /// Boyalı kapaklar önde; günlük akışın çizimi bekleyen uyku masalları sonda.
+    private var originals: [ClassicsLibrary.Original] {
+        shelf == .uyku && filter == .all ? library.originals(in: .uyku) : []
+    }
+
+    private func shelfList(_ all: [ClassicItem], items: [ClassicItem]) -> some View {
+        VStack(alignment: .leading, spacing: MPSpacing.xl) {
+            let options = ShelfFilter.options(for: all, isVoiced: { MPStudioNarration.exists($0) })
+            if !options.isEmpty {
+                GunlukRow(spacing: MPSpacing.sm) {
+                    ForEach(options, id: \.self) { option in
+                        GunlukChip(title: option.title, isSelected: filter == option, pillow: chipPillow) { select(option) }
+                    }
+                }
+            }
+            if !items.isEmpty || !originals.isEmpty {
+                GunlukSection(title: "\(items.count + originals.count) \(shelf == .seriler ? "seri" : "masal")") {
+                    BookGrid(items: items, originals: originals)
+                }
+            }
         }
     }
 
     /// Uymayan masallar çekilir, kalanlar yerine kayar.
-    private func select(_ next: Narrow) {
-        guard next != narrow else { return }
+    private func select(_ next: ShelfFilter) {
+        guard next != filter else { return }
         MPHaptics.selection()
-        withAnimation(reduceMotion ? MP.M.easeOut : MP.M.spring) { narrow = next }
+        withAnimation(reduceMotion ? MP.M.easeOut : MP.M.spring) { filter = next }
     }
+}
 
-    /// Ana sayfa dilinde arama alanı: beyaz, lavanta kenar, sert alt kenar.
-    private var searchField: some View {
-        HStack(spacing: MPSpacing.md - 2) {
-            MPIcon("magnifyingglass", size: MP.G.md, weight: .semibold).foregroundStyle(MPColor.actionPrimary)
-                .accessibilityHidden(true)
-            TextField("Masal ara", text: $query)
-                .mpText(.cardTitle)
-                .foregroundStyle(MPColor.textPrimary)
-                .focused($searchFocused)
-                .submitLabel(.search)
-                .autocorrectionDisabled()
-                .accessibilityLabel("Masal ara")
-            if !query.isEmpty {
-                Button { query = "" } label: {
-                    MPIcon("xmark", size: MP.G.sm, weight: .bold).foregroundStyle(MPColor.textSecondary)
-                        .frame(width: MPSize.minTouchParent, height: MPSize.minTouchParent)
+/// İki sütun kapak; raf ve arama aynısını kullanır.
+struct BookGrid: View {
+    let items: [ClassicItem]
+    var originals: [ClassicsLibrary.Original] = []
+
+    @EnvironmentObject private var app: MPAppState
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @State private var width: CGFloat = 0
+
+    private static let gap: CGFloat = 14
+
+    var body: some View {
+        let card = max(((width - Self.gap) / 2).rounded(.down), 96)
+        let height = (card * 4 / 3).rounded()
+        LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: Self.gap, alignment: .topLeading), count: 2),
+                  alignment: .leading, spacing: MPSpacing.xl) {
+            ForEach(Array(items.enumerated()), id: \.element.id) { index, item in
+                ShelfBookCard(item: item, width: card, height: height)
+                    .mpArrival(index, once: "gunlukShelf")
+                    .transition(reduceMotion ? .opacity : .scale(scale: 0.8).combined(with: .opacity))
+            }
+            ForEach(originals) { original in
+                ClassicShelfCard(title: original.story.title, meta: original.meta, cover: original.cover.cover,
+                                 focus: original.cover.coverFocus, width: card, height: height) {
+                    app.readOriginal(original.story)
                 }
-                .buttonStyle(MPPressStyle())
-                .accessibilityLabel("Aramayı temizle")
             }
         }
-        .padding(.leading, MPSpacing.lg)
-        .padding(.trailing, MPSpacing.xs)
-        .frame(minHeight: MPSize.inputHeight)
-        .mpKidSurface(MPColor.backgroundSurface, edge: MPWorldTone.lav.edge, radius: MPRadius.input)
-    }
-
-    private var count: Int { items.count + originals.count }
-
-    /// Sonuçlar, başlığı sayı: "12 masal".
-    @ViewBuilder
-    private func results(cardWidth: CGFloat) -> some View {
-        let height = (cardWidth * 4 / 3).rounded()
-        let columns = [GridItem(.fixed(cardWidth), spacing: 14, alignment: .top),
-                       GridItem(.fixed(cardWidth), spacing: 14, alignment: .top)]
-        if count == 0 {
-            emptyState
-        } else {
-            GunlukSection(title: "\(count) masal") {
-                LazyVGrid(columns: columns, alignment: .leading, spacing: MPSpacing.xl) {
-                    ForEach(Array(items.enumerated()), id: \.element.id) { index, item in
-                        ClassicShelfCard(item: item, width: cardWidth, height: height) {
-                            switch item {
-                            case .tale(let tale): path.append(.tale(tale.id))
-                            case .series(let series, _): path.append(.series(series.id))
-                            }
-                        }
-                        .mpArrival(index, once: "gunlukShelf")
-                        .transition(reduceMotion ? .opacity : .scale(scale: 0.8).combined(with: .opacity))
-                    }
-                    ForEach(originals) { original in
-                        ClassicShelfCard(title: original.story.title, meta: original.meta, cover: original.cover.cover,
-                                         focus: original.cover.coverFocus, width: cardWidth, height: height) {
-                            app.readOriginal(original.story)
-                        }
-                    }
-                }
-                .padding(.bottom, MP.E.widthLG)
-            }
-        }
-    }
-
-    /// Sonuç yok: suçlamayan, sakin bir cümle ve düşünceli Ragi (ekranda tek maskot).
-    private var emptyState: some View {
-        MPStateView(mascot: .thinking,
-                    title: startsSearching && !query.isEmpty ? "Bu adla bir masal bulamadık" : "Bu rafta henüz masal yok",
-                    message: startsSearching ? "Başka bir kelimeyle dene ya da raflara göz at." : "Yeni masallar yolda.") {
-            // Süzgeç seçiliyken boş sonuç: tek dokunuşla bütün masallara dön
-            // (9 Aralık incelemesi).
-            if narrow != .all {
-                MPButton(title: "Bütün masalları göster", kind: .secondary) { narrow = .all }
-            }
-        }
-        .padding(.vertical, MPSpacing.xl)
+        .padding(.bottom, MP.E.widthLG)
+        .frame(maxWidth: .infinity)
+        .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { width = $0 }
     }
 }

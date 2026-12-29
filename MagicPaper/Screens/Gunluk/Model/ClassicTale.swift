@@ -41,16 +41,6 @@ enum ClassicShelf: String, Codable, CaseIterable, Identifiable {
         self == .orijinal ? Image("Brand/originalsLogo") : nil
     }
 
-    /// Günlük'teki kısa çip adı.
-    var chipTitle: String {
-        switch self {
-        case .klasikler: return "Klasikler"
-        case .anadolu:   return "Anadolu"
-        case .uyku:      return "Uyku"
-        default:         return title
-        }
-    }
-
     /// Raf ekranındaki alt başlık.
     var subtitle: String {
         switch self {

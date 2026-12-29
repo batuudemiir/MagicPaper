@@ -97,4 +97,142 @@ final class HillPagesUITests: XCTestCase {
             app.terminate()
         }
     }
+
+    // MARK: - Masallar'ın içi (29 Aralık 2026)
+
+    private func openMasallar(phase: String = "gunduz", extra: [String] = []) -> XCUIApplication {
+        open("full", ["-mpStartTab", "gunluk"] + extra, phase: phase, title: "Masallar")
+    }
+
+    private func button(_ app: XCUIApplication, startsWith label: String) -> XCUIElement {
+        app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", label)).firstMatch
+    }
+
+    /// Düğme alt çubuğun üstüne gelene kadar kaydırır, sonra dokunur.
+    private func scrollAndTap(_ app: XCUIApplication, _ label: String, line: UInt = #line) {
+        let target = button(app, startsWith: label)
+        let floor = app.windows.firstMatch.frame.height * 0.8
+        for _ in 0..<14 {
+            if target.exists, target.isHittable, target.frame.maxY < floor { break }
+            app.swipeUp(velocity: .slow)
+        }
+        XCTAssertTrue(target.exists, "\(label) bulunamadı", line: line)
+        if target.exists { target.tap() }
+    }
+
+    func testHEveryShelfStandsOnItsHill() {
+        let app = openMasallar()
+        for step in 1...5 {
+            app.swipeUp(velocity: .slow)
+            sleep(1)
+            snap("raflar-\(step)")
+        }
+    }
+
+    func testITheShelfPicksATale() {
+        let app = openMasallar()
+        scrollAndTap(app, "Dünya klasikleri,")
+        let pick = app.buttons["Bana bir masal seç"]
+        XCTAssertTrue(pick.waitForExistence(timeout: 10))
+        sleep(2)
+        snap("raf")
+        pick.tap()
+        XCTAssertTrue(app.buttons["Başka bir tane seç"].waitForExistence(timeout: 5))
+        sleep(2)
+        snap("raf-secildi")
+        app.buttons["5 dakika"].firstMatch.tap()
+        app.buttons["Başka bir tane seç"].tap()
+        sleep(2)
+        snap("raf-baska")
+        app.buttons["Geri"].tap()
+        XCTAssertTrue(app.staticTexts["Masallar"].firstMatch.waitForExistence(timeout: 5))
+    }
+
+    func testJTheBookFliesToItsPage() {
+        let app = openMasallar()
+        scrollAndTap(app, "Dünya klasikleri,")
+        XCTAssertTrue(app.buttons["Bana bir masal seç"].waitForExistence(timeout: 10))
+        scrollAndTap(app, "Kırmızı Başlıklı Kız,")
+        snap("masal-ucuyor")
+        XCTAssertTrue(app.buttons["Listeme ekle"].waitForExistence(timeout: 10))
+        sleep(2)
+        snap("masal")
+        app.buttons["Listeme ekle"].tap()
+        sleep(1)
+        snap("masal-listede")
+        app.buttons["Listemde"].tap()
+        for step in 1...2 {
+            app.swipeUp(velocity: .slow)
+            sleep(1)
+            snap("masal-asagi-\(step)")
+        }
+    }
+
+    func testKTheSeriesStandsInARow() {
+        let app = openMasallar()
+        scrollAndTap(app, "Seriler,")
+        XCTAssertTrue(button(app, startsWith: "Nasreddin Hoca,").waitForExistence(timeout: 10))
+        scrollAndTap(app, "Nasreddin Hoca,")
+        XCTAssertTrue(button(app, startsWith: "1. fıkra").waitForExistence(timeout: 10))
+        sleep(2)
+        snap("seri")
+        scrollAndTap(app, "3. fıkra")
+        sleep(2)
+        snap("seri-ucuncu")
+        XCTAssertTrue(button(app, startsWith: "3. fıkra").isSelected)
+    }
+
+    func testLRagiSearches() {
+        let app = openMasallar()
+        app.buttons["Masal ara"].tap()
+        let field = app.textFields["Masal ara"]
+        XCTAssertTrue(field.waitForExistence(timeout: 10))
+        sleep(2)
+        snap("arama")
+        field.tap()
+        field.typeText("kedi")
+        sleep(2)
+        snap("arama-bulundu")
+        field.typeText("xx")
+        XCTAssertTrue(app.staticTexts["Bu adla bir masal bulamadık"].waitForExistence(timeout: 5))
+        sleep(1)
+        snap("arama-yok")
+        scrollAndTap(app, "Raflara bak")
+        XCTAssertTrue(app.staticTexts["Masallar"].firstMatch.waitForExistence(timeout: 5))
+    }
+
+    private func visitTales(_ name: String, phase: String = "gunduz", extra: [String] = []) {
+        let app = openMasallar(phase: phase, extra: extra)
+        scrollAndTap(app, "Uyku vakti,")
+        XCTAssertTrue(app.buttons["Geri"].waitForExistence(timeout: 10))
+        sleep(2)
+        snap("\(name)-raf")
+        scrollAndTap(app, "Uyuyan Güzel,")
+        XCTAssertTrue(app.buttons["Paylaş"].waitForExistence(timeout: 10))
+        sleep(2)
+        snap("\(name)-masal")
+        app.swipeUp(velocity: .slow)
+        sleep(1)
+        snap("\(name)-masal-asagi")
+        app.terminate()
+        let again = openMasallar(phase: phase, extra: extra)
+        scrollAndTap(again, "Fabllar,")
+        XCTAssertTrue(again.buttons["Geri"].waitForExistence(timeout: 10))
+        scrollAndTap(again, "Kelile ve Dimne,")
+        XCTAssertTrue(again.buttons["Listeme ekle"].waitForExistence(timeout: 10))
+        sleep(2)
+        snap("\(name)-seri")
+        again.swipeUp(velocity: .slow)
+        sleep(1)
+        snap("\(name)-seri-asagi")
+        again.terminate()
+        let search = openMasallar(phase: phase, extra: extra)
+        search.buttons["Masal ara"].tap()
+        sleep(3)
+        snap("\(name)-arama")
+    }
+
+    func testMTalesAtNight() { visitTales("gece-masal", phase: "gece") }
+
+    func testNTalesAtLargestText() { visitTales("buyuk-masal", extra: Self.largest) }
 }

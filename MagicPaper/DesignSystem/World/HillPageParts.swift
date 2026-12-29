@@ -43,8 +43,9 @@ extension View {
     }
 
     /// Sahnenin parçası tepe yerleşince büyüyerek gelir. Hareketi Azalt'ta yerindedir.
-    func sceneArrival(_ delay: Double, anchor: UnitPoint = .bottom) -> some View {
-        modifier(SceneArrival(delay: delay, anchor: anchor))
+    /// `active` kapalıysa baştan yerindedir (uçarak gelen kitap).
+    func sceneArrival(_ delay: Double, anchor: UnitPoint = .bottom, active: Bool = true) -> some View {
+        modifier(SceneArrival(delay: delay, anchor: anchor, active: active))
     }
 
     /// Dokunulan parça çömelip zıplar.
@@ -56,12 +57,13 @@ extension View {
 private struct SceneArrival: ViewModifier {
     let delay: Double
     let anchor: UnitPoint
+    let active: Bool
     @State private var here = false
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.ragiHoldsStill) private var holdsStill
 
     func body(content: Content) -> some View {
-        let on = here || reduceMotion || holdsStill
+        let on = here || !active || reduceMotion || holdsStill
         content
             .scaleEffect(on ? 1 : 0.01, anchor: anchor)
             .opacity(on ? 1 : 0)
@@ -71,20 +73,31 @@ private struct SceneArrival: ViewModifier {
 
 // MARK: - Başlık
 
-/// Menü sayfasının başlığı: geri ve ad, göğün üstünde.
-struct HillPageHeader: View {
-    let title: String
+/// Tepe sayfasının başlığı: geri ve ad, göğün üstünde. Adı sahnenin altında yazan
+/// sayfada (`title` yok) yalnız düğmeler; `trailing` sağdaki tek düğme.
+struct HillPageHeader<Trailing: View>: View {
+    let title: String?
     let isNight: Bool
     let onBack: () -> Void
+    @ViewBuilder let trailing: Trailing
 
     var body: some View {
         HStack(spacing: MPSpacing.md) {
             MPCircleButton(systemImage: "chevron.left", accessibilityLabel: "Geri", action: onBack)
-            Text(LocalizedStringKey(title)).mpText(.section).foregroundStyle(HomeInk(isNight: isNight).title)
-                .fixedSize(horizontal: false, vertical: true)
-                .accessibilityAddTraits(.isHeader)
+            if let title {
+                Text(LocalizedStringKey(title)).mpText(.section).foregroundStyle(HomeInk(isNight: isNight).title)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .accessibilityAddTraits(.isHeader)
+            }
             Spacer(minLength: 0)
+            trailing
         }
+    }
+}
+
+extension HillPageHeader where Trailing == EmptyView {
+    init(title: String?, isNight: Bool, onBack: @escaping () -> Void) {
+        self.init(title: title, isNight: isNight, onBack: onBack) { EmptyView() }
     }
 }
 
@@ -315,5 +328,28 @@ struct HillMainButton: View {
         }
         .frame(maxWidth: 420)
         .padding(.bottom, MP.E.widthLG)
+    }
+}
+
+/// Ana düğmenin altındaki ikinci, sessiz seçim: zeminsiz yazı.
+struct HillTextButton: View {
+    let title: String
+    let action: () -> Void
+    @Environment(\.pageInk) private var ink
+
+    var body: some View {
+        Button {
+            MPHaptics.tap()
+            action()
+        } label: {
+            Text(LocalizedStringKey(title)).mpText(.supporting).fontWeight(.bold)
+                .foregroundStyle(ink.action)
+                .multilineTextAlignment(.center)
+                .fixedSize(horizontal: false, vertical: true)
+                .padding(.horizontal, MPSpacing.lg)
+                .frame(minHeight: MP.S.tapMin)
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(MPPressStyle())
     }
 }
