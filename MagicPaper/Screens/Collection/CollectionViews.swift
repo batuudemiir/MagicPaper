@@ -41,8 +41,9 @@ struct StickerView: View {
 
 // MARK: - Odam → Çıkartma albümüm
 
-/// Biten her masal buraya bir çıkartma bırakır (Faz 9). Eksik sayısı, "hepsini
-/// topla" yok; son hücre kesikli: sıradaki masal.
+/// Biten her masal buraya bir çıkartma bırakır (Faz 9). Tepede açık albüm
+/// (`StickerAlbumScene`), altında aylar. Eksik sayısı, "hepsini topla" yok; son hücre
+/// kesikli: sıradaki masal.
 struct StickerAlbumView: View {
     let profile: UserProfile
 
@@ -50,65 +51,60 @@ struct StickerAlbumView: View {
     @ObservedObject private var storyManager = StoryGenerationManager.shared
     @ObservedObject private var classics = ClassicProgressStore.shared
     @Environment(\.dynamicTypeSize) private var typeSize
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.ragiHoldsStill) private var holdsStill
     @State private var opened: MPSticker?
     /// Pencerede "Masalı aç" seçildi: pencere kapanınca okunur (iki modal üst üste açılmaz).
     @State private var pendingRead: Story?
     /// Albüm açılınca bir kez yapışan yeni çıkartma.
     @State private var freshID: String?
     @State private var sticks = 0
-    @State private var nudges = 0
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @State private var landings = 0
+    @State private var isNight = KidNight.isNight()
 
-    /// En yeni çıkartma sayfaya konar, komşuları kıpırdar. Hareketi Azalt'ta yerindedir.
-    private func stickFresh() {
-        guard MPStickerNews.shared.isFresh(profile.id), !reduceMotion,
-              let newest = MPStickerAlbum.byMonth(stickers).first?.stickers.first else { return }
-        freshID = newest.id
-        Task { @MainActor in
-            sticks += 1
-            try? await Task.sleep(for: .seconds(MP.M.StickBeat.hit))
-            nudges += 1
-            MPHaptics.tap()
-        }
-    }
+    private static let scene: CGFloat = 136
 
     private var stickers: [MPSticker] {
         MPStickerAlbum.stickers(for: profile, stories: storyManager.stories, classics: classics.entries)
     }
 
+    /// En yeni çıkartma sayfaya konar. Hareketi Azalt'ta yerindedir.
+    private func stickFresh() {
+        guard MPStickerNews.shared.isFresh(profile.id), !reduceMotion, !holdsStill,
+              let newest = stickers.first else { return }
+        freshID = newest.id
+        Task { @MainActor in
+            sticks += 1
+            try? await Task.sleep(for: .seconds(MP.M.StickBeat.hit))
+            landings += 1
+            MPHaptics.tap()
+            if !isNight { MPSound.play(.ready) }
+        }
+    }
+
     var body: some View {
         let all = stickers
-        // Menü sayfalarının ortak çatısı (23 Kasım 2026): mor gök, beyaz tanıtım kartı.
-        MPSkyPage(title: "Çıkartma albümüm", onBack: { app.router.closeKidPage() }) {
-            if !all.isEmpty {
-                MPSkyIntro(mascot: .happy, headline: "\(all.count) çıkartma",
-                           message: "Her bitirdiğin masal buraya bir çıkartma bırakır.", tone: .pink)
-            }
+        HillPaperPage(sky: .kid(MP.C.Pages.stickers, isNight: isNight, scene: Self.scene),
+                      sceneHeight: Self.scene, apron: 8, rises: true) {
+            HillPageHeader(title: "Çıkartma albümüm", isNight: isNight) { app.router.closeKidPage() }
+        } scene: { stage in
+            StickerAlbumScene(stickers: all, stage: stage, isNight: isNight, freshID: freshID,
+                              sticks: sticks, landings: landings)
         } content: {
             if all.isEmpty {
-                MPStateView(mascot: .reading, title: "Albümün henüz boş",
-                            message: "İlk masalı bitirince ilk çıkartman gelir.") {
-                    MPButton(title: "Masal yaz", systemImage: "wand.and.sparkles") { app.startStoryCreation() }
+                HillWords(title: "İlk sayfa seni bekliyor",
+                          note: "İlk masalı bitirince çıkartman gelip buraya yapışır.") {
+                    HillMainButton(title: "Masal yaz") { app.startStoryCreation() }
                 }
             } else {
+                HillWords(title: "\(all.count) çıkartman var",
+                          note: "Her bitirdiğin masal buraya bir çıkartma bırakır.")
                 ForEach(Array(MPStickerAlbum.byMonth(all).enumerated()), id: \.offset) { index, group in
-                    VStack(alignment: .leading, spacing: MPSpacing.lg) {
-                        MPSectionHeader(title: group.title)
-                        LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: MPSpacing.md),
-                                                 count: typeSize.isAccessibilitySize ? 2 : 3),
-                                  spacing: MPSpacing.xl) {
-                            ForEach(group.stickers) { sticker in
-                                Button { MPHaptics.tap(); opened = sticker } label: { cell(sticker) }
-                                    .buttonStyle(MPPressStyle())
-                                    .zIndex(sticker.id == freshID ? 1 : 0)
-                                    .accessibilityLabel("\(sticker.title) çıkartması")
-                            }
-                            if index == 0 { nextSlot }
-                        }
-                    }
+                    month(group.title, group.stickers, isLatest: index == 0)
                 }
             }
         }
+        .mpKidNight($isNight)
         // Düzen 10: albüm açılınca Odam'daki taze çıkartma noktası kalkar.
         .onAppear {
             stickFresh()
@@ -133,50 +129,49 @@ struct StickerAlbumView: View {
         }
     }
 
-    private func cell(_ sticker: MPSticker) -> some View {
-        VStack(spacing: MPSpacing.xs) {
-            if sticker.id == freshID {
-                MPClock(run: sticks, seconds: MP.M.StickBeat.total, waits: true) { t in
-                    landing(sticker, StickMotion.frame(at: t))
+    private func month(_ title: String, _ stickers: [MPSticker], isLatest: Bool) -> some View {
+        VStack(alignment: .leading, spacing: MPSpacing.lg) {
+            MPSectionHeader(title: title)
+            LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: MPSpacing.md, alignment: .top),
+                                     count: typeSize.isAccessibilitySize ? 2 : 3),
+                      spacing: MPSpacing.xl) {
+                ForEach(stickers) { sticker in
+                    Button { MPHaptics.tap(); opened = sticker } label: { cell(sticker) }
+                        .buttonStyle(MPPressStyle())
+                        .accessibilityLabel("\(sticker.title) çıkartması")
                 }
-            } else {
-                StickerView(sticker: sticker, size: 96)
-                    .mpPose(on: nudges, seconds: MP.M.cardSettle, pose: MPMoment.settle(at:))
+                if isLatest { nextSlot }
             }
-            Text(sticker.title).mpText(.footnote).foregroundStyle(MPColor.textPrimary)
-                .lineLimit(2).multilineTextAlignment(.center)
-                .fixedSize(horizontal: false, vertical: true)
         }
-        .frame(maxWidth: .infinity, minHeight: MPSize.minTouchHero)
     }
 
-    /// Yukarıdan gelir, yapışır; kenarı geç oturur, üstünden ışık geçer.
-    private func landing(_ sticker: MPSticker, _ f: StickFrame) -> some View {
-        StickerView(sticker: sticker, size: 96)
-            .overlay {
-                Capsule()
-                    .fill(MP.C.textOnArt.opacity(0.6))
-                    .frame(width: MP.S.x5)
-                    .blur(radius: MP.S.x2)
-                    .rotationEffect(.degrees(20))
-                    .offset(x: -96 + 192 * f.shine)
-                    .opacity(f.shine > 0 && f.shine < 1 ? 1 : 0)
-                    .mask(Circle())
-            }
-            .rotation3DEffect(.radians(f.peel), axis: (x: 1, y: -0.6, z: 0), anchor: .topLeading, perspective: 0.5)
-            .rotationEffect(.radians(f.angle))
-            .scaleEffect(f.scale)
-            .offset(y: f.lift)
-            .opacity(f.opacity)
+    private func cell(_ sticker: MPSticker) -> some View {
+        VStack(spacing: MPSpacing.sm) {
+            Color.clear.aspectRatio(0.95, contentMode: .fit)
+                .overlay {
+                    GeometryReader { geo in
+                        StickerFace(sticker: sticker, width: geo.size.width, height: geo.size.height)
+                    }
+                }
+                .clipShape(RoundedRectangle(cornerRadius: MPRadius.md, style: .continuous))
+                .padding(MPSpacing.xs)
+                .mpEdge(fill: MP.C.Pages.white, edge: HomeInk(isNight: isNight).cardEdge, radius: MPRadius.card,
+                        width: MP.E.widthLG)
+            Text(sticker.title).mpText(.footnote).fontWeight(.bold).foregroundStyle(HomeInk(isNight: isNight).title)
+                .lineLimit(typeSize.isAccessibilitySize ? nil : 2).multilineTextAlignment(.center)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        .frame(maxWidth: .infinity)
     }
 
     /// Sıradaki masalın yeri: sayı söylemez, yalnızca davet eder.
     private var nextSlot: some View {
-        VStack(spacing: MPSpacing.xs) {
-            Circle()
-                .strokeBorder(MPColor.borderDashed, style: StrokeStyle(lineWidth: 2, dash: [6, 5]))
-                .frame(width: 96, height: 96)
-            Text("Sıradaki masal").mpText(.footnote).foregroundStyle(MPColor.textSecondary)
+        VStack(spacing: MPSpacing.sm) {
+            RoundedRectangle(cornerRadius: MPRadius.card, style: .continuous)
+                .strokeBorder(MP.C.Pages.slot, style: StrokeStyle(lineWidth: 2, dash: [6, 5]))
+                .aspectRatio(0.95, contentMode: .fit)
+            Text("Sıradaki masal").mpText(.footnote).foregroundStyle(HomeInk(isNight: isNight).muted)
+                .multilineTextAlignment(.center)
         }
         .frame(maxWidth: .infinity)
         .accessibilityHidden(true)

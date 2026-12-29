@@ -2,11 +2,10 @@ import SwiftUI
 import StoryEngine
 
 /// 14 · Masal ailem (`MasalAilem`): çocuğun tekrar eden karakterleri ve kaç
-/// masalda göründükleri (FAZ 11). Benim köşem'den açılır. Kahraman kartı tam
-/// genişlik, diğerleri iki sütun, "Yeni karakter" kesikli kart. Bir masal tek
-/// bir Masal ailem karakteri taşıdığı için seçim tek (tasarımda çoklu);
-/// "Bu karakterle masal yaz" Yarat'ı o karakter seçili açar. Düzenleyici aynı
-/// katmanda, listenin yerine açılır.
+/// masalda göründükleri (FAZ 11). Profil'den açılır. Çocukta tepede kuklalar
+/// (`FamilyHillScene`), altında seçilen kişi ve "Pamuk'la masal yaz", kişilerin iki
+/// sütunu, en altta kahraman. Ebeveynde aynı liste kendi sayfasında. Bir masal tek bir
+/// Masal ailem karakteri taşıdığı için seçim tek. Düzenleyici aynı katmanda açılır.
 struct FamilyCharactersView: View {
     let profile: UserProfile
 
@@ -51,187 +50,193 @@ struct FamilyCharactersView: View {
 
     /// 14: bir masal tek bir Masal ailem karakteri taşır, seçim tek.
     @State private var selectedID: UUID?
-    /// Az önce eklenen kişi: kartı yerine bir kez yapışır.
+    /// Az önce eklenen kişi: sahnede sıraya zıplar.
     @State private var joinedID: UUID?
-    private static let tones: [MPWorldTone] = [.peach, .sky, .lav, .yellow, .mint, .pink, .green]
-    private let columns = Array(repeating: GridItem(.flexible(), spacing: MPSpacing.sm), count: 2)
+    @State private var isNight = KidNight.isNight()
+    @State private var scroll = HillScroll()
 
-    /// Çocuk alanında menü sayfalarının ortak çatısı (23 Kasım 2026): mor gök,
-    /// göğün altında kahraman kartı, karakterler beyaz zeminde pastel karelerle.
-    /// Ebeveyn alanında aynı içerik `MPParentHeader` altında, Ragi'siz.
+    private static let scene: CGFloat = 122
+    private var isParent: Bool { app.router.isParentMode }
+    private var ink: HomeInk { HomeInk(isNight: isNight && !isParent) }
+    private var selected: FamilyCharacter? { characters.first { $0.id == selectedID } ?? characters.first }
+
     @ViewBuilder
     private var list: some View {
-        Group {
-            if app.router.isParentMode {
-                ParentWorldPage(FamilyCharacterCopy.screenTitle, subtitle: "Masallarında tekrar görünen karakterler",
-                                prop: .family, sky: .fox, spacing: MPSpacing.xxl,
-                                onBack: { app.router.closeKidPage() }) {
-                    heroCard
-                    listContent
-                }
-            } else {
-                MPSkyPage(title: FamilyCharacterCopy.screenTitle, bottomPadding: MPSpacing.xxxl,
-                          onBack: { app.router.closeKidPage() }) {
-                    heroCard
-                } content: {
-                    listContent
-                }
+        if isParent {
+            ParentWorldPage(FamilyCharacterCopy.screenTitle, subtitle: "Masallarında tekrar görünen karakterler",
+                            prop: .family, sky: .fox, spacing: MPSpacing.xxl,
+                            onBack: { app.router.closeKidPage() }) {
+                people
+                if let selected { selectedActions(selected) }
+                hero
             }
+        } else {
+            HillPaperPage(sky: .kid(MP.C.Pages.family, isNight: isNight, scene: Self.scene),
+                          sceneHeight: Self.scene, apron: 30, rises: true, scroll: scroll) {
+                HillPageHeader(title: FamilyCharacterCopy.screenTitle, isNight: isNight) { app.router.closeKidPage() }
+            } scene: { stage in
+                FamilyHillScene(characters: characters, selectedID: selected?.id, joinedID: joinedID, stage: stage,
+                                isNight: isNight) { selectedID = $0 }
+            } content: {
+                if let selected {
+                    HillWords(title: "\(selected.name), \(FamilyCharacterCopy.yours(selected.relation))") {
+                        VStack(spacing: MPSpacing.sm) {
+                            HillMainButton(title: FamilyCharacterCopy.writeWith(selected.name)) { write(with: selected) }
+                            editButton(selected)
+                        }
+                    }
+                    people
+                } else {
+                    HillWords(title: FamilyCharacterCopy.emptyTitle, note: FamilyCharacterCopy.emptyDescription) {
+                        HillMainButton(title: FamilyCharacterCopy.addFirst, action: add)
+                    }
+                }
+                hero
+            }
+            .mpKidNight($isNight)
         }
-        .safeAreaInset(edge: .bottom, spacing: 0) { selectedBar }
-        .animation(MP.M.gated(MP.M.base), value: selectedID)
     }
 
-    @ViewBuilder
-    private var listContent: some View {
+    private func write(with character: FamilyCharacter) {
+        app.router.closeKidPage()
+        app.startStoryCreation(family: character.id)
+    }
+
+    /// Ücretsizde bir kişi, fazlası abonelikle (20 Kasım 2026); var olanlar
+    /// düzenlenebilir ve kalır.
+    private func add() {
+        app.unlock(.familyCast, usage: .adding(existing: characters.count)) { guarded { mode = .adding } }
+    }
+
+    private func editButton(_ character: FamilyCharacter) -> some View {
+        Button { guarded { mode = .editing(character) } } label: {
+            Text("Düzenle").mpText(.supporting).fontWeight(.bold).foregroundStyle(ink.action)
+                .padding(.horizontal, MPSpacing.lg)
+                .frame(minHeight: MPSize.minTouchParent)
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(MPPressStyle())
+        .accessibilityLabel("\(character.name) karakterini düzenle")
+    }
+
+    /// Ebeveyn sayfasında seçilen kişinin işleri, listenin altında.
+    private func selectedActions(_ character: FamilyCharacter) -> some View {
+        VStack(spacing: MPSpacing.sm) {
+            MPButton(title: FamilyCharacterCopy.writeWith(character.name), systemImage: "wand.and.sparkles",
+                     fullWidth: true) { write(with: character) }
+            editButton(character)
+        }
+    }
+
+    // MARK: - Kişiler
+
+    private var people: some View {
         let kinds = source.familyAnimalKindChoices()
         let full = characters.count >= FamilyCharacter.maxPerChild
-        VStack(alignment: .leading, spacing: MPSpacing.md) {
-            MPSectionHeader(title: FamilyCharacterCopy.profileRowDescription)
-            LazyVGrid(columns: columns, spacing: MPSpacing.sm) {
-                ForEach(Array(characters.enumerated()), id: \.element.id) { index, character in
-                    card(character, kinds: kinds, tone: Self.tones[index % Self.tones.count])
-                        .mpArrival(2, .stamp, active: character.id == joinedID && !app.router.isParentMode)
-                }
+        return VStack(alignment: .leading, spacing: MPSpacing.md) {
+            MPSectionHeader(title: isParent ? FamilyCharacterCopy.profileRowDescription : "Masal ailen")
+            LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: MPSpacing.md),
+                                     count: typeSize.isAccessibilitySize ? 1 : 2),
+                      spacing: MPSpacing.md) {
+                ForEach(characters) { card($0, kinds: kinds) }
                 if !full { addTile }
             }
             if characters.isEmpty {
                 Text(FamilyCharacterCopy.emptyDescription)
-                    .mpText(.body).foregroundStyle(MPColor.textSecondary)
+                    .mpText(.body).foregroundStyle(ink.muted)
                     .fixedSize(horizontal: false, vertical: true)
             }
             if full {
                 Text(FamilyCharacterCopy.limitReached)
-                    .mpText(.footnote).foregroundStyle(MPColor.textSecondary)
+                    .mpText(.footnote).foregroundStyle(ink.muted)
                     .fixedSize(horizontal: false, vertical: true)
             }
         }
-        // Ebeveyn alanında Ragi yok (Design law); çocuk sayfasının tek Ragi'si.
-        if !app.router.isParentMode {
-            MascotSays(mascot: .waving,
-                       text: full ? FamilyCharacterCopy.ragiFull : FamilyCharacterCopy.ragiInvite,
-                       mascotWidth: 72)
-        }
     }
 
-    /// Seçili karakterin alt çubuğu: "Bu karakterle masal yaz".
-    @ViewBuilder
-    private var selectedBar: some View {
-        if let selected = characters.first(where: { $0.id == selectedID }) {
-            VStack(spacing: MPSpacing.sm) {
-                HStack(spacing: MPSpacing.lg) {
-                    Text("\(selected.name) seçili").mpText(.supporting).foregroundStyle(MPColor.textSecondary)
-                    Button("Düzenle") { guarded { mode = .editing(selected) } }
-                        .mpText(.supporting).foregroundStyle(MPColor.actionPrimary)
-                        .frame(minHeight: MPSize.minTouchParent)
-                }
-                MPButton(title: "Bu karakterle masal yaz", systemImage: "wand.and.sparkles", fullWidth: true) {
-                    app.router.closeKidPage()
-                    app.startStoryCreation(family: selected.id)
-                }
-            }
-            .padding(.horizontal, MPSpacing.screenH)
-            .padding(.vertical, MPSpacing.md)
-            .frame(maxWidth: .infinity)
-            .background(MPColor.backgroundSurface)
-            .transition(.move(edge: .bottom).combined(with: .opacity))
-        }
-    }
-
-    /// Çocuğun kendisi: her masalda kahraman. Ana sayfanın hero kartı gibi
-    /// sayfanın tek dolgun mor yüzeyi. "Düzenle" kahraman oluşturucuya gider
-    /// (görselli kitap açıkken).
-    private var heroCard: some View {
-        HStack(spacing: MPSpacing.lg) {
-            // Profildeki resmin aynısı; seçilmediyse boş yer (24 Kasım 2026).
-            ProfilePhoto(avatarID: HeroLookStore().look(for: profile.id)?.avatar, size: 64)
-                .padding(MPSpacing.xxs)
-                .background(MPWorldTone.lav.soft, in: Circle())
-            VStack(alignment: .leading, spacing: MPSpacing.xxs) {
-                Text("Kahraman").mpText(.eyebrow).foregroundStyle(MPColor.actionPrimary)
-                Text(profile.name).mpText(.section).foregroundStyle(MPColor.textPrimary)
-                    .fixedSize(horizontal: false, vertical: true)
-                Text("Her masalda").mpText(.footnote).foregroundStyle(MPColor.textSecondary)
-            }
-            .frame(maxWidth: .infinity, alignment: .leading)
-            if IllustratedBookAccess.isEnabled() {
-                MPButton(title: "Düzenle", kind: .secondary, size: .small) { app.router.openKidPage(.bookCharacter(profile.id)) }
-                    .accessibilityLabel("Kahramanı düzenle")
-            }
-        }
-        .padding(MPSpacing.lg)
-        // Göğün altında beyaz tanıtım kartı (menü sayfalarıyla aynı, 23 Kasım 2026).
-        .mpKidSurface(MPColor.backgroundSurface, edge: MPWorldTone.lav.edge)
-        .accessibilityElement(children: .combine)
-    }
-
-    /// "Yeni karakter": karakter kareleriyle aynı ölçüde, kesikli çerçeveli.
     private var addTile: some View {
-        // Ücretsizde bir kişi, fazlası abonelikle (20 Kasım 2026); var olanlar
-        // düzenlenebilir ve kalır.
-        Button {
-            app.unlock(.familyCast, usage: .adding(existing: characters.count)) { guarded { mode = .adding } }
-        } label: {
-            VStack(spacing: MPSpacing.sm) {
-                MPIcon("plus", size: MP.G.xl, weight: .semibold)
-                    .foregroundStyle(MPColor.actionPrimary)
-                    .frame(width: MPSize.iconTile, height: MPSize.iconTile)
-                    .background(MPWorldTone.lav.soft, in: RoundedRectangle(cornerRadius: MPRadius.md, style: .continuous))
-                Text(FamilyCharacterCopy.addButton).mpText(.supporting).foregroundStyle(MPColor.actionPrimary)
+        Button(action: add) {
+            HStack(spacing: MPSpacing.sm) {
+                MPIcon("plus", size: MP.G.md, weight: .bold)
+                Text(FamilyCharacterCopy.addButton).mpText(.cardTitle)
+                    .multilineTextAlignment(.leading)
+                    .fixedSize(horizontal: false, vertical: true)
             }
-            .frame(maxWidth: .infinity, minHeight: 168)
-            .overlay(RoundedRectangle(cornerRadius: MPRadius.input, style: .continuous)
-                .strokeBorder(MPColor.borderDashed, style: StrokeStyle(lineWidth: 2, dash: [6, 5])))
+            .foregroundStyle(ink.action)
+            .padding(MPSpacing.md)
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .frame(minHeight: MPSize.choiceRowKid)
+            .overlay(RoundedRectangle(cornerRadius: MPRadius.card, style: .continuous)
+                .strokeBorder(MP.C.Pages.slot, style: StrokeStyle(lineWidth: 2, dash: [6, 5])))
+            .contentShape(Rectangle())
         }
         .buttonStyle(MPPressStyle())
     }
 
-    /// Karakter karesi: ana sayfanın mod düğmesi gibi kenarsız pastel zemin,
-    /// beyaz kutuda ikon. Seçim mor halka ve tik ile (renge ek olarak tik).
-    private func card(_ character: FamilyCharacter, kinds: [FamilyAnimalKindChoice], tone: MPWorldTone) -> some View {
+    private func card(_ character: FamilyCharacter, kinds: [FamilyAnimalKindChoice]) -> some View {
         let count = FamilyCharacterAppearances.count(of: character.id, in: storyManager.stories)
         let relation = FamilyCharacterCopy.relationLine(character.relation, kinds: kinds)
-        let isSelected = selectedID == character.id
-        let shape = RoundedRectangle(cornerRadius: MPRadius.input, style: .continuous)
+        let isSelected = selected?.id == character.id
         return Button {
             MPHaptics.selection()
-            selectedID = isSelected ? nil : character.id
+            selectedID = character.id
+            scroll.go()
         } label: {
-            VStack(spacing: MPSpacing.sm) {
-                MPIcon(FamilyCharacterCopy.relationSymbol(character.relation.kind), size: MP.G.xl, weight: .semibold)
-                    .foregroundStyle(tone.deep)
-                    .frame(width: MPSize.iconTile, height: MPSize.iconTile)
-                    .background(MPColor.backgroundSurface, in: RoundedRectangle(cornerRadius: MPRadius.md, style: .continuous))
-                Text(character.name).mpText(.section).foregroundStyle(MPColor.textPrimary)
-                    .lineLimit(1).minimumScaleFactor(0.8)
-                // İki ayrı satır: kareler aynı satırda aynı yükseklikte kalır.
-                VStack(spacing: 0) {
-                    Text(relation).mpText(.footnote).foregroundStyle(MPColor.textPrimary)
-                        .lineLimit(typeSize.isAccessibilitySize ? nil : 1)
-                    Text(FamilyCharacterCopy.appearances(count)).mpText(.footnote).foregroundStyle(MPColor.textSecondary)
-                        .lineLimit(typeSize.isAccessibilitySize ? nil : 2)
+            HStack(spacing: MPSpacing.md) {
+                FamilyDollFace(doll: FamilyDoll(character), size: MPSize.iconTile)
+                    .background(MPWorldTone.lav.soft, in: Circle())
+                    .clipShape(Circle())
+                VStack(alignment: .leading, spacing: 0) {
+                    Text(character.name).mpText(.cardTitle).foregroundStyle(ink.title)
+                    Text(relation).mpText(.footnote).foregroundStyle(ink.muted)
+                    if count > 0 {
+                        Text(FamilyCharacterCopy.appearances(count)).mpText(.footnote).foregroundStyle(ink.muted)
+                    }
                 }
-                .multilineTextAlignment(.center)
-                .minimumScaleFactor(0.9)
+                .multilineTextAlignment(.leading)
+                .fixedSize(horizontal: false, vertical: true)
+                Spacer(minLength: 0)
             }
             .padding(MPSpacing.md)
-            .frame(maxWidth: .infinity, minHeight: 168, alignment: .top)
-            .background(tone.soft, in: shape)
-            .overlay { shape.strokeBorder(isSelected ? MPColor.actionPrimary : .clear, lineWidth: 3) }
-            .overlay(alignment: .topTrailing) {
-                if isSelected {
-                    MPIcon("checkmark", size: MP.G.xs, weight: .heavy)
-                        .foregroundStyle(MPColor.textOnAction)
-                        .frame(width: 24, height: 24)
-                        .background(MPColor.actionPrimary, in: Circle())
-                        .padding(MPSpacing.sm)
-                }
+            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
+            .frame(minHeight: MPSize.choiceRowKid)
+            .mpEdge(fill: ink.card, edge: ink.cardEdge, radius: MPRadius.card, width: MP.E.widthLG)
+            .overlay {
+                RoundedRectangle(cornerRadius: MPRadius.card, style: .continuous)
+                    .strokeBorder(isSelected ? ink.action : .clear, lineWidth: MP.E.width)
             }
         }
         .buttonStyle(MPPressStyle())
         .accessibilityLabel(FamilyCharacterCopy.rowAccessibility(name: character.name, relation: relation, count: count))
         .accessibilityAddTraits(isSelected ? .isSelected : [])
         .accessibilityAction(named: "Düzenle") { guarded { mode = .editing(character) } }
+    }
+
+    // MARK: - Kahraman
+
+    /// Çocuğun kendisi: her masalda. "Düzenle" kahraman düzenleyicisine gider.
+    private var hero: some View {
+        VStack(alignment: .leading, spacing: MPSpacing.md) {
+            MPSectionHeader(title: "Kahraman")
+            HStack(spacing: MPSpacing.md) {
+                // Profildeki resmin aynısı; seçilmediyse boş yer (24 Kasım 2026).
+                ProfilePhoto(avatarID: HeroLookStore().look(for: profile.id)?.avatar, size: MPSize.iconTile)
+                VStack(alignment: .leading, spacing: 0) {
+                    Text(profile.name).mpText(.cardTitle).foregroundStyle(ink.title)
+                    Text("Her masalda").mpText(.footnote).foregroundStyle(ink.muted)
+                }
+                .fixedSize(horizontal: false, vertical: true)
+                Spacer(minLength: 0)
+                if IllustratedBookAccess.isEnabled() {
+                    MPButton(title: "Düzenle", kind: .secondary, size: .small) { app.router.openKidPage(.bookCharacter(profile.id)) }
+                        .accessibilityLabel("Kahramanı düzenle")
+                }
+            }
+            .padding(MPSpacing.md)
+            .frame(minHeight: MPSize.choiceRowKid)
+            .background(ink.isNight ? ink.card : MP.C.surfaceSunken,
+                        in: RoundedRectangle(cornerRadius: MPRadius.card, style: .continuous))
+        }
     }
 
     private func editor(_ character: FamilyCharacter?) -> some View {
@@ -254,11 +259,13 @@ struct FamilyCharactersView: View {
         )
     }
 
+    /// Eklenen kişi seçili gelir ve sahnede sıraya zıplar.
     private func welcome(_ id: UUID) {
         joinedID = id
+        selectedID = id
         Task { @MainActor in
-            // Oynadıktan sonra düşer: listeye dönünce yeniden yapışmaz.
-            try? await Task.sleep(for: .seconds(MP.M.ArrivalBeat.window))
+            // Oynadıktan sonra düşer: listeye dönünce yeniden zıplamaz.
+            try? await Task.sleep(for: .seconds(MP.M.joinTotal + 1))
             if joinedID == id { joinedID = nil }
         }
     }

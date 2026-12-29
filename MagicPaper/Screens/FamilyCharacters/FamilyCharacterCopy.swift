@@ -8,21 +8,48 @@ import StoryEngine
 /// `Localizable` kullanmıyor; kullanmaya başladığında anahtarlar buradan
 /// taşınır.
 enum FamilyCharacterCopy {
-    /// Ragi'nin balonu, karakter listesinin altında (23 Ekim 2026).
-    static let ragiInvite = "Masallarına kimi eklemek istersin?"
-    static let ragiFull = "Masal ailen tamam! Birini seç, onunla masal yazalım."
-
-
     // MARK: - Masal ailem sayfası
 
     static let screenTitle = "Masal ailem"
     static let profileRowTitle = "Masal ailem"
     static let profileRowSymbol = "person.2.fill"
     static let profileRowDescription = "Masallarda görünen kardeşler, arkadaşlar, dostlar"
-    static let emptyTitle = "Masal ailesi henüz boş"
-    static let emptyDescription = "Kardeşini, arkadaşını, evcil hayvanını ya da hayali arkadaşını ekle; masallarda onunla birlikte görünsün."
-    static let addButton = "Yeni karakter"
+    static let emptyTitle = "Masallarına kim katılsın?"
+    static let emptyDescription = "Kardeşini, arkadaşını, evcil hayvanını ya da hayali arkadaşını ekle."
+    static let addFirst = "İlk kişiyi ekle"
+    static let addButton = "Birini ekle"
     static let limitReached = "Bir çocuk için en fazla \(FamilyCharacter.maxPerChild) karakter eklenebilir."
+
+    /// Çocuğa söylenen yakınlık: "Pamuk, kedin".
+    static func yours(_ relation: FamilyRelation) -> String {
+        switch relation.kind {
+        case .sibling: return "kardeşin"
+        case .friend: return "arkadaşın"
+        case .imaginary: return "hayali arkadaşın"
+        case .animal:
+            switch relation.animalKindID {
+            case "family_animal_cat": return "kedin"
+            case "family_animal_dog": return "köpeğin"
+            case "family_animal_rabbit": return "tavşanın"
+            case "family_animal_bird": return "kuşun"
+            case "family_animal_fish": return "balığın"
+            case "family_animal_turtle": return "kaplumbağan"
+            case "family_animal_hamster": return "hamsterın"
+            default: return "evcil hayvanın"
+            }
+        }
+    }
+
+    /// "Pamuk'la", "Defne'yle".
+    static func together(_ name: String) -> String {
+        let lower = name.lowercased(with: Locale(identifier: "tr_TR"))
+        guard let vowel = lower.last(where: { "aeıioöuüâîû".contains($0) }) else { return name + "'la" }
+        let ending = "eiöüî".contains(vowel) ? "le" : "la"
+        let endsOpen = lower.last.map { "aeıioöuüâîû".contains($0) } ?? false
+        return name + (endsOpen ? "'y" : "'") + ending
+    }
+
+    static func writeWith(_ name: String) -> String { "\(together(name)) masal yaz" }
 
     static func appearances(_ count: Int) -> String {
         count == 0 ? "Henüz bir masalda görünmedi" : "\(count) masalda"

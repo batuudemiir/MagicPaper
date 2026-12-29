@@ -87,10 +87,13 @@ struct WholeBookArtPolicy: Decodable {
     static func companionFingerprint(_ companion: CatalogCompanion) -> String {
         let traits = companion.traits.map(\.rawValue).sorted()
         let habitat = companion.habitat.map(\.rawValue).sorted()
-        let values = ["whole-book-companion-identity-v1", companion.id.rawValue, companion.name,
-            companion.type, companion.personality, companion.description, companion.visualDescription,
-            String(traits.count)] + traits + [String(habitat.count)] + habitat
-            + [companion.declaredNature?.rawValue ?? "<nil>"]
+        var values: [String] = ["whole-book-companion-identity-v1", companion.id.rawValue, companion.name,
+            companion.type, companion.personality, companion.description, companion.visualDescription]
+        values.append(String(traits.count))
+        values += traits
+        values.append(String(habitat.count))
+        values += habitat
+        values.append(companion.declaredNature?.rawValue ?? "<nil>")
         return StableHash.fingerprint(values.map { "\($0.utf8.count):\($0)" })
     }
 

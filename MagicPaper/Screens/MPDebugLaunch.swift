@@ -18,6 +18,9 @@ import Foundation
 /// - `mpDesignSystemCatalog`: canlı bileşen kataloğunu açar; `mpDemo` gerekmez.
 /// - `mpDemoLibrary`: kitaplığa örnek masallar ve açılmış klasikler (yalnızca
 ///   kitaplık boşsa; kitaplık ekran görüntüleri için, 20 Ekim).
+/// - `mpDemoWorld`: tepe dünyasındaki sayfaların örnek çocuğu (26 Aralık): `full` ise "Defne",
+///   okunmuş masallar, çıkartmalar, yerler, kelimeler, aile ve bu haftanın akşamlarıyla;
+///   `empty` ise hiçbir şeyi olmayan "Ada". Var olan çocuğa dokunmaz.
 /// - `mpOpenPaywall`: açılışta abonelik ekranını açar (CI ekran görüntüleri, 18 Kasım).
 /// - `mpReaderPreview`: okuyucuyu hazır bir masalla açar: `day`, `night`, `older`, `lantern`;
 ///   `mpReaderPage` sayfayı seçer (25 Aralık). `mpReaderStays`: kontroller çekilmez.
@@ -117,9 +120,69 @@ enum MPDebugLaunch {
             let age = defaults.integer(forKey: "mpDemoAge")
             profiles.createProfile(name: "İrem", age: age > 0 ? age : 6, profileType: .child)
         }
+        if let world = defaults.string(forKey: "mpDemoWorld") { enterWorld(full: world == "full") }
         profiles.hasCompletedOnboarding = true
         AccountService.shared.deferredSignIn = true
         if demoLibrary { seedLibrary(for: profiles.currentProfile) }
+    }
+
+    @MainActor
+    private static func enterWorld(full: Bool) {
+        let profiles = ProfileManager.shared
+        let name = full ? "Defne" : "Ada"
+        let child = profiles.profiles.first { $0.name == name }
+            ?? profiles.createProfile(name: name, age: 6, profileType: .child)
+        profiles.switchProfile(to: child)
+        if full { seedWorld(for: child) }
+        MPStreak.shared.activate(profileID: child.id)
+    }
+
+    /// Bitmiş altı masal (dört yer), yedi kelime, dört kişilik aile, haftanın bugüne kadarki akşamları.
+    @MainActor
+    private static func seedWorld(for child: UserProfile) {
+        let library = StoryGenerationManager.shared
+        let today = Calendar.current.startOfDay(for: Date())
+        let day = DateFormatter()
+        day.calendar = Calendar(identifier: .gregorian)
+        day.locale = Locale(identifier: "en_US_POSIX")
+        day.dateFormat = "yyyy-MM-dd"
+        let evenings = [0, 1, 3, 4].compactMap { Calendar.current.date(byAdding: .day, value: -$0, to: today) }
+        defaults.set(evenings.map(day.string), forKey: MPStreak.daysKey(for: child.id))
+        guard !library.stories.contains(where: { $0.belongs(to: child) }) else { return }
+
+        let samples: [(title: String, mode: String, world: String, setting: String, word: String, meaning: String)] = [
+            ("Defne ve Kayıp Fener", "adventure", "orman", "setting_forest_001", "fener", "Karanlıkta yolu aydınlatan, elde taşınan ışık."),
+            ("Kumdaki İzler", "adventure", "deniz", "setting_beach_001", "midye", "Denizde yaşayan, iki kabuklu küçük canlı."),
+            ("Dağın Yankısı", "learning", "kar", "setting_mountain_001", "yankı", "Sesin bir yere çarpıp geri gelmesi."),
+            ("Kestane Toplama Günü", "adventure", "orman", "setting_forest_001", "sepet", "İçine bir şeyler konan, örme taşıma kabı."),
+            ("Pazarda Bir Sabah", "learning", "ciftlik", "setting_market_001", "tezgâh", "Satılacak şeylerin dizildiği uzun masa."),
+            ("Uyuyan Köprü", "bedtime", "peri", "setting_bridge_001", "ırmak", "Denize doğru akan büyük akarsu."),
+        ]
+        for (index, sample) in samples.enumerated() {
+            var story = Story(title: sample.title, childName: child.name, childProfileID: child.id,
+                              theme: .fantasy, language: .turkish, status: .completed,
+                              pages: (0..<5).map { StoryPage(title: "", text: "\(child.name) yola çıktı. Sayfa \($0 + 1).", imagePrompt: "") })
+            story.origin = StoryOrigin(seed: "world-\(index)", storyIdeaID: nil, blueprintID: "demo", settingID: sample.setting,
+                                       companionID: index % 2 == 0 ? "companion_bear_001" : "companion_fox_pilot_001",
+                                       discoveryID: "demo", fingerprint: "world-\(index)",
+                                       catalogVersion: "demo", worldID: sample.world, modeID: sample.mode,
+                                       selectionStrategy: "direct", ageBand: "5-6")
+            story.pages[0].text = "\(child.name) durdu, baktı. Orada bir \(sample.word) vardı."
+            story.pages[0].words = [StoryWord(id: "world_\(index)", term: sample.word, meaning: sample.meaning, surface: sample.word)]
+            // En yenisi yarım: "Kaldığın yerden" de dolu görünür.
+            story.lastReadPage = index == samples.count - 1 ? 2 : 4
+            let read = evenings[min(index, evenings.count - 1)].addingTimeInterval(Double(20 - index) * 60)
+            story.createdAt = read
+            story.lastReadAt = read
+            library.addStoryToLibrary(story)
+        }
+        let family: [(String, FamilyRelation)] = [
+            ("Can", .sibling), ("Elif", .friend), ("Pamuk", .animal(kindID: "family_animal_cat")), ("Bulut", .imaginary),
+        ]
+        for (index, member) in family.enumerated() {
+            try? FamilyCharacterStore().save(FamilyCharacter(childID: child.id, name: member.0, relation: member.1,
+                                                             createdAt: today.addingTimeInterval(Double(index))))
+        }
     }
 
     /// Her moddan birkaç masal (biri yarım, biri seri bölümü) ve üç klasik.

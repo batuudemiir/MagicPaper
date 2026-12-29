@@ -83,3 +83,8 @@ extension View {
         }
     }
 }
+
+enum MPSkyLayout {
+    /// Aşağı çekince sahnenin üstünde açılan payın en büyüğü (`mpSkyAbove`).
+    static let pull: CGFloat = 900
+}

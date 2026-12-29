@@ -1,9 +1,9 @@
 import SwiftUI
 
 /// Çocuk moduna dönüş: ışık çekilir, kapı kapanır, kilit oturur, fenerler söner;
-/// sahne Profil'deki kapı kartına küçülür. Kart görünmüyorsa solar.
+/// sahne Profil'in tepesindeki kapıya küçülür. Kapı görünmüyorsa solar.
 struct ParentDoorClosing: View {
-    /// Kartın ekrandaki yeri; `.zero` ise küçülmez.
+    /// Tepedeki kapının ekrandaki yeri; `.zero` ise küçülmez.
     let card: CGRect
     let onCovered: () -> Void
     let onDone: () -> Void
@@ -38,8 +38,8 @@ struct ParentDoorClosing: View {
     }
 }
 
-/// Kapı sahnesinin Profil'deki karta küçülmesi (`amount` 1) ve karttan ekrana büyümesi
-/// (0). Kapı kartın sol ucundaki yerine gider, ekran kartın biçimine kısılır.
+/// Kapı sahnesinin Profil'in tepesindeki kapıya küçülmesi (`amount` 1) ve ondan ekrana
+/// büyümesi (0). Kapı kendi yerine gider, ekran kapının yuvarlağına kısılır.
 struct ParentDoorShrink: ViewModifier, Animatable {
     var amount: Double
     let card: CGRect
@@ -55,11 +55,11 @@ struct ParentDoorShrink: ViewModifier, Animatable {
             let hole = window(amount, in: bounds)
             content
                 .frame(width: bounds.width, height: bounds.height)
-                .scaleEffect(1 - 0.72 * amount * (card == .zero ? 0 : 1),
+                .scaleEffect(1 - (1 - ProfileHillScene.doorScale) * amount * (card == .zero ? 0 : 1),
                              anchor: UnitPoint(x: 0.5, y: 316 / DoorStageLayout.height))
                 .offset(slide(amount, in: bounds))
                 .mask {
-                    RoundedRectangle(cornerRadius: MP.R.button * amount, style: .continuous)
+                    RoundedRectangle(cornerRadius: min(hole.width, hole.height) / 2 * amount, style: .continuous)
                         .frame(width: hole.width, height: hole.height)
                         .position(x: hole.midX, y: hole.midY)
                 }
@@ -67,7 +67,7 @@ struct ParentDoorShrink: ViewModifier, Animatable {
         }
     }
 
-    /// Ekrandan karta kısılan pencere.
+    /// Ekrandan kapıya kısılan pencere.
     private func window(_ u: Double, in bounds: CGRect) -> CGRect {
         guard card != .zero else { return CGRect(origin: .zero, size: bounds.size) }
         let end = card.offsetBy(dx: -bounds.minX, dy: -bounds.minY)
@@ -79,8 +79,7 @@ struct ParentDoorShrink: ViewModifier, Animatable {
     private func slide(_ u: Double, in bounds: CGRect) -> CGSize {
         guard card != .zero else { return .zero }
         let door = DoorStageLayout(size: bounds.size).door(lift: 0)
-        // Kartın kapısı sol uçta.
-        let target = CGPoint(x: card.minX - bounds.minX + ParentDoorCard.doorWidth / 2, y: card.midY - bounds.minY)
+        let target = CGPoint(x: card.midX - bounds.minX, y: card.midY - bounds.minY)
         return CGSize(width: (target.x - door.x) * u, height: (target.y - door.y) * u)
     }
 }
@@ -112,62 +111,4 @@ struct ParentLightCurtain: View {
             .accessibilityHidden(true)
             .onAppear { withAnimation(MP.M.slow) { gone = true } }
     }
-}
-
-/// Profil'deki "Büyükler için" kartı: tepenin kapısı küçük hâliyle. Ebeveyn
-/// odasının çocuk alanındaki tek girişi (karar: 14 Kasım ve 23 Aralık 2026).
-struct ParentDoorCard: View {
-    static let doorWidth: CGFloat = 104
-
-    let onFrame: (CGRect) -> Void
-    let action: () -> Void
-
-    @Environment(\.dynamicTypeSize) private var typeSize
-
-    var body: some View {
-        Button(action: action) {
-            HStack(spacing: 0) {
-                if !typeSize.isAccessibilitySize { door }
-                VStack(alignment: .leading, spacing: MPSpacing.xxs) {
-                    Text("Büyükler için").mpText(.section)
-                    Text("Okuma özeti, ayarlar ve abonelik").mpText(.supporting)
-                }
-                .foregroundStyle(MP.C.Room.white)
-                .multilineTextAlignment(.leading)
-                .fixedSize(horizontal: false, vertical: true)
-                .padding(.vertical, MPSpacing.lg)
-                .padding(.leading, typeSize.isAccessibilitySize ? MPSpacing.lg : MPSpacing.sm)
-                Spacer(minLength: MPSpacing.sm)
-                MPIcon("chevron.right", size: MP.G.sm, weight: .semibold)
-                    .foregroundStyle(MP.C.Room.white)
-                    .padding(.trailing, MPSpacing.lg)
-            }
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .background(MP.C.Room.hillNight)
-            .clipShape(RoundedRectangle(cornerRadius: MP.R.button, style: .continuous))
-        }
-        .buttonStyle(MPChunkyPressStyle(edge: MP.C.Room.edgeNight))
-        .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { onFrame($0) }
-        .accessibilityElement(children: .combine)
-        .accessibilityAddTraits(.isButton)
-        .accessibilityHint("Face ID ya da büyük şifresiyle açılır")
-    }
-
-    private var door: some View {
-        Canvas { context, size in
-            context.fill(Path(CGRect(origin: .zero, size: size)), with: .color(MP.C.Room.night))
-            let u = size.width / Self.doorWidth
-            let c = context.placed(size.width / 2, size.height / 2, scaleX: u)
-            for (x, y, r) in [(-40.0, -28.0, 3.5), (36, -32, 4.5), (44, -6, 2.5)] { c.star(x, y, r, MP.C.introStar) }
-            c.dot(0, 190, 196, MP.C.Room.hillNight)
-            RoomArt.door(c.placed(0, 6, scaleX: 0.4), frame: DoorFrame())
-        }
-        .frame(width: Self.doorWidth)
-        .frame(minHeight: MPSize.minTouchHero + MPSpacing.xl)
-        .accessibilityHidden(true)
-    }
-}
-
-#Preview("Kapı kartı") {
-    ParentDoorCard(onFrame: { _ in }, action: {}).padding(MPSpacing.screenH)
 }
