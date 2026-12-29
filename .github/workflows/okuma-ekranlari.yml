@@ -48,6 +48,7 @@ jobs:
       - name: Görüntüleri al
         env:
           HILLS: ${{ inputs.tepe || contains(github.event.head_commit.message, '[tepe-ekranlari]') }}
+          WRITE: ${{ contains(github.event.head_commit.message, '[masal-yaz]') }}
           SHORT: ${{ contains(github.event.head_commit.message, '[kisa]') }}
         run: |
           DEVICE=$(bash Scripts/ci_snapshot_device.sh)
@@ -60,6 +61,14 @@ jobs:
               CODE_SIGN_IDENTITY="" CODE_SIGNING_REQUIRED=NO \
               OTHER_SWIFT_FLAGS='$(inherited) -Xfrontend -solver-expression-time-threshold=3000' 2>&1 | grep --line-buffered -E "error:|Test Case.*(failed|UITests)|Executed|\*\* " || true
           }
+          # [masal-yaz]: yalnızca masal yazma yolu ve görünüm testleri.
+          if [ "$WRITE" = true ]; then
+            run telefon "$DEVICE" -only-testing:MagicPaperUITests/NavigationFlowTests/testStoryIsFourTapsAway \
+              -only-testing:MagicPaperUITests/NavigationFlowTests/testSurpriseWritesWithoutMoreQuestions \
+              -only-testing:MagicPaperUITests/HillPagesUITests/testDLargestTextPages \
+              -only-testing:MagicPaperTests/HillPagesTests -only-testing:MagicPaperTests/DesignSystemSnapshotTests
+            exit 0
+          fi
           if [ "$HILLS" = true ]; then
             UI=MagicPaperUITests/HillPagesUITests
           fi

@@ -125,7 +125,9 @@ struct HillPaperPage<Header: View, Stage: View, Content: View>: View {
                 ScrollView(showsIndicators: false) {
                     VStack(spacing: 0) {
                         VStack(spacing: 0) {
+                            // Büyük yazıda başlık ve düğme alt alta dizilince de sola yaslı kalır.
                             header
+                                .frame(maxWidth: .infinity, alignment: .leading)
                                 .padding(.leading, MPSpacing.screenH + inset.leading)
                                 .padding(.trailing, MPSpacing.screenH + inset.trailing)
                                 .padding(.top, inset.top + MPSpacing.lg)

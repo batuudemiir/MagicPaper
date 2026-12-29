@@ -308,8 +308,6 @@ struct MPKidTabHeader<Accessory: View>: View {
             accessory
                 .frame(minHeight: MPSize.headerAvatar)
         }
-        // Büyük yazıda alt alta dizilince de sola yaslı kalır.
-        .frame(maxWidth: .infinity, alignment: .leading)
     }
 }
 

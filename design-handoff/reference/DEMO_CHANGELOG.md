@@ -8,7 +8,8 @@
 - Değişmedi: kayıtlar, sayılar, rozet vitrini, arama, raflar, ebeveyn kapısının kuralları, masal motoru.
 - Silindi: `ReadingJourneyWidget`, `ParentDoorCard`, `RagiGreeting`, `GunlukHeader` ve Masallar'ın gece bölgesi parçaları.
 - Bakmak için (DEBUG): `-mpDemo YES -mpDemoWorld full|empty`, `-mpOpenKidPage stickers|newWords|storyMap|family`, `-mpOpenJourney YES`, `-mpStartTab gunluk|library|corner`, `-mpHomeScene gece`.
-- Test: `HillPagesTests` ve `HillPagesUITests` yeni; `ClassicsCatalogTests` güncellendi.
+- Uyuyan arkadaş çizimi önceden yüklenmediyse hiç görünmüyordu (`EndingHeroFigure`); düzeldi, ana sayfanın gece konuğunu da ilgilendirir.
+- Test: `HillPagesTests` ve `HillPagesUITests` yeni; `ClassicsCatalogTests` güncellendi. 29 Aralık'ta GitHub'da derlendi, sekiz sayfa iPhone 17 Pro ve iPhone SE simülatöründe gündüz, gece, ilk gün ve en büyük yazıyla görüldü. Gerçek telefonda ve hareket hâlinde bakılmadı. Bilinen kırmızı: `testSnapshotOnboardingSteps` (PR #107'den, main'de de kırmızı). Ebeveyn sayfalarının erişilebilirlik denetimi (`AccessibilityAuditTests`) bulgu veriyor; o sayfalar bu işte değişmedi, çocuk sekmeleri temiz.
 - Dosyalar: `DesignSystem/World/HillPageParts.swift`, `HillPaperPage.swift`, sayfa başına bir `*Scene.swift`.
 
 ### 2026-12-26 · claude/project-thread-lzfe1p · Profili düzenle tepe dünyasında
