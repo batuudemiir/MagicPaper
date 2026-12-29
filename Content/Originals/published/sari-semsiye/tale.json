@@ -1,0 +1,30 @@
+{
+  "id": "DB79ED06-FA41-5AA8-8AA7-C83A073AEA18",
+  "slug": "sari-semsiye",
+  "title": "Sarı Şemsiye",
+  "mode": "adventure",
+  "format": "picture",
+  "ageMin": 5,
+  "ageMax": 6,
+  "minutes": 4,
+  "summary": "Duru sarı şemsiyesini manava verir. Şemsiye o gün elden ele dolaşır ve ertesi gün köşeden hiç beklenmedik biriyle döner.",
+  "characters": [
+    "Duru",
+    "Manav",
+    "Postacı",
+    "Şemsiyeci Köpek"
+  ],
+  "pages": [
+    "Yağmur birden bastırdı. Duru'nun sarı bir şemsiyesi vardı.\n\nManavın şemsiyesi yoktu, elma kasaları ise dışarıdaydı.",
+    "\"Al,\" dedi Duru. \"Benim evim yakın.\"\n\nEvi yakındı ama yine de ıslandı.",
+    "Manav bütün kasaları içeri taşıdı. O sırada postacı geçiyordu.\n\nPostacı çantasını ceketinin altına saklamıştı.",
+    "Şemsiye postacıya geçti. Bütün mektuplar evlerine kuru gitti.\n\nYalnız birinin köşesi biraz ıslandı.",
+    "Son kapının önünde bir köpek titriyordu.\n\nPostacı şemsiyeyi açık bıraktı, köpeğin üstüne yerleştirdi.",
+    "Yağmur dindi. Köpek şemsiyenin sapını ağzına aldı, yürüyüp gitti.",
+    "Ertesi gün okul çıkışında yine yağmur vardı. Duru kapıda kaldı.\n\nŞemsiyesinin nerede olduğunu bilmiyordu.",
+    "Köşeden sarı bir şemsiye döndü. Yere çok yakındı.\n\nBiraz daha yaklaştı. Altında dört pati vardı.",
+    "\"O benim şemsiyem!\" dedi Duru.\n\nKöpek kuyruğunu salladı ama sapı bırakmadı.",
+    "Eve birlikte yürüdüler. Şemsiyeyi köpek taşıdı.\n\nDuru sığmak için bütün yolu çömelerek gitti."
+  ],
+  "publishDate": "2026-12-30"
+}

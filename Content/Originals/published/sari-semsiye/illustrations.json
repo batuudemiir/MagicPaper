@@ -1,0 +1,116 @@
+{
+  "styleReference": "published/dudugunu-unutan-tren, dik 2:3 sayfa",
+  "generator": "Muse Image 2 (ElevenLabs), 29 Aralık 2026",
+  "pages": [
+    {
+      "page": 1,
+      "file": "page-01.jpg",
+      "altText": "Yağmurda Duru sarı şemsiyesinin altında. Manav ıslanan elma kasalarını kollarıyla koruyor.",
+      "picture": {
+        "ink": "dark",
+        "text": "top",
+        "textEdge": 0.36,
+        "focusX": 0.35
+      }
+    },
+    {
+      "page": 2,
+      "file": "page-02.jpg",
+      "altText": "Duru elleri başında, yağmurda gülerek evine koşuyor.",
+      "picture": {
+        "ink": "dark",
+        "text": "top",
+        "textEdge": 0.41,
+        "focusX": 0.45
+      }
+    },
+    {
+      "page": 3,
+      "file": "page-03.jpg",
+      "altText": "Manav sarı şemsiyeyi tutuyor. Postacı çantasını ceketine bastırmış, yağmurda koşuyor.",
+      "picture": {
+        "ink": "dark",
+        "text": "top",
+        "textEdge": 0.4,
+        "focusX": 0.5
+      }
+    },
+    {
+      "page": 4,
+      "file": "page-04.jpg",
+      "altText": "Postacı sarı şemsiyenin altında bir evin kapısına mektup bırakıyor.",
+      "picture": {
+        "ink": "dark",
+        "text": "top",
+        "textEdge": 0.47,
+        "focusX": 0.5
+      }
+    },
+    {
+      "page": 5,
+      "file": "page-05.jpg",
+      "altText": "Postacı çömelmiş, sarı şemsiyeyi kapı önünde oturan ıslak köpeğin üstüne koyuyor.",
+      "picture": {
+        "ink": "dark",
+        "text": "top",
+        "textEdge": 0.43,
+        "focusX": 0.55
+      }
+    },
+    {
+      "page": 6,
+      "file": "page-06.jpg",
+      "altText": "Yağmur dinmiş. Beyaz köpek sarı şemsiyenin sapını ağzında taşıyarak yürüyor.",
+      "picture": {
+        "ink": "dark",
+        "text": "top",
+        "textEdge": 0.41,
+        "focusX": 0.55
+      }
+    },
+    {
+      "page": 7,
+      "file": "page-07.jpg",
+      "altText": "Duru okul kapısında, sırtında kırmızı çantasıyla elini yağmura uzatmış.",
+      "picture": {
+        "ink": "dark",
+        "text": "top",
+        "textEdge": 0.34,
+        "focusX": 0.6
+      }
+    },
+    {
+      "page": 8,
+      "file": "page-08.jpg",
+      "altText": "Köşeden yere yakın, sarı bir şemsiye geliyor. Altında dört beyaz pati görünüyor.",
+      "picture": {
+        "ink": "dark",
+        "text": "top",
+        "textEdge": 0.41,
+        "focusX": 0.4
+      }
+    },
+    {
+      "page": 9,
+      "file": "page-09.jpg",
+      "altText": "Köpek şemsiyenin sapını ağzında tutuyor. Duru gülerek şemsiyeye uzanmış.",
+      "picture": {
+        "ink": "dark",
+        "text": "top",
+        "textEdge": 0.42,
+        "focusX": 0.5
+      }
+    },
+    {
+      "page": 10,
+      "file": "page-10.jpg",
+      "altText": "Köpek sarı şemsiyeyi taşıyor. Duru onun arkasında, şemsiyenin altında çömelerek yürüyor.",
+      "picture": {
+        "ink": "dark",
+        "text": "top",
+        "textEdge": 0.4,
+        "focusX": 0.42
+      }
+    }
+  ]
+}

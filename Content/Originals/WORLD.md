@@ -168,6 +168,27 @@ Tek masallık kişiler (29 Aralık 2026). Yalnız tam sayfa resimli masallarda, 
 ### Poyraz'ın annesi
 - Uzun siyah saçı tek örgü. Kırmızı kazak giyer.
 
+### Duru
+- Sarı Şemsiye. Altı yaşında; iki kısa kahverengi atkuyruğu, camgöbeği yağmurluk, mercan rengi etek, kahverengi çizme. Eğri ahşap saplı sarı şemsiyesi var.
+
+### Manav
+- Sarı Şemsiye. Kısa siyah sakallı, yeşil önlüklü; dükkânının kırmızı beyaz tentesi var.
+
+### Postacı
+- Sarı Şemsiye. Uzun boylu, kahverengi bıyıklı; lacivert ceket ve kasket, deri çanta.
+
+### Şemsiyeci Köpek
+- Sarı Şemsiye. Beyaz, dağınık tüylü; bir kulağı ve kuyruğunun ucu kahverengi. Konuşmaz.
+
+### Cemal Usta
+- Dondurmacı Kışın Ne Yapar? Altmış yaşlarında, kalın kır bıyıklı dondurmacı. Bordo yelek ve şapka giyer, uzun metal kaşığıyla numara yapar.
+
+### Ozan
+- Dondurmacı Kışın Ne Yapar? Sekiz yaşında; kıvırcık açık kahverengi saç, turuncu atkı. Hep bir tahmini vardır.
+
+### Zeynep
+- Dondurmacı Kışın Ne Yapar? Sekiz yaşında; küt siyah saç, mor palto. Gördüğünü yeşil defterine yazar.
+
 ## Ton
 
 - Uyku (`bedtime`): Her uyku masalı Yıldız Treni'nin akşam gelişiyle ya da gidişiyle biter. Ayşe

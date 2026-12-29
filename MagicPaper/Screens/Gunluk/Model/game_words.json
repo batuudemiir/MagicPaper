@@ -72,5 +72,9 @@
   {"id": "5BDDD914-4F5B-538A-8E82-C796FAA219E2", "tale": "ust-kattaki-gurultu", "term": "şenlik", "surface": "şenliğinde", "meaning": "Herkesin birlikte eğlendiği gün"},
   {"id": "E457817D-6D35-5D13-AF1F-CB8C6F1A443D", "tale": "yanlis-adres", "term": "iskele", "surface": "iskelede", "meaning": "Kayıkların yanaştığı yer"},
   {"id": "661128C7-1A2E-5AB4-9253-3E7F773ADC1E", "tale": "bogurtlenin-cadiri", "term": "çadır", "surface": "çadır", "meaning": "Bezden kurulan, taşınabilen küçük ev"},
-  {"id": "3AD3FFC2-8011-503E-8F0E-71C7C7D9C32B", "tale": "golge-uyumuyor", "term": "gölge", "surface": "gölgesi", "meaning": "Işığın önünde duranın arkasına düşen karanlık şekil"}
+  {"id": "3AD3FFC2-8011-503E-8F0E-71C7C7D9C32B", "tale": "golge-uyumuyor", "term": "gölge", "surface": "gölgesi", "meaning": "Işığın önünde duranın arkasına düşen karanlık şekil"},
+  {"id": "2DB851EA-4B17-5A42-8C24-E6BFB69A64CD", "tale": "karsi-dagdaki-sair", "term": "yankı", "surface": "yankı", "meaning": "Bir yere çarpıp geri dönen ses"},
+  {"id": "B71D4551-D8BB-5055-AE78-315F5C0855B8", "tale": "ilk-gulen-yikar", "term": "tencere", "surface": "tencereyi", "meaning": "İçinde yemek pişirilen kap"},
+  {"id": "AB8EFD4F-7743-5F4D-A6F4-AE8D408AEAD8", "tale": "sari-semsiye", "term": "manav", "surface": "Manavın", "meaning": "Meyve ve sebze satan kişi"},
+  {"id": "328A3B21-9D7F-59C5-B5A5-C53728DC0514", "tale": "dondurmaci-kisin", "term": "kepenk", "surface": "kepengi", "meaning": "Dükkânın önüne inen metal örtü"}
 ]

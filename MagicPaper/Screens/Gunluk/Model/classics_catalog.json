@@ -2487,6 +2487,166 @@
    "episode": null
   },
   {
+   "id": "C09B0778-2981-5129-8E62-AD337604875F",
+   "slug": "dondurmaci-kisin",
+   "title": "Dondurmacı Kışın Ne Yapar?",
+   "origin": "orijinal",
+   "byline": "Original",
+   "ageMin": 7,
+   "ageMax": 8,
+   "minutes": 5,
+   "summary": "Dondurmacının dükkânı kışın kapalıdır ama içeriden \"pat\" diye sesler gelir. Ozan ile Zeynep bir defterle peşine düşer.",
+   "shelves": [],
+   "cover": "original-dondurmaci-kisin",
+   "coverFocus": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "coverCredit": "Kapak: MagicPaper.",
+   "attribution": "MagicPaper Original.",
+   "soft": {
+    "pages": [
+     "Kış gelince dondurmacı Cemal Usta dükkânını kapattı.\n\nCama bir kâğıt yapıştırdı. \"Nisanda görüşürüz.\"",
+     "\"Kutba gitmiştir,\" dedi Ozan. \"Dondurma orada erimez.\"\n\nZeynep defterine \"kutup\" yazdı, yanına bir soru işareti koydu.",
+     "Cumartesi günü ustayı pazarda gördüler. Tam kırk portakal aldı.\n\n\"Kutba portakal götürülmez,\" dedi Zeynep. Kutbun üstünü çizdi.",
+     "Peşinden gittiler. Usta kapalı dükkânına girdi, kepengi yarıya kadar indirdi.\n\nİçeriden bir ses geldi. Pat!",
+     "\"Bir şey düştü,\" yazdı Zeynep. Pat! \"Bir şey daha düştü.\"\n\nKepengin altından bir portakal yuvarlandı.",
+     "Eğilip baktılar. Cemal Usta uzun kaşığının ucunda bir portakal döndürüyordu.\n\nÜç kedi sandalyelere oturmuş onu izliyordu.",
+     "Portakal havaya çıktı, döndü, ustanın kafasına indi. Pat!\n\nKediler hiç şaşırmadı.",
+     "Usta çocukları gördü. \"Yeni numaram,\" dedi. \"Külah kaçırmayı artık herkes biliyor. Bütün kış buna çalışıyorum.\"",
+     "Çocuklar her cumartesi geldi. Ozan müşteri oldu, Zeynep düşen portakalları saydı.\n\nÖnce otuz bir. Sonra on dokuz. Sonra dört.",
+     "Düşen portakalların suyunu sıktılar. Üç bardak doldu.\n\nKediler bardakları kokladı, kapının önünde balık beklemeye gitti.",
+     "Nisanda dükkân açıldı. Bir top dondurma havaya çıktı, döndü, döndü.\n\nTam Ozan'ın külahına indi!",
+     "Bütün sokak alkışladı. Usta şapkasını çıkarıp selam verdi, içinden bir portakal düştü.\n\nZeynep defterini açtı, \"bir\" yazdı."
+    ],
+    "illustrations": [
+     {
+      "asset": "original-dondurmaci-kisin-page-01",
+      "altText": "Karlı sokakta Cemal Usta dükkânının camına boş bir kâğıt yapıştırıyor.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.43,
+       "focusX": 0.45
+      }
+     },
+     {
+      "asset": "original-dondurmaci-kisin-page-02",
+      "altText": "Kapalı dükkânın önünde Ozan kollarını açmış anlatıyor. Zeynep yeşil defterine yazıyor.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.45,
+       "focusX": 0.6
+      }
+     },
+     {
+      "asset": "original-dondurmaci-kisin-page-03",
+      "altText": "Cemal Usta pazarda bir file portakal taşıyor. Ozan ile Zeynep kasaların arkasından bakıyor.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.4,
+       "focusX": 0.75
+      }
+     },
+     {
+      "asset": "original-dondurmaci-kisin-page-04",
+      "altText": "Kepenk yarıya kadar inmiş, altından ustanın ayakları görünüyor. Ozan ile Zeynep şaşkın bakıyor.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.44,
+       "focusX": 0.45
+      }
+     },
+     {
+      "asset": "original-dondurmaci-kisin-page-05",
+      "altText": "Kepengin altından bir portakal yuvarlanmış. Ozan onu gösteriyor, Zeynep yazıyor.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.43,
+       "focusX": 0.6
+      }
+     },
+     {
+      "asset": "original-dondurmaci-kisin-page-06",
+      "altText": "Cemal Usta uzun kaşığının ucunda portakal döndürüyor. Üç kedi sandalyelerde onu izliyor.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.45,
+       "focusX": 0.5
+      }
+     },
+     {
+      "asset": "original-dondurmaci-kisin-page-07",
+      "altText": "Portakal Cemal Usta'nın başına düşmüş. Üç kedi sandalyelerinde sakin sakin oturuyor.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.38,
+       "focusX": 0.85
+      }
+     },
+     {
+      "asset": "original-dondurmaci-kisin-page-08",
+      "altText": "Cemal Usta elinde portakalla çocuklara bir şey anlatıyor. Ozan ile Zeynep dinliyor.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.44,
+       "focusX": 0.8
+      }
+     },
+     {
+      "asset": "original-dondurmaci-kisin-page-09",
+      "altText": "Usta kaşığın ucundaki portakalı Ozan'ın boş külahına uzatıyor. Zeynep taburede düşenleri sayıyor.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.44,
+       "focusX": 0.7
+      }
+     },
+     {
+      "asset": "original-dondurmaci-kisin-page-10",
+      "altText": "Cemal Usta portakal sıkıyor. Tezgâhta üç bardak dolu, kediler sırtını dönmüş.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.44,
+       "focusX": 0.55
+      }
+     },
+     {
+      "asset": "original-dondurmaci-kisin-page-11",
+      "altText": "Bahar gelmiş. Cemal Usta uzun kaşığıyla pembe dondurmayı Ozan'ın külahına indirmiş.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.39,
+       "focusX": 0.75
+      }
+     },
+     {
+      "asset": "original-dondurmaci-kisin-page-12",
+      "altText": "Cemal Usta şapkasını çıkarmış selam veriyor, şapkadan bir portakal düşüyor. Ozan alkışlıyor, Zeynep yazıyor.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.39,
+       "focusX": 0.65
+      }
+     }
+    ]
+   },
+   "classic": null,
+   "seriesID": null,
+   "episode": null
+  },
+  {
    "id": "AE21FBAF-AF77-59B6-96A4-42CDD8B6A320",
    "slug": "dudugunu-unutan-tren",
    "title": "Düdüğünü Unutan Tren",
@@ -2728,6 +2888,144 @@
        "text": "top",
        "textEdge": 0.6,
        "focusX": 0.3
+      }
+     }
+    ]
+   },
+   "classic": null,
+   "seriesID": null,
+   "episode": null
+  },
+  {
+   "id": "BD8E3DCA-1D91-56C0-A404-4658FC1FEF82",
+   "slug": "ilk-gulen-yikar",
+   "title": "İlk Gülen Yıkar",
+   "origin": "orijinal",
+   "byline": "Original",
+   "ageMin": 5,
+   "ageMax": 6,
+   "minutes": 4,
+   "summary": "Yemekten sonra ilk gülen bulaşığı yıkayacak. Dört arkadaş Böğürtlen'i güldürmek için her şeyi dener.",
+   "shelves": [],
+   "cover": "original-ilk-gulen-yikar",
+   "coverFocus": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "coverCredit": "Kapak: MagicPaper.",
+   "attribution": "MagicPaper Original.",
+   "soft": {
+    "pages": [
+     "Yemek bitti, geriye beş kirli tabak kaldı.\n\n\"İlk gülen yıkasın,\" dedi Tarçın. Beşi de ağzını sıkıca kapattı.",
+     "Simit kuyruğunu burnunun altına koydu, bıyık yaptı.\n\nKestane'nin yanakları titredi ama gülmedi.",
+     "Tarçın tencereyi başına geçirdi, ağaca çarptı. Tın!\n\nYıldız gülmemek için arkasını döndü.",
+     "Kestane geri geri yürürken çamaşır ipine takıldı.\n\nSırtında üç çorapla döndü. Yine kimse gülmedi.",
+     "Böğürtlen'in şapkası gözlerine inmişti. Hiç kıpırdamıyordu.\n\n\"Nasıl yapıyor?\" diye fısıldadı Simit.",
+     "Dördü karşısına geçti. Dil çıkardılar, takla attılar, kurbağa gibi zıpladılar.\n\nBöğürtlen'den ses çıkmadı.",
+     "Yıldız yaklaşıp şapkayı kaldırdı.\n\nHorrr... fışş. Böğürtlen uyuyordu!",
+     "Önce Yıldız güldü. Sonra Simit, Kestane ve Tarçın.\n\nGülmekten çimenlere yuvarlandılar.",
+     "Böğürtlen uyandı. \"Kim kazandı?\" diye sordu.\n\n\"Sen!\" dediler ve yine güldüler.",
+     "Dördü tabakları yıkadı. Simit'in burnuna bir köpük kondu. Böğürtlen onu görünce güldü.\n\nTencereyi de ona yıkattılar."
+    ],
+    "illustrations": [
+     {
+      "asset": "original-ilk-gulen-yikar-page-01",
+      "altText": "Beş arkadaş beş kirli tabağın çevresinde oturuyor. Hepsi ağzını sıkıca kapatmış.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.44,
+       "focusX": 0.48
+      }
+     },
+     {
+      "asset": "original-ilk-gulen-yikar-page-02",
+      "altText": "Simit kuyruğunu burnunun altında bıyık gibi tutuyor. Kestane'nin yanakları şişmiş.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.5,
+       "focusX": 0.45
+      }
+     },
+     {
+      "asset": "original-ilk-gulen-yikar-page-03",
+      "altText": "Tarçın başında tencereyle ağaca çarpmış. Yıldız arkasını dönmüş, gagasını kapatıyor.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.37,
+       "focusX": 0.3
+      }
+     },
+     {
+      "asset": "original-ilk-gulen-yikar-page-04",
+      "altText": "Kestane'nin sırtına üç renkli çorap takılmış. Simit ile Yıldız arkadan bakıyor.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.46,
+       "focusX": 0.9
+      }
+     },
+     {
+      "asset": "original-ilk-gulen-yikar-page-05",
+      "altText": "Böğürtlen'in hasır şapkası gözlerini örtmüş. Simit, Tarçın'a fısıldıyor.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.45,
+       "focusX": 0.5
+      }
+     },
+     {
+      "asset": "original-ilk-gulen-yikar-page-06",
+      "altText": "Tarçın dil çıkarıyor, Simit takla atıyor, Kestane ile Yıldız şaklabanlık yapıyor. Böğürtlen arkada kıpırdamadan oturuyor.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.43,
+       "focusX": 0.5
+      }
+     },
+     {
+      "asset": "original-ilk-gulen-yikar-page-07",
+      "altText": "Yıldız kanadıyla hasır şapkayı kaldırmış. Böğürtlen kütüğe yaslanmış uyuyor.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.44,
+       "focusX": 0.5
+      }
+     },
+     {
+      "asset": "original-ilk-gulen-yikar-page-08",
+      "altText": "Tarçın, Kestane, Yıldız ve Simit çimenlerde gülerek yuvarlanıyor.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.57,
+       "focusX": 0.5
+      }
+     },
+     {
+      "asset": "original-ilk-gulen-yikar-page-09",
+      "altText": "Böğürtlen başını kaşıyor. Dört arkadaşı ona bakıp gülüyor.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.44,
+       "focusX": 0.4
+      }
+     },
+     {
+      "asset": "original-ilk-gulen-yikar-page-10",
+      "altText": "Böğürtlen köpüklü tencereyi fırçalıyor. Simit'in burnunda köpük var, ötekiler tabak kuruluyor.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.45,
+       "focusX": 0.7
       }
      }
     ]
@@ -3196,6 +3494,144 @@
      {
       "asset": "original-kar-tepesindeki-yesil-isik-page-09",
       "altText": "Yıldız Treni dönemeçten geçerken Kar Tepesi’ndeki eski fenerin yuvarlak yeşil camı parlıyor."
+     }
+    ]
+   },
+   "classic": null,
+   "seriesID": null,
+   "episode": null
+  },
+  {
+   "id": "68A20A49-AA99-5A41-9B42-31B01AC4A4F9",
+   "slug": "karsi-dagdaki-sair",
+   "title": "Karşı Dağdaki Şair",
+   "origin": "orijinal",
+   "byline": "Original",
+   "ageMin": 5,
+   "ageMax": 6,
+   "minutes": 4,
+   "summary": "Mısra'nın şiirine karşı dağdan bir ses cevap verir. Üç arkadaş, yanlarına peynir alıp o şairi aramaya çıkar.",
+   "shelves": [],
+   "cover": "original-karsi-dagdaki-sair",
+   "coverFocus": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "coverCredit": "Kapak: MagicPaper.",
+   "attribution": "MagicPaper Original.",
+   "soft": {
+    "pages": [
+     "Mısra tepeye çıktı, yeni şiirini okudu. \"Lapa lapa kar yağar!\"\n\nKarşı dağdan bir ses geldi. \"Kar yağar!\"",
+     "\"Sen kimsin?\" diye bağırdı Mısra.\n\n\"Kimsin?\" dedi ses.",
+     "Mısra istasyona koştu.\n\n\"Karşı dağda bir şair var,\" dedi. \"Hep benim son sözümü söylüyor!\"",
+     "Minik bir parça peynir aldı. \"Belki acıkmıştır,\" dedi.\n\nTozkar da onlarla geldi.",
+     "Tepeden bağırdılar. \"Peynir ister misin?\"\n\n\"İster misin?\" dedi ses.\n\n\"Çok kibarmış,\" dedi Minik.",
+     "Karşı dağa kadar yürüdüler. Şair orada yoktu.\n\nYalnız kocaman, dümdüz bir kaya vardı.",
+     "\"Neredesin?\" diye bağırdı Mısra.\n\nBu kez ses öbür tepeden geldi. Az önce durdukları yerden.",
+     "Profesör Ayı bir topu duvara attı. Top geri geldi.\n\n\"Ses de böyle,\" dedi. \"Dağa çarpar, sana döner. Adı yankı.\"",
+     "Mısra biraz düşündü.\n\n\"Demek o güzel ses benimmiş,\" dedi.",
+     "Ertesi gün herkes tepeye çıktı. Mısra bağırdı. \"En iyi şair Mısra!\"\n\nDağ üç kere cevap verdi. \"Mısra! Mısra! Mısra!\""
+    ],
+    "illustrations": [
+     {
+      "asset": "original-karsi-dagdaki-sair-page-01",
+      "altText": "Mavi bereli fare Mısra karlı tepede kolunu açmış şiir okuyor. Karşıda büyük, karlı bir kaya var.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.48,
+       "focusX": 0.3
+      }
+     },
+     {
+      "asset": "original-karsi-dagdaki-sair-page-02",
+      "altText": "Mısra elini kulağına götürmüş, karşı dağdan gelen sesi dinliyor.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.51,
+       "focusX": 0.4
+      }
+     },
+     {
+      "asset": "original-karsi-dagdaki-sair-page-03",
+      "altText": "Mısra istasyonun önünde uzağı gösteriyor. Minik ile beyaz tilki Tozkar onu dinliyor.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.4,
+       "focusX": 0.45
+      }
+     },
+     {
+      "asset": "original-karsi-dagdaki-sair-page-04",
+      "altText": "Mısra, elinde peynir taşıyan Minik ve Tozkar karda yürüyor.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.47,
+       "focusX": 0.5
+      }
+     },
+     {
+      "asset": "original-karsi-dagdaki-sair-page-05",
+      "altText": "Tepede Mısra ellerini ağzına götürmüş bağırıyor. Minik peyniri havaya kaldırmış.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.45,
+       "focusX": 0.2
+      }
+     },
+     {
+      "asset": "original-karsi-dagdaki-sair-page-06",
+      "altText": "Üç arkadaş kocaman, dümdüz bir kayanın önünde. Tozkar yeri kokluyor.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.39,
+       "focusX": 0.45
+      }
+     },
+     {
+      "asset": "original-karsi-dagdaki-sair-page-07",
+      "altText": "Mısra uzaktaki karlı tepeyi gösteriyor. Tepeye giden ayak izleri görünüyor.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.42,
+       "focusX": 0.1
+      }
+     },
+     {
+      "asset": "original-karsi-dagdaki-sair-page-08",
+      "altText": "Gözlüklü Profesör Ayı duvara kırmızı bir top atmış. Mısra, Minik ve Tozkar izliyor.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.5,
+       "focusX": 0.95
+      }
+     },
+     {
+      "asset": "original-karsi-dagdaki-sair-page-09",
+      "altText": "Mısra yuvarlak pencerenin önünde oturmuş, dışarıdaki karşı dağa bakıyor.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.36,
+       "focusX": 0.5
+      }
+     },
+     {
+      "asset": "original-karsi-dagdaki-sair-page-10",
+      "altText": "Mısra tepede kollarını açmış bağırıyor. Minik, Tozkar ve Profesör Ayı alkışlıyor.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.46,
+       "focusX": 0.1
+      }
      }
     ]
    },
@@ -3740,6 +4176,144 @@
      {
       "asset": "original-saatin-icindeki-ninni-page-07",
       "altText": "Mısra ve Minik saatin içinde birlikte uyuyor; dışarıda kar yağarken rasathanenin kubbesi kapanmış."
+     }
+    ]
+   },
+   "classic": null,
+   "seriesID": null,
+   "episode": null
+  },
+  {
+   "id": "DB79ED06-FA41-5AA8-8AA7-C83A073AEA18",
+   "slug": "sari-semsiye",
+   "title": "Sarı Şemsiye",
+   "origin": "orijinal",
+   "byline": "Original",
+   "ageMin": 5,
+   "ageMax": 6,
+   "minutes": 4,
+   "summary": "Duru sarı şemsiyesini manava verir. Şemsiye o gün elden ele dolaşır ve ertesi gün köşeden hiç beklenmedik biriyle döner.",
+   "shelves": [],
+   "cover": "original-sari-semsiye",
+   "coverFocus": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "coverCredit": "Kapak: MagicPaper.",
+   "attribution": "MagicPaper Original.",
+   "soft": {
+    "pages": [
+     "Yağmur birden bastırdı. Duru'nun sarı bir şemsiyesi vardı.\n\nManavın şemsiyesi yoktu, elma kasaları ise dışarıdaydı.",
+     "\"Al,\" dedi Duru. \"Benim evim yakın.\"\n\nEvi yakındı ama yine de ıslandı.",
+     "Manav bütün kasaları içeri taşıdı. O sırada postacı geçiyordu.\n\nPostacı çantasını ceketinin altına saklamıştı.",
+     "Şemsiye postacıya geçti. Bütün mektuplar evlerine kuru gitti.\n\nYalnız birinin köşesi biraz ıslandı.",
+     "Son kapının önünde bir köpek titriyordu.\n\nPostacı şemsiyeyi açık bıraktı, köpeğin üstüne yerleştirdi.",
+     "Yağmur dindi. Köpek şemsiyenin sapını ağzına aldı, yürüyüp gitti.",
+     "Ertesi gün okul çıkışında yine yağmur vardı. Duru kapıda kaldı.\n\nŞemsiyesinin nerede olduğunu bilmiyordu.",
+     "Köşeden sarı bir şemsiye döndü. Yere çok yakındı.\n\nBiraz daha yaklaştı. Altında dört pati vardı.",
+     "\"O benim şemsiyem!\" dedi Duru.\n\nKöpek kuyruğunu salladı ama sapı bırakmadı.",
+     "Eve birlikte yürüdüler. Şemsiyeyi köpek taşıdı.\n\nDuru sığmak için bütün yolu çömelerek gitti."
+    ],
+    "illustrations": [
+     {
+      "asset": "original-sari-semsiye-page-01",
+      "altText": "Yağmurda Duru sarı şemsiyesinin altında. Manav ıslanan elma kasalarını kollarıyla koruyor.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.36,
+       "focusX": 0.35
+      }
+     },
+     {
+      "asset": "original-sari-semsiye-page-02",
+      "altText": "Duru elleri başında, yağmurda gülerek evine koşuyor.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.41,
+       "focusX": 0.45
+      }
+     },
+     {
+      "asset": "original-sari-semsiye-page-03",
+      "altText": "Manav sarı şemsiyeyi tutuyor. Postacı çantasını ceketine bastırmış, yağmurda koşuyor.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.4,
+       "focusX": 0.5
+      }
+     },
+     {
+      "asset": "original-sari-semsiye-page-04",
+      "altText": "Postacı sarı şemsiyenin altında bir evin kapısına mektup bırakıyor.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.47,
+       "focusX": 0.5
+      }
+     },
+     {
+      "asset": "original-sari-semsiye-page-05",
+      "altText": "Postacı çömelmiş, sarı şemsiyeyi kapı önünde oturan ıslak köpeğin üstüne koyuyor.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.43,
+       "focusX": 0.55
+      }
+     },
+     {
+      "asset": "original-sari-semsiye-page-06",
+      "altText": "Yağmur dinmiş. Beyaz köpek sarı şemsiyenin sapını ağzında taşıyarak yürüyor.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.41,
+       "focusX": 0.55
+      }
+     },
+     {
+      "asset": "original-sari-semsiye-page-07",
+      "altText": "Duru okul kapısında, sırtında kırmızı çantasıyla elini yağmura uzatmış.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.34,
+       "focusX": 0.6
+      }
+     },
+     {
+      "asset": "original-sari-semsiye-page-08",
+      "altText": "Köşeden yere yakın, sarı bir şemsiye geliyor. Altında dört beyaz pati görünüyor.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.41,
+       "focusX": 0.4
+      }
+     },
+     {
+      "asset": "original-sari-semsiye-page-09",
+      "altText": "Köpek şemsiyenin sapını ağzında tutuyor. Duru gülerek şemsiyeye uzanmış.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.42,
+       "focusX": 0.5
+      }
+     },
+     {
+      "asset": "original-sari-semsiye-page-10",
+      "altText": "Köpek sarı şemsiyeyi taşıyor. Duru onun arkasında, şemsiyenin altında çömelerek yürüyor.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.4,
+       "focusX": 0.42
+      }
      }
     ]
    },
