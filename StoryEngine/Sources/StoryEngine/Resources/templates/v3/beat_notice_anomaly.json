@@ -1140,6 +1140,306 @@
       ],
       "lengthClass": "solo",
       "move": "a5_re_nas_02"
+    },
+    {
+      "id": "a5_di_nas_01",
+      "visual": [
+        {
+          "subject": "discovery",
+          "presence": "present",
+          "states": [
+            "found"
+          ]
+        }
+      ],
+      "visualReview": "reviewed",
+      "text": "Bir dinozor geçti ve {{child.name}}'in saçları havalandı. Dinozor koşmamıştı bile, yalnızca esnemişti. {{child.name}} saçını düzeltirken {{discovery.name}} dikkatini çekti.",
+      "requiredSlots": [
+        "child.name",
+        "discovery.name"
+      ],
+      "settingTags": [
+        "dinosaur"
+      ],
+      "lengthClass": "solo",
+      "move": "a5_di_nas_01"
+    },
+    {
+      "id": "a5_di_nas_02",
+      "visual": [
+        {
+          "subject": "discovery",
+          "presence": "present",
+          "states": [
+            "found"
+          ]
+        }
+      ],
+      "visualReview": "reviewed",
+      "text": "{{child.name}} bir ayak izinin içine oturmuş, burasının kaç kişilik olduğunu hesaplıyordu. Dört çocuk sığardı, bir de kedi. Beşinci çocuğa yer ararken {{discovery.name}} gözüne çarptı.",
+      "requiredSlots": [
+        "child.name",
+        "discovery.name"
+      ],
+      "settingTags": [
+        "dinosaur"
+      ],
+      "discoveryTraits": [
+        "isVisible"
+      ],
+      "lengthClass": "solo",
+      "move": "a5_di_nas_02"
+    },
+    {
+      "id": "a5_di_nas_03",
+      "visual": [
+        {
+          "subject": "discovery",
+          "presence": "present",
+          "states": [
+            "found"
+          ]
+        }
+      ],
+      "visualReview": "reviewed",
+      "text": "Uzun boyunlu dinozorlar aynı ağacı iki yandan yiyordu. Yapraklar bitince burun buruna geldiler. {{child.name}} buna gülerken, dallardan biri kalktı ve arkasında {{discovery.name}} göründü.",
+      "requiredSlots": [
+        "child.name",
+        "discovery.name"
+      ],
+      "settingTags": [
+        "dinosaur"
+      ],
+      "discoveryTraits": [
+        "isVisible"
+      ],
+      "lengthClass": "solo",
+      "move": "a5_di_nas_03"
+    },
+    {
+      "id": "a5_pi_nas_01",
+      "visual": [
+        {
+          "subject": "discovery",
+          "presence": "present",
+          "states": [
+            "found"
+          ]
+        }
+      ],
+      "visualReview": "reviewed",
+      "text": "{{child.name}} başına kâğıttan bir korsan şapkası takmıştı. Şapkanın önü sürekli gözüne iniyordu. Onu bir parmağıyla kaldırdı ve kalkan şapkanın altından {{discovery.name}} göründü.",
+      "requiredSlots": [
+        "child.name",
+        "discovery.name"
+      ],
+      "settingTags": [
+        "pirate"
+      ],
+      "discoveryTraits": [
+        "isVisible"
+      ],
+      "lengthClass": "solo",
+      "move": "a5_pi_nas_01"
+    },
+    {
+      "id": "a5_pi_nas_02",
+      "visual": [
+        {
+          "subject": "discovery",
+          "presence": "present",
+          "states": [
+            "found"
+          ]
+        }
+      ],
+      "visualReview": "reviewed",
+      "text": "Korsanlar bir şarkıyı baştan söylüyordu, çünkü herkes başka bir sözü biliyordu. {{child.name}} her sözü \"yo ho\" ile değiştirdi. İkinci \"yo ho\"da {{discovery.name}} dikkatini çekti.",
+      "requiredSlots": [
+        "child.name",
+        "discovery.name"
+      ],
+      "settingTags": [
+        "pirate"
+      ],
+      "lengthClass": "solo",
+      "move": "a5_pi_nas_02"
+    },
+    {
+      "id": "a5_pi_nas_03",
+      "visual": [
+        {
+          "subject": "discovery",
+          "presence": "present",
+          "states": [
+            "found"
+          ]
+        }
+      ],
+      "visualReview": "reviewed",
+      "text": "{{child.name}} elindeki dürbünle her şeye büyük büyük bakıyordu. Bir martının gagası kapı kadardı. Dürbünü biraz sola çevirdi. Orada {{discovery.name}} vardı.",
+      "requiredSlots": [
+        "child.name",
+        "discovery.name"
+      ],
+      "settingTags": [
+        "pirate"
+      ],
+      "discoveryTraits": [
+        "isVisible"
+      ],
+      "lengthClass": "solo",
+      "move": "a5_pi_nas_03"
+    },
+    {
+      "id": "a5_ca_nas_01",
+      "visual": [
+        {
+          "subject": "discovery",
+          "presence": "present",
+          "states": [
+            "found"
+          ]
+        }
+      ],
+      "visualReview": "reviewed",
+      "text": "Kasabanın arabaları sıra sıra dizilmiş, kim daha iyi parlıyor diye birbirine bakıyordu. {{child.name}} birinin kapısında kendi yüzünü gördü, yüzü yamuktu. Yamuk yüzünün arkasında {{discovery.name}} vardı.",
+      "requiredSlots": [
+        "child.name",
+        "discovery.name"
+      ],
+      "settingTags": [
+        "car"
+      ],
+      "discoveryTraits": [
+        "isVisible"
+      ],
+      "lengthClass": "solo",
+      "move": "a5_ca_nas_01"
+    },
+    {
+      "id": "a5_ca_nas_02",
+      "visual": [
+        {
+          "subject": "discovery",
+          "presence": "present",
+          "states": [
+            "found"
+          ]
+        }
+      ],
+      "visualReview": "reviewed",
+      "text": "{{child.name}} tekerlek izlerinin üstünden ip cambazı gibi yürüyordu. Sağa düşmedi, sola düşmedi. İz birden bitince ayağı havada kaldı. Tam orada {{discovery.name}} dikkatini çekti.",
+      "requiredSlots": [
+        "child.name",
+        "discovery.name"
+      ],
+      "settingTags": [
+        "car"
+      ],
+      "lengthClass": "solo",
+      "move": "a5_ca_nas_02"
+    },
+    {
+      "id": "a5_ca_nas_03",
+      "visual": [
+        {
+          "subject": "discovery",
+          "presence": "present",
+          "states": [
+            "found"
+          ]
+        }
+      ],
+      "visualReview": "reviewed",
+      "text": "Bir araba silecekleriyle selam veriyordu, bir sağa bir sola. {{child.name}} kollarını silecek yaptı ve aynı selamı geri gönderdi. Kollarını indirince {{discovery.name}} gözüne çarptı.",
+      "requiredSlots": [
+        "child.name",
+        "discovery.name"
+      ],
+      "settingTags": [
+        "car"
+      ],
+      "discoveryTraits": [
+        "isVisible"
+      ],
+      "lengthClass": "solo",
+      "move": "a5_ca_nas_03"
+    },
+    {
+      "id": "a5_pa_nas_01",
+      "visual": [
+        {
+          "subject": "discovery",
+          "presence": "present",
+          "states": [
+            "found"
+          ]
+        }
+      ],
+      "visualReview": "reviewed",
+      "text": "Sarayda herkes birbirine eğilerek selam veriyordu. {{child.name}} bir şövalye heykeline bile eğildi. Heykel selam vermedi. {{child.name}} doğrulurken heykelin ayağının dibinde {{discovery.name}} göründü.",
+      "requiredSlots": [
+        "child.name",
+        "discovery.name"
+      ],
+      "settingTags": [
+        "palace"
+      ],
+      "discoveryTraits": [
+        "isVisible"
+      ],
+      "lengthClass": "solo",
+      "move": "a5_pa_nas_01"
+    },
+    {
+      "id": "a5_pa_nas_02",
+      "visual": [
+        {
+          "subject": "discovery",
+          "presence": "present",
+          "states": [
+            "found"
+          ]
+        }
+      ],
+      "visualReview": "reviewed",
+      "text": "{{child.name}} kraliçenin en uzun pelerinini taşıyordu. Kraliçe köşeyi dönmüştü, pelerinin ucu hâlâ buradaydı. {{child.name}} ucu bırakıp yetişmeye çalıştı. Tam o sırada {{discovery.name}} dikkatini çekti.",
+      "requiredSlots": [
+        "child.name",
+        "discovery.name"
+      ],
+      "settingTags": [
+        "palace"
+      ],
+      "lengthClass": "solo",
+      "move": "a5_pa_nas_02"
+    },
+    {
+      "id": "a5_pa_nas_03",
+      "visual": [
+        {
+          "subject": "discovery",
+          "presence": "present",
+          "states": [
+            "found"
+          ]
+        }
+      ],
+      "visualReview": "reviewed",
+      "text": "Borazancı her gelen için bir ses çalıyordu. Kedi geçti, \"tüü.\" {{child.name}} geçti, \"tüü tüü.\" Sonra kimse geçmedi ama borazan yine çaldı. {{child.name}} dönüp bakınca {{discovery.name}} gözüne çarptı.",
+      "requiredSlots": [
+        "child.name",
+        "discovery.name"
+      ],
+      "settingTags": [
+        "palace"
+      ],
+      "discoveryTraits": [
+        "isVisible"
+      ],
+      "lengthClass": "solo",
+      "move": "a5_pa_nas_03"
     }
   ],
   "lengthClasses": {

@@ -112,7 +112,8 @@ final class WorldLineTests: XCTestCase {
         }
     }
 
-    private static let finishedWorlds = ["space", "sea", "sports", "nature", "city", "country", "history"]
+    private static let finishedWorlds = ["space", "sea", "sports", "nature", "city", "country", "history",
+        "dinosaur", "pirate", "car", "palace"]
 
     /// Biten dünya orta sayfalarda da konuşuyor: her yaşta, sayfanın her
     /// uzunluğunda en az üç satır (25 Aralık 2026).

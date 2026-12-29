@@ -388,6 +388,126 @@
       ],
       "lengthClass": "paired",
       "move": "a3_re_obp_02"
+    },
+    {
+      "id": "a3_di_obp_01",
+      "text": "Ama koca bir yaprak her şeyin üstünü örttü.",
+      "requiredSlots": [],
+      "settingTags": [
+        "dinosaur"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_di_obp_01"
+    },
+    {
+      "id": "a3_di_obp_02",
+      "text": "Ama yer güm güm sallanıyordu. Hiçbir şey yerinde durmuyordu.",
+      "requiredSlots": [],
+      "settingTags": [
+        "dinosaur"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_di_obp_02"
+    },
+    {
+      "id": "a3_di_obp_03",
+      "text": "Ama önlerinde kocaman bir dinozor uyuyordu. Yol onun altındaydı.",
+      "requiredSlots": [],
+      "settingTags": [
+        "dinosaur"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_di_obp_03"
+    },
+    {
+      "id": "a3_pi_obp_01",
+      "text": "Ama halatlar birbirine dolaşmıştı. Ucu hiçbir yerde yoktu.",
+      "requiredSlots": [],
+      "settingTags": [
+        "pirate"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_pi_obp_01"
+    },
+    {
+      "id": "a3_pi_obp_02",
+      "text": "Ama martılar bağırıyordu. Kimse kimseyi duymuyordu.",
+      "requiredSlots": [],
+      "settingTags": [
+        "pirate"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_pi_obp_02"
+    },
+    {
+      "id": "a3_pi_obp_03",
+      "text": "Ama önlerinde kocaman, ağır bir sandık duruyordu.",
+      "requiredSlots": [],
+      "settingTags": [
+        "pirate"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_pi_obp_03"
+    },
+    {
+      "id": "a3_ca_obp_01",
+      "text": "Ama önlerinde kocaman bir su birikintisi vardı.",
+      "requiredSlots": [],
+      "settingTags": [
+        "car"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_ca_obp_01"
+    },
+    {
+      "id": "a3_ca_obp_02",
+      "text": "Ama herkes birden korna çaldı. Düt, düt, düt!",
+      "requiredSlots": [],
+      "settingTags": [
+        "car"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_ca_obp_02"
+    },
+    {
+      "id": "a3_ca_obp_03",
+      "text": "Ama yol kapalıydı. Ortada bir sürü kutu duruyordu.",
+      "requiredSlots": [],
+      "settingTags": [
+        "car"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_ca_obp_03"
+    },
+    {
+      "id": "a3_pa_obp_01",
+      "text": "Ama sarayda bir sürü kapı vardı. Hangisiydi?",
+      "requiredSlots": [],
+      "settingTags": [
+        "palace"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_pa_obp_01"
+    },
+    {
+      "id": "a3_pa_obp_02",
+      "text": "Ama pelerin çok uzundu. Herkes üstüne basıyordu.",
+      "requiredSlots": [],
+      "settingTags": [
+        "palace"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_pa_obp_02"
+    },
+    {
+      "id": "a3_pa_obp_03",
+      "text": "Ama kral uyuyordu. Kimse gürültü yapamazdı.",
+      "requiredSlots": [],
+      "settingTags": [
+        "palace"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_pa_obp_03"
     }
   ]
 }

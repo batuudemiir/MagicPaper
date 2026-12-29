@@ -724,6 +724,177 @@
       "natureRequire": [
         "person"
       ]
+    },
+    {
+      "id": "a9_di_fas_01",
+      "text": "{{child.name}} dallardan bir köprü kurdu. Ölçüsü doğruydu, düğümleri de sağlamdı. Bir yavru dinozor köprüyü çok beğendi ve ortasından yemeye başladı. {{child.name}} onu itemezdi, itse de yerinden oynamazdı. Yarım köprüye baktı, güldü ve dalları yemedikleri ağaçtan seçmeye karar verdi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "dinosaur"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_di_fas_01"
+    },
+    {
+      "id": "a9_di_fas_02",
+      "text": "İlk planı büyüklerin gücüne dayanıyordu. {{child.name}} yolu yapraklarla işaretledi, dinozor yaprakları izleyip itecekti. Dinozor yaprakları izledi, evet, ama teker teker yiyerek. Sonuncuyu yuttuktan sonra teşekkür eder gibi başını eğip gitti. Yerde ne yaprak kalmıştı ne plan.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "dinosaur"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_di_fas_02"
+    },
+    {
+      "id": "a9_di_fas_03",
+      "text": "{{child.name}} büyük bir taşı yuvarlamak istedi. İtti, çekti, altını kazdı. Taş sonunda kıpırdadı ama yanlış yana. Yuvarlanıp kendi açtığı çukura oturdu ve artık hiç kıpırdamaz oldu. {{child.name}} üstüne çıkıp oturdu. En azından manzarası güzeldi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "dinosaur"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_di_fas_03"
+    },
+    {
+      "id": "a9_pi_fas_01",
+      "text": "{{child.name}} üç halatı birden çekmesi için tayfaya işaret verdi. Biri \"çek\" sandı, biri \"bırak\", biri de \"yemek hazır\". Yelken yarıya kadar açıldı ve herkesin üstüne indi. Altından sesler geliyordu. En yüksek ses, \"Bence çok iyi gidiyoruz!\" diyordu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "pirate"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_pi_fas_01"
+    },
+    {
+      "id": "a9_pi_fas_02",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "Şifrenin anahtarı bayrak sırası olmalıydı. {{child.name}} bayrakları tek tek yazdı, harflere çevirdi, okudu: \"Çoraplar kurudu.\" Bu bir şifre değildi, çamaşır günüydü. {{companion.name}} gidip çoraplarını topladı. {{child.name}} listenin başına döndü ve bayrak ipini çamaşır ipinden ayırdı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "settingTags": [
+        "pirate"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_pi_fas_02"
+    },
+    {
+      "id": "a9_pi_fas_03",
+      "text": "{{child.name}} yönü yıldız gibi sabit bir şeye göre belirlemek istedi ve parlak bir nokta seçti. On dakika yürüdüler, nokta da yürüdü. Sonunda bunun bir korsanın cilalı küpesi olduğu anlaşıldı. Korsan özür diledi, {{child.name}} kendine daha yavaş bir işaret aradı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "pirate"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_pi_fas_03"
+    },
+    {
+      "id": "a9_ca_fas_01",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} motoru çalıştıracak sırayı buldu: mavi düğme, kırmızı düğme, uzun kol. Motor çalıştı, tam üç saniye. Sonra içinden bir tık sesi, ardından bir de toz bulutu çıktı. {{companion.name}} saygıyla sessiz kaldı. {{child.name}} yüzünü silince yalnızca gözlerinin çevresi temizdi.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "settingTags": [
+        "car"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_ca_fas_01"
+    },
+    {
+      "id": "a9_ca_fas_02",
+      "text": "{{child.name}} yolu kısaltmak için iki tepenin arasından geçmeyi önerdi. Haritada kısacıktı. Haritada olmayan şey çamurdu. Yarım saat sonra bir tepeye bile varmamışlardı, ama çamurdan çok güzel bir tekerlek izi çıkmıştı. {{child.name}} izin üstünden atlayıp geri döndü.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "car"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_ca_fas_02"
+    },
+    {
+      "id": "a9_ca_fas_03",
+      "text": "{{child.name}} iki parçayı vida yerine bantla tutturdu. Bant ilk dakikada iyi dayandı, ikinci dakikada düşünmeye başladı, üçüncüde bıraktı. Parça yere düştü ve yuvarlanıp bir dolabın altına girdi. Eğilip bakınca orada daha önceki denemelerin parçalarını da buldular.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "car"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_ca_fas_03"
+    },
+    {
+      "id": "a9_pa_fas_01",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} soruyu en resmî haliyle sordu. Soru saraydan geçti, ağızdan ağıza dolaştı ve cevap akşama doğru geldi: \"Evet, limonlu olsun.\" Demek yolda bir yerde soru pastaya dönüşmüştü. {{companion.name}} pastayı kabul etti. {{child.name}} bu kez soruyu kendisi götürmeye karar verdi.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "settingTags": [
+        "palace"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_pa_fas_01"
+    },
+    {
+      "id": "a9_pa_fas_02",
+      "text": "Eski plana göre duvarın arkasında gizli bir oda vardı. {{child.name}} duvara tıklattı, dinledi, saydı. İçeriden biri de tıklattı. Bir dolap açıldı ve aşçı başını uzattı: \"Kiler dolu, sıraya girin.\" Gizli oda dedikleri, meğer peynir dolabıymış.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "palace"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_pa_fas_02"
+    },
+    {
+      "id": "a9_pa_fas_03",
+      "text": "{{child.name}} iki inatçı nazırı aynı masaya oturttu. İkisi de sırayla konuşacaktı. Biri sözünü bitirmedi, öbürü beklemedi, çay soğudu. Yarım saat sonra masada iki ayrı liste ve tek bir ortak madde vardı: \"Çay soğuk.\" {{child.name}} bunu bir başlangıç saydı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "palace"
+      ],
+      "lengthClass": "solo",
+      "move": "a9_pa_fas_03"
     }
   ]
 }

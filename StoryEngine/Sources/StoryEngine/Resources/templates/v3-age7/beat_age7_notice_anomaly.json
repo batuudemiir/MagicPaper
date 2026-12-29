@@ -1106,6 +1106,303 @@
       "natureRequire": [
         "person"
       ]
+    },
+    {
+      "id": "a7_di_nas_01",
+      "visual": [
+        {
+          "subject": "discovery",
+          "presence": "present",
+          "states": [
+            "found"
+          ]
+        }
+      ],
+      "visualReview": "reviewed",
+      "text": "{{child.name}} bir dinozorun adımlarını saydı. O bir adım attığında kendisi on iki adım atıyordu. Tam on birincide durdu, çünkü {{discovery.name}} dikkatini çekmişti. Dinozor bekledi mi, beklemedi mi, göremedi.",
+      "requiredSlots": [
+        "child.name",
+        "discovery.name"
+      ],
+      "settingTags": [
+        "dinosaur"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_di_nas_01"
+    },
+    {
+      "id": "a7_di_nas_02",
+      "visual": [
+        {
+          "subject": "discovery",
+          "presence": "present",
+          "states": [
+            "found"
+          ]
+        }
+      ],
+      "visualReview": "reviewed",
+      "text": "Burada kuşların yerinde uzun boyunlar vardı. {{child.name}} başını kaldırıp bir dinozorun çiğnemesini izledi. Çenesi sağa gidiyor, sola gidiyordu. Bir yaprak düştü. Düştüğü yerde {{discovery.name}} vardı.",
+      "requiredSlots": [
+        "child.name",
+        "discovery.name"
+      ],
+      "settingTags": [
+        "dinosaur"
+      ],
+      "discoveryTraits": [
+        "isVisible"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_di_nas_02"
+    },
+    {
+      "id": "a7_di_nas_03",
+      "visual": [
+        {
+          "subject": "discovery",
+          "presence": "present",
+          "states": [
+            "found"
+          ]
+        }
+      ],
+      "visualReview": "reviewed",
+      "text": "{{child.name}} yere elini koydu. Uzaktan geçenlerin adımı avucunda duyuluyordu: önce ağır olanlar, sonra yavruların kıpır kıpır adımları. Elini kaldırdığında {{discovery.name}} gözüne çarptı.",
+      "requiredSlots": [
+        "child.name",
+        "discovery.name"
+      ],
+      "settingTags": [
+        "dinosaur"
+      ],
+      "discoveryTraits": [
+        "isVisible"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_di_nas_03"
+    },
+    {
+      "id": "a7_pi_nas_01",
+      "visual": [
+        {
+          "subject": "discovery",
+          "presence": "present",
+          "states": [
+            "found"
+          ]
+        }
+      ],
+      "visualReview": "reviewed",
+      "text": "{{child.name}} bir korsan için doğru yürüyüşü arıyordu. Bir omuz önde, bir adım uzun, bir adım kısa. Üçüncü turda ayakkabısının bağı çözüldü. Bağlamak için eğilince {{discovery.name}} gözüne çarptı.",
+      "requiredSlots": [
+        "child.name",
+        "discovery.name"
+      ],
+      "settingTags": [
+        "pirate"
+      ],
+      "discoveryTraits": [
+        "isVisible"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_pi_nas_01"
+    },
+    {
+      "id": "a7_pi_nas_02",
+      "visual": [
+        {
+          "subject": "discovery",
+          "presence": "present",
+          "states": [
+            "found"
+          ]
+        }
+      ],
+      "visualReview": "reviewed",
+      "text": "Direkteki bayrakta bir kurukafa değil, gülen bir balık vardı. {{child.name}} bunu kimin çizdiğini merak etti. Rüzgâr bayrağı çevirdi, balık sırtını döndü. {{child.name}} başını indirdiğinde {{discovery.name}} dikkatini çekti.",
+      "requiredSlots": [
+        "child.name",
+        "discovery.name"
+      ],
+      "settingTags": [
+        "pirate"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_pi_nas_02"
+    },
+    {
+      "id": "a7_pi_nas_03",
+      "visual": [
+        {
+          "subject": "discovery",
+          "presence": "present",
+          "states": [
+            "found"
+          ]
+        }
+      ],
+      "visualReview": "reviewed",
+      "text": "Yaşlı bir korsan aynı masalı üçüncü kez anlatıyordu ve balık her seferinde büyüyordu. {{child.name}} dördüncüye kalmadan ayağa kalktı. Daha iki adım atmıştı ki {{discovery.name}} dikkatini çekti.",
+      "requiredSlots": [
+        "child.name",
+        "discovery.name"
+      ],
+      "settingTags": [
+        "pirate"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_pi_nas_03"
+    },
+    {
+      "id": "a7_ca_nas_01",
+      "visual": [
+        {
+          "subject": "discovery",
+          "presence": "present",
+          "states": [
+            "found"
+          ]
+        }
+      ],
+      "visualReview": "reviewed",
+      "text": "{{child.name}} arabaların nasıl konuştuğunu çözmek üzereydi. Bir kısa korna \"selam\", iki kısa korna \"önden buyur\" demekti. Üç kısa kornanın ne olduğunu henüz bilmiyordu. Biri tam öyle çaldı. Dönüp bakınca {{discovery.name}} dikkatini çekti.",
+      "requiredSlots": [
+        "child.name",
+        "discovery.name"
+      ],
+      "settingTags": [
+        "car"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_ca_nas_01"
+    },
+    {
+      "id": "a7_ca_nas_02",
+      "visual": [
+        {
+          "subject": "discovery",
+          "presence": "present",
+          "states": [
+            "found"
+          ]
+        }
+      ],
+      "visualReview": "reviewed",
+      "text": "Yağ kutusunun üstünde bir damla gökkuşağı gibi parlıyordu. {{child.name}} başını sağa eğince mor, sola eğince yeşil oldu. Biraz daha eğilince renkler bitti. Bittiği yerde {{discovery.name}} vardı.",
+      "requiredSlots": [
+        "child.name",
+        "discovery.name"
+      ],
+      "settingTags": [
+        "car"
+      ],
+      "discoveryTraits": [
+        "isVisible"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_ca_nas_02"
+    },
+    {
+      "id": "a7_ca_nas_03",
+      "visual": [
+        {
+          "subject": "discovery",
+          "presence": "present",
+          "states": [
+            "found"
+          ]
+        }
+      ],
+      "visualReview": "reviewed",
+      "text": "Burada herkes ağır ağır giderdi, acele eden bir tek rüzgârdı. {{child.name}} bir kâğıt külahın yuvarlanışını izledi. Külah durdu, bir şeye dayanmıştı. {{child.name}} yaklaştı ve {{discovery.name}} gözüne çarptı.",
+      "requiredSlots": [
+        "child.name",
+        "discovery.name"
+      ],
+      "settingTags": [
+        "car"
+      ],
+      "discoveryTraits": [
+        "isVisible"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_ca_nas_03"
+    },
+    {
+      "id": "a7_pa_nas_01",
+      "visual": [
+        {
+          "subject": "discovery",
+          "presence": "present",
+          "states": [
+            "found"
+          ]
+        }
+      ],
+      "visualReview": "reviewed",
+      "text": "Sarayın portrelerinde herkes çok ciddiydi, yalnız biri gülmemek için dudağını ısırıyordu. {{child.name}} onun neye baktığını merak etti ve aynı yöne döndü. Resimdeki kişinin baktığı yerde {{discovery.name}} vardı.",
+      "requiredSlots": [
+        "child.name",
+        "discovery.name"
+      ],
+      "settingTags": [
+        "palace"
+      ],
+      "discoveryTraits": [
+        "isVisible"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_pa_nas_01"
+    },
+    {
+      "id": "a7_pa_nas_02",
+      "visual": [
+        {
+          "subject": "discovery",
+          "presence": "present",
+          "states": [
+            "found"
+          ]
+        }
+      ],
+      "visualReview": "reviewed",
+      "text": "{{child.name}} tahta oturmayı denemişti. Ayakları yere değmiyor, sırtlığı ise konuşurken gıcırdıyordu. Kral olmak rahat bir iş değildi. Aşağı kayarken {{discovery.name}} gözüne çarptı.",
+      "requiredSlots": [
+        "child.name",
+        "discovery.name"
+      ],
+      "settingTags": [
+        "palace"
+      ],
+      "discoveryTraits": [
+        "isVisible"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_pa_nas_02"
+    },
+    {
+      "id": "a7_pa_nas_03",
+      "visual": [
+        {
+          "subject": "discovery",
+          "presence": "present",
+          "states": [
+            "found"
+          ]
+        }
+      ],
+      "visualReview": "reviewed",
+      "text": "Sarayda her saat başı bir geçit yapılıyordu: on borazan, iki kedi, bir aşçı. {{child.name}} geçidin en sonuna katıldı. Öndekiler köşeyi dönerken o dönmedi. {{discovery.name}} dikkatini çekmişti.",
+      "requiredSlots": [
+        "child.name",
+        "discovery.name"
+      ],
+      "settingTags": [
+        "palace"
+      ],
+      "lengthClass": "solo",
+      "move": "a7_pa_nas_03"
     }
   ]
 }

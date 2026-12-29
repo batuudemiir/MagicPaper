@@ -113,6 +113,13 @@ Sıradaki: Denizin altı'nı genişletmek; 3-4'te Meslekler (meslek olay örgüs
 - Özel gün masalı devam ettirilmez (`origin.occasionID`), hatırlama cümlesi almaz; yıldız ve rozet her masal gibi.
 - Metinler taslak, Batuhan okuyacak.
 
+**İkinci tur (26 Aralık 2026).**
+
+- **7-8 ve 9-10:** doğum günü ve okulun ilk günü macera, yeni kardeş uyku öncesi. İlk düşen diş yalnızca 7-8'de; 9-10'da ilk diş düşmez.
+- **Takvim günleri, dört yaşta da, macerada:** Dünya Masal Günü (19-22 Mart), 23 Nisan (19-25 Nisan), yaz tatili (27 Haziran-31 Ağustos), okula dönüş (1-20 Eylül). Ebeveyn eklemez, kayıt tutulmaz, zamanı gelince görünür (`CalendarDays`). Çocuğun kendi günü önce gelir; "Okulun ilk günü" etkinse "Okula dönüş" gösterilmez. 18 Mart, 15 Temmuz ve 10 Kasım'da takvim günü yok. Geri sayım, bildirim ve tarihe bağlı rozet yok.
+- **Motor:** yeni masallarda günün satırları yalnız ilk ve son sayfada değil, karar ve başarma sayfalarında da var. `settingTags` günü yerine bağlar: yaz masalı Ay Kıyısı'nda geçmez.
+- 23 yeni blueprint, 258 satır. Toplam 31 blueprint, 8 gün.
+
 ### E7: Yetkiler
 
 Masal yazma `EntitlementPolicy.decide`'dan geçer. Eski masallar, kahraman, hafıza ve harita her zaman açık. Paywall yalnızca gerçekten açık olanı satar. Ödeme turu kararına bağlı; `docs/YAYIN.md`.

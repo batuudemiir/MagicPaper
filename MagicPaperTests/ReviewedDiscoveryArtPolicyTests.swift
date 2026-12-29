@@ -7,8 +7,8 @@ final class ReviewedDiscoveryArtPolicyTests: XCTestCase {
         let policy = try XCTUnwrap(ReviewedDiscoveryArtPolicy.bundled)
         let catalog = try ContentCatalogLoader().load().catalog
         XCTAssertEqual(policy.entries.count, 20)
-        XCTAssertEqual(policy.sources.count, 145)
-        XCTAssertEqual(policy.pairedSources.count, 33)
+        XCTAssertEqual(policy.sources.count, 197)
+        XCTAssertEqual(policy.pairedSources.count, 45)
         XCTAssertEqual(policy.pairedBlueprintIDs.count, 4)
         for entry in policy.entries {
             let object = try XCTUnwrap(catalog.objects.first { $0.id.rawValue == entry.asset.subjectID })
@@ -150,6 +150,13 @@ final class ReviewedDiscoveryArtPolicyTests: XCTestCase {
         let policy = try XCTUnwrap(ReviewedDiscoveryArtPolicy.load(data: Data(contentsOf: url)) { _, _ in true })
         XCTAssertEqual(policy.entries.count, 20)
         XCTAssertEqual(policy.sources.count, 20)
+    }
+
+    func testWaveFourManifestRemainsReadable() throws {
+        let url = try XCTUnwrap(Bundle.main.url(forResource: "reviewed-discovery-art-wave4-v2", withExtension: "json"))
+        let policy = try XCTUnwrap(ReviewedDiscoveryArtPolicy.load(data: Data(contentsOf: url)) { _, _ in true })
+        XCTAssertEqual(policy.entries.count, 20)
+        XCTAssertEqual(policy.sources.count, 145)
     }
 
     /// 25 Aralık 2026: havuza yeni ilk sayfa satırları eklenince resimler sessizce kaybolmuştu.
@@ -366,7 +373,7 @@ final class ReviewedDiscoveryArtPolicyTests: XCTestCase {
         objectJSON["description"] = "Changed canonical description"
         let changedBell = try JSONDecoder().decode(CatalogObject.self,
             from: JSONSerialization.data(withJSONObject: objectJSON))
-        XCTAssertEqual(policy.sources.count, 145)
+        XCTAssertEqual(policy.sources.count, 197)
         XCTAssertEqual(policy.recalls.count, 38)
         for source in policy.sources where source.templateID != "corpus_3-4_notice_anomaly" || source.form == "solo" {
             let part = PageSourcePart(kind: .beatLine, sourceID: source.sourceID,

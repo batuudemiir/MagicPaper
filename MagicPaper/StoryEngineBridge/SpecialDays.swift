@@ -8,8 +8,16 @@ import StoryEngine
 /// bağlı olarak çocuğun Masal ailem'indeki bir kardeşin kimliği. Serbest metin
 /// yok, ad yazdırılmaz. Yalnızca cihazda, profil başına; hesapla eşitlenmez.
 /// Log'a tür dışında hiçbir şey düşmez.
+///
+/// 26 Aralık 2026'dan beri dört de takvim günü var: Dünya Masal Günü, 23 Nisan,
+/// yaz tatili ve okula dönüş. Bunları ebeveyn eklemez, tarihleri gelince
+/// kendiliğinden görünür (`CalendarDays`), hiçbir yerde saklanmaz.
 enum SpecialDayKind: String, Codable, CaseIterable, Identifiable {
     case birthday, firstSchoolDay, newSibling, firstLostTooth
+    case storyDay, childrensDay, summerHoliday, backToSchool
+
+    /// Çocuğun kendi günleri: ebeveynin ekleyebildikleri.
+    static let personal: [SpecialDayKind] = [.birthday, .firstSchoolDay, .newSibling, .firstLostTooth]
 
     var id: String { rawValue }
 
@@ -20,6 +28,10 @@ enum SpecialDayKind: String, Codable, CaseIterable, Identifiable {
         case .firstSchoolDay: return "occasion_first_school_day"
         case .newSibling: return "occasion_new_sibling"
         case .firstLostTooth: return "occasion_first_lost_tooth"
+        case .storyDay: return "occasion_story_day"
+        case .childrensDay: return "occasion_childrens_day"
+        case .summerHoliday: return "occasion_summer_holiday"
+        case .backToSchool: return "occasion_back_to_school"
         }
     }
 
@@ -34,6 +46,10 @@ enum SpecialDayKind: String, Codable, CaseIterable, Identifiable {
         case .firstSchoolDay: return "Okulun ilk günü"
         case .newSibling: return "Yeni kardeş"
         case .firstLostTooth: return "İlk düşen diş"
+        case .storyDay: return "Masal Günü"
+        case .childrensDay: return "23 Nisan"
+        case .summerHoliday: return "Yaz tatili"
+        case .backToSchool: return "Okula dönüş"
         }
     }
 
@@ -44,6 +60,10 @@ enum SpecialDayKind: String, Codable, CaseIterable, Identifiable {
         case .firstSchoolDay: return "Okulun ilk günü masalı"
         case .newSibling: return "Yeni kardeş masalı"
         case .firstLostTooth: return "İlk diş masalı"
+        case .storyDay: return "Masal Günü masalı"
+        case .childrensDay: return "23 Nisan masalı"
+        case .summerHoliday: return "Yaz tatili masalı"
+        case .backToSchool: return "Okula dönüş masalı"
         }
     }
 
@@ -53,6 +73,10 @@ enum SpecialDayKind: String, Codable, CaseIterable, Identifiable {
         case .firstSchoolDay: return "backpack"
         case .newSibling: return "figure.and.child.holdinghands"
         case .firstLostTooth: return "mouth"
+        case .storyDay: return "book"
+        case .childrensDay: return "flag"
+        case .summerHoliday: return "sun.max"
+        case .backToSchool: return "pencil.and.ruler"
         }
     }
 
@@ -145,6 +169,35 @@ enum SpecialDayWindow {
     }
 }
 
+/// The calendar's own days. Every one falls on the same dates each year, so no
+/// yearly table is needed. The summer holiday starts after the latest school
+/// report day and ends before going back; both edges are wide on purpose.
+///
+/// Nothing is counted down and nothing is lost: a story written for a day stays
+/// in the library, and no badge or sticker is tied to the date.
+enum CalendarDays {
+    /// Month and day, both ends included.
+    private static let windows: [(kind: SpecialDayKind, from: Int, through: Int)] = [
+        (.storyDay, 3_19, 3_22),
+        (.childrensDay, 4_19, 4_25),
+        (.summerHoliday, 6_27, 8_31),
+        (.backToSchool, 9_01, 9_20),
+    ]
+
+    /// 18 Mart, 15 Temmuz ve 10 Kasım: no calendar day is offered
+    /// (`docs/OZEL_GUN_TEMA_PLANI.md`, "Sessiz günler").
+    private static let quiet: Set<Int> = [3_18, 7_15, 11_10]
+
+    static func active(today: Date, timeZone: TimeZone = .current) -> [SpecialDayKind] {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = timeZone
+        let parts = calendar.dateComponents([.month, .day], from: today)
+        let day = (parts.month ?? 0) * 100 + (parts.day ?? 0)
+        guard !quiet.contains(day) else { return [] }
+        return windows.filter { $0.from <= day && day <= $0.through }.map(\.kind)
+    }
+}
+
 /// The special days on this device, per child: `UserDefaults`, one key each.
 struct SpecialDayStore {
     var defaults: UserDefaults = .standard
@@ -152,12 +205,12 @@ struct SpecialDayStore {
 
     private func key(_ profileID: UUID) -> String { Self.keyPrefix + profileID.uuidString }
 
-    /// In the order of `SpecialDayKind.allCases`. An unreadable list reads as
+    /// In the order of `SpecialDayKind.personal`. An unreadable list reads as
     /// empty: a lost special day only means one chip fewer.
     func days(for profileID: UUID) -> [SpecialDay] {
         guard let data = defaults.data(forKey: key(profileID)),
               let days = try? JSONDecoder().decode([SpecialDay].self, from: data) else { return [] }
-        return SpecialDayKind.allCases.compactMap { kind in days.first { $0.kind == kind } }
+        return SpecialDayKind.personal.compactMap { kind in days.first { $0.kind == kind } }
     }
 
     /// One per kind: saving a kind replaces its earlier record.
@@ -176,9 +229,14 @@ struct SpecialDayStore {
         defaults.removeObject(forKey: key(profileID))
     }
 
-    /// The days to offer as chips today.
+    /// The days to offer as chips today: the child's own first, then the
+    /// calendar's. A child starting school is not also going back to it.
     func activeKinds(for profileID: UUID, today: Date = Date(), timeZone: TimeZone = .current) -> [SpecialDayKind] {
-        days(for: profileID).filter { SpecialDayWindow.isActive($0, today: today, timeZone: timeZone) }.map(\.kind)
+        let own = days(for: profileID)
+            .filter { SpecialDayWindow.isActive($0, today: today, timeZone: timeZone) }.map(\.kind)
+        let shared = CalendarDays.active(today: today, timeZone: timeZone)
+            .filter { !($0 == .backToSchool && own.contains(.firstSchoolDay)) }
+        return own + shared
     }
 
     private func write(_ days: [SpecialDay], for profileID: UUID) {

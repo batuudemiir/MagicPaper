@@ -1485,6 +1485,510 @@
       ],
       "lengthClass": "paired",
       "move": "a3_re_nap_02"
+    },
+    {
+      "id": "a3_di_nas_01",
+      "visual": [
+        {
+          "subject": "discovery",
+          "presence": "present",
+          "states": [
+            "found"
+          ]
+        }
+      ],
+      "visualReview": "reviewed",
+      "text": "Güm, güm! Uzakta kocaman bir dinozor yürüyordu. {{child.name}} onun gibi yürüdü. Sonra {{discovery.name}} gözüne çarptı.",
+      "requiredSlots": [
+        "child.name",
+        "discovery.name"
+      ],
+      "settingTags": [
+        "dinosaur"
+      ],
+      "discoveryTraits": [
+        "isVisible"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_di_nas_01"
+    },
+    {
+      "id": "a3_di_nas_02",
+      "visual": [
+        {
+          "subject": "discovery",
+          "presence": "present",
+          "states": [
+            "found"
+          ]
+        }
+      ],
+      "visualReview": "reviewed",
+      "text": "Yapraklar burada şemsiye kadardı. {{child.name}} birinin altına girdi. Oradan bakarken {{discovery.name}} dikkatini çekti.",
+      "requiredSlots": [
+        "child.name",
+        "discovery.name"
+      ],
+      "settingTags": [
+        "dinosaur"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_di_nas_02"
+    },
+    {
+      "id": "a3_di_nas_03",
+      "visual": [
+        {
+          "subject": "discovery",
+          "presence": "present",
+          "states": [
+            "found"
+          ]
+        }
+      ],
+      "visualReview": "reviewed",
+      "text": "Uzun boyunlu bir dinozor yaprak yiyordu. Hart, hurt! {{child.name}} ona güldü. Derken {{discovery.name}} dikkatini çekti.",
+      "requiredSlots": [
+        "child.name",
+        "discovery.name"
+      ],
+      "settingTags": [
+        "dinosaur"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_di_nas_03"
+    },
+    {
+      "id": "a3_di_nap_01",
+      "visual": [],
+      "visualReview": "reviewed",
+      "text": "Güm, güm! {{child.name}} dinozor gibi yürüyordu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "dinosaur"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_di_nap_01"
+    },
+    {
+      "id": "a3_di_nap_02",
+      "visual": [],
+      "visualReview": "reviewed",
+      "text": "{{child.name}} bir dinozora el salladı. Dinozor kuyruğunu salladı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "dinosaur"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_di_nap_02"
+    },
+    {
+      "id": "a3_di_nap_03",
+      "visual": [
+        {
+          "subject": "discovery",
+          "presence": "present",
+          "states": [
+            "found"
+          ]
+        }
+      ],
+      "visualReview": "reviewed",
+      "text": "Yer hafifçe titredi. {{child.name}} bakınca {{discovery.name}} gördü.",
+      "requiredSlots": [
+        "child.name",
+        "discovery.name"
+      ],
+      "settingTags": [
+        "dinosaur"
+      ],
+      "discoveryTraits": [
+        "isVisible"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_di_nap_03"
+    },
+    {
+      "id": "a3_pi_nas_01",
+      "visual": [
+        {
+          "subject": "discovery",
+          "presence": "present",
+          "states": [
+            "found"
+          ]
+        }
+      ],
+      "visualReview": "reviewed",
+      "text": "Bir korsan şapkası rüzgârda uçtu. {{child.name}} onu tuttu, başına koydu. Sonra {{discovery.name}} gözüne çarptı.",
+      "requiredSlots": [
+        "child.name",
+        "discovery.name"
+      ],
+      "settingTags": [
+        "pirate"
+      ],
+      "discoveryTraits": [
+        "isVisible"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_pi_nas_01"
+    },
+    {
+      "id": "a3_pi_nas_02",
+      "visual": [
+        {
+          "subject": "discovery",
+          "presence": "present",
+          "states": [
+            "found"
+          ]
+        }
+      ],
+      "visualReview": "reviewed",
+      "text": "\"Yo ho ho!\" diye bir şarkı geliyordu. {{child.name}} şarkıya katıldı. O sırada {{discovery.name}} dikkatini çekti.",
+      "requiredSlots": [
+        "child.name",
+        "discovery.name"
+      ],
+      "settingTags": [
+        "pirate"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_pi_nas_02"
+    },
+    {
+      "id": "a3_pi_nas_03",
+      "visual": [
+        {
+          "subject": "discovery",
+          "presence": "present",
+          "states": [
+            "found"
+          ]
+        }
+      ],
+      "visualReview": "reviewed",
+      "text": "{{child.name}} elini gözüne dürbün yaptı. Bir martı gördü, bir bayrak gördü. Derken {{discovery.name}} dikkatini çekti.",
+      "requiredSlots": [
+        "child.name",
+        "discovery.name"
+      ],
+      "settingTags": [
+        "pirate"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_pi_nas_03"
+    },
+    {
+      "id": "a3_pi_nap_01",
+      "visual": [],
+      "visualReview": "reviewed",
+      "text": "\"Yo ho ho!\" dedi {{child.name}}. Bugün o bir korsandı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "pirate"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_pi_nap_01"
+    },
+    {
+      "id": "a3_pi_nap_02",
+      "visual": [
+        {
+          "subject": "discovery",
+          "presence": "present",
+          "states": [
+            "found"
+          ]
+        }
+      ],
+      "visualReview": "reviewed",
+      "text": "{{child.name}} elini dürbün yaptı. Dürbünde {{discovery.name}} vardı.",
+      "requiredSlots": [
+        "child.name",
+        "discovery.name"
+      ],
+      "settingTags": [
+        "pirate"
+      ],
+      "discoveryTraits": [
+        "isVisible"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_pi_nap_02"
+    },
+    {
+      "id": "a3_pi_nap_03",
+      "visual": [],
+      "visualReview": "reviewed",
+      "text": "Korsan bayrağı pat pat ediyordu. {{child.name}} ona el salladı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "pirate"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_pi_nap_03"
+    },
+    {
+      "id": "a3_ca_nas_01",
+      "visual": [
+        {
+          "subject": "discovery",
+          "presence": "present",
+          "states": [
+            "found"
+          ]
+        }
+      ],
+      "visualReview": "reviewed",
+      "text": "Düt düt! Küçük bir araba geçti. {{child.name}} ona \"Düt!\" dedi. Sonra {{discovery.name}} gözüne çarptı.",
+      "requiredSlots": [
+        "child.name",
+        "discovery.name"
+      ],
+      "settingTags": [
+        "car"
+      ],
+      "discoveryTraits": [
+        "isVisible"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_ca_nas_01"
+    },
+    {
+      "id": "a3_ca_nas_02",
+      "visual": [
+        {
+          "subject": "discovery",
+          "presence": "present",
+          "states": [
+            "found"
+          ]
+        }
+      ],
+      "visualReview": "reviewed",
+      "text": "Tekerlekler dönüyordu, tıkır tıkır. {{child.name}} kollarını tekerlek gibi çevirdi. O sırada {{discovery.name}} dikkatini çekti.",
+      "requiredSlots": [
+        "child.name",
+        "discovery.name"
+      ],
+      "settingTags": [
+        "car"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_ca_nas_02"
+    },
+    {
+      "id": "a3_ca_nas_03",
+      "visual": [
+        {
+          "subject": "discovery",
+          "presence": "present",
+          "states": [
+            "found"
+          ]
+        }
+      ],
+      "visualReview": "reviewed",
+      "text": "Kırmızı araba, sarı araba, mavi araba. {{child.name}} renkleri saydı. Derken {{discovery.name}} dikkatini çekti.",
+      "requiredSlots": [
+        "child.name",
+        "discovery.name"
+      ],
+      "settingTags": [
+        "car"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_ca_nas_03"
+    },
+    {
+      "id": "a3_ca_nap_01",
+      "visual": [],
+      "visualReview": "reviewed",
+      "text": "Düt düt! Arabalar {{child.name}} için sırayla korna çaldı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "car"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_ca_nap_01"
+    },
+    {
+      "id": "a3_ca_nap_02",
+      "visual": [
+        {
+          "subject": "discovery",
+          "presence": "present",
+          "states": [
+            "found"
+          ]
+        }
+      ],
+      "visualReview": "reviewed",
+      "text": "Yerde tekerlek izleri vardı. {{child.name}} izlerin ucunda {{discovery.name}} gördü.",
+      "requiredSlots": [
+        "child.name",
+        "discovery.name"
+      ],
+      "settingTags": [
+        "car"
+      ],
+      "discoveryTraits": [
+        "isVisible"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_ca_nap_02"
+    },
+    {
+      "id": "a3_ca_nap_03",
+      "visual": [],
+      "visualReview": "reviewed",
+      "text": "Bir araba farını kırptı. {{child.name}} gözünü kırptı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "car"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_ca_nap_03"
+    },
+    {
+      "id": "a3_pa_nas_01",
+      "visual": [
+        {
+          "subject": "discovery",
+          "presence": "present",
+          "states": [
+            "found"
+          ]
+        }
+      ],
+      "visualReview": "reviewed",
+      "text": "Ta ta taaa! Bir borazan çaldı. {{child.name}} \"Ta ta taaa!\" diye karşılık verdi. Sonra {{discovery.name}} gözüne çarptı.",
+      "requiredSlots": [
+        "child.name",
+        "discovery.name"
+      ],
+      "settingTags": [
+        "palace"
+      ],
+      "discoveryTraits": [
+        "isVisible"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_pa_nas_01"
+    },
+    {
+      "id": "a3_pa_nas_02",
+      "visual": [
+        {
+          "subject": "discovery",
+          "presence": "present",
+          "states": [
+            "found"
+          ]
+        }
+      ],
+      "visualReview": "reviewed",
+      "text": "Kocaman bir kral pelerini asılıydı. {{child.name}} altından geçti, tünel gibiydi. O sırada {{discovery.name}} dikkatini çekti.",
+      "requiredSlots": [
+        "child.name",
+        "discovery.name"
+      ],
+      "settingTags": [
+        "palace"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_pa_nas_02"
+    },
+    {
+      "id": "a3_pa_nas_03",
+      "visual": [
+        {
+          "subject": "discovery",
+          "presence": "present",
+          "states": [
+            "found"
+          ]
+        }
+      ],
+      "visualReview": "reviewed",
+      "text": "Saraydaki kedi bile taç takmıştı. {{child.name}} ona eğilip selam verdi. Derken {{discovery.name}} dikkatini çekti.",
+      "requiredSlots": [
+        "child.name",
+        "discovery.name"
+      ],
+      "settingTags": [
+        "palace"
+      ],
+      "lengthClass": "solo",
+      "move": "a3_pa_nas_03"
+    },
+    {
+      "id": "a3_pa_nap_01",
+      "visual": [],
+      "visualReview": "reviewed",
+      "text": "Ta ta taaa! Borazan {{child.name}} için çalıyordu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "palace"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_pa_nap_01"
+    },
+    {
+      "id": "a3_pa_nap_02",
+      "visual": [
+        {
+          "subject": "discovery",
+          "presence": "present",
+          "states": [
+            "found"
+          ]
+        }
+      ],
+      "visualReview": "reviewed",
+      "text": "{{child.name}} eğilip selam verdi. Eğilince {{discovery.name}} gördü.",
+      "requiredSlots": [
+        "child.name",
+        "discovery.name"
+      ],
+      "settingTags": [
+        "palace"
+      ],
+      "discoveryTraits": [
+        "isVisible"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_pa_nap_02"
+    },
+    {
+      "id": "a3_pa_nap_03",
+      "visual": [],
+      "visualReview": "reviewed",
+      "text": "{{child.name}} peçeteden bir taç yaptı. Taç kulağına indi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "settingTags": [
+        "palace"
+      ],
+      "lengthClass": "paired",
+      "move": "a3_pa_nap_03"
     }
   ]
 }
