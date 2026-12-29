@@ -1,3 +1,8 @@
+### 2026-12-26 · claude/project-thread-lzfe1p · İlk açılışın ad adımı: büyük yazıda yeni referans
+
+- PR 107'de `MPTextField` büyük yazıda yazıyla birlikte büyümeye başladı. İlk açılışın ad adımı da bu kutuyu kullanıyor; `1-ax3` ve `1-se-ax3` görüntü referansları bu yüzden yeniden kaydedildi. Kod değişmedi.
+- Test: main'deki tam koşuda (fe06f54f) 1597 testten yalnızca bu iki görüntü düştü.
+
 ### 2026-12-26 · claude/project-thread-d7viyx · Özel gün masalları
 
 - Masal Günü, 23 Nisan, yaz tatili ve okula dönüş zamanı gelince masal yazarken kendiliğinden bir seçenek olur. Ebeveyn bir şey eklemez.
