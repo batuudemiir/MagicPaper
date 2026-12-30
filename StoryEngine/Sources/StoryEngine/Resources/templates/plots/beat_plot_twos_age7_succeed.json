@@ -1,0 +1,159 @@
+{
+  "schemaVersion": 3,
+  "beat": "succeed",
+  "locale": "tr",
+  "ageBand": "7-8",
+  "onlyBlueprints": [
+    "bp_misreading_twosides_age7_001"
+  ],
+  "editorialNote": "İki bakış: arkadaşın gördüğü çocuğunkini tamamlar. Yalnızca bu örgünün satırları (30 Aralık 2026). Taslak, Batuhan okuyacak.",
+  "lengthClasses": {
+    "solo": "18-38 words"
+  },
+  "variants": [
+    {
+      "id": "pl7_twos_succeed_01",
+      "text": "Artık ikisi de aynı şeyi görüyordu. {{child.name}} ne yapılacağını söyledi, {{companion.name}} nereden başlanacağını. Kısa sürede her şey olması gereken yerdeydi. {{child.name}} geri çekilip baktı, eksik bir şey aradı, bulamadı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl7_twos_succeed_01",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl7_twos_succeed_02",
+      "text": "Şaştığı yeri düzeltince gerisi kolaydı. {{child.name}} işini bitirdi ve {{companion.name}} onun çevresinde bir tur attı. Turun sonunda oturdu. Bu, \"tamam\" demekti.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl7_twos_succeed_02",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl7_twos_succeed_03",
+      "text": "{{child.name}} ile {{companion.name}} iki düşünceyi birleştirip denediler. Oldu! İlk düşünceyle olmayacaktı, ikincisiyle de. {{child.name}} bunu birine anlatmak istedi, sonra anlatacağı kişinin zaten yanında olduğunu gördü.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl7_twos_succeed_03",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl7_twos_succeed_04",
+      "text": "İhtiyaç neyse o yapıldı, ne eksik ne fazla. {{child.name}} az kalsın bambaşka bir şey yapacaktı. {{companion.name}} olmasa yapardı da. Buna ikisi de güldü, {{companion.name}} biraz daha uzun güldü.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl7_twos_succeed_04",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl7_twos_succeed_05",
+      "text": "Bir süre beklediler, tuttu mu diye. Tutmuştu. {{child.name}} \"Senin dediğin gibi yaptık,\" dedi. \"Senin dediğin gibi yaptık,\" dedi {{companion.name}} aynı anda. İkisi de doğruydu.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl7_twos_succeed_05",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl7_twos_succeed_06",
+      "text": "Sonunda her şey yerini buldu. {{child.name}} sabahki düşüncesini hatırladı: Ne kadar da emindi! {{companion.name}} hatırlatmadı, {{child.name}} kendi anlattı ve anlatırken en çok kendisi güldü.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl7_twos_succeed_06",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl7_twos_succeed_07",
+      "text": "{{child.name}} son işi de bitirdi. Şimdi önlerinde duran şey, sabah gördükleri şeye hiç benzemiyordu. {{companion.name}} ona bir yandan baktı, {{child.name}} öbür yandan. Sonra yer değiştirip bir daha baktılar.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl7_twos_succeed_07",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl7_twos_succeed_08",
+      "text": "\"Demek mesele buymuş,\" dedi {{child.name}}. Yapılacak iş küçücüktü, bulması uzun sürmüştü. {{companion.name}} işin bittiği yere oturdu ve oradan ayrılmak istemedi. Demek iyi olmuştu.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl7_twos_succeed_08",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    }
+  ]
+}

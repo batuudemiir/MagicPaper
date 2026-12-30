@@ -479,3 +479,35 @@ Plan: `docs/EVREN_PLANI.md`, E6 ikinci tur. Özel gün masalları bu rapordaki t
 - Aynı gün için üçten çok masal yazılırsa günün satırları tekrar eder; geri kalan sayfalar havuzdan gelir.
 - 69 örnek masal okundu (her gün ve yaştan üç).
 - En uzun iki motor testi havuz büyüyünce Linux'ta bir saati aşmıştı. Başlık testi yalnızca kalıbın kullandığı kayıtları geziyor, birleşim testi katalogu bir kez okuyor. Denetledikleri aynı, süreleri 7 saniye.
+
+
+## 30 Aralık 2026: yeni olay örgüleri
+
+Plan: `docs/superpowers/plans/2026-12-30-yeni-orguler.md`. Havuzda satır çoktu ama bazı konularda olay hep aynıydı: Meslekler her yaşta 3 örgüyle dönüyordu.
+
+Hücrede önce seçilebilen örgü sayısı, sonra 10-20. masallarda tanıdık satır oranı var. Oranın önceki değeri, o konunun testteki eski tavanından hesaplandı (tavan = ölçülen + 0,05).
+
+| Konu | 3-4 | 5-6 | 7-8 | 9-10 |
+|---|---|---|---|---|
+| Meslekler | 3 → 5 · %54 → %43 | 3 → 5 · %42 → %34 | 3 → 5 · %47 → %34 | 3 → 5 · %50 → %45 |
+| Sporlar | 7 → 9 · %37 → %30 | 6 → 8 · %36 → %29 | 6 → 8 · %37 → %31 | 6 → 8 · %43 → %39 |
+| Hayvanlar | 8 → 8 · %9 → %9 | 13 → 13 · %9 → %10 | 7 → 9 · %20 → %17 | 10 → 10 · %16 → %16 |
+| Bilim | 5 → 7 · %25 → %23 | 7 → 9 · %12 → %16 | 6 → 9 · %17 → %17 | 7 → 9 · %22 → %20 |
+| Tarih | 5 → 5 · %41 → %43 | 9 → 9 · %32 → %31 | 3 → 5 · %37 → %32 | 6 → 6 · %34 → %35 |
+| Yeni bir ülke | 5 → 7 · %52 → %48 | 5 → 7 · %39 → %38 | 6 → 8 · %42 → %38 | 6 → 8 · %45 → %46 |
+| Yeni bir şehir | 5 → 7 · %52 → %47 | 4 → 6 · %39 → %36 | 5 → 7 · %43 → %42 | 5 → 7 · %44 → %41 |
+| Denizin altı | 4 → 6 · %49 → %42 | 4 → 6 · %36 → %35 | 5 → 7 · %39 → %39 | 5 → 7 · %45 → %38 |
+| Gökyüzü ve uzay | 5 → 7 · %55 → %48 | 5 → 7 · %40 → %32 | 6 → 8 · %43 → %44 | 6 → 8 · %46 → %43 |
+| Vahşi doğa | 5 → 7 · %44 → %35 | 6 → 8 · %28 → %30 | 7 → 9 · %35 → %35 | 6 → 8 · %40 → %37 |
+| Hazine avı | 5 → 7 · %11 → %8 | 6 → 8 · %22 → %17 | 7 → 9 · %20 → %15 | 6 → 8 · %26 → %23 |
+| Dinozorlar | 5 → 7 · %51 → %48 | 5 → 7 · %39 → %31 | 6 → 8 · %43 → %43 | 6 → 8 · %44 → %43 |
+| Korsanlar | 5 → 7 · %47 → %38 | 5 → 7 · %43 → %36 | 6 → 8 · %47 → %41 | 5 → 7 · %49 → %47 |
+| Arabalar | 5 → 7 · %52 → %46 | 6 → 8 · %38 → %36 | 7 → 9 · %42 → %39 | 6 → 8 · %41 → %44 |
+| Prensesler | 5 → 7 · %51 → %49 | 5 → 7 · %38 → %35 | 6 → 8 · %45 → %39 | 6 → 8 · %43 → %44 |
+
+- 18 blueprint eklendi (106 → 124). Dördü dört yaşta da var: sahibini beklemek, önce alıştırma, yarım kalanı tamamlamak ve (5-6'da zaten olan) iki bakış.
+- Örgülerin kendi satırları var: 58 dosyada 460 satır (`templates/plots`). `onlyBlueprints` sayesinde başka bir masala karışmıyorlar (`PlotLinesTests`).
+- 5-6 yaşta dokuz dünya için bekleme ve alıştırma sayfalarına ikişer satır yazıldı. Ortak 5-6 dosyalarına 10, 9-10 tanışma dosyasına 18 satır eklendi. Satır sayısı 5016'dan 5504'e çıktı. 5-6 yaş serilerinin son sayfasına ayrıca 3 satır yazıldı: orada tek seçenek vardı, bölümler aynı bitiyordu.
+- 5-6 Korsanlar için verilmiş 4,5 sayfa istisnası kalktı; o da artık en az 5 sayfa kendi dünyasını anlatıyor.
+- Yeni ilk sayfa satırı ve yeni resim yok.
+- Her örgüden üç masal, toplam 54 masal kuruldu; okurken amacı belli olmayan sayfalar yeniden yazıldı.

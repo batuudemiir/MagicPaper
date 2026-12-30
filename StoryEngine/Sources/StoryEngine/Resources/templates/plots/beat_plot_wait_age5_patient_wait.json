@@ -1,0 +1,352 @@
+{
+  "schemaVersion": 3,
+  "beat": "patient_wait",
+  "locale": "tr",
+  "ageBand": "5-6",
+  "onlyBlueprints": [
+    "bp_absence_waitingforowner_age5_001"
+  ],
+  "editorialNote": "Sahibini beklemek: aranan kişi de arıyordur, biri yerinde durmalı. Yalnızca bu örgünün satırları (30 Aralık 2026). Taslak, Batuhan okuyacak.",
+  "lengthClasses": {
+    "solo": "18-38 words"
+  },
+  "variants": [
+    {
+      "id": "pl5_wait_patient_wait_01",
+      "text": "\"Sahibi onu burada bıraktı, burada arar,\" dedi {{child.name}}. İkisi görünen bir yere oturdu. Gelen geçen olursa diye {{child.name}} arada bir el salladı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl5_wait_patient_wait_01",
+      "lengthClass": "solo"
+    },
+    {
+      "id": "pl5_wait_patient_wait_02",
+      "text": "{{child.name}} aramayı bıraktı ve yere kocaman bir ok çizdi. Ok tam yanlarını gösteriyordu. Sonra okun ucuna oturup beklediler. Oku silmesin diye kimse ayağını kıpırdatmadı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl5_wait_patient_wait_02",
+      "lengthClass": "solo"
+    },
+    {
+      "id": "pl5_wait_patient_wait_03",
+      "text": "\"Sen o yana bak, ben bu yana,\" dedi {{companion.name}}. {{child.name}} sırtını onun sırtına dayadı. Böylece kim nereden gelirse gelsin göreceklerdi.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl5_wait_patient_wait_03",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl5_wait_patient_wait_04",
+      "text": "{{child.name}} sahibini kafasında canlandırdı. Belki uzun boyluydu, belki minicikti. {{companion.name}} bir tahmin söyledi, {{child.name}} bir tane daha. Yedinci tahminde hâlâ bekliyorlardı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl5_wait_patient_wait_04",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl5_wait_patient_wait_05",
+      "text": "Beklerken {{child.name}} yere üç çakıl dizdi. Biri kendisi, biri {{companion.name}} içindi. Üçüncüsünü biraz öteye koydu. \"Bu, sahibinin yeri,\" dedi.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl5_wait_patient_wait_05",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl5_wait_patient_wait_06",
+      "text": "{{child.name}} bir şarkı tutturdu, uzaktan duyulsun diye biraz yüksek sesle. Sözlerini bilmediği yerleri mırıldandı. Üçüncü baştan alışta bir yerden ıslık sesi geldi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl5_wait_patient_wait_06",
+      "lengthClass": "solo"
+    },
+    {
+      "id": "pl5_wait_patient_wait_07",
+      "text": "Önce kimse gelmedi. {{child.name}} bir oyun buldu: Sessizce otur, duyduğun her sesi say. Dokuz ses saydılar. Onuncusu ayak sesine çok benziyordu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl5_wait_patient_wait_07",
+      "lengthClass": "solo"
+    },
+    {
+      "id": "pl5_wait_patient_wait_08",
+      "text": "\"Eve götürsek ya?\" dedi {{companion.name}}. {{child.name}} başını iki yana salladı. \"O zaman sahibi onu hiç bulamaz.\" Oldukları yere oturdular.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl5_wait_patient_wait_08",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl5_wait_patient_wait_09",
+      "text": "{{child.name}} yıldızları sayarak bekledi. Yirmiden sonra sıra karıştı, en baştan başladı. Üçüncü sayışta iki yıldız fazla çıktı. \"Demek yenileri gelmiş,\" dedi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl5_wait_patient_wait_09",
+      "lengthClass": "solo",
+      "settingTags": [
+        "space",
+        "sky"
+      ]
+    },
+    {
+      "id": "pl5_wait_patient_wait_10",
+      "text": "Işık kaydıkça oturdukları yer karanlıkta kalıyordu. İkisi iki adım yana geçti, sonra iki adım daha. Işıkta dururlarsa sahibi onları uzaktan görürdü.",
+      "requiredSlots": [],
+      "move": "pl5_wait_patient_wait_10",
+      "lengthClass": "solo",
+      "settingTags": [
+        "space",
+        "sky"
+      ]
+    },
+    {
+      "id": "pl5_wait_patient_wait_11",
+      "text": "Dalga geldi, gitti, yine geldi. {{child.name}} her dalgada kuma bir çizgi çekti. On bir çizgi olmuştu ve sahibi hâlâ ortada yoktu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl5_wait_patient_wait_11",
+      "lengthClass": "solo",
+      "settingTags": [
+        "sea",
+        "beach",
+        "island"
+      ]
+    },
+    {
+      "id": "pl5_wait_patient_wait_12",
+      "text": "\"Sahibi denizden mi gelir, karadan mı?\" dedi {{child.name}}. {{companion.name}} denize baktı, {{child.name}} karaya. Sonra yer değiştirdiler, çünkü deniz tarafı daha serindi.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl5_wait_patient_wait_12",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "settingTags": [
+        "sea",
+        "beach",
+        "island"
+      ]
+    },
+    {
+      "id": "pl5_wait_patient_wait_13",
+      "text": "{{child.name}} gelip geçenleri izledi. Bir şey arayan kişi yere bakardı, bunu biliyordu. Bir amca yere baka baka geldi. Meğer minik köpeğini gezdiriyordu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl5_wait_patient_wait_13",
+      "lengthClass": "solo",
+      "settingTags": [
+        "city"
+      ]
+    },
+    {
+      "id": "pl5_wait_patient_wait_14",
+      "text": "Çan çaldı, sonra bir daha çaldı. {{child.name}} yerinden ayrılmadı, çünkü unutan kişi buradan geçmişti. Karşıdaki dükkâncı onlara iki küçük tabure çıkardı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl5_wait_patient_wait_14",
+      "lengthClass": "solo",
+      "settingTags": [
+        "city"
+      ]
+    },
+    {
+      "id": "pl5_wait_patient_wait_15",
+      "text": "{{child.name}} geçen herkese iki dilde merhaba dedi. Belki biri sahibiydi. Dördüncü kişi ona üçüncü bir merhaba öğretti ama aradıkları o değildi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl5_wait_patient_wait_15",
+      "lengthClass": "solo",
+      "settingTags": [
+        "country"
+      ]
+    },
+    {
+      "id": "pl5_wait_patient_wait_16",
+      "text": "Burada kimse acele etmiyordu. {{child.name}} çantasını yanına koyup oturdu. Önlerinden bir bando geçti, sonra bir keçi. Keçiyi kovalayan çocuk da sahibi değildi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl5_wait_patient_wait_16",
+      "lengthClass": "solo",
+      "settingTags": [
+        "country"
+      ]
+    },
+    {
+      "id": "pl5_wait_patient_wait_17",
+      "text": "{{child.name}} eski duvarın dibine oturdu. Duvar yüzlerce yıldır buradaydı, o da biraz bekleyebilirdi. Taşların arasından bir kertenkele çıktı, baktı ve geri girdi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl5_wait_patient_wait_17",
+      "lengthClass": "solo",
+      "settingTags": [
+        "history"
+      ]
+    },
+    {
+      "id": "pl5_wait_patient_wait_18",
+      "text": "\"Eskiden nöbetçiler böyle dururmuş,\" dedi {{child.name}}. Sırtını dikleştirdi ve hiç gülmedi. Sonra karnı guruldadı. Nöbetçi gülmeye başladı ama yerinden ayrılmadı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl5_wait_patient_wait_18",
+      "lengthClass": "solo",
+      "settingTags": [
+        "history"
+      ]
+    },
+    {
+      "id": "pl5_wait_patient_wait_19",
+      "text": "Yer hafifçe titredi. {{child.name}} umutla baktı. Gelen sahibi değildi, su içmeye giden üç dinozordu. {{child.name}} kenara çekildi, sonra yine aynı yere oturdu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl5_wait_patient_wait_19",
+      "lengthClass": "solo",
+      "settingTags": [
+        "dinosaur"
+      ]
+    },
+    {
+      "id": "pl5_wait_patient_wait_20",
+      "text": "{{child.name}} en görünür yeri seçti: uyuyan bir dinozorun yanı. \"Onu gören bizi de görür,\" dedi. Dinozor uykusunda kuyruğunu salladı, onlar beklemeyi sürdürdü.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl5_wait_patient_wait_20",
+      "lengthClass": "solo",
+      "settingTags": [
+        "dinosaur"
+      ]
+    },
+    {
+      "id": "pl5_wait_patient_wait_21",
+      "text": "{{child.name}} gözcü oldu. Elini dürbün gibi yapıp bir sağa baktı, bir sola. \"Görünürde kimse yok, kaptan,\" dedi. Sonra sıra değişti, bu kez kaptan oydu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl5_wait_patient_wait_21",
+      "lengthClass": "solo",
+      "settingTags": [
+        "pirate"
+      ]
+    },
+    {
+      "id": "pl5_wait_patient_wait_22",
+      "text": "Tayfadan biri geçti, \"Benim değil,\" dedi. İkincisi de öyle dedi. {{child.name}} ikisine de yer açtı. Artık dört kişi bekliyordu ve biri ağız mızıkası çalıyordu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl5_wait_patient_wait_22",
+      "lengthClass": "solo",
+      "settingTags": [
+        "pirate"
+      ]
+    },
+    {
+      "id": "pl5_wait_patient_wait_23",
+      "text": "{{child.name}} yolun uzağına oturdu ve geçen arabalara baktı. Kırmızı olan durmadı. Mavi olan bir düt deyip geçti. Sahibi ikisinde de değildi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl5_wait_patient_wait_23",
+      "lengthClass": "solo",
+      "settingTags": [
+        "car"
+      ]
+    },
+    {
+      "id": "pl5_wait_patient_wait_24",
+      "text": "\"Belki yakıt alıyordur, ondan gecikti,\" dedi {{child.name}}. Beklerken arabaların renklerini saydılar. En çok sarı çıktı. Mor hiç çıkmadı, sahibi de çıkmadı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl5_wait_patient_wait_24",
+      "lengthClass": "solo",
+      "settingTags": [
+        "car"
+      ]
+    },
+    {
+      "id": "pl5_wait_patient_wait_25",
+      "text": "Saat kulesi çaldı, nöbetçiler değişti. {{child.name}} değişmedi. Merdivenin en alt basamağına oturdu ve gelen her konuğa sordu. Hiçbiri bir şey unutmamıştı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl5_wait_patient_wait_25",
+      "lengthClass": "solo",
+      "settingTags": [
+        "palace"
+      ]
+    },
+    {
+      "id": "pl5_wait_patient_wait_26",
+      "text": "Sarayda herkes bir yere gidiyordu, {{child.name}} gitmedi. \"Kayıp Eşya Bakanı benim,\" dedi ve omzuna bir mendil taktı. Bakanın ilk işi oturup beklemekti.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl5_wait_patient_wait_26",
+      "lengthClass": "solo",
+      "settingTags": [
+        "palace"
+      ]
+    }
+  ]
+}

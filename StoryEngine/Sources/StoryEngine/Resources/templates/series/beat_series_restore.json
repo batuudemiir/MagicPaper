@@ -72,6 +72,69 @@
       "afterBeat": [
         "let_go"
       ]
+    },
+    {
+      "id": "srs_06",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} geri çekildi ve kollarını iki yana saldı. Artık tutması gereken bir şey yoktu. {{companion.name}} bir süre oraya baktı. \"Rahat görünüyor,\" dedi. Gerçekten de öyleydi.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "solo",
+      "move": "srs_06",
+      "afterBeat": [
+        "let_go"
+      ]
+    },
+    {
+      "id": "srs_07",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "Bir süre kimse kıpırdamadı. Sonra o, yeni yerine iyice yerleşti. \"Orayı sevdi,\" dedi {{child.name}} ve güldü. {{companion.name}} buna inandı, çünkü o da görmüştü.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "solo",
+      "move": "srs_07",
+      "afterBeat": [
+        "let_go"
+      ]
+    },
+    {
+      "id": "srs_08",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "text": "{{child.name}} eğilip son bir kez baktı. Her şey yolundaydı. \"Burası sana yakıştı,\" diye fısıldadı. Sonra doğruldu ve üstünü silkeledi. {{companion.name}} yanında bekliyordu.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "lengthClass": "solo",
+      "move": "srs_08",
+      "afterBeat": [
+        "let_go"
+      ]
     }
   ]
 }

@@ -1,0 +1,123 @@
+{
+  "schemaVersion": 3,
+  "beat": "prepare",
+  "locale": "tr",
+  "ageBand": "7-8",
+  "onlyBlueprints": [
+    "bp_threshold_practisefirst_age7_001"
+  ],
+  "editorialNote": "Önce alıştırma: eşik, düz yerde küçüğü çalışıldıktan sonra geçilir. Yalnızca bu örgünün satırları (30 Aralık 2026). Taslak, Batuhan okuyacak.",
+  "lengthClasses": {
+    "solo": "18-38 words"
+  },
+  "variants": [
+    {
+      "id": "pl7_prac_prepare_01",
+      "text": "{{child.name}} geçeceği yeri uzaktan inceledi ve düz bir yere aynısını çizdi: başı, dönemeci, sonu. {{companion.name}} çizimin yanında durdu. \"Dönemeç biraz daha genişti,\" dedi. {{child.name}} orayı düzeltti.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl7_prac_prepare_01",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl7_prac_prepare_02",
+      "text": "\"Bunu parça parça yapalım,\" dedi {{child.name}}. İlk parça yaklaşmaktı, ikincisi geçmek, üçüncüsü durmak. Durmayı da çalışacaklardı, çünkü çoğu kişi onu unutuyordu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl7_prac_prepare_02",
+      "lengthClass": "solo"
+    },
+    {
+      "id": "pl7_prac_prepare_03",
+      "text": "{{child.name}} gerçeğinin yarısı kadar bir yer aradı ve buldu. Orada yanlış yapmanın hiçbir zararı yoktu, en çok yere otururdu. Hırkasını beline bağladı ve başına geçti.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl7_prac_prepare_03",
+      "lengthClass": "solo"
+    },
+    {
+      "id": "pl7_prac_prepare_04",
+      "text": "{{companion.name}} bir şey önerdi: \"Önce ben yapayım, sen bana bak.\" {{child.name}} iki tur yalnızca izledi. Nerede yavaşladığını, nereye baktığını aklına yazdı. Üçüncü turda sıra ondaydı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl7_prac_prepare_04",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl7_prac_prepare_05",
+      "text": "{{child.name}} adımlarını ölçtü. Karşıya dokuz adım vardı. Düz yerde dokuz adım saydı, sonuna bir çakıl koydu. Çakıl, sandığından yakındaydı. Buna biraz sevindi, biraz da şaşırdı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl7_prac_prepare_05",
+      "lengthClass": "solo"
+    },
+    {
+      "id": "pl7_prac_prepare_06",
+      "text": "\"En zor yeri neresi?\" diye sordu {{companion.name}}. {{child.name}} düşündü. \"Ortası,\" dedi. O zaman yalnızca ortasını çalışmaya karar verdiler. Baş ve son nasıl olsa kendiliğinden gelirdi.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl7_prac_prepare_06",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl7_prac_prepare_07",
+      "text": "Çalışmak için bir kural koydular: Beş kez yanlışsız olmadan gerçeğine gidilmeyecekti. {{child.name}} kuralı kendisi koymuştu. Yanlış olursa sayı sıfıra dönecekti. {{companion.name}} sayacı üstlendi.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl7_prac_prepare_07",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl7_prac_prepare_08",
+      "text": "{{child.name}} yere üç işaret çizdi. İlkinde bakacak, ikincisinde yavaşlayacak, üçüncüsünde geçecekti. İşaretlerin arasını birkaç kez yürüdü. Sonra ikincisini biraz geriye aldı, çünkü geç kalıyordu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl7_prac_prepare_08",
+      "lengthClass": "solo"
+    }
+  ]
+}

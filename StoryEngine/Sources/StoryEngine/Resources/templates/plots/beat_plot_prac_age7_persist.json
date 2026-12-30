@@ -1,0 +1,123 @@
+{
+  "schemaVersion": 3,
+  "beat": "persist",
+  "locale": "tr",
+  "ageBand": "7-8",
+  "onlyBlueprints": [
+    "bp_threshold_practisefirst_age7_001"
+  ],
+  "editorialNote": "Önce alıştırma: eşik, düz yerde küçüğü çalışıldıktan sonra geçilir. Yalnızca bu örgünün satırları (30 Aralık 2026). Taslak, Batuhan okuyacak.",
+  "lengthClasses": {
+    "solo": "18-38 words"
+  },
+  "variants": [
+    {
+      "id": "pl7_prac_persist_01",
+      "text": "Sayı dörde kadar çıktı, sonra sıfıra döndü. {{child.name}} söylendi ama baştan başladı. İkinci seferinde üçte kaldı. Üçüncü seferinde {{companion.name}} \"Beş!\" diye bağırdı, ondan önce sevinmişti.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl7_prac_persist_01",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl7_prac_persist_02",
+      "text": "{{child.name}} yalnızca ortasını çalıştı, on kez, belki on iki. Önce her adımı düşünüyordu. Sonra bir ara yemekte ne olduğunu düşündüğünü fark etti. Ayakları işini kendi başına yapıyordu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl7_prac_persist_02",
+      "lengthClass": "solo"
+    },
+    {
+      "id": "pl7_prac_persist_03",
+      "text": "İlk turlarda hep aynı yerde yavaşlıyordu. {{child.name}} durup oraya baktı. Yer dümdüzdü. Orada bir kez tökezlemişti, o kadar. Bir sonraki turda oraya gelince adımını saydı ve durmadan geçti.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl7_prac_persist_03",
+      "lengthClass": "solo"
+    },
+    {
+      "id": "pl7_prac_persist_04",
+      "text": "{{companion.name}} her turdan sonra tek bir şey söyledi. \"Daha ileri bak.\" \"Kolların açık.\" \"Bu iyiydi.\" {{child.name}} her seferinde yalnız o tek şeyi değiştirdi. Yedinci turda söylenecek söz kalmadı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl7_prac_persist_04",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl7_prac_persist_05",
+      "text": "{{child.name}} bir turu yavaş, bir turu koşarak yaptı. Koşması berbattı. Yavaşa döndü, sonra adımını azar azar açtı. Tam istediği gibi olunca yere bir işaret koydu ve oradan üç kez daha geçti.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl7_prac_persist_05",
+      "lengthClass": "solo"
+    },
+    {
+      "id": "pl7_prac_persist_06",
+      "text": "Çizgiler silindi, {{child.name}} yeniden çizdi. Bir daha silindi. Üçüncüde çizmedi, çünkü artık gerek yoktu. {{companion.name}} bunu ondan önce görmüştü ama bir şey söylememiş, beklemişti.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl7_prac_persist_06",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl7_prac_persist_07",
+      "text": "\"Yoruldun mu?\" diye sordu {{companion.name}}. \"Biraz,\" dedi {{child.name}}. Oturdular, biraz soluklandılar. Dinlendikten sonraki ilk tur en iyisi oldu. {{child.name}} bir tane daha yaptı, şans mıydı diye.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl7_prac_persist_07",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl7_prac_persist_08",
+      "text": "Bir ara her şey kötüye gitti, önceki turlardan bile kötüye. {{child.name}} yere oturdu, ayakkabısını çıkardı, içindeki taşı silkeledi. Meğer bütün mesele o taşmış. Sonraki turlar su gibi aktı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl7_prac_persist_08",
+      "lengthClass": "solo"
+    }
+  ]
+}

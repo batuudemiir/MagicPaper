@@ -1,0 +1,123 @@
+{
+  "schemaVersion": 3,
+  "beat": "take_charge",
+  "locale": "tr",
+  "ageBand": "7-8",
+  "onlyBlueprints": [
+    "bp_appeal_speakingup_age7_001"
+  ],
+  "editorialNote": "Onun adına: çocuk gördüğünü söyler, kimse azarlanmaz. Yalnızca bu örgünün satırları (30 Aralık 2026). Taslak, Batuhan okuyacak.",
+  "lengthClasses": {
+    "solo": "18-38 words"
+  },
+  "variants": [
+    {
+      "id": "pl7_voice_take_charge_01",
+      "text": "{{companion.name}} bir şey istiyordu, bu belliydi. İki kez öne çıktı, iki kez geri çekildi. Kimse görmedi, bir {{child.name}} gördü. \"Ben yanındayım,\" dedi ve ne istediğini anlamaya koyuldu.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl7_voice_take_charge_01",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl7_voice_take_charge_02",
+      "text": "Ötekiler konuşurken {{companion.name}} bir köşede duruyordu. Ağzını açtı, sonra vazgeçti. {{child.name}} yerini değiştirip onun yanına geçti. \"Sesin çıkmıyorsa ben buradayım,\" dedi. Bu işi artık o üstlenmişti.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl7_voice_take_charge_02",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl7_voice_take_charge_03",
+      "text": "\"Neyin var?\" diye sordu {{child.name}}. {{companion.name}} cevap vermedi, yalnızca aynı yere baktı. {{child.name}} o yere baktı, sonra ona. Bir derdi vardı ve onu söyleyemiyordu. {{child.name}} çözene kadar yanından ayrılmayacaktı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl7_voice_take_charge_03",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl7_voice_take_charge_04",
+      "text": "{{companion.name}} sabahtan beri aynı yerde bekliyordu. Önünden geçen herkes selam verip gidiyordu. {{child.name}} selam verdi ama gitmedi. \"Bir şey mi söyleyecektin?\" dedi. {{companion.name}} başını eğdi. O zaman {{child.name}} yanına oturdu.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl7_voice_take_charge_04",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl7_voice_take_charge_05",
+      "text": "{{child.name}} bir şeyin yolunda gitmediğini {{companion.name}}'in duruşundan çıkardı. Hep öne eğik duran, bugün arkaya çekilmişti. \"Ona ben bakarım,\" dedi {{child.name}} ötekilere. Ne olduğunu daha bilmiyordu, ama öğrenecekti.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl7_voice_take_charge_05",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl7_voice_take_charge_06",
+      "text": "Kalabalıkta {{companion.name}} daha da küçük görünüyordu. Bir şey söyledi, ama kimse duymadı. {{child.name}} bile yarısını duydu. \"Bir daha söyler misin?\" dedi ve kulağını iyice yaklaştırdı. Bundan sonrası onun işiydi.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl7_voice_take_charge_06",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    }
+  ]
+}

@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 3,
+  "beat": "commit",
+  "locale": "tr",
+  "ageBand": "7-8",
+  "onlyBlueprints": [
+    "bp_absence_waitingforowner_age7_001"
+  ],
+  "editorialNote": "Sahibini beklemek: aranan kişi de arıyordur, biri yerinde durmalı. Yalnızca bu örgünün satırları (30 Aralık 2026). Taslak, Batuhan okuyacak.",
+  "lengthClasses": {
+    "paired": "10-16 words"
+  },
+  "variants": [
+    {
+      "id": "pl7_wait_commit_01",
+      "text": "\"Biri şu anda bunu arıyor,\" dedi {{child.name}}. \"Onu ondan önce biz bulalım.\"",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl7_wait_commit_01",
+      "lengthClass": "paired"
+    },
+    {
+      "id": "pl7_wait_commit_02",
+      "text": "{{child.name}} sahibini bulmaya karar verdi. Elindeki tek ipucu, unutulan şeyin kendisiydi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl7_wait_commit_02",
+      "lengthClass": "paired"
+    },
+    {
+      "id": "pl7_wait_commit_03",
+      "text": "\"Bizde kalamaz,\" dedi {{child.name}}. \"Sahibi var bunun.\" {{companion.name}} hangi yandan başlayacaklarını sordu.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl7_wait_commit_03",
+      "lengthClass": "paired",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl7_wait_commit_04",
+      "text": "{{child.name}} bir keresinde eldiveninin tekini kaybetmişti, bir daha da bulamamıştı. Bu kez sahibi bulacaktı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl7_wait_commit_04",
+      "lengthClass": "paired"
+    },
+    {
+      "id": "pl7_wait_commit_05",
+      "text": "\"{{discovery.name}} kendi kendine gelmedi buraya,\" dedi {{child.name}}. Getireni bulmaya karar verdiler.",
+      "requiredSlots": [
+        "child.name",
+        "discovery.name"
+      ],
+      "move": "pl7_wait_commit_05",
+      "lengthClass": "paired",
+      "visual": [
+        {
+          "subject": "discovery",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl7_wait_commit_06",
+      "text": "{{child.name}} defterine tek bir satır yazdı: Sahibi bulunacak. Sonra {{companion.name}} ile yola koyuldu.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl7_wait_commit_06",
+      "lengthClass": "paired",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    }
+  ]
+}

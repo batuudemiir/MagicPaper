@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 3,
+  "beat": "commit",
+  "locale": "tr",
+  "ageBand": "7-8",
+  "onlyBlueprints": [
+    "bp_jobs_finishingit_age7_001"
+  ],
+  "editorialNote": "Yarım kalanı tamamlamak: usta bir kez gösterir, çocuk bozar ve yeniden yapar. Mekân açık hava da olabilir; masa, pencere, kapı yok. Yalnızca bu örgünün satırları (30 Aralık 2026). Taslak, Batuhan okuyacak.",
+  "lengthClasses": {
+    "paired": "10-16 words"
+  },
+  "variants": [
+    {
+      "id": "pl7_mend_commit_01",
+      "text": "\"Bir köşesi yok,\" dedi {{child.name}}. \"Onu tamamlamayı öğrenmek istiyorum.\" {{companion.name}} yanında yer açtı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl7_mend_commit_01",
+      "lengthClass": "paired",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl7_mend_commit_02",
+      "text": "{{discovery.name}} yarım duruyordu ve bu {{child.name}}'i rahatsız ediyordu. Bugün bütün olacaktı.",
+      "requiredSlots": [
+        "child.name",
+        "discovery.name"
+      ],
+      "move": "pl7_mend_commit_02",
+      "lengthClass": "paired",
+      "visual": [
+        {
+          "subject": "discovery",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl7_mend_commit_03",
+      "text": "\"Ben yapayım mı?\" diye sordu {{companion.name}}. \"Sen göster, ben yapayım,\" dedi {{child.name}}.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl7_mend_commit_03",
+      "lengthClass": "paired",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl7_mend_commit_04",
+      "text": "{{child.name}} eksik yeri ölçtü: üç parmak kadar. \"Bunu kendim tamamlayacağım,\" dedi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl7_mend_commit_04",
+      "lengthClass": "paired"
+    },
+    {
+      "id": "pl7_mend_commit_05",
+      "text": "\"Atsak mı bunu?\" dedi yoldan geçen biri. \"Olmaz,\" dedi {{child.name}}. \"Yalnızca yarım.\"",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl7_mend_commit_05",
+      "lengthClass": "paired"
+    },
+    {
+      "id": "pl7_mend_commit_06",
+      "text": "{{child.name}} onu iki eliyle tuttu. Eksik yeri tam ortadaydı. Tamamlanınca kim bilir nasıl olacaktı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl7_mend_commit_06",
+      "lengthClass": "paired"
+    }
+  ]
+}

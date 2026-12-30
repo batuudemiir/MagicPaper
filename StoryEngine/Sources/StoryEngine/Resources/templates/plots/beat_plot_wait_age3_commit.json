@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 3,
+  "beat": "commit",
+  "locale": "tr",
+  "ageBand": "3-4",
+  "onlyBlueprints": [
+    "bp_absence_waitingforowner_age3_001"
+  ],
+  "editorialNote": "Sahibini beklemek: aranan kişi de arıyordur, biri yerinde durmalı. Yalnızca bu örgünün satırları (30 Aralık 2026). Taslak, Batuhan okuyacak.",
+  "lengthClasses": {
+    "paired": "5-12 words"
+  },
+  "variants": [
+    {
+      "id": "pl3_wait_commit_01",
+      "text": "\"Bunun bir sahibi var,\" dedi {{child.name}}. \"Onu bulalım.\"",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl3_wait_commit_01",
+      "lengthClass": "paired"
+    },
+    {
+      "id": "pl3_wait_commit_02",
+      "text": "\"Sahibi üzülmüştür,\" dedi {{child.name}}. Aramaya başladılar.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl3_wait_commit_02",
+      "lengthClass": "paired"
+    },
+    {
+      "id": "pl3_wait_commit_03",
+      "text": "{{child.name}} karar verdi. Sahibini bulacaktı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl3_wait_commit_03",
+      "lengthClass": "paired"
+    },
+    {
+      "id": "pl3_wait_commit_04",
+      "text": "\"Bu bizim değil,\" dedi {{child.name}}. \"Sahibine verelim.\"",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl3_wait_commit_04",
+      "lengthClass": "paired"
+    },
+    {
+      "id": "pl3_wait_commit_05",
+      "text": "\"Kim bırakmış bunu?\" dedi {{child.name}}. Sormaya gittiler.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl3_wait_commit_05",
+      "lengthClass": "paired"
+    },
+    {
+      "id": "pl3_wait_commit_06",
+      "text": "{{child.name}} çevresine baktı. Sahibi yakında olmalıydı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl3_wait_commit_06",
+      "lengthClass": "paired"
+    }
+  ]
+}

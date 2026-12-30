@@ -1,0 +1,159 @@
+{
+  "schemaVersion": 3,
+  "beat": "speak_for",
+  "locale": "tr",
+  "ageBand": "7-8",
+  "onlyBlueprints": [
+    "bp_appeal_speakingup_age7_001"
+  ],
+  "editorialNote": "Onun adına: çocuk gördüğünü söyler, kimse azarlanmaz. Yalnızca bu örgünün satırları (30 Aralık 2026). Taslak, Batuhan okuyacak.",
+  "lengthClasses": {
+    "solo": "18-38 words"
+  },
+  "variants": [
+    {
+      "id": "pl7_voice_speak_for_01",
+      "text": "Kimse {{companion.name}}'in neden orada durduğunu sormamıştı. {{child.name}} elini kaldırdı. \"O geçemiyor,\" dedi, \"çünkü yolun ortasındayız.\" Herkes ayaklarına baktı. Sonra birer birer kenara çekildiler.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl7_voice_speak_for_01",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl7_voice_speak_for_02",
+      "text": "{{child.name}} önce {{companion.name}}'e sordu: \"Söyleyeyim mi?\" {{companion.name}} gözlerini kırptı. Bu evet demekti. {{child.name}} ötekilere döndü ve gördüğünü anlattı. Kısa anlattı, çünkü hepsi zaten iki cümleydi.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl7_voice_speak_for_02",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl7_voice_speak_for_03",
+      "text": "\"Bir şey diyebilir miyim?\" dedi {{child.name}}. Kimse duymadı. Biraz daha yüksek sesle söyledi. Bu kez herkes sustu. \"{{companion.name}} sabahtan beri bekliyor,\" dedi. \"Sırası çoktan geldi.\"",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl7_voice_speak_for_03",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl7_voice_speak_for_04",
+      "text": "{{child.name}}'in sesi başta kısık çıktı. Boğazını temizledi, baştan aldı. {{companion.name}} neyi istiyor, neyi istemiyor, tek tek söyledi. Birisi \"Nereden biliyorsun?\" diye sordu. \"Yanındaydım,\" dedi {{child.name}}.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl7_voice_speak_for_04",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl7_voice_speak_for_05",
+      "text": "Herkes {{companion.name}} için bir şey öneriyordu. Yemek diyen vardı, uyku diyen vardı. {{child.name}} başını iki yana salladı. \"Aç değil, uykusu da yok,\" dedi. \"Yalnızca biraz sessizlik istiyor.\" Ortalıkta çıt çıkmadı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl7_voice_speak_for_05",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl7_voice_speak_for_06",
+      "text": "{{child.name}} söyleyeceklerini içinden iki kez tekrarladı. Üçüncüyü yüksek sesle söyledi. Bir sözcüğü şaşırdı, düzeltti, devam etti. {{companion.name}} o konuşurken yanına biraz daha yaklaştı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl7_voice_speak_for_06",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl7_voice_speak_for_07",
+      "text": "\"{{companion.name}} küçük, sesi de küçük,\" dedi {{child.name}}. \"O yüzden ben söylüyorum.\" Sonra {{companion.name}}'in sabahtan beri baktığı yeri gösterdi. Bütün başlar o yana döndü. Orada ne olduğunu şimdi herkes görüyordu.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl7_voice_speak_for_07",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl7_voice_speak_for_08",
+      "text": "{{child.name}} konuşmayı bitirince döndü. \"Eksik var mı?\" diye sordu. {{companion.name}} bir an düşündü, sonra bir şey daha gösterdi. {{child.name}} onu da ekledi. Bu kez hiçbir şey eksik kalmamıştı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl7_voice_speak_for_08",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    }
+  ]
+}

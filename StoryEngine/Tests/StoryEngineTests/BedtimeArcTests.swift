@@ -259,7 +259,8 @@ final class BedtimeArcTests: XCTestCase {
             return CatalogTemplate(
                 id: template.id, role: template.role, realizesBeat: template.realizesBeat,
                 compatibleThemes: template.compatibleThemes, variants: variants,
-                ageBand: template.ageBand, arc: template.arc)
+                ageBand: template.ageBand, arc: template.arc,
+                onlyBlueprints: template.onlyBlueprints)
         }
         let catalog = ContentCatalog(
             version: full.version,

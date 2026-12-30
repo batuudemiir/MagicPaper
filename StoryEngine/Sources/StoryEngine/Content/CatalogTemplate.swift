@@ -397,7 +397,8 @@ public struct CatalogTemplate: Codable, Sendable, Hashable, Identifiable {
     /// arm's lines for a beat both use would be drawn into the control, and
     /// into every other story with that beat. A blueprint that has templates
     /// of its own for a beat uses only those (`OfflineStoryComposer.templates`).
-    /// No shipped template sets it.
+    /// The plots of December 30 2026 ship their turning pages this way
+    /// (`templates/plots`): no older story reads their lines.
     public let onlyBlueprints: [ContentID]
 
     private enum CodingKeys: String, CodingKey {

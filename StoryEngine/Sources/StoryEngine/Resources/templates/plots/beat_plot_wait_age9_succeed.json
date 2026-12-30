@@ -1,0 +1,105 @@
+{
+  "schemaVersion": 3,
+  "beat": "succeed",
+  "locale": "tr",
+  "ageBand": "9-10",
+  "onlyBlueprints": [
+    "bp_absence_waitingforowner_age9_001"
+  ],
+  "editorialNote": "Sahibini beklemek: aranan kişi de arıyordur, biri yerinde durmalı. Yalnızca bu örgünün satırları (30 Aralık 2026). Taslak, Batuhan okuyacak.",
+  "lengthClasses": {
+    "solo": "30-60 words"
+  },
+  "variants": [
+    {
+      "id": "pl9_wait_succeed_01",
+      "text": "Yere bakarak yürüyen kişi önce oku gördü, sonra okun ucunu, en son da onları. \"Yok artık,\" dedi. Bulunan şeyin yanına çömeldi ve bir süre konuşmadı. {{child.name}} sorularını hazırlamıştı ama beklemeyi seçti. Sahibi anlatmaya kendiliğinden başladı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl9_wait_succeed_01",
+      "lengthClass": "solo"
+    },
+    {
+      "id": "pl9_wait_succeed_02",
+      "text": "{{child.name}} temkinliydi. \"Kenarında ne var?\" diye sordu, elini üstünden çekmeden. Gelen hiç düşünmedi: \"Minik bir çizik. Ben yaptım, merdivenden inerken.\" {{child.name}} elini çekti. Çizik oradaydı. Merdivende ne olduğunu da dinlediler, epey karışık bir hikâyeydi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl9_wait_succeed_02",
+      "lengthClass": "solo"
+    },
+    {
+      "id": "pl9_wait_succeed_03",
+      "text": "Sahibi, uydurdukları kişiye yalnızca bir yerden benziyordu: Gerçekten dalgındı. Teşekkür etti, vedalaştı, yola çıktı, on adım sonra koşarak geri döndü. Aldığı şeyi yine yerde bırakmıştı. {{child.name}} güldü ve bu kez onu yolun başına kadar geçirdi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl9_wait_succeed_03",
+      "lengthClass": "solo"
+    },
+    {
+      "id": "pl9_wait_succeed_04",
+      "text": "\"Dört kez buradan geçtim,\" dedi sahibi. \"Dört kez!\" {{child.name}} yolu gösterdi: Hep öbür kenardan yürümüştü ve araya bir tümsek giriyordu. Sahibi tümseğe gitti, eğildi, baktı. Oradan gerçekten hiçbir şey görünmüyordu. Geri gelirken kendi kendine gülüyordu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl9_wait_succeed_04",
+      "lengthClass": "solo"
+    },
+    {
+      "id": "pl9_wait_succeed_05",
+      "text": "Gelen iki kişiydi ve tartışıyorlardı. Biri \"Sen aldın,\" diyordu, öbürü \"Sana verdim.\" {{child.name}} araya girip yeri gösterdi. İkisi de sustu. Meğer onu ikisi de almamış, öylece burada unutmuşlardı. Tartışma uzun sürmedi, çünkü artık suçlayacak kimse kalmamıştı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl9_wait_succeed_05",
+      "lengthClass": "solo"
+    },
+    {
+      "id": "pl9_wait_succeed_06",
+      "text": "Sahibi onu görünce yürümeyi bıraktı. {{child.name}} bu anı saatlerdir kafasında kuruyordu ve orada hep bir sevinç çığlığı vardı. Çığlık olmadı. Sahibi yanlarına oturdu ve onun nereden geldiğini en başından anlattı. {{companion.name}} hikâyenin ortasında bir soru sordu, {{child.name}} sonunda üç tane.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl9_wait_succeed_06",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl9_wait_succeed_07",
+      "text": "\"Başka biri olsa alır giderdi,\" dedi sahibi. {{child.name}} ne diyeceğini bilemedi, onun yerine çakıllardan yaptıkları oku gösterdi. Sahibi okun çevresinde bir tur attı. Sonra cebinden bir çakıl çıkardı ve okun ucuna ekledi. Ok, biraz daha uzun kaldı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl9_wait_succeed_07",
+      "lengthClass": "solo"
+    },
+    {
+      "id": "pl9_wait_succeed_08",
+      "text": "Islık çalan biri yaklaştı ve onların hizasında ıslık kesildi. \"Bu...\" dedi gelen. \"Bu benim. Aramayı dün bırakmıştım.\" Bugün buradan yalnızca eve dönerken geçiyordu. {{child.name}} ile {{companion.name}} birbirine baktı. Bir saat önce kalksalar onu göreceklerdi, ama sahibini görmeyeceklerdi.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl9_wait_succeed_08",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    }
+  ]
+}

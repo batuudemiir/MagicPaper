@@ -153,7 +153,8 @@ final class ContentSafetyTests: XCTestCase {
             }
             return CatalogTemplate(
                 id: template.id, role: template.role, realizesBeat: template.realizesBeat,
-                compatibleThemes: template.compatibleThemes, variants: variants, ageBand: template.ageBand, arc: template.arc)
+                compatibleThemes: template.compatibleThemes, variants: variants, ageBand: template.ageBand, arc: template.arc,
+                onlyBlueprints: template.onlyBlueprints)
         }
         XCTAssertFalse(darkLines.isEmpty)
         let catalog = rebuilt(full, templates: templates)
@@ -185,7 +186,8 @@ final class ContentSafetyTests: XCTestCase {
                 id: template.id, role: template.role, realizesBeat: template.realizesBeat,
                 compatibleThemes: template.compatibleThemes,
                 variants: try template.variants.map { try tagged($0, ["darkness"]) },
-                ageBand: template.ageBand, arc: template.arc)
+                ageBand: template.ageBand, arc: template.arc,
+                onlyBlueprints: template.onlyBlueprints)
         }
         let catalog = rebuilt(full, templates: templates)
         let avoiding = ContentSafety(level: .someExcitement, avoided: ["darkness"])

@@ -1,0 +1,150 @@
+{
+  "schemaVersion": 3,
+  "beat": "succeed",
+  "locale": "tr",
+  "ageBand": "9-10",
+  "onlyBlueprints": [
+    "bp_jobs_twoviews_age9_001"
+  ],
+  "editorialNote": "İki bakış: yetişkinin her günü, çocuğun o anı kadar yarımdır; kimse düzeltilmez. Yalnızca bu örgünün satırları (30 Aralık 2026). Taslak, Batuhan okuyacak.",
+  "lengthClasses": {
+    "solo": "30-60 words"
+  },
+  "variants": [
+    {
+      "id": "pl9_view_succeed_01",
+      "text": "Parçalar birleşince cevap, ikisinin de ilk söylediği şey değildi. {{child.name}} bunu biraz komik buldu. Sabah ikisi kendinden emindi. Şimdi ikisi de yeni cevaba bakıyor, onu kimin söylediğini hatırlamaya çalışıyordu. Hatırlayamadılar. \"Ortak malımız,\" dedi {{companion.name}}.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl9_view_succeed_01",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl9_view_succeed_02",
+      "text": "{{child.name}} cevabı bütün ipuçlarıyla tek tek sınadı. Biri bile dışarıda kalmadı. {{companion.name}} sonuncuda nefesini tutmuştu, o da uyunca bıraktı. \"Buradan geçen herkese anlatacağım,\" dedi. \"Ama sen de gel. Yarısını sen anlatacaksın.\" {{child.name}} hangi yarısını anlatacağını düşünmeye başladı bile.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl9_view_succeed_02",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl9_view_succeed_03",
+      "text": "\"Yirmi yıldır yanlış biliyormuşum,\" dedi {{companion.name}}. Üzgün görünmüyordu; daha çok, cebinde unuttuğu parayı bulmuş birine benziyordu. {{child.name}} ona ne diyeceğini bilemedi. \"Ben de sabahtan beri yanlış biliyordum,\" dedi sonunda. İkisi buna, cevaptan bile çok güldü.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl9_view_succeed_03",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl9_view_succeed_04",
+      "text": "Cevap basitti, o kadar basitti ki {{child.name}} yüksek sesle söylemeye çekindi. {{companion.name}} söyledi. {{child.name}} başını salladı. Bir süre ikisi de konuşmadı. Sonra {{child.name}} bir soru daha sordu, bambaşka bir şey hakkında, ve {{companion.name}}'in gözleri parladı. Onun da cevabını bilmiyordu.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl9_view_succeed_04",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl9_view_succeed_05",
+      "text": "Tutmayan iki yer de tuttu. {{child.name}} kâğıtları yan yana katladı ve ikisini tek bir zarfa koydu. {{companion.name}} zarfın üstüne tarihi yazdı, sonra kalemi ona verdi. {{child.name}} altına ne bulduklarını tek cümleyle yazdı. Cümleyi üç kez okudular, değiştirecek bir şey bulamadılar.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl9_view_succeed_05",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl9_view_succeed_06",
+      "text": "{{child.name}} sabahki düşüncesini çoktan silmişti, ama bir köşesi yeni cevabın tam ortasında duruyordu. {{companion.name}}'in düşüncesinden bir köşe de oradaydı. İkisi eğilip kendi köşelerini aradılar, buldukça birbirlerine gösterdiler. En küçük köşe en sona kaldı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl9_view_succeed_06",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl9_view_succeed_07",
+      "text": "\"Peki bunu bilmek ne işimize yarayacak?\" diye sordu {{child.name}}. {{companion.name}} çevresine baktı ve durdukları yerde bir şeyin yerini değiştirdi, küçücük bir şeyin. \"Şuna yaradı,\" dedi. O günden sonra o şey hep yeni yerinde durdu ve gelen herkes nedenini sordu.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl9_view_succeed_07",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl9_view_succeed_08",
+      "text": "Çözüldüğünü ikisi aynı anda gördü. Söze aynı anda başladılar, ikisi de durdu, birbirine yol verdi, yine aynı anda başladılar. Sonunda {{child.name}} elini kaldırdı. \"Üç deyince,\" dedi. Üç deyince söylediler. Kelimesi kelimesine aynı değildi, ama aynı şeydi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl9_view_succeed_08",
+      "lengthClass": "solo"
+    }
+  ]
+}

@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 3,
+  "beat": "hesitate",
+  "locale": "tr",
+  "ageBand": "5-6",
+  "onlyBlueprints": [
+    "bp_threshold_practisefirst_age5_001"
+  ],
+  "editorialNote": "Önce alıştırma: eşik, düz yerde küçüğü çalışıldıktan sonra geçilir. Yalnızca bu örgünün satırları (30 Aralık 2026). Taslak, Batuhan okuyacak.",
+  "lengthClasses": {
+    "solo": "18-38 words"
+  },
+  "variants": [
+    {
+      "id": "pl5_prac_hesitate_01",
+      "text": "Merak ettikleri her şey öbür taraftaydı. {{child.name}} geçilecek yerin başına geldi ve durdu. Uzaktan kolay görünmüştü. Yakından, üstünde biraz düşünülecek bir yerdi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl5_prac_hesitate_01",
+      "lengthClass": "solo"
+    },
+    {
+      "id": "pl5_prac_hesitate_02",
+      "text": "\"Buradan geçeceğiz,\" dedi {{companion.name}}. {{child.name}} bir ayağını uzattı, sonra geri çekti. Geçmek istemiyor değildi. Yalnızca nasıl yapacağını daha bilmiyordu.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl5_prac_hesitate_02",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl5_prac_hesitate_03",
+      "text": "{{child.name}} öbür tarafa baktı, sonra ayaklarına. \"Siz ne diyorsunuz?\" diye sordu onlara. Ayakları bir şey demedi. {{companion.name}} güldü ve yanına oturdu.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl5_prac_hesitate_03",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl5_prac_hesitate_04",
+      "text": "Öbür tarafa geçmek için tek yol buydu. {{child.name}} başında durdu, içinden saydı, üçte geçecekti. Üç dedi, geçmedi. Dört dedi, beş dedi. \"Biraz erken oldu,\" dedi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl5_prac_hesitate_04",
+      "lengthClass": "solo"
+    },
+    {
+      "id": "pl5_prac_hesitate_05",
+      "text": "{{child.name}} geçilecek yeri bir baştan bir başa gözüyle yürüdü. Gözü kolayca karşıya vardı. Ayakları ise hâlâ buradaydı. Geçmeden önce bir şey yapmaları gerekiyordu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl5_prac_hesitate_05",
+      "lengthClass": "solo"
+    },
+    {
+      "id": "pl5_prac_hesitate_06",
+      "text": "\"Sen geçebilir misin?\" diye sordu {{child.name}}. \"Bilmem,\" dedi {{companion.name}}, \"sen?\" İkisi geçilecek yere baktı. Öbür taraf orada bekliyordu, bir yere gittiği yoktu.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl5_prac_hesitate_06",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    }
+  ]
+}
