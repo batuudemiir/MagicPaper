@@ -1,0 +1,138 @@
+{
+  "styleReference": "published/dudugunu-unutan-tren, dik 2:3 sayfa",
+  "generator": "Muse Image 2 (ElevenLabs), 30 Aralık 2026",
+  "pages": [
+    {
+      "page": 1,
+      "file": "page-01.jpg",
+      "altText": "Boş bir futbol sahası. Tam ortasında kocaman bir dut ağacı, dibinde bir top var.",
+      "picture": {
+        "ink": "dark",
+        "text": "top",
+        "textEdge": 0.36,
+        "focusX": 0.5
+      }
+    },
+    {
+      "page": 2,
+      "file": "page-02.jpg",
+      "altText": "Top ağacın gövdesinden dönüyor. Naz vurmuş, Toprak kollarını açmış topu karşılıyor.",
+      "picture": {
+        "ink": "dark",
+        "text": "top",
+        "textEdge": 0.35,
+        "focusX": 0.5
+      }
+    },
+    {
+      "page": 3,
+      "file": "page-03.jpg",
+      "altText": "Kerem omzunda çantasıyla sahanın ortasındaki ağacı gösteriyor. Arkadaşı yanında ağaca bakıyor.",
+      "picture": {
+        "ink": "dark",
+        "text": "top",
+        "textEdge": 0.42,
+        "focusX": 0.45
+      }
+    },
+    {
+      "page": 4,
+      "file": "page-04.jpg",
+      "altText": "Kerem ağacın gövdesine çarpmış, sarılmış kalmış. Arkadaşı da ona çarpmış. Arkada Naz topa vuruyor.",
+      "picture": {
+        "ink": "dark",
+        "text": "top",
+        "textEdge": 0.36,
+        "focusX": 0.75
+      }
+    },
+    {
+      "page": 5,
+      "file": "page-05.jpg",
+      "altText": "Kerem kaşlarını kaldırmış ağacı gösteriyor. Naz kolunun altında topla onu dinliyor.",
+      "picture": {
+        "ink": "dark",
+        "text": "top",
+        "textEdge": 0.35,
+        "focusX": 0.5
+      }
+    },
+    {
+      "page": 6,
+      "file": "page-06.jpg",
+      "altText": "Naz elini çenesine koymuş ağacın gövdesine bakıyor. Gövdede üç yuvarlak top izi var.",
+      "picture": {
+        "ink": "dark",
+        "text": "top",
+        "textEdge": 0.37,
+        "focusX": 0.5
+      }
+    },
+    {
+      "page": 7,
+      "file": "page-07.jpg",
+      "altText": "Kerem dilini çıkarmış, kırmızı bir formayı ağacın gövdesine bağlıyor. Naz yanında topla bekliyor.",
+      "picture": {
+        "ink": "dark",
+        "text": "top",
+        "textEdge": 0.35,
+        "focusX": 0.5
+      }
+    },
+    {
+      "page": 8,
+      "file": "page-08.jpg",
+      "altText": "Naz ağacın gövdesinde bir yeri gösteriyor. Kerem topa vurmak üzere.",
+      "picture": {
+        "ink": "dark",
+        "text": "top",
+        "textEdge": 0.36,
+        "focusX": 0.75
+      }
+    },
+    {
+      "page": 9,
+      "file": "page-09.jpg",
+      "altText": "Top ağacın dalları arasında kalmış. Toprak ellerini başına götürmüş, Kerem şaşkın bakıyor.",
+      "picture": {
+        "ink": "dark",
+        "text": "top",
+        "textEdge": 0.36,
+        "focusX": 0.5
+      }
+    },
+    {
+      "page": 10,
+      "file": "page-10.jpg",
+      "altText": "Dört çocuk ağacın altında oturmuş yukarı bakıyor. Bir yaprakla iki dut düşüyor.",
+      "picture": {
+        "ink": "dark",
+        "text": "top",
+        "textEdge": 0.36,
+        "focusX": 0.5
+      }
+    },
+    {
+      "page": 11,
+      "file": "page-11.jpg",
+      "altText": "Ağaçtan bir serçe havalanıyor. Top kaleye giriyor, Kerem arkasından koşuyor.",
+      "picture": {
+        "ink": "dark",
+        "text": "top",
+        "textEdge": 0.36,
+        "focusX": 1.0
+      }
+    },
+    {
+      "page": 12,
+      "file": "page-12.jpg",
+      "altText": "İki takım ağacın altında dut yiyor. Kerem ağaçtaki kırmızı formayı omuz gibi sıvazlıyor.",
+      "picture": {
+        "ink": "dark",
+        "text": "top",
+        "textEdge": 0.36,
+        "focusX": 0.5
+      }
+    }
+  ]
+}

@@ -1,0 +1,94 @@
+{
+  "styleReference": "published/dudugunu-unutan-tren, dik 2:3 sayfa",
+  "generator": "Muse Image 2 (ElevenLabs), 30 Aralık 2026",
+  "pages": [
+    {
+      "page": 1,
+      "file": "page-01.jpg",
+      "altText": "Güneş batıyor. Yıldız dalın üstünde kanatlarını iki yana açmış.",
+      "picture": {
+        "ink": "light",
+        "text": "top",
+        "textEdge": 0.32,
+        "focusX": 0.4
+      }
+    },
+    {
+      "page": 2,
+      "file": "page-02.jpg",
+      "altText": "Simit sepetinde kıvrılmış, bir gözü yarı açık. Yıldız başını ona doğru eğmiş.",
+      "picture": {
+        "ink": "light",
+        "text": "top",
+        "textEdge": 0.47,
+        "focusX": 0.45
+      }
+    },
+    {
+      "page": 3,
+      "file": "page-03.jpg",
+      "altText": "Tarçın dişlerini fırçalıyor, ağzı köpük içinde. Yıldız yanından ona bakıyor.",
+      "picture": {
+        "ink": "light",
+        "text": "top",
+        "textEdge": 0.42,
+        "focusX": 0.45
+      }
+    },
+    {
+      "page": 4,
+      "file": "page-04.jpg",
+      "altText": "Kestane yaprak yığınının içinde uyuyor. Yıldız yığının tepesine sarı bir yaprak koyuyor.",
+      "picture": {
+        "ink": "light",
+        "text": "top",
+        "textEdge": 0.48,
+        "focusX": 0.5
+      }
+    },
+    {
+      "page": 5,
+      "file": "page-05.jpg",
+      "altText": "Kapıdan Böğürtlen'in kocaman ayağı çıkmış. Yıldız ona kırmızı çizgili bir çorap giydiriyor.",
+      "picture": {
+        "ink": "light",
+        "text": "top",
+        "textEdge": 0.37,
+        "focusX": 0.85
+      }
+    },
+    {
+      "page": 6,
+      "file": "page-06.jpg",
+      "altText": "Yıldız bir kütüğün başında, ay ışığında reçelli ekmek yiyor.",
+      "picture": {
+        "ink": "light",
+        "text": "top",
+        "textEdge": 0.55,
+        "focusX": 0.45
+      }
+    },
+    {
+      "page": 7,
+      "file": "page-07.jpg",
+      "altText": "Yıldız dalda kitap okuyor. Tarçın, Kestane ve Simit ağacın altında uyuyor.",
+      "picture": {
+        "ink": "light",
+        "text": "top",
+        "textEdge": 0.35,
+        "focusX": 0.3
+      }
+    },
+    {
+      "page": 8,
+      "file": "page-08.jpg",
+      "altText": "Sabah olmuş. Yıldız dalda esniyor, dört arkadaşı aşağıdan ona fısıldıyor. Böğürtlen'in ayağında çizgili çorap var.",
+      "picture": {
+        "ink": "dark",
+        "text": "top",
+        "textEdge": 0.39,
+        "focusX": 0.6
+      }
+    }
+  ]
+}

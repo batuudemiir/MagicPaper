@@ -1,0 +1,31 @@
+{
+  "id": "F41D1785-1FF7-56E1-B061-5E34D9959E7C",
+  "slug": "otobus-nerede-uyur",
+  "title": "Otobüs Nerede Uyur?",
+  "mode": "bedtime",
+  "format": "picture",
+  "ageMin": 5,
+  "ageMax": 6,
+  "minutes": 4,
+  "summary": "Selin son otobüsle eve dönerken otobüsün nerede uyuduğunu merak eder. Yolda vapurların ve tramvayların uyuduğu yerleri görür.",
+  "characters": [
+    "Selin",
+    "Selin'in babası",
+    "Şoför Kadir Amca",
+    "Fırıncı",
+    "Hemşire"
+  ],
+  "pages": [
+    "Son otobüs geldi. Selin ile babası en öne oturdu.\n\n\"Otobüs nerede uyuyor?\" diye sordu Selin.",
+    "\"Önce yolcularını bırakır,\" dedi babası.\n\nOtobüs fırının önünde durdu. Fırıncı indi, ışığı yaktı.",
+    "Hastanenin önünde bir hemşire bindi.\n\nAyakkabılarını çıkardı, parmaklarını oynattı.",
+    "Köprüden geçtiler. Aşağıda vapurlar yan yana bağlanmıştı.\n\n\"Vapurlar iskelede uyuyor,\" dedi Selin.",
+    "Üç tramvay arka arkaya duruyordu.\n\n\"Tramvaylar sıraya girip uyuyor,\" dedi Selin.",
+    "Hemşire de indi. Şoför Kadir Amca arkasına baktı.\n\n\"Son durak sizinki,\" dedi. \"Sizden sonra otobüs de yatacak.\"",
+    "Selin indi. \"İyi geceler, otobüs,\" dedi.\n\nOtobüs kapısını kapattı. Fışşş.",
+    "Selin pijamasını giyip pencereye koştu.\n\nSokağın sonunda bir garaj vardı, kapısı açıktı.",
+    "Kadir Amca otobüsün camlarını sildi.\n\nIşıkları arkadan öne doğru tek tek söndürdü.",
+    "Garajın kapısı indi. Babası Selin'in lambasını söndürdü.\n\nYorganın altından bir ses geldi: \"Fışşş.\""
+  ],
+  "publishDate": "2026-12-30"
+}

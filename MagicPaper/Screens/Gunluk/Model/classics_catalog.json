@@ -2266,6 +2266,144 @@
    "episode": null
   },
   {
+   "id": "9579E966-5F5A-5E19-A2EC-4C252206E83B",
+   "slug": "bir-kisi-eksik",
+   "title": "Bir Kişi Eksik",
+   "origin": "orijinal",
+   "byline": "Original",
+   "ageMin": 5,
+   "ageMax": 6,
+   "minutes": 4,
+   "summary": "Babaanne duvara bütün ailenin fotoğrafını asmak ister. Ama her fotoğrafta bir kişi eksik çıkar.",
+   "shelves": [],
+   "cover": "original-bir-kisi-eksik",
+   "coverFocus": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "coverCredit": "Kapak: MagicPaper.",
+   "attribution": "MagicPaper Original.",
+   "soft": {
+    "pages": [
+     "Babaannesinin duvarında boş bir çivi vardı.\n\n\"Buraya hepimizin fotoğrafını asacağım,\" dedi Nehir'e.",
+     "Bahçede dizildiler. Fotoğrafı babası çekti.\n\nNehir saydı. \"Bir, iki, üç, dört. Babam yok!\"",
+     "Bu kez dedesi çekti. Dört çift ayakkabı çıktı, hiç baş çıkmadı.\n\n\"Dedem de yok,\" dedi Nehir.",
+     "Sonra annesi çekti. Tam o sırada keçi Pamuk babaannesinin şapkasını yedi.\n\nFotoğrafta ne annesi vardı ne şapka.",
+     "Telefonu Nehir aldı. Herkes güldü, herkes durdu. \"Oldu!\" dedi Nehir.\n\nSonra baktı. \"Şimdi de ben yokum.\"",
+     "Telefonu duvarın üstüne koydular. Nehir onu on saniyeye kurdu.\n\n\"Koş!\" diye bağırdılar.",
+     "Nehir koştu. Pamuk da koştu.\n\nNehir'in ayağı Pamuk'un ipine takıldı.",
+     "Dedesi Nehir'i tuttu, babası dedesini, annesi babasını, babaannesi annesini.\n\nÇıt!",
+     "Fotoğrafta herkes yan yatmıştı, kimse karşıya bakmıyordu.\n\nNehir saydı. \"Bir, iki, üç, dört, beş. Hepimiz varız!\"",
+     "Babaannesi fotoğrafı çiviye astı.\n\nNehir yaklaştı, köşedeki iki boynuzu gösterdi. \"Altı,\" dedi."
+    ],
+    "illustrations": [
+     {
+      "asset": "original-bir-kisi-eksik-page-01",
+      "altText": "Babaanne duvardaki boş çiviyi gösteriyor. Nehir yanında yukarı bakıyor.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.36,
+       "focusX": 0.4
+      }
+     },
+     {
+      "asset": "original-bir-kisi-eksik-page-02",
+      "altText": "Nehir, babaannesi, dedesi ve annesi bahçede dizilmiş. Babası arkadan fotoğraf çekiyor.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.41,
+       "focusX": 0.5
+      }
+     },
+     {
+      "asset": "original-bir-kisi-eksik-page-03",
+      "altText": "Nehir telefonu gösteriyor. Ekranda dört çift ayakkabı var, baş yok. Dedesi kafasını kaşıyor.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.4,
+       "focusX": 0.5
+      }
+     },
+     {
+      "asset": "original-bir-kisi-eksik-page-04",
+      "altText": "Beyaz keçi Pamuk babaannenin hasır şapkasını ısırıyor. Annesi telefonla fotoğraf çekiyor.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.4,
+       "focusX": 0.3
+      }
+     },
+     {
+      "asset": "original-bir-kisi-eksik-page-05",
+      "altText": "Babaanne, dede, anne ve baba gülümsüyor. Nehir önlerinde elindeki telefona üzgün bakıyor.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.41,
+       "focusX": 0.45
+      }
+     },
+     {
+      "asset": "original-bir-kisi-eksik-page-06",
+      "altText": "Telefon taş duvarın üstünde. Nehir oradan koşuyor, ailesi el kol sallıyor.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.38,
+       "focusX": 0.9
+      }
+     },
+     {
+      "asset": "original-bir-kisi-eksik-page-07",
+      "altText": "Nehir koşarken ayağı kırmızı ipe takılmış. İpin ucunda keçi Pamuk var.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.38,
+       "focusX": 0.6
+      }
+     },
+     {
+      "asset": "original-bir-kisi-eksik-page-08",
+      "altText": "Dede düşen Nehir'i tutuyor. Baba dedeyi, anne babayı, babaanne anneyi tutuyor.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.37,
+       "focusX": 0.35
+      }
+     },
+     {
+      "asset": "original-bir-kisi-eksik-page-09",
+      "altText": "Beş kişilik aile çimende yan yatmış gülüyor. Altta, sağa doğru bir keçinin iki boynuzu görünüyor.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.42,
+       "focusX": 0.6
+      }
+     },
+     {
+      "asset": "original-bir-kisi-eksik-page-10",
+      "altText": "Aile fotoğrafı duvarda asılı. Nehir parmağıyla fotoğrafın köşesindeki iki boynuzu gösteriyor. Babaannesi gülüyor.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.36,
+       "focusX": 0.45
+      }
+     }
+    ]
+   },
+   "classic": null,
+   "seriesID": null,
+   "episode": null
+  },
+  {
    "id": "661128C7-1A2E-5AB4-9253-3E7F773ADC1E",
    "slug": "bogurtlenin-cadiri",
    "title": "Böğürtlen Çadıra Sığmıyor",
@@ -3037,6 +3175,124 @@
        "text": "top",
        "textEdge": 0.6,
        "focusX": 0.3
+      }
+     }
+    ]
+   },
+   "classic": null,
+   "seriesID": null,
+   "episode": null
+  },
+  {
+   "id": "BC71603C-B35C-5BA9-A08C-6CFC9813AB68",
+   "slug": "gunaydin-iyi-geceler",
+   "title": "Günaydın, İyi Geceler",
+   "origin": "orijinal",
+   "byline": "Original",
+   "ageMin": 3,
+   "ageMax": 4,
+   "minutes": 3,
+   "summary": "Baykuş Yıldız, arkadaşları yatarken uyanır. Herkese günaydın der ama herkes ona iyi geceler der.",
+   "shelves": [
+    "uyku"
+   ],
+   "cover": "original-gunaydin-iyi-geceler",
+   "coverFocus": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "coverCredit": "Kapak: MagicPaper.",
+   "attribution": "MagicPaper Original.",
+   "soft": {
+    "pages": [
+     "Güneş battı. Yıldız gözlerini açtı, kanatlarını gerdi.\n\n\"Günaydın!\" dedi.",
+     "Simit sepetine kıvrılmıştı.\n\n\"Günaydın değil,\" dedi. \"İyi geceler.\"",
+     "Tarçın dişlerini fırçalıyordu.\n\n\"İyi heceler,\" dedi köpüklü ağzıyla.",
+     "Kestane yaprakların altına girmişti.\n\nYıldız bir yaprak daha getirdi, tam tepesine koydu.",
+     "Böğürtlen çoktan uyumuştu. Bir ayağı kapıdan dışarı çıkmıştı.\n\nYıldız o ayağa bir çorap giydirdi.",
+     "Sonra Yıldız kahvaltısını yaptı.\n\nReçelli ekmeğini ay ışığında yedi.",
+     "Dalına kondu, kitabını açtı.\n\nArkadaşları uyanmasın diye sayfaları kanadının ucuyla çevirdi.",
+     "Güneş doğunca Yıldız esnedi. \"İyi geceler,\" dedi.\n\nDört arkadaşı aşağıdan fısıldadı: \"Günaydın.\""
+    ],
+    "illustrations": [
+     {
+      "asset": "original-gunaydin-iyi-geceler-page-01",
+      "altText": "Güneş batıyor. Yıldız dalın üstünde kanatlarını iki yana açmış.",
+      "picture": {
+       "ink": "light",
+       "text": "top",
+       "textEdge": 0.32,
+       "focusX": 0.4
+      }
+     },
+     {
+      "asset": "original-gunaydin-iyi-geceler-page-02",
+      "altText": "Simit sepetinde kıvrılmış, bir gözü yarı açık. Yıldız başını ona doğru eğmiş.",
+      "picture": {
+       "ink": "light",
+       "text": "top",
+       "textEdge": 0.47,
+       "focusX": 0.45
+      }
+     },
+     {
+      "asset": "original-gunaydin-iyi-geceler-page-03",
+      "altText": "Tarçın dişlerini fırçalıyor, ağzı köpük içinde. Yıldız yanından ona bakıyor.",
+      "picture": {
+       "ink": "light",
+       "text": "top",
+       "textEdge": 0.42,
+       "focusX": 0.45
+      }
+     },
+     {
+      "asset": "original-gunaydin-iyi-geceler-page-04",
+      "altText": "Kestane yaprak yığınının içinde uyuyor. Yıldız yığının tepesine sarı bir yaprak koyuyor.",
+      "picture": {
+       "ink": "light",
+       "text": "top",
+       "textEdge": 0.48,
+       "focusX": 0.5
+      }
+     },
+     {
+      "asset": "original-gunaydin-iyi-geceler-page-05",
+      "altText": "Kapıdan Böğürtlen'in kocaman ayağı çıkmış. Yıldız ona kırmızı çizgili bir çorap giydiriyor.",
+      "picture": {
+       "ink": "light",
+       "text": "top",
+       "textEdge": 0.37,
+       "focusX": 0.85
+      }
+     },
+     {
+      "asset": "original-gunaydin-iyi-geceler-page-06",
+      "altText": "Yıldız bir kütüğün başında, ay ışığında reçelli ekmek yiyor.",
+      "picture": {
+       "ink": "light",
+       "text": "top",
+       "textEdge": 0.55,
+       "focusX": 0.45
+      }
+     },
+     {
+      "asset": "original-gunaydin-iyi-geceler-page-07",
+      "altText": "Yıldız dalda kitap okuyor. Tarçın, Kestane ve Simit ağacın altında uyuyor.",
+      "picture": {
+       "ink": "light",
+       "text": "top",
+       "textEdge": 0.35,
+       "focusX": 0.3
+      }
+     },
+     {
+      "asset": "original-gunaydin-iyi-geceler-page-08",
+      "altText": "Sabah olmuş. Yıldız dalda esniyor, dört arkadaşı aşağıdan ona fısıldıyor. Böğürtlen'in ayağında çizgili çorap var.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.39,
+       "focusX": 0.6
       }
      }
     ]
@@ -4143,6 +4399,560 @@
        "ink": "light",
        "text": "top",
        "textEdge": 0.39
+      }
+     }
+    ]
+   },
+   "classic": null,
+   "seriesID": null,
+   "episode": null
+  },
+  {
+   "id": "B931C7AA-1089-5AD0-AD50-351B05A9D082",
+   "slug": "kus-cizmeler",
+   "title": "Küs Çizmeler",
+   "origin": "orijinal",
+   "byline": "Original",
+   "ageMin": 3,
+   "ageMax": 4,
+   "minutes": 3,
+   "summary": "Alp kırmızı çizmelerini kendi giyer. Çizmelerin burnu ayrı yönlere bakınca Alp onları küstü sanır.",
+   "shelves": [],
+   "cover": "original-kus-cizmeler",
+   "coverFocus": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "coverCredit": "Kapak: MagicPaper.",
+   "attribution": "MagicPaper Original.",
+   "soft": {
+    "pages": [
+     "Alp kırmızı çizmelerini kendi giydi.\n\n\"Hazırım!\" dedi.",
+     "Sonra aşağı baktı. Çizmelerin burnu ayrı yönlere bakıyordu.\n\n\"Küsmüşler,\" dedi Alp.",
+     "Yürümeyi denedi.\n\nBir çizme kapıya gitti, öteki dolaba.",
+     "Alp çizmeleri çıkardı, yan yana koydu. \"Barışın,\" dedi.\n\nYine birbirlerine bakmadılar.",
+     "Onlara bir bisküvi verdi.\n\nÇizmeler yemedi, köpeği Boncuk yedi.",
+     "Boncuk çizmenin birini de kaptı, kaçtı!\n\nAlp peşinden koştu.",
+     "Boncuk çizmeyi öbür yana bıraktı.\n\nAlp ikisini bir daha giyip aşağı baktı. İki burun yan yanaydı.",
+     "\"Barıştılar!\" dedi Alp.\n\nBu kez iki çizme de kapıya gitti. Boncuk önden koştu."
+    ],
+    "illustrations": [
+     {
+      "asset": "original-kus-cizmeler-page-01",
+      "altText": "Alp kollarını havaya kaldırmış gülüyor. Ayağında kırmızı çizmeler var, köpeği Boncuk ona bakıyor.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.39,
+       "focusX": 0.4
+      }
+     },
+     {
+      "asset": "original-kus-cizmeler-page-02",
+      "altText": "Alp eğilmiş çizmelerine bakıyor. Çizmelerin burnu dışarı dönük.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.38,
+       "focusX": 0.55
+      }
+     },
+     {
+      "asset": "original-kus-cizmeler-page-03",
+      "altText": "Alp'in bacakları iki yana açılmış. Bir çizme yeşil kapıya, öteki beyaz dolaba dönük.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.4,
+       "focusX": 0.5
+      }
+     },
+     {
+      "asset": "original-kus-cizmeler-page-04",
+      "altText": "Alp yere oturmuş, önündeki iki çizmeye parmağını sallıyor. Boncuk yanında.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.38,
+       "focusX": 0.6
+      }
+     },
+     {
+      "asset": "original-kus-cizmeler-page-05",
+      "altText": "Boncuk tabaktaki bisküviyi yiyor. Alp çizmelerin arkasında ellerini açmış.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.37,
+       "focusX": 0.6
+      }
+     },
+     {
+      "asset": "original-kus-cizmeler-page-06",
+      "altText": "Boncuk ağzında bir çizmeyle kaçıyor. Alp çoraplarıyla peşinden koşuyor.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.33,
+       "focusX": 0.85
+      }
+     },
+     {
+      "asset": "original-kus-cizmeler-page-07",
+      "altText": "Alp ayağındaki çizmelere bakıp gülüyor. İki çizmenin burnu yan yana. Boncuk yanında oturuyor.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.37,
+       "focusX": 0.5
+      }
+     },
+     {
+      "asset": "original-kus-cizmeler-page-08",
+      "altText": "Alp kırmızı çizmeleriyle açık kapıya koşuyor. Boncuk önden bahçeye çıkıyor.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.38,
+       "focusX": 0.25
+      }
+     }
+    ]
+   },
+   "classic": null,
+   "seriesID": null,
+   "episode": null
+  },
+  {
+   "id": "FC0B1ED4-3EA3-597C-9EAA-79302EC738D9",
+   "slug": "on-adim",
+   "title": "On Adım",
+   "origin": "orijinal",
+   "byline": "Original",
+   "ageMin": 5,
+   "ageMax": 6,
+   "minutes": 4,
+   "summary": "Böğürtlen reçelini ağaçtan on adım öteye gömer. Arkadaşları da on adım sayar ama reçeli bir türlü bulamaz.",
+   "shelves": [],
+   "cover": "original-on-adim",
+   "coverFocus": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "coverCredit": "Kapak: MagicPaper.",
+   "attribution": "MagicPaper Original.",
+   "soft": {
+    "pages": [
+     "Böğürtlen bir kavanoz reçeli çayıra gömdü.\n\nYerini bir kâğıda yazdı: \"Ağaçtan on adım.\"",
+     "Bir hafta sonra arkadaşlarının canı reçel istedi. Böğürtlen uyuyordu, onu uyandırmadılar.\n\nKâğıdı alıp ağaca gittiler.",
+     "Önce Simit saydı. Küçücük on adım attı.\n\nKazdılar, paslı bir kaşık çıktı.",
+     "\"Yanlış saydın,\" dedi Tarçın. O da on adım attı.\n\nKazdılar, eski bir top çıktı.",
+     "Sonra Kestane saydı. \"Sekiz, dokuz...\"\n\nOnuncu adımda Simit'in çukuruna düştü.",
+     "Yıldız on kere kanat çırptı, çayırın öbür ucuna kondu.\n\n\"Adım say, kanat değil!\" diye bağırdılar.",
+     "Çayır çukurla doldu. \"Böğürtlen yanlış yazmış,\" dedi Tarçın.\n\nYıldız ise yerdeki izlere bakıyordu. Simit'in izleri sık sık, Tarçın'ınkiler aralıklıydı.",
+     "Böğürtlen esneyerek geldi. Ağaçtan başladı, kocaman on adım attı.\n\nÖtekiler arkasından koştu.",
+     "Kazdı, kavanoz çıktı!\n\nSimit, Böğürtlen'in ayak izine oturdu. İçine sığdı.",
+     "Reçeli ekmeğe sürdüler. Yıldız kalemi aldı, kâğıttaki yazıyı düzeltti:\n\n\"Ağaçtan on Böğürtlen adımı.\""
+    ],
+    "illustrations": [
+     {
+      "asset": "original-on-adim-page-01",
+      "altText": "Böğürtlen toprağa gömdüğü reçel kavanozunun başında bir kâğıda yazı yazıyor.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.38,
+       "focusX": 0.45
+      }
+     },
+     {
+      "asset": "original-on-adim-page-02",
+      "altText": "Böğürtlen çimende uyuyor, karnında hasır şapka var. Simit, Yıldız, Kestane ve Tarçın kürekle arkasından geçiyor.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.37,
+       "focusX": 0.45
+      }
+     },
+     {
+      "asset": "original-on-adim-page-03",
+      "altText": "Simit paslı bir kaşık tutuyor. Tarçın ile Kestane çukurun başında ona bakıyor.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.38,
+       "focusX": 0.45
+      }
+     },
+     {
+      "asset": "original-on-adim-page-04",
+      "altText": "Tarçın çukurdan eski, kirli bir top çıkarıyor. Simit ile Yıldız onu izliyor.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.35,
+       "focusX": 0.8
+      }
+     },
+     {
+      "asset": "original-on-adim-page-05",
+      "altText": "Kestane ağacın dibindeki çukura düşmüş. Tarçın ile Simit ona koşuyor.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.34,
+       "focusX": 0.2
+      }
+     },
+     {
+      "asset": "original-on-adim-page-06",
+      "altText": "Yıldız çayırın öbür ucuna konmuş. Tarçın, Kestane ve Simit kollarını kaldırıp ona sesleniyor.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.36,
+       "focusX": 0.5
+      }
+     },
+     {
+      "asset": "original-on-adim-page-07",
+      "altText": "Çayır çukurla dolu. Yıldız yerdeki ayak izlerine eğilmiş, küçük izler sık, büyük izler aralıklı.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.38,
+       "focusX": 0.4
+      }
+     },
+     {
+      "asset": "original-on-adim-page-08",
+      "altText": "Böğürtlen esneyerek kocaman bir adım atıyor. Dört arkadaşı arkasından koşuyor.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.36,
+       "focusX": 0.55
+      }
+     },
+     {
+      "asset": "original-on-adim-page-09",
+      "altText": "Böğürtlen reçel kavanozunu kaldırmış. Simit onun kocaman ayak izinin içinde oturuyor.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.39,
+       "focusX": 0.55
+      }
+     },
+     {
+      "asset": "original-on-adim-page-10",
+      "altText": "Beş arkadaş çimende reçelli ekmek yiyor. Yıldız kurşun kalemle kâğıda yazıyor.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.44,
+       "focusX": 0.5
+      }
+     }
+    ]
+   },
+   "classic": null,
+   "seriesID": null,
+   "episode": null
+  },
+  {
+   "id": "F15E1FF5-B44E-5C01-9089-3F1FD3532AC2",
+   "slug": "ortada-agac-var",
+   "title": "Ortada Ağaç Var",
+   "origin": "orijinal",
+   "byline": "Original",
+   "ageMin": 7,
+   "ageMax": 8,
+   "minutes": 5,
+   "summary": "Mahalle sahasının tam ortasında bir dut ağacı vardır. Konuk takım, ağacın hangi takımda oynadığını sorar.",
+   "shelves": [],
+   "cover": "original-ortada-agac-var",
+   "coverFocus": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "coverCredit": "Kapak: MagicPaper.",
+   "attribution": "MagicPaper Original.",
+   "soft": {
+    "pages": [
+     "Dut Sokağı'nın futbol sahasında, tam ortada kocaman bir dut ağacı vardı.",
+     "Sokağın çocukları ona alışıktı.\n\nNaz topu gövdeye çarptırır, Toprak öbür yandan alırdı.",
+     "Cumartesi günü Tepe Mahallesi'nin takımı geldi. Kaptanları Kerem sahaya baktı.\n\n\"Ortada ağaç var,\" dedi.",
+     "Maç başladı. Kerem topun peşinden koştu, ağaca çarptı. Arkadaşı da Kerem'e çarptı.\n\nNaz golü attı.",
+     "İlk yarı üç sıfır bitti. \"Haksızlık,\" dedi Kerem.\n\n\"Siz bir kişi fazlasınız. Ağaç sizin takımda.\"",
+     "Naz ağaca baktı.\n\nÜç golün üçünde de top gövdeden dönmüştü.",
+     "\"Tamam,\" dedi. \"İkinci yarı ağaç sizde oynasın.\"\n\nKerem yedek formalarını gövdeye bağladı.",
+     "Naz ona nereye vuracağını da gösterdi. Kerem denedi.\n\nTop gövdeden döndü, tam ayağına geldi. Gol!",
+     "Skor üç üç oldu. Son dakikada Toprak topa bütün gücüyle vurdu.\n\nTop yükseldi, dalların arasında kaldı.",
+     "İki takım ağacın altında bekledi.\n\nÖnce bir yaprak düştü. Sonra iki dut.",
+     "Bir serçe havalandı, dal sallandı.\n\nTop indi, köke çarptı, yuvarlandı ve Kerem'in kalesine girdi.",
+     "\"Ağaç kendi kalemize attı!\" diye bağırdı Kerem. Sonra iki takım birlikte dut yedi.\n\nKerem formayı ağaçta bıraktı. \"Haftaya yine bizde oynayacak,\" dedi."
+    ],
+    "illustrations": [
+     {
+      "asset": "original-ortada-agac-var-page-01",
+      "altText": "Boş bir futbol sahası. Tam ortasında kocaman bir dut ağacı, dibinde bir top var.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.36,
+       "focusX": 0.5
+      }
+     },
+     {
+      "asset": "original-ortada-agac-var-page-02",
+      "altText": "Top ağacın gövdesinden dönüyor. Naz vurmuş, Toprak kollarını açmış topu karşılıyor.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.35,
+       "focusX": 0.5
+      }
+     },
+     {
+      "asset": "original-ortada-agac-var-page-03",
+      "altText": "Kerem omzunda çantasıyla sahanın ortasındaki ağacı gösteriyor. Arkadaşı yanında ağaca bakıyor.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.42,
+       "focusX": 0.45
+      }
+     },
+     {
+      "asset": "original-ortada-agac-var-page-04",
+      "altText": "Kerem ağacın gövdesine çarpmış, sarılmış kalmış. Arkadaşı da ona çarpmış. Arkada Naz topa vuruyor.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.36,
+       "focusX": 0.75
+      }
+     },
+     {
+      "asset": "original-ortada-agac-var-page-05",
+      "altText": "Kerem kaşlarını kaldırmış ağacı gösteriyor. Naz kolunun altında topla onu dinliyor.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.35,
+       "focusX": 0.5
+      }
+     },
+     {
+      "asset": "original-ortada-agac-var-page-06",
+      "altText": "Naz elini çenesine koymuş ağacın gövdesine bakıyor. Gövdede üç yuvarlak top izi var.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.37,
+       "focusX": 0.5
+      }
+     },
+     {
+      "asset": "original-ortada-agac-var-page-07",
+      "altText": "Kerem dilini çıkarmış, kırmızı bir formayı ağacın gövdesine bağlıyor. Naz yanında topla bekliyor.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.35,
+       "focusX": 0.5
+      }
+     },
+     {
+      "asset": "original-ortada-agac-var-page-08",
+      "altText": "Naz ağacın gövdesinde bir yeri gösteriyor. Kerem topa vurmak üzere.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.36,
+       "focusX": 0.75
+      }
+     },
+     {
+      "asset": "original-ortada-agac-var-page-09",
+      "altText": "Top ağacın dalları arasında kalmış. Toprak ellerini başına götürmüş, Kerem şaşkın bakıyor.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.36,
+       "focusX": 0.5
+      }
+     },
+     {
+      "asset": "original-ortada-agac-var-page-10",
+      "altText": "Dört çocuk ağacın altında oturmuş yukarı bakıyor. Bir yaprakla iki dut düşüyor.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.36,
+       "focusX": 0.5
+      }
+     },
+     {
+      "asset": "original-ortada-agac-var-page-11",
+      "altText": "Ağaçtan bir serçe havalanıyor. Top kaleye giriyor, Kerem arkasından koşuyor.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.36,
+       "focusX": 1.0
+      }
+     },
+     {
+      "asset": "original-ortada-agac-var-page-12",
+      "altText": "İki takım ağacın altında dut yiyor. Kerem ağaçtaki kırmızı formayı omuz gibi sıvazlıyor.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.36,
+       "focusX": 0.5
+      }
+     }
+    ]
+   },
+   "classic": null,
+   "seriesID": null,
+   "episode": null
+  },
+  {
+   "id": "F41D1785-1FF7-56E1-B061-5E34D9959E7C",
+   "slug": "otobus-nerede-uyur",
+   "title": "Otobüs Nerede Uyur?",
+   "origin": "orijinal",
+   "byline": "Original",
+   "ageMin": 5,
+   "ageMax": 6,
+   "minutes": 4,
+   "summary": "Selin son otobüsle eve dönerken otobüsün nerede uyuduğunu merak eder. Yolda vapurların ve tramvayların uyuduğu yerleri görür.",
+   "shelves": [
+    "uyku"
+   ],
+   "cover": "original-otobus-nerede-uyur",
+   "coverFocus": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "coverCredit": "Kapak: MagicPaper.",
+   "attribution": "MagicPaper Original.",
+   "soft": {
+    "pages": [
+     "Son otobüs geldi. Selin ile babası en öne oturdu.\n\n\"Otobüs nerede uyuyor?\" diye sordu Selin.",
+     "\"Önce yolcularını bırakır,\" dedi babası.\n\nOtobüs fırının önünde durdu. Fırıncı indi, ışığı yaktı.",
+     "Hastanenin önünde bir hemşire bindi.\n\nAyakkabılarını çıkardı, parmaklarını oynattı.",
+     "Köprüden geçtiler. Aşağıda vapurlar yan yana bağlanmıştı.\n\n\"Vapurlar iskelede uyuyor,\" dedi Selin.",
+     "Üç tramvay arka arkaya duruyordu.\n\n\"Tramvaylar sıraya girip uyuyor,\" dedi Selin.",
+     "Hemşire de indi. Şoför Kadir Amca arkasına baktı.\n\n\"Son durak sizinki,\" dedi. \"Sizden sonra otobüs de yatacak.\"",
+     "Selin indi. \"İyi geceler, otobüs,\" dedi.\n\nOtobüs kapısını kapattı. Fışşş.",
+     "Selin pijamasını giyip pencereye koştu.\n\nSokağın sonunda bir garaj vardı, kapısı açıktı.",
+     "Kadir Amca otobüsün camlarını sildi.\n\nIşıkları arkadan öne doğru tek tek söndürdü.",
+     "Garajın kapısı indi. Babası Selin'in lambasını söndürdü.\n\nYorganın altından bir ses geldi: \"Fışşş.\""
+    ],
+    "illustrations": [
+     {
+      "asset": "original-otobus-nerede-uyur-page-01",
+      "altText": "Selin otobüste babasının yanında oturuyor, parmağıyla önü gösteriyor.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.41,
+       "focusX": 0.45
+      }
+     },
+     {
+      "asset": "original-otobus-nerede-uyur-page-02",
+      "altText": "Yeşil otobüs fırının önünde durmuş. Fırıncı ışıklı kapıda, Selin otobüsün camından bakıyor.",
+      "picture": {
+       "ink": "light",
+       "text": "top",
+       "textEdge": 0.32,
+       "focusX": 0.6
+      }
+     },
+     {
+      "asset": "original-otobus-nerede-uyur-page-03",
+      "altText": "Hemşire koltuğa yaslanmış, mor çoraplı ayaklarını uzatmış. Selin koltuğun arkasından bakıyor.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.39,
+       "focusX": 0.55
+      }
+     },
+     {
+      "asset": "original-otobus-nerede-uyur-page-04",
+      "altText": "Otobüs köprüden geçiyor. Köprünün altında üç vapur yan yana bağlı.",
+      "picture": {
+       "ink": "light",
+       "text": "top",
+       "textEdge": 0.39,
+       "focusX": 0.4
+      }
+     },
+     {
+      "asset": "original-otobus-nerede-uyur-page-05",
+      "altText": "Selin otobüsün camından arka arkaya duran üç kırmızı tramvaya bakıyor.",
+      "picture": {
+       "ink": "light",
+       "text": "top",
+       "textEdge": 0.32,
+       "focusX": 0.7
+      }
+     },
+     {
+      "asset": "original-otobus-nerede-uyur-page-06",
+      "altText": "Şoför Kadir Amca direksiyondan arkasına bakıyor. Selin ile babası arkasındaki koltukta.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.43,
+       "focusX": 0.6
+      }
+     },
+     {
+      "asset": "original-otobus-nerede-uyur-page-07",
+      "altText": "Selin kaldırımda otobüse el sallıyor. Babası yanında, Kadir Amca direksiyonda.",
+      "picture": {
+       "ink": "light",
+       "text": "top",
+       "textEdge": 0.42,
+       "focusX": 0.5
+      }
+     },
+     {
+      "asset": "original-otobus-nerede-uyur-page-08",
+      "altText": "Selin pijamasıyla pencereden bakıyor. Sokağın sonunda kapısı açık, ışıklı bir garaj ve otobüs var.",
+      "picture": {
+       "ink": "light",
+       "text": "top",
+       "textEdge": 0.4,
+       "focusX": 0.6
+      }
+     },
+     {
+      "asset": "original-otobus-nerede-uyur-page-09",
+      "altText": "Kadir Amca sarı bir bezle otobüsün ön camını siliyor.",
+      "picture": {
+       "ink": "light",
+       "text": "top",
+       "textEdge": 0.42,
+       "focusX": 0.45
+      }
+     },
+     {
+      "asset": "original-otobus-nerede-uyur-page-10",
+      "altText": "Babası lambayı söndürüyor. Selin yorganın altında, dışarıda yalnız saç örgüsü kalmış.",
+      "picture": {
+       "ink": "light",
+       "text": "top",
+       "textEdge": 0.33,
+       "focusX": 0.35
       }
      }
     ]

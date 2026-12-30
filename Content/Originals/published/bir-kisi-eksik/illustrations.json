@@ -1,0 +1,116 @@
+{
+  "styleReference": "published/dudugunu-unutan-tren, dik 2:3 sayfa",
+  "generator": "Muse Image 2 (ElevenLabs), 30 Aralık 2026",
+  "pages": [
+    {
+      "page": 1,
+      "file": "page-01.jpg",
+      "altText": "Babaanne duvardaki boş çiviyi gösteriyor. Nehir yanında yukarı bakıyor.",
+      "picture": {
+        "ink": "dark",
+        "text": "top",
+        "textEdge": 0.36,
+        "focusX": 0.4
+      }
+    },
+    {
+      "page": 2,
+      "file": "page-02.jpg",
+      "altText": "Nehir, babaannesi, dedesi ve annesi bahçede dizilmiş. Babası arkadan fotoğraf çekiyor.",
+      "picture": {
+        "ink": "dark",
+        "text": "top",
+        "textEdge": 0.41,
+        "focusX": 0.5
+      }
+    },
+    {
+      "page": 3,
+      "file": "page-03.jpg",
+      "altText": "Nehir telefonu gösteriyor. Ekranda dört çift ayakkabı var, baş yok. Dedesi kafasını kaşıyor.",
+      "picture": {
+        "ink": "dark",
+        "text": "top",
+        "textEdge": 0.4,
+        "focusX": 0.5
+      }
+    },
+    {
+      "page": 4,
+      "file": "page-04.jpg",
+      "altText": "Beyaz keçi Pamuk babaannenin hasır şapkasını ısırıyor. Annesi telefonla fotoğraf çekiyor.",
+      "picture": {
+        "ink": "dark",
+        "text": "top",
+        "textEdge": 0.4,
+        "focusX": 0.3
+      }
+    },
+    {
+      "page": 5,
+      "file": "page-05.jpg",
+      "altText": "Babaanne, dede, anne ve baba gülümsüyor. Nehir önlerinde elindeki telefona üzgün bakıyor.",
+      "picture": {
+        "ink": "dark",
+        "text": "top",
+        "textEdge": 0.41,
+        "focusX": 0.45
+      }
+    },
+    {
+      "page": 6,
+      "file": "page-06.jpg",
+      "altText": "Telefon taş duvarın üstünde. Nehir oradan koşuyor, ailesi el kol sallıyor.",
+      "picture": {
+        "ink": "dark",
+        "text": "top",
+        "textEdge": 0.38,
+        "focusX": 0.9
+      }
+    },
+    {
+      "page": 7,
+      "file": "page-07.jpg",
+      "altText": "Nehir koşarken ayağı kırmızı ipe takılmış. İpin ucunda keçi Pamuk var.",
+      "picture": {
+        "ink": "dark",
+        "text": "top",
+        "textEdge": 0.38,
+        "focusX": 0.6
+      }
+    },
+    {
+      "page": 8,
+      "file": "page-08.jpg",
+      "altText": "Dede düşen Nehir'i tutuyor. Baba dedeyi, anne babayı, babaanne anneyi tutuyor.",
+      "picture": {
+        "ink": "dark",
+        "text": "top",
+        "textEdge": 0.37,
+        "focusX": 0.35
+      }
+    },
+    {
+      "page": 9,
+      "file": "page-09.jpg",
+      "altText": "Beş kişilik aile çimende yan yatmış gülüyor. Altta, sağa doğru bir keçinin iki boynuzu görünüyor.",
+      "picture": {
+        "ink": "dark",
+        "text": "top",
+        "textEdge": 0.42,
+        "focusX": 0.6
+      }
+    },
+    {
+      "page": 10,
+      "file": "page-10.jpg",
+      "altText": "Aile fotoğrafı duvarda asılı. Nehir parmağıyla fotoğrafın köşesindeki iki boynuzu gösteriyor. Babaannesi gülüyor.",
+      "picture": {
+        "ink": "dark",
+        "text": "top",
+        "textEdge": 0.36,
+        "focusX": 0.45
+      }
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "id": "9579E966-5F5A-5E19-A2EC-4C252206E83B",
+  "slug": "bir-kisi-eksik",
+  "title": "Bir Kişi Eksik",
+  "mode": "adventure",
+  "format": "picture",
+  "ageMin": 5,
+  "ageMax": 6,
+  "minutes": 4,
+  "summary": "Babaanne duvara bütün ailenin fotoğrafını asmak ister. Ama her fotoğrafta bir kişi eksik çıkar.",
+  "characters": [
+    "Nehir",
+    "Nehir'in babaannesi",
+    "Nehir'in dedesi",
+    "Nehir'in annesi",
+    "Nehir'in babası",
+    "Pamuk"
+  ],
+  "pages": [
+    "Babaannesinin duvarında boş bir çivi vardı.\n\n\"Buraya hepimizin fotoğrafını asacağım,\" dedi Nehir'e.",
+    "Bahçede dizildiler. Fotoğrafı babası çekti.\n\nNehir saydı. \"Bir, iki, üç, dört. Babam yok!\"",
+    "Bu kez dedesi çekti. Dört çift ayakkabı çıktı, hiç baş çıkmadı.\n\n\"Dedem de yok,\" dedi Nehir.",
+    "Sonra annesi çekti. Tam o sırada keçi Pamuk babaannesinin şapkasını yedi.\n\nFotoğrafta ne annesi vardı ne şapka.",
+    "Telefonu Nehir aldı. Herkes güldü, herkes durdu. \"Oldu!\" dedi Nehir.\n\nSonra baktı. \"Şimdi de ben yokum.\"",
+    "Telefonu duvarın üstüne koydular. Nehir onu on saniyeye kurdu.\n\n\"Koş!\" diye bağırdılar.",
+    "Nehir koştu. Pamuk da koştu.\n\nNehir'in ayağı Pamuk'un ipine takıldı.",
+    "Dedesi Nehir'i tuttu, babası dedesini, annesi babasını, babaannesi annesini.\n\nÇıt!",
+    "Fotoğrafta herkes yan yatmıştı, kimse karşıya bakmıyordu.\n\nNehir saydı. \"Bir, iki, üç, dört, beş. Hepimiz varız!\"",
+    "Babaannesi fotoğrafı çiviye astı.\n\nNehir yaklaştı, köşedeki iki boynuzu gösterdi. \"Altı,\" dedi."
+  ],
+  "publishDate": "2026-12-30"
+}
