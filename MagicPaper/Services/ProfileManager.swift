@@ -346,6 +346,7 @@ class ProfileManager: ObservableObject {
         MPPlayTime.erase(for: profile.id)
         UserDefaults.standard.removeObject(forKey: ClassicsLibrary.Key.today(profile.id))
         UserDefaults.standard.removeObject(forKey: "mp_classicProgress.\(profile.id.uuidString)")
+        MPFavorites.shared.forget(child: profile.id)
         MPBadgeStore().erase(for: profile.id)
         // So does the book character (B2). The child's books keep their own
         // copy and go with `storiesDeleted` above.

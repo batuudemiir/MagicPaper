@@ -134,7 +134,7 @@ final class ReaderPathUITests: XCTestCase {
         snap("ithaf")
         app.coordinate(withNormalizedOffset: CGVector(dx: 0.04, dy: 0.5)).tap()
         // Kalp yalnızca kapakta.
-        let heart = app.buttons.matching(NSPredicate(format: "label IN %@", ["Favorilere ekle", "Favorilerden çıkar"])).firstMatch
+        let heart = app.buttons.matching(NSPredicate(format: "label IN %@", ["Listeme ekle", "Listemden çıkar"])).firstMatch
         XCTAssertTrue(heart.waitForExistence(timeout: 6))
         sleep(1)
         snap("kapak")

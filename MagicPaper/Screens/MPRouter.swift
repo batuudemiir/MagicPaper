@@ -170,7 +170,9 @@ enum MPSheetRoute: Identifiable, Equatable {
 @MainActor
 final class MPRouter: ObservableObject {
 
-    @Published var tab: MPTab = .home
+    @Published var tab: MPTab = .home {
+        didSet { if tab != .gunluk { talesReturnTab = nil } }
+    }
 
     /// Seçili sekmeye yeniden dokunulunca artar; sekme kendi köküne döner
     /// (Günlük'te açık detay sayfaları kapanır, iOS'un alışılmış davranışı).
@@ -180,17 +182,35 @@ final class MPRouter: ObservableObject {
     @Published var kidPaths: [MPTab: [MPKidRoute]] = [:]
 
     /// Masallar sekmesinin yolu: rafları ve detayları da taşıdığı için ayrı.
-    @Published var masallarPath: [GunlukRoute] = []
+    @Published var masallarPath: [GunlukRoute] = [] {
+        didSet {
+            guard masallarPath.isEmpty, !oldValue.isEmpty, let back = talesReturnTab else { return }
+            tab = back
+        }
+    }
 
     /// Masallar açılınca kaydırılacak bölüm (ör. zildeki "Bu haftanın seçkisi");
     /// sayfa kaydırınca boşaltır.
     @Published var masallarScrollTarget: String?
 
-    /// Arama ana sayfadan açıldıysa "Geri" ana sayfaya döner; yoksa çocuk
+    /// Masal, seri ya da arama başka sekmeden açıldıysa "Geri" oraya döner; yoksa çocuk
     /// Masallar'da kalıp nereden geldiğini kaybediyordu (9 Aralık incelemesi).
-    var searchReturnsHome = false
+    private(set) var talesReturnTab: MPTab?
+
+    /// Masallar'ın bir sayfasını açık sekmeden açar.
+    func openTales(_ path: [GunlukRoute]) {
+        let from = tab
+        talesReturnTab = nil
+        tab = .gunluk
+        masallarPath = path
+        talesReturnTab = from == .gunluk ? nil : from
+    }
+
+    /// Çocuk Masallar'da gezmeyi seçti: "Geri" artık başka sekmeye götürmez.
+    func stayInTales() { talesReturnTab = nil }
 
     func reselectTab() {
+        stayInTales()
         kidPaths[tab] = []
         tabReselections += 1
     }

@@ -111,6 +111,9 @@ extension Story {
 // yürütülür ki mevcut kayıtlı masalların kod çözümü bozulmasın. Kesişimden
 // önce `UserDefaults["mp_favoriteStoryIDs"]`, sonra `Flags/favorites.json`
 // (E1); hangisi olduğuna `LibraryShelf` karar verir.
+//
+// Masallar'daki masallar ve seriler çocuk başına, eklendikleri günle ayrı durur
+// (`mp_listAdded`, 30 Aralık 2026): kardeşin kalbi öbürünün Listem'inde görünmesin.
 
 @MainActor
 final class MPFavorites: ObservableObject {
@@ -119,26 +122,76 @@ final class MPFavorites: ObservableObject {
     private let library: LibraryShelf
     @Published private(set) var ids: Set<String>
 
-    init(library: LibraryShelf) {
-        self.library = library
-        ids = library.loadFavorites()
+    struct Saved: Equatable {
+        let id: UUID
+        /// 30 Aralık 2026'dan önce eklenenlerde yok.
+        let addedAt: Date?
     }
 
-    func contains(_ id: UUID) -> Bool { ids.contains(id.uuidString) }
+    static let addedKey = "mp_listAdded"
+    private let defaults: UserDefaults
+    private let childID: () -> UUID?
+    private let isTale: (UUID) -> Bool
+    private let now: () -> Date
+    /// Çocuk → kitap → eklendiği an.
+    @Published private(set) var added: [String: [String: Date]]
+
+    init(library: LibraryShelf, defaults: UserDefaults = .standard, childID: (() -> UUID?)? = nil,
+         isTale: ((UUID) -> Bool)? = nil, now: @escaping () -> Date = Date.init) {
+        self.library = library
+        self.defaults = defaults
+        self.childID = childID ?? { ProfileManager.shared.currentProfile?.id }
+        self.isTale = isTale ?? { ClassicsCatalog.contains($0) || ClassicsLibrary.shared.item($0) != nil }
+        self.now = now
+        ids = library.loadFavorites()
+        added = Self.loadAdded(defaults)
+    }
+
+    private static func loadAdded(_ defaults: UserDefaults) -> [String: [String: Date]] {
+        defaults.dictionary(forKey: addedKey) as? [String: [String: Date]] ?? [:]
+    }
+
+    private var child: String { childID()?.uuidString ?? "none" }
+
+    func contains(_ id: UUID) -> Bool {
+        ids.contains(id.uuidString) || added[child]?[id.uuidString] != nil
+    }
+
+    /// Açık çocuğun listesi; sırayı ekran kurar. Eski kayıtlar bütün çocuklarda görünür.
+    var saved: [Saved] {
+        let mine = added[child] ?? [:]
+        return ids.union(mine.keys).sorted().compactMap { key in
+            UUID(uuidString: key).map { Saved(id: $0, addedAt: mine[key]) }
+        }
+    }
 
     /// Döndürülen değer: yeni favori durumu.
     @discardableResult
     func toggle(_ id: UUID) -> Bool {
         // Açılışta okunamayan liste (kilitli cihaz) şimdi okunuyorsa önce o alınır.
         if let recovered = library.favoritesIfRecovered() { ids = recovered }
-        let key = id.uuidString
-        if ids.contains(key) {
-            ids.remove(key)
-        } else {
-            ids.insert(key)
+        let key = id.uuidString, saves = !contains(id)
+        var next = ids
+        if !saves { next.remove(key) } else if !isTale(id) { next.insert(key) }
+        if next != ids {
+            ids = next
+            library.saveFavorites(ids)
         }
-        library.saveFavorites(ids)
-        return ids.contains(key)
+        added[child, default: [:]][key] = saves ? now() : nil
+        defaults.set(added, forKey: Self.addedKey)
+        return saves
+    }
+
+    /// Silinen çocuğun listesi.
+    func forget(child id: UUID) {
+        guard added.removeValue(forKey: id.uuidString) != nil else { return }
+        defaults.set(added, forKey: Self.addedKey)
+    }
+
+    /// Aile verisi silinince bellekteki liste de gider.
+    func reload() {
+        ids = library.loadFavorites()
+        added = Self.loadAdded(defaults)
     }
 }
 
