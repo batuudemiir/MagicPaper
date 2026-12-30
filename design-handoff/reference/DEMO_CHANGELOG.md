@@ -3,6 +3,7 @@
 - Uygulamadaki 31 resimli masal içinde kalır. `"delivery": "download"` taşıyan yeni masallar Wi-Fi'da bir kez iner, cihazda kalır ve internetsiz açılır (Batuhan'ın kararı, 30 Aralık).
 - Yarım inen masal rafta görünmez, kaldığı sayfadan sürer. Değişen masalın yenisi tamamlanana kadar eskisi okunur.
 - `content-publisher` sayfa resimlerini imzalı akışa ekler; `approve` artık resimleri de taşır. İçerik paneli yayından sonra sayfa resimlerini de denetler.
+- İnen yeni masal MagicPaper Original rafının başında durur.
 - Henüz inen masal yok, hiçbir şey yayımlanmadı; ekranlar aynı. Ayrıntı: `docs/REMOTE_CONTENT.md`.
 
 ### 2026-12-30 · claude/project-thread-5nxail · 26-31. resimli masallar

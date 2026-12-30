@@ -194,7 +194,9 @@ final class ClassicsLibrary: ObservableObject {
     // MARK: - Raflar
 
     func items(in shelf: ClassicShelf?, ageBand: MPAgeRange? = nil) -> [ClassicItem] {
-        let items = catalog.items(in: shelf) + originalItems(in: shelf)
+        // İnen yeni masal kendi rafının sonunda kaybolmasın.
+        let items = shelf == .orijinal ? originalItems(in: shelf) + catalog.items(in: shelf)
+            : catalog.items(in: shelf) + originalItems(in: shelf)
         guard let ageBand else { return items }
         return items.filter { $0.ageMin <= ageBand.band.upperBound && $0.ageMax >= ageBand.band.lowerBound }
     }
