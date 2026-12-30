@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 3,
+  "beat": "commit",
+  "locale": "tr",
+  "ageBand": "3-4",
+  "onlyBlueprints": [
+    "bp_appeal_smallshow_age3_001"
+  ],
+  "editorialNote": "Küçük sergi: çocuk bulduğunu yerinde sergiler, ilk ziyaretçi eksiğini gösterir, sergi düzelir. Yalnızca bu örgünün satırları (30 Aralık 2026). Taslak, Batuhan okuyacak.",
+  "lengthClasses": {
+    "paired": "5-12 words"
+  },
+  "variants": [
+    {
+      "id": "pl3_show_commit_01",
+      "text": "\"Burası sergi olsun!\" dedi {{child.name}}.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl3_show_commit_01",
+      "lengthClass": "paired"
+    },
+    {
+      "id": "pl3_show_commit_02",
+      "text": "\"Bunu herkes görsün,\" dedi {{child.name}}. {{companion.name}} çok sevindi.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl3_show_commit_02",
+      "lengthClass": "paired",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl3_show_commit_03",
+      "text": "{{child.name}} bir sergi açmak istedi. Tek şeylik, küçücük bir sergi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl3_show_commit_03",
+      "lengthClass": "paired"
+    },
+    {
+      "id": "pl3_show_commit_04",
+      "text": "\"Sergi ne demek?\" dedi {{companion.name}}. \"Bakılacak yer,\" dedi {{child.name}}.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl3_show_commit_04",
+      "lengthClass": "paired",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl3_show_commit_05",
+      "text": "\"Dokunmak yok, bakmak var,\" dedi {{child.name}}. Sergi böyle başladı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl3_show_commit_05",
+      "lengthClass": "paired"
+    },
+    {
+      "id": "pl3_show_commit_06",
+      "text": "{{child.name}} onu almadı. \"Burada dursun, sergi yapalım,\" dedi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl3_show_commit_06",
+      "lengthClass": "paired"
+    }
+  ]
+}

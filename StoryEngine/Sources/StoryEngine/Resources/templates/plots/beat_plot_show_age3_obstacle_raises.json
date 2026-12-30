@@ -1,0 +1,120 @@
+{
+  "schemaVersion": 3,
+  "beat": "obstacle_raises",
+  "locale": "tr",
+  "ageBand": "3-4",
+  "onlyBlueprints": [
+    "bp_appeal_smallshow_age3_001"
+  ],
+  "editorialNote": "Küçük sergi: çocuk bulduğunu yerinde sergiler, ilk ziyaretçi eksiğini gösterir, sergi düzelir. Yalnızca bu örgünün satırları (30 Aralık 2026). Taslak, Batuhan okuyacak.",
+  "lengthClasses": {
+    "solo": "10-24 words"
+  },
+  "variants": [
+    {
+      "id": "pl3_show_obstacle_raises_01",
+      "text": "İlk gelen {{companion.name}} oldu. \"Bunu nerede buldunuz?\" dedi. {{child.name}} yazıya baktı. Yerini yazmayı unutmuştu!",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl3_show_obstacle_raises_01",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl3_show_obstacle_raises_02",
+      "text": "{{companion.name}} sergiyi gezdi. \"Bunu kim buldu?\" diye sordu. Yazıda bu yoktu. Olması gerekirdi!",
+      "requiredSlots": [
+        "companion.name"
+      ],
+      "move": "pl3_show_obstacle_raises_02",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl3_show_obstacle_raises_03",
+      "text": "{{companion.name}} uzun uzun baktı. \"Ne işe yarar?\" dedi. {{child.name}} düşündü. Bunu hiç yazmamıştı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl3_show_obstacle_raises_03",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl3_show_obstacle_raises_04",
+      "text": "\"Nereden gelmiş?\" dedi {{companion.name}}. {{child.name}} bilmiyordu. Yazıya baktı. O da bilmiyordu!",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl3_show_obstacle_raises_04",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl3_show_obstacle_raises_05",
+      "text": "{{companion.name}} yazıya baktı, bir daha baktı. \"Burada bir şey eksik,\" dedi. Ama ne?",
+      "requiredSlots": [
+        "companion.name"
+      ],
+      "move": "pl3_show_obstacle_raises_05",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl3_show_obstacle_raises_06",
+      "text": "{{companion.name}} bir soru sordu, sonra bir soru daha. Yazıda hiçbirinin cevabı yoktu!",
+      "requiredSlots": [
+        "companion.name"
+      ],
+      "move": "pl3_show_obstacle_raises_06",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    }
+  ]
+}

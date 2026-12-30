@@ -78,8 +78,8 @@ final class UsageLearningTests: XCTestCase {
         // 16 Aralık 2026: yeni macera örgüleri referans kitabı değiştirdi.
         // 25 Aralık 2026: 5-6 havuzu büyüyünce bir satırı değişti.
         // 26 Aralık 2026: dört yeni konunun kayıtları referans kitabı değiştirdi.
-        // 30 Aralık 2026: yeni olay örgüleri referans kitabı değiştirdi.
-        XCTAssertEqual(story.fingerprint, "eb712288b699005d")
+        // 30 Aralık 2026: yeni olay örgüleri referans kitabı iki kez değiştirdi.
+        XCTAssertEqual(story.fingerprint, "7533faccb0591ead")
     }
 
     func testANeutralUsageArgumentKeepsEveryWeight() {

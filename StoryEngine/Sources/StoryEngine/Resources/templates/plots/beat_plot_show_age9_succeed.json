@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 3,
+  "beat": "succeed",
+  "locale": "tr",
+  "ageBand": "9-10",
+  "onlyBlueprints": [
+    "bp_appeal_smallshow_age9_001"
+  ],
+  "editorialNote": "Küçük sergi: çocuk bulduğunu yerinde sergiler, ilk ziyaretçi eksiğini gösterir, sergi düzelir. Yalnızca bu örgünün satırları (30 Aralık 2026). Taslak, Batuhan okuyacak.",
+  "lengthClasses": {
+    "solo": "30-60 words"
+  },
+  "variants": [
+    {
+      "id": "pl9_show_succeed_01",
+      "text": "Gelenler yeni yazıda durdu, eğildi ve ilk kez gerçekten baktı. {{companion.name}} süreyi ölçtü: iki dakika. Sonra bir başkası üç dakika kaldı. Üçüncü kişi giderken geri döndü, bir şey unutmuş gibi. Unutmamıştı, bir daha bakıyordu.",
+      "requiredSlots": [
+        "companion.name"
+      ],
+      "move": "pl9_show_succeed_01",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl9_show_succeed_02",
+      "text": "Ziyaretçiler yazının altına kendi tahminlerini eklemeye başladı. Biri rengini yazdı, biri gölgesini, biri {{child.name}}'in hiç dikkat etmediği bir köşeyi. {{child.name}} cevapları alt alta okudu. Akşama doğru serginin yazısının yarısını gelenler yazmış oldu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl9_show_succeed_02",
+      "lengthClass": "solo"
+    },
+    {
+      "id": "pl9_show_succeed_03",
+      "text": "Kendi fikri olan bir ziyaretçiye {{child.name}} kalemi uzattı. \"Onu da asalım,\" dedi. Ziyaretçi şaşırdı, sonra yazdı. İki kâğıt yan yana durunca insanlar ikisini de okuyup bir taraf seçti. Akşam sayım yapıldı: yediye altı. Kimin kazandığını {{child.name}} söylemedi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl9_show_succeed_03",
+      "lengthClass": "solo"
+    },
+    {
+      "id": "pl9_show_succeed_04",
+      "text": "Küçük bir ziyaretçi çizginin önünde çömeldi ve sustu. O kadar uzun baktı ki arkasında sıra oldu; sırayı ilk kez görüyorlardı. \"Kenarında minicik bir çizik var,\" dedi kalkarken. {{child.name}} eğilip baktı. Vardı. Bütün gün kimse söylememişti, kendisi de.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl9_show_succeed_04",
+      "lengthClass": "solo"
+    },
+    {
+      "id": "pl9_show_succeed_05",
+      "text": "Kapanışta gün boyu sorulanları saydılar: on dokuz soru, dört cevap. {{child.name}} sabah olsa bu sayılara üzülürdü. Şimdi sayfanın altına \"Yarın buradan devam\" yazdı. Toplanırken biri daha geldi. Kapıyı yeniden açtılar ve soru sayısı yirmi oldu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl9_show_succeed_05",
+      "lengthClass": "solo"
+    },
+    {
+      "id": "pl9_show_succeed_06",
+      "text": "İlk ziyaretçi dönüşte yine oradan geçti ve yazının değiştiğini gördü. Durdu, okudu, sergiye baktı, bir daha okudu. Bu kez teşekkür etmedi, bir soru sordu. {{child.name}}'e göre bu, teşekkürden daha iyiydi. Cevabı birlikte aradılar.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl9_show_succeed_06",
+      "lengthClass": "solo"
+    }
+  ]
+}

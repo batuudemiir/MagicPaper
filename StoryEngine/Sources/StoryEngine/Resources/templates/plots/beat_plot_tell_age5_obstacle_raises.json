@@ -1,0 +1,217 @@
+{
+  "schemaVersion": 3,
+  "beat": "obstacle_raises",
+  "locale": "tr",
+  "ageBand": "5-6",
+  "onlyBlueprints": [
+    "bp_unexplained_tellingit_age5_001"
+  ],
+  "editorialNote": "Görmeyene anlatmak: arkadaş bakmadan dinler, çocuk sözünün neresi eksik görür, dönüp bakar ve yeniden anlatır. Yalnızca bu örgünün satırları (30 Aralık 2026). Taslak, Batuhan okuyacak.",
+  "lengthClasses": {
+    "solo": "18-38 words"
+  },
+  "variants": [
+    {
+      "id": "pl5_tell_obstacle_raises_01",
+      "text": "\"Üst tarafı nasıl?\" diye sordu {{companion.name}}. {{child.name}} cevap verecekken durdu. O kadar bakmıştı, ama üst tarafını hiç düşünmemişti.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl5_tell_obstacle_raises_01",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl5_tell_obstacle_raises_02",
+      "text": "{{companion.name}} tahminde bulundu: \"Salata kasesi!\" {{child.name}} hayır dedi. \"Çizme!\" Yine hayır dedi. Demek anlattıkları salata kasesine de uyuyordu, çizmeye de.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl5_tell_obstacle_raises_02",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl5_tell_obstacle_raises_03",
+      "text": "{{child.name}} aynı cümleyi bir daha söyledi, bu kez daha yüksek sesle. {{companion.name}} yine anlamadı. Sorun ses değildi, cümlenin içinde bir şey eksikti.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl5_tell_obstacle_raises_03",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl5_tell_obstacle_raises_04",
+      "text": "{{companion.name}} sordu, {{child.name}} cevap verdi. Dördüncü soruda {{child.name}} başını kaşıdı. \"Onu bilmiyorum,\" dedi. {{companion.name}} hiç şaşırmadı. \"O zaman eksik parça orada,\" dedi.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl5_tell_obstacle_raises_04",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl5_tell_obstacle_raises_05",
+      "text": "\"Rengi ne?\" dedi {{companion.name}}. {{child.name}} söyleyecekti, emin olamadı. Az önce bakmıştı ama şimdi gözünün önüne yalnızca bir bulanıklık geliyordu.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl5_tell_obstacle_raises_05",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl5_tell_obstacle_raises_06",
+      "text": "{{companion.name}} anlatılanı kafasında kurdu ve yüksek sesle söyledi. {{child.name}} dinledikçe dudağını ısırdı. Her şey vardı, ama hepsi yanlış yerde duruyordu.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl5_tell_obstacle_raises_06",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl5_tell_obstacle_raises_07",
+      "text": "\"Buradaki taşlar kadar eski mi?\" dedi {{companion.name}}. {{child.name}} cevap veremedi. Taşların yaşını biliyor muydu ki? Hiç bakmadığı bir yerden soru gelmişti.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl5_tell_obstacle_raises_07",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "settingTags": [
+        "history"
+      ]
+    },
+    {
+      "id": "pl5_tell_obstacle_raises_08",
+      "text": "{{companion.name}} tahmin etti: \"Bir kral terliği!\" {{child.name}} hayır dedi. \"Kraliçe terliği!\" Anlattıkları terliğe de uyuyordu, demek bir şey eksikti.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl5_tell_obstacle_raises_08",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "settingTags": [
+        "history"
+      ]
+    },
+    {
+      "id": "pl5_tell_obstacle_raises_09",
+      "text": "{{companion.name}} tahmin etti: \"Düdük! Kale direği! Hakem!\" {{child.name}} üçüne de hayır dedi. Hakem olsa konuşurdu. Demek anlattıkları çok az şey söylüyordu.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl5_tell_obstacle_raises_09",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "settingTags": [
+        "sports"
+      ],
+      "occupationExclude": [
+        "baker",
+        "postman",
+        "teacher"
+      ]
+    },
+    {
+      "id": "pl5_tell_obstacle_raises_10",
+      "text": "\"Kaç adım uzunluğunda?\" diye sordu {{companion.name}}. Bu alanda her şey adımla ölçülürdü. {{child.name}} hiç ölçmemişti. Kendi ayakkabılarına baktı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl5_tell_obstacle_raises_10",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "settingTags": [
+        "sports"
+      ],
+      "occupationExclude": [
+        "baker",
+        "postman",
+        "teacher"
+      ]
+    }
+  ]
+}

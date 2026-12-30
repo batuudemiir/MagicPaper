@@ -1,0 +1,165 @@
+{
+  "schemaVersion": 3,
+  "beat": "commit",
+  "locale": "tr",
+  "ageBand": "9-10",
+  "onlyBlueprints": [
+    "bp_unexplained_tellingit_age9_001"
+  ],
+  "editorialNote": "Görmeyene anlatmak: arkadaş bakmadan dinler, çocuk sözünün neresi eksik görür, dönüp bakar ve yeniden anlatır. Yalnızca bu örgünün satırları (30 Aralık 2026). Taslak, Batuhan okuyacak.",
+  "lengthClasses": {
+    "solo": "30-60 words"
+  },
+  "variants": [
+    {
+      "id": "pl9_tell_commit_01",
+      "text": "\"Diyelim ki ben burada değilim,\" dedi {{companion.name}} ve arkasını döndü. \"Bana mektup yazıyorsun. Resim çizmek yok, 'gelince görürsün' demek yok. Ne yazardın?\" {{child.name}} mektupların ne kadar zor olduğunu ilk kez düşündü. Sonra omuzlarını dikleştirdi ve ilk cümleyi aramaya başladı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl9_tell_commit_01",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl9_tell_commit_02",
+      "text": "{{child.name}} bulduğu şeyi yerinden almak istemedi, ama onu bir başkası da bilsin istiyordu. Geriye tek yol kalıyordu: Onu sözle taşımak. \"Sen bakma,\" dedi {{companion.name}}'e. \"Ben anlatayım. Kafanda aynısı çıkarsa başarmışız demektir.\" {{companion.name}} gözlerini kapattı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl9_tell_commit_02",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl9_tell_commit_03",
+      "text": "Kuralı birlikte koydular: El kol yok, göstermek yok, yalnızca kelimeler. {{companion.name}} bakmadan bilecek, {{child.name}} yardım etmeden bekleyecekti. \"Kolay olur,\" dedi {{child.name}}. Sonuçta ona sabahtan beri bakıyordu. {{companion.name}} arkasını dönerken buna bir şey demedi.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl9_tell_commit_03",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl9_tell_commit_04",
+      "text": "\"Bir düşün,\" dedi {{companion.name}}. \"Yüz yıl sonra biri senin cümleni okuyacak. Bunun kendisi yok, resmi yok, yalnızca sözün var.\" {{child.name}} o kişiyi sevdi ve ona iyi bir cümle bırakmak istedi. {{companion.name}} gözlerini kapattı ve o kişi oldu.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl9_tell_commit_04",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl9_tell_commit_05",
+      "text": "\"Gördüğüm şeyi sen de görüyor musun, nereden bileyim?\" dedi {{child.name}}. {{companion.name}} bunun denenebileceğini söyledi. Biri bakmayacak, öbürü anlatacaktı. Sonra karşılaştıracaklardı. {{child.name}} anlatan oldu, çünkü bu şeyi sabah ilk o görmüştü.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl9_tell_commit_05",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl9_tell_commit_06",
+      "text": "{{child.name}} birine haber götürmek istiyordu, ama haberin içinde ne olacaktı? \"Çok güzel bir şey bulduk\" demek yetmezdi. \"Beni o kişi say,\" dedi {{companion.name}} ve sırtını döndü. \"Hiçbir şey bilmiyorum. Baştan başla.\" {{child.name}} boğazını temizledi.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl9_tell_commit_06",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl9_tell_commit_07",
+      "text": "\"Burayı bugüne kadar kimler anlattı acaba?\" dedi {{child.name}} eski taşlara bakıp. Fotoğraf yokken görenler görmeyenlere anlatmıştı, onlar da başkalarına. \"Beni o görmeyenlerden say,\" dedi {{companion.name}} ve arkasını döndü. \"Şimdi sıra sende.\" {{child.name}} böyle uzun bir sıraya ilk kez giriyordu.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl9_tell_commit_07",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "settingTags": [
+        "history"
+      ]
+    },
+    {
+      "id": "pl9_tell_commit_08",
+      "text": "{{child.name}} buradaki taşların yaşını bilmiyordu, ama onları birinin yazdığını biliyordu. Yazan kişi gitmişti, yazdığı kalmıştı. \"Ben de bunu öyle anlatacağım,\" dedi. \"Gelip görmeye gerek kalmasın.\" {{companion.name}} gözlerini kapattı ve gelip görememiş biri oldu.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl9_tell_commit_08",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "settingTags": [
+        "history"
+      ]
+    }
+  ]
+}

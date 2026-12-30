@@ -1,0 +1,181 @@
+{
+  "schemaVersion": 3,
+  "beat": "persist",
+  "locale": "tr",
+  "ageBand": "5-6",
+  "onlyBlueprints": [
+    "bp_appeal_smallshow_age5_001"
+  ],
+  "editorialNote": "Küçük sergi: çocuk bulduğunu yerinde sergiler, ilk ziyaretçi eksiğini gösterir, sergi düzelir. Yalnızca bu örgünün satırları (30 Aralık 2026). Taslak, Batuhan okuyacak.",
+  "lengthClasses": {
+    "solo": "18-38 words"
+  },
+  "variants": [
+    {
+      "id": "pl5_show_persist_01",
+      "text": "{{child.name}} yazıyı aldı, yere uzandı ve eksik satırı ekledi. Yer kalmayınca kâğıdı çevirdi, okuyan görsün diye köşesine bir ok koydu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl5_show_persist_01",
+      "lengthClass": "solo"
+    },
+    {
+      "id": "pl5_show_persist_02",
+      "text": "\"Bunu düzeltebilirim,\" dedi {{child.name}}. Dönüp sergideki şeye bir daha baktı. Her baktığında bir kelime buldu ve onu kâğıda yazdı. Beş kez baktı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl5_show_persist_02",
+      "lengthClass": "solo"
+    },
+    {
+      "id": "pl5_show_persist_03",
+      "text": "{{child.name}} bilmediği yere bir soru işareti koydu. {{companion.name}} bunun olup olmayacağını sordu. \"Olur,\" dedi {{child.name}}. \"Bilmediğimizi de yazıyoruz.\" Soru işaretini büyüttü.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl5_show_persist_03",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl5_show_persist_04",
+      "text": "{{companion.name}} ziyaretçi oldu, sordu. {{child.name}} cevap verdi, sonra cevabı kâğıda yazdı. Dört soru, dört satır etti. Beşinci soruda {{companion.name}}'in aklına bir şey gelmedi.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl5_show_persist_04",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl5_show_persist_05",
+      "text": "{{child.name}} eski yazının üstünü çizmedi, altına yenisini yazdı. Bu kez daha kısa, daha büyük harflerle. {{companion.name}} uzağa gidip oradan okudu. Okunuyordu.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl5_show_persist_05",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl5_show_persist_06",
+      "text": "{{child.name}} yazıyı baştan yazdı. En merak edilen şeyi bu kez en üste koydu. Sonra bir adım geri çekildi ve başkasıymış gibi okudu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl5_show_persist_06",
+      "lengthClass": "solo"
+    },
+    {
+      "id": "pl5_show_persist_07",
+      "text": "{{child.name}} buradaki eski yazılardan birine gidip baktı. Önce ne olduğunu, sonra neden orada olduğunu söylüyordu. Dönüp kendi yazısını da öyle yazdı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl5_show_persist_07",
+      "lengthClass": "solo",
+      "settingTags": [
+        "history"
+      ]
+    },
+    {
+      "id": "pl5_show_persist_08",
+      "text": "{{child.name}} bilmediği yere \"Sizce kim kullanmış?\" yazdı. {{companion.name}} bunun bir cevap olmadığını söyledi. \"Değil,\" dedi {{child.name}}. \"Ama herkes düşünür.\" Yazıyı yine taşa dayadı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl5_show_persist_08",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "settingTags": [
+        "history"
+      ]
+    },
+    {
+      "id": "pl5_show_persist_09",
+      "text": "{{child.name}} molayı ilan etti. Takım toplandı, yani ikisi. Yazıdaki eksiği konuştular, {{child.name}} yeni satırı ekledi. {{companion.name}} düdük sesi çıkardı, ikinci yarı başladı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl5_show_persist_09",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "settingTags": [
+        "sports"
+      ],
+      "occupationExclude": [
+        "baker",
+        "postman",
+        "teacher"
+      ]
+    },
+    {
+      "id": "pl5_show_persist_10",
+      "text": "{{child.name}} yazıya yeni bir kural ekledi: En yavaş gezen kazanır! {{companion.name}} denedi ve o kadar yavaş yürüdü ki {{child.name}} iki satır daha yazdı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl5_show_persist_10",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "settingTags": [
+        "sports"
+      ],
+      "occupationExclude": [
+        "baker",
+        "postman",
+        "teacher"
+      ]
+    }
+  ]
+}

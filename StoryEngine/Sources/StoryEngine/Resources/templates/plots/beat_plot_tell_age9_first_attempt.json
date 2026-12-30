@@ -1,0 +1,123 @@
+{
+  "schemaVersion": 3,
+  "beat": "first_attempt",
+  "locale": "tr",
+  "ageBand": "9-10",
+  "onlyBlueprints": [
+    "bp_unexplained_tellingit_age9_001"
+  ],
+  "editorialNote": "Görmeyene anlatmak: arkadaş bakmadan dinler, çocuk sözünün neresi eksik görür, dönüp bakar ve yeniden anlatır. Yalnızca bu örgünün satırları (30 Aralık 2026). Taslak, Batuhan okuyacak.",
+  "lengthClasses": {
+    "solo": "30-60 words"
+  },
+  "variants": [
+    {
+      "id": "pl9_tell_first_attempt_01",
+      "text": "{{child.name}} konuştu ve iki dakika sonra {{companion.name}}'in kafasında kulplu, musluklu bir salata kasesi vardı. {{child.name}} söylediklerini geriye doğru yokladı. Kulpu nereden çıkardığını buldu, bir benzetme yüzündendi. Musluğu nereden çıkardığını ikisi de bulamadı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl9_tell_first_attempt_01",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl9_tell_first_attempt_02",
+      "text": "{{child.name}} ellerini cebine soktu ve bir anda kelimelerinin yarısı gitti. Meğer \"şu kadar\" derken elleri, \"şöyle kıvrılıyor\" derken parmağı konuşuyormuş. Elsiz kalan cümleler ortalarından kırılıyordu. {{companion.name}} kırılan yerlerde kibarca bekledi.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl9_tell_first_attempt_02",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl9_tell_first_attempt_03",
+      "text": "\"İlginç\" kelimesini üç kez kullandı {{child.name}}. {{companion.name}} dördüncüsünde sözünü kesti. \"İlginç olduğunu anladım,\" dedi. \"Ama ilginç olan bir sürü şey var. Kaynar su da ilginç, bizim komşu da ilginç. Bu hangisi?\" {{child.name}} başka bir kelime aradı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl9_tell_first_attempt_03",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl9_tell_first_attempt_04",
+      "text": "{{child.name}} en önemli şeyden başlamaya karar verdi. Sorun, en önemlisinin hangisi olduğuydu. Boyu mu, rengi mi, bulunduğu yer mi? Birini seçip başladı, sonra öbürüne atladı, sonra geri döndü. \"Dur,\" dedi {{companion.name}}. \"Anlattıkların dönüp duruyor, benim de başım dönüyor.\"",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl9_tell_first_attempt_04",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl9_tell_first_attempt_05",
+      "text": "{{child.name}} anlattı, {{companion.name}} duyduklarından kafasında bir resim çizdi ve resmi tarif etti. Resimdeki şeyin altı bacağı vardı. \"Ben bacak demedim,\" diye karşı çıktı {{child.name}}. \"Uzanıyor dedin,\" dedi {{companion.name}}. \"Uzanan şeylere bacak koydum.\" Kelime aynıydı, resimler ayrıydı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl9_tell_first_attempt_05",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl9_tell_first_attempt_06",
+      "text": "{{child.name}} anlatmaya onu nasıl bulduğuyla başladı. Hikâye iyiydi, içinde bir yanlış dönemeç ve bir ses vardı. {{companion.name}} soluğunu tutarak dinledi. Bittiğinde ikisi de memnundu. Sonra {{companion.name}}, \"Peki neymiş o?\" dedi ve {{child.name}} hikâyenin tam ortasında bir boşluk olduğunu gördü.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl9_tell_first_attempt_06",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    }
+  ]
+}

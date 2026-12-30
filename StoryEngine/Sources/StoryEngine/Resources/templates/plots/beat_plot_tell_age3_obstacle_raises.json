@@ -1,0 +1,121 @@
+{
+  "schemaVersion": 3,
+  "beat": "obstacle_raises",
+  "locale": "tr",
+  "ageBand": "3-4",
+  "onlyBlueprints": [
+    "bp_unexplained_tellingit_age3_001"
+  ],
+  "editorialNote": "Görmeyene anlatmak: arkadaş bakmadan dinler, çocuk sözünün neresi eksik görür, dönüp bakar ve yeniden anlatır. Yalnızca bu örgünün satırları (30 Aralık 2026). Taslak, Batuhan okuyacak.",
+  "lengthClasses": {
+    "solo": "10-24 words"
+  },
+  "variants": [
+    {
+      "id": "pl3_tell_obstacle_raises_01",
+      "text": "\"Pasta mı?\" dedi {{companion.name}}. Hayır, pasta değildi! \"Yastık mı?\" O da değildi.",
+      "requiredSlots": [
+        "companion.name"
+      ],
+      "move": "pl3_tell_obstacle_raises_01",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl3_tell_obstacle_raises_02",
+      "text": "{{companion.name}} sonunda sordu: \"Fil mi?\" {{child.name}} kıkırdadı. Fil değildi. Bir daha anlatması gerekiyordu.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl3_tell_obstacle_raises_02",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl3_tell_obstacle_raises_03",
+      "text": "\"Altı nasıl?\" diye sordu {{companion.name}}. {{child.name}} ağzını açtı, kapadı. Altına bakmamıştı ki!",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl3_tell_obstacle_raises_03",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl3_tell_obstacle_raises_04",
+      "text": "\"Rengi ne?\" diye sordu {{companion.name}}. {{child.name}}'in aklına gelmedi. Az önce görmüştü oysa!",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl3_tell_obstacle_raises_04",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl3_tell_obstacle_raises_05",
+      "text": "{{companion.name}} hiçbir şey anlamadı. \"Bir daha söyle,\" dedi. {{child.name}} aynı şeyi söyledi. Yine olmadı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl3_tell_obstacle_raises_05",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl3_tell_obstacle_raises_06",
+      "text": "\"Bıyığı var mı?\" dedi {{companion.name}}. Bıyığı yoktu. \"O zaman bilemedim,\" dedi {{companion.name}}.",
+      "requiredSlots": [
+        "companion.name"
+      ],
+      "move": "pl3_tell_obstacle_raises_06",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    }
+  ]
+}

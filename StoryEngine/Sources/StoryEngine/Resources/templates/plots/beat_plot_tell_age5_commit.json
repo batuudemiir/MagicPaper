@@ -1,0 +1,217 @@
+{
+  "schemaVersion": 3,
+  "beat": "commit",
+  "locale": "tr",
+  "ageBand": "5-6",
+  "onlyBlueprints": [
+    "bp_unexplained_tellingit_age5_001"
+  ],
+  "editorialNote": "Görmeyene anlatmak: arkadaş bakmadan dinler, çocuk sözünün neresi eksik görür, dönüp bakar ve yeniden anlatır. Yalnızca bu örgünün satırları (30 Aralık 2026). Taslak, Batuhan okuyacak.",
+  "lengthClasses": {
+    "solo": "18-38 words"
+  },
+  "variants": [
+    {
+      "id": "pl5_tell_commit_01",
+      "text": "\"Bunu burada olmayan birine nasıl anlatırdın?\" diye sordu {{companion.name}}. {{child.name}} hiç denememişti. \"Dene,\" dedi {{companion.name}} ve arkasını döndü, burada yokmuş gibi yaptı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl5_tell_commit_01",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl5_tell_commit_02",
+      "text": "{{child.name}} bir oyun buldu. \"Ben anlatacağım, sen bakmadan bileceksin,\" dedi. {{companion.name}} bu oyunu sevdi ve gözlerini sıkıca kapattı. Göstermek yoktu, söylemek vardı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl5_tell_commit_02",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl5_tell_commit_03",
+      "text": "\"Gel de bak,\" diyecekti {{child.name}}. Sonra aklına başka bir şey geldi. \"Hayır, bakma! Sana sözle göstereceğim,\" dedi. {{companion.name}} arkasını döndü ve bekledi.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl5_tell_commit_03",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl5_tell_commit_04",
+      "text": "\"Eve gidince bunu anlatacağım,\" dedi {{child.name}}. {{companion.name}} başını salladı. \"Önce bana anlat,\" dedi. \"Ben de görmemiş gibi yapayım.\" Gözlerini yumdu.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl5_tell_commit_04",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl5_tell_commit_05",
+      "text": "{{child.name}} buldukları şeyi yerinde bıraktı. Yanında götüremezdi, ama sözünü götürebilirdi. \"Kapat gözlerini,\" dedi {{companion.name}}'e. \"Bakalım sözüm sana neyi gösterecek?\"",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl5_tell_commit_05",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl5_tell_commit_06",
+      "text": "{{companion.name}} gözlerini kapattı. \"Bana öyle bir anlat ki açmama gerek kalmasın,\" dedi. Bu zor bir işti. {{child.name}} ellerini beline koydu ve kabul etti.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl5_tell_commit_06",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl5_tell_commit_07",
+      "text": "\"Eskiden fotoğraf yokmuş,\" dedi {{companion.name}}. \"Gördüğünü herkes sözle anlatırmış.\" {{child.name}} bunu denemek istedi. {{companion.name}} eski taşlara doğru döndü ve gözlerini kapattı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl5_tell_commit_07",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "settingTags": [
+        "history"
+      ]
+    },
+    {
+      "id": "pl5_tell_commit_08",
+      "text": "{{child.name}} buranın taşlarına baktı. Onları görmeyenler de duymuştu, çünkü biri anlatmıştı. \"Ben de anlatacağım,\" dedi. {{companion.name}} arkasını döndü ve dinlemeye hazırlandı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl5_tell_commit_08",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "settingTags": [
+        "history"
+      ]
+    },
+    {
+      "id": "pl5_tell_commit_09",
+      "text": "\"Maç anlatır gibi anlat,\" dedi {{companion.name}} ve arkasını döndü. Radyodaki maçı kimse görmezdi, ama herkes ne olduğunu bilirdi. {{child.name}} bu işi sevdi.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl5_tell_commit_09",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "settingTags": [
+        "sports"
+      ],
+      "occupationExclude": [
+        "baker",
+        "postman",
+        "teacher"
+      ]
+    },
+    {
+      "id": "pl5_tell_commit_10",
+      "text": "{{child.name}} yeni bir oyun buldu. Bu oyunda koşmak yoktu, söylemek vardı. Biri anlatacak, öbürü bakmadan bilecekti. {{companion.name}} hakemliği de üstlendi ve gözlerini kapattı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl5_tell_commit_10",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "settingTags": [
+        "sports"
+      ],
+      "occupationExclude": [
+        "baker",
+        "postman",
+        "teacher"
+      ]
+    }
+  ]
+}

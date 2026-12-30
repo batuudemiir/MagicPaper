@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 3,
+  "beat": "commit",
+  "locale": "tr",
+  "ageBand": "7-8",
+  "onlyBlueprints": [
+    "bp_appeal_smallshow_age7_001"
+  ],
+  "editorialNote": "Küçük sergi: çocuk bulduğunu yerinde sergiler, ilk ziyaretçi eksiğini gösterir, sergi düzelir. Yalnızca bu örgünün satırları (30 Aralık 2026). Taslak, Batuhan okuyacak.",
+  "lengthClasses": {
+    "solo": "18-38 words"
+  },
+  "variants": [
+    {
+      "id": "pl7_show_commit_01",
+      "text": "\"Bir şeyi bulmak yarısı,\" dedi {{child.name}}. \"Öbür yarısı göstermek.\" Tek parçalık bir sergi açacaklardı. {{companion.name}} kaç bilet basılacağını sordu. İkisi de henüz bilmiyordu.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl7_show_commit_01",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl7_show_commit_02",
+      "text": "{{child.name}} bunu evde rafına koyabilirdi. Rafı gözünün önüne getirdi: bir kitap, bir kumbara, bir de bu. Orada tek seyircisi kendisi olurdu. Sergi daha iyiydi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl7_show_commit_02",
+      "lengthClass": "solo"
+    },
+    {
+      "id": "pl7_show_commit_03",
+      "text": "\"Tek eşyalı müze olur mu?\" dedi {{companion.name}}. {{child.name}} düşündü. \"Büyük müzeler de bir gün tek eşyayla başlamıştır,\" dedi. Bu ikisine de yetti.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl7_show_commit_03",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl7_show_commit_04",
+      "text": "{{child.name}} işleri saydı: yazı, kapı, ziyaretçi. İlk ikisini yapabilirlerdi. Üçüncüsü için oturup beklemekten başka çare yoktu. Yine de sergiyi açmaya karar verdiler.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl7_show_commit_04",
+      "lengthClass": "solo"
+    },
+    {
+      "id": "pl7_show_commit_05",
+      "text": "Yanından geçip gidenleri saydı {{child.name}}. Dört kişi geçti, dördü de fark etmedi. \"Fark etsinler,\" dedi. \"Buraya küçük bir sergi kuralım.\"",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl7_show_commit_05",
+      "lengthClass": "solo"
+    },
+    {
+      "id": "pl7_show_commit_06",
+      "text": "{{child.name}} onun yerini değiştirmek istemedi. Nerede durduğu da hikâyenin parçasıydı. \"Müzeyi onun ayağına getireceğiz,\" dedi {{companion.name}}'e. {{companion.name}} bunun nasıl olacağını merak etti.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl7_show_commit_06",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    }
+  ]
+}

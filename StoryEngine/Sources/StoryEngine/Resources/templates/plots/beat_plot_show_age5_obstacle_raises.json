@@ -1,0 +1,127 @@
+{
+  "schemaVersion": 3,
+  "beat": "obstacle_raises",
+  "locale": "tr",
+  "ageBand": "5-6",
+  "onlyBlueprints": [
+    "bp_appeal_smallshow_age5_001"
+  ],
+  "editorialNote": "Küçük sergi: çocuk bulduğunu yerinde sergiler, ilk ziyaretçi eksiğini gösterir, sergi düzelir. Yalnızca bu örgünün satırları (30 Aralık 2026). Taslak, Batuhan okuyacak.",
+  "lengthClasses": {
+    "solo": "18-38 words"
+  },
+  "variants": [
+    {
+      "id": "pl5_show_obstacle_raises_01",
+      "text": "İlk ziyaretçi yazıyı okudu ve \"Peki bu ne işe yarıyor?\" diye sordu. {{child.name}} yazıya baktı. Orada adı vardı, yeri vardı, işi yoktu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl5_show_obstacle_raises_01",
+      "lengthClass": "solo"
+    },
+    {
+      "id": "pl5_show_obstacle_raises_02",
+      "text": "\"Bunu kim bulmuş?\" diye sordu ilk gelen. {{child.name}} kendini gösterdi. \"Ben!\" dedi. Ama yazıda öyle bir şey yoktu. {{child.name}} burada olmasa kimse bilmeyecekti.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl5_show_obstacle_raises_02",
+      "lengthClass": "solo"
+    },
+    {
+      "id": "pl5_show_obstacle_raises_03",
+      "text": "İlk ziyaretçi uzun uzun baktı ve bir soru sordu. {{child.name}} cevap verdi. Bir soru daha sordu. {{child.name}} buna cevap veremedi. Yazıda da cevabı yoktu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl5_show_obstacle_raises_03",
+      "lengthClass": "solo"
+    },
+    {
+      "id": "pl5_show_obstacle_raises_04",
+      "text": "Biri geldi, okudu, başını yana eğdi. \"Bundan bir şey anlamadım,\" dedi. {{child.name}} yazıyı bir de onun durduğu yerden okudu. Doğruydu, bir şey eksikti.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl5_show_obstacle_raises_04",
+      "lengthClass": "solo"
+    },
+    {
+      "id": "pl5_show_obstacle_raises_05",
+      "text": "\"Neden dokunmuyoruz?\" dedi ilk ziyaretçi. {{child.name}} düşündü. Müzelerde öyle olduğunu biliyordu, nedenini bilmiyordu. Yazıda bunun nedeni de yoktu, yalnızca yasağı vardı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl5_show_obstacle_raises_05",
+      "lengthClass": "solo"
+    },
+    {
+      "id": "pl5_show_obstacle_raises_06",
+      "text": "İlk gelen kişi yazıyı bitirdi ve {{child.name}}'e döndü. \"Sonra?\" dedi. Sonrası yoktu. Yazı en meraklı yerinde bitiyordu ve bunu {{child.name}} şimdi fark ediyordu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl5_show_obstacle_raises_06",
+      "lengthClass": "solo"
+    },
+    {
+      "id": "pl5_show_obstacle_raises_07",
+      "text": "\"Bunu eskiden kim kullanmış?\" dedi ilk ziyaretçi. {{child.name}} çevresindeki eski taşlara baktı, sanki onlar bilirmiş gibi. Taşlar bir şey demedi, yazıda da yoktu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl5_show_obstacle_raises_07",
+      "lengthClass": "solo",
+      "settingTags": [
+        "history"
+      ]
+    },
+    {
+      "id": "pl5_show_obstacle_raises_08",
+      "text": "İlk ziyaretçi yazıyı okudu, sonra duvardaki eski yazıyı okudu. \"Onunkinde neden burada olduğu da yazıyor,\" dedi. {{child.name}} kendi yazısına baktı. Onda yazmıyordu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl5_show_obstacle_raises_08",
+      "lengthClass": "solo",
+      "settingTags": [
+        "history"
+      ]
+    },
+    {
+      "id": "pl5_show_obstacle_raises_09",
+      "text": "İlk ziyaretçi çizginin arkasından seslendi: \"Kim kazandı?\" {{child.name}} şaşırdı. Sergide kimse kazanmazdı. Demek ki yazı bunun ne olduğunu iyi anlatmıyordu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl5_show_obstacle_raises_09",
+      "lengthClass": "solo",
+      "settingTags": [
+        "sports"
+      ],
+      "occupationExclude": [
+        "baker",
+        "postman",
+        "teacher"
+      ]
+    },
+    {
+      "id": "pl5_show_obstacle_raises_10",
+      "text": "İlk ziyaretçi koşarak girdi, koşarak çıktı. Burası spor yeriydi, yarış sanmıştı! {{child.name}} yazıya baktı. Durup bakmak gerektiğini hiçbir yere yazmamıştı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl5_show_obstacle_raises_10",
+      "lengthClass": "solo",
+      "settingTags": [
+        "sports"
+      ],
+      "occupationExclude": [
+        "baker",
+        "postman",
+        "teacher"
+      ]
+    }
+  ]
+}

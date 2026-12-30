@@ -1,0 +1,135 @@
+{
+  "schemaVersion": 3,
+  "beat": "succeed",
+  "locale": "tr",
+  "ageBand": "9-10",
+  "onlyBlueprints": [
+    "bp_unexplained_tellingit_age9_001"
+  ],
+  "editorialNote": "Görmeyene anlatmak: arkadaş bakmadan dinler, çocuk sözünün neresi eksik görür, dönüp bakar ve yeniden anlatır. Yalnızca bu örgünün satırları (30 Aralık 2026). Taslak, Batuhan okuyacak.",
+  "lengthClasses": {
+    "solo": "30-60 words"
+  },
+  "variants": [
+    {
+      "id": "pl9_tell_succeed_01",
+      "text": "{{child.name}} anlattı ve {{companion.name}} hiç sözünü kesmedi. Boyu, rengi, bir de üstündeki incecik çizik. Bitince {{companion.name}} dönüp baktı. Bakması kısa sürdü. \"Seninki daha ayrıntılıydı,\" dedi. \"Ben o çiziği buradan tek başıma göremezdim.\"",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl9_tell_succeed_01",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl9_tell_succeed_02",
+      "text": "Anlattıkları sonunda dört cümle oldu. {{companion.name}} onları ezberden tekrar etti ve bir kelimesini bile değiştirmedi. \"Bunu yarın birine söylesem tanır,\" dedi. Sonra gözlerini açtı, baktı ve hiç şaşırmadı. {{child.name}} en çok buna sevindi.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl9_tell_succeed_02",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl9_tell_succeed_03",
+      "text": "{{child.name}} bu kez uzun anlatmadı, kısa da anlatmadı. Söyleyecekleri bitince durdu. \"{{discovery.name}},\" dedi {{companion.name}}. Doğruydu. \"Nereden bildin?\" dedi {{child.name}}. \"Bilmedim ki,\" dedi {{companion.name}}. \"Sen anlatırken gördüm.\" Sonra yine de döndü ve bir de gözüyle baktı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name",
+        "discovery.name"
+      ],
+      "move": "pl9_tell_succeed_03",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "discovery",
+          "presence": "present",
+          "states": []
+        },
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl9_tell_succeed_04",
+      "text": "\"Bir yerini yanlış söyledin,\" dedi {{companion.name}} dönüp bakınca. {{child.name}} irkildi. \"Çizik solda değil, sağda.\" İkisi yan yana durdu. İkisi de haklıydı; biri önünden bakıyordu, biri arkasından. {{child.name}} cümlesine \"önünden bakınca\" diye iki kelime ekledi ve anlatı tamamlandı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl9_tell_succeed_04",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl9_tell_succeed_05",
+      "text": "\"{{discovery.name}},\" dedi {{companion.name}} ve bildi. Sonra yer değiştirdiler. {{companion.name}} anlattı, {{child.name}} arkasını döndü. Çok iyi bildiği bir şeyi başkasından dinlemek garipti. {{companion.name}} onun hiç söylemediği bir şeyi söyledi: Gölgesi bir şapkaya benziyordu. {{child.name}} dönüp baktı. Gerçekten benziyordu, bunu ilk kez görüyordu.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name",
+        "discovery.name"
+      ],
+      "move": "pl9_tell_succeed_05",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "discovery",
+          "presence": "present",
+          "states": []
+        },
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl9_tell_succeed_06",
+      "text": "{{child.name}} elleri cebinde anlattı, onlara bir kez bile gerek duymadı. {{companion.name}} gözlerini açtığında aradığı şeyi görmek için etrafa bakmadı bile. Yerini de biliyordu, rengini de. \"Ellerini çıkarabilirsin,\" dedi. {{child.name}} ellerini çıkardı ve ilk iş kendi kendini alkışladı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl9_tell_succeed_06",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    }
+  ]
+}

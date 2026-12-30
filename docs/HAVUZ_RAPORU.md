@@ -511,3 +511,21 @@ Hücrede önce seçilebilen örgü sayısı, sonra 10-20. masallarda tanıdık s
 - 5-6 Korsanlar için verilmiş 4,5 sayfa istisnası kalktı; o da artık en az 5 sayfa kendi dünyasını anlatıyor.
 - Yeni ilk sayfa satırı ve yeni resim yok.
 - Her örgüden üç masal, toplam 54 masal kuruldu; okurken amacı belli olmayan sayfalar yeniden yazıldı.
+
+## 30 Aralık 2026: öğrenme konularına iki örgü
+
+Plan: `docs/superpowers/plans/2026-12-30-ogrenme-orguleri.md`. Bir önceki turun ortak örgüleri `absence` ve `threshold` ailesindendi, bunlar yalnızca macerada açılıyor. Tarih bir öğrenme konusu olduğu için 7-8 dışında yeni olay alamamıştı.
+
+Hücrede önce seçilebilen örgü sayısı, sonra 10-20. masallarda tanıdık satır oranı var; önceki oran testteki eski tavandan hesaplandı (tavan = ölçülen + 0,05).
+
+| Konu | 3-4 | 5-6 | 7-8 | 9-10 |
+|---|---|---|---|---|
+| Tarih | 5 → 7 · %41 → %29 | 9 → 11 · %31 → %24 | 5 → 7 · %32 → %30 | 6 → 8 · %34 → %29 |
+| Sporlar | 9 → 11 · %30 → %24 | 8 → 10 · %29 → %26 | 8 → 10 · %31 → %24 | 8 → 10 · %39 → %37 |
+| Hayvanlar | 8 → 10 · %9 → %8 | 13 → 15 · %9 → %7 | 9 → 11 · %17 → %15 | 10 → 12 · %16 → %20 |
+| Bilim | 7 → 9 · %23 → %22 | 9 → 11 · %12 → %14 | 9 → 11 · %17 → %11 | 9 → 11 · %20 → %21 |
+
+- 8 blueprint eklendi (124 → 132): "görmeyene anlatmak" (I-6) ve "küçük sergi" (III-5), dört yaşta da.
+- Kendi satırları 40 dosyada 288 satır; satır sayısı 5504'ten 5792'ye çıktı. 5-6'da Tarih ve Sporlar, 9-10'da Tarih için dünya satırları var.
+- Meslekler bu örgüleri almıyor: o konunun masallarında yol arkadaşı bir insan.
+- Yeni ilk sayfa satırı ve yeni resim yok.

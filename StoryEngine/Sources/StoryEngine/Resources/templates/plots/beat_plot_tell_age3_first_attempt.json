@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 3,
+  "beat": "first_attempt",
+  "locale": "tr",
+  "ageBand": "3-4",
+  "onlyBlueprints": [
+    "bp_unexplained_tellingit_age3_001"
+  ],
+  "editorialNote": "Görmeyene anlatmak: arkadaş bakmadan dinler, çocuk sözünün neresi eksik görür, dönüp bakar ve yeniden anlatır. Yalnızca bu örgünün satırları (30 Aralık 2026). Taslak, Batuhan okuyacak.",
+  "lengthClasses": {
+    "paired": "5-12 words"
+  },
+  "variants": [
+    {
+      "id": "pl3_tell_first_attempt_01",
+      "text": "{{child.name}} başladı: \"Şey gibi... Şöyle bir şey!\"",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl3_tell_first_attempt_01",
+      "lengthClass": "paired"
+    },
+    {
+      "id": "pl3_tell_first_attempt_02",
+      "text": "\"Güzel,\" dedi {{child.name}}. \"Bir de... Güzel!\"",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl3_tell_first_attempt_02",
+      "lengthClass": "paired"
+    },
+    {
+      "id": "pl3_tell_first_attempt_03",
+      "text": "{{child.name}} kollarını açıp gösterdi. Ama {{companion.name}} bakmıyordu ki!",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl3_tell_first_attempt_03",
+      "lengthClass": "paired",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl3_tell_first_attempt_04",
+      "text": "{{child.name}} bir solukta anlattı. Sözler birbirine karıştı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl3_tell_first_attempt_04",
+      "lengthClass": "paired"
+    },
+    {
+      "id": "pl3_tell_first_attempt_05",
+      "text": "\"Burada duruyor,\" dedi {{child.name}}. Sonra sustu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl3_tell_first_attempt_05",
+      "lengthClass": "paired"
+    },
+    {
+      "id": "pl3_tell_first_attempt_06",
+      "text": "{{child.name}} düşündü. \"Hiçbir şeye benzemiyor!\" dedi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl3_tell_first_attempt_06",
+      "lengthClass": "paired"
+    }
+  ]
+}

@@ -1,0 +1,123 @@
+{
+  "schemaVersion": 3,
+  "beat": "commit",
+  "locale": "tr",
+  "ageBand": "7-8",
+  "onlyBlueprints": [
+    "bp_unexplained_tellingit_age7_001"
+  ],
+  "editorialNote": "Görmeyene anlatmak: arkadaş bakmadan dinler, çocuk sözünün neresi eksik görür, dönüp bakar ve yeniden anlatır. Yalnızca bu örgünün satırları (30 Aralık 2026). Taslak, Batuhan okuyacak.",
+  "lengthClasses": {
+    "solo": "18-38 words"
+  },
+  "variants": [
+    {
+      "id": "pl7_tell_commit_01",
+      "text": "\"Bunu telefonda anlatıyormuşsun gibi yap,\" dedi {{companion.name}} ve arkasını döndü. Telefonda \"şuna bak\" denmezdi. {{child.name}} bunu düşündü ve kabul etti. Yalnızca sözle anlatacaktı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl7_tell_commit_01",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl7_tell_commit_02",
+      "text": "{{child.name}} oyunun kuralını koydu: Göstermek yok, el kol yok, yalnızca söz var. {{companion.name}} bakmadan bilecekti. \"Kolay,\" dedi {{child.name}}. {{companion.name}} arkasını döndü ve bekledi.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl7_tell_commit_02",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl7_tell_commit_03",
+      "text": "\"Gördüğümü sana olduğu gibi verebilir miyim?\" dedi {{child.name}}. \"Bakmadan mı?\" dedi {{companion.name}}. Bakmadan. Bunun olup olmayacağını ikisi de bilmiyordu, o yüzden denediler.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl7_tell_commit_03",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl7_tell_commit_04",
+      "text": "{{child.name}} bulduğu şeyi götürmek istemedi, yeri orasıydı. O zaman geriye bir yol kalıyordu: Onu sözle götürmek. {{companion.name}} ilk dinleyen oldu ve gözlerini kapattı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl7_tell_commit_04",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl7_tell_commit_05",
+      "text": "\"Hiç görmemiş birine anlat,\" dedi {{companion.name}}. \"O kişi kim?\" dedi {{child.name}}. {{companion.name}} gözlerini kapattı. \"Benim,\" dedi. \"Şu andan beri hiçbir şey görmüyorum.\"",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl7_tell_commit_05",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl7_tell_commit_06",
+      "text": "\"Yarın birine anlatsan sana inanır mı?\" diye sordu {{companion.name}}. {{child.name}} emin değildi. \"İyi anlatırsam inanır,\" dedi. {{companion.name}} gözlerini yumdu. \"Önce beni inandır.\"",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl7_tell_commit_06",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    }
+  ]
+}

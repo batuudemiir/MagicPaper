@@ -1,0 +1,123 @@
+{
+  "schemaVersion": 3,
+  "beat": "first_attempt",
+  "locale": "tr",
+  "ageBand": "7-8",
+  "onlyBlueprints": [
+    "bp_unexplained_tellingit_age7_001"
+  ],
+  "editorialNote": "Görmeyene anlatmak: arkadaş bakmadan dinler, çocuk sözünün neresi eksik görür, dönüp bakar ve yeniden anlatır. Yalnızca bu örgünün satırları (30 Aralık 2026). Taslak, Batuhan okuyacak.",
+  "lengthClasses": {
+    "solo": "18-38 words"
+  },
+  "variants": [
+    {
+      "id": "pl7_tell_first_attempt_01",
+      "text": "İlk cümle \"İlginç bir şey,\" oldu. İkincisi \"Gerçekten ilginç,\" oldu. {{companion.name}} üçüncüyü kibarca bekledi. {{child.name}} üçüncüyü söyledi, onun içinde de ilginç vardı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl7_tell_first_attempt_01",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl7_tell_first_attempt_02",
+      "text": "{{child.name}} anlattı. \"Tamam, gördüm,\" dedi {{companion.name}}. \"Üç bacağı var, içinden de çorba kokusu geliyor.\" {{child.name}}'in anlattığı şeyde ne bacak vardı ne çorba.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl7_tell_first_attempt_02",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl7_tell_first_attempt_03",
+      "text": "{{child.name}} her şeyi söylediğini düşündü. {{companion.name}} saymıştı: bir kez güzel, üç kez tuhaf, beş kez şey. \"Beş tane şey çok,\" dedi. \"Onların yerine ne koyacağız?\"",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl7_tell_first_attempt_03",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl7_tell_first_attempt_04",
+      "text": "{{child.name}} hem anlattı hem elleriyle çizdi. Elleri çok iyi anlatıyordu. Ne yazık ki {{companion.name}} bakmıyordu ve ellerin söylediğini duyamıyordu.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl7_tell_first_attempt_04",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl7_tell_first_attempt_05",
+      "text": "{{child.name}} bulduğu yeri anlattı, şaşkınlığını anlattı, ışığın nereden geldiğini anlattı. {{companion.name}} iyi bir dinleyiciydi. \"Çok heyecanlı,\" dedi. \"Peki ne bulmuşsun?\"",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl7_tell_first_attempt_05",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl7_tell_first_attempt_06",
+      "text": "{{child.name}} anlatmaya nereden başlayacağını bilemedi. Rengi mi önce gelirdi, boyu mu? Ortasından başladı ve orada kaldı. {{companion.name}} başını ve sonunu bekledi.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl7_tell_first_attempt_06",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    }
+  ]
+}

@@ -1,0 +1,119 @@
+{
+  "schemaVersion": 3,
+  "beat": "first_attempt",
+  "locale": "tr",
+  "ageBand": "7-8",
+  "onlyBlueprints": [
+    "bp_appeal_smallshow_age7_001"
+  ],
+  "editorialNote": "Küçük sergi: çocuk bulduğunu yerinde sergiler, ilk ziyaretçi eksiğini gösterir, sergi düzelir. Yalnızca bu örgünün satırları (30 Aralık 2026). Taslak, Batuhan okuyacak.",
+  "lengthClasses": {
+    "solo": "18-38 words"
+  },
+  "variants": [
+    {
+      "id": "pl7_show_first_attempt_01",
+      "text": "{{child.name}} yazıyı üç kez yazdı. İlkinde kâğıt küçük geldi, ikincisinde harfler büyük. Üçüncüsünü {{companion.name}} sesli okudu ve hiçbir yerde takılmadı. Sergi açıldı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl7_show_first_attempt_01",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl7_show_first_attempt_02",
+      "text": "Gezi yolunu yere çizdiler. Ziyaretçi soldan girecek, yazıyı okuyacak, sağdan çıkacaktı. {{companion.name}} yolu denedi ve kendini dışarıda buldu. Bir ok daha koydular ve sergiyi açtılar.",
+      "requiredSlots": [
+        "companion.name"
+      ],
+      "move": "pl7_show_first_attempt_02",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl7_show_first_attempt_03",
+      "text": "Kurallar iki maddeydi. Bir: Dokunmadan bak. İki: Baktıktan sonra bir şey sor. İkincisini {{companion.name}} önermişti. {{child.name}} ikisini de yazının altına ekledi ve beklemeye başladılar.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl7_show_first_attempt_03",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl7_show_first_attempt_04",
+      "text": "Yazıda \"{{discovery.name}}\" yazıyordu. {{child.name}} bir metre öteye çizgi çekti. {{companion.name}} çizginin arkasına geçip baktı. \"Buradan yazı okunmuyor,\" dedi. {{child.name}} yazıyı büyüttü, {{companion.name}} kapıyı açtı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name",
+        "discovery.name"
+      ],
+      "move": "pl7_show_first_attempt_04",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "discovery",
+          "presence": "present",
+          "states": []
+        },
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl7_show_first_attempt_05",
+      "text": "{{child.name}} bildiği her şeyi bir kâğıda yazdı. En üstte \"{{discovery.name}}\" yazıyordu, altında yedi satır vardı. İkisi de çok beğendi ve ilk ziyaretçiyi bekledi.",
+      "requiredSlots": [
+        "child.name",
+        "discovery.name"
+      ],
+      "move": "pl7_show_first_attempt_05",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "discovery",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl7_show_first_attempt_06",
+      "text": "Işığın nereden geldiğine baktılar. Bu yandan bakan kendi gölgesini görüyordu. {{child.name}} girişi öbür yana aldı, yazısını da oraya koydu. Artık gölge yoktu, sergi açılabilirdi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl7_show_first_attempt_06",
+      "lengthClass": "solo"
+    }
+  ]
+}

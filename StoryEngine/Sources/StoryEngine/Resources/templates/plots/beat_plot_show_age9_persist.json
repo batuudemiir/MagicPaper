@@ -1,0 +1,123 @@
+{
+  "schemaVersion": 3,
+  "beat": "persist",
+  "locale": "tr",
+  "ageBand": "9-10",
+  "onlyBlueprints": [
+    "bp_appeal_smallshow_age9_001"
+  ],
+  "editorialNote": "Küçük sergi: çocuk bulduğunu yerinde sergiler, ilk ziyaretçi eksiğini gösterir, sergi düzelir. Yalnızca bu örgünün satırları (30 Aralık 2026). Taslak, Batuhan okuyacak.",
+  "lengthClasses": {
+    "solo": "30-60 words"
+  },
+  "variants": [
+    {
+      "id": "pl9_show_persist_01",
+      "text": "{{child.name}} emin olmadığı cümleleri ayırdı ve başlarına \"Sanıyoruz ki\" yazdı. Bir kısmını da bütünüyle çizdi. Geriye az kaldı, ama kalanların hepsinin arkasında durabilirdi. {{companion.name}} her cümleyi yüksek sesle sınadı: \"Nereden biliyoruz?\" Dördünden dördü de geçti.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl9_show_persist_01",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl9_show_persist_02",
+      "text": "{{child.name}} yazıyı kaldırdı ve sergiye bir yabancı gibi baktı. İlk nereye bakıyordu? Neden orada duruyordu? Cevabı bulunca yeni kâğıda onunla başladı. Eskiden en sona koyduğu cümle şimdi en öndeydi. {{companion.name}} okudu ve gözü kâğıttan sergiye kaydı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl9_show_persist_02",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl9_show_persist_03",
+      "text": "Bir liste yaptılar: sorulabilecek sorular. On bir tane çıktı, dördünü cevaplayabiliyorlardı. {{child.name}} dört cevabı yazıya koydu, kalan yedisini de altına soru olarak ekledi. \"Bilmediğimiz görünecek,\" dedi {{companion.name}}. \"Görünsün,\" dedi {{child.name}} ve kalemi bir daha bastırdı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl9_show_persist_03",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl9_show_persist_04",
+      "text": "{{child.name}} yazıyı {{companion.name}}'e verdi. \"Sen hiç bilmiyormuş gibi oku,\" dedi. {{companion.name}} okudu ve üç yerde durdu. {{child.name}} o üç yeri değiştirdi. İkinci okuyuşta bir yerde durdu, üçüncüde hiç durmadı. Sonra kâğıdı indirip sergiye baktı ve bakmayı uzattı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl9_show_persist_04",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl9_show_persist_05",
+      "text": "Yeni yazıyı iki elle yazdılar, yani birinin sözü bitince öbürü sürdürdü. {{child.name}} ne bildiklerini yazdı, {{companion.name}} ne merak ettiklerini söyledi. Ortaya yarısı cevap, yarısı soru olan bir kâğıt çıktı. İlkinden daha eksik görünüyordu ve ilkinden daha çok şey anlatıyordu.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl9_show_persist_05",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl9_show_persist_06",
+      "text": "{{child.name}} ölçüleri, yerleri, saatleri çıkardı. Hepsi doğruydu, hiçbiri kimseyi durdurmuyordu. Yerlerine tek bir cümle koydu: \"Az kalsın yanından geçip gidiyorduk.\" {{companion.name}} bunu okuyunca bir şey söylemedi, sergiye döndü. {{child.name}} kâğıdı yerine koydu.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl9_show_persist_06",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    }
+  ]
+}

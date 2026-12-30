@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 3,
+  "beat": "succeed",
+  "locale": "tr",
+  "ageBand": "7-8",
+  "onlyBlueprints": [
+    "bp_appeal_smallshow_age7_001"
+  ],
+  "editorialNote": "Küçük sergi: çocuk bulduğunu yerinde sergiler, ilk ziyaretçi eksiğini gösterir, sergi düzelir. Yalnızca bu örgünün satırları (30 Aralık 2026). Taslak, Batuhan okuyacak.",
+  "lengthClasses": {
+    "solo": "18-38 words"
+  },
+  "variants": [
+    {
+      "id": "pl7_show_succeed_01",
+      "text": "Artık kimse okuyup gitmiyordu. Yeni gelenler durdu, baktı, bir daha okudu. İçlerinden biri dönüp {{child.name}}'e bir soru sordu ve cevabı kendisi buldu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl7_show_succeed_01",
+      "lengthClass": "solo"
+    },
+    {
+      "id": "pl7_show_succeed_02",
+      "text": "Ziyaretçileri saydılar: on bir. On ikincisi {{child.name}}'in kendisiydi. {{companion.name}} sayıyı yazının köşesine yazdı ve yanına küçük bir kapı çizdi.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl7_show_succeed_02",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl7_show_succeed_03",
+      "text": "Başka düşünen birine {{child.name}} kalemi verdi. \"Sizinkini de yazalım,\" dedi. Akşama yazının altında beş ayrı fikir vardı ve hepsi okunuyordu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl7_show_succeed_03",
+      "lengthClass": "solo"
+    },
+    {
+      "id": "pl7_show_succeed_04",
+      "text": "Sergi kapanırken biri koşarak geldi. \"Geç mi kaldım?\" {{child.name}} kapıyı onun için yeniden açtı ve anlatmayı {{companion.name}}'e bıraktı. {{companion.name}} sözünü bitirince {{child.name}} alkışladı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl7_show_succeed_04",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl7_show_succeed_05",
+      "text": "İlk ziyaretçi yanında iki kişiyle geri döndü. \"Bakın, dediğim bu,\" dedi onlara. Yazıyı o okudu, {{child.name}} kenarda dinledi. Bir kelimesini bile düzeltmedi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl7_show_succeed_05",
+      "lengthClass": "solo"
+    },
+    {
+      "id": "pl7_show_succeed_06",
+      "text": "Gelenler yazıyı okudu, sonra uzun uzun baktı. {{companion.name}} saymıştı: Herkes en az bir dakika kalıyordu. {{child.name}} sayıyı duyunca bir dakika da kendisi baktı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl7_show_succeed_06",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    }
+  ]
+}

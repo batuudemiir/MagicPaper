@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 3,
+  "beat": "obstacle_raises",
+  "locale": "tr",
+  "ageBand": "7-8",
+  "onlyBlueprints": [
+    "bp_appeal_smallshow_age7_001"
+  ],
+  "editorialNote": "Küçük sergi: çocuk bulduğunu yerinde sergiler, ilk ziyaretçi eksiğini gösterir, sergi düzelir. Yalnızca bu örgünün satırları (30 Aralık 2026). Taslak, Batuhan okuyacak.",
+  "lengthClasses": {
+    "solo": "18-38 words"
+  },
+  "variants": [
+    {
+      "id": "pl7_show_obstacle_raises_01",
+      "text": "İlk ziyaretçi yazıyı okudu ve bir soru sordu: \"Bunu niye seçtiniz?\" {{child.name}} yazıya baktı. Yazıda onun cevabı yoktu. Biliyordu oysa, yazmak hiç aklına gelmemişti.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl7_show_obstacle_raises_01",
+      "lengthClass": "solo"
+    },
+    {
+      "id": "pl7_show_obstacle_raises_02",
+      "text": "Gelen kişi yazıyı okudu ve gitti, sergideki şeye doğru dürüst bakmadı bile. {{child.name}} arkasından bakakaldı. Yazı bakmaya çağırmıyordu, bakmanın yerine geçiyordu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl7_show_obstacle_raises_02",
+      "lengthClass": "solo"
+    },
+    {
+      "id": "pl7_show_obstacle_raises_03",
+      "text": "İlk ziyaretçi yazıda bir yanlış buldu. {{child.name}} \"kaybolmuş\" yazmıştı. \"Nereden biliyorsunuz? Belki biri buraya bıraktı.\" Bilmiyorlardı. Öyle sanmışlardı, o kadar.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl7_show_obstacle_raises_03",
+      "lengthClass": "solo"
+    },
+    {
+      "id": "pl7_show_obstacle_raises_04",
+      "text": "\"Dokunabilir miyim?\" diye sordu ilk gelen. {{child.name}} kuralı gösterdi. \"O zaman nasıl bir şey olduğunu nereden bileceğim?\" {{child.name}}'in buna bir cevabı yoktu, yazının da yoktu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl7_show_obstacle_raises_04",
+      "lengthClass": "solo"
+    },
+    {
+      "id": "pl7_show_obstacle_raises_05",
+      "text": "Biri başını iki yana salladı. \"Ben bunun başka bir şey olduğunu sanıyorum,\" dedi. {{child.name}} yazıya baktı, ziyaretçiye baktı. Sergi açılalı yirmi dakika olmuştu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl7_show_obstacle_raises_05",
+      "lengthClass": "solo"
+    },
+    {
+      "id": "pl7_show_obstacle_raises_06",
+      "text": "İlk ziyaretçi \"Neden?\" dedi. {{child.name}} cevap verdi. \"Peki o neden?\" {{child.name}} ona da cevap verdi. Dördüncü nedende durdu. Yazıda dördüncü nedene hiç yer yoktu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl7_show_obstacle_raises_06",
+      "lengthClass": "solo"
+    }
+  ]
+}

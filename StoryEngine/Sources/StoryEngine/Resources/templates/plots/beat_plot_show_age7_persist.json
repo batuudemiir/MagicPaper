@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 3,
+  "beat": "persist",
+  "locale": "tr",
+  "ageBand": "7-8",
+  "onlyBlueprints": [
+    "bp_appeal_smallshow_age7_001"
+  ],
+  "editorialNote": "Küçük sergi: çocuk bulduğunu yerinde sergiler, ilk ziyaretçi eksiğini gösterir, sergi düzelir. Yalnızca bu örgünün satırları (30 Aralık 2026). Taslak, Batuhan okuyacak.",
+  "lengthClasses": {
+    "solo": "18-38 words"
+  },
+  "variants": [
+    {
+      "id": "pl7_show_persist_01",
+      "text": "{{child.name}} yazıyı indirdi ve okurken takılınan yerlerin altını çizdi. Üç çizgi oldu. Üçünü de baştan yazdı. {{companion.name}} yeni kâğıdı tutarken eskisini cebine koydu.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl7_show_persist_01",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl7_show_persist_02",
+      "text": "\"Bilmediğimiz yeri saklamayalım,\" dedi {{child.name}}. Oraya bir soru yazdı: Sizce? {{companion.name}} altına boş bir yer bıraktı. Yazı şimdi hem anlatıyor hem soruyordu.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl7_show_persist_02",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl7_show_persist_03",
+      "text": "{{child.name}} bu kez nasıl bulduğunu yazdı, sanki az önce olmuş gibi. Uzun cümleleri ikiye böldü. En sevdiği cümleyi de çıkardı, çünkü kimseye bir şey söylemiyordu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl7_show_persist_03",
+      "lengthClass": "solo"
+    },
+    {
+      "id": "pl7_show_persist_04",
+      "text": "{{companion.name}} yabancı biriymiş gibi geldi ve sorular sordu. {{child.name}} cevapladıklarını yazıya ekledi. Cevaplayamadıklarını ayrı bir satıra koydu ve başına bir soru işareti çizdi.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl7_show_persist_04",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl7_show_persist_05",
+      "text": "{{child.name}} yazıyı söktü ve sergiye yazısız baktı. İlk neyi görüyordu? Yeni yazıya oradan başladı. {{companion.name}} okudu, sonra kâğıttan başını kaldırıp sergiye baktı. İşe yarıyordu.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl7_show_persist_05",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl7_show_persist_06",
+      "text": "Yeni yazı eskisinin yarısı kadardı. {{child.name}} her cümleyi sesli okudu, ağzında takılanı attı. Geriye dört cümle kaldı. {{companion.name}} dördünü de ezberledi.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl7_show_persist_06",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    }
+  ]
+}
