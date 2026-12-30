@@ -421,7 +421,7 @@ struct OnboardingView: View {
 
     private func book(size: CGSize, geometry: HillGeometry, top: CGFloat) -> some View {
         let big = min(size.width * 0.41, size.height * 0.19)
-        let small = size.width * 64 / 282
+        let small = PageWidth.onboardingBook(size)
         let central = step == .name && nameSettled && !trimmedName.isEmpty
         let x: CGFloat = switch step {
         case .greeting, .name, .age: central ? size.width * 0.51 : size.width * 212 / 282
@@ -840,7 +840,7 @@ struct OnboardingView: View {
         let letter = FlyingLetter(
             text: String(last),
             from: CGPoint(x: min(answerGutter(size) + 28 + CGFloat(new.count) * 10, size.width * 0.8), y: size.height * 0.45 + MPSize.inputHeight / 2),
-            to: CGPoint(x: x, y: geometry.rimY(x: x, top: size.height * OnboardingStep.name.hillTop) - size.width * 0.24))
+            to: CGPoint(x: x, y: geometry.rimY(x: x, top: size.height * OnboardingStep.name.hillTop) - PageWidth.onboardingBook(size) * 1.06))
         letters.append(letter)
         Task { @MainActor in
             try? await Task.sleep(for: .seconds(FlyingLetter.flight))

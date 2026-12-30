@@ -26,7 +26,7 @@ struct IntroSceneBand: View {
             let width = min(proxy.size.width * 0.27, (top - MP.S.x9) / 1.4)
             ZStack(alignment: .topLeading) {
                 HillWorld(top: top + (shown ? 0 : 60), turn: 0, sky: MP.C.introPurple, hill: MPColor.backgroundKid,
-                          plants: false, lively: false)
+                          plants: false, lowSky: true, lively: false)
                 if let book {
                     ZStack {
                         GroundShadow(width: width * 1.05)

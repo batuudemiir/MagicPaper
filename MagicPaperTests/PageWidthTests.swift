@@ -67,6 +67,32 @@ final class PageWidthTests: XCTestCase {
         }
     }
 
+    /// Tam ekranda köşenin kendi küçük payı (22 nokta kadar) düğme sayılmaz: başlık kaymaz.
+    func testTheRoundedCornerIsNotAWindowButton() {
+        XCTAssertEqual(PageWidth.windowRoom(buttons: 22.5, after: 20), 0)
+    }
+
+    /// Alçak bantta (giriş sayfası) en yüksek bulut da bandın içinde kalır; tam ekranda yerleri değişmez.
+    func testCloudsComeDownInALowBand() {
+        for (room, unit) in [(213.0, 1.39), (189, 1.2), (169, 1.2), (145, 1.2)] as [(CGFloat, CGFloat)] {
+            let lift = PageWidth.cloudLift(room: room, unit: unit)
+            XCTAssertGreaterThan(lift, 0.2)
+            XCTAssertLessThanOrEqual((285 * lift + 26) * unit, room + 0.001, "\(room)")
+        }
+        XCTAssertEqual(PageWidth.cloudLift(room: 900, unit: 1.4), 1)
+    }
+
+    /// Yaş sorusundaki kitap balonun altına sığar; telefonlarda boyu değişmez.
+    func testTheOnboardingBookFitsUnderTheBubble() {
+        for size in [CGSize(width: 375, height: 667), CGSize(width: 402, height: 874), CGSize(width: 440, height: 956)] {
+            XCTAssertEqual(PageWidth.onboardingBook(size), size.width * 64 / 282, accuracy: 0.001, "\(size)")
+        }
+        for size in [CGSize(width: 1133, height: 744), CGSize(width: 744, height: 1133), CGSize(width: 1376, height: 1032),
+                     CGSize(width: 1032, height: 1376), CGSize(width: 951, height: 669)] {
+            XCTAssertLessThanOrEqual(PageWidth.onboardingBook(size) * 1.32, size.height * 0.153 + size.width * 0.0172 + 8, "\(size)")
+        }
+    }
+
     /// Raf, arama ve "Daha çok masal": telefonda iki sütun, en büyük yazıda tek.
     func testShelfPagesKeepTwoBooksOnPhonesAndAddMoreOnWideScreens() {
         for page in phones {

@@ -112,7 +112,7 @@ struct BadgesView: View {
                 VStack(spacing: 0) {
                     VStack(spacing: 0) {
                         header.padding(.top, safe.top + MPSpacing.sm)
-                        greeting(unit)
+                        greeting(unit, width: width)
                     }
                     // Büyük yazıda selam ekranın yarısını aşar; tepenin yanlarında gece görünmesin.
                     .background(B.sky)
@@ -183,7 +183,7 @@ struct BadgesView: View {
     // MARK: - Ragi ve en yeni rozet
 
     @ViewBuilder
-    private func greeting(_ unit: CGFloat) -> some View {
+    private func greeting(_ unit: CGFloat, width: CGFloat) -> some View {
         VStack(spacing: 0) {
             Group {
                 if typeSize.isAccessibilitySize {
@@ -204,7 +204,7 @@ struct BadgesView: View {
             .padding(.top, MPSpacing.xl)
             .zIndex(1)
             // Ragi'nin durduğu kâğıt tepe; altındaki tepenin yanlarından da görünür.
-            HillCap(radius: 520 * unit).fill(B.paper)
+            HillCap(radius: HillGeometry(size: CGSize(width: width, height: 1)).radius).fill(B.paper)
                 .padding(.top, -6 * unit)
                 .padding(.bottom, -110 * unit)
                 .frame(height: 158 * unit)
@@ -282,7 +282,7 @@ struct BadgesView: View {
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(.horizontal, MPSpacing.screenH)
+        .mpColumn()
         .padding(.top, MPSpacing.xl)
     }
 }
@@ -307,7 +307,8 @@ private struct BadgeHillSection: View {
 
     private var isNight: Bool { hill == .night }
     private var ink: Color { isNight ? B.white : B.ink }
-    private var radius: CGFloat { 520 * unit }
+    /// Tepe genişlikle büyür: geniş ekranda da iki kenara ulaşır.
+    private var radius: CGFloat { HillGeometry(size: CGSize(width: width, height: 1)).radius }
 
     var body: some View {
         content
@@ -353,7 +354,7 @@ private struct BadgeHillSection: View {
             ZStack(alignment: .topLeading) {
                 if !isNight { trail }
                 title
-                    .padding(.horizontal, MPSpacing.screenH)
+                    .padding(.horizontal, PageWidth.gutter(width, column: PageWidth.shelfColumn))
                     .frame(width: width, alignment: hill.rawValue % 2 == 0 ? .trailing : .leading)
                     .offset(y: 50 * unit)
                     .opacity(seen ? 1 : 0)

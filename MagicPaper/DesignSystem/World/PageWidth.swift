@@ -36,8 +36,9 @@ enum PageWidth {
     }
 
     /// Üst satırın, iPad penceresinin düğmelerinden (`MPWindowButtons`) kaçmak için kayacağı pay.
+    /// Tam ekranda köşe kendi küçük payını bildirir (22 nokta kadar); o düğme değildir.
     static func windowRoom(buttons: CGFloat, after gutter: CGFloat) -> CGFloat {
-        buttons > 0 ? max(0, buttons + MPSpacing.sm - gutter) : 0
+        buttons > 44 ? max(0, buttons + MPSpacing.sm - gutter) : 0
     }
 
     /// Tepe dünyasında bir birim, nokta. En geniş telefona (440) kadar genişlikten gelir;
@@ -45,5 +46,17 @@ enum PageWidth {
     static func worldUnit(_ size: CGSize) -> CGFloat {
         let wide = size.width / 282
         return size.width <= 440 ? wide : min(wide, max(size.height / 620, 1.2))
+    }
+
+    /// Bulutların tepeden yüksekliği alçak bantta ne kadar kısalır: en yükseği (285 birim, kendi
+    /// boyu 26) `room` içinde kalır. Yer varsa 1.
+    static func cloudLift(room: CGFloat, unit: CGFloat) -> CGFloat {
+        min(1, max(0, room / unit - 26) / 285)
+    }
+
+    /// Karşılamada ad ve yaş sorusunda tepede duran kitabın eni. Balonun altı ekranın 0,235'i,
+    /// tepe 0,388'i: geniş ekranda kitap bu aralığa sığar.
+    static func onboardingBook(_ size: CGSize) -> CGFloat {
+        min(size.width * 64 / 282, (size.height * 0.153 + size.width * 0.0172 + 4) / 1.3)
     }
 }
