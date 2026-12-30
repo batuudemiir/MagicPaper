@@ -105,9 +105,14 @@ for old in glob.glob(os.path.join(NARRATION, "narration-*.m4a")):
     os.remove(old)
 narrated_count = 0
 original_count = 0
+downloaded_count = 0
 for folder in sorted(glob.glob(os.path.join(ORIGINALS, "*", "tale.json"))):
     o = load(folder)
     slug = o["slug"]
+    if o.get("delivery") == "download":  # Uygulamaya girmez; content-publisher akışa koyar.
+        downloaded_count += 1
+        continue
+    if "delivery" in o: sys.exit(f"{slug}: bilinmeyen delivery: {o['delivery']}")
     voice = sorted(glob.glob(os.path.join(os.path.dirname(folder), "narration", "page-*.m4a")))
     if voice:
         if len(voice) != len(o["pages"]):

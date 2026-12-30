@@ -370,12 +370,13 @@ public struct Publisher {
         return selection
     }
 
-    /// Yayımlanmış Original'lerin kapaklarını `content/originals/`'a yazar,
-    /// akıştan çıkanları siler. Akışa girecek kayıtları kapak özetiyle döndürür.
+    /// Yayımlanmış Original'lerin kapaklarını `content/originals/`'a, inen masalların sayfa
+    /// resimlerini `content/originals/<slug>/`'a yazar, akıştan çıkanları siler. Akışa girecek
+    /// kayıtları özetleriyle döndürür.
     private func publishOriginalCovers(_ entries: [OriginalEntry]) throws -> [OriginalFile] {
         let folder = repo.hostedOriginals
         try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
-        let keep = Set(entries.map { "\($0.tale.slug).jpg" })
+        let keep = Set(entries.map { "\($0.tale.slug).jpg" } + entries.filter { !$0.art.isEmpty }.map(\.tale.slug))
         for name in (try? FileManager.default.contentsOfDirectory(atPath: folder.path)) ?? [] where !keep.contains(name) {
             try FileManager.default.removeItem(at: folder.appendingPathComponent(name))
         }
@@ -384,8 +385,29 @@ public struct Publisher {
             try entry.cover.write(to: repo.content.appendingPathComponent(path), options: .atomic)
             var tale = entry.tale
             tale.cover = CoverReference(path: path, sha256: Digest.sha256(entry.cover))
+            tale.art = entry.art.isEmpty ? nil : try publishPageArt(entry)
             return tale
         }
+    }
+
+    /// Dosya adı özetin başını taşır: resim değişince adresi de değişir, önbellek eskisini vermez.
+    private func publishPageArt(_ entry: OriginalEntry) throws -> [PageArtReference] {
+        let folder = repo.hostedOriginals.appendingPathComponent(entry.tale.slug)
+        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        let art = entry.art.enumerated().map { index, page -> PageArtReference in
+            let sha256 = Digest.sha256(page.data)
+            let name = String(format: "page-%02d-", index + 1) + sha256.prefix(12) + ".jpg"
+            return PageArtReference(path: "originals/\(entry.tale.slug)/\(name)", sha256: sha256,
+                                    altText: page.altText, picture: page.picture)
+        }
+        let keep = Set(art.map { String($0.path.split(separator: "/").last!) })
+        for name in (try? FileManager.default.contentsOfDirectory(atPath: folder.path)) ?? [] where !keep.contains(name) {
+            try FileManager.default.removeItem(at: folder.appendingPathComponent(name))
+        }
+        for (reference, page) in zip(art, entry.art) {
+            try page.data.write(to: repo.content.appendingPathComponent(reference.path), options: .atomic)
+        }
+        return art
     }
 
     func packageReference(path: String) throws -> PackageReference {

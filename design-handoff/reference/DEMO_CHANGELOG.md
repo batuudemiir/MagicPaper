@@ -1,3 +1,10 @@
+### 2026-12-30 · claude/project-thread-5nxail · Sonraki resimli masallar telefona iner
+
+- Uygulamadaki 31 resimli masal içinde kalır. `"delivery": "download"` taşıyan yeni masallar Wi-Fi'da bir kez iner, cihazda kalır ve internetsiz açılır (Batuhan'ın kararı, 30 Aralık).
+- Yarım inen masal rafta görünmez, kaldığı sayfadan sürer. Değişen masalın yenisi tamamlanana kadar eskisi okunur.
+- `content-publisher` sayfa resimlerini imzalı akışa ekler; `approve` artık resimleri de taşır. İçerik paneli yayından sonra sayfa resimlerini de denetler.
+- Henüz inen masal yok, hiçbir şey yayımlanmadı; ekranlar aynı. Ayrıntı: `docs/REMOTE_CONTENT.md`.
+
 ### 2026-12-30 · claude/project-thread-5nxail · 26-31. resimli masallar
 
 - Yeni Original'ler, tam sayfa resimli: Günaydın, İyi Geceler ve Otobüs Nerede Uyur? (uyku; 8 ve 10 sayfa), On Adım ve Küs Çizmeler (öğrenme; 10 ve 8 sayfa), Ortada Ağaç Var ve Bir Kişi Eksik (macera; 12 ve 10 sayfa). Uygulamada otuz bir resimli masal oldu; uygulamanın boyu yaklaşık 27 MB arttı.

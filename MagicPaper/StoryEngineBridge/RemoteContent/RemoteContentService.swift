@@ -29,10 +29,12 @@ final class RemoteContentService: ObservableObject {
     static let maxFeedBytes = 2 * 1024 * 1024
     static let maxPackageBytes = 16 * 1024 * 1024
     static let maxCoverBytes = 2 * 1024 * 1024
+    /// Bir masalın aynı anda inen dosyası.
+    static let parallelFiles = 4
 
     /// The last verified feed. `nil` before the first one arrives.
     @Published private(set) var feed: ContentFeed?
-    /// Kapağı cihazda olan ve imzalı özete uyan MagicPaper Original masalları.
+    /// Bütün dosyaları cihazda olan ve imzalı özete uyan MagicPaper Original masalları.
     @Published private(set) var originals: [FeedOriginal] = [] {
         didSet { OriginalIndex.update(originals) }
     }
@@ -52,6 +54,9 @@ final class RemoteContentService: ObservableObject {
     private let defaults: UserDefaults
     private let now: () -> Date
     private let bundledCatalog: @Sendable () -> ContentCatalogLoader.Result?
+    /// Uygulamayla gelen masal akıştan indirilmez.
+    private let isBundled: (UUID) -> Bool
+    private let hasRoom: () -> Bool
     private var lastAttempt: Date?
     private var running: Task<Outcome, Never>?
 
@@ -69,7 +74,9 @@ final class RemoteContentService: ObservableObject {
         session: URLSession = RemoteContentService.makeSession(),
         defaults: UserDefaults = .standard,
         now: @escaping () -> Date = Date.init,
-        bundledCatalog: @escaping @Sendable () -> ContentCatalogLoader.Result? = { try? ContentCatalogLoader().load() }
+        bundledCatalog: @escaping @Sendable () -> ContentCatalogLoader.Result? = { try? ContentCatalogLoader().load() },
+        isBundled: @escaping (UUID) -> Bool = { ClassicsCatalog.bundled.tale($0) != nil },
+        hasRoom: @escaping () -> Bool = RemoteContentStore.deviceHasRoom
     ) {
         self.config = config
         self.store = store
@@ -77,8 +84,10 @@ final class RemoteContentService: ObservableObject {
         self.defaults = defaults
         self.now = now
         self.bundledCatalog = bundledCatalog
+        self.isBundled = isBundled
+        self.hasRoom = hasRoom
         if let key = config?.key { feed = store.feed(key: key) }
-        originals = Self.verifiedOriginals(feed?.originals ?? [], store: store)
+        originals = Self.verifiedOriginals((feed?.originals ?? []).filter { !isBundled($0.id) }, store: store)
         // didSet init içindeki atamada çalışmaz.
         OriginalIndex.update(originals)
     }
@@ -165,7 +174,7 @@ final class RemoteContentService: ObservableObject {
         }
 
         await syncPackage((feed ?? stored)?.catalogPackage, config: config)
-        await syncOriginalCovers((feed ?? stored)?.originals ?? [], config: config)
+        await syncOriginals((feed ?? stored)?.originals ?? [], config: config)
         return outcome
     }
 
@@ -225,11 +234,28 @@ final class RemoteContentService: ObservableObject {
         }
     }
 
+    /// Akıştaki masallardan cihazda okunabilenler. Resimli masalın yeni hali tamam
+    /// değilse cihazdaki eski hali okunur.
     nonisolated static func verifiedOriginals(_ list: [FeedOriginal], store: RemoteContentStore) -> [FeedOriginal] {
-        list.filter { original in store.originalCover(slug: original.slug).map(original.matches) ?? false }
+        let installed = Dictionary(store.installedOriginals.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
+        return list.compactMap { original in
+            guard original.art != nil else {
+                return store.originalCover(slug: original.slug).map(original.matches) == true ? original : nil
+            }
+            if store.hasAllFiles(of: original) { return original }
+            return installed[original.id].flatMap { store.hasAllFiles(of: $0) ? $0 : nil }
+        }
     }
 
-    /// Akıştaki her Original'in kapağı: yoksa ya da özeti tutmuyorsa indirilir.
+    /// Akıştaki Original'lerin dosyaları. Uygulamayla gelen masallar atlanır.
+    private func syncOriginals(_ list: [FeedOriginal], config: RemoteContentConfig) async {
+        let list = list.filter { !isBundled($0.id) }
+        await syncOriginalCovers(list.filter { $0.art == nil }, config: config)
+        originals = Self.verifiedOriginals(list, store: store)
+        await syncPictureBooks(list, config: config)
+    }
+
+    /// Her Original'in kapağı: yoksa ya da özeti tutmuyorsa indirilir.
     /// Özeti tutmayan indirme saklanmaz; masal gizli kalır, sonraki çalışmada
     /// yeniden denenir.
     private func syncOriginalCovers(_ list: [FeedOriginal], config: RemoteContentConfig) async {
@@ -248,7 +274,87 @@ final class RemoteContentService: ObservableObject {
                 logger.notice("Original kapağı indirilemedi: \(Self.brief(error), privacy: .public)")
             }
         }
-        originals = Self.verifiedOriginals(list, store: store)
+    }
+
+    /// Resimli masallar bir kez iner ve cihazda kalır; internetsiz okunur. Yalnız
+    /// ücretsiz sayılan bağlantıda (Wi-Fi) iner, hücreselde ve Az Veri modunda
+    /// beklenir. Yarım kalan masal sonraki çalışmada kaldığı dosyadan sürer.
+    private func syncPictureBooks(_ list: [FeedOriginal], config: RemoteContentConfig) async {
+        let ids = Set(list.map(\.id))
+        // Akıştan çıkan masal cihazdan da gider.
+        var installed = store.installedOriginals.filter { ids.contains($0.id) }
+        let books = list.filter { $0.art != nil }.sorted { ($0.publishDate, $0.slug) > ($1.publishDate, $1.slug) }
+        store.removeOriginalFiles(keeping: books + installed)
+
+        for book in books where !installed.contains(book) {
+            if !store.hasAllFiles(of: book) {
+                guard hasRoom() else {
+                    logger.notice("Masal resimleri için yer yok; sonra denenecek")
+                    break
+                }
+                switch await fetchFiles(of: book, config: config) {
+                case .complete: break
+                case .broken: continue
+                case .offline: return finishPictureBooks(installed, in: list)
+                }
+            }
+            installed.removeAll { $0.id == book.id }
+            installed.append(book)
+            finishPictureBooks(installed, in: list)
+        }
+        finishPictureBooks(installed, in: list)
+        // Yenisi tamamlanan masalların eski resimleri.
+        store.removeOriginalFiles(keeping: books + installed)
+    }
+
+    /// İnen masal hemen rafa çıkar, öbürleri beklenmez.
+    private func finishPictureBooks(_ installed: [FeedOriginal], in list: [FeedOriginal]) {
+        if installed != store.installedOriginals {
+            do { try store.saveInstalledOriginals(installed) } catch { logger.error("🛑 İnen masallar yazılamadı") }
+        }
+        let ready = Self.verifiedOriginals(list, store: store)
+        if ready != originals { originals = ready }
+    }
+
+    private enum BookFetch { case complete, broken, offline }
+
+    /// Bir masalın eksik dosyaları, dörder dörder.
+    private func fetchFiles(of book: FeedOriginal, config: RemoteContentConfig) async -> BookFetch {
+        var seen: Set<String> = []
+        let missing = book.files.filter {
+            !store.hasOriginalFile(slug: book.slug, sha256: $0.sha256) && seen.insert($0.sha256).inserted
+        }
+        var broken = false
+        for start in stride(from: 0, to: missing.count, by: Self.parallelFiles) {
+            let batch = missing[start..<min(start + Self.parallelFiles, missing.count)]
+            let results = await withTaskGroup(of: BookFetch.self) { group in
+                for file in batch {
+                    group.addTask { await self.fetch(file, slug: book.slug, config: config) }
+                }
+                return await group.reduce(into: [BookFetch]()) { $0.append($1) }
+            }
+            if results.contains(.offline) || Task.isCancelled { return .offline }
+            if results.contains(.broken) { broken = true }
+        }
+        return broken ? .broken : .complete
+    }
+
+    private func fetch(_ file: FeedOriginal.Cover, slug: String, config: RemoteContentConfig) async -> BookFetch {
+        do {
+            let data = try await download(config.contentRoot.appendingPathComponent(file.path),
+                                          limit: Self.maxCoverBytes, freeNetworkOnly: true)
+            guard file.matches(data) else {
+                logger.notice("Masal resmi özete uymadı: \(slug, privacy: .public)")
+                return .broken
+            }
+            try store.saveOriginalFile(data, slug: slug, sha256: file.sha256)
+            return .complete
+        } catch {
+            logger.notice("Masal resmi indirilemedi: \(Self.brief(error), privacy: .public)")
+            // Yayında eksik dosya yalnız o masalı bekletir; bağlantı yoksa öbürleri de denenmez.
+            let code = (error as? URLError)?.code
+            return code == .badServerResponse || code == .dataLengthExceedsMaximum ? .broken : .offline
+        }
     }
 
     /// A failure in a few words: the code, not the whole error with its URL.
@@ -258,9 +364,14 @@ final class RemoteContentService: ObservableObject {
         return String(describing: type(of: error))
     }
 
-    private func download(_ url: URL, limit: Int) async throws -> Data {
+    /// `freeNetworkOnly`: hücresel ağda, kişisel erişim noktasında ve Az Veri modunda indirmez.
+    private func download(_ url: URL, limit: Int, freeNetworkOnly: Bool = false) async throws -> Data {
         var request = URLRequest(url: url)
         request.httpShouldHandleCookies = false
+        if freeNetworkOnly {
+            request.allowsExpensiveNetworkAccess = false
+            request.allowsConstrainedNetworkAccess = false
+        }
         let (data, response) = try await LimitedDownload(limit: limit).run(request, configuration: session.configuration)
         guard let http = response as? HTTPURLResponse, http.statusCode == 200 else {
             throw URLError(.badServerResponse)
