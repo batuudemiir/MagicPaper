@@ -11,64 +11,55 @@ enum GunlukRoute: Hashable {
     case kid(MPKidRoute)
 }
 
-/// Günlük · ücretsiz masallar (FAZ 20, `Gunluk`).
-///
-/// 26 Aralık 2026 (Batuhan): tepede öne çıkan kitaplar (`FeaturedBooksScene`), altında
-/// seçili masal ve "Masalı oku". 29 Aralık 2026 (Batuhan): Original ve seçki sıralarının
-/// altında her raf kendi küçük tepesinde durur (`ShelfHillCards`); en altta "Kendi masalını yaz".
-/// Dokunulan kitap açılan sayfanın tepesine uçar (`BookFlights`).
+/// Masallar sekmesi (karar: 30 Aralık 2026, Batuhan: "make simple"): tepede MagicPaper
+/// Originals'ın büyük kapakları, altında beş raf ve bütün öbür masallar. Her şey bir kapak ve
+/// adı; dokunulan kitap açılan sayfanın tepesine uçar (`BookFlights`).
 struct GunlukView: View {
     @EnvironmentObject private var app: MPAppState
     @ObservedObject private var library = ClassicsLibrary.shared
-    @EnvironmentObject private var settings: MPSettingsStore
     @StateObject private var flights = BookFlights()
-    @State private var featured = 0
-    @State private var isNight = KidNight.isNight()
     @State private var scroll = HillScroll()
+    @State private var width: CGFloat = 390
 
-    private static let scene: CGFloat = 140
+    /// Kapakların tepeye değdiği yer: gök kapakların üst yarısını sarar.
+    private static let sky: CGFloat = 84
 
     /// Tepe ve raflar; `body`'den ayrı, derleyici tek ifadede zorlanmasın.
-    private func page(_ slides: [ClassicHeaderSlide]) -> some View {
-        HillPaperPage(sky: .kid(MP.C.Pages.tales, isNight: isNight, scene: Self.scene),
-                      sceneHeight: Self.scene, apron: 6, spacing: MPSpacing.xxxl,
-                      bottomPadding: GunlukLayout.bottomClearance, rises: true, scroll: scroll) {
-            titleBar
-        } scene: { stage in
-            FeaturedBooksScene(slides: slides, position: $featured, stage: stage, isNight: isNight) {
-                app.readClassic($0)
+    private var page: some View {
+        // Kapaklar göğün içinden başlar, adları kâğıtta yazar; büyük yazıda aşağı uzar.
+        let stage = RoomStage(width: width, scene: Self.sky, apron: 0)
+        return HillPaperPage(sky: RoomSky(color: MP.C.Pages.tales), sceneHeight: Self.sky, spacing: MPSpacing.xxxl,
+                             bottomPadding: GunlukLayout.bottomClearance, rises: true, scroll: scroll) {
+            VStack(alignment: .leading, spacing: MPSpacing.md) {
+                titleBar
+                OriginalsLogo()
             }
+        } scene: { _ in
+            Color.clear
         } content: {
-            featuredWords(slides)
-            // MagicPaper Original: boşsa hiç çizilmez.
-            originalSection
-            weeklySection(without: slides)
-            GunlukSection(title: "Raflar") { ShelfHillCards(doors: library.doors) }
-            HomeListRow(systemImage: "wand.and.sparkles", tone: .lav, title: "Kendi masalını yaz",
-                        subtitle: "Adınla, sevdiklerinle yepyeni bir masal", hint: "Yeni bir masal yazar") {
-                MPHaptics.tap()
-                app.startStoryCreation()
-            }
+            OriginalsRow(items: library.featuredOriginals, pageWidth: width, unit: stage.unit)
+                .padding(.top, -(stage.height + MPSpacing.lg))
+            ShelfMarksRow(marks: ShelfMark.allCases.filter { !library.items(in: $0.shelf).isEmpty })
+            GunlukSection(title: "Daha çok masal") { BookGrid(items: library.otherTales) }
+                .id(Self.otherTalesAnchor)
         }
+        .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { width = $0 }
     }
 
     var body: some View {
-        // Bir kez hesaplanır: vitrin de seçki de aynı slaytlara bakar.
-        let slides = library.headerSlides(isBedtime: isBedtime, includesResume: false)
-        return NavigationStack(path: $app.router.masallarPath) {
-            page(slides)
-            .mpKidNight($isNight)
-            .onAppear(perform: scrollToTarget)
-            .onChange(of: app.router.masallarScrollTarget) { _, _ in scrollToTarget() }
-            // Sekmeye yeniden dokunmak: açık sayfalar kapanır, sayfa başa döner.
-            .onChange(of: app.router.tabReselections) { _, _ in
-                guard app.router.tab == .gunluk else { return }
-                if app.router.masallarPath.isEmpty { scroll.go() } else { app.router.masallarPath = [] }
-            }
-            .toolbar(.hidden, for: .navigationBar)
-            .navigationDestination(for: GunlukRoute.self) { route in
-                destination(route)
-            }
+        NavigationStack(path: $app.router.masallarPath) {
+            page
+                .onAppear(perform: scrollToTarget)
+                .onChange(of: app.router.masallarScrollTarget) { _, _ in scrollToTarget() }
+                // Sekmeye yeniden dokunmak: açık sayfalar kapanır, sayfa başa döner.
+                .onChange(of: app.router.tabReselections) { _, _ in
+                    guard app.router.tab == .gunluk else { return }
+                    if app.router.masallarPath.isEmpty { scroll.go() } else { app.router.masallarPath = [] }
+                }
+                .toolbar(.hidden, for: .navigationBar)
+                .navigationDestination(for: GunlukRoute.self) { route in
+                    destination(route)
+                }
         }
         .overlay { BookFlightLayer(flights: flights) }
         .environmentObject(flights)
@@ -94,8 +85,8 @@ struct GunlukView: View {
         }
     }
 
-    /// "Bu haftanın seçkisi" bölümü; zilden açılınca buraya kaydırılır.
-    static let weeklyAnchor = "gunluk-weekly"
+    /// "Daha çok masal" haftanın seçkisiyle başlar; zil buraya kaydırır.
+    static let otherTalesAnchor = "gunluk-others"
 
     private var titleBar: some View {
         MPKidTabHeader(title: "Masallar") {
@@ -106,84 +97,147 @@ struct GunlukView: View {
         }
     }
 
-    /// Ortadaki kitabın adı ve sayfanın tek ana düğmesi. Noktalar VoiceOver'da ayarlanır:
-    /// yukarı aşağı kaydırınca öne çıkan masal değişir.
-    @ViewBuilder
-    private func featuredWords(_ slides: [ClassicHeaderSlide]) -> some View {
-        if !slides.isEmpty {
-            let index = FeaturedOrder.slide(at: featured, count: slides.count)
-            let slide = slides[index]
-            HillWords(eyebrow: slide.eyebrow, title: slide.tale.title, note: slide.tale.fullMeta) {
-                VStack(spacing: MPSpacing.lg) {
-                    if slides.count > 1 {
-                        MPPageDots(count: slides.count, current: index, onDark: isNight)
-                            .accessibilityElement(children: .ignore)
-                            .accessibilityLabel("Öne çıkan masallar")
-                            .accessibilityValue("\(index + 1) / \(slides.count), \(slide.tale.title)")
-                            .accessibilityAdjustableAction { direction in
-                                switch direction {
-                                case .increment: featured += 1
-                                case .decrement: featured -= 1
-                                @unknown default: break
-                                }
-                            }
-                    }
-                    HillMainButton(title: "Masalı oku") {
-                        app.readerZoomID = slide.tale.id
-                        app.readClassic(slide.tale)
-                    }
-                    .accessibilityHint("\(slide.tale.title) masalını okuyucuda açar")
-                }
-            }
-        }
-    }
-
-    private var isBedtime: Bool { MPBedtime.isBedtime(settings: settings) }
-
-    // MARK: - Sıralar
-
     /// Bekleyen bölüme kaydırır ve isteği boşaltır.
     private func scrollToTarget() {
         guard let target = app.router.masallarScrollTarget else { return }
         app.router.masallarScrollTarget = nil
         scroll.go(target)
     }
+}
 
-    /// Vitrindeki masalları seçki tekrarlamaz.
-    private func weeklySection(without slides: [ClassicHeaderSlide]) -> some View {
-        let shown = Set(slides.map(\.tale.id))
-        return TimelineView(.periodic(from: .now, by: 60)) { _ in
-            let picks = library.weeklyPicks.filter { !shown.contains($0.id) }
-            if !picks.isEmpty {
-                GunlukSection(title: "Bu haftanın seçkisi", subtitle: "Editörün bu hafta için seçtikleri") {
-                    GunlukRow {
-                        ForEach(picks) { item in
-                            ShelfBookCard(item: item, width: Self.coverWidth, height: Self.coverHeight)
-                        }
+/// Kapakların üstündeki logo; VoiceOver başlık olarak okur.
+private struct OriginalsLogo: View {
+    @ScaledMetric(relativeTo: .title2) private var height = MPSize.titleArt
+
+    var body: some View {
+        Image("Brand/originalsLogo")
+            .renderingMode(.template)
+            .resizable()
+            .scaledToFit()
+            .frame(height: min(height, MPSize.titleArtMax))
+            .foregroundStyle(HomeInk.day.title)
+            .frame(maxWidth: .infinity)
+            .accessibilityLabel("MagicPaper Originals")
+            .accessibilityAddTraits(.isHeader)
+    }
+}
+
+/// MagicPaper Originals: yana kayan büyük kapaklar. Kaydırma bırakınca bir kapak ortada durur;
+/// ortadaki tam boydadır, yandakiler biraz küçük.
+private struct OriginalsRow: View {
+    let items: [ClassicItem]
+    let pageWidth: CGFloat
+    let unit: CGFloat
+
+    private static let width: CGFloat = 136
+    @Environment(\.dynamicTypeSize) private var typeSize
+
+    var body: some View {
+        // Büyük yazıda kapak genişler: altındaki adın kelimeleri bölünmez.
+        let card = typeSize.isAccessibilitySize ? (pageWidth * 0.72).rounded() : (Self.width * unit).rounded()
+        ScrollView(.horizontal, showsIndicators: false) {
+            LazyHStack(alignment: .top, spacing: MPSpacing.sm) {
+                ForEach(items) { OriginalBook(item: $0, width: card, pageWidth: pageWidth) }
+            }
+            .scrollTargetLayout()
+        }
+        .contentMargins(.horizontal, max(0, (pageWidth - card) / 2), for: .scrollContent)
+        .scrollTargetBehavior(.viewAligned)
+        .scrollClipDisabled()
+        .padding(.horizontal, -MPSpacing.screenH)
+        .accessibilityIdentifier("masallar.originals")
+    }
+}
+
+private struct OriginalBook: View {
+    let item: ClassicItem
+    let width: CGFloat
+    let pageWidth: CGFloat
+
+    @EnvironmentObject private var app: MPAppState
+    @EnvironmentObject private var flights: BookFlights
+    @State private var box = FrameBox()
+
+    /// Yandaki kapağın küçülme payı.
+    private nonisolated static let shrink: CGFloat = 0.14
+
+    /// Ortadan `away` kart ötedeki kapağın boyu.
+    nonisolated static func scale(away: CGFloat) -> CGFloat { 1 - shrink * min(1, abs(away)) }
+
+    var body: some View {
+        let height = (width * MPBookCover.aspect).rounded()
+        Button {
+            flights.open(item, from: box.frame, router: app.router)
+        } label: {
+            VStack(spacing: MPSpacing.md) {
+                ClassicCoverTile(asset: item.cover, focus: item.coverFocus, seed: item.title, width: width, height: height)
+                    .mpFrame(in: box)
+                    .visualEffect { [width, pageWidth] cover, proxy in
+                        let away = (proxy.frame(in: .scrollView(axis: .horizontal)).midX - pageWidth / 2) / max(width, 1)
+                        return cover.scaleEffect(Self.scale(away: away), anchor: .bottom)
                     }
-                }
-                .id(Self.weeklyAnchor)
+                Text(item.title).mpText(.cardTitle).foregroundStyle(HomeInk.day.title)
+                    .multilineTextAlignment(.center)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            .frame(width: width)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(MPPressStyle())
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(item.title)
+        .accessibilityAddTraits(.isButton)
+    }
+}
+
+/// Raflar: küçük işaretler yana kayar. Dokununca işaret kendi hareketini yapar, raf ardından açılır.
+private struct ShelfMarksRow: View {
+    let marks: [ShelfMark]
+
+    var body: some View {
+        GunlukSection(title: "Raflar") {
+            GunlukRow(spacing: MPSpacing.md) {
+                ForEach(marks, id: \.self) { ShelfMarkButton(mark: $0) }
             }
         }
     }
+}
 
-    private static let coverWidth: CGFloat = 128
-    private static let coverHeight: CGFloat = 176
+private struct ShelfMarkButton: View {
+    let mark: ShelfMark
 
-    @ViewBuilder
-    private var originalSection: some View {
-        let shelf = ClassicShelf.orijinal
-        let items = library.items(in: shelf)
-        if !items.isEmpty {
-            GunlukSection(title: shelf.title, subtitle: shelf.subtitle,
-                          action: { app.router.masallarPath.append(.shelf(shelf)) },
-                          titleArt: shelf.titleArt) {
-                GunlukRow {
-                    ForEach(items) { item in
-                        ShelfBookCard(item: item, width: Self.coverWidth, height: Self.coverHeight)
-                    }
-                }
+    @EnvironmentObject private var app: MPAppState
+    @State private var taps = 0
+    @State private var opening = false
+
+    private static let width: CGFloat = 104
+
+    var body: some View {
+        Button(action: open) {
+            VStack(spacing: MPSpacing.xs) {
+                ShelfMarkView(mark: mark, unit: Self.width / ShelfMarkView.size.width, taps: taps)
+                    .padding(.vertical, MPSpacing.xs)
+                    .background(mark.ground, in: RoundedRectangle(cornerRadius: MPRadius.card, style: .continuous))
+                Text(mark.title).mpText(.supporting).fontWeight(.bold).foregroundStyle(HomeInk.day.title)
+                    .fixedSize()
             }
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(MPPressStyle())
+        .accessibilityLabel("\(mark.title) rafı")
+        .onAppear { opening = false }
+    }
+
+    private func open() {
+        guard !opening else { return }
+        opening = true
+        MPHaptics.tap()
+        MPSound.play(.twinkle)
+        taps += 1
+        Task { @MainActor in
+            if !MP.M.reduceMotion { try? await Task.sleep(for: .seconds(MP.M.ShelfBeat.wait)) }
+            app.router.masallarPath.append(.shelf(mark.shelf))
+            opening = false
         }
     }
 }

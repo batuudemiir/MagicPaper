@@ -9,7 +9,6 @@ struct ProfileHillScene: View {
     let level: String
     let avatar: ProfileAvatar
     let stage: RoomStage
-    let isNight: Bool
     let onPicture: () -> Void
     let onDoor: () -> Void
 
@@ -29,8 +28,7 @@ struct ProfileHillScene: View {
 
     var body: some View {
         ZStack(alignment: .topLeading) {
-            HillScenery(stage: stage, isNight: isNight,
-                        trees: [.init(x: 8, scale: 0.85), .init(x: 150, scale: 0.72, leaf: 1)])
+            HillScenery(stage: stage, trees: [.init(x: 8, scale: 0.85), .init(x: 150, scale: 0.72, leaf: 1)])
             easel
             door
         }
@@ -51,7 +49,7 @@ struct ProfileHillScene: View {
             onPicture()
         } label: {
             ZStack(alignment: .bottom) {
-                EaselDrawing(isNight: isNight)
+                EaselDrawing()
                 portrait
                     .frame(width: Self.canvas * u, height: Self.canvas * u)
                     .mpGlobalFrame { ProfileFlight.shared.card = $0 }
@@ -82,12 +80,6 @@ struct ProfileHillScene: View {
         MPClock(run: flips, seconds: MP.M.ProfileBeat.flipTotal) { t in
             let flip = ProfileEditMotion.flip(at: t)
             PortraitCanvas(avatar: flip.showsNew ? avatar : previous ?? avatar, radius: 20 * stage.unit)
-                .overlay {
-                    if isNight {
-                        MP.C.Pages.veil.opacity(0.6)
-                            .clipShape(RoundedRectangle(cornerRadius: 20 * stage.unit, style: .continuous))
-                    }
-                }
                 .scaleEffect(x: flip.width, y: 1)
                 .rotationEffect(.radians(flip.turn), anchor: .bottom)
         }
@@ -133,16 +125,14 @@ struct ProfileHillScene: View {
 
 /// Şövale; ayakları tuvalin 3 birim üstünde. Tuval rafa oturur.
 private struct EaselDrawing: View {
-    let isNight: Bool
-
     var body: some View {
         Canvas { context, size in
             let c = context.placed(size.width / 2, size.height * 129 / 132, scaleX: size.width / 118)
-            let wood = isNight ? MP.C.World.trunkNight : MP.C.World.trunk
+            let wood = MP.C.World.trunk
             c.oval(0, 0, 36, 4, MP.C.World.ground)
             c.line([(-9, -60), (-30, 1)], wood, 5.5)
             c.line([(9, -60), (30, 1)], wood, 5.5)
-            c.box(-56, -27, 112, 6, 3, isNight ? MP.C.Pages.woodNight : MP.C.Pages.wood)
+            c.box(-56, -27, 112, 6, 3, MP.C.Pages.wood)
         }
     }
 }

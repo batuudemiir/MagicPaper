@@ -666,17 +666,11 @@ enum MP {
 
         /// Masallar'ın raf işaretleri (`ShelfMark`; karar: 29 Aralık 2026, Batuhan).
         enum Shelves {
-            static let original  = Palette.rafGul
             static let classics  = Palette.rafMavi
             static let anatolia  = Palette.rafHardal
-            static let fables    = Palette.sayfaYesil
             static let bedtime   = Palette.rafLeylak
             static let series    = Palette.sayfaPembe
-            static let short     = Palette.sayfaNane
             static let animals   = Palette.rafKayisi
-            static let voiced    = Palette.gokKestane
-            static let all       = Palette.rafEflatun
-            static let search    = Palette.rafGul
 
             static let wall      = Palette.kilitGovde
             static let wallEdge  = Palette.tasLila
@@ -689,10 +683,6 @@ enum MP {
             static let sail      = Palette.kagit50
             static let flag      = Palette.mercan400
             static let gold      = Palette.hardal300
-            static let shell     = Palette.filizSap
-            static let shellSpot = Palette.filizYaprak
-            static let skin      = Palette.yaprak100
-            static let belly     = Palette.sacSari
             static let moon      = Palette.hardal200
             static let moonLine  = Palette.hardal600
             static let cheek     = Palette.mercan200
@@ -704,8 +694,6 @@ enum MP {
             static let birdWing  = Palette.gokKestane
             static let spines    = [Palette.evMavi, Palette.mantarPembe, Palette.yaprak300, Palette.evBal]
             static let done      = Palette.yaprak300
-            /// Gece işaretin üstüne binen renk; ışıklar üstünde kalır.
-            static let veil      = Palette.mor600.opacity(0.5)
         }
 
         /// Menü sayfalarının ve sekmelerin tepesi (`Screens/Hills`; karar: 26 Aralık 2026,
@@ -717,19 +705,17 @@ enum MP {
             static let words    = Palette.sayfaSari
             static let family   = Palette.sayfaMor
             static let library  = Palette.sayfaSeftali
-            static let tales    = Palette.sayfaYesil
+            static let tales    = Palette.sayfaSari
+            /// Masalın ve serinin sayfası.
+            static let tale     = Palette.rafMavi
             static let profile  = Palette.sayfaLila
-            static let skies    = [journey, stickers, map, words, family, library, tales, profile]
+            /// Kelime kartlarının zeminleri, sırayla.
+            static let cards    = [words, map, stickers, journey, family, library]
 
             static let roof = Palette.mor600
-            static let roofNight = Palette.geceDerin
-            /// Akşam evin duvarına binen renk.
-            static let wallNight = Palette.mor500.opacity(0.55)
             /// Sırası gelmemiş günün evi: duvar, çatı.
             static let restHouse = [Palette.evSoluk, Palette.evSolukCati]
-            static let restHouseNight = [Palette.cayirYaprakGece[1], Palette.cayirYaprakGece[0]]
             static let door = Palette.cayirKovuk
-            static let smoke = Palette.kagit0
 
             static let album = Palette.gul300
             static let albumEdge = Palette.gul500
@@ -737,25 +723,13 @@ enum MP {
             static let slot = Palette.tasLila
 
             static let road = Palette.yolKum
-            static let roadNight = Palette.cayirYaprakGece[1]
             static let dash = Palette.kagit0
-            static let dashNight = Palette.morLavanta
             static let wood = Palette.govde
-            static let woodNight = Palette.mor600
             static let board = Palette.hardal100
             static let signEmpty = Palette.yesim100
             static let signMark = Palette.yesim400
-            static let signMarkNight = Palette.mor100
             static let pin = Palette.mercan400
-            /// Gece boyalı resmin üstüne binen renk.
-            static let veil = Palette.geceDerin.opacity(0.35)
 
-            static let leaf = Palette.kagit50
-            static let leafNight = Palette.mor100
-            static let leafOn = Palette.hardal300
-            static let bud = Palette.kagit50
-            /// Kelime ağacının tacı.
-            static let crown = [Palette.yaprak300, Palette.cayirYaprak[1], Palette.yaprak200]
             static let white = Palette.kagit0
         }
 
@@ -1466,13 +1440,6 @@ enum MP {
             static let button: Double = 1.4
             static let total: Double = 2.3
         }
-        /// Okuyucudan dönünce ayraç iner ve sallanır, çizgi okunan yere uzar.
-        enum RibbonBeat {
-            static let drop: Double = 0.15
-            static let line: Double = 0.35
-            static let lineEnd: Double = 0.85
-            static let total: Double = 1.5
-        }
         /// İlk kitabın boş kitaplığa konması.
         enum FirstBookBeat {
             static let start: Double = 0.35
@@ -1516,20 +1483,21 @@ enum MP {
         enum ShelfBeat {
             static let mark: Double = 2.7
             static let wait: Double = 0.25
-            static let pickFlight = Animation.easeInOut(duration: 0.55).delay(0.25)
             static let flight: Double = 0.6
-            static let flightNight: Double = 0.82
             /// Hedefini bulamayan kitap bu kadar bekler, sonra yerinde belirir.
             static let lost: Double = 1.6
             static let arc: Double = 60
+        }
+        /// Çıkartma albümü: kapak açılır, sonra yapraklar çevrilir.
+        enum AlbumBeat {
+            static let open = Animation.timingCurve(0.45, 0.05, 0.3, 1, duration: 0.75).delay(0.35)
+            static let turn = Animation.timingCurve(0.45, 0.05, 0.3, 1, duration: 0.68)
         }
         /// Profil'deki kapının kilidi sallanır, sonra kapı büyür; sn.
         static let doorRattle: Double = 0.7
         static let doorWait: Double = 0.3
         /// Masal ailem'e yeni gelenin sıraya girişi, sn.
         static let joinTotal: Double = 1.4
-        /// Kelime ağacının sallanışı, sn.
-        static let treeShake: Double = 1.6
         /// Açık sayfa uyku vaktini bu aralıkla yoklar, sn.
         static let nightCheck: Double = 30
 
