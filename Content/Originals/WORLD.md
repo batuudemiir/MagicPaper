@@ -231,6 +231,15 @@ Tek masallık kişiler (29 Aralık 2026). Yalnız tam sayfa resimli masallarda, 
 ### Pamuk
 - Bir Kişi Eksik. Kırmızı ipli beyaz keçi. Şapka yer, her fotoğrafa girer.
 
+### Naz
+- Ortada Ağaç Var. Sekiz yaşında; kısa kıvırcık kahverengi saç, sarı tişört, mavi şort. Dut Sokağı takımından.
+
+### Toprak
+- Ortada Ağaç Var. Sekiz yaşında; ince, düz kumral saçlı, sarı tişört, yeşil şort. Dut Sokağı takımından.
+
+### Kerem
+- Ortada Ağaç Var. Sekiz yaşında; kısa siyah saç, kırmızı forma, beyaz şort. Tepe Mahallesi takımının kaptanı. Takım arkadaşı uzun sarı örgülü bir kız.
+
 ## Ton
 
 - Uyku (`bedtime`): Her uyku masalı Yıldız Treni'nin akşam gelişiyle ya da gidişiyle biter. Ayşe

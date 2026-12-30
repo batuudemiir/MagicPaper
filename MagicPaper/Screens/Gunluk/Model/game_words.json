@@ -82,5 +82,6 @@
   {"id": "F41D1785-1FF7-56E1-B061-5E34D9959E7C", "tale": "otobus-nerede-uyur", "term": "garaj", "surface": "garaj", "meaning": "Arabaların ve otobüslerin konduğu kapalı yer"},
   {"id": "FC0B1ED4-3EA3-597C-9EAA-79302EC738D9", "tale": "on-adim", "term": "kavanoz", "surface": "kavanoz", "meaning": "Reçel ya da turşu konan kapaklı cam kap"},
   {"id": "B931C7AA-1089-5AD0-AD50-351B05A9D082", "tale": "kus-cizmeler", "term": "bisküvi", "surface": "bisküvi", "meaning": "Fırında pişen ince, kuru tatlı"},
-  {"id": "9579E966-5F5A-5E19-A2EC-4C252206E83B", "tale": "bir-kisi-eksik", "term": "çivi", "surface": "çivi", "meaning": "Bir şeyi tutturmak ya da asmak için çakılan sivri metal"}
+  {"id": "9579E966-5F5A-5E19-A2EC-4C252206E83B", "tale": "bir-kisi-eksik", "term": "çivi", "surface": "çivi", "meaning": "Bir şeyi tutturmak ya da asmak için çakılan sivri metal"},
+  {"id": "F15E1FF5-B44E-5C01-9089-3F1FD3532AC2", "tale": "ortada-agac-var", "term": "forma", "surface": "formalarını", "meaning": "Bir takımdaki herkesin giydiği aynı tişört"}
 ]

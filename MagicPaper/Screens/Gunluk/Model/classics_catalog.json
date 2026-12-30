@@ -4662,6 +4662,166 @@
    "episode": null
   },
   {
+   "id": "F15E1FF5-B44E-5C01-9089-3F1FD3532AC2",
+   "slug": "ortada-agac-var",
+   "title": "Ortada Ağaç Var",
+   "origin": "orijinal",
+   "byline": "Original",
+   "ageMin": 7,
+   "ageMax": 8,
+   "minutes": 5,
+   "summary": "Mahalle sahasının tam ortasında bir dut ağacı vardır. Konuk takım, ağacın hangi takımda oynadığını sorar.",
+   "shelves": [],
+   "cover": "original-ortada-agac-var",
+   "coverFocus": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "coverCredit": "Kapak: MagicPaper.",
+   "attribution": "MagicPaper Original.",
+   "soft": {
+    "pages": [
+     "Dut Sokağı'nın futbol sahasında, tam ortada kocaman bir dut ağacı vardı.",
+     "Sokağın çocukları ona alışıktı.\n\nNaz topu gövdeye çarptırır, Toprak öbür yandan alırdı.",
+     "Cumartesi günü Tepe Mahallesi'nin takımı geldi. Kaptanları Kerem sahaya baktı.\n\n\"Ortada ağaç var,\" dedi.",
+     "Maç başladı. Kerem topun peşinden koştu, ağaca çarptı. Arkadaşı da Kerem'e çarptı.\n\nNaz golü attı.",
+     "İlk yarı üç sıfır bitti. \"Haksızlık,\" dedi Kerem.\n\n\"Siz bir kişi fazlasınız. Ağaç sizin takımda.\"",
+     "Naz ağaca baktı.\n\nÜç golün üçünde de top gövdeden dönmüştü.",
+     "\"Tamam,\" dedi. \"İkinci yarı ağaç sizde oynasın.\"\n\nKerem yedek formalarını gövdeye bağladı.",
+     "Naz ona nereye vuracağını da gösterdi. Kerem denedi.\n\nTop gövdeden döndü, tam ayağına geldi. Gol!",
+     "Skor üç üç oldu. Son dakikada Toprak topa bütün gücüyle vurdu.\n\nTop yükseldi, dalların arasında kaldı.",
+     "İki takım ağacın altında bekledi.\n\nÖnce bir yaprak düştü. Sonra iki dut.",
+     "Bir serçe havalandı, dal sallandı.\n\nTop indi, köke çarptı, yuvarlandı ve Kerem'in kalesine girdi.",
+     "\"Ağaç kendi kalemize attı!\" diye bağırdı Kerem. Sonra iki takım birlikte dut yedi.\n\nKerem formayı ağaçta bıraktı. \"Haftaya yine bizde oynayacak,\" dedi."
+    ],
+    "illustrations": [
+     {
+      "asset": "original-ortada-agac-var-page-01",
+      "altText": "Boş bir futbol sahası. Tam ortasında kocaman bir dut ağacı, dibinde bir top var.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.36,
+       "focusX": 0.5
+      }
+     },
+     {
+      "asset": "original-ortada-agac-var-page-02",
+      "altText": "Top ağacın gövdesinden dönüyor. Naz vurmuş, Toprak kollarını açmış topu karşılıyor.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.35,
+       "focusX": 0.5
+      }
+     },
+     {
+      "asset": "original-ortada-agac-var-page-03",
+      "altText": "Kerem omzunda çantasıyla sahanın ortasındaki ağacı gösteriyor. Arkadaşı yanında ağaca bakıyor.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.42,
+       "focusX": 0.45
+      }
+     },
+     {
+      "asset": "original-ortada-agac-var-page-04",
+      "altText": "Kerem ağacın gövdesine çarpmış, sarılmış kalmış. Arkadaşı da ona çarpmış. Arkada Naz topa vuruyor.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.36,
+       "focusX": 0.75
+      }
+     },
+     {
+      "asset": "original-ortada-agac-var-page-05",
+      "altText": "Kerem kaşlarını kaldırmış ağacı gösteriyor. Naz kolunun altında topla onu dinliyor.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.35,
+       "focusX": 0.5
+      }
+     },
+     {
+      "asset": "original-ortada-agac-var-page-06",
+      "altText": "Naz elini çenesine koymuş ağacın gövdesine bakıyor. Gövdede üç yuvarlak top izi var.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.37,
+       "focusX": 0.5
+      }
+     },
+     {
+      "asset": "original-ortada-agac-var-page-07",
+      "altText": "Kerem dilini çıkarmış, kırmızı bir formayı ağacın gövdesine bağlıyor. Naz yanında topla bekliyor.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.35,
+       "focusX": 0.5
+      }
+     },
+     {
+      "asset": "original-ortada-agac-var-page-08",
+      "altText": "Naz ağacın gövdesinde bir yeri gösteriyor. Kerem topa vurmak üzere.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.36,
+       "focusX": 0.75
+      }
+     },
+     {
+      "asset": "original-ortada-agac-var-page-09",
+      "altText": "Top ağacın dalları arasında kalmış. Toprak ellerini başına götürmüş, Kerem şaşkın bakıyor.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.36,
+       "focusX": 0.5
+      }
+     },
+     {
+      "asset": "original-ortada-agac-var-page-10",
+      "altText": "Dört çocuk ağacın altında oturmuş yukarı bakıyor. Bir yaprakla iki dut düşüyor.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.36,
+       "focusX": 0.5
+      }
+     },
+     {
+      "asset": "original-ortada-agac-var-page-11",
+      "altText": "Ağaçtan bir serçe havalanıyor. Top kaleye giriyor, Kerem arkasından koşuyor.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.36,
+       "focusX": 1.0
+      }
+     },
+     {
+      "asset": "original-ortada-agac-var-page-12",
+      "altText": "İki takım ağacın altında dut yiyor. Kerem ağaçtaki kırmızı formayı omuz gibi sıvazlıyor.",
+      "picture": {
+       "ink": "dark",
+       "text": "top",
+       "textEdge": 0.36,
+       "focusX": 0.5
+      }
+     }
+    ]
+   },
+   "classic": null,
+   "seriesID": null,
+   "episode": null
+  },
+  {
    "id": "F41D1785-1FF7-56E1-B061-5E34D9959E7C",
    "slug": "otobus-nerede-uyur",
    "title": "Otobüs Nerede Uyur?",

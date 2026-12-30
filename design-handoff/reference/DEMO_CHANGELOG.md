@@ -1,7 +1,7 @@
-### 2026-12-30 · claude/project-thread-5nxail · 26-29 ve 31. resimli masallar
+### 2026-12-30 · claude/project-thread-5nxail · 26-31. resimli masallar
 
-- Yeni Original'ler, tam sayfa resimli: Günaydın, İyi Geceler ve Otobüs Nerede Uyur? (uyku; 8 ve 10 sayfa), On Adım ve Küs Çizmeler (öğrenme; 10 ve 8 sayfa), Bir Kişi Eksik (macera; 10 sayfa). Uygulamada otuz resimli masal oldu; uygulamanın boyu yaklaşık 21 MB arttı.
-- Oyun kelimeleri: sepet, garaj, kavanoz, bisküvi, çivi. `WORLD.md`: Selin, babası, Kadir Amca, fırıncı, hemşire, Alp, Boncuk, Nehir, ailesi ve Pamuk eklendi.
+- Yeni Original'ler, tam sayfa resimli: Günaydın, İyi Geceler ve Otobüs Nerede Uyur? (uyku; 8 ve 10 sayfa), On Adım ve Küs Çizmeler (öğrenme; 10 ve 8 sayfa), Ortada Ağaç Var ve Bir Kişi Eksik (macera; 12 ve 10 sayfa). Uygulamada otuz bir resimli masal oldu; uygulamanın boyu yaklaşık 27 MB arttı.
+- Oyun kelimeleri: sepet, garaj, kavanoz, bisküvi, forma, çivi. `WORLD.md`: Selin, babası, Kadir Amca, fırıncı, hemşire, Alp, Boncuk, Naz, Toprak, Kerem, Nehir, ailesi ve Pamuk eklendi.
 - Resimler ElevenLabs'ten; App Store kuralı öbür resimli masallarla aynı, onaysız yayımlanmaz.
 
 ### 2026-12-30 · claude/project-thread-5nxail · 19-25. resimli masallar
