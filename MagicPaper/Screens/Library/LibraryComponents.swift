@@ -103,7 +103,7 @@ struct LibraryCoverGrid<QuickActions: View>: View {
     @Environment(\.mpReaderZoom) private var readerZoom
     @Environment(\.dynamicTypeSize) private var gridTypeSize
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    @Environment(\.pageInk) private var ink
+    private let ink = HomeInk.day
     @EnvironmentObject private var app: MPAppState
 
     private var largeText: Bool { gridTypeSize.isAccessibilitySize }
@@ -158,88 +158,5 @@ struct LibraryCoverGrid<QuickActions: View>: View {
                 .fixedSize(horizontal: false, vertical: true)
         }
         .frame(width: coverWidth, alignment: .leading)
-    }
-}
-
-/// "Yarım kalanlar" rafının kapağı (26 Kasım 2026): kapak, altında adı ve
-/// ince ilerleme çizgisi. Rozet yok: rafın kendisi "yarım" diyor. Dokununca
-/// kaldığı yerden okuyucu açılır.
-struct LibraryHalfReadCover: View {
-    let item: LibraryItem
-    let width: CGFloat
-    let action: () -> Void
-
-    @Environment(\.mpReaderZoom) private var readerZoom
-    @Environment(\.dynamicTypeSize) private var typeSize
-    @Environment(\.pageInk) private var ink
-    @EnvironmentObject private var app: MPAppState
-    /// Bu kitabın okuyucusu kapandıkça ayraç yeniden iner.
-    @State private var bookmarks = 0
-
-    var body: some View {
-        Button {
-            app.readerZoomID = item.id
-            MPHaptics.tap()
-            action()
-        } label: {
-            VStack(alignment: .leading, spacing: MPSpacing.sm) {
-                MPBookCover(art: item.art, width: width, ribbonRoom: MP.S.x3 * 2 + MP.S.x1)
-                    .mpZoomSource(item.id.uuidString, in: readerZoom)
-                    .overlay(alignment: .topTrailing) {
-                        MPClock(run: bookmarks, seconds: MP.M.RibbonBeat.total) { t in
-                            ribbon(RibbonMotion.frame(at: t))
-                        }
-                    }
-                MPClock(run: bookmarks, seconds: MP.M.RibbonBeat.total) { t in
-                    ProgressLine(fraction: item.progress * RibbonMotion.frame(at: t).line)
-                }
-                .frame(height: MPSpacing.xs)
-                // Başlık kapağında ad zaten kapakta: altında ikinci kez yazılmaz
-                // (9 Aralık incelemesi, "tekrar eden" başlıklar).
-                if !item.art.showsTitle || typeSize.isAccessibilitySize {
-                    Text(item.title).mpText(.footnote).fontWeight(.bold).foregroundStyle(ink.title)
-                        .lineLimit(2).multilineTextAlignment(.leading)
-                        .fixedSize(horizontal: false, vertical: true)
-                }
-                Text(item.pageLabel).mpText(.footnote).foregroundStyle(ink.muted)
-                    .lineLimit(2).multilineTextAlignment(.leading)
-                    .fixedSize(horizontal: false, vertical: true)
-            }
-            .frame(width: width, alignment: .leading)
-        }
-        .buttonStyle(MPPressStyle())
-        .accessibilityElement(children: .ignore)
-        .accessibilityLabel("\(item.title), \(item.pageLabel)")
-        .accessibilityHint("Kaldığın yerden devam eder")
-        .accessibilityAddTraits(.isButton)
-        .onChange(of: app.bookmark) { _, mark in
-            if mark?.storyID == item.id { bookmarks += 1 }
-        }
-    }
-
-    /// Kaldığın yerin ayracı: okuyucudan dönünce iner ve sallanır.
-    private func ribbon(_ f: RibbonFrame) -> some View {
-        MPRibbonShape()
-            .fill(MPColor.actionPrimary)
-            .frame(width: MP.S.x3, height: MP.S.x8)
-            .scaleEffect(y: max(0.001, f.length), anchor: .top)
-            .rotationEffect(.radians(f.swing), anchor: .top)
-            .padding(.trailing, MP.S.x3)
-            .offset(y: -MP.S.x1)
-            .accessibilityHidden(true)
-    }
-
-    private struct ProgressLine: View {
-        let fraction: Double
-        var body: some View {
-            GeometryReader { geo in
-                Capsule().fill(MPColor.ringTrack)
-                    .overlay(alignment: .leading) {
-                        Capsule().fill(MPColor.actionPrimary)
-                            .frame(width: geo.size.width * min(max(fraction, 0.05), 1))
-                    }
-            }
-            .accessibilityHidden(true)
-        }
     }
 }

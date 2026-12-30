@@ -62,11 +62,10 @@ struct StoryMapView: View {
     /// Son gelişten beri ilk kez gidilen yer: iğnesi bir kez düşer.
     @State private var freshID: String?
     @State private var drops = 0
-    @State private var isNight = KidNight.isNight()
     @State private var scroll = HillScroll()
 
     private static let scene: CGFloat = 136
-    private var ink: HomeInk { HomeInk(isNight: isNight) }
+    private var ink: HomeInk { .day }
 
     private func dropFreshPin() {
         let visited = places.filter(\.visited).map(\.id)
@@ -81,7 +80,7 @@ struct StoryMapView: View {
             drops += 1
             try? await Task.sleep(for: .seconds(MP.M.PinBeat.hit))
             MPHaptics.tap()
-            if !isNight { MPSound.play(.page) }
+            MPSound.play(.page)
         }
     }
 
@@ -101,11 +100,11 @@ struct StoryMapView: View {
         let visited = all.filter(\.visited)
         let signs = StoryMapModel.signs(all)
         let selected = visited.first { $0.id == selectedID } ?? signs.compactMap { $0 }.last
-        HillPaperPage(sky: .kid(MP.C.Pages.map, isNight: isNight, scene: Self.scene),
+        HillPaperPage(sky: RoomSky(color: MP.C.Pages.map),
                       sceneHeight: Self.scene, apron: 62, rises: true, scroll: scroll) {
-            HillPageHeader(title: "Masal haritam", isNight: isNight) { app.router.closeKidPage() }
+            HillPageHeader(title: "Masal haritam") { app.router.closeKidPage() }
         } scene: { stage in
-            StoryMapScene(signs: signs, selectedID: selected?.id, stage: stage, isNight: isNight,
+            StoryMapScene(signs: signs, selectedID: selected?.id, stage: stage,
                           freshID: freshID, drops: drops) { selectedID = $0 }
         } content: {
             if let selected {
@@ -123,7 +122,6 @@ struct StoryMapView: View {
             }
             unvisitedWorlds(all.filter { !$0.visited })
         }
-        .mpKidNight($isNight)
         .onAppear(perform: dropFreshPin)
     }
 

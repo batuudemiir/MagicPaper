@@ -8,6 +8,9 @@ import SwiftUI
 struct HomeInk: Equatable {
     let isNight: Bool
 
+    /// Ana sayfa dışındaki bütün çocuk sayfaları.
+    static let day = HomeInk(isNight: false)
+
     var title: Color { isNight ? MP.C.Meadow.inkNight : MP.C.Meadow.ink }
     var muted: Color { isNight ? MP.C.Meadow.mutedNight : MP.C.Meadow.muted }
     var action: Color { isNight ? MP.C.Meadow.accentNight : MPColor.actionPrimary }

@@ -142,19 +142,6 @@ final class ClassicsLibrary: ObservableObject {
             .classicLibrary, usage: .classic(inShowcase: isInFreeShowcase(daily.id))).isAllowed
     }
 
-    // MARK: - Başlık vitrini
-
-    /// Günlük'ün en üstündeki kaydırılan vitrin (kural `ClassicsCatalog.headerSlides`).
-    func headerSlides(isBedtime: Bool, includesResume: Bool = true) -> [ClassicHeaderSlide] {
-        let today = todaysTale
-        return catalog.headerSlides(today: today,
-                                    inProgress: includesResume ? progress.inProgress(limit: .max).map(\.id) : [],
-                                    isBedtime: isBedtime, finished: progress.finishedIDs,
-                                    favorites: recentFavoriteIDs,
-                                    discovery: unopenedRecommendation(excluding: today?.id),
-                                    eligible: canRecommend)
-    }
-
     private var recentFavoriteIDs: [UUID] {
         progress.reload()
         return progress.entries.filter { MPFavorites.shared.contains($0.key) }
@@ -194,9 +181,27 @@ final class ClassicsLibrary: ObservableObject {
     // MARK: - Raflar
 
     func items(in shelf: ClassicShelf?, ageBand: MPAgeRange? = nil) -> [ClassicItem] {
-        let items = catalog.items(in: shelf) + originalItems(in: shelf)
+        var items = catalog.items(in: shelf) + originalItems(in: shelf)
+        // Fablların ayrı rafı yok, hayvan masallarının yanında durur (30 Aralık 2026).
+        if shelf == .hayvanlar {
+            let here = Set(items.map(\.id))
+            items += (catalog.items(in: .fabllar) + originalItems(in: .fabllar)).filter { !here.contains($0.id) }
+        }
         guard let ageBand else { return items }
         return items.filter { $0.ageMin <= ageBand.band.upperBound && $0.ageMax >= ageBand.band.lowerBound }
+    }
+
+    /// Masallar sayfasının tepesindeki sıra: MagicPaper Originals.
+    var featuredOriginals: [ClassicItem] { items(in: .orijinal) }
+
+    /// Sayfanın altındaki bütün öbür masallar: önce haftanın seçkisi, sonra çizilmiş kapaklar.
+    var otherTales: [ClassicItem] {
+        let pending = Set(catalog.file.pendingCovers)
+        let picks = weeklyPicks
+        let first = Set(picks.map(\.id)), above = Set(featuredOriginals.map(\.id))
+        let rest = items(in: nil).filter { !first.contains($0.id) }
+        return (picks + rest.filter { !pending.contains($0.cover) } + rest.filter { pending.contains($0.cover) })
+            .filter { !above.contains($0.id) }
     }
 
     /// Uzaktan akışın MagicPaper Original masalları: günü gelmiş, kapağı cihazda olan, en yeni önce.

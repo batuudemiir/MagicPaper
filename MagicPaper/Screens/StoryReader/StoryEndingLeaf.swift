@@ -517,7 +517,8 @@ struct StoryEndingLeaf: View {
         switch item.id {
         case "sticker":
             StickerView(sticker: MPSticker(id: story.id.uuidString, title: story.title,
-                                           art: LibraryShelfModel.coverArt(story), date: Date()), size: 52)
+                                           art: LibraryShelfModel.coverArt(story), date: Date(),
+                                           place: story.origin?.settingID), size: 52)
         case "star":
             PaperStar().fill(MPWorldTone.yellow.deep).frame(width: 46, height: 46)
         default:

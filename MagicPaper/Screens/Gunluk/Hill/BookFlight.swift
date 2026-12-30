@@ -11,19 +11,16 @@ final class BookFlights: ObservableObject {
         let cover: String
         let focus: ClassicFocus
         let from: CGRect
-        let isNight: Bool
         /// Konacağı yer; açılan sayfanın sahnesi bildirir.
         var to: CGRect?
         var departs = Date.distantFuture
-
-        var seconds: Double { isNight ? MP.M.ShelfBeat.flightNight : MP.M.ShelfBeat.flight }
     }
 
     @Published private(set) var flight: Flight?
     private var runs = 0
 
     /// Masalı ya da seriyi açar; `from` dokunulan kapağın ekrandaki yeri.
-    func open(_ item: ClassicItem, from: CGRect, isNight: Bool, router: MPRouter) {
+    func open(_ item: ClassicItem, from: CGRect, router: MPRouter) {
         guard flight == nil else { return }
         MPHaptics.tap()
         let route: GunlukRoute = switch item {
@@ -34,9 +31,9 @@ final class BookFlights: ObservableObject {
             router.masallarPath.append(route)
             return
         }
-        if !isNight { MPSound.play(.page) }
+        MPSound.play(.page)
         runs += 1
-        flight = Flight(run: runs, book: item.id, cover: item.cover, focus: item.coverFocus, from: from, isNight: isNight)
+        flight = Flight(run: runs, book: item.id, cover: item.cover, focus: item.coverFocus, from: from)
         var transaction = Transaction()
         transaction.disablesAnimations = true
         withTransaction(transaction) { router.masallarPath.append(route) }
@@ -66,7 +63,7 @@ struct BookFlightLayer: View {
                 let origin = geo.frame(in: .global).origin
                 TimelineView(.animation) { timeline in
                     let way = FlightPath(from: flight.from, to: flight.to ?? flight.from, arc: CGFloat(MP.M.ShelfBeat.arc) * geo.size.width / 282)
-                    let pose = way.pose(at: flight.to == nil ? 0 : timeline.date.timeIntervalSince(flight.departs) / flight.seconds)
+                    let pose = way.pose(at: flight.to == nil ? 0 : timeline.date.timeIntervalSince(flight.departs) / MP.M.ShelfBeat.flight)
                     HomeBook(art: .image(flight.cover, focus: flight.focus), width: way.width)
                         .scaleEffect(pose.scale, anchor: .bottom)
                         .rotationEffect(.radians(pose.turn), anchor: .bottom)
@@ -79,7 +76,7 @@ struct BookFlightLayer: View {
         .accessibilityHidden(true)
         .task(id: flights.flight) {
             guard let flight = flights.flight else { return }
-            try? await Task.sleep(for: .seconds(flight.to == nil ? MP.M.ShelfBeat.lost : flight.seconds))
+            try? await Task.sleep(for: .seconds(flight.to == nil ? MP.M.ShelfBeat.lost : MP.M.ShelfBeat.flight))
             if !Task.isCancelled { flights.finish(flight.run) }
         }
     }
@@ -143,17 +140,17 @@ struct ShelfBookCard: View {
     let item: ClassicItem
     let width: CGFloat
     let height: CGFloat
+    var showsMeta = true
 
     @EnvironmentObject private var app: MPAppState
     @EnvironmentObject private var flights: BookFlights
-    @Environment(\.pageInk) private var ink
     @State private var box = FrameBox()
 
     var body: some View {
-        ClassicShelfCard(item: item, width: width, height: height) {
+        ClassicShelfCard(item: item, width: width, height: height, showsMeta: showsMeta) {
             // Kapak kartın tepesinde; altındaki adlar uçmaz.
             let cover = CGRect(x: box.frame.minX, y: box.frame.minY, width: width, height: height)
-            flights.open(item, from: cover, isNight: ink.isNight, router: app.router)
+            flights.open(item, from: cover, router: app.router)
         }
         .mpFrame(in: box)
     }

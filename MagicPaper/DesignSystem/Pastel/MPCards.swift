@@ -181,27 +181,19 @@ struct MPSectionHeader<Leading: View, Trailing: View>: View {
     var note: String? = nil
     var noteSpoken: String? = nil
     var link: (title: String, action: () -> Void)? = nil
-    /// Başlık yazısının yerine çizilen tek renkli logo (şablon görsel, başlığın
-    /// rengiyle boyanır; gece kâğıdında açılır). VoiceOver `title`'ı okur.
-    var titleArt: Image? = nil
     @ViewBuilder var leading: Leading
     @ViewBuilder var trailing: Trailing
-    /// Gece kâğıdında yazı açılır (`pageInk`).
-    @Environment(\.pageInk) private var ink
+    private let ink = HomeInk.day
 
     var body: some View {
         VStack(alignment: .leading, spacing: MPSpacing.xxs) {
             HStack(alignment: .firstTextBaseline, spacing: MPSpacing.sm) {
                 leading
-                if let titleArt {
-                    MPSectionTitleArt(image: titleArt, label: title)
-                } else {
-                    Text(LocalizedStringKey(title))
-                        .mpText(area == .kid ? .section : .section)
-                        .foregroundStyle(ink.title)
-                        .fixedSize(horizontal: false, vertical: true)
-                        .accessibilityAddTraits(.isHeader)
-                }
+                Text(LocalizedStringKey(title))
+                    .mpText(.section)
+                    .foregroundStyle(ink.title)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .accessibilityAddTraits(.isHeader)
                 Spacer(minLength: MPSpacing.sm)
                 if let note {
                     Text(note).mpText(.supporting).monospacedDigit().foregroundStyle(ink.muted)
@@ -226,27 +218,6 @@ struct MPSectionHeader<Leading: View, Trailing: View>: View {
                     .fixedSize(horizontal: false, vertical: true)
             }
         }
-    }
-}
-
-/// `MPSectionHeader.titleArt`: logo, bölüm başlığıyla birlikte Dynamic Type'la büyür.
-private struct MPSectionTitleArt: View {
-    let image: Image
-    let label: String
-    @ScaledMetric(relativeTo: .title2) private var height = MPSize.titleArt
-    @Environment(\.pageInk) private var ink
-
-    var body: some View {
-        image
-            .renderingMode(.template)
-            .resizable()
-            .scaledToFit()
-            .frame(height: min(height, MPSize.titleArtMax))
-            .foregroundStyle(ink.title)
-            // "Tümü ›" logonun üst satırının ("MagicPaper") tabanına hizalanır.
-            .alignmentGuide(.firstTextBaseline) { $0.height * 0.47 }
-            .accessibilityLabel(label)
-            .accessibilityAddTraits(.isHeader)
     }
 }
 

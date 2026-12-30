@@ -52,12 +52,11 @@ struct FamilyCharactersView: View {
     @State private var selectedID: UUID?
     /// Az önce eklenen kişi: sahnede sıraya zıplar.
     @State private var joinedID: UUID?
-    @State private var isNight = KidNight.isNight()
     @State private var scroll = HillScroll()
 
     private static let scene: CGFloat = 122
     private var isParent: Bool { app.router.isParentMode }
-    private var ink: HomeInk { HomeInk(isNight: isNight && !isParent) }
+    private var ink: HomeInk { .day }
     private var selected: FamilyCharacter? { characters.first { $0.id == selectedID } ?? characters.first }
 
     @ViewBuilder
@@ -71,12 +70,11 @@ struct FamilyCharactersView: View {
                 hero
             }
         } else {
-            HillPaperPage(sky: .kid(MP.C.Pages.family, isNight: isNight, scene: Self.scene),
+            HillPaperPage(sky: RoomSky(color: MP.C.Pages.family),
                           sceneHeight: Self.scene, apron: 30, rises: true, scroll: scroll) {
-                HillPageHeader(title: FamilyCharacterCopy.screenTitle, isNight: isNight) { app.router.closeKidPage() }
+                HillPageHeader(title: FamilyCharacterCopy.screenTitle) { app.router.closeKidPage() }
             } scene: { stage in
-                FamilyHillScene(characters: characters, selectedID: selected?.id, joinedID: joinedID, stage: stage,
-                                isNight: isNight) { selectedID = $0 }
+                FamilyHillScene(characters: characters, selectedID: selected?.id, joinedID: joinedID, stage: stage) { selectedID = $0 }
             } content: {
                 if let selected {
                     HillWords(title: "\(selected.name), \(FamilyCharacterCopy.yours(selected.relation))") {
@@ -93,7 +91,6 @@ struct FamilyCharactersView: View {
                 }
                 hero
             }
-            .mpKidNight($isNight)
         }
     }
 
@@ -234,7 +231,7 @@ struct FamilyCharactersView: View {
             }
             .padding(MPSpacing.md)
             .frame(minHeight: MPSize.choiceRowKid)
-            .background(ink.isNight ? ink.card : MP.C.surfaceSunken,
+            .background(MP.C.surfaceSunken,
                         in: RoundedRectangle(cornerRadius: MPRadius.card, style: .continuous))
         }
     }

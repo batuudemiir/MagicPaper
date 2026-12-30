@@ -62,7 +62,7 @@ struct KidTabBar: View {
     @State private var hovered: Target?
     /// Yastığın uzayarak kaymaları ve sekme başına simge zıplamaları.
     @State private var slides = 0
-    /// Gece kâğıdının üstünde cam daha açık tonda durur.
+    /// Ana sayfanın gecesinde cam daha açık tonda durur; öbür sekmeler hep gündüz.
     @State private var isNight = KidNight.isNight()
     @State private var hops: [KidTab: Int] = [:]
     @ObservedObject private var stickerNews = MPStickerNews.shared
@@ -115,7 +115,7 @@ struct KidTabBar: View {
             }
             .padding(MP.S.x1)
             .frame(height: barHeight)
-            .mpGlassSurface(in: Capsule(style: .continuous), isNight: isNight)
+            .mpGlassSurface(in: Capsule(style: .continuous), isNight: isNight && selection == .home)
             // Sürüklerken yastık parmağı düz izler: uzama ve zıplama yok.
             .animation(MP.M.gated(hovered == nil ? MP.M.spring : MP.M.easeOut), value: litTab)
             .onChange(of: litTab) { _, _ in if hovered == nil { slides += 1 } }
@@ -287,7 +287,7 @@ struct MPKidTabHeader<Accessory: View>: View {
     var onArt: Bool = false
     /// Sağdaki denetim (Masallar'ın araması).
     @ViewBuilder var accessory: Accessory
-    @Environment(\.pageInk) private var ink
+    private let ink = HomeInk.day
 
     var body: some View {
         // Üste hizalı ve sabit satır yüksekliği: selamlı başlık daha uzun olsa

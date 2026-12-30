@@ -3,13 +3,12 @@ import UIKit
 
 /// "Masal haritam"ın tepesi (karar: 26 Aralık 2026, Batuhan): yol tepenin üstünden geçer,
 /// son üç yer yolun kenarında tabela olur, Tarçın seçili yerin önünde durur ve
-/// dokunulan yere zıplar. Yeni yere iğne düşer. Gece Tarçın uyur.
+/// dokunulan yere zıplar. Yeni yere iğne düşer.
 struct StoryMapScene: View {
     /// Soldan sağa; `nil` henüz gidilmemiş yer.
     let signs: [StoryMapPlace?]
     let selectedID: String?
     let stage: RoomStage
-    let isNight: Bool
     let freshID: String?
     let drops: Int
     let onSelect: (String) -> Void
@@ -28,8 +27,7 @@ struct StoryMapScene: View {
 
     var body: some View {
         ZStack(alignment: .topLeading) {
-            HillScenery(stage: stage, isNight: isNight,
-                        trees: [.init(x: 94, scale: 0.62), .init(x: 188, scale: 0.7, leaf: 1)])
+            HillScenery(stage: stage, trees: [.init(x: 94, scale: 0.62), .init(x: 188, scale: 0.7, leaf: 1)])
             road
             ForEach(Array(signs.enumerated()), id: \.offset) { index, place in sign(place, index) }
             friend
@@ -65,9 +63,9 @@ struct StoryMapScene: View {
             var land = context
             land.clip(to: Path(ellipseIn: CGRect(x: stage.middle - stage.radius, y: top, width: 2 * stage.radius,
                                                  height: 2 * stage.radius)))
-            land.stroke(path, with: .color(isNight ? MP.C.Pages.roadNight : MP.C.Pages.road),
+            land.stroke(path, with: .color(MP.C.Pages.road),
                         style: StrokeStyle(lineWidth: 22 * u, lineCap: .round))
-            land.stroke(path, with: .color(isNight ? MP.C.Pages.dashNight : MP.C.Pages.dash),
+            land.stroke(path, with: .color(MP.C.Pages.dash),
                         style: StrokeStyle(lineWidth: 2.5 * u, lineCap: .round, dash: [7 * u, 9 * u]))
         }
         .frame(width: stage.width, height: stage.height)
@@ -105,7 +103,7 @@ struct StoryMapScene: View {
         let u = stage.unit, r = radius(index), p = MP.C.Pages.self
         let center = 94 + (index == 1 ? 4 : 0) as CGFloat
         return ZStack(alignment: .bottom) {
-            Capsule().fill(isNight ? p.woodNight : p.wood).frame(width: 7 * u, height: (center - r + 8) * u)
+            Capsule().fill(p.wood).frame(width: 7 * u, height: (center - r + 8) * u)
             Circle().fill(MP.C.World.ground).frame(width: 2 * (r + 4) * u, height: 2 * (r + 4) * u)
                 .offset(y: -(center - r - 4 - 3) * u)
             ZStack {
@@ -113,12 +111,11 @@ struct StoryMapScene: View {
                 Group {
                     if let place {
                         PlacePicture(place: place)
-                            .overlay { if isNight { p.veil } }
                     } else {
                         ZStack {
-                            isNight ? p.roadNight : p.signEmpty
+                            p.signEmpty
                             Text(verbatim: "?").mpText(.page).fontWeight(.bold)
-                                .foregroundStyle(isNight ? p.signMarkNight : p.signMark)
+                                .foregroundStyle(p.signMark)
                                 .dynamicTypeSize(...DynamicTypeSize.large)
                                 .accessibilityIdentifier("roomScene.label")
                         }
@@ -159,17 +156,11 @@ struct StoryMapScene: View {
             let foot = stage.at(x)
             ZStack(alignment: .topLeading) {
                 GroundShadow(width: 34 * u * (1 - lift / (300 * u))).position(x: foot.x, y: foot.y + 12 * u)
-                Group {
-                    if isNight {
-                        EndingHeroFigure(hero: .friend(.tarcin), height: 34 * u, mood: .asleep)
-                    } else {
-                        FriendFigure(friend: .tarcin, height: 66 * u, move: move, lively: !stage.isAway)
-                    }
-                }
+                FriendFigure(friend: .tarcin, height: 66 * u, move: move, lively: !stage.isAway)
                 .contentShape(Rectangle())
                 .onTapGesture {
                     MPHaptics.tap()
-                    if !isNight { move += 1 }
+                    move += 1
                 }
                 .standing(at: CGPoint(x: foot.x, y: foot.y + 13 * u - lift))
             }
@@ -185,12 +176,16 @@ struct StoryMapScene: View {
 struct PlacePicture: View {
     let place: StoryMapPlace
 
-    var body: some View {
+    /// Yerin resmi (`story_map_<yer>`); çıkartma albümü de bunu kullanır.
+    static func art(_ id: String) -> UIImage? {
         // Both catalog entries describe the same Fısıldayan Orman.
-        let artID = place.id == "setting_whispering_forest_001" ? "setting_forest_001" : place.id
+        UIImage(named: "story_map_\(id == "setting_whispering_forest_001" ? "setting_forest_001" : id)")
+    }
+
+    var body: some View {
         ZStack {
             MP.C.Pages.road
-            if let image = UIImage(named: "story_map_\(artID)") {
+            if let image = Self.art(place.id) {
                 Color.clear.overlay { Image(uiImage: image).resizable().scaledToFill() }.clipped()
             } else {
                 MPIconTile(systemImage: place.world?.icon ?? "mappin", tone: place.world?.tone ?? .lav, size: 44)

@@ -80,7 +80,7 @@ enum MPIconMap {
         "fish": "fish",
         "flame.fill": "flame",
         "heart": "heart",
-        "heart.fill": "heart",
+        "heart.fill": "heart-fill",
         "house": "house",
         "lock.fill": "lock",
         "moon": "moon",

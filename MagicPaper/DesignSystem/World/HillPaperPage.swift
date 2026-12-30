@@ -12,10 +12,7 @@ struct RoomSky {
     var isNight = false
     /// Sahnenin ayı (282'lik genişlikte, tepenin üstünden yukarı); yıldızlar ondan uzak durur.
     var moon: CGPoint?
-    /// Çocuk sayfası uyku vaktinde: tepenin kâğıdı da gece rengidir.
-    var hasNightPaper = false
 
-    var paper: Color { hasNightPaper ? MP.C.Meadow.paper[HomeScenePhase.gece.index] : MP.C.Room.paper }
     var ink: Color { isNight ? MP.C.Room.white : MPColor.textPrimary }
 
     static let night = RoomSky(color: MP.C.Room.night, isNight: true)
@@ -24,13 +21,6 @@ struct RoomSky {
     static let hedgehog = RoomSky(color: MP.C.World.hedgehogSky)
     static let bear = RoomSky(color: MP.C.World.bearSky)
     static let cat = RoomSky(color: MP.C.World.catSky)
-
-    /// Çocuk sayfasının göğü: gündüz kendi rengi, uyku vaktinde bütün sayfalarda aynı gece.
-    static func kid(_ color: Color, isNight: Bool, scene: CGFloat) -> RoomSky {
-        guard isNight else { return RoomSky(color: color) }
-        return RoomSky(color: MP.C.Meadow.sky[HomeScenePhase.gece.index], isNight: true,
-                       moon: CGPoint(x: 240, y: scene - 12), hasNightPaper: true)
-    }
 
     /// Uyku saatinin göğü: gün batımından geceye.
     static func evening(_ darkness: Double, moon: CGPoint? = nil) -> RoomSky {
@@ -153,7 +143,7 @@ struct HillPaperPage<Header: View, Stage: View, Content: View>: View {
                             .padding(.top, MPSpacing.lg)
                             .padding(.bottom, bottomPadding)
                             .frame(maxWidth: .infinity, minHeight: geo.size.height / 2, alignment: .topLeading)
-                            .background(sky.paper)
+                            .background(MP.C.Room.paper)
                     }
                     .id(Self.top)
                 }
@@ -180,11 +170,10 @@ struct HillPaperPage<Header: View, Stage: View, Content: View>: View {
         .background {
             VStack(spacing: 0) {
                 skyLayers
-                sky.paper
+                MP.C.Room.paper
             }
             .ignoresSafeArea()
         }
-        .environment(\.pageInk, HomeInk(isNight: sky.hasNightPaper))
         .onAppear {
             guard !landed else { return }
             if still { landed = true } else { withAnimation(MP.M.Hill.roll) { landed = true } }
@@ -207,7 +196,7 @@ struct HillPaperPage<Header: View, Stage: View, Content: View>: View {
         return ZStack(alignment: .topLeading) {
             RoomAir(stage: stage, isNight: sky.isNight, moon: sky.moon, still: still || pastSky)
             Circle()
-                .fill(sky.paper)
+                .fill(MP.C.Room.paper)
                 .frame(width: stage.radius * 2, height: stage.radius * 2)
                 .position(x: stage.middle, y: stage.crest + stage.radius)
                 .offset(y: sunk)

@@ -141,7 +141,11 @@ enum MPDebugLaunch {
         let child = profiles.profiles.first { $0.name == name }
             ?? profiles.createProfile(name: name, age: 6, profileType: .child)
         profiles.switchProfile(to: child)
-        if full { seedWorld(for: child) }
+        if full {
+            seedWorld(for: child)
+            // En yeni çıkartma albüm açılınca yapışsın.
+            MPStickerNews.shared.mark(child.id)
+        }
         MPStreak.shared.activate(profileID: child.id)
     }
 
@@ -180,8 +184,10 @@ enum MPDebugLaunch {
             // En yenisi yarım: "Kaldığın yerden" de dolu görünür.
             story.lastReadPage = index == samples.count - 1 ? 2 : 4
             let read = evenings[min(index, evenings.count - 1)].addingTimeInterval(Double(20 - index) * 60)
-            story.createdAt = read
-            story.lastReadAt = read
+            // İkisi önceki aydan: albümün çevrilecek sayfası olsun.
+            let date = (3...4).contains(index) ? read.addingTimeInterval(-32 * 86_400) : read
+            story.createdAt = date
+            story.lastReadAt = date
             library.addStoryToLibrary(story)
         }
         let family: [(String, FamilyRelation)] = [
