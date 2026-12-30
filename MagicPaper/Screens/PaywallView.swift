@@ -106,7 +106,13 @@ struct PaywallView: View {
                 .padding(.horizontal, MPSpacing.screenH)
                 .padding(.top, MPSpacing.sm)
         }
-        .task { revenueCat.fetchOfferings() }
+        .task {
+            revenueCat.fetchOfferings()
+            MPSound.warmUp([.pick, .premium])
+            MPSound.play(.paywall)
+            MPSound.startMusic(.paywallMusic)
+        }
+        .onDisappear { MPSound.stopLoop(fadeOut: 0.6) }
     }
 
     // MARK: - Başlık (C)
@@ -142,6 +148,9 @@ struct PaywallView: View {
             ? revenueCat.localizedPricePerMonth(for: tier, period: .yearly).map { MPAppLanguage.interfaceFormat("Ayda %@", locale: interfaceLocale, $0) } ?? "Yılda bir ödeme"
             : "İstediğin ay bırak"
         return Button {
+            guard cycle != c else { return }
+            MPHaptics.selection()
+            MPSound.play(.pick)
             withAnimation(MP.M.gated(MP.M.press)) { cycle = c }
         } label: {
             VStack(alignment: .leading, spacing: MPSpacing.xxs) {
@@ -268,6 +277,7 @@ struct PaywallView: View {
         revenueCat.purchaseTier(tier, period: period) { success, error in
             isPurchasing = false
             if success {
+                celebrate()
                 dismiss()
                 app.showToast("Premium açıldı, iyi masallar",
                               symbol: "crown.fill", tone: .reward)
@@ -276,6 +286,13 @@ struct PaywallView: View {
             }
             // success=false ve error=nil ise kullanıcı vazgeçmiştir; sessiz kalınır.
         }
+    }
+
+    /// Yalnız abonelik gerçekten açılınca. Vazgeçince ve hatada ses yok.
+    private func celebrate() {
+        MPSound.stopLoop(fadeOut: 0.3)
+        MPHaptics.success()
+        MPSound.play(.premium)
     }
 
     // MARK: - Alt butonlar
@@ -341,6 +358,7 @@ struct PaywallView: View {
         revenueCat.restorePurchases { success, error in
             isRestoring = false
             if success {
+                celebrate()
                 dismiss()
                 app.showToast("Satın alımlar geri yüklendi", symbol: "crown.fill", tone: .reward)
             } else if let error {

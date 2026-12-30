@@ -34,6 +34,7 @@ struct ClassicSeriesView: View {
                 MPCircleButton(systemImage: saved ? "heart.fill" : "heart",
                                accessibilityLabel: ListemWords.action(saved)) {
                     let now = favorites.toggle(series.id)
+                    if now { MPSound.play(.heart) }
                     MPHaptics.tap()
                     app.showToast(ListemWords.toast(now), symbol: now ? "heart.fill" : "minus")
                 }

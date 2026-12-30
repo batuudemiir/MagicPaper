@@ -10,7 +10,7 @@ struct ParentSoundView: View {
         ParentWorldPage("Ses ve titreşim", prop: .bell, sky: .cat, onBack: onBack) {
             ParentSection(title: "Uygulama") {
                 ParentToggleRow(systemImage: "music.note", tone: .peach, title: "Sesler",
-                                subtitle: "Masal sonunda ve sayfa çevrilince kısa sesler. Uyku vaktinde çalmaz.",
+                                subtitle: "Sayfa çevrilince, masal bitince ve rozet kazanınca kısa sesler. Uyku vaktinde çalmaz.",
                                 isOn: $settings.sounds)
                 MPRowDivider(area: .parent)
                 ParentToggleRow(systemImage: "hand.tap", tone: .lav, title: "Titreşim",

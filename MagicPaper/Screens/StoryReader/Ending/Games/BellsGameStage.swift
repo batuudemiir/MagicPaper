@@ -99,6 +99,7 @@ struct BellsGameStage: View {
         case .again:
             busy = true
             host.after(0.7) {
+                MPSound.play(.retry)
                 host.say(StoryGameCopy.bellsAgain)
                 host.after(0.9) { listen(to: game.tune) }
             }

@@ -4646,12 +4646,12 @@
         }
       }
     },
-    "Masal sonunda ve sayfa çevrilince kısa sesler. Uyku vaktinde çalmaz.": {
+    "Sayfa çevrilince, masal bitince ve rozet kazanınca kısa sesler. Uyku vaktinde çalmaz.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Short sounds at the end of a story and when turning pages. Silent at bedtime."
+            "value": "Short sounds when you turn a page, finish a story or earn a badge. Silent at bedtime."
           }
         }
       }

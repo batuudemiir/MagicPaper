@@ -75,7 +75,7 @@ struct StickerAlbumView: View {
             try? await Task.sleep(for: .seconds(MP.M.StickBeat.hit))
             landings += 1
             MPHaptics.tap()
-            MPSound.play(.ready)
+            MPSound.play(.sticker)
             // Yapıştıktan sonra öbürleri gibi bir çıkartmadır.
             try? await Task.sleep(for: .seconds(MP.M.StickBeat.total - MP.M.StickBeat.hit))
             freshID = nil
