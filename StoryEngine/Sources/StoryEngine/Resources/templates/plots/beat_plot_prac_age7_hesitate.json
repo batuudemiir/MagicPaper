@@ -1,0 +1,105 @@
+{
+  "schemaVersion": 3,
+  "beat": "hesitate",
+  "locale": "tr",
+  "ageBand": "7-8",
+  "onlyBlueprints": [
+    "bp_threshold_practisefirst_age7_001"
+  ],
+  "editorialNote": "Önce alıştırma: eşik, düz yerde küçüğü çalışıldıktan sonra geçilir. Yalnızca bu örgünün satırları (30 Aralık 2026). Taslak, Batuhan okuyacak.",
+  "lengthClasses": {
+    "solo": "18-38 words"
+  },
+  "variants": [
+    {
+      "id": "pl7_prac_hesitate_01",
+      "text": "Aradıkları şeyin devamı öbür taraftaydı. {{child.name}} geçilecek yerin başına kadar geldi ve orada kaldı. {{companion.name}} hiçbir şey sormadı. {{child.name}} kendisi söyledi: \"Bunu daha önce hiç yapmadım.\"",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl7_prac_hesitate_01",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl7_prac_hesitate_02",
+      "text": "{{child.name}} geçilecek yere üç ayrı yandan baktı. Üçünden de aynı uzunluktaydı. Ayağını uzattı, geri çekti. \"Şimdi değil,\" dedi. \"Ama bugün.\" {{companion.name}} bu cevabı beğendi.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl7_prac_hesitate_02",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl7_prac_hesitate_03",
+      "text": "\"Üç deyince geçiyorum,\" dedi {{child.name}}. Bir dedi, iki dedi, iki buçuk dedi. Sonra durdu. Sayı saymak geçmeye yetmiyordu, belli ki başka bir hazırlık gerekiyordu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl7_prac_hesitate_03",
+      "lengthClass": "solo"
+    },
+    {
+      "id": "pl7_prac_hesitate_04",
+      "text": "Karşıya geçmek uzaktan küçük bir iş gibi görünmüştü. {{child.name}} başına gelince fikrini değiştirdi. Dizleri biraz yumuşamıştı. Bunu {{companion.name}} için saklamadı, olduğu gibi söyledi ve ikisi kenara oturdu.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl7_prac_hesitate_04",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl7_prac_hesitate_05",
+      "text": "{{child.name}} öbür tarafı görebiliyordu, hatta orada ne yapacağını bile biliyordu. Bilmediği, aradaki kısımdı. Bir adım attı, ikinciyi atmadı. Geri dönmedi de. Tam orada durup düşündü.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl7_prac_hesitate_05",
+      "lengthClass": "solo"
+    },
+    {
+      "id": "pl7_prac_hesitate_06",
+      "text": "Geçilecek yerin başında {{child.name}}'in aklına bir sürü soru geldi. Ya ortasında durursam? Ya dönmek istersem? {{companion.name}} soruları parmağıyla saydı. Beş tane çıktı ve hiçbiri saçma değildi.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl7_prac_hesitate_06",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    }
+  ]
+}

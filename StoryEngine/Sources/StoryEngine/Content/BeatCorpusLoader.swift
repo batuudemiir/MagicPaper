@@ -64,6 +64,9 @@ public struct BeatCorpusLoader: Sendable {
         let series: Bool?
         /// The contour these lines are written for. Absent is `standard`.
         let arc: NarrativeArc?
+        /// The plots these lines were written for (`CatalogTemplate`). Absent
+        /// means every plot of the band.
+        let onlyBlueprints: [ContentID]?
     }
 
     /// A beat in a band, written for a non-standard arc.
@@ -150,6 +153,12 @@ public struct BeatCorpusLoader: Sendable {
         ContentID("\(arc.rawValue)_\(band?.description ?? "any")_" + beat.rawValue)
     }
 
+    /// A plot's own file: apart from the band's shared one, named by the first
+    /// plot it serves.
+    static func plotTemplateID(for beat: StoryBeat, plots: [ContentID]) -> ContentID {
+        ContentID("plot_\(plots.first?.rawValue ?? "none")_" + beat.rawValue)
+    }
+
     public init() {}
 
     /// Loads every `beat_*.json` in the package bundle.
@@ -207,7 +216,10 @@ public struct BeatCorpusLoader: Sendable {
 
             let isSeries = file.series == true
             let arc = file.arc ?? .standard
-            if let declared = file.lengthClasses {
+            let plots = file.onlyBlueprints ?? []
+            // A plot's own budget is recorded nowhere, so it never overwrites
+            // the band's (same rule as a bedtime episode file below).
+            if plots.isEmpty, let declared = file.lengthClasses {
                 let parsed: [VariantLengthClass: WordBand] = declared.reduce(into: [:]) { result, entry in
                     guard let kind = VariantLengthClass(rawValue: entry.key),
                           let band = WordBand.parse(entry.value) else { return }
@@ -226,7 +238,9 @@ public struct BeatCorpusLoader: Sendable {
             }
 
             let template = CatalogTemplate(
-                id: isSeries
+                id: !plots.isEmpty
+                    ? Self.plotTemplateID(for: file.beat, plots: plots)
+                    : isSeries
                     ? Self.seriesTemplateID(for: file.beat, band: file.ageBand, arc: arc)
                     : arc != .standard
                         ? Self.arcTemplateID(for: file.beat, band: file.ageBand, arc: arc)
@@ -236,7 +250,8 @@ public struct BeatCorpusLoader: Sendable {
                 compatibleThemes: [],
                 variants: file.variants,
                 ageBand: file.ageBand,
-                arc: arc
+                arc: arc,
+                onlyBlueprints: plots
             )
             if isSeries { seriesTemplates.append(template) } else { templates.append(template) }
             files.append(name)

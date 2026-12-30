@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 3,
+  "beat": "first_attempt",
+  "locale": "tr",
+  "ageBand": "7-8",
+  "onlyBlueprints": [
+    "bp_appeal_speakingup_age7_001"
+  ],
+  "editorialNote": "Onun adına: çocuk gördüğünü söyler, kimse azarlanmaz. Yalnızca bu örgünün satırları (30 Aralık 2026). Taslak, Batuhan okuyacak.",
+  "lengthClasses": {
+    "paired": "10-16 words"
+  },
+  "variants": [
+    {
+      "id": "pl7_voice_first_attempt_01",
+      "text": "{{child.name}} ne istediğini tahmin etmeye çalıştı. Su getirdi. {{companion.name}} suya bakmadı bile.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl7_voice_first_attempt_01",
+      "lengthClass": "paired",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl7_voice_first_attempt_02",
+      "text": "\"Yoruldun mu?\" diye sordu {{child.name}}. Değildi. \"Acıktın mı?\" O da değildi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl7_voice_first_attempt_02",
+      "lengthClass": "paired"
+    },
+    {
+      "id": "pl7_voice_first_attempt_03",
+      "text": "{{child.name}} onu daha rahat bir yere çağırdı. {{companion.name}} iki adım attı, geri döndü.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl7_voice_first_attempt_03",
+      "lengthClass": "paired",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl7_voice_first_attempt_04",
+      "text": "{{child.name}} işaretlerle sordu: Bu mu, şu mu? {{companion.name}} her seferinde başını iki yana salladı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl7_voice_first_attempt_04",
+      "lengthClass": "paired",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl7_voice_first_attempt_05",
+      "text": "{{child.name}} ötekilere seslendi ama herkes kendi işindeydi. Kimse başını kaldırmadı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl7_voice_first_attempt_05",
+      "lengthClass": "paired"
+    },
+    {
+      "id": "pl7_voice_first_attempt_06",
+      "text": "{{child.name}} bir tahminde bulundu, sonra bir tane daha. İkisi de tutmadı, ama yaklaşmıştı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl7_voice_first_attempt_06",
+      "lengthClass": "paired"
+    }
+  ]
+}

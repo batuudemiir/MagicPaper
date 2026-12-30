@@ -1,0 +1,132 @@
+{
+  "schemaVersion": 3,
+  "beat": "patient_wait",
+  "locale": "tr",
+  "ageBand": "7-8",
+  "onlyBlueprints": [
+    "bp_absence_waitingforowner_age7_001"
+  ],
+  "editorialNote": "Sahibini beklemek: aranan kişi de arıyordur, biri yerinde durmalı. Yalnızca bu örgünün satırları (30 Aralık 2026). Taslak, Batuhan okuyacak.",
+  "lengthClasses": {
+    "solo": "18-38 words"
+  },
+  "variants": [
+    {
+      "id": "pl7_wait_patient_wait_01",
+      "text": "\"Biz onu arıyoruz, o da bunu arıyor,\" dedi {{child.name}}. \"Herkes dolaşırsa kimse kimseyi bulamaz.\" Böylece dolaşmayı bıraktılar ve ilk buldukları yere geri oturdular.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl7_wait_patient_wait_01",
+      "lengthClass": "solo"
+    },
+    {
+      "id": "pl7_wait_patient_wait_02",
+      "text": "{{child.name}} yere birkaç çakılla kocaman bir ok yaptı. Ucuna {{companion.name}} oturdu. Uzaktan bakan biri önce oku, sonra onu görecekti. {{child.name}} geri geri gidip uzaktan nasıl göründüğüne baktı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl7_wait_patient_wait_02",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl7_wait_patient_wait_03",
+      "text": "{{child.name}} sahibini tahmin etmeye çalıştı. Belli ki dalgındı, çünkü böyle bir şeyi unutmuştu. Belli ki bir işi vardı, çünkü yarıda bırakmıştı. Liste uzadı, sahibi hâlâ görünmüyordu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl7_wait_patient_wait_03",
+      "lengthClass": "solo"
+    },
+    {
+      "id": "pl7_wait_patient_wait_04",
+      "text": "Nöbeti sıraya koydular. Biri yola baktı, öbürü dinlendi. Dördüncü nöbette {{child.name}} bir şarkının sözlerini unuttu. {{companion.name}} kalanını uydurdu, şarkı eskisinden komik oldu.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl7_wait_patient_wait_04",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl7_wait_patient_wait_05",
+      "text": "\"Ya bugün gelmezse?\" diye sordu {{companion.name}}. {{child.name}} düşündü. \"O zaman bir not bırakırız,\" dedi. Notta ne yazacağını kararlaştırırken ikisi de yoldan gözünü ayırmadı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl7_wait_patient_wait_05",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl7_wait_patient_wait_06",
+      "text": "{{child.name}} beklerken bulduklarını yeniden düşündü. Birinin eline kaç kez değmişti kim bilir. Kenarı aşınmıştı, çok sevilen şeyler gibi. Kalkıp gitmek aklından geçti, ama gitmedi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl7_wait_patient_wait_06",
+      "lengthClass": "solo"
+    },
+    {
+      "id": "pl7_wait_patient_wait_07",
+      "text": "Bir süre hiçbir şey olmadı. {{child.name}} ayağıyla yere üç çizgi çekti, her sıkılışına bir çizgi. Dördüncüyü çekecekken {{companion.name}} başını kaldırdı. Uzakta bir şey kıpırdamıştı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl7_wait_patient_wait_07",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl7_wait_patient_wait_08",
+      "text": "\"Yanımızda götürürsek kaybolan iki şey olur,\" dedi {{child.name}}. \"Biri bu, biri de onu arayan.\" {{companion.name}} bunun üstüne biraz düşündü ve yerine iyice yerleşti.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl7_wait_patient_wait_08",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    }
+  ]
+}

@@ -78,7 +78,8 @@ final class UsageLearningTests: XCTestCase {
         // 16 Aralık 2026: yeni macera örgüleri referans kitabı değiştirdi.
         // 25 Aralık 2026: 5-6 havuzu büyüyünce bir satırı değişti.
         // 26 Aralık 2026: dört yeni konunun kayıtları referans kitabı değiştirdi.
-        XCTAssertEqual(story.fingerprint, "4c7b4b0d73b161a7")
+        // 30 Aralık 2026: yeni olay örgüleri referans kitabı değiştirdi.
+        XCTAssertEqual(story.fingerprint, "eb712288b699005d")
     }
 
     func testANeutralUsageArgumentKeepsEveryWeight() {
@@ -253,7 +254,9 @@ final class UsageLearningTests: XCTestCase {
         XCTAssertGreaterThan(Set(candidates.map(\.mechanismKey)).count, 1)
 
         func leads(_ completed: [ContentID]) throws -> Int {
-            try (0..<100).filter { index in
+            // 30 Aralık 2026: 100 → 600. Örgü çoğalınca bir örgü yüz tohumda
+            // ancak iki üç kez öne geçiyor; o sayıda fark ölçülmüyor.
+            try (0..<600).filter { index in
                 let intent = OfflineStoryIntent(childName: "Can", seed: "plot-\(index)", ageBand: b56,
                                                 completedBlueprints: completed)
                 let ranked = try selector.ranked(catalog: catalog, intent: intent)

@@ -1,0 +1,159 @@
+{
+  "schemaVersion": 3,
+  "beat": "exchange_views",
+  "locale": "tr",
+  "ageBand": "9-10",
+  "onlyBlueprints": [
+    "bp_jobs_twoviews_age9_001"
+  ],
+  "editorialNote": "İki bakış: yetişkinin her günü, çocuğun o anı kadar yarımdır; kimse düzeltilmez. Yalnızca bu örgünün satırları (30 Aralık 2026). Taslak, Batuhan okuyacak.",
+  "lengthClasses": {
+    "solo": "30-60 words"
+  },
+  "variants": [
+    {
+      "id": "pl9_view_exchange_views_01",
+      "text": "\"Sen ne gördün?\" diye sordu {{companion.name}} ve gerçekten bekledi. {{child.name}} anlattı, en küçük ayrıntıyı bile. {{companion.name}} sonra kendi bildiğini söyledi, işinin ona öğrettiği gibi, sırayla. İki anlatım bir yerde ayrılıyordu. O yerde durdular ve ikisi de daha yavaş, bir kez daha anlattı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl9_view_exchange_views_01",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl9_view_exchange_views_02",
+      "text": "Yer değiştirdiler. {{child.name}}, {{companion.name}}'in her gün durduğu yerde durdu ve oradan baktı. Bazı şeyler saklanmış, bazıları ortaya çıkmıştı. {{companion.name}} ise çömelmiş, {{child.name}}'in boyundan bakıyordu. \"Buradan böyle mi görünüyor?\" dedi. \"Yıllardır buradayım, bunu ilk kez görüyorum.\"",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl9_view_exchange_views_02",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl9_view_exchange_views_03",
+      "text": "{{companion.name}}'in bildiği eskiydi, {{child.name}}'in gördüğü yeni. {{companion.name}} geçen yıllarda neler olduğunu anlattı, {{child.name}} bu sabah ne olduğunu. İkisinin arasında bir boşluk vardı ve ikisi de oraya bir tahmin koydu. Tahminler farklıydı. {{child.name}} ikisini de yazdı, silmek için acele etmedi.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl9_view_exchange_views_03",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl9_view_exchange_views_04",
+      "text": "\"Bence yanılıyorsun,\" dedi {{child.name}}, sonra söylediğine kendi şaşırdı. {{companion.name}} kızmadı. \"Neresinde?\" diye sordu. {{child.name}} gösterdi. {{companion.name}} uzun süre oraya baktı, başını iki yana sallayacak oldu, sallamadı. \"Haklı olabilirsin,\" dedi. \"Ama o zaman şurası neden böyle?\" Şimdi soru ikisinindi.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl9_view_exchange_views_04",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl9_view_exchange_views_05",
+      "text": "{{companion.name}} bildiklerini bir kâğıda çizdi, {{child.name}} gördüklerini başka birine. Kâğıtları üst üste koyup ışığa tuttular. Çizgilerin çoğu tutuyordu. Tutmayan iki yer vardı: birinde {{companion.name}} bir şeyi hiç çizmemişti, öbüründe {{child.name}}. Boş yerleri birbirlerinin kâğıdından tamamladılar.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl9_view_exchange_views_05",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl9_view_exchange_views_06",
+      "text": "{{child.name}} bir şeyi anlatırken {{companion.name}}'in yüzü değişti. \"Dur,\" dedi, \"onu ben de biliyorum ama başka adla.\" Meğer yarım saattir aynı şeyden söz ediyorlarmış; biri işinin diliyle, öbürü kendi sözcükleriyle. Sözcükleri eşleştirdiler. Geriye gerçekten farklı olan tek bir şey kaldı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl9_view_exchange_views_06",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl9_view_exchange_views_07",
+      "text": "\"Bizim işte buna bakılmaz,\" dedi {{companion.name}}. \"Neden?\" diye sordu {{child.name}}. {{companion.name}} ağzını açtı, kapadı. Ona da böyle öğretilmişti. İkisi birlikte, bakılmayan yere baktılar. Orada {{child.name}}'in düşündüğü şey yoktu, {{companion.name}}'in düşündüğü de. Üçüncü bir şey vardı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl9_view_exchange_views_07",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl9_view_exchange_views_08",
+      "text": "Sırayla konuştular. {{child.name}} konuşurken {{companion.name}} yalnızca dinledi, {{companion.name}} konuşurken {{child.name}}. Kolay değildi, {{child.name}} iki kez araya girecek oldu ve kendini tuttu. Tutunca duydu: {{companion.name}}'in anlattığının sonunda, az kalsın kaçıracağı bir ayrıntı vardı. Kendi gördüğüyle tam oradan birleşiyordu.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl9_view_exchange_views_08",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    }
+  ]
+}

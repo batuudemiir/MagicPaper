@@ -1,0 +1,102 @@
+{
+  "schemaVersion": 3,
+  "beat": "prepare",
+  "locale": "tr",
+  "ageBand": "3-4",
+  "onlyBlueprints": [
+    "bp_threshold_practisefirst_age3_001"
+  ],
+  "editorialNote": "Önce alıştırma: eşik, düz yerde küçüğü çalışıldıktan sonra geçilir. Yalnızca bu örgünün satırları (30 Aralık 2026). Taslak, Batuhan okuyacak.",
+  "lengthClasses": {
+    "paired": "5-12 words"
+  },
+  "variants": [
+    {
+      "id": "pl3_prac_prepare_01",
+      "text": "{{child.name}} yere bir çizgi çizdi. Önce onun üstünden geçti.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl3_prac_prepare_01",
+      "lengthClass": "paired"
+    },
+    {
+      "id": "pl3_prac_prepare_02",
+      "text": "\"Önce burada deneyelim,\" dedi {{companion.name}}.",
+      "requiredSlots": [
+        "companion.name"
+      ],
+      "move": "pl3_prac_prepare_02",
+      "lengthClass": "paired",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl3_prac_prepare_03",
+      "text": "{{child.name}} önce küçük bir adım denedi. Hop!",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl3_prac_prepare_03",
+      "lengthClass": "paired"
+    },
+    {
+      "id": "pl3_prac_prepare_04",
+      "text": "\"Burası köprü olsun,\" dedi {{child.name}}. Oyunla başladılar.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl3_prac_prepare_04",
+      "lengthClass": "paired"
+    },
+    {
+      "id": "pl3_prac_prepare_05",
+      "text": "{{child.name}} yere iki çakıl koydu. Arasından geçti.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl3_prac_prepare_05",
+      "lengthClass": "paired"
+    },
+    {
+      "id": "pl3_prac_prepare_06",
+      "text": "Önce biraz geride denediler. Orası çok kolaydı.",
+      "requiredSlots": [],
+      "move": "pl3_prac_prepare_06",
+      "lengthClass": "paired"
+    },
+    {
+      "id": "pl3_prac_prepare_07",
+      "text": "{{companion.name}} önden geçti, {{child.name}} arkasından. Yalnızca oyundu.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl3_prac_prepare_07",
+      "lengthClass": "paired",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl3_prac_prepare_08",
+      "text": "{{child.name}} parmak ucunda yürüdü. Bir, iki, üç.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl3_prac_prepare_08",
+      "lengthClass": "paired"
+    }
+  ]
+}

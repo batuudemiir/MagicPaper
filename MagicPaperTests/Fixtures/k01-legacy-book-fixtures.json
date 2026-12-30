@@ -554,7 +554,7 @@
       "blueprintID": "bp_threshold_joining_002",
       "companionID": "companion_parrot_001",
       "discoveryID": "object_half_notebook_001",
-      "fingerprint": "5e9610df979280e9",
+      "fingerprint": "c6ea3ee03ddd80c3",
       "isClean": true,
       "pages": [
         {
@@ -623,15 +623,15 @@
               "beat": "examine",
               "contexts": [],
               "kind": "beat_line",
-              "sourceID": "ex_s_light_04",
-              "sourceTextDigest": "86aa611258826400",
+              "sourceID": "ex_s_any_04",
+              "sourceTextDigest": "022612a97cf3abd7",
               "templateID": "corpus_5-6_examine"
             }
           ],
           "role": "discovery",
-          "text": "Deniz etrafında bir tur attı. Her yerden aynı görünmüyordu. Bir yerden bakınca kayboluyor, başka yerden bakınca geri geliyordu.",
+          "text": "Deniz bir gözünü kapatıp baktı, sonra öbürünü. Arkasına geçti, yine önüne döndü. Kenarında küçücük bir leke vardı. Onu ancak dördüncü bakışta gördü.",
           "variantIDs": [
-            "ex_s_light_04"
+            "ex_s_any_04"
           ]
         },
         {

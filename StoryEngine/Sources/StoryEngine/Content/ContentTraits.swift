@@ -181,6 +181,11 @@ public enum DiscoveryTrait: String, Codable, Sendable, Hashable, CaseIterable {
     /// A half-built axis is worse than none: `isVisible` looks like modality is
     /// handled, so nobody checks the other direction.
     case isAudible
+    /// A mark somebody left, not a thing somebody owns: footprints, a trail.
+    /// Nobody comes back for it, so the waiting plot refuses it.
+    case isTrace
+    /// Has a missing part a child can put back: a torn map, a half-painted hoop.
+    case isMendable
 }
 
 /// Where a piece of content belongs.

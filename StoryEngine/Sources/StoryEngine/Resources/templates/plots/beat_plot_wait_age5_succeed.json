@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 3,
+  "beat": "succeed",
+  "locale": "tr",
+  "ageBand": "5-6",
+  "onlyBlueprints": [
+    "bp_absence_waitingforowner_age5_001"
+  ],
+  "editorialNote": "Sahibini beklemek: aranan kişi de arıyordur, biri yerinde durmalı. Yalnızca bu örgünün satırları (30 Aralık 2026). Taslak, Batuhan okuyacak.",
+  "lengthClasses": {
+    "solo": "18-38 words"
+  },
+  "variants": [
+    {
+      "id": "pl5_wait_succeed_01",
+      "text": "Biri göründü. Yere baka baka yürüyor, kendi kendine söyleniyordu. {{child.name}}'in önüne gelince durdu. \"Sabahtan beri bunu arıyorum!\" dedi ve öyle sevindi ki şapkasını düşürdü.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl5_wait_succeed_01",
+      "lengthClass": "solo"
+    },
+    {
+      "id": "pl5_wait_succeed_02",
+      "text": "\"Affedersiniz, buralarda bir şey unuttum da...\" dedi yeni gelen. {{child.name}} yana çekildi. Unuttuğu şey tam arkasındaydı. Yeni gelen iki kere baktı, sonra kahkahayı bastı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl5_wait_succeed_02",
+      "lengthClass": "solo"
+    },
+    {
+      "id": "pl5_wait_succeed_03",
+      "text": "Sahibi {{child.name}}'in düşündüğünden çok daha küçüktü. Boyu ancak dizine geliyordu. \"Onu ben bıraktım, dönünce alacaktım,\" dedi. \"Ama nereye bıraktığımı unuttum.\" Bu sefer hep birlikte güldüler.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl5_wait_succeed_03",
+      "lengthClass": "solo"
+    },
+    {
+      "id": "pl5_wait_succeed_04",
+      "text": "Gelen önce {{child.name}}'i gördü, sonra yanında duranı. \"Benim o!\" diye bağırdı. {{child.name}} nereden bildiğini sordu. O da yalnızca sahibinin bileceği minik bir çiziği gösterdi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl5_wait_succeed_04",
+      "lengthClass": "solo"
+    },
+    {
+      "id": "pl5_wait_succeed_05",
+      "text": "Sahibi geldi ve onu baştan sona inceledi. Hiçbir yeri eksilmemişti. \"Başında mı bekledin?\" diye sordu. {{child.name}} başını salladı. Sahibi ona nasıl unuttuğunu uzun uzun anlattı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl5_wait_succeed_05",
+      "lengthClass": "solo"
+    },
+    {
+      "id": "pl5_wait_succeed_06",
+      "text": "{{companion.name}} ilk o duydu. Sonra {{child.name}} duydu: Biri geliyordu. Gelen, aradığını onların yanında görünce olduğu yerde döndü, bir daha döndü. Sahibi olduğu belliydi.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl5_wait_succeed_06",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl5_wait_succeed_07",
+      "text": "\"Bunu arayan sen misin?\" diye sordu {{child.name}}. Karşısındaki başını öyle çok salladı ki saçları gözüne düştü. Aradığı şey yerinde duruyordu. Eğilip uzun uzun baktı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl5_wait_succeed_07",
+      "lengthClass": "solo"
+    },
+    {
+      "id": "pl5_wait_succeed_08",
+      "text": "İki kişi geldi, ikisi de \"Benim,\" dedi. Meğer onu birlikte kullanıyorlarmış. Biri dün aramış, biri bugün. {{child.name}} onları yan yana görünce sonunda işin aslını öğrendi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl5_wait_succeed_08",
+      "lengthClass": "solo"
+    }
+  ]
+}

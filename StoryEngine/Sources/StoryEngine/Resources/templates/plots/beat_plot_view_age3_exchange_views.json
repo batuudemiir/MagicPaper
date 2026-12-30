@@ -1,0 +1,148 @@
+{
+  "schemaVersion": 3,
+  "beat": "exchange_views",
+  "locale": "tr",
+  "ageBand": "3-4",
+  "onlyBlueprints": [
+    "bp_jobs_twoviews_age3_001"
+  ],
+  "editorialNote": "İki bakış: yetişkinin her günü, çocuğun o anı kadar yarımdır; kimse düzeltilmez. Yalnızca bu örgünün satırları (30 Aralık 2026). Taslak, Batuhan okuyacak.",
+  "lengthClasses": {
+    "paired": "5-12 words"
+  },
+  "variants": [
+    {
+      "id": "pl3_view_exchange_views_01",
+      "text": "{{companion.name}} öbür yanından baktı. \"Burada resim var,\" dedi.",
+      "requiredSlots": [
+        "companion.name"
+      ],
+      "move": "pl3_view_exchange_views_01",
+      "lengthClass": "paired",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl3_view_exchange_views_02",
+      "text": "\"Sen ne gördün?\" dedi {{companion.name}}. {{child.name}} anlattı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl3_view_exchange_views_02",
+      "lengthClass": "paired",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl3_view_exchange_views_03",
+      "text": "Yer değiştirdiler. {{child.name}} şimdi başka bir şey gördü!",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl3_view_exchange_views_03",
+      "lengthClass": "paired"
+    },
+    {
+      "id": "pl3_view_exchange_views_04",
+      "text": "{{child.name}} önünü anlattı. {{companion.name}} arkasını anlattı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl3_view_exchange_views_04",
+      "lengthClass": "paired",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl3_view_exchange_views_05",
+      "text": "\"Bana uzun geldi,\" dedi {{child.name}}. \"Bana kısa,\" dedi {{companion.name}}.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl3_view_exchange_views_05",
+      "lengthClass": "paired",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl3_view_exchange_views_06",
+      "text": "{{companion.name}} yere çömeldi. \"Aa, buradan başkaymış!\" dedi.",
+      "requiredSlots": [
+        "companion.name"
+      ],
+      "move": "pl3_view_exchange_views_06",
+      "lengthClass": "paired",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl3_view_exchange_views_07",
+      "text": "{{child.name}} yukarıdan baktı, {{companion.name}} aşağıdan. İkisi de konuştu.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl3_view_exchange_views_07",
+      "lengthClass": "paired",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl3_view_exchange_views_08",
+      "text": "\"Ben böylesini her gün görürüm,\" dedi {{companion.name}}. {{child.name}} dinledi.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl3_view_exchange_views_08",
+      "lengthClass": "paired",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    }
+  ]
+}

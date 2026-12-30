@@ -1,0 +1,132 @@
+{
+  "schemaVersion": 3,
+  "beat": "patient_wait",
+  "locale": "tr",
+  "ageBand": "9-10",
+  "onlyBlueprints": [
+    "bp_absence_waitingforowner_age9_001"
+  ],
+  "editorialNote": "Sahibini beklemek: aranan kişi de arıyordur, biri yerinde durmalı. Yalnızca bu örgünün satırları (30 Aralık 2026). Taslak, Batuhan okuyacak.",
+  "lengthClasses": {
+    "solo": "30-60 words"
+  },
+  "variants": [
+    {
+      "id": "pl9_wait_patient_wait_01",
+      "text": "{{child.name}} aramanın neden yürümediğini sonunda çözdü. Onlar dolaşıyordu, sahibi de büyük ihtimalle dolaşıyordu; bu gidişle bütün gün birbirlerinin arkasından yürüyeceklerdi. \"Birimizin durması gerek,\" dedi. Onu buldukları yere döndüler ve oturdular. En azından artık bir taraf yerindeydi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl9_wait_patient_wait_01",
+      "lengthClass": "solo"
+    },
+    {
+      "id": "pl9_wait_patient_wait_02",
+      "text": "Beklemeye karar verince {{child.name}} işi ciddiye aldı. Yolun iki ucunu gören bir yer seçti, çakıllardan bir ok yaptı, okun ucuna {{companion.name}} geçti. Sonra uzaklaşıp yabancı bir gözle baktı. Ok fazla kısaydı. Üç çakıl daha ekledi ve yerine döndü.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl9_wait_patient_wait_02",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl9_wait_patient_wait_03",
+      "text": "\"Sence nasıl biri?\" diye sordu {{companion.name}}. {{child.name}} ipuçlarını saydı: dalgın, çünkü unutmuş; özenli, çünkü iyi bakmış; acelesi varmış, çünkü yarıda kalmış. Konuştukça hiç görmedikleri biri yavaş yavaş belirdi. Ona bir isim bile taktılar, ama yol hâlâ boştu.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl9_wait_patient_wait_03",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl9_wait_patient_wait_04",
+      "text": "İlk yarım saat kolaydı. İkincisinde {{child.name}}'in ayağı uyuştu, üçüncüsünde konuşacak konu bitti. Kalkıp gitseler onları kimse ayıplamazdı. {{child.name}} bulduklarına baktı. Kenarı aşınmıştı, belli ki biri onu uzun zaman taşımıştı. Ayağını değiştirdi ve oturmaya devam etti.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl9_wait_patient_wait_04",
+      "lengthClass": "solo"
+    },
+    {
+      "id": "pl9_wait_patient_wait_05",
+      "text": "\"Götürelim, evde güvende olur,\" dedi {{companion.name}}. {{child.name}} bunu gerçekten düşündü. Sonra başını iki yana salladı. \"Güvende olur, ama kayıp kalır,\" dedi. \"Onu burada arayacak.\" Bir not yazmayı da konuştular. Notun ilk cümlesinde anlaşamadıkları için beklemeye devam ettiler.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl9_wait_patient_wait_05",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl9_wait_patient_wait_06",
+      "text": "Nöbet tutmanın bir düzeni oldu. Biri yola baktı, öbürü hikâye anlattı; hikâye bitince yer değiştirdiler. {{child.name}}'in üçüncü hikâyesi en heyecanlı yerindeydi ki {{companion.name}} başını yola çevirdi. {{child.name}} cümlesini yarıda kesti. Uzakta, yere bakarak yürüyen biri vardı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl9_wait_patient_wait_06",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl9_wait_patient_wait_07",
+      "text": "{{child.name}} bir ara vazgeçmeye çok yaklaştı. Ayağa kalktı, üstünü silkeledi, iki adım attı. Sonra kendisi bir şey kaybettiğinde nereye baktığını hatırladı: her seferinde önce son gördüğü yere. Geri döndü ve aynı yere, bu kez daha rahat bir biçimde oturdu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl9_wait_patient_wait_07",
+      "lengthClass": "solo"
+    },
+    {
+      "id": "pl9_wait_patient_wait_08",
+      "text": "Beklerken etraf değişti. Sabah fark etmedikleri sesler tek tek ortaya çıktı, {{companion.name}} her birine bir ad verdi. Gelen geçeni aklında tutmak {{child.name}}'in işiydi. Kimse durmadı, kimse yere bakmadı. Aradıkları kişiyi tam da bundan tanıyacaklardı: Yere bakacaktı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl9_wait_patient_wait_08",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    }
+  ]
+}

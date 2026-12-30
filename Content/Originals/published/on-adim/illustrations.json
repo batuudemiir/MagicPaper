@@ -1,0 +1,116 @@
+{
+  "styleReference": "published/dudugunu-unutan-tren, dik 2:3 sayfa",
+  "generator": "Muse Image 2 (ElevenLabs), 30 Aralık 2026",
+  "pages": [
+    {
+      "page": 1,
+      "file": "page-01.jpg",
+      "altText": "Böğürtlen toprağa gömdüğü reçel kavanozunun başında bir kâğıda yazı yazıyor.",
+      "picture": {
+        "ink": "dark",
+        "text": "top",
+        "textEdge": 0.38,
+        "focusX": 0.45
+      }
+    },
+    {
+      "page": 2,
+      "file": "page-02.jpg",
+      "altText": "Böğürtlen çimende uyuyor, karnında hasır şapka var. Simit, Yıldız, Kestane ve Tarçın kürekle arkasından geçiyor.",
+      "picture": {
+        "ink": "dark",
+        "text": "top",
+        "textEdge": 0.37,
+        "focusX": 0.45
+      }
+    },
+    {
+      "page": 3,
+      "file": "page-03.jpg",
+      "altText": "Simit paslı bir kaşık tutuyor. Tarçın ile Kestane çukurun başında ona bakıyor.",
+      "picture": {
+        "ink": "dark",
+        "text": "top",
+        "textEdge": 0.38,
+        "focusX": 0.45
+      }
+    },
+    {
+      "page": 4,
+      "file": "page-04.jpg",
+      "altText": "Tarçın çukurdan eski, kirli bir top çıkarıyor. Simit ile Yıldız onu izliyor.",
+      "picture": {
+        "ink": "dark",
+        "text": "top",
+        "textEdge": 0.35,
+        "focusX": 0.8
+      }
+    },
+    {
+      "page": 5,
+      "file": "page-05.jpg",
+      "altText": "Kestane ağacın dibindeki çukura düşmüş. Tarçın ile Simit ona koşuyor.",
+      "picture": {
+        "ink": "dark",
+        "text": "top",
+        "textEdge": 0.34,
+        "focusX": 0.2
+      }
+    },
+    {
+      "page": 6,
+      "file": "page-06.jpg",
+      "altText": "Yıldız çayırın öbür ucuna konmuş. Tarçın, Kestane ve Simit kollarını kaldırıp ona sesleniyor.",
+      "picture": {
+        "ink": "dark",
+        "text": "top",
+        "textEdge": 0.36,
+        "focusX": 0.5
+      }
+    },
+    {
+      "page": 7,
+      "file": "page-07.jpg",
+      "altText": "Çayır çukurla dolu. Yıldız yerdeki ayak izlerine eğilmiş, küçük izler sık, büyük izler aralıklı.",
+      "picture": {
+        "ink": "dark",
+        "text": "top",
+        "textEdge": 0.38,
+        "focusX": 0.4
+      }
+    },
+    {
+      "page": 8,
+      "file": "page-08.jpg",
+      "altText": "Böğürtlen esneyerek kocaman bir adım atıyor. Dört arkadaşı arkasından koşuyor.",
+      "picture": {
+        "ink": "dark",
+        "text": "top",
+        "textEdge": 0.36,
+        "focusX": 0.55
+      }
+    },
+    {
+      "page": 9,
+      "file": "page-09.jpg",
+      "altText": "Böğürtlen reçel kavanozunu kaldırmış. Simit onun kocaman ayak izinin içinde oturuyor.",
+      "picture": {
+        "ink": "dark",
+        "text": "top",
+        "textEdge": 0.39,
+        "focusX": 0.55
+      }
+    },
+    {
+      "page": 10,
+      "file": "page-10.jpg",
+      "altText": "Beş arkadaş çimende reçelli ekmek yiyor. Yıldız kurşun kalemle kâğıda yazıyor.",
+      "picture": {
+        "ink": "dark",
+        "text": "top",
+        "textEdge": 0.44,
+        "focusX": 0.5
+      }
+    }
+  ]
+}

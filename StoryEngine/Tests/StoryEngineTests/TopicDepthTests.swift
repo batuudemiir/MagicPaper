@@ -6,7 +6,8 @@ import XCTest
 ///
 /// Tavanlar ölçülen değer + 0,05; en çok 0,60 (3-4) ya da 0,55 (öbür
 /// yaşlar). İçerik turu tekrarı artırırsa kırılır;
-/// azaltırsa geçer ve tavan aşağı çekilir.
+/// azaltırsa geçer ve tavan aşağı çekilir
+/// (en son 30 Aralık 2026, yeni örgülerle).
 final class TopicDepthTests: XCTestCase {
 
     private static let shared = Result {
@@ -15,21 +16,21 @@ final class TopicDepthTests: XCTestCase {
 
     /// "yaş konu" → 10-20. masallarda tanıdık satır oranı en çok.
     private static let ceilings: [String: Double] = [
-        "3-4 topic_learning_jobs": 0.59, "5-6 topic_learning_jobs": 0.47, "7-8 topic_learning_jobs": 0.52, "9-10 topic_learning_jobs": 0.55,
-        "3-4 topic_learning_sports": 0.42, "5-6 topic_learning_sports": 0.41, "7-8 topic_learning_sports": 0.42, "9-10 topic_learning_sports": 0.48,
-        "3-4 topic_learning_animals": 0.14, "5-6 topic_learning_animals": 0.14, "7-8 topic_learning_animals": 0.25, "9-10 topic_learning_animals": 0.21,
-        "3-4 topic_learning_science": 0.30, "5-6 topic_learning_science": 0.17, "7-8 topic_learning_science": 0.22, "9-10 topic_learning_science": 0.27,
-        "3-4 topic_learning_history": 0.46, "5-6 topic_learning_history": 0.37, "7-8 topic_learning_history": 0.42, "9-10 topic_learning_history": 0.39,
-        "3-4 topic_adventure_country": 0.57, "5-6 topic_adventure_country": 0.44, "7-8 topic_adventure_country": 0.47, "9-10 topic_adventure_country": 0.50,
-        "3-4 topic_adventure_city": 0.57, "5-6 topic_adventure_city": 0.44, "7-8 topic_adventure_city": 0.48, "9-10 topic_adventure_city": 0.49,
-        "3-4 topic_adventure_sea": 0.54, "5-6 topic_adventure_sea": 0.41, "7-8 topic_adventure_sea": 0.44, "9-10 topic_adventure_sea": 0.50,
-        "3-4 topic_adventure_sky": 0.60, "5-6 topic_adventure_sky": 0.45, "7-8 topic_adventure_sky": 0.48, "9-10 topic_adventure_sky": 0.51,
-        "3-4 topic_adventure_wild": 0.49, "5-6 topic_adventure_wild": 0.33, "7-8 topic_adventure_wild": 0.40, "9-10 topic_adventure_wild": 0.45,
-        "3-4 topic_adventure_treasure": 0.16, "5-6 topic_adventure_treasure": 0.27, "7-8 topic_adventure_treasure": 0.25, "9-10 topic_adventure_treasure": 0.31,
-        "3-4 topic_adventure_dinosaurs": 0.56, "5-6 topic_adventure_dinosaurs": 0.44, "7-8 topic_adventure_dinosaurs": 0.48, "9-10 topic_adventure_dinosaurs": 0.49,
-        "3-4 topic_adventure_pirates": 0.52, "5-6 topic_adventure_pirates": 0.48, "7-8 topic_adventure_pirates": 0.52, "9-10 topic_adventure_pirates": 0.54,
-        "3-4 topic_adventure_cars": 0.57, "5-6 topic_adventure_cars": 0.43, "7-8 topic_adventure_cars": 0.47, "9-10 topic_adventure_cars": 0.46,
-        "3-4 topic_adventure_princesses": 0.56, "5-6 topic_adventure_princesses": 0.43, "7-8 topic_adventure_princesses": 0.50, "9-10 topic_adventure_princesses": 0.48
+        "3-4 topic_learning_jobs": 0.48, "5-6 topic_learning_jobs": 0.39, "7-8 topic_learning_jobs": 0.39, "9-10 topic_learning_jobs": 0.50,
+        "3-4 topic_learning_sports": 0.35, "5-6 topic_learning_sports": 0.34, "7-8 topic_learning_sports": 0.36, "9-10 topic_learning_sports": 0.44,
+        "3-4 topic_learning_animals": 0.14, "5-6 topic_learning_animals": 0.14, "7-8 topic_learning_animals": 0.22, "9-10 topic_learning_animals": 0.21,
+        "3-4 topic_learning_science": 0.28, "5-6 topic_learning_science": 0.17, "7-8 topic_learning_science": 0.22, "9-10 topic_learning_science": 0.25,
+        "3-4 topic_learning_history": 0.46, "5-6 topic_learning_history": 0.36, "7-8 topic_learning_history": 0.37, "9-10 topic_learning_history": 0.39,
+        "3-4 topic_adventure_country": 0.53, "5-6 topic_adventure_country": 0.43, "7-8 topic_adventure_country": 0.43, "9-10 topic_adventure_country": 0.50,
+        "3-4 topic_adventure_city": 0.52, "5-6 topic_adventure_city": 0.41, "7-8 topic_adventure_city": 0.47, "9-10 topic_adventure_city": 0.46,
+        "3-4 topic_adventure_sea": 0.47, "5-6 topic_adventure_sea": 0.40, "7-8 topic_adventure_sea": 0.44, "9-10 topic_adventure_sea": 0.43,
+        "3-4 topic_adventure_sky": 0.53, "5-6 topic_adventure_sky": 0.37, "7-8 topic_adventure_sky": 0.48, "9-10 topic_adventure_sky": 0.48,
+        "3-4 topic_adventure_wild": 0.40, "5-6 topic_adventure_wild": 0.33, "7-8 topic_adventure_wild": 0.40, "9-10 topic_adventure_wild": 0.42,
+        "3-4 topic_adventure_treasure": 0.13, "5-6 topic_adventure_treasure": 0.22, "7-8 topic_adventure_treasure": 0.20, "9-10 topic_adventure_treasure": 0.28,
+        "3-4 topic_adventure_dinosaurs": 0.53, "5-6 topic_adventure_dinosaurs": 0.36, "7-8 topic_adventure_dinosaurs": 0.48, "9-10 topic_adventure_dinosaurs": 0.48,
+        "3-4 topic_adventure_pirates": 0.43, "5-6 topic_adventure_pirates": 0.41, "7-8 topic_adventure_pirates": 0.46, "9-10 topic_adventure_pirates": 0.52,
+        "3-4 topic_adventure_cars": 0.51, "5-6 topic_adventure_cars": 0.41, "7-8 topic_adventure_cars": 0.44, "9-10 topic_adventure_cars": 0.46,
+        "3-4 topic_adventure_princesses": 0.54, "5-6 topic_adventure_princesses": 0.40, "7-8 topic_adventure_princesses": 0.44, "9-10 topic_adventure_princesses": 0.48
     ]
 
     func testTheDefaultsStillMeasureTheOldWay() throws {
@@ -81,10 +82,7 @@ final class TopicDepthTests: XCTestCase {
             "topic_adventure_princesses"]
         for cell in try Self.shared.get().cells where worlds.contains(cell.topic) {
             let isShort = cell.topic == "topic_learning_sports" && cell.key.hasPrefix("3-4")
-            // 5-6 Korsanlar 4,9: oyuna katılmak ve sormak örgüleri sık çıkıyor,
-            // onların orta sayfaları dünyadan bağımsız.
-            let isAsking = cell.key == "5-6 topic_adventure_pirates"
-            let floor = cell.topic == "topic_adventure_wild" || isShort || isAsking ? 4.5 : 5.0
+            let floor = cell.topic == "topic_adventure_wild" || isShort ? 4.5 : 5.0
             XCTAssertGreaterThanOrEqual(cell.worldPages, floor, cell.key)
         }
     }

@@ -1,0 +1,100 @@
+{
+  "schemaVersion": 3,
+  "beat": "patient_wait",
+  "locale": "tr",
+  "ageBand": "3-4",
+  "onlyBlueprints": [
+    "bp_absence_waitingforowner_age3_001"
+  ],
+  "editorialNote": "Sahibini beklemek: aranan kişi de arıyordur, biri yerinde durmalı. Yalnızca bu örgünün satırları (30 Aralık 2026). Taslak, Batuhan okuyacak.",
+  "lengthClasses": {
+    "paired": "5-12 words"
+  },
+  "variants": [
+    {
+      "id": "pl3_wait_patient_wait_01",
+      "text": "\"Sahibi buraya döner,\" dedi {{child.name}}. Oturup beklediler.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl3_wait_patient_wait_01",
+      "lengthClass": "paired"
+    },
+    {
+      "id": "pl3_wait_patient_wait_02",
+      "text": "İkisi yere oturdu. Sahibi gelene kadar kalkmadılar.",
+      "requiredSlots": [],
+      "move": "pl3_wait_patient_wait_02",
+      "lengthClass": "paired"
+    },
+    {
+      "id": "pl3_wait_patient_wait_03",
+      "text": "{{child.name}} beklerken yere yuvarlaklar çizdi. Tam on tane.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl3_wait_patient_wait_03",
+      "lengthClass": "paired"
+    },
+    {
+      "id": "pl3_wait_patient_wait_04",
+      "text": "\"Bu kimin?\" diye seslendi {{child.name}}. Sonra oturup bekledi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl3_wait_patient_wait_04",
+      "lengthClass": "paired"
+    },
+    {
+      "id": "pl3_wait_patient_wait_05",
+      "text": "Bir yere gitmediler. Belki sahibi de onu arıyordu.",
+      "requiredSlots": [],
+      "move": "pl3_wait_patient_wait_05",
+      "lengthClass": "paired"
+    },
+    {
+      "id": "pl3_wait_patient_wait_06",
+      "text": "{{child.name}} bir o yana baktı, bir bu yana. Bekledi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl3_wait_patient_wait_06",
+      "lengthClass": "paired"
+    },
+    {
+      "id": "pl3_wait_patient_wait_07",
+      "text": "{{companion.name}} uykuya daldı. {{child.name}} yanında oturup nöbet tuttu.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl3_wait_patient_wait_07",
+      "lengthClass": "paired",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl3_wait_patient_wait_08",
+      "text": "\"Buradan ayrılmayalım,\" dedi {{companion.name}}. Yan yana beklediler.",
+      "requiredSlots": [
+        "companion.name"
+      ],
+      "move": "pl3_wait_patient_wait_08",
+      "lengthClass": "paired",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    }
+  ]
+}

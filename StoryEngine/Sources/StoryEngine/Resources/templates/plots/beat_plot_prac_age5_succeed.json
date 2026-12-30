@@ -1,0 +1,123 @@
+{
+  "schemaVersion": 3,
+  "beat": "succeed",
+  "locale": "tr",
+  "ageBand": "5-6",
+  "onlyBlueprints": [
+    "bp_threshold_practisefirst_age5_001"
+  ],
+  "editorialNote": "Önce alıştırma: eşik, düz yerde küçüğü çalışıldıktan sonra geçilir. Yalnızca bu örgünün satırları (30 Aralık 2026). Taslak, Batuhan okuyacak.",
+  "lengthClasses": {
+    "solo": "18-38 words"
+  },
+  "variants": [
+    {
+      "id": "pl5_prac_succeed_01",
+      "text": "Sıra gerçeğindeydi. {{child.name}} kollarını açtı, ileriye baktı, yürüdü. Yarısına gelince içinden saydığını duydu: dört, beş, altı. Altıncı adım öbür taraftaydı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl5_prac_succeed_01",
+      "lengthClass": "solo"
+    },
+    {
+      "id": "pl5_prac_succeed_02",
+      "text": "{{child.name}} gerçeğinin başında durdu ve şarkıyı söylemeye başladı. Şarkı bittiğinde karşıdaydı. {{companion.name}} nakaratı bu yandan söylüyordu, son dizede o da geçti.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl5_prac_succeed_02",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl5_prac_succeed_03",
+      "text": "Küçüğünde ne yaptıysa onu yaptı {{child.name}}. Önce baktı, sonra bastı. Öbür tarafa varınca arkasını döndü. Geçtiği yer, battaniye kadar olandan pek büyük görünmüyordu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl5_prac_succeed_03",
+      "lengthClass": "solo"
+    },
+    {
+      "id": "pl5_prac_succeed_04",
+      "text": "\"Çizgi yok burada,\" dedi {{companion.name}}. \"Ben onu görüyorum,\" dedi {{child.name}}. Olmayan çizginin üstünden dümdüz yürüdü. Çizgi, öbür tarafta bir taşın yanında bitti.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl5_prac_succeed_04",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl5_prac_succeed_05",
+      "text": "İlk adımda biraz sallandı. {{child.name}} bunu tanıyordu, çalışırken üç kere olmuştu. Kollarını açtı, düzeldi. Kalan adımları hiç sallanmadan attı ve karşıdan el salladı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl5_prac_succeed_05",
+      "lengthClass": "solo"
+    },
+    {
+      "id": "pl5_prac_succeed_06",
+      "text": "{{child.name}} geçti, geri geldi, bir daha geçti. Üçüncüsünde {{companion.name}} \"Yeter, artık gerçekten gidelim!\" dedi. {{child.name}} güldü. Öbür taraf, gezilecek yerlerle doluydu.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl5_prac_succeed_06",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl5_prac_succeed_07",
+      "text": "Bu kez yer daha genişti, ses daha çoktu. Ama adımlar aynı adımlardı. {{child.name}} altısını da sırayla attı. Yedinci adımı çoktan öbür tarafta, etrafa bakarken atmıştı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl5_prac_succeed_07",
+      "lengthClass": "solo"
+    },
+    {
+      "id": "pl5_prac_succeed_08",
+      "text": "{{child.name}} ile {{companion.name}} yan yana geçti. Kimse saymadı, kimse durmadı. Ortasında bir şey anlatmaya başladı {{child.name}}, sonunu öbür tarafta getirdi.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl5_prac_succeed_08",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    }
+  ]
+}

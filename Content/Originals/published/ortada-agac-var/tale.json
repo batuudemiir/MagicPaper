@@ -1,0 +1,32 @@
+{
+  "id": "F15E1FF5-B44E-5C01-9089-3F1FD3532AC2",
+  "slug": "ortada-agac-var",
+  "title": "Ortada Ağaç Var",
+  "mode": "adventure",
+  "format": "picture",
+  "ageMin": 7,
+  "ageMax": 8,
+  "minutes": 5,
+  "summary": "Mahalle sahasının tam ortasında bir dut ağacı vardır. Konuk takım, ağacın hangi takımda oynadığını sorar.",
+  "characters": [
+    "Naz",
+    "Toprak",
+    "Kerem",
+    "Kerem'in arkadaşı"
+  ],
+  "pages": [
+    "Dut Sokağı'nın futbol sahasında, tam ortada kocaman bir dut ağacı vardı.",
+    "Sokağın çocukları ona alışıktı.\n\nNaz topu gövdeye çarptırır, Toprak öbür yandan alırdı.",
+    "Cumartesi günü Tepe Mahallesi'nin takımı geldi. Kaptanları Kerem sahaya baktı.\n\n\"Ortada ağaç var,\" dedi.",
+    "Maç başladı. Kerem topun peşinden koştu, ağaca çarptı. Arkadaşı da Kerem'e çarptı.\n\nNaz golü attı.",
+    "İlk yarı üç sıfır bitti. \"Haksızlık,\" dedi Kerem.\n\n\"Siz bir kişi fazlasınız. Ağaç sizin takımda.\"",
+    "Naz ağaca baktı.\n\nÜç golün üçünde de top gövdeden dönmüştü.",
+    "\"Tamam,\" dedi. \"İkinci yarı ağaç sizde oynasın.\"\n\nKerem yedek formalarını gövdeye bağladı.",
+    "Naz ona nereye vuracağını da gösterdi. Kerem denedi.\n\nTop gövdeden döndü, tam ayağına geldi. Gol!",
+    "Skor üç üç oldu. Son dakikada Toprak topa bütün gücüyle vurdu.\n\nTop yükseldi, dalların arasında kaldı.",
+    "İki takım ağacın altında bekledi.\n\nÖnce bir yaprak düştü. Sonra iki dut.",
+    "Bir serçe havalandı, dal sallandı.\n\nTop indi, köke çarptı, yuvarlandı ve Kerem'in kalesine girdi.",
+    "\"Ağaç kendi kalemize attı!\" diye bağırdı Kerem. Sonra iki takım birlikte dut yedi.\n\nKerem formayı ağaçta bıraktı. \"Haftaya yine bizde oynayacak,\" dedi."
+  ],
+  "publishDate": "2026-12-30"
+}

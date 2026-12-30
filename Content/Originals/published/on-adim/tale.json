@@ -1,0 +1,31 @@
+{
+  "id": "FC0B1ED4-3EA3-597C-9EAA-79302EC738D9",
+  "slug": "on-adim",
+  "title": "On Adım",
+  "mode": "learning",
+  "format": "picture",
+  "ageMin": 5,
+  "ageMax": 6,
+  "minutes": 4,
+  "summary": "Böğürtlen reçelini ağaçtan on adım öteye gömer. Arkadaşları da on adım sayar ama reçeli bir türlü bulamaz.",
+  "characters": [
+    "Böğürtlen",
+    "Simit",
+    "Tarçın",
+    "Kestane",
+    "Yıldız"
+  ],
+  "pages": [
+    "Böğürtlen bir kavanoz reçeli çayıra gömdü.\n\nYerini bir kâğıda yazdı: \"Ağaçtan on adım.\"",
+    "Bir hafta sonra arkadaşlarının canı reçel istedi. Böğürtlen uyuyordu, onu uyandırmadılar.\n\nKâğıdı alıp ağaca gittiler.",
+    "Önce Simit saydı. Küçücük on adım attı.\n\nKazdılar, paslı bir kaşık çıktı.",
+    "\"Yanlış saydın,\" dedi Tarçın. O da on adım attı.\n\nKazdılar, eski bir top çıktı.",
+    "Sonra Kestane saydı. \"Sekiz, dokuz...\"\n\nOnuncu adımda Simit'in çukuruna düştü.",
+    "Yıldız on kere kanat çırptı, çayırın öbür ucuna kondu.\n\n\"Adım say, kanat değil!\" diye bağırdılar.",
+    "Çayır çukurla doldu. \"Böğürtlen yanlış yazmış,\" dedi Tarçın.\n\nYıldız ise yerdeki izlere bakıyordu. Simit'in izleri sık sık, Tarçın'ınkiler aralıklıydı.",
+    "Böğürtlen esneyerek geldi. Ağaçtan başladı, kocaman on adım attı.\n\nÖtekiler arkasından koştu.",
+    "Kazdı, kavanoz çıktı!\n\nSimit, Böğürtlen'in ayak izine oturdu. İçine sığdı.",
+    "Reçeli ekmeğe sürdüler. Yıldız kalemi aldı, kâğıttaki yazıyı düzeltti:\n\n\"Ağaçtan on Böğürtlen adımı.\""
+  ],
+  "publishDate": "2026-12-30"
+}

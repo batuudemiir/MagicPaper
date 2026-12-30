@@ -1,0 +1,132 @@
+{
+  "schemaVersion": 3,
+  "beat": "succeed",
+  "locale": "tr",
+  "ageBand": "3-4",
+  "onlyBlueprints": [
+    "bp_jobs_finishingit_age3_001"
+  ],
+  "editorialNote": "Yarım kalanı tamamlamak: usta bir kez gösterir, çocuk bozar ve yeniden yapar. Mekân açık hava da olabilir; masa, pencere, kapı yok. Yalnızca bu örgünün satırları (30 Aralık 2026). Taslak, Batuhan okuyacak.",
+  "lengthClasses": {
+    "solo": "10-24 words"
+  },
+  "variants": [
+    {
+      "id": "pl3_mend_succeed_01",
+      "text": "\"Bitti!\" dedi {{child.name}}. Eksik yer artık eksik değildi. {{companion.name}} eğilip baktı. \"Çok güzel olmuş,\" dedi.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl3_mend_succeed_01",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl3_mend_succeed_02",
+      "text": "Eksik yer doldu. Biraz eğriydi. {{child.name}} eğri yerini çok sevdi, onu {{companion.name}} için gösterdi.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl3_mend_succeed_02",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl3_mend_succeed_03",
+      "text": "{{child.name}} elini çekti ve baktı. Tamamdı! Şimdi baştan sona bütün görünüyordu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl3_mend_succeed_03",
+      "lengthClass": "solo"
+    },
+    {
+      "id": "pl3_mend_succeed_04",
+      "text": "Son bir dokunuş kaldı. Onu {{child.name}} yaptı. \"Oldu!\" dedi {{companion.name}} ve onu yukarı kaldırdı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl3_mend_succeed_04",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl3_mend_succeed_05",
+      "text": "{{child.name}} yapılan yere parmağıyla dokundu. Tutuyordu! Bir daha dokundu. Yine tutuyordu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl3_mend_succeed_05",
+      "lengthClass": "solo"
+    },
+    {
+      "id": "pl3_mend_succeed_06",
+      "text": "\"Hangisi benim yaptığım yer?\" dedi {{child.name}}. {{companion.name}} aradı, zor buldu. İkisi güldü.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl3_mend_succeed_06",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl3_mend_succeed_07",
+      "text": "{{child.name}} bitirince elleri kirlenmişti. {{companion.name}}'in elleri de öyleydi. Ortada ise bütün bir şey duruyordu.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl3_mend_succeed_07",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl3_mend_succeed_08",
+      "text": "İkisi geri çekilip baktı. Artık yarım değildi. \"Bunu biz yaptık,\" dedi {{child.name}}.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl3_mend_succeed_08",
+      "lengthClass": "solo"
+    }
+  ]
+}

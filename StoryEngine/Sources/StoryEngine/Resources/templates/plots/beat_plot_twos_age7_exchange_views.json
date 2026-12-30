@@ -1,0 +1,159 @@
+{
+  "schemaVersion": 3,
+  "beat": "exchange_views",
+  "locale": "tr",
+  "ageBand": "7-8",
+  "onlyBlueprints": [
+    "bp_misreading_twosides_age7_001"
+  ],
+  "editorialNote": "İki bakış: arkadaşın gördüğü çocuğunkini tamamlar. Yalnızca bu örgünün satırları (30 Aralık 2026). Taslak, Batuhan okuyacak.",
+  "lengthClasses": {
+    "solo": "18-38 words"
+  },
+  "variants": [
+    {
+      "id": "pl7_twos_exchange_views_01",
+      "text": "\"Sana göre ne oldu?\" diye sordu {{child.name}}. {{companion.name}} anlattı, kendi sırasıyla, ortasından başlayarak. {{child.name}} onu düzeltmedi. Bitince kendi gördüğünü ekledi. İki anlatımın birbirine değdiği bir yer vardı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl7_twos_exchange_views_01",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl7_twos_exchange_views_02",
+      "text": "{{child.name}} çömeldi, {{companion.name}}'in durduğu yerden baktı. Oradan her şey daha büyüktü. Az önce gözünden kaçan bir köşe şimdi tam karşısındaydı. \"Sen bunu mu diyordun?\" diye sordu.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl7_twos_exchange_views_02",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl7_twos_exchange_views_03",
+      "text": "{{companion.name}} yakından bakmıştı, {{child.name}} uzaktan. Biri küçük bir ayrıntıyı biliyordu, öbürü bütününü. Birbirlerine sırayla anlattılar. {{child.name}} yarıda durdu, çünkü ayrıntı tam bütünün boş yerine uyuyordu.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl7_twos_exchange_views_03",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl7_twos_exchange_views_04",
+      "text": "\"Ben kokusundan anladım,\" dedi {{companion.name}}. {{child.name}} koku diye bir ipucu olabileceğini hiç düşünmemişti. O da kendi ipucunu söyledi. Biri gözle bulmuştu, biri burunla. İkisi aynı yeri gösteriyordu.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl7_twos_exchange_views_04",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl7_twos_exchange_views_05",
+      "text": "{{child.name}} sandığı şeyi anlattı ve biraz utandı, çünkü anlattıkça tuhaf geldi. {{companion.name}} kendi sandığını anlattı. O daha da tuhaftı. İki tuhaf düşünceden ortaya aklı başında bir tane çıktı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl7_twos_exchange_views_05",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl7_twos_exchange_views_06",
+      "text": "\"Hayır,\" dedi {{companion.name}}. {{child.name}} kızacak oldu, sonra \"Neden hayır?\" diye sordu. {{companion.name}} nedenini söyledi. {{child.name}} onu dinlerken kendi düşüncesinin hangi yanının eksik olduğunu buldu.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl7_twos_exchange_views_06",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl7_twos_exchange_views_07",
+      "text": "Önce ikisi aynı anda konuştu, kimse kimseyi duymadı. Sonra {{child.name}} sustu. {{companion.name}} anlattı. Sıra {{child.name}}'e geldi, bu sefer daha az şey söyledi, çünkü çoğunu {{companion.name}} zaten söylemişti.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl7_twos_exchange_views_07",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl7_twos_exchange_views_08",
+      "text": "{{child.name}} yere gördüğünü çizdi. {{companion.name}} baktı ve çizimin yanına bir işaret ekledi. O işaret olunca çizim başka bir şeye dönüştü. İkisi başını yana eğip baktı, aynı yana.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl7_twos_exchange_views_08",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    }
+  ]
+}

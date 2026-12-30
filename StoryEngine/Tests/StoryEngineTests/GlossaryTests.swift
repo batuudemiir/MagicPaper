@@ -82,7 +82,8 @@ final class GlossaryTests: XCTestCase {
             }
             return CatalogTemplate(
                 id: template.id, role: template.role, realizesBeat: template.realizesBeat,
-                compatibleThemes: template.compatibleThemes, variants: variants, ageBand: template.ageBand, arc: template.arc)
+                compatibleThemes: template.compatibleThemes, variants: variants, ageBand: template.ageBand, arc: template.arc,
+                onlyBlueprints: template.onlyBlueprints)
         }
         let templates = full.templates.map(teach)
         return ContentCatalog(

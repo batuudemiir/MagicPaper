@@ -1,0 +1,29 @@
+{
+  "id": "BC71603C-B35C-5BA9-A08C-6CFC9813AB68",
+  "slug": "gunaydin-iyi-geceler",
+  "title": "Günaydın, İyi Geceler",
+  "mode": "bedtime",
+  "format": "picture",
+  "ageMin": 3,
+  "ageMax": 4,
+  "minutes": 3,
+  "summary": "Baykuş Yıldız, arkadaşları yatarken uyanır. Herkese günaydın der ama herkes ona iyi geceler der.",
+  "characters": [
+    "Yıldız",
+    "Simit",
+    "Tarçın",
+    "Kestane",
+    "Böğürtlen"
+  ],
+  "pages": [
+    "Güneş battı. Yıldız gözlerini açtı, kanatlarını gerdi.\n\n\"Günaydın!\" dedi.",
+    "Simit sepetine kıvrılmıştı.\n\n\"Günaydın değil,\" dedi. \"İyi geceler.\"",
+    "Tarçın dişlerini fırçalıyordu.\n\n\"İyi heceler,\" dedi köpüklü ağzıyla.",
+    "Kestane yaprakların altına girmişti.\n\nYıldız bir yaprak daha getirdi, tam tepesine koydu.",
+    "Böğürtlen çoktan uyumuştu. Bir ayağı kapıdan dışarı çıkmıştı.\n\nYıldız o ayağa bir çorap giydirdi.",
+    "Sonra Yıldız kahvaltısını yaptı.\n\nReçelli ekmeğini ay ışığında yedi.",
+    "Dalına kondu, kitabını açtı.\n\nArkadaşları uyanmasın diye sayfaları kanadının ucuyla çevirdi.",
+    "Güneş doğunca Yıldız esnedi. \"İyi geceler,\" dedi.\n\nDört arkadaşı aşağıdan fısıldadı: \"Günaydın.\""
+  ],
+  "publishDate": "2026-12-30"
+}
