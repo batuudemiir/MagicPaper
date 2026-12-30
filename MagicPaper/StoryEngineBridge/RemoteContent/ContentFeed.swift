@@ -121,6 +121,15 @@ struct FeedOriginal: Codable, Equatable {
         let sha256: String
     }
 
+    /// Tam sayfa resimli masalın bir sayfası (30 Aralık 2026). Dosya adı özetin
+    /// başını taşır: resim değişince adresi de değişir.
+    struct PageArt: Codable, Equatable {
+        let path: String
+        let sha256: String
+        let altText: String
+        let picture: StoryPagePicture
+    }
+
     let id: UUID
     let slug: String
     let title: String
@@ -135,6 +144,9 @@ struct FeedOriginal: Codable, Equatable {
     /// `yyyy-MM-dd`; o günden önce gösterilmez.
     let publishDate: String
     let cover: Cover
+    /// Boşsa masal yalnız metindir. Doluysa her sayfanın resmi vardır ve masal,
+    /// kapağı ve bütün sayfaları cihaza inmeden görünmez.
+    var art: [PageArt]? = nil
 
     /// Yayıncının yazdığı biçim: slug güvenli, kapak `originals/<slug>.jpg`.
     var isWellFormed: Bool {
@@ -142,11 +154,27 @@ struct FeedOriginal: Codable, Equatable {
             && cover.path == "originals/\(slug).jpg"
             && cover.sha256.count == 64 && cover.sha256.allSatisfy { $0.isHexDigit && !$0.isUppercase }
             && publishDate.range(of: #"^[0-9]{4}-[0-9]{2}-[0-9]{2}$"#, options: .regularExpression) != nil
-            && !pages.isEmpty && ageMin <= ageMax
+            && !pages.isEmpty && ageMin <= ageMax && isArtWellFormed
     }
 
+    private var isArtWellFormed: Bool {
+        guard let art else { return true }
+        return art.count == pages.count && art.enumerated().allSatisfy { index, page in
+            page.sha256.count == 64 && page.sha256.allSatisfy { $0.isHexDigit && !$0.isUppercase }
+                && page.path == "originals/\(slug)/page-\(String(format: "%02d", index + 1))-\(page.sha256.prefix(12)).jpg"
+                && !page.altText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+        }
+    }
+
+    /// Masalın cihazda durması gereken dosyaları: kapak, sonra sayfalar.
+    var files: [Cover] { [cover] + (art ?? []).map { Cover(path: $0.path, sha256: $0.sha256) } }
+
+    func matches(_ data: Data) -> Bool { cover.matches(data) }
+}
+
+extension FeedOriginal.Cover {
     func matches(_ data: Data) -> Bool {
-        SHA256.hash(data: data).map { String(format: "%02x", $0) }.joined() == cover.sha256
+        SHA256.hash(data: data).map { String(format: "%02x", $0) }.joined() == sha256
     }
 }
 

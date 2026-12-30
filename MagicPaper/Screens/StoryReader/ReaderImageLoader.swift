@@ -39,6 +39,12 @@ actor ReaderImageLoader {
         // Explicit namespace: bundled art never falls through to private story files.
         if fileName.hasPrefix("asset:") {
             let name = String(fileName.dropFirst("asset:".count))
+            // Cihaza inen resimli masal: dosya zaten özetiyle adlandırılmış.
+            if let url = OriginalPages.url(for: name) {
+                guard let page = ReaderImageLoader.downsample(url, to: targetPixelWidth) else { return nil }
+                store(page, key: key)
+                return page
+            }
             guard !name.isEmpty, let original = UIImage(named: name) else { return nil }
             let longest = max(original.size.width, original.size.height)
             guard longest > 0 else { return nil }

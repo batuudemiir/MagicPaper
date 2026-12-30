@@ -181,7 +181,9 @@ final class ClassicsLibrary: ObservableObject {
     // MARK: - Raflar
 
     func items(in shelf: ClassicShelf?, ageBand: MPAgeRange? = nil) -> [ClassicItem] {
-        var items = catalog.items(in: shelf) + originalItems(in: shelf)
+        // İnen yeni masal kendi rafının sonunda kaybolmasın.
+        var items = shelf == .orijinal ? originalItems(in: shelf) + catalog.items(in: shelf)
+            : catalog.items(in: shelf) + originalItems(in: shelf)
         // Fablların ayrı rafı yok, hayvan masallarının yanında durur (30 Aralık 2026).
         if shelf == .hayvanlar {
             let here = Set(items.map(\.id))

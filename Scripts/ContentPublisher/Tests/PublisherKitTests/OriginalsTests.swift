@@ -258,4 +258,70 @@ final class OriginalsTests: XCTestCase {
         _ = try publish()
         XCTAssertFalse(FileManager.default.fileExists(atPath: stale.path))
     }
+
+    // MARK: - İnen resimli masallar (30 Aralık 2026)
+
+    private func writePictureDraft(_ slug: String = "fener-masali", delivery: String? = "download", pictures: Int = 3) throws {
+        try writeDraft(try Self.tale(slug) {
+            $0["format"] = "picture"; $0["delivery"] = delivery; $0["minutes"] = 1
+            $0["pages"] = [Self.page(8), Self.page(8), Self.page(8)]
+        })
+        let folder = Repo(root: temp).originalDrafts.appendingPathComponent(slug)
+        let images = folder.appendingPathComponent("illustrations")
+        try FileManager.default.createDirectory(at: images, withIntermediateDirectories: true)
+        let pages: [[String: Any]] = (1...pictures).map {
+            ["page": $0, "file": String(format: "page-%02d.jpg", $0), "altText": "Sayfa \($0).",
+             "picture": ["ink": "dark", "text": "top", "textEdge": 0.4]]
+        }
+        try JSONSerialization.data(withJSONObject: ["pages": pages]).write(to: folder.appendingPathComponent("illustrations.json"))
+        for page in 1...pictures {
+            try (Self.jpeg + Data([UInt8(page)])).write(to: images.appendingPathComponent(String(format: "page-%02d.jpg", page)))
+        }
+    }
+
+    func testADownloadedTaleCarriesEveryPagePictureInTheFeed() throws {
+        let repo = Repo(root: temp)
+        try writePictureDraft()
+        try OriginalLibrary.approve(slug: "fener-masali", repo: repo)
+        let (feed, _, _) = try publish()
+        let art = try XCTUnwrap(feed.originals?.first?.art)
+        XCTAssertEqual(art.count, 3)
+        for (index, page) in art.enumerated() {
+            let data = try Data(contentsOf: repo.content.appendingPathComponent(page.path))
+            XCTAssertEqual(data, Self.jpeg + Data([UInt8(index + 1)]))
+            XCTAssertEqual(page.sha256, Digest.sha256(data))
+            XCTAssertEqual(page.path, "originals/fener-masali/page-0\(index + 1)-\(page.sha256.prefix(12)).jpg")
+            XCTAssertEqual(page.picture.textEdge, 0.4)
+        }
+    }
+
+    func testATaleThatShipsWithTheAppSendsNoPagePictures() throws {
+        let repo = Repo(root: temp)
+        try writePictureDraft(delivery: nil)
+        try OriginalLibrary.approve(slug: "fener-masali", repo: repo)
+        let (feed, _, _) = try publish()
+        XCTAssertNil(feed.originals?.first?.art)
+        XCTAssertFalse(FileManager.default.fileExists(atPath: repo.hostedOriginals.appendingPathComponent("fener-masali").path))
+        // Resimler onayla birlikte taşınır.
+        XCTAssertTrue(FileManager.default.fileExists(
+            atPath: repo.originalsPublished.appendingPathComponent("fener-masali/illustrations/page-03.jpg").path))
+    }
+
+    func testADownloadedTaleWithAMissingPictureIsRefused() throws {
+        try writePictureDraft(pictures: 2)
+        XCTAssertTrue(OriginalLibrary.check(slug: "fener-masali", repo: Repo(root: temp))
+            .contains { $0.contains("3 sayfaya 2 resim") })
+    }
+
+    func testAReplacedPagePictureLeavesHosting() throws {
+        let repo = Repo(root: temp)
+        try writePictureDraft()
+        try OriginalLibrary.approve(slug: "fener-masali", repo: repo)
+        let old = try XCTUnwrap(try publish().feed.originals?.first?.art?.first)
+        try (Self.jpeg + Data([9])).write(to: repo.originalsPublished.appendingPathComponent("fener-masali/illustrations/page-01.jpg"))
+        let new = try XCTUnwrap(try publish().feed.originals?.first?.art?.first)
+        XCTAssertNotEqual(old.path, new.path)
+        XCTAssertFalse(FileManager.default.fileExists(atPath: repo.content.appendingPathComponent(old.path).path))
+        XCTAssertTrue(FileManager.default.fileExists(atPath: repo.content.appendingPathComponent(new.path).path))
+    }
 }

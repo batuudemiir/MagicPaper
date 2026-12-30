@@ -78,6 +78,7 @@ struct RemoteContentStore: Sendable {
         static let signature = "feed.json.sig"
         static let staged = "catalog-staged.json"
         static let active = "catalog-active.json"
+        static let installedOriginals = "originals-installed.json"
     }
 
     // MARK: Feed
@@ -141,6 +142,70 @@ struct RemoteContentStore: Sendable {
         for name in names where !slugs.contains(String(name.dropLast(".jpg".count))) || !name.hasSuffix(".jpg") {
             try? FileManager.default.removeItem(at: originalsDirectory.appendingPathComponent(name))
         }
+    }
+
+    // MARK: Resimli Original'ler
+
+    /// `OriginalPages/<slug>/<özetin başı>.jpg`: resimli masalın kapağı ve sayfaları.
+    /// Dosya ancak özeti tutunca yazılır, yani varsa doğrudur. Ad özetten geldiği için
+    /// masalın eski ve yeni hali yan yana durabilir.
+    private var pagesDirectory: URL { directory.appendingPathComponent("OriginalPages", isDirectory: true) }
+
+    func originalFileURL(slug: String, sha256: String) -> URL {
+        pagesDirectory.appendingPathComponent(slug, isDirectory: true).appendingPathComponent("\(sha256.prefix(12)).jpg")
+    }
+
+    func hasOriginalFile(slug: String, sha256: String) -> Bool {
+        FileManager.default.fileExists(atPath: originalFileURL(slug: slug, sha256: sha256).path)
+    }
+
+    func saveOriginalFile(_ data: Data, slug: String, sha256: String) throws {
+        try ensureDirectory()
+        let url = originalFileURL(slug: slug, sha256: sha256)
+        try FileManager.default.createDirectory(at: url.deletingLastPathComponent(), withIntermediateDirectories: true)
+        try data.write(to: url, options: [.atomic, .completeFileProtectionUntilFirstUserAuthentication])
+    }
+
+    func hasAllFiles(of original: FeedOriginal) -> Bool {
+        original.files.allSatisfy { hasOriginalFile(slug: original.slug, sha256: $0.sha256) }
+    }
+
+    /// Bütün dosyaları inmiş resimli masallar, okundukları halleriyle. Akış bir masalı
+    /// değiştirirse yenisi tamamlanana kadar çocuk bunu okur.
+    var installedOriginals: [FeedOriginal] {
+        guard let data = read(Name.installedOriginals) else { return [] }
+        return ((try? JSONDecoder().decode([FeedOriginal].self, from: data)) ?? []).filter(\.isWellFormed)
+    }
+
+    func saveInstalledOriginals(_ originals: [FeedOriginal]) throws {
+        try write(JSONEncoder().encode(originals), Name.installedOriginals)
+    }
+
+    /// `originals`'ın kullanmadığı her sayfa dosyası silinir.
+    func removeOriginalFiles(keeping originals: [FeedOriginal]) {
+        let manager = FileManager.default
+        let keep = Dictionary(originals.map { ($0.slug, Set($0.files.map { "\($0.sha256.prefix(12)).jpg" })) },
+                              uniquingKeysWith: { $0.union($1) })
+        for slug in (try? manager.contentsOfDirectory(atPath: pagesDirectory.path)) ?? [] {
+            let folder = pagesDirectory.appendingPathComponent(slug, isDirectory: true)
+            guard let names = keep[slug] else {
+                try? manager.removeItem(at: folder)
+                continue
+            }
+            for name in (try? manager.contentsOfDirectory(atPath: folder.path)) ?? [] where !names.contains(name) {
+                try? manager.removeItem(at: folder.appendingPathComponent(name))
+            }
+        }
+    }
+
+    /// Masal resimleri telefonun son yerini doldurmasın.
+    static let minimumFreeBytes: Int64 = 1_000_000_000
+
+    static func deviceHasRoom() -> Bool {
+        let home = URL(fileURLWithPath: NSHomeDirectory())
+        guard let free = try? home.resourceValues(forKeys: [.volumeAvailableCapacityForImportantUsageKey])
+            .volumeAvailableCapacityForImportantUsage else { return true }
+        return free >= minimumFreeBytes
     }
 
     // MARK: Files
