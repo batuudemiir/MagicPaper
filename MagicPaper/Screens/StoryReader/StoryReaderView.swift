@@ -768,8 +768,7 @@ struct StoryReaderView: View {
     private func toggleFavorite() {
         let now = favorites.toggle(story.id)
         MPHaptics.tap()
-        app.showToast(now ? "Favorilere eklendi" : "Favorilerden çıkarıldı",
-                      symbol: "heart.fill")
+        app.showToast(ListemWords.toast(now), symbol: now ? "heart.fill" : "minus")
         scheduleAutoHide()
     }
 

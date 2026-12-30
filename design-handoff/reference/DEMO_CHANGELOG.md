@@ -1,3 +1,9 @@
+### 2026-12-30 · claude/project-thread-e6nf1p · Listem Kitaplık'ta
+
+- Kalbe basılan her kitap (kendi masalı, masal, seri) Kitaplık'taki Listem sırasında durur, son eklenen önde; duvarda yinelenmez. Basılı tutunca ya da masal sayfasındaki kalple çıkar. Kendi masallarındaki "Favori" de artık Listem.
+- Masallar'ın listesi çocuk başına; eski kalpler korunur.
+- Başka sekmeden açılan masal ya da seride "Geri" o sekmeye döner. Arama telefona inen masalları da bulur. Kelimeler'in boş hâli kelimelerin nasıl geldiğini doğru söyler.
+
 ### 2026-12-30 · claude/project-thread-5nxail · Sonraki resimli masallar telefona iner
 
 - Uygulamadaki 31 resimli masal içinde kalır. `"delivery": "download"` taşıyan yeni masallar Wi-Fi'da bir kez iner, cihazda kalır ve internetsiz açılır (Batuhan'ın kararı, 30 Aralık).

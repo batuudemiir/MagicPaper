@@ -183,9 +183,7 @@ struct HomeView: View {
     /// Arama Masallar'da odakla açılır.
     private func openSearch() {
         MPHaptics.tap()
-        app.router.tab = .gunluk
-        app.router.masallarPath = [.search]
-        app.router.searchReturnsHome = true
+        app.router.openTales([.search])
     }
 
     /// Açık çocuğun kademesi; profil yokken okuyan çocuğun düzeni.
@@ -465,10 +463,9 @@ struct HomeView: View {
             app.router.masallarPath = []
         }) {
             HomeShelfRow(items: shelf, ink: ink) { item in
-                app.router.tab = .gunluk
                 switch item {
-                case .tale(let tale): app.router.masallarPath = [.tale(tale.id)]
-                case .series(let series, _): app.router.masallarPath = [.series(series.id)]
+                case .tale(let tale): app.router.openTales([.tale(tale.id)])
+                case .series(let series, _): app.router.openTales([.series(series.id)])
                 }
             }
         }

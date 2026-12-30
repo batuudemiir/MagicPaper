@@ -569,7 +569,7 @@ final class LibraryCutoverTests: XCTestCase {
     func testBeforeCutoverFavoritesStayInUserDefaults() throws {
         let first = story("Bir")
         try seedLegacy(stories: [first])
-        let favorites = MPFavorites(library: LibraryShelf(defaults: defaults, migration: try launch()))
+        let favorites = MPFavorites(library: LibraryShelf(defaults: defaults, migration: try launch()), defaults: defaults)
 
         favorites.toggle(first.id)
 
@@ -581,7 +581,7 @@ final class LibraryCutoverTests: XCTestCase {
         let second = story("İki")
         try cutOver([first, second], favorites: [first.id.uuidString])
         let migration = try launch()
-        let favorites = MPFavorites(library: LibraryShelf(defaults: defaults, migration: migration))
+        let favorites = MPFavorites(library: LibraryShelf(defaults: defaults, migration: migration), defaults: defaults)
         XCTAssertTrue(favorites.contains(first.id))
 
         XCTAssertTrue(favorites.toggle(second.id))

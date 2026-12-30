@@ -15,7 +15,7 @@ enum LocalDataEraser {
     /// The family's UserDefaults keys that are not per child.
     static let defaultsKeys = [
         "stories", "user_profiles", "current_profile_id",
-        "mp_favoriteStoryIDs", "mp_readDays", "mp_readSeconds",
+        "mp_favoriteStoryIDs", MPFavorites.addedKey, "mp_readDays", "mp_readSeconds",
         "mp_approvedStoryIDs", "mp_classicTodayID", "mp_classicTodayDay", MPWelcome.pendingKey,
         MPWelcome.continueAfterSignInKey, MPWelcome.signInFirstKey, FirstRunView.firstStoryIDKey,
     ]
@@ -51,6 +51,7 @@ enum LocalDataEraser {
         ReadingEventQueue.eraseAll()
         DailyStoryManager.shared.eraseReadingState()
         LibraryPersistence.eraseAll()
+        MPFavorites.shared.reload()
         for folder in engineFolders {
             if let url = StoryEngineStorage.directory(folder) { try? FileManager.default.removeItem(at: url) }
         }

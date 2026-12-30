@@ -66,7 +66,7 @@ Her şeyin tek adı var; ekran, bildirim ve belge aynı adı kullanır.
 | Odam | Çocuğun sekmesi (eski Profil, kodda `KidCornerView`) | Profil, Benim köşem |
 | Seri masal | Beş bölümlük devam eden masal | Okuma serisi için "seri" |
 | Üst üste gün | Ard arda okunan günler (`MPStreak`) | Seri, streak, okuma serisi |
-| Favorilerim | Kalbe eklenen masallar | Listem |
+| Listem | Kalbe eklenen masallar, Kitaplık'ta (30 Aralık 2026, Batuhan) | Favoriler, Favorilerim |
 | Kahraman | Çocuğun görselli masallardaki çizimi | |
 | Kendi masalını yaz | Masallar'daki masal yazma çağrısı | Kahramanı sen ol |
 | Yıldız kumbarası | Yıldız sayısının durduğu yer | Puan, para |

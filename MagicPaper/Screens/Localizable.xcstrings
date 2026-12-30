@@ -3306,26 +3306,6 @@
         }
       }
     },
-    "Favorilerden çıkar": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Remove from favourites"
-          }
-        }
-      }
-    },
-    "Favorilere ekle": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Add to favourites"
-          }
-        }
-      }
-    },
     "Fiyat alınamadı": {
       "localizations": {
         "en": {
@@ -9298,6 +9278,56 @@
           "stringUnit": {
             "state": "translated",
             "value": "Your profile is updated"
+          }
+        }
+      }
+    },
+    "Listem": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "My list"
+          }
+        }
+      }
+    },
+    "Listeme ekle": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add to my list"
+          }
+        }
+      }
+    },
+    "Listemden çıkar": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remove from my list"
+          }
+        }
+      }
+    },
+    "Listene eklendi, Kitaplık'ta": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Added to your list, in the Library"
+          }
+        }
+      }
+    },
+    "Listenden çıkarıldı": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Removed from your list"
           }
         }
       }
