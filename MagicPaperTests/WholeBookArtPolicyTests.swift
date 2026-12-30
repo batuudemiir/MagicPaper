@@ -84,7 +84,8 @@ final class WholeBookArtPolicyTests: XCTestCase {
         var objectBooks: [String: Int] = [:]
         for id in policy.blueprintIDs {
             let blueprint = try XCTUnwrap(catalog.blueprints.first { $0.id.rawValue == id })
-            for index in 0..<100 {
+            // The pool grows, so one close-up line comes up more rarely: 300 books, not 100.
+            for index in 0..<300 {
                 let composed = try OfflineStoryComposer().compose(blueprint: blueprint, catalog: catalog,
                     intent: OfflineStoryIntent(childName: "Deniz", seed: String(format: "whole-book-art-v1-%03d", index),
                         mode: .adventure, ageBand: AgeBand(lowerBound: 5, upperBound: 6)))
