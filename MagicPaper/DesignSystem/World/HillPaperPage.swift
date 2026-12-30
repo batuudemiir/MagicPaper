@@ -146,6 +146,7 @@ struct HillPaperPage<Header: View, Stage: View, Content: View>: View {
                             .background(MP.C.Room.paper)
                     }
                     .id(Self.top)
+                    .environment(\.pageGutter, gutter)
                 }
                 .ignoresSafeArea(edges: [.top, .horizontal])
                 .onChange(of: scroll) { _, request in

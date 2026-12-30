@@ -45,7 +45,7 @@ struct LibraryView: View {
         HillPaperPage(sky: RoomSky(color: MP.C.Pages.library),
                       sceneHeight: Self.scene, apron: 8, spacing: MPSpacing.xxxl,
                       // Son sıra yüzen alt çubuğun arkasında kalmasın.
-                      bottomPadding: GunlukLayout.bottomClearance, rises: true, scroll: scroll) {
+                      bottomPadding: GunlukLayout.bottomClearance, column: PageWidth.shelfColumn, rises: true, scroll: scroll) {
             titleBar
         } scene: { stage in
             LibraryHillScene(book: hillBook, stage: stage, isZoomSource: !isSearching && halfRead != nil,
@@ -133,6 +133,7 @@ struct LibraryView: View {
         VStack(alignment: .leading, spacing: MPSpacing.md) {
             if searching || !query.isEmpty {
                 LibrarySearchField(text: $query, focused: $searchFocused)
+                    .frame(maxWidth: PageWidth.textColumn)
                     .id(Self.searchAnchor)
                     .transition(reduceMotion ? .opacity : .mpSearchGrow)
             }
@@ -162,7 +163,7 @@ struct LibraryView: View {
     private static let landingHeight: Double = 220
 
     private func covers(_ items: [LibraryItem]) -> some View {
-        LibraryCoverGrid(items: items, pageWidth: width, wide: true,
+        LibraryCoverGrid(items: items, pageWidth: width, column: PageWidth.shelfColumn, wide: true,
                          open: { open($0) }, menu: { quickActions($0) }, tone: shelfTone)
     }
 

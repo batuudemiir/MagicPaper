@@ -67,6 +67,18 @@ final class PageWidthTests: XCTestCase {
         }
     }
 
+    /// Raf, arama ve "Daha çok masal": telefonda iki sütun, en büyük yazıda tek.
+    func testShelfPagesKeepTwoBooksOnPhonesAndAddMoreOnWideScreens() {
+        for page in phones {
+            XCTAssertEqual(PageWidth.bookColumns(content: page - 40, largeText: false), 2, "\(page)")
+            XCTAssertEqual(PageWidth.bookColumns(content: page - 40, largeText: true), 1, "\(page)")
+        }
+        XCTAssertEqual(PageWidth.bookColumns(content: 629, largeText: false), 3)
+        XCTAssertEqual(PageWidth.bookColumns(content: 704, largeText: false), 4)
+        XCTAssertEqual(PageWidth.bookColumns(content: 920, largeText: false), 5)
+        XCTAssertEqual(PageWidth.bookColumns(content: 920, largeText: true), 3)
+    }
+
     /// Tepenin 285 birim üstündeki en yüksek bulut da ekranda kalır.
     func testCloudsStayOnScreenWhenTheScreenIsWide() {
         for size in [CGSize(width: 466, height: 678), CGSize(width: 669, height: 951), CGSize(width: 951, height: 669),

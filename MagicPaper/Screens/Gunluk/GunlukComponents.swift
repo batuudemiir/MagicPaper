@@ -239,6 +239,7 @@ struct GunlukRow<Content: View>: View {
     var spacing: CGFloat = 14
     var inset: CGFloat? = nil
     @ViewBuilder let content: () -> Content
+    @Environment(\.pageGutter) private var gutter
 
     var body: some View {
         if let inset {
@@ -251,11 +252,11 @@ struct GunlukRow<Content: View>: View {
         } else {
             ScrollView(.horizontal, showsIndicators: false) {
                 LazyHStack(alignment: .top, spacing: spacing) { content() }
-                    .padding(.horizontal, MPSpacing.screenH)
+                    .padding(.horizontal, gutter)
                     .padding(.vertical, MPSpacing.xxs)
             }
             .scrollClipDisabled()
-            .padding(.horizontal, -MPSpacing.screenH)
+            .padding(.horizontal, -gutter)
         }
     }
 }

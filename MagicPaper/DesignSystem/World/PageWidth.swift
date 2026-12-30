@@ -24,6 +24,11 @@ enum PageWidth {
         return largeText ? (count + 1) / 2 : count
     }
 
+    /// Raf ve arama sayfalarının kapakları: iri kapaklar gibi, ama telefonda en büyük yazıda tek sütun.
+    static func bookColumns(content: CGFloat, largeText: Bool) -> Int {
+        largeText && content < 500 ? 1 : coverColumns(content: content, largeText: largeText, big: true)
+    }
+
     static func coverWidth(page: CGFloat, column: CGFloat, gap: CGFloat, largeText: Bool, big: Bool = false) -> CGFloat {
         let content = max(0, page - 2 * gutter(page, column: column))
         let count = CGFloat(coverColumns(content: content, largeText: largeText, big: big))
