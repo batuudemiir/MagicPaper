@@ -94,7 +94,7 @@ struct ReaderChrome: View {
                     HStack(spacing: MPSpacing.xs) {
                         if showsFavorite {
                             roundButton(isFavorite ? "heart.fill" : "heart",
-                                        label: isFavorite ? "Favorilerden çıkar" : "Favorilere ekle",
+                                        label: ListemWords.action(isFavorite),
                                         tint: isFavorite ? theme.highlight : theme.foreground, action: onToggleFavorite)
                         }
                         Button(action: onOpenSettings) {

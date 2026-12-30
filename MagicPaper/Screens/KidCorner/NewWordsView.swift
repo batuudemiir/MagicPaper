@@ -23,7 +23,7 @@ struct NewWordsView: View {
             } else if isReady {
                 VStack(spacing: MPSpacing.md) {
                     MascotTouch(mascot: .reading, width: 150)
-                    HillWords(title: "Henüz kelime yok", note: "Masalda altı noktalı bir kelimeye dokun, buraya gelsin.") {
+                    HillWords(title: "Henüz kelime yok", note: "Okuduğun masallardaki yeni kelimeler burada toplanır.") {
                         HillMainButton(title: "Masal yaz") { app.startStoryCreation() }
                     }
                 }
