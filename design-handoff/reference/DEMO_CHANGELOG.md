@@ -1,3 +1,7 @@
+### 2026-12-30 · claude/project-thread-5nxail · Karar: bütün masallar uygulamanın içinde
+
+- Masallar Firebase'e konmaz, maliyet yaratır (Batuhan). Yeni resimli masallar da uygulamayla gelir. PR 126'nın indirme yolu kodda kapalı durur; yalnız belgeler değişti.
+
 ### 2026-12-30 · claude/project-thread-5nxail · Sonraki resimli masallar telefona iner
 
 - Uygulamadaki 31 resimli masal içinde kalır. `"delivery": "download"` taşıyan yeni masallar Wi-Fi'da bir kez iner, cihazda kalır ve internetsiz açılır (Batuhan'ın kararı, 30 Aralık).

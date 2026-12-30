@@ -100,7 +100,10 @@ Original yokken akışta `originals` anahtarı hiç yazılmaz. Eski uygulamalar 
 
 ## İnen resimli masallar (30 Aralık 2026)
 
-Karar (Batuhan): uygulamadaki 31 resimli masal içinde kalır, sonrakiler telefona iner. Masal her açılışta
+**Kullanılmıyor (Batuhan, 30 Aralık 2026 16:28):** masallar Firebase'e konmaz, maliyet yaratır; hepsi uygulamanın
+içinde gelir. Yeni masala `"delivery"` yazılmaz. Aşağıdaki yol kodda hazır ama kapalı durur.
+
+Nasıl çalışır: masal her açılışta
 internetten gelmez; **bir kez** iner, cihazda kalır ve uçak modunda açılır.
 
 - Kaynak: `Content/Originals/published/<slug>/tale.json` içinde `"format": "picture"` ve `"delivery": "download"`.
