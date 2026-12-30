@@ -81,10 +81,13 @@ Kod: `DesignSystem/MPSound.swift`. Dosyalar kodla sentezlenir, lisans gerekmez: 
 |---|---|---|
 | `mp_ending` | Üç nota yukarı | Gündüz masal sonu |
 | `mp_earned` | İki kısa nota | Yeni rozet |
-| `mp_ready` | İki nota | Masal ciltlendi |
+| `mp_ready` | İki nota (ElevenLabs) | Masal ciltlendi |
 | `mp_page`, `_2`, `_3` | Çok kısık kâğıt hışırtısı, üç benzeri sırayla | Sayfa çevrilince |
 | `mp_sticker` | Kâğıttan soyulma ve "pıt" | Çıkartma albüme yapışınca |
 | `mp_pick` | Küçük "pıt" | Abonelik ekranında plan değişince |
+| `mp_paywall` | Kısık kâğıt hışırtısı | Abonelik ekranı açılınca |
+| `mp_paywall_music` | 24 saniyelik kısık döngü, elektro piyano ve yumuşak zemin | Abonelik ekranı açıkken; kapanınca söner, telefonda başka ses çalıyorsa başlamaz |
+| `mp_retry` | İki yumuşak vuruş (ElevenLabs) | Oyunda yanlış yer ya da ezgi, "bir daha" |
 | `mp_premium` | Kâğıt, üç nota yukarı | Premium açılınca ya da geri yüklenince |
 | `mp_notify_story.caf` | Kâğıt, iki nota yukarı | Masal saati bildirimi |
 | `mp_notify_trial.caf` | Tek nota | Deneme bitiyor bildirimi |
@@ -92,7 +95,7 @@ Kod: `DesignSystem/MPSound.swift`. Dosyalar kodla sentezlenir, lisans gerekmez: 
 
 Perde-anlam haritası (Faz 13, sabit): bütün notalar Sol majör pentatonik (G5-G6). Yukarı giden nota "tamamlandı, kazanıldı" der; aşağı inen nota yok, çünkü hiçbir şey kaybedilmez. Ragi notasız bir cıvıltı, kâğıt notasız bir hışırtı. Hafif stereo: sayfa biraz solda, kazanılan öğe biraz sağda (Odam sekmesine uçar). Dokunsal desenler yalnızca iki anda: sayfa (`mp_page.ahap`) ve masal sonu (`mp_ending.ahap`, sesin üç notasıyla aynı ritim).
 
-Kurallar: sessize alma anahtarına uyar, başka uygulamanın sesini kesmez, uyku vaktinde ve masal okunurken çalmaz, Ayarlar'da "Sesler" ile kapanır. Bildirimlerin kendi sesi var (30 Aralık 2026, Batuhan); telefon sessizdeyse çalmaz. Abonelik ekranı açılırken, vazgeçince ve hatada ses yok; her düğmeye ses konmaz, orada titreşim yeter.
+Kurallar: sessize alma anahtarına uyar, başka uygulamanın sesini kesmez, uyku vaktinde ve masal okunurken çalmaz, Ayarlar'da "Sesler" ile kapanır. Bildirimlerin kendi sesi var (30 Aralık 2026, Batuhan); telefon sessizdeyse çalmaz. Abonelikte vazgeçince ve hatada ses yok; her düğmeye ses konmaz, orada titreşim yeter. **App Store'dan önce:** `mp_ready` ve `mp_retry` ElevenLabs üretimi, yazılı onay gelmezse `python3 Tools/make_ui_sounds.py --replace-elevenlabs` bizim karşılıklarını yazar.
 
 ## Önizleme
 

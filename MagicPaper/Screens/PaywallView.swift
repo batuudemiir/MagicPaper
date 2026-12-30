@@ -109,7 +109,10 @@ struct PaywallView: View {
         .task {
             revenueCat.fetchOfferings()
             MPSound.warmUp([.pick, .premium])
+            MPSound.play(.paywall)
+            MPSound.startMusic(.paywallMusic)
         }
+        .onDisappear { MPSound.stopLoop(fadeOut: 0.6) }
     }
 
     // MARK: - Başlık (C)
@@ -285,8 +288,9 @@ struct PaywallView: View {
         }
     }
 
-    /// Yalnız abonelik gerçekten açılınca. Ekran açılırken, vazgeçince ve hatada ses yok.
+    /// Yalnız abonelik gerçekten açılınca. Vazgeçince ve hatada ses yok.
     private func celebrate() {
+        MPSound.stopLoop(fadeOut: 0.3)
         MPHaptics.success()
         MPSound.play(.premium)
     }

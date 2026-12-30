@@ -55,7 +55,10 @@ struct SyllableGameStage: View {
         withAnimation(motion) { fits = game.put(stone) }
         guard let fits else { return }
         hints = !fits
-        guard fits else { return host.say(StoryGameCopy.bridgeOther, again: true) }
+        guard fits else {
+            MPSound.play(.retry)
+            return host.say(StoryGameCopy.bridgeOther, again: true)
+        }
         host.settle(.earned)
         host.say(StoryGameCopy.spoken(game.syllables[stone]), again: true)
         guard game.isWordDone else { return }

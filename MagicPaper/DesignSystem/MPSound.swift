@@ -5,7 +5,7 @@ import UserNotifications
 /// Uygulamanın kısa sesleri (Faz 4). Tek çağrı yüzeyi, `MPHaptics` gibi.
 ///
 /// Ses az ve anlamlı: masal sonu, kazanılan öğe, ciltlenen masal, sayfa ve Ragi'nin
-/// selamı, abonelikte plan seçimi ve Premium. Dosyalar `Tools/make_ui_sounds.py`
+/// selamı, abonelik ekranı. Dosyalar `Tools/make_ui_sounds.py`
 /// (yumuşak synth ve kâğıt) ve `Tools/make_ragi_sounds.py` ile üretilir.
 /// - Sessize alma anahtarına uyar (`ambient`) ve başka uygulamanın sesini kesmez.
 /// - Uyku vaktinde ve masal okunurken çalmaz.
@@ -34,6 +34,11 @@ enum MPSound {
         case pick = "mp_pick"
         case premium = "mp_premium"
         case sticker = "mp_sticker"
+        /// Abonelik ekranı: açılıştaki hışırtı ve arkadaki kısık döngü.
+        case paywall = "mp_paywall"
+        case paywallMusic = "mp_paywall_music"
+        /// Oyunda bir daha dene.
+        case retry = "mp_retry"
         case ragi = "mp_ragi"
         case lamp = "mp_lamp"
         case twinkle = "mp_twinkle"
@@ -45,6 +50,9 @@ enum MPSound {
         case bellMid = "mp_bell_mid"
         case bellHigh = "mp_bell_high"
 
+        /// Döngüler PCM: AAC başına ve sonuna boşluk ekler, dikiş duyulur.
+        var fileExtension: String { self == .forestAmbience || self == .paywallMusic ? "wav" : "m4a" }
+
         /// -1 sol, 1 sağ. Hafif tutulur: kulaklıkta bile yön değil, his.
         var pan: Float {
             switch self {
@@ -52,7 +60,7 @@ enum MPSound {
             case .earned: 0.2
             case .bellLow: -0.2
             case .bellHigh: 0.2
-            case .ending, .ready, .pick, .premium, .sticker, .ragi, .lamp, .twinkle, .name, .welcome, .forestAmbience, .bellMid: 0
+            case .ending, .ready, .pick, .premium, .sticker, .paywall, .paywallMusic, .retry, .ragi, .lamp, .twinkle, .name, .welcome, .forestAmbience, .bellMid: 0
             }
         }
     }
@@ -168,6 +176,12 @@ enum MPSound {
         beginLoop(cue, player)
     }
 
+    /// Müzik: kullanıcının kendi şarkısı ya da podcast'i çalıyorsa üstüne binmez.
+    static func startMusic(_ cue: Cue) {
+        guard !AVAudioSession.sharedInstance().secondaryAudioShouldBeSilencedHint else { return }
+        startLoop(cue)
+    }
+
     private static func beginLoop(_ cue: Cue, _ player: AVAudioPlayer) {
         onAudio(player) {
             $0.numberOfLoops = -1
@@ -245,6 +259,6 @@ enum MPSound {
     }
 
     static func fileURL(for cue: Cue) -> URL? {
-        Bundle.main.url(forResource: cue.rawValue, withExtension: cue == .forestAmbience ? "wav" : "m4a")
+        Bundle.main.url(forResource: cue.rawValue, withExtension: cue.fileExtension)
     }
 }

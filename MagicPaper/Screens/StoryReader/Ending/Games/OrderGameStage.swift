@@ -63,7 +63,7 @@ struct OrderGameStage: View {
             host.say(StoryGameCopy.orderMixed)
             host.after(MP.M.StoryGameBeat.look) {
                 withAnimation(motion) { game.dropMisplaced() }
-                MPSound.play(.page)
+                MPSound.play(.retry)
             }
         case .done:
             hop.jump(space.length(16))

@@ -9,6 +9,7 @@ en gür 60 ms'ye göre eşitlenir: bildirim gür, ara yüz kısık. Kurallar: do
 """
 import os
 import subprocess
+import sys
 import tempfile
 import wave
 
@@ -55,8 +56,6 @@ SOUNDS = {
     "mp_ending": (lambda:oda(koy(2.2,*nota(G5,B5,D6,d=1.5,son=3.2,ad=.19),(.38,syn(67,1.7,2,6,2.6,.03),.4),(.38,syn(74,1.7,2,6,2.6,.03),.3))), -18),
     # Rozet ya da süs kazanıldı.
     "mp_earned": (lambda:oda(koy(1.2,*nota(B5,E6,d=.9,son=5.5,ad=.10))), -20),
-    # Masal ciltlendi.
-    "mp_ready": (lambda:oda(koy(1.5,(0,kagit(.2,1500,8000,.8),.25),*[(t+.16,s,g) for t,s,g in nota(D6,G6,d=1.1,son=4.5,ad=.13)],(.29,syn(67,1.1,2,6,4),.35))), -20),
     # Sayfa çevrildi. Üç benzer hışırtı: art arda aynısı duyulmaz.
     "mp_page": (lambda:koy(.42,(0,kagit(.34,1500,7500,.62),1),(.30,gur(.05,500,1800)*np.exp(-T(.05)*70),.8)), -35),
     "mp_page_2": (lambda:koy(.42,(0,kagit(.30,1500,7500,.62),1),(.30,gur(.05,500,1800)*np.exp(-T(.05)*70),.8)), -35),
@@ -71,6 +70,18 @@ SOUNDS = {
     "mp_notify_story": (lambda:oda(koy(1.5,(0,kagit(.16,1800,9000,.85),.35),(.15,syn(G5,.9,9,8,5),1),(.33,syn(D6,1.1,9,8,4),1.05),(.33,syn(67,1.1,3,6,4),.35))), -15),
     # Deneme bitiyor bildirimi.
     "mp_notify_trial": (lambda:oda(koy(1.0,(0,syn(D6,.8,6,9,6),1),(0,syn(74,.8,3,8,6),.4))), -17),
+    # Abonelik ekranı açıldı.
+    "mp_paywall": (lambda:oda(koy(1.1,(0,kagit(.3,1300,7000,.6),.5),(.22,syn(74,.8,2,6,4.5,.05),.35),(.22,syn(79,.8,2,6,4.5,.05),.25))), -33),
+}
+
+# Batuhan bu ikisinde (ve PR 128'den sonra Listem kalbinde) ElevenLabs sesini seçti
+# (30 Aralık 2026). ElevenLabs çocuk uygulaması için yazılı onay vermeden App Store'a
+# çıkamaz; onay gelmezse `--replace-elevenlabs` bizim karşılıklarını yazar.
+OWN_VERSIONS = {
+    # Masal ciltlendi.
+    "mp_ready": (lambda:oda(koy(1.5,(0,kagit(.2,1500,8000,.8),.25),*[(t+.16,s,g) for t,s,g in nota(D6,G6,d=1.1,son=4.5,ad=.13)],(.29,syn(67,1.1,2,6,4),.35))), -20),
+    # Oyunda bir daha dene.
+    "mp_retry": (lambda:oda(koy(.6,(0,syn(A5,.28,3,14,12),.7),(.13,syn(A5,.4,3,14,9),.55))), -30),
 }
 
 
@@ -96,8 +107,9 @@ def finished(x, level):
 
 
 def main():
+    chosen = OWN_VERSIONS if "--replace-elevenlabs" in sys.argv else SOUNDS
     with tempfile.TemporaryDirectory() as scratch:
-        for name, (make, level) in SOUNDS.items():
+        for name, (make, level) in chosen.items():
             y = finished(make(), level)
             source = os.path.join(scratch, name + ".wav")
             with wave.open(source, "wb") as f:
