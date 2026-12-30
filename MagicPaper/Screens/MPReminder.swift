@@ -116,7 +116,7 @@ enum MPReminder {
             content.title = "Masal saati"
             let isTonight = calendar.isDate(evening, inSameDayAs: now)
             content.body = body(childName: childName, tonightTitle: isTonight ? tonightTitle : nil)
-            content.sound = .default
+            content.sound = MPSound.Notice.story.sound
             let when = calendar.dateComponents([.year, .month, .day, .hour, .minute], from: evening)
             center.add(UNNotificationRequest(
                 identifier: identifier(for: evening, calendar: calendar),

@@ -1,10 +1,12 @@
 import AVFoundation
 import UIKit
+import UserNotifications
 
 /// Uygulamanın kısa sesleri (Faz 4). Tek çağrı yüzeyi, `MPHaptics` gibi.
 ///
 /// Ses az ve anlamlı: masal sonu, kazanılan öğe, ciltlenen masal, sayfa ve Ragi'nin
-/// selamı. Dosyalar `Tools/make_ragi_sounds.py` ile üretilir.
+/// selamı, abonelikte plan seçimi ve Premium. Dosyalar `Tools/make_ui_sounds.py`
+/// (yumuşak synth ve kâğıt) ve `Tools/make_ragi_sounds.py` ile üretilir.
 /// - Sessize alma anahtarına uyar (`ambient`) ve başka uygulamanın sesini kesmez.
 /// - Uyku vaktinde ve masal okunurken çalmaz.
 /// - Kullanıcı `MPSettingsStore.sounds` ile kapatır.
@@ -25,6 +27,13 @@ enum MPSound {
         case earned = "mp_earned"
         case ready = "mp_ready"
         case page = "mp_page"
+        /// Aynı hışırtının iki benzeri: `play(.page)` üçünü sırayla çalar.
+        case page2 = "mp_page_2"
+        case page3 = "mp_page_3"
+        /// Abonelik ekranında plan seçimi.
+        case pick = "mp_pick"
+        case premium = "mp_premium"
+        case sticker = "mp_sticker"
         case ragi = "mp_ragi"
         case lamp = "mp_lamp"
         case twinkle = "mp_twinkle"
@@ -39,14 +48,28 @@ enum MPSound {
         /// -1 sol, 1 sağ. Hafif tutulur: kulaklıkta bile yön değil, his.
         var pan: Float {
             switch self {
-            case .page: -0.15
+            case .page, .page2, .page3: -0.15
             case .earned: 0.2
             case .bellLow: -0.2
             case .bellHigh: 0.2
-            case .ending, .ready, .ragi, .lamp, .twinkle, .name, .welcome, .forestAmbience, .bellMid: 0
+            case .ending, .ready, .pick, .premium, .sticker, .ragi, .lamp, .twinkle, .name, .welcome, .forestAmbience, .bellMid: 0
             }
         }
     }
+
+    /// Bildirim sesleri: uygulama çalmaz, iOS çalar (`UNNotificationSound`).
+    /// Linear PCM .caf olmalı; dosya bulunmazsa iOS kendi sesini çalar.
+    enum Notice: String, CaseIterable {
+        case story = "mp_notify_story.caf"
+        case trial = "mp_notify_trial.caf"
+
+        var sound: UNNotificationSound { UNNotificationSound(named: UNNotificationSoundName(rawValue)) }
+    }
+
+    private static var pageTurns = 0
+
+    /// Saf karar: kaçıncı çevirmede hangi sayfa sesi.
+    nonisolated static func pageCue(turn: Int) -> Cue { [.page, .page2, .page3][turn % 3] }
 
     private static var players: [Cue: AVAudioPlayer] = [:]
     /// Arka planda hazırlanan sesler: aynı dosya iki kez açılmaz.
@@ -73,8 +96,13 @@ enum MPSound {
         enabled && !bedtime && !speaking
     }
 
-    static func play(_ cue: Cue) {
+    static func play(_ requested: Cue) {
         guard isAllowed else { return }
+        var cue = requested
+        if cue == .page {
+            cue = pageCue(turn: pageTurns)
+            pageTurns += 1
+        }
         prepareSession()
         guard let player = players[cue] else {
             // Henüz hazır değil: dosya arka planda açılır, hazır olunca çalar.

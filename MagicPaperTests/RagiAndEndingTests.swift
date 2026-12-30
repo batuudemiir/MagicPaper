@@ -1,3 +1,4 @@
+import AVFoundation
 import XCTest
 @testable import MagicPaper
 
@@ -55,6 +56,21 @@ final class RagiAndEndingTests: XCTestCase {
         for cue in MPSound.Cue.allCases {
             XCTAssertNotNil(MPSound.fileURL(for: cue), cue.rawValue)
         }
+    }
+
+    /// iOS bildirimde yalnız Linear PCM (ve benzeri) ile 30 saniyeden kısa dosyayı çalar;
+    /// dosya paketin kökünde değilse sessizce kendi sesine döner.
+    func testNotificationSoundsAreInTheBundleAsPCM() throws {
+        for notice in MPSound.Notice.allCases {
+            let url = try XCTUnwrap(Bundle.main.url(forResource: notice.rawValue, withExtension: nil), notice.rawValue)
+            let file = try AVAudioFile(forReading: url)
+            XCTAssertEqual(file.fileFormat.streamDescription.pointee.mFormatID, kAudioFormatLinearPCM)
+            XCTAssertLessThan(Double(file.length) / file.fileFormat.sampleRate, 30)
+        }
+    }
+
+    func testPageSoundsTakeTurns() {
+        XCTAssertEqual((0..<4).map { MPSound.pageCue(turn: $0) }, [.page, .page2, .page3, .page])
     }
 
     func testTalkPromptsAreTwoStableAndDifferent() {

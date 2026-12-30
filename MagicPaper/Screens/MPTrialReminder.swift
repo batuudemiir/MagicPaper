@@ -30,7 +30,7 @@ enum MPTrialReminder {
         let content = UNMutableNotificationContent()
         content.title = "Deneme süren bitiyor"
         content.body = body(trialEnd: trialEnd)
-        content.sound = .default
+        content.sound = MPSound.Notice.trial.sound
         let when = Calendar.current.dateComponents([.year, .month, .day, .hour, .minute], from: fire)
         // Aynı kimlik eskisinin yerine geçer: plan her güncellemede tek kalır.
         try? await center.add(UNNotificationRequest(

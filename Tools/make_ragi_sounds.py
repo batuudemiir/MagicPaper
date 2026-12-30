@@ -105,14 +105,7 @@ def normalized(signal, peak_db):
 G5, B5, D6, E6, G6 = 783.99, 987.77, 1174.66, 1318.51, 1567.98
 
 SOUNDS = {
-    # Masal sonu: üç nota yukarı, sonuncusu kalır.
-    "mp_ending": (room(place([(0, kalimba(G5)), (0.13, kalimba(B5)), (0.26, kalimba(D6, 1.1, 1.1))], 1.4)), -9),
-    # Kazanılan tek öğe (yıldız, rozet): tek küçük nota.
-    "mp_earned": (room(kalimba(E6, 0.5)), -13),
-    # Masal ciltlendi: iki nota.
-    "mp_ready": (room(place([(0, kalimba(D6, 0.7)), (0.11, kalimba(G6, 0.8))], 0.95)), -11),
-    # Sayfa çevrildi: duyulur duyulmaz.
-    "mp_page": (paper(), -24),
+    # Masal sonu, rozet, hazır ve sayfa sesleri: Tools/make_ui_sounds.py.
     # Ragi selam verir.
     "mp_ragi": (room(place([(0, chirp(620, 940, 0.2, trill=34)), (0.2, chirp(820, 1120, 0.14))], 0.42), wet=0.1), -14),
 }

@@ -75,19 +75,24 @@ Yeni poz ya da gerçekten yeni çizim gerekirse illüstratör işi. Büst pozlar
 
 ## Ses
 
-Kod: `DesignSystem/MPSound.swift`. Dosyalar kodla sentezlenir: `Tools/make_ragi_sounds.py`, lisans gerekmez.
+Kod: `DesignSystem/MPSound.swift`. Dosyalar kodla sentezlenir, lisans gerekmez: ara yüz ve bildirim `Tools/make_ui_sounds.py` (yumuşak synth ve kâğıt), Ragi, açılış ve oyun zilleri `Tools/make_ragi_sounds.py`.
 
 | Ses | Ne | Nerede |
 |---|---|---|
-| `mp_ending` | Kalimba, üç nota yukarı | Gündüz masal sonu |
-| `mp_earned` | Tek nota | Yeni rozet |
+| `mp_ending` | Üç nota yukarı | Gündüz masal sonu |
+| `mp_earned` | İki kısa nota | Yeni rozet |
 | `mp_ready` | İki nota | Masal ciltlendi |
-| `mp_page` | Çok kısık kâğıt hışırtısı | Sayfa çevrilince |
+| `mp_page`, `_2`, `_3` | Çok kısık kâğıt hışırtısı, üç benzeri sırayla | Sayfa çevrilince |
+| `mp_sticker` | Kâğıttan soyulma ve "pıt" | Çıkartma albüme yapışınca |
+| `mp_pick` | Küçük "pıt" | Abonelik ekranında plan değişince |
+| `mp_premium` | Kâğıt, üç nota yukarı | Premium açılınca ya da geri yüklenince |
+| `mp_notify_story.caf` | Kâğıt, iki nota yukarı | Masal saati bildirimi |
+| `mp_notify_trial.caf` | Tek nota | Deneme bitiyor bildirimi |
 | `mp_ragi` | Küçük mırıltı | İlk açılış, Ragi'ye dokununca |
 
 Perde-anlam haritası (Faz 13, sabit): bütün notalar Sol majör pentatonik (G5-G6). Yukarı giden nota "tamamlandı, kazanıldı" der; aşağı inen nota yok, çünkü hiçbir şey kaybedilmez. Ragi notasız bir cıvıltı, kâğıt notasız bir hışırtı. Hafif stereo: sayfa biraz solda, kazanılan öğe biraz sağda (Odam sekmesine uçar). Dokunsal desenler yalnızca iki anda: sayfa (`mp_page.ahap`) ve masal sonu (`mp_ending.ahap`, sesin üç notasıyla aynı ritim).
 
-Kurallar: sessize alma anahtarına uyar, başka uygulamanın sesini kesmez, uyku vaktinde ve masal okunurken çalmaz, Ayarlar'da "Sesler" ile kapanır. Bildirimle ses gönderilmez.
+Kurallar: sessize alma anahtarına uyar, başka uygulamanın sesini kesmez, uyku vaktinde ve masal okunurken çalmaz, Ayarlar'da "Sesler" ile kapanır. Bildirimlerin kendi sesi var (30 Aralık 2026, Batuhan); telefon sessizdeyse çalmaz. Abonelik ekranı açılırken, vazgeçince ve hatada ses yok; her düğmeye ses konmaz, orada titreşim yeter.
 
 ## Önizleme
 
