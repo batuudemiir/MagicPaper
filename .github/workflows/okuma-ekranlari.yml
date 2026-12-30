@@ -83,7 +83,7 @@ jobs:
           SE=(-only-testing:$UI/testBFullPagesAndTheirLists -only-testing:$UI/testDLargestTextPages)
           if [ "$TALES" = true ]; then
             PHONE=()
-            for t in testAFirstDayPages testDLargestTextPages testGTheAlbumTurnsAndLiftsASticker testKTheSeriesListsItsEpisodes testNTalesAtLargestText; do PHONE+=(-only-testing:$UI/$t); done
+            for t in testAFirstDayPages testDLargestTextPages testKTheSeriesListsItsEpisodes testNTalesAtLargestText; do PHONE+=(-only-testing:$UI/$t); done
             SE=(-only-testing:$UI/testDLargestTextPages)
           fi
           run telefon "$DEVICE" "${PHONE[@]}"

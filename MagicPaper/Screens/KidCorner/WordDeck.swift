@@ -9,6 +9,7 @@ struct WordDeck: View {
     let speakingID: String?
     let onListen: (MPVocabulary.CollectedWord) -> Void
 
+    @Environment(\.dynamicTypeSize) private var typeSize
     @State private var drag: CGFloat = 0
     @State private var width: CGFloat = 340
     @State private var leaving = false
@@ -32,7 +33,12 @@ struct WordDeck: View {
                     .transition(.identity)
                     .offset(x: drag)
                     .rotationEffect(.degrees(Double(drag / max(width, 1)) * 14), anchor: .bottom)
-                    .simultaneousGesture(swipe, including: words.count > 1 ? .all : .subviews)
+                    // En büyük yazıda sayfa kayar; kart parmağı tutmaz, düğme yeter.
+                    .mpGesture(swipe, including: words.count > 1 && !typeSize.isAccessibilitySize ? .all : .subviews,
+                               simultaneous: true) {
+                        // Sayfa kaydırması jesti keserse kart yan durmasın.
+                        if drag != 0, !leaving { withAnimation(MP.M.gated(MP.M.spring)) { drag = 0 } }
+                    }
             }
             .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { width = $0 }
             if words.count > 1 {

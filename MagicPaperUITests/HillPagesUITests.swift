@@ -16,6 +16,11 @@ final class HillPagesUITests: XCTestCase {
         let app = XCUIApplication()
         app.launchArguments = ["-mpDemo", "YES", "-mpDemoWorld", world, "-mpHomeScene", "gunduz"] + arguments
         app.launch()
+        // Örnek çocuk ilk açılışta kurulur ve çocuk değişince açık sayfa kapanır: ikinci açılış sayfayı açar.
+        if !app.staticTexts[title].firstMatch.waitForExistence(timeout: 25) {
+            app.terminate()
+            app.launch()
+        }
         XCTAssertTrue(app.staticTexts[title].firstMatch.waitForExistence(timeout: 40), "\(title) açılmadı")
         sleep(3)
         return app
@@ -58,6 +63,12 @@ final class HillPagesUITests: XCTestCase {
             app.swipeUp(velocity: .slow)
             sleep(1)
             snap("buyuk-\(name)-asagi")
+            if name == "newWords" {
+                // Kart parmağı tutmaz: düğme alt çubuğun üstüne kadar kayar.
+                app.swipeUp()
+                let next = app.buttons["Sıradaki kelime"], bar = app.kidTab("Kitaplık")
+                XCTAssertLessThanOrEqual(next.frame.maxY, bar.frame.minY)
+            }
         }
     }
 
@@ -199,10 +210,15 @@ final class HillPagesUITests: XCTestCase {
         let first = button(app, startsWith: "Klasikler rafı")
         XCTAssertTrue(first.waitForExistence(timeout: 5))
         app.swipeUp(velocity: .slow)
-        for _ in 0..<4 where !button(app, startsWith: "Seriler rafı").isHittable {
-            button(app, startsWith: "Hayvanlar rafı").swipeLeft()
+        let last = button(app, startsWith: "Seriler rafı"), width = app.windows.firstMatch.frame.width
+        for _ in 0..<4 {
+            if last.exists, last.frame.maxX < width { break }
+            // Parmak satırın ortasında sola gider; düğmenin kendisi ekrandan çıkmış olabilir.
+            let row = app.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: width * 0.8, dy: first.frame.midY))
+            row.press(forDuration: 0.05, thenDragTo: row.withOffset(CGVector(dx: -width * 0.6, dy: 0)))
+            sleep(1)
         }
-        button(app, startsWith: "Seriler rafı").tap()
+        last.tap()
         XCTAssertTrue(button(app, startsWith: "Nasreddin Hoca").waitForExistence(timeout: 10))
         scrollAndTap(app, "Nasreddin Hoca")
         XCTAssertTrue(button(app, startsWith: "1. fıkra").waitForExistence(timeout: 10))

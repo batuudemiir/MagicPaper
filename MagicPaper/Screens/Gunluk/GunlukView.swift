@@ -30,7 +30,7 @@ struct GunlukView: View {
         let stage = RoomStage(width: width, scene: Self.sky, apron: 0)
         return HillPaperPage(sky: RoomSky(color: MP.C.Pages.tales), sceneHeight: Self.sky, spacing: MPSpacing.xxxl,
                              bottomPadding: GunlukLayout.bottomClearance, rises: true, scroll: scroll) {
-            VStack(spacing: MPSpacing.md) {
+            VStack(alignment: .leading, spacing: MPSpacing.md) {
                 titleBar
                 OriginalsLogo()
             }
@@ -130,9 +130,11 @@ private struct OriginalsRow: View {
     let unit: CGFloat
 
     private static let width: CGFloat = 136
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
-        let card = (Self.width * unit).rounded()
+        // Büyük yazıda kapak genişler: altındaki adın kelimeleri bölünmez.
+        let card = typeSize.isAccessibilitySize ? (pageWidth * 0.72).rounded() : (Self.width * unit).rounded()
         ScrollView(.horizontal, showsIndicators: false) {
             LazyHStack(alignment: .top, spacing: MPSpacing.sm) {
                 ForEach(items) { OriginalBook(item: $0, width: card, pageWidth: pageWidth) }
