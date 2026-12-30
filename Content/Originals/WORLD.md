@@ -225,8 +225,17 @@ Tek masallık kişiler (29 Aralık 2026). Yalnız tam sayfa resimli masallarda, 
 ### Nehir
 - Bir Kişi Eksik. Beş altı yaşında; uzun koyu kahverengi atkuyruğu, turuncu tişört, kot tulum.
 
-### Nehir'in ailesi
-- Bir Kişi Eksik. Babaannesi gri topuzlu, leylak hırkalı. Dedesi beyaz sakallı, kahverengi yelekli. Annesi kızıl saçlı, yeşil elbiseli. Babası siyah saçlı, mavi kareli gömlekli.
+### Nehir'in babaannesi
+- Bir Kişi Eksik. Gri topuzlu, leylak hırkalı.
+
+### Nehir'in dedesi
+- Bir Kişi Eksik. Beyaz sakallı, kahverengi yelekli.
+
+### Nehir'in annesi
+- Bir Kişi Eksik. Kızıl saçlı, yeşil elbiseli.
+
+### Nehir'in babası
+- Bir Kişi Eksik. Siyah saçlı, mavi kareli gömlekli.
 
 ### Pamuk
 - Bir Kişi Eksik. Kırmızı ipli beyaz keçi. Şapka yer, her fotoğrafa girer.
@@ -238,7 +247,10 @@ Tek masallık kişiler (29 Aralık 2026). Yalnız tam sayfa resimli masallarda, 
 - Ortada Ağaç Var. Sekiz yaşında; ince, düz kumral saçlı, sarı tişört, yeşil şort. Dut Sokağı takımından.
 
 ### Kerem
-- Ortada Ağaç Var. Sekiz yaşında; kısa siyah saç, kırmızı forma, beyaz şort. Tepe Mahallesi takımının kaptanı. Takım arkadaşı uzun sarı örgülü bir kız.
+- Ortada Ağaç Var. Sekiz yaşında; kısa siyah saç, kırmızı forma, beyaz şort. Tepe Mahallesi takımının kaptanı.
+
+### Kerem'in arkadaşı
+- Ortada Ağaç Var. Kerem'in takımından, uzun sarı örgülü bir kız.
 
 ## Ton
 

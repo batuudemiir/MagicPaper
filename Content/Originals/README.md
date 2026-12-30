@@ -79,4 +79,11 @@ Kapak promptları `cover-prompt.json` içinde, kullanılan araç built-in `image
 
 Resim 2:3 dik, en az 1264×1904 JPEG. Telefon ortadaki yaklaşık %69 genişliği gösterir, iPad üstten ve alttan
 azıcık keser; önemli hiçbir şey kenarda durmaz, yazının geleceği yer sade kalır. Kitabın bütün sayfaları aynı düzendedir.
+
+## İnen masallar (30 Aralık 2026)
+
+`tale.json`'da `"delivery": "download"`: masal uygulamaya girmez, `content-publisher publish` onu akışa koyar,
+telefon bir kez indirir ve sonra internetsiz açar. Yalnız `"format": "picture"` masallarda. Alanı taşımayan masal
+uygulamanın içinde gelir; bugünkü resimli masalların hepsi öyle. Ayrıntı: `docs/REMOTE_CONTENT.md`.
+
 Başka yayıncının resimli kitabı `Content/Classics/art/<slug>/` altında aynı dosya düzenini kullanır.

@@ -98,6 +98,27 @@ Uygulama kapağı indirir ve imzalı özetle karşılaştırır; tutmayan kapağ
 Original yokken akışta `originals` anahtarı hiç yazılmaz. Eski uygulamalar anahtarı yok sayar;
 `schemaVersion` artmaz.
 
+## İnen resimli masallar (30 Aralık 2026)
+
+Karar (Batuhan): uygulamadaki 31 resimli masal içinde kalır, sonrakiler telefona iner. Masal her açılışta
+internetten gelmez; **bir kez** iner, cihazda kalır ve uçak modunda açılır.
+
+- Kaynak: `Content/Originals/published/<slug>/tale.json` içinde `"format": "picture"` ve `"delivery": "download"`.
+  `build_classics_catalog.py` bu masalı uygulamaya koymaz; `publish` metni, kapağı ve sayfa resimlerini akışa koyar.
+- Sayfa resmi `content/originals/<slug>/page-NN-<özetin ilk 12 hanesi>.jpg`. Resim değişince adı da değişir.
+  SHA-256'sı imzalı akıştadır; tutmayan dosya yazılmaz.
+- Masal ancak kapağı ve **bütün** sayfaları inince rafa çıkar. Yarım kalan, sonraki çalışmada kaldığı dosyadan sürer.
+- Yalnız ücretsiz sayılan bağlantıda iner: hücresel ağda, kişisel erişim noktasında ve Az Veri modunda beklenir.
+- Telefonda 1 GB'tan az yer varsa inmez.
+- Yayında bir masal değişirse, yenisi tamamen inene kadar çocuk cihazdaki eskisini okur.
+- Akıştan çıkarılan masal bir sonraki yenilemede telefondan da silinir.
+- Uygulamayla gelen masal akışta olsa da indirilmez.
+- Oyun kelimesi (`game_words.json`) uygulamayla gelir; inen masalda hece oyunu çıkmaz, öbür oyunlar çıkar.
+
+**Trafik.** Resimli masal ortalama 4,5 MB. Firebase Hosting'in ücretsiz sınırı ayda 10 GB aktarımdır; aşılınca site
+ay sonuna kadar kapanır (Blaze planında aşan her GB 0,15 dolar). İlk inen masal yayımlanmadan önce plan seçilmeli.
+Kaynak: https://firebase.google.com/docs/hosting/usage-quotas-pricing (30 Aralık 2026'da okundu).
+
 ## Masallar sekmesinde haftalık seçki
 
 Firebase CLI site listesinde proje ve Hosting sitesi `magicpaper-393a7-f2d31`.

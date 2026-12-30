@@ -7,13 +7,19 @@ import StoryEngine
 final class StubContentProtocol: URLProtocol {
     nonisolated(unsafe) static var responses: [String: (status: Int, body: Data)] = [:]
     nonisolated(unsafe) static var requests: [URL] = []
+    /// İsteklerin kendisi: ağ kısıtları başlıkta değil, istekte durur.
+    nonisolated(unsafe) static var asked: [URLRequest] = []
+    private static let lock = NSLock()
 
     override class func canInit(with request: URLRequest) -> Bool { true }
     override class func canonicalRequest(for request: URLRequest) -> URLRequest { request }
 
     override func startLoading() {
         guard let url = request.url else { return }
+        Self.lock.lock()
         Self.requests.append(url)
+        Self.asked.append(request)
+        Self.lock.unlock()
         guard let response = Self.responses[url.path] else {
             client?.urlProtocol(self, didFailWithError: URLError(.notConnectedToInternet))
             return
@@ -68,6 +74,23 @@ struct TestPublisher {
                             cover: .init(path: "originals/\(slug).jpg", sha256: digest))
     }
 
+    /// Her sayfasının kendi resmi olan masal, sunulacak dosyalarıyla.
+    static func pictureBook(_ slug: String, day: String = "2026-10-01", seed: UInt8 = 1, id: UUID = UUID())
+        -> (tale: FeedOriginal, files: [String: Data]) {
+        func digest(_ data: Data) -> String { SHA256.hash(data: data).map { String(format: "%02x", $0) }.joined() }
+        let cover = Data([0xFF, 0xD8, 0xFF, 0xE0, 0, seed])
+        var tale = original(slug, cover: cover, day: day, id: id)
+        var files = [tale.cover.path: cover]
+        tale.art = tale.pages.indices.map { index in
+            let data = Data([0xFF, 0xD8, 0xFF, 0xE0, UInt8(index + 1), seed])
+            let path = "originals/\(slug)/page-\(String(format: "%02d", index + 1))-\(digest(data).prefix(12)).jpg"
+            files[path] = data
+            return .init(path: path, sha256: digest(data), altText: "Sayfa \(index + 1).",
+                         picture: .init(ink: .dark, text: .top, textEdge: 0.4, focusX: 0.5))
+        }
+        return (tale, files)
+    }
+
     static func reference(for package: Data, version: String = "2.1.1") -> CatalogPackageRef {
         let digest = SHA256.hash(data: package).map { String(format: "%02x", $0) }.joined()
         return CatalogPackageRef(version: version, schemaVersion: ContentPackage.currentSchemaVersion,
@@ -117,6 +140,7 @@ final class RemoteContentTests: XCTestCase {
         defaults = UserDefaults(suiteName: suite)
         StubContentProtocol.responses = [:]
         StubContentProtocol.requests = []
+        StubContentProtocol.asked = []
     }
 
     override func tearDown() async throws {
@@ -128,9 +152,11 @@ final class RemoteContentTests: XCTestCase {
 
     private var config: RemoteContentConfig { RemoteContentConfig.make(base: root, key: publisher.publicKeyBase64)! }
 
-    private func service(now: @escaping () -> Date = Date.init) -> RemoteContentService {
+    private func service(now: @escaping () -> Date = Date.init, isBundled: @escaping (UUID) -> Bool = { _ in false },
+                         hasRoom: @escaping () -> Bool = { true }) -> RemoteContentService {
         RemoteContentService(config: config, store: store, session: StubContentProtocol.session(),
-                             defaults: defaults, now: now, bundledCatalog: { TestPackages.bundled })
+                             defaults: defaults, now: now, bundledCatalog: { TestPackages.bundled },
+                             isBundled: isBundled, hasRoom: hasRoom)
     }
 
     private func serve(_ feed: Data, signature: Data? = nil) {
@@ -499,5 +525,168 @@ final class RemoteContentTests: XCTestCase {
 
         StubContentProtocol.responses = [:]
         XCTAssertEqual(service().originals.map(\.slug), ["fener"])
+    }
+
+    // MARK: - İnen resimli masallar (30 Aralık 2026)
+
+    private func serve(files: [String: Data]) {
+        for (path, data) in files { StubContentProtocol.responses["/content/" + path] = (200, data) }
+    }
+
+    private func serve(_ version: Int, _ tales: [FeedOriginal]) {
+        serve(TestPublisher.feedData(version: version, stories: [], originals: tales))
+    }
+
+    func testAPictureBookIsDownloadedOnceAndOpensOffline() async throws {
+        let book = TestPublisher.pictureBook("fener")
+        serve(1, [book.tale])
+        serve(files: book.files)
+        await service().refresh()
+
+        // Uçak modu: hiçbir adres cevap vermiyor, uygulama yeniden açılıyor.
+        StubContentProtocol.responses = [:]
+        StubContentProtocol.requests = []
+        let offline = service()
+        XCTAssertEqual(offline.originals, [book.tale])
+        await offline.refresh()
+        XCTAssertEqual(offline.originals, [book.tale])
+        for file in book.tale.files {
+            let url = store.originalFileURL(slug: "fener", sha256: file.sha256)
+            XCTAssertTrue(file.matches(try Data(contentsOf: url)))
+        }
+
+        // İnmiş masal yeniden istenmez.
+        serve(1, [book.tale])
+        serve(files: book.files)
+        StubContentProtocol.requests = []
+        await offline.refresh()
+        XCTAssertFalse(StubContentProtocol.requests.contains { $0.path.hasSuffix(".jpg") })
+    }
+
+    func testAHalfDownloadedPictureBookStaysHiddenAndResumes() async {
+        let book = TestPublisher.pictureBook("fener")
+        serve(1, [book.tale])
+        serve(files: book.files)
+        let last = "/content/" + book.tale.art![2].path
+        StubContentProtocol.responses[last] = nil
+        let content = service()
+        await content.refresh()
+        XCTAssertEqual(content.originals, [])
+        XCTAssertEqual(service().originals, [])
+
+        serve(files: book.files)
+        StubContentProtocol.requests = []
+        await content.refresh()
+        XCTAssertEqual(content.originals, [book.tale])
+        XCTAssertEqual(StubContentProtocol.requests.map(\.path).filter { $0.hasSuffix(".jpg") }, [last])
+    }
+
+    func testABrokenPageHoldsBackOnlyItsOwnBook() async {
+        let bad = TestPublisher.pictureBook("bozuk", day: "2026-10-02", seed: 1)
+        let good = TestPublisher.pictureBook("saglam", day: "2026-10-01", seed: 2)
+        serve(1, [bad.tale, good.tale])
+        serve(files: bad.files)
+        serve(files: good.files)
+        StubContentProtocol.responses["/content/" + bad.tale.art![0].path] = (200, Data([0xFF, 0xD8]))
+        let content = service()
+        await content.refresh()
+        XCTAssertEqual(content.originals, [good.tale])
+        XCTAssertFalse(store.hasOriginalFile(slug: "bozuk", sha256: bad.tale.art![0].sha256))
+    }
+
+    func testAChangedBookKeepsItsOldPagesUntilTheNewOnesArrive() async {
+        let id = UUID()
+        let old = TestPublisher.pictureBook("fener", seed: 1, id: id)
+        let new = TestPublisher.pictureBook("fener", seed: 2, id: id)
+        serve(1, [old.tale])
+        serve(files: old.files)
+        let content = service()
+        await content.refresh()
+
+        serve(2, [new.tale])
+        await content.refresh()
+        XCTAssertEqual(content.originals, [old.tale])
+        XCTAssertEqual(service().originals, [old.tale])
+
+        serve(files: new.files)
+        await content.refresh()
+        XCTAssertEqual(content.originals, [new.tale])
+        XCTAssertFalse(store.hasOriginalFile(slug: "fener", sha256: old.tale.cover.sha256))
+    }
+
+    func testAWithdrawnBookLeavesTheDevice() async {
+        let book = TestPublisher.pictureBook("fener")
+        serve(1, [book.tale])
+        serve(files: book.files)
+        let content = service()
+        await content.refresh()
+
+        serve(2, [])
+        await content.refresh()
+        XCTAssertEqual(content.originals, [])
+        XCTAssertFalse(store.hasOriginalFile(slug: "fener", sha256: book.tale.cover.sha256))
+    }
+
+    func testABundledTaleIsNotDownloaded() async {
+        let book = TestPublisher.pictureBook("fener")
+        serve(1, [book.tale, TestPublisher.original("ninni")])
+        serve(files: book.files)
+        await service(isBundled: { _ in true }).refresh()
+        XCTAssertFalse(StubContentProtocol.requests.contains { $0.path.hasSuffix(".jpg") })
+    }
+
+    func testAFullPhoneTakesNoPictureBooks() async {
+        let book = TestPublisher.pictureBook("fener")
+        serve(1, [book.tale])
+        serve(files: book.files)
+        let content = service(hasRoom: { false })
+        await content.refresh()
+        XCTAssertEqual(content.originals, [])
+        XCTAssertFalse(StubContentProtocol.requests.contains { $0.path.hasSuffix(".jpg") })
+    }
+
+    func testPicturesAreAskedForOnlyOnFreeNetworks() async {
+        let book = TestPublisher.pictureBook("fener")
+        serve(1, [book.tale])
+        serve(files: book.files)
+        await service().refresh()
+        let pictures = StubContentProtocol.asked.filter { $0.url!.path.hasSuffix(".jpg") }
+        XCTAssertEqual(pictures.count, 4)
+        XCTAssertTrue(pictures.allSatisfy { !$0.allowsExpensiveNetworkAccess && !$0.allowsConstrainedNetworkAccess })
+        XCTAssertTrue(StubContentProtocol.asked.contains { $0.url!.path.hasSuffix("feed.json") && $0.allowsExpensiveNetworkAccess })
+    }
+
+    func testABookWithAMissingOrForeignPagePathIsDropped() {
+        var short = TestPublisher.pictureBook("fener").tale
+        short.art?.removeLast()
+        XCTAssertFalse(short.isWellFormed)
+        var foreign = TestPublisher.pictureBook("fener").tale
+        foreign.art![0] = .init(path: "originals/../kacak.jpg", sha256: foreign.art![0].sha256,
+                                altText: "Sayfa.", picture: foreign.art![0].picture)
+        XCTAssertFalse(foreign.isWellFormed)
+        XCTAssertTrue(TestPublisher.pictureBook("fener").tale.isWellFormed)
+    }
+
+    /// Okuyucuya kadar: inen masalın sayfası tam ekran düzende, resmi dosyadan açılır.
+    func testADownloadedPageReachesTheReader() async throws {
+        let picture = UIGraphicsImageRenderer(size: CGSize(width: 40, height: 60)).jpegData(withCompressionQuality: 0.9) {
+            UIColor.red.setFill(); $0.fill(CGRect(x: 0, y: 0, width: 40, height: 60))
+        }
+        let slug = "deneme-\(UUID().uuidString.lowercased())"
+        let shared = RemoteContentStore()
+        let sha = SHA256.hash(data: picture).map { String(format: "%02x", $0) }.joined()
+        try shared.saveOriginalFile(picture, slug: slug, sha256: sha)
+        defer { try? FileManager.default.removeItem(at: shared.originalFileURL(slug: slug, sha256: sha).deletingLastPathComponent()) }
+
+        var tale = TestPublisher.original(slug, cover: picture)
+        tale.art = tale.pages.indices.map { _ in
+            .init(path: "", sha256: sha, altText: "Kırmızı.", picture: .init(ink: .dark, text: .top))
+        }
+        let story = ClassicReading.story(for: tale.classicTale, narration: .soft, childID: nil, childName: "", savedPage: nil)
+        let page = try XCTUnwrap(ReaderStory(from: story).leaves.compactMap(\.page).first)
+        XCTAssertEqual(page.composition, .picture)
+        let image = await ReaderImageLoader.shared.image(named: try XCTUnwrap(page.imageRef), targetPixelWidth: 60)
+        XCTAssertNotNil(image)
+        XCTAssertNotNil(OriginalCovers.image(named: tale.classicTale.cover))
     }
 }

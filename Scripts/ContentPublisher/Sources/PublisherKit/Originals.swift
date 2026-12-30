@@ -12,6 +12,31 @@ public struct CoverReference: Codable, Equatable {
     }
 }
 
+/// Tam sayfa resmin yazı ayarı. Uygulamanın `StoryPagePicture`'ı ile aynı.
+public struct PictureSettings: Codable, Equatable {
+    public enum Ink: String, Codable { case light, dark }
+    public enum Side: String, Codable { case top, bottom }
+    public let ink: Ink
+    public let text: Side
+    public var textEdge: Double?
+    public var focusX: Double?
+}
+
+/// Akıştaki bir sayfa resmi. Uygulamanın `FeedOriginal.PageArt`'ı ile aynı.
+public struct PageArtReference: Codable, Equatable {
+    public let path: String
+    public let sha256: String
+    public let altText: String
+    public let picture: PictureSettings
+}
+
+/// `illustrations.json`'dan okunan, dosyası yanında duran bir sayfa.
+public struct PageArtSource {
+    public let altText: String
+    public let picture: PictureSettings
+    public let data: Data
+}
+
 /// Bir MagicPaper Original masalı: `Content/Originals/<drafts|published>/<slug>/tale.json`.
 /// Uygulamanın `FeedOriginal`'ı ile aynı alanlar. İkisini birlikte değiştirin.
 public struct OriginalFile: Codable, Equatable {
@@ -29,8 +54,14 @@ public struct OriginalFile: Codable, Equatable {
     public let publishDate: String
     /// `picture`: her sayfada tam ekran resim ve kısa yazı. Boşsa eski düzen.
     public let format: String?
+    /// `download`: masal uygulamayla gelmez, telefona iner (30 Aralık 2026). Boşsa uygulamayla gelir.
+    public let delivery: String?
     /// Kaynak dosyada yok; yayıncı akışa yazarken doldurur.
     public var cover: CoverReference?
+    /// Yalnız inen masalda; yayıncı doldurur.
+    public var art: [PageArtReference]?
+
+    public var isDownloaded: Bool { delivery == "download" }
 
     public static let modes: Set<String> = ["bedtime", "learning", "adventure"]
     public static let maxCoverBytes = 1_500_000
@@ -59,6 +90,8 @@ public struct OriginalFile: Codable, Equatable {
             problems.append("\(name) boş")
         }
         if let format, format != "picture" { problems.append("bilinmeyen biçim: \(format)") }
+        if let delivery, delivery != "download" { problems.append("bilinmeyen delivery: \(delivery)") }
+        if isDownloaded, format != "picture" { problems.append("inen masal resimli olmalı (format: picture)") }
         if !Self.modes.contains(mode) { problems.append("bilinmeyen mod: \(mode)") }
         if !(3...10).contains(ageMin) || !(3...10).contains(ageMax) || ageMin > ageMax {
             problems.append("yaş aralığı 3-10 içinde ve küçükten büyüğe olmalı: \(ageMin)-\(ageMax)")
@@ -126,6 +159,8 @@ public enum WorldBook {
 public struct OriginalEntry {
     public let tale: OriginalFile
     public let cover: Data
+    /// Yalnız inen masalda; öbürlerinin resmi uygulamadadır.
+    public var art: [PageArtSource] = []
 }
 
 /// `Content/Originals` üzerindeki işler. Ajan yalnız `check` çalıştırır;
@@ -149,6 +184,54 @@ public enum OriginalLibrary {
         let cover = try? Data(contentsOf: folder.appendingPathComponent("cover.jpg"))
         return tale.problems(folder: folder.lastPathComponent, characters: known, cover: cover)
             + narrationProblems(in: folder, pageCount: tale.pages.count)
+            + (tale.isDownloaded ? pageArt(in: folder, pageCount: tale.pages.count).problems : [])
+    }
+
+    static let illustrationsFolder = "illustrations"
+    static let illustrationsFile = "illustrations.json"
+
+    private struct Illustrations: Decodable {
+        struct Page: Decodable {
+            let page: Int
+            let file: String
+            let altText: String
+            let picture: PictureSettings
+        }
+        let pages: [Page]
+    }
+
+    /// Masalın sayfa resimleri, sırayla. Biri bile eksikse boş, nedeni `problems`'ta.
+    static func pageArt(in folder: URL, pageCount: Int) -> (art: [PageArtSource], problems: [String]) {
+        let list: Illustrations
+        do {
+            list = try JSONDecoder().decode(Illustrations.self, from: Data(contentsOf: folder.appendingPathComponent(illustrationsFile)))
+        } catch {
+            return ([], ["\(illustrationsFile) okunamadı: \(error)"])
+        }
+        guard list.pages.count == pageCount else {
+            return ([], ["\(pageCount) sayfaya \(list.pages.count) resim var"])
+        }
+        var art: [PageArtSource] = []
+        var problems: [String] = []
+        for (index, page) in list.pages.enumerated() {
+            let name = String(format: "page-%02d.jpg", index + 1)
+            guard page.page == index + 1, page.file == name else {
+                problems.append("\(index + 1). resmin sırası ya da adı yanlış")
+                continue
+            }
+            if page.altText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty { problems.append("\(name) açıklaması boş") }
+            for value in [page.picture.textEdge, page.picture.focusX].compactMap({ $0 }) where !(0...1).contains(value) {
+                problems.append("\(name) yazı ayarı 0 ile 1 arasında değil: \(value)")
+            }
+            guard let data = try? Data(contentsOf: folder.appendingPathComponent("\(illustrationsFolder)/\(name)")) else {
+                problems.append("resim yok: \(name)")
+                continue
+            }
+            if !data.starts(with: [0xFF, 0xD8]) { problems.append("\(name) JPEG değil") }
+            if data.count > OriginalFile.maxCoverBytes { problems.append("\(name) \(data.count / 1024) KB, en çok 1500 KB") }
+            art.append(PageArtSource(altText: page.altText, picture: page.picture, data: data))
+        }
+        return problems.isEmpty ? (art, []) : ([], problems)
     }
 
     /// İsteğe bağlı stüdyo seslendirmesi (20 Kasım 2026): `narration/page-01.m4a` … her sayfaya bir dosya.
@@ -209,7 +292,8 @@ public enum OriginalLibrary {
                 problems += found.map { "\(folder.lastPathComponent): \($0)" }
                 continue
             }
-            entries.append(OriginalEntry(tale: tale, cover: cover))
+            let art = tale.isDownloaded ? pageArt(in: folder, pageCount: tale.pages.count).art : []
+            entries.append(OriginalEntry(tale: tale, cover: cover, art: art))
         }
         var ids: Set<String> = []
         for entry in entries where !ids.insert(entry.tale.id.uppercased()).inserted {
@@ -220,7 +304,7 @@ public enum OriginalLibrary {
     }
 
     /// `drafts/<slug>` → `published/<slug>`: önce kopyalanır, yalnız `tale.json`, `cover.jpg`
-    /// ve varsa `cover.svg` ile `narration/`.
+    /// ve varsa `cover.svg`, `narration/`, `illustrations.json` ile `illustrations/`.
     /// `review.md` taşınmaz; git geçmişinde kalır.
     public static func approve(slug: String, repo: Repo, log: (String) -> Void = { print($0) }) throws {
         guard isValidSlug(slug) else { throw PublishError.message("geçersiz slug: \(slug)") }
@@ -242,7 +326,11 @@ public enum OriginalLibrary {
             let svg = FileManager.default.fileExists(atPath: draft.appendingPathComponent("cover.svg").path)
             // narration/ stüdyo seslendirmesi: varsa sayfa dosyalarıyla birlikte gider.
             let narration = FileManager.default.fileExists(atPath: draft.appendingPathComponent(narrationFolder).path)
-            for name in ["tale.json", "cover.jpg"] + (svg ? ["cover.svg"] : []) + (narration ? [narrationFolder] : []) {
+            // Sayfa resimleri: varsa listesiyle birlikte gider.
+            let art = [illustrationsFile, illustrationsFolder].filter {
+                FileManager.default.fileExists(atPath: draft.appendingPathComponent($0).path)
+            }
+            for name in ["tale.json", "cover.jpg"] + (svg ? ["cover.svg"] : []) + (narration ? [narrationFolder] : []) + art {
                 try FileManager.default.copyItem(at: draft.appendingPathComponent(name), to: target.appendingPathComponent(name))
             }
         } catch {

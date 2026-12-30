@@ -15,12 +15,30 @@ extension FeedOriginal {
             shelves: mode == "bedtime" ? [.orijinal, .uyku] : [.orijinal],
             cover: OriginalCovers.name(slug: slug, sha256: cover.sha256), coverFocus: .center,
             attribution: "MagicPaper Original.", coverCredit: "Kapak: MagicPaper.",
-            soft: ClassicText(pages: pages), classic: nil, seriesID: nil, episode: nil)
+            soft: ClassicText(pages: pages, illustrations: art?.map {
+                ClassicPageIllustration(asset: OriginalPages.name(slug: slug, sha256: $0.sha256),
+                                        altText: $0.altText, picture: $0.picture)
+            }), classic: nil, seriesID: nil, episode: nil)
     }
 }
 
-/// Original kapakları asset kataloğunda değil, cihazda
-/// (`RemoteContentStore.originalCoverURL`).
+/// İnen resimli masalın sayfaları (`RemoteContentStore.originalFileURL`).
+/// Okuyucu `asset:` adını önce burada arar.
+enum OriginalPages {
+    static let prefix = "original-file:"
+
+    static func name(slug: String, sha256: String) -> String { "\(prefix)\(slug):\(sha256.prefix(12))" }
+
+    static func url(for name: String, store: RemoteContentStore = RemoteContentStore()) -> URL? {
+        guard name.hasPrefix(prefix) else { return nil }
+        let parts = name.dropFirst(prefix.count).split(separator: ":")
+        guard parts.count == 2 else { return nil }
+        return store.originalFileURL(slug: String(parts[0]), sha256: String(parts[1]))
+    }
+}
+
+/// Original kapakları asset kataloğunda değil, cihazda: resimli masalınki sayfalarıyla
+/// (`originalFileURL`), öbürlerininki kendi klasöründe (`originalCoverURL`).
 enum OriginalCovers {
     static let prefix = "original:"
     private static let cache: NSCache<NSString, UIImage> = {
@@ -40,7 +58,9 @@ enum OriginalCovers {
     static func image(named name: String, store: RemoteContentStore = RemoteContentStore()) -> UIImage? {
         guard let slug = slug(in: name) else { return nil }
         if let hit = cache.object(forKey: name as NSString) { return hit }
-        guard let image = UIImage(contentsOfFile: store.originalCoverURL(slug: slug).path) else { return nil }
+        let digest = name.split(separator: ":").last.map(String.init) ?? ""
+        guard let image = UIImage(contentsOfFile: store.originalFileURL(slug: slug, sha256: digest).path)
+            ?? UIImage(contentsOfFile: store.originalCoverURL(slug: slug).path) else { return nil }
         if let cg = image.cgImage {
             cache.setObject(image, forKey: name as NSString, cost: cg.bytesPerRow * cg.height)
         }

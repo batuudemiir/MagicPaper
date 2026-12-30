@@ -15,8 +15,12 @@ public enum AuthoredSourceFingerprint {
         }
     }
 
+    /// Which plots an object may enter says nothing about what the object is. A drawing
+    /// reviewed for a torn map still shows that map once a plot learns it can be mended.
+    private static let plotOnlyTraits: Set<DiscoveryTrait> = [.isTrace, .isMendable]
+
     public static func make(sources: [Source], discovery: CatalogObject) -> String {
-        let traits = discovery.traits.map(\.rawValue).sorted()
+        let traits = discovery.traits.filter { !plotOnlyTraits.contains($0) }.map(\.rawValue).sorted()
         let values = ["story-authored-source-v1", String(sources.count)]
             + sources.flatMap { [$0.templateID, $0.variantID, $0.text] }
             + [discovery.id.rawValue, discovery.name, discovery.description, String(traits.count)] + traits

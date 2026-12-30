@@ -15,7 +15,7 @@ import uuid
 import webbrowser
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from urllib.error import HTTPError
-from urllib.request import urlopen
+from urllib.request import Request, urlopen
 from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -179,13 +179,21 @@ def publish_live():
             if response.read() != (FEED.parent / name).read_bytes():
                 raise ValueError("Canlı dosya önizlemeyle eşleşmedi: " + name)
     with urlopen(f"{LIVE}/content/feed.json?covers={secrets.token_hex(8)}", timeout=12) as response:
-        covers = [item["cover"]["path"] for item in json.load(response).get("originals", [])]
+        originals = json.load(response).get("originals", [])
+    covers = [item["cover"]["path"] for item in originals]
     for name in covers:
         if not re.fullmatch(r"originals/[a-z0-9]+(?:-[a-z0-9]+)*\.jpg", name):
             raise ValueError("Canlı akışta geçersiz kapak yolu.")
         with urlopen(f"{LIVE}/content/{name}?check={secrets.token_hex(8)}", timeout=12) as response:
             if response.read() != (FEED.parent / name).read_bytes():
                 raise ValueError("Canlı kapak önizlemeyle eşleşmedi: " + name)
+    # Sayfa resimlerinin adında özetleri var; hepsini indirmek yerine yerinde mi, boyu aynı mı bakılır.
+    for name in (page["path"] for item in originals for page in item.get("art") or []):
+        if not re.fullmatch(r"originals/[a-z0-9]+(?:-[a-z0-9]+)*/page-[0-9]{2}-[0-9a-f]{12}\.jpg", name):
+            raise ValueError("Canlı akışta geçersiz sayfa resmi yolu.")
+        with urlopen(Request(f"{LIVE}/content/{name}", method="HEAD"), timeout=12) as response:
+            if int(response.headers.get("Content-Length") or -1) != (FEED.parent / name).stat().st_size:
+                raise ValueError("Canlı sayfa resmi önizlemeyle eşleşmedi: " + name)
     PREVIEW = None
     return {"url": LIVE + "/masallar/", "message": "Canlı masal akışı doğrulandı."}
 

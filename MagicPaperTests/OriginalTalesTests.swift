@@ -120,6 +120,16 @@ final class OriginalTalesTests: XCTestCase {
         XCTAssertEqual(library.items(in: .orijinal).filter { $0.id == feed.id }.count, 1)
     }
 
+    func testDownloadedOriginalsComeBeforeTheOnesInTheApp() {
+        let bundled = ClassicsCatalogTests.tale(90, "Saatin İçindeki Ninni", origin: .orijinal)
+        let downloaded = TestPublisher.original("fener")
+        let file = catalogFile(adding: bundled, to: ClassicsCatalogTests.file)
+        let suite = "OriginalTalesTests-\(UUID().uuidString)"
+        let library = ClassicsLibrary(catalog: ClassicsCatalog(file: file), defaults: UserDefaults(suiteName: suite)!,
+                                      currentAge: { nil }, dailyStories: { [] }, remoteOriginals: { [downloaded] })
+        XCTAssertEqual(library.items(in: .orijinal).map(\.id), [downloaded.id, bundled.id])
+    }
+
     func testTheReaderRecognisesAnOriginalAndItsCover() {
         let original = TestPublisher.original("fener")
         OriginalIndex.update([original])
