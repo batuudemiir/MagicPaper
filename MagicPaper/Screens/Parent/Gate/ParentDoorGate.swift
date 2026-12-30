@@ -307,6 +307,7 @@ struct ParentDoorGate: View {
 
     private var back: some View {
         MPCircleButton(systemImage: "chevron.left", accessibilityLabel: "Geri", action: leave)
+            .mpClearsWindowButtons(after: MPSpacing.screenH)
     }
 
     /// Tuş takımındayken Face ID'yi yeniden çağırır.

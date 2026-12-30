@@ -65,7 +65,7 @@ struct StoryUnsupportedAgeStep: View {
                 }
             }
         }
-        .padding(.horizontal, MPSpacing.screenH)
+        .mpColumn()
     }
 }
 

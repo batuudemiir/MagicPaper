@@ -14,7 +14,7 @@ struct SubscriptionExpiredView: View {
     var body: some View {
         VStack(spacing: 0) {
             MPParentHeader(title: "Abonelik", onBack: onClose)
-                .padding(.horizontal, MPSpacing.screenH)
+                .mpHeaderColumn()
                 .padding(.top, MPSpacing.lg)
 
             ScrollView(showsIndicators: false) {
@@ -45,13 +45,13 @@ struct SubscriptionExpiredView: View {
                         }
                     }
                 }
-                .padding(.horizontal, MPSpacing.xl)
+                .mpColumn(gutter: MPSpacing.xl)
                 .padding(.vertical, MPSpacing.lg)
             }
 
             VStack(spacing: MPSpacing.xs) {
                 MPButton(title: "Premium'u yenile", systemImage: "crown", fullWidth: true, action: onRenew)
-                    .padding(.horizontal, MPSpacing.xxxl)
+                    .mpColumn(gutter: MPSpacing.xxxl)
                 MPButton(title: "Ücretsiz devam et", kind: .ghost, action: onClose)
             }
             .padding(.vertical, MPSpacing.md)

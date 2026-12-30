@@ -231,7 +231,7 @@ struct VoicePageRecorderView: View {
                         .fixedSize(horizontal: false, vertical: true)
                 }
             }
-            .padding(.horizontal, MPSpacing.screenH)
+            .mpColumn()
             .padding(.top, MPSpacing.lg)
             .padding(.bottom, MPSpacing.xxxl)
         }

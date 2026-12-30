@@ -183,6 +183,7 @@ struct StoryPreparationView: View {
         VStack(spacing: MP.S.x4) {
             JellyProgressBar(progress: progress, tint: MP.C.introStar, track: MP.C.World.shine)
                 .padding(.horizontal, MP.S.x4)
+                .frame(maxWidth: PageWidth.bar)
                 .accessibilityHidden(true)
             // Başlığı markanın kalemi yazar (18 Aralık 2026, Batuhan).
             MPPenWrittenText(
@@ -346,7 +347,7 @@ private struct StoryStage: View, Animatable {
 
     private var geometry: HillGeometry { HillGeometry(size: size) }
     /// Prototipin birimi: 282 genişlik.
-    private var unit: CGFloat { size.width / 282 }
+    private var unit: CGFloat { PageWidth.worldUnit(size) }
     private var smallBook: CGFloat { min(size.width * 0.234, size.height * 0.11) }
     private var bigBook: CGFloat { Self.bigBook(size: size, large: large) }
     static func bigBook(size: CGSize, large: Bool) -> CGFloat {

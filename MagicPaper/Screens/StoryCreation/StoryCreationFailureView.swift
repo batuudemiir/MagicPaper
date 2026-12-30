@@ -26,7 +26,7 @@ struct StoryCreationFailureView: View {
                 MPButton(title: String(localized: "Ana sayfaya dön", locale: locale), kind: .ghost, action: onClose)
             }
         }
-        .padding(.horizontal, MPSpacing.screenH)
+        .mpColumn()
     }
 }
 

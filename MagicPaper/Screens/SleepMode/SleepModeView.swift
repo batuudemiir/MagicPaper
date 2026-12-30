@@ -122,6 +122,7 @@ struct SleepModeView: View {
                         .foregroundStyle(MPColor.readerNightSecondary)
                         .labelStyle(SleepLabelStyle())
                 }
+                .mpClearsWindowButtons(after: MPSpacing.screenH)
 
                 Spacer(minLength: MPSpacing.lg)
 

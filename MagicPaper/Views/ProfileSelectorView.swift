@@ -29,7 +29,7 @@ struct ProfileSelectorView: View {
     var body: some View {
         VStack(spacing: 0) {
             MPTopBar(title: "Kim okuyor?") { EmptyView() }
-                .padding(.horizontal, MPSpacing.screenH)
+                .mpHeaderColumn()
 
             ScrollView(showsIndicators: false) {
                 VStack(spacing: MPSpacing.md) {
@@ -60,14 +60,14 @@ struct ProfileSelectorView: View {
                         .accessibilityElement(children: .combine)
                     }
                 }
-                .padding(.horizontal, MPSpacing.xl)
+                .mpColumn(gutter: MPSpacing.xl)
                 .padding(.vertical, MPSpacing.lg)
             }
 
             MPButton(title: "Yeni profil ekle", systemImage: "plus", kind: .secondary, fullWidth: true) {
                 showAddProfile = true
             }
-            .padding(.horizontal, MPSpacing.xl)
+            .mpColumn(gutter: MPSpacing.xl)
             .padding(.vertical, MPSpacing.md)
         }
         .background(MPColor.backgroundKid.ignoresSafeArea())

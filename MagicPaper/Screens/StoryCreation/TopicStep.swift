@@ -60,7 +60,7 @@ struct TopicStep: View {
                         .fixedSize(horizontal: false, vertical: true)
                 }
             }
-            .padding(.horizontal, MPSpacing.screenH)
+            .mpColumn()
             .padding(.top, MPSpacing.sm)
             .padding(.bottom, MPSpacing.xxxl)
         }

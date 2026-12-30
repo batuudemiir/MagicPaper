@@ -53,7 +53,7 @@ struct StoryChildStep: View {
                     }
                 }
             }
-            .padding(.horizontal, MPSpacing.screenH)
+            .mpColumn()
             .padding(.top, MPSpacing.sm)
             .padding(.bottom, MPSpacing.xxxl)
         }

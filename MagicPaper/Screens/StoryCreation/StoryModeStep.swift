@@ -80,7 +80,7 @@ struct StoryModeStep: View {
                 // Akışın tek Ragi'si; sonraki "Masalda kimler olsun?" sessiz.
                 MascotSays(mascot: .pencil, text: "Sen seç, masalı birlikte yazalım!", mascotWidth: 72)
             }
-            .padding(.horizontal, MPSpacing.screenH)
+            .mpColumn()
             .padding(.top, MPSpacing.sm)
             .padding(.bottom, MPSpacing.xxxl)
         }

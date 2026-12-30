@@ -338,6 +338,7 @@ struct StoryCreationFlow: View {
                 Spacer(minLength: 0)
             }
         }
+        .mpClearsWindowButtons(after: MPSpacing.screenH)
         .padding(.horizontal, MPSpacing.screenH)
         .padding(.top, MPSpacing.sm)
         .padding(.bottom, MPSpacing.md)

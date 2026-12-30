@@ -61,7 +61,7 @@ struct FamilyCharacterEditor: View {
         VStack(spacing: 0) {
             MPTopBar(title: editing == nil ? FamilyCharacterCopy.newTitle : FamilyCharacterCopy.editTitle,
                      onBack: onClose) { EmptyView() }
-                .padding(.horizontal, MPSpacing.screenH)
+                .mpHeaderColumn()
 
             ScrollView(showsIndicators: false) {
                 VStack(alignment: .leading, spacing: MPSpacing.xxl) {
@@ -113,7 +113,7 @@ struct FamilyCharacterEditor: View {
                         }
                     }
                 }
-                .padding(.horizontal, MPSpacing.xl)
+                .mpColumn(gutter: MPSpacing.xl)
                 .padding(.vertical, MPSpacing.lg)
                 .animation(MP.M.gated(MP.M.easeOut), value: relation)
             }
@@ -123,7 +123,7 @@ struct FamilyCharacterEditor: View {
                 // kuralları ancak böyle görünür olur. Saydamlık yok: soluk mor
                 // ne etkin ne devre dışı görünüyordu (tasarım yasası, Derinlik).
                 .accessibilityHint(canSave ? "" : FamilyCharacterCopy.saveIncompleteHint)
-                .padding(.horizontal, MPSpacing.xxxl)
+                .mpColumn(gutter: MPSpacing.xxxl)
                 .padding(.vertical, MPSpacing.md)
         }
         .background(MPColor.backgroundKid.ignoresSafeArea())
