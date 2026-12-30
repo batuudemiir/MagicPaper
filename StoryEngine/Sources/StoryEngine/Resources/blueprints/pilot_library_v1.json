@@ -16619,6 +16619,820 @@
           "supportingBeat": "carry_forward"
         }
       ]
+    },
+    {
+      "id": "bp_unexplained_tellingit_age3_001",
+      "schemaVersion": 2,
+      "version": "1.0.0",
+      "family": "unexplained",
+      "editorialName": "I-6 - tellingTheUnseen (3-4)",
+      "genre": "adventure",
+      "theme": "discovery",
+      "ageRange": "3-4",
+      "pageCount": 6,
+      "premise": "Çocuk bulduğu şeyi bakmayan arkadaşına anlatır; sözü yetmeyince dönüp yeniden bakar ve bu kez arkadaşı görmeden görür.",
+      "editorialGuidance": "30 Aralık 2026, öğrenme konuları için yeni örgü. Çocuk bilmediğini uydurmaz, dönüp bakar. Arkadaş kör taklidi yapmaz, yalnızca arkasını döner ya da gözünü yumar. Taslak, Batuhan okuyacak.",
+      "requires": {
+        "casting": [
+          "guide",
+          "hesitant",
+          "reassuring"
+        ],
+        "discovery": {
+          "allOf": [
+            "isVisible"
+          ]
+        }
+      },
+      "forbids": {
+        "discovery": [
+          "impliesNeed",
+          "isTrace",
+          "emitsSignal"
+        ],
+        "nature": [
+          "person"
+        ],
+        "setting": [
+          "isHazardous",
+          "hasWater"
+        ]
+      },
+      "titlePatterns": [
+        "Neymiş Bu?",
+        "Şey Gibi Bir Şey",
+        "{{child.name}} Anlatıyor",
+        "Gözün Kapalı mı?",
+        "Bakmak Yok!"
+      ],
+      "pages": [
+        {
+          "pageNumber": 1,
+          "role": "hook",
+          "beat": "notice_anomaly",
+          "emotion": "curiosity",
+          "supportingBeat": "meet_companion"
+        },
+        {
+          "pageNumber": 2,
+          "role": "companion",
+          "beat": "commit",
+          "emotion": "certainty",
+          "supportingBeat": "first_attempt"
+        },
+        {
+          "pageNumber": 3,
+          "role": "problem",
+          "beat": "obstacle_raises",
+          "emotion": "puzzlement"
+        },
+        {
+          "pageNumber": 4,
+          "role": "attempt",
+          "beat": "retrace",
+          "emotion": "determination"
+        },
+        {
+          "pageNumber": 5,
+          "role": "resolution",
+          "beat": "succeed",
+          "emotion": "delight"
+        },
+        {
+          "pageNumber": 6,
+          "role": "emotional_ending",
+          "beat": "warm_close",
+          "emotion": "warmth"
+        }
+      ]
+    },
+    {
+      "id": "bp_unexplained_tellingit_age5_001",
+      "schemaVersion": 2,
+      "version": "1.0.0",
+      "family": "unexplained",
+      "editorialName": "I-6 - tellingTheUnseen",
+      "genre": "adventure",
+      "theme": "discovery",
+      "ageRange": "5-6",
+      "pageCount": 8,
+      "premise": "Çocuk bulduğu şeyi bakmayan arkadaşına anlatır; sözü yetmeyince dönüp yeniden bakar ve bu kez arkadaşı görmeden görür.",
+      "editorialGuidance": "30 Aralık 2026, öğrenme konuları için yeni örgü. Çocuk bilmediğini uydurmaz, dönüp bakar. Arkadaş kör taklidi yapmaz, yalnızca arkasını döner ya da gözünü yumar. Taslak, Batuhan okuyacak.",
+      "requires": {
+        "casting": [
+          "guide",
+          "hesitant",
+          "reassuring"
+        ],
+        "discovery": {
+          "allOf": [
+            "isVisible"
+          ]
+        }
+      },
+      "forbids": {
+        "discovery": [
+          "impliesNeed",
+          "isTrace",
+          "emitsSignal"
+        ],
+        "nature": [
+          "person"
+        ],
+        "setting": [
+          "isHazardous",
+          "hasWater"
+        ]
+      },
+      "titlePatterns": [
+        "Bakmadan Anlat",
+        "{{companion.name}} Bakmıyor",
+        "{{child.name}} Bir Daha Baktı",
+        "Sözle Göstermek",
+        "Bakmadan Bilir misin?"
+      ],
+      "pages": [
+        {
+          "pageNumber": 1,
+          "role": "hook",
+          "beat": "notice_anomaly",
+          "emotion": "curiosity"
+        },
+        {
+          "pageNumber": 2,
+          "role": "discovery",
+          "beat": "examine",
+          "emotion": "wonder",
+          "supportingBeat": "meet_companion"
+        },
+        {
+          "pageNumber": 3,
+          "role": "companion",
+          "beat": "commit",
+          "emotion": "determination"
+        },
+        {
+          "pageNumber": 4,
+          "role": "problem",
+          "beat": "first_attempt",
+          "emotion": "certainty"
+        },
+        {
+          "pageNumber": 5,
+          "role": "attempt",
+          "beat": "obstacle_raises",
+          "emotion": "puzzlement"
+        },
+        {
+          "pageNumber": 6,
+          "role": "challenge",
+          "beat": "retrace",
+          "emotion": "determination"
+        },
+        {
+          "pageNumber": 7,
+          "role": "resolution",
+          "beat": "succeed",
+          "emotion": "delight"
+        },
+        {
+          "pageNumber": 8,
+          "role": "emotional_ending",
+          "beat": "warm_close",
+          "emotion": "warmth",
+          "supportingBeat": "self_recognize"
+        }
+      ]
+    },
+    {
+      "id": "bp_unexplained_tellingit_age7_001",
+      "schemaVersion": 2,
+      "version": "1.0.0",
+      "family": "unexplained",
+      "editorialName": "I-6 - tellingTheUnseen (7-8)",
+      "genre": "adventure",
+      "theme": "discovery",
+      "ageRange": "7-8",
+      "pageCount": 8,
+      "premise": "Çocuk bulduğu şeyi bakmayan arkadaşına anlatır; sözü yetmeyince dönüp yeniden bakar ve bu kez arkadaşı görmeden görür.",
+      "editorialGuidance": "30 Aralık 2026, öğrenme konuları için yeni örgü. Çocuk bilmediğini uydurmaz, dönüp bakar. Arkadaş kör taklidi yapmaz, yalnızca arkasını döner ya da gözünü yumar. Taslak, Batuhan okuyacak.",
+      "requires": {
+        "casting": [
+          "guide",
+          "hesitant",
+          "reassuring"
+        ],
+        "discovery": {
+          "allOf": [
+            "isVisible"
+          ]
+        }
+      },
+      "forbids": {
+        "discovery": [
+          "impliesNeed",
+          "isTrace",
+          "emitsSignal"
+        ],
+        "nature": [
+          "person"
+        ],
+        "setting": [
+          "isHazardous",
+          "hasWater"
+        ]
+      },
+      "titlePatterns": [
+        "Şey Demek Yok",
+        "{{companion.name}} Arkasını Döndü",
+        "Beş Kez Şey",
+        "{{child.name}} ve Eksik Soru",
+        "Ne Görmüş Olabilir?"
+      ],
+      "pages": [
+        {
+          "pageNumber": 1,
+          "role": "hook",
+          "beat": "notice_anomaly",
+          "emotion": "curiosity"
+        },
+        {
+          "pageNumber": 2,
+          "role": "discovery",
+          "beat": "examine",
+          "emotion": "wonder",
+          "supportingBeat": "meet_companion"
+        },
+        {
+          "pageNumber": 3,
+          "role": "companion",
+          "beat": "commit",
+          "emotion": "determination"
+        },
+        {
+          "pageNumber": 4,
+          "role": "problem",
+          "beat": "first_attempt",
+          "emotion": "certainty"
+        },
+        {
+          "pageNumber": 5,
+          "role": "attempt",
+          "beat": "obstacle_raises",
+          "emotion": "puzzlement"
+        },
+        {
+          "pageNumber": 6,
+          "role": "challenge",
+          "beat": "retrace",
+          "emotion": "determination"
+        },
+        {
+          "pageNumber": 7,
+          "role": "resolution",
+          "beat": "succeed",
+          "emotion": "delight"
+        },
+        {
+          "pageNumber": 8,
+          "role": "emotional_ending",
+          "beat": "warm_close",
+          "emotion": "warmth",
+          "supportingBeat": "self_recognize"
+        }
+      ]
+    },
+    {
+      "id": "bp_unexplained_tellingit_age9_001",
+      "schemaVersion": 2,
+      "version": "1.0.0",
+      "family": "unexplained",
+      "editorialName": "I-6 - tellingTheUnseen (9-10)",
+      "genre": "adventure",
+      "theme": "discovery",
+      "ageRange": "9-10",
+      "pageCount": 10,
+      "premise": "Çocuk bulduğu şeyi bakmayan arkadaşına anlatır; sözü yetmeyince dönüp yeniden bakar ve bu kez arkadaşı görmeden görür.",
+      "editorialGuidance": "30 Aralık 2026, öğrenme konuları için yeni örgü. Çocuk bilmediğini uydurmaz, dönüp bakar. Arkadaş kör taklidi yapmaz, yalnızca arkasını döner ya da gözünü yumar. Taslak, Batuhan okuyacak.",
+      "requires": {
+        "casting": [
+          "guide",
+          "hesitant",
+          "reassuring"
+        ],
+        "discovery": {
+          "allOf": [
+            "isVisible"
+          ]
+        }
+      },
+      "forbids": {
+        "discovery": [
+          "impliesNeed",
+          "isTrace",
+          "emitsSignal"
+        ],
+        "nature": [
+          "person"
+        ],
+        "setting": [
+          "isHazardous",
+          "hasWater"
+        ]
+      },
+      "titlePatterns": [
+        "Sen Bakma, Ben Anlatayım",
+        "İlginç Demek Yasak",
+        "{{child.name}} Nasıl Anlatacak?",
+        "{{companion.name}} Görmeden Gördü",
+        "Sözden Bir Resim"
+      ],
+      "pages": [
+        {
+          "pageNumber": 1,
+          "role": "hook",
+          "beat": "notice_anomaly",
+          "emotion": "curiosity"
+        },
+        {
+          "pageNumber": 2,
+          "role": "discovery",
+          "beat": "approach",
+          "emotion": "curiosity"
+        },
+        {
+          "pageNumber": 3,
+          "role": "discovery",
+          "beat": "examine",
+          "emotion": "wonder"
+        },
+        {
+          "pageNumber": 4,
+          "role": "companion",
+          "beat": "meet_companion",
+          "emotion": "warmth"
+        },
+        {
+          "pageNumber": 5,
+          "role": "problem",
+          "beat": "commit",
+          "emotion": "determination"
+        },
+        {
+          "pageNumber": 6,
+          "role": "problem",
+          "beat": "first_attempt",
+          "emotion": "certainty"
+        },
+        {
+          "pageNumber": 7,
+          "role": "attempt",
+          "beat": "obstacle_raises",
+          "emotion": "puzzlement"
+        },
+        {
+          "pageNumber": 8,
+          "role": "challenge",
+          "beat": "retrace",
+          "emotion": "determination"
+        },
+        {
+          "pageNumber": 9,
+          "role": "resolution",
+          "beat": "succeed",
+          "emotion": "delight"
+        },
+        {
+          "pageNumber": 10,
+          "role": "emotional_ending",
+          "beat": "warm_close",
+          "emotion": "warmth",
+          "supportingBeat": "self_recognize"
+        }
+      ]
+    },
+    {
+      "id": "bp_appeal_smallshow_age3_001",
+      "schemaVersion": 2,
+      "version": "1.0.0",
+      "family": "appeal",
+      "editorialName": "III-5 - smallShow (3-4)",
+      "genre": "gentle_adventure",
+      "theme": "helping_others",
+      "ageRange": "3-4",
+      "pageCount": 6,
+      "premise": "Çocuk bulduğu şeyi yerinden oynatmadan küçük bir sergiye çevirir; ilk ziyaretçi eksik olanı gösterir, sergi düzelir.",
+      "editorialGuidance": "30 Aralık 2026, öğrenme konuları için yeni örgü. Sergi bulunan yerde kurulur; çocuk kimseyle bir yere gitmez. Ziyaretçi yanlış bulmaz, eksik olanı gösterir. Taslak, Batuhan okuyacak.",
+      "requires": {
+        "casting": [
+          "guide",
+          "hesitant",
+          "reassuring"
+        ],
+        "discovery": {
+          "allOf": [
+            "isVisible"
+          ]
+        },
+        "setting": {
+          "anyOf": [
+            [
+              "isOpen",
+              "isTended",
+              "canConceal"
+            ]
+          ]
+        }
+      },
+      "forbids": {
+        "discovery": [
+          "impliesNeed",
+          "isTrace"
+        ],
+        "nature": [
+          "person"
+        ],
+        "setting": [
+          "isHazardous",
+          "hasWater"
+        ]
+      },
+      "titlePatterns": [
+        "Bak Bak Sergisi",
+        "Sergi Açıldı!",
+        "{{child.name}} Sergi Açtı",
+        "Hoş Geldiniz!",
+        "Bilet Var mı?"
+      ],
+      "pages": [
+        {
+          "pageNumber": 1,
+          "role": "hook",
+          "beat": "notice_anomaly",
+          "emotion": "curiosity",
+          "supportingBeat": "meet_companion"
+        },
+        {
+          "pageNumber": 2,
+          "role": "companion",
+          "beat": "commit",
+          "emotion": "certainty",
+          "supportingBeat": "first_attempt"
+        },
+        {
+          "pageNumber": 3,
+          "role": "problem",
+          "beat": "obstacle_raises",
+          "emotion": "doubt"
+        },
+        {
+          "pageNumber": 4,
+          "role": "attempt",
+          "beat": "persist",
+          "emotion": "determination"
+        },
+        {
+          "pageNumber": 5,
+          "role": "resolution",
+          "beat": "succeed",
+          "emotion": "pride"
+        },
+        {
+          "pageNumber": 6,
+          "role": "emotional_ending",
+          "beat": "warm_close",
+          "emotion": "warmth"
+        }
+      ]
+    },
+    {
+      "id": "bp_appeal_smallshow_age5_001",
+      "schemaVersion": 2,
+      "version": "1.0.0",
+      "family": "appeal",
+      "editorialName": "III-5 - smallShow",
+      "genre": "gentle_adventure",
+      "theme": "helping_others",
+      "ageRange": "5-6",
+      "pageCount": 8,
+      "premise": "Çocuk bulduğu şeyi yerinden oynatmadan küçük bir sergiye çevirir; ilk ziyaretçi eksik olanı gösterir, sergi düzelir.",
+      "editorialGuidance": "30 Aralık 2026, öğrenme konuları için yeni örgü. Sergi bulunan yerde kurulur; çocuk kimseyle bir yere gitmez. Ziyaretçi yanlış bulmaz, eksik olanı gösterir. Taslak, Batuhan okuyacak.",
+      "requires": {
+        "casting": [
+          "guide",
+          "hesitant",
+          "reassuring"
+        ],
+        "discovery": {
+          "allOf": [
+            "isVisible"
+          ]
+        },
+        "setting": {
+          "anyOf": [
+            [
+              "isOpen",
+              "isTended",
+              "canConceal"
+            ]
+          ]
+        }
+      },
+      "forbids": {
+        "discovery": [
+          "impliesNeed",
+          "isTrace"
+        ],
+        "nature": [
+          "person"
+        ],
+        "setting": [
+          "isHazardous",
+          "hasWater"
+        ]
+      },
+      "titlePatterns": [
+        "Tek Şeylik Sergi",
+        "{{child.name}} Sergi Açtı",
+        "İlk Ziyaretçi {{companion.name}}",
+        "Sergimiz Açıldı!",
+        "Bilmiyoruz, Sizce?"
+      ],
+      "pages": [
+        {
+          "pageNumber": 1,
+          "role": "hook",
+          "beat": "notice_anomaly",
+          "emotion": "curiosity"
+        },
+        {
+          "pageNumber": 2,
+          "role": "discovery",
+          "beat": "examine",
+          "emotion": "wonder",
+          "supportingBeat": "meet_companion"
+        },
+        {
+          "pageNumber": 3,
+          "role": "companion",
+          "beat": "commit",
+          "emotion": "determination"
+        },
+        {
+          "pageNumber": 4,
+          "role": "problem",
+          "beat": "first_attempt",
+          "emotion": "certainty"
+        },
+        {
+          "pageNumber": 5,
+          "role": "attempt",
+          "beat": "obstacle_raises",
+          "emotion": "doubt"
+        },
+        {
+          "pageNumber": 6,
+          "role": "challenge",
+          "beat": "persist",
+          "emotion": "determination"
+        },
+        {
+          "pageNumber": 7,
+          "role": "resolution",
+          "beat": "succeed",
+          "emotion": "pride"
+        },
+        {
+          "pageNumber": 8,
+          "role": "emotional_ending",
+          "beat": "warm_close",
+          "emotion": "warmth",
+          "supportingBeat": "carry_forward"
+        }
+      ]
+    },
+    {
+      "id": "bp_appeal_smallshow_age7_001",
+      "schemaVersion": 2,
+      "version": "1.0.0",
+      "family": "appeal",
+      "editorialName": "III-5 - smallShow (7-8)",
+      "genre": "gentle_adventure",
+      "theme": "helping_others",
+      "ageRange": "7-8",
+      "pageCount": 8,
+      "premise": "Çocuk bulduğu şeyi yerinden oynatmadan küçük bir sergiye çevirir; ilk ziyaretçi eksik olanı gösterir, sergi düzelir.",
+      "editorialGuidance": "30 Aralık 2026, öğrenme konuları için yeni örgü. Sergi bulunan yerde kurulur; çocuk kimseyle bir yere gitmez. Ziyaretçi yanlış bulmaz, eksik olanı gösterir. Taslak, Batuhan okuyacak.",
+      "requires": {
+        "casting": [
+          "guide",
+          "hesitant",
+          "reassuring"
+        ],
+        "discovery": {
+          "allOf": [
+            "isVisible"
+          ]
+        },
+        "setting": {
+          "anyOf": [
+            [
+              "isOpen",
+              "isTended",
+              "canConceal"
+            ]
+          ]
+        }
+      },
+      "forbids": {
+        "discovery": [
+          "impliesNeed",
+          "isTrace"
+        ],
+        "nature": [
+          "person"
+        ],
+        "setting": [
+          "isHazardous",
+          "hasWater"
+        ]
+      },
+      "titlePatterns": [
+        "Bugün Bulduk",
+        "{{discovery.title}} Sergisi",
+        "Sizce?",
+        "{{child.name}} Kapıyı Açtı",
+        "Tek Eşyalı Müze Olur mu?"
+      ],
+      "pages": [
+        {
+          "pageNumber": 1,
+          "role": "hook",
+          "beat": "notice_anomaly",
+          "emotion": "curiosity"
+        },
+        {
+          "pageNumber": 2,
+          "role": "discovery",
+          "beat": "examine",
+          "emotion": "wonder",
+          "supportingBeat": "meet_companion"
+        },
+        {
+          "pageNumber": 3,
+          "role": "companion",
+          "beat": "commit",
+          "emotion": "determination"
+        },
+        {
+          "pageNumber": 4,
+          "role": "problem",
+          "beat": "first_attempt",
+          "emotion": "certainty"
+        },
+        {
+          "pageNumber": 5,
+          "role": "attempt",
+          "beat": "obstacle_raises",
+          "emotion": "doubt"
+        },
+        {
+          "pageNumber": 6,
+          "role": "challenge",
+          "beat": "persist",
+          "emotion": "determination"
+        },
+        {
+          "pageNumber": 7,
+          "role": "resolution",
+          "beat": "succeed",
+          "emotion": "pride"
+        },
+        {
+          "pageNumber": 8,
+          "role": "emotional_ending",
+          "beat": "warm_close",
+          "emotion": "warmth",
+          "supportingBeat": "carry_forward"
+        }
+      ]
+    },
+    {
+      "id": "bp_appeal_smallshow_age9_001",
+      "schemaVersion": 2,
+      "version": "1.0.0",
+      "family": "appeal",
+      "editorialName": "III-5 - smallShow (9-10)",
+      "genre": "gentle_adventure",
+      "theme": "helping_others",
+      "ageRange": "9-10",
+      "pageCount": 10,
+      "premise": "Çocuk bulduğu şeyi yerinden oynatmadan küçük bir sergiye çevirir; ilk ziyaretçi eksik olanı gösterir, sergi düzelir.",
+      "editorialGuidance": "30 Aralık 2026, öğrenme konuları için yeni örgü. Sergi bulunan yerde kurulur; çocuk kimseyle bir yere gitmez. Ziyaretçi yanlış bulmaz, eksik olanı gösterir. Taslak, Batuhan okuyacak.",
+      "requires": {
+        "casting": [
+          "guide",
+          "hesitant",
+          "reassuring"
+        ],
+        "discovery": {
+          "allOf": [
+            "isVisible"
+          ]
+        },
+        "setting": {
+          "anyOf": [
+            [
+              "isOpen",
+              "isTended",
+              "canConceal"
+            ]
+          ]
+        }
+      },
+      "forbids": {
+        "discovery": [
+          "impliesNeed",
+          "isTrace"
+        ],
+        "nature": [
+          "person"
+        ],
+        "setting": [
+          "isHazardous",
+          "hasWater"
+        ]
+      },
+      "titlePatterns": [
+        "Cevabını Bilmediklerimiz",
+        "{{discovery.title}} Müzesi",
+        "Tek Parçalık Sergi",
+        "Yazıda Ne Eksik?",
+        "{{child.name}} Bir Soru Astı"
+      ],
+      "pages": [
+        {
+          "pageNumber": 1,
+          "role": "hook",
+          "beat": "notice_anomaly",
+          "emotion": "curiosity"
+        },
+        {
+          "pageNumber": 2,
+          "role": "discovery",
+          "beat": "approach",
+          "emotion": "curiosity"
+        },
+        {
+          "pageNumber": 3,
+          "role": "discovery",
+          "beat": "examine",
+          "emotion": "wonder"
+        },
+        {
+          "pageNumber": 4,
+          "role": "companion",
+          "beat": "meet_companion",
+          "emotion": "warmth"
+        },
+        {
+          "pageNumber": 5,
+          "role": "problem",
+          "beat": "commit",
+          "emotion": "determination"
+        },
+        {
+          "pageNumber": 6,
+          "role": "problem",
+          "beat": "first_attempt",
+          "emotion": "certainty"
+        },
+        {
+          "pageNumber": 7,
+          "role": "attempt",
+          "beat": "obstacle_raises",
+          "emotion": "doubt"
+        },
+        {
+          "pageNumber": 8,
+          "role": "challenge",
+          "beat": "persist",
+          "emotion": "determination"
+        },
+        {
+          "pageNumber": 9,
+          "role": "resolution",
+          "beat": "succeed",
+          "emotion": "pride"
+        },
+        {
+          "pageNumber": 10,
+          "role": "emotional_ending",
+          "beat": "warm_close",
+          "emotion": "warmth",
+          "supportingBeat": "carry_forward"
+        }
+      ]
     }
   ],
   "templates": [

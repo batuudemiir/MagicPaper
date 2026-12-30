@@ -1,0 +1,102 @@
+{
+  "schemaVersion": 3,
+  "beat": "commit",
+  "locale": "tr",
+  "ageBand": "3-4",
+  "onlyBlueprints": [
+    "bp_unexplained_tellingit_age3_001"
+  ],
+  "editorialNote": "Görmeyene anlatmak: arkadaş bakmadan dinler, çocuk sözünün neresi eksik görür, dönüp bakar ve yeniden anlatır. Yalnızca bu örgünün satırları (30 Aralık 2026). Taslak, Batuhan okuyacak.",
+  "lengthClasses": {
+    "paired": "5-12 words"
+  },
+  "variants": [
+    {
+      "id": "pl3_tell_commit_01",
+      "text": "{{companion.name}} arkasını döndü. \"Bakmıyorum, sen anlat!\" dedi.",
+      "requiredSlots": [
+        "companion.name"
+      ],
+      "move": "pl3_tell_commit_01",
+      "lengthClass": "paired",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl3_tell_commit_02",
+      "text": "\"Gözünü kapat,\" dedi {{child.name}}. \"Sana ne bulduğumu anlatacağım.\"",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl3_tell_commit_02",
+      "lengthClass": "paired"
+    },
+    {
+      "id": "pl3_tell_commit_03",
+      "text": "\"Bakmak yok!\" dedi {{child.name}}. {{companion.name}} gözünü sımsıkı yumdu.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl3_tell_commit_03",
+      "lengthClass": "paired",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl3_tell_commit_04",
+      "text": "\"Gösterme, söyle!\" dedi {{companion.name}}. Bu yeni bir oyundu.",
+      "requiredSlots": [
+        "companion.name"
+      ],
+      "move": "pl3_tell_commit_04",
+      "lengthClass": "paired",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl3_tell_commit_05",
+      "text": "{{child.name}} onu göstermedi. \"Dur, önce anlatayım,\" dedi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl3_tell_commit_05",
+      "lengthClass": "paired"
+    },
+    {
+      "id": "pl3_tell_commit_06",
+      "text": "{{companion.name}} gözünü yumdu, bekledi. \"Haydi, neymiş?\" dedi.",
+      "requiredSlots": [
+        "companion.name"
+      ],
+      "move": "pl3_tell_commit_06",
+      "lengthClass": "paired",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    }
+  ]
+}

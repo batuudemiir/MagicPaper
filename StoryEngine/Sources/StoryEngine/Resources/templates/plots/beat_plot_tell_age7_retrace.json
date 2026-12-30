@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 3,
+  "beat": "retrace",
+  "locale": "tr",
+  "ageBand": "7-8",
+  "onlyBlueprints": [
+    "bp_unexplained_tellingit_age7_001"
+  ],
+  "editorialNote": "Görmeyene anlatmak: arkadaş bakmadan dinler, çocuk sözünün neresi eksik görür, dönüp bakar ve yeniden anlatır. Yalnızca bu örgünün satırları (30 Aralık 2026). Taslak, Batuhan okuyacak.",
+  "lengthClasses": {
+    "solo": "18-38 words"
+  },
+  "variants": [
+    {
+      "id": "pl7_tell_retrace_01",
+      "text": "{{child.name}} geri gidip sorularla baktı. Altı nasıl? Sağı nasıl? Boyu ne kadar? Her cevabı ancak gördükten sonra aklına yazdı ve hiçbirini atlamadan döndü.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl7_tell_retrace_01",
+      "lengthClass": "solo"
+    },
+    {
+      "id": "pl7_tell_retrace_02",
+      "text": "{{child.name}} bakışını parçalara böldü. Önce yalnızca kenarına baktı, sonra yalnızca rengine. İkisini aynı anda yapmaya kalkınca ikisini de kaçırdığını gördü.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl7_tell_retrace_02",
+      "lengthClass": "solo"
+    },
+    {
+      "id": "pl7_tell_retrace_03",
+      "text": "Bu kez {{child.name}} bir hikâye değil, ayrıntı arıyordu. Bir yerinde, saç teli kadar ince bir çizik buldu. Sabahtan beri oradaydı ve kimse onu sormamıştı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl7_tell_retrace_03",
+      "lengthClass": "solo"
+    },
+    {
+      "id": "pl7_tell_retrace_04",
+      "text": "{{child.name}} ona baş aşağı baktı. Bacaklarının arasından bakınca tanıdık şey yabancılaştı. Bugüne kadar üstünden atladığı bir köşeyi ancak böyle gördü.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl7_tell_retrace_04",
+      "lengthClass": "solo"
+    },
+    {
+      "id": "pl7_tell_retrace_05",
+      "text": "{{child.name}} bakıp gözünü kapattı, aklında kalanı söyledi, açıp denetledi. İlkinde üç şey kaçırdı, ikincisinde bir. Üçüncüsünde hiç kaçırmadı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl7_tell_retrace_05",
+      "lengthClass": "solo"
+    },
+    {
+      "id": "pl7_tell_retrace_06",
+      "text": "{{child.name}} ölçmek için ayakkabısını yanına koydu. \"Şu kadar\" demek işe yaramamıştı, ama bir ayakkabının boyunu herkes bilirdi. Aradaki farkı parmağıyla ölçtü.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl7_tell_retrace_06",
+      "lengthClass": "solo"
+    }
+  ]
+}

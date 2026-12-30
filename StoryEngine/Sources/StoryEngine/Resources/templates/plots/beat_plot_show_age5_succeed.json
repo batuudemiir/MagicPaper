@@ -1,0 +1,159 @@
+{
+  "schemaVersion": 3,
+  "beat": "succeed",
+  "locale": "tr",
+  "ageBand": "5-6",
+  "onlyBlueprints": [
+    "bp_appeal_smallshow_age5_001"
+  ],
+  "editorialNote": "Küçük sergi: çocuk bulduğunu yerinde sergiler, ilk ziyaretçi eksiğini gösterir, sergi düzelir. Yalnızca bu örgünün satırları (30 Aralık 2026). Taslak, Batuhan okuyacak.",
+  "lengthClasses": {
+    "solo": "18-38 words"
+  },
+  "variants": [
+    {
+      "id": "pl5_show_succeed_01",
+      "text": "Yeni gelen yazıyı bir bakışta okudu ve eğilip uzun uzun baktı. Sonra gidip bir arkadaşını çağırdı. İkisi birlikte bir daha baktılar.",
+      "requiredSlots": [],
+      "move": "pl5_show_succeed_01",
+      "lengthClass": "solo"
+    },
+    {
+      "id": "pl5_show_succeed_02",
+      "text": "Gelen herkes yazının önünde durdu ve bir tahmin söyledi. {{companion.name}}'in tahmini en komiğiydi. {{child.name}} hepsini aklında tutmaya çalıştı, altıncıda karıştırdı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl5_show_succeed_02",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl5_show_succeed_03",
+      "text": "Bu kez kimse \"Sonra?\" demedi. Biri \"Vay!\" dedi, biri yalnızca başını salladı. {{companion.name}} kapıda durup hepsine iyi günler diledi.",
+      "requiredSlots": [
+        "companion.name"
+      ],
+      "move": "pl5_show_succeed_03",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl5_show_succeed_04",
+      "text": "Akşama doğru yedi kişi gezmişti. {{child.name}} sayıyı kâğıdın altına yazdı. Kendisini de ekledi, çünkü en çok bakan oydu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl5_show_succeed_04",
+      "lengthClass": "solo"
+    },
+    {
+      "id": "pl5_show_succeed_05",
+      "text": "Bir ziyaretçi {{child.name}}'in bilmediği bir şey söyledi: Bunun benzerini başka bir yerde görmüştü. {{child.name}} onun söylediğini de yazıya ekledi. Sergi büyümüştü.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl5_show_succeed_05",
+      "lengthClass": "solo"
+    },
+    {
+      "id": "pl5_show_succeed_06",
+      "text": "İlk ziyaretçi geri geldi. Yazıyı okudu, sonra {{child.name}}'e baktı. \"Şimdi oldu,\" dedi. Ve sergiyi sanki ilk kez geliyormuş gibi baştan gezdi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl5_show_succeed_06",
+      "lengthClass": "solo"
+    },
+    {
+      "id": "pl5_show_succeed_07",
+      "text": "Eski taşlara bakmaya gelen biri onların yazısını gördü, durdu ve okudu. Taşlara baktığı kadar uzun baktı. {{child.name}}'in sergisi de artık gezilen yerlerden biriydi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl5_show_succeed_07",
+      "lengthClass": "solo",
+      "settingTags": [
+        "history"
+      ]
+    },
+    {
+      "id": "pl5_show_succeed_08",
+      "text": "Yeni gelenler okudu ve tahmin etti. Biri aşçınındır dedi, biri bekçinin, biri prensin. {{companion.name}} üçünün de içinde olduğu bir hikâye anlattı.",
+      "requiredSlots": [
+        "companion.name"
+      ],
+      "move": "pl5_show_succeed_08",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "settingTags": [
+        "history"
+      ]
+    },
+    {
+      "id": "pl5_show_succeed_09",
+      "text": "Ziyaretçiler çizginin arkasına dizildi, seyirciler gibi. {{child.name}} yazıyı okudu, onlar \"Ooo!\" dedi. {{companion.name}} en çok bu sesi sevdi ve bir daha istedi.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl5_show_succeed_09",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "settingTags": [
+        "sports"
+      ],
+      "occupationExclude": [
+        "baker",
+        "postman",
+        "teacher"
+      ]
+    },
+    {
+      "id": "pl5_show_succeed_10",
+      "text": "Bir ziyaretçi öyle yavaş gezdi ki üç yeni ayrıntı buldu. {{child.name}} ona en iyi seyirci ödülünü verdi. Ödül bir el sıkışmaydı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl5_show_succeed_10",
+      "lengthClass": "solo",
+      "settingTags": [
+        "sports"
+      ],
+      "occupationExclude": [
+        "baker",
+        "postman",
+        "teacher"
+      ]
+    }
+  ]
+}

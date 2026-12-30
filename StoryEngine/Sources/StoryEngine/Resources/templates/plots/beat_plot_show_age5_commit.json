@@ -1,0 +1,172 @@
+{
+  "schemaVersion": 3,
+  "beat": "commit",
+  "locale": "tr",
+  "ageBand": "5-6",
+  "onlyBlueprints": [
+    "bp_appeal_smallshow_age5_001"
+  ],
+  "editorialNote": "Küçük sergi: çocuk bulduğunu yerinde sergiler, ilk ziyaretçi eksiğini gösterir, sergi düzelir. Yalnızca bu örgünün satırları (30 Aralık 2026). Taslak, Batuhan okuyacak.",
+  "lengthClasses": {
+    "solo": "18-38 words"
+  },
+  "variants": [
+    {
+      "id": "pl5_show_commit_01",
+      "text": "\"Bunu yalnız biz görmeyelim,\" dedi {{child.name}}. \"Buradan geçen herkes baksın.\" Böylece bir sergi açmaya karar verdiler. Sergide tek bir şey olacaktı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl5_show_commit_01",
+      "lengthClass": "solo"
+    },
+    {
+      "id": "pl5_show_commit_02",
+      "text": "\"Müze gibi yapalım mı?\" dedi {{child.name}}. {{companion.name}} müzenin ne olduğunu sordu. \"Bakılacak şeylerin evi,\" dedi {{child.name}}. {{companion.name}} böyle bir evi çok görmek istedi.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl5_show_commit_02",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl5_show_commit_03",
+      "text": "{{child.name}} bulduğu şeyi yerinden oynatmak istemedi. \"O zaman sergiyi buraya kurarız,\" dedi. {{companion.name}} etrafa bakındı. Yer genişti, kimsenin yolunda değildi.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl5_show_commit_03",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl5_show_commit_04",
+      "text": "\"Eve götürsem tek ben bakarım,\" dedi {{child.name}}. Bir süre düşündü. \"Burada durursa herkes bakar.\" İkincisi ona daha eğlenceli geldi. Bir sergi açacaklardı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl5_show_commit_04",
+      "lengthClass": "solo"
+    },
+    {
+      "id": "pl5_show_commit_05",
+      "text": "\"Kaç ziyaretçi gelir?\" dedi {{companion.name}}. {{child.name}} on dedi, sonra iki dedi. Biri zaten yanındaydı. Küçük bir sergi için bir kişi daha yetiyordu.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl5_show_commit_05",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl5_show_commit_06",
+      "text": "{{child.name}} görevleri paylaştırdı. Kendisi yazıyı yazacak, {{companion.name}} kapıda duracaktı. Ortada henüz bir sergi yoktu, ama kapıda kimin duracağı şimdiden belliydi.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl5_show_commit_06",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl5_show_commit_07",
+      "text": "Burada eski şeylere bakmayı seven çok kişi vardı. \"Bizimki de baksınlar diye bekliyor,\" dedi {{child.name}}. Tek parçalık, küçücük bir sergi kuracaklardı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl5_show_commit_07",
+      "lengthClass": "solo",
+      "settingTags": [
+        "history"
+      ]
+    },
+    {
+      "id": "pl5_show_commit_08",
+      "text": "{{child.name}} çevresindeki eski taşlara baktı. Herkes onlara bakıyordu, çünkü onların birer yazısı vardı. \"Bununki yok,\" dedi {{child.name}}. \"Yazalım da sergi olsun.\"",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl5_show_commit_08",
+      "lengthClass": "solo",
+      "settingTags": [
+        "history"
+      ]
+    },
+    {
+      "id": "pl5_show_commit_09",
+      "text": "\"Kupa gibi sergileyelim,\" dedi {{child.name}}. Kupalar herkesin göreceği yerde dururdu. {{companion.name}} alanın kenarında geniş bir yer gösterdi. Tam onun durduğu yerdi, hiç taşımadılar.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl5_show_commit_09",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "settingTags": [
+        "sports"
+      ],
+      "occupationExclude": [
+        "baker",
+        "postman",
+        "teacher"
+      ]
+    },
+    {
+      "id": "pl5_show_commit_10",
+      "text": "Bugün maç yoktu, alan bomboştu. {{child.name}} boşluğa baktı ve aklına bir fikir geldi. \"Bir sergi kuralım,\" dedi. \"Seyirciler bu kez buna baksın.\"",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl5_show_commit_10",
+      "lengthClass": "solo",
+      "settingTags": [
+        "sports"
+      ],
+      "occupationExclude": [
+        "baker",
+        "postman",
+        "teacher"
+      ]
+    }
+  ]
+}

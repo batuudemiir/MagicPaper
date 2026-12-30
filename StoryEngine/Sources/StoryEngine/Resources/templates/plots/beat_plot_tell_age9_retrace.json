@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 3,
+  "beat": "retrace",
+  "locale": "tr",
+  "ageBand": "9-10",
+  "onlyBlueprints": [
+    "bp_unexplained_tellingit_age9_001"
+  ],
+  "editorialNote": "Görmeyene anlatmak: arkadaş bakmadan dinler, çocuk sözünün neresi eksik görür, dönüp bakar ve yeniden anlatır. Yalnızca bu örgünün satırları (30 Aralık 2026). Taslak, Batuhan okuyacak.",
+  "lengthClasses": {
+    "solo": "30-60 words"
+  },
+  "variants": [
+    {
+      "id": "pl9_tell_retrace_01",
+      "text": "{{child.name}} geri döndü ve ona bir yabancı gibi baktı. Bildiğini unutmaya çalışmak sandığından zordu. Önce dıştan başladı: kenarı nereden başlıyor, nerede bitiyordu? Sonra içine geçti. Sonunda bir kâğıt doldu ve kâğıtta bir kez bile \"ilginç\" yazmıyordu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl9_tell_retrace_01",
+      "lengthClass": "solo"
+    },
+    {
+      "id": "pl9_tell_retrace_02",
+      "text": "{{child.name}} bakmayı işe çevirdi. Bir dakika yalnızca renge baktı, bir dakika yalnızca çizgilere, bir dakika yalnızca gölgesine. Üçüncü dakikada bir şey yakaladı: Gölgesi kendisine pek benzemiyordu. Gölgeyi tek başına gören biri başka bir şey sanırdı. {{child.name}} onu da aklına yazdı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl9_tell_retrace_02",
+      "lengthClass": "solo"
+    },
+    {
+      "id": "pl9_tell_retrace_03",
+      "text": "{{child.name}} önce gözleri kapalı anlattı, sonra gözlerini açıp kendini denetledi. Dört yanlışı vardı. En kötüsü, hiç olmayan bir çıkıntıyı uydurmuş olmasıydı. Bir daha denedi, iki yanlış. Beşinci denemede kafasındaki ile karşısındaki üst üste geldi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl9_tell_retrace_03",
+      "lengthClass": "solo"
+    },
+    {
+      "id": "pl9_tell_retrace_04",
+      "text": "{{companion.name}} uzaktan sordu, {{child.name}} yakından cevap verdi. \"Dokunsam nasıl gelir?\" {{child.name}} düşündü. İlk aklına gelen kelimeyi beğenmedi, ikincisini de. Üçüncüsü bir benzetmeydi ve onu bağırarak söyledi. Bir sessizlik oldu, sonra {{companion.name}}, \"İşte bunu anladım!\" dedi. Doğru yoldaydılar.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl9_tell_retrace_04",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl9_tell_retrace_05",
+      "text": "{{child.name}} bir turda tek bir şey aradı. İlk tur çizikler, ikinci tur lekeler, üçüncü tur kenarlar. Üçüncü turda küçücük bir iz çıktı karşısına. Ondan önce bakan biri mi bırakmıştı? Cevabını bilmiyordu, ama izin nerede durduğunu artık tam söyleyebilirdi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl9_tell_retrace_05",
+      "lengthClass": "solo"
+    },
+    {
+      "id": "pl9_tell_retrace_06",
+      "text": "{{child.name}} cebini boşalttı: bir düğme, bir ataş, yarım silgi. Hiç tanımadığı biri de silginin ne kadar olduğunu bilirdi. Bulduğu şeyi silginin yanında düşündü, kaç silgi edeceğini hesapladı ve sayıyı avcuna yazdı. Sonra rengine, sonra kenarına baktı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl9_tell_retrace_06",
+      "lengthClass": "solo"
+    }
+  ]
+}

@@ -26,7 +26,7 @@ final class PlotLinesTests: XCTestCase {
     /// Kelime sınırları rapora girmiyor (`BeatCorpusLoader`), burada ölçülüyor.
     func testEveryPlotLineFitsItsWordBand() throws {
         let files = try plotFiles()
-        XCTAssertEqual(files.count, 58)
+        XCTAssertEqual(files.count, 98)
         for file in files {
             for line in file.variants {
                 let declared = try XCTUnwrap(file.lengthClasses[line.lengthClass], line.id.rawValue)
@@ -44,7 +44,7 @@ final class PlotLinesTests: XCTestCase {
             for variant in template.variants { map[variant.id] = Set(template.onlyBlueprints) }
         }
         let plots = owners.values.reduce(into: Set<ContentID>()) { $0.formUnion($1) }
-        XCTAssertEqual(plots.count, 18)
+        XCTAssertEqual(plots.count, 26)
 
         // Her örgü okunana kadar kendi yaşında aranır; yolda kurulan her
         // masalın örgüye özel satırları kendi örgüsünün olmalı.

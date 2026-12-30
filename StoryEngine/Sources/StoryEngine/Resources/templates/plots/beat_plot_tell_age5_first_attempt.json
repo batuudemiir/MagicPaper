@@ -1,0 +1,208 @@
+{
+  "schemaVersion": 3,
+  "beat": "first_attempt",
+  "locale": "tr",
+  "ageBand": "5-6",
+  "onlyBlueprints": [
+    "bp_unexplained_tellingit_age5_001"
+  ],
+  "editorialNote": "Görmeyene anlatmak: arkadaş bakmadan dinler, çocuk sözünün neresi eksik görür, dönüp bakar ve yeniden anlatır. Yalnızca bu örgünün satırları (30 Aralık 2026). Taslak, Batuhan okuyacak.",
+  "lengthClasses": {
+    "solo": "18-38 words"
+  },
+  "variants": [
+    {
+      "id": "pl5_tell_first_attempt_01",
+      "text": "{{child.name}} gördüklerini sıraladı. \"Güzel, değişik, bir de çok güzel,\" dedi. {{companion.name}} gözlerini açmadı. \"Bana üç kelime söyledin,\" dedi, \"ikisi aynıydı.\"",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl5_tell_first_attempt_01",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl5_tell_first_attempt_02",
+      "text": "{{child.name}} ellerini iki yana açtı, \"Şu kadar,\" dedi. {{companion.name}} bakmıyordu. \"Ne kadar?\" diye sordu. {{child.name}} açtığı ellerine baktı ve onları indirdi.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl5_tell_first_attempt_02",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl5_tell_first_attempt_03",
+      "text": "{{child.name}} en baştan anlattı: sabah kalktığını, yolu, yoldaki çukuru. {{companion.name}} sabırla dinledi. \"Peki bulduğun şey?\" dedi. Anlatı ona daha hiç gelmemişti.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl5_tell_first_attempt_03",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl5_tell_first_attempt_04",
+      "text": "\"Neye benziyor?\" dedi {{companion.name}}. \"Kendisine benziyor,\" dedi {{child.name}}. Bu doğruydu. Yine de {{companion.name}}'in kafasında hâlâ hiçbir resim yoktu.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl5_tell_first_attempt_04",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl5_tell_first_attempt_05",
+      "text": "{{child.name}} bir çırpıda anlatıp bitirdi. {{companion.name}} duyduklarını tekrar etti. Ortaya kanatlı, burunlu, bıyıklı bir şey çıktı. {{child.name}}'in gördüğü bu değildi.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl5_tell_first_attempt_05",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl5_tell_first_attempt_06",
+      "text": "{{child.name}} başladı: \"Şimdi bu, şey...\" Durdu, bir daha başladı: \"Hani şey var ya...\" Bulduğu şey gözünün önündeydi, ama sözü bir türlü gelmiyordu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl5_tell_first_attempt_06",
+      "lengthClass": "solo"
+    },
+    {
+      "id": "pl5_tell_first_attempt_07",
+      "text": "{{child.name}} sesini kalınlaştırdı, eski zamanları anlatan büyükler gibi: \"Çok, çok eskiden...\" {{companion.name}} bekledi. Çok eskiden ne olmuştu? {{child.name}}'in cümlesi orada bitiyordu.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl5_tell_first_attempt_07",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "settingTags": [
+        "history"
+      ]
+    },
+    {
+      "id": "pl5_tell_first_attempt_08",
+      "text": "{{companion.name}} büyük bir taşın arkasından dinledi. {{child.name}} taşa doğru anlattı. Taşın arkasından yalnızca \"Ne? Ne?\" sesi geldi. {{child.name}} bir daha anlattı, ses yine aynıydı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl5_tell_first_attempt_08",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "settingTags": [
+        "history"
+      ]
+    },
+    {
+      "id": "pl5_tell_first_attempt_09",
+      "text": "{{child.name}} başladı: \"Veee işte orada duruyor!\" Güzel bir başlangıçtı. {{companion.name}} bekledi. Ama ne duruyordu? {{child.name}} bunu söylemeyi heyecandan unutmuştu.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl5_tell_first_attempt_09",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "settingTags": [
+        "sports"
+      ],
+      "occupationExclude": [
+        "baker",
+        "postman",
+        "teacher"
+      ]
+    },
+    {
+      "id": "pl5_tell_first_attempt_10",
+      "text": "{{child.name}} maç anlatır gibi bağıra bağıra anlattı, sesi bütün alana yayıldı. \"Heyecanlandım,\" dedi {{companion.name}}, \"ama neye heyecanlandığımı bilmiyorum.\"",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl5_tell_first_attempt_10",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "settingTags": [
+        "sports"
+      ],
+      "occupationExclude": [
+        "baker",
+        "postman",
+        "teacher"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,165 @@
+{
+  "schemaVersion": 3,
+  "beat": "obstacle_raises",
+  "locale": "tr",
+  "ageBand": "9-10",
+  "onlyBlueprints": [
+    "bp_unexplained_tellingit_age9_001"
+  ],
+  "editorialNote": "Görmeyene anlatmak: arkadaş bakmadan dinler, çocuk sözünün neresi eksik görür, dönüp bakar ve yeniden anlatır. Yalnızca bu örgünün satırları (30 Aralık 2026). Taslak, Batuhan okuyacak.",
+  "lengthClasses": {
+    "solo": "30-60 words"
+  },
+  "variants": [
+    {
+      "id": "pl9_tell_obstacle_raises_01",
+      "text": "{{companion.name}} soru sormaya başladı ve sorular gittikçe zorlaştı. Ağır mı görünüyor, hafif mi? Yeni mi, eski mi, bu nereden belli? Son soruda {{child.name}} uzun süre sustu. Bir cevabı vardı, ama o cevabı nereden çıkardığını söyleyemiyordu. {{companion.name}} soruyu geri almadı, bekledi.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl9_tell_obstacle_raises_01",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl9_tell_obstacle_raises_02",
+      "text": "{{child.name}} aynı şeyi beş ayrı biçimde söyledi. {{companion.name}} her seferinde tahminini söyledi ve tahmin her seferinde başka çıktı. \"Belki sende sorun var,\" dedi {{child.name}}, sonra bunu geri aldı. Beş kere anlatıp beş ayrı resim çıkıyorsa, sorun resimde değildi.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl9_tell_obstacle_raises_02",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl9_tell_obstacle_raises_03",
+      "text": "\"Büyük, küçük, güzel,\" diye saydı {{companion.name}}. \"Bir karınca kırıntıya da büyük der.\" {{child.name}} buna güldü, sonra gülmeyi bıraktı. Kullandığı kelimelerin çoğu böyleydi. Hepsi doğruydu ve hiçbiri dinleyene bir şey göstermiyordu. Onları tek tek çıkarınca geriye iki kelime kaldı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl9_tell_obstacle_raises_03",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl9_tell_obstacle_raises_04",
+      "text": "{{child.name}} bir ara vazgeçti. \"Dön de bak işte,\" dedi. {{companion.name}} dönmedi. \"Ben bakabilirim,\" dedi. \"Ama burada olmayan biri bakamaz.\" {{child.name}} o olmayan kişiyi biraz sinir bozucu buldu, ama {{companion.name}}'in haklı olduğunu da biliyordu. Anlattıklarında eksik olan neydi, onu bulması gerekiyordu.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl9_tell_obstacle_raises_04",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl9_tell_obstacle_raises_05",
+      "text": "{{companion.name}} altıncı soruyu sordu: \"Işık vurunca ne oluyor?\" {{child.name}} cevabı uydurmak üzereydi. Parlıyor, diyecekti; kulağa doğru geliyordu. Sonra {{companion.name}}'in ona inanacağını düşündü, bu yüzden uyduramadı. \"Bilmiyorum,\" dedi. Bu, sabahtan beri kurduğu en işe yarar cümleydi.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl9_tell_obstacle_raises_05",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl9_tell_obstacle_raises_06",
+      "text": "Kısa anlatınca eksik kaldı, uzun anlatınca karıştı. {{companion.name}} ikisini de sabırla dinledi ve ikisinden de aynı sonuca vardı: \"Bir çeşit şapka.\" {{child.name}} yere oturdu. Şapka değildi. Şapka olmadığını gösterecek bir ayrıntıya ihtiyacı vardı ve o ayrıntı aklında yoktu.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl9_tell_obstacle_raises_06",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl9_tell_obstacle_raises_07",
+      "text": "\"Şu eski taşlardan farkı ne?\" dedi {{companion.name}}. {{child.name}} ilk farkı söyledi, ikincide durdu. İkisini yan yana koyup hiç düşünmemişti. \"O zaman ben şimdi bir taş görüyorum,\" dedi {{companion.name}}. Taş değildi. {{child.name}}'in anlattıkları ise pekâlâ bir taşı da anlatıyordu.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl9_tell_obstacle_raises_07",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "settingTags": [
+        "history"
+      ]
+    },
+    {
+      "id": "pl9_tell_obstacle_raises_08",
+      "text": "{{companion.name}} bir tarihçi gibi sormaya başladı. Kimden kalmış olabilirdi? Bu nereden anlaşılıyordu? {{child.name}} birincisine üç ayrı cevap verdi, ikincisine hiç veremedi. Buradaki eski duvarlar da susuyordu. \"Yazabileceğim bir cümle bile yok,\" dedi {{companion.name}}. \"Bir daha bakman gerek.\"",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl9_tell_obstacle_raises_08",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "settingTags": [
+        "history"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,165 @@
+{
+  "schemaVersion": 3,
+  "beat": "commit",
+  "locale": "tr",
+  "ageBand": "9-10",
+  "onlyBlueprints": [
+    "bp_appeal_smallshow_age9_001"
+  ],
+  "editorialNote": "Küçük sergi: çocuk bulduğunu yerinde sergiler, ilk ziyaretçi eksiğini gösterir, sergi düzelir. Yalnızca bu örgünün satırları (30 Aralık 2026). Taslak, Batuhan okuyacak.",
+  "lengthClasses": {
+    "solo": "30-60 words"
+  },
+  "variants": [
+    {
+      "id": "pl9_show_commit_01",
+      "text": "{{child.name}} bulduğu şeyin başında epey durdu. Alıp götürebilirdi, bırakıp gidebilirdi. İkisi de ona eksik geldi. \"Bir üçüncüsü var,\" dedi {{companion.name}}'e. \"Olduğu yerde kalır, ama artık herkes bilir.\" Bir sergi kuracaklardı, içinde tek bir parça olan bir sergi.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl9_show_commit_01",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl9_show_commit_02",
+      "text": "\"Müzeleri kim açıyor?\" diye sordu {{companion.name}}. {{child.name}} bunu hiç merak etmemişti. Herhalde bir gün biri bir şeye bakmış ve başkaları da baksın istemişti. Kendi durumlarına çok benziyordu. Cebinde birkaç kâğıt vardı. Bir müze için azdı, bir başlangıç için yeterliydi.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl9_show_commit_02",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl9_show_commit_03",
+      "text": "\"Tek parçayla olmaz,\" dedi önce {{child.name}}. Sonra düşündü. Çok parçalı sergilerde her şeye bakıp hiçbirini hatırlamıyordu. Tek bir şey olursa bakacak başka yer kalmazdı. {{companion.name}} bunu ikna edici buldu ve sergide kendine bir görev istedi.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl9_show_commit_03",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl9_show_commit_04",
+      "text": "Kararı bir sayı verdirdi. {{child.name}} bir çeyrek boyunca gelip geçenleri saydı: dokuz kişi. Durup bakan: sıfır. Bulduğu şey ise oradaydı, hem de tam göz önünde. \"Bir sergi kuralım,\" dedi. \"Birini durdurabilirsek yeter.\" {{companion.name}} iki için iddiaya girdi.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl9_show_commit_04",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl9_show_commit_05",
+      "text": "{{child.name}} onu anlatmak istiyordu, ama her geçene tek tek anlatamazdı. \"Bir yazı koyarız,\" dedi {{companion.name}}. \"Yanına bir de çizgi çekeriz.\" Çizgisi ve yazısı olan şeye sergi denirdi. {{child.name}} bu tanımı sevdi ve kâğıt aramaya başladı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl9_show_commit_05",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl9_show_commit_06",
+      "text": "{{child.name}} bir sergide en sevdiği şeyin ne olduğunu düşündü. Eşyalar değildi, eşyaların yanındaki küçük kartlardı. Biri oturmuş, sen anla diye üç satır yazmıştı. \"Bunun da bir kartı olsun,\" dedi. {{companion.name}} kart varsa sergi de olması gerektiğini söyledi.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl9_show_commit_06",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl9_show_commit_07",
+      "text": "Burada her eski taşın bir yazısı vardı ve herkes yazısı olanın önünde duruyordu. Yazısı olmayanın önünden geçip gidiyorlardı. {{child.name}} bulduğu şeye baktı. Onun yazısı yoktu. \"Demek sorun buymuş,\" dedi. \"Ona küçük bir sergi açalım.\" {{companion.name}} kâğıt aramaya başladı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl9_show_commit_07",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "settingTags": [
+        "history"
+      ]
+    },
+    {
+      "id": "pl9_show_commit_08",
+      "text": "\"Bu taşları da bir gün biri ilk kez gösterdi,\" dedi {{child.name}}. \"Bakın, dedi. Ondan sonra herkes baktı.\" {{companion.name}} etraftaki eski duvarları süzdü. Gösteren kişinin adı hiçbir yerde yazmıyordu. İkisi de o işi üstlenmek istedi. Tek parçalık bir sergi kuracaklardı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl9_show_commit_08",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "settingTags": [
+        "history"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,213 @@
+{
+  "schemaVersion": 3,
+  "beat": "first_attempt",
+  "locale": "tr",
+  "ageBand": "5-6",
+  "onlyBlueprints": [
+    "bp_appeal_smallshow_age5_001"
+  ],
+  "editorialNote": "Küçük sergi: çocuk bulduğunu yerinde sergiler, ilk ziyaretçi eksiğini gösterir, sergi düzelir. Yalnızca bu örgünün satırları (30 Aralık 2026). Taslak, Batuhan okuyacak.",
+  "lengthClasses": {
+    "solo": "18-38 words"
+  },
+  "variants": [
+    {
+      "id": "pl5_show_first_attempt_01",
+      "text": "{{child.name}} yere iki çizgi çekti, arası kapıydı. Sonra kâğıda yazdı: \"{{discovery.name}}. Burada bulundu.\" Harfler sona doğru küçüldü, çünkü kâğıt bitiyordu.",
+      "requiredSlots": [
+        "child.name",
+        "discovery.name"
+      ],
+      "move": "pl5_show_first_attempt_01",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "discovery",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl5_show_first_attempt_02",
+      "text": "{{child.name}} bir yazı hazırladı ve önüne koydu: \"{{discovery.name}}. LÜTFEN DOKUNMAYIN.\" Bitirince ellerini kendi cebine soktu, dokunmasın diye. Sergi açılmıştı.",
+      "requiredSlots": [
+        "child.name",
+        "discovery.name"
+      ],
+      "move": "pl5_show_first_attempt_02",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "discovery",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl5_show_first_attempt_03",
+      "text": "\"Bakanlar nerede duracak?\" diye sordu {{companion.name}}. {{child.name}} yere ayak izi gibi iki şekil çizdi. Yazıyı da tam karşısına koydu. Artık ziyaretçi bekleyebilirlerdi.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl5_show_first_attempt_03",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl5_show_first_attempt_04",
+      "text": "{{child.name}} yazısını yazdı ve {{companion.name}}'e bir kez okudu, sonra boş yere iki kez. Üçüncüsünde hiç takılmadı. \"Sergimiz açıldı!\" diye duyurdu.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl5_show_first_attempt_04",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl5_show_first_attempt_05",
+      "text": "{{child.name}} hırkasını yere serdi, yorulanlar otursun diye. {{companion.name}} hırkayı denedi ve bir süre kalkmadı. {{child.name}} o arada serginin yazısını bitirdi.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl5_show_first_attempt_05",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl5_show_first_attempt_06",
+      "text": "{{child.name}} kâğıda büyük harflerle SERGİ yazdı, altına da küçük harflerle \"{{discovery.name}}\" yazdı. Harflerden biri ters oldu. {{companion.name}} tersini daha çok beğendi, öyle bıraktılar.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name",
+        "discovery.name"
+      ],
+      "move": "pl5_show_first_attempt_06",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "discovery",
+          "presence": "present",
+          "states": []
+        },
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl5_show_first_attempt_07",
+      "text": "{{child.name}} yazıyı büyük, düzgün harflerle yazdı, buradaki eski yazılar gibi. Altına bir de tarih attı. Yüz yıl sonra okuyan biri bugünü bilsin istiyordu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl5_show_first_attempt_07",
+      "lengthClass": "solo",
+      "settingTags": [
+        "history"
+      ]
+    },
+    {
+      "id": "pl5_show_first_attempt_08",
+      "text": "Düz bir taş buldular, yazıyı ona dayadılar. Taş ağırdı, rüzgâra aldırmıyordu. {{companion.name}} karşısına geçip okudu ve kapıda yerini aldı.",
+      "requiredSlots": [
+        "companion.name"
+      ],
+      "move": "pl5_show_first_attempt_08",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "settingTags": [
+        "history"
+      ]
+    },
+    {
+      "id": "pl5_show_first_attempt_09",
+      "text": "{{child.name}} yere bir yol çizdi. Başlangıç çizgisi vardı, bitiş çizgisi vardı. Sergi ve yazısı tam ortadaydı. {{companion.name}} yolu bir kez koşarak denedi.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl5_show_first_attempt_09",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "settingTags": [
+        "sports"
+      ],
+      "occupationExclude": [
+        "baker",
+        "postman",
+        "teacher"
+      ]
+    },
+    {
+      "id": "pl5_show_first_attempt_10",
+      "text": "{{child.name}} yazıyı yazdı ve skor tabelası gibi yukarıda tuttu. Uzaktan bakınca iyi görünüyordu. Sonra yazıyı yerine koydu. {{companion.name}} kapıya geçti.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl5_show_first_attempt_10",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "settingTags": [
+        "sports"
+      ],
+      "occupationExclude": [
+        "baker",
+        "postman",
+        "teacher"
+      ]
+    }
+  ]
+}

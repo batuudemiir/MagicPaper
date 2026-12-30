@@ -97,7 +97,8 @@ final class CatalogBundleTests: XCTestCase {
         // 106 (25 Aralık 2026): 3-4 yaşa üç meslek örgüsü.
         // 124 (30 Aralık 2026): sahibini beklemek ve önce alıştırma (dört bant),
         // yarım kalanı tamamlamak (dört bant), iki bakış, 7-8 hayvan arkadaşa iki örgü.
-        XCTAssertEqual(catalog.blueprints.count, 124)
+        // 132 (30 Aralık 2026): görmeyene anlatmak ve küçük sergi (dört bant).
+        XCTAssertEqual(catalog.blueprints.count, 132)
         // 22 with Şenlik Çayırı, the library's only *occupied* place and so the
         // only one that can afford a threshold you join rather than cross.
         // 24 with the two bedrooms the bedtime arc opens and closes in.
@@ -176,7 +177,8 @@ final class CatalogBundleTests: XCTestCase {
         // `hesitate`, `small_step`, `find_own_courage`, `prepare`; 3-4
         // `hesitate`, `small_step`, `find_own_courage`.
         // 225 → 283 (30 Aralık 2026): yeni örgülerin kendi dosyaları (`plots`).
-        XCTAssertEqual(catalog.templates.count, 283)
+        // 283 → 323 (30 Aralık 2026): iki öğrenme örgüsünün dosyaları.
+        XCTAssertEqual(catalog.templates.count, 323)
         // 547 → 583 (FAZ 11): 36 Masal ailem lines on the opening and closing beats.
         // 583 → 695 (21 Ekim 2026): 112 bedtime-arc lines, 48 of them family lines.
         // 695 → 705 (23 Ekim 2026): 5 `let_go` satırı + `restore`'a bırakmadan
@@ -254,7 +256,8 @@ final class CatalogBundleTests: XCTestCase {
         // tanışmalar (5) ve tarihte üç satır.
         // 4500 → 5016 (26 Aralık 2026): dört yeni dünyanın kendi satırları.
         // 5016 → 5504 (30 Aralık 2026): yeni örgülerin 460, ortak dosyaların 28 satırı.
-        XCTAssertEqual(catalog.recordCounts["variants"], 5504)
+        // 5504 → 5792 (30 Aralık 2026): iki öğrenme örgüsünün 288 satırı.
+        XCTAssertEqual(catalog.recordCounts["variants"], 5792)
     }
 
     /// Aynı kimliği iki kez yazmak sessiz geçmesin: pilot kütüphanesine

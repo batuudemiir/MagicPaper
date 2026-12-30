@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 3,
+  "beat": "obstacle_raises",
+  "locale": "tr",
+  "ageBand": "9-10",
+  "onlyBlueprints": [
+    "bp_appeal_smallshow_age9_001"
+  ],
+  "editorialNote": "Küçük sergi: çocuk bulduğunu yerinde sergiler, ilk ziyaretçi eksiğini gösterir, sergi düzelir. Yalnızca bu örgünün satırları (30 Aralık 2026). Taslak, Batuhan okuyacak.",
+  "lengthClasses": {
+    "solo": "30-60 words"
+  },
+  "variants": [
+    {
+      "id": "pl9_show_obstacle_raises_01",
+      "text": "İlk ziyaretçi yazıyı sonuna kadar okudu, sonra kâğıdın arkasına da baktı. \"Bunu nereden biliyorsunuz?\" dedi. Kızgın değildi, gerçekten soruyordu. {{child.name}} yazdığı cümlelerden birini gösterebiliyordu. Öbürü yalnızca kulağa doğru geliyordu ve doğruymuş gibi orada duruyordu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl9_show_obstacle_raises_01",
+      "lengthClass": "solo"
+    },
+    {
+      "id": "pl9_show_obstacle_raises_02",
+      "text": "Bir süre sonra fark ettiler: Gelenler yazıyı okuyor, başlarını sallıyor ve gidiyorlardı. Sergideki şeye bakma süreleri dört saniyeydi. {{companion.name}} saymıştı. {{child.name}} yazıyı bunun için yazmamıştı. Bir yerde bir yanlış vardı ve o yanlış kâğıdın üstündeydi.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl9_show_obstacle_raises_02",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl9_show_obstacle_raises_03",
+      "text": "Bir ziyaretçi, \"Bence bu öyle bir şey değil,\" dedi ve kendi fikrini anlattı. Fikir fena değildi. {{child.name}} savunmaya geçti, sesi biraz yükseldi, sonra {{companion.name}}'in kendisine baktığını gördü. Bu onun sergisiydi. Peki haklı olmak zorunda mıydı? Ziyaretçi hâlâ cevap bekliyordu.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl9_show_obstacle_raises_03",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl9_show_obstacle_raises_04",
+      "text": "İlk gelen baştan sona okudu, teşekkür etti ve gitti. Her şey plandaki gibi olmuştu. Yine de {{child.name}}'in içine sinmedi. Ziyaretçi hiçbir şey sormamıştı. \"Beğendi mi, yoksa kibar mıydı?\" dedi. {{companion.name}} yazıyı bir daha okudu ve kibar olduğunu düşündü.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl9_show_obstacle_raises_04",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl9_show_obstacle_raises_05",
+      "text": "İlk ziyaretçi yedi yaşlarındaydı ve ilk cümlede \"Neden?\" dedi. İkincide de. Üçüncüde de. {{child.name}} dördüncü nedende durdu ve yazıya baktı. Yazı daha birincide susuyordu. Bu kadar derine inen bir hazırlık yapmamışlardı ve ziyaretçi hâlâ bekliyordu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl9_show_obstacle_raises_05",
+      "lengthClass": "solo"
+    },
+    {
+      "id": "pl9_show_obstacle_raises_06",
+      "text": "\"Boyu var, yeri var,\" dedi ilk ziyaretçi kâğıdı gösterip. \"Peki sizi burada durduran neydi?\" {{child.name}} cevap vermek için ağzını açtı. O an, yazının hiçbir yerinde yoktu. Sabah onu şaşırtan şeyi yazmayı unutmuş, geri kalan her şeyi yazmıştı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl9_show_obstacle_raises_06",
+      "lengthClass": "solo"
+    },
+    {
+      "id": "pl9_show_obstacle_raises_07",
+      "text": "İlk ziyaretçi önce yakındaki eski yazıyı okudu, sonra onlarınkini. \"Öbüründe neden önemli olduğu yazıyor,\" dedi. \"Sizinkinde yalnızca ne olduğu.\" {{child.name}} iki yazıyı kendi gözüyle karşılaştırdı. Ziyaretçi haklıydı. Nedenini biliyordu, ama kâğıtta tek kelimesi yoktu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl9_show_obstacle_raises_07",
+      "lengthClass": "solo",
+      "settingTags": [
+        "history"
+      ]
+    },
+    {
+      "id": "pl9_show_obstacle_raises_08",
+      "text": "\"Kaç yıllık?\" dedi ilk ziyaretçi. Burada herkes önce bunu sorardı. {{child.name}} yazıya baktı, {{companion.name}}'e baktı, eski duvarlara baktı. Hiçbirinden ses çıkmadı. Bir sayı uydurmak kolaydı ve ziyaretçi büyük ihtimalle inanırdı. \"Bilmiyoruz,\" dedi {{child.name}}. \"Bunu yazmamız gerekirdi.\"",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl9_show_obstacle_raises_08",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "settingTags": [
+        "history"
+      ]
+    }
+  ]
+}

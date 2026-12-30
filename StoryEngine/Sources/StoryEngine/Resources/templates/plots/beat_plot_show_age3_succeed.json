@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 3,
+  "beat": "succeed",
+  "locale": "tr",
+  "ageBand": "3-4",
+  "onlyBlueprints": [
+    "bp_appeal_smallshow_age3_001"
+  ],
+  "editorialNote": "Küçük sergi: çocuk bulduğunu yerinde sergiler, ilk ziyaretçi eksiğini gösterir, sergi düzelir. Yalnızca bu örgünün satırları (30 Aralık 2026). Taslak, Batuhan okuyacak.",
+  "lengthClasses": {
+    "solo": "10-24 words"
+  },
+  "variants": [
+    {
+      "id": "pl3_show_succeed_01",
+      "text": "{{companion.name}} sergiyi baştan gezdi. Bu kez hiç soru sormadı. \"Bir daha gezebilir miyim?\" dedi.",
+      "requiredSlots": [
+        "companion.name"
+      ],
+      "move": "pl3_show_succeed_01",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl3_show_succeed_02",
+      "text": "Biri daha geldi, eğilip baktı. \"Ne güzel sergi!\" dedi. {{child.name}} onu kapıya kadar geçirdi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl3_show_succeed_02",
+      "lengthClass": "solo"
+    },
+    {
+      "id": "pl3_show_succeed_03",
+      "text": "\"Şimdi anladım!\" dedi {{companion.name}}. {{child.name}} yazıyı okudu, {{companion.name}} baktı. Sonra {{companion.name}} okudu, {{child.name}} baktı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl3_show_succeed_03",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl3_show_succeed_04",
+      "text": "Bir ziyaretçi, iki ziyaretçi, üç! {{child.name}} hepsine aynı şeyi söyledi: \"Hoş geldiniz!\"",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl3_show_succeed_04",
+      "lengthClass": "solo"
+    },
+    {
+      "id": "pl3_show_succeed_05",
+      "text": "Gelen baktı, okudu, bir daha baktı. {{child.name}} hiçbir şey demedi. Yazı her şeyi söylüyordu!",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl3_show_succeed_05",
+      "lengthClass": "solo"
+    },
+    {
+      "id": "pl3_show_succeed_06",
+      "text": "\"Sergi bitti,\" dedi {{child.name}} sonunda. {{companion.name}} kapının önünde sıraya girdi. Yarını bekliyordu!",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl3_show_succeed_06",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    }
+  ]
+}

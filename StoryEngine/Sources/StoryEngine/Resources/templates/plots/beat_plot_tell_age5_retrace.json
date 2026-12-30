@@ -1,0 +1,136 @@
+{
+  "schemaVersion": 3,
+  "beat": "retrace",
+  "locale": "tr",
+  "ageBand": "5-6",
+  "onlyBlueprints": [
+    "bp_unexplained_tellingit_age5_001"
+  ],
+  "editorialNote": "Görmeyene anlatmak: arkadaş bakmadan dinler, çocuk sözünün neresi eksik görür, dönüp bakar ve yeniden anlatır. Yalnızca bu örgünün satırları (30 Aralık 2026). Taslak, Batuhan okuyacak.",
+  "lengthClasses": {
+    "solo": "18-38 words"
+  },
+  "variants": [
+    {
+      "id": "pl5_tell_retrace_01",
+      "text": "{{child.name}} geri döndü ve bu kez soruyla baktı. Üstü nasıldı? Peki kenarı? Altını görmek için yere yattı. Üç cevabı da içinden tekrar ederek geldi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl5_tell_retrace_01",
+      "lengthClass": "solo"
+    },
+    {
+      "id": "pl5_tell_retrace_02",
+      "text": "{{child.name}} iki adım geriden baktı, sonra çok yakından. Uzaktan görünmeyen minik bir çizik yakından göründü. \"Sen de mi buradaydın?\" dedi çiziğe.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl5_tell_retrace_02",
+      "lengthClass": "solo"
+    },
+    {
+      "id": "pl5_tell_retrace_03",
+      "text": "\"Kıpırdama, geliyorum!\" {{child.name}} gitti, dört yanına birer kez baktı, her yanı için bir parmağını kaldırdı. Dört parmağıyla geri döndü.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl5_tell_retrace_03",
+      "lengthClass": "solo"
+    },
+    {
+      "id": "pl5_tell_retrace_04",
+      "text": "{{child.name}} onu bir de öbür yandan inceledi. Oradan hiç bakmamıştı. \"Bunca zamandır tek yanını görmüşüm,\" dedi kendi kendine.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl5_tell_retrace_04",
+      "lengthClass": "solo"
+    },
+    {
+      "id": "pl5_tell_retrace_05",
+      "text": "{{child.name}} yere oturdu ve ona, ilk kez görüyormuş gibi baktı. Ona kadar saydı. Yedide bir şey fark etti, dokuzda bir şey daha.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl5_tell_retrace_05",
+      "lengthClass": "solo"
+    },
+    {
+      "id": "pl5_tell_retrace_06",
+      "text": "{{child.name}} her baktığı şeyi mırıldandı: \"Üstü böyle, kenarı şöyle, şurada bir iz.\" Yolda karıştırmasın diye bunu bir şarkı gibi söyledi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl5_tell_retrace_06",
+      "lengthClass": "solo"
+    },
+    {
+      "id": "pl5_tell_retrace_07",
+      "text": "{{child.name}} geri dönüp baktı. Önce yanındaki eski taşa, sonra ona. Taşa benzeyen yeri var mıydı? Benzemeyen yeri? İkisini de aklında tuttu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl5_tell_retrace_07",
+      "lengthClass": "solo",
+      "settingTags": [
+        "history"
+      ]
+    },
+    {
+      "id": "pl5_tell_retrace_08",
+      "text": "{{child.name}} çömeldi ve müze gezen büyükler gibi ellerini arkasına koydu. Böyle bakınca kenarındaki minik çiziği gördü. Bunu {{companion.name}}'e hiç söylememişti.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl5_tell_retrace_08",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "settingTags": [
+        "history"
+      ]
+    },
+    {
+      "id": "pl5_tell_retrace_09",
+      "text": "{{child.name}} geri koştu ve onu adımla ölçtü. Sonucu parmağında tuttu. Sonra yere yatıp bir de yandan baktı. Oradan bambaşka görünüyordu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl5_tell_retrace_09",
+      "lengthClass": "solo",
+      "settingTags": [
+        "sports"
+      ],
+      "occupationExclude": [
+        "baker",
+        "postman",
+        "teacher"
+      ]
+    },
+    {
+      "id": "pl5_tell_retrace_10",
+      "text": "{{child.name}} bir sporcu gibi ısındı, sonra eğilip baktı. Altına, üstüne, yanına. Her baktığı yer için kendine bir puan verdi. Üç puan etti.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl5_tell_retrace_10",
+      "lengthClass": "solo",
+      "settingTags": [
+        "sports"
+      ],
+      "occupationExclude": [
+        "baker",
+        "postman",
+        "teacher"
+      ]
+    }
+  ]
+}

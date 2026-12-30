@@ -1,0 +1,119 @@
+{
+  "schemaVersion": 3,
+  "beat": "first_attempt",
+  "locale": "tr",
+  "ageBand": "3-4",
+  "onlyBlueprints": [
+    "bp_appeal_smallshow_age3_001"
+  ],
+  "editorialNote": "Küçük sergi: çocuk bulduğunu yerinde sergiler, ilk ziyaretçi eksiğini gösterir, sergi düzelir. Yalnızca bu örgünün satırları (30 Aralık 2026). Taslak, Batuhan okuyacak.",
+  "lengthClasses": {
+    "paired": "5-12 words"
+  },
+  "variants": [
+    {
+      "id": "pl3_show_first_attempt_01",
+      "text": "Bir kâğıda yazdı: \"{{discovery.name}}.\" Kâğıdı önüne koydu.",
+      "requiredSlots": [
+        "discovery.name"
+      ],
+      "move": "pl3_show_first_attempt_01",
+      "lengthClass": "paired",
+      "visual": [
+        {
+          "subject": "discovery",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl3_show_first_attempt_02",
+      "text": "Kâğıda kocaman yazdı: \"{{discovery.name}}.\" Bir harfi ters oldu.",
+      "requiredSlots": [
+        "discovery.name"
+      ],
+      "move": "pl3_show_first_attempt_02",
+      "lengthClass": "paired",
+      "visual": [
+        {
+          "subject": "discovery",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl3_show_first_attempt_03",
+      "text": "Yazısı hazırdı: \"{{discovery.name}}.\" Sergi açıldı!",
+      "requiredSlots": [
+        "discovery.name"
+      ],
+      "move": "pl3_show_first_attempt_03",
+      "lengthClass": "paired",
+      "visual": [
+        {
+          "subject": "discovery",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl3_show_first_attempt_04",
+      "text": "{{child.name}} \"{{discovery.name}}\" yazdı, iki kez okudu. Oldu!",
+      "requiredSlots": [
+        "child.name",
+        "discovery.name"
+      ],
+      "move": "pl3_show_first_attempt_04",
+      "lengthClass": "paired",
+      "visual": [
+        {
+          "subject": "discovery",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl3_show_first_attempt_05",
+      "text": "Kâğıtta şu yazıyordu: \"{{discovery.name}}.\" \"Hoş geldiniz!\" dedi {{child.name}}.",
+      "requiredSlots": [
+        "child.name",
+        "discovery.name"
+      ],
+      "move": "pl3_show_first_attempt_05",
+      "lengthClass": "paired",
+      "visual": [
+        {
+          "subject": "discovery",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl3_show_first_attempt_06",
+      "text": "\"{{discovery.name}},\" yazdı kâğıda. Yanına koydu, geri çekildi.",
+      "requiredSlots": [
+        "discovery.name"
+      ],
+      "move": "pl3_show_first_attempt_06",
+      "lengthClass": "paired",
+      "visual": [
+        {
+          "subject": "discovery",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    }
+  ]
+}

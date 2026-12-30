@@ -1,0 +1,235 @@
+{
+  "schemaVersion": 3,
+  "beat": "succeed",
+  "locale": "tr",
+  "ageBand": "5-6",
+  "onlyBlueprints": [
+    "bp_unexplained_tellingit_age5_001"
+  ],
+  "editorialNote": "Görmeyene anlatmak: arkadaş bakmadan dinler, çocuk sözünün neresi eksik görür, dönüp bakar ve yeniden anlatır. Yalnızca bu örgünün satırları (30 Aralık 2026). Taslak, Batuhan okuyacak.",
+  "lengthClasses": {
+    "solo": "18-38 words"
+  },
+  "variants": [
+    {
+      "id": "pl5_tell_succeed_01",
+      "text": "{{child.name}} bu kez sırayla anlattı. Önce boyunu, sonra rengini, en son minik çiziği. {{companion.name}} gözlerini açtı ve baktı. \"Çiziği bile kafamda doğru yere koymuşum,\" dedi.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl5_tell_succeed_01",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl5_tell_succeed_02",
+      "text": "{{child.name}} anlatırken {{companion.name}} havaya doğru başını kaldırdı, sanki resim orada duruyordu. Sonra dönüp gerçeğine baktı. Bir ona, bir havaya. İkisi aynıydı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl5_tell_succeed_02",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl5_tell_succeed_03",
+      "text": "{{child.name}}'in anlattıkları bitince {{companion.name}} hiç soru sormadı. Soracak bir şey kalmamıştı. Döndü, baktı ve uzun bir \"Haa!\" dedi.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl5_tell_succeed_03",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl5_tell_succeed_04",
+      "text": "{{companion.name}} bu kez hiç beklemedi. \"{{discovery.name}}!\" dedi. \"Nereden bildin?\" dedi {{child.name}}. \"Sen söyledin ya,\" dedi {{companion.name}}. Gözleri hâlâ kapalıydı. {{child.name}}'in ağzı kulaklarına vardı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name",
+        "discovery.name"
+      ],
+      "move": "pl5_tell_succeed_04",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        },
+        {
+          "subject": "discovery",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl5_tell_succeed_05",
+      "text": "{{companion.name}} duyduklarını tekrar etti. Bu kez hiçbir şey yanlış yerde değildi. \"Demek ki bu, {{discovery.name}},\" dedi. {{child.name}} sonuna kadar dinledi ve \"Tamam,\" dedi, \"işte o.\"",
+      "requiredSlots": [
+        "child.name",
+        "companion.name",
+        "discovery.name"
+      ],
+      "move": "pl5_tell_succeed_05",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        },
+        {
+          "subject": "discovery",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl5_tell_succeed_06",
+      "text": "\"{{discovery.name}}!\" dedi {{companion.name}}. Bilmişti! Sonra yer değiştirdiler, şimdi o anlattı, {{child.name}} gözlerini kapattı. {{child.name}} kendi bulduğu şeyi başkasından dinleyince yeni bir köşesini öğrendi.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name",
+        "discovery.name"
+      ],
+      "move": "pl5_tell_succeed_06",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "discovery",
+          "presence": "present",
+          "states": []
+        },
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl5_tell_succeed_07",
+      "text": "{{child.name}} bu kez taşlarla anlattı: \"Şu duvardaki taşı düşün, şimdi yanına bunu koy.\" {{companion.name}} gözleri kapalı duvarı düşündü. \"Tamam, gördüm,\" dedi. Gerçekten görmüştü.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl5_tell_succeed_07",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "settingTags": [
+        "history"
+      ]
+    },
+    {
+      "id": "pl5_tell_succeed_08",
+      "text": "{{child.name}} sözünü bitirince {{companion.name}} bir süre sustu, sonra doğrusunu bildi. \"Eskiden herkes böyle anlatırmış demek,\" dedi. {{child.name}} eski taşlara baktı. Kim bilir onları kimler anlatmıştı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl5_tell_succeed_08",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "settingTags": [
+        "history"
+      ]
+    },
+    {
+      "id": "pl5_tell_succeed_09",
+      "text": "{{child.name}} alanın öbür ucundan boyunu bağırdı, sonra rengini. {{companion.name}} gözlerini açmadan \"Buldum!\" diye bağırdı. İkisi alanın ortasında buluştu.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl5_tell_succeed_09",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "settingTags": [
+        "sports"
+      ],
+      "occupationExclude": [
+        "baker",
+        "postman",
+        "teacher"
+      ]
+    },
+    {
+      "id": "pl5_tell_succeed_10",
+      "text": "{{child.name}} anlattı, {{companion.name}} bildi. \"Bir sıfır!\" dedi {{companion.name}}. Sonra yer değiştirdiler. {{companion.name}} anlattı, {{child.name}} bildi. Maç bir bir bitti, ikisi de kazandı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl5_tell_succeed_10",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto",
+      "settingTags": [
+        "sports"
+      ],
+      "occupationExclude": [
+        "baker",
+        "postman",
+        "teacher"
+      ]
+    }
+  ]
+}

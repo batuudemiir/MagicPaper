@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 3,
+  "beat": "persist",
+  "locale": "tr",
+  "ageBand": "3-4",
+  "onlyBlueprints": [
+    "bp_appeal_smallshow_age3_001"
+  ],
+  "editorialNote": "Küçük sergi: çocuk bulduğunu yerinde sergiler, ilk ziyaretçi eksiğini gösterir, sergi düzelir. Yalnızca bu örgünün satırları (30 Aralık 2026). Taslak, Batuhan okuyacak.",
+  "lengthClasses": {
+    "solo": "10-24 words"
+  },
+  "variants": [
+    {
+      "id": "pl3_show_persist_01",
+      "text": "{{child.name}} kalemini aldı. Yazının altına bir satır daha yazdı. Yer bitti, arkasını çevirdi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl3_show_persist_01",
+      "lengthClass": "solo"
+    },
+    {
+      "id": "pl3_show_persist_02",
+      "text": "\"Dur, düzelteceğim!\" {{child.name}} yere yattı, dilini çıkardı, yazdı. {{companion.name}} kâğıdı uçmasın diye tuttu.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl3_show_persist_02",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl3_show_persist_03",
+      "text": "{{child.name}} sergiye bir daha baktı, sonra yeni bir kâğıt aldı. Bu kez hepsini yazdı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl3_show_persist_03",
+      "lengthClass": "solo"
+    },
+    {
+      "id": "pl3_show_persist_04",
+      "text": "{{child.name}} eksik yeri buldu. Oraya kocaman bir soru işareti yaptı. \"Bunu bilmiyoruz,\" dedi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl3_show_persist_04",
+      "lengthClass": "solo"
+    },
+    {
+      "id": "pl3_show_persist_05",
+      "text": "{{companion.name}} sordu, {{child.name}} yazdı. Bir soru, bir satır. Kâğıt doldu!",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl3_show_persist_05",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl3_show_persist_06",
+      "text": "{{child.name}} yazıyı baştan yaptı. Bu kez yanına küçük bir resim çizdi. Resim de anlatıyordu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl3_show_persist_06",
+      "lengthClass": "solo"
+    }
+  ]
+}

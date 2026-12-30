@@ -1,0 +1,123 @@
+{
+  "schemaVersion": 3,
+  "beat": "obstacle_raises",
+  "locale": "tr",
+  "ageBand": "7-8",
+  "onlyBlueprints": [
+    "bp_unexplained_tellingit_age7_001"
+  ],
+  "editorialNote": "Görmeyene anlatmak: arkadaş bakmadan dinler, çocuk sözünün neresi eksik görür, dönüp bakar ve yeniden anlatır. Yalnızca bu örgünün satırları (30 Aralık 2026). Taslak, Batuhan okuyacak.",
+  "lengthClasses": {
+    "solo": "18-38 words"
+  },
+  "variants": [
+    {
+      "id": "pl7_tell_obstacle_raises_01",
+      "text": "{{companion.name}} üç tahminde bulundu: düdük, sabun kalıbı, kaplumbağa. Üçü de {{child.name}}'in cümlelerine uyuyordu. Demek ki o cümleler hiçbirini dışarıda bırakmıyordu.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl7_tell_obstacle_raises_01",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl7_tell_obstacle_raises_02",
+      "text": "\"Alt tarafında ne var?\" dedi {{companion.name}}. {{child.name}} cevabı biliyormuş gibi ağzını açtı. Sonra bilmediğini fark edip kapattı. Oysa sabahtan beri ona bakıyordu.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl7_tell_obstacle_raises_02",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl7_tell_obstacle_raises_03",
+      "text": "\"Şu kadar dedin,\" dedi {{companion.name}}. \"Karıncaya göre mi, bana göre mi?\" {{child.name}} bunu hiç düşünmemişti. Kendi sözü, ağzından çıkınca başka bir şeye dönüşüyordu.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl7_tell_obstacle_raises_03",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl7_tell_obstacle_raises_04",
+      "text": "{{companion.name}} duyduğunu geri anlattı. {{child.name}} dinlerken iki kez \"Hayır,\" dedi, bir kez \"Onu ben mi söyledim?\" Söylemişti. Yanlış olan {{companion.name}} değil, cümlenin kendisiydi.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl7_tell_obstacle_raises_04",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl7_tell_obstacle_raises_05",
+      "text": "\"Sağında mı, solunda mı?\" diye sordu {{companion.name}}. {{child.name}} hatırlamaya çalıştı. Kafasındaki resimde orası boştu, sanki biri silmiş gibi.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl7_tell_obstacle_raises_05",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl7_tell_obstacle_raises_06",
+      "text": "Beşinci soruda takıldılar. {{companion.name}} soruyu değiştirmedi, yalnızca bir daha sordu. {{child.name}} cevabı uydurabilirdi. Uydurmadı. \"Bilmiyorum,\" dedi, \"ama nereye bakacağımı biliyorum.\"",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl7_tell_obstacle_raises_06",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    }
+  ]
+}

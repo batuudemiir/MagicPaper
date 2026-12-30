@@ -7,7 +7,7 @@ import XCTest
 /// Tavanlar ölçülen değer + 0,05; en çok 0,60 (3-4) ya da 0,55 (öbür
 /// yaşlar). İçerik turu tekrarı artırırsa kırılır;
 /// azaltırsa geçer ve tavan aşağı çekilir
-/// (en son 30 Aralık 2026, yeni örgülerle).
+/// (en son 30 Aralık 2026, iki öğrenme örgüsüyle).
 final class TopicDepthTests: XCTestCase {
 
     private static let shared = Result {
@@ -17,10 +17,10 @@ final class TopicDepthTests: XCTestCase {
     /// "yaş konu" → 10-20. masallarda tanıdık satır oranı en çok.
     private static let ceilings: [String: Double] = [
         "3-4 topic_learning_jobs": 0.48, "5-6 topic_learning_jobs": 0.39, "7-8 topic_learning_jobs": 0.39, "9-10 topic_learning_jobs": 0.50,
-        "3-4 topic_learning_sports": 0.35, "5-6 topic_learning_sports": 0.34, "7-8 topic_learning_sports": 0.36, "9-10 topic_learning_sports": 0.44,
-        "3-4 topic_learning_animals": 0.14, "5-6 topic_learning_animals": 0.14, "7-8 topic_learning_animals": 0.22, "9-10 topic_learning_animals": 0.21,
-        "3-4 topic_learning_science": 0.28, "5-6 topic_learning_science": 0.17, "7-8 topic_learning_science": 0.22, "9-10 topic_learning_science": 0.25,
-        "3-4 topic_learning_history": 0.46, "5-6 topic_learning_history": 0.36, "7-8 topic_learning_history": 0.37, "9-10 topic_learning_history": 0.39,
+        "3-4 topic_learning_sports": 0.29, "5-6 topic_learning_sports": 0.31, "7-8 topic_learning_sports": 0.29, "9-10 topic_learning_sports": 0.42,
+        "3-4 topic_learning_animals": 0.13, "5-6 topic_learning_animals": 0.12, "7-8 topic_learning_animals": 0.20, "9-10 topic_learning_animals": 0.21,
+        "3-4 topic_learning_science": 0.27, "5-6 topic_learning_science": 0.17, "7-8 topic_learning_science": 0.16, "9-10 topic_learning_science": 0.25,
+        "3-4 topic_learning_history": 0.34, "5-6 topic_learning_history": 0.29, "7-8 topic_learning_history": 0.35, "9-10 topic_learning_history": 0.34,
         "3-4 topic_adventure_country": 0.53, "5-6 topic_adventure_country": 0.43, "7-8 topic_adventure_country": 0.43, "9-10 topic_adventure_country": 0.50,
         "3-4 topic_adventure_city": 0.52, "5-6 topic_adventure_city": 0.41, "7-8 topic_adventure_city": 0.47, "9-10 topic_adventure_city": 0.46,
         "3-4 topic_adventure_sea": 0.47, "5-6 topic_adventure_sea": 0.40, "7-8 topic_adventure_sea": 0.44, "9-10 topic_adventure_sea": 0.43,

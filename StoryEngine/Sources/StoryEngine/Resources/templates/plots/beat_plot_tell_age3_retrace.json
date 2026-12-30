@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 3,
+  "beat": "retrace",
+  "locale": "tr",
+  "ageBand": "3-4",
+  "onlyBlueprints": [
+    "bp_unexplained_tellingit_age3_001"
+  ],
+  "editorialNote": "Görmeyene anlatmak: arkadaş bakmadan dinler, çocuk sözünün neresi eksik görür, dönüp bakar ve yeniden anlatır. Yalnızca bu örgünün satırları (30 Aralık 2026). Taslak, Batuhan okuyacak.",
+  "lengthClasses": {
+    "solo": "10-24 words"
+  },
+  "variants": [
+    {
+      "id": "pl3_tell_retrace_01",
+      "text": "{{child.name}} geri gidip yere çömeldi. Bu kez iyice baktı. Üstüne, altına, bir de yanına.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl3_tell_retrace_01",
+      "lengthClass": "solo"
+    },
+    {
+      "id": "pl3_tell_retrace_02",
+      "text": "\"Bekle, bakıp geleceğim!\" {{child.name}} gitti, baktı, koşa koşa geldi. Sonra unuttu, bir daha gitti.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl3_tell_retrace_02",
+      "lengthClass": "solo"
+    },
+    {
+      "id": "pl3_tell_retrace_03",
+      "text": "{{child.name}} parmağıyla havada kenarını çizdi. Gitti, gitti, başladığı yere geldi. Demek ki böyleydi!",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl3_tell_retrace_03",
+      "lengthClass": "solo"
+    },
+    {
+      "id": "pl3_tell_retrace_04",
+      "text": "Bir gözünü kapatıp baktı {{child.name}}. Sonra öbürünü. En son ikisini açtı, en iyisi buydu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl3_tell_retrace_04",
+      "lengthClass": "solo"
+    },
+    {
+      "id": "pl3_tell_retrace_05",
+      "text": "{{child.name}} çok yakından baktı, burnu değecekti. Minicik bir çizik gördü. \"Buldum!\" dedi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl3_tell_retrace_05",
+      "lengthClass": "solo"
+    },
+    {
+      "id": "pl3_tell_retrace_06",
+      "text": "{{child.name}} her yanına tek tek baktı. \"Üstü tamam, altı tamam, kenarı tamam!\" dedi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl3_tell_retrace_06",
+      "lengthClass": "solo"
+    }
+  ]
+}

@@ -1,0 +1,141 @@
+{
+  "schemaVersion": 3,
+  "beat": "succeed",
+  "locale": "tr",
+  "ageBand": "7-8",
+  "onlyBlueprints": [
+    "bp_unexplained_tellingit_age7_001"
+  ],
+  "editorialNote": "Görmeyene anlatmak: arkadaş bakmadan dinler, çocuk sözünün neresi eksik görür, dönüp bakar ve yeniden anlatır. Yalnızca bu örgünün satırları (30 Aralık 2026). Taslak, Batuhan okuyacak.",
+  "lengthClasses": {
+    "solo": "18-38 words"
+  },
+  "variants": [
+    {
+      "id": "pl7_tell_succeed_01",
+      "text": "{{child.name}} dört cümle kurdu ve sustu. {{companion.name}}'in hiç sorusu yoktu. Gözlerini açınca bir süre konuşmadı. \"Tuhaf,\" dedi sonra. \"Bunu daha önce görmüş gibiyim.\"",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl7_tell_succeed_01",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl7_tell_succeed_02",
+      "text": "{{companion.name}} yine tahmin etti: \"{{discovery.name}}!\" Doğruydu. {{child.name}} şaşırmamış gibi yapmaya çalıştı, üç saniye dayanabildi. Sonra olduğu yerde zıpladı. {{companion.name}} hangi sözden anladığını söyledi.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name",
+        "discovery.name"
+      ],
+      "move": "pl7_tell_succeed_02",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        },
+        {
+          "subject": "discovery",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl7_tell_succeed_03",
+      "text": "{{companion.name}} neredeyse bildi, bir yeri yanlıştı. {{child.name}} bir kelimeyi değiştirdi, yalnızca bir kelimeyi. \"{{discovery.name}}!\" dedi {{companion.name}}. Kafasındaki resim yerine oturmuştu.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name",
+        "discovery.name"
+      ],
+      "move": "pl7_tell_succeed_03",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        },
+        {
+          "subject": "discovery",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl7_tell_succeed_04",
+      "text": "{{child.name}} bu kez \"şey\" demedi, bir kez bile. {{companion.name}} saymıştı. \"Sıfır!\" diye duyurdu ve dönüp baktı. Anlatılanla görünen birbirini tutuyordu.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl7_tell_succeed_04",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl7_tell_succeed_05",
+      "text": "\"Bir de küçük bir çiziği var,\" diye bitirdi {{child.name}}. {{companion.name}} döndü ve gözü önce o çiziğe gitti. Bakmadan önce nereye bakacağını biliyordu.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl7_tell_succeed_05",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl7_tell_succeed_06",
+      "text": "\"{{discovery.name}},\" dedi {{companion.name}}, sesi çok emindi. Bildi, sonra rolleri değiştirdiler. Kendi bulduğu şeyi bir başkasının sözleriyle dinlemek {{child.name}}'e onu ikinci kez buldurdu. Bir de yeni ayrıntı öğrendi.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name",
+        "discovery.name"
+      ],
+      "move": "pl7_tell_succeed_06",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "discovery",
+          "presence": "present",
+          "states": []
+        },
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    }
+  ]
+}

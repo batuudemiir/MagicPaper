@@ -1,0 +1,128 @@
+{
+  "schemaVersion": 3,
+  "beat": "first_attempt",
+  "locale": "tr",
+  "ageBand": "9-10",
+  "onlyBlueprints": [
+    "bp_appeal_smallshow_age9_001"
+  ],
+  "editorialNote": "Küçük sergi: çocuk bulduğunu yerinde sergiler, ilk ziyaretçi eksiğini gösterir, sergi düzelir. Yalnızca bu örgünün satırları (30 Aralık 2026). Taslak, Batuhan okuyacak.",
+  "lengthClasses": {
+    "solo": "30-60 words"
+  },
+  "variants": [
+    {
+      "id": "pl9_show_first_attempt_01",
+      "text": "Yazı işi sandıklarından uzun sürdü. {{child.name}} ilk denemede bir sayfa yazdı, {{companion.name}} sesli okurken yarısında yoruldu. İkinci denemede üç cümleye indiler. {{child.name}} çıkardığı cümleleri atmadı, sorulursa diye cebine koydu. Yazıyı yerine koydular ve kapıyı açık ilan ettiler.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl9_show_first_attempt_01",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl9_show_first_attempt_02",
+      "text": "Işığı, yolu ve yazının yerini denediler. {{child.name}} ziyaretçi oldu, {{companion.name}} sergi görevlisi; sonra yer değiştirdiler. Her turda bir aksaklık çıktı: yazı gölgede kalıyor, yol çıkmaza giriyordu. Dördüncü turda hiçbir şeye takılmadılar. Geriye gerçek bir ziyaretçi bulmak kaldı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl9_show_first_attempt_02",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl9_show_first_attempt_03",
+      "text": "Yere bir çizgi çektiler. Yakın olursa biri dokunurdu, uzak olursa kimse ayrıntıyı görmezdi. {{child.name}} kolunu uzattı ve parmaklarının bittiği yerden bir adım sonrasını işaretledi. Yazıyı da çizginin yanına koydu. {{companion.name}} çizginin arkasına geçti. Hem sergi hem yazı görünüyordu.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl9_show_first_attempt_03",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl9_show_first_attempt_04",
+      "text": "{{child.name}} yazı için üç giriş hazırladı: ciddi olanı, komik olanı ve kısa olanı. {{companion.name}} üçünü de aynı yüzle dinledi. \"Ciddi olanda gülecektim, komik olanda gülmedim,\" dedi. Geriye kısa olan kaldı. {{child.name}} onu temize çekti ve serginin önüne koydu.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl9_show_first_attempt_04",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl9_show_first_attempt_05",
+      "text": "Davetiye yerine oklar yaptılar. İlk ok epey uzaktaydı ve yalnızca \"Merak ediyor musun?\" diyordu. İkincisi \"Az kaldı\" diyordu. Üçüncüsü doğrudan serginin yazısına çıkıyordu. {{companion.name}} okları tersten izledi ve kendini başlangıçta buldu. Demek ki yol çalışıyordu.",
+      "requiredSlots": [
+        "companion.name"
+      ],
+      "move": "pl9_show_first_attempt_05",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl9_show_first_attempt_06",
+      "text": "{{child.name}} yazıya bildiği her şeyi koydu. En üstte \"{{discovery.name}}\" yazıyordu, altında nerede durduğu, ne zaman bulunduğu, neye benzediği. Okuyunca kulağa gerçek bir müze gibi geliyordu. {{companion.name}} altına küçük bir çizgi çekti, imza yeri diye. {{child.name}} imzaladı. İmza, yazının kendisinden daha süslüydü.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name",
+        "discovery.name"
+      ],
+      "move": "pl9_show_first_attempt_06",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "discovery",
+          "presence": "present",
+          "states": []
+        },
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    }
+  ]
+}
