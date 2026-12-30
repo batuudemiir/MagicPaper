@@ -35,6 +35,11 @@ enum PageWidth {
         return max(0, (content - gap * (count - 1)) / count)
     }
 
+    /// Yana kayan sıradaki kapağın eni: büyük yazıda kelime bölünmesin diye genişler, en geniş telefondaki boyda durur.
+    static func rowCover(_ width: CGFloat, page: CGFloat, largeText: Bool) -> CGFloat {
+        largeText ? (min(page, 440) * 0.6).rounded() : width
+    }
+
     /// Üst satırın, iPad penceresinin düğmelerinden (`MPWindowButtons`) kaçmak için kayacağı pay.
     /// Tam ekranda köşe kendi küçük payını bildirir (22 nokta kadar); o düğme değildir.
     static func windowRoom(buttons: CGFloat, after gutter: CGFloat) -> CGFloat {

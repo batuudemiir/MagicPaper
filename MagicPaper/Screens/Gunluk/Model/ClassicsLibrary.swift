@@ -230,6 +230,19 @@ final class ClassicsLibrary: ObservableObject {
         catalog.tale(id) ?? originalTales.first { $0.id == id }
     }
 
+    /// Tek masal, seri ya da inen Original.
+    func item(_ id: UUID) -> ClassicItem? {
+        catalog.item(id) ?? originalTales.first { $0.id == id }.map(ClassicItem.tale)
+    }
+
+    /// Arama inen masalları da bulur.
+    func search(_ query: String) -> [ClassicItem] {
+        let needle = ClassicsCatalog.fold(query)
+        guard !needle.isEmpty else { return [] }
+        let landed = originalTales.filter { ClassicsCatalog.fold($0.title).contains(needle) }.map(ClassicItem.tale)
+        return landed + catalog.search(query)
+    }
+
     var weeklyPicks: [ClassicItem] {
         guard let selection = remoteWeeklyPicks(),
               selection.window?.contains(now()) == true else { return catalog.weeklyPicks }

@@ -248,6 +248,30 @@ final class HillPagesUITests: XCTestCase {
         XCTAssertTrue(app.staticTexts["Bütün masallar"].firstMatch.waitForExistence(timeout: 5))
     }
 
+    /// Kalbe basılan masal Kitaplık'ta durur, "Geri" oraya döner, kalp geri alınınca gider.
+    func testMTheListStandsInTheLibrary() {
+        let app = open("full", ["-mpStartTab", "library"], title: "Kitaplık")
+        let row = app.scrollViews["library.listem"]
+        XCTAssertTrue(row.waitForExistence(timeout: 5))
+        let floor = app.windows.firstMatch.frame.height * 0.85
+        for _ in 0..<4 where row.frame.maxY > floor { app.swipeUp(velocity: .slow) }
+        snap("listem")
+        // En son eklenen önde: klasik.
+        let first = row.buttons.firstMatch, title = first.label
+        first.tap()
+        let heart = app.buttons["Listemden çıkar"]
+        XCTAssertTrue(heart.waitForExistence(timeout: 10))
+        sleep(1)
+        heart.tap()
+        XCTAssertTrue(app.buttons["Listeme ekle"].waitForExistence(timeout: 5))
+        snap("listem-kalp")
+        app.buttons["Geri"].tap()
+        XCTAssertTrue(app.staticTexts["Kitaplık"].firstMatch.waitForExistence(timeout: 5))
+        XCTAssertTrue(row.buttons[title].waitForNonExistence(timeout: 5))
+        sleep(1)
+        snap("listem-cikti")
+    }
+
     func testNTalesAtLargestText() {
         let app = openMasallar(extra: Self.largest)
         scrollAndTap(app, "Klasikler rafı")

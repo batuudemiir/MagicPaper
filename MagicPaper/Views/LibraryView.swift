@@ -4,7 +4,7 @@ import SwiftUI
 ///
 /// Çocuğun kendi masalları ve açtığı klasikler, tek yerde. Tepede Ragi ve yarım kalan
 /// kitap (`LibraryHillScene`), altında "Okumaya devam et"; sonra kalan kitaplar tek duvarda,
-/// son okunan önde, iki sütun. Süzgeç ve bölüm yok; kitap çoksa büyüteç arama açar.
+/// son okunan önde, iki sütun. Kalbe basılanlar aralarında, Listem'de durur; duvarda yinelenmez. Süzgeç ve bölüm yok; kitap çoksa büyüteç arama açar.
 ///
 /// Kendi masalına dokununca Masal aksiyonları (17), klasiğe dokununca okuyucu.
 /// İçerik `LibraryShelfModel`'den gelir ve yalnızca veri değişince kurulur.
@@ -20,6 +20,7 @@ struct LibraryView: View {
     @ObservedObject private var favorites = MPFavorites.shared
 
     @State private var model = LibraryShelfModel.empty
+    @State private var listem: [ListemBook] = []
     @State private var query = ""
     @State private var width: CGFloat = 390
     /// Arama kutusu yalnızca büyütece dokununca açılır (Faz 7).
@@ -57,6 +58,8 @@ struct LibraryView: View {
         } content: {
             if model.isEmpty {
                 emptyLibrary
+                if !listem.isEmpty { listemRow(listem) }
+                waitingBooks
             } else {
                 words
                 shelf
@@ -79,7 +82,7 @@ struct LibraryView: View {
         .onChange(of: storyManager.stories) { _, _ in refresh() }
         .onChange(of: app.showStoryCreation) { _, open in if !open { landFirstBook() } }
         .onChange(of: app.bookmark) { _, _ in landFirstBook() }
-        .onChange(of: favorites.ids) { _, _ in refresh() }
+        .onChange(of: favorites.saved) { _, _ in refresh() }
         .onChange(of: classicProgress.entries) { _, _ in refresh() }
         .onReceive(NotificationCenter.default.publisher(for: .mpStoryUsageChanged)) { _ in refresh() }
         .onChange(of: profileManager.currentProfile?.id) { _, _ in
@@ -129,7 +132,9 @@ struct LibraryView: View {
     @ViewBuilder
     private var shelf: some View {
         // Arama her kitaba bakar; aramazken tepedeki yarım kitap duvarda yinelenmez.
-        let items = model.items(for: .all, query: query).filter { isSearching || $0.id != halfRead?.id }
+        let found = model.items(for: .all, query: query)
+        let items = found.filter { !$0.isFavorite && (isSearching || $0.id != halfRead?.id) }
+        let hearted = listedBooks(found)
         VStack(alignment: .leading, spacing: MPSpacing.md) {
             if searching || !query.isEmpty {
                 LibrarySearchField(text: $query, focused: $searchFocused)
@@ -137,12 +142,45 @@ struct LibraryView: View {
                     .id(Self.searchAnchor)
                     .transition(reduceMotion ? .opacity : .mpSearchGrow)
             }
+            if !hearted.isEmpty { listemRow(hearted).padding(.bottom, MPSpacing.xl) }
             if !items.isEmpty {
                 MPSectionHeader(title: "Kitaplarım")
                 bookGrid(items)
-            } else if isSearching {
+            } else if isSearching, hearted.isEmpty {
                 noMatch
             }
+        }
+    }
+
+    /// Aramada Listem de süzülür: açılmış kitap duvardaki gibi, ötekiler adıyla bulunur.
+    private func listedBooks(_ found: [LibraryItem]) -> [ListemBook] {
+        guard isSearching else { return listem }
+        let ids = Set(found.map(\.id)), needle = LibraryShelfModel.fold(query.trimmingCharacters(in: .whitespaces))
+        return listem.filter { ids.contains($0.id) || LibraryShelfModel.fold($0.title).contains(needle) }
+    }
+
+    private func listemRow(_ books: [ListemBook]) -> some View {
+        ListemRow(books: books, pageWidth: width, zoomsElsewhere: isSearching ? nil : halfRead?.id,
+                  open: openListed) { book in
+            favorites.toggle(book.id)
+            MPHaptics.selection()
+            app.showToast(ListemWords.toast(false), symbol: "minus")
+        }
+    }
+
+    /// Kendi masalı seçeneklerini açar, masal ve seri kendi sayfasını; "Geri" buraya döner.
+    private func openListed(_ book: ListemBook) {
+        MPHaptics.tap()
+        switch book.kind {
+        case .story:
+            app.readerZoomID = book.id
+            app.actionsStory = storyManager.getStory(id: book.id)
+        case .tale: app.router.openTales([.tale(book.id)])
+        case .series: app.router.openTales([.series(book.id)])
+        case .daily:
+            guard let daily = ClassicsLibrary.shared.original(book.id) else { return }
+            app.readerZoomID = book.id
+            app.readOriginal(daily.story)
         }
     }
 
@@ -207,6 +245,10 @@ struct LibraryView: View {
         HillWords(title: "Rafın hazır", note: "Yazdığın ve okuduğun masallar burada durur.") {
             HillMainButton(title: "İlk masalını yaz") { app.startStoryCreation() }
         }
+    }
+
+    @ViewBuilder
+    private var waitingBooks: some View {
         let waiting = Array(ClassicsLibrary.shared.items(in: .klasikler).prefix(6))
         if !waiting.isEmpty {
             GunlukSection(title: "Okumayı bekleyen kitaplar", action: { app.router.tab = .gunluk }) {
@@ -224,14 +266,13 @@ struct LibraryView: View {
         switch item {
         case .tale(let tale): app.readClassic(tale)
         case .series(let series, _):
-            app.router.masallarPath = [.series(series.id)]
-            app.router.tab = .gunluk
+            app.router.openTales([.series(series.id)])
         }
     }
 
     // MARK: - Kapak menüsü
 
-    /// Kapağa basılı tutunca açılan kısa menü: okuma ve favori. Yazdır ve sil
+    /// Kapağa basılı tutunca açılan kısa menü: okuma ve Listem. Yazdır ve sil
     /// burada yok: ebeveyn kapısı isteyen işlemler "Masal ayrıntıları"nda
     /// (`StoryActionsSheet`) kalır. Sistem menüsü ikonu yalnızca
     /// `Label(systemImage:)` ile alır, `MPIcon` burada kullanılamaz.
@@ -247,7 +288,7 @@ struct LibraryView: View {
                 }
             }
             Button { toggleFavorite(item) } label: {
-                Label(item.isFavorite ? "Favorilerden çıkar" : "Favorilere ekle",
+                Label(ListemWords.action(item.isFavorite),
                       systemImage: item.isFavorite ? "heart.slash" : "heart")
             }
             Divider()
@@ -265,7 +306,7 @@ struct LibraryView: View {
     private func toggleFavorite(_ item: LibraryItem) {
         let now = favorites.toggle(item.id)
         MPHaptics.selection()
-        app.showToast(now ? "Favorilere eklendi" : "Favorilerden çıkarıldı", symbol: "heart.fill")
+        app.showToast(ListemWords.toast(now), symbol: now ? "heart.fill" : "minus")
     }
 
     // MARK: - Açma
@@ -323,6 +364,8 @@ struct LibraryView: View {
             mostRead: profile.flatMap { StoryUsageStore().mostRead(among: stories, for: $0.id)?.storyID },
             classics: classics, locale: interfaceLocale)
         if next != model { model = next }
+        let books = ListemBook.build(saved: favorites.saved, stories: stories, library: library)
+        if books != listem { withAnimation(MP.M.gated(MP.M.spring)) { listem = books } }
     }
 }
 

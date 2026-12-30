@@ -13,7 +13,7 @@ struct ClassicSearchView: View {
     private var isEmpty: Bool { query.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }
 
     var body: some View {
-        let found = isEmpty ? [] : library.catalog.search(query)
+        let found = isEmpty ? [] : library.search(query)
         KidPlainPage(title: "Masal ara", bottomPadding: GunlukLayout.bottomClearance,
                      column: PageWidth.shelfColumn, onBack: close) {
             SearchField(query: $query, isFocused: $isFocused)
@@ -25,7 +25,7 @@ struct ClassicSearchView: View {
                     MascotTouch(mascot: .surprised, width: 150)
                     HillWords(title: "Bu adla masal yok") {
                         HillMainButton(title: "Bütün masallara bak") {
-                            app.router.searchReturnsHome = false
+                            app.router.stayInTales()
                             path = [.shelf(nil)]
                         }
                     }
@@ -44,13 +44,7 @@ struct ClassicSearchView: View {
     }
 
     private func close() {
-        if app.router.searchReturnsHome {
-            app.router.searchReturnsHome = false
-            path.removeAll()
-            app.router.tab = .home
-        } else if !path.isEmpty {
-            path.removeLast()
-        }
+        if !path.isEmpty { path.removeLast() }
     }
 }
 

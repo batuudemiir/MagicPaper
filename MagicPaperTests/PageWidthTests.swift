@@ -93,6 +93,14 @@ final class PageWidthTests: XCTestCase {
         }
     }
 
+    /// Yana kayan sırada büyük yazının kapağı telefonda sayfanın 0,6'sı; iPad'de telefondakini aşmaz.
+    func testRowCoversStayPhoneSizedWithLargeText() {
+        XCTAssertEqual(PageWidth.rowCover(112, page: 1376, largeText: false), 112)
+        XCTAssertEqual(PageWidth.rowCover(112, page: 390, largeText: true), 234)
+        XCTAssertEqual(PageWidth.rowCover(112, page: 440, largeText: true), 264)
+        XCTAssertEqual(PageWidth.rowCover(112, page: 1376, largeText: true), 264)
+    }
+
     /// Raf, arama ve "Daha çok masal": telefonda iki sütun, en büyük yazıda tek.
     func testShelfPagesKeepTwoBooksOnPhonesAndAddMoreOnWideScreens() {
         for page in phones {

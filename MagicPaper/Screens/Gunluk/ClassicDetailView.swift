@@ -79,9 +79,9 @@ struct ClassicDetailView: View {
             }
             RoundAction(title: "Listem", systemImage: saved ? "heart.fill" : "heart") {
                 let now = favorites.toggle(tale.id)
-                app.showToast(now ? "Listene eklendi" : "Listenden çıkarıldı", symbol: now ? "checkmark" : "minus")
+                app.showToast(ListemWords.toast(now), symbol: now ? "heart.fill" : "minus")
             }
-            .accessibilityLabel(saved ? "Listemden çıkar" : "Listeme ekle")
+            .accessibilityLabel(ListemWords.action(saved))
         }
         .frame(maxWidth: .infinity)
     }
