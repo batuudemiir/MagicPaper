@@ -63,14 +63,14 @@ final class HillPagesTests: XCTestCase {
         let week = (0..<7).map { (date: now.addingTimeInterval(Double($0 - 3) * 86_400), read: $0 == 2) }
         let reads = [ReadingJourney.Read(title: "İlk", date: week[2].date),
                      ReadingJourney.Read(title: "Son", date: week[2].date.addingTimeInterval(60))]
-        let journey = ReadingJourney.make(week: week, streak: 1, stars: 3, words: [], wordCount: 0, lastBadge: nil,
+        let journey = ReadingJourney.make(week: week, streak: 1, stars: 3,
                                           reads: reads, now: now, calendar: calendar)
         XCTAssertEqual(journey.streetTitle, "Bu hafta 1 akşam okudun")
         XCTAssertEqual(journey.days[2].story, "Son")
         XCTAssertEqual(journey.days[1].talk.note, "O gece ev uyudu")
         XCTAssertFalse(journey.hasReadToday)
         let first = ReadingJourney.make(week: week.map { (date: $0.date, read: false) }, streak: 0, stars: 0,
-                                        words: [], wordCount: 0, lastBadge: nil, now: now, calendar: calendar)
+                                        now: now, calendar: calendar)
         XCTAssertTrue(first.isBeforeFirstStory)
         XCTAssertEqual(first.streetTitle, "Evlerin hazır")
     }
