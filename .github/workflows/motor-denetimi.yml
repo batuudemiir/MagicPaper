@@ -11,18 +11,15 @@ name: Motor denetimi
 # Yalnızca `motor-denetimi` geçen commit mesajlarında ya da elle tetiklenir;
 # macOS dakikası pahalı.
 #
-# Gece turu (9 Aralık 2026, Batuhan: "gece tam, PR'da kısa"): her gece
-# 00:23 UTC (03:23 İstanbul) main üzerinde deney + tam test. Son 25 saatte
-# main'e commit girmediyse atlanır. Tam testte hata varsa iş kırmızı biter,
-# GitHub e-postası gider. main'e açılan her PR'da yalnız hızlı tur koşar.
+# Gece turu 26 Aralık 2026'da Linux'a taşındı (`motor-linux.yml`): özel depoda
+# macOS dakikası ücretsiz haktan düşüyor. Mac'teki işler (deney, tam test, hızlı
+# tur) commit mesajıyla ya da elle başlar; PR'da yalnız `linux` işi koşar.
 
 on:
   push:
     branches-ignore: [ main ]
   pull_request:
     branches: [ main ]
-  schedule:
-    - cron: '23 0 * * *'
   workflow_dispatch:
 
 # Yalnız PR'da eski hızlı turu iptal et; push'ta her koşu kendi grubunda
@@ -32,25 +29,8 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
-  # Gece turu yalnız main değiştiyse koşar; diğer tetiklerde hep "evet".
-  gece-kontrol:
-    runs-on: ubuntu-latest
-    outputs:
-      kos: ${{ steps.k.outputs.kos }}
-    steps:
-    - uses: actions/checkout@v4
-      with:
-        fetch-depth: 50
-    - id: k
-      run: |
-        if [ "${{ github.event_name }}" != "schedule" ]; then echo "kos=evet" >> "$GITHUB_OUTPUT"; exit 0; fi
-        SON=$(git log -1 --since='25 hours ago' --format=%h)
-        if [ -n "$SON" ]; then echo "kos=evet" >> "$GITHUB_OUTPUT"; else echo "kos=hayir" >> "$GITHUB_OUTPUT"; fi
-        echo "son 25 saatteki son commit: ${SON:-yok}"
-
   deney:
-    needs: gece-kontrol
-    if: needs.gece-kontrol.outputs.kos == 'evet' && (github.event_name == 'workflow_dispatch' || github.event_name == 'schedule' || contains(github.event.head_commit.message, 'motor-denetimi'))
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, 'motor-denetimi')
     runs-on: macos-latest
     timeout-minutes: 60
     steps:
@@ -82,8 +62,7 @@ jobs:
         echo "=== TABAN BITTI ==="
 
   tam-test:
-    needs: gece-kontrol
-    if: needs.gece-kontrol.outputs.kos == 'evet' && (github.event_name == 'workflow_dispatch' || github.event_name == 'schedule' || contains(github.event.head_commit.message, 'motor-denetimi'))
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, 'motor-denetimi')
     runs-on: macos-latest
     timeout-minutes: 150
     steps:
@@ -108,12 +87,10 @@ jobs:
         echo "=== OZET exit=$CODE sure=$((END-START))s ==="
         python3 ../Tools/motor_denetimi_ozet.py xunit "$RUNNER_TEMP/xunit.xml" "$RUNNER_TEMP/swift-test.log"
         # Kırmızı test işi kırmızı bitirir (9 Aralık 2026: önceden her zaman
-        # yeşil bitiyordu ve iki PR'ın kırmızı testi gözden kaçtı). Gece
-        # turunda bu, GitHub bildirimi demek.
+        # yeşil bitiyordu ve iki PR'ın kırmızı testi gözden kaçtı).
         exit $CODE
 
-  # macOS makinesi bulunamayınca `hizli` hiç başlamadan iptal oluyor. Motor yalnız
-  # Foundation kullandığı için beat ve deney kolu testleri Linux'ta da koşar.
+  # Motor yalnız Foundation kullandığı için beat ve deney kolu testleri Linux'ta da koşar.
   linux:
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
@@ -126,13 +103,12 @@ jobs:
         swift --version
         swift test --filter 'BeatVocabularyTests|RefrainExperimentTests|SearchTwoTriesExperimentTests'
 
-  # Hızlı tur: commit mesajında `motor-hizli` geçerse ya da main'e açılan bir
-  # PR güncellenirse yalnız seçili testler koşar (PR'da varsayılan filtre;
-  # PR'da kırmızı test işi kırmızı bitirir). Filtre, mesajdaki `motor-filtre: <regex>` satırından okunur
+  # Hızlı tur: commit mesajında `motor-hizli` geçerse yalnız seçili
+  # testler koşar. Filtre, mesajdaki `motor-filtre: <regex>` satırından okunur
   # (yoksa uyku içeriğine, beat'lere ve deney kollarına dokunan testler). Masal ailem fixture'ının gerçek
   # çıktısı da günlüğe yazılır; fixture bilerek yenilenecekse oradan alınır.
   hizli:
-    if: github.event_name == 'pull_request' || contains(github.event.head_commit.message, 'motor-hizli')
+    if: contains(github.event.head_commit.message, 'motor-hizli')
     runs-on: macos-latest
     timeout-minutes: 60
     steps:
