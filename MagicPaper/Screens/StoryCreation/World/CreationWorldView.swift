@@ -293,6 +293,7 @@ struct CreationWorldView: View {
                     MPSpeech.shared.speak(question)
                 }
             }
+            .mpClearsWindowButtons()
             .padding(.horizontal, MP.S.x1)
 
             WorldTitle(text: question.text, color: ink, style: stage == .friend ? .cover : .page,

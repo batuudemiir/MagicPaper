@@ -275,6 +275,7 @@ struct OnboardingView: View {
             }
         }
         .foregroundStyle(step.ink)
+        .mpClearsWindowButtons()
         .padding(.horizontal, MP.S.x3)
         .padding(.top, max(insets.top, MP.S.x2))
         .opacity(opening ? 0 : 1)

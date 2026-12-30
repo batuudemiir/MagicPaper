@@ -34,6 +34,7 @@ struct BadgeCardView: View {
                     MPCircleButton(systemImage: "xmark", accessibilityLabel: "Kapat", fill: MP.C.introPaper, action: onClose)
                     Spacer()
                 }
+                .mpClearsWindowButtons()
                 Spacer(minLength: 0)
                 medal(side)
                 WorldTitle(text: badge.title, color: B.white, delay: still ? 0 : 0.5)
