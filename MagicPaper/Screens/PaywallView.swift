@@ -95,6 +95,9 @@ struct PaywallView: View {
                             .fixedSize(horizontal: false, vertical: true)
                     }
                 }
+                // Geniş ekranda ortadaki sütunda durur.
+                .frame(maxWidth: PageWidth.textColumn)
+                .frame(maxWidth: .infinity)
                 .padding(.horizontal, MPSpacing.screenH)
                 .padding(.bottom, MPSpacing.xxl)
             }
@@ -316,6 +319,8 @@ struct PaywallView: View {
             .foregroundStyle(MPColor.actionPrimary)
             .frame(minHeight: MPSize.minTouchParent)
         }
+        .frame(maxWidth: PageWidth.textColumn)
+        .frame(maxWidth: .infinity)
         .padding(.horizontal, MPSpacing.screenH)
         .padding(.top, MPSpacing.sm)
         .padding(.bottom, MPSpacing.xs)

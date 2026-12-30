@@ -44,7 +44,7 @@ struct HeroWardrobeView: View {
     var body: some View {
         VStack(spacing: 0) {
             MPTopBar(title: "Dolap", onBack: { app.router.closeKidPage() }) { starPill }
-                .padding(.horizontal, MPSpacing.screenH)
+                .mpHeaderColumn()
                 .padding(.top, MPSpacing.lg)
 
             HeroDressingView(look: look, backdrop: MPWorldTone.lav.soft, dressing: dressing)
@@ -53,16 +53,16 @@ struct HeroWardrobeView: View {
                 .animation(MP.M.gated(MP.M.base), value: look)
 
             MPSegmented(options: Tab.allCases.map { ($0, $0.title) }, selection: $tab)
-                .padding(.horizontal, MPSpacing.screenH)
+                .mpColumn()
 
             ScrollView(showsIndicators: false) {
                 VStack(alignment: .leading, spacing: MPSpacing.xl) { content }
-                    .padding(.horizontal, MPSpacing.screenH)
+                    .mpColumn()
                     .padding(.vertical, MPSpacing.lg)
             }
 
             footer
-                .padding(.horizontal, MPSpacing.screenH)
+                .mpColumn()
                 .padding(.bottom, GunlukLayout.bottomClearance)
         }
         .background(MPColor.backgroundSurface.ignoresSafeArea())

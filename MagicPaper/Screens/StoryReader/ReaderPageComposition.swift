@@ -39,6 +39,27 @@ enum ReaderPageLayout {
         !accessibility && height > width
     }
 
+    /// Sayfa açık kitap mı: solda resim, sağda metin. Geniş yatay ekranda (açık iPhone Duo,
+    /// iPad) her sayfa; yan yatan telefonda dik resim ve, en genişlerinde, sahne.
+    static func opensAsBook(_ composition: ReaderPageComposition, width: CGFloat, height: CGFloat,
+                            regular: Bool, accessibility: Bool) -> Bool {
+        guard !accessibility else { return false }
+        if composition == .picture { return width > height }
+        guard width > height * 1.15 else { return false }
+        return height >= 500 || (composition == .scene && regular)
+    }
+
+    /// Ferah sütunda (iPad, dik açık iPhone Duo) metin büyür: telefon boyundaki satırlar
+    /// geniş kâğıtta kısa ve küçük kalıyordu. Yan yatan telefonda sayfa alçaktır, büyümez.
+    static func readingScale(column: CGFloat, pageHeight: CGFloat) -> CGFloat {
+        column >= 560 && pageHeight >= 500 ? 1.3 : 1
+    }
+
+    /// Sol sayfada kâğıdın ortasında duran küçük resmin kenarı.
+    static func leftPageArtSide(half: CGFloat, room: CGFloat) -> CGFloat {
+        max(0, min(half - 2 * MP.S.x7, room, 360))
+    }
+
     /// Resimde yazıya ayrılan yer, sayfanın koordinatında. Resim 2:3 dikey çizilir; geniş
     /// sayfada üstü ve altı kesilince kenar da onunla kayar.
     static func pictureTextArea(_ picture: StoryPagePicture, page: CGSize, top: CGFloat, bottom: CGFloat) -> ClosedRange<CGFloat> {

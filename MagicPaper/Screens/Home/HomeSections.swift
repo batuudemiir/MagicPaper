@@ -137,6 +137,7 @@ struct HomeShelfRow: View {
     let onOpen: (ClassicItem) -> Void
 
     static let coverWidth: CGFloat = 140
+    @Environment(\.pageGutter) private var gutter
 
     var body: some View {
         ScrollView(.horizontal, showsIndicators: false) {
@@ -163,9 +164,9 @@ struct HomeShelfRow: View {
             .scrollTargetLayout()
             .padding(.vertical, MPSpacing.xxs)
         }
-        .contentMargins(.horizontal, MPSpacing.screenH, for: .scrollContent)
+        .contentMargins(.horizontal, gutter, for: .scrollContent)
         .scrollTargetBehavior(.viewAligned)
         .scrollClipDisabled()
-        .padding(.horizontal, -MPSpacing.screenH)
+        .padding(.horizontal, -gutter)
     }
 }

@@ -278,6 +278,7 @@ struct CreationWorldView: View {
                                      track: isNight ? MP.C.World.shine : MP.C.World.ground)
                         .accessibilityElement(children: .ignore)
                         .accessibilityLabel(stepLabel)
+                        .frame(maxWidth: PageWidth.bar)
                         // Kıvılcım çubuğu çerçevesinden uzun çizer: ortası düğmelerin ortasına gelir.
                         .padding(.top, MPSize.kidBackLarge / 2 - MP.S.x3)
                     if stage == .friend, StoryCreationSteps.showsChildPicker(profileCount: profiles.count) {
@@ -293,6 +294,7 @@ struct CreationWorldView: View {
                     MPSpeech.shared.speak(question)
                 }
             }
+            .mpClearsWindowButtons(after: MP.S.x1)
             .padding(.horizontal, MP.S.x1)
 
             WorldTitle(text: question.text, color: ink, style: stage == .friend ? .cover : .page,
@@ -332,8 +334,8 @@ struct CreationWorldView: View {
 
     /// Üç panel de tepenin üstünde: tepe dönünce eskisi gider, yenisi gelir.
     private func panels(size: CGSize, safe: EdgeInsets, geometry: HillGeometry, top: CGFloat) -> some View {
-        let inset = EdgeInsets(top: top + MP.S.x5, leading: MP.S.screenGutter,
-                               bottom: safe.bottom + MP.S.x3, trailing: MP.S.screenGutter)
+        let gutter = max(MP.S.screenGutter, PageWidth.gutter(size.width))
+        let inset = EdgeInsets(top: top + MP.S.x5, leading: gutter, bottom: safe.bottom + MP.S.x3, trailing: gutter)
         return ZStack {
             CreationFriendPanel(seats: seats, current: picked ?? wheel.seat, newFriendIDs: newFriendIDs,
                                 hop: faceHop, onFace: turn(to:), onChoose: chooseFriend)

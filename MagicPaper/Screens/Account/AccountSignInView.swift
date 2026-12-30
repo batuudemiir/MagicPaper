@@ -124,7 +124,7 @@ struct AccountSignInView: View {
                         }
                     }
                 }
-                .padding(.horizontal, MPSpacing.xl)
+                .mpColumn(gutter: MPSpacing.xl)
                 .padding(.bottom, MPSpacing.xxl)
             }
             .ignoresSafeArea(.container, edges: .top)

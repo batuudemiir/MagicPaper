@@ -163,6 +163,7 @@ struct MagicPaperApp: App {
           .launchSplash(enabled: Self.playsLaunchSplash)
         #endif
       }
+      .mpMeasuresWindowButtons()
       .environment(\.locale, interfaceLocale)
       // Google ile giriş tarayıcıdan bu adrese döner (FAZ 16).
       .onOpenURL { url in

@@ -45,13 +45,13 @@ struct ProfileCreationView: View {
         VStack(spacing: 0) {
             MPTopBar(title: title, subtitle: stepCount > 1 ? "\(step) / \(stepCount)" : nil,
                      onBack: backAction) { EmptyView() }
-                .padding(.horizontal, MPSpacing.screenH)
+                .mpHeaderColumn()
 
             ScrollView(showsIndicators: false) {
                 Group {
                     if step == 1 { profileStep } else { interestStep }
                 }
-                .padding(.horizontal, MPSpacing.xl)
+                .mpColumn(gutter: MPSpacing.xl)
                 .padding(.vertical, MPSpacing.lg)
             }
 
@@ -71,7 +71,7 @@ struct ProfileCreationView: View {
                 }
                 .disabled(trimmedName.isEmpty)
             }
-            .padding(.horizontal, MPSpacing.xxxl)
+            .mpColumn(gutter: MPSpacing.xxxl)
             .padding(.vertical, MPSpacing.md)
         }
         .background(MPColor.backgroundKid.ignoresSafeArea())

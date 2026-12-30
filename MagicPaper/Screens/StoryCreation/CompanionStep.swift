@@ -92,7 +92,7 @@ struct CompanionStep: View {
                     familySection
                 }
             }
-            .padding(.horizontal, MPSpacing.screenH)
+            .mpColumn()
             .padding(.top, MPSpacing.sm)
             .padding(.bottom, MPSpacing.xxxl)
         }

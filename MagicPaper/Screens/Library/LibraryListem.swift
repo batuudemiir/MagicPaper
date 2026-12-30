@@ -55,7 +55,7 @@ struct ListemRow: View {
 
     var body: some View {
         // Büyük yazıda kapak genişler: adın kelimeleri bölünmez.
-        let card = typeSize.isAccessibilitySize ? (pageWidth * 0.6).rounded() : Self.width
+        let card = PageWidth.rowCover(Self.width, page: pageWidth, largeText: typeSize.isAccessibilitySize)
         GunlukSection(title: "Listem") {
             GunlukRow {
                 ForEach(books) { book in

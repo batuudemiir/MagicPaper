@@ -74,6 +74,7 @@ struct HillPaperPage<Header: View, Stage: View, Content: View>: View {
     private let apron: CGFloat
     private let spacing: CGFloat
     private let bottomPadding: CGFloat
+    private let column: CGFloat
     private let rises: Bool
     private let scroll: HillScroll
     private let header: Header
@@ -86,9 +87,11 @@ struct HillPaperPage<Header: View, Stage: View, Content: View>: View {
     @Environment(\.ragiHoldsStill) private var holdsStill
 
     /// - Parameter rises: tepe dönerek değil aşağıdan yükselerek gelir (çocuk sayfaları).
+    /// - Parameter column: geniş ekranda başlığın ve içeriğin ortadaki sütunu.
     /// - Parameter settled: tepe baştan yerindedir; uçan bir kitap üstüne konacak.
     init(sky: RoomSky, sceneHeight: CGFloat = 104, apron: CGFloat = 0,
          spacing: CGFloat = MPSpacing.section, bottomPadding: CGFloat = MPSpacing.xxxl,
+         column: CGFloat = PageWidth.textColumn,
          rises: Bool = false, scroll: HillScroll = HillScroll(), settled: Bool = false,
          @ViewBuilder header: () -> Header,
          @ViewBuilder scene: @escaping (RoomStage) -> Stage,
@@ -98,6 +101,7 @@ struct HillPaperPage<Header: View, Stage: View, Content: View>: View {
         self.apron = apron
         self.spacing = spacing
         self.bottomPadding = bottomPadding
+        self.column = column
         self.rises = rises
         self.scroll = scroll
         _landed = State(initialValue: settled)
@@ -111,6 +115,7 @@ struct HillPaperPage<Header: View, Stage: View, Content: View>: View {
     var body: some View {
         GeometryReader { geo in
             let inset = geo.safeAreaInsets
+            let gutter = PageWidth.gutter(geo.size.width, column: column)
             let stage = RoomStage(width: geo.size.width + inset.leading + inset.trailing, scene: sceneHeight, apron: apron,
                                   isAway: pastSky)
             ScrollViewReader { reader in
@@ -120,8 +125,9 @@ struct HillPaperPage<Header: View, Stage: View, Content: View>: View {
                             // Büyük yazıda başlık ve düğme alt alta dizilince de sola yaslı kalır.
                             header
                                 .frame(maxWidth: .infinity, alignment: .leading)
-                                .padding(.leading, MPSpacing.screenH + inset.leading)
-                                .padding(.trailing, MPSpacing.screenH + inset.trailing)
+                                .mpClearsWindowButtons(after: gutter)
+                                .padding(.leading, gutter + inset.leading)
+                                .padding(.trailing, gutter + inset.trailing)
                                 .padding(.top, inset.top + MPSpacing.lg)
                                 .padding(.bottom, MPSpacing.sm)
                                 // Bulut ve ay başlığın arkasına taşabilir.
@@ -132,14 +138,15 @@ struct HillPaperPage<Header: View, Stage: View, Content: View>: View {
                         .mpTracksScene($pastSky)
 
                         VStack(alignment: .leading, spacing: spacing) { content }
-                            .padding(.leading, MPSpacing.screenH + inset.leading)
-                            .padding(.trailing, MPSpacing.screenH + inset.trailing)
+                            .padding(.leading, gutter + inset.leading)
+                            .padding(.trailing, gutter + inset.trailing)
                             .padding(.top, MPSpacing.lg)
                             .padding(.bottom, bottomPadding)
                             .frame(maxWidth: .infinity, minHeight: geo.size.height / 2, alignment: .topLeading)
                             .background(MP.C.Room.paper)
                     }
                     .id(Self.top)
+                    .environment(\.pageGutter, gutter)
                 }
                 .ignoresSafeArea(edges: [.top, .horizontal])
                 .onChange(of: scroll) { _, request in

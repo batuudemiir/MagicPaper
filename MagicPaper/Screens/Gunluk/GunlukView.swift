@@ -29,7 +29,7 @@ struct GunlukView: View {
         // Kapaklar göğün içinden başlar, adları kâğıtta yazar; büyük yazıda aşağı uzar.
         let stage = RoomStage(width: width, scene: Self.sky, apron: 0)
         return HillPaperPage(sky: RoomSky(color: MP.C.Pages.tales), sceneHeight: Self.sky, spacing: MPSpacing.xxxl,
-                             bottomPadding: GunlukLayout.bottomClearance, rises: true, scroll: scroll) {
+                             bottomPadding: GunlukLayout.bottomClearance, column: PageWidth.shelfColumn, rises: true, scroll: scroll) {
             VStack(alignment: .leading, spacing: MPSpacing.md) {
                 titleBar
                 OriginalsLogo()
@@ -129,11 +129,13 @@ private struct OriginalsRow: View {
     let unit: CGFloat
 
     private static let width: CGFloat = 136
+    private static let largeTextWidth: CGFloat = 320
     @Environment(\.dynamicTypeSize) private var typeSize
+    @Environment(\.pageGutter) private var gutter
 
     var body: some View {
         // Büyük yazıda kapak genişler: altındaki adın kelimeleri bölünmez.
-        let card = typeSize.isAccessibilitySize ? (pageWidth * 0.72).rounded() : (Self.width * unit).rounded()
+        let card = typeSize.isAccessibilitySize ? min(pageWidth * 0.72, Self.largeTextWidth).rounded() : (Self.width * unit).rounded()
         ScrollView(.horizontal, showsIndicators: false) {
             LazyHStack(alignment: .top, spacing: MPSpacing.sm) {
                 ForEach(items) { OriginalBook(item: $0, width: card, pageWidth: pageWidth) }
@@ -143,7 +145,7 @@ private struct OriginalsRow: View {
         .contentMargins(.horizontal, max(0, (pageWidth - card) / 2), for: .scrollContent)
         .scrollTargetBehavior(.viewAligned)
         .scrollClipDisabled()
-        .padding(.horizontal, -MPSpacing.screenH)
+        .padding(.horizontal, -gutter)
         .accessibilityIdentifier("masallar.originals")
     }
 }

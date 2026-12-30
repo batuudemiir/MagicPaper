@@ -13,7 +13,8 @@ struct GunlukShelfView: View {
         let items = library.items(in: shelf)
         // Günlük akışın çizimi bekleyen uyku masalları sonda.
         let originals = shelf == .uyku ? library.originals(in: .uyku) : []
-        KidPlainPage(title: shelf?.title ?? "Bütün masallar", bottomPadding: GunlukLayout.bottomClearance) {
+        KidPlainPage(title: shelf?.title ?? "Bütün masallar", bottomPadding: GunlukLayout.bottomClearance,
+                     column: PageWidth.shelfColumn) {
             if !path.isEmpty { path.removeLast() }
         } content: {
             if items.isEmpty, originals.isEmpty {
@@ -26,7 +27,8 @@ struct GunlukShelfView: View {
     }
 }
 
-/// İki sütun kapak, en büyük yazılarda tek; raf ve arama aynısını kullanır.
+/// Telefonda iki sütun kapak, en büyük yazılarda tek; geniş ekranda çoğalır (`PageWidth.bookColumns`).
+/// Raf ve arama aynısını kullanır.
 struct BookGrid: View {
     let items: [ClassicItem]
     var originals: [ClassicsLibrary.Original] = []
@@ -39,8 +41,8 @@ struct BookGrid: View {
     private static let gap: CGFloat = 14
 
     var body: some View {
-        let columns = typeSize.isAccessibilitySize ? 1 : 2
-        let card = columns == 1 ? max(width * 0.8, 96).rounded(.down) : max(((width - Self.gap) / 2).rounded(.down), 96)
+        let columns = PageWidth.bookColumns(content: width, largeText: typeSize.isAccessibilitySize)
+        let card = columns == 1 ? max(width * 0.8, 96).rounded(.down) : max(((width - Self.gap * CGFloat(columns - 1)) / CGFloat(columns)).rounded(.down), 96)
         let height = (card * 4 / 3).rounded()
         LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: Self.gap, alignment: .topLeading), count: columns),
                   alignment: .leading, spacing: MPSpacing.xl) {

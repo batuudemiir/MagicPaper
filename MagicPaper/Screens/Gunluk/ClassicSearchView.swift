@@ -14,8 +14,10 @@ struct ClassicSearchView: View {
 
     var body: some View {
         let found = isEmpty ? [] : library.search(query)
-        KidPlainPage(title: "Masal ara", bottomPadding: GunlukLayout.bottomClearance, onBack: close) {
+        KidPlainPage(title: "Masal ara", bottomPadding: GunlukLayout.bottomClearance,
+                     column: PageWidth.shelfColumn, onBack: close) {
             SearchField(query: $query, isFocused: $isFocused)
+                .frame(maxWidth: PageWidth.textColumn)
             if !found.isEmpty {
                 BookGrid(items: found)
             } else if !isEmpty {

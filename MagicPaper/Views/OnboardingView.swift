@@ -62,6 +62,8 @@ struct OnboardingView: View {
     @State private var bookShown: Bool
     @State private var nameSettled: Bool
     @State private var letters: [FlyingLetter] = []
+    /// Sahnenin boyu: harfler oradan uçar.
+    @State private var sceneSize = CGSize.zero
     @State private var friendsHere: Bool
     /// Her arkadaşın kaç kez oynadığı, çarktaki sırasıyla.
     @State private var friendMoves: [Int: Int] = [:]
@@ -179,6 +181,7 @@ struct OnboardingView: View {
                     scene(size: full.size, insets: insets)
                 }
             }
+            .onGeometryChange(for: CGSize.self) { $0.size } action: { sceneSize = $0 }
             .ignoresSafeArea()
         }
         .ignoresSafeArea(.keyboard)
@@ -272,6 +275,7 @@ struct OnboardingView: View {
             }
         }
         .foregroundStyle(step.ink)
+        .mpClearsWindowButtons(after: MP.S.x3)
         .padding(.horizontal, MP.S.x3)
         .padding(.top, max(insets.top, MP.S.x2))
         .opacity(opening ? 0 : 1)
@@ -417,7 +421,7 @@ struct OnboardingView: View {
 
     private func book(size: CGSize, geometry: HillGeometry, top: CGFloat) -> some View {
         let big = min(size.width * 0.41, size.height * 0.19)
-        let small = size.width * 64 / 282
+        let small = PageWidth.onboardingBook(size)
         let central = step == .name && nameSettled && !trimmedName.isEmpty
         let x: CGFloat = switch step {
         case .greeting, .name, .age: central ? size.width * 0.51 : size.width * 212 / 282
@@ -494,14 +498,14 @@ struct OnboardingView: View {
             Color.clear.allowsHitTesting(false)
         case .name:
             nameField
-                .padding(.horizontal, MP.S.x6)
+                .padding(.horizontal, answerGutter(size))
                 .padding(.top, nameFieldTop(size))
         case .age:
             VStack(spacing: MP.S.x3) {
                 AgeCakes(bands: offeredBands, selected: band, animated: animates && !reduceMotion, onSelect: choose)
                 bandsNote
             }
-            .padding(.horizontal, MP.S.x6)
+            .padding(.horizontal, answerGutter(size))
             .padding(.top, size.height * 0.49)
         case .friend:
             friendPanel(size: size)
@@ -543,6 +547,11 @@ struct OnboardingView: View {
                 .multilineTextAlignment(.center)
                 .fixedSize(horizontal: false, vertical: true)
         }
+    }
+
+    /// Cevap kutularının yan boşluğu: geniş ekranda ad alanı kenardan kenara uzamaz.
+    private func answerGutter(_ size: CGSize) -> CGFloat {
+        max(MP.S.x6, PageWidth.gutter(size.width))
     }
 
     private func friendPanel(size: CGSize) -> some View {
@@ -825,13 +834,13 @@ struct OnboardingView: View {
             bookLabel = trimmedName
             return
         }
-        let size = UIScreen.main.bounds.size
+        let size = sceneSize
         let geometry = HillGeometry(size: size)
         let x = size.width * 212 / 282
         let letter = FlyingLetter(
             text: String(last),
-            from: CGPoint(x: min(52 + CGFloat(new.count) * 10, size.width * 0.8), y: size.height * 0.45 + MPSize.inputHeight / 2),
-            to: CGPoint(x: x, y: geometry.rimY(x: x, top: size.height * OnboardingStep.name.hillTop) - size.width * 0.24))
+            from: CGPoint(x: min(answerGutter(size) + 28 + CGFloat(new.count) * 10, size.width * 0.8), y: size.height * 0.45 + MPSize.inputHeight / 2),
+            to: CGPoint(x: x, y: geometry.rimY(x: x, top: size.height * OnboardingStep.name.hillTop) - PageWidth.onboardingBook(size) * 1.06))
         letters.append(letter)
         Task { @MainActor in
             try? await Task.sleep(for: .seconds(FlyingLetter.flight))

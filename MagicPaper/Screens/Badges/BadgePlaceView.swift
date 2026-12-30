@@ -24,6 +24,8 @@ struct BadgePlaceView: View {
     @State private var refused: Date?
     @State private var poked: Date?
     @State private var placed = false
+    /// VoiceOver ile açılan rozet sayfanın ortasından büyür.
+    @State private var center = CGPoint.zero
 
     private typealias B = MP.C.Badge
 
@@ -52,6 +54,11 @@ struct BadgePlaceView: View {
             .offset(y: -safe.top)
         }
         .background { family.tone.sky.ignoresSafeArea() }
+        .onGeometryChange(for: CGPoint.self) { proxy in
+            let safe = proxy.safeAreaInsets
+            return CGPoint(x: (proxy.size.width + safe.leading + safe.trailing) / 2,
+                           y: (proxy.size.height + safe.top + safe.bottom) / 2)
+        } action: { center = $0 }
         .onAppear(perform: start)
         .accessibilityAction(.escape, onBack)
     }
@@ -64,6 +71,7 @@ struct BadgePlaceView: View {
                 .accessibilityAddTraits(.isHeader)
             Spacer(minLength: 0)
         }
+        .mpClearsWindowButtons(after: MPSpacing.screenH)
         .padding(.horizontal, MPSpacing.screenH)
     }
 
@@ -135,8 +143,6 @@ struct BadgePlaceView: View {
     }
 
     // MARK: - Hareket
-
-    private var center: CGPoint { CGPoint(x: UIScreen.main.bounds.midX, y: UIScreen.main.bounds.midY) }
 
     /// En son büyüyen kat önde açılır; hiç rozet yoksa ilki.
     private func start() {

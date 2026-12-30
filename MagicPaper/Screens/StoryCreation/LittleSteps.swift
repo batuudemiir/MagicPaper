@@ -93,7 +93,7 @@ struct LittleModeStep: View {
                 // Akışın tek Ragi'si; "Kim gelsin?" adımı sessiz (23 Ekim 2026).
                 MascotSays(mascot: .pencil, text: "Birine dokun!", mascotWidth: 72)
             }
-            .padding(.horizontal, MPSpacing.screenH)
+            .mpColumn()
             .padding(.top, MPSpacing.sm)
             .padding(.bottom, MPSpacing.xxxl)
         }
@@ -188,7 +188,7 @@ struct LittleCompanionStep: View {
                     }
                 }
             }
-            .padding(.horizontal, MPSpacing.screenH)
+            .mpColumn()
             .padding(.top, MPSpacing.sm)
             .padding(.bottom, MPSpacing.xxxl)
         }

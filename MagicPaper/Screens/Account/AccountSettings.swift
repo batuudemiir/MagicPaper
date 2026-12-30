@@ -127,7 +127,7 @@ struct AccountDeletionSheet: View {
     var body: some View {
         VStack(spacing: 0) {
             MPParentHeader(title: AccountCopy.deleteAccount, onBack: step == nil ? onClose : nil)
-                .padding(.horizontal, MPSpacing.screenH)
+                .mpHeaderColumn()
                 .padding(.top, MPSpacing.lg)
 
             ScrollView(showsIndicators: false) {
@@ -191,7 +191,7 @@ struct AccountDeletionSheet: View {
                             .fixedSize(horizontal: false, vertical: true)
                     }
                 }
-                .padding(.horizontal, MPSpacing.xl)
+                .mpColumn(gutter: MPSpacing.xl)
                 .padding(.vertical, MPSpacing.lg)
             }
 
@@ -221,7 +221,7 @@ struct AccountDeletionSheet: View {
                 .disabled(!confirmed || step != nil || isExporting)
                 MPButton(title: "Vazgeç", kind: .ghost, action: onClose).disabled(step != nil)
             }
-            .padding(.horizontal, MPSpacing.xl)
+            .mpColumn(gutter: MPSpacing.xl)
             .padding(.vertical, MPSpacing.md)
         }
         .background(MPColor.backgroundParent.ignoresSafeArea())

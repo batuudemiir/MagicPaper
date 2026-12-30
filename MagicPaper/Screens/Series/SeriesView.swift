@@ -41,7 +41,7 @@ struct SeriesView: View {
                         .multilineTextAlignment(.center)
                         .frame(maxWidth: .infinity)
                 }
-                .padding(.horizontal, MPSpacing.screenH)
+                .mpColumn()
                 .padding(.bottom, MPSpacing.xxxl)
             } else {
                 VStack {
@@ -51,7 +51,7 @@ struct SeriesView: View {
                         MPButton(title: "Kitaplığa dön") { close() }
                     }
                 }
-                .padding(.horizontal, MPSpacing.screenH)
+                .mpColumn()
             }
         }
         .background(alignment: .top) {
@@ -105,6 +105,7 @@ struct SeriesView: View {
             MPCircleButton(systemImage: "chevron.left", accessibilityLabel: "Geri", action: close)
             Spacer()
         }
+        .mpClearsWindowButtons(after: MPSpacing.screenH)
         .padding(.top, MPSpacing.sm)
     }
 

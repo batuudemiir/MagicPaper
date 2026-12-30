@@ -101,7 +101,8 @@ struct HomeView: View {
                 if !continueRows.isEmpty { continueSection.homeEntrance(2) }
                 if !shelf.isEmpty { shelfSection.homeEntrance(3) }
             }
-            .padding(.horizontal, MPSpacing.screenH)
+            .padding(.horizontal, PageWidth.gutter(width))
+            .environment(\.pageGutter, PageWidth.gutter(width))
             .padding(.top, hill + MPSpacing.sm)
             .padding(.bottom, GunlukLayout.bottomClearance)
             .frame(maxWidth: .infinity, alignment: .leading)

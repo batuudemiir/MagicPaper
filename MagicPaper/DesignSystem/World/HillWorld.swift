@@ -50,6 +50,8 @@ struct HillWorld: View {
     let hill: Color
     var night = false
     var plants = true
+    /// Alçak bantta bulutlar tepeye yaklaşır, üst kenarda kesilmez.
+    var lowSky = false
     /// Yapraklar ve yıldızlar kendi kendine kıpırdar. Reduce Motion ve görüntü testinde kapalı.
     var lively = true
 
@@ -58,7 +60,7 @@ struct HillWorld: View {
             let geometry = HillGeometry(size: proxy.size)
             ZStack(alignment: .topLeading) {
                 Rectangle().fill(sky)
-                HillSky(top: top, turn: turn, geometry: geometry, night: night, lively: lively)
+                HillSky(top: top, turn: turn, geometry: geometry, night: night, lively: lively, lowSky: lowSky)
                 if plants {
                     HillPlants(top: top, turn: turn, geometry: geometry, night: night, lively: lively)
                         .transition(.opacity)
@@ -83,6 +85,7 @@ private struct HillSky: View, Animatable {
     let geometry: HillGeometry
     let night: Bool
     let lively: Bool
+    let lowSky: Bool
 
     var animatableData: AnimatablePair<CGFloat, Double> {
         get { AnimatablePair(top, turn) }
@@ -95,14 +98,15 @@ private struct HillSky: View, Animatable {
         TimelineView(.animation(minimumInterval: MP.M.RagiBeat.frame, paused: !lively)) { timeline in
             let t = lively ? timeline.date.timeIntervalSinceReferenceDate : 0
             Canvas { context, size in
-                let unit = size.width / 282
+                let unit = PageWidth.worldUnit(size)
                 let base = max(top, size.height * 0.5)
+                let lift = lowSky ? PageWidth.cloudLift(room: base, unit: unit) : 1
                 // Hareket azaltıldığında tepe dönmez; bulut ortada, balonun arkasında kalmasın.
                 let aside = !lively && turn == 0 ? 0.175 : 0
                 for (i, height) in Self.heights.enumerated() {
                     let q = HillGeometry.wrap(Double(i) * 2 * .pi / 9 - turn * 0.42 + aside)
                     guard abs(q) < 0.8 else { continue }
-                    let r = geometry.radius + (70 + height) * unit
+                    let r = geometry.radius + (70 + height) * unit * lift
                     let x = size.width / 2 + r * CGFloat(sin(q)) + 5 * CGFloat(sin(t * 0.7 + Double(i)))
                     let y = base + geometry.radius - r * CGFloat(cos(q))
                     if night {
@@ -173,7 +177,7 @@ private struct HillPlants: View, Animatable {
         TimelineView(.animation(minimumInterval: MP.M.RagiBeat.frame, paused: !lively)) { timeline in
             let t = lively ? timeline.date.timeIntervalSinceReferenceDate : 0
             Canvas { context, size in
-                let unit = size.width / 282
+                let unit = PageWidth.worldUnit(size)
                 for item in Self.items {
                     let q = HillGeometry.wrap(item.angle - turn)
                     guard abs(q) < 0.42 else { continue }

@@ -111,6 +111,7 @@ struct HomeMeadow<Header: View>: View {
 
     private var chrome: some View {
         header
+            .mpClearsWindowButtons(after: MPSpacing.screenH)
             .padding(.horizontal, MPSpacing.screenH)
             .padding(.top, topInset + MPSpacing.lg)
             .padding(.bottom, isCompact ? MPSpacing.lg : 0)

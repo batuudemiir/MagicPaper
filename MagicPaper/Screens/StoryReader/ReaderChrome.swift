@@ -110,6 +110,7 @@ struct ReaderChrome: View {
                     .transition(reduceMotion ? .opacity : .scale(scale: 0.4).combined(with: .opacity))
                 }
             }
+            .mpClearsWindowButtons(after: MPSpacing.screenH)
             .padding(.horizontal, MPSpacing.screenH)
             .padding(.top, MPSpacing.xxs)
         }

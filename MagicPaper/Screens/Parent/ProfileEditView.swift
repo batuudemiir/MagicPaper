@@ -57,7 +57,7 @@ struct ProfileEditView: View {
         .safeAreaInset(edge: .bottom, spacing: 0) {
             MPButton(title: "Kaydet", fullWidth: true, action: save)
                 .disabled(trimmedName.isEmpty || !hasChanges || saving)
-                .padding(.horizontal, MPSpacing.screenH)
+                .mpColumn()
                 .padding(.vertical, MPSpacing.md)
                 .background(MP.C.Room.paper)
         }

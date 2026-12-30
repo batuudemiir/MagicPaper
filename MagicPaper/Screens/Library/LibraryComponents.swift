@@ -82,8 +82,8 @@ struct LibraryContinueCard: View {
 }
 
 /// Kitaplığın kapak duvarı (13 Kasım 2026, Batuhan: raf sistemi kalktı).
-/// Üç sütun, raf çizgisi yok; her kapak sert alt kenarıyla kendi başına durur,
-/// adı ve "Dün · 4 dk" altında. En büyük yazı boyutlarında iki sütun.
+/// Sütun sayısı genişlikten gelir (`PageWidth`). Raf çizgisi yok;
+/// her kapak sert alt kenarıyla kendi başına durur, adı ve "Dün · 4 dk" altında. En büyük yazı boyutlarında yarısı kadar sütun.
 /// Çocuğun yıldızla aldığı renk (`MPDecor`) kapakların alt kenarında.
 ///
 /// Kapağa dokununca `open`; basılı tutunca kapak yükselir ve altında
@@ -91,7 +91,9 @@ struct LibraryContinueCard: View {
 struct LibraryCoverGrid<QuickActions: View>: View {
     let items: [LibraryItem]
     let pageWidth: CGFloat
-    /// En büyük yazı boyutları: iki sütun.
+    /// Sayfanın sütunu (`HillPaperPage.column`).
+    var column: CGFloat = PageWidth.textColumn
+    /// İri kapaklar: telefonda iki sütun.
     let wide: Bool
     let open: (LibraryItem) -> Void
     @ViewBuilder let menu: (LibraryItem) -> QuickActions
@@ -104,12 +106,14 @@ struct LibraryCoverGrid<QuickActions: View>: View {
     private let ink = HomeInk.day
     @EnvironmentObject private var app: MPAppState
 
-    /// En büyük yazıda iki sütun: üç dar sütunda etiket kesiliyordu.
-    private var columns: Int { wide || gridTypeSize.isAccessibilitySize ? 2 : 3 }
+    private var largeText: Bool { gridTypeSize.isAccessibilitySize }
+    private var columns: Int {
+        PageWidth.coverColumns(content: pageWidth - 2 * PageWidth.gutter(pageWidth, column: column),
+                               largeText: largeText, big: wide)
+    }
     private var gap: CGFloat { MPSpacing.md }
     private var coverWidth: CGFloat {
-        let inner = max(0, pageWidth - MPSpacing.screenH * 2)
-        return (inner - gap * CGFloat(columns - 1)) / CGFloat(columns)
+        PageWidth.coverWidth(page: pageWidth, column: column, gap: gap, largeText: largeText, big: wide)
     }
 
     var body: some View {

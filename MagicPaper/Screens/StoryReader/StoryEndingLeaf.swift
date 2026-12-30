@@ -450,7 +450,9 @@ struct StoryEndingLeaf: View {
         let heroX = geometry.point(EndingMotion.earnedHero, top: 0).x
         let head = geometry.earnedTop - CGFloat(cast.hero.height * 0.86 + 8) * geometry.unit
         // Yatayda balon sol üstteki kapat düğmesinin yanından başlar.
-        let lead = StoryPageView.gutter + (verticalClass == .compact ? MP.S.tapMin + MPSpacing.md : 0)
+        let edge = StoryPageView.gutter + (verticalClass == .compact ? MP.S.tapMin + MPSpacing.md : 0)
+        // Geniş ekranda kahraman ortadadır: balon kenarda kalmaz, onun yanına gelir.
+        let lead = max(edge, heroX - 130)
         return ZStack(alignment: .bottomLeading) {
             if asks, let question {
                 WorldBubble(text: question, tail: max(MP.S.x6, heroX - lead), animated: moves)

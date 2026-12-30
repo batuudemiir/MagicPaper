@@ -30,7 +30,7 @@ struct ParentConsentView: View {
             ScrollView(showsIndicators: false) {
                 IntroSceneBand(height: 170)
                 MPTopBar(title: "Ebeveyn onayı") { EmptyView() }
-                    .padding(.horizontal, MPSpacing.screenH)
+                    .mpHeaderColumn()
                 VStack(alignment: .leading, spacing: MPSpacing.xl) {
                     // Ebeveyn alanı: Ragi yok (CLAUDE.md, Design law · Ragi).
                     Text("Çocuğunun verileri güvende")
@@ -85,7 +85,7 @@ struct ParentConsentView: View {
                         .toggleStyle(MPSwitchStyle())
                     }
                 }
-                .padding(.horizontal, MPSpacing.xl)
+                .mpColumn(gutter: MPSpacing.xl)
                 .padding(.vertical, MPSpacing.lg)
             }
             .ignoresSafeArea(.container, edges: .top)
@@ -98,7 +98,7 @@ struct ParentConsentView: View {
                 }
             }
             .disabled(!agreed)
-            .padding(.horizontal, MPSpacing.xxxl)
+            .mpColumn(gutter: MPSpacing.xxxl)
             .padding(.top, MPSpacing.md)
             .padding(.bottom, FamilyFeatureAccess.isEnabled(.familyMembers) ? 0 : MPSpacing.md)
 

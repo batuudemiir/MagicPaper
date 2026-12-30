@@ -137,7 +137,7 @@ struct CreationFooter<Content: View>: View {
 
     var body: some View {
         content
-            .padding(.horizontal, MPSpacing.screenH)
+            .mpColumn()
             .padding(.top, MPSpacing.sm)
             .padding(.bottom, MPSpacing.md)
             .background(MPColor.backgroundSurface)
