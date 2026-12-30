@@ -49,6 +49,12 @@ enum ReaderPageLayout {
         return height >= 500 || (composition == .scene && regular)
     }
 
+    /// Ferah sütunda (iPad, dik açık iPhone Duo) metin büyür: telefon boyundaki satırlar
+    /// geniş kâğıtta kısa ve küçük kalıyordu. Yan yatan telefonda sayfa alçaktır, büyümez.
+    static func readingScale(column: CGFloat, pageHeight: CGFloat) -> CGFloat {
+        column >= 560 && pageHeight >= 500 ? 1.3 : 1
+    }
+
     /// Sol sayfada kâğıdın ortasında duran küçük resmin kenarı.
     static func leftPageArtSide(half: CGFloat, room: CGFloat) -> CGFloat {
         max(0, min(half - 2 * MP.S.x7, room, 360))

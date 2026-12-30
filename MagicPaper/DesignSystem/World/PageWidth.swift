@@ -16,14 +16,17 @@ enum PageWidth {
     }
 
     /// Yan yana kapak sayısı. En büyük yazıda yarısı: dar sütunda etiket kesilir.
-    static func coverColumns(content: CGFloat, largeText: Bool) -> Int {
-        let count = content < 500 ? 3 : content < 800 ? 4 : 6
+    /// `big`: Kitaplık'ın iri kapakları, telefonda iki sütun; geniş ekranda büyümez, çoğalır.
+    static func coverColumns(content: CGFloat, largeText: Bool, big: Bool = false) -> Int {
+        let count = big ? (content < 500 ? 2 : content < 700 ? 3 : content < 800 ? 4 : 5)
+            : (content < 500 ? 3 : content < 800 ? 4 : 6)
+        if big, content < 500 { return count }
         return largeText ? (count + 1) / 2 : count
     }
 
-    static func coverWidth(page: CGFloat, column: CGFloat, gap: CGFloat, largeText: Bool) -> CGFloat {
+    static func coverWidth(page: CGFloat, column: CGFloat, gap: CGFloat, largeText: Bool, big: Bool = false) -> CGFloat {
         let content = max(0, page - 2 * gutter(page, column: column))
-        let count = CGFloat(coverColumns(content: content, largeText: largeText))
+        let count = CGFloat(coverColumns(content: content, largeText: largeText, big: big))
         return max(0, (content - gap * (count - 1)) / count)
     }
 

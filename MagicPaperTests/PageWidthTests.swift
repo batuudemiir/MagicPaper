@@ -48,6 +48,18 @@ final class PageWidthTests: XCTestCase {
         }
     }
 
+    /// Kitaplık'ın büyük kapakları: telefonda iki, geniş ekranda büyümez, çoğalır.
+    func testBigCoversMultiplyInsteadOfGrowing() {
+        for column in [PageWidth.textColumn, PageWidth.shelfColumn] {
+            for width in phones + middles + wides {
+                let cover = PageWidth.coverWidth(page: width, column: column, gap: MPSpacing.md, largeText: false, big: true)
+                XCTAssertGreaterThanOrEqual(cover, 150, "\(width)")
+                XCTAssertLessThanOrEqual(cover, 215, "\(width)")
+            }
+        }
+        XCTAssertEqual(PageWidth.coverColumns(content: 362, largeText: false, big: true), 2)
+    }
+
     func testTodaysPhonesDrawTheSkyAsBefore() {
         for size in [CGSize(width: 375, height: 667), CGSize(width: 402, height: 874),
                      CGSize(width: 440, height: 956), CGSize(width: 402, height: 300)] {

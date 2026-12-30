@@ -448,11 +448,13 @@ struct StoryPageView: View {
     /// `portrait`: metnin üstündeki açılış portresi; açık kitapta sol sayfadadır.
     private func textColumn(in geo: GeometryProxy, portrait: String?) -> some View {
         GeometryReader { viewport in
-            textScroll(available: viewport.size, portrait: portrait)
+            textScroll(available: viewport.size, portrait: portrait,
+                       scale: typeSize.isAccessibilitySize ? 1
+                           : ReaderPageLayout.readingScale(column: viewport.size.width, pageHeight: geo.size.height))
         }
     }
 
-    private func textScroll(available: CGSize, portrait: String?) -> some View {
+    private func textScroll(available: CGSize, portrait: String?, scale: CGFloat) -> some View {
         ScrollView(.vertical) {
             if let portrait {
                 Image(portrait).resizable().scaledToFit()
@@ -461,7 +463,8 @@ struct StoryPageView: View {
             }
             ReaderLift(height: portrait == nil ? max(available.height, 0) : 0,
                        share: ReaderPageLayout.liftShare(composition: composition, layout: layout)) {
-                reportsText(narrative(available: available).frame(maxWidth: measure, alignment: .leading), column: available.height)
+                reportsText(narrative(available: available, scale: scale).frame(maxWidth: measure * scale, alignment: .leading),
+                            column: available.height)
                     // Sütun ekrandan darsa (dik iPad) ortada durur.
                     .frame(maxWidth: .infinity)
             }
@@ -510,13 +513,13 @@ struct StoryPageView: View {
         return (location, value.length)
     }
 
-    private func narrative(available: CGSize) -> some View {
+    private func narrative(available: CGSize, scale: CGFloat = 1) -> some View {
         let blocks = rhythmBlocks(available: available)
         return asOneText(Group {
             if let blocks {
-                rhythmNarrative(blocks, available: available)
+                rhythmNarrative(blocks, available: available, scale: scale)
             } else {
-                legacyNarrative
+                legacyNarrative(scale)
             }
         })
     }
@@ -534,9 +537,9 @@ struct StoryPageView: View {
         })
     }
 
-    private var legacyNarrative: some View {
+    private func legacyNarrative(_ scale: CGFloat) -> some View {
         // Paragraf arası satır aralığının üstünde kalır (9 Aralık incelemesi).
-        VStack(alignment: .leading, spacing: readSize.points * (spacing.factor + 0.4)) {
+        VStack(alignment: .leading, spacing: readSize.points * scale * (spacing.factor + 0.4)) {
             if !page.title.isEmpty {
                 Text(page.title)
                     .font(MP.F.displaySM())
@@ -545,8 +548,8 @@ struct StoryPageView: View {
                     .padding(.bottom, MP.S.x1)
             }
             switch layout {
-            case .breath: breathLines
-            case .paragraphs: paragraphs
+            case .breath: breathLines(scale)
+            case .paragraphs: paragraphs(scale)
             }
         }
     }
@@ -559,17 +562,18 @@ struct StoryPageView: View {
         return ReaderReadingRhythm.blocks(paragraphs: page.paragraphs, reading: page.reading, layout: layout)
     }
 
-    private func rhythmNarrative(_ blocks: [ReaderRhythmBlock], available: CGSize) -> some View {
+    private func rhythmNarrative(_ blocks: [ReaderRhythmBlock], available: CGSize, scale: CGFloat) -> some View {
         let hasTitle = !page.title.isEmpty
         let offset = hasTitle ? 1 : 0
-        let size = layout == .breath ? readSize.larger.points : readSize.points
+        let base = readSize.points * scale
+        let size = layout == .breath ? readSize.larger.points * scale : base
         // Bloklar arası boşluk, bloğun kendi satır aralığından küçük olursa
         // cümle içinde kırılan satır cümleler arasından açık duruyordu
         // (9 Aralık incelemesi). Ayrım her zaman satır aralığının üstünde.
         let lineGap = size * (layout == .breath ? max(spacing.factor, MP.ReadSpacing.rahat.factor) : spacing.factor)
         let gaps = blocks.enumerated().map { index, block in
-            if index == 0 { return hasTitle ? readSize.points * 0.55 : 0 }
-            if layout == .paragraphs { return lineGap + readSize.points * 0.4 }
+            if index == 0 { return hasTitle ? base * 0.55 : 0 }
+            if layout == .paragraphs { return lineGap + base * 0.4 }
             return block.sourceParagraph == blocks[index - 1].sourceParagraph
                 ? lineGap + size * 0.2 : lineGap + size * 0.7
         }
@@ -636,22 +640,23 @@ struct StoryPageView: View {
     /// fosforlu kalemle işaretlenir, öncesi söner: kelime kelime değil cümle
     /// cümle, çünkü her kelimeyi işaretlemek dikkati dağıtır.
     @ViewBuilder
-    private var paragraphs: some View {
+    private func paragraphs(_ scale: CGFloat) -> some View {
+        let size = readSize.points * scale
         let mark = readAlongMark
         ForEach(Array(page.paragraphs.enumerated()), id: \.offset) { i, paragraph in
             let whole = 0..<(paragraph as NSString).length
-            block(readerText(ReaderWords.attributed(paragraph, words: page.words, size: readSize.points,
+            block(readerText(ReaderWords.attributed(paragraph, words: page.words, size: size,
                                         ink: theme.body, highlight: wordHighlight,
                                         childName: childName,
                                         readAlong: readAlong(for: i, mark: mark, in: paragraph),
                                         openWordID: openWord.selected?.id,
                                         underline: underline(paragraph: i, range: whole)))
-                .lineSpacing(readSize.points * spacing.factor)
+                .lineSpacing(size * spacing.factor)
                 // Kolay okuma: harf arası açılır, font Nunito kalır.
-                .tracking(ReaderText.tracking(readSize.points, easyReading: easyReading))
+                .tracking(ReaderText.tracking(size, easyReading: easyReading))
                 .tint(wordHighlight)
                 .fixedSize(horizontal: false, vertical: true),
-                  index: i, paragraph: i, range: whole, size: readSize.points, gap: readSize.points * spacing.factor)
+                  index: i, paragraph: i, range: whole, size: size, gap: size * spacing.factor)
                 // Konuşma paragrafı solda ince bir çizgiyle ayrılır.
                 .padding(.leading, ReaderText.isDialogue(paragraph) ? MP.S.x3 : 0)
                 .overlay(alignment: .leading) {
@@ -668,8 +673,8 @@ struct StoryPageView: View {
     /// az "Rahat" satır arasıyla. Sağ kenar serbest, heceleme yok. Paragraflar
     /// arasında daha geniş bir nefes.
     @ViewBuilder
-    private var breathLines: some View {
-        let size = readSize.larger.points
+    private func breathLines(_ scale: CGFloat) -> some View {
+        let size = readSize.larger.points * scale
         let lineGap = size * max(spacing.factor, MP.ReadSpacing.rahat.factor)
         let word = breathWordMark
         ForEach(Array(ReaderText.breathLines(of: page.paragraphs).enumerated()), id: \.offset) { p, lines in

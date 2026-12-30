@@ -82,7 +82,7 @@ struct LibraryContinueCard: View {
 }
 
 /// Kitaplığın kapak duvarı (13 Kasım 2026, Batuhan: raf sistemi kalktı).
-/// Telefonda üç sütun, geniş ekranda dört ya da altı (`PageWidth`). Raf çizgisi yok;
+/// Sütun sayısı genişlikten gelir (`PageWidth`). Raf çizgisi yok;
 /// her kapak sert alt kenarıyla kendi başına durur, adı ve "Dün · 4 dk" altında. En büyük yazı boyutlarında yarısı kadar sütun.
 /// Çocuğun yıldızla aldığı renk (`MPDecor`) kapakların alt kenarında.
 ///
@@ -93,7 +93,7 @@ struct LibraryCoverGrid<QuickActions: View>: View {
     let pageWidth: CGFloat
     /// Sayfanın sütunu (`HillPaperPage.column`).
     var column: CGFloat = PageWidth.textColumn
-    /// En büyük yazı boyutları: iki sütun.
+    /// İri kapaklar: telefonda iki sütun.
     let wide: Bool
     let open: (LibraryItem) -> Void
     @ViewBuilder let menu: (LibraryItem) -> QuickActions
@@ -106,13 +106,14 @@ struct LibraryCoverGrid<QuickActions: View>: View {
     @Environment(\.pageInk) private var ink
     @EnvironmentObject private var app: MPAppState
 
-    private var largeText: Bool { wide || gridTypeSize.isAccessibilitySize }
+    private var largeText: Bool { gridTypeSize.isAccessibilitySize }
     private var columns: Int {
-        PageWidth.coverColumns(content: pageWidth - 2 * PageWidth.gutter(pageWidth, column: column), largeText: largeText)
+        PageWidth.coverColumns(content: pageWidth - 2 * PageWidth.gutter(pageWidth, column: column),
+                               largeText: largeText, big: wide)
     }
     private var gap: CGFloat { MPSpacing.md }
     private var coverWidth: CGFloat {
-        PageWidth.coverWidth(page: pageWidth, column: column, gap: gap, largeText: largeText)
+        PageWidth.coverWidth(page: pageWidth, column: column, gap: gap, largeText: largeText, big: wide)
     }
 
     var body: some View {

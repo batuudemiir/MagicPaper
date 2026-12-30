@@ -99,6 +99,17 @@ final class ReaderPageCompositionTests: XCTestCase {
         XCTAssertFalse(opens(.text, 956, 440))
     }
 
+    func testTextGrowsOnlyInARoomyColumn() {
+        // Dik iPhone Duo (açık), iPad mini, iPad Pro; yatay iPad Pro'nun sağ sayfası.
+        for (column, height) in [(605, 951), (680, 1133), (968, 1376), (592, 1032)] as [(CGFloat, CGFloat)] {
+            XCTAssertEqual(ReaderPageLayout.readingScale(column: column, pageHeight: height), 1.3, "\(column)")
+        }
+        // Telefon dik ve yatay, yatay Duo'nun sağ sayfası.
+        for (column, height) in [(338, 874), (376, 956), (402, 678), (810, 402), (376, 669)] as [(CGFloat, CGFloat)] {
+            XCTAssertEqual(ReaderPageLayout.readingScale(column: column, pageHeight: height), 1, "\(column)")
+        }
+    }
+
     func testLeftPageArtStaysInsideItsPage() {
         for (half, room) in [(475.5, 480), (688, 840), (300, 200)] as [(CGFloat, CGFloat)] {
             let side = ReaderPageLayout.leftPageArtSide(half: half, room: room)
