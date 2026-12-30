@@ -107,9 +107,9 @@ struct GunlukChip: View {
     let action: () -> Void
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    @Environment(\.pageInk) private var ink
-    private var rest: Color { ink.isNight ? ink.card : MPColor.backgroundSunken }
-    private var chosen: Color { ink.isNight ? ink.action : MPColor.textPrimary }
+    private let ink = HomeInk.day
+    private let rest = MPColor.backgroundSunken
+    private let chosen = MPColor.textPrimary
 
     var body: some View {
         Button(action: action) {
@@ -119,7 +119,7 @@ struct GunlukChip: View {
                     MPIcon(trailingIcon, size: MP.G.xs, weight: .bold).accessibilityHidden(true)
                 }
             }
-            .foregroundStyle(isSelected ? (ink.isNight ? MP.C.Meadow.ink : MPColor.textOnAction) : ink.title)
+            .foregroundStyle(isSelected ? MPColor.textOnAction : ink.title)
             .padding(.horizontal, MPSpacing.md + 2)
             .frame(minHeight: 34)
             .background { ground }
@@ -153,9 +153,11 @@ struct ClassicShelfCard: View {
     var focus: ClassicFocus = .center
     let width: CGFloat
     let height: CGFloat
+    /// Adın altında yazar ve süre; raf ve aramada yok.
+    var showsMeta = true
     let action: () -> Void
 
-    @Environment(\.pageInk) private var ink
+    private let ink = HomeInk.day
 
     var body: some View {
         Button(action: action) {
@@ -167,8 +169,10 @@ struct ClassicShelfCard: View {
                         // "Kırmızı Başlıklı Kız" da kesilmez (9 Aralık incelemesi).
                         .lineLimit(2, reservesSpace: true).multilineTextAlignment(.leading)
                         .fixedSize(horizontal: false, vertical: true)
-                    Text(meta).mpText(.footnote).foregroundStyle(ink.muted)
-                        .lineLimit(1)
+                    if showsMeta {
+                        Text(meta).mpText(.footnote).foregroundStyle(ink.muted)
+                            .lineLimit(1)
+                    }
                 }
                 .padding(.horizontal, MPSpacing.xxs / 2)
             }
@@ -181,9 +185,9 @@ struct ClassicShelfCard: View {
 }
 
 extension ClassicShelfCard {
-    init(item: ClassicItem, width: CGFloat, height: CGFloat, action: @escaping () -> Void) {
+    init(item: ClassicItem, width: CGFloat, height: CGFloat, showsMeta: Bool = true, action: @escaping () -> Void) {
         self.init(title: item.title, meta: item.meta, cover: item.cover, focus: item.coverFocus,
-                  width: width, height: height, action: action)
+                  width: width, height: height, showsMeta: showsMeta, action: action)
     }
 }
 
@@ -265,8 +269,6 @@ struct GunlukSection<Content: View>: View {
     let title: String
     var subtitle: String? = nil
     var action: (() -> Void)? = nil
-    /// Başlığın yerine logo (MagicPaper Originals rafı).
-    var titleArt: Image? = nil
     @ViewBuilder var content: Content
 
     var body: some View {
@@ -274,7 +276,7 @@ struct GunlukSection<Content: View>: View {
         // bütün çocuk bölümleriyle aynı (`MPSectionHeader`).
         VStack(alignment: .leading, spacing: MPSpacing.md) {
             MPSectionHeader(title: title, subtitle: subtitle, area: .kid,
-                            link: action.map { (title: "Tümü", action: $0) }, titleArt: titleArt,
+                            link: action.map { (title: "Tümü", action: $0) },
                             leading: { EmptyView() }, trailing: { EmptyView() })
             content
         }

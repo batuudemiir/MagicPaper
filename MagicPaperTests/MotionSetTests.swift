@@ -249,9 +249,7 @@ final class MotionSetTests: XCTestCase {
         XCTAssertEqual(LockMotion.frame(at: MP.M.LockBeat.total), LockFrame())
     }
 
-    func testRibbonAndFirstBookSettle() {
-        XCTAssertEqual(RibbonMotion.frame(at: 0).length, 0)
-        XCTAssertEqual(RibbonMotion.frame(at: MP.M.RibbonBeat.total), RibbonFrame())
+    func testTheFirstBookSettles() {
         XCTAssertEqual(LandingMotion.frame(at: 0).opacity, 0)
         XCTAssertLessThan(LandingMotion.frame(at: MP.M.FirstBookBeat.start).lift, 0)
         XCTAssertEqual(LandingMotion.frame(at: MP.M.FirstBookBeat.total), LandingFrame())

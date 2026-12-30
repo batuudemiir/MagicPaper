@@ -20,13 +20,13 @@ struct KidMenuSheet: View {
 
     private static let items: [Item] = [
         Item(id: "journey", systemImage: "point.topleft.down.to.point.bottomright.curvepath", tone: .lav, move: .hop,
-             title: "Okuma yolculuğum", subtitle: "Haftan, yıldızların ve rozetlerin", route: { .journey($0) }),
+             title: "Haftam", subtitle: "Bu hafta okuduğun akşamlar", route: { .journey($0) }),
         Item(id: "badges", systemImage: "rosette", tone: .yellow, move: .swing,
              title: "Rozetlerim", subtitle: "Okudukça açılan rozetler", route: { .badges($0) }),
         Item(id: "stickers", systemImage: "seal", tone: .pink, move: .stamp,
              title: "Çıkartma albümüm", subtitle: "Her masaldan bir çıkartma", route: { .stickers($0) }),
         Item(id: "words", systemImage: "textformat", tone: .mint, move: .hop,
-             title: "Yeni kelimelerim", subtitle: "Masallarda öğrendiklerin", route: { .newWords($0) }),
+             title: "Kelimeler", subtitle: "Masallarda öğrendiklerin", route: { .newWords($0) }),
         Item(id: "map", systemImage: "map", tone: .sky, move: .swing,
              title: "Masal haritam", subtitle: "Gezdiğin masal dünyaları", route: { .storyMap($0) }),
         Item(id: "family", systemImage: "person.2", tone: .peach, move: .hop,

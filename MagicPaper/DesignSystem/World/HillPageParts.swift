@@ -1,25 +1,13 @@
 import SwiftUI
 
 // Çocuğun tepe sayfalarının ortak parçaları (karar: 26 Aralık 2026, Batuhan; sekiz sayfanın
-// oynanabilir taslağını onayladı): uyku vakti, başlık, sahnenin ağaçları, dokunulan şeyin
+// oynanabilir taslağını onayladı): başlık, sahnenin ağaçları, dokunulan şeyin
 // balonu ve sahnenin altındaki söz.
 
 // MARK: - Uyku vakti
 
-private struct PageInkKey: EnvironmentKey {
-    static let defaultValue = HomeInk(isNight: false)
-}
-
-extension EnvironmentValues {
-    /// Düz zeminin yazı ve kart renkleri. Ortak parçalar (`MPSectionHeader`, `HomeListRow`,
-    /// çipler, kapak adları) buradan okur; gece kâğıdı koyu, yazı açıktır.
-    var pageInk: HomeInk {
-        get { self[PageInkKey.self] }
-        set { self[PageInkKey.self] = newValue }
-    }
-}
-
-/// Çocuk sayfası gece mi: ana sayfanın gecesi (20.00-06.00) ya da ailenin uyku saati.
+/// Gece mi: ana sayfanın gecesi (20.00-06.00) ya da ailenin uyku saati. Öbür çocuk sayfaları
+/// gündüz kalır (karar: 30 Aralık 2026, Batuhan: "gece modları kalksın").
 enum KidNight {
     @MainActor
     static func isNight(now: Date = Date()) -> Bool {
@@ -31,7 +19,7 @@ enum KidNight {
 }
 
 extension View {
-    /// Sayfa açıkken saat ilerler: uyku vakti gelince sayfa kendiliğinden geceye döner.
+    /// Ekran açıkken saat ilerler: uyku vakti gelince değer kendiliğinden değişir.
     func mpKidNight(_ isNight: Binding<Bool>) -> some View {
         task {
             while !Task.isCancelled {
@@ -77,7 +65,6 @@ private struct SceneArrival: ViewModifier {
 /// sayfada (`title` yok) yalnız düğmeler; `trailing` sağdaki tek düğme.
 struct HillPageHeader<Trailing: View>: View {
     let title: String?
-    let isNight: Bool
     let onBack: () -> Void
     @ViewBuilder let trailing: Trailing
 
@@ -85,7 +72,7 @@ struct HillPageHeader<Trailing: View>: View {
         HStack(spacing: MPSpacing.md) {
             MPCircleButton(systemImage: "chevron.left", accessibilityLabel: "Geri", action: onBack)
             if let title {
-                Text(LocalizedStringKey(title)).mpText(.section).foregroundStyle(HomeInk(isNight: isNight).title)
+                Text(LocalizedStringKey(title)).mpText(.section).foregroundStyle(HomeInk.day.title)
                     .fixedSize(horizontal: false, vertical: true)
                     .accessibilityAddTraits(.isHeader)
             }
@@ -96,14 +83,14 @@ struct HillPageHeader<Trailing: View>: View {
 }
 
 extension HillPageHeader where Trailing == EmptyView {
-    init(title: String?, isNight: Bool, onBack: @escaping () -> Void) {
-        self.init(title: title, isNight: isNight, onBack: onBack) { EmptyView() }
+    init(title: String?, onBack: @escaping () -> Void) {
+        self.init(title: title, onBack: onBack) { EmptyView() }
     }
 }
 
 // MARK: - Sahne
 
-/// Sahnenin duran parçaları: ağaçlar ve gece hilal. Süs.
+/// Sahnenin duran ağaçları. Süs.
 struct HillScenery: View {
     struct Tree {
         /// 282'lik tasarımda yatay yeri ve boyu.
@@ -113,32 +100,18 @@ struct HillScenery: View {
     }
 
     let stage: RoomStage
-    let isNight: Bool
-    var trees: [Tree] = []
-    /// Hilalin sahnenin tepesinden uzaklığı. Sağında arama düğmesi olan sayfada aşağı iner.
-    var moonY: CGFloat = 12
-
-    /// Hilalin ışığı sahnenin üstüne taşar; tuval o kadar yukarıdan başlar.
-    private static let headroom: CGFloat = 16
+    let trees: [Tree]
 
     var body: some View {
-        let u = stage.unit, room = Self.headroom * u
-        Canvas { canvas, _ in
-            var context = canvas
-            context.translateBy(x: 0, y: room)
-            if isNight {
-                RoomArt.moon(context.placed(stage.middle + 99 * u, moonY * u, scaleX: 0.42 * u))
-            }
+        let u = stage.unit
+        Canvas { context, _ in
             for tree in trees {
                 let p = stage.spot(tree.x - 141)
                 RoomArt.tree(context.placed(p.x, p.y + 3 * u, turn: Double(tree.x - 141) / 520, scaleX: tree.scale * u),
-                             leaf: (isNight ? MP.C.Meadow.leavesNight : MP.C.World.leaves)[tree.leaf % 3],
-                             trunk: isNight ? MP.C.World.trunkNight : MP.C.World.trunk)
+                             leaf: MP.C.World.leaves[tree.leaf % 3], trunk: MP.C.World.trunk)
             }
         }
-        .frame(width: stage.width, height: stage.height + room)
-        .offset(y: -room)
-        .frame(width: stage.width, height: stage.height, alignment: .topLeading)
+        .frame(width: stage.width, height: stage.height)
         .allowsHitTesting(false)
         .accessibilityHidden(true)
     }
@@ -156,7 +129,7 @@ extension RoomStage {
 struct SceneLabel: View {
     let text: String
     var isOn = false
-    @Environment(\.pageInk) private var ink
+    private let ink = HomeInk.day
 
     var body: some View {
         Text(verbatim: text).mpText(.footnote).fontWeight(isOn ? .heavy : .bold)
@@ -286,7 +259,7 @@ struct HillWords<Action: View>: View {
     let title: String
     var note: String?
     @ViewBuilder var action: Action
-    @Environment(\.pageInk) private var ink
+    private let ink = HomeInk.day
 
     var body: some View {
         VStack(spacing: MPSpacing.lg) {
@@ -314,15 +287,13 @@ extension HillWords where Action == EmptyView {
     }
 }
 
-/// Sayfanın tek dolgun düğmesi: kabarık, tam genişlik; gece beyaz.
+/// Sayfanın tek dolgun düğmesi: kabarık, tam genişlik.
 struct HillMainButton: View {
     let title: String
     let action: () -> Void
-    @Environment(\.pageInk) private var ink
 
     var body: some View {
-        MPButton(title: title, kind: ink.isNight ? .onColor : .primary, size: .hero, fullWidth: true,
-                 chunky: true) {
+        MPButton(title: title, kind: .primary, size: .hero, fullWidth: true, chunky: true) {
             MPHaptics.tap()
             action()
         }
@@ -335,7 +306,7 @@ struct HillMainButton: View {
 struct HillTextButton: View {
     let title: String
     let action: () -> Void
-    @Environment(\.pageInk) private var ink
+    private let ink = HomeInk.day
 
     var body: some View {
         Button {

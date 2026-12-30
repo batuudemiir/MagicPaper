@@ -17,6 +17,14 @@
 - Metin: Karşı Dağdaki Şair 9, Sarı Şemsiye 7 ve Adı Olmayan Rota 10. sayfalarda birer cümle değişti; resimler aynı.
 - Katalog betiği testleri geçti. Üç cümle uygulamada görülmedi, yalnız sayfa düzeni taklidiyle denendi.
 
+### 2026-12-30 · claude/project-thread-e6nf1p · Çocuk sayfaları sade (PR #122)
+
+- Batuhan uygulamayı denedi: "çok karışık olmuş, daha sade, make simple". Taslak: https://claude.ai/artifact/TUG1xWJFrAreBDbbmLenBd, sayfa sayfa onaylandı.
+- Masallar: Originals'ın büyük kapakları önde, beş raf, altında bütün öbür masallar. Raf ve arama yalnız kapak. Seri: sıradaki bölüm ve liste. Masal sayfası: "Oku", Dinle, Listem, masal hakkında, anlatım, kitap bilgileri.
+- Kitaplık: tepede Ragi ve yarım kitap, "Okumaya devam et"; altında yalnız kapaklar. Çıkartma albümüm açılan ve çevrilen bir kitap.
+- Okuma yolculuğum artık Haftam, Yeni kelimelerim artık Kelimeler (tek kart). Profil, Masal ailem ve Masal haritam aynı.
+- Bu sayfaların gece görünüşü kalktı; ana sayfanınki duruyor.
+
 ### 2026-12-29 · claude/project-thread-e6nf1p · Masallar'ın içi tepe dünyasında
 
 - Masallar'da her raf kendi küçük tepesinde: işareti, üç kitabı, kaç masal olduğu (Batuhan'ın onayladığı taslak). Raf çipleri, "Kategoriler" penceresi ve birbirine benzeyen kapak sıraları kalktı. Original ve "Bu haftanın seçkisi" sıraları yerinde.

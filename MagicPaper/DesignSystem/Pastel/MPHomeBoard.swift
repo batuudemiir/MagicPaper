@@ -13,7 +13,7 @@ struct HomeStatCard: View {
     let label: String
     let value: String
     let unit: String
-    @Environment(\.pageInk) private var ink
+    private let ink = HomeInk.day
 
     var body: some View {
         VStack(spacing: MPSpacing.xxs) {
@@ -29,7 +29,7 @@ struct HomeStatCard: View {
         .frame(maxWidth: .infinity)
         .padding(.vertical, MPSpacing.md)
         .padding(.horizontal, MPSpacing.xs)
-        .mpKidSurface(ink.isNight ? ink.card : MPColor.backgroundSurface, edge: ink.isNight ? ink.cardEdge : MPWorldTone.lav.edge)
+        .mpKidSurface(MPColor.backgroundSurface, edge: MPWorldTone.lav.edge)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(unit.isEmpty ? "\(label): \(value)" : "\(label): \(value) \(unit)")
     }
@@ -66,7 +66,7 @@ struct HomeListRow: View {
     var iconMove: MPIconMove? = nil
     let action: () -> Void
 
-    @Environment(\.pageInk) private var ink
+    private let ink = HomeInk.day
 
     var body: some View {
         Button(action: action) {
@@ -83,12 +83,12 @@ struct HomeListRow: View {
                 MPIcon("chevron.right", size: MP.G.sm, weight: .semibold)
                     .foregroundStyle(ink.muted)
                     .frame(width: MPSize.circleButton - MPSpacing.sm, height: MPSize.circleButton - MPSpacing.sm)
-                    .overlay(Circle().strokeBorder(ink.isNight ? ink.muted : MPColor.borderKid, lineWidth: 2))
+                    .overlay(Circle().strokeBorder(MPColor.borderKid, lineWidth: 2))
                     .accessibilityHidden(true)
             }
             .padding(MPSpacing.md)
             .frame(minHeight: MPSize.choiceRowKid)
-            .background(ink.isNight ? ink.card : MP.C.surfaceSunken, in: RoundedRectangle(cornerRadius: MPRadius.card, style: .continuous))
+            .background(MP.C.surfaceSunken, in: RoundedRectangle(cornerRadius: MPRadius.card, style: .continuous))
             .overlay {
                 if emphasized {
                     RoundedRectangle(cornerRadius: MPRadius.card, style: .continuous)

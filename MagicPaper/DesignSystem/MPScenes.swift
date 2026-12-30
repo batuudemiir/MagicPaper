@@ -285,25 +285,6 @@ enum LockMotion {
     }
 }
 
-// MARK: - Ayraç
-
-struct RibbonFrame: Equatable {
-    var length = 1.0
-    var swing = 0.0
-    var line = 1.0
-}
-
-enum RibbonMotion {
-    static func frame(at t: Double) -> RibbonFrame {
-        let b = MP.M.RibbonBeat.self
-        guard t < b.total else { return RibbonFrame() }
-        let q = max(0, t - b.drop)
-        return RibbonFrame(length: MPCurve.jelly(q),
-                           swing: 0.22 * exp(-4 * q) * sin(12 * q),
-                           line: MPCurve.easeOut(MPCurve.part(t, from: b.line, to: b.lineEnd)))
-    }
-}
-
 // MARK: - İlk kitap
 
 struct LandingFrame: Equatable {

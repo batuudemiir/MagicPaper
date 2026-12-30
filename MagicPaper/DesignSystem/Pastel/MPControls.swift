@@ -18,12 +18,10 @@ struct MPChip: View {
     /// `night`: mor gece yüzeyinde seçili çip sarı dolar, kenar çizilmez.
     enum Style { case solid, dashed, night }
 
-    @Environment(\.pageInk) private var ink
-    /// Gece kâğıdındaki çip: koyu kart, açık yazı; seçili olan açık dolar.
-    private var onNightPaper: Bool { ink.isNight && style == .solid }
+    private let ink = HomeInk.day
 
-    private var selectedFill: Color { onNightPaper ? ink.action : style == .night ? MP.C.introYellow : MPColor.actionPrimary }
-    private var selectedText: Color { onNightPaper ? MP.C.Meadow.ink : style == .night ? MPColor.textPrimary : MPColor.textOnAction }
+    private var selectedFill: Color { style == .night ? MP.C.introYellow : MPColor.actionPrimary }
+    private var selectedText: Color { style == .night ? MPColor.textPrimary : MPColor.textOnAction }
 
     var body: some View {
         Button(action: action) {
@@ -38,10 +36,10 @@ struct MPChip: View {
             .padding(.vertical, MPSpacing.xs)
             // En büyük yazı boyutunda çip uzar, metin kesilmez.
             .frame(minHeight: height)
-            .background(isSelected ? selectedFill : (style == .dashed ? Color.clear : onNightPaper ? ink.card : MPColor.backgroundSurface),
+            .background(isSelected ? selectedFill : (style == .dashed ? Color.clear : MPColor.backgroundSurface),
                         in: RoundedRectangle(cornerRadius: height / 2, style: .continuous))
             .overlay {
-                if style != .night, !onNightPaper {
+                if style != .night {
                     RoundedRectangle(cornerRadius: height / 2, style: .continuous).strokeBorder(isSelected ? MPColor.actionPrimary : (style == .dashed ? MPColor.borderDashed : MPColor.borderKid),
                                            style: StrokeStyle(lineWidth: 1.5, dash: style == .dashed ? [5, 4] : []))
                 }
