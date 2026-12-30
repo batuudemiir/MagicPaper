@@ -275,7 +275,7 @@ struct OnboardingView: View {
             }
         }
         .foregroundStyle(step.ink)
-        .mpClearsWindowButtons()
+        .mpClearsWindowButtons(after: MP.S.x3)
         .padding(.horizontal, MP.S.x3)
         .padding(.top, max(insets.top, MP.S.x2))
         .opacity(opening ? 0 : 1)
@@ -498,14 +498,14 @@ struct OnboardingView: View {
             Color.clear.allowsHitTesting(false)
         case .name:
             nameField
-                .padding(.horizontal, MP.S.x6)
+                .padding(.horizontal, answerGutter(size))
                 .padding(.top, nameFieldTop(size))
         case .age:
             VStack(spacing: MP.S.x3) {
                 AgeCakes(bands: offeredBands, selected: band, animated: animates && !reduceMotion, onSelect: choose)
                 bandsNote
             }
-            .padding(.horizontal, MP.S.x6)
+            .padding(.horizontal, answerGutter(size))
             .padding(.top, size.height * 0.49)
         case .friend:
             friendPanel(size: size)
@@ -547,6 +547,11 @@ struct OnboardingView: View {
                 .multilineTextAlignment(.center)
                 .fixedSize(horizontal: false, vertical: true)
         }
+    }
+
+    /// Cevap kutularının yan boşluğu: geniş ekranda ad alanı kenardan kenara uzamaz.
+    private func answerGutter(_ size: CGSize) -> CGFloat {
+        max(MP.S.x6, PageWidth.gutter(size.width))
     }
 
     private func friendPanel(size: CGSize) -> some View {
@@ -834,7 +839,7 @@ struct OnboardingView: View {
         let x = size.width * 212 / 282
         let letter = FlyingLetter(
             text: String(last),
-            from: CGPoint(x: min(52 + CGFloat(new.count) * 10, size.width * 0.8), y: size.height * 0.45 + MPSize.inputHeight / 2),
+            from: CGPoint(x: min(answerGutter(size) + 28 + CGFloat(new.count) * 10, size.width * 0.8), y: size.height * 0.45 + MPSize.inputHeight / 2),
             to: CGPoint(x: x, y: geometry.rimY(x: x, top: size.height * OnboardingStep.name.hillTop) - size.width * 0.24))
         letters.append(letter)
         Task { @MainActor in

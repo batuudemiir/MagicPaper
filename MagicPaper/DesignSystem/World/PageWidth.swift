@@ -30,9 +30,15 @@ enum PageWidth {
         return max(0, (content - gap * (count - 1)) / count)
     }
 
+    /// Üst satırın, iPad penceresinin düğmelerinden (`MPWindowButtons`) kaçmak için kayacağı pay.
+    static func windowRoom(buttons: CGFloat, after gutter: CGFloat) -> CGFloat {
+        buttons > 0 ? max(0, buttons + MPSpacing.sm - gutter) : 0
+    }
+
     /// Tepe dünyasında bir birim, nokta. En geniş telefona (440) kadar genişlikten gelir;
     /// daha geniş ekranda boy da sayılır, yoksa bulutlar ekranın üstünde kalır.
     static func worldUnit(_ size: CGSize) -> CGFloat {
-        min(size.width / 282, max(size.height / 500, 440 / 282))
+        let wide = size.width / 282
+        return size.width <= 440 ? wide : min(wide, max(size.height / 620, 1.2))
     }
 }

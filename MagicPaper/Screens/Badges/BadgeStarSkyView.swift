@@ -71,7 +71,7 @@ struct BadgeStarSkyView: View {
                 .accessibilityAddTraits(.isHeader)
             Spacer(minLength: 0)
         }
-        .mpClearsWindowButtons()
+        .mpClearsWindowButtons(after: MPSpacing.screenH)
         .padding(.horizontal, MPSpacing.screenH)
     }
 

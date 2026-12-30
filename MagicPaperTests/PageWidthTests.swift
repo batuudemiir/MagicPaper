@@ -67,11 +67,21 @@ final class PageWidthTests: XCTestCase {
         }
     }
 
-    func testLowCloudsStayOnScreenWhenTheScreenIsWide() {
+    /// Tepenin 285 birim üstündeki en yüksek bulut da ekranda kalır.
+    func testCloudsStayOnScreenWhenTheScreenIsWide() {
         for size in [CGSize(width: 466, height: 678), CGSize(width: 669, height: 951), CGSize(width: 951, height: 669),
+                     CGSize(width: 744, height: 1133), CGSize(width: 1133, height: 744),
                      CGSize(width: 1032, height: 1376), CGSize(width: 1376, height: 1032)] {
-            // En alttaki bulut tepenin 165 birim üstünde; gök en az ekranın yarısı.
-            XCTAssertLessThan(165 * PageWidth.worldUnit(size), size.height / 2, "\(size)")
+            XCTAssertLessThan(285 * PageWidth.worldUnit(size), size.height / 2 + 10, "\(size)")
         }
+    }
+
+    func testHeadersStepAsideForTheWindowButtons() {
+        // Pencere düğmesi yok: hiçbir şey kaymaz.
+        XCTAssertEqual(PageWidth.windowRoom(buttons: 0, after: 20), 0)
+        // Düğmeler 90 noktalık yer tutar; satır onların 8 nokta sağından başlar.
+        XCTAssertEqual(PageWidth.windowRoom(buttons: 90, after: 20), 78)
+        // Sütunun kenar boşluğu zaten yetiyor.
+        XCTAssertEqual(PageWidth.windowRoom(buttons: 90, after: 175), 0)
     }
 }

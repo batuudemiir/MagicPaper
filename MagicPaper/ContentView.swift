@@ -51,6 +51,7 @@ struct ContentView: View {
     var body: some View {
         content
             .mpReaderZoom(reduceMotion ? nil : readerZoom)
+            .mpMeasuresWindowButtons()
             .ignoresSafeArea(.keyboard)
             .environmentObject(app)
             .environmentObject(settings)

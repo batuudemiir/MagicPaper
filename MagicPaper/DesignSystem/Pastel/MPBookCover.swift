@@ -5,8 +5,8 @@
 // çocuğun kendi masalları. Klasikler Günlük'teki kapaklarıyla durur. Kendi
 // masalının kapağında başlık ve masala eşlik eden arkadaş yer alır.
 // Bütünlük biçimden gelir: hepsi Günlük rafının ölçüsünde (128 × 176 oranı),
-// aynı köşe ve aynı sert alt kenarla. Sağ üstte tek rozet yeri; öncelik
-// yarım → bölüm → favori.
+// aynı köşe ve aynı sert alt kenarla. Tek rozet yeri vardır: boyalı kapakta sağ
+// üst, başlık kapağında sol alt (üstte masalın adı yazar). Öncelik yarım → bölüm → favori.
 
 import SwiftUI
 import UIKit
@@ -45,7 +45,7 @@ struct MPBookCover: View {
         artwork
             .frame(width: width, height: width * Self.aspect)
             .clipped()
-            .overlay(alignment: .topTrailing) {
+            .overlay(alignment: art.badgeCorner) {
                 if let badge { badgeView(badge).padding(MPSpacing.xs) }
             }
             .clipShape(RoundedRectangle(cornerRadius: MPRadius.md, style: .continuous))
@@ -104,6 +104,9 @@ struct MPBookCover: View {
 }
 
 extension MPBookCover.Art {
+    /// Başlık kapağında rozet sol alta iner: sağ üstte adın son harflerini örtüyordu.
+    var badgeCorner: Alignment { showsTitle ? .bottomLeading : .topTrailing }
+
     /// Kapak masalın adını taşıyor mu.
     var showsTitle: Bool {
         if case .title = self { return true }

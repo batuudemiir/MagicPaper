@@ -176,7 +176,7 @@ struct BadgesView: View {
             .accessibilityHint("Bütün katları açar")
             .accessibilityAddTraits(.isButton)
         }
-        .mpClearsWindowButtons()
+        .mpClearsWindowButtons(after: MPSpacing.screenH)
         .padding(.horizontal, MPSpacing.screenH)
     }
 

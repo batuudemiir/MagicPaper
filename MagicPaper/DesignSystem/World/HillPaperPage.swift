@@ -135,7 +135,7 @@ struct HillPaperPage<Header: View, Stage: View, Content: View>: View {
                             // Büyük yazıda başlık ve düğme alt alta dizilince de sola yaslı kalır.
                             header
                                 .frame(maxWidth: .infinity, alignment: .leading)
-                                .mpClearsWindowButtons()
+                                .mpClearsWindowButtons(after: gutter)
                                 .padding(.leading, gutter + inset.leading)
                                 .padding(.trailing, gutter + inset.trailing)
                                 .padding(.top, inset.top + MPSpacing.lg)
