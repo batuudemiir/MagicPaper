@@ -767,6 +767,7 @@ struct StoryReaderView: View {
 
     private func toggleFavorite() {
         let now = favorites.toggle(story.id)
+        if now { MPSound.play(.heart) }
         MPHaptics.tap()
         app.showToast(ListemWords.toast(now), symbol: now ? "heart.fill" : "minus")
         scheduleAutoHide()

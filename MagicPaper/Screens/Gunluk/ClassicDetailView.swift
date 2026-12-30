@@ -79,6 +79,7 @@ struct ClassicDetailView: View {
             }
             RoundAction(title: "Listem", systemImage: saved ? "heart.fill" : "heart") {
                 let now = favorites.toggle(tale.id)
+                if now { MPSound.play(.heart) }
                 app.showToast(ListemWords.toast(now), symbol: now ? "heart.fill" : "minus")
             }
             .accessibilityLabel(ListemWords.action(saved))

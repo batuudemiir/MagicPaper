@@ -109,6 +109,7 @@ struct StoryActionsSheet: View {
                          tint: isFavorite ? MPColor.brandPink : MPColor.textPrimary,
                          stamps: heartStamps) {
                 let now = favorites.toggle(story.id)
+                if now { MPSound.play(.heart) }
                 if now { heartStamps += 1 }
                 MPHaptics.selection()
                 app.showToast(ListemWords.toast(now), symbol: now ? "heart.fill" : "minus")

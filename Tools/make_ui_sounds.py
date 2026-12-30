@@ -74,12 +74,14 @@ SOUNDS = {
     "mp_paywall": (lambda:oda(koy(1.1,(0,kagit(.3,1300,7000,.6),.5),(.22,syn(74,.8,2,6,4.5,.05),.35),(.22,syn(79,.8,2,6,4.5,.05),.25))), -33),
 }
 
-# Batuhan bu ikisinde (ve PR 128'den sonra Listem kalbinde) ElevenLabs sesini seçti
+# Batuhan bu üçünde ElevenLabs sesini seçti
 # (30 Aralık 2026). ElevenLabs çocuk uygulaması için yazılı onay vermeden App Store'a
 # çıkamaz; onay gelmezse `--replace-elevenlabs` bizim karşılıklarını yazar.
 OWN_VERSIONS = {
     # Masal ciltlendi.
     "mp_ready": (lambda:oda(koy(1.5,(0,kagit(.2,1500,8000,.8),.25),*[(t+.16,s,g) for t,s,g in nota(D6,G6,d=1.1,son=4.5,ad=.13)],(.29,syn(67,1.1,2,6,4),.35))), -20),
+    # Listem'e eklendi.
+    "mp_heart": (lambda:oda(koy(.6,(0,pop(380,784,.12,26),.6),(.07,syn(D6,.45,6,12,8),.5))), -29),
     # Oyunda bir daha dene.
     "mp_retry": (lambda:oda(koy(.6,(0,syn(A5,.28,3,14,12),.7),(.13,syn(A5,.4,3,14,9),.55))), -30),
 }

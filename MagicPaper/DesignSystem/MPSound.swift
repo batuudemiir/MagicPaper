@@ -37,6 +37,8 @@ enum MPSound {
         /// Abonelik ekranı: açılıştaki hışırtı ve arkadaki kısık döngü.
         case paywall = "mp_paywall"
         case paywallMusic = "mp_paywall_music"
+        /// Listem'e eklenince; çıkarınca ses yok.
+        case heart = "mp_heart"
         /// Oyunda bir daha dene.
         case retry = "mp_retry"
         case ragi = "mp_ragi"
@@ -60,7 +62,7 @@ enum MPSound {
             case .earned: 0.2
             case .bellLow: -0.2
             case .bellHigh: 0.2
-            case .ending, .ready, .pick, .premium, .sticker, .paywall, .paywallMusic, .retry, .ragi, .lamp, .twinkle, .name, .welcome, .forestAmbience, .bellMid: 0
+            case .ending, .ready, .pick, .premium, .sticker, .paywall, .paywallMusic, .heart, .retry, .ragi, .lamp, .twinkle, .name, .welcome, .forestAmbience, .bellMid: 0
             }
         }
     }

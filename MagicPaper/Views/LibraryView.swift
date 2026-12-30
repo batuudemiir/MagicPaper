@@ -304,6 +304,7 @@ struct LibraryView: View {
 
     private func toggleFavorite(_ item: LibraryItem) {
         let now = favorites.toggle(item.id)
+        if now { MPSound.play(.heart) }
         MPHaptics.selection()
         app.showToast(ListemWords.toast(now), symbol: now ? "heart.fill" : "minus")
     }
