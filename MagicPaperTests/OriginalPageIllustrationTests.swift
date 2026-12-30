@@ -54,7 +54,9 @@ final class OriginalPageIllustrationTests: XCTestCase {
                         "bogurtlenin-cadiri", "golge-uyumuyor",
                         "karsi-dagdaki-sair", "ilk-gulen-yikar",
                         "sari-semsiye", "dondurmaci-kisin",
-                        "adi-olmayan-rota"])
+                        "adi-olmayan-rota",
+                        "gunaydin-iyi-geceler", "otobus-nerede-uyur",
+                        "on-adim", "kus-cizmeler", "bir-kisi-eksik"])
         for book in books {
             for index in book.soft.pages.indices {
                 let art = try XCTUnwrap(book.soft.illustration(at: index), book.slug)
@@ -102,7 +104,9 @@ final class OriginalPageIllustrationTests: XCTestCase {
                         "bogurtlenin-cadiri", "golge-uyumuyor",
                         "karsi-dagdaki-sair", "ilk-gulen-yikar",
                         "sari-semsiye", "dondurmaci-kisin",
-                        "adi-olmayan-rota"])
+                        "adi-olmayan-rota",
+                        "gunaydin-iyi-geceler", "otobus-nerede-uyur",
+                        "on-adim", "kus-cizmeler", "bir-kisi-eksik"])
         var assets = Set<String>()
         var pageTotal = 0
         for tale in originals {

@@ -201,6 +201,36 @@ Tek masallık kişiler (29 Aralık 2026). Yalnız tam sayfa resimli masallarda, 
 ### Aslı Hoca
 - Adı Olmayan Rota. Tırmanış hocası; uzun siyah atkuyruğu, turuncu kapüşonlu.
 
+### Selin
+- Otobüs Nerede Uyur? Beş yaşında; iki örgülü siyah saç, mercan rengi palto, sarı çizme.
+
+### Selin'in babası
+- Otobüs Nerede Uyur? Dağınık siyah saç, kısa sakal, yuvarlak gözlük, zeytin yeşili palto.
+
+### Şoför Kadir Amca
+- Otobüs Nerede Uyur? Beyaz bıyıklı, lacivert şapkalı ve ceketli. Nane yeşili otobüsü o sürer, gece o yatırır.
+
+### Fırıncı
+- Otobüs Nerede Uyur? Kır bıyıklı, beyaz kepli ve önlüklü.
+
+### Hemşire
+- Otobüs Nerede Uyur? Kısa kıvırcık siyah saç, bordo hırka, mor çorap.
+
+### Alp
+- Küs Çizmeler. Üç yaşında; dağınık kahverengi saç, hardal sarısı kazak, kırmızı çizme.
+
+### Boncuk
+- Küs Çizmeler. Alp'in köpeği. Beyaz, uzun tüylü; kulakları ve gözünün çevresi kızıl kahverengi.
+
+### Nehir
+- Bir Kişi Eksik. Beş altı yaşında; uzun koyu kahverengi atkuyruğu, turuncu tişört, kot tulum.
+
+### Nehir'in ailesi
+- Bir Kişi Eksik. Babaannesi gri topuzlu, leylak hırkalı. Dedesi beyaz sakallı, kahverengi yelekli. Annesi kızıl saçlı, yeşil elbiseli. Babası siyah saçlı, mavi kareli gömlekli.
+
+### Pamuk
+- Bir Kişi Eksik. Kırmızı ipli beyaz keçi. Şapka yer, her fotoğrafa girer.
+
 ## Ton
 
 - Uyku (`bedtime`): Her uyku masalı Yıldız Treni'nin akşam gelişiyle ya da gidişiyle biter. Ayşe

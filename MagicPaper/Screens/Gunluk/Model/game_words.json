@@ -77,5 +77,10 @@
   {"id": "BD8E3DCA-1D91-56C0-A404-4658FC1FEF82", "tale": "ilk-gulen-yikar", "term": "tencere", "surface": "tencereyi", "meaning": "İçinde yemek pişirilen kap"},
   {"id": "DB79ED06-FA41-5AA8-8AA7-C83A073AEA18", "tale": "sari-semsiye", "term": "manav", "surface": "manavın", "meaning": "Meyve ve sebze satan kişi"},
   {"id": "C09B0778-2981-5129-8E62-AD337604875F", "tale": "dondurmaci-kisin", "term": "kepenk", "surface": "kepengi", "meaning": "Dükkânın önüne inen metal örtü"},
-  {"id": "DF1F8B20-085C-5DA3-99D2-21894337BA13", "tale": "adi-olmayan-rota", "term": "tutamak", "surface": "tutamakları", "meaning": "Elle tutulan ya da ayakla basılan çıkıntı"}
+  {"id": "DF1F8B20-085C-5DA3-99D2-21894337BA13", "tale": "adi-olmayan-rota", "term": "tutamak", "surface": "tutamakları", "meaning": "Elle tutulan ya da ayakla basılan çıkıntı"},
+  {"id": "BC71603C-B35C-5BA9-A08C-6CFC9813AB68", "tale": "gunaydin-iyi-geceler", "term": "sepet", "surface": "sepetine", "meaning": "İçine eşya konan, örülerek yapılan kap"},
+  {"id": "F41D1785-1FF7-56E1-B061-5E34D9959E7C", "tale": "otobus-nerede-uyur", "term": "garaj", "surface": "garaj", "meaning": "Arabaların ve otobüslerin konduğu kapalı yer"},
+  {"id": "FC0B1ED4-3EA3-597C-9EAA-79302EC738D9", "tale": "on-adim", "term": "kavanoz", "surface": "kavanoz", "meaning": "Reçel ya da turşu konan kapaklı cam kap"},
+  {"id": "B931C7AA-1089-5AD0-AD50-351B05A9D082", "tale": "kus-cizmeler", "term": "bisküvi", "surface": "bisküvi", "meaning": "Fırında pişen ince, kuru tatlı"},
+  {"id": "9579E966-5F5A-5E19-A2EC-4C252206E83B", "tale": "bir-kisi-eksik", "term": "çivi", "surface": "çivi", "meaning": "Bir şeyi tutturmak ya da asmak için çakılan sivri metal"}
 ]

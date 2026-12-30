@@ -1,0 +1,94 @@
+{
+  "styleReference": "published/dudugunu-unutan-tren, dik 2:3 sayfa",
+  "generator": "Muse Image 2 (ElevenLabs), 30 Aralık 2026",
+  "pages": [
+    {
+      "page": 1,
+      "file": "page-01.jpg",
+      "altText": "Alp kollarını havaya kaldırmış gülüyor. Ayağında kırmızı çizmeler var, köpeği Boncuk ona bakıyor.",
+      "picture": {
+        "ink": "dark",
+        "text": "top",
+        "textEdge": 0.39,
+        "focusX": 0.4
+      }
+    },
+    {
+      "page": 2,
+      "file": "page-02.jpg",
+      "altText": "Alp eğilmiş çizmelerine bakıyor. Çizmelerin burnu dışarı dönük.",
+      "picture": {
+        "ink": "dark",
+        "text": "top",
+        "textEdge": 0.38,
+        "focusX": 0.55
+      }
+    },
+    {
+      "page": 3,
+      "file": "page-03.jpg",
+      "altText": "Alp'in bacakları iki yana açılmış. Bir çizme yeşil kapıya, öteki beyaz dolaba dönük.",
+      "picture": {
+        "ink": "dark",
+        "text": "top",
+        "textEdge": 0.4,
+        "focusX": 0.5
+      }
+    },
+    {
+      "page": 4,
+      "file": "page-04.jpg",
+      "altText": "Alp yere oturmuş, önündeki iki çizmeye parmağını sallıyor. Boncuk yanında.",
+      "picture": {
+        "ink": "dark",
+        "text": "top",
+        "textEdge": 0.38,
+        "focusX": 0.6
+      }
+    },
+    {
+      "page": 5,
+      "file": "page-05.jpg",
+      "altText": "Boncuk tabaktaki bisküviyi yiyor. Alp çizmelerin arkasında ellerini açmış.",
+      "picture": {
+        "ink": "dark",
+        "text": "top",
+        "textEdge": 0.37,
+        "focusX": 0.6
+      }
+    },
+    {
+      "page": 6,
+      "file": "page-06.jpg",
+      "altText": "Boncuk ağzında bir çizmeyle kaçıyor. Alp çoraplarıyla peşinden koşuyor.",
+      "picture": {
+        "ink": "dark",
+        "text": "top",
+        "textEdge": 0.33,
+        "focusX": 0.85
+      }
+    },
+    {
+      "page": 7,
+      "file": "page-07.jpg",
+      "altText": "Alp ayağındaki çizmelere bakıp gülüyor. İki çizmenin burnu yan yana. Boncuk yanında oturuyor.",
+      "picture": {
+        "ink": "dark",
+        "text": "top",
+        "textEdge": 0.37,
+        "focusX": 0.5
+      }
+    },
+    {
+      "page": 8,
+      "file": "page-08.jpg",
+      "altText": "Alp kırmızı çizmeleriyle açık kapıya koşuyor. Boncuk önden bahçeye çıkıyor.",
+      "picture": {
+        "ink": "dark",
+        "text": "top",
+        "textEdge": 0.38,
+        "focusX": 0.25
+      }
+    }
+  ]
+}

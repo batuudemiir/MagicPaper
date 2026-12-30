@@ -1,0 +1,26 @@
+{
+  "id": "B931C7AA-1089-5AD0-AD50-351B05A9D082",
+  "slug": "kus-cizmeler",
+  "title": "Küs Çizmeler",
+  "mode": "learning",
+  "format": "picture",
+  "ageMin": 3,
+  "ageMax": 4,
+  "minutes": 3,
+  "summary": "Alp kırmızı çizmelerini kendi giyer. Çizmelerin burnu ayrı yönlere bakınca Alp onları küstü sanır.",
+  "characters": [
+    "Alp",
+    "Boncuk"
+  ],
+  "pages": [
+    "Alp kırmızı çizmelerini kendi giydi.\n\n\"Hazırım!\" dedi.",
+    "Sonra aşağı baktı. Çizmelerin burnu ayrı yönlere bakıyordu.\n\n\"Küsmüşler,\" dedi Alp.",
+    "Yürümeyi denedi.\n\nBir çizme kapıya gitti, öteki dolaba.",
+    "Alp çizmeleri çıkardı, yan yana koydu. \"Barışın,\" dedi.\n\nYine birbirlerine bakmadılar.",
+    "Onlara bir bisküvi verdi.\n\nÇizmeler yemedi, köpeği Boncuk yedi.",
+    "Boncuk çizmenin birini de kaptı, kaçtı!\n\nAlp peşinden koştu.",
+    "Boncuk çizmeyi öbür yana bıraktı.\n\nAlp ikisini bir daha giyip aşağı baktı. İki burun yan yanaydı.",
+    "\"Barıştılar!\" dedi Alp.\n\nBu kez iki çizme de kapıya gitti. Boncuk önden koştu."
+  ],
+  "publishDate": "2026-12-30"
+}
