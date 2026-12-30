@@ -1,0 +1,116 @@
+{
+  "styleReference": "published/dudugunu-unutan-tren, dik 2:3 sayfa",
+  "generator": "Muse Image 2 (ElevenLabs), 29 Aralık 2026",
+  "pages": [
+    {
+      "page": 1,
+      "file": "page-01.jpg",
+      "altText": "Beş arkadaş beş kirli tabağın çevresinde oturuyor. Hepsi ağzını sıkıca kapatmış.",
+      "picture": {
+        "ink": "dark",
+        "text": "top",
+        "textEdge": 0.44,
+        "focusX": 0.48
+      }
+    },
+    {
+      "page": 2,
+      "file": "page-02.jpg",
+      "altText": "Simit kuyruğunu burnunun altında bıyık gibi tutuyor. Kestane'nin yanakları şişmiş.",
+      "picture": {
+        "ink": "dark",
+        "text": "top",
+        "textEdge": 0.5,
+        "focusX": 0.45
+      }
+    },
+    {
+      "page": 3,
+      "file": "page-03.jpg",
+      "altText": "Tarçın başında tencereyle ağaca çarpmış. Yıldız arkasını dönmüş, gagasını kapatıyor.",
+      "picture": {
+        "ink": "dark",
+        "text": "top",
+        "textEdge": 0.37,
+        "focusX": 0.3
+      }
+    },
+    {
+      "page": 4,
+      "file": "page-04.jpg",
+      "altText": "Kestane'nin sırtına üç renkli çorap takılmış. Simit ile Yıldız arkadan bakıyor.",
+      "picture": {
+        "ink": "dark",
+        "text": "top",
+        "textEdge": 0.46,
+        "focusX": 0.9
+      }
+    },
+    {
+      "page": 5,
+      "file": "page-05.jpg",
+      "altText": "Böğürtlen'in hasır şapkası gözlerini örtmüş. Simit, Tarçın'a fısıldıyor.",
+      "picture": {
+        "ink": "dark",
+        "text": "top",
+        "textEdge": 0.45,
+        "focusX": 0.5
+      }
+    },
+    {
+      "page": 6,
+      "file": "page-06.jpg",
+      "altText": "Tarçın dil çıkarıyor, Simit takla atıyor, Kestane ile Yıldız şaklabanlık yapıyor. Böğürtlen arkada kıpırdamadan oturuyor.",
+      "picture": {
+        "ink": "dark",
+        "text": "top",
+        "textEdge": 0.43,
+        "focusX": 0.5
+      }
+    },
+    {
+      "page": 7,
+      "file": "page-07.jpg",
+      "altText": "Yıldız kanadıyla hasır şapkayı kaldırmış. Böğürtlen kütüğe yaslanmış uyuyor.",
+      "picture": {
+        "ink": "dark",
+        "text": "top",
+        "textEdge": 0.44,
+        "focusX": 0.5
+      }
+    },
+    {
+      "page": 8,
+      "file": "page-08.jpg",
+      "altText": "Tarçın, Kestane, Yıldız ve Simit çimenlerde gülerek yuvarlanıyor.",
+      "picture": {
+        "ink": "dark",
+        "text": "top",
+        "textEdge": 0.57,
+        "focusX": 0.5
+      }
+    },
+    {
+      "page": 9,
+      "file": "page-09.jpg",
+      "altText": "Böğürtlen başını kaşıyor. Dört arkadaşı ona bakıp gülüyor.",
+      "picture": {
+        "ink": "dark",
+        "text": "top",
+        "textEdge": 0.44,
+        "focusX": 0.4
+      }
+    },
+    {
+      "page": 10,
+      "file": "page-10.jpg",
+      "altText": "Böğürtlen köpüklü tencereyi fırçalıyor. Simit'in burnunda köpük var, ötekiler tabak kuruluyor.",
+      "picture": {
+        "ink": "dark",
+        "text": "top",
+        "textEdge": 0.45,
+        "focusX": 0.7
+      }
+    }
+  ]
+}

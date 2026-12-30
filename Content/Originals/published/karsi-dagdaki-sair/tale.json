@@ -1,0 +1,30 @@
+{
+  "id": "68A20A49-AA99-5A41-9B42-31B01AC4A4F9",
+  "slug": "karsi-dagdaki-sair",
+  "title": "Karşı Dağdaki Şair",
+  "mode": "learning",
+  "format": "picture",
+  "ageMin": 5,
+  "ageMax": 6,
+  "minutes": 4,
+  "summary": "Mısra'nın şiirine karşı dağdan bir ses cevap verir. Üç arkadaş, yanlarına peynir alıp o şairi aramaya çıkar.",
+  "characters": [
+    "Mısra",
+    "Minik",
+    "Tozkar",
+    "Profesör Ayı"
+  ],
+  "pages": [
+    "Mısra tepeye çıktı, yeni şiirini okudu. \"Lapa lapa kar yağar!\"\n\nKarşı dağdan bir ses geldi. \"Kar yağar!\"",
+    "\"Sen kimsin?\" diye bağırdı Mısra.\n\n\"Kimsin?\" dedi ses.",
+    "Mısra istasyona koştu.\n\n\"Karşı dağda bir şair var,\" dedi. \"Hep benim son sözümü söylüyor!\"",
+    "Minik bir parça peynir aldı. \"Belki acıkmıştır,\" dedi.\n\nTozkar da onlarla geldi.",
+    "Tepeden bağırdılar. \"Peynir ister misin?\"\n\n\"İster misin?\" dedi ses.\n\n\"Çok kibarmış,\" dedi Minik.",
+    "Karşı dağa kadar yürüdüler. Şair orada yoktu.\n\nYalnız kocaman, dümdüz bir kaya vardı.",
+    "\"Neredesin?\" diye bağırdı Mısra.\n\nBu kez ses öbür tepeden geldi. Az önce durdukları yerden.",
+    "Profesör Ayı bir topu duvara attı. Top geri geldi.\n\n\"Ses de böyle,\" dedi. \"Dağa çarpar, sana döner. Adı yankı.\"",
+    "Mısra pencereden karşı dağa baktı.\n\n\"Demek o güzel ses benimmiş,\" dedi.",
+    "Ertesi gün herkes tepeye çıktı. Mısra bağırdı. \"En iyi şair Mısra!\"\n\nDağ üç kere cevap verdi. \"Mısra! Mısra! Mısra!\""
+  ],
+  "publishDate": "2026-12-30"
+}
