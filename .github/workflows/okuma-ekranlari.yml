@@ -62,7 +62,7 @@ jobs:
               -derivedDataPath "$RUNNER_TEMP/dd" -destination "id=$id" \
               -resultBundlePath "$RUNNER_TEMP/$name.xcresult" "$@" \
               CODE_SIGN_IDENTITY="" CODE_SIGNING_REQUIRED=NO \
-              OTHER_SWIFT_FLAGS='$(inherited) -Xfrontend -solver-expression-time-threshold=3000' 2>&1 | grep --line-buffered -E "error:|Test Case.*(failed|UITests)|Executed|\*\* " || true
+              OTHER_SWIFT_FLAGS='$(inherited) -Xfrontend -solver-expression-time-threshold=3000' 2>&1 | grep --line-buffered -E "error:|Testing failed|encountered an error|Underlying|Test Case.*(failed|UITests)|Executed|\*\* " || true
           }
           # [masal-yaz]: yalnızca masal yazma yolu ve görünüm testleri.
           if [ "$WRITE" = true ]; then
