@@ -130,7 +130,7 @@
     },
     {
       "id": "pl5_mend_succeed_08",
-      "text": "Eksik olan yer dolmuştu. {{child.name}} onu ışığa tuttu, çevirdi, bir de tersinden baktı. Tersinden de fena değildi. {{companion.name}} başını salladı: \"İşin tersi düzgünse iş düzgündür.\"",
+      "text": "Eksik olan yer dolmuştu. {{child.name}} onu ışığa tuttu, çevirdi, bir de tersinden baktı. Tersinden de fena değildi. {{companion.name}} \"Bir de ben bakayım,\" dedi ve onu elinden uzun süre bırakmadı.",
       "requiredSlots": [
         "child.name",
         "companion.name"

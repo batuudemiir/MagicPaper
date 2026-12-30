@@ -22,7 +22,7 @@
     },
     {
       "id": "pl9_prac_hesitate_02",
-      "text": "\"Geçiyorum,\" dedi {{child.name}}. Geçmedi. \"Şimdi geçiyorum,\" dedi, yine geçmedi. Üçüncüsünü söylemeye utandı ve kenara oturdu. Uzaktan bakınca kısacık görünen yer, başında durunca uzamıştı. Yanlış olan yer değildi, hesabıydı. O hesabı baştan yapması gerekiyordu.",
+      "text": "\"Geçiyorum,\" dedi {{child.name}}. Geçmedi. \"Şimdi geçiyorum,\" dedi, yine geçmedi. Üçüncüsünü söylemeye utandı ve kenara oturdu. Uzaktan bakınca kısacık görünen yer, başında durunca uzamıştı. {{child.name}} bir koşuda geçerim diye hesaplamıştı. Şimdi adımlarını gözüyle saydı ve sonuna gelmeden sayıyı şaşırdı.",
       "requiredSlots": [
         "child.name"
       ],
@@ -49,7 +49,7 @@
     },
     {
       "id": "pl9_prac_hesitate_04",
-      "text": "Aklından beş soru geçti {{child.name}}'in. Ya ortasında durursam? Ya geri dönmek istersem? Ya ayağım yana kayarsa? Sorular akıllıcaydı, zaten bu yüzden durmuştu. Cevapları bulmadan geçmek olmazdı, geçmeden gitmek ise hiç olmazdı. {{child.name}} ikisinin arasında bir yere oturdu.",
+      "text": "Aklından beş soru geçti {{child.name}}'in. Ya ortasında durursam? Ya geri dönmek istersem? Ya ayağım yana kayarsa? Sorular akıllıcaydı, zaten bu yüzden durmuştu. {{child.name}} kenara oturdu ve onları baştan, bu kez yüksek sesle sordu. İlkinin cevabını kendisi de bilmiyordu.",
       "requiredSlots": [
         "child.name"
       ],

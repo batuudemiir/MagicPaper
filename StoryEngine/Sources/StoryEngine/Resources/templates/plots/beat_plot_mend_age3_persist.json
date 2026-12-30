@@ -108,7 +108,7 @@
     },
     {
       "id": "pl3_mend_persist_08",
-      "text": "Söktüler, baştan yaptılar. {{child.name}} hiç kızmadı.",
+      "text": "Söktüler, baştan yaptılar. {{child.name}} bu kez öbür uçtan tuttu.",
       "requiredSlots": [
         "child.name"
       ],

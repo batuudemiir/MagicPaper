@@ -76,7 +76,7 @@
     },
     {
       "id": "pl9_mend_succeed_05",
-      "text": "İş bitmişti ama {{child.name}} elini çekemiyordu, bir yerini daha düzeltecek oldu. {{companion.name}} elini onun elinin yanına koydu. \"Bir işin en zor yeri burası,\" dedi, \"bıraktığın yer.\" {{child.name}} bıraktı. Birlikte ortalığı topladılar. Dönüp baktığında iş hâlâ yerindeydi ve tamamdı.",
+      "text": "İş bitmişti ama {{child.name}} elini çekemiyordu, bir yerini daha düzeltecek oldu. {{companion.name}} elini onun elinin yanına koydu. \"Ben geçen yıl birini düzelte düzelte bozdum,\" dedi. {{child.name}} iki elini de arkasına sakladı. Birlikte ortalığı topladılar. Dönüp baktığında iş hâlâ yerindeydi ve tamamdı.",
       "requiredSlots": [
         "child.name",
         "companion.name"
@@ -130,7 +130,7 @@
     },
     {
       "id": "pl9_mend_succeed_08",
-      "text": "Akşama doğru eksik yer kapandı. Öyle büyük bir an olmadı: Bir baktılar, bitmiş. {{child.name}} ellerini yıkadı, suyun rengi üç kez değişti. Döndüğünde {{companion.name}} işi yüksekçe bir yere koymuştu. \"Gelip geçen çarpmasın diye,\" dedi. Yine de iki kişi durup baktı.",
+      "text": "Akşama doğru eksik yer kapandı. {{child.name}} bir sonraki parçaya uzandı, konacak yer kalmamıştı. Ellerini yıkadı, suyun rengi üç kez değişti. Döndüğünde {{companion.name}} işi yüksekçe bir yere koymuştu. \"Gelip geçen çarpmasın diye,\" dedi. Yine de iki kişi durup baktı.",
       "requiredSlots": [
         "child.name",
         "companion.name"

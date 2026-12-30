@@ -13,7 +13,7 @@
   "variants": [
     {
       "id": "pl9_prac_prepare_01",
-      "text": "{{child.name}} geçilecek yeri düz alana çizdi: başlangıç, dar kısım, dönemeç, son. Ölçü olarak kendi adımını kullandı. {{companion.name}} gidip gerçeğine baktı, geri geldi ve dönemeci biraz sola aldırdı. Çizim bitince ikisi başına geçip baktı. Yere çizilince iş küçülmüştü.",
+      "text": "{{child.name}} geçilecek yeri düz alana çizdi: başlangıç, dar kısım, dönemeç, son. Ölçü olarak kendi adımını kullandı. {{companion.name}} gidip gerçeğine baktı, geri geldi ve dönemeci biraz sola aldırdı. Çizim bitince ikisi başına geçip baktı. {{companion.name}} dar kısmın yanına bir çakıl koydu, unutulmasın diye.",
       "requiredSlots": [
         "child.name",
         "companion.name"

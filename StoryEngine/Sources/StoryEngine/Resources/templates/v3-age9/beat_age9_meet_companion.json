@@ -3117,7 +3117,7 @@
     },
     {
       "id": "a9_mcs_g01",
-      "text": "{{companion.name}} adında bir {{companion.type}} yolun ortasında durmuş, sağına soluna bakıyordu. \"Bir şey mi kaybettin?\" diye sordu {{child.name}}. \"Hayır,\" dedi {{companion.name}}, \"buraya ilk kez bakıyorum. En çok şey ilk bakışta görünür.\" {{child.name}} bunu denemek için gözlerini kapattı, sonra yeniden açtı.",
+      "text": "{{companion.name}} adında bir {{companion.type}} yolun ortasında durmuş, sağına soluna bakıyordu. \"Bir şey mi kaybettin?\" diye sordu {{child.name}}. \"Hayır,\" dedi {{companion.name}}, \"burayı ilk kez görüyorum. Daha sol tarafı bitirmedim.\" {{child.name}} yanına geçti ve işi kolaylaştırmak için sağ taraftan başladı.",
       "requiredSlots": [
         "child.name",
         "companion.name",
@@ -3453,7 +3453,7 @@
     },
     {
       "id": "a9_mcs_g13",
-      "text": "\"Bana sorma, ben de yeni geldim,\" dedi {{companion.name}} adında bir {{companion.type}}, daha soru gelmeden. Sonra biraz düşündü. \"Ama yeni gelen her şeye bakar, işin iyi yanı bu.\" {{child.name}} burayı zaten pek bilmiyordu. İkisi yan yana durup bakmaya soldan başladılar.",
+      "text": "\"Bana sorma, ben de yeni geldim,\" dedi {{companion.name}} adında bir {{companion.type}}, daha soru gelmeden. Sonra biraz düşündü. \"Ama şu köşeye ilk ben baktım, orayı sorabilirsin.\" {{child.name}} burayı zaten pek bilmiyordu. İkisi yan yana durup bakmaya soldan başladılar.",
       "requiredSlots": [
         "child.name",
         "companion.name",
@@ -3509,7 +3509,7 @@
     },
     {
       "id": "a9_mcs_g15",
-      "text": "{{child.name}} elindekileri düşürdü, toplarken bir daha düşürdü. {{companion.name}} adında bir {{companion.type}} yanına geldi, ama toplamaya kalkışmadı. \"Acelesi yok,\" dedi, \"yerdeyken de aynı şeyler.\" {{child.name}} durdu, sonra tek tek topladı. Bu sefer hiçbiri düşmedi.",
+      "text": "{{child.name}} elindekileri düşürdü, toplarken bir daha düşürdü. {{companion.name}} adında bir {{companion.type}} yanına geldi, ama toplamaya kalkışmadı. \"Acelesi yok,\" dedi, \"ben burada beklerim.\" {{child.name}} durdu, sonra tek tek topladı. Bu sefer hiçbiri düşmedi.",
       "requiredSlots": [
         "child.name",
         "companion.name",

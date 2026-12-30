@@ -94,7 +94,7 @@
     },
     {
       "id": "pl7_mend_succeed_06",
-      "text": "İş bitince {{child.name}}'in eli boş kaldı ve ne yapacağını bilemedi. {{companion.name}} ona temiz bir bez uzattı. Birlikte çalıştıkları yeri sildiler, her şeyi yerine koydular. Bütün olan, temiz yerde daha da bütün göründü.",
+      "text": "İş bitince {{child.name}}'in eli boş kaldı ve ne yapacağını bilemedi. {{companion.name}} ona temiz bir bez uzattı. Birlikte çalıştıkları yeri sildiler, her şeyi yerine koydular. Ortada bir tek yeni biten iş kaldı.",
       "requiredSlots": [
         "child.name",
         "companion.name"

@@ -22,7 +22,7 @@
     },
     {
       "id": "pl9_prac_succeed_02",
-      "text": "Geçiş, çalışmanın yanında kısacık kaldı. {{child.name}} karşıya vardığında daha olacak sanıyordu. \"Bu kadar mıydı?\" diye sordu. {{companion.name}} arkasından geldi ve düz alana baktı. Orada saatlerce yürünmüş bir yol duruyordu. \"Bu kadar değildi,\" dedi. \"Çoğu orada kaldı.\"",
+      "text": "Geçiş, çalışmanın yanında kısacık kaldı. {{child.name}} karşıya vardığında daha olacak sanıyordu. \"Bu kadar mıydı?\" diye sordu. {{companion.name}} arkasından geldi ve düz alana baktı. Orada saatlerce yürünmüş bir yol duruyordu. \"Bu kadar,\" dedi. \"İstersen dönüşte bir daha geçeriz.\"",
       "requiredSlots": [
         "child.name",
         "companion.name"

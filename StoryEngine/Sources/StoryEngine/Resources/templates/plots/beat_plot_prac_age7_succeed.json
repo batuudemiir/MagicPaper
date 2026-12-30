@@ -49,7 +49,7 @@
     },
     {
       "id": "pl7_prac_succeed_04",
-      "text": "\"Sıfıra dönmek yok,\" dedi {{companion.name}}. {{child.name}} güldü ve gülerken geçti. Çalışırken hiç gülerek geçmemişti. Demek onu da çalışmış sayılırdı, bir kerede.",
+      "text": "\"Sıfıra dönmek yok,\" dedi {{companion.name}}. {{child.name}} güldü ve gülerken geçti. Çalışırken hiç gülerek geçmemişti. Karşıya vardığında hâlâ gülüyordu.",
       "requiredSlots": [
         "child.name",
         "companion.name"
@@ -67,7 +67,7 @@
     },
     {
       "id": "pl7_prac_succeed_05",
-      "text": "{{child.name}} karşıya vardığında etrafına baktı, kimse görmüş mü diye. {{companion.name}} görmüştü. Bu yetti. Sonra döndü, sıradakine yer açtı ve geçişini baştan sona izledi.",
+      "text": "{{child.name}} karşıya vardığında etrafına baktı, gören oldu mu diye. {{companion.name}} görmüştü. Bu yetti. Sonra döndü, sıradakine yer açtı ve geçişini baştan sona izledi.",
       "requiredSlots": [
         "child.name",
         "companion.name"

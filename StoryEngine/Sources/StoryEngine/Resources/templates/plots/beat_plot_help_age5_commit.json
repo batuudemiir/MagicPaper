@@ -91,7 +91,7 @@
     },
     {
       "id": "pl5_help_commit_05",
-      "text": "{{child.name}} sahibini bulmak istiyordu. {{companion.name}} herkesi tanıyordu. İyi bir ekip olacaklardı.",
+      "text": "{{child.name}} sahibini bulmak istiyordu. {{companion.name}} herkesi tanıyordu. Aramaya birlikte çıktılar.",
       "requiredSlots": [
         "child.name",
         "companion.name"

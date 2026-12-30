@@ -49,7 +49,7 @@
     },
     {
       "id": "pl7_wait_commit_04",
-      "text": "{{child.name}} geçen kış atkısını kaybetmişti, bir daha da bulamamıştı. Bu kez sahibi bulacaktı.",
+      "text": "{{child.name}} bir keresinde eldiveninin tekini kaybetmişti, bir daha da bulamamıştı. Bu kez sahibi bulacaktı.",
       "requiredSlots": [
         "child.name"
       ],

@@ -40,7 +40,7 @@
     },
     {
       "id": "pl7_prac_persist_03",
-      "text": "İlk turlarda hep aynı yerde yavaşlıyordu. {{child.name}} durup oraya baktı. Yer dümdüzdü. Yavaşlatan yer değil, alışkanlıktı. Bir sonraki turda oraya gelince adımını saydı ve durmadan geçti.",
+      "text": "İlk turlarda hep aynı yerde yavaşlıyordu. {{child.name}} durup oraya baktı. Yer dümdüzdü. Orada bir kez tökezlemişti, o kadar. Bir sonraki turda oraya gelince adımını saydı ve durmadan geçti.",
       "requiredSlots": [
         "child.name"
       ],

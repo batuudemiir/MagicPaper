@@ -103,7 +103,7 @@
     },
     {
       "id": "pl7_view_succeed_06",
-      "text": "Her şey yerine oturdu. \"Ben bunu yirmi yıldır yanlış biliyormuşum,\" dedi {{companion.name}}, hiç de üzgün değildi. {{child.name}} onu teselli etmeye hazırlanmıştı, gerek kalmadı.",
+      "text": "Her şey yerine oturdu. \"Ben herkese tersini anlatıyordum,\" dedi {{companion.name}} ve kahkahayı bastı. {{child.name}} kimlere anlattığını sordu. Saymakla bitmedi, hepsine yeniden anlatılacaktı.",
       "requiredSlots": [
         "child.name",
         "companion.name"
@@ -139,7 +139,7 @@
     },
     {
       "id": "pl7_view_succeed_08",
-      "text": "{{child.name}} artık ne olduğunu biliyordu. Daha güzeli, nasıl bulduklarını da biliyordu: Biri anlatmış, öbürü dinlemiş, sonra değişmişlerdi. {{companion.name}} \"Bir dahakine sen anlat, ben dinleyeyim,\" dedi.",
+      "text": "{{child.name}} artık ne olduğunu biliyordu. Onu birine anlatıyormuş gibi baştan aldı. {{companion.name}} üç yerde söze girdi, dördüncüde sustu, çünkü {{child.name}} onun diyeceğini de söylemişti.",
       "requiredSlots": [
         "child.name",
         "companion.name"

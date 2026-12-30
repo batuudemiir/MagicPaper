@@ -67,7 +67,7 @@
     },
     {
       "id": "pl9_prac_companion_offers_04",
-      "text": "\"İstersen seninle çalışırım,\" dedi {{companion.name}}. \"Ben bakarım, sen yaparsın. Sonra değişiriz.\" {{child.name}} bu işin çalışılacak bir şey olduğunu hiç düşünmemişti. Şarkı çalışılırdı, çarpım tablosu çalışılırdı. Demek ki bir yerden geçmek de çalışılabiliyordu.",
+      "text": "\"İstersen seninle çalışırım,\" dedi {{companion.name}}. \"Ben bakarım, sen yaparsın. Sonra değişiriz.\" {{child.name}} bu işin çalışılacak bir şey olduğunu hiç düşünmemişti. Şarkı çalışılırdı, çarpım tablosu çalışılırdı. \"Kaç gün sürer?\" diye sordu. \"Bugün başlarsak öğreniriz,\" dedi {{companion.name}}.",
       "requiredSlots": [
         "child.name",
         "companion.name"
@@ -103,7 +103,7 @@
     },
     {
       "id": "pl9_prac_companion_offers_06",
-      "text": "\"Bir oyun biliyorum,\" dedi {{companion.name}}. \"Yere çizersin, üstünde yaparsın. Beş kez yanlışsız olunca gerçeğine gidersin.\" \"Ya hiç beş olmazsa?\" diye sordu {{child.name}}. \"O zaman bütün gün oynamış oluruz,\" dedi {{companion.name}}. İki türlüsü de fena sayılmazdı.",
+      "text": "\"Bir oyun biliyorum,\" dedi {{companion.name}}. \"Yere çizersin, üstünde yaparsın. Beş kez yanlışsız olunca gerçeğine gidersin.\" \"Ya hiç beş olmazsa?\" diye sordu {{child.name}}. \"O zaman bütün gün oynamış oluruz,\" dedi {{companion.name}}. {{child.name}} yere çizilecek düz bir yer aramaya başladı.",
       "requiredSlots": [
         "child.name",
         "companion.name"

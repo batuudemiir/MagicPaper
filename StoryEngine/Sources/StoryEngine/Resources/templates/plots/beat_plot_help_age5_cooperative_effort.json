@@ -67,7 +67,7 @@
     },
     {
       "id": "pl5_help_cooperative_effort_04",
-      "text": "{{child.name}} onu havaya kaldırdı, {{companion.name}} sesini yükseltti. Biri göstermeseydi kimse bakmazdı, biri seslenmeseydi kimse duymazdı. Uzakta bir baş onlara doğru döndü.",
+      "text": "{{child.name}} onu havaya kaldırdı, {{companion.name}} sesini yükseltti. Önce iki kişi durdu, sonra bir üçüncüsü. Uzakta bir baş onlara doğru döndü.",
       "requiredSlots": [
         "child.name",
         "companion.name"

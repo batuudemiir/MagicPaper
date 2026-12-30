@@ -40,7 +40,7 @@
     },
     {
       "id": "pl7_wait_succeed_04",
-      "text": "{{child.name}} onu göstermeden önce sordu: \"Neye benziyordu?\" Gelen anlattı, kenarındaki minik çiziğe kadar. Hepsi tutuyordu. {{child.name}} yana çekildi, arkasında duran şey göründü.",
+      "text": "{{child.name}} onu göstermeden önce sordu: \"Neye benziyordu?\" Gelen gözlerini kapatıp anlattı, elleriyle büyüklüğünü bile gösterdi. Hepsi tutuyordu. {{child.name}} yana çekildi, arkasında duran şey göründü.",
       "requiredSlots": [
         "child.name"
       ],

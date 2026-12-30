@@ -182,7 +182,7 @@
     },
     {
       "id": "pl5_wait_patient_wait_13",
-      "text": "{{child.name}} gelip geçenleri izledi. Bir şey arayan kişi yere bakardı, bunu biliyordu. Bir amca eğildi. Ama yalnızca ayakkabısının bağcığını bağlıyordu.",
+      "text": "{{child.name}} gelip geçenleri izledi. Bir şey arayan kişi yere bakardı, bunu biliyordu. Bir amca yere baka baka geldi. Meğer minik köpeğini gezdiriyordu.",
       "requiredSlots": [
         "child.name"
       ],

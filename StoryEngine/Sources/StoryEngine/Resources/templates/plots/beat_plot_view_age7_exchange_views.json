@@ -67,7 +67,7 @@
     },
     {
       "id": "pl7_view_exchange_views_04",
-      "text": "\"Bence biri bunu bilerek bırakmış,\" dedi {{child.name}}. \"Bence unutmuş,\" dedi {{companion.name}}. İkisi de nedenini söyledi. Nedenler yan yana gelince ikisinin de biraz haklı olduğu ortaya çıktı.",
+      "text": "\"Bence biri bunu bilerek bırakmış,\" dedi {{child.name}}. \"Bence unutmuş,\" dedi {{companion.name}}. İkisi de nedenini söyledi. {{child.name}} onunkini dinlerken bir daha baktı ve daha önce görmediği bir izi gösterdi.",
       "requiredSlots": [
         "child.name",
         "companion.name"
@@ -85,7 +85,7 @@
     },
     {
       "id": "pl7_view_exchange_views_05",
-      "text": "{{companion.name}} bildiğini bir kâğıda çizdi, {{child.name}} gördüğünü. Kâğıtları üst üste koyup ışığa tuttular. İki çizimin de boş bıraktığı yer, öbüründe doluydu.",
+      "text": "{{child.name}} gördüklerini parmaklarıyla saydı, dört etti. {{companion.name}} bildiklerini saydı, onunki üç çıktı. İkisi aynıydı. Kalanları yan yana koyunca hepsi tek bir şeyi anlatıyordu.",
       "requiredSlots": [
         "child.name",
         "companion.name"

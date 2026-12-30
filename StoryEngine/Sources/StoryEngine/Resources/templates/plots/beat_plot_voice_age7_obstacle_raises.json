@@ -65,7 +65,7 @@
     },
     {
       "id": "pl7_voice_obstacle_raises_06",
-      "text": "{{companion.name}}'in neden sıkıldığı ortaya çıkmıştı. Ama söylenmedikçe hiçbir şey değişmeyecekti.",
+      "text": "{{companion.name}}'in neden sıkıldığı ortaya çıkmıştı. Ama ötekiler hâlâ kendi aralarında konuşuyordu.",
       "requiredSlots": [
         "companion.name"
       ],

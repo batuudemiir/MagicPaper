@@ -49,7 +49,7 @@
     },
     {
       "id": "pl9_prac_persist_04",
-      "text": "{{companion.name}} her turdan sonra tek bir şey söyledi, fazlasını değil. \"Daha uzağa bak.\" Bir tur. \"Omuzların.\" Bir tur daha. {{child.name}} önce bunu az buldu. Sonra fark etti: Tek şeyi düzeltmek kolaydı, düzelttiği yerde kalıyordu. Dokuzuncu turda {{companion.name}} omuz silkti. Söyleyecek bir şey bulamamıştı.",
+      "text": "{{companion.name}} her turdan sonra tek bir şey söyledi, fazlasını değil. \"Daha uzağa bak.\" Bir tur. \"Omuzların.\" Bir tur daha. {{child.name}} önce bunu az buldu. Beşinci turda omuzları kendiliğinden inmişti, gözü de karşıdaydı. Dokuzuncu turda {{companion.name}} omuz silkti. Söyleyecek bir şey bulamamıştı.",
       "requiredSlots": [
         "child.name",
         "companion.name"
@@ -67,7 +67,7 @@
     },
     {
       "id": "pl9_prac_persist_05",
-      "text": "Çalışmanın ortasında her şey bozuldu. Az önce yapabildiği şeyi yapamaz oldu {{child.name}}. Oturdu, biraz soluklandı, cebindeki ipe birkaç düğüm attı. {{companion.name}} acele ettirmedi. Kalktığında bacakları dinlenmişti ve ilk tur tertemizdi. Demek bozulan geçiş değil, bacaklarıymış.",
+      "text": "Çalışmanın ortasında her şey bozuldu. Az önce yapabildiği şeyi yapamaz oldu {{child.name}}. Oturdu, biraz soluklandı, cebindeki ipe birkaç düğüm attı. {{companion.name}} acele ettirmedi. Kalktığında bacakları dinlenmişti ve ilk tur tertemizdi. {{child.name}} ipi cebine koydu, düğümleri çözmeden.",
       "requiredSlots": [
         "child.name",
         "companion.name"

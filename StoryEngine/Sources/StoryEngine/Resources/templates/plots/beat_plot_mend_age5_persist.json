@@ -139,7 +139,7 @@
     },
     {
       "id": "pl5_mend_persist_08",
-      "text": "{{child.name}} bir yerde takıldı ve işin başına döndü. İkinci seferde aynı yerde yine takıldı. Üçüncüde orayı atlayıp sonra geri geldi. İşte o zaman oldu.",
+      "text": "{{child.name}} bir yerde takıldı ve işin başına döndü. İkinci seferde aynı yerde yine takıldı. Üçüncüde orayı atlayıp sonra geri geldi. Takıldığı yer bu kez kolayca oturdu.",
       "requiredSlots": [
         "child.name"
       ],

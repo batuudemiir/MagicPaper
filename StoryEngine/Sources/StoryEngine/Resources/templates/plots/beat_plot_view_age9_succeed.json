@@ -103,7 +103,7 @@
     },
     {
       "id": "pl9_view_succeed_06",
-      "text": "{{child.name}}, sabahki düşüncesini tamamen atması gerekmediğini gördü. Bir köşesi doğruydu ve yeni cevabın tam ortasında duruyordu. {{companion.name}}'in düşüncesinden bir köşe de oradaydı. İkisi eğilip kendi köşelerini aradılar, buldukça birbirlerine gösterdiler.",
+      "text": "{{child.name}} sabahki düşüncesini çoktan silmişti, ama bir köşesi yeni cevabın tam ortasında duruyordu. {{companion.name}}'in düşüncesinden bir köşe de oradaydı. İkisi eğilip kendi köşelerini aradılar, buldukça birbirlerine gösterdiler. En küçük köşe en sona kaldı.",
       "requiredSlots": [
         "child.name",
         "companion.name"

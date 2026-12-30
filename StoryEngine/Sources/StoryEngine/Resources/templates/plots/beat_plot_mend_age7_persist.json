@@ -31,7 +31,7 @@
     },
     {
       "id": "pl7_mend_persist_02",
-      "text": "\"Söküp baştan yapmak ayıp değil,\" dedi {{companion.name}}. \"Ben günde üç kez sökerim.\" {{child.name}} söktü. Sökmenin de bir yolu vardı, onu da öğrendi. Yeniden yaptığında kenarları daha düz çıktı.",
+      "text": "\"Söküp baştan yapmak ayıp değil,\" dedi {{companion.name}}. \"Ben günde üç kez sökerim.\" {{child.name}} söktü. Hangi parçanın önce çıktığını aklında tuttu. Yeniden yaptığında kenarları daha düz çıktı.",
       "requiredSlots": [
         "child.name",
         "companion.name"
@@ -67,7 +67,7 @@
     },
     {
       "id": "pl7_mend_persist_04",
-      "text": "Dördüncü deneme üçüncüden kötüydü ve {{child.name}} buna çok içerledi. {{companion.name}} iki denemeyi eline aldı. \"Bunda acele etmişsin,\" dedi, \"bak, burası konuşuyor.\" Beşincide {{child.name}} orayı susturmayı başardı.",
+      "text": "Dördüncü deneme üçüncüden kötüydü ve {{child.name}} buna çok içerledi. {{companion.name}} iki denemeyi eline aldı. \"Bunda acele etmişsin,\" dedi, \"bak, burası yamulmuş.\" Beşincide {{child.name}} o yere gelince durdu ve içinden ona kadar saydı.",
       "requiredSlots": [
         "child.name",
         "companion.name"

@@ -31,7 +31,7 @@
     },
     {
       "id": "pl7_voice_restore_02",
-      "text": "İstenen şey zor değildi, yalnızca bilinmiyordu. Biri getirdi, biri düzeltti. {{companion.name}} sonunda sabahtan beri tuttuğu nefesi bıraktı. {{child.name}} bunu duydu, çünkü en yakındaki oydu.",
+      "text": "Herkes bir işin ucundan tuttu. Biri getirdi, biri düzeltti, biri de yol açtı. {{companion.name}} herkesin arasından geçip {{child.name}}'in yanına geldi.",
       "requiredSlots": [
         "child.name",
         "companion.name"
@@ -67,7 +67,7 @@
     },
     {
       "id": "pl7_voice_restore_04",
-      "text": "{{companion.name}} istediğine kavuşunca başını kaldırdı ve tek tek herkese baktı. En son {{child.name}}'e baktı, ona biraz daha uzun. {{child.name}}'in kulakları ısındı. Söylediği için memnundu.",
+      "text": "{{companion.name}} istediğine kavuşunca başını kaldırdı ve tek tek herkese baktı. En son {{child.name}}'e baktı, ona biraz daha uzun. {{child.name}}'in kulakları ısındı, o da başıyla selam verdi.",
       "requiredSlots": [
         "child.name",
         "companion.name"

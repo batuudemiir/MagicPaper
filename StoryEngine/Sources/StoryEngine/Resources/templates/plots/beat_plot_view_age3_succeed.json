@@ -103,7 +103,7 @@
     },
     {
       "id": "pl3_view_succeed_07",
-      "text": "\"Sen olmasan yarısını görecektim,\" dedi {{companion.name}}. {{child.name}} çok şaşırdı. Büyükler de yarısını görüyormuş!",
+      "text": "\"Sen olmasan yarısını görecektim,\" dedi {{companion.name}}. {{child.name}} öbür yarısını parmağıyla bir daha gösterdi.",
       "requiredSlots": [
         "child.name",
         "companion.name"
