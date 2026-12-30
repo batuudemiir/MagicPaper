@@ -195,7 +195,9 @@ struct KidTabBar: View {
                 if showsCreateLabel {
                     Text(verbatim: createLabel).mpText(.footnote).fontWeight(.bold)
                         .dynamicTypeSize(...DynamicTypeSize.large)
-                        .fixedSize()
+                        // Daire ortasında dar: yazı kenara değmesin.
+                        .lineLimit(1).minimumScaleFactor(0.7)
+                        .padding(.horizontal, MPSpacing.xs)
                 }
             }
                 .foregroundStyle(MP.C.textOnBrand)
