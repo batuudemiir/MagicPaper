@@ -1,0 +1,29 @@
+{
+  "id": "661128C7-1A2E-5AB4-9253-3E7F773ADC1E",
+  "slug": "bogurtlenin-cadiri",
+  "title": "Böğürtlen Çadıra Sığmıyor",
+  "mode": "adventure",
+  "format": "picture",
+  "ageMin": 3,
+  "ageMax": 4,
+  "minutes": 3,
+  "summary": "Beş arkadaş küçük bir çadır kurar ama Böğürtlen içine sığmaz. Tam o sırada yağmur başlar.",
+  "characters": [
+    "Böğürtlen",
+    "Simit",
+    "Kestane",
+    "Yıldız",
+    "Tarçın"
+  ],
+  "pages": [
+    "Beş arkadaş bir çadır kurdu.\n\nÇadır küçüktü, Böğürtlen büyüktü.",
+    "Önce Simit girdi. Sonra Kestane, Yıldız ve Tarçın girdi.\n\nBöğürtlen'in yalnız burnu girdi.",
+    "Böğürtlen döndü, geri geri girdi. Bu kez poposu sığdı.\n\nÖbürleri çadırın arkasından dışarı çıktı.",
+    "\"Sıkıştım,\" dedi Böğürtlen. Ayağa kalktı.\n\nÇadır da kalktı.",
+    "Çadır başında kocaman bir şapka oldu. Herkes güldü.\n\nO sırada yağmur başladı.",
+    "Simit çadıra baktı. Çadır çok yukarıdaydı.\n\n\"Altıma gelin,\" dedi Böğürtlen.",
+    "Dördü Böğürtlen'in kollarının altına girdi. Orası sıcaktı, biraz da bal kokuyordu.\n\nKimse ıslanmadı.",
+    "Sabah güneş çıktı. Dördü hâlâ Böğürtlen'in kucağında uyuyordu.\n\nÇadır da hâlâ başındaydı."
+  ],
+  "publishDate": "2026-12-30"
+}
