@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 3,
+  "beat": "commit",
+  "locale": "tr",
+  "ageBand": "5-6",
+  "onlyBlueprints": [
+    "bp_absence_waitingforowner_age5_001"
+  ],
+  "editorialNote": "Sahibini beklemek: aranan kişi de arıyordur, biri yerinde durmalı. Yalnızca bu örgünün satırları (30 Aralık 2026). Taslak, Batuhan okuyacak.",
+  "lengthClasses": {
+    "paired": "10-16 words"
+  },
+  "variants": [
+    {
+      "id": "pl5_wait_commit_01",
+      "text": "\"Biri bunu düşürmüş,\" dedi {{child.name}}. \"Şimdi arıyordur.\" Sahibini bulmadan eve gitmeyecekti.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl5_wait_commit_01",
+      "lengthClass": "paired"
+    },
+    {
+      "id": "pl5_wait_commit_02",
+      "text": "{{child.name}} ona dokunmadı. \"Bu bizim değil,\" dedi. \"Önce sahibini bulalım, o karar versin.\"",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl5_wait_commit_02",
+      "lengthClass": "paired"
+    },
+    {
+      "id": "pl5_wait_commit_03",
+      "text": "\"Bunun bir sahibi olmalı,\" dedi {{child.name}}. {{companion.name}} başını salladı. Aramaya başladılar.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl5_wait_commit_03",
+      "lengthClass": "paired",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl5_wait_commit_04",
+      "text": "{{child.name}} bir şeyi unutmanın nasıl olduğunu biliyordu. Sahibini arayıp bulmaya karar verdi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl5_wait_commit_04",
+      "lengthClass": "paired"
+    },
+    {
+      "id": "pl5_wait_commit_05",
+      "text": "\"Bunun kimin olduğunu öğrenelim,\" dedi {{child.name}}. Sahibini tanıyan biri nasıl olsa çıkardı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl5_wait_commit_05",
+      "lengthClass": "paired"
+    },
+    {
+      "id": "pl5_wait_commit_06",
+      "text": "{{child.name}} kararını verdi: {{discovery.name}} bugün sahibine kavuşacaktı. Nereden başlasalardı? Önce yakına baktılar.",
+      "requiredSlots": [
+        "child.name",
+        "discovery.name"
+      ],
+      "move": "pl5_wait_commit_06",
+      "lengthClass": "paired",
+      "visual": [
+        {
+          "subject": "discovery",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    }
+  ]
+}

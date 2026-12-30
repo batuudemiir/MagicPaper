@@ -1,0 +1,150 @@
+{
+  "schemaVersion": 3,
+  "beat": "persist",
+  "locale": "tr",
+  "ageBand": "5-6",
+  "onlyBlueprints": [
+    "bp_jobs_finishingit_age5_001"
+  ],
+  "editorialNote": "Yarım kalanı tamamlamak: usta bir kez gösterir, çocuk bozar ve yeniden yapar. Mekân açık hava da olabilir; masa, pencere, kapı yok. Yalnızca bu örgünün satırları (30 Aralık 2026). Taslak, Batuhan okuyacak.",
+  "lengthClasses": {
+    "solo": "18-38 words"
+  },
+  "variants": [
+    {
+      "id": "pl5_mend_persist_01",
+      "text": "{{companion.name}} eksik yerin nasıl tamamlanacağını bir kez gösterdi. {{child.name}} yaptı, eğri oldu. Söktü, yine yaptı. Üçüncüsü daha az eğriydi. Dördüncüde {{companion.name}} hiç karışmadı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl5_mend_persist_01",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl5_mend_persist_02",
+      "text": "\"Benim ilk seferim böyleydi,\" dedi {{companion.name}}. {{child.name}} yaptığına baktı, bozdu, baştan başladı. Bu sefer kenarından değil, ortasından tuttu. Daha kolay oldu.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl5_mend_persist_02",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl5_mend_persist_03",
+      "text": "{{child.name}} acele edince kaydı, ağırdan alınca kaymadı. Bunu iki kere sınadı. Sonra hep yavaş yaptı. {{companion.name}} kendi işine bakıyor, arada göz ucuyla onu izliyordu.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl5_mend_persist_03",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl5_mend_persist_04",
+      "text": "Bir türlü tutmadı. {{child.name}} ofladı, omzunu silkti, bir daha denedi. {{companion.name}} işi ona doğru biraz çevirdi. Bu yandan her şey daha iyi görünüyordu.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl5_mend_persist_04",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl5_mend_persist_05",
+      "text": "{{companion.name}} ellerini gösterdi, {{child.name}} aynı biçimde tuttu. Önce boşa düştü. Bir daha, bir daha. Altıncıda parmakları ne yapacağını bildi, {{child.name}} onlara yetişmeye çalıştı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl5_mend_persist_05",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl5_mend_persist_06",
+      "text": "{{child.name}} denediklerini yan yana dizdi. Birincisi çok komikti. İkincisi biraz komikti. Beşinciye gelince {{companion.name}} baktı ve \"Bunu ben yaptım sanırdım,\" dedi.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl5_mend_persist_06",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl5_mend_persist_07",
+      "text": "\"Küçük küçük,\" dedi {{companion.name}}. {{child.name}} bir parça yaptı, durdu, baktı. Bir parça daha yaptı. Acele etmeyince eksik yer her seferinde biraz daha küçüldü.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl5_mend_persist_07",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl5_mend_persist_08",
+      "text": "{{child.name}} bir yerde takıldı ve işin başına döndü. İkinci seferde aynı yerde yine takıldı. Üçüncüde orayı atlayıp sonra geri geldi. Takıldığı yer bu kez kolayca oturdu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl5_mend_persist_08",
+      "lengthClass": "solo"
+    }
+  ]
+}

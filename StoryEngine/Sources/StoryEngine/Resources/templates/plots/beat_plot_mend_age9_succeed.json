@@ -1,0 +1,150 @@
+{
+  "schemaVersion": 3,
+  "beat": "succeed",
+  "locale": "tr",
+  "ageBand": "9-10",
+  "onlyBlueprints": [
+    "bp_jobs_finishingit_age9_001"
+  ],
+  "editorialNote": "Yarım kalanı tamamlamak: usta bir kez gösterir, çocuk bozar ve yeniden yapar. Mekân açık hava da olabilir; masa, pencere, kapı yok. Yalnızca bu örgünün satırları (30 Aralık 2026). Taslak, Batuhan okuyacak.",
+  "lengthClasses": {
+    "solo": "30-60 words"
+  },
+  "variants": [
+    {
+      "id": "pl9_mend_succeed_01",
+      "text": "Son parça da yerini bulunca {{child.name}} geri çekildi. Dokunmak istiyordu, dokunmadı. {{companion.name}} geldi, onu eline aldı, çevirdi ve hiç beklenmedik bir şey yaptı: Hafifçe salladı. {{child.name}}'in yüreği ağzına geldi. Hiçbir şey oynamadı. \"Şimdi inanabilirsin,\" dedi {{companion.name}} ve geri verdi.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl9_mend_succeed_01",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl9_mend_succeed_02",
+      "text": "Yeni yer, eskisinden biraz daha açık renkteydi. {{child.name}} bunu kusur saydı ve özür diler gibi gösterdi. {{companion.name}} kendi önündeki işi çevirdi. Onun da bir köşesi ötekilerden açıktı. \"On yıl önce onarmıştım,\" dedi. \"Hâlâ önce orayı gösteriyorum gelenlere.\" {{child.name}} kendi açık köşesine bir daha baktı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl9_mend_succeed_02",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl9_mend_succeed_03",
+      "text": "Bütün olmuştu. {{child.name}} onu yere koydu, çevresinde dolaştı, sonra çömelip aşağıdan baktı. Sabah elinde tuttuğu yarım şeyle bunun aynı şey olduğuna inanması zaman aldı. Yanında altı deneme duruyordu, numaralarıyla. Yedinciye numara yazmadı, adını yazdı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl9_mend_succeed_03",
+      "lengthClass": "solo"
+    },
+    {
+      "id": "pl9_mend_succeed_04",
+      "text": "\"Kime göstereceksin ilk?\" diye sordu {{companion.name}}. {{child.name}} hiç düşünmemişti. Aklından birkaç kişi geçti, sonra bir şey fark etti: İlk gören zaten yanındaydı. {{companion.name}} yakasını düzeltir gibi yaptı, bakışını kaçırdı. \"O zaman ikinciyi düşün,\" dedi.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl9_mend_succeed_04",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl9_mend_succeed_05",
+      "text": "İş bitmişti ama {{child.name}} elini çekemiyordu, bir yerini daha düzeltecek oldu. {{companion.name}} elini onun elinin yanına koydu. \"Ben geçen yıl birini düzelte düzelte bozdum,\" dedi. {{child.name}} iki elini de arkasına sakladı. Birlikte ortalığı topladılar. Dönüp baktığında iş hâlâ yerindeydi ve tamamdı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl9_mend_succeed_05",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl9_mend_succeed_06",
+      "text": "Yoldan geçen biri onu gördü. \"Ne güzel olmuş, kimin işi bu?\" {{companion.name}} başıyla {{child.name}}'i gösterdi. Gelen bir {{child.name}}'e baktı, bir yapılan yere. Sonra sorusunu ona sordu, büyüklere sorar gibi. {{child.name}} sırasını şaşırmadan anlattı, dördüncü denemeyi atlamadı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl9_mend_succeed_06",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl9_mend_succeed_07",
+      "text": "{{child.name}} tamamladığı yeri gözü kapalı bulmaya çalıştı, parmağıyla. İki kez şaşırdı. Üçüncüde küçücük bir tümsek hissetti ve durdu. \"Burası,\" dedi. {{companion.name}} denedi, bulamadı. Belki gerçekten bulamamıştı, belki bulamamış gibi yaptı. {{child.name}} sormadı, tümseğin yerini de söylemedi.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl9_mend_succeed_07",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl9_mend_succeed_08",
+      "text": "Akşama doğru eksik yer kapandı. {{child.name}} bir sonraki parçaya uzandı, konacak yer kalmamıştı. Ellerini yıkadı, suyun rengi üç kez değişti. Döndüğünde {{companion.name}} işi yüksekçe bir yere koymuştu. \"Gelip geçen çarpmasın diye,\" dedi. Yine de iki kişi durup baktı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl9_mend_succeed_08",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    }
+  ]
+}

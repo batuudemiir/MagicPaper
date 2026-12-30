@@ -1,0 +1,141 @@
+{
+  "schemaVersion": 3,
+  "beat": "prepare",
+  "locale": "tr",
+  "ageBand": "9-10",
+  "onlyBlueprints": [
+    "bp_threshold_practisefirst_age9_001"
+  ],
+  "editorialNote": "Önce alıştırma: eşik, düz yerde küçüğü çalışıldıktan sonra geçilir. Yalnızca bu örgünün satırları (30 Aralık 2026). Taslak, Batuhan okuyacak.",
+  "lengthClasses": {
+    "solo": "30-60 words"
+  },
+  "variants": [
+    {
+      "id": "pl9_prac_prepare_01",
+      "text": "{{child.name}} geçilecek yeri düz alana çizdi: başlangıç, dar kısım, dönemeç, son. Ölçü olarak kendi adımını kullandı. {{companion.name}} gidip gerçeğine baktı, geri geldi ve dönemeci biraz sola aldırdı. Çizim bitince ikisi başına geçip baktı. {{companion.name}} dar kısmın yanına bir çakıl koydu, unutulmasın diye.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl9_prac_prepare_01",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl9_prac_prepare_02",
+      "text": "{{child.name}} işi parçalara ayırdı ve her parçaya bir ad koydu: yanaşma, denge, dönüş, duruş. \"Duruş niye var?\" diye sordu {{companion.name}}. \"Çünkü geçtikten sonra ne yapacağımı bilmezsem ortada kalırım,\" dedi {{child.name}}. En kolayından, duruştan başlamaya karar verdiler.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl9_prac_prepare_02",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl9_prac_prepare_03",
+      "text": "\"Neresi seni durduruyor?\" diye sordu {{companion.name}}. {{child.name}} dürüstçe düşündü. Başı değildi, sonu da değildi. Ortada, iki taraf da eşit uzaktayken bir yer vardı. O yeri düz alanda çakılla işaretledi. Bugün yalnızca o çakılın çevresi çalışılacaktı.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl9_prac_prepare_03",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl9_prac_prepare_04",
+      "text": "{{child.name}} bir kural koydu: Arka arkaya beş temiz geçiş olmadan gerçeğine gidilmeyecekti. Bir yanlışta sayı sıfırlanacaktı. {{companion.name}} kuralı biraz sert buldu ama sayacı üstlendi. {{child.name}} ilk geçişten önce ayakkabılarını yeniden bağladı, bu kez çift düğümle.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl9_prac_prepare_04",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl9_prac_prepare_05",
+      "text": "Önce izledi. {{companion.name}} düz alanda üç kez gidip geldi, {{child.name}} her seferinde başka bir şeye baktı: birincide adımlarına, ikincide gözlerine, üçüncüde nerede yavaşladığına. Sonra gördüklerini sırayla söyledi. {{companion.name}} kendisinin bile bilmediği bir şey duydu: Dönmeden önce hep bir an duruyordu.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl9_prac_prepare_05",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl9_prac_prepare_06",
+      "text": "{{child.name}} gerçeğinin küçüğünü aradı. İlk bulduğu fazla kolaydı, ikincisi fazla zordu. Üçüncüsü tam ayarındaydı: biraz dar, biraz eğri, yanı yöresi yumuşak. Orada yanlış yapmanın tek bedeli, üstünü silkelemek olacaktı. Hırkasını çıkarıp kenara koydu ve başına geçti.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl9_prac_prepare_06",
+      "lengthClass": "solo"
+    },
+    {
+      "id": "pl9_prac_prepare_07",
+      "text": "{{child.name}} geçişi önce kafasında yaptı, gözleri kapalı. Dönemeçte takıldı, geri sardı, bir daha yaptı. Gözlerini açtığında aynı yeri düz alana çizdi, takıldığı noktayı büyükçe. \"Buradan başlayacağız,\" dedi. {{companion.name}} çizginin öbür ucuna geçip onu bekledi.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl9_prac_prepare_07",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl9_prac_prepare_08",
+      "text": "Adımlarını saydı: gerçeğinde on dört adım vardı. Düz alanda on dört adım ölçtü, her birine bir çizgi çekti. Yedinci çizgiyi kalın yaptı, çünkü orası ortasıydı ve bir kez oraya varan için dönmekle bitirmek aynı uzaklıktaydı. {{child.name}} bunu görünce rahatladı.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl9_prac_prepare_08",
+      "lengthClass": "solo"
+    }
+  ]
+}

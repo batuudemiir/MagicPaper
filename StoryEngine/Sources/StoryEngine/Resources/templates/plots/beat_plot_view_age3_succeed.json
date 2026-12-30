@@ -1,0 +1,141 @@
+{
+  "schemaVersion": 3,
+  "beat": "succeed",
+  "locale": "tr",
+  "ageBand": "3-4",
+  "onlyBlueprints": [
+    "bp_jobs_twoviews_age3_001"
+  ],
+  "editorialNote": "İki bakış: yetişkinin her günü, çocuğun o anı kadar yarımdır; kimse düzeltilmez. Yalnızca bu örgünün satırları (30 Aralık 2026). Taslak, Batuhan okuyacak.",
+  "lengthClasses": {
+    "solo": "10-24 words"
+  },
+  "variants": [
+    {
+      "id": "pl3_view_succeed_01",
+      "text": "{{child.name}} bir yarısını biliyordu, {{companion.name}} öbür yarısını. İkisi birleşince bilmece bitti. \"Aa, demek buymuş!\"",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl3_view_succeed_01",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl3_view_succeed_02",
+      "text": "\"İkimiz de doğru görmüşüz!\" dedi {{child.name}}. Önü başkaydı, arkası başka. Hepsi tek bir şeydi.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl3_view_succeed_02",
+      "lengthClass": "solo"
+    },
+    {
+      "id": "pl3_view_succeed_03",
+      "text": "{{child.name}} bir daha baktı, bu sefer iki yandan. Şimdi ne olduğu belliydi. {{companion.name}} güldü.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl3_view_succeed_03",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl3_view_succeed_04",
+      "text": "\"Demek bu yüzden!\" dedi {{child.name}}. {{companion.name}} başını salladı. İkisi aynı anda bulmuştu.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl3_view_succeed_04",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl3_view_succeed_05",
+      "text": "{{companion.name}} gördüğünü söyledi, {{child.name}} gördüğünü söyledi. Sonra ikisi aynı anda \"Buldum!\" dedi.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl3_view_succeed_05",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl3_view_succeed_06",
+      "text": "{{child.name}} etrafında bir tur attı. Önü, yanı, arkası. Artık her yanını biliyordu.",
+      "requiredSlots": [
+        "child.name"
+      ],
+      "move": "pl3_view_succeed_06",
+      "lengthClass": "solo"
+    },
+    {
+      "id": "pl3_view_succeed_07",
+      "text": "\"Sen olmasan yarısını görecektim,\" dedi {{companion.name}}. {{child.name}} öbür yarısını parmağıyla bir daha gösterdi.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl3_view_succeed_07",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    },
+    {
+      "id": "pl3_view_succeed_08",
+      "text": "Artık soru kalmamıştı. {{child.name}} bulduğunu {{companion.name}} için baştan anlattı. {{companion.name}} hiç sıkılmadan dinledi.",
+      "requiredSlots": [
+        "child.name",
+        "companion.name"
+      ],
+      "move": "pl3_view_succeed_08",
+      "lengthClass": "solo",
+      "visual": [
+        {
+          "subject": "companion",
+          "presence": "present",
+          "states": []
+        }
+      ],
+      "visualReview": "auto"
+    }
+  ]
+}
