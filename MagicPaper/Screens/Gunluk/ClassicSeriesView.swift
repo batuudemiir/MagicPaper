@@ -32,10 +32,10 @@ struct ClassicSeriesView: View {
                 if !path.isEmpty { path.removeLast() }
             } trailing: {
                 MPCircleButton(systemImage: saved ? "heart.fill" : "heart",
-                               accessibilityLabel: saved ? "Listemden çıkar" : "Listeme ekle") {
+                               accessibilityLabel: ListemWords.action(saved)) {
                     let now = favorites.toggle(series.id)
                     MPHaptics.tap()
-                    app.showToast(now ? "Listene eklendi" : "Listenden çıkarıldı", symbol: now ? "checkmark" : "minus")
+                    app.showToast(ListemWords.toast(now), symbol: now ? "heart.fill" : "minus")
                 }
             }
         } scene: { stage in

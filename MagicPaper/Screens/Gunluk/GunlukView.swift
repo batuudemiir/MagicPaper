@@ -91,7 +91,6 @@ struct GunlukView: View {
     private var titleBar: some View {
         MPKidTabHeader(title: "Masallar") {
             MPCircleButton(systemImage: "magnifyingglass", accessibilityLabel: "Masal ara") {
-                app.router.searchReturnsHome = false
                 app.router.masallarPath.append(.search)
             }
         }

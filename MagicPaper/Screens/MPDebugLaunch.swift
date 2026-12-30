@@ -190,6 +190,11 @@ enum MPDebugLaunch {
             story.lastReadAt = date
             library.addStoryToLibrary(story)
         }
+        // Listem: bir kendi masalı, bir seri, bir klasik.
+        let listed = [library.stories.first { $0.belongs(to: child) && $0.title == samples[1].title }?.id,
+                      ClassicsLibrary.shared.catalog.series.first?.id,
+                      ClassicsLibrary.shared.items(in: .klasikler).first?.id]
+        for id in listed.compactMap({ $0 }) where !MPFavorites.shared.contains(id) { MPFavorites.shared.toggle(id) }
         let family: [(String, FamilyRelation)] = [
             ("Can", .sibling), ("Elif", .friend), ("Pamuk", .animal(kindID: "family_animal_cat")), ("Bulut", .imaginary),
         ]

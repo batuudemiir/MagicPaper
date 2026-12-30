@@ -9,7 +9,7 @@ import SwiftUI
 ///
 /// iOS 26 düzeni (21 Ekim 2026): pencere içeriğin boyu kadar açılır. Üstte
 /// kapak, ad ve tek satır künye; altında birincil düğme; onun altında ikincil
-/// işlemler yazılı yuvarlak düğmeler hâlinde (Favori, Baştan, Paylaş, Sil).
+/// işlemler yazılı yuvarlak düğmeler hâlinde (Listem, Baştan, Paylaş, Sil).
 /// Ebeveyn onayı isteyen düğmede küçük kilit var.
 struct StoryActionsSheet: View {
     @Environment(\.dynamicTypeSize) private var typeSize
@@ -104,14 +104,14 @@ struct StoryActionsSheet: View {
         return LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: MPSpacing.sm), count: columns),
                          spacing: MPSpacing.md) {
             circleAction(icon: isFavorite ? "heart.fill" : "heart",
-                         title: isFavorite ? "Favoride" : "Favori",
-                         label: isFavorite ? "Favorilerden çıkar" : "Favorilere ekle",
+                         title: "Listem",
+                         label: ListemWords.action(isFavorite),
                          tint: isFavorite ? MPColor.brandPink : MPColor.textPrimary,
                          stamps: heartStamps) {
                 let now = favorites.toggle(story.id)
                 if now { heartStamps += 1 }
                 MPHaptics.selection()
-                app.showToast(now ? "Favorilere eklendi" : "Favorilerden çıkarıldı", symbol: "heart.fill")
+                app.showToast(ListemWords.toast(now), symbol: now ? "heart.fill" : "minus")
             }
             circleAction(icon: "arrow.counterclockwise", title: "Baştan", label: "Baştan oku") {
                 onRead(story, true)
@@ -194,7 +194,7 @@ struct StoryActionsSheet: View {
     }
 
     /// Favorinin kapaktaki izi: kumaş ayraç kitabın üstünden iner, favoriden
-    /// çıkınca geri çekilir. Bilgiyi yazılı "Favoride" düğmesi taşır.
+    /// çıkınca geri çekilir. Aynı bilgiyi düğmenin dolu kalbi ve etiketi taşır.
     private var ribbon: some View {
         MPRibbonShape()
             .fill(MPColor.brandPink)
